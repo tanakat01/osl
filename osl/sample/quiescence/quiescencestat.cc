@@ -1,0 +1,163 @@
+/* quiescencestat.cc
+ */
+#include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceLog.h"
+// #define QSEARCH_DEBUG
+// #include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/simpleHashTable.h"
+#include "osl/search/analyzer/dotAnalyzerAll.h"
+#include "osl/state/hashEffectState.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
+#include "osl/misc/perfmon.h"
+
+#include <iostream>
+#include <fstream>
+
+using namespace osl;
+using namespace osl::search;
+using namespace osl::misc;
+
+void qsearch(const char *filename);
+
+void usage(const char *program_name)
+{
+  std::cerr << program_name << " [-C] [-d depth] [-s skip] [-v] csafiles\n";
+  std::cerr << "-C comparison w,w/o table\n";
+  exit(1);
+}
+
+int depth = -6;
+bool verbose = false;
+size_t skip_first = 0;
+bool comparison = false;
+
+int main(int argc, char **argv)
+{
+  const char *program_name = argv[0];
+  bool error_flag = false;
+
+  extern char *optarg;
+  extern int optind;
+  char c;
+  while ((c = getopt(argc, argv, "C:d:s:vh")) != EOF)
+  {
+    switch(c)
+    {
+    case 'C':   comparison = true;
+      break;
+    case 'd':	depth = atoi(optarg);
+      break;
+    case 's':	skip_first = atoi(optarg);
+      break;
+    case 'v':	verbose = true;
+      break;
+    default:	error_flag = true;
+    }
+  }
+  argc -= optind;
+  argv += optind;
+
+  if (error_flag || (argc < 1))
+    usage(program_name);
+
+  std::cerr << "using table record depth " << depth << "\n";
+  try
+  {
+    for (int i=0; i<argc; ++i)
+    {
+      qsearch(argv[i]);
+    }
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << e.what() << "\n";
+    return 1;
+  }
+  catch (...)
+  {
+    throw;
+  }
+}
+
+void qsearch(const char *filename)
+{
+  unsigned long long total_cycles=0;
+  unsigned long long positions = 0;
+  Record rec=CsaFile(filename).getRecord();
+  HashEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+
+  typedef QuiescenceSearch<PieceEval> qsearch_t;
+
+  SimpleHashTable table(1000000,depth,verbose);
+  SimpleHashTable nulltable(0,0,false);
+  SearchStateCore::checkmate_t  checkmate_searcher;
+  PieceEval ev(state);
+  size_t i=0;
+  while (true)
+  {
+    if (i >= skip_first)
+    {
+      SearchStateCore core(state, checkmate_searcher);
+      qsearch_t qs(core, table);
+      qsearch_t qsnull(core, nulltable);
+      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));
+      if (verbose)
+	std::cerr << i << " " << last_move << "\n";
+      if (verbose)
+      {
+	const char *logfile = "/tmp/q-w-table.log";
+	unlink(logfile);
+	QuiescenceLog::init(logfile);
+      }
+      PerfMon clock;
+      const int val = qs.search(state.getTurn(), ev, last_move);
+      total_cycles += clock.stop();
+      if (comparison)
+      {
+	if (verbose)
+	{
+	  const char *logfile = "/tmp/q-wo-table.log";
+	  unlink(logfile);
+	  QuiescenceLog::init(logfile);
+	}
+	const int valnull = qsnull.search(state.getTurn(), ev, last_move);
+	if (verbose || (valnull != val))
+	{
+	  std::cerr << state << "\n";
+	  std::cerr << ev.value() << " " ;
+	  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	    std::cerr  << ((state.getTurn() == BLACK)
+			   ? qs.staticValueWithThreat<BLACK>(ev) 
+			   : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+	  std::cerr << val << " " << valnull << "\n";
+	  // break;
+	}
+      }
+      positions += qs.nodeCount();
+    }
+    if (i >= moves.size())
+      break;
+    const Move move = moves[i++];
+    ApplyMoveOfTurn::doMove(ev, state, move);
+    ApplyMoveOfTurn::doMove(state, move);
+  } 
+  const size_t checkmate_count = checkmate_searcher.totalNodeCount();
+  std::cerr << total_cycles << " / ( " << positions 
+	    << " + " << checkmate_count << " ) = " 
+	    << total_cycles/(double)(positions + checkmate_count) << "\n";
+  if (verbose)
+  {
+    std::ofstream os("quiescencestat.dot");
+    search::analyzer::DotAnalyzerAll analyzer(table, os);
+    analyzer.analyzeQuiescence(state.getHash());
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
