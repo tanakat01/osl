@@ -643,7 +643,7 @@ promote(const NumEffectState& state, MoveVector& moves)
 	{
 	  const Piece rook = state.getPieceOf(i);
 	  if (! rook.isOnBoardByOwner<P>() || rook.ptype() == PROOK
-	      || rook.position().canPromote<P>())
+	      || rook.position().template canPromote<P>())
 	    continue;
 	  const Position mid(p->from().x(), rook.position().y());
 	  if (state.getPieceOnBoard(mid).isEmpty()
