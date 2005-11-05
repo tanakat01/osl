@@ -10,7 +10,7 @@ osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
 		const HashKey& key,
 		RecordList* same_board_list)
-  : visited(false), by_simulation(false),
+  : after_pass(NULL), visited(false), by_simulation(false),
     distance(distance), key(key), same_board_list(same_board_list),
     ref_count(0)
 {
@@ -25,6 +25,8 @@ PdNtesukiRecord(signed short distance,
   std::fill(isntesuki_white.begin(), isntesuki_white.end(), 0);
   std::fill(nodesread_black.begin(), nodesread_black.end(), 0);
   std::fill(nodesread_white.begin(), nodesread_white.end(), 0);
+  std::fill(read_interpose.begin(), read_interpose.end(), false);
+  std::fill(read_check_defense.begin(), read_check_defense.end(), false);
 #ifdef USE_DOMINANCE
   lookup_same_board_list();
 #endif
@@ -102,26 +104,24 @@ namespace osl
     template
     void PdNtesukiRecord::
     setUpAttackNode<BLACK>(NumEffectState& state,
-			   NtesukiAttackMoveGenerator *gam,
+			   NtesukiMoveGenerator *mg,
 			   bool generate_move);
 
     template
     void PdNtesukiRecord::
     setUpAttackNode<WHITE>(NumEffectState& state,
-			   NtesukiAttackMoveGenerator *gam,
+			   NtesukiMoveGenerator *mg,
 			   bool generate_move);
 
     template
     void PdNtesukiRecord::
     setUpDefenseNode<BLACK>(NumEffectState& state,
-			    NtesukiDefenseMoveGenerator *gdm,
-			    const Position& last_to);
+			    NtesukiMoveGenerator *mg);
     
     template
     void PdNtesukiRecord::
     setUpDefenseNode<WHITE>(NumEffectState& state,
-			    NtesukiDefenseMoveGenerator *gdm,
-			    const Position& last_to);
+			    NtesukiMoveGenerator *mg);
     std::ostream&
     operator<<(std::ostream& os, const PdNtesukiRecord& record)
     {

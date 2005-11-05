@@ -30,7 +30,7 @@ public:
     }
     CPPUNIT_ASSERT(!nr.isVisited());
     CPPUNIT_ASSERT(nr.needMoveGeneration<BLACK>());
-    nr.moves<BLACK>().push_front(Move(Position(5,5), KNIGHT, WHITE));
+    nr.moves.push_front(Move(Position(5,5), KNIGHT, WHITE));
     CPPUNIT_ASSERT(!nr.needMoveGeneration<BLACK>());
   }
 

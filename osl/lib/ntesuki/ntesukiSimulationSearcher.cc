@@ -8,8 +8,7 @@ typedef NumEffectState state_t;
  */
 osl::ntesuki::NtesukiSimulationSearcher::
 NtesukiSimulationSearcher(state_t& state,
-			  NtesukiAttackMoveGenerator *gam,
-			  NtesukiDefenseMoveGenerator *gdm,
+			  NtesukiMoveGenerator *mg,
 			  PathEncoding&
 			  path,
 			  PdNtesukiTable& table,
@@ -18,12 +17,12 @@ NtesukiSimulationSearcher(state_t& state,
     verbose(verbose),
     proof_count(0),
     proof_success_count(0),
+    light_proof_success_count(0),
     disproof_count(0),
     disproof_success_count(0),
     debug(false),
     state(state),
-    gam(gam),
-    gdm(gdm),
+    mg(mg),
     path(path),
     table(table)
 {
@@ -35,8 +34,13 @@ osl::ntesuki::NtesukiSimulationSearcher::
   if (verbose)
     std::cerr << "~NtesukiSimulationSeacher:\t("
 	      << node_count
-	      << ")\tproof(" << proof_success_count << "/" << proof_count
-	      << ")\tdisproof(" << disproof_success_count << "/" << disproof_count
+	      << ")\tproof("
+	      << light_proof_success_count << "/"
+	      << proof_success_count << "/"
+	      << proof_count
+	      << ")\tdisproof("
+	      << disproof_success_count << "/"
+	      << disproof_count
 	      << ")" << std::endl;
 }
 

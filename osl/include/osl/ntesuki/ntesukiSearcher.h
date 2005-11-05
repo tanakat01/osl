@@ -33,14 +33,13 @@ namespace osl
       State& state;
 
       /** Move Generator */
-      NtesukiAttackMoveGenerator *gam;
-      NtesukiDefenseMoveGenerator *gdm;
+      NtesukiMoveGenerator *mg;
       
       /** 現在までに何ノード読んだか */
       unsigned int node_count;
       /** 最大何ノードまで読むか */
       unsigned int read_node_limit;
-
+      
       /** root node の何手すきを調べているのか */
       unsigned int passLimit;
 
@@ -53,8 +52,10 @@ namespace osl
       volatile bool *stop_flag;
       
       PathEncoding path;
+      typedef std::vector<Move> moves_t;
+      moves_t moves_played;
       PdNtesukiResult result;
-
+      
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
       AttackBackOraclePool attackBackOraclePool;
@@ -63,7 +64,6 @@ namespace osl
       template<class Search,Player P> class DefenseHelper;
       template<class Search,Player P> class CallSimulationAttack;
       template<class Search,Player P> class CallSimulationDefense;
-
 
       unsigned int blockByAttackBack;
       unsigned int blockByPass;
@@ -77,10 +77,13 @@ namespace osl
       unsigned int pass_estimated_proof, pass_estimated_disproof;
       unsigned int pass_proof, pass_disproof;
 
+      unsigned int pass_count, pass_success_count;
+      unsigned int pass_attack_count, pass_attack_success_count;
+      unsigned int isshogi_defense_count, isshogi_defense_success_count;
+
     public:
       NtesukiSearcher(State& state,
-		      NtesukiAttackMoveGenerator *gam,
-		      NtesukiDefenseMoveGenerator *gdm,
+		      NtesukiMoveGenerator *mg,
 		      unsigned int table_limit,
 		      volatile bool *stop_flag,
 		      bool verbose,
@@ -93,6 +96,7 @@ namespace osl
        */
       template <Player P>
       void attack(PdNtesukiRecord* record,
+		  const PdNtesukiRecord* oracle,
 		  unsigned int proofLimit,
 		  unsigned int disproofLimit,
 		  int pass_left,
@@ -104,10 +108,10 @@ namespace osl
        */
       template <Player P>
       void defense(PdNtesukiRecord* record,
+		   const PdNtesukiRecord* oracle,
 		   unsigned int proofLimit,
 		   unsigned int disproofLimit,
 		   int pass_left,
-		   Position last_to,
 		   unsigned short distance,
 		   int non_checkmove_count);
 
@@ -128,15 +132,34 @@ namespace osl
 	StateModifier(NumEffectState& state, bool verbose);
 	bool next(bool);
       };
+
       /**
        * 受け手の反撃に関する OraclePool を Populate する
        */
       template <Player P> void populateAttackBackOraclePool(int);
+
+      /**
+       * 遅い攻めを除く
+       */
+      template <Player P> void removeSlowAttack(PdNtesukiRecord* record,
+						unsigned short distance,
+						unsigned int proof_limit,
+						unsigned int disproof_limit,
+						int pass_left);
+      /**
+       * 受け手の局面で，詰めろがかかっているか確認する
+       */
       template <Player P> bool verifyNtesuki(PdNtesukiRecord* record,
 					     unsigned short distance,
 					     unsigned int proof_limit,
 					     unsigned int disproof_limit,
 					     int pass_left);
+      /**
+       * 無駄合候補が本当に無駄合が調べる
+       */
+      template <Player P> void handleInterpose(PdNtesukiRecord *record,
+					       int distance,
+					       int pass_left);
     public:
       /* ======================
        * 外から呼ばれる関数

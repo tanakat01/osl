@@ -42,7 +42,6 @@ namespace osl
        */
       NtesukiMove& add(const NtesukiMove& move);
       const NtesukiMove& find(const NtesukiMove& move) const;
-      NtesukiMove& addAttackBack(PdNtesukiRecord *record);
     };
     std::ostream& operator<<(std::ostream&, const NtesukiMoveList&);
   } // namespace ntesukimate

@@ -50,7 +50,6 @@ find(const NtesukiMove& move) const
 osl::ntesuki::NtesukiMove& osl::ntesuki::NtesukiMoveList::
 add(const NtesukiMove& move)
 {
-  ntesuki_assert(!move.isAttackBack());
   for (iterator it = begin(); it != end(); it++)
   {
     if(it->getMove() == move.getMove())
@@ -62,22 +61,6 @@ add(const NtesukiMove& move)
   push_front(NtesukiMove(move.getMove()));
   if (move.isCheck())
     front().setCheck();
-  return front();
-}
-
-osl::ntesuki::NtesukiMove& osl::ntesuki::NtesukiMoveList::
-addAttackBack(PdNtesukiRecord *record)
-{
-  for (iterator it = begin(); it != end(); it++)
-  {
-    if(it->isAttackBack())
-    {
-      return *it;
-    }
-  }
-
-  push_front(NtesukiMove::ATTACK_BACK());
-  front().setRecord(record);
   return front();
 }
 

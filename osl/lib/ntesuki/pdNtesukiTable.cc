@@ -115,6 +115,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
       (!record_child || 
        !(record_child->getValue<attacker>(pass_left).isCheckmateSuccess())))
   {
+    std::cerr << "checkAttackProof : record_child\n";
     dump_error(key, record, key_child, record_child, *m, pass_left);
     return false;
   }
@@ -141,15 +142,16 @@ checkAttackDisproof(const PdNtesukiTable* table,
   else if (record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack())
     return true;
   
-  const NtesukiMoveList moves = record->moves<P>();
+  const NtesukiMoveList moves = record->moves;
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& m = *move_it;
-    if (osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
-	isMember(state, m.getMove()) ^ m.isCheck())
+    if (m.isPass() || !m.isAttack()) continue;
+    if ((osl::move_classifier::PlayerMoveAdaptor<osl::move_classifier::Check>::
+	isMember(state, m.getMove()) ^ m.isCheck()))
     {
-      std::cerr << "corrupt move\n" << state << record->moves<P>() << "\n";
+      std::cerr << "corrupt move\n" << state << record->moves << "\n";
       return false;
     }
 
@@ -163,11 +165,12 @@ checkAttackDisproof(const PdNtesukiTable* table,
     
     if (m.isPawnDropCheckmate())
     {
-      if (record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::NoEscape() &&
-	  record_child->getValueSlow(attacker, pass_left) !=  ProofDisproof::PawnCheckmate())
+      if (record_child->getValueSlow(attacker, 0) !=  ProofDisproof::NoEscape() &&
+	  record_child->getValueSlow(attacker, 0) !=  ProofDisproof::PawnCheckmate())
       {
 	std::cerr << "found invalid pawn drop checkmate move\n"
-		  << state << m << "\n";
+		  << state << m << "\n"
+		  << *record_child << "\n";
 	return false;
       }
       continue;
@@ -180,6 +183,7 @@ checkAttackDisproof(const PdNtesukiTable* table,
     else if(!record_child)
     {
       if (m.isNoPromote()) continue;
+      std::cerr << "checkAttackDisproof : record_child\n";
       dump_error(key, record, key_child, record_child, m, pass_left);
       return false;
     }
@@ -217,52 +221,31 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
     //set by dominance
     return true;
   }
-  bool pass_checked = false;
-  bool ab_checked = false;
 
-  const NtesukiMoveList moves = record->moves<P>();
+  const NtesukiMoveList moves = record->moves;
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& m = *move_it;
-    if (m.isAttackBack())
+    const HashKey key_child = key.newHashWithMove(m.getMove());
+    const PdNtesukiRecord* record_child = table->find(key_child);
+    if (!record->getDominator<attacker>(pass_left) &&
+	(!record_child || 
+	 !record_child->getValue<attacker>(pass_left).isCheckmateSuccess()))
     {
-      //TODO check attack back
-      ab_checked = true;
-    }
-    else if (m.isPass())
-    {
-      const HashKey key_child = key.newHashWithMove(m.getMove());
-      const PdNtesukiRecord* record_child = table->find(key_child);
-      if (!record->getDominator<attacker>(pass_left) &&
-	  (!record_child || 
-	   !(record_child->getValue<attacker>(pass_left - 1).isCheckmateSuccess())))
-      {
-	dump_error(key, record, key_child, record_child, m, pass_left);
-	return false;
+      std::cerr << "checkDefenseProof : NORMAL record_child\n";
+      dump_error(key, record, key_child, record_child, m, pass_left);
+      return false;
       }
-      pass_checked = true;
-    }
-    else
-    {
-      const HashKey key_child = key.newHashWithMove(m.getMove());
-      const PdNtesukiRecord* record_child = table->find(key_child);
-      if (!record->getDominator<attacker>(pass_left) &&
-	  (!record_child || 
-	   !record_child->getValue<attacker>(pass_left).isCheckmateSuccess()))
-      {
-	dump_error(key, record, key_child, record_child, m, pass_left);
-	return false;
-      }
-    }
   }
+
   if (0 != pass_left &&
       !under_attack)
   {
-    if (!pass_checked || !ab_checked)
+    if (record->getPass() == NULL ||
+	!record->getPass()->template getValue<attacker>(pass_left - 1).isCheckmateSuccess())
     {
-      std::cerr << "pass checked\t" << pass_checked << "\n"
-		<< "inversion checked\t" << ab_checked << "\n"
+      std::cerr << "pass not checked\n"
 		<< *record;
       return false;
     }
@@ -297,29 +280,33 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     return true;
 
   const NtesukiMove *m  = record->getBestMove<attacker>(pass_left);
-  if (m == NULL)
-  {
-    std::cerr << "no best move set?\nattacker:"
-	      << attacker << "\n"
-	      << *record << "\n"
-	      << pass_left << "\n"
-	      << "\n --" << m << "-->\n";
-    return false;
-  }
 
-  if (m->isAttackBack())
+  /* either pass or bug
+   */
+  if (NULL == m)
   {
-    if (record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack())
+    if (NULL == record->getPass())
     {
-      return true;
+      std::cerr << "no best move set?\nattacker:"
+		<< attacker << "\npass_left: "
+		<< pass_left << "\n"
+		<< *record
+		<< "no move after pass recorded\n";
+      return false;
     }
-
-    std::cerr << "best move is attack back, but result is not?\nattacker:"
-	      << attacker << "\n pass_left"
-	      << pass_left << "\n"
-	      << *record << "\n";
-    return false;
-  }
+    else if (pass_left > 0 &&
+	     !record->getPass()->template getValue<attacker>(pass_left - 1).isCheckmateFail())
+    {
+      std::cerr << "no best move set?\nattacker:"
+		<< attacker << "\npass_left: "
+		<< pass_left << "\n"
+		<< *record
+		<< "record after pass:\n"
+		<< *record->getPass();
+      return false;
+    }
+    return true;
+  }//pass
 
   const HashKey key_child = key.newHashWithMove(m->getMove());
   const PdNtesukiRecord* record_child = table->find(key_child);
@@ -335,10 +322,12 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
     ntesuki_assert(m->isValid());
   }
 
+  if (m->isImmediateCheckmate()) return true;
   if (!record->getDominator<attacker>(pass_left) &&
       (!record_child || 
        !record_child->getValue<attacker>(pass_left_child).isCheckmateFail()))
   {
+    std::cerr << "checkDefenseDisproof : record_child\n";
     dump_error(key, record, key_child, record_child, *m, pass_left);
     return false;
   }
@@ -355,7 +344,7 @@ isConsistent(const PdNtesukiRecord* record,
   ntesuki_assert(record);
   const HashKey key = record->key;
 
-  const NtesukiMoveList& moves = record->moves<P>();
+  const NtesukiMoveList& moves = record->moves;
   /* Check if each moves are sane
    *  - if a move has record, it should be the record after the move
    *  - if a move is success(fail), and is from an attacker's(defender) position,
@@ -366,7 +355,7 @@ isConsistent(const PdNtesukiRecord* record,
   {
     const NtesukiMove& m = *move_it;
     // if a move has record, it should be the record after the move
-    if (m.getRecord() && !m.isAttackBack())
+    if (m.getRecord())
     {
       HashKey key_child = key.newHashWithMove(m.getMove());
       const PdNtesukiRecord* record_child = find(key_child);
@@ -394,14 +383,16 @@ isConsistent(const PdNtesukiRecord* record,
 	  !(record->getValue<attacker>(i).isCheckmateSuccess()))
       {
 	std::cerr << *record << "\n"
+		  << "attacker: " << attacker << "\n"
 		  << m << " is a win move, but node is not CheckmateSuccess.\n";
 	return false;
       }
-      else if (m.isCheckmateFail<defender>(i) &&
+      else if (m.isCheckmateFail<attacker>(i) &&
 	       key.isPlayerOfTurn(defender) &&
-	       !(record->getValue<defender>(i).isCheckmateFail()))
+	       !(record->getValue<attacker>(i).isCheckmateFail()))
       {
 	std::cerr << *record
+		  << "attacker: " << attacker << "\n"
 		  << m << " is a lose move, but node is not NoCheckmateFail.\n";
 	return false;
       }
@@ -469,29 +460,6 @@ isConsistent(const PdNtesukiRecord* record,
       if(best_move->isImmediateCheckmate())
       {
       }
-      else if (best_move->isAttackBack())
-      {
-	const PdNtesukiRecord* dominance = record->getDominatorSlow(player, i);
-	const NtesukiMove *best_move_with_dominance = NULL;
-	while (dominance)
-	{
-	  best_move_with_dominance = dominance->getBestMoveSlow(player, i);
-	  dominance = dominance->getDominatorSlow(player, i);	
-	}
-	const PdNtesukiRecord* record_child = best_move_with_dominance ?
-	  best_move_with_dominance->getRecord() : record;
-
-	if (best_move->getRecord() != record_child)
-	{
-	  std::cerr << "in turn to move\n"
-		    << "best move is attack back, but record is not properly set\n"
-		    << *record
-		    << best_move->getRecord() << "\n"
-		    << record_child << "\n"
-		    << record << "\n";
-	  return false;
-	}
-      }
       else
       {
 	HashKey key_child = key.newHashWithMove(best_move->getMove());
@@ -502,7 +470,8 @@ isConsistent(const PdNtesukiRecord* record,
 	
 	if (best_move->getRecord() != record_child)
 	{
-	  std::cerr << "best move not set propery\n"
+	  std::cerr << "best move not set propery for player\n"
+		    << player << "\t" << i << "\n"
 		    << "dominance:" << dominance << "\n"
 		    << *record
 		    << key.getSignature()
@@ -534,29 +503,6 @@ isConsistent(const PdNtesukiRecord* record,
       if(best_move->isImmediateCheckmate())
       {
       }
-      else if (best_move->isAttackBack())
-      {
-	const PdNtesukiRecord* dominance = record->getDominatorSlow(opponent, i);
-	const NtesukiMove *best_move_with_dominance = NULL;
-	while (dominance)
-	{
-	  best_move_with_dominance = dominance->getBestMoveSlow(opponent, i);
-	  dominance = dominance->getDominatorSlow(opponent, i);
-	}
-	const PdNtesukiRecord* record_child = best_move_with_dominance ?
-	  best_move_with_dominance->getRecord() : record;
-
-	if (best_move->getRecord() != record_child)
-	{
-	  std::cerr << "in opponent turn to move\n"
-		    << "best move is attack back, but record is not properly set\n"
-		    << *record
-		    << best_move->getRecord() << "\n"
-		    << record_child << "\n"
-		    << record << "\n";
-	  return false;
-	}
-      }
       else//best_move is normal
       {
 	HashKey key_child = key.newHashWithMove(best_move->getMove());
@@ -567,7 +513,8 @@ isConsistent(const PdNtesukiRecord* record,
 
 	if (best_move->getRecord() != record_child)
 	{
-	  std::cerr << "best move not set propery\n"
+	  std::cerr << "best move not set propery for opponent\n"
+		    << opponent << "\t" << i << "\n"
 		    << "dominance:" << dominance << "\n"
 		    << *record
 		    << key.getSignature()

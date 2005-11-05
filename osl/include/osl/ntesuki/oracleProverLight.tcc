@@ -72,6 +72,7 @@ is_safe_move(const osl::ntesuki::OracleProverLight::state_t state,
 	     const osl::Move& m,
 	     int pass_left)
 {
+  if (!m.isValid()) return false;
   if (!state.template isValidMove(m, false)) return false;
   if (m.isDrop()) return true;
   return move_classifier::SafeMove<P>::isMember(state, m.ptype(), m.from(), m.to());
@@ -96,7 +97,6 @@ static osl::Move
 adjustMove(const osl::ntesuki::OracleProverLight::state_t state,
 	   osl::Move candidate)
 {
-  assert(candidate.isValid());
   if (! candidate.isDrop())
   {
     const osl::Ptype existing = state.getPieceOnBoard(candidate.to()).ptype();

@@ -66,12 +66,15 @@ namespace osl
       records_t dominator_black, dominator_white;
       isntesuki_t isntesuki_black, isntesuki_white;
       nodesread_t nodesread_black,  nodesread_white;
-      NtesukiMoveList moves_black, moves_white;
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
+      PdNtesukiRecord *after_pass;/** この局面からパスをしたときに得られる局面のレコード */
 
       bool visited;
       bool by_simulation;
+      CArray<bool, SIZE> read_interpose;
+      CArray<bool, SIZE> read_check_defense;
+      
       PdNtesukiRecord();
 
       template <Player P> values_t& values()
@@ -161,6 +164,9 @@ namespace osl
 	       const NtesukiMove *m,
 	       const PdNtesukiRecord* d);
 
+      /**
+       * Dominace の伝播用.
+       */
       void lookup_same_board_list();
 
       template <Player P>
@@ -172,12 +178,13 @@ namespace osl
       template <Player P>
       bool isBetterFor(PdNtesukiRecord* record);
     public:
-      /** root からの最短パスの距離 */
+      /** root からの最短 path の距離 */
       unsigned short distance;
       HashKey key;
       RecordList *same_board_list;
-      Age age;
       int ref_count;
+      Age age;
+      NtesukiMoveList moves;
 
       /**
        * コンストラクタ.
@@ -186,42 +193,9 @@ namespace osl
 		      const HashKey& key,
 		      RecordList* same_board_list);
 
-
       const Player turn() const
       {
 	return key.turn();
-      }
-
-      /**
-       * この局面の手を返す
-       */
-      template<Player P>
-      NtesukiMoveList&
-      moves()
-      {
-	if (P == BLACK)
-	  return moves_black;
-	else
-	  return moves_white;
-      }
-
-      template<Player P>
-      const NtesukiMoveList&
-      moves() const
-      {
-	if (P == BLACK)
-	  return moves_black;
-	else
-	  return moves_white;
-      }
-
-      const NtesukiMoveList&
-      movesSlow(Player P) const
-      {
-	if (P == BLACK)
-	  return moves_black;
-	else
-	  return moves_white;
       }
 
       template<Player P>
@@ -231,14 +205,11 @@ namespace osl
 	const PdNtesukiRecord* have_dominator = dominator<P>()[pass_left];
 	if (have_dominator)
 	{
-	  return have_dominator->moves<P>();
+	  return have_dominator->moves;
 	}
 	else
 	{
-	  if (P == BLACK)
-	    return moves_black;
-	  else
-	    return moves_white;
+	  return moves;
 	}
       }
 
@@ -283,6 +254,42 @@ namespace osl
       }
 
       /**
+       * PASS の後のノードの Record を返す.
+       */
+      PdNtesukiRecord *getPass()
+      {
+	return after_pass;
+      }
+
+      const PdNtesukiRecord *getPass() const
+      {
+	return after_pass;
+      }
+
+      void setPass(PdNtesukiRecord *record)
+      {
+	assert(NULL == after_pass);
+	after_pass = record;
+      }
+
+      /**
+       * 登録されてる最善手を返す
+       */
+      template <Player P>
+      const NtesukiMove* getBestMove(int i) const
+      {
+	return best_move<P>()[i];
+      }
+
+      const NtesukiMove* getBestMoveSlow(Player P, int i) const
+      {
+	if (BLACK == P)
+	  return getBestMove<BLACK>(i);
+	else
+	  return getBestMove<WHITE>(i);
+      }
+
+      /**
        * Loop になっているかチェック
        */
       bool isVisited() const { return visited; }
@@ -300,22 +307,8 @@ namespace osl
       }
 
       /**
-       * 登録されてる手を返す
+       * Dominance によって決まったノードだったら，その Dominate しているノード.
        */
-      template <Player P>
-      const NtesukiMove* getBestMove(int i) const
-      {
-	return best_move<P>()[i];
-      }
-
-      const NtesukiMove* getBestMoveSlow(Player P, int i) const
-      {
-	if (BLACK == P)
-	  return getBestMove<BLACK>(i);
-	else
-	  return getBestMove<WHITE>(i);
-      }
-
       template <Player P>
       const PdNtesukiRecord* getDominator(int i) const
       {
@@ -351,7 +344,7 @@ namespace osl
       template <osl::Player P>
       int getNtesukiReadLimit(int i)
       {
-	return isntesuki<P>()[i];
+	return 1 << isntesuki<P>()[i];
       }
 
       template <osl::Player P>
@@ -397,24 +390,49 @@ namespace osl
       }
 
       /**
-       * 最初に訪ずれたとき，手生成等を行う
+       * 無駄合いを読むべきか.
+       */
+      bool readInterpose(int pass_left) const
+      {
+	return read_interpose[pass_left];
+      }
+
+      void setReadInterpose(int pass_left)
+      {
+	read_interpose[pass_left] = true;
+      }
+
+      /**
+       * defense の際に王手を読むべきか.
+       */
+      bool readCheckDefense(int pass_left) const
+      {
+	return read_check_defense[pass_left];
+      }
+
+      void setReadCheckDefense(int pass_left)
+      {
+	read_check_defense[pass_left] = true;
+      }
+
+      /**
+       * 最初に訪ずれたとき，手生成等を行う.
        */
       template <osl::Player P>
       bool needMoveGeneration() const
       {
-	return moves<P>().empty();
+	return moves.empty();
       }
 
 
       template <osl::Player P> void
       setUpAttackNode(NumEffectState& state,
-		      NtesukiAttackMoveGenerator *gam,
+		      NtesukiMoveGenerator *mg,
 		      bool generate_move = true);
 
       template <Player P> void
       setUpDefenseNode(NumEffectState& state,
-		       NtesukiDefenseMoveGenerator *gdm,
-		       const Position& last_to);
+		       NtesukiMoveGenerator *mg);
 
       bool operator==(const PdNtesukiRecord& record)
       {
