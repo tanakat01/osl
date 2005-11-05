@@ -105,25 +105,20 @@ namespace osl
 template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
 setUpAttackNode(NumEffectState& state,
-		NtesukiAttackMoveGenerator *gam,
+		NtesukiMoveGenerator *mg,
 		bool generate_move)
 {
-  const Player attacker = P;
-  const Player O = PlayerTraits<P>::opponent;
-
-  ntesuki_assert(moves<attacker>().empty());
+  ntesuki_assert(moves.empty());
 
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(2 ,check_move).isCheckmateSuccess())
+      fixed_searcher.hasCheckmateMove<P>(3 ,check_move).isCheckmateSuccess())
   {
-    NtesukiMove& best_move = moves<P>().add(check_move);
+    NtesukiMove& best_move = moves.add(check_move);
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
-
-    moves<O>().addAttackBack(this);
 
     setResult<P>(0, ProofDisproof::Checkmate(),
 		 &best_move, NULL, false);
@@ -134,9 +129,9 @@ setUpAttackNode(NumEffectState& state,
   if (!generate_move) return;
 
   //generate moves
-  gam->generateSlow(P, state, moves<attacker>());
-  for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
-       move_it != moves<attacker>().end(); move_it++)
+  mg->generateSlow(P, state, moves);
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
     const Move move = move_it->getMove();
 
@@ -166,24 +161,20 @@ setUpAttackNode(NumEffectState& state,
 template <osl::Player P>
 void osl::ntesuki::PdNtesukiRecord::
 setUpDefenseNode(NumEffectState& state,
-		 NtesukiDefenseMoveGenerator *gdm,
-		 const Position& last_to)
+		 NtesukiMoveGenerator *mg)
 {
   const Player attacker = PlayerTraits<P>::opponent;
-  const Player O = PlayerTraits<P>::opponent;
 
-  ntesuki_assert(moves<attacker>().empty());
+  ntesuki_assert(moves.empty());
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(2 ,check_move).isCheckmateSuccess())
+      fixed_searcher.hasCheckmateMove<P>(3 ,check_move).isCheckmateSuccess())
   {
-    NtesukiMove& best_move = moves<P>().add(check_move);
+    NtesukiMove& best_move = moves.add(check_move);
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
-
-    moves<O>().addAttackBack(this);
 
     setResult<P>(0, ProofDisproof::Checkmate(),
 		 &best_move, NULL, false);
@@ -191,14 +182,14 @@ setUpDefenseNode(NumEffectState& state,
     return;
   }
 
-  gdm->generateSlow(P, state, moves<attacker>(), last_to);
+  mg->generateSlow(P, state, moves);
 #ifdef DELAY_INTERPOSE
   const Ptype cheapest = getCheapestDrop(P, state);
   const Ptype secondCheapest = getSecondCheapestDrop(P, state, cheapest);
 #endif
 
-  for (NtesukiMoveList::iterator move_it = moves<attacker>().begin();
-       move_it != moves<attacker>().end(); move_it++)
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
   {
     const Move move = move_it->getMove();
 
@@ -213,28 +204,25 @@ setUpDefenseNode(NumEffectState& state,
     const Position from = move.from();
     const Position to = move.to();
     const Ptype ptype = move.ptype();
-    if ((from.isPieceStand() &&
-	 ((ptype != cheapest)
-	  && (ptype != secondCheapest))
-	 || ((! state.hasEffectBy(P, to))	// 自分の利きがない
-	     && (! state.hasMultipleEffectBy(alt(P), to))))// 焦点でもない
-	||
-	((ptype != KING)
-	 && (move.capturePtype() == PTYPE_EMPTY)
-	 && (! state.hasMultipleEffectBy(P, to))))
+    if (from.isPieceStand())
+    {
+      if ((ptype != cheapest)  && (ptype != secondCheapest))
+      {
+	move_it->setInterpose();
+      }
+      else if((! state.hasEffectBy(P, to))	// 自分の利きがない
+	      && (! state.hasMultipleEffectBy(alt(P), to)))// 焦点でもない
+      {
+	move_it->setInterpose();
+      }
+    }
+    else if ((ptype != KING) &&
+	     (move.capturePtype() == PTYPE_EMPTY) &&
+	     (! state.hasMultipleEffectBy(P, to)))
+    {
       move_it->setInterpose();
+    }
 #endif
-  }
-
-  if (!EffectUtil::isKingInCheck(P, state))
-  {
-    NtesukiMove pass = NtesukiMove(Move::PASS(P));
-    pass.setHEstimates(1, 1);
-    moves<attacker>().push_front(pass);
-    NtesukiMove attack_back = NtesukiMove::ATTACK_BACK();
-    attack_back.setRecord(this);
-    attack_back.setHEstimates(1, 1);
-    moves<attacker>().push_front(attack_back);
   }
 }
 
@@ -285,9 +273,7 @@ setFinal(int i,
 	{
 	  values<O>   ()[j] = ProofDisproof::AttackBack();
 	  dominator<O>()[j] = NULL;
-	  NtesukiMove& move_ab = moves<O>().addAttackBack(this);
-	  move_ab.setCheckmateFail<O>(j);
-	  best_move<O>()[j] = &move_ab;
+	  best_move<O>()[j] = m;
 	}
       }
     }
@@ -299,12 +285,14 @@ setFinal(int i,
     }
 #endif
     
+#ifdef COLLECT_GARBAGE
     //collect garbage
     if (turn() == P)
     {
       DifferentMove different_move(best_move<P>()[i]);
-      moves<P>().remove_if(different_move);
+      moves.remove_if(different_move);
     }
+#endif
   }
   else //fail
   {
@@ -319,11 +307,12 @@ setFinal(int i,
     }
 #endif
 
+#ifdef COLLECT_GARBAGE
     //collect garbage
     if (turn() != P)
     {
-      for (NtesukiMoveList::iterator move_it = moves<P>().begin();
-	   move_it != moves<P>().end(); move_it++)
+      for (NtesukiMoveList::iterator move_it = moves.begin();
+	   move_it != moves.end(); move_it++)
       {
 	bool not_best_move = true;
 	for (size_t i = 0; i < SIZE; i++)
@@ -337,6 +326,7 @@ setFinal(int i,
 	}
       }
     }
+#endif
   }
 }
 
@@ -386,7 +376,6 @@ setResult(int i,
   {
     ntesuki_assert(r.isFinal());
     ntesuki_assert(m->getRecord() || m->isImmediateCheckmate() || d);
-    if (m->isAttackBack()) ntesuki_assert(r == ProofDisproof::AttackBack());
   }
 
   if (d)
@@ -402,7 +391,7 @@ setResult(int i,
   else if (key.turn() != P &&
 	   values<P>()[i].isCheckmateFail())
   {
-    ntesuki_assert(m);
+    /* ntesuki_assert(m); */
   }
 #endif
 }

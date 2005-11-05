@@ -62,9 +62,6 @@ osl::ntesuki::NtesukiMove::
 /* static methods */
 osl::ntesuki::NtesukiMove osl::ntesuki::NtesukiMove::
 INVALID() { return NtesukiMove(Move::INVALID()); }
-osl::ntesuki::NtesukiMove osl::ntesuki::NtesukiMove::
-ATTACK_BACK() { return NtesukiMove(Move::INVALID(), ATTACK_BACK_FLAG); }
-
 
 /* about the state of the node */
 void osl::ntesuki::NtesukiMove::
@@ -77,20 +74,7 @@ setCheck()
 bool osl::ntesuki::NtesukiMove::
 isCheck() const
 {
-  return 	(flags & CHECK_FLAG) == CHECK_FLAG;
-}
-
-void osl::ntesuki::NtesukiMove::
-setInterpose()
-{
-  ntesuki_assert(!(flags & INTERPOSE));
-  flags |= INTERPOSE;
-};
-
-bool osl::ntesuki::NtesukiMove::
-isInterpose() const
-{
-  return 	(flags & INTERPOSE) == INTERPOSE;
+  return flags & CHECK_FLAG;
 }
 
 void osl::ntesuki::NtesukiMove::
@@ -103,9 +87,35 @@ setNoPromote()
 bool osl::ntesuki::NtesukiMove::
 isNoPromote() const
 {
-  return 	(flags & NOPROMOTE) == NOPROMOTE;
+  return flags & NOPROMOTE;
 }
 
+void osl::ntesuki::NtesukiMove::
+setInterpose()
+{
+  ntesuki_assert(!(flags & INTERPOSE));
+  flags |= INTERPOSE;
+};
+
+bool osl::ntesuki::NtesukiMove::
+isInterpose() const
+{
+  return flags & INTERPOSE;
+}
+
+void osl::ntesuki::NtesukiMove::
+setAttack()
+{
+  ntesuki_assert(!(flags & ATTACK_FLAG));
+  flags |= ATTACK_FLAG;
+};
+
+
+bool osl::ntesuki::NtesukiMove::
+isAttack() const
+{
+  return flags & ATTACK_FLAG;
+}
 
 void osl::ntesuki::NtesukiMove::
 setToOld()
@@ -116,8 +126,11 @@ setToOld()
 bool osl::ntesuki::NtesukiMove::
 isToOld() const
 {
-  return 	(flags & TO_OLDER_CHILD) == TO_OLDER_CHILD;
+  return flags & TO_OLDER_CHILD;
 }
+
+/* setImmediateCheckmate is defiend in .tcc
+ */
 
 bool osl::ntesuki::NtesukiMove::
 isImmediateCheckmate()const
@@ -125,6 +138,17 @@ isImmediateCheckmate()const
   return flags & IMMEDIATE_CHECKMATE;
 };
 
+void osl::ntesuki::NtesukiMove::
+setBySimulation()
+{
+  flags |= BY_SIMULATION;
+};
+
+bool osl::ntesuki::NtesukiMove::
+isBySimulation() const
+{
+  return flags & BY_SIMULATION;
+}
 
 /* estimates
  */
@@ -139,12 +163,6 @@ bool osl::ntesuki::NtesukiMove::
 isPawnDropCheckmate() const
 {
   return 	(flags & PAWN_DROP_CHECKMATE_FLAG) == PAWN_DROP_CHECKMATE_FLAG;
-}
-
-bool osl::ntesuki::NtesukiMove::
-isAttackBack() const
-{
-  return 	(flags & ATTACK_BACK_FLAG) == ATTACK_BACK_FLAG;
 }
 
 void osl::ntesuki::NtesukiMove::
@@ -242,8 +260,12 @@ bool osl::ntesuki::NtesukiMove::
 isNormal() const { return move.isNormal(); }
 bool osl::ntesuki::NtesukiMove::
 isPass() const { return move.isPass(); }
+bool osl::ntesuki::NtesukiMove::
+isDrop() const { return move.isDrop(); }
 osl::Position osl::ntesuki::NtesukiMove::
 to() const { return move.to(); }
+osl::Ptype osl::ntesuki::NtesukiMove::
+ptype() const { return move.ptype(); }
 osl::Move osl::ntesuki::NtesukiMove::
 getMove() const { return move; }
 
@@ -263,7 +285,15 @@ operator!=(const NtesukiMove& rhs) const
 std::ostream& osl::ntesuki::
 operator<<(std::ostream& os, const osl::ntesuki::NtesukiMove& move)
 {
-  return os << move.getMove() << "(" << move.isCheck() << "," << move.flags << ")";
+  os << "(" << move.getMove();
+  int flags = move.flags;
+  for (int i = 0; i < 32; ++i)
+  {
+    if (1 == (flags % 2))
+      os << " " << NtesukiMove::FlagsStr[i];
+    flags = flags >> 1;
+  };
+  return os << ")";
 }
 
 namespace osl
@@ -278,3 +308,60 @@ namespace osl
     template void NtesukiMove::setImmediateCheckmate<WHITE>();
   }
 }
+
+std::string
+osl::ntesuki::NtesukiMove::FlagsStr[] =
+  {
+    /* 2^0 CHECK_FLAG*/ 
+    "CHECK", 
+    /* 2^1 PAWN_DROP_CHECKMATE_FLAG = 2 */
+    "PAWN_CHECKMATE", 
+    /* 2^2 */
+    "(BUG)", 
+    /* 2^3 IMMEDIATE_CHECKMATE */
+    "IMMEDIATE", 
+    /* 2^4 TO_OLDER_CHILD */
+    "OLD_CHILD", 
+    /* 2^5 NOPROMOTE */
+    "NOPROMOTE", 
+    /* 2^6 INTERPOSE */
+    "INTERPOSE", 
+    /* 2^7 */
+    "ATTACK", 
+    /* 2^8 */
+    "BY_SIMULATION", 
+    /* 2^9 */
+    "(BUG)", 
+    /* 2^10 */
+    "(BUG)", 
+    /* 2^11 */
+    "(BUG)", 
+    /* 2^12 */
+    "(BUG)", 
+    /* 2^13 */
+    "(BUG)", 
+    /* 2^14 */
+    "(BUG)", 
+    /* 2^15 */
+    "(BUG)", 
+    /* 16-19 BLACK SUCCESS */
+    "BLACK_SUCC_1", 
+    "BLACK_SUCC_2", 
+    "BLACK_SUCC_3", 
+    "BLACK_SUCC_4", 
+    /* 20-23 WHITE SUCCESS */
+    "WHITE_SUCC_1", 
+    "WHITE_SUCC_2", 
+    "WHITE_SUCC_3", 
+    "WHITE_SUCC_4", 
+    /* 24-27 BLACK FAIL */
+    "BLACK_FAIL_1", 
+    "BLACK_FAIL_2", 
+    "BLACK_FAIL_3", 
+    "BLACK_FAIL_4", 
+    /* 28-31 WHITE FAIL */
+    "WHITE_FAIL_1", 
+    "WHITE_FAIL_2", 
+    "WHITE_FAIL_3", 
+    "WHITE_FAIL_4", 
+  };

@@ -199,6 +199,22 @@ namespace osl
       }
 
       /**
+       * パスを allocate する. 登録する先は PdNtesukiRecord.
+       */
+      template <Player P>
+      PdNtesukiRecord *allocatePass(PdNtesukiRecord* record,
+				    signed short distance)
+      {
+	assert(record->turn() == P);
+	if (record->getPass()) return record->getPass();
+	const HashKey key_pass = record->key.newHashWithMove(Move::PASS(P));
+	PdNtesukiRecord *after_pass = table->allocate(key_pass,
+						      distance + 1);
+	record->setPass(after_pass);
+	return after_pass;
+      }
+
+      /**
        * テーブルの大きさを変化させずに find する.
        */
       PdNtesukiRecord *find(const HashKey& key)

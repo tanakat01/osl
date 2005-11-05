@@ -21,24 +21,45 @@ namespace osl
       enum Flags
       {
 	NONE = 0,
-	CHECK_FLAG = 1,			/** If this move is a check move. */
+	/* 2^0 */
+	CHECK_FLAG = 1,			/** If this move is a check move. */ 
+	/* 2^1 */
 	PAWN_DROP_CHECKMATE_FLAG = 2,	/** If this move is a pawn drop checkmate foul. */
-	ATTACK_BACK_FLAG = 4,		/** If this move is an attack back. */
+	/* 2^2 */
+	/* 4 not used */
+	/* 2^3 */
 	IMMEDIATE_CHECKMATE = 8,	/** If this move is an immidiate checkmate. */
+	/* 2^4 */
 	TO_OLDER_CHILD = 16,		/** If the distance of the parent is larger than the child */
+	/* 2^5 */
 	NOPROMOTE = 32,			/** A promotable PAWN,ROOK,BISHOP move without promotion */
+	/* 2^6 */
 	INTERPOSE = 64,			/** Aigoma */
-	//32, 64, 128 not used
+	/* 2^7 */
+	ATTACK_FLAG = 128,		/** Attack move candidate */
+	/* 2^8 */
+	BY_SIMULATION = 256,		/** Value of the node after this move determined by simulation */
+	/* 2^9 */
+	/* 2^10 */
+	/* 2^11 */
+	/* 2^12 */
+	/* 2^13 */
+	/* 2^14 */
+	/* 2^15 */
 	WHITE_SHIFT = 4,
 	IS_SUCCESS_SHIFT = 16,		/** This move leads to checkmate success. */
+	/* 16-19 BLACK SUCCESS */
 	IS_SUCCESS_BLACK_SHIFT = IS_SUCCESS_SHIFT,
+	/* 20-23 WHITE SUCCESS */
 	IS_SUCCESS_WHITE_SHIFT = IS_SUCCESS_SHIFT + WHITE_SHIFT,
 	IS_SUCCESS_BLACK_BASE = 1 << IS_SUCCESS_BLACK_SHIFT,
 	IS_SUCCESS_WHITE_BASE = 1 << IS_SUCCESS_WHITE_SHIFT,
 	IS_SUCCESS_BLACK_MASK = 0xf * IS_SUCCESS_BLACK_BASE,
 	IS_SUCCESS_WHITE_MASK = 0xf * IS_SUCCESS_WHITE_BASE,
 	IS_FAIL_SHIFT = 24,		/** This move leads to checkmate fail. */
+	/* 24-27 BLACK FAIL */
 	IS_FAIL_BLACK_SHIFT = IS_FAIL_SHIFT,
+	/* 28-31 WHITE FAIL */
 	IS_FAIL_WHITE_SHIFT = IS_FAIL_SHIFT + WHITE_SHIFT,
 	IS_FAIL_BLACK_BASE = 1 << IS_FAIL_SHIFT,
 	IS_FAIL_WHITE_BASE = 1 << (IS_FAIL_SHIFT + WHITE_SHIFT),
@@ -46,6 +67,7 @@ namespace osl
 	IS_FAIL_WHITE_MASK = 0xf * IS_FAIL_WHITE_BASE,
       };
 
+      static std::string FlagsStr[];
       template <Player P>
       int is_success_flag(int pass_left) const;
       template <Player P>
@@ -67,7 +89,6 @@ namespace osl
 
       /* static methods */
       static NtesukiMove INVALID();
-      static NtesukiMove ATTACK_BACK();
 
       /* about the state of the node
        */
@@ -75,9 +96,17 @@ namespace osl
       void setCheck();
       bool isCheck() const;
 
+      /* if it is a attack move */
+      void setAttack();
+      bool isAttack() const;
+
       /* interpose */
       void setInterpose();
       bool isInterpose() const;
+
+      /* by simulation */
+      void setBySimulation();
+      bool isBySimulation() const;
 
       /* nopromote */
       void setNoPromote();
@@ -109,9 +138,6 @@ namespace osl
       void setPawnDropCheckmate();
       bool isPawnDropCheckmate() const;
 
-      /* if it is a move representing all the attack backs */
-      bool isAttackBack() const;
-
       /* estimates used before the node after the move is expanded */
       void setHEstimates(unsigned short p, unsigned short d);
       void setThreatmateProb(double p);
@@ -129,7 +155,9 @@ namespace osl
       bool isInvalid() const;
       bool isNormal() const;
       bool isPass() const;
+      bool isDrop() const;
       Position to() const;
+      Ptype ptype() const;
       Move getMove() const;
 
       /* equality, only the equality of the move is checked

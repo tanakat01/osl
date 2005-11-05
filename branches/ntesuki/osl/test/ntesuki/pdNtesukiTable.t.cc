@@ -14,12 +14,16 @@ class PdNtesukiTableTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testSize);
   CPPUNIT_TEST(testAllocate);
   CPPUNIT_TEST(testFind);
+  CPPUNIT_TEST(testAllocateWithMove);
+  CPPUNIT_TEST(testPass);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCreation();
   void testSize();
   void testAllocate();
   void testFind();
+  void testAllocateWithMove();
+  void testPass();
 };
 
 void PdNtesukiTableTest::testCreation()
@@ -69,6 +73,47 @@ void PdNtesukiTableTest::testFind()
   newrecord = table.find(k);
   CPPUNIT_ASSERT(!newrecord);
 #endif
+}
+
+void PdNtesukiTableTest::testAllocateWithMove()
+{
+  PdNtesukiTable table(100,false);
+  const HashKey k;
+
+  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  PdNtesukiRecord *record = table.allocate(k, 0);
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT_EQUAL(1u, table.size());
+
+  NtesukiMove move(Move(Position(7, 7), Position(7, 6),
+			PAWN, PTYPE_EMPTY,
+			false, BLACK));
+  PdNtesukiRecord *record_move = table.allocateWithMove(record, 0, move);
+  CPPUNIT_ASSERT(record_move);
+  CPPUNIT_ASSERT_EQUAL(record_move, move.getRecord());
+  CPPUNIT_ASSERT_EQUAL(2u, table.size());
+}
+
+
+void PdNtesukiTableTest::testPass()
+{
+  PdNtesukiTable table(100,false);
+  const HashKey k;
+
+  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  PdNtesukiRecord *record = table.allocate(k, 0);
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT_EQUAL(1u, table.size());
+
+  PdNtesukiRecord *record_pass = table.allocatePass<BLACK>(record, 0);
+  CPPUNIT_ASSERT(record_pass);
+  CPPUNIT_ASSERT_EQUAL(2u, table.size());
+  CPPUNIT_ASSERT_EQUAL(record_pass, record->getPass());
+
+  PdNtesukiRecord *record_pass_pass = table.allocatePass<WHITE>(record_pass, 0);
+  CPPUNIT_ASSERT(record_pass_pass);
+  CPPUNIT_ASSERT_EQUAL(2u, table.size());
+  CPPUNIT_ASSERT_EQUAL(record, record_pass_pass);
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiTableTest);

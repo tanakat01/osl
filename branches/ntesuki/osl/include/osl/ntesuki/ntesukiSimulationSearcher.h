@@ -23,6 +23,7 @@ namespace osl
       /** Simulation 結果の統計 */
       unsigned int proof_count;
       unsigned int proof_success_count;
+      unsigned int light_proof_success_count;
       unsigned int disproof_count;
       unsigned int disproof_success_count;
     public:
@@ -31,8 +32,7 @@ namespace osl
 
       PdNtesukiResult result;
       state_t& state;
-      NtesukiAttackMoveGenerator *gam;
-      NtesukiDefenseMoveGenerator *gdm;
+      NtesukiMoveGenerator *mg;
       PathEncoding& path;
       PdNtesukiTable& table;
 
@@ -111,8 +111,7 @@ namespace osl
 
     public:
       NtesukiSimulationSearcher(state_t& state,
-				NtesukiAttackMoveGenerator *gam,
-				NtesukiDefenseMoveGenerator *gdm,
+				NtesukiMoveGenerator *mg,
 				PathEncoding& path,
 				PdNtesukiTable& table,
 				bool verbose = false);
