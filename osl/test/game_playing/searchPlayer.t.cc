@@ -37,13 +37,13 @@ void SearchPlayerTest::testSecondsForThisMove()
 			      "+\n").getInitialState());
     const GameState gs(state);
     const int e1400 = search::TimeControl::secondsForThisMove(1400);
-    CPPUNIT_ASSERT_EQUAL(e1400, SearchPlayer::secondsForThisMove(gs, 1400-moves_penalty));
+    CPPUNIT_ASSERT_EQUAL(e1400, SearchPlayer::secondsForThisMove(gs, 1400-moves_penalty, 0));
 
     const int e300 = search::TimeControl::secondsForThisMove(300);
-    CPPUNIT_ASSERT_EQUAL(e300, SearchPlayer::secondsForThisMove(gs, 300-moves_penalty));
+    CPPUNIT_ASSERT_EQUAL(e300, SearchPlayer::secondsForThisMove(gs, 300-moves_penalty, 0));
 
-    CPPUNIT_ASSERT_EQUAL(1, SearchPlayer::secondsForThisMove(gs, 0));
-    CPPUNIT_ASSERT_EQUAL(-1, SearchPlayer::secondsForThisMove(gs, -1));
+    CPPUNIT_ASSERT_EQUAL(1, SearchPlayer::secondsForThisMove(gs, 0, 0));
+    CPPUNIT_ASSERT_EQUAL(-1, SearchPlayer::secondsForThisMove(gs, -1, -1));
   }
   {
     // 終盤で時間が豊富にあれば倍
@@ -62,13 +62,13 @@ void SearchPlayerTest::testSecondsForThisMove()
     const GameState gs(state);
     const int e1400 = search::TimeControl::secondsForThisMove(1400);
     CPPUNIT_ASSERT_EQUAL(e1400*2,
-			 SearchPlayer::secondsForThisMove(gs, 1400-moves_penalty));
+			 SearchPlayer::secondsForThisMove(gs, 1400-moves_penalty, 0));
 
     const int e300 = search::TimeControl::secondsForThisMove(300);
-    CPPUNIT_ASSERT_EQUAL(e300, SearchPlayer::secondsForThisMove(gs, 300-moves_penalty));
+    CPPUNIT_ASSERT_EQUAL(e300, SearchPlayer::secondsForThisMove(gs, 300-moves_penalty, 0));
 
-    CPPUNIT_ASSERT_EQUAL(1, SearchPlayer::secondsForThisMove(gs, 0));
-    CPPUNIT_ASSERT_EQUAL(-1, SearchPlayer::secondsForThisMove(gs, -1));
+    CPPUNIT_ASSERT_EQUAL(1, SearchPlayer::secondsForThisMove(gs, 0, 0));
+    CPPUNIT_ASSERT_EQUAL(-1, SearchPlayer::secondsForThisMove(gs, -1, -1));
   }
 }
 

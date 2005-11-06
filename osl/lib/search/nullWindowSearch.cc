@@ -22,15 +22,6 @@ namespace osl
     template class NullWindowSearch<eval::EachPlayerAttackDefense,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
 #endif
-
-    template class SearchFramework<PieceEval,StandardMoveGenerator,
-			SimpleHashTable,CountRecorder,RealizationProbability>;
-    template class SearchFramework<eval::ProgressEval,StandardMoveGenerator,
-			SimpleHashTable,CountRecorder,RealizationProbability>;
-#ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
-    template class SearchFramework<eval::EachPlayerAttackDefense,StandardMoveGenerator,
-			SimpleHashTable,CountRecorder,RealizationProbability>;
-#endif
   }
 }
 

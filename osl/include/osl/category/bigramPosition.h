@@ -37,7 +37,7 @@ namespace osl
       BigramTable(const char *oslHome, const char *name);
       void init(const char *filename);
       void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    int back);
+		    int back) const;
 
     private:
       boost::scoped_ptr<map_t> table;
@@ -48,7 +48,6 @@ namespace osl
     {
       static BigramTable probTable;
       static const char *getName() { return "BigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	probTable.generate(env, out, 1);
@@ -59,7 +58,6 @@ namespace osl
     {
       static BigramTable probTable;
       static const char *getName() { return "SamePlayerBigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	probTable.generate(env, out, 2);
@@ -69,7 +67,6 @@ namespace osl
     struct CombinedBigramPosition : public SpecialProbabilityCategory
     {
       static const char *getName() { return "CombinedBigramPosition"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 10; }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
 	MoveLogProbVector b, sb;
@@ -103,7 +100,7 @@ namespace osl
       void setupTable(const SimpleState& state,
 		      const CategoryEnv::effect_state_t& eState,
 		      const container::MoveStack& history);
-      void generate(const CategoryEnv& env, MoveLogProbVector& out);
+      void generate(const CategoryEnv& env, MoveLogProbVector& out) const;
     private:
       boost::scoped_ptr<map_t> table;
       static const int DECAY_VALUE = 150;
@@ -114,7 +111,6 @@ namespace osl
     {
       static BigramHistoryTable probTable;
       static const char *getName() { return "BigramHistory"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 150; }
 
       static void setupTable(const SimpleState& state,
@@ -136,15 +132,15 @@ namespace osl
       KingNeighborBigramTable(const char *oslHome, const char *name);
       void init(const char *filename);
       void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    int back);
+		    int back) const;
 
     private:
       bool isIn5x5(const osl::Position kingPosition,
-		   const osl::Position targetPosition);
+		   const osl::Position targetPosition) const;
       bool isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t&,
 				const osl::Position pos,
 				const osl::Ptype ptype,
-				const osl::Player turn);
+				const osl::Player turn) const;
       boost::scoped_ptr<map_t> table;
       int min;
     };
@@ -153,7 +149,6 @@ namespace osl
     {
       static KingNeighborBigramTable probTable;
       static const char *getName() { return "BigramAttack"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 30; }
 
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)
@@ -166,7 +161,6 @@ namespace osl
     {
       static KingNeighborBigramTable probTable;
       static const char *getName() { return "BigramDefense"; }
-      static const bool firstMatchOnly = false;
       static int minProb() { return 30; }
 
       static void generate(const CategoryEnv& env, MoveLogProbVector& out)

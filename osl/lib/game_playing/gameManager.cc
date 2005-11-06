@@ -12,7 +12,8 @@
 osl::game_playing::
 GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
 			 CsaLogger *l)
-  : state(new GameState(SimpleState(HIRATE))), logger(l)
+  : state(new GameState(SimpleState(HIRATE))), logger(l),
+    byoyomi(0)
 {
   players[playerToIndex(BLACK)] = black;
   players[playerToIndex(WHITE)] = white;
@@ -82,7 +83,7 @@ GameManager::computeMove(int& consumed)
   const int time_left = time_keeper.timeLeft(turn);
   CsaStopwatch timer;
   const Move best_move
-    = player(turn)->selectBestMove(*state, time_left);
+    = player(turn)->selectBestMove(*state, time_left, byoyomi);
   consumed = timer.read();
   return best_move;
 }

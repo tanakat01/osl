@@ -46,6 +46,7 @@ namespace osl
     {
       enum { 
 	KnightCaptureDepth = 3, 
+	UtilizePromotedDepth = 5, 
 	AttackPinnedDepth = 6,
       };
       enum { 
@@ -78,38 +79,46 @@ namespace osl
       };
     };
 
+    struct QSearchHelperBase
+    {
+      int& result;
+      int alpha, beta;
+      Move last_move;
+      QSearchHelperBase(int& r, int a, int b, Move l)
+	: result(r), alpha(a), beta(b), last_move(l)
+      {
+      }
+    };
+
     template <class QSearch,Player P>
-    struct QSearchNextMove
+    struct QSearchNextMove : public QSearchHelperBase
     {
       typedef typename QSearch::eval_t eval_t;
-      int& result;
       QSearch *searcher;
-      int alpha, beta;
       eval_t ev;
-      Move last_move;
-      QSearchNextMove(int& r, QSearch *s, int a, int b, eval_t e, Move l)
-	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l)
+      int additional_depth;
+      QSearchNextMove(int& r, QSearch *s, int a, int b, eval_t e, Move l,
+		      int additional)
+	: QSearchHelperBase(r, a, b, l), 
+	  searcher(s), ev(e), additional_depth(additional)
       {
       }
       void operator()(Position)
       {
 	result = (*searcher).template searchInternal<PlayerTraits<P>::opponent>
-	  (beta, alpha, ev, last_move);
+	  (beta, alpha, ev, last_move, additional_depth);
       }
     };
     template <class QSearch,Player P>
-    struct QSearchNextTakeBack
+    struct QSearchNextTakeBack : QSearchHelperBase
     {
       typedef typename QSearch::eval_t eval_t;
-      int& result;
       QSearch *searcher;
-      int alpha, beta;
       eval_t ev;
-      Move last_move;
       Piece king_attack_piece;
       QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l,
 			  Piece k=Piece::EMPTY())
-	: result(r), searcher(s), alpha(a), beta(b), ev(e), last_move(l),
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e),
 	  king_attack_piece(k)
       {
       }
@@ -117,6 +126,47 @@ namespace osl
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move, king_attack_piece);
+      }
+    };
+    template <class QSearch,Player P>
+    struct QSearchTakeBackOrChase : QSearchHelperBase
+    {
+      typedef typename QSearch::eval_t eval_t;
+      QSearch *searcher;
+      eval_t ev;
+      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t e, Move l)
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
+      {
+      }
+      void operator()(Position)
+      {
+	result = (*searcher).template takeBackOrChase<PlayerTraits<P>::opponent>
+	  (beta, alpha, ev, last_move);
+      }
+    };
+    template <Player P>
+    struct QSearchSafeEscape
+    {
+      const NumEffectState *state;
+      Piece target;
+      bool has_safe_escape;
+      bool is_invalid;
+      QSearchSafeEscape(const NumEffectState *s, Piece t)
+	: state(s), target(t), has_safe_escape(false), is_invalid(false)
+      {
+      }
+      void operator()(Position)
+      {
+	const Player Turn = PlayerTraits<P>::opponent;
+	assert(state->getTurn() == Turn);
+	if (EffectUtil::isKingInCheck(alt(Turn), *state))
+	{
+	  is_invalid = true;
+	  return;
+	}
+	MoveVector dummy;
+	has_safe_escape
+	  = QuiescenceGenerator<Turn>::escapeByMoveOnly(*state, target, dummy);
       }
     };
     template <bool has_record>
@@ -166,7 +216,9 @@ template <class EvalT>
 template <osl::Player P, osl::Ptype PTYPE> 
 inline
 bool osl::search::QuiescenceSearch<EvalT>::
-generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
+generateAndExamineTakeBack2(MoveVector& moves, 
+			    QuiescenceThreat& threat2, 
+			    QuiescenceThreat& threat1,
 			    int beta1, int beta2, eval_t ev)
 {
   const int first = PtypeTraits<PTYPE>::indexMin;
@@ -178,7 +230,7 @@ generateAndExamineTakeBack2(MoveVector& moves, int& threat2, int& threat1,
       continue;
 
     assert(moves.empty());
-    QuiescenceGenerator<P>::capture(currentState(), target, moves);
+    QuiescenceGenerator<P>::capture(currentState(), target.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
     const bool result
       = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
@@ -197,7 +249,7 @@ inline
 bool osl::search::QuiescenceSearch<EvalT>::
 examineCapture(QuiescenceRecord *record,
 	       int& cur_val, MoveVector& moves, int& alpha, int beta, 
-	       eval_t ev, Piece last_move_piece)
+	       eval_t ev, Piece last_move_piece, int additional_depth)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -216,7 +268,7 @@ examineCapture(QuiescenceRecord *record,
     recordGeneration<has_record>(record, PTYPE, moves);
     return examineMoves<P,has_record,has_record,CAPTURE>
       (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
-       last_move_piece.position());
+       additional_depth, last_move_piece.position());
   }
   return false;
 }
@@ -228,7 +280,7 @@ bool osl::search::QuiescenceSearch<EvalT>::
 examineMoves(QuiescenceRecord *record, int& cur_val, 
 	     const Move *first, const Move *last, 
 	     int& alpha, int beta, eval_t ev,
-	     Position dont_capture)
+	     int additional_depth, Position dont_capture)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -236,8 +288,15 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
   while (first != last)
   {
-    eval_t new_ev = ev;
     const Move move = *first++;
+    if (move_type == CHECK)
+    {
+      if (depth() <= 0
+	  && move.capturePtype() == PTYPE_EMPTY
+	  && ! isMajor(move.ptype()))
+	continue;
+    }
+    eval_t new_ev = ev;
     ApplyMoveOfTurn::doMove(new_ev, state.state(), move);
 
     if (has_dont_capture)
@@ -269,9 +328,10 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     {
       assert(next_sennichite.isNormal());
       typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
-      helper_t helper(result, this, alpha, beta, new_ev, move);
-      SimpleHashRecord *dummy=0;	// TODO: 有効活用
-      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &dummy, helper);
+      helper_t helper(result, this, alpha, beta, new_ev, move, 
+		      additional_depth);
+      SimpleHashRecord *next_record=0;
+      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &next_record, helper);
 
       // root だけ打歩詰を厳密に
       if (base_t::isWinValue(P, result) && (! move.isPass())
@@ -329,12 +389,21 @@ namespace osl
   {
     inline QuiescenceRecord *qallocate(SimpleHashTable& table,
 				       const HashKey& key,
-				       int minusDepthFromRoot)
+				       int minusDepthFromRoot,
+				       SimpleHashRecord **record_ptr)
     {
       assert(minusDepthFromRoot <= 0);
+      assert(record_ptr);
+      if (*record_ptr)
+	return &(*record_ptr)->qrecord;
       SimpleHashRecord *record 
 	= table.allocate(key, minusDepthFromRoot);
-      return record ? &record->qrecord : 0;
+      if (record)
+      {
+	*record_ptr = record;
+	return &record->qrecord;
+      }
+      return 0;
     }
   }
 }
@@ -363,6 +432,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     {      
       const int result = ev.value() + base_t::threatmatePenalty(P);
       assert(checkmate_move.isValid());
+      record->threatmate.setThreatmate(P, checkmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
       return result;
@@ -381,23 +451,29 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 	return record->staticValue();
     }
   }
-  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<PlayerTraits<P>::opponent>
-      (state.state()))
+  Move threatmate_move;
+  if (checkmate::ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>
+      (state.state(), threatmate_move))
   {
     const int result = ev.value() + base_t::threatmatePenalty(P);
     if (has_record)
+    {
+      record->threatmate.setThreatmate(P, threatmate_move);
       record->setStaticValue(QuiescenceRecord::EXACT, result,
 			     QSearchTraits::CheckmateSpecialDepth);
+    }
     return result;
   }
   const int eval_alpha = alpha;
-  const int result = staticValueWithThreat<P>(ev, eval_alpha);
+  QuiescenceThreat threat1, threat2;
+  const int result = staticValueWithThreat<P>(ev, eval_alpha, threat1, threat2);
   if (has_record)
   {
     record->setStaticValue(EvalTraits<P>::betterThan(eval_alpha, result) 
 			   ? QuiescenceRecord::UPPER_BOUND
 			   : QuiescenceRecord::EXACT,
-			   result, depth());
+			   result, depth(),
+			   threat1, threat2);
   }
   return result;
 }
@@ -405,7 +481,8 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-searchInternal(int alpha, int beta, eval_t ev, Move last_move)
+searchInternal(int alpha, int beta, eval_t ev, Move last_move,
+	       int additional_depth)
 {
 #ifdef QSEARCH_DEBUG
   if (depthFromRoot() == 0)
@@ -423,19 +500,23 @@ searchInternal(int alpha, int beta, eval_t ev, Move last_move)
   if (EffectUtil::isKingInCheck(alt(P), state.state()))
     return base_t::winByFoul(P);
 
+  assert(state.hasLastRecord());
   QuiescenceRecord *record
-    = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth);
+    = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth,
+		state.lastRecordPtr());
   int result;
   if (record)
   {
     assert((! record->isVisited()) || state.abort(Move::INVALID()));
     record->setVisited();
-    result = searchMain<P,true>(record, alpha, beta, ev, last_move);
+    result = searchMain<P,true>(record, alpha, beta, ev, last_move,
+				additional_depth);
     record->setVisited(false);
   }
   else
   {
-    result = searchMain<P,false>(0, alpha, beta, ev, last_move);
+    result = searchMain<P,false>(0, alpha, beta, ev, last_move,
+				 additional_depth);
   }
 #ifdef QSEARCH_DEBUG
   QuiescenceLog::node(depth(), alpha, beta, result);
@@ -508,12 +589,12 @@ passValue(int alpha, int beta, eval_t ev)
   const Move pass = Move::PASS(P);
   int result;
   typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
-  helper_t helper(result, this, alpha, beta, ev, pass);
-  SimpleHashRecord *dummy=0;	// TODO: 有効活用
+  helper_t helper(result, this, alpha, beta, ev, pass, 0);
+  SimpleHashRecord *next_record=0;
   const HashKey new_hash = state.currentHash().newHashWithMove(pass);
 
   max_depth -= QSearchPrivateTraits::PassExtraDepth;
-  state.doUndoMoveOrPass<P,helper_t>(new_hash, pass, &dummy, helper);
+  state.doUndoMoveOrPass<P,helper_t>(new_hash, pass, &next_record, helper);
   max_depth += QSearchPrivateTraits::PassExtraDepth;
   
   return result;
@@ -523,7 +604,8 @@ template <class EvalT>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch<EvalT>::
 searchMain(QuiescenceRecord *record, 
-	   int alpha, int beta, eval_t ev, Move last_move)
+	   int alpha, int beta, eval_t ev, Move last_move,
+	   int additional_depth)
 {
 #ifndef NDEBUG
   static stat::Ratio ratio("QSearch: cut");
@@ -531,6 +613,8 @@ searchMain(QuiescenceRecord *record,
   assert((! has_record) || record);
   assert(alpha % 2);
   assert(beta % 2);
+  assert((last_move == state.lastMove()) 
+	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
 
   const Position last_to = last_move.to();
   int cur_val = base_t::winByCheckmate(alt(P));
@@ -591,14 +675,26 @@ searchMain(QuiescenceRecord *record,
   MoveVector moves;
   if (is_king_in_check)
   {
+    if (last_move.isNormal() && last_move.capturePtype() != PTYPE_EMPTY
+	&& unpromote(last_move.capturePtype()) == ROOK
+	&& unpromote(last_move.ptype()) != ROOK)
+      ++additional_depth;
+    else     
+      // 王手でのtakebackの応酬の延長
+      if (state.lastMove(2).isNormal() // hasLastMove(3)を兼ねる
+	  && state.lastMove(3).isNormal()
+	  && state.lastMove(4).isNormal()
+	  && state.lastMove(2).to() == last_move.to()
+	  && state.lastMove(3).to() == last_move.to()
+	  && state.lastMove(4).to() == last_move.to())
+	++additional_depth;
     // 王手がかかっている時はきちんと逃げる
-    // 打歩詰はdrop の王手が無ければ気にしなくて良い
     if (QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::KING_ESCAPE))
     {
       examineMoves<P,has_record,false,KING_ESCAPE>
 	(record, cur_val, &*(record->moves().begin()),&*(record->moves().end()),
-	 alpha, beta, ev);
+	 alpha, beta, ev, additional_depth);
     }
     else
     {
@@ -608,7 +704,8 @@ searchMain(QuiescenceRecord *record,
       recordGeneration<has_record,QuiescenceFlags::Flags>
 	(record, QuiescenceFlags::KING_ESCAPE, moves);
       examineMoves<P,has_record,false,KING_ESCAPE>
-	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev);
+	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev,
+	 additional_depth);
     }
     if (has_record)
     {
@@ -618,18 +715,27 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  if (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>(state.state()))
+  if (checkmate::ImmediateCheckmate::hasCheckmateMove<P>(state.state()))
   {
-    // recordに記録するbest_moveがないけど大丈夫かな．．．
+    // recordにbest_moveを記録するべきか?
     return base_t::winByCheckmate(P);
   }
-  if (depth() <= 0)
+  const Ptype last_capture = last_move.isNormal() 
+    ? last_move.capturePtype() : PTYPE_EMPTY;
+  const Ptype last_ptype = last_move.isNormal() 
+    ? last_move.ptype() : PTYPE_EMPTY;
+  const bool king_escape = (last_ptype == KING) && last_capture == PTYPE_EMPTY;
+  if ((depth() + std::min(additional_depth,2) <= -2)
+      || (depth() <= 0 && additional_depth == 0)
+      || (! king_escape
+	  && ((depth() + additional_depth <= 0)
+	      || (depth() <= 0 && last_capture != PTYPE_EMPTY 
+		  && last_ptype != KING))))
   {
     const int base = takeBackValue<P>(alpha, beta, ev, last_move);
 #ifdef QSEARCH_LAST_CHECK_PENALTY
-    const Move last_move = state.lastMove();
     if ((last_move.ptype() == KING)
-	&& (last_move.capturePtype() == PTYPE_EMPTY))
+	&& (last_capture == PTYPE_EMPTY))
     {
       // 最後の手が王手回避 => ペナルティ
       // 銀くらい取れそう
@@ -639,15 +745,15 @@ searchMain(QuiescenceRecord *record,
     return base;
   }
   // 王手でなければパスを認めるので最初に静的評価値を求める
+  const int static_value
+    = ((depth() <= 0)
+       ? takeBackValue<P>(alpha, beta, ev, last_move)
 #ifdef QSEARCH_REAL_PASS
-  const int static_value 
-    = (((depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
-	&& (! last_move.isPass()))
+       : ((depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
+	  && (! last_move.isPass()))
        ? passValue<P>(alpha, beta, ev)
-       : staticValue<P,has_record>(ev, alpha, record));
-#else
-  const int static_value = staticValue<P,has_record>(ev, alpha, record);
 #endif
+       : staticValue<P,has_record>(ev, alpha, record));
 #ifdef QSEARCH_DEBUG
   QuiescenceLog::staticValue(depth(), static_value);
 #endif
@@ -677,7 +783,8 @@ searchMain(QuiescenceRecord *record,
   {
     state.getBigramKillerMoves(moves);
     if (examineMoves<P,has_record,false,UNKNOWN>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	 additional_depth))
       return cur_val;
     moves.clear();
   }
@@ -691,7 +798,8 @@ searchMain(QuiescenceRecord *record,
       assert(moves.empty());
       moves.push_back(record->bestMove());
       if (examineMoves<P,has_record,false,UNKNOWN>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	   additional_depth))
 	return cur_val;
       moves.clear();
       last_capture_piece = state.state().getPieceOnBoard(record->bestMove().to());
@@ -717,24 +825,27 @@ searchMain(QuiescenceRecord *record,
     record->addKillerMoves(moves);
     
     if (examineMoves<P,has_record,false,UNKNOWN>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	 additional_depth))
       return cur_val;
     // already generated moves
     if (examineMoves<P,has_record,false,UNKNOWN>
-	(record, cur_val, first, last, alpha, beta, ev))
+	(record, cur_val, first, last, alpha, beta, ev, additional_depth))
       return cur_val;
     moves.clear();
   }
-  
+
   // TakeBack 優先
   assert(moves.empty());
   if (((! has_record) || record->moves().empty())
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
-    QuiescenceGenerator<P>::capture(state.state(), last_capture_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), 
+				    last_capture_piece.position(), moves);
     if (examineMoves<P,has_record,false,CAPTURE>
-	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev))
+	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev,
+	 additional_depth))
     {
       if (has_record)
       {
@@ -744,40 +855,76 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
     }
   }
+
+  // 詰めろ防止
+  const bool has_threatmate
+    = has_record 
+      && record->threatmate.isThreatmate(P)
+      && (! QSearchUtil<has_record>::
+	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE));
+  if (has_threatmate)
+  {
+    moves.clear();
+    QuiescenceGenerator<P>::breakThreatmate
+      (state.state(), record->threatmate.threatmateMove(P), moves);
+    recordGeneration<has_record>(record, QuiescenceFlags::BREAK_THREATMATE, 
+				 moves);
+    if (examineMoves<P,has_record,false,KING_ESCAPE>
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	 additional_depth))
+      return cur_val;
+  }
+
   // 取る手
   if (examineCapture<P,ROOK,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
   if (examineCapture<P,BISHOP,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
   if (examineCapture<P,GOLD,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
   if (examineCapture<P,SILVER,has_record>
-      (record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+      (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,KNIGHT,has_record>
-	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
       return cur_val;
     if (examineCapture<P,LANCE,has_record>
-	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
       return cur_val;
   }
 
   // 王手
-  if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
+  const Move last2_move = state.lastMove(2);
+  if ((depth() > 0 || (last2_move.isNormal() 
+		       && last2_move.capturePtype() == ROOK))
+      && ! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
   {
     moves.clear();
-    QuiescenceGenerator<P>::check(state.state(), moves);
+
+    if (has_record)
+      QuiescenceGenerator<P>::check(state.state(), 
+				    record->sendOffPosition<P>(state.state()), 
+				    moves);
+    else
+      QuiescenceGenerator<P>::check(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	 additional_depth))
       return cur_val;
   }
+
+  const Position my_king = state.state().template getKingPosition<P>();
+
+  if (depth() <= 0)
+    goto finish;
+  
   if ((depth() >= QSearchPrivateTraits::AttackPinnedDepth)
       || QSearchUtil<has_record>::moreMoves(record))
   {
@@ -788,16 +935,35 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::attackToPinned(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::PINNED_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	   additional_depth))
 	return cur_val;
     }
   }
 
+  if ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot)
+      || (isMajorBasic(last2_move.capturePtype())
+	  && ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot+2)
+	      || (has_record && record->moves().size() < 4)
+	    ))
+      || QSearchUtil<has_record>::moreMoves(record))
+  {
+    if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::DROP))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::DROP, moves);
+      if (examineMoves<P,has_record,true,OTHER>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
+	   additional_depth))
+	return cur_val;
+    }
+  }
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,PAWN,has_record>
-	(record, cur_val, moves, alpha, beta, ev, last_capture_piece))
+	(record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
       return cur_val;
   }
   if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::PROMOTE))
@@ -806,7 +972,7 @@ searchMain(QuiescenceRecord *record,
     QuiescenceGenerator<P>::promote(state.state(), moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
     if (examineMoves<P,has_record,false,PROMOTE>
-	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
       return cur_val;
   }
   if (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
@@ -818,11 +984,12 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::escapeAll(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
       if (examineMoves<P,has_record,false,ESCAPE>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
   else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	   || (last_move.isDrop() && isMajorBasic(last_move.ptype()))
 	   || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded
@@ -832,11 +999,20 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::escapeFromLastMove(state.state(), last_move, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE, moves);
       if (examineMoves<P,has_record,false,ESCAPE>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot)
+      || (isMajor(last_move.ptype())
+	  && last_move.capturePtype() != PTYPE_EMPTY
+	  && last_to.template canPromote<P>())
+      || (state.state().hasEffectBy(P, last_to)
+	  && (state.state().
+	      template hasEffectByPtype<ROOK>(alt(P), last_to)))
+      || ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot+2)
+	  && ((last2_move.capturePtype()==KNIGHT)
+	      || (last2_move.capturePtype()==LANCE)))
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded
@@ -847,38 +1023,31 @@ searchMain(QuiescenceRecord *record,
       recordGeneration<has_record>(record, QuiescenceFlags::MAJOR_PIECE_ATTACK, 
 				   moves);
       if (examineMoves<P,has_record,true,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
-  if ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot)
-      || ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot+2)
-	  && ((state.lastMove(2).capturePtype() == BISHOP)
-	      || (state.lastMove(2).capturePtype() == ROOK)))
-      || QSearchUtil<has_record>::moreMoves(record))
   {
-    if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::DROP))
+    const QuiescenceRecord *parent 
+      = (state.hasLastRecord(1) && state.lastRecord(1)) 
+      ? &(state.lastRecord(1)->qrecord) : 0;
+    if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
+	|| (last_move.isNormal() && last_move.ptype() == KING
+	    && last_move.capturePtype() != PTYPE_EMPTY)
+	|| (parent && parent->threatmate.isThreatmate(alt(P))
+	    && depthFromRoot() < 2+QSearchPrivateTraits::AttackKing8DepthFromRoot)
+	|| QSearchUtil<has_record>::moreMoves(record))
     {
-      moves.clear();
-      QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
-      recordGeneration<has_record>(record, QuiescenceFlags::DROP, moves);
-      if (examineMoves<P,has_record,true,OTHER>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
-	return cur_val;
-    }
-  }
-  if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
-      || QSearchUtil<has_record>::moreMoves(record))
-  {
-    if (! QSearchUtil<has_record>::isRecorded
-	(record, QuiescenceFlags::KING8_ATTACK))
-    {
-      moves.clear();
-      QuiescenceGenerator<P>::attackKing8(state.state(), moves);
-      recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
-      if (examineMoves<P,has_record,false,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
-	return cur_val;
+      if (! QSearchUtil<has_record>::isRecorded
+	  (record, QuiescenceFlags::KING8_ATTACK))
+      {
+	moves.clear();
+	QuiescenceGenerator<P>::attackKing8(state.state(), moves);
+	recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
+	if (examineMoves<P,has_record,false,ATTACK>
+	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+	  return cur_val;
+      }
     }
   }
   if ((depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
@@ -892,7 +1061,7 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::GOLDSILVER_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
@@ -906,10 +1075,31 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
+  if ((depth() >= QSearchPrivateTraits::UtilizePromotedDepth)
+      || QSearchUtil<has_record>::moreMoves(record))
+  {
+    if (! QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::UTILIZE_PROMOTED)
+	&& last2_move.isNormal())
+    {
+      const Piece last_piece = state.state().getPieceOnBoard(last2_move.to());
+      assert(last_piece.isPiece());
+      if (last_piece.owner() == P)
+      {
+	moves.clear();
+	QuiescenceGenerator<P>::utilizePromoted(state.state(), last_piece, moves);
+	recordGeneration<has_record>(record, QuiescenceFlags::UTILIZE_PROMOTED, moves);
+	if (examineMoves<P,has_record,true,OTHER>
+	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+	  return cur_val;
+      }
+    }
+  }
+  
   if ((depthFromRoot() < QSearchPrivateTraits::AdvanceBishopDepthFromRoot)
       || QSearchUtil<has_record>::moreMoves(record))
   {
@@ -920,10 +1110,27 @@ searchMain(QuiescenceRecord *record,
       QuiescenceGenerator<P>::advanceBishop(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ADVANCE_BISHOP, moves);
       if (examineMoves<P,has_record,true,OTHER>
-	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev))
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
 	return cur_val;
     }
   }
+
+  if (has_threatmate
+      || (! my_king.template canPromote<PlayerTraits<P>::opponent>() //自陣以外
+	  && last2_move.isNormal() && last2_move.ptype() == KING))
+  {				
+    if (! QSearchUtil<has_record>::isRecorded
+	(record, QuiescenceFlags::KING_WALK))
+    {
+      moves.clear();
+      QuiescenceGenerator<P>::kingWalk(state.state(), moves);
+      recordGeneration<has_record>(record, QuiescenceFlags::KING_WALK, moves);
+      if (examineMoves<P,has_record,true,OTHER>
+	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
+	return cur_val;
+    }
+  }
+finish:
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
@@ -1004,8 +1211,9 @@ examineTakeBack(const MoveVector& moves,
 template <class EvalT>
 template <osl::Player P, bool calm_move_only, bool first_normal_move_only>
 bool osl::search::QuiescenceSearch<EvalT>::
-examineTakeBack2(const MoveVector& moves,
-		 int& threat2, int& threat1, int beta1, int beta2, eval_t ev)
+examineTakeBack2(const MoveVector& moves, 
+		 QuiescenceThreat& threat2, QuiescenceThreat& threat1, 
+		 int beta1, int beta2, eval_t ev)
 {
   if (moves.empty())
     return false;
@@ -1014,12 +1222,12 @@ examineTakeBack2(const MoveVector& moves,
   using move_classifier::MoveAdaptor;
   assert(beta1 % 2);
   assert(beta2 % 2);
-  assert(EvalTraits<P>::notLessThan(threat1, threat2));	// threat1 >= threat2
-  assert(EvalTraits<P>::betterThan(beta1, threat1)); // beta1 > threat1
-  assert(EvalTraits<P>::betterThan(beta2, threat2)); // beta2 > threat2
+  assert(EvalTraits<P>::notLessThan(threat1.value, threat2.value));	// threat1 >= threat2
+  assert(EvalTraits<P>::betterThan(beta1, threat1.value)); // beta1 > threat1
+  assert(EvalTraits<P>::betterThan(beta2, threat2.value)); // beta2 > threat2
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
   assert(state.state().getTurn() == P);
-  int best_value = threat2;
+  int best_value = threat2.value;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const Position to = p->to();
@@ -1035,10 +1243,11 @@ examineTakeBack2(const MoveVector& moves,
     if ((! EvalTraits<P>::betterThan(new_ev.value(), best_value))
 	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
       continue;
-    const int beta = EvalTraits<P>::notLessThan(threat1, beta2) ? beta2 : beta1;
+    const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
-    helper_t helper(result, this, threat2+EvalTraits<P>::delta, beta, new_ev, *p);
+    helper_t helper(result, this, 
+		    threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
     state.doUndoMoveLight<P,helper_t>(*p, helper);
 
     // first_normal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
@@ -1049,37 +1258,63 @@ examineTakeBack2(const MoveVector& moves,
     if (EvalTraits<P>::betterThan(result, best_value))
     {
       best_value = result;
-      if (EvalTraits<P>::notLessThan(best_value, threat1))
+      if (EvalTraits<P>::notLessThan(best_value, threat1.value))
       {
 	threat2 = threat1;
-	threat1 = best_value;
-       if (EvalTraits<P>::betterThan(threat1, beta1)
-           || EvalTraits<P>::betterThan(threat2, beta2))
-         return true;
+	threat1 = QuiescenceThreat(best_value, *p);
+	if (EvalTraits<P>::betterThan(threat1.value, beta1)
+	    || EvalTraits<P>::betterThan(threat2.value, beta2))
+	  return true;
       } 
       else 
       {
-	assert(EvalTraits<P>::notLessThan(best_value, threat2));
-	threat2 = best_value;
-	if (EvalTraits<P>::betterThan(threat2, beta2))
+	assert(EvalTraits<P>::notLessThan(best_value, threat2.value));
+	threat2 = QuiescenceThreat(best_value, *p);
+	if (EvalTraits<P>::betterThan(threat2.value, beta2))
 	  return true;
       }
     }
     if (first_normal_move_only)
       break;
   }
-  // 取り返す手でcutしなかった場合
-  if (first_normal_move_only && EvalTraits<P>::betterThan(best_value, threat2)
-      && (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot-1))
+  // 取り返す手でcutしなかった場合:
+  // 逃げられない脅威の評価 (Opponent が逃げる)
+  // 逃げられない場合はthreat1 だけでなくthreat2にもsetする
+  assert(! moves.empty());
+  if (! EvalTraits<P>::betterThan(best_value, threat2.value))
+    return false;
+  const Move threat_move = *moves.begin();
+  if (! first_normal_move_only)
   {
     assert(state.lastMove().isPass());
     state.popPass();
-    bool result = false;
-    // 逃げられない脅威の評価: Opponent が逃げる
-    // threat1 だけでなくthreat2にもsetするところがポイント
-    const Position to = moves.begin()->to();
+    bool cut_by_threat2 = false;
+    // 成る手が防げるか? TODO: 長い利きを近くで止める
+    const Player Opponent = PlayerTraits<P>::opponent;
+    MoveVector moves;
+    move_action::Store store(moves);
+    move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+      (Opponent, state.state(), threat_move.to(), store);
+    if (moves.empty())
+    {
+      threat2 = QuiescenceThreat(best_value, threat_move);
+      if (EvalTraits<P>::betterThan(threat2.value, beta2))
+	cut_by_threat2 = true;
+    }
+    state.pushPass();
+    return cut_by_threat2;
+  }
+  else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
+	   || (unpromote(moves[0].capturePtype()) == ROOK)
+	   || (unpromote(moves[0].capturePtype()) == BISHOP))
+  {
+    assert(state.lastMove().isPass());
+    state.popPass();
+    bool cut_by_threat2 = false;
+    const Position to = threat_move.to();
     const Piece target = state.state().getPieceOnBoard(to);
-    bool tried_escape = false;
+    bool tried_escape
+      = (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot);
 #ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
     if (state.lastMove().isNormal())
     {
@@ -1105,32 +1340,81 @@ examineTakeBack2(const MoveVector& moves,
 	eval_t new_ev = ev;
 	ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
 	int result;
-	typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
-	helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
-			threat2+EvalTraits<P>::delta, new_ev, *p);
-	state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	if (isMajor(p->ptype()))
+	{
+	  typedef QSearchTakeBackOrChase<QuiescenceSearch,Opponent> helper_t;
+	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
+			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
+	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	}
+	else
+	{
+	  typedef QSearchNextTakeBack<QuiescenceSearch,Opponent> helper_t;
+	  helper_t helper(result, this, best_value+EvalTraits<Opponent>::delta, 
+			  threat2.value+EvalTraits<P>::delta, new_ev, *p);
+	  state.doUndoMoveLight<Opponent,helper_t>(*p, helper);
+	}
 	if (EvalTraits<Opponent>::betterThan(result, best_value))
 	{
 	  best_value = result;
-	  if (EvalTraits<Opponent>::notLessThan(result, threat2))
+	  if (EvalTraits<Opponent>::notLessThan(result, threat2.value))
 	    break;
 	}
       }
     }
-    if (EvalTraits<P>::betterThan(best_value, threat2))
+    if (EvalTraits<P>::betterThan(best_value, threat2.value))
     {
-      threat2 = best_value;
-      if (EvalTraits<P>::betterThan(threat2, beta2))
+      threat2 = QuiescenceThreat(best_value, threat_move);
+      if (EvalTraits<P>::betterThan(threat2.value, beta2))
       {
-	result = true;
+	cut_by_threat2 = true;
 	goto finish;
       }
     }
   finish:
     state.pushPass();
-    return result;
+    return cut_by_threat2;
   }
   return false;
+}
+
+template <class EvalT>
+template <osl::Player P>
+int osl::search::QuiescenceSearch<EvalT>::
+takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move)
+{
+  assert(last_move.isNormal());
+  int best_value = takeBackValue<P>(alpha, beta, ev, last_move);
+  if (EvalTraits<P>::betterThan(best_value, beta))
+    return best_value;
+
+  MoveVector moves;
+  QuiescenceGenerator<P>::capture(state.state(), last_move.from(), moves);
+  if (moves.empty())
+    return best_value;
+  SortCaptureMoves::sortByMovingPiece(moves);
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    eval_t new_ev = ev;
+    ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
+
+    typedef QSearchSafeEscape<P> helper_t;
+    helper_t helper(&state.state(), 
+		    state.state().getPieceOnBoard(last_move.to()));
+    state.doUndoMoveLight<P,helper_t>(*p, helper);    
+    if (helper.is_invalid)
+      continue;
+
+    int result = new_ev.value();
+    if (! helper.has_safe_escape)
+      result += new_ev.captureValue(last_move.ptypeO());
+    if (state.state().template hasEffectByPtype<ROOK>(P, p->from()))
+      result += (new_ev.captureValue(newPtypeO(alt(P),PROOK))
+		 - new_ev.captureValue(newPtypeO(alt(P),ROOK)));
+    best_value = EvalTraits<P>::max(result, best_value);
+    break;			// 追撃は一手だけ試す
+  }
+  return best_value;
 }
 
 template <class EvalT>
@@ -1168,7 +1452,8 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
     cur_val = currentValueWithLastThreat(ev, last_move_piece);
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
-    QuiescenceGenerator<P>::capture(state.state(), last_move_piece, moves);
+    QuiescenceGenerator<P>::capture(state.state(), 
+				    last_move_piece.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
   }
   if (EvalTraits<P>::betterThan(cur_val, alpha))
@@ -1189,35 +1474,41 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-staticValueWithThreat(eval_t ev, int alpha)
+staticValueWithThreat(eval_t ev, int alpha, 
+		      QuiescenceThreat& threat1, QuiescenceThreat& threat2)
 {
-  // TODO: threat1 と threat2 の保存
   assert(alpha % 2);
   assert(! EffectUtil::isKingInCheck(P, state.state()));
   const int static_value = ev.value();
   if (EvalTraits<P>::notLessThan(alpha, static_value))
     return static_value;
   const Player O = PlayerTraits<P>::opponent;
+  const int FirstThreat = QSearchTraits::FirstThreat;
+  const int SecondThreat
+    = (depthFromRoot() < QSearchPrivateTraits::EscapeDepthFromRoot)
+    ? 1
+    : QSearchTraits::SecondThreat;
 
   const int o_beta1
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchTraits::FirstThreat*(static_value - alpha))
-       - EvalTraits<O>::delta);
+			  static_value - FirstThreat*(static_value - alpha))
+       - ((FirstThreat % 2) ? 0 : EvalTraits<O>::delta));
   const int o_beta2
     = (EvalTraits<O>::min(base_t::winByCheckmate(O),
-			  static_value - QSearchTraits::SecondThreat*(static_value - alpha))
-       - EvalTraits<O>::delta);
+			  static_value - SecondThreat*(static_value - alpha))
+       - ((SecondThreat % 2) ? 0 : EvalTraits<O>::delta));
 
-  int threat1 = static_value;
-  int threat2 = static_value;
+  threat1.value = static_value;
+  threat2.value = static_value;
   
   assert(state.state().getTurn() == P);
+  const Move last_move = state.lastMove();
   state.pushPass();
 
   assert(! EffectUtil::isKingInCheck(O, state.state()));
 
-  assert(EvalTraits<O>::betterThan(o_beta1, threat1));
-  assert(EvalTraits<O>::betterThan(o_beta2, threat1));
+  assert(EvalTraits<O>::betterThan(o_beta1, threat1.value));
+  assert(EvalTraits<O>::betterThan(o_beta2, threat1.value));
   assert(EvalTraits<O>::notLessThan(o_beta1, o_beta2));
   MoveVector moves;
   if (generateAndExamineTakeBack2<O,ROOK>(moves, threat2, threat1, o_beta1, o_beta2, ev))
@@ -1228,14 +1519,18 @@ staticValueWithThreat(eval_t ev, int alpha)
     goto finish;
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
-  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+  if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+      || (threat2.value == static_value
+	  && last_move.isNormal() 
+	  && (isMajorBasic(last_move.oldPtype())
+	      && (last_move.isDrop() || last_move.isPromote()))))
   {
     if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
     if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
-  // 成る手は飛車と角と歩 または玉の近傍だけ
+  // 成る手は飛車と角と歩 (TODO: 玉の近傍)
   QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
@@ -1243,18 +1538,6 @@ staticValueWithThreat(eval_t ev, int alpha)
   QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
-#if 0
-  moves.clear();
-  QuiescenceGenerator<O>::template promote<SILVER>(state.state(), moves, true);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
-  QuiescenceGenerator<O>::template promote<KNIGHT>(state.state(), moves, true);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
-  QuiescenceGenerator<O>::template promote<LANCE>(state.state(), moves, true);
-  if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-    goto finish;
-#endif
   moves.clear();
   QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
@@ -1280,11 +1563,33 @@ staticValueWithThreat(eval_t ev, int alpha)
 	goto finish;
     }
   }
+  // 手がなさそうな時は、他の成る手も試す
+  if (threat1.value == static_value)
+  {
+    moves.clear();
+    QuiescenceGenerator<O>::template promote<SILVER>(state.state(), moves);
+    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+  }
+  if (threat1.value == static_value)
+  {
+    moves.clear();
+    QuiescenceGenerator<O>::template promote<KNIGHT>(state.state(), moves);
+    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+  }
+  if (threat1.value == static_value)
+  {
+    moves.clear();  
+    QuiescenceGenerator<O>::template promote<LANCE>(state.state(), moves);
+    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+      goto finish;
+  }
 finish:
   state.popPass();
 
-  const int result1 = (static_value - (static_value - threat1)/QSearchTraits::FirstThreat);
-  const int result2 = (static_value - (static_value - threat2)/QSearchTraits::SecondThreat);
+  const int result1 = (static_value - (static_value - threat1.value)/FirstThreat);
+  const int result2 = (static_value - (static_value - threat2.value)/SecondThreat);
 
   const int result = EvalTraits<O>::max(result1, result2) & (~0x1);
   return result;

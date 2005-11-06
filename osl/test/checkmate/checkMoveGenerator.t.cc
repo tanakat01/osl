@@ -103,12 +103,12 @@ void CheckMoveGeneratorTest::testEscape()
     "P3-FU-FU * -KI *  *  *  *  * \n"
     "P4 *  *  *  * +FU *  *  * -FU\n"
     "P5 *  *  * +FU *  *  *  *  * \n"
-    "P6 *  * +FU *  *  * +GI * +FU\n"
-    "P7+FU *  *  *  *  * +KI+FU * \n"
+    "P6 *  * +FU *  *  * +GI-FU+FU\n"
+    "P7+FU *  *  *  *  * +KI-KE * \n"
     "P8 *  *  *  *  * -RY+FU+OU * \n"
     "P9+KY+KE *  *  * -GI-KA+KE+KY\n"
     "P+00FU00FU00KI00KA\n"
-    "P-00FU00FU00FU00FU00FU00KE00GI\n"
+    "P-00FU00FU00FU00FU00FU00GI\n"
     "+\n").getInitialState();
   HashEffectState hState3(state3);
   moves.clear();

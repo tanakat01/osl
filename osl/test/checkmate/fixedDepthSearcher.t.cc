@@ -1,19 +1,16 @@
 /* fixedDepthSearcher.t.cc
- * FixedDepthSearcherのテストのためのコード
- * まだ FixedDepthSearcher はgpshogi本体で使われていないので，
- * コンパイル時間を減らすために，lib以下では実体を宣言していない
- * そのため，テストのためにはtccをincludeする必要があるが，テストの
- * ためのコンパイル時間を減らすために，testAll等からは含まれていないが，
- * 現時点では削除の予定はないファイル
  */
+#include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/checkmate/fixedDepthSearcher.tcc"
-
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
+#include <fstream>
 
 using namespace osl;
 using namespace osl::checkmate;
+extern bool isShortTest;
 
 class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture 
 {
@@ -21,12 +18,22 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   // ここに(テストのための)メソッドを列挙する．
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
+  CPPUNIT_TEST(testThree);
+  CPPUNIT_TEST(testProofPieces);
   CPPUNIT_TEST(testSuicide);
+  CPPUNIT_TEST(testCheckInCheck);
+  CPPUNIT_TEST(testCheckFiles);
+  CPPUNIT_TEST(testNoCheckFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testZero();
   void testOne();
+  void testThree();
+  void testProofPieces();
   void testSuicide();
+  void testCheckInCheck();
+  void testCheckFiles();
+  void testNoCheckFiles();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateFixedDepthSearcherTest);
@@ -34,228 +41,457 @@ CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateFixedDepthSearcherTest);
 void CheckmateFixedDepthSearcherTest::testZero()
 {
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -KE-OU\n"
-      "P2 *  *  *  *  *  *  *  *  * \n"
-      "P3 *  *  *  *  *  *  * +TO-FU\n"
-      "P4 *  *  *  *  *  * +RY *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU00FU\n"
-      "P-00AL\n"
-      "+\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -KE-OU\n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  * +TO-FU\n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,3),pdp);
-    CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -KE * \n"
-      "P2 *  *  *  *  *  *  * -OU * \n"
-      "P3 *  *  *  *  *  * +FU+TO-FU\n"
-      "P4 *  *  *  *  *  * +RY *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU\n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -KE * \n"
+			   "P2 *  *  *  *  *  *  * -OU * \n"
+			   "P3 *  *  *  *  *  * +FU+TO-FU\n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,
-			  PTYPE_EMPTY,false,BLACK);
+		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
-    CPPUNIT_ASSERT_EQUAL(1,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -KE-OU\n"
-      "P2 *  *  *  *  *  *  *  * +FU\n"
-      "P3 *  *  *  *  *  * +FU+TO-FU\n"
-      "P4 *  *  *  *  *  * +RY *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU\n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -KE-OU\n"
+			   "P2 *  *  *  *  *  *  *  * +FU\n"
+			   "P3 *  *  *  *  *  * +FU+TO-FU\n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(1,2),PAWN,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckmate,pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),pdp);
   }
 }
 
 void CheckmateFixedDepthSearcherTest::testOne()
 {
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -KE-OU\n"
-      "P2 *  *  *  *  *  *  *  *  * \n"
-      "P3 *  *  *  *  *  *  * +TO-FU\n"
-      "P4 *  *  *  *  *  * +RY *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU00FU\n"
-      "P-00AL\n"
-      "+\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -KE-OU\n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  * +TO-FU\n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(4,searcher.getCount());
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -KE * \n"
-      "P2 *  *  *  *  *  *  * -OU * \n"
-      "P3 *  *  *  *  *  * +TO * -FU\n"
-      "P4 *  *  *  *  *  * +RY *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU\n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -KE * \n"
+			   "P2 *  *  *  *  *  *  * -OU * \n"
+			   "P3 *  *  *  *  *  * +TO * -FU\n"
+			   "P4 *  *  *  *  *  * +RY *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(2,4),Position(3,3),PPAWN,
-			  PTYPE_EMPTY,false,BLACK);
+		       PTYPE_EMPTY,false,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,1);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(5,searcher.getCount());
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  *  *  * \n"
-      "P2 *  *  *  *  *  *  * -FU-FU\n"
-      "P3 *  *  *  *  *  *  * -KE-OU\n"
-      "P4 *  *  *  *  *  *  *  *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  * +KE+KE\n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU\n"
-      "P-00AL\n"
-      "+\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  * -FU-FU\n"
+			   "P3 *  *  *  *  *  *  * -KE-OU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  * +KE+KE\n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1);
-    CPPUNIT_ASSERT_EQUAL(PawnCheckmate,pdp);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),pdp);
   }
+}
+
+void CheckmateFixedDepthSearcherTest::testThree()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE+GI *  *  *  *  * -KY\n"
+			   "P2-OU-KE-GI * -KI *  *  *  * \n"
+			   "P3 * -FU+GI *  *  * +TO * -FU\n"
+			   "P4+FU * -FU-GI-HI *  *  *  * \n"
+			   "P5 *  *  *  *  *  * -KA *  * \n"
+			   "P6 *  * +FU+FU-FU *  *  *  * \n"
+			   "P7+KE+FU+KA+KI *  *  *  * +FU\n"
+			   "P8 *  * +OU *  * +KI *  *  * \n"
+			   "P9+KY *  *  * +FU *  * +KE+KY\n"
+			   "P+00HI00FU00FU00FU00FU00FU\n"
+			   "P-00KI00FU00FU\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT(best_move == Move(Position(9,4),Position(9,3),PPAWN,PTYPE_EMPTY,true,BLACK) ||
+		   best_move == Move(Position(7,1),Position(8,2),PSILVER,KNIGHT,true,BLACK));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -OU *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI00KI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+  }  
+}
+
+void CheckmateFixedDepthSearcherTest::testProofPieces()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  * -OU *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * +FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00KI00KI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,0,0,2,0,0,0), pieces);
+  }  
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -OU * \n"
+			   "P2 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  * +RY *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8+KI+KI+KI+KI *  *  *  *  * \n"
+			   "P9+HI * +OU *  *  *  *  *  * \n"
+			   "P-00FU\n"
+			   "P+00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(2, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(4,4),Position(4,1),PROOK,PTYPE_EMPTY,
+			      false,BLACK), 
+			 best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,4,4,4,0,2,0,0), pieces);
+  }  
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  * -OU-GI\n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  * -FU-KE-FU\n"
+			   "P5 *  *  *  *  * +KE *  *  * \n"
+			   "P6+KA *  *  *  *  *  *  *  * \n"
+			   "P7+KA *  *  *  *  *  *  *  * \n"
+			   "P8+GI+GI+GI *  *  *  *  *  * \n"
+			   "P9+HI+OU *  *  *  *  *  *  * \n"
+			   "P-00FU\n"
+			   "P+00AL\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    PieceStand pieces;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(3, best_move, pieces);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::Checkmate(), pdp);
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,3),GOLD,BLACK), best_move);
+    CPPUNIT_ASSERT_EQUAL(PieceStand(0,0,1,0,2,0,0,0), pieces);
+  }  
 }
 
 void CheckmateFixedDepthSearcherTest::testSuicide()
 {
   {
     // 逃げるつもりが逃げていない手は生成しない
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  * +KI+KI-OU\n"
-      "P2 *  *  *  *  *  *  * -KI * \n"
-      "P3 *  *  *  *  *  *  *  * +FU\n"
-      "P4 *  *  *  *  * +KA *  *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU00FU\n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  * +KI+KI-OU\n"
+			   "P2 *  *  *  *  *  *  * -KI * \n"
+			   "P3 *  *  *  *  *  *  *  * +FU\n"
+			   "P4 *  *  *  *  * +KA *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(2,1),GOLD,BLACK);
-    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
+    ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,/*0*/1);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
   {
     // 逃げるつもりが逃げていない手は生成しない
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  * +KI+HI-OU * \n"
-      "P2 *  *  *  *  *  * -FU-FU-FU\n"
-      "P3 *  *  *  *  *  *  *  *  * \n"
-      "P4 *  *  *  *  *  *  *  *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  * +OU *  *  *  *  *  * \n"
-      "P+00FU00FU\n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  * +KI+HI-OU * \n"
+			   "P2 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  * +OU *  *  *  *  *  * \n"
+			   "P+00FU00FU\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
     FixedDepthSearcher searcher(state);
     Move lastMove=Move(Position(3,1),ROOK,BLACK);
     ProofDisproof pdp=searcher.hasEscapeMove<BLACK>(lastMove,0);
-    CPPUNIT_ASSERT_EQUAL(NoEscape,pdp);
+    CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
   {
     // openな自殺手
-    SimpleState sstate=CsaString(
-      "P1 *  *  *  *  *  *  * -OU-KA\n"
-      "P2 *  *  *  *  *  *  *  *  * \n"
-      "P3 *  *  *  *  *  * +KI *  * \n"
-      "P4 *  *  *  *  * +OU *  *  * \n"
-      "P5 *  *  *  *  *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  *  *  *  *  *  *  *  * \n"
-      "P-00AL\n"
-      "+\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  *  *  *  * -OU-KA\n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  * +KI *  * \n"
+			   "P4 *  *  *  *  * +OU *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // ProofDisproof(1,1)
-    // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,2),pdp);
-    pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(2,1),pdp);
-    // 最終レベルでは王が動くものしか調べない
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,1),pdp);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
+    pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
     // 王が動く自殺手
-    SimpleState sstate=CsaString(
-      "P1 *  *  * -KY * -KY * -OU * \n"
-      "P2 *  *  *  *  *  *  *  *  * \n"
-      "P3 *  *  *  *  *  *  *  *  * \n"
-      "P4 *  *  *  * +OU *  *  *  * \n"
-      "P5 *  *  * +KA *  *  *  *  * \n"
-      "P6 *  *  *  *  *  *  *  *  * \n"
-      "P7 *  *  *  *  *  *  *  *  * \n"
-      "P8 *  *  *  *  *  *  *  *  * \n"
-      "P9 *  *  *  *  *  *  *  *  * \n"
-      "P-00AL\n"
-      "-\n").getInitialState();
-    SimpleState state(sstate);
+    NumEffectState state(CsaString(
+			   "P1 *  *  * -KY * -KY * -OU * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +OU *  *  *  * \n"
+			   "P5 *  *  * +KA *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
     FixedDepthSearcher searcher(state);
-    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0);
-    // ProofDisproof(1,2)
-    // が正しいが，仕様により以下のようになるはず．
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(1,6),pdp);
-    pdp=searcher.hasCheckmateMove<BLACK>(1);
-    //    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4+7+7+7+1+1,2),pdp);
-    CPPUNIT_ASSERT_EQUAL(ProofDisproof(4,2),pdp);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
+    pdp=searcher.hasCheckmateMove<BLACK>(1, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
 }
+
+void CheckmateFixedDepthSearcherTest::testCheckInCheck()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  *  * +GI *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6-HI-HI-KA-KA *  *  *  * +KY\n"
+			   "P7-FU-GI * +GI *  *  *  * +KY\n"
+			   "P8 * -FU *  *  *  *  *  * +KY\n"
+			   "P9+OU * +FU+FU+FU+FU+FU * +KY\n"
+			   "P+00KI00KI00GI00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			   "P-00KI00KI00KE00KE00KE00KE\n"
+			   "-\n").getInitialState());
+    // 98金の一手詰ではあるけど
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<WHITE>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
+
+    pdp=searcher.hasCheckmateMove<WHITE>(1, best_move);
+    CPPUNIT_ASSERT(pdp.isCheckmateFail());
+  }
+}
+
+int checkCount;
+int checkCounts[20];
+static void testCheckFile(std::string const& fileName)
+{
+  checkCount++;
+  Record rec=CsaFile(fileName).getRecord();
+  vector<osl::Move> dummy=rec.getMoves();
+  SimpleState sstate=rec.getInitialState();
+
+  NumEffectState state(sstate);
+  FixedDepthSearcher searcher(state);
+  Move best_move;
+  ProofDisproof pdp;
+  for(int i=0;i<=8;i++){
+    if(state.getTurn()==BLACK)
+      pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
+    else
+      pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateFail() ||
+		   (std::cerr << std::endl << best_move << std::endl <<
+		    state << std::endl,0));
+    if(pdp.isCheckmateSuccess()){
+      checkCounts[i]++;
+    }
+  }
+}
+void CheckmateFixedDepthSearcherTest::testCheckFiles()
+{
+  std::ifstream ifs(OSL_DATADIR "kisenCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=500;
+  if (isShortTest)
+    count=2;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << "testCheckFile: " << fileName << " ";
+    testCheckFile(OSL_DATADIR "kisenCheckProblems/" + fileName);
+  }
+  if(!isShortTest){
+    std::cerr << std::endl << "checkCount=" << checkCount << std::endl;
+    for(i=0;i<=8;i++){
+      std::cerr  << "checkCounts[" << i << "]=" << checkCounts[i] << std::endl;
+    }
+  }
+}
+
+int noCheckCount;
+int noCheckCounts[20];
+static void testNoCheckFile(std::string const& fileName)
+{
+  noCheckCount++;
+  Record rec=CsaFile(fileName).getRecord();
+  vector<osl::Move> dummy=rec.getMoves();
+  SimpleState sstate=rec.getInitialState();
+
+  NumEffectState state(sstate);
+  FixedDepthSearcher searcher(state);
+  Move best_move;
+  ProofDisproof pdp;
+  for(int i=0;i<=8;i++){
+    if(state.getTurn()==BLACK)
+      pdp=searcher.hasCheckmateMove<BLACK>(i, best_move);
+    else
+      pdp=searcher.hasCheckmateMove<WHITE>(i, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() ||
+		   (std::cerr << std::endl << best_move << std::endl <<
+		    state << std::endl,0));
+    if(pdp.isCheckmateFail()){
+      noCheckCounts[i]++;
+    }
+  }
+}
+void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
+{
+  std::ifstream ifs(OSL_DATADIR "kisenNoCheckProblems/FILES");
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=500;
+  if (isShortTest)
+    count=2;
+  std::string fileName;
+  while((ifs >> fileName) && (++i<count)) {
+    if(fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << "testNoCheckFile: " << fileName << " ";
+    testNoCheckFile(OSL_DATADIR "kisenNoCheckProblems/" + fileName);
+  }
+  if(!isShortTest){
+    std::cerr << std::endl << "noCheckCount=" << noCheckCount << std::endl;
+    for(i=0;i<=8;i++){
+      std::cerr  << "noCheckCounts[" << i << "]=" << noCheckCounts[i] << std::endl;
+    }
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

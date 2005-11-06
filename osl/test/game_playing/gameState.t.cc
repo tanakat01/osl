@@ -8,6 +8,7 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
+#include <iostream>
 
 using namespace osl;
 using namespace game_playing;

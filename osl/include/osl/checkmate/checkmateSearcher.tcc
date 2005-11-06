@@ -149,7 +149,10 @@ setUpAttackNode(CheckHashRecord *record)
   check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
 #endif  
   Move check_move;
-  if ((! EffectUtil::isKingInCheck(P, *state))
+  const bool in_check = EffectUtil::isKingInCheck(P, *state);
+  if (in_check)
+    record->updateBestResultInSolvedAttack(ProofDisproof::PawnCheckmate());
+  if ((! in_check)
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
   {
     CheckMove best_move(check_move);
@@ -180,7 +183,9 @@ setUpAttackNode(CheckHashRecord *record)
   {
     record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						   record->stand(alt(P))));
-    record->propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
+    record->propagateNoCheckmate<P>(in_check 
+				    ? ProofDisproof::PawnCheckmate()
+				    : ProofDisproof::NoCheckmate());
     return true; // 不詰み
   }
   return false;

@@ -2,23 +2,15 @@
  */
 #include "osl/category/escape.h"
 #include "osl/category/probTable.tcc"
+#include "osl/category/moveEvaluation.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/eval/pieceEval.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/state/simpleState.tcc"
 #include <string>
 
-namespace osl
-{
-  namespace category
-  {
-    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, ImmediateEscape);
-    template <Ptype PTYPE>
-    DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
-  }
-}
 
 
 struct osl::category::EscapeCommon::Generator
@@ -53,8 +45,7 @@ struct osl::category::EscapeCommon::Generator
 	  generateMoves(*state, p, attacker, store);
       for (size_t i=0; i<moves.size(); ++i)
       {
-	const int diff = PieceEval::
-	  computeDiffAfterMoveForRP(*state, moves[i]);
+	const int diff = MoveEvaluation::evalLight(*state, moves[i]);
 	const bool supported 
 	  = state->hasEffectBy(myself, p.position());
 	const size_t index = 
@@ -71,13 +62,6 @@ struct osl::category::EscapeCommon::Generator
   }
 };
 
-template struct osl::category::Escape<osl::ROOK>;
-template struct osl::category::Escape<osl::BISHOP>;
-template struct osl::category::Escape<osl::GOLD>;
-template struct osl::category::Escape<osl::SILVER>;
-template struct osl::category::Escape<osl::KNIGHT>;
-template struct osl::category::Escape<osl::LANCE>;
-template struct osl::category::Escape<osl::PAWN>;
 
 
 template <osl::Ptype PTYPE>
@@ -139,8 +123,7 @@ doAction(Piece attacker, Position pos)
       generateMoves(*state, p,state->getPieceAt(attackFrom), store);
     for (size_t i=0; i<moves.size(); ++i)
     {
-      const int diff = PieceEval::
-	computeDiffAfterMoveForRP(*state, moves[i]);
+      const int diff = MoveEvaluation::evalLight(*state, moves[i]);
       const bool supported 
 	= state->hasEffectBy(state->getTurn(), attackFrom);
       const size_t index = 
@@ -176,6 +159,22 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   generate(env, out, 0);
 }
+namespace osl
+{
+  namespace category
+  {
+    DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, ImmediateEscape);
+    template <Ptype PTYPE>
+    DEF_CATEGORY_TABLE_IP(PtypeValueTable, Escape<PTYPE>);
+  }
+}
+template struct osl::category::Escape<osl::ROOK>;
+template struct osl::category::Escape<osl::BISHOP>;
+template struct osl::category::Escape<osl::GOLD>;
+template struct osl::category::Escape<osl::SILVER>;
+template struct osl::category::Escape<osl::KNIGHT>;
+template struct osl::category::Escape<osl::LANCE>;
+template struct osl::category::Escape<osl::PAWN>;
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

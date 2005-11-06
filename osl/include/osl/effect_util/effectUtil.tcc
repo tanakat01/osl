@@ -184,6 +184,41 @@ findEffect(Player P, const EffectState& state, Position target,
   forEachEffect(P, state, target, store);
 }
 
+template<osl::Player P>
+bool
+osl::effect_util::EffectUtil::isOpenAttackMove(const SimpleState& state, Position target,Position from, Position to)
+{
+  assert(P==state.getTurn());
+  assert(!from.isPieceStand());
+  assert(!target.isPieceStand());
+  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(target,from));
+  if(offset.zero() ||
+     offset==Board_Table.getShortOffsetNotKnight(Offset32(target,to)))
+    return false;
+  if(!state.isEmptyBetween(from,target,offset,false)) return false;
+  Position pos=from;
+  Piece p;
+  for(pos-=offset;(p=state.getPieceAt(pos)).isEmpty();pos-=offset){
+    assert(pos.isOnBoard());
+  }
+  if (!p.isOnBoardByOwner<P>())
+    return false;
+  return Ptype_Table.getEffect(p.ptypeO(),pos,target).hasEffect();
+}
+
+template<osl::Player P>
+bool
+osl::effect_util::EffectUtil::isAddEffectMove(const SimpleState& state, Position target,Move move)
+{
+  assert(P==state.getTurn());
+  assert(P==move.player());
+  PtypeO ptypeo=move.ptypeO();
+  Position to=move.to();
+  if(state.hasEffectFromTo(ptypeo,to,target)) return true;
+  if(isOpenAttackMove<P>(state,target,move.from(),move.to())) return true;
+  return false;
+}
+
 #endif /* _EFFECTUTIL_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -4,6 +4,7 @@
 
 osl::MoveStack::MoveStack()
 {
+  data.reserve(16);
   clear();
 }
 
@@ -18,7 +19,7 @@ void osl::MoveStack::dump(size_t last_n) const
 {
   const size_t start = (last_n == 0) ? 0 : size() - last_n;
   std::cerr << "move stack";
-  MoveVector::const_iterator p=data.begin();
+  vector_t::const_iterator p=data.begin();
   ++p;				// skip first element, pass
   for (size_t i=0; p!=data.end(); ++p, ++i)
   {

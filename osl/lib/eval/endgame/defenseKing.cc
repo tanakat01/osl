@@ -90,8 +90,14 @@ Table::Table()
 	const int ptype_value
 	  = Ptype_Eval_Table.value(newPtypeO(BLACK,ptype));
 	// 持駒
-	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value + ((basic_type == ROOK || basic_type == BISHOP) ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) : 0);
-	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value - ((basic_type == ROOK || basic_type == BISHOP) ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) : 0);
+	const int stand_bonus
+	  = (isMajorBasic(basic_type) 
+	     ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) 
+	     : 0);
+	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value
+	  + stand_bonus;
+	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value 
+	  - stand_bonus;
 	// 盤上
 	if (basic_type == KING)
 	{
@@ -112,7 +118,7 @@ Table::Table()
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
 	    const Position defender(defense_x, defense_y);
-	    if ((basic_type == ROOK) || (basic_type == BISHOP))
+	    if (isMajorBasic(basic_type))
 	    {
 	      // 大駒はとりあえずそのまま 
 	      valueOf(king, BLACK, defender, ptype) = ptype_value;

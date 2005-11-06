@@ -14,9 +14,9 @@
 #include "osl/move_action/checkFilter.h"
 #include "osl/move_classifier/check.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/container/moveVector.h"
 #include <cassert>
-#include <iostream>
 
 // TODO: 専用の move_action を作って高速化する
 
@@ -77,9 +77,7 @@ CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList
       // 自殺手はfilter済み
       // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
       // たまたま正しく動くはず
-      check_assert((SafeMove<P>::
-		    isMember(state, ptype, from, to)
-		    || (std::cerr << moves[i] <<"\n", 0)));
+      check_assert(SafeMove<P>::isMember(state, ptype, from, to));
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
@@ -160,10 +158,12 @@ void osl::checkmate::
 CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList& out,
 				      Move last_move)
 {
+  using namespace move_classifier;
+  const Player Defense = PlayerTraits<P>::opponent;
   MoveVector moves;
   {
     move_action::Store store(moves);
-    move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
+    move_generator::Escape<Defense,NumEffectState,move_action::Store>::
       generateKingEscape(state, last_move, store);
   }
   assert(out.empty());
@@ -181,6 +181,8 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
     const Ptype ptype = m.ptype();
     if (from.isPieceStand())
     {
+      if (PawnDropCheckmate<Defense>::isMember(state, ptype, from, to))
+	continue;		// 受け方の打歩詰め王手
 #ifdef DELAY_INTERPOSE
       if (((ptype != cheapest)
 	   && (ptype != secondCheapest))
@@ -191,9 +193,8 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
     }
     else 
     {  
-      if (! move_classifier::SafeMove<PlayerTraits<P>::opponent>
-	  ::isMember(state, ptype, from, to))
-	continue;
+      assert(move_classifier::SafeMove<PlayerTraits<P>::opponent>
+	     ::isMember(state, ptype, from, to));
 #ifdef DELAY_INTERPOSE
       if ((ptype != KING)
 	  && (m.capturePtype() == PTYPE_EMPTY)

@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/sameBoardList.h"
 #include "osl/checkmate/twinTable.h"
+#include "osl/checkmate/visitedCounter.h"
 #include "osl/hash/hashKey.h"
 #include <boost/scoped_array.hpp>
 #include <cassert>
@@ -23,7 +24,7 @@ namespace osl
      * - bucket の先頭に要素を一つ配置しているところが普通のchain hash と違う
      * - 類似局面を利用するために、まず盤上の駒で分類し、次に持駒で分類する
      */
-    class ArrayCheckHashTable : public TwinTableHolder
+    class ArrayCheckHashTable : public TwinTableHolder, public VisitedCounter
     {
       struct BoardEntry
       {

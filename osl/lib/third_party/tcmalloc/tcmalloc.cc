@@ -342,7 +342,8 @@ class PageHeapAllocator {
       if (free_avail_ < kAlignedSize) {
         // Need more room
         free_area_ = reinterpret_cast<char*>(MetaDataAlloc(kAllocIncrement));
-        if (free_area_ == NULL) abort();
+        if (free_area_ == NULL) // abort();
+	    std::__throw_bad_alloc();
         free_avail_ = kAllocIncrement;
       }
       result = free_area_;

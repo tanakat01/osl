@@ -2,10 +2,11 @@
  */
 #include "osl/category/addEffect.h"
 #include "osl/category/probTable.tcc"
+#include "osl/category/moveEvaluation.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/eval/pieceEval.h"
 
 namespace osl
 {
@@ -33,8 +34,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int *indices)
 
   for (size_t i=0; i<moves.size(); ++i)
   {
-    const int pieceValue = PieceEval::
-      computeDiffAfterMoveForRP(*env.state, moves[i]);
+    const int pieceValue = MoveEvaluation::evalLight(*env.state, moves[i]);
     if (pieceValue < pieceValueLimit)
       continue;
     const bool supported 

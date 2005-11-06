@@ -36,9 +36,9 @@ namespace osl
       KillerMoveTable killer_moves;
       BigramKillerMove bigram_killers;
       int root_depth;
+      RecordStack record_stack;
     protected:
       RepetitionCounter repetition_counter;
-      RecordStack record_stack;
       /**
        * 値によっては探索中止
        */
@@ -66,8 +66,30 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      virtual void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
+      virtual void setState(const NumEffectState& s);
       void setHistory(const MoveStack& h);
+      bool hasLastRecord(unsigned int n=0) const
+      {
+	return record_stack.hasLastRecord(n);
+      }
+      SimpleHashRecord** lastRecordPtr(unsigned int n=0) 
+      {
+	return record_stack.lastRecordPtr(n); 
+      }
+      SimpleHashRecord* lastRecord(unsigned int n=0) 
+      {
+	return *lastRecordPtr(n); 
+      }
+      SimpleHashRecord *rootRecord()
+      {
+	assert(! record_stack.empty());
+	return *record_stack.lastRecordPtr(record_stack.size()-1);
+      }
+      void setRootRecord(SimpleHashRecord *root)
+      {
+	assert(! record_stack.empty());
+	*record_stack.lastRecordPtr(record_stack.size()-1) = root; 
+      }
 
       // killer move
       void setKillerMove(Move best_move)
@@ -187,6 +209,7 @@ namespace osl
       }
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
       const MoveStack& history() const { return move_history; }
+      const RecordStack& recordHistory() const { return record_stack; }
       const PathEncoding& path() const { return current_path; }
       const NumEffectState& state() const { return current_state; }
       const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
@@ -281,7 +304,7 @@ namespace osl
       SearchState(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState();
 
-      void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
+      void setState(const NumEffectState& s);
       
       int curLimit() const { return cur_limit; }
 

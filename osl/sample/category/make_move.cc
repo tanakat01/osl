@@ -83,6 +83,7 @@ void testFile(const char *filename)
   MoveStack history;
   CategoryEnv env(&state, limit, &history);
 
+  testState(env);
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move move = moves[i];

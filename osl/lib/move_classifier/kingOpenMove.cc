@@ -1,11 +1,5 @@
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/state/simpleState.h"
-namespace osl
-{
-  // explicit template instantiation
-  template struct move_classifier::KingOpenMove<BLACK>;
-  template struct move_classifier::KingOpenMove<WHITE>;
-}
 
 template <osl::Player P>
 template <bool hasException>
@@ -63,6 +57,12 @@ isMember(const SimpleState& state, Ptype ptype,Position from,
 	 Position to, Position exceptFor)
 {
   return isMember<true>(state, ptype, from, to, exceptFor);
+}
+namespace osl
+{
+  // explicit template instantiation
+  template struct move_classifier::KingOpenMove<BLACK>;
+  template struct move_classifier::KingOpenMove<WHITE>;
 }
 
 // ;;; Local Variables:

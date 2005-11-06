@@ -158,10 +158,11 @@ static void testFile(std::string const& fileName)
   }
   if (! isShortTest)
   {
-    std::cout << "average order " << orderAverage.getAverage() << "\n";
+    std::cout << fileName 
+	      << " average order " << orderAverage.getAverage() << "\n";
     stat.show(std::cout);
   }
-  CPPUNIT_ASSERT(orderAverage.getAverage() < 20);
+  CPPUNIT_ASSERT(orderAverage.getAverage() < 21);
 }
 
 void StandardMoveGeneratorTest::testCover()

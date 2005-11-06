@@ -15,7 +15,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCheck);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testEscapeFromLastMove);
-  CPPUNIT_TEST(testEscapeFromLastMove);
+  CPPUNIT_TEST(testEscapeByMoveOnly);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testEscapeKing);
   CPPUNIT_TEST(testEscapeKingInTakeBack);
@@ -24,6 +24,8 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackMajorPiece);
   CPPUNIT_TEST(testAttackGoldWithPawn);
   CPPUNIT_TEST(testAddLance);
+  CPPUNIT_TEST(testUtilizePromoted);
+  CPPUNIT_TEST(testBreakThreatmate);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testPromote();
@@ -31,6 +33,7 @@ public:
   void testEscapeFromLastMove();
   void testEscapeKing();
   void testEscapeKingInTakeBack();
+  void testEscapeByMoveOnly();
   void testOpenCheck();
   void testCheck();
   void testAdvanceBishop();
@@ -38,6 +41,8 @@ public:
   void testAttackMajorPiece();
   void testAttackGoldWithPawn();
   void testAddLance();
+  void testUtilizePromoted();
+  void testBreakThreatmate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(QuiescenceGeneratorTest);
@@ -143,6 +148,25 @@ void QuiescenceGeneratorTest::testEscapeFromLastMove()
     QuiescenceGenerator<BLACK>::escapeFromLastMove(state, last_move, moves);
     const Move m56fu(Position(5,6),PAWN,BLACK);
     CPPUNIT_ASSERT(moves.isMember(m56fu)); 
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  * -KI * -KE-KY\n"
+			   "P2 *  * -HI * -KI * -GI+KA * \n"
+			   "P3-FU *  * -FU * -FU *  *  * \n"
+			   "P4 *  *  *  * -FU * -FU-OU-FU\n"
+			   "P5 * -FU-GI+FU *  *  * -FU * \n"
+			   "P6 *  *  *  *  * +FU+FU * +FU\n"
+			   "P7+FU+FU+GI * +FU+KI+KE *  * \n"
+			   "P8 *  *  * +HI *  * +GI *  * \n"
+			   "P9+KY+KE *  *  * +KI+OU * +KY\n"
+			   "P-00KA00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Move last_move(Position(2,2),BISHOP,BLACK);
+    QuiescenceGenerator<WHITE>::escapeFromLastMove(state, last_move, moves);
+    const Move m33ka(Position(3,3),BISHOP,WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m33ka)); 
   }
 }
 
@@ -456,6 +480,45 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
     const Move m62gi(Position(6,2), SILVER, WHITE);
     CPPUNIT_ASSERT(moves.isMember(m62gi));
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE *  *  *  *  *  * -KY\n"
+			   "P2-KY-GI-GI * -KI *  *  * -HI\n"
+			   "P3-FU * -FU * -FU *  * -FU * \n"
+			   "P4 * +FU *  *  * +UM *  * -FU\n"
+			   "P5 *  *  * -FU *  *  *  *  * \n"
+			   "P6+FU * +FU *  *  *  * +FU * \n"
+			   "P7 * +GI+GI+FU * -TO+FU * +FU\n"
+			   "P8 * +OU+KI+KI *  *  *  *  * \n"
+			   "P9+KY+KE+HI *  *  *  * +KE-UM\n"
+			   "P+00KI00FU00FU00FU\n"
+			   "P-00KE00KY00FU\n"
+			   "+\n").getInitialState());
+    // 上に逃げられる
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    CPPUNIT_ASSERT(moves.empty());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE *  *  *  * +UM * -KY\n"
+			   "P2-KY-GI-GI * -KI *  *  * -HI\n"
+			   "P3-FU * -FU * -FU *  * -FU-FU\n"
+			   "P4 * +FU *  *  *  *  *  *  * \n"
+			   "P5 *  *  * -FU *  *  *  *  * \n"
+			   "P6+FU * +FU *  *  *  * +FU * \n"
+			   "P7 * +GI+GI+FU * -TO+FU * +FU\n"
+			   "P8 * +OU+KI+KI *  *  *  *  * \n"
+			   "P9+KY+KE+HI *  *  *  * +KE-UM\n"
+			   "P+00KI00FU00FU00FU\n"
+			   "P-00KE00KY00FU\n"
+			   "+\n").getInitialState());
+    // 仕留められる
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    const Move m22ki(Position(2,2), GOLD, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m22ki));
+  }
 }
 
 void QuiescenceGeneratorTest::testAttackGoldWithPawn()
@@ -503,6 +566,179 @@ void QuiescenceGeneratorTest::testAddLance()
     CPPUNIT_ASSERT_EQUAL((size_t)4, moves.size());
   }
 }
+
+void QuiescenceGeneratorTest::testUtilizePromoted()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU * +NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +HI+FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU * +NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU+HI * +FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  * -KI-KE-OU\n"
+			   "P2 *  *  *  * -HI *  * -GI-KY\n"
+			   "P3-FU-KE+NK-FU * -FU-KA-FU-FU\n"
+			   "P4 * -FU * -KI-FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6+FU * +HI+FU *  *  *  *  * \n"
+			   "P7 * +FU * +GI+FU+FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +KI * +OU *  * \n"
+			   "P9+KY *  *  *  * +KI+GI+KE+KY\n"
+			   "P+00GI00FU00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(7,3));
+    QuiescenceGenerator<BLACK>::utilizePromoted(state, target, moves);
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
+  }
+}
+
+void QuiescenceGeneratorTest::testEscapeByMoveOnly()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+			   "P2 *  *  * -GI-KI * -GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  *  * -FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 * -HI+FU+FU *  *  *  *  * \n"
+			   "P7+FU+KY * +KI+FU+FU+FU+FU+FU\n"
+			   "P8 * +GI+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,6));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がっても取られる
+    CPPUNIT_ASSERT(! has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  * -OU-KI * -KE-KA\n"
+			   "P2 *  *  * -GI-KI * -GI *  * \n"
+			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
+			   "P4 *  *  *  * -FU * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 * -HI+FU+FU *  *  *  *  * \n"
+			   "P7+FU+FU * +KI+FU+FU+FU+FU+FU\n"
+			   "P8 * +GI+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE * +OU *  * +GI+KE+KY\n"
+			   "P+00KY\n"
+			   "P-00KA00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,6));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がれる
+    CPPUNIT_ASSERT(has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI *  * -KI-KE-OU\n"
+			   "P2 *  *  * -GI *  *  * -GI-KY\n"
+			   "P3-FU-HI-FU-FU-FU-FU-UM-FU-FU\n"
+			   "P4 * +FU *  *  *  * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU * +FU *  *  *  * \n"
+			   "P7+FU * +KE+FU * +FU+FU+FU+FU\n"
+			   "P8 * +HI * +GI+KI * +GI+OU * \n"
+			   "P9+KY *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,3));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 後ろに下がっても追撃される
+    CPPUNIT_ASSERT(! has_safe_move);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE * -KI *  * -KI-KE-OU\n"
+			   "P2 *  *  * -GI *  *  * -GI-KY\n"
+			   "P3-FU-HI *  * -FU-FU-UM-FU-FU\n"
+			   "P4 * +FU-FU-FU *  * -FU *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  * +FU * +FU *  *  *  * \n"
+			   "P7+FU * +KE+FU * +FU+FU+FU+FU\n"
+			   "P8 * +HI * +GI+KI * +GI+OU * \n"
+			   "P9+KY *  *  *  * +KI * +KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Piece target = state.getPieceOnBoard(Position(8,3));
+    const bool has_safe_move
+      = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
+    // 横に二歩逃げられる
+    CPPUNIT_ASSERT(has_safe_move);
+  }
+}
+
+void QuiescenceGeneratorTest::testBreakThreatmate()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-HI *  *  *  * -GI-OU-KY\n"
+			   "P2 *  *  *  * +FU *  *  *  * \n"
+			   "P3 *  *  *  * -KI *  * +KI * \n"
+			   "P4 * -FU-FU * -GI * +KE+UM * \n"
+			   "P5-FU *  * +FU-FU-KE * -FU-FU\n"
+			   "P6 *  * +FU *  *  *  *  *  * \n"
+			   "P7+FU+FU+KI * -TO *  *  *  * \n"
+			   "P8 * +OU+KI *  *  * +FU * +HI\n"
+			   "P9+KY+KE *  * -UM *  *  *  * \n"
+			   "P+00KE\n"
+			   "P-00GI00GI00KY00FU00FU00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    const Move m33ke(Position(3,3), KNIGHT, BLACK);
+    QuiescenceGenerator<WHITE>::breakThreatmate(state, m33ke, moves);
+    CPPUNIT_ASSERT(! moves.empty());
+  }
+}
+
 
 // ;;; Local Variables:
 // ;;; mode:c++

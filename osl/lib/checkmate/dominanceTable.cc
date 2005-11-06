@@ -100,13 +100,15 @@ DominanceTable::confirmNoVisitedRecords() const
   for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
   {
     const int curVisited = p->second.confirmNoVisitedRecords();
+#ifdef CHECKMATE_EXTRA_DEBUG
     if (curVisited)
       std::cerr << p->first.getSignature()
 		<< " " << p->first.getBoardKey()[0] 
 		<< "\n";
+#endif
     visited += curVisited;
   }
-  if (visited)
+  if (visited != countVisited())
   {
     // rev. 1705 以降，王手の連続の棋譜を渡した場合は
     // 詰将棋の外からisVisitedを書き込んだ局面が残っている．

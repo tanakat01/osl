@@ -1,4 +1,4 @@
-/* pawn.h
+/* gold.h
  */
 #ifndef OSL_CATEGARY_GOLD_H
 #define OSL_CATEGARY_GOLD_H
@@ -7,6 +7,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveVector.h"
+
 namespace osl
 {
   namespace category
@@ -67,6 +68,109 @@ namespace osl
 	    && !lu_piece.isEmpty() && lu_piece.ptype() == GOLD
 	    && env.state->hasEffectBy(player, lu))
 	  return true;
+	return false;
+      }
+    };
+
+    /**
+     * 金の前に捨て駒
+     */
+    struct PrepareForkGold : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "PrepareForkGold"; }
+
+      template <int EffectAllowed>
+      static bool dropSuitable(const NumEffectState& state, Player player,
+			       Position gold, Position to_drop)
+      {
+	if (! state.getPieceOnBoard(to_drop).isEmpty())
+	  return false;
+	return (state.countEffect(alt(player), to_drop) <= EffectAllowed)
+	  && (EffectAllowed == 1 // 2の場合は玉なので攻撃側の利きも必要
+	      || (state.hasEffectBy(player, to_drop)
+		  // 本当は縦の利きは除外したいが、取り返せるので被害は少ない
+		  || state.hasEffectByPtype<ROOK>(player, gold)));
+      }
+
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	const Position to = move.to();
+	const Player player = move.player();
+	if (env.state->hasMultipleEffectBy(alt(player), to))
+	  return false;
+	
+	const Position gold = Board_Table.nextPosition(player, to, U);
+	if (env.state->getPieceAt(gold).ptype() != GOLD)
+	  return false;
+	if (env.state->getPieceAt(gold).owner() == player)
+	  return false;
+	int bishop = env.state->countPiecesOnStand(player, BISHOP);
+	int silver = env.state->countPiecesOnStand(player, SILVER);
+	if (move.isDrop())
+	{
+	  if (move.ptype() == BISHOP)
+	    --bishop;
+	  else if (move.ptype() == SILVER)
+	    --silver;
+	}
+	if (bishop == 0 && silver == 0)
+	  return false;
+	// KING
+	{
+	  const Position king = env.state->getKingPosition(alt(player));
+	  const Offset o = Board_Table.getShortOffset(Offset32(king, to));
+	  const Position center = to + o;
+	  if (center + o != king) // o.zero() の場合もfalse
+	    goto test_rook;
+	  if (o.dy() == 0)	// horizontal
+	  {
+	    if (env.state->getPieceOnBoard(center).isEmpty())
+	      goto test_rook;
+	    const Position to_drop
+	      = Board_Table.nextPosition(player, center, U);
+	    if (dropSuitable<2>(*env.state, player, gold, to_drop))
+	      return true;
+	  }
+	  else if (o == Board_Table.getOffset(player, UL)
+		   || o == Board_Table.getOffset(player, UR))
+	  {
+	    if (dropSuitable<2>(*env.state, player, gold, center))
+	      return true;
+	  }
+	} 
+      test_rook:
+	// ROOK
+	for (int i = PtypeTraits<ROOK>::indexMin;
+	     i < PtypeTraits<ROOK>::indexLimit; ++i)
+	{
+	  const Piece rook_piece = env.state->getPieceOf(i);
+	  if (! rook_piece.isOnBoardByOwner(alt(player)))
+	    continue;
+
+	  const Position rook = rook_piece.position();
+	  if (rook == to)
+	    continue;
+	  const Offset o = Board_Table.getShortOffset(Offset32(rook, to));
+	  const Position center = to + o;
+	  if (center + o != rook) // o.zero() の場合もfalse
+	    continue;
+	  if (o.dy() == 0)	// horizontal
+	  {
+	    if (env.state->getPieceOnBoard(center).isEmpty())
+	      continue;
+	    const Position to_drop
+	      = Board_Table.nextPosition(player, center, U);
+	    if (dropSuitable<1>(*env.state, player, gold, to_drop))
+	      return true;
+	  }
+	  else if (o == Board_Table.getOffset(player, UL)
+		   || o == Board_Table.getOffset(player, UR))
+	  {
+	    if (dropSuitable<1>(*env.state, player, gold, center))
+	      return true;
+	  }
+	}
 	return false;
       }
     };

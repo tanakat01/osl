@@ -5,7 +5,7 @@
 #include "osl/move_generator/addEffect8Table.h"
 #include "osl/misc/loki.h"
 
-#include <iostream>
+#include <boost/static_assert.hpp>
 
 using namespace osl;
 
@@ -81,7 +81,7 @@ namespace osl
       template <Player P,Ptype T,class Action>
       void generateLongDrop(NumEffectState const& state,Position target,Action& action)
       {
-	assert(T==ROOK || T==BISHOP || T==LANCE);
+	BOOST_STATIC_ASSERT(T==ROOK || T==BISHOP || T==LANCE);
 	// 8近傍以内へのdropはshort扱いで作る．
 	generateShortDrop<P,T,Action>(state,target,action);
 	Position targetForP=target.positionForBlack(P);

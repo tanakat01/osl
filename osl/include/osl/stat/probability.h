@@ -27,7 +27,7 @@ namespace osl
 	return log(prob)/log(0.5)*100;
       }
     };
-  } // namespace ppair
+  } // namespace stat
 } // namespace osl
 
 #endif /* _STAT_PROBABILITY_H */

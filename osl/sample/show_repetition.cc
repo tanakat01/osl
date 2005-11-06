@@ -4,6 +4,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
+#include <iostream>
 
 void usage(const char *program_name)
 {

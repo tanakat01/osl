@@ -19,10 +19,13 @@ class CategoryGoldDiagonalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(CategoryGoldDiagonalTest);
   CPPUNIT_TEST(testGenerate);
+  CPPUNIT_TEST(testPrepareForkGold);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testGenerate();
   void testGenerateOne(const char *board, const char *move);
+
+  void testPrepareForkGold();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CategoryGoldDiagonalTest);
@@ -115,3 +118,104 @@ testGenerateOne(const char *board, const char *move)
     CPPUNIT_ASSERT(osl::record::csa::strToMove(move, initialState) ==  generatedMoves[0].getMove());
   }
 }
+
+void CategoryGoldDiagonalTest::testPrepareForkGold()
+{
+  using namespace osl;
+  using namespace osl::category;
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY+RY *  *  * -KI * -KE-KY\n"
+			   "P2 *  *  *  *  * -KI-OU *  * \n"
+			   "P3 *  *  *  * -FU-FU * -FU * \n"
+			   "P4-FU *  *  * -GI * -FU * -FU\n"
+			   "P5 * -FU+FU *  *  *  *  *  * \n"
+			   "P6+FU *  * +FU+GI+FU *  * +FU\n"
+			   "P7+KY * +KE+KI *  * +FU+FU * \n"
+			   "P8 *  *  *  *  *  * +GI+OU * \n"
+			   "P9 * -RY *  *  * +KI * +KE+KY\n"
+			   "P+00KA00KE00FU00FU00FU00FU\n"
+			   "P-00KA00GI\n"
+			   "-\n").getInitialState());
+    const Move m48gi(Position(4,8),SILVER,WHITE);
+    CategoryEnv env(&state, 1000, 0);
+    CPPUNIT_ASSERT(PrepareForkGold::isInCategory(env, m48gi));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY+RY *  *  * -KI * -KE-KY\n"
+			   "P2 *  *  *  *  * -KI-OU *  * \n"
+			   "P3 *  *  *  * -FU-FU * -FU * \n"
+			   "P4-FU *  *  * -GI * -FU * -FU\n"
+			   "P5 * -FU+FU *  *  *  *  *  * \n"
+			   "P6+FU *  * +FU * +FU *  * +FU\n"
+			   "P7+KY * +KE+KI+GI * +FU+FU * \n"
+			   "P8 *  *  *  *  *  * +GI+OU * \n"
+			   "P9 * -RY *  *  * +KI * +KE+KY\n"
+			   "P+00KA00KE00FU00FU00FU00FU\n"
+			   "P-00KA00GI\n"
+			   "-\n").getInitialState());
+    const Move m48gi(Position(4,8),SILVER,WHITE);
+    CategoryEnv env(&state, 1000, 0);
+    CPPUNIT_ASSERT(! PrepareForkGold::isInCategory(env, m48gi));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY+RY *  *  * -KI * -KE-KY\n"
+			   "P2 *  *  *  *  * -KI-OU *  * \n"
+			   "P3 *  *  *  * -FU-FU * -FU * \n"
+			   "P4-FU *  *  * -GI * -FU * -FU\n"
+			   "P5 * -FU+FU *  *  *  *  *  * \n"
+			   "P6+FU *  * +FU+GI+FU *  * +FU\n"
+			   "P7+KY * +KE+KI *  * +FU+FU * \n"
+			   "P8 *  *  *  *  *  * +GI+OU * \n"
+			   "P9 * -RY *  * +FU+KI * +KE+KY\n"
+			   "P+00KA00KE00FU00FU00FU\n"
+			   "P-00KA00GI\n"
+			   "-\n").getInitialState());
+    const Move m48gi(Position(4,8),SILVER,WHITE);
+    CategoryEnv env(&state, 1000, 0);
+    CPPUNIT_ASSERT(! PrepareForkGold::isInCategory(env, m48gi));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-HI *  *  * -OU * -KE-KY\n"
+			   "P2 *  *  * -KI *  * -KI *  * \n"
+			   "P3 *  * -KE *  * -GI * -FU-FU\n"
+			   "P4-FU-FU-FU-FU *  *  *  *  * \n"
+			   "P5 *  *  *  *  * -GI-FU *  * \n"
+			   "P6+FU * +FU+FU+FU *  * +FU+FU\n"
+			   "P7 * +FU+GI+KI * +FU *  *  * \n"
+			   "P8 * +OU+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE *  *  *  *  *  * +KY\n"
+			   "P+00KA00KA00FU\n"
+			   "P-00GI00KE00FU00FU\n"
+			   "+\n").getInitialState());
+    const Move m63ka(Position(6,3),BISHOP,BLACK);
+    CategoryEnv env(&state, 1000, 0);
+    CPPUNIT_ASSERT(PrepareForkGold::isInCategory(env, m63ka));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-HI *  *  * -OU * -KE-KY\n"
+			   "P2 *  *  * -KI *  * -KI *  * \n"
+			   "P3 *  * -KE *  * -GI * -FU-FU\n"
+			   "P4-FU-FU-FU-FU *  *  *  *  * \n"
+			   "P5 *  *  *  *  * -GI-FU *  * \n"
+			   "P6+FU * +FU+FU+FU *  * +FU+FU\n"
+			   "P7 * +FU+GI+KI * +FU *  *  * \n"
+			   "P8 * +OU+KI *  *  *  * +HI * \n"
+			   "P9+KY+KE *  *  *  *  *  * +KY\n"
+			   "P+00KA00FU\n"
+			   "P-00KA00GI00KE00FU00FU\n"
+			   "+\n").getInitialState());
+    const Move m63ka(Position(6,3),BISHOP,BLACK);
+    CategoryEnv env(&state, 1000, 0);
+    CPPUNIT_ASSERT(! PrepareForkGold::isInCategory(env, m63ka));
+  }
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

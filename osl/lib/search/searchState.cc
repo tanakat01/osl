@@ -8,12 +8,12 @@
 #include <iostream>
 
 osl::search::
-SearchStateCore::SearchStateCore(const NumEffectState& s,
-				 checkmate_t& c)
+SearchStateCore::SearchStateCore(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(c), current_path(s.getTurn()),
     root_depth(0), stop_flag(Alarm::UNAVAILABLE)
 {
-  setState(s, 0);
+  setState(s);
+  assert(hasLastRecord());
 }
 osl::search::
 SearchStateCore::~SearchStateCore()
@@ -46,8 +46,7 @@ SearchStateCore::throwTimeOut()
 }
 
 void osl::search::
-SearchStateCore::setState(const NumEffectState& s, 
-			  SimpleHashRecord **parent_record)
+SearchStateCore::setState(const NumEffectState& s)
 {
   if (&current_state != &s)
     current_state = s;
@@ -60,8 +59,6 @@ SearchStateCore::setState(const NumEffectState& s,
   move_history.clear();
   record_stack.clear();
   root_depth = 0;
-  if (parent_record)
-    record_stack.push(parent_record);
 }
 
 void osl::search::
@@ -108,16 +105,16 @@ SearchState::~SearchState()
 }
 
 void osl::search::
-SearchState::setState(const NumEffectState& s, SimpleHashRecord **parent_record)
+SearchState::setState(const NumEffectState& s)
 {
-  SearchStateCore::setState(s, parent_record);
+  SearchStateCore::setState(s);
   root_limit = cur_limit = 0;
 }
 
 int osl::search::
 SearchState::countSacrificeCheck2(int history_max) const
 {
-  return SacrificeCheck::count2(record_stack, history(), history_max);
+  return SacrificeCheck::count2(recordHistory(), history(), history_max);
 }
 
 bool osl::search::

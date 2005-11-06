@@ -3,7 +3,9 @@
 #ifndef _QUIESCENCERECORD_H
 #define _QUIESCENCERECORD_H
 
+#include "osl/search/dualThreatmateState.h"
 #include "osl/checkmate/oracleAges.h"
+#include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
@@ -42,7 +44,7 @@ namespace osl
 	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
 	GOLDSILVER_ATTACK,
 	ADVANCE_BISHOP, KING8_ATTACK, ESCAPE_FROM_LAST_MOVE,
-	PINNED_ATTACK,
+	PINNED_ATTACK, UTILIZE_PROMOTED, BREAK_THREATMATE, KING_WALK,
 	//
 	LAST_FLAG,
       };      
@@ -80,6 +82,19 @@ namespace osl
 	data = 0;
       }
     };
+
+    /**
+     * QuiescenceSearch でパスした場合の相手の有力な指手
+     */
+    struct QuiescenceThreat
+    {
+      int value;
+      Move move;
+      explicit QuiescenceThreat(int v=0, Move m=Move::INVALID()) 
+	: value(v), move(m)
+      {
+      }
+    };    
       
     /**
      * QuiescenceSearch で表に保存するデータ
@@ -95,14 +110,19 @@ namespace osl
       QuiescenceFlags flags;
       Move best_move;
       int static_value;
+      /** static_value への脅威 */
+      QuiescenceThreat threat1, threat2;
+      mutable Position8 sendoffs;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
+      mutable bool sendoffs_initialized;
       bool visited;
     public:
+      DualThreatmateState threatmate;
       /**  oracle を試した数 */
       AttackOracleAges attack_oracle, threatmate_oracle;
-
+      
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
@@ -112,9 +132,32 @@ namespace osl
 	: best_move(Move::INVALID()), 
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKOWN), visited(false)
+	  static_value_type(UNKOWN), sendoffs_initialized(false), visited(false)
       {
       }
+
+      template <Player Turn>
+      const Position8& sendOffPosition(const NumEffectState& state) const
+      {
+	assert(Turn == state.getTurn());
+	if (! sendoffs_initialized)
+	{
+	  const Position king_position = state.getKingPosition(alt(Turn));
+	  effect_util::SendOffPosition::find<Turn>(state, king_position, 
+						   sendoffs);
+	  sendoffs_initialized = true;
+	}
+	return sendoffs;
+      }
+      const Position8& 
+      sendOffPosition(Player turn, const NumEffectState& state) const
+      {
+	if (turn == BLACK)
+	  return sendOffPosition<BLACK>(state);
+	else
+	  return sendOffPosition<WHITE>(state);
+      }
+
       void setVisited(bool value=true) { 
 	assert(! (visited && value));
 	visited = value;
@@ -126,13 +169,17 @@ namespace osl
 	flags.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
-      void setStaticValue(StaticValueType type, int value, int depth)
+      void setStaticValue(StaticValueType type, int value, int depth,
+			  const QuiescenceThreat& t1=QuiescenceThreat(),
+			  const QuiescenceThreat& t2=QuiescenceThreat())
       {
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	static_value_type = type;
 	static_value = value;
 	static_value_depth = depth;
+	threat1 = t1;
+	threat2 = t2;
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {

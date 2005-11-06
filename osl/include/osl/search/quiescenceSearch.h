@@ -146,11 +146,13 @@ namespace osl
       }
 
       template <Player P>
-      int searchInternal(int alpha, int beta, eval_t ev, Move last_move);
+      int searchInternal(int alpha, int beta, eval_t ev, Move last_move,
+			 int additional_depth=0);
     private:
       template <Player P, bool has_record> inline
       int searchMain(QuiescenceRecord *record, 
-		     int alpha, int beta, eval_t ev, Move last_move);
+		     int alpha, int beta, eval_t ev, Move last_move,
+		     int additional_depth);
       template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
 			    const MoveVector& moves);
@@ -161,7 +163,8 @@ namespace osl
       template <Player P, Ptype PTYPE, bool has_record>
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
-			  int beta, eval_t ev, Piece lastPiece);
+			  int beta, eval_t ev, Piece last_piece,
+			  int additional_depth);
       template <Player P, bool has_record>
       int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
       template <Player P>
@@ -177,6 +180,7 @@ namespace osl
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
 			int& alpha, int beta, eval_t ev,
+			int additional_depth,
 			Position dont_capture=Position::STAND());
       /**
        * 単純な取り返しの探索.
@@ -201,20 +205,34 @@ namespace osl
        */
       template <Player P, bool calm_move_only, bool first_nolmal_move_only>
       bool examineTakeBack2(const MoveVector& moves,
-			    int& threat2, int& threat1, int beta, int beta2, eval_t ev);
+			    QuiescenceThreat& threat2, 
+			    QuiescenceThreat& threat1,
+			    int beta, int beta2, eval_t ev);
       /** 末端の取り返し用.
        * 各取れる駒毎に指手を生成して examineTakeBack2 を呼ぶ
        */
       template <Player P, Ptype PTYPE>
-      bool generateAndExamineTakeBack2(MoveVector& moves, int& threat2, 
-				       int& threat1, int beta1, int beta2, eval_t ev);
+      bool generateAndExamineTakeBack2(MoveVector& moves, 
+				       QuiescenceThreat& threat2, 
+				       QuiescenceThreat& threat1, 
+				       int beta1, int beta2, eval_t ev);
+
+      /**
+       * last_move が逃げる手で、逃げた先の取り返し、または追撃の価値を判定
+       */
+      template <Player P>
+      int takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move);
 
       template <Player P>
-      int staticValueWithThreat(eval_t ev, int alpha);
+      int staticValueWithThreat(eval_t ev, int alpha, 
+				QuiescenceThreat& threat1, 
+				QuiescenceThreat& threat2);
       template <Player P>
       int staticValueWithThreat(eval_t ev)
       {
-	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)));
+	QuiescenceThreat t1, t2;
+	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)), 
+					t1, t2);
       }
       int staticValueWithThreat(eval_t ev)
       {

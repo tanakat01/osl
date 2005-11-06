@@ -6,7 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryList.h"
 #include "osl/category/classify.h"
-#include "osl/eval/pieceEval.h"
+#include "osl/category/moveEvaluation.h"
 #include "osl/container/moveLogProbVector.h"
 namespace osl
 {
@@ -55,8 +55,10 @@ namespace osl
 	template <typename SubCategories>
 	const char *getCategoryName(Classify<SubCategories>, MoveLogProb move)
 	{
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, move.getMove());
+	  Position8 sendoffs;
+	  CategoryUtilBase::findSendOff(env, sendoffs);
+	  const int diff = 
+	    MoveEvaluation::evalDetailed(*env.state, move.getMove(), sendoffs);
 	  return getNameInClassify(SubCategories(), move, diff);
 	}
 	template <typename T>
