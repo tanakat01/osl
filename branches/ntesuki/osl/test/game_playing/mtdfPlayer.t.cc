@@ -42,7 +42,7 @@ void MtdfPlayerTest::testResign()
 			 "-\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds);
+  const Move best_move = player.selectBestMove(gs, seconds, 0);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
 }
 
@@ -63,7 +63,7 @@ void MtdfPlayerTest::testWin()
 			 "+\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds);
+  const Move best_move = player.selectBestMove(gs, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move);
 }
@@ -71,24 +71,22 @@ void MtdfPlayerTest::testWin()
 void MtdfPlayerTest::testIsReasonableMove()
 {
   const SimpleState state(CsaString(
-			 "P1 *  *  *  * -OU *  *  *  * \n"
-			 "P2 *  *  *  *  *  *  *  *  * \n"
-			 "P3 *  *  *  * +FU *  *  *  * \n"
-			 "P4 *  *  *  *  *  *  *  *  * \n"
-			 "P5 *  *  *  *  *  *  *  *  * \n"
-			 "P6 *  *  *  *  *  *  *  *  * \n"
-			 "P7 *  *  *  *  *  *  *  *  * \n"
-			 "P8 *  *  * +GI+KI+GI  *  *  * \n"
-			 "P9 *  *  * +KE+OU+KE *  *  * \n"
-			 "P+00GI\n"
-			 "P-00AL\n"
-			 "+\n").getInitialState());
+			    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			    "P2 * -HI *  *  *  *  * -KA * \n"
+			    "P3-FU-FU-FU-FU * -FU-FU-FU-FU\n"
+			    "P4 *  *  *  * -FU *  *  *  * \n"
+			    "P5 *  *  *  *  *  *  *  *  * \n"
+			    "P6 *  *  *  * +FU *  *  *  * \n"
+			    "P7+FU+FU+FU+FU * +FU+FU+FU+FU\n"
+			    "P8 * +KA *  *  *  *  * +HI * \n"
+			    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			    "+\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move m52to(Position(5,3),Position(5,2),PPAWN,PTYPE_EMPTY,true,BLACK);
+  const Move m52to(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK);
   CPPUNIT_ASSERT(! player.isReasonableMove(gs, m52to,1));
-  const Move m52ki(Position(6,3),SILVER,BLACK);	// TODO: 詰ませるとassert?
-  CPPUNIT_ASSERT(player.isReasonableMove(gs, m52ki,1));
+  const Move m48gi(Position(3,9),Position(4,8),SILVER,PTYPE_EMPTY,false,BLACK);
+  CPPUNIT_ASSERT(player.isReasonableMove(gs, m48gi,1));
 }
 
 void MtdfPlayerTest::testClone()

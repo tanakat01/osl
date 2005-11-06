@@ -7,6 +7,7 @@
 #include "osl/position.h"
 #include "osl/move.h"
 #include "osl/piece.h"
+#include <boost/type_traits.hpp>
 
 namespace osl
 {
@@ -20,6 +21,7 @@ namespace osl
       template <class State, class Func>
       static void doUndoPass(State& state, Func &f)
       {
+	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	state.changeTurn();
 	f(Position::STAND());
 	state.changeTurn();
@@ -39,6 +41,7 @@ namespace osl
       template <class State, class Func>
       static void doUndoMoveOrPass(State& state, Move move, Func &f)
       {
+	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(state.getTurn() == move.player());
 	if (move.isPass())
 	  ApplyPass::doUndoPass(state, f);
@@ -49,6 +52,7 @@ namespace osl
       template <class State, class Func>
       static void doUndoMove(State& state, Move move, Func &f)
       {
+	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(move.isValid());
 	assert(state.isAlmostValidMove(move));
 	assert(P == move.player());
@@ -108,6 +112,7 @@ namespace osl
       template<typename State>
       static void doMove(State& state, Move move)
       {
+	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(state.getTurn() == move.player());
 	if (! move.isPass())
 	{
@@ -144,6 +149,7 @@ namespace osl
       template<typename Eval, typename State>
       static void doMove(Eval& e, const State& state, Move move)
       {
+	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(state.getTurn() == move.player());
 	if (move.isPass())
 	  return;

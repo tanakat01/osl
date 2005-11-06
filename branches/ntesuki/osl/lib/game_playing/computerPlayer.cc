@@ -40,7 +40,7 @@ ResignPlayer::popMove()
 {
 }
 const osl::Move osl::game_playing::
-ResignPlayer::selectBestMove(const GameState&, int)
+ResignPlayer::selectBestMove(const GameState&, int, int)
 {
   return Move::INVALID();
 }
@@ -61,7 +61,7 @@ RandomPlayer::popMove()
 {
 }
 const osl::Move osl::game_playing::
-RandomPlayer::selectBestMove(const GameState& state, int)
+RandomPlayer::selectBestMove(const GameState& state, int, int)
 {
   MoveVector moves;
   move_generator::LegalMoves::generate(state.state(), moves);

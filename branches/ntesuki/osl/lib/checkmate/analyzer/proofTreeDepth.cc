@@ -49,7 +49,7 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
   if (record->bestMove && (! record->bestMove->record))
   {
     // ImmediateCheckmate
-    assert(record->bestMove->move.isDrop());
+    assert(record->bestMove->flags.isSet(MoveFlags::ImmediateCheckmate));
     (*table)[record] = 1;
     return 1;
   }

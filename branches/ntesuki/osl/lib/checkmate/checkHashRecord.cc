@@ -8,6 +8,10 @@
 #  include "osl/stat/ratio.h"
 #endif
 
+// TODO: 4 くらいとどちらが良いか?
+#define MAX_CHECK_EXTRA_LIMIT_PROOF 1
+#define MAX_CHECK_EXTRA_LIMIT_DISPROOF 1
+
 // #define TWINLIST_STAT
 
 #ifdef TWINLIST_STAT
@@ -143,7 +147,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
   childBestDisproofNumber=ProofDisproof::BigProofNumber;
   bestResultInSolved = this->bestResultInSolved;
   bestChild = 0;
-  unsigned int sumProofs = 0;
+  unsigned int sum_proofs = 0;
 
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
@@ -257,7 +261,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
     check_assert(child_disproof != 0);
 
     p->addCost(child_proof,child_disproof);
-    sumProofs += child_proof;
+    sum_proofs += p->h_proof;
 
     if (child_proof <= childSecondBestProofNumber)
     {
@@ -287,7 +291,8 @@ selectBestAttackMoveMain(const PathEncoding& path,
 #ifdef CHECK_EXTRA_LIMIT_PROOF
   // (分母が)いい加減な平均
   const unsigned int proofAverage = 
-    1 + (sumProofs / (moves.size()+1)); // guard against div by 0 
+    std::min((size_t)MAX_CHECK_EXTRA_LIMIT_PROOF,
+	     1 + (sum_proofs / (moves.size()+1))); // guard against div by 0 
   return std::min(check_extra_limit_max, proofAverage);
 #else
   return 0;
@@ -313,7 +318,7 @@ selectBestDefenseMove(const PathEncoding& path,
   childBestProofNumber=ProofDisproof::BigProofNumber;
   bestChild = 0;
   bestResultInSolved = this->bestResultInSolved;
-  unsigned int sumDisproofs = 0;
+  unsigned int sum_disproofs = 0;
 
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -380,7 +385,7 @@ selectBestDefenseMove(const PathEncoding& path,
     assert(child_disproof);
     
     p->addCost(child_proof, child_disproof);
-    sumDisproofs += child_disproof;
+    sum_disproofs += p->h_disproof;
 
     if ((child_disproof < childBestDisproofNumber)
 	|| ((child_disproof == childBestDisproofNumber)
@@ -408,7 +413,8 @@ selectBestDefenseMove(const PathEncoding& path,
     = bestResultInSolved.betterForDefense(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF
   const unsigned int disproofAverage
-    = 1 + (sumDisproofs / (moves.size() +1)); // guard against div by 0 
+    = std::min((size_t)MAX_CHECK_EXTRA_LIMIT_DISPROOF, 
+	       1 + (sum_disproofs / (moves.size() +1))); // guard against div by 0 
   return std::min(check_extra_limit_max, disproofAverage);
 #else
   return 0;
@@ -507,6 +513,12 @@ namespace osl
 	  {
 	    os << " " << p->record->proofDisproof()
 	       << " " << p->record << " parent " << p->record->parent;
+	  }
+	  else
+	  {
+	    os << " h " << p->h_proof << " " << p->h_disproof
+	       << " c " << p->cost_proof << " " << p->cost_disproof
+	       << "\n";
 	  }
 	  os << "\n";
 	}

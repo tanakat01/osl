@@ -66,7 +66,6 @@ struct osl::checkmate::OraclePool::Table
     if (v.size() >= max_oracles_for_key_soft_limit)
     {
 #ifdef CHECKMATE_DEBUG
-      std::cerr << state;
       oracle->dump();
 #endif
       return;

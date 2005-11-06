@@ -18,7 +18,8 @@ setValues(const SimpleState& state, container::PieceValues& values)
     if (piece.isOnBoard())
       continue;
     values[i] += Ptype_Eval_Table.value(piece.ptypeO());
-    if (piece.ptype() == ROOK || piece.ptype() == BISHOP)
+    assert(isBasic(piece.ptype()));
+    if (isMajorBasic(piece.ptype()))
     {
       values[i] += Ptype_Eval_Table.value(newPtypeO(piece.owner(), PAWN));
     }

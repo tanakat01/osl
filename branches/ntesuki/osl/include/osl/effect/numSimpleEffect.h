@@ -336,6 +336,20 @@ namespace osl
 	assert(target.isOnBoard());
 	return getEffect(target).test(attack.number());
       }
+
+      /**
+       * target に ptype の利きがあるか?
+       */
+      template <Ptype PTYPE>
+      bool hasEffectByPtype(Player attack, Position target) const
+      {
+	mask_t mask=getEffect(target).getMask(PtypeFuns<PTYPE>::indexNum);
+	mask&=mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
+	const PieceMask& onBoardMask=getOnBoardMask(attack);
+	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
+	return mask.any();
+      }
+
       /**
        * 利きの数を2まで数える
        * @return 0,1,2 (2の場合は2以上)

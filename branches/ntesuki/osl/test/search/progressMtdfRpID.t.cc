@@ -46,8 +46,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProgressMtdfRpIDTest);
 
 void ProgressMtdfRpIDTest::tryLoad()
 {
-  const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(eval::ProgressEval::setUp(filename));
+  CPPUNIT_ASSERT(eval::ProgressEval::setUp());
 }
 
 typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
@@ -98,7 +97,7 @@ void ProgressMtdfRpIDTest::testProblems3()
 {
   osl::SearchRecorder recorder("ProgressMtdfRpIDTest.testProblems1200");
   recorder.setLogMargin(100);
-  testProblems(recorder, problems1, numProblems1, 1200);
+  testProblems(recorder, problems1, numProblems1, 1000);
   recorder.setLogMargin(100);
   testProblems(recorder, problems3, numProblems3, 1200);
 }

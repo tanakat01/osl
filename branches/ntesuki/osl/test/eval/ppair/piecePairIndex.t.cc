@@ -60,7 +60,7 @@ void PiecePairIndexTest::testForEachRelation()
   {
     size_t i1, i2;
     Position pos1, pos2;
-    PtypeO ptypeo1, ptypeo2;
+    PtypeO ptypeo1=PTYPEO_MIN, ptypeo2=PTYPEO_MIN;
 
     PiecePairIndex::meltIndex(i, i1, i2);
     if (PiecePairIndex::canonicalIndexOf(i1, i2) != i)

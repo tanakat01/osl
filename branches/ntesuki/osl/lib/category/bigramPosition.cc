@@ -4,18 +4,17 @@
 #include "osl/category/bigramPosition.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/neighboring8Direct.h"
-#include <fstream>
+#include "osl/oslConfig.h"
 #include <iostream>
-#include <stdexcept>
 
 namespace osl
 {
   namespace category
   {
-    BigramTable BigramPosition::probTable(OSL_HOME, "prev");
-    BigramTable SamePlayerBigramPosition::probTable(OSL_HOME, "prev-prev");
-    KingNeighborBigramTable BigramAttack::probTable(OSL_HOME, "attack");
-    KingNeighborBigramTable BigramDefense::probTable(OSL_HOME, "defense");
+    BigramTable BigramPosition::probTable(OslConfig::home_c_str(), "prev");
+    BigramTable SamePlayerBigramPosition::probTable(OslConfig::home_c_str(), "prev-prev");
+    KingNeighborBigramTable BigramAttack::probTable(OslConfig::home_c_str(), "attack");
+    KingNeighborBigramTable BigramDefense::probTable(OslConfig::home_c_str(), "defense");
     BigramHistoryTable BigramHistory::probTable(1);
     static BigramHelper bigramHelper = BigramHelper();
   }
@@ -150,7 +149,7 @@ init(const char *filename)
     char turn[2];
     int from1, to1, from2, to2, value;
     int ret;
-    ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn,
+    ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn[0],
 		 &from1, &to1, &from2, &to2, &value);
     if (ret == EOF)
       break;
@@ -174,7 +173,7 @@ init(const char *filename)
 }
 
 void osl::category::BigramTable::
-generate(const CategoryEnv& env, MoveLogProbVector& out, int back)
+generate(const CategoryEnv& env, MoveLogProbVector& out, int back) const
 {
   assert(back == 1 || back == 2);
   const osl::Move key_move = env.history->lastMove(back);
@@ -184,7 +183,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out, int back)
   if (table->find(index) != table->end())
   {
     typedef osl::stl::vector<std::pair<int, int> > vector_t;
-    vector_t moves = table->find(index)->second;
+    const vector_t& moves = table->find(index)->second;
     for (size_t i = 0; i < moves.size(); i++)
     {
       if (moves[i].second > env.limit)
@@ -263,7 +262,7 @@ setupTable(const SimpleState& initialState,
 }
 
 void osl::category::BigramHistoryTable::
-generate(const CategoryEnv& env, MoveLogProbVector& out)
+generate(const CategoryEnv& env, MoveLogProbVector& out) const
 {
   if (env.depth > 3 || env.depth == 0)
     return;
@@ -329,7 +328,7 @@ init(const char *filename)
     char turn[2];
     int king, from1, to1, from2, to2, value;
     int ret;
-    ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn,
+    ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn[0],
 		 &king, &from1, &to1, &from2, &to2, &value);
     if (ret == EOF)
       break;
@@ -354,7 +353,7 @@ init(const char *filename)
 
 bool osl::category::KingNeighborBigramTable::
 isIn5x5(const osl::Position kingPosition,
-	const osl::Position targetPosition)
+	const osl::Position targetPosition) const
 {
   int x = kingPosition.x();
   int y = kingPosition.y();
@@ -374,7 +373,7 @@ bool osl::category::KingNeighborBigramTable::
 isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t& state,
 		     const osl::Position pos,
 		     const osl::Ptype ptype,
-		     const osl::Player turn)
+		     const osl::Player turn) const
 {
   return ((unpromote(ptype) == osl::ROOK
 	   && pos.canPromote(alt(turn)))
@@ -388,7 +387,7 @@ isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t& state,
 
 void osl::category::KingNeighborBigramTable::
 generate(const CategoryEnv& env, MoveLogProbVector& out,
-	 int back)
+	 int back) const
 {
   assert(back == 1 || back == 2);
   const osl::Move key_move = env.history->lastMove(back);
@@ -406,7 +405,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out,
   if (table->find(index) != table->end())
   {
     typedef osl::stl::vector<std::pair<int, int> > vector_t;
-    vector_t moves = table->find(index)->second;
+    const vector_t& moves = table->find(index)->second;
     for (size_t i = 0; i < moves.size(); i++)
     {
       if (moves[i].second > env.limit)

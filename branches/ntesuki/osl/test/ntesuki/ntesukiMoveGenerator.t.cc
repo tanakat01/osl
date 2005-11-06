@@ -49,7 +49,7 @@ testGetAttackMoves()
     osl::Position lastTo = Position::STAND();
     
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL(84ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL(84u, moves.size());
     
     int attack_count = 0;
     for (NtesukiMoveList::const_iterator m = moves.begin();
@@ -80,7 +80,7 @@ testGetAttackMoves()
     osl::Position lastTo = Position::STAND();
     
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL(90ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL(90u, moves.size());
     
     int attack_count = 0;
     for (NtesukiMoveList::const_iterator m = moves.begin();
@@ -111,7 +111,7 @@ testGetAttackMoves()
     osl::Position lastTo = Position::STAND();
     
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL(6ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL(6u, moves.size());
     int attack_count  = 0;
     for (NtesukiMoveList::const_iterator m = moves.begin();
 	 m != moves.end(); ++m)
@@ -141,7 +141,7 @@ testGetAttackMoves()
     NtesukiMoveList moves;
       
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL(85ul, moves.size());
+    CPPUNIT_ASSERT_EQUAL(85u, moves.size());
 
     int attack_count = 0;
     for (NtesukiMoveList::const_iterator m = moves.begin();

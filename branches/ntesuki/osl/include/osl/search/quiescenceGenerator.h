@@ -14,6 +14,7 @@
 #include "osl/move_action/store.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/position8.h"
 
 namespace osl
 {
@@ -32,15 +33,20 @@ namespace osl
       template <Ptype PTYPE, bool has_dont_capture>
       static void capture(const NumEffectState&,
 			  MoveVector& moves, Piece dont_capture);
+      static void captureAll(const NumEffectState&, MoveVector& moves);
+      static void captureAll(const NumEffectState&,
+			     MoveVector& moves, Piece dont_capture);
       /**
        * P が敵の target を取る手を生成する．
        */
       static void capture(const NumEffectState&,
-			  Piece target, MoveVector& moves);
+			  Position target, MoveVector& moves);
       static void promote(const NumEffectState&, MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
       static void check(const NumEffectState&, MoveVector& moves);
+      static void check(const NumEffectState&, const Position8& sendoffs,
+			MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move
@@ -95,13 +101,22 @@ namespace osl
       static void attackKing8(const NumEffectState& state, MoveVector& moves); 
       static void attackToPinned(const NumEffectState& state, MoveVector& moves); 
 
+      static void utilizePromoted(const NumEffectState& state, 
+				  Piece target,
+				  MoveVector& moves); 
+
+      static void breakThreatmate(const NumEffectState& state, 
+				  Move threatmate, MoveVector& moves);
+      static void kingWalk(const NumEffectState& state, 
+			   MoveVector& moves);
+
       struct CaptureGenerator
       {
 	const NumEffectState *state;
 	MoveVector& out;
 	void operator()(Piece target_piece)
 	{
-	  QuiescenceGenerator<P>::capture(*state, target_piece, out);
+	  QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
 	}
       };
       struct CaptureGeneratorWithCheck
@@ -112,7 +127,7 @@ namespace osl
 	void operator()(Piece target_piece)
 	{
 	  if (target_piece != dont_capture)
-	    QuiescenceGenerator<P>::capture(*state, target_piece, out);
+	    QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
 	}
       };
     };
@@ -125,57 +140,17 @@ namespace osl
 template <osl::Player P> 
 inline
 void osl::search::QuiescenceGenerator<P>::
-capture(const NumEffectState& state, Piece target, MoveVector& moves)
+capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  move_generator::Capture<P>::generate(state, target.position(), store);
+  move_generator::Capture<P>::generate(state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     if (ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
     moves.push_back(*p);
-  }
-}
-
-template <osl::Player P> 
-template <osl::Ptype PTYPE, bool has_dont_capture> 
-inline
-void osl::search::QuiescenceGenerator<P>::
-capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
-{
-  if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
-  {
-    typedef CaptureGeneratorWithCheck generator_t;
-    generator_t generator = {&state, moves, dont_capture};
-    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-  else
-  {
-    typedef CaptureGenerator generator_t;
-    generator_t generator = {&state, moves};
-    state.template forEachOnBoard<PlayerTraits<P>::opponent,PTYPE,generator_t>
-      (generator);
-  }
-  if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
-      && state.hasPieceOnStand<P,LANCE>())
-  {
-    // 歩で駒を取る手がある場合は，追加利きをつける
-
-    // NOTE: MoveVector はpush_backしてもiteratorをinvalidate
-    // しないという仕様に依存
-    MoveVector::const_iterator original_end = moves.end();
-    for (MoveVector::const_iterator p=moves.begin(); p!=original_end; ++p)
-    {
-      const Position from = p->from();
-      if ((p->oldPtype() == PAWN)
-	  && (state.hasEffectBy<PlayerTraits<P>::opponent>(p->to())))
-      {
-	move_generator::AdditionalLance<P>::generate(state, from, moves);
-      }
-    }
   }
 }
 
@@ -311,52 +286,16 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+      continue;
+    const Position head = (Board_Table.nextPosition(P, p.position(), D));
+    if (state.getPieceAt(head).isEmpty())
     {
-      const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // TODO: ただの歩は利きがはずれる時に許す
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
-      {
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
-	{
-	  const Position origin = (Board_Table.nextPosition(P, head, D));
-	  const Piece candidate = state.getPieceAt(origin);
-	  if (candidate.ptype() == PAWN && candidate.owner() == P)
-	  {
-	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
-	    moves.push_back(move);
-	  }
-	}
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
-	{
-	  const Move move(head, PAWN, P);
-	  moves.push_back(move);
-	}
-      }
-    }
-  }
-}
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
-attackSilverWithPawn(const NumEffectState& state, MoveVector& moves) 
-{
-  // assert(moves.empty());
-  using namespace move_action;
-
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  for (int i = PtypeTraits<SILVER>::indexMin;
-       i < PtypeTraits<SILVER>::indexLimit; ++i)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-    {
-      const Position head = (Board_Table.nextPosition(P, p.position(), D));
-      // TODO: ただの歩は利きがはずれる時に許す
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
+      const int defense = state.countEffect(alt(P), head);
+      const int attack = state.countEffect(P, head)
+	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+      if (defense <= attack)
       {
 	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
 	{
@@ -395,10 +334,12 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
     {
       const Position head = (Board_Table.nextPosition(P, p.position(), D));
       // ただの歩を許すかどうか...
-      if (state.getPieceAt(head).isEmpty()
-	  && state.countEffect(alt(P), head) <= state.countEffect(P, head))
+      if (state.getPieceAt(head).isEmpty())
       {
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
+	const int defense = state.countEffect(alt(P), head);
+	const int offense = state.countEffect(P, head);
+	if ((defense <= offense)
+	    && (! head.canPromote<P>())) // 成りはすでに生成されているはず
 	{
 	  const Position origin = (Board_Table.nextPosition(P, head, D));
 	  const Piece candidate = state.getPieceAt(origin);
@@ -408,7 +349,8 @@ attackKnightWithPawn(const NumEffectState& state, MoveVector& moves)
 	    moves.push_back(move);
 	  }
 	}
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
+	if (has_pawn && !state.template isPawnMaskSet<P>(head.x())
+	    && (defense <= offense+1))
 	{
 	  const Move move(head, PAWN, P);
 	  moves.push_back(move);
@@ -516,34 +458,6 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
       moves.push_back(*p);
     }
   }
-}
-
-template <osl::Player P>
-inline
-bool osl::search::QuiescenceGenerator<P>::
-escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
-{
-  assert(piece.isOnBoardByOwner<P>());
-
-  using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::PieceOnBoard<P>::generate(state, piece, store);
-
-  const Player Opponent = PlayerTraits<P>::opponent;
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-       ++p)
-  {
-    if (p->from() != piece.position())
-      continue;
-    if (p->capturePtype() != PTYPE_EMPTY)
-      continue;
-    const Position to = p->to();
-    if (! state.hasEffectBy<Opponent>(to))
-      return true;
-    moves.push_back(*p);
-  }
-  return false;
 }
 
 #endif /* QUIESCENCEGENERATOR_H */

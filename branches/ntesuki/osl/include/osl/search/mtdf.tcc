@@ -84,7 +84,8 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMove(int limit, const RealTime& timer)
 {
-  if (! timer.isNegative())
+  const bool use_timer = ! timer.isNegative();
+  if (use_timer)
   {
     this->timer = timer;
     memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
@@ -98,7 +99,7 @@ computeBestMove(int limit, const RealTime& timer)
     best_move = computeBestMoveOfPlayer<BLACK>(limit);
   else
     best_move = computeBestMoveOfPlayer<WHITE>(limit);
-  if (! timer.isNegative())
+  if (use_timer)
     memory_tester.resetTimeOut();
   return best_move;
 }
@@ -125,12 +126,13 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit_iterative, timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
+      memory_tester.testTimeOut();
       if (best_move.isNormal())
       {
 	bool time_over = false;
 	if (! timer.isNegative())
 	{
-	  const int current_time_left = timer.getTimeLeftApprox();
+	  const int current_time_left = timer.getTimeLeftInSeconds();
 	  last_iteration_consumed = (last_time_left - current_time_left);
 	  last_time_left = current_time_left;
 	  if (current_time_left < last_iteration_consumed)
@@ -160,6 +162,7 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit, timer);
       if (best_move.isNormal())
 	break;
+      memory_tester.testTimeOut();
 
       // ほっておくと投了
       if (limit >= 2000)
@@ -211,8 +214,9 @@ computeBestMoveOfPlayer(int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
-  // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
-  memory_tester.setState(memory_tester.state(), &record); 
+  assert(memory_tester.rootRecord() == 0
+	 || memory_tester.rootRecord() == record);
+  memory_tester.setRootRecord(record);
 
   // まずテーブルを牽く
   SearchMove best_move_in_table;
@@ -238,7 +242,8 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveSet& move_set = record->moves();
   while (true)
   {
-    const category::CategoryEnv env(&memory_tester.state(), limit, &memory_tester.history());
+    const category::CategoryEnv env(&memory_tester.state(), limit, 
+				    &memory_tester.history(), record);
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
@@ -289,7 +294,7 @@ computeBestMoveOfPlayer(int limit)
       }
       // 詰めろを考える
       if ((! my_king_in_check)
-	  && (! record->threatmate.isThreatmate()))
+	  && (! record->threatmate().isThreatmate(P)))
       {
 	Move threatmate_move;
 
@@ -300,7 +305,7 @@ computeBestMoveOfPlayer(int limit)
 	base_t::recorder.backFromCheckmateSearch();
 	if (threatmate)
 	{
-	  record->threatmate.setThreatmate();
+	  record->threatmate().setThreatmate(P, threatmate_move);
 	  if (base_t::table->isVerbose())
 	    std::cerr << "root threatmate " << threatmate_move << "\n";
 	}
@@ -354,12 +359,24 @@ computeBestMoveOfPlayer(int limit)
     }
   }
   // 取り合いの最善手を登録
-  memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
-					    base_t::winThreshold(P));
+  const int qvalue
+    = memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
+						base_t::winThreshold(P));
+  if (higher_moves.empty())
+  {
+    const int safe_threshold 
+      = qvalue + Eval::captureValue(newPtypeO(P,PAWN))*2 - eval::delta(P);
+    if (EvalTraits<P>::betterThan(threshold, safe_threshold))
+    {
+      threshold = safe_threshold;
+      currentVal = base_t::minusInfty(P);
+      threshold = EvalTraits<P>::max(threshold, currentVal+eval::delta(P));
+    }
+  }
   if (record->qrecord.bestMove().isNormal())
   {
     const MoveLogProb quiescence_move(record->qrecord.bestMove(),
-				      Probabilities::KillerMove);
+				      Probabilities::KillerMove-1);
     move_set.assignIfBetter(quiescence_move);
   }
   // すべての手を試す

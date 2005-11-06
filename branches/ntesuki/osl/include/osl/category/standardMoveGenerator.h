@@ -20,6 +20,7 @@
 #include "osl/category/classify.h"
 #include "osl/category/pass.h"
 #include "osl/category/gold.h"
+#include "osl/category/majorPiece.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -97,21 +98,27 @@ namespace osl
 			   CL(SideAttackDrop,
 			      CL(AddEffect,
 				 CL(AddSupport,
-				    CL(DirectAttackToKing8,
-				       CL(DirectDefenseToKing8,
-					  CL(SilverHeadOfKnight,
-					     CL(SlowApproach,
-						CL(LureGoldDiagonally,
-						   CL(TrapRook,
-						      CL(DanglingPawn,
-							 CL(Escape<KNIGHT>,
-							    CL(Escape<LANCE>,
-							       CL(Escape<PAWN>,
-								  CL(AntiPromotion,
-								     CL(EnteringKing,
-									CL(PtypePosition,
-									   NullCategory
-									  )))))))))))))))))))))))>
+				    CL(RookAddPawnSupport,
+				       CL(DirectAttackToKing8,
+					  CL(PrepareRookPromotion,
+					     CL(DirectDefenseToKing8,
+						CL(SilverHeadOfKnight,
+						   CL(SlowApproach,
+						      CL(LureGoldDiagonally,
+							 CL(PrepareForkGold,
+							    CL(TrapRook,
+							       CL(DanglingPawn,
+								  CL(GambitPawn,
+								     CL(Escape<KNIGHT>,
+									CL(Escape<LANCE>,
+									   CL(Escape<PAWN>,
+									      CL(AntiPromotion,
+										 CL(AnchorPawn,
+										    CL(ForwardPawnWithRookSupport,
+										       CL(EnteringKing,
+											  CL(PtypePosition,
+											     NullCategory
+											    )))))))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
@@ -139,9 +146,10 @@ namespace osl
 						       CL(Capture<KNIGHT>,
 							  CL(Capture<LANCE>,
 							     CL(AddEffectToLastMove,
-								CL(LegacyClassifier,
-								   NullCategory
-								  )))))))))))))))))))))
+								CL(SafeDropMajorPiece,
+								   CL(LegacyClassifier,
+								      NullCategory
+								     ))))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;

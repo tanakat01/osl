@@ -5,10 +5,16 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
+#include "osl/category/moveEvaluation.h"
+
+#include "osl/search/simpleHashRecord.h"
+#include "osl/effect_util/sendOffPosition.h"
+
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/container/position8.h"
 #include "osl/misc/loki.h"
 #include <utility>
 
@@ -19,8 +25,32 @@ namespace osl
 {
   namespace category
   {
+    struct CategoryUtilBase
+    {
+      static void findSendOff(const CategoryEnv& env, Position8& out)
+      {
+	const Player turn = env.state->getTurn();
+	if (env.record)
+	{
+	  out = env.record->qrecord.sendOffPosition(turn, *env.state);
+	}
+	else
+	{
+	  const Position king_position = env.state->getKingPosition(alt(turn));
+	  effect_util::SendOffPosition::find(turn, *env.state, king_position, 
+					     out);
+	}
+      }
+
+      // 適当な定数
+      enum {
+	SendOffBonus = eval::PtypeEvalTraits<PAWN>::val,
+	CaptureIfCheckmateBonus = eval::PtypeEvalTraits<PAWN>::val*2
+      };
+    };
+    
     template <class Category> 
-    struct CategoryUtil
+    struct CategoryUtil : public CategoryUtilBase
     {
     private:
       static void doNotCompile();	// not implemented;
@@ -34,7 +64,7 @@ namespace osl
       }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
-		Int2Type<STANDARD_TABLE>)
+		 Int2Type<STANDARD_TABLE>)
       {
 	if (Category::isInCategory(env, m))
 	  return std::make_pair(true, Category::getIndex(env,m,pieceValue));
@@ -42,7 +72,7 @@ namespace osl
       }
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move m, int pieceValue, 
-		Int2Type<TABLE>)
+		 Int2Type<TABLE>)
       {
 	return Category::getIndexIf(env, m, pieceValue);
       }
@@ -63,7 +93,7 @@ namespace osl
        * @param pieceValue 取り返し値
        */
       static std::pair<bool,size_t> getIndexIf(const CategoryEnv& env, 
-					    Move m, int pieceValue)
+					       Move m, int pieceValue)
       {
 	return getIndexIf(env, m, pieceValue, Int2Type<Category::probType>());
       }
@@ -103,13 +133,13 @@ namespace osl
       }
     private:
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    Int2Type<SPECIAL>)
+			   Int2Type<SPECIAL>)
       {
 	Category::generate(env, out);
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-		    Int2Type<TABLE>)
+			   Int2Type<TABLE>)
       {
 	// 今のところ getIndex を経由するよりも自分で全部作らせた方が速い
 	// see AddEffect, Escape
@@ -121,15 +151,23 @@ namespace osl
       {
 	MoveVector moves;
 	Category::generate(env, moves);
+	Position8 sendoffs;
+	if (Category::AdjustSendOff)
+	{
+	  findSendOff(env, sendoffs);
+	}
 	const int limit = env.limit;
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, *p);
+	  int diff = MoveEvaluation::evalLight(*env.state, *p);
+	  if (Category::AdjustSendOff
+	      && sendoffs.isMember(p->to()))
+	    diff = std::max(diff, (const int)SendOffBonus);
+	  
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  assert(p->isValid());
-	  if (! Category::isKingEscape)
+	  if (! Category::IsKingEscape)
 	  {
 	    if (moveProb <= limit) 
 	      out.push_back(*p, moveProb);
@@ -186,8 +224,7 @@ namespace osl
 	Category::generate(env, moves);
 	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
 	{
-	  const int diff = PieceEval::
-	    computeDiffAfterMoveForRP(*env.state, *p);
+	  const int diff = MoveEvaluation::evalLight(*env.state, *p);
 	  const size_t index = Category::getIndex(env, *p, diff);
 	  const int moveProb = Category::probTable[index];
 	  if (moveProb <= env.limit) 

@@ -11,7 +11,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/quiescenceWindow.h"
 #include "osl/search/quiescenceWindow.tcc"
-#include "osl/checkmate/immediateCheckmate.tcc"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -264,7 +264,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     record_if_unavailable.reset(new SimpleHashRecord());
     record = record_if_unavailable.get(); // memorize してはいけない
   }
-  const SimpleHashRecord *parent = record_stack.lastRecord(1);
+  assert(hasLastRecord(1));
+  const SimpleHashRecord *parent = lastRecord(1);
   SearchMove best_move_in_table;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
@@ -277,7 +278,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     Move checkmate_move=Move::INVALID();
     if ((!record->is_king_in_check)
 	&& record->checkmateNodesLeft(1)
-	&& (checkmate::ImmediateCheckmate::hasCheckmateDrop<P>
+	&& (checkmate::ImmediateCheckmate::hasCheckmateMove<P>
 	    (state(), checkmate_move)))
     {
       max_val= base_t::winByCheckmate(P);
@@ -288,7 +289,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     assert(record);
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
-    if (parent && parent->threatmate.maybeThreatmate())
+    if (parent && parent->threatmate().mayHaveCheckmate(alt(P)))
     {
       additional_limit = record->checkmateNodesLeft(100);
     }
@@ -313,21 +314,49 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
 
   search_assert(policy.window().isConsistent(P), lastMove());
+
+#ifndef DONT_USE_CHECKMATE
+  // 詰めろを考える
+  if ((! record->is_king_in_check)
+      && (! (record && record->threatmate().isThreatmate(P)))
+      && tryThreatmate())
+  {
+    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
+    if (record_memorize)
+    {
+      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
+    }
+    else
+    {
+      threatmate_limit /= 2;		// for safety against multiple calls
+    }
+    Move threatmate_move;
+    base_t::recorder.gotoCheckmateSearch(state(), threatmate_limit);
+    const bool threatmate
+      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
+			     record->qrecord.threatmate_oracle);
+    base_t::recorder.backFromCheckmateSearch();
+    if (threatmate)
+    {
+      record->threatmate().setThreatmate(P, threatmate_move);
+#ifndef NDEBUG
+      if (base_t::table->isVerbose() && curDepth() < 3)
+      {
+	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
+		  << " ";
+	history().dump(curDepth());
+      }
+#endif
+    }
+  }
+#endif
+
   /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   int checkmate_limit = 1;
   best_move = SearchMove();	// invalidate
-  if (curLimit() < 200)
-  {
-    // 手を生成できそうにないが，王手とテーブルのチェックだけはした
-    // シミュレーション済
-    goto move_generation_failure;
-  }
   // 探索前に ThreatmateState を設定
-  if ((! record->threatmate.maybeThreatmate()) && parent)
-  {
-    const bool in_check = EffectUtil::isKingInCheck(P, state());
-    record->threatmate = parent->threatmate.newStatus(in_check);
-  }
+  record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
+			      EffectUtil::isKingInCheck(P, state()));
 
   // テーブルにある手を試す
   if (base_t::validTableMove(state(), best_move_in_table.moveLogProb(), 
@@ -363,12 +392,17 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     // limited window
     const int pawn_value2 = Eval::captureValue(newPtypeO(alt(P),PAWN));
     const int current = policy.window().beta();
-    const std::pair<int,int> alpha_beta
-      = NullWindowToQWindow::halfPawn(current, pawn_value2*4);
-    const int alpha = eval::max(P, FixedEval::winThreshold(alt(P)), 
-				alpha_beta.first);
-    const int beta = eval::min(P, FixedEval::winThreshold(P), 
-			       alpha_beta.second);
+    int alpha = policy.window().alpha();
+    int beta = policy.window().beta();
+    if (EvalTraits<P>::notLessThan(alpha, beta))
+    {
+      const std::pair<int,int> alpha_beta
+	= NullWindowToQWindow::halfPawn(current, pawn_value2*4);
+      alpha = eval::max(P, FixedEval::winThreshold(alt(P)), 
+			alpha_beta.first);
+      beta = eval::min(P, FixedEval::winThreshold(P), 
+		       alpha_beta.second);
+    }
     quiescenceValue<P>(alpha, beta);
 #endif
   }
@@ -425,7 +459,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       assert(static_cast<unsigned int>(curLimit()) < 4096);
       checkmate_limit = checkmate::limitToCheckCount(curLimit());
     }
-    if (record->threatmate.mayHaveCheckmate())
+    if (record->threatmate().mayHaveCheckmate(alt(P))
+	|| (parent && parent->threatmate().maybeThreatmate(alt(P))))
       checkmate_limit += std::max(100, checkmate_limit);
     if (root_limit < 600)
       checkmate_limit /= 2;
@@ -459,42 +494,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     }
   }
 checkmate_done:
-  // 詰めろを考える
-  if ((! record->is_king_in_check)
-      && (! (record && record->threatmate.isThreatmate()))
-      && tryThreatmate())
-  {
-    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
-    if (record_memorize)
-    {
-      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
-    }
-    else
-    {
-      threatmate_limit /= 2;		// for safety against multiple calls
-    }
-    Move threatmate_move;
-    base_t::recorder.gotoCheckmateSearch(state(), threatmate_limit);
-    const bool threatmate
-      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
-			     record->qrecord.threatmate_oracle);
-    base_t::recorder.backFromCheckmateSearch();
-    if (threatmate)
-    {
-      record->threatmate.setThreatmate();
-#ifndef NDEBUG
-      if (base_t::table->isVerbose() && curDepth() < 3)
-      {
-	std::cerr << "threatmate by " << record::csa::show(threatmate_move)
-		  << " ";
-	history().dump(curDepth());
-      }
-#endif
-    }
-  }
 #endif
   search_assert(policy.window().isConsistent(P), lastMove());
-  if (curLimit() < 100)
+  if (curLimit() < 200)
     goto move_generation_failure;
     
   // 既にテーブルに登録された手を試す
@@ -589,15 +591,7 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  if (record->threatmate.maybeThreatmate())
-  {
-    // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
-    max_val = FixedEval::threatmatePenalty(P) + eval.value();
-  }
-  else
-  {
-    max_val = quiescenceValue<P,Policy>(policy);
-  }
+  max_val = quiescenceValue<P,Policy>(policy);
   if (record_memorize)
   {
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?
@@ -612,20 +606,33 @@ template <osl::Player P>
 int osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 quiescenceValue(int alpha, int beta, int depth)
 {
+  testTimeOut();
   typedef QuiescenceSearch<eval_t> qsearcher_t;
   qsearcher_t qs(static_cast<SearchStateCore&>(*this), *base_t::table);
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
   int result;
-#ifndef DONT_USE_QSEARCH_PROBCUT
-  if (depth >= 8)
-    result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
-  else
-    result = qs.template search<P>(alpha, beta, eval, last_move, depth);
+#ifdef DONT_USE_QSEARCH_PROBECUT
+  const bool probecut_suitable = false;
 #else
-  result = qs.template search<P>(alpha, beta, eval, last_move, depth);
+  const Position my_king = state().getKingPosition(P);
+  const bool probecut_suitable 
+    = (! last_move.isNormal()) 
+    || (! Neighboring8Direct::hasEffect(state(), last_move.ptypeO(), 
+					last_move.to(), my_king));
 #endif
+  if (probecut_suitable)
+  {
+    if (depth >= 8)
+      result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
+    else
+      result = qs.template search<P>(alpha, beta, eval, last_move, depth);
+  }
+  else
+  {
+    result = qs.template search<P>(alpha, beta, eval, last_move, depth);
+  }
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
 }
@@ -674,7 +681,7 @@ isReasonableMove(Move move, int pawn_sacrifice)
   const int current = (turn == BLACK) 
     ? quiescenceValue<BLACK>(alpha, beta)
     : quiescenceValue<WHITE>(alpha, beta);
-  const int pawn_value = Eval::captureValue(newPtypeO(turn, PAWN));
+  const int pawn_value = Eval::captureValue(newPtypeO(turn, PAWN))*pawn_sacrifice;
   
   const HashKey new_hash = currentHash().newHashWithMove(move);
   int result;
@@ -691,7 +698,7 @@ isReasonableMove(Move move, int pawn_sacrifice)
     doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper);
     result = helper.result;
   }
-  return eval::betterThan(turn, result, current - pawn_value);
+  return eval::betterThan(turn, result, current + pawn_value);
 }
 
 /* ------------------------------------------------------------------------- */

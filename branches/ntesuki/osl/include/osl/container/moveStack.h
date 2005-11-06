@@ -1,6 +1,7 @@
 #ifndef _MOVE_STACK_H
 #define _MOVE_STACK_H
 #include "osl/container/moveVector.h"
+#include "osl/stl/vector.h"
 #include <cassert>
 namespace osl
 {
@@ -12,7 +13,8 @@ namespace osl
    */
   class MoveStack
   {
-    MoveVector data;
+    typedef vector<Move> vector_t;
+    vector_t data;
   public:
     MoveStack();
     void clear();

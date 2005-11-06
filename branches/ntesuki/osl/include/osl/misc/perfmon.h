@@ -15,7 +15,6 @@ namespace osl
   {
     class PerfMon
     {
-      unsigned long long cycles;
 #ifdef HAVE_TSC
       unsigned long long start_time;
 #else
@@ -45,23 +44,18 @@ namespace osl
 	const unsigned long long end_time
 	  = ((static_cast<unsigned long long>(dx)<<32)
 	     + static_cast<unsigned long long>(ax));
-	cycles=end_time - PerfMon::start_time;
-	return cycles;
+	return (end_time - PerfMon::start_time);
 #else
 	rusage end_time;
 	int ret=getrusage(RUSAGE_SELF,&end_time);
 	assert(ret==0);
-	cycles=(end_time.ru_utime.tv_sec - start_time.ru_utime.tv_sec)*1000000
-	  +(end_time.ru_utime.tv_usec - start_time.ru_utime.tv_usec)
-	return cycles;
+	return (end_time.ru_utime.tv_sec - start_time.ru_utime.tv_sec)*1000000
+	  +(end_time.ru_utime.tv_usec - start_time.ru_utime.tv_usec);
 #endif
       }
       void stop(const char *message,int loop){
-	stop();
+	const unsigned long long cycles=stop();
 	PerfMon::message(cycles, message, loop);
-      }
-      unsigned long long getCycles() const {
-	return cycles;
       }
       static void message(unsigned long long cycles,
 			  const char *message,int loop);

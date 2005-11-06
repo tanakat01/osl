@@ -1,6 +1,7 @@
 /* silver.cc
  */
 #include "osl/category/silver.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

@@ -103,6 +103,16 @@ namespace osl
     assert(isPiece(ret));
     return ret;
   }
+
+  inline bool isMajorBasic(Ptype ptype)
+  {
+    return ptype >= 14;
+  }
+  inline bool isMajor(Ptype ptype)
+  {
+    assert(isPiece(ptype));
+    return isMajorBasic(unpromote(ptype));
+  }
   
   /**
    * Player + Ptype [-15, 15] 

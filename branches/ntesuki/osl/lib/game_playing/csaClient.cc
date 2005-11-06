@@ -48,6 +48,7 @@ CsaClient::readAndProcessCommand()
     const GameState::MoveType illegal_move = state->isIllegal(op_move);
     if (illegal_move)
     {
+      std::cerr << "illegal move: " << line << "\n";
       logger->inputError(line.c_str());
       if (illegal_move == GameState::PAWN_DROP_FOUL)
 	logger->writeComment("pawn drop foul");

@@ -1,14 +1,13 @@
 /* classify.tcc
  */
-#ifndef _CLASSIFY_TCC
-#define _CLASSIFY_TCC
+#ifndef OSL_CATEGORY_CLASSIFY_TCC
+#define OSL_CATEGORY_CLASSIFY_TCC
       
 #include "osl/category/classify.h"
 #include "osl/category/categoryUtil.h"
+#include "osl/category/moveEvaluation.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/move_classifier/moveAdaptor.h"
-#include "osl/eval/pieceEval.h"
 #include <algorithm>
 #include <cassert>
 
@@ -20,13 +19,16 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
   move_action::Store store(moves);
   move_generator::AllMoves<NumEffectState,move_action::Store>::
     generateMoves(env.state->getTurn(),*env.state, store);
+
+  Position8 sendoffs;
+  CategoryUtilBase::findSendOff(env, sendoffs);
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
     const int max = env.limit+1;
-    const int diff = PieceEval::
-      computeDiffAfterMoveForRP(*env.state, *p);
+    const int diff = MoveEvaluation::evalDetailed(*env.state, *p, sendoffs);
+    
     const int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
     if (prob < max)
@@ -98,7 +100,7 @@ getMinProb(CategoryList<Head,NullCategory>,
   return cur;
 }
 
-#endif /* _CLASSIFY_TCC */
+#endif /* OSL_CATEGORY_CLASSIFY_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -78,15 +78,16 @@ namespace osl
       const search::SearchRecorder& recorder() const { return *recorder_ptr; }
 
       bool stopSearchNow();
-      bool canStopSearch() const;
+      bool canStopSearch();	// 呼出を省略されないよう念の為 const でなくした
       /**
        * searchWithSecondsForThisMove を呼び出す
        */
-      const Move selectBestMove(const GameState&, int);
+      const Move selectBestMove(const GameState&, int, int);
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
-      void setUpTable(const GameState&, int draw);
+      /** @return time consumed in seconds */
+      int setUpTable(const GameState&, int draw);
       template <class Searcher>
       const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
       template <class Searcher>
@@ -101,7 +102,7 @@ namespace osl
       const Config& getConfig() const { return config; }
 
       static int secondsForThisMove(const GameState& state,
-				    int total_seconds_left);
+				    int total_seconds_left, int byoyomi);
     };
 
   } // namespace game_playing

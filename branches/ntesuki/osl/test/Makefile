@@ -7,7 +7,7 @@ OSL_HOME = ..
 OSL_DATADIR = $(shell dirname `pwd`)/data/
 CSAFILES = $(OSL_DATADIR)kifdat/
 
-LOADLIBES += -losl -lcppunit -lm -lboost_thread
+LOADLIBES += -losl -lcppunit -lboost_thread $(LDLIBS)
 
 ifeq ($(CXX),icc)
 PROF = -w1 -O0  -DDEBUG
@@ -24,7 +24,7 @@ CXXOPTFLAGS =  -O2
 PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
 endif
 endif
-CXXFLAGS = -DPPAIRFILE=\"$(OSL_DATADIR)sibling.pair\" -DCSAFILES=\"$(CSAFILES)\" \
+CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
 	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
@@ -59,7 +59,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
-	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) 
+	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
@@ -72,10 +73,12 @@ MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 	effectUtil.t.o sendOffPosition.t.o
+THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
-	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o threatmateState.t.o \
+	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o \
+	threatmateState.t.o dualThreatmateState.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
 	shouldPromoteCut.t.o searchMoveVector.t.o \
@@ -88,10 +91,11 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
 	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
+	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
+	immediateCheckmate.t.o proofNumberTable.t.o \
 	analyzer/proofTreeDepth.t.o \
 	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
-	h_seed/nearKing24.t.o immediateCheckmate.t.o
-# ?	fixedDepthSearcher.t.o 
+	h_seed/nearKing24.t.o
 NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	ntesukiCheckmateReason.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o \
@@ -102,7 +106,7 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
-	bigram.t.o pawn.t.o gold.t.o
+	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o

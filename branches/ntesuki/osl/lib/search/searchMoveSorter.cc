@@ -3,15 +3,6 @@
 #include "osl/search/searchMoveSorter.h"
 #include "osl/record/csa.h"
 #include <iostream>
-namespace osl
-{
-  namespace search
-  {
-    // explicit template instantiation
-    template class SearchMoveSorter<BLACK>;
-    template class SearchMoveSorter<WHITE>;
-  } // namespace search
-} // namespace osl
 
 template <osl::Player P>
 osl::search::
@@ -112,6 +103,15 @@ SearchMoveSorter<P>::isValidAll() const
   }
   return true;
 }
+namespace osl
+{
+  namespace search
+  {
+    // explicit template instantiation
+    template class SearchMoveSorter<BLACK>;
+    template class SearchMoveSorter<WHITE>;
+  } // namespace search
+} // namespace osl
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

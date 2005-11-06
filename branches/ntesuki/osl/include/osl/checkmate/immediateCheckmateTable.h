@@ -2,6 +2,9 @@
  */
 #ifndef _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
 #define _CHECKMATE_IMMEDIATE_CHECKMATE_TABLE_H
+#include "osl/checkmate/king8Info.h"
+#include "osl/ptype.h"
+#include "osl/direction.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include "osl/container/pieceMask.h"
@@ -20,13 +23,13 @@ namespace osl
     public:
       ImmediateCheckmateTable();
 
-      const PieceMask dropMask(unsigned int canMoveMask) const
+      const PieceMask dropMask(King8Info canMoveMask) const
       {
-	return dropMasks[canMoveMask&0xffff];
+	return dropMasks[canMoveMask.value&0xffff];
       }
-      unsigned int ptypeDropMask(Ptype ptype,unsigned int canMoveMask) const
+      unsigned int ptypeDropMask(Ptype ptype,King8Info canMoveMask) const
       {
-	return ptypeDropMasks((canMoveMask>>8)&0xff,ptype);
+	return ptypeDropMasks(canMoveMask.liberty(),ptype);
       }
       unsigned int blockingMask(Ptype ptype,Direction dir) const
       {

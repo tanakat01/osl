@@ -136,6 +136,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 			 const HashKey& key, const PathEncoding& path,
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
+  check_assert(depth >= 0);
   check_stack.push_back(CheckStackEntry(nextMove, name, record, key, path,
 				       proofLimit, disProofLimit));
 
@@ -188,6 +189,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name, 
 			      const CheckHashRecord *record)
 {
+  check_assert(depth >= 0);
   check_stack.pop_back();
 
   if (DepthTracer::maxVerboseLogDepth <= depth)

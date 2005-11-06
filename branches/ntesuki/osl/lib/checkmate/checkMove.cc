@@ -8,7 +8,8 @@ namespace
 {
   void show_flags(std::ostream& os, int flags)
   {
-    os << ((flags & MoveFlags::Upward) ? 'u' : '-')
+    os << ((flags & MoveFlags::ImmediateCheckmate) ? 'I' : '-')
+       << ((flags & MoveFlags::Upward) ? 'u' : '-')
        << ((flags & MoveFlags::NoPromote) ? 'n' : '-')
        << ((flags & MoveFlags::SacrificeAttack) ? 's' : '-')
        << ((flags & MoveFlags::BlockingBySacrifice) ? 'b' : '-')

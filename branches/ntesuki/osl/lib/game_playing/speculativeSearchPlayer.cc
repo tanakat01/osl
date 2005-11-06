@@ -25,12 +25,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   volatile bool thread_finished;
   Move predicted_move;
   Move next_move;
+  bool verbose;
   // これらはoperator()から書き込む
   Move *next_move_for_thread;
   volatile bool *thread_finished_for_thread;
 
   SpeculativeThread() : player(), parent_is_verbose(false),
 			thread_finished(true),
+			verbose(false),
 			next_move_for_thread(&next_move),
 			thread_finished_for_thread(&thread_finished)
   {
@@ -45,9 +47,9 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     *thread_finished_for_thread = false;
     state->pushMove(predicted_move);
     player->pushMove(predicted_move);
-    player->setVerbose(false);
+    player->setVerbose(verbose);
     *next_move_for_thread = Move::INVALID();
-    *next_move_for_thread = player->selectBestMove(*state, -1); // infinity
+    *next_move_for_thread = player->selectBestMove(*state, -1, -1); // infinity
     *thread_finished_for_thread = true;
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
@@ -58,19 +60,30 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
       player->recorder().reportCount(std::cerr);
   }
   void run(Move prediction, const GameState& main_state,
-	   const SearchPlayer& main_player)
+	   const SearchPlayer& main_player, bool verbose)
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     parent_is_verbose = player->getConfig().verbose;
     assert(! thread.get());
     predicted_move = prediction;
     state = main_state.clone();
-    thread.reset(new boost::thread(*this));
+    this->verbose = verbose;
+    try
+    {
+      thread.reset(new boost::thread(*this));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
-    time_t now = time(0);
-    std::cerr << "speculative searh for " << record::csa::show(predicted_move) 
-	      << " " << ctime(&now);
+      time_t now = time(0);
+      std::cerr << "speculative search for " << record::csa::show(predicted_move) 
+		<< " " << ctime(&now);
 #endif
+    }
+    catch (boost::thread_resource_error&)
+    {
+      time_t now = time(0);
+      std::cerr << "thread creation failure " << ctime(&now);
+      thread.reset();
+      predicted_move = Move::INVALID();
+    }
   }
   void join()
   {
@@ -85,14 +98,25 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   {
     if (! thread_finished)
     {
+#ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
+      time_t now = time(0);
+      std::cerr << "need to call stopSearchNow " << ctime(&now);
+#endif
       while ((! thread_finished)
 	     && (! player->canStopSearch()))	// TODO:conditional wait
       {
-	timespec rq = { 0, 1000 }, rm;
-	nanosleep(&rq, &rm);
+	timespec rq = { 0, 20000000 }, rm;
+	while (nanosleep(&rq, &rm) == -1) 
+	{
+	  rq = rm;
+	}
       }
       if (! thread_finished)
       {
+#ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
+	time_t now = time(0);
+	std::cerr << "calling stopSearchNow " << ctime(&now);
+#endif
 	const bool success
 	  = player->stopSearchNow();
 	if (! success)
@@ -106,11 +130,12 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
 };
 
 osl::game_playing::SpeculativeSearchPlayer::
-SpeculativeSearchPlayer(Player my_turn, SearchPlayer *player)
+SpeculativeSearchPlayer(Player my_turn, SearchPlayer *player, int threads)
   : main_player(player), 
     speculative_thread0(new SpeculativeThread()),
     speculative_thread1(new SpeculativeThread()),
-    my_turn(my_turn)
+    my_turn(my_turn),
+    max_threads(threads)
 {
 }
 osl::game_playing::
@@ -138,10 +163,14 @@ pushMove(Move m)
       previous_state->pushMove(m);
       MoveVector moves;
       main_player->pickUpBestMoves(*previous_state, moves);
-      if (moves.size() > 0)
-	speculative_thread0->run(moves[0], *previous_state, *main_player);
-      if (moves.size() > 1)
-	speculative_thread1->run(moves[1], *previous_state, *main_player);
+      const bool run_thread0 = moves.size() > 0 && max_threads > 0;
+      const bool run_thread1 = moves.size() > 1 && max_threads > 1;
+      if (run_thread0)
+	speculative_thread0->run(moves[0], *previous_state, *main_player,
+				 (! run_thread1));
+      if (run_thread1)
+	speculative_thread1->run(moves[1], *previous_state, *main_player,
+				 false);
       previous_state.reset();
     }
   }
@@ -190,7 +219,7 @@ stopSearchNow()
 }
 
 const osl::Move osl::game_playing::SpeculativeSearchPlayer::
-selectBestMove(const GameState& state, int seconds)
+selectBestMove(const GameState& state, int seconds, int byoyomi)
 {
   Move result = Move::INVALID();
   SpeculativeThread *match = 0;
@@ -207,7 +236,8 @@ selectBestMove(const GameState& state, int seconds)
   {
     time_t start_time = time(0);
     time_t stop_time = start_time
-      + search::TimeControl::secondsForThisMove(seconds);
+      + std::max(1,
+		 match->player->secondsForThisMove(state, seconds, byoyomi)-1);
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "match " << ctime(&start_time);
     std::cerr << "wait for " << ctime(&stop_time);
@@ -244,7 +274,7 @@ selectBestMove(const GameState& state, int seconds)
     std::cerr << "start search for " << record::csa::show(last_move)
 	      << " (unexpected): " << ctime(&now);
 #endif
-    result = main_player->selectBestMove(state, seconds);
+    result = main_player->selectBestMove(state, seconds, byoyomi);
   }
   previous_state = state.clone();
   speculative_thread0->join();

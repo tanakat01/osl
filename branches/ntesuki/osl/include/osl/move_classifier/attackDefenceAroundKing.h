@@ -4,7 +4,7 @@
 #define _ATTACK_DEFENCE_AROUND_KING_MC_H
 
 #include "osl/effect_util/neighboring25Direct.h"
-#include "osl/state/numEffectState.h"
+#include "osl/state/simpleState.h"
 #include "osl/direction.h"
 
 namespace osl
@@ -23,7 +23,7 @@ namespace osl
     struct AttackDefenceAroundKing
     {
       static bool
-      isMember(const NumEffectState& state, Move move)
+      isMember(const SimpleState& state, Move move)
       {
 	const PtypeO ptypeO = move.ptypeO();
 	Position from = move.to();

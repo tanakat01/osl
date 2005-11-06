@@ -4,6 +4,7 @@
 #define SEARCH_THREATMATESTATE_H
 
 #include "osl/misc/carray.h"
+#include "osl/move.h"
 #include <iosfwd>
 namespace osl
 {
@@ -32,13 +33,18 @@ namespace osl
 	MAY_HAVE_CHECKMATE,
       };
     private:
+      Move threatmate_move;
       char current_status;
       static const CArray<Status,5*2> transition;
     public:
       ThreatmateState(Status s=UNKNOWN) : current_status(s)
       {
       }
-      void setThreatmate(Status s=THREATMATE) { current_status = s; }
+      void setThreatmate(Status s) { current_status = s; }
+      void setThreatmate(Move m) { 
+	threatmate_move = m;
+	current_status = THREATMATE; 
+      }
 
       bool isUnknown() const { return current_status == UNKNOWN; }
       bool isThreatmate() const { return current_status == THREATMATE; }
@@ -50,9 +56,18 @@ namespace osl
 	return current_status == MAY_HAVE_CHECKMATE; 
       }
       Status status() const { return static_cast<Status>(current_status); }
+      const Move threatmateMove() const { return threatmate_move; }
       const ThreatmateState newStatus(bool is_check) const
       {
 	return transition[current_status*2+is_check];
+      }
+
+      void update(const ThreatmateState *parent, bool in_check)
+      {
+	if ((! maybeThreatmate()) && parent)
+	{
+	  *this = parent->newStatus(in_check);
+	}
       }
     };
     std::ostream& operator<<(std::ostream&, ThreatmateState);

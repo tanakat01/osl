@@ -15,7 +15,7 @@ endif
 
 ifeq ($(CXX),icc)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O
 OTHERFLAGS = -w1 -DDEBUG
 else
 CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
@@ -28,7 +28,7 @@ WARNING_FLAGS += -Wall -Wwrite-strings -Werror
 # -W 反引分釐恟及煞屢互請月
 OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
 ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG  -DCHECKMATE_DEBUG
+CXXOPTFLAGS ?= -O0 -DDEBUG 
 else
 CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 ifndef PROF
@@ -55,6 +55,8 @@ OBJS = 	\
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
 	stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o \
@@ -64,14 +66,14 @@ OBJS = 	\
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
-	container/nearMask.o container/pieceValues.o \
+	container/nearMask.o container/pieceValues.o container/position8.o \
 	eval/pieceEval.o eval/progressEval.o \
 	eval/eachPlayerPieceEval.o eval/eachPlayerAttackDefense.o \
 	eval/eachPlayerProgressEval.o \
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
-	eval/ppair/endgameEval.o eval/ppair/piecePairEvalBase.o \
+	eval/ppair/piecePairEvalBase.o \
 	state/pawnMaskState.o state/evalHashEffectState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
@@ -81,7 +83,7 @@ OBJS = 	\
 	move.o direction.o  positionCompressor.o sennichite.o \
 	centering3x3.o centering5x3.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
-	tables.o repetitionCounter.o \
+	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o
 
@@ -96,27 +98,30 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	searchRecorder.o searchMoveSorter.o searchWindow.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
-	searchMoveSet.o threatmateState.o recordStack.o searchState.o \
+	searchMoveSet.o threatmateState.o dualThreatmateState.o \
+	recordStack.o searchState.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
-	mtdf.o alphaBeta.o nullWindowSearch.o \
+	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
-	simpleCheckHashTable.o arrayCheckHashTable.o \
-	proofPieces.o disproofPieces.o \
+	simpleCheckHashTable.o arrayCheckHashTable.o visitedCounter.o \
+	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
+	checkmateIfCapture.o proofNumberTable.o \
+	immediateCheckmate.o immediateCheckmateTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o \
 	h_estimator/slowEval.o h_estimator/nearKing24.o h_estimator/nearKing24Squared.o h_estimator/effectKing24.o  \
 	h_seed/features.o h_seed/nearKing24.o h_seed/seedMap.o \
-	h_seed/effectKing24.o immediateCheckmate.o immediateCheckmateTable.o
+	h_seed/effectKing24.o
 NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	dumpPdNtesukiTable.o ntesukiSearcher.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o \
 	oracleProverLight.o
@@ -124,14 +129,14 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
-        attackDefenceAroundKing.o \
+        attackDefenceAroundKing.o majorPiece.o moveEvaluation.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
 	bigramPosition.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
-EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o \
+EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
 	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
@@ -139,6 +144,9 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	mtdfPlayer.o alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	tableStack.o speculativeSearchPlayer.o
+BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
+	threatmatePool.o
+THREATMATE_OBJS = kfendPredictor.o richPredictor.o
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 DEPS = $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
