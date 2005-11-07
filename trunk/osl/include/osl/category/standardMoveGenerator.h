@@ -21,6 +21,7 @@
 #include "osl/category/pass.h"
 #include "osl/category/gold.h"
 #include "osl/category/majorPiece.h"
+#include "osl/category/knight.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -94,32 +95,35 @@ namespace osl
 	       CL(AddEffectToLastEffect,
 		  CL(StabInTheBack,
 		     CL(Promote,
-			CL(SideAttack,
-			   CL(SideAttackDrop,
-			      CL(AddEffect,
-				 CL(AddSupport,
-				    CL(RookAddPawnSupport,
-				       CL(DirectAttackToKing8,
-					  CL(PrepareRookPromotion,
-					     CL(DirectDefenseToKing8,
-						CL(SilverHeadOfKnight,
-						   CL(SlowApproach,
-						      CL(LureGoldDiagonally,
-							 CL(PrepareForkGold,
-							    CL(TrapRook,
-							       CL(DanglingPawn,
-								  CL(GambitPawn,
-								     CL(MoveSaGWithPawn,
-									CL(Escape<KNIGHT>,
-									   CL(Escape<LANCE>,
-									      CL(Escape<PAWN>,
-										 CL(AntiPromotion,
-										    CL(AnchorPawn,
-										       CL(ForwardPawnWithRookSupport,
-											  CL(EnteringKing,
-											     CL(PtypePosition,
-												NullCategory
-											       ))))))))))))))))))))))))))))))>
+			CL(KnightDoubleAttack,
+			   CL(SideAttack,
+			      CL(SideAttackDrop,
+				 CL(AddEffect,
+				    CL(AddSupport,
+				       CL(RookAddPawnSupport,
+					  CL(KnightToAttack,
+					     CL(JoiningKnights,
+						CL(DirectAttackToKing8,
+						   CL(PrepareRookPromotion,
+						      CL(DirectDefenseToKing8,
+							 CL(SilverHeadOfKnight,
+							    CL(SlowApproach,
+							       CL(LureGoldDiagonally,
+								  CL(PrepareForkGold,
+								     CL(TrapRook,
+									CL(DanglingPawn,
+									   CL(GambitPawn,
+									      CL(MoveSaGWithPawn,
+										 CL(Escape<KNIGHT>,
+										    CL(Escape<LANCE>,
+										       CL(Escape<PAWN>,
+											  CL(AntiPromotion,
+											     CL(AnchorPawn,
+												CL(ForwardPawnWithRookSupport,
+												   CL(EnteringKing,
+												      CL(PtypePosition,
+													 NullCategory
+													)))))))))))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
