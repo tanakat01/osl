@@ -17,6 +17,7 @@ namespace osl
     DEF_CATEGORY_TABLE(FixedValueTable, SideAttackDrop);
     DEF_CATEGORY_TABLE(FixedValueTable, PawnBeforePawn);
     DEF_CATEGORY_TABLE(FixedValueTable, AnchorPawn);
+    DEF_CATEGORY_TABLE(FixedValueTable, MoveSaGWithPawn);
   }
 }
 
