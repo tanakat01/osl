@@ -28,6 +28,7 @@ CuiClient::run()
 {
   try
   {
+    logger->writeComment("game start");
     while (1)
     {
       while (! isComputer(state->state().getTurn()))
