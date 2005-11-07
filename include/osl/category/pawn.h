@@ -439,6 +439,55 @@ namespace osl
 	  && env.state->hasEffectByPtype<ROOK>(alt(player), head);
       }
     };
+
+    struct MoveSaGWithPawn : FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 400
+      static const char*getName() { return "MoveSaGWithPawn"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != PAWN || !move.isDrop())
+	  return false;
+	const Player player = move.player();
+	const Player opponent = alt(player);
+	const Position to = move.to();
+	const Position target =
+	  Board_Table.nextPosition(player, to ,U);
+	const Piece piece = env.state->getPieceAt(target);
+
+	if (!piece.isEmpty() && piece.owner() == opponent)
+	{
+	  const Position left =
+	    Board_Table.nextPosition(opponent, target ,L);
+	  const Position right =
+	    Board_Table.nextPosition(opponent, target ,R);
+	  const Position down =
+	    Board_Table.nextPosition(opponent, target ,D);
+	  if (piece.ptype() == GOLD &&
+	      ((left.isOnBoard() && env.state->hasEffectBy(player, left))
+	       || (right.isOnBoard() && env.state->hasEffectBy(player, right))
+	       || (down.isOnBoard() && env.state->hasEffectBy(player, down))))
+	      return true;
+
+	  const Position down_left =
+	    Board_Table.nextPosition(player, target ,DL);
+	  const Position down_right =
+	    Board_Table.nextPosition(player, target ,DR);
+	  const Position up_left =
+	    Board_Table.nextPosition(player, target ,UL);
+	  const Position up_right =
+	    Board_Table.nextPosition(player, target ,UR);
+
+	  if (piece.ptype() == SILVER &&
+	      ((down_left.isOnBoard() && env.state->hasEffectBy(player, down_left))
+	       || (down_right.isOnBoard() && env.state->hasEffectBy(player, down_right))
+	       || up_left.isOnBoard() && env.state->hasEffectBy(player, up_left)
+	       || (up_right.isOnBoard() && env.state->hasEffectBy(player, up_right))))
+	      return true;
+	}
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 
