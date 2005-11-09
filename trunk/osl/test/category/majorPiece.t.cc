@@ -13,23 +13,25 @@
 #include <algorithm>
 #include <fstream>
 
-class RookPromotionTest : public CppUnit::TestFixture
+class MajorPieceTest : public CppUnit::TestFixture
 {
-  CPPUNIT_TEST_SUITE(RookPromotionTest);
+  CPPUNIT_TEST_SUITE(MajorPieceTest);
   CPPUNIT_TEST(testGenerate);
+  CPPUNIT_TEST(testOpenAttack);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate();
+  void testOpenAttack();
 private:
   template<class Category>
   void testGenerateOne(const char *board, const char *move);
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(RookPromotionTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(MajorPieceTest);
 
 #include <iostream>
 template<class Category>
-void RookPromotionTest::
+void MajorPieceTest::
 testGenerateOne(const char *board, const char *move)
 {
   osl::record::csa::CsaString csa(board);
@@ -57,7 +59,7 @@ testGenerateOne(const char *board, const char *move)
   }
 }
 
-void RookPromotionTest::testGenerate()
+void MajorPieceTest::testGenerate()
 {
   testGenerateOne<osl::category::PrepareRookPromotion>
     ("P1-OU-KE-KI *  * -KI *  * -KY\n"
@@ -205,6 +207,123 @@ void RookPromotionTest::testGenerate()
      "P-00FU\n"
      "+\n", "");
 }
+
+void MajorPieceTest::testOpenAttack()
+{
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE * -KI * -HI * -KE-KY\n"
+     "P2 * -OU-GI * -KI *  * -KA * \n"
+     "P3 * -FU-FU-FU-FU *  *  * -FU\n"
+     "P4-FU *  *  * -GI-FU-FU *  * \n"
+     "P5 *  *  *  *  *  * +FU * +FU\n"
+     "P6+FU * +FU * +FU *  * +GI * \n"
+     "P7 * +FU+KA+FU * +FU *  * +KE\n"
+     "P8 *  * +OU * +KI *  * +HI * \n"
+     "P9+KY+KE+GI+KI *  *  *  * +KY\n"
+     "P-00FU00FU\n"
+     "+\n", "+2637GI");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE * -KI * -HI * -KE-KY\n"
+     "P2 * -OU-GI * -KI *  * -KA * \n"
+     "P3 * -FU-FU-FU-FU *  *  * -FU\n"
+     "P4-FU *  *  *  * -FU-FU *  * \n"
+     "P5 *  *  *  *  *  * +FU * +FU\n"
+     "P6+FU * +FU * +FU *  * +GI * \n"
+     "P7 * +FU+KA+FU * +FU *  * +KE\n"
+     "P8 *  * +OU * +KI *  * +HI * \n"
+     "P9+KY+KE+GI+KI *  * -GI * +KY\n"
+     "P-00FU00FU\n"
+     "+\n", "");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE * -KI *  *  * -KE-KY\n"
+     "P2 * -OU-GI * -KI-KA * -RY * \n"
+     "P3 * -FU-FU-FU-FU *  *  * -FU\n"
+     "P4-FU *  *  * -GI-FU-FU *  * \n"
+     "P5 *  *  *  *  *  * +FU * +FU\n"
+     "P6+FU * +FU * +FU *  * +GI * \n"
+     "P7 * +FU+KA+FU * +FU *  * +KE\n"
+     "P8 *  * +OU * +KI *  * +RY * \n"
+     "P9+KY+KE+GI+KI *  *  *  * +KY\n"
+     "P-00FU00FU\n"
+     "+\n", "+2637GI");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE * -KI *  *  * -KE-KY\n"
+     "P2 * -OU-GI * -KI-KA * -HI * \n"
+     "P3 * -FU-FU-FU-FU *  * -FU-FU\n"
+     "P4-FU *  *  * -GI-FU-FU *  * \n"
+     "P5 *  *  *  *  *  * +FU * +FU\n"
+     "P6+FU * +FU * +FU *  * +GI * \n"
+     "P7 * +FU+KA+FU * +FU *  * +KE\n"
+     "P8 *  * +OU * +KI *  * +HI * \n"
+     "P9+KY+KE+GI+KI *  *  *  * +KY\n"
+     "P-00FU\n"
+     "+\n", "");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE * -KI *  *  * -KE-KY\n"
+     "P2 * -OU-GI * -KI *  * -HI * \n"
+     "P3 * -FU-FU-FU-FU * -KA * -FU\n"
+     "P4-FU *  *  * -GI-FU-FU *  * \n"
+     "P5 *  *  *  *  *  * +FU * +FU\n"
+     "P6+FU * +FU * +FU *  * +GI * \n"
+     "P7 * +FU+KA+FU * +FU *  * +KE\n"
+     "P8 *  * +OU * +KI *  * +HI * \n"
+     "P9+KY+KE+GI+KI *  *  *  * +KY\n"
+     "P-00FU00FU\n"
+     "+\n", "");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+     "P2 * -KA *  *  * -GI * -HI * \n"
+     "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+     "P4 *  *  *  *  *  * -FU *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6+FU+FU+FU *  *  *  *  *  * \n"
+     "P7 *  * +GI+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +KA+KI *  *  *  * +HI * \n"
+     "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+     "+", "+7768GI");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+     "P2 *  *  *  *  * -GI * -HI * \n"
+     "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+     "P4 *  *  *  *  *  * -FU-KA * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6+FU+FU+FU *  *  *  *  *  * \n"
+     "P7 *  * +GI+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +UM+KI *  *  *  * +HI * \n"
+     "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+     "+", "+7768GI");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+     "P2 * -HI *  *  * -KA * -GI * \n"
+     "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+     "P4 *  *  *  *  *  * -FU *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6+FU+FU+FU *  *  *  *  *  * \n"
+     "P7 *  * +GI+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +UM+KI *  *  *  * +HI * \n"
+     "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+     "+", "");
+
+  testGenerateOne<osl::category::OpenAttack>
+    ("P1-KY-KE-GI-KI-OU-KI * -KE-KY\n"
+     "P2 * -HI *  *  * -GI * -KA * \n"
+     "P3-FU-FU-FU-FU-FU *  * -FU-FU\n"
+     "P4 *  *  *  *  * -FU-FU *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6+FU+FU+FU *  *  *  *  *  * \n"
+     "P7 *  * +GI+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +KA+KI *  *  *  * +HI * \n"
+     "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+     "+", "");
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
