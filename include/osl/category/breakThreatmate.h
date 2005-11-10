@@ -20,11 +20,14 @@ namespace osl
     {
       static const char *getName() { return "BreakThreatmate"; }
       static int minProb() { return 100; }
-      static void generateBreakDrop(const NumEffectState&, Position to,
+      static void generateBreakDrop(int limit,
+				    const NumEffectState&, Position to,
 				    int default_prob, MoveLogProbVector& out);
-      static void generateOpenRoad(const NumEffectState&, Position target,
+      static void generateOpenRoad(int limit,
+				   const NumEffectState&, Position target,
 				   MoveLogProbVector& out);
-      static void generateBreak(const NumEffectState&, Move,
+      static void generateBreak(int limit,
+				const NumEffectState&, Move,
 				MoveLogProbVector& out);
 
       static void generate(const CategoryEnv& env, MoveLogProbVector& out) {
@@ -33,7 +36,7 @@ namespace osl
 	  return;
 	const Move threatmate_move = env.record->threatmate().threatmateMove(turn);
 	if (threatmate_move.isNormal())
-	  generateBreak(*env.state, threatmate_move, out);
+	  generateBreak(env.limit, *env.state, threatmate_move, out);
       }
     };
   }

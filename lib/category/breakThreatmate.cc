@@ -9,7 +9,8 @@
 #include "osl/boardTable.h"
 
 void osl::category::
-BreakThreatmate::generateBreakDrop(const NumEffectState& state, Position to,
+BreakThreatmate::generateBreakDrop(int limit,
+				   const NumEffectState& state, Position to,
 				   int default_prob,
 				   MoveLogProbVector& out)
 {
@@ -17,11 +18,16 @@ BreakThreatmate::generateBreakDrop(const NumEffectState& state, Position to,
   default_prob = std::max(default_prob, 200);
   if (state.hasPieceOnStand(Turn, PAWN))
   {
-    if (! state.isPawnMaskSet(Turn, to.x()))
+    if (! state.isPawnMaskSet(Turn, to.x())
+	&& limit >= default_prob-100)
       out.push_back(MoveLogProb(Move(to, PAWN, Turn), default_prob-100));
   }
-  if (state.hasPieceOnStand(Turn, LANCE))
+  if (state.hasPieceOnStand(Turn, LANCE)
+      && limit >= default_prob-50)
     out.push_back(MoveLogProb(Move(to, LANCE, Turn), default_prob-50));
+  if (default_prob > limit)
+    return;
+
   if (state.hasPieceOnStand(Turn, KNIGHT))
     out.push_back(MoveLogProb(Move(to, KNIGHT, Turn), default_prob));
   if (state.hasPieceOnStand(Turn, SILVER))
@@ -36,7 +42,7 @@ BreakThreatmate::generateBreakDrop(const NumEffectState& state, Position to,
 
 // yoshiki's suggestion ¶ð¼è¤ê 50, ÉáÄÌ 100, ¶ð¼Î¤Æ 400 
 void osl::category::BreakThreatmate::
-generateBreak(const NumEffectState& state, Move threatmate_move,
+generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
 	      MoveLogProbVector& out)
 {
   assert(threatmate_move.isNormal());
@@ -81,12 +87,13 @@ generateBreak(const NumEffectState& state, Move threatmate_move,
 	prob += 100;
       }
     }
-    out.push_back(MoveLogProb(*p, prob));
+    if (prob <= limit)
+      out.push_back(MoveLogProb(*p, prob));
   }
   if (threatmate_move.isDrop())
   {
     const int drop_prob = (state.hasEffectBy(alt(Turn), target) ? 400 : 200);
-    generateBreakDrop(state, target, drop_prob, out);
+    generateBreakDrop(limit, state, target, drop_prob, out);
   }
   else
   {
@@ -101,11 +108,14 @@ generateBreak(const NumEffectState& state, Move threatmate_move,
 	assert(to.isOnBoard());
 	assert(state.getPieceOnBoard(to) == Piece::EMPTY());
 	const int drop_prob = (state.hasEffectBy(Turn, to) ? 200 : 500);
-	generateBreakDrop(state, to, drop_prob, out);
+	generateBreakDrop(limit, state, to, drop_prob, out);
+
+	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 200 : 500);
+	if (move_prob > limit)
+	  continue;
 	all_moves.clear();
 	move_generator::GenerateCapture::generate
 	  (Turn, state, to, store);
-	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 200 : 500);
 	for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
 	     ++p)
 	{
@@ -117,29 +127,33 @@ generateBreak(const NumEffectState& state, Move threatmate_move,
   
   // king walk
   const Piece my_king = state.getKingPiece(Turn);
-  all_moves.clear();
-  GeneratePieceOnBoard::generate(Turn, state, my_king, all_moves);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+  const int king_prob = 200;
+  if (king_prob <= limit)
   {
-    if (state.hasEffectBy(alt(Turn), p->to()))
-      continue;
-    out.push_back(MoveLogProb(*p, 200));
+    all_moves.clear();
+    GeneratePieceOnBoard::generate(Turn, state, my_king, all_moves);
+    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+    {
+      if (state.hasEffectBy(alt(Turn), p->to()))
+	continue;
+      out.push_back(MoveLogProb(*p, king_prob));
+    }
   }
-
+  
   // open king road
   const Position center = my_king.position();
-  generateOpenRoad(state, center + DirectionTraits<U>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<UL>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<UR>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<L>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<R>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<D>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<DL>::blackOffset(), out);
-  generateOpenRoad(state, center + DirectionTraits<DR>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<U>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<UL>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<UR>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<L>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<R>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<D>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<DL>::blackOffset(), out);
+  generateOpenRoad(limit, state, center + DirectionTraits<DR>::blackOffset(), out);
 }
 
 void osl::category::BreakThreatmate::
-generateOpenRoad(const NumEffectState& state, 
+generateOpenRoad(int limit, const NumEffectState& state, 
 		 Position from, MoveLogProbVector& out)
 {
   const Piece target = state.getPieceAt(from);
@@ -149,16 +163,20 @@ generateOpenRoad(const NumEffectState& state,
   if (target.owner() != Turn)
     return;
 
+  const int default_prob = 350;
+  const int sacrifice_prob = 450;
+  if (limit < default_prob)
+    return;
+
   MoveVector moves;
   GeneratePieceOnBoard::generate(Turn, state, target, moves);
 
-  const int default_prob = 350;
-  const int sacrifice_prob = 450;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     const bool sacrifice = state.hasEffectBy(alt(Turn), p->to());
-    out.push_back(MoveLogProb(*p, 
-			      (sacrifice ? sacrifice_prob : default_prob)));
+    const int prob = sacrifice ? sacrifice_prob : default_prob;
+    if (prob <= limit)
+      out.push_back(MoveLogProb(*p, prob));
   }
 }
 
