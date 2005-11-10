@@ -7,7 +7,7 @@
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
+#include <iostream>
 namespace osl
 {
   namespace category
@@ -42,7 +42,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
 			   "P+00AL\n"
 			   "+\n").getInitialState());
     MoveLogProbVector moves;
-    BreakThreatmate::generateBreak(state, Move(Position(9,8), GOLD, WHITE), 
+    BreakThreatmate::generateBreak(500, state, Move(Position(9,8), GOLD, WHITE), 
 				   moves);
     CPPUNIT_ASSERT(! moves.empty());    
   }
@@ -62,7 +62,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     MoveLogProbVector moves;
     const Move threatmate_move(Position(4,8), Position(7,8), PROOK, 
 			       GOLD, false, WHITE);
-    BreakThreatmate::generateBreak(state, threatmate_move, moves);
+    BreakThreatmate::generateBreak(500, state, threatmate_move, moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(5,8), GOLD, BLACK),
 					      500))); 
@@ -83,7 +83,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     MoveLogProbVector moves;
     const Move threatmate_move(Position(7,5), Position(8,7), KNIGHT, 
 			       PAWN, false, WHITE);
-    BreakThreatmate::generateBreak(state, threatmate_move, moves);
+    BreakThreatmate::generateBreak(500, state, threatmate_move, moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(8,8),Position(7,9),
 						   BISHOP, PTYPE_EMPTY, false,
