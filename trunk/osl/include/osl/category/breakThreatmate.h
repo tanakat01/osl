@@ -22,6 +22,8 @@ namespace osl
       static int minProb() { return 100; }
       static void generateBreakDrop(const NumEffectState&, Position to,
 				    int default_prob, MoveLogProbVector& out);
+      static void generateOpenRoad(const NumEffectState&, Position target,
+				   MoveLogProbVector& out);
       static void generateBreak(const NumEffectState&, Move,
 				MoveLogProbVector& out);
 
