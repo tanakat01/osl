@@ -90,25 +90,27 @@ generateBreak(const NumEffectState& state, Move threatmate_move,
   }
   else
   {
-
     // not drop
     const Position from = threatmate_move.from();
     const Offset offset
       = Board_Table.getShortOffsetNotKnight(Offset32(target, from));
-    for (Position to = from + offset; to != target; to += offset) 
+    if (! offset.zero())
     {
-      assert(to.isOnBoard());
-      assert(state.getPieceOnBoard(to) == Piece::EMPTY());
-      const int drop_prob = (state.hasEffectBy(Turn, to) ? 200 : 500);
-      generateBreakDrop(state, to, drop_prob, out);
-      all_moves.clear();
-      move_generator::GenerateCapture::generate
-	(Turn, state, to, store);
-      const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 200 : 500);
-      for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	   ++p)
+      for (Position to = from + offset; to != target; to += offset) 
       {
-	out.push_back(MoveLogProb(*p, move_prob));
+	assert(to.isOnBoard());
+	assert(state.getPieceOnBoard(to) == Piece::EMPTY());
+	const int drop_prob = (state.hasEffectBy(Turn, to) ? 200 : 500);
+	generateBreakDrop(state, to, drop_prob, out);
+	all_moves.clear();
+	move_generator::GenerateCapture::generate
+	  (Turn, state, to, store);
+	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 200 : 500);
+	for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+	     ++p)
+	{
+	  out.push_back(MoveLogProb(*p, move_prob));
+	}
       }
     }
   }
@@ -116,15 +118,47 @@ generateBreak(const NumEffectState& state, Move threatmate_move,
   // king walk
   const Piece my_king = state.getKingPiece(Turn);
   all_moves.clear();
-  if (Turn == BLACK)
-    move_generator::PieceOnBoard<BLACK>::generate(state, my_king, store);
-  else
-    move_generator::PieceOnBoard<WHITE>::generate(state, my_king, store);
+  GeneratePieceOnBoard::generate(Turn, state, my_king, all_moves);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     if (state.hasEffectBy(alt(Turn), p->to()))
       continue;
     out.push_back(MoveLogProb(*p, 200));
+  }
+
+  // open king road
+  const Position center = my_king.position();
+  generateOpenRoad(state, center + DirectionTraits<U>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<UL>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<UR>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<L>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<R>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<D>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<DL>::blackOffset(), out);
+  generateOpenRoad(state, center + DirectionTraits<DR>::blackOffset(), out);
+}
+
+void osl::category::BreakThreatmate::
+generateOpenRoad(const NumEffectState& state, 
+		 Position from, MoveLogProbVector& out)
+{
+  const Piece target = state.getPieceAt(from);
+  if (! target.isPiece())
+    return;
+  const Player Turn = state.getTurn();
+  if (target.owner() != Turn)
+    return;
+
+  MoveVector moves;
+  GeneratePieceOnBoard::generate(Turn, state, target, moves);
+
+  const int default_prob = 350;
+  const int sacrifice_prob = 450;
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    const bool sacrifice = state.hasEffectBy(alt(Turn), p->to());
+    out.push_back(MoveLogProb(*p, 
+			      (sacrifice ? sacrifice_prob : default_prob)));
   }
 }
 
