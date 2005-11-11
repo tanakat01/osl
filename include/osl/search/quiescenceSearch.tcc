@@ -1012,7 +1012,8 @@ searchMain(QuiescenceRecord *record,
 	      template hasEffectByPtype<ROOK>(alt(P), last_to)))
       || ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot+2)
 	  && ((last2_move.capturePtype()==KNIGHT)
-	      || (last2_move.capturePtype()==LANCE)))
+	      || (last2_move.capturePtype()==LANCE)
+	      || (last2_move.capturePtype()==BISHOP)))
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded
