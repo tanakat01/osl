@@ -13,13 +13,6 @@ namespace osl
     class ImmediateCheckmate
     {
     public:
-      /**
-       * 敵玉の8近傍の状態を表すKing8Infoを計算する.
-       */
-      template<Player P>
-      static const King8Info calcCanMoveMask(NumEffectState const& state,Position target);
-
-
       template<Player P,bool setBestMove>
       static bool hasCheckmateDrop(NumEffectState const& state,Position target,
 				   King8Info mask,Move& bestMove);
