@@ -3,7 +3,9 @@
 #ifndef OSL_CHECKMATE_KING8INFO_H
 #define OSL_CHECKMATE_KING8INFO_H
 
+#include "osl/state/numEffectState.h"
 #include "osl/misc/bitOp.h"
+#include <iosfwd>
 namespace osl
 {
   namespace checkmate
@@ -24,6 +26,12 @@ namespace osl
       explicit King8Info(unsigned int v) : value(v)
       {
       }
+
+      template<Player P>
+      static const King8Info make(NumEffectState const& state,Position king);
+      static const King8Info make(Player attack, 
+				  NumEffectState const& state,Position king);
+
       /** 0-7 bit 目を返す */
       unsigned int dropCandidate() const
       {
@@ -43,13 +51,31 @@ namespace osl
       {
 	return value&0xffff;
       }
+      /** 16-23 bit 目を 0-7bitにshiftして返す */
+      unsigned int libertyCandidate() const
+      {
+	return (value>>16)&0xff;
+      }
       /** 24-31 bit 目を 0-7bitにshiftして返す */
       unsigned int moveCandidate() const
       {
 	return (value>>24)&0xff;
       }
+    private:
+      /**
+       * alt(P)の玉にDirの方向で迫るcanMoveMaskを計算する.
+       * @param P(template) - 攻撃側のplayer
+       * @param Dir(template) - 敵玉に迫る方向(shortの8方向)
+       * @param state - 初期状態
+       * @param target - alt(P)の玉があるpotision
+       */
+      template<Player P,Direction Dir>
+      static unsigned int hasEffectMask(NumEffectState const& state,Position target);
     };
+
+    std::ostream& operator<<(std::ostream&, King8Info);
   } // namespace checkmate
+  using checkmate::King8Info;
 } // namespace osl
 
 #endif /* OSL_CHECKMATE_KING8INFO_H */

@@ -113,7 +113,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o proofNumberTable.o \
+	checkmateIfCapture.o proofNumberTable.o king8Info.o \
 	immediateCheckmate.o immediateCheckmateTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \

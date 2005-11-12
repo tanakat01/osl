@@ -295,11 +295,14 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
       const int defense = state.countEffect(alt(P), head);
       const int attack = state.countEffect(P, head)
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
-      if (defense <= attack)
+
+      // move
+      if (! head.canPromote<P>()) // 成りはすでに生成されているはず
       {
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
+	const Position origin = (Board_Table.nextPosition(P, head, D));
+	if (defense <= attack
+	    || state.hasEffectByPtype<BISHOP>(P, origin)) // open attack
 	{
-	  const Position origin = (Board_Table.nextPosition(P, head, D));
 	  const Piece candidate = state.getPieceAt(origin);
 	  if (candidate.ptype() == PAWN && candidate.owner() == P)
 	  {
@@ -307,6 +310,10 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
 	    moves.push_back(move);
 	  }
 	}
+      }      
+      // drop
+      if (defense <= attack)
+      {
 	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
 	{
 	  const Move move(head, PAWN, P);
