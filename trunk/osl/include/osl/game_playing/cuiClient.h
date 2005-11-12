@@ -13,12 +13,16 @@ namespace osl
     protected:
       std::istream& is;
       std::ostream& os;
+    private:
+      /** non-zero value forces resign */
+      volatile int stop_by_outside;
     public:
       CuiClient(ComputerPlayer *black, ComputerPlayer *white,
 		CsaLogger *l, std::istream&, std::ostream&);
       ~CuiClient();
       void run(const char *black, const char *white);
       void run();
+      volatile int *stopFlag() { return &stop_by_outside; }
     protected:
       virtual void readAndProcessCommand()=0;
       virtual void processComputerMove(Move, int seconds)=0;
