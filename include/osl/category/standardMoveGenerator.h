@@ -22,6 +22,7 @@
 #include "osl/category/gold.h"
 #include "osl/category/majorPiece.h"
 #include "osl/category/knight.h"
+#include "osl/category/breakThreatmate.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -133,6 +134,7 @@ namespace osl
      */
     typedef 
     CL(KingEscape, 
+     CL(BreakThreatmate,
        CL(TakeBack, 
 	  CL(Capture<ROOK>,
 	     CL(ContinueCapture,
@@ -155,7 +157,7 @@ namespace osl
 								CL(SafeDropMajorPiece,
 								   CL(LegacyClassifier,
 								      NullCategory
-								     ))))))))))))))))))))))
+								     )))))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;
