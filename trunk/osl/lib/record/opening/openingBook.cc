@@ -95,7 +95,7 @@ WeightedBook::WeightedBook(const char *filename)
   : ifs(filename)
 {
   if (! ifs)
-    std::cerr << "WinCountBook: open failed " << filename << std::endl;
+    std::cerr << "WeightedBook: open failed " << filename << std::endl;
   assert(ifs);
 #ifndef NDEBUG
   int version = 
