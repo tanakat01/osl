@@ -65,8 +65,9 @@ King8Info::make(NumEffectState const& state,Position target)
 }
 
 const osl::checkmate::King8Info osl::checkmate::
-King8Info::make(Player attack, NumEffectState const& state,Position king)
+King8Info::make(Player attack, NumEffectState const& state)
 {
+  const Position king=state.getKingPosition(alt(attack));
   if (attack == BLACK)
     return make<BLACK>(state, king);
   else

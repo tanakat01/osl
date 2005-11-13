@@ -5,6 +5,7 @@
 
 #include "osl/search/dualThreatmateState.h"
 #include "osl/checkmate/oracleAges.h"
+#include "osl/checkmate/king8Info.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
@@ -113,10 +114,11 @@ namespace osl
       /** static_value ¤Ø¤Î¶¼°Ò */
       QuiescenceThreat threat1, threat2;
       mutable Position8 sendoffs;
+      mutable King8Info king8info;
       /** upper_bound, lower_bound, static_value ¤òÃµº÷¤·¤¿¿¼¤µ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
-      mutable bool sendoffs_initialized;
+      mutable bool sendoffs_initialized, king8info_initialized;
       bool visited;
     public:
       DualThreatmateState threatmate;
@@ -129,7 +131,7 @@ namespace osl
        */
       enum { InitialDepth = -128, };
       QuiescenceRecord () 
-	: best_move(Move::INVALID()), 
+	: best_move(Move::INVALID()), king8info(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
 	  static_value_type(UNKOWN), sendoffs_initialized(false), visited(false)
@@ -156,6 +158,15 @@ namespace osl
 	  return sendOffPosition<BLACK>(state);
 	else
 	  return sendOffPosition<WHITE>(state);
+      }
+      const King8Info& 
+      king8Info(const NumEffectState& state) const
+      {
+	if (! king8info_initialized)
+	{
+	  king8info = King8Info::make(state.getTurn(), state);
+	}
+	return king8info;
       }
 
       void setVisited(bool value=true) { 
