@@ -7,6 +7,7 @@
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/store.h"
 #include "osl/boardTable.h"
+#include "osl/ptypeTable.h"
 
 void osl::category::
 BreakThreatmate::generateBreakDrop(int limit,
@@ -19,16 +20,19 @@ BreakThreatmate::generateBreakDrop(int limit,
   if (state.hasPieceOnStand(Turn, PAWN))
   {
     if (! state.isPawnMaskSet(Turn, to.x())
+	&& Ptype_Table.canDropTo(Turn, PAWN, to)
 	&& limit >= default_prob-100)
       out.push_back(MoveLogProb(Move(to, PAWN, Turn), default_prob-100));
   }
   if (state.hasPieceOnStand(Turn, LANCE)
+      && Ptype_Table.canDropTo(Turn, LANCE, to)
       && limit >= default_prob-50)
     out.push_back(MoveLogProb(Move(to, LANCE, Turn), default_prob-50));
   if (default_prob > limit)
     return;
 
-  if (state.hasPieceOnStand(Turn, KNIGHT))
+  if (state.hasPieceOnStand(Turn, KNIGHT)
+      && Ptype_Table.canDropTo(Turn, KNIGHT, to))
     out.push_back(MoveLogProb(Move(to, KNIGHT, Turn), default_prob));
   if (state.hasPieceOnStand(Turn, SILVER))
     out.push_back(MoveLogProb(Move(to, SILVER, Turn), default_prob));

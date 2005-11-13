@@ -16,14 +16,40 @@ namespace osl
     {
       CPPUNIT_TEST_SUITE(BreakThreatmateTest);
       CPPUNIT_TEST(testGenerate);
+      CPPUNIT_TEST(testDropValidity);
       CPPUNIT_TEST_SUITE_END();
     public:
       void testGenerate();
+      void testDropValidity();
     };
   }
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(osl::category::BreakThreatmateTest);
+
+void osl::category::BreakThreatmateTest::testDropValidity()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1+OU *  *  *  *  * -KI-KE-OU\n"
+			   "P2+FU-FU-GI *  *  * -KI-GI-KY\n"
+			   "P3 *  *  *  *  *  * -FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  *  *  *  *  *  * \n"
+			   "P+00KE00KY00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    MoveLogProbVector moves;
+    BreakThreatmate::generateBreak(500, state, Move(Position(8,1), ROOK, WHITE), 
+				   moves);
+    CPPUNIT_ASSERT(! moves.empty());    
+    CPPUNIT_ASSERT(moves.size() == 3); // 73KE, 93KE, 82OU
+  }
+}
 
 void osl::category::BreakThreatmateTest::testGenerate()
 {
