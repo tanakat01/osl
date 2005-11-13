@@ -6,14 +6,18 @@
 #include <boost/random/uniform_int.hpp>
 #include <algorithm>
 #include <iostream>
+#include <stdexcept>
 
 osl::record::opening::
 WinCountBook::WinCountBook(const char *filename)
   : ifs(filename)
 {
   if (! ifs)
-    std::cerr << "WinCountBook: open failed " << filename << std::endl;
-  assert(ifs);
+  {
+    const char *message = "WinCountBook: open failed ";
+    std::cerr << message << filename << std::endl;
+    throw std::runtime_error(std::string(message) + filename);
+  }
   nStates=readInt();
 }
 
@@ -95,8 +99,11 @@ WeightedBook::WeightedBook(const char *filename)
   : ifs(filename)
 {
   if (! ifs)
-    std::cerr << "WeightedBook: open failed " << filename << std::endl;
-  assert(ifs);
+  {
+    const char *message = "WeightedBook: open failed ";
+    std::cerr << message << filename << std::endl;
+    throw std::runtime_error(std::string(message) + filename);
+  }
 #ifndef NDEBUG
   int version = 
 #endif
