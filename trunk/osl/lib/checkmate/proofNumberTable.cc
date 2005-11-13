@@ -213,7 +213,7 @@ ProofNumberTable::countLiberty(const NumEffectState& state, Move move) const
 {
   const Player attack = move.player();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state, king);
+  const King8Info info = King8Info::make(attack, state);
   return countLiberty(state, info.libertyCount(), move, king, info);
 }
 
@@ -222,7 +222,7 @@ ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state, king);
+  const King8Info info = King8Info::make(attack, state);
   return libertyAfterAllDrop(state, attack, info, king);
 }
 
@@ -284,7 +284,7 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state, king);
+  const King8Info info = King8Info::make(attack, state);
   return libertyAfterAllMove(state, attack, info, king);
 }
 
@@ -313,7 +313,7 @@ ProofNumberTable::attackEstimation(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state, king);
+  const King8Info info = King8Info::make(attack, state);
   return attackEstimation(state, attack, info, king);
 }
 

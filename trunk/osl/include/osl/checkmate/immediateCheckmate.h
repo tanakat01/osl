@@ -71,6 +71,8 @@ namespace osl
        */
       template<Player P>
       static bool hasCheckmateMove(NumEffectState const& state);
+      template<Player P>
+      static bool hasCheckmateMove(NumEffectState const& state, King8Info);
 
       /**
        * 一手詰めがある局面かどうか判定(move).
@@ -94,8 +96,9 @@ namespace osl
       static bool hasCheckmateMove(Player pl,NumEffectState const& state,Move& bestMove);
 
     };
-  }
-}
+  } // namespace checkmate
+  using checkmate::ImmediateCheckmate;
+} // namespace osl
 #endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++

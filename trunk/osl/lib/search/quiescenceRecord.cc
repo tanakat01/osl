@@ -64,6 +64,7 @@ QuiescenceRecord::dump(std::ostream& os) const
   os << "\n";
   os << "best move " <<  record::csa::show(best_move) << "\n";
   os << "threatmate " <<  threatmate << "\n";
+  os << "king8info " <<  king8info << "\n";
   os << "oracle a " << attack_oracle.proof 
      << " t " << threatmate_oracle.proof << "\n";
   os << "flags: ";

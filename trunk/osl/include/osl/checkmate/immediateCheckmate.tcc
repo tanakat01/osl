@@ -367,6 +367,21 @@ hasCheckmateMove(NumEffectState const& state, Position target,
   }
   return false;
 }
+
+template<osl::Player P>
+bool osl::checkmate::ImmediateCheckmate::
+hasCheckmateMove(NumEffectState const& state, King8Info canMoveMask)
+{
+  const Player altP=PlayerTraits<P>::opponent;
+  const Position target=state.getKingPosition(altP);
+  assert(target.isOnBoard());
+  // 相手からの王手がかかっていない
+  Move dummy;
+  if(hasCheckmateMove<P,false>(state,target,canMoveMask,dummy)) return true;
+  if(hasCheckmateDrop<P,false>(state,target,canMoveMask,dummy)) return true;
+  return detail::hasCheckmateDropKnight<P,false,false>(state,target,canMoveMask,dummy);
+}
+
 template<osl::Player P>
 bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state)
@@ -374,12 +389,8 @@ hasCheckmateMove(NumEffectState const& state)
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
   assert(target.isOnBoard());
-  // 相手からの王手がかかっていない
   King8Info canMoveMask=King8Info::make<P>(state,target);
-  Move dummy;
-  if(hasCheckmateMove<P,false>(state,target,canMoveMask,dummy)) return true;
-  if(hasCheckmateDrop<P,false>(state,target,canMoveMask,dummy)) return true;
-  return detail::hasCheckmateDropKnight<P,false,false>(state,target,canMoveMask,dummy);
+  return hasCheckmateMove<P>(state, canMoveMask);
 }
 
 template<osl::Player P>

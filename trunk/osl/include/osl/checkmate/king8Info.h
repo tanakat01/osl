@@ -29,8 +29,8 @@ namespace osl
 
       template<Player P>
       static const King8Info make(NumEffectState const& state,Position king);
-      static const King8Info make(Player attack, 
-				  NumEffectState const& state,Position king);
+      /** alt(attack) のking について計算 */
+      static const King8Info make(Player attack, NumEffectState const& state);
 
       /** 0-7 bit 目を返す */
       unsigned int dropCandidate() const
