@@ -44,9 +44,10 @@ namespace osl
       static void promote(const NumEffectState&, MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
-      static void check(const NumEffectState&, MoveVector& moves);
-      static void check(const NumEffectState&, const Position8& sendoffs,
-			MoveVector& moves);
+      static void check(const NumEffectState&, MoveVector& moves,
+			bool no_liberty=false);
+      static void check(const NumEffectState&, bool no_liberty,
+			const Position8& sendoffs, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move

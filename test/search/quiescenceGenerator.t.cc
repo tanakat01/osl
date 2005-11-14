@@ -294,6 +294,24 @@ void QuiescenceGeneratorTest::testCheck()
     QuiescenceGenerator<WHITE>::check(state, moves); // 87·Ë
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  *  *  *  *  *  *  * \n"
+			   "P2-OU-KI+RY *  *  *  *  *  * \n"
+			   "P3-FU-FU *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  * +FU+FU+FU\n"
+			   "P8 *  *  *  *  *  * +KI+GI+KY\n"
+			   "P9 *  *  *  *  *  * +KI+KE+OU\n"
+			   "P+00GI\n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::check(state, moves, true); // 81GI
+    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+  }
 }
 
 void QuiescenceGeneratorTest::testEscape()

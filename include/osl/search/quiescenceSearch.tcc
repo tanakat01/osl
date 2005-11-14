@@ -715,16 +715,15 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
+  const King8Info king_info = has_record 
+    ? record->king8Info(state.state())
+    : King8Info::make(P, state.state());
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info))
   {
-    King8Info info = has_record 
-      ? record->king8Info(state.state())
-      : King8Info::make(P, state.state());
-    if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), info))
-    {
-      // recordにbest_moveを記録するべきか?
-      return base_t::winByCheckmate(P);
-    }
+    // recordにbest_moveを記録するべきか?
+    return base_t::winByCheckmate(P);
   }
+
   const Ptype last_capture = last_move.isNormal() 
     ? last_move.capturePtype() : PTYPE_EMPTY;
   const Ptype last_ptype = last_move.isNormal() 
@@ -913,11 +912,12 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
 
     if (has_record)
-      QuiescenceGenerator<P>::check(state.state(), 
+      QuiescenceGenerator<P>::check(state.state(), (king_info.liberty() == 0),
 				    record->sendOffPosition<P>(state.state()), 
 				    moves);
     else
-      QuiescenceGenerator<P>::check(state.state(), moves);
+      QuiescenceGenerator<P>::check(state.state(), moves,
+				    (king_info.liberty() == 0));
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
