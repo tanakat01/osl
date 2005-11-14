@@ -91,7 +91,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     BreakThreatmate::generateBreak(500, state, threatmate_move, moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(5,8), GOLD, BLACK),
-					      500))); 
+					      400))); 
   }
   {
     NumEffectState state(CsaString(
@@ -113,7 +113,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(8,8),Position(7,9),
 						   BISHOP, PTYPE_EMPTY, false,
-						   BLACK), 350))); 
+						   BLACK), 100))); 
   }
 }
 
