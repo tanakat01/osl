@@ -16,7 +16,7 @@ BreakThreatmate::generateBreakDrop(int limit,
 				   MoveLogProbVector& out)
 {
   const Player Turn = state.getTurn();
-  default_prob = std::max(default_prob, 200);
+  default_prob = std::max(default_prob, 150);
   if (state.hasPieceOnStand(Turn, PAWN))
   {
     if (! state.isPawnMaskSet(Turn, to.x())
@@ -73,10 +73,10 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
     const Position to = p->to();
     const int me = state.countEffect(Turn, to) + (p->isDrop() ? 1 : 0);
     const int op = state.countEffect(alt(Turn), to);
-    int prob = (p->isDrop() ? 200 : 250); // delay drop
+    int prob = (p->isDrop() ? 100 : 100); // delay drop
     if (p->capturePtype() != PTYPE_EMPTY)
     {
-      prob -= 100;
+      prob -= 50;
     }
     else
     { 
@@ -84,11 +84,11 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
 	  || ((ptype == GOLD || ptype == SILVER)
 	      && (to.x() == 1 || to.x() == 9)))
       {
-	prob += 100;
+	prob += 50;
       }
       if (! ((me >= 2) || (op == 0)))
       {
-	prob += 100;
+	prob += 300;
       }
     }
     if (prob <= limit)
@@ -96,7 +96,7 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
   }
   if (threatmate_move.isDrop())
   {
-    const int drop_prob = (state.hasEffectBy(alt(Turn), target) ? 400 : 200);
+    const int drop_prob = (state.hasEffectBy(alt(Turn), target) ? 400 : 100);
     generateBreakDrop(limit, state, target, drop_prob, out);
   }
   else
@@ -111,10 +111,10 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
       {
 	assert(to.isOnBoard());
 	assert(state.getPieceOnBoard(to) == Piece::EMPTY());
-	const int drop_prob = (state.hasEffectBy(Turn, to) ? 200 : 500);
+	const int drop_prob = (state.hasEffectBy(Turn, to) ? 100 : 400);
 	generateBreakDrop(limit, state, to, drop_prob, out);
 
-	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 200 : 500);
+	const int move_prob = (state.hasMultipleEffectBy(Turn, to) ? 100 : 400);
 	if (move_prob > limit)
 	  continue;
 	all_moves.clear();
@@ -131,7 +131,7 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
   
   // king walk
   const Piece my_king = state.getKingPiece(Turn);
-  const int king_prob = 200;
+  const int king_prob = 100;
   if (king_prob <= limit)
   {
     all_moves.clear();
@@ -167,9 +167,10 @@ generateOpenRoad(int limit, const NumEffectState& state,
   if (target.owner() != Turn)
     return;
 
-  const int default_prob = 350;
-  const int sacrifice_prob = 450;
-  if (limit < default_prob)
+  const int capture_prob = 50;
+  const int default_prob = 100;
+  const int sacrifice_prob = 400;
+  if (limit < capture_prob)
     return;
 
   MoveVector moves;
@@ -177,8 +178,10 @@ generateOpenRoad(int limit, const NumEffectState& state,
 
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
+    const bool capture = (p->capturePtype() != PTYPE_EMPTY);
     const bool sacrifice = state.hasEffectBy(alt(Turn), p->to());
-    const int prob = sacrifice ? sacrifice_prob : default_prob;
+    const int prob = capture ? capture_prob
+      : (sacrifice ? sacrifice_prob : default_prob);
     if (prob <= limit)
       out.push_back(MoveLogProb(*p, prob));
   }
