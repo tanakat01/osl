@@ -134,7 +134,8 @@ namespace osl
 	: best_move(Move::INVALID()), king8info(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKOWN), sendoffs_initialized(false), visited(false)
+	  static_value_type(UNKOWN), sendoffs_initialized(false), 
+	  king8info_initialized(false), visited(false)
       {
       }
 
@@ -165,6 +166,7 @@ namespace osl
 	if (! king8info_initialized)
 	{
 	  king8info = King8Info::make(state.getTurn(), state);
+	  king8info_initialized = true;
 	}
 	return king8info;
       }
