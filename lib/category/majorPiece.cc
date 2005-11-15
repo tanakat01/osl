@@ -11,6 +11,7 @@ namespace osl
     DEF_CATEGORY_TABLE(FixedValueTable, PrepareRookPromotion);
     DEF_CATEGORY_TABLE(FixedValueTable, RookAddPawnSupport);
     DEF_CATEGORY_TABLE(FixedValueTable, OpenAttack);
+    DEF_CATEGORY_TABLE(FixedValueTable, RookAddLanceSupport);
   }
 }
 

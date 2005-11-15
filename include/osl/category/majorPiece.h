@@ -194,6 +194,29 @@ namespace osl
 	return isInCategory<BISHOP>(e, m, p);
       }
     };
+
+    struct RookAddLanceSupport : FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 400
+      static const char *getName() { return "RookAddLanceSupport"; }
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	if (m.ptype() != ROOK || m.from().x() == m.to().x())
+	  return false;
+	const Player p = m.player();
+	for (int i = PtypeTraits<LANCE>::indexMin;
+	     i < PtypeTraits<LANCE>::indexLimit; i++)
+	{
+	  const Piece piece = e.state->getPieceOf(i);
+	  if (piece.isOnBoardByOwner(p) &&
+	      piece.position().x() == m.to().x() &&
+	      ((p == BLACK && piece.position().y() - m.to().y() < 0)
+	       || (p == WHITE && piece.position().y() - m.to().y() > 0)))
+	    return true;
+	}
+	return false;
+      }
+    };
   }
 }
 
