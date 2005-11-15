@@ -18,10 +18,12 @@ class MajorPieceTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(MajorPieceTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testOpenAttack);
+  CPPUNIT_TEST(testRookAddLanceSupport);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate();
   void testOpenAttack();
+  void testRookAddLanceSupport();
 private:
   template<class Category>
   void testGenerateOne(const char *board, const char *move);
@@ -46,6 +48,10 @@ testGenerateOne(const char *board, const char *move)
   classify.generate(env, generatedMoves);
   if (strcmp(move, "") == 0)
   {
+    if (0 != static_cast<int>(generatedMoves.size()))
+    {
+      std::cerr << state;
+    }
     CPPUNIT_ASSERT_EQUAL(0, static_cast<int>(generatedMoves.size()));
   }
   else
@@ -55,7 +61,7 @@ testGenerateOne(const char *board, const char *move)
       std::cerr << state;
     }
     CPPUNIT_ASSERT_EQUAL(1, static_cast<int>(generatedMoves.size()));
-    CPPUNIT_ASSERT(osl::record::csa::strToMove(move, initialState) ==  generatedMoves[0].getMove());
+    CPPUNIT_ASSERT_EQUAL(osl::record::csa::strToMove(move, initialState), generatedMoves[0].getMove());
   }
 }
 
@@ -324,6 +330,81 @@ void MajorPieceTest::testOpenAttack()
      "+", "");
 }
 
+void MajorPieceTest::testRookAddLanceSupport()
+{
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2 * -HI *  *  *  *  * -KA * \n"
+     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4 *  *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  *  * \n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +KA *  *  *  *  * +HI * \n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+     "+\n", "");
+
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2 * -HI *  *  *  *  * -KA * \n"
+     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4 *  *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  *  * \n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+     "P8 * +KA *  *  *  *  * +HI * \n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+     "-\n", "");
+
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1 * -KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2 * -HI *  *  *  *  * -KA * \n"
+     "P3-KY-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4-FU *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  * +FU\n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+KY\n"
+     "P8 * +KA *  *  *  *  * +HI * \n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+     "+\n", "+2818HI");
+
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1 * -KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2 * -HI *  *  *  *  * -KA * \n"
+     "P3-KY-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4-FU *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  * +FU\n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+KY\n"
+     "P8 * +KA *  *  *  *  * +HI * \n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+     "-\n", "-8292HI");
+
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1 * -KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2-HI *  *  *  *  *  * -KA * \n"
+     "P3-KY-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4-FU *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  * +FU\n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+KY\n"
+     "P8 * +KA *  *  *  *  *  * +HI\n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+     "+\n", "");
+
+  testGenerateOne<osl::category::RookAddLanceSupport>
+    ("P1 * -KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2-HI *  *  *  *  *  * -KA * \n"
+     "P3-KY-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4-FU *  *  *  *  *  *  *  * \n"
+     "P5 *  *  *  *  *  *  *  *  * \n"
+     "P6 *  *  *  *  *  *  *  * +FU\n"
+     "P7+FU+FU+FU+FU+FU+FU+FU+FU+KY\n"
+     "P8 * +KA *  *  *  *  *  * +HI\n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
+     "-\n", "");
+
+}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
