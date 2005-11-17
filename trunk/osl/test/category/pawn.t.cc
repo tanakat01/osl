@@ -25,6 +25,7 @@ class PawnTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testFrontRook);
   CPPUNIT_TEST(testMoveSaGWithPawn);
+  CPPUNIT_TEST(testPawnStopBishopEffect);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCount();
@@ -32,6 +33,7 @@ public:
   void testDrop();
   void testFrontRook();
   void testMoveSaGWithPawn();
+  void testPawnStopBishopEffect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnTest);
@@ -169,6 +171,33 @@ void PawnTest::testMoveSaGWithPawn()
   const Move m56fu(Position(5, 6), PAWN, WHITE);
   state.changeTurn();
   CPPUNIT_ASSERT(MoveSaGWithPawn::isInCategory(env, m56fu));
+}
+
+void PawnTest::testPawnStopBishopEffect()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  *  *  * \n"
+			 "P3-FU-FU-FU-FU * -FU-KA * -FU\n"
+			 "P4 *  *  *  * -FU * -FU *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  * +FU * +FU *  *  *  * \n"
+			 "P7+FU+FU+GI+FU * +FU+FU+FU+FU\n"
+			 "P8 *  *  *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+KA+KI+OU+KI+GI+KE+KY\n"
+			 "P-00FU\n"
+			 "+\n").getInitialState());
+  const Move m66fu(Position(6, 7), Position(6, 6), PAWN,
+		   PTYPE_EMPTY, false, BLACK);
+  const Move m55fu(Position(5, 6), Position(5, 5), PAWN,
+		   PTYPE_EMPTY, false, BLACK);
+  CategoryEnv env(&state, 1000, 0);
+  CPPUNIT_ASSERT(PawnStopBishopEffect::isInCategory(env, m66fu));
+  CPPUNIT_ASSERT(!PawnStopBishopEffect::isInCategory(env, m55fu));
+
+  const Move m24fu(Position(2, 4), PAWN, WHITE);
+  state.changeTurn();
+  CPPUNIT_ASSERT(PawnStopBishopEffect::isInCategory(env, m24fu));
 }
 
 // ;;; Local Variables:
