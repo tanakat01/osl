@@ -488,6 +488,29 @@ namespace osl
 	return false;
       }
     };
+
+    struct PawnStopBishopEffect : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "PawnStopBishopEffect"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (! (move.ptype() == PAWN))
+	  return false;
+
+	const Player player = move.player();
+	const Position target = move.to();
+	if (!env.state->hasEffectByPtype<BISHOP>(alt(player), target))
+	  return false;
+
+	if ((move.isDrop() && env.state->hasEffectBy(player, target))
+	    || env.state->countEffect(player, target) >
+	    env.state->countEffect(alt(player), target))
+	  return true;
+
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 

@@ -119,14 +119,15 @@ namespace osl
 										    CL(MoveSaGWithPawn,
 										       CL(Escape<KNIGHT>,
 											  CL(Escape<LANCE>,
-											     CL(Escape<PAWN>,
-												CL(AntiPromotion,
-												   CL(AnchorPawn,
-												      CL(ForwardPawnWithRookSupport,
-													 CL(EnteringKing,
-													    CL(PtypePosition,
-													       NullCategory
-													      )))))))))))))))))))))))))))))))))))>
+											     CL(PawnStopBishopEffect,
+												CL(Escape<PAWN>,
+												   CL(AntiPromotion,
+												      CL(AnchorPawn,
+													 CL(ForwardPawnWithRookSupport,
+													    CL(EnteringKing,
+													       CL(PtypePosition,
+														  NullCategory
+														 ))))))))))))))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
