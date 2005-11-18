@@ -27,8 +27,8 @@ std::ostream& osl::operator<<(std::ostream& os,const Piece piece)
 const osl::Piece osl::Piece::makeKing(Player owner, Position position)
 {
   const int number = ((owner == BLACK)
-		      ? KingTraits<BLACK>::index
-		      : KingTraits<WHITE>::index);
+		      ? (int)KingTraits<BLACK>::index
+		      : (int)KingTraits<WHITE>::index);
   return Piece(owner, KING, number, position);
 }
 
