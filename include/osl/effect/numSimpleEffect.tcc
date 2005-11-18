@@ -301,7 +301,7 @@ bool osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
       return false;
     }
     // 二歩のチェック
-    if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
+    if (ptype==PAWN && State::isPawnMaskSet(turn, to.x())) {
       if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
       return false;
     }
