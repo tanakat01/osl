@@ -514,18 +514,19 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-check(const NumEffectState& state, MoveVector& moves)
+check(const NumEffectState& state, MoveVector& moves,
+      bool no_liberty)
 {
   Position8 sendoffs;
   const Position king_position = state.getKingPosition(alt(P));
   effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
-  check(state, sendoffs, moves);
+  check(state, no_liberty, sendoffs, moves);
 }
 
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-check(const NumEffectState& state, const Position8& sendoffs,
+check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
       MoveVector& moves)
 {
   assert(moves.empty());
@@ -566,7 +567,7 @@ check(const NumEffectState& state, const Position8& sendoffs,
       if (! sendoffs.isMember(to))
       {
 	const int defense = state.countEffect(alt(P),to);
-	int offense = state.countEffect(P,to);
+	int offense = state.countEffect(P,to) + no_liberty;
 	const bool may_effective = offense && (! sendoffs.empty());
 	if (p->isDrop())
 	  ++offense;
@@ -643,7 +644,7 @@ promote(const NumEffectState& state, MoveVector& moves)
 	{
 	  const Piece rook = state.getPieceOf(i);
 	  if (! rook.isOnBoardByOwner<P>() || rook.ptype() == PROOK
-	      || rook.position().canPromote<P>())
+	      || rook.position().template canPromote<P>())
 	    continue;
 	  const Position mid(p->from().x(), rook.position().y());
 	  if (state.getPieceOnBoard(mid).isEmpty()

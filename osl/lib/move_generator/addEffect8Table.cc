@@ -74,7 +74,7 @@ osl::move_generator::AddEffect8Table::initLongDropPosition()
     assert(ptype==ROOK || ptype==BISHOP || ptype==LANCE);
     for(int x=1;x<=9;x++)
       for(int y=1;y<=9;y++){
-	Position pos(x,y);
+	const Position pos(x,y);
 	int sIndex=0,dIndex=0,index1=0,index2=0;
 	for(int x1=1;x1<=9;x1++)
 	  for(int y1=1;y1<=9;y1++){
@@ -88,7 +88,7 @@ osl::move_generator::AddEffect8Table::initLongDropPosition()
 	      continue;
 	    }
 	    int count=0;
-	    int dxs[2],dys[2];
+	    CArray<int,9> dxs, dys;
 	    for(int dx0=-1;dx0<=1;dx0++)
 	      for(int dy0=-1;dy0<=1;dy0++){
 		int x2=x+dx0,y2=y+dy0;

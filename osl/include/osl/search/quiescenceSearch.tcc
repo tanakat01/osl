@@ -452,7 +452,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
     }
   }
   Move threatmate_move;
-  if (checkmate::ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>
+  if (ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>
       (state.state(), threatmate_move))
   {
     const int result = ev.value() + base_t::threatmatePenalty(P);
@@ -715,11 +715,15 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  if (checkmate::ImmediateCheckmate::hasCheckmateMove<P>(state.state()))
+  const King8Info king_info = has_record 
+    ? record->king8Info(state.state())
+    : King8Info::make(P, state.state());
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info))
   {
     // recordにbest_moveを記録するべきか?
     return base_t::winByCheckmate(P);
   }
+
   const Ptype last_capture = last_move.isNormal() 
     ? last_move.capturePtype() : PTYPE_EMPTY;
   const Ptype last_ptype = last_move.isNormal() 
@@ -908,11 +912,12 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
 
     if (has_record)
-      QuiescenceGenerator<P>::check(state.state(), 
+      QuiescenceGenerator<P>::check(state.state(), (king_info.liberty() == 0),
 				    record->sendOffPosition<P>(state.state()), 
 				    moves);
     else
-      QuiescenceGenerator<P>::check(state.state(), moves);
+      QuiescenceGenerator<P>::check(state.state(), moves,
+				    (king_info.liberty() == 0));
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
@@ -1012,7 +1017,8 @@ searchMain(QuiescenceRecord *record,
 	      template hasEffectByPtype<ROOK>(alt(P), last_to)))
       || ((depthFromRoot() < QSearchPrivateTraits::AttackMajorPieceDepthFromRoot+2)
 	  && ((last2_move.capturePtype()==KNIGHT)
-	      || (last2_move.capturePtype()==LANCE)))
+	      || (last2_move.capturePtype()==LANCE)
+	      || (last2_move.capturePtype()==BISHOP)))
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded

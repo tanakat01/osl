@@ -1,4 +1,4 @@
-/* pawn.h
+/* gold.h
  */
 #ifndef OSL_CATEGARY_GOLD_H
 #define OSL_CATEGARY_GOLD_H

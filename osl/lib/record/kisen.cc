@@ -124,10 +124,10 @@ namespace record
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
     int startIndex=0;
     if(pl==WHITE)startIndex=14;
-    char buf[15];
+    CArray<char,15> buf;
     buf[14]='\0';
     strncpy(&buf[0],reinterpret_cast<char *>(&cbuf[startIndex]),14);
-    return std::string(buf);
+    return std::string(&buf[0]);
   }
   unsigned int KisenIpxFile::getRating(size_t index,Player pl)
   {
@@ -149,10 +149,10 @@ namespace record
     ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
     int startIndex=28;
     if(pl==WHITE)startIndex+=8;
-    char buf[9];
+    CArray<char,9> buf;
     buf[8]='\0';
-    strncpy(&buf[0],reinterpret_cast<char *>(&cbuf[startIndex]),8);
-    return std::string(buf);
+    strncpy(&buf[0],reinterpret_cast<const char*>(&cbuf[startIndex]),8);
+    return std::string(&buf[0]);
   }
 
   KisenPlusFile::KisenPlusFile(const std::string& fileName) 
