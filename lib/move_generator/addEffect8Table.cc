@@ -88,7 +88,7 @@ osl::move_generator::AddEffect8Table::initLongDropPosition()
 	      continue;
 	    }
 	    int count=0;
-	    int dxs[3],dys[3];
+	    CArray<int,9> dxs, dys;
 	    for(int dx0=-1;dx0<=1;dx0++)
 	      for(int dy0=-1;dy0<=1;dy0++){
 		int x2=x+dx0,y2=y+dy0;
