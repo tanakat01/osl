@@ -26,8 +26,8 @@ namespace osl
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
       progress_t current_progress;
-      int pawn_on_stand[2];
-      int pawns[2];
+      CArray<int,2> pawn_on_stand;
+      CArray<int,2> pawns;
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),

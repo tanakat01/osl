@@ -146,7 +146,7 @@ init(const char *filename)
 
   while (true)
   {
-    char turn[2];
+    CArray<char,2> turn;
     int from1, to1, from2, to2, value;
     int ret;
     ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn[0],
@@ -325,7 +325,7 @@ init(const char *filename)
 
   while (true)
   {
-    char turn[2];
+    CArray<char,2> turn;
     int king, from1, to1, from2, to2, value;
     int ret;
     ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn[0],

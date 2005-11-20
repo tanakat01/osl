@@ -5,9 +5,9 @@
 #include "osl/offset32.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
+#include "osl/misc/carray3d.h"
 
-#include <algorithm> // for std::pair
-#include <iostream> // only for debug
+#include <utility>
 
 namespace osl
 {
@@ -23,22 +23,22 @@ namespace osl
     class AddEffect8Table
     {
       static const int maxDropPosition=32;
-      CArray2d<Position,Position::SIZE,maxDropPosition> dropPosition[PTYPE_SIZE];
+      CArray3d<Position,PTYPE_SIZE,Position::SIZE,maxDropPosition> dropPosition;
       static const int maxLongDropDirect=8;
-      CArray2d<Offset,Position::SIZE,maxLongDropDirect> longDropDirect[PTYPE_SIZE];
+      CArray3d<Offset,PTYPE_SIZE,Position::SIZE,maxLongDropDirect> longDropDirect;
 
       static const int maxLongDropPosition=32;
-      CArray2d<PO,Position::SIZE,maxLongDropPosition> longDropPosition[PTYPE_SIZE];
+      CArray3d<PO,PTYPE_SIZE,Position::SIZE,maxLongDropPosition> longDropPosition;
       static const int maxLongDrop2Position=8;
-      CArray2d<POO,Position::SIZE,maxLongDrop2Position> longDrop2Position[PTYPE_SIZE];
+      CArray3d<POO,PTYPE_SIZE,Position::SIZE,maxLongDrop2Position> longDrop2Position;
 
       static const int maxShortMoveOffset=32;
-      CArray2d<Offset,Offset32::SIZE,maxShortMoveOffset> shortMoveOffset[PTYPE_SIZE];
+      CArray3d<Offset,PTYPE_SIZE,Offset32::SIZE,maxShortMoveOffset> shortMoveOffset;
       static const int maxShortPromoteMoveOffset=32;
-      CArray2d<Offset,Offset32::SIZE,maxShortPromoteMoveOffset> shortPromoteMoveOffset[PTYPE_SIZE];
+      CArray3d<Offset,PTYPE_SIZE,Offset32::SIZE,maxShortPromoteMoveOffset> shortPromoteMoveOffset;
       static const int maxLongMoveOffset=32;
-      CArray2d<OffsetPair,Offset32::SIZE,maxLongMoveOffset> longMoveOffset[PTYPE_SIZE];
-      CArray<OffsetPair,Offset32::SIZE> betweenOffset[PTYPE_SIZE];
+      CArray3d<OffsetPair,PTYPE_SIZE,Offset32::SIZE,maxLongMoveOffset> longMoveOffset;
+      CArray2d<OffsetPair,PTYPE_SIZE,Offset32::SIZE> betweenOffset;
     public:
       AddEffect8Table();
 
