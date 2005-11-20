@@ -30,8 +30,8 @@ int osl::record::opening::
 WinCountBook::readInt()
 {
   int ret=0;
-  char cs[4];
-  ifs.read(cs,4);
+  CArray<char,4> cs;
+  ifs.read(&cs[0],4);
   for (int i=0;i<4;i++) {
     ret = (ret<<8)|(cs[i]&255);
   }
