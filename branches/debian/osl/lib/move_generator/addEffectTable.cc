@@ -130,12 +130,12 @@ namespace move_generator
     offsetPBISHOP.fill();
     nearMaskPROOK.fill();
     offsetPROOK.fill();
+    nearMask.fill();
+    nearMaskWithPromote.fill();
+    nearMaskLong.fill();
+    offsetLong.fill();
     for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
-      nearMask[i].fill();
-      nearMaskWithPromote[i].fill();
-      nearMaskLong[i].fill();
-      offsetLong[i].fill();
       for (int dx= -8;dx<=8;dx++){
 	for (int dy= -8;dy<=8;dy++){
 	  Offset32 offset32(dx,dy);

@@ -94,6 +94,17 @@ namespace osl
       assert(offset32.isValid());
       return short_offsets_not_knight[offset32.index()];
     }
+    /**
+     * p0, p1の間にtがあるかどうか.
+     * (t,p0), (t,p1)のどちらかが8方向である時にのみ呼び出すこと
+     */
+    bool isBetween(Position t,Position p0,Position p1) const
+    {
+      Offset offset0=getShortOffsetNotKnight(Offset32(p0,t));
+      Offset offset1=getShortOffsetNotKnight(Offset32(p1,t));
+      assert(!offset0.zero() || !offset1.zero());
+      return (-offset0)==offset1;
+    }
   };
 
   extern const BoardTable Board_Table;

@@ -9,6 +9,10 @@
 
 namespace osl
 {
+  namespace container
+  {    
+    class MoveVector;
+  }
   namespace move_generator
   {
     namespace bits
@@ -227,7 +231,14 @@ namespace osl
       static void generate(const SimpleState& state,Piece p, Action& action);
 
     };
+
+    struct GeneratePieceOnBoard
+    {
+      static void generate(Player turn, const SimpleState& state, Piece target,
+			   container::MoveVector&);
+    };
   } // namespace move_generator
+  using move_generator::GeneratePieceOnBoard;
 } // namespace osl
 
 #endif /* _GENERATE_PIECE_MOVES_H */

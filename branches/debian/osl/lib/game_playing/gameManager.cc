@@ -58,6 +58,8 @@ GameManager::load(const char *csa_filename, bool verbose)
     std::cerr << "loading " << csa_filename << "\n";
   CsaFile csa_file(csa_filename);
   state.reset(new GameState(csa_file.getInitialState()));
+  logger->init(csa_file.getRecord().getPlayer(BLACK).c_str(), 
+	       csa_file.getRecord().getPlayer(WHITE).c_str(), state->state());
   vector<Move> moves;
   vector<int> times;
   csa_file.getRecord().getMoves(moves, times);

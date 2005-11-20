@@ -113,7 +113,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o proofNumberTable.o \
+	checkmateIfCapture.o proofNumberTable.o king8Info.o \
 	immediateCheckmate.o immediateCheckmateTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
@@ -130,8 +130,8 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
         attackDefenceAroundKing.o majorPiece.o moveEvaluation.o \
-	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
-	bigramPosition.o
+	bigramPosition.o knight.o breakThreatmate.o \
+	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o 
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \

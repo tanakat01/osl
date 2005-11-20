@@ -21,6 +21,8 @@
 #include "osl/category/pass.h"
 #include "osl/category/gold.h"
 #include "osl/category/majorPiece.h"
+#include "osl/category/knight.h"
+#include "osl/category/breakThreatmate.h"
 
 #define CL(x,y) CategoryList<x,y >
 namespace osl
@@ -88,37 +90,44 @@ namespace osl
      */
     typedef 
     Classify<
-      CL(Escape<GOLD>,
-	 CL(Escape<SILVER>,
-	    CL(Capture<PAWN>,
-	       CL(AddEffectToLastEffect,
-		  CL(StabInTheBack,
-		     CL(Promote,
-			CL(SideAttack,
-			   CL(SideAttackDrop,
-			      CL(AddEffect,
-				 CL(AddSupport,
-				    CL(RookAddPawnSupport,
-				       CL(DirectAttackToKing8,
-					  CL(PrepareRookPromotion,
-					     CL(DirectDefenseToKing8,
-						CL(SilverHeadOfKnight,
-						   CL(SlowApproach,
-						      CL(LureGoldDiagonally,
-							 CL(PrepareForkGold,
-							    CL(TrapRook,
-							       CL(DanglingPawn,
-								  CL(GambitPawn,
-								     CL(Escape<KNIGHT>,
-									CL(Escape<LANCE>,
-									   CL(Escape<PAWN>,
-									      CL(AntiPromotion,
-										 CL(AnchorPawn,
-										    CL(ForwardPawnWithRookSupport,
-										       CL(EnteringKing,
-											  CL(PtypePosition,
-											     NullCategory
-											    )))))))))))))))))))))))))))))>
+      CL(OpenAttack,
+	 CL(Escape<GOLD>,
+	    CL(Escape<SILVER>,
+	       CL(Capture<PAWN>,
+		  CL(AddEffectToLastEffect,
+		     CL(StabInTheBack,
+			CL(Promote,
+			   CL(KnightDoubleAttack,
+			      CL(SideAttack,
+				 CL(SideAttackDrop,
+				    CL(AddEffect,
+				       CL(AddSupport,
+					  CL(RookAddPawnSupport,
+					     CL(KnightToAttack,
+						CL(JoiningKnights,
+						   CL(RookAddLanceSupport,
+						      CL(DirectAttackToKing8,
+							 CL(PrepareRookPromotion,
+							    CL(DirectDefenseToKing8,
+							       CL(SilverHeadOfKnight,
+								  CL(SlowApproach,
+								     CL(LureGoldDiagonally,
+									CL(PrepareForkGold,
+									   CL(TrapRook,
+									      CL(DanglingPawn,
+										 CL(GambitPawn,
+										    CL(MoveSaGWithPawn,
+										       CL(Escape<KNIGHT>,
+											  CL(Escape<LANCE>,
+											     CL(PawnStopBishopEffect,
+												CL(Escape<PAWN>,
+												   CL(AntiPromotion,
+												      CL(AnchorPawn,
+													 CL(ForwardPawnWithRookSupport,
+													    CL(EnteringKing,
+													       CL(PtypePosition,
+														  NullCategory
+														 ))))))))))))))))))))))))))))))))))))>
     LegacyClassifier;
     /**
      * ³ÎÎ¨Ãµº÷¤Ç»È¤¦ MoveGenerator
@@ -127,6 +136,7 @@ namespace osl
      */
     typedef 
     CL(KingEscape, 
+     CL(BreakThreatmate,
        CL(TakeBack, 
 	  CL(Capture<ROOK>,
 	     CL(ContinueCapture,
@@ -149,7 +159,7 @@ namespace osl
 								CL(SafeDropMajorPiece,
 								   CL(LegacyClassifier,
 								      NullCategory
-								     ))))))))))))))))))))))
+								     )))))))))))))))))))))))
       LegacyMoveGenerator;
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;

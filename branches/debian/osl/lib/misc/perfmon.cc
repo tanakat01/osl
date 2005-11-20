@@ -24,7 +24,7 @@ void osl::misc::PerfMon::message(unsigned long long cycles,
 osl::misc::MeasureTimeLock::~MeasureTimeLock ()
 {
   timeval end;
-  assert (0 == gettimeofday(&end, NULL));
+  gettimeofday(&end, NULL);
 
   end.tv_usec -= start.tv_usec;
 
