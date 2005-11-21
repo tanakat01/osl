@@ -33,23 +33,6 @@ namespace osl
        */
       static const unsigned int SIZE = 2;
 
-      /**
-       * この Record に関してどの程度 simulation が済んでいるかを
-       * 格納するためのクラス.
-       */
-      class Age
-      {
-	unsigned int val;
-      public:
-	Age() : val(0) {}
-
-	unsigned int getAttackBackSuccess() const { return val & 0xffff; }
-	void incAttackBackSuccess() { val += 1; assert(val < 0xffff); }
-	unsigned int getAttackBackFail() const { return (val >> 16) & 0xffff; }
-	void incAttackBackFail() { val += (1 << 16); assert(val < 0xffff); }
-      };
-
-
       /* Visit Lock
        */
       class VisitLock;
@@ -182,8 +165,6 @@ namespace osl
       unsigned short distance;
       HashKey key;
       RecordList *same_board_list;
-      int ref_count;
-      Age age;
       NtesukiMoveList moves;
 
       /**

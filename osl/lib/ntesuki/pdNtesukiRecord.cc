@@ -11,8 +11,7 @@ PdNtesukiRecord(signed short distance,
 		const HashKey& key,
 		RecordList* same_board_list)
   : after_pass(NULL), visited(false), by_simulation(false),
-    distance(distance), key(key), same_board_list(same_board_list),
-    ref_count(0)
+    distance(distance), key(key), same_board_list(same_board_list)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
