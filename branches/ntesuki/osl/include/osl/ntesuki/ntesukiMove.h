@@ -76,8 +76,9 @@ namespace osl
       PdNtesukiRecord *record;
       osl::Move move;
       int flags;
+    public:
       unsigned short h_proof, h_disproof;	// 4 byte
-      double threatmate_prob;
+      unsigned short c_proof, c_disproof;	// 4 byte
       
     public:
       NtesukiMove();
@@ -140,11 +141,9 @@ namespace osl
 
       /* estimates used before the node after the move is expanded */
       void setHEstimates(unsigned short p, unsigned short d);
-      void setThreatmateProb(double p);
-      unsigned short getProof(int i, int p) const;
-      unsigned short getDisproof(int i, int d) const;
+      void setCEstimates(unsigned short p, unsigned short d);
 
-      /* the node afthen the move */
+      /* the node after the move */
       void setRecord(PdNtesukiRecord *r);
       PdNtesukiRecord *getRecord();
       const PdNtesukiRecord *getRecord() const;

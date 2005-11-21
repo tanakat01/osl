@@ -4,7 +4,6 @@
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
-#include "osl/ntesuki/attackBackOraclePool.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 
@@ -25,9 +24,9 @@ using namespace osl::ntesuki;
 #define PASS_SIMULATION
 #define PASS_ON_ATTACK
 #define DELAY_CHECK_DEFENSE
-#define ISSHOGI_PROPAGATE_ORACLE
+//#define ISSHOGI_PROPAGATE_ORACLE
 //#define DELAY_SLOW_NTESUKI
-//#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
+#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
 #ifndef NDEBUG
 #define RETURN \
@@ -481,7 +480,7 @@ attack(PdNtesukiRecord* record,
     bool pawn_checkmate = false;
     unsigned short min_old_child_age = SHRT_MAX;
 
-    /* select moves
+    /* 手を選ぶ
      */
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); ++move_it)
@@ -501,8 +500,8 @@ attack(PdNtesukiRecord* record,
       if (!move.isAttack()) continue;
 #endif
 
-      unsigned int proof = move.getProof(pass_left, pass_estimated_proof);
-      unsigned int disproof = move.getDisproof(pass_left, pass_estimated_disproof);
+      unsigned int proof = move.h_proof;
+      unsigned int disproof = move.h_disproof;
 
       bool is_old = false;
       PdNtesukiRecord *record_child = table.findWithMove(record, move);
@@ -562,11 +561,10 @@ attack(PdNtesukiRecord* record,
 #endif
       }
     
-      /* Proof Disproof の調整はここで
-       */
+      /* Proof Disproof の調整はここで */
+      proof += move.c_proof;
+      disproof += move.c_disproof;
 
-      /* ここからこの手の Proof Disproof を利用して計算
-       */
       if (!is_old)
       {
 	sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
@@ -593,8 +591,10 @@ attack(PdNtesukiRecord* record,
       {
 	proof_child2 = proof;
       }
-    }//selectChild
+    }
 
+    /* 選んだ手を吟味する
+     */
     if (best_move == NULL)
     {
 #ifdef DELAY_NOPROMOTE
@@ -1159,8 +1159,8 @@ defense(PdNtesukiRecord* record,
       }
 #endif
 
-      unsigned int proof = move.getProof(pass_left, pass_estimated_proof);
-      unsigned int disproof = move.getDisproof(pass_left, pass_estimated_disproof);
+      unsigned int proof = move.h_proof;
+      unsigned int disproof = move.h_disproof;
 
       bool is_old = false;
       PdNtesukiRecord *record_child = NULL;
@@ -1202,6 +1202,10 @@ defense(PdNtesukiRecord* record,
 	ntesuki_assert(disproof < INITIAL_DISPROOF_LIMIT);
 	is_old = (record_child->distance <= record->distance);
       }//has record
+
+      /* Proof Disproof の調整はここで */
+      proof += move.c_proof;
+      disproof += move.c_disproof;
 
       if (!is_old)
       {
@@ -1421,7 +1425,7 @@ next(bool success)
   }
   return true;
 }
-
+#if 0
 template <Player P>
 void osl::ntesuki::NtesukiSearcher::
 populateAttackBackOraclePool(int pass_left)
@@ -1516,6 +1520,7 @@ populateAttackBackOraclePool(int pass_left)
   }
   assert(state.getTurn() == P);
 }
+#endif
 
 template <Player P>
 int  osl::ntesuki::NtesukiSearcher::
@@ -1561,13 +1566,11 @@ search()
     }
     else//P != attacker
     {
-      if (0 == passLimit)
+      if (0 == passLimit &&
+	  !EffectUtil::isKingInCheck(P, state))
       {
-	if (!EffectUtil::isKingInCheck(P, state))
-	{
 	  if (verbose) std::cerr << "No Check" << std::endl;
 	  continue;
-	}
       }
       defense<defender>(record, NULL,
 			INITIAL_PROOF_LIMIT,

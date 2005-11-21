@@ -10,14 +10,9 @@
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
-#include "osl/ntesuki/attackBackOraclePool.h"
+//#include "osl/ntesuki/attackBackOraclePool.h"
 
-#include <string>
-#include <iostream>
-#include <fstream>
-#include <cstdlib>
-#include <unistd.h>
-#include <sstream>
+#include <osl/stl/vector.h>
 
 namespace osl
 {
@@ -58,7 +53,7 @@ namespace osl
       
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
-      AttackBackOraclePool attackBackOraclePool;
+      //AttackBackOraclePool attackBackOraclePool;
       
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
@@ -136,7 +131,7 @@ namespace osl
       /**
        * 受け手の反撃に関する OraclePool を Populate する
        */
-      template <Player P> void populateAttackBackOraclePool(int);
+      //template <Player P> void populateAttackBackOraclePool(int);
 
       /**
        * 遅い攻めを除く

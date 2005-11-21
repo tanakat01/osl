@@ -140,8 +140,8 @@ setUpAttackNode(NumEffectState& state,
 					 proof, disproof);
     
     move_it->setHEstimates(proof, disproof);
-    move_it->setThreatmateProb(threatmate::RichPredictor().predict(state, move_it->getMove()));
-    //move_it->setThreatmateProb(KfendPredictor::predict(state, move_it->getMove()) ? 1.0 : 0.0);
+    if (!move_it->isCheck()) move_it->setCEstimates(10, 10);
+
 #ifdef PAWN_CHECKMATE_SENSITIVE
     const Position from = move.from();
     const Position to = move.to();
@@ -200,6 +200,7 @@ setUpDefenseNode(NumEffectState& state,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
+    if (!move_it->isCheck()) move_it->setCEstimates(10, 10);
 #ifdef DELAY_INTERPOSE
     const Position from = move.from();
     const Position to = move.to();
