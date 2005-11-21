@@ -1,6 +1,6 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
-#include "osl/ntesuki/ntesukiRecordPtr.h"
 #include "osl/move.h"
+//#include "osl/ntesuki/ntesukiRecordPtr.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -15,7 +15,7 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testModify);
   CPPUNIT_TEST(testDominanceSetBlack);
   CPPUNIT_TEST(testDominanceSetWhite);
-  CPPUNIT_TEST(testSmartPtr);
+  //CPPUNIT_TEST(testSmartPtr);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate()
@@ -183,6 +183,7 @@ public:
 
 #undef TEST_DOMINANCE
 
+#if 0
   void testSmartPtr()
   {
     RecordList list;
@@ -200,6 +201,7 @@ public:
     }
     CPPUNIT_ASSERT_EQUAL(0, nr.ref_count);
   }
+#endif
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiRecordTest);
