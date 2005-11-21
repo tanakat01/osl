@@ -6,7 +6,7 @@
 
 template class osl::category::ProbTable<172>;
 template class osl::category::ProbTable<1>;
-#ifdef __APPLE__
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
 template class osl::category::ProbTable<86>;
 template class osl::category::ProbTable<44032>;
 #endif
