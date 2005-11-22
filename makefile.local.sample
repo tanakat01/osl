@@ -29,7 +29,7 @@ INCLUDES += -I /usr/local/include
 CXXOPTFLAGS += -O2 
 CPUOPTION = -D__WORDSIZE=32 -DNEED_EXTRA_TEMPLATE_INSTANTIATION
 CXX_HOME = /usr
-LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib
+LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib -R$(CXX_HOME)/lib
 LOADLIBES = 
 # LDFLAGS += 
 RELEASE_CXX_OPTFLAGS = -O3 -funroll-loops  -funswitch-loops -fpeel-loops \
