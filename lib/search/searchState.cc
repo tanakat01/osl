@@ -53,6 +53,7 @@ SearchStateCore::setState(const NumEffectState& s)
   current_path = PathEncoding(s.getTurn(), move_history.size());
   killer_moves.clear();
   bigram_killers.clear();
+  history_table.clear();
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);
   repetition_counter.push(key, s);

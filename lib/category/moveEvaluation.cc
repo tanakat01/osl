@@ -4,13 +4,17 @@
 #include "osl/category/categoryUtil.h"
 #include "osl/checkmate/checkmateIfCapture.h"
 #include "osl/effect_util/shadowEffect.h"
+#include "osl/search/historyTable.h"
 
 int osl::category::
-MoveEvaluation::evalDetailed(const NumEffectState& state, Move move,
+MoveEvaluation::evalDetailed(const CategoryEnv& env, Move move,
 			     const Position8& sendoffs)
 {
+  const NumEffectState& state = *env.state;
   int diff = evalLight(state, move);
-
+  if (env.history_table)
+    diff = std::min(diff, env.history_table->logp(move));
+  
   // 取ると詰みを救済
   if (diff < 0) // 適当
   {
