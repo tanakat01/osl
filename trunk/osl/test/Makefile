@@ -9,23 +9,13 @@ CSAFILES = $(OSL_DATADIR)kifdat/
 
 LOADLIBES += -losl -lcppunit -lboost_thread $(LDLIBS)
 
-ifeq ($(CXX),icc)
-PROF = -w1 -O0  -DDEBUG
-else
-# gcc
-CXXOPTFLAGS ?=  -O0
-ifdef DEBUG
-CXXOPTFLAGS =  -O0
-endif
-PROF = -pipe -Wall -Werror $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
-
-ifdef PROFILE
-CXXOPTFLAGS =  -O2 
-PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
-endif
+CXXOPTFLAGS ?= -O -DDEBUG
+ifneq ($(CXX),icc)
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 endif
 CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
-	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
+	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
 	$(MAKE) update-lib
