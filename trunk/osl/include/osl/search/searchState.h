@@ -5,6 +5,7 @@
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/bigramKillerMove.h"
+#include "osl/search/historyTable.h"
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
@@ -38,6 +39,7 @@ namespace osl
       int root_depth;
       RecordStack record_stack;
     protected:
+      HistoryTable history_table;
       RepetitionCounter repetition_counter;
       /**
        * 値によっては探索中止
@@ -123,6 +125,10 @@ namespace osl
 	return bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
+      const HistoryTable& historyTable() const
+      {
+	return history_table;
+      }
       
       // doUndo
       void pushPass()
@@ -305,6 +311,13 @@ namespace osl
       virtual ~SearchState();
 
       void setState(const NumEffectState& s);
+      void setKillerMove(Move best_move)
+      {
+	if (best_move.isPass())
+	  return;
+	history_table.setMove(curLimit(), best_move);
+	SearchStateCore::setKillerMove(best_move);
+      }
       
       int curLimit() const { return cur_limit; }
 

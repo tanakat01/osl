@@ -13,6 +13,7 @@ namespace osl
   namespace search
   {
     class SimpleHashRecord;
+    class HistoryTable;
   }
   namespace category
   {
@@ -33,11 +34,14 @@ namespace osl
       const search::SimpleHashRecord *record;
       // Ãµº÷¤Î¿¼¤µ
       int depth;
+      const search::HistoryTable *history_table;
 
       CategoryEnv(const effect_state_t *s, int l, const MoveStack *h,
 		  const search::SimpleHashRecord *r=0,
-		  int depth=0)
-	: state(s), limit(l), history(h), record(r), depth(depth)
+		  int depth=0,
+		  const search::HistoryTable *ht=0)
+	: state(s), limit(l), history(h), record(r), depth(depth),
+	  history_table(ht)
       {
       }
     };

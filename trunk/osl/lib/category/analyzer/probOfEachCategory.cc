@@ -30,7 +30,7 @@ ProbOfEachCategory(const CategoryEnv& e, Move t, CallBack *f)
 {
   Position8 sendoffs;
   CategoryUtilBase::findSendOff(e, sendoffs);
-  classify_piece_value = MoveEvaluation::evalDetailed(*env.state, t, sendoffs);
+  classify_piece_value = MoveEvaluation::evalDetailed(env, t, sendoffs);
 }
 
 bool osl::category::analyzer::
