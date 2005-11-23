@@ -24,6 +24,15 @@ hasCheckmateDrop(Player pl,NumEffectState const& state,Move& bestMove)
     return hasCheckmateDrop<WHITE>(state,bestMove);
 }
 
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+template 
+bool osl::checkmate::ImmediateCheckmate::
+hasCheckmateMove<BLACK>(NumEffectState const&);
+
+template 
+bool osl::checkmate::ImmediateCheckmate::
+hasCheckmateMove<WHITE>(NumEffectState const&);
+#endif
 bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(Player pl,NumEffectState const& state)
 {

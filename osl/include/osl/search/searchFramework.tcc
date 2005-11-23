@@ -529,7 +529,7 @@ checkmate_done:
   // ¥«¥Æ¥´¥ê¤ò½ç¤Ë»î¤¹
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
-				    record, curDepth());
+				    record, curDepth(), &historyTable());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
       record->prepareGenerate(curLimit(), ReSearchLimitMargin);

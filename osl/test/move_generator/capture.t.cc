@@ -1,8 +1,5 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/capture.h"
-#ifdef __APPLE__
-#  include "osl/move_generator/capture.tcc"
-#endif
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"

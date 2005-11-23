@@ -9,37 +9,25 @@ else
 DEBUG=t
 endif
 
-ifdef PROFILE
-PROF = -g -pg
+ifdef DEBUG
+CXXOPTFLAGS ?= -O -DDEBUG
+else
+CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 endif
 
-ifeq ($(CXX),icc)
-ifdef DEBUG
-CXXOPTFLAGS ?= -O
-OTHERFLAGS = -w1 -DDEBUG
-else
-CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
-OTHERFLAGS =  -w1 -DNDEBUG
-endif
-else
+ifneq ($(CXX),icc)
 ## gcc
-WARNING_FLAGS += -Wall -Wwrite-strings -Werror
-#WARNING_FLAGS += -Wall -W -Werror
-# -W 反引分釐恟及煞屢互請月
-OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
-ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG 
-else
-CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
+ifdef RELEASE
+WARNING_FLAGS += -Werror $(WARN_INLINE)
+endif
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
-endif
-OTHERFLAGS +=  -Winline
 endif
 endif
 
 CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
-	$(PROF) $(GCH_INCLUDES) $(INCLUDES)
+	$(WARNING_FLAGS) $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : update-headers
 	$(MAKE) libosl.a
@@ -99,7 +87,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
 	searchMoveSet.o threatmateState.o dualThreatmateState.o \
-	recordStack.o searchState.o \
+	recordStack.o searchState.o historyTable.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
