@@ -30,8 +30,12 @@ namespace osl
 	  (static_cast<unsigned long long>(dx)<<32)
 	  + static_cast<unsigned long long>(ax);
 #else
+#ifdef NDEBUG
+	getrusage(RUSAGE_SELF, &start_time);
+#else
 	int ret=getrusage(RUSAGE_SELF, &start_time);
 	assert(ret==0);
+#endif
 #endif
       }
       PerfMon() {
@@ -47,8 +51,12 @@ namespace osl
 	return (end_time - PerfMon::start_time);
 #else
 	rusage end_time;
+#ifdef NDEBUG
+	getrusage(RUSAGE_SELF,&end_time);
+#else
 	int ret=getrusage(RUSAGE_SELF,&end_time);
 	assert(ret==0);
+#endif
 	return (end_time.ru_utime.tv_sec - start_time.ru_utime.tv_sec)*1000000
 	  +(end_time.ru_utime.tv_usec - start_time.ru_utime.tv_usec);
 #endif

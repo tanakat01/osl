@@ -26,7 +26,7 @@ namespace osl
   EffectUtil::isAddEffectMove<BLACK>(const SimpleState&, Position, Move);
   template bool
   EffectUtil::isAddEffectMove<WHITE>(const SimpleState&, Position, Move);
-#ifdef __APPLE__
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK, NumEffectState>(NumEffectState const&, Position, Piece);
   template Piece 

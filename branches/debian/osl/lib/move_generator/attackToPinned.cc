@@ -1,6 +1,11 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/move_generator/attackToPinned.tcc"
 
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+template void osl::move_generator::AttackToPinned<BLACK>::generate(const NumEffectState&, move_action::Store&);
+template void osl::move_generator::AttackToPinned<WHITE>::generate(const NumEffectState&, move_action::Store&);
+#endif
+
 void 
 osl::move_generator::GenerateAttackToPinned::
 generate(Player player, const NumEffectState& state,

@@ -7,9 +7,6 @@
 namespace osl
 {
   // explicit template instantiation
-#ifdef __APPLE__
-  template class NumSimpleEffectTable<SimpleState>;
-#endif
   template class effect::NumSimpleEffect<PawnMaskState>;
 
   template apply_move::
