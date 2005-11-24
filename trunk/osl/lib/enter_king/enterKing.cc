@@ -2,11 +2,8 @@
  */
 #include "osl/enter_king/enterKing.h"
 
-using namespace osl;
-using namespace osl::effect_util;
-using namespace osl::enter_king;
-
-bool EnterKing::canDeclareWin(const HashEffectState& state){
+bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
+{
   //手番, 持時間は省略
   const Player turn = state.getTurn();
   const Position myKingPosition
