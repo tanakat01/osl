@@ -12,11 +12,7 @@ def is_black(pnm, x, y)
 end
 
 def point_is_black(pnm, point)
-  if 0 <= point.x && point.x < pnm.width && 0 <= point.y && point.y < pnm.height then
-    return pnm.get(point.x, point.y) < 128
-  else
-    false
-  end
+ return is_black(pnm, point.x, point.y)
 end
 
 def move(pnm, point, first, second)
@@ -38,6 +34,7 @@ def southwest(pnm, x, y)
   while true
     if is_black(pnm, x - 1, y + 1) then
       x -= 1
+
       y += 1
     elsif is_black(pnm, x, y + 1) then
       y += 1
@@ -149,6 +146,7 @@ def detect_kin(pnm)
 end
 
 def detect_kyo(pnm)
+  puts "DETECTING KY" if DEBUG_DETECT
   #右上 から 左下 の斜線を探す
   line1 =  line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		       5, pnm.height / 2,
@@ -160,6 +158,7 @@ def detect_kyo(pnm)
 						lambda{|p| Point.new(p.x - 1, p.y + 1)},
 						lambda{|p| Point.new(p.x, p.y + 1)})})
   return false unless line1
+  puts "line1 found" if DEBUG_DETECT
 
   line2 =  line_exist?(pnm, line1.start_point.x, line1.start_point.x + 5,
 		       line1.start_point.y, line1.start_point.y + 10,
@@ -170,15 +169,18 @@ def detect_kyo(pnm)
 						lambda{|p| Point.new(p.x + 1, p.y + 1)})})
 
   return false unless line2
+  puts "line2 found" if DEBUG_DETECT
+
   line3 = line_exist?(pnm, 5, pnm.width / 4,
-		      5, pnm.height / 4,
+		      5, pnm.height / 3,
 		      lambda {|start_point, point|
 			point.x > pnm.width * 5 / 8 },
-		       lambda {|pnm, x, y| move(pnm, Point.new(x,y),
-						lambda{|p| Point.new(p.x + 1, p.y)},
-						lambda{|p| Point.new(p.x + 1, p.y - 1)})})
+		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
+					       lambda{|p| Point.new(p.x + 1, p.y)},
+					       lambda{|p| Point.new(p.x + 1, p.y - 1)})})
 
   if line3 then
+    puts "line3 found" if DEBUG_DETECT
     return true
   end
   return false
@@ -226,6 +228,7 @@ def line_exist?(pnm, start_x, end_x, start_y, end_y, predicate, move)
 end
 
 def detect_fu(pnm)
+  puts "DETECTING FU" if DEBUG_DETECT
   # 真中の縦棒と右下から左下へのはらい
   line1 =  line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		 5, pnm.height / 4,
@@ -234,22 +237,25 @@ def detect_fu(pnm)
 					  lambda{|p| Point.new(p.x, p.y + 1)},
 					  lambda{|p| Point.new(p.x + 1, p.y + 1)})})
   return false unless line1
+  puts "line1 found" if DEBUG_DETECT
 
   line2 = line_exist?(pnm, pnm.width * 5 / 8, pnm.width - 5,
 		 pnm.height / 2, pnm.height - 5,
 		lambda {|start_point, point| point.x < pnm.width * 7 / 20 && point.y > pnm.height * 3 / 4 },
 		lambda {|pnm, i, j| return southwest_west(pnm, i, j) })
   return false unless line2
+  puts "line2 found" if DEBUG_DETECT
 
   # 右上の横棒
-  line3 = line_exist?(pnm, pnm.width * 3 / 4, pnm.width - 5,
+  line3 = line_exist?(pnm, pnm.width / 2, pnm.width - 5,
 		      5, pnm.height / 3,
 		      lambda {|start_point, point|
-			point.x > pnm.width / 3 && start_point.x - point.x > pnm.width / 4},
+			point.x > pnm.width / 3 && start_point.x - point.x > pnm.width / 6},
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
 					       lambda{|p| Point.new(p.x - 1, p.y)},
 					       lambda{|p| Point.new(p.x - 1, p.y + 1)})})
   if line3 then
+    puts "line3 found" if DEBUG_DETECT
     return true
   end
 
@@ -329,6 +335,7 @@ def detect_kaku(pnm)
 end
 
 def detect_hisha(pnm)
+  puts "DETECTING HI" if DEBUG_DETECT
   # 左側のはらい
   line1 = line_exist?(pnm, 5, pnm.width / 2,
 		      pnm.height / 4, pnm.height / 2,
@@ -336,9 +343,22 @@ def detect_hisha(pnm)
 			point.x < start_point.x && point.y > pnm.height * 3 / 4 \
 			&& (point.y - start_point.y) / (start_point.x - point.x) < 25},
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
-					       lambda{|p| Point.new(p.x, p.y + 1)},
-					       lambda{|p| Point.new(p.x - 1, p.y + 1)})})
+					       lambda{|p| Point.new(p.x - 1, p.y + 1)},
+	    				       lambda{|p| Point.new(p.x, p.y + 1)})})
+  # 優先する傾きを変えてもう一回
+  if !line1 then
+    line1 = line_exist?(pnm, 5, pnm.width / 2,
+			pnm.height / 4, pnm.height / 2,
+			lambda {|start_point, point|
+			  point.x < start_point.x && point.y > pnm.height * 3 / 4 \
+			  && (point.y - start_point.y) / (start_point.x - point.x) < 25},
+			lambda {|pnm, x, y| move(pnm, Point.new(x,y),
+						 lambda{|p| Point.new(p.x, p.y + 1)},
+						 lambda{|p| Point.new(p.x - 1, p.y + 1)})})
+  end
+
   return false unless line1
+  puts "line1 found" if DEBUG_DETECT
 
   #真中の縦棒
   line2 = line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
@@ -348,6 +368,7 @@ def detect_hisha(pnm)
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
 					       lambda{|p| Point.new(p.x, p.y + 1)},
 					       lambda{|p| Point.new(p.x + 1, p.y + 1)})})
+  puts "line2 found" if DEBUG_DETECT
   return false unless line2
 
   if line_exist?(pnm, 5, pnm.width / 4,
@@ -356,6 +377,7 @@ def detect_hisha(pnm)
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
 					       lambda{|p| Point.new(p.x + 1, p.y)},
 					       lambda{|p| Point.new(p.x + 1, p.y - 1)})}) then
+    puts "line3 found" if DEBUG_DETECT
     return true
   end
 
@@ -514,6 +536,10 @@ def detect(pnm)
     return "+OU"
   elsif detect_gyoku(pnm.rotate()) then
     return "-OU"
+  elsif detect_kei(pnm) then
+    return "+KE"
+  elsif detect_kei(pnm.rotate()) then
+    return "-KE"
   elsif detect_hisha(pnm) then
     return "+HI"
   elsif detect_hisha(pnm.rotate()) then
@@ -530,10 +556,6 @@ def detect(pnm)
     return "+GI"
   elsif detect_gin(pnm.rotate()) then
     return "-GI"
-  elsif detect_kei(pnm) then
-    return "+KE"
-  elsif detect_kei(pnm.rotate()) then
-    return "-KE"
   elsif detect_kyo(pnm) then
     return "+KY"
   elsif detect_kyo(pnm.rotate()) then
@@ -563,15 +585,18 @@ def detect(pnm)
   end
 end
 
-#puts detect(Pgm.create(ARGV[0]))
-#exit
-
-0.upto(8) {|y|
-  print "P", y + 1
-  0.upto(8) {|x|
-    filename = ARGV[0] + "/test" + "%d%d" % [y, x] + ".pnm"
-    print detect(Pgm.create(filename))
+if (ARGV[0][-4, 4] == ".pnm") then
+  DEBUG_DETECT = true
+  puts detect(Pgm.create(ARGV[0]))
+else 
+  DEBUG_DETECT = false
+  0.upto(8) {|y|
+    print "P", y + 1
+    0.upto(8) {|x|
+      filename = ARGV[0] + "/test" + "%d%d" % [y, x] + ".pnm"
+      print detect(Pgm.create(filename))
+    }
+    puts
   }
-  puts
-}
-puts "+"
+  puts "+"
+end
