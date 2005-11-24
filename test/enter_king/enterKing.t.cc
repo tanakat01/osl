@@ -4,7 +4,6 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-#include <iostream>
 using namespace osl;
 using namespace osl::enter_king;
 
@@ -33,14 +32,14 @@ CPPUNIT_TEST_SUITE_REGISTRATION(EnterKingTest);
 
 void EnterKingTest::testBeginning()
 {
-  const HashEffectState state((SimpleState(HIRATE)));
+  const NumEffectState state((SimpleState(HIRATE)));
   EnterKing Enter;
   CPPUNIT_ASSERT( !Enter.canDeclareWin(state) );
 }
 
 void EnterKingTest::testBlackWin()
 {
-  const HashEffectState state(CsaString(
+  const NumEffectState state(CsaString(
 				       "P1 *  * +RY *  * +KI * -KE * \n"
 				       "P2+OU+TO+UM+UM+TO * -KI-OU * \n"
 				       "P3-FU+FU+FU+FU+FU-GI-GI *  * \n"
@@ -58,7 +57,7 @@ void EnterKingTest::testBlackWin()
 
 void EnterKingTest::testWhiteWin()
 {
-  const HashEffectState state(CsaString(
+  const NumEffectState state(CsaString(
 					"P1 *  *  *  * +NY *  *  *  * \n"
 					"P2 *  *  *  *  * -KI-GI *  * \n"
 					"P3 *  *  *  *  * -KI-KE * +NY\n"
@@ -76,7 +75,7 @@ void EnterKingTest::testWhiteWin()
 
 void EnterKingTest::testBlackNotWin()
 {
-  const HashEffectState state(CsaString(
+  const NumEffectState state(CsaString(
 				       "P1 *  * +RY *  * +KI * -KE * \n"
 				       "P2+OU+TO+UM+UM+TO * -KI-OU * \n"
 				       "P3-FU+FU+FU+FU * -GI-GI *  * \n"
@@ -94,7 +93,7 @@ void EnterKingTest::testBlackNotWin()
 }
 void EnterKingTest::testWhiteNotWin()
 {
-  const HashEffectState state(CsaString(
+  const NumEffectState state(CsaString(
 					"P1 *  *  *  * +NY *  *  *  * \n"
 					"P2 *  *  *  *  * -KI-GI *  * \n"
 					"P3 *  *  *  *  * -KI-KE * +NY\n"

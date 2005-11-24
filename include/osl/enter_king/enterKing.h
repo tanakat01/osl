@@ -1,10 +1,10 @@
 /* enterKing.h
  */
-#ifndef _ENTERKING_H
-#define _ENTERKING_H
+#ifndef OSl_ENTERKING_H
+#define OSl_ENTERKING_H
 
 #include "osl/effect_util/effectUtil.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move.h"
 #include "osl/pieceStand.h"
 
@@ -12,16 +12,16 @@ namespace osl
 {
   namespace enter_king
   {
-    class EnterKing
+    struct EnterKing
     {
-    public:
-      bool canDeclareWin(const HashEffectState& state);
+      static bool canDeclareWin(const NumEffectState& state);
     };
 
   } // namespace enter_king
+  using enter_king::EnterKing;
 } // namespace osl
 
-#endif /* _ENTERKING_H */
+#endif /* OSl_ENTERKING_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
