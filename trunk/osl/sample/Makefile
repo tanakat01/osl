@@ -40,7 +40,6 @@ CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
 RECORD_SRCS = check-kisen.cc
 SRCS = 	checkstat.cc fixed-checkmate.cc random_play.cc legal_moves.cc \
 	showRecord.cc showOpening.cc convent.cc show_repetition.cc \
-	gatherKif.cc \
 	progress/show-state.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
