@@ -50,7 +50,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
-	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) 
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
+	enter_king/enterKing.t.o 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
