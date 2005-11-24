@@ -65,7 +65,7 @@ opening/convert: opening/convert.o opening/openingBookConverter.o
 opening/openingBookConverter.o: opening/openingBookConverter.cc opening/openingBookConverter.h
 
 clean: 
-	rm -f core *.o $(PROGNAME) nohup.out *~
+	rm -f core *.o $(PROGRAMS) nohup.out *~
 distclean: clean 
 	rm -f *~
 
