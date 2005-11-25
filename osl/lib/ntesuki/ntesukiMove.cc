@@ -272,17 +272,23 @@ operator!=(const NtesukiMove& rhs) const
 };
 /* output to stream
  */
+void osl::ntesuki::NtesukiMove::
+flagsToStream(std::ostream& os) const
+{
+  int tmp = flags;
+  for (int i = 0; i < 32; ++i)
+  {
+    if (1 == (tmp % 2))
+      os << " " << NtesukiMove::FlagsStr[i];
+    tmp = tmp >> 1;
+  }
+}
+
 std::ostream& osl::ntesuki::
 operator<<(std::ostream& os, const osl::ntesuki::NtesukiMove& move)
 {
   os << "(" << move.getMove();
-  int flags = move.flags;
-  for (int i = 0; i < 32; ++i)
-  {
-    if (1 == (flags % 2))
-      os << " " << NtesukiMove::FlagsStr[i];
-    flags = flags >> 1;
-  };
+  move.flagsToStream(os);
   return os << ")";
 }
 
