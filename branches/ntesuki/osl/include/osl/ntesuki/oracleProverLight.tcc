@@ -271,6 +271,12 @@ startFromAttack(PdNtesukiRecord* record,
 
   if (attack<P>(record_orig, pass_left))
   {
+#ifndef NDEBUG
+    const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
+    ntesuki_assert(m);
+    ntesuki_assert(!m->isImmediateCheckmate());
+#endif
+
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
 				(record_orig->getBestMove<attacker>(pass_left)),
 				record_orig, true);

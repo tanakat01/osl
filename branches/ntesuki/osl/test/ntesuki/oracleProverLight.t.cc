@@ -55,12 +55,13 @@ static void compare_simulation(SimpleState& sstate_orig,
 
   OracleProverLight simulator(state, mg.get(), path,
 			      searcher.getTable());
-  
-  bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						 allocate(HashKey::calcHash(state), 0),
-						 searcher.getTable().
-						 allocate(HashKey::calcHash(state_orig), 0),
-						 ntesuki_num);
+
+  PdNtesukiRecord *record = searcher.getTable().allocate(HashKey::calcHash(state), 0);
+  PdNtesukiRecord *record_orig = searcher.getTable().allocate(HashKey::calcHash(state_orig), 0);
+  const NtesukiMove *m = record_orig->getBestMove<BLACK>(ntesuki_num);
+  if (m->isImmediateCheckmate()) return;
+
+  bool result = simulator.startFromAttack<BLACK>(record, record_orig, ntesuki_num);
   CPPUNIT_ASSERT(correct == result);
 }
 

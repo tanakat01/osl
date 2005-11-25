@@ -81,12 +81,15 @@ public:
     {\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), &list);\
-      NtesukiMove best_move;\
+      NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
 \
       list.push_front(PdNtesukiRecord(0, key_P, &list));\
       PdNtesukiRecord& record_P = list.front();\
-      record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+      if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false);\
+      else\
+        record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
 \
       list.push_front(PdNtesukiRecord(0, key_Q, &list));\
       PdNtesukiRecord& record_Q = list.front();\
@@ -99,14 +102,17 @@ public:
     {\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), &list);\
-      NtesukiMove best_move;\
+      NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
 \
       list.push_front(PdNtesukiRecord(0, key_P, &list));\
       PdNtesukiRecord& record_P = list.front();\
       list.push_front(PdNtesukiRecord(0, key_Q, &list));\
       PdNtesukiRecord& record_Q = list.front();\
-      record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+      if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false);\
+      else\
+        record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
 \
       CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
       CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\

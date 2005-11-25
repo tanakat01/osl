@@ -465,7 +465,11 @@ startFromAttackProof(PdNtesukiRecord* record,
     }
   }
 
+  const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
+  if (m->isImmediateCheckmate()) return false;
+
   ++proof_count;
+
 #ifdef USE_LIGHT
   OracleProverLight light(state, mg, path, table);
   if (light.startFromAttack<P>(record, record_orig, pass_left))
@@ -503,7 +507,6 @@ startFromDefenseProof(PdNtesukiRecord* record,
   ntesuki_assert(record_orig);
 
   assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
-  assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
 
   if (record->needMoveGeneration<P>())
   {
@@ -516,8 +519,11 @@ startFromDefenseProof(PdNtesukiRecord* record,
     }
   }
 
+  const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
+  if (m->isImmediateCheckmate()) return false;
 
   ++proof_count;
+
 #ifdef USE_LIGHT
   OracleProverLight light(state, mg, path, table);
   if (light.startFromDefense<P>(record, record_orig, pass_left))
