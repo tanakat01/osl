@@ -14,16 +14,15 @@
 
 class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(NtesukiSearcherTest);
-#if 1
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test1tesuki0);
 
   CPPUNIT_TEST(testKatagyoku0);
   CPPUNIT_TEST(test0tesuki1);
+#if 0
   CPPUNIT_TEST(testRecognizeAttackBack0);
-#endif
   CPPUNIT_TEST(testRecognizeAttackBack1);
-#if 1
+#endif
 
   CPPUNIT_TEST(test1tesukiTest13);
   CPPUNIT_TEST(test1tesukiTest25);
@@ -33,7 +32,7 @@ class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesukiTest94);
   CPPUNIT_TEST(test1tesukiTest01);
   CPPUNIT_TEST(test1tesukiTest22);
-#endif
+
 #if 0
   CPPUNIT_TEST(test2tesuki0);
   CPPUNIT_TEST(test2tesuki1);
@@ -401,7 +400,6 @@ void NtesukiSearcherTest::testKatagyoku0()
     searcher.searchSlow(nState.getTurn());
 
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
-
 }
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

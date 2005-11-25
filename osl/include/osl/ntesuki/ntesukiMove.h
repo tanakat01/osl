@@ -165,6 +165,7 @@ namespace osl
       bool operator!=(const NtesukiMove& rhs) const;
 
       /* output to stream */
+      void flagsToStream(std::ostream& os) const;
       friend std::ostream& operator<<(std::ostream& os, const NtesukiMove& move);
     };
 

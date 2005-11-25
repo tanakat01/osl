@@ -6,6 +6,7 @@
 #include "osl/threatmate/kfendPredictor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
+#include "osl/pieceStand.h"
 
 #define PAWN_CHECKMATE_SENSITIVE
 #define DELAY_INTERPOSE
@@ -113,15 +114,17 @@ setUpAttackNode(NumEffectState& state,
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
+  PieceStand proof_pieces;
+
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(3 ,check_move).isCheckmateSuccess())
+      fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
   {
     NtesukiMove& best_move = moves.add(check_move);
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
 
     setResult<P>(0, ProofDisproof::Checkmate(),
-		 &best_move, NULL, false);
+		 &best_move, NULL, false, &proof_pieces);
 
     return;
   }
@@ -140,7 +143,7 @@ setUpAttackNode(NumEffectState& state,
 					 proof, disproof);
     
     move_it->setHEstimates(proof, disproof);
-    if (!move_it->isCheck()) move_it->setCEstimates(10, 10);
+    if (!move_it->isCheck()) move_it->setCEstimates(2, 2);
 
 #ifdef PAWN_CHECKMATE_SENSITIVE
     const Position from = move.from();
@@ -169,15 +172,17 @@ setUpDefenseNode(NumEffectState& state,
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
+  PieceStand proof_pieces;
+
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(3 ,check_move).isCheckmateSuccess())
+      fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
   {
     NtesukiMove& best_move = moves.add(check_move);
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
 
     setResult<P>(0, ProofDisproof::Checkmate(),
-		 &best_move, NULL, false);
+		 &best_move, NULL, false, &proof_pieces);
 
     return;
   }
@@ -247,8 +252,84 @@ osl::ntesuki::PdNtesukiRecord::
 setFinal(int i,
 	 const PdNtesukiResult& r,
 	 const NtesukiMove *m,
-	 const PdNtesukiRecord* d)
+	 const PdNtesukiRecord* d,
+	 const PieceStand* ps)
 {
+  /* Proof piece, disproof piece もここで
+   */
+
+  if (m)
+  {
+    //set_proof_tree_OR();
+    ntesuki_assert(((turn() == P) && (r.isCheckmateSuccess())) ||
+		   ((turn() != P) && (r.isCheckmateFail())));
+
+    PieceStand proof_pieces;
+
+    if (m->isImmediateCheckmate())
+    {
+      assert(ps);
+      proof_pieces = *ps;
+    }
+    else
+    {
+      const PdNtesukiRecord* record_child = m->getRecord();
+      assert(record_child);
+      proof_pieces = record_child->getPDPieces<P>(i);
+      if (m->isDrop())
+      {
+	proof_pieces.add(m->ptype());
+      }
+      else if (m->getMove().capturePtype() != PTYPE_EMPTY)
+      {
+	proof_pieces.trySub(m->getMove().capturePtype());
+      }
+    }
+
+    if (r.isCheckmateSuccess())
+    {
+      for (unsigned int j = i; j < SIZE; j++)
+      {
+	setPDPieces<P>(j, proof_pieces);
+      }
+    }
+  }
+  else if (P != turn() &&
+	   i > 0 &&
+	   after_pass &&
+	   after_pass->getValue<P>(i - 1).isCheckmateFail())
+  {
+    setPDPieces<P>(i, after_pass->getPDPieces<P>(i - 1));
+  }
+  else
+  {
+    //set_proof_tree_AND();
+    PieceStand proof_pieces;
+
+    for (NtesukiMoveList::iterator move_it = moves.begin();
+	 move_it != moves.end(); move_it++)
+    {
+      const PdNtesukiRecord* record_child = move_it->getRecord();
+      if (!record_child)
+      {
+	ntesuki_assert(0 == i && !move_it->isCheck() || move_it->isNoPromote());
+	continue;
+      }
+
+      assert(record_child);
+      PieceStand proof_pieces_child = record_child->getPDPieces<P>(i);
+      proof_pieces = proof_pieces.max(proof_pieces_child);
+    }
+
+    if (r.isCheckmateSuccess())
+    {
+      for (unsigned int j = i; j < SIZE; j++)
+      {
+	setPDPieces<P>(j, proof_pieces);
+      }
+    }
+  }
+
   const Player O = PlayerTraits<P>::opponent;
 
   if (r.isCheckmateSuccess())
@@ -342,7 +423,8 @@ setResult(int i,
 	  const PdNtesukiResult& r,
 	  const NtesukiMove *m,
 	  const PdNtesukiRecord* d,
-	  bool bs)
+	  bool bs,
+	  const PieceStand* ps)
 {
   if(values<P>()[i].isFinal())
   {/* TODO something that should dissapear,
@@ -361,7 +443,7 @@ setResult(int i,
   if (r.isFinal())
   {
     value_before_final = values<P>()[i];//remember the last pdp for latter use
-    setFinal<P>(i, r, m, d);
+    setFinal<P>(i, r, m, d, ps);
   }
   else
   {

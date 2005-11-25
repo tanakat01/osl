@@ -44,11 +44,13 @@ namespace osl
       typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
       typedef CArray<char, SIZE> isntesuki_t;
       typedef CArray<short, SIZE - 1> nodesread_t;
+      typedef CArray<PieceStand, SIZE> pdpieces_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       records_t dominator_black, dominator_white;
       isntesuki_t isntesuki_black, isntesuki_white;
       nodesread_t nodesread_black,  nodesread_white;
+      pdpieces_t pd_pieces_black, pd_pieces_white;
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
       PdNtesukiRecord *after_pass;/** この局面からパスをしたときに得られる局面のレコード */
@@ -140,12 +142,29 @@ namespace osl
 	  return nodesread_white;
       }
 
+      template <Player P> pdpieces_t& pdpieces()
+      {
+	if (P == BLACK)
+	  return pd_pieces_black;
+	else
+	  return pd_pieces_white;
+      }
+
+      template <Player P> const pdpieces_t& pdpieces() const
+      {
+	if (P == BLACK)
+	  return pd_pieces_black;
+	else
+	  return pd_pieces_white;
+      }
+
 
       template <Player P> void
       setFinal(int i,
 	       const PdNtesukiResult& r,
 	       const NtesukiMove *m,
-	       const PdNtesukiRecord* d);
+	       const PdNtesukiRecord* d,
+	       const PieceStand* ps = NULL);
 
       /**
        * Dominace の伝播用.
@@ -203,7 +222,8 @@ namespace osl
 		const PdNtesukiResult& r,
 		const NtesukiMove *m,
 		const PdNtesukiRecord* d,
-		bool bs);
+		bool bs,
+		const PieceStand* ps = NULL);
 
       /**
        * このノードの PdNtesukiResult の値を調べる
@@ -358,18 +378,43 @@ namespace osl
        * LESS_NTESUKI を調べるために，どこまで読まれたか
        */
       template <Player P>
-      const short getNodesRead(int pass_left) const
+      const short
+      getNodesRead(int pass_left) const
       {
 	return nodesread<P>()[pass_left];
       }
 
       template <Player P>
-      void setNodesRead(int pass_left, int n)
+      void
+      setNodesRead(int pass_left, int n)
       {
 	if (n > SHRT_MAX) n = SHRT_MAX;
 	nodesread<P>()[pass_left] = n;
       }
 
+      /**
+       * 証明駒を得る
+       */
+      template <Player P>
+      PieceStand getPDPieces(int pass_left) const
+      {
+	return pdpieces<P>()[pass_left];
+      }
+
+      PieceStand getPDPiecesSlow(Player p, int pass_left) const
+      {
+	if (p == BLACK)
+	  return pdpieces<BLACK>()[pass_left];
+	else
+	  return pdpieces<WHITE>()[pass_left];
+      }
+
+      template <Player P>
+      void
+      setPDPieces(int pass_left, const PieceStand p)
+      {
+	pdpieces<P>()[pass_left] = p;
+      }
       /**
        * 無駄合いを読むべきか.
        */
