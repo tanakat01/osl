@@ -139,8 +139,8 @@ attackForDisproof(PdNtesukiRecord* record,
       RETURN;
     }
   }
-  NtesukiMoveList moves = record->moves;
-  NtesukiMoveList moves_orig = record_orig->movesForSimulation<attacker>(pass_left);
+  NtesukiMoveList& moves = record->moves;
+  const NtesukiMoveList& moves_orig = record_orig->movesForSimulation<attacker>(pass_left);
 
   /* n が少ないときの結果を確定 */
   if (pass_left > 0)
@@ -164,6 +164,7 @@ attackForDisproof(PdNtesukiRecord* record,
   /* 攻める手の実行
    */
   bool has_loop = false;
+  bool disproof_failed = false;
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
@@ -178,8 +179,8 @@ attackForDisproof(PdNtesukiRecord* record,
     if (!move_orig ||
 	(move_orig->isCheck() != move.isCheck()))
     {
-      result = ProofDisproof::Checkmate();
-      RETURN;
+      disproof_failed = true;
+      continue;
     }
 
     PdNtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
@@ -202,7 +203,7 @@ attackForDisproof(PdNtesukiRecord* record,
     else
     {
       const PdNtesukiRecord *record_child_orig = move_orig->getRecord();
-      
+
       if (!record_child_orig ||
 	  !record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
       {
@@ -230,14 +231,22 @@ attackForDisproof(PdNtesukiRecord* record,
 
     if (result.isCheckmateSuccess())
     {
-      RETURN;
+      disproof_failed = true;
+      continue;
     }
     ntesuki_assert(result.isCheckmateFail());
     move.setCheckmateFail<attacker>(pass_left);
-  }  
+  }
+  if (disproof_failed)
+  {
+    result = ProofDisproof::Checkmate();
+    RETURN;
+  }
   result = has_loop ?
     ProofDisproof::LoopDetection() : ProofDisproof::NoCheckmate();
+  TRY_DFPN;
   record->setResult<attacker>(pass_left, result, NULL, NULL, true);
+  CATCH_DFPN;
   RETURN;
 }
 
@@ -426,7 +435,6 @@ defenseForDisproof(PdNtesukiRecord* record,
   if (result.isCheckmateFail())
   {
     TRY_DFPN;
-    result = ProofDisproof::NoCheckmate();
     NtesukiMove& move = record->moves.add(*best_move);
     move.setRecord(record_child);
     move.setCheckmateFail<attacker>(pass_left);
@@ -439,8 +447,8 @@ defenseForDisproof(PdNtesukiRecord* record,
     /* best_move is invalid : some rare casese, including
      * - the original state was invalid(attacker was under check)
      */
-    ntesuki_assert(record_orig->getValue<attacker>(pass_left)
-		   == ProofDisproof::AttackBack());
+    //    ntesuki_assert(record_orig->getValue<attacker>(pass_left)
+    //		   == ProofDisproof::AttackBack());
     result = ProofDisproof::Checkmate();
     RETURN;
   }
