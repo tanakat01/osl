@@ -24,29 +24,24 @@ bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
     return false;
 
   // 敵陣に自分の駒が10枚以上 (自玉を除いて) あるか
+  // 駒の点数を勘定する.  (対象: 敵陣の駒 + 持駒)
+  // 大駒を5点として, 先手は28点, 後手なら27点必要
   int countPiece = 0;
+  int onEnemyCamp = -1; // 自玉の分を予め引いておく
 
   for (int i = enemyCampMin; i <= enemyCampMax; i++)
     for (int j=1; j<=9; j++){
       Piece pieceOnEnemyCamp = state.getPieceOnBoard(Position(j,i));
       countPiece += ((pieceOnEnemyCamp!=Piece::EMPTY())&&(pieceOnEnemyCamp.owner()==turn));
+      if ( (pieceOnEnemyCamp!=Piece::EMPTY()) && (pieceOnEnemyCamp.owner()==turn) )
+	onEnemyCamp += 1 + 4 * ( (pieceOnEnemyCamp.ptype()==ROOK) || 
+				 (pieceOnEnemyCamp.ptype()==PROOK) || 
+				 (pieceOnEnemyCamp.ptype()==BISHOP) || 
+				 (pieceOnEnemyCamp.ptype()==PBISHOP) );
     }
 
   if (countPiece < 11)
     return false;
-
-  // 駒の点数を数える。大駒を5点として、先手は28点, 後手なら27点必要
-  int onBoard = -1; // 自玉の分を予め引いておく
-
-  for (int i=1; i<=9; i++)
-    for (int j=1; j<=9; j++){
-      Piece pieceOnBoard = state.getPieceOnBoard(Position(j,i));
-      if ( (pieceOnBoard!=Piece::EMPTY()) && (pieceOnBoard.owner()==turn) )
-	onBoard += 1 + 4 * ( (pieceOnBoard.ptype()==ROOK) || 
-			     (pieceOnBoard.ptype()==PROOK) || 
-			     (pieceOnBoard.ptype()==BISHOP) || 
-			     (pieceOnBoard.ptype()==PBISHOP) );
-    }
 
   int onStand =
       5 * state.countPiecesOnStand(turn, ROOK)
@@ -57,7 +52,7 @@ bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
     + state.countPiecesOnStand(turn, LANCE)
     + state.countPiecesOnStand(turn, PAWN);
 
-  if ( onBoard + onStand < 27 + (turn==BLACK) )
+  if ( onEnemyCamp + onStand < 27 + (turn==BLACK) )
     return false;
 
   return true;
