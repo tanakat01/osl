@@ -23,8 +23,12 @@ propagate_proof(int pass_left)
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
+	TRY_DFPN;
+	PieceStand ps = getPDPieces<P>(pass_left);
 	it->setResult<P>(pass_left, getValue<P>(pass_left),
-			 getBestMove<P>(pass_left), this, false);
+			 getBestMove<P>(pass_left), this, false,
+			 &ps);
+	CATCH_DFPN;
 	return;
       }
       assert(it->getValue<P>(pass_left).isCheckmateSuccess());
@@ -44,8 +48,12 @@ propagate_disproof(int pass_left)
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
+	TRY_DFPN;
+	PieceStand ps = getPDPieces<P>(pass_left);
 	it->setResult<P>(pass_left, getValue<P>(pass_left),
-			 getBestMove<P>(pass_left), this, false);
+			 getBestMove<P>(pass_left), this, false,
+			 &ps);
+	CATCH_DFPN;
 	return;
       }
       assert(it->getValue<P>(pass_left).isCheckmateFail());
@@ -123,8 +131,10 @@ setUpAttackNode(NumEffectState& state,
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
 
+    TRY_DFPN;
     setResult<P>(0, ProofDisproof::Checkmate(),
 		 &best_move, NULL, false, &proof_pieces);
+    CATCH_DFPN;
 
     return;
   }
@@ -181,8 +191,10 @@ setUpDefenseNode(NumEffectState& state,
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
 
+    TRY_DFPN;
     setResult<P>(0, ProofDisproof::Checkmate(),
 		 &best_move, NULL, false, &proof_pieces);
+    CATCH_DFPN;
 
     return;
   }
@@ -257,33 +269,41 @@ setFinal(int i,
 {
   /* Proof piece, disproof piece もここで
    */
+  PieceStand proof_pieces;
 
-  if (m)
+  if (ps)
   {
-    //set_proof_tree_OR();
+    /* Immediate checkmate or dominance
+     */
+    proof_pieces = *ps;
+  }
+  else if (P != turn() &&
+	   i > 0 &&
+	   after_pass &&
+	   after_pass->getValue<P>(i - 1).isCheckmateFail())
+  {
+    /* Pass
+     */
+    proof_pieces =after_pass->getPDPieces<P>(i - 1);
+  }
+  else if (m)
+  {
+    /* set_proof_tree_OR
+     */
     ntesuki_assert(((turn() == P) && (r.isCheckmateSuccess())) ||
 		   ((turn() != P) && (r.isCheckmateFail())));
 
-    PieceStand proof_pieces;
 
-    if (m->isImmediateCheckmate())
+    const PdNtesukiRecord* record_child = m->getRecord();
+    assert(record_child);
+    proof_pieces = record_child->getPDPieces<P>(i);
+    if (m->isDrop())
     {
-      assert(ps);
-      proof_pieces = *ps;
+      proof_pieces.add(m->ptype());
     }
-    else
+    else if (m->getMove().capturePtype() != PTYPE_EMPTY)
     {
-      const PdNtesukiRecord* record_child = m->getRecord();
-      assert(record_child);
-      proof_pieces = record_child->getPDPieces<P>(i);
-      if (m->isDrop())
-      {
-	proof_pieces.add(m->ptype());
-      }
-      else if (m->getMove().capturePtype() != PTYPE_EMPTY)
-      {
-	proof_pieces.trySub(m->getMove().capturePtype());
-      }
+      proof_pieces.trySub(m->getMove().capturePtype());
     }
 
     if (r.isCheckmateSuccess())
@@ -294,25 +314,18 @@ setFinal(int i,
       }
     }
   }
-  else if (P != turn() &&
-	   i > 0 &&
-	   after_pass &&
-	   after_pass->getValue<P>(i - 1).isCheckmateFail())
-  {
-    setPDPieces<P>(i, after_pass->getPDPieces<P>(i - 1));
-  }
   else
   {
-    //set_proof_tree_AND();
-    PieceStand proof_pieces;
-
+    /* set_proof_tree_AND
+     */
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
     {
       const PdNtesukiRecord* record_child = move_it->getRecord();
       if (!record_child)
       {
-	ntesuki_assert(0 == i && !move_it->isCheck() || move_it->isNoPromote());
+	ntesuki_assert(0 == i &&
+		       (!move_it->isCheck() || move_it->isNoPromote()));
 	continue;
       }
 
@@ -320,15 +333,19 @@ setFinal(int i,
       PieceStand proof_pieces_child = record_child->getPDPieces<P>(i);
       proof_pieces = proof_pieces.max(proof_pieces_child);
     }
-
-    if (r.isCheckmateSuccess())
+  }
+  if (r.isCheckmateSuccess())
+  {
+    for (unsigned int j = i; j < SIZE; j++)
     {
-      for (unsigned int j = i; j < SIZE; j++)
-      {
-	setPDPieces<P>(j, proof_pieces);
-      }
+      setPDPieces<P>(j, proof_pieces);
     }
   }
+  else
+  {
+    setPDPieces<P>(i, proof_pieces);
+  }
+
 
   const Player O = PlayerTraits<P>::opponent;
 

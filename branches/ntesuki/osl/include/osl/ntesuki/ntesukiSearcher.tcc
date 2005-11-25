@@ -452,7 +452,6 @@ attack(PdNtesukiRecord* record,
 #endif
   }
   assert(!moves.empty());
-
   assert(record->getValue<attacker>(pass_left).proof() != 0);
   assert(record->getValue<attacker>(pass_left).disproof() != 0);
 
@@ -638,7 +637,7 @@ attack(PdNtesukiRecord* record,
       {
 	result = ProofDisproof::NoCheckmate();
 	TRY_DFPN;
-	record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+	record->setResult<attacker>(pass_left, result, NULL, NULL, false);      
 	CATCH_DFPN;
 	RETURN;
       }
@@ -998,7 +997,9 @@ defense(PdNtesukiRecord* record,
    */
   if (record->needMoveGeneration<attacker>())
   {
+    TRY_DFPN;
     record->setUpDefenseNode<P>(state, mg);
+    CATCH_DFPN;
     if (record->getValue<attacker>(pass_left).isCheckmateFail())
     {
       /* Immediate Checkmate */
@@ -1049,6 +1050,7 @@ defense(PdNtesukiRecord* record,
     {
     }
 #endif
+    TRY_DFPN;
     if (!verifyNtesuki<P>(record, distance,
 			  proof_limit,
 			  disproof_limit,
@@ -1056,6 +1058,7 @@ defense(PdNtesukiRecord* record,
     {
       RETURN;
     }
+    CATCH_DFPN;
 
     if (verbose)
     {
@@ -1243,7 +1246,9 @@ defense(PdNtesukiRecord* record,
       {
 	read_interpose = true;
 	record->setReadInterpose(pass_left);
+	TRY_DFPN;
 	handleInterpose<P>(record, distance, pass_left);
+	CATCH_DFPN;
 	continue;
       }
 #endif

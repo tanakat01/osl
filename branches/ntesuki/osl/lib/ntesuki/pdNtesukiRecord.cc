@@ -45,15 +45,17 @@ lookup_same_board_list()
 	if (it->getValue<WHITE>(pass_left).isCheckmateSuccess() &&
 	    !it->getDominator<WHITE>(pass_left))
 	{
+	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			   it->getBestMove<WHITE>(pass_left), &(*it), false);
+			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
 	  return;
 	}
 	if (it->getValue<BLACK>(pass_left).isCheckmateFail() &&
 	    !it->getDominator<BLACK>(pass_left))
 	{
+	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			   it->getBestMove<BLACK>(pass_left), &(*it), false);
+			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
 	  break;
 	}
       }
@@ -62,15 +64,17 @@ lookup_same_board_list()
 	if (it->getValue<BLACK>(pass_left).isCheckmateSuccess() &&
 	    !it->getDominator<BLACK>(pass_left))
 	{
+	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			   it->getBestMove<BLACK>(pass_left), &(*it), false);
+			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
 	  return;
 	}
 	else if (it->getValue<WHITE>(pass_left).isCheckmateFail() &&
 		 !it->getDominator<WHITE>(pass_left))
 	{
+	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			   it->getBestMove<WHITE>(pass_left), &(*it), false);
+			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
 	  break;
 	}
       }
