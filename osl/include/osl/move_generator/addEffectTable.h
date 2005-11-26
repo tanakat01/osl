@@ -6,6 +6,7 @@
 #include "osl/container/nearMask.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
+#include "osl/misc/carray3d.h"
 
 namespace osl
 {
@@ -17,11 +18,11 @@ namespace osl
    */
   class AddEffectTable
   {
-    CArray<NearMask,Offset32::SIZE> nearMask[PTYPE_SIZE];
-    CArray<NearMask,Offset32::SIZE> nearMaskWithPromote[PTYPE_SIZE];
-    CArray<NearMask,Offset32::SIZE> nearMaskLong[PTYPE_SIZE];
+    CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMask;
+    CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMaskWithPromote;
+    CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMaskLong;
     /** 実は 4 bit * 8 のテーブルにするのが自然だった */
-    CArray2d<Offset,Offset32::SIZE,8> offsetLong[PTYPE_SIZE];
+    CArray3d<Offset,PTYPE_SIZE,Offset32::SIZE,8> offsetLong;
     CArray<NearMask,Offset32::SIZE> nearMaskPBISHOP;
     CArray2d<Offset,Offset32::SIZE,8> offsetPBISHOP;
     CArray<NearMask,Offset32::SIZE> nearMaskPROOK;

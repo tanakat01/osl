@@ -1,4 +1,4 @@
-Copyright 2003-2005 Team GPS, the University of Tokyo. All rights reserved.
+Copyright (C) 2003-2005 Team GPS, the University of Tokyo. 
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are
@@ -28,8 +28,7 @@ are those of the authors and should not be interpreted as representing
 official policies, either expressed or implied, of the Team GPS.
 
 ----------------------------------------------------------------------
-Copyright 2003-2005 Team GPS, the University of Tokyo. All rights
-reserved.
+Copyright (C) 2003-2005 Team GPS, the University of Tokyo.
 
 ソースコード形式であれバイナリ形式であれ、変更の有無に 関わらず、以下
 の条件を満たす限りにおいて、再配布してかまいません:

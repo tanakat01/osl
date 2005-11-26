@@ -7,6 +7,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/safeDropMajorPiece.h"
+#include "osl/move_classifier/directCheck.h"
 
 namespace osl
 {
@@ -115,6 +116,103 @@ namespace osl
 	      return false;
 	    } 
 	  }
+	}
+	return false;
+      }
+    };
+
+    /**
+     *  大駒による空き当たり
+     *  逆に自分の駒が当たりになっているかどうかは検知していない
+     */
+    struct OpenAttack : FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 300
+      static const char *getName() { return "OpenAttack"; }
+      template<Ptype type> static bool isInCategory(const CategoryEnv& e, Move m, Player p)
+      {
+	if (e.state->hasEffectByPtype<type>(p, m.from())
+	    && unpromote(m.ptype()) != type)
+	{
+	  for (int i = PtypeTraits<type>::indexMin;
+	       i < PtypeTraits<type>::indexLimit; i++)
+	  {
+	    const Piece piece = e.state->getPieceOf(i);
+	    if (!piece.isOnBoardByOwner(p)
+		|| e.state->hasEffectBy(alt(p), piece.position()))
+	      continue;
+	    if (e.state->hasEffectTo(piece, m.from()))
+	    {
+	      Offset move_offset = Board_Table.getShortOffsetNotKnight(Offset32(m.to(), m.from()));
+	      Offset open_offset = Board_Table.getShortOffsetNotKnight(Offset32(m.from(), piece.position()));
+	      Offset open_offset_reverse = Board_Table.getShortOffsetNotKnight(Offset32(piece.position(), m.from()));
+
+	      assert(!open_offset.zero());
+	      if (move_offset == open_offset ||
+		  move_offset == open_offset_reverse)
+		continue;
+
+	      for (Position pos = m.from() + open_offset;
+		   pos.isOnBoard();
+		   pos += open_offset)
+	      {
+		Piece piece = e.state->getPieceAt(pos);
+		if (!piece.isEmpty())
+		{
+		  if (piece.owner() == p || !isMajor(piece.ptype()))
+		    break;
+
+		  if (!e.state->hasEffectBy(alt(p), pos) /* &&
+		      (unpromote(piece.ptype()) != type ||
+		       (p == BLACK &&
+			move_classifier::DirectCheck<BLACK>::isMember(*e.state,
+								      m.ptype(),
+								      m.to()) ||
+			(p == WHITE &&
+			 move_classifier::DirectCheck<WHITE>::isMember(*e.state,
+								       m.ptype(),
+								       m.to())))) */)
+		    return true;
+		  else
+		    return false;
+		}
+	      }
+	    }
+	  }
+	}
+	return false;
+      }
+
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	const Player p = m.player();
+	if (m.isDrop() || !e.state->hasEffectBy(p, m.from()))
+	  return false;
+	bool result = isInCategory<ROOK>(e, m, p);
+	if (result)
+	  return result;
+	return isInCategory<BISHOP>(e, m, p);
+      }
+    };
+
+    struct RookAddLanceSupport : FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 400
+      static const char *getName() { return "RookAddLanceSupport"; }
+      static bool isInCategory(const CategoryEnv& e, Move m)
+      {
+	if (m.ptype() != ROOK || m.from().x() == m.to().x())
+	  return false;
+	const Player p = m.player();
+	for (int i = PtypeTraits<LANCE>::indexMin;
+	     i < PtypeTraits<LANCE>::indexLimit; i++)
+	{
+	  const Piece piece = e.state->getPieceOf(i);
+	  if (piece.isOnBoardByOwner(p) &&
+	      piece.position().x() == m.to().x() &&
+	      ((p == BLACK && piece.position().y() - m.to().y() < 0)
+	       || (p == WHITE && piece.position().y() - m.to().y() > 0)))
+	    return true;
 	}
 	return false;
       }

@@ -1,8 +1,5 @@
 #include "mtdfdebug.h"
 #include "problems.h"
-#ifdef __APPLE__
-#  include "osl/search/mtdf.tcc"
-#endif
 #include "osl/search/searchRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/category/fWMoveGen.h"

@@ -162,8 +162,8 @@ namespace record
   int readInt(std::istream& is)
   {
     int ret=0;
-    char cs[4];
-    is.read(cs,4);
+    CArray<char,4> cs;
+    is.read(&cs[0],4);
     for (int i=0;i<4;i++) {
       ret = (ret<<8)|(cs[i]&255);
     }
@@ -173,12 +173,12 @@ namespace record
   void
   writeInt(std::ostream& os, int n)
   {
-    char buf[4];
+    CArray<char,4> buf;
     for (int i = 0; i < 4; i++)
       {
 	buf[i] = (n >> (8 * (4 - i - 1))) & 255;
       }
-    os.write(buf, 4);
+    os.write(&buf[0], 4);
   }
 
 } // namespace record

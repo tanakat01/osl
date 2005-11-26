@@ -58,7 +58,7 @@ namespace osl
 	  Position8 sendoffs;
 	  CategoryUtilBase::findSendOff(env, sendoffs);
 	  const int diff = 
-	    MoveEvaluation::evalDetailed(*env.state, move.getMove(), sendoffs);
+	    MoveEvaluation::evalDetailed(env, move.getMove(), sendoffs);
 	  return getNameInClassify(SubCategories(), move, diff);
 	}
 	template <typename T>

@@ -9,23 +9,13 @@ CSAFILES = $(OSL_DATADIR)kifdat/
 
 LOADLIBES += -losl -lcppunit -lboost_thread $(LDLIBS)
 
-ifeq ($(CXX),icc)
-PROF = -w1 -O0  -DDEBUG
-else
-# gcc
-CXXOPTFLAGS ?=  -O0
-ifdef DEBUG
-CXXOPTFLAGS =  -O0
-endif
-PROF = -pipe -Wall -Werror $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
-
-ifdef PROFILE
-CXXOPTFLAGS =  -O2 
-PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
-endif
+CXXOPTFLAGS ?= -O -DDEBUG
+ifneq ($(CXX),icc)
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 endif
 CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
-	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
+	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
 all : 
 	$(MAKE) update-lib
@@ -60,7 +50,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
-	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) 
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
+	enter_king/enterKing.t.o 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
@@ -81,7 +72,7 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	threatmateState.t.o dualThreatmateState.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
-	shouldPromoteCut.t.o searchMoveVector.t.o \
+	shouldPromoteCut.t.o searchMoveVector.t.o historyTable.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
@@ -106,7 +97,8 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
-	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o
+	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \
+	breakThreatmate.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o

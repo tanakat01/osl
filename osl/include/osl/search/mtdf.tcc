@@ -243,7 +243,8 @@ computeBestMoveOfPlayer(int limit)
   while (true)
   {
     const category::CategoryEnv env(&memory_tester.state(), limit, 
-				    &memory_tester.history(), record);
+				    &memory_tester.history(), record, 0,
+				    &memory_tester.historyTable());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
@@ -670,12 +671,24 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   if ((! memory_tester.timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
-  val = memory_tester.template nullWindowSearch<P>(threshold, move, limit);
+  // adjusted_move: logp を history table で補正したもの
+  SearchMove adjusted_move = move;
+  const int history_logp = memory_tester.historyTable().logp(move.getMove());
+  if (history_logp < move.getLogProb())
+    adjusted_move = SearchMove(MoveLogProb(move.getMove(), history_logp),
+			       move.record);
+  val = memory_tester.template nullWindowSearch<P>(threshold, adjusted_move,
+						   limit);
+  move.record = adjusted_move.record;
+  
   if (eval::betterThan(P, val,max_value))
   {
     max_value = val;
     if (eval::betterThan(P, val,threshold))
+    {
+      memory_tester.setKillerMove(move.getMove());
       return true;
+    }
     // fall thru
   }
   return false;

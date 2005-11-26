@@ -9,37 +9,25 @@ else
 DEBUG=t
 endif
 
-ifdef PROFILE
-PROF = -g -pg
+ifdef DEBUG
+CXXOPTFLAGS ?= -O -DDEBUG
+else
+CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 endif
 
-ifeq ($(CXX),icc)
-ifdef DEBUG
-CXXOPTFLAGS ?= -O
-OTHERFLAGS = -w1 -DDEBUG
-else
-CXXOPTFLAGS ?= -O3 -ipo_c -ipo_obj -unroll8
-OTHERFLAGS =  -w1 -DNDEBUG
-endif
-else
+ifneq ($(CXX),icc)
 ## gcc
-WARNING_FLAGS += -Wall -Wwrite-strings -Werror
-#WARNING_FLAGS += -Wall -W -Werror
-# -W 反引分釐恟及煞屢互請月
-OTHERFLAGS = -pipe $(WARNING_FLAGS) $(DEBUGFLAGS) $(CPUOPTION)
-ifdef DEBUG
-CXXOPTFLAGS ?= -O0 -DDEBUG 
-else
-CXXOPTFLAGS = -Winline $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
+ifdef RELEASE
+WARNING_FLAGS += -Werror $(WARN_INLINE)
+endif
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
-endif
-OTHERFLAGS +=  -Winline
 endif
 endif
 
 CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
-	$(PROF) $(GCH_INCLUDES) $(INCLUDES)
+	$(WARNING_FLAGS) $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : update-headers
 	$(MAKE) libosl.a
@@ -85,7 +73,8 @@ OBJS = 	\
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
-	misc/alarm.o
+	misc/alarm.o \
+	enter_king/enterKing.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \
@@ -99,7 +88,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
 	searchMoveSet.o threatmateState.o dualThreatmateState.o \
-	recordStack.o searchState.o \
+	recordStack.o searchState.o historyTable.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
@@ -113,7 +102,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o proofNumberTable.o \
+	checkmateIfCapture.o proofNumberTable.o king8Info.o \
 	immediateCheckmate.o immediateCheckmateTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
@@ -130,8 +119,8 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
 	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
         attackDefenceAroundKing.o majorPiece.o moveEvaluation.o \
-	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o \
-	bigramPosition.o
+	bigramPosition.o knight.o breakThreatmate.o \
+	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o 
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
