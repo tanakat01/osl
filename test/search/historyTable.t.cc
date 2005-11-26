@@ -30,14 +30,14 @@ void osl::search::HistoryTableTest::testAdd()
   table.setMove(400, m23ki);
 
   MoveLogProbVector moves;
-  table.getMove(moves);
+  table.getMoves(moves);
   CPPUNIT_ASSERT(moves.size() == 1);
   CPPUNIT_ASSERT_EQUAL(m23ki, moves[0].getMove());
   CPPUNIT_ASSERT(moves[0].getLogProb() <= 200);
   
   table.setMove(200, m23gi);
   table.setMove(100, m23fu);
-  table.getMove(moves);
+  table.getMoves(moves);
   CPPUNIT_ASSERT(moves.size() == 3);
   CPPUNIT_ASSERT_EQUAL(m23ki, moves[0].getMove());
   CPPUNIT_ASSERT_EQUAL(m23gi, moves[1].getMove());

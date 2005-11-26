@@ -55,7 +55,7 @@ HistoryTable::setMove(int depth_left, Move best_move)
 }
 
 void osl::search::
-HistoryTable::getMove(MoveLogProbVector& moves) const
+HistoryTable::getMoves(MoveLogProbVector& moves) const
 {
   moves.clear();
   for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
@@ -85,7 +85,7 @@ void osl::search::
 HistoryTable::dump(std::ostream& os) const
 {
   MoveLogProbVector moves;
-  getMove(moves);
+  getMoves(moves);
   for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     os << p->getLogProb() << " " << p->getMove() << "\n";
