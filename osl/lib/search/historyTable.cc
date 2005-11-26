@@ -2,6 +2,7 @@
  */
 #include "osl/search/historyTable.h"
 #include "osl/stl/hash_map.h"
+#include <map>
 #include <cmath>
 #include <iostream>
 
@@ -58,12 +59,18 @@ void osl::search::
 HistoryTable::getMoves(MoveLogProbVector& moves) const
 {
   moves.clear();
+  typedef std::multimap<int, Move> sorter_t;
+  sorter_t sorter;
   for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
   {
     const int logp = this->logp(p->first);
-    moves.push_back(MoveLogProb(p->first, logp));
+    sorter.insert(std::make_pair(logp, p->first));    
   }
-  moves.sortByProbability();
+  for (sorter_t::const_iterator p=sorter.begin(); 
+       p!=sorter.end() && moves.size() < moves.capacity(); ++p)
+  {
+    moves.push_back(MoveLogProb(p->second, p->first));
+  }
 }
 
 int osl::search::
