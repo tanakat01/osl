@@ -72,7 +72,7 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	threatmateState.t.o dualThreatmateState.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
-	shouldPromoteCut.t.o searchMoveVector.t.o \
+	shouldPromoteCut.t.o searchMoveVector.t.o historyTable.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \

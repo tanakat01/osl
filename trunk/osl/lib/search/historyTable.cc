@@ -2,7 +2,6 @@
  */
 #include "osl/search/historyTable.h"
 #include "osl/stl/hash_map.h"
-#include <map>
 #include <cmath>
 #include <iostream>
 
@@ -56,9 +55,15 @@ HistoryTable::setMove(int depth_left, Move best_move)
 }
 
 void osl::search::
-HistoryTable::getMove(const NumEffectState& state, int depth_left,
-		      MoveVector& moves) const
+HistoryTable::getMove(MoveLogProbVector& moves) const
 {
+  moves.clear();
+  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
+  {
+    const int logp = this->logp(p->first);
+    moves.push_back(MoveLogProb(p->first, logp));
+  }
+  moves.sortByProbability();
 }
 
 int osl::search::
@@ -79,16 +84,11 @@ HistoryTable::logp(Move move) const
 void osl::search::
 HistoryTable::dump(std::ostream& os) const
 {
-  typedef std::multimap<int, Move> sorter_t;
-  sorter_t sorter;
-  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
+  MoveLogProbVector moves;
+  getMove(moves);
+  for (MoveLogProbVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    const int logp = this->logp(p->first);
-    sorter.insert(std::make_pair(logp, p->first));
-  }
-  for (sorter_t::const_iterator p=sorter.begin(); p!=sorter.end(); ++p)
-  {
-    os << p->first << " " << p->second << "\n";
+    os << p->getLogProb() << " " << p->getMove() << "\n";
   }
 }
 
