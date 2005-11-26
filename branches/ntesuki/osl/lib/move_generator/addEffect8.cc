@@ -1,6 +1,14 @@
 #include "osl/move_generator/addEffect8.h"
 #include "osl/move_generator/addEffect8.tcc"
 
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+template void osl::move_generator::AddEffect8<BLACK>::generate(const NumEffectState&,move_action::Store&);
+template void osl::move_generator::AddEffect8<WHITE>::generate(const NumEffectState&,move_action::Store&);
+template void osl::move_generator::AddEffect8<BLACK>::generateBigDrop(const NumEffectState&,move_action::Store&);
+template void osl::move_generator::AddEffect8<WHITE>::generateBigDrop(const NumEffectState&,move_action::Store&);
+template void osl::move_generator::AddEffect8<BLACK>::generateNotBigDrop(const NumEffectState&,move_action::Store&);
+template void osl::move_generator::AddEffect8<WHITE>::generateNotBigDrop(const NumEffectState&,move_action::Store&);
+#endif
 void 
 osl::move_generator::GenerateAddEffect8::
 generate(Player player, const NumEffectState& state,

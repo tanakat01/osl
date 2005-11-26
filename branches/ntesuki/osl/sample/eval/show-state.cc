@@ -40,7 +40,7 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
 
-  const std::string table_filename
+  std::string table_filename
     = OslConfig::home() + "/data/sibling-attack.pair";
   std::string eval_type = "piece";
   
@@ -66,7 +66,7 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  PiecePairPieceTable::Table.setUp(table_filename);
+  PiecePairPieceTable::Table.setUp(table_filename.c_str());
 
   for (int i=0; i<argc; ++i)
   {

@@ -29,7 +29,7 @@ namespace osl
     template void Capture<WHITE>::escapeByCapture
     (const NumEffectState&, Position, Piece, not_open_white_t&);
 
-#ifdef __APPLE__
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
     template void Capture<BLACK>::
     escapeByCapture<NumEffectState, Store>(NumEffectState const&, Position, Piece, Store&);
     template void Capture<WHITE>::

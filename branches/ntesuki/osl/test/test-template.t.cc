@@ -3,7 +3,8 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
-using namespace osl;
+namespace osl
+{
 
 class TemplateTest : public CppUnit::TestFixture 
 {
@@ -15,7 +16,9 @@ public:
   // void testXXX() { CPPUNIT_ASSERT(1+1 == 2); }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(TemplateTest);
+} // namespace osl
+
+CPPUNIT_TEST_SUITE_REGISTRATION(osl::TemplateTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++

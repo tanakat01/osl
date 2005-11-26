@@ -13,13 +13,6 @@ namespace osl
     class ImmediateCheckmate
     {
     public:
-      /**
-       * 敵玉の8近傍の状態を表すKing8Infoを計算する.
-       */
-      template<Player P>
-      static const King8Info calcCanMoveMask(NumEffectState const& state,Position target);
-
-
       template<Player P,bool setBestMove>
       static bool hasCheckmateDrop(NumEffectState const& state,Position target,
 				   King8Info mask,Move& bestMove);
@@ -78,6 +71,8 @@ namespace osl
        */
       template<Player P>
       static bool hasCheckmateMove(NumEffectState const& state);
+      template<Player P>
+      static bool hasCheckmateMove(NumEffectState const& state, King8Info);
 
       /**
        * 一手詰めがある局面かどうか判定(move).
@@ -101,8 +96,9 @@ namespace osl
       static bool hasCheckmateMove(Player pl,NumEffectState const& state,Move& bestMove);
 
     };
-  }
-}
+  } // namespace checkmate
+  using checkmate::ImmediateCheckmate;
+} // namespace osl
 #endif /* _CHECKMATE_IMMEDIATE_CHECKMATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++

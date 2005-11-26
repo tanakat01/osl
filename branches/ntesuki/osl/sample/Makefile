@@ -9,43 +9,22 @@ include $(OSL_HOME)/makefile.conf
 LDFLAGS +=  -L$(OSL_LIB_DIR)
 LOADLIBES = -losl -lm 
 
-ifeq ($(CXX),icc)
-INCLUDES += -I/usr/local/include
-OTHERFLAGS = -w1
 ifndef RELEASE
-CXXOPTFLAGS = -O
-OTHERFLAGS +=  -DDEBUG
+CXXOPTFLAGS ?= -O -DDEBUG
 else
-CXXOPTFLAGS = -O3
-OTHERFLAGS += -wp_ipo -ipo_obj -unroll8 -DNDEBUG
-#PROF = -prof_use
-endif
-LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
-else
-OTHERFLAGS = -pipe -Wall $(CPUOPTION)
-ifdef PROFILE
-PROF = -g -pg
-endif
-ifdef DEBUG
-CXXOPTFLAGS ?= -O0
-OTHERFLAGS += -g -DDEBUG
-else
-CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS)
-ifndef PROF
-OTHERFLAGS += -fomit-frame-pointer
-endif
-ifdef RELEASE
-OTHERFLAGS += -DNDEBUG
-endif
-endif
-ifdef MACOSX
-LDFLAGS +=  -L$(CXX_HOME)/lib
-else
-LDFLAGS +=  -L$(CXX_HOME)/lib -Wl,-rpath,$(CXX_HOME)/lib
-endif
+CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 endif
 
-LDFLAGS += $(PROF)
+ifneq ($(CXX),icc)
+## gcc
+ifdef RELEASE
+WARNING_FLAGS += -Werror $(WARN_INLINE)
+endif
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
+ifndef PROF
+CXXOPTFLAGS += -fomit-frame-pointer
+endif
+endif
 
 CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)

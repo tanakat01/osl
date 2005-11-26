@@ -44,9 +44,10 @@ namespace osl
       static void promote(const NumEffectState&, MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
-      static void check(const NumEffectState&, MoveVector& moves);
-      static void check(const NumEffectState&, const Position8& sendoffs,
-			MoveVector& moves);
+      static void check(const NumEffectState&, MoveVector& moves,
+			bool no_liberty=false);
+      static void check(const NumEffectState&, bool no_liberty,
+			const Position8& sendoffs, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move
@@ -295,11 +296,14 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
       const int defense = state.countEffect(alt(P), head);
       const int attack = state.countEffect(P, head)
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
-      if (defense <= attack)
+
+      // move
+      if (! head.canPromote<P>()) // 成りはすでに生成されているはず
       {
-	if (! head.canPromote<P>()) // 成りはすでに生成されているはず
+	const Position origin = (Board_Table.nextPosition(P, head, D));
+	if (defense <= attack
+	    || state.hasEffectByPtype<BISHOP>(P, origin)) // open attack
 	{
-	  const Position origin = (Board_Table.nextPosition(P, head, D));
 	  const Piece candidate = state.getPieceAt(origin);
 	  if (candidate.ptype() == PAWN && candidate.owner() == P)
 	  {
@@ -307,6 +311,10 @@ attackGoldWithPawn(const NumEffectState& state, MoveVector& moves)
 	    moves.push_back(move);
 	  }
 	}
+      }      
+      // drop
+      if (defense <= attack)
+      {
 	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
 	{
 	  const Move move(head, PAWN, P);

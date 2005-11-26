@@ -7,7 +7,7 @@
 osl::game_playing::
 CuiClient::CuiClient(ComputerPlayer *black, ComputerPlayer *white,
 		     CsaLogger *l, std::istream& i, std::ostream& o)
-  : GameManager(black, white, l), is(i), os(o)
+  : GameManager(black, white, l), is(i), os(o), stop_by_outside(0)
 {
 }
 
@@ -28,6 +28,7 @@ CuiClient::run()
 {
   try
   {
+    logger->writeComment("game start");
     while (1)
     {
       while (! isComputer(state->state().getTurn()))
@@ -35,7 +36,16 @@ CuiClient::run()
 	readAndProcessCommand();
       }
       int seconds;
-      const Move best_move = computeMove(seconds);
+      Move best_move;
+      if (! stop_by_outside)
+      {
+	best_move = computeMove(seconds);
+      }
+      else
+      {
+	best_move = Move::INVALID();
+	logger->writeComment("forced resign");
+      }
       processComputerMove(best_move, seconds);
     }
   }
