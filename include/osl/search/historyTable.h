@@ -4,7 +4,7 @@
 #define OSL_SEARCH_HISTORYTABLE_H
 
 #include "osl/state/numEffectState.h"
-#include "osl/container/moveVector.h"
+#include "osl/container/moveLogProbVector.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 
@@ -22,8 +22,7 @@ namespace osl
       void clear();
 
       void setMove(int depth_left, Move best_move);
-      void getMove(const NumEffectState& state, 
-		   int depth_left, MoveVector& moves) const;
+      void getMove(MoveLogProbVector& moves) const;
       /** @return 2000 if not found */
       int logp(Move) const;
       static int logp(double);
