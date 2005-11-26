@@ -22,7 +22,7 @@ namespace osl
       void clear();
 
       void setMove(int depth_left, Move best_move);
-      void getMove(MoveLogProbVector& moves) const;
+      void getMoves(MoveLogProbVector& moves) const;
       /** @return 2000 if not found */
       int logp(Move) const;
       static int logp(double);
