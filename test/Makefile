@@ -17,10 +17,12 @@ CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
 	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
+PROGRAMS = testBoard testSearch testNtesuki testAll testCategory testOpening
+
 all : 
 	$(MAKE) update-lib
 	$(MAKE) test-target
-test-target: testBoard testSearch testNtesuki testAll testCategory testOpening
+test-target: $(PROGRAMS)
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
@@ -162,6 +164,6 @@ testOpening: $(Q_OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 light-clean:
 	-rm -rf .deps 
 clean: light-clean
-	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
+	-rm -f core *.o $(OBJS) $(PROGRAMS) nohup.out checkmate.log
 distclean: clean 
 	rm -f *~
