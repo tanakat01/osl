@@ -511,6 +511,29 @@ namespace osl
 	return false;
       }
     };
+
+    struct PawnOnLance : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "PawnOnLance"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != PAWN || ! move.isDrop())
+	  return false;
+
+	const Player player = move.player();
+	const Position target = Board_Table.nextPosition(player, move.to(), U);
+	if (!target.isOnBoard())
+	  return false;
+	const Piece piece = env.state->getPieceAt(target);
+
+	if (!piece.isEmpty() && piece.owner() == alt(player)
+	    && piece.ptype() == LANCE)
+	  return true;
+
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 
