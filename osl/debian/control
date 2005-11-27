@@ -2,12 +2,12 @@ Source: libosl
 Section: libs
 Priority: optional
 Maintainer: Daigo Moriwaki <beatles@sgtpepper.net>
-Build-Depends: debhelper (>= 4.9.13), libstdc++6-dev (>= 3.4.4), libcppunit-dev (>= 1.10.2-3), libboost-thread-dev (>= 1.33.0), doxygen
+Build-Depends: debhelper (>= 4.9.13), libstdc++6-dev (>= 3.4.4), libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.0-5), doxygen, graphviz
 Standards-Version: 3.6.2
 
 Package: libosl-dev
 Architecture: i386
-Depends: ${shlibs:Depends}
+Depends: ${shlibs:Depends}, libstdc++6 (>= 3.4.4), libcppunit-1.10-2c2a, libboost-thread1.33.0c2a
 Description: library for Shogi playing programs
  OpenShogiLib provides an open source library for Shogi playing programs. Shogi
  is a Japanese board game like Chess. You can create your own Shogi program

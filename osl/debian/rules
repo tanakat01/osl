@@ -90,6 +90,7 @@ install: build
 	#$(MAKE) install DESTDIR=$(CURDIR)/debian/libosl
 	cp -a  release/libosl.a $(CURDIR)/debian/libosl-dev/usr/lib/
 	cp -ar include $(CURDIR)/debian/libosl-dev/usr/
+	-find $(CURDIR)/debian/libosl-dev/usr/ -name ".svn" -exec rm -rf {} \;
 
 # Build architecture-independent files here.
 binary-indep: build install
@@ -101,7 +102,7 @@ binary-arch: build install
 	dh_testroot
 	dh_installchangelogs 
 	dh_installdocs
-	dh_installexamples
+	dh_installexamples -X.svn -X.o -XMakefile sample/*
 #	dh_install
 #	dh_installmenu
 #	dh_installdebconf	
@@ -115,7 +116,7 @@ binary-arch: build install
 #	dh_installman
 	dh_link
 	dh_strip
-	dh_compress
+	dh_compress -Xexamples
 	dh_fixperms
 #	dh_perl
 #	dh_python
