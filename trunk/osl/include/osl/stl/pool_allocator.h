@@ -3,7 +3,7 @@
 #ifndef POOL_ALLOCATOR_H
 #define POOL_ALLOCATOR_H
 
-#if USE_GPL_POOL_ALLOCATOR
+#ifdef USE_GPL_POOL_ALLOCATOR
 // gpsshogi と一緒に配布
 #  include "osl/stl/gnu_pool_alloc.h"
 #else
@@ -24,7 +24,7 @@ namespace osl
     {
       ConsistencyCheck(int);
     };
-#if ! USE_GPL_POOL_ALLOCATOR
+#ifndef USE_GPL_POOL_ALLOCATOR
     static ConsistencyCheck consistency_check(0);
     template <class T>
     struct pool_allocator : std::allocator<T>
