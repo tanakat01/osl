@@ -66,6 +66,11 @@ namespace osl
     {
       return mask.countBit();
     }
+    int takeOneBit()
+    {
+      assert(!none());
+      return mask.takeOneBit();
+    }
   };
 } // namespace container
   using container::PieceMask64;

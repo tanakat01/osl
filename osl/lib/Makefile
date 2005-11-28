@@ -73,7 +73,8 @@ OBJS = 	\
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
-	misc/alarm.o
+	misc/alarm.o \
+	enter_king/enterKing.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \

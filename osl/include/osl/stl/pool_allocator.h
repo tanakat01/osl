@@ -35,7 +35,7 @@ namespace osl
     };
 #else
     static ConsistencyCheck consistency_check(1);
-#  if __GNUC__ >= 4
+#  if __GNUC__ >= 4 || (__GNUC__ == 3 && __GNUC_MINOR__ > 3)
     template <class T>
     struct pool_allocator : __gnu_cxx::__pool_alloc<T>
     {

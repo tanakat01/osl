@@ -11,9 +11,9 @@ namespace osl
   namespace move_generator
   {
     /**
-     * $B6L$N(B 8$B6aK5$KMx$-$r$D$1$k<j$r@8@.(B
-     * - $B6L<+?H$,F0$/<j$b@8@.(B
-     * - $B<+;&<j$O@8@.$7$J$$(B
+     * ¶Ì¤Î 8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À®
+     * - ¶Ì¼«¿È¤¬Æ°¤¯¼ê¤âÀ¸À®
+     * - ¼«»¦¼ê¤ÏÀ¸À®¤·¤Ê¤¤
      */
     template <Player P>
     struct AddEffect8Defense
