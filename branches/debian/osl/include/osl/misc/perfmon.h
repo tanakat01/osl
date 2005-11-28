@@ -78,7 +78,11 @@ namespace osl
       MeasureTimeLock (std::ostream& os, char const* message)
 	: os (os), message (message)
       {
-	assert (0 == gettimeofday(&start, NULL));
+#ifndef NDEBUG
+	int ret =
+#endif
+	  gettimeofday(&start, NULL);
+	assert(ret == 0);
       }
 
       ~MeasureTimeLock();

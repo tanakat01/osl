@@ -150,6 +150,9 @@ namespace osl
     public:
       const DualCheckmateSearcher<>&
       checkmateSearcher() const { return checkmate_searcher; }
+      const HistoryTable& historyTable() const { 
+	return memory_tester.historyTable();
+      }
     }; // class MTDF
   } // namespace search
   using search::MTDF;
