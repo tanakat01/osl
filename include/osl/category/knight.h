@@ -13,7 +13,7 @@ namespace osl
   namespace category
   {
     /**
-     * $B7KGO$NN><h$j(B
+     * ·ËÇÏ¤ÎÎ¾¼è¤ê
      */
     struct KnightDoubleAttack : public FixedProbabilityCategory
     {
@@ -42,8 +42,8 @@ namespace osl
     };
 
     /**
-     * $B7K$O95$($FBG$F(B
-     * $B<!$K2&<j$K$J$k>l=j$N$_(B
+     * ·Ë¤Ï¹µ¤¨¤ÆÂÇ¤Æ
+     * ¼¡¤Ë²¦¼ê¤Ë¤Ê¤ë¾ì½ê¤Î¤ß
      */
     struct KnightToAttack : public FixedProbabilityCategory
     {
@@ -69,7 +69,7 @@ namespace osl
       }
     };
     /**
-     * $B7R$.7K(B
+     * ·Ò¤®·Ë
      */
     struct JoiningKnights : public FixedProbabilityCategory
     {

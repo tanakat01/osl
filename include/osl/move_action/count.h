@@ -8,7 +8,7 @@ namespace osl
   namespace move_action
   {
     /**
-     * $B;X<j$N?t$r?t$($k$@$1(B
+     * »Ø¼ê¤Î¿ô¤ò¿ô¤¨¤ë¤À¤±
      */
     struct Count
     {
@@ -16,23 +16,23 @@ namespace osl
       Count() : count(0)
       {
       }
-      /** $B%3%^$r$H$i$J$$(BMove */
+      /** ¥³¥Þ¤ò¤È¤é¤Ê¤¤Move */
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	count++;
       }
       /** 
-       *	$B%3%^$r<h$k$+$b$7$l$J$$(BMove 
-       * @param from - $B6p$N0\F085(B
-       * @param to - $B6p$N0\F0@h(B
-       * @param p1 - $B0\F0@h$N%^%9$N6p(B
-       * @param ptype - $B0\F08e$N6p$N(Bptype
-       * @param isPromote - $B@.$j$+(B?
-       * @param p - $B%W%l%$%d!<(B
+       *	¥³¥Þ¤ò¼è¤ë¤«¤â¤·¤ì¤Ê¤¤Move 
+       * @param from - ¶ð¤Î°ÜÆ°¸µ
+       * @param to - ¶ð¤Î°ÜÆ°Àè
+       * @param p1 - °ÜÆ°Àè¤Î¥Þ¥¹¤Î¶ð
+       * @param ptype - °ÜÆ°¸å¤Î¶ð¤Îptype
+       * @param isPromote - À®¤ê¤«?
+       * @param p - ¥×¥ì¥¤¥ä¡¼
        */
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
 	count++;
       }
-      /** $B%3%^$rBG$D(BMove */
+      /** ¥³¥Þ¤òÂÇ¤ÄMove */
       void dropMove(Position to,Ptype ptype,Player p){
 	count++;
       }
