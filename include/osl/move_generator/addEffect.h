@@ -52,6 +52,9 @@ namespace osl
      * 利きがないstateで使えるAddEffect.
      * isAttackToKingがtrueの場合はKINGによる王手は自殺手なので生成しない
      * 自分の手が自殺手かどうかのチェックをするか？
+     * isAttackToKing がfalseの時は，影利き，追加利きも生成する
+     * 扱う影利き，追加利きは間に駒が1個まで
+     * isAttackToKingがfalseの時は，影利き，追加利きかつopen attackを重複生成してしまうことがある．
      * アルゴリズム:
      * \li 最初に利きをつけたいマスの10近傍(8近傍+桂馬)の状態(空白，敵駒)を調べる
      * \li 40個すべての駒に関して，盤上の自分の駒の場合は
