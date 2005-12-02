@@ -24,8 +24,8 @@ using namespace osl::ntesuki;
 #define PASS_SIMULATION
 #define PASS_ON_ATTACK
 #define DELAY_CHECK_DEFENSE
-//#define ISSHOGI_PROPAGATE_ORACLE
-//#define DELAY_SLOW_NTESUKI
+#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
+#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 #define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
 #ifndef NDEBUG
@@ -97,13 +97,15 @@ AttackHelper
   unsigned int proof_limit, disproof_limit, pass_left;
   Search* searcher;
   PdNtesukiRecord* record;
-  const PdNtesukiRecord* oracle;
+  const PdNtesukiRecord* oracle_attack;
+  const PdNtesukiRecord* oracle_defense;
   int distance;
   int non_checkmove_count;
 public:
   AttackHelper(Search* searcher,
 	       PdNtesukiRecord* record,
-	       const PdNtesukiRecord* oracle,
+	       const PdNtesukiRecord* oracle_attack,
+	       const PdNtesukiRecord* oracle_defense,
 	       unsigned int proof_limit,
 	       unsigned int disproof_limit,
 	       unsigned int pass_left,
@@ -111,7 +113,8 @@ public:
 	       int non_checkmove_count)
     : proof_limit(proof_limit), disproof_limit(disproof_limit),
       pass_left(pass_left),
-      searcher(searcher), record(record), oracle(oracle),
+      searcher(searcher), record(record),
+      oracle_attack(oracle_attack), oracle_defense(oracle_defense),
       distance(distance), non_checkmove_count(non_checkmove_count)
   {
   }
@@ -119,7 +122,8 @@ public:
   void operator()(Position last_to)
   {
     (*searcher).template defense<PlayerTraits<P>::opponent>
-      (record, oracle, proof_limit, disproof_limit, pass_left,
+      (record, oracle_attack, oracle_defense,
+       proof_limit, disproof_limit, pass_left,
        distance, non_checkmove_count);
   }
 }; // AttackHelper
@@ -172,21 +176,24 @@ DefenseHelper
   unsigned int proof_limit, disproof_limit, pass_left;
   Search* searcher;
   PdNtesukiRecord* record;
-  const PdNtesukiRecord* oracle;
+  const PdNtesukiRecord* oracle_attack;
+  const PdNtesukiRecord* oracle_defense;
 
   int distance;
   int non_checkmove_count;
 public:
   DefenseHelper(Search* searcher,
 		PdNtesukiRecord* record,
-		const PdNtesukiRecord* oracle,
+		const PdNtesukiRecord* oracle_attack,
+		const PdNtesukiRecord* oracle_defense,
 		unsigned int proof_limit,
 		unsigned int disproof_limit,
 		unsigned int pass_left,
 		int distance,
 		int non_checkmove_count)
     : proof_limit(proof_limit), disproof_limit(disproof_limit),
-      pass_left(pass_left), searcher(searcher), record(record), oracle(oracle),
+      pass_left(pass_left), searcher(searcher), record(record),
+      oracle_attack(oracle_attack), oracle_defense(oracle_defense),
       distance(distance), non_checkmove_count(non_checkmove_count)
   {
   }
@@ -194,7 +201,9 @@ public:
   void operator()(Position p)
   {
     (*searcher).template attack<PlayerTraits<P>::opponent>
-      (record, oracle, proof_limit, disproof_limit, pass_left, distance, non_checkmove_count);
+      (record, oracle_attack, oracle_defense,
+       proof_limit, disproof_limit,
+       pass_left, distance, non_checkmove_count);
   }
 };// DefenseHelper
 
@@ -240,6 +249,7 @@ public:
 template <Player P>
 void osl::ntesuki::NtesukiSearcher::
 removeSlowAttack(PdNtesukiRecord* record,
+		 const PdNtesukiRecord* oracle_defense,
 		 unsigned short distance,
 		 unsigned int proof_limit,
 		 unsigned int disproof_limit,
@@ -265,8 +275,38 @@ removeSlowAttack(PdNtesukiRecord* record,
   const unsigned int read_node_limit_orig = read_node_limit;
   read_node_limit = node_count + 500;
     
+#ifdef ISSHOGI_PROPAGATE_ORACLE_DEFENSE
+  if (oracle_defense &&
+      !record->hasTriedPropagatedOracle<attacker>(pass_left))
+  {
+    record->triedPropagatedOracle<attacker>(pass_left);
+
+    PdNtesukiRecord* record_pass = table.allocatePass<P>(record, distance);
+    assert(record_pass);
+    if(!record_pass->getValue<attacker>(pass_left - 1).isFinal())
+    {
+      isshogi_defense_count++;
+      bool simulation_result;
+      CallSimulationDefense<NtesukiSimulationSearcher, P>
+	helper(simulator, record_pass, oracle_defense,
+	       pass_left - 1, distance + 1, simulation_result);
+      TRY_DFPN;
+      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
+      CATCH_DFPN;
+      RETURN_ON_STOP;
+      if (simulation_result)
+      {
+	isshogi_defense_success_count++;
+      }
+    }
+  }
+  else
+  {
+  }
+#endif
   DefenseHelper<NtesukiSearcher, P>helper(this,
 					  record_pass,
+					  NULL,
 					  NULL,
 					  disproof_limit,
 					  proof_limit,
@@ -324,7 +364,8 @@ removeSlowAttack(PdNtesukiRecord* record,
 template <Player P>
 void osl::ntesuki::NtesukiSearcher::
 attack(PdNtesukiRecord* record,
-       const PdNtesukiRecord* oracle,
+       const PdNtesukiRecord* oracle_attack,
+       const PdNtesukiRecord* oracle_defense,
        unsigned int proof_limit, unsigned int disproof_limit,
        const int pass_left, unsigned short distance,
        int non_checkmove_count)
@@ -404,7 +445,7 @@ attack(PdNtesukiRecord* record,
     PdNtesukiRecord *record_pass = table.allocatePass<P>(record, distance);
     if (!record_pass->getValue<defender>(pass_left - 1).isFinal())
     {
-      removeSlowAttack<P>(record, distance, proof_limit, disproof_limit, pass_left);
+      removeSlowAttack<P>(record, oracle_defense, distance, proof_limit, disproof_limit, pass_left);
     }
   }//PASS
 #endif
@@ -420,13 +461,9 @@ attack(PdNtesukiRecord* record,
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
       
-      unsigned int node_count_orig = node_count;
-      attack<P>(record, NULL, proof_limit, disproof_limit,
+      attack<P>(record, NULL, NULL,
+		proof_limit, disproof_limit,
 		pass_left - 1, distance, non_checkmove_count);
-      
-      unsigned int nodes_read = record->getNodesRead<attacker>(pass_left - 1)
-	+ node_count - node_count_orig;
-      record->setNodesRead<attacker>(pass_left - 1, nodes_read);
       
       CATCH_DFPN;
       RETURN_ON_STOP;
@@ -437,19 +474,6 @@ attack(PdNtesukiRecord* record,
       ntesuki_assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
       RETURN;
     }
-#ifdef READ_LESS_NTESUKI_FIRST_NODE_COUNT
-    if (!result.isCheckmateFail() &&
-        record->getNodesRead<attacker>(pass_left - 1) < READ_LESS_NTESUKI_FIRST_NODE_COUNT)
-    {
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, result,
-				  record->getBestMove<attacker>(pass_left - 1),
-				  record->getDominator<attacker>(pass_left - 1),
-				  false);
-      CATCH_DFPN;
-      RETURN;
-    }
-#endif
   }
   assert(!moves.empty());
   assert(record->getValue<attacker>(pass_left).proof() != 0);
@@ -459,9 +483,6 @@ attack(PdNtesukiRecord* record,
    */
 #ifdef DELAY_NOPROMOTE
   bool read_nopromote = false;
-#endif
-#ifdef DELAY_SLOW_NTESUKI
-    bool has_move_to_expand = false;
 #endif
   for (;;)
   {
@@ -550,14 +571,6 @@ attack(PdNtesukiRecord* record,
 
 	assert(INITIAL_DISPROOF_LIMIT <= disproof ^ proof != 0);
 	is_old = (record_child->distance <= record->distance);
-#ifdef DELAY_SLOW_NTESUKI
-	if (!move.isCheck() &&
-	    !record_child->shouldRead<attacker>(pass_left, record))
-	{
-	  has_move_to_expand = true;
-	  continue;
-	}
-#endif
       }
     
       /* Proof Disproof の調整はここで */
@@ -687,9 +700,14 @@ attack(PdNtesukiRecord* record,
 
     if (!result.isFinal())
     {
+      const PdNtesukiRecord *oracle_defense_child = best_move->isCheck() ?
+	(record->getPass() ? record->getPass() : oracle_defense) //is check
+	: NULL;
+
       AttackHelper<NtesukiSearcher, P> helper(this,
 					      record_child,
-					      oracle,
+					      oracle_attack,
+					      oracle_defense_child,
 					      proof_child,
 					      disproof_child,
 					      pass_left,
@@ -789,30 +807,14 @@ verifyNtesuki(PdNtesukiRecord* record,
 #endif
 
   assert(!result.isFinal());
-  DefenseHelper<NtesukiSearcher, P> helper(this, record_pass, NULL,
+  DefenseHelper<NtesukiSearcher, P> helper(this, record_pass, NULL, NULL,
 					   proof_limit, disproof_limit,
 					   pass_left - 1, distance + 1, 0);
-  const unsigned int node_count_orig = node_count;
-#ifdef DELAY_SLOW_NTESUKI
-  const unsigned int read_node_limit_orig = read_node_limit;
-  read_node_limit = node_count + nodes_to_read_for_pass;
-#endif
 
   TRY_DFPN;
   ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
   CATCH_DFPN;
 
-  unsigned int nodes_read = record->getNodesRead<attacker>(pass_left - 1)
-    + node_count - node_count_orig;
-  record_pass->setNodesRead<attacker>(pass_left - 1, nodes_read);
-
-#ifdef DELAY_SLOW_NTESUKI
-  if (node_count > read_node_limit)
-  {
-    record->nextNtesukiReadLimit<attacker>(pass_left);
-  }
-  read_node_limit = read_node_limit_orig;
-#endif
   if (*stop_flag ||
       node_count > read_node_limit)
   {
@@ -904,7 +906,8 @@ handleInterpose(PdNtesukiRecord* record,
 template <Player P>
 void osl::ntesuki::NtesukiSearcher::
 defense(PdNtesukiRecord* record,
-	const PdNtesukiRecord* oracle,
+	const PdNtesukiRecord* oracle_attack,
+	const PdNtesukiRecord* oracle_defense,
 	unsigned int proof_limit, unsigned int disproof_limit,
 	int pass_left, unsigned short distance,
 	int non_checkmove_count)
@@ -959,13 +962,8 @@ defense(PdNtesukiRecord* record,
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
 
-      unsigned int node_count_orig = node_count;
-      defense<P>(record, oracle, proof_limit, disproof_limit,
+      defense<P>(record, oracle_attack, oracle_defense, proof_limit, disproof_limit,
 		 pass_left - 1, distance, non_checkmove_count);
-
-      unsigned int nodes_read = record->getNodesRead<attacker>(pass_left - 1)
-	+ node_count - node_count_orig;
-      record->setNodesRead<attacker>(pass_left - 1, nodes_read);
 
       CATCH_DFPN;
       RETURN_ON_STOP;
@@ -976,21 +974,6 @@ defense(PdNtesukiRecord* record,
       assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
       RETURN;
     }
-#ifdef READ_LESS_NTESUKI_FIRST_NODE_COUNT
-    /* first determin values for less ntesuki
-     */
-    if (!result.isCheckmateFail() &&
-	record->getNodesRead<attacker>(pass_left - 1) < READ_LESS_NTESUKI_FIRST_NODE_COUNT)
-    {
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, result,
-				  record->getBestMove<attacker>(pass_left - 1),
-				  record->getDominator<attacker>(pass_left - 1),
-				  false);
-      CATCH_DFPN;
-      RETURN;
-    }
-#endif
   }
 
   /* 通常の手生成
@@ -1024,9 +1007,12 @@ defense(PdNtesukiRecord* record,
   if (!record->isNtesuki<attacker>(pass_left) &&
       !under_attack)
   {
-#ifdef ISSHOGI_PROPAGATE_ORACLE
-    if (oracle)
+#ifdef ISSHOGI_PROPAGATE_ORACLE_ATTACK
+    if (oracle_attack &&
+	!record->hasTriedPropagatedOracle<attacker>(pass_left))
     {
+      record->triedPropagatedOracle<attacker>(pass_left);
+
       PdNtesukiRecord* record_pass = table.allocatePass<P>(record, distance);
       assert(record_pass);
       if(!record_pass->getValue<attacker>(pass_left - 1).isFinal())
@@ -1034,7 +1020,7 @@ defense(PdNtesukiRecord* record,
 	isshogi_defense_count++;
 	bool simulation_result;
 	CallSimulationDefense<NtesukiSimulationSearcher, P>
-	  helper(simulator, record_pass, oracle,
+	  helper(simulator, record_pass, oracle_attack,
 		 pass_left - 1, distance + 1, simulation_result);
 	TRY_DFPN;
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
@@ -1298,11 +1284,14 @@ defense(PdNtesukiRecord* record,
     result = record_child->getValue<attacker>(pass_left);
     if (!result.isFinal())
     {
-      const PdNtesukiRecord *oracle_child = record->getPass() ? record->getPass() : oracle;
+      const PdNtesukiRecord *oracle_attack_child = best_move->isCheck() ?
+	(record->getPass() ? record->getPass() : oracle_attack)	:
+	NULL;
 
       DefenseHelper<NtesukiSearcher, P> helper(this,
 					       record_child,
-					       oracle_child,
+					       oracle_attack_child,
+					       oracle_defense,
 					       proof_child,
 					       disproof_child,
 					       pass_left,
@@ -1556,7 +1545,7 @@ search()
       if (verbose) std::cerr << "start\t" << passLimit << "\n";
       while (!result.isFinal())
       {
-	attack<attacker>(record, NULL, proof_limit, disproof_limit,
+	attack<attacker>(record, NULL, NULL, proof_limit, disproof_limit,
 			 passLimit, 0, 0);
 	if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
 	if (node_count > read_node_limit || *stop_flag)
@@ -1577,7 +1566,7 @@ search()
 	  if (verbose) std::cerr << "No Check" << std::endl;
 	  continue;
       }
-      defense<defender>(record, NULL,
+      defense<defender>(record, NULL, NULL,
 			INITIAL_PROOF_LIMIT,
 			INITIAL_DISPROOF_LIMIT,
 			passLimit,

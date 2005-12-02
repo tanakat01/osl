@@ -75,6 +75,7 @@ namespace osl
       unsigned int pass_count, pass_success_count;
       unsigned int pass_attack_count, pass_attack_success_count;
       unsigned int isshogi_defense_count, isshogi_defense_success_count;
+      unsigned int isshogi_attack_count, isshogi_attack_success_count;
 
     public:
       NtesukiSearcher(State& state,
@@ -91,7 +92,8 @@ namespace osl
        */
       template <Player P>
       void attack(PdNtesukiRecord* record,
-		  const PdNtesukiRecord* oracle,
+		  const PdNtesukiRecord* oracle_attack,
+		  const PdNtesukiRecord* oracle_defense,
 		  unsigned int proofLimit,
 		  unsigned int disproofLimit,
 		  int pass_left,
@@ -103,7 +105,8 @@ namespace osl
        */
       template <Player P>
       void defense(PdNtesukiRecord* record,
-		   const PdNtesukiRecord* oracle,
+		   const PdNtesukiRecord* oracle_attack,
+		   const PdNtesukiRecord* oracle_defense,
 		   unsigned int proofLimit,
 		   unsigned int disproofLimit,
 		   int pass_left,
@@ -137,6 +140,7 @@ namespace osl
        * 遅い攻めを除く
        */
       template <Player P> void removeSlowAttack(PdNtesukiRecord* record,
+						const PdNtesukiRecord* oracle,
 						unsigned short distance,
 						unsigned int proof_limit,
 						unsigned int disproof_limit,
