@@ -12,96 +12,6 @@
 #define DELAY_INTERPOSE
 
 template <osl::Player P>
-const osl::ntesuki::NtesukiMoveList&
-osl::ntesuki::PdNtesukiRecord::
-movesForSimulation(int pass_left) const
-{
-  const PdNtesukiRecord* have_dominator = dominator<P>()[pass_left];
-  if (have_dominator)
-  {
-    return have_dominator->moves;
-  }
-  else
-  {
-    return moves;
-  }
-}
-
-template <osl::Player P>
-const osl::ntesuki::PdNtesukiResult
-osl::ntesuki::PdNtesukiRecord::
-getValue(int i) const
-{
-  return  values<P>()[i];
-}
-
-template <osl::Player P>
-const osl::ntesuki::NtesukiMove*
-osl::ntesuki::PdNtesukiRecord::
-getBestMove(int i) const
-{
-  return best_move<P>()[i];
-}
-
-template <osl::Player P>
-bool
-osl::ntesuki::PdNtesukiRecord::
-isNtesuki(int pass_left) const
-{
-  return is_ntesuki<P>()[pass_left];
-}
-
-template <osl::Player P>
-void
-osl::ntesuki::PdNtesukiRecord::
-setNtesuki(int pass_left)
-{
-  assert(false == is_ntesuki<P>()[pass_left]);
-  is_ntesuki<P>()[pass_left] = true;
-}
-
-template <osl::Player P>
-bool
-osl::ntesuki::PdNtesukiRecord::
-hasTriedPropagatedOracle(int pass_left) const
-{
-  return propagated_oracle<P>()[pass_left];
-}
-
-template <osl::Player P>
-void
-osl::ntesuki::PdNtesukiRecord::
-triedPropagatedOracle(int pass_left)
-{
-  assert(false == propagated_oracle<P>()[pass_left]);
-  propagated_oracle<P>()[pass_left] = true;
-}
-
-template <osl::Player P>
-const osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::PdNtesukiRecord::
-getDominator(int i) const
-{
-  return dominator<P>()[i];
-}
-
-template <osl::Player P>
-osl::PieceStand
-osl::ntesuki::PdNtesukiRecord::
-getPDPieces(int pass_left) const
-{
-  return pdpieces<P>()[pass_left];
-}
-
-template <osl::Player P>
-void
-osl::ntesuki::PdNtesukiRecord::
-setPDPieces(int pass_left, const PieceStand p)
-{
-  pdpieces<P>()[pass_left] = p;
-}
-
-template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
 propagate_proof(int pass_left)
@@ -599,6 +509,100 @@ isBetterFor(PdNtesukiRecord* record)
 
   if (mystand == opstand) return false;
   return mystand.hasMoreThan<P>(opstand);
+}
+
+/* =============================================================================
+ * accessors
+ */
+template <osl::Player P>
+const osl::ntesuki::NtesukiMoveList&
+osl::ntesuki::PdNtesukiRecord::
+movesForSimulation(int pass_left) const
+{
+  const PdNtesukiRecord* have_dominator = dominator<P>()[pass_left];
+  if (have_dominator)
+  {
+    return have_dominator->moves;
+  }
+  else
+  {
+    return moves;
+  }
+}
+
+
+template <osl::Player P>
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+getValue(int i) const
+{
+  return  values<P>()[i];
+}
+
+template <osl::Player P>
+const osl::ntesuki::NtesukiMove*
+osl::ntesuki::PdNtesukiRecord::
+getBestMove(int i) const
+{
+  return best_move<P>()[i];
+}
+
+template <osl::Player P>
+bool
+osl::ntesuki::PdNtesukiRecord::
+isNtesuki(int pass_left) const
+{
+  return is_ntesuki<P>()[pass_left];
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+setNtesuki(int pass_left)
+{
+  assert(false == is_ntesuki<P>()[pass_left]);
+  is_ntesuki<P>()[pass_left] = true;
+}
+
+template <osl::Player P>
+bool
+osl::ntesuki::PdNtesukiRecord::
+hasTriedPropagatedOracle(int pass_left) const
+{
+  return propagated_oracle<P>()[pass_left];
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+triedPropagatedOracle(int pass_left)
+{
+  assert(false == propagated_oracle<P>()[pass_left]);
+  propagated_oracle<P>()[pass_left] = true;
+}
+
+template <osl::Player P>
+const osl::ntesuki::PdNtesukiRecord*
+osl::ntesuki::PdNtesukiRecord::
+getDominator(int i) const
+{
+  return dominator<P>()[i];
+}
+
+template <osl::Player P>
+osl::PieceStand
+osl::ntesuki::PdNtesukiRecord::
+getPDPieces(int pass_left) const
+{
+  return pdpieces<P>()[pass_left];
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+setPDPieces(int pass_left, const PieceStand p)
+{
+  pdpieces<P>()[pass_left] = p;
 }
 
 // ;;; Local Variables:
