@@ -81,7 +81,8 @@ namespace osl
 		const NtesukiMove *m,
 		const PdNtesukiRecord* d,
 		bool bs,
-		const PieceStand* ps = NULL);
+		const PieceStand* ps = NULL,
+		const SimpleState* state = NULL);
 
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
@@ -316,7 +317,8 @@ namespace osl
 	       const PdNtesukiResult& r,
 	       const NtesukiMove *m,
 	       const PdNtesukiRecord* d,
-	       const PieceStand* ps = NULL);
+	       const PieceStand* ps,
+	       const SimpleState* state);
 
       /**
        * Dominace の伝播用.

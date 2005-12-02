@@ -18,6 +18,7 @@ class ProofDisproofPieces : public CppUnit::TestFixture {
   CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(test1tesuki0);
   CPPUNIT_TEST(test1tesuki1);
+  CPPUNIT_TEST(test1tesuki2);
   CPPUNIT_TEST(testKatagyoku0);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -25,6 +26,7 @@ public:
   void test0tesuki1();
   void test1tesuki0();
   void test1tesuki1();
+  void test1tesuki2();
   void testKatagyoku0();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(ProofDisproofPieces);
@@ -132,6 +134,39 @@ void ProofDisproofPieces::test1tesuki1()
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+}
+
+void ProofDisproofPieces::test1tesuki2()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  *  * -OU\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  * -KI * \n"
+    "P4 *  *  *  *  *  *  * +FU * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU *  *  *  *  * \n"
+    "P8+HI+KY+KI *  *  *  *  *  * \n"
+    "P9+OU+KI+HI+KI *  *  *  *  * \n"
+    "P+00GI00GI00GI00GI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(SILVER, 4);
 
   CPPUNIT_ASSERT_EQUAL(correct, ans);
 }

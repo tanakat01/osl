@@ -266,8 +266,10 @@ setFinal(int i,
 	 const PdNtesukiResult& r,
 	 const NtesukiMove *m,
 	 const PdNtesukiRecord* d,
-	 const PieceStand* ps)
+	 const PieceStand* ps,
+	 const SimpleState* state)
 {
+  const Player O = PlayerTraits<P>::opponent;
   /* Proof piece, disproof piece もここで
    */
   PieceStand proof_pieces;
@@ -296,7 +298,7 @@ setFinal(int i,
 
 
     const PdNtesukiRecord* record_child = m->getRecord();
-    assert(record_child);
+    ntesuki_assert(record_child);
     proof_pieces = record_child->getPDPieces<P>(i);
     if (m->isDrop())
     {
@@ -330,11 +332,31 @@ setFinal(int i,
 	continue;
       }
 
-      assert(record_child);
+      ntesuki_assert(record_child);
       PieceStand proof_pieces_child = record_child->getPDPieces<P>(i);
+      if (move_it->getMove().capturePtype() != PTYPE_EMPTY)
+      {
+	proof_pieces_child.trySub(move_it->getMove().capturePtype());
+      }
+
       proof_pieces = proof_pieces.max(proof_pieces_child);
     }
+
+    /* monopolized pieces */
+    ntesuki_assert(state);
+
+    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    {
+      const Ptype ptype = PieceStand::order[i];
+      if (!state->hasPieceOnStand(O, ptype))
+      {
+	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
+	ntesuki_assert(diff >= 0);
+	if (diff) proof_pieces.add(ptype, diff);
+      }
+    }
   }
+
   if (r.isCheckmateSuccess())
   {
     for (unsigned int j = i; j < SIZE; j++)
@@ -346,9 +368,6 @@ setFinal(int i,
   {
     setPDPieces<P>(i, proof_pieces);
   }
-
-
-  const Player O = PlayerTraits<P>::opponent;
 
   if (r.isCheckmateSuccess())
   {
@@ -442,7 +461,8 @@ setResult(int i,
 	  const NtesukiMove *m,
 	  const PdNtesukiRecord* d,
 	  bool bs,
-	  const PieceStand* ps)
+	  const PieceStand* ps,
+	  const SimpleState* state)
 {
   if(values<P>()[i].isFinal())
   {/* TODO something that should dissapear,
@@ -461,7 +481,7 @@ setResult(int i,
   if (r.isFinal())
   {
     value_before_final = values<P>()[i];//remember the last pdp for latter use
-    setFinal<P>(i, r, m, d, ps);
+    setFinal<P>(i, r, m, d, ps, state);
   }
   else
   {

@@ -428,7 +428,8 @@ attack(PdNtesukiRecord* record,
     {
       result = ProofDisproof::NoCheckmate();
       TRY_DFPN;
-      record->setResult<defender>(pass_left, ProofDisproof::NoEscape(), NULL, NULL, false);
+      record->setResult<defender>(pass_left, ProofDisproof::NoEscape(), NULL, NULL, false,
+				  NULL, &state);
       CATCH_DFPN;
       RETURN;
     }
@@ -616,17 +617,6 @@ attack(PdNtesukiRecord* record,
 	continue;
       }
 #endif
-#ifdef DELAY_SLOW_NTESUKI
-      if (has_move_to_expand)
-      {
-	record->nextNtesukiReadLimit<attacker>(pass_left);
-	result = ProofDisproof::NoCheckmate();
-	TRY_DFPN;
-	record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-	CATCH_DFPN;
-	RETURN;
-      }
-#endif
       assert(proof_child == ProofDisproof::BigProofNumber);
 
       if (pawn_checkmate)/* 打歩詰めがあった */
@@ -634,7 +624,8 @@ attack(PdNtesukiRecord* record,
 	assert(read_nopromote);
 	result = ProofDisproof::PawnCheckmate();
 	TRY_DFPN;
-	record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+	record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				    NULL, &state);
 	CATCH_DFPN;
 	RETURN;
       }
@@ -642,7 +633,8 @@ attack(PdNtesukiRecord* record,
       {
 	result = ProofDisproof::LoopDetection();
 	TRY_DFPN;
-	record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+	record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				    NULL, &state);
 	CATCH_DFPN;
 	RETURN;
       }
@@ -650,7 +642,8 @@ attack(PdNtesukiRecord* record,
       {
 	result = ProofDisproof::NoCheckmate();
 	TRY_DFPN;
-	record->setResult<attacker>(pass_left, result, NULL, NULL, false);      
+	record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				    NULL, &state);
 	CATCH_DFPN;
 	RETURN;
       }
@@ -989,12 +982,13 @@ defense(PdNtesukiRecord* record,
       result = record->getValue<attacker>(pass_left);
       RETURN;
     }
-    
+
     if (record->moves.empty())
     {
       result = ProofDisproof::NoEscape();
       TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+      record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				  NULL, &state);
       CATCH_DFPN;
       RETURN;
     }
@@ -1248,7 +1242,8 @@ defense(PdNtesukiRecord* record,
 #endif
       result = ProofDisproof::Checkmate();
       TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+      record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				  NULL, &state);
       CATCH_DFPN;
       RETURN;
     }

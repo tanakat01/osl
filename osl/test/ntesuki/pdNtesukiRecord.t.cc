@@ -79,6 +79,7 @@ public:
   //for experiments with black
 #define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
     {\
+      SimpleState state;\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
@@ -87,7 +88,7 @@ public:
       list.push_front(PdNtesukiRecord(0, key_P, &list));\
       PdNtesukiRecord& record_P = list.front();\
       if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false);\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
       else\
         record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
 \
@@ -100,6 +101,7 @@ public:
 
 #define TEST_DOMINANCE_AFTER(I,PL,PV,BV,WV) \
     {\
+      SimpleState state;\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
@@ -110,7 +112,7 @@ public:
       list.push_front(PdNtesukiRecord(0, key_Q, &list));\
       PdNtesukiRecord& record_Q = list.front();\
       if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false);\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
       else\
         record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
 \
