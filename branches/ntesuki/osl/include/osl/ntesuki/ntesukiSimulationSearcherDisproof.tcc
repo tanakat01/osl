@@ -245,7 +245,8 @@ attackForDisproof(PdNtesukiRecord* record,
   result = has_loop ?
     ProofDisproof::LoopDetection() : ProofDisproof::NoCheckmate();
   TRY_DFPN;
-  record->setResult<attacker>(pass_left, result, NULL, NULL, true);
+  record->setResult<attacker>(pass_left, result, NULL, NULL, true,
+			      NULL, &state);
   CATCH_DFPN;
   RETURN;
 }

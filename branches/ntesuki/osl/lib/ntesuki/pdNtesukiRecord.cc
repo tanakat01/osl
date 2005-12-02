@@ -178,7 +178,8 @@ namespace osl
 		     const NtesukiMove *m,
 		     const PdNtesukiRecord* d,
 		     bool bs,
-		     const PieceStand* psa);
+		     const PieceStand* psa,
+		     const SimpleState* state);
     template
     void PdNtesukiRecord::
     setResult<WHITE>(int i,
@@ -186,7 +187,8 @@ namespace osl
 		     const NtesukiMove *m,
 		     const PdNtesukiRecord* d,
 		     bool bs,
-		     const PieceStand* ps);
+		     const PieceStand* ps,
+		     const SimpleState* state);
 
     template
     void PdNtesukiRecord::
