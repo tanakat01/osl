@@ -10,8 +10,8 @@ osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
 		const HashKey& key,
 		RecordList* same_board_list)
-  : after_pass(NULL), visited(false), by_simulation(false),
-    distance(distance), key(key), same_board_list(same_board_list)
+  :  distance(distance), key(key), same_board_list(same_board_list),
+     after_pass(NULL), visited(false), by_simulation(false)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
@@ -20,12 +20,14 @@ PdNtesukiRecord(signed short distance,
   std::fill(best_move_white.begin(), best_move_white.end(), (NtesukiMove*)NULL);
   std::fill(dominator_black.begin(), dominator_black.end(), (PdNtesukiRecord*)NULL);
   std::fill(dominator_white.begin(), dominator_white.end(), (PdNtesukiRecord*)NULL);
-  std::fill(isntesuki_black.begin(), isntesuki_black.end(), 0);
-  std::fill(isntesuki_white.begin(), isntesuki_white.end(), 0);
-  std::fill(nodesread_black.begin(), nodesread_black.end(), 0);
-  std::fill(nodesread_white.begin(), nodesread_white.end(), 0);
   std::fill(read_interpose.begin(), read_interpose.end(), false);
   std::fill(read_check_defense.begin(), read_check_defense.end(), false);
+
+  std::fill(is_ntesuki_black.begin(), is_ntesuki_black.end(), false);
+  std::fill(is_ntesuki_white.begin(), is_ntesuki_white.end(), false);
+
+  std::fill(propagated_oracle_black.begin(), propagated_oracle_black.end(), false);
+  std::fill(propagated_oracle_white.begin(), propagated_oracle_white.end(), false);
 #ifdef USE_DOMINANCE
   lookup_same_board_list();
 #endif
@@ -82,6 +84,86 @@ lookup_same_board_list()
   }
 }
 
+
+/* =============================================================================
+ * 'slow' accessors
+ */
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+getValueSlow(const Player player, int i) const
+{
+  if (BLACK == player)
+    return  values<BLACK>()[i];
+  else
+    return  values<WHITE>()[i];
+}
+
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+getValueOfTurn(int i) const
+{
+  return getValueSlow(turn(), i);
+}
+
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+valueBeforeFinal() const
+{
+  return value_before_final;
+}
+
+osl::ntesuki::PdNtesukiRecord*
+osl::ntesuki::PdNtesukiRecord::
+getPass()
+{
+  return after_pass;
+}
+
+const osl::ntesuki::PdNtesukiRecord*
+osl::ntesuki::PdNtesukiRecord::
+getPass() const
+{
+  return after_pass;
+}
+
+void
+osl::ntesuki::PdNtesukiRecord::
+setPass(PdNtesukiRecord *record)
+{
+  assert(NULL == after_pass);
+  after_pass = record;
+}
+
+const osl::ntesuki::NtesukiMove*
+osl::ntesuki::PdNtesukiRecord::
+getBestMoveSlow(Player P, int i) const
+{
+  if (BLACK == P)
+    return getBestMove<BLACK>(i);
+  else
+    return getBestMove<WHITE>(i);
+}
+
+const osl::ntesuki::PdNtesukiRecord*
+osl::ntesuki::PdNtesukiRecord::
+getDominatorSlow(Player P, int i) const
+{
+  if (P == BLACK)
+    return getDominator<BLACK>(i);
+  else
+    return getDominator<WHITE>(i);
+}
+
+osl::PieceStand
+osl::ntesuki::PdNtesukiRecord::
+getPDPiecesSlow(Player p, int pass_left) const
+{
+  if (p == BLACK)
+    return pdpieces<BLACK>()[pass_left];
+  else
+    return pdpieces<WHITE>()[pass_left];
+}
+
 /* =============================================================================
  * explicit instantiation
  */
@@ -127,6 +209,72 @@ namespace osl
     void PdNtesukiRecord::
     setUpDefenseNode<WHITE>(NumEffectState& state,
 			    NtesukiMoveGenerator *mg);
+
+    template
+    const PdNtesukiRecord* PdNtesukiRecord::
+    getDominator<BLACK>(int i) const;
+
+    template
+    const PdNtesukiRecord* PdNtesukiRecord::
+    getDominator<WHITE>(int i) const;
+
+    template
+    bool PdNtesukiRecord::
+    isNtesuki<BLACK>(int pass_left) const;
+
+    template
+    bool PdNtesukiRecord::
+    isNtesuki<WHITE>(int pass_left) const;
+
+    template
+    void PdNtesukiRecord::
+    setNtesuki<BLACK>(int pass_left);
+
+    template
+    void PdNtesukiRecord::
+    setNtesuki<WHITE>(int pass_left);
+
+    template
+    bool PdNtesukiRecord::
+    hasTriedPropagatedOracle<BLACK>(int pass_left) const;
+
+    template
+    bool PdNtesukiRecord::
+    hasTriedPropagatedOracle<WHITE>(int pass_left) const;
+
+    template
+    void PdNtesukiRecord::
+    triedPropagatedOracle<BLACK>(int pass_left);
+
+    template
+    void PdNtesukiRecord::
+    triedPropagatedOracle<WHITE>(int pass_left);
+    
+    template
+    PieceStand PdNtesukiRecord::
+    getPDPieces<BLACK>(int pass_left) const;
+
+    template
+    PieceStand PdNtesukiRecord::
+    getPDPieces<WHITE>(int pass_left) const;
+
+    template
+    void PdNtesukiRecord::
+    setPDPieces<BLACK>(int pass_left,
+		       const PieceStand p);
+    template
+    void PdNtesukiRecord::
+    setPDPieces<WHITE>(int pass_left,
+		       const PieceStand p);
+
+    template
+    const NtesukiMoveList& PdNtesukiRecord::
+    movesForSimulation<BLACK>(int pass_left) const;
+
+    template
+    const NtesukiMoveList& PdNtesukiRecord::
+    movesForSimulation<WHITE>(int pass_left) const;
+
     std::ostream&
     operator<<(std::ostream& os, const PdNtesukiRecord& record)
     {
