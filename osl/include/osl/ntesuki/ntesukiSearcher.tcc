@@ -358,6 +358,29 @@ removeSlowAttack(PdNtesukiRecord* record,
   }
 }
 
+
+template <osl::Player attacker>
+static const osl::ntesuki::PdNtesukiRecord *
+attack_get_oracle(const osl::ntesuki::NtesukiMove* best_move,
+		  int pass_left,
+		  const osl::ntesuki::PdNtesukiRecord *record_pass,
+		  const osl::ntesuki::PdNtesukiRecord *oracle_defense)
+{
+  if (!best_move->isCheck())
+  {
+    return NULL;
+  }
+
+  if (pass_left > 0 &&
+      record_pass &&
+      record_pass->getValue<attacker>(pass_left - 1).isCheckmateSuccess())
+  {
+    return record_pass;
+  }
+
+  return oracle_defense;
+}
+
 /* ===================
  * Attack
  */
@@ -693,9 +716,8 @@ attack(PdNtesukiRecord* record,
 
     if (!result.isFinal())
     {
-      const PdNtesukiRecord *oracle_defense_child = best_move->isCheck() ?
-	(record->getPass() ? record->getPass() : oracle_defense) //is check
-	: NULL;
+      const PdNtesukiRecord *oracle_defense_child = attack_get_oracle<attacker>(best_move, pass_left,
+										record->getPass(), oracle_defense);
 
       AttackHelper<NtesukiSearcher, P> helper(this,
 					      record_child,
