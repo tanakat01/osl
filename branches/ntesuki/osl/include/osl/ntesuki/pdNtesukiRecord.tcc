@@ -218,7 +218,7 @@ setUpDefenseNode(NumEffectState& state,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
-    if (!move_it->isCheck()) move_it->setCEstimates(10, 10);
+    if (!move_it->isCheck()) move_it->setCEstimates(100, 100);
 #ifdef DELAY_INTERPOSE
     const Position from = move.from();
     const Position to = move.to();
@@ -262,14 +262,15 @@ DifferentMove
 template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
-setFinal(int i,
-	 const PdNtesukiResult& r,
-	 const NtesukiMove *m,
-	 const PdNtesukiRecord* d,
-	 const PieceStand* ps,
-	 const SimpleState* state)
+setProofPieces(int pass_left,
+	       const PdNtesukiResult& r,
+	       const NtesukiMove *m,
+	       const PdNtesukiRecord* d,
+	       const PieceStand* ps,
+	       const SimpleState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
+
   /* Proof piece, disproof piece もここで
    */
   PieceStand proof_pieces;
@@ -281,25 +282,24 @@ setFinal(int i,
     proof_pieces = *ps;
   }
   else if (P != turn() &&
-	   i > 0 &&
+	   pass_left > 0 &&
 	   after_pass &&
-	   after_pass->getValue<P>(i - 1).isCheckmateFail())
+	   after_pass->getValue<P>(pass_left - 1).isCheckmateFail())
   {
     /* Pass
      */
-    proof_pieces =after_pass->getPDPieces<P>(i - 1);
+    proof_pieces =after_pass->getPDPieces<P>(pass_left - 1);
   }
   else if (m)
   {
     /* set_proof_tree_OR
      */
-    ntesuki_assert(((turn() == P) && (r.isCheckmateSuccess())) ||
-		   ((turn() != P) && (r.isCheckmateFail())));
-
+    ntesuki_assert(turn() == P);
 
     const PdNtesukiRecord* record_child = m->getRecord();
     ntesuki_assert(record_child);
-    proof_pieces = record_child->getPDPieces<P>(i);
+    proof_pieces = record_child->getPDPiecesSlow(turn(), pass_left);
+
     if (m->isDrop())
     {
       proof_pieces.add(m->ptype());
@@ -311,9 +311,12 @@ setFinal(int i,
 
     if (r.isCheckmateSuccess())
     {
-      for (unsigned int j = i; j < SIZE; j++)
+      for (unsigned int j = pass_left; j < SIZE; j++)
       {
-	setPDPieces<P>(j, proof_pieces);
+	if (turn() == BLACK)
+	  setPDPieces<BLACK>(j, proof_pieces);
+	else
+	  setPDPieces<WHITE>(j, proof_pieces);
       }
     }
   }
@@ -327,17 +330,13 @@ setFinal(int i,
       const PdNtesukiRecord* record_child = move_it->getRecord();
       if (!record_child)
       {
-	ntesuki_assert(0 == i &&
+	ntesuki_assert(0 == pass_left &&
 		       (!move_it->isCheck() || move_it->isNoPromote()));
 	continue;
       }
 
       ntesuki_assert(record_child);
-      PieceStand proof_pieces_child = record_child->getPDPieces<P>(i);
-      if (move_it->getMove().capturePtype() != PTYPE_EMPTY)
-      {
-	proof_pieces_child.trySub(move_it->getMove().capturePtype());
-      }
+      PieceStand proof_pieces_child = record_child->getPDPieces<O>(pass_left);
 
       proof_pieces = proof_pieces.max(proof_pieces_child);
     }
@@ -351,27 +350,58 @@ setFinal(int i,
       if (!state->hasPieceOnStand(O, ptype))
       {
 	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
+	if (diff < 0)
+	{
+	  std::cerr << "\n" << *state
+		    << state->getTurn() << "(" << P << ")"
+		    << ptype << "\n"
+		    << proof_pieces << "\n";
+
+	  for (NtesukiMoveList::iterator move_it = moves.begin();
+	       move_it != moves.end(); move_it++)
+	  {
+	    std::cerr << *move_it << "\t";
+	    const PdNtesukiRecord* record_child = move_it->getRecord();
+	    if (!record_child)
+	    {
+	      std::cerr << "\n";
+	      continue;
+	    }
+	    
+	    ntesuki_assert(record_child);
+	    PieceStand proof_pieces_child = record_child->getPDPiecesSlow(O, pass_left);
+	    std::cerr << proof_pieces_child << "\n";
+	  }
+	}
 	ntesuki_assert(diff >= 0);
 	if (diff) proof_pieces.add(ptype, diff);
       }
     }
   }
 
-  if (r.isCheckmateSuccess())
+  for (unsigned int j = pass_left; j < SIZE; j++)
   {
-    for (unsigned int j = i; j < SIZE; j++)
-    {
-      setPDPieces<P>(j, proof_pieces);
-    }
+    setPDPieces<P>(j, proof_pieces);
   }
-  else
-  {
-    setPDPieces<P>(i, proof_pieces);
-  }
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
+setFinal(int pass_left,
+	 const PdNtesukiResult& r,
+	 const NtesukiMove *m,
+	 const PdNtesukiRecord* d,
+	 const PieceStand* ps,
+	 const SimpleState* state)
+{
+  const Player O = PlayerTraits<P>::opponent;
 
   if (r.isCheckmateSuccess())
   {
-    for (unsigned int j = i; j < SIZE; j++)
+    setProofPieces<P>(pass_left, r, m, d, ps, state);
+
+    for (unsigned int j = pass_left; j < SIZE; j++)
     {
       values<P>   ()[j] = r;
       best_move<P>()[j] = m;
@@ -400,7 +430,7 @@ setFinal(int i,
 #ifdef USE_DOMINANCE
     if (!d)
     {
-      propagate_proof<P>(i);
+      propagate_proof<P>(pass_left);
     }
 #endif
     
@@ -408,21 +438,21 @@ setFinal(int i,
     //collect garbage
     if (turn() == P)
     {
-      DifferentMove different_move(best_move<P>()[i]);
+      DifferentMove different_move(best_move<P>()[pass_left]);
       moves.remove_if(different_move);
     }
 #endif
   }
   else //fail
   {
-    values<P>()[i] = r;
-    best_move<P>()[i] = m;
-    dominator<P>()[i] = d;
+    values<P>()[pass_left] = r;
+    best_move<P>()[pass_left] = m;
+    dominator<P>()[pass_left] = d;
 
 #ifdef USE_DOMINANCE
     if (!d)
     {
-      propagate_disproof<P>(i);
+      propagate_disproof<P>(pass_left);
     }
 #endif
 
@@ -436,7 +466,7 @@ setFinal(int i,
 	bool not_best_move = true;
 	for (size_t i = 0; i < SIZE; i++)
 	{
-	  if (&(*move_it) != best_move<O>()[i]) not_best_move = false;
+	  if (&(*move_it) != best_move<O>()[pass_left]) not_best_move = false;
 	}
 
 	if (not_best_move)
