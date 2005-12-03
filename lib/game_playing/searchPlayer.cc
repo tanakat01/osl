@@ -46,7 +46,8 @@ SearchPlayer::SearchPlayer()
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
     search_result_ptr(new SearchResult()),
-    stop_flag(0)
+    stop_flag(0),
+    copy_history_table(false)
 {
 }
 
