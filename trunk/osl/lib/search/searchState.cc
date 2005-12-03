@@ -121,8 +121,9 @@ SearchState::countSacrificeCheck2(int history_max) const
 bool osl::search::
 SearchState::abort(Move best_move) const
 {
+  std::cerr << "cur limit " << cur_limit
+	    << " root limit " << root_limit << "\n";
   SearchStateCore::abort(best_move);
-  std::cerr << "limit " << cur_limit << "\n";
   return false;
 }
 
