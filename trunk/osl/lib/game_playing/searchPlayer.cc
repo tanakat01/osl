@@ -12,6 +12,7 @@
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/checkmate/checkmateSearcher.h"
+#include "osl/enter_king/enterKing.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
@@ -241,6 +242,8 @@ const osl::Move osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
 			     int byoyomi)
 {
+  if (EnterKing::canDeclareWin(state.state()))
+    return Move::DeclareWin();
   const int seconds_for_this_move
     = secondsForThisMove(state, total_seconds_left, byoyomi);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
