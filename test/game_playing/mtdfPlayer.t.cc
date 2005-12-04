@@ -15,12 +15,14 @@ class MtdfPlayerTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testWin);
   CPPUNIT_TEST(testIsReasonableMove);
   CPPUNIT_TEST(testClone);
+  CPPUNIT_TEST(testDeclare);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testResign();
   void testWin();
   void testIsReasonableMove();
   void testClone();
+  void testDeclare();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MtdfPlayerTest);
@@ -97,6 +99,89 @@ void MtdfPlayerTest::testClone()
   CPPUNIT_ASSERT(pclone);
   CPPUNIT_ASSERT(player.getConfig() == pclone->getConfig());
 }
+
+void MtdfPlayerTest::testDeclare()
+{
+  // テスト局面は enter_king/enterKing.t.cc 参照
+  {
+    const NumEffectState state(CsaString(
+				 "P1 *  * +RY *  * +KI * -KE * \n"
+				 "P2+OU+TO+UM+UM+TO * -KI-OU * \n"
+				 "P3-FU+FU+FU+FU+FU-GI-GI *  * \n"
+				 "P4 *  *  *  * -FU-FU-FU-FU * \n"
+				 "P5 *  * -RY-NY-GI *  *  *  * \n"
+				 "P6 *  *  *  *  * +FU+FU+FU * \n"
+				 "P7 *  *  *  *  * +KI+KE * -NY\n"
+				 "P8 *  *  *  *  * +KI+GI *  * \n"
+				 "P9 *  *  *  * -NY *  *  *  * \n"
+				 "P+00FU00FU00FU00FU00KY00KE00KE\n"
+				 "+\n").getInitialState());
+    const GameState gs(state);
+    PlainMtdfPlayer player;
+    const Move result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result);
+  }
+  {
+    const NumEffectState state(CsaString(
+				 "P1 *  *  *  * +NY *  *  *  * \n"
+				 "P2 *  *  *  *  * -KI-GI *  * \n"
+				 "P3 *  *  *  *  * -KI-KE * +NY\n"
+				 "P4 *  *  *  *  * -FU-FU-FU * \n"
+				 "P5 *  * +RY+NY+GI *  *  *  * \n"
+				 "P6 *  *  *  * +FU+FU+FU+FU * \n"
+				 "P7+FU-FU-FU-FU-FU+GI+GI *  * \n"
+				 "P8-OU-TO-UM-UM-TO * +KI+OU * \n"
+				 "P9 *  * -RY *  * -KI * +KE * \n"
+				 "P-00FU00FU00FU00FU00KY00KE00KE\n"
+				 "-\n").getInitialState());
+    const GameState gs(state);
+    PlainMtdfPlayer player;
+    const Move result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result);
+  }
+  // ちょっと足りないシリーズ
+  {
+    const NumEffectState state(CsaString(
+				 "P1 *  * +RY *  * +KI * -KE * \n"
+				 "P2+OU+TO+UM+UM+TO * -KI-OU * \n"
+				 "P3-FU+FU+FU+FU * -GI-GI *  * \n"
+				 "P4 *  *  *  * -FU-FU-FU-FU * \n"
+				 "P5 *  * -RY-NY-GI *  *  *  * \n"
+				 "P6 *  *  *  *  * +FU+FU+FU * \n"
+				 "P7 *  *  *  *  * +KI+KE * -NY\n"
+				 "P8 *  *  *  *  * +KI+GI *  * \n"
+				 "P9 *  *  *  * -NY *  *  *  * \n"
+				 "P+00FU00FU00FU00FU00KY00KE00KE\n"
+				 "P-00FU\n"
+				 "+\n").getInitialState());
+    const GameState gs(state);
+    PlainMtdfPlayer player;
+    player.setTableLimit(0, 2000);
+    const Move result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT(Move::DeclareWin() != result);
+  }
+  {
+    const NumEffectState state(CsaString(
+				 "P1 *  *  *  * +NY *  *  *  * \n"
+				 "P2 *  *  *  *  * -KI-GI *  * \n"
+				 "P3 *  *  *  *  * -KI-KE * +NY\n"
+				 "P4 *  *  *  *  * -FU-FU-FU * \n"
+				 "P5 *  * +RY+NY+GI *  *  *  * \n"
+				 "P6 *  *  *  * +FU+FU+FU+FU * \n"
+				 "P7+FU-FU-FU-FU * +GI+GI *  * \n"
+				 "P8-OU-TO-UM-UM-TO * +KI+OU * \n"
+				 "P9 *  * -RY *  * -KI * +KE * \n"
+				 "P+00FU\n"
+				 "P-00FU00FU00FU00FU00KY00KE00KE\n"
+				 "-\n").getInitialState());
+    const GameState gs(state);
+    PlainMtdfPlayer player;
+    player.setTableLimit(0, 2000);
+    const Move result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT(Move::DeclareWin() != result);
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
