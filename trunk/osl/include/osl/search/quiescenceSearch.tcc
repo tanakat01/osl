@@ -548,8 +548,8 @@ currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
   const Player P = last_move_piece.owner();
   PieceVector targets;
   const Position from = last_move_piece.position();
-  effect_util::UnblockableEffect::findAndSort
-    (state.state(), last_move_piece.ptypeO(), from, targets);
+  EffectUtil::findThreat(state.state(), from, last_move_piece.ptypeO(),
+			 targets);
   if (targets.empty())
     return static_value;
   if (targets[0].ptype() == KING)
