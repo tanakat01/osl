@@ -2,7 +2,7 @@
 #define _MOVE_CLASSIFIER_CAN_ATTACK_IN_THREE_MOVES_TABLE
 
 /**
- * $B3F6p$K$D$$$F!"$"$k(B Position $B$+$i(B 3$B<j0JFb$KE(6L$N(B 5x5 $B0JFb$K?/F~$G$-$k$+$I$&$+$N%F!<%V%k(B
+ * ³Æ¶ð¤Ë¤Ä¤¤¤Æ¡¢¤¢¤ë Position ¤«¤é 3¼ê°ÊÆâ¤ËÅ¨¶Ì¤Î 5x5 °ÊÆâ¤Ë¿¯Æþ¤Ç¤­¤ë¤«¤É¤¦¤«¤Î¥Æ¡¼¥Ö¥ë
  */
 
 

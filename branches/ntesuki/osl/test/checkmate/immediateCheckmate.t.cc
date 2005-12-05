@@ -27,6 +27,7 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
   CPPUNIT_TEST(testMoveShort);
+  CPPUNIT_TEST(testChallenge);
   CPPUNIT_TEST(testCheckmate);
   CPPUNIT_TEST(testDropShort);
   CPPUNIT_TEST(testPawnDropFoul);
@@ -37,6 +38,7 @@ public:
   void testPawnDropFoul();
   void testDropShort();
   void testMoveShort();
+  void testChallenge();
   void testFiles();
   void testBug();
 };
@@ -72,7 +74,7 @@ void ImmediateCheckmateTest::testPawnDropFoul()
 	"+\n").getInitialState());
     Move best_move;
     const bool checkmate 
-      = ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,best_move);
+      = ImmediateCheckmate::hasCheckmateMove<BLACK>(state,best_move);
     if (checkmate)
       std::cerr << best_move << "\n";
     CPPUNIT_ASSERT(! checkmate);
@@ -94,37 +96,36 @@ void ImmediateCheckmateTest::testPawnDropFoul()
 	"+\n").getInitialState());
     Move best_move;
     const bool checkmate 
-      = ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,best_move);
+      = ImmediateCheckmate::hasCheckmateMove<BLACK>(state,best_move);
     CPPUNIT_ASSERT(checkmate);
   }
 }
 
 /**
- * 打った駒が足の短い利きでcheckmateをかける
+ * 足の短い利きのmoveでcheckmateをかける
  */
-void ImmediateCheckmateTest::testDropShort()
+void ImmediateCheckmateTest::testMoveShort()
 {
   {
     SimpleState sstate=CsaString(
-				 "P1 * +TO *  * -HI *  * -KE-KY\n"
-				 "P2 *  *  *  *  *  * -KI *  * \n"
-				 "P3 *  *  * -GI * -KI * -FU * \n"
-				 "P4-OU+KY *  * -FU-GI *  * -FU\n"
-				 "P5-KA * -FU *  * -FU-FU+KE * \n"
-				 "P6 *  * +FU+KA+FU *  * +HI+FU\n"
-				 "P7-TO *  * +FU *  *  *  *  * \n"
-				 "P8 * -GI+OU * +KI+GI *  *  * \n"
-				 "P9 * -NY * +KI *  *  *  *  * \n"
-				 "P+00FU00FU00FU00FU\n"
-				 "P-00KE00KE00KY00FU00FU\n"
+				 "P1-KY-KE *  *  * +HI-FU-OU-KY\n"
+				 "P2 *  *  *  *  *  *  *  *  * \n"
+				 "P3-FU * -FU * -FU-GI+TO *  * \n"
+				 "P4 *  *  *  *  *  *  * -FU * \n"
+				 "P5 * -FU * +FU-KA+KI *  * -FU\n"
+				 "P6 *  * +FU *  *  *  * +FU * \n"
+				 "P7+FU+FU *  *  * +KI *  * +FU\n"
+				 "P8 *  *  *  *  *  *  * +HI+KY\n"
+				 "P9 * +KE *  *  *  * -UM+KE+OU\n"
+				 "P-00KI00KI00GI00GI00GI00KE00KY00FU00FU00FU00FU\n"
 				 "-\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 
+    // +0027KE or +5528UM
     Move bestMove;
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove) ||
-		   (std::cerr << bestMove << std::endl,0)
-		   );
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT(Move(Position(2,7),KNIGHT,WHITE) ==  bestMove ||
+		   Move(Position(5,5),Position(2,8),PBISHOP,ROOK,true,WHITE) ==  bestMove);
   }
   {
     SimpleState sstate=CsaString(
@@ -144,319 +145,113 @@ void ImmediateCheckmateTest::testDropShort()
     NumEffectState state(sstate);
     // -0074KE
     Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(7,4),KNIGHT,WHITE),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY *  *  *  *  *  *  * -KY\n"
-				 "P2 * -HI *  * +KI * -OU *  * \n"
-				 "P3-FU * -FU-FU *  *  * -FU * \n"
-				 "P4 *  *  *  *  * +UM-FU *  * \n"
-				 "P5 *  *  *  *  *  *  *  * -FU\n"
-				 "P6+FU * +FU *  * +KE+FU *  * \n"
-				 "P7 * +FU *  *  * +FU+KE+FU * \n"
-				 "P8 *  * +KI *  *  * +GI+OU * \n"
-				 "P9+KY+KE *  *  * +KI *  * +KY\n"
-				 "P+00KI00FU00FU\n"
-				 "P-00HI00KA00GI00GI00GI00KE00FU00FU00FU00FU\n"
-				 "+\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 22KI
-    Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY-KE *  *  *  *  *  * -KY\n"
-				 "P2 *  * -KI *  *  *  *  *  * \n"
-				 "P3 * -FU-GI * -FU-FU-OU *  * \n"
-				 "P4-FU *  * -FU *  * -FU-FU * \n"
-				 "P5 *  *  *  *  * +GI *  * -FU\n"
-				 "P6+FU * +KI+FU+KA *  * -UM * \n"
-				 "P7 *  * +KE * +FU+FU+FU * +FU\n"
-				 "P8 * -RY+GI *  * -HI *  *  * \n"
-				 "P9+KY *  * +KI+OU *  *  * +KY\n"
-				 "P-00KI00GI00KE00KE00FU00FU00FU00FU\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // -0049KI!!
-    Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(4,9),GOLD,WHITE),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY-KE *  *  * +HI-FU-OU-KY\n"
-				 "P2 *  *  *  *  *  *  *  *  * \n"
-				 "P3-FU * -FU * -FU-GI+TO *  * \n"
-				 "P4 *  *  *  *  *  *  * -FU * \n"
-				 "P5 * -FU * +FU-KA+KI *  * -FU\n"
-				 "P6 *  * +FU *  *  *  * +FU * \n"
-				 "P7+FU+FU *  *  * +KI *  * +FU\n"
-				 "P8 *  *  *  *  *  *  * +HI+KY\n"
-				 "P9 * +KE *  *  *  * -UM+KE+OU\n"
-				 "P-00KI00KI00GI00GI00GI00KE00KY00FU00FU00FU00FU\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 27KEだが，飛車のpinによるものなので難しい
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY-GI * +TO *  *  *  *  * \n"
-				 "P2-FU-OU-KI * -GI *  *  *  * \n"
-				 "P3 *  *  *  *  *  *  *  * -FU\n"
-				 "P4+FU-FU * +GI *  *  *  *  * \n"
-				 "P5 *  * -FU+KA *  * +FU *  * \n"
-				 "P6+OU *  *  *  * +FU *  *  * \n"
-				 "P7 * +FU *  *  * -RY-FU *  * \n"
-				 "P8 * +UM *  * -TO *  *  *  * \n"
-				 "P9+KY *  * +KI+KY-RY *  *  * \n"
-				 "P+00KI00KI00GI00KE00KY00FU00FU00FU00FU00FU\n"
-				 "P-00KE00KE00KE00FU00FU\n"
-				 "+\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 74KEは角をふさぐ
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY+RY *  *  *  *  * -KE-KY\n"
-				 "P2 *  * +TO *  * -KI-OU-KE * \n"
-				 "P3 *  *  *  *  * -KI-GI-FU * \n"
-				 "P4 *  * +GI * -FU-FU *  * -FU\n"
-				 "P5-FU *  * +FU *  *  *  *  * \n"
-				 "P6 *  *  *  * +FU+FU *  * +FU\n"
-				 "P7+FU-TO *  *  * +KI+GI+FU * \n"
-				 "P8 *  *  * -UM-TO+KI+OU *  * \n"
-				 "P9+KY-UM *  *  *  *  * +KE+KY\n"
-				 "P+00HI00KE00FU00FU00FU\n"
-				 "P-00GI00FU\n"
-				 "+\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 31HI
-    Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(3,1),ROOK,BLACK),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY+HI *  *  * -KI * -KE * \n"
-				 "P2 *  *  *  *  * -GI-OU *  * \n"
-				 "P3-FU *  * +TO-FU-GI * -FU * \n"
-				 "P4 *  *  *  *  * -FU-FU *  * \n"
-				 "P5 *  * -TO * +KI *  *  *  * \n"
-				 "P6 *  *  *  *  *  * -RY *  * \n"
-				 "P7 * +FU * -KY * +FU+FU-NK * \n"
-				 "P8 *  *  *  * +FU+GI-KI *  * \n"
-				 "P9 *  *  * +KA+OU * +KI *  * \n"
-				 "P+00GI00KY00FU00FU00FU00FU00FU\n"
-				 "P-00KA00KE00KE00KY00FU00FU\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 68KA
-    Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(6,8),BISHOP,WHITE),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY+NG *  *  *  *  *  * +UM\n"
-				 "P2 *  *  *  *  *  *  *  * -KY\n"
-				 "P3 * -OU-FU *  *  *  *  *  * \n"
-				 "P4-FU * -GI * -KI *  * -FU-FU\n"
-				 "P5 * +KE * -FU *  *  * +KE * \n"
-				 "P6+FU+OU *  * +FU+FU *  * +FU\n"
-				 "P7 *  *  *  * +GI *  *  *  * \n"
-				 "P8 *  *  *  *  *  *  * +HI * \n"
-				 "P9+KY *  * -UM *  *  *  * +KY\n"
-				 "P+00HI00KI00KI00GI00KE00FU00FU00FU00FU00FU00FU00FU\n"
-				 "P-00KI00KE00FU00FU\n"
-				 "+\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 82HI
-    Move bestMove;
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state,bestMove));
-    CPPUNIT_ASSERT_EQUAL(Move(Position(8,2),ROOK,BLACK),bestMove);
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY+UM+RY+HI *  * -KI * -KY\n"
-				 "P2 *  *  *  *  *  * -KI *  * \n"
-				 "P3 *  *  * -FU * -KI-KE * -OU\n"
-				 "P4-FU *  *  *  *  * +FU+KY-FU\n"
-				 "P5 * -FU * +FU * -FU *  *  * \n"
-				 "P6+FU *  *  * +FU *  * +FU+FU\n"
-				 "P7 * +FU *  *  * +FU+OU *  * \n"
-				 "P8 *  * +FU *  *  *  *  * -UM\n"
-				 "P9 *  *  *  *  * -NG-GI+KE * \n"
-				 "P+00GI00GI00KE00KY00FU00FU00FU00FU\n"
-				 "P-00KI00KE\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 27金は46への馬の利きをふさぐ
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
-  }
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
 
-  {
-    SimpleState sstate=CsaString(
-				 "P1-KY+HI *  *  * -KI * -KE * \n"
-				 "P2 *  * +TO *  * -GI-OU *  * \n"
-				 "P3-FU *  *  * -FU-GI * -FU * \n"
-				 "P4 *  *  *  *  * -FU-FU *  * \n"
-				 "P5 *  * -TO * +KI *  *  *  * \n"
-				 "P6 *  *  * -RY *  *  *  *  * \n"
-				 "P7 * +FU *  *  * +FU+FU-NK * \n"
-				 "P8 *  *  *  * +FU+GI-KI *  * \n"
-				 "P9 *  *  *  * +OU * +KI *  * \n"
-				 "P+00KA00GI00KY00FU00FU00FU00FU00FU\n"
-				 "P-00KA00KE00KE00KY00KY00FU00FU\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    // 67桂は68,69への龍の利きをふさぐ
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(2,5),Position(6,5),PROOK,PTYPE_EMPTY,false,WHITE),bestMove);
   }
   {
     SimpleState sstate=CsaString(
-				 "P1 * +NY *  *  *  *  * -KE-KY\n"
-				 "P2 *  *  *  * -FU-KI-OU *  * \n"
-				 "P3 * +HI *  *  *  *  * -FU-FU\n"
-				 "P4 *  *  * -FU+FU-FU-FU *  * \n"
-				 "P5+HI+FU+FU * -KE *  *  *  * \n"
-				 "P6 *  * -KY+GI *  *  *  *  * \n"
-				 "P7-GI+OU *  *  * +FU+FU+FU+FU\n"
+				 "P1 * +RY * -KI-OU *  * -KE-KY\n"
+				 "P2+KA *  *  *  *  * -KI *  * \n"
+				 "P3 *  *  * -FU-FU-FU-GI-FU-FU\n"
+				 "P4 *  * -FU+KE *  *  *  *  * \n"
+				 "P5 * +GI+FU *  *  *  * +FU * \n"
+				 "P6 *  *  *  * +FU+FU *  *  * \n"
+				 "P7 *  * -RY+FU+OU+GI+FU * +FU\n"
 				 "P8 *  *  *  *  *  *  *  *  * \n"
-				 "P9 *  *  *  *  *  *  * +KE+KY\n"
-				 "P+00KA00KA00KI00KI00GI00GI00KE00FU00FU00FU00FU00FU\n"
-				 "P-00KI\n"
-				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<WHITE>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1 *  *  *  *  *  *  * -OU * \n"
-				 "P2 *  *  *  *  *  *  *  *  * \n"
-				 "P3 *  *  *  *  *  *  * +TO * \n"
-				 "P4 *  *  *  *  *  *  *  *  * \n"
-				 "P5 *  *  *  *  *  *  *  *  * \n"
-				 "P6 *  *  *  *  *  *  *  *  * \n"
-				 "P7 *  *  *  *  *  *  *  *  * \n"
-				 "P8 *  *  *  *  *  *  *  *  * \n"
-				 "P9 *  * +OU *  *  *  *  *  * \n"
-				 "P+00KI\n"
-				 "P-00AL\n"
-				 "+\n").getInitialState();
-    NumEffectState state(sstate);
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1 *  *  *  *  *  * -FU-OU-FU\n"
-				 "P2 *  *  *  *  *  *  *  *  * \n"
-				 "P3 *  *  *  *  *  *  * +TO-KE\n"
-				 "P4 *  *  *  *  *  *  *  *  * \n"
-				 "P5 *  *  *  *  *  *  *  *  * \n"
-				 "P6 *  *  *  *  *  *  *  *  * \n"
-				 "P7 *  *  *  *  *  *  *  *  * \n"
-				 "P8 *  *  *  *  *  *  *  *  * \n"
-				 "P9 *  * +OU *  *  *  *  *  * \n"
-				 "P+00KE\n"
-				 "P-00AL\n"
-				 "+\n").getInitialState();
-    NumEffectState state(sstate);
-    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1 *  *  *  *  *  *  *  *  * \n"
-				 "P2 *  *  *  *  *  *  * -OU * \n"
-				 "P3 *  *  *  *  *  *  *  *  * \n"
-				 "P4 *  *  *  *  *  *  * +TO * \n"
-				 "P5 *  *  *  *  *  *  *  *  * \n"
-				 "P6 *  *  *  *  *  *  *  *  * \n"
-				 "P7 *  *  *  *  *  *  *  *  * \n"
-				 "P8 *  *  *  *  *  *  *  *  * \n"
-				 "P9 *  * +OU *  *  *  *  *  * \n"
-				 "P+00KI\n"
-				 "P-00AL\n"
-				 "+\n").getInitialState();
-    NumEffectState state(sstate);
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1 *  *  *  *  *  *  * -OU-FU\n"
-				 "P2 *  *  *  *  *  *  *  *  * \n"
-				 "P3 *  *  *  *  *  *  * +TO-KE\n"
-				 "P4 *  *  *  *  *  *  *  *  * \n"
-				 "P5 *  *  *  *  *  *  *  *  * \n"
-				 "P6 *  *  *  *  *  *  *  *  * \n"
-				 "P7 *  *  *  *  *  *  *  *  * \n"
-				 "P8 *  *  *  *  *  *  *  *  * \n"
-				 "P9 *  * +OU *  *  *  *  *  * \n"
-				 "P+00KE\n"
-				 "P-00AL\n"
-				 "+\n").getInitialState();
-    NumEffectState state(sstate);
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
-  }
-  {
-    SimpleState sstate=CsaString(
-				 "P1 *  *  * +UM *  *  *  *  * \n"
-				 "P2+GI *  * -KE-KY *  *  * -UM\n"
-				 "P3-FU+TO * -OU-FU+GI-KE *  * \n"
-				 "P4 *  * -FU *  *  *  * -FU * \n"
-				 "P5 *  *  *  * +KY *  * -RY * \n"
-				 "P6 * -HI * -FU *  *  *  *  * \n"
-				 "P7+FU * +FU-KI * +FU *  * -NK\n"
-				 "P8 *  *  *  *  * +GI *  *  * \n"
-				 "P9+KY+KE+KI+OU+KI *  *  *  * \n"
-				 "P+00KI00GI00KY00FU00FU00FU00FU00FU00FU\n"
-				 "P-00FU00FU00FU\n"
+				 "P9+KY-GI *  *  * +KI * +KE+KY\n"
+				 "P+00KA00KI00KY00FU00FU\n"
+				 "P-00KE00FU00FU00FU\n"
 				 "+\n"
-				 ).getInitialState();
+				 ).getInitialState(); 
     NumEffectState state(sstate);
-    // 65KYは離れたところからのdropなのでまだ打てない．
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
+    Move bestMove;
+    // +0052KIは普通のpinned
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove == Move(Position(5,2),GOLD,BLACK));
   }
   {
     SimpleState sstate=CsaString(
-				 "P1+RY-KY *  * -OU * -FU+UM-KY\n"
-				 "P2 * -KI *  * -KI * -KI *  * \n"
-				 "P3 * +KE-FU-KA-FU-FU *  *  * \n"
-				 "P4+OU *  *  * +KE *  * -FU-FU\n"
-				 "P5-FU * +FU-GI *  *  *  *  * \n"
-				 "P6 * +GI * -FU * +GI * +KI+FU\n"
-				 "P7+FU *  * +FU+FU+FU *  *  * \n"
-				 "P8 *  * -NK *  *  *  *  *  * \n"
-				 "P9+KY+KE *  *  *  * +FU * +KY\n"
-				 "P+00HI00GI\n"
-				 "P-00FU00FU00FU\n"
+				 "P1-KY-KE+RY-KI-OU-KI * -RY * \n"
+				 "P2 *  *  *  *  *  *  *  *  * \n"
+				 "P3-FU-FU-FU-FU *  *  *  * -FU\n"
+				 "P4 *  *  *  * +KE-KI-FU *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  * +FU+FU *  * -GI *  * \n"
+				 "P7+FU+FU *  * +GI * +KE * +FU\n"
+				 "P8 * +OU+KI+GI * -TO *  *  * \n"
+				 "P9+KY+KE *  *  *  *  *  * +KY\n"
+				 "P+00KA00KA\n"
+				 "P-00GI00KY00FU00FU00FU00FU00FU00FU\n"
 				 "+\n"
-				 ).getInitialState();
+				 ).getInitialState(); 
     NumEffectState state(sstate);
-    // +0071HIは離れたところからのdropなので打てない．
-    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop<BLACK>(state));
+    Move bestMove;
+    // +7162RYはpinned attackになっていない
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
-}
-/**
- * 足の短い利きのmoveでcheckmateをかける
- */
-void ImmediateCheckmateTest::testMoveShort()
-{
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-KE *  * -KI+HI-KI * -OU\n"
+				 "P2 *  *  *  *  *  * +UM-GI-HI\n"
+				 "P3-FU * -FU+TO+KE *  * -FU * \n"
+				 "P4 * -FU *  *  *  *  *  * -KY\n"
+				 "P5 *  *  *  * +FU+OU+FU+KI-FU\n"
+				 "P6 *  * +FU *  *  *  *  *  * \n"
+				 "P7+FU+FU *  *  *  *  * +FU * \n"
+				 "P8 *  *  *  * -UM *  *  *  * \n"
+				 "P9+KY+KE *  *  *  *  *  *  * \n"
+				 "P+00KI00GI00GI00KY00FU00FU00FU00FU00FU\n"
+				 "P-00GI00KE00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +0021KIはpinned attackになっていない
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1+NK *  *  * +UM *  * -KE-KY\n"
+				 "P2 *  * -GI *  *  * -KI+GI * \n"
+				 "P3 *  *  *  *  *  * -KY *  * \n"
+				 "P4 *  * -FU+FU * +KI-FU-OU-GI\n"
+				 "P5 *  *  *  * -FU *  * -FU-FU\n"
+				 "P6 * +FU+FU * +FU * +FU+KE * \n"
+				 "P7 *  * +OU *  *  *  *  *  * \n"
+				 "P8 *  *  *  * -KA *  *  *  * \n"
+				 "P9+KY *  *  *  * +HI *  * +KY\n"
+				 "P+00HI00KI00KE00FU00FU00FU00FU00FU\n"
+				 "P-00KI00GI00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +4434KI
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove == Move(Position(4,4),Position(3,4),GOLD,PAWN,false,BLACK));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  * -OU-GI * -KY\n"
+				 "P2 *  *  * +NK *  *  *  *  * \n"
+				 "P3 *  *  *  * -KI-FU+NK-FU * \n"
+				 "P4-FU * -FU *  *  *  * -KI-FU\n"
+				 "P5 *  *  * +KE-FU+FU-FU *  * \n"
+				 "P6+FU-HI+FU *  *  *  * +FU+FU\n"
+				 "P7 *  *  * -KA * +KI *  *  * \n"
+				 "P8 *  *  *  *  *  * +GI+OU * \n"
+				 "P9+KY *  *  *  * +KI *  * +KY\n"
+				 "P+00KA00GI00FU\n"
+				 "P-00HI00GI00KE00FU00FU00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +6553KE
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove == Move(Position(6,5),Position(5,3),KNIGHT,GOLD,false,BLACK));
+  }
   {
     SimpleState sstate=CsaString(
 				 "P1-KY-KE * -FU *  *  *  * -KY\n"
@@ -731,6 +526,92 @@ void ImmediateCheckmateTest::testMoveShort()
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
 }
+/**
+ * 本当は一手詰みなのにまだ扱えないパターン
+ */
+void ImmediateCheckmateTest::testChallenge()
+{
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-KE * +RY *  *  *  * -KY\n"
+				 "P2 *  *  *  *  *  * -GI *  * \n"
+				 "P3-FU-FU-FU *  *  * -GI * -FU\n"
+				 "P4 *  *  * +KI *  *  *  *  * \n"
+				 "P5 *  *  *  * -OU * -FU *  * \n"
+				 "P6 *  *  * -FU-UM-RY *  *  * \n"
+				 "P7+FU+FU+OU *  *  * +FU * +FU\n"
+				 "P8 *  * +KI+KI * -TO *  * +KA\n"
+				 "P9+KY+KE *  *  *  *  * +KE+KY\n"
+				 "P+00GI00KE00FU00FU00FU00FU\n"
+				 "P-00KI00GI00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +6454KI
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  *  * -KA * -KY\n"
+				 "P2 *  * -KI *  * -KE+NG *  * \n"
+				 "P3 *  *  * -FU-OU-FU-KE-FU * \n"
+				 "P4-FU * -FU *  *  *  *  * -FU\n"
+				 "P5 *  * +FU * -FU * -FU *  * \n"
+				 "P6 *  *  * +HI * +KE *  *  * \n"
+				 "P7+FU+FU * +FU+GI+FU+FU * +FU\n"
+				 "P8 *  * -NG * +KI *  *  *  * \n"
+				 "P9+KY *  *  * +OU * +KI-RY+KY\n"
+				 "P+00FU\n"
+				 "P-00KA00KI00GI00KE00FU00FU\n"
+				 "-\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // +2939RYは合駒なし
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU-FU-FU * -KI *  *  *  * \n"
+				 "P4-FU *  * -FU *  *  * -KA-FU\n"
+				 "P5 * +FU *  * +FU+UM+KI-FU * \n"
+				 "P6+FU * -RY * -GI+OU-FU *  * \n"
+				 "P7 *  *  *  *  *  * -NG * +FU\n"
+				 "P8 *  *  *  * +GI * +FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KI00KE00FU\n"
+				 "P-00KI00KE00KE00FU00FU00FU00FU00FU\n"
+				 "-\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // 05647NGはopen attack
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY *  * -KI+TO *  *  *  * \n"
+				 "P2 *  *  *  *  * -FU *  *  * \n"
+				 "P3 *  *  *  *  *  * +RY * -KY\n"
+				 "P4 *  * -OU-FU * +FU *  * -FU\n"
+				 "P5-FU * -FU *  *  *  *  *  * \n"
+				 "P6 *  *  * +FU *  *  *  *  * \n"
+				 "P7+FU-TO * +KI *  * +FU * +FU\n"
+				 "P8 * +GI+KI *  *  *  *  *  * \n"
+				 "P9+KY+OU+GI-GI *  *  * -RY+KY\n"
+				 "P+00KI00KE00KE00FU\n"
+				 "P-00KA00KA00GI00KE00KE00FU00FU00FU00FU00FU\n"
+				 "-\n"
+				 ).getInitialState(); 
+    NumEffectState state(sstate);
+    Move bestMove;
+    // -6978GIはpinnedだが初期状態ではdetectできない
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+  }
+}
 int state0Count;
 int state1Count;
 int stateCount;
@@ -762,11 +643,6 @@ template<bool onlyDrop>
 static bool isImmediateCheck(NumEffectState& state,Move const& move)
 {
   if(onlyDrop && move.from().isOnBoard()) return false;
-  if(onlyDrop &&
-     (move.ptype()==KNIGHT ? 
-      state.countEffect(alt(state.getTurn()),move.to())>0 :
-      state.countEffect(alt(state.getTurn()),move.to())>1))
-    return false;
   if(!move.from().isOnBoard() && move.ptype()==PAWN) return false;
   DoUndoMoveLock lock(state, move);
   if(noEscape(state))
@@ -788,6 +664,342 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
   }
   return false;
 }
+/**
+ * 打った駒が足の短い利きでcheckmateをかける
+ */
+void ImmediateCheckmateTest::testDropShort()
+{
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU-FU-FU * -KI *  *  *  * \n"
+				 "P4-FU *  * -FU *  * +UM-KA-FU\n"
+				 "P5 * +FU *  * +FU * +KI-FU * \n"
+				 "P6+FU * -RY * -GI+OU *  *  * \n"
+				 "P7 *  *  * +GI *  * -TO * +FU\n"
+				 "P8 *  *  *  *  * -GI+FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KI00KE00FU\n"
+				 "P-00KI00KE00KE00FU00FU00FU00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(3,6),GOLD,WHITE)));
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 * +TO *  * -HI *  * -KE-KY\n"
+				 "P2 *  *  *  *  *  * -KI *  * \n"
+				 "P3 *  *  * -GI * -KI * -FU * \n"
+				 "P4-OU+KY *  * -FU-GI *  * -FU\n"
+				 "P5-KA * -FU *  * -FU-FU+KE * \n"
+				 "P6 *  * +FU+KA+FU *  * +HI+FU\n"
+				 "P7-TO *  * +FU *  *  *  *  * \n"
+				 "P8 * -GI+OU * +KI+GI *  *  * \n"
+				 "P9 * -NY * +KI *  *  *  *  * \n"
+				 "P+00FU00FU00FU00FU\n"
+				 "P-00KE00KE00KY00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove) ||
+		   (std::cerr << bestMove << std::endl,0)
+		   );
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY *  *  *  *  *  *  * -KY\n"
+				 "P2 * -HI *  * +KI * -OU *  * \n"
+				 "P3-FU * -FU-FU *  *  * -FU * \n"
+				 "P4 *  *  *  *  * +UM-FU *  * \n"
+				 "P5 *  *  *  *  *  *  *  * -FU\n"
+				 "P6+FU * +FU *  * +KE+FU *  * \n"
+				 "P7 * +FU *  *  * +FU+KE+FU * \n"
+				 "P8 *  * +KI *  *  * +GI+OU * \n"
+				 "P9+KY+KE *  *  * +KI *  * +KY\n"
+				 "P+00KI00FU00FU\n"
+				 "P-00HI00KA00GI00GI00GI00KE00FU00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 22KI
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(2,2),GOLD,BLACK),bestMove);
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-KE *  *  *  *  *  * -KY\n"
+				 "P2 *  * -KI *  *  *  *  *  * \n"
+				 "P3 * -FU-GI * -FU-FU-OU *  * \n"
+				 "P4-FU *  * -FU *  * -FU-FU * \n"
+				 "P5 *  *  *  *  * +GI *  * -FU\n"
+				 "P6+FU * +KI+FU+KA *  * -UM * \n"
+				 "P7 *  * +KE * +FU+FU+FU * +FU\n"
+				 "P8 * -RY+GI *  * -HI *  *  * \n"
+				 "P9+KY *  * +KI+OU *  *  * +KY\n"
+				 "P-00KI00GI00KE00KE00FU00FU00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // -0049KI!!
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(4,9),GOLD,WHITE),bestMove);
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY-GI * +TO *  *  *  *  * \n"
+				 "P2-FU-OU-KI * -GI *  *  *  * \n"
+				 "P3 *  *  *  *  *  *  *  * -FU\n"
+				 "P4+FU-FU * +GI *  *  *  *  * \n"
+				 "P5 *  * -FU+KA *  * +FU *  * \n"
+				 "P6+OU *  *  *  * +FU *  *  * \n"
+				 "P7 * +FU *  *  * -RY-FU *  * \n"
+				 "P8 * +UM *  * -TO *  *  *  * \n"
+				 "P9+KY *  * +KI+KY-RY *  *  * \n"
+				 "P+00KI00KI00GI00KE00KY00FU00FU00FU00FU00FU\n"
+				 "P-00KE00KE00KE00FU00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 74KEは角をふさぐ
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY+RY *  *  *  *  * -KE-KY\n"
+				 "P2 *  * +TO *  * -KI-OU-KE * \n"
+				 "P3 *  *  *  *  * -KI-GI-FU * \n"
+				 "P4 *  * +GI * -FU-FU *  * -FU\n"
+				 "P5-FU *  * +FU *  *  *  *  * \n"
+				 "P6 *  *  *  * +FU+FU *  * +FU\n"
+				 "P7+FU-TO *  *  * +KI+GI+FU * \n"
+				 "P8 *  *  * -UM-TO+KI+OU *  * \n"
+				 "P9+KY-UM *  *  *  *  * +KE+KY\n"
+				 "P+00HI00KE00FU00FU00FU\n"
+				 "P-00GI00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 31HI
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(3,1),ROOK,BLACK),bestMove);
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY+HI *  *  * -KI * -KE * \n"
+				 "P2 *  *  *  *  * -GI-OU *  * \n"
+				 "P3-FU *  * +TO-FU-GI * -FU * \n"
+				 "P4 *  *  *  *  * -FU-FU *  * \n"
+				 "P5 *  * -TO * +KI *  *  *  * \n"
+				 "P6 *  *  *  *  *  * -RY *  * \n"
+				 "P7 * +FU * -KY * +FU+FU-NK * \n"
+				 "P8 *  *  *  * +FU+GI-KI *  * \n"
+				 "P9 *  *  * +KA+OU * +KI *  * \n"
+				 "P+00GI00KY00FU00FU00FU00FU00FU\n"
+				 "P-00KA00KE00KE00KY00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 68KA
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(6,8),BISHOP,WHITE),bestMove);
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY+NG *  *  *  *  *  * +UM\n"
+				 "P2 *  *  *  *  *  *  *  * -KY\n"
+				 "P3 * -OU-FU *  *  *  *  *  * \n"
+				 "P4-FU * -GI * -KI *  * -FU-FU\n"
+				 "P5 * +KE * -FU *  *  * +KE * \n"
+				 "P6+FU+OU *  * +FU+FU *  * +FU\n"
+				 "P7 *  *  *  * +GI *  *  *  * \n"
+				 "P8 *  *  *  *  *  *  * +HI * \n"
+				 "P9+KY *  * -UM *  *  *  * +KY\n"
+				 "P+00HI00KI00KI00GI00KE00FU00FU00FU00FU00FU00FU00FU\n"
+				 "P-00KI00KE00FU00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 82HI
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT_EQUAL(Move(Position(8,2),ROOK,BLACK),bestMove);
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY+UM+RY+HI *  * -KI * -KY\n"
+				 "P2 *  *  *  *  *  * -KI *  * \n"
+				 "P3 *  *  * -FU * -KI-KE * -OU\n"
+				 "P4-FU *  *  *  *  * +FU+KY-FU\n"
+				 "P5 * -FU * +FU * -FU *  *  * \n"
+				 "P6+FU *  *  * +FU *  * +FU+FU\n"
+				 "P7 * +FU *  *  * +FU+OU *  * \n"
+				 "P8 *  * +FU *  *  *  *  * -UM\n"
+				 "P9 *  *  *  *  * -NG-GI+KE * \n"
+				 "P+00GI00GI00KE00KY00FU00FU00FU00FU\n"
+				 "P-00KI00KE\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 27金は46への馬の利きをふさぐ
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state));
+  }
+
+  {
+    SimpleState sstate=CsaString(
+				 "P1-KY+HI *  *  * -KI * -KE * \n"
+				 "P2 *  * +TO *  * -GI-OU *  * \n"
+				 "P3-FU *  *  * -FU-GI * -FU * \n"
+				 "P4 *  *  *  *  * -FU-FU *  * \n"
+				 "P5 *  * -TO * +KI *  *  *  * \n"
+				 "P6 *  *  * -RY *  *  *  *  * \n"
+				 "P7 * +FU *  *  * +FU+FU-NK * \n"
+				 "P8 *  *  *  * +FU+GI-KI *  * \n"
+				 "P9 *  *  *  * +OU * +KI *  * \n"
+				 "P+00KA00GI00KY00FU00FU00FU00FU00FU\n"
+				 "P-00KA00KE00KE00KY00KY00FU00FU\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 67桂は68,69への龍の利きをふさぐ
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 * +NY *  *  *  *  * -KE-KY\n"
+				 "P2 *  *  *  * -FU-KI-OU *  * \n"
+				 "P3 * +HI *  *  *  *  * -FU-FU\n"
+				 "P4 *  *  * -FU+FU-FU-FU *  * \n"
+				 "P5+HI+FU+FU * -KE *  *  *  * \n"
+				 "P6 *  * -KY+GI *  *  *  *  * \n"
+				 "P7-GI+OU *  *  * +FU+FU+FU+FU\n"
+				 "P8 *  *  *  *  *  *  *  *  * \n"
+				 "P9 *  *  *  *  *  *  * +KE+KY\n"
+				 "P+00KA00KA00KI00KI00GI00GI00KE00FU00FU00FU00FU00FU\n"
+				 "P-00KI\n"
+				 "-\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 *  *  *  *  *  *  * -OU * \n"
+				 "P2 *  *  *  *  *  *  *  *  * \n"
+				 "P3 *  *  *  *  *  *  * +TO * \n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7 *  *  *  *  *  *  *  *  * \n"
+				 "P8 *  *  *  *  *  *  *  *  * \n"
+				 "P9 *  * +OU *  *  *  *  *  * \n"
+				 "P+00KI\n"
+				 "P-00AL\n"
+				 "+\n").getInitialState();
+    NumEffectState state(sstate);
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 *  *  *  *  *  * -FU-OU-FU\n"
+				 "P2 *  *  *  *  *  *  *  *  * \n"
+				 "P3 *  *  *  *  *  *  * +TO-KE\n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7 *  *  *  *  *  *  *  *  * \n"
+				 "P8 *  *  *  *  *  *  *  *  * \n"
+				 "P9 *  * +OU *  *  *  *  *  * \n"
+				 "P+00KE\n"
+				 "P-00AL\n"
+				 "+\n").getInitialState();
+    NumEffectState state(sstate);
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 *  *  *  *  *  *  *  *  * \n"
+				 "P2 *  *  *  *  *  *  * -OU * \n"
+				 "P3 *  *  *  *  *  *  *  *  * \n"
+				 "P4 *  *  *  *  *  *  * +TO * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7 *  *  *  *  *  *  *  *  * \n"
+				 "P8 *  *  *  *  *  *  *  *  * \n"
+				 "P9 *  * +OU *  *  *  *  *  * \n"
+				 "P+00KI\n"
+				 "P-00AL\n"
+				 "+\n").getInitialState();
+    NumEffectState state(sstate);
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 *  *  *  *  *  *  * -OU-FU\n"
+				 "P2 *  *  *  *  *  *  *  *  * \n"
+				 "P3 *  *  *  *  *  *  * +TO-KE\n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7 *  *  *  *  *  *  *  *  * \n"
+				 "P8 *  *  *  *  *  *  *  *  * \n"
+				 "P9 *  * +OU *  *  *  *  *  * \n"
+				 "P+00KE\n"
+				 "P-00AL\n"
+				 "+\n").getInitialState();
+    NumEffectState state(sstate);
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1 *  *  * +UM *  *  *  *  * \n"
+				 "P2+GI *  * -KE-KY *  *  * -UM\n"
+				 "P3-FU+TO * -OU-FU+GI-KE *  * \n"
+				 "P4 *  * -FU *  *  *  * -FU * \n"
+				 "P5 *  *  *  * +KY *  * -RY * \n"
+				 "P6 * -HI * -FU *  *  *  *  * \n"
+				 "P7+FU * +FU-KI * +FU *  * -NK\n"
+				 "P8 *  *  *  *  * +GI *  *  * \n"
+				 "P9+KY+KE+KI+OU+KI *  *  *  * \n"
+				 "P+00KI00GI00KY00FU00FU00FU00FU00FU00FU\n"
+				 "P-00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // 65KYは離れたところからのdropなのでまだ打てない．
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+  {
+    SimpleState sstate=CsaString(
+				 "P1+RY-KY *  * -OU * -FU+UM-KY\n"
+				 "P2 * -KI *  * -KI * -KI *  * \n"
+				 "P3 * +KE-FU-KA-FU-FU *  *  * \n"
+				 "P4+OU *  *  * +KE *  * -FU-FU\n"
+				 "P5-FU * +FU-GI *  *  *  *  * \n"
+				 "P6 * +GI * -FU * +GI * +KI+FU\n"
+				 "P7+FU *  * +FU+FU+FU *  *  * \n"
+				 "P8 *  * -NK *  *  *  *  *  * \n"
+				 "P9+KY+KE *  *  *  * +FU * +KY\n"
+				 "P+00HI00GI\n"
+				 "P-00FU00FU00FU\n"
+				 "+\n"
+				 ).getInitialState();
+    NumEffectState state(sstate);
+    // +0071HIは離れたところからのdropなので打てない．
+    CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
+  }
+}
+
 typedef Searcher::table_t table_t;
 table_t btable(BLACK);
 table_t wtable(WHITE);
@@ -880,13 +1092,15 @@ static void level1(NumEffectState &state)
 	if(hasImmediateCheck<true>(state,bestMove1)){
 	  immediateDrop++;
 	  Move bestMove;
-	  if(!ImmediateCheckmate::hasCheckmateDrop(state.getTurn(),state,bestMove)){
+	  if(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove)){
 	    if(!isShortTest)
 	      std::cerr << std::endl << bestMove1 << std::endl << 
 		state << std::endl;
 	  }
 	  else{
-	    CPPUNIT_ASSERT(isImmediateCheck<true>(state,bestMove));
+	    CPPUNIT_ASSERT(isImmediateCheck<false>(state,bestMove) ||
+			   (std::cerr << state << std::endl << bestMove << std::endl,0)
+			   );
 	    answerCount++;
 	  }
 	}
@@ -907,7 +1121,7 @@ static void level1(NumEffectState &state)
       }
       else{
 	Move bestMove;
-	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateDrop(state.getTurn(),state,bestMove) ||
+	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove) ||
 		       (std::cerr << std::endl << bestMove << std::endl << state << std::endl,0)
 		       );
 	CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove(state.getTurn(),state,bestMove) ||

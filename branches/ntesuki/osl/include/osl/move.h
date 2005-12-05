@@ -19,6 +19,7 @@ namespace osl
   /**
    * 圧縮していない moveの表現 .
    * - invalid: isInvalid 以外の演算はできない
+   * - declare_win: isInvalid 以外の演算はできない
    * - pass: from, to, ptype, oldPtype はとれる．player()はとれない．
    * 
    * Pieceとpromotepをそろえる 
@@ -37,7 +38,10 @@ namespace osl
     explicit Move(int value) : move(value)
     {
     }
-    enum { INVALID_VALUE = 1, BLACK_PASS = 0, WHITE_PASS = (-1)<<28 };
+    enum { 
+      INVALID_VALUE = 1, DECLARE_WIN = 2,
+      BLACK_PASS = 0, WHITE_PASS = (-1)<<28, 
+    };
   public:
     int intValue() const { return move; }
     /** 一局面辺りの合法手の最大値 
@@ -68,6 +72,7 @@ namespace osl
     static const Move makeDirect(int value) { return Move(value); }
     static const Move PASS(Player P) { return Move(P<<28); }
     static const Move INVALID() { return Move(INVALID_VALUE); }
+    static const Move DeclareWin() { return Move(DECLARE_WIN); }
     /**
      * 移動
      */
@@ -169,7 +174,10 @@ namespace osl
     }
 
     bool isValid() const;
-    bool isInvalid() const { return move == INVALID_VALUE; }
+    /** state に apply 可能でない場合にtrue */
+    bool isInvalid() const { 
+      return static_cast<unsigned int>(move-1) < DECLARE_WIN; 
+    }
     bool isValidOrPass() const { return isPass() || isValid(); }
   };
 

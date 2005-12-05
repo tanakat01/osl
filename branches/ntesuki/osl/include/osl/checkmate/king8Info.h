@@ -28,6 +28,8 @@ namespace osl
       }
 
       template<Player P>
+      static const King8Info make(NumEffectState const& state,Position king,PieceMask pinned);
+      template<Player P>
       static const King8Info make(NumEffectState const& state,Position king);
       /** alt(attack) のking について計算 */
       static const King8Info make(Player attack, NumEffectState const& state);
@@ -70,7 +72,7 @@ namespace osl
        * @param target - alt(P)の玉があるpotision
        */
       template<Player P,Direction Dir>
-      static unsigned int hasEffectMask(NumEffectState const& state,Position target);
+      static unsigned int hasEffectMask(NumEffectState const& state,Position target,PieceMask pinned);
     };
 
     std::ostream& operator<<(std::ostream&, King8Info);

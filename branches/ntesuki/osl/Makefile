@@ -17,8 +17,10 @@ prof :
 #	gprof ./test/mtdfTest > ./mtdfTest.prof
 clean:
 	$(MAKE) -C lib clean
+	$(MAKE) -C release clean
 	$(MAKE) -C test clean
 	$(MAKE) -C sample clean
+	$(MAKE) -C doc clean
 
 tags:
 	-rm TAGS

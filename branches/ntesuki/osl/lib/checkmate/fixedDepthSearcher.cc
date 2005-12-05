@@ -2,7 +2,6 @@
  */
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
-#include "osl/move_generator/addEffect.tcc"
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::FixedDepthSearcher::

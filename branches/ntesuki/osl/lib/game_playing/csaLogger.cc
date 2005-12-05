@@ -102,6 +102,14 @@ CsaLogger::endByRepetition(const Sennichite& result)
 }
 
 void osl::game_playing::
+CsaLogger::endByDeclaration(Player declarer)
+{
+  output << "%KACHI" << std::endl;
+  output << "'declared by " << declarer << std::endl << std::flush;
+  writeCurrentDate();
+}
+
+void osl::game_playing::
 CsaLogger::writeWinner(Player winner)
 {
   output << "'" << winner << " win" << std::endl << std::flush;

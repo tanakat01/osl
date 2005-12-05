@@ -19,6 +19,7 @@ namespace osl
     DEF_CATEGORY_TABLE(FixedValueTable, AnchorPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, MoveSaGWithPawn);
     DEF_CATEGORY_TABLE(FixedValueTable, PawnStopBishopEffect);
+    DEF_CATEGORY_TABLE(FixedValueTable, PawnOnLance);
   }
 }
 

@@ -4,7 +4,6 @@
 #include "osl/effect_util/effectUtil.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
-#include <iostream>
 
 namespace osl
 {
@@ -38,17 +37,17 @@ struct osl::effect_util::EffectUtil::SelectMostValuable
 {
   const SimpleState& state;
   Player target;
-  Position moveFrom;
+  Position move_from;
   Piece result;
-  int resultValue;
+  int result_value;
   SelectMostValuable(const SimpleState& s, Player t, Position f) 
-    : state(s), target(t), moveFrom(f),
-      result(Piece::EMPTY()), resultValue(0)
+    : state(s), target(t), move_from(f),
+      result(Piece::EMPTY()), result_value(0)
   {
   }
   void operator()(Position pos)
   {
-    if (pos == moveFrom)
+    if (pos == move_from)
       return;
     const Piece cur = state.getPieceOnBoard(pos);
     assert(cur.isPiece());
@@ -58,10 +57,10 @@ struct osl::effect_util::EffectUtil::SelectMostValuable
       const int curValue 
 	= eval::Ptype_Eval_Table.captureValue(newPtypeO(WHITE,ptype));
       assert(curValue > 0);
-      if ((ptype != KING) && (curValue > resultValue))
+      if ((ptype != KING) && (curValue > result_value))
       {
 	result = cur;
-	resultValue = curValue;
+	result_value = curValue;
       }
     }
   }
@@ -80,19 +79,19 @@ struct osl::effect_util::EffectUtil::SelectMostValuableN
 {
   const SimpleState& state;
   Player target;
-  Position moveFrom;
+  Position move_from;
   CArray<Piece,N>& result;
-  CArray<int,N> resultValue;
+  CArray<int,N> result_value;
   SelectMostValuableN(const SimpleState& s, Player t, Position f,
 		      CArray<Piece,N>& out)
-    : state(s), target(t), moveFrom(f), result(out)
+    : state(s), target(t), move_from(f), result(out)
   {
     result.fill(Piece::EMPTY());
-    resultValue.fill(0);
+    result_value.fill(0);
   }
   void operator()(Position pos)
   {
-    if (pos == moveFrom)
+    if (pos == move_from)
       return;
     const Piece cur = state.getPieceOnBoard(pos);
     assert(cur.isPiece());
@@ -106,15 +105,15 @@ struct osl::effect_util::EffectUtil::SelectMostValuableN
 	return;
       for (int i=0; i<N; ++i)
       {
-	if (curValue > resultValue[i])
+	if (curValue > result_value[i])
 	{
 	  for (int j=i; j+1<N; ++j)
 	  {
 	    result[j+1] = result[j];
-	    resultValue[j+1] = resultValue[j];
+	    result_value[j+1] = result_value[j];
 	  }
 	  result[i] = cur;
-	  resultValue[i] = curValue;
+	  result_value[i] = curValue;
 	  return;
 	}
       }
@@ -128,6 +127,66 @@ mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state,
 {
   SelectMostValuableN<2> selector(state, target, m.from(), out);
   forEachEffectPieceOfMove(state, m, selector);
+}
+
+struct osl::effect_util::EffectUtil::FindThreat
+{
+  const NumEffectState& state;
+  Player target;
+  int attacker_value;
+  PieceVector& supported, & unsupported;
+  FindThreat(const NumEffectState& st, Player t, int a,
+	     PieceVector& s, PieceVector& u)
+    : state(st), target(t), attacker_value(a), supported(s), unsupported(u)
+  {
+  }
+  void operator()(Position pos)
+  {
+    const Piece cur = state.getPieceOnBoard(pos);
+    assert(cur.isPiece());
+    if (cur.owner() != target)
+      return;
+    if (state.hasEffectBy(target, pos))
+    {
+      if (abs(eval::PieceEval::captureValue(cur.ptypeO()))
+	  > attacker_value)
+	supported.push_back(cur);
+    }
+    else
+    {
+      unsupported.push_back(cur);
+    }
+  }
+};
+
+void osl::EffectUtil::
+findThreat(const NumEffectState& state, Position position,
+	   PtypeO ptypeo, PieceVector& out)
+{
+  PieceVector supported, unsupported;
+  const int attacker_value = abs(eval::PieceEval::captureValue(ptypeo));
+  FindThreat f(state, alt(getOwner(ptypeo)), attacker_value, 
+	       supported, unsupported);
+  forEachEffectOfPtypeO<NumEffectState, FindThreat, false>
+    (state, position, ptypeo, f);
+
+  unsupported.sortByPtype();
+  supported.sortByPtype();
+  PieceVector::iterator u=unsupported.begin(), s=supported.begin();
+
+  if (u!=unsupported.end())
+  {
+    while ((s!=supported.end()) 
+	   && ((abs(eval::PieceEval::captureValue(s->ptypeO()))
+		- attacker_value)
+	       > abs(eval::PieceEval::captureValue(u->ptypeO()))))
+    {
+      out.push_back(*s);
+      ++s;
+    }
+  }
+  out.push_back(u, unsupported.end());
+  out.push_back(s, supported.end());
 }
 
 // ;;; Local Variables:
