@@ -364,21 +364,6 @@ setProofPieces(int pass_left,
       if (!state->hasPieceOnStand(O, ptype))
       {
 	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
-	if (diff < 0)
-	{
-	  for (NtesukiMoveList::iterator move_it = moves.begin();
-	       move_it != moves.end(); move_it++)
-	  {
-	    const PdNtesukiRecord* record_child = move_it->getRecord();
-	    if (!record_child)
-	    {
-	      continue;
-	    }
-	    
-	    ntesuki_assert(record_child);
-	    PieceStand proof_pieces_child = record_child->getPDPiecesSlow(O, pass_left);
-	  }
-	}
 	ntesuki_assert(diff >= 0);
 	if (diff) proof_pieces.add(ptype, diff);
       }
