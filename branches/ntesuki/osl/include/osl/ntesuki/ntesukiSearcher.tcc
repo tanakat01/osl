@@ -1553,7 +1553,7 @@ search()
     if (verbose)
     {
       std::cerr << table.size() << "/" << node_count << "\n";
-
+      std::cerr << "pass limit\t" << passLimit << "...";
     }
 
     result = ProofDisproof();
@@ -1567,13 +1567,13 @@ search()
       {
 	attack<attacker>(record, NULL, NULL, proof_limit, disproof_limit,
 			 passLimit, 0, 0);
-	if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
+	//if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
 	if (node_count > read_node_limit || *stop_flag)
 	{
 	  if (verbose) std::cerr << "Limit Reached" << std::endl;
 	  return NtesukiNotFound;
 	}
-	if (verbose) std::cerr << result << "\n";
+	//if (verbose) std::cerr << result << "\n";
 	proof_limit = GRAIN + result.proof() - result.proof() % GRAIN;
 	disproof_limit = GRAIN + result.disproof() - result.disproof() % GRAIN;
       }

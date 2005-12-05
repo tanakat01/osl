@@ -320,7 +320,8 @@ defenseForProof(PdNtesukiRecord* record,
     {
       result = ProofDisproof::NoEscape();
       TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+      record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+				  NULL, &state);
       CATCH_DFPN;
       RETURN;
     }
@@ -431,7 +432,7 @@ defenseForProof(PdNtesukiRecord* record,
   }
   else
   {
-    record->setResult<attacker>(pass_left, result, NULL, NULL, true);
+    record->setResult<attacker>(pass_left, result, NULL, NULL, true, NULL, &state);
   }
   RETURN;
 }

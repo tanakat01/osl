@@ -304,16 +304,20 @@ namespace osl
 	 << "visited:\t"  << record.isVisited() << "\n"
 	 << record.key << "\n";
       
-      os << "\tMOVE_B\tVALUE_B\tD_B\tMOVE_W\tVALUE_W\tD_W\n";
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
-	os << i << "\tmove("
+	os << i << " B\tmove("
 	   << record.getBestMove<BLACK>(i) << ")\t"
-	   << record.getValue<BLACK>(i) << "\t"
-	   << record.getDominator<BLACK>(i) << "\tmove("
+	   << record.getValue<BLACK>(i) << "\tdom("
+	   << record.getDominator<BLACK>(i) << ")\t"
+	   << record.getPDPieces<BLACK>(i)
+	   << "\n"
+	   << i << " W\tmove("
 	   << record.getBestMove<WHITE>(i) << ")\t"
-	   << record.getValue<WHITE>(i) << "\t"
-	   << record.getDominator<WHITE>(i) << "\n";
+	   << record.getValue<WHITE>(i) << "\tdom("
+	   << record.getDominator<WHITE>(i) << ")\t"
+	   << record.getPDPieces<WHITE>(i)
+	   << "\n";
       }
       return os;
     }

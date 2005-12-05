@@ -33,9 +33,14 @@ propagate_proof(int pass_left)
 			 getBestMove<P>(pass_left), this, false,
 			 &ps);
 	CATCH_DFPN;
-	return;
       }
-      assert(it->getValue<P>(pass_left).isCheckmateSuccess());
+      else
+      {
+	if (!it->getValue<P>(pass_left).isCheckmateSuccess())
+	{
+	  ntesuki_assert(false);
+	}
+      }
     }
   }
 }
@@ -58,9 +63,14 @@ propagate_disproof(int pass_left)
 			 getBestMove<P>(pass_left), this, false,
 			 &ps);
 	CATCH_DFPN;
-	return;
       }
-      assert(it->getValue<P>(pass_left).isCheckmateFail());
+      else
+      {
+	if (!it->getValue<P>(pass_left).isCheckmateFail())
+	{
+	  ntesuki_assert(false);
+	}
+      }
     }
   }
 }
@@ -302,7 +312,7 @@ setProofPieces(int pass_left,
 
     const PdNtesukiRecord* record_child = m->getRecord();
     ntesuki_assert(record_child);
-    proof_pieces = record_child->getPDPiecesSlow(turn(), pass_left);
+    proof_pieces = record_child->getPDPieces<P>(pass_left);
 
     if (m->isDrop())
     {
@@ -340,7 +350,7 @@ setProofPieces(int pass_left,
       }
 
       ntesuki_assert(record_child);
-      PieceStand proof_pieces_child = record_child->getPDPieces<O>(pass_left);
+      PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
 
       proof_pieces = proof_pieces.max(proof_pieces_child);
     }
