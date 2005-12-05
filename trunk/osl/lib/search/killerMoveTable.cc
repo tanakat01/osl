@@ -5,6 +5,7 @@
 osl::search::
 KillerMoveTable::KillerMoveTable()
 {
+  clear();
 }
 
 osl::search::
