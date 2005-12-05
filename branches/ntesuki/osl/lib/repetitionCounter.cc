@@ -9,7 +9,7 @@
 #include "osl/stl/hash_map.h"
 #include <iostream>
 
-#if __GNUC__ < 4 && defined(USE_GPL_POOL_ALLOCATOR)
+#if (__GNUC__ < 3 || (__GNUC__ ==3 && __GNUC_MINOR__ < 4) ) && defined(USE_GPL_POOL_ALLOCATOR)
 template class osl::__gnu_cxx::__pool_alloc<true,0>;
 #endif
 
