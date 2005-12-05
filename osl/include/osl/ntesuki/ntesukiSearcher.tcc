@@ -22,7 +22,7 @@ using namespace osl::ntesuki;
  */
 #define DUAL_LAMBDA
 #define PASS_SIMULATION
-#define PASS_ON_ATTACK
+//#define PASS_ON_ATTACK
 #define DELAY_CHECK_DEFENSE
 #define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
@@ -274,9 +274,6 @@ removeSlowAttack(PdNtesukiRecord* record,
     return;
   } 
 
-  const unsigned int read_node_limit_orig = read_node_limit;
-  read_node_limit = node_count + 500;
-    
 #ifdef ISSHOGI_PROPAGATE_ORACLE_DEFENSE
   if (oracle_defense &&
       !record->hasTriedPropagatedOracle<attacker>(pass_left))
@@ -318,7 +315,6 @@ removeSlowAttack(PdNtesukiRecord* record,
   TRY_DFPN;
   ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
   CATCH_DFPN;
-  read_node_limit = read_node_limit_orig;
   RETURN_ON_STOP;
   
   result = record_pass->getValue<defender>(pass_left - 1);
@@ -550,9 +546,11 @@ attack(PdNtesukiRecord* record,
       unsigned int disproof = move.h_disproof;
 
       bool is_old = false;
+      bool is_ntesuki = false;
       PdNtesukiRecord *record_child = table.findWithMove(record, move);
       if (record_child)
       {
+	is_ntesuki = record_child->isNtesuki<attacker>(pass_left);
 	assert(move.getRecord());
 	if (record_child->isVisited())
 	{
@@ -697,7 +695,7 @@ attack(PdNtesukiRecord* record,
     if ((proof_limit <= proof_child) ||
 	(disproof_limit <= sum_disproof))
     {
-      assert(!result.isFinal());
+      ntesuki_assert(!result.isFinal());
       RETURN;
     }
 
@@ -811,17 +809,6 @@ verifyNtesuki(PdNtesukiRecord* record,
   {
     return false;
   }
-#ifdef DELAY_SLOW_NTESUKI
-  unsigned int nodes_to_read_for_pass =
-    record->getNtesukiReadLimit<attacker>(pass_left) -
-    record_pass->getNodesRead<attacker>(pass_left - 1);
-    
-  if (nodes_to_read_for_pass < 0)
-  {
-    record->nextNtesukiReadLimit<attacker>(pass_left);
-    return false;
-  }
-#endif
 
   assert(!result.isFinal());
   DefenseHelper<NtesukiSearcher, P> helper(this, record_pass, NULL, NULL,
@@ -960,6 +947,8 @@ defense(PdNtesukiRecord* record,
     result = record->getValue<attacker>(pass_left);
     RETURN;
   }
+  /* For handling loops
+   */
   result = ProofDisproof(proof_limit, disproof_limit);
   TRY_DFPN;
   record->setResult<attacker>(pass_left, result, NULL, NULL, false);
@@ -1280,13 +1269,13 @@ defense(PdNtesukiRecord* record,
       record->distance = min_old_child_age;
     }
 
+    result = ProofDisproof(sum_proof, disproof_child);
+    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
+
     if ((disproof_limit <= disproof_child) ||
 	(proof_limit <= sum_proof))
     {
-      result = ProofDisproof(sum_proof, disproof_child);
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-      CATCH_DFPN;
+      ntesuki_assert(!result.isFinal());
       RETURN;
     }
 
@@ -1559,21 +1548,21 @@ search()
     result = ProofDisproof();
     if (attacker == state.getTurn())
     {
-      static const int GRAIN = 10000;
+      static const int GRAIN = 100;
       unsigned int proof_limit = GRAIN, disproof_limit = GRAIN;
 
-      if (verbose) std::cerr << "start\t" << passLimit << "\n";
+      //if (verbose) std::cerr << "start\t" << passLimit << "\n";
       while (!result.isFinal())
       {
 	attack<attacker>(record, NULL, NULL, proof_limit, disproof_limit,
 			 passLimit, 0, 0);
-	//if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
+	if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
 	if (node_count > read_node_limit || *stop_flag)
 	{
 	  if (verbose) std::cerr << "Limit Reached" << std::endl;
 	  return NtesukiNotFound;
 	}
-	//if (verbose) std::cerr << result << "\n";
+	if (verbose) std::cerr << result << "\n";
 	proof_limit = GRAIN + result.proof() - result.proof() % GRAIN;
 	disproof_limit = GRAIN + result.disproof() - result.disproof() % GRAIN;
       }

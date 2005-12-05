@@ -232,7 +232,7 @@ setUpDefenseNode(NumEffectState& state,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
-    if (!move_it->isCheck()) move_it->setCEstimates(100, 100);
+    if (!move_it->isCheck()) move_it->setCEstimates(2, 0);
 #ifdef DELAY_INTERPOSE
     const Position from = move.from();
     const Position to = move.to();
