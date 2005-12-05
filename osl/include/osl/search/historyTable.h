@@ -16,19 +16,24 @@ namespace osl
     {
       class Table;
       boost::scoped_ptr<Table> table;
+      static const int maximum_logp = 2000;
     public:
       HistoryTable();
       ~HistoryTable();
       void clear();
 
+      HistoryTable& operator=(const HistoryTable&);
+
       void setMove(int depth_left, Move best_move);
-      void getMoves(MoveLogProbVector& moves) const;
+      void getMoves(const NumEffectState&, MoveLogProbVector& moves) const;
+
       /** @return 2000 if not found */
       int logp(Move) const;
       static int logp(double);
       void dump(std::ostream&) const;
     };
   } // namespace search
+  using search::HistoryTable;
 } // namespace osl
 
 #endif /* OSL_SEARCH_HISTORYTABLE_H */

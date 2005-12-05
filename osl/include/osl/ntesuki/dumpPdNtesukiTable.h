@@ -6,10 +6,10 @@
 #include "osl/stl/hash_set.h"
 #include <iostream>
 /*
- * Table $B$NCf?H$r=PNO$9$k$?$a$N4X?t(B
+ * Table ¤ÎÃæ¿È¤ò½ÐÎÏ¤¹¤ë¤¿¤á¤Î´Ø¿ô
  *
- *  $BK\Mh$O$3$3$i$"$?$j$O0l$D$N%F%s%W%l!<%H%/%i%9$K$^$H$a$?>e$G!"(B
- *  $B%F%s%W%l!<%H0z?t$G(B table_t $B$d(B state_t $B$rEO$;$k$h$&$K$9$k$Y$-(B
+ *  ËÜÍè¤Ï¤³¤³¤é¤¢¤¿¤ê¤Ï°ì¤Ä¤Î¥Æ¥ó¥×¥ì¡¼¥È¥¯¥é¥¹¤Ë¤Þ¤È¤á¤¿¾å¤Ç¡¢
+ *  ¥Æ¥ó¥×¥ì¡¼¥È°ú¿ô¤Ç table_t ¤ä state_t ¤òÅÏ¤»¤ë¤è¤¦¤Ë¤¹¤ë¤Ù¤­
  */
 
 namespace osl
@@ -63,7 +63,7 @@ namespace osl
 		 bool is_attack);
 
       /**
-       * $B967bB&$N%N!<%I$N=hM}(B
+       * ¹¶·âÂ¦¤Î¥Î¡¼¥É¤Î½èÍý
        */
       void
       attack (int min_ntesuki,
@@ -73,7 +73,7 @@ namespace osl
 	      const NtesukiMove& last_move,
 	      int depth_left);
       /**
-       * $BKI8fB&$N%N!<%I$N=hM}(B
+       * ËÉ¸æÂ¦¤Î¥Î¡¼¥É¤Î½èÍý
        */
       void
       defense(int min_ntesuki,

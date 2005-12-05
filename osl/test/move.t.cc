@@ -10,6 +10,7 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(MoveTest);
   CPPUNIT_TEST(testPass);
   CPPUNIT_TEST(testValid);
+  CPPUNIT_TEST(testDeclareWin);
   CPPUNIT_TEST(testNormal);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -55,6 +56,11 @@ public:
     CPPUNIT_ASSERT(pass_white.isPass());
     CPPUNIT_ASSERT(! pass_white.isNormal());
     CPPUNIT_ASSERT(! pass_white.isInvalid());
+  }
+  void testDeclareWin()
+  {
+    CPPUNIT_ASSERT(Move::DeclareWin().isInvalid());
+    CPPUNIT_ASSERT(! Move::DeclareWin().isNormal());
   }
 };
 

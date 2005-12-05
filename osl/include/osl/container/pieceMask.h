@@ -86,6 +86,14 @@ namespace osl
 		       m1.getMask(1)|m2.getMask(1));
 #endif
   }
+  // TODO: PieceMask32 §» PieceMask64 §À ¨Œ•
+  inline const PieceMask operator~(const PieceMask &m1) {
+#if OSL_WORDSIZE == 64
+    return PieceMask64(~m1.getMask(0));
+#elif OSL_WORDSIZE == 32
+    return PieceMask32(~m1.getMask(0),~m1.getMask(1));
+#endif
+  }
 
   inline bool operator==(const PieceMask &m1, const PieceMask &m2){
     return m1.getMask(0)==m2.getMask(0) && m1.getMask(1)==m2.getMask(1);

@@ -6,6 +6,7 @@
 osl::search::
 BigramKillerMove::BigramKillerMove()
 {
+  clear();
 }
 
 osl::search::

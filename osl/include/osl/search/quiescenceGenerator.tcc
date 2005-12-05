@@ -9,6 +9,7 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/effect_util/shadowEffect.h"
 #include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/effectUtil.h"
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 
@@ -446,9 +447,7 @@ escapeFromLastMoveOtherThanPawn(const NumEffectState& state, Move last_move,
 
   PieceVector targets;
   const Position from = last_move.to();
-  // TODO: use direct efect instead, 多くはsafedropで飛車と角
-  effect_util::UnblockableEffect::findAndSort
-    (state, last_move.ptypeO(), from, targets);
+  EffectUtil::findThreat(state, from, last_move.ptypeO(), targets);
   if (targets.empty())
     return;
   assert(targets[0].ptype() != KING);

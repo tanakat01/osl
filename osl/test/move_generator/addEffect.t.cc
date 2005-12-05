@@ -28,6 +28,8 @@ class AddEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testOpen);
+  CPPUNIT_TEST(testAdditional);
+  CPPUNIT_TEST(testShadow);
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST_SUITE_END();
 private:
@@ -41,6 +43,8 @@ public:
   void testMove();
   void testDrop();
   void testOpen();
+  void testAdditional();
+  void testShadow();
   void testMoveMember();
 };
 
@@ -90,6 +94,28 @@ void AddEffectTest::testShort()
 
 void AddEffectTest::testLong()
 {
+  {
+    NumEffectState state(CsaString(
+				   "P1 *  *  *  * +HI *  * -KE-KY\n"
+				   "P2 *  *  *  *  *  *  *  *  * \n"
+				   "P3 * +NK * +TO *  * -KI-FU * \n"
+				   "P4+OU+GI *  *  *  * -FU * -FU\n"
+				   "P5-FU *  *  *  * -KI-KY-RY * \n"
+				   "P6 *  *  *  * +FU+GI * -KY-OU\n"
+				   "P7+FU-UM *  * +KI+GI *  *  * \n"
+				   "P8 *  *  *  *  *  *  *  * -KI\n"
+				   "P9 *  *  *  *  *  *  *  *  * \n"
+				   "P+00GI00FU00FU\n"
+				   "P-00KA00KE00KE00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+				   "-\n"
+				   ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(WHITE,state,Position(3,7),store);
+    CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,5),Position(3,5),PROOK,LANCE,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
   MoveVector moves;
   move_action::Store store(moves);
   NumEffectState state(this->state);
@@ -97,6 +123,26 @@ void AddEffectTest::testLong()
   NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
   AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 11);
+  {
+    NumEffectState state(CsaString(
+				   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				   "P2 * -HI *  *  *  *  * -KA * \n"
+				   "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+				   "P4 *  *  *  *  *  * -FU *  * \n"
+				   "P5 *  *  *  *  *  *  *  *  * \n"
+				   "P6 *  * +FU *  *  *  *  *  * \n"
+				   "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+				   "P8 * +KA *  *  *  *  * +HI * \n"
+				   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				   "+\n"
+				   ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(1,1),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),Position(2,2),PBISHOP,BISHOP,true,BLACK))||
+		   (std::cerr << moves << std::endl,0));
+  }
 }
 
 void AddEffectTest::testKing()
@@ -115,7 +161,7 @@ static void testDrop(SimpleState& state){
   State eState(state);
   MoveVector moves;
   move_action::Store store(moves);
-  GenerateAddEffect<>::
+  GenerateAddEffect<true>::
     generate(BLACK,eState,Position(3,1),store);
     {
       size_t origSize=moves.size();
@@ -132,7 +178,7 @@ static void testDrop(SimpleState& state){
   for(size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
   moves.clear();
-  GenerateAddEffect<>::
+  GenerateAddEffect<false>::
     generate(BLACK,eState,Position(5,3),store);
   // 2歩は生成しない
   CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,4),PAWN,BLACK)));
@@ -167,7 +213,7 @@ static void testMove(SimpleState& state){
     MoveVector moves;
     Store store(moves);
   // 龍
-    GenerateAddEffect<>::
+    GenerateAddEffect<false>::
       generate(BLACK,eState,Position(3,1),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),Position(2,2),PROOK,BISHOP,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
@@ -197,7 +243,7 @@ static void testMove(SimpleState& state){
     MoveVector moves;
     Store store(moves);
   // 龍
-    GenerateAddEffect<>::
+    GenerateAddEffect<false>::
       generate(BLACK,eState,Position(4,1),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(3,2),PROOK,GOLD,false,BLACK)) ||
 		   (std::cerr << moves << std::endl,0));
@@ -206,19 +252,19 @@ static void testMove(SimpleState& state){
   MoveVector moves;
   Store store(moves);
   // ケイマ
-  GenerateAddEffect<>::
+  GenerateAddEffect<false>::
     generate(BLACK,eState,Position(9,2),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(9,6),Position(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
   // promoteして利きをつける
   moves.clear();
-  GenerateAddEffect<>::
+  GenerateAddEffect<false>::
     generate(BLACK,eState,Position(6,2),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
   // 銀を取って王手
   moves.clear();
-  GenerateAddEffect<>::
+  GenerateAddEffect<true>::
     generate(BLACK,eState,Position(3,1),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK)) ||
 		 (std::cerr << moves << std::endl,0)
@@ -235,7 +281,7 @@ static void testOpen(SimpleState& state){
     State eState(state);
     MoveVector moves;
     Store store(moves);
-    GenerateAddEffect<>::
+    GenerateAddEffect<false>::
       generate(BLACK,eState,Position(3,3),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(5,2),PBISHOP,PTYPE_EMPTY,false,BLACK))||
 		   (std::cerr << moves << std::endl,0));
@@ -256,7 +302,7 @@ static void testOpen(SimpleState& state){
     State eState(state1);
     MoveVector moves;
     Store store(moves);
-    GenerateAddEffect<>::
+    GenerateAddEffect<false>::
       generate(WHITE,eState,Position(5,5),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE))||
 		   (std::cerr << moves << std::endl,0));
@@ -268,12 +314,223 @@ void AddEffectTest::testOpen(){
   ::testOpen<test_state_t>(state);
 }
 
+template<typename State>
+static void testAdditional()
+{
+  {
+    State state(CsaString(
+			  "P1-KY+RY * +UM *  *  *  * -KY\n"
+			  "P2 * -FU *  *  *  * +NK *  * \n"
+			  "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+			  "P4 * -OU-FU *  *  *  *  *  * \n"
+			  "P5 *  *  *  * +KA *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			  "P8 *  * -NK * +OU *  *  *  * \n"
+			  "P9+KY+KE * -HI * +KI+GI * +KY\n"
+			  "P+00KI00KE00FU00FU\n"
+			  "P-00KI00KI00GI00GI00FU00FU\n"
+			  "+\n"
+			  ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(2,1),store);
+    // double count +6143UM
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(4,3),PBISHOP,PAWN,false,BLACK)));
+  }
+  {
+    State state(CsaString(
+			  "P1-KY *  *  *  * -KI * -KE-KY\n"
+			  "P2 *  *  *  * -GI *  *  * -OU\n"
+			  "P3-FU *  *  * -KI-FU-FU-FU-FU\n"
+			  "P4 *  * -FU * -FU *  *  *  * \n"
+			  "P5 * -KE * -FU+FU *  * +KA * \n"
+			  "P6+FU * +FU *  * +FU+HI * +FU\n"
+			  "P7 * +FU * +FU-GI+UM * +FU * \n"
+			  "P8 *  * +OU *  *  *  *  *  * \n"
+			  "P9+KY+KE * -KI *  *  *  * +KY\n"
+			  "P+00HI00KI00KE\n"
+			  "P-00GI00GI00FU00FU\n"
+			  "+\n").getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(6,9),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,3),PROOK,PAWN,true,BLACK))||
+		   (std::cerr << moves << std::endl,0));
+  }
+}
+
+// 追加利き
+void AddEffectTest::testAdditional(){
+  ::testAdditional<test_state_t>();
+}
+
+template<typename State>
+static void testShadow()
+{
+  {
+    State state(CsaString(
+"P1-KY-KE *  *  * -OU-GI-KE-KY\n"
+"P2 *  * -HI * -KI * -KI *  * \n"
+"P3-FU * -FU-FU *  *  * -FU * \n"
+"P4 *  *  *  * +FU+FU-FU * -FU\n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 *  * +FU * -KE+GI+FU * +FU\n"
+"P7+FU+FU * +FU *  *  *  *  * \n"
+"P8 * +GI+KI *  * +KI-UM *  * \n"
+"P9+KY+KE * +OU+HI *  *  * +KY\n"
+"P+00GI00FU00FU00FU\n"
+"P-00KA00FU\n"
+"-\n"
+			  ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(WHITE,state,Position(5,7),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,8),Position(3,9),PBISHOP,PTYPE_EMPTY,false,WHITE)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    State state(CsaString(
+			  "P1-KY-KE * -KI *  * -GI+RY-KY\n"
+			  "P2 *  *  * -OU *  * -KI *  * \n"
+			  "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+			  "P4 *  * -FU *  *  *  *  *  * \n"
+			  "P5 *  *  *  * +KA *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			  "P8 * +GI+KI *  *  *  *  *  * \n"
+			  "P9+KY+KE *  * +OU+KI+GI * +KY\n"
+			  "P+00KE00FU00FU\n"
+			  "P-00HI00KA00KE00FU00FU00FU\n"
+			  "+\n"
+			  ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(4,2),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(1,2),PROOK,PTYPE_EMPTY,false,BLACK)) ||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    State state(CsaString(
+			  "P1-KY-KE * -KI-OU * -GI-KE-KY\n"
+			  "P2 * -GI *  *  *  * -KI *  * \n"
+			  "P3-FU *  * -FU-FU-FU *  * -FU\n"
+			  "P4 *  * -FU *  *  *  *  *  * \n"
+			  "P5 *  *  *  * +KA *  *  *  * \n"
+			  "P6 *  *  *  *  *  *  *  *  * \n"
+			  "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			  "P8 * +GI+KI *  *  *  *  *  * \n"
+			  "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+			  "P+00HI00FU\n"
+			  "P-00HI00KA00FU00FU00FU00FU\n"
+			  "-\n"
+			  ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(WHITE,state,Position(1,1),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(6,6),BISHOP,WHITE))||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    State state(CsaString(
+			  "P1-KY *  *  *  * -KI * -KE-KY\n"
+			  "P2 *  *  *  * -GI *  *  * -OU\n"
+			  "P3-FU *  *  * -KI-FU-FU-FU-FU\n"
+			  "P4 *  * -FU * -FU *  *  *  * \n"
+			  "P5 * -KE * -FU+FU *  * +KA * \n"
+			  "P6+FU * +FU *  * +FU+HI * +FU\n"
+			  "P7 * +FU * +FU-GI-UM * +FU * \n"
+			  "P8 *  * +OU *  *  *  *  *  * \n"
+			  "P9+KY+KE * +KI *  *  *  * +KY\n"
+			  "P+00HI00KI00KE\n"
+			  "P-00GI00GI00FU00FU\n"
+			  "+\n").getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(6,9),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,6),Position(3,3),PROOK,PAWN,true,BLACK))||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    State state(CsaString(
+			  "P1-OU-KE-KI * +KA *  * +RY-KY\n"
+			  "P2-KY-GI+GI *  *  *  *  *  * \n"
+			  "P3 * -FU *  *  *  *  *  *  * \n"
+			  "P4-FU * -FU+KE * +UM *  *  * \n"
+			  "P5 * +FU * -FU * -FU * -FU-FU\n"
+			  "P6+FU * +FU * +FU-KY+FU *  * \n"
+			  "P7 *  * +KE+FU *  * +KE+FU+FU\n"
+			  "P8 *  * -HI *  * -GI+GI+OU * \n"
+			  "P9 *  *  *  *  *  * +KI * +KY\n"
+			  "P+00KI00FU\n"
+			  "P-00KI00FU00FU\n"
+			  "+\n"
+			  ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffect<false>::
+      generate(BLACK,state,Position(3,9),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(5,1),Position(8,4),PBISHOP,PTYPE_EMPTY,true,BLACK))||
+		   (std::cerr << moves << std::endl,0));
+  }
+}
+
+// 追加利き
+void AddEffectTest::testShadow(){
+  ::testShadow<test_state_t>();
+}
+
+template<typename State> 
+static bool hasShadowEffect(State& state, PtypeO ptypeO,Position from, Position to)
+{
+  if(!from.isOnBoard()) return false;
+  EffectContent ec=Ptype_Table.getEffect(ptypeO,from,to);
+  if(ec.hasBlockableEffect()){
+    Offset offset=ec.offset();
+    Piece p;
+    for(from+=offset;(p=state.getPieceAt(from)).isEmpty();from+=offset);
+    if(!p.isEdge() && state.hasEffectTo(p,to)) return true;
+  }
+  return false;
+}
+
 template<typename State> 
 static bool isAddEffectMove(State& state,Position pos,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   if(move.from()==pos) return false;
+  bool shadowFlag=hasShadowEffect(state,move.ptypeO(),move.from(),pos);
   DoUndoMoveLock lock(state, move);
-  const bool flag=state.hasEffectBy(move.player(),pos);
+  bool flag=state.hasEffectBy(move.player(),pos);
+  if(!flag && state.getPieceAt(pos).ptype()!=KING){ // additional or shadow
+    // check direct
+    if(!shadowFlag && hasShadowEffect(state,move.ptypeO(),move.to(),pos))
+      flag=true;
+    // check open
+    Position pos1=move.from();
+    if(pos1.isOnBoard()){
+      Offset offset=Board_Table.getShortOffset(Offset32(pos1,pos));
+      if(!offset.zero()){
+	Piece p;
+	Position pos2;
+	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	if(!p.isEdge() && state.hasEffectTo(p,pos)){
+	  for(pos2+=offset;pos2!=pos1 && (p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	  if(pos2==pos1){
+	    for(pos2+=offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	    if(pos2!=move.to() && p.isOnBoardByOwner(move.player()) &&
+	       Ptype_Table.getEffect(p.ptypeO(),pos2,pos).hasEffect())
+	      flag=true;
+	  }
+	}
+      }
+    }
+  }
   return flag
     && (! EffectUtil::isKingInCheck(alt(state.getTurn()), state)); // 自殺
 }
@@ -297,21 +554,19 @@ static void testMoveFile(const std::string& fileName){
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
 	  Store storeEffect(effectMoves);
-	  GenerateAddEffect<>::
-	    generate(state.getTurn(),state,pos,storeEffect);
-	  {
-	    MoveVector effectMoves1=effectMoves;
-	    {
-	      size_t origSize=effectMoves.size();
-	      effectMoves.unique();
-	      CPPUNIT_ASSERT_EQUAL(origSize,effectMoves.size());
-	    }
-	    CPPUNIT_ASSERT((effectMoves.size()==effectMoves1.size()));
-	  }
+	  if(pos==state.getKingPosition(alt(state.getTurn())))
+	    GenerateAddEffect<true>::
+	      generate(state.getTurn(),state,pos,storeEffect);
+	  else
+	    GenerateAddEffect<false>::
+	      generate(state.getTurn(),state,pos,storeEffect);
+	  effectMoves.unique();
 	
 	  for(size_t j=0;j<effectMoves.size();j++){
-	    CPPUNIT_ASSERT(state.isValidMove(effectMoves[j],true)  
-			   && isAddEffectMove<State>(state,pos,effectMoves[j]));
+	    CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
+			    && isAddEffectMove<State>(state,pos,effectMoves[j]))
+			   || (std::cerr << effectMoves[j] << std::endl << state << std::endl << "pos=" << pos << std::endl,0)
+			    );
 	  }
 	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  // 
@@ -321,7 +576,10 @@ static void testMoveFile(const std::string& fileName){
 	    if(isAddEffectMove<State>(state,pos,allMoves[j])){
 	      tmpMoves.push_back(allMoves[j]);
 	      count++;
-	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]));
+	      CPPUNIT_ASSERT(effectMoves.isMember(allMoves[j]) ||
+			     (std::cerr << state << std::endl << pos << "," <<
+			      allMoves[j] << std::endl,0)
+			     );
 	    }
 	  }
 	  CPPUNIT_ASSERT(count == effectMoves.size());
