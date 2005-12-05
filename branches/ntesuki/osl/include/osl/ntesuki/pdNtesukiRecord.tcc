@@ -19,7 +19,11 @@ propagate_proof(int pass_left)
   for (RecordList::iterator it = same_board_list->begin();
        it != same_board_list->end(); it++)
   {
-    if (it->isBetterFor<P>(this))
+    if (&(*it) == this)
+    {
+      continue;
+    }
+    if (it->isDominatedByProofPieces<P>(this, pass_left))
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
@@ -352,25 +356,17 @@ setProofPieces(int pass_left,
 	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
 	if (diff < 0)
 	{
-	  std::cerr << "\n" << *state
-		    << state->getTurn() << "(" << P << ")"
-		    << ptype << "\n"
-		    << proof_pieces << "\n";
-
 	  for (NtesukiMoveList::iterator move_it = moves.begin();
 	       move_it != moves.end(); move_it++)
 	  {
-	    std::cerr << *move_it << "\t";
 	    const PdNtesukiRecord* record_child = move_it->getRecord();
 	    if (!record_child)
 	    {
-	      std::cerr << "\n";
 	      continue;
 	    }
 	    
 	    ntesuki_assert(record_child);
 	    PieceStand proof_pieces_child = record_child->getPDPiecesSlow(O, pass_left);
-	    std::cerr << proof_pieces_child << "\n";
 	  }
 	}
 	ntesuki_assert(diff >= 0);
@@ -547,7 +543,23 @@ setResult(int i,
 #endif
 }
 
-/* see if we can set values from sameboardlist
+/* See if this is dominated by the proof pieces for record
+ */
+template <osl::Player P>
+bool
+osl::ntesuki::PdNtesukiRecord::
+isDominatedByProofPieces(PdNtesukiRecord* record, int pass_left)
+{
+  if (!record->getValue<P>(pass_left).isCheckmateSuccess()) return false;
+
+  const PieceStand& my_stand = (P == BLACK) ?
+    black_stand : white_stand;
+  const PieceStand& other_pp = record->getPDPieces<P>(pass_left);
+
+  return my_stand.isSuperiorOrEqualTo(other_pp);
+}
+
+/* See if this dominated by record
  */
 template <osl::Player P>
 bool
@@ -556,7 +568,7 @@ isBetterFor(PdNtesukiRecord* record)
 {
   const PieceStand& mystand = key.getPieceStand();
   const PieceStand& opstand = record->key.getPieceStand();
-
+  
   if (mystand == opstand) return false;
   return mystand.hasMoreThan<P>(opstand);
 }

@@ -9,8 +9,10 @@
 osl::ntesuki::PdNtesukiRecord::
 PdNtesukiRecord(signed short distance,
 		const HashKey& key,
+		const PieceStand& white_stand,
 		RecordList* same_board_list)
-  :  distance(distance), key(key), same_board_list(same_board_list),
+  :  black_stand(key.getPieceStand()), white_stand(white_stand),
+     distance(distance), key(key), same_board_list(same_board_list),
      after_pass(NULL), visited(false), by_simulation(false)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
@@ -42,7 +44,25 @@ lookup_same_board_list()
     for (RecordList::iterator it = same_board_list->begin();
 	 it != same_board_list->end(); it++)
     {
-      if (it->isBetterFor<BLACK>(this))
+      if (&(*it) == this) continue;
+
+      if (isDominatedByProofPieces<BLACK>(&(*it), pass_left)
+	  && !it->getDominator<BLACK>(pass_left))
+      {
+	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
+			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	return;	
+      }
+      else if (this->isDominatedByProofPieces<WHITE>(&(*it), pass_left)
+	       && !it->getDominator<WHITE>(pass_left))
+      {
+	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
+			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	return;
+      }
+      else if (it->isBetterFor<BLACK>(this))
       {
 	if (it->getValue<WHITE>(pass_left).isCheckmateSuccess() &&
 	    !it->getDominator<WHITE>(pass_left))

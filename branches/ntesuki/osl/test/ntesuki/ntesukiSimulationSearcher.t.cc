@@ -63,9 +63,9 @@ static void compare_simulation(SimpleState& sstate_orig,
 				      !isShortTest);
   
   bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-						      allocate(HashKey::calcHash(state), 0),
+						      allocate(HashKey::calcHash(state), PieceStand(), 0),
 						      searcher.getTable().
-						      allocate(HashKey::calcHash(state_orig), 0),
+						      allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 						      ntesuki_num,
 						      0);
   CPPUNIT_ASSERT(correct == result);
@@ -224,9 +224,9 @@ test1Tesuki0()
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(false, result);
@@ -253,9 +253,9 @@ test1Tesuki0()
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(false, result);
@@ -312,9 +312,9 @@ test1Tesuki1()
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(false, result);
@@ -341,9 +341,9 @@ test1Tesuki1()
 					!isShortTest);
   
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(false, result);
@@ -370,9 +370,9 @@ test1Tesuki1()
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(true, result);
@@ -399,9 +399,9 @@ test1Tesuki1()
 					!isShortTest);
     
     bool result = simulator.startFromAttackProof<BLACK>(searcher.getTable().
-							allocate(HashKey::calcHash(state), 0),
+							allocate(HashKey::calcHash(state), PieceStand(), 0),
 							searcher.getTable().
-							allocate(HashKey::calcHash(state_orig), 0),
+							allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							ntesuki_num,
 							0);
     CPPUNIT_ASSERT_EQUAL(true, result);
@@ -453,9 +453,9 @@ test0Tesuki0Fail()
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
-							   allocate(HashKey::calcHash(state) ,0),
+							   allocate(HashKey::calcHash(state) ,PieceStand(), 0),
 							   searcher.getTable().
-							   allocate(HashKey::calcHash(state_orig), 0),
+							   allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							   0,
 							   0);
     CPPUNIT_ASSERT(result);
@@ -482,9 +482,9 @@ test0Tesuki0Fail()
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
-							   allocate(HashKey::calcHash(state), 0),
+							   allocate(HashKey::calcHash(state), PieceStand(), 0),
 							   searcher.getTable().
-							   allocate(HashKey::calcHash(state_orig), 0),
+							   allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							   0,
 							   0);
     CPPUNIT_ASSERT(!result);
@@ -537,9 +537,9 @@ test1Tesuki0Fail()
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
-							   allocate(HashKey::calcHash(state) ,0),
+							   allocate(HashKey::calcHash(state) ,PieceStand(), 0),
 							   searcher.getTable().
-							   allocate(HashKey::calcHash(state_orig), 0),
+							   allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							   1,
 							   0);
     CPPUNIT_ASSERT(result);
@@ -566,9 +566,9 @@ test1Tesuki0Fail()
 					!isShortTest);
   
     bool result = simulator.startFromAttackDisproof<BLACK>(searcher.getTable().
-							   allocate(HashKey::calcHash(state), 0),
+							   allocate(HashKey::calcHash(state), PieceStand(), 0),
 							   searcher.getTable().
-							   allocate(HashKey::calcHash(state_orig), 0),
+							   allocate(HashKey::calcHash(state_orig), PieceStand(), 0),
 							   1,
 							   0);
     CPPUNIT_ASSERT(!result);

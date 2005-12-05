@@ -64,6 +64,7 @@ namespace osl
 	 *         (外部から delete 等してはならない)
 	 */
 	PdNtesukiRecord *allocate(const HashKey& key,
+				  const PieceStand& white_stand,
 				  signed short distance)
 	{
 	  if (numEntry < capacity)
@@ -80,7 +81,8 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(PdNtesukiRecord(distance, key, record_list));
+	    record_list->push_front(PdNtesukiRecord(distance, key,
+						    white_stand, record_list));
 	    PdNtesukiRecord *result = &(record_list->front());
 
 	    return result;
@@ -175,9 +177,10 @@ namespace osl
        * 新しい要素を allocate する.
        */
       PdNtesukiRecord *allocate(const HashKey& key,
+				const PieceStand& white_stand,
 				signed short distance)
       {
-	return table->allocate(key, distance);
+	return table->allocate(key, white_stand, distance);
       }
 
       PdNtesukiRecord *allocateWithMove(const PdNtesukiRecord* record,
@@ -185,8 +188,24 @@ namespace osl
 					NtesukiMove& move)
       {
 	if (!move.getRecord())
-	  move.setRecord(table->allocate(record->key.newHashWithMove(move.getMove()),
+	{
+	  PieceStand white_stand = record->white_stand;
+	  const Move m = move.getMove();
+	  if (m.player())
+	  {
+	    if (m.isDrop())
+	    {
+	      white_stand.sub(m.ptype());
+	    }
+	    else if (m.capturePtype() != PTYPE_EMPTY)
+	    {
+	      white_stand.add(unpromote(m.capturePtype()));
+	    }
+	  }
+	  move.setRecord(table->allocate(record->key.newHashWithMove(m),
+					 white_stand,
 					 distance));
+	}
 	return move.getRecord();
       }
 
@@ -194,7 +213,21 @@ namespace osl
 					     signed short distance,
 					     const NtesukiMove& move)
       {
+	PieceStand white_stand = record->white_stand;
+	const Move m = move.getMove();
+	if (m.player())
+	{
+	  if (m.isDrop())
+	  {
+	    white_stand.sub(m.ptype());
+	  }
+	  else if (m.capturePtype() != PTYPE_EMPTY)
+	  {
+	    white_stand.add(unpromote(m.capturePtype()));
+	  }
+	}
 	return table->allocate(record->key.newHashWithMove(move.getMove()),
+			       white_stand,
 			       distance);
       }
 
@@ -209,6 +242,7 @@ namespace osl
 	if (record->getPass()) return record->getPass();
 	const HashKey key_pass = record->key.newHashWithMove(Move::PASS(P));
 	PdNtesukiRecord *after_pass = table->allocate(key_pass,
+						      record->white_stand,
 						      distance + 1);
 	record->setPass(after_pass);
 	return after_pass;

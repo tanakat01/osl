@@ -13,15 +13,17 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PdNtesukiRecordTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testModify);
-  CPPUNIT_TEST(testDominanceSetBlack);
-  CPPUNIT_TEST(testDominanceSetWhite);
+  CPPUNIT_TEST(testDominanceSet_P);
+  //CPPUNIT_TEST(testDominanceSet_Q);
+  //CPPUNIT_TEST(testDominanceSetWhite_P);
+  //CPPUNIT_TEST(testDominanceSetWhite_Q);
   //CPPUNIT_TEST(testSmartPtr);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate()
   {
     RecordList list;
-    PdNtesukiRecord nr(0u, HashKey(), &list);
+    PdNtesukiRecord nr(0u, HashKey(), PieceStand(), &list);
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
     {
@@ -37,7 +39,7 @@ public:
   void testModify()
   {
     RecordList list;
-    PdNtesukiRecord nr(0, HashKey(), &list);
+    PdNtesukiRecord nr(0, HashKey(), PieceStand(), &list);
     const PdNtesukiRecord& nrc = nr;
 
     nr.setResult<BLACK>(0, ProofDisproof(), NULL, NULL, false);
@@ -49,50 +51,67 @@ public:
 			 nrc.getValue<BLACK>(1));
   }
 
-    /* P has an extra pawn for BLACK compared to Q
-     *
-     *  Before: both P and Q is unknown
-     *  - L_B^0(P) is success -> nothing
-     *  - L_B^0(P) is fail    -> L_B^0(Q) is fail
-     *  - L_W^0(P) is success -> L_W^0(Q) is success
-     *  - L_W^0(P) is fail    -> nothing
-     *  - L_B^1(P) is success -> nothing
-     *  - L_B^1(P) is fail    -> L_B^1(Q) is fail
-     *  - L_W^1(P) is success -> L_W^1(Q) is success
-     *  - L_W^1(P) is fail    -> nothing
-     *
-     *  - L_B^0(Q) is success -> L_B^0(P) is success
-     *  - L_B^0(Q) is fail    -> nothing
-     *  - L_W^0(Q) is success -> nothing
-     *  - L_W^0(Q) is fail    -> L_W^0(P) is fail
-     *  - L_B^1(Q) is success -> L_B^1(P) is success
-     *  - L_B^1(Q) is fail    -> nothing
-     *  - L_W^1(Q) is success -> nothing
-     *  - L_W^1(Q) is fail    -> L_W^1(P) is fail
-     */
+  /* Initial settings
+   *  P-b P-w Q-b Q-w
+   *    1   0   0   1
+   *    0   1   1   0
+   */
+
+  /* BLACK_P P has an extra pawn for BLACK compared to Q
+   *
+   *  Before: both P and Q is unknown
+   *  - L_B^0(P) is success -> nothing
+   *  - L_B^0(P) is fail    -> L_B^0(Q) is fail
+   *  - L_W^0(P) is success -> L_W^0(Q) is success
+   *  - L_W^0(P) is fail    -> nothing
+   *  - L_B^1(P) is success -> nothing
+   *  - L_B^1(P) is fail    -> L_B^1(Q) is fail
+   *  - L_W^1(P) is success -> L_W^1(Q) is success
+   *  - L_W^1(P) is fail    -> nothing
+   */
+
+  /* BLACK_Q Q has an extra pawn for BLACK compared to P
+   *
+   *  - L_B^0(P) is success -> L_B^0(Q) is success
+   *  - L_B^0(P) is fail    -> nothing
+   *  - L_W^0(P) is success -> L_W^0(Q) is success
+   *  - L_W^0(P) is fail    -> L_W^0(Q) is fail
+   *  - L_B^1(P) is success -> L_B^1(Q) is success
+   *  - L_B^1(P) is fail    -> nothing
+   *  - L_W^1(P) is success -> nothing
+   *  - L_W^1(P) is fail    -> L_W^1(Q) is fail
+   */
+
 
 #define SUCC ProofDisproof::Checkmate()
 #define FAIL ProofDisproof::NoCheckmate()
 #define AB ProofDisproof::AttackBack()
 #define NONE ProofDisproof()
 
-  //for experiments with black
+  //for experiments with positions where black is to play
 #define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
     {\
       SimpleState state;\
       RecordList list;\
-      PdNtesukiRecord best_record(0, HashKey(), &list);\
+      PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
 \
-      list.push_front(PdNtesukiRecord(0, key_P, &list));\
+      list.push_front(PdNtesukiRecord(0, key_P, ps_P_W, &list));\
       PdNtesukiRecord& record_P = list.front();\
-      if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
-      else\
-        record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
 \
-      list.push_front(PdNtesukiRecord(0, key_Q, &list));\
+      if (PL == BLACK && PV == SUCC)\
+        record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+      else if (PL == WHITE && PV == SUCC)\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_W);\
+      else if (PL == BLACK && PV == FAIL)\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+      else if (PL == WHITE && PV == FAIL)\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+      else\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+\
+      list.push_front(PdNtesukiRecord(0, key_Q, ps_Q_W, &list));\
       PdNtesukiRecord& record_Q = list.front();\
 \
       CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
@@ -103,30 +122,44 @@ public:
     {\
       SimpleState state;\
       RecordList list;\
-      PdNtesukiRecord best_record(0, HashKey(), &list);\
+      PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
 \
-      list.push_front(PdNtesukiRecord(0, key_P, &list));\
+      list.push_front(PdNtesukiRecord(0, key_P, ps_P_W, &list));\
       PdNtesukiRecord& record_P = list.front();\
-      list.push_front(PdNtesukiRecord(0, key_Q, &list));\
+      list.push_front(PdNtesukiRecord(0, key_Q, ps_Q_W, &list));\
       PdNtesukiRecord& record_Q = list.front();\
-      if ((PL == BLACK) ^ (PV == SUCC) || (PL == WHITE) ^ (PV == FAIL))\
+\
+      if (PL == BLACK && PV == SUCC)\
+        record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+      else if (PL == WHITE && PV == SUCC)\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_W);\
+      else if (PL == BLACK && PV == FAIL)\
         record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+      else if (PL == WHITE && PV == FAIL)\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
       else\
-        record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
 \
       CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
       CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\
     }\
 
     
-  void testDominanceSetBlack()
+  void testDominanceSet_P()
   {
     HashKey key_P, key_Q;
     hash::Hash_Gen_Table.addHashKey(key_P,Position::STAND(),newPtypeO(BLACK,PAWN));
-    //this(key_Q) is better for WHITE than it(key_P)
+    PieceStand ps_P_W(0, 0, 0, 0, 0, 0, 0, 0);
+    PieceStand ps_Q_W(1, 0, 0, 0, 0, 0, 0, 0);
 
+    PieceStand pp_B(1, 0, 0, 0, 0, 0, 0, 0);
+    PieceStand pp_W(0, 0, 0, 0, 0, 0, 0, 0);
+
+    //  - nothing -> nothing
+    TEST_DOMINANCE_BEFORE(0, BLACK, NONE, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, BLACK, NONE, NONE, NONE);
     //  - L_B^0(P) is success -> nothing
     TEST_DOMINANCE_BEFORE(0, BLACK, SUCC, NONE, NONE);
     TEST_DOMINANCE_AFTER(0, BLACK, SUCC, NONE, NONE);
@@ -152,37 +185,46 @@ public:
     TEST_DOMINANCE_BEFORE(1, WHITE, FAIL, NONE, NONE);
     TEST_DOMINANCE_AFTER(1, WHITE, FAIL, NONE, NONE);
   }
-  void testDominanceSetWhite()
+
+  void testDominanceSet_Q()
   {
     HashKey key_P, key_Q;
-    hash::Hash_Gen_Table.addHashKey(key_Q,Position::STAND(),newPtypeO(BLACK,PAWN));
-    //this(key_Q) is better for BLACK than it(key_P)
+    hash::Hash_Gen_Table.addHashKey(key_Q,Position::STAND(),newPtypeO(WHITE,PAWN));
+    PieceStand ps_P_W(1, 0, 0, 0, 0, 0, 0, 0);
+    PieceStand ps_Q_W(0, 0, 0, 0, 0, 0, 0, 0);
 
-    //  - L_B^0(Q) is success -> L_B^0(P) is success
+    PieceStand pp_B(0, 0, 0, 0, 0, 0, 0, 0);
+    PieceStand pp_W(1, 0, 0, 0, 0, 0, 0, 0);
+
+    //  - nothing -> nothing
+    TEST_DOMINANCE_BEFORE(0, BLACK, NONE, NONE, NONE);
+    TEST_DOMINANCE_AFTER(0, BLACK, NONE, NONE, NONE);
+    //  - L_B^0(P) is success -> L_B^0(Q) is success
     TEST_DOMINANCE_BEFORE(0, BLACK, SUCC, SUCC, AB);
     TEST_DOMINANCE_AFTER(0, BLACK, SUCC, SUCC, AB);
-    //  - L_B^0(Q) is fail    -> nothing
+    //  - L_B^0(P) is fail    -> nothing
     TEST_DOMINANCE_BEFORE(0, BLACK, FAIL, NONE, NONE);
     TEST_DOMINANCE_AFTER(0, BLACK, FAIL, NONE, NONE);
-    //  - L_B^1(Q) is success -> L_B^1(P) is success
+    //  - L_B^1(P) is success -> L_B^1(Q) is success
     TEST_DOMINANCE_BEFORE(1, BLACK, SUCC, SUCC, AB);
     TEST_DOMINANCE_AFTER(1, BLACK, SUCC, SUCC, AB);
-    //  - L_B^1(Q) is fail    -> nothing
+    //  - L_B^1(P) is fail    -> nothing
     TEST_DOMINANCE_BEFORE(1, BLACK, FAIL, NONE, NONE);
     TEST_DOMINANCE_AFTER(1, BLACK, FAIL, NONE, NONE);
-    //  - L_W^0(Q) is success -> nothing
+    //  - L_W^0(P) is success -> nothing
     TEST_DOMINANCE_BEFORE(0, WHITE, SUCC, NONE, NONE);
     TEST_DOMINANCE_AFTER(0, WHITE, SUCC, NONE, NONE);
-    //  - L_W^0(Q) is fail    -> L_W^0(P) is fail
+    //  - L_W^0(P) is fail    -> L_W^0(Q) is fail
     TEST_DOMINANCE_BEFORE(0, WHITE, FAIL, NONE, FAIL);
     TEST_DOMINANCE_AFTER(0, WHITE, FAIL, NONE, FAIL);
-    //  - L_W^1(Q) is success -> nothing
+    //  - L_W^1(P) is success -> nothing
     TEST_DOMINANCE_BEFORE(1, WHITE, SUCC, NONE, NONE);
     TEST_DOMINANCE_AFTER(1, WHITE, SUCC, NONE, NONE);
-    //  - L_W^1(Q) is fail    -> L_W^1(P) is fail
+    //  - L_W^1(P) is fail    -> L_W^1(Q) is fail
     TEST_DOMINANCE_BEFORE(1, WHITE, FAIL, NONE, FAIL);
     TEST_DOMINANCE_AFTER(1, WHITE, FAIL, NONE, FAIL);
   }
+
 
 #undef SUCC
 #undef FAIL

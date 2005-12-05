@@ -65,7 +65,7 @@ void ProofDisproofPieces::test0tesuki0()
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(),  0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
@@ -98,7 +98,7 @@ void ProofDisproofPieces::test1tesuki0()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
@@ -130,7 +130,7 @@ void ProofDisproofPieces::test1tesuki1()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
@@ -162,7 +162,7 @@ void ProofDisproofPieces::test1tesuki2()
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
@@ -195,7 +195,7 @@ void ProofDisproofPieces::test0tesuki1()
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
@@ -234,7 +234,7 @@ void ProofDisproofPieces::testKatagyoku0()
 
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   HashKey key = HashKey::calcHash(state);
-  PdNtesukiRecord *record = searcher.getTable().allocate(key, 0);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
