@@ -43,7 +43,7 @@ void PdNtesukiTableTest::testAllocate()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  PdNtesukiRecord *record = table.allocate(k, 0);
+  PdNtesukiRecord *record = table.allocate(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 }
@@ -54,7 +54,7 @@ void PdNtesukiTableTest::testFind()
   const HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  PdNtesukiRecord *record = table.allocate(k, 0);
+  PdNtesukiRecord *record = table.allocate(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
 
   PdNtesukiRecord *newrecord = table.find(k);
@@ -62,7 +62,7 @@ void PdNtesukiTableTest::testFind()
   CPPUNIT_ASSERT_EQUAL(record, newrecord);
 
   const HashKey kb = k.newHashWithMove(Move::PASS(BLACK));
-  PdNtesukiRecord *brecord = table.allocate(kb, 0);
+  PdNtesukiRecord *brecord = table.allocate(kb, PieceStand(), 0);
   CPPUNIT_ASSERT(brecord);
   CPPUNIT_ASSERT(record != brecord);
   CPPUNIT_ASSERT(newrecord != brecord);
@@ -81,7 +81,7 @@ void PdNtesukiTableTest::testAllocateWithMove()
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
-  PdNtesukiRecord *record = table.allocate(k, 0);
+  PdNtesukiRecord *record = table.allocate(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 
@@ -101,7 +101,7 @@ void PdNtesukiTableTest::testPass()
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
-  PdNtesukiRecord *record = table.allocate(k, 0);
+  PdNtesukiRecord *record = table.allocate(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 

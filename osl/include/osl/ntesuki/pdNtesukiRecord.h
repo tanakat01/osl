@@ -39,6 +39,9 @@ namespace osl
       class UnVisitLock;
 
 
+      /** 各プレイヤの持駒 */
+      PieceStand black_stand, white_stand;
+
       /** root からの最短 path の距離 */
       unsigned short distance;
 
@@ -56,6 +59,7 @@ namespace osl
        */
       PdNtesukiRecord(signed short distance,
 		      const HashKey& key,
+		      const PieceStand& white_stand,
 		      RecordList* same_board_list);
 
       /** 手番 */
@@ -341,6 +345,10 @@ namespace osl
 
       template <Player P>
       void propagate_disproof(int pass_left);
+
+      template <Player P>
+      bool isDominatedByProofPieces(PdNtesukiRecord* record,
+				 int pass_left);
 
       template <Player P>
       bool isBetterFor(PdNtesukiRecord* record);

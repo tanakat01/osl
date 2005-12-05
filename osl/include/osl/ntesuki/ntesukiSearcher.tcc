@@ -28,6 +28,8 @@ using namespace osl::ntesuki;
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 #define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
+#define READ_ATTACK_MOVES_ONLY
+
 #ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
@@ -1061,7 +1063,7 @@ defense(PdNtesukiRecord* record,
       RETURN;
     }
     CATCH_DFPN;
-
+#if 0
     if (verbose)
     {
       for (unsigned int i = 0; i < moves_played.size(); i++)
@@ -1070,6 +1072,7 @@ defense(PdNtesukiRecord* record,
       }
       std::cerr << "\n";
     }
+#endif
 
     if (record->getValue<attacker>(pass_left).isFinal())
     {
@@ -1541,7 +1544,7 @@ search()
   const Player defender = PlayerTraits<P>::opponent;
   const HashKey key = HashKey::calcHash(state);  
 
-  PdNtesukiRecord *record = table.allocate(key, 0);
+  PdNtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
   for (passLimit = 0;
        !result.isCheckmateSuccess()
 	 && passLimit < maxPass;
