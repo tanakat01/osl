@@ -18,6 +18,7 @@ struct osl::search::HistoryTable::Table
   double total;
   Table() : total(0.0)
   {
+    moves.fill(0.0);
   }
   void clear()
   {
