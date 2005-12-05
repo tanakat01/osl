@@ -320,18 +320,7 @@ setProofPieces(int pass_left,
     }
     else if (m->getMove().capturePtype() != PTYPE_EMPTY)
     {
-      proof_pieces.trySub(m->getMove().capturePtype());
-    }
-
-    if (r.isCheckmateSuccess())
-    {
-      for (unsigned int j = pass_left; j < SIZE; j++)
-      {
-	if (turn() == BLACK)
-	  setPDPieces<BLACK>(j, proof_pieces);
-	else
-	  setPDPieces<WHITE>(j, proof_pieces);
-      }
+      proof_pieces.trySub(unpromote(m->getMove().capturePtype()));
     }
   }
   else
@@ -349,7 +338,6 @@ setProofPieces(int pass_left,
 	continue;
       }
 
-      ntesuki_assert(record_child);
       PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
 
       proof_pieces = proof_pieces.max(proof_pieces_child);

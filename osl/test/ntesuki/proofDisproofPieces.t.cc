@@ -20,6 +20,7 @@ class ProofDisproofPieces : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesuki0);
   CPPUNIT_TEST(test1tesuki1);
   CPPUNIT_TEST(test1tesuki2);
+  CPPUNIT_TEST(test1tesuki3);
   CPPUNIT_TEST(testKatagyoku0);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -29,6 +30,7 @@ public:
   void test1tesuki0();
   void test1tesuki1();
   void test1tesuki2();
+  void test1tesuki3();
   void testKatagyoku0();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(ProofDisproofPieces);
@@ -278,6 +280,124 @@ void ProofDisproofPieces::test0tesuki2()
   }
 }
 
+
+void ProofDisproofPieces::test1tesuki3()
+{
+  /* from search tree of
+   *  probles/100/4/1.csa
+   *  by ntesuki_searcher 2168
+   *   assertion failed in ../include/osl/ntesuki/pdNtesukiRecord.tcc line 367
+   *   PP is (stand 2 1 2 1 1 0 0)
+   *    = 00HI00HI00KA00KI00KI00GI00KE
+   *   where 00KA is exessive
+   */
+  {
+  SimpleState state=CsaString(
+    "P1-KY-OU *  *  *  *  *  * -KY\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  * -GI * -KE * -FU\n"
+    "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+    "P5 * -GI *  *  * -FU *  *  * \n"
+    "P6+FU-FU *  * +FU *  *  *  * \n"
+    "P7 *  * +FU+FU * +FU+FU * +FU\n"
+    "P8 * +KI * +GI *  *  *  *  * \n"
+    "P9+KY+KE * +OU-KI *  * +KE+KY\n"
+    "P+00HI00HI00KA00KI00KI00GI00KE\n"
+    "P-00FU00FU\n"
+    "+\n"
+    ).getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(ROOK, 2);
+  correct.add(BISHOP, 1);
+  correct.add(GOLD, 2);
+  correct.add(SILVER, 1);
+  correct.add(KNIGHT, 1);
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
+  SimpleState state=CsaString(
+    "P1-KY-OU *  *  *  *  *  * -KY\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  * -GI * -KE * -FU\n"
+    "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+    "P5 * -GI *  *  * -FU *  *  * \n"
+    "P6+FU-FU *  * +FU *  *  *  * \n"
+    "P7 *  * +FU+FU * +FU+FU * +FU\n"
+    "P8 * +KI * +GI * -KI *  *  * \n"
+    "P9+KY+KE+OU-UM *  *  * +KE+KY\n"
+    "P+00HI00HI00KI00KI00GI00KE\n"
+    "P-00FU00FU\n"
+    "+\n"
+    ).getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(ROOK, 2);
+  correct.add(GOLD, 2);
+  correct.add(SILVER, 1);
+  correct.add(KNIGHT, 1);
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
+  SimpleState state=CsaString(
+    "P1-KY-OU *  *  *  *  *  * -KY\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 * +TO *  * -GI * -KE * -FU\n"
+    "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+    "P5 * -GI *  *  * -FU *  *  * \n"
+    "P6+FU-FU *  * +FU *  *  *  * \n"
+    "P7 *  * +FU+FU * +FU+FU * +FU\n"
+    "P8 * +KI * +GI-KA-KI *  *  * \n"
+    "P9+KY+KE-HI+OU *  *  * +KE+KY\n"
+    "P+00HI00KI00KI00GI00KE\n"
+    "P-00FU00FU\n"
+    "+\n"
+    ).getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(ROOK, 1);
+  correct.add(GOLD, 2);
+  correct.add(SILVER, 1);
+  correct.add(KNIGHT, 1);
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+}
 
 /* 勝浦修「必至のかけ方」創元社より
  */
