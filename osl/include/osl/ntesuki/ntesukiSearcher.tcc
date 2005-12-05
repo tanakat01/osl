@@ -807,6 +807,7 @@ verifyNtesuki(PdNtesukiRecord* record,
   if (result.proof() >= proof_limit ||
       result.disproof() >= disproof_limit)//既に十分読んでいる
   {
+    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
     return false;
   }
 
