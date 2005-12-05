@@ -5,7 +5,6 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_generator/open.h"
 #include <boost/type_traits.hpp>
-#include <iostream>
 
 namespace osl
 {
