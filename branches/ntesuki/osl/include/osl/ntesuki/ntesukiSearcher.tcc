@@ -22,7 +22,7 @@ using namespace osl::ntesuki;
  */
 #define DUAL_LAMBDA
 #define PASS_SIMULATION
-//#define PASS_ON_ATTACK
+#define PASS_ON_ATTACK
 #define DELAY_CHECK_DEFENSE
 #define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
