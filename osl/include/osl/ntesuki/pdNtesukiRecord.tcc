@@ -38,7 +38,8 @@ propagate_proof(int pass_left)
       {
 	if (!it->getValue<P>(pass_left).isCheckmateSuccess())
 	{
-	  ntesuki_assert(false);
+	  std::cerr << *it << *this;
+	  ntesuki_assert(it->getValue<P>(pass_left) == ProofDisproof::LoopDetection());
 	}
       }
     }
