@@ -285,9 +285,6 @@ setProofPieces(int pass_left,
 	       const SimpleState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
-
-  /* Proof piece, disproof piece もここで
-   */
   PieceStand proof_pieces;
 
   if (ps)
@@ -368,6 +365,91 @@ setProofPieces(int pass_left,
 template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
+setDisproofPieces(int pass_left,
+		  const PdNtesukiResult& r,
+		  const NtesukiMove *m,
+		  const PdNtesukiRecord* d,
+		  const PieceStand* ps,
+		  const SimpleState* state)
+{
+  const Player O = PlayerTraits<P>::opponent;
+  PieceStand disproof_pieces;
+
+  if (ps)
+  {
+    /* Immediate checkmate or dominance
+     */
+    disproof_pieces = *ps;
+  }
+  else if (P != turn() &&
+	   pass_left > 0 &&
+	   after_pass &&
+	   after_pass->getValue<P>(pass_left - 1).isCheckmateFail())
+  {
+    /* Pass
+     */
+    disproof_pieces =after_pass->getPDPieces<P>(pass_left - 1);
+  }
+  else if (m)
+  {
+    /* set_proof_tree_OR
+     */
+    ntesuki_assert(turn() != P);
+
+    const PdNtesukiRecord* record_child = m->getRecord();
+    ntesuki_assert(record_child);
+    disproof_pieces = record_child->getPDPieces<P>(pass_left);
+
+    if (m->isDrop())
+    {
+      disproof_pieces.add(m->ptype());
+    }
+    else if (m->getMove().capturePtype() != PTYPE_EMPTY)
+    {
+      disproof_pieces.trySub(unpromote(m->getMove().capturePtype()));
+    }
+  }
+  else
+  {
+    /* set_proof_tree_AND
+     */
+    for (NtesukiMoveList::iterator move_it = moves.begin();
+	 move_it != moves.end(); move_it++)
+    {
+      const PdNtesukiRecord* record_child = move_it->getRecord();
+      if (!record_child)
+      {
+	ntesuki_assert(0 == pass_left &&
+		       (!move_it->isCheck() || move_it->isNoPromote()));
+	continue;
+      }
+
+      PieceStand disproof_pieces_child = record_child->getPDPieces<P>(pass_left);
+
+      disproof_pieces = disproof_pieces.max(disproof_pieces_child);
+    }
+
+    /* monopolized pieces */
+    ntesuki_assert(state);
+
+    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    {
+      const Ptype ptype = PieceStand::order[i];
+      if (!state->hasPieceOnStand(P, ptype))
+      {
+	const int diff = state->countPiecesOnStand(O, ptype) - disproof_pieces.get(ptype);
+	ntesuki_assert(diff >= 0);
+	if (diff) disproof_pieces.add(ptype, diff);
+      }
+    }
+  }
+
+  setPDPieces<P>(pass_left, disproof_pieces);
+}
+
+template <osl::Player P>
+void
+osl::ntesuki::PdNtesukiRecord::
 setFinal(int pass_left,
 	 const PdNtesukiResult& r,
 	 const NtesukiMove *m,
@@ -425,6 +507,8 @@ setFinal(int pass_left,
   }
   else //fail
   {
+    setDisproofPieces<P>(pass_left, r, m, d, ps, state);
+
     values<P>()[pass_left] = r;
     best_move<P>()[pass_left] = m;
     dominator<P>()[pass_left] = d;

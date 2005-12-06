@@ -88,6 +88,17 @@ namespace osl
 		     const PieceStand* ps,
 		     const SimpleState* state);
       /**
+       * È¿¾Ú¶ð¤ò·×»»¤¹¤ë
+       */
+      template <osl::Player P>
+      void
+      setDisproofPieces(int pass_left,
+			const PdNtesukiResult& r,
+			const NtesukiMove *m,
+			const PdNtesukiRecord* d,
+			const PieceStand* ps,
+			const SimpleState* state);
+      /**
        * Ãµº÷¤Î·ë²Ì¤ò³ÊÇ¼¤¹¤ë
        */
       template <Player P> void
