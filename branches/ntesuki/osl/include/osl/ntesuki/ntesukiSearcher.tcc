@@ -28,7 +28,7 @@ using namespace osl::ntesuki;
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 #define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
-#define READ_ATTACK_MOVES_ONLY
+//#define READ_ATTACK_MOVES_ONLY
 
 #ifndef NDEBUG
 #define RETURN \
@@ -928,10 +928,6 @@ defense(PdNtesukiRecord* record,
 
   ++node_count;
   RETURN_ON_STOP;
-  if (node_count > read_node_limit || *stop_flag)
-  {
-    return;
-  }
 
   assert(record);
   assert(!record->getValue<attacker>(pass_left).isFinal());
@@ -1247,6 +1243,7 @@ defense(PdNtesukiRecord* record,
 	continue;
       }
 #endif
+
 #ifdef DELAY_CHECK_DEFENSE
       if (read_check_defense == false)
       {
