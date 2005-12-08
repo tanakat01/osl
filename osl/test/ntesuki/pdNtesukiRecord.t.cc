@@ -103,11 +103,11 @@ public:
       if (PL == BLACK && PV == SUCC)\
         record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
       else if (PL == WHITE && PV == SUCC)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_W);\
+	record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
       else if (PL == BLACK && PV == FAIL)\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
       else if (PL == WHITE && PV == FAIL)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
       else\
         record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
 \
@@ -134,11 +134,11 @@ public:
       if (PL == BLACK && PV == SUCC)\
         record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
       else if (PL == WHITE && PV == SUCC)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_W);\
+	record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
       else if (PL == BLACK && PV == FAIL)\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+        record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
       else if (PL == WHITE && PV == FAIL)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false);\
+	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
       else\
         record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
 \
