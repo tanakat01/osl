@@ -38,7 +38,6 @@ propagate_proof(int pass_left)
       {
 	if (!it->getValue<P>(pass_left).isCheckmateSuccess())
 	{
-	  std::cerr << *it << *this;
 	  ntesuki_assert(it->getValue<P>(pass_left) == ProofDisproof::LoopDetection());
 	}
       }
@@ -54,7 +53,7 @@ propagate_disproof(int pass_left)
   for (RecordList::iterator it = same_board_list->begin();
        it != same_board_list->end(); it++)
   {
-    if (this->isBetterFor<P>(&(*it)))
+    if (it->isDominatedByDisproofPieces<P>(this, pass_left))
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
@@ -361,6 +360,7 @@ setProofPieces(int pass_left,
   for (unsigned int j = pass_left; j < SIZE; j++)
   {
     setPDPieces<P>(j, proof_pieces);
+    setPDPieces<O>(j, proof_pieces);//for attack back
   }
 }
 
@@ -627,6 +627,22 @@ isDominatedByProofPieces(PdNtesukiRecord* record, int pass_left)
   const PieceStand& other_pp = record->getPDPieces<P>(pass_left);
 
   return my_stand.isSuperiorOrEqualTo(other_pp);
+}
+
+/* See if this is dominated by the disproof pieces for record
+ */
+template <osl::Player P>
+bool
+osl::ntesuki::PdNtesukiRecord::
+isDominatedByDisproofPieces(PdNtesukiRecord* record, int pass_left)
+{
+  if (!record->getValue<P>(pass_left).isCheckmateFail()) return false;
+
+  const PieceStand& my_stand = (P == WHITE) ?
+    black_stand : white_stand;
+  const PieceStand& other_dp = record->getPDPieces<P>(pass_left);
+
+  return my_stand.isSuperiorOrEqualTo(other_dp);
 }
 
 /* See if this dominated by record
