@@ -25,6 +25,7 @@ class ProofDisproofPieces : public CppUnit::TestFixture {
   CPPUNIT_TEST(test_disproof0tesuki0);
   CPPUNIT_TEST(test_disproof0tesuki1);
   CPPUNIT_TEST(test_disproof1tesuki0);
+  CPPUNIT_TEST(test_disproof1tesuki1);
   CPPUNIT_TEST_SUITE_END();
 public:
   void test_proof0tesuki0();
@@ -39,6 +40,7 @@ public:
   void test_disproof0tesuki0();
   void test_disproof0tesuki1();
   void test_disproof1tesuki0();
+  void test_disproof1tesuki1();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(ProofDisproofPieces);
 
@@ -210,6 +212,8 @@ void ProofDisproofPieces::test_proof0tesuki1()
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
   PieceStand correct;
+  correct.add(PAWN, 1);
+  correct.add(GOLD, 2);
 
   CPPUNIT_ASSERT_EQUAL(correct, ans);
 }
@@ -547,6 +551,45 @@ void ProofDisproofPieces::test_disproof1tesuki0()
   correct.add(KNIGHT,4);
   correct.add(LANCE,4);
   correct.add(PAWN,15);
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+}
+
+void ProofDisproofPieces::test_disproof1tesuki1()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  * -OU-KI * \n"
+    "P2 *  *  *  *  *  *  * +KI * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU *  *  *  *  *  *  * \n"
+    "P8+KI+GI *  *  *  *  *  *  * \n"
+    "P9+OU+KI *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "-\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(1);
+
+  PieceStand correct;
+  correct.add(ROOK, 2);
+  correct.add(BISHOP, 2);
+  correct.add(GOLD,0);
+  correct.add(SILVER,3);
+  correct.add(KNIGHT,4);
+  correct.add(LANCE,4);
+  correct.add(PAWN,16);
+
 
   CPPUNIT_ASSERT_EQUAL(correct, ans);
 }

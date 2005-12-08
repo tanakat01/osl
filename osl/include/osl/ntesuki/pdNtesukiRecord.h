@@ -362,6 +362,10 @@ namespace osl
 				 int pass_left);
 
       template <Player P>
+      bool isDominatedByDisproofPieces(PdNtesukiRecord* record,
+				       int pass_left);
+
+      template <Player P>
       bool isBetterFor(PdNtesukiRecord* record);
     };
     std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);

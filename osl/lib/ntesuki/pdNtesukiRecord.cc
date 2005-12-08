@@ -54,7 +54,23 @@ lookup_same_board_list()
 			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
 	return;	
       }
-      else if (this->isDominatedByProofPieces<WHITE>(&(*it), pass_left)
+      else if (isDominatedByProofPieces<WHITE>(&(*it), pass_left)
+	       && !it->getDominator<WHITE>(pass_left))
+      {
+	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
+			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	return;
+      }
+      else if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left)
+	       && !it->getDominator<BLACK>(pass_left))
+      {
+	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
+			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	return;
+      }
+      else if (isDominatedByDisproofPieces<WHITE>(&(*it), pass_left)
 	       && !it->getDominator<WHITE>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
@@ -302,7 +318,10 @@ namespace osl
     {
       os << "player:\t"  << record.key.turn() << "\n"
 	 << "visited:\t"  << record.isVisited() << "\n"
-	 << record.key << "\n";
+	 << record.key << "\n"
+	 << record.black_stand << "\n"
+	 << record.white_stand << "\n";
+
       
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
