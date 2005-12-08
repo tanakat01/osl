@@ -140,19 +140,21 @@ setUpAttackNode(NumEffectState& state,
   FixedDepthSearcher fixed_searcher(state);
   PieceStand proof_pieces;
 
-  if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
+  if (!EffectUtil::isKingInCheck(P, state))
   {
-    NtesukiMove& best_move = moves.add(check_move);
-    best_move.setCheck();
-    best_move.setImmediateCheckmate<P>();
-
-    TRY_DFPN;
-    setResult<P>(0, ProofDisproof::Checkmate(),
-		 &best_move, NULL, false, &proof_pieces);
-    CATCH_DFPN;
-
-    return;
+    if (fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
+    {
+      NtesukiMove& best_move = moves.add(check_move);
+      best_move.setCheck();
+      best_move.setImmediateCheckmate<P>();
+      
+      TRY_DFPN;
+      setResult<P>(0, ProofDisproof::Checkmate(),
+		   &best_move, NULL, false, &proof_pieces);
+      CATCH_DFPN;
+      
+      return;
+    }
   }
 
   if (!generate_move) return;
