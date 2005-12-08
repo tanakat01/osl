@@ -53,6 +53,10 @@ propagate_disproof(int pass_left)
   for (RecordList::iterator it = same_board_list->begin();
        it != same_board_list->end(); it++)
   {
+    if (&(*it) == this)
+    {
+      continue;
+    }
     if (it->isDominatedByDisproofPieces<P>(this, pass_left))
     {
       if (!it->getValue<P>(pass_left).isFinal())
@@ -68,7 +72,7 @@ propagate_disproof(int pass_left)
       {
 	if (!it->getValue<P>(pass_left).isCheckmateFail())
 	{
-	  ntesuki_assert(false);
+	  ntesuki_assert(it->getValue<P>(pass_left) == ProofDisproof::LoopDetection());
 	}
       }
     }
@@ -638,8 +642,8 @@ isDominatedByDisproofPieces(PdNtesukiRecord* record, int pass_left)
 {
   if (!record->getValue<P>(pass_left).isCheckmateFail()) return false;
 
-  const PieceStand& my_stand = (P == WHITE) ?
-    black_stand : white_stand;
+  const PieceStand& my_stand = (P == BLACK) ?
+    white_stand : black_stand;
   const PieceStand& other_dp = record->getPDPieces<P>(pass_left);
 
   return my_stand.isSuperiorOrEqualTo(other_dp);

@@ -522,7 +522,7 @@ void ProofDisproofPieces::test_disproof1tesuki0()
   SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  *  * -OU\n"
     "P2 *  *  *  *  *  *  *  *  * \n"
-    "P3 *  *  *  *  *  *  * -KI * \n"
+    "P3 *  *  *  *  *  *  * -KE * \n"
     "P4 *  *  *  *  *  *  * +FU * \n"
     "P5 *  *  *  *  *  *  *  *  * \n"
     "P6 *  *  *  *  *  *  *  *  * \n"
@@ -546,9 +546,9 @@ void ProofDisproofPieces::test_disproof1tesuki0()
   PieceStand correct;
   correct.add(ROOK, 2);
   correct.add(BISHOP, 2);
-  correct.add(GOLD,1);
+  correct.add(GOLD,2);
   correct.add(SILVER,3);
-  correct.add(KNIGHT,4);
+  correct.add(KNIGHT,3);
   correct.add(LANCE,4);
   correct.add(PAWN,15);
 
