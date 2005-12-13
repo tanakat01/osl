@@ -1,5 +1,7 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/move.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
 //#include "osl/ntesuki/ntesukiRecordPtr.h"
 
 #include <cppunit/TestCase.h>
@@ -91,7 +93,7 @@ public:
   //for experiments with positions where black is to play
 #define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
     {\
-      SimpleState state;\
+      NumEffectState state(sstate);\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
@@ -120,7 +122,7 @@ public:
 
 #define TEST_DOMINANCE_AFTER(I,PL,PV,BV,WV) \
     {\
-      SimpleState state;\
+      NumEffectState state(sstate);\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
@@ -150,7 +152,20 @@ public:
   void testDominanceSet_P()
   {
     HashKey key_P, key_Q;
-    hash::Hash_Gen_Table.addHashKey(key_P,Position::STAND(),newPtypeO(BLACK,PAWN));
+
+    SimpleState sstate = CsaString(
+    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  * -KA * \n"
+    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU+FU * \n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P+00FU\n"
+    "+\n").getInitialState();;
+    key_P = HashKey::calcHash(sstate);
     PieceStand ps_P_W(0, 0, 0, 0, 0, 0, 0, 0);
     PieceStand ps_Q_W(1, 0, 0, 0, 0, 0, 0, 0);
 
@@ -189,7 +204,20 @@ public:
   void testDominanceSet_Q()
   {
     HashKey key_P, key_Q;
-    hash::Hash_Gen_Table.addHashKey(key_Q,Position::STAND(),newPtypeO(WHITE,PAWN));
+
+    SimpleState sstate = CsaString(
+    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  * -KA * \n"
+    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU+FU * \n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P-00FU\n"
+    "+\n").getInitialState();;
+    key_P = HashKey::calcHash(sstate);
     PieceStand ps_P_W(1, 0, 0, 0, 0, 0, 0, 0);
     PieceStand ps_Q_W(0, 0, 0, 0, 0, 0, 0, 0);
 
