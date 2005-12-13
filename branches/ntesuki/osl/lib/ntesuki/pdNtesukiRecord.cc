@@ -196,6 +196,16 @@ getBestMoveSlow(Player P, int i) const
     return getBestMove<WHITE>(i);
 }
 
+bool
+osl::ntesuki::PdNtesukiRecord::
+isByFixedSlow(Player P) const
+{
+  if (P == BLACK)
+    return isByFixed<BLACK>();
+  else
+    return isByFixed<WHITE>();
+}
+
 const osl::ntesuki::PdNtesukiRecord*
 osl::ntesuki::PdNtesukiRecord::
 getDominatorSlow(Player P, int i) const
