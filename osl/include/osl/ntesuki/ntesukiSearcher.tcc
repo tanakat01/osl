@@ -23,9 +23,11 @@ using namespace osl::ntesuki;
 #define DUAL_LAMBDA
 #define PASS_SIMULATION
 #define PASS_ON_ATTACK
+
 #define DELAY_CHECK_DEFENSE
 #define NO_CHECK_DEFENSE	//must use with delay DELAY_CHECK_DEFENSE
 #define GYAKUOUTE_LIMIT	11	//must use with delay NO_CHECK_DEFENSE
+
 #define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 #define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
@@ -468,7 +470,7 @@ attack(PdNtesukiRecord* record,
     if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
     {
       /* Immediate Checkmate */
-      result = ProofDisproof::Checkmate();  
+      result = ProofDisproof::Checkmate();
       RETURN;
     }
 
@@ -1054,6 +1056,7 @@ defense(PdNtesukiRecord* record,
     TRY_DFPN;
     record->setUpDefenseNode<P>(state, mg);
     CATCH_DFPN;
+
     if (record->getValue<attacker>(pass_left).isCheckmateFail())
     {
       /* Immediate Checkmate */

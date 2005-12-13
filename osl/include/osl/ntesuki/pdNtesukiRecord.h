@@ -131,13 +131,13 @@ namespace osl
       void setPass(PdNtesukiRecord *record);
 
       /**
-       * 登録されてる最善手を返す
+       * 登録されてる最善手を返す.
        */
       template <Player P> const NtesukiMove* getBestMove(int i) const;
       const NtesukiMove* getBestMoveSlow(Player P, int i) const;
 
       /**
-       * Loop になっているかチェック
+       * Loop になっているかチェック.
        */
       bool isVisited() const { return visited; }
 
@@ -153,6 +153,12 @@ namespace osl
 	visited = false;
       }
 
+      /**
+       * Fixed Depth Searcher によって値が設定されたか.
+       */
+      template <Player P> bool isByFixed() const;
+      bool isByFixedSlow(Player P) const;
+      
       /**
        * Dominance によって決まったノードだったら，その Dominate しているノード.
        */
@@ -244,12 +250,29 @@ namespace osl
 
       bool visited;
       bool by_simulation;
+      bool by_fixed_black, by_fixed_white;
       CArray<bool, SIZE> read_interpose;
       CArray<bool, SIZE> read_check_defense;
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
       
       PdNtesukiRecord();
+
+      template <Player P> bool& by_fixed()
+      {
+	if (P == BLACK)
+	  return by_fixed_black;
+	else
+	  return by_fixed_white;
+      }
+
+      template <Player P> const bool& by_fixed() const
+      {
+	if (P == BLACK)
+	  return by_fixed_black;
+	else
+	  return by_fixed_white;
+      }
 
       template <Player P> PieceStand& piece_stand()
       {

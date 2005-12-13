@@ -143,6 +143,8 @@ checkAttackDisproof(const PdNtesukiTable* table,
     return true;//TODO twin list
   else if (record->getValue<attacker>(pass_left) == ProofDisproof::AttackBack())
     return true;
+  else if (record->isByFixed<attacker>())
+    return true;
   
   const NtesukiMoveList moves = record->moves;
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
@@ -282,6 +284,8 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
 
   //TODO loop
   if (record->getValue<attacker>(pass_left) == ProofDisproof::LoopDetection())
+    return true;
+  else if (record->isByFixed<attacker>())
     return true;
 
   const NtesukiMove *m  = record->getBestMove<attacker>(pass_left);

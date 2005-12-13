@@ -157,10 +157,11 @@ setUpAttackNode(NumEffectState& state,
       best_move.setImmediateCheckmate<P>();
       
       TRY_DFPN;
-      setResult<P>(0, ProofDisproof::Checkmate(),
-		   &best_move, NULL, false, &proof_pieces);
+      setResult<P>(0, ProofDisproof::Checkmate(), &best_move, NULL, false, &proof_pieces);
       CATCH_DFPN;
       
+      by_fixed<P>() = true;
+
       return;
     }
   }
@@ -216,12 +217,13 @@ setUpDefenseNode(NumEffectState& state,
     NtesukiMove& best_move = moves.add(check_move);
     best_move.setCheck();
     best_move.setImmediateCheckmate<P>();
-
+    
     TRY_DFPN;
     setResult<P>(0, ProofDisproof::Checkmate(),
 		 &best_move, NULL, false, &proof_pieces);
     CATCH_DFPN;
-
+    by_fixed<P>() = true;
+    
     return;
   }
 
@@ -796,6 +798,14 @@ triedPropagatedOracle(int pass_left)
 {
   assert(false == propagated_oracle<P>()[pass_left]);
   propagated_oracle<P>()[pass_left] = true;
+}
+
+template <osl::Player P>
+bool
+osl::ntesuki::PdNtesukiRecord::
+isByFixed() const
+{
+  return by_fixed<P>();
 }
 
 template <osl::Player P>
