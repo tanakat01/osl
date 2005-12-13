@@ -24,6 +24,8 @@ using namespace osl::ntesuki;
 #define PASS_SIMULATION
 #define PASS_ON_ATTACK
 #define DELAY_CHECK_DEFENSE
+#define NO_CHECK_DEFENSE	//must use with delay DELAY_CHECK_DEFENSE
+#define GYAKUOUTE_LIMIT	11	//must use with delay NO_CHECK_DEFENSE
 #define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 #define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 #define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
@@ -102,7 +104,7 @@ AttackHelper
   const PdNtesukiRecord* oracle_attack;
   const PdNtesukiRecord* oracle_defense;
   int distance;
-  int non_checkmove_count;
+  int gyakuoute_count;
 public:
   AttackHelper(Search* searcher,
 	       PdNtesukiRecord* record,
@@ -112,12 +114,12 @@ public:
 	       unsigned int disproof_limit,
 	       unsigned int pass_left,
 	       int distance,
-	       int non_checkmove_count)
+	       int gyakuoute_count)
     : proof_limit(proof_limit), disproof_limit(disproof_limit),
       pass_left(pass_left),
       searcher(searcher), record(record),
       oracle_attack(oracle_attack), oracle_defense(oracle_defense),
-      distance(distance), non_checkmove_count(non_checkmove_count)
+      distance(distance), gyakuoute_count(gyakuoute_count)
   {
   }
 	
@@ -126,7 +128,7 @@ public:
     (*searcher).template defense<PlayerTraits<P>::opponent>
       (record, oracle_attack, oracle_defense,
        proof_limit, disproof_limit, pass_left,
-       distance, non_checkmove_count);
+       distance, gyakuoute_count);
   }
 }; // AttackHelper
 
@@ -182,7 +184,7 @@ DefenseHelper
   const PdNtesukiRecord* oracle_defense;
 
   int distance;
-  int non_checkmove_count;
+  int gyakuoute_count;
 public:
   DefenseHelper(Search* searcher,
 		PdNtesukiRecord* record,
@@ -192,11 +194,11 @@ public:
 		unsigned int disproof_limit,
 		unsigned int pass_left,
 		int distance,
-		int non_checkmove_count)
+		int gyakuoute_count)
     : proof_limit(proof_limit), disproof_limit(disproof_limit),
       pass_left(pass_left), searcher(searcher), record(record),
       oracle_attack(oracle_attack), oracle_defense(oracle_defense),
-      distance(distance), non_checkmove_count(non_checkmove_count)
+      distance(distance), gyakuoute_count(gyakuoute_count)
   {
   }
 
@@ -205,7 +207,7 @@ public:
     (*searcher).template attack<PlayerTraits<P>::opponent>
       (record, oracle_attack, oracle_defense,
        proof_limit, disproof_limit,
-       pass_left, distance, non_checkmove_count);
+       pass_left, distance, gyakuoute_count);
   }
 };// DefenseHelper
 
@@ -389,7 +391,7 @@ attack(PdNtesukiRecord* record,
        const PdNtesukiRecord* oracle_defense,
        unsigned int proof_limit, unsigned int disproof_limit,
        const int pass_left, unsigned short distance,
-       int non_checkmove_count)
+       int gyakuoute_count)
 {
   const Player attacker = P;
   const Player defender = PlayerTraits<P>::opponent;
@@ -443,7 +445,7 @@ attack(PdNtesukiRecord* record,
       TRY_DFPN;
       defense<P>(record, NULL, NULL,
 		 disproof_limit_child, proof_limit_child,
-		 pass_left, distance, non_checkmove_count);
+		 pass_left, distance, gyakuoute_count);
       CATCH_DFPN;
       result = record->getValue<attacker>(pass_left);
       if (result.isFinal())
@@ -511,7 +513,7 @@ attack(PdNtesukiRecord* record,
       
       attack<P>(record, NULL, NULL,
 		proof_limit, disproof_limit,
-		pass_left - 1, distance, non_checkmove_count);
+		pass_left - 1, distance, gyakuoute_count);
       
       CATCH_DFPN;
       RETURN_ON_STOP;
@@ -715,7 +717,7 @@ attack(PdNtesukiRecord* record,
 
     /* このノードの証明数・反証数を設定する
      */
-#if 1
+#ifdef DUAL_LAMBDA
     {
       unsigned int proof_here = proof_child;
       proof_here += record->getValue<defender>(pass_left).disproof();
@@ -748,9 +750,6 @@ attack(PdNtesukiRecord* record,
     disproof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 				       disproof_limit, disproof_child) - sum_disproof;
 
-    int non_checkmove_count_child = non_checkmove_count;
-    if (!best_move->isCheck()) ++non_checkmove_count_child;
-
     PdNtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, *best_move);
     ntesuki_assert(record_child);
     ntesuki_assert(best_move->getRecord());
@@ -769,7 +768,7 @@ attack(PdNtesukiRecord* record,
 					      disproof_child,
 					      pass_left,
 					      distance + 1,
-					      non_checkmove_count_child);
+					      gyakuoute_count);
       PlayMoveLock pml(moves_played, best_move->getMove());
       TRY_DFPN;
       ApplyMoveWithPath<P>::doUndoMove(state, path, best_move->getMove(), helper);
@@ -957,7 +956,7 @@ defense(PdNtesukiRecord* record,
 	const PdNtesukiRecord* oracle_defense,
 	unsigned int proof_limit, unsigned int disproof_limit,
 	int pass_left, unsigned short distance,
-	int non_checkmove_count)
+	int gyakuoute_count)
 {
   const Player attacker = PlayerTraits<P>::opponent;
   const Player defender = P;
@@ -1009,7 +1008,7 @@ defense(PdNtesukiRecord* record,
       TRY_DFPN;
       attack<P>(record, NULL, NULL,
 		disproof_limit_child, proof_limit_child,
-		pass_left, distance, non_checkmove_count);
+		pass_left, distance, gyakuoute_count);
       CATCH_DFPN;
       result = record->getValue<attacker>(pass_left);
       if (result.isFinal())
@@ -1035,7 +1034,7 @@ defense(PdNtesukiRecord* record,
 
       defense<P>(record, oracle_attack, oracle_defense,
 		 proof_limit, disproof_limit,
-		 pass_left - 1, distance, non_checkmove_count);
+		 pass_left - 1, distance, gyakuoute_count);
 
       CATCH_DFPN;
       RETURN_ON_STOP;
@@ -1215,7 +1214,9 @@ defense(PdNtesukiRecord* record,
       if (move.isInterpose() && !read_interpose) continue;
 #endif
 #ifdef DELAY_CHECK_DEFENSE
-      if (move.isCheck() && !read_check_defense)
+      if (move.isCheck() &&
+	  pass_left > 0 &&
+	  !read_check_defense)
       {
 	delayed_check_count++;
 	continue;
@@ -1314,12 +1315,26 @@ defense(PdNtesukiRecord* record,
 #endif
 
 #ifdef DELAY_CHECK_DEFENSE
+#ifdef NO_CHECK_DEFENSE
+
+#ifdef GYAKUOUTE_LIMIT
+      if (read_check_defense == false &&
+	  gyakuoute_count < GYAKUOUTE_LIMIT)
+      {
+	read_check_defense = true;
+	record->setReadCheckDefense(pass_left);
+	continue;
+      }
+#endif
+
+#else
       if (read_check_defense == false)
       {
 	read_check_defense = true;
 	record->setReadCheckDefense(pass_left);
 	continue;
       }
+#endif
 #endif
       result = ProofDisproof::Checkmate();
       TRY_DFPN;
@@ -1338,7 +1353,7 @@ defense(PdNtesukiRecord* record,
 
     /* このノードの証明数・反証数を設定する
      */
-#if 1
+#ifdef DUAL_LAMBDA
     {
       unsigned int proof_here = sum_proof;
       proof_here += record->getValue<defender>(pass_left).disproof();
@@ -1382,6 +1397,9 @@ defense(PdNtesukiRecord* record,
 	(record->getPass() ? record->getPass() : oracle_attack)	:
 	NULL;
 
+      int gyakuoute_count_child = gyakuoute_count;
+      if (best_move->isCheck() && pass_left > 0) ++gyakuoute_count_child;
+
       DefenseHelper<NtesukiSearcher, P> helper(this,
 					       record_child,
 					       oracle_attack_child,
@@ -1390,7 +1408,7 @@ defense(PdNtesukiRecord* record,
 					       disproof_child,
 					       pass_left,
 					       distance + 1,
-					       non_checkmove_count);
+					       gyakuoute_count_child);
 
       PlayMoveLock pml(moves_played, best_move->getMove());
       TRY_DFPN;
@@ -1652,10 +1670,10 @@ search()
 	disproof_limit = GRAIN + result.disproof() - result.disproof() % GRAIN;
       }
     }
-    else//P != attacker
+    else//attacker != turn
     {
       if (0 == passLimit &&
-	  !EffectUtil::isKingInCheck(P, state))
+	  !EffectUtil::isKingInCheck(defender, state))
       {
 	  if (verbose) std::cerr << "No Check" << std::endl;
 	  continue;

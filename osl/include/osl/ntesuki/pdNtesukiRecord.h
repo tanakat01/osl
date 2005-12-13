@@ -69,6 +69,15 @@ namespace osl
       }
 
       /**
+       * この局面での各プレイヤの持駒.
+       */
+      template<Player P> const PieceStand&
+      getPieceStand() const
+      {
+	return piece_stand<P>();
+      }
+
+      /**
        * シミュレーションで使う手.
        * dominance で証明された局面の moves は空なので，
        * dominator の moves を使う.
@@ -86,7 +95,7 @@ namespace osl
 		     const NtesukiMove *m,
 		     const PdNtesukiRecord* d,
 		     const PieceStand* ps,
-		     const SimpleState* state);
+		     const NumEffectState* state);
       /**
        * 反証駒を計算する
        */
@@ -97,7 +106,7 @@ namespace osl
 			const NtesukiMove *m,
 			const PdNtesukiRecord* d,
 			const PieceStand* ps,
-			const SimpleState* state);
+			const NumEffectState* state);
       /**
        * 探索の結果を格納する
        */
@@ -108,7 +117,7 @@ namespace osl
 		const PdNtesukiRecord* d,
 		bool bs,
 		const PieceStand* ps = NULL,
-		const SimpleState* state = NULL);
+		const NumEffectState* state = NULL);
 
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
@@ -242,6 +251,22 @@ namespace osl
       
       PdNtesukiRecord();
 
+      template <Player P> PieceStand& piece_stand()
+      {
+	if (P == BLACK)
+	  return black_stand;
+	else
+	  return white_stand;
+      }
+
+      template <Player P> const PieceStand& piece_stand() const
+      {
+	if (P == BLACK)
+	  return black_stand;
+	else
+	  return white_stand;
+      }
+
       template <Player P> values_t& values()
       {
 	if (P == BLACK)
@@ -344,7 +369,7 @@ namespace osl
 	       const NtesukiMove *m,
 	       const PdNtesukiRecord* d,
 	       const PieceStand* ps,
-	       const SimpleState* state);
+	       const NumEffectState* state);
 
       /**
        * Dominace の伝播用.

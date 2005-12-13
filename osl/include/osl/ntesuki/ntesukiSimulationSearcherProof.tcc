@@ -15,6 +15,7 @@ using namespace osl;
 using namespace osl::ntesuki;
 
 #define USE_LIGHT
+#define NO_CHECK_DEFENSE
 
 #ifndef RETURN
 #ifndef NDEBUG
@@ -241,7 +242,9 @@ attackForProof(PdNtesukiRecord* record,
     NtesukiMove& best_move = record->moves.add(move);
     best_move.setRecord(record_child);
     best_move.setCheckmateSuccess<attacker>(pass_left);
+    TRY_DFPN;
     record->setResult<attacker>(pass_left, result, &best_move, NULL, true);
+    CATCH_DFPN;
     RETURN;
   }
 
@@ -377,6 +380,9 @@ defenseForProof(PdNtesukiRecord* record,
     if (move.isCheckmateSuccess<attacker>(pass_left)) continue;
 
     const NtesukiMove *move_orig = find_move(move, moves_orig);
+#ifdef NO_CHECK_DEFENSE
+    if (move.isCheck()) continue;
+#endif
     if (!move_orig ||
 	move_orig->isCheck() != move.isCheck())
     {
@@ -389,7 +395,9 @@ defenseForProof(PdNtesukiRecord* record,
     if(record_child->isVisited())
     {
       result = ProofDisproof::LoopDetection();
+      TRY_DFPN;
       record->setResult<attacker>(pass_left, result, &move, NULL, true);
+      CATCH_DFPN;
       RETURN;
     }
 
@@ -432,7 +440,9 @@ defenseForProof(PdNtesukiRecord* record,
   }
   else
   {
+    TRY_DFPN;
     record->setResult<attacker>(pass_left, result, NULL, NULL, true, NULL, &state);
+    CATCH_DFPN;
   }
   RETURN;
 }

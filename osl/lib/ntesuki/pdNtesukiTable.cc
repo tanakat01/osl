@@ -7,6 +7,8 @@
 #include "osl/move_classifier/check.h"
 #include <iostream>
 
+#define NO_CHECK_DEFENSE
+
 osl::ntesuki::PdNtesukiTable::
 PdNtesukiTable(unsigned int capacity, bool verbose)
   : table(new Table(capacity)), verbose(verbose) {}
@@ -227,6 +229,9 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& m = *move_it;
+#ifdef NO_CHECK_DEFENSE
+    if (move_it->isCheck()) continue;
+#endif
     const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child);
     if (!record->getDominator<attacker>(pass_left) &&
@@ -236,7 +241,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
       std::cerr << "checkDefenseProof : NORMAL record_child\n";
       dump_error(key, record, key_child, record_child, m, pass_left);
       return false;
-      }
+    }
   }
 
   if (0 != pass_left &&

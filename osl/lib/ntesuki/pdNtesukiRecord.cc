@@ -50,32 +50,40 @@ lookup_same_board_list()
 	  && !it->getDominator<BLACK>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	TRY_DFPN;
 	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	CATCH_DFPN;
 	return;	
       }
       else if (isDominatedByProofPieces<WHITE>(&(*it), pass_left)
 	       && !it->getDominator<WHITE>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	TRY_DFPN;
 	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	CATCH_DFPN;
 	return;
       }
       else if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left)
 	       && !it->getDominator<BLACK>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	TRY_DFPN;
 	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	CATCH_DFPN;
 	return;
       }
       else if (isDominatedByDisproofPieces<WHITE>(&(*it), pass_left)
 	       && !it->getDominator<WHITE>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	TRY_DFPN;
 	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	CATCH_DFPN;
 	return;
       }
       else if (it->isBetterFor<BLACK>(this))
@@ -84,16 +92,20 @@ lookup_same_board_list()
 	    !it->getDominator<WHITE>(pass_left))
 	{
 	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	  TRY_DFPN;
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	  CATCH_DFPN;
 	  return;
 	}
 	if (it->getValue<BLACK>(pass_left).isCheckmateFail() &&
 	    !it->getDominator<BLACK>(pass_left))
 	{
 	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	  TRY_DFPN;
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	  CATCH_DFPN;
 	  break;
 	}
       }
@@ -103,16 +115,20 @@ lookup_same_board_list()
 	    !it->getDominator<BLACK>(pass_left))
 	{
 	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
+	  TRY_DFPN;
 	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
 			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+	  CATCH_DFPN;
 	  return;
 	}
 	else if (it->getValue<WHITE>(pass_left).isCheckmateFail() &&
 		 !it->getDominator<WHITE>(pass_left))
 	{
 	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	  TRY_DFPN;
 	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
 			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+	  CATCH_DFPN;
 	  break;
 	}
       }
@@ -215,7 +231,7 @@ namespace osl
 		     const PdNtesukiRecord* d,
 		     bool bs,
 		     const PieceStand* psa,
-		     const SimpleState* state);
+		     const NumEffectState* state);
     template
     void PdNtesukiRecord::
     setResult<WHITE>(int i,
@@ -224,7 +240,7 @@ namespace osl
 		     const PdNtesukiRecord* d,
 		     bool bs,
 		     const PieceStand* ps,
-		     const SimpleState* state);
+		     const NumEffectState* state);
 
     template
     void PdNtesukiRecord::
