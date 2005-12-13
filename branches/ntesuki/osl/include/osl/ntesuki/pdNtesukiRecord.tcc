@@ -6,6 +6,7 @@
 #include "osl/threatmate/kfendPredictor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
+#include "osl/effect_util/unblockableCheck.h"
 #include "osl/pieceStand.h"
 
 #define PAWN_CHECKMATE_SENSITIVE
@@ -38,6 +39,7 @@ propagate_proof(int pass_left)
       {
 	if (!it->getValue<P>(pass_left).isCheckmateSuccess())
 	{
+	  std::cerr << *it << *this;
 	  ntesuki_assert(it->getValue<P>(pass_left) == ProofDisproof::LoopDetection() ||
 			 getValue<P>(pass_left) == ProofDisproof::LoopDetection());
 	}
@@ -290,7 +292,7 @@ setProofPieces(int pass_left,
 	       const NtesukiMove *m,
 	       const PdNtesukiRecord* d,
 	       const PieceStand* ps,
-	       const SimpleState* state)
+	       const NumEffectState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
   PieceStand proof_pieces;
@@ -333,14 +335,17 @@ setProofPieces(int pass_left,
   {
     /* set_proof_tree_AND
      */
+    ntesuki_assert(turn() != P);
+
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
     {
       const PdNtesukiRecord* record_child = move_it->getRecord();
       if (!record_child)
       {
-	ntesuki_assert(0 == pass_left &&
-		       (!move_it->isCheck() || move_it->isNoPromote()));
+	ntesuki_assert(move_it->isCheck() ||
+		       (0 == pass_left &&
+		       (!move_it->isCheck() || move_it->isNoPromote())));
 	continue;
       }
 
@@ -351,17 +356,32 @@ setProofPieces(int pass_left,
 
     /* monopolized pieces */
     ntesuki_assert(state);
-
-    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    
+    if (! effect_util::UnblockableCheck::isMember(O, *state))
     {
-      const Ptype ptype = PieceStand::order[i];
-      if (!state->hasPieceOnStand(O, ptype))
+      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
       {
-	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
-	ntesuki_assert(diff >= 0);
-	if (diff) proof_pieces.add(ptype, diff);
+	const Ptype ptype = PieceStand::order[i];
+	if (!state->hasPieceOnStand(O, ptype))
+	{
+	  const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
+	  ntesuki_assert(diff >= 0);
+	  if (diff) proof_pieces.add(ptype, diff);
+	}
       }
     }
+  }
+
+  const PieceStand& my_stand = piece_stand<P>();
+  if (!my_stand.hasMoreThan<BLACK>(proof_pieces))
+  {
+    std::cerr << "\nerror in proof" << P << "\n"
+	      << *this
+	      << proof_pieces << "\n";
+    if (ps) std::cerr << *ps;
+    else if (m) std::cerr << *m << "\n";
+    else if (state) std::cerr << *state;
+    ntesuki_assert(false);
   }
 
   for (unsigned int j = pass_left; j < SIZE; j++)
@@ -379,7 +399,7 @@ setDisproofPieces(int pass_left,
 		  const NtesukiMove *m,
 		  const PdNtesukiRecord* d,
 		  const PieceStand* ps,
-		  const SimpleState* state)
+		  const NumEffectState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
   PieceStand disproof_pieces;
@@ -393,7 +413,8 @@ setDisproofPieces(int pass_left,
   else if (P != turn() &&
 	   pass_left > 0 &&
 	   after_pass &&
-	   after_pass->getValue<P>(pass_left - 1).isCheckmateFail())
+	   (after_pass->getValue<P>(pass_left - 1).isCheckmateFail() ||
+	    after_pass->isVisited()))
   {
     /* Pass
      */
@@ -401,7 +422,7 @@ setDisproofPieces(int pass_left,
   }
   else if (m)
   {
-    /* set_proof_tree_OR
+    /* set_disproof_tree_OR
      */
     ntesuki_assert(turn() != P);
 
@@ -420,8 +441,10 @@ setDisproofPieces(int pass_left,
   }
   else
   {
-    /* set_proof_tree_AND
+    /* set_disproof_tree_AND
      */
+    ntesuki_assert(turn() == P);
+
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
     {
@@ -441,18 +464,54 @@ setDisproofPieces(int pass_left,
     /* monopolized pieces */
     ntesuki_assert(state);
 
-    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    //if (! effect_util::UnblockableCheck::isMember(P, *state))
+    if (true)
     {
-      const Ptype ptype = PieceStand::order[i];
-      if (!state->hasPieceOnStand(P, ptype))
+      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
       {
-	const int diff = state->countPiecesOnStand(O, ptype) - disproof_pieces.get(ptype);
-	ntesuki_assert(diff >= 0);
-	if (diff) disproof_pieces.add(ptype, diff);
+	const Ptype ptype = PieceStand::order[i];
+	if (!state->hasPieceOnStand(P, ptype))
+	{
+	  const int diff = state->countPiecesOnStand(O, ptype) - disproof_pieces.get(ptype);
+	  
+	  if (diff < 0)
+	  {
+	    std::cerr << "\nerror!\n" << *this;
+	    for (NtesukiMoveList::iterator move_it = moves.begin();
+		 move_it != moves.end(); move_it++)
+	    {
+	      std::cerr << *move_it << "\n";
+	      const PdNtesukiRecord* record_child = move_it->getRecord();
+	      if (record_child) std::cerr << *record_child;
+	    }
+	  }
+	  
+	  ntesuki_assert(diff >= 0);
+	  if (diff) disproof_pieces.add(ptype, diff);
+	}
       }
     }
   }
 
+  const PieceStand& my_stand = piece_stand<O>();
+  if (!my_stand.isSuperiorOrEqualTo(disproof_pieces))
+  {
+    std::cerr << "\nerror in disproof" << P << "\n"
+	      << *this
+	      << disproof_pieces << "\n";
+    if (ps) std::cerr << *ps;
+    else if (m) std::cerr << *m << "\n";
+    else if (state) std::cerr << *state;
+    for (NtesukiMoveList::iterator move_it = moves.begin();
+	 move_it != moves.end(); move_it++)
+    {
+      std::cerr << *move_it << "\n";
+      const PdNtesukiRecord* record_child = move_it->getRecord();
+      if (record_child) std::cerr << *record_child;
+    }
+    ntesuki_assert(false);
+  }
+  
   setPDPieces<P>(pass_left, disproof_pieces);
 }
 
@@ -464,7 +523,7 @@ setFinal(int pass_left,
 	 const NtesukiMove *m,
 	 const PdNtesukiRecord* d,
 	 const PieceStand* ps,
-	 const SimpleState* state)
+	 const NumEffectState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
 
@@ -480,6 +539,10 @@ setFinal(int pass_left,
       
       if (!values<O>()[j].isCheckmateFail())
       {
+	if (values<O>()[j].isCheckmateSuccess())
+	{
+	  std::cerr << *state << *this;
+	}
 	ntesuki_assert(!values<O>()[j].isCheckmateSuccess());
 	
 	if (d)
@@ -565,7 +628,7 @@ setResult(int i,
 	  const PdNtesukiRecord* d,
 	  bool bs,
 	  const PieceStand* ps,
-	  const SimpleState* state)
+	  const NumEffectState* state)
 {
   if(values<P>()[i].isFinal())
   {/* TODO something that should dissapear,
@@ -629,8 +692,7 @@ isDominatedByProofPieces(PdNtesukiRecord* record, int pass_left)
 {
   if (!record->getValue<P>(pass_left).isCheckmateSuccess()) return false;
 
-  const PieceStand& my_stand = (P == BLACK) ?
-    black_stand : white_stand;
+  const PieceStand& my_stand = piece_stand<P>();
   const PieceStand& other_pp = record->getPDPieces<P>(pass_left);
 
   return my_stand.isSuperiorOrEqualTo(other_pp);
@@ -643,10 +705,10 @@ bool
 osl::ntesuki::PdNtesukiRecord::
 isDominatedByDisproofPieces(PdNtesukiRecord* record, int pass_left)
 {
+  const Player O = PlayerTraits<P>::opponent;
   if (!record->getValue<P>(pass_left).isCheckmateFail()) return false;
 
-  const PieceStand& my_stand = (P == BLACK) ?
-    white_stand : black_stand;
+  const PieceStand& my_stand = piece_stand<O>();
   const PieceStand& other_dp = record->getPDPieces<P>(pass_left);
 
   return my_stand.isSuperiorOrEqualTo(other_dp);

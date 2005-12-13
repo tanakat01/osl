@@ -12,6 +12,8 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
+#define NO_CHECK_DEFENSE
+
 /* Helper classes
  */
 template <class Searcher, Player P>
@@ -233,6 +235,9 @@ defense(const PdNtesukiRecord* record_orig,
        move_it != moves.end(); move_it++)
   {
     NtesukiMove& move = *move_it;
+#ifdef NO_CHECK_DEFENSE
+    if (move.isCheck()) continue;
+#endif
 
     assert(move.isNormal());
 
@@ -266,6 +271,12 @@ startFromAttack(PdNtesukiRecord* record,
   const Player attacker = P;
   ntesuki_assert(record);
   ntesuki_assert(record_orig);
+  
+  if (!record->getPieceStand<attacker>().isSuperiorOrEqualTo
+      (record_orig->getPDPieces<attacker>(pass_left)))
+  {
+    return false;
+  }
 
   ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
 
@@ -277,9 +288,11 @@ startFromAttack(PdNtesukiRecord* record,
     ntesuki_assert(!m->isImmediateCheckmate());
 #endif
 
+    TRY_DFPN;
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
 				(record_orig->getBestMove<attacker>(pass_left)),
 				record_orig, true);
+    CATCH_DFPN;
     return true;
   }
   return false;
@@ -296,14 +309,20 @@ startFromDefense(PdNtesukiRecord* record,
   ntesuki_assert(record);
   ntesuki_assert(record_orig);
 
-  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  if (!record->getPieceStand<attacker>().isSuperiorOrEqualTo(record_orig->getPDPieces<attacker>(pass_left)))
+  {
+    return false;
+  }
 
+  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
 
   if (defense<P>(record_orig, pass_left))
   {
+    TRY_DFPN;
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
 				record_orig->getBestMove<attacker>(pass_left),
 				record_orig, true);
+    CATCH_DFPN;
     return true;
   }
   return false;
