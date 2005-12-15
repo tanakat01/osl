@@ -1,37 +1,37 @@
 # gdb debug 中以外はおすすめ (testの実行が速い)
 CXXOPTFLAGS += -O
 
-# tcmalloc を使わない場合
-USE_GPL_POOL_ALLOCATOR = 1
+# 標準mallocを使う
+USE_GPL_POOL_ALLOCATOR = 0
 
 # 詰将棋デバッグ single thread only
 CXXOPTFLAGS += -DCHECKMATE_DEBUG
 
 # opteron (64bit linux) 用
-CXXOPTFLAGS += -O2 
-CPUOPTION = -march=k8 
-CXX_HOME = /usr/local
-LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
+# CXXOPTFLAGS += -O2 
+# CPUOPTION = -march=k8 
+# CXX_HOME = /usr/local
+# LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
 
 # gcc を別のディレクトリにインストールした場合
-GXX = /usr/local/gcc-3.4/bin/g++
-CXX = /usr/local/gcc-3.4/bin/g++
-CXX_HOME = /usr/local/gcc-3.4
+# GXX = /usr/local/gcc-3.4/bin/g++
+# CXX = /usr/local/gcc-3.4/bin/g++
+# CXX_HOME = /usr/local/gcc-3.4
 
 # マシン次第
-CPUOPTION = -march=athlon-xp
+# CPUOPTION = -march=athlon-xp
 
 # icc 用
-LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
-INCLUDES += -I /usr/local/include
+# LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
+# INCLUDES += -I /usr/local/include
 
 # for MacOSX 32bit
-CXXOPTFLAGS += -O2 
-CPUOPTION = -D__WORDSIZE=32 -DNEED_EXTRA_TEMPLATE_INSTANTIATION
-CXX_HOME = /usr
-LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib -R$(CXX_HOME)/lib
-LOADLIBES = 
+# CXXOPTFLAGS += -O2 
+# CPUOPTION = -D__WORDSIZE=32 -DNEED_EXTRA_TEMPLATE_INSTANTIATION
+# CXX_HOME = /usr
+# LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib -R$(CXX_HOME)/lib
+# LOADLIBES = 
 # LDFLAGS += 
-RELEASE_CXX_OPTFLAGS = -O3 -funroll-loops  -funswitch-loops -fpeel-loops \
---param large-function-growth=48000 \
---param inline-unit-growth=8000 --param max-inline-insns-single=16000
+# RELEASE_CXX_OPTFLAGS = -O3 -funroll-loops  -funswitch-loops -fpeel-loops \
+# --param large-function-growth=48000 \
+# --param inline-unit-growth=8000 --param max-inline-insns-single=16000
