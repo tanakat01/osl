@@ -17,7 +17,7 @@ CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
 	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
-PROGRAMS = testBoard testSearch testNtesuki testAll testCategory testOpening
+PROGRAMS = testBoard testSearch testAll testCategory testOpening
 
 all : 
 	$(MAKE) update-lib
@@ -87,10 +87,6 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	analyzer/proofTreeDepth.t.o 
-NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
-	ntesukiCheckmateReason.t.o \
-	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
-#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
@@ -106,11 +102,10 @@ MISC_OBJS = misc/alarm.t.o
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) 
-Q_NTESUKI_OBJS = $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) \
- $(MISC_OBJS) $(Q_NTESUKI_OBJS)
+ $(MISC_OBJS)
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
@@ -149,9 +144,6 @@ testBoard: $(BOARD_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 testSearch: $(Q_SEARCH_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_SEARCH_OBJS) testAll.o $(LOADLIBES) 
-testNtesuki: $(Q_NTESUKI_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
-	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_NTESUKI_OBJS) testAll.o $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $(Q_CATEGORY_OBJS) testAll.o $(LOADLIBES) 
