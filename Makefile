@@ -4,10 +4,6 @@ JOBS ?= -j2
 
 all : 
 	$(MAKE) $(JOBS) -C lib
-ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
-else
-	$(MAKE) $(JOBS) -C lib/third_party/tcmalloc
-endif
 	$(MAKE) $(JOBS) -C test
 	$(MAKE) $(JOBS) -C sample
 prof : 

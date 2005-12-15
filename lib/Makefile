@@ -38,7 +38,6 @@ OBJS = 	\
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
@@ -108,9 +107,6 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o 
-NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
-	dumpPdNtesukiTable.o ntesukiSearcher.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o \
-	ntesukiMoveGeneratorAttack.o ntesukiMoveGeneratorDefense.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
