@@ -13,7 +13,8 @@ PdNtesukiRecord(signed short distance,
 		RecordList* same_board_list)
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
-     after_pass(NULL), visited(false), by_simulation(false)
+     after_pass(NULL), visited(false), by_simulation(false),
+     by_fixed_black(false), by_fixed_white(false)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));

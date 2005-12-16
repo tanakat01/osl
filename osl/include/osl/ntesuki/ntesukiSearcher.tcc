@@ -7,6 +7,7 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 
+
 using namespace osl;
 using namespace osl::ntesuki;
 
@@ -20,30 +21,28 @@ using namespace osl::ntesuki;
 
 /* Enhancement specific to ntesuki
  */
-#define DUAL_LAMBDA
+//#define DUAL_LAMBDA
 #define PASS_SIMULATION
 #define PASS_ON_ATTACK
 
 #define DELAY_CHECK_DEFENSE
-#define NO_CHECK_DEFENSE	//must use with delay DELAY_CHECK_DEFENSE
-#define GYAKUOUTE_LIMIT	11	//must use with delay NO_CHECK_DEFENSE
+#include "noCheckDefense.h" //must use with delay DELAY_CHECK_DEFENSE
+//#define GYAKUOUTE_LIMIT	5	//must use with delay NO_CHECK_DEFENSE
 
-#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
-#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
-#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
+//#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
+//#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
+//#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
 //#define READ_ATTACK_MOVES_ONLY
 
 #ifndef NDEBUG
 #define RETURN \
-  TRY_DFPN;\
   ntesuki_assert(table.isConsistent<attacker>(record, state));\
   if (record->getValue<attacker>(pass_left).proof() == 0)\
     ntesuki_assert(record->getValue<attacker>(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getValue<attacker>(pass_left).disproof() == 0)\
     ntesuki_assert(record->getValue<attacker>(pass_left).proof() > ProofDisproof::PROOF_LIMIT);\
   ntesuki_assert(result.isFinal() == record->getValue<attacker>(pass_left).isFinal());\
-  CATCH_DFPN; \
   return
 #else
 #define RETURN return
@@ -424,20 +423,16 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(record->getValue<attacker>(pass_left).proof() < proof_limit);
   ntesuki_assert(record->getValue<attacker>(pass_left).disproof() < disproof_limit);
 
-  /* 結果を Hash に格納
-   */
   ntesuki_assert(proof_limit > 0);
   ntesuki_assert(disproof_limit > 0);
-  result = ProofDisproof(proof_limit, disproof_limit);
-  TRY_DFPN;
-  record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-  CATCH_DFPN;
 
+  result = record->getValue<attacker>(pass_left);
+#ifdef DUAL_LAMBDA
   PdNtesukiResult result_defender = record->getValue<defender>(pass_left);
   unsigned int proof_limit_child =
-    std::min(proof_limit, (uint)ProofDisproof::DISPROOF_LIMIT);
+    std::min(proof_limit, result.proof());
   unsigned int disproof_limit_child =
-    std::min(disproof_limit, (uint)ProofDisproof::PROOF_LIMIT);
+    std::min(disproof_limit, result.disproof());
   if (result_defender.proof() < disproof_limit_child &&
       result_defender.disproof() < proof_limit_child)
   {
@@ -456,6 +451,7 @@ attack(PdNtesukiRecord* record,
       }
     }
   }
+#endif
 
   /*
    * 攻め手の生成
@@ -467,10 +463,10 @@ attack(PdNtesukiRecord* record,
     record->setUpAttackNode<P>(state, mg);
     CATCH_DFPN;
 
-    if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
+    if (record->getValue<attacker>(pass_left).isFinal())
     {
       /* Immediate Checkmate */
-      result = ProofDisproof::Checkmate();
+      result = record->getValue<attacker>(pass_left);
       RETURN;
     }
 
@@ -989,18 +985,14 @@ defense(PdNtesukiRecord* record,
     result = record->getValue<attacker>(pass_left);
     RETURN;
   }
-  /* 結果を Hash に格納
-   */
-  result = ProofDisproof(proof_limit, disproof_limit);
-  TRY_DFPN;
-  record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-  CATCH_DFPN;
 
+  result = record->getValue<attacker>(pass_left);
+#ifdef DUAL_LAMBDA
   PdNtesukiResult result_defender = record->getValue<defender>(pass_left);
   unsigned int proof_limit_child =
-    std::min(proof_limit, (uint)ProofDisproof::DISPROOF_LIMIT);
+    std::min(proof_limit, result.proof());
   unsigned int disproof_limit_child =
-    std::min(disproof_limit, (uint)ProofDisproof::PROOF_LIMIT);
+    std::min(disproof_limit, result.disproof());
   if (result_defender.proof() < disproof_limit_child &&
       result_defender.disproof() < proof_limit_child)
   {
@@ -1019,7 +1011,7 @@ defense(PdNtesukiRecord* record,
       }
     }
   }
-
+#endif
   /* n が少ないときの結果を参照
    * - when n equals 0, this node is disproven unless is under attack
    */
@@ -1059,18 +1051,22 @@ defense(PdNtesukiRecord* record,
 
     if (record->getValue<attacker>(pass_left).isCheckmateFail())
     {
-      /* Immediate Checkmate */
+      /* By fixed searcher */
       result = record->getValue<attacker>(pass_left);
       RETURN;
     }
-
-    if (record->moves.empty())
+    else if (record->moves.empty())
     {
       result = ProofDisproof::NoEscape();
       TRY_DFPN;
       record->setResult<attacker>(pass_left, result, NULL, NULL, false,
 				  NULL, &state);
       CATCH_DFPN;
+      RETURN;
+    }
+    else if (record->getValue<attacker>(pass_left).isFinal())
+    {
+      result = record->getValue<attacker>(pass_left);
       RETURN;
     }
   }
@@ -1165,7 +1161,7 @@ defense(PdNtesukiRecord* record,
       ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
       CATCH_DFPN;
       RETURN_ON_STOP;
-      
+
       if (simulation_result)
       {
 	pass_success_count++;
@@ -1176,6 +1172,9 @@ defense(PdNtesukiRecord* record,
       else if (record_child->getValue<attacker>(pass_left).isCheckmateFail())
       {
 	break;
+      }
+      else
+      {
       }
     }
 #endif
@@ -1640,69 +1639,44 @@ search()
   const HashKey key = HashKey::calcHash(state);  
 
   PdNtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
-  for (passLimit = 0;
-       !result.isCheckmateSuccess()
-	 && passLimit < maxPass;
-       ++passLimit)
+  passLimit = maxPass - 1;
+  result = record->getValue<attacker>(passLimit);
+
+  if (attacker == state.getTurn())
   {
-    if (verbose)
+    attack<attacker>(record, NULL, NULL,
+		     INITIAL_PROOF_LIMIT,
+		     INITIAL_DISPROOF_LIMIT,
+		     passLimit, 0, 0);
+  }
+  else//attacker != turn
+  {
+    if (0 == passLimit &&
+	!EffectUtil::isKingInCheck(defender, state))
     {
-      std::cerr << table.size() << "/" << node_count << "\n";
-      std::cerr << "pass limit\t" << passLimit << "...";
+      if (verbose) std::cerr << "No Check" << std::endl;
     }
-
-    result = ProofDisproof();
-    if (attacker == state.getTurn())
+    else
     {
-      static const int GRAIN = 100;
-      unsigned int proof_limit = GRAIN, disproof_limit = GRAIN;
-
-      //if (verbose) std::cerr << "start\t" << passLimit << "\n";
-      while (!result.isFinal())
-      {
-	attack<attacker>(record, NULL, NULL, proof_limit, disproof_limit,
-			 passLimit, 0, 0);
-	if (verbose) std::cerr << "pass limit\t" << passLimit << "...";
-	if (node_count > read_node_limit || *stop_flag)
-	{
-	  if (verbose) std::cerr << "Limit Reached" << std::endl;
-	  return ReadLimitReached;
-	}
-	if (verbose) std::cerr << result << "\n";
-	proof_limit = GRAIN + result.proof() - result.proof() % GRAIN;
-	disproof_limit = GRAIN + result.disproof() - result.disproof() % GRAIN;
-      }
-    }
-    else//attacker != turn
-    {
-      if (0 == passLimit &&
-	  !EffectUtil::isKingInCheck(defender, state))
-      {
-	  if (verbose) std::cerr << "No Check" << std::endl;
-	  continue;
-      }
       defense<defender>(record, NULL, NULL,
 			INITIAL_PROOF_LIMIT,
 			INITIAL_DISPROOF_LIMIT,
 			passLimit,
 			0, 0);
-      if (node_count > read_node_limit || *stop_flag)
-      {
-	if (verbose) std::cerr << "Limit Reached" << std::endl;
-	return ReadLimitReached;
-      }
-      if (verbose) std::cerr << result << std::endl;
     }
-    ntesuki_assert(table.isConsistent<attacker>(record, state));
-    if (result.isCheckmateSuccess()) return passLimit;
+  }
 
-    ntesuki_assert(result.isCheckmateFail());
-    pass_estimated_proof = 10;
-    pass_estimated_disproof = 10;
+  if (node_count > read_node_limit || *stop_flag)
+  {
+    if (verbose) std::cerr << "Limit Reached" << std::endl;
+    return ReadLimitReached;
+  }
+  if (verbose) std::cerr << result << std::endl;
 
-  }//for
-  ntesuki_assert(passLimit == maxPass);
-
+  ntesuki_assert(table.isConsistent<attacker>(record, state));
+  if (result.isCheckmateSuccess()) return passLimit;
+  
+  ntesuki_assert(result.isCheckmateFail());
   return NtesukiNotFound;
 }
 // ;;; Local Variables:

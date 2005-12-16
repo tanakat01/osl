@@ -142,27 +142,51 @@ setUpAttackNode(NumEffectState& state,
 		bool generate_move)
 {
   ntesuki_assert(moves.empty());
+  const Player O = PlayerTraits<P>::opponent;
 
   //first see if we have an immediate checmate
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
   PieceStand proof_pieces;
 
-  if (!EffectUtil::isKingInCheck(P, state))
+  if (!EffectUtil::isKingInCheck(P, state) &&
+      !by_fixed<P>())
   {
-    if (fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
+    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(5 ,check_move, proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
     {
       NtesukiMove& best_move = moves.add(check_move);
       best_move.setCheck();
       best_move.setImmediateCheckmate<P>();
       
       TRY_DFPN;
-      setResult<P>(0, ProofDisproof::Checkmate(), &best_move, NULL, false, &proof_pieces);
+      setResult<P>(0, result_fixed,
+		   &best_move, NULL, false, &proof_pieces);
       CATCH_DFPN;
       
       by_fixed<P>() = true;
 
       return;
+    }
+    else if (result_fixed.isCheckmateFail())
+    {
+      PieceStand disproof_pieces = getPieceStand<O>();
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false, &disproof_pieces);
+      CATCH_DFPN;
+      by_fixed<P>() = true;
+    }
+    else
+    {
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false);
+      CATCH_DFPN;
+      TRY_DFPN;
+      setResult<P>(1, ProofDisproof(),
+		   NULL, NULL, false);
+      CATCH_DFPN;
     }
   }
 
@@ -204,6 +228,7 @@ setUpDefenseNode(NumEffectState& state,
 		 NtesukiMoveGenerator *mg)
 {
   const Player attacker = PlayerTraits<P>::opponent;
+  const Player O = PlayerTraits<P>::opponent;
 
   ntesuki_assert(moves.empty());
   //first see if we have an immediate checmate
@@ -212,19 +237,38 @@ setUpDefenseNode(NumEffectState& state,
   PieceStand proof_pieces;
 
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.attack<P, true, false>(3 ,check_move, proof_pieces).isCheckmateSuccess())
+      !by_fixed<P>())
   {
-    NtesukiMove& best_move = moves.add(check_move);
-    best_move.setCheck();
-    best_move.setImmediateCheckmate<P>();
+    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(5 ,check_move, proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
+    {
+      NtesukiMove& best_move = moves.add(check_move);
+      best_move.setCheck();
+      best_move.setImmediateCheckmate<P>();
     
-    TRY_DFPN;
-    setResult<P>(0, ProofDisproof::Checkmate(),
-		 &best_move, NULL, false, &proof_pieces);
-    CATCH_DFPN;
-    by_fixed<P>() = true;
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   &best_move, NULL, false, &proof_pieces);
+      CATCH_DFPN;
+      by_fixed<P>() = true;
     
-    return;
+      return;
+    }
+    else if (result_fixed.isCheckmateFail())
+    {
+      PieceStand disproof_pieces = getPieceStand<O>();
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false, &disproof_pieces);
+      by_fixed<P>() = true;
+    }
+    else
+    {
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false);
+      setResult<P>(1, result_fixed,
+		   NULL, NULL, false);
+    }
+
   }
 
   mg->generateSlow(P, state, moves);
@@ -543,7 +587,7 @@ setFinal(int pass_left,
       {
 	if (values<O>()[j].isCheckmateSuccess())
 	{
-	  std::cerr << *state << *this;
+	  std::cerr << *this;
 	}
 	ntesuki_assert(!values<O>()[j].isCheckmateSuccess());
 	

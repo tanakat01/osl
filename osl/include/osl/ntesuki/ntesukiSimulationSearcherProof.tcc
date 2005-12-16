@@ -10,17 +10,16 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
+#include "noCheckDefense.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
 
 #define USE_LIGHT
-#define NO_CHECK_DEFENSE
 
 #ifndef RETURN
 #ifndef NDEBUG
 #define RETURN \
-  TRY_DFPN;\
   ntesuki_assert(result.isCheckmateSuccess() ==\
    record->getValue<attacker>(pass_left).isCheckmateSuccess());\
   ntesuki_assert(table.isConsistent<attacker>(record, state));\
@@ -28,7 +27,6 @@ using namespace osl::ntesuki;
     ntesuki_assert(record->getValue<attacker>(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getValue<attacker>(pass_left).disproof() == 0)\
     ntesuki_assert(record->getValue<attacker>(pass_left).proof() > ProofDisproof::PROOF_LIMIT);\
-  CATCH_DFPN; \
   return
 #else
 #define RETURN return
@@ -129,7 +127,7 @@ attackForProof(PdNtesukiRecord* record,
   ntesuki_assert(P == state.getTurn());
 
   ntesuki_assert(record);
-  ntesuki_assert(!record->getValue<attacker>(pass_left).isCheckmateSuccess());
+  ntesuki_assert(!record->getValue<attacker>(pass_left).isFinal());
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
 
   ntesuki_assert(record_orig);
@@ -151,6 +149,11 @@ attackForProof(PdNtesukiRecord* record,
       /* Immediate Checkmate */
       result = ProofDisproof::Checkmate();  
       RETURN;
+    }
+    else if (record->getValue<attacker>(pass_left).isFinal())
+    {
+      result = record->getValue<attacker>(pass_left);
+      return;
     }
   }
 
@@ -328,6 +331,11 @@ defenseForProof(PdNtesukiRecord* record,
       CATCH_DFPN;
       RETURN;
     }
+    else if (record->getValue<attacker>(pass_left).isFinal())
+    {
+      result = record->getValue<attacker>(pass_left);
+      return;
+    }
   }
 
   /* パスを調べる */
@@ -381,7 +389,7 @@ defenseForProof(PdNtesukiRecord* record,
 
     const NtesukiMove *move_orig = find_move(move, moves_orig);
 #ifdef NO_CHECK_DEFENSE
-    if (move.isCheck()) continue;
+    if (move.isCheck() && pass_left > 0) continue;
 #endif
     if (!move_orig ||
 	move_orig->isCheck() != move.isCheck())
@@ -474,7 +482,13 @@ startFromAttackProof(PdNtesukiRecord* record,
       result = ProofDisproof::Checkmate();  
       return true;
     }
+    else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+    {
+      result = ProofDisproof::NoCheckmate();  
+      return false;
+    }
   }
+
 
   const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
   if (m->isImmediateCheckmate()) return false;
@@ -482,6 +496,7 @@ startFromAttackProof(PdNtesukiRecord* record,
   ++proof_count;
 
 #ifdef USE_LIGHT
+  TRY_DFPN;
   OracleProverLight light(state, mg, path, table);
   if (light.startFromAttack<P>(record, record_orig, pass_left))
   {
@@ -489,10 +504,18 @@ startFromAttackProof(PdNtesukiRecord* record,
     ++light_proof_success_count;
     assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
     return true;
-  }  
+  }
+  else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+  {
+    result = ProofDisproof::NoCheckmate();  
+    return false;
+  }
+  CATCH_DFPN;
 #endif
 
+  TRY_DFPN;
   attackForProof<P>(record, record_orig, pass_left, distance);
+  CATCH_DFPN;
 
   if (result.isCheckmateSuccess())
   {
@@ -528,6 +551,11 @@ startFromDefenseProof(PdNtesukiRecord* record,
       result = ProofDisproof::Checkmate();  
       return true;
     }
+    else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+    {
+      result = ProofDisproof::NoCheckmate();  
+      return false;
+    }
   }
 
   const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
@@ -537,16 +565,25 @@ startFromDefenseProof(PdNtesukiRecord* record,
 
 #ifdef USE_LIGHT
   OracleProverLight light(state, mg, path, table);
+  TRY_DFPN;
   if (light.startFromDefense<P>(record, record_orig, pass_left))
   {
     ++proof_success_count;
     ++light_proof_success_count;
     assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
     return true;
-  }  
+  }
+  else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+  {
+    result = ProofDisproof::NoCheckmate();  
+    return false;
+  }
+  CATCH_DFPN;
 #endif
 
+  TRY_DFPN;
   defenseForProof<P>(record, record_orig, pass_left, distance, last_to);
+  CATCH_DFPN;
 
   if (result.isCheckmateSuccess())
   {
