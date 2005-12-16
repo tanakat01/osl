@@ -8,11 +8,10 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
+#include "noCheckDefense.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
-
-#define NO_CHECK_DEFENSE
 
 /* Helper classes
  */
@@ -128,7 +127,7 @@ attack(const PdNtesukiRecord* record_orig,
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(3 ,check_move).isCheckmateSuccess())
+      fixed_searcher.hasCheckmateMove<P>(5, check_move).isCheckmateSuccess())
   {
     /* Immediate Checkmate */
     return true;
@@ -236,7 +235,7 @@ defense(const PdNtesukiRecord* record_orig,
   {
     NtesukiMove& move = *move_it;
 #ifdef NO_CHECK_DEFENSE
-    if (move.isCheck()) continue;
+    if (move.isCheck() && pass_left > 0) continue;
 #endif
 
     assert(move.isNormal());

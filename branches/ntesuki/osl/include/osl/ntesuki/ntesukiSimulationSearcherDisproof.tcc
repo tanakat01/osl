@@ -11,6 +11,8 @@
 #include "osl/move_generator/escape.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
+#include "noCheckDefense.h"
+
 #ifndef NDEBUG
 #define RETURN \
   TRY_DFPN;\
