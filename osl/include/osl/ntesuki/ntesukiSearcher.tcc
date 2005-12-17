@@ -493,7 +493,11 @@ attack(PdNtesukiRecord* record,
     PdNtesukiRecord *record_pass = table.allocatePass<P>(record, distance);
     if (!record_pass->getValue<defender>(pass_left - 1).isFinal())
     {
-      removeSlowAttack<P>(record, oracle_defense, distance, proof_limit, disproof_limit, pass_left);
+      unsigned int proof_limit_child = std::min(proof_limit, result.proof());
+      unsigned int disproof_limit_child = std::min(disproof_limit, result.disproof());
+      removeSlowAttack<P>(record, oracle_defense, distance,
+			  proof_limit_child, disproof_limit_child,
+			  pass_left);
     }
   }//PASS
 #endif
