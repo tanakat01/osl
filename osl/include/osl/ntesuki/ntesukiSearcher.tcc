@@ -475,7 +475,8 @@ attack(PdNtesukiRecord* record,
     {
       result = ProofDisproof::NoCheckmate();
       TRY_DFPN;
-      record->setResult<defender>(pass_left, ProofDisproof::NoEscape(), NULL, NULL, false,
+      record->setResult<defender>(pass_left, ProofDisproof::NoEscape(),
+				  NULL, NULL, false,
 				  NULL, &state);
       CATCH_DFPN;
       RETURN;
@@ -558,11 +559,8 @@ attack(PdNtesukiRecord* record,
 	 move_it != moves.end(); ++move_it)
     {
       NtesukiMove& move = *move_it;
-      if (move.isPawnDropCheckmate())
-      {
-	pawn_checkmate = true;
-	continue;
-      }
+      pawn_checkmate |= move.isPawnDropCheckmate();
+
       if (move.isCheckmateFail<attacker>(pass_left)) continue;
       if (!move.isCheck() && 0 == pass_left) continue;
 #ifdef DELAY_NOPROMOTE
@@ -783,9 +781,8 @@ attack(PdNtesukiRecord* record,
 	RETURN;
       }
     }
-    if (0 == pass_left &&
-	(result == ProofDisproof::PawnCheckmate() ||
-	 result.isPawnDropFoul(best_move->getMove())))
+
+    if (result.isPawnDropFoul(best_move->getMove()))
     {
       best_move->setPawnDropCheckmate();
       best_move->setCheckmateFail<attacker>(pass_left);
@@ -803,6 +800,10 @@ attack(PdNtesukiRecord* record,
     else if (result.isCheckmateFail())
     {
       best_move->setCheckmateFail<attacker>(pass_left);
+      if (result == ProofDisproof::PawnCheckmate())
+      {
+	best_move->setPawnDropCheckmate();
+      }
     }
     ntesuki_assert(table.isConsistent<attacker>(record, state));
   }//for(;;)
