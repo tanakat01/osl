@@ -28,6 +28,7 @@ using namespace osl::ntesuki;
 #define DELAY_CHECK_DEFENSE
 #include "noCheckDefense.h" 
 //#define GYAKUOUTE_LIMIT	2
+#define READ_ATTACK_BACK_LIMIT 10000
 
 //#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 //#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
@@ -46,6 +47,20 @@ using namespace osl::ntesuki;
 #ifdef GYAKUOUTE_LIMIT
 #ifndef NO_CHECK_DEFENSE
 #error   GYAKUOUTE_LIMIT must be used with NO_CHECK_DEFENSE
+#endif
+#endif
+
+//must use with delay NO_CHECK_DEFENSE
+#ifdef READ_ATTACK_BACK_LIMIT
+#ifndef NO_CHECK_DEFENSE
+#error   READ_ATTACK_BACK_LIMIT must be used with NO_CHECK_DEFENSE
+#endif
+#endif
+
+//both gyakuoute limit and attack back limit should not be used
+#ifdef GYAKUOUTE_LIMIT
+#ifdef READ_ATTACK_BACK_LIMIT
+#error   GYAKUOUTE_LIMIT cannot be used with READ_ATTACK_BACK_LIMIT
 #endif
 #endif
 
@@ -1346,6 +1361,35 @@ defense(PdNtesukiRecord* record,
 	record->setReadCheckDefense(pass_left);
 	continue;
       }
+#endif
+
+#ifdef READ_ATTACK_BACK_LIMIT
+      PdNtesukiResult result_defender =	record->getValue<defender>(pass_left);
+      if (!under_attack &&
+	  pass_left > 0 &&
+	  !result_defender.isFinal())
+      {
+	const unsigned int read_node_limit_orig = read_node_limit;
+	read_node_limit = node_count + READ_ATTACK_BACK_LIMIT;
+
+	PdNtesukiRecord::UnVisitLock unVisitLock(record);
+	TRY_DFPN;
+	attack<P>(record, NULL, NULL,
+		  INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
+		  pass_left, distance, 0);
+	CATCH_DFPN;
+
+	result = record->getValue<attacker>(pass_left - 1);
+
+	if (result.isFinal())
+	{
+	  RETURN;
+	}
+
+	read_node_limit = read_node_limit_orig;
+	RETURN_ON_STOP;
+      }
+
 #endif
 
 #else
