@@ -1364,30 +1364,34 @@ defense(PdNtesukiRecord* record,
 #endif
 
 #ifdef READ_ATTACK_BACK_LIMIT
-      PdNtesukiResult result_defender =	record->getValue<defender>(pass_left);
       if (!under_attack &&
-	  pass_left > 0 &&
-	  !result_defender.isFinal())
+	  pass_left > 0)
       {
-	const unsigned int read_node_limit_orig = read_node_limit;
-	read_node_limit = node_count + READ_ATTACK_BACK_LIMIT;
+	PdNtesukiResult result_defender =
+	  record->getValue<defender>(pass_left - 1);
+	if (!result_defender.isFinal())
+	{
+	  const unsigned int read_node_limit_orig = read_node_limit;
+	  read_node_limit = node_count + READ_ATTACK_BACK_LIMIT;
 
-	PdNtesukiRecord::UnVisitLock unVisitLock(record);
-	TRY_DFPN;
-	attack<P>(record, NULL, NULL,
-		  INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
-		  pass_left, distance, 0);
-	CATCH_DFPN;
+	  PdNtesukiRecord::UnVisitLock unVisitLock(record);
+	  TRY_DFPN;
+	  attack<P>(record, NULL, NULL,
+		    INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
+		    pass_left - 1, distance, 0);
+	  CATCH_DFPN;
 
-	result = record->getValue<attacker>(pass_left - 1);
+	  read_node_limit = read_node_limit_orig;
+	  RETURN_ON_STOP;
+	}
+
+	result = record->getValue<attacker>(pass_left);
 
 	if (result.isFinal())
 	{
 	  RETURN;
 	}
 
-	read_node_limit = read_node_limit_orig;
-	RETURN_ON_STOP;
       }
 
 #endif

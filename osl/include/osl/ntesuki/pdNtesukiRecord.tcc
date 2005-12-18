@@ -681,7 +681,12 @@ setResult(int i,
   {/* TODO something that should dissapear,
     * as this is a result of a loop losing pieces
     */
-    ntesuki_assert(dominator<P>()[i]);
+    if (!dominator<P>()[i])
+    {
+      std::cerr << "\nvalues already set in setResult\n"
+		<< *this;
+      ntesuki_assert(false);
+    }
     return;
   }
 
