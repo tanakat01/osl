@@ -3,8 +3,9 @@
 #ifndef _KILLERMOVETABLE_H
 #define _KILLERMOVETABLE_H
 
-#include "osl/move.h"
-#include "osl/misc/carray.h"
+#include "osl/search/lRUMoves.h"
+#include "osl/container/moveVector.h"
+#include "osl/state/numEffectState.h"
 #include <cstddef>
 #include <cassert>
 namespace osl
@@ -25,7 +26,7 @@ namespace osl
     public:
       static const int KillerMoveMax = 64;
     private:
-      CArray<Move,KillerMoveMax> killer_moves;
+      CArray<LRUMoves,KillerMoveMax> killer_moves;
     public:
       KillerMoveTable();
       ~KillerMoveTable();
@@ -33,11 +34,19 @@ namespace osl
       void setMove(size_t depth, const Move& move)
       {
 	assert(move.isValid());
-	killer_moves[depth] = move;
+	killer_moves[depth].setMove(move);
       }
-      const Move operator[](size_t depth) const
+      void getMove(const NumEffectState& state, size_t depth,
+		   MoveVector& out) const
       {
-	return killer_moves[depth];
+	const LRUMoves& moves = killer_moves[depth];
+	for (size_t i=0; i<moves.capacity(); ++i)
+	{
+	  if (! moves[i].isNormal())
+	    return;
+	  if (state.isAlmostValidMove<false>(moves[i]))
+	    out.push_back(moves[i]);
+	}
       }
     };
   } // namespace search
