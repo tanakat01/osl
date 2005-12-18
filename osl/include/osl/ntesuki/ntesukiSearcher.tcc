@@ -26,14 +26,28 @@ using namespace osl::ntesuki;
 #define PASS_ON_ATTACK
 
 #define DELAY_CHECK_DEFENSE
-#include "noCheckDefense.h" //must use with delay DELAY_CHECK_DEFENSE
-//#define GYAKUOUTE_LIMIT	5	//must use with delay NO_CHECK_DEFENSE
+#include "noCheckDefense.h" 
+//#define GYAKUOUTE_LIMIT	2
 
 //#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 //#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
 //#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 1000
 
 //#define READ_ATTACK_MOVES_ONLY
+
+//must use with delay DELAY_CHECK_DEFENSE
+#ifdef NO_CHECK_DEFENSE
+#ifndef DELAY_CHECK_DEFENSE
+#error   NO_CHECK_DEFENSE must be used with DELAY_CHECK_DEFENSE
+#endif
+#endif
+
+//must use with delay NO_CHECK_DEFENSE
+#ifdef GYAKUOUTE_LIMIT
+#ifndef NO_CHECK_DEFENSE
+#error   GYAKUOUTE_LIMIT must be used with NO_CHECK_DEFENSE
+#endif
+#endif
 
 #ifndef NDEBUG
 #define RETURN \
@@ -603,8 +617,7 @@ attack(PdNtesukiRecord* record,
 	}
 	else if (0 == proof)//µÍ¤ß
 	{
-	  if (0 == pass_left &&
-	      record_child->getValue<attacker>(pass_left).
+	  if (record_child->getValue<attacker>(pass_left).
 	      isPawnDropFoul(move.getMove()))
 	  {
 	    move.setPawnDropCheckmate();
@@ -1325,6 +1338,7 @@ defense(PdNtesukiRecord* record,
 #ifdef NO_CHECK_DEFENSE
 
 #ifdef GYAKUOUTE_LIMIT
+
       if (read_check_defense == false &&
 	  gyakuoute_count < GYAKUOUTE_LIMIT)
       {
@@ -1405,7 +1419,7 @@ defense(PdNtesukiRecord* record,
 	NULL;
 
       int gyakuoute_count_child = gyakuoute_count;
-      if (best_move->isCheck() && pass_left > 0) ++gyakuoute_count_child;
+      if (best_move->isCheck()) ++gyakuoute_count_child;
 
       DefenseHelper<NtesukiSearcher, P> helper(this,
 					       record_child,
