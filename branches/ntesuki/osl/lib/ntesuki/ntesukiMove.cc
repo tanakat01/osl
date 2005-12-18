@@ -151,12 +151,11 @@ isBySimulation() const
   return flags & BY_SIMULATION;
 }
 
-/* estimates
+/* Pawn drop checkmates
  */
 void osl::ntesuki::NtesukiMove::
 setPawnDropCheckmate()
 {
-  ntesuki_assert(!(flags & PAWN_DROP_CHECKMATE_FLAG));
   flags |= PAWN_DROP_CHECKMATE_FLAG;
 };
 
