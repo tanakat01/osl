@@ -430,7 +430,13 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
+#ifdef NDEBUG
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
+#else
+# ifdef DUAL_LAMBDA
+  const bool under_attack = EffectUtil::isKingInCheck(P, state);
+# endif
+#endif
 
   ++node_count;
   RETURN_ON_STOP;
@@ -745,21 +751,7 @@ attack(PdNtesukiRecord* record,
 
     /* このノードの証明数・反証数を設定する
      */
-#ifdef DUAL_LAMBDA
-    {
-      unsigned int proof_here = proof_child;
-      proof_here += record->getValue<defender>(pass_left).disproof();
-      unsigned int disproof_here = sum_disproof;
-      if (under_attack || pass_left > 0)
-      {
-	disproof_here = std::min(disproof_here,
-				 record->getValue<defender>(pass_left).proof());
-      }
-      result = ProofDisproof(proof_here, disproof_here);
-    }
-#else
     result = ProofDisproof(proof_child, sum_disproof);
-#endif
     record->setResult<attacker>(pass_left, result, NULL, NULL, false);
 
     /* 他を読む
@@ -997,6 +989,7 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
+  
   ntesuki_assert(under_attack || (pass_left > 0));
   ntesuki_assert(!EffectUtil::isKingInCheck(attacker, state));
 
@@ -1251,6 +1244,7 @@ defense(PdNtesukiRecord* record,
 #ifdef DELAY_CHECK_DEFENSE
       if (move.isCheck() &&
 	  pass_left > 0 &&
+	  !under_attack &&
 	  !read_check_defense)
       {
 	delayed_check_count++;
@@ -1422,21 +1416,7 @@ defense(PdNtesukiRecord* record,
 
     /* このノードの証明数・反証数を設定する
      */
-#ifdef DUAL_LAMBDA
-    {
-      unsigned int proof_here = sum_proof;
-      proof_here += record->getValue<defender>(pass_left).disproof();
-      unsigned int disproof_here = disproof_child;
-      if (!under_attack || pass_left > 0)
-      {
-	disproof_here = std::min(disproof_here,
-				 record->getValue<defender>(pass_left).proof());
-      }
-      result = ProofDisproof(proof_here, disproof_here);
-    }
-#else
     result = ProofDisproof(sum_proof, disproof_child);
-#endif
     record->setResult<attacker>(pass_left, result, NULL, NULL, false);
    
     /* 他を読む
@@ -1448,9 +1428,9 @@ defense(PdNtesukiRecord* record,
       RETURN;
     }
 
+    ntesuki_assert(proof_limit > sum_proof);// disproof_child
     proof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
 				    proof_limit, proof_child) - sum_proof;
-    ntesuki_assert(proof_limit > sum_proof);// disproof_child
     disproof_child = std::min(disproof_limit, disproof_child2 + 1);
 
     /* 手を試す
