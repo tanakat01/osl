@@ -64,7 +64,7 @@ build-stamp: configure-stamp
 ifneq ($(USE_GPL_POOL_ALLOCATOR),1)
 	$(MAKE) -C lib/third_party/tcmalloc  -j 2
 endif
-	$(MAKE) -C release -j 2
+	$(MAKE) -C release make-directories all -j 2
 	$(MAKE) -C sample  -j 2
 	$(MAKE) html
 	rm -rf doc/html/*.dot
