@@ -27,8 +27,8 @@ using namespace osl::ntesuki;
 
 #define DELAY_CHECK_DEFENSE
 #include "noCheckDefense.h" 
-//#define GYAKUOUTE_LIMIT	2
-#define READ_ATTACK_BACK_LIMIT 10000
+#define GYAKUOUTE_LIMIT	4
+#define READ_ATTACK_BACK_LIMIT 1600
 
 //#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 //#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
@@ -60,7 +60,7 @@ using namespace osl::ntesuki;
 //both gyakuoute limit and attack back limit should not be used
 #ifdef GYAKUOUTE_LIMIT
 #ifdef READ_ATTACK_BACK_LIMIT
-#error   GYAKUOUTE_LIMIT cannot be used with READ_ATTACK_BACK_LIMIT
+//#error   GYAKUOUTE_LIMIT cannot be used with READ_ATTACK_BACK_LIMIT
 #endif
 #endif
 
@@ -430,7 +430,7 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
-#ifdef NDEBUG
+#ifndef NDEBUG
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
 #else
 # ifdef DUAL_LAMBDA
@@ -1366,7 +1366,14 @@ defense(PdNtesukiRecord* record,
 	if (!result_defender.isFinal())
 	{
 	  const unsigned int read_node_limit_orig = read_node_limit;
-	  read_node_limit = node_count + READ_ATTACK_BACK_LIMIT;
+	  int ratio = 1;
+
+	  if ((distance / 2) == 0)
+	    ratio = 8;
+	  else if ((distance / 2) == 1)
+	    ratio = 2;
+
+	  read_node_limit = node_count + READ_ATTACK_BACK_LIMIT * ratio;
 
 	  PdNtesukiRecord::UnVisitLock unVisitLock(record);
 	  TRY_DFPN;
