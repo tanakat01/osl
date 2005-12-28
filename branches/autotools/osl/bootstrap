@@ -1,6 +1,6 @@
 #!/bin/sh
 
 aclocal \
-&& automake --gnu --add-missing \
-&& autoconf
+&& autoconf \
+&& automake --gnu --add-missing
 

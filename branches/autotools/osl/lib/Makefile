@@ -56,215 +56,219 @@ LIBRARIES = $(lib_LIBRARIES)
 AR = ar
 ARFLAGS = cru
 libosl_a_AR = $(AR) $(ARFLAGS)
-libosl_a_LIBADD =
+libosl_a_DEPENDENCIES = libtcmalloc.a
 am__dirstamp = $(am__leading_dot)dirstamp
-am_libosl_a_OBJECTS = stl/pool_allocator.$(OBJEXT) \
-	threatmate/kfendPredictor.$(OBJEXT) \
-	threatmate/richPredictor.$(OBJEXT) \
-	eval/eachPlayerAttackDefense.$(OBJEXT) \
-	eval/eachPlayerProgressEval.$(OBJEXT) \
-	eval/ppair/endgameEval.$(OBJEXT) \
-	eval/ppair/piecePairRawTable.$(OBJEXT) \
-	eval/ppair/piecePairPieceTable.$(OBJEXT) \
-	eval/ppair/piecePairEvalBase.$(OBJEXT) \
-	eval/endgame/attackDefense.$(OBJEXT) \
-	eval/endgame/kingPieceTable.$(OBJEXT) \
-	eval/endgame/defenseKing.$(OBJEXT) \
-	eval/endgame/attackKing.$(OBJEXT) eval/pieceEval.$(OBJEXT) \
-	eval/progressEval.$(OBJEXT) eval/eachPlayerPieceEval.$(OBJEXT) \
-	hash/hashKeyStack.$(OBJEXT) hash/hashKey.$(OBJEXT) \
-	hash/boardKey.$(OBJEXT) misc/realTime.$(OBJEXT) \
-	misc/mask.$(OBJEXT) misc/random.$(OBJEXT) \
-	misc/perfmon.$(OBJEXT) misc/alarm.$(OBJEXT) \
-	misc/trace.$(OBJEXT) stat/twoDimensionalStatistics.$(OBJEXT) \
-	stat/activityCount.$(OBJEXT) stat/preconditioner.$(OBJEXT) \
-	stat/histogram.$(OBJEXT) stat/sparseInstance.$(OBJEXT) \
-	stat/diagonalPreconditioner.$(OBJEXT) stat/ratio.$(OBJEXT) \
-	stat/matrixMultiplier.$(OBJEXT) \
-	stat/instanceMultiplier.$(OBJEXT) \
-	stat/iterativeLinearSolver.$(OBJEXT) \
-	stat/sparseRegressionMultiplier.$(OBJEXT) \
-	centering3x3.$(OBJEXT) effect_util/additionalEffect.$(OBJEXT) \
-	effect_util/neighboring8Direct.$(OBJEXT) \
-	effect_util/sendOffPosition.$(OBJEXT) \
-	effect_util/effectUtil.$(OBJEXT) \
-	effect_util/shadowEffect.$(OBJEXT) \
-	effect_util/neighboring25Direct.$(OBJEXT) \
-	centering5x3.$(OBJEXT) positionCompressor.$(OBJEXT) \
-	moveLogProb.$(OBJEXT) offset32.$(OBJEXT) \
-	state/evalHashEffectState.$(OBJEXT) \
-	state/simpleState.$(OBJEXT) state/numEffectState.$(OBJEXT) \
-	state/hashEffectState.$(OBJEXT) state/pawnMaskState.$(OBJEXT) \
-	move_classifier/canAttackInNMoves.$(OBJEXT) \
-	move_classifier/blockLongEffect.$(OBJEXT) \
-	move_classifier/trapRook.$(OBJEXT) \
-	move_classifier/check.$(OBJEXT) \
-	move_classifier/kingOpenMove.$(OBJEXT) \
-	move_classifier/safeMove.$(OBJEXT) ptype.$(OBJEXT) \
-	player.$(OBJEXT) boardTable.$(OBJEXT) ptypeTable.$(OBJEXT) \
-	piece.$(OBJEXT) move_generator/additionalLance.$(OBJEXT) \
-	move_generator/addEffect8.$(OBJEXT) \
-	move_generator/escape.$(OBJEXT) \
-	move_generator/allMoves.$(OBJEXT) \
-	move_generator/drop.$(OBJEXT) move_generator/promote.$(OBJEXT) \
-	move_generator/addEffect8Table.$(OBJEXT) \
-	move_generator/legalMoves.$(OBJEXT) \
-	move_generator/addEffect.$(OBJEXT) \
-	move_generator/pieceOnBoard.$(OBJEXT) \
-	move_generator/attackToPinned.$(OBJEXT) \
-	move_generator/open.$(OBJEXT) \
-	move_generator/addEffectTable.$(OBJEXT) \
-	move_generator/capture.$(OBJEXT) container/nearMask.$(OBJEXT) \
-	container/position8.$(OBJEXT) \
-	container/moveLogProbVector.$(OBJEXT) \
-	container/moveStack.$(OBJEXT) container/pieceValues.$(OBJEXT) \
-	container/pieceMask.$(OBJEXT) container/pieceVector.$(OBJEXT) \
-	container/ptypeOPositionVector.$(OBJEXT) \
-	container/moveVector.$(OBJEXT) container/bitXmask.$(OBJEXT) \
-	position.$(OBJEXT) repetitionCounter.$(OBJEXT) \
-	effect/signatureEffect.$(OBJEXT) \
-	effect/numBitmapEffect.$(OBJEXT) effect/boardBitMask.$(OBJEXT) \
-	effect/liberty8Table.$(OBJEXT) effect/liberty8.$(OBJEXT) \
-	effect/moveSignature.$(OBJEXT) move.$(OBJEXT) \
-	category/categoryUtil.$(OBJEXT) category/fullWidth.$(OBJEXT) \
-	category/majorPiece.$(OBJEXT) category/defense.$(OBJEXT) \
-	category/escape.$(OBJEXT) category/promote.$(OBJEXT) \
-	category/mate.$(OBJEXT) \
-	category/attackDefenceAroundKing.$(OBJEXT) \
-	category/check.$(OBJEXT) category/addEffect.$(OBJEXT) \
-	category/bigramPosition.$(OBJEXT) category/takeBack.$(OBJEXT) \
-	category/probTable.$(OBJEXT) \
-	category/ptypePtypeProbTable.$(OBJEXT) category/gold.$(OBJEXT) \
-	category/ptypePosition.$(OBJEXT) \
-	category/standardMoveGenerator.$(OBJEXT) \
-	category/silver.$(OBJEXT) category/pawn.$(OBJEXT) \
-	category/moveEvaluation.$(OBJEXT) category/fWMoveGen.$(OBJEXT) \
-	category/kingEscape.$(OBJEXT) \
-	category/analyzer/categoryMoveVector.$(OBJEXT) \
-	category/analyzer/probOfEachCategory.$(OBJEXT) \
-	category/capture.$(OBJEXT) pieceStandIO.$(OBJEXT) \
-	pathEncoding.$(OBJEXT) record/csaString.$(OBJEXT) \
-	record/csaRecord.$(OBJEXT) record/record.$(OBJEXT) \
-	record/kisen.$(OBJEXT) record/csa.$(OBJEXT) \
-	record/kanjiPrint.$(OBJEXT) record/compactBoard.$(OBJEXT) \
-	record/psn.$(OBJEXT) record/opening/openingBook.$(OBJEXT) \
-	search/searchMoveVector.$(OBJEXT) \
-	search/quiescenceGenerator.$(OBJEXT) \
-	search/searchWindow.$(OBJEXT) search/categoryFlags.$(OBJEXT) \
-	search/alphaBeta.$(OBJEXT) search/recordStack.$(OBJEXT) \
-	search/timeControl.$(OBJEXT) search/searchState.$(OBJEXT) \
-	search/killerMoveTable.$(OBJEXT) \
-	search/threatmateState.$(OBJEXT) \
-	search/simpleHashRecord.$(OBJEXT) \
-	search/searchMoveSet.$(OBJEXT) \
-	search/simpleHashTable.$(OBJEXT) \
-	search/quiescenceRecord.$(OBJEXT) \
-	search/searchMoveSorter.$(OBJEXT) \
-	search/plainNullWindowSearch.$(OBJEXT) search/mtdf.$(OBJEXT) \
-	search/searchRecorder.$(OBJEXT) search/quiescenceLog.$(OBJEXT) \
-	search/bigramKillerMove.$(OBJEXT) \
-	search/quiescenceSearch.$(OBJEXT) \
-	search/dualThreatmateState.$(OBJEXT) \
-	search/nullWindowSearch.$(OBJEXT) \
-	search/analyzer/recordSet.$(OBJEXT) \
-	search/analyzer/dotWriter.$(OBJEXT) \
-	search/analyzer/dotAnalyzerProof.$(OBJEXT) \
-	search/analyzer/dotAnalyzerAll.$(OBJEXT) \
-	search/analyzer/tableAnalyzer.$(OBJEXT) \
-	search/analyzer/dotAnalyzer.$(OBJEXT) \
-	search/analyzer/logWriter.$(OBJEXT) direction.$(OBJEXT) \
-	offset.$(OBJEXT) pieceTable.$(OBJEXT) \
-	checkmate/checkStack.$(OBJEXT) \
-	checkmate/limitToCheckCount.$(OBJEXT) \
-	checkmate/proofDisproof.$(OBJEXT) \
-	checkmate/checkmateSearcher.$(OBJEXT) \
-	checkmate/immediateCheckmateTable.$(OBJEXT) \
-	checkmate/visitedCounter.$(OBJEXT) \
-	checkmate/pieceCost.$(OBJEXT) \
-	checkmate/checkMoveList.$(OBJEXT) \
-	checkmate/arrayCheckHashTable.$(OBJEXT) \
-	checkmate/dualCheckmateSearcher.$(OBJEXT) \
-	checkmate/dominanceTable.$(OBJEXT) \
-	checkmate/oracleProverLight.$(OBJEXT) \
-	checkmate/h_seed/nearKing24.$(OBJEXT) \
-	checkmate/h_seed/features.$(OBJEXT) \
-	checkmate/h_seed/effectKing24.$(OBJEXT) \
-	checkmate/h_seed/seedMap.$(OBJEXT) \
-	checkmate/checkMove.$(OBJEXT) \
-	checkmate/checkmateIfCapture.$(OBJEXT) \
-	checkmate/oracleDisprover.$(OBJEXT) \
-	checkmate/h_estimator/nearKing24.$(OBJEXT) \
-	checkmate/h_estimator/slowEval.$(OBJEXT) \
-	checkmate/h_estimator/effectKing24.$(OBJEXT) \
-	checkmate/h_estimator/nearKing24Squared.$(OBJEXT) \
-	checkmate/checkHashRecord.$(OBJEXT) \
-	checkmate/immediateCheckmate.$(OBJEXT) \
-	checkmate/disproofPieces.$(OBJEXT) \
-	checkmate/checkmateRecorder.$(OBJEXT) \
-	checkmate/fixedDepthSearcher.$(OBJEXT) \
-	checkmate/oraclePoolLastMove.$(OBJEXT) \
-	checkmate/oracleProver.$(OBJEXT) \
-	checkmate/proofPieces.$(OBJEXT) \
-	checkmate/sameBoardList.$(OBJEXT) checkmate/twinList.$(OBJEXT) \
-	checkmate/simpleCheckHashTable.$(OBJEXT) \
-	checkmate/checkMoveGenerator.$(OBJEXT) \
-	checkmate/analyzer/recordSet.$(OBJEXT) \
-	checkmate/analyzer/treeWriter.$(OBJEXT) \
-	checkmate/analyzer/checkTableAnalyzer.$(OBJEXT) \
-	checkmate/analyzer/treeTraverser.$(OBJEXT) \
-	checkmate/analyzer/proofTreeTraverser.$(OBJEXT) \
-	checkmate/analyzer/disproofTreeTraverser.$(OBJEXT) \
-	checkmate/analyzer/showAllTree.$(OBJEXT) \
-	checkmate/analyzer/proofTreeDepth.$(OBJEXT) \
-	checkmate/twinTable.$(OBJEXT) checkmate/oraclePool.$(OBJEXT) \
-	ntesuki/ntesukiSearcher.$(OBJEXT) \
-	ntesuki/ntesukiMoveList.$(OBJEXT) \
-	ntesuki/ntesukiResult.$(OBJEXT) ntesuki/ntesukiTable.$(OBJEXT) \
-	ntesuki/ntesukiSimulationSearcher.$(OBJEXT) \
-	ntesuki/ntesukiMoveGenerator.$(OBJEXT) \
-	ntesuki/ntesukiMove.$(OBJEXT) \
-	ntesuki/pdNtesukiRecord.$(OBJEXT) \
-	ntesuki/pdNtesukiTable.$(OBJEXT) \
-	ntesuki/ntesukiCheckmateReason.$(OBJEXT) \
-	ntesuki/ntesukiRecord.$(OBJEXT) \
-	ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT) \
-	ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT) \
-	ntesuki/dumpPdNtesukiTable.$(OBJEXT) \
-	game_playing/gnuShogiClient.$(OBJEXT) \
-	game_playing/gameState.$(OBJEXT) \
-	game_playing/bookPlayer.$(OBJEXT) \
-	game_playing/timeKeeper.$(OBJEXT) \
-	game_playing/cuiClient.$(OBJEXT) \
-	game_playing/computerPlayer.$(OBJEXT) \
-	game_playing/historyToTable.$(OBJEXT) \
-	game_playing/csaLogger.$(OBJEXT) \
-	game_playing/searchPlayer.$(OBJEXT) \
-	game_playing/csaTime.$(OBJEXT) \
-	game_playing/mtdfPlayer.$(OBJEXT) \
-	game_playing/gameManager.$(OBJEXT) \
-	game_playing/recordTracer.$(OBJEXT) \
-	game_playing/speculativeSearchPlayer.$(OBJEXT) \
-	game_playing/csaClient.$(OBJEXT) \
-	game_playing/winCountTracer.$(OBJEXT) \
-	game_playing/weightTracer.$(OBJEXT) \
-	game_playing/openingBookTracer.$(OBJEXT) \
-	game_playing/tableStack.$(OBJEXT) \
-	game_playing/alphaBetaPlayer.$(OBJEXT) \
-	progress/ptypeProgress.$(OBJEXT) \
-	progress/effect5x3Table.$(OBJEXT) progress/effect5x3.$(OBJEXT) \
-	sennichite.$(OBJEXT) pieceStand.$(OBJEXT) ptypeList.$(OBJEXT) \
-	third_party/tcmalloc/tcmalloc.$(OBJEXT) \
-	third_party/tcmalloc/system-alloc.$(OBJEXT) \
-	third_party/tcmalloc/malloc_extension.$(OBJEXT) \
-	third_party/tcmalloc/stacktrace.$(OBJEXT) \
-	third_party/tcmalloc/malloc_hook.$(OBJEXT) \
-	third_party/tcmalloc/internal_logging.$(OBJEXT) \
-	brinkmate/threatmatePool.$(OBJEXT) \
+am_libosl_a_OBJECTS = boardTable.$(OBJEXT) centering3x3.$(OBJEXT) \
+	centering5x3.$(OBJEXT) direction.$(OBJEXT) move.$(OBJEXT) \
+	moveLogProb.$(OBJEXT) offset.$(OBJEXT) offset32.$(OBJEXT) \
+	oslConfig.$(OBJEXT) pathEncoding.$(OBJEXT) piece.$(OBJEXT) \
+	pieceStand.$(OBJEXT) pieceStandIO.$(OBJEXT) \
+	pieceTable.$(OBJEXT) player.$(OBJEXT) position.$(OBJEXT) \
+	positionCompressor.$(OBJEXT) ptype.$(OBJEXT) \
+	ptypeList.$(OBJEXT) ptypeTable.$(OBJEXT) \
+	repetitionCounter.$(OBJEXT) sennichite.$(OBJEXT) \
+	tables.$(OBJEXT) apply_move/doUndoMoveLock.$(OBJEXT) \
+	brinkmate/brinkmateState.$(OBJEXT) \
 	brinkmate/brinkmateTable.$(OBJEXT) \
 	brinkmate/searcher.$(OBJEXT) \
-	brinkmate/brinkmateState.$(OBJEXT) tables.$(OBJEXT) \
-	apply_move/doUndoMoveLock.$(OBJEXT)
+	brinkmate/threatmatePool.$(OBJEXT) \
+	category/addEffect.$(OBJEXT) \
+	category/analyzer/categoryMoveVector.$(OBJEXT) \
+	category/analyzer/probOfEachCategory.$(OBJEXT) \
+	category/attackDefenceAroundKing.$(OBJEXT) \
+	category/bigramPosition.$(OBJEXT) \
+	category/breakThreatmate.$(OBJEXT) category/capture.$(OBJEXT) \
+	category/categoryUtil.$(OBJEXT) category/check.$(OBJEXT) \
+	category/defense.$(OBJEXT) category/escape.$(OBJEXT) \
+	category/fWMoveGen.$(OBJEXT) category/fullWidth.$(OBJEXT) \
+	category/gold.$(OBJEXT) category/kingEscape.$(OBJEXT) \
+	category/knight.$(OBJEXT) category/majorPiece.$(OBJEXT) \
+	category/mate.$(OBJEXT) category/moveEvaluation.$(OBJEXT) \
+	category/pawn.$(OBJEXT) category/probTable.$(OBJEXT) \
+	category/promote.$(OBJEXT) category/ptypePosition.$(OBJEXT) \
+	category/ptypePtypeProbTable.$(OBJEXT) \
+	category/silver.$(OBJEXT) \
+	category/standardMoveGenerator.$(OBJEXT) \
+	category/takeBack.$(OBJEXT) \
+	checkmate/analyzer/checkTableAnalyzer.$(OBJEXT) \
+	checkmate/analyzer/disproofTreeTraverser.$(OBJEXT) \
+	checkmate/analyzer/proofTreeDepth.$(OBJEXT) \
+	checkmate/analyzer/proofTreeTraverser.$(OBJEXT) \
+	checkmate/analyzer/recordSet.$(OBJEXT) \
+	checkmate/analyzer/showAllTree.$(OBJEXT) \
+	checkmate/analyzer/treeTraverser.$(OBJEXT) \
+	checkmate/analyzer/treeWriter.$(OBJEXT) \
+	checkmate/arrayCheckHashTable.$(OBJEXT) \
+	checkmate/checkHashRecord.$(OBJEXT) \
+	checkmate/checkMove.$(OBJEXT) \
+	checkmate/checkMoveGenerator.$(OBJEXT) \
+	checkmate/checkMoveList.$(OBJEXT) \
+	checkmate/checkStack.$(OBJEXT) \
+	checkmate/checkmateIfCapture.$(OBJEXT) \
+	checkmate/checkmateRecorder.$(OBJEXT) \
+	checkmate/checkmateSearcher.$(OBJEXT) \
+	checkmate/disproofPieces.$(OBJEXT) \
+	checkmate/dominanceTable.$(OBJEXT) \
+	checkmate/dualCheckmateSearcher.$(OBJEXT) \
+	checkmate/fixedDepthSearcher.$(OBJEXT) \
+	checkmate/immediateCheckmate.$(OBJEXT) \
+	checkmate/immediateCheckmateTable.$(OBJEXT) \
+	checkmate/king8Info.$(OBJEXT) \
+	checkmate/limitToCheckCount.$(OBJEXT) \
+	checkmate/oracleDisprover.$(OBJEXT) \
+	checkmate/oraclePool.$(OBJEXT) \
+	checkmate/oraclePoolLastMove.$(OBJEXT) \
+	checkmate/oracleProver.$(OBJEXT) \
+	checkmate/oracleProverLight.$(OBJEXT) \
+	checkmate/pieceCost.$(OBJEXT) \
+	checkmate/proofDisproof.$(OBJEXT) \
+	checkmate/proofNumberTable.$(OBJEXT) \
+	checkmate/proofPieces.$(OBJEXT) \
+	checkmate/sameBoardList.$(OBJEXT) \
+	checkmate/simpleCheckHashTable.$(OBJEXT) \
+	checkmate/twinList.$(OBJEXT) checkmate/twinTable.$(OBJEXT) \
+	checkmate/visitedCounter.$(OBJEXT) \
+	container/bitXmask.$(OBJEXT) \
+	container/moveLogProbVector.$(OBJEXT) \
+	container/moveStack.$(OBJEXT) container/moveVector.$(OBJEXT) \
+	container/nearMask.$(OBJEXT) container/pieceMask.$(OBJEXT) \
+	container/pieceValues.$(OBJEXT) \
+	container/pieceVector.$(OBJEXT) container/position8.$(OBJEXT) \
+	container/ptypeOPositionVector.$(OBJEXT) \
+	effect/boardBitMask.$(OBJEXT) effect/liberty8.$(OBJEXT) \
+	effect/liberty8Table.$(OBJEXT) effect/moveSignature.$(OBJEXT) \
+	effect/numBitmapEffect.$(OBJEXT) \
+	effect/signatureEffect.$(OBJEXT) \
+	effect_util/additionalEffect.$(OBJEXT) \
+	effect_util/effectUtil.$(OBJEXT) \
+	effect_util/neighboring25Direct.$(OBJEXT) \
+	effect_util/neighboring8Direct.$(OBJEXT) \
+	effect_util/sendOffPosition.$(OBJEXT) \
+	effect_util/shadowEffect.$(OBJEXT) \
+	enter_king/enterKing.$(OBJEXT) \
+	eval/eachPlayerAttackDefense.$(OBJEXT) \
+	eval/eachPlayerPieceEval.$(OBJEXT) \
+	eval/eachPlayerProgressEval.$(OBJEXT) \
+	eval/endgame/attackDefense.$(OBJEXT) \
+	eval/endgame/attackKing.$(OBJEXT) \
+	eval/endgame/defenseKing.$(OBJEXT) \
+	eval/endgame/kingPieceTable.$(OBJEXT) eval/pieceEval.$(OBJEXT) \
+	eval/progressEval.$(OBJEXT) \
+	eval/ppair/piecePairEvalBase.$(OBJEXT) \
+	eval/ppair/piecePairPieceTable.$(OBJEXT) \
+	eval/ppair/piecePairRawTable.$(OBJEXT) \
+	eval/progressEval.$(OBJEXT) \
+	game_playing/alphaBetaPlayer.$(OBJEXT) \
+	game_playing/bookPlayer.$(OBJEXT) \
+	game_playing/computerPlayer.$(OBJEXT) \
+	game_playing/csaClient.$(OBJEXT) \
+	game_playing/csaLogger.$(OBJEXT) \
+	game_playing/csaTime.$(OBJEXT) \
+	game_playing/cuiClient.$(OBJEXT) \
+	game_playing/gameManager.$(OBJEXT) \
+	game_playing/gameState.$(OBJEXT) \
+	game_playing/gnuShogiClient.$(OBJEXT) \
+	game_playing/historyToTable.$(OBJEXT) \
+	game_playing/mtdfPlayer.$(OBJEXT) \
+	game_playing/openingBookTracer.$(OBJEXT) \
+	game_playing/recordTracer.$(OBJEXT) \
+	game_playing/searchPlayer.$(OBJEXT) \
+	game_playing/speculativeSearchPlayer.$(OBJEXT) \
+	game_playing/tableStack.$(OBJEXT) \
+	game_playing/timeKeeper.$(OBJEXT) \
+	game_playing/weightTracer.$(OBJEXT) \
+	game_playing/winCountTracer.$(OBJEXT) hash/boardKey.$(OBJEXT) \
+	hash/hashKey.$(OBJEXT) hash/hashKeyStack.$(OBJEXT) \
+	misc/alarm.$(OBJEXT) misc/mask.$(OBJEXT) \
+	misc/perfmon.$(OBJEXT) misc/random.$(OBJEXT) \
+	misc/realTime.$(OBJEXT) misc/trace.$(OBJEXT) \
+	move_classifier/blockLongEffect.$(OBJEXT) \
+	move_classifier/canAttackInNMoves.$(OBJEXT) \
+	move_classifier/check.$(OBJEXT) \
+	move_classifier/kingOpenMove.$(OBJEXT) \
+	move_classifier/safeMove.$(OBJEXT) \
+	move_classifier/trapRook.$(OBJEXT) \
+	move_generator/addEffect.$(OBJEXT) \
+	move_generator/addEffect8.$(OBJEXT) \
+	move_generator/addEffect8Table.$(OBJEXT) \
+	move_generator/addEffectTable.$(OBJEXT) \
+	move_generator/additionalLance.$(OBJEXT) \
+	move_generator/allMoves.$(OBJEXT) \
+	move_generator/attackToPinned.$(OBJEXT) \
+	move_generator/capture.$(OBJEXT) move_generator/drop.$(OBJEXT) \
+	move_generator/escape.$(OBJEXT) \
+	move_generator/legalMoves.$(OBJEXT) \
+	move_generator/open.$(OBJEXT) \
+	move_generator/pieceOnBoard.$(OBJEXT) \
+	move_generator/promote.$(OBJEXT) \
+	ntesuki/dumpPdNtesukiTable.$(OBJEXT) \
+	ntesuki/ntesukiCheckmateReason.$(OBJEXT) \
+	ntesuki/ntesukiMove.$(OBJEXT) \
+	ntesuki/ntesukiMoveGenerator.$(OBJEXT) \
+	ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT) \
+	ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT) \
+	ntesuki/ntesukiMoveList.$(OBJEXT) \
+	ntesuki/ntesukiSearcher.$(OBJEXT) \
+	ntesuki/ntesukiSimulationSearcher.$(OBJEXT) \
+	ntesuki/pdNtesukiRecord.$(OBJEXT) \
+	ntesuki/pdNtesukiTable.$(OBJEXT) progress/effect5x3.$(OBJEXT) \
+	progress/effect5x3Table.$(OBJEXT) \
+	progress/ptypeProgress.$(OBJEXT) record/compactBoard.$(OBJEXT) \
+	record/csa.$(OBJEXT) record/csaRecord.$(OBJEXT) \
+	record/csaString.$(OBJEXT) record/kanjiPrint.$(OBJEXT) \
+	record/kisen.$(OBJEXT) record/opening/openingBook.$(OBJEXT) \
+	record/psn.$(OBJEXT) record/record.$(OBJEXT) \
+	search/alphaBeta.$(OBJEXT) \
+	search/analyzer/dotAnalyzer.$(OBJEXT) \
+	search/analyzer/dotAnalyzerAll.$(OBJEXT) \
+	search/analyzer/dotAnalyzerProof.$(OBJEXT) \
+	search/analyzer/dotWriter.$(OBJEXT) \
+	search/analyzer/logWriter.$(OBJEXT) \
+	search/analyzer/recordSet.$(OBJEXT) \
+	search/analyzer/tableAnalyzer.$(OBJEXT) \
+	search/bigramKillerMove.$(OBJEXT) \
+	search/categoryFlags.$(OBJEXT) \
+	search/dualThreatmateState.$(OBJEXT) \
+	search/historyTable.$(OBJEXT) search/killerMoveTable.$(OBJEXT) \
+	search/mtdf.$(OBJEXT) search/nullWindowSearch.$(OBJEXT) \
+	search/plainNullWindowSearch.$(OBJEXT) \
+	search/quiescenceGenerator.$(OBJEXT) \
+	search/quiescenceLog.$(OBJEXT) \
+	search/quiescenceRecord.$(OBJEXT) \
+	search/quiescenceSearch.$(OBJEXT) search/recordStack.$(OBJEXT) \
+	search/searchMoveSet.$(OBJEXT) \
+	search/searchMoveSorter.$(OBJEXT) \
+	search/searchMoveVector.$(OBJEXT) \
+	search/searchRecorder.$(OBJEXT) search/searchState.$(OBJEXT) \
+	search/searchWindow.$(OBJEXT) \
+	search/simpleHashRecord.$(OBJEXT) \
+	search/simpleHashTable.$(OBJEXT) \
+	search/threatmateState.$(OBJEXT) search/timeControl.$(OBJEXT) \
+	stat/activityCount.$(OBJEXT) \
+	stat/diagonalPreconditioner.$(OBJEXT) stat/histogram.$(OBJEXT) \
+	stat/instanceMultiplier.$(OBJEXT) \
+	stat/iterativeLinearSolver.$(OBJEXT) \
+	stat/matrixMultiplier.$(OBJEXT) stat/preconditioner.$(OBJEXT) \
+	stat/ratio.$(OBJEXT) stat/sparseInstance.$(OBJEXT) \
+	stat/sparseRegressionMultiplier.$(OBJEXT) \
+	stat/twoDimensionalStatistics.$(OBJEXT) \
+	state/evalHashEffectState.$(OBJEXT) \
+	state/hashEffectState.$(OBJEXT) state/numEffectState.$(OBJEXT) \
+	state/pawnMaskState.$(OBJEXT) state/simpleState.$(OBJEXT) \
+	stl/pool_allocator.$(OBJEXT) \
+	threatmate/kfendPredictor.$(OBJEXT) \
+	threatmate/richPredictor.$(OBJEXT)
 libosl_a_OBJECTS = $(am_libosl_a_OBJECTS)
+libtcmalloc_a_AR = $(AR) $(ARFLAGS)
+libtcmalloc_a_LIBADD =
+am_libtcmalloc_a_OBJECTS =  \
+	third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT) \
+	third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT) \
+	third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT) \
+	third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT) \
+	third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT) \
+	third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT)
+libtcmalloc_a_OBJECTS = $(am_libtcmalloc_a_OBJECTS)
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 depcomp = $(SHELL) $(top_srcdir)/depcomp
 am__depfiles_maybe = depfiles
@@ -277,8 +281,8 @@ COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
 CCLD = $(CC)
 LINK = $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-SOURCES = $(libosl_a_SOURCES)
-DIST_SOURCES = $(libosl_a_SOURCES)
+SOURCES = $(libosl_a_SOURCES) $(libtcmalloc_a_SOURCES)
+DIST_SOURCES = $(libosl_a_SOURCES) $(libtcmalloc_a_SOURCES)
 nobase_includeHEADERS_INSTALL = $(install_sh_DATA)
 HEADERS = $(nobase_include_HEADERS)
 ETAGS = etags
@@ -297,7 +301,7 @@ CCDEPMODE = depmode=gcc3
 CFLAGS = -g -O2
 CPP = gcc -E
 CPPFLAGS = 
-CXX = g++
+CXX = g++-3.4
 CXXDEPMODE = depmode=gcc3
 CXXFLAGS = -g -O2
 CYGPATH_W = echo
@@ -332,7 +336,7 @@ SHELL = /bin/sh
 STRIP = 
 VERSION = 0.2.0
 ac_ct_CC = gcc
-ac_ct_CXX = g++
+ac_ct_CXX = 
 ac_ct_RANLIB = ranlib
 ac_ct_STRIP = 
 am__fastdepCC_FALSE = #
@@ -364,755 +368,740 @@ sbindir = ${exec_prefix}/sbin
 sharedstatedir = ${prefix}/com
 sysconfdir = ${prefix}/etc
 target_alias = 
-lib_LIBRARIES = libosl.a
+lib_LIBRARIES = libosl.a libtcmalloc.a 
+libosl_a_LIBADD = libtcmalloc.a
 AM_CXXFLAGS = -I$(top_srcdir)/include -D_REENTRANT -DOSL_HOME=\"$(top_srcdir)\"
-libosl_a_SOURCES = stl/pool_allocator.cc \
-threatmate/kfendPredictor.cc \
-threatmate/richPredictor.cc \
-eval/eachPlayerAttackDefense.cc \
-eval/eachPlayerProgressEval.cc \
-eval/ppair/endgameEval.cc \
-eval/ppair/piecePairRawTable.cc \
-eval/ppair/piecePairPieceTable.cc \
-eval/ppair/piecePairEvalBase.cc \
-eval/endgame/attackDefense.cc \
-eval/endgame/kingPieceTable.cc \
-eval/endgame/defenseKing.cc \
-eval/endgame/attackKing.cc \
-eval/pieceEval.cc \
-eval/progressEval.cc \
-eval/eachPlayerPieceEval.cc \
-hash/hashKeyStack.cc \
-hash/hashKey.cc \
-hash/boardKey.cc \
-misc/realTime.cc \
-misc/mask.cc \
-misc/random.cc \
-misc/perfmon.cc \
-misc/alarm.cc \
-misc/trace.cc \
-stat/twoDimensionalStatistics.cc \
-stat/activityCount.cc \
-stat/preconditioner.cc \
-stat/histogram.cc \
-stat/sparseInstance.cc \
-stat/diagonalPreconditioner.cc \
-stat/ratio.cc \
-stat/matrixMultiplier.cc \
-stat/instanceMultiplier.cc \
-stat/iterativeLinearSolver.cc \
-stat/sparseRegressionMultiplier.cc \
+libtcmalloc_a_CXXFLAGS = -Ithird_party/tcmalloc
+libtcmalloc_a_SOURCES = third_party/tcmalloc/internal_logging.cc \
+												third_party/tcmalloc/internal_logging.h \
+												third_party/tcmalloc/malloc_hook.cc \
+												third_party/tcmalloc/tcmalloc.cc \
+												third_party/tcmalloc/malloc_extension.cc \
+												third_party/tcmalloc/system-alloc.cc \
+												third_party/tcmalloc/system-alloc.h \
+												third_party/tcmalloc/stacktrace.cc
+
+libosl_a_SOURCES = boardTable.cc \
 centering3x3.cc \
+centering5x3.cc \
+direction.cc \
+move.cc \
+moveLogProb.cc \
+offset.cc \
+offset32.cc \
+oslConfig.cc \
+pathEncoding.cc \
+piece.cc \
+pieceStand.cc \
+pieceStandIO.cc \
+pieceTable.cc \
+player.cc \
+position.cc \
+positionCompressor.cc \
+ptype.cc \
+ptypeList.cc \
+ptypeTable.cc \
+repetitionCounter.cc \
+sennichite.cc \
+tables.cc \
+apply_move/doUndoMoveLock.cc \
+brinkmate/brinkmateState.cc \
+brinkmate/brinkmateTable.cc \
+brinkmate/searcher.cc \
+brinkmate/threatmatePool.cc \
+category/addEffect.cc \
+category/analyzer/categoryMoveVector.cc \
+category/analyzer/probOfEachCategory.cc \
+category/attackDefenceAroundKing.cc \
+category/bigramPosition.cc \
+category/breakThreatmate.cc \
+category/capture.cc \
+category/categoryUtil.cc \
+category/check.cc \
+category/defense.cc \
+category/escape.cc \
+category/fWMoveGen.cc \
+category/fullWidth.cc \
+category/gold.cc \
+category/kingEscape.cc \
+category/knight.cc \
+category/majorPiece.cc \
+category/mate.cc \
+category/moveEvaluation.cc \
+category/pawn.cc \
+category/probTable.cc \
+category/promote.cc \
+category/ptypePosition.cc \
+category/ptypePtypeProbTable.cc \
+category/silver.cc \
+category/standardMoveGenerator.cc \
+category/takeBack.cc \
+checkmate/analyzer/checkTableAnalyzer.cc \
+checkmate/analyzer/disproofTreeTraverser.cc \
+checkmate/analyzer/proofTreeDepth.cc \
+checkmate/analyzer/proofTreeTraverser.cc \
+checkmate/analyzer/recordSet.cc \
+checkmate/analyzer/showAllTree.cc \
+checkmate/analyzer/treeTraverser.cc \
+checkmate/analyzer/treeWriter.cc \
+checkmate/arrayCheckHashTable.cc \
+checkmate/checkHashRecord.cc \
+checkmate/checkMove.cc \
+checkmate/checkMoveGenerator.cc \
+checkmate/checkMoveList.cc \
+checkmate/checkStack.cc \
+checkmate/checkmateIfCapture.cc \
+checkmate/checkmateRecorder.cc \
+checkmate/checkmateSearcher.cc \
+checkmate/disproofPieces.cc \
+checkmate/dominanceTable.cc \
+checkmate/dualCheckmateSearcher.cc \
+checkmate/fixedDepthSearcher.cc \
+checkmate/immediateCheckmate.cc \
+checkmate/immediateCheckmateTable.cc \
+checkmate/king8Info.cc \
+checkmate/limitToCheckCount.cc \
+checkmate/oracleDisprover.cc \
+checkmate/oraclePool.cc \
+checkmate/oraclePoolLastMove.cc \
+checkmate/oracleProver.cc \
+checkmate/oracleProverLight.cc \
+checkmate/pieceCost.cc \
+checkmate/proofDisproof.cc \
+checkmate/proofNumberTable.cc \
+checkmate/proofPieces.cc \
+checkmate/sameBoardList.cc \
+checkmate/simpleCheckHashTable.cc \
+checkmate/twinList.cc \
+checkmate/twinTable.cc \
+checkmate/visitedCounter.cc \
+container/bitXmask.cc \
+container/moveLogProbVector.cc \
+container/moveStack.cc \
+container/moveVector.cc \
+container/nearMask.cc \
+container/pieceMask.cc \
+container/pieceValues.cc \
+container/pieceVector.cc \
+container/position8.cc \
+container/ptypeOPositionVector.cc \
+effect/boardBitMask.cc \
+effect/liberty8.cc \
+effect/liberty8Table.cc \
+effect/moveSignature.cc \
+effect/numBitmapEffect.cc \
+effect/signatureEffect.cc \
 effect_util/additionalEffect.cc \
+effect_util/effectUtil.cc \
+effect_util/neighboring25Direct.cc \
 effect_util/neighboring8Direct.cc \
 effect_util/sendOffPosition.cc \
-effect_util/effectUtil.cc \
 effect_util/shadowEffect.cc \
-effect_util/neighboring25Direct.cc \
-centering5x3.cc \
-positionCompressor.cc \
-moveLogProb.cc \
-offset32.cc \
-state/evalHashEffectState.cc \
-state/simpleState.cc \
-state/numEffectState.cc \
-state/hashEffectState.cc \
-state/pawnMaskState.cc \
-move_classifier/canAttackInThreeMovesTable.h \
-move_classifier/canAttackInNMoves.cc \
+enter_king/enterKing.cc \
+eval/eachPlayerAttackDefense.cc \
+eval/eachPlayerPieceEval.cc \
+eval/eachPlayerProgressEval.cc \
+eval/endgame/attackDefense.cc \
+eval/endgame/attackKing.cc \
+eval/endgame/defenseKing.cc \
+eval/endgame/kingPieceTable.cc \
+eval/pieceEval.cc \
+eval/progressEval.cc \
+eval/ppair/piecePairEvalBase.cc \
+eval/ppair/piecePairPieceTable.cc \
+eval/ppair/piecePairRawTable.cc \
+eval/progressEval.cc \
+game_playing/alphaBetaPlayer.cc \
+game_playing/bookPlayer.cc \
+game_playing/computerPlayer.cc \
+game_playing/csaClient.cc \
+game_playing/csaLogger.cc \
+game_playing/csaTime.cc \
+game_playing/cuiClient.cc \
+game_playing/gameManager.cc \
+game_playing/gameState.cc \
+game_playing/gnuShogiClient.cc \
+game_playing/historyToTable.cc \
+game_playing/mtdfPlayer.cc \
+game_playing/openingBookTracer.cc \
+game_playing/recordTracer.cc \
+game_playing/searchPlayer.cc \
+game_playing/speculativeSearchPlayer.cc \
+game_playing/tableStack.cc \
+game_playing/timeKeeper.cc \
+game_playing/weightTracer.cc \
+game_playing/winCountTracer.cc \
+hash/boardKey.cc \
+hash/hashKey.cc \
+hash/hashKeyStack.cc \
+misc/alarm.cc \
+misc/mask.cc \
+misc/perfmon.cc \
+misc/random.cc \
+misc/realTime.cc \
+misc/trace.cc \
 move_classifier/blockLongEffect.cc \
-move_classifier/trapRook.cc \
+move_classifier/canAttackInNMoves.cc \
 move_classifier/check.cc \
 move_classifier/kingOpenMove.cc \
 move_classifier/safeMove.cc \
-ptype.cc \
-player.cc \
-boardTable.cc \
-ptypeTable.cc \
-piece.cc \
-move_generator/additionalLance.cc \
-move_generator/addEffect8.cc \
-move_generator/escape.cc \
-move_generator/allMoves.cc \
-move_generator/drop.cc \
-move_generator/promote.cc \
-move_generator/addEffect8Table.cc \
-move_generator/legalMoves.cc \
+move_classifier/trapRook.cc \
 move_generator/addEffect.cc \
-move_generator/pieceOnBoard.cc \
-move_generator/attackToPinned.cc \
-move_generator/open.cc \
+move_generator/addEffect8.cc \
+move_generator/addEffect8Table.cc \
 move_generator/addEffectTable.cc \
+move_generator/additionalLance.cc \
+move_generator/allMoves.cc \
+move_generator/attackToPinned.cc \
 move_generator/capture.cc \
-container/nearMask.cc \
-container/position8.cc \
-container/moveLogProbVector.cc \
-container/moveStack.cc \
-container/pieceValues.cc \
-container/pieceMask.cc \
-container/pieceVector.cc \
-container/ptypeOPositionVector.cc \
-container/moveVector.cc \
-container/bitXmask.cc \
-position.cc \
-repetitionCounter.cc \
-effect/signatureEffect.cc \
-effect/numBitmapEffect.cc \
-effect/boardBitMask.cc \
-effect/liberty8Table.cc \
-effect/liberty8.cc \
-effect/moveSignature.cc \
-move.cc \
-category/categoryUtil.cc \
-category/fullWidth.cc \
-category/majorPiece.cc \
-category/defense.cc \
-category/escape.cc \
-category/promote.cc \
-category/mate.cc \
-category/attackDefenceAroundKing.cc \
-category/check.cc \
-category/addEffect.cc \
-category/bigramPosition.cc \
-category/takeBack.cc \
-category/probTable.cc \
-category/ptypePtypeProbTable.cc \
-category/gold.cc \
-category/ptypePosition.cc \
-category/standardMoveGenerator.cc \
-category/silver.cc \
-category/pawn.cc \
-category/moveEvaluation.cc \
-category/fWMoveGen.cc \
-category/kingEscape.cc \
-category/analyzer/categoryMoveVector.cc \
-category/analyzer/probOfEachCategory.cc \
-category/capture.cc \
-pieceStandIO.cc \
-pathEncoding.cc \
-record/csaString.cc \
-record/csaRecord.cc \
-record/record.cc \
-record/kisen.cc \
-record/csa.cc \
-record/kanjiPrint.cc \
-record/compactBoard.cc \
-record/psn.cc \
-record/opening/openingBook.cc \
-search/searchMoveVector.cc \
-search/quiescenceGenerator.cc \
-search/searchWindow.cc \
-search/categoryFlags.cc \
-search/alphaBeta.cc \
-search/recordStack.cc \
-search/timeControl.cc \
-search/searchState.cc \
-search/killerMoveTable.cc \
-search/threatmateState.cc \
-search/simpleHashRecord.cc \
-search/searchMoveSet.cc \
-search/simpleHashTable.cc \
-search/quiescenceRecord.cc \
-search/searchMoveSorter.cc \
-search/plainNullWindowSearch.cc \
-search/mtdf.cc \
-search/searchRecorder.cc \
-search/quiescenceLog.cc \
-search/bigramKillerMove.cc \
-search/quiescenceSearch.cc \
-search/dualThreatmateState.cc \
-search/nullWindowSearch.cc \
-search/analyzer/recordSet.cc \
-search/analyzer/dotWriter.cc \
-search/analyzer/dotAnalyzerProof.cc \
-search/analyzer/dotAnalyzerAll.cc \
-search/analyzer/tableAnalyzer.cc \
-search/analyzer/dotAnalyzer.cc \
-search/analyzer/logWriter.cc \
-direction.cc \
-offset.cc \
-pieceTable.cc \
-checkmate/checkStack.cc \
-checkmate/limitToCheckCount.cc \
-checkmate/proofDisproof.cc \
-checkmate/checkmateSearcher.cc \
-checkmate/immediateCheckmateTable.cc \
-checkmate/visitedCounter.cc \
-checkmate/pieceCost.cc \
-checkmate/checkMoveList.cc \
-checkmate/arrayCheckHashTable.cc \
-checkmate/dualCheckmateSearcher.cc \
-checkmate/dominanceTable.cc \
-checkmate/oracleProverLight.cc \
-checkmate/h_seed/nearKing24.cc \
-checkmate/h_seed/features.cc \
-checkmate/h_seed/effectKing24.cc \
-checkmate/h_seed/seedMap.cc \
-checkmate/checkMove.cc \
-checkmate/checkmateIfCapture.cc \
-checkmate/oracleDisprover.cc \
-checkmate/h_estimator/nearKing24.cc \
-checkmate/h_estimator/slowEval.cc \
-checkmate/h_estimator/effectKing24.cc \
-checkmate/h_estimator/nearKing24Squared.cc \
-checkmate/checkHashRecord.cc \
-checkmate/immediateCheckmate.cc \
-checkmate/disproofPieces.cc \
-checkmate/checkmateRecorder.cc \
-checkmate/fixedDepthSearcher.cc \
-checkmate/oraclePoolLastMove.cc \
-checkmate/oracleProver.cc \
-checkmate/proofPieces.cc \
-checkmate/sameBoardList.cc \
-checkmate/twinList.cc \
-checkmate/simpleCheckHashTable.cc \
-checkmate/checkMoveGenerator.cc \
-checkmate/analyzer/recordSet.cc \
-checkmate/analyzer/treeWriter.cc \
-checkmate/analyzer/checkTableAnalyzer.cc \
-checkmate/analyzer/treeTraverser.cc \
-checkmate/analyzer/proofTreeTraverser.cc \
-checkmate/analyzer/disproofTreeTraverser.cc \
-checkmate/analyzer/showAllTree.cc \
-checkmate/analyzer/proofTreeDepth.cc \
-checkmate/twinTable.cc \
-checkmate/oraclePool.cc \
-ntesuki/ntesukiSearcher.cc \
-ntesuki/ntesukiMoveList.cc \
-ntesuki/ntesukiResult.cc \
-ntesuki/ntesukiTable.cc \
-ntesuki/ntesukiSimulationSearcher.cc \
-ntesuki/ntesukiMoveGenerator.cc \
-ntesuki/ntesukiMove.cc \
-ntesuki/pdNtesukiRecord.cc \
-ntesuki/pdNtesukiTable.cc \
+move_generator/drop.cc \
+move_generator/escape.cc \
+move_generator/legalMoves.cc \
+move_generator/open.cc \
+move_generator/pieceOnBoard.cc \
+move_generator/promote.cc \
+ntesuki/dumpPdNtesukiTable.cc \
 ntesuki/ntesukiCheckmateReason.cc \
-ntesuki/ntesukiRecord.cc \
+ntesuki/ntesukiMove.cc \
+ntesuki/ntesukiMoveGenerator.cc \
 ntesuki/ntesukiMoveGeneratorAttack.cc \
 ntesuki/ntesukiMoveGeneratorDefense.cc \
-ntesuki/dumpPdNtesukiTable.cc \
-game_playing/gnuShogiClient.cc \
-game_playing/gameState.cc \
-game_playing/bookPlayer.cc \
-game_playing/timeKeeper.cc \
-game_playing/cuiClient.cc \
-game_playing/computerPlayer.cc \
-game_playing/historyToTable.cc \
-game_playing/csaLogger.cc \
-game_playing/searchPlayer.cc \
-game_playing/csaTime.cc \
-game_playing/mtdfPlayer.cc \
-game_playing/gameManager.cc \
-game_playing/recordTracer.cc \
-game_playing/speculativeSearchPlayer.cc \
-game_playing/csaClient.cc \
-game_playing/winCountTracer.cc \
-game_playing/weightTracer.cc \
-game_playing/openingBookTracer.cc \
-game_playing/tableStack.cc \
-game_playing/alphaBetaPlayer.cc \
-progress/ptypeProgress.cc \
-progress/effect5x3Table.cc \
+ntesuki/ntesukiMoveList.cc \
+ntesuki/ntesukiSearcher.cc \
+ntesuki/ntesukiSimulationSearcher.cc \
+ntesuki/pdNtesukiRecord.cc \
+ntesuki/pdNtesukiTable.cc \
 progress/effect5x3.cc \
-sennichite.cc \
-pieceStand.cc \
-ptypeList.cc \
-third_party/tcmalloc/base/commandlineflags.h \
-third_party/tcmalloc/tcmalloc.cc \
-third_party/tcmalloc/system-alloc.cc \
-third_party/tcmalloc/internal_logging.h \
-third_party/tcmalloc/malloc_extension.cc \
-third_party/tcmalloc/pagemap.h \
-third_party/tcmalloc/stacktrace.cc \
-third_party/tcmalloc/google/malloc_hook.h \
-third_party/tcmalloc/google/malloc_extension.h \
-third_party/tcmalloc/google/stacktrace.h \
-third_party/tcmalloc/google/perftools/basictypes.h \
-third_party/tcmalloc/google/perftools/config.h \
-third_party/tcmalloc/google/perftools/hash_set.h \
-third_party/tcmalloc/internal_spinlock.h \
-third_party/tcmalloc/malloc_hook.cc \
-third_party/tcmalloc/system-alloc.h \
-third_party/tcmalloc/internal_logging.cc \
-brinkmate/threatmatePool.cc \
-brinkmate/brinkmateTable.cc \
-brinkmate/searcher.cc \
-brinkmate/brinkmateState.cc \
-tables.cc \
-apply_move/doUndoMoveLock.cc 
+progress/effect5x3Table.cc \
+progress/ptypeProgress.cc \
+record/compactBoard.cc \
+record/csa.cc \
+record/csaRecord.cc \
+record/csaString.cc \
+record/kanjiPrint.cc \
+record/kisen.cc \
+record/opening/openingBook.cc \
+record/psn.cc \
+record/record.cc \
+search/alphaBeta.cc \
+search/analyzer/dotAnalyzer.cc \
+search/analyzer/dotAnalyzerAll.cc \
+search/analyzer/dotAnalyzerProof.cc \
+search/analyzer/dotWriter.cc \
+search/analyzer/logWriter.cc \
+search/analyzer/recordSet.cc \
+search/analyzer/tableAnalyzer.cc \
+search/bigramKillerMove.cc \
+search/categoryFlags.cc \
+search/dualThreatmateState.cc \
+search/historyTable.cc \
+search/killerMoveTable.cc \
+search/mtdf.cc \
+search/nullWindowSearch.cc \
+search/plainNullWindowSearch.cc \
+search/quiescenceGenerator.cc \
+search/quiescenceLog.cc \
+search/quiescenceRecord.cc \
+search/quiescenceSearch.cc \
+search/recordStack.cc \
+search/searchMoveSet.cc \
+search/searchMoveSorter.cc \
+search/searchMoveVector.cc \
+search/searchRecorder.cc \
+search/searchState.cc \
+search/searchWindow.cc \
+search/simpleHashRecord.cc \
+search/simpleHashTable.cc \
+search/threatmateState.cc \
+search/timeControl.cc \
+stat/activityCount.cc \
+stat/diagonalPreconditioner.cc \
+stat/histogram.cc \
+stat/instanceMultiplier.cc \
+stat/iterativeLinearSolver.cc \
+stat/matrixMultiplier.cc \
+stat/preconditioner.cc \
+stat/ratio.cc \
+stat/sparseInstance.cc \
+stat/sparseRegressionMultiplier.cc \
+stat/twoDimensionalStatistics.cc \
+state/evalHashEffectState.cc \
+state/hashEffectState.cc \
+state/numEffectState.cc \
+state/pawnMaskState.cc \
+state/simpleState.cc \
+stl/pool_allocator.cc \
+threatmate/kfendPredictor.cc \
+threatmate/richPredictor.cc
 
-nobase_include_HEADERS = ../include/osl/stl/pointerHash.h \
-../include/osl/stl/multimap.h \
-../include/osl/stl/slist.h \
-../include/osl/stl/vector.h \
-../include/osl/stl/stack.h \
-../include/osl/stl/hash.h \
-../include/osl/stl/pool_allocator.h \
-../include/osl/stl/hash_map.h \
-../include/osl/stl/hash_set.h \
-../include/osl/threatmate/kfendPredictor.h \
-../include/osl/threatmate/richPredictor.h \
-../include/osl/eval/evalState.h \
-../include/osl/eval/ppair/piecePairPieceEval.h \
-../include/osl/eval/ppair/piecePairIndex.h \
-../include/osl/eval/ppair/piecePairRawEval.h \
-../include/osl/eval/ppair/piecePairEval.tcc \
-../include/osl/eval/ppair/piecePairWithStand.tcc \
-../include/osl/eval/ppair/piecePairWithStand.h \
-../include/osl/eval/ppair/endgameEval.h \
-../include/osl/eval/ppair/piecePairTable.h \
-../include/osl/eval/ppair/piecePairEval.h \
-../include/osl/eval/ppair/readme.h \
-../include/osl/eval/ppair/piecePairAssert.h \
-../include/osl/eval/concept.h \
-../include/osl/eval/ptypeEvalTraits.h \
-../include/osl/eval/evalCompareLarger.h \
-../include/osl/eval/endgame/attackDefense.h \
-../include/osl/eval/endgame/kingPieceTable.h \
-../include/osl/eval/endgame/defenseKing.h \
-../include/osl/eval/endgame/attackKing.h \
-../include/osl/eval/endgame/kingPieceValues.h \
-../include/osl/eval/evalTraits.h \
-../include/osl/eval/eachPlayerPieceEval.h \
-../include/osl/eval/evalState.tcc \
-../include/osl/eval/eachPlayerAttackDefense.h \
-../include/osl/eval/eachPlayerProgressEval.h \
-../include/osl/eval/pieceEval.tcc \
-../include/osl/eval/pieceEval.h \
-../include/osl/eval/progressEval.h \
-../include/osl/eval/readme.h \
-../include/osl/hash/boardKey.h \
-../include/osl/hash/hashKeyStack.h \
-../include/osl/hash/hashCollision.h \
-../include/osl/hash/hashKey.h \
-../include/osl/hash/hashState.tcc \
-../include/osl/hash/boardKey.tcc \
-../include/osl/hash/hashKeyMix.h \
-../include/osl/hash/readme.h \
-../include/osl/hash/hashState.h \
-../include/osl/misc/fixedCapacityVector.h \
-../include/osl/misc/perfmon.h \
-../include/osl/misc/realTime.h \
-../include/osl/misc/random.h \
-../include/osl/misc/carray.h \
-../include/osl/misc/trace.h \
-../include/osl/misc/mask.h \
-../include/osl/misc/loki.h \
-../include/osl/misc/carray2d.h \
-../include/osl/misc/alarm.h \
-../include/osl/misc/bitOp.h \
-../include/osl/misc/readme.h \
-../include/osl/misc/slowBsf.h \
-../include/osl/stat/sparseInstance.h \
-../include/osl/stat/ratio.h \
-../include/osl/stat/sparseRegressionMultiplier.h \
-../include/osl/stat/variance.h \
-../include/osl/stat/histogram.h \
-../include/osl/stat/average.h \
-../include/osl/stat/twoDimensionalStatistics.h \
-../include/osl/stat/preconditioner.h \
-../include/osl/stat/activityCount.h \
-../include/osl/stat/matrixMultiplier.h \
-../include/osl/stat/iterativeLinearSolver.h \
-../include/osl/stat/probability.h \
-../include/osl/stat/instanceMultiplier.h \
-../include/osl/stat/readme.h \
-../include/osl/stat/diagonalPreconditioner.h \
-../include/osl/ptype.h \
-../include/osl/effect_util/sendOffPosition.h \
-../include/osl/effect_util/shadowEffect.h \
-../include/osl/effect_util/pin.h \
-../include/osl/effect_util/effectUtil.h \
-../include/osl/effect_util/neighboring8Direct.h \
-../include/osl/effect_util/additionalEffect.h \
-../include/osl/effect_util/neighboring25Direct.h \
-../include/osl/effect_util/unblockableEffect.h \
-../include/osl/effect_util/unblockableCheck.h \
-../include/osl/effect_util/effectUtil.tcc \
-../include/osl/effect_util/additionalOrShadow.h \
-../include/osl/effect_util/readme.h \
-../include/osl/positionCompressor.h \
-../include/osl/moveLogProb.h \
-../include/osl/state/simpleState.h \
-../include/osl/state/pawnMaskState.h \
-../include/osl/state/pawnMaskState.tcc \
-../include/osl/state/simpleHashState.h \
-../include/osl/state/numEffectState.h \
-../include/osl/state/simpleState.tcc \
-../include/osl/state/hashEffectState.h \
-../include/osl/state/evalHashEffectState.h \
-../include/osl/state/readme.h \
-../include/osl/directionTraits.h \
-../include/osl/move_classifier/canAttackInNMoves.h \
-../include/osl/move_classifier/safeMove.h \
-../include/osl/move_classifier/kingOpenMove.h \
-../include/osl/move_classifier/attackDefenceAroundKing.h \
-../include/osl/move_classifier/directCheck.h \
-../include/osl/move_classifier/blockLongEffect.h \
-../include/osl/move_classifier/moveAdaptor.h \
-../include/osl/move_classifier/readme.h \
-../include/osl/move_classifier/trapRook.h \
-../include/osl/move_classifier/check.h \
-../include/osl/move_classifier/openCheck.h \
-../include/osl/move_classifier/pawnDropCheckmate.h \
-../include/osl/pathEncoding.h \
-../include/osl/offset.h \
-../include/osl/neighboring8.h \
-../include/osl/centering3x3.h \
-../include/osl/centering5x3.h \
-../include/osl/move_generator/escape.tcc \
-../include/osl/move_generator/addEffectWithEffect.tcc \
-../include/osl/move_generator/escape.h \
-../include/osl/move_generator/addEffect8Table.h \
-../include/osl/move_generator/addEffect.tcc \
-../include/osl/move_generator/legalMoves.h \
-../include/osl/move_generator/safeDropMajorPiece.h \
-../include/osl/move_generator/addEffectTable.h \
-../include/osl/move_generator/capture.h \
-../include/osl/move_generator/addEffect8.h \
-../include/osl/move_generator/pieceOnBoard.tcc \
-../include/osl/move_generator/addEffect.h \
-../include/osl/move_generator/openKingRoad.h \
-../include/osl/move_generator/promoteType.h \
-../include/osl/move_generator/allMoves.h \
-../include/osl/move_generator/drop.h \
-../include/osl/move_generator/attackToPinned.h \
-../include/osl/move_generator/allMoves.tcc \
-../include/osl/move_generator/drop.tcc \
-../include/osl/move_generator/additionalLance.h \
-../include/osl/move_generator/open.h \
-../include/osl/move_generator/dropAroundKing8.h \
-../include/osl/move_generator/attackToPinned.tcc \
-../include/osl/move_generator/open.tcc \
-../include/osl/move_generator/addEffect8.tcc \
-../include/osl/move_generator/promote.tcc \
-../include/osl/move_generator/addEffect8Defense.h \
-../include/osl/move_generator/capture.tcc \
-../include/osl/move_generator/addEffectWithEffect.h \
-../include/osl/move_generator/promote.h \
-../include/osl/move_generator/pieceOnBoard.h \
-../include/osl/move_generator/kingWalk.h \
-../include/osl/move_generator/readme.h \
-../include/osl/move_generator/captureEffectToAroundKing8.h \
-../include/osl/offset32.h \
-../include/osl/container/moveStack.h \
-../include/osl/container/pieceValues.h \
-../include/osl/container/nearMask.h \
-../include/osl/container/generalSimpleHashTable.tcc \
-../include/osl/container/moveLogProbSet.h \
-../include/osl/container/ptypeOPositionVector.h \
-../include/osl/container/generalSimpleHashTable.h \
-../include/osl/container/bitXmask.h \
-../include/osl/container/position8.h \
-../include/osl/container/pieceVector.h \
-../include/osl/container/moveLogProbVector.h \
-../include/osl/container/linearMoveMap.h \
-../include/osl/container/pieceMask32.h \
-../include/osl/container/pieceMask64.h \
-../include/osl/container/pieceMask.h \
-../include/osl/container/pointerSet.h \
-../include/osl/container/readme.h \
-../include/osl/container/moveVector.h \
-../include/osl/position.h \
-../include/osl/pieceStandIO.h \
-../include/osl/handicap.h \
-../include/osl/pieceTable.h \
-../include/osl/effect/numBitmapEffect.h \
-../include/osl/effect/liberty8.h \
-../include/osl/effect/signatureEffect.h \
-../include/osl/effect/boardBitEffect.h \
-../include/osl/effect/moveSignature.h \
-../include/osl/effect/numSimpleEffect.tcc \
-../include/osl/effect/numSimpleEffect.h \
-../include/osl/effect/liberty8Table.h \
-../include/osl/effect/boardBitMask.h \
-../include/osl/effect/readme.h \
-../include/osl/config.h \
-../include/osl/move_order/captureEstimation.h \
-../include/osl/move_order/captureSort.h \
-../include/osl/move_order/promotion.h \
-../include/osl/move_order/moveSorter.h \
-../include/osl/move_order/readme.h \
-../include/osl/move_order/cheapPtype.h \
-../include/osl/category/fWMoveGen.h \
-../include/osl/category/categoryUtil.h \
-../include/osl/category/escape.h \
-../include/osl/category/kingEscape.h \
-../include/osl/category/categoryEnv.h \
-../include/osl/category/majorPiece.h \
-../include/osl/category/categoryConcept.h \
-../include/osl/category/silver.h \
-../include/osl/category/fullWidth.h \
-../include/osl/category/takeBack.h \
-../include/osl/category/capture.h \
-../include/osl/category/addEffect.h \
-../include/osl/category/categoryListUtil.h \
-../include/osl/category/attackDefenceAroundKing.h \
-../include/osl/category/gold.h \
-../include/osl/category/classify.tcc \
-../include/osl/category/standardMoveGenerator.h \
-../include/osl/category/categoryTraits.h \
-../include/osl/category/mate.h \
-../include/osl/category/pass.h \
-../include/osl/category/pawn.h \
-../include/osl/category/defense.h \
-../include/osl/category/probTable.tcc \
-../include/osl/category/categoryFlags.h \
-../include/osl/category/ptypePtypeProbTable.h \
-../include/osl/category/categoryListUtil.tcc \
-../include/osl/category/promote.h \
-../include/osl/category/bigramPosition.h \
-../include/osl/category/readme.h \
-../include/osl/category/check.h \
-../include/osl/category/probTable.h \
-../include/osl/category/categoryList.h \
-../include/osl/category/analyzer/probOfEachCategory.h \
-../include/osl/category/analyzer/orderOfMove.h \
-../include/osl/category/analyzer/categoryMoveVector.h \
-../include/osl/category/ptypePosition.h \
-../include/osl/category/moveEvaluation.h \
-../include/osl/category/classify.h \
-../include/osl/move_action/count.h \
-../include/osl/move_action/concept.h \
-../include/osl/move_action/noAddEffectFilter.h \
-../include/osl/move_action/noEffectFilter.h \
-../include/osl/move_action/toAroundKing24Filter.h \
-../include/osl/move_action/store.h \
-../include/osl/move_action/captureFrom.h \
-../include/osl/move_action/checkFilter.h \
-../include/osl/move_action/safeFilter.h \
-../include/osl/move_action/notKingOpenFilter.h \
-../include/osl/move_action/voidAction.h \
-../include/osl/move_action/readme.h \
-../include/osl/move_action/toAroundKing8Filter.h \
-../include/osl/pieceStand.h \
-../include/osl/move.h \
-../include/osl/effectContent.h \
-../include/osl/record/kisen.h \
-../include/osl/record/csa.h \
-../include/osl/record/psn.h \
-../include/osl/record/csaIOError.h \
-../include/osl/record/compactBoard.h \
-../include/osl/record/csaString.h \
-../include/osl/record/csaRecord.h \
-../include/osl/record/kanjiPrint.h \
-../include/osl/record/opening/openingBook.h \
-../include/osl/record/opening/readme.h \
-../include/osl/record/readme.h \
-../include/osl/record/record.h \
-../include/osl/search/mtdf.tcc \
-../include/osl/search/searchMoveSet.h \
-../include/osl/search/searchMoveSorter.h \
-../include/osl/search/alphaBeta.h \
-../include/osl/search/killerMoveTable.h \
-../include/osl/search/plainNullWindowSearch.h \
-../include/osl/search/searchFramework.h \
-../include/osl/search/quiescenceSearch.h \
-../include/osl/search/dualThreatmateState.h \
-../include/osl/search/searchMoveVector.h \
-../include/osl/search/searchWindow.h \
-../include/osl/search/alphaBeta.tcc \
-../include/osl/search/simpleHashTable.h \
-../include/osl/search/searchMoveList.h \
-../include/osl/search/quiescenceWindow.h \
-../include/osl/search/fixedEval.h \
-../include/osl/search/quiescenceLog.h \
-../include/osl/search/searchRecorder.h \
-../include/osl/search/quiescenceSearch.tcc \
-../include/osl/search/recordStack.h \
-../include/osl/search/mtdf.h \
-../include/osl/search/quiescenceRecord.h \
-../include/osl/search/searchEvalBase.h \
-../include/osl/search/quiescenceWindow.tcc \
-../include/osl/search/nullWindowSearch.tcc \
-../include/osl/search/shouldPromoteCut.h \
-../include/osl/search/quiescenceGenerator.h \
-../include/osl/search/quiescenceGenerator.tcc \
-../include/osl/search/searchBase.h \
-../include/osl/search/nullWindowSearchPolicy.h \
-../include/osl/search/threatmateState.h \
-../include/osl/search/plainNullWindowSearch.tcc \
-../include/osl/search/bigramKillerMove.h \
-../include/osl/search/firstMoveThreatmate.h \
-../include/osl/search/passCounter.h \
-../include/osl/search/dominanceCheck.h \
-../include/osl/search/searchTable.h \
-../include/osl/search/simpleHashRecord.h \
-../include/osl/search/sacrificeCheck.h \
-../include/osl/search/searchFramework.tcc \
-../include/osl/search/readme.h \
-../include/osl/search/searchMove.h \
-../include/osl/search/timeControl.h \
-../include/osl/search/searchState.h \
-../include/osl/search/analyzer/dotWriter.h \
-../include/osl/search/analyzer/recordSet.h \
-../include/osl/search/analyzer/dotAnalyzerProof.h \
-../include/osl/search/analyzer/tableAnalyzer.h \
-../include/osl/search/analyzer/logWriter.h \
-../include/osl/search/analyzer/dotAnalyzer.h \
-../include/osl/search/analyzer/dotAnalyzerAll.h \
-../include/osl/search/analyzer/readme.h \
-../include/osl/search/realizationProbability.h \
-../include/osl/search/nullWindowSearch.h \
-../include/osl/checkmate/oracleDisprover.tcc \
-../include/osl/checkmate/dualCheckmateSearcher.tcc \
-../include/osl/checkmate/blockingSimulation.tcc \
-../include/osl/checkmate/arrayCheckHashTable.h \
-../include/osl/checkmate/pawnCheckmateMoves.h \
-../include/osl/checkmate/checkHashRecord.h \
-../include/osl/checkmate/oracleProver.tcc \
-../include/osl/checkmate/checkHashTable.h \
-../include/osl/checkmate/twinList.h \
-../include/osl/checkmate/dualCheckmateSearcher.h \
-../include/osl/checkmate/dominanceTable.h \
-../include/osl/checkmate/checkmateRecorder.h \
-../include/osl/checkmate/oraclePoolLastMove.h \
-../include/osl/checkmate/checkAssert.h \
-../include/osl/checkmate/defenseSimulation.tcc \
-../include/osl/checkmate/checkMoveGenerator.h \
-../include/osl/checkmate/fixedDepthSearcher.tcc \
-../include/osl/checkmate/disproofOracle.h \
-../include/osl/checkmate/nullEstimator.h \
-../include/osl/checkmate/corruptCheckTable.h \
-../include/osl/checkmate/oracleProverLight.h \
-../include/osl/checkmate/oracleDisprover.h \
-../include/osl/checkmate/oracleProver.h \
-../include/osl/checkmate/sameBoardList.h \
-../include/osl/checkmate/simpleCheckHashTable.h \
-../include/osl/checkmate/checkStack.h \
-../include/osl/checkmate/proofPiecesUtil.h \
-../include/osl/checkmate/proofOracle.h \
-../include/osl/checkmate/h_seed/seedMap.h \
-../include/osl/checkmate/h_seed/effectKing24.h \
-../include/osl/checkmate/h_seed/readme.h \
-../include/osl/checkmate/h_seed/nearKing24.h \
-../include/osl/checkmate/h_seed/features.h \
-../include/osl/checkmate/checkHistoryToTable.h \
-../include/osl/checkmate/fixedDepthSearcher.h \
-../include/osl/checkmate/checkmateSearcher.h \
-../include/osl/checkmate/immediateCheckmateTable.h \
-../include/osl/checkmate/oracleAges.h \
-../include/osl/checkmate/checkMoveGenerator.tcc \
-../include/osl/checkmate/visitedCounter.h \
-../include/osl/checkmate/pieceCost.h \
-../include/osl/checkmate/h_estimator/effectKing24.h \
-../include/osl/checkmate/h_estimator/nearKing24Squared.h \
-../include/osl/checkmate/h_estimator/slowEval.h \
-../include/osl/checkmate/h_estimator/callEstimate.h \
-../include/osl/checkmate/h_estimator/readme.h \
-../include/osl/checkmate/h_estimator/nearKing24.h \
-../include/osl/checkmate/checkmateIfCapture.h \
-../include/osl/checkmate/immediateCheckmate.h \
-../include/osl/checkmate/defenseSimulation.h \
-../include/osl/checkmate/immediateCheckmate.tcc \
-../include/osl/checkmate/disproofPieces.h \
-../include/osl/checkmate/oraclePool.h \
-../include/osl/checkmate/proofDisproof.h \
-../include/osl/checkmate/checkTableUtil.h \
-../include/osl/checkmate/nullCost.h \
-../include/osl/checkmate/proofPieces.h \
-../include/osl/checkmate/readme.h \
-../include/osl/checkmate/twinTable.h \
-../include/osl/checkmate/twinEntry.h \
-../include/osl/checkmate/checkMoveList.h \
-../include/osl/checkmate/checkmateSearcher.tcc \
-../include/osl/checkmate/checkMove.h \
-../include/osl/checkmate/libertyEstimator.h \
-../include/osl/checkmate/analyzer/treeTraverser.h \
-../include/osl/checkmate/analyzer/disproofTreeTraverser.h \
-../include/osl/checkmate/analyzer/proofTreeDepth.h \
-../include/osl/checkmate/analyzer/recordSet.h \
-../include/osl/checkmate/analyzer/checkTableAnalyzer.h \
-../include/osl/checkmate/analyzer/treeWriter.h \
-../include/osl/checkmate/analyzer/proofTreeTraverser.h \
-../include/osl/checkmate/analyzer/readme.h \
-../include/osl/checkmate/analyzer/showAllTree.h \
-../include/osl/checkmate/blockingSimulation.h \
-../include/osl/ntesuki/ntesukiExceptions.h \
-../include/osl/ntesuki/pdNtesukiRecord.h \
-../include/osl/ntesuki/ntesukiCheckmateReason.h \
-../include/osl/ntesuki/ntesukiSimulationSearcher.h \
-../include/osl/ntesuki/pdNtesukiResult.h \
-../include/osl/ntesuki/ntesukiMoveGenerator.h \
-../include/osl/ntesuki/ntesukiMoveList.h \
-../include/osl/ntesuki/ntesukiSearcher.tcc \
-../include/osl/ntesuki/ntesukiSimulationSearcherDisproof.tcc \
-../include/osl/ntesuki/dumpPdNtesukiTable.h \
-../include/osl/ntesuki/pdNtesukiTable.h \
-../include/osl/ntesuki/ntesukiSimulationSearcherProof.tcc \
-../include/osl/ntesuki/readme.h \
-../include/osl/ntesuki/ntesukiSearcher.h \
-../include/osl/ntesuki/ntesukiMove.h \
-../include/osl/game_playing/winCountTracer.h \
-../include/osl/game_playing/openingBookTracer.h \
-../include/osl/game_playing/gnuShogiClient.h \
-../include/osl/game_playing/searchPlayer.tcc \
-../include/osl/game_playing/speculativeSearchPlayer.h \
-../include/osl/game_playing/searchPlayer.h \
-../include/osl/game_playing/tableStack.h \
-../include/osl/game_playing/computerPlayer.h \
-../include/osl/game_playing/csaLogger.h \
-../include/osl/game_playing/csaTime.h \
-../include/osl/game_playing/recordTracer.h \
-../include/osl/game_playing/alphaBetaPlayer.h \
-../include/osl/game_playing/csaClient.h \
-../include/osl/game_playing/weightTracer.h \
-../include/osl/game_playing/csaStopwatch.h \
-../include/osl/game_playing/bookPlayer.h \
-../include/osl/game_playing/cuiClient.h \
-../include/osl/game_playing/timeKeeper.h \
-../include/osl/game_playing/historyToTable.h \
-../include/osl/game_playing/readme.h \
-../include/osl/game_playing/gameState.h \
-../include/osl/game_playing/mtdfPlayer.h \
-../include/osl/game_playing/gameManager.h \
-../include/osl/player.h \
-../include/osl/repetitionCounter.h \
-../include/osl/ptypeTraits.h \
-../include/osl/progress/progress16.h \
-../include/osl/progress/effect5x3Table.h \
-../include/osl/progress/readme.h \
-../include/osl/progress/ptypeProgress.h \
-../include/osl/progress/effect5x3.h \
-../include/osl/effect_action/getPiece.h \
-../include/osl/effect_action/alwaysMove.h \
-../include/osl/effect_action/selectCheapest.h \
-../include/osl/effect_action/simpleNoPromote.h \
-../include/osl/effect_action/storePiece.h \
-../include/osl/effect_action/selectPromotable.h \
-../include/osl/effect_action/betterToPromote.h \
-../include/osl/effect_action/pieceFilter.h \
-../include/osl/effect_action/simplePromote.h \
-../include/osl/effect_action/simpleBetterToPromote.h \
-../include/osl/effect_action/simpleMove.h \
-../include/osl/effect_action/promote.h \
-../include/osl/effect_action/noPromote.h \
-../include/osl/effect_action/readme.h \
-../include/osl/effect_action/checkMultiple.h \
-../include/osl/effect_action/storePtypeOPosition.h \
-../include/osl/ptypeList.tcc \
-../include/osl/boardTable.h \
-../include/osl/piece.h \
-../include/osl/ptypeList.h \
-../include/osl/readme.h \
-../include/osl/brinkmate/brinkmateRecord.h \
-../include/osl/brinkmate/brinkmateTable.h \
-../include/osl/brinkmate/brinkmateState.h \
-../include/osl/brinkmate/threatmatePool.h \
-../include/osl/brinkmate/searcher.h \
-../include/osl/brinkmate/configuration.h \
-../include/osl/ptypeTable.h \
-../include/osl/template.h \
+nobase_include_HEADERS = ../include/osl/oslConfig.h \
 ../include/osl/apply_move/applyDoUndoXMove.h \
 ../include/osl/apply_move/applyMove.h \
-../include/osl/apply_move/doUndoMoveLockForward.h \
-../include/osl/apply_move/doUndoMoveStack.h \
-../include/osl/apply_move/doUndoMoveLock.tcc \
-../include/osl/apply_move/readme.h \
 ../include/osl/apply_move/applyMoveWithPath.h \
 ../include/osl/apply_move/doUndoMoveLock.h \
+../include/osl/apply_move/doUndoMoveLock.tcc \
+../include/osl/apply_move/doUndoMoveLockForward.h \
+../include/osl/apply_move/doUndoMoveStack.h \
+../include/osl/apply_move/readme.h \
+../include/osl/boardTable.h \
+../include/osl/brinkmate/brinkmateRecord.h \
+../include/osl/brinkmate/brinkmateState.h \
+../include/osl/brinkmate/brinkmateTable.h \
+../include/osl/brinkmate/configuration.h \
+../include/osl/brinkmate/searcher.h \
+../include/osl/brinkmate/threatmatePool.h \
+../include/osl/category/addEffect.h \
+../include/osl/category/analyzer/categoryMoveVector.h \
+../include/osl/category/analyzer/orderOfMove.h \
+../include/osl/category/analyzer/probOfEachCategory.h \
+../include/osl/category/attackDefenceAroundKing.h \
+../include/osl/category/bigramPosition.h \
+../include/osl/category/breakThreatmate.h \
+../include/osl/category/capture.h \
+../include/osl/category/categoryConcept.h \
+../include/osl/category/categoryEnv.h \
+../include/osl/category/categoryFlags.h \
+../include/osl/category/categoryList.h \
+../include/osl/category/categoryListUtil.h \
+../include/osl/category/categoryListUtil.tcc \
+../include/osl/category/categoryTraits.h \
+../include/osl/category/categoryUtil.h \
+../include/osl/category/check.h \
+../include/osl/category/classify.h \
+../include/osl/category/classify.tcc \
+../include/osl/category/defense.h \
+../include/osl/category/escape.h \
+../include/osl/category/fWMoveGen.h \
+../include/osl/category/fullWidth.h \
+../include/osl/category/gold.h \
+../include/osl/category/kingEscape.h \
+../include/osl/category/knight.h \
+../include/osl/category/majorPiece.h \
+../include/osl/category/mate.h \
+../include/osl/category/moveEvaluation.h \
+../include/osl/category/pass.h \
+../include/osl/category/pawn.h \
+../include/osl/category/probTable.h \
+../include/osl/category/probTable.tcc \
+../include/osl/category/promote.h \
+../include/osl/category/ptypePosition.h \
+../include/osl/category/ptypePtypeProbTable.h \
+../include/osl/category/readme.h \
+../include/osl/category/silver.h \
+../include/osl/category/standardMoveGenerator.h \
+../include/osl/category/takeBack.h \
+../include/osl/centering3x3.h \
+../include/osl/centering5x3.h \
+../include/osl/checkmate/analyzer/checkTableAnalyzer.h \
+../include/osl/checkmate/analyzer/disproofTreeTraverser.h \
+../include/osl/checkmate/analyzer/proofTreeDepth.h \
+../include/osl/checkmate/analyzer/proofTreeTraverser.h \
+../include/osl/checkmate/analyzer/readme.h \
+../include/osl/checkmate/analyzer/recordSet.h \
+../include/osl/checkmate/analyzer/showAllTree.h \
+../include/osl/checkmate/analyzer/treeTraverser.h \
+../include/osl/checkmate/analyzer/treeWriter.h \
+../include/osl/checkmate/arrayCheckHashTable.h \
+../include/osl/checkmate/blockingSimulation.h \
+../include/osl/checkmate/blockingSimulation.tcc \
+../include/osl/checkmate/checkAssert.h \
+../include/osl/checkmate/checkHashRecord.h \
+../include/osl/checkmate/checkHashTable.h \
+../include/osl/checkmate/checkHistoryToTable.h \
+../include/osl/checkmate/checkMove.h \
+../include/osl/checkmate/checkMoveGenerator.h \
+../include/osl/checkmate/checkMoveGenerator.tcc \
+../include/osl/checkmate/checkMoveList.h \
+../include/osl/checkmate/checkStack.h \
+../include/osl/checkmate/checkTableUtil.h \
+../include/osl/checkmate/checkmateIfCapture.h \
+../include/osl/checkmate/checkmateRecorder.h \
+../include/osl/checkmate/checkmateSearcher.h \
+../include/osl/checkmate/checkmateSearcher.tcc \
+../include/osl/checkmate/corruptCheckTable.h \
+../include/osl/checkmate/defenseSimulation.h \
+../include/osl/checkmate/defenseSimulation.tcc \
+../include/osl/checkmate/disproofOracle.h \
+../include/osl/checkmate/disproofPieces.h \
+../include/osl/checkmate/dominanceTable.h \
+../include/osl/checkmate/dualCheckmateSearcher.h \
+../include/osl/checkmate/dualCheckmateSearcher.tcc \
+../include/osl/checkmate/fixedDepthSearcher.h \
+../include/osl/checkmate/fixedDepthSearcher.tcc \
+../include/osl/checkmate/king8Info.h \
+../include/osl/checkmate/immediateCheckmate.h \
+../include/osl/checkmate/immediateCheckmate.tcc \
+../include/osl/checkmate/immediateCheckmateTable.h \
+../include/osl/checkmate/libertyEstimator.h \
+../include/osl/checkmate/nullCost.h \
+../include/osl/checkmate/nullEstimator.h \
+../include/osl/checkmate/oracleAges.h \
+../include/osl/checkmate/oracleDisprover.h \
+../include/osl/checkmate/oracleDisprover.tcc \
+../include/osl/checkmate/oraclePool.h \
+../include/osl/checkmate/oraclePoolLastMove.h \
+../include/osl/checkmate/oracleProver.h \
+../include/osl/checkmate/oracleProver.tcc \
+../include/osl/checkmate/oracleProverLight.h \
+../include/osl/checkmate/pawnCheckmateMoves.h \
+../include/osl/checkmate/pieceCost.h \
+../include/osl/checkmate/proofDisproof.h \
+../include/osl/checkmate/proofNumberTable.h \
+../include/osl/checkmate/proofOracle.h \
+../include/osl/checkmate/proofPieces.h \
+../include/osl/checkmate/proofPiecesUtil.h \
+../include/osl/checkmate/readme.h \
+../include/osl/checkmate/sameBoardList.h \
+../include/osl/checkmate/simpleCheckHashTable.h \
+../include/osl/checkmate/twinEntry.h \
+../include/osl/checkmate/twinList.h \
+../include/osl/checkmate/twinTable.h \
+../include/osl/checkmate/visitedCounter.h \
+../include/osl/config.h \
+../include/osl/container/bitXmask.h \
+../include/osl/container/generalSimpleHashTable.h \
+../include/osl/container/generalSimpleHashTable.tcc \
+../include/osl/container/linearMoveMap.h \
+../include/osl/container/moveLogProbSet.h \
+../include/osl/container/moveLogProbVector.h \
+../include/osl/container/moveStack.h \
+../include/osl/container/moveVector.h \
+../include/osl/container/nearMask.h \
+../include/osl/container/pieceMask.h \
+../include/osl/container/pieceMask32.h \
+../include/osl/container/pieceMask64.h \
+../include/osl/container/pieceValues.h \
+../include/osl/container/pieceVector.h \
+../include/osl/container/pointerSet.h \
+../include/osl/container/position8.h \
+../include/osl/container/ptypeOPositionVector.h \
+../include/osl/container/readme.h \
 ../include/osl/direction.h \
-../include/osl/sennichite.h 
+../include/osl/directionTraits.h \
+../include/osl/effect/boardBitEffect.h \
+../include/osl/effect/boardBitMask.h \
+../include/osl/effect/liberty8.h \
+../include/osl/effect/liberty8Table.h \
+../include/osl/effect/moveSignature.h \
+../include/osl/effect/numBitmapEffect.h \
+../include/osl/effect/numSimpleEffect.h \
+../include/osl/effect/numSimpleEffect.tcc \
+../include/osl/effect/readme.h \
+../include/osl/effect/signatureEffect.h \
+../include/osl/effectContent.h \
+../include/osl/effect_action/alwaysMove.h \
+../include/osl/effect_action/betterToPromote.h \
+../include/osl/effect_action/checkMultiple.h \
+../include/osl/effect_action/getPiece.h \
+../include/osl/effect_action/noPromote.h \
+../include/osl/effect_action/pieceFilter.h \
+../include/osl/effect_action/promote.h \
+../include/osl/effect_action/readme.h \
+../include/osl/effect_action/selectCheapest.h \
+../include/osl/effect_action/selectPromotable.h \
+../include/osl/effect_action/simpleBetterToPromote.h \
+../include/osl/effect_action/simpleMove.h \
+../include/osl/effect_action/simpleNoPromote.h \
+../include/osl/effect_action/simplePromote.h \
+../include/osl/effect_action/storePiece.h \
+../include/osl/effect_action/storePtypeOPosition.h \
+../include/osl/effect_util/additionalEffect.h \
+../include/osl/effect_util/additionalOrShadow.h \
+../include/osl/effect_util/effectUtil.h \
+../include/osl/effect_util/effectUtil.tcc \
+../include/osl/effect_util/neighboring25Direct.h \
+../include/osl/effect_util/neighboring8Direct.h \
+../include/osl/effect_util/pin.h \
+../include/osl/effect_util/readme.h \
+../include/osl/effect_util/sendOffPosition.h \
+../include/osl/effect_util/shadowEffect.h \
+../include/osl/effect_util/unblockableCheck.h \
+../include/osl/effect_util/unblockableEffect.h \
+../include/osl/enter_king/enterKing.h \
+../include/osl/eval/concept.h \
+../include/osl/eval/eachPlayerAttackDefense.h \
+../include/osl/eval/eachPlayerPieceEval.h \
+../include/osl/eval/eachPlayerProgressEval.h \
+../include/osl/eval/endgame/attackDefense.h \
+../include/osl/eval/endgame/attackKing.h \
+../include/osl/eval/endgame/defenseKing.h \
+../include/osl/eval/endgame/kingPieceTable.h \
+../include/osl/eval/endgame/kingPieceValues.h \
+../include/osl/eval/evalCompareLarger.h \
+../include/osl/eval/evalState.h \
+../include/osl/eval/evalState.tcc \
+../include/osl/eval/evalTraits.h \
+../include/osl/eval/pieceEval.h \
+../include/osl/eval/pieceEval.tcc \
+../include/osl/eval/progressEval.h \
+../include/osl/eval/ppair/piecePairAssert.h \
+../include/osl/eval/ppair/piecePairEval.h \
+../include/osl/eval/ppair/piecePairEval.tcc \
+../include/osl/eval/ppair/piecePairIndex.h \
+../include/osl/eval/ppair/piecePairPieceEval.h \
+../include/osl/eval/ppair/piecePairRawEval.h \
+../include/osl/eval/ppair/piecePairTable.h \
+../include/osl/eval/ppair/piecePairWithStand.h \
+../include/osl/eval/ppair/piecePairWithStand.tcc \
+../include/osl/eval/ppair/readme.h \
+../include/osl/eval/progressEval.h \
+../include/osl/eval/ptypeEvalTraits.h \
+../include/osl/eval/readme.h \
+../include/osl/game_playing/alphaBetaPlayer.h \
+../include/osl/game_playing/bookPlayer.h \
+../include/osl/game_playing/computerPlayer.h \
+../include/osl/game_playing/csaClient.h \
+../include/osl/game_playing/csaLogger.h \
+../include/osl/game_playing/csaStopwatch.h \
+../include/osl/game_playing/csaTime.h \
+../include/osl/game_playing/cuiClient.h \
+../include/osl/game_playing/gameManager.h \
+../include/osl/game_playing/gameState.h \
+../include/osl/game_playing/gnuShogiClient.h \
+../include/osl/game_playing/historyToTable.h \
+../include/osl/game_playing/mtdfPlayer.h \
+../include/osl/game_playing/openingBookTracer.h \
+../include/osl/game_playing/readme.h \
+../include/osl/game_playing/recordTracer.h \
+../include/osl/game_playing/searchPlayer.h \
+../include/osl/game_playing/searchPlayer.tcc \
+../include/osl/game_playing/speculativeSearchPlayer.h \
+../include/osl/game_playing/tableStack.h \
+../include/osl/game_playing/timeKeeper.h \
+../include/osl/game_playing/weightTracer.h \
+../include/osl/game_playing/winCountTracer.h \
+../include/osl/handicap.h \
+../include/osl/hash/boardKey.h \
+../include/osl/hash/boardKey.tcc \
+../include/osl/hash/hashCollision.h \
+../include/osl/hash/hashKey.h \
+../include/osl/hash/hashKeyMix.h \
+../include/osl/hash/hashKeyStack.h \
+../include/osl/hash/hashState.h \
+../include/osl/hash/hashState.tcc \
+../include/osl/hash/readme.h \
+../include/osl/misc/alarm.h \
+../include/osl/misc/bitOp.h \
+../include/osl/misc/carray.h \
+../include/osl/misc/carray2d.h \
+../include/osl/misc/fixedCapacityVector.h \
+../include/osl/misc/loki.h \
+../include/osl/misc/mask.h \
+../include/osl/misc/perfmon.h \
+../include/osl/misc/random.h \
+../include/osl/misc/readme.h \
+../include/osl/misc/realTime.h \
+../include/osl/misc/slowBsf.h \
+../include/osl/misc/trace.h \
+../include/osl/move.h \
+../include/osl/moveLogProb.h \
+../include/osl/move_action/captureFrom.h \
+../include/osl/move_action/checkFilter.h \
+../include/osl/move_action/concept.h \
+../include/osl/move_action/count.h \
+../include/osl/move_action/noAddEffectFilter.h \
+../include/osl/move_action/noEffectFilter.h \
+../include/osl/move_action/notKingOpenFilter.h \
+../include/osl/move_action/readme.h \
+../include/osl/move_action/safeFilter.h \
+../include/osl/move_action/store.h \
+../include/osl/move_action/toAroundKing24Filter.h \
+../include/osl/move_action/toAroundKing8Filter.h \
+../include/osl/move_action/voidAction.h \
+../include/osl/move_classifier/attackDefenceAroundKing.h \
+../include/osl/move_classifier/blockLongEffect.h \
+../include/osl/move_classifier/canAttackInNMoves.h \
+../include/osl/move_classifier/check.h \
+../include/osl/move_classifier/directCheck.h \
+../include/osl/move_classifier/kingOpenMove.h \
+../include/osl/move_classifier/moveAdaptor.h \
+../include/osl/move_classifier/openCheck.h \
+../include/osl/move_classifier/pawnDropCheckmate.h \
+../include/osl/move_classifier/readme.h \
+../include/osl/move_classifier/safeMove.h \
+../include/osl/move_classifier/trapRook.h \
+../include/osl/move_generator/addEffect.h \
+../include/osl/move_generator/addEffect.tcc \
+../include/osl/move_generator/addEffect8.h \
+../include/osl/move_generator/addEffect8.tcc \
+../include/osl/move_generator/addEffect8Defense.h \
+../include/osl/move_generator/addEffect8Table.h \
+../include/osl/move_generator/addEffectTable.h \
+../include/osl/move_generator/addEffectWithEffect.h \
+../include/osl/move_generator/addEffectWithEffect.tcc \
+../include/osl/move_generator/additionalLance.h \
+../include/osl/move_generator/allMoves.h \
+../include/osl/move_generator/allMoves.tcc \
+../include/osl/move_generator/attackToPinned.h \
+../include/osl/move_generator/attackToPinned.tcc \
+../include/osl/move_generator/capture.h \
+../include/osl/move_generator/capture.tcc \
+../include/osl/move_generator/captureEffectToAroundKing8.h \
+../include/osl/move_generator/drop.h \
+../include/osl/move_generator/drop.tcc \
+../include/osl/move_generator/dropAroundKing8.h \
+../include/osl/move_generator/escape.h \
+../include/osl/move_generator/escape.tcc \
+../include/osl/move_generator/kingWalk.h \
+../include/osl/move_generator/legalMoves.h \
+../include/osl/move_generator/open.h \
+../include/osl/move_generator/open.tcc \
+../include/osl/move_generator/openKingRoad.h \
+../include/osl/move_generator/pieceOnBoard.h \
+../include/osl/move_generator/pieceOnBoard.tcc \
+../include/osl/move_generator/promote.h \
+../include/osl/move_generator/promote.tcc \
+../include/osl/move_generator/promoteType.h \
+../include/osl/move_generator/readme.h \
+../include/osl/move_generator/safeDropMajorPiece.h \
+../include/osl/move_order/captureEstimation.h \
+../include/osl/move_order/captureSort.h \
+../include/osl/move_order/cheapPtype.h \
+../include/osl/move_order/moveSorter.h \
+../include/osl/move_order/promotion.h \
+../include/osl/move_order/readme.h \
+../include/osl/neighboring8.h \
+../include/osl/ntesuki/dumpPdNtesukiTable.h \
+../include/osl/ntesuki/ntesukiCheckmateReason.h \
+../include/osl/ntesuki/ntesukiExceptions.h \
+../include/osl/ntesuki/ntesukiMove.h \
+../include/osl/ntesuki/ntesukiMoveGenerator.h \
+../include/osl/ntesuki/ntesukiMoveList.h \
+../include/osl/ntesuki/ntesukiSearcher.h \
+../include/osl/ntesuki/ntesukiSearcher.tcc \
+../include/osl/ntesuki/ntesukiSimulationSearcher.h \
+../include/osl/ntesuki/ntesukiSimulationSearcherDisproof.tcc \
+../include/osl/ntesuki/ntesukiSimulationSearcherProof.tcc \
+../include/osl/ntesuki/pdNtesukiRecord.h \
+../include/osl/ntesuki/pdNtesukiResult.h \
+../include/osl/ntesuki/pdNtesukiTable.h \
+../include/osl/ntesuki/readme.h \
+../include/osl/offset.h \
+../include/osl/offset32.h \
+../include/osl/pathEncoding.h \
+../include/osl/piece.h \
+../include/osl/pieceStand.h \
+../include/osl/pieceStandIO.h \
+../include/osl/pieceTable.h \
+../include/osl/player.h \
+../include/osl/position.h \
+../include/osl/positionCompressor.h \
+../include/osl/progress/effect5x3.h \
+../include/osl/progress/effect5x3Table.h \
+../include/osl/progress/progress16.h \
+../include/osl/progress/ptypeProgress.h \
+../include/osl/progress/readme.h \
+../include/osl/ptype.h \
+../include/osl/ptypeList.h \
+../include/osl/ptypeList.tcc \
+../include/osl/ptypeTable.h \
+../include/osl/ptypeTraits.h \
+../include/osl/readme.h \
+../include/osl/record/compactBoard.h \
+../include/osl/record/csa.h \
+../include/osl/record/csaIOError.h \
+../include/osl/record/csaRecord.h \
+../include/osl/record/csaString.h \
+../include/osl/record/kanjiPrint.h \
+../include/osl/record/kisen.h \
+../include/osl/record/opening/openingBook.h \
+../include/osl/record/opening/readme.h \
+../include/osl/record/psn.h \
+../include/osl/record/readme.h \
+../include/osl/record/record.h \
+../include/osl/repetitionCounter.h \
+../include/osl/search/alphaBeta.h \
+../include/osl/search/alphaBeta.tcc \
+../include/osl/search/analyzer/dotAnalyzer.h \
+../include/osl/search/analyzer/dotAnalyzerAll.h \
+../include/osl/search/analyzer/dotAnalyzerProof.h \
+../include/osl/search/analyzer/dotWriter.h \
+../include/osl/search/analyzer/logWriter.h \
+../include/osl/search/analyzer/readme.h \
+../include/osl/search/analyzer/recordSet.h \
+../include/osl/search/analyzer/tableAnalyzer.h \
+../include/osl/search/bigramKillerMove.h \
+../include/osl/search/dominanceCheck.h \
+../include/osl/search/dualThreatmateState.h \
+../include/osl/search/firstMoveThreatmate.h \
+../include/osl/search/fixedEval.h \
+../include/osl/search/historyTable.h \
+../include/osl/search/killerMoveTable.h \
+../include/osl/search/mtdf.h \
+../include/osl/search/mtdf.tcc \
+../include/osl/search/nullWindowSearch.h \
+../include/osl/search/nullWindowSearch.tcc \
+../include/osl/search/nullWindowSearchPolicy.h \
+../include/osl/search/passCounter.h \
+../include/osl/search/plainNullWindowSearch.h \
+../include/osl/search/plainNullWindowSearch.tcc \
+../include/osl/search/quiescenceGenerator.h \
+../include/osl/search/quiescenceGenerator.tcc \
+../include/osl/search/quiescenceLog.h \
+../include/osl/search/quiescenceRecord.h \
+../include/osl/search/quiescenceSearch.h \
+../include/osl/search/quiescenceSearch.tcc \
+../include/osl/search/quiescenceWindow.h \
+../include/osl/search/quiescenceWindow.tcc \
+../include/osl/search/readme.h \
+../include/osl/search/realizationProbability.h \
+../include/osl/search/recordStack.h \
+../include/osl/search/sacrificeCheck.h \
+../include/osl/search/searchBase.h \
+../include/osl/search/searchEvalBase.h \
+../include/osl/search/searchFramework.h \
+../include/osl/search/searchFramework.tcc \
+../include/osl/search/searchMove.h \
+../include/osl/search/searchMoveList.h \
+../include/osl/search/searchMoveSet.h \
+../include/osl/search/searchMoveSorter.h \
+../include/osl/search/searchMoveVector.h \
+../include/osl/search/searchRecorder.h \
+../include/osl/search/searchState.h \
+../include/osl/search/searchTable.h \
+../include/osl/search/searchWindow.h \
+../include/osl/search/shouldPromoteCut.h \
+../include/osl/search/simpleHashRecord.h \
+../include/osl/search/simpleHashTable.h \
+../include/osl/search/threatmateState.h \
+../include/osl/search/timeControl.h \
+../include/osl/sennichite.h \
+../include/osl/stat/activityCount.h \
+../include/osl/stat/average.h \
+../include/osl/stat/diagonalPreconditioner.h \
+../include/osl/stat/histogram.h \
+../include/osl/stat/instanceMultiplier.h \
+../include/osl/stat/iterativeLinearSolver.h \
+../include/osl/stat/matrixMultiplier.h \
+../include/osl/stat/preconditioner.h \
+../include/osl/stat/probability.h \
+../include/osl/stat/ratio.h \
+../include/osl/stat/readme.h \
+../include/osl/stat/sparseInstance.h \
+../include/osl/stat/sparseRegressionMultiplier.h \
+../include/osl/stat/twoDimensionalStatistics.h \
+../include/osl/stat/variance.h \
+../include/osl/state/evalHashEffectState.h \
+../include/osl/state/hashEffectState.h \
+../include/osl/state/numEffectState.h \
+../include/osl/state/pawnMaskState.h \
+../include/osl/state/pawnMaskState.tcc \
+../include/osl/state/readme.h \
+../include/osl/state/simpleHashState.h \
+../include/osl/state/simpleState.h \
+../include/osl/state/simpleState.tcc \
+../include/osl/stl/hash.h \
+../include/osl/stl/hash_map.h \
+../include/osl/stl/hash_set.h \
+../include/osl/stl/multimap.h \
+../include/osl/stl/pointerHash.h \
+../include/osl/stl/pool_allocator.h \
+../include/osl/stl/slist.h \
+../include/osl/stl/stack.h \
+../include/osl/stl/vector.h \
+../include/osl/template.h \
+../include/osl/threatmate/kfendPredictor.h \
+../include/osl/threatmate/richPredictor.h
 
 all: all-am
 
@@ -1176,6 +1165,636 @@ uninstall-libLIBRARIES:
 
 clean-libLIBRARIES:
 	-test -z "$(lib_LIBRARIES)" || rm -f $(lib_LIBRARIES)
+apply_move/$(am__dirstamp):
+	@$(mkdir_p) apply_move
+	@: > apply_move/$(am__dirstamp)
+apply_move/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) apply_move/$(DEPDIR)
+	@: > apply_move/$(DEPDIR)/$(am__dirstamp)
+apply_move/doUndoMoveLock.$(OBJEXT): apply_move/$(am__dirstamp) \
+	apply_move/$(DEPDIR)/$(am__dirstamp)
+brinkmate/$(am__dirstamp):
+	@$(mkdir_p) brinkmate
+	@: > brinkmate/$(am__dirstamp)
+brinkmate/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) brinkmate/$(DEPDIR)
+	@: > brinkmate/$(DEPDIR)/$(am__dirstamp)
+brinkmate/brinkmateState.$(OBJEXT): brinkmate/$(am__dirstamp) \
+	brinkmate/$(DEPDIR)/$(am__dirstamp)
+brinkmate/brinkmateTable.$(OBJEXT): brinkmate/$(am__dirstamp) \
+	brinkmate/$(DEPDIR)/$(am__dirstamp)
+brinkmate/searcher.$(OBJEXT): brinkmate/$(am__dirstamp) \
+	brinkmate/$(DEPDIR)/$(am__dirstamp)
+brinkmate/threatmatePool.$(OBJEXT): brinkmate/$(am__dirstamp) \
+	brinkmate/$(DEPDIR)/$(am__dirstamp)
+category/$(am__dirstamp):
+	@$(mkdir_p) category
+	@: > category/$(am__dirstamp)
+category/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) category/$(DEPDIR)
+	@: > category/$(DEPDIR)/$(am__dirstamp)
+category/addEffect.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/analyzer/$(am__dirstamp):
+	@$(mkdir_p) category/analyzer
+	@: > category/analyzer/$(am__dirstamp)
+category/analyzer/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) category/analyzer/$(DEPDIR)
+	@: > category/analyzer/$(DEPDIR)/$(am__dirstamp)
+category/analyzer/categoryMoveVector.$(OBJEXT):  \
+	category/analyzer/$(am__dirstamp) \
+	category/analyzer/$(DEPDIR)/$(am__dirstamp)
+category/analyzer/probOfEachCategory.$(OBJEXT):  \
+	category/analyzer/$(am__dirstamp) \
+	category/analyzer/$(DEPDIR)/$(am__dirstamp)
+category/attackDefenceAroundKing.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/bigramPosition.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/breakThreatmate.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/capture.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/categoryUtil.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/check.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/defense.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/escape.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/fWMoveGen.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/fullWidth.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/gold.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/kingEscape.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/knight.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/majorPiece.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/mate.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/moveEvaluation.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/pawn.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/probTable.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/promote.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/ptypePosition.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/ptypePtypeProbTable.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/silver.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/standardMoveGenerator.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+category/takeBack.$(OBJEXT): category/$(am__dirstamp) \
+	category/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/$(am__dirstamp):
+	@$(mkdir_p) checkmate/analyzer
+	@: > checkmate/analyzer/$(am__dirstamp)
+checkmate/analyzer/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) checkmate/analyzer/$(DEPDIR)
+	@: > checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/checkTableAnalyzer.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/disproofTreeTraverser.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/proofTreeDepth.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/proofTreeTraverser.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/recordSet.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/showAllTree.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/treeTraverser.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/analyzer/treeWriter.$(OBJEXT):  \
+	checkmate/analyzer/$(am__dirstamp) \
+	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
+checkmate/$(am__dirstamp):
+	@$(mkdir_p) checkmate
+	@: > checkmate/$(am__dirstamp)
+checkmate/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) checkmate/$(DEPDIR)
+	@: > checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/arrayCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkHashRecord.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkMove.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkMoveGenerator.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkMoveList.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkStack.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkmateIfCapture.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkmateRecorder.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/checkmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/disproofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/dominanceTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/dualCheckmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/fixedDepthSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/immediateCheckmate.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/immediateCheckmateTable.$(OBJEXT):  \
+	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/king8Info.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/limitToCheckCount.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/oracleDisprover.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/oraclePool.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/oraclePoolLastMove.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/oracleProver.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/oracleProverLight.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/pieceCost.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/proofDisproof.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/proofNumberTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/proofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/sameBoardList.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/simpleCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/twinList.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/twinTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/visitedCounter.$(OBJEXT): checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+container/$(am__dirstamp):
+	@$(mkdir_p) container
+	@: > container/$(am__dirstamp)
+container/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) container/$(DEPDIR)
+	@: > container/$(DEPDIR)/$(am__dirstamp)
+container/bitXmask.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/moveLogProbVector.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/moveStack.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/moveVector.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/nearMask.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/pieceMask.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/pieceValues.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/pieceVector.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/position8.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+container/ptypeOPositionVector.$(OBJEXT): container/$(am__dirstamp) \
+	container/$(DEPDIR)/$(am__dirstamp)
+effect/$(am__dirstamp):
+	@$(mkdir_p) effect
+	@: > effect/$(am__dirstamp)
+effect/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) effect/$(DEPDIR)
+	@: > effect/$(DEPDIR)/$(am__dirstamp)
+effect/boardBitMask.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect/liberty8.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect/liberty8Table.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect/moveSignature.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect/numBitmapEffect.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect/signatureEffect.$(OBJEXT): effect/$(am__dirstamp) \
+	effect/$(DEPDIR)/$(am__dirstamp)
+effect_util/$(am__dirstamp):
+	@$(mkdir_p) effect_util
+	@: > effect_util/$(am__dirstamp)
+effect_util/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) effect_util/$(DEPDIR)
+	@: > effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/additionalEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/effectUtil.$(OBJEXT): effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/neighboring25Direct.$(OBJEXT):  \
+	effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/neighboring8Direct.$(OBJEXT): effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/sendOffPosition.$(OBJEXT): effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/shadowEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+enter_king/$(am__dirstamp):
+	@$(mkdir_p) enter_king
+	@: > enter_king/$(am__dirstamp)
+enter_king/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) enter_king/$(DEPDIR)
+	@: > enter_king/$(DEPDIR)/$(am__dirstamp)
+enter_king/enterKing.$(OBJEXT): enter_king/$(am__dirstamp) \
+	enter_king/$(DEPDIR)/$(am__dirstamp)
+eval/$(am__dirstamp):
+	@$(mkdir_p) eval
+	@: > eval/$(am__dirstamp)
+eval/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) eval/$(DEPDIR)
+	@: > eval/$(DEPDIR)/$(am__dirstamp)
+eval/eachPlayerAttackDefense.$(OBJEXT): eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
+eval/eachPlayerPieceEval.$(OBJEXT): eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
+eval/eachPlayerProgressEval.$(OBJEXT): eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
+eval/endgame/$(am__dirstamp):
+	@$(mkdir_p) eval/endgame
+	@: > eval/endgame/$(am__dirstamp)
+eval/endgame/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) eval/endgame/$(DEPDIR)
+	@: > eval/endgame/$(DEPDIR)/$(am__dirstamp)
+eval/endgame/attackDefense.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+	eval/endgame/$(DEPDIR)/$(am__dirstamp)
+eval/endgame/attackKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+	eval/endgame/$(DEPDIR)/$(am__dirstamp)
+eval/endgame/defenseKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+	eval/endgame/$(DEPDIR)/$(am__dirstamp)
+eval/endgame/kingPieceTable.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+	eval/endgame/$(DEPDIR)/$(am__dirstamp)
+eval/pieceEval.$(OBJEXT): eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
+eval/progressEval.$(OBJEXT): eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
+eval/ppair/$(am__dirstamp):
+	@$(mkdir_p) eval/ppair
+	@: > eval/ppair/$(am__dirstamp)
+eval/ppair/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) eval/ppair/$(DEPDIR)
+	@: > eval/ppair/$(DEPDIR)/$(am__dirstamp)
+eval/ppair/piecePairEvalBase.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+	eval/ppair/$(DEPDIR)/$(am__dirstamp)
+eval/ppair/piecePairPieceTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+	eval/ppair/$(DEPDIR)/$(am__dirstamp)
+eval/ppair/piecePairRawTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+	eval/ppair/$(DEPDIR)/$(am__dirstamp)
+game_playing/$(am__dirstamp):
+	@$(mkdir_p) game_playing
+	@: > game_playing/$(am__dirstamp)
+game_playing/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) game_playing/$(DEPDIR)
+	@: > game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/alphaBetaPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/bookPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/computerPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/csaClient.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/csaLogger.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/csaTime.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/cuiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/gameManager.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/gameState.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/gnuShogiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/historyToTable.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/mtdfPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/openingBookTracer.$(OBJEXT):  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/recordTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/searchPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/speculativeSearchPlayer.$(OBJEXT):  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/tableStack.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/timeKeeper.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/weightTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/winCountTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+hash/$(am__dirstamp):
+	@$(mkdir_p) hash
+	@: > hash/$(am__dirstamp)
+hash/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) hash/$(DEPDIR)
+	@: > hash/$(DEPDIR)/$(am__dirstamp)
+hash/boardKey.$(OBJEXT): hash/$(am__dirstamp) \
+	hash/$(DEPDIR)/$(am__dirstamp)
+hash/hashKey.$(OBJEXT): hash/$(am__dirstamp) \
+	hash/$(DEPDIR)/$(am__dirstamp)
+hash/hashKeyStack.$(OBJEXT): hash/$(am__dirstamp) \
+	hash/$(DEPDIR)/$(am__dirstamp)
+misc/$(am__dirstamp):
+	@$(mkdir_p) misc
+	@: > misc/$(am__dirstamp)
+misc/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) misc/$(DEPDIR)
+	@: > misc/$(DEPDIR)/$(am__dirstamp)
+misc/alarm.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+misc/mask.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+misc/perfmon.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+misc/random.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+misc/realTime.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+misc/trace.$(OBJEXT): misc/$(am__dirstamp) \
+	misc/$(DEPDIR)/$(am__dirstamp)
+move_classifier/$(am__dirstamp):
+	@$(mkdir_p) move_classifier
+	@: > move_classifier/$(am__dirstamp)
+move_classifier/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) move_classifier/$(DEPDIR)
+	@: > move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/blockLongEffect.$(OBJEXT):  \
+	move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/canAttackInNMoves.$(OBJEXT):  \
+	move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/check.$(OBJEXT): move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/kingOpenMove.$(OBJEXT):  \
+	move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/safeMove.$(OBJEXT): move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_classifier/trapRook.$(OBJEXT): move_classifier/$(am__dirstamp) \
+	move_classifier/$(DEPDIR)/$(am__dirstamp)
+move_generator/$(am__dirstamp):
+	@$(mkdir_p) move_generator
+	@: > move_generator/$(am__dirstamp)
+move_generator/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) move_generator/$(DEPDIR)
+	@: > move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/addEffect.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/addEffect8.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/addEffect8Table.$(OBJEXT):  \
+	move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/addEffectTable.$(OBJEXT):  \
+	move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/additionalLance.$(OBJEXT):  \
+	move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/allMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/attackToPinned.$(OBJEXT):  \
+	move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/capture.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/drop.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/escape.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/legalMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/open.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/pieceOnBoard.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/promote.$(OBJEXT): move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+ntesuki/$(am__dirstamp):
+	@$(mkdir_p) ntesuki
+	@: > ntesuki/$(am__dirstamp)
+ntesuki/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) ntesuki/$(DEPDIR)
+	@: > ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/dumpPdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiCheckmateReason.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiMove.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiMoveGenerator.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT):  \
+	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiMoveList.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/ntesukiSimulationSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/pdNtesukiRecord.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/pdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
+	ntesuki/$(DEPDIR)/$(am__dirstamp)
+progress/$(am__dirstamp):
+	@$(mkdir_p) progress
+	@: > progress/$(am__dirstamp)
+progress/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) progress/$(DEPDIR)
+	@: > progress/$(DEPDIR)/$(am__dirstamp)
+progress/effect5x3.$(OBJEXT): progress/$(am__dirstamp) \
+	progress/$(DEPDIR)/$(am__dirstamp)
+progress/effect5x3Table.$(OBJEXT): progress/$(am__dirstamp) \
+	progress/$(DEPDIR)/$(am__dirstamp)
+progress/ptypeProgress.$(OBJEXT): progress/$(am__dirstamp) \
+	progress/$(DEPDIR)/$(am__dirstamp)
+record/$(am__dirstamp):
+	@$(mkdir_p) record
+	@: > record/$(am__dirstamp)
+record/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) record/$(DEPDIR)
+	@: > record/$(DEPDIR)/$(am__dirstamp)
+record/compactBoard.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/csa.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/csaRecord.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/csaString.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/kanjiPrint.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/kisen.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/opening/$(am__dirstamp):
+	@$(mkdir_p) record/opening
+	@: > record/opening/$(am__dirstamp)
+record/opening/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) record/opening/$(DEPDIR)
+	@: > record/opening/$(DEPDIR)/$(am__dirstamp)
+record/opening/openingBook.$(OBJEXT): record/opening/$(am__dirstamp) \
+	record/opening/$(DEPDIR)/$(am__dirstamp)
+record/psn.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+record/record.$(OBJEXT): record/$(am__dirstamp) \
+	record/$(DEPDIR)/$(am__dirstamp)
+search/$(am__dirstamp):
+	@$(mkdir_p) search
+	@: > search/$(am__dirstamp)
+search/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) search/$(DEPDIR)
+	@: > search/$(DEPDIR)/$(am__dirstamp)
+search/alphaBeta.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/$(am__dirstamp):
+	@$(mkdir_p) search/analyzer
+	@: > search/analyzer/$(am__dirstamp)
+search/analyzer/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) search/analyzer/$(DEPDIR)
+	@: > search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/dotAnalyzer.$(OBJEXT):  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/dotAnalyzerAll.$(OBJEXT):  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/dotAnalyzerProof.$(OBJEXT):  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/dotWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/logWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/recordSet.$(OBJEXT): search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/tableAnalyzer.$(OBJEXT):  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/bigramKillerMove.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/categoryFlags.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/dualThreatmateState.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/historyTable.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/killerMoveTable.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/mtdf.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/nullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/plainNullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/quiescenceGenerator.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/quiescenceLog.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/quiescenceRecord.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/quiescenceSearch.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/recordStack.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchMoveSet.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchMoveSorter.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchMoveVector.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchRecorder.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchState.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/searchWindow.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/simpleHashRecord.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/simpleHashTable.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/threatmateState.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+search/timeControl.$(OBJEXT): search/$(am__dirstamp) \
+	search/$(DEPDIR)/$(am__dirstamp)
+stat/$(am__dirstamp):
+	@$(mkdir_p) stat
+	@: > stat/$(am__dirstamp)
+stat/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) stat/$(DEPDIR)
+	@: > stat/$(DEPDIR)/$(am__dirstamp)
+stat/activityCount.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/diagonalPreconditioner.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/histogram.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/instanceMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/iterativeLinearSolver.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/matrixMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/preconditioner.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/ratio.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/sparseInstance.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/sparseRegressionMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+stat/twoDimensionalStatistics.$(OBJEXT): stat/$(am__dirstamp) \
+	stat/$(DEPDIR)/$(am__dirstamp)
+state/$(am__dirstamp):
+	@$(mkdir_p) state
+	@: > state/$(am__dirstamp)
+state/$(DEPDIR)/$(am__dirstamp):
+	@$(mkdir_p) state/$(DEPDIR)
+	@: > state/$(DEPDIR)/$(am__dirstamp)
+state/evalHashEffectState.$(OBJEXT): state/$(am__dirstamp) \
+	state/$(DEPDIR)/$(am__dirstamp)
+state/hashEffectState.$(OBJEXT): state/$(am__dirstamp) \
+	state/$(DEPDIR)/$(am__dirstamp)
+state/numEffectState.$(OBJEXT): state/$(am__dirstamp) \
+	state/$(DEPDIR)/$(am__dirstamp)
+state/pawnMaskState.$(OBJEXT): state/$(am__dirstamp) \
+	state/$(DEPDIR)/$(am__dirstamp)
+state/simpleState.$(OBJEXT): state/$(am__dirstamp) \
+	state/$(DEPDIR)/$(am__dirstamp)
 stl/$(am__dirstamp):
 	@$(mkdir_p) stl
 	@: > stl/$(am__dirstamp)
@@ -1194,688 +1813,38 @@ threatmate/kfendPredictor.$(OBJEXT): threatmate/$(am__dirstamp) \
 	threatmate/$(DEPDIR)/$(am__dirstamp)
 threatmate/richPredictor.$(OBJEXT): threatmate/$(am__dirstamp) \
 	threatmate/$(DEPDIR)/$(am__dirstamp)
-eval/$(am__dirstamp):
-	@$(mkdir_p) eval
-	@: > eval/$(am__dirstamp)
-eval/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/$(DEPDIR)
-	@: > eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerAttackDefense.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerProgressEval.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/$(am__dirstamp):
-	@$(mkdir_p) eval/ppair
-	@: > eval/ppair/$(am__dirstamp)
-eval/ppair/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/ppair/$(DEPDIR)
-	@: > eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/endgameEval.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairRawTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairPieceTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairEvalBase.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/$(am__dirstamp):
-	@$(mkdir_p) eval/endgame
-	@: > eval/endgame/$(am__dirstamp)
-eval/endgame/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/endgame/$(DEPDIR)
-	@: > eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackDefense.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/kingPieceTable.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/defenseKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/pieceEval.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/progressEval.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerPieceEval.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-hash/$(am__dirstamp):
-	@$(mkdir_p) hash
-	@: > hash/$(am__dirstamp)
-hash/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) hash/$(DEPDIR)
-	@: > hash/$(DEPDIR)/$(am__dirstamp)
-hash/hashKeyStack.$(OBJEXT): hash/$(am__dirstamp) \
-	hash/$(DEPDIR)/$(am__dirstamp)
-hash/hashKey.$(OBJEXT): hash/$(am__dirstamp) \
-	hash/$(DEPDIR)/$(am__dirstamp)
-hash/boardKey.$(OBJEXT): hash/$(am__dirstamp) \
-	hash/$(DEPDIR)/$(am__dirstamp)
-misc/$(am__dirstamp):
-	@$(mkdir_p) misc
-	@: > misc/$(am__dirstamp)
-misc/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) misc/$(DEPDIR)
-	@: > misc/$(DEPDIR)/$(am__dirstamp)
-misc/realTime.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/mask.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/random.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/perfmon.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/alarm.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/trace.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-stat/$(am__dirstamp):
-	@$(mkdir_p) stat
-	@: > stat/$(am__dirstamp)
-stat/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) stat/$(DEPDIR)
-	@: > stat/$(DEPDIR)/$(am__dirstamp)
-stat/twoDimensionalStatistics.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/activityCount.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/preconditioner.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/histogram.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/sparseInstance.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/diagonalPreconditioner.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/ratio.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/matrixMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/instanceMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/iterativeLinearSolver.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-stat/sparseRegressionMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
-	stat/$(DEPDIR)/$(am__dirstamp)
-effect_util/$(am__dirstamp):
-	@$(mkdir_p) effect_util
-	@: > effect_util/$(am__dirstamp)
-effect_util/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) effect_util/$(DEPDIR)
-	@: > effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/additionalEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/neighboring8Direct.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/sendOffPosition.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/effectUtil.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/shadowEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/neighboring25Direct.$(OBJEXT):  \
-	effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-state/$(am__dirstamp):
-	@$(mkdir_p) state
-	@: > state/$(am__dirstamp)
-state/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) state/$(DEPDIR)
-	@: > state/$(DEPDIR)/$(am__dirstamp)
-state/evalHashEffectState.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/simpleState.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/numEffectState.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/hashEffectState.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/pawnMaskState.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-move_classifier/$(am__dirstamp):
-	@$(mkdir_p) move_classifier
-	@: > move_classifier/$(am__dirstamp)
-move_classifier/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_classifier/$(DEPDIR)
-	@: > move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/canAttackInNMoves.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/blockLongEffect.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/trapRook.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/check.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/kingOpenMove.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/safeMove.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_generator/$(am__dirstamp):
-	@$(mkdir_p) move_generator
-	@: > move_generator/$(am__dirstamp)
-move_generator/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_generator/$(DEPDIR)
-	@: > move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/additionalLance.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/escape.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/allMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/drop.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/promote.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8Table.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/legalMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/pieceOnBoard.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/attackToPinned.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/open.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffectTable.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/capture.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-container/$(am__dirstamp):
-	@$(mkdir_p) container
-	@: > container/$(am__dirstamp)
-container/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) container/$(DEPDIR)
-	@: > container/$(DEPDIR)/$(am__dirstamp)
-container/nearMask.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/position8.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/moveLogProbVector.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/moveStack.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceValues.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceMask.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceVector.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/ptypeOPositionVector.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/moveVector.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/bitXmask.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-effect/$(am__dirstamp):
-	@$(mkdir_p) effect
-	@: > effect/$(am__dirstamp)
-effect/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) effect/$(DEPDIR)
-	@: > effect/$(DEPDIR)/$(am__dirstamp)
-effect/signatureEffect.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/numBitmapEffect.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/boardBitMask.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/liberty8Table.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/liberty8.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/moveSignature.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-category/$(am__dirstamp):
-	@$(mkdir_p) category
-	@: > category/$(am__dirstamp)
-category/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) category/$(DEPDIR)
-	@: > category/$(DEPDIR)/$(am__dirstamp)
-category/categoryUtil.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/fullWidth.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/majorPiece.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/defense.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/escape.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/promote.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/mate.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/attackDefenceAroundKing.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/check.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/addEffect.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/bigramPosition.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/takeBack.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/probTable.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/ptypePtypeProbTable.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/gold.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/ptypePosition.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/standardMoveGenerator.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/silver.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/pawn.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/moveEvaluation.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/fWMoveGen.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/kingEscape.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/analyzer/$(am__dirstamp):
-	@$(mkdir_p) category/analyzer
-	@: > category/analyzer/$(am__dirstamp)
-category/analyzer/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) category/analyzer/$(DEPDIR)
-	@: > category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/analyzer/categoryMoveVector.$(OBJEXT):  \
-	category/analyzer/$(am__dirstamp) \
-	category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/analyzer/probOfEachCategory.$(OBJEXT):  \
-	category/analyzer/$(am__dirstamp) \
-	category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/capture.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-record/$(am__dirstamp):
-	@$(mkdir_p) record
-	@: > record/$(am__dirstamp)
-record/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) record/$(DEPDIR)
-	@: > record/$(DEPDIR)/$(am__dirstamp)
-record/csaString.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/csaRecord.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/record.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/kisen.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/csa.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/kanjiPrint.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/compactBoard.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/psn.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/opening/$(am__dirstamp):
-	@$(mkdir_p) record/opening
-	@: > record/opening/$(am__dirstamp)
-record/opening/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) record/opening/$(DEPDIR)
-	@: > record/opening/$(DEPDIR)/$(am__dirstamp)
-record/opening/openingBook.$(OBJEXT): record/opening/$(am__dirstamp) \
-	record/opening/$(DEPDIR)/$(am__dirstamp)
-search/$(am__dirstamp):
-	@$(mkdir_p) search
-	@: > search/$(am__dirstamp)
-search/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) search/$(DEPDIR)
-	@: > search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveVector.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceGenerator.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchWindow.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/categoryFlags.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/alphaBeta.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/recordStack.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/timeControl.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchState.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/killerMoveTable.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/threatmateState.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashRecord.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveSet.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashTable.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceRecord.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveSorter.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/plainNullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdf.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchRecorder.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceLog.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/bigramKillerMove.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceSearch.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/dualThreatmateState.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/nullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/$(am__dirstamp):
-	@$(mkdir_p) search/analyzer
-	@: > search/analyzer/$(am__dirstamp)
-search/analyzer/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) search/analyzer/$(DEPDIR)
-	@: > search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/recordSet.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzerProof.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzerAll.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/tableAnalyzer.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzer.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/logWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/$(am__dirstamp):
-	@$(mkdir_p) checkmate
-	@: > checkmate/$(am__dirstamp)
-checkmate/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/$(DEPDIR)
-	@: > checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkStack.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/limitToCheckCount.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofDisproof.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/immediateCheckmateTable.$(OBJEXT):  \
-	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/visitedCounter.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/pieceCost.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMoveList.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/arrayCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dualCheckmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dominanceTable.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProverLight.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_seed/$(am__dirstamp):
-	@$(mkdir_p) checkmate/h_seed
-	@: > checkmate/h_seed/$(am__dirstamp)
-checkmate/h_seed/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/h_seed/$(DEPDIR)
-	@: > checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_seed/nearKing24.$(OBJEXT):  \
-	checkmate/h_seed/$(am__dirstamp) \
-	checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_seed/features.$(OBJEXT): checkmate/h_seed/$(am__dirstamp) \
-	checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_seed/effectKing24.$(OBJEXT):  \
-	checkmate/h_seed/$(am__dirstamp) \
-	checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_seed/seedMap.$(OBJEXT): checkmate/h_seed/$(am__dirstamp) \
-	checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMove.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateIfCapture.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleDisprover.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_estimator/$(am__dirstamp):
-	@$(mkdir_p) checkmate/h_estimator
-	@: > checkmate/h_estimator/$(am__dirstamp)
-checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/h_estimator/$(DEPDIR)
-	@: > checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_estimator/nearKing24.$(OBJEXT):  \
-	checkmate/h_estimator/$(am__dirstamp) \
-	checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_estimator/slowEval.$(OBJEXT):  \
-	checkmate/h_estimator/$(am__dirstamp) \
-	checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_estimator/effectKing24.$(OBJEXT):  \
-	checkmate/h_estimator/$(am__dirstamp) \
-	checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-checkmate/h_estimator/nearKing24Squared.$(OBJEXT):  \
-	checkmate/h_estimator/$(am__dirstamp) \
-	checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkHashRecord.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/immediateCheckmate.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/disproofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateRecorder.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/fixedDepthSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oraclePoolLastMove.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProver.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/sameBoardList.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/twinList.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/simpleCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMoveGenerator.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/$(am__dirstamp):
-	@$(mkdir_p) checkmate/analyzer
-	@: > checkmate/analyzer/$(am__dirstamp)
-checkmate/analyzer/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/analyzer/$(DEPDIR)
-	@: > checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/recordSet.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/treeWriter.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/checkTableAnalyzer.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/treeTraverser.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/proofTreeTraverser.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/disproofTreeTraverser.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/showAllTree.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/proofTreeDepth.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/twinTable.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oraclePool.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-ntesuki/$(am__dirstamp):
-	@$(mkdir_p) ntesuki
-	@: > ntesuki/$(am__dirstamp)
-ntesuki/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) ntesuki/$(DEPDIR)
-	@: > ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveList.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiResult.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSimulationSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGenerator.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMove.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiRecord.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiCheckmateReason.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiRecord.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT):  \
-	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/dumpPdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-game_playing/$(am__dirstamp):
-	@$(mkdir_p) game_playing
-	@: > game_playing/$(am__dirstamp)
-game_playing/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) game_playing/$(DEPDIR)
-	@: > game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gnuShogiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gameState.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/bookPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/timeKeeper.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/cuiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/computerPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/historyToTable.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaLogger.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/searchPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaTime.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/mtdfPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gameManager.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/recordTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/speculativeSearchPlayer.$(OBJEXT):  \
-	game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/winCountTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/weightTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/openingBookTracer.$(OBJEXT):  \
-	game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/tableStack.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/alphaBetaPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-progress/$(am__dirstamp):
-	@$(mkdir_p) progress
-	@: > progress/$(am__dirstamp)
-progress/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) progress/$(DEPDIR)
-	@: > progress/$(DEPDIR)/$(am__dirstamp)
-progress/ptypeProgress.$(OBJEXT): progress/$(am__dirstamp) \
-	progress/$(DEPDIR)/$(am__dirstamp)
-progress/effect5x3Table.$(OBJEXT): progress/$(am__dirstamp) \
-	progress/$(DEPDIR)/$(am__dirstamp)
-progress/effect5x3.$(OBJEXT): progress/$(am__dirstamp) \
-	progress/$(DEPDIR)/$(am__dirstamp)
+libosl.a: $(libosl_a_OBJECTS) $(libosl_a_DEPENDENCIES) 
+	-rm -f libosl.a
+	$(libosl_a_AR) libosl.a $(libosl_a_OBJECTS) $(libosl_a_LIBADD)
+	$(RANLIB) libosl.a
 third_party/tcmalloc/$(am__dirstamp):
 	@$(mkdir_p) third_party/tcmalloc
 	@: > third_party/tcmalloc/$(am__dirstamp)
 third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) third_party/tcmalloc/$(DEPDIR)
 	@: > third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/tcmalloc.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/system-alloc.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/malloc_extension.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/stacktrace.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/malloc_hook.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/internal_logging.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT):  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-brinkmate/$(am__dirstamp):
-	@$(mkdir_p) brinkmate
-	@: > brinkmate/$(am__dirstamp)
-brinkmate/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) brinkmate/$(DEPDIR)
-	@: > brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/threatmatePool.$(OBJEXT): brinkmate/$(am__dirstamp) \
-	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/brinkmateTable.$(OBJEXT): brinkmate/$(am__dirstamp) \
-	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/searcher.$(OBJEXT): brinkmate/$(am__dirstamp) \
-	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/brinkmateState.$(OBJEXT): brinkmate/$(am__dirstamp) \
-	brinkmate/$(DEPDIR)/$(am__dirstamp)
-apply_move/$(am__dirstamp):
-	@$(mkdir_p) apply_move
-	@: > apply_move/$(am__dirstamp)
-apply_move/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) apply_move/$(DEPDIR)
-	@: > apply_move/$(DEPDIR)/$(am__dirstamp)
-apply_move/doUndoMoveLock.$(OBJEXT): apply_move/$(am__dirstamp) \
-	apply_move/$(DEPDIR)/$(am__dirstamp)
-libosl.a: $(libosl_a_OBJECTS) $(libosl_a_DEPENDENCIES) 
-	-rm -f libosl.a
-	$(libosl_a_AR) libosl.a $(libosl_a_OBJECTS) $(libosl_a_LIBADD)
-	$(RANLIB) libosl.a
+libtcmalloc.a: $(libtcmalloc_a_OBJECTS) $(libtcmalloc_a_DEPENDENCIES) 
+	-rm -f libtcmalloc.a
+	$(libtcmalloc_a_AR) libtcmalloc.a $(libtcmalloc_a_OBJECTS) $(libtcmalloc_a_LIBADD)
+	$(RANLIB) libtcmalloc.a
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -1889,6 +1858,7 @@ mostlyclean-compile:
 	-rm -f category/analyzer/probOfEachCategory.$(OBJEXT)
 	-rm -f category/attackDefenceAroundKing.$(OBJEXT)
 	-rm -f category/bigramPosition.$(OBJEXT)
+	-rm -f category/breakThreatmate.$(OBJEXT)
 	-rm -f category/capture.$(OBJEXT)
 	-rm -f category/categoryUtil.$(OBJEXT)
 	-rm -f category/check.$(OBJEXT)
@@ -1898,6 +1868,7 @@ mostlyclean-compile:
 	-rm -f category/fullWidth.$(OBJEXT)
 	-rm -f category/gold.$(OBJEXT)
 	-rm -f category/kingEscape.$(OBJEXT)
+	-rm -f category/knight.$(OBJEXT)
 	-rm -f category/majorPiece.$(OBJEXT)
 	-rm -f category/mate.$(OBJEXT)
 	-rm -f category/moveEvaluation.$(OBJEXT)
@@ -1930,16 +1901,9 @@ mostlyclean-compile:
 	-rm -f checkmate/dominanceTable.$(OBJEXT)
 	-rm -f checkmate/dualCheckmateSearcher.$(OBJEXT)
 	-rm -f checkmate/fixedDepthSearcher.$(OBJEXT)
-	-rm -f checkmate/h_estimator/effectKing24.$(OBJEXT)
-	-rm -f checkmate/h_estimator/nearKing24.$(OBJEXT)
-	-rm -f checkmate/h_estimator/nearKing24Squared.$(OBJEXT)
-	-rm -f checkmate/h_estimator/slowEval.$(OBJEXT)
-	-rm -f checkmate/h_seed/effectKing24.$(OBJEXT)
-	-rm -f checkmate/h_seed/features.$(OBJEXT)
-	-rm -f checkmate/h_seed/nearKing24.$(OBJEXT)
-	-rm -f checkmate/h_seed/seedMap.$(OBJEXT)
 	-rm -f checkmate/immediateCheckmate.$(OBJEXT)
 	-rm -f checkmate/immediateCheckmateTable.$(OBJEXT)
+	-rm -f checkmate/king8Info.$(OBJEXT)
 	-rm -f checkmate/limitToCheckCount.$(OBJEXT)
 	-rm -f checkmate/oracleDisprover.$(OBJEXT)
 	-rm -f checkmate/oraclePool.$(OBJEXT)
@@ -1948,6 +1912,7 @@ mostlyclean-compile:
 	-rm -f checkmate/oracleProverLight.$(OBJEXT)
 	-rm -f checkmate/pieceCost.$(OBJEXT)
 	-rm -f checkmate/proofDisproof.$(OBJEXT)
+	-rm -f checkmate/proofNumberTable.$(OBJEXT)
 	-rm -f checkmate/proofPieces.$(OBJEXT)
 	-rm -f checkmate/sameBoardList.$(OBJEXT)
 	-rm -f checkmate/simpleCheckHashTable.$(OBJEXT)
@@ -1976,6 +1941,7 @@ mostlyclean-compile:
 	-rm -f effect_util/neighboring8Direct.$(OBJEXT)
 	-rm -f effect_util/sendOffPosition.$(OBJEXT)
 	-rm -f effect_util/shadowEffect.$(OBJEXT)
+	-rm -f enter_king/enterKing.$(OBJEXT)
 	-rm -f eval/eachPlayerAttackDefense.$(OBJEXT)
 	-rm -f eval/eachPlayerPieceEval.$(OBJEXT)
 	-rm -f eval/eachPlayerProgressEval.$(OBJEXT)
@@ -1984,7 +1950,6 @@ mostlyclean-compile:
 	-rm -f eval/endgame/defenseKing.$(OBJEXT)
 	-rm -f eval/endgame/kingPieceTable.$(OBJEXT)
 	-rm -f eval/pieceEval.$(OBJEXT)
-	-rm -f eval/ppair/endgameEval.$(OBJEXT)
 	-rm -f eval/ppair/piecePairEvalBase.$(OBJEXT)
 	-rm -f eval/ppair/piecePairPieceTable.$(OBJEXT)
 	-rm -f eval/ppair/piecePairRawTable.$(OBJEXT)
@@ -2045,11 +2010,8 @@ mostlyclean-compile:
 	-rm -f ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT)
 	-rm -f ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT)
 	-rm -f ntesuki/ntesukiMoveList.$(OBJEXT)
-	-rm -f ntesuki/ntesukiRecord.$(OBJEXT)
-	-rm -f ntesuki/ntesukiResult.$(OBJEXT)
 	-rm -f ntesuki/ntesukiSearcher.$(OBJEXT)
 	-rm -f ntesuki/ntesukiSimulationSearcher.$(OBJEXT)
-	-rm -f ntesuki/ntesukiTable.$(OBJEXT)
 	-rm -f ntesuki/pdNtesukiRecord.$(OBJEXT)
 	-rm -f ntesuki/pdNtesukiTable.$(OBJEXT)
 	-rm -f progress/effect5x3.$(OBJEXT)
@@ -2075,6 +2037,7 @@ mostlyclean-compile:
 	-rm -f search/bigramKillerMove.$(OBJEXT)
 	-rm -f search/categoryFlags.$(OBJEXT)
 	-rm -f search/dualThreatmateState.$(OBJEXT)
+	-rm -f search/historyTable.$(OBJEXT)
 	-rm -f search/killerMoveTable.$(OBJEXT)
 	-rm -f search/mtdf.$(OBJEXT)
 	-rm -f search/nullWindowSearch.$(OBJEXT)
@@ -2111,12 +2074,12 @@ mostlyclean-compile:
 	-rm -f state/pawnMaskState.$(OBJEXT)
 	-rm -f state/simpleState.$(OBJEXT)
 	-rm -f stl/pool_allocator.$(OBJEXT)
-	-rm -f third_party/tcmalloc/internal_logging.$(OBJEXT)
-	-rm -f third_party/tcmalloc/malloc_extension.$(OBJEXT)
-	-rm -f third_party/tcmalloc/malloc_hook.$(OBJEXT)
-	-rm -f third_party/tcmalloc/stacktrace.$(OBJEXT)
-	-rm -f third_party/tcmalloc/system-alloc.$(OBJEXT)
-	-rm -f third_party/tcmalloc/tcmalloc.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT)
 	-rm -f threatmate/kfendPredictor.$(OBJEXT)
 	-rm -f threatmate/richPredictor.$(OBJEXT)
 
@@ -2131,6 +2094,7 @@ include ./$(DEPDIR)/move.Po
 include ./$(DEPDIR)/moveLogProb.Po
 include ./$(DEPDIR)/offset.Po
 include ./$(DEPDIR)/offset32.Po
+include ./$(DEPDIR)/oslConfig.Po
 include ./$(DEPDIR)/pathEncoding.Po
 include ./$(DEPDIR)/piece.Po
 include ./$(DEPDIR)/pieceStand.Po
@@ -2153,6 +2117,7 @@ include brinkmate/$(DEPDIR)/threatmatePool.Po
 include category/$(DEPDIR)/addEffect.Po
 include category/$(DEPDIR)/attackDefenceAroundKing.Po
 include category/$(DEPDIR)/bigramPosition.Po
+include category/$(DEPDIR)/breakThreatmate.Po
 include category/$(DEPDIR)/capture.Po
 include category/$(DEPDIR)/categoryUtil.Po
 include category/$(DEPDIR)/check.Po
@@ -2162,6 +2127,7 @@ include category/$(DEPDIR)/fWMoveGen.Po
 include category/$(DEPDIR)/fullWidth.Po
 include category/$(DEPDIR)/gold.Po
 include category/$(DEPDIR)/kingEscape.Po
+include category/$(DEPDIR)/knight.Po
 include category/$(DEPDIR)/majorPiece.Po
 include category/$(DEPDIR)/mate.Po
 include category/$(DEPDIR)/moveEvaluation.Po
@@ -2190,6 +2156,7 @@ include checkmate/$(DEPDIR)/dualCheckmateSearcher.Po
 include checkmate/$(DEPDIR)/fixedDepthSearcher.Po
 include checkmate/$(DEPDIR)/immediateCheckmate.Po
 include checkmate/$(DEPDIR)/immediateCheckmateTable.Po
+include checkmate/$(DEPDIR)/king8Info.Po
 include checkmate/$(DEPDIR)/limitToCheckCount.Po
 include checkmate/$(DEPDIR)/oracleDisprover.Po
 include checkmate/$(DEPDIR)/oraclePool.Po
@@ -2198,6 +2165,7 @@ include checkmate/$(DEPDIR)/oracleProver.Po
 include checkmate/$(DEPDIR)/oracleProverLight.Po
 include checkmate/$(DEPDIR)/pieceCost.Po
 include checkmate/$(DEPDIR)/proofDisproof.Po
+include checkmate/$(DEPDIR)/proofNumberTable.Po
 include checkmate/$(DEPDIR)/proofPieces.Po
 include checkmate/$(DEPDIR)/sameBoardList.Po
 include checkmate/$(DEPDIR)/simpleCheckHashTable.Po
@@ -2212,14 +2180,6 @@ include checkmate/analyzer/$(DEPDIR)/recordSet.Po
 include checkmate/analyzer/$(DEPDIR)/showAllTree.Po
 include checkmate/analyzer/$(DEPDIR)/treeTraverser.Po
 include checkmate/analyzer/$(DEPDIR)/treeWriter.Po
-include checkmate/h_estimator/$(DEPDIR)/effectKing24.Po
-include checkmate/h_estimator/$(DEPDIR)/nearKing24.Po
-include checkmate/h_estimator/$(DEPDIR)/nearKing24Squared.Po
-include checkmate/h_estimator/$(DEPDIR)/slowEval.Po
-include checkmate/h_seed/$(DEPDIR)/effectKing24.Po
-include checkmate/h_seed/$(DEPDIR)/features.Po
-include checkmate/h_seed/$(DEPDIR)/nearKing24.Po
-include checkmate/h_seed/$(DEPDIR)/seedMap.Po
 include container/$(DEPDIR)/bitXmask.Po
 include container/$(DEPDIR)/moveLogProbVector.Po
 include container/$(DEPDIR)/moveStack.Po
@@ -2242,6 +2202,7 @@ include effect_util/$(DEPDIR)/neighboring25Direct.Po
 include effect_util/$(DEPDIR)/neighboring8Direct.Po
 include effect_util/$(DEPDIR)/sendOffPosition.Po
 include effect_util/$(DEPDIR)/shadowEffect.Po
+include enter_king/$(DEPDIR)/enterKing.Po
 include eval/$(DEPDIR)/eachPlayerAttackDefense.Po
 include eval/$(DEPDIR)/eachPlayerPieceEval.Po
 include eval/$(DEPDIR)/eachPlayerProgressEval.Po
@@ -2251,7 +2212,6 @@ include eval/endgame/$(DEPDIR)/attackDefense.Po
 include eval/endgame/$(DEPDIR)/attackKing.Po
 include eval/endgame/$(DEPDIR)/defenseKing.Po
 include eval/endgame/$(DEPDIR)/kingPieceTable.Po
-include eval/ppair/$(DEPDIR)/endgameEval.Po
 include eval/ppair/$(DEPDIR)/piecePairEvalBase.Po
 include eval/ppair/$(DEPDIR)/piecePairPieceTable.Po
 include eval/ppair/$(DEPDIR)/piecePairRawTable.Po
@@ -2311,11 +2271,8 @@ include ntesuki/$(DEPDIR)/ntesukiMoveGenerator.Po
 include ntesuki/$(DEPDIR)/ntesukiMoveGeneratorAttack.Po
 include ntesuki/$(DEPDIR)/ntesukiMoveGeneratorDefense.Po
 include ntesuki/$(DEPDIR)/ntesukiMoveList.Po
-include ntesuki/$(DEPDIR)/ntesukiRecord.Po
-include ntesuki/$(DEPDIR)/ntesukiResult.Po
 include ntesuki/$(DEPDIR)/ntesukiSearcher.Po
 include ntesuki/$(DEPDIR)/ntesukiSimulationSearcher.Po
-include ntesuki/$(DEPDIR)/ntesukiTable.Po
 include ntesuki/$(DEPDIR)/pdNtesukiRecord.Po
 include ntesuki/$(DEPDIR)/pdNtesukiTable.Po
 include progress/$(DEPDIR)/effect5x3.Po
@@ -2334,6 +2291,7 @@ include search/$(DEPDIR)/alphaBeta.Po
 include search/$(DEPDIR)/bigramKillerMove.Po
 include search/$(DEPDIR)/categoryFlags.Po
 include search/$(DEPDIR)/dualThreatmateState.Po
+include search/$(DEPDIR)/historyTable.Po
 include search/$(DEPDIR)/killerMoveTable.Po
 include search/$(DEPDIR)/mtdf.Po
 include search/$(DEPDIR)/nullWindowSearch.Po
@@ -2377,12 +2335,12 @@ include state/$(DEPDIR)/numEffectState.Po
 include state/$(DEPDIR)/pawnMaskState.Po
 include state/$(DEPDIR)/simpleState.Po
 include stl/$(DEPDIR)/pool_allocator.Po
-include third_party/tcmalloc/$(DEPDIR)/internal_logging.Po
-include third_party/tcmalloc/$(DEPDIR)/malloc_extension.Po
-include third_party/tcmalloc/$(DEPDIR)/malloc_hook.Po
-include third_party/tcmalloc/$(DEPDIR)/stacktrace.Po
-include third_party/tcmalloc/$(DEPDIR)/system-alloc.Po
-include third_party/tcmalloc/$(DEPDIR)/tcmalloc.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po
 include threatmate/$(DEPDIR)/kfendPredictor.Po
 include threatmate/$(DEPDIR)/richPredictor.Po
 
@@ -2401,6 +2359,90 @@ include threatmate/$(DEPDIR)/richPredictor.Po
 #	source='$<' object='$@' libtool=no \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
 #	$(CXXCOMPILE) -c -o $@ `$(CYGPATH_W) '$<'`
+
+third_party/tcmalloc/libtcmalloc_a-internal_logging.o: third_party/tcmalloc/internal_logging.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-internal_logging.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.o `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/internal_logging.cc' object='third_party/tcmalloc/libtcmalloc_a-internal_logging.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.o `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc
+
+third_party/tcmalloc/libtcmalloc_a-internal_logging.obj: third_party/tcmalloc/internal_logging.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-internal_logging.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.obj `if test -f 'third_party/tcmalloc/internal_logging.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/internal_logging.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/internal_logging.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/internal_logging.cc' object='third_party/tcmalloc/libtcmalloc_a-internal_logging.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.obj `if test -f 'third_party/tcmalloc/internal_logging.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/internal_logging.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/internal_logging.cc'; fi`
+
+third_party/tcmalloc/libtcmalloc_a-malloc_hook.o: third_party/tcmalloc/malloc_hook.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_hook.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.o `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_hook.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_hook.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.o `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc
+
+third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj: third_party/tcmalloc/malloc_hook.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj `if test -f 'third_party/tcmalloc/malloc_hook.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_hook.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_hook.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_hook.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj `if test -f 'third_party/tcmalloc/malloc_hook.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_hook.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_hook.cc'; fi`
+
+third_party/tcmalloc/libtcmalloc_a-tcmalloc.o: third_party/tcmalloc/tcmalloc.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-tcmalloc.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.o `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/tcmalloc.cc' object='third_party/tcmalloc/libtcmalloc_a-tcmalloc.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.o `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc
+
+third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj: third_party/tcmalloc/tcmalloc.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj `if test -f 'third_party/tcmalloc/tcmalloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/tcmalloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/tcmalloc.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/tcmalloc.cc' object='third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj `if test -f 'third_party/tcmalloc/tcmalloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/tcmalloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/tcmalloc.cc'; fi`
+
+third_party/tcmalloc/libtcmalloc_a-malloc_extension.o: third_party/tcmalloc/malloc_extension.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_extension.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.o `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_extension.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_extension.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.o `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc
+
+third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj: third_party/tcmalloc/malloc_extension.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj `if test -f 'third_party/tcmalloc/malloc_extension.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_extension.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_extension.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_extension.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj `if test -f 'third_party/tcmalloc/malloc_extension.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_extension.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_extension.cc'; fi`
+
+third_party/tcmalloc/libtcmalloc_a-system-alloc.o: third_party/tcmalloc/system-alloc.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-system-alloc.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.o `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/system-alloc.cc' object='third_party/tcmalloc/libtcmalloc_a-system-alloc.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.o `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc
+
+third_party/tcmalloc/libtcmalloc_a-system-alloc.obj: third_party/tcmalloc/system-alloc.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-system-alloc.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.obj `if test -f 'third_party/tcmalloc/system-alloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/system-alloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/system-alloc.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/system-alloc.cc' object='third_party/tcmalloc/libtcmalloc_a-system-alloc.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.obj `if test -f 'third_party/tcmalloc/system-alloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/system-alloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/system-alloc.cc'; fi`
+
+third_party/tcmalloc/libtcmalloc_a-stacktrace.o: third_party/tcmalloc/stacktrace.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-stacktrace.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.o `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/stacktrace.cc' object='third_party/tcmalloc/libtcmalloc_a-stacktrace.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.o `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc
+
+third_party/tcmalloc/libtcmalloc_a-stacktrace.obj: third_party/tcmalloc/stacktrace.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-stacktrace.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.obj `if test -f 'third_party/tcmalloc/stacktrace.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/stacktrace.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/stacktrace.cc'; fi`; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/stacktrace.cc' object='third_party/tcmalloc/libtcmalloc_a-stacktrace.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.obj `if test -f 'third_party/tcmalloc/stacktrace.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/stacktrace.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/stacktrace.cc'; fi`
 uninstall-info-am:
 install-nobase_includeHEADERS: $(nobase_include_HEADERS)
 	@$(NORMAL_INSTALL)
@@ -2471,7 +2513,7 @@ distclean-tags:
 	-rm -f TAGS ID GTAGS GRTAGS GSYMS GPATH tags
 
 distdir: $(DISTFILES)
-	$(mkdir_p) $(distdir)/../include/osl $(distdir)/../include/osl/apply_move $(distdir)/../include/osl/brinkmate $(distdir)/../include/osl/category $(distdir)/../include/osl/category/analyzer $(distdir)/../include/osl/checkmate $(distdir)/../include/osl/checkmate/analyzer $(distdir)/../include/osl/checkmate/h_estimator $(distdir)/../include/osl/checkmate/h_seed $(distdir)/../include/osl/container $(distdir)/../include/osl/effect $(distdir)/../include/osl/effect_action $(distdir)/../include/osl/effect_util $(distdir)/../include/osl/eval $(distdir)/../include/osl/eval/endgame $(distdir)/../include/osl/eval/ppair $(distdir)/../include/osl/game_playing $(distdir)/../include/osl/hash $(distdir)/../include/osl/misc $(distdir)/../include/osl/move_action $(distdir)/../include/osl/move_classifier $(distdir)/../include/osl/move_generator $(distdir)/../include/osl/move_order $(distdir)/../include/osl/ntesuki $(distdir)/../include/osl/progress $(distdir)/../include/osl/record $(distdir)/../include/osl/record/opening $(distdir)/../include/osl/search $(distdir)/../include/osl/search/analyzer $(distdir)/../include/osl/stat $(distdir)/../include/osl/state $(distdir)/../include/osl/stl $(distdir)/../include/osl/threatmate
+	$(mkdir_p) $(distdir)/../include/osl $(distdir)/../include/osl/apply_move $(distdir)/../include/osl/brinkmate $(distdir)/../include/osl/category $(distdir)/../include/osl/category/analyzer $(distdir)/../include/osl/checkmate $(distdir)/../include/osl/checkmate/analyzer $(distdir)/../include/osl/container $(distdir)/../include/osl/effect $(distdir)/../include/osl/effect_action $(distdir)/../include/osl/effect_util $(distdir)/../include/osl/enter_king $(distdir)/../include/osl/eval $(distdir)/../include/osl/eval/endgame $(distdir)/../include/osl/eval/ppair $(distdir)/../include/osl/game_playing $(distdir)/../include/osl/hash $(distdir)/../include/osl/misc $(distdir)/../include/osl/move_action $(distdir)/../include/osl/move_classifier $(distdir)/../include/osl/move_generator $(distdir)/../include/osl/move_order $(distdir)/../include/osl/ntesuki $(distdir)/../include/osl/progress $(distdir)/../include/osl/record $(distdir)/../include/osl/record/opening $(distdir)/../include/osl/search $(distdir)/../include/osl/search/analyzer $(distdir)/../include/osl/stat $(distdir)/../include/osl/state $(distdir)/../include/osl/stl $(distdir)/../include/osl/threatmate
 	@srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`; \
 	topsrcdirstrip=`echo "$(top_srcdir)" | sed 's|.|.|g'`; \
 	list='$(DISTFILES)'; for file in $$list; do \
@@ -2537,16 +2579,14 @@ distclean-generic:
 	-rm -f checkmate/$(am__dirstamp)
 	-rm -f checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
 	-rm -f checkmate/analyzer/$(am__dirstamp)
-	-rm -f checkmate/h_estimator/$(DEPDIR)/$(am__dirstamp)
-	-rm -f checkmate/h_estimator/$(am__dirstamp)
-	-rm -f checkmate/h_seed/$(DEPDIR)/$(am__dirstamp)
-	-rm -f checkmate/h_seed/$(am__dirstamp)
 	-rm -f container/$(DEPDIR)/$(am__dirstamp)
 	-rm -f container/$(am__dirstamp)
 	-rm -f effect/$(DEPDIR)/$(am__dirstamp)
 	-rm -f effect/$(am__dirstamp)
 	-rm -f effect_util/$(DEPDIR)/$(am__dirstamp)
 	-rm -f effect_util/$(am__dirstamp)
+	-rm -f enter_king/$(DEPDIR)/$(am__dirstamp)
+	-rm -f enter_king/$(am__dirstamp)
 	-rm -f eval/$(DEPDIR)/$(am__dirstamp)
 	-rm -f eval/$(am__dirstamp)
 	-rm -f eval/endgame/$(DEPDIR)/$(am__dirstamp)
@@ -2594,7 +2634,7 @@ clean: clean-am
 clean-am: clean-generic clean-libLIBRARIES mostlyclean-am
 
 distclean: distclean-am
-	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) checkmate/h_estimator/$(DEPDIR) checkmate/h_seed/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
+	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-tags
@@ -2620,7 +2660,7 @@ install-man:
 installcheck-am:
 
 maintainer-clean: maintainer-clean-am
-	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) checkmate/h_estimator/$(DEPDIR) checkmate/h_seed/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
+	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 
