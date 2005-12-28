@@ -1,0 +1,58 @@
+#                                               -*- Autoconf -*-
+# Process this file with autoconf to produce a configure script.
+
+AC_PREREQ(2.59)
+AC_INIT(osl, 0.2.0)
+AC_CONFIG_SRCDIR([lib/centering3x3.cc])
+#AC_CONFIG_HEADER([config.h])
+AM_INIT_AUTOMAKE([subdir-objects])
+
+# Checks for programs.
+AC_PROG_CXX
+AC_PROG_CC
+AC_PROG_LN_S
+AC_PROG_RANLIB
+
+# Checks for libraries.
+# FIXME: Replace `main' with a function in `-lcppunit':
+#AC_CHECK_LIB([cppunit], [main])
+# FIXME: Replace `main' with a function in `-lm':
+AC_CHECK_LIB([m], [main])
+# FIXME: Replace `main' with a function in `-lboost_thread':
+AC_CHECK_LIB([boost_thread], [main])
+# FIXME: Replace `main' with a function in `-losl':
+#AC_CHECK_LIB([osl], [main])
+
+# Checks for header files.
+AC_HEADER_STDC
+AC_CHECK_HEADERS([fcntl.h inttypes.h stddef.h stdint.h stdlib.h string.h sys/time.h unistd.h])
+
+# Checks for typedefs, structures, and compiler characteristics.
+AC_HEADER_STDBOOL
+AC_C_CONST
+AC_C_INLINE
+AC_TYPE_OFF_T
+AC_TYPE_SIZE_T
+AC_HEADER_TIME
+AC_STRUCT_TM
+AC_C_VOLATILE
+
+# Checks for library functions.
+AC_FUNC_MALLOC
+AC_FUNC_MMAP
+AC_FUNC_REALLOC
+AC_TYPE_SIGNAL
+AC_FUNC_STAT
+AC_CHECK_FUNCS([alarm floor getpagesize gettimeofday memset munmap setenv sqrt])
+
+AC_CONFIG_FILES([Makefile
+                 lib/Makefile
+                 ])
+#AC_CONFIG_FILES([Makefile
+#                 doc/Makefile
+#                 lib/Makefile
+#                 lib/third_party/tcmalloc/Makefile
+#                 release/Makefile
+#                 sample/Makefile
+#                 test/Makefile])
+AC_OUTPUT
