@@ -6,24 +6,15 @@
 using namespace osl;
 using namespace osl::checkmate;
 
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+template 
 bool osl::checkmate::ImmediateCheckmate::
-hasCheckmateDrop(Player pl,NumEffectState const& state)
-{
-  if(pl==BLACK)
-    return hasCheckmateDrop<BLACK>(state);
-  else
-    return hasCheckmateDrop<WHITE>(state);
+hasCheckmateMove<BLACK>(NumEffectState const&);
 
-}
+template 
 bool osl::checkmate::ImmediateCheckmate::
-hasCheckmateDrop(Player pl,NumEffectState const& state,Move& bestMove)
-{
-  if(pl==BLACK)
-    return hasCheckmateDrop<BLACK>(state,bestMove);
-  else
-    return hasCheckmateDrop<WHITE>(state,bestMove);
-}
-
+hasCheckmateMove<WHITE>(NumEffectState const&);
+#endif
 bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(Player pl,NumEffectState const& state)
 {

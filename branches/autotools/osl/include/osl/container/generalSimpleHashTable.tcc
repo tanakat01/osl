@@ -15,22 +15,28 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
   const unsigned int capacity;
   int numCacheHit, numRecordAfterFull;
-
-  Table(unsigned int c) : hash_map<HashKey, Record>(c), capacity(c), 
-			  numCacheHit(0), numRecordAfterFull(0)
+  typedef hash_map<HashKey, Record> base_t;
+  Table(unsigned int c) 
+    : base_t(c), capacity(c), numCacheHit(0), numRecordAfterFull(0)
   {
   }
   ~Table()
   {
   }
+  void clear()
+  {
+    base_t::clear();
+    numCacheHit = 0;
+    numRecordAfterFull = 0;
+  }
   size_t size() const
   {
-    return hash_map<HashKey, Record>::size();
+    return base_t::size();
   }
   Record *find(const HashKey& key)
   {
-    typename hash_map<HashKey, Record>::iterator pos = hash_map<HashKey, Record>::find(key);
-    if (pos == hash_map<HashKey, Record>::end())
+    typename base_t::iterator pos = base_t::find(key);
+    if (pos == base_t::end())
       return 0;
 
     ++numCacheHit;
@@ -42,7 +48,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
     const size_t currentSize = size();
     if (currentSize < capacity)
     {
-      Record *record = &hash_map<HashKey, Record>::operator[](key);
+      Record *record = &base_t::operator[](key);
       if (currentSize == size())
 	++numCacheHit;
       return record;
@@ -113,6 +119,20 @@ unsigned int osl::container::GeneralSimpleHashTable<Record>::
 capacity() const
 {
   return table->capacity;
+}
+
+template <typename Record>
+int osl::container::GeneralSimpleHashTable<Record>::
+numCacheHit() const
+{
+  return table->numCacheHit;
+}
+
+template <typename Record>
+int osl::container::GeneralSimpleHashTable<Record>::
+numRecordAfterFull() const
+{
+  return table->numRecordAfterFull;
 }
 
 /* ------------------------------------------------------------------------- */

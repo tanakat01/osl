@@ -7,9 +7,6 @@
 typedef HashEffectState state_t;
 
 typedef CheckmateSearcher<DominanceTable> searcher_t;
-#ifdef __APPLE__
-template class CheckmateSearcherTest<searcher_t>;
-#endif
 /**
  * ArrayCheckHashTable を使うテスト
  */

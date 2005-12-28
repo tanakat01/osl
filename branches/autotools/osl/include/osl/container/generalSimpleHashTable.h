@@ -70,6 +70,9 @@ namespace osl
 
     unsigned int size() const;
     unsigned int capacity() const;
+    int numCacheHit() const;
+    int numRecordAfterFull() const;
+
     bool isVerbose() const;
   };
 } // namespace container

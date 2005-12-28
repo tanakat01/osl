@@ -35,6 +35,15 @@ namespace osl
     };
 #else
     static ConsistencyCheck consistency_check(1);
+#  if __GNUC__ >= 4 || (__GNUC__ == 3 && __GNUC_MINOR__ > 3)
+    template <class T>
+    struct pool_allocator : __gnu_cxx::__pool_alloc<T>
+    {
+      pool_allocator() {}
+      template <class T2>
+      pool_allocator(const __gnu_cxx::__pool_alloc<T2>&) {}
+    };
+#  else
     template <class T, bool STL_MT=true>
     struct pool_allocator 
     {
@@ -79,6 +88,7 @@ namespace osl
     operator==(const pool_allocator<T>&,const pool_allocator<T>&){
       return true;
     }
+#  endif
 #endif
   } // namespace stl
 } // namespace stl

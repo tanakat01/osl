@@ -2,6 +2,7 @@
  */
 #include "osl/category/ptypePosition.h"
 #include "osl/category/probTable.tcc"
+#include "osl/category/probTableDefine.h"
 #include <fstream>
 #include <stdexcept>
 

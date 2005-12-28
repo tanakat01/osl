@@ -22,13 +22,13 @@ namespace effect
 #ifdef USE_XMM
     union {
       v4sf xmm;
-      unsigned long long mask[2];
-      unsigned char bMask[16];
+      CArray<unsigned long long,2> mask;
+      CArray<unsigned char,16> bMask;
     };
 #else
     union {
-      unsigned long long mask[2];
-      unsigned char bMask[16];
+      CArray<unsigned long long,2> mask;
+      CArray<unsigned char,16> bMask;
     };
 #endif
     friend BoardBitMask& operator&=(BoardBitMask& lhs,BoardBitMask const& rhs);

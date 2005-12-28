@@ -2,6 +2,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/compactBoard.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -10,17 +11,24 @@
 class OpeningBookTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(OpeningBookTest);
+  CPPUNIT_TEST(testOpen);
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testCompactBoard);
   CPPUNIT_TEST(testCompactBoardOrder);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testOpen();
   void testMove();
   void testCompactBoard();
   void testCompactBoardOrder();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(OpeningBookTest);
+
+void OpeningBookTest::testOpen()
+{
+  osl::record::opening::WeightedBook book(osl::OslConfig::openingBook());
+}
 
 void OpeningBookTest::testMove()
 {

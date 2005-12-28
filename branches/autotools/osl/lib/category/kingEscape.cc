@@ -1,6 +1,7 @@
 /* kingEscape.cc
  */
 #include "osl/category/kingEscape.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

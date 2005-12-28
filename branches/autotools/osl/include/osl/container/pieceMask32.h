@@ -92,6 +92,13 @@ namespace osl
     {
       return mask[0].countBit() + mask[1].countBit();
     }
+    int takeOneBit()
+    {
+      assert(!none());
+      if(! mask[0].none())
+	return mask[0].takeOneBit();
+      return mask[1].takeOneBit()+32;
+    }
   };
 } // namespace container
   using container::PieceMask32;

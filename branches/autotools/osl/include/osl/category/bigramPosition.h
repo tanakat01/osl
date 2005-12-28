@@ -10,6 +10,7 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/misc/carray.h"
 #include "osl/stl/vector.h"
+#include "osl/misc/carray.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <map>
@@ -26,7 +27,7 @@ namespace osl
       osl::Move indexToMove(int value,
 			    const CategoryEnv::effect_state_t& state);
     private:
-      int pieceMap[osl::PTYPE_SIZE];
+      CArray<int, PTYPE_SIZE> pieceMap;
       int moveToIndex(osl::Move move, bool from);
     };
 

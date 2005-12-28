@@ -27,6 +27,8 @@ bool osl::Move::isValid() const
 
 std::ostream& osl::operator<<(std::ostream& os,const Move move)
 {
+  if (move == Move::DeclareWin())
+    return os << "MOVE_DECLARE_WIN";
   if (move.isInvalid())
     return os << "MOVE_INVALID";
   if (move.isPass())

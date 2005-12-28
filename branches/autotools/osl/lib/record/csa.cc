@@ -77,6 +77,8 @@ show(Player player)
 const std::string osl::record::csa::
 show(Move move)
 {
+  if (move == Move::DeclareWin())
+    return "%KACHI";
   if (move.isInvalid())
     return "%TORYO";
   if (move.isPass())

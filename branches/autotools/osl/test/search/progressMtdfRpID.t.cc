@@ -46,8 +46,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProgressMtdfRpIDTest);
 
 void ProgressMtdfRpIDTest::tryLoad()
 {
-  const char *filename = PPAIRFILE;
-  CPPUNIT_ASSERT(eval::ProgressEval::setUp(filename));
+  CPPUNIT_ASSERT(eval::ProgressEval::setUp());
 }
 
 typedef MTDF<eval::ProgressEval,StandardMoveGenerator,

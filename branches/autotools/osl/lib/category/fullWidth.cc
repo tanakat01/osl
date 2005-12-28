@@ -2,7 +2,7 @@
  */
 
 #include "osl/category/fullWidth.h"
-#ifdef __APPLE__
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
 #  include "osl/category/categoryListUtil.h"
 #  include "osl/category/categoryListUtil.tcc"
 #endif
@@ -18,7 +18,7 @@ namespace osl
   {
     const FixedValueTable 
     FullWidth::probTable(search::FullWidthMoveProbability::DefaultProb);
-#ifdef __APPLE__
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
     template void CategoryListUtil::generate<FullWidth>(CategoryEnv const&, MoveLogProbVector&);
 #endif
   }

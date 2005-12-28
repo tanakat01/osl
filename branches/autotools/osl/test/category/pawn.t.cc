@@ -1,5 +1,7 @@
 #include "osl/category/pawn.h"
 #include "osl/category/categoryUtil.h"
+#include "osl/category/classify.h"
+#include "osl/category/classify.tcc"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
@@ -22,12 +24,18 @@ class PawnTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFindDangling);
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testFrontRook);
+  CPPUNIT_TEST(testMoveSaGWithPawn);
+  CPPUNIT_TEST(testPawnStopBishopEffect);
+  CPPUNIT_TEST(testPawnOnLance);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCount();
   void testFindDangling();
   void testDrop();
   void testFrontRook();
+  void testMoveSaGWithPawn();
+  void testPawnStopBishopEffect();
+  void testPawnOnLance();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PawnTest);
@@ -137,6 +145,83 @@ void PawnTest::testFrontRook()
   state.changeTurn();
   CPPUNIT_ASSERT(ForwardPawnWithRookSupport::isInCategory(env, m84fu));
   CPPUNIT_ASSERT(! ForwardPawnWithRookSupport::isInCategory(env, m74fu));
+}
+
+void PawnTest::testMoveSaGWithPawn()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE *  * -KI *  *  * -KY\n"
+			 "P2 * -OU-GI * -KI *  *  *  * \n"
+			 "P3-FU-FU * -FU *  * +UM-FU-FU\n"
+			 "P4 *  *  *  * -GI *  *  *  * \n"
+			 "P5 *  *  *  *  *  * -KA *  * \n"
+			 "P6 *  *  *  *  *  *  *  *  * \n"
+			 "P7+FU+FU * +FU+GI+FU+FU * +FU\n"
+			 "P8 *  * +OU * +KI *  * -HI * \n"
+			 "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
+			 "P+00HI00KE00FU00FU00FU\n"
+			 "P-00FU00FU00FU00FU\n"
+			 "+\n").getInitialState());
+  const Move m53fu(Position(5, 3), PAWN, BLACK);
+  const Move m55fu(Position(5, 5), PAWN, BLACK);
+  const Move m73fu(Position(7, 3), PAWN, BLACK);
+  CategoryEnv env(&state, 1000, 0);
+  CPPUNIT_ASSERT(MoveSaGWithPawn::isInCategory(env, m53fu));
+  CPPUNIT_ASSERT(MoveSaGWithPawn::isInCategory(env, m55fu));
+  CPPUNIT_ASSERT(!MoveSaGWithPawn::isInCategory(env, m73fu));
+
+  const Move m56fu(Position(5, 6), PAWN, WHITE);
+  state.changeTurn();
+  CPPUNIT_ASSERT(MoveSaGWithPawn::isInCategory(env, m56fu));
+}
+
+void PawnTest::testPawnStopBishopEffect()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  *  *  * \n"
+			 "P3-FU-FU-FU-FU * -FU-KA * -FU\n"
+			 "P4 *  *  *  * -FU * -FU *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  * +FU * +FU *  *  *  * \n"
+			 "P7+FU+FU+GI+FU * +FU+FU+FU+FU\n"
+			 "P8 *  *  *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+KA+KI+OU+KI+GI+KE+KY\n"
+			 "P-00FU\n"
+			 "+\n").getInitialState());
+  const Move m66fu(Position(6, 7), Position(6, 6), PAWN,
+		   PTYPE_EMPTY, false, BLACK);
+  const Move m55fu(Position(5, 6), Position(5, 5), PAWN,
+		   PTYPE_EMPTY, false, BLACK);
+  CategoryEnv env(&state, 1000, 0);
+  CPPUNIT_ASSERT(PawnStopBishopEffect::isInCategory(env, m66fu));
+  CPPUNIT_ASSERT(!PawnStopBishopEffect::isInCategory(env, m55fu));
+
+  const Move m24fu(Position(2, 4), PAWN, WHITE);
+  state.changeTurn();
+  CPPUNIT_ASSERT(PawnStopBishopEffect::isInCategory(env, m24fu));
+}
+
+void PawnTest::testPawnOnLance()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  *  *  * \n"
+			 "P3-FU-FU-FU-FU * -FU-KA *  * \n"
+			 "P4 *  *  *  * -FU * -FU * -FU\n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  * +FU * +FU *  *  *  * \n"
+			 "P7+FU+FU+GI+FU * +FU+FU+FU * \n"
+			 "P8 *  *  *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+KA+KI+OU+KI+GI+KE+KY\n"
+			 "P+00FU\n"
+			 "P-00FU\n"
+			 "+\n").getInitialState());
+  const Move m12fu(Position(1, 2),PAWN, BLACK);
+  const Move m13fu(Position(1, 3),PAWN, BLACK);
+  CategoryEnv env(&state, 1000, 0);
+  CPPUNIT_ASSERT(PawnOnLance::isInCategory(env, m12fu));
+  CPPUNIT_ASSERT(!PawnOnLance::isInCategory(env, m13fu));
 }
 
 // ;;; Local Variables:

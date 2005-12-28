@@ -4,18 +4,17 @@
 #include "osl/category/bigramPosition.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/neighboring8Direct.h"
-#include <fstream>
+#include "osl/oslConfig.h"
 #include <iostream>
-#include <stdexcept>
 
 namespace osl
 {
   namespace category
   {
-    BigramTable BigramPosition::probTable(OSL_HOME, "prev");
-    BigramTable SamePlayerBigramPosition::probTable(OSL_HOME, "prev-prev");
-    KingNeighborBigramTable BigramAttack::probTable(OSL_HOME, "attack");
-    KingNeighborBigramTable BigramDefense::probTable(OSL_HOME, "defense");
+    BigramTable BigramPosition::probTable(OslConfig::home_c_str(), "prev");
+    BigramTable SamePlayerBigramPosition::probTable(OslConfig::home_c_str(), "prev-prev");
+    KingNeighborBigramTable BigramAttack::probTable(OslConfig::home_c_str(), "attack");
+    KingNeighborBigramTable BigramDefense::probTable(OslConfig::home_c_str(), "defense");
     BigramHistoryTable BigramHistory::probTable(1);
     static BigramHelper bigramHelper = BigramHelper();
   }
@@ -147,7 +146,7 @@ init(const char *filename)
 
   while (true)
   {
-    char turn[2];
+    CArray<char,2> turn;
     int from1, to1, from2, to2, value;
     int ret;
     ret = fscanf(fp, "%1s %d %d %d %d %d\n", &turn[0],
@@ -326,7 +325,7 @@ init(const char *filename)
 
   while (true)
   {
-    char turn[2];
+    CArray<char,2> turn;
     int king, from1, to1, from2, to2, value;
     int ret;
     ret = fscanf(fp, "%1s %d %d %d %d %d %d\n", &turn[0],

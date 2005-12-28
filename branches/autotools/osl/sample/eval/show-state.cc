@@ -13,6 +13,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/state/pawnMaskState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -39,7 +40,8 @@ int main(int argc, char **argv)
   const char *program_name = argv[0];
   bool error_flag = false;
 
-  const char *table_filename = OSL_HOME "/data/sibling-attack.pair";
+  std::string table_filename
+    = OslConfig::home() + "/data/sibling-attack.pair";
   std::string eval_type = "piece";
   
   extern char *optarg;
@@ -64,7 +66,7 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  PiecePairPieceTable::Table.setUp(table_filename);
+  PiecePairPieceTable::Table.setUp(table_filename.c_str());
 
   for (int i=0; i<argc; ++i)
   {

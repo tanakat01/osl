@@ -26,7 +26,8 @@ setUpAttackNode(const NumEffectState& state,
   //first see if we have an immediate checmate
   Move check_move;
 
-  if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
+  if (!state.hasEffectBy(alt(P),state.getKingPosition(P)) &&
+      ImmediateCheckmate::hasCheckmateMove<P>(state, check_move))
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();
