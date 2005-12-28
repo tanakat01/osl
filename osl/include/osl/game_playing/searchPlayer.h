@@ -2,6 +2,7 @@
 #define GAME_PLAYING_SEARCHPLAYER_H
 
 #include "osl/game_playing/computerPlayer.h"
+#include "osl/search/historyTable.h"
 #include "osl/misc/alarm.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
@@ -49,6 +50,8 @@ namespace osl
       class SearchResult;
       boost::scoped_ptr<SearchResult> search_result_ptr;
       AlarmSwitch stop_flag;
+      HistoryTable history_table;
+      bool copy_history_table;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);
@@ -103,6 +106,11 @@ namespace osl
 
       static int secondsForThisMove(const GameState& state,
 				    int total_seconds_left, int byoyomi);
+
+      void setCopyHistoryTable(bool new_value=true) { 
+	copy_history_table = new_value;
+      }
+      const HistoryTable& historyTable() const { return history_table; }
     };
 
   } // namespace game_playing

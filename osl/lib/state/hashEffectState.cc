@@ -12,11 +12,6 @@ namespace osl
   template class hash::HashState<NumEffectState>;
   template DoUndoMoveLock::DoUndoMoveLock(hash::HashState<NumEffectState>&,
 					  Move);
-#ifdef __APPLE__
-  template class DoUndoMoveLockDrop<HashState<NumEffectState> >;
-  template class DoUndoMoveLockCapture<HashState<NumEffectState> >;
-  template class DoUndoMoveLockSimple<HashState<NumEffectState> >;
-#endif
 }
 
 /* ------------------------------------------------------------------------- */

@@ -12,6 +12,17 @@ namespace osl
     template void PieceOnBoard<WHITE>  ::generate(const SimpleState&,Piece,move_action::Store&);
   } // namespace move_generator
 } // namespace osl
+
+void osl::move_generator::GeneratePieceOnBoard::
+generate(Player turn, const SimpleState& state, Piece target, MoveVector& out)
+{
+  move_action::Store store(out);
+  if (turn == BLACK)
+    PieceOnBoard<BLACK>::generate(state, target, store);
+  else
+    PieceOnBoard<WHITE>::generate(state, target, store);
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -30,9 +30,12 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      const Move record_move = (turn == WHITE) ? good_move : Move::INVALID();
-      record->setAbsoluteValue(record_move, white_win, LIMIT);
-      record->qrecord.setHistoryValue(record_move, white_win);
+      if (record)
+      {
+	const Move record_move = (turn == WHITE) ? good_move : Move::INVALID();
+	record->setAbsoluteValue(record_move, white_win, LIMIT);
+	record->qrecord.setHistoryValue(record_move, white_win);
+      }
     }
     if (black_stand.canAdd(ptype))
     {
@@ -45,9 +48,12 @@ HistoryToTable::adjustDominance(const HashKey& key,
       HashKey new_key = key;
       new_key.setPieceStand(new_stand);
       SimpleHashRecord *record = table.allocate(new_key, LIMIT);
-      const Move record_move = (turn == BLACK) ? good_move : Move::INVALID();
-      record->setAbsoluteValue(record_move, black_win, LIMIT);
-      record->qrecord.setHistoryValue(record_move, black_win);
+      if (record)
+      {
+	const Move record_move = (turn == BLACK) ? good_move : Move::INVALID();
+	record->setAbsoluteValue(record_move, black_win, LIMIT);
+	record->qrecord.setHistoryValue(record_move, black_win);
+      }
     }
   }
 }

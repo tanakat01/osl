@@ -9,28 +9,20 @@ CSAFILES = $(OSL_DATADIR)kifdat/
 
 LOADLIBES += -losl -lcppunit -lboost_thread $(LDLIBS)
 
-ifeq ($(CXX),icc)
-PROF = -w1 -O0  -DDEBUG
-else
-# gcc
-CXXOPTFLAGS ?=  -O0
-ifdef DEBUG
-CXXOPTFLAGS =  -O0
+CXXOPTFLAGS ?= -O -DDEBUG
+ifneq ($(CXX),icc)
+OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 endif
-PROF = -pipe -Wall -Werror $(CPUOPTION) $(CXXOPTFLAGS) $(DEBUGFLAGS) -DDEBUG 
+CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
+	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
+	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
-ifdef PROFILE
-CXXOPTFLAGS =  -O2 
-PROF = -Wall -Werror $(CXXOPTFLAGS) $(CPUOPTION) -finline-limit=1200 -DNDEBUG -pg
-endif
-endif
-CXXFLAGS = -DPPAIRFILE=\"$(OSL_DATADIR)sibling.pair\" -DCSAFILES=\"$(CSAFILES)\" \
-	-DOSL_DATADIR=\"$(OSL_DATADIR)\" $(PROF) $(GCH_INCLUDES) $(INCLUDES)
+PROGRAMS = testBoard testSearch testNtesuki testAll testCategory testOpening
 
 all : 
 	$(MAKE) update-lib
 	$(MAKE) test-target
-test-target: testBoard testSearch testNtesuki testAll testCategory testOpening
+test-target: $(PROGRAMS)
 update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
@@ -60,7 +52,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
-	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) 
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
+	enter_king/enterKing.t.o 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o 
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect.t.o capture.t.o \
   escapeMoves.t.o promote.t.o kingWalk.t.o dropAroundKing8.t.o \
@@ -78,10 +71,10 @@ SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
 	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
 	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o \
-	threatmateState.t.o dualThreatmateState.t.o \
+	threatmateState.t.o dualThreatmateState.t.o lRUMoves.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
-	shouldPromoteCut.t.o searchMoveVector.t.o \
+	shouldPromoteCut.t.o searchMoveVector.t.o historyTable.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
@@ -92,9 +85,8 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
 	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
-	analyzer/proofTreeDepth.t.o \
-	h_estimator/nearKing24.t.o h_estimator/nearKing24Squared.t.o h_estimator/effectKing24.t.o \
-	h_seed/nearKing24.t.o immediateCheckmate.t.o
+	immediateCheckmate.t.o proofNumberTable.t.o \
+	analyzer/proofTreeDepth.t.o 
 NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
 	ntesukiCheckmateReason.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
@@ -104,7 +96,8 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
-	bigram.t.o pawn.t.o gold.t.o
+	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \
+	breakThreatmate.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o
@@ -169,6 +162,6 @@ testOpening: $(Q_OPENING_OBJS) testAll.o $(OSL_LIB_DIR)/libosl.a
 light-clean:
 	-rm -rf .deps 
 clean: light-clean
-	-rm -f core *.o $(OBJS) $(PROGNAME) nohup.out checkmate.log
+	-rm -f core *.o $(OBJS) $(PROGRAMS) nohup.out checkmate.log
 distclean: clean 
 	rm -f *~

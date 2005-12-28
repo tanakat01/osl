@@ -81,7 +81,8 @@ namespace osl
 	{
 	  // 局面表の再利用をしている場合，best_move.record は null の場合あり
 	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
-		 || (val == drawValue()) || best_move.getMove().isPass()))
+		 || (val == drawValue()) || best_move.getMove().isPass()
+		 || table->minimumRecordLimit() >= 0))
 	  {
 	    if (! best_move.record)
 	      abort(best_move.getMove());
@@ -107,7 +108,8 @@ namespace osl
 	if (best_move.validMove())
 	{
 	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
-		 || (val == drawValue()) || best_move.getMove().isPass()))
+		 || (val == drawValue()) || best_move.getMove().isPass()
+		 || table->minimumRecordLimit() >= 0))
 	    assert(best_move.record || abort(best_move.getMove()));
 	  MoveLogProb store_move = best_move.moveLogProb();
 	  store_move.setLogProbAtLeast(Probabilities::TableMove);

@@ -79,6 +79,26 @@ namespace osl
 	  }
 	}
       }
+      /**
+       *
+       */
+      template<class State,bool isAttackToKing>
+      bool isEmptyOrAdditional(State const& state,Position from,Position to,int& count)
+      {
+	count=0;
+	if(isAttackToKing){
+	  return state.isEmptyBetween(from,to);
+	}
+	Offset o=Board_Table.getShortOffset(Offset32(to,from));
+	assert(!o.zero());
+	Piece p;
+	Position pos;
+	for(pos=from+o;pos!=to && (p=state.getPieceAt(pos)).isEmpty();pos+=o);
+	if(pos==to) return true;
+	assert(!p.isEdge());
+	count=1;
+	return state.hasEffectTo(p,to);
+      }
       template <class State,Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
       void generateLongMove(State const& state,Position from,Position target, NearMask nearMask,Action& action)
       {
@@ -113,29 +133,45 @@ namespace osl
 	    assert(pos1!=from);
 	  }
 	  else if (pos1==from) return;
-	  Position pos2=pos1-o1;
-	  Piece p1;
-	  for(;(p1=state.getPieceAt(pos2)).isEmpty();pos2-=o1) ;
-	  if (pos2==from)
-	  {
-	    if (p.isOnBoardByOwner<P>())
-	    { 
-	      Open<P>::generate
-		(state,from,p,action,target,
-		 longToShort(Board_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
-	      /** open attack */
+	  assert(!p.isEdge());
+	  if(!isAttackToKing && state.hasEffectTo(p,target)){
+	    Piece p1;
+	    Position pos3=pos1;
+	    for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
+	    if(pos1==from){
+	      if(p.isOnBoardByOwner<P>()) return;
+	      pos1=pos3;
+	    }
+	    else{
+	      p=p1;
+	      Position pos2=pos1-o1;
+	      for(;(p1=state.getPieceAt(pos2)).isEmpty();pos2-=o1) ;
+	      if (pos2!=from) return;
+	    }
+	  }
+	  else{
+	    Position pos2=pos1-o1;
+	    Piece p1;
+	    for(;(p1=state.getPieceAt(pos2)).isEmpty();pos2-=o1) ;
+	    if (pos2!=from) return;
+	  }
+	  if (p.isOnBoardByOwner<P>())
+	  { 
+	    Open<P>::generate
+	      (state,from,p,action,target,
+	       longToShort(Board_Table.getLongDirection<BLACK>(Offset32(target,from).blackOffset32<P>())));
+	    /** open attack */
 	  
-	    }
-	    else
-	    {
-	      /** capture attack */
-	      if (canPromote &&          
-		  (from.canPromote<P>()||pos1.canPromote<P>()) &&
-		  /** LANCEの場合は直前以外は成ってはダメ */
-		  (T!=LANCE || pos1==target-o1))
-		action.unknownMove(from,pos1,p,PtypeFuns<T>::promotePtype,true,P);
-	      action.unknownMove(from,pos1,p,T,false,P);
-	    }
+	  }
+	  else
+	  {
+	    /** capture attack */
+	    if (canPromote &&          
+		(from.canPromote<P>()||pos1.canPromote<P>()) &&
+		/** LANCEの場合は直前以外は成ってはダメ */
+		(T!=LANCE || pos1==target-o1))
+	      action.unknownMove(from,pos1,p,PtypeFuns<T>::promotePtype,true,P);
+	    action.unknownMove(from,pos1,p,T,false,P);
 	  }
 	}
 	else
@@ -156,7 +192,8 @@ namespace osl
 	  {
 	    /** 一方向1position */
 	    {
-	      NearMask target_mask=Add_Effect_Table.getNearMaskLong<P>(T,from,target)&nearMask;
+	      NearMask target_mask=Add_Effect_Table.getNearMaskLong<P>(T,from,target);
+	      if(isAttackToKing) target_mask&=nearMask;
 	      while (target_mask.any())
 	      {
 		const int n = target_mask.takeOneBit();
@@ -166,9 +203,10 @@ namespace osl
 		if (! mid.isOnBoardRegion()) 
 		  continue;
 		Piece p=state.getPieceAt(mid);
+		int count=0;
 		if (p.canMoveOn<P>() 
 		    && state.isEmptyBetween(from,mid)
-		    && state.isEmptyBetween(mid,target))
+		    && isEmptyOrAdditional<State,isAttackToKing>(state,mid,target,count))
 		{
 		  if (canPromote &&
 		      (from.canPromote<P>()||mid.canPromote<P>()))
@@ -180,32 +218,30 @@ namespace osl
 	    /** 一方向2position */
 	    if (T==PBISHOP)
 	    {
-	      NearMask target_mask=Add_Effect_Table.getNearMaskPBISHOP<P>(from,target)&nearMask;
+	      NearMask target_mask=Add_Effect_Table.getNearMaskPBISHOP<P>(from,target);
+	      if(isAttackToKing) target_mask&=nearMask;
 	      while (target_mask.any())
 	      {
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPBISHOP<P>(from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** */
-		Piece p=state.getPieceAt(mid);
-		if (p.canMoveOn<P>() &&
-		    state.isEmptyBetween(mid,target))
+		int count=0;
+		if (isEmptyOrAdditional<State,isAttackToKing>(state,mid,target,count))
 		{
-		  if (canPromote &&
-		      (from.canPromote<P>()||mid.canPromote<P>()))
-		    action.unknownMove(from,mid,p,PtypeFuns<T>::promotePtype,true,P);
-		  action.unknownMove(from,mid,p,T,false,P);
-		  if (p.isEmpty())
-		  {
-		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
-		    p=state.getPieceAt(mid);
-		    if (p.canMoveOn<P>())
-		    {
+		  for(int i=0;i<2;i++){
+		    Piece p=state.getPieceAt(mid);
+		    if(p.canMoveOn<P>()){
 		      if (canPromote &&
 			  (from.canPromote<P>()||mid.canPromote<P>()))
 			action.unknownMove(from,mid,p,PtypeFuns<T>::promotePtype,true,P);
 		      action.unknownMove(from,mid,p,T,false,P);
 		    }
+		    if (!p.isEmpty()){
+		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectTo(p,target)) break;
+		      count++;
+		    }
+		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
 		  }
 		}
 	      }
@@ -213,33 +249,31 @@ namespace osl
 	    /** 一方向3position */
 	    if (T==PROOK)
 	    {
-	      NearMask target_mask=Add_Effect_Table.getNearMaskPROOK<P>(from,target)&nearMask;
+	      NearMask target_mask=Add_Effect_Table.getNearMaskPROOK<P>(from,target);
+	      if(isAttackToKing) target_mask&=nearMask;
 	      while (target_mask.any())
 	      {
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetPROOK<P>(from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** */
-		Piece p=state.getPieceAt(mid);
-		if (p.canMoveOn<P>() &&
-		    state.isEmptyBetween(mid,target))
+		int count=0;
+		if (isEmptyOrAdditional<State,isAttackToKing>(state,mid,target,count))
 		{
-		  if (canPromote &&
-		      (from.canPromote<P>()||mid.canPromote<P>()))
-		    action.unknownMove(from,mid,p,PtypeFuns<T>::promotePtype,true,P);
-		  action.unknownMove(from,mid,p,T,false,P);
-		  for(int i=0;i<2;i++)
+		  for(int i=0;i<3;i++)
 		  {
-		    if (p.isEmpty())
-		    {
-		      mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
-		      p=state.getPieceAt(mid);
-		      if (!p.canMoveOn<P>()) break;
+		    Piece p=state.getPieceAt(mid);
+		    if(p.canMoveOn<P>()){
 		      if (canPromote &&
 			  (from.canPromote<P>()||mid.canPromote<P>()))
 			action.unknownMove(from,mid,p,PtypeFuns<T>::promotePtype,true,P);
 		      action.unknownMove(from,mid,p,T,false,P);
 		    }
+		    if (!p.isEmpty()){
+		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectTo(p,target)) break;
+		      count++;
+		    }
+		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
 		  }
 		}
 	      }
@@ -248,30 +282,33 @@ namespace osl
 	}
       }
 
-      template <class State,Player P,Ptype T,class Action,bool isLong>
+      template <class State,Player P,Ptype T,class Action,bool isLong,bool isAttackToKing>
       void generateDrop(State const& state,Position target, NearMask nearMask,Action& action)
       {
 	NearMask target_mask
-	  = (NearMask::makeDirect((isLong 
-				  ? (PtypeTraits<T>::moveMask>>10) 
-				  : PtypeTraits<T>::moveMask)<<16)
-	     & nearMask);
+	  = (isLong ? NearMask::makeDirect(PtypeTraits<T>::moveMask>>10) :
+	     NearMask::makeDirect(PtypeTraits<T>::moveMask<<16) & nearMask);
+	if(isAttackToKing && isLong) target_mask&=nearMask;
 	while (target_mask.any())
 	{
 	  const int n = target_mask.takeOneBit();
 	  Direction dir=static_cast<Direction>(n&15);
 	  Offset offset=Board_Table.template getOffset<P>(dir);
 	  Position to=target-offset;
-	  /** 二歩の禁止 */
-	  if (T!=PAWN || !state.template isPawnMaskSet<P>(to.x()))
-	    action.dropMove(to,T,P);
 	  if (isLong)
 	  {
-	    for(Position pos1=to-offset;
-		state.getPieceAt(pos1).isEmpty();
-		pos1-=offset)
+	    Piece p;
+	    Position pos1;
+	    for(pos1=to;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
+	    if(isAttackToKing || p.isEdge() || !state.hasEffectTo(p,target)) continue;
+	    for(pos1-=offset;state.getPieceAt(pos1).isEmpty();pos1-=offset)
+	      action.dropMove(pos1,T,P);
+	    
 	  }
+	  /** 二歩の禁止 */
+	  else if (T!=PAWN || !state.template isPawnMaskSet<P>(to.x()))
+	    action.dropMove(to,T,P);
 	} 
       }
 
@@ -384,7 +421,7 @@ generate(const State& state,Position target,Action& action,NearMask nearMask)
   /** drop move */
   if (state.template hasPieceOnStand<P,T>())
   {
-    without_effect::generateDrop<State,P,T,Action,false>(state,target,nearMask,action);
+    without_effect::generateDrop<State,P,T,Action,false,isAttackToKing>(state,target,nearMask,action);
   }
 }
 
@@ -399,7 +436,7 @@ generate(const State& state,Position target,Action& action,NearMask nearMask)
   /** drop move */
   if (state.template hasPieceOnStand<P,T>())
   {
-    without_effect::generateDrop<State,P,T,Action,true>(state,target,nearMask,action);
+    without_effect::generateDrop<State,P,T,Action,true,isAttackToKing>(state,target,nearMask,action);
   }
 }
 
@@ -424,7 +461,7 @@ generateGold(const State& state,Position target,Action& action,NearMask nearMask
   /** drop move */
   if (state.template hasPieceOnStand<P,GOLD>())
   {
-    without_effect::generateDrop<State,P,GOLD,Action,false>(state,target,nearMask,action);
+    without_effect::generateDrop<State,P,GOLD,Action,false,isAttackToKing>(state,target,nearMask,action);
   }
 }
 

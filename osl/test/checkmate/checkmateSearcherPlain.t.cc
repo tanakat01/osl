@@ -10,9 +10,6 @@ typedef HashEffectState state_t;
 typedef CheckmateSearcher<SimpleCheckHashTable,NullEstimator,NullCost> 
 searcher_t;
 
-#ifdef __APPLE__
-template class CheckmateSearcherTest<searcher_t>;
-#endif
 /**
  * plain df-pn のテスト
  */

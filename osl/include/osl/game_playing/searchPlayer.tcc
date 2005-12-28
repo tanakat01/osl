@@ -119,6 +119,8 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
     ntesuki_thread.join();
   }
 #endif
+  if (copy_history_table)
+    history_table = searcher.historyTable();
   return best_move;
 }
 

@@ -7,6 +7,7 @@
 #include "osl/eval/ppair/piecePairAssert.h"
 #include "osl/container/pieceValues.h"
 #include "osl/pieceTable.h"
+#include "osl/oslConfig.h"
 
 template <class Table>
 osl::eval::ppair::
@@ -19,6 +20,32 @@ PiecePairEvalTableBase<Table>::PiecePairEvalTableBase(const SimpleState& state)
 	 PiecePairIndex::indexOfPieceNum(state, j));
     }
   }
+}
+
+template <class Table>
+bool& osl::eval::ppair::
+PiecePairEvalTableBase<Table>::initializationFlag()
+{
+  static bool flag = false;
+  return flag;
+}
+
+template <class Table>
+bool osl::eval::ppair::
+PiecePairEvalTableBase<Table>::setUp(const char *filename)
+{
+  bool& result = initializationFlag();
+  result = Table::Table.setUp(filename);
+  return result;
+}
+
+template <class Table>
+bool osl::eval::ppair::
+PiecePairEvalTableBase<Table>::setUp()
+{
+  std::string filename = OslConfig::home();
+  filename += "/data/sibling-attack.pair";
+  return setUp(filename.c_str());
 }
 
 template <class Table>

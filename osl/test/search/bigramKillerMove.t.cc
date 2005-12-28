@@ -25,7 +25,7 @@ void BigramKillerMoveTest::testAdust()
   const Move m26w(Position(2,3),Position(2,6),ROOK,GOLD,false,WHITE);
   // 先手の飛車が動いたら，後手が26の金を取る
   bigrams.setMove(m68b, m26w);
-  CPPUNIT_ASSERT_EQUAL(m26w, bigrams[m68b]);
+  CPPUNIT_ASSERT_EQUAL(m26w, bigrams[m68b][0]);
 
   MoveVector moves;
   NumEffectState state(CsaString(

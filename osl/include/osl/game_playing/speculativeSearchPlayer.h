@@ -23,15 +23,21 @@ namespace osl
       boost::scoped_ptr<SpeculativeThread> speculative_thread1;
       boost::shared_ptr<GameState> previous_state;
       Player my_turn;
+      int max_threads;
     public:
       /** 所有権移転 */
-      SpeculativeSearchPlayer(Player my_turn, SearchPlayer *);
+      SpeculativeSearchPlayer(Player my_turn, SearchPlayer *, 
+			      int max_threads=1);
       ~SpeculativeSearchPlayer();
       ComputerPlayer* clone() const;
 
       void pushMove(Move m);
       void popMove();
       bool stopSearchNow();
+      void setMaxThreads(int new_max_threads)
+      {
+	max_threads = new_max_threads;
+      }
 
       const Move selectBestMove(const GameState&, int seconds, int byoyomi);
     };

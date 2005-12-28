@@ -1,6 +1,7 @@
 /* check.cc
  */
 #include "osl/category/check.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/move_action/safeFilter.h"
 
 namespace osl

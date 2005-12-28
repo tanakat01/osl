@@ -122,7 +122,7 @@ attackForProof(const HashKey& key,
 
   /* See if we have immediate checkmate */
   Move check_move;
-  if (ImmediateCheckmate::hasCheckmateDrop<P>(state, check_move))
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state, check_move))
   {
     NtesukiMove ntesuki_move(check_move);
     ntesuki_move.setCheck();

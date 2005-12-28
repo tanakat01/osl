@@ -5,6 +5,7 @@
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/bigramKillerMove.h"
+#include "osl/search/historyTable.h"
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
@@ -36,9 +37,10 @@ namespace osl
       KillerMoveTable killer_moves;
       BigramKillerMove bigram_killers;
       int root_depth;
-    protected:
-      RepetitionCounter repetition_counter;
       RecordStack record_stack;
+    protected:
+      HistoryTable history_table;
+      RepetitionCounter repetition_counter;
       /**
        * 値によっては探索中止
        */
@@ -66,8 +68,30 @@ namespace osl
        * this->state は探索終了後も保存されるが，探索中に exception が起こると
        * 破壊されている
        */
-      virtual void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
+      virtual void setState(const NumEffectState& s);
       void setHistory(const MoveStack& h);
+      bool hasLastRecord(unsigned int n=0) const
+      {
+	return record_stack.hasLastRecord(n);
+      }
+      SimpleHashRecord** lastRecordPtr(unsigned int n=0) 
+      {
+	return record_stack.lastRecordPtr(n); 
+      }
+      SimpleHashRecord* lastRecord(unsigned int n=0) 
+      {
+	return *lastRecordPtr(n); 
+      }
+      SimpleHashRecord *rootRecord()
+      {
+	assert(! record_stack.empty());
+	return *record_stack.lastRecordPtr(record_stack.size()-1);
+      }
+      void setRootRecord(SimpleHashRecord *root)
+      {
+	assert(! record_stack.empty());
+	*record_stack.lastRecordPtr(record_stack.size()-1) = root; 
+      }
 
       // killer move
       void setKillerMove(Move best_move)
@@ -92,15 +116,16 @@ namespace osl
       void getKillerMoves(MoveVector& moves) const
       {
 	getBigramKillerMoves(moves);	
-	const Move killer_move = killer_moves[curDepth()];
-	if ((! killer_move.isInvalid())
-	    && current_state.isAlmostValidMove<false>(killer_move))
-	  moves.push_back(killer_move);
+	killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
 	return bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
+      const HistoryTable& historyTable() const
+      {
+	return history_table;
+      }
       
       // doUndo
       void pushPass()
@@ -187,6 +212,7 @@ namespace osl
       }
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
       const MoveStack& history() const { return move_history; }
+      const RecordStack& recordHistory() const { return record_stack; }
       const PathEncoding& path() const { return current_path; }
       const NumEffectState& state() const { return current_state; }
       const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
@@ -281,7 +307,14 @@ namespace osl
       SearchState(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState();
 
-      void setState(const NumEffectState& s, SimpleHashRecord **parent_record=0);
+      void setState(const NumEffectState& s);
+      void setKillerMove(Move best_move)
+      {
+	if (best_move.isPass())
+	  return;
+	history_table.setMove(curLimit(), best_move);
+	SearchStateCore::setKillerMove(best_move);
+      }
       
       int curLimit() const { return cur_limit; }
 

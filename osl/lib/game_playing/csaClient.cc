@@ -80,8 +80,16 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
   {
-    os << "%TORYO\n";
-    logger->resign(state->state().getTurn());
+    if (best_move == Move::DeclareWin())
+    {
+      os << "%KACHI\n";
+      logger->endByDeclaration(state->state().getTurn());
+    }
+    else
+    {
+      os << "%TORYO\n";
+      logger->resign(state->state().getTurn());
+    }
     throw EndGame();
   }
 

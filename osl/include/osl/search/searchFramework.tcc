@@ -11,7 +11,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/quiescenceWindow.h"
 #include "osl/search/quiescenceWindow.tcc"
-#include "osl/checkmate/immediateCheckmate.tcc"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/category/categoryListUtil.h"
@@ -264,7 +264,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     record_if_unavailable.reset(new SimpleHashRecord());
     record = record_if_unavailable.get(); // memorize してはいけない
   }
-  const SimpleHashRecord *parent = record_stack.lastRecord(1);
+  assert(hasLastRecord(1));
+  const SimpleHashRecord *parent = lastRecord(1);
   SearchMove best_move_in_table;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
@@ -528,7 +529,7 @@ checkmate_done:
   // カテゴリを順に試す
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
-				    record, curDepth());
+				    record, curDepth(), &historyTable());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
       record->prepareGenerate(curLimit(), ReSearchLimitMargin);
@@ -590,15 +591,7 @@ register_table:
 move_generation_failure:
   // 手を生成できなかった
   // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
-  if (record->threatmate().maybeThreatmate(P))
-  {
-    // 詰めろがかかっているのに手生成失敗 -> 詰めろかなあ
-    max_val = FixedEval::threatmatePenalty(P) + eval.value();
-  }
-  else
-  {
-    max_val = quiescenceValue<P,Policy>(policy);
-  }
+  max_val = quiescenceValue<P,Policy>(policy);
   if (record_memorize)
   {
     // TODO: 取り合いの指手も登録しておくと次のiterationで得?

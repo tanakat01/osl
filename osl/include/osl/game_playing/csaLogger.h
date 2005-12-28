@@ -38,6 +38,7 @@ namespace osl
       void inputError(const char *);
       void breakGame();
       void endByRepetition(const Sennichite&);
+      void endByDeclaration(Player declarer);
     private:
       void writeLine(const char *line);
       void writeWinner(Player winner);

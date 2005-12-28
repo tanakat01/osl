@@ -84,7 +84,8 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMove(int limit, const RealTime& timer)
 {
-  if (! timer.isNegative())
+  const bool use_timer = ! timer.isNegative();
+  if (use_timer)
   {
     this->timer = timer;
     memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
@@ -98,7 +99,7 @@ computeBestMove(int limit, const RealTime& timer)
     best_move = computeBestMoveOfPlayer<BLACK>(limit);
   else
     best_move = computeBestMoveOfPlayer<WHITE>(limit);
-  if (! timer.isNegative())
+  if (use_timer)
     memory_tester.resetTimeOut();
   return best_move;
 }
@@ -213,8 +214,9 @@ computeBestMoveOfPlayer(int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
-  // 探索はこの関数を抜けた時には終わっているのでアドレスを渡しても平気
-  memory_tester.setState(memory_tester.state(), &record); 
+  assert(memory_tester.rootRecord() == 0
+	 || memory_tester.rootRecord() == record);
+  memory_tester.setRootRecord(record);
 
   // まずテーブルを牽く
   SearchMove best_move_in_table;
@@ -241,7 +243,8 @@ computeBestMoveOfPlayer(int limit)
   while (true)
   {
     const category::CategoryEnv env(&memory_tester.state(), limit, 
-				    &memory_tester.history(), record);
+				    &memory_tester.history(), record, 0,
+				    &memory_tester.historyTable());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
       break;
@@ -357,12 +360,24 @@ computeBestMoveOfPlayer(int limit)
     }
   }
   // 取り合いの最善手を登録
-  memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
-					    base_t::winThreshold(P));
+  const int qvalue
+    = memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
+						base_t::winThreshold(P));
+  if (higher_moves.empty())
+  {
+    const int safe_threshold 
+      = qvalue + Eval::captureValue(newPtypeO(P,PAWN))*2 - eval::delta(P);
+    if (EvalTraits<P>::betterThan(threshold, safe_threshold))
+    {
+      threshold = safe_threshold;
+      currentVal = base_t::minusInfty(P);
+      threshold = EvalTraits<P>::max(threshold, currentVal+eval::delta(P));
+    }
+  }
   if (record->qrecord.bestMove().isNormal())
   {
     const MoveLogProb quiescence_move(record->qrecord.bestMove(),
-				      Probabilities::KillerMove);
+				      Probabilities::KillerMove-1);
     move_set.assignIfBetter(quiescence_move);
   }
   // すべての手を試す
@@ -656,12 +671,24 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   if ((! memory_tester.timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 
-  val = memory_tester.template nullWindowSearch<P>(threshold, move, limit);
+  // adjusted_move: logp を history table で補正したもの
+  SearchMove adjusted_move = move;
+  const int history_logp = memory_tester.historyTable().logp(move.getMove());
+  if (history_logp < move.getLogProb())
+    adjusted_move = SearchMove(MoveLogProb(move.getMove(), history_logp),
+			       move.record);
+  val = memory_tester.template nullWindowSearch<P>(threshold, adjusted_move,
+						   limit);
+  move.record = adjusted_move.record;
+  
   if (eval::betterThan(P, val,max_value))
   {
     max_value = val;
     if (eval::betterThan(P, val,threshold))
+    {
+      memory_tester.setKillerMove(move.getMove());
       return true;
+    }
     // fall thru
   }
   return false;

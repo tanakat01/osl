@@ -1,6 +1,7 @@
 /* gold.cc
  */
 #include "osl/category/gold.h"
+#include "osl/category/probTableDefine.h"
 
 namespace osl
 {

@@ -3,6 +3,7 @@
 #include "osl/category/addEffect.h"
 #include "osl/category/probTable.tcc"
 #include "osl/category/moveEvaluation.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/move_generator/addEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/moveAdaptor.h"

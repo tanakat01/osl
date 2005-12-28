@@ -1,8 +1,5 @@
 #include "mtdfdebug.h"
 #include "problems.h"
-#ifdef __APPLE__
-#  include "osl/search/mtdf.tcc"
-#endif
 #include "osl/search/searchRecorder.h"
 #include "osl/record/csaString.h"
 #include "osl/category/fWMoveGen.h"
@@ -81,17 +78,17 @@ void MtdfTest::testProblems(SearchRecorder& recorder,
 {
   for (int i=0; i<numProblems; ++i)
   {
-    HashEffectState eState((CsaString(problems[i].state).getInitialState()));
+    HashEffectState state((CsaString(problems[i].state).getInitialState()));
     SimpleHashTable nullTable(0,0,verbose());
     Mtdf::checkmate_t checkmate;
-    Mtdf mtdf_searcher(eState, checkmate, nullTable, recorder);
+    Mtdf mtdf_searcher(state, checkmate, nullTable, recorder);
 
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
-    recorder.stream() << eState;
+    recorder.stream() << state;
     mtdf_searcher.setInitialGuess();
 
-    const Move bestMove = mtdf_searcher.computeBestMove(depth);
-    CPPUNIT_ASSERT(problems[i].acceptable(bestMove));
+    const Move best_move = mtdf_searcher.computeBestMove(depth);
+    CPPUNIT_ASSERT(problems[i].acceptable(best_move));
   }
 }
 

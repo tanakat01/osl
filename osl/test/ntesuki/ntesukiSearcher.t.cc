@@ -20,7 +20,9 @@ class dfpnNtesukiTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesuki0);
 
   CPPUNIT_TEST(test0tesuki1);
+#if 0
   CPPUNIT_TEST(test1tesuki1);
+#endif
 
   CPPUNIT_TEST(testRecognizeAttackBack0);
   CPPUNIT_TEST(testRecognizeAttackBack1);

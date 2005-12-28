@@ -26,7 +26,8 @@ namespace osl
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
       progress_t current_progress;
-      int pawn_on_stand[2];
+      CArray<int,2> pawn_on_stand;
+      CArray<int,2> pawns;
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
@@ -34,6 +35,17 @@ namespace osl
       {
 	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
 	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
+	pawns[playerToIndex(BLACK)] = 0;
+	pawns[playerToIndex(WHITE)] = 0;
+	for (int i = PtypeTraits<PAWN>::indexMin;
+	     i < PtypeTraits<PAWN>::indexLimit; i++)
+	{
+	  const Piece pawn = state.getPieceOf(i);
+	  if (pawn.owner() == BLACK)
+	    pawns[playerToIndex(BLACK)]++;
+	  else
+	    pawns[playerToIndex(WHITE)]++;
+	}
       }
 
       static bool initialized() 
@@ -44,6 +56,10 @@ namespace osl
       {
 	return opening_eval_t::setUp(filename);
       }
+      static bool setUp()
+      {
+	return opening_eval_t::setUp();
+      }
 
       /** roundup は 2^n であること */
       static const int ROUND_UP = 64;
@@ -51,7 +67,8 @@ namespace osl
 			      Progress16 progress16,
 			      Progress16 black,
 			      Progress16 white,
-			      int black_pawn, int white_pawn)
+			      int black_pawn, int white_pawn,
+			      int black_pawn_total = 0, int white_pawn_total = 0)
       {
 	assert(progress16.isValid());
 	assert(black.isValid());
@@ -78,6 +95,10 @@ namespace osl
 	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) *
 	    (white_pawn - 1) * progress16.value() / 32;
 	}
+	if (black_pawn == 0 && black_pawn_total < white_pawn_total)
+	  result -= Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) / 2;
+	if (white_pawn == 0 && white_pawn_total < black_pawn_total)
+	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) / 2;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
@@ -90,7 +111,8 @@ namespace osl
 	return composeValue(opening_eval.value(), endgame_eval.value(), 
 			    progress16(), current_progress.progress16(BLACK),
 			    current_progress.progress16(WHITE),
-			    pawn_on_stand[playerToIndex(BLACK)], pawn_on_stand[playerToIndex(WHITE)]);
+			    pawn_on_stand[playerToIndex(BLACK)], pawn_on_stand[playerToIndex(WHITE)],
+			    pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)]);
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
@@ -125,6 +147,9 @@ namespace osl
 	if (unpromote(victim.ptype()) == PAWN)
 	{
 	  pawn_on_stand[playerToIndex(state.getTurn())]++;
+	  pawns[playerToIndex(state.getTurn())]++;
+	  pawns[playerToIndex(alt(state.getTurn()))]--;
+	  assert(pawns[playerToIndex(BLACK)] + pawns[playerToIndex(WHITE)] == 18);
 	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}

@@ -3,6 +3,7 @@
 #include "osl/category/escape.h"
 #include "osl/category/probTable.tcc"
 #include "osl/category/moveEvaluation.h"
+#include "osl/category/probTableDefine.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/escape.h"
 #include "osl/move_classifier/moveAdaptor.h"

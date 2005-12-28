@@ -1,6 +1,7 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/searchMove.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/eval/evalTraits.h"
 #include <algorithm>
 #include <iostream>
 
@@ -34,15 +35,8 @@ namespace osl
     template <Player P>
     struct SearchValueCompare
     {
-      static bool preferLess() { return P == WHITE; }
       const int default_value;
       explicit SearchValueCompare(int d) : default_value(d) {}
-      static int better(int l, int r)
-      {
-	if (preferLess())
-	  return (l < r) ? l : r;
-	return (l < r) ? r : l;
-      }
       int value(const SearchMove& move) const
       {
 	const SimpleHashRecord *record = move.record;
@@ -52,19 +46,21 @@ namespace osl
 	{
 	  const int upper = record->upperBound();
 	  if (record->hasLowerBound(0))
-	    return better(upper, record->lowerBound());
+	    return EvalTraits<P>::max(upper, record->lowerBound());
 	  return upper;
 	}
 	return (record->hasLowerBound(0) ? record->lowerBound() : default_value);
       }
       bool operator()(const SearchMove *l, const SearchMove *r) const
       {
+	if (l->record == 0 && r->record == 0)
+	{
+	  if (l->getLogProb() != r->getLogProb())
+	    return l->getLogProb() < r->getLogProb();
+	}
 	const int l_value = value(*l);
 	const int r_value = value(*r);
-	if (preferLess())
-	  return l_value < r_value;
-	else
-	  return l_value > r_value;
+	return EvalTraits<P>::betterThan(l_value, r_value);
       }
     };
 

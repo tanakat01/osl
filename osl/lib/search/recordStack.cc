@@ -2,10 +2,9 @@
  */
 #include "osl/search/recordStack.h"
 
-osl::search::SimpleHashRecord * osl::search::RecordStack::null_record=0;
-
 osl::search::
-RecordStack::RecordStack() 
+RecordStack::RecordStack()
+  : root_record(0)
 {
   clear();
 }
@@ -13,7 +12,8 @@ RecordStack::RecordStack()
 void osl::search::
 RecordStack::clear()
 {
-  push(&null_record); 
+  data.clear();
+  push(&root_record); 
 }
 
 /* ------------------------------------------------------------------------- */
