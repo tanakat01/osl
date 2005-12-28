@@ -1,3 +1,2 @@
-
-SUBDIRS = . lib
+SUBDIRS = . lib sample
 

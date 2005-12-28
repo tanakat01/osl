@@ -46,7 +46,17 @@ AC_FUNC_STAT
 AC_CHECK_FUNCS([alarm floor getpagesize gettimeofday memset munmap setenv sqrt])
 
 AC_CONFIG_FILES([Makefile
-                 lib/Makefile ])
+                 lib/Makefile
+                 sample/Makefile
+                 sample/category/Makefile
+                 sample/performance/Makefile
+                 sample/eval/Makefile
+                 sample/eval/ppair/Makefile
+                 sample/debug/Makefile
+                 sample/opening/Makefile
+                 sample/record/Makefile
+                 sample/progress/Makefile
+                 sample/quiescence/Makefile])
 #AC_CONFIG_FILES([Makefile
 #                 doc/Makefile
 #                 lib/Makefile
