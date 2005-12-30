@@ -3,15 +3,18 @@
 
 AC_PREREQ(2.59)
 AC_INIT(osl, 0.2.0)
+AC_CONFIG_AUX_DIR(config)
+AC_CONFIG_MACRO_DIR(config)
 AC_CONFIG_SRCDIR([lib/centering3x3.cc])
 #AC_CONFIG_HEADER([config.h])
 AM_INIT_AUTOMAKE([subdir-objects])
 
 # Checks for programs.
 AC_PROG_CXX
-AC_PROG_CC
 AC_PROG_LN_S
-AC_PROG_RANLIB
+
+# libtool
+AC_PROG_LIBTOOL
 
 # Checks for libraries.
 # FIXME: Replace `main' with a function in `-lcppunit':
@@ -20,8 +23,6 @@ AC_PROG_RANLIB
 AC_CHECK_LIB([m], [main])
 # FIXME: Replace `main' with a function in `-lboost_thread':
 AC_CHECK_LIB([boost_thread], [main])
-# FIXME: Replace `main' with a function in `-losl':
-#AC_CHECK_LIB([osl], [main])
 
 # Checks for header files.
 AC_HEADER_STDC
@@ -45,6 +46,8 @@ AC_TYPE_SIGNAL
 AC_FUNC_STAT
 AC_CHECK_FUNCS([alarm floor getpagesize gettimeofday memset munmap setenv sqrt])
 
+ACX_PTHREAD
+
 AC_CONFIG_FILES([Makefile
                  lib/Makefile
                  sample/Makefile
@@ -57,11 +60,4 @@ AC_CONFIG_FILES([Makefile
                  sample/record/Makefile
                  sample/progress/Makefile
                  sample/quiescence/Makefile])
-#AC_CONFIG_FILES([Makefile
-#                 doc/Makefile
-#                 lib/Makefile
-#                 lib/third_party/tcmalloc/Makefile
-#                 release/Makefile
-#                 sample/Makefile
-#                 test/Makefile])
 AC_OUTPUT

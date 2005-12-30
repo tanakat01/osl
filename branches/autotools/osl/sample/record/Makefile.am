@@ -1,5 +1,5 @@
 bin_PROGRAMS = check-kisen
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 check_kisen_SOURCES = check-kisen.cc
 

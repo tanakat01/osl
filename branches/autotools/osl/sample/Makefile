@@ -34,13 +34,16 @@ POST_INSTALL = :
 NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
+build_triplet = i686-pc-linux-gnu
+host_triplet = i686-pc-linux-gnu
 bin_PROGRAMS = checkstat$(EXEEXT) fixed-checkmate$(EXEEXT) \
 	random_play$(EXEEXT) legal_moves$(EXEEXT) showRecord$(EXEEXT) \
 	show_repetition$(EXEEXT)
 subdir = sample
 DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/configure.in
+am__aclocal_m4_deps = $(top_srcdir)/config/acx_pthread.m4 \
+	$(top_srcdir)/acinclude.m4 $(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
@@ -51,35 +54,38 @@ PROGRAMS = $(bin_PROGRAMS)
 am_checkstat_OBJECTS = checkstat.$(OBJEXT)
 checkstat_OBJECTS = $(am_checkstat_OBJECTS)
 checkstat_LDADD = $(LDADD)
-checkstat_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+checkstat_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 am_fixed_checkmate_OBJECTS = fixed-checkmate.$(OBJEXT)
 fixed_checkmate_OBJECTS = $(am_fixed_checkmate_OBJECTS)
 fixed_checkmate_LDADD = $(LDADD)
-fixed_checkmate_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+fixed_checkmate_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 am_legal_moves_OBJECTS = legal_moves.$(OBJEXT)
 legal_moves_OBJECTS = $(am_legal_moves_OBJECTS)
 legal_moves_LDADD = $(LDADD)
-legal_moves_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+legal_moves_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 am_random_play_OBJECTS = random_play.$(OBJEXT)
 random_play_OBJECTS = $(am_random_play_OBJECTS)
 random_play_LDADD = $(LDADD)
-random_play_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+random_play_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 am_showRecord_OBJECTS = showRecord.$(OBJEXT)
 showRecord_OBJECTS = $(am_showRecord_OBJECTS)
 showRecord_LDADD = $(LDADD)
-showRecord_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+showRecord_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 am_show_repetition_OBJECTS = show_repetition.$(OBJEXT)
 show_repetition_OBJECTS = $(am_show_repetition_OBJECTS)
 show_repetition_LDADD = $(LDADD)
-show_repetition_DEPENDENCIES = $(top_srcdir)/lib/libosl.a
+show_repetition_DEPENDENCIES = $(top_builddir)/lib/libosl.la
 DEFAULT_INCLUDES = -I. -I$(srcdir)
-depcomp = $(SHELL) $(top_srcdir)/depcomp
+depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
+LTCXXCOMPILE = $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) \
+	$(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) \
+	$(AM_CXXFLAGS) $(CXXFLAGS)
 CXXLD = $(CXX)
-CXXLINK = $(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) \
-	-o $@
+CXXLINK = $(LIBTOOL) --tag=CXX --mode=link $(CXXLD) $(AM_CXXFLAGS) \
+	$(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 SOURCES = $(checkstat_SOURCES) $(fixed_checkmate_SOURCES) \
 	$(legal_moves_SOURCES) $(random_play_SOURCES) \
 	$(showRecord_SOURCES) $(show_repetition_SOURCES)
@@ -96,30 +102,35 @@ ETAGS = etags
 CTAGS = ctags
 DIST_SUBDIRS = $(SUBDIRS)
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
-ACLOCAL = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run aclocal-1.9
+ACLOCAL = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run aclocal-1.9
 AMDEP_FALSE = #
 AMDEP_TRUE = 
-AMTAR = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run tar
-AUTOCONF = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run autoconf
-AUTOHEADER = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run autoheader
-AUTOMAKE = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run automake-1.9
+AMTAR = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run tar
+AR = ar
+AUTOCONF = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run autoconf
+AUTOHEADER = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run autoheader
+AUTOMAKE = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run automake-1.9
 AWK = gawk
 CC = gcc
 CCDEPMODE = depmode=gcc3
 CFLAGS = -g -O2
 CPP = gcc -E
 CPPFLAGS = 
-CXX = g++-3.4
+CXX = g++
+CXXCPP = g++ -E
 CXXDEPMODE = depmode=gcc3
 CXXFLAGS = -g -O2
 CYGPATH_W = echo
-DEFS = -DPACKAGE_NAME=\"osl\" -DPACKAGE_TARNAME=\"osl\" -DPACKAGE_VERSION=\"0.2.0\" -DPACKAGE_STRING=\"osl\ 0.2.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE=\"osl\" -DVERSION=\"0.2.0\" -DHAVE_LIBM=1 -DHAVE_LIBBOOST_THREAD=1 -DSTDC_HEADERS=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_MEMORY_H=1 -DHAVE_STRINGS_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_UNISTD_H=1 -DHAVE_FCNTL_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDDEF_H=1 -DHAVE_STDINT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE__BOOL=1 -DHAVE_STDBOOL_H=1 -DTIME_WITH_SYS_TIME=1 -DHAVE_STDLIB_H=1 -DHAVE_MALLOC=1 -DHAVE_STDLIB_H=1 -DHAVE_UNISTD_H=1 -DHAVE_GETPAGESIZE=1 -DHAVE_MMAP=1 -DHAVE_STDLIB_H=1 -DHAVE_REALLOC=1 -DRETSIGTYPE=void -DLSTAT_FOLLOWS_SLASHED_SYMLINK=1 -DHAVE_ALARM=1 -DHAVE_FLOOR=1 -DHAVE_GETPAGESIZE=1 -DHAVE_GETTIMEOFDAY=1 -DHAVE_MEMSET=1 -DHAVE_MUNMAP=1 -DHAVE_SETENV=1 -DHAVE_SQRT=1 
+DEFS = -DPACKAGE_NAME=\"osl\" -DPACKAGE_TARNAME=\"osl\" -DPACKAGE_VERSION=\"0.2.0\" -DPACKAGE_STRING=\"osl\ 0.2.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE=\"osl\" -DVERSION=\"0.2.0\" -DSTDC_HEADERS=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_MEMORY_H=1 -DHAVE_STRINGS_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_UNISTD_H=1 -DHAVE_DLFCN_H=1 -DHAVE_LIBM=1 -DHAVE_LIBBOOST_THREAD=1 -DSTDC_HEADERS=1 -DHAVE_FCNTL_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDDEF_H=1 -DHAVE_STDINT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE__BOOL=1 -DHAVE_STDBOOL_H=1 -DTIME_WITH_SYS_TIME=1 -DHAVE_STDLIB_H=1 -DHAVE_MALLOC=1 -DHAVE_STDLIB_H=1 -DHAVE_UNISTD_H=1 -DHAVE_GETPAGESIZE=1 -DHAVE_MMAP=1 -DHAVE_STDLIB_H=1 -DHAVE_REALLOC=1 -DRETSIGTYPE=void -DLSTAT_FOLLOWS_SLASHED_SYMLINK=1 -DHAVE_ALARM=1 -DHAVE_FLOOR=1 -DHAVE_GETPAGESIZE=1 -DHAVE_GETTIMEOFDAY=1 -DHAVE_MEMSET=1 -DHAVE_MUNMAP=1 -DHAVE_SETENV=1 -DHAVE_SQRT=1 -DHAVE_PTHREAD=1 
 DEPDIR = .deps
+ECHO = echo
 ECHO_C = 
 ECHO_N = -n
 ECHO_T = 
 EGREP = grep -E
 EXEEXT = 
+F77 = 
+FFLAGS = 
 INSTALL_DATA = ${INSTALL} -m 644
 INSTALL_PROGRAM = ${INSTALL}
 INSTALL_SCRIPT = ${INSTALL}
@@ -127,9 +138,10 @@ INSTALL_STRIP_PROGRAM = ${SHELL} $(install_sh) -c -s
 LDFLAGS = 
 LIBOBJS = 
 LIBS = -lboost_thread -lm 
+LIBTOOL = $(SHELL) $(top_builddir)/libtool
 LN_S = ln -s
 LTLIBOBJS = 
-MAKEINFO = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run makeinfo
+MAKEINFO = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run makeinfo
 OBJEXT = o
 PACKAGE = osl
 PACKAGE_BUGREPORT = 
@@ -138,15 +150,21 @@ PACKAGE_STRING = osl 0.2.0
 PACKAGE_TARNAME = osl
 PACKAGE_VERSION = 0.2.0
 PATH_SEPARATOR = :
+PTHREAD_CC = gcc
+PTHREAD_CFLAGS = 
+PTHREAD_LIBS = 
 RANLIB = ranlib
 SET_MAKE = 
 SHELL = /bin/sh
-STRIP = 
+STRIP = strip
 VERSION = 0.2.0
+ac_ct_AR = ar
 ac_ct_CC = gcc
-ac_ct_CXX = 
+ac_ct_CXX = g++
+ac_ct_F77 = 
 ac_ct_RANLIB = ranlib
-ac_ct_STRIP = 
+ac_ct_STRIP = strip
+acx_pthread_config = 
 am__fastdepCC_FALSE = #
 am__fastdepCC_TRUE = 
 am__fastdepCXX_FALSE = #
@@ -157,13 +175,21 @@ am__quote =
 am__tar = ${AMTAR} chof - "$$tardir"
 am__untar = ${AMTAR} xf -
 bindir = ${exec_prefix}/bin
+build = i686-pc-linux-gnu
 build_alias = 
+build_cpu = i686
+build_os = linux-gnu
+build_vendor = pc
 datadir = ${prefix}/share
 exec_prefix = ${prefix}
+host = i686-pc-linux-gnu
 host_alias = 
+host_cpu = i686
+host_os = linux-gnu
+host_vendor = pc
 includedir = ${prefix}/include
 infodir = ${prefix}/info
-install_sh = /home/daigo/cprojects/gpsshogi/osl-autotools/install-sh
+install_sh = /home/daigo/cprojects/gpsshogi/osl-autotools/config/install-sh
 libdir = ${exec_prefix}/lib
 libexecdir = ${exec_prefix}/libexec
 localstatedir = ${prefix}/var
@@ -177,7 +203,7 @@ sharedstatedir = ${prefix}/com
 sysconfdir = ${prefix}/etc
 target_alias = 
 SUBDIRS = . category performance eval debug opening progress quiescence record
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 checkstat_SOURCES = checkstat.cc
 fixed_checkmate_SOURCES = fixed-checkmate.cc
 random_play_SOURCES = random_play.cc
@@ -187,7 +213,7 @@ show_repetition_SOURCES = show_repetition.cc
 all: all-recursive
 
 .SUFFIXES:
-.SUFFIXES: .cc .o .obj
+.SUFFIXES: .cc .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -223,10 +249,11 @@ install-binPROGRAMS: $(bin_PROGRAMS)
 	@list='$(bin_PROGRAMS)'; for p in $$list; do \
 	  p1=`echo $$p|sed 's/$(EXEEXT)$$//'`; \
 	  if test -f $$p \
+	     || test -f $$p1 \
 	  ; then \
 	    f=`echo "$$p1" | sed 's,^.*/,,;$(transform);s/$$/$(EXEEXT)/'`; \
-	   echo " $(INSTALL_PROGRAM_ENV) $(binPROGRAMS_INSTALL) '$$p' '$(DESTDIR)$(bindir)/$$f'"; \
-	   $(INSTALL_PROGRAM_ENV) $(binPROGRAMS_INSTALL) "$$p" "$(DESTDIR)$(bindir)/$$f" || exit 1; \
+	   echo " $(INSTALL_PROGRAM_ENV) $(LIBTOOL) --mode=install $(binPROGRAMS_INSTALL) '$$p' '$(DESTDIR)$(bindir)/$$f'"; \
+	   $(INSTALL_PROGRAM_ENV) $(LIBTOOL) --mode=install $(binPROGRAMS_INSTALL) "$$p" "$(DESTDIR)$(bindir)/$$f" || exit 1; \
 	  else :; fi; \
 	done
 
@@ -239,7 +266,11 @@ uninstall-binPROGRAMS:
 	done
 
 clean-binPROGRAMS:
-	-test -z "$(bin_PROGRAMS)" || rm -f $(bin_PROGRAMS)
+	@list='$(bin_PROGRAMS)'; for p in $$list; do \
+	  f=`echo $$p|sed 's/$(EXEEXT)$$//'`; \
+	  echo " rm -f $$p $$f"; \
+	  rm -f $$p $$f ; \
+	done
 checkstat$(EXEEXT): $(checkstat_OBJECTS) $(checkstat_DEPENDENCIES) 
 	@rm -f checkstat$(EXEEXT)
 	$(CXXLINK) $(checkstat_LDFLAGS) $(checkstat_OBJECTS) $(checkstat_LDADD) $(LIBS)
@@ -287,6 +318,23 @@ include ./$(DEPDIR)/show_repetition.Po
 #	source='$<' object='$@' libtool=no \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
 #	$(CXXCOMPILE) -c -o $@ `$(CYGPATH_W) '$<'`
+
+.cc.lo:
+	depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.lo$$||'`; \
+	if $(LTCXXCOMPILE) -MT $@ -MD -MP -MF "$$depbase.Tpo" -c -o $@ $<; \
+	then mv -f "$$depbase.Tpo" "$$depbase.Plo"; else rm -f "$$depbase.Tpo"; exit 1; fi
+#	source='$<' object='$@' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LTCXXCOMPILE) -c -o $@ $<
+
+mostlyclean-libtool:
+	-rm -f *.lo
+
+clean-libtool:
+	-rm -rf .libs _libs
+
+distclean-libtool:
+	-rm -f libtool
 uninstall-info-am:
 
 # This directory's subdirectories are mostly independent; you can cd
@@ -497,13 +545,13 @@ maintainer-clean-generic:
 	@echo "it deletes files that may require special tools to rebuild."
 clean: clean-recursive
 
-clean-am: clean-binPROGRAMS clean-generic mostlyclean-am
+clean-am: clean-binPROGRAMS clean-generic clean-libtool mostlyclean-am
 
 distclean: distclean-recursive
 	-rm -rf ./$(DEPDIR)
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
-	distclean-tags
+	distclean-libtool distclean-tags
 
 dvi: dvi-recursive
 
@@ -532,7 +580,8 @@ maintainer-clean-am: distclean-am maintainer-clean-generic
 
 mostlyclean: mostlyclean-recursive
 
-mostlyclean-am: mostlyclean-compile mostlyclean-generic
+mostlyclean-am: mostlyclean-compile mostlyclean-generic \
+	mostlyclean-libtool
 
 pdf: pdf-recursive
 
@@ -547,8 +596,9 @@ uninstall-am: uninstall-binPROGRAMS uninstall-info-am
 uninstall-info: uninstall-info-recursive
 
 .PHONY: $(RECURSIVE_TARGETS) CTAGS GTAGS all all-am check check-am \
-	clean clean-binPROGRAMS clean-generic clean-recursive ctags \
-	ctags-recursive distclean distclean-compile distclean-generic \
+	clean clean-binPROGRAMS clean-generic clean-libtool \
+	clean-recursive ctags ctags-recursive distclean \
+	distclean-compile distclean-generic distclean-libtool \
 	distclean-recursive distclean-tags distdir dvi dvi-am html \
 	html-am info info-am install install-am install-binPROGRAMS \
 	install-data install-data-am install-exec install-exec-am \
@@ -556,8 +606,8 @@ uninstall-info: uninstall-info-recursive
 	installcheck installcheck-am installdirs installdirs-am \
 	maintainer-clean maintainer-clean-generic \
 	maintainer-clean-recursive mostlyclean mostlyclean-compile \
-	mostlyclean-generic mostlyclean-recursive pdf pdf-am ps ps-am \
-	tags tags-recursive uninstall uninstall-am \
+	mostlyclean-generic mostlyclean-libtool mostlyclean-recursive \
+	pdf pdf-am ps ps-am tags tags-recursive uninstall uninstall-am \
 	uninstall-binPROGRAMS uninstall-info-am
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.

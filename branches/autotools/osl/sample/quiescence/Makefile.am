@@ -1,5 +1,5 @@
 bin_PROGRAMS = quiescencestat range-vs-nodes
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 quiescencestat_SOURCES = quiescencestat.cc
 range_vs_nodes_SOURCES = range-vs-nodes.cc

@@ -1,6 +1,8 @@
 #!/bin/sh
 
-aclocal \
-&& autoconf \
-&& automake --gnu --add-missing
+set -x
+aclocal -I config 
+libtoolize --force --copy 
+automake --foreign --gnu --add-missing --copy
+autoconf
 
