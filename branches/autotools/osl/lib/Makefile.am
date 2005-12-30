@@ -1,11 +1,11 @@
-lib_LTLIBRARIES = libtcmalloc.la libosl.la  
+lib_LTLIBRARIES = libosl_tcmalloc.la libosl.la  
 AM_CXXFLAGS     = -DOSL_HOME=\"$(top_srcdir)\" -D_REENTRANT $(PTHREAD_CFLAGS)
 
-libtcmalloc_la_LIBADD   = $(PTHREAD_LIBS)
-libtcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
-libtcmalloc_la_LDFLAGS  = $(PTHREAD_CFLAGS)
+libosl_tcmalloc_la_LIBADD   = $(PTHREAD_LIBS)
+libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
+libosl_tcmalloc_la_LDFLAGS  = $(PTHREAD_CFLAGS)
 
-libtcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
+libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_logging.h \
 												third_party/tcmalloc/malloc_hook.cc \
 												third_party/tcmalloc/tcmalloc.cc \
@@ -26,7 +26,7 @@ libtcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_spinlock.h
 												
 
-libosl_la_LIBADD   = libtcmalloc.la
+libosl_la_LIBADD   = libosl_tcmalloc.la
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include  $(AM_CXXFLAGS) 											
 
 libosl_la_SOURCES = boardTable.cc \

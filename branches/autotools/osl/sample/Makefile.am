@@ -1,6 +1,6 @@
 SUBDIRS = . category performance eval debug opening progress quiescence record
 
-bin_PROGRAMS = checkstat fixed-checkmate random_play legal_moves \
+pkglib_PROGRAMS = checkstat fixed-checkmate random_play legal_moves \
 							 showRecord show_repetition 
 LDADD = $(top_builddir)/lib/libosl.la
 
