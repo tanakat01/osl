@@ -1,19 +1,35 @@
-lib_LIBRARIES = libosl.a libtcmalloc.a 
-libosl_a_LIBADD = libtcmalloc.a
-AM_CXXFLAGS = -I$(top_srcdir)/include -D_REENTRANT -DOSL_HOME=\"$(top_srcdir)\"
+lib_LTLIBRARIES = libtcmalloc.la libosl.la  
+AM_CXXFLAGS     = -DOSL_HOME=\"$(top_srcdir)\" -D_REENTRANT $(PTHREAD_CFLAGS)
 
-libtcmalloc_a_CXXFLAGS = -Ithird_party/tcmalloc
-libtcmalloc_a_SOURCES = third_party/tcmalloc/internal_logging.cc \
+libtcmalloc_la_LIBADD   = $(PTHREAD_LIBS)
+libtcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
+libtcmalloc_la_LDFLAGS  = $(PTHREAD_CFLAGS)
+
+libtcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_logging.h \
 												third_party/tcmalloc/malloc_hook.cc \
 												third_party/tcmalloc/tcmalloc.cc \
 												third_party/tcmalloc/malloc_extension.cc \
 												third_party/tcmalloc/system-alloc.cc \
 												third_party/tcmalloc/system-alloc.h \
-												third_party/tcmalloc/stacktrace.cc
-
+												third_party/tcmalloc/stacktrace.cc \
+												third_party/tcmalloc/google/perftools/config.h \
+                        third_party/tcmalloc/google/malloc_hook.h \
+												third_party/tcmalloc/google/malloc_extension.h \
+												third_party/tcmalloc/google/stacktrace.h \
+												third_party/tcmalloc/google/perftools/hash_set.h \
+												third_party/tcmalloc/google/perftools/basictypes.h \
+												third_party/tcmalloc/google/malloc_extension.h \
+												third_party/tcmalloc/base/commandlineflags.h \
+												third_party/tcmalloc/internal_spinlock.h \
+												third_party/tcmalloc/pagemap.h \
+												third_party/tcmalloc/internal_spinlock.h
 												
-libosl_a_SOURCES = boardTable.cc \
+
+libosl_la_LIBADD   = libtcmalloc.la
+libosl_la_CXXFLAGS = -I$(top_srcdir)/include  $(AM_CXXFLAGS) 											
+
+libosl_la_SOURCES = boardTable.cc \
 centering3x3.cc \
 centering5x3.cc \
 direction.cc \
@@ -138,7 +154,6 @@ eval/endgame/attackKing.cc \
 eval/endgame/defenseKing.cc \
 eval/endgame/kingPieceTable.cc \
 eval/pieceEval.cc \
-eval/progressEval.cc \
 eval/ppair/piecePairEvalBase.cc \
 eval/ppair/piecePairPieceTable.cc \
 eval/ppair/piecePairRawTable.cc \
@@ -465,7 +480,6 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
 ../include/osl/eval/evalTraits.h \
 ../include/osl/eval/pieceEval.h \
 ../include/osl/eval/pieceEval.tcc \
-../include/osl/eval/progressEval.h \
 ../include/osl/eval/ppair/piecePairAssert.h \
 ../include/osl/eval/ppair/piecePairEval.h \
 ../include/osl/eval/ppair/piecePairEval.tcc \

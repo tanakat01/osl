@@ -1,5 +1,5 @@
 bin_PROGRAMS = generate generatorstat make_move
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 generate_SOURCES = generate.cc
 generatorstat_SOURCES = generatorstat.cc

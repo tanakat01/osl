@@ -2,7 +2,7 @@ SUBDIRS = . category performance eval debug opening progress quiescence record
 
 bin_PROGRAMS = checkstat fixed-checkmate random_play legal_moves \
 							 showRecord show_repetition 
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 checkstat_SOURCES = checkstat.cc
 fixed_checkmate_SOURCES = fixed-checkmate.cc

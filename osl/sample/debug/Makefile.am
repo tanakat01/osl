@@ -1,5 +1,5 @@
 bin_PROGRAMS = printPdp printPosition printMove printPiece printPtypeO 
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 printPdp_SOURCES = printPdp.cc
 printPosition_SOURCES = printPosition.cc

@@ -1,5 +1,5 @@
 bin_PROGRAMS = pairdiff pairedit pairstat
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 pairdiff_SOURCES = pairdiff.cc
 pairedit_SOURCES = pairedit.cc

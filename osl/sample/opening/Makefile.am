@@ -1,5 +1,5 @@
 bin_PROGRAMS = convert showOpening opening-validator
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 convert_SOURCES = convert.cc openingBookConverter.cc openingBookConverter.h
 showOpening_SOURCES = showOpening.cc

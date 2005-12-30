@@ -1,5 +1,5 @@
 bin_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf
-LDADD = $(top_srcdir)/lib/libosl.a
+LDADD = $(top_builddir)/lib/libosl.la
 
 generatorPerf_SOURCES = generatorPerf.cc
 checkHashPerf_SOURCES = checkHashPerf.cc

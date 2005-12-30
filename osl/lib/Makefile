@@ -35,11 +35,14 @@ POST_INSTALL = :
 NORMAL_UNINSTALL = :
 PRE_UNINSTALL = :
 POST_UNINSTALL = :
+build_triplet = i686-pc-linux-gnu
+host_triplet = i686-pc-linux-gnu
 subdir = lib
 DIST_COMMON = $(nobase_include_HEADERS) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
-am__aclocal_m4_deps = $(top_srcdir)/configure.in
+am__aclocal_m4_deps = $(top_srcdir)/config/acx_pthread.m4 \
+	$(top_srcdir)/acinclude.m4 $(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
@@ -51,267 +54,298 @@ am__vpath_adj = case $$p in \
   esac;
 am__strip_dir = `echo $$p | sed -e 's|^.*/||'`;
 am__installdirs = "$(DESTDIR)$(libdir)" "$(DESTDIR)$(includedir)"
-libLIBRARIES_INSTALL = $(INSTALL_DATA)
-LIBRARIES = $(lib_LIBRARIES)
-AR = ar
-ARFLAGS = cru
-libosl_a_AR = $(AR) $(ARFLAGS)
-libosl_a_DEPENDENCIES = libtcmalloc.a
+libLTLIBRARIES_INSTALL = $(INSTALL)
+LTLIBRARIES = $(lib_LTLIBRARIES)
+libosl_la_DEPENDENCIES = libtcmalloc.la
 am__dirstamp = $(am__leading_dot)dirstamp
-am_libosl_a_OBJECTS = boardTable.$(OBJEXT) centering3x3.$(OBJEXT) \
-	centering5x3.$(OBJEXT) direction.$(OBJEXT) move.$(OBJEXT) \
-	moveLogProb.$(OBJEXT) offset.$(OBJEXT) offset32.$(OBJEXT) \
-	oslConfig.$(OBJEXT) pathEncoding.$(OBJEXT) piece.$(OBJEXT) \
-	pieceStand.$(OBJEXT) pieceStandIO.$(OBJEXT) \
-	pieceTable.$(OBJEXT) player.$(OBJEXT) position.$(OBJEXT) \
-	positionCompressor.$(OBJEXT) ptype.$(OBJEXT) \
-	ptypeList.$(OBJEXT) ptypeTable.$(OBJEXT) \
-	repetitionCounter.$(OBJEXT) sennichite.$(OBJEXT) \
-	tables.$(OBJEXT) apply_move/doUndoMoveLock.$(OBJEXT) \
-	brinkmate/brinkmateState.$(OBJEXT) \
-	brinkmate/brinkmateTable.$(OBJEXT) \
-	brinkmate/searcher.$(OBJEXT) \
-	brinkmate/threatmatePool.$(OBJEXT) \
-	category/addEffect.$(OBJEXT) \
-	category/analyzer/categoryMoveVector.$(OBJEXT) \
-	category/analyzer/probOfEachCategory.$(OBJEXT) \
-	category/attackDefenceAroundKing.$(OBJEXT) \
-	category/bigramPosition.$(OBJEXT) \
-	category/breakThreatmate.$(OBJEXT) category/capture.$(OBJEXT) \
-	category/categoryUtil.$(OBJEXT) category/check.$(OBJEXT) \
-	category/defense.$(OBJEXT) category/escape.$(OBJEXT) \
-	category/fWMoveGen.$(OBJEXT) category/fullWidth.$(OBJEXT) \
-	category/gold.$(OBJEXT) category/kingEscape.$(OBJEXT) \
-	category/knight.$(OBJEXT) category/majorPiece.$(OBJEXT) \
-	category/mate.$(OBJEXT) category/moveEvaluation.$(OBJEXT) \
-	category/pawn.$(OBJEXT) category/probTable.$(OBJEXT) \
-	category/promote.$(OBJEXT) category/ptypePosition.$(OBJEXT) \
-	category/ptypePtypeProbTable.$(OBJEXT) \
-	category/silver.$(OBJEXT) \
-	category/standardMoveGenerator.$(OBJEXT) \
-	category/takeBack.$(OBJEXT) \
-	checkmate/analyzer/checkTableAnalyzer.$(OBJEXT) \
-	checkmate/analyzer/disproofTreeTraverser.$(OBJEXT) \
-	checkmate/analyzer/proofTreeDepth.$(OBJEXT) \
-	checkmate/analyzer/proofTreeTraverser.$(OBJEXT) \
-	checkmate/analyzer/recordSet.$(OBJEXT) \
-	checkmate/analyzer/showAllTree.$(OBJEXT) \
-	checkmate/analyzer/treeTraverser.$(OBJEXT) \
-	checkmate/analyzer/treeWriter.$(OBJEXT) \
-	checkmate/arrayCheckHashTable.$(OBJEXT) \
-	checkmate/checkHashRecord.$(OBJEXT) \
-	checkmate/checkMove.$(OBJEXT) \
-	checkmate/checkMoveGenerator.$(OBJEXT) \
-	checkmate/checkMoveList.$(OBJEXT) \
-	checkmate/checkStack.$(OBJEXT) \
-	checkmate/checkmateIfCapture.$(OBJEXT) \
-	checkmate/checkmateRecorder.$(OBJEXT) \
-	checkmate/checkmateSearcher.$(OBJEXT) \
-	checkmate/disproofPieces.$(OBJEXT) \
-	checkmate/dominanceTable.$(OBJEXT) \
-	checkmate/dualCheckmateSearcher.$(OBJEXT) \
-	checkmate/fixedDepthSearcher.$(OBJEXT) \
-	checkmate/immediateCheckmate.$(OBJEXT) \
-	checkmate/immediateCheckmateTable.$(OBJEXT) \
-	checkmate/king8Info.$(OBJEXT) \
-	checkmate/limitToCheckCount.$(OBJEXT) \
-	checkmate/oracleDisprover.$(OBJEXT) \
-	checkmate/oraclePool.$(OBJEXT) \
-	checkmate/oraclePoolLastMove.$(OBJEXT) \
-	checkmate/oracleProver.$(OBJEXT) \
-	checkmate/oracleProverLight.$(OBJEXT) \
-	checkmate/pieceCost.$(OBJEXT) \
-	checkmate/proofDisproof.$(OBJEXT) \
-	checkmate/proofNumberTable.$(OBJEXT) \
-	checkmate/proofPieces.$(OBJEXT) \
-	checkmate/sameBoardList.$(OBJEXT) \
-	checkmate/simpleCheckHashTable.$(OBJEXT) \
-	checkmate/twinList.$(OBJEXT) checkmate/twinTable.$(OBJEXT) \
-	checkmate/visitedCounter.$(OBJEXT) \
-	container/bitXmask.$(OBJEXT) \
-	container/moveLogProbVector.$(OBJEXT) \
-	container/moveStack.$(OBJEXT) container/moveVector.$(OBJEXT) \
-	container/nearMask.$(OBJEXT) container/pieceMask.$(OBJEXT) \
-	container/pieceValues.$(OBJEXT) \
-	container/pieceVector.$(OBJEXT) container/position8.$(OBJEXT) \
-	container/ptypeOPositionVector.$(OBJEXT) \
-	effect/boardBitMask.$(OBJEXT) effect/liberty8.$(OBJEXT) \
-	effect/liberty8Table.$(OBJEXT) effect/moveSignature.$(OBJEXT) \
-	effect/numBitmapEffect.$(OBJEXT) \
-	effect/signatureEffect.$(OBJEXT) \
-	effect_util/additionalEffect.$(OBJEXT) \
-	effect_util/effectUtil.$(OBJEXT) \
-	effect_util/neighboring25Direct.$(OBJEXT) \
-	effect_util/neighboring8Direct.$(OBJEXT) \
-	effect_util/sendOffPosition.$(OBJEXT) \
-	effect_util/shadowEffect.$(OBJEXT) \
-	enter_king/enterKing.$(OBJEXT) \
-	eval/eachPlayerAttackDefense.$(OBJEXT) \
-	eval/eachPlayerPieceEval.$(OBJEXT) \
-	eval/eachPlayerProgressEval.$(OBJEXT) \
-	eval/endgame/attackDefense.$(OBJEXT) \
-	eval/endgame/attackKing.$(OBJEXT) \
-	eval/endgame/defenseKing.$(OBJEXT) \
-	eval/endgame/kingPieceTable.$(OBJEXT) eval/pieceEval.$(OBJEXT) \
-	eval/progressEval.$(OBJEXT) \
-	eval/ppair/piecePairEvalBase.$(OBJEXT) \
-	eval/ppair/piecePairPieceTable.$(OBJEXT) \
-	eval/ppair/piecePairRawTable.$(OBJEXT) \
-	eval/progressEval.$(OBJEXT) \
-	game_playing/alphaBetaPlayer.$(OBJEXT) \
-	game_playing/bookPlayer.$(OBJEXT) \
-	game_playing/computerPlayer.$(OBJEXT) \
-	game_playing/csaClient.$(OBJEXT) \
-	game_playing/csaLogger.$(OBJEXT) \
-	game_playing/csaTime.$(OBJEXT) \
-	game_playing/cuiClient.$(OBJEXT) \
-	game_playing/gameManager.$(OBJEXT) \
-	game_playing/gameState.$(OBJEXT) \
-	game_playing/gnuShogiClient.$(OBJEXT) \
-	game_playing/historyToTable.$(OBJEXT) \
-	game_playing/mtdfPlayer.$(OBJEXT) \
-	game_playing/openingBookTracer.$(OBJEXT) \
-	game_playing/recordTracer.$(OBJEXT) \
-	game_playing/searchPlayer.$(OBJEXT) \
-	game_playing/speculativeSearchPlayer.$(OBJEXT) \
-	game_playing/tableStack.$(OBJEXT) \
-	game_playing/timeKeeper.$(OBJEXT) \
-	game_playing/weightTracer.$(OBJEXT) \
-	game_playing/winCountTracer.$(OBJEXT) hash/boardKey.$(OBJEXT) \
-	hash/hashKey.$(OBJEXT) hash/hashKeyStack.$(OBJEXT) \
-	misc/alarm.$(OBJEXT) misc/mask.$(OBJEXT) \
-	misc/perfmon.$(OBJEXT) misc/random.$(OBJEXT) \
-	misc/realTime.$(OBJEXT) misc/trace.$(OBJEXT) \
-	move_classifier/blockLongEffect.$(OBJEXT) \
-	move_classifier/canAttackInNMoves.$(OBJEXT) \
-	move_classifier/check.$(OBJEXT) \
-	move_classifier/kingOpenMove.$(OBJEXT) \
-	move_classifier/safeMove.$(OBJEXT) \
-	move_classifier/trapRook.$(OBJEXT) \
-	move_generator/addEffect.$(OBJEXT) \
-	move_generator/addEffect8.$(OBJEXT) \
-	move_generator/addEffect8Table.$(OBJEXT) \
-	move_generator/addEffectTable.$(OBJEXT) \
-	move_generator/additionalLance.$(OBJEXT) \
-	move_generator/allMoves.$(OBJEXT) \
-	move_generator/attackToPinned.$(OBJEXT) \
-	move_generator/capture.$(OBJEXT) move_generator/drop.$(OBJEXT) \
-	move_generator/escape.$(OBJEXT) \
-	move_generator/legalMoves.$(OBJEXT) \
-	move_generator/open.$(OBJEXT) \
-	move_generator/pieceOnBoard.$(OBJEXT) \
-	move_generator/promote.$(OBJEXT) \
-	ntesuki/dumpPdNtesukiTable.$(OBJEXT) \
-	ntesuki/ntesukiCheckmateReason.$(OBJEXT) \
-	ntesuki/ntesukiMove.$(OBJEXT) \
-	ntesuki/ntesukiMoveGenerator.$(OBJEXT) \
-	ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT) \
-	ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT) \
-	ntesuki/ntesukiMoveList.$(OBJEXT) \
-	ntesuki/ntesukiSearcher.$(OBJEXT) \
-	ntesuki/ntesukiSimulationSearcher.$(OBJEXT) \
-	ntesuki/pdNtesukiRecord.$(OBJEXT) \
-	ntesuki/pdNtesukiTable.$(OBJEXT) progress/effect5x3.$(OBJEXT) \
-	progress/effect5x3Table.$(OBJEXT) \
-	progress/ptypeProgress.$(OBJEXT) record/compactBoard.$(OBJEXT) \
-	record/csa.$(OBJEXT) record/csaRecord.$(OBJEXT) \
-	record/csaString.$(OBJEXT) record/kanjiPrint.$(OBJEXT) \
-	record/kisen.$(OBJEXT) record/opening/openingBook.$(OBJEXT) \
-	record/psn.$(OBJEXT) record/record.$(OBJEXT) \
-	search/alphaBeta.$(OBJEXT) \
-	search/analyzer/dotAnalyzer.$(OBJEXT) \
-	search/analyzer/dotAnalyzerAll.$(OBJEXT) \
-	search/analyzer/dotAnalyzerProof.$(OBJEXT) \
-	search/analyzer/dotWriter.$(OBJEXT) \
-	search/analyzer/logWriter.$(OBJEXT) \
-	search/analyzer/recordSet.$(OBJEXT) \
-	search/analyzer/tableAnalyzer.$(OBJEXT) \
-	search/bigramKillerMove.$(OBJEXT) \
-	search/categoryFlags.$(OBJEXT) \
-	search/dualThreatmateState.$(OBJEXT) \
-	search/historyTable.$(OBJEXT) search/killerMoveTable.$(OBJEXT) \
-	search/mtdf.$(OBJEXT) search/nullWindowSearch.$(OBJEXT) \
-	search/plainNullWindowSearch.$(OBJEXT) \
-	search/quiescenceGenerator.$(OBJEXT) \
-	search/quiescenceLog.$(OBJEXT) \
-	search/quiescenceRecord.$(OBJEXT) \
-	search/quiescenceSearch.$(OBJEXT) search/recordStack.$(OBJEXT) \
-	search/searchMoveSet.$(OBJEXT) \
-	search/searchMoveSorter.$(OBJEXT) \
-	search/searchMoveVector.$(OBJEXT) \
-	search/searchRecorder.$(OBJEXT) search/searchState.$(OBJEXT) \
-	search/searchWindow.$(OBJEXT) \
-	search/simpleHashRecord.$(OBJEXT) \
-	search/simpleHashTable.$(OBJEXT) \
-	search/threatmateState.$(OBJEXT) search/timeControl.$(OBJEXT) \
-	stat/activityCount.$(OBJEXT) \
-	stat/diagonalPreconditioner.$(OBJEXT) stat/histogram.$(OBJEXT) \
-	stat/instanceMultiplier.$(OBJEXT) \
-	stat/iterativeLinearSolver.$(OBJEXT) \
-	stat/matrixMultiplier.$(OBJEXT) stat/preconditioner.$(OBJEXT) \
-	stat/ratio.$(OBJEXT) stat/sparseInstance.$(OBJEXT) \
-	stat/sparseRegressionMultiplier.$(OBJEXT) \
-	stat/twoDimensionalStatistics.$(OBJEXT) \
-	state/evalHashEffectState.$(OBJEXT) \
-	state/hashEffectState.$(OBJEXT) state/numEffectState.$(OBJEXT) \
-	state/pawnMaskState.$(OBJEXT) state/simpleState.$(OBJEXT) \
-	stl/pool_allocator.$(OBJEXT) \
-	threatmate/kfendPredictor.$(OBJEXT) \
-	threatmate/richPredictor.$(OBJEXT)
-libosl_a_OBJECTS = $(am_libosl_a_OBJECTS)
-libtcmalloc_a_AR = $(AR) $(ARFLAGS)
-libtcmalloc_a_LIBADD =
-am_libtcmalloc_a_OBJECTS =  \
-	third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT) \
-	third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT) \
-	third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT) \
-	third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT) \
-	third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT) \
-	third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT)
-libtcmalloc_a_OBJECTS = $(am_libtcmalloc_a_OBJECTS)
+am_libosl_la_OBJECTS = libosl_la-boardTable.lo \
+	libosl_la-centering3x3.lo libosl_la-centering5x3.lo \
+	libosl_la-direction.lo libosl_la-move.lo \
+	libosl_la-moveLogProb.lo libosl_la-offset.lo \
+	libosl_la-offset32.lo libosl_la-oslConfig.lo \
+	libosl_la-pathEncoding.lo libosl_la-piece.lo \
+	libosl_la-pieceStand.lo libosl_la-pieceStandIO.lo \
+	libosl_la-pieceTable.lo libosl_la-player.lo \
+	libosl_la-position.lo libosl_la-positionCompressor.lo \
+	libosl_la-ptype.lo libosl_la-ptypeList.lo \
+	libosl_la-ptypeTable.lo libosl_la-repetitionCounter.lo \
+	libosl_la-sennichite.lo libosl_la-tables.lo \
+	apply_move/libosl_la-doUndoMoveLock.lo \
+	brinkmate/libosl_la-brinkmateState.lo \
+	brinkmate/libosl_la-brinkmateTable.lo \
+	brinkmate/libosl_la-searcher.lo \
+	brinkmate/libosl_la-threatmatePool.lo \
+	category/libosl_la-addEffect.lo \
+	category/analyzer/libosl_la-categoryMoveVector.lo \
+	category/analyzer/libosl_la-probOfEachCategory.lo \
+	category/libosl_la-attackDefenceAroundKing.lo \
+	category/libosl_la-bigramPosition.lo \
+	category/libosl_la-breakThreatmate.lo \
+	category/libosl_la-capture.lo \
+	category/libosl_la-categoryUtil.lo category/libosl_la-check.lo \
+	category/libosl_la-defense.lo category/libosl_la-escape.lo \
+	category/libosl_la-fWMoveGen.lo \
+	category/libosl_la-fullWidth.lo category/libosl_la-gold.lo \
+	category/libosl_la-kingEscape.lo category/libosl_la-knight.lo \
+	category/libosl_la-majorPiece.lo category/libosl_la-mate.lo \
+	category/libosl_la-moveEvaluation.lo \
+	category/libosl_la-pawn.lo category/libosl_la-probTable.lo \
+	category/libosl_la-promote.lo \
+	category/libosl_la-ptypePosition.lo \
+	category/libosl_la-ptypePtypeProbTable.lo \
+	category/libosl_la-silver.lo \
+	category/libosl_la-standardMoveGenerator.lo \
+	category/libosl_la-takeBack.lo \
+	checkmate/analyzer/libosl_la-checkTableAnalyzer.lo \
+	checkmate/analyzer/libosl_la-disproofTreeTraverser.lo \
+	checkmate/analyzer/libosl_la-proofTreeDepth.lo \
+	checkmate/analyzer/libosl_la-proofTreeTraverser.lo \
+	checkmate/analyzer/libosl_la-recordSet.lo \
+	checkmate/analyzer/libosl_la-showAllTree.lo \
+	checkmate/analyzer/libosl_la-treeTraverser.lo \
+	checkmate/analyzer/libosl_la-treeWriter.lo \
+	checkmate/libosl_la-arrayCheckHashTable.lo \
+	checkmate/libosl_la-checkHashRecord.lo \
+	checkmate/libosl_la-checkMove.lo \
+	checkmate/libosl_la-checkMoveGenerator.lo \
+	checkmate/libosl_la-checkMoveList.lo \
+	checkmate/libosl_la-checkStack.lo \
+	checkmate/libosl_la-checkmateIfCapture.lo \
+	checkmate/libosl_la-checkmateRecorder.lo \
+	checkmate/libosl_la-checkmateSearcher.lo \
+	checkmate/libosl_la-disproofPieces.lo \
+	checkmate/libosl_la-dominanceTable.lo \
+	checkmate/libosl_la-dualCheckmateSearcher.lo \
+	checkmate/libosl_la-fixedDepthSearcher.lo \
+	checkmate/libosl_la-immediateCheckmate.lo \
+	checkmate/libosl_la-immediateCheckmateTable.lo \
+	checkmate/libosl_la-king8Info.lo \
+	checkmate/libosl_la-limitToCheckCount.lo \
+	checkmate/libosl_la-oracleDisprover.lo \
+	checkmate/libosl_la-oraclePool.lo \
+	checkmate/libosl_la-oraclePoolLastMove.lo \
+	checkmate/libosl_la-oracleProver.lo \
+	checkmate/libosl_la-oracleProverLight.lo \
+	checkmate/libosl_la-pieceCost.lo \
+	checkmate/libosl_la-proofDisproof.lo \
+	checkmate/libosl_la-proofNumberTable.lo \
+	checkmate/libosl_la-proofPieces.lo \
+	checkmate/libosl_la-sameBoardList.lo \
+	checkmate/libosl_la-simpleCheckHashTable.lo \
+	checkmate/libosl_la-twinList.lo \
+	checkmate/libosl_la-twinTable.lo \
+	checkmate/libosl_la-visitedCounter.lo \
+	container/libosl_la-bitXmask.lo \
+	container/libosl_la-moveLogProbVector.lo \
+	container/libosl_la-moveStack.lo \
+	container/libosl_la-moveVector.lo \
+	container/libosl_la-nearMask.lo \
+	container/libosl_la-pieceMask.lo \
+	container/libosl_la-pieceValues.lo \
+	container/libosl_la-pieceVector.lo \
+	container/libosl_la-position8.lo \
+	container/libosl_la-ptypeOPositionVector.lo \
+	effect/libosl_la-boardBitMask.lo effect/libosl_la-liberty8.lo \
+	effect/libosl_la-liberty8Table.lo \
+	effect/libosl_la-moveSignature.lo \
+	effect/libosl_la-numBitmapEffect.lo \
+	effect/libosl_la-signatureEffect.lo \
+	effect_util/libosl_la-additionalEffect.lo \
+	effect_util/libosl_la-effectUtil.lo \
+	effect_util/libosl_la-neighboring25Direct.lo \
+	effect_util/libosl_la-neighboring8Direct.lo \
+	effect_util/libosl_la-sendOffPosition.lo \
+	effect_util/libosl_la-shadowEffect.lo \
+	enter_king/libosl_la-enterKing.lo \
+	eval/libosl_la-eachPlayerAttackDefense.lo \
+	eval/libosl_la-eachPlayerPieceEval.lo \
+	eval/libosl_la-eachPlayerProgressEval.lo \
+	eval/endgame/libosl_la-attackDefense.lo \
+	eval/endgame/libosl_la-attackKing.lo \
+	eval/endgame/libosl_la-defenseKing.lo \
+	eval/endgame/libosl_la-kingPieceTable.lo \
+	eval/libosl_la-pieceEval.lo \
+	eval/ppair/libosl_la-piecePairEvalBase.lo \
+	eval/ppair/libosl_la-piecePairPieceTable.lo \
+	eval/ppair/libosl_la-piecePairRawTable.lo \
+	eval/libosl_la-progressEval.lo \
+	game_playing/libosl_la-alphaBetaPlayer.lo \
+	game_playing/libosl_la-bookPlayer.lo \
+	game_playing/libosl_la-computerPlayer.lo \
+	game_playing/libosl_la-csaClient.lo \
+	game_playing/libosl_la-csaLogger.lo \
+	game_playing/libosl_la-csaTime.lo \
+	game_playing/libosl_la-cuiClient.lo \
+	game_playing/libosl_la-gameManager.lo \
+	game_playing/libosl_la-gameState.lo \
+	game_playing/libosl_la-gnuShogiClient.lo \
+	game_playing/libosl_la-historyToTable.lo \
+	game_playing/libosl_la-mtdfPlayer.lo \
+	game_playing/libosl_la-openingBookTracer.lo \
+	game_playing/libosl_la-recordTracer.lo \
+	game_playing/libosl_la-searchPlayer.lo \
+	game_playing/libosl_la-speculativeSearchPlayer.lo \
+	game_playing/libosl_la-tableStack.lo \
+	game_playing/libosl_la-timeKeeper.lo \
+	game_playing/libosl_la-weightTracer.lo \
+	game_playing/libosl_la-winCountTracer.lo \
+	hash/libosl_la-boardKey.lo hash/libosl_la-hashKey.lo \
+	hash/libosl_la-hashKeyStack.lo misc/libosl_la-alarm.lo \
+	misc/libosl_la-mask.lo misc/libosl_la-perfmon.lo \
+	misc/libosl_la-random.lo misc/libosl_la-realTime.lo \
+	misc/libosl_la-trace.lo \
+	move_classifier/libosl_la-blockLongEffect.lo \
+	move_classifier/libosl_la-canAttackInNMoves.lo \
+	move_classifier/libosl_la-check.lo \
+	move_classifier/libosl_la-kingOpenMove.lo \
+	move_classifier/libosl_la-safeMove.lo \
+	move_classifier/libosl_la-trapRook.lo \
+	move_generator/libosl_la-addEffect.lo \
+	move_generator/libosl_la-addEffect8.lo \
+	move_generator/libosl_la-addEffect8Table.lo \
+	move_generator/libosl_la-addEffectTable.lo \
+	move_generator/libosl_la-additionalLance.lo \
+	move_generator/libosl_la-allMoves.lo \
+	move_generator/libosl_la-attackToPinned.lo \
+	move_generator/libosl_la-capture.lo \
+	move_generator/libosl_la-drop.lo \
+	move_generator/libosl_la-escape.lo \
+	move_generator/libosl_la-legalMoves.lo \
+	move_generator/libosl_la-open.lo \
+	move_generator/libosl_la-pieceOnBoard.lo \
+	move_generator/libosl_la-promote.lo \
+	ntesuki/libosl_la-dumpPdNtesukiTable.lo \
+	ntesuki/libosl_la-ntesukiCheckmateReason.lo \
+	ntesuki/libosl_la-ntesukiMove.lo \
+	ntesuki/libosl_la-ntesukiMoveGenerator.lo \
+	ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo \
+	ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo \
+	ntesuki/libosl_la-ntesukiMoveList.lo \
+	ntesuki/libosl_la-ntesukiSearcher.lo \
+	ntesuki/libosl_la-ntesukiSimulationSearcher.lo \
+	ntesuki/libosl_la-pdNtesukiRecord.lo \
+	ntesuki/libosl_la-pdNtesukiTable.lo \
+	progress/libosl_la-effect5x3.lo \
+	progress/libosl_la-effect5x3Table.lo \
+	progress/libosl_la-ptypeProgress.lo \
+	record/libosl_la-compactBoard.lo record/libosl_la-csa.lo \
+	record/libosl_la-csaRecord.lo record/libosl_la-csaString.lo \
+	record/libosl_la-kanjiPrint.lo record/libosl_la-kisen.lo \
+	record/opening/libosl_la-openingBook.lo \
+	record/libosl_la-psn.lo record/libosl_la-record.lo \
+	search/libosl_la-alphaBeta.lo \
+	search/analyzer/libosl_la-dotAnalyzer.lo \
+	search/analyzer/libosl_la-dotAnalyzerAll.lo \
+	search/analyzer/libosl_la-dotAnalyzerProof.lo \
+	search/analyzer/libosl_la-dotWriter.lo \
+	search/analyzer/libosl_la-logWriter.lo \
+	search/analyzer/libosl_la-recordSet.lo \
+	search/analyzer/libosl_la-tableAnalyzer.lo \
+	search/libosl_la-bigramKillerMove.lo \
+	search/libosl_la-categoryFlags.lo \
+	search/libosl_la-dualThreatmateState.lo \
+	search/libosl_la-historyTable.lo \
+	search/libosl_la-killerMoveTable.lo search/libosl_la-mtdf.lo \
+	search/libosl_la-nullWindowSearch.lo \
+	search/libosl_la-plainNullWindowSearch.lo \
+	search/libosl_la-quiescenceGenerator.lo \
+	search/libosl_la-quiescenceLog.lo \
+	search/libosl_la-quiescenceRecord.lo \
+	search/libosl_la-quiescenceSearch.lo \
+	search/libosl_la-recordStack.lo \
+	search/libosl_la-searchMoveSet.lo \
+	search/libosl_la-searchMoveSorter.lo \
+	search/libosl_la-searchMoveVector.lo \
+	search/libosl_la-searchRecorder.lo \
+	search/libosl_la-searchState.lo \
+	search/libosl_la-searchWindow.lo \
+	search/libosl_la-simpleHashRecord.lo \
+	search/libosl_la-simpleHashTable.lo \
+	search/libosl_la-threatmateState.lo \
+	search/libosl_la-timeControl.lo \
+	stat/libosl_la-activityCount.lo \
+	stat/libosl_la-diagonalPreconditioner.lo \
+	stat/libosl_la-histogram.lo \
+	stat/libosl_la-instanceMultiplier.lo \
+	stat/libosl_la-iterativeLinearSolver.lo \
+	stat/libosl_la-matrixMultiplier.lo \
+	stat/libosl_la-preconditioner.lo stat/libosl_la-ratio.lo \
+	stat/libosl_la-sparseInstance.lo \
+	stat/libosl_la-sparseRegressionMultiplier.lo \
+	stat/libosl_la-twoDimensionalStatistics.lo \
+	state/libosl_la-evalHashEffectState.lo \
+	state/libosl_la-hashEffectState.lo \
+	state/libosl_la-numEffectState.lo \
+	state/libosl_la-pawnMaskState.lo \
+	state/libosl_la-simpleState.lo stl/libosl_la-pool_allocator.lo \
+	threatmate/libosl_la-kfendPredictor.lo \
+	threatmate/libosl_la-richPredictor.lo
+libosl_la_OBJECTS = $(am_libosl_la_OBJECTS)
+am__DEPENDENCIES_1 =
+libtcmalloc_la_DEPENDENCIES = $(am__DEPENDENCIES_1)
+am_libtcmalloc_la_OBJECTS =  \
+	third_party/tcmalloc/libtcmalloc_la-internal_logging.lo \
+	third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo \
+	third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo \
+	third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo \
+	third_party/tcmalloc/libtcmalloc_la-system-alloc.lo \
+	third_party/tcmalloc/libtcmalloc_la-stacktrace.lo
+libtcmalloc_la_OBJECTS = $(am_libtcmalloc_la_OBJECTS)
 DEFAULT_INCLUDES = -I. -I$(srcdir)
-depcomp = $(SHELL) $(top_srcdir)/depcomp
+depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
 CXXCOMPILE = $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) \
 	$(AM_CPPFLAGS) $(CPPFLAGS) $(AM_CXXFLAGS) $(CXXFLAGS)
+LTCXXCOMPILE = $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) \
+	$(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) \
+	$(AM_CXXFLAGS) $(CXXFLAGS)
 CXXLD = $(CXX)
-CXXLINK = $(CXXLD) $(AM_CXXFLAGS) $(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) \
-	-o $@
+CXXLINK = $(LIBTOOL) --tag=CXX --mode=link $(CXXLD) $(AM_CXXFLAGS) \
+	$(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
 COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
 	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+LTCOMPILE = $(LIBTOOL) --tag=CC --mode=compile $(CC) $(DEFS) \
+	$(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) \
+	$(AM_CFLAGS) $(CFLAGS)
 CCLD = $(CC)
-LINK = $(CCLD) $(AM_CFLAGS) $(CFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-SOURCES = $(libosl_a_SOURCES) $(libtcmalloc_a_SOURCES)
-DIST_SOURCES = $(libosl_a_SOURCES) $(libtcmalloc_a_SOURCES)
+LINK = $(LIBTOOL) --tag=CC --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+	$(AM_LDFLAGS) $(LDFLAGS) -o $@
+SOURCES = $(libosl_la_SOURCES) $(libtcmalloc_la_SOURCES)
+DIST_SOURCES = $(libosl_la_SOURCES) $(libtcmalloc_la_SOURCES)
 nobase_includeHEADERS_INSTALL = $(install_sh_DATA)
 HEADERS = $(nobase_include_HEADERS)
 ETAGS = etags
 CTAGS = ctags
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
-ACLOCAL = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run aclocal-1.9
+ACLOCAL = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run aclocal-1.9
 AMDEP_FALSE = #
 AMDEP_TRUE = 
-AMTAR = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run tar
-AUTOCONF = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run autoconf
-AUTOHEADER = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run autoheader
-AUTOMAKE = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run automake-1.9
+AMTAR = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run tar
+AR = ar
+AUTOCONF = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run autoconf
+AUTOHEADER = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run autoheader
+AUTOMAKE = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run automake-1.9
 AWK = gawk
 CC = gcc
 CCDEPMODE = depmode=gcc3
 CFLAGS = -g -O2
 CPP = gcc -E
 CPPFLAGS = 
-CXX = g++-3.4
+CXX = g++
+CXXCPP = g++ -E
 CXXDEPMODE = depmode=gcc3
 CXXFLAGS = -g -O2
 CYGPATH_W = echo
-DEFS = -DPACKAGE_NAME=\"osl\" -DPACKAGE_TARNAME=\"osl\" -DPACKAGE_VERSION=\"0.2.0\" -DPACKAGE_STRING=\"osl\ 0.2.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE=\"osl\" -DVERSION=\"0.2.0\" -DHAVE_LIBM=1 -DHAVE_LIBBOOST_THREAD=1 -DSTDC_HEADERS=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_MEMORY_H=1 -DHAVE_STRINGS_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_UNISTD_H=1 -DHAVE_FCNTL_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDDEF_H=1 -DHAVE_STDINT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE__BOOL=1 -DHAVE_STDBOOL_H=1 -DTIME_WITH_SYS_TIME=1 -DHAVE_STDLIB_H=1 -DHAVE_MALLOC=1 -DHAVE_STDLIB_H=1 -DHAVE_UNISTD_H=1 -DHAVE_GETPAGESIZE=1 -DHAVE_MMAP=1 -DHAVE_STDLIB_H=1 -DHAVE_REALLOC=1 -DRETSIGTYPE=void -DLSTAT_FOLLOWS_SLASHED_SYMLINK=1 -DHAVE_ALARM=1 -DHAVE_FLOOR=1 -DHAVE_GETPAGESIZE=1 -DHAVE_GETTIMEOFDAY=1 -DHAVE_MEMSET=1 -DHAVE_MUNMAP=1 -DHAVE_SETENV=1 -DHAVE_SQRT=1 
+DEFS = -DPACKAGE_NAME=\"osl\" -DPACKAGE_TARNAME=\"osl\" -DPACKAGE_VERSION=\"0.2.0\" -DPACKAGE_STRING=\"osl\ 0.2.0\" -DPACKAGE_BUGREPORT=\"\" -DPACKAGE=\"osl\" -DVERSION=\"0.2.0\" -DSTDC_HEADERS=1 -DHAVE_SYS_TYPES_H=1 -DHAVE_SYS_STAT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_MEMORY_H=1 -DHAVE_STRINGS_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDINT_H=1 -DHAVE_UNISTD_H=1 -DHAVE_DLFCN_H=1 -DHAVE_LIBM=1 -DHAVE_LIBBOOST_THREAD=1 -DSTDC_HEADERS=1 -DHAVE_FCNTL_H=1 -DHAVE_INTTYPES_H=1 -DHAVE_STDDEF_H=1 -DHAVE_STDINT_H=1 -DHAVE_STDLIB_H=1 -DHAVE_STRING_H=1 -DHAVE_SYS_TIME_H=1 -DHAVE_UNISTD_H=1 -DHAVE__BOOL=1 -DHAVE_STDBOOL_H=1 -DTIME_WITH_SYS_TIME=1 -DHAVE_STDLIB_H=1 -DHAVE_MALLOC=1 -DHAVE_STDLIB_H=1 -DHAVE_UNISTD_H=1 -DHAVE_GETPAGESIZE=1 -DHAVE_MMAP=1 -DHAVE_STDLIB_H=1 -DHAVE_REALLOC=1 -DRETSIGTYPE=void -DLSTAT_FOLLOWS_SLASHED_SYMLINK=1 -DHAVE_ALARM=1 -DHAVE_FLOOR=1 -DHAVE_GETPAGESIZE=1 -DHAVE_GETTIMEOFDAY=1 -DHAVE_MEMSET=1 -DHAVE_MUNMAP=1 -DHAVE_SETENV=1 -DHAVE_SQRT=1 -DHAVE_PTHREAD=1 
 DEPDIR = .deps
+ECHO = echo
 ECHO_C = 
 ECHO_N = -n
 ECHO_T = 
 EGREP = grep -E
 EXEEXT = 
+F77 = 
+FFLAGS = 
 INSTALL_DATA = ${INSTALL} -m 644
 INSTALL_PROGRAM = ${INSTALL}
 INSTALL_SCRIPT = ${INSTALL}
@@ -319,9 +353,10 @@ INSTALL_STRIP_PROGRAM = ${SHELL} $(install_sh) -c -s
 LDFLAGS = 
 LIBOBJS = 
 LIBS = -lboost_thread -lm 
+LIBTOOL = $(SHELL) $(top_builddir)/libtool
 LN_S = ln -s
 LTLIBOBJS = 
-MAKEINFO = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/missing --run makeinfo
+MAKEINFO = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools/config/missing --run makeinfo
 OBJEXT = o
 PACKAGE = osl
 PACKAGE_BUGREPORT = 
@@ -330,15 +365,21 @@ PACKAGE_STRING = osl 0.2.0
 PACKAGE_TARNAME = osl
 PACKAGE_VERSION = 0.2.0
 PATH_SEPARATOR = :
+PTHREAD_CC = gcc
+PTHREAD_CFLAGS = 
+PTHREAD_LIBS = 
 RANLIB = ranlib
 SET_MAKE = 
 SHELL = /bin/sh
-STRIP = 
+STRIP = strip
 VERSION = 0.2.0
+ac_ct_AR = ar
 ac_ct_CC = gcc
-ac_ct_CXX = 
+ac_ct_CXX = g++
+ac_ct_F77 = 
 ac_ct_RANLIB = ranlib
-ac_ct_STRIP = 
+ac_ct_STRIP = strip
+acx_pthread_config = 
 am__fastdepCC_FALSE = #
 am__fastdepCC_TRUE = 
 am__fastdepCXX_FALSE = #
@@ -349,13 +390,21 @@ am__quote =
 am__tar = ${AMTAR} chof - "$$tardir"
 am__untar = ${AMTAR} xf -
 bindir = ${exec_prefix}/bin
+build = i686-pc-linux-gnu
 build_alias = 
+build_cpu = i686
+build_os = linux-gnu
+build_vendor = pc
 datadir = ${prefix}/share
 exec_prefix = ${prefix}
+host = i686-pc-linux-gnu
 host_alias = 
+host_cpu = i686
+host_os = linux-gnu
+host_vendor = pc
 includedir = ${prefix}/include
 infodir = ${prefix}/info
-install_sh = /home/daigo/cprojects/gpsshogi/osl-autotools/install-sh
+install_sh = /home/daigo/cprojects/gpsshogi/osl-autotools/config/install-sh
 libdir = ${exec_prefix}/lib
 libexecdir = ${exec_prefix}/libexec
 localstatedir = ${prefix}/var
@@ -368,20 +417,34 @@ sbindir = ${exec_prefix}/sbin
 sharedstatedir = ${prefix}/com
 sysconfdir = ${prefix}/etc
 target_alias = 
-lib_LIBRARIES = libosl.a libtcmalloc.a 
-libosl_a_LIBADD = libtcmalloc.a
-AM_CXXFLAGS = -I$(top_srcdir)/include -D_REENTRANT -DOSL_HOME=\"$(top_srcdir)\"
-libtcmalloc_a_CXXFLAGS = -Ithird_party/tcmalloc
-libtcmalloc_a_SOURCES = third_party/tcmalloc/internal_logging.cc \
+lib_LTLIBRARIES = libtcmalloc.la libosl.la  
+AM_CXXFLAGS = -DOSL_HOME=\"$(top_srcdir)\" -D_REENTRANT $(PTHREAD_CFLAGS)
+libtcmalloc_la_LIBADD = $(PTHREAD_LIBS)
+libtcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
+libtcmalloc_la_LDFLAGS = $(PTHREAD_CFLAGS)
+libtcmalloc_la_SOURCES = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_logging.h \
 												third_party/tcmalloc/malloc_hook.cc \
 												third_party/tcmalloc/tcmalloc.cc \
 												third_party/tcmalloc/malloc_extension.cc \
 												third_party/tcmalloc/system-alloc.cc \
 												third_party/tcmalloc/system-alloc.h \
-												third_party/tcmalloc/stacktrace.cc
+												third_party/tcmalloc/stacktrace.cc \
+												third_party/tcmalloc/google/perftools/config.h \
+                        third_party/tcmalloc/google/malloc_hook.h \
+												third_party/tcmalloc/google/malloc_extension.h \
+												third_party/tcmalloc/google/stacktrace.h \
+												third_party/tcmalloc/google/perftools/hash_set.h \
+												third_party/tcmalloc/google/perftools/basictypes.h \
+												third_party/tcmalloc/google/malloc_extension.h \
+												third_party/tcmalloc/base/commandlineflags.h \
+												third_party/tcmalloc/internal_spinlock.h \
+												third_party/tcmalloc/pagemap.h \
+												third_party/tcmalloc/internal_spinlock.h
 
-libosl_a_SOURCES = boardTable.cc \
+libosl_la_LIBADD = libtcmalloc.la
+libosl_la_CXXFLAGS = -I$(top_srcdir)/include  $(AM_CXXFLAGS) 											
+libosl_la_SOURCES = boardTable.cc \
 centering3x3.cc \
 centering5x3.cc \
 direction.cc \
@@ -506,7 +569,6 @@ eval/endgame/attackKing.cc \
 eval/endgame/defenseKing.cc \
 eval/endgame/kingPieceTable.cc \
 eval/pieceEval.cc \
-eval/progressEval.cc \
 eval/ppair/piecePairEvalBase.cc \
 eval/ppair/piecePairPieceTable.cc \
 eval/ppair/piecePairRawTable.cc \
@@ -833,7 +895,6 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
 ../include/osl/eval/evalTraits.h \
 ../include/osl/eval/pieceEval.h \
 ../include/osl/eval/pieceEval.tcc \
-../include/osl/eval/progressEval.h \
 ../include/osl/eval/ppair/piecePairAssert.h \
 ../include/osl/eval/ppair/piecePairEval.h \
 ../include/osl/eval/ppair/piecePairEval.tcc \
@@ -1106,7 +1167,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
 all: all-am
 
 .SUFFIXES:
-.SUFFIXES: .cc .o .obj
+.SUFFIXES: .cc .lo .o .obj
 $(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
@@ -1136,42 +1197,40 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
-install-libLIBRARIES: $(lib_LIBRARIES)
+install-libLTLIBRARIES: $(lib_LTLIBRARIES)
 	@$(NORMAL_INSTALL)
 	test -z "$(libdir)" || $(mkdir_p) "$(DESTDIR)$(libdir)"
-	@list='$(lib_LIBRARIES)'; for p in $$list; do \
+	@list='$(lib_LTLIBRARIES)'; for p in $$list; do \
 	  if test -f $$p; then \
 	    f=$(am__strip_dir) \
-	    echo " $(libLIBRARIES_INSTALL) '$$p' '$(DESTDIR)$(libdir)/$$f'"; \
-	    $(libLIBRARIES_INSTALL) "$$p" "$(DESTDIR)$(libdir)/$$f"; \
-	  else :; fi; \
-	done
-	@$(POST_INSTALL)
-	@list='$(lib_LIBRARIES)'; for p in $$list; do \
-	  if test -f $$p; then \
-	    p=$(am__strip_dir) \
-	    echo " $(RANLIB) '$(DESTDIR)$(libdir)/$$p'"; \
-	    $(RANLIB) "$(DESTDIR)$(libdir)/$$p"; \
+	    echo " $(LIBTOOL) --mode=install $(libLTLIBRARIES_INSTALL) $(INSTALL_STRIP_FLAG) '$$p' '$(DESTDIR)$(libdir)/$$f'"; \
+	    $(LIBTOOL) --mode=install $(libLTLIBRARIES_INSTALL) $(INSTALL_STRIP_FLAG) "$$p" "$(DESTDIR)$(libdir)/$$f"; \
 	  else :; fi; \
 	done
 
-uninstall-libLIBRARIES:
+uninstall-libLTLIBRARIES:
 	@$(NORMAL_UNINSTALL)
-	@list='$(lib_LIBRARIES)'; for p in $$list; do \
+	@set -x; list='$(lib_LTLIBRARIES)'; for p in $$list; do \
 	  p=$(am__strip_dir) \
-	  echo " rm -f '$(DESTDIR)$(libdir)/$$p'"; \
-	  rm -f "$(DESTDIR)$(libdir)/$$p"; \
+	  echo " $(LIBTOOL) --mode=uninstall rm -f '$(DESTDIR)$(libdir)/$$p'"; \
+	  $(LIBTOOL) --mode=uninstall rm -f "$(DESTDIR)$(libdir)/$$p"; \
 	done
 
-clean-libLIBRARIES:
-	-test -z "$(lib_LIBRARIES)" || rm -f $(lib_LIBRARIES)
+clean-libLTLIBRARIES:
+	-test -z "$(lib_LTLIBRARIES)" || rm -f $(lib_LTLIBRARIES)
+	@list='$(lib_LTLIBRARIES)'; for p in $$list; do \
+	  dir="`echo $$p | sed -e 's|/[^/]*$$||'`"; \
+	  test "$$dir" != "$$p" || dir=.; \
+	  echo "rm -f \"$${dir}/so_locations\""; \
+	  rm -f "$${dir}/so_locations"; \
+	done
 apply_move/$(am__dirstamp):
 	@$(mkdir_p) apply_move
 	@: > apply_move/$(am__dirstamp)
 apply_move/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) apply_move/$(DEPDIR)
 	@: > apply_move/$(DEPDIR)/$(am__dirstamp)
-apply_move/doUndoMoveLock.$(OBJEXT): apply_move/$(am__dirstamp) \
+apply_move/libosl_la-doUndoMoveLock.lo: apply_move/$(am__dirstamp) \
 	apply_move/$(DEPDIR)/$(am__dirstamp)
 brinkmate/$(am__dirstamp):
 	@$(mkdir_p) brinkmate
@@ -1179,13 +1238,13 @@ brinkmate/$(am__dirstamp):
 brinkmate/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) brinkmate/$(DEPDIR)
 	@: > brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/brinkmateState.$(OBJEXT): brinkmate/$(am__dirstamp) \
+brinkmate/libosl_la-brinkmateState.lo: brinkmate/$(am__dirstamp) \
 	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/brinkmateTable.$(OBJEXT): brinkmate/$(am__dirstamp) \
+brinkmate/libosl_la-brinkmateTable.lo: brinkmate/$(am__dirstamp) \
 	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/searcher.$(OBJEXT): brinkmate/$(am__dirstamp) \
+brinkmate/libosl_la-searcher.lo: brinkmate/$(am__dirstamp) \
 	brinkmate/$(DEPDIR)/$(am__dirstamp)
-brinkmate/threatmatePool.$(OBJEXT): brinkmate/$(am__dirstamp) \
+brinkmate/libosl_la-threatmatePool.lo: brinkmate/$(am__dirstamp) \
 	brinkmate/$(DEPDIR)/$(am__dirstamp)
 category/$(am__dirstamp):
 	@$(mkdir_p) category
@@ -1193,7 +1252,7 @@ category/$(am__dirstamp):
 category/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) category/$(DEPDIR)
 	@: > category/$(DEPDIR)/$(am__dirstamp)
-category/addEffect.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-addEffect.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
 category/analyzer/$(am__dirstamp):
 	@$(mkdir_p) category/analyzer
@@ -1201,59 +1260,59 @@ category/analyzer/$(am__dirstamp):
 category/analyzer/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) category/analyzer/$(DEPDIR)
 	@: > category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/analyzer/categoryMoveVector.$(OBJEXT):  \
+category/analyzer/libosl_la-categoryMoveVector.lo:  \
 	category/analyzer/$(am__dirstamp) \
 	category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/analyzer/probOfEachCategory.$(OBJEXT):  \
+category/analyzer/libosl_la-probOfEachCategory.lo:  \
 	category/analyzer/$(am__dirstamp) \
 	category/analyzer/$(DEPDIR)/$(am__dirstamp)
-category/attackDefenceAroundKing.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-attackDefenceAroundKing.lo:  \
+	category/$(am__dirstamp) category/$(DEPDIR)/$(am__dirstamp)
+category/libosl_la-bigramPosition.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/bigramPosition.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-breakThreatmate.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/breakThreatmate.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-capture.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/capture.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-categoryUtil.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/categoryUtil.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-check.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/check.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-defense.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/defense.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-escape.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/escape.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-fWMoveGen.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/fWMoveGen.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-fullWidth.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/fullWidth.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-gold.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/gold.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-kingEscape.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/kingEscape.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-knight.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/knight.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-majorPiece.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/majorPiece.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-mate.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/mate.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-moveEvaluation.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/moveEvaluation.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-pawn.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/pawn.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-probTable.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/probTable.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-promote.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/promote.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-ptypePosition.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/ptypePosition.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-ptypePtypeProbTable.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/ptypePtypeProbTable.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-silver.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/silver.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-standardMoveGenerator.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
-category/standardMoveGenerator.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/takeBack.$(OBJEXT): category/$(am__dirstamp) \
+category/libosl_la-takeBack.lo: category/$(am__dirstamp) \
 	category/$(DEPDIR)/$(am__dirstamp)
 checkmate/analyzer/$(am__dirstamp):
 	@$(mkdir_p) checkmate/analyzer
@@ -1261,28 +1320,28 @@ checkmate/analyzer/$(am__dirstamp):
 checkmate/analyzer/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) checkmate/analyzer/$(DEPDIR)
 	@: > checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/checkTableAnalyzer.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-checkTableAnalyzer.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/disproofTreeTraverser.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-disproofTreeTraverser.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/proofTreeDepth.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-proofTreeDepth.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/proofTreeTraverser.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-proofTreeTraverser.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/recordSet.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-recordSet.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/showAllTree.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-showAllTree.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/treeTraverser.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-treeTraverser.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/treeWriter.$(OBJEXT):  \
+checkmate/analyzer/libosl_la-treeWriter.lo:  \
 	checkmate/analyzer/$(am__dirstamp) \
 	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
 checkmate/$(am__dirstamp):
@@ -1291,67 +1350,67 @@ checkmate/$(am__dirstamp):
 checkmate/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) checkmate/$(DEPDIR)
 	@: > checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/arrayCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-arrayCheckHashTable.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkHashRecord.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkHashRecord.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMove.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkMove.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMoveGenerator.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkMoveGenerator.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMoveList.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkMoveList.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkStack.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkStack.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateIfCapture.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkmateIfCapture.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateRecorder.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkmateRecorder.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-checkmateSearcher.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/disproofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-disproofPieces.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dominanceTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-dominanceTable.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dualCheckmateSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/fixedDepthSearcher.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/immediateCheckmate.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/immediateCheckmateTable.$(OBJEXT):  \
+checkmate/libosl_la-dualCheckmateSearcher.lo:  \
 	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/king8Info.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-fixedDepthSearcher.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/limitToCheckCount.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-immediateCheckmate.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleDisprover.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-immediateCheckmateTable.lo:  \
+	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/libosl_la-king8Info.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oraclePool.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-limitToCheckCount.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oraclePoolLastMove.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-oracleDisprover.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProver.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-oraclePool.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProverLight.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-oraclePoolLastMove.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/pieceCost.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-oracleProver.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofDisproof.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-oracleProverLight.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofNumberTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-pieceCost.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofPieces.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-proofDisproof.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/sameBoardList.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-proofNumberTable.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/simpleCheckHashTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-proofPieces.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/twinList.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-sameBoardList.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/twinTable.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-simpleCheckHashTable.lo:  \
+	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/libosl_la-twinList.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/visitedCounter.$(OBJEXT): checkmate/$(am__dirstamp) \
+checkmate/libosl_la-twinTable.lo: checkmate/$(am__dirstamp) \
+	checkmate/$(DEPDIR)/$(am__dirstamp)
+checkmate/libosl_la-visitedCounter.lo: checkmate/$(am__dirstamp) \
 	checkmate/$(DEPDIR)/$(am__dirstamp)
 container/$(am__dirstamp):
 	@$(mkdir_p) container
@@ -1359,43 +1418,43 @@ container/$(am__dirstamp):
 container/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) container/$(DEPDIR)
 	@: > container/$(DEPDIR)/$(am__dirstamp)
-container/bitXmask.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-bitXmask.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/moveLogProbVector.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-moveLogProbVector.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/moveStack.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-moveStack.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/moveVector.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-moveVector.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/nearMask.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-nearMask.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceMask.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-pieceMask.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceValues.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-pieceValues.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/pieceVector.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-pieceVector.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/position8.$(OBJEXT): container/$(am__dirstamp) \
+container/libosl_la-position8.lo: container/$(am__dirstamp) \
 	container/$(DEPDIR)/$(am__dirstamp)
-container/ptypeOPositionVector.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
+container/libosl_la-ptypeOPositionVector.lo:  \
+	container/$(am__dirstamp) container/$(DEPDIR)/$(am__dirstamp)
 effect/$(am__dirstamp):
 	@$(mkdir_p) effect
 	@: > effect/$(am__dirstamp)
 effect/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) effect/$(DEPDIR)
 	@: > effect/$(DEPDIR)/$(am__dirstamp)
-effect/boardBitMask.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-boardBitMask.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
-effect/liberty8.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-liberty8.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
-effect/liberty8Table.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-liberty8Table.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
-effect/moveSignature.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-moveSignature.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
-effect/numBitmapEffect.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-numBitmapEffect.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
-effect/signatureEffect.$(OBJEXT): effect/$(am__dirstamp) \
+effect/libosl_la-signatureEffect.lo: effect/$(am__dirstamp) \
 	effect/$(DEPDIR)/$(am__dirstamp)
 effect_util/$(am__dirstamp):
 	@$(mkdir_p) effect_util
@@ -1403,18 +1462,20 @@ effect_util/$(am__dirstamp):
 effect_util/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) effect_util/$(DEPDIR)
 	@: > effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/additionalEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/effectUtil.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/neighboring25Direct.$(OBJEXT):  \
+effect_util/libosl_la-additionalEffect.lo:  \
 	effect_util/$(am__dirstamp) \
 	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/neighboring8Direct.$(OBJEXT): effect_util/$(am__dirstamp) \
+effect_util/libosl_la-effectUtil.lo: effect_util/$(am__dirstamp) \
 	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/sendOffPosition.$(OBJEXT): effect_util/$(am__dirstamp) \
+effect_util/libosl_la-neighboring25Direct.lo:  \
+	effect_util/$(am__dirstamp) \
 	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/shadowEffect.$(OBJEXT): effect_util/$(am__dirstamp) \
+effect_util/libosl_la-neighboring8Direct.lo:  \
+	effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/libosl_la-sendOffPosition.lo: effect_util/$(am__dirstamp) \
+	effect_util/$(DEPDIR)/$(am__dirstamp)
+effect_util/libosl_la-shadowEffect.lo: effect_util/$(am__dirstamp) \
 	effect_util/$(DEPDIR)/$(am__dirstamp)
 enter_king/$(am__dirstamp):
 	@$(mkdir_p) enter_king
@@ -1422,7 +1483,7 @@ enter_king/$(am__dirstamp):
 enter_king/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) enter_king/$(DEPDIR)
 	@: > enter_king/$(DEPDIR)/$(am__dirstamp)
-enter_king/enterKing.$(OBJEXT): enter_king/$(am__dirstamp) \
+enter_king/libosl_la-enterKing.lo: enter_king/$(am__dirstamp) \
 	enter_king/$(DEPDIR)/$(am__dirstamp)
 eval/$(am__dirstamp):
 	@$(mkdir_p) eval
@@ -1430,11 +1491,11 @@ eval/$(am__dirstamp):
 eval/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) eval/$(DEPDIR)
 	@: > eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerAttackDefense.$(OBJEXT): eval/$(am__dirstamp) \
+eval/libosl_la-eachPlayerAttackDefense.lo: eval/$(am__dirstamp) \
 	eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerPieceEval.$(OBJEXT): eval/$(am__dirstamp) \
+eval/libosl_la-eachPlayerPieceEval.lo: eval/$(am__dirstamp) \
 	eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerProgressEval.$(OBJEXT): eval/$(am__dirstamp) \
+eval/libosl_la-eachPlayerProgressEval.lo: eval/$(am__dirstamp) \
 	eval/$(DEPDIR)/$(am__dirstamp)
 eval/endgame/$(am__dirstamp):
 	@$(mkdir_p) eval/endgame
@@ -1442,17 +1503,16 @@ eval/endgame/$(am__dirstamp):
 eval/endgame/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) eval/endgame/$(DEPDIR)
 	@: > eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackDefense.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+eval/endgame/libosl_la-attackDefense.lo: eval/endgame/$(am__dirstamp) \
 	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+eval/endgame/libosl_la-attackKing.lo: eval/endgame/$(am__dirstamp) \
 	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/defenseKing.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+eval/endgame/libosl_la-defenseKing.lo: eval/endgame/$(am__dirstamp) \
 	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/kingPieceTable.$(OBJEXT): eval/endgame/$(am__dirstamp) \
+eval/endgame/libosl_la-kingPieceTable.lo:  \
+	eval/endgame/$(am__dirstamp) \
 	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/pieceEval.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/progressEval.$(OBJEXT): eval/$(am__dirstamp) \
+eval/libosl_la-pieceEval.lo: eval/$(am__dirstamp) \
 	eval/$(DEPDIR)/$(am__dirstamp)
 eval/ppair/$(am__dirstamp):
 	@$(mkdir_p) eval/ppair
@@ -1460,59 +1520,67 @@ eval/ppair/$(am__dirstamp):
 eval/ppair/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) eval/ppair/$(DEPDIR)
 	@: > eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairEvalBase.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+eval/ppair/libosl_la-piecePairEvalBase.lo: eval/ppair/$(am__dirstamp) \
 	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairPieceTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+eval/ppair/libosl_la-piecePairPieceTable.lo:  \
+	eval/ppair/$(am__dirstamp) \
 	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairRawTable.$(OBJEXT): eval/ppair/$(am__dirstamp) \
+eval/ppair/libosl_la-piecePairRawTable.lo: eval/ppair/$(am__dirstamp) \
 	eval/ppair/$(DEPDIR)/$(am__dirstamp)
+eval/libosl_la-progressEval.lo: eval/$(am__dirstamp) \
+	eval/$(DEPDIR)/$(am__dirstamp)
 game_playing/$(am__dirstamp):
 	@$(mkdir_p) game_playing
 	@: > game_playing/$(am__dirstamp)
 game_playing/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) game_playing/$(DEPDIR)
 	@: > game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/alphaBetaPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/bookPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/computerPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaLogger.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaTime.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/cuiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gameManager.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gameState.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gnuShogiClient.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/historyToTable.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/mtdfPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/openingBookTracer.$(OBJEXT):  \
+game_playing/libosl_la-alphaBetaPlayer.lo:  \
 	game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/recordTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+game_playing/libosl_la-bookPlayer.lo: game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/searchPlayer.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/speculativeSearchPlayer.$(OBJEXT):  \
+game_playing/libosl_la-computerPlayer.lo:  \
 	game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/tableStack.$(OBJEXT): game_playing/$(am__dirstamp) \
+game_playing/libosl_la-csaClient.lo: game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/timeKeeper.$(OBJEXT): game_playing/$(am__dirstamp) \
+game_playing/libosl_la-csaLogger.lo: game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/weightTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+game_playing/libosl_la-csaTime.lo: game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/winCountTracer.$(OBJEXT): game_playing/$(am__dirstamp) \
+game_playing/libosl_la-cuiClient.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-gameManager.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-gameState.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-gnuShogiClient.lo:  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-historyToTable.lo:  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-mtdfPlayer.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-openingBookTracer.lo:  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-recordTracer.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-searchPlayer.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-speculativeSearchPlayer.lo:  \
+	game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-tableStack.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-timeKeeper.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-weightTracer.lo: game_playing/$(am__dirstamp) \
+	game_playing/$(DEPDIR)/$(am__dirstamp)
+game_playing/libosl_la-winCountTracer.lo:  \
+	game_playing/$(am__dirstamp) \
 	game_playing/$(DEPDIR)/$(am__dirstamp)
 hash/$(am__dirstamp):
 	@$(mkdir_p) hash
@@ -1520,11 +1588,11 @@ hash/$(am__dirstamp):
 hash/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) hash/$(DEPDIR)
 	@: > hash/$(DEPDIR)/$(am__dirstamp)
-hash/boardKey.$(OBJEXT): hash/$(am__dirstamp) \
+hash/libosl_la-boardKey.lo: hash/$(am__dirstamp) \
 	hash/$(DEPDIR)/$(am__dirstamp)
-hash/hashKey.$(OBJEXT): hash/$(am__dirstamp) \
+hash/libosl_la-hashKey.lo: hash/$(am__dirstamp) \
 	hash/$(DEPDIR)/$(am__dirstamp)
-hash/hashKeyStack.$(OBJEXT): hash/$(am__dirstamp) \
+hash/libosl_la-hashKeyStack.lo: hash/$(am__dirstamp) \
 	hash/$(DEPDIR)/$(am__dirstamp)
 misc/$(am__dirstamp):
 	@$(mkdir_p) misc
@@ -1532,17 +1600,17 @@ misc/$(am__dirstamp):
 misc/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) misc/$(DEPDIR)
 	@: > misc/$(DEPDIR)/$(am__dirstamp)
-misc/alarm.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-alarm.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
-misc/mask.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-mask.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
-misc/perfmon.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-perfmon.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
-misc/random.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-random.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
-misc/realTime.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-realTime.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
-misc/trace.$(OBJEXT): misc/$(am__dirstamp) \
+misc/libosl_la-trace.lo: misc/$(am__dirstamp) \
 	misc/$(DEPDIR)/$(am__dirstamp)
 move_classifier/$(am__dirstamp):
 	@$(mkdir_p) move_classifier
@@ -1550,20 +1618,22 @@ move_classifier/$(am__dirstamp):
 move_classifier/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) move_classifier/$(DEPDIR)
 	@: > move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/blockLongEffect.$(OBJEXT):  \
+move_classifier/libosl_la-blockLongEffect.lo:  \
 	move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/canAttackInNMoves.$(OBJEXT):  \
+move_classifier/libosl_la-canAttackInNMoves.lo:  \
 	move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/check.$(OBJEXT): move_classifier/$(am__dirstamp) \
+move_classifier/libosl_la-check.lo: move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/kingOpenMove.$(OBJEXT):  \
+move_classifier/libosl_la-kingOpenMove.lo:  \
 	move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/safeMove.$(OBJEXT): move_classifier/$(am__dirstamp) \
+move_classifier/libosl_la-safeMove.lo:  \
+	move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/trapRook.$(OBJEXT): move_classifier/$(am__dirstamp) \
+move_classifier/libosl_la-trapRook.lo:  \
+	move_classifier/$(am__dirstamp) \
 	move_classifier/$(DEPDIR)/$(am__dirstamp)
 move_generator/$(am__dirstamp):
 	@$(mkdir_p) move_generator
@@ -1571,37 +1641,40 @@ move_generator/$(am__dirstamp):
 move_generator/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) move_generator/$(DEPDIR)
 	@: > move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-addEffect.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8Table.$(OBJEXT):  \
+move_generator/libosl_la-addEffect8.lo:  \
 	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffectTable.$(OBJEXT):  \
+move_generator/libosl_la-addEffect8Table.lo:  \
 	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/additionalLance.$(OBJEXT):  \
+move_generator/libosl_la-addEffectTable.lo:  \
 	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/allMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/attackToPinned.$(OBJEXT):  \
+move_generator/libosl_la-additionalLance.lo:  \
 	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/capture.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-allMoves.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/drop.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-attackToPinned.lo:  \
+	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/escape.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-capture.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/legalMoves.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-drop.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/open.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-escape.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/pieceOnBoard.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-legalMoves.lo:  \
+	move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/promote.$(OBJEXT): move_generator/$(am__dirstamp) \
+move_generator/libosl_la-open.lo: move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/libosl_la-pieceOnBoard.lo:  \
+	move_generator/$(am__dirstamp) \
+	move_generator/$(DEPDIR)/$(am__dirstamp)
+move_generator/libosl_la-promote.lo: move_generator/$(am__dirstamp) \
 	move_generator/$(DEPDIR)/$(am__dirstamp)
 ntesuki/$(am__dirstamp):
 	@$(mkdir_p) ntesuki
@@ -1609,27 +1682,27 @@ ntesuki/$(am__dirstamp):
 ntesuki/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) ntesuki/$(DEPDIR)
 	@: > ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/dumpPdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-dumpPdNtesukiTable.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiCheckmateReason.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiCheckmateReason.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMove.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiMove.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGenerator.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiMoveGenerator.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT):  \
+ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo:  \
 	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveList.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo:  \
+	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/libosl_la-ntesukiMoveList.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiSearcher.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSimulationSearcher.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-ntesukiSimulationSearcher.lo:  \
+	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
+ntesuki/libosl_la-pdNtesukiRecord.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiRecord.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiTable.$(OBJEXT): ntesuki/$(am__dirstamp) \
+ntesuki/libosl_la-pdNtesukiTable.lo: ntesuki/$(am__dirstamp) \
 	ntesuki/$(DEPDIR)/$(am__dirstamp)
 progress/$(am__dirstamp):
 	@$(mkdir_p) progress
@@ -1637,11 +1710,11 @@ progress/$(am__dirstamp):
 progress/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) progress/$(DEPDIR)
 	@: > progress/$(DEPDIR)/$(am__dirstamp)
-progress/effect5x3.$(OBJEXT): progress/$(am__dirstamp) \
+progress/libosl_la-effect5x3.lo: progress/$(am__dirstamp) \
 	progress/$(DEPDIR)/$(am__dirstamp)
-progress/effect5x3Table.$(OBJEXT): progress/$(am__dirstamp) \
+progress/libosl_la-effect5x3Table.lo: progress/$(am__dirstamp) \
 	progress/$(DEPDIR)/$(am__dirstamp)
-progress/ptypeProgress.$(OBJEXT): progress/$(am__dirstamp) \
+progress/libosl_la-ptypeProgress.lo: progress/$(am__dirstamp) \
 	progress/$(DEPDIR)/$(am__dirstamp)
 record/$(am__dirstamp):
 	@$(mkdir_p) record
@@ -1649,17 +1722,17 @@ record/$(am__dirstamp):
 record/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) record/$(DEPDIR)
 	@: > record/$(DEPDIR)/$(am__dirstamp)
-record/compactBoard.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-compactBoard.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/csa.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-csa.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/csaRecord.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-csaRecord.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/csaString.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-csaString.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/kanjiPrint.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-kanjiPrint.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/kisen.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-kisen.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
 record/opening/$(am__dirstamp):
 	@$(mkdir_p) record/opening
@@ -1667,11 +1740,12 @@ record/opening/$(am__dirstamp):
 record/opening/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) record/opening/$(DEPDIR)
 	@: > record/opening/$(DEPDIR)/$(am__dirstamp)
-record/opening/openingBook.$(OBJEXT): record/opening/$(am__dirstamp) \
+record/opening/libosl_la-openingBook.lo:  \
+	record/opening/$(am__dirstamp) \
 	record/opening/$(DEPDIR)/$(am__dirstamp)
-record/psn.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-psn.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
-record/record.$(OBJEXT): record/$(am__dirstamp) \
+record/libosl_la-record.lo: record/$(am__dirstamp) \
 	record/$(DEPDIR)/$(am__dirstamp)
 search/$(am__dirstamp):
 	@$(mkdir_p) search
@@ -1679,7 +1753,7 @@ search/$(am__dirstamp):
 search/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) search/$(DEPDIR)
 	@: > search/$(DEPDIR)/$(am__dirstamp)
-search/alphaBeta.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-alphaBeta.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
 search/analyzer/$(am__dirstamp):
 	@$(mkdir_p) search/analyzer
@@ -1687,69 +1761,72 @@ search/analyzer/$(am__dirstamp):
 search/analyzer/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) search/analyzer/$(DEPDIR)
 	@: > search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzer.$(OBJEXT):  \
+search/analyzer/libosl_la-dotAnalyzer.lo:  \
 	search/analyzer/$(am__dirstamp) \
 	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzerAll.$(OBJEXT):  \
+search/analyzer/libosl_la-dotAnalyzerAll.lo:  \
 	search/analyzer/$(am__dirstamp) \
 	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzerProof.$(OBJEXT):  \
+search/analyzer/libosl_la-dotAnalyzerProof.lo:  \
 	search/analyzer/$(am__dirstamp) \
 	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/logWriter.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/recordSet.$(OBJEXT): search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/tableAnalyzer.$(OBJEXT):  \
+search/analyzer/libosl_la-dotWriter.lo:  \
 	search/analyzer/$(am__dirstamp) \
 	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/bigramKillerMove.$(OBJEXT): search/$(am__dirstamp) \
+search/analyzer/libosl_la-logWriter.lo:  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/libosl_la-recordSet.lo:  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/analyzer/libosl_la-tableAnalyzer.lo:  \
+	search/analyzer/$(am__dirstamp) \
+	search/analyzer/$(DEPDIR)/$(am__dirstamp)
+search/libosl_la-bigramKillerMove.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/categoryFlags.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-categoryFlags.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/dualThreatmateState.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-dualThreatmateState.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/historyTable.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-historyTable.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/killerMoveTable.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-killerMoveTable.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdf.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-mtdf.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/nullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-nullWindowSearch.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/plainNullWindowSearch.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-plainNullWindowSearch.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceGenerator.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-quiescenceGenerator.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceLog.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-quiescenceLog.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceRecord.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-quiescenceRecord.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceSearch.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-quiescenceSearch.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/recordStack.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-recordStack.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveSet.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchMoveSet.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveSorter.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchMoveSorter.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveVector.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchMoveVector.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchRecorder.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchRecorder.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchState.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchState.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/searchWindow.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-searchWindow.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashRecord.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-simpleHashRecord.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashTable.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-simpleHashTable.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/threatmateState.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-threatmateState.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
-search/timeControl.$(OBJEXT): search/$(am__dirstamp) \
+search/libosl_la-timeControl.lo: search/$(am__dirstamp) \
 	search/$(DEPDIR)/$(am__dirstamp)
 stat/$(am__dirstamp):
 	@$(mkdir_p) stat
@@ -1757,27 +1834,27 @@ stat/$(am__dirstamp):
 stat/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) stat/$(DEPDIR)
 	@: > stat/$(DEPDIR)/$(am__dirstamp)
-stat/activityCount.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-activityCount.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/diagonalPreconditioner.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-diagonalPreconditioner.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/histogram.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-histogram.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/instanceMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-instanceMultiplier.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/iterativeLinearSolver.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-iterativeLinearSolver.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/matrixMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-matrixMultiplier.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/preconditioner.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-preconditioner.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/ratio.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-ratio.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/sparseInstance.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-sparseInstance.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/sparseRegressionMultiplier.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-sparseRegressionMultiplier.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
-stat/twoDimensionalStatistics.$(OBJEXT): stat/$(am__dirstamp) \
+stat/libosl_la-twoDimensionalStatistics.lo: stat/$(am__dirstamp) \
 	stat/$(DEPDIR)/$(am__dirstamp)
 state/$(am__dirstamp):
 	@$(mkdir_p) state
@@ -1785,15 +1862,15 @@ state/$(am__dirstamp):
 state/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) state/$(DEPDIR)
 	@: > state/$(DEPDIR)/$(am__dirstamp)
-state/evalHashEffectState.$(OBJEXT): state/$(am__dirstamp) \
+state/libosl_la-evalHashEffectState.lo: state/$(am__dirstamp) \
 	state/$(DEPDIR)/$(am__dirstamp)
-state/hashEffectState.$(OBJEXT): state/$(am__dirstamp) \
+state/libosl_la-hashEffectState.lo: state/$(am__dirstamp) \
 	state/$(DEPDIR)/$(am__dirstamp)
-state/numEffectState.$(OBJEXT): state/$(am__dirstamp) \
+state/libosl_la-numEffectState.lo: state/$(am__dirstamp) \
 	state/$(DEPDIR)/$(am__dirstamp)
-state/pawnMaskState.$(OBJEXT): state/$(am__dirstamp) \
+state/libosl_la-pawnMaskState.lo: state/$(am__dirstamp) \
 	state/$(DEPDIR)/$(am__dirstamp)
-state/simpleState.$(OBJEXT): state/$(am__dirstamp) \
+state/libosl_la-simpleState.lo: state/$(am__dirstamp) \
 	state/$(DEPDIR)/$(am__dirstamp)
 stl/$(am__dirstamp):
 	@$(mkdir_p) stl
@@ -1801,7 +1878,7 @@ stl/$(am__dirstamp):
 stl/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) stl/$(DEPDIR)
 	@: > stl/$(DEPDIR)/$(am__dirstamp)
-stl/pool_allocator.$(OBJEXT): stl/$(am__dirstamp) \
+stl/libosl_la-pool_allocator.lo: stl/$(am__dirstamp) \
 	stl/$(DEPDIR)/$(am__dirstamp)
 threatmate/$(am__dirstamp):
 	@$(mkdir_p) threatmate
@@ -1809,540 +1886,770 @@ threatmate/$(am__dirstamp):
 threatmate/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) threatmate/$(DEPDIR)
 	@: > threatmate/$(DEPDIR)/$(am__dirstamp)
-threatmate/kfendPredictor.$(OBJEXT): threatmate/$(am__dirstamp) \
+threatmate/libosl_la-kfendPredictor.lo: threatmate/$(am__dirstamp) \
 	threatmate/$(DEPDIR)/$(am__dirstamp)
-threatmate/richPredictor.$(OBJEXT): threatmate/$(am__dirstamp) \
+threatmate/libosl_la-richPredictor.lo: threatmate/$(am__dirstamp) \
 	threatmate/$(DEPDIR)/$(am__dirstamp)
-libosl.a: $(libosl_a_OBJECTS) $(libosl_a_DEPENDENCIES) 
-	-rm -f libosl.a
-	$(libosl_a_AR) libosl.a $(libosl_a_OBJECTS) $(libosl_a_LIBADD)
-	$(RANLIB) libosl.a
+libosl.la: $(libosl_la_OBJECTS) $(libosl_la_DEPENDENCIES) 
+	$(CXXLINK) -rpath $(libdir) $(libosl_la_LDFLAGS) $(libosl_la_OBJECTS) $(libosl_la_LIBADD) $(LIBS)
 third_party/tcmalloc/$(am__dirstamp):
 	@$(mkdir_p) third_party/tcmalloc
 	@: > third_party/tcmalloc/$(am__dirstamp)
 third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp):
 	@$(mkdir_p) third_party/tcmalloc/$(DEPDIR)
 	@: > third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-internal_logging.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-system-alloc.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT):  \
+third_party/tcmalloc/libtcmalloc_la-stacktrace.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
-libtcmalloc.a: $(libtcmalloc_a_OBJECTS) $(libtcmalloc_a_DEPENDENCIES) 
-	-rm -f libtcmalloc.a
-	$(libtcmalloc_a_AR) libtcmalloc.a $(libtcmalloc_a_OBJECTS) $(libtcmalloc_a_LIBADD)
-	$(RANLIB) libtcmalloc.a
+libtcmalloc.la: $(libtcmalloc_la_OBJECTS) $(libtcmalloc_la_DEPENDENCIES) 
+	$(CXXLINK) -rpath $(libdir) $(libtcmalloc_la_LDFLAGS) $(libtcmalloc_la_OBJECTS) $(libtcmalloc_la_LIBADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
-	-rm -f apply_move/doUndoMoveLock.$(OBJEXT)
-	-rm -f brinkmate/brinkmateState.$(OBJEXT)
-	-rm -f brinkmate/brinkmateTable.$(OBJEXT)
-	-rm -f brinkmate/searcher.$(OBJEXT)
-	-rm -f brinkmate/threatmatePool.$(OBJEXT)
-	-rm -f category/addEffect.$(OBJEXT)
-	-rm -f category/analyzer/categoryMoveVector.$(OBJEXT)
-	-rm -f category/analyzer/probOfEachCategory.$(OBJEXT)
-	-rm -f category/attackDefenceAroundKing.$(OBJEXT)
-	-rm -f category/bigramPosition.$(OBJEXT)
-	-rm -f category/breakThreatmate.$(OBJEXT)
-	-rm -f category/capture.$(OBJEXT)
-	-rm -f category/categoryUtil.$(OBJEXT)
-	-rm -f category/check.$(OBJEXT)
-	-rm -f category/defense.$(OBJEXT)
-	-rm -f category/escape.$(OBJEXT)
-	-rm -f category/fWMoveGen.$(OBJEXT)
-	-rm -f category/fullWidth.$(OBJEXT)
-	-rm -f category/gold.$(OBJEXT)
-	-rm -f category/kingEscape.$(OBJEXT)
-	-rm -f category/knight.$(OBJEXT)
-	-rm -f category/majorPiece.$(OBJEXT)
-	-rm -f category/mate.$(OBJEXT)
-	-rm -f category/moveEvaluation.$(OBJEXT)
-	-rm -f category/pawn.$(OBJEXT)
-	-rm -f category/probTable.$(OBJEXT)
-	-rm -f category/promote.$(OBJEXT)
-	-rm -f category/ptypePosition.$(OBJEXT)
-	-rm -f category/ptypePtypeProbTable.$(OBJEXT)
-	-rm -f category/silver.$(OBJEXT)
-	-rm -f category/standardMoveGenerator.$(OBJEXT)
-	-rm -f category/takeBack.$(OBJEXT)
-	-rm -f checkmate/analyzer/checkTableAnalyzer.$(OBJEXT)
-	-rm -f checkmate/analyzer/disproofTreeTraverser.$(OBJEXT)
-	-rm -f checkmate/analyzer/proofTreeDepth.$(OBJEXT)
-	-rm -f checkmate/analyzer/proofTreeTraverser.$(OBJEXT)
-	-rm -f checkmate/analyzer/recordSet.$(OBJEXT)
-	-rm -f checkmate/analyzer/showAllTree.$(OBJEXT)
-	-rm -f checkmate/analyzer/treeTraverser.$(OBJEXT)
-	-rm -f checkmate/analyzer/treeWriter.$(OBJEXT)
-	-rm -f checkmate/arrayCheckHashTable.$(OBJEXT)
-	-rm -f checkmate/checkHashRecord.$(OBJEXT)
-	-rm -f checkmate/checkMove.$(OBJEXT)
-	-rm -f checkmate/checkMoveGenerator.$(OBJEXT)
-	-rm -f checkmate/checkMoveList.$(OBJEXT)
-	-rm -f checkmate/checkStack.$(OBJEXT)
-	-rm -f checkmate/checkmateIfCapture.$(OBJEXT)
-	-rm -f checkmate/checkmateRecorder.$(OBJEXT)
-	-rm -f checkmate/checkmateSearcher.$(OBJEXT)
-	-rm -f checkmate/disproofPieces.$(OBJEXT)
-	-rm -f checkmate/dominanceTable.$(OBJEXT)
-	-rm -f checkmate/dualCheckmateSearcher.$(OBJEXT)
-	-rm -f checkmate/fixedDepthSearcher.$(OBJEXT)
-	-rm -f checkmate/immediateCheckmate.$(OBJEXT)
-	-rm -f checkmate/immediateCheckmateTable.$(OBJEXT)
-	-rm -f checkmate/king8Info.$(OBJEXT)
-	-rm -f checkmate/limitToCheckCount.$(OBJEXT)
-	-rm -f checkmate/oracleDisprover.$(OBJEXT)
-	-rm -f checkmate/oraclePool.$(OBJEXT)
-	-rm -f checkmate/oraclePoolLastMove.$(OBJEXT)
-	-rm -f checkmate/oracleProver.$(OBJEXT)
-	-rm -f checkmate/oracleProverLight.$(OBJEXT)
-	-rm -f checkmate/pieceCost.$(OBJEXT)
-	-rm -f checkmate/proofDisproof.$(OBJEXT)
-	-rm -f checkmate/proofNumberTable.$(OBJEXT)
-	-rm -f checkmate/proofPieces.$(OBJEXT)
-	-rm -f checkmate/sameBoardList.$(OBJEXT)
-	-rm -f checkmate/simpleCheckHashTable.$(OBJEXT)
-	-rm -f checkmate/twinList.$(OBJEXT)
-	-rm -f checkmate/twinTable.$(OBJEXT)
-	-rm -f checkmate/visitedCounter.$(OBJEXT)
-	-rm -f container/bitXmask.$(OBJEXT)
-	-rm -f container/moveLogProbVector.$(OBJEXT)
-	-rm -f container/moveStack.$(OBJEXT)
-	-rm -f container/moveVector.$(OBJEXT)
-	-rm -f container/nearMask.$(OBJEXT)
-	-rm -f container/pieceMask.$(OBJEXT)
-	-rm -f container/pieceValues.$(OBJEXT)
-	-rm -f container/pieceVector.$(OBJEXT)
-	-rm -f container/position8.$(OBJEXT)
-	-rm -f container/ptypeOPositionVector.$(OBJEXT)
-	-rm -f effect/boardBitMask.$(OBJEXT)
-	-rm -f effect/liberty8.$(OBJEXT)
-	-rm -f effect/liberty8Table.$(OBJEXT)
-	-rm -f effect/moveSignature.$(OBJEXT)
-	-rm -f effect/numBitmapEffect.$(OBJEXT)
-	-rm -f effect/signatureEffect.$(OBJEXT)
-	-rm -f effect_util/additionalEffect.$(OBJEXT)
-	-rm -f effect_util/effectUtil.$(OBJEXT)
-	-rm -f effect_util/neighboring25Direct.$(OBJEXT)
-	-rm -f effect_util/neighboring8Direct.$(OBJEXT)
-	-rm -f effect_util/sendOffPosition.$(OBJEXT)
-	-rm -f effect_util/shadowEffect.$(OBJEXT)
-	-rm -f enter_king/enterKing.$(OBJEXT)
-	-rm -f eval/eachPlayerAttackDefense.$(OBJEXT)
-	-rm -f eval/eachPlayerPieceEval.$(OBJEXT)
-	-rm -f eval/eachPlayerProgressEval.$(OBJEXT)
-	-rm -f eval/endgame/attackDefense.$(OBJEXT)
-	-rm -f eval/endgame/attackKing.$(OBJEXT)
-	-rm -f eval/endgame/defenseKing.$(OBJEXT)
-	-rm -f eval/endgame/kingPieceTable.$(OBJEXT)
-	-rm -f eval/pieceEval.$(OBJEXT)
-	-rm -f eval/ppair/piecePairEvalBase.$(OBJEXT)
-	-rm -f eval/ppair/piecePairPieceTable.$(OBJEXT)
-	-rm -f eval/ppair/piecePairRawTable.$(OBJEXT)
-	-rm -f eval/progressEval.$(OBJEXT)
-	-rm -f game_playing/alphaBetaPlayer.$(OBJEXT)
-	-rm -f game_playing/bookPlayer.$(OBJEXT)
-	-rm -f game_playing/computerPlayer.$(OBJEXT)
-	-rm -f game_playing/csaClient.$(OBJEXT)
-	-rm -f game_playing/csaLogger.$(OBJEXT)
-	-rm -f game_playing/csaTime.$(OBJEXT)
-	-rm -f game_playing/cuiClient.$(OBJEXT)
-	-rm -f game_playing/gameManager.$(OBJEXT)
-	-rm -f game_playing/gameState.$(OBJEXT)
-	-rm -f game_playing/gnuShogiClient.$(OBJEXT)
-	-rm -f game_playing/historyToTable.$(OBJEXT)
-	-rm -f game_playing/mtdfPlayer.$(OBJEXT)
-	-rm -f game_playing/openingBookTracer.$(OBJEXT)
-	-rm -f game_playing/recordTracer.$(OBJEXT)
-	-rm -f game_playing/searchPlayer.$(OBJEXT)
-	-rm -f game_playing/speculativeSearchPlayer.$(OBJEXT)
-	-rm -f game_playing/tableStack.$(OBJEXT)
-	-rm -f game_playing/timeKeeper.$(OBJEXT)
-	-rm -f game_playing/weightTracer.$(OBJEXT)
-	-rm -f game_playing/winCountTracer.$(OBJEXT)
-	-rm -f hash/boardKey.$(OBJEXT)
-	-rm -f hash/hashKey.$(OBJEXT)
-	-rm -f hash/hashKeyStack.$(OBJEXT)
-	-rm -f misc/alarm.$(OBJEXT)
-	-rm -f misc/mask.$(OBJEXT)
-	-rm -f misc/perfmon.$(OBJEXT)
-	-rm -f misc/random.$(OBJEXT)
-	-rm -f misc/realTime.$(OBJEXT)
-	-rm -f misc/trace.$(OBJEXT)
-	-rm -f move_classifier/blockLongEffect.$(OBJEXT)
-	-rm -f move_classifier/canAttackInNMoves.$(OBJEXT)
-	-rm -f move_classifier/check.$(OBJEXT)
-	-rm -f move_classifier/kingOpenMove.$(OBJEXT)
-	-rm -f move_classifier/safeMove.$(OBJEXT)
-	-rm -f move_classifier/trapRook.$(OBJEXT)
-	-rm -f move_generator/addEffect.$(OBJEXT)
-	-rm -f move_generator/addEffect8.$(OBJEXT)
-	-rm -f move_generator/addEffect8Table.$(OBJEXT)
-	-rm -f move_generator/addEffectTable.$(OBJEXT)
-	-rm -f move_generator/additionalLance.$(OBJEXT)
-	-rm -f move_generator/allMoves.$(OBJEXT)
-	-rm -f move_generator/attackToPinned.$(OBJEXT)
-	-rm -f move_generator/capture.$(OBJEXT)
-	-rm -f move_generator/drop.$(OBJEXT)
-	-rm -f move_generator/escape.$(OBJEXT)
-	-rm -f move_generator/legalMoves.$(OBJEXT)
-	-rm -f move_generator/open.$(OBJEXT)
-	-rm -f move_generator/pieceOnBoard.$(OBJEXT)
-	-rm -f move_generator/promote.$(OBJEXT)
-	-rm -f ntesuki/dumpPdNtesukiTable.$(OBJEXT)
-	-rm -f ntesuki/ntesukiCheckmateReason.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMove.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMoveGenerator.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMoveGeneratorAttack.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMoveGeneratorDefense.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMoveList.$(OBJEXT)
-	-rm -f ntesuki/ntesukiSearcher.$(OBJEXT)
-	-rm -f ntesuki/ntesukiSimulationSearcher.$(OBJEXT)
-	-rm -f ntesuki/pdNtesukiRecord.$(OBJEXT)
-	-rm -f ntesuki/pdNtesukiTable.$(OBJEXT)
-	-rm -f progress/effect5x3.$(OBJEXT)
-	-rm -f progress/effect5x3Table.$(OBJEXT)
-	-rm -f progress/ptypeProgress.$(OBJEXT)
-	-rm -f record/compactBoard.$(OBJEXT)
-	-rm -f record/csa.$(OBJEXT)
-	-rm -f record/csaRecord.$(OBJEXT)
-	-rm -f record/csaString.$(OBJEXT)
-	-rm -f record/kanjiPrint.$(OBJEXT)
-	-rm -f record/kisen.$(OBJEXT)
-	-rm -f record/opening/openingBook.$(OBJEXT)
-	-rm -f record/psn.$(OBJEXT)
-	-rm -f record/record.$(OBJEXT)
-	-rm -f search/alphaBeta.$(OBJEXT)
-	-rm -f search/analyzer/dotAnalyzer.$(OBJEXT)
-	-rm -f search/analyzer/dotAnalyzerAll.$(OBJEXT)
-	-rm -f search/analyzer/dotAnalyzerProof.$(OBJEXT)
-	-rm -f search/analyzer/dotWriter.$(OBJEXT)
-	-rm -f search/analyzer/logWriter.$(OBJEXT)
-	-rm -f search/analyzer/recordSet.$(OBJEXT)
-	-rm -f search/analyzer/tableAnalyzer.$(OBJEXT)
-	-rm -f search/bigramKillerMove.$(OBJEXT)
-	-rm -f search/categoryFlags.$(OBJEXT)
-	-rm -f search/dualThreatmateState.$(OBJEXT)
-	-rm -f search/historyTable.$(OBJEXT)
-	-rm -f search/killerMoveTable.$(OBJEXT)
-	-rm -f search/mtdf.$(OBJEXT)
-	-rm -f search/nullWindowSearch.$(OBJEXT)
-	-rm -f search/plainNullWindowSearch.$(OBJEXT)
-	-rm -f search/quiescenceGenerator.$(OBJEXT)
-	-rm -f search/quiescenceLog.$(OBJEXT)
-	-rm -f search/quiescenceRecord.$(OBJEXT)
-	-rm -f search/quiescenceSearch.$(OBJEXT)
-	-rm -f search/recordStack.$(OBJEXT)
-	-rm -f search/searchMoveSet.$(OBJEXT)
-	-rm -f search/searchMoveSorter.$(OBJEXT)
-	-rm -f search/searchMoveVector.$(OBJEXT)
-	-rm -f search/searchRecorder.$(OBJEXT)
-	-rm -f search/searchState.$(OBJEXT)
-	-rm -f search/searchWindow.$(OBJEXT)
-	-rm -f search/simpleHashRecord.$(OBJEXT)
-	-rm -f search/simpleHashTable.$(OBJEXT)
-	-rm -f search/threatmateState.$(OBJEXT)
-	-rm -f search/timeControl.$(OBJEXT)
-	-rm -f stat/activityCount.$(OBJEXT)
-	-rm -f stat/diagonalPreconditioner.$(OBJEXT)
-	-rm -f stat/histogram.$(OBJEXT)
-	-rm -f stat/instanceMultiplier.$(OBJEXT)
-	-rm -f stat/iterativeLinearSolver.$(OBJEXT)
-	-rm -f stat/matrixMultiplier.$(OBJEXT)
-	-rm -f stat/preconditioner.$(OBJEXT)
-	-rm -f stat/ratio.$(OBJEXT)
-	-rm -f stat/sparseInstance.$(OBJEXT)
-	-rm -f stat/sparseRegressionMultiplier.$(OBJEXT)
-	-rm -f stat/twoDimensionalStatistics.$(OBJEXT)
-	-rm -f state/evalHashEffectState.$(OBJEXT)
-	-rm -f state/hashEffectState.$(OBJEXT)
-	-rm -f state/numEffectState.$(OBJEXT)
-	-rm -f state/pawnMaskState.$(OBJEXT)
-	-rm -f state/simpleState.$(OBJEXT)
-	-rm -f stl/pool_allocator.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-internal_logging.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-malloc_extension.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-malloc_hook.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-stacktrace.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-system-alloc.$(OBJEXT)
-	-rm -f third_party/tcmalloc/libtcmalloc_a-tcmalloc.$(OBJEXT)
-	-rm -f threatmate/kfendPredictor.$(OBJEXT)
-	-rm -f threatmate/richPredictor.$(OBJEXT)
+	-rm -f apply_move/libosl_la-doUndoMoveLock.$(OBJEXT)
+	-rm -f apply_move/libosl_la-doUndoMoveLock.lo
+	-rm -f brinkmate/libosl_la-brinkmateState.$(OBJEXT)
+	-rm -f brinkmate/libosl_la-brinkmateState.lo
+	-rm -f brinkmate/libosl_la-brinkmateTable.$(OBJEXT)
+	-rm -f brinkmate/libosl_la-brinkmateTable.lo
+	-rm -f brinkmate/libosl_la-searcher.$(OBJEXT)
+	-rm -f brinkmate/libosl_la-searcher.lo
+	-rm -f brinkmate/libosl_la-threatmatePool.$(OBJEXT)
+	-rm -f brinkmate/libosl_la-threatmatePool.lo
+	-rm -f category/analyzer/libosl_la-categoryMoveVector.$(OBJEXT)
+	-rm -f category/analyzer/libosl_la-categoryMoveVector.lo
+	-rm -f category/analyzer/libosl_la-probOfEachCategory.$(OBJEXT)
+	-rm -f category/analyzer/libosl_la-probOfEachCategory.lo
+	-rm -f category/libosl_la-addEffect.$(OBJEXT)
+	-rm -f category/libosl_la-addEffect.lo
+	-rm -f category/libosl_la-attackDefenceAroundKing.$(OBJEXT)
+	-rm -f category/libosl_la-attackDefenceAroundKing.lo
+	-rm -f category/libosl_la-bigramPosition.$(OBJEXT)
+	-rm -f category/libosl_la-bigramPosition.lo
+	-rm -f category/libosl_la-breakThreatmate.$(OBJEXT)
+	-rm -f category/libosl_la-breakThreatmate.lo
+	-rm -f category/libosl_la-capture.$(OBJEXT)
+	-rm -f category/libosl_la-capture.lo
+	-rm -f category/libosl_la-categoryUtil.$(OBJEXT)
+	-rm -f category/libosl_la-categoryUtil.lo
+	-rm -f category/libosl_la-check.$(OBJEXT)
+	-rm -f category/libosl_la-check.lo
+	-rm -f category/libosl_la-defense.$(OBJEXT)
+	-rm -f category/libosl_la-defense.lo
+	-rm -f category/libosl_la-escape.$(OBJEXT)
+	-rm -f category/libosl_la-escape.lo
+	-rm -f category/libosl_la-fWMoveGen.$(OBJEXT)
+	-rm -f category/libosl_la-fWMoveGen.lo
+	-rm -f category/libosl_la-fullWidth.$(OBJEXT)
+	-rm -f category/libosl_la-fullWidth.lo
+	-rm -f category/libosl_la-gold.$(OBJEXT)
+	-rm -f category/libosl_la-gold.lo
+	-rm -f category/libosl_la-kingEscape.$(OBJEXT)
+	-rm -f category/libosl_la-kingEscape.lo
+	-rm -f category/libosl_la-knight.$(OBJEXT)
+	-rm -f category/libosl_la-knight.lo
+	-rm -f category/libosl_la-majorPiece.$(OBJEXT)
+	-rm -f category/libosl_la-majorPiece.lo
+	-rm -f category/libosl_la-mate.$(OBJEXT)
+	-rm -f category/libosl_la-mate.lo
+	-rm -f category/libosl_la-moveEvaluation.$(OBJEXT)
+	-rm -f category/libosl_la-moveEvaluation.lo
+	-rm -f category/libosl_la-pawn.$(OBJEXT)
+	-rm -f category/libosl_la-pawn.lo
+	-rm -f category/libosl_la-probTable.$(OBJEXT)
+	-rm -f category/libosl_la-probTable.lo
+	-rm -f category/libosl_la-promote.$(OBJEXT)
+	-rm -f category/libosl_la-promote.lo
+	-rm -f category/libosl_la-ptypePosition.$(OBJEXT)
+	-rm -f category/libosl_la-ptypePosition.lo
+	-rm -f category/libosl_la-ptypePtypeProbTable.$(OBJEXT)
+	-rm -f category/libosl_la-ptypePtypeProbTable.lo
+	-rm -f category/libosl_la-silver.$(OBJEXT)
+	-rm -f category/libosl_la-silver.lo
+	-rm -f category/libosl_la-standardMoveGenerator.$(OBJEXT)
+	-rm -f category/libosl_la-standardMoveGenerator.lo
+	-rm -f category/libosl_la-takeBack.$(OBJEXT)
+	-rm -f category/libosl_la-takeBack.lo
+	-rm -f checkmate/analyzer/libosl_la-checkTableAnalyzer.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-checkTableAnalyzer.lo
+	-rm -f checkmate/analyzer/libosl_la-disproofTreeTraverser.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-disproofTreeTraverser.lo
+	-rm -f checkmate/analyzer/libosl_la-proofTreeDepth.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-proofTreeDepth.lo
+	-rm -f checkmate/analyzer/libosl_la-proofTreeTraverser.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-proofTreeTraverser.lo
+	-rm -f checkmate/analyzer/libosl_la-recordSet.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-recordSet.lo
+	-rm -f checkmate/analyzer/libosl_la-showAllTree.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-showAllTree.lo
+	-rm -f checkmate/analyzer/libosl_la-treeTraverser.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-treeTraverser.lo
+	-rm -f checkmate/analyzer/libosl_la-treeWriter.$(OBJEXT)
+	-rm -f checkmate/analyzer/libosl_la-treeWriter.lo
+	-rm -f checkmate/libosl_la-arrayCheckHashTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-arrayCheckHashTable.lo
+	-rm -f checkmate/libosl_la-checkHashRecord.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkHashRecord.lo
+	-rm -f checkmate/libosl_la-checkMove.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkMove.lo
+	-rm -f checkmate/libosl_la-checkMoveGenerator.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkMoveGenerator.lo
+	-rm -f checkmate/libosl_la-checkMoveList.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkMoveList.lo
+	-rm -f checkmate/libosl_la-checkStack.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkStack.lo
+	-rm -f checkmate/libosl_la-checkmateIfCapture.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkmateIfCapture.lo
+	-rm -f checkmate/libosl_la-checkmateRecorder.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkmateRecorder.lo
+	-rm -f checkmate/libosl_la-checkmateSearcher.$(OBJEXT)
+	-rm -f checkmate/libosl_la-checkmateSearcher.lo
+	-rm -f checkmate/libosl_la-disproofPieces.$(OBJEXT)
+	-rm -f checkmate/libosl_la-disproofPieces.lo
+	-rm -f checkmate/libosl_la-dominanceTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-dominanceTable.lo
+	-rm -f checkmate/libosl_la-dualCheckmateSearcher.$(OBJEXT)
+	-rm -f checkmate/libosl_la-dualCheckmateSearcher.lo
+	-rm -f checkmate/libosl_la-fixedDepthSearcher.$(OBJEXT)
+	-rm -f checkmate/libosl_la-fixedDepthSearcher.lo
+	-rm -f checkmate/libosl_la-immediateCheckmate.$(OBJEXT)
+	-rm -f checkmate/libosl_la-immediateCheckmate.lo
+	-rm -f checkmate/libosl_la-immediateCheckmateTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-immediateCheckmateTable.lo
+	-rm -f checkmate/libosl_la-king8Info.$(OBJEXT)
+	-rm -f checkmate/libosl_la-king8Info.lo
+	-rm -f checkmate/libosl_la-limitToCheckCount.$(OBJEXT)
+	-rm -f checkmate/libosl_la-limitToCheckCount.lo
+	-rm -f checkmate/libosl_la-oracleDisprover.$(OBJEXT)
+	-rm -f checkmate/libosl_la-oracleDisprover.lo
+	-rm -f checkmate/libosl_la-oraclePool.$(OBJEXT)
+	-rm -f checkmate/libosl_la-oraclePool.lo
+	-rm -f checkmate/libosl_la-oraclePoolLastMove.$(OBJEXT)
+	-rm -f checkmate/libosl_la-oraclePoolLastMove.lo
+	-rm -f checkmate/libosl_la-oracleProver.$(OBJEXT)
+	-rm -f checkmate/libosl_la-oracleProver.lo
+	-rm -f checkmate/libosl_la-oracleProverLight.$(OBJEXT)
+	-rm -f checkmate/libosl_la-oracleProverLight.lo
+	-rm -f checkmate/libosl_la-pieceCost.$(OBJEXT)
+	-rm -f checkmate/libosl_la-pieceCost.lo
+	-rm -f checkmate/libosl_la-proofDisproof.$(OBJEXT)
+	-rm -f checkmate/libosl_la-proofDisproof.lo
+	-rm -f checkmate/libosl_la-proofNumberTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-proofNumberTable.lo
+	-rm -f checkmate/libosl_la-proofPieces.$(OBJEXT)
+	-rm -f checkmate/libosl_la-proofPieces.lo
+	-rm -f checkmate/libosl_la-sameBoardList.$(OBJEXT)
+	-rm -f checkmate/libosl_la-sameBoardList.lo
+	-rm -f checkmate/libosl_la-simpleCheckHashTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-simpleCheckHashTable.lo
+	-rm -f checkmate/libosl_la-twinList.$(OBJEXT)
+	-rm -f checkmate/libosl_la-twinList.lo
+	-rm -f checkmate/libosl_la-twinTable.$(OBJEXT)
+	-rm -f checkmate/libosl_la-twinTable.lo
+	-rm -f checkmate/libosl_la-visitedCounter.$(OBJEXT)
+	-rm -f checkmate/libosl_la-visitedCounter.lo
+	-rm -f container/libosl_la-bitXmask.$(OBJEXT)
+	-rm -f container/libosl_la-bitXmask.lo
+	-rm -f container/libosl_la-moveLogProbVector.$(OBJEXT)
+	-rm -f container/libosl_la-moveLogProbVector.lo
+	-rm -f container/libosl_la-moveStack.$(OBJEXT)
+	-rm -f container/libosl_la-moveStack.lo
+	-rm -f container/libosl_la-moveVector.$(OBJEXT)
+	-rm -f container/libosl_la-moveVector.lo
+	-rm -f container/libosl_la-nearMask.$(OBJEXT)
+	-rm -f container/libosl_la-nearMask.lo
+	-rm -f container/libosl_la-pieceMask.$(OBJEXT)
+	-rm -f container/libosl_la-pieceMask.lo
+	-rm -f container/libosl_la-pieceValues.$(OBJEXT)
+	-rm -f container/libosl_la-pieceValues.lo
+	-rm -f container/libosl_la-pieceVector.$(OBJEXT)
+	-rm -f container/libosl_la-pieceVector.lo
+	-rm -f container/libosl_la-position8.$(OBJEXT)
+	-rm -f container/libosl_la-position8.lo
+	-rm -f container/libosl_la-ptypeOPositionVector.$(OBJEXT)
+	-rm -f container/libosl_la-ptypeOPositionVector.lo
+	-rm -f effect/libosl_la-boardBitMask.$(OBJEXT)
+	-rm -f effect/libosl_la-boardBitMask.lo
+	-rm -f effect/libosl_la-liberty8.$(OBJEXT)
+	-rm -f effect/libosl_la-liberty8.lo
+	-rm -f effect/libosl_la-liberty8Table.$(OBJEXT)
+	-rm -f effect/libosl_la-liberty8Table.lo
+	-rm -f effect/libosl_la-moveSignature.$(OBJEXT)
+	-rm -f effect/libosl_la-moveSignature.lo
+	-rm -f effect/libosl_la-numBitmapEffect.$(OBJEXT)
+	-rm -f effect/libosl_la-numBitmapEffect.lo
+	-rm -f effect/libosl_la-signatureEffect.$(OBJEXT)
+	-rm -f effect/libosl_la-signatureEffect.lo
+	-rm -f effect_util/libosl_la-additionalEffect.$(OBJEXT)
+	-rm -f effect_util/libosl_la-additionalEffect.lo
+	-rm -f effect_util/libosl_la-effectUtil.$(OBJEXT)
+	-rm -f effect_util/libosl_la-effectUtil.lo
+	-rm -f effect_util/libosl_la-neighboring25Direct.$(OBJEXT)
+	-rm -f effect_util/libosl_la-neighboring25Direct.lo
+	-rm -f effect_util/libosl_la-neighboring8Direct.$(OBJEXT)
+	-rm -f effect_util/libosl_la-neighboring8Direct.lo
+	-rm -f effect_util/libosl_la-sendOffPosition.$(OBJEXT)
+	-rm -f effect_util/libosl_la-sendOffPosition.lo
+	-rm -f effect_util/libosl_la-shadowEffect.$(OBJEXT)
+	-rm -f effect_util/libosl_la-shadowEffect.lo
+	-rm -f enter_king/libosl_la-enterKing.$(OBJEXT)
+	-rm -f enter_king/libosl_la-enterKing.lo
+	-rm -f eval/endgame/libosl_la-attackDefense.$(OBJEXT)
+	-rm -f eval/endgame/libosl_la-attackDefense.lo
+	-rm -f eval/endgame/libosl_la-attackKing.$(OBJEXT)
+	-rm -f eval/endgame/libosl_la-attackKing.lo
+	-rm -f eval/endgame/libosl_la-defenseKing.$(OBJEXT)
+	-rm -f eval/endgame/libosl_la-defenseKing.lo
+	-rm -f eval/endgame/libosl_la-kingPieceTable.$(OBJEXT)
+	-rm -f eval/endgame/libosl_la-kingPieceTable.lo
+	-rm -f eval/libosl_la-eachPlayerAttackDefense.$(OBJEXT)
+	-rm -f eval/libosl_la-eachPlayerAttackDefense.lo
+	-rm -f eval/libosl_la-eachPlayerPieceEval.$(OBJEXT)
+	-rm -f eval/libosl_la-eachPlayerPieceEval.lo
+	-rm -f eval/libosl_la-eachPlayerProgressEval.$(OBJEXT)
+	-rm -f eval/libosl_la-eachPlayerProgressEval.lo
+	-rm -f eval/libosl_la-pieceEval.$(OBJEXT)
+	-rm -f eval/libosl_la-pieceEval.lo
+	-rm -f eval/libosl_la-progressEval.$(OBJEXT)
+	-rm -f eval/libosl_la-progressEval.lo
+	-rm -f eval/ppair/libosl_la-piecePairEvalBase.$(OBJEXT)
+	-rm -f eval/ppair/libosl_la-piecePairEvalBase.lo
+	-rm -f eval/ppair/libosl_la-piecePairPieceTable.$(OBJEXT)
+	-rm -f eval/ppair/libosl_la-piecePairPieceTable.lo
+	-rm -f eval/ppair/libosl_la-piecePairRawTable.$(OBJEXT)
+	-rm -f eval/ppair/libosl_la-piecePairRawTable.lo
+	-rm -f game_playing/libosl_la-alphaBetaPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-alphaBetaPlayer.lo
+	-rm -f game_playing/libosl_la-bookPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-bookPlayer.lo
+	-rm -f game_playing/libosl_la-computerPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-computerPlayer.lo
+	-rm -f game_playing/libosl_la-csaClient.$(OBJEXT)
+	-rm -f game_playing/libosl_la-csaClient.lo
+	-rm -f game_playing/libosl_la-csaLogger.$(OBJEXT)
+	-rm -f game_playing/libosl_la-csaLogger.lo
+	-rm -f game_playing/libosl_la-csaTime.$(OBJEXT)
+	-rm -f game_playing/libosl_la-csaTime.lo
+	-rm -f game_playing/libosl_la-cuiClient.$(OBJEXT)
+	-rm -f game_playing/libosl_la-cuiClient.lo
+	-rm -f game_playing/libosl_la-gameManager.$(OBJEXT)
+	-rm -f game_playing/libosl_la-gameManager.lo
+	-rm -f game_playing/libosl_la-gameState.$(OBJEXT)
+	-rm -f game_playing/libosl_la-gameState.lo
+	-rm -f game_playing/libosl_la-gnuShogiClient.$(OBJEXT)
+	-rm -f game_playing/libosl_la-gnuShogiClient.lo
+	-rm -f game_playing/libosl_la-historyToTable.$(OBJEXT)
+	-rm -f game_playing/libosl_la-historyToTable.lo
+	-rm -f game_playing/libosl_la-mtdfPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-mtdfPlayer.lo
+	-rm -f game_playing/libosl_la-openingBookTracer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-openingBookTracer.lo
+	-rm -f game_playing/libosl_la-recordTracer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-recordTracer.lo
+	-rm -f game_playing/libosl_la-searchPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-searchPlayer.lo
+	-rm -f game_playing/libosl_la-speculativeSearchPlayer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-speculativeSearchPlayer.lo
+	-rm -f game_playing/libosl_la-tableStack.$(OBJEXT)
+	-rm -f game_playing/libosl_la-tableStack.lo
+	-rm -f game_playing/libosl_la-timeKeeper.$(OBJEXT)
+	-rm -f game_playing/libosl_la-timeKeeper.lo
+	-rm -f game_playing/libosl_la-weightTracer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-weightTracer.lo
+	-rm -f game_playing/libosl_la-winCountTracer.$(OBJEXT)
+	-rm -f game_playing/libosl_la-winCountTracer.lo
+	-rm -f hash/libosl_la-boardKey.$(OBJEXT)
+	-rm -f hash/libosl_la-boardKey.lo
+	-rm -f hash/libosl_la-hashKey.$(OBJEXT)
+	-rm -f hash/libosl_la-hashKey.lo
+	-rm -f hash/libosl_la-hashKeyStack.$(OBJEXT)
+	-rm -f hash/libosl_la-hashKeyStack.lo
+	-rm -f misc/libosl_la-alarm.$(OBJEXT)
+	-rm -f misc/libosl_la-alarm.lo
+	-rm -f misc/libosl_la-mask.$(OBJEXT)
+	-rm -f misc/libosl_la-mask.lo
+	-rm -f misc/libosl_la-perfmon.$(OBJEXT)
+	-rm -f misc/libosl_la-perfmon.lo
+	-rm -f misc/libosl_la-random.$(OBJEXT)
+	-rm -f misc/libosl_la-random.lo
+	-rm -f misc/libosl_la-realTime.$(OBJEXT)
+	-rm -f misc/libosl_la-realTime.lo
+	-rm -f misc/libosl_la-trace.$(OBJEXT)
+	-rm -f misc/libosl_la-trace.lo
+	-rm -f move_classifier/libosl_la-blockLongEffect.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-blockLongEffect.lo
+	-rm -f move_classifier/libosl_la-canAttackInNMoves.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-canAttackInNMoves.lo
+	-rm -f move_classifier/libosl_la-check.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-check.lo
+	-rm -f move_classifier/libosl_la-kingOpenMove.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-kingOpenMove.lo
+	-rm -f move_classifier/libosl_la-safeMove.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-safeMove.lo
+	-rm -f move_classifier/libosl_la-trapRook.$(OBJEXT)
+	-rm -f move_classifier/libosl_la-trapRook.lo
+	-rm -f move_generator/libosl_la-addEffect.$(OBJEXT)
+	-rm -f move_generator/libosl_la-addEffect.lo
+	-rm -f move_generator/libosl_la-addEffect8.$(OBJEXT)
+	-rm -f move_generator/libosl_la-addEffect8.lo
+	-rm -f move_generator/libosl_la-addEffect8Table.$(OBJEXT)
+	-rm -f move_generator/libosl_la-addEffect8Table.lo
+	-rm -f move_generator/libosl_la-addEffectTable.$(OBJEXT)
+	-rm -f move_generator/libosl_la-addEffectTable.lo
+	-rm -f move_generator/libosl_la-additionalLance.$(OBJEXT)
+	-rm -f move_generator/libosl_la-additionalLance.lo
+	-rm -f move_generator/libosl_la-allMoves.$(OBJEXT)
+	-rm -f move_generator/libosl_la-allMoves.lo
+	-rm -f move_generator/libosl_la-attackToPinned.$(OBJEXT)
+	-rm -f move_generator/libosl_la-attackToPinned.lo
+	-rm -f move_generator/libosl_la-capture.$(OBJEXT)
+	-rm -f move_generator/libosl_la-capture.lo
+	-rm -f move_generator/libosl_la-drop.$(OBJEXT)
+	-rm -f move_generator/libosl_la-drop.lo
+	-rm -f move_generator/libosl_la-escape.$(OBJEXT)
+	-rm -f move_generator/libosl_la-escape.lo
+	-rm -f move_generator/libosl_la-legalMoves.$(OBJEXT)
+	-rm -f move_generator/libosl_la-legalMoves.lo
+	-rm -f move_generator/libosl_la-open.$(OBJEXT)
+	-rm -f move_generator/libosl_la-open.lo
+	-rm -f move_generator/libosl_la-pieceOnBoard.$(OBJEXT)
+	-rm -f move_generator/libosl_la-pieceOnBoard.lo
+	-rm -f move_generator/libosl_la-promote.$(OBJEXT)
+	-rm -f move_generator/libosl_la-promote.lo
+	-rm -f ntesuki/libosl_la-dumpPdNtesukiTable.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-dumpPdNtesukiTable.lo
+	-rm -f ntesuki/libosl_la-ntesukiCheckmateReason.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiCheckmateReason.lo
+	-rm -f ntesuki/libosl_la-ntesukiMove.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiMove.lo
+	-rm -f ntesuki/libosl_la-ntesukiMoveGenerator.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiMoveGenerator.lo
+	-rm -f ntesuki/libosl_la-ntesukiMoveGeneratorAttack.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo
+	-rm -f ntesuki/libosl_la-ntesukiMoveGeneratorDefense.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo
+	-rm -f ntesuki/libosl_la-ntesukiMoveList.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiMoveList.lo
+	-rm -f ntesuki/libosl_la-ntesukiSearcher.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiSearcher.lo
+	-rm -f ntesuki/libosl_la-ntesukiSimulationSearcher.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-ntesukiSimulationSearcher.lo
+	-rm -f ntesuki/libosl_la-pdNtesukiRecord.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-pdNtesukiRecord.lo
+	-rm -f ntesuki/libosl_la-pdNtesukiTable.$(OBJEXT)
+	-rm -f ntesuki/libosl_la-pdNtesukiTable.lo
+	-rm -f progress/libosl_la-effect5x3.$(OBJEXT)
+	-rm -f progress/libosl_la-effect5x3.lo
+	-rm -f progress/libosl_la-effect5x3Table.$(OBJEXT)
+	-rm -f progress/libosl_la-effect5x3Table.lo
+	-rm -f progress/libosl_la-ptypeProgress.$(OBJEXT)
+	-rm -f progress/libosl_la-ptypeProgress.lo
+	-rm -f record/libosl_la-compactBoard.$(OBJEXT)
+	-rm -f record/libosl_la-compactBoard.lo
+	-rm -f record/libosl_la-csa.$(OBJEXT)
+	-rm -f record/libosl_la-csa.lo
+	-rm -f record/libosl_la-csaRecord.$(OBJEXT)
+	-rm -f record/libosl_la-csaRecord.lo
+	-rm -f record/libosl_la-csaString.$(OBJEXT)
+	-rm -f record/libosl_la-csaString.lo
+	-rm -f record/libosl_la-kanjiPrint.$(OBJEXT)
+	-rm -f record/libosl_la-kanjiPrint.lo
+	-rm -f record/libosl_la-kisen.$(OBJEXT)
+	-rm -f record/libosl_la-kisen.lo
+	-rm -f record/libosl_la-psn.$(OBJEXT)
+	-rm -f record/libosl_la-psn.lo
+	-rm -f record/libosl_la-record.$(OBJEXT)
+	-rm -f record/libosl_la-record.lo
+	-rm -f record/opening/libosl_la-openingBook.$(OBJEXT)
+	-rm -f record/opening/libosl_la-openingBook.lo
+	-rm -f search/analyzer/libosl_la-dotAnalyzer.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-dotAnalyzer.lo
+	-rm -f search/analyzer/libosl_la-dotAnalyzerAll.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-dotAnalyzerAll.lo
+	-rm -f search/analyzer/libosl_la-dotAnalyzerProof.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-dotAnalyzerProof.lo
+	-rm -f search/analyzer/libosl_la-dotWriter.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-dotWriter.lo
+	-rm -f search/analyzer/libosl_la-logWriter.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-logWriter.lo
+	-rm -f search/analyzer/libosl_la-recordSet.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-recordSet.lo
+	-rm -f search/analyzer/libosl_la-tableAnalyzer.$(OBJEXT)
+	-rm -f search/analyzer/libosl_la-tableAnalyzer.lo
+	-rm -f search/libosl_la-alphaBeta.$(OBJEXT)
+	-rm -f search/libosl_la-alphaBeta.lo
+	-rm -f search/libosl_la-bigramKillerMove.$(OBJEXT)
+	-rm -f search/libosl_la-bigramKillerMove.lo
+	-rm -f search/libosl_la-categoryFlags.$(OBJEXT)
+	-rm -f search/libosl_la-categoryFlags.lo
+	-rm -f search/libosl_la-dualThreatmateState.$(OBJEXT)
+	-rm -f search/libosl_la-dualThreatmateState.lo
+	-rm -f search/libosl_la-historyTable.$(OBJEXT)
+	-rm -f search/libosl_la-historyTable.lo
+	-rm -f search/libosl_la-killerMoveTable.$(OBJEXT)
+	-rm -f search/libosl_la-killerMoveTable.lo
+	-rm -f search/libosl_la-mtdf.$(OBJEXT)
+	-rm -f search/libosl_la-mtdf.lo
+	-rm -f search/libosl_la-nullWindowSearch.$(OBJEXT)
+	-rm -f search/libosl_la-nullWindowSearch.lo
+	-rm -f search/libosl_la-plainNullWindowSearch.$(OBJEXT)
+	-rm -f search/libosl_la-plainNullWindowSearch.lo
+	-rm -f search/libosl_la-quiescenceGenerator.$(OBJEXT)
+	-rm -f search/libosl_la-quiescenceGenerator.lo
+	-rm -f search/libosl_la-quiescenceLog.$(OBJEXT)
+	-rm -f search/libosl_la-quiescenceLog.lo
+	-rm -f search/libosl_la-quiescenceRecord.$(OBJEXT)
+	-rm -f search/libosl_la-quiescenceRecord.lo
+	-rm -f search/libosl_la-quiescenceSearch.$(OBJEXT)
+	-rm -f search/libosl_la-quiescenceSearch.lo
+	-rm -f search/libosl_la-recordStack.$(OBJEXT)
+	-rm -f search/libosl_la-recordStack.lo
+	-rm -f search/libosl_la-searchMoveSet.$(OBJEXT)
+	-rm -f search/libosl_la-searchMoveSet.lo
+	-rm -f search/libosl_la-searchMoveSorter.$(OBJEXT)
+	-rm -f search/libosl_la-searchMoveSorter.lo
+	-rm -f search/libosl_la-searchMoveVector.$(OBJEXT)
+	-rm -f search/libosl_la-searchMoveVector.lo
+	-rm -f search/libosl_la-searchRecorder.$(OBJEXT)
+	-rm -f search/libosl_la-searchRecorder.lo
+	-rm -f search/libosl_la-searchState.$(OBJEXT)
+	-rm -f search/libosl_la-searchState.lo
+	-rm -f search/libosl_la-searchWindow.$(OBJEXT)
+	-rm -f search/libosl_la-searchWindow.lo
+	-rm -f search/libosl_la-simpleHashRecord.$(OBJEXT)
+	-rm -f search/libosl_la-simpleHashRecord.lo
+	-rm -f search/libosl_la-simpleHashTable.$(OBJEXT)
+	-rm -f search/libosl_la-simpleHashTable.lo
+	-rm -f search/libosl_la-threatmateState.$(OBJEXT)
+	-rm -f search/libosl_la-threatmateState.lo
+	-rm -f search/libosl_la-timeControl.$(OBJEXT)
+	-rm -f search/libosl_la-timeControl.lo
+	-rm -f stat/libosl_la-activityCount.$(OBJEXT)
+	-rm -f stat/libosl_la-activityCount.lo
+	-rm -f stat/libosl_la-diagonalPreconditioner.$(OBJEXT)
+	-rm -f stat/libosl_la-diagonalPreconditioner.lo
+	-rm -f stat/libosl_la-histogram.$(OBJEXT)
+	-rm -f stat/libosl_la-histogram.lo
+	-rm -f stat/libosl_la-instanceMultiplier.$(OBJEXT)
+	-rm -f stat/libosl_la-instanceMultiplier.lo
+	-rm -f stat/libosl_la-iterativeLinearSolver.$(OBJEXT)
+	-rm -f stat/libosl_la-iterativeLinearSolver.lo
+	-rm -f stat/libosl_la-matrixMultiplier.$(OBJEXT)
+	-rm -f stat/libosl_la-matrixMultiplier.lo
+	-rm -f stat/libosl_la-preconditioner.$(OBJEXT)
+	-rm -f stat/libosl_la-preconditioner.lo
+	-rm -f stat/libosl_la-ratio.$(OBJEXT)
+	-rm -f stat/libosl_la-ratio.lo
+	-rm -f stat/libosl_la-sparseInstance.$(OBJEXT)
+	-rm -f stat/libosl_la-sparseInstance.lo
+	-rm -f stat/libosl_la-sparseRegressionMultiplier.$(OBJEXT)
+	-rm -f stat/libosl_la-sparseRegressionMultiplier.lo
+	-rm -f stat/libosl_la-twoDimensionalStatistics.$(OBJEXT)
+	-rm -f stat/libosl_la-twoDimensionalStatistics.lo
+	-rm -f state/libosl_la-evalHashEffectState.$(OBJEXT)
+	-rm -f state/libosl_la-evalHashEffectState.lo
+	-rm -f state/libosl_la-hashEffectState.$(OBJEXT)
+	-rm -f state/libosl_la-hashEffectState.lo
+	-rm -f state/libosl_la-numEffectState.$(OBJEXT)
+	-rm -f state/libosl_la-numEffectState.lo
+	-rm -f state/libosl_la-pawnMaskState.$(OBJEXT)
+	-rm -f state/libosl_la-pawnMaskState.lo
+	-rm -f state/libosl_la-simpleState.$(OBJEXT)
+	-rm -f state/libosl_la-simpleState.lo
+	-rm -f stl/libosl_la-pool_allocator.$(OBJEXT)
+	-rm -f stl/libosl_la-pool_allocator.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-internal_logging.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-internal_logging.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-malloc_extension.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-malloc_hook.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-stacktrace.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-stacktrace.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-system-alloc.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-system-alloc.lo
+	-rm -f third_party/tcmalloc/libtcmalloc_la-tcmalloc.$(OBJEXT)
+	-rm -f third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo
+	-rm -f threatmate/libosl_la-kfendPredictor.$(OBJEXT)
+	-rm -f threatmate/libosl_la-kfendPredictor.lo
+	-rm -f threatmate/libosl_la-richPredictor.$(OBJEXT)
+	-rm -f threatmate/libosl_la-richPredictor.lo
 
 distclean-compile:
 	-rm -f *.tab.c
 
-include ./$(DEPDIR)/boardTable.Po
-include ./$(DEPDIR)/centering3x3.Po
-include ./$(DEPDIR)/centering5x3.Po
-include ./$(DEPDIR)/direction.Po
-include ./$(DEPDIR)/move.Po
-include ./$(DEPDIR)/moveLogProb.Po
-include ./$(DEPDIR)/offset.Po
-include ./$(DEPDIR)/offset32.Po
-include ./$(DEPDIR)/oslConfig.Po
-include ./$(DEPDIR)/pathEncoding.Po
-include ./$(DEPDIR)/piece.Po
-include ./$(DEPDIR)/pieceStand.Po
-include ./$(DEPDIR)/pieceStandIO.Po
-include ./$(DEPDIR)/pieceTable.Po
-include ./$(DEPDIR)/player.Po
-include ./$(DEPDIR)/position.Po
-include ./$(DEPDIR)/positionCompressor.Po
-include ./$(DEPDIR)/ptype.Po
-include ./$(DEPDIR)/ptypeList.Po
-include ./$(DEPDIR)/ptypeTable.Po
-include ./$(DEPDIR)/repetitionCounter.Po
-include ./$(DEPDIR)/sennichite.Po
-include ./$(DEPDIR)/tables.Po
-include apply_move/$(DEPDIR)/doUndoMoveLock.Po
-include brinkmate/$(DEPDIR)/brinkmateState.Po
-include brinkmate/$(DEPDIR)/brinkmateTable.Po
-include brinkmate/$(DEPDIR)/searcher.Po
-include brinkmate/$(DEPDIR)/threatmatePool.Po
-include category/$(DEPDIR)/addEffect.Po
-include category/$(DEPDIR)/attackDefenceAroundKing.Po
-include category/$(DEPDIR)/bigramPosition.Po
-include category/$(DEPDIR)/breakThreatmate.Po
-include category/$(DEPDIR)/capture.Po
-include category/$(DEPDIR)/categoryUtil.Po
-include category/$(DEPDIR)/check.Po
-include category/$(DEPDIR)/defense.Po
-include category/$(DEPDIR)/escape.Po
-include category/$(DEPDIR)/fWMoveGen.Po
-include category/$(DEPDIR)/fullWidth.Po
-include category/$(DEPDIR)/gold.Po
-include category/$(DEPDIR)/kingEscape.Po
-include category/$(DEPDIR)/knight.Po
-include category/$(DEPDIR)/majorPiece.Po
-include category/$(DEPDIR)/mate.Po
-include category/$(DEPDIR)/moveEvaluation.Po
-include category/$(DEPDIR)/pawn.Po
-include category/$(DEPDIR)/probTable.Po
-include category/$(DEPDIR)/promote.Po
-include category/$(DEPDIR)/ptypePosition.Po
-include category/$(DEPDIR)/ptypePtypeProbTable.Po
-include category/$(DEPDIR)/silver.Po
-include category/$(DEPDIR)/standardMoveGenerator.Po
-include category/$(DEPDIR)/takeBack.Po
-include category/analyzer/$(DEPDIR)/categoryMoveVector.Po
-include category/analyzer/$(DEPDIR)/probOfEachCategory.Po
-include checkmate/$(DEPDIR)/arrayCheckHashTable.Po
-include checkmate/$(DEPDIR)/checkHashRecord.Po
-include checkmate/$(DEPDIR)/checkMove.Po
-include checkmate/$(DEPDIR)/checkMoveGenerator.Po
-include checkmate/$(DEPDIR)/checkMoveList.Po
-include checkmate/$(DEPDIR)/checkStack.Po
-include checkmate/$(DEPDIR)/checkmateIfCapture.Po
-include checkmate/$(DEPDIR)/checkmateRecorder.Po
-include checkmate/$(DEPDIR)/checkmateSearcher.Po
-include checkmate/$(DEPDIR)/disproofPieces.Po
-include checkmate/$(DEPDIR)/dominanceTable.Po
-include checkmate/$(DEPDIR)/dualCheckmateSearcher.Po
-include checkmate/$(DEPDIR)/fixedDepthSearcher.Po
-include checkmate/$(DEPDIR)/immediateCheckmate.Po
-include checkmate/$(DEPDIR)/immediateCheckmateTable.Po
-include checkmate/$(DEPDIR)/king8Info.Po
-include checkmate/$(DEPDIR)/limitToCheckCount.Po
-include checkmate/$(DEPDIR)/oracleDisprover.Po
-include checkmate/$(DEPDIR)/oraclePool.Po
-include checkmate/$(DEPDIR)/oraclePoolLastMove.Po
-include checkmate/$(DEPDIR)/oracleProver.Po
-include checkmate/$(DEPDIR)/oracleProverLight.Po
-include checkmate/$(DEPDIR)/pieceCost.Po
-include checkmate/$(DEPDIR)/proofDisproof.Po
-include checkmate/$(DEPDIR)/proofNumberTable.Po
-include checkmate/$(DEPDIR)/proofPieces.Po
-include checkmate/$(DEPDIR)/sameBoardList.Po
-include checkmate/$(DEPDIR)/simpleCheckHashTable.Po
-include checkmate/$(DEPDIR)/twinList.Po
-include checkmate/$(DEPDIR)/twinTable.Po
-include checkmate/$(DEPDIR)/visitedCounter.Po
-include checkmate/analyzer/$(DEPDIR)/checkTableAnalyzer.Po
-include checkmate/analyzer/$(DEPDIR)/disproofTreeTraverser.Po
-include checkmate/analyzer/$(DEPDIR)/proofTreeDepth.Po
-include checkmate/analyzer/$(DEPDIR)/proofTreeTraverser.Po
-include checkmate/analyzer/$(DEPDIR)/recordSet.Po
-include checkmate/analyzer/$(DEPDIR)/showAllTree.Po
-include checkmate/analyzer/$(DEPDIR)/treeTraverser.Po
-include checkmate/analyzer/$(DEPDIR)/treeWriter.Po
-include container/$(DEPDIR)/bitXmask.Po
-include container/$(DEPDIR)/moveLogProbVector.Po
-include container/$(DEPDIR)/moveStack.Po
-include container/$(DEPDIR)/moveVector.Po
-include container/$(DEPDIR)/nearMask.Po
-include container/$(DEPDIR)/pieceMask.Po
-include container/$(DEPDIR)/pieceValues.Po
-include container/$(DEPDIR)/pieceVector.Po
-include container/$(DEPDIR)/position8.Po
-include container/$(DEPDIR)/ptypeOPositionVector.Po
-include effect/$(DEPDIR)/boardBitMask.Po
-include effect/$(DEPDIR)/liberty8.Po
-include effect/$(DEPDIR)/liberty8Table.Po
-include effect/$(DEPDIR)/moveSignature.Po
-include effect/$(DEPDIR)/numBitmapEffect.Po
-include effect/$(DEPDIR)/signatureEffect.Po
-include effect_util/$(DEPDIR)/additionalEffect.Po
-include effect_util/$(DEPDIR)/effectUtil.Po
-include effect_util/$(DEPDIR)/neighboring25Direct.Po
-include effect_util/$(DEPDIR)/neighboring8Direct.Po
-include effect_util/$(DEPDIR)/sendOffPosition.Po
-include effect_util/$(DEPDIR)/shadowEffect.Po
-include enter_king/$(DEPDIR)/enterKing.Po
-include eval/$(DEPDIR)/eachPlayerAttackDefense.Po
-include eval/$(DEPDIR)/eachPlayerPieceEval.Po
-include eval/$(DEPDIR)/eachPlayerProgressEval.Po
-include eval/$(DEPDIR)/pieceEval.Po
-include eval/$(DEPDIR)/progressEval.Po
-include eval/endgame/$(DEPDIR)/attackDefense.Po
-include eval/endgame/$(DEPDIR)/attackKing.Po
-include eval/endgame/$(DEPDIR)/defenseKing.Po
-include eval/endgame/$(DEPDIR)/kingPieceTable.Po
-include eval/ppair/$(DEPDIR)/piecePairEvalBase.Po
-include eval/ppair/$(DEPDIR)/piecePairPieceTable.Po
-include eval/ppair/$(DEPDIR)/piecePairRawTable.Po
-include game_playing/$(DEPDIR)/alphaBetaPlayer.Po
-include game_playing/$(DEPDIR)/bookPlayer.Po
-include game_playing/$(DEPDIR)/computerPlayer.Po
-include game_playing/$(DEPDIR)/csaClient.Po
-include game_playing/$(DEPDIR)/csaLogger.Po
-include game_playing/$(DEPDIR)/csaTime.Po
-include game_playing/$(DEPDIR)/cuiClient.Po
-include game_playing/$(DEPDIR)/gameManager.Po
-include game_playing/$(DEPDIR)/gameState.Po
-include game_playing/$(DEPDIR)/gnuShogiClient.Po
-include game_playing/$(DEPDIR)/historyToTable.Po
-include game_playing/$(DEPDIR)/mtdfPlayer.Po
-include game_playing/$(DEPDIR)/openingBookTracer.Po
-include game_playing/$(DEPDIR)/recordTracer.Po
-include game_playing/$(DEPDIR)/searchPlayer.Po
-include game_playing/$(DEPDIR)/speculativeSearchPlayer.Po
-include game_playing/$(DEPDIR)/tableStack.Po
-include game_playing/$(DEPDIR)/timeKeeper.Po
-include game_playing/$(DEPDIR)/weightTracer.Po
-include game_playing/$(DEPDIR)/winCountTracer.Po
-include hash/$(DEPDIR)/boardKey.Po
-include hash/$(DEPDIR)/hashKey.Po
-include hash/$(DEPDIR)/hashKeyStack.Po
-include misc/$(DEPDIR)/alarm.Po
-include misc/$(DEPDIR)/mask.Po
-include misc/$(DEPDIR)/perfmon.Po
-include misc/$(DEPDIR)/random.Po
-include misc/$(DEPDIR)/realTime.Po
-include misc/$(DEPDIR)/trace.Po
-include move_classifier/$(DEPDIR)/blockLongEffect.Po
-include move_classifier/$(DEPDIR)/canAttackInNMoves.Po
-include move_classifier/$(DEPDIR)/check.Po
-include move_classifier/$(DEPDIR)/kingOpenMove.Po
-include move_classifier/$(DEPDIR)/safeMove.Po
-include move_classifier/$(DEPDIR)/trapRook.Po
-include move_generator/$(DEPDIR)/addEffect.Po
-include move_generator/$(DEPDIR)/addEffect8.Po
-include move_generator/$(DEPDIR)/addEffect8Table.Po
-include move_generator/$(DEPDIR)/addEffectTable.Po
-include move_generator/$(DEPDIR)/additionalLance.Po
-include move_generator/$(DEPDIR)/allMoves.Po
-include move_generator/$(DEPDIR)/attackToPinned.Po
-include move_generator/$(DEPDIR)/capture.Po
-include move_generator/$(DEPDIR)/drop.Po
-include move_generator/$(DEPDIR)/escape.Po
-include move_generator/$(DEPDIR)/legalMoves.Po
-include move_generator/$(DEPDIR)/open.Po
-include move_generator/$(DEPDIR)/pieceOnBoard.Po
-include move_generator/$(DEPDIR)/promote.Po
-include ntesuki/$(DEPDIR)/dumpPdNtesukiTable.Po
-include ntesuki/$(DEPDIR)/ntesukiCheckmateReason.Po
-include ntesuki/$(DEPDIR)/ntesukiMove.Po
-include ntesuki/$(DEPDIR)/ntesukiMoveGenerator.Po
-include ntesuki/$(DEPDIR)/ntesukiMoveGeneratorAttack.Po
-include ntesuki/$(DEPDIR)/ntesukiMoveGeneratorDefense.Po
-include ntesuki/$(DEPDIR)/ntesukiMoveList.Po
-include ntesuki/$(DEPDIR)/ntesukiSearcher.Po
-include ntesuki/$(DEPDIR)/ntesukiSimulationSearcher.Po
-include ntesuki/$(DEPDIR)/pdNtesukiRecord.Po
-include ntesuki/$(DEPDIR)/pdNtesukiTable.Po
-include progress/$(DEPDIR)/effect5x3.Po
-include progress/$(DEPDIR)/effect5x3Table.Po
-include progress/$(DEPDIR)/ptypeProgress.Po
-include record/$(DEPDIR)/compactBoard.Po
-include record/$(DEPDIR)/csa.Po
-include record/$(DEPDIR)/csaRecord.Po
-include record/$(DEPDIR)/csaString.Po
-include record/$(DEPDIR)/kanjiPrint.Po
-include record/$(DEPDIR)/kisen.Po
-include record/$(DEPDIR)/psn.Po
-include record/$(DEPDIR)/record.Po
-include record/opening/$(DEPDIR)/openingBook.Po
-include search/$(DEPDIR)/alphaBeta.Po
-include search/$(DEPDIR)/bigramKillerMove.Po
-include search/$(DEPDIR)/categoryFlags.Po
-include search/$(DEPDIR)/dualThreatmateState.Po
-include search/$(DEPDIR)/historyTable.Po
-include search/$(DEPDIR)/killerMoveTable.Po
-include search/$(DEPDIR)/mtdf.Po
-include search/$(DEPDIR)/nullWindowSearch.Po
-include search/$(DEPDIR)/plainNullWindowSearch.Po
-include search/$(DEPDIR)/quiescenceGenerator.Po
-include search/$(DEPDIR)/quiescenceLog.Po
-include search/$(DEPDIR)/quiescenceRecord.Po
-include search/$(DEPDIR)/quiescenceSearch.Po
-include search/$(DEPDIR)/recordStack.Po
-include search/$(DEPDIR)/searchMoveSet.Po
-include search/$(DEPDIR)/searchMoveSorter.Po
-include search/$(DEPDIR)/searchMoveVector.Po
-include search/$(DEPDIR)/searchRecorder.Po
-include search/$(DEPDIR)/searchState.Po
-include search/$(DEPDIR)/searchWindow.Po
-include search/$(DEPDIR)/simpleHashRecord.Po
-include search/$(DEPDIR)/simpleHashTable.Po
-include search/$(DEPDIR)/threatmateState.Po
-include search/$(DEPDIR)/timeControl.Po
-include search/analyzer/$(DEPDIR)/dotAnalyzer.Po
-include search/analyzer/$(DEPDIR)/dotAnalyzerAll.Po
-include search/analyzer/$(DEPDIR)/dotAnalyzerProof.Po
-include search/analyzer/$(DEPDIR)/dotWriter.Po
-include search/analyzer/$(DEPDIR)/logWriter.Po
-include search/analyzer/$(DEPDIR)/recordSet.Po
-include search/analyzer/$(DEPDIR)/tableAnalyzer.Po
-include stat/$(DEPDIR)/activityCount.Po
-include stat/$(DEPDIR)/diagonalPreconditioner.Po
-include stat/$(DEPDIR)/histogram.Po
-include stat/$(DEPDIR)/instanceMultiplier.Po
-include stat/$(DEPDIR)/iterativeLinearSolver.Po
-include stat/$(DEPDIR)/matrixMultiplier.Po
-include stat/$(DEPDIR)/preconditioner.Po
-include stat/$(DEPDIR)/ratio.Po
-include stat/$(DEPDIR)/sparseInstance.Po
-include stat/$(DEPDIR)/sparseRegressionMultiplier.Po
-include stat/$(DEPDIR)/twoDimensionalStatistics.Po
-include state/$(DEPDIR)/evalHashEffectState.Po
-include state/$(DEPDIR)/hashEffectState.Po
-include state/$(DEPDIR)/numEffectState.Po
-include state/$(DEPDIR)/pawnMaskState.Po
-include state/$(DEPDIR)/simpleState.Po
-include stl/$(DEPDIR)/pool_allocator.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po
-include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po
-include threatmate/$(DEPDIR)/kfendPredictor.Po
-include threatmate/$(DEPDIR)/richPredictor.Po
+include ./$(DEPDIR)/libosl_la-boardTable.Plo
+include ./$(DEPDIR)/libosl_la-centering3x3.Plo
+include ./$(DEPDIR)/libosl_la-centering5x3.Plo
+include ./$(DEPDIR)/libosl_la-direction.Plo
+include ./$(DEPDIR)/libosl_la-move.Plo
+include ./$(DEPDIR)/libosl_la-moveLogProb.Plo
+include ./$(DEPDIR)/libosl_la-offset.Plo
+include ./$(DEPDIR)/libosl_la-offset32.Plo
+include ./$(DEPDIR)/libosl_la-oslConfig.Plo
+include ./$(DEPDIR)/libosl_la-pathEncoding.Plo
+include ./$(DEPDIR)/libosl_la-piece.Plo
+include ./$(DEPDIR)/libosl_la-pieceStand.Plo
+include ./$(DEPDIR)/libosl_la-pieceStandIO.Plo
+include ./$(DEPDIR)/libosl_la-pieceTable.Plo
+include ./$(DEPDIR)/libosl_la-player.Plo
+include ./$(DEPDIR)/libosl_la-position.Plo
+include ./$(DEPDIR)/libosl_la-positionCompressor.Plo
+include ./$(DEPDIR)/libosl_la-ptype.Plo
+include ./$(DEPDIR)/libosl_la-ptypeList.Plo
+include ./$(DEPDIR)/libosl_la-ptypeTable.Plo
+include ./$(DEPDIR)/libosl_la-repetitionCounter.Plo
+include ./$(DEPDIR)/libosl_la-sennichite.Plo
+include ./$(DEPDIR)/libosl_la-tables.Plo
+include apply_move/$(DEPDIR)/libosl_la-doUndoMoveLock.Plo
+include brinkmate/$(DEPDIR)/libosl_la-brinkmateState.Plo
+include brinkmate/$(DEPDIR)/libosl_la-brinkmateTable.Plo
+include brinkmate/$(DEPDIR)/libosl_la-searcher.Plo
+include brinkmate/$(DEPDIR)/libosl_la-threatmatePool.Plo
+include category/$(DEPDIR)/libosl_la-addEffect.Plo
+include category/$(DEPDIR)/libosl_la-attackDefenceAroundKing.Plo
+include category/$(DEPDIR)/libosl_la-bigramPosition.Plo
+include category/$(DEPDIR)/libosl_la-breakThreatmate.Plo
+include category/$(DEPDIR)/libosl_la-capture.Plo
+include category/$(DEPDIR)/libosl_la-categoryUtil.Plo
+include category/$(DEPDIR)/libosl_la-check.Plo
+include category/$(DEPDIR)/libosl_la-defense.Plo
+include category/$(DEPDIR)/libosl_la-escape.Plo
+include category/$(DEPDIR)/libosl_la-fWMoveGen.Plo
+include category/$(DEPDIR)/libosl_la-fullWidth.Plo
+include category/$(DEPDIR)/libosl_la-gold.Plo
+include category/$(DEPDIR)/libosl_la-kingEscape.Plo
+include category/$(DEPDIR)/libosl_la-knight.Plo
+include category/$(DEPDIR)/libosl_la-majorPiece.Plo
+include category/$(DEPDIR)/libosl_la-mate.Plo
+include category/$(DEPDIR)/libosl_la-moveEvaluation.Plo
+include category/$(DEPDIR)/libosl_la-pawn.Plo
+include category/$(DEPDIR)/libosl_la-probTable.Plo
+include category/$(DEPDIR)/libosl_la-promote.Plo
+include category/$(DEPDIR)/libosl_la-ptypePosition.Plo
+include category/$(DEPDIR)/libosl_la-ptypePtypeProbTable.Plo
+include category/$(DEPDIR)/libosl_la-silver.Plo
+include category/$(DEPDIR)/libosl_la-standardMoveGenerator.Plo
+include category/$(DEPDIR)/libosl_la-takeBack.Plo
+include category/analyzer/$(DEPDIR)/libosl_la-categoryMoveVector.Plo
+include category/analyzer/$(DEPDIR)/libosl_la-probOfEachCategory.Plo
+include checkmate/$(DEPDIR)/libosl_la-arrayCheckHashTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkHashRecord.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkMove.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkMoveGenerator.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkMoveList.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkStack.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkmateIfCapture.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkmateRecorder.Plo
+include checkmate/$(DEPDIR)/libosl_la-checkmateSearcher.Plo
+include checkmate/$(DEPDIR)/libosl_la-disproofPieces.Plo
+include checkmate/$(DEPDIR)/libosl_la-dominanceTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-dualCheckmateSearcher.Plo
+include checkmate/$(DEPDIR)/libosl_la-fixedDepthSearcher.Plo
+include checkmate/$(DEPDIR)/libosl_la-immediateCheckmate.Plo
+include checkmate/$(DEPDIR)/libosl_la-immediateCheckmateTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-king8Info.Plo
+include checkmate/$(DEPDIR)/libosl_la-limitToCheckCount.Plo
+include checkmate/$(DEPDIR)/libosl_la-oracleDisprover.Plo
+include checkmate/$(DEPDIR)/libosl_la-oraclePool.Plo
+include checkmate/$(DEPDIR)/libosl_la-oraclePoolLastMove.Plo
+include checkmate/$(DEPDIR)/libosl_la-oracleProver.Plo
+include checkmate/$(DEPDIR)/libosl_la-oracleProverLight.Plo
+include checkmate/$(DEPDIR)/libosl_la-pieceCost.Plo
+include checkmate/$(DEPDIR)/libosl_la-proofDisproof.Plo
+include checkmate/$(DEPDIR)/libosl_la-proofNumberTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-proofPieces.Plo
+include checkmate/$(DEPDIR)/libosl_la-sameBoardList.Plo
+include checkmate/$(DEPDIR)/libosl_la-simpleCheckHashTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-twinList.Plo
+include checkmate/$(DEPDIR)/libosl_la-twinTable.Plo
+include checkmate/$(DEPDIR)/libosl_la-visitedCounter.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-checkTableAnalyzer.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-disproofTreeTraverser.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeDepth.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeTraverser.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-recordSet.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-showAllTree.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-treeTraverser.Plo
+include checkmate/analyzer/$(DEPDIR)/libosl_la-treeWriter.Plo
+include container/$(DEPDIR)/libosl_la-bitXmask.Plo
+include container/$(DEPDIR)/libosl_la-moveLogProbVector.Plo
+include container/$(DEPDIR)/libosl_la-moveStack.Plo
+include container/$(DEPDIR)/libosl_la-moveVector.Plo
+include container/$(DEPDIR)/libosl_la-nearMask.Plo
+include container/$(DEPDIR)/libosl_la-pieceMask.Plo
+include container/$(DEPDIR)/libosl_la-pieceValues.Plo
+include container/$(DEPDIR)/libosl_la-pieceVector.Plo
+include container/$(DEPDIR)/libosl_la-position8.Plo
+include container/$(DEPDIR)/libosl_la-ptypeOPositionVector.Plo
+include effect/$(DEPDIR)/libosl_la-boardBitMask.Plo
+include effect/$(DEPDIR)/libosl_la-liberty8.Plo
+include effect/$(DEPDIR)/libosl_la-liberty8Table.Plo
+include effect/$(DEPDIR)/libosl_la-moveSignature.Plo
+include effect/$(DEPDIR)/libosl_la-numBitmapEffect.Plo
+include effect/$(DEPDIR)/libosl_la-signatureEffect.Plo
+include effect_util/$(DEPDIR)/libosl_la-additionalEffect.Plo
+include effect_util/$(DEPDIR)/libosl_la-effectUtil.Plo
+include effect_util/$(DEPDIR)/libosl_la-neighboring25Direct.Plo
+include effect_util/$(DEPDIR)/libosl_la-neighboring8Direct.Plo
+include effect_util/$(DEPDIR)/libosl_la-sendOffPosition.Plo
+include effect_util/$(DEPDIR)/libosl_la-shadowEffect.Plo
+include enter_king/$(DEPDIR)/libosl_la-enterKing.Plo
+include eval/$(DEPDIR)/libosl_la-eachPlayerAttackDefense.Plo
+include eval/$(DEPDIR)/libosl_la-eachPlayerPieceEval.Plo
+include eval/$(DEPDIR)/libosl_la-eachPlayerProgressEval.Plo
+include eval/$(DEPDIR)/libosl_la-pieceEval.Plo
+include eval/$(DEPDIR)/libosl_la-progressEval.Plo
+include eval/endgame/$(DEPDIR)/libosl_la-attackDefense.Plo
+include eval/endgame/$(DEPDIR)/libosl_la-attackKing.Plo
+include eval/endgame/$(DEPDIR)/libosl_la-defenseKing.Plo
+include eval/endgame/$(DEPDIR)/libosl_la-kingPieceTable.Plo
+include eval/ppair/$(DEPDIR)/libosl_la-piecePairEvalBase.Plo
+include eval/ppair/$(DEPDIR)/libosl_la-piecePairPieceTable.Plo
+include eval/ppair/$(DEPDIR)/libosl_la-piecePairRawTable.Plo
+include game_playing/$(DEPDIR)/libosl_la-alphaBetaPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-bookPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-computerPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-csaClient.Plo
+include game_playing/$(DEPDIR)/libosl_la-csaLogger.Plo
+include game_playing/$(DEPDIR)/libosl_la-csaTime.Plo
+include game_playing/$(DEPDIR)/libosl_la-cuiClient.Plo
+include game_playing/$(DEPDIR)/libosl_la-gameManager.Plo
+include game_playing/$(DEPDIR)/libosl_la-gameState.Plo
+include game_playing/$(DEPDIR)/libosl_la-gnuShogiClient.Plo
+include game_playing/$(DEPDIR)/libosl_la-historyToTable.Plo
+include game_playing/$(DEPDIR)/libosl_la-mtdfPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-openingBookTracer.Plo
+include game_playing/$(DEPDIR)/libosl_la-recordTracer.Plo
+include game_playing/$(DEPDIR)/libosl_la-searchPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-speculativeSearchPlayer.Plo
+include game_playing/$(DEPDIR)/libosl_la-tableStack.Plo
+include game_playing/$(DEPDIR)/libosl_la-timeKeeper.Plo
+include game_playing/$(DEPDIR)/libosl_la-weightTracer.Plo
+include game_playing/$(DEPDIR)/libosl_la-winCountTracer.Plo
+include hash/$(DEPDIR)/libosl_la-boardKey.Plo
+include hash/$(DEPDIR)/libosl_la-hashKey.Plo
+include hash/$(DEPDIR)/libosl_la-hashKeyStack.Plo
+include misc/$(DEPDIR)/libosl_la-alarm.Plo
+include misc/$(DEPDIR)/libosl_la-mask.Plo
+include misc/$(DEPDIR)/libosl_la-perfmon.Plo
+include misc/$(DEPDIR)/libosl_la-random.Plo
+include misc/$(DEPDIR)/libosl_la-realTime.Plo
+include misc/$(DEPDIR)/libosl_la-trace.Plo
+include move_classifier/$(DEPDIR)/libosl_la-blockLongEffect.Plo
+include move_classifier/$(DEPDIR)/libosl_la-canAttackInNMoves.Plo
+include move_classifier/$(DEPDIR)/libosl_la-check.Plo
+include move_classifier/$(DEPDIR)/libosl_la-kingOpenMove.Plo
+include move_classifier/$(DEPDIR)/libosl_la-safeMove.Plo
+include move_classifier/$(DEPDIR)/libosl_la-trapRook.Plo
+include move_generator/$(DEPDIR)/libosl_la-addEffect.Plo
+include move_generator/$(DEPDIR)/libosl_la-addEffect8.Plo
+include move_generator/$(DEPDIR)/libosl_la-addEffect8Table.Plo
+include move_generator/$(DEPDIR)/libosl_la-addEffectTable.Plo
+include move_generator/$(DEPDIR)/libosl_la-additionalLance.Plo
+include move_generator/$(DEPDIR)/libosl_la-allMoves.Plo
+include move_generator/$(DEPDIR)/libosl_la-attackToPinned.Plo
+include move_generator/$(DEPDIR)/libosl_la-capture.Plo
+include move_generator/$(DEPDIR)/libosl_la-drop.Plo
+include move_generator/$(DEPDIR)/libosl_la-escape.Plo
+include move_generator/$(DEPDIR)/libosl_la-legalMoves.Plo
+include move_generator/$(DEPDIR)/libosl_la-open.Plo
+include move_generator/$(DEPDIR)/libosl_la-pieceOnBoard.Plo
+include move_generator/$(DEPDIR)/libosl_la-promote.Plo
+include ntesuki/$(DEPDIR)/libosl_la-dumpPdNtesukiTable.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiCheckmateReason.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiMove.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGenerator.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorAttack.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorDefense.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveList.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiSearcher.Plo
+include ntesuki/$(DEPDIR)/libosl_la-ntesukiSimulationSearcher.Plo
+include ntesuki/$(DEPDIR)/libosl_la-pdNtesukiRecord.Plo
+include ntesuki/$(DEPDIR)/libosl_la-pdNtesukiTable.Plo
+include progress/$(DEPDIR)/libosl_la-effect5x3.Plo
+include progress/$(DEPDIR)/libosl_la-effect5x3Table.Plo
+include progress/$(DEPDIR)/libosl_la-ptypeProgress.Plo
+include record/$(DEPDIR)/libosl_la-compactBoard.Plo
+include record/$(DEPDIR)/libosl_la-csa.Plo
+include record/$(DEPDIR)/libosl_la-csaRecord.Plo
+include record/$(DEPDIR)/libosl_la-csaString.Plo
+include record/$(DEPDIR)/libosl_la-kanjiPrint.Plo
+include record/$(DEPDIR)/libosl_la-kisen.Plo
+include record/$(DEPDIR)/libosl_la-psn.Plo
+include record/$(DEPDIR)/libosl_la-record.Plo
+include record/opening/$(DEPDIR)/libosl_la-openingBook.Plo
+include search/$(DEPDIR)/libosl_la-alphaBeta.Plo
+include search/$(DEPDIR)/libosl_la-bigramKillerMove.Plo
+include search/$(DEPDIR)/libosl_la-categoryFlags.Plo
+include search/$(DEPDIR)/libosl_la-dualThreatmateState.Plo
+include search/$(DEPDIR)/libosl_la-historyTable.Plo
+include search/$(DEPDIR)/libosl_la-killerMoveTable.Plo
+include search/$(DEPDIR)/libosl_la-mtdf.Plo
+include search/$(DEPDIR)/libosl_la-nullWindowSearch.Plo
+include search/$(DEPDIR)/libosl_la-plainNullWindowSearch.Plo
+include search/$(DEPDIR)/libosl_la-quiescenceGenerator.Plo
+include search/$(DEPDIR)/libosl_la-quiescenceLog.Plo
+include search/$(DEPDIR)/libosl_la-quiescenceRecord.Plo
+include search/$(DEPDIR)/libosl_la-quiescenceSearch.Plo
+include search/$(DEPDIR)/libosl_la-recordStack.Plo
+include search/$(DEPDIR)/libosl_la-searchMoveSet.Plo
+include search/$(DEPDIR)/libosl_la-searchMoveSorter.Plo
+include search/$(DEPDIR)/libosl_la-searchMoveVector.Plo
+include search/$(DEPDIR)/libosl_la-searchRecorder.Plo
+include search/$(DEPDIR)/libosl_la-searchState.Plo
+include search/$(DEPDIR)/libosl_la-searchWindow.Plo
+include search/$(DEPDIR)/libosl_la-simpleHashRecord.Plo
+include search/$(DEPDIR)/libosl_la-simpleHashTable.Plo
+include search/$(DEPDIR)/libosl_la-threatmateState.Plo
+include search/$(DEPDIR)/libosl_la-timeControl.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzer.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerAll.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerProof.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-dotWriter.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-logWriter.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-recordSet.Plo
+include search/analyzer/$(DEPDIR)/libosl_la-tableAnalyzer.Plo
+include stat/$(DEPDIR)/libosl_la-activityCount.Plo
+include stat/$(DEPDIR)/libosl_la-diagonalPreconditioner.Plo
+include stat/$(DEPDIR)/libosl_la-histogram.Plo
+include stat/$(DEPDIR)/libosl_la-instanceMultiplier.Plo
+include stat/$(DEPDIR)/libosl_la-iterativeLinearSolver.Plo
+include stat/$(DEPDIR)/libosl_la-matrixMultiplier.Plo
+include stat/$(DEPDIR)/libosl_la-preconditioner.Plo
+include stat/$(DEPDIR)/libosl_la-ratio.Plo
+include stat/$(DEPDIR)/libosl_la-sparseInstance.Plo
+include stat/$(DEPDIR)/libosl_la-sparseRegressionMultiplier.Plo
+include stat/$(DEPDIR)/libosl_la-twoDimensionalStatistics.Plo
+include state/$(DEPDIR)/libosl_la-evalHashEffectState.Plo
+include state/$(DEPDIR)/libosl_la-hashEffectState.Plo
+include state/$(DEPDIR)/libosl_la-numEffectState.Plo
+include state/$(DEPDIR)/libosl_la-pawnMaskState.Plo
+include state/$(DEPDIR)/libosl_la-simpleState.Plo
+include stl/$(DEPDIR)/libosl_la-pool_allocator.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-internal_logging.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_extension.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_hook.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-stacktrace.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-system-alloc.Plo
+include third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-tcmalloc.Plo
+include threatmate/$(DEPDIR)/libosl_la-kfendPredictor.Plo
+include threatmate/$(DEPDIR)/libosl_la-richPredictor.Plo
 
 .cc.o:
 	depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`; \
@@ -2360,89 +2667,1850 @@ include threatmate/$(DEPDIR)/richPredictor.Po
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
 #	$(CXXCOMPILE) -c -o $@ `$(CYGPATH_W) '$<'`
 
-third_party/tcmalloc/libtcmalloc_a-internal_logging.o: third_party/tcmalloc/internal_logging.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-internal_logging.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.o `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/internal_logging.cc' object='third_party/tcmalloc/libtcmalloc_a-internal_logging.o' libtool=no \
+.cc.lo:
+	depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.lo$$||'`; \
+	if $(LTCXXCOMPILE) -MT $@ -MD -MP -MF "$$depbase.Tpo" -c -o $@ $<; \
+	then mv -f "$$depbase.Tpo" "$$depbase.Plo"; else rm -f "$$depbase.Tpo"; exit 1; fi
+#	source='$<' object='$@' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.o `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc
+#	$(LTCXXCOMPILE) -c -o $@ $<
 
-third_party/tcmalloc/libtcmalloc_a-internal_logging.obj: third_party/tcmalloc/internal_logging.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-internal_logging.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.obj `if test -f 'third_party/tcmalloc/internal_logging.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/internal_logging.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/internal_logging.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-internal_logging.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/internal_logging.cc' object='third_party/tcmalloc/libtcmalloc_a-internal_logging.obj' libtool=no \
+libosl_la-boardTable.lo: boardTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-boardTable.lo -MD -MP -MF "$(DEPDIR)/libosl_la-boardTable.Tpo" -c -o libosl_la-boardTable.lo `test -f 'boardTable.cc' || echo '$(srcdir)/'`boardTable.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-boardTable.Tpo" "$(DEPDIR)/libosl_la-boardTable.Plo"; else rm -f "$(DEPDIR)/libosl_la-boardTable.Tpo"; exit 1; fi
+#	source='boardTable.cc' object='libosl_la-boardTable.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-internal_logging.obj `if test -f 'third_party/tcmalloc/internal_logging.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/internal_logging.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/internal_logging.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-boardTable.lo `test -f 'boardTable.cc' || echo '$(srcdir)/'`boardTable.cc
 
-third_party/tcmalloc/libtcmalloc_a-malloc_hook.o: third_party/tcmalloc/malloc_hook.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_hook.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.o `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/malloc_hook.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_hook.o' libtool=no \
+libosl_la-centering3x3.lo: centering3x3.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-centering3x3.lo -MD -MP -MF "$(DEPDIR)/libosl_la-centering3x3.Tpo" -c -o libosl_la-centering3x3.lo `test -f 'centering3x3.cc' || echo '$(srcdir)/'`centering3x3.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-centering3x3.Tpo" "$(DEPDIR)/libosl_la-centering3x3.Plo"; else rm -f "$(DEPDIR)/libosl_la-centering3x3.Tpo"; exit 1; fi
+#	source='centering3x3.cc' object='libosl_la-centering3x3.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.o `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-centering3x3.lo `test -f 'centering3x3.cc' || echo '$(srcdir)/'`centering3x3.cc
 
-third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj: third_party/tcmalloc/malloc_hook.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj `if test -f 'third_party/tcmalloc/malloc_hook.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_hook.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_hook.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_hook.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/malloc_hook.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj' libtool=no \
+libosl_la-centering5x3.lo: centering5x3.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-centering5x3.lo -MD -MP -MF "$(DEPDIR)/libosl_la-centering5x3.Tpo" -c -o libosl_la-centering5x3.lo `test -f 'centering5x3.cc' || echo '$(srcdir)/'`centering5x3.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-centering5x3.Tpo" "$(DEPDIR)/libosl_la-centering5x3.Plo"; else rm -f "$(DEPDIR)/libosl_la-centering5x3.Tpo"; exit 1; fi
+#	source='centering5x3.cc' object='libosl_la-centering5x3.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_hook.obj `if test -f 'third_party/tcmalloc/malloc_hook.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_hook.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_hook.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-centering5x3.lo `test -f 'centering5x3.cc' || echo '$(srcdir)/'`centering5x3.cc
 
-third_party/tcmalloc/libtcmalloc_a-tcmalloc.o: third_party/tcmalloc/tcmalloc.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-tcmalloc.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.o `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/tcmalloc.cc' object='third_party/tcmalloc/libtcmalloc_a-tcmalloc.o' libtool=no \
+libosl_la-direction.lo: direction.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-direction.lo -MD -MP -MF "$(DEPDIR)/libosl_la-direction.Tpo" -c -o libosl_la-direction.lo `test -f 'direction.cc' || echo '$(srcdir)/'`direction.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-direction.Tpo" "$(DEPDIR)/libosl_la-direction.Plo"; else rm -f "$(DEPDIR)/libosl_la-direction.Tpo"; exit 1; fi
+#	source='direction.cc' object='libosl_la-direction.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.o `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-direction.lo `test -f 'direction.cc' || echo '$(srcdir)/'`direction.cc
 
-third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj: third_party/tcmalloc/tcmalloc.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj `if test -f 'third_party/tcmalloc/tcmalloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/tcmalloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/tcmalloc.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-tcmalloc.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/tcmalloc.cc' object='third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj' libtool=no \
+libosl_la-move.lo: move.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-move.lo -MD -MP -MF "$(DEPDIR)/libosl_la-move.Tpo" -c -o libosl_la-move.lo `test -f 'move.cc' || echo '$(srcdir)/'`move.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-move.Tpo" "$(DEPDIR)/libosl_la-move.Plo"; else rm -f "$(DEPDIR)/libosl_la-move.Tpo"; exit 1; fi
+#	source='move.cc' object='libosl_la-move.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-tcmalloc.obj `if test -f 'third_party/tcmalloc/tcmalloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/tcmalloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/tcmalloc.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-move.lo `test -f 'move.cc' || echo '$(srcdir)/'`move.cc
 
-third_party/tcmalloc/libtcmalloc_a-malloc_extension.o: third_party/tcmalloc/malloc_extension.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_extension.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.o `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/malloc_extension.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_extension.o' libtool=no \
+libosl_la-moveLogProb.lo: moveLogProb.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-moveLogProb.lo -MD -MP -MF "$(DEPDIR)/libosl_la-moveLogProb.Tpo" -c -o libosl_la-moveLogProb.lo `test -f 'moveLogProb.cc' || echo '$(srcdir)/'`moveLogProb.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-moveLogProb.Tpo" "$(DEPDIR)/libosl_la-moveLogProb.Plo"; else rm -f "$(DEPDIR)/libosl_la-moveLogProb.Tpo"; exit 1; fi
+#	source='moveLogProb.cc' object='libosl_la-moveLogProb.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.o `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-moveLogProb.lo `test -f 'moveLogProb.cc' || echo '$(srcdir)/'`moveLogProb.cc
 
-third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj: third_party/tcmalloc/malloc_extension.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj `if test -f 'third_party/tcmalloc/malloc_extension.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_extension.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_extension.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-malloc_extension.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/malloc_extension.cc' object='third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj' libtool=no \
+libosl_la-offset.lo: offset.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-offset.lo -MD -MP -MF "$(DEPDIR)/libosl_la-offset.Tpo" -c -o libosl_la-offset.lo `test -f 'offset.cc' || echo '$(srcdir)/'`offset.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-offset.Tpo" "$(DEPDIR)/libosl_la-offset.Plo"; else rm -f "$(DEPDIR)/libosl_la-offset.Tpo"; exit 1; fi
+#	source='offset.cc' object='libosl_la-offset.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-malloc_extension.obj `if test -f 'third_party/tcmalloc/malloc_extension.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/malloc_extension.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/malloc_extension.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-offset.lo `test -f 'offset.cc' || echo '$(srcdir)/'`offset.cc
 
-third_party/tcmalloc/libtcmalloc_a-system-alloc.o: third_party/tcmalloc/system-alloc.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-system-alloc.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.o `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/system-alloc.cc' object='third_party/tcmalloc/libtcmalloc_a-system-alloc.o' libtool=no \
+libosl_la-offset32.lo: offset32.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-offset32.lo -MD -MP -MF "$(DEPDIR)/libosl_la-offset32.Tpo" -c -o libosl_la-offset32.lo `test -f 'offset32.cc' || echo '$(srcdir)/'`offset32.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-offset32.Tpo" "$(DEPDIR)/libosl_la-offset32.Plo"; else rm -f "$(DEPDIR)/libosl_la-offset32.Tpo"; exit 1; fi
+#	source='offset32.cc' object='libosl_la-offset32.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.o `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-offset32.lo `test -f 'offset32.cc' || echo '$(srcdir)/'`offset32.cc
 
-third_party/tcmalloc/libtcmalloc_a-system-alloc.obj: third_party/tcmalloc/system-alloc.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-system-alloc.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.obj `if test -f 'third_party/tcmalloc/system-alloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/system-alloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/system-alloc.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-system-alloc.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/system-alloc.cc' object='third_party/tcmalloc/libtcmalloc_a-system-alloc.obj' libtool=no \
+libosl_la-oslConfig.lo: oslConfig.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-oslConfig.lo -MD -MP -MF "$(DEPDIR)/libosl_la-oslConfig.Tpo" -c -o libosl_la-oslConfig.lo `test -f 'oslConfig.cc' || echo '$(srcdir)/'`oslConfig.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-oslConfig.Tpo" "$(DEPDIR)/libosl_la-oslConfig.Plo"; else rm -f "$(DEPDIR)/libosl_la-oslConfig.Tpo"; exit 1; fi
+#	source='oslConfig.cc' object='libosl_la-oslConfig.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-system-alloc.obj `if test -f 'third_party/tcmalloc/system-alloc.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/system-alloc.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/system-alloc.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-oslConfig.lo `test -f 'oslConfig.cc' || echo '$(srcdir)/'`oslConfig.cc
 
-third_party/tcmalloc/libtcmalloc_a-stacktrace.o: third_party/tcmalloc/stacktrace.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-stacktrace.o -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.o `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/stacktrace.cc' object='third_party/tcmalloc/libtcmalloc_a-stacktrace.o' libtool=no \
+libosl_la-pathEncoding.lo: pathEncoding.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-pathEncoding.lo -MD -MP -MF "$(DEPDIR)/libosl_la-pathEncoding.Tpo" -c -o libosl_la-pathEncoding.lo `test -f 'pathEncoding.cc' || echo '$(srcdir)/'`pathEncoding.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-pathEncoding.Tpo" "$(DEPDIR)/libosl_la-pathEncoding.Plo"; else rm -f "$(DEPDIR)/libosl_la-pathEncoding.Tpo"; exit 1; fi
+#	source='pathEncoding.cc' object='libosl_la-pathEncoding.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.o `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-pathEncoding.lo `test -f 'pathEncoding.cc' || echo '$(srcdir)/'`pathEncoding.cc
 
-third_party/tcmalloc/libtcmalloc_a-stacktrace.obj: third_party/tcmalloc/stacktrace.cc
-	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_a-stacktrace.obj -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.obj `if test -f 'third_party/tcmalloc/stacktrace.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/stacktrace.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/stacktrace.cc'; fi`; \
-	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Po"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_a-stacktrace.Tpo"; exit 1; fi
-#	source='third_party/tcmalloc/stacktrace.cc' object='third_party/tcmalloc/libtcmalloc_a-stacktrace.obj' libtool=no \
+libosl_la-piece.lo: piece.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-piece.lo -MD -MP -MF "$(DEPDIR)/libosl_la-piece.Tpo" -c -o libosl_la-piece.lo `test -f 'piece.cc' || echo '$(srcdir)/'`piece.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-piece.Tpo" "$(DEPDIR)/libosl_la-piece.Plo"; else rm -f "$(DEPDIR)/libosl_la-piece.Tpo"; exit 1; fi
+#	source='piece.cc' object='libosl_la-piece.lo' libtool=yes \
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
-#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_a_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_a-stacktrace.obj `if test -f 'third_party/tcmalloc/stacktrace.cc'; then $(CYGPATH_W) 'third_party/tcmalloc/stacktrace.cc'; else $(CYGPATH_W) '$(srcdir)/third_party/tcmalloc/stacktrace.cc'; fi`
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-piece.lo `test -f 'piece.cc' || echo '$(srcdir)/'`piece.cc
+
+libosl_la-pieceStand.lo: pieceStand.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-pieceStand.lo -MD -MP -MF "$(DEPDIR)/libosl_la-pieceStand.Tpo" -c -o libosl_la-pieceStand.lo `test -f 'pieceStand.cc' || echo '$(srcdir)/'`pieceStand.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-pieceStand.Tpo" "$(DEPDIR)/libosl_la-pieceStand.Plo"; else rm -f "$(DEPDIR)/libosl_la-pieceStand.Tpo"; exit 1; fi
+#	source='pieceStand.cc' object='libosl_la-pieceStand.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-pieceStand.lo `test -f 'pieceStand.cc' || echo '$(srcdir)/'`pieceStand.cc
+
+libosl_la-pieceStandIO.lo: pieceStandIO.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-pieceStandIO.lo -MD -MP -MF "$(DEPDIR)/libosl_la-pieceStandIO.Tpo" -c -o libosl_la-pieceStandIO.lo `test -f 'pieceStandIO.cc' || echo '$(srcdir)/'`pieceStandIO.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-pieceStandIO.Tpo" "$(DEPDIR)/libosl_la-pieceStandIO.Plo"; else rm -f "$(DEPDIR)/libosl_la-pieceStandIO.Tpo"; exit 1; fi
+#	source='pieceStandIO.cc' object='libosl_la-pieceStandIO.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-pieceStandIO.lo `test -f 'pieceStandIO.cc' || echo '$(srcdir)/'`pieceStandIO.cc
+
+libosl_la-pieceTable.lo: pieceTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-pieceTable.lo -MD -MP -MF "$(DEPDIR)/libosl_la-pieceTable.Tpo" -c -o libosl_la-pieceTable.lo `test -f 'pieceTable.cc' || echo '$(srcdir)/'`pieceTable.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-pieceTable.Tpo" "$(DEPDIR)/libosl_la-pieceTable.Plo"; else rm -f "$(DEPDIR)/libosl_la-pieceTable.Tpo"; exit 1; fi
+#	source='pieceTable.cc' object='libosl_la-pieceTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-pieceTable.lo `test -f 'pieceTable.cc' || echo '$(srcdir)/'`pieceTable.cc
+
+libosl_la-player.lo: player.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-player.lo -MD -MP -MF "$(DEPDIR)/libosl_la-player.Tpo" -c -o libosl_la-player.lo `test -f 'player.cc' || echo '$(srcdir)/'`player.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-player.Tpo" "$(DEPDIR)/libosl_la-player.Plo"; else rm -f "$(DEPDIR)/libosl_la-player.Tpo"; exit 1; fi
+#	source='player.cc' object='libosl_la-player.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-player.lo `test -f 'player.cc' || echo '$(srcdir)/'`player.cc
+
+libosl_la-position.lo: position.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-position.lo -MD -MP -MF "$(DEPDIR)/libosl_la-position.Tpo" -c -o libosl_la-position.lo `test -f 'position.cc' || echo '$(srcdir)/'`position.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-position.Tpo" "$(DEPDIR)/libosl_la-position.Plo"; else rm -f "$(DEPDIR)/libosl_la-position.Tpo"; exit 1; fi
+#	source='position.cc' object='libosl_la-position.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-position.lo `test -f 'position.cc' || echo '$(srcdir)/'`position.cc
+
+libosl_la-positionCompressor.lo: positionCompressor.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-positionCompressor.lo -MD -MP -MF "$(DEPDIR)/libosl_la-positionCompressor.Tpo" -c -o libosl_la-positionCompressor.lo `test -f 'positionCompressor.cc' || echo '$(srcdir)/'`positionCompressor.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-positionCompressor.Tpo" "$(DEPDIR)/libosl_la-positionCompressor.Plo"; else rm -f "$(DEPDIR)/libosl_la-positionCompressor.Tpo"; exit 1; fi
+#	source='positionCompressor.cc' object='libosl_la-positionCompressor.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-positionCompressor.lo `test -f 'positionCompressor.cc' || echo '$(srcdir)/'`positionCompressor.cc
+
+libosl_la-ptype.lo: ptype.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-ptype.lo -MD -MP -MF "$(DEPDIR)/libosl_la-ptype.Tpo" -c -o libosl_la-ptype.lo `test -f 'ptype.cc' || echo '$(srcdir)/'`ptype.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-ptype.Tpo" "$(DEPDIR)/libosl_la-ptype.Plo"; else rm -f "$(DEPDIR)/libosl_la-ptype.Tpo"; exit 1; fi
+#	source='ptype.cc' object='libosl_la-ptype.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-ptype.lo `test -f 'ptype.cc' || echo '$(srcdir)/'`ptype.cc
+
+libosl_la-ptypeList.lo: ptypeList.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-ptypeList.lo -MD -MP -MF "$(DEPDIR)/libosl_la-ptypeList.Tpo" -c -o libosl_la-ptypeList.lo `test -f 'ptypeList.cc' || echo '$(srcdir)/'`ptypeList.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-ptypeList.Tpo" "$(DEPDIR)/libosl_la-ptypeList.Plo"; else rm -f "$(DEPDIR)/libosl_la-ptypeList.Tpo"; exit 1; fi
+#	source='ptypeList.cc' object='libosl_la-ptypeList.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-ptypeList.lo `test -f 'ptypeList.cc' || echo '$(srcdir)/'`ptypeList.cc
+
+libosl_la-ptypeTable.lo: ptypeTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-ptypeTable.lo -MD -MP -MF "$(DEPDIR)/libosl_la-ptypeTable.Tpo" -c -o libosl_la-ptypeTable.lo `test -f 'ptypeTable.cc' || echo '$(srcdir)/'`ptypeTable.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-ptypeTable.Tpo" "$(DEPDIR)/libosl_la-ptypeTable.Plo"; else rm -f "$(DEPDIR)/libosl_la-ptypeTable.Tpo"; exit 1; fi
+#	source='ptypeTable.cc' object='libosl_la-ptypeTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-ptypeTable.lo `test -f 'ptypeTable.cc' || echo '$(srcdir)/'`ptypeTable.cc
+
+libosl_la-repetitionCounter.lo: repetitionCounter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-repetitionCounter.lo -MD -MP -MF "$(DEPDIR)/libosl_la-repetitionCounter.Tpo" -c -o libosl_la-repetitionCounter.lo `test -f 'repetitionCounter.cc' || echo '$(srcdir)/'`repetitionCounter.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-repetitionCounter.Tpo" "$(DEPDIR)/libosl_la-repetitionCounter.Plo"; else rm -f "$(DEPDIR)/libosl_la-repetitionCounter.Tpo"; exit 1; fi
+#	source='repetitionCounter.cc' object='libosl_la-repetitionCounter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-repetitionCounter.lo `test -f 'repetitionCounter.cc' || echo '$(srcdir)/'`repetitionCounter.cc
+
+libosl_la-sennichite.lo: sennichite.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-sennichite.lo -MD -MP -MF "$(DEPDIR)/libosl_la-sennichite.Tpo" -c -o libosl_la-sennichite.lo `test -f 'sennichite.cc' || echo '$(srcdir)/'`sennichite.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-sennichite.Tpo" "$(DEPDIR)/libosl_la-sennichite.Plo"; else rm -f "$(DEPDIR)/libosl_la-sennichite.Tpo"; exit 1; fi
+#	source='sennichite.cc' object='libosl_la-sennichite.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-sennichite.lo `test -f 'sennichite.cc' || echo '$(srcdir)/'`sennichite.cc
+
+libosl_la-tables.lo: tables.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT libosl_la-tables.lo -MD -MP -MF "$(DEPDIR)/libosl_la-tables.Tpo" -c -o libosl_la-tables.lo `test -f 'tables.cc' || echo '$(srcdir)/'`tables.cc; \
+	then mv -f "$(DEPDIR)/libosl_la-tables.Tpo" "$(DEPDIR)/libosl_la-tables.Plo"; else rm -f "$(DEPDIR)/libosl_la-tables.Tpo"; exit 1; fi
+#	source='tables.cc' object='libosl_la-tables.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o libosl_la-tables.lo `test -f 'tables.cc' || echo '$(srcdir)/'`tables.cc
+
+apply_move/libosl_la-doUndoMoveLock.lo: apply_move/doUndoMoveLock.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT apply_move/libosl_la-doUndoMoveLock.lo -MD -MP -MF "apply_move/$(DEPDIR)/libosl_la-doUndoMoveLock.Tpo" -c -o apply_move/libosl_la-doUndoMoveLock.lo `test -f 'apply_move/doUndoMoveLock.cc' || echo '$(srcdir)/'`apply_move/doUndoMoveLock.cc; \
+	then mv -f "apply_move/$(DEPDIR)/libosl_la-doUndoMoveLock.Tpo" "apply_move/$(DEPDIR)/libosl_la-doUndoMoveLock.Plo"; else rm -f "apply_move/$(DEPDIR)/libosl_la-doUndoMoveLock.Tpo"; exit 1; fi
+#	source='apply_move/doUndoMoveLock.cc' object='apply_move/libosl_la-doUndoMoveLock.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o apply_move/libosl_la-doUndoMoveLock.lo `test -f 'apply_move/doUndoMoveLock.cc' || echo '$(srcdir)/'`apply_move/doUndoMoveLock.cc
+
+brinkmate/libosl_la-brinkmateState.lo: brinkmate/brinkmateState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT brinkmate/libosl_la-brinkmateState.lo -MD -MP -MF "brinkmate/$(DEPDIR)/libosl_la-brinkmateState.Tpo" -c -o brinkmate/libosl_la-brinkmateState.lo `test -f 'brinkmate/brinkmateState.cc' || echo '$(srcdir)/'`brinkmate/brinkmateState.cc; \
+	then mv -f "brinkmate/$(DEPDIR)/libosl_la-brinkmateState.Tpo" "brinkmate/$(DEPDIR)/libosl_la-brinkmateState.Plo"; else rm -f "brinkmate/$(DEPDIR)/libosl_la-brinkmateState.Tpo"; exit 1; fi
+#	source='brinkmate/brinkmateState.cc' object='brinkmate/libosl_la-brinkmateState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o brinkmate/libosl_la-brinkmateState.lo `test -f 'brinkmate/brinkmateState.cc' || echo '$(srcdir)/'`brinkmate/brinkmateState.cc
+
+brinkmate/libosl_la-brinkmateTable.lo: brinkmate/brinkmateTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT brinkmate/libosl_la-brinkmateTable.lo -MD -MP -MF "brinkmate/$(DEPDIR)/libosl_la-brinkmateTable.Tpo" -c -o brinkmate/libosl_la-brinkmateTable.lo `test -f 'brinkmate/brinkmateTable.cc' || echo '$(srcdir)/'`brinkmate/brinkmateTable.cc; \
+	then mv -f "brinkmate/$(DEPDIR)/libosl_la-brinkmateTable.Tpo" "brinkmate/$(DEPDIR)/libosl_la-brinkmateTable.Plo"; else rm -f "brinkmate/$(DEPDIR)/libosl_la-brinkmateTable.Tpo"; exit 1; fi
+#	source='brinkmate/brinkmateTable.cc' object='brinkmate/libosl_la-brinkmateTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o brinkmate/libosl_la-brinkmateTable.lo `test -f 'brinkmate/brinkmateTable.cc' || echo '$(srcdir)/'`brinkmate/brinkmateTable.cc
+
+brinkmate/libosl_la-searcher.lo: brinkmate/searcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT brinkmate/libosl_la-searcher.lo -MD -MP -MF "brinkmate/$(DEPDIR)/libosl_la-searcher.Tpo" -c -o brinkmate/libosl_la-searcher.lo `test -f 'brinkmate/searcher.cc' || echo '$(srcdir)/'`brinkmate/searcher.cc; \
+	then mv -f "brinkmate/$(DEPDIR)/libosl_la-searcher.Tpo" "brinkmate/$(DEPDIR)/libosl_la-searcher.Plo"; else rm -f "brinkmate/$(DEPDIR)/libosl_la-searcher.Tpo"; exit 1; fi
+#	source='brinkmate/searcher.cc' object='brinkmate/libosl_la-searcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o brinkmate/libosl_la-searcher.lo `test -f 'brinkmate/searcher.cc' || echo '$(srcdir)/'`brinkmate/searcher.cc
+
+brinkmate/libosl_la-threatmatePool.lo: brinkmate/threatmatePool.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT brinkmate/libosl_la-threatmatePool.lo -MD -MP -MF "brinkmate/$(DEPDIR)/libosl_la-threatmatePool.Tpo" -c -o brinkmate/libosl_la-threatmatePool.lo `test -f 'brinkmate/threatmatePool.cc' || echo '$(srcdir)/'`brinkmate/threatmatePool.cc; \
+	then mv -f "brinkmate/$(DEPDIR)/libosl_la-threatmatePool.Tpo" "brinkmate/$(DEPDIR)/libosl_la-threatmatePool.Plo"; else rm -f "brinkmate/$(DEPDIR)/libosl_la-threatmatePool.Tpo"; exit 1; fi
+#	source='brinkmate/threatmatePool.cc' object='brinkmate/libosl_la-threatmatePool.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o brinkmate/libosl_la-threatmatePool.lo `test -f 'brinkmate/threatmatePool.cc' || echo '$(srcdir)/'`brinkmate/threatmatePool.cc
+
+category/libosl_la-addEffect.lo: category/addEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-addEffect.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-addEffect.Tpo" -c -o category/libosl_la-addEffect.lo `test -f 'category/addEffect.cc' || echo '$(srcdir)/'`category/addEffect.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-addEffect.Tpo" "category/$(DEPDIR)/libosl_la-addEffect.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-addEffect.Tpo"; exit 1; fi
+#	source='category/addEffect.cc' object='category/libosl_la-addEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-addEffect.lo `test -f 'category/addEffect.cc' || echo '$(srcdir)/'`category/addEffect.cc
+
+category/analyzer/libosl_la-categoryMoveVector.lo: category/analyzer/categoryMoveVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/analyzer/libosl_la-categoryMoveVector.lo -MD -MP -MF "category/analyzer/$(DEPDIR)/libosl_la-categoryMoveVector.Tpo" -c -o category/analyzer/libosl_la-categoryMoveVector.lo `test -f 'category/analyzer/categoryMoveVector.cc' || echo '$(srcdir)/'`category/analyzer/categoryMoveVector.cc; \
+	then mv -f "category/analyzer/$(DEPDIR)/libosl_la-categoryMoveVector.Tpo" "category/analyzer/$(DEPDIR)/libosl_la-categoryMoveVector.Plo"; else rm -f "category/analyzer/$(DEPDIR)/libosl_la-categoryMoveVector.Tpo"; exit 1; fi
+#	source='category/analyzer/categoryMoveVector.cc' object='category/analyzer/libosl_la-categoryMoveVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/analyzer/libosl_la-categoryMoveVector.lo `test -f 'category/analyzer/categoryMoveVector.cc' || echo '$(srcdir)/'`category/analyzer/categoryMoveVector.cc
+
+category/analyzer/libosl_la-probOfEachCategory.lo: category/analyzer/probOfEachCategory.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/analyzer/libosl_la-probOfEachCategory.lo -MD -MP -MF "category/analyzer/$(DEPDIR)/libosl_la-probOfEachCategory.Tpo" -c -o category/analyzer/libosl_la-probOfEachCategory.lo `test -f 'category/analyzer/probOfEachCategory.cc' || echo '$(srcdir)/'`category/analyzer/probOfEachCategory.cc; \
+	then mv -f "category/analyzer/$(DEPDIR)/libosl_la-probOfEachCategory.Tpo" "category/analyzer/$(DEPDIR)/libosl_la-probOfEachCategory.Plo"; else rm -f "category/analyzer/$(DEPDIR)/libosl_la-probOfEachCategory.Tpo"; exit 1; fi
+#	source='category/analyzer/probOfEachCategory.cc' object='category/analyzer/libosl_la-probOfEachCategory.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/analyzer/libosl_la-probOfEachCategory.lo `test -f 'category/analyzer/probOfEachCategory.cc' || echo '$(srcdir)/'`category/analyzer/probOfEachCategory.cc
+
+category/libosl_la-attackDefenceAroundKing.lo: category/attackDefenceAroundKing.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-attackDefenceAroundKing.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-attackDefenceAroundKing.Tpo" -c -o category/libosl_la-attackDefenceAroundKing.lo `test -f 'category/attackDefenceAroundKing.cc' || echo '$(srcdir)/'`category/attackDefenceAroundKing.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-attackDefenceAroundKing.Tpo" "category/$(DEPDIR)/libosl_la-attackDefenceAroundKing.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-attackDefenceAroundKing.Tpo"; exit 1; fi
+#	source='category/attackDefenceAroundKing.cc' object='category/libosl_la-attackDefenceAroundKing.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-attackDefenceAroundKing.lo `test -f 'category/attackDefenceAroundKing.cc' || echo '$(srcdir)/'`category/attackDefenceAroundKing.cc
+
+category/libosl_la-bigramPosition.lo: category/bigramPosition.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-bigramPosition.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-bigramPosition.Tpo" -c -o category/libosl_la-bigramPosition.lo `test -f 'category/bigramPosition.cc' || echo '$(srcdir)/'`category/bigramPosition.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-bigramPosition.Tpo" "category/$(DEPDIR)/libosl_la-bigramPosition.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-bigramPosition.Tpo"; exit 1; fi
+#	source='category/bigramPosition.cc' object='category/libosl_la-bigramPosition.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-bigramPosition.lo `test -f 'category/bigramPosition.cc' || echo '$(srcdir)/'`category/bigramPosition.cc
+
+category/libosl_la-breakThreatmate.lo: category/breakThreatmate.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-breakThreatmate.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-breakThreatmate.Tpo" -c -o category/libosl_la-breakThreatmate.lo `test -f 'category/breakThreatmate.cc' || echo '$(srcdir)/'`category/breakThreatmate.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-breakThreatmate.Tpo" "category/$(DEPDIR)/libosl_la-breakThreatmate.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-breakThreatmate.Tpo"; exit 1; fi
+#	source='category/breakThreatmate.cc' object='category/libosl_la-breakThreatmate.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-breakThreatmate.lo `test -f 'category/breakThreatmate.cc' || echo '$(srcdir)/'`category/breakThreatmate.cc
+
+category/libosl_la-capture.lo: category/capture.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-capture.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-capture.Tpo" -c -o category/libosl_la-capture.lo `test -f 'category/capture.cc' || echo '$(srcdir)/'`category/capture.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-capture.Tpo" "category/$(DEPDIR)/libosl_la-capture.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-capture.Tpo"; exit 1; fi
+#	source='category/capture.cc' object='category/libosl_la-capture.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-capture.lo `test -f 'category/capture.cc' || echo '$(srcdir)/'`category/capture.cc
+
+category/libosl_la-categoryUtil.lo: category/categoryUtil.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-categoryUtil.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-categoryUtil.Tpo" -c -o category/libosl_la-categoryUtil.lo `test -f 'category/categoryUtil.cc' || echo '$(srcdir)/'`category/categoryUtil.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-categoryUtil.Tpo" "category/$(DEPDIR)/libosl_la-categoryUtil.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-categoryUtil.Tpo"; exit 1; fi
+#	source='category/categoryUtil.cc' object='category/libosl_la-categoryUtil.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-categoryUtil.lo `test -f 'category/categoryUtil.cc' || echo '$(srcdir)/'`category/categoryUtil.cc
+
+category/libosl_la-check.lo: category/check.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-check.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-check.Tpo" -c -o category/libosl_la-check.lo `test -f 'category/check.cc' || echo '$(srcdir)/'`category/check.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-check.Tpo" "category/$(DEPDIR)/libosl_la-check.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-check.Tpo"; exit 1; fi
+#	source='category/check.cc' object='category/libosl_la-check.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-check.lo `test -f 'category/check.cc' || echo '$(srcdir)/'`category/check.cc
+
+category/libosl_la-defense.lo: category/defense.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-defense.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-defense.Tpo" -c -o category/libosl_la-defense.lo `test -f 'category/defense.cc' || echo '$(srcdir)/'`category/defense.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-defense.Tpo" "category/$(DEPDIR)/libosl_la-defense.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-defense.Tpo"; exit 1; fi
+#	source='category/defense.cc' object='category/libosl_la-defense.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-defense.lo `test -f 'category/defense.cc' || echo '$(srcdir)/'`category/defense.cc
+
+category/libosl_la-escape.lo: category/escape.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-escape.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-escape.Tpo" -c -o category/libosl_la-escape.lo `test -f 'category/escape.cc' || echo '$(srcdir)/'`category/escape.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-escape.Tpo" "category/$(DEPDIR)/libosl_la-escape.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-escape.Tpo"; exit 1; fi
+#	source='category/escape.cc' object='category/libosl_la-escape.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-escape.lo `test -f 'category/escape.cc' || echo '$(srcdir)/'`category/escape.cc
+
+category/libosl_la-fWMoveGen.lo: category/fWMoveGen.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-fWMoveGen.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-fWMoveGen.Tpo" -c -o category/libosl_la-fWMoveGen.lo `test -f 'category/fWMoveGen.cc' || echo '$(srcdir)/'`category/fWMoveGen.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-fWMoveGen.Tpo" "category/$(DEPDIR)/libosl_la-fWMoveGen.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-fWMoveGen.Tpo"; exit 1; fi
+#	source='category/fWMoveGen.cc' object='category/libosl_la-fWMoveGen.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-fWMoveGen.lo `test -f 'category/fWMoveGen.cc' || echo '$(srcdir)/'`category/fWMoveGen.cc
+
+category/libosl_la-fullWidth.lo: category/fullWidth.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-fullWidth.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-fullWidth.Tpo" -c -o category/libosl_la-fullWidth.lo `test -f 'category/fullWidth.cc' || echo '$(srcdir)/'`category/fullWidth.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-fullWidth.Tpo" "category/$(DEPDIR)/libosl_la-fullWidth.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-fullWidth.Tpo"; exit 1; fi
+#	source='category/fullWidth.cc' object='category/libosl_la-fullWidth.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-fullWidth.lo `test -f 'category/fullWidth.cc' || echo '$(srcdir)/'`category/fullWidth.cc
+
+category/libosl_la-gold.lo: category/gold.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-gold.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-gold.Tpo" -c -o category/libosl_la-gold.lo `test -f 'category/gold.cc' || echo '$(srcdir)/'`category/gold.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-gold.Tpo" "category/$(DEPDIR)/libosl_la-gold.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-gold.Tpo"; exit 1; fi
+#	source='category/gold.cc' object='category/libosl_la-gold.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-gold.lo `test -f 'category/gold.cc' || echo '$(srcdir)/'`category/gold.cc
+
+category/libosl_la-kingEscape.lo: category/kingEscape.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-kingEscape.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-kingEscape.Tpo" -c -o category/libosl_la-kingEscape.lo `test -f 'category/kingEscape.cc' || echo '$(srcdir)/'`category/kingEscape.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-kingEscape.Tpo" "category/$(DEPDIR)/libosl_la-kingEscape.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-kingEscape.Tpo"; exit 1; fi
+#	source='category/kingEscape.cc' object='category/libosl_la-kingEscape.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-kingEscape.lo `test -f 'category/kingEscape.cc' || echo '$(srcdir)/'`category/kingEscape.cc
+
+category/libosl_la-knight.lo: category/knight.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-knight.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-knight.Tpo" -c -o category/libosl_la-knight.lo `test -f 'category/knight.cc' || echo '$(srcdir)/'`category/knight.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-knight.Tpo" "category/$(DEPDIR)/libosl_la-knight.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-knight.Tpo"; exit 1; fi
+#	source='category/knight.cc' object='category/libosl_la-knight.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-knight.lo `test -f 'category/knight.cc' || echo '$(srcdir)/'`category/knight.cc
+
+category/libosl_la-majorPiece.lo: category/majorPiece.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-majorPiece.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-majorPiece.Tpo" -c -o category/libosl_la-majorPiece.lo `test -f 'category/majorPiece.cc' || echo '$(srcdir)/'`category/majorPiece.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-majorPiece.Tpo" "category/$(DEPDIR)/libosl_la-majorPiece.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-majorPiece.Tpo"; exit 1; fi
+#	source='category/majorPiece.cc' object='category/libosl_la-majorPiece.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-majorPiece.lo `test -f 'category/majorPiece.cc' || echo '$(srcdir)/'`category/majorPiece.cc
+
+category/libosl_la-mate.lo: category/mate.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-mate.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-mate.Tpo" -c -o category/libosl_la-mate.lo `test -f 'category/mate.cc' || echo '$(srcdir)/'`category/mate.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-mate.Tpo" "category/$(DEPDIR)/libosl_la-mate.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-mate.Tpo"; exit 1; fi
+#	source='category/mate.cc' object='category/libosl_la-mate.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-mate.lo `test -f 'category/mate.cc' || echo '$(srcdir)/'`category/mate.cc
+
+category/libosl_la-moveEvaluation.lo: category/moveEvaluation.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-moveEvaluation.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-moveEvaluation.Tpo" -c -o category/libosl_la-moveEvaluation.lo `test -f 'category/moveEvaluation.cc' || echo '$(srcdir)/'`category/moveEvaluation.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-moveEvaluation.Tpo" "category/$(DEPDIR)/libosl_la-moveEvaluation.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-moveEvaluation.Tpo"; exit 1; fi
+#	source='category/moveEvaluation.cc' object='category/libosl_la-moveEvaluation.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-moveEvaluation.lo `test -f 'category/moveEvaluation.cc' || echo '$(srcdir)/'`category/moveEvaluation.cc
+
+category/libosl_la-pawn.lo: category/pawn.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-pawn.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-pawn.Tpo" -c -o category/libosl_la-pawn.lo `test -f 'category/pawn.cc' || echo '$(srcdir)/'`category/pawn.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-pawn.Tpo" "category/$(DEPDIR)/libosl_la-pawn.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-pawn.Tpo"; exit 1; fi
+#	source='category/pawn.cc' object='category/libosl_la-pawn.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-pawn.lo `test -f 'category/pawn.cc' || echo '$(srcdir)/'`category/pawn.cc
+
+category/libosl_la-probTable.lo: category/probTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-probTable.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-probTable.Tpo" -c -o category/libosl_la-probTable.lo `test -f 'category/probTable.cc' || echo '$(srcdir)/'`category/probTable.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-probTable.Tpo" "category/$(DEPDIR)/libosl_la-probTable.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-probTable.Tpo"; exit 1; fi
+#	source='category/probTable.cc' object='category/libosl_la-probTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-probTable.lo `test -f 'category/probTable.cc' || echo '$(srcdir)/'`category/probTable.cc
+
+category/libosl_la-promote.lo: category/promote.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-promote.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-promote.Tpo" -c -o category/libosl_la-promote.lo `test -f 'category/promote.cc' || echo '$(srcdir)/'`category/promote.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-promote.Tpo" "category/$(DEPDIR)/libosl_la-promote.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-promote.Tpo"; exit 1; fi
+#	source='category/promote.cc' object='category/libosl_la-promote.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-promote.lo `test -f 'category/promote.cc' || echo '$(srcdir)/'`category/promote.cc
+
+category/libosl_la-ptypePosition.lo: category/ptypePosition.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-ptypePosition.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-ptypePosition.Tpo" -c -o category/libosl_la-ptypePosition.lo `test -f 'category/ptypePosition.cc' || echo '$(srcdir)/'`category/ptypePosition.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-ptypePosition.Tpo" "category/$(DEPDIR)/libosl_la-ptypePosition.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-ptypePosition.Tpo"; exit 1; fi
+#	source='category/ptypePosition.cc' object='category/libosl_la-ptypePosition.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-ptypePosition.lo `test -f 'category/ptypePosition.cc' || echo '$(srcdir)/'`category/ptypePosition.cc
+
+category/libosl_la-ptypePtypeProbTable.lo: category/ptypePtypeProbTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-ptypePtypeProbTable.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-ptypePtypeProbTable.Tpo" -c -o category/libosl_la-ptypePtypeProbTable.lo `test -f 'category/ptypePtypeProbTable.cc' || echo '$(srcdir)/'`category/ptypePtypeProbTable.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-ptypePtypeProbTable.Tpo" "category/$(DEPDIR)/libosl_la-ptypePtypeProbTable.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-ptypePtypeProbTable.Tpo"; exit 1; fi
+#	source='category/ptypePtypeProbTable.cc' object='category/libosl_la-ptypePtypeProbTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-ptypePtypeProbTable.lo `test -f 'category/ptypePtypeProbTable.cc' || echo '$(srcdir)/'`category/ptypePtypeProbTable.cc
+
+category/libosl_la-silver.lo: category/silver.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-silver.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-silver.Tpo" -c -o category/libosl_la-silver.lo `test -f 'category/silver.cc' || echo '$(srcdir)/'`category/silver.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-silver.Tpo" "category/$(DEPDIR)/libosl_la-silver.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-silver.Tpo"; exit 1; fi
+#	source='category/silver.cc' object='category/libosl_la-silver.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-silver.lo `test -f 'category/silver.cc' || echo '$(srcdir)/'`category/silver.cc
+
+category/libosl_la-standardMoveGenerator.lo: category/standardMoveGenerator.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-standardMoveGenerator.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-standardMoveGenerator.Tpo" -c -o category/libosl_la-standardMoveGenerator.lo `test -f 'category/standardMoveGenerator.cc' || echo '$(srcdir)/'`category/standardMoveGenerator.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-standardMoveGenerator.Tpo" "category/$(DEPDIR)/libosl_la-standardMoveGenerator.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-standardMoveGenerator.Tpo"; exit 1; fi
+#	source='category/standardMoveGenerator.cc' object='category/libosl_la-standardMoveGenerator.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-standardMoveGenerator.lo `test -f 'category/standardMoveGenerator.cc' || echo '$(srcdir)/'`category/standardMoveGenerator.cc
+
+category/libosl_la-takeBack.lo: category/takeBack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT category/libosl_la-takeBack.lo -MD -MP -MF "category/$(DEPDIR)/libosl_la-takeBack.Tpo" -c -o category/libosl_la-takeBack.lo `test -f 'category/takeBack.cc' || echo '$(srcdir)/'`category/takeBack.cc; \
+	then mv -f "category/$(DEPDIR)/libosl_la-takeBack.Tpo" "category/$(DEPDIR)/libosl_la-takeBack.Plo"; else rm -f "category/$(DEPDIR)/libosl_la-takeBack.Tpo"; exit 1; fi
+#	source='category/takeBack.cc' object='category/libosl_la-takeBack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o category/libosl_la-takeBack.lo `test -f 'category/takeBack.cc' || echo '$(srcdir)/'`category/takeBack.cc
+
+checkmate/analyzer/libosl_la-checkTableAnalyzer.lo: checkmate/analyzer/checkTableAnalyzer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-checkTableAnalyzer.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-checkTableAnalyzer.Tpo" -c -o checkmate/analyzer/libosl_la-checkTableAnalyzer.lo `test -f 'checkmate/analyzer/checkTableAnalyzer.cc' || echo '$(srcdir)/'`checkmate/analyzer/checkTableAnalyzer.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-checkTableAnalyzer.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-checkTableAnalyzer.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-checkTableAnalyzer.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/checkTableAnalyzer.cc' object='checkmate/analyzer/libosl_la-checkTableAnalyzer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-checkTableAnalyzer.lo `test -f 'checkmate/analyzer/checkTableAnalyzer.cc' || echo '$(srcdir)/'`checkmate/analyzer/checkTableAnalyzer.cc
+
+checkmate/analyzer/libosl_la-disproofTreeTraverser.lo: checkmate/analyzer/disproofTreeTraverser.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-disproofTreeTraverser.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-disproofTreeTraverser.Tpo" -c -o checkmate/analyzer/libosl_la-disproofTreeTraverser.lo `test -f 'checkmate/analyzer/disproofTreeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/disproofTreeTraverser.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-disproofTreeTraverser.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-disproofTreeTraverser.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-disproofTreeTraverser.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/disproofTreeTraverser.cc' object='checkmate/analyzer/libosl_la-disproofTreeTraverser.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-disproofTreeTraverser.lo `test -f 'checkmate/analyzer/disproofTreeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/disproofTreeTraverser.cc
+
+checkmate/analyzer/libosl_la-proofTreeDepth.lo: checkmate/analyzer/proofTreeDepth.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-proofTreeDepth.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeDepth.Tpo" -c -o checkmate/analyzer/libosl_la-proofTreeDepth.lo `test -f 'checkmate/analyzer/proofTreeDepth.cc' || echo '$(srcdir)/'`checkmate/analyzer/proofTreeDepth.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeDepth.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeDepth.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeDepth.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/proofTreeDepth.cc' object='checkmate/analyzer/libosl_la-proofTreeDepth.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-proofTreeDepth.lo `test -f 'checkmate/analyzer/proofTreeDepth.cc' || echo '$(srcdir)/'`checkmate/analyzer/proofTreeDepth.cc
+
+checkmate/analyzer/libosl_la-proofTreeTraverser.lo: checkmate/analyzer/proofTreeTraverser.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-proofTreeTraverser.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeTraverser.Tpo" -c -o checkmate/analyzer/libosl_la-proofTreeTraverser.lo `test -f 'checkmate/analyzer/proofTreeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/proofTreeTraverser.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeTraverser.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeTraverser.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-proofTreeTraverser.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/proofTreeTraverser.cc' object='checkmate/analyzer/libosl_la-proofTreeTraverser.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-proofTreeTraverser.lo `test -f 'checkmate/analyzer/proofTreeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/proofTreeTraverser.cc
+
+checkmate/analyzer/libosl_la-recordSet.lo: checkmate/analyzer/recordSet.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-recordSet.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo" -c -o checkmate/analyzer/libosl_la-recordSet.lo `test -f 'checkmate/analyzer/recordSet.cc' || echo '$(srcdir)/'`checkmate/analyzer/recordSet.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-recordSet.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/recordSet.cc' object='checkmate/analyzer/libosl_la-recordSet.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-recordSet.lo `test -f 'checkmate/analyzer/recordSet.cc' || echo '$(srcdir)/'`checkmate/analyzer/recordSet.cc
+
+checkmate/analyzer/libosl_la-showAllTree.lo: checkmate/analyzer/showAllTree.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-showAllTree.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-showAllTree.Tpo" -c -o checkmate/analyzer/libosl_la-showAllTree.lo `test -f 'checkmate/analyzer/showAllTree.cc' || echo '$(srcdir)/'`checkmate/analyzer/showAllTree.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-showAllTree.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-showAllTree.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-showAllTree.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/showAllTree.cc' object='checkmate/analyzer/libosl_la-showAllTree.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-showAllTree.lo `test -f 'checkmate/analyzer/showAllTree.cc' || echo '$(srcdir)/'`checkmate/analyzer/showAllTree.cc
+
+checkmate/analyzer/libosl_la-treeTraverser.lo: checkmate/analyzer/treeTraverser.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-treeTraverser.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-treeTraverser.Tpo" -c -o checkmate/analyzer/libosl_la-treeTraverser.lo `test -f 'checkmate/analyzer/treeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/treeTraverser.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-treeTraverser.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-treeTraverser.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-treeTraverser.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/treeTraverser.cc' object='checkmate/analyzer/libosl_la-treeTraverser.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-treeTraverser.lo `test -f 'checkmate/analyzer/treeTraverser.cc' || echo '$(srcdir)/'`checkmate/analyzer/treeTraverser.cc
+
+checkmate/analyzer/libosl_la-treeWriter.lo: checkmate/analyzer/treeWriter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/analyzer/libosl_la-treeWriter.lo -MD -MP -MF "checkmate/analyzer/$(DEPDIR)/libosl_la-treeWriter.Tpo" -c -o checkmate/analyzer/libosl_la-treeWriter.lo `test -f 'checkmate/analyzer/treeWriter.cc' || echo '$(srcdir)/'`checkmate/analyzer/treeWriter.cc; \
+	then mv -f "checkmate/analyzer/$(DEPDIR)/libosl_la-treeWriter.Tpo" "checkmate/analyzer/$(DEPDIR)/libosl_la-treeWriter.Plo"; else rm -f "checkmate/analyzer/$(DEPDIR)/libosl_la-treeWriter.Tpo"; exit 1; fi
+#	source='checkmate/analyzer/treeWriter.cc' object='checkmate/analyzer/libosl_la-treeWriter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/analyzer/libosl_la-treeWriter.lo `test -f 'checkmate/analyzer/treeWriter.cc' || echo '$(srcdir)/'`checkmate/analyzer/treeWriter.cc
+
+checkmate/libosl_la-arrayCheckHashTable.lo: checkmate/arrayCheckHashTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-arrayCheckHashTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-arrayCheckHashTable.Tpo" -c -o checkmate/libosl_la-arrayCheckHashTable.lo `test -f 'checkmate/arrayCheckHashTable.cc' || echo '$(srcdir)/'`checkmate/arrayCheckHashTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-arrayCheckHashTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-arrayCheckHashTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-arrayCheckHashTable.Tpo"; exit 1; fi
+#	source='checkmate/arrayCheckHashTable.cc' object='checkmate/libosl_la-arrayCheckHashTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-arrayCheckHashTable.lo `test -f 'checkmate/arrayCheckHashTable.cc' || echo '$(srcdir)/'`checkmate/arrayCheckHashTable.cc
+
+checkmate/libosl_la-checkHashRecord.lo: checkmate/checkHashRecord.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkHashRecord.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkHashRecord.Tpo" -c -o checkmate/libosl_la-checkHashRecord.lo `test -f 'checkmate/checkHashRecord.cc' || echo '$(srcdir)/'`checkmate/checkHashRecord.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkHashRecord.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkHashRecord.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkHashRecord.Tpo"; exit 1; fi
+#	source='checkmate/checkHashRecord.cc' object='checkmate/libosl_la-checkHashRecord.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkHashRecord.lo `test -f 'checkmate/checkHashRecord.cc' || echo '$(srcdir)/'`checkmate/checkHashRecord.cc
+
+checkmate/libosl_la-checkMove.lo: checkmate/checkMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkMove.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkMove.Tpo" -c -o checkmate/libosl_la-checkMove.lo `test -f 'checkmate/checkMove.cc' || echo '$(srcdir)/'`checkmate/checkMove.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkMove.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkMove.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkMove.Tpo"; exit 1; fi
+#	source='checkmate/checkMove.cc' object='checkmate/libosl_la-checkMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkMove.lo `test -f 'checkmate/checkMove.cc' || echo '$(srcdir)/'`checkmate/checkMove.cc
+
+checkmate/libosl_la-checkMoveGenerator.lo: checkmate/checkMoveGenerator.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkMoveGenerator.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkMoveGenerator.Tpo" -c -o checkmate/libosl_la-checkMoveGenerator.lo `test -f 'checkmate/checkMoveGenerator.cc' || echo '$(srcdir)/'`checkmate/checkMoveGenerator.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkMoveGenerator.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkMoveGenerator.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkMoveGenerator.Tpo"; exit 1; fi
+#	source='checkmate/checkMoveGenerator.cc' object='checkmate/libosl_la-checkMoveGenerator.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkMoveGenerator.lo `test -f 'checkmate/checkMoveGenerator.cc' || echo '$(srcdir)/'`checkmate/checkMoveGenerator.cc
+
+checkmate/libosl_la-checkMoveList.lo: checkmate/checkMoveList.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkMoveList.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkMoveList.Tpo" -c -o checkmate/libosl_la-checkMoveList.lo `test -f 'checkmate/checkMoveList.cc' || echo '$(srcdir)/'`checkmate/checkMoveList.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkMoveList.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkMoveList.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkMoveList.Tpo"; exit 1; fi
+#	source='checkmate/checkMoveList.cc' object='checkmate/libosl_la-checkMoveList.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkMoveList.lo `test -f 'checkmate/checkMoveList.cc' || echo '$(srcdir)/'`checkmate/checkMoveList.cc
+
+checkmate/libosl_la-checkStack.lo: checkmate/checkStack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkStack.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkStack.Tpo" -c -o checkmate/libosl_la-checkStack.lo `test -f 'checkmate/checkStack.cc' || echo '$(srcdir)/'`checkmate/checkStack.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkStack.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkStack.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkStack.Tpo"; exit 1; fi
+#	source='checkmate/checkStack.cc' object='checkmate/libosl_la-checkStack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkStack.lo `test -f 'checkmate/checkStack.cc' || echo '$(srcdir)/'`checkmate/checkStack.cc
+
+checkmate/libosl_la-checkmateIfCapture.lo: checkmate/checkmateIfCapture.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkmateIfCapture.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkmateIfCapture.Tpo" -c -o checkmate/libosl_la-checkmateIfCapture.lo `test -f 'checkmate/checkmateIfCapture.cc' || echo '$(srcdir)/'`checkmate/checkmateIfCapture.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkmateIfCapture.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkmateIfCapture.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkmateIfCapture.Tpo"; exit 1; fi
+#	source='checkmate/checkmateIfCapture.cc' object='checkmate/libosl_la-checkmateIfCapture.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkmateIfCapture.lo `test -f 'checkmate/checkmateIfCapture.cc' || echo '$(srcdir)/'`checkmate/checkmateIfCapture.cc
+
+checkmate/libosl_la-checkmateRecorder.lo: checkmate/checkmateRecorder.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkmateRecorder.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkmateRecorder.Tpo" -c -o checkmate/libosl_la-checkmateRecorder.lo `test -f 'checkmate/checkmateRecorder.cc' || echo '$(srcdir)/'`checkmate/checkmateRecorder.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkmateRecorder.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkmateRecorder.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkmateRecorder.Tpo"; exit 1; fi
+#	source='checkmate/checkmateRecorder.cc' object='checkmate/libosl_la-checkmateRecorder.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkmateRecorder.lo `test -f 'checkmate/checkmateRecorder.cc' || echo '$(srcdir)/'`checkmate/checkmateRecorder.cc
+
+checkmate/libosl_la-checkmateSearcher.lo: checkmate/checkmateSearcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-checkmateSearcher.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-checkmateSearcher.Tpo" -c -o checkmate/libosl_la-checkmateSearcher.lo `test -f 'checkmate/checkmateSearcher.cc' || echo '$(srcdir)/'`checkmate/checkmateSearcher.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-checkmateSearcher.Tpo" "checkmate/$(DEPDIR)/libosl_la-checkmateSearcher.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-checkmateSearcher.Tpo"; exit 1; fi
+#	source='checkmate/checkmateSearcher.cc' object='checkmate/libosl_la-checkmateSearcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-checkmateSearcher.lo `test -f 'checkmate/checkmateSearcher.cc' || echo '$(srcdir)/'`checkmate/checkmateSearcher.cc
+
+checkmate/libosl_la-disproofPieces.lo: checkmate/disproofPieces.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-disproofPieces.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-disproofPieces.Tpo" -c -o checkmate/libosl_la-disproofPieces.lo `test -f 'checkmate/disproofPieces.cc' || echo '$(srcdir)/'`checkmate/disproofPieces.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-disproofPieces.Tpo" "checkmate/$(DEPDIR)/libosl_la-disproofPieces.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-disproofPieces.Tpo"; exit 1; fi
+#	source='checkmate/disproofPieces.cc' object='checkmate/libosl_la-disproofPieces.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-disproofPieces.lo `test -f 'checkmate/disproofPieces.cc' || echo '$(srcdir)/'`checkmate/disproofPieces.cc
+
+checkmate/libosl_la-dominanceTable.lo: checkmate/dominanceTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-dominanceTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-dominanceTable.Tpo" -c -o checkmate/libosl_la-dominanceTable.lo `test -f 'checkmate/dominanceTable.cc' || echo '$(srcdir)/'`checkmate/dominanceTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-dominanceTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-dominanceTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-dominanceTable.Tpo"; exit 1; fi
+#	source='checkmate/dominanceTable.cc' object='checkmate/libosl_la-dominanceTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-dominanceTable.lo `test -f 'checkmate/dominanceTable.cc' || echo '$(srcdir)/'`checkmate/dominanceTable.cc
+
+checkmate/libosl_la-dualCheckmateSearcher.lo: checkmate/dualCheckmateSearcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-dualCheckmateSearcher.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-dualCheckmateSearcher.Tpo" -c -o checkmate/libosl_la-dualCheckmateSearcher.lo `test -f 'checkmate/dualCheckmateSearcher.cc' || echo '$(srcdir)/'`checkmate/dualCheckmateSearcher.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-dualCheckmateSearcher.Tpo" "checkmate/$(DEPDIR)/libosl_la-dualCheckmateSearcher.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-dualCheckmateSearcher.Tpo"; exit 1; fi
+#	source='checkmate/dualCheckmateSearcher.cc' object='checkmate/libosl_la-dualCheckmateSearcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-dualCheckmateSearcher.lo `test -f 'checkmate/dualCheckmateSearcher.cc' || echo '$(srcdir)/'`checkmate/dualCheckmateSearcher.cc
+
+checkmate/libosl_la-fixedDepthSearcher.lo: checkmate/fixedDepthSearcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-fixedDepthSearcher.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-fixedDepthSearcher.Tpo" -c -o checkmate/libosl_la-fixedDepthSearcher.lo `test -f 'checkmate/fixedDepthSearcher.cc' || echo '$(srcdir)/'`checkmate/fixedDepthSearcher.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-fixedDepthSearcher.Tpo" "checkmate/$(DEPDIR)/libosl_la-fixedDepthSearcher.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-fixedDepthSearcher.Tpo"; exit 1; fi
+#	source='checkmate/fixedDepthSearcher.cc' object='checkmate/libosl_la-fixedDepthSearcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-fixedDepthSearcher.lo `test -f 'checkmate/fixedDepthSearcher.cc' || echo '$(srcdir)/'`checkmate/fixedDepthSearcher.cc
+
+checkmate/libosl_la-immediateCheckmate.lo: checkmate/immediateCheckmate.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-immediateCheckmate.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-immediateCheckmate.Tpo" -c -o checkmate/libosl_la-immediateCheckmate.lo `test -f 'checkmate/immediateCheckmate.cc' || echo '$(srcdir)/'`checkmate/immediateCheckmate.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-immediateCheckmate.Tpo" "checkmate/$(DEPDIR)/libosl_la-immediateCheckmate.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-immediateCheckmate.Tpo"; exit 1; fi
+#	source='checkmate/immediateCheckmate.cc' object='checkmate/libosl_la-immediateCheckmate.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-immediateCheckmate.lo `test -f 'checkmate/immediateCheckmate.cc' || echo '$(srcdir)/'`checkmate/immediateCheckmate.cc
+
+checkmate/libosl_la-immediateCheckmateTable.lo: checkmate/immediateCheckmateTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-immediateCheckmateTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-immediateCheckmateTable.Tpo" -c -o checkmate/libosl_la-immediateCheckmateTable.lo `test -f 'checkmate/immediateCheckmateTable.cc' || echo '$(srcdir)/'`checkmate/immediateCheckmateTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-immediateCheckmateTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-immediateCheckmateTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-immediateCheckmateTable.Tpo"; exit 1; fi
+#	source='checkmate/immediateCheckmateTable.cc' object='checkmate/libosl_la-immediateCheckmateTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-immediateCheckmateTable.lo `test -f 'checkmate/immediateCheckmateTable.cc' || echo '$(srcdir)/'`checkmate/immediateCheckmateTable.cc
+
+checkmate/libosl_la-king8Info.lo: checkmate/king8Info.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-king8Info.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-king8Info.Tpo" -c -o checkmate/libosl_la-king8Info.lo `test -f 'checkmate/king8Info.cc' || echo '$(srcdir)/'`checkmate/king8Info.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-king8Info.Tpo" "checkmate/$(DEPDIR)/libosl_la-king8Info.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-king8Info.Tpo"; exit 1; fi
+#	source='checkmate/king8Info.cc' object='checkmate/libosl_la-king8Info.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-king8Info.lo `test -f 'checkmate/king8Info.cc' || echo '$(srcdir)/'`checkmate/king8Info.cc
+
+checkmate/libosl_la-limitToCheckCount.lo: checkmate/limitToCheckCount.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-limitToCheckCount.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-limitToCheckCount.Tpo" -c -o checkmate/libosl_la-limitToCheckCount.lo `test -f 'checkmate/limitToCheckCount.cc' || echo '$(srcdir)/'`checkmate/limitToCheckCount.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-limitToCheckCount.Tpo" "checkmate/$(DEPDIR)/libosl_la-limitToCheckCount.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-limitToCheckCount.Tpo"; exit 1; fi
+#	source='checkmate/limitToCheckCount.cc' object='checkmate/libosl_la-limitToCheckCount.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-limitToCheckCount.lo `test -f 'checkmate/limitToCheckCount.cc' || echo '$(srcdir)/'`checkmate/limitToCheckCount.cc
+
+checkmate/libosl_la-oracleDisprover.lo: checkmate/oracleDisprover.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-oracleDisprover.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-oracleDisprover.Tpo" -c -o checkmate/libosl_la-oracleDisprover.lo `test -f 'checkmate/oracleDisprover.cc' || echo '$(srcdir)/'`checkmate/oracleDisprover.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-oracleDisprover.Tpo" "checkmate/$(DEPDIR)/libosl_la-oracleDisprover.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-oracleDisprover.Tpo"; exit 1; fi
+#	source='checkmate/oracleDisprover.cc' object='checkmate/libosl_la-oracleDisprover.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-oracleDisprover.lo `test -f 'checkmate/oracleDisprover.cc' || echo '$(srcdir)/'`checkmate/oracleDisprover.cc
+
+checkmate/libosl_la-oraclePool.lo: checkmate/oraclePool.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-oraclePool.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-oraclePool.Tpo" -c -o checkmate/libosl_la-oraclePool.lo `test -f 'checkmate/oraclePool.cc' || echo '$(srcdir)/'`checkmate/oraclePool.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-oraclePool.Tpo" "checkmate/$(DEPDIR)/libosl_la-oraclePool.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-oraclePool.Tpo"; exit 1; fi
+#	source='checkmate/oraclePool.cc' object='checkmate/libosl_la-oraclePool.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-oraclePool.lo `test -f 'checkmate/oraclePool.cc' || echo '$(srcdir)/'`checkmate/oraclePool.cc
+
+checkmate/libosl_la-oraclePoolLastMove.lo: checkmate/oraclePoolLastMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-oraclePoolLastMove.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-oraclePoolLastMove.Tpo" -c -o checkmate/libosl_la-oraclePoolLastMove.lo `test -f 'checkmate/oraclePoolLastMove.cc' || echo '$(srcdir)/'`checkmate/oraclePoolLastMove.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-oraclePoolLastMove.Tpo" "checkmate/$(DEPDIR)/libosl_la-oraclePoolLastMove.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-oraclePoolLastMove.Tpo"; exit 1; fi
+#	source='checkmate/oraclePoolLastMove.cc' object='checkmate/libosl_la-oraclePoolLastMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-oraclePoolLastMove.lo `test -f 'checkmate/oraclePoolLastMove.cc' || echo '$(srcdir)/'`checkmate/oraclePoolLastMove.cc
+
+checkmate/libosl_la-oracleProver.lo: checkmate/oracleProver.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-oracleProver.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-oracleProver.Tpo" -c -o checkmate/libosl_la-oracleProver.lo `test -f 'checkmate/oracleProver.cc' || echo '$(srcdir)/'`checkmate/oracleProver.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-oracleProver.Tpo" "checkmate/$(DEPDIR)/libosl_la-oracleProver.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-oracleProver.Tpo"; exit 1; fi
+#	source='checkmate/oracleProver.cc' object='checkmate/libosl_la-oracleProver.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-oracleProver.lo `test -f 'checkmate/oracleProver.cc' || echo '$(srcdir)/'`checkmate/oracleProver.cc
+
+checkmate/libosl_la-oracleProverLight.lo: checkmate/oracleProverLight.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-oracleProverLight.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-oracleProverLight.Tpo" -c -o checkmate/libosl_la-oracleProverLight.lo `test -f 'checkmate/oracleProverLight.cc' || echo '$(srcdir)/'`checkmate/oracleProverLight.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-oracleProverLight.Tpo" "checkmate/$(DEPDIR)/libosl_la-oracleProverLight.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-oracleProverLight.Tpo"; exit 1; fi
+#	source='checkmate/oracleProverLight.cc' object='checkmate/libosl_la-oracleProverLight.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-oracleProverLight.lo `test -f 'checkmate/oracleProverLight.cc' || echo '$(srcdir)/'`checkmate/oracleProverLight.cc
+
+checkmate/libosl_la-pieceCost.lo: checkmate/pieceCost.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-pieceCost.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-pieceCost.Tpo" -c -o checkmate/libosl_la-pieceCost.lo `test -f 'checkmate/pieceCost.cc' || echo '$(srcdir)/'`checkmate/pieceCost.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-pieceCost.Tpo" "checkmate/$(DEPDIR)/libosl_la-pieceCost.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-pieceCost.Tpo"; exit 1; fi
+#	source='checkmate/pieceCost.cc' object='checkmate/libosl_la-pieceCost.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-pieceCost.lo `test -f 'checkmate/pieceCost.cc' || echo '$(srcdir)/'`checkmate/pieceCost.cc
+
+checkmate/libosl_la-proofDisproof.lo: checkmate/proofDisproof.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-proofDisproof.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-proofDisproof.Tpo" -c -o checkmate/libosl_la-proofDisproof.lo `test -f 'checkmate/proofDisproof.cc' || echo '$(srcdir)/'`checkmate/proofDisproof.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-proofDisproof.Tpo" "checkmate/$(DEPDIR)/libosl_la-proofDisproof.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-proofDisproof.Tpo"; exit 1; fi
+#	source='checkmate/proofDisproof.cc' object='checkmate/libosl_la-proofDisproof.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-proofDisproof.lo `test -f 'checkmate/proofDisproof.cc' || echo '$(srcdir)/'`checkmate/proofDisproof.cc
+
+checkmate/libosl_la-proofNumberTable.lo: checkmate/proofNumberTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-proofNumberTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-proofNumberTable.Tpo" -c -o checkmate/libosl_la-proofNumberTable.lo `test -f 'checkmate/proofNumberTable.cc' || echo '$(srcdir)/'`checkmate/proofNumberTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-proofNumberTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-proofNumberTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-proofNumberTable.Tpo"; exit 1; fi
+#	source='checkmate/proofNumberTable.cc' object='checkmate/libosl_la-proofNumberTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-proofNumberTable.lo `test -f 'checkmate/proofNumberTable.cc' || echo '$(srcdir)/'`checkmate/proofNumberTable.cc
+
+checkmate/libosl_la-proofPieces.lo: checkmate/proofPieces.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-proofPieces.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-proofPieces.Tpo" -c -o checkmate/libosl_la-proofPieces.lo `test -f 'checkmate/proofPieces.cc' || echo '$(srcdir)/'`checkmate/proofPieces.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-proofPieces.Tpo" "checkmate/$(DEPDIR)/libosl_la-proofPieces.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-proofPieces.Tpo"; exit 1; fi
+#	source='checkmate/proofPieces.cc' object='checkmate/libosl_la-proofPieces.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-proofPieces.lo `test -f 'checkmate/proofPieces.cc' || echo '$(srcdir)/'`checkmate/proofPieces.cc
+
+checkmate/libosl_la-sameBoardList.lo: checkmate/sameBoardList.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-sameBoardList.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-sameBoardList.Tpo" -c -o checkmate/libosl_la-sameBoardList.lo `test -f 'checkmate/sameBoardList.cc' || echo '$(srcdir)/'`checkmate/sameBoardList.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-sameBoardList.Tpo" "checkmate/$(DEPDIR)/libosl_la-sameBoardList.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-sameBoardList.Tpo"; exit 1; fi
+#	source='checkmate/sameBoardList.cc' object='checkmate/libosl_la-sameBoardList.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-sameBoardList.lo `test -f 'checkmate/sameBoardList.cc' || echo '$(srcdir)/'`checkmate/sameBoardList.cc
+
+checkmate/libosl_la-simpleCheckHashTable.lo: checkmate/simpleCheckHashTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-simpleCheckHashTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-simpleCheckHashTable.Tpo" -c -o checkmate/libosl_la-simpleCheckHashTable.lo `test -f 'checkmate/simpleCheckHashTable.cc' || echo '$(srcdir)/'`checkmate/simpleCheckHashTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-simpleCheckHashTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-simpleCheckHashTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-simpleCheckHashTable.Tpo"; exit 1; fi
+#	source='checkmate/simpleCheckHashTable.cc' object='checkmate/libosl_la-simpleCheckHashTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-simpleCheckHashTable.lo `test -f 'checkmate/simpleCheckHashTable.cc' || echo '$(srcdir)/'`checkmate/simpleCheckHashTable.cc
+
+checkmate/libosl_la-twinList.lo: checkmate/twinList.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-twinList.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-twinList.Tpo" -c -o checkmate/libosl_la-twinList.lo `test -f 'checkmate/twinList.cc' || echo '$(srcdir)/'`checkmate/twinList.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-twinList.Tpo" "checkmate/$(DEPDIR)/libosl_la-twinList.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-twinList.Tpo"; exit 1; fi
+#	source='checkmate/twinList.cc' object='checkmate/libosl_la-twinList.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-twinList.lo `test -f 'checkmate/twinList.cc' || echo '$(srcdir)/'`checkmate/twinList.cc
+
+checkmate/libosl_la-twinTable.lo: checkmate/twinTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-twinTable.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-twinTable.Tpo" -c -o checkmate/libosl_la-twinTable.lo `test -f 'checkmate/twinTable.cc' || echo '$(srcdir)/'`checkmate/twinTable.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-twinTable.Tpo" "checkmate/$(DEPDIR)/libosl_la-twinTable.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-twinTable.Tpo"; exit 1; fi
+#	source='checkmate/twinTable.cc' object='checkmate/libosl_la-twinTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-twinTable.lo `test -f 'checkmate/twinTable.cc' || echo '$(srcdir)/'`checkmate/twinTable.cc
+
+checkmate/libosl_la-visitedCounter.lo: checkmate/visitedCounter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT checkmate/libosl_la-visitedCounter.lo -MD -MP -MF "checkmate/$(DEPDIR)/libosl_la-visitedCounter.Tpo" -c -o checkmate/libosl_la-visitedCounter.lo `test -f 'checkmate/visitedCounter.cc' || echo '$(srcdir)/'`checkmate/visitedCounter.cc; \
+	then mv -f "checkmate/$(DEPDIR)/libosl_la-visitedCounter.Tpo" "checkmate/$(DEPDIR)/libosl_la-visitedCounter.Plo"; else rm -f "checkmate/$(DEPDIR)/libosl_la-visitedCounter.Tpo"; exit 1; fi
+#	source='checkmate/visitedCounter.cc' object='checkmate/libosl_la-visitedCounter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o checkmate/libosl_la-visitedCounter.lo `test -f 'checkmate/visitedCounter.cc' || echo '$(srcdir)/'`checkmate/visitedCounter.cc
+
+container/libosl_la-bitXmask.lo: container/bitXmask.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-bitXmask.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-bitXmask.Tpo" -c -o container/libosl_la-bitXmask.lo `test -f 'container/bitXmask.cc' || echo '$(srcdir)/'`container/bitXmask.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-bitXmask.Tpo" "container/$(DEPDIR)/libosl_la-bitXmask.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-bitXmask.Tpo"; exit 1; fi
+#	source='container/bitXmask.cc' object='container/libosl_la-bitXmask.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-bitXmask.lo `test -f 'container/bitXmask.cc' || echo '$(srcdir)/'`container/bitXmask.cc
+
+container/libosl_la-moveLogProbVector.lo: container/moveLogProbVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-moveLogProbVector.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-moveLogProbVector.Tpo" -c -o container/libosl_la-moveLogProbVector.lo `test -f 'container/moveLogProbVector.cc' || echo '$(srcdir)/'`container/moveLogProbVector.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-moveLogProbVector.Tpo" "container/$(DEPDIR)/libosl_la-moveLogProbVector.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-moveLogProbVector.Tpo"; exit 1; fi
+#	source='container/moveLogProbVector.cc' object='container/libosl_la-moveLogProbVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-moveLogProbVector.lo `test -f 'container/moveLogProbVector.cc' || echo '$(srcdir)/'`container/moveLogProbVector.cc
+
+container/libosl_la-moveStack.lo: container/moveStack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-moveStack.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-moveStack.Tpo" -c -o container/libosl_la-moveStack.lo `test -f 'container/moveStack.cc' || echo '$(srcdir)/'`container/moveStack.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-moveStack.Tpo" "container/$(DEPDIR)/libosl_la-moveStack.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-moveStack.Tpo"; exit 1; fi
+#	source='container/moveStack.cc' object='container/libosl_la-moveStack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-moveStack.lo `test -f 'container/moveStack.cc' || echo '$(srcdir)/'`container/moveStack.cc
+
+container/libosl_la-moveVector.lo: container/moveVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-moveVector.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-moveVector.Tpo" -c -o container/libosl_la-moveVector.lo `test -f 'container/moveVector.cc' || echo '$(srcdir)/'`container/moveVector.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-moveVector.Tpo" "container/$(DEPDIR)/libosl_la-moveVector.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-moveVector.Tpo"; exit 1; fi
+#	source='container/moveVector.cc' object='container/libosl_la-moveVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-moveVector.lo `test -f 'container/moveVector.cc' || echo '$(srcdir)/'`container/moveVector.cc
+
+container/libosl_la-nearMask.lo: container/nearMask.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-nearMask.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-nearMask.Tpo" -c -o container/libosl_la-nearMask.lo `test -f 'container/nearMask.cc' || echo '$(srcdir)/'`container/nearMask.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-nearMask.Tpo" "container/$(DEPDIR)/libosl_la-nearMask.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-nearMask.Tpo"; exit 1; fi
+#	source='container/nearMask.cc' object='container/libosl_la-nearMask.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-nearMask.lo `test -f 'container/nearMask.cc' || echo '$(srcdir)/'`container/nearMask.cc
+
+container/libosl_la-pieceMask.lo: container/pieceMask.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-pieceMask.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-pieceMask.Tpo" -c -o container/libosl_la-pieceMask.lo `test -f 'container/pieceMask.cc' || echo '$(srcdir)/'`container/pieceMask.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-pieceMask.Tpo" "container/$(DEPDIR)/libosl_la-pieceMask.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-pieceMask.Tpo"; exit 1; fi
+#	source='container/pieceMask.cc' object='container/libosl_la-pieceMask.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-pieceMask.lo `test -f 'container/pieceMask.cc' || echo '$(srcdir)/'`container/pieceMask.cc
+
+container/libosl_la-pieceValues.lo: container/pieceValues.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-pieceValues.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-pieceValues.Tpo" -c -o container/libosl_la-pieceValues.lo `test -f 'container/pieceValues.cc' || echo '$(srcdir)/'`container/pieceValues.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-pieceValues.Tpo" "container/$(DEPDIR)/libosl_la-pieceValues.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-pieceValues.Tpo"; exit 1; fi
+#	source='container/pieceValues.cc' object='container/libosl_la-pieceValues.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-pieceValues.lo `test -f 'container/pieceValues.cc' || echo '$(srcdir)/'`container/pieceValues.cc
+
+container/libosl_la-pieceVector.lo: container/pieceVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-pieceVector.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-pieceVector.Tpo" -c -o container/libosl_la-pieceVector.lo `test -f 'container/pieceVector.cc' || echo '$(srcdir)/'`container/pieceVector.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-pieceVector.Tpo" "container/$(DEPDIR)/libosl_la-pieceVector.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-pieceVector.Tpo"; exit 1; fi
+#	source='container/pieceVector.cc' object='container/libosl_la-pieceVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-pieceVector.lo `test -f 'container/pieceVector.cc' || echo '$(srcdir)/'`container/pieceVector.cc
+
+container/libosl_la-position8.lo: container/position8.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-position8.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-position8.Tpo" -c -o container/libosl_la-position8.lo `test -f 'container/position8.cc' || echo '$(srcdir)/'`container/position8.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-position8.Tpo" "container/$(DEPDIR)/libosl_la-position8.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-position8.Tpo"; exit 1; fi
+#	source='container/position8.cc' object='container/libosl_la-position8.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-position8.lo `test -f 'container/position8.cc' || echo '$(srcdir)/'`container/position8.cc
+
+container/libosl_la-ptypeOPositionVector.lo: container/ptypeOPositionVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT container/libosl_la-ptypeOPositionVector.lo -MD -MP -MF "container/$(DEPDIR)/libosl_la-ptypeOPositionVector.Tpo" -c -o container/libosl_la-ptypeOPositionVector.lo `test -f 'container/ptypeOPositionVector.cc' || echo '$(srcdir)/'`container/ptypeOPositionVector.cc; \
+	then mv -f "container/$(DEPDIR)/libosl_la-ptypeOPositionVector.Tpo" "container/$(DEPDIR)/libosl_la-ptypeOPositionVector.Plo"; else rm -f "container/$(DEPDIR)/libosl_la-ptypeOPositionVector.Tpo"; exit 1; fi
+#	source='container/ptypeOPositionVector.cc' object='container/libosl_la-ptypeOPositionVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o container/libosl_la-ptypeOPositionVector.lo `test -f 'container/ptypeOPositionVector.cc' || echo '$(srcdir)/'`container/ptypeOPositionVector.cc
+
+effect/libosl_la-boardBitMask.lo: effect/boardBitMask.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-boardBitMask.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-boardBitMask.Tpo" -c -o effect/libosl_la-boardBitMask.lo `test -f 'effect/boardBitMask.cc' || echo '$(srcdir)/'`effect/boardBitMask.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-boardBitMask.Tpo" "effect/$(DEPDIR)/libosl_la-boardBitMask.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-boardBitMask.Tpo"; exit 1; fi
+#	source='effect/boardBitMask.cc' object='effect/libosl_la-boardBitMask.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-boardBitMask.lo `test -f 'effect/boardBitMask.cc' || echo '$(srcdir)/'`effect/boardBitMask.cc
+
+effect/libosl_la-liberty8.lo: effect/liberty8.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-liberty8.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-liberty8.Tpo" -c -o effect/libosl_la-liberty8.lo `test -f 'effect/liberty8.cc' || echo '$(srcdir)/'`effect/liberty8.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-liberty8.Tpo" "effect/$(DEPDIR)/libosl_la-liberty8.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-liberty8.Tpo"; exit 1; fi
+#	source='effect/liberty8.cc' object='effect/libosl_la-liberty8.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-liberty8.lo `test -f 'effect/liberty8.cc' || echo '$(srcdir)/'`effect/liberty8.cc
+
+effect/libosl_la-liberty8Table.lo: effect/liberty8Table.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-liberty8Table.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-liberty8Table.Tpo" -c -o effect/libosl_la-liberty8Table.lo `test -f 'effect/liberty8Table.cc' || echo '$(srcdir)/'`effect/liberty8Table.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-liberty8Table.Tpo" "effect/$(DEPDIR)/libosl_la-liberty8Table.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-liberty8Table.Tpo"; exit 1; fi
+#	source='effect/liberty8Table.cc' object='effect/libosl_la-liberty8Table.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-liberty8Table.lo `test -f 'effect/liberty8Table.cc' || echo '$(srcdir)/'`effect/liberty8Table.cc
+
+effect/libosl_la-moveSignature.lo: effect/moveSignature.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-moveSignature.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-moveSignature.Tpo" -c -o effect/libosl_la-moveSignature.lo `test -f 'effect/moveSignature.cc' || echo '$(srcdir)/'`effect/moveSignature.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-moveSignature.Tpo" "effect/$(DEPDIR)/libosl_la-moveSignature.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-moveSignature.Tpo"; exit 1; fi
+#	source='effect/moveSignature.cc' object='effect/libosl_la-moveSignature.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-moveSignature.lo `test -f 'effect/moveSignature.cc' || echo '$(srcdir)/'`effect/moveSignature.cc
+
+effect/libosl_la-numBitmapEffect.lo: effect/numBitmapEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-numBitmapEffect.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-numBitmapEffect.Tpo" -c -o effect/libosl_la-numBitmapEffect.lo `test -f 'effect/numBitmapEffect.cc' || echo '$(srcdir)/'`effect/numBitmapEffect.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-numBitmapEffect.Tpo" "effect/$(DEPDIR)/libosl_la-numBitmapEffect.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-numBitmapEffect.Tpo"; exit 1; fi
+#	source='effect/numBitmapEffect.cc' object='effect/libosl_la-numBitmapEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-numBitmapEffect.lo `test -f 'effect/numBitmapEffect.cc' || echo '$(srcdir)/'`effect/numBitmapEffect.cc
+
+effect/libosl_la-signatureEffect.lo: effect/signatureEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect/libosl_la-signatureEffect.lo -MD -MP -MF "effect/$(DEPDIR)/libosl_la-signatureEffect.Tpo" -c -o effect/libosl_la-signatureEffect.lo `test -f 'effect/signatureEffect.cc' || echo '$(srcdir)/'`effect/signatureEffect.cc; \
+	then mv -f "effect/$(DEPDIR)/libosl_la-signatureEffect.Tpo" "effect/$(DEPDIR)/libosl_la-signatureEffect.Plo"; else rm -f "effect/$(DEPDIR)/libosl_la-signatureEffect.Tpo"; exit 1; fi
+#	source='effect/signatureEffect.cc' object='effect/libosl_la-signatureEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect/libosl_la-signatureEffect.lo `test -f 'effect/signatureEffect.cc' || echo '$(srcdir)/'`effect/signatureEffect.cc
+
+effect_util/libosl_la-additionalEffect.lo: effect_util/additionalEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-additionalEffect.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-additionalEffect.Tpo" -c -o effect_util/libosl_la-additionalEffect.lo `test -f 'effect_util/additionalEffect.cc' || echo '$(srcdir)/'`effect_util/additionalEffect.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-additionalEffect.Tpo" "effect_util/$(DEPDIR)/libosl_la-additionalEffect.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-additionalEffect.Tpo"; exit 1; fi
+#	source='effect_util/additionalEffect.cc' object='effect_util/libosl_la-additionalEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-additionalEffect.lo `test -f 'effect_util/additionalEffect.cc' || echo '$(srcdir)/'`effect_util/additionalEffect.cc
+
+effect_util/libosl_la-effectUtil.lo: effect_util/effectUtil.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-effectUtil.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-effectUtil.Tpo" -c -o effect_util/libosl_la-effectUtil.lo `test -f 'effect_util/effectUtil.cc' || echo '$(srcdir)/'`effect_util/effectUtil.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-effectUtil.Tpo" "effect_util/$(DEPDIR)/libosl_la-effectUtil.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-effectUtil.Tpo"; exit 1; fi
+#	source='effect_util/effectUtil.cc' object='effect_util/libosl_la-effectUtil.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-effectUtil.lo `test -f 'effect_util/effectUtil.cc' || echo '$(srcdir)/'`effect_util/effectUtil.cc
+
+effect_util/libosl_la-neighboring25Direct.lo: effect_util/neighboring25Direct.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-neighboring25Direct.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-neighboring25Direct.Tpo" -c -o effect_util/libosl_la-neighboring25Direct.lo `test -f 'effect_util/neighboring25Direct.cc' || echo '$(srcdir)/'`effect_util/neighboring25Direct.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-neighboring25Direct.Tpo" "effect_util/$(DEPDIR)/libosl_la-neighboring25Direct.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-neighboring25Direct.Tpo"; exit 1; fi
+#	source='effect_util/neighboring25Direct.cc' object='effect_util/libosl_la-neighboring25Direct.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-neighboring25Direct.lo `test -f 'effect_util/neighboring25Direct.cc' || echo '$(srcdir)/'`effect_util/neighboring25Direct.cc
+
+effect_util/libosl_la-neighboring8Direct.lo: effect_util/neighboring8Direct.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-neighboring8Direct.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-neighboring8Direct.Tpo" -c -o effect_util/libosl_la-neighboring8Direct.lo `test -f 'effect_util/neighboring8Direct.cc' || echo '$(srcdir)/'`effect_util/neighboring8Direct.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-neighboring8Direct.Tpo" "effect_util/$(DEPDIR)/libosl_la-neighboring8Direct.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-neighboring8Direct.Tpo"; exit 1; fi
+#	source='effect_util/neighboring8Direct.cc' object='effect_util/libosl_la-neighboring8Direct.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-neighboring8Direct.lo `test -f 'effect_util/neighboring8Direct.cc' || echo '$(srcdir)/'`effect_util/neighboring8Direct.cc
+
+effect_util/libosl_la-sendOffPosition.lo: effect_util/sendOffPosition.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-sendOffPosition.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-sendOffPosition.Tpo" -c -o effect_util/libosl_la-sendOffPosition.lo `test -f 'effect_util/sendOffPosition.cc' || echo '$(srcdir)/'`effect_util/sendOffPosition.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-sendOffPosition.Tpo" "effect_util/$(DEPDIR)/libosl_la-sendOffPosition.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-sendOffPosition.Tpo"; exit 1; fi
+#	source='effect_util/sendOffPosition.cc' object='effect_util/libosl_la-sendOffPosition.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-sendOffPosition.lo `test -f 'effect_util/sendOffPosition.cc' || echo '$(srcdir)/'`effect_util/sendOffPosition.cc
+
+effect_util/libosl_la-shadowEffect.lo: effect_util/shadowEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT effect_util/libosl_la-shadowEffect.lo -MD -MP -MF "effect_util/$(DEPDIR)/libosl_la-shadowEffect.Tpo" -c -o effect_util/libosl_la-shadowEffect.lo `test -f 'effect_util/shadowEffect.cc' || echo '$(srcdir)/'`effect_util/shadowEffect.cc; \
+	then mv -f "effect_util/$(DEPDIR)/libosl_la-shadowEffect.Tpo" "effect_util/$(DEPDIR)/libosl_la-shadowEffect.Plo"; else rm -f "effect_util/$(DEPDIR)/libosl_la-shadowEffect.Tpo"; exit 1; fi
+#	source='effect_util/shadowEffect.cc' object='effect_util/libosl_la-shadowEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o effect_util/libosl_la-shadowEffect.lo `test -f 'effect_util/shadowEffect.cc' || echo '$(srcdir)/'`effect_util/shadowEffect.cc
+
+enter_king/libosl_la-enterKing.lo: enter_king/enterKing.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT enter_king/libosl_la-enterKing.lo -MD -MP -MF "enter_king/$(DEPDIR)/libosl_la-enterKing.Tpo" -c -o enter_king/libosl_la-enterKing.lo `test -f 'enter_king/enterKing.cc' || echo '$(srcdir)/'`enter_king/enterKing.cc; \
+	then mv -f "enter_king/$(DEPDIR)/libosl_la-enterKing.Tpo" "enter_king/$(DEPDIR)/libosl_la-enterKing.Plo"; else rm -f "enter_king/$(DEPDIR)/libosl_la-enterKing.Tpo"; exit 1; fi
+#	source='enter_king/enterKing.cc' object='enter_king/libosl_la-enterKing.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o enter_king/libosl_la-enterKing.lo `test -f 'enter_king/enterKing.cc' || echo '$(srcdir)/'`enter_king/enterKing.cc
+
+eval/libosl_la-eachPlayerAttackDefense.lo: eval/eachPlayerAttackDefense.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/libosl_la-eachPlayerAttackDefense.lo -MD -MP -MF "eval/$(DEPDIR)/libosl_la-eachPlayerAttackDefense.Tpo" -c -o eval/libosl_la-eachPlayerAttackDefense.lo `test -f 'eval/eachPlayerAttackDefense.cc' || echo '$(srcdir)/'`eval/eachPlayerAttackDefense.cc; \
+	then mv -f "eval/$(DEPDIR)/libosl_la-eachPlayerAttackDefense.Tpo" "eval/$(DEPDIR)/libosl_la-eachPlayerAttackDefense.Plo"; else rm -f "eval/$(DEPDIR)/libosl_la-eachPlayerAttackDefense.Tpo"; exit 1; fi
+#	source='eval/eachPlayerAttackDefense.cc' object='eval/libosl_la-eachPlayerAttackDefense.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/libosl_la-eachPlayerAttackDefense.lo `test -f 'eval/eachPlayerAttackDefense.cc' || echo '$(srcdir)/'`eval/eachPlayerAttackDefense.cc
+
+eval/libosl_la-eachPlayerPieceEval.lo: eval/eachPlayerPieceEval.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/libosl_la-eachPlayerPieceEval.lo -MD -MP -MF "eval/$(DEPDIR)/libosl_la-eachPlayerPieceEval.Tpo" -c -o eval/libosl_la-eachPlayerPieceEval.lo `test -f 'eval/eachPlayerPieceEval.cc' || echo '$(srcdir)/'`eval/eachPlayerPieceEval.cc; \
+	then mv -f "eval/$(DEPDIR)/libosl_la-eachPlayerPieceEval.Tpo" "eval/$(DEPDIR)/libosl_la-eachPlayerPieceEval.Plo"; else rm -f "eval/$(DEPDIR)/libosl_la-eachPlayerPieceEval.Tpo"; exit 1; fi
+#	source='eval/eachPlayerPieceEval.cc' object='eval/libosl_la-eachPlayerPieceEval.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/libosl_la-eachPlayerPieceEval.lo `test -f 'eval/eachPlayerPieceEval.cc' || echo '$(srcdir)/'`eval/eachPlayerPieceEval.cc
+
+eval/libosl_la-eachPlayerProgressEval.lo: eval/eachPlayerProgressEval.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/libosl_la-eachPlayerProgressEval.lo -MD -MP -MF "eval/$(DEPDIR)/libosl_la-eachPlayerProgressEval.Tpo" -c -o eval/libosl_la-eachPlayerProgressEval.lo `test -f 'eval/eachPlayerProgressEval.cc' || echo '$(srcdir)/'`eval/eachPlayerProgressEval.cc; \
+	then mv -f "eval/$(DEPDIR)/libosl_la-eachPlayerProgressEval.Tpo" "eval/$(DEPDIR)/libosl_la-eachPlayerProgressEval.Plo"; else rm -f "eval/$(DEPDIR)/libosl_la-eachPlayerProgressEval.Tpo"; exit 1; fi
+#	source='eval/eachPlayerProgressEval.cc' object='eval/libosl_la-eachPlayerProgressEval.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/libosl_la-eachPlayerProgressEval.lo `test -f 'eval/eachPlayerProgressEval.cc' || echo '$(srcdir)/'`eval/eachPlayerProgressEval.cc
+
+eval/endgame/libosl_la-attackDefense.lo: eval/endgame/attackDefense.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/endgame/libosl_la-attackDefense.lo -MD -MP -MF "eval/endgame/$(DEPDIR)/libosl_la-attackDefense.Tpo" -c -o eval/endgame/libosl_la-attackDefense.lo `test -f 'eval/endgame/attackDefense.cc' || echo '$(srcdir)/'`eval/endgame/attackDefense.cc; \
+	then mv -f "eval/endgame/$(DEPDIR)/libosl_la-attackDefense.Tpo" "eval/endgame/$(DEPDIR)/libosl_la-attackDefense.Plo"; else rm -f "eval/endgame/$(DEPDIR)/libosl_la-attackDefense.Tpo"; exit 1; fi
+#	source='eval/endgame/attackDefense.cc' object='eval/endgame/libosl_la-attackDefense.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/endgame/libosl_la-attackDefense.lo `test -f 'eval/endgame/attackDefense.cc' || echo '$(srcdir)/'`eval/endgame/attackDefense.cc
+
+eval/endgame/libosl_la-attackKing.lo: eval/endgame/attackKing.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/endgame/libosl_la-attackKing.lo -MD -MP -MF "eval/endgame/$(DEPDIR)/libosl_la-attackKing.Tpo" -c -o eval/endgame/libosl_la-attackKing.lo `test -f 'eval/endgame/attackKing.cc' || echo '$(srcdir)/'`eval/endgame/attackKing.cc; \
+	then mv -f "eval/endgame/$(DEPDIR)/libosl_la-attackKing.Tpo" "eval/endgame/$(DEPDIR)/libosl_la-attackKing.Plo"; else rm -f "eval/endgame/$(DEPDIR)/libosl_la-attackKing.Tpo"; exit 1; fi
+#	source='eval/endgame/attackKing.cc' object='eval/endgame/libosl_la-attackKing.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/endgame/libosl_la-attackKing.lo `test -f 'eval/endgame/attackKing.cc' || echo '$(srcdir)/'`eval/endgame/attackKing.cc
+
+eval/endgame/libosl_la-defenseKing.lo: eval/endgame/defenseKing.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/endgame/libosl_la-defenseKing.lo -MD -MP -MF "eval/endgame/$(DEPDIR)/libosl_la-defenseKing.Tpo" -c -o eval/endgame/libosl_la-defenseKing.lo `test -f 'eval/endgame/defenseKing.cc' || echo '$(srcdir)/'`eval/endgame/defenseKing.cc; \
+	then mv -f "eval/endgame/$(DEPDIR)/libosl_la-defenseKing.Tpo" "eval/endgame/$(DEPDIR)/libosl_la-defenseKing.Plo"; else rm -f "eval/endgame/$(DEPDIR)/libosl_la-defenseKing.Tpo"; exit 1; fi
+#	source='eval/endgame/defenseKing.cc' object='eval/endgame/libosl_la-defenseKing.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/endgame/libosl_la-defenseKing.lo `test -f 'eval/endgame/defenseKing.cc' || echo '$(srcdir)/'`eval/endgame/defenseKing.cc
+
+eval/endgame/libosl_la-kingPieceTable.lo: eval/endgame/kingPieceTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/endgame/libosl_la-kingPieceTable.lo -MD -MP -MF "eval/endgame/$(DEPDIR)/libosl_la-kingPieceTable.Tpo" -c -o eval/endgame/libosl_la-kingPieceTable.lo `test -f 'eval/endgame/kingPieceTable.cc' || echo '$(srcdir)/'`eval/endgame/kingPieceTable.cc; \
+	then mv -f "eval/endgame/$(DEPDIR)/libosl_la-kingPieceTable.Tpo" "eval/endgame/$(DEPDIR)/libosl_la-kingPieceTable.Plo"; else rm -f "eval/endgame/$(DEPDIR)/libosl_la-kingPieceTable.Tpo"; exit 1; fi
+#	source='eval/endgame/kingPieceTable.cc' object='eval/endgame/libosl_la-kingPieceTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/endgame/libosl_la-kingPieceTable.lo `test -f 'eval/endgame/kingPieceTable.cc' || echo '$(srcdir)/'`eval/endgame/kingPieceTable.cc
+
+eval/libosl_la-pieceEval.lo: eval/pieceEval.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/libosl_la-pieceEval.lo -MD -MP -MF "eval/$(DEPDIR)/libosl_la-pieceEval.Tpo" -c -o eval/libosl_la-pieceEval.lo `test -f 'eval/pieceEval.cc' || echo '$(srcdir)/'`eval/pieceEval.cc; \
+	then mv -f "eval/$(DEPDIR)/libosl_la-pieceEval.Tpo" "eval/$(DEPDIR)/libosl_la-pieceEval.Plo"; else rm -f "eval/$(DEPDIR)/libosl_la-pieceEval.Tpo"; exit 1; fi
+#	source='eval/pieceEval.cc' object='eval/libosl_la-pieceEval.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/libosl_la-pieceEval.lo `test -f 'eval/pieceEval.cc' || echo '$(srcdir)/'`eval/pieceEval.cc
+
+eval/ppair/libosl_la-piecePairEvalBase.lo: eval/ppair/piecePairEvalBase.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/ppair/libosl_la-piecePairEvalBase.lo -MD -MP -MF "eval/ppair/$(DEPDIR)/libosl_la-piecePairEvalBase.Tpo" -c -o eval/ppair/libosl_la-piecePairEvalBase.lo `test -f 'eval/ppair/piecePairEvalBase.cc' || echo '$(srcdir)/'`eval/ppair/piecePairEvalBase.cc; \
+	then mv -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairEvalBase.Tpo" "eval/ppair/$(DEPDIR)/libosl_la-piecePairEvalBase.Plo"; else rm -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairEvalBase.Tpo"; exit 1; fi
+#	source='eval/ppair/piecePairEvalBase.cc' object='eval/ppair/libosl_la-piecePairEvalBase.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/ppair/libosl_la-piecePairEvalBase.lo `test -f 'eval/ppair/piecePairEvalBase.cc' || echo '$(srcdir)/'`eval/ppair/piecePairEvalBase.cc
+
+eval/ppair/libosl_la-piecePairPieceTable.lo: eval/ppair/piecePairPieceTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/ppair/libosl_la-piecePairPieceTable.lo -MD -MP -MF "eval/ppair/$(DEPDIR)/libosl_la-piecePairPieceTable.Tpo" -c -o eval/ppair/libosl_la-piecePairPieceTable.lo `test -f 'eval/ppair/piecePairPieceTable.cc' || echo '$(srcdir)/'`eval/ppair/piecePairPieceTable.cc; \
+	then mv -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairPieceTable.Tpo" "eval/ppair/$(DEPDIR)/libosl_la-piecePairPieceTable.Plo"; else rm -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairPieceTable.Tpo"; exit 1; fi
+#	source='eval/ppair/piecePairPieceTable.cc' object='eval/ppair/libosl_la-piecePairPieceTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/ppair/libosl_la-piecePairPieceTable.lo `test -f 'eval/ppair/piecePairPieceTable.cc' || echo '$(srcdir)/'`eval/ppair/piecePairPieceTable.cc
+
+eval/ppair/libosl_la-piecePairRawTable.lo: eval/ppair/piecePairRawTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/ppair/libosl_la-piecePairRawTable.lo -MD -MP -MF "eval/ppair/$(DEPDIR)/libosl_la-piecePairRawTable.Tpo" -c -o eval/ppair/libosl_la-piecePairRawTable.lo `test -f 'eval/ppair/piecePairRawTable.cc' || echo '$(srcdir)/'`eval/ppair/piecePairRawTable.cc; \
+	then mv -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairRawTable.Tpo" "eval/ppair/$(DEPDIR)/libosl_la-piecePairRawTable.Plo"; else rm -f "eval/ppair/$(DEPDIR)/libosl_la-piecePairRawTable.Tpo"; exit 1; fi
+#	source='eval/ppair/piecePairRawTable.cc' object='eval/ppair/libosl_la-piecePairRawTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/ppair/libosl_la-piecePairRawTable.lo `test -f 'eval/ppair/piecePairRawTable.cc' || echo '$(srcdir)/'`eval/ppair/piecePairRawTable.cc
+
+eval/libosl_la-progressEval.lo: eval/progressEval.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT eval/libosl_la-progressEval.lo -MD -MP -MF "eval/$(DEPDIR)/libosl_la-progressEval.Tpo" -c -o eval/libosl_la-progressEval.lo `test -f 'eval/progressEval.cc' || echo '$(srcdir)/'`eval/progressEval.cc; \
+	then mv -f "eval/$(DEPDIR)/libosl_la-progressEval.Tpo" "eval/$(DEPDIR)/libosl_la-progressEval.Plo"; else rm -f "eval/$(DEPDIR)/libosl_la-progressEval.Tpo"; exit 1; fi
+#	source='eval/progressEval.cc' object='eval/libosl_la-progressEval.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o eval/libosl_la-progressEval.lo `test -f 'eval/progressEval.cc' || echo '$(srcdir)/'`eval/progressEval.cc
+
+game_playing/libosl_la-alphaBetaPlayer.lo: game_playing/alphaBetaPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-alphaBetaPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-alphaBetaPlayer.Tpo" -c -o game_playing/libosl_la-alphaBetaPlayer.lo `test -f 'game_playing/alphaBetaPlayer.cc' || echo '$(srcdir)/'`game_playing/alphaBetaPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-alphaBetaPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-alphaBetaPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-alphaBetaPlayer.Tpo"; exit 1; fi
+#	source='game_playing/alphaBetaPlayer.cc' object='game_playing/libosl_la-alphaBetaPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-alphaBetaPlayer.lo `test -f 'game_playing/alphaBetaPlayer.cc' || echo '$(srcdir)/'`game_playing/alphaBetaPlayer.cc
+
+game_playing/libosl_la-bookPlayer.lo: game_playing/bookPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-bookPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-bookPlayer.Tpo" -c -o game_playing/libosl_la-bookPlayer.lo `test -f 'game_playing/bookPlayer.cc' || echo '$(srcdir)/'`game_playing/bookPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-bookPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-bookPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-bookPlayer.Tpo"; exit 1; fi
+#	source='game_playing/bookPlayer.cc' object='game_playing/libosl_la-bookPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-bookPlayer.lo `test -f 'game_playing/bookPlayer.cc' || echo '$(srcdir)/'`game_playing/bookPlayer.cc
+
+game_playing/libosl_la-computerPlayer.lo: game_playing/computerPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-computerPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-computerPlayer.Tpo" -c -o game_playing/libosl_la-computerPlayer.lo `test -f 'game_playing/computerPlayer.cc' || echo '$(srcdir)/'`game_playing/computerPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-computerPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-computerPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-computerPlayer.Tpo"; exit 1; fi
+#	source='game_playing/computerPlayer.cc' object='game_playing/libosl_la-computerPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-computerPlayer.lo `test -f 'game_playing/computerPlayer.cc' || echo '$(srcdir)/'`game_playing/computerPlayer.cc
+
+game_playing/libosl_la-csaClient.lo: game_playing/csaClient.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-csaClient.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-csaClient.Tpo" -c -o game_playing/libosl_la-csaClient.lo `test -f 'game_playing/csaClient.cc' || echo '$(srcdir)/'`game_playing/csaClient.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-csaClient.Tpo" "game_playing/$(DEPDIR)/libosl_la-csaClient.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-csaClient.Tpo"; exit 1; fi
+#	source='game_playing/csaClient.cc' object='game_playing/libosl_la-csaClient.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-csaClient.lo `test -f 'game_playing/csaClient.cc' || echo '$(srcdir)/'`game_playing/csaClient.cc
+
+game_playing/libosl_la-csaLogger.lo: game_playing/csaLogger.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-csaLogger.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-csaLogger.Tpo" -c -o game_playing/libosl_la-csaLogger.lo `test -f 'game_playing/csaLogger.cc' || echo '$(srcdir)/'`game_playing/csaLogger.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-csaLogger.Tpo" "game_playing/$(DEPDIR)/libosl_la-csaLogger.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-csaLogger.Tpo"; exit 1; fi
+#	source='game_playing/csaLogger.cc' object='game_playing/libosl_la-csaLogger.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-csaLogger.lo `test -f 'game_playing/csaLogger.cc' || echo '$(srcdir)/'`game_playing/csaLogger.cc
+
+game_playing/libosl_la-csaTime.lo: game_playing/csaTime.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-csaTime.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-csaTime.Tpo" -c -o game_playing/libosl_la-csaTime.lo `test -f 'game_playing/csaTime.cc' || echo '$(srcdir)/'`game_playing/csaTime.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-csaTime.Tpo" "game_playing/$(DEPDIR)/libosl_la-csaTime.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-csaTime.Tpo"; exit 1; fi
+#	source='game_playing/csaTime.cc' object='game_playing/libosl_la-csaTime.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-csaTime.lo `test -f 'game_playing/csaTime.cc' || echo '$(srcdir)/'`game_playing/csaTime.cc
+
+game_playing/libosl_la-cuiClient.lo: game_playing/cuiClient.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-cuiClient.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-cuiClient.Tpo" -c -o game_playing/libosl_la-cuiClient.lo `test -f 'game_playing/cuiClient.cc' || echo '$(srcdir)/'`game_playing/cuiClient.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-cuiClient.Tpo" "game_playing/$(DEPDIR)/libosl_la-cuiClient.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-cuiClient.Tpo"; exit 1; fi
+#	source='game_playing/cuiClient.cc' object='game_playing/libosl_la-cuiClient.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-cuiClient.lo `test -f 'game_playing/cuiClient.cc' || echo '$(srcdir)/'`game_playing/cuiClient.cc
+
+game_playing/libosl_la-gameManager.lo: game_playing/gameManager.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-gameManager.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-gameManager.Tpo" -c -o game_playing/libosl_la-gameManager.lo `test -f 'game_playing/gameManager.cc' || echo '$(srcdir)/'`game_playing/gameManager.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-gameManager.Tpo" "game_playing/$(DEPDIR)/libosl_la-gameManager.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-gameManager.Tpo"; exit 1; fi
+#	source='game_playing/gameManager.cc' object='game_playing/libosl_la-gameManager.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-gameManager.lo `test -f 'game_playing/gameManager.cc' || echo '$(srcdir)/'`game_playing/gameManager.cc
+
+game_playing/libosl_la-gameState.lo: game_playing/gameState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-gameState.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-gameState.Tpo" -c -o game_playing/libosl_la-gameState.lo `test -f 'game_playing/gameState.cc' || echo '$(srcdir)/'`game_playing/gameState.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-gameState.Tpo" "game_playing/$(DEPDIR)/libosl_la-gameState.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-gameState.Tpo"; exit 1; fi
+#	source='game_playing/gameState.cc' object='game_playing/libosl_la-gameState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-gameState.lo `test -f 'game_playing/gameState.cc' || echo '$(srcdir)/'`game_playing/gameState.cc
+
+game_playing/libosl_la-gnuShogiClient.lo: game_playing/gnuShogiClient.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-gnuShogiClient.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-gnuShogiClient.Tpo" -c -o game_playing/libosl_la-gnuShogiClient.lo `test -f 'game_playing/gnuShogiClient.cc' || echo '$(srcdir)/'`game_playing/gnuShogiClient.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-gnuShogiClient.Tpo" "game_playing/$(DEPDIR)/libosl_la-gnuShogiClient.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-gnuShogiClient.Tpo"; exit 1; fi
+#	source='game_playing/gnuShogiClient.cc' object='game_playing/libosl_la-gnuShogiClient.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-gnuShogiClient.lo `test -f 'game_playing/gnuShogiClient.cc' || echo '$(srcdir)/'`game_playing/gnuShogiClient.cc
+
+game_playing/libosl_la-historyToTable.lo: game_playing/historyToTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-historyToTable.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-historyToTable.Tpo" -c -o game_playing/libosl_la-historyToTable.lo `test -f 'game_playing/historyToTable.cc' || echo '$(srcdir)/'`game_playing/historyToTable.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-historyToTable.Tpo" "game_playing/$(DEPDIR)/libosl_la-historyToTable.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-historyToTable.Tpo"; exit 1; fi
+#	source='game_playing/historyToTable.cc' object='game_playing/libosl_la-historyToTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-historyToTable.lo `test -f 'game_playing/historyToTable.cc' || echo '$(srcdir)/'`game_playing/historyToTable.cc
+
+game_playing/libosl_la-mtdfPlayer.lo: game_playing/mtdfPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-mtdfPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-mtdfPlayer.Tpo" -c -o game_playing/libosl_la-mtdfPlayer.lo `test -f 'game_playing/mtdfPlayer.cc' || echo '$(srcdir)/'`game_playing/mtdfPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-mtdfPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-mtdfPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-mtdfPlayer.Tpo"; exit 1; fi
+#	source='game_playing/mtdfPlayer.cc' object='game_playing/libosl_la-mtdfPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-mtdfPlayer.lo `test -f 'game_playing/mtdfPlayer.cc' || echo '$(srcdir)/'`game_playing/mtdfPlayer.cc
+
+game_playing/libosl_la-openingBookTracer.lo: game_playing/openingBookTracer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-openingBookTracer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-openingBookTracer.Tpo" -c -o game_playing/libosl_la-openingBookTracer.lo `test -f 'game_playing/openingBookTracer.cc' || echo '$(srcdir)/'`game_playing/openingBookTracer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-openingBookTracer.Tpo" "game_playing/$(DEPDIR)/libosl_la-openingBookTracer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-openingBookTracer.Tpo"; exit 1; fi
+#	source='game_playing/openingBookTracer.cc' object='game_playing/libosl_la-openingBookTracer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-openingBookTracer.lo `test -f 'game_playing/openingBookTracer.cc' || echo '$(srcdir)/'`game_playing/openingBookTracer.cc
+
+game_playing/libosl_la-recordTracer.lo: game_playing/recordTracer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-recordTracer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-recordTracer.Tpo" -c -o game_playing/libosl_la-recordTracer.lo `test -f 'game_playing/recordTracer.cc' || echo '$(srcdir)/'`game_playing/recordTracer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-recordTracer.Tpo" "game_playing/$(DEPDIR)/libosl_la-recordTracer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-recordTracer.Tpo"; exit 1; fi
+#	source='game_playing/recordTracer.cc' object='game_playing/libosl_la-recordTracer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-recordTracer.lo `test -f 'game_playing/recordTracer.cc' || echo '$(srcdir)/'`game_playing/recordTracer.cc
+
+game_playing/libosl_la-searchPlayer.lo: game_playing/searchPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-searchPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-searchPlayer.Tpo" -c -o game_playing/libosl_la-searchPlayer.lo `test -f 'game_playing/searchPlayer.cc' || echo '$(srcdir)/'`game_playing/searchPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-searchPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-searchPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-searchPlayer.Tpo"; exit 1; fi
+#	source='game_playing/searchPlayer.cc' object='game_playing/libosl_la-searchPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-searchPlayer.lo `test -f 'game_playing/searchPlayer.cc' || echo '$(srcdir)/'`game_playing/searchPlayer.cc
+
+game_playing/libosl_la-speculativeSearchPlayer.lo: game_playing/speculativeSearchPlayer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-speculativeSearchPlayer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-speculativeSearchPlayer.Tpo" -c -o game_playing/libosl_la-speculativeSearchPlayer.lo `test -f 'game_playing/speculativeSearchPlayer.cc' || echo '$(srcdir)/'`game_playing/speculativeSearchPlayer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-speculativeSearchPlayer.Tpo" "game_playing/$(DEPDIR)/libosl_la-speculativeSearchPlayer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-speculativeSearchPlayer.Tpo"; exit 1; fi
+#	source='game_playing/speculativeSearchPlayer.cc' object='game_playing/libosl_la-speculativeSearchPlayer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-speculativeSearchPlayer.lo `test -f 'game_playing/speculativeSearchPlayer.cc' || echo '$(srcdir)/'`game_playing/speculativeSearchPlayer.cc
+
+game_playing/libosl_la-tableStack.lo: game_playing/tableStack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-tableStack.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-tableStack.Tpo" -c -o game_playing/libosl_la-tableStack.lo `test -f 'game_playing/tableStack.cc' || echo '$(srcdir)/'`game_playing/tableStack.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-tableStack.Tpo" "game_playing/$(DEPDIR)/libosl_la-tableStack.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-tableStack.Tpo"; exit 1; fi
+#	source='game_playing/tableStack.cc' object='game_playing/libosl_la-tableStack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-tableStack.lo `test -f 'game_playing/tableStack.cc' || echo '$(srcdir)/'`game_playing/tableStack.cc
+
+game_playing/libosl_la-timeKeeper.lo: game_playing/timeKeeper.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-timeKeeper.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-timeKeeper.Tpo" -c -o game_playing/libosl_la-timeKeeper.lo `test -f 'game_playing/timeKeeper.cc' || echo '$(srcdir)/'`game_playing/timeKeeper.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-timeKeeper.Tpo" "game_playing/$(DEPDIR)/libosl_la-timeKeeper.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-timeKeeper.Tpo"; exit 1; fi
+#	source='game_playing/timeKeeper.cc' object='game_playing/libosl_la-timeKeeper.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-timeKeeper.lo `test -f 'game_playing/timeKeeper.cc' || echo '$(srcdir)/'`game_playing/timeKeeper.cc
+
+game_playing/libosl_la-weightTracer.lo: game_playing/weightTracer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-weightTracer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-weightTracer.Tpo" -c -o game_playing/libosl_la-weightTracer.lo `test -f 'game_playing/weightTracer.cc' || echo '$(srcdir)/'`game_playing/weightTracer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-weightTracer.Tpo" "game_playing/$(DEPDIR)/libosl_la-weightTracer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-weightTracer.Tpo"; exit 1; fi
+#	source='game_playing/weightTracer.cc' object='game_playing/libosl_la-weightTracer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-weightTracer.lo `test -f 'game_playing/weightTracer.cc' || echo '$(srcdir)/'`game_playing/weightTracer.cc
+
+game_playing/libosl_la-winCountTracer.lo: game_playing/winCountTracer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT game_playing/libosl_la-winCountTracer.lo -MD -MP -MF "game_playing/$(DEPDIR)/libosl_la-winCountTracer.Tpo" -c -o game_playing/libosl_la-winCountTracer.lo `test -f 'game_playing/winCountTracer.cc' || echo '$(srcdir)/'`game_playing/winCountTracer.cc; \
+	then mv -f "game_playing/$(DEPDIR)/libosl_la-winCountTracer.Tpo" "game_playing/$(DEPDIR)/libosl_la-winCountTracer.Plo"; else rm -f "game_playing/$(DEPDIR)/libosl_la-winCountTracer.Tpo"; exit 1; fi
+#	source='game_playing/winCountTracer.cc' object='game_playing/libosl_la-winCountTracer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o game_playing/libosl_la-winCountTracer.lo `test -f 'game_playing/winCountTracer.cc' || echo '$(srcdir)/'`game_playing/winCountTracer.cc
+
+hash/libosl_la-boardKey.lo: hash/boardKey.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT hash/libosl_la-boardKey.lo -MD -MP -MF "hash/$(DEPDIR)/libosl_la-boardKey.Tpo" -c -o hash/libosl_la-boardKey.lo `test -f 'hash/boardKey.cc' || echo '$(srcdir)/'`hash/boardKey.cc; \
+	then mv -f "hash/$(DEPDIR)/libosl_la-boardKey.Tpo" "hash/$(DEPDIR)/libosl_la-boardKey.Plo"; else rm -f "hash/$(DEPDIR)/libosl_la-boardKey.Tpo"; exit 1; fi
+#	source='hash/boardKey.cc' object='hash/libosl_la-boardKey.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o hash/libosl_la-boardKey.lo `test -f 'hash/boardKey.cc' || echo '$(srcdir)/'`hash/boardKey.cc
+
+hash/libosl_la-hashKey.lo: hash/hashKey.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT hash/libosl_la-hashKey.lo -MD -MP -MF "hash/$(DEPDIR)/libosl_la-hashKey.Tpo" -c -o hash/libosl_la-hashKey.lo `test -f 'hash/hashKey.cc' || echo '$(srcdir)/'`hash/hashKey.cc; \
+	then mv -f "hash/$(DEPDIR)/libosl_la-hashKey.Tpo" "hash/$(DEPDIR)/libosl_la-hashKey.Plo"; else rm -f "hash/$(DEPDIR)/libosl_la-hashKey.Tpo"; exit 1; fi
+#	source='hash/hashKey.cc' object='hash/libosl_la-hashKey.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o hash/libosl_la-hashKey.lo `test -f 'hash/hashKey.cc' || echo '$(srcdir)/'`hash/hashKey.cc
+
+hash/libosl_la-hashKeyStack.lo: hash/hashKeyStack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT hash/libosl_la-hashKeyStack.lo -MD -MP -MF "hash/$(DEPDIR)/libosl_la-hashKeyStack.Tpo" -c -o hash/libosl_la-hashKeyStack.lo `test -f 'hash/hashKeyStack.cc' || echo '$(srcdir)/'`hash/hashKeyStack.cc; \
+	then mv -f "hash/$(DEPDIR)/libosl_la-hashKeyStack.Tpo" "hash/$(DEPDIR)/libosl_la-hashKeyStack.Plo"; else rm -f "hash/$(DEPDIR)/libosl_la-hashKeyStack.Tpo"; exit 1; fi
+#	source='hash/hashKeyStack.cc' object='hash/libosl_la-hashKeyStack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o hash/libosl_la-hashKeyStack.lo `test -f 'hash/hashKeyStack.cc' || echo '$(srcdir)/'`hash/hashKeyStack.cc
+
+misc/libosl_la-alarm.lo: misc/alarm.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-alarm.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-alarm.Tpo" -c -o misc/libosl_la-alarm.lo `test -f 'misc/alarm.cc' || echo '$(srcdir)/'`misc/alarm.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-alarm.Tpo" "misc/$(DEPDIR)/libosl_la-alarm.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-alarm.Tpo"; exit 1; fi
+#	source='misc/alarm.cc' object='misc/libosl_la-alarm.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-alarm.lo `test -f 'misc/alarm.cc' || echo '$(srcdir)/'`misc/alarm.cc
+
+misc/libosl_la-mask.lo: misc/mask.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-mask.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-mask.Tpo" -c -o misc/libosl_la-mask.lo `test -f 'misc/mask.cc' || echo '$(srcdir)/'`misc/mask.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-mask.Tpo" "misc/$(DEPDIR)/libosl_la-mask.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-mask.Tpo"; exit 1; fi
+#	source='misc/mask.cc' object='misc/libosl_la-mask.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-mask.lo `test -f 'misc/mask.cc' || echo '$(srcdir)/'`misc/mask.cc
+
+misc/libosl_la-perfmon.lo: misc/perfmon.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-perfmon.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-perfmon.Tpo" -c -o misc/libosl_la-perfmon.lo `test -f 'misc/perfmon.cc' || echo '$(srcdir)/'`misc/perfmon.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-perfmon.Tpo" "misc/$(DEPDIR)/libosl_la-perfmon.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-perfmon.Tpo"; exit 1; fi
+#	source='misc/perfmon.cc' object='misc/libosl_la-perfmon.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-perfmon.lo `test -f 'misc/perfmon.cc' || echo '$(srcdir)/'`misc/perfmon.cc
+
+misc/libosl_la-random.lo: misc/random.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-random.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-random.Tpo" -c -o misc/libosl_la-random.lo `test -f 'misc/random.cc' || echo '$(srcdir)/'`misc/random.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-random.Tpo" "misc/$(DEPDIR)/libosl_la-random.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-random.Tpo"; exit 1; fi
+#	source='misc/random.cc' object='misc/libosl_la-random.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-random.lo `test -f 'misc/random.cc' || echo '$(srcdir)/'`misc/random.cc
+
+misc/libosl_la-realTime.lo: misc/realTime.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-realTime.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-realTime.Tpo" -c -o misc/libosl_la-realTime.lo `test -f 'misc/realTime.cc' || echo '$(srcdir)/'`misc/realTime.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-realTime.Tpo" "misc/$(DEPDIR)/libosl_la-realTime.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-realTime.Tpo"; exit 1; fi
+#	source='misc/realTime.cc' object='misc/libosl_la-realTime.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-realTime.lo `test -f 'misc/realTime.cc' || echo '$(srcdir)/'`misc/realTime.cc
+
+misc/libosl_la-trace.lo: misc/trace.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT misc/libosl_la-trace.lo -MD -MP -MF "misc/$(DEPDIR)/libosl_la-trace.Tpo" -c -o misc/libosl_la-trace.lo `test -f 'misc/trace.cc' || echo '$(srcdir)/'`misc/trace.cc; \
+	then mv -f "misc/$(DEPDIR)/libosl_la-trace.Tpo" "misc/$(DEPDIR)/libosl_la-trace.Plo"; else rm -f "misc/$(DEPDIR)/libosl_la-trace.Tpo"; exit 1; fi
+#	source='misc/trace.cc' object='misc/libosl_la-trace.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o misc/libosl_la-trace.lo `test -f 'misc/trace.cc' || echo '$(srcdir)/'`misc/trace.cc
+
+move_classifier/libosl_la-blockLongEffect.lo: move_classifier/blockLongEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-blockLongEffect.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-blockLongEffect.Tpo" -c -o move_classifier/libosl_la-blockLongEffect.lo `test -f 'move_classifier/blockLongEffect.cc' || echo '$(srcdir)/'`move_classifier/blockLongEffect.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-blockLongEffect.Tpo" "move_classifier/$(DEPDIR)/libosl_la-blockLongEffect.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-blockLongEffect.Tpo"; exit 1; fi
+#	source='move_classifier/blockLongEffect.cc' object='move_classifier/libosl_la-blockLongEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-blockLongEffect.lo `test -f 'move_classifier/blockLongEffect.cc' || echo '$(srcdir)/'`move_classifier/blockLongEffect.cc
+
+move_classifier/libosl_la-canAttackInNMoves.lo: move_classifier/canAttackInNMoves.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-canAttackInNMoves.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-canAttackInNMoves.Tpo" -c -o move_classifier/libosl_la-canAttackInNMoves.lo `test -f 'move_classifier/canAttackInNMoves.cc' || echo '$(srcdir)/'`move_classifier/canAttackInNMoves.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-canAttackInNMoves.Tpo" "move_classifier/$(DEPDIR)/libosl_la-canAttackInNMoves.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-canAttackInNMoves.Tpo"; exit 1; fi
+#	source='move_classifier/canAttackInNMoves.cc' object='move_classifier/libosl_la-canAttackInNMoves.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-canAttackInNMoves.lo `test -f 'move_classifier/canAttackInNMoves.cc' || echo '$(srcdir)/'`move_classifier/canAttackInNMoves.cc
+
+move_classifier/libosl_la-check.lo: move_classifier/check.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-check.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-check.Tpo" -c -o move_classifier/libosl_la-check.lo `test -f 'move_classifier/check.cc' || echo '$(srcdir)/'`move_classifier/check.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-check.Tpo" "move_classifier/$(DEPDIR)/libosl_la-check.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-check.Tpo"; exit 1; fi
+#	source='move_classifier/check.cc' object='move_classifier/libosl_la-check.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-check.lo `test -f 'move_classifier/check.cc' || echo '$(srcdir)/'`move_classifier/check.cc
+
+move_classifier/libosl_la-kingOpenMove.lo: move_classifier/kingOpenMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-kingOpenMove.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-kingOpenMove.Tpo" -c -o move_classifier/libosl_la-kingOpenMove.lo `test -f 'move_classifier/kingOpenMove.cc' || echo '$(srcdir)/'`move_classifier/kingOpenMove.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-kingOpenMove.Tpo" "move_classifier/$(DEPDIR)/libosl_la-kingOpenMove.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-kingOpenMove.Tpo"; exit 1; fi
+#	source='move_classifier/kingOpenMove.cc' object='move_classifier/libosl_la-kingOpenMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-kingOpenMove.lo `test -f 'move_classifier/kingOpenMove.cc' || echo '$(srcdir)/'`move_classifier/kingOpenMove.cc
+
+move_classifier/libosl_la-safeMove.lo: move_classifier/safeMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-safeMove.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-safeMove.Tpo" -c -o move_classifier/libosl_la-safeMove.lo `test -f 'move_classifier/safeMove.cc' || echo '$(srcdir)/'`move_classifier/safeMove.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-safeMove.Tpo" "move_classifier/$(DEPDIR)/libosl_la-safeMove.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-safeMove.Tpo"; exit 1; fi
+#	source='move_classifier/safeMove.cc' object='move_classifier/libosl_la-safeMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-safeMove.lo `test -f 'move_classifier/safeMove.cc' || echo '$(srcdir)/'`move_classifier/safeMove.cc
+
+move_classifier/libosl_la-trapRook.lo: move_classifier/trapRook.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_classifier/libosl_la-trapRook.lo -MD -MP -MF "move_classifier/$(DEPDIR)/libosl_la-trapRook.Tpo" -c -o move_classifier/libosl_la-trapRook.lo `test -f 'move_classifier/trapRook.cc' || echo '$(srcdir)/'`move_classifier/trapRook.cc; \
+	then mv -f "move_classifier/$(DEPDIR)/libosl_la-trapRook.Tpo" "move_classifier/$(DEPDIR)/libosl_la-trapRook.Plo"; else rm -f "move_classifier/$(DEPDIR)/libosl_la-trapRook.Tpo"; exit 1; fi
+#	source='move_classifier/trapRook.cc' object='move_classifier/libosl_la-trapRook.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_classifier/libosl_la-trapRook.lo `test -f 'move_classifier/trapRook.cc' || echo '$(srcdir)/'`move_classifier/trapRook.cc
+
+move_generator/libosl_la-addEffect.lo: move_generator/addEffect.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-addEffect.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-addEffect.Tpo" -c -o move_generator/libosl_la-addEffect.lo `test -f 'move_generator/addEffect.cc' || echo '$(srcdir)/'`move_generator/addEffect.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-addEffect.Tpo" "move_generator/$(DEPDIR)/libosl_la-addEffect.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-addEffect.Tpo"; exit 1; fi
+#	source='move_generator/addEffect.cc' object='move_generator/libosl_la-addEffect.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-addEffect.lo `test -f 'move_generator/addEffect.cc' || echo '$(srcdir)/'`move_generator/addEffect.cc
+
+move_generator/libosl_la-addEffect8.lo: move_generator/addEffect8.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-addEffect8.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-addEffect8.Tpo" -c -o move_generator/libosl_la-addEffect8.lo `test -f 'move_generator/addEffect8.cc' || echo '$(srcdir)/'`move_generator/addEffect8.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-addEffect8.Tpo" "move_generator/$(DEPDIR)/libosl_la-addEffect8.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-addEffect8.Tpo"; exit 1; fi
+#	source='move_generator/addEffect8.cc' object='move_generator/libosl_la-addEffect8.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-addEffect8.lo `test -f 'move_generator/addEffect8.cc' || echo '$(srcdir)/'`move_generator/addEffect8.cc
+
+move_generator/libosl_la-addEffect8Table.lo: move_generator/addEffect8Table.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-addEffect8Table.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-addEffect8Table.Tpo" -c -o move_generator/libosl_la-addEffect8Table.lo `test -f 'move_generator/addEffect8Table.cc' || echo '$(srcdir)/'`move_generator/addEffect8Table.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-addEffect8Table.Tpo" "move_generator/$(DEPDIR)/libosl_la-addEffect8Table.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-addEffect8Table.Tpo"; exit 1; fi
+#	source='move_generator/addEffect8Table.cc' object='move_generator/libosl_la-addEffect8Table.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-addEffect8Table.lo `test -f 'move_generator/addEffect8Table.cc' || echo '$(srcdir)/'`move_generator/addEffect8Table.cc
+
+move_generator/libosl_la-addEffectTable.lo: move_generator/addEffectTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-addEffectTable.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-addEffectTable.Tpo" -c -o move_generator/libosl_la-addEffectTable.lo `test -f 'move_generator/addEffectTable.cc' || echo '$(srcdir)/'`move_generator/addEffectTable.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-addEffectTable.Tpo" "move_generator/$(DEPDIR)/libosl_la-addEffectTable.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-addEffectTable.Tpo"; exit 1; fi
+#	source='move_generator/addEffectTable.cc' object='move_generator/libosl_la-addEffectTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-addEffectTable.lo `test -f 'move_generator/addEffectTable.cc' || echo '$(srcdir)/'`move_generator/addEffectTable.cc
+
+move_generator/libosl_la-additionalLance.lo: move_generator/additionalLance.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-additionalLance.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-additionalLance.Tpo" -c -o move_generator/libosl_la-additionalLance.lo `test -f 'move_generator/additionalLance.cc' || echo '$(srcdir)/'`move_generator/additionalLance.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-additionalLance.Tpo" "move_generator/$(DEPDIR)/libosl_la-additionalLance.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-additionalLance.Tpo"; exit 1; fi
+#	source='move_generator/additionalLance.cc' object='move_generator/libosl_la-additionalLance.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-additionalLance.lo `test -f 'move_generator/additionalLance.cc' || echo '$(srcdir)/'`move_generator/additionalLance.cc
+
+move_generator/libosl_la-allMoves.lo: move_generator/allMoves.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-allMoves.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-allMoves.Tpo" -c -o move_generator/libosl_la-allMoves.lo `test -f 'move_generator/allMoves.cc' || echo '$(srcdir)/'`move_generator/allMoves.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-allMoves.Tpo" "move_generator/$(DEPDIR)/libosl_la-allMoves.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-allMoves.Tpo"; exit 1; fi
+#	source='move_generator/allMoves.cc' object='move_generator/libosl_la-allMoves.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-allMoves.lo `test -f 'move_generator/allMoves.cc' || echo '$(srcdir)/'`move_generator/allMoves.cc
+
+move_generator/libosl_la-attackToPinned.lo: move_generator/attackToPinned.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-attackToPinned.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-attackToPinned.Tpo" -c -o move_generator/libosl_la-attackToPinned.lo `test -f 'move_generator/attackToPinned.cc' || echo '$(srcdir)/'`move_generator/attackToPinned.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-attackToPinned.Tpo" "move_generator/$(DEPDIR)/libosl_la-attackToPinned.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-attackToPinned.Tpo"; exit 1; fi
+#	source='move_generator/attackToPinned.cc' object='move_generator/libosl_la-attackToPinned.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-attackToPinned.lo `test -f 'move_generator/attackToPinned.cc' || echo '$(srcdir)/'`move_generator/attackToPinned.cc
+
+move_generator/libosl_la-capture.lo: move_generator/capture.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-capture.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-capture.Tpo" -c -o move_generator/libosl_la-capture.lo `test -f 'move_generator/capture.cc' || echo '$(srcdir)/'`move_generator/capture.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-capture.Tpo" "move_generator/$(DEPDIR)/libosl_la-capture.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-capture.Tpo"; exit 1; fi
+#	source='move_generator/capture.cc' object='move_generator/libosl_la-capture.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-capture.lo `test -f 'move_generator/capture.cc' || echo '$(srcdir)/'`move_generator/capture.cc
+
+move_generator/libosl_la-drop.lo: move_generator/drop.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-drop.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-drop.Tpo" -c -o move_generator/libosl_la-drop.lo `test -f 'move_generator/drop.cc' || echo '$(srcdir)/'`move_generator/drop.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-drop.Tpo" "move_generator/$(DEPDIR)/libosl_la-drop.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-drop.Tpo"; exit 1; fi
+#	source='move_generator/drop.cc' object='move_generator/libosl_la-drop.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-drop.lo `test -f 'move_generator/drop.cc' || echo '$(srcdir)/'`move_generator/drop.cc
+
+move_generator/libosl_la-escape.lo: move_generator/escape.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-escape.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-escape.Tpo" -c -o move_generator/libosl_la-escape.lo `test -f 'move_generator/escape.cc' || echo '$(srcdir)/'`move_generator/escape.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-escape.Tpo" "move_generator/$(DEPDIR)/libosl_la-escape.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-escape.Tpo"; exit 1; fi
+#	source='move_generator/escape.cc' object='move_generator/libosl_la-escape.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-escape.lo `test -f 'move_generator/escape.cc' || echo '$(srcdir)/'`move_generator/escape.cc
+
+move_generator/libosl_la-legalMoves.lo: move_generator/legalMoves.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-legalMoves.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-legalMoves.Tpo" -c -o move_generator/libosl_la-legalMoves.lo `test -f 'move_generator/legalMoves.cc' || echo '$(srcdir)/'`move_generator/legalMoves.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-legalMoves.Tpo" "move_generator/$(DEPDIR)/libosl_la-legalMoves.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-legalMoves.Tpo"; exit 1; fi
+#	source='move_generator/legalMoves.cc' object='move_generator/libosl_la-legalMoves.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-legalMoves.lo `test -f 'move_generator/legalMoves.cc' || echo '$(srcdir)/'`move_generator/legalMoves.cc
+
+move_generator/libosl_la-open.lo: move_generator/open.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-open.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-open.Tpo" -c -o move_generator/libosl_la-open.lo `test -f 'move_generator/open.cc' || echo '$(srcdir)/'`move_generator/open.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-open.Tpo" "move_generator/$(DEPDIR)/libosl_la-open.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-open.Tpo"; exit 1; fi
+#	source='move_generator/open.cc' object='move_generator/libosl_la-open.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-open.lo `test -f 'move_generator/open.cc' || echo '$(srcdir)/'`move_generator/open.cc
+
+move_generator/libosl_la-pieceOnBoard.lo: move_generator/pieceOnBoard.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-pieceOnBoard.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-pieceOnBoard.Tpo" -c -o move_generator/libosl_la-pieceOnBoard.lo `test -f 'move_generator/pieceOnBoard.cc' || echo '$(srcdir)/'`move_generator/pieceOnBoard.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-pieceOnBoard.Tpo" "move_generator/$(DEPDIR)/libosl_la-pieceOnBoard.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-pieceOnBoard.Tpo"; exit 1; fi
+#	source='move_generator/pieceOnBoard.cc' object='move_generator/libosl_la-pieceOnBoard.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-pieceOnBoard.lo `test -f 'move_generator/pieceOnBoard.cc' || echo '$(srcdir)/'`move_generator/pieceOnBoard.cc
+
+move_generator/libosl_la-promote.lo: move_generator/promote.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT move_generator/libosl_la-promote.lo -MD -MP -MF "move_generator/$(DEPDIR)/libosl_la-promote.Tpo" -c -o move_generator/libosl_la-promote.lo `test -f 'move_generator/promote.cc' || echo '$(srcdir)/'`move_generator/promote.cc; \
+	then mv -f "move_generator/$(DEPDIR)/libosl_la-promote.Tpo" "move_generator/$(DEPDIR)/libosl_la-promote.Plo"; else rm -f "move_generator/$(DEPDIR)/libosl_la-promote.Tpo"; exit 1; fi
+#	source='move_generator/promote.cc' object='move_generator/libosl_la-promote.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o move_generator/libosl_la-promote.lo `test -f 'move_generator/promote.cc' || echo '$(srcdir)/'`move_generator/promote.cc
+
+ntesuki/libosl_la-dumpPdNtesukiTable.lo: ntesuki/dumpPdNtesukiTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-dumpPdNtesukiTable.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-dumpPdNtesukiTable.Tpo" -c -o ntesuki/libosl_la-dumpPdNtesukiTable.lo `test -f 'ntesuki/dumpPdNtesukiTable.cc' || echo '$(srcdir)/'`ntesuki/dumpPdNtesukiTable.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-dumpPdNtesukiTable.Tpo" "ntesuki/$(DEPDIR)/libosl_la-dumpPdNtesukiTable.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-dumpPdNtesukiTable.Tpo"; exit 1; fi
+#	source='ntesuki/dumpPdNtesukiTable.cc' object='ntesuki/libosl_la-dumpPdNtesukiTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-dumpPdNtesukiTable.lo `test -f 'ntesuki/dumpPdNtesukiTable.cc' || echo '$(srcdir)/'`ntesuki/dumpPdNtesukiTable.cc
+
+ntesuki/libosl_la-ntesukiCheckmateReason.lo: ntesuki/ntesukiCheckmateReason.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiCheckmateReason.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiCheckmateReason.Tpo" -c -o ntesuki/libosl_la-ntesukiCheckmateReason.lo `test -f 'ntesuki/ntesukiCheckmateReason.cc' || echo '$(srcdir)/'`ntesuki/ntesukiCheckmateReason.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiCheckmateReason.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiCheckmateReason.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiCheckmateReason.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiCheckmateReason.cc' object='ntesuki/libosl_la-ntesukiCheckmateReason.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiCheckmateReason.lo `test -f 'ntesuki/ntesukiCheckmateReason.cc' || echo '$(srcdir)/'`ntesuki/ntesukiCheckmateReason.cc
+
+ntesuki/libosl_la-ntesukiMove.lo: ntesuki/ntesukiMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiMove.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiMove.Tpo" -c -o ntesuki/libosl_la-ntesukiMove.lo `test -f 'ntesuki/ntesukiMove.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMove.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMove.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiMove.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMove.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiMove.cc' object='ntesuki/libosl_la-ntesukiMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiMove.lo `test -f 'ntesuki/ntesukiMove.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMove.cc
+
+ntesuki/libosl_la-ntesukiMoveGenerator.lo: ntesuki/ntesukiMoveGenerator.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiMoveGenerator.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGenerator.Tpo" -c -o ntesuki/libosl_la-ntesukiMoveGenerator.lo `test -f 'ntesuki/ntesukiMoveGenerator.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGenerator.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGenerator.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGenerator.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGenerator.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiMoveGenerator.cc' object='ntesuki/libosl_la-ntesukiMoveGenerator.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiMoveGenerator.lo `test -f 'ntesuki/ntesukiMoveGenerator.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGenerator.cc
+
+ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo: ntesuki/ntesukiMoveGeneratorAttack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorAttack.Tpo" -c -o ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo `test -f 'ntesuki/ntesukiMoveGeneratorAttack.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGeneratorAttack.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorAttack.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorAttack.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorAttack.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiMoveGeneratorAttack.cc' object='ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiMoveGeneratorAttack.lo `test -f 'ntesuki/ntesukiMoveGeneratorAttack.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGeneratorAttack.cc
+
+ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo: ntesuki/ntesukiMoveGeneratorDefense.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorDefense.Tpo" -c -o ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo `test -f 'ntesuki/ntesukiMoveGeneratorDefense.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGeneratorDefense.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorDefense.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorDefense.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveGeneratorDefense.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiMoveGeneratorDefense.cc' object='ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiMoveGeneratorDefense.lo `test -f 'ntesuki/ntesukiMoveGeneratorDefense.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveGeneratorDefense.cc
+
+ntesuki/libosl_la-ntesukiMoveList.lo: ntesuki/ntesukiMoveList.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiMoveList.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveList.Tpo" -c -o ntesuki/libosl_la-ntesukiMoveList.lo `test -f 'ntesuki/ntesukiMoveList.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveList.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveList.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveList.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiMoveList.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiMoveList.cc' object='ntesuki/libosl_la-ntesukiMoveList.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiMoveList.lo `test -f 'ntesuki/ntesukiMoveList.cc' || echo '$(srcdir)/'`ntesuki/ntesukiMoveList.cc
+
+ntesuki/libosl_la-ntesukiSearcher.lo: ntesuki/ntesukiSearcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiSearcher.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiSearcher.Tpo" -c -o ntesuki/libosl_la-ntesukiSearcher.lo `test -f 'ntesuki/ntesukiSearcher.cc' || echo '$(srcdir)/'`ntesuki/ntesukiSearcher.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiSearcher.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiSearcher.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiSearcher.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiSearcher.cc' object='ntesuki/libosl_la-ntesukiSearcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiSearcher.lo `test -f 'ntesuki/ntesukiSearcher.cc' || echo '$(srcdir)/'`ntesuki/ntesukiSearcher.cc
+
+ntesuki/libosl_la-ntesukiSimulationSearcher.lo: ntesuki/ntesukiSimulationSearcher.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-ntesukiSimulationSearcher.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-ntesukiSimulationSearcher.Tpo" -c -o ntesuki/libosl_la-ntesukiSimulationSearcher.lo `test -f 'ntesuki/ntesukiSimulationSearcher.cc' || echo '$(srcdir)/'`ntesuki/ntesukiSimulationSearcher.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiSimulationSearcher.Tpo" "ntesuki/$(DEPDIR)/libosl_la-ntesukiSimulationSearcher.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-ntesukiSimulationSearcher.Tpo"; exit 1; fi
+#	source='ntesuki/ntesukiSimulationSearcher.cc' object='ntesuki/libosl_la-ntesukiSimulationSearcher.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-ntesukiSimulationSearcher.lo `test -f 'ntesuki/ntesukiSimulationSearcher.cc' || echo '$(srcdir)/'`ntesuki/ntesukiSimulationSearcher.cc
+
+ntesuki/libosl_la-pdNtesukiRecord.lo: ntesuki/pdNtesukiRecord.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-pdNtesukiRecord.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiRecord.Tpo" -c -o ntesuki/libosl_la-pdNtesukiRecord.lo `test -f 'ntesuki/pdNtesukiRecord.cc' || echo '$(srcdir)/'`ntesuki/pdNtesukiRecord.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiRecord.Tpo" "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiRecord.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiRecord.Tpo"; exit 1; fi
+#	source='ntesuki/pdNtesukiRecord.cc' object='ntesuki/libosl_la-pdNtesukiRecord.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-pdNtesukiRecord.lo `test -f 'ntesuki/pdNtesukiRecord.cc' || echo '$(srcdir)/'`ntesuki/pdNtesukiRecord.cc
+
+ntesuki/libosl_la-pdNtesukiTable.lo: ntesuki/pdNtesukiTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT ntesuki/libosl_la-pdNtesukiTable.lo -MD -MP -MF "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiTable.Tpo" -c -o ntesuki/libosl_la-pdNtesukiTable.lo `test -f 'ntesuki/pdNtesukiTable.cc' || echo '$(srcdir)/'`ntesuki/pdNtesukiTable.cc; \
+	then mv -f "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiTable.Tpo" "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiTable.Plo"; else rm -f "ntesuki/$(DEPDIR)/libosl_la-pdNtesukiTable.Tpo"; exit 1; fi
+#	source='ntesuki/pdNtesukiTable.cc' object='ntesuki/libosl_la-pdNtesukiTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o ntesuki/libosl_la-pdNtesukiTable.lo `test -f 'ntesuki/pdNtesukiTable.cc' || echo '$(srcdir)/'`ntesuki/pdNtesukiTable.cc
+
+progress/libosl_la-effect5x3.lo: progress/effect5x3.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT progress/libosl_la-effect5x3.lo -MD -MP -MF "progress/$(DEPDIR)/libosl_la-effect5x3.Tpo" -c -o progress/libosl_la-effect5x3.lo `test -f 'progress/effect5x3.cc' || echo '$(srcdir)/'`progress/effect5x3.cc; \
+	then mv -f "progress/$(DEPDIR)/libosl_la-effect5x3.Tpo" "progress/$(DEPDIR)/libosl_la-effect5x3.Plo"; else rm -f "progress/$(DEPDIR)/libosl_la-effect5x3.Tpo"; exit 1; fi
+#	source='progress/effect5x3.cc' object='progress/libosl_la-effect5x3.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o progress/libosl_la-effect5x3.lo `test -f 'progress/effect5x3.cc' || echo '$(srcdir)/'`progress/effect5x3.cc
+
+progress/libosl_la-effect5x3Table.lo: progress/effect5x3Table.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT progress/libosl_la-effect5x3Table.lo -MD -MP -MF "progress/$(DEPDIR)/libosl_la-effect5x3Table.Tpo" -c -o progress/libosl_la-effect5x3Table.lo `test -f 'progress/effect5x3Table.cc' || echo '$(srcdir)/'`progress/effect5x3Table.cc; \
+	then mv -f "progress/$(DEPDIR)/libosl_la-effect5x3Table.Tpo" "progress/$(DEPDIR)/libosl_la-effect5x3Table.Plo"; else rm -f "progress/$(DEPDIR)/libosl_la-effect5x3Table.Tpo"; exit 1; fi
+#	source='progress/effect5x3Table.cc' object='progress/libosl_la-effect5x3Table.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o progress/libosl_la-effect5x3Table.lo `test -f 'progress/effect5x3Table.cc' || echo '$(srcdir)/'`progress/effect5x3Table.cc
+
+progress/libosl_la-ptypeProgress.lo: progress/ptypeProgress.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT progress/libosl_la-ptypeProgress.lo -MD -MP -MF "progress/$(DEPDIR)/libosl_la-ptypeProgress.Tpo" -c -o progress/libosl_la-ptypeProgress.lo `test -f 'progress/ptypeProgress.cc' || echo '$(srcdir)/'`progress/ptypeProgress.cc; \
+	then mv -f "progress/$(DEPDIR)/libosl_la-ptypeProgress.Tpo" "progress/$(DEPDIR)/libosl_la-ptypeProgress.Plo"; else rm -f "progress/$(DEPDIR)/libosl_la-ptypeProgress.Tpo"; exit 1; fi
+#	source='progress/ptypeProgress.cc' object='progress/libosl_la-ptypeProgress.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o progress/libosl_la-ptypeProgress.lo `test -f 'progress/ptypeProgress.cc' || echo '$(srcdir)/'`progress/ptypeProgress.cc
+
+record/libosl_la-compactBoard.lo: record/compactBoard.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-compactBoard.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-compactBoard.Tpo" -c -o record/libosl_la-compactBoard.lo `test -f 'record/compactBoard.cc' || echo '$(srcdir)/'`record/compactBoard.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-compactBoard.Tpo" "record/$(DEPDIR)/libosl_la-compactBoard.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-compactBoard.Tpo"; exit 1; fi
+#	source='record/compactBoard.cc' object='record/libosl_la-compactBoard.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-compactBoard.lo `test -f 'record/compactBoard.cc' || echo '$(srcdir)/'`record/compactBoard.cc
+
+record/libosl_la-csa.lo: record/csa.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-csa.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-csa.Tpo" -c -o record/libosl_la-csa.lo `test -f 'record/csa.cc' || echo '$(srcdir)/'`record/csa.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-csa.Tpo" "record/$(DEPDIR)/libosl_la-csa.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-csa.Tpo"; exit 1; fi
+#	source='record/csa.cc' object='record/libosl_la-csa.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-csa.lo `test -f 'record/csa.cc' || echo '$(srcdir)/'`record/csa.cc
+
+record/libosl_la-csaRecord.lo: record/csaRecord.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-csaRecord.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-csaRecord.Tpo" -c -o record/libosl_la-csaRecord.lo `test -f 'record/csaRecord.cc' || echo '$(srcdir)/'`record/csaRecord.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-csaRecord.Tpo" "record/$(DEPDIR)/libosl_la-csaRecord.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-csaRecord.Tpo"; exit 1; fi
+#	source='record/csaRecord.cc' object='record/libosl_la-csaRecord.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-csaRecord.lo `test -f 'record/csaRecord.cc' || echo '$(srcdir)/'`record/csaRecord.cc
+
+record/libosl_la-csaString.lo: record/csaString.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-csaString.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-csaString.Tpo" -c -o record/libosl_la-csaString.lo `test -f 'record/csaString.cc' || echo '$(srcdir)/'`record/csaString.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-csaString.Tpo" "record/$(DEPDIR)/libosl_la-csaString.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-csaString.Tpo"; exit 1; fi
+#	source='record/csaString.cc' object='record/libosl_la-csaString.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-csaString.lo `test -f 'record/csaString.cc' || echo '$(srcdir)/'`record/csaString.cc
+
+record/libosl_la-kanjiPrint.lo: record/kanjiPrint.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-kanjiPrint.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-kanjiPrint.Tpo" -c -o record/libosl_la-kanjiPrint.lo `test -f 'record/kanjiPrint.cc' || echo '$(srcdir)/'`record/kanjiPrint.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-kanjiPrint.Tpo" "record/$(DEPDIR)/libosl_la-kanjiPrint.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-kanjiPrint.Tpo"; exit 1; fi
+#	source='record/kanjiPrint.cc' object='record/libosl_la-kanjiPrint.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-kanjiPrint.lo `test -f 'record/kanjiPrint.cc' || echo '$(srcdir)/'`record/kanjiPrint.cc
+
+record/libosl_la-kisen.lo: record/kisen.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-kisen.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-kisen.Tpo" -c -o record/libosl_la-kisen.lo `test -f 'record/kisen.cc' || echo '$(srcdir)/'`record/kisen.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-kisen.Tpo" "record/$(DEPDIR)/libosl_la-kisen.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-kisen.Tpo"; exit 1; fi
+#	source='record/kisen.cc' object='record/libosl_la-kisen.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-kisen.lo `test -f 'record/kisen.cc' || echo '$(srcdir)/'`record/kisen.cc
+
+record/opening/libosl_la-openingBook.lo: record/opening/openingBook.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/opening/libosl_la-openingBook.lo -MD -MP -MF "record/opening/$(DEPDIR)/libosl_la-openingBook.Tpo" -c -o record/opening/libosl_la-openingBook.lo `test -f 'record/opening/openingBook.cc' || echo '$(srcdir)/'`record/opening/openingBook.cc; \
+	then mv -f "record/opening/$(DEPDIR)/libosl_la-openingBook.Tpo" "record/opening/$(DEPDIR)/libosl_la-openingBook.Plo"; else rm -f "record/opening/$(DEPDIR)/libosl_la-openingBook.Tpo"; exit 1; fi
+#	source='record/opening/openingBook.cc' object='record/opening/libosl_la-openingBook.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/opening/libosl_la-openingBook.lo `test -f 'record/opening/openingBook.cc' || echo '$(srcdir)/'`record/opening/openingBook.cc
+
+record/libosl_la-psn.lo: record/psn.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-psn.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-psn.Tpo" -c -o record/libosl_la-psn.lo `test -f 'record/psn.cc' || echo '$(srcdir)/'`record/psn.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-psn.Tpo" "record/$(DEPDIR)/libosl_la-psn.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-psn.Tpo"; exit 1; fi
+#	source='record/psn.cc' object='record/libosl_la-psn.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-psn.lo `test -f 'record/psn.cc' || echo '$(srcdir)/'`record/psn.cc
+
+record/libosl_la-record.lo: record/record.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT record/libosl_la-record.lo -MD -MP -MF "record/$(DEPDIR)/libosl_la-record.Tpo" -c -o record/libosl_la-record.lo `test -f 'record/record.cc' || echo '$(srcdir)/'`record/record.cc; \
+	then mv -f "record/$(DEPDIR)/libosl_la-record.Tpo" "record/$(DEPDIR)/libosl_la-record.Plo"; else rm -f "record/$(DEPDIR)/libosl_la-record.Tpo"; exit 1; fi
+#	source='record/record.cc' object='record/libosl_la-record.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o record/libosl_la-record.lo `test -f 'record/record.cc' || echo '$(srcdir)/'`record/record.cc
+
+search/libosl_la-alphaBeta.lo: search/alphaBeta.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-alphaBeta.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-alphaBeta.Tpo" -c -o search/libosl_la-alphaBeta.lo `test -f 'search/alphaBeta.cc' || echo '$(srcdir)/'`search/alphaBeta.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-alphaBeta.Tpo" "search/$(DEPDIR)/libosl_la-alphaBeta.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-alphaBeta.Tpo"; exit 1; fi
+#	source='search/alphaBeta.cc' object='search/libosl_la-alphaBeta.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-alphaBeta.lo `test -f 'search/alphaBeta.cc' || echo '$(srcdir)/'`search/alphaBeta.cc
+
+search/analyzer/libosl_la-dotAnalyzer.lo: search/analyzer/dotAnalyzer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-dotAnalyzer.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzer.Tpo" -c -o search/analyzer/libosl_la-dotAnalyzer.lo `test -f 'search/analyzer/dotAnalyzer.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzer.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzer.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzer.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzer.Tpo"; exit 1; fi
+#	source='search/analyzer/dotAnalyzer.cc' object='search/analyzer/libosl_la-dotAnalyzer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-dotAnalyzer.lo `test -f 'search/analyzer/dotAnalyzer.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzer.cc
+
+search/analyzer/libosl_la-dotAnalyzerAll.lo: search/analyzer/dotAnalyzerAll.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-dotAnalyzerAll.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerAll.Tpo" -c -o search/analyzer/libosl_la-dotAnalyzerAll.lo `test -f 'search/analyzer/dotAnalyzerAll.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzerAll.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerAll.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerAll.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerAll.Tpo"; exit 1; fi
+#	source='search/analyzer/dotAnalyzerAll.cc' object='search/analyzer/libosl_la-dotAnalyzerAll.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-dotAnalyzerAll.lo `test -f 'search/analyzer/dotAnalyzerAll.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzerAll.cc
+
+search/analyzer/libosl_la-dotAnalyzerProof.lo: search/analyzer/dotAnalyzerProof.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-dotAnalyzerProof.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerProof.Tpo" -c -o search/analyzer/libosl_la-dotAnalyzerProof.lo `test -f 'search/analyzer/dotAnalyzerProof.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzerProof.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerProof.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerProof.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-dotAnalyzerProof.Tpo"; exit 1; fi
+#	source='search/analyzer/dotAnalyzerProof.cc' object='search/analyzer/libosl_la-dotAnalyzerProof.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-dotAnalyzerProof.lo `test -f 'search/analyzer/dotAnalyzerProof.cc' || echo '$(srcdir)/'`search/analyzer/dotAnalyzerProof.cc
+
+search/analyzer/libosl_la-dotWriter.lo: search/analyzer/dotWriter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-dotWriter.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-dotWriter.Tpo" -c -o search/analyzer/libosl_la-dotWriter.lo `test -f 'search/analyzer/dotWriter.cc' || echo '$(srcdir)/'`search/analyzer/dotWriter.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-dotWriter.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-dotWriter.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-dotWriter.Tpo"; exit 1; fi
+#	source='search/analyzer/dotWriter.cc' object='search/analyzer/libosl_la-dotWriter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-dotWriter.lo `test -f 'search/analyzer/dotWriter.cc' || echo '$(srcdir)/'`search/analyzer/dotWriter.cc
+
+search/analyzer/libosl_la-logWriter.lo: search/analyzer/logWriter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-logWriter.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-logWriter.Tpo" -c -o search/analyzer/libosl_la-logWriter.lo `test -f 'search/analyzer/logWriter.cc' || echo '$(srcdir)/'`search/analyzer/logWriter.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-logWriter.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-logWriter.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-logWriter.Tpo"; exit 1; fi
+#	source='search/analyzer/logWriter.cc' object='search/analyzer/libosl_la-logWriter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-logWriter.lo `test -f 'search/analyzer/logWriter.cc' || echo '$(srcdir)/'`search/analyzer/logWriter.cc
+
+search/analyzer/libosl_la-recordSet.lo: search/analyzer/recordSet.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-recordSet.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo" -c -o search/analyzer/libosl_la-recordSet.lo `test -f 'search/analyzer/recordSet.cc' || echo '$(srcdir)/'`search/analyzer/recordSet.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-recordSet.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-recordSet.Tpo"; exit 1; fi
+#	source='search/analyzer/recordSet.cc' object='search/analyzer/libosl_la-recordSet.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-recordSet.lo `test -f 'search/analyzer/recordSet.cc' || echo '$(srcdir)/'`search/analyzer/recordSet.cc
+
+search/analyzer/libosl_la-tableAnalyzer.lo: search/analyzer/tableAnalyzer.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/analyzer/libosl_la-tableAnalyzer.lo -MD -MP -MF "search/analyzer/$(DEPDIR)/libosl_la-tableAnalyzer.Tpo" -c -o search/analyzer/libosl_la-tableAnalyzer.lo `test -f 'search/analyzer/tableAnalyzer.cc' || echo '$(srcdir)/'`search/analyzer/tableAnalyzer.cc; \
+	then mv -f "search/analyzer/$(DEPDIR)/libosl_la-tableAnalyzer.Tpo" "search/analyzer/$(DEPDIR)/libosl_la-tableAnalyzer.Plo"; else rm -f "search/analyzer/$(DEPDIR)/libosl_la-tableAnalyzer.Tpo"; exit 1; fi
+#	source='search/analyzer/tableAnalyzer.cc' object='search/analyzer/libosl_la-tableAnalyzer.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/analyzer/libosl_la-tableAnalyzer.lo `test -f 'search/analyzer/tableAnalyzer.cc' || echo '$(srcdir)/'`search/analyzer/tableAnalyzer.cc
+
+search/libosl_la-bigramKillerMove.lo: search/bigramKillerMove.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-bigramKillerMove.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-bigramKillerMove.Tpo" -c -o search/libosl_la-bigramKillerMove.lo `test -f 'search/bigramKillerMove.cc' || echo '$(srcdir)/'`search/bigramKillerMove.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-bigramKillerMove.Tpo" "search/$(DEPDIR)/libosl_la-bigramKillerMove.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-bigramKillerMove.Tpo"; exit 1; fi
+#	source='search/bigramKillerMove.cc' object='search/libosl_la-bigramKillerMove.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-bigramKillerMove.lo `test -f 'search/bigramKillerMove.cc' || echo '$(srcdir)/'`search/bigramKillerMove.cc
+
+search/libosl_la-categoryFlags.lo: search/categoryFlags.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-categoryFlags.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-categoryFlags.Tpo" -c -o search/libosl_la-categoryFlags.lo `test -f 'search/categoryFlags.cc' || echo '$(srcdir)/'`search/categoryFlags.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-categoryFlags.Tpo" "search/$(DEPDIR)/libosl_la-categoryFlags.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-categoryFlags.Tpo"; exit 1; fi
+#	source='search/categoryFlags.cc' object='search/libosl_la-categoryFlags.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-categoryFlags.lo `test -f 'search/categoryFlags.cc' || echo '$(srcdir)/'`search/categoryFlags.cc
+
+search/libosl_la-dualThreatmateState.lo: search/dualThreatmateState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-dualThreatmateState.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-dualThreatmateState.Tpo" -c -o search/libosl_la-dualThreatmateState.lo `test -f 'search/dualThreatmateState.cc' || echo '$(srcdir)/'`search/dualThreatmateState.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-dualThreatmateState.Tpo" "search/$(DEPDIR)/libosl_la-dualThreatmateState.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-dualThreatmateState.Tpo"; exit 1; fi
+#	source='search/dualThreatmateState.cc' object='search/libosl_la-dualThreatmateState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-dualThreatmateState.lo `test -f 'search/dualThreatmateState.cc' || echo '$(srcdir)/'`search/dualThreatmateState.cc
+
+search/libosl_la-historyTable.lo: search/historyTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-historyTable.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-historyTable.Tpo" -c -o search/libosl_la-historyTable.lo `test -f 'search/historyTable.cc' || echo '$(srcdir)/'`search/historyTable.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-historyTable.Tpo" "search/$(DEPDIR)/libosl_la-historyTable.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-historyTable.Tpo"; exit 1; fi
+#	source='search/historyTable.cc' object='search/libosl_la-historyTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-historyTable.lo `test -f 'search/historyTable.cc' || echo '$(srcdir)/'`search/historyTable.cc
+
+search/libosl_la-killerMoveTable.lo: search/killerMoveTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-killerMoveTable.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-killerMoveTable.Tpo" -c -o search/libosl_la-killerMoveTable.lo `test -f 'search/killerMoveTable.cc' || echo '$(srcdir)/'`search/killerMoveTable.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-killerMoveTable.Tpo" "search/$(DEPDIR)/libosl_la-killerMoveTable.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-killerMoveTable.Tpo"; exit 1; fi
+#	source='search/killerMoveTable.cc' object='search/libosl_la-killerMoveTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-killerMoveTable.lo `test -f 'search/killerMoveTable.cc' || echo '$(srcdir)/'`search/killerMoveTable.cc
+
+search/libosl_la-mtdf.lo: search/mtdf.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-mtdf.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-mtdf.Tpo" -c -o search/libosl_la-mtdf.lo `test -f 'search/mtdf.cc' || echo '$(srcdir)/'`search/mtdf.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-mtdf.Tpo" "search/$(DEPDIR)/libosl_la-mtdf.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-mtdf.Tpo"; exit 1; fi
+#	source='search/mtdf.cc' object='search/libosl_la-mtdf.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-mtdf.lo `test -f 'search/mtdf.cc' || echo '$(srcdir)/'`search/mtdf.cc
+
+search/libosl_la-nullWindowSearch.lo: search/nullWindowSearch.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-nullWindowSearch.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-nullWindowSearch.Tpo" -c -o search/libosl_la-nullWindowSearch.lo `test -f 'search/nullWindowSearch.cc' || echo '$(srcdir)/'`search/nullWindowSearch.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-nullWindowSearch.Tpo" "search/$(DEPDIR)/libosl_la-nullWindowSearch.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-nullWindowSearch.Tpo"; exit 1; fi
+#	source='search/nullWindowSearch.cc' object='search/libosl_la-nullWindowSearch.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-nullWindowSearch.lo `test -f 'search/nullWindowSearch.cc' || echo '$(srcdir)/'`search/nullWindowSearch.cc
+
+search/libosl_la-plainNullWindowSearch.lo: search/plainNullWindowSearch.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-plainNullWindowSearch.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-plainNullWindowSearch.Tpo" -c -o search/libosl_la-plainNullWindowSearch.lo `test -f 'search/plainNullWindowSearch.cc' || echo '$(srcdir)/'`search/plainNullWindowSearch.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-plainNullWindowSearch.Tpo" "search/$(DEPDIR)/libosl_la-plainNullWindowSearch.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-plainNullWindowSearch.Tpo"; exit 1; fi
+#	source='search/plainNullWindowSearch.cc' object='search/libosl_la-plainNullWindowSearch.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-plainNullWindowSearch.lo `test -f 'search/plainNullWindowSearch.cc' || echo '$(srcdir)/'`search/plainNullWindowSearch.cc
+
+search/libosl_la-quiescenceGenerator.lo: search/quiescenceGenerator.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-quiescenceGenerator.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-quiescenceGenerator.Tpo" -c -o search/libosl_la-quiescenceGenerator.lo `test -f 'search/quiescenceGenerator.cc' || echo '$(srcdir)/'`search/quiescenceGenerator.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-quiescenceGenerator.Tpo" "search/$(DEPDIR)/libosl_la-quiescenceGenerator.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-quiescenceGenerator.Tpo"; exit 1; fi
+#	source='search/quiescenceGenerator.cc' object='search/libosl_la-quiescenceGenerator.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-quiescenceGenerator.lo `test -f 'search/quiescenceGenerator.cc' || echo '$(srcdir)/'`search/quiescenceGenerator.cc
+
+search/libosl_la-quiescenceLog.lo: search/quiescenceLog.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-quiescenceLog.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-quiescenceLog.Tpo" -c -o search/libosl_la-quiescenceLog.lo `test -f 'search/quiescenceLog.cc' || echo '$(srcdir)/'`search/quiescenceLog.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-quiescenceLog.Tpo" "search/$(DEPDIR)/libosl_la-quiescenceLog.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-quiescenceLog.Tpo"; exit 1; fi
+#	source='search/quiescenceLog.cc' object='search/libosl_la-quiescenceLog.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-quiescenceLog.lo `test -f 'search/quiescenceLog.cc' || echo '$(srcdir)/'`search/quiescenceLog.cc
+
+search/libosl_la-quiescenceRecord.lo: search/quiescenceRecord.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-quiescenceRecord.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-quiescenceRecord.Tpo" -c -o search/libosl_la-quiescenceRecord.lo `test -f 'search/quiescenceRecord.cc' || echo '$(srcdir)/'`search/quiescenceRecord.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-quiescenceRecord.Tpo" "search/$(DEPDIR)/libosl_la-quiescenceRecord.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-quiescenceRecord.Tpo"; exit 1; fi
+#	source='search/quiescenceRecord.cc' object='search/libosl_la-quiescenceRecord.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-quiescenceRecord.lo `test -f 'search/quiescenceRecord.cc' || echo '$(srcdir)/'`search/quiescenceRecord.cc
+
+search/libosl_la-quiescenceSearch.lo: search/quiescenceSearch.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-quiescenceSearch.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-quiescenceSearch.Tpo" -c -o search/libosl_la-quiescenceSearch.lo `test -f 'search/quiescenceSearch.cc' || echo '$(srcdir)/'`search/quiescenceSearch.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-quiescenceSearch.Tpo" "search/$(DEPDIR)/libosl_la-quiescenceSearch.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-quiescenceSearch.Tpo"; exit 1; fi
+#	source='search/quiescenceSearch.cc' object='search/libosl_la-quiescenceSearch.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-quiescenceSearch.lo `test -f 'search/quiescenceSearch.cc' || echo '$(srcdir)/'`search/quiescenceSearch.cc
+
+search/libosl_la-recordStack.lo: search/recordStack.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-recordStack.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-recordStack.Tpo" -c -o search/libosl_la-recordStack.lo `test -f 'search/recordStack.cc' || echo '$(srcdir)/'`search/recordStack.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-recordStack.Tpo" "search/$(DEPDIR)/libosl_la-recordStack.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-recordStack.Tpo"; exit 1; fi
+#	source='search/recordStack.cc' object='search/libosl_la-recordStack.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-recordStack.lo `test -f 'search/recordStack.cc' || echo '$(srcdir)/'`search/recordStack.cc
+
+search/libosl_la-searchMoveSet.lo: search/searchMoveSet.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchMoveSet.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchMoveSet.Tpo" -c -o search/libosl_la-searchMoveSet.lo `test -f 'search/searchMoveSet.cc' || echo '$(srcdir)/'`search/searchMoveSet.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchMoveSet.Tpo" "search/$(DEPDIR)/libosl_la-searchMoveSet.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchMoveSet.Tpo"; exit 1; fi
+#	source='search/searchMoveSet.cc' object='search/libosl_la-searchMoveSet.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchMoveSet.lo `test -f 'search/searchMoveSet.cc' || echo '$(srcdir)/'`search/searchMoveSet.cc
+
+search/libosl_la-searchMoveSorter.lo: search/searchMoveSorter.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchMoveSorter.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchMoveSorter.Tpo" -c -o search/libosl_la-searchMoveSorter.lo `test -f 'search/searchMoveSorter.cc' || echo '$(srcdir)/'`search/searchMoveSorter.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchMoveSorter.Tpo" "search/$(DEPDIR)/libosl_la-searchMoveSorter.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchMoveSorter.Tpo"; exit 1; fi
+#	source='search/searchMoveSorter.cc' object='search/libosl_la-searchMoveSorter.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchMoveSorter.lo `test -f 'search/searchMoveSorter.cc' || echo '$(srcdir)/'`search/searchMoveSorter.cc
+
+search/libosl_la-searchMoveVector.lo: search/searchMoveVector.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchMoveVector.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchMoveVector.Tpo" -c -o search/libosl_la-searchMoveVector.lo `test -f 'search/searchMoveVector.cc' || echo '$(srcdir)/'`search/searchMoveVector.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchMoveVector.Tpo" "search/$(DEPDIR)/libosl_la-searchMoveVector.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchMoveVector.Tpo"; exit 1; fi
+#	source='search/searchMoveVector.cc' object='search/libosl_la-searchMoveVector.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchMoveVector.lo `test -f 'search/searchMoveVector.cc' || echo '$(srcdir)/'`search/searchMoveVector.cc
+
+search/libosl_la-searchRecorder.lo: search/searchRecorder.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchRecorder.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchRecorder.Tpo" -c -o search/libosl_la-searchRecorder.lo `test -f 'search/searchRecorder.cc' || echo '$(srcdir)/'`search/searchRecorder.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchRecorder.Tpo" "search/$(DEPDIR)/libosl_la-searchRecorder.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchRecorder.Tpo"; exit 1; fi
+#	source='search/searchRecorder.cc' object='search/libosl_la-searchRecorder.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchRecorder.lo `test -f 'search/searchRecorder.cc' || echo '$(srcdir)/'`search/searchRecorder.cc
+
+search/libosl_la-searchState.lo: search/searchState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchState.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchState.Tpo" -c -o search/libosl_la-searchState.lo `test -f 'search/searchState.cc' || echo '$(srcdir)/'`search/searchState.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchState.Tpo" "search/$(DEPDIR)/libosl_la-searchState.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchState.Tpo"; exit 1; fi
+#	source='search/searchState.cc' object='search/libosl_la-searchState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchState.lo `test -f 'search/searchState.cc' || echo '$(srcdir)/'`search/searchState.cc
+
+search/libosl_la-searchWindow.lo: search/searchWindow.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-searchWindow.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-searchWindow.Tpo" -c -o search/libosl_la-searchWindow.lo `test -f 'search/searchWindow.cc' || echo '$(srcdir)/'`search/searchWindow.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-searchWindow.Tpo" "search/$(DEPDIR)/libosl_la-searchWindow.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-searchWindow.Tpo"; exit 1; fi
+#	source='search/searchWindow.cc' object='search/libosl_la-searchWindow.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-searchWindow.lo `test -f 'search/searchWindow.cc' || echo '$(srcdir)/'`search/searchWindow.cc
+
+search/libosl_la-simpleHashRecord.lo: search/simpleHashRecord.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-simpleHashRecord.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-simpleHashRecord.Tpo" -c -o search/libosl_la-simpleHashRecord.lo `test -f 'search/simpleHashRecord.cc' || echo '$(srcdir)/'`search/simpleHashRecord.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-simpleHashRecord.Tpo" "search/$(DEPDIR)/libosl_la-simpleHashRecord.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-simpleHashRecord.Tpo"; exit 1; fi
+#	source='search/simpleHashRecord.cc' object='search/libosl_la-simpleHashRecord.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-simpleHashRecord.lo `test -f 'search/simpleHashRecord.cc' || echo '$(srcdir)/'`search/simpleHashRecord.cc
+
+search/libosl_la-simpleHashTable.lo: search/simpleHashTable.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-simpleHashTable.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-simpleHashTable.Tpo" -c -o search/libosl_la-simpleHashTable.lo `test -f 'search/simpleHashTable.cc' || echo '$(srcdir)/'`search/simpleHashTable.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-simpleHashTable.Tpo" "search/$(DEPDIR)/libosl_la-simpleHashTable.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-simpleHashTable.Tpo"; exit 1; fi
+#	source='search/simpleHashTable.cc' object='search/libosl_la-simpleHashTable.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-simpleHashTable.lo `test -f 'search/simpleHashTable.cc' || echo '$(srcdir)/'`search/simpleHashTable.cc
+
+search/libosl_la-threatmateState.lo: search/threatmateState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-threatmateState.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-threatmateState.Tpo" -c -o search/libosl_la-threatmateState.lo `test -f 'search/threatmateState.cc' || echo '$(srcdir)/'`search/threatmateState.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-threatmateState.Tpo" "search/$(DEPDIR)/libosl_la-threatmateState.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-threatmateState.Tpo"; exit 1; fi
+#	source='search/threatmateState.cc' object='search/libosl_la-threatmateState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-threatmateState.lo `test -f 'search/threatmateState.cc' || echo '$(srcdir)/'`search/threatmateState.cc
+
+search/libosl_la-timeControl.lo: search/timeControl.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT search/libosl_la-timeControl.lo -MD -MP -MF "search/$(DEPDIR)/libosl_la-timeControl.Tpo" -c -o search/libosl_la-timeControl.lo `test -f 'search/timeControl.cc' || echo '$(srcdir)/'`search/timeControl.cc; \
+	then mv -f "search/$(DEPDIR)/libosl_la-timeControl.Tpo" "search/$(DEPDIR)/libosl_la-timeControl.Plo"; else rm -f "search/$(DEPDIR)/libosl_la-timeControl.Tpo"; exit 1; fi
+#	source='search/timeControl.cc' object='search/libosl_la-timeControl.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o search/libosl_la-timeControl.lo `test -f 'search/timeControl.cc' || echo '$(srcdir)/'`search/timeControl.cc
+
+stat/libosl_la-activityCount.lo: stat/activityCount.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-activityCount.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-activityCount.Tpo" -c -o stat/libosl_la-activityCount.lo `test -f 'stat/activityCount.cc' || echo '$(srcdir)/'`stat/activityCount.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-activityCount.Tpo" "stat/$(DEPDIR)/libosl_la-activityCount.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-activityCount.Tpo"; exit 1; fi
+#	source='stat/activityCount.cc' object='stat/libosl_la-activityCount.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-activityCount.lo `test -f 'stat/activityCount.cc' || echo '$(srcdir)/'`stat/activityCount.cc
+
+stat/libosl_la-diagonalPreconditioner.lo: stat/diagonalPreconditioner.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-diagonalPreconditioner.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-diagonalPreconditioner.Tpo" -c -o stat/libosl_la-diagonalPreconditioner.lo `test -f 'stat/diagonalPreconditioner.cc' || echo '$(srcdir)/'`stat/diagonalPreconditioner.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-diagonalPreconditioner.Tpo" "stat/$(DEPDIR)/libosl_la-diagonalPreconditioner.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-diagonalPreconditioner.Tpo"; exit 1; fi
+#	source='stat/diagonalPreconditioner.cc' object='stat/libosl_la-diagonalPreconditioner.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-diagonalPreconditioner.lo `test -f 'stat/diagonalPreconditioner.cc' || echo '$(srcdir)/'`stat/diagonalPreconditioner.cc
+
+stat/libosl_la-histogram.lo: stat/histogram.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-histogram.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-histogram.Tpo" -c -o stat/libosl_la-histogram.lo `test -f 'stat/histogram.cc' || echo '$(srcdir)/'`stat/histogram.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-histogram.Tpo" "stat/$(DEPDIR)/libosl_la-histogram.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-histogram.Tpo"; exit 1; fi
+#	source='stat/histogram.cc' object='stat/libosl_la-histogram.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-histogram.lo `test -f 'stat/histogram.cc' || echo '$(srcdir)/'`stat/histogram.cc
+
+stat/libosl_la-instanceMultiplier.lo: stat/instanceMultiplier.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-instanceMultiplier.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-instanceMultiplier.Tpo" -c -o stat/libosl_la-instanceMultiplier.lo `test -f 'stat/instanceMultiplier.cc' || echo '$(srcdir)/'`stat/instanceMultiplier.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-instanceMultiplier.Tpo" "stat/$(DEPDIR)/libosl_la-instanceMultiplier.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-instanceMultiplier.Tpo"; exit 1; fi
+#	source='stat/instanceMultiplier.cc' object='stat/libosl_la-instanceMultiplier.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-instanceMultiplier.lo `test -f 'stat/instanceMultiplier.cc' || echo '$(srcdir)/'`stat/instanceMultiplier.cc
+
+stat/libosl_la-iterativeLinearSolver.lo: stat/iterativeLinearSolver.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-iterativeLinearSolver.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-iterativeLinearSolver.Tpo" -c -o stat/libosl_la-iterativeLinearSolver.lo `test -f 'stat/iterativeLinearSolver.cc' || echo '$(srcdir)/'`stat/iterativeLinearSolver.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-iterativeLinearSolver.Tpo" "stat/$(DEPDIR)/libosl_la-iterativeLinearSolver.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-iterativeLinearSolver.Tpo"; exit 1; fi
+#	source='stat/iterativeLinearSolver.cc' object='stat/libosl_la-iterativeLinearSolver.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-iterativeLinearSolver.lo `test -f 'stat/iterativeLinearSolver.cc' || echo '$(srcdir)/'`stat/iterativeLinearSolver.cc
+
+stat/libosl_la-matrixMultiplier.lo: stat/matrixMultiplier.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-matrixMultiplier.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-matrixMultiplier.Tpo" -c -o stat/libosl_la-matrixMultiplier.lo `test -f 'stat/matrixMultiplier.cc' || echo '$(srcdir)/'`stat/matrixMultiplier.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-matrixMultiplier.Tpo" "stat/$(DEPDIR)/libosl_la-matrixMultiplier.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-matrixMultiplier.Tpo"; exit 1; fi
+#	source='stat/matrixMultiplier.cc' object='stat/libosl_la-matrixMultiplier.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-matrixMultiplier.lo `test -f 'stat/matrixMultiplier.cc' || echo '$(srcdir)/'`stat/matrixMultiplier.cc
+
+stat/libosl_la-preconditioner.lo: stat/preconditioner.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-preconditioner.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-preconditioner.Tpo" -c -o stat/libosl_la-preconditioner.lo `test -f 'stat/preconditioner.cc' || echo '$(srcdir)/'`stat/preconditioner.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-preconditioner.Tpo" "stat/$(DEPDIR)/libosl_la-preconditioner.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-preconditioner.Tpo"; exit 1; fi
+#	source='stat/preconditioner.cc' object='stat/libosl_la-preconditioner.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-preconditioner.lo `test -f 'stat/preconditioner.cc' || echo '$(srcdir)/'`stat/preconditioner.cc
+
+stat/libosl_la-ratio.lo: stat/ratio.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-ratio.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-ratio.Tpo" -c -o stat/libosl_la-ratio.lo `test -f 'stat/ratio.cc' || echo '$(srcdir)/'`stat/ratio.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-ratio.Tpo" "stat/$(DEPDIR)/libosl_la-ratio.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-ratio.Tpo"; exit 1; fi
+#	source='stat/ratio.cc' object='stat/libosl_la-ratio.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-ratio.lo `test -f 'stat/ratio.cc' || echo '$(srcdir)/'`stat/ratio.cc
+
+stat/libosl_la-sparseInstance.lo: stat/sparseInstance.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-sparseInstance.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-sparseInstance.Tpo" -c -o stat/libosl_la-sparseInstance.lo `test -f 'stat/sparseInstance.cc' || echo '$(srcdir)/'`stat/sparseInstance.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-sparseInstance.Tpo" "stat/$(DEPDIR)/libosl_la-sparseInstance.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-sparseInstance.Tpo"; exit 1; fi
+#	source='stat/sparseInstance.cc' object='stat/libosl_la-sparseInstance.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-sparseInstance.lo `test -f 'stat/sparseInstance.cc' || echo '$(srcdir)/'`stat/sparseInstance.cc
+
+stat/libosl_la-sparseRegressionMultiplier.lo: stat/sparseRegressionMultiplier.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-sparseRegressionMultiplier.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-sparseRegressionMultiplier.Tpo" -c -o stat/libosl_la-sparseRegressionMultiplier.lo `test -f 'stat/sparseRegressionMultiplier.cc' || echo '$(srcdir)/'`stat/sparseRegressionMultiplier.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-sparseRegressionMultiplier.Tpo" "stat/$(DEPDIR)/libosl_la-sparseRegressionMultiplier.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-sparseRegressionMultiplier.Tpo"; exit 1; fi
+#	source='stat/sparseRegressionMultiplier.cc' object='stat/libosl_la-sparseRegressionMultiplier.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-sparseRegressionMultiplier.lo `test -f 'stat/sparseRegressionMultiplier.cc' || echo '$(srcdir)/'`stat/sparseRegressionMultiplier.cc
+
+stat/libosl_la-twoDimensionalStatistics.lo: stat/twoDimensionalStatistics.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stat/libosl_la-twoDimensionalStatistics.lo -MD -MP -MF "stat/$(DEPDIR)/libosl_la-twoDimensionalStatistics.Tpo" -c -o stat/libosl_la-twoDimensionalStatistics.lo `test -f 'stat/twoDimensionalStatistics.cc' || echo '$(srcdir)/'`stat/twoDimensionalStatistics.cc; \
+	then mv -f "stat/$(DEPDIR)/libosl_la-twoDimensionalStatistics.Tpo" "stat/$(DEPDIR)/libosl_la-twoDimensionalStatistics.Plo"; else rm -f "stat/$(DEPDIR)/libosl_la-twoDimensionalStatistics.Tpo"; exit 1; fi
+#	source='stat/twoDimensionalStatistics.cc' object='stat/libosl_la-twoDimensionalStatistics.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stat/libosl_la-twoDimensionalStatistics.lo `test -f 'stat/twoDimensionalStatistics.cc' || echo '$(srcdir)/'`stat/twoDimensionalStatistics.cc
+
+state/libosl_la-evalHashEffectState.lo: state/evalHashEffectState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT state/libosl_la-evalHashEffectState.lo -MD -MP -MF "state/$(DEPDIR)/libosl_la-evalHashEffectState.Tpo" -c -o state/libosl_la-evalHashEffectState.lo `test -f 'state/evalHashEffectState.cc' || echo '$(srcdir)/'`state/evalHashEffectState.cc; \
+	then mv -f "state/$(DEPDIR)/libosl_la-evalHashEffectState.Tpo" "state/$(DEPDIR)/libosl_la-evalHashEffectState.Plo"; else rm -f "state/$(DEPDIR)/libosl_la-evalHashEffectState.Tpo"; exit 1; fi
+#	source='state/evalHashEffectState.cc' object='state/libosl_la-evalHashEffectState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o state/libosl_la-evalHashEffectState.lo `test -f 'state/evalHashEffectState.cc' || echo '$(srcdir)/'`state/evalHashEffectState.cc
+
+state/libosl_la-hashEffectState.lo: state/hashEffectState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT state/libosl_la-hashEffectState.lo -MD -MP -MF "state/$(DEPDIR)/libosl_la-hashEffectState.Tpo" -c -o state/libosl_la-hashEffectState.lo `test -f 'state/hashEffectState.cc' || echo '$(srcdir)/'`state/hashEffectState.cc; \
+	then mv -f "state/$(DEPDIR)/libosl_la-hashEffectState.Tpo" "state/$(DEPDIR)/libosl_la-hashEffectState.Plo"; else rm -f "state/$(DEPDIR)/libosl_la-hashEffectState.Tpo"; exit 1; fi
+#	source='state/hashEffectState.cc' object='state/libosl_la-hashEffectState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o state/libosl_la-hashEffectState.lo `test -f 'state/hashEffectState.cc' || echo '$(srcdir)/'`state/hashEffectState.cc
+
+state/libosl_la-numEffectState.lo: state/numEffectState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT state/libosl_la-numEffectState.lo -MD -MP -MF "state/$(DEPDIR)/libosl_la-numEffectState.Tpo" -c -o state/libosl_la-numEffectState.lo `test -f 'state/numEffectState.cc' || echo '$(srcdir)/'`state/numEffectState.cc; \
+	then mv -f "state/$(DEPDIR)/libosl_la-numEffectState.Tpo" "state/$(DEPDIR)/libosl_la-numEffectState.Plo"; else rm -f "state/$(DEPDIR)/libosl_la-numEffectState.Tpo"; exit 1; fi
+#	source='state/numEffectState.cc' object='state/libosl_la-numEffectState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o state/libosl_la-numEffectState.lo `test -f 'state/numEffectState.cc' || echo '$(srcdir)/'`state/numEffectState.cc
+
+state/libosl_la-pawnMaskState.lo: state/pawnMaskState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT state/libosl_la-pawnMaskState.lo -MD -MP -MF "state/$(DEPDIR)/libosl_la-pawnMaskState.Tpo" -c -o state/libosl_la-pawnMaskState.lo `test -f 'state/pawnMaskState.cc' || echo '$(srcdir)/'`state/pawnMaskState.cc; \
+	then mv -f "state/$(DEPDIR)/libosl_la-pawnMaskState.Tpo" "state/$(DEPDIR)/libosl_la-pawnMaskState.Plo"; else rm -f "state/$(DEPDIR)/libosl_la-pawnMaskState.Tpo"; exit 1; fi
+#	source='state/pawnMaskState.cc' object='state/libosl_la-pawnMaskState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o state/libosl_la-pawnMaskState.lo `test -f 'state/pawnMaskState.cc' || echo '$(srcdir)/'`state/pawnMaskState.cc
+
+state/libosl_la-simpleState.lo: state/simpleState.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT state/libosl_la-simpleState.lo -MD -MP -MF "state/$(DEPDIR)/libosl_la-simpleState.Tpo" -c -o state/libosl_la-simpleState.lo `test -f 'state/simpleState.cc' || echo '$(srcdir)/'`state/simpleState.cc; \
+	then mv -f "state/$(DEPDIR)/libosl_la-simpleState.Tpo" "state/$(DEPDIR)/libosl_la-simpleState.Plo"; else rm -f "state/$(DEPDIR)/libosl_la-simpleState.Tpo"; exit 1; fi
+#	source='state/simpleState.cc' object='state/libosl_la-simpleState.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o state/libosl_la-simpleState.lo `test -f 'state/simpleState.cc' || echo '$(srcdir)/'`state/simpleState.cc
+
+stl/libosl_la-pool_allocator.lo: stl/pool_allocator.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT stl/libosl_la-pool_allocator.lo -MD -MP -MF "stl/$(DEPDIR)/libosl_la-pool_allocator.Tpo" -c -o stl/libosl_la-pool_allocator.lo `test -f 'stl/pool_allocator.cc' || echo '$(srcdir)/'`stl/pool_allocator.cc; \
+	then mv -f "stl/$(DEPDIR)/libosl_la-pool_allocator.Tpo" "stl/$(DEPDIR)/libosl_la-pool_allocator.Plo"; else rm -f "stl/$(DEPDIR)/libosl_la-pool_allocator.Tpo"; exit 1; fi
+#	source='stl/pool_allocator.cc' object='stl/libosl_la-pool_allocator.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o stl/libosl_la-pool_allocator.lo `test -f 'stl/pool_allocator.cc' || echo '$(srcdir)/'`stl/pool_allocator.cc
+
+threatmate/libosl_la-kfendPredictor.lo: threatmate/kfendPredictor.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT threatmate/libosl_la-kfendPredictor.lo -MD -MP -MF "threatmate/$(DEPDIR)/libosl_la-kfendPredictor.Tpo" -c -o threatmate/libosl_la-kfendPredictor.lo `test -f 'threatmate/kfendPredictor.cc' || echo '$(srcdir)/'`threatmate/kfendPredictor.cc; \
+	then mv -f "threatmate/$(DEPDIR)/libosl_la-kfendPredictor.Tpo" "threatmate/$(DEPDIR)/libosl_la-kfendPredictor.Plo"; else rm -f "threatmate/$(DEPDIR)/libosl_la-kfendPredictor.Tpo"; exit 1; fi
+#	source='threatmate/kfendPredictor.cc' object='threatmate/libosl_la-kfendPredictor.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o threatmate/libosl_la-kfendPredictor.lo `test -f 'threatmate/kfendPredictor.cc' || echo '$(srcdir)/'`threatmate/kfendPredictor.cc
+
+threatmate/libosl_la-richPredictor.lo: threatmate/richPredictor.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -MT threatmate/libosl_la-richPredictor.lo -MD -MP -MF "threatmate/$(DEPDIR)/libosl_la-richPredictor.Tpo" -c -o threatmate/libosl_la-richPredictor.lo `test -f 'threatmate/richPredictor.cc' || echo '$(srcdir)/'`threatmate/richPredictor.cc; \
+	then mv -f "threatmate/$(DEPDIR)/libosl_la-richPredictor.Tpo" "threatmate/$(DEPDIR)/libosl_la-richPredictor.Plo"; else rm -f "threatmate/$(DEPDIR)/libosl_la-richPredictor.Tpo"; exit 1; fi
+#	source='threatmate/richPredictor.cc' object='threatmate/libosl_la-richPredictor.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libosl_la_CXXFLAGS) $(CXXFLAGS) -c -o threatmate/libosl_la-richPredictor.lo `test -f 'threatmate/richPredictor.cc' || echo '$(srcdir)/'`threatmate/richPredictor.cc
+
+third_party/tcmalloc/libtcmalloc_la-internal_logging.lo: third_party/tcmalloc/internal_logging.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-internal_logging.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-internal_logging.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-internal_logging.lo `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-internal_logging.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-internal_logging.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-internal_logging.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/internal_logging.cc' object='third_party/tcmalloc/libtcmalloc_la-internal_logging.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-internal_logging.lo `test -f 'third_party/tcmalloc/internal_logging.cc' || echo '$(srcdir)/'`third_party/tcmalloc/internal_logging.cc
+
+third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo: third_party/tcmalloc/malloc_hook.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_hook.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_hook.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_hook.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_hook.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_hook.cc' object='third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-malloc_hook.lo `test -f 'third_party/tcmalloc/malloc_hook.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_hook.cc
+
+third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo: third_party/tcmalloc/tcmalloc.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-tcmalloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-tcmalloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-tcmalloc.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-tcmalloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/tcmalloc.cc' object='third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-tcmalloc.lo `test -f 'third_party/tcmalloc/tcmalloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/tcmalloc.cc
+
+third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo: third_party/tcmalloc/malloc_extension.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_extension.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_extension.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_extension.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-malloc_extension.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/malloc_extension.cc' object='third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-malloc_extension.lo `test -f 'third_party/tcmalloc/malloc_extension.cc' || echo '$(srcdir)/'`third_party/tcmalloc/malloc_extension.cc
+
+third_party/tcmalloc/libtcmalloc_la-system-alloc.lo: third_party/tcmalloc/system-alloc.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-system-alloc.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-system-alloc.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-system-alloc.lo `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-system-alloc.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-system-alloc.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-system-alloc.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/system-alloc.cc' object='third_party/tcmalloc/libtcmalloc_la-system-alloc.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-system-alloc.lo `test -f 'third_party/tcmalloc/system-alloc.cc' || echo '$(srcdir)/'`third_party/tcmalloc/system-alloc.cc
+
+third_party/tcmalloc/libtcmalloc_la-stacktrace.lo: third_party/tcmalloc/stacktrace.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -MT third_party/tcmalloc/libtcmalloc_la-stacktrace.lo -MD -MP -MF "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-stacktrace.Tpo" -c -o third_party/tcmalloc/libtcmalloc_la-stacktrace.lo `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc; \
+	then mv -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-stacktrace.Tpo" "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-stacktrace.Plo"; else rm -f "third_party/tcmalloc/$(DEPDIR)/libtcmalloc_la-stacktrace.Tpo"; exit 1; fi
+#	source='third_party/tcmalloc/stacktrace.cc' object='third_party/tcmalloc/libtcmalloc_la-stacktrace.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtcmalloc_la_CXXFLAGS) $(CXXFLAGS) -c -o third_party/tcmalloc/libtcmalloc_la-stacktrace.lo `test -f 'third_party/tcmalloc/stacktrace.cc' || echo '$(srcdir)/'`third_party/tcmalloc/stacktrace.cc
+
+mostlyclean-libtool:
+	-rm -f *.lo
+
+clean-libtool:
+	-rm -rf .libs _libs
+	-rm -rf apply_move/.libs apply_move/_libs
+	-rm -rf brinkmate/.libs brinkmate/_libs
+	-rm -rf category/.libs category/_libs
+	-rm -rf category/analyzer/.libs category/analyzer/_libs
+	-rm -rf checkmate/.libs checkmate/_libs
+	-rm -rf checkmate/analyzer/.libs checkmate/analyzer/_libs
+	-rm -rf container/.libs container/_libs
+	-rm -rf effect/.libs effect/_libs
+	-rm -rf effect_util/.libs effect_util/_libs
+	-rm -rf enter_king/.libs enter_king/_libs
+	-rm -rf eval/.libs eval/_libs
+	-rm -rf eval/endgame/.libs eval/endgame/_libs
+	-rm -rf eval/ppair/.libs eval/ppair/_libs
+	-rm -rf game_playing/.libs game_playing/_libs
+	-rm -rf hash/.libs hash/_libs
+	-rm -rf misc/.libs misc/_libs
+	-rm -rf move_classifier/.libs move_classifier/_libs
+	-rm -rf move_generator/.libs move_generator/_libs
+	-rm -rf ntesuki/.libs ntesuki/_libs
+	-rm -rf progress/.libs progress/_libs
+	-rm -rf record/.libs record/_libs
+	-rm -rf record/opening/.libs record/opening/_libs
+	-rm -rf search/.libs search/_libs
+	-rm -rf search/analyzer/.libs search/analyzer/_libs
+	-rm -rf stat/.libs stat/_libs
+	-rm -rf state/.libs state/_libs
+	-rm -rf stl/.libs stl/_libs
+	-rm -rf third_party/tcmalloc/.libs third_party/tcmalloc/_libs
+	-rm -rf threatmate/.libs threatmate/_libs
+
+distclean-libtool:
+	-rm -f libtool
 uninstall-info-am:
 install-nobase_includeHEADERS: $(nobase_include_HEADERS)
 	@$(NORMAL_INSTALL)
@@ -2542,7 +4610,7 @@ distdir: $(DISTFILES)
 	done
 check-am: all-am
 check: check-am
-all-am: Makefile $(LIBRARIES) $(HEADERS)
+all-am: Makefile $(LTLIBRARIES) $(HEADERS)
 installdirs:
 	for dir in "$(DESTDIR)$(libdir)" "$(DESTDIR)$(includedir)"; do \
 	  test -z "$$dir" || $(mkdir_p) "$$dir"; \
@@ -2631,13 +4699,14 @@ maintainer-clean-generic:
 	@echo "it deletes files that may require special tools to rebuild."
 clean: clean-am
 
-clean-am: clean-generic clean-libLIBRARIES mostlyclean-am
+clean-am: clean-generic clean-libLTLIBRARIES clean-libtool \
+	mostlyclean-am
 
 distclean: distclean-am
 	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
-	distclean-tags
+	distclean-libtool distclean-tags
 
 dvi: dvi-am
 
@@ -2651,7 +4720,7 @@ info-am:
 
 install-data-am: install-nobase_includeHEADERS
 
-install-exec-am: install-libLIBRARIES
+install-exec-am: install-libLTLIBRARIES
 
 install-info: install-info-am
 
@@ -2666,7 +4735,8 @@ maintainer-clean-am: distclean-am maintainer-clean-generic
 
 mostlyclean: mostlyclean-am
 
-mostlyclean-am: mostlyclean-compile mostlyclean-generic
+mostlyclean-am: mostlyclean-compile mostlyclean-generic \
+	mostlyclean-libtool
 
 pdf: pdf-am
 
@@ -2676,21 +4746,22 @@ ps: ps-am
 
 ps-am:
 
-uninstall-am: uninstall-info-am uninstall-libLIBRARIES \
+uninstall-am: uninstall-info-am uninstall-libLTLIBRARIES \
 	uninstall-nobase_includeHEADERS
 
 .PHONY: CTAGS GTAGS all all-am check check-am clean clean-generic \
-	clean-libLIBRARIES ctags distclean distclean-compile \
-	distclean-generic distclean-tags distdir dvi dvi-am html \
-	html-am info info-am install install-am install-data \
-	install-data-am install-exec install-exec-am install-info \
-	install-info-am install-libLIBRARIES install-man \
+	clean-libLTLIBRARIES clean-libtool ctags distclean \
+	distclean-compile distclean-generic distclean-libtool \
+	distclean-tags distdir dvi dvi-am html html-am info info-am \
+	install install-am install-data install-data-am install-exec \
+	install-exec-am install-info install-info-am \
+	install-libLTLIBRARIES install-man \
 	install-nobase_includeHEADERS install-strip installcheck \
 	installcheck-am installdirs maintainer-clean \
 	maintainer-clean-generic mostlyclean mostlyclean-compile \
-	mostlyclean-generic pdf pdf-am ps ps-am tags uninstall \
-	uninstall-am uninstall-info-am uninstall-libLIBRARIES \
-	uninstall-nobase_includeHEADERS
+	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
+	tags uninstall uninstall-am uninstall-info-am \
+	uninstall-libLTLIBRARIES uninstall-nobase_includeHEADERS
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
