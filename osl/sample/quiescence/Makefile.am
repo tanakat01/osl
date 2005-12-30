@@ -1,4 +1,4 @@
-bin_PROGRAMS = quiescencestat range-vs-nodes
+pkglib_PROGRAMS = quiescencestat range-vs-nodes
 LDADD = $(top_builddir)/lib/libosl.la
 
 quiescencestat_SOURCES = quiescencestat.cc

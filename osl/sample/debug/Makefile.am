@@ -1,4 +1,4 @@
-bin_PROGRAMS = printPdp printPosition printMove printPiece printPtypeO 
+pkglib_PROGRAMS = printPdp printPosition printMove printPiece printPtypeO 
 LDADD = $(top_builddir)/lib/libosl.la
 
 printPdp_SOURCES = printPdp.cc

@@ -1,4 +1,4 @@
-bin_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf
+pkglib_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf
 LDADD = $(top_builddir)/lib/libosl.la
 
 generatorPerf_SOURCES = generatorPerf.cc

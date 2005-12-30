@@ -1,4 +1,4 @@
-bin_PROGRAMS = generate generatorstat make_move
+pkglib_PROGRAMS = generate generatorstat make_move
 LDADD = $(top_builddir)/lib/libosl.la
 
 generate_SOURCES = generate.cc
