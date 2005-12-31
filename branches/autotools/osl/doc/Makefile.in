@@ -298,8 +298,6 @@ dvi-am:
 
 html: html-am
 
-html-am: html-local
-
 info: info-am
 
 info-am:
@@ -334,8 +332,8 @@ uninstall-am: uninstall-htmlDATA uninstall-info-am
 
 .PHONY: all all-am check check-am clean clean-generic clean-libtool \
 	clean-local distclean distclean-generic distclean-libtool \
-	distdir dvi dvi-am html html-am html-local info info-am \
-	install install-am install-data install-data-am install-exec \
+	distdir dvi dvi-am html html-am info info-am install \
+	install-am install-data install-data-am install-exec \
 	install-exec-am install-htmlDATA install-info install-info-am \
 	install-man install-strip installcheck installcheck-am \
 	installdirs maintainer-clean maintainer-clean-generic \
@@ -344,9 +342,12 @@ uninstall-am: uninstall-htmlDATA uninstall-info-am
 	uninstall-info-am
 
 
-html-local: $(nobase_include_HEADERS)
+.PHONY: doxygen
+# An original rule. This is not automatically revoked.
+doxygen:
 	doxygen
 
+# A hook of automake
 clean-local:
 	-rm -f  $(distdir)/doxygen.err
 	-rm -rf $(distdir)/html
