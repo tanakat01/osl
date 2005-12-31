@@ -1,4 +1,5 @@
-lib_LTLIBRARIES = libosl_tcmalloc.la libosl.la  
+lib_LTLIBRARIES    = libosl.la  
+noinst_LTLIBRARIES = libosl_tcmalloc.la
 AM_CXXFLAGS     = -DOSL_HOME=\"$(top_srcdir)\" -D_REENTRANT $(PTHREAD_CFLAGS)
 
 libosl_tcmalloc_la_LIBADD   = $(PTHREAD_LIBS)
@@ -26,8 +27,9 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_spinlock.h
 												
 
-libosl_la_LIBADD   = libosl_tcmalloc.la
+libosl_la_LIBADD   = libosl_tcmalloc.la $(PTHREAD_LIBS)
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include  $(AM_CXXFLAGS) 											
+libosl_la_LDFLAGS  = $(PTHREAD_CFLAGS)
 
 libosl_la_SOURCES = boardTable.cc \
 centering3x3.cc \

@@ -59,5 +59,6 @@ AC_CONFIG_FILES([Makefile
                  sample/opening/Makefile
                  sample/record/Makefile
                  sample/progress/Makefile
-                 sample/quiescence/Makefile])
+                 sample/quiescence/Makefile
+                 doc/Makefile])
 AC_OUTPUT
