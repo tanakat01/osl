@@ -1,1 +1,0 @@
-/usr/share/autoconf-archive/acx_pthread.m4
