@@ -43,9 +43,9 @@ const std::string osl::OslConfig::makeHome()
   return result;
 }
 
-const std::string osl::OslConfig::home()
+const std::string& osl::OslConfig::home()
 {
-  static std::string home_directory = makeHome();
+  static const std::string home_directory = makeHome();
   return home_directory;
 }
 

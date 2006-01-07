@@ -11,7 +11,7 @@ namespace osl
   struct OslConfig
   {
     /** compile時に指定されたディレクトリを返す. まだ実行時の指定はできない */
-    static const std::string home();
+    static const std::string& home();
     static const char * home_c_str();
 
     /** 標準の定跡ファイルを返す */
