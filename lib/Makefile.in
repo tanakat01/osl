@@ -42,10 +42,10 @@ DIST_COMMON = $(nobase_include_HEADERS) $(srcdir)/Makefile.am \
 	$(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/acx_pthread.m4 \
-	$(top_srcdir)/configure.in
+	$(top_srcdir)/acinclude.m4 $(top_srcdir)/configure.in
 am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
-mkinstalldirs = $(SHELL) $(top_srcdir)/config/mkinstalldirs
+mkinstalldirs = $(install_sh) -d
 CONFIG_CLEAN_FILES =
 am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
 am__vpath_adj = case $$p in \
@@ -55,7 +55,7 @@ am__vpath_adj = case $$p in \
 am__strip_dir = `echo $$p | sed -e 's|^.*/||'`;
 am__installdirs = "$(DESTDIR)$(libdir)" "$(DESTDIR)$(includedir)"
 libLTLIBRARIES_INSTALL = $(INSTALL)
-LTLIBRARIES = $(lib_LTLIBRARIES) $(noinst_LTLIBRARIES)
+LTLIBRARIES = $(lib_LTLIBRARIES)
 am__DEPENDENCIES_1 =
 libosl_la_DEPENDENCIES = libosl_tcmalloc.la $(am__DEPENDENCIES_1)
 am__dirstamp = $(am__leading_dot)dirstamp
@@ -417,9 +417,8 @@ sbindir = @sbindir@
 sharedstatedir = @sharedstatedir@
 sysconfdir = @sysconfdir@
 target_alias = @target_alias@
-lib_LTLIBRARIES = libosl.la  
-noinst_LTLIBRARIES = libosl_tcmalloc.la
-AM_CXXFLAGS = -DOSL_HOME=\"$(top_srcdir)\" -D_REENTRANT $(PTHREAD_CFLAGS)
+lib_LTLIBRARIES = libosl.la libosl_tcmalloc.la 
+AM_CXXFLAGS = -DOSL_HOME=\"$(datadir)/gpsshogi\" -D_REENTRANT $(PTHREAD_CFLAGS)
 AM_LDFLAGS = $(PTHREAD_CFLAGS)
 libosl_tcmalloc_la_LIBADD = $(PTHREAD_LIBS)
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
@@ -1228,15 +1227,6 @@ clean-libLTLIBRARIES:
 	  echo "rm -f \"$${dir}/so_locations\""; \
 	  rm -f "$${dir}/so_locations"; \
 	done
-
-clean-noinstLTLIBRARIES:
-	-test -z "$(noinst_LTLIBRARIES)" || rm -f $(noinst_LTLIBRARIES)
-	@list='$(noinst_LTLIBRARIES)'; for p in $$list; do \
-	  dir="`echo $$p | sed -e 's|/[^/]*$$||'`"; \
-	  test "$$dir" != "$$p" || dir=.; \
-	  echo "rm -f \"$${dir}/so_locations\""; \
-	  rm -f "$${dir}/so_locations"; \
-	done
 apply_move/$(am__dirstamp):
 	@$(mkdir_p) apply_move
 	@: > apply_move/$(am__dirstamp)
@@ -1930,7 +1920,7 @@ third_party/tcmalloc/libosl_tcmalloc_la-stacktrace.lo:  \
 	third_party/tcmalloc/$(am__dirstamp) \
 	third_party/tcmalloc/$(DEPDIR)/$(am__dirstamp)
 libosl_tcmalloc.la: $(libosl_tcmalloc_la_OBJECTS) $(libosl_tcmalloc_la_DEPENDENCIES) 
-	$(CXXLINK)  $(libosl_tcmalloc_la_LDFLAGS) $(libosl_tcmalloc_la_OBJECTS) $(libosl_tcmalloc_la_LIBADD) $(LIBS)
+	$(CXXLINK) -rpath $(libdir) $(libosl_tcmalloc_la_LDFLAGS) $(libosl_tcmalloc_la_OBJECTS) $(libosl_tcmalloc_la_LIBADD) $(LIBS)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
@@ -4713,7 +4703,7 @@ maintainer-clean-generic:
 clean: clean-am
 
 clean-am: clean-generic clean-libLTLIBRARIES clean-libtool \
-	clean-noinstLTLIBRARIES mostlyclean-am
+	mostlyclean-am
 
 distclean: distclean-am
 	-rm -rf ./$(DEPDIR) apply_move/$(DEPDIR) brinkmate/$(DEPDIR) category/$(DEPDIR) category/analyzer/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) stat/$(DEPDIR) state/$(DEPDIR) stl/$(DEPDIR) third_party/tcmalloc/$(DEPDIR) threatmate/$(DEPDIR)
@@ -4763,12 +4753,12 @@ uninstall-am: uninstall-info-am uninstall-libLTLIBRARIES \
 	uninstall-nobase_includeHEADERS
 
 .PHONY: CTAGS GTAGS all all-am check check-am clean clean-generic \
-	clean-libLTLIBRARIES clean-libtool clean-noinstLTLIBRARIES \
-	ctags distclean distclean-compile distclean-generic \
-	distclean-libtool distclean-tags distdir dvi dvi-am html \
-	html-am info info-am install install-am install-data \
-	install-data-am install-exec install-exec-am install-info \
-	install-info-am install-libLTLIBRARIES install-man \
+	clean-libLTLIBRARIES clean-libtool ctags distclean \
+	distclean-compile distclean-generic distclean-libtool \
+	distclean-tags distdir dvi dvi-am html html-am info info-am \
+	install install-am install-data install-data-am install-exec \
+	install-exec-am install-info install-info-am \
+	install-libLTLIBRARIES install-man \
 	install-nobase_includeHEADERS install-strip installcheck \
 	installcheck-am installdirs maintainer-clean \
 	maintainer-clean-generic mostlyclean mostlyclean-compile \
