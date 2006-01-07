@@ -1,5 +1,4 @@
-lib_LTLIBRARIES    = libosl.la  
-noinst_LTLIBRARIES = libosl_tcmalloc.la
+lib_LTLIBRARIES    = libosl.la libosl_tcmalloc.la 
 AM_CXXFLAGS     = -DOSL_HOME=\"$(datadir)/gpsshogi\" -D_REENTRANT $(PTHREAD_CFLAGS)
 AM_LDFLAGS      = $(PTHREAD_CFLAGS)
 
