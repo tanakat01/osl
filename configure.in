@@ -18,6 +18,11 @@ AC_PROG_LN_S
 # libtool
 AC_PROG_LIBTOOL
 
+
+# Preprocessor variables
+AC_DEFINE([OSL_HOME], ["/usr/share/@PACKAGE@"], [OSL_HOME directory to read configuration files.])
+AC_DEFINE([_REENTRANT])
+
 # Checks for libraries.
 # FIXME: Replace `main' with a function in `-lcppunit':
 #AC_CHECK_LIB([cppunit], [main])
