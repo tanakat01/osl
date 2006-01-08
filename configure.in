@@ -18,18 +18,22 @@ AC_PROG_LN_S
 # libtool
 AC_PROG_LIBTOOL
 
+AC_CXX_NAMESPACES
 
 # Preprocessor variables
+AC_DEFINE([GPSSHOGI_HOME], ["/usr/share/gpsshogi"], [GPSSHOGI_HOME directory to read configuration files.])
 AC_DEFINE([OSL_HOME], ["/usr/share/@PACKAGE@"], [OSL_HOME directory to read configuration files.])
 AC_DEFINE([_REENTRANT])
 
 # Checks for libraries.
 # FIXME: Replace `main' with a function in `-lcppunit':
 #AC_CHECK_LIB([cppunit], [main])
-# FIXME: Replace `main' with a function in `-lm':
 AC_CHECK_LIB([m], [main])
-# FIXME: Replace `main' with a function in `-lboost_thread':
-AC_CHECK_LIB([boost_thread], [main])
+
+AX_BOOST_FILESYSTEM
+AX_BOOST_THREAD
+LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB -l$BOOST_THREAD_LIB"
+ACX_PTHREAD
 
 # Checks for header files.
 AC_HEADER_STDC
@@ -52,8 +56,6 @@ AC_FUNC_REALLOC
 AC_TYPE_SIGNAL
 AC_FUNC_STAT
 AC_CHECK_FUNCS([alarm floor getpagesize gettimeofday memset munmap setenv sqrt])
-
-ACX_PTHREAD
 
 AC_CONFIG_FILES([Makefile
                  lib/Makefile
