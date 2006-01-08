@@ -19747,6 +19747,18 @@ LIBTOOL='$(SHELL) $(top_builddir)/libtool'
 
 
 
+
+# Preprocessor variables
+
+cat >>confdefs.h <<\_ACEOF
+#define OSL_HOME "/usr/share/@PACKAGE@"
+_ACEOF
+
+cat >>confdefs.h <<\_ACEOF
+#define _REENTRANT 1
+_ACEOF
+
+
 # Checks for libraries.
 # FIXME: Replace `main' with a function in `-lcppunit':
 #AC_CHECK_LIB([cppunit], [main])

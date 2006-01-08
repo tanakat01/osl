@@ -13,6 +13,7 @@
 # PARTICULAR PURPOSE.
 
 @SET_MAKE@
+
 srcdir = @srcdir@
 top_srcdir = @top_srcdir@
 VPATH = @srcdir@
@@ -58,6 +59,15 @@ RECURSIVE_TARGETS = all-recursive check-recursive dvi-recursive \
 	install-recursive installcheck-recursive installdirs-recursive \
 	pdf-recursive ps-recursive uninstall-info-recursive \
 	uninstall-recursive
+am__vpath_adj_setup = srcdirstrip=`echo "$(srcdir)" | sed 's|.|.|g'`;
+am__vpath_adj = case $$p in \
+    $(srcdir)/*) f=`echo "$$p" | sed "s|^$$srcdirstrip/||"`;; \
+    *) f=$$p;; \
+  esac;
+am__strip_dir = `echo $$p | sed -e 's|^.*/||'`;
+am__installdirs = "$(DESTDIR)$(pkgdatadir)"
+nobase_pkgdataDATA_INSTALL = $(install_sh_DATA)
+DATA = $(nobase_pkgdata_DATA)
 ETAGS = etags
 CTAGS = ctags
 DIST_SUBDIRS = $(SUBDIRS)
@@ -174,6 +184,70 @@ sysconfdir = @sysconfdir@
 target_alias = @target_alias@
 ACLOCAL_AMFLAGS = -I config
 SUBDIRS = . lib sample doc
+EXTRA_DIST = data
+nobase_pkgdata_DATA = data/bigram/attack.txt \
+data/bigram/defense.txt \
+data/bigram/prev-prev.txt \
+data/bigram/prev.txt   \
+data/category/AddEffect!.txt \
+data/category/AddEffect.txt \
+data/category/AddEffectToLastEffect.txt \
+data/category/AddSupport.txt \
+data/category/AnchorPawn.txt \
+data/category/AntiPawnPromotion!.txt \
+data/category/AntiPromotion.txt \
+data/category/Capture-BISHOP.txt \
+data/category/Capture-GOLD.txt \
+data/category/Capture-KNIGHT.txt \
+data/category/Capture-LANCE.txt \
+data/category/Capture-PAWN.txt \
+data/category/Capture-ROOK.txt \
+data/category/Capture-SILVER.txt \
+data/category/Check.txt \
+data/category/ContinueCapture.txt \
+data/category/DanglingPawn.txt \
+data/category/DirectAttackToKing8.txt \
+data/category/DirectDefenseToKing8.txt \
+data/category/DropAfterOpposingPawn.txt \
+data/category/EnoughEffectCheck.txt \
+data/category/EnteringKing.txt \
+data/category/Escape!.txt \
+data/category/Escape-BISHOP.txt \
+data/category/Escape-GOLD.txt \
+data/category/Escape-KNIGHT.txt \
+data/category/Escape-LANCE.txt \
+data/category/Escape-PAWN.txt \
+data/category/Escape-ROOK.txt \
+data/category/Escape-SILVER.txt \
+data/category/ForwardPawnWithRookSupport.txt \
+data/category/GambitPawn.txt \
+data/category/JoiningKnights.txt \
+data/category/JoiningPawns.txt \
+data/category/KingEscape.txt \
+data/category/KnightDoubleAttack.txt \
+data/category/KnightToAttack.txt \
+data/category/LureGoldDiagonally.txt \
+data/category/MoveSaGWithPawn.txt \
+data/category/OpenAttack.txt \
+data/category/PawnBeforePawn.txt \
+data/category/PawnOnLance.txt \
+data/category/PawnStopBishopEffect.txt \
+data/category/PrepareForkGold.txt \
+data/category/PrepareRookPromotion.txt \
+data/category/Promote.txt \
+data/category/PtypePosition.txt \
+data/category/RookAddLanceSupport.txt \
+data/category/RookAddPawnSupport.txt \
+data/category/SafeDropMajorPiece.txt \
+data/category/SideAttack.txt \
+data/category/SideAttackDrop.txt \
+data/category/SilverHeadOfKnight!.txt \
+data/category/SilverHeadOfKnight.txt \
+data/category/SlowApproach.txt \
+data/category/StabInTheBack.txt \
+data/category/TakeBack.txt \
+data/category/TrapRook.txt 
+
 all: all-recursive
 
 .SUFFIXES:
@@ -220,6 +294,25 @@ clean-libtool:
 distclean-libtool:
 	-rm -f libtool
 uninstall-info-am:
+install-nobase_pkgdataDATA: $(nobase_pkgdata_DATA)
+	@$(NORMAL_INSTALL)
+	test -z "$(pkgdatadir)" || $(mkdir_p) "$(DESTDIR)$(pkgdatadir)"
+	@$(am__vpath_adj_setup) \
+	list='$(nobase_pkgdata_DATA)'; for p in $$list; do \
+	  if test -f "$$p"; then d=; else d="$(srcdir)/"; fi; \
+	  $(am__vpath_adj) \
+	  echo " $(nobase_pkgdataDATA_INSTALL) '$$d$$p' '$(DESTDIR)$(pkgdatadir)/$$f'"; \
+	  $(nobase_pkgdataDATA_INSTALL) "$$d$$p" "$(DESTDIR)$(pkgdatadir)/$$f"; \
+	done
+
+uninstall-nobase_pkgdataDATA:
+	@$(NORMAL_UNINSTALL)
+	@$(am__vpath_adj_setup) \
+	list='$(nobase_pkgdata_DATA)'; for p in $$list; do \
+	  $(am__vpath_adj) \
+	  echo " rm -f '$(DESTDIR)$(pkgdatadir)/$$f'"; \
+	  rm -f "$(DESTDIR)$(pkgdatadir)/$$f"; \
+	done
 
 # This directory's subdirectories are mostly independent; you can cd
 # into them and run `make' without going through this Makefile.
@@ -497,9 +590,12 @@ distcleancheck: distclean
 	       exit 1; } >&2
 check-am: all-am
 check: check-recursive
-all-am: Makefile
+all-am: Makefile $(DATA)
 installdirs: installdirs-recursive
 installdirs-am:
+	for dir in "$(DESTDIR)$(pkgdatadir)"; do \
+	  test -z "$$dir" || $(mkdir_p) "$$dir"; \
+	done
 install: install-recursive
 install-exec: install-exec-recursive
 install-data: install-data-recursive
@@ -544,7 +640,7 @@ info: info-recursive
 
 info-am:
 
-install-data-am:
+install-data-am: install-nobase_pkgdataDATA
 
 install-exec-am:
 
@@ -572,7 +668,7 @@ ps: ps-recursive
 
 ps-am:
 
-uninstall-am: uninstall-info-am
+uninstall-am: uninstall-info-am uninstall-nobase_pkgdataDATA
 
 uninstall-info: uninstall-info-recursive
 
@@ -584,17 +680,19 @@ uninstall-info: uninstall-info-recursive
 	distclean-tags distcleancheck distdir distuninstallcheck dvi \
 	dvi-am html html-am info info-am install install-am \
 	install-data install-data-am install-exec install-exec-am \
-	install-info install-info-am install-man install-strip \
-	installcheck installcheck-am installdirs installdirs-am \
-	maintainer-clean maintainer-clean-generic \
-	maintainer-clean-recursive mostlyclean mostlyclean-generic \
-	mostlyclean-libtool mostlyclean-recursive pdf pdf-am ps ps-am \
-	tags tags-recursive uninstall uninstall-am uninstall-info-am
+	install-info install-info-am install-man \
+	install-nobase_pkgdataDATA install-strip installcheck \
+	installcheck-am installdirs installdirs-am maintainer-clean \
+	maintainer-clean-generic maintainer-clean-recursive \
+	mostlyclean mostlyclean-generic mostlyclean-libtool \
+	mostlyclean-recursive pdf pdf-am ps ps-am tags tags-recursive \
+	uninstall uninstall-am uninstall-info-am \
+	uninstall-nobase_pkgdataDATA
 
 
 .PHONY: doxygen
 # An original rule. This is not automatically revoked.
-doxygen:
+doxygen :
 	$(MAKE) -C doc doxygen
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.
