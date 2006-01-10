@@ -20,20 +20,18 @@ AC_PROG_LIBTOOL
 
 AC_CXX_NAMESPACES
 
-# Preprocessor variables
-AC_DEFINE([GPSSHOGI_HOME], ["/usr/share/gpsshogi"], [GPSSHOGI_HOME directory to read configuration files.])
-AC_DEFINE([OSL_HOME], ["/usr/share/@PACKAGE@"], [OSL_HOME directory to read configuration files.])
-AC_DEFINE([_REENTRANT])
-
 # Checks for libraries.
+ACX_PTHREAD
+LIBS="$LIBS $PTHREAD_LIBS"
+CXXFLAGS="$CXXFLAGS $PTHREAD_CFLAGS"
+AX_BOOST_THREAD
+LIBS="$LIBS -l$BOOST_THREAD_LIB"
+AX_BOOST_FILESYSTEM
+LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
 # FIXME: Replace `main' with a function in `-lcppunit':
 #AC_CHECK_LIB([cppunit], [main])
 AC_CHECK_LIB([m], [main])
 
-AX_BOOST_FILESYSTEM
-AX_BOOST_THREAD
-LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB -l$BOOST_THREAD_LIB"
-ACX_PTHREAD
 
 # Checks for header files.
 AC_HEADER_STDC

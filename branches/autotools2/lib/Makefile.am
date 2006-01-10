@@ -1,8 +1,6 @@
 lib_LTLIBRARIES    = libosl.la libosl_tcmalloc.la 
-AM_CXXFLAGS     = $(PTHREAD_CFLAGS)
-AM_LDFLAGS      = $(PTHREAD_CFLAGS)
+# AM_LDFLAGS      = $(PTHREAD_CFLAGS)
 
-libosl_tcmalloc_la_LIBADD   = $(PTHREAD_LIBS)
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
 
 libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
@@ -26,8 +24,11 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 												third_party/tcmalloc/internal_spinlock.h
 												
 
-libosl_la_LIBADD   = libosl_tcmalloc.la $(PTHREAD_LIBS)
-libosl_la_CXXFLAGS = -I$(top_srcdir)/include  $(AM_CXXFLAGS) 											
+libosl_la_LIBADD   = libosl_tcmalloc.la
+libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
+										 -DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
+										 -DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
+										 $(AM_CXXFLAGS) 											
 
 libosl_la_SOURCES = boardTable.cc \
 centering3x3.cc \
@@ -83,8 +84,7 @@ category/ptypePosition.cc \
 category/ptypePtypeProbTable.cc \
 category/silver.cc \
 category/standardMoveGenerator.cc \
-category/takeBack.cc \
-checkmate/analyzer/checkTableAnalyzer.cc \
+category/takeBack.cc \ checkmate/analyzer/checkTableAnalyzer.cc \
 checkmate/analyzer/disproofTreeTraverser.cc \
 checkmate/analyzer/proofTreeDepth.cc \
 checkmate/analyzer/proofTreeTraverser.cc \
