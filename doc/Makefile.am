@@ -9,7 +9,7 @@ doxygen :
 
 # A hook of automake
 install-data-local :
-	cp -ar $(srcdir)/html $(htmldir)
+	-cp -pPR $(srcdir)/html $(htmldir)
 
 clean-local :
 	-rm -f  $(distdir)/doxygen.err
