@@ -9,15 +9,69 @@ AC_CONFIG_SRCDIR([lib/centering3x3.cc])
 #AC_CONFIG_HEADER([config.h])
 AM_INIT_AUTOMAKE([subdir-objects])
 
-# Checks for programs.
-AC_PROG_AWK
+#
+# Various compiler options
+#
+
+# default options
+if test -n "${CXXFLAGS}"; then
+  user_set_cxxflags=yes
+fi
 AC_PROG_CXX
+if test X$user_set_cxxflags != Xyes; then
+  CXXFLAGS=""
+fi
+
+# release build
+RELEASE_FLAGS=""
+AC_MSG_CHECKING([whether to enable release build])
+release_default="no"
+AC_ARG_ENABLE(release, [[--enable-release[=no/yes] turn on release build [default=no]]],
+              enable_release=yes, enable_release=no)
+if test "x$enable_release" = "xyes"; then
+  RELEASE_FLAGS="-DNDEBUG -O3 -funroll-loops -funswitch-loops -fpeel-loops" 
+  AC_MSG_RESULT(yes)
+else
+  RELEASE_FLAGS="-g -O2"
+  AC_MSG_RESULT(no)
+fi
+
+# options for OS and CPU
+CPU_FLAGS=""
+case "$host_os" in
+  darwin*)
+    CPU_FLAGS="-D__WORDSIZE=32 -DNEED_EXTRA_TEMPLATE_INSTANTIATION"
+    RELEASE_FLAGS=-O3 -funroll-loops  -funswitch-loops -fpeel-loops \
+    --param large-function-growth=48000 \
+    --param inline-unit-growth=8000 --param max-inline-insns-single=16000
+    ;;
+  *)  
+    ;;
+esac
+case "$host_cpu" in
+  x86_64)
+    CPU_FLAGS = -march=k8 
+    ;;
+  *)
+    ;;
+esac
+
+# As result
+CXXFLAGS="$CXXFLAGS $RELEASE_FLAGS $CPU_FLAGS"
+
+#
+#
+#
+
+# Checks for programs
+AC_PROG_AWK
 AC_PROG_INSTALL
 AC_PROG_LN_S
 
 # libtool
 AC_PROG_LIBTOOL
 
+# required libraries
 AC_CXX_NAMESPACES
 
 # Checks for libraries.
@@ -25,12 +79,18 @@ ACX_PTHREAD
 LIBS="$LIBS $PTHREAD_LIBS"
 CXXFLAGS="$CXXFLAGS $PTHREAD_CFLAGS"
 AX_BOOST_THREAD
+if test -z "$BOOST_THREAD_LIB" ; then
+  AC_MSG_ERROR([The boost_thread library is required.])
+fi
 LIBS="$LIBS -l$BOOST_THREAD_LIB"
 AX_BOOST_FILESYSTEM
+if test -z "$BOOST_FILESYSTEM_LIB" ; then
+  AC_MSG_ERROR([The boost_filesystem library is required.])
+fi
 LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
 # FIXME: Replace `main' with a function in `-lcppunit':
 #AC_CHECK_LIB([cppunit], [main])
-AC_CHECK_LIB([m], [main])
+AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]) ,)
 
 
 # Checks for header files.
