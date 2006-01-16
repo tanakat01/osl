@@ -22,9 +22,7 @@ ax_cv_boost_thread,
 [AC_LANG_SAVE
  AC_LANG_CPLUSPLUS
  CXXFLAGS_SAVE=$CXXFLAGS
-dnl FIXME: need to include a generic way to check for the flag
-dnl to turn on threading support.
- CXXFLAGS="-pthread $CXXFLAGS"
+ dnl NOTE: run acx_pthread first
  AC_COMPILE_IFELSE(AC_LANG_PROGRAM([[#include <boost/thread/thread.hpp>]],
 			           [[boost::thread_group thrds; return 0;]]),
   	           ax_cv_boost_thread=yes, ax_cv_boost_thread=no)
