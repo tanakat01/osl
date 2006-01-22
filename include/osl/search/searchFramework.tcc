@@ -613,16 +613,16 @@ quiescenceValue(int alpha, int beta, int depth)
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
   int result;
-#ifdef DONT_USE_QSEARCH_PROBECUT
-  const bool probecut_suitable = false;
+#ifdef DONT_USE_QSEARCH_PROBCUT
+  const bool probcut_suitable = false;
 #else
   const Position my_king = state().getKingPosition(P);
-  const bool probecut_suitable 
+  const bool probcut_suitable 
     = (! last_move.isNormal()) 
     || (! Neighboring8Direct::hasEffect(state(), last_move.ptypeO(), 
 					last_move.to(), my_king));
 #endif
-  if (probecut_suitable)
+  if (probcut_suitable)
   {
     if (depth >= 8)
       result = qs.template searchProbCut<P>(alpha, beta, eval, last_move);
