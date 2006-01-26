@@ -303,7 +303,7 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
 
 void osl::game_playing::
 SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
-			      const SimpleHashTable *table)
+			      const SimpleHashTable *table, int pawn_value)
 {
   if (! table)
     return;
@@ -311,7 +311,7 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   const SimpleHashRecord *record = table->find(key);
   if (! record)
     return;
-  move.value = record->lowerBound();
+  move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
   const search::SearchMove *sm = record->moves().find(move.move);
   if (! sm || ! sm->record)
     return;
