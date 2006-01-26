@@ -312,8 +312,11 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   if (! record)
     return;
   move.value = record->lowerBound();
+  const search::SearchMove *sm = record->moves().find(move.move);
+  if (! sm || ! sm->record)
+    return;
   search::SearchMoveList pv;
-  TableAnalyzer::makeBestMoveList(record, pv);
+  TableAnalyzer::makeBestMoveList(sm->record, pv);
   for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
   {
     move.moves.push_back(p->getMove());
