@@ -3,6 +3,7 @@
 #include "osl/game_playing/cuiClient.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
+#include "osl/game_playing/moveWithComment.h"
 
 osl::game_playing::
 CuiClient::CuiClient(ComputerPlayer *black, ComputerPlayer *white,
@@ -36,14 +37,14 @@ CuiClient::run()
 	readAndProcessCommand();
       }
       int seconds;
-      Move best_move;
+      MoveWithComment best_move;
       if (! stop_by_outside)
       {
 	best_move = computeMove(seconds);
       }
       else
       {
-	best_move = Move::INVALID();
+	best_move = MoveWithComment(Move::INVALID());
 	logger->writeComment("forced resign");
       }
       processComputerMove(best_move, seconds);

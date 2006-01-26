@@ -19,26 +19,6 @@ namespace osl
   {
     namespace analyzer
     {
-      void makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves)
-      {
-	RecordSet dejavu;
-	while (true)
-	{
-	  if (! record)
-	    break;
-	  const SearchMove best_move = record->bestMove();
-	  if ((! best_move.validMove())
-	      || (dejavu.find(record) != dejavu.end()))
-	    break;
-	  moves.push_front(best_move); // 自玉詰の情報は MOVE_INVALID だが記録する
-	  if (best_move.getMove().isPass())
-	    break;
-	  dejavu.insert(record);
-	  record = best_move.record;
-	}
-	moves.reverse();
-      }
-
       const int INVALID_VALUE = -1; // FIXME: 検出用 とりあえず奇数
       struct MoveEntry 
       {
@@ -129,7 +109,7 @@ TopLevelAnalyzer::showMoves()
     csaShow(os, p->second.best_move);
     os << " ";
     SearchMoveList best_moves;
-    makeBestMoveList(p->second.record, best_moves);
+    TableAnalyzer::makeBestMoveList(p->second.record, best_moves);
     for (SearchMoveList::const_iterator p=best_moves.begin(); 
 	 p!=best_moves.end(); ++p)
     {
@@ -227,6 +207,27 @@ TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
 
   TopLevelAnalyzer helper(key.turn(), &table, num_print_moves, os);
   helper.examineAll(record);
+}
+
+void osl::search::analyzer::
+TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves)
+{
+  RecordSet dejavu;
+  while (true)
+  {
+    if (! record)
+      break;
+    const SearchMove best_move = record->bestMove();
+    if ((! best_move.validMove())
+	|| (dejavu.find(record) != dejavu.end()))
+      break;
+    moves.push_front(best_move); // 自玉詰の情報は MOVE_INVALID だが記録する
+    if (best_move.getMove().isPass())
+      break;
+    dejavu.insert(record);
+    record = best_move.record;
+  }
+  moves.reverse();
 }
 
 /* ------------------------------------------------------------------------- */

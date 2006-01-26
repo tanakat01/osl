@@ -15,10 +15,9 @@ namespace osl
 		CsaLogger *l,
 		std::istream&, std::ostream&);
       ~CsaClient();
-      const Move computeMove(int& consumed);
     private:
       void readAndProcessCommand();
-      void processComputerMove(Move, int seconds);
+      void processComputerMove(const MoveWithComment&, int seconds);
     };
   } // namespace game_playing
 } // namespace osl

@@ -25,7 +25,7 @@ namespace osl
       volatile int *stopFlag() { return &stop_by_outside; }
     protected:
       virtual void readAndProcessCommand()=0;
-      virtual void processComputerMove(Move, int seconds)=0;
+      virtual void processComputerMove(const MoveWithComment&, int seconds)=0;
     };
   } // namespace game_playing
 } // namespace osl
