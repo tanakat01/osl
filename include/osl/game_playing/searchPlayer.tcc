@@ -95,7 +95,11 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
 					config.initial_limit,
 					config.node_limit,
 					misc::RealTime(seconds_for_this_move));
-  fillMoveComment(best_move, state, table());
+  {
+    typedef typename Searcher::eval_t eval_t;
+    const int pawn_value = abs(eval_t::captureValue(newPtypeO(BLACK,PAWN)))/2;
+    fillMoveComment(best_move, state, table(), pawn_value);
+  }
   stop_flag = AlarmSwitch(0);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();

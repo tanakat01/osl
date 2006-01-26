@@ -113,7 +113,7 @@ namespace osl
       const HistoryTable& historyTable() const { return history_table; }
     private:
       void fillMoveComment(MoveWithComment&, const GameState&, 
-			   const search::SimpleHashTable *);
+			   const search::SimpleHashTable *, int pawn_value);
     };
 
   } // namespace game_playing
