@@ -70,7 +70,7 @@ GameManager::load(const char *csa_filename, bool verbose)
       std::cerr << record::csa::show(moves[i]) << "\n"
 		<< "T" << times[i] << "\n";
     if ((! state->state().isValidMove(moves[i]))
-	|| (! pushMove(moves[i], times[i]).isNormal()))
+	|| (! pushMove(MoveWithComment(moves[i]), times[i]).isNormal()))
     {
       std::cerr << "invalid move " << i << " " << moves[i] << "\n";
       break;
@@ -78,30 +78,30 @@ GameManager::load(const char *csa_filename, bool verbose)
   }
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 GameManager::computeMove(int& consumed)
 {
   const Player turn = state->state().getTurn();
   const int time_left = time_keeper.timeLeft(turn);
   CsaStopwatch timer;
-  const Move best_move
+  const MoveWithComment best_move
     = player(turn)->selectBestMove(*state, time_left, byoyomi);
   consumed = timer.read();
   return best_move;
 }
 
 const osl::Sennichite osl::game_playing::
-GameManager::pushMove(Move move, int seconds)
+GameManager::pushMove(const MoveWithComment& move, int seconds)
 {
-  assert(state->state().isValidMove(move));
-  time_keeper.pushMove(move.player(), seconds);
+  assert(state->state().isValidMove(move.move));
+  time_keeper.pushMove(move.move.player(), seconds);
   logger->pushMove(move, seconds);
   logger->showTimeLeft(time_keeper);
-  const Sennichite result = state->pushMove(move);
+  const Sennichite result = state->pushMove(move.move);
   if (player(BLACK))
-    player(BLACK)->pushMove(move);
+    player(BLACK)->pushMove(move.move);
   if (player(WHITE))
-    player(WHITE)->pushMove(move);
+    player(WHITE)->pushMove(move.move);
   return result;
 }
 

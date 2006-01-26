@@ -3,6 +3,7 @@
 #ifndef GAME_PLAYING_COMPUTERPLAYER_H
 #define GAME_PLAYING_COMPUTERPLAYER_H
 
+#include "osl/game_playing/moveWithComment.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <boost/scoped_ptr.hpp>
@@ -31,8 +32,8 @@ namespace osl
       /**
        * @param seconds 残り持ち時間
        */
-      virtual const Move selectBestMove(const GameState&, int seconds,
-					int byoyomi)=0;
+      virtual const MoveWithComment selectBestMove(const GameState&, int seconds,
+						int byoyomi)=0;
 
       /**
        * 相手時間の探索を許可する (GameManager が操作)
@@ -53,7 +54,7 @@ namespace osl
       }
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&, int, int);
+      const MoveWithComment selectBestMove(const GameState&, int, int);
     };
 
     /**
@@ -69,7 +70,7 @@ namespace osl
       ~RandomPlayer();
       void pushMove(Move m);
       void popMove();
-      const Move selectBestMove(const GameState&, int, int);
+      const MoveWithComment selectBestMove(const GameState&, int, int);
     };
 
   } // namespace game_playing
