@@ -15,7 +15,9 @@
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		     CsaLogger *l, std::istream& is, std::ostream& os)
-  : CuiClient(black, white, l, is, os) {
+  : CuiClient(black, white, l, is, os),
+    show_move_with_comment(false)
+{
   setComputerPlayer(WHITE, true);
 }
 
@@ -76,6 +78,12 @@ CsaClient::readAndProcessCommand()
 }
 
 void osl::game_playing::
+CsaClient::setShowMoveWithComment(bool value)
+{
+  show_move_with_comment = value;
+}
+
+void osl::game_playing::
 CsaClient::processComputerMove(const MoveWithComment& selected, 
 			       int my_think_time)
 {
@@ -96,8 +104,18 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     throw EndGame();
   }
 
-  os << record::csa::show(best_move)
-     << std::endl << std::flush;
+  os << record::csa::show(best_move);
+  if (show_move_with_comment)
+  {
+    os << ",'" << selected.value;
+    for (vector<Move>::const_iterator p=selected.moves.begin(); 
+	 p!=selected.moves.end(); ++p)
+    {
+      os << " ";
+      csaShow(os, *p);
+    }    
+  }
+  os << std::endl << std::flush;
 
   assert(isComputer(state->state().getTurn()));
 
