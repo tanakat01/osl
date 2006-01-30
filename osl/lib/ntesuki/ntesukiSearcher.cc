@@ -7,7 +7,7 @@ osl::ntesuki::NtesukiSearcher::
 NtesukiSearcher(State& state,
 		NtesukiMoveGenerator *mg,
 		unsigned int table_limit,
-		volatile bool *stop_flag,
+		volatile int *stop_flag,
 		bool verbose,
 		int maxPass)
   : state(state), mg(mg),
