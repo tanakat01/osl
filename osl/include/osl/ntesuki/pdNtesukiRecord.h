@@ -86,9 +86,23 @@ namespace osl
       movesForSimulation(int pass_left) const;
 
       /**
-       * 証明駒を計算する
+       * 証明駒を計算する.
        */
-      template <osl::Player P>
+      template <Player P>
+      PieceStand
+      calcProofPiecesOr(int pass_left,
+			const NtesukiMove *m,
+			const NumEffectState* state);
+
+      template <Player P>
+      PieceStand
+      calcProofPiecesAnd(int pass_left,
+			 const NumEffectState* state);
+      
+      /**
+       * 証明駒を設定する.
+       */
+      template <Player P>
       void
       setProofPieces(int pass_left,
 		     const PdNtesukiResult& r,
@@ -97,7 +111,7 @@ namespace osl
 		     const PieceStand* ps,
 		     const NumEffectState* state);
       /**
-       * 反証駒を計算する
+       * 反証駒を設定する.
        */
       template <osl::Player P>
       void

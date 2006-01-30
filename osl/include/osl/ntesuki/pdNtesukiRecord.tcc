@@ -332,11 +332,82 @@ DifferentMove
 };
 
 template <osl::Player P>
+osl::PieceStand
+osl::ntesuki::PdNtesukiRecord::
+calcProofPiecesOr(int pass_left,
+		  const osl::ntesuki::NtesukiMove *m,
+		  const osl::NumEffectState* state)
+{
+  ntesuki_assert(turn() == P);
+  PieceStand proof_pieces;
+
+  const PdNtesukiRecord* record_child = m->getRecord();
+  ntesuki_assert(record_child);
+  proof_pieces = record_child->getPDPieces<P>(pass_left);
+
+  if (m->isDrop())
+  {
+    proof_pieces.add(m->ptype());
+  }
+  else if (m->getMove().capturePtype() != PTYPE_EMPTY)
+  {
+    proof_pieces.trySub(unpromote(m->getMove().capturePtype()));
+  }
+  return proof_pieces;
+}
+
+template <osl::Player P>
+osl::PieceStand
+osl::ntesuki::PdNtesukiRecord::
+calcProofPiecesAnd(int pass_left,
+		  const NumEffectState* state)
+{
+  const Player O = PlayerTraits<P>::opponent;
+  ntesuki_assert(turn() != P);
+  PieceStand proof_pieces;
+
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); move_it++)
+  {
+    const PdNtesukiRecord* record_child = move_it->getRecord();
+    if (!record_child)
+    {
+      ntesuki_assert(move_it->isCheck() ||
+		     (0 == pass_left &&
+		      (!move_it->isCheck() || move_it->isNoPromote())));
+      continue;
+    }
+    
+    PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
+    
+    proof_pieces = proof_pieces.max(proof_pieces_child);
+  }
+  
+  /* monopolized pieces */
+  ntesuki_assert(state);
+  
+  if (! effect_util::UnblockableCheck::isMember(O, *state))
+  {
+    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    {
+      const Ptype ptype = PieceStand::order[i];
+      if (!state->hasPieceOnStand(O, ptype))
+      {
+	const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
+	ntesuki_assert(diff >= 0);
+	if (diff) proof_pieces.add(ptype, diff);
+      }
+    }
+  }
+  return proof_pieces;
+}
+
+template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
 setProofPieces(int pass_left,
 	       const PdNtesukiResult& r,
-	       const NtesukiMove *m,
+	       const NtesukiMove *best_move,
 	       const PdNtesukiRecord* d,
 	       const PieceStand* ps,
 	       const NumEffectState* state)
@@ -359,64 +430,15 @@ setProofPieces(int pass_left,
      */
     proof_pieces =after_pass->getPDPieces<P>(pass_left - 1);
   }
-  else if (m)
+  else if (best_move)
   {
-    /* set_proof_tree_OR
-     */
-    ntesuki_assert(turn() == P);
-
-    const PdNtesukiRecord* record_child = m->getRecord();
-    ntesuki_assert(record_child);
-    proof_pieces = record_child->getPDPieces<P>(pass_left);
-
-    if (m->isDrop())
-    {
-      proof_pieces.add(m->ptype());
-    }
-    else if (m->getMove().capturePtype() != PTYPE_EMPTY)
-    {
-      proof_pieces.trySub(unpromote(m->getMove().capturePtype()));
-    }
+    proof_pieces = calcProofPiecesOr<P>(pass_left, best_move, state);
   }
   else
   {
     /* set_proof_tree_AND
      */
-    ntesuki_assert(turn() != P);
-
-    for (NtesukiMoveList::iterator move_it = moves.begin();
-	 move_it != moves.end(); move_it++)
-    {
-      const PdNtesukiRecord* record_child = move_it->getRecord();
-      if (!record_child)
-      {
-	ntesuki_assert(move_it->isCheck() ||
-		       (0 == pass_left &&
-		       (!move_it->isCheck() || move_it->isNoPromote())));
-	continue;
-      }
-
-      PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
-
-      proof_pieces = proof_pieces.max(proof_pieces_child);
-    }
-
-    /* monopolized pieces */
-    ntesuki_assert(state);
-    
-    if (! effect_util::UnblockableCheck::isMember(O, *state))
-    {
-      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
-      {
-	const Ptype ptype = PieceStand::order[i];
-	if (!state->hasPieceOnStand(O, ptype))
-	{
-	  const int diff = state->countPiecesOnStand(P, ptype) - proof_pieces.get(ptype);
-	  ntesuki_assert(diff >= 0);
-	  if (diff) proof_pieces.add(ptype, diff);
-	}
-      }
-    }
+    proof_pieces = calcProofPiecesAnd<P>(pass_left, state);
   }
 
   const PieceStand& my_stand = piece_stand<P>();
@@ -426,7 +448,7 @@ setProofPieces(int pass_left,
 	      << *this
 	      << proof_pieces << "\n";
     if (ps) std::cerr << *ps;
-    else if (m) std::cerr << *m << "\n";
+    else if (best_move) std::cerr << *best_move << "\n";
     else if (state) std::cerr << *state;
     ntesuki_assert(false);
   }
