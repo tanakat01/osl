@@ -27,8 +27,9 @@ using namespace osl::ntesuki;
 
 #define DELAY_CHECK_DEFENSE
 #include "noCheckDefense.h" 
-#define GYAKUOUTE_LIMIT	4
+//#define GYAKUOUTE_LIMIT	4
 #define READ_ATTACK_BACK_LIMIT 1600
+//#define ATTACK_BACK_BACK_GIVE_PIECE
 
 //#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
 //#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
@@ -1375,12 +1376,20 @@ defense(PdNtesukiRecord* record,
 
 	  read_node_limit = node_count + READ_ATTACK_BACK_LIMIT * ratio;
 
+#ifdef ATTACK_BACK_BACK_GIVE_PIECE
+	  
+#endif
+
 	  PdNtesukiRecord::UnVisitLock unVisitLock(record);
 	  TRY_DFPN;
 	  attack<P>(record, NULL, NULL,
 		    INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
 		    pass_left - 1, distance, 0);
 	  CATCH_DFPN;
+
+#ifdef ATTACK_BACK_BACK_GIVE_PIECE
+	  
+#endif
 
 	  read_node_limit = read_node_limit_orig;
 	  RETURN_ON_STOP;
@@ -1728,7 +1737,16 @@ search()
   if (verbose) std::cerr << result << std::endl;
 
   ntesuki_assert(table.isConsistent<attacker>(record, state));
-  if (result.isCheckmateSuccess()) return passLimit;
+  if (result.isCheckmateSuccess())
+  {
+    for (unsigned int i = 0; i <= passLimit; ++i)
+    {
+      if (record->getValue<attacker>(i).isCheckmateSuccess())
+      {
+	return i;
+      }
+    }
+  }
   
   ntesuki_assert(result.isCheckmateFail());
   return NtesukiNotFound;
