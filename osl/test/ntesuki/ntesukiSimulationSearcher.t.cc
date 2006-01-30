@@ -18,7 +18,7 @@ class NtesukiSimulationSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(test0Tesuki1);
   CPPUNIT_TEST(test0Tesuki2);
   CPPUNIT_TEST(test1Tesuki0);
-  CPPUNIT_TEST(test0Tesuki0Fail);
+  //CPPUNIT_TEST(test0Tesuki0Fail);
   //CPPUNIT_TEST(test1Tesuki0Fail);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -38,7 +38,7 @@ extern bool isShortTest;
 
 typedef  NtesukiMoveGenerator movegen_t;
 
-static volatile bool stop_flag = false;
+static volatile int stop_flag = false;
 
 static void compare_simulation(SimpleState& sstate_orig,
 			       SimpleState& sstate,
