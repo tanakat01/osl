@@ -26,6 +26,8 @@ class ProofDisproofPieces : public CppUnit::TestFixture {
   CPPUNIT_TEST(test_disproof0tesuki1);
   CPPUNIT_TEST(test_disproof1tesuki0);
   CPPUNIT_TEST(test_disproof1tesuki1);
+  CPPUNIT_TEST(test_disproof1tesuki1_1);
+  CPPUNIT_TEST(test_disproof1tesuki1_2);
   CPPUNIT_TEST(test_pdp_pieces0);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -42,6 +44,8 @@ public:
   void test_disproof0tesuki1();
   void test_disproof1tesuki0();
   void test_disproof1tesuki1();
+  void test_disproof1tesuki1_1();
+  void test_disproof1tesuki1_2();
 
   void test_pdp_pieces0();
 };
@@ -55,7 +59,7 @@ const size_t READ_LIMIT = 2000000;
 
 typedef  NtesukiMoveGenerator movegen_t;
 
-static volatile bool stop_flag = false;
+static volatile int stop_flag = false;
 
 void ProofDisproofPieces::test_proof0tesuki0()
 {
@@ -578,7 +582,7 @@ void ProofDisproofPieces::test_disproof1tesuki1()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
@@ -589,6 +593,84 @@ void ProofDisproofPieces::test_disproof1tesuki1()
   correct.add(ROOK, 2);
   correct.add(BISHOP, 2);
   correct.add(GOLD,0);
+  correct.add(SILVER,3);
+  correct.add(KNIGHT,4);
+  correct.add(LANCE,4);
+  correct.add(PAWN,16);
+
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+}
+
+void ProofDisproofPieces::test_disproof1tesuki1_1()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  * -OU *  * \n"
+    "P2 *  *  *  *  *  *  * -KI * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU *  *  *  *  *  *  * \n"
+    "P8+KI+GI *  *  *  *  *  *  * \n"
+    "P9+OU+KI *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(1);
+
+  PieceStand correct;
+  correct.add(ROOK, 2);
+  correct.add(BISHOP, 2);
+  correct.add(GOLD,1);
+  correct.add(SILVER,3);
+  correct.add(KNIGHT,4);
+  correct.add(LANCE,4);
+  correct.add(PAWN,16);
+
+
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+}
+
+void ProofDisproofPieces::test_disproof1tesuki1_2()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -KI * \n"
+    "P2 *  *  *  *  *  *  * -OU * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU *  *  *  *  *  *  * \n"
+    "P8+KI+GI *  *  *  *  *  *  * \n"
+    "P9+OU+KI *  *  *  *  *  *  * \n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(1);
+
+  PieceStand correct;
+  correct.add(ROOK, 2);
+  correct.add(BISHOP, 2);
+  correct.add(GOLD,1);
   correct.add(SILVER,3);
   correct.add(KNIGHT,4);
   correct.add(LANCE,4);

@@ -14,16 +14,16 @@
 
 class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(NtesukiSearcherTest);
+#if 0
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test1tesuki0);
 
   CPPUNIT_TEST(testKatagyoku0);
   CPPUNIT_TEST(test0tesuki1);
-#if 0
   CPPUNIT_TEST(testRecognizeAttackBack0);
-  CPPUNIT_TEST(testRecognizeAttackBack1);
 #endif
-
+  CPPUNIT_TEST(testRecognizeAttackBack1);
+#if 0
   CPPUNIT_TEST(test1tesukiTest13);
   CPPUNIT_TEST(test1tesukiTest25);
   CPPUNIT_TEST(test1tesukiTest29);
@@ -32,7 +32,8 @@ class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(test1tesukiTest94);
   CPPUNIT_TEST(test1tesukiTest01);
   CPPUNIT_TEST(test1tesukiTest22);
-
+#endif
+  
 #if 0
   CPPUNIT_TEST(test2tesuki0);
   CPPUNIT_TEST(test2tesuki1);
@@ -69,7 +70,7 @@ const size_t READ_LIMIT = 2000000;
 
 typedef  NtesukiMoveGenerator movegen_t;
 
-volatile bool stop_flag = false;
+volatile int stop_flag = false;
 
 void NtesukiSearcherTest::test0tesuki0()
 {
@@ -219,8 +220,6 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
   SimpleState state = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   NumEffectState nState(state);
-  const HashKey key = HashKey::calcHash(nState).
-    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
 
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
@@ -233,6 +232,8 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
   }
 
   const PdNtesukiTable& table = searcher.getTable();
+  const HashKey key = HashKey::calcHash(state).
+    newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
   const PdNtesukiRecord *record = table.find(key);
   if (record)
   {

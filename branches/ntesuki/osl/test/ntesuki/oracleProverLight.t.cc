@@ -33,7 +33,7 @@ extern bool isShortTest;
 
 typedef  NtesukiMoveGenerator movegen_t;
 
-static volatile bool stop_flag = false;
+static volatile int stop_flag = false;
 
 static void compare_simulation(SimpleState& sstate_orig,
 			       SimpleState& sstate,
