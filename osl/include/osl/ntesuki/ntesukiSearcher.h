@@ -44,7 +44,7 @@ namespace osl
       /** 経過をどこまで表示するか */
       bool verbose;
 
-      volatile bool *stop_flag;
+      volatile int *stop_flag;
       
       PathEncoding path;
       typedef std::vector<Move> moves_t;
@@ -82,7 +82,7 @@ namespace osl
       NtesukiSearcher(State& state,
 		      NtesukiMoveGenerator *mg,
 		      unsigned int table_limit,
-		      volatile bool *stop_flag,
+		      volatile int *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE);
       ~NtesukiSearcher();
