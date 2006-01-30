@@ -27,7 +27,7 @@ PlainMtdfPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<PieceEval,StandardMoveGenerator,
@@ -69,7 +69,7 @@ ProgressMtdfPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
@@ -112,7 +112,7 @@ EachPlayerProgressMtdfPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef MTDF<eval::EachPlayerAttackDefense,StandardMoveGenerator,

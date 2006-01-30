@@ -9,6 +9,7 @@
 #include "osl/ptype.h"
 #include "osl/ptypeTraits.h"
 #include "osl/piece.h"
+#include "osl/pieceStand.h"
 #include "osl/container/pieceMask.h"
 #include "osl/effectContent.h"
 #include "osl/move.h"
@@ -571,6 +572,11 @@ namespace osl
        * from からto に ptypeの持駒を一枚渡した局面を作る.
        */
       const SimpleState emulateHandPiece(Player from, Player to, Ptype ptype) const;
+
+      /**
+       * from からto に stand にある駒を渡した局面を作る.
+       */
+      const SimpleState emulateHandPieceByPieceStand(Player from, Player to, PieceStand stand) const;
     };  
   } // namespace state
   using state::SimpleState;

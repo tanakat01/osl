@@ -588,6 +588,26 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
 }
 
 
+/**
+ * from からto に stand にある駒を渡した局面を作る.
+ */
+const osl::SimpleState
+osl::SimpleState::emulateHandPieceByPieceStand(Player from, Player to, PieceStand stand) const
+{
+  assert(from==alt(to));
+  osl::SimpleState newState;
+#if 0
+  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    assert(hasPieceOnStand(from, ptype));
+    
+  }
+#else
+  abort();
+#endif
+}
+
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {
   assert(st1.isConsistent(false));

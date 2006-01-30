@@ -15,6 +15,7 @@ namespace osl
     class GameState;
     class CsaLogger;
     class ComputerPlayer;
+    class MoveWithComment;
     
     class GameManager
     {
@@ -54,10 +55,10 @@ namespace osl
       /**
        * @param consumed 消費時間を返す
        */
-      const Move computeMove(int& consumed);
+      const MoveWithComment computeMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
-      const Sennichite pushMove(Move, int seconds);
+      const Sennichite pushMove(const MoveWithComment&, int seconds);
       void popMove();
     };
 

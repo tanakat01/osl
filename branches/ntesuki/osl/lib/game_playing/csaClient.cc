@@ -5,6 +5,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
+#include "osl/game_playing/moveWithComment.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/sennichite.h"
@@ -14,7 +15,9 @@
 osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		     CsaLogger *l, std::istream& is, std::ostream& os)
-  : CuiClient(black, white, l, is, os) {
+  : CuiClient(black, white, l, is, os),
+    show_move_with_comment(false)
+{
   setComputerPlayer(WHITE, true);
 }
 
@@ -58,7 +61,7 @@ CsaClient::readAndProcessCommand()
 	logger->writeComment("other illegal move");
       return;
     }
-    const Sennichite result = pushMove(op_move, op_think_time);
+    const Sennichite result = pushMove(MoveWithComment(op_move), op_think_time);
     if (! result.isNormal())
     {
       os << "%SENNICHITE" << std::endl;
@@ -75,8 +78,16 @@ CsaClient::readAndProcessCommand()
 }
 
 void osl::game_playing::
-CsaClient::processComputerMove(Move best_move, int my_think_time)
+CsaClient::setShowMoveWithComment(bool value)
 {
+  show_move_with_comment = value;
+}
+
+void osl::game_playing::
+CsaClient::processComputerMove(const MoveWithComment& selected, 
+			       int my_think_time)
+{
+  const Move best_move = selected.move;
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
   {
@@ -93,23 +104,27 @@ CsaClient::processComputerMove(Move best_move, int my_think_time)
     throw EndGame();
   }
 
-  os << record::csa::show(best_move)
-     << std::endl << std::flush;
+  os << record::csa::show(best_move);
+  if (show_move_with_comment)
+  {
+    os << ",'" << selected.value;
+    for (vector<Move>::const_iterator p=selected.moves.begin(); 
+	 p!=selected.moves.end(); ++p)
+    {
+      os << " ";
+      csaShow(os, *p);
+    }    
+  }
+  os << std::endl << std::flush;
 
   assert(isComputer(state->state().getTurn()));
 
-  const Sennichite result = pushMove(best_move, my_think_time);
+  const Sennichite result = pushMove(selected, my_think_time);
   if (! result.isNormal())
   {
     logger->endByRepetition(result);
     throw EndGame();
   }
-}
-
-const osl::Move osl::game_playing::
-CsaClient::computeMove(int& consumed)
-{
-  return GameManager::computeMove(consumed);
 }
 
 /* ------------------------------------------------------------------------- */

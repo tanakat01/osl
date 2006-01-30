@@ -2,6 +2,7 @@
  */
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/timeKeeper.h"
+#include "osl/game_playing/moveWithComment.h"
 #include "osl/state/simpleState.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
@@ -34,6 +35,20 @@ CsaLogger::pushMove(const Move& move, int seconds)
 {
   csaShow(output, move);
   output << std::endl << "T" << seconds << std::endl << std::flush;
+}
+
+void osl::game_playing::
+CsaLogger::pushMove(const MoveWithComment& move, int seconds)
+{
+  pushMove(move.move, seconds);
+  output << "'* " << move.value;
+  for (vector<Move>::const_iterator p=move.moves.begin(); p!=move.moves.end();
+       ++p)
+  {
+    output << " ";
+    csaShow(output, *p);
+  }
+  output << std::endl << std::flush;
 }
 
 void osl::game_playing::
