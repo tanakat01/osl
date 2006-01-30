@@ -44,8 +44,8 @@ void MtdfPlayerTest::testResign()
 			 "-\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds, 0);
-  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
+  const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
+  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move.move);
 }
 
 void MtdfPlayerTest::testWin()
@@ -65,9 +65,9 @@ void MtdfPlayerTest::testWin()
 			 "+\n").getInitialState());
   const GameState gs(state);
   PlainMtdfPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds, 0);
+  const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
-  CPPUNIT_ASSERT_EQUAL(expected, best_move);
+  CPPUNIT_ASSERT_EQUAL(expected, best_move.move);
 }
 
 void MtdfPlayerTest::testIsReasonableMove()
@@ -118,8 +118,8 @@ void MtdfPlayerTest::testDeclare()
 				 "+\n").getInitialState());
     const GameState gs(state);
     PlainMtdfPlayer player;
-    const Move result = player.selectBestMove(gs, 0, 5);
-    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result);
+    const MoveWithComment result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result.move);
   }
   {
     const NumEffectState state(CsaString(
@@ -136,8 +136,8 @@ void MtdfPlayerTest::testDeclare()
 				 "-\n").getInitialState());
     const GameState gs(state);
     PlainMtdfPlayer player;
-    const Move result = player.selectBestMove(gs, 0, 5);
-    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result);
+    const MoveWithComment result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), result.move);
   }
   // ちょっと足りないシリーズ
   {
@@ -157,8 +157,8 @@ void MtdfPlayerTest::testDeclare()
     const GameState gs(state);
     PlainMtdfPlayer player;
     player.setTableLimit(0, 2000);
-    const Move result = player.selectBestMove(gs, 0, 5);
-    CPPUNIT_ASSERT(Move::DeclareWin() != result);
+    const MoveWithComment result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT(Move::DeclareWin() != result.move);
   }
   {
     const NumEffectState state(CsaString(
@@ -177,8 +177,8 @@ void MtdfPlayerTest::testDeclare()
     const GameState gs(state);
     PlainMtdfPlayer player;
     player.setTableLimit(0, 2000);
-    const Move result = player.selectBestMove(gs, 0, 5);
-    CPPUNIT_ASSERT(Move::DeclareWin() != result);
+    const MoveWithComment result = player.selectBestMove(gs, 0, 5);
+    CPPUNIT_ASSERT(Move::DeclareWin() != result.move);
   }
 }
 

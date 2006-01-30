@@ -47,8 +47,8 @@ namespace osl
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       boost::scoped_ptr<TableStack> table_stack_ptr;
-      class SearchResult;
-      boost::scoped_ptr<SearchResult> search_result_ptr;
+      class KeyOfMove;
+      boost::scoped_ptr<KeyOfMove> key_of_move;
       AlarmSwitch stop_flag;
       HistoryTable history_table;
       bool copy_history_table;
@@ -85,18 +85,18 @@ namespace osl
       /**
        * searchWithSecondsForThisMove を呼び出す
        */
-      const Move selectBestMove(const GameState&, int, int);
+      const MoveWithComment selectBestMove(const GameState&, int, int);
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
       /** @return time consumed in seconds */
       int setUpTable(const GameState&, int draw);
       template <class Searcher>
-      const Move searchWithSecondsForThisMove(const GameState&, Searcher&, int);
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, Searcher&, int);
       template <class Searcher>
       bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
-      virtual const Move searchWithSecondsForThisMove(const GameState&, int)=0;
+      virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, int)=0;
       /**
        * state で有力な手をいくつか選ぶ
        */
@@ -111,6 +111,9 @@ namespace osl
 	copy_history_table = new_value;
       }
       const HistoryTable& historyTable() const { return history_table; }
+    private:
+      void fillMoveComment(MoveWithComment&, const GameState&, 
+			   const search::SimpleHashTable *, int pawn_value);
     };
 
   } // namespace game_playing

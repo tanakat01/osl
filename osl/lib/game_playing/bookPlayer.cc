@@ -36,7 +36,7 @@ BookPlayer::popMove()
   searcher->popMove();
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 BookPlayer::selectBestMove(const GameState& state, int seconds, int byoyomi)
 {
   if (! book->isOutOfBook())
@@ -45,7 +45,7 @@ BookPlayer::selectBestMove(const GameState& state, int seconds, int byoyomi)
     if (best_move.isNormal()
 	&& (! state.isIllegal(best_move)))
     {
-      return best_move;
+      return MoveWithComment(best_move);
     }
   }
   return searcher->selectBestMove(state, seconds, byoyomi);

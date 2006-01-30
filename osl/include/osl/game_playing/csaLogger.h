@@ -16,7 +16,7 @@ namespace osl
   namespace game_playing
   {
     class TimeKeeper;
-    
+    class MoveWithComment;
     /**
      * ´ýÉè¤Îµ­Ï¿
      */
@@ -31,6 +31,7 @@ namespace osl
 		const state::SimpleState& state);
       
       void pushMove(const Move& move, int seconds);
+      void pushMove(const MoveWithComment& move, int seconds);
       void popMove();
       void showTimeLeft(const TimeKeeper&);
       void writeComment(const char *comment);

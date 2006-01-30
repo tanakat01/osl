@@ -16,7 +16,8 @@
 #include <string>
 
 static const int report_do_undo = 2;
-static const int max_threshold = 1600;
+//static const int max_threshold = 1600;
+static const int max_threshold = -1;
 
 osl::brinkmate::
 Searcher::Searcher(Player attack, size_t capacity, int verbose)
@@ -40,7 +41,7 @@ Searcher::search(HashEffectState& state, int depth)
   int t = 100;
   int c = 200;
   int d = 0;
-  int r = 100;
+  int r = 0;
   BrinkmateResult last_result = UNKNOWN;
   int solution_depth = -1;
   try
@@ -52,7 +53,7 @@ Searcher::search(HashEffectState& state, int depth)
 		  << ", checkmate  " << c
 		  << ", defense check  " << d
 		  << ", checkmate-1 " << r << "\n";
-      for (int i=1; i<=depth; i++)
+      for (int i=0; i<=depth; i++)
       {
 	if (verbose)
 	  std::cerr << "depth " << i 

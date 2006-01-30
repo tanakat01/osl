@@ -11,6 +11,8 @@ namespace osl
   namespace search
   {
     class SimpleHashTable;
+    class SimpleHashRecord;
+    class SearchMoveList;
     namespace analyzer
     {
       /**
@@ -48,6 +50,8 @@ namespace osl
 	 * 全て手に +U があることを確認
 	 */
 	void examineUpperBounds(const HashKey& key, int num_print_moves) const;
+
+	static void makeBestMoveList(const SimpleHashRecord *, SearchMoveList&);
       };
     } // namespace analyzer
   } // namespace search

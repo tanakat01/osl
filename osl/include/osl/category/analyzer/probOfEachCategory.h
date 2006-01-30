@@ -42,7 +42,7 @@ namespace osl
 	 * @return match
 	 */
 	template <typename Category>
-	bool analyze(Category)
+	bool analyzeOne(Category)
 	{
 	  if (MinProb<Category>::minProb() > env.limit)
 	    return false;
@@ -61,7 +61,7 @@ namespace osl
 	}
 	bool analyze(NullCategory);
 	template <typename SubCategories>
-	bool analyze(Classify<SubCategories>)
+	bool analyzeOne(Classify<SubCategories>)
 	{
 	  if (MinProb<Classify<SubCategories> >::minProb() > env.limit)
 	    return false;
@@ -89,7 +89,7 @@ template <typename Head, typename Tail>
 void osl::category::analyzer::
 ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
 {
-  const bool match = analyze(Head());
+  const bool match = analyzeOne(Head());
   if (Head::IsKingEscape && match)
     return;		// 王手の時は逃げる手だけ
   analyze(Tail());

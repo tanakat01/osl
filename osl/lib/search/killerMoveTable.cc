@@ -16,7 +16,8 @@ KillerMoveTable::~KillerMoveTable()
 void osl::search::
 KillerMoveTable::clear()
 {
-  killer_moves.fill(Move::INVALID());
+  for (size_t i=0; i<killer_moves.capacity(); ++i)
+    killer_moves[i].clear();
 }
 
 /* ------------------------------------------------------------------------- */

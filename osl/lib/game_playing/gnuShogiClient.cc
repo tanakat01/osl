@@ -4,6 +4,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
+#include "osl/game_playing/moveWithComment.h"
 #include "osl/record/psn.h"
 #include "osl/sennichite.h"
 #include <iostream>
@@ -71,7 +72,7 @@ GnuShogiClient::readAndProcessCommand()
       logger->inputError(line.c_str());
       return;
     }
-    const Sennichite result = pushMove(op_move, op_think_time);
+    const Sennichite result = pushMove(MoveWithComment(op_move), op_think_time);
     if (! result.isNormal())
     {
       if (result == Sennichite::BLACK_LOSE())
@@ -94,8 +95,10 @@ ignore:
 }
 
 void osl::game_playing::
-GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
+GnuShogiClient::processComputerMove(const MoveWithComment& selected, 
+				    int my_think_time)
 {
+  const Move best_move = selected.move;
   const Player turn = state->state().getTurn();
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
@@ -113,7 +116,7 @@ GnuShogiClient::processComputerMove(Move best_move, int my_think_time)
      << "  " << time_keeper.timeLeft(turn) - my_think_time
      << std::endl << std::flush;
 
-  const Sennichite result = pushMove(best_move, my_think_time);
+  const Sennichite result = pushMove(selected, my_think_time);
   if (! result.isNormal())
   {
     if (result == Sennichite::BLACK_LOSE())

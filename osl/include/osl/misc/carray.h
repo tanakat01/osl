@@ -109,7 +109,7 @@ namespace osl
       return elements[i];
     }
 
-    size_t capacity() const { return Capacity; }
+    static size_t capacity() { return Capacity; }
     
     T const& operator[] (size_t i) const
     {

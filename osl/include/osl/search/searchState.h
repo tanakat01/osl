@@ -116,10 +116,7 @@ namespace osl
       void getKillerMoves(MoveVector& moves) const
       {
 	getBigramKillerMoves(moves);	
-	const Move killer_move = killer_moves[curDepth()];
-	if ((! killer_move.isInvalid())
-	    && current_state.isAlmostValidMove<false>(killer_move))
-	  moves.push_back(killer_move);
+	killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
 	return bigram_killers;

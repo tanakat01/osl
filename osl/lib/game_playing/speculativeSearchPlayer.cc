@@ -24,10 +24,10 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
   bool parent_is_verbose;
   volatile bool thread_finished;
   Move predicted_move;
-  Move next_move;
+  MoveWithComment next_move;
   bool verbose;
   // これらはoperator()から書き込む
-  Move *next_move_for_thread;
+  MoveWithComment *next_move_for_thread;
   volatile bool *thread_finished_for_thread;
 
   SpeculativeThread() : player(), parent_is_verbose(false),
@@ -48,13 +48,14 @@ struct osl::game_playing::SpeculativeSearchPlayer::SpeculativeThread
     state->pushMove(predicted_move);
     player->pushMove(predicted_move);
     player->setVerbose(verbose);
-    *next_move_for_thread = Move::INVALID();
+    *next_move_for_thread = MoveWithComment(Move::INVALID());
     *next_move_for_thread = player->selectBestMove(*state, -1, -1); // infinity
     *thread_finished_for_thread = true;
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
     std::cerr << "if " << record::csa::show(predicted_move) 
-	      << " then " << record::csa::show(*next_move_for_thread) << " " << ctime(&now);
+	      << " then " << record::csa::show(next_move_for_thread->move)
+	      << " " << ctime(&now);
 #endif
     if (parent_is_verbose)
       player->recorder().reportCount(std::cerr);
@@ -218,10 +219,11 @@ stopSearchNow()
   return main_player->stopSearchNow();
 }
 
-const osl::Move osl::game_playing::SpeculativeSearchPlayer::
+const osl::game_playing::MoveWithComment
+osl::game_playing::SpeculativeSearchPlayer::
 selectBestMove(const GameState& state, int seconds, int byoyomi)
 {
-  Move result = Move::INVALID();
+  MoveWithComment result = MoveWithComment(Move::INVALID());
   SpeculativeThread *match = 0;
   const Move last_move = state.moveHistory().lastMove();
   if (last_move.isNormal())
@@ -263,7 +265,7 @@ selectBestMove(const GameState& state, int seconds, int byoyomi)
     main_player->swapTable(*match->player);
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
-    std::cerr << "returned " << record::csa::show(result) 
+    std::cerr << "returned " << record::csa::show(result.move) 
 	      << " " << ctime(&now);
 #endif
   }
