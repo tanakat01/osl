@@ -72,7 +72,7 @@ namespace osl
       {
       }
       template <Player P>
-      int search(eval_t ev, Move last_move,
+      int search(eval_t const& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
@@ -82,7 +82,7 @@ namespace osl
 				 base_t::winThreshold(P), 
 				 ev, last_move);
       }
-      int search(Player P, eval_t ev, Move last_move,
+      int search(Player P, eval_t const& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	if (P == BLACK)
@@ -91,7 +91,7 @@ namespace osl
 	  return search<WHITE>(ev, last_move, depth);
       }
       template <Player P>
-      int searchIteratively(eval_t ev, Move last_move,
+      int searchIteratively(eval_t const& ev, Move last_move,
 			    int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
@@ -100,7 +100,7 @@ namespace osl
 				    base_t::winThreshold(P), 
 				    ev, last_move, depth);
       }
-      int searchIteratively(Player P, eval_t ev, Move last_move,
+      int searchIteratively(Player P, eval_t const& ev, Move last_move,
 			    int depth=QSearchTraits::MaxDepth)
       {
 	if (P == BLACK)
@@ -110,7 +110,7 @@ namespace osl
       }
 
       template <Player P>
-      int searchIteratively(int alpha, int beta, eval_t ev, Move last_move,
+      int searchIteratively(int alpha, int beta, eval_t const& ev, Move last_move,
 			    int depth)
       {
 	assert(depth >= 2);
@@ -123,21 +123,21 @@ namespace osl
 	return result;
       }
       template <Player P>
-      int search(int alpha, int beta, eval_t ev, Move last_move,
+      int search(int alpha, int beta, eval_t const& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	max_depth = depth;
 	return searchInternal<P>(alpha, beta, ev, last_move);
       }
-      int search(Player P, int alpha, int beta, eval_t ev, Move last_move, int depth){
+      int search(Player P, int alpha, int beta, eval_t const& ev, Move last_move, int depth){
 	if (P == BLACK)
 	  return search<BLACK>(alpha, beta, ev, last_move, depth);
 	else
 	  return search<WHITE>(alpha, beta, ev, last_move, depth);
       }
       template <Player P>
-      int searchProbCut(int alpha, int beta, eval_t ev, Move last_move);
-      int searchProbCut(Player P, int alpha, int beta, eval_t ev, Move last_move)
+      int searchProbCut(int alpha, int beta, eval_t const& ev, Move last_move);
+      int searchProbCut(Player P, int alpha, int beta, eval_t const& ev, Move last_move)
       {
 	if (P == BLACK)
 	  return searchProbCut<BLACK>(alpha, beta, ev, last_move);
@@ -146,12 +146,12 @@ namespace osl
       }
 
       template <Player P>
-      int searchInternal(int alpha, int beta, eval_t ev, Move last_move,
+      int searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
 			 int additional_depth=0);
     private:
       template <Player P, bool has_record> inline
       int searchMain(QuiescenceRecord *record, 
-		     int alpha, int beta, eval_t ev, Move last_move,
+		     int alpha, int beta, eval_t const& ev, Move last_move,
 		     int additional_depth);
       template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
@@ -163,13 +163,13 @@ namespace osl
       template <Player P, Ptype PTYPE, bool has_record>
       bool examineCapture(QuiescenceRecord *record,
 			  int& curVal, MoveVector& working, int& alpha, 
-			  int beta, eval_t ev, Piece last_piece,
+			  int beta, eval_t const& ev, Piece last_piece,
 			  int additional_depth);
       template <Player P, bool has_record>
-      int staticValue(eval_t ev, int alpha, QuiescenceRecord *record);
+      int staticValue(eval_t const& ev, int alpha, QuiescenceRecord *record);
       template <Player P>
-      int passValue(int alpha, int beta, eval_t ev);
-      int currentValueWithLastThreat(eval_t ev, Piece last_move_piece);
+      int passValue(int alpha, int beta, eval_t const& ev);
+      int currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece);
     public:
       /**
        * @return cut できるか
@@ -179,7 +179,7 @@ namespace osl
       template <Player P, bool has_record, bool has_dont_capture, MoveType move_type>
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
 			const Move *first, const Move *last, 
-			int& alpha, int beta, eval_t ev,
+			int& alpha, int beta, eval_t const& ev,
 			int additional_depth,
 			Position dont_capture=Position::STAND());
       /**
@@ -189,11 +189,11 @@ namespace osl
        * @param attack_piece last_move が王手回避の時に王手をかけていた駒
        */
       template <Player P>
-      int takeBackValue(int alpha, int beta, eval_t ev, Move last_move,
+      int takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move,
 			Piece last_attack_piece=Piece::EMPTY());
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
-			   int& cur_val, int& alpha, int beta, eval_t ev,
+			   int& cur_val, int& alpha, int beta, eval_t const& ev,
 			   Piece king_attack_piece=Piece::EMPTY());
 
       /**
@@ -207,7 +207,7 @@ namespace osl
       bool examineTakeBack2(const MoveVector& moves,
 			    QuiescenceThreat& threat2, 
 			    QuiescenceThreat& threat1,
-			    int beta, int beta2, eval_t ev);
+			    int beta, int beta2, eval_t const& ev);
       /** 末端の取り返し用.
        * 各取れる駒毎に指手を生成して examineTakeBack2 を呼ぶ
        */
@@ -215,26 +215,26 @@ namespace osl
       bool generateAndExamineTakeBack2(MoveVector& moves, 
 				       QuiescenceThreat& threat2, 
 				       QuiescenceThreat& threat1, 
-				       int beta1, int beta2, eval_t ev);
+				       int beta1, int beta2, eval_t const& ev);
 
       /**
        * last_move が逃げる手で、逃げた先の取り返し、または追撃の価値を判定
        */
       template <Player P>
-      int takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move);
+      int takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move);
 
       template <Player P>
-      int staticValueWithThreat(eval_t ev, int alpha, 
+      int staticValueWithThreat(eval_t const& ev, int alpha, 
 				QuiescenceThreat& threat1, 
 				QuiescenceThreat& threat2);
       template <Player P>
-      int staticValueWithThreat(eval_t ev)
+      int staticValueWithThreat(eval_t const& ev)
       {
 	QuiescenceThreat t1, t2;
 	return staticValueWithThreat<P>(ev, base_t::winThreshold(alt(P)), 
 					t1, t2);
       }
-      int staticValueWithThreat(eval_t ev)
+      int staticValueWithThreat(eval_t const& ev)
       {
 	if (state.state().getTurn() == BLACK)
 	  return staticValueWithThreat<BLACK>(ev);
