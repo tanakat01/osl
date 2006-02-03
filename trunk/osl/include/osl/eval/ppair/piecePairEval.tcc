@@ -51,16 +51,39 @@ PiecePairEvalTableBase<Table>::setUp()
 template <class Table>
 int osl::eval::ppair::PiecePairEvalTableBase<Table>::
 adjustPairs(const SimpleState& state,
+	    unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      // 以下は target==old_index で1回以上(駒台)マッチ
+      diff += Table::Table.valueOf(target, new_index);
+    }
+  }
+  diff += Table::Table.valueOf(new_index, new_index);
+  return diff;
+}
+
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairs(const SimpleState& state,
 	    unsigned int old_index, unsigned int new_index)
 {
   int diff = 0;
   for (int i=0; i<Piece::SIZE; i++) 
   {
-    const unsigned int target = 
-      PiecePairIndex::indexOfPieceNum(state, i);
-    diff -= Table::Table.valueOf(target, old_index);
-    // 以下は target==old_index で1回以上(駒台)マッチ
-    diff += Table::Table.valueOf(target, new_index);
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff -= Table::Table.valueOf(target, old_index);
+      // 以下は target==old_index で1回以上(駒台)マッチ
+      diff += Table::Table.valueOf(target, new_index);
+    }
   }
   diff -= Table::Table.valueOf(old_index, new_index); // 足しすぎた分
   diff += Table::Table.valueOf(new_index, new_index);
@@ -71,28 +94,26 @@ template <class Table>
 int osl::eval::ppair::PiecePairEvalTableBase<Table>::
 adjustPairs(const SimpleState& state, 
 	    unsigned int old_index, unsigned int old_index2, 
-	    unsigned int new_index, unsigned int new_index2)
+	    unsigned int new_index)
 {
   int diff = 0;
   for (int i=0;i<Piece::SIZE; i++) 
   {
-    const unsigned int target = 
-      PiecePairIndex::indexOfPieceNum(state, i);
-    diff += Table::Table.valueOf(target, new_index);
-    diff += Table::Table.valueOf(target, new_index2);
-    diff -= Table::Table.valueOf(target, old_index);
-    diff -= Table::Table.valueOf(target, old_index2);
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff += Table::Table.valueOf(target, new_index);
+      diff -= Table::Table.valueOf(target, old_index);
+      diff -= Table::Table.valueOf(target, old_index2);
+    }
   }
 
   diff -= Table::Table.valueOf(old_index, new_index);
-  diff -= Table::Table.valueOf(old_index, new_index2);
   diff -= Table::Table.valueOf(old_index2, new_index);
-  diff -= Table::Table.valueOf(old_index2, new_index2);
   diff += Table::Table.valueOf(old_index, old_index2);
 
   diff += Table::Table.valueOf(new_index, new_index);
-  diff += Table::Table.valueOf(new_index, new_index2);
-  diff += Table::Table.valueOf(new_index2, new_index2);
   return diff;
 }
 

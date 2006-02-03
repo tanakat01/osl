@@ -53,15 +53,15 @@ namespace osl
 	}
 	static unsigned int indexOf(Position pos, PtypeO ptypeo)
 	{
-	  const int result = ptypeOIndexOf(ptypeo)
-	    + maxPtypeOIndex*positionIndexOf(pos);
+	  const int result = maxPositionIndex*ptypeOIndexOf(ptypeo)
+	    + positionIndexOf(pos);
 	  return result;
 	}
 	/** µ’ —¥π */
 	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
 	{
-	  ptypeo = static_cast<PtypeO>((index % maxPtypeOIndex)+PTYPEO_MIN);
-	  pos    = PositionCompressor::melt(index / maxPtypeOIndex);
+	  ptypeo = static_cast<PtypeO>((index / maxPositionIndex)+PTYPEO_MIN);
+	  pos    = PositionCompressor::melt(index % maxPositionIndex);
 	}
 
 	static unsigned int indexOf(Piece piece)
