@@ -13,7 +13,10 @@ namespace osl
     namespace ppair
     {
       /**
-       * PiecePairEvalTable の添字計算
+       * PiecePairEvalTable の添字計算.
+       * キャッシュのヒット率を上げるために，r2246から計算を変更する．
+       * r2246以降では片方あるいは両方がPosition::STAND()の場合は
+       * tableの中身が0であるとして，差分計算の対象から外す．
        */
       struct PiecePairIndex
       {
