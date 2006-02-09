@@ -718,11 +718,19 @@ searchMain(QuiescenceRecord *record,
   const King8Info king_info = has_record 
     ? record->king8Info(state.state())
     : King8Info::make(P, state.state());
-  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info))
-  {
-    // recordにbest_moveを記録するべきか?
-    return base_t::winByCheckmate(P);
-  }
+  Move checkmate_move=Move::INVALID();
+  Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move))
+    {
+      const int result = base_t::winByCheckmate(P);
+      assert(checkmate_move.isValid());
+      if(has_record)
+      {
+	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
+			      result, checkmate_move);
+      }
+      return result;
+    }
 
   const Ptype last_capture = last_move.isNormal() 
     ? last_move.capturePtype() : PTYPE_EMPTY;
