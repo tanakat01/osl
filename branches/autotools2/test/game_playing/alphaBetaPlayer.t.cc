@@ -38,8 +38,8 @@ void AlphaBetaPlayerTest::testResign()
 			 "-\n").getInitialState());
   const GameState gs(state);
   PlainAlphaBetaPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds, 0);
-  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move);
+  const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
+  CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move.move);
 }
 
 void AlphaBetaPlayerTest::testWin()
@@ -59,9 +59,9 @@ void AlphaBetaPlayerTest::testWin()
 			 "+\n").getInitialState());
   const GameState gs(state);
   PlainAlphaBetaPlayer player;
-  const Move best_move = player.selectBestMove(gs, seconds, 0);
+  const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
-  CPPUNIT_ASSERT_EQUAL(expected, best_move);
+  CPPUNIT_ASSERT_EQUAL(expected, best_move.move);
 }
 
 // ;;; Local Variables:

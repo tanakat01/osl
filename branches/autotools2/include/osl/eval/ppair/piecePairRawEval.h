@@ -23,9 +23,18 @@ namespace osl
 	 */
 	bool setUp(const char *filename) const;
 	/**
+	 * バイナリファイルから読み込む.
+	 * r2246以降ではファイルイメージとメモリイメージとは，PiecePairIndex
+	 * が違うので，変換が必要.
 	 * @return successful load
 	 */
 	bool loadFromBinaryFile(const char *filename) const;
+	/**
+	 * バイナリファイルに書き出す.
+	 * r2246以降ではファイルイメージとメモリイメージとは，PiecePairIndex
+	 * が違うので，変換が必要.
+	 * @return successful load
+	 */
 	void writeInBinaryFile(const char *filename) const;
 
 	/** user must initialize this before use */

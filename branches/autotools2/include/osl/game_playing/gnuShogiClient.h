@@ -17,7 +17,7 @@ namespace osl
       ~GnuShogiClient();
     private:
       void readAndProcessCommand();
-      void processComputerMove(Move, int seconds);
+      void processComputerMove(const MoveWithComment&, int seconds);
       void preComputeNextMove();
     };
 

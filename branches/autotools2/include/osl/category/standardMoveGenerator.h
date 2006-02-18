@@ -55,7 +55,10 @@ namespace osl
 							    CL(PtypePosition,
 							       NullCategory
 							      )))))))))))))))))))>    
-    NewClassifier;
+    NewClassifier_t;
+    struct NewClassifier : public NewClassifier_t
+    {
+    };
     typedef Classify<CL(EnoughEffectCheck,
 			NullCategory)>
     MiscClassifier;
@@ -82,8 +85,10 @@ namespace osl
 						    CL(NewClassifier,
 						       NullCategory
 						      )))))))))))))))))
-      NewMoveGenerator;
-
+      NewMoveGenerator_t;
+    struct NewMoveGenerator : public NewMoveGenerator_t
+    {
+    };
     /**
      * LegacyMoveGenerator で使うカテゴリの一部.
      * 確率がそれほど高くない手をまとめて作ってから分類するカテゴリ
@@ -129,7 +134,10 @@ namespace osl
 														  CL(PtypePosition,
 														     NullCategory
 														    )))))))))))))))))))))))))))))))))))))>
-    LegacyClassifier;
+    LegacyClassifier_t;
+    struct LegacyClassifier : public LegacyClassifier_t
+    {
+    };
     /**
      * 確率探索で使う MoveGenerator
      *
@@ -161,7 +169,10 @@ namespace osl
 								   CL(LegacyClassifier,
 								      NullCategory
 								     )))))))))))))))))))))))
-      LegacyMoveGenerator;
+      LegacyMoveGenerator_t;
+    struct LegacyMoveGenerator : public LegacyMoveGenerator_t
+    {
+    };
 #ifdef USE_NEW_GENERATOR
     typedef NewMoveGenerator StandardMoveGenerator;
 #else

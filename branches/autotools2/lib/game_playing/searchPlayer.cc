@@ -11,6 +11,8 @@
 #include "osl/search/timeControl.h"
 #include "osl/search/searchEvalBase.h"
 #include "osl/search/bigramKillerMove.h"
+#include "osl/search/searchMoveList.h"
+#include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/enter_king/enterKing.h"
 #include "osl/progress/effect5x3.h"
@@ -46,7 +48,7 @@ SearchPlayer::SearchPlayer()
   : recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
-    search_result_ptr(new SearchResult()),
+    key_of_move(new KeyOfMove()),
     stop_flag(0),
     copy_history_table(false)
 {
@@ -58,7 +60,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
-    search_result_ptr(new SearchResult()),
+    key_of_move(new KeyOfMove()),
     stop_flag(0)
 {
   if (copy.table_stack_ptr)
@@ -187,9 +189,9 @@ SearchPlayer::pushMove(Move move)
 {
   if (table_stack_ptr)
   {
-    if (table_ptr.get() && (move == search_result_ptr->best_move))
+    if (table_ptr.get() && (move == key_of_move->best_move))
     {
-      table_stack_ptr->pushMove(move, search_result_ptr->root, *table_ptr);
+      table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
     }
     else
     {
@@ -238,12 +240,12 @@ SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left,
   return std::max(byoyomi, seconds_for_this_move);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
 			     int byoyomi)
 {
   if (EnterKing::canDeclareWin(state.state()))
-    return Move::DeclareWin();
+    return MoveWithComment(Move::DeclareWin());
   const int seconds_for_this_move
     = secondsForThisMove(state, total_seconds_left, byoyomi);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
@@ -297,6 +299,28 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
   if (record->bestMove().getMove().isNormal())
     out.push_back(record->bestMove().getMove());
   out.unique();
+}
+
+void osl::game_playing::
+SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
+			      const SimpleHashTable *table, int pawn_value)
+{
+  if (! table)
+    return;
+  const HashKey& key = state.state().getHash();
+  const SimpleHashRecord *record = table->find(key);
+  if (! record)
+    return;
+  move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
+  const search::SearchMove *sm = record->moves().find(move.move);
+  if (! sm || ! sm->record)
+    return;
+  search::SearchMoveList pv;
+  TableAnalyzer::makeBestMoveList(sm->record, pv);
+  for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
+  {
+    move.moves.push_back(p->getMove());
+  }
 }
 
 #ifdef USE_NTESUKI

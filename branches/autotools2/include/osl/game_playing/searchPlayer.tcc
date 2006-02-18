@@ -25,7 +25,7 @@ struct osl::game_playing::SearchPlayer::CheckmateSearcher
   }
 };
 
-struct osl::game_playing::SearchPlayer::SearchResult
+struct osl::game_playing::SearchPlayer::KeyOfMove
 {
   HashKey root;
   Move best_move;
@@ -57,7 +57,7 @@ SearchPlayer::cloneIt(const Searcher& copy) const
 }
 
 template <class Searcher>
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
 					   int seconds_for_this_move)
 {
@@ -89,17 +89,23 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   stop_flag = searcher.alarmSwitch();
-  const Move best_move = 
-    searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
+  MoveWithComment best_move;
+  best_move.move 
+    = searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
 					config.initial_limit,
 					config.node_limit,
 					misc::RealTime(seconds_for_this_move));
+  {
+    typedef typename Searcher::eval_t eval_t;
+    const int pawn_value = abs(eval_t::captureValue(newPtypeO(BLACK,PAWN)))/2;
+    fillMoveComment(best_move, state, table(), pawn_value);
+  }
   stop_flag = AlarmSwitch(0);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();
 #endif
-  search_result_ptr->root = state.state().getHash();
-  search_result_ptr->best_move = best_move;
+  key_of_move->root = state.state().getHash();
+  key_of_move->best_move = best_move.move;
 #ifdef USE_NTESUKI
   if (ntesuki_thread_finished)
   {

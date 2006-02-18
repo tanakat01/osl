@@ -27,7 +27,7 @@ PlainAlphaBetaPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 PlainAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<PieceEval,StandardMoveGenerator,
@@ -69,7 +69,7 @@ ProgressAlphaBetaPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 ProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<eval::ProgressEval,StandardMoveGenerator,
@@ -113,7 +113,7 @@ EachPlayerProgressAlphaBetaPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::Move osl::game_playing::
+const osl::game_playing::MoveWithComment osl::game_playing::
 EachPlayerProgressAlphaBetaPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
   typedef AlphaBeta<eval::EachPlayerAttackDefense,StandardMoveGenerator,
