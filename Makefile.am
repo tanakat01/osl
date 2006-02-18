@@ -1,5 +1,5 @@
 ACLOCAL_AMFLAGS = -I config
-SUBDIRS = . lib sample doc
+SUBDIRS = . lib sample test doc
 
 EXTRA_DIST = data
 

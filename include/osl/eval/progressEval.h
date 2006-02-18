@@ -8,6 +8,7 @@
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/state/numEffectState.h"
+#include <boost/static_assert.hpp>
 namespace osl
 {
   namespace eval
@@ -28,10 +29,14 @@ namespace osl
       progress_t current_progress;
       CArray<int,2> pawn_on_stand;
       CArray<int,2> pawns;
+      enum{
+	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
+      };
+      mutable int cache;
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
-	  current_progress(state)
+	  current_progress(state),cache(INVALID)
       {
 	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
 	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
@@ -47,7 +52,6 @@ namespace osl
 	    pawns[playerToIndex(WHITE)]++;
 	}
       }
-
       static bool initialized() 
       { 
 	return opening_eval_t::initialized();
@@ -70,49 +74,57 @@ namespace osl
 			      int black_pawn, int white_pawn,
 			      int black_pawn_total = 0, int white_pawn_total = 0)
       {
+	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
+	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
 	assert(progress16.isValid());
 	assert(black.isValid());
 	assert(white.isValid());
 	assert(value_opening % 2 == 0);
 	assert(value_endgame % 2 == 0);
-	int result = value_opening*(16-progress16.value())
-	  + value_endgame*progress16.value();
-	const int black_progress = black.value();
-	const int white_progress = white.value();
-	if (black_progress != white_progress)
-	{
-	  const int bonus = Ptype_Eval_Table.value(newPtypeO(BLACK, BISHOP));
-	  result += (bonus * 2 + Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN))) * (white_progress - black_progress) * progress16.value() / 16;
-	  result &= ~1;
-	}
+	
+	int result = value_opening*16 + 
+	  progress16.value() * (value_endgame-value_opening +
+				(white.value() - black.value()) * ((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) /  16));
+
+
 	if (black_pawn > 1)
-	{
-	  result -= Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) *
-	    (black_pawn - 1) * progress16.value() / 32;
+	  {
+	    result -=  (black_pawn - 1) * progress16.value() * ( PtypeEvalTraits<PAWN>::val / 32) ;
+	  }
+	else if (black_pawn == 0 && black_pawn_total < white_pawn_total){
+	  result -= PtypeEvalTraits<PAWN>::val / 2;
 	}
 	if (white_pawn > 1)
-	{
-	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) *
-	    (white_pawn - 1) * progress16.value() / 32;
+	  {
+	    result += (white_pawn - 1) * progress16.value() * 
+	      (PtypeEvalTraits<PAWN>::val / 32);
+	  }
+	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
+	  result += PtypeEvalTraits<PAWN>::val / 2;
 	}
-	if (black_pawn == 0 && black_pawn_total < white_pawn_total)
-	  result -= Ptype_Eval_Table.value(newPtypeO(BLACK, PAWN)) / 2;
-	if (white_pawn == 0 && white_pawn_total < black_pawn_total)
-	  result -= Ptype_Eval_Table.value(newPtypeO(WHITE, PAWN)) / 2;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
       }
       const Progress16 progress16() const { return current_progress.progress16(); }
+      void invalidateCache(){ 
+	cache=INVALID;
+      }
       int value() const
       {
 	assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
-	return composeValue(opening_eval.value(), endgame_eval.value(), 
-			    progress16(), current_progress.progress16(BLACK),
-			    current_progress.progress16(WHITE),
-			    pawn_on_stand[playerToIndex(BLACK)], pawn_on_stand[playerToIndex(WHITE)],
-			    pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)]);
+	if(cache!=INVALID){
+	  return cache;
+	}
+	else{
+	  cache=composeValue(opening_eval.value(), endgame_eval.value(), 
+			     progress16(), current_progress.progress16(BLACK),
+			     current_progress.progress16(WHITE),
+			     pawn_on_stand[playerToIndex(BLACK)], pawn_on_stand[playerToIndex(WHITE)],
+			     pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)]);
+	  return cache;
+	}
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);
@@ -124,6 +136,7 @@ namespace osl
 	opening_eval.doSimpleMove(state,from,to,promote_mask);
 	endgame_eval.doSimpleMove(state,from,to,promote_mask);
 	current_progress.doSimpleMove(state,from,to,promote_mask);
+	invalidateCache();
       }
       void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
       {
@@ -136,6 +149,7 @@ namespace osl
 	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}
+	invalidateCache();
       }
       void doCaptureMove(const NumEffectState& state,
 			 Position from, Position to, 
@@ -153,6 +167,7 @@ namespace osl
 	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}
+	invalidateCache();
       }
     public:
       static int infty()

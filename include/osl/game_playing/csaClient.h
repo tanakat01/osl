@@ -10,15 +10,16 @@ namespace osl
   {
     class CsaClient : public CuiClient
     {
+      bool show_move_with_comment;
     public:
       CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		CsaLogger *l,
 		std::istream&, std::ostream&);
       ~CsaClient();
-      const Move computeMove(int& consumed);
+      void setShowMoveWithComment(bool value=true);
     private:
       void readAndProcessCommand();
-      void processComputerMove(Move, int seconds);
+      void processComputerMove(const MoveWithComment&, int seconds);
     };
   } // namespace game_playing
 } // namespace osl

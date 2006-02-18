@@ -95,9 +95,9 @@ namespace osl
     {
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
-      eval_t ev;
+      eval_t const& ev;
       int additional_depth;
-      QSearchNextMove(int& r, QSearch *s, int a, int b, eval_t e, Move l,
+      QSearchNextMove(int& r, QSearch *s, int a, int b, eval_t const& e, Move l,
 		      int additional)
 	: QSearchHelperBase(r, a, b, l), 
 	  searcher(s), ev(e), additional_depth(additional)
@@ -114,9 +114,9 @@ namespace osl
     {
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
-      eval_t ev;
+      eval_t const& ev;
       Piece king_attack_piece;
-      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t e, Move l,
+      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t const& e, Move l,
 			  Piece k=Piece::EMPTY())
 	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e),
 	  king_attack_piece(k)
@@ -133,8 +133,8 @@ namespace osl
     {
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
-      eval_t ev;
-      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t e, Move l)
+      eval_t const& ev;
+      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t const& e, Move l)
 	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
       {
       }
@@ -192,7 +192,7 @@ namespace osl
 template <class EvalT>
 template <osl::Player P> 
 int osl::search::QuiescenceSearch<EvalT>::
-searchProbCut(int alpha, int beta, eval_t ev, Move last_move)
+searchProbCut(int alpha, int beta, eval_t const& ev, Move last_move)
 {
   max_depth = QSearchTraits::MaxDepth/2;
   const int pawn_value2 = EvalT::captureValue(newPtypeO(alt(P),PAWN));
@@ -219,7 +219,7 @@ bool osl::search::QuiescenceSearch<EvalT>::
 generateAndExamineTakeBack2(MoveVector& moves, 
 			    QuiescenceThreat& threat2, 
 			    QuiescenceThreat& threat1,
-			    int beta1, int beta2, eval_t ev)
+			    int beta1, int beta2, eval_t const& ev)
 {
   const int first = PtypeTraits<PTYPE>::indexMin;
   const int last  = PtypeTraits<PTYPE>::indexLimit;
@@ -249,7 +249,7 @@ inline
 bool osl::search::QuiescenceSearch<EvalT>::
 examineCapture(QuiescenceRecord *record,
 	       int& cur_val, MoveVector& moves, int& alpha, int beta, 
-	       eval_t ev, Piece last_move_piece, int additional_depth)
+	       eval_t const& ev, Piece last_move_piece, int additional_depth)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -279,7 +279,7 @@ template <osl::Player P, bool has_record, bool has_dont_capture,
 bool osl::search::QuiescenceSearch<EvalT>::
 examineMoves(QuiescenceRecord *record, int& cur_val, 
 	     const Move *first, const Move *last, 
-	     int& alpha, int beta, eval_t ev,
+	     int& alpha, int beta, eval_t const& ev,
 	     int additional_depth, Position dont_capture)
 {
   assert(alpha % 2);
@@ -412,7 +412,7 @@ template <class EvalT>
 template <osl::Player P, bool has_record>
 inline
 int osl::search::QuiescenceSearch<EvalT>::
-staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
+staticValue(eval_t const& ev, int alpha, QuiescenceRecord *record)
 {
 #ifndef DONT_USE_CHECKMATE
   if (has_record)
@@ -481,7 +481,7 @@ staticValue(eval_t ev, int alpha, QuiescenceRecord *record)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-searchInternal(int alpha, int beta, eval_t ev, Move last_move,
+searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
 	       int additional_depth)
 {
 #ifdef QSEARCH_DEBUG
@@ -538,7 +538,7 @@ recordGeneration(QuiescenceRecord *record, MOVE_TYPE type,
 
 template <class EvalT>
 int osl::search::QuiescenceSearch<EvalT>::
-currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
+currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
 {
   int static_value = ev.value();
   if (! (depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot))
@@ -581,7 +581,7 @@ currentValueWithLastThreat(eval_t ev, Piece last_move_piece)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-passValue(int alpha, int beta, eval_t ev)
+passValue(int alpha, int beta, eval_t const& ev)
 {
   // TODO:
   // - pass pass を許すならloop確認
@@ -604,7 +604,7 @@ template <class EvalT>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch<EvalT>::
 searchMain(QuiescenceRecord *record, 
-	   int alpha, int beta, eval_t ev, Move last_move,
+	   int alpha, int beta, eval_t const& ev, Move last_move,
 	   int additional_depth)
 {
 #ifndef NDEBUG
@@ -718,11 +718,19 @@ searchMain(QuiescenceRecord *record,
   const King8Info king_info = has_record 
     ? record->king8Info(state.state())
     : King8Info::make(P, state.state());
-  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info))
-  {
-    // recordにbest_moveを記録するべきか?
-    return base_t::winByCheckmate(P);
-  }
+  Move checkmate_move=Move::INVALID();
+  Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move))
+    {
+      const int result = base_t::winByCheckmate(P);
+      assert(checkmate_move.isValid());
+      if(has_record)
+      {
+	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
+			      result, checkmate_move);
+      }
+      return result;
+    }
 
   const Ptype last_capture = last_move.isNormal() 
     ? last_move.capturePtype() : PTYPE_EMPTY;
@@ -1180,7 +1188,7 @@ template <class EvalT>
 template <osl::Player P>
 bool osl::search::QuiescenceSearch<EvalT>::
 examineTakeBack(const MoveVector& moves,
-		int& cur_val, int& alpha, int beta, eval_t ev,
+		int& cur_val, int& alpha, int beta, eval_t const& ev,
 		Piece king_attack_piece)
 {
   assert(alpha % 2);
@@ -1219,7 +1227,7 @@ template <osl::Player P, bool calm_move_only, bool first_normal_move_only>
 bool osl::search::QuiescenceSearch<EvalT>::
 examineTakeBack2(const MoveVector& moves, 
 		 QuiescenceThreat& threat2, QuiescenceThreat& threat1, 
-		 int beta1, int beta2, eval_t ev)
+		 int beta1, int beta2, eval_t const& ev)
 {
   if (moves.empty())
     return false;
@@ -1387,7 +1395,7 @@ examineTakeBack2(const MoveVector& moves,
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move)
+takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
 {
   assert(last_move.isNormal());
   int best_value = takeBackValue<P>(alpha, beta, ev, last_move);
@@ -1426,7 +1434,7 @@ takeBackOrChase(int alpha, int beta, eval_t ev, Move last_move)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_piece)
+takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move, Piece last_attack_piece)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -1480,7 +1488,7 @@ takeBackValue(int alpha, int beta, eval_t ev, Move last_move, Piece last_attack_
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-staticValueWithThreat(eval_t ev, int alpha, 
+staticValueWithThreat(eval_t const& ev, int alpha, 
 		      QuiescenceThreat& threat1, QuiescenceThreat& threat2)
 {
   assert(alpha % 2);

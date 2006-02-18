@@ -13,6 +13,9 @@ AM_INIT_AUTOMAKE([subdir-objects])
 # Various compiler options
 #
 
+# TODO not required
+AM_PROG_CC_C_O
+
 # default options
 if test -n "${CXXFLAGS}"; then
   user_set_cxxflags=yes
@@ -89,9 +92,8 @@ if test -z "$BOOST_FILESYSTEM_LIB" ; then
   AC_MSG_ERROR([The boost_filesystem library is required.])
 fi
 LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
-# FIXME: Replace `main' with a function in `-lcppunit':
-#AC_CHECK_LIB([cppunit], [main])
-AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]) ,)
+AC_CHECK_LIB(cppunit, [main], , AC_MSG_ERROR([CppUnit is required.]), )
+AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 
 
 # Checks for header files.
@@ -128,5 +130,6 @@ AC_CONFIG_FILES([Makefile
                  sample/record/Makefile
                  sample/progress/Makefile
                  sample/quiescence/Makefile
-                 doc/Makefile])
+                 test/Makefile
+                 doc/Makefile ])
 AC_OUTPUT

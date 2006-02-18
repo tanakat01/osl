@@ -20,7 +20,7 @@ namespace osl
       ~PlainAlphaBetaPlayer();
       ComputerPlayer* clone() const;
 
-      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
@@ -34,7 +34,7 @@ namespace osl
       ~ProgressAlphaBetaPlayer();
       ComputerPlayer* clone() const;
 
-      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
@@ -49,7 +49,7 @@ namespace osl
       ~EachPlayerProgressAlphaBetaPlayer();
       ComputerPlayer* clone() const;
 
-      const Move searchWithSecondsForThisMove(const GameState&, int seconds);
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 #endif /* USE_EACH_PLAYER_PROGRESS_PLAYER */

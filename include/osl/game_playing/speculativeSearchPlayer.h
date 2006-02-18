@@ -39,7 +39,7 @@ namespace osl
 	max_threads = new_max_threads;
       }
 
-      const Move selectBestMove(const GameState&, int seconds, int byoyomi);
+      const MoveWithComment selectBestMove(const GameState&, int seconds, int byoyomi);
     };
   } // game_playing
 } // osl
