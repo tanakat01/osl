@@ -37,7 +37,7 @@ namespace osl
 	int line;
 	NumEffectState const&state;
       public:
-	VisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
+	VisitLock(PdNtesukiRecord* record, const char *file, int line,
 		  NumEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
@@ -58,7 +58,7 @@ namespace osl
 	int line;
 	NumEffectState const&state;
       public:
-	UnVisitLock(PdNtesukiRecord* record, const char *file = NULL, int line = 0,
+	UnVisitLock(PdNtesukiRecord* record, const char *file, int line,
 		    NumEffectState const& state)
 	  : record(record), file(file), line(line), state(state)
 	{
