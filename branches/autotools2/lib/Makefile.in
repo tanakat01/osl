@@ -926,6 +926,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
 ../include/osl/game_playing/gameState.h \
 ../include/osl/game_playing/gnuShogiClient.h \
 ../include/osl/game_playing/historyToTable.h \
+../include/osl/game_playing/moveWithComment.h \
 ../include/osl/game_playing/mtdfPlayer.h \
 ../include/osl/game_playing/openingBookTracer.h \
 ../include/osl/game_playing/readme.h \
