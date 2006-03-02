@@ -8,7 +8,7 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
-#include "noCheckDefense.h"
+#include "enhancements.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -126,12 +126,15 @@ attack(const PdNtesukiRecord* record_orig,
 
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
+#ifdef NTESUKI_USE_FIXED_CHECKMATE
   if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(5, check_move).isCheckmateSuccess())
+      fixed_searcher.hasCheckmateMove<P>(NTESUKI_USE_FIXED_CHECKMATE,
+					 check_move).isCheckmateSuccess())
   {
     /* Immediate Checkmate */
     return true;
   }
+#endif
 
   /* Simulation 元が immediate checkmate ならこの先は simulate できない */
   const NtesukiMove* best_move_orig = record_orig->getBestMove<attacker>(pass_left);

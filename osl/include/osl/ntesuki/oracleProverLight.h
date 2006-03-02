@@ -8,6 +8,7 @@
 #include "osl/hash/hashKey.h"
 #include "osl/player.h"
 #include "osl/pathEncoding.h"
+#include "enhancements.h"
 
 namespace osl
 {

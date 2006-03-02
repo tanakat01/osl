@@ -10,9 +10,8 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/pathEncoding.h"
-#include <iostream>
-
-#define USE_DOMINANCE
+#include "enhancements.h"
+#include <iosfwd>
 
 namespace osl
 {
@@ -135,6 +134,8 @@ namespace osl
 
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
+      template <Player P> const PdNtesukiResult getValueOr(int i) const;
+      template <Player P> const PdNtesukiResult getValueAnd(int i) const;
       const PdNtesukiResult getValueSlow(const Player player, int i) const;
       const PdNtesukiResult getValueOfTurn(int i) const;
       const PdNtesukiResult valueBeforeFinal() const;

@@ -6,14 +6,9 @@
 #include <stdexcept>
 
 #ifndef NDEBUG
-#if 0
-#define ntesuki_assert(assertion)\
-assert(assertion)
-#else
-#define ntesuki_assert(assertion)\
+# define ntesuki_assert(assertion)\
 if (!(assertion))\
  throw DfpnError("assertion failed", __FILE__, __LINE__);
-#endif
 #else
 #define ntesuki_assert(assertion)
 #endif

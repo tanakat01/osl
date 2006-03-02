@@ -1,0 +1,74 @@
+/* enhancement.h
+ */
+#ifndef _NTESUKI_ENHANCEMENTS_H
+#define _NTESUKI_ENHANCEMENTS_H
+//#define DUAL_LAMBDA
+//#define PASS_ON_ATTACK
+#define PASS_SIMULATION
+
+#define NO_CHECK_DEFENSE
+//#define GYAKUOUTE_LIMIT	4
+//#define READ_ATTACK_BACK_LIMIT 1600
+//#define ATTACK_BACK_BACK_GIVE_PIECE
+#define DELAY_CHECK_DEFENSE
+
+//#define ISSHOGI_PROPAGATE_ORACLE_ATTACK
+//#define ISSHOGI_PROPAGATE_ORACLE_DEFENSE
+//#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 100000000
+
+#define ITERATIVE_WIDENING
+#define SOEDA_SPECIAL
+
+//#define NTESUKI_COST_NON_CHECK 2
+//#define READ_ATTACK_MOVES_ONLY
+
+//#define USE_DOMINANCE
+#define DELAY_INTERPOSE
+//#define DELAY_NOPROMOTE
+//#define PAWN_CHECKMATE_SENSITIVE
+//#define NTESUKI_USE_FIXED_CHECKMATE 3
+
+
+/* constraints
+ */
+#ifdef SOEDA_SPECIAL
+# ifndef ITERATIVE_WIDENING
+#  error SOEDA_SPECIAL must be used with ITERATIVE_WIDENING
+# endif
+#endif
+
+//must use with delay DELAY_CHECK_DEFENSE
+#ifdef NO_CHECK_DEFENSE
+#ifndef DELAY_CHECK_DEFENSE
+#error   NO_CHECK_DEFENSE must be used with DELAY_CHECK_DEFENSE
+#endif
+#endif
+
+//must use with delay NO_CHECK_DEFENSE
+#ifdef GYAKUOUTE_LIMIT
+#ifndef NO_CHECK_DEFENSE
+#error   GYAKUOUTE_LIMIT must be used with NO_CHECK_DEFENSE
+#endif
+#endif
+
+//must use with delay NO_CHECK_DEFENSE
+#ifdef READ_ATTACK_BACK_LIMIT
+#ifndef NO_CHECK_DEFENSE
+#error   READ_ATTACK_BACK_LIMIT must be used with NO_CHECK_DEFENSE
+#endif
+#endif
+
+//both gyakuoute limit and attack back limit should not be used
+#ifdef GYAKUOUTE_LIMIT
+#ifdef READ_ATTACK_BACK_LIMIT
+#warning   GYAKUOUTE_LIMIT should not be used with READ_ATTACK_BACK_LIMIT
+#endif
+#endif
+
+#ifdef DELAY_NOPROMOTE
+#ifndef PAWN_CHECKMATE_SENSITIVE
+#error DELAY_NOPROMOTE muts be used with PAWN_CHECKMATE_SENSITIVE
+#endif
+#endif
+
+#endif /* _NTESUKI_ENHANCEMENTS_H */

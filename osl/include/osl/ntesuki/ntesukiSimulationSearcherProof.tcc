@@ -10,7 +10,6 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
-#include "noCheckDefense.h"
 
 using namespace osl;
 using namespace osl::ntesuki;

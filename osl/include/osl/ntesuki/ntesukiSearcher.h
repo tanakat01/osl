@@ -1,7 +1,7 @@
 /* ntesukiSearcher.h
  */
-#ifndef _NTESUKI_SEACHER
-#define _NTESUKI_SEACHER
+#ifndef _NTESUKI_SEACHER_H
+#define _NTESUKI_SEACHER_H
 #include "osl/state/numEffectState.h"
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
@@ -182,7 +182,7 @@ namespace osl
     };
   } //ntesuki
 } //osl
-#endif /* _NTESUKI_SEACHER */
+#endif /* _NTESUKI_SEACHER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
