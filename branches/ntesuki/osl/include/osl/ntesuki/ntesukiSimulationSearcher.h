@@ -1,10 +1,11 @@
 /* ntesukiSimulationSearcher.h
  */
-#ifndef __NTESUKI_SIMULATION_SEARCHER
-#define __NTESUKI_SIMULATION_SEARCHER
+#ifndef __NTESUKI_SIMULATION_SEARCHER_H
+#define __NTESUKI_SIMULATION_SEARCHER_H
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "ntesukiExceptions.h"
+#include "enhancements.h"
 
 typedef osl::state::NumEffectState state_t;
 
@@ -167,7 +168,7 @@ namespace osl
     };
   } //ntesuki
 } //osl
-#endif /* _NTESUKI_SIMULATION_SEARCHER */
+#endif /* _NTESUKI_SIMULATION_SEARCHER_H */
 
 // ;;; Local Variables:
 // ;;; mode:c++
