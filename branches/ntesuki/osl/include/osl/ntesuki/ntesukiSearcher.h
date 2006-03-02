@@ -63,8 +63,10 @@ namespace osl
       unsigned int blockByAttackBack;
       unsigned int blockByPass;
 
+    public:
       static const int NtesukiNotFound = -1;
       static const int ReadLimitReached = -2;
+    private:
       static const unsigned int INITIAL_PROOF_LIMIT =
       ProofDisproof::PROOF_LIMIT / 4;
       static const unsigned int INITIAL_DISPROOF_LIMIT =
