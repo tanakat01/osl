@@ -340,6 +340,23 @@ namespace osl
     const NtesukiMoveList& PdNtesukiRecord::
     movesForSimulation<WHITE>(int pass_left) const;
 
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueOr<BLACK>(int max_pass_left) const;
+
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueOr<WHITE>(int max_pass_left) const;
+
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueAnd<BLACK>(int max_pass_left) const;
+
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueAnd<WHITE>(int max_pass_left) const;
+
+
     std::ostream&
     operator<<(std::ostream& os, const PdNtesukiRecord& record)
     {
@@ -349,7 +366,7 @@ namespace osl
 	 << record.black_stand << "\n"
 	 << record.white_stand << "\n";
 
-      
+
       for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
       {
 	os << i << " B\tmove("

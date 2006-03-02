@@ -5,9 +5,9 @@
 #include "osl/state/numEffectState.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
+#include "osl/ntesuki/enhancements.h"
+#include "osl/effect_util/effectUtil.h"
 #include <iostream>
-
-#define NO_CHECK_DEFENSE
 
 osl::ntesuki::PdNtesukiTable::
 PdNtesukiTable(unsigned int capacity, bool verbose)
@@ -169,12 +169,15 @@ checkAttackDisproof(const PdNtesukiTable* table,
     
     if (m.isPawnDropCheckmate())
     {
-      if (record_child->getValueSlow(attacker, 0) !=
-	  ProofDisproof::NoEscape() &&
-	  record_child->getValueSlow(attacker, 0) !=
-	  ProofDisproof::PawnCheckmate() &&
-	  record_child->getValueSlow(attacker, 1) !=
-	  ProofDisproof::PawnCheckmate())
+      if ((record_child->getValueSlow(attacker, 0) !=
+	   ProofDisproof::NoEscape() &&
+	   record_child->getValueSlow(attacker, 0) !=
+	   ProofDisproof::PawnCheckmate())
+	  &&
+	  (record_child->getValueSlow(attacker, 1) !=
+	   ProofDisproof::NoEscape() &&
+	   record_child->getValueSlow(attacker, 1) !=
+	   ProofDisproof::PawnCheckmate()))
       {
 	std::cerr << "found invalid pawn drop checkmate move\n"
 		  << state << m << "\n"
@@ -273,7 +276,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
 		     int pass_left)
 {
   const Player attacker = P;
-  //  const Player defender = PlayerTraits<P>::opponent;
+  const Player defender = PlayerTraits<P>::opponent;
   if (record->getDominator<attacker>(pass_left))
   {
     //set by dominance
@@ -286,6 +289,14 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
    *     i.e. table<opponent>.find(key).getValue<attacker>(pass_left - 1).isCheckmateSuccess()
    */
 
+  /* ok if no check and pass_left == 0
+   */
+  const bool under_attack = EffectUtil::isKingInCheck(defender, state);
+  if (!under_attack && (pass_left == 0))
+  {
+    return true;
+  }
+  
   //TODO loop
   if (record->getValue<attacker>(pass_left) == ProofDisproof::LoopDetection())
     return true;
