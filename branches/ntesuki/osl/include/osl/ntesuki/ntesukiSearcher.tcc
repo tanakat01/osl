@@ -377,9 +377,6 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
-#ifdef READ_ATTACK_BACK_LIMIT
-  const bool under_attack = EffectUtil::isKingInCheck(P, state);
-#endif
 
   ++node_count;
   RETURN_ON_STOP;
