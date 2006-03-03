@@ -296,7 +296,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     else {
       const Position attack_from=attacker_piece.position();
       NotKingOpenFilter<Defense,NumEffectState,Store> safe_filter(*state,store);
-      Escape<Defense,NumEffectState,Store>::template
+      Escape<Defense,NumEffectState,Store>::
 	generateCaptureKing(*state, target_king, attack_from, safe_filter);
       const int num_captures = moves.size();
       Escape<Defense,NumEffectState,Store>::template
