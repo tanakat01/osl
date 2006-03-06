@@ -41,7 +41,7 @@ void osl::game_playing::
 CsaLogger::pushMove(const MoveWithComment& move, int seconds)
 {
   pushMove(move.move, seconds);
-  output << "'* " << move.value;
+  output << "'** " << move.value;
   for (vector<Move>::const_iterator p=move.moves.begin(); p!=move.moves.end();
        ++p)
   {

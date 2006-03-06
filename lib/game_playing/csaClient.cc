@@ -107,7 +107,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
   os << record::csa::show(best_move);
   if (show_move_with_comment)
   {
-    os << ",'" << selected.value;
+    os << ",'* " << selected.value;
     for (vector<Move>::const_iterator p=selected.moves.begin(); 
 	 p!=selected.moves.end(); ++p)
     {
