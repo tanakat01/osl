@@ -1,11 +1,15 @@
 #!/usr/bin/perl -w
 use strict;
+use strict;
+use Getopt::Std;
+my %options=();
+getopts("t:w:p:s:",\%options);
 
-my $total = 20;
+my $total = $options{t} ? $options{t} : 20;
+#my $win   = $options{w} ? $options{w} : $total/2;
+my $p     = $options{p} ? $options{p} : 0.5;
+#my $significance = $options{'s'} ? $options{'s'} : 0.05;
 
-$total = $ARGV[0]
-    if ($#ARGV >= 0);
-my $p = 0.5;
 #my $chi2_threshold = 6.63490; # for 1%
 my $chi2_threshold = 3.84146; # for 5%
 #my $chi2_threshold = 2.70554; # for 10%
