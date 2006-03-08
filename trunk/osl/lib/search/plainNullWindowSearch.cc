@@ -12,12 +12,20 @@
 
 namespace osl
 {
+  template class search::PlainNullWindowSearch<eval::PieceEval,category::StandardMoveGenerator,
+				       SimpleHashTable,CountRecorder,RealizationProbability>;
+  template class search::PlainNullWindowSearch<eval::ProgressEval,category::StandardMoveGenerator,
+				       SimpleHashTable,CountRecorder,RealizationProbability>;
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+  template bool search::PlainNullWindowSearch<eval::PieceEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<BLACK, false>(SearchMove const&, int&, SearchMove&);
+  template bool search::PlainNullWindowSearch<eval::PieceEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<WHITE, false>(SearchMove const&, int&, SearchMove&);
+
+  template bool search::PlainNullWindowSearch<eval::ProgressEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<BLACK, false>(SearchMove const&, int&, SearchMove&);
+  template bool search::PlainNullWindowSearch<eval::ProgressEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<WHITE, false>(SearchMove const&, int&, SearchMove&);
+#endif
+
   namespace search
   {
-    template class PlainNullWindowSearch<PieceEval,StandardMoveGenerator,
-			SimpleHashTable,CountRecorder,RealizationProbability>;
-    template class PlainNullWindowSearch<eval::ProgressEval,StandardMoveGenerator,
-			SimpleHashTable,CountRecorder,RealizationProbability>;
 #ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
     template class PlainNullWindowSearch<eval::EachPlayerAttackDefense,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;

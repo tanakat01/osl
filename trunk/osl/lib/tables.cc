@@ -29,9 +29,9 @@ namespace osl
 {
   /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
   const osl::CArray<int,10> osl::progress::PtypeProgressTable::yVals =
-  {
+  {{   
     0,4,4,4,3,2,1,0,0,0
-  };
+  }};
 
   const CArray<Offset,DIRECTION_SIZE> BoardTable::offsets = { {
     DirectionTraits<static_cast<Direction>(0)>::blackOffset(),

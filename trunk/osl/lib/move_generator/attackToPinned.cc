@@ -2,8 +2,8 @@
 #include "osl/move_generator/attackToPinned.tcc"
 
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
-template void osl::move_generator::AttackToPinned<BLACK>::generate(const NumEffectState&, move_action::Store&);
-template void osl::move_generator::AttackToPinned<WHITE>::generate(const NumEffectState&, move_action::Store&);
+template void osl::move_generator::AttackToPinned<BLACK>::generate<move_action::Store>(const NumEffectState&, move_action::Store&);
+template void osl::move_generator::AttackToPinned<WHITE>::generate<move_action::Store>(const NumEffectState&, move_action::Store&);
 #endif
 
 void 
