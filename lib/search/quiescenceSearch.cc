@@ -12,14 +12,16 @@
 
 namespace osl
 {
-  namespace search
-  {
-    template class QuiescenceSearch<eval::PieceEval>;
-    template class QuiescenceSearch<eval::ProgressEval>;
+  template class search::QuiescenceSearch<eval::PieceEval>;
+  template class search::QuiescenceSearch<eval::ProgressEval>;
 #ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
-    template class QuiescenceSearch<eval::EachPlayerAttackDefense>;
+  template class search::QuiescenceSearch<eval::EachPlayerAttackDefense>;
 #endif
-  }
+
+  template int search::QuiescenceSearch<eval::PieceEval>::searchProbCut<BLACK>(int, int, eval::PieceEval const&, Move);
+  template int search::QuiescenceSearch<eval::PieceEval>::searchProbCut<WHITE>(int, int, eval::PieceEval const&, Move);
+  template int search::QuiescenceSearch<eval::ProgressEval>::searchProbCut<BLACK>(int, int, eval::ProgressEval const&, Move);
+  template int search::QuiescenceSearch<eval::ProgressEval>::searchProbCut<WHITE>(int, int, eval::ProgressEval const&, Move);
 }
 
 void osl::search::SortCaptureMoves::sortByMovingPiece(MoveVector& moves)

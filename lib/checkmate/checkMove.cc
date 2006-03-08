@@ -2,8 +2,10 @@
  */
 #include "osl/checkmate/checkMove.h"
 #include <iostream>
-using namespace osl;
-using namespace osl::checkmate;
+
+namespace osl
+{
+  using namespace checkmate;
 namespace
 {
   void show_flags(std::ostream& os, int flags)
@@ -15,6 +17,7 @@ namespace
        << ((flags & MoveFlags::BlockingBySacrifice) ? 'b' : '-')
        << ((flags & MoveFlags::Solved) ? 'S' : '-');
   }
+}
 }
 
 std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFlags f)
