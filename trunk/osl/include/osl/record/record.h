@@ -1,12 +1,11 @@
 #ifndef _RECORD_H
 #define _RECORD_H
-#include "osl/player.h"
+#include "osl/record/searchInfo.h"
 #include "osl/move.h"
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
-#include "osl/stl/vector.h"
-#include <string>
 #include <iosfwd>
+
 namespace osl
 {
   namespace record
@@ -38,6 +37,7 @@ namespace osl
       KACHI,
       HIKIWAKE,
     };
+
     /**
      * とりあえず tree を表現できるようにする．
      * 合流は考えない．
@@ -50,15 +50,17 @@ namespace osl
       int time;
       std::string comment;
     public:
+      SearchInfo info;
+
       MoveRecord(const Move& mv, int ni); 
       const Move getMove() const;
       int getNodeIndex() const;
       void setTime(int t);
       int getTime() const{ return time; }
-      void setComment(std::string com){ comment=com; }
+      void setComment(const std::string& com){ comment=com; }
       const std::string& getComment() const{ return comment; }
     };
-  
+
     class NodeRecord{
     private:
       NodeType type;
@@ -69,8 +71,8 @@ namespace osl
       NodeType getType() const{ return type; }
       int size() const { return moves.size(); }
       int at(int index) const{ return moves.at(index); }
-      void setComment(std::string com){ comment=com; }
-      std::string getComment() const{ return comment; }
+      void setComment(const std::string& com){ comment=com; }
+      const std::string& getComment() const{ return comment; }
       void addMoveRecord(int moveIndex);
     };
   
@@ -85,9 +87,9 @@ namespace osl
       Record();
       void init();
       void setVersion(const std::string& str);
-      const std::string getVersion() const;
+      const std::string& getVersion() const;
       void setPlayer(Player player,const std::string& str);
-      const std::string getPlayer(Player player) const;
+      const std::string& getPlayer(Player player) const;
       void setInitialState(const SimpleState& state);
       SimpleState const& getInitialState() const;
       int addNodeRecord();
@@ -99,6 +101,8 @@ namespace osl
       void save(ORecordStream&); 
       const vector<Move> getMoves() const;
       void getMoves(vector<Move>&, vector<int>&) const;
+      void getMoves(vector<Move>&, vector<int>&, vector<std::string>&,
+		    vector<SearchInfo>&) const;
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
     };

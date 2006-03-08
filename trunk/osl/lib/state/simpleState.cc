@@ -423,6 +423,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 
 bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
 {
+  assert(move.isNormal());
   const Position from=move.from();
   const Position to=move.to();
   const Ptype ptype=move.ptype();

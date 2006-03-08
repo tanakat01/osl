@@ -53,13 +53,13 @@ namespace record
   void Record::setVersion(const std::string& str){
     version=str;
   }
-  const std::string Record::getVersion() const{
+  const std::string& Record::getVersion() const{
     return version;
   }
   void Record::setPlayer(Player player,const std::string& str){
     playerNames[playerToIndex(player)]=str;
   }
-  const std::string Record::getPlayer(Player player) const{
+  const std::string& Record::getPlayer(Player player) const{
     return playerNames[playerToIndex(player)];
   }
   void Record::setInitialState(const SimpleState& state){
@@ -83,19 +83,19 @@ namespace record
     return mrs.size()-1;
   }
   NodeRecord* Record::nodeOf(int index){
-    return &nrs[index];
+    return &nrs.at(index);
   }
   const NodeRecord* Record::nodeOf(int index) const{
-    return &nrs[index];
+    return &nrs.at(index);
   }
   MoveRecord* Record::moveOf(int index){
-    return &mrs[index];
+    return &mrs.at(index);
   }
   const MoveRecord* Record::moveOf(int index) const {
-    return &mrs[index];
+    return &mrs.at(index);
   }
   NodeRecord& Record::operator[](int index){
-    return nrs[index];
+    return nrs.at(index);
   }
   
   void RecordVisitor::addMoveAndAdvance(Move move){
@@ -185,7 +185,9 @@ namespace record
 } // namespace osl
 
 void osl::record::
-Record::getMoves(vector<Move>& moves, vector<int>& times) const 
+Record::getMoves(vector<Move>& moves, vector<int>& times,
+		 vector<std::string>& comments,
+		 vector<SearchInfo>& info) const 
 {
   const NodeRecord* node=nodeOf(0);
   while(node->size()>0){
@@ -194,8 +196,19 @@ Record::getMoves(vector<Move>& moves, vector<int>& times) const
     const Move move=mr->getMove();
     moves.push_back(move);
     times.push_back(mr->getTime());
+    comments.push_back(mr->getComment());
+    info.push_back(mr->info);
+
     node=nodeOf(mr->getNodeIndex());
   }
+}
+
+void osl::record::
+Record::getMoves(vector<Move>& moves, vector<int>& times) const 
+{
+  vector<std::string> dummy_comments;
+  vector<SearchInfo> dummy_info;
+  getMoves(moves, times, dummy_comments, dummy_info);
 }
 
 // ;;; Local Variables:
