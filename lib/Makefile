@@ -15,10 +15,11 @@ else
 CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 endif
 
+WARNING_FLAGS += -Werror
 ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
-WARNING_FLAGS += -Werror $(WARN_INLINE)
+WARNING_FLAGS += $(WARN_INLINE)
 endif
 OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 ifndef PROF
