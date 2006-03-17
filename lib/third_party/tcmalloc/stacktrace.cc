@@ -91,11 +91,7 @@ int GetStackTrace(void** result, int max_depth, int skip_count) {
   static const int kStackLength = 64;
   void * stack[kStackLength];
   int size;
-#ifndef __FreeBSD__  
-  size = backtrace(stack, kStackLength);
-#else
   size = 0;
-#endif
   skip_count++;  // we want to skip the current frame as well
   int result_count = size - skip_count;
   if ( result_count < 0 )
