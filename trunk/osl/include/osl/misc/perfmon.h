@@ -8,6 +8,7 @@
 #  include <sys/resource.h>
 #endif
 #include <iosfwd>
+#include <string>
 #include <cassert>
 namespace osl
 {
@@ -66,9 +67,58 @@ namespace osl
 	PerfMon::message(cycles, message, loop);
       }
       static void message(unsigned long long cycles,
-			  const char *message,int loop);
+			  const char *message,long long int loop);
     };
   
+    class TSC
+    {
+      unsigned long long start_time;
+      unsigned long long sum_time;
+      long long int counter;
+      std::string message;
+    public:
+      TSC(const char *m) :start_time(0ll),sum_time(0ll),counter(0ll),message(m) {}
+      void start()
+      {
+#ifdef HAVE_TSC
+	unsigned int ax,dx;
+	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
+	start_time =
+	  (static_cast<unsigned long long>(dx)<<32)
+	  + static_cast<unsigned long long>(ax);
+#endif
+	counter++;
+      }
+      void stop(){
+#ifdef HAVE_TSC
+	unsigned int ax,dx;
+	asm volatile("rdtsc\nmovl %%eax,%0\nmovl %%edx,%1":"=g"(ax),"=g"(dx): :"eax","edx");
+	const unsigned long long end_time
+	  = ((static_cast<unsigned long long>(dx)<<32)
+	     + static_cast<unsigned long long>(ax));
+	sum_time+=end_time - start_time;
+#endif
+      }
+      ~TSC()
+      {
+	PerfMon::message(sum_time,message.c_str(),counter);
+      }
+    };
+    class Counter
+    {
+      unsigned long long int counter;
+      std::string message;
+    public:
+      Counter(const char *m) :counter(0ll),message(m) {}
+      void count()
+      {
+	counter++;
+      }
+      ~Counter()
+      {
+	PerfMon::message(0ll,message.c_str(),counter);
+      }
+    };
     class MeasureTimeLock
     {
       timeval start;
