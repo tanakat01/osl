@@ -75,6 +75,7 @@ OBJS = 	\
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o \
+	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	enter_king/enterKing.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
