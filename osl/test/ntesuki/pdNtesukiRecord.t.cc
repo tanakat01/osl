@@ -15,8 +15,10 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PdNtesukiRecordTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testModify);
+#ifdef USE_DOMINANCE
   CPPUNIT_TEST(testDominanceSet_P);
   //CPPUNIT_TEST(testDominanceSet_Q);
+#endif
   //CPPUNIT_TEST(testDominanceSetWhite_P);
   //CPPUNIT_TEST(testDominanceSetWhite_Q);
   //CPPUNIT_TEST(testSmartPtr);
