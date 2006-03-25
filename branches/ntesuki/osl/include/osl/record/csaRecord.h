@@ -11,19 +11,19 @@ namespace osl
   {
     namespace csa
     {
-      class ICsaRecordStream : public IRecordStream
+      class InputStream : public IRecordStream
       {
       private:
 	std::istream& is;
 	SimpleState state;
 	RecordVisitor rv;
       public:
-	ICsaRecordStream(std::istream& is);
-	virtual ~ICsaRecordStream();
+	InputStream(std::istream& is);
+	virtual ~InputStream();
 
 	/** @throw CsaIOError */
 	virtual void load(Record*);
-	SimpleState getState() const { return state;}
+	const SimpleState& getState() const { return state;}
       };
 
       class CsaFile
@@ -31,7 +31,7 @@ namespace osl
       private:
 	Record rec;
       public:
-	CsaFile(std::string fileName);
+	CsaFile(const std::string& fileName);
 	Record const& getRecord() const;
 	SimpleState const& getInitialState() const;
       };

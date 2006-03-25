@@ -82,7 +82,7 @@ namespace osl
       void init();
       /** ハンディに応じた初期状態に初期化 */
       void init(Handicap h);
-      const Piece SimpleState::getPieceOf(int num) const{
+      const Piece getPieceOf(int num) const{
 	return pieces[num];
       }
       void setPieceOf(int num,Piece p) {

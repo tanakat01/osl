@@ -2,6 +2,7 @@
  */
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairEval.tcc"
+#include "osl/stl/vector.h"
 #include <boost/static_assert.hpp>
 #include <algorithm>
 #include <fstream>
@@ -40,7 +41,23 @@ void osl::eval::ppair::
 PiecePairRawTable::writeInBinaryFile(const char *filename) const
 {
   std::ofstream os(filename);
-  os.write(reinterpret_cast<const char*>(&*values.begin()), sizeof(values));
+  osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
+  for(int i=0;i<82;i++){
+    Position pos0=PositionCompressor::melt(i);
+    for(int j=0;j<82;j++){
+      Position pos1=PositionCompressor::melt(j);
+      for(int k=0;k<PTYPEO_SIZE;k++)
+	for(int l=0;l<PTYPEO_SIZE;l++){
+	  int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));
+	  int index1=PiecePairIndex::indexOf(pos1,static_cast<PtypeO>(l+PTYPEO_MIN));
+	  int index=PiecePairIndex::indexOf(index0,index1);
+
+	  buffer[(i*32+k)*82*32+(j*32+l)]=values[index];
+	}
+    }
+
+  }
+  os.write(reinterpret_cast<const char*>(&*buffer.begin()),buffer.size());
 }
 
 bool osl::eval::ppair::
@@ -49,7 +66,24 @@ loadFromBinaryFile(const char *filename) const
 {
   std::cerr << "PiecePairRawTable loading  " << filename << "\n";
   std::ifstream is(filename);
-  is.read(reinterpret_cast<char*>(&*values.begin()), sizeof(values));
+  osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
+  is.read(reinterpret_cast<char*>(&*buffer.begin()), buffer.size());
+  for(int i=0;i<82;i++){
+    Position pos0=PositionCompressor::melt(i);
+    for(int j=0;j<82;j++){
+      Position pos1=PositionCompressor::melt(j);
+      for(int k=0;k<PTYPEO_SIZE;k++)
+	for(int l=0;l<PTYPEO_SIZE;l++){
+	  int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));
+	  int index1=PiecePairIndex::indexOf(pos1,static_cast<PtypeO>(l+PTYPEO_MIN));
+	  int index=PiecePairIndex::indexOf(index0,index1);
+	  if(!pos0.isPieceStand() && !pos1.isPieceStand())
+	    values[index]=buffer[(i*32+k)*82*32+(j*32+l)];
+	  else
+	    values[index]=0;
+	}
+    }
+  }
   if (! is)
     return false;
 

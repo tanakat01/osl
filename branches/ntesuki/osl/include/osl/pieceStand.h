@@ -171,7 +171,7 @@ namespace osl
     /**
      * 種類毎に this と other の持駒の多い方を取る
      */
-    const PieceStand PieceStand::max(PieceStand other) const
+    const PieceStand max(PieceStand other) const
     {
       // other以上の数持っているptypeに対応するcarryが1になる．
       const unsigned int mask0 = ((flags|carryMask)-other.flags) & carryMask;
@@ -187,7 +187,7 @@ namespace osl
     /**
      * 種類毎に this と other の持駒の多い方を取る (max のalternative)
      */
-    const PieceStand PieceStand::max2(PieceStand other) const
+    const PieceStand max2(PieceStand other) const
     {
       // other以上の数持っているptypeに対応するcarryが1になる．
       const unsigned int diff0=((flags|carryMask)-other.flags);

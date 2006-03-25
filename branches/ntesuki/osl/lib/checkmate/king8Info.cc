@@ -6,6 +6,19 @@
 #include <bitset>
 #include <iostream>
 
+namespace osl
+{
+  namespace checkmate
+  {
+    namespace 
+    {
+      // force instantiation
+      King8Info const (*fb)(NumEffectState const&,Position) = King8Info::make<BLACK>;
+      King8Info const (*fw)(NumEffectState const&,Position) = King8Info::make<WHITE>;
+    }
+  }
+}
+
 std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
 {
   typedef std::bitset<8> bs_t;
@@ -16,6 +29,10 @@ std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
   return os;
 }
 
+namespace osl
+{
+  namespace
+  {
 /**
  * Pの玉やpinされている駒以外からの利きがある.
  * @param state - 盤面(alt(P)の手番とは限らない)
@@ -23,11 +40,8 @@ std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
  * @param pos - 盤面上の(Pの玉から長い利きの位置にあるとは限らない)
  * @param pinned - pinされているPの駒のmask
  */
-using namespace osl;
-using namespace osl::state;
-using namespace osl::container;
-template<osl::Player P>
-static bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos,PieceMask pinned)
+template<Player P>
+bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos,PieceMask pinned)
 {
   assert(state.getKingPosition(P)==target);
   assert(pos.isOnBoard());
@@ -46,6 +60,8 @@ static bool hasEnoughEffect(NumEffectState const& state,Position target,Position
        Board_Table.getShortOffset(Offset32(pos,target))) return true;
   }
   return false;
+}
+  }
 }
 
 template<osl::Player P,osl::Direction Dir>
@@ -94,11 +110,9 @@ King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
   canMoveMask|=hasEffectMask<P,UL>(state,target,pinned);
   canMoveMask|=hasEffectMask<P,L>(state,target,pinned);
   canMoveMask|=hasEffectMask<P,DL>(state,target,pinned);
-#if 0
-  std::cerr << "king8Info=" << King8Info(canMoveMask) << std::endl;
-#endif
   return King8Info(canMoveMask);
 }
+
 template<osl::Player P>
 const osl::checkmate::King8Info osl::checkmate::
 King8Info::make(NumEffectState const& state,Position target)

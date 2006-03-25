@@ -2,19 +2,35 @@
  */
 
 #include "osl/checkmate/immediateCheckmate.tcc"
+#include "osl/checkmate/king8Info.h"
 
-using namespace osl;
-using namespace osl::checkmate;
+namespace osl
+{
+  namespace checkmate
+  {
+    template 
+    bool ImmediateCheckmate::
+    hasCheckmateMove<BLACK>(NumEffectState const&, King8Info, Position, Move&);
+    template 
+    bool osl::checkmate::ImmediateCheckmate::
+    hasCheckmateMove<WHITE>(NumEffectState const&, King8Info, Position, Move&);
 
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
-template 
-bool osl::checkmate::ImmediateCheckmate::
-hasCheckmateMove<BLACK>(NumEffectState const&);
+    template 
+    bool ImmediateCheckmate::
+    hasCheckmateMove<BLACK>(NumEffectState const&, Move&);
+    template 
+    bool osl::checkmate::ImmediateCheckmate::
+    hasCheckmateMove<WHITE>(NumEffectState const&, Move&);
 
-template 
-bool osl::checkmate::ImmediateCheckmate::
-hasCheckmateMove<WHITE>(NumEffectState const&);
-#endif
+    template 
+    bool ImmediateCheckmate::
+    hasCheckmateMove<BLACK>(NumEffectState const&);
+    template 
+    bool osl::checkmate::ImmediateCheckmate::
+    hasCheckmateMove<WHITE>(NumEffectState const&);
+  }
+}
+
 bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(Player pl,NumEffectState const& state)
 {
