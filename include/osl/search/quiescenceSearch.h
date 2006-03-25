@@ -3,7 +3,7 @@
 #ifndef _QUIESCENCESEARCH_H
 #define _QUIESCENCESEARCH_H
 
-#include "osl/search/searchEvalBase.h"
+#include "osl/search/fixedEval.h"
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchState.h"
 #include "osl/eval/pieceEval.h"
@@ -38,9 +38,9 @@ namespace osl
      *
      */
     template <class EvalT>
-    class QuiescenceSearch : protected SearchEvalBase<EvalT>, private QSearchTraits
+    class QuiescenceSearch : protected FixedEval, private QSearchTraits
     {
-      typedef SearchEvalBase<EvalT> base_t;
+      typedef FixedEval base_t;
       SearchStateCore& state;
       SimpleHashTable& table;
       int root_depth;
@@ -60,7 +60,7 @@ namespace osl
 	return max_depth - depthFromRoot();
       }
     public:
-      typedef typename base_t::eval_t eval_t;
+      typedef EvalT eval_t;
       typedef NumEffectState effect_state_t;
       using base_t::isWinValue;
 

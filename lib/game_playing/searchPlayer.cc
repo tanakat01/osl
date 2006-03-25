@@ -9,7 +9,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
-#include "osl/search/searchEvalBase.h"
+#include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/searchMoveList.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
