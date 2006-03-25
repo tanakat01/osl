@@ -269,10 +269,6 @@ attack(PdNtesukiRecord* record,
 
   /* 攻める手の実行
    */
-#ifdef DELAY_NOPROMOTE
-  bool read_nopromote = false;
-#endif
-
   bool unknown = false;
 
   /* 手を選ぶ
