@@ -29,7 +29,6 @@ using namespace osl;
 using namespace osl::checkmate;
 using namespace osl::misc;
 using osl::checkmate::analyzer::ProofTreeDepth;
-using record::csa::ICsaRecordStream;
 void usage(const char *prog)
 {
   using namespace std;
@@ -216,8 +215,8 @@ void searchFile(const char *filename)
  */
 void readCsaState(std::istream& is, SimpleState& state)
 {
-  record::Record rec;
-  ICsaRecordStream irs(is);
+  Record rec;
+  record::csa::InputStream irs(is);
   irs.load(&rec);
   state = rec.getInitialState();
 }

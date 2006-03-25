@@ -15,10 +15,11 @@ else
 CXXOPTFLAGS = $(RELEASE_CXX_OPTFLAGS) -DNDEBUG
 endif
 
+WARNING_FLAGS += -Werror
 ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
-WARNING_FLAGS += -Werror $(WARN_INLINE)
+WARNING_FLAGS += $(WARN_INLINE)
 endif
 OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 ifndef PROF
@@ -74,6 +75,7 @@ OBJS = 	\
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o \
+	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	enter_king/enterKing.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \

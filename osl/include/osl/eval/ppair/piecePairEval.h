@@ -73,10 +73,12 @@ namespace osl
 	 * @param new_index 駒+移動先
 	 */
 	static int adjustPairs(const SimpleState& state,
+			       unsigned int new_index);    
+	static int adjustPairs(const SimpleState& state,
 			       unsigned int old_index, unsigned int new_index);    
 	static int adjustPairs(const SimpleState& state, 
 			       unsigned int old_index, unsigned int old_index2, 
-			       unsigned int new_index, unsigned int new_index2);
+			       unsigned int new_index);
 	static int diffAfterSimpleMove(const SimpleState& state,
 				       Position from, Position to, 
 				       int promote_mask)
@@ -89,9 +91,8 @@ namespace osl
 	}
 	static int diffAfterDropMove(const SimpleState& state,Position to,PtypeO ptypeo)
 	{
-	  const unsigned int old_index = PiecePairIndex::indexOf(Position::STAND(), ptypeo);
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, ptypeo);
-	  return adjustPairs(state, old_index, new_index);
+	  return adjustPairs(state, new_index);
 	}
 	static int diffAfterCaptureMove(const SimpleState& state,
 					Position from, Position to, 
@@ -103,10 +104,8 @@ namespace osl
 	  const unsigned int new_index = PiecePairIndex::indexOf(to, newPtypeO);
 
 	  const unsigned int indexVictim = PiecePairIndex::indexOf(to, victim);
-	  const unsigned int indexCaptured = 
-	    PiecePairIndex::indexOf(Position::STAND(), captured(victim));
 	  return adjustPairs(state, old_index, indexVictim, 
-			     new_index, indexCaptured);
+			     new_index);
 	}
 	/**
 	 * 関係の値をPiece 毎の価値に変換する.

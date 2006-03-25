@@ -13,7 +13,10 @@ namespace osl
     namespace ppair
     {
       /**
-       * PiecePairEvalTable の添字計算
+       * PiecePairEvalTable の添字計算.
+       * キャッシュのヒット率を上げるために，r2246から計算を変更する．
+       * r2246以降では片方あるいは両方がPosition::STAND()の場合は
+       * tableの中身が0であるとして，差分計算の対象から外す．
        */
       struct PiecePairIndex
       {
@@ -53,15 +56,15 @@ namespace osl
 	}
 	static unsigned int indexOf(Position pos, PtypeO ptypeo)
 	{
-	  const int result = ptypeOIndexOf(ptypeo)
-	    + maxPtypeOIndex*positionIndexOf(pos);
+	  const int result = maxPositionIndex*ptypeOIndexOf(ptypeo)
+	    + positionIndexOf(pos);
 	  return result;
 	}
 	/** 逆変換 */
 	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
 	{
-	  ptypeo = static_cast<PtypeO>((index % maxPtypeOIndex)+PTYPEO_MIN);
-	  pos    = PositionCompressor::melt(index / maxPtypeOIndex);
+	  ptypeo = static_cast<PtypeO>((index / maxPositionIndex)+PTYPEO_MIN);
+	  pos    = PositionCompressor::melt(index % maxPositionIndex);
 	}
 
 	static unsigned int indexOf(Piece piece)

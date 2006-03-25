@@ -22,7 +22,7 @@ class generateAllMovesTest : public CppUnit::TestFixture {
  private:
   osl::SimpleState state;
  public:
-  generateAllMovesTest::generateAllMovesTest();
+  generateAllMovesTest();
   void testMoveGen();
   void testMoveMember();
 };
