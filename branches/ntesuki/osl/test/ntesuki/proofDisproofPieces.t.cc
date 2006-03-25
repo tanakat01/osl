@@ -211,7 +211,7 @@ void ProofDisproofPieces::test_proof0tesuki1()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
 
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  const int ntesuki_num = searcher.searchSlow(state.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
   HashKey key = HashKey::calcHash(state);
@@ -231,6 +231,126 @@ void ProofDisproofPieces::test_proof0tesuki2()
    *  probles/100/4/1.csa
    *  by ntesuki_searcher 2153
    */
+  {
+  SimpleState state=CsaString(
+   "P1-KY-OU *  *  *  *  *  * -KY\n"
+   "P2 * +KI *  *  *  *  *  *  * \n"
+   "P3 *  * +GI * -GI * -KE * -FU\n"
+   "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+   "P5 * +KE *  *  * -FU *  *  * \n"
+   "P6+FU-FU *  * +FU *  *  *  * \n"
+   "P7 *  * +FU+FU * +FU+FU * +FU\n"
+   "P8 *  * +KI+GI *  *  *  *  * \n"
+   "P9+KY * +OU * +KI * -RY+KE+KY\n"
+   "P+00KE\n"
+   "P-00KA00KI00GI00FU00FU00FU00HI\n"
+   "-\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
+  SimpleState state=CsaString(
+   "P1-KY-OU *  *  *  *  *  * -KY\n"
+   "P2 *  *  *  *  *  *  *  *  * \n"
+   "P3 *  * +GI * -GI * -KE * -FU\n"
+   "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+   "P5 * +KE *  *  * -FU *  *  * \n"
+   "P6+FU-FU *  * +FU *  *  *  * \n"
+   "P7 *  * +FU+FU * +FU+FU * +FU\n"
+   "P8 *  * +KI+GI *  *  *  *  * \n"
+   "P9+KY * +OU * +KI * -RY+KE+KY\n"
+   "P+00KI\n"
+   "P-00KA00KI00GI00FU00FU00FU00HI00KE\n"
+   "+\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(GOLD, 1);
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
+  SimpleState state=CsaString(
+   "P1-KY-OU *  *  *  *  *  * -KY\n"
+   "P2 *  *  *  *  *  *  *  *  * \n"
+   "P3 *  * +GI * -GI * -KE * -FU\n"
+   "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+   "P5 * +KE *  *  * -FU *  *  * \n"
+   "P6+FU-FU *  * +FU *  *  *  * \n"
+   "P7 *  * +FU+FU * +FU+FU * +FU\n"
+   "P8 *  * +KI+GI *  *  *  *  * \n"
+   "P9+KY * +OU * +KI * -RY+KE+KY\n"
+   "P+00KI00KE\n"
+   "P-00KA00KI00GI00FU00FU00FU00HI\n"
+   "+\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(GOLD, 1);
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
+  SimpleState state=CsaString(
+   "P1-KY *  *  *  *  *  *  * -KY\n"
+   "P2 * -OU *  *  *  *  *  *  * \n"
+   "P3 *  * +GI * -GI * -KE * -FU\n"
+   "P4-FU * -FU-FU-FU-KA-FU *  * \n"
+   "P5 * +KE *  *  * -FU *  *  * \n"
+   "P6+FU-FU *  * +FU *  *  *  * \n"
+   "P7 *  * +FU+FU * +FU+FU * +FU\n"
+   "P8 *  * +KI+GI *  *  *  *  * \n"
+   "P9+KY * +OU * +KI * -RY+KE+KY\n"
+   "P+00KI00KE\n"
+   "P-00KA00KI00GI00FU00FU00FU00HI\n"
+   "-\n").getInitialState();
+  NumEffectState nState(state);
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+
+  const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+
+  HashKey key = HashKey::calcHash(state);
+  PdNtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+  PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
+
+  PieceStand correct;
+  correct.add(GOLD, 1);
+  CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+
   {
   SimpleState state=CsaString(
    "P1-KY *  *  *  *  *  *  * -KY\n"
