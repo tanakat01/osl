@@ -1320,8 +1320,10 @@ defense(PdNtesukiRecord* record,
       }//has record
 
       /* Proof Disproof の調整はここで */
+#if 0
       proof += move.c_proof;
       disproof += move.c_disproof;
+#endif
 
       if (!is_old)
       {

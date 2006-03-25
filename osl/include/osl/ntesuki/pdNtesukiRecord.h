@@ -37,7 +37,6 @@ namespace osl
       class VisitLock;
       class UnVisitLock;
 
-
       /** 各プレイヤの持駒 */
       PieceStand black_stand, white_stand;
 
