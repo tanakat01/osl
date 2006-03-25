@@ -5,7 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/pieceStand.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 #include <cstddef>
 
 namespace osl
@@ -26,7 +26,7 @@ namespace osl
     class OraclePoolLastMove
     {
       class Table;
-      boost::scoped_ptr<Table> oracles;
+      boost::shared_ptr<Table> oracles;
     public:
       explicit OraclePoolLastMove(Player attacker);
       ~OraclePoolLastMove();

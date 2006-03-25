@@ -132,6 +132,7 @@ void osl::RepetitionCounter::
 pop()
 {
   assert(order());
+  assert(hash_history.size()>0);
   const HashKey last_key = hash_history.top();
   hash_history.pop();
   

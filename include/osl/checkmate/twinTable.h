@@ -4,7 +4,7 @@
 #define _TWIN_HASHTABLE_H
 
 #include "osl/checkmate/twinEntry.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
@@ -19,7 +19,7 @@ namespace osl
     class TwinTable
     {
       class Table;
-      boost::scoped_ptr<Table> table;
+      boost::shared_ptr<Table> table;
     public:
       TwinTable();
       ~TwinTable();

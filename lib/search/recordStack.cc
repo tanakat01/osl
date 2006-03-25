@@ -9,6 +9,14 @@ RecordStack::RecordStack()
   clear();
 }
 
+osl::search::
+RecordStack::RecordStack(RecordStack const& r)
+  : data(),root_record(r.root_record)
+{
+  for(size_t i=0;i<r.size();i++)
+    data.push_back(0);
+}
+
 void osl::search::
 RecordStack::clear()
 {
