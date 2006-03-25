@@ -21,6 +21,7 @@ namespace osl
       SimpleHashRecord *root_record;
     public:
       RecordStack();
+      RecordStack(const RecordStack&);
       void clear();
       void push(SimpleHashRecord **r) { assert(r); data.push_back(r); }
       void pop() { assert(size() > 1); data.pop_back(); }
