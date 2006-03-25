@@ -6,7 +6,7 @@
 #include "osl/position.h"
 #include "osl/player.h"
 #include "osl/pieceStand.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 #include <cstddef>
 
 namespace osl
@@ -22,8 +22,8 @@ namespace osl
     class OraclePool
     {
       class Table;
-      boost::scoped_ptr<Table> proof_oracles;
-      boost::scoped_ptr<Table> disproof_oracles;
+      boost::shared_ptr<Table> proof_oracles;
+      boost::shared_ptr<Table> disproof_oracles;
     public:
       explicit OraclePool(Player attacker);
       ~OraclePool();

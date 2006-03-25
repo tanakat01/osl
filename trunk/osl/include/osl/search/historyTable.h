@@ -5,7 +5,7 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 #include <iosfwd>
 
 namespace osl
@@ -15,7 +15,7 @@ namespace osl
     class HistoryTable
     {
       class Table;
-      boost::scoped_ptr<Table> table;
+      boost::shared_ptr<Table> table;
       static const int maximum_logp = 2000;
     public:
       HistoryTable();

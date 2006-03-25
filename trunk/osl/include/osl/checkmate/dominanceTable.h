@@ -6,7 +6,7 @@
 #include "osl/checkmate/twinTable.h"
 #include "osl/checkmate/visitedCounter.h"
 #include "osl/player.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
@@ -26,9 +26,9 @@ namespace osl
     class DominanceTable : public TwinTableHolder, public VisitedCounter
     {
       class Table;
-      boost::scoped_ptr<Table> table;
+      boost::shared_ptr<Table> table;
       const Player attacker;
-      boost::scoped_ptr<CheckHashRecord> rootNode;
+      boost::shared_ptr<CheckHashRecord> rootNode;
     public:
       typedef hash::HashKey HashKey;
 

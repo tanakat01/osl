@@ -6,7 +6,7 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/twinTable.h"
 #include "osl/checkmate/visitedCounter.h"
-#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
@@ -25,7 +25,7 @@ namespace osl
     class SimpleCheckHashTable : public TwinTableHolder, public VisitedCounter
     {
       class Table;
-      boost::scoped_ptr<Table> table;
+      boost::shared_ptr<Table> table;
       const Player attacker;
       CheckHashRecord rootNode;
     public:
