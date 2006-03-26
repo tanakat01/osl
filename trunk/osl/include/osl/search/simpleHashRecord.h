@@ -10,6 +10,9 @@
 #include "osl/checkmate/oracleAges.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/category/categoryFlags.h"
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
 #include <cassert>
 
 namespace osl
@@ -17,9 +20,9 @@ namespace osl
   namespace search
   {
     /**
-     * SimpleHashTable の中に記録するエントリ
+     * SimpleHashRecord のデータのうちlock, public なデータ以外
      */
-    class SimpleHashRecord
+    struct SimpleHashRecordBase
     {
       signed short upper_limit;
       signed short lower_limit;
@@ -34,15 +37,43 @@ namespace osl
       category::CategoryFlags used_categories;
       /** moves を更新したときのlimit */
       signed short limit_of_moves;
+      SimpleHashRecordBase()
+	: upper_limit(-1), lower_limit(-1), checkmate_nodes(0), 
+	  threatmate_nodes(0), limit_of_moves(-1)
+      {
+      }
+    };
+    /**
+     * SimpleHashTable の中に記録するエントリ
+     */
+    class SimpleHashRecord : private SimpleHashRecordBase
+    {
+#ifdef OSL_SMP
+      typedef osl::misc::LightMutex Mutex;
+      mutable Mutex mutex;
+#endif
     public:
       /** 取り合いで使うデータ */
       QuiescenceRecord qrecord;
       bool is_king_in_check;
 
-      SimpleHashRecord() 
-	: upper_limit(-1), lower_limit(-1), checkmate_nodes(0), 
-	  threatmate_nodes(0), limit_of_moves(-1), is_king_in_check(false)
+      SimpleHashRecord() : is_king_in_check(false)
       {
+      }
+      /**
+       * copy constructor: copy everything except for mutex
+       */
+      SimpleHashRecord(const SimpleHashRecord& src)
+	: SimpleHashRecordBase(src), qrecord(src.qrecord), 
+	  is_king_in_check(src.is_king_in_check)
+      {
+      }
+      SimpleHashRecord& operator=(const SimpleHashRecord& src)
+      {
+	SimpleHashRecordBase::operator=(src);
+	qrecord = src.qrecord;
+	is_king_in_check = src.is_king_in_check;
+	return *this;
       }
       /**
        * @param max このrecordで使って良いノード数
@@ -50,6 +81,9 @@ namespace osl
        */
       int checkmateNodesLeft(int max)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if (max > checkmate_nodes)
 	{
 	  const int left = max - checkmate_nodes;
@@ -64,6 +98,9 @@ namespace osl
        */
       int threatmateNodesLeft(int max)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if (max > threatmate_nodes)
 	{
 	  const int left = max - threatmate_nodes;
@@ -74,6 +111,9 @@ namespace osl
       }
       category::CategoryFlags& prepareGenerate(int new_limit, int margin)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if (limit_of_moves + margin < new_limit)
 	{
 	  used_categories.clear();
@@ -87,6 +127,9 @@ namespace osl
        */
       void setAbsoluteValue(Move best_move, int value, int limit)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	lower_limit = limit;
 	lower_bound = value;
 	upper_limit = limit;
@@ -102,6 +145,9 @@ namespace osl
       void setLowerBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert((value % 2) == 0);
 	assert(limit >= 0);
 	if (limit < lower_limit)
@@ -127,6 +173,9 @@ namespace osl
       void setUpperBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert((value % 2) == 0);
 	assert(limit >= 0);
 	if (limit < upper_limit)
@@ -207,6 +256,9 @@ namespace osl
       }
       void resetValue()
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	lower_limit = -1;
 	upper_limit = -1;
       }
@@ -214,6 +266,9 @@ namespace osl
       template <Player P>
       bool hasGreaterLowerBound(int limit, int threshold, int& val) const
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if ((lowerLimit() < limit)
 	    || (EvalTraits<P>::betterThan(threshold, lowerBound())))
 	  return false;
@@ -224,6 +279,9 @@ namespace osl
       template <Player P>
       bool hasLesserUpperBound(int limit, int threshold, int& val) const
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if ((upperLimit() < limit)
 	    || (EvalTraits<P>::betterThan(upperBound(), threshold)))
 	  return false;
