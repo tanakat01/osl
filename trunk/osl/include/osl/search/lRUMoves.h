@@ -22,6 +22,17 @@ namespace osl
       mutable Mutex mutex;
 #endif
     public:
+      LRUMoves() {}
+      LRUMoves(const LRUMoves& src)
+	: moves(src.moves)
+      {
+      }
+      LRUMoves& operator=(const LRUMoves& src)
+      {
+	moves = src.moves;
+	return *this;
+      }
+
       void clear()
       {
 #ifdef OSL_SMP
