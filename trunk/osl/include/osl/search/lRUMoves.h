@@ -5,21 +5,35 @@
 
 #include "osl/move.h"
 #include "osl/misc/carray.h"
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
 
 namespace osl
 {
   namespace search
   {
-    struct LRUMoves
+    class LRUMoves
     {
       typedef CArray<Move, 2> moves_t;
       moves_t moves;
+#ifdef OSL_SMP
+      typedef osl::misc::LightMutex Mutex;
+      mutable Mutex mutex;
+#endif
+    public:
       void clear()
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	moves.fill(Move::INVALID());
       }
       void setMove(Move best_move)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if (best_move.isNormal() && moves[0] != best_move)
 	{
 	  moves[1] = moves[0];

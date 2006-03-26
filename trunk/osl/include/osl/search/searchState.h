@@ -16,11 +16,20 @@
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/alarm.h"
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
   namespace search
   {
+    /**
+     * 並列探索をする場合に共有されるもの
+     */
+    struct SearchStateShared
+    {
+      BigramKillerMove bigram_killers;
+      HistoryTable history_table;
+    };
     /**
      * QuiescenceSearch でも必要な部分
      */
@@ -35,12 +44,11 @@ namespace osl
       PathEncoding current_path;
       MoveStack move_history;
       KillerMoveTable killer_moves;
-      BigramKillerMove bigram_killers;
       int root_depth;
       RecordStack record_stack;
     protected:
-      HistoryTable history_table;
       RepetitionCounter repetition_counter;
+      boost::shared_ptr<SearchStateShared> shared;
       /**
        * 値によっては探索中止
        */
@@ -102,15 +110,15 @@ namespace osl
 	const Move last_move = lastMove();
 	if (! last_move.isInvalid())
 	{
-	  bigram_killers.setMove(last_move, best_move);
+	  shared->bigram_killers.setMove(last_move, best_move);
 	}
       }
       void getBigramKillerMoves(MoveVector& moves) const
       {
-	bigram_killers.getMove(state(), lastMove(), moves);
+	shared->bigram_killers.getMove(state(), lastMove(), moves);
 #ifdef TRI_PLY_BIGRAM_KILLERS
 	if (move_history.hasLastMove(3))
-	  bigram_killers.getMove(state(), lastMove(3), moves);
+	  shared->bigram_killers.getMove(state(), lastMove(3), moves);
 #endif
       }
       void getKillerMoves(MoveVector& moves) const
@@ -119,12 +127,12 @@ namespace osl
 	killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
-	return bigram_killers;
+	return shared->bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
       const HistoryTable& historyTable() const
       {
-	return history_table;
+	return shared->history_table;
       }
       
       // doUndo
@@ -312,7 +320,7 @@ namespace osl
       {
 	if (best_move.isPass())
 	  return;
-	history_table.setMove(curLimit(), best_move);
+	shared->history_table.setMove(curLimit(), best_move);
 	SearchStateCore::setKillerMove(best_move);
       }
       

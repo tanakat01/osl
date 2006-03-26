@@ -10,7 +10,8 @@
 osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(c), current_path(s.getTurn()),
-    root_depth(0), stop_flag(Alarm::UNAVAILABLE)
+    root_depth(0), shared(new SearchStateShared()),
+    stop_flag(Alarm::UNAVAILABLE)
 {
   setState(s);
   assert(hasLastRecord());
@@ -52,8 +53,7 @@ SearchStateCore::setState(const NumEffectState& s)
     current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
   killer_moves.clear();
-  bigram_killers.clear();
-  history_table.clear();
+  shared.reset(new SearchStateShared());
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);
   repetition_counter.push(key, s);
@@ -73,7 +73,8 @@ SearchStateCore::setHistory(const MoveStack& h)
 void osl::search::
 SearchStateCore::setBigramKillerMove(const BigramKillerMove& killers)
 {
-  bigram_killers = killers;
+  shared.reset(new SearchStateShared());
+  shared->bigram_killers = killers;
 }
 
 bool osl::search::
