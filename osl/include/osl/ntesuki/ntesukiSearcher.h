@@ -79,6 +79,8 @@ namespace osl
       unsigned int pass_attack_count, pass_attack_success_count;
       unsigned int isshogi_defense_count, isshogi_defense_success_count;
       unsigned int isshogi_attack_count, isshogi_attack_success_count;
+      unsigned int immediate_win, immediate_lose;
+      unsigned int attack_back_count;
 
     public:
       NtesukiSearcher(State& state,
