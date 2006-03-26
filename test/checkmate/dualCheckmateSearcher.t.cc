@@ -20,6 +20,7 @@ class DualCheckmateSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInfty2);
   CPPUNIT_TEST(testNoCheckmate);
   CPPUNIT_TEST(testPawnCheckmate);
+  CPPUNIT_TEST(testCopy);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testDistance();
@@ -28,6 +29,7 @@ public:
   void testInfty2();
   void testNoCheckmate();
   void testPawnCheckmate();
+  void testCopy();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(DualCheckmateSearcherTest);
 
@@ -165,10 +167,11 @@ void DualCheckmateSearcherTest::testCheck()
     CPPUNIT_ASSERT_EQUAL(table.size(), rootTreeSize);
     CPPUNIT_ASSERT(analyzer.proofTreeSize(record,key,path,true)
 		   <= rootTreeSize);
-    if (! isShortTest) 
+    if (! isShortTest) {
       analyzer.showProofTree(record,key,path,true,std::cerr);
-    std::cerr << analyzer.proofTreeSize(record,key,path,true)
-	      << " < " << rootTreeSize << "\n";
+      std::cerr << analyzer.proofTreeSize(record,key,path,true)
+		<< " < " << rootTreeSize << "\n";
+    }
   }
   
   {
@@ -258,6 +261,19 @@ void DualCheckmateSearcherTest::testInfty2()
   checker.setVerbose(!isShortTest);
   const bool lose = checker.isLosingState<BLACK>(100, hState, hState.getHash(), path);
   CPPUNIT_ASSERT(! lose);
+}
+
+void DualCheckmateSearcherTest::testCopy()
+{
+  // should have different table on copy
+  DualCheckmateSearcher<> searcher(limit);
+  DualCheckmateSearcher<> searcher2(searcher);
+  CPPUNIT_ASSERT(&searcher.getTable(BLACK) != &searcher2.getTable(BLACK));
+#if 0
+  // currently not supported
+  DualCheckmateSearcher<> searcher3(limit);
+  searcher3 = searcher;
+#endif
 }
 
 

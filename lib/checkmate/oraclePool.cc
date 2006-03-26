@@ -35,6 +35,7 @@ struct osl::checkmate::OraclePool::Table
   typedef osl::misc::LightMutex Mutex;
   mutable Mutex mutex;
 #endif
+
   hash_map_t table;
   const Player defender;
   explicit Table(Player attacker) : defender(alt(attacker))

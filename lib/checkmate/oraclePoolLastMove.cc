@@ -4,6 +4,9 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/state/simpleState.h"
 #include "osl/stl/hash_map.h"
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
 #include <algorithm>
 
 typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
@@ -11,8 +14,14 @@ typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
 
 struct osl::checkmate::OraclePoolLastMove::Table 
 {
+#ifdef OSL_SMP
+  typedef osl::misc::LightMutex Mutex;
+  mutable Mutex mutex;
+#endif
+
   hash_map_t table;
   const Player defender;
+
   explicit Table(Player attacker) : defender(alt(attacker))
   {
   }
@@ -34,11 +43,17 @@ struct osl::checkmate::OraclePoolLastMove::Table
   const CheckHashRecord *& get(Position king_position, Move last_move)
   {
     const int key = makeKey(king_position, last_move);
+#ifdef OSL_SMP
+    Mutex::scoped_lock lk(mutex);
+#endif
     return table[key];
   }
   const CheckHashRecord * find(Position king_position, Move last_move) const
   {
     const int key = makeKey(king_position, last_move);
+#ifdef OSL_SMP
+    Mutex::scoped_lock lk(mutex);
+#endif
     hash_map_t::const_iterator pos = table.find(key);
     if (pos != table.end())
       return pos->second;
