@@ -182,7 +182,7 @@ namespace osl
 	if (! has_record)
 	  return false;
 	assert(record);
-	return (record->moves().size() < QSearchPrivateTraits::MinimumMoves);
+	return (record->moves_size() < QSearchPrivateTraits::MinimumMoves);
       }
     };
   } // namespace search
@@ -366,9 +366,11 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	  }
 	  else
 	  {
+#ifndef OSL_SMP
 	    assert((record->lowerDepth() < depth())
 		   || EvalTraits<P>::notLessThan(cur_val, record->lowerBound())
 		   || state.abort(move));
+#endif
 	    record->setLowerBound(depth(), cur_val, move);
 	  }
 	}
@@ -507,7 +509,9 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
   int result;
   if (record)
   {
+#ifndef OSL_SMP
     assert((! record->isVisited()) || state.abort(Move::INVALID()));
+#endif
     record->setVisited();
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth);
@@ -692,8 +696,10 @@ searchMain(QuiescenceRecord *record,
     if (QSearchUtil<has_record>::isRecorded
 	(record, QuiescenceFlags::KING_ESCAPE))
     {
+      MoveVector record_moves;
+      record->loadMoves(record_moves);
       examineMoves<P,has_record,false,KING_ESCAPE>
-	(record, cur_val, &*(record->moves().begin()),&*(record->moves().end()),
+	(record, cur_val, &*record_moves.begin(),&*record_moves.end(),
 	 alpha, beta, ev, additional_depth);
     }
     else
@@ -777,8 +783,10 @@ searchMain(QuiescenceRecord *record,
       alpha = cur_val + EvalTraits<P>::delta;
       if (has_record)
       {
+#ifndef OSL_SMP
 	assert((record->lowerDepth() < depth())
 	       || EvalTraits<P>::notLessThan(cur_val, record->lowerBound()));
+#endif
 	record->setLowerBound(depth(), cur_val, record->bestMove());
       }
       if (EvalTraits<P>::betterThan(cur_val, beta))
@@ -804,36 +812,32 @@ searchMain(QuiescenceRecord *record,
   {
     // has_record
     // best move
-    if (record->bestMove().isNormal())
+    const Move bestmove_in_record=record->bestMove();
+    if (bestmove_in_record.isNormal())
     {
       assert(state.state().template isAlmostValidMove<false>(record->bestMove()));
       assert(moves.empty());
-      moves.push_back(record->bestMove());
+      moves.push_back(bestmove_in_record);
       if (examineMoves<P,has_record,false,UNKNOWN>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
 	   additional_depth))
 	return cur_val;
       moves.clear();
-      last_capture_piece = state.state().getPieceOnBoard(record->bestMove().to());
+      last_capture_piece = state.state().getPieceOnBoard(bestmove_in_record.to());
     }
     // killer moves
     MoveVector killer_moves;
     state.getBigramKillerMoves(killer_moves);
     assert(moves.empty());
+    MoveVector record_moves;
+    record->loadMoves(record_moves);
     for (MoveVector::const_iterator p=killer_moves.begin(); 
 	 p!=killer_moves.end(); ++p)
     {
-      if (std::find(record->moves().begin(), record->moves().end(), *p)
-	  == record->moves().end())
+      if (std::find(record_moves.begin(), record_moves.end(), *p)
+	  == record_moves.end())
 	moves.push_back(*p);
     }
-    record->reserveMoves(moves.size());
-    // NOTE: we need to identify range of already generated moves
-    // *BEFORE* addition of killer moves, and
-    // *AFTER* rooms for killer moves are reserved.
-    // (vector::push_back may invalidate all iterators)
-    const Move *first = &*(record->moves().begin());
-    const Move *last  = &*(record->moves().end());
     record->addKillerMoves(moves);
     
     if (examineMoves<P,has_record,false,UNKNOWN>
@@ -842,7 +846,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
     // already generated moves
     if (examineMoves<P,has_record,false,UNKNOWN>
-	(record, cur_val, first, last, alpha, beta, ev, additional_depth))
+	(record, cur_val, &*record_moves.begin(), &*record_moves.end(), alpha, beta, ev, additional_depth))
       return cur_val;
     moves.clear();
   }
@@ -957,7 +961,7 @@ searchMain(QuiescenceRecord *record,
   if ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot)
       || (isMajorBasic(last2_move.capturePtype())
 	  && ((depthFromRoot() < QSearchPrivateTraits::DropDepthFromRoot+2)
-	      || (has_record && record->moves().size() < 4)
+	      || (has_record && record->moves_size() < 4)
 	    ))
       || QSearchUtil<has_record>::moreMoves(record))
   {
@@ -1166,7 +1170,9 @@ finish:
       record = qallocate(table, state.currentHash(), 0);
       if (record)
       {
+#ifndef OSL_SMP
 	assert(! record->isVisited());
+#endif
 	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			      result, checkmate_move);
       }
