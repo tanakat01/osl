@@ -50,14 +50,6 @@ testGetAttackMoves()
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL(size_t(84), moves.size());
-    
-    int attack_count = 0;
-    for (NtesukiMoveList::const_iterator m = moves.begin();
-	 m != moves.end(); ++m)
-    {
-      if (m->isAttack()) attack_count++;
-    }
-    CPPUNIT_ASSERT_EQUAL(19, attack_count);
   }
   {
     SimpleState state=CsaString(
@@ -81,14 +73,6 @@ testGetAttackMoves()
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)90, moves.size());
-    
-    int attack_count = 0;
-    for (NtesukiMoveList::const_iterator m = moves.begin();
-	 m != moves.end(); ++m)
-    {
-      if (m->isAttack()) attack_count++;
-    }
-    CPPUNIT_ASSERT_EQUAL(28, attack_count);
   }
   {
     SimpleState state = CsaString(
@@ -112,14 +96,6 @@ testGetAttackMoves()
     
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());
-    int attack_count  = 0;
-    for (NtesukiMoveList::const_iterator m = moves.begin();
-	 m != moves.end(); ++m)
-    {
-      if (m->isAttack()) attack_count++;
-    }
-    /* all moves are attack moves when under attack */
-    CPPUNIT_ASSERT_EQUAL(6, attack_count);
   }
   {
     SimpleState state		      =	CsaString(
@@ -142,14 +118,6 @@ testGetAttackMoves()
       
     gam.generate<BLACK>(nState, moves);
     CPPUNIT_ASSERT_EQUAL((size_t)85, moves.size());
-
-    int attack_count = 0;
-    for (NtesukiMoveList::const_iterator m = moves.begin();
-	 m != moves.end(); ++m)
-    {
-      if (m->isAttack()) attack_count++;
-    }
-    CPPUNIT_ASSERT_EQUAL(20, attack_count);
   }
 }
 

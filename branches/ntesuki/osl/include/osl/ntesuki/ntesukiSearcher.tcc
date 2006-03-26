@@ -576,9 +576,6 @@ attack(PdNtesukiRecord* record,
 #ifdef DELAY_NOPROMOTE
       if (!read_nopromote && move.isNoPromote()) continue;
 #endif
-#ifdef READ_ATTACK_MOVES_ONLY
-      if (!move.isAttack()) continue;
-#endif
 
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;

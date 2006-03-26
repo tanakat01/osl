@@ -13,7 +13,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/effect_util/effectUtil.h"
-#include <iostream>
+#include "osl/ntesuki/enhancements.h"
 
 /*
  * n 手すき探索で用いる move generator.
@@ -23,94 +23,12 @@ namespace osl
 {
   namespace ntesuki
   {
-    /* ----------------------------------------------------------------------
-     * Utility
-     * ----------------------------------------------------------------------
-     */
-    inline
-    bool
-    hasEffectByBigPieces (const NumEffectState& state,
-			  const Player player,
-			  const Position pos)
-    {
-#if OSL_WORDSIZE == 64
-      const PieceMask bigPieceMask (container::PieceMaskBase(
-							     PieceMask::numToMask (PtypeTraits<ROOK>::indexMin)
-							     | PieceMask::numToMask (PtypeTraits<ROOK>::indexMin + 1)
-							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin)
-							     | PieceMask::numToMask (PtypeTraits<BISHOP>::indexMin + 1)));
-      
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
-				   & bigPieceMask);
-      return pieceMask.any();
-#elif OSL_WORDSIZE == 32
-      // TODO: 多分このコードで64bit 環境と共通にできると思うんだけど
-      // 締切まではそのままに
-      PieceMask bigPieceMask;
-      bigPieceMask.set(PtypeTraits<ROOK>::indexMin);
-      bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
-      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin);
-      bigPieceMask.set(PtypeTraits<BISHOP>::indexMin + 1);
-      const PieceMask pieceMask = (state.getOnBoardMask (player)
-				   & state.getEffect (pos)
-				   & bigPieceMask);
-      return pieceMask.any();
-#endif
-    }
-
-#if 0
-    template <Player P>
-    static
-    void
-    getCheckMoves (const NumEffectState& state, MoveVector& moves)
-    {
-      using namespace move_classifier;
-
-      const Position targetKing
-	= state.getKingPosition<PlayerTraits<P>::opponent>();
-
-      move_action::Store store(moves);
-      move_action::SafeFilter<P, state::NumEffectState, move_action::Store> store_safe(state, store);
-      move_generator::AddEffect<P, true>::generate(state, targetKing, store_safe);
-    }
-
-    template <Player P>
-    struct CaptureHelper
-    {
-      CaptureHelper(const NumEffectState& state,
-                    move_action::Store& action)
-        : state(state), action(action)
-      {
-      }
-
-      void operator()(Piece p)
-      {
-        move_generator::Capture<P>::generate(state, p.position(), action);
-      }
-    private:
-      const NumEffectState& state;
-      move_action::Store& action;
-    };
-
-    template <Player P, Ptype T>
-    static
-    void
-    capture(const NumEffectState& state, move_action::Store action)
-    {
-      CaptureHelper<P> captureHelper(state, action);
-      state.forEachOnBoard<PlayerTraits<P>::opponent, T, CaptureHelper<P> >(captureHelper);
-    }
-
-#endif
-    /* NtesukiMoveGenerator
-     */
     NtesukiMoveGenerator::NtesukiMoveGenerator(bool verbose)
       :verbose(verbose) {}
     NtesukiMoveGenerator::~NtesukiMoveGenerator() {}
 
     static void
-    generate_all_moves(const NumEffectState& state,
+    generate_moves(const NumEffectState& state,
 		       MoveVector& moves)
     {
       if (EffectUtil::isKingInCheck(state.getTurn(), state))
@@ -126,30 +44,49 @@ namespace osl
 	// この指手は，玉の素抜きがあったり，打歩詰の可能性があるので
 	// 確認が必要
 	using namespace osl::move_classifier;
+	const Position opKingPosition =
+	  state.getKingPosition (alt(state.getTurn()));
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
 	  const Move m = all_moves[i];
 	  if (m.isDrop()
 	      || PlayerMoveAdaptor<SafeMove>::isMember(state, m))
 	  {
+#ifdef READ_ATTACK_MOVES_ONLY
+	    if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, m) ||
+		Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
+					      opKingPosition))
+	    {
+	      moves.push_back(m);
+	    }
+	    else
+	    {
+	      Ptype c_ptype = m.capturePtype();
+	      if (!isBasic(c_ptype)) c_ptype = unpromote(c_ptype);
+	      if (c_ptype != PTYPE_EMPTY &&
+		  c_ptype != PAWN &&
+		  c_ptype != LANCE
+		  )
+	      {
+		moves.push_back(m);
+	      }
+	    }
+#else
 	    moves.push_back(m);
+#endif
 	  }
 	}
       }
 
     }
-    /* 次の手を攻撃の手として記録しておく
-     *  - 王に迫る可能性のある手(25近傍に利きをつける手)
-     *  - 角道・飛車道を空ける手 (CHECK)
-     *  - 取る手
-     */
+
     template <Player P>
     void NtesukiMoveGenerator::
     generate(const NumEffectState& state,
 	     NtesukiMoveList& moves)
     {
       MoveVector all_moves;
-      generate_all_moves(state, all_moves);
+      generate_moves(state, all_moves);
       moves = NtesukiMoveList(state, all_moves);
 
       //if under attack, all moves are treated as attack move
@@ -161,7 +98,6 @@ namespace osl
 	return;
       }
       
-
       const Position opKingPosition =
 	state.getKingPosition (alt(state.getTurn()));
 
@@ -175,34 +111,6 @@ namespace osl
 	  continue;
 	}
 	const Position from = m.from();
-#if 0
-	if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
-					  opKingPosition))
-	{
-	  move_it->setAttack();
-	}
-#else
-	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
-					  opKingPosition))
-	{
-	  move_it->setAttack();
-	}
-	else if (hasEffectByBigPieces (state, state.getTurn(), from))
-	{
-	  move_it->setAttack();
-	}
-	else
-	{
-	  const Position to = m.to();
-	  const Piece atTo = state.getPieceOnBoard (to);
-	    
-	  if ((atTo.isPiece())
-	      && (atTo.owner() == alt (state.getTurn ())))
-	  {
-	    move_it->setAttack();
-	  }
-	}
-#endif
       }//for each move in all_moves
     }//generate
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
