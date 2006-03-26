@@ -4,11 +4,12 @@
 #define OSL_LIGHT_MUTEX_H
 
 #include <boost/thread.hpp>
+#include <boost/utility.hpp>
 namespace osl
 {
   namespace misc
   {
-    class LightMutex {
+    class LightMutex : boost::noncopyable {
       volatile int lock;
     public:
       class scoped_lock;
@@ -34,7 +35,7 @@ namespace osl
 	lock=0;
       }
     };
-    class LightMutex::scoped_lock {
+    class LightMutex::scoped_lock : boost::noncopyable {
       LightMutex& m;
     public:
       scoped_lock(LightMutex& m) :m(m){
