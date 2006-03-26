@@ -12,6 +12,10 @@
 #include "osl/container/moveVector.h"
 #include "osl/stl/vector.h"
 #include <iosfwd>
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
+
 namespace osl
 {
   namespace search
@@ -96,16 +100,12 @@ namespace osl
       {
       }
     };    
-      
+
     /**
-     * QuiescenceSearch で表に保存するデータ
+     * QuiescenceRecord のデータのうちlock, public なデータ以外
      */
-    class QuiescenceRecord
+    struct QuiescenceRecordBase
     {
-    public:
-      enum StaticValueType { UNKOWN, UPPER_BOUND, EXACT };
-      static const char *toString(StaticValueType);
-    private:
       int upper_bound, lower_bound;
       vector<Move> move_cache;
       QuiescenceFlags flags;
@@ -121,27 +121,67 @@ namespace osl
       mutable bool sendoffs_initialized, king8info_initialized;
       bool visited;
     public:
-      DualThreatmateState threatmate;
-      /**  oracle を試した数 */
-      AttackOracleAges attack_oracle, threatmate_oracle;
-      
       /**
        * 使えない深さ.
        * CAVEAT: -1 だと王手延長で depth が-1になった時にはまる
        */
       enum { InitialDepth = -128, };
-      QuiescenceRecord () 
+      enum StaticValueType { UNKNOWN, UPPER_BOUND, EXACT };
+    protected:
+      QuiescenceRecordBase() 
 	: best_move(Move::INVALID()), king8info(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKOWN), sendoffs_initialized(false), 
+	  static_value_type(UNKNOWN), sendoffs_initialized(false), 
 	  king8info_initialized(false), visited(false)
       {
+      }
+      ~QuiescenceRecordBase() {}
+    };
+    
+    /**
+     * QuiescenceSearch で表に保存するデータ
+     */
+    class QuiescenceRecord : public QuiescenceRecordBase
+    {
+    public:
+      static const char *toString(StaticValueType);
+    private:
+#ifdef OSL_SMP
+      typedef osl::misc::LightMutex Mutex;
+      mutable Mutex mutex;
+#endif
+    public:
+      DualThreatmateState threatmate;
+      /**  oracle を試した数 */
+      AttackOracleAges attack_oracle, threatmate_oracle;
+      QuiescenceRecord()
+      {
+      }
+      /**
+       * copy constructor: copy everything except for mutex
+       */
+      QuiescenceRecord(const QuiescenceRecord& src)
+	: QuiescenceRecordBase(src), threatmate(src.threatmate),
+	  attack_oracle(src.attack_oracle),
+	  threatmate_oracle(src.threatmate_oracle)
+      {
+      }
+      QuiescenceRecord& operator=(const QuiescenceRecord& src)
+      {
+	QuiescenceRecordBase::operator=(src);
+	threatmate = src.threatmate;
+	attack_oracle = src.attack_oracle;
+	threatmate_oracle = src.threatmate_oracle;
+	return *this;
       }
 
       template <Player Turn>
       const Position8& sendOffPosition(const NumEffectState& state) const
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert(Turn == state.getTurn());
 	if (! sendoffs_initialized)
 	{
@@ -163,6 +203,9 @@ namespace osl
       const King8Info& 
       king8Info(const NumEffectState& state) const
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	if (! king8info_initialized)
 	{
 	  king8info = King8Info::make(state.getTurn(), state);
@@ -172,12 +215,17 @@ namespace osl
       }
 
       void setVisited(bool value=true) { 
+#ifndef OSL_SMP
 	assert(! (visited && value));
+#endif
 	visited = value;
       }
       bool isVisited() const { return visited; }
       void clear()
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	move_cache.clear();
 	flags.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
@@ -186,6 +234,9 @@ namespace osl
 			  const QuiescenceThreat& t1=QuiescenceThreat(),
 			  const QuiescenceThreat& t2=QuiescenceThreat())
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	static_value_type = type;
@@ -196,6 +247,9 @@ namespace osl
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= lower_depth)
@@ -207,6 +261,9 @@ namespace osl
       }
       void setUpperBound(int depth, int bound)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= upper_depth)
@@ -222,23 +279,49 @@ namespace osl
       }
       void setHistoryValue(Move best_move, int value)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	this->best_move = best_move;
 	setHistoryValue(value);
       }
-      void reserveMoves(size_t new_size)
+    private:
+      void reserveMovesInLock(size_t new_size)
       {
 	move_cache.reserve(move_cache.size()+new_size);
       }
+    public:
+      void reserveMoves(size_t new_size)
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	reserveMovesInLock(new_size);
+      }
     private:
-      void addMovesReserved(const MoveVector& new_moves)
+      void addMovesReservedInLock(const MoveVector& new_moves)
       {
 	move_cache.insert(move_cache.end(), 
 			  new_moves.begin(), new_moves.end());
       }
+      void addMovesReserved(const MoveVector& new_moves)
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	addMovesReservedInLock(new_moves);
+      }
+      void addMovesInLock(const MoveVector& new_moves)
+      {
+	reserveMovesInLock(new_moves.size());
+	addMovesReservedInLock(new_moves);
+      }
       void addMoves(const MoveVector& new_moves)
       {
-	reserveMoves(new_moves.size());
-	addMovesReserved(new_moves);
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	addMovesInLock(new_moves);
       }
     public:
       void addKillerMoves(const MoveVector& new_moves)
@@ -253,15 +336,20 @@ namespace osl
       template <class MOVE_TYPE>
       void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+	if(flags.isGenerated(type)) return;
+#else
 	assert(! flags.isGenerated(type));
+#endif
 	flags.recordGeneration(type);
-	addMoves(new_moves);
+	addMovesInLock(new_moves);
       }
 
       StaticValueType staticValueType() const { 
 	return static_cast<StaticValueType>(static_value_type); 
       }
-      bool hasStaticValue() const { return staticValueType() != UNKOWN; }
+      bool hasStaticValue() const { return staticValueType() != UNKNOWN; }
       int staticValue() const { assert(hasStaticValue()); return static_value; }
       int staticValueDepth() const { return static_value_depth; }
       int upperDepth() const { return upper_depth; }
@@ -269,7 +357,20 @@ namespace osl
       int upperBound() const { return upper_bound; }
       int lowerBound() const { return lower_bound; }
       const Move bestMove() const { return best_move; }
+      /**
+       * multi threadでは危険
+       */
       const vector<Move>& moves() const { return move_cache; }
+      int moves_size() const { 
+	return move_cache.size(); 
+      }
+      void loadMoves(MoveVector& dst) const{
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	dst.clear();
+	dst.push_back(move_cache.begin(),move_cache.end());
+      }
       QuiescenceFlags cacheFlags() const { return flags; }
 
       void dump(std::ostream&) const;

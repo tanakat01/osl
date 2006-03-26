@@ -7,6 +7,9 @@
 #include "osl/centering3x3.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stl/vector.h"
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
 #include <algorithm>
 
 namespace osl
@@ -28,6 +31,10 @@ namespace osl
  */
 struct osl::checkmate::OraclePool::Table 
 {
+#ifdef OSL_SMP
+  typedef osl::misc::LightMutex Mutex;
+  mutable Mutex mutex;
+#endif
   hash_map_t table;
   const Player defender;
   explicit Table(Player attacker) : defender(alt(attacker))
@@ -61,6 +68,9 @@ struct osl::checkmate::OraclePool::Table
   }
   void addOracle(const SimpleState& state, const CheckHashRecord* oracle)
   {
+#ifdef OSL_SMP
+    Mutex::scoped_lock lk(mutex);
+#endif
     const HashKey key = makeKey(state);
     vector_t& v = table[key];
     if (v.size() >= max_oracles_for_key_soft_limit)
@@ -81,6 +91,9 @@ struct osl::checkmate::OraclePool::Table
   }
   size_t totalSize() const
   {
+#ifdef OSL_SMP
+    Mutex::scoped_lock lk(mutex);
+#endif
     size_t result = 0;
     for (hash_map_t::const_iterator p=table.begin(); p!=table.end(); ++p)
     {
@@ -96,6 +109,9 @@ osl::checkmate::OraclePool::
 Table::find(const SimpleState& state, PieceStand stand,
 	    unsigned short& age) const
 {
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk(mutex);
+#endif
   const HashKey key = makeKey(state);
   hash_map_t::const_iterator pos = table.find(key);
   if (pos == table.end())
