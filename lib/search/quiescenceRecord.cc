@@ -111,7 +111,7 @@ QuiescenceRecord::toString(StaticValueType type)
 {
   switch (type)
   {
-  case UNKOWN:
+  case UNKNOWN:
     return "?";
   case UPPER_BOUND:
     return ">";
