@@ -26,7 +26,9 @@ NtesukiSearcher(State& state,
     pass_count(0), pass_success_count(0),
     pass_attack_count(0), pass_attack_success_count(0),
     isshogi_defense_count(0), isshogi_defense_success_count(0),
-    isshogi_attack_count(0), isshogi_attack_success_count(0)
+    isshogi_attack_count(0), isshogi_attack_success_count(0),
+    immediate_win(0), immediate_lose(0),
+    attack_back_count(0)
 {
   if (this->maxPass > (int)PdNtesukiRecord::SIZE)
     this->maxPass = PdNtesukiRecord::SIZE;
@@ -43,11 +45,15 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << read_node_limit << "\t"
 	      << "pass(" << pass_success_count << "/" << pass_count << ")\t"
 	      << "pass_a(" << pass_attack_success_count
-	      << "/" << pass_attack_count << ")\t"
+	      << "/" << pass_attack_count << ")\n"
+	      << "immidate(" << immediate_win << ", " << immediate_lose << ")\t"
+	      << "attack_back(" << attack_back_count << ")\n"
+#if 0
 	      << "is_att(" << isshogi_attack_success_count
-	      << "/" << isshogi_attack_count << ")\n"
+	      << "/" << isshogi_attack_count << ")\t"
 	      << "is_def(" << isshogi_defense_success_count
 	      << "/" << isshogi_defense_count << ")\n"
+#endif
       ;
   }
 }

@@ -416,11 +416,13 @@ attack(PdNtesukiRecord* record,
     if (result_st.proof() < proof_limit &&
 	result_st.disproof() < disproof_limit)
     {
+      unsigned int disproof_limit_child =
+	std::min(disproof_limit, result.disproof() + 1);
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
       
       attack<P>(record, NULL, NULL,
-		proof_limit, disproof_limit,
+		proof_limit, disproof_limit_child,
 		pass_left - 1, distance, gyakuoute_count);
       
       CATCH_DFPN;
@@ -495,7 +497,8 @@ attack(PdNtesukiRecord* record,
 
     if (record->getValue<attacker>(pass_left).isFinal())
     {
-      /* By fixed searcher */
+      /* By fixed searcher or dominance */
+      ++immediate_win;
       result = record->getValue<attacker>(pass_left);
       RETURN;
     }
@@ -566,6 +569,7 @@ attack(PdNtesukiRecord* record,
     {
       NtesukiMove& move = *move_it;
       pawn_checkmate |= move.isPawnDropCheckmate();
+
 
       if (move.isCheckmateFail<attacker>(pass_left)) continue;
       if (!move.isCheck() && 0 == pass_left) continue;
@@ -960,8 +964,12 @@ defense(PdNtesukiRecord* record,
 	int gyakuoute_count)
 {
   const Player attacker = PlayerTraits<P>::opponent;
-#ifdef PASS_ON_ATTACK
+#ifdef DUAL_LAMBDA
   const Player defender = P;
+#else
+# ifdef READ_ATTACK_BACK_LIMIT
+  const Player defender = P;
+# endif
 #endif
 
   ntesuki_assert(P == state.getTurn());
@@ -1107,7 +1115,8 @@ defense(PdNtesukiRecord* record,
 
     if (record->getValue<attacker>(pass_left).isCheckmateFail())
     {
-      /* By fixed searcher */
+      /* By fixed searcher or dominance */
+      ++immediate_lose;
       result = record->getValue<attacker>(pass_left);
       RETURN;
     }
@@ -1319,6 +1328,7 @@ defense(PdNtesukiRecord* record,
 	is_old = (record_child->distance <= record->distance);
       }//has record
 
+
       /* Proof Disproof の調整はここで */
 #if 0
       proof += move.c_proof;
@@ -1369,9 +1379,9 @@ defense(PdNtesukiRecord* record,
 #endif
 
 #ifdef DELAY_CHECK_DEFENSE
-#ifdef NO_CHECK_DEFENSE
+# ifdef NO_CHECK_DEFENSE
 
-#ifdef GYAKUOUTE_LIMIT
+#  ifdef GYAKUOUTE_LIMIT
 
       if (read_check_defense == false &&
 	  gyakuoute_count < GYAKUOUTE_LIMIT)
@@ -1380,9 +1390,9 @@ defense(PdNtesukiRecord* record,
 	record->setReadCheckDefense(pass_left);
 	continue;
       }
-#endif
+#  endif
 
-#ifdef READ_ATTACK_BACK_LIMIT
+#  ifdef READ_ATTACK_BACK_LIMIT
       if (!under_attack &&
 	  pass_left > 0)
       {
@@ -1412,6 +1422,11 @@ defense(PdNtesukiRecord* record,
 		    pass_left - 1, distance, 0);
 	  CATCH_DFPN;
 
+	  if (result.isCheckmateSuccess())
+	  {
+	    ++attack_back_count;
+	  }
+
 	  read_node_limit = read_node_limit_orig;
 	  RETURN_ON_STOP;
 	}
@@ -1423,16 +1438,16 @@ defense(PdNtesukiRecord* record,
 	  RETURN;
 	}
       }
-#endif
+#  endif
 
-#else
+# else
       if (read_check_defense == false)
       {
 	read_check_defense = true;
 	record->setReadCheckDefense(pass_left);
 	continue;
       }
-#endif
+# endif
 #endif
       result = ProofDisproof::Checkmate();
       TRY_DFPN;
