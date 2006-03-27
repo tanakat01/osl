@@ -52,6 +52,7 @@ namespace osl
       }
     };
   }
+  using misc::LightMutex;
 }
 #endif /* OSL_LIGHT_MUTEX_H */
 // ;;; Local Variables:
