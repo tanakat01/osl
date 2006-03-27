@@ -1,0 +1,135 @@
+/*
+ * parallelSearch.cc
+ */
+#include "osl/search/parallelSearch.h"
+#include <iostream>
+
+#ifndef OSL_NCPUS
+#  define OSL_NCPUS 4
+#endif
+
+const int osl::search::ParallelSearch::NumCPUs=OSL_NCPUS;
+
+#ifdef OSL_SMP
+osl::search::ParallelSearch osl::search::parallelSearch;
+#endif
+
+osl::search::JobContent::~JobContent()
+{
+}
+
+void osl::search::JobContent::waitResult()
+{
+  boost::mutex::scoped_lock lk(mutex);
+  if(isFinished()) return;
+  parallelSearch.decActives();
+  parallelSearch.makeWorkers();
+  condition.wait(lk);
+  parallelSearch.incActives();
+}
+
+/* ------------------------------------------------------------------------- */
+void osl::search::Worker::operator()(void){
+  th=new boost::thread();
+  for(;;){
+    Job job=parent->getJob(this);
+    job();
+  }
+}
+
+void osl::search::Worker::push_back(Job job){
+  {
+    boost::mutex::scoped_lock lk(parent->shared_mutex);
+    job_pool.push_back(job);
+  }
+  parent->makeWorkers();
+}
+
+bool osl::search::Worker::pop_back_job(){
+  boost::mutex::scoped_lock lk(parent->shared_mutex);
+  return job_pool.pop_back();
+}
+
+/* ------------------------------------------------------------------------- */
+
+osl::search::
+ParallelSearch::ParallelSearch() : num_actives(1), waiting(0) 
+{
+  workers.reserve(NumCPUs*2);
+}
+
+osl::search::
+ParallelSearch::~ParallelSearch()
+{
+  std::cerr << "ParallelSearch"
+	    << " max_num_actives " << max_num_actives.value()
+	    << " workers " << workers.size() << std::endl;
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJob(Worker *w)
+{
+  boost::mutex::scoped_lock lk(shared_mutex);
+  waiting++;
+  decActives();
+  for(;;){
+    for(size_t i=0;i<workers.size();i++){
+      Job ret=workers[i]->getJob(w);
+      if(!ret.isNull()){
+	waiting--;
+	incActives();
+	return ret;
+      }
+    }
+    shared_condition.wait(lk);
+  }
+}
+
+osl::search::Worker* osl::search::
+ParallelSearch::getWorker(){
+  boost::mutex::scoped_lock lk(shared_mutex);
+  boost::thread self;
+  for(size_t i=0;i<workers.size();i++){
+    boost::thread* th=workers[i]->getThread();
+    if(th!=0 && *th==self) return workers[i];
+  }
+  Worker *worker=new Worker(this,new boost::thread());
+  workers.push_back(worker);
+  return worker;
+}
+
+void osl::search::
+ParallelSearch::makeWorkers(){
+  boost::mutex::scoped_lock lk(shared_mutex);
+  if(waiting==0){
+    if(num_actives.value()<NumCPUs){
+      thread_count.inc();
+      incActives();
+      Worker *worker=new Worker(this);
+      addInLock(worker);
+      new boost::thread(*worker);
+    }
+  }
+  else if(num_actives.value()<NumCPUs){
+    notify_one();
+  }
+}
+
+void osl::search::
+ParallelSearch::incActives(){
+  num_actives.inc();
+  max_num_actives.max(num_actives.value());
+  // std::cerr << "num_actives=" << num_actives.value() << std::endl;
+}
+
+void osl::search::
+ParallelSearch::decActives(){
+  num_actives.dec();
+  // std::cerr << "num_actives=" << num_actives.value() << std::endl;
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
