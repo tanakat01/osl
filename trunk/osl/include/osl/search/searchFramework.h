@@ -11,6 +11,11 @@
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
 
+#ifdef OSL_SMP
+#  include "osl/search/checkmateSearcherHolder.h"
+#  include <boost/shared_ptr.hpp>
+#endif
+
 namespace osl
 {
   namespace container
@@ -60,6 +65,9 @@ namespace osl
       eval_t eval;
     private:
       PassCounter pass_count;
+#ifdef OSL_SMP
+      boost::shared_ptr<CheckmateSearcherHolder<checkmate_t> > checkmate_holder;
+#endif
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
 			       Table *t, Recorder& r);
@@ -129,6 +137,19 @@ namespace osl
       template<Player P, class Helper>
       bool examineMoves(const char *category_name, const SearchMoveVector& moves,
 			const Helper&, SearchMove& best_move, int& max_value);
+      template<Player P, class Helper>
+      bool examineOneMove(const SearchMove& move,
+			  const Helper&, SearchMove& best_move, int& max_value);
+#ifdef OSL_SMP
+      /**
+       * moves のindex以降を試す．
+       * @return try_next.
+       */
+      template<Player P, class Helper>
+      bool examineMovesPar(boost::shared_ptr<SearchMoveVector> moves,
+			   size_t index,
+			   const Helper&, SearchMove& best_move, int& max_value);
+#endif
     }; // class AlphaBeta
   } // namespace search
 } // namespace osl
