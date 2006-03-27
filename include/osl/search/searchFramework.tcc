@@ -224,7 +224,10 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
   base_t::recorder.newCategory(category_name, curLimit());
 #ifdef OSL_SMP
   if (moves.size()>1)
-    return examineMovesPar<Turn,Policy>(boost::shared_ptr<SearchMoveVector>(new SearchMoveVector(moves)),0,policy,best_move,max_val);
+  {
+    boost::shared_ptr<SearchMoveVector> shared(new SearchMoveVector(moves));
+    return examineMovesPar<Turn,Policy>(shared,0,policy,best_move,max_val);
+  }
 #endif
   for (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
@@ -250,53 +253,52 @@ examineOneMove(const SearchMove& move,
 #ifdef OSL_SMP
 namespace osl
 {
-namespace search
-{
-  
-template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities,typename Policy,typename Framework,osl::Player Turn>
-class ParHelper : public osl::search::JobContent{
-  Framework f; // copy of framework
-  typedef typename Framework::checkmate_t checkmate_t;
-  typedef CheckmateSearcherHolder<checkmate_t> holder_t;
-  holder_t *checkmate_holder;
-  boost::shared_ptr<osl::search::SearchMoveVector> moves;
-  int index;
-  Policy policy;
-  osl::search::SearchMove best_move;
-  int max_val;
-  bool result;
-public:
-  ParHelper(Framework const& f1, holder_t *holder,
-	    boost::shared_ptr<osl::search::SearchMoveVector> moves,
-	    int index,
-	    Policy policy1,int max_val)
-    :f(f1),checkmate_holder(holder),
-     moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
-    policy.setSearcher(&f);
-  }
-  void setIndex(int newIndex) { index=newIndex;}
-  void operator()(void) {
-    checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
-    f.setCheckmateSearcher(my_checkmate);
-    result=f.template examineMovesPar<Turn,Policy>(moves,index,policy,best_move,max_val);
-    assert(result ||
-	   best_move.validMove());
-    setFinished(true);
-  }
-  bool getResult() const{ 
-    assert(isFinished());
-    return result; 
-  }
-  osl::search::SearchMove getBestMove() const{
-    assert(isFinished());
-    return best_move;
-  }
-  int getMaxVal() const{
-    return max_val;
-  }
+  namespace search
+  {
+    template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities,typename Policy,typename Framework,osl::Player Turn>
+    class ParHelper : public JobContent
+    {
+      Framework f; // copy of framework
+      typedef typename Framework::checkmate_t checkmate_t;
+      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
+      holder_t *checkmate_holder;
+      boost::shared_ptr<SearchMoveVector> moves;
+      int index;
+      Policy policy;
+      SearchMove best_move;
+      int max_val;
+      bool result;
+    public:
+      ParHelper(Framework const& f1, holder_t *holder,
+		boost::shared_ptr<osl::search::SearchMoveVector> moves,
+		int index,
+		Policy policy1,int max_val)
+	: f(f1),checkmate_holder(holder),
+	  moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
+	policy.setSearcher(&f);
+      }
+      void setIndex(int newIndex) { index=newIndex;}
+      void operator()(void) {
+	checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
+	f.setCheckmateSearcher(my_checkmate);
+	result=f.template examineMovesPar<Turn,Policy>(moves,index,policy,best_move,max_val);
+	assert(result || best_move.validMove());
+	setFinished(true);
+      }
+      bool getResult() const{ 
+	assert(isFinished());
+	return result; 
+      }
+      const SearchMove getBestMove() const{
+	assert(isFinished());
+	return best_move;
+      }
+      int getMaxVal() const{
+	return max_val;
+      }
 
-};
-}
+    };
+  }
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -307,16 +309,16 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 {
   if (moves->size()-index==0)
     return true;
-  else if (moves->size()-index==1) {
-    bool ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
-    if (!ret) {
-      assert(best_move.validMove());
-    }
-    return ret;
+  if (moves->size()-index==1) {
+    const bool try_next
+      =examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+    assert (try_next || best_move.validMove());
+    return try_next;
   }
   typedef typename Policy::searcher_t framework_t;
   typedef ParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn> helper_t;
-  boost::shared_ptr<helper_t> helper(new helper_t(dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
+  boost::shared_ptr<helper_t> 
+    helper(new helper_t(dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
   while (moves->size()-index>1) {
@@ -325,15 +327,15 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
       assert(best_move.validMove());
       if (!worker->pop_back_job()) { // stolen
 	if (helper->isFinished()) {
-	  int max_val1=helper->getMaxVal();
+	  const int new_max_val=helper->getMaxVal();
 #ifndef NDEBUG
-	  bool hasResult=helper->getResult();
+	  const bool has_result=helper->getResult();
 #endif
-	  if (eval::betterThan(Turn, max_val1, max_val)) {
-	    assert(!hasResult);
+	  if (eval::betterThan(Turn, new_max_val, max_val)) {
+	    assert(!has_result);
 	    assert(helper->getBestMove().validMove());
 	    best_move= helper->getBestMove();
-	    max_val= max_val1;
+	    max_val= new_max_val;
 	  }
 	}
       }
@@ -347,20 +349,18 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     else{ // wait for the result
       helper->waitResult();
       assert(helper->isFinished());
-      int max_val1=helper->getMaxVal();
-      bool hasResult=helper->getResult();
-      if (eval::betterThan(Turn, max_val1, max_val) || !hasResult) {
+      const int new_max_val=helper->getMaxVal();
+      const bool has_result=helper->getResult();
+      if (EvalTraits<Turn>::betterThan(new_max_val, max_val) || !has_result) {
 	best_move= helper->getBestMove();
 	assert(best_move.validMove());
-	max_val= max_val1;
+	max_val= new_max_val;
       }
-      return hasResult;
+      return has_result;
     }
   }
   bool ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
-  if (!ret) {
-    assert(best_move.validMove());
-  }
+  assert(ret || best_move.validMove());
   return ret;
 }
 #endif
