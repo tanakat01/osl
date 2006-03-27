@@ -9,7 +9,7 @@
 
 osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s, checkmate_t& c)
-  : current_state(s), checkmate_searcher(c), current_path(s.getTurn()),
+  : current_state(s), checkmate_searcher(&c), current_path(s.getTurn()),
     root_depth(0), shared(new SearchStateShared()),
     stop_flag(Alarm::UNAVAILABLE)
 {

@@ -39,8 +39,14 @@ namespace osl
       typedef DualCheckmateSearcher<> checkmate_t;
     private:
       NumEffectState current_state;
-      checkmate_t& checkmate_searcher;
-      // カプセル化の途中
+      checkmate_t* checkmate_searcher;
+#ifdef OSL_SMP
+    public:
+      void setCheckmateSearcher(checkmate_t *new_checkmate) {
+	checkmate_searcher = new_checkmate;
+      }
+    private:
+#endif
       PathEncoding current_path;
       MoveStack move_history;
       KillerMoveTable killer_moves;
@@ -223,7 +229,7 @@ namespace osl
       const RecordStack& recordHistory() const { return record_stack; }
       const PathEncoding& path() const { return current_path; }
       const NumEffectState& state() const { return current_state; }
-      const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
+      const checkmate_t& checkmateSearcher() const { return *checkmate_searcher; }
       const RepetitionCounter& repetitionCounter() const { 
 	return repetition_counter;
       }
@@ -248,7 +254,7 @@ namespace osl
       {
 	assert(P == path().turn());
 	const bool lose = 
-	  checkmate_searcher.isLosingState<P>
+	  checkmate_searcher->isLosingState<P>
 	  (node_limit, current_state, currentHash(), path(), lastMove());
 	return lose;
       }
@@ -258,7 +264,7 @@ namespace osl
 			  AttackOracleAges& age)
       {
 	assert(P == path().turn());
-	const bool win = checkmate_searcher.isWinningState<P>
+	const bool win = checkmate_searcher->isWinningState<P>
 	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
 	return win;
@@ -277,7 +283,7 @@ namespace osl
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const bool threatmate 
-	  = checkmate_searcher.template isWinningState<Opponent>
+	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
 	   threatmate_hash, threatmate_path, threatmate_move, age);
 	current_state.changeTurn();
