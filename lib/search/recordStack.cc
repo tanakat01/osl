@@ -11,10 +11,11 @@ RecordStack::RecordStack()
 
 osl::search::
 RecordStack::RecordStack(RecordStack const& r)
-  : data(),root_record(r.root_record)
+  : root_record(r.root_record)
 {
-  for(size_t i=0;i<r.size();i++)
-    data.push_back(0);
+  clear();
+  for(size_t i=1;i<r.size();i++)
+    data.push_back(r.data[i]);
 }
 
 void osl::search::

@@ -34,7 +34,9 @@ namespace osl
       SimpleHashRecord* lastRecord(unsigned int n=0) const
       {
 	assert(size() > n);
-	return *data[size()-1-n];
+	SimpleHashRecord **p=data[size()-1-n];
+	assert(p);
+	return *p;
       }
 
       size_t size() const { return data.size(); }
