@@ -1,0 +1,154 @@
+#ifndef _PARALLEL_SEARCH_H
+#define _PARALLEL_SEARCH_H
+#include "osl/misc/lightMutex.h"
+#include "osl/misc/atomicCounter.h"
+#include "osl/stl/vector.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/thread.hpp>
+#include <deque>
+
+namespace osl
+{
+  namespace search
+  {
+    typedef LightMutex Mutex;
+
+    class Worker;
+    class JobContent{
+      boost::condition condition;
+      boost::mutex mutex;
+      Worker* worker;
+      bool finished;
+    public:
+      JobContent() : worker(0), finished(0)
+      {
+      }
+      virtual ~JobContent();
+      virtual void operator()(void)=0;
+      void setFinished(bool val){
+	boost::mutex::scoped_lock lk(mutex);
+	finished=val;
+	condition.notify_all();
+      }
+      bool isFinished() const{
+	return finished;
+      }
+      void setWorker(Worker* w) { worker=w; }
+      const Worker *getWorker() const { return worker; }
+      void waitResult();
+    };
+    class Job{
+      boost::shared_ptr<JobContent> job_content;
+    public:
+      Job() {}
+      explicit Job(const boost::shared_ptr<JobContent>& job_content) 
+	: job_content(job_content) {
+      }
+      bool isNull() const{
+	return !job_content;
+      }
+      void operator()(void){
+	assert(!isNull());
+	(*job_content)();
+      }
+      void setWorker(Worker* w){
+	job_content->setWorker(w);
+      }
+      void setFinished(bool val){
+	job_content->setFinished(val);
+      }
+      void waitResult(){
+	job_content->waitResult();
+      }
+    };
+    class JobPool{
+      std::deque<Job> jobs;
+    public:
+      void push_back(Job job){
+	jobs.push_back(job);
+      }
+      bool pop_back(){
+	if(jobs.empty()) return false;
+	jobs.pop_back();
+	return true;
+      }
+      /** call with shared_mutex locked */
+      const Job getJob(Worker *worker){
+	if(jobs.empty()) return Job();
+	Job ret=jobs.front();
+	jobs.pop_front();
+	ret.setWorker(worker);
+	return ret;
+      }
+    };
+    class ParallelSearch;
+    /**
+     * 
+     */
+    class Worker{
+      ParallelSearch* parent;
+      boost::thread *th;
+      JobPool job_pool;
+    public:
+      explicit Worker(ParallelSearch* parent) :parent(parent),th(0){}
+      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th){}
+      void operator()(void);
+      /** call with shared_mutex locked */
+      const Job getJob(Worker *w){
+	Job ret=job_pool.getJob(w);
+	//	  (*parent).shared_condition.notify_one(;)
+	return ret;
+      }
+      boost::thread* getThread() const{
+	return th;
+      }
+      void push_back(Job job);
+      bool pop_back_job();
+    };
+
+    class ParallelSearch{
+      AtomicCounter num_actives;
+      AtomicCounter max_num_actives;
+      AtomicCounter thread_count;
+      int waiting;
+      vector<Worker*> workers;
+    public:
+      static const int NumCPUs;
+
+      boost::condition shared_condition;
+      boost::mutex shared_mutex;
+
+      ParallelSearch();
+      ~ParallelSearch();
+      
+      void addInLock(Worker* worker){
+	workers.push_back(worker);
+      }
+      void add(Worker* worker){
+	boost::mutex::scoped_lock lk(shared_mutex);
+	addInLock(worker);
+      }
+      const Job getJob(Worker *w);
+      /**
+       * 現在のスレッドに相当するWorkerを返す．
+       * 対応するものがない場合は，新たにallocateする．
+       */
+      Worker* getWorker();
+      void notify_one(){
+	shared_condition.notify_one();
+      }
+      void makeWorkers();
+    private:
+      friend class JobContent;
+      void incActives();
+      void decActives();
+    };
+
+    extern osl::search::ParallelSearch parallelSearch;
+  } // namespace search
+} // namespace osl
+#endif /* _PARALLEL_SEARCH_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
