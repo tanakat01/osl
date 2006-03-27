@@ -21,6 +21,10 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
+
+#ifdef OSL_SMP
+#  include "osl/search/parallelSearch.h"
+#endif
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || abort(m))
@@ -36,6 +40,10 @@ SearchFramework(const HashEffectState& s, checkmate_t& c,
 		Table *t, Recorder& r)
   : base_t(r, t), SearchState(s, c), eval(s)
 {
+#ifdef OSL_SMP
+  checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
+			 (checkmateSearcher()));
+#endif
 }
   
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -214,9 +222,13 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
 {
   assert(Turn == state().getTurn());
   base_t::recorder.newCategory(category_name, curLimit());
+#ifdef OSL_SMP
+  if (moves.size()>1)
+    return examineMovesPar<Turn,Policy>(boost::shared_ptr<SearchMoveVector>(new SearchMoveVector(moves)),0,policy,best_move,max_val);
+#endif
   for (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
-    if (policy.searchWithMove(**p, max_val, best_move))
+    if (! examineOneMove<Turn,Policy>(**p, policy, best_move, max_val))
     {
       assert(! base_t::isWinValue(alt(Turn),max_val));
       return false;
@@ -224,6 +236,134 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
   }
   return true;
 }
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player Turn, class Policy>
+inline 
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+examineOneMove(const SearchMove& move, 
+	       const Policy& policy, SearchMove& best_move, int& max_val)
+{
+  return !policy.searchWithMove(move, max_val, best_move);
+}
+
+#ifdef OSL_SMP
+namespace osl
+{
+namespace search
+{
+  
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities,typename Policy,typename Framework,osl::Player Turn>
+class ParHelper : public osl::search::JobContent{
+  Framework f; // copy of framework
+  typedef typename Framework::checkmate_t checkmate_t;
+  typedef CheckmateSearcherHolder<checkmate_t> holder_t;
+  holder_t *checkmate_holder;
+  boost::shared_ptr<osl::search::SearchMoveVector> moves;
+  int index;
+  Policy policy;
+  osl::search::SearchMove best_move;
+  int max_val;
+  bool result;
+public:
+  ParHelper(Framework const& f1, holder_t *holder,
+	    boost::shared_ptr<osl::search::SearchMoveVector> moves,
+	    int index,
+	    Policy policy1,int max_val)
+    :f(f1),checkmate_holder(holder),
+     moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
+    policy.setSearcher(&f);
+  }
+  void setIndex(int newIndex) { index=newIndex;}
+  void operator()(void) {
+    checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
+    f.setCheckmateSearcher(my_checkmate);
+    result=f.template examineMovesPar<Turn,Policy>(moves,index,policy,best_move,max_val);
+    assert(result ||
+	   best_move.validMove());
+    setFinished(true);
+  }
+  bool getResult() const{ 
+    assert(isFinished());
+    return result; 
+  }
+  osl::search::SearchMove getBestMove() const{
+    assert(isFinished());
+    return best_move;
+  }
+  int getMaxVal() const{
+    return max_val;
+  }
+
+};
+}
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player Turn, class Policy>
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
+	     const Policy& policy, SearchMove& best_move, int& max_val)
+{
+  if (moves->size()-index==0)
+    return true;
+  else if (moves->size()-index==1) {
+    bool ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+    if (!ret) {
+      assert(best_move.validMove());
+    }
+    return ret;
+  }
+  typedef typename Policy::searcher_t framework_t;
+  typedef ParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn> helper_t;
+  boost::shared_ptr<helper_t> helper(new helper_t(dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
+  Job job(helper);
+  Worker *worker=parallelSearch.getWorker();
+  while (moves->size()-index>1) {
+    worker->push_back(job);
+    if (!examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val)) {
+      assert(best_move.validMove());
+      if (!worker->pop_back_job()) { // stolen
+	if (helper->isFinished()) {
+	  int max_val1=helper->getMaxVal();
+#ifndef NDEBUG
+	  bool hasResult=helper->getResult();
+#endif
+	  if (eval::betterThan(Turn, max_val1, max_val)) {
+	    assert(!hasResult);
+	    assert(helper->getBestMove().validMove());
+	    best_move= helper->getBestMove();
+	    max_val= max_val1;
+	  }
+	}
+      }
+      return false;
+    }
+    index++;
+    if (worker->pop_back_job()) { // not stolen
+      helper->setIndex(index+1);
+      helper->setFinished(false);
+    }
+    else{ // wait for the result
+      helper->waitResult();
+      assert(helper->isFinished());
+      int max_val1=helper->getMaxVal();
+      bool hasResult=helper->getResult();
+      if (eval::betterThan(Turn, max_val1, max_val) || !hasResult) {
+	best_move= helper->getBestMove();
+	assert(best_move.validMove());
+	max_val= max_val1;
+      }
+      return hasResult;
+    }
+  }
+  bool ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+  if (!ret) {
+    assert(best_move.validMove());
+  }
+  return ret;
+}
+#endif
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
@@ -284,7 +424,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
       return max_val;
-    }
+    }    
 #ifndef DONT_USE_CHECKMATE
     assert(record);
     // try simulation or simple checkmate search
@@ -367,10 +507,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     if (Policy::isBestMoveExtension)
       ml.setLogProbAtMost(Probabilities_t::ReSearch);
     SearchMove trying_move(ml, best_move_in_table.record);
-    SearchMoveVector moves;
-    moves.push_back(&trying_move);
-    const bool try_next = examineMoves<P,Policy>
-      ("table", moves, policy, best_move, max_val);
+    base_t::recorder.newCategory("table", curLimit());
+    const bool try_next = examineOneMove<P,Policy>
+      (trying_move, policy, best_move, max_val);
     if (! try_next)
     {
       assert(best_move.validMove());
