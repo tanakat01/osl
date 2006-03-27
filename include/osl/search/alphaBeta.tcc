@@ -158,6 +158,7 @@ namespace osl
       struct AlphaBetaSearchPolicy
       {
 	typedef AlphaBetaWindow window_t;
+	typedef AlphaBeta searcher_t;
 	
 	AlphaBeta *searcher;
 	mutable AlphaBetaWindow ab_window;	
@@ -174,6 +175,9 @@ namespace osl
 	}
 	static const bool isBestMoveExtension = false;
 	AlphaBetaWindow& window() const { return ab_window; }
+	void setSearcher(AlphaBeta *new_searcher){
+	  searcher = new_searcher;
+	}
 	template <class Recorder>
 	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
 			       int limit, int& val, const Recorder& recorder) const
