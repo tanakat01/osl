@@ -18,12 +18,16 @@ namespace osl
       struct NullWindowSearchPolicy
       {
 	typedef NullWindow window_t;
+	typedef NullWindowSearch searcher_t;
 	
 	NullWindowSearch *searcher;
 	NullWindow my_window;
 	NullWindowSearchPolicy(NullWindowSearch *s, NullWindow window) 
 	  : searcher(s), my_window(window)
 	{
+	}
+	void setSearcher(NullWindowSearch *new_searcher){
+	  searcher = new_searcher;
 	}
 	/** @return cut できるか */
 	bool searchWithMove(const SearchMove& ml, int& max_value, 
