@@ -79,7 +79,9 @@ namespace osl
        * move を指した後の評価値を求める
        *
        * move に対して doUndoMove を行ない、中で Helper のコードを実行する。
-       * 
+       * @move 指手. 
+       *   CAVEAT: &move がスタックにあると並列化したときに問題を起こす。
+       *   SimpleHashRecord 上にあるものを使うようにする必要がある。
        * @param P 手番
        * @param Helper 着手後に実行するコード
        * @param baseVal 評価値を更新したとみなして再探索をする基準

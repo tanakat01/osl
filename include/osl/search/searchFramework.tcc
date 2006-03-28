@@ -406,7 +406,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
-  SearchMove best_move_in_table;
+  const SearchMove *best_move_in_table=0;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
   if (record_memorize)
@@ -450,7 +450,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     assert(hit == NO_HIT);
     assert(max_val == base_t::minusInfty(P));
-    best_move_in_table = record->bestMove();
+    best_move_in_table = &record->bestMove();
   }
 
   search_assert(policy.window().isConsistent(P), lastMove());
@@ -499,17 +499,23 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 			      EffectUtil::isKingInCheck(P, state()));
 
   // テーブルにある手を試す
-  if (base_t::validTableMove(state(), best_move_in_table.moveLogProb(), 
+  if (best_move_in_table && 
+      base_t::validTableMove(state(), best_move_in_table->moveLogProb(), 
 			     curLimit()))
   {
-    MoveLogProb ml=best_move_in_table.moveLogProb();
+    base_t::recorder.newCategory("table", curLimit());
+#ifdef OSL_SMP
+    const bool try_next = examineOneMove<P,Policy>
+      (*best_move_in_table, policy, best_move, max_val);
+#else
+    MoveLogProb ml=best_move_in_table->moveLogProb();
     assert(ml.getLogProb() >= Probabilities_t::TableMove);
     if (Policy::isBestMoveExtension)
       ml.setLogProbAtMost(Probabilities_t::ReSearch);
-    SearchMove trying_move(ml, best_move_in_table.record);
-    base_t::recorder.newCategory("table", curLimit());
+    SearchMove trying_move(ml, best_move_in_table->record);
     const bool try_next = examineOneMove<P,Policy>
       (trying_move, policy, best_move, max_val);
+#endif
     if (! try_next)
     {
       assert(best_move.validMove());
