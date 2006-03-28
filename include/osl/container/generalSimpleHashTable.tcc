@@ -13,7 +13,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 {
   // Object larger than 192 bytes will cause malloc at each allocation.
   // in USE_GPL_POOL_ALLOCATOR
-  BOOST_STATIC_ASSERT(sizeof(Record) <= 192);
+  BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
   const unsigned int capacity;
   int numCacheHit, numRecordAfterFull;

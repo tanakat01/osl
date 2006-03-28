@@ -8,8 +8,6 @@
 #  define OSL_NCPUS 4
 #endif
 
-const int osl::search::ParallelSearch::NumCPUs=OSL_NCPUS;
-
 #ifdef OSL_SMP
 osl::search::ParallelSearch osl::search::parallelSearch;
 #endif
@@ -40,20 +38,20 @@ void osl::search::Worker::operator()(void){
 void osl::search::Worker::push_back(Job job){
   {
     boost::mutex::scoped_lock lk(parent->shared_mutex);
-    job_pool.push_back(job);
+    job_pool->push_back(job);
   }
   parent->makeWorkers();
 }
 
 bool osl::search::Worker::pop_back_job(){
   boost::mutex::scoped_lock lk(parent->shared_mutex);
-  return job_pool.pop_back();
+  return job_pool->pop_back();
 }
 
 /* ------------------------------------------------------------------------- */
 
 osl::search::
-ParallelSearch::ParallelSearch() : num_actives(1), waiting(0) 
+ParallelSearch::ParallelSearch() : num_actives(1), waiting(0), NumCPUs(OSL_NCPUS)
 {
   workers.reserve(NumCPUs*2);
 }
