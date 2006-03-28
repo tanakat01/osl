@@ -5,6 +5,7 @@
 #include "osl/misc/perfmon.h"
 #include "osl/misc/random.h"
 #include "osl/eval/progressEval.h"
+#include "osl/search/parallelSearch.h"
 #include <iostream>
 
 using namespace osl;
@@ -24,6 +25,8 @@ int main()
   int initial_limit = 400, deepening_step=200;
   int node_limit = 1600000;
   int seconds = 120;
+  int nproc=4;
+  osl::search::parallelSearch.setNumCPUs(nproc);
   GameState state(CsaString(
 			    "P1-KY-KE * -OU * +KA *  * -KY\n"
 			    "P2 * -GI-KI *  * -GI-KI *  * \n"

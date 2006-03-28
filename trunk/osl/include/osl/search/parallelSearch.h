@@ -88,14 +88,14 @@ namespace osl
     class Worker{
       ParallelSearch* parent;
       boost::thread *th;
-      JobPool job_pool;
+      boost::shared_ptr<JobPool> job_pool;
     public:
-      explicit Worker(ParallelSearch* parent) :parent(parent),th(0){}
-      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th){}
+      explicit Worker(ParallelSearch* parent) :parent(parent),th(0),job_pool(new JobPool()){}
+      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th),job_pool(new JobPool()){}
       void operator()(void);
       /** call with shared_mutex locked */
       const Job getJob(Worker *w){
-	Job ret=job_pool.getJob(w);
+	Job ret=job_pool->getJob(w);
 	//	  (*parent).shared_condition.notify_one(;)
 	return ret;
       }
@@ -112,8 +112,8 @@ namespace osl
       AtomicCounter thread_count;
       int waiting;
       vector<Worker*> workers;
+      int NumCPUs;
     public:
-      static const int NumCPUs;
 
       boost::condition shared_condition;
       boost::mutex shared_mutex;
@@ -138,6 +138,9 @@ namespace osl
 	shared_condition.notify_one();
       }
       void makeWorkers();
+      void setNumCPUs(int n){
+	NumCPUs=n;
+      }
     private:
       friend class JobContent;
       void incActives();
