@@ -342,19 +342,27 @@ namespace osl
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<BLACK>(int max_pass_left) const;
+    getValueWithPath<BLACK>(int max_pass_left, const PathEncoding path) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<WHITE>(int max_pass_left) const;
+    getValueWithPath<WHITE>(int max_pass_left, const PathEncoding pat) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueAnd<BLACK>(int max_pass_left) const;
+    getValueOr<BLACK>(int max_pass_left, const PathEncoding path) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueAnd<WHITE>(int max_pass_left) const;
+    getValueOr<WHITE>(int max_pass_left, const PathEncoding pat) const;
+
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueAnd<BLACK>(int max_pass_left, const PathEncoding pat) const;
+
+    template
+    const PdNtesukiResult PdNtesukiRecord::
+    getValueAnd<WHITE>(int max_pass_left, const PathEncoding pat) const;
 
 
     std::ostream&

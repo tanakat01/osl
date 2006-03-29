@@ -158,17 +158,15 @@ setUpAttackNode(NumEffectState& state,
 									 check_move, proof_pieces);
     if (result_fixed.isCheckmateSuccess())
     {
-      NtesukiMove& best_move = moves.add(check_move);
-      best_move.setCheck();
-      best_move.setImmediateCheckmate<P>();
-      
+      NtesukiMove* best_move = moves.add(check_move);
+      best_move->setCheck();
+      best_move->setImmediateCheckmate<P>();
+
       TRY_DFPN;
       setResult<P>(0, result_fixed,
-		   &best_move, NULL, false, &proof_pieces);
+		   best_move, NULL, false, &proof_pieces);
       CATCH_DFPN;
-      
       by_fixed<P>() = true;
-
       return;
     }
     else if (result_fixed.isCheckmateFail())
@@ -191,6 +189,7 @@ setUpAttackNode(NumEffectState& state,
       setResult<P>(1, ProofDisproof(),
 		   NULL, NULL, false);
       CATCH_DFPN;
+      by_fixed<P>() = true;
     }
   }
 #endif
@@ -214,7 +213,7 @@ setUpAttackNode(NumEffectState& state,
     const Move move = move_it->getMove();
 
     unsigned int proof, disproof;
-    checkmate::LibertyEstimator::attackH(P, state, move_it->getMove(),
+    checkmate::LibertyEstimator::attackH(P, state, move,
 					 proof, disproof);
     
     move_it->setHEstimates(proof, disproof);
@@ -260,13 +259,13 @@ setUpDefenseNode(NumEffectState& state,
 									 check_move, proof_pieces);
     if (result_fixed.isCheckmateSuccess())
     {
-      NtesukiMove& best_move = moves.add(check_move);
-      best_move.setCheck();
-      best_move.setImmediateCheckmate<P>();
+      NtesukiMove* best_move = moves.add(check_move);
+      best_move->setCheck();
+      best_move->setImmediateCheckmate<P>();
     
       TRY_DFPN;
       setResult<P>(0, result_fixed,
-		   &best_move, NULL, false, &proof_pieces);
+		   best_move, NULL, false, &proof_pieces);
       CATCH_DFPN;
       by_fixed<P>() = true;
     
@@ -392,7 +391,7 @@ template <osl::Player P>
 osl::PieceStand
 osl::ntesuki::PdNtesukiRecord::
 calcProofPiecesAnd(int pass_left,
-		  const NumEffectState* state)
+		   const NumEffectState* state)
 {
   const Player O = PlayerTraits<P>::opponent;
   ntesuki_assert(turn() != P);
@@ -719,28 +718,21 @@ setFinal(int pass_left,
 template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
-setResult(int i,
-	  const PdNtesukiResult& r,
-	  const NtesukiMove *m,
-	  const PdNtesukiRecord* d,
-	  bool bs,
-	  const PieceStand* ps,
+setResult(int i,			//i tesuki
+	  const PdNtesukiResult& r,	//pn/dn of this node at i
+	  const NtesukiMove *m,		//best move
+	  const PdNtesukiRecord* d,	//dominance
+	  bool bs,			//by simulation
+	  const PieceStand* ps,		//when set by fixed depth searcher
 	  const NumEffectState* state)
 {
-  if(values<P>()[i].isFinal())
-  {/* TODO something that should dissapear,
-    * as this is a result of a loop losing pieces
-    */
-    if (!dominator<P>()[i])
-    {
-      std::cerr << "\nvalues already set in setResult\n"
-		<< *this;
-      ntesuki_assert(false);
-    }
-    return;
-  }
+  /* TODO something that should dissapear,
+   * as this is a result of a loop gaining/losing pieces
+   */
+  ntesuki_assert(!values<P>()[i].isFinal() ||
+		 dominator<P>()[i]);
+  if (values<P>()[i].isFinal()) return;
 
-  ntesuki_assert(!values<P>()[i].isFinal());
   ntesuki_assert(!best_move<P>()[i]);
   ntesuki_assert(!dominator<P>()[i]);
 
@@ -754,8 +746,6 @@ setResult(int i,
   else
   {
     values<P>()[i] = r;
-    best_move<P>()[i] = m;
-    dominator<P>()[i] = d;
   }
   
 #ifndef NDEBUG
@@ -849,6 +839,24 @@ movesForSimulation(int pass_left) const
   }
 }
 
+#ifdef GHI_WORKAROUND
+static bool
+is_loop(const osl::ntesuki::PdNtesukiRecord* record,
+	const osl::PathEncoding& path,
+	int pass_left)
+{
+  typedef osl::ntesuki::PathEncodingList list_t;
+  const list_t& list = record->loop_path_list[pass_left];
+  for (list_t::const_iterator it = list.begin(); it != list.end(); it++)
+  {
+    if (*it == path)
+    {
+      return true;
+    }
+  }
+  return false;
+}
+#endif
 
 template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
@@ -861,31 +869,44 @@ getValue(int i) const
 template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
-getValueOr(int max_pass_left) const
+getValueWithPath(int i,
+		 const PathEncoding path) const
 {
-  PdNtesukiResult ret = values<P>()[max_pass_left];
-#ifdef SOEDA_SPECIAL
-  for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
+#ifdef GHI_WORKAROUND
+  if (is_loop(this, path, i))
   {
-    const PdNtesukiResult result = values<P>()[pass_left];
-    if (!result.isFinal() &&
-	result.proof() < ret.proof())
+    return ProofDisproof::LoopDetection();
+  }
+#endif
+  return  values<P>()[i];
+}
+
+
+template <osl::Player P>
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+getValueOr(int pass_left,
+	   const PathEncoding path) const
+{
+#ifdef GHI_WORKAROUND
+  if (is_loop(this, path, pass_left))
+  {
+    return ProofDisproof::LoopDetection();
+  }
+#endif
+
+  PdNtesukiResult ret = values<P>()[pass_left];
+#ifdef DUAL_LAMBDA
+  if (pass_left > 0)
+  {
+    const Player O = PlayerTraits<P>::opponent;
+    const PdNtesukiResult result_opponent = values<O>()[pass_left - 1];
+    if (!result_opponent.isFinal() &&
+	result_opponent.disproof() < ret.proof())
     {
-      ret = result;
+      ret = ProofDisproof(result_opponent.disproof(),
+			  result_opponent.proof());
     }
-# ifdef DUAL_LAMBDA
-    if (pass_left != max_pass_left)
-    {
-      const Player O = PlayerTraits<P>::opponent;
-      const PdNtesukiResult result_opponent = values<O>()[pass_left];
-      if (!result_opponent.isFinal() &&
-	  result_opponent.disproof() < ret.proof())
-      {
-	ret = ProofDisproof(result_opponent.disproof(),
-			    result_opponent.proof());
-      }
-    }
-# endif
   }
 #endif
   return  ret;
@@ -894,15 +915,23 @@ getValueOr(int max_pass_left) const
 template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
-getValueAnd(int max_pass_left) const
+getValueAnd(int max_pass_left,
+	    const PathEncoding path) const
 {
+#ifdef GHI_WORKAROUND
+  if (is_loop(this, path, max_pass_left))
+  {
+    return ProofDisproof::LoopDetection();
+  }
+#endif
+
   PdNtesukiResult ret = values<P>()[max_pass_left];
 #ifdef SOEDA_SPECIAL
   for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
   {
     const PdNtesukiResult result = values<P>()[pass_left];
     if (!result.isFinal() &&
-	result.disproof() < ret.disproof())
+	result.proof() < ret.proof())
     {
       ret = result;
     }

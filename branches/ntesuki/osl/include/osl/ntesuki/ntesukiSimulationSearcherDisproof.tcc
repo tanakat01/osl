@@ -397,10 +397,10 @@ defenseForDisproof(PdNtesukiRecord* record,
   {
     TRY_DFPN;
     result = ProofDisproof::LoopDetection();
-    NtesukiMove& move = record->moves.add(*best_move);
-    move.setRecord(record_child);
-    move.setCheckmateFail<attacker>(pass_left);
-    record->setResult<attacker>(pass_left, result, &move, NULL, true);
+    NtesukiMove* move = record->moves.add(*best_move);
+    move->setRecord(record_child);
+    move->setCheckmateFail<attacker>(pass_left);
+    record->setResult<attacker>(pass_left, result, move, NULL, true);
     CATCH_DFPN;
     RETURN;
   }
@@ -437,10 +437,10 @@ defenseForDisproof(PdNtesukiRecord* record,
   if (result.isCheckmateFail())
   {
     TRY_DFPN;
-    NtesukiMove& move = record->moves.add(*best_move);
-    move.setRecord(record_child);
-    move.setCheckmateFail<attacker>(pass_left);
-    record->setResult<attacker>(pass_left, result, &move, NULL, true);
+    NtesukiMove* move = record->moves.add(*best_move);
+    move->setRecord(record_child);
+    move->setCheckmateFail<attacker>(pass_left);
+    record->setResult<attacker>(pass_left, result, move, NULL, true);
     CATCH_DFPN;
     RETURN;
   }

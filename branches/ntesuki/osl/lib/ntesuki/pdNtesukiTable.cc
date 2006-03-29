@@ -358,15 +358,25 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
   return true;
 }
 
-template <Player P>
+template <Player attacker>
 bool osl::ntesuki::PdNtesukiTable::
 isConsistent(const PdNtesukiRecord* record,
 	     const NumEffectState& state) const
 {
-  const Player attacker = P;
-  const Player defender = PlayerTraits<P>::opponent;
+  const Player defender = PlayerTraits<attacker>::opponent;
   ntesuki_assert(record);
   const HashKey key = record->key;
+
+#ifdef GHI_WORKAROUND
+  for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+  {
+    if (record->getValue<attacker>(i) == ProofDisproof::LoopDetection())
+    {
+      std::cerr << "the value is LoopDetection\n";
+      return false;
+    }
+  }
+#endif
 
   const NtesukiMoveList& moves = record->moves;
   /* Check if each moves are sane

@@ -49,7 +49,6 @@ namespace osl
       PathEncoding path;
       typedef std::vector<Move> moves_t;
       moves_t moves_played;
-      PdNtesukiResult result;
       
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
@@ -96,27 +95,27 @@ namespace osl
        * ¹¶·âÂ¦¤Î½èÍý
        */
       template <Player P>
-      void attack(PdNtesukiRecord* record,
-		  const PdNtesukiRecord* oracle_attack,
-		  const PdNtesukiRecord* oracle_defense,
-		  unsigned int proofLimit,
-		  unsigned int disproofLimit,
-		  int pass_left,
-		  unsigned short distance,
-		  int non_checkmove_count);
+      PdNtesukiResult attack(PdNtesukiRecord* record,
+			     const PdNtesukiRecord* oracle_attack,
+			     const PdNtesukiRecord* oracle_defense,
+			     unsigned int proofLimit,
+			     unsigned int disproofLimit,
+			     int pass_left,
+			     unsigned short distance,
+			     int non_checkmove_count);
 
       /**
        * ËÉ¸æ¤Ë´Ø¤¹¤ë·×»»
        */
       template <Player P>
-      void defense(PdNtesukiRecord* record,
-		   const PdNtesukiRecord* oracle_attack,
-		   const PdNtesukiRecord* oracle_defense,
-		   unsigned int proofLimit,
-		   unsigned int disproofLimit,
-		   int pass_left,
-		   unsigned short distance,
-		   int non_checkmove_count);
+      PdNtesukiResult defense(PdNtesukiRecord* record,
+			      const PdNtesukiRecord* oracle_attack,
+			      const PdNtesukiRecord* oracle_defense,
+			      unsigned int proofLimit,
+			      unsigned int disproofLimit,
+			      int pass_left,
+			      unsigned short distance,
+			      int non_checkmove_count);
 
       template <Player P>
       class StateModifier
