@@ -23,7 +23,7 @@
 //#define READ_LESS_NTESUKI_FIRST_NODE_COUNT 100000000
 
 #define ITERATIVE_WIDENING
-#define SOEDA_SPECIAL
+#define PN_BASED_WIDENING
 
 #define NTESUKI_COST_NON_CHECK 2
 //#define READ_ATTACK_MOVES_ONLY
@@ -37,9 +37,9 @@
 
 /* constraints
  */
-#ifdef SOEDA_SPECIAL
+#ifdef PN_BASED_WIDENING
 # ifndef ITERATIVE_WIDENING
-#  error SOEDA_SPECIAL must be used with ITERATIVE_WIDENING
+#  error PN_BASED_WIDENING must be used with ITERATIVE_WIDENING
 # endif
 #endif
 

@@ -885,22 +885,25 @@ getValueWithPath(int i,
 template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
-getValueOr(int pass_left,
+getValueOr(int max_pass_left,
 	   const PathEncoding path) const
 {
 #ifdef GHI_WORKAROUND
-  if (is_loop(this, path, pass_left))
+  if (is_loop(this, path, max_pass_left))
   {
     return ProofDisproof::LoopDetection();
   }
 #endif
 
-  PdNtesukiResult ret = values<P>()[pass_left];
+  PdNtesukiResult ret = values<P>()[max_pass_left];
 #ifdef DUAL_LAMBDA
-  if (pass_left > 0)
+  /* max_pass_left - 1 まで敵の PN を見て，
+   * こちらの DN より小さかったら先に読む.
+   */
+  for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
   {
     const Player O = PlayerTraits<P>::opponent;
-    const PdNtesukiResult result_opponent = values<O>()[pass_left - 1];
+    const PdNtesukiResult result_opponent = values<O>()[pass_left];
     if (!result_opponent.isFinal() &&
 	result_opponent.disproof() < ret.proof())
     {
@@ -926,7 +929,7 @@ getValueAnd(int max_pass_left,
 #endif
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
-#ifdef SOEDA_SPECIAL
+#ifdef PN_BASED_WIDENING
   for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
   {
     const PdNtesukiResult result = values<P>()[pass_left];
@@ -935,21 +938,6 @@ getValueAnd(int max_pass_left,
     {
       ret = result;
     }
-#if 0
-# ifdef DUAL_LAMBDA
-    if (pass_left != max_pass_left)
-    {
-      const O = PlayerTraits<P>::opponent;
-      const PdNtesukiResult result_opponent = values<O>()[pass_left];
-      if (!result_opponent.isFinal() &&
-	  result_opponent.proof() < ret.disproof())
-      {
-	ret = ProofDisproof(result_opponent.disproof(),
-			    result_opponent.proof());
-      }
-    }
-# endif
-#endif
   }
 #endif
   return  ret;
