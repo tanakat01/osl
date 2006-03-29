@@ -40,7 +40,7 @@ namespace osl
        * 勝敗に関係する flags や record 等の情報は保持しないので注意.
        * 通常の追加の場合には push_front を用いること.
        */
-      NtesukiMove& add(const NtesukiMove& move);
+      NtesukiMove* add(const NtesukiMove& move);
       const NtesukiMove& find(const NtesukiMove& move) const;
     };
     std::ostream& operator<<(std::ostream&, const NtesukiMoveList&);

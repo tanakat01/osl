@@ -241,11 +241,12 @@ attackForProof(PdNtesukiRecord* record,
   else if (result.isCheckmateSuccess())
   {
     result = ProofDisproof::Checkmate();
-    NtesukiMove& best_move = record->moves.add(move);
-    best_move.setRecord(record_child);
-    best_move.setCheckmateSuccess<attacker>(pass_left);
+    NtesukiMove* best_move = record->moves.add(move);
+    best_move->setRecord(record_child);
+    best_move->setCheckmateSuccess<attacker>(pass_left);
+
     TRY_DFPN;
-    record->setResult<attacker>(pass_left, result, &best_move, NULL, true);
+    record->setResult<attacker>(pass_left, result, best_move, NULL, true);
     CATCH_DFPN;
     RETURN;
   }

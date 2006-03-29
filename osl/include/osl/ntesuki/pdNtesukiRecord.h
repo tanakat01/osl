@@ -19,6 +19,11 @@ namespace osl
   {
     class PdNtesukiRecord;
     class RecordList;
+#ifdef GHI_WORKAROUND
+    class PathEncodingList : public slist<PathEncoding>
+    {
+    };
+#endif
 
     /**
      * ある局面について，その局面を n手すきで探索した場合の
@@ -40,7 +45,8 @@ namespace osl
       /** 各プレイヤの持駒 */
       PieceStand black_stand, white_stand;
 
-      /** root からの最短 path の距離 */
+      /** root からの最短 path の距離
+       */
       unsigned short distance;
 
       /** 局面の HashKey */
@@ -48,6 +54,11 @@ namespace osl
 
       /** 盤面・手番が同じで，持駒だけ違う局面のリスト */
       RecordList *same_board_list;
+
+#ifdef GHI_WORKAROUND
+      /** 同一の局面で，Loop になっているものの Path */
+      PathEncodingList loop_path_list[SIZE];
+#endif
 
       /** この局面の手 */
       NtesukiMoveList moves;
@@ -133,8 +144,9 @@ namespace osl
 
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
-      template <Player P> const PdNtesukiResult getValueOr(int i) const;
-      template <Player P> const PdNtesukiResult getValueAnd(int i) const;
+      template <Player P> const PdNtesukiResult getValueWithPath(int i, const PathEncoding path) const;
+      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path) const;
+      template <Player P> const PdNtesukiResult getValueAnd(int i, const PathEncoding path) const;
       const PdNtesukiResult getValueSlow(const Player player, int i) const;
       const PdNtesukiResult getValueOfTurn(int i) const;
       const PdNtesukiResult valueBeforeFinal() const;
@@ -472,6 +484,7 @@ namespace osl
     class RecordList : public slist<PdNtesukiRecord>
     {
     };
+
   }//ntesuki
 }//osl
 

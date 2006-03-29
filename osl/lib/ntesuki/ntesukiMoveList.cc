@@ -47,21 +47,23 @@ find(const NtesukiMove& move) const
   return *it;
 }
 
-osl::ntesuki::NtesukiMove& osl::ntesuki::NtesukiMoveList::
+osl::ntesuki::NtesukiMove* osl::ntesuki::NtesukiMoveList::
 add(const NtesukiMove& move)
 {
   for (iterator it = begin(); it != end(); it++)
   {
     if(it->getMove() == move.getMove())
     {
-      return *it;
+      return &(*it);
     }
   }
 
   push_front(NtesukiMove(move.getMove()));
   if (move.isCheck())
+  {
     front().setCheck();
-  return front();
+  }
+  return &(front());
 }
 
 std::ostream& osl::ntesuki::
