@@ -415,7 +415,7 @@ attack(PdNtesukiRecord* record,
   {
     const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
-# ifdef SOEDA_SPECIAL
+# ifdef PN_BASED_WIDENING
     if (result_st.proof() < proof_limit &&
 	result_st.disproof() < disproof_limit)
     {
@@ -1038,76 +1038,6 @@ defense(PdNtesukiRecord* record,
   }
 #endif
 
-#ifdef ITERATIVE_WIDENING
-  /* n が少ないときの結果を参照
-   * - when n equals 0, this node is disproven unless is under attack
-   */
-  if (pass_left > 1 ||
-      (pass_left == 1 && under_attack))
-  {
-    PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
-# ifdef SOEDA_SPECIAL
-    if (result_st.proof() < proof_limit &&
-	result_st.disproof() < disproof_limit)
-    {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      TRY_DFPN;
-
-      result_st = defense<P>(record, oracle_attack, oracle_defense,
-			     proof_limit, disproof_limit,
-			     pass_left - 1, distance, gyakuoute_count);
-      
-      CATCH_DFPN;
-      RETURN_ON_STOP;
-    }
-
-    const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
-
-    if (result_cur.proof() >= proof_limit  ||
-	result_cur.disproof() >= disproof_limit)
-    {
-      RETURN result_cur;
-    }
-# else
-    /* 少ないλが確定するまで，そちらをサーチ.
-     */
-    if (result_st.proof()  < proof_limit  &&
-	result_st.disproof()  < disproof_limit)
-    {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      TRY_DFPN;
-
-      result_st = defense<P>(record, oracle_attack, oracle_defense,
-			     proof_limit, disproof_limit,
-			     pass_left - 1, distance, gyakuoute_count);
-
-      CATCH_DFPN;
-      RETURN_ON_STOP;
-
-      if (result_st.isCheckmateSuccess())
-      {
-	ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
-	RETURN result_st;
-      }
-      else if (!result_st.isCheckmateFail())
-      {
-	record->setResult<attacker>(pass_left, result_st,
-				    NULL, NULL, false,
-				    NULL, &state);
-	RETURN result_st;
-      }
-    }
-    else if (!result_st.isCheckmateFail())
-    {
-      record->setResult<attacker>(pass_left, result_st,
-				  NULL, NULL, false,
-				  NULL, &state);
-      RETURN result_st;
-    }
-    ntesuki_assert(record->getValueWithPath<attacker>(pass_left - 1, path).isCheckmateFail());
-# endif
-  }
-#endif
 
   const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
   if ((result_cur.proof() >= proof_limit) ||
