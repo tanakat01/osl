@@ -28,7 +28,8 @@ namespace osl
       JobContent() : worker(0), finished(0), priority(DefaultPriority)
       {
       }
-      JobContent(int priority) : priority(priority)
+      explicit JobContent(int priority)
+	: worker(0), finished(0), priority(priority)
       {
 	assert(priority<NotFoundPriority);
       }
