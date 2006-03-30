@@ -59,7 +59,9 @@ void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 setCheckmateSearcher(checkmate_t * c)
 {
   checkmate_searcher=c;
+#ifdef OSL_SMP
   memory_tester.setCheckmateSearcher(c);
+#endif
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
