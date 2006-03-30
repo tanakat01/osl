@@ -66,7 +66,8 @@ namespace osl
     private:
       PassCounter pass_count;
 #ifdef OSL_SMP
-      boost::shared_ptr<CheckmateSearcherHolder<checkmate_t> > checkmate_holder;
+      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
+      boost::shared_ptr<holder_t> checkmate_holder;
 #endif
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
@@ -151,6 +152,7 @@ namespace osl
       bool examineMovesPar(boost::shared_ptr<SearchMoveVector> moves,
 			   size_t index,
 			   const Helper&, SearchMove& best_move, int& max_value);
+      void shareCheckmateHolder(boost::shared_ptr<holder_t>&);
 #endif
     }; // class AlphaBeta
   } // namespace search
