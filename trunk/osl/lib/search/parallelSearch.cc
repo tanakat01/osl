@@ -161,6 +161,14 @@ ParallelSearch::decActives() {
   checkTime();
 }
 
+void osl::search::
+ParallelSearch::waitAll() {
+  // XXX: FIXME
+  struct timespec t = { 0, 100000 };
+  while (num_actives.value() > 1)
+    nanosleep(&t, 0);
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

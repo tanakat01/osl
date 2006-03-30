@@ -431,6 +431,9 @@ computeBestMoveOfPlayer(int limit)
   base_t::recorder.setCheckmateCount(checkmate_searcher->totalNodeCount());
   const double consumed = timer.getConsumedInDouble();
   base_t::recorder.finishSearch(best_move, consumed,base_t::table->isVerbose());
+#ifdef OSL_SMP
+  parallelSearch.waitAll();
+#endif
   return best_move;
 }
 
