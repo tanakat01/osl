@@ -14,6 +14,12 @@ namespace osl
     typedef LightMutex Mutex;
 
     class Worker;
+    class Job;
+    struct StopNow
+    {
+      Job* job;
+      StopNow(Job* job) :job(job){}
+    };
     class JobContent{
     public:
       static const int DefaultPriority=100;
@@ -52,6 +58,16 @@ namespace osl
       void setPriority(int p) {
 	priority=p;
       }
+      void stopNow(Job* job);
+    };
+    class ExitNullJobLock{
+      boost::shared_ptr<JobContent> job_content;
+    public:
+      ExitNullJobLock(boost::shared_ptr<JobContent> job_content)
+	:job_content(job_content) {}
+      ~ExitNullJobLock(){
+	job_content->setWorker(0);
+      }
     };
     class Job{
       boost::shared_ptr<JobContent> job_content;
@@ -64,8 +80,15 @@ namespace osl
 	return !job_content;
       }
       void operator()(void){
+	ExitNullJobLock lock(job_content);
 	assert(!isNull());
-	(*job_content)();
+	try{
+	  (*job_content)();
+	}
+	catch (StopNow& e){
+	  if(e.job!=this)
+	    throw e;
+	}
       }
       void setWorker(Worker* w){
 	job_content->setWorker(w);
@@ -78,6 +101,9 @@ namespace osl
       }
       int getPriority() const{
 	return job_content->getPriority();
+      }
+      void stopNow(){
+	job_content->stopNow(this);
       }
     };
     class JobPool{
@@ -112,9 +138,10 @@ namespace osl
       ParallelSearch* parent;
       boost::thread *th;
       boost::shared_ptr<JobPool> job_pool;
+      boost::shared_ptr<Job*> stop_job;
     public:
-      explicit Worker(ParallelSearch* parent) :parent(parent),th(0),job_pool(new JobPool()){}
-      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th),job_pool(new JobPool()){}
+      explicit Worker(ParallelSearch* parent) :parent(parent),th(0),job_pool(new JobPool()),stop_job(boost::shared_ptr<Job*>(new Job*(0))){}
+      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th),job_pool(new JobPool()),stop_job(boost::shared_ptr<Job*>(new Job*(0))){}
       void operator()(void);
       /** call with shared_mutex locked */
       const Job getJob(Worker *w){
@@ -130,6 +157,14 @@ namespace osl
       }
       void push_back(Job job);
       bool pop_back_job();
+      void stopNow(Job* job){
+	*stop_job=job;
+      }
+      void checkStop(){
+	if(*stop_job){
+	  throw StopNow(*stop_job);
+	}
+      }
     };
 
     class ParallelSearch{
@@ -169,6 +204,7 @@ namespace osl
       void setNumCPUs(int n){
 	NumCPUs=n;
       }
+      void checkStop();
     private:
       friend class JobContent;
       void incActives();

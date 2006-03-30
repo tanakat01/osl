@@ -9,7 +9,6 @@
 
 template <typename Record>
 struct osl::container::GeneralSimpleHashTable<Record>::Table 
-  : public hash_map<HashKey, Record>
 {
   // Object larger than 192 bytes will cause malloc at each allocation.
   // in USE_GPL_POOL_ALLOCATOR
@@ -18,64 +17,80 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   const unsigned int capacity;
   int numCacheHit, numRecordAfterFull;
   typedef hash_map<HashKey, Record> base_t;
+  static const unsigned int DIVSIZE=1;
+  base_t base[DIVSIZE];
 #ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;
-  Mutex mutex;
+  Mutex mutex[DIVSIZE];
 #endif
   Table(unsigned int c) 
-    : base_t(c), capacity(c), numCacheHit(0), numRecordAfterFull(0)
+    : capacity(c), numCacheHit(0), numRecordAfterFull(0)
   {
+    for(size_t i=0;i<DIVSIZE;i++)
+      base[i]=base_t(c/DIVSIZE);
   }
   ~Table()
   {
   }
   void clear()
   {
+    for(size_t i=0;i<DIVSIZE;i++){
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+      Mutex::scoped_lock lk(mutex[i]);
 #endif
-    base_t::clear();
+      base[i].clear();
+    }
     numCacheHit = 0;
     numRecordAfterFull = 0;
   }
   size_t size() const
   {
-    return base_t::size();
+    size_t ret=0;
+    for(size_t i=0;i<DIVSIZE;i++)
+      ret+=base[i].size();
+    return ret;
   }
 private:
-  Record *findInLock(const HashKey& key)
+  Record *findInLock(const HashKey& key,int i)
   {
-    typename base_t::iterator pos = base_t::find(key);
-    if (pos == base_t::end())
+    typename base_t::iterator pos = base[i].find(key);
+    if (pos == base[i].end())
       return 0;
 
     ++numCacheHit;
     return &pos->second;
   }
+  static int keyToIndex(const HashKey& key)
+  {
+    unsigned long val=key.getSignature();
+    return (val>>24)%DIVSIZE;
+  }
 public:
   Record *find(const HashKey& key)
   {
+    int i=keyToIndex(key);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    Mutex::scoped_lock lk(mutex[i]);
 #endif
-    return findInLock(key);
+    return findInLock(key,i);
   }
     
   Record *allocate(const HashKey& key)
   {
+    int i=keyToIndex(key);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    Mutex::scoped_lock lk(mutex[i]);
 #endif
-    const size_t currentSize = size();
-    if (currentSize < capacity)
+    const size_t currentSize = base[i].size();
+    if (currentSize < capacity/DIVSIZE)
     {
-      Record *record = &base_t::operator[](key);
-      if (currentSize == size())
+      Record *record = &base[i].operator[](key);
+      if (currentSize == base[i].size())
 	++numCacheHit;
       return record;
     }
     // サイズを増やさないように探す
-    Record *result = findInLock(key);
+    Record *result = findInLock(key,i);
     if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
     {
       throw TableFull();

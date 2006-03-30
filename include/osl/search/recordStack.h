@@ -18,6 +18,7 @@ namespace osl
     {
       static const int SEARCH_DEPTH_MAX = 128;
       FixedCapacityVector<SimpleHashRecord**, SEARCH_DEPTH_MAX> data;
+      FixedCapacityVector<SimpleHashRecord*, SEARCH_DEPTH_MAX> backup;
       SimpleHashRecord *root_record;
     public:
       RecordStack();
@@ -29,14 +30,12 @@ namespace osl
       SimpleHashRecord** lastRecordPtr(unsigned int n=0)
       {
 	assert(size() > n);
-	return data[size()-1-n];
+ 	return data[size()-1-n];
       }
       SimpleHashRecord* lastRecord(unsigned int n=0) const
       {
 	assert(size() > n);
-	SimpleHashRecord **p=data[size()-1-n];
-	assert(p);
-	return *p;
+	return *data[size()-1-n];
       }
 
       size_t size() const { return data.size(); }
