@@ -20,7 +20,8 @@ osl::search::JobContent::~JobContent()
 void osl::search::JobContent::waitResult()
 {
   boost::mutex::scoped_lock lk(mutex);
-  if(isFinished()) return;
+  if (isFinished())
+    return;
   parallelSearch.decActives();
   parallelSearch.makeWorkers();
   condition.wait(lk);
@@ -29,20 +30,20 @@ void osl::search::JobContent::waitResult()
 
 void osl::search::JobContent::stopNow(Job* job)
 {
-  if(worker)
+  if (worker)
     worker->stopNow(job);
 }
 
 /* ------------------------------------------------------------------------- */
-void osl::search::Worker::operator()(void){
+void osl::search::Worker::operator()(void) {
   th=new boost::thread();
-  for(;;){
+  for (;;) {
     Job job=parent->getJob(this);
     job();
   }
 }
 
-void osl::search::Worker::push_back(Job job){
+void osl::search::Worker::push_back(Job job) {
   {
     boost::mutex::scoped_lock lk(parent->shared_mutex);
     job_pool->push_back(job);
@@ -50,7 +51,7 @@ void osl::search::Worker::push_back(Job job){
   parent->makeWorkers();
 }
 
-bool osl::search::Worker::pop_back_job(){
+bool osl::search::Worker::pop_back_job() {
   boost::mutex::scoped_lock lk(parent->shared_mutex);
   return job_pool->pop_back();
 }
@@ -58,9 +59,10 @@ bool osl::search::Worker::pop_back_job(){
 /* ------------------------------------------------------------------------- */
 
 osl::search::
-ParallelSearch::ParallelSearch() : num_actives(1), waiting(0), NumCPUs(OSL_NCPUS)
+ParallelSearch::ParallelSearch() 
+  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS)
 {
-  workers.reserve(NumCPUs*2);
+  workers.reserve(num_cpus*2);
 }
 
 osl::search::
@@ -77,17 +79,17 @@ ParallelSearch::getJob(Worker *w)
   boost::mutex::scoped_lock lk(shared_mutex);
   waiting++;
   decActives();
-  for(;;){
+  for (;;) {
     int minPriority=JobContent::NotFoundPriority;
     int min_i= -1;
-    for(size_t i=0;i<workers.size();i++){
+    for (size_t i=0;i<workers.size();i++) {
       int priority=workers[i]->getPriority();
-      if(priority<minPriority){
+      if (priority<minPriority) {
 	minPriority=priority;
 	min_i=i;
       }
     }
-    if(min_i>=0){
+    if (min_i>=0) {
       Job ret=workers[min_i]->getJob(w);
       assert(!ret.isNull());
       waiting--;
@@ -99,12 +101,13 @@ ParallelSearch::getJob(Worker *w)
 }
 
 osl::search::Worker* osl::search::
-ParallelSearch::getWorker(){
+ParallelSearch::getWorker() {
   boost::mutex::scoped_lock lk(shared_mutex);
   boost::thread self;
-  for(size_t i=0;i<workers.size();i++){
+  for (size_t i=0;i<workers.size();i++) {
     boost::thread* th=workers[i]->getThread();
-    if(th!=0 && *th==self) return workers[i];
+    if (th!=0 && *th==self) 
+      return workers[i];
   }
   Worker *worker=new Worker(this,new boost::thread());
   workers.push_back(worker);
@@ -112,17 +115,17 @@ ParallelSearch::getWorker(){
 }
 
 void osl::search::
-ParallelSearch::checkStop(){
+ParallelSearch::checkStop() {
   Worker *worker=getWorker();
   assert(worker!=0);
   worker->checkStop();
 }
 
 void osl::search::
-ParallelSearch::makeWorkers(){
+ParallelSearch::makeWorkers() {
   boost::mutex::scoped_lock lk(shared_mutex);
-  if(waiting==0){
-    if(num_actives.value()<NumCPUs){
+  if (waiting==0) {
+    if (num_actives.value()<num_cpus) {
       thread_count.inc();
       incActives();
       Worker *worker=new Worker(this);
@@ -130,33 +133,31 @@ ParallelSearch::makeWorkers(){
       new boost::thread(*worker);
     }
   }
-  else if(num_actives.value()<NumCPUs){
+  else if (num_actives.value()<num_cpus) {
     notify_one();
   }
   checkTime();
 }
 
 void osl::search::
-ParallelSearch::checkTime(){
+ParallelSearch::checkTime() {
   time_t new_time=time(NULL);
-  if(last_time != new_time){
+  if (last_time != new_time) {
     last_time=new_time;
     std::cerr << "num_actives=" << num_actives.value() << std::endl;
   }
 }
 
 void osl::search::
-ParallelSearch::incActives(){
+ParallelSearch::incActives() {
   num_actives.inc();
   max_num_actives.max(num_actives.value());
-  // std::cerr << "num_actives=" << num_actives.value() << std::endl;
   checkTime();
 }
 
 void osl::search::
-ParallelSearch::decActives(){
+ParallelSearch::decActives() {
   num_actives.dec();
-  // std::cerr << "num_actives=" << num_actives.value() << std::endl;
   checkTime();
 }
 
