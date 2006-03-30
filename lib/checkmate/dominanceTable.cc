@@ -13,7 +13,11 @@ namespace osl
 {
   namespace checkmate
   {
+#ifdef OSL_SMP
+    static const int initial_capacity = 100;
+#else
     static const int initial_capacity = 1000000;
+#endif
   } // namespace checkmate
 
   typedef hash_map<SignatureKey,checkmate::SameBoardList> hash_map_t;
