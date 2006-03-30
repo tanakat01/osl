@@ -453,7 +453,8 @@ namespace osl
       boost::shared_ptr<vector<int> > vals;
       boost::shared_ptr<vector<int> > thresholds;
     public:
-      MtdfParHelper(framework_t const& f1, holder_t *holder,
+      MtdfParHelper(int priority,
+		    framework_t const& f1, holder_t *holder,
 		    boost::shared_ptr<int> current_val_shared,
 		    boost::shared_ptr<int> threshold_shared,
 		    int limit,
@@ -461,7 +462,7 @@ namespace osl
 		    int index,
 		    boost::shared_ptr<vector<int> > vals,
 		    boost::shared_ptr<vector<int> > thresholds)
-	: f(f1),checkmate_holder(holder),
+	: JobContent(priority),f(f1),checkmate_holder(holder),
 	  current_val_shared(current_val_shared),
 	  threshold_shared(threshold_shared),
 	  limit(limit),moves(moves),index(index),vals(vals),
@@ -508,8 +509,9 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
     return;
   }
   typedef MtdfParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,MTDF,P> helper_t;
+  int priority=index;
   boost::shared_ptr<helper_t> 
-    helper(new helper_t(*this,checkmate_holder.get(), current_val_shared,
+    helper(new helper_t(priority,*this,checkmate_holder.get(), current_val_shared,
 			threshold_shared,limit,moves,index+1,vals,thresholds));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
@@ -533,6 +535,7 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
     if (worker->pop_back_job()) { // not stolen
       helper->setIndex(index+1);
       helper->setFinished(false);
+      helper->setPriority(index);
     }
     else{ // wait for the result
       helper->waitResult();
