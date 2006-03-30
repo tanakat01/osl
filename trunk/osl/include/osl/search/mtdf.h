@@ -46,9 +46,12 @@ namespace osl
       typedef typename base_t::eval_t eval_t;
       typedef misc::RealTime RealTime;
       typedef DualCheckmateSearcher<> checkmate_t;
+#ifdef OSL_SMP
+      boost::shared_ptr<CheckmateSearcherHolder<checkmate_t> > checkmate_holder;
+#endif
     private:
       int threshold;
-      checkmate_t& checkmate_searcher;
+      checkmate_t *checkmate_searcher;
       tester_t memory_tester;
       RealTime timer;
     public:
@@ -63,6 +66,7 @@ namespace osl
       void setInitialGuess(int guess);
       /** threshold の初期値を推定 */
       void setInitialGuess();
+      void setCheckmateSearcher(checkmate_t *c);
 
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
 
@@ -133,6 +137,14 @@ namespace osl
 			int limit, const SearchMoveVector& moves, 
 			SearchMoveSorter<P>& lower_moves, 
 			SearchMoveSorter<P>& higher_moves);
+      template<Player P>
+      void examineMovesPar(boost::shared_ptr<int> current_val_shared,
+			   boost::shared_ptr<int> threshold_shared,
+			   int limit, 
+			   boost::shared_ptr<SearchMoveVector> moves, 
+			   int index,
+			   boost::shared_ptr<vector<int> > vals,
+			   boost::shared_ptr<vector<int> > thresholds);
       /** 
        * 生成された moves を out に集める
        */
@@ -148,7 +160,7 @@ namespace osl
       template<Player P>
       bool testMove(const SearchMove& move, int& val, int& max_value, int limit);
     public:
-      const DualCheckmateSearcher<>&
+      const DualCheckmateSearcher<> *
       checkmateSearcher() const { return checkmate_searcher; }
       const HistoryTable& historyTable() const { 
 	return memory_tester.historyTable();

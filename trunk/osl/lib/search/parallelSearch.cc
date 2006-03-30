@@ -3,6 +3,7 @@
  */
 #include "osl/search/parallelSearch.h"
 #include <iostream>
+#include <time.h>
 
 #ifndef OSL_NCPUS
 #  define OSL_NCPUS 4
@@ -114,16 +115,27 @@ ParallelSearch::makeWorkers(){
 }
 
 void osl::search::
+ParallelSearch::checkTime(){
+  time_t new_time=time(NULL);
+  if(last_time != new_time){
+    last_time=new_time;
+    std::cerr << "num_actives=" << num_actives.value() << std::endl;
+  }
+}
+
+void osl::search::
 ParallelSearch::incActives(){
   num_actives.inc();
   max_num_actives.max(num_actives.value());
   // std::cerr << "num_actives=" << num_actives.value() << std::endl;
+  checkTime();
 }
 
 void osl::search::
 ParallelSearch::decActives(){
   num_actives.dec();
   // std::cerr << "num_actives=" << num_actives.value() << std::endl;
+  checkTime();
 }
 
 /* ------------------------------------------------------------------------- */

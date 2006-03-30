@@ -113,6 +113,8 @@ namespace osl
       int waiting;
       vector<Worker*> workers;
       int NumCPUs;
+      time_t last_time;
+      void checkTime();
     public:
 
       boost::condition shared_condition;
