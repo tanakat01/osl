@@ -27,8 +27,7 @@ MTDF(const HashEffectState& s, checkmate_t& c, Table& t, Recorder& r)
   setInitialGuess();
   checkmate_searcher->setVerbose(base_t::table->isVerbose());
 #ifdef OSL_SMP
-  checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
-			 (*checkmateSearcher()));
+  memory_tester.shareCheckmateHolder(checkmate_holder);
 #endif
 }
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>

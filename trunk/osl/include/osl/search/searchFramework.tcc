@@ -59,6 +59,13 @@ abort(Move best_move) const
   return SearchState::abort(best_move);
 }
 
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+shareCheckmateHolder(boost::shared_ptr<holder_t>& share)
+{
+  share = checkmate_holder;
+}
+
 /* ------------------------------------------------------------------------- */
 /*	Methods								     */
 /* ------------------------------------------------------------------------- */
