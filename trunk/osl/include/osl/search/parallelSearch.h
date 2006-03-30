@@ -18,9 +18,10 @@ namespace osl
     struct StopNow
     {
       Job* job;
-      StopNow(Job* job) :job(job){}
+      explicit StopNow(Job* job) :job(job) {}
     };
-    class JobContent{
+    class JobContent
+    {
     public:
       static const int DefaultPriority=100;
       static const int NotFoundPriority=100000;
@@ -41,7 +42,7 @@ namespace osl
       }
       virtual ~JobContent();
       virtual void operator()(void)=0;
-      void setFinished(bool val){
+      void setFinished(bool val) {
 	boost::mutex::scoped_lock lk(mutex);
 	finished=val;
 	condition.notify_all();
@@ -60,16 +61,18 @@ namespace osl
       }
       void stopNow(Job* job);
     };
-    class ExitNullJobLock{
+    class ExitNullJobLock
+    {
       boost::shared_ptr<JobContent> job_content;
     public:
-      ExitNullJobLock(boost::shared_ptr<JobContent> job_content)
-	:job_content(job_content) {}
-      ~ExitNullJobLock(){
+      ExitNullJobLock(const boost::shared_ptr<JobContent>& job_content)
+	: job_content(job_content) {}
+      ~ExitNullJobLock() {
 	job_content->setWorker(0);
       }
     };
-    class Job{
+    class Job
+    {
       boost::shared_ptr<JobContent> job_content;
     public:
       Job() {}
@@ -79,51 +82,55 @@ namespace osl
       bool isNull() const{
 	return !job_content;
       }
-      void operator()(void){
+      void operator()(void) {
 	ExitNullJobLock lock(job_content);
 	assert(!isNull());
 	try{
 	  (*job_content)();
 	}
-	catch (StopNow& e){
-	  if(e.job!=this)
+	catch (StopNow& e) {
+	  if (e.job!=this)
 	    throw e;
 	}
       }
-      void setWorker(Worker* w){
+      void setWorker(Worker* w) {
 	job_content->setWorker(w);
       }
-      void setFinished(bool val){
+      void setFinished(bool val) {
 	job_content->setFinished(val);
       }
-      void waitResult(){
+      void waitResult() {
 	job_content->waitResult();
       }
       int getPriority() const{
 	return job_content->getPriority();
       }
-      void stopNow(){
+      void stopNow() {
 	job_content->stopNow(this);
       }
     };
-    class JobPool{
+    class JobPool
+    {
       std::deque<Job> jobs;
     public:
-      void push_back(Job job){
+      void push_back(Job job) {
 	jobs.push_back(job);
       }
-      bool pop_back(){
-	if(jobs.empty()) return false;
+      bool pop_back() {
+	if (jobs.empty())
+	  return false;
 	jobs.pop_back();
 	return true;
       }
       int getPriority() const{
-	if(jobs.empty()) return JobContent::NotFoundPriority;
+	if (jobs.empty()) 
+	  return JobContent::NotFoundPriority;
 	return jobs.front().getPriority();
       }
       /** call with shared_mutex locked */
-      const Job getJob(Worker *worker){
-	if(jobs.empty()) return Job();
+      const Job getJob(Worker *worker) {
+	if (jobs.empty()) 
+	  return Job();
 	Job ret=jobs.front();
 	jobs.pop_front();
 	ret.setWorker(worker);
@@ -134,19 +141,21 @@ namespace osl
     /**
      * 
      */
-    class Worker{
+    class Worker
+    {
       ParallelSearch* parent;
       boost::thread *th;
       boost::shared_ptr<JobPool> job_pool;
       boost::shared_ptr<Job*> stop_job;
     public:
-      explicit Worker(ParallelSearch* parent) :parent(parent),th(0),job_pool(new JobPool()),stop_job(boost::shared_ptr<Job*>(new Job*(0))){}
-      Worker(ParallelSearch* parent,boost::thread* th) : parent(parent),th(th),job_pool(new JobPool()),stop_job(boost::shared_ptr<Job*>(new Job*(0))){}
+      explicit Worker(ParallelSearch* parent) 
+	: parent(parent),th(0),job_pool(new JobPool()),stop_job(new Job*(0)) {}
+      Worker(ParallelSearch* parent,boost::thread* th) 
+	: parent(parent),th(th),job_pool(new JobPool()),stop_job(new Job*(0)) {}
       void operator()(void);
       /** call with shared_mutex locked */
-      const Job getJob(Worker *w){
+      const Job getJob(Worker *w) {
 	Job ret=job_pool->getJob(w);
-	//	  (*parent).shared_condition.notify_one(;)
 	return ret;
       }
       int getPriority() const{
@@ -157,23 +166,24 @@ namespace osl
       }
       void push_back(Job job);
       bool pop_back_job();
-      void stopNow(Job* job){
+      void stopNow(Job* job) {
 	*stop_job=job;
       }
-      void checkStop(){
-	if(*stop_job){
+      void checkStop() {
+	if (*stop_job) {
 	  throw StopNow(*stop_job);
 	}
       }
     };
 
-    class ParallelSearch{
+    class ParallelSearch
+    {
       AtomicCounter num_actives;
       AtomicCounter max_num_actives;
       AtomicCounter thread_count;
       int waiting;
       vector<Worker*> workers;
-      int NumCPUs;
+      int num_cpus;
       time_t last_time;
       void checkTime();
     public:
@@ -184,10 +194,10 @@ namespace osl
       ParallelSearch();
       ~ParallelSearch();
       
-      void addInLock(Worker* worker){
+      void addInLock(Worker* worker) {
 	workers.push_back(worker);
       }
-      void add(Worker* worker){
+      void add(Worker* worker) {
 	boost::mutex::scoped_lock lk(shared_mutex);
 	addInLock(worker);
       }
@@ -197,12 +207,12 @@ namespace osl
        * 対応するものがない場合は，新たにallocateする．
        */
       Worker* getWorker();
-      void notify_one(){
+      void notify_one() {
 	shared_condition.notify_one();
       }
       void makeWorkers();
-      void setNumCPUs(int n){
-	NumCPUs=n;
+      void setNumCPUs(int n) {
+	num_cpus=n;
       }
       void checkStop();
     private:
