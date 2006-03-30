@@ -6,7 +6,7 @@
 #include "osl/search/checkmateSearcherHolder.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stl/pointerHash.h"
-#include "osl/misc/lightMutex.h"
+#include <boost/thread.hpp>
 #include <boost/shared_ptr.hpp>
 
 template <class Checkmate>
@@ -14,7 +14,7 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
   : public hash_map<const Worker*, boost::shared_ptr<Checkmate> >
 {
   typedef hash_map<const Worker*, boost::shared_ptr<Checkmate> > base_t;
-  typedef misc::LightMutex Mutex;
+  typedef boost::mutex Mutex;
   Mutex mutex;
   const Checkmate *seed;
 

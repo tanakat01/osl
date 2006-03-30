@@ -27,6 +27,12 @@ void osl::search::JobContent::waitResult()
   parallelSearch.incActives();
 }
 
+void osl::search::JobContent::stopNow(Job* job)
+{
+  if(worker)
+    worker->stopNow(job);
+}
+
 /* ------------------------------------------------------------------------- */
 void osl::search::Worker::operator()(void){
   th=new boost::thread();
@@ -103,6 +109,13 @@ ParallelSearch::getWorker(){
   Worker *worker=new Worker(this,new boost::thread());
   workers.push_back(worker);
   return worker;
+}
+
+void osl::search::
+ParallelSearch::checkStop(){
+  Worker *worker=getWorker();
+  assert(worker!=0);
+  worker->checkStop();
 }
 
 void osl::search::

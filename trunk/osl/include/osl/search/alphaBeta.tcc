@@ -8,6 +8,9 @@
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#ifdef OSL_SMP
+#include "osl/search/parallelSearch.h"
+#endif
 #include <iostream>
 
 #ifndef _ALPHABETA_TCC
@@ -421,6 +424,9 @@ alphaBetaSearch(const SearchMove& move,
 
   if ((! base_t::timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
+#ifdef OSL_SMP
+  parallelSearch.checkStop();
+#endif
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
   helper_t helper(this, move, w);

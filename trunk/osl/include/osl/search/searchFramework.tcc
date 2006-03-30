@@ -327,13 +327,24 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
   typedef typename Policy::searcher_t framework_t;
   typedef ParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn> helper_t;
   const int priority=curDepth()*100+index;
+
   boost::shared_ptr<helper_t> 
     helper(new helper_t(priority,dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
   while (moves->size()-index>1) {
     worker->push_back(job);
-    if (!examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val)) {
+    bool ret=false;
+    try {
+      ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+    }
+    catch (StopNow& e){
+      if (!worker->pop_back_job()) { // stolen
+	job.stopNow();
+      }
+      throw e;
+    }
+    if (!ret) {
       assert(best_move.validMove());
       if (!worker->pop_back_job()) { // stolen
 	if (helper->isFinished()) {
@@ -348,6 +359,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 	    max_val= new_max_val;
 	  }
 	}
+	job.stopNow();
       }
       return false;
     }
@@ -355,7 +367,8 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     if (worker->pop_back_job()) { // not stolen
       helper->setIndex(index+1);
       helper->setFinished(false);
-      helper->setPriority(priority);
+      // indexが変わるのでpriorityではいけない．
+      helper->setPriority(curDepth()*100+index);
     }
     else{ // wait for the result
       helper->waitResult();

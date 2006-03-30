@@ -95,18 +95,20 @@ migrate(const HashKey& root, int max_depth, int min_limit,
 bool osl::search::SimpleHashTable::
 isConsistent() const
 {
-  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
-  {
-    const HashKey& key = p->first;
-    const SimpleHashRecord& record = p->second;
-    for (SearchMoveSet::const_iterator q=record.moves().begin();
-	 q!=record.moves().end(); ++q)
+  for(size_t i=0;i<Table::DIVSIZE;i++){
+    for (Table::base_t::const_iterator p=(*table).base[i].begin(); p!=(*table).base[i].end(); ++p)
     {
-      if (q->record == 0)
-	continue;
-      const HashKey next = key.newHashWithMove(q->getMove());
-      if (q->record != find(next))
-	return false;
+      const HashKey& key = p->first;
+      const SimpleHashRecord& record = p->second;
+      for (SearchMoveSet::const_iterator q=record.moves().begin();
+	   q!=record.moves().end(); ++q)
+      {
+	if (q->record == 0)
+	  continue;
+	const HashKey next = key.newHashWithMove(q->getMove());
+	if (q->record != find(next))
+	  return false;
+      }
     }
   }
   return true;

@@ -519,11 +519,24 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
   while (moves->size()-index>1) {
     int myCurrentVal= *current_val_shared;
     threshold= *threshold_shared;
-    if (base_t::isWinValue(P, myCurrentVal)) return;
+    if (base_t::isWinValue(P, myCurrentVal)){
+      job.stopNow();
+      return;
+    }
     worker->push_back(job);
     int val;
     (*thresholds)[index]=threshold;
-    if (testMove<P>(*(*moves)[index], val, myCurrentVal, limit))
+    bool ret=false;
+    try {
+      ret=testMove<P>(*(*moves)[index], val, myCurrentVal, limit);
+    }
+    catch (StopNow& e){
+      if (!worker->pop_back_job()) { // stolen
+	job.stopNow();
+      }
+      throw e;
+    }
+    if (ret)
     {
       threshold = myCurrentVal + eval::delta(P);
       // 本当はロックが必要だが，致命的な race conditionではない
@@ -821,6 +834,9 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
 
   if ((! memory_tester.timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
+#ifdef OSL_SMP
+  parallelSearch.checkStop();
+#endif
 
   // adjusted_move: logp を history table で補正したもの
   SearchMove adjusted_move = move;
