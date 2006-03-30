@@ -53,8 +53,12 @@ void MtdfTest::testConstruct()
 {
   osl::SearchRecorder recorder("MtdfTest.testShow");
   HashEffectState eState((SimpleState(HIRATE)));
-
+#ifdef OSL_SMP
+  // search without table is not supported in mp environment
+  SimpleHashTable nullTable(0,-1,verbose());
+#else
   SimpleHashTable nullTable(0,0,verbose());
+#endif
   Mtdf::checkmate_t checkmate;
   Mtdf mtdf_searcher(eState,checkmate,nullTable,recorder);
 }
