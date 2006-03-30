@@ -72,13 +72,21 @@ ParallelSearch::getJob(Worker *w)
   waiting++;
   decActives();
   for(;;){
+    int minPriority=JobContent::NotFoundPriority;
+    int min_i= -1;
     for(size_t i=0;i<workers.size();i++){
-      Job ret=workers[i]->getJob(w);
-      if(!ret.isNull()){
-	waiting--;
-	incActives();
-	return ret;
+      int priority=workers[i]->getPriority();
+      if(priority<minPriority){
+	minPriority=priority;
+	min_i=i;
       }
+    }
+    if(min_i>=0){
+      Job ret=workers[min_i]->getJob(w);
+      assert(!ret.isNull());
+      waiting--;
+      incActives();
+      return ret;
     }
     shared_condition.wait(lk);
   }
@@ -112,6 +120,7 @@ ParallelSearch::makeWorkers(){
   else if(num_actives.value()<NumCPUs){
     notify_one();
   }
+  checkTime();
 }
 
 void osl::search::

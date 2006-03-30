@@ -15,13 +15,22 @@ namespace osl
 
     class Worker;
     class JobContent{
+    public:
+      static const int DefaultPriority=100;
+      static const int NotFoundPriority=100000;
+    private:
       boost::condition condition;
       boost::mutex mutex;
       Worker* worker;
       bool finished;
+      int priority;
     public:
-      JobContent() : worker(0), finished(0)
+      JobContent() : worker(0), finished(0), priority(DefaultPriority)
       {
+      }
+      JobContent(int priority) : priority(priority)
+      {
+	assert(priority<NotFoundPriority);
       }
       virtual ~JobContent();
       virtual void operator()(void)=0;
@@ -36,6 +45,12 @@ namespace osl
       void setWorker(Worker* w) { worker=w; }
       const Worker *getWorker() const { return worker; }
       void waitResult();
+      int getPriority() const{
+	return priority;
+      }
+      void setPriority(int p) {
+	priority=p;
+      }
     };
     class Job{
       boost::shared_ptr<JobContent> job_content;
@@ -60,6 +75,9 @@ namespace osl
       void waitResult(){
 	job_content->waitResult();
       }
+      int getPriority() const{
+	return job_content->getPriority();
+      }
     };
     class JobPool{
       std::deque<Job> jobs;
@@ -71,6 +89,10 @@ namespace osl
 	if(jobs.empty()) return false;
 	jobs.pop_back();
 	return true;
+      }
+      int getPriority() const{
+	if(jobs.empty()) return JobContent::NotFoundPriority;
+	return jobs.front().getPriority();
       }
       /** call with shared_mutex locked */
       const Job getJob(Worker *worker){
@@ -98,6 +120,9 @@ namespace osl
 	Job ret=job_pool->getJob(w);
 	//	  (*parent).shared_condition.notify_one(;)
 	return ret;
+      }
+      int getPriority() const{
+	return job_pool->getPriority();
       }
       boost::thread* getThread() const{
 	return th;

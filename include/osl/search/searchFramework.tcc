@@ -269,11 +269,11 @@ namespace osl
       int max_val;
       bool result;
     public:
-      ParHelper(Framework const& f1, holder_t *holder,
+      ParHelper(int priority,Framework const& f1, holder_t *holder,
 		boost::shared_ptr<osl::search::SearchMoveVector> moves,
 		int index,
 		Policy policy1,int max_val)
-	: f(f1),checkmate_holder(holder),
+	: JobContent(priority),f(f1),checkmate_holder(holder),
 	  moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
 	policy.setSearcher(&f);
       }
@@ -317,8 +317,9 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
   }
   typedef typename Policy::searcher_t framework_t;
   typedef ParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn> helper_t;
+  const int priority=curDepth()*100+index;
   boost::shared_ptr<helper_t> 
-    helper(new helper_t(dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
+    helper(new helper_t(priority,dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
   while (moves->size()-index>1) {
@@ -345,6 +346,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     if (worker->pop_back_job()) { // not stolen
       helper->setIndex(index+1);
       helper->setFinished(false);
+      helper->setPriority(priority);
     }
     else{ // wait for the result
       helper->waitResult();
