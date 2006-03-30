@@ -215,6 +215,7 @@ namespace osl
 	num_cpus=n;
       }
       void checkStop();
+      void waitAll();
     private:
       friend class JobContent;
       void incActives();
