@@ -206,11 +206,10 @@ ParallelSearch::decWaiting() {
 
 void osl::search::
 ParallelSearch::waitAll() {
-  // XXX: FIXME
   struct timespec t = { 0, 100000 };
   Worker* worker=getWorker();
   Job dummy;
-  for(;;){
+  for (;;) {
     int n=0;
     {
       boost::mutex::scoped_lock lk(shared_mutex);
@@ -220,7 +219,7 @@ ParallelSearch::waitAll() {
       worker->reset();
       n=num_actives.value();
     }
-    if(n<=1) break;
+    if (n<=1) break;
     nanosleep(&t, 0);
   }
 }
