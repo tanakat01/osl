@@ -22,10 +22,13 @@ namespace osl
       typedef std::pair<int,const SearchMove*> pair_t;
       using base_t::iterator;
       using base_t::const_iterator;
+      using base_t::const_reverse_iterator;
       using base_t::size;
       using base_t::empty;
       using base_t::begin;
+      using base_t::rbegin;
       using base_t::end;
+      using base_t::rend;
 
       // 重いメンバはあらかじめコンパイルする
       SearchMoveSorter();
