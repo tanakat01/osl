@@ -128,12 +128,12 @@ namespace osl
        * lower_moves や higher_moves をメンテナンスする
        * また threshold を適切に変更する
        *
-       * @param currentVal 現在の最善手の値 betterThan<P>(threshold, currentVal) が前提
+       * @param current_value 現在の最善手の値 betterThan<P>(threshold, current_value) が前提
        * @param lower_moves threshold を上回る手がなかったときに全ての手を良い順に保存する場所
        * @param higher_moves threshold を上回る手のみを良い順に保存する場所
        */
       template<Player P>
-      void examineMoves(const char *categoryName, int& currentVal, 
+      void examineMoves(const char *categoryName, int& current_value, 
 			int limit, const SearchMoveVector& moves, 
 			SearchMoveSorter<P>& lower_moves, 
 			SearchMoveSorter<P>& higher_moves);

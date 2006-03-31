@@ -339,7 +339,7 @@ computeBestMoveOfPlayer(int limit)
    * 現在の最善手の評価値 threshold によって upperbound だったり
    * lower bound だったりするので threshold を変更する時は注意 
    */
-  int currentVal = base_t::minusInfty(P);
+  int current_value = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
   base_t::recorder.newCategory("table",limit);
   if (base_t::validTableMove(memory_tester.state(), best_move_in_table.moveLogProb(), limit))
@@ -353,26 +353,26 @@ computeBestMoveOfPlayer(int limit)
       {
 	if (base_t::isWinValue(alt(P), val))
 	  break;
-	threshold = EvalTraits<P>::max(currentVal - eval::delta(P)
+	threshold = EvalTraits<P>::max(current_value - eval::delta(P)
 				       + Eval::captureValue(newPtypeO(P,PAWN)),
 				       base_t::winThreshold(alt(P)));
-	currentVal = base_t::minusInfty(P);
+	current_value = base_t::minusInfty(P);
       }
-      if (testMove<P>(trying_move, val, currentVal, limit))
+      if (testMove<P>(trying_move, val, current_value, limit))
       {
-	if (base_t::isWinValue(alt(P), currentVal))
+	if (base_t::isWinValue(alt(P), current_value))
 	  return trying_move.getMove();
-	threshold = currentVal + eval::delta(P);
+	threshold = current_value + eval::delta(P);
 	// record->bestMoveはアドレスがとれない
 	SearchMove *stored_move = move_set.find(trying_move.getMove());
-	higher_moves.insert(std::make_pair(currentVal, stored_move));
+	higher_moves.insert(std::make_pair(current_value, stored_move));
 	break;
       }
     }
     if (higher_moves.empty() && (! base_t::isWinValue(alt(P), val)))
     {
-      threshold = currentVal - eval::delta(P);
-      currentVal = base_t::minusInfty(P);
+      threshold = current_value - eval::delta(P);
+      current_value = base_t::minusInfty(P);
     }
   }
   // 取り合いの最善手を登録
@@ -386,8 +386,8 @@ computeBestMoveOfPlayer(int limit)
     if (EvalTraits<P>::betterThan(threshold, safe_threshold))
     {
       threshold = safe_threshold;
-      currentVal = base_t::minusInfty(P);
-      threshold = EvalTraits<P>::max(threshold, currentVal+eval::delta(P));
+      current_value = base_t::minusInfty(P);
+      threshold = EvalTraits<P>::max(threshold, current_value+eval::delta(P));
     }
   }
   if (record->qrecord.bestMove().isNormal())
@@ -413,7 +413,7 @@ computeBestMoveOfPlayer(int limit)
     }
   }
   all_moves.sortByValue<P>(threshold + Eval::captureValue(newPtypeO(P,PAWN))*2);
-  examineMoves<P>("uniqued moves", currentVal, limit, all_moves,
+  examineMoves<P>("uniqued moves", current_value, limit, all_moves,
 		  lower_moves, higher_moves);
 
   Move best_move;
@@ -497,14 +497,14 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
 {
   assert(moves->size()-index>0);
   threshold= *threshold_shared;
-  int myCurrentVal= *current_val_shared;
-  if (base_t::isWinValue(P,myCurrentVal)) return;
+  int my_current_val= *current_val_shared;
+  if (base_t::isWinValue(P,my_current_val)) return;
   if (moves->size()-index==1) {
     int val;
     (*thresholds)[index]=threshold;
-    if (testMove<P>(*(*moves)[index], val, myCurrentVal, limit))
+    if (testMove<P>(*(*moves)[index], val, my_current_val, limit))
     {
-      threshold = myCurrentVal + eval::delta(P);
+      threshold = my_current_val + eval::delta(P);
       // 本当はロックが必要だが，致命的な race conditionではない
       if(eval::betterThan(P, threshold, *threshold_shared))
 	*threshold_shared=threshold;
@@ -520,9 +520,9 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
   while (moves->size()-index>1) {
-    int myCurrentVal= *current_val_shared;
+    int my_current_val= *current_val_shared;
     threshold= *threshold_shared;
-    if (base_t::isWinValue(P, myCurrentVal)){
+    if (base_t::isWinValue(P, my_current_val)){
       job.stopNow();
       return;
     }
@@ -531,7 +531,7 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
     (*thresholds)[index]=threshold;
     bool ret=false;
     try {
-      ret=testMove<P>(*(*moves)[index], val, myCurrentVal, limit);
+      ret=testMove<P>(*(*moves)[index], val, my_current_val, limit);
     }
     catch (StopNow& e){
       if (!worker->pop_back_job()) { // stolen
@@ -541,12 +541,12 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
     }
     if (ret)
     {
-      threshold = myCurrentVal + eval::delta(P);
+      threshold = my_current_val + eval::delta(P);
       // 本当はロックが必要だが，致命的な race conditionではない
       if(eval::betterThan(P, threshold, *threshold_shared))
 	*threshold_shared=threshold;
-      if(eval::betterThan(P, myCurrentVal, *current_val_shared))
-	*current_val_shared=myCurrentVal;
+      if(eval::betterThan(P, my_current_val, *current_val_shared))
+	*current_val_shared=my_current_val;
     }
     (*vals)[index]=val;
     if (worker->pop_back_job()) { // not stolen
@@ -558,8 +558,6 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
       helper->waitResult();
       return;
     }
-    // threshold
-    // low fail しそうなのでためておく
   }
 }
 #endif
@@ -568,7 +566,7 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 template <osl::Player P>
 void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 examineMoves(const char *category_name, 
-	     int& currentVal, int limit, const SearchMoveVector& moves, 
+	     int& current_value, int limit, const SearchMoveVector& moves, 
 	     SearchMoveSorter<P>& lower_moves, SearchMoveSorter<P>& higher_moves) 
 {
   base_t::recorder.newCategory(category_name, limit);
@@ -579,23 +577,32 @@ examineMoves(const char *category_name,
     boost::shared_ptr<vector<int> > 
       vals(new vector<int>(moves.size(),base_t::winThreshold(alt(P))));
     boost::shared_ptr<vector<int> > thresholds(new vector<int>(moves.size()));
-    boost::shared_ptr<int> current_val_shared(new int(currentVal));
+    boost::shared_ptr<int> current_val_shared(new int(current_value));
     boost::shared_ptr<int> threshold_shared(new int(threshold));
     examineMovesPar<P>(current_val_shared,threshold_shared,limit,shared,0,vals,thresholds);
-    currentVal= *current_val_shared;
+    current_value= *current_val_shared;
     threshold= *threshold_shared;
-    for(size_t i=0;i<moves.size();i++){
-      if(EvalTraits<P>::betterThan((*vals)[i],(*thresholds)[i]))
+    for (size_t i=0; i<moves.size(); i++) {
+      if (EvalTraits<P>::betterThan((*vals)[i],(*thresholds)[i]))
 	higher_moves.insert(std::make_pair((*vals)[i], moves[i]));
-      else if(EvalTraits<P>::betterThan((*vals)[i],threshold))
+    }
+    if (higher_moves.empty())
+    {
+      for (size_t i=0; i<moves.size(); i++)
 	lower_moves.insert(std::make_pair((*vals)[i], moves[i]));
+      typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
+      assert(best != lower_moves.rend());
+      threshold = best->first - eval::delta(P);
+      threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
+      threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
+      current_value = threshold - eval::delta(P);
     }
     return;
   }
 #endif
   for (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    if (base_t::isWinValue(P, currentVal))
+    if (base_t::isWinValue(P, current_value))
     {
       assert(! higher_moves.empty());
       return;
@@ -605,13 +612,13 @@ examineMoves(const char *category_name,
       continue;
 
     int val;
-    if (testMove<P>(**p, val, currentVal, limit))
+    if (testMove<P>(**p, val, current_value, limit))
     {
-      threshold = currentVal + eval::delta(P);
-      higher_moves.insert(std::make_pair(currentVal, *p));
+      threshold = current_value + eval::delta(P);
+      higher_moves.insert(std::make_pair(current_value, *p));
       if ((moves.size() > 30) && base_t::table->isVerbose())
       {
-	std::cerr << currentVal << " ";
+	std::cerr << current_value << " ";
 	csaShow(std::cerr, (*p)->getMove());
 	std::cerr << "\n";
       }
@@ -624,7 +631,7 @@ examineMoves(const char *category_name,
       threshold = val - eval::delta(P); // どんどん f を下げて後で試す
       threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
       threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
-      currentVal = threshold - eval::delta(P);
+      current_value = threshold - eval::delta(P);
     }
   }
   assert(higher_moves.isValidAll());
@@ -655,8 +662,8 @@ retryByLowerF(SimpleHashRecord *record, int limit,
       moves.push_back(p->second);
     lower_moves.clear();
     // 負けの指し手は登録されないので lower moves はだんだん減ってゆく可能性があある
-    int currentVal = base_t::minusInfty(P);
-    examineMoves<P>("low fail", currentVal, limit, 
+    int current_value = base_t::minusInfty(P);
+    examineMoves<P>("low fail", current_value, limit, 
 		    moves, lower_moves, higher_moves);
     moves.clear();
     threshold += Eval::captureValue(newPtypeO(P,PAWN))*4; // 歩8枚さらに下げる
@@ -697,8 +704,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   // lower_moves から可能性のある手を拾う
   {
     assert(! higher_moves.empty());
-    int currentVal = higher_moves.begin()->first;
-    threshold = currentVal + eval::delta(P);
+    int current_value = higher_moves.begin()->first;
+    threshold = current_value + eval::delta(P);
     SearchMoveVector moves_maybe_beyond_f;
     for (typename SearchMoveSorter<P>::const_iterator p=lower_moves.begin(); 
 	 p!=lower_moves.end(); ++p)
@@ -708,7 +715,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 	break;
       moves_maybe_beyond_f.push_back(p->second);
     }
-    examineMoves<P>("high fail", currentVal, limit,
+    examineMoves<P>("high fail", current_value, limit,
 		    moves_maybe_beyond_f, lower_moves, higher_moves);
   }
   const int triage_value = Eval::captureValue(newPtypeO(alt(P),PAWN))/2;
