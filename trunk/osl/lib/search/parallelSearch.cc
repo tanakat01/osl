@@ -62,7 +62,7 @@ osl::search::
 ParallelSearch::ParallelSearch() 
   : num_actives(1), waiting(0), num_cpus(OSL_NCPUS)
 {
-  workers.reserve(num_cpus*2);
+  workers.reserve(num_cpus*8);
 }
 
 osl::search::

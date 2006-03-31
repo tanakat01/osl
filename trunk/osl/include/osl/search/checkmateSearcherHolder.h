@@ -4,6 +4,7 @@
 #define OSL_CHECKMATESEARCHERHOLDER_H
 
 #include <boost/scoped_ptr.hpp>
+
 namespace osl
 {
   namespace search
@@ -11,7 +12,6 @@ namespace osl
     class Worker;
     /**
      * スレッドと DualCheckmateSearcher を対応づける.
-     * thread id が手に入ると配列に出来る?
      */
     template <class Checkmate>
     class CheckmateSearcherHolder

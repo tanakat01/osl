@@ -147,11 +147,13 @@ namespace osl
       boost::thread *th;
       boost::shared_ptr<JobPool> job_pool;
       boost::shared_ptr<Job*> stop_job;
+      unsigned int thread_id;
     public:
-      explicit Worker(ParallelSearch* parent) 
-	: parent(parent),th(0),job_pool(new JobPool()),stop_job(new Job*(0)) {}
-      Worker(ParallelSearch* parent,boost::thread* th) 
-	: parent(parent),th(th),job_pool(new JobPool()),stop_job(new Job*(0)) {}
+      explicit Worker(ParallelSearch* parent,boost::thread* th=0) 
+	: parent(parent),th(th),job_pool(new JobPool()),stop_job(new Job*(0)),
+	  thread_id(-1)
+      {
+      }
       void operator()(void);
       /** call with shared_mutex locked */
       const Job getJob(Worker *w) {
@@ -170,10 +172,15 @@ namespace osl
 	*stop_job=job;
       }
       void checkStop() {
-	if (*stop_job) {
-	  throw StopNow(*stop_job);
+	if (Job* to_stop = *stop_job) {
+	  //*stop_job = 0;
+	  throw StopNow(to_stop);
 	}
       }
+      unsigned int threadId() const { return thread_id; }
+      friend class ParallelSearch;
+    private:
+      void setThreadId(unsigned int id) { thread_id = id; }
     };
 
     class ParallelSearch
@@ -196,6 +203,7 @@ namespace osl
       
       void addInLock(Worker* worker) {
 	workers.push_back(worker);
+	worker->setThreadId(workers.size()-1);
       }
       void add(Worker* worker) {
 	boost::mutex::scoped_lock lk(shared_mutex);
@@ -214,6 +222,7 @@ namespace osl
       void setNumCPUs(int n) {
 	num_cpus=n;
       }
+      int numCpus() const { return num_cpus; }
       void checkStop();
       void waitAll();
     private:

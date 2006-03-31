@@ -4,28 +4,39 @@
 #define OSL_CHECKMATESEARCHERHOLDER_TCC
 
 #include "osl/search/checkmateSearcherHolder.h"
-#include "osl/stl/hash_map.h"
-#include "osl/stl/pointerHash.h"
-#include <boost/thread.hpp>
+#include "osl/search/parallelSearch.h"
+#include <boost/thread/mutex.hpp>
 #include <boost/shared_ptr.hpp>
+#include <deque>
+#include <iostream>
 
 template <class Checkmate>
 struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
-  : public hash_map<const Worker*, boost::shared_ptr<Checkmate> >
+  : public std::deque<boost::shared_ptr<Checkmate> >
 {
-  typedef hash_map<const Worker*, boost::shared_ptr<Checkmate> > base_t;
+  typedef boost::shared_ptr<Checkmate> element_t;
+  typedef std::deque<element_t> base_t;
   typedef boost::mutex Mutex;
   Mutex mutex;
   const Checkmate *seed;
 
   explicit Table(const Checkmate& seed)
-    : seed(&seed)
+    : base_t(parallelSearch.numCpus()*8), seed(&seed)
   {
   }
+  using base_t::size;
+  using base_t::operator[];
   Checkmate *clone(const Worker *key)
   {
-    Mutex::scoped_lock lk(mutex);
-    boost::shared_ptr<Checkmate>& result = base_t::operator[](key);
+    if (key->threadId() >= size())
+    {
+      Mutex::scoped_lock lk(mutex);
+      do 
+      {
+	base_t::push_back(element_t());
+      } while (key->threadId() >= size());
+    }
+    element_t& result = operator[](key->threadId());
     if (! result)
       result.reset(new Checkmate(*seed));
     return result.get();
