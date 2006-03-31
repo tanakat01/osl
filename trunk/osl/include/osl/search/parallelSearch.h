@@ -69,6 +69,7 @@ namespace osl
 	: job_content(job_content) {}
       ~ExitNullJobLock() {
 	job_content->setWorker(0);
+	job_content->setFinished(true);
       }
     };
     class Job
@@ -136,6 +137,9 @@ namespace osl
 	ret.setWorker(worker);
 	return ret;
       }
+      void clear(){
+	jobs.clear();
+      }
     };
     class ParallelSearch;
     /**
@@ -170,6 +174,7 @@ namespace osl
       bool pop_back_job();
       void stopNow(Job* job) {
 	*stop_job=job;
+	(*job_pool).clear();
       }
       void checkStop() {
 	if (Job* to_stop = *stop_job) {
@@ -177,18 +182,23 @@ namespace osl
 	  throw StopNow(to_stop);
 	}
       }
+      void reset() {
+	*stop_job=0;
+      }
       unsigned int threadId() const { return thread_id; }
       friend class ParallelSearch;
     private:
       void setThreadId(unsigned int id) { thread_id = id; }
     };
 
+    class DecActiveHelper;
+    class IncWaitingHelper;
     class ParallelSearch
     {
       AtomicCounter num_actives;
       AtomicCounter max_num_actives;
       AtomicCounter thread_count;
-      int waiting;
+      AtomicCounter waiting;
       vector<Worker*> workers;
       int num_cpus;
       time_t last_time;
@@ -227,8 +237,12 @@ namespace osl
       void waitAll();
     private:
       friend class JobContent;
+      friend class DecActiveHelper;
+      friend class IncWaitingHelper;
       void incActives();
       void decActives();
+      void incWaiting();
+      void decWaiting();
     };
 
     extern osl::search::ParallelSearch parallelSearch;
