@@ -17,15 +17,43 @@ osl::search::JobContent::~JobContent()
 {
 }
 
+namespace osl
+{
+  namespace search
+  {
+    struct DecActiveHelper{
+      osl::search::ParallelSearch & parallelSearch;
+      DecActiveHelper(osl::search::ParallelSearch & parallelSearch)
+	: parallelSearch(parallelSearch){
+	parallelSearch.decActives();
+      }
+      ~DecActiveHelper(){
+	parallelSearch.incActives();
+      }
+  
+    };
+    struct IncWaitingHelper{
+      osl::search::ParallelSearch & parallelSearch;
+      IncWaitingHelper(osl::search::ParallelSearch & parallelSearch)
+	: parallelSearch(parallelSearch){
+	parallelSearch.incWaiting();
+      }
+      ~IncWaitingHelper(){
+	parallelSearch.decWaiting();
+      }
+  
+    };
+  }
+}
 void osl::search::JobContent::waitResult()
 {
   boost::mutex::scoped_lock lk(mutex);
   if (isFinished())
     return;
-  parallelSearch.decActives();
+  DecActiveHelper decActiveHelper(parallelSearch);
   parallelSearch.makeWorkers();
   condition.wait(lk);
-  parallelSearch.incActives();
+  parallelSearch.checkStop();
 }
 
 void osl::search::JobContent::stopNow(Job* job)
@@ -38,8 +66,13 @@ void osl::search::JobContent::stopNow(Job* job)
 void osl::search::Worker::operator()(void) {
   th=new boost::thread();
   for (;;) {
-    Job job=parent->getJob(this);
-    job();
+    try{
+      Job job=parent->getJob(this);
+      job();
+    }
+    catch (...) {
+    }
+    reset();
   }
 }
 
@@ -76,27 +109,28 @@ ParallelSearch::~ParallelSearch()
 const osl::search::Job osl::search::
 ParallelSearch::getJob(Worker *w)
 {
-  boost::mutex::scoped_lock lk(shared_mutex);
-  waiting++;
-  decActives();
+  IncWaitingHelper incWaitingHelper(parallelSearch);
+  DecActiveHelper decActiveHelper(parallelSearch);
   for (;;) {
     int minPriority=JobContent::NotFoundPriority;
     int min_i= -1;
-    for (size_t i=0;i<workers.size();i++) {
-      int priority=workers[i]->getPriority();
-      if (priority<minPriority) {
-	minPriority=priority;
-	min_i=i;
+    {
+      boost::mutex::scoped_lock lk(shared_mutex);
+      for (size_t i=0;i<workers.size();i++) {
+	int priority=workers[i]->getPriority();
+	if (priority<minPriority) {
+	  minPriority=priority;
+	  min_i=i;
+	}
       }
+      if (min_i>=0) {
+	Job ret=workers[min_i]->getJob(w);
+	assert(!ret.isNull());
+	return ret;
+      }
+      shared_condition.wait(lk);
     }
-    if (min_i>=0) {
-      Job ret=workers[min_i]->getJob(w);
-      assert(!ret.isNull());
-      waiting--;
-      incActives();
-      return ret;
-    }
-    shared_condition.wait(lk);
+    w->checkStop();
   }
 }
 
@@ -124,7 +158,7 @@ ParallelSearch::checkStop() {
 void osl::search::
 ParallelSearch::makeWorkers() {
   boost::mutex::scoped_lock lk(shared_mutex);
-  if (waiting==0) {
+  if (waiting.value()==0) {
     if (num_actives.value()<num_cpus) {
       thread_count.inc();
       incActives();
@@ -144,7 +178,8 @@ ParallelSearch::checkTime() {
   time_t new_time=time(NULL);
   if (last_time != new_time) {
     last_time=new_time;
-    std::cerr << "num_actives=" << num_actives.value() << std::endl;
+    std::cerr << "num_actives=" << num_actives.value() << 
+      ",waiting=" << waiting.value() << std::endl;
   }
 }
 
@@ -154,19 +189,40 @@ ParallelSearch::incActives() {
   max_num_actives.max(num_actives.value());
   checkTime();
 }
-
 void osl::search::
 ParallelSearch::decActives() {
-  num_actives.dec();
   checkTime();
+  num_actives.dec();
 }
+void osl::search::
+ParallelSearch::incWaiting() {
+  waiting.inc();
+}
+void osl::search::
+ParallelSearch::decWaiting() {
+  waiting.dec();
+}
+
 
 void osl::search::
 ParallelSearch::waitAll() {
   // XXX: FIXME
   struct timespec t = { 0, 100000 };
-  while (num_actives.value() > 1)
+  Worker* worker=getWorker();
+  Job dummy;
+  for(;;){
+    int n=0;
+    {
+      boost::mutex::scoped_lock lk(shared_mutex);
+      for (size_t i=0;i<workers.size();i++) {
+	workers[i]->stopNow(&dummy);
+      }
+      worker->reset();
+      n=num_actives.value();
+    }
+    if(n<=1) break;
     nanosleep(&t, 0);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
