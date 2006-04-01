@@ -13,6 +13,7 @@
 # PARTICULAR PURPOSE.
 
 
+
 srcdir = .
 top_srcdir = ..
 
@@ -35,11 +36,25 @@ PRE_UNINSTALL = :
 POST_UNINSTALL = :
 build_triplet = i686-pc-linux-gnu
 host_triplet = i686-pc-linux-gnu
-check_PROGRAMS = testAll$(EXEEXT) testLong$(EXEEXT) testBoard$(EXEEXT) \
-	testSearch$(EXEEXT) testNtesuki$(EXEEXT) testCategory$(EXEEXT) \
-	testOpening$(EXEEXT)
+DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in \
+	$(srcdir)/test.am
+check_PROGRAMS = test-template.t$(EXEEXT) test-template.t.gdb$(EXEEXT) \
+	board.t$(EXEEXT) board.t.gdb$(EXEEXT) neighboring8.t$(EXEEXT) \
+	neighboring8.t.gdb$(EXEEXT) ptypeList.t$(EXEEXT) \
+	ptypeList.t.gdb$(EXEEXT) pieceStandIO.t$(EXEEXT) \
+	pieceStandIO.t.gdb$(EXEEXT) piece.t$(EXEEXT) \
+	piece.t.gdb$(EXEEXT) pieceStand.t$(EXEEXT) \
+	pieceStand.t.gdb$(EXEEXT) ptype.t$(EXEEXT) \
+	ptype.t.gdb$(EXEEXT) repetitionCounter.t$(EXEEXT) \
+	repetitionCounter.t.gdb$(EXEEXT) centering3x3.t$(EXEEXT) \
+	centering3x3.t.gdb$(EXEEXT) direction.t$(EXEEXT) \
+	direction.t.gdb$(EXEEXT) centering5x3.t$(EXEEXT) \
+	centering5x3.t.gdb$(EXEEXT) pathEncoding.t$(EXEEXT) \
+	pathEncoding.t.gdb$(EXEEXT) player.t$(EXEEXT) \
+	player.t.gdb$(EXEEXT) move.t$(EXEEXT) move.t.gdb$(EXEEXT) \
+	testAll$(EXEEXT) testSearch$(EXEEXT) testNtesuki$(EXEEXT) \
+	testCategory$(EXEEXT) testOpening$(EXEEXT)
 subdir = test
-DIST_COMMON = $(srcdir)/Makefile.am $(srcdir)/Makefile.in
 ACLOCAL_M4 = $(top_srcdir)/aclocal.m4
 am__aclocal_m4_deps = $(top_srcdir)/config/ac_cxx_namespaces.m4 \
 	$(top_srcdir)/config/acx_pthread.m4 \
@@ -50,175 +65,184 @@ am__configure_deps = $(am__aclocal_m4_deps) $(CONFIGURE_DEPENDENCIES) \
 	$(ACLOCAL_M4)
 mkinstalldirs = $(install_sh) -d
 CONFIG_CLEAN_FILES =
-am__dirstamp = $(am__leading_dot)dirstamp
-am__objects_1 = board.t.$(OBJEXT) ptype.t.$(OBJEXT) player.t.$(OBJEXT) \
-	piece.t.$(OBJEXT) move.t.$(OBJEXT) direction.t.$(OBJEXT) \
-	centering3x3.t.$(OBJEXT) centering5x3.t.$(OBJEXT) \
-	neighboring8.t.$(OBJEXT) ptypeList.t.$(OBJEXT) \
-	pathEncoding.t.$(OBJEXT) pieceStand.t.$(OBJEXT) \
-	pieceStandIO.t.$(OBJEXT) repetitionCounter.t.$(OBJEXT) \
-	container/pieceMask.t.$(OBJEXT) container/bitXmask.t.$(OBJEXT) \
-	container/linearMoveMap.t.$(OBJEXT) \
-	container/moveStack.t.$(OBJEXT) \
-	container/moveLogProbVector.t.$(OBJEXT) \
-	misc/fixedCapacityVector.t.$(OBJEXT) misc/carray.t.$(OBJEXT) \
-	misc/carray2d.t.$(OBJEXT) misc/mask.t.$(OBJEXT) \
-	eval/evalState.t.$(OBJEXT) eval/pieceEval.t.$(OBJEXT) \
-	eval/progressEval.t.$(OBJEXT) \
-	eval/eachPlayerAttackDefense.t.$(OBJEXT) \
-	eval/ppair/piecePairIndex.t.$(OBJEXT) \
-	eval/ppair/piecePairRawEval.t.$(OBJEXT) \
-	eval/ppair/piecePairPieceEval.t.$(OBJEXT) \
-	eval/eachPlayerPieceEval.t.$(OBJEXT) \
-	eval/endgame/attackKing.t.$(OBJEXT) \
-	eval/endgame/defenseKing.t.$(OBJEXT) \
-	eval/endgame/attackDefense.t.$(OBJEXT) \
-	state/simpleState.t.$(OBJEXT) state/pawnMaskState.t.$(OBJEXT) \
-	state/simpleHashState.t.$(OBJEXT) \
-	state/numEffectState.t.$(OBJEXT) \
-	effect/moveSignature.t.$(OBJEXT) effect/liberty8.t.$(OBJEXT) \
-	hash/boardKey.t.$(OBJEXT) hash/hashKey.t.$(OBJEXT) \
-	progress/ptypeProgress.t.$(OBJEXT) \
-	progress/effect5x3.t.$(OBJEXT) record/csa.t.$(OBJEXT) \
-	record/kanjiPrint.t.$(OBJEXT) record/kisen.t.$(OBJEXT) \
-	record/psn.t.$(OBJEXT) record/record.t.$(OBJEXT) \
-	move_generator/addEffect.t.$(OBJEXT) \
-	move_generator/addEffect8.t.$(OBJEXT) \
-	move_generator/addEffect8Defense.t.$(OBJEXT) \
-	move_generator/allMoves.t.$(OBJEXT) \
-	move_generator/attackToPinned.t.$(OBJEXT) \
-	move_generator/capture.t.$(OBJEXT) \
-	move_generator/captureEffectToAroundKing8.t.$(OBJEXT) \
-	move_generator/dropAroundKing8.t.$(OBJEXT) \
-	move_generator/escapeMoves.t.$(OBJEXT) \
-	move_generator/kingWalk.t.$(OBJEXT) \
-	move_generator/openKingRoad.t.$(OBJEXT) \
-	move_generator/promote.t.$(OBJEXT) \
-	move_generator/safeDropMajorPiece.t.$(OBJEXT) \
-	move_classifier/attackDefenceAroundKing.t.$(OBJEXT) \
-	move_classifier/blockLongEffect.t.$(OBJEXT) \
-	move_classifier/check.t.$(OBJEXT) \
-	move_classifier/kingOpenMove.t.$(OBJEXT) \
-	move_classifier/pawnDropCheckmate.t.$(OBJEXT) \
-	move_classifier/safeMove.t.$(OBJEXT) \
-	move_classifier/trapRook.t.$(OBJEXT) \
-	move_order/captureEstimation.t.$(OBJEXT) \
-	move_order/captureSort.t.$(OBJEXT) \
-	move_order/cheapPtype.t.$(OBJEXT) \
-	move_order/promotion.t.$(OBJEXT) \
-	move_action/safeFilter.t.$(OBJEXT) \
-	effect_util/additionalEffect.t.$(OBJEXT) \
-	effect_util/effectUtil.t.$(OBJEXT) effect_util/pin.t.$(OBJEXT) \
-	effect_util/sendOffPosition.t.$(OBJEXT) \
-	effect_util/shadowEffect.t.$(OBJEXT) \
-	effect_util/unblockableCheck.t.$(OBJEXT) \
-	threatmate/kfendPredictor.t.$(OBJEXT) \
-	threatmate/richPredictor.t.$(OBJEXT) \
-	enter_king/enterKing.t.$(OBJEXT)
-am__objects_2 = search/mtdf.t.$(OBJEXT) search/problems.$(OBJEXT) \
-	search/simpleHashRecord.t.$(OBJEXT) \
-	search/fixedEval.t.$(OBJEXT) search/searchRecorder.t.$(OBJEXT) \
-	search/simpleHashTable.t.$(OBJEXT) \
-	search/searchMoveSorter.t.$(OBJEXT) \
-	search/mtdfSimpleHashTable.t.$(OBJEXT) \
-	search/mtdfIterativeDeepening.t.$(OBJEXT) \
-	search/mtdfRpID.t.$(OBJEXT) search/mtdfdebug.$(OBJEXT) \
-	search/progressMtdfRpID.t.$(OBJEXT) \
-	search/threatmateState.t.$(OBJEXT) \
-	search/dualThreatmateState.t.$(OBJEXT) \
-	search/lRUMoves.t.$(OBJEXT) \
-	search/quiescenceSearch.t.$(OBJEXT) \
-	search/quiescenceRecord.t.$(OBJEXT) \
-	search/quiescenceGenerator.t.$(OBJEXT) \
-	search/dominanceCheck.t.$(OBJEXT) \
-	search/bigramKillerMove.t.$(OBJEXT) \
-	search/sacrificeCheck.t.$(OBJEXT) \
-	search/shouldPromoteCut.t.$(OBJEXT) \
-	search/searchMoveVector.t.$(OBJEXT) \
-	search/historyTable.t.$(OBJEXT) \
-	search/analyzer/dotAnalyzer.t.$(OBJEXT) \
-	search/analyzer/dotAnalyzerProof.t.$(OBJEXT) \
-	search/analyzer/tableAnalyzer.t.$(OBJEXT)
-am__objects_3 = checkmate/dualCheckmateSearcher.t.$(OBJEXT) \
-	checkmate/proofDisproof.t.$(OBJEXT) \
-	checkmate/checkHashRecord.t.$(OBJEXT) \
-	checkmate/oracleProver.t.$(OBJEXT) \
-	checkmate/oracleDisprover.t.$(OBJEXT) \
-	checkmate/oracleProverLight.t.$(OBJEXT) \
-	checkmate/oracleProverLastMove.t.$(OBJEXT) \
-	checkmate/proofPieces.t.$(OBJEXT) \
-	checkmate/arrayCheckHashTable.t.$(OBJEXT) \
-	checkmate/checkMoveGenerator.t.$(OBJEXT) \
-	checkmate/dominanceTable.t.$(OBJEXT) \
-	checkmate/sameBoardList.t.$(OBJEXT) \
-	checkmate/pawnCheckmateMoves.t.$(OBJEXT) \
-	checkmate/checkmateSearcher.t.$(OBJEXT) \
-	checkmate/checkmateSearcherArrayTable.t.$(OBJEXT) \
-	checkmate/checkmateSearcherPlain.t.$(OBJEXT) \
-	checkmate/checkmateSearcherDominanceTable.t.$(OBJEXT) \
-	checkmate/fixedDepthSearcher.t.$(OBJEXT) \
-	checkmate/checkmateIfCapture.t.$(OBJEXT) \
-	checkmate/immediateCheckmate.t.$(OBJEXT) \
-	checkmate/proofNumberTable.t.$(OBJEXT) \
-	checkmate/analyzer/proofTreeDepth.t.$(OBJEXT)
-am__objects_4 = game_playing/recordTracer.t.$(OBJEXT) \
-	game_playing/bookPlayer.t.$(OBJEXT) \
-	game_playing/csaClient.t.$(OBJEXT) \
-	game_playing/gnuShogiClient.t.$(OBJEXT) \
-	game_playing/historyToTable.t.$(OBJEXT) \
-	game_playing/searchPlayer.t.$(OBJEXT) \
-	game_playing/gameState.t.$(OBJEXT) \
-	game_playing/mtdfPlayer.t.$(OBJEXT) \
-	game_playing/alphaBetaPlayer.t.$(OBJEXT)
-am__objects_5 = category/kingEscape.t.$(OBJEXT) \
-	category/check.t.$(OBJEXT) category/fWMoveGen.t.$(OBJEXT) \
-	category/standardMoveGenerator.t.$(OBJEXT) \
-	category/defense.t.$(OBJEXT) category/capture.t.$(OBJEXT) \
-	category/bigram.t.$(OBJEXT) category/pawn.t.$(OBJEXT) \
-	category/gold.t.$(OBJEXT) category/majorPiece.t.$(OBJEXT) \
-	category/knight.t.$(OBJEXT) \
-	category/breakThreatmate.t.$(OBJEXT)
-am__objects_6 = record/opening/openingBook.t.$(OBJEXT)
-am__objects_7 = misc/alarm.t.$(OBJEXT)
-am__objects_8 = ntesuki/pdNtesukiResult.t.$(OBJEXT) \
-	ntesuki/pdNtesukiRecord.t.$(OBJEXT) \
-	ntesuki/pdNtesukiTable.t.$(OBJEXT) \
-	ntesuki/ntesukiCheckmateReason.t.$(OBJEXT) \
-	ntesuki/ntesukiMoveGenerator.t.$(OBJEXT) \
-	ntesuki/ntesukiSearcher.t.$(OBJEXT) \
-	ntesuki/ntesukiSimulationSearcher.t.$(OBJEXT)
-am__objects_9 = $(am__objects_1) $(am__objects_2) $(am__objects_3) \
-	$(am__objects_4) $(am__objects_5) $(am__objects_6) \
-	$(am__objects_7) $(am__objects_8)
-am_testAll_OBJECTS = testAll.$(OBJEXT) $(am__objects_9)
+LTLIBRARIES = $(noinst_LTLIBRARIES)
+libtest_la_DEPENDENCIES = threatmate/libthreatmate.la eval/libeval.la \
+	hash/libhash.la misc/libmisc.la effect_util/libeffect_util.la \
+	state/libstate.la move_classifier/libmove_classifier.la \
+	move_generator/libmove_generator.la container/libcontainer.la \
+	effect/libeffect.la move_order/libmove_order.la \
+	category/libcategory.la move_action/libmove_action.la \
+	record/librecord.la search/libsearch.la \
+	checkmate/libcheckmate.la ntesuki/libntesuki.la \
+	game_playing/libgame_playing.la progress/libprogress.la \
+	enter_king/libenter_king.la
+am_libtest_la_OBJECTS = libtest_la-test-template.t.lo \
+	libtest_la-board.t.lo libtest_la-neighboring8.t.lo \
+	libtest_la-ptypeList.t.lo libtest_la-pieceStandIO.t.lo \
+	libtest_la-piece.t.lo libtest_la-pieceStand.t.lo \
+	libtest_la-testAll.lo libtest_la-ptype.t.lo \
+	libtest_la-repetitionCounter.t.lo libtest_la-centering3x3.t.lo \
+	libtest_la-testOne.lo libtest_la-direction.t.lo \
+	libtest_la-centering5x3.t.lo libtest_la-pathEncoding.t.lo \
+	libtest_la-player.t.lo libtest_la-move.t.lo
+libtest_la_OBJECTS = $(am_libtest_la_OBJECTS)
+libtestAll_la_LIBADD =
+am_libtestAll_la_OBJECTS = testAll.lo
+libtestAll_la_OBJECTS = $(am_libtestAll_la_OBJECTS)
+libtestOne_la_LIBADD =
+am_libtestOne_la_OBJECTS = testOne.lo
+libtestOne_la_OBJECTS = $(am_libtestOne_la_OBJECTS)
+am_board_t_OBJECTS = board_t-board.t.$(OBJEXT)
+board_t_OBJECTS = $(am_board_t_OBJECTS)
+am__DEPENDENCIES_1 = $(top_builddir)/lib/libosl.la
+board_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_board_t_gdb_OBJECTS = board_t_gdb-board.t.$(OBJEXT)
+board_t_gdb_OBJECTS = $(am_board_t_gdb_OBJECTS)
+board_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_centering3x3_t_OBJECTS = centering3x3_t-centering3x3.t.$(OBJEXT)
+centering3x3_t_OBJECTS = $(am_centering3x3_t_OBJECTS)
+centering3x3_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_centering3x3_t_gdb_OBJECTS =  \
+	centering3x3_t_gdb-centering3x3.t.$(OBJEXT)
+centering3x3_t_gdb_OBJECTS = $(am_centering3x3_t_gdb_OBJECTS)
+centering3x3_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_centering5x3_t_OBJECTS = centering5x3_t-centering5x3.t.$(OBJEXT)
+centering5x3_t_OBJECTS = $(am_centering5x3_t_OBJECTS)
+centering5x3_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_centering5x3_t_gdb_OBJECTS =  \
+	centering5x3_t_gdb-centering5x3.t.$(OBJEXT)
+centering5x3_t_gdb_OBJECTS = $(am_centering5x3_t_gdb_OBJECTS)
+centering5x3_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_direction_t_OBJECTS = direction_t-direction.t.$(OBJEXT)
+direction_t_OBJECTS = $(am_direction_t_OBJECTS)
+direction_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_direction_t_gdb_OBJECTS = direction_t_gdb-direction.t.$(OBJEXT)
+direction_t_gdb_OBJECTS = $(am_direction_t_gdb_OBJECTS)
+direction_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_move_t_OBJECTS = move_t-move.t.$(OBJEXT)
+move_t_OBJECTS = $(am_move_t_OBJECTS)
+move_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_move_t_gdb_OBJECTS = move_t_gdb-move.t.$(OBJEXT)
+move_t_gdb_OBJECTS = $(am_move_t_gdb_OBJECTS)
+move_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_neighboring8_t_OBJECTS = neighboring8_t-neighboring8.t.$(OBJEXT)
+neighboring8_t_OBJECTS = $(am_neighboring8_t_OBJECTS)
+neighboring8_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_neighboring8_t_gdb_OBJECTS =  \
+	neighboring8_t_gdb-neighboring8.t.$(OBJEXT)
+neighboring8_t_gdb_OBJECTS = $(am_neighboring8_t_gdb_OBJECTS)
+neighboring8_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pathEncoding_t_OBJECTS = pathEncoding_t-pathEncoding.t.$(OBJEXT)
+pathEncoding_t_OBJECTS = $(am_pathEncoding_t_OBJECTS)
+pathEncoding_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pathEncoding_t_gdb_OBJECTS =  \
+	pathEncoding_t_gdb-pathEncoding.t.$(OBJEXT)
+pathEncoding_t_gdb_OBJECTS = $(am_pathEncoding_t_gdb_OBJECTS)
+pathEncoding_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_piece_t_OBJECTS = piece_t-piece.t.$(OBJEXT)
+piece_t_OBJECTS = $(am_piece_t_OBJECTS)
+piece_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_piece_t_gdb_OBJECTS = piece_t_gdb-piece.t.$(OBJEXT)
+piece_t_gdb_OBJECTS = $(am_piece_t_gdb_OBJECTS)
+piece_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pieceStand_t_OBJECTS = pieceStand_t-pieceStand.t.$(OBJEXT)
+pieceStand_t_OBJECTS = $(am_pieceStand_t_OBJECTS)
+pieceStand_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pieceStand_t_gdb_OBJECTS = pieceStand_t_gdb-pieceStand.t.$(OBJEXT)
+pieceStand_t_gdb_OBJECTS = $(am_pieceStand_t_gdb_OBJECTS)
+pieceStand_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pieceStandIO_t_OBJECTS = pieceStandIO_t-pieceStandIO.t.$(OBJEXT)
+pieceStandIO_t_OBJECTS = $(am_pieceStandIO_t_OBJECTS)
+pieceStandIO_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_pieceStandIO_t_gdb_OBJECTS =  \
+	pieceStandIO_t_gdb-pieceStandIO.t.$(OBJEXT)
+pieceStandIO_t_gdb_OBJECTS = $(am_pieceStandIO_t_gdb_OBJECTS)
+pieceStandIO_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_player_t_OBJECTS = player_t-player.t.$(OBJEXT)
+player_t_OBJECTS = $(am_player_t_OBJECTS)
+player_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_player_t_gdb_OBJECTS = player_t_gdb-player.t.$(OBJEXT)
+player_t_gdb_OBJECTS = $(am_player_t_gdb_OBJECTS)
+player_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_ptype_t_OBJECTS = ptype_t-ptype.t.$(OBJEXT)
+ptype_t_OBJECTS = $(am_ptype_t_OBJECTS)
+ptype_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_ptype_t_gdb_OBJECTS = ptype_t_gdb-ptype.t.$(OBJEXT)
+ptype_t_gdb_OBJECTS = $(am_ptype_t_gdb_OBJECTS)
+ptype_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_ptypeList_t_OBJECTS = ptypeList_t-ptypeList.t.$(OBJEXT)
+ptypeList_t_OBJECTS = $(am_ptypeList_t_OBJECTS)
+ptypeList_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_ptypeList_t_gdb_OBJECTS = ptypeList_t_gdb-ptypeList.t.$(OBJEXT)
+ptypeList_t_gdb_OBJECTS = $(am_ptypeList_t_gdb_OBJECTS)
+ptypeList_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_repetitionCounter_t_OBJECTS =  \
+	repetitionCounter_t-repetitionCounter.t.$(OBJEXT)
+repetitionCounter_t_OBJECTS = $(am_repetitionCounter_t_OBJECTS)
+repetitionCounter_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_repetitionCounter_t_gdb_OBJECTS =  \
+	repetitionCounter_t_gdb-repetitionCounter.t.$(OBJEXT)
+repetitionCounter_t_gdb_OBJECTS =  \
+	$(am_repetitionCounter_t_gdb_OBJECTS)
+repetitionCounter_t_gdb_DEPENDENCIES =  \
+	$(top_builddir)/test/libtestOne.la $(am__DEPENDENCIES_1)
+am_test_template_t_OBJECTS =  \
+	test_template_t-test-template.t.$(OBJEXT)
+test_template_t_OBJECTS = $(am_test_template_t_OBJECTS)
+test_template_t_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_test_template_t_gdb_OBJECTS =  \
+	test_template_t_gdb-test-template.t.$(OBJEXT)
+test_template_t_gdb_OBJECTS = $(am_test_template_t_gdb_OBJECTS)
+test_template_t_gdb_DEPENDENCIES = $(top_builddir)/test/libtestOne.la \
+	$(am__DEPENDENCIES_1)
+am_testAll_OBJECTS = testAll-testAll.$(OBJEXT)
 testAll_OBJECTS = $(am_testAll_OBJECTS)
-testAll_LDADD = $(LDADD)
-testAll_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testBoard_OBJECTS = testAll.$(OBJEXT) $(am__objects_1)
-testBoard_OBJECTS = $(am_testBoard_OBJECTS)
-testBoard_LDADD = $(LDADD)
-testBoard_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testCategory_OBJECTS = testAll.$(OBJEXT) $(am__objects_5)
+testAll_DEPENDENCIES = libtestAll.la libtest.la $(am__DEPENDENCIES_1)
+am_testCategory_OBJECTS =
 testCategory_OBJECTS = $(am_testCategory_OBJECTS)
-testCategory_LDADD = $(LDADD)
-testCategory_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testLong_OBJECTS = testOne.$(OBJEXT) $(am__objects_9)
-testLong_OBJECTS = $(am_testLong_OBJECTS)
-testLong_LDADD = $(LDADD)
-testLong_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testNtesuki_OBJECTS = testAll.$(OBJEXT) $(am__objects_8)
+testCategory_DEPENDENCIES = libtestAll.la category/libcategory.la \
+	$(am__DEPENDENCIES_1)
+am_testNtesuki_OBJECTS = testNtesuki-testAll.$(OBJEXT)
 testNtesuki_OBJECTS = $(am_testNtesuki_OBJECTS)
-testNtesuki_LDADD = $(LDADD)
-testNtesuki_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testOpening_OBJECTS = testAll.$(OBJEXT) $(am__objects_6)
+testNtesuki_DEPENDENCIES = libtestAll.la ntesuki/libntesuki.la \
+	$(am__DEPENDENCIES_1)
+am_testOpening_OBJECTS = testOpening-testAll.$(OBJEXT)
 testOpening_OBJECTS = $(am_testOpening_OBJECTS)
-testOpening_LDADD = $(LDADD)
-testOpening_DEPENDENCIES = $(top_builddir)/lib/libosl.la
-am_testSearch_OBJECTS = testAll.$(OBJEXT) $(am__objects_2) \
-	$(am__objects_3) $(am__objects_4)
+testOpening_DEPENDENCIES = record/opening/libopening.la \
+	$(am__DEPENDENCIES_1)
+am_testSearch_OBJECTS = testSearch-testAll.$(OBJEXT)
 testSearch_OBJECTS = $(am_testSearch_OBJECTS)
-testSearch_LDADD = $(LDADD)
-testSearch_DEPENDENCIES = $(top_builddir)/lib/libosl.la
+testSearch_DEPENDENCIES = libtestAll.la search/libsearch.la \
+	checkmate/libcheckmate.la game_playing/libgame_playing.la \
+	$(am__DEPENDENCIES_1)
 DEFAULT_INCLUDES = -I. -I$(srcdir)
 depcomp = $(SHELL) $(top_srcdir)/config/depcomp
 am__depfiles_maybe = depfiles
@@ -230,16 +254,61 @@ LTCXXCOMPILE = $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) \
 CXXLD = $(CXX)
 CXXLINK = $(LIBTOOL) --tag=CXX --mode=link $(CXXLD) $(AM_CXXFLAGS) \
 	$(CXXFLAGS) $(AM_LDFLAGS) $(LDFLAGS) -o $@
-SOURCES = $(testAll_SOURCES) $(testBoard_SOURCES) \
-	$(testCategory_SOURCES) $(testLong_SOURCES) \
-	$(testNtesuki_SOURCES) $(testOpening_SOURCES) \
-	$(testSearch_SOURCES)
-DIST_SOURCES = $(testAll_SOURCES) $(testBoard_SOURCES) \
-	$(testCategory_SOURCES) $(testLong_SOURCES) \
-	$(testNtesuki_SOURCES) $(testOpening_SOURCES) \
-	$(testSearch_SOURCES)
+COMPILE = $(CC) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) \
+	$(CPPFLAGS) $(AM_CFLAGS) $(CFLAGS)
+LTCOMPILE = $(LIBTOOL) --tag=CC --mode=compile $(CC) $(DEFS) \
+	$(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) \
+	$(AM_CFLAGS) $(CFLAGS)
+CCLD = $(CC)
+LINK = $(LIBTOOL) --tag=CC --mode=link $(CCLD) $(AM_CFLAGS) $(CFLAGS) \
+	$(AM_LDFLAGS) $(LDFLAGS) -o $@
+SOURCES = $(libtest_la_SOURCES) $(libtestAll_la_SOURCES) \
+	$(libtestOne_la_SOURCES) $(board_t_SOURCES) \
+	$(board_t_gdb_SOURCES) $(centering3x3_t_SOURCES) \
+	$(centering3x3_t_gdb_SOURCES) $(centering5x3_t_SOURCES) \
+	$(centering5x3_t_gdb_SOURCES) $(direction_t_SOURCES) \
+	$(direction_t_gdb_SOURCES) $(move_t_SOURCES) \
+	$(move_t_gdb_SOURCES) $(neighboring8_t_SOURCES) \
+	$(neighboring8_t_gdb_SOURCES) $(pathEncoding_t_SOURCES) \
+	$(pathEncoding_t_gdb_SOURCES) $(piece_t_SOURCES) \
+	$(piece_t_gdb_SOURCES) $(pieceStand_t_SOURCES) \
+	$(pieceStand_t_gdb_SOURCES) $(pieceStandIO_t_SOURCES) \
+	$(pieceStandIO_t_gdb_SOURCES) $(player_t_SOURCES) \
+	$(player_t_gdb_SOURCES) $(ptype_t_SOURCES) \
+	$(ptype_t_gdb_SOURCES) $(ptypeList_t_SOURCES) \
+	$(ptypeList_t_gdb_SOURCES) $(repetitionCounter_t_SOURCES) \
+	$(repetitionCounter_t_gdb_SOURCES) $(test_template_t_SOURCES) \
+	$(test_template_t_gdb_SOURCES) $(testAll_SOURCES) \
+	$(testCategory_SOURCES) $(testNtesuki_SOURCES) \
+	$(testOpening_SOURCES) $(testSearch_SOURCES)
+DIST_SOURCES = $(libtest_la_SOURCES) $(libtestAll_la_SOURCES) \
+	$(libtestOne_la_SOURCES) $(board_t_SOURCES) \
+	$(board_t_gdb_SOURCES) $(centering3x3_t_SOURCES) \
+	$(centering3x3_t_gdb_SOURCES) $(centering5x3_t_SOURCES) \
+	$(centering5x3_t_gdb_SOURCES) $(direction_t_SOURCES) \
+	$(direction_t_gdb_SOURCES) $(move_t_SOURCES) \
+	$(move_t_gdb_SOURCES) $(neighboring8_t_SOURCES) \
+	$(neighboring8_t_gdb_SOURCES) $(pathEncoding_t_SOURCES) \
+	$(pathEncoding_t_gdb_SOURCES) $(piece_t_SOURCES) \
+	$(piece_t_gdb_SOURCES) $(pieceStand_t_SOURCES) \
+	$(pieceStand_t_gdb_SOURCES) $(pieceStandIO_t_SOURCES) \
+	$(pieceStandIO_t_gdb_SOURCES) $(player_t_SOURCES) \
+	$(player_t_gdb_SOURCES) $(ptype_t_SOURCES) \
+	$(ptype_t_gdb_SOURCES) $(ptypeList_t_SOURCES) \
+	$(ptypeList_t_gdb_SOURCES) $(repetitionCounter_t_SOURCES) \
+	$(repetitionCounter_t_gdb_SOURCES) $(test_template_t_SOURCES) \
+	$(test_template_t_gdb_SOURCES) $(testAll_SOURCES) \
+	$(testCategory_SOURCES) $(testNtesuki_SOURCES) \
+	$(testOpening_SOURCES) $(testSearch_SOURCES)
+RECURSIVE_TARGETS = all-recursive check-recursive dvi-recursive \
+	html-recursive info-recursive install-data-recursive \
+	install-exec-recursive install-info-recursive \
+	install-recursive installcheck-recursive installdirs-recursive \
+	pdf-recursive ps-recursive uninstall-info-recursive \
+	uninstall-recursive
 ETAGS = etags
 CTAGS = ctags
+DIST_SUBDIRS = $(SUBDIRS)
 DISTFILES = $(DIST_COMMON) $(DIST_SOURCES) $(TEXINFOS) $(EXTRA_DIST)
 ACLOCAL = ${SHELL} /home/daigo/cprojects/gpsshogi/osl-autotools2/config/missing --run aclocal-1.9
 AMDEP_FALSE = #
@@ -343,143 +412,148 @@ sbindir = ${exec_prefix}/sbin
 sharedstatedir = ${prefix}/com
 sysconfdir = ${prefix}/etc
 target_alias = 
+SUBDIRS = category checkmate container effect effect_util enter_king \
+					eval game_playing hash misc move_action move_classifier \
+					move_generator move_order ntesuki progress record \
+					search state threatmate .
+
+
+# This file was generated by makefile_generator.rb
 LDADD = $(top_builddir)/lib/libosl.la
-AM_CXXFLAGS = -I$(top_srcdir)/include \
+AM_CXXFLAGS = -I. -I$(top_srcdir)/include \
 							-DOSL_HOME=\"/usr/local/share/osl\" \
 							-DOSL_DATADIR=\"/usr/local/share/osl/data/\" \
 							-DCSAFILES=\"/usr/local/share/osl/data/kifdat/\"  											
 
-testAll_SOURCES = testAll.cc $(OBJS) 
-testLong_SOURCES = testOne.cc $(OBJS)
-testBoard_SOURCES = testAll.cc $(BOARD_OBJS)
-testSearch_SOURCES = testAll.cc $(SEARCH_OBJS) $(CHECKMATE_OBJS) $(GAME_PLAYING_OBJS)
-testNtesuki_SOURCES = testAll.cc $(NTESUKI_OBJS)
-testCategory_SOURCES = testAll.cc $(CATEGORY_OBJS)
-testOpening_SOURCES = testAll.cc $(OPENING_OBJS)
-OBJS = $(BOARD_OBJS) $(SEARCH_OBJS) $(CHECKMATE_OBJS) $(GAME_PLAYING_OBJS) \
-								$(CATEGORY_OBJS) $(OPENING_OBJS) $(MISC_OBJS) $(NTESUKI_OBJS) 
+noinst_LTLIBRARIES = libtest.la libtestAll.la libtestOne.la
+libtest_la_LIBADD = threatmate/libthreatmate.la eval/libeval.la hash/libhash.la misc/libmisc.la effect_util/libeffect_util.la state/libstate.la move_classifier/libmove_classifier.la move_generator/libmove_generator.la container/libcontainer.la effect/libeffect.la move_order/libmove_order.la category/libcategory.la move_action/libmove_action.la record/librecord.la search/libsearch.la checkmate/libcheckmate.la ntesuki/libntesuki.la game_playing/libgame_playing.la progress/libprogress.la enter_king/libenter_king.la
+libtest_la_SOURCES = test-template.t.cc board.t.cc neighboring8.t.cc ptypeList.t.cc pieceStandIO.t.cc doUndoMoveLockTest.h fixedProbabilityMovesTest.h piece.t.cc pieceStand.t.cc testAll.cc ptype.t.cc repetitionCounter.t.cc centering3x3.t.cc testOne.cc direction.t.cc centering5x3.t.cc pathEncoding.t.cc player.t.cc recursiveDoUndoMove.h move.t.cc
+libtest_la_CXXFLAGS = $(AM_CXXFLAGS)
+test_template_t_SOURCES = test-template.t.cc
+test_template_t_CXXFLAGS = $(AM_CXXFLAGS)
+test_template_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+test_template_t_gdb_SOURCES = test-template.t.cc
+test_template_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+test_template_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+board_t_SOURCES = board.t.cc
+board_t_CXXFLAGS = $(AM_CXXFLAGS)
+board_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+board_t_gdb_SOURCES = board.t.cc
+board_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+board_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+neighboring8_t_SOURCES = neighboring8.t.cc
+neighboring8_t_CXXFLAGS = $(AM_CXXFLAGS)
+neighboring8_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+neighboring8_t_gdb_SOURCES = neighboring8.t.cc
+neighboring8_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+neighboring8_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+ptypeList_t_SOURCES = ptypeList.t.cc
+ptypeList_t_CXXFLAGS = $(AM_CXXFLAGS)
+ptypeList_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+ptypeList_t_gdb_SOURCES = ptypeList.t.cc
+ptypeList_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+ptypeList_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pieceStandIO_t_SOURCES = pieceStandIO.t.cc
+pieceStandIO_t_CXXFLAGS = $(AM_CXXFLAGS)
+pieceStandIO_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pieceStandIO_t_gdb_SOURCES = pieceStandIO.t.cc
+pieceStandIO_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+pieceStandIO_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+piece_t_SOURCES = piece.t.cc
+piece_t_CXXFLAGS = $(AM_CXXFLAGS)
+piece_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+piece_t_gdb_SOURCES = piece.t.cc
+piece_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+piece_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pieceStand_t_SOURCES = pieceStand.t.cc
+pieceStand_t_CXXFLAGS = $(AM_CXXFLAGS)
+pieceStand_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pieceStand_t_gdb_SOURCES = pieceStand.t.cc
+pieceStand_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+pieceStand_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+ptype_t_SOURCES = ptype.t.cc
+ptype_t_CXXFLAGS = $(AM_CXXFLAGS)
+ptype_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+ptype_t_gdb_SOURCES = ptype.t.cc
+ptype_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+ptype_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+repetitionCounter_t_SOURCES = repetitionCounter.t.cc
+repetitionCounter_t_CXXFLAGS = $(AM_CXXFLAGS)
+repetitionCounter_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+repetitionCounter_t_gdb_SOURCES = repetitionCounter.t.cc
+repetitionCounter_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+repetitionCounter_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+centering3x3_t_SOURCES = centering3x3.t.cc
+centering3x3_t_CXXFLAGS = $(AM_CXXFLAGS)
+centering3x3_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+centering3x3_t_gdb_SOURCES = centering3x3.t.cc
+centering3x3_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+centering3x3_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+direction_t_SOURCES = direction.t.cc
+direction_t_CXXFLAGS = $(AM_CXXFLAGS)
+direction_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+direction_t_gdb_SOURCES = direction.t.cc
+direction_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+direction_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+centering5x3_t_SOURCES = centering5x3.t.cc
+centering5x3_t_CXXFLAGS = $(AM_CXXFLAGS)
+centering5x3_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+centering5x3_t_gdb_SOURCES = centering5x3.t.cc
+centering5x3_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+centering5x3_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pathEncoding_t_SOURCES = pathEncoding.t.cc
+pathEncoding_t_CXXFLAGS = $(AM_CXXFLAGS)
+pathEncoding_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+pathEncoding_t_gdb_SOURCES = pathEncoding.t.cc
+pathEncoding_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+pathEncoding_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+player_t_SOURCES = player.t.cc
+player_t_CXXFLAGS = $(AM_CXXFLAGS)
+player_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+player_t_gdb_SOURCES = player.t.cc
+player_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+player_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+move_t_SOURCES = move.t.cc
+move_t_CXXFLAGS = $(AM_CXXFLAGS)
+move_t_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+move_t_gdb_SOURCES = move.t.cc
+move_t_gdb_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+move_t_gdb_LDADD = $(top_builddir)/test/libtestOne.la $(LDADD)
+libtestAll_la_SOURCES = testAll.cc
+libtestAll_CXXFLAGS = $(AM_CXXFLAGS)
+libtestOne_la_SOURCES = testOne.cc
+libtestOne_CXXFLAGS = $(AM_CXXFLAGS)
+#LDADD = libtest.la $(top_builddir)/lib/libosl.la
+#AM_CXXFLAGS = -I$(top_srcdir)/include \
+#							-DOSL_HOME=\"/usr/local/share/osl\" \
+#							-DOSL_DATADIR=\"/usr/local/share/osl/data/\" \
+#							-DCSAFILES=\"/usr/local/share/osl/data/kifdat/\"  											
+testAll_SOURCES = testAll.cc
+testAll_LDADD = libtestAll.la libtest.la $(LDADD)
+testAll_CXXFLAGS = $(AM_CXXFLAGS)
 
+#testLong_LDADD     = libtestOne.la
+#testBoard_SOURCES  = testAll.cc
+#testBoard_LDADD    = libtestAll.la 
+testSearch_SOURCES = testAll.cc
+testSearch_LDADD = libtestAll.la search/libsearch.la checkmate/libcheckmate.la \
+										  game_playing/libgame_playing.la $(LDADD)
 
-# $(filter %.t.cc, $(OBJS)) : %.t : %.t.cc
-BOARD_OBJS = board.t.cc ptype.t.cc player.t.cc piece.t.cc move.t.cc direction.t.cc \
-	centering3x3.t.cc centering5x3.t.cc neighboring8.t.cc ptypeList.t.cc \
-	pathEncoding.t.cc pieceStand.t.cc pieceStandIO.t.cc repetitionCounter.t.cc \
-	container/pieceMask.t.cc container/bitXmask.t.cc \
-	container/linearMoveMap.t.cc container/moveStack.t.cc \
-	container/moveLogProbVector.t.cc \
-	misc/fixedCapacityVector.t.cc misc/carray.t.cc misc/carray2d.t.cc \
-	misc/mask.t.cc \
-	eval/evalState.t.cc eval/pieceEval.t.cc eval/progressEval.t.cc  \
-	eval/eachPlayerAttackDefense.t.cc \
-	eval/ppair/piecePairIndex.t.cc eval/ppair/piecePairRawEval.t.cc \
-	eval/ppair/piecePairPieceEval.t.cc eval/eachPlayerPieceEval.t.cc \
-	eval/endgame/attackKing.t.cc eval/endgame/defenseKing.t.cc \
-	eval/endgame/attackDefense.t.cc \
-	state/simpleState.t.cc \
-	state/pawnMaskState.t.cc state/simpleHashState.t.cc \
-	state/numEffectState.t.cc effect/moveSignature.t.cc \
-	effect/liberty8.t.cc \
-	hash/boardKey.t.cc hash/hashKey.t.cc \
-	progress/ptypeProgress.t.cc progress/effect5x3.t.cc \
-	record/csa.t.cc \
-	record/kanjiPrint.t.cc \
-	record/kisen.t.cc \
-	record/psn.t.cc \
-	record/record.t.cc \
-	move_generator/addEffect.t.cc \
-	move_generator/addEffect8.t.cc \
-	move_generator/addEffect8Defense.t.cc \
-	move_generator/allMoves.t.cc \
-	move_generator/attackToPinned.t.cc \
-	move_generator/capture.t.cc \
-	move_generator/captureEffectToAroundKing8.t.cc \
-	move_generator/dropAroundKing8.t.cc \
-	move_generator/escapeMoves.t.cc \
-	move_generator/kingWalk.t.cc \
-	move_generator/openKingRoad.t.cc \
-	move_generator/promote.t.cc \
-	move_generator/safeDropMajorPiece.t.cc \
-	move_classifier/attackDefenceAroundKing.t.cc \
-	move_classifier/blockLongEffect.t.cc \
-	move_classifier/check.t.cc \
-	move_classifier/kingOpenMove.t.cc \
-	move_classifier/pawnDropCheckmate.t.cc \
-	move_classifier/safeMove.t.cc \
-	move_classifier/trapRook.t.cc \
-	move_order/captureEstimation.t.cc \
-	move_order/captureSort.t.cc \
-	move_order/cheapPtype.t.cc \
-	move_order/promotion.t.cc \
-	move_action/safeFilter.t.cc \
-	effect_util/additionalEffect.t.cc \
-	effect_util/effectUtil.t.cc \
-	effect_util/pin.t.cc \
-	effect_util/sendOffPosition.t.cc \
-	effect_util/shadowEffect.t.cc \
-	effect_util/unblockableCheck.t.cc \
-	threatmate/kfendPredictor.t.cc \
-	threatmate/richPredictor.t.cc \
-	enter_king/enterKing.t.cc 
-
-RECORD_OBJS = csa.t.cc record.t.cc kisen.t.cc psn.t.cc kanjiPrint.t.cc 
-MOVE_GENERATOR_OBJS = allMoves.t.cc addEffect.t.cc capture.t.cc \
-  escapeMoves.t.cc promote.t.cc kingWalk.t.cc dropAroundKing8.t.cc \
-  openKingRoad.t.cc captureEffectToAroundKing8.t.cc safeDropMajorPiece.t.cc \
-	addEffect8.t.cc attackToPinned.t.cc addEffect8Defense.t.cc
-
-MOVE_CLASSIFIER_OBJS = check.t.cc kingOpenMove.t.cc safeMove.t.cc \
-	pawnDropCheckmate.t.cc attackDefenceAroundKing.t.cc \
-	blockLongEffect.t.cc trapRook.t.cc 
-
-MOVE_ORDER_OBJS = promotion.t.cc cheapPtype.t.cc captureSort.t.cc \
-	captureEstimation.t.cc
-
-EFFECT_UTIL_OBJS = pin.t.cc additionalEffect.t.cc unblockableCheck.t.cc \
-	effectUtil.t.cc sendOffPosition.t.cc
-
-THREATMATE_OBJS = kfendPredictor.t.cc richPredictor.t.cc
-SEARCH_OBJS = search/mtdf.t.cc search/problems.cc search/simpleHashRecord.t.cc search/fixedEval.t.cc \
-	search/searchRecorder.t.cc search/simpleHashTable.t.cc search/searchMoveSorter.t.cc \
-	search/mtdfSimpleHashTable.t.cc search/mtdfIterativeDeepening.t.cc \
-	search/mtdfRpID.t.cc search/mtdfdebug.cc search/progressMtdfRpID.t.cc \
-	search/threatmateState.t.cc search/dualThreatmateState.t.cc search/lRUMoves.t.cc \
-	search/quiescenceSearch.t.cc search/quiescenceRecord.t.cc search/quiescenceGenerator.t.cc \
-	search/dominanceCheck.t.cc search/bigramKillerMove.t.cc search/sacrificeCheck.t.cc \
-	search/shouldPromoteCut.t.cc search/searchMoveVector.t.cc search/historyTable.t.cc \
-	search/analyzer/dotAnalyzer.t.cc search/analyzer/dotAnalyzerProof.t.cc \
-	search/analyzer/tableAnalyzer.t.cc 
-
-CHECKMATE_OBJS = checkmate/dualCheckmateSearcher.t.cc checkmate/proofDisproof.t.cc \
-	checkmate/checkHashRecord.t.cc checkmate/oracleProver.t.cc checkmate/oracleDisprover.t.cc \
-	checkmate/oracleProverLight.t.cc checkmate/oracleProverLastMove.t.cc checkmate/proofPieces.t.cc \
-	checkmate/arrayCheckHashTable.t.cc checkmate/checkMoveGenerator.t.cc \
-	checkmate/dominanceTable.t.cc checkmate/sameBoardList.t.cc checkmate/pawnCheckmateMoves.t.cc \
-	checkmate/checkmateSearcher.t.cc checkmate/checkmateSearcherArrayTable.t.cc \
-	checkmate/checkmateSearcherPlain.t.cc checkmate/checkmateSearcherDominanceTable.t.cc \
-	checkmate/fixedDepthSearcher.t.cc checkmate/checkmateIfCapture.t.cc \
-	checkmate/immediateCheckmate.t.cc checkmate/proofNumberTable.t.cc \
-	checkmate/analyzer/proofTreeDepth.t.cc 
-
-NTESUKI_OBJS = ntesuki/pdNtesukiResult.t.cc ntesuki/pdNtesukiRecord.t.cc ntesuki/pdNtesukiTable.t.cc \
-	ntesuki/ntesukiCheckmateReason.t.cc \
-	ntesuki/ntesukiMoveGenerator.t.cc ntesuki/ntesukiSearcher.t.cc ntesuki/ntesukiSimulationSearcher.t.cc
-
-GAME_PLAYING_OBJS = game_playing/recordTracer.t.cc game_playing/bookPlayer.t.cc game_playing/csaClient.t.cc \
-	game_playing/gnuShogiClient.t.cc game_playing/historyToTable.t.cc game_playing/searchPlayer.t.cc \
-	game_playing/gameState.t.cc game_playing/mtdfPlayer.t.cc game_playing/alphaBetaPlayer.t.cc
-
-CATEGORY_OBJS = category/kingEscape.t.cc category/check.t.cc category/fWMoveGen.t.cc \
-	category/standardMoveGenerator.t.cc category/defense.t.cc category/capture.t.cc \
-	category/bigram.t.cc category/pawn.t.cc category/gold.t.cc category/majorPiece.t.cc category/knight.t.cc \
-	category/breakThreatmate.t.cc
-
-OPENING_OBJS = record/opening/openingBook.t.cc
-MISC_OBJS = misc/alarm.t.cc
-all: all-am
+testSearch_CXXFLAGS = $(AM_CXXFLAGS)
+testNtesuki_SOURCES = testAll.cc
+testNtesuki_LDADD = libtestAll.la ntesuki/libntesuki.la $(LDADD)
+testNtesuki_CXXFLAGS = $(AM_CXXFLAGS)
+testCategory_SOURCES = 
+testCategory_LDADD = libtestAll.la category/libcategory.la $(LDADD)
+testCategory_CXXFLAGS = $(AM_CXXFLAGS)
+testOpening_SOURCES = testAll.cc
+testOpening_LDADD = record/opening/libopening.la $(LDADD)
+testOpening_CXXFLAGS = $(AM_CXXFLAGS)
+all: all-recursive
 
 .SUFFIXES:
 .SUFFIXES: .cc .lo .o .obj
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am  $(am__configure_deps)
+$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(srcdir)/test.am $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -509,487 +583,123 @@ $(top_srcdir)/configure:  $(am__configure_deps)
 $(ACLOCAL_M4):  $(am__aclocal_m4_deps)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
 
+clean-noinstLTLIBRARIES:
+	-test -z "$(noinst_LTLIBRARIES)" || rm -f $(noinst_LTLIBRARIES)
+	@list='$(noinst_LTLIBRARIES)'; for p in $$list; do \
+	  dir="`echo $$p | sed -e 's|/[^/]*$$||'`"; \
+	  test "$$dir" != "$$p" || dir=.; \
+	  echo "rm -f \"$${dir}/so_locations\""; \
+	  rm -f "$${dir}/so_locations"; \
+	done
+libtest.la: $(libtest_la_OBJECTS) $(libtest_la_DEPENDENCIES) 
+	$(CXXLINK)  $(libtest_la_LDFLAGS) $(libtest_la_OBJECTS) $(libtest_la_LIBADD) $(LIBS)
+libtestAll.la: $(libtestAll_la_OBJECTS) $(libtestAll_la_DEPENDENCIES) 
+	$(CXXLINK)  $(libtestAll_la_LDFLAGS) $(libtestAll_la_OBJECTS) $(libtestAll_la_LIBADD) $(LIBS)
+libtestOne.la: $(libtestOne_la_OBJECTS) $(libtestOne_la_DEPENDENCIES) 
+	$(CXXLINK)  $(libtestOne_la_LDFLAGS) $(libtestOne_la_OBJECTS) $(libtestOne_la_LIBADD) $(LIBS)
+
 clean-checkPROGRAMS:
 	@list='$(check_PROGRAMS)'; for p in $$list; do \
 	  f=`echo $$p|sed 's/$(EXEEXT)$$//'`; \
 	  echo " rm -f $$p $$f"; \
 	  rm -f $$p $$f ; \
 	done
-container/$(am__dirstamp):
-	@$(mkdir_p) container
-	@: > container/$(am__dirstamp)
-container/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) container/$(DEPDIR)
-	@: > container/$(DEPDIR)/$(am__dirstamp)
-container/pieceMask.t.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/bitXmask.t.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/linearMoveMap.t.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/moveStack.t.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-container/moveLogProbVector.t.$(OBJEXT): container/$(am__dirstamp) \
-	container/$(DEPDIR)/$(am__dirstamp)
-misc/$(am__dirstamp):
-	@$(mkdir_p) misc
-	@: > misc/$(am__dirstamp)
-misc/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) misc/$(DEPDIR)
-	@: > misc/$(DEPDIR)/$(am__dirstamp)
-misc/fixedCapacityVector.t.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/carray.t.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/carray2d.t.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-misc/mask.t.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-eval/$(am__dirstamp):
-	@$(mkdir_p) eval
-	@: > eval/$(am__dirstamp)
-eval/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/$(DEPDIR)
-	@: > eval/$(DEPDIR)/$(am__dirstamp)
-eval/evalState.t.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/pieceEval.t.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/progressEval.t.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerAttackDefense.t.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/$(am__dirstamp):
-	@$(mkdir_p) eval/ppair
-	@: > eval/ppair/$(am__dirstamp)
-eval/ppair/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/ppair/$(DEPDIR)
-	@: > eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairIndex.t.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairRawEval.t.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/ppair/piecePairPieceEval.t.$(OBJEXT): eval/ppair/$(am__dirstamp) \
-	eval/ppair/$(DEPDIR)/$(am__dirstamp)
-eval/eachPlayerPieceEval.t.$(OBJEXT): eval/$(am__dirstamp) \
-	eval/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/$(am__dirstamp):
-	@$(mkdir_p) eval/endgame
-	@: > eval/endgame/$(am__dirstamp)
-eval/endgame/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) eval/endgame/$(DEPDIR)
-	@: > eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackKing.t.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/defenseKing.t.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-eval/endgame/attackDefense.t.$(OBJEXT): eval/endgame/$(am__dirstamp) \
-	eval/endgame/$(DEPDIR)/$(am__dirstamp)
-state/$(am__dirstamp):
-	@$(mkdir_p) state
-	@: > state/$(am__dirstamp)
-state/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) state/$(DEPDIR)
-	@: > state/$(DEPDIR)/$(am__dirstamp)
-state/simpleState.t.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/pawnMaskState.t.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/simpleHashState.t.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-state/numEffectState.t.$(OBJEXT): state/$(am__dirstamp) \
-	state/$(DEPDIR)/$(am__dirstamp)
-effect/$(am__dirstamp):
-	@$(mkdir_p) effect
-	@: > effect/$(am__dirstamp)
-effect/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) effect/$(DEPDIR)
-	@: > effect/$(DEPDIR)/$(am__dirstamp)
-effect/moveSignature.t.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-effect/liberty8.t.$(OBJEXT): effect/$(am__dirstamp) \
-	effect/$(DEPDIR)/$(am__dirstamp)
-hash/$(am__dirstamp):
-	@$(mkdir_p) hash
-	@: > hash/$(am__dirstamp)
-hash/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) hash/$(DEPDIR)
-	@: > hash/$(DEPDIR)/$(am__dirstamp)
-hash/boardKey.t.$(OBJEXT): hash/$(am__dirstamp) \
-	hash/$(DEPDIR)/$(am__dirstamp)
-hash/hashKey.t.$(OBJEXT): hash/$(am__dirstamp) \
-	hash/$(DEPDIR)/$(am__dirstamp)
-progress/$(am__dirstamp):
-	@$(mkdir_p) progress
-	@: > progress/$(am__dirstamp)
-progress/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) progress/$(DEPDIR)
-	@: > progress/$(DEPDIR)/$(am__dirstamp)
-progress/ptypeProgress.t.$(OBJEXT): progress/$(am__dirstamp) \
-	progress/$(DEPDIR)/$(am__dirstamp)
-progress/effect5x3.t.$(OBJEXT): progress/$(am__dirstamp) \
-	progress/$(DEPDIR)/$(am__dirstamp)
-record/$(am__dirstamp):
-	@$(mkdir_p) record
-	@: > record/$(am__dirstamp)
-record/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) record/$(DEPDIR)
-	@: > record/$(DEPDIR)/$(am__dirstamp)
-record/csa.t.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/kanjiPrint.t.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/kisen.t.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/psn.t.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-record/record.t.$(OBJEXT): record/$(am__dirstamp) \
-	record/$(DEPDIR)/$(am__dirstamp)
-move_generator/$(am__dirstamp):
-	@$(mkdir_p) move_generator
-	@: > move_generator/$(am__dirstamp)
-move_generator/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_generator/$(DEPDIR)
-	@: > move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/addEffect8Defense.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/allMoves.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/attackToPinned.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/capture.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/captureEffectToAroundKing8.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/dropAroundKing8.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/escapeMoves.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/kingWalk.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/openKingRoad.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/promote.t.$(OBJEXT): move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_generator/safeDropMajorPiece.t.$(OBJEXT):  \
-	move_generator/$(am__dirstamp) \
-	move_generator/$(DEPDIR)/$(am__dirstamp)
-move_classifier/$(am__dirstamp):
-	@$(mkdir_p) move_classifier
-	@: > move_classifier/$(am__dirstamp)
-move_classifier/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_classifier/$(DEPDIR)
-	@: > move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/attackDefenceAroundKing.t.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/blockLongEffect.t.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/check.t.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/kingOpenMove.t.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/pawnDropCheckmate.t.$(OBJEXT):  \
-	move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/safeMove.t.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_classifier/trapRook.t.$(OBJEXT): move_classifier/$(am__dirstamp) \
-	move_classifier/$(DEPDIR)/$(am__dirstamp)
-move_order/$(am__dirstamp):
-	@$(mkdir_p) move_order
-	@: > move_order/$(am__dirstamp)
-move_order/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_order/$(DEPDIR)
-	@: > move_order/$(DEPDIR)/$(am__dirstamp)
-move_order/captureEstimation.t.$(OBJEXT): move_order/$(am__dirstamp) \
-	move_order/$(DEPDIR)/$(am__dirstamp)
-move_order/captureSort.t.$(OBJEXT): move_order/$(am__dirstamp) \
-	move_order/$(DEPDIR)/$(am__dirstamp)
-move_order/cheapPtype.t.$(OBJEXT): move_order/$(am__dirstamp) \
-	move_order/$(DEPDIR)/$(am__dirstamp)
-move_order/promotion.t.$(OBJEXT): move_order/$(am__dirstamp) \
-	move_order/$(DEPDIR)/$(am__dirstamp)
-move_action/$(am__dirstamp):
-	@$(mkdir_p) move_action
-	@: > move_action/$(am__dirstamp)
-move_action/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) move_action/$(DEPDIR)
-	@: > move_action/$(DEPDIR)/$(am__dirstamp)
-move_action/safeFilter.t.$(OBJEXT): move_action/$(am__dirstamp) \
-	move_action/$(DEPDIR)/$(am__dirstamp)
-effect_util/$(am__dirstamp):
-	@$(mkdir_p) effect_util
-	@: > effect_util/$(am__dirstamp)
-effect_util/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) effect_util/$(DEPDIR)
-	@: > effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/additionalEffect.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/effectUtil.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/pin.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/sendOffPosition.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/shadowEffect.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-effect_util/unblockableCheck.t.$(OBJEXT): effect_util/$(am__dirstamp) \
-	effect_util/$(DEPDIR)/$(am__dirstamp)
-threatmate/$(am__dirstamp):
-	@$(mkdir_p) threatmate
-	@: > threatmate/$(am__dirstamp)
-threatmate/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) threatmate/$(DEPDIR)
-	@: > threatmate/$(DEPDIR)/$(am__dirstamp)
-threatmate/kfendPredictor.t.$(OBJEXT): threatmate/$(am__dirstamp) \
-	threatmate/$(DEPDIR)/$(am__dirstamp)
-threatmate/richPredictor.t.$(OBJEXT): threatmate/$(am__dirstamp) \
-	threatmate/$(DEPDIR)/$(am__dirstamp)
-enter_king/$(am__dirstamp):
-	@$(mkdir_p) enter_king
-	@: > enter_king/$(am__dirstamp)
-enter_king/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) enter_king/$(DEPDIR)
-	@: > enter_king/$(DEPDIR)/$(am__dirstamp)
-enter_king/enterKing.t.$(OBJEXT): enter_king/$(am__dirstamp) \
-	enter_king/$(DEPDIR)/$(am__dirstamp)
-search/$(am__dirstamp):
-	@$(mkdir_p) search
-	@: > search/$(am__dirstamp)
-search/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) search/$(DEPDIR)
-	@: > search/$(DEPDIR)/$(am__dirstamp)
-search/mtdf.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/problems.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashRecord.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/fixedEval.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchRecorder.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/simpleHashTable.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveSorter.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdfSimpleHashTable.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdfIterativeDeepening.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdfRpID.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/mtdfdebug.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/progressMtdfRpID.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/threatmateState.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/dualThreatmateState.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/lRUMoves.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceSearch.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceRecord.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/quiescenceGenerator.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/dominanceCheck.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/bigramKillerMove.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/sacrificeCheck.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/shouldPromoteCut.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/searchMoveVector.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/historyTable.t.$(OBJEXT): search/$(am__dirstamp) \
-	search/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/$(am__dirstamp):
-	@$(mkdir_p) search/analyzer
-	@: > search/analyzer/$(am__dirstamp)
-search/analyzer/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) search/analyzer/$(DEPDIR)
-	@: > search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzer.t.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/dotAnalyzerProof.t.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-search/analyzer/tableAnalyzer.t.$(OBJEXT):  \
-	search/analyzer/$(am__dirstamp) \
-	search/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/$(am__dirstamp):
-	@$(mkdir_p) checkmate
-	@: > checkmate/$(am__dirstamp)
-checkmate/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/$(DEPDIR)
-	@: > checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dualCheckmateSearcher.t.$(OBJEXT):  \
-	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofDisproof.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkHashRecord.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProver.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleDisprover.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProverLight.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/oracleProverLastMove.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofPieces.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/arrayCheckHashTable.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkMoveGenerator.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/dominanceTable.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/sameBoardList.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/pawnCheckmateMoves.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcher.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcherArrayTable.t.$(OBJEXT):  \
-	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcherPlain.t.$(OBJEXT):  \
-	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateSearcherDominanceTable.t.$(OBJEXT):  \
-	checkmate/$(am__dirstamp) checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/fixedDepthSearcher.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/checkmateIfCapture.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/immediateCheckmate.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/proofNumberTable.t.$(OBJEXT): checkmate/$(am__dirstamp) \
-	checkmate/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/$(am__dirstamp):
-	@$(mkdir_p) checkmate/analyzer
-	@: > checkmate/analyzer/$(am__dirstamp)
-checkmate/analyzer/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) checkmate/analyzer/$(DEPDIR)
-	@: > checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-checkmate/analyzer/proofTreeDepth.t.$(OBJEXT):  \
-	checkmate/analyzer/$(am__dirstamp) \
-	checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-game_playing/$(am__dirstamp):
-	@$(mkdir_p) game_playing
-	@: > game_playing/$(am__dirstamp)
-game_playing/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) game_playing/$(DEPDIR)
-	@: > game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/recordTracer.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/bookPlayer.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/csaClient.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gnuShogiClient.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/historyToTable.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/searchPlayer.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/gameState.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/mtdfPlayer.t.$(OBJEXT): game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-game_playing/alphaBetaPlayer.t.$(OBJEXT):  \
-	game_playing/$(am__dirstamp) \
-	game_playing/$(DEPDIR)/$(am__dirstamp)
-category/$(am__dirstamp):
-	@$(mkdir_p) category
-	@: > category/$(am__dirstamp)
-category/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) category/$(DEPDIR)
-	@: > category/$(DEPDIR)/$(am__dirstamp)
-category/kingEscape.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/check.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/fWMoveGen.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/standardMoveGenerator.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/defense.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/capture.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/bigram.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/pawn.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/gold.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/majorPiece.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/knight.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-category/breakThreatmate.t.$(OBJEXT): category/$(am__dirstamp) \
-	category/$(DEPDIR)/$(am__dirstamp)
-record/opening/$(am__dirstamp):
-	@$(mkdir_p) record/opening
-	@: > record/opening/$(am__dirstamp)
-record/opening/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) record/opening/$(DEPDIR)
-	@: > record/opening/$(DEPDIR)/$(am__dirstamp)
-record/opening/openingBook.t.$(OBJEXT):  \
-	record/opening/$(am__dirstamp) \
-	record/opening/$(DEPDIR)/$(am__dirstamp)
-misc/alarm.t.$(OBJEXT): misc/$(am__dirstamp) \
-	misc/$(DEPDIR)/$(am__dirstamp)
-ntesuki/$(am__dirstamp):
-	@$(mkdir_p) ntesuki
-	@: > ntesuki/$(am__dirstamp)
-ntesuki/$(DEPDIR)/$(am__dirstamp):
-	@$(mkdir_p) ntesuki/$(DEPDIR)
-	@: > ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiResult.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiRecord.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/pdNtesukiTable.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiCheckmateReason.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiMoveGenerator.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSearcher.t.$(OBJEXT): ntesuki/$(am__dirstamp) \
-	ntesuki/$(DEPDIR)/$(am__dirstamp)
-ntesuki/ntesukiSimulationSearcher.t.$(OBJEXT):  \
-	ntesuki/$(am__dirstamp) ntesuki/$(DEPDIR)/$(am__dirstamp)
+board.t$(EXEEXT): $(board_t_OBJECTS) $(board_t_DEPENDENCIES) 
+	@rm -f board.t$(EXEEXT)
+	$(CXXLINK) $(board_t_LDFLAGS) $(board_t_OBJECTS) $(board_t_LDADD) $(LIBS)
+board.t.gdb$(EXEEXT): $(board_t_gdb_OBJECTS) $(board_t_gdb_DEPENDENCIES) 
+	@rm -f board.t.gdb$(EXEEXT)
+	$(CXXLINK) $(board_t_gdb_LDFLAGS) $(board_t_gdb_OBJECTS) $(board_t_gdb_LDADD) $(LIBS)
+centering3x3.t$(EXEEXT): $(centering3x3_t_OBJECTS) $(centering3x3_t_DEPENDENCIES) 
+	@rm -f centering3x3.t$(EXEEXT)
+	$(CXXLINK) $(centering3x3_t_LDFLAGS) $(centering3x3_t_OBJECTS) $(centering3x3_t_LDADD) $(LIBS)
+centering3x3.t.gdb$(EXEEXT): $(centering3x3_t_gdb_OBJECTS) $(centering3x3_t_gdb_DEPENDENCIES) 
+	@rm -f centering3x3.t.gdb$(EXEEXT)
+	$(CXXLINK) $(centering3x3_t_gdb_LDFLAGS) $(centering3x3_t_gdb_OBJECTS) $(centering3x3_t_gdb_LDADD) $(LIBS)
+centering5x3.t$(EXEEXT): $(centering5x3_t_OBJECTS) $(centering5x3_t_DEPENDENCIES) 
+	@rm -f centering5x3.t$(EXEEXT)
+	$(CXXLINK) $(centering5x3_t_LDFLAGS) $(centering5x3_t_OBJECTS) $(centering5x3_t_LDADD) $(LIBS)
+centering5x3.t.gdb$(EXEEXT): $(centering5x3_t_gdb_OBJECTS) $(centering5x3_t_gdb_DEPENDENCIES) 
+	@rm -f centering5x3.t.gdb$(EXEEXT)
+	$(CXXLINK) $(centering5x3_t_gdb_LDFLAGS) $(centering5x3_t_gdb_OBJECTS) $(centering5x3_t_gdb_LDADD) $(LIBS)
+direction.t$(EXEEXT): $(direction_t_OBJECTS) $(direction_t_DEPENDENCIES) 
+	@rm -f direction.t$(EXEEXT)
+	$(CXXLINK) $(direction_t_LDFLAGS) $(direction_t_OBJECTS) $(direction_t_LDADD) $(LIBS)
+direction.t.gdb$(EXEEXT): $(direction_t_gdb_OBJECTS) $(direction_t_gdb_DEPENDENCIES) 
+	@rm -f direction.t.gdb$(EXEEXT)
+	$(CXXLINK) $(direction_t_gdb_LDFLAGS) $(direction_t_gdb_OBJECTS) $(direction_t_gdb_LDADD) $(LIBS)
+move.t$(EXEEXT): $(move_t_OBJECTS) $(move_t_DEPENDENCIES) 
+	@rm -f move.t$(EXEEXT)
+	$(CXXLINK) $(move_t_LDFLAGS) $(move_t_OBJECTS) $(move_t_LDADD) $(LIBS)
+move.t.gdb$(EXEEXT): $(move_t_gdb_OBJECTS) $(move_t_gdb_DEPENDENCIES) 
+	@rm -f move.t.gdb$(EXEEXT)
+	$(CXXLINK) $(move_t_gdb_LDFLAGS) $(move_t_gdb_OBJECTS) $(move_t_gdb_LDADD) $(LIBS)
+neighboring8.t$(EXEEXT): $(neighboring8_t_OBJECTS) $(neighboring8_t_DEPENDENCIES) 
+	@rm -f neighboring8.t$(EXEEXT)
+	$(CXXLINK) $(neighboring8_t_LDFLAGS) $(neighboring8_t_OBJECTS) $(neighboring8_t_LDADD) $(LIBS)
+neighboring8.t.gdb$(EXEEXT): $(neighboring8_t_gdb_OBJECTS) $(neighboring8_t_gdb_DEPENDENCIES) 
+	@rm -f neighboring8.t.gdb$(EXEEXT)
+	$(CXXLINK) $(neighboring8_t_gdb_LDFLAGS) $(neighboring8_t_gdb_OBJECTS) $(neighboring8_t_gdb_LDADD) $(LIBS)
+pathEncoding.t$(EXEEXT): $(pathEncoding_t_OBJECTS) $(pathEncoding_t_DEPENDENCIES) 
+	@rm -f pathEncoding.t$(EXEEXT)
+	$(CXXLINK) $(pathEncoding_t_LDFLAGS) $(pathEncoding_t_OBJECTS) $(pathEncoding_t_LDADD) $(LIBS)
+pathEncoding.t.gdb$(EXEEXT): $(pathEncoding_t_gdb_OBJECTS) $(pathEncoding_t_gdb_DEPENDENCIES) 
+	@rm -f pathEncoding.t.gdb$(EXEEXT)
+	$(CXXLINK) $(pathEncoding_t_gdb_LDFLAGS) $(pathEncoding_t_gdb_OBJECTS) $(pathEncoding_t_gdb_LDADD) $(LIBS)
+piece.t$(EXEEXT): $(piece_t_OBJECTS) $(piece_t_DEPENDENCIES) 
+	@rm -f piece.t$(EXEEXT)
+	$(CXXLINK) $(piece_t_LDFLAGS) $(piece_t_OBJECTS) $(piece_t_LDADD) $(LIBS)
+piece.t.gdb$(EXEEXT): $(piece_t_gdb_OBJECTS) $(piece_t_gdb_DEPENDENCIES) 
+	@rm -f piece.t.gdb$(EXEEXT)
+	$(CXXLINK) $(piece_t_gdb_LDFLAGS) $(piece_t_gdb_OBJECTS) $(piece_t_gdb_LDADD) $(LIBS)
+pieceStand.t$(EXEEXT): $(pieceStand_t_OBJECTS) $(pieceStand_t_DEPENDENCIES) 
+	@rm -f pieceStand.t$(EXEEXT)
+	$(CXXLINK) $(pieceStand_t_LDFLAGS) $(pieceStand_t_OBJECTS) $(pieceStand_t_LDADD) $(LIBS)
+pieceStand.t.gdb$(EXEEXT): $(pieceStand_t_gdb_OBJECTS) $(pieceStand_t_gdb_DEPENDENCIES) 
+	@rm -f pieceStand.t.gdb$(EXEEXT)
+	$(CXXLINK) $(pieceStand_t_gdb_LDFLAGS) $(pieceStand_t_gdb_OBJECTS) $(pieceStand_t_gdb_LDADD) $(LIBS)
+pieceStandIO.t$(EXEEXT): $(pieceStandIO_t_OBJECTS) $(pieceStandIO_t_DEPENDENCIES) 
+	@rm -f pieceStandIO.t$(EXEEXT)
+	$(CXXLINK) $(pieceStandIO_t_LDFLAGS) $(pieceStandIO_t_OBJECTS) $(pieceStandIO_t_LDADD) $(LIBS)
+pieceStandIO.t.gdb$(EXEEXT): $(pieceStandIO_t_gdb_OBJECTS) $(pieceStandIO_t_gdb_DEPENDENCIES) 
+	@rm -f pieceStandIO.t.gdb$(EXEEXT)
+	$(CXXLINK) $(pieceStandIO_t_gdb_LDFLAGS) $(pieceStandIO_t_gdb_OBJECTS) $(pieceStandIO_t_gdb_LDADD) $(LIBS)
+player.t$(EXEEXT): $(player_t_OBJECTS) $(player_t_DEPENDENCIES) 
+	@rm -f player.t$(EXEEXT)
+	$(CXXLINK) $(player_t_LDFLAGS) $(player_t_OBJECTS) $(player_t_LDADD) $(LIBS)
+player.t.gdb$(EXEEXT): $(player_t_gdb_OBJECTS) $(player_t_gdb_DEPENDENCIES) 
+	@rm -f player.t.gdb$(EXEEXT)
+	$(CXXLINK) $(player_t_gdb_LDFLAGS) $(player_t_gdb_OBJECTS) $(player_t_gdb_LDADD) $(LIBS)
+ptype.t$(EXEEXT): $(ptype_t_OBJECTS) $(ptype_t_DEPENDENCIES) 
+	@rm -f ptype.t$(EXEEXT)
+	$(CXXLINK) $(ptype_t_LDFLAGS) $(ptype_t_OBJECTS) $(ptype_t_LDADD) $(LIBS)
+ptype.t.gdb$(EXEEXT): $(ptype_t_gdb_OBJECTS) $(ptype_t_gdb_DEPENDENCIES) 
+	@rm -f ptype.t.gdb$(EXEEXT)
+	$(CXXLINK) $(ptype_t_gdb_LDFLAGS) $(ptype_t_gdb_OBJECTS) $(ptype_t_gdb_LDADD) $(LIBS)
+ptypeList.t$(EXEEXT): $(ptypeList_t_OBJECTS) $(ptypeList_t_DEPENDENCIES) 
+	@rm -f ptypeList.t$(EXEEXT)
+	$(CXXLINK) $(ptypeList_t_LDFLAGS) $(ptypeList_t_OBJECTS) $(ptypeList_t_LDADD) $(LIBS)
+ptypeList.t.gdb$(EXEEXT): $(ptypeList_t_gdb_OBJECTS) $(ptypeList_t_gdb_DEPENDENCIES) 
+	@rm -f ptypeList.t.gdb$(EXEEXT)
+	$(CXXLINK) $(ptypeList_t_gdb_LDFLAGS) $(ptypeList_t_gdb_OBJECTS) $(ptypeList_t_gdb_LDADD) $(LIBS)
+repetitionCounter.t$(EXEEXT): $(repetitionCounter_t_OBJECTS) $(repetitionCounter_t_DEPENDENCIES) 
+	@rm -f repetitionCounter.t$(EXEEXT)
+	$(CXXLINK) $(repetitionCounter_t_LDFLAGS) $(repetitionCounter_t_OBJECTS) $(repetitionCounter_t_LDADD) $(LIBS)
+repetitionCounter.t.gdb$(EXEEXT): $(repetitionCounter_t_gdb_OBJECTS) $(repetitionCounter_t_gdb_DEPENDENCIES) 
+	@rm -f repetitionCounter.t.gdb$(EXEEXT)
+	$(CXXLINK) $(repetitionCounter_t_gdb_LDFLAGS) $(repetitionCounter_t_gdb_OBJECTS) $(repetitionCounter_t_gdb_LDADD) $(LIBS)
+test-template.t$(EXEEXT): $(test_template_t_OBJECTS) $(test_template_t_DEPENDENCIES) 
+	@rm -f test-template.t$(EXEEXT)
+	$(CXXLINK) $(test_template_t_LDFLAGS) $(test_template_t_OBJECTS) $(test_template_t_LDADD) $(LIBS)
+test-template.t.gdb$(EXEEXT): $(test_template_t_gdb_OBJECTS) $(test_template_t_gdb_DEPENDENCIES) 
+	@rm -f test-template.t.gdb$(EXEEXT)
+	$(CXXLINK) $(test_template_t_gdb_LDFLAGS) $(test_template_t_gdb_OBJECTS) $(test_template_t_gdb_LDADD) $(LIBS)
 testAll$(EXEEXT): $(testAll_OBJECTS) $(testAll_DEPENDENCIES) 
 	@rm -f testAll$(EXEEXT)
 	$(CXXLINK) $(testAll_LDFLAGS) $(testAll_OBJECTS) $(testAll_LDADD) $(LIBS)
-testBoard$(EXEEXT): $(testBoard_OBJECTS) $(testBoard_DEPENDENCIES) 
-	@rm -f testBoard$(EXEEXT)
-	$(CXXLINK) $(testBoard_LDFLAGS) $(testBoard_OBJECTS) $(testBoard_LDADD) $(LIBS)
 testCategory$(EXEEXT): $(testCategory_OBJECTS) $(testCategory_DEPENDENCIES) 
 	@rm -f testCategory$(EXEEXT)
-	$(CXXLINK) $(testCategory_LDFLAGS) $(testCategory_OBJECTS) $(testCategory_LDADD) $(LIBS)
-testLong$(EXEEXT): $(testLong_OBJECTS) $(testLong_DEPENDENCIES) 
-	@rm -f testLong$(EXEEXT)
-	$(CXXLINK) $(testLong_LDFLAGS) $(testLong_OBJECTS) $(testLong_LDADD) $(LIBS)
+	$(LINK) $(testCategory_LDFLAGS) $(testCategory_OBJECTS) $(testCategory_LDADD) $(LIBS)
 testNtesuki$(EXEEXT): $(testNtesuki_OBJECTS) $(testNtesuki_DEPENDENCIES) 
 	@rm -f testNtesuki$(EXEEXT)
 	$(CXXLINK) $(testNtesuki_LDFLAGS) $(testNtesuki_OBJECTS) $(testNtesuki_LDADD) $(LIBS)
@@ -1002,322 +712,63 @@ testSearch$(EXEEXT): $(testSearch_OBJECTS) $(testSearch_DEPENDENCIES)
 
 mostlyclean-compile:
 	-rm -f *.$(OBJEXT)
-	-rm -f category/bigram.t.$(OBJEXT)
-	-rm -f category/breakThreatmate.t.$(OBJEXT)
-	-rm -f category/capture.t.$(OBJEXT)
-	-rm -f category/check.t.$(OBJEXT)
-	-rm -f category/defense.t.$(OBJEXT)
-	-rm -f category/fWMoveGen.t.$(OBJEXT)
-	-rm -f category/gold.t.$(OBJEXT)
-	-rm -f category/kingEscape.t.$(OBJEXT)
-	-rm -f category/knight.t.$(OBJEXT)
-	-rm -f category/majorPiece.t.$(OBJEXT)
-	-rm -f category/pawn.t.$(OBJEXT)
-	-rm -f category/standardMoveGenerator.t.$(OBJEXT)
-	-rm -f checkmate/analyzer/proofTreeDepth.t.$(OBJEXT)
-	-rm -f checkmate/arrayCheckHashTable.t.$(OBJEXT)
-	-rm -f checkmate/checkHashRecord.t.$(OBJEXT)
-	-rm -f checkmate/checkMoveGenerator.t.$(OBJEXT)
-	-rm -f checkmate/checkmateIfCapture.t.$(OBJEXT)
-	-rm -f checkmate/checkmateSearcher.t.$(OBJEXT)
-	-rm -f checkmate/checkmateSearcherArrayTable.t.$(OBJEXT)
-	-rm -f checkmate/checkmateSearcherDominanceTable.t.$(OBJEXT)
-	-rm -f checkmate/checkmateSearcherPlain.t.$(OBJEXT)
-	-rm -f checkmate/dominanceTable.t.$(OBJEXT)
-	-rm -f checkmate/dualCheckmateSearcher.t.$(OBJEXT)
-	-rm -f checkmate/fixedDepthSearcher.t.$(OBJEXT)
-	-rm -f checkmate/immediateCheckmate.t.$(OBJEXT)
-	-rm -f checkmate/oracleDisprover.t.$(OBJEXT)
-	-rm -f checkmate/oracleProver.t.$(OBJEXT)
-	-rm -f checkmate/oracleProverLastMove.t.$(OBJEXT)
-	-rm -f checkmate/oracleProverLight.t.$(OBJEXT)
-	-rm -f checkmate/pawnCheckmateMoves.t.$(OBJEXT)
-	-rm -f checkmate/proofDisproof.t.$(OBJEXT)
-	-rm -f checkmate/proofNumberTable.t.$(OBJEXT)
-	-rm -f checkmate/proofPieces.t.$(OBJEXT)
-	-rm -f checkmate/sameBoardList.t.$(OBJEXT)
-	-rm -f container/bitXmask.t.$(OBJEXT)
-	-rm -f container/linearMoveMap.t.$(OBJEXT)
-	-rm -f container/moveLogProbVector.t.$(OBJEXT)
-	-rm -f container/moveStack.t.$(OBJEXT)
-	-rm -f container/pieceMask.t.$(OBJEXT)
-	-rm -f effect/liberty8.t.$(OBJEXT)
-	-rm -f effect/moveSignature.t.$(OBJEXT)
-	-rm -f effect_util/additionalEffect.t.$(OBJEXT)
-	-rm -f effect_util/effectUtil.t.$(OBJEXT)
-	-rm -f effect_util/pin.t.$(OBJEXT)
-	-rm -f effect_util/sendOffPosition.t.$(OBJEXT)
-	-rm -f effect_util/shadowEffect.t.$(OBJEXT)
-	-rm -f effect_util/unblockableCheck.t.$(OBJEXT)
-	-rm -f enter_king/enterKing.t.$(OBJEXT)
-	-rm -f eval/eachPlayerAttackDefense.t.$(OBJEXT)
-	-rm -f eval/eachPlayerPieceEval.t.$(OBJEXT)
-	-rm -f eval/endgame/attackDefense.t.$(OBJEXT)
-	-rm -f eval/endgame/attackKing.t.$(OBJEXT)
-	-rm -f eval/endgame/defenseKing.t.$(OBJEXT)
-	-rm -f eval/evalState.t.$(OBJEXT)
-	-rm -f eval/pieceEval.t.$(OBJEXT)
-	-rm -f eval/ppair/piecePairIndex.t.$(OBJEXT)
-	-rm -f eval/ppair/piecePairPieceEval.t.$(OBJEXT)
-	-rm -f eval/ppair/piecePairRawEval.t.$(OBJEXT)
-	-rm -f eval/progressEval.t.$(OBJEXT)
-	-rm -f game_playing/alphaBetaPlayer.t.$(OBJEXT)
-	-rm -f game_playing/bookPlayer.t.$(OBJEXT)
-	-rm -f game_playing/csaClient.t.$(OBJEXT)
-	-rm -f game_playing/gameState.t.$(OBJEXT)
-	-rm -f game_playing/gnuShogiClient.t.$(OBJEXT)
-	-rm -f game_playing/historyToTable.t.$(OBJEXT)
-	-rm -f game_playing/mtdfPlayer.t.$(OBJEXT)
-	-rm -f game_playing/recordTracer.t.$(OBJEXT)
-	-rm -f game_playing/searchPlayer.t.$(OBJEXT)
-	-rm -f hash/boardKey.t.$(OBJEXT)
-	-rm -f hash/hashKey.t.$(OBJEXT)
-	-rm -f misc/alarm.t.$(OBJEXT)
-	-rm -f misc/carray.t.$(OBJEXT)
-	-rm -f misc/carray2d.t.$(OBJEXT)
-	-rm -f misc/fixedCapacityVector.t.$(OBJEXT)
-	-rm -f misc/mask.t.$(OBJEXT)
-	-rm -f move_action/safeFilter.t.$(OBJEXT)
-	-rm -f move_classifier/attackDefenceAroundKing.t.$(OBJEXT)
-	-rm -f move_classifier/blockLongEffect.t.$(OBJEXT)
-	-rm -f move_classifier/check.t.$(OBJEXT)
-	-rm -f move_classifier/kingOpenMove.t.$(OBJEXT)
-	-rm -f move_classifier/pawnDropCheckmate.t.$(OBJEXT)
-	-rm -f move_classifier/safeMove.t.$(OBJEXT)
-	-rm -f move_classifier/trapRook.t.$(OBJEXT)
-	-rm -f move_generator/addEffect.t.$(OBJEXT)
-	-rm -f move_generator/addEffect8.t.$(OBJEXT)
-	-rm -f move_generator/addEffect8Defense.t.$(OBJEXT)
-	-rm -f move_generator/allMoves.t.$(OBJEXT)
-	-rm -f move_generator/attackToPinned.t.$(OBJEXT)
-	-rm -f move_generator/capture.t.$(OBJEXT)
-	-rm -f move_generator/captureEffectToAroundKing8.t.$(OBJEXT)
-	-rm -f move_generator/dropAroundKing8.t.$(OBJEXT)
-	-rm -f move_generator/escapeMoves.t.$(OBJEXT)
-	-rm -f move_generator/kingWalk.t.$(OBJEXT)
-	-rm -f move_generator/openKingRoad.t.$(OBJEXT)
-	-rm -f move_generator/promote.t.$(OBJEXT)
-	-rm -f move_generator/safeDropMajorPiece.t.$(OBJEXT)
-	-rm -f move_order/captureEstimation.t.$(OBJEXT)
-	-rm -f move_order/captureSort.t.$(OBJEXT)
-	-rm -f move_order/cheapPtype.t.$(OBJEXT)
-	-rm -f move_order/promotion.t.$(OBJEXT)
-	-rm -f ntesuki/ntesukiCheckmateReason.t.$(OBJEXT)
-	-rm -f ntesuki/ntesukiMoveGenerator.t.$(OBJEXT)
-	-rm -f ntesuki/ntesukiSearcher.t.$(OBJEXT)
-	-rm -f ntesuki/ntesukiSimulationSearcher.t.$(OBJEXT)
-	-rm -f ntesuki/pdNtesukiRecord.t.$(OBJEXT)
-	-rm -f ntesuki/pdNtesukiResult.t.$(OBJEXT)
-	-rm -f ntesuki/pdNtesukiTable.t.$(OBJEXT)
-	-rm -f progress/effect5x3.t.$(OBJEXT)
-	-rm -f progress/ptypeProgress.t.$(OBJEXT)
-	-rm -f record/csa.t.$(OBJEXT)
-	-rm -f record/kanjiPrint.t.$(OBJEXT)
-	-rm -f record/kisen.t.$(OBJEXT)
-	-rm -f record/opening/openingBook.t.$(OBJEXT)
-	-rm -f record/psn.t.$(OBJEXT)
-	-rm -f record/record.t.$(OBJEXT)
-	-rm -f search/analyzer/dotAnalyzer.t.$(OBJEXT)
-	-rm -f search/analyzer/dotAnalyzerProof.t.$(OBJEXT)
-	-rm -f search/analyzer/tableAnalyzer.t.$(OBJEXT)
-	-rm -f search/bigramKillerMove.t.$(OBJEXT)
-	-rm -f search/dominanceCheck.t.$(OBJEXT)
-	-rm -f search/dualThreatmateState.t.$(OBJEXT)
-	-rm -f search/fixedEval.t.$(OBJEXT)
-	-rm -f search/historyTable.t.$(OBJEXT)
-	-rm -f search/lRUMoves.t.$(OBJEXT)
-	-rm -f search/mtdf.t.$(OBJEXT)
-	-rm -f search/mtdfIterativeDeepening.t.$(OBJEXT)
-	-rm -f search/mtdfRpID.t.$(OBJEXT)
-	-rm -f search/mtdfSimpleHashTable.t.$(OBJEXT)
-	-rm -f search/mtdfdebug.$(OBJEXT)
-	-rm -f search/problems.$(OBJEXT)
-	-rm -f search/progressMtdfRpID.t.$(OBJEXT)
-	-rm -f search/quiescenceGenerator.t.$(OBJEXT)
-	-rm -f search/quiescenceRecord.t.$(OBJEXT)
-	-rm -f search/quiescenceSearch.t.$(OBJEXT)
-	-rm -f search/sacrificeCheck.t.$(OBJEXT)
-	-rm -f search/searchMoveSorter.t.$(OBJEXT)
-	-rm -f search/searchMoveVector.t.$(OBJEXT)
-	-rm -f search/searchRecorder.t.$(OBJEXT)
-	-rm -f search/shouldPromoteCut.t.$(OBJEXT)
-	-rm -f search/simpleHashRecord.t.$(OBJEXT)
-	-rm -f search/simpleHashTable.t.$(OBJEXT)
-	-rm -f search/threatmateState.t.$(OBJEXT)
-	-rm -f state/numEffectState.t.$(OBJEXT)
-	-rm -f state/pawnMaskState.t.$(OBJEXT)
-	-rm -f state/simpleHashState.t.$(OBJEXT)
-	-rm -f state/simpleState.t.$(OBJEXT)
-	-rm -f threatmate/kfendPredictor.t.$(OBJEXT)
-	-rm -f threatmate/richPredictor.t.$(OBJEXT)
 
 distclean-compile:
 	-rm -f *.tab.c
 
-include ./$(DEPDIR)/board.t.Po
-include ./$(DEPDIR)/centering3x3.t.Po
-include ./$(DEPDIR)/centering5x3.t.Po
-include ./$(DEPDIR)/direction.t.Po
-include ./$(DEPDIR)/move.t.Po
-include ./$(DEPDIR)/neighboring8.t.Po
-include ./$(DEPDIR)/pathEncoding.t.Po
-include ./$(DEPDIR)/piece.t.Po
-include ./$(DEPDIR)/pieceStand.t.Po
-include ./$(DEPDIR)/pieceStandIO.t.Po
-include ./$(DEPDIR)/player.t.Po
-include ./$(DEPDIR)/ptype.t.Po
-include ./$(DEPDIR)/ptypeList.t.Po
-include ./$(DEPDIR)/repetitionCounter.t.Po
-include ./$(DEPDIR)/testAll.Po
-include ./$(DEPDIR)/testOne.Po
-include category/$(DEPDIR)/bigram.t.Po
-include category/$(DEPDIR)/breakThreatmate.t.Po
-include category/$(DEPDIR)/capture.t.Po
-include category/$(DEPDIR)/check.t.Po
-include category/$(DEPDIR)/defense.t.Po
-include category/$(DEPDIR)/fWMoveGen.t.Po
-include category/$(DEPDIR)/gold.t.Po
-include category/$(DEPDIR)/kingEscape.t.Po
-include category/$(DEPDIR)/knight.t.Po
-include category/$(DEPDIR)/majorPiece.t.Po
-include category/$(DEPDIR)/pawn.t.Po
-include category/$(DEPDIR)/standardMoveGenerator.t.Po
-include checkmate/$(DEPDIR)/arrayCheckHashTable.t.Po
-include checkmate/$(DEPDIR)/checkHashRecord.t.Po
-include checkmate/$(DEPDIR)/checkMoveGenerator.t.Po
-include checkmate/$(DEPDIR)/checkmateIfCapture.t.Po
-include checkmate/$(DEPDIR)/checkmateSearcher.t.Po
-include checkmate/$(DEPDIR)/checkmateSearcherArrayTable.t.Po
-include checkmate/$(DEPDIR)/checkmateSearcherDominanceTable.t.Po
-include checkmate/$(DEPDIR)/checkmateSearcherPlain.t.Po
-include checkmate/$(DEPDIR)/dominanceTable.t.Po
-include checkmate/$(DEPDIR)/dualCheckmateSearcher.t.Po
-include checkmate/$(DEPDIR)/fixedDepthSearcher.t.Po
-include checkmate/$(DEPDIR)/immediateCheckmate.t.Po
-include checkmate/$(DEPDIR)/oracleDisprover.t.Po
-include checkmate/$(DEPDIR)/oracleProver.t.Po
-include checkmate/$(DEPDIR)/oracleProverLastMove.t.Po
-include checkmate/$(DEPDIR)/oracleProverLight.t.Po
-include checkmate/$(DEPDIR)/pawnCheckmateMoves.t.Po
-include checkmate/$(DEPDIR)/proofDisproof.t.Po
-include checkmate/$(DEPDIR)/proofNumberTable.t.Po
-include checkmate/$(DEPDIR)/proofPieces.t.Po
-include checkmate/$(DEPDIR)/sameBoardList.t.Po
-include checkmate/analyzer/$(DEPDIR)/proofTreeDepth.t.Po
-include container/$(DEPDIR)/bitXmask.t.Po
-include container/$(DEPDIR)/linearMoveMap.t.Po
-include container/$(DEPDIR)/moveLogProbVector.t.Po
-include container/$(DEPDIR)/moveStack.t.Po
-include container/$(DEPDIR)/pieceMask.t.Po
-include effect/$(DEPDIR)/liberty8.t.Po
-include effect/$(DEPDIR)/moveSignature.t.Po
-include effect_util/$(DEPDIR)/additionalEffect.t.Po
-include effect_util/$(DEPDIR)/effectUtil.t.Po
-include effect_util/$(DEPDIR)/pin.t.Po
-include effect_util/$(DEPDIR)/sendOffPosition.t.Po
-include effect_util/$(DEPDIR)/shadowEffect.t.Po
-include effect_util/$(DEPDIR)/unblockableCheck.t.Po
-include enter_king/$(DEPDIR)/enterKing.t.Po
-include eval/$(DEPDIR)/eachPlayerAttackDefense.t.Po
-include eval/$(DEPDIR)/eachPlayerPieceEval.t.Po
-include eval/$(DEPDIR)/evalState.t.Po
-include eval/$(DEPDIR)/pieceEval.t.Po
-include eval/$(DEPDIR)/progressEval.t.Po
-include eval/endgame/$(DEPDIR)/attackDefense.t.Po
-include eval/endgame/$(DEPDIR)/attackKing.t.Po
-include eval/endgame/$(DEPDIR)/defenseKing.t.Po
-include eval/ppair/$(DEPDIR)/piecePairIndex.t.Po
-include eval/ppair/$(DEPDIR)/piecePairPieceEval.t.Po
-include eval/ppair/$(DEPDIR)/piecePairRawEval.t.Po
-include game_playing/$(DEPDIR)/alphaBetaPlayer.t.Po
-include game_playing/$(DEPDIR)/bookPlayer.t.Po
-include game_playing/$(DEPDIR)/csaClient.t.Po
-include game_playing/$(DEPDIR)/gameState.t.Po
-include game_playing/$(DEPDIR)/gnuShogiClient.t.Po
-include game_playing/$(DEPDIR)/historyToTable.t.Po
-include game_playing/$(DEPDIR)/mtdfPlayer.t.Po
-include game_playing/$(DEPDIR)/recordTracer.t.Po
-include game_playing/$(DEPDIR)/searchPlayer.t.Po
-include hash/$(DEPDIR)/boardKey.t.Po
-include hash/$(DEPDIR)/hashKey.t.Po
-include misc/$(DEPDIR)/alarm.t.Po
-include misc/$(DEPDIR)/carray.t.Po
-include misc/$(DEPDIR)/carray2d.t.Po
-include misc/$(DEPDIR)/fixedCapacityVector.t.Po
-include misc/$(DEPDIR)/mask.t.Po
-include move_action/$(DEPDIR)/safeFilter.t.Po
-include move_classifier/$(DEPDIR)/attackDefenceAroundKing.t.Po
-include move_classifier/$(DEPDIR)/blockLongEffect.t.Po
-include move_classifier/$(DEPDIR)/check.t.Po
-include move_classifier/$(DEPDIR)/kingOpenMove.t.Po
-include move_classifier/$(DEPDIR)/pawnDropCheckmate.t.Po
-include move_classifier/$(DEPDIR)/safeMove.t.Po
-include move_classifier/$(DEPDIR)/trapRook.t.Po
-include move_generator/$(DEPDIR)/addEffect.t.Po
-include move_generator/$(DEPDIR)/addEffect8.t.Po
-include move_generator/$(DEPDIR)/addEffect8Defense.t.Po
-include move_generator/$(DEPDIR)/allMoves.t.Po
-include move_generator/$(DEPDIR)/attackToPinned.t.Po
-include move_generator/$(DEPDIR)/capture.t.Po
-include move_generator/$(DEPDIR)/captureEffectToAroundKing8.t.Po
-include move_generator/$(DEPDIR)/dropAroundKing8.t.Po
-include move_generator/$(DEPDIR)/escapeMoves.t.Po
-include move_generator/$(DEPDIR)/kingWalk.t.Po
-include move_generator/$(DEPDIR)/openKingRoad.t.Po
-include move_generator/$(DEPDIR)/promote.t.Po
-include move_generator/$(DEPDIR)/safeDropMajorPiece.t.Po
-include move_order/$(DEPDIR)/captureEstimation.t.Po
-include move_order/$(DEPDIR)/captureSort.t.Po
-include move_order/$(DEPDIR)/cheapPtype.t.Po
-include move_order/$(DEPDIR)/promotion.t.Po
-include ntesuki/$(DEPDIR)/ntesukiCheckmateReason.t.Po
-include ntesuki/$(DEPDIR)/ntesukiMoveGenerator.t.Po
-include ntesuki/$(DEPDIR)/ntesukiSearcher.t.Po
-include ntesuki/$(DEPDIR)/ntesukiSimulationSearcher.t.Po
-include ntesuki/$(DEPDIR)/pdNtesukiRecord.t.Po
-include ntesuki/$(DEPDIR)/pdNtesukiResult.t.Po
-include ntesuki/$(DEPDIR)/pdNtesukiTable.t.Po
-include progress/$(DEPDIR)/effect5x3.t.Po
-include progress/$(DEPDIR)/ptypeProgress.t.Po
-include record/$(DEPDIR)/csa.t.Po
-include record/$(DEPDIR)/kanjiPrint.t.Po
-include record/$(DEPDIR)/kisen.t.Po
-include record/$(DEPDIR)/psn.t.Po
-include record/$(DEPDIR)/record.t.Po
-include record/opening/$(DEPDIR)/openingBook.t.Po
-include search/$(DEPDIR)/bigramKillerMove.t.Po
-include search/$(DEPDIR)/dominanceCheck.t.Po
-include search/$(DEPDIR)/dualThreatmateState.t.Po
-include search/$(DEPDIR)/fixedEval.t.Po
-include search/$(DEPDIR)/historyTable.t.Po
-include search/$(DEPDIR)/lRUMoves.t.Po
-include search/$(DEPDIR)/mtdf.t.Po
-include search/$(DEPDIR)/mtdfIterativeDeepening.t.Po
-include search/$(DEPDIR)/mtdfRpID.t.Po
-include search/$(DEPDIR)/mtdfSimpleHashTable.t.Po
-include search/$(DEPDIR)/mtdfdebug.Po
-include search/$(DEPDIR)/problems.Po
-include search/$(DEPDIR)/progressMtdfRpID.t.Po
-include search/$(DEPDIR)/quiescenceGenerator.t.Po
-include search/$(DEPDIR)/quiescenceRecord.t.Po
-include search/$(DEPDIR)/quiescenceSearch.t.Po
-include search/$(DEPDIR)/sacrificeCheck.t.Po
-include search/$(DEPDIR)/searchMoveSorter.t.Po
-include search/$(DEPDIR)/searchMoveVector.t.Po
-include search/$(DEPDIR)/searchRecorder.t.Po
-include search/$(DEPDIR)/shouldPromoteCut.t.Po
-include search/$(DEPDIR)/simpleHashRecord.t.Po
-include search/$(DEPDIR)/simpleHashTable.t.Po
-include search/$(DEPDIR)/threatmateState.t.Po
-include search/analyzer/$(DEPDIR)/dotAnalyzer.t.Po
-include search/analyzer/$(DEPDIR)/dotAnalyzerProof.t.Po
-include search/analyzer/$(DEPDIR)/tableAnalyzer.t.Po
-include state/$(DEPDIR)/numEffectState.t.Po
-include state/$(DEPDIR)/pawnMaskState.t.Po
-include state/$(DEPDIR)/simpleHashState.t.Po
-include state/$(DEPDIR)/simpleState.t.Po
-include threatmate/$(DEPDIR)/kfendPredictor.t.Po
-include threatmate/$(DEPDIR)/richPredictor.t.Po
+include ./$(DEPDIR)/board_t-board.t.Po
+include ./$(DEPDIR)/board_t_gdb-board.t.Po
+include ./$(DEPDIR)/centering3x3_t-centering3x3.t.Po
+include ./$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Po
+include ./$(DEPDIR)/centering5x3_t-centering5x3.t.Po
+include ./$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Po
+include ./$(DEPDIR)/direction_t-direction.t.Po
+include ./$(DEPDIR)/direction_t_gdb-direction.t.Po
+include ./$(DEPDIR)/libtest_la-board.t.Plo
+include ./$(DEPDIR)/libtest_la-centering3x3.t.Plo
+include ./$(DEPDIR)/libtest_la-centering5x3.t.Plo
+include ./$(DEPDIR)/libtest_la-direction.t.Plo
+include ./$(DEPDIR)/libtest_la-move.t.Plo
+include ./$(DEPDIR)/libtest_la-neighboring8.t.Plo
+include ./$(DEPDIR)/libtest_la-pathEncoding.t.Plo
+include ./$(DEPDIR)/libtest_la-piece.t.Plo
+include ./$(DEPDIR)/libtest_la-pieceStand.t.Plo
+include ./$(DEPDIR)/libtest_la-pieceStandIO.t.Plo
+include ./$(DEPDIR)/libtest_la-player.t.Plo
+include ./$(DEPDIR)/libtest_la-ptype.t.Plo
+include ./$(DEPDIR)/libtest_la-ptypeList.t.Plo
+include ./$(DEPDIR)/libtest_la-repetitionCounter.t.Plo
+include ./$(DEPDIR)/libtest_la-test-template.t.Plo
+include ./$(DEPDIR)/libtest_la-testAll.Plo
+include ./$(DEPDIR)/libtest_la-testOne.Plo
+include ./$(DEPDIR)/move_t-move.t.Po
+include ./$(DEPDIR)/move_t_gdb-move.t.Po
+include ./$(DEPDIR)/neighboring8_t-neighboring8.t.Po
+include ./$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Po
+include ./$(DEPDIR)/pathEncoding_t-pathEncoding.t.Po
+include ./$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Po
+include ./$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Po
+include ./$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Po
+include ./$(DEPDIR)/pieceStand_t-pieceStand.t.Po
+include ./$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Po
+include ./$(DEPDIR)/piece_t-piece.t.Po
+include ./$(DEPDIR)/piece_t_gdb-piece.t.Po
+include ./$(DEPDIR)/player_t-player.t.Po
+include ./$(DEPDIR)/player_t_gdb-player.t.Po
+include ./$(DEPDIR)/ptypeList_t-ptypeList.t.Po
+include ./$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Po
+include ./$(DEPDIR)/ptype_t-ptype.t.Po
+include ./$(DEPDIR)/ptype_t_gdb-ptype.t.Po
+include ./$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Po
+include ./$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Po
+include ./$(DEPDIR)/testAll-testAll.Po
+include ./$(DEPDIR)/testAll.Plo
+include ./$(DEPDIR)/testNtesuki-testAll.Po
+include ./$(DEPDIR)/testOne.Plo
+include ./$(DEPDIR)/testOpening-testAll.Po
+include ./$(DEPDIR)/testSearch-testAll.Po
+include ./$(DEPDIR)/test_template_t-test-template.t.Po
+include ./$(DEPDIR)/test_template_t_gdb-test-template.t.Po
 
 .cc.o:
 	depbase=`echo $@ | sed 's|[^/]*$$|$(DEPDIR)/&|;s|\.o$$||'`; \
@@ -1343,6 +794,601 @@ include threatmate/$(DEPDIR)/richPredictor.t.Po
 #	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
 #	$(LTCXXCOMPILE) -c -o $@ $<
 
+libtest_la-test-template.t.lo: test-template.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-test-template.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-test-template.t.Tpo" -c -o libtest_la-test-template.t.lo `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-test-template.t.Tpo" "$(DEPDIR)/libtest_la-test-template.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-test-template.t.Tpo"; exit 1; fi
+#	source='test-template.t.cc' object='libtest_la-test-template.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-test-template.t.lo `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc
+
+libtest_la-board.t.lo: board.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-board.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-board.t.Tpo" -c -o libtest_la-board.t.lo `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-board.t.Tpo" "$(DEPDIR)/libtest_la-board.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-board.t.Tpo"; exit 1; fi
+#	source='board.t.cc' object='libtest_la-board.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-board.t.lo `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc
+
+libtest_la-neighboring8.t.lo: neighboring8.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-neighboring8.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-neighboring8.t.Tpo" -c -o libtest_la-neighboring8.t.lo `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-neighboring8.t.Tpo" "$(DEPDIR)/libtest_la-neighboring8.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-neighboring8.t.Tpo"; exit 1; fi
+#	source='neighboring8.t.cc' object='libtest_la-neighboring8.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-neighboring8.t.lo `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc
+
+libtest_la-ptypeList.t.lo: ptypeList.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-ptypeList.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-ptypeList.t.Tpo" -c -o libtest_la-ptypeList.t.lo `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-ptypeList.t.Tpo" "$(DEPDIR)/libtest_la-ptypeList.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-ptypeList.t.Tpo"; exit 1; fi
+#	source='ptypeList.t.cc' object='libtest_la-ptypeList.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-ptypeList.t.lo `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc
+
+libtest_la-pieceStandIO.t.lo: pieceStandIO.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-pieceStandIO.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-pieceStandIO.t.Tpo" -c -o libtest_la-pieceStandIO.t.lo `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-pieceStandIO.t.Tpo" "$(DEPDIR)/libtest_la-pieceStandIO.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-pieceStandIO.t.Tpo"; exit 1; fi
+#	source='pieceStandIO.t.cc' object='libtest_la-pieceStandIO.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-pieceStandIO.t.lo `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc
+
+libtest_la-piece.t.lo: piece.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-piece.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-piece.t.Tpo" -c -o libtest_la-piece.t.lo `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-piece.t.Tpo" "$(DEPDIR)/libtest_la-piece.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-piece.t.Tpo"; exit 1; fi
+#	source='piece.t.cc' object='libtest_la-piece.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-piece.t.lo `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc
+
+libtest_la-pieceStand.t.lo: pieceStand.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-pieceStand.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-pieceStand.t.Tpo" -c -o libtest_la-pieceStand.t.lo `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-pieceStand.t.Tpo" "$(DEPDIR)/libtest_la-pieceStand.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-pieceStand.t.Tpo"; exit 1; fi
+#	source='pieceStand.t.cc' object='libtest_la-pieceStand.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-pieceStand.t.lo `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc
+
+libtest_la-testAll.lo: testAll.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-testAll.lo -MD -MP -MF "$(DEPDIR)/libtest_la-testAll.Tpo" -c -o libtest_la-testAll.lo `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-testAll.Tpo" "$(DEPDIR)/libtest_la-testAll.Plo"; else rm -f "$(DEPDIR)/libtest_la-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='libtest_la-testAll.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-testAll.lo `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc
+
+libtest_la-ptype.t.lo: ptype.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-ptype.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-ptype.t.Tpo" -c -o libtest_la-ptype.t.lo `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-ptype.t.Tpo" "$(DEPDIR)/libtest_la-ptype.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-ptype.t.Tpo"; exit 1; fi
+#	source='ptype.t.cc' object='libtest_la-ptype.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-ptype.t.lo `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc
+
+libtest_la-repetitionCounter.t.lo: repetitionCounter.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-repetitionCounter.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-repetitionCounter.t.Tpo" -c -o libtest_la-repetitionCounter.t.lo `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-repetitionCounter.t.Tpo" "$(DEPDIR)/libtest_la-repetitionCounter.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-repetitionCounter.t.Tpo"; exit 1; fi
+#	source='repetitionCounter.t.cc' object='libtest_la-repetitionCounter.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-repetitionCounter.t.lo `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc
+
+libtest_la-centering3x3.t.lo: centering3x3.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-centering3x3.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-centering3x3.t.Tpo" -c -o libtest_la-centering3x3.t.lo `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-centering3x3.t.Tpo" "$(DEPDIR)/libtest_la-centering3x3.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-centering3x3.t.Tpo"; exit 1; fi
+#	source='centering3x3.t.cc' object='libtest_la-centering3x3.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-centering3x3.t.lo `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc
+
+libtest_la-testOne.lo: testOne.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-testOne.lo -MD -MP -MF "$(DEPDIR)/libtest_la-testOne.Tpo" -c -o libtest_la-testOne.lo `test -f 'testOne.cc' || echo '$(srcdir)/'`testOne.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-testOne.Tpo" "$(DEPDIR)/libtest_la-testOne.Plo"; else rm -f "$(DEPDIR)/libtest_la-testOne.Tpo"; exit 1; fi
+#	source='testOne.cc' object='libtest_la-testOne.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-testOne.lo `test -f 'testOne.cc' || echo '$(srcdir)/'`testOne.cc
+
+libtest_la-direction.t.lo: direction.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-direction.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-direction.t.Tpo" -c -o libtest_la-direction.t.lo `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-direction.t.Tpo" "$(DEPDIR)/libtest_la-direction.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-direction.t.Tpo"; exit 1; fi
+#	source='direction.t.cc' object='libtest_la-direction.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-direction.t.lo `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc
+
+libtest_la-centering5x3.t.lo: centering5x3.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-centering5x3.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-centering5x3.t.Tpo" -c -o libtest_la-centering5x3.t.lo `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-centering5x3.t.Tpo" "$(DEPDIR)/libtest_la-centering5x3.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-centering5x3.t.Tpo"; exit 1; fi
+#	source='centering5x3.t.cc' object='libtest_la-centering5x3.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-centering5x3.t.lo `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc
+
+libtest_la-pathEncoding.t.lo: pathEncoding.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-pathEncoding.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-pathEncoding.t.Tpo" -c -o libtest_la-pathEncoding.t.lo `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-pathEncoding.t.Tpo" "$(DEPDIR)/libtest_la-pathEncoding.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-pathEncoding.t.Tpo"; exit 1; fi
+#	source='pathEncoding.t.cc' object='libtest_la-pathEncoding.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-pathEncoding.t.lo `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc
+
+libtest_la-player.t.lo: player.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-player.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-player.t.Tpo" -c -o libtest_la-player.t.lo `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-player.t.Tpo" "$(DEPDIR)/libtest_la-player.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-player.t.Tpo"; exit 1; fi
+#	source='player.t.cc' object='libtest_la-player.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-player.t.lo `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc
+
+libtest_la-move.t.lo: move.t.cc
+	if $(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -MT libtest_la-move.t.lo -MD -MP -MF "$(DEPDIR)/libtest_la-move.t.Tpo" -c -o libtest_la-move.t.lo `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc; \
+	then mv -f "$(DEPDIR)/libtest_la-move.t.Tpo" "$(DEPDIR)/libtest_la-move.t.Plo"; else rm -f "$(DEPDIR)/libtest_la-move.t.Tpo"; exit 1; fi
+#	source='move.t.cc' object='libtest_la-move.t.lo' libtool=yes \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(LIBTOOL) --tag=CXX --mode=compile $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(libtest_la_CXXFLAGS) $(CXXFLAGS) -c -o libtest_la-move.t.lo `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc
+
+board_t-board.t.o: board.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_CXXFLAGS) $(CXXFLAGS) -MT board_t-board.t.o -MD -MP -MF "$(DEPDIR)/board_t-board.t.Tpo" -c -o board_t-board.t.o `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc; \
+	then mv -f "$(DEPDIR)/board_t-board.t.Tpo" "$(DEPDIR)/board_t-board.t.Po"; else rm -f "$(DEPDIR)/board_t-board.t.Tpo"; exit 1; fi
+#	source='board.t.cc' object='board_t-board.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_CXXFLAGS) $(CXXFLAGS) -c -o board_t-board.t.o `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc
+
+board_t-board.t.obj: board.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_CXXFLAGS) $(CXXFLAGS) -MT board_t-board.t.obj -MD -MP -MF "$(DEPDIR)/board_t-board.t.Tpo" -c -o board_t-board.t.obj `if test -f 'board.t.cc'; then $(CYGPATH_W) 'board.t.cc'; else $(CYGPATH_W) '$(srcdir)/board.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/board_t-board.t.Tpo" "$(DEPDIR)/board_t-board.t.Po"; else rm -f "$(DEPDIR)/board_t-board.t.Tpo"; exit 1; fi
+#	source='board.t.cc' object='board_t-board.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_CXXFLAGS) $(CXXFLAGS) -c -o board_t-board.t.obj `if test -f 'board.t.cc'; then $(CYGPATH_W) 'board.t.cc'; else $(CYGPATH_W) '$(srcdir)/board.t.cc'; fi`
+
+board_t_gdb-board.t.o: board.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT board_t_gdb-board.t.o -MD -MP -MF "$(DEPDIR)/board_t_gdb-board.t.Tpo" -c -o board_t_gdb-board.t.o `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc; \
+	then mv -f "$(DEPDIR)/board_t_gdb-board.t.Tpo" "$(DEPDIR)/board_t_gdb-board.t.Po"; else rm -f "$(DEPDIR)/board_t_gdb-board.t.Tpo"; exit 1; fi
+#	source='board.t.cc' object='board_t_gdb-board.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o board_t_gdb-board.t.o `test -f 'board.t.cc' || echo '$(srcdir)/'`board.t.cc
+
+board_t_gdb-board.t.obj: board.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT board_t_gdb-board.t.obj -MD -MP -MF "$(DEPDIR)/board_t_gdb-board.t.Tpo" -c -o board_t_gdb-board.t.obj `if test -f 'board.t.cc'; then $(CYGPATH_W) 'board.t.cc'; else $(CYGPATH_W) '$(srcdir)/board.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/board_t_gdb-board.t.Tpo" "$(DEPDIR)/board_t_gdb-board.t.Po"; else rm -f "$(DEPDIR)/board_t_gdb-board.t.Tpo"; exit 1; fi
+#	source='board.t.cc' object='board_t_gdb-board.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(board_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o board_t_gdb-board.t.obj `if test -f 'board.t.cc'; then $(CYGPATH_W) 'board.t.cc'; else $(CYGPATH_W) '$(srcdir)/board.t.cc'; fi`
+
+centering3x3_t-centering3x3.t.o: centering3x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_CXXFLAGS) $(CXXFLAGS) -MT centering3x3_t-centering3x3.t.o -MD -MP -MF "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo" -c -o centering3x3_t-centering3x3.t.o `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc; \
+	then mv -f "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo" "$(DEPDIR)/centering3x3_t-centering3x3.t.Po"; else rm -f "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo"; exit 1; fi
+#	source='centering3x3.t.cc' object='centering3x3_t-centering3x3.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_CXXFLAGS) $(CXXFLAGS) -c -o centering3x3_t-centering3x3.t.o `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc
+
+centering3x3_t-centering3x3.t.obj: centering3x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_CXXFLAGS) $(CXXFLAGS) -MT centering3x3_t-centering3x3.t.obj -MD -MP -MF "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo" -c -o centering3x3_t-centering3x3.t.obj `if test -f 'centering3x3.t.cc'; then $(CYGPATH_W) 'centering3x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering3x3.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo" "$(DEPDIR)/centering3x3_t-centering3x3.t.Po"; else rm -f "$(DEPDIR)/centering3x3_t-centering3x3.t.Tpo"; exit 1; fi
+#	source='centering3x3.t.cc' object='centering3x3_t-centering3x3.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_CXXFLAGS) $(CXXFLAGS) -c -o centering3x3_t-centering3x3.t.obj `if test -f 'centering3x3.t.cc'; then $(CYGPATH_W) 'centering3x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering3x3.t.cc'; fi`
+
+centering3x3_t_gdb-centering3x3.t.o: centering3x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT centering3x3_t_gdb-centering3x3.t.o -MD -MP -MF "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo" -c -o centering3x3_t_gdb-centering3x3.t.o `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc; \
+	then mv -f "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo" "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Po"; else rm -f "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo"; exit 1; fi
+#	source='centering3x3.t.cc' object='centering3x3_t_gdb-centering3x3.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o centering3x3_t_gdb-centering3x3.t.o `test -f 'centering3x3.t.cc' || echo '$(srcdir)/'`centering3x3.t.cc
+
+centering3x3_t_gdb-centering3x3.t.obj: centering3x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT centering3x3_t_gdb-centering3x3.t.obj -MD -MP -MF "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo" -c -o centering3x3_t_gdb-centering3x3.t.obj `if test -f 'centering3x3.t.cc'; then $(CYGPATH_W) 'centering3x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering3x3.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo" "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Po"; else rm -f "$(DEPDIR)/centering3x3_t_gdb-centering3x3.t.Tpo"; exit 1; fi
+#	source='centering3x3.t.cc' object='centering3x3_t_gdb-centering3x3.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering3x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o centering3x3_t_gdb-centering3x3.t.obj `if test -f 'centering3x3.t.cc'; then $(CYGPATH_W) 'centering3x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering3x3.t.cc'; fi`
+
+centering5x3_t-centering5x3.t.o: centering5x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_CXXFLAGS) $(CXXFLAGS) -MT centering5x3_t-centering5x3.t.o -MD -MP -MF "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo" -c -o centering5x3_t-centering5x3.t.o `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc; \
+	then mv -f "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo" "$(DEPDIR)/centering5x3_t-centering5x3.t.Po"; else rm -f "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo"; exit 1; fi
+#	source='centering5x3.t.cc' object='centering5x3_t-centering5x3.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_CXXFLAGS) $(CXXFLAGS) -c -o centering5x3_t-centering5x3.t.o `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc
+
+centering5x3_t-centering5x3.t.obj: centering5x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_CXXFLAGS) $(CXXFLAGS) -MT centering5x3_t-centering5x3.t.obj -MD -MP -MF "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo" -c -o centering5x3_t-centering5x3.t.obj `if test -f 'centering5x3.t.cc'; then $(CYGPATH_W) 'centering5x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering5x3.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo" "$(DEPDIR)/centering5x3_t-centering5x3.t.Po"; else rm -f "$(DEPDIR)/centering5x3_t-centering5x3.t.Tpo"; exit 1; fi
+#	source='centering5x3.t.cc' object='centering5x3_t-centering5x3.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_CXXFLAGS) $(CXXFLAGS) -c -o centering5x3_t-centering5x3.t.obj `if test -f 'centering5x3.t.cc'; then $(CYGPATH_W) 'centering5x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering5x3.t.cc'; fi`
+
+centering5x3_t_gdb-centering5x3.t.o: centering5x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT centering5x3_t_gdb-centering5x3.t.o -MD -MP -MF "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo" -c -o centering5x3_t_gdb-centering5x3.t.o `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc; \
+	then mv -f "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo" "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Po"; else rm -f "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo"; exit 1; fi
+#	source='centering5x3.t.cc' object='centering5x3_t_gdb-centering5x3.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o centering5x3_t_gdb-centering5x3.t.o `test -f 'centering5x3.t.cc' || echo '$(srcdir)/'`centering5x3.t.cc
+
+centering5x3_t_gdb-centering5x3.t.obj: centering5x3.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT centering5x3_t_gdb-centering5x3.t.obj -MD -MP -MF "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo" -c -o centering5x3_t_gdb-centering5x3.t.obj `if test -f 'centering5x3.t.cc'; then $(CYGPATH_W) 'centering5x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering5x3.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo" "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Po"; else rm -f "$(DEPDIR)/centering5x3_t_gdb-centering5x3.t.Tpo"; exit 1; fi
+#	source='centering5x3.t.cc' object='centering5x3_t_gdb-centering5x3.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(centering5x3_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o centering5x3_t_gdb-centering5x3.t.obj `if test -f 'centering5x3.t.cc'; then $(CYGPATH_W) 'centering5x3.t.cc'; else $(CYGPATH_W) '$(srcdir)/centering5x3.t.cc'; fi`
+
+direction_t-direction.t.o: direction.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_CXXFLAGS) $(CXXFLAGS) -MT direction_t-direction.t.o -MD -MP -MF "$(DEPDIR)/direction_t-direction.t.Tpo" -c -o direction_t-direction.t.o `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc; \
+	then mv -f "$(DEPDIR)/direction_t-direction.t.Tpo" "$(DEPDIR)/direction_t-direction.t.Po"; else rm -f "$(DEPDIR)/direction_t-direction.t.Tpo"; exit 1; fi
+#	source='direction.t.cc' object='direction_t-direction.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_CXXFLAGS) $(CXXFLAGS) -c -o direction_t-direction.t.o `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc
+
+direction_t-direction.t.obj: direction.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_CXXFLAGS) $(CXXFLAGS) -MT direction_t-direction.t.obj -MD -MP -MF "$(DEPDIR)/direction_t-direction.t.Tpo" -c -o direction_t-direction.t.obj `if test -f 'direction.t.cc'; then $(CYGPATH_W) 'direction.t.cc'; else $(CYGPATH_W) '$(srcdir)/direction.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/direction_t-direction.t.Tpo" "$(DEPDIR)/direction_t-direction.t.Po"; else rm -f "$(DEPDIR)/direction_t-direction.t.Tpo"; exit 1; fi
+#	source='direction.t.cc' object='direction_t-direction.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_CXXFLAGS) $(CXXFLAGS) -c -o direction_t-direction.t.obj `if test -f 'direction.t.cc'; then $(CYGPATH_W) 'direction.t.cc'; else $(CYGPATH_W) '$(srcdir)/direction.t.cc'; fi`
+
+direction_t_gdb-direction.t.o: direction.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT direction_t_gdb-direction.t.o -MD -MP -MF "$(DEPDIR)/direction_t_gdb-direction.t.Tpo" -c -o direction_t_gdb-direction.t.o `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc; \
+	then mv -f "$(DEPDIR)/direction_t_gdb-direction.t.Tpo" "$(DEPDIR)/direction_t_gdb-direction.t.Po"; else rm -f "$(DEPDIR)/direction_t_gdb-direction.t.Tpo"; exit 1; fi
+#	source='direction.t.cc' object='direction_t_gdb-direction.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o direction_t_gdb-direction.t.o `test -f 'direction.t.cc' || echo '$(srcdir)/'`direction.t.cc
+
+direction_t_gdb-direction.t.obj: direction.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT direction_t_gdb-direction.t.obj -MD -MP -MF "$(DEPDIR)/direction_t_gdb-direction.t.Tpo" -c -o direction_t_gdb-direction.t.obj `if test -f 'direction.t.cc'; then $(CYGPATH_W) 'direction.t.cc'; else $(CYGPATH_W) '$(srcdir)/direction.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/direction_t_gdb-direction.t.Tpo" "$(DEPDIR)/direction_t_gdb-direction.t.Po"; else rm -f "$(DEPDIR)/direction_t_gdb-direction.t.Tpo"; exit 1; fi
+#	source='direction.t.cc' object='direction_t_gdb-direction.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(direction_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o direction_t_gdb-direction.t.obj `if test -f 'direction.t.cc'; then $(CYGPATH_W) 'direction.t.cc'; else $(CYGPATH_W) '$(srcdir)/direction.t.cc'; fi`
+
+move_t-move.t.o: move.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_CXXFLAGS) $(CXXFLAGS) -MT move_t-move.t.o -MD -MP -MF "$(DEPDIR)/move_t-move.t.Tpo" -c -o move_t-move.t.o `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc; \
+	then mv -f "$(DEPDIR)/move_t-move.t.Tpo" "$(DEPDIR)/move_t-move.t.Po"; else rm -f "$(DEPDIR)/move_t-move.t.Tpo"; exit 1; fi
+#	source='move.t.cc' object='move_t-move.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_CXXFLAGS) $(CXXFLAGS) -c -o move_t-move.t.o `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc
+
+move_t-move.t.obj: move.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_CXXFLAGS) $(CXXFLAGS) -MT move_t-move.t.obj -MD -MP -MF "$(DEPDIR)/move_t-move.t.Tpo" -c -o move_t-move.t.obj `if test -f 'move.t.cc'; then $(CYGPATH_W) 'move.t.cc'; else $(CYGPATH_W) '$(srcdir)/move.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/move_t-move.t.Tpo" "$(DEPDIR)/move_t-move.t.Po"; else rm -f "$(DEPDIR)/move_t-move.t.Tpo"; exit 1; fi
+#	source='move.t.cc' object='move_t-move.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_CXXFLAGS) $(CXXFLAGS) -c -o move_t-move.t.obj `if test -f 'move.t.cc'; then $(CYGPATH_W) 'move.t.cc'; else $(CYGPATH_W) '$(srcdir)/move.t.cc'; fi`
+
+move_t_gdb-move.t.o: move.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT move_t_gdb-move.t.o -MD -MP -MF "$(DEPDIR)/move_t_gdb-move.t.Tpo" -c -o move_t_gdb-move.t.o `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc; \
+	then mv -f "$(DEPDIR)/move_t_gdb-move.t.Tpo" "$(DEPDIR)/move_t_gdb-move.t.Po"; else rm -f "$(DEPDIR)/move_t_gdb-move.t.Tpo"; exit 1; fi
+#	source='move.t.cc' object='move_t_gdb-move.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o move_t_gdb-move.t.o `test -f 'move.t.cc' || echo '$(srcdir)/'`move.t.cc
+
+move_t_gdb-move.t.obj: move.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT move_t_gdb-move.t.obj -MD -MP -MF "$(DEPDIR)/move_t_gdb-move.t.Tpo" -c -o move_t_gdb-move.t.obj `if test -f 'move.t.cc'; then $(CYGPATH_W) 'move.t.cc'; else $(CYGPATH_W) '$(srcdir)/move.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/move_t_gdb-move.t.Tpo" "$(DEPDIR)/move_t_gdb-move.t.Po"; else rm -f "$(DEPDIR)/move_t_gdb-move.t.Tpo"; exit 1; fi
+#	source='move.t.cc' object='move_t_gdb-move.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(move_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o move_t_gdb-move.t.obj `if test -f 'move.t.cc'; then $(CYGPATH_W) 'move.t.cc'; else $(CYGPATH_W) '$(srcdir)/move.t.cc'; fi`
+
+neighboring8_t-neighboring8.t.o: neighboring8.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_CXXFLAGS) $(CXXFLAGS) -MT neighboring8_t-neighboring8.t.o -MD -MP -MF "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo" -c -o neighboring8_t-neighboring8.t.o `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc; \
+	then mv -f "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo" "$(DEPDIR)/neighboring8_t-neighboring8.t.Po"; else rm -f "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo"; exit 1; fi
+#	source='neighboring8.t.cc' object='neighboring8_t-neighboring8.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_CXXFLAGS) $(CXXFLAGS) -c -o neighboring8_t-neighboring8.t.o `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc
+
+neighboring8_t-neighboring8.t.obj: neighboring8.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_CXXFLAGS) $(CXXFLAGS) -MT neighboring8_t-neighboring8.t.obj -MD -MP -MF "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo" -c -o neighboring8_t-neighboring8.t.obj `if test -f 'neighboring8.t.cc'; then $(CYGPATH_W) 'neighboring8.t.cc'; else $(CYGPATH_W) '$(srcdir)/neighboring8.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo" "$(DEPDIR)/neighboring8_t-neighboring8.t.Po"; else rm -f "$(DEPDIR)/neighboring8_t-neighboring8.t.Tpo"; exit 1; fi
+#	source='neighboring8.t.cc' object='neighboring8_t-neighboring8.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_CXXFLAGS) $(CXXFLAGS) -c -o neighboring8_t-neighboring8.t.obj `if test -f 'neighboring8.t.cc'; then $(CYGPATH_W) 'neighboring8.t.cc'; else $(CYGPATH_W) '$(srcdir)/neighboring8.t.cc'; fi`
+
+neighboring8_t_gdb-neighboring8.t.o: neighboring8.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT neighboring8_t_gdb-neighboring8.t.o -MD -MP -MF "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo" -c -o neighboring8_t_gdb-neighboring8.t.o `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc; \
+	then mv -f "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo" "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Po"; else rm -f "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo"; exit 1; fi
+#	source='neighboring8.t.cc' object='neighboring8_t_gdb-neighboring8.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o neighboring8_t_gdb-neighboring8.t.o `test -f 'neighboring8.t.cc' || echo '$(srcdir)/'`neighboring8.t.cc
+
+neighboring8_t_gdb-neighboring8.t.obj: neighboring8.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT neighboring8_t_gdb-neighboring8.t.obj -MD -MP -MF "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo" -c -o neighboring8_t_gdb-neighboring8.t.obj `if test -f 'neighboring8.t.cc'; then $(CYGPATH_W) 'neighboring8.t.cc'; else $(CYGPATH_W) '$(srcdir)/neighboring8.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo" "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Po"; else rm -f "$(DEPDIR)/neighboring8_t_gdb-neighboring8.t.Tpo"; exit 1; fi
+#	source='neighboring8.t.cc' object='neighboring8_t_gdb-neighboring8.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(neighboring8_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o neighboring8_t_gdb-neighboring8.t.obj `if test -f 'neighboring8.t.cc'; then $(CYGPATH_W) 'neighboring8.t.cc'; else $(CYGPATH_W) '$(srcdir)/neighboring8.t.cc'; fi`
+
+pathEncoding_t-pathEncoding.t.o: pathEncoding.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_CXXFLAGS) $(CXXFLAGS) -MT pathEncoding_t-pathEncoding.t.o -MD -MP -MF "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo" -c -o pathEncoding_t-pathEncoding.t.o `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc; \
+	then mv -f "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo" "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Po"; else rm -f "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo"; exit 1; fi
+#	source='pathEncoding.t.cc' object='pathEncoding_t-pathEncoding.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_CXXFLAGS) $(CXXFLAGS) -c -o pathEncoding_t-pathEncoding.t.o `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc
+
+pathEncoding_t-pathEncoding.t.obj: pathEncoding.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_CXXFLAGS) $(CXXFLAGS) -MT pathEncoding_t-pathEncoding.t.obj -MD -MP -MF "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo" -c -o pathEncoding_t-pathEncoding.t.obj `if test -f 'pathEncoding.t.cc'; then $(CYGPATH_W) 'pathEncoding.t.cc'; else $(CYGPATH_W) '$(srcdir)/pathEncoding.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo" "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Po"; else rm -f "$(DEPDIR)/pathEncoding_t-pathEncoding.t.Tpo"; exit 1; fi
+#	source='pathEncoding.t.cc' object='pathEncoding_t-pathEncoding.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_CXXFLAGS) $(CXXFLAGS) -c -o pathEncoding_t-pathEncoding.t.obj `if test -f 'pathEncoding.t.cc'; then $(CYGPATH_W) 'pathEncoding.t.cc'; else $(CYGPATH_W) '$(srcdir)/pathEncoding.t.cc'; fi`
+
+pathEncoding_t_gdb-pathEncoding.t.o: pathEncoding.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pathEncoding_t_gdb-pathEncoding.t.o -MD -MP -MF "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo" -c -o pathEncoding_t_gdb-pathEncoding.t.o `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc; \
+	then mv -f "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo" "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Po"; else rm -f "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo"; exit 1; fi
+#	source='pathEncoding.t.cc' object='pathEncoding_t_gdb-pathEncoding.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pathEncoding_t_gdb-pathEncoding.t.o `test -f 'pathEncoding.t.cc' || echo '$(srcdir)/'`pathEncoding.t.cc
+
+pathEncoding_t_gdb-pathEncoding.t.obj: pathEncoding.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pathEncoding_t_gdb-pathEncoding.t.obj -MD -MP -MF "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo" -c -o pathEncoding_t_gdb-pathEncoding.t.obj `if test -f 'pathEncoding.t.cc'; then $(CYGPATH_W) 'pathEncoding.t.cc'; else $(CYGPATH_W) '$(srcdir)/pathEncoding.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo" "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Po"; else rm -f "$(DEPDIR)/pathEncoding_t_gdb-pathEncoding.t.Tpo"; exit 1; fi
+#	source='pathEncoding.t.cc' object='pathEncoding_t_gdb-pathEncoding.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pathEncoding_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pathEncoding_t_gdb-pathEncoding.t.obj `if test -f 'pathEncoding.t.cc'; then $(CYGPATH_W) 'pathEncoding.t.cc'; else $(CYGPATH_W) '$(srcdir)/pathEncoding.t.cc'; fi`
+
+piece_t-piece.t.o: piece.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_CXXFLAGS) $(CXXFLAGS) -MT piece_t-piece.t.o -MD -MP -MF "$(DEPDIR)/piece_t-piece.t.Tpo" -c -o piece_t-piece.t.o `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc; \
+	then mv -f "$(DEPDIR)/piece_t-piece.t.Tpo" "$(DEPDIR)/piece_t-piece.t.Po"; else rm -f "$(DEPDIR)/piece_t-piece.t.Tpo"; exit 1; fi
+#	source='piece.t.cc' object='piece_t-piece.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_CXXFLAGS) $(CXXFLAGS) -c -o piece_t-piece.t.o `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc
+
+piece_t-piece.t.obj: piece.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_CXXFLAGS) $(CXXFLAGS) -MT piece_t-piece.t.obj -MD -MP -MF "$(DEPDIR)/piece_t-piece.t.Tpo" -c -o piece_t-piece.t.obj `if test -f 'piece.t.cc'; then $(CYGPATH_W) 'piece.t.cc'; else $(CYGPATH_W) '$(srcdir)/piece.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/piece_t-piece.t.Tpo" "$(DEPDIR)/piece_t-piece.t.Po"; else rm -f "$(DEPDIR)/piece_t-piece.t.Tpo"; exit 1; fi
+#	source='piece.t.cc' object='piece_t-piece.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_CXXFLAGS) $(CXXFLAGS) -c -o piece_t-piece.t.obj `if test -f 'piece.t.cc'; then $(CYGPATH_W) 'piece.t.cc'; else $(CYGPATH_W) '$(srcdir)/piece.t.cc'; fi`
+
+piece_t_gdb-piece.t.o: piece.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT piece_t_gdb-piece.t.o -MD -MP -MF "$(DEPDIR)/piece_t_gdb-piece.t.Tpo" -c -o piece_t_gdb-piece.t.o `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc; \
+	then mv -f "$(DEPDIR)/piece_t_gdb-piece.t.Tpo" "$(DEPDIR)/piece_t_gdb-piece.t.Po"; else rm -f "$(DEPDIR)/piece_t_gdb-piece.t.Tpo"; exit 1; fi
+#	source='piece.t.cc' object='piece_t_gdb-piece.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o piece_t_gdb-piece.t.o `test -f 'piece.t.cc' || echo '$(srcdir)/'`piece.t.cc
+
+piece_t_gdb-piece.t.obj: piece.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT piece_t_gdb-piece.t.obj -MD -MP -MF "$(DEPDIR)/piece_t_gdb-piece.t.Tpo" -c -o piece_t_gdb-piece.t.obj `if test -f 'piece.t.cc'; then $(CYGPATH_W) 'piece.t.cc'; else $(CYGPATH_W) '$(srcdir)/piece.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/piece_t_gdb-piece.t.Tpo" "$(DEPDIR)/piece_t_gdb-piece.t.Po"; else rm -f "$(DEPDIR)/piece_t_gdb-piece.t.Tpo"; exit 1; fi
+#	source='piece.t.cc' object='piece_t_gdb-piece.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(piece_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o piece_t_gdb-piece.t.obj `if test -f 'piece.t.cc'; then $(CYGPATH_W) 'piece.t.cc'; else $(CYGPATH_W) '$(srcdir)/piece.t.cc'; fi`
+
+pieceStand_t-pieceStand.t.o: pieceStand.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_CXXFLAGS) $(CXXFLAGS) -MT pieceStand_t-pieceStand.t.o -MD -MP -MF "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo" -c -o pieceStand_t-pieceStand.t.o `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc; \
+	then mv -f "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo" "$(DEPDIR)/pieceStand_t-pieceStand.t.Po"; else rm -f "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo"; exit 1; fi
+#	source='pieceStand.t.cc' object='pieceStand_t-pieceStand.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_CXXFLAGS) $(CXXFLAGS) -c -o pieceStand_t-pieceStand.t.o `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc
+
+pieceStand_t-pieceStand.t.obj: pieceStand.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_CXXFLAGS) $(CXXFLAGS) -MT pieceStand_t-pieceStand.t.obj -MD -MP -MF "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo" -c -o pieceStand_t-pieceStand.t.obj `if test -f 'pieceStand.t.cc'; then $(CYGPATH_W) 'pieceStand.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStand.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo" "$(DEPDIR)/pieceStand_t-pieceStand.t.Po"; else rm -f "$(DEPDIR)/pieceStand_t-pieceStand.t.Tpo"; exit 1; fi
+#	source='pieceStand.t.cc' object='pieceStand_t-pieceStand.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_CXXFLAGS) $(CXXFLAGS) -c -o pieceStand_t-pieceStand.t.obj `if test -f 'pieceStand.t.cc'; then $(CYGPATH_W) 'pieceStand.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStand.t.cc'; fi`
+
+pieceStand_t_gdb-pieceStand.t.o: pieceStand.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pieceStand_t_gdb-pieceStand.t.o -MD -MP -MF "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo" -c -o pieceStand_t_gdb-pieceStand.t.o `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc; \
+	then mv -f "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo" "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Po"; else rm -f "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo"; exit 1; fi
+#	source='pieceStand.t.cc' object='pieceStand_t_gdb-pieceStand.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pieceStand_t_gdb-pieceStand.t.o `test -f 'pieceStand.t.cc' || echo '$(srcdir)/'`pieceStand.t.cc
+
+pieceStand_t_gdb-pieceStand.t.obj: pieceStand.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pieceStand_t_gdb-pieceStand.t.obj -MD -MP -MF "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo" -c -o pieceStand_t_gdb-pieceStand.t.obj `if test -f 'pieceStand.t.cc'; then $(CYGPATH_W) 'pieceStand.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStand.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo" "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Po"; else rm -f "$(DEPDIR)/pieceStand_t_gdb-pieceStand.t.Tpo"; exit 1; fi
+#	source='pieceStand.t.cc' object='pieceStand_t_gdb-pieceStand.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStand_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pieceStand_t_gdb-pieceStand.t.obj `if test -f 'pieceStand.t.cc'; then $(CYGPATH_W) 'pieceStand.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStand.t.cc'; fi`
+
+pieceStandIO_t-pieceStandIO.t.o: pieceStandIO.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_CXXFLAGS) $(CXXFLAGS) -MT pieceStandIO_t-pieceStandIO.t.o -MD -MP -MF "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo" -c -o pieceStandIO_t-pieceStandIO.t.o `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc; \
+	then mv -f "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo" "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Po"; else rm -f "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo"; exit 1; fi
+#	source='pieceStandIO.t.cc' object='pieceStandIO_t-pieceStandIO.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_CXXFLAGS) $(CXXFLAGS) -c -o pieceStandIO_t-pieceStandIO.t.o `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc
+
+pieceStandIO_t-pieceStandIO.t.obj: pieceStandIO.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_CXXFLAGS) $(CXXFLAGS) -MT pieceStandIO_t-pieceStandIO.t.obj -MD -MP -MF "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo" -c -o pieceStandIO_t-pieceStandIO.t.obj `if test -f 'pieceStandIO.t.cc'; then $(CYGPATH_W) 'pieceStandIO.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStandIO.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo" "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Po"; else rm -f "$(DEPDIR)/pieceStandIO_t-pieceStandIO.t.Tpo"; exit 1; fi
+#	source='pieceStandIO.t.cc' object='pieceStandIO_t-pieceStandIO.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_CXXFLAGS) $(CXXFLAGS) -c -o pieceStandIO_t-pieceStandIO.t.obj `if test -f 'pieceStandIO.t.cc'; then $(CYGPATH_W) 'pieceStandIO.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStandIO.t.cc'; fi`
+
+pieceStandIO_t_gdb-pieceStandIO.t.o: pieceStandIO.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pieceStandIO_t_gdb-pieceStandIO.t.o -MD -MP -MF "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo" -c -o pieceStandIO_t_gdb-pieceStandIO.t.o `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc; \
+	then mv -f "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo" "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Po"; else rm -f "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo"; exit 1; fi
+#	source='pieceStandIO.t.cc' object='pieceStandIO_t_gdb-pieceStandIO.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pieceStandIO_t_gdb-pieceStandIO.t.o `test -f 'pieceStandIO.t.cc' || echo '$(srcdir)/'`pieceStandIO.t.cc
+
+pieceStandIO_t_gdb-pieceStandIO.t.obj: pieceStandIO.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT pieceStandIO_t_gdb-pieceStandIO.t.obj -MD -MP -MF "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo" -c -o pieceStandIO_t_gdb-pieceStandIO.t.obj `if test -f 'pieceStandIO.t.cc'; then $(CYGPATH_W) 'pieceStandIO.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStandIO.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo" "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Po"; else rm -f "$(DEPDIR)/pieceStandIO_t_gdb-pieceStandIO.t.Tpo"; exit 1; fi
+#	source='pieceStandIO.t.cc' object='pieceStandIO_t_gdb-pieceStandIO.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(pieceStandIO_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o pieceStandIO_t_gdb-pieceStandIO.t.obj `if test -f 'pieceStandIO.t.cc'; then $(CYGPATH_W) 'pieceStandIO.t.cc'; else $(CYGPATH_W) '$(srcdir)/pieceStandIO.t.cc'; fi`
+
+player_t-player.t.o: player.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_CXXFLAGS) $(CXXFLAGS) -MT player_t-player.t.o -MD -MP -MF "$(DEPDIR)/player_t-player.t.Tpo" -c -o player_t-player.t.o `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc; \
+	then mv -f "$(DEPDIR)/player_t-player.t.Tpo" "$(DEPDIR)/player_t-player.t.Po"; else rm -f "$(DEPDIR)/player_t-player.t.Tpo"; exit 1; fi
+#	source='player.t.cc' object='player_t-player.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_CXXFLAGS) $(CXXFLAGS) -c -o player_t-player.t.o `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc
+
+player_t-player.t.obj: player.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_CXXFLAGS) $(CXXFLAGS) -MT player_t-player.t.obj -MD -MP -MF "$(DEPDIR)/player_t-player.t.Tpo" -c -o player_t-player.t.obj `if test -f 'player.t.cc'; then $(CYGPATH_W) 'player.t.cc'; else $(CYGPATH_W) '$(srcdir)/player.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/player_t-player.t.Tpo" "$(DEPDIR)/player_t-player.t.Po"; else rm -f "$(DEPDIR)/player_t-player.t.Tpo"; exit 1; fi
+#	source='player.t.cc' object='player_t-player.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_CXXFLAGS) $(CXXFLAGS) -c -o player_t-player.t.obj `if test -f 'player.t.cc'; then $(CYGPATH_W) 'player.t.cc'; else $(CYGPATH_W) '$(srcdir)/player.t.cc'; fi`
+
+player_t_gdb-player.t.o: player.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT player_t_gdb-player.t.o -MD -MP -MF "$(DEPDIR)/player_t_gdb-player.t.Tpo" -c -o player_t_gdb-player.t.o `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc; \
+	then mv -f "$(DEPDIR)/player_t_gdb-player.t.Tpo" "$(DEPDIR)/player_t_gdb-player.t.Po"; else rm -f "$(DEPDIR)/player_t_gdb-player.t.Tpo"; exit 1; fi
+#	source='player.t.cc' object='player_t_gdb-player.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o player_t_gdb-player.t.o `test -f 'player.t.cc' || echo '$(srcdir)/'`player.t.cc
+
+player_t_gdb-player.t.obj: player.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT player_t_gdb-player.t.obj -MD -MP -MF "$(DEPDIR)/player_t_gdb-player.t.Tpo" -c -o player_t_gdb-player.t.obj `if test -f 'player.t.cc'; then $(CYGPATH_W) 'player.t.cc'; else $(CYGPATH_W) '$(srcdir)/player.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/player_t_gdb-player.t.Tpo" "$(DEPDIR)/player_t_gdb-player.t.Po"; else rm -f "$(DEPDIR)/player_t_gdb-player.t.Tpo"; exit 1; fi
+#	source='player.t.cc' object='player_t_gdb-player.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(player_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o player_t_gdb-player.t.obj `if test -f 'player.t.cc'; then $(CYGPATH_W) 'player.t.cc'; else $(CYGPATH_W) '$(srcdir)/player.t.cc'; fi`
+
+ptype_t-ptype.t.o: ptype.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_CXXFLAGS) $(CXXFLAGS) -MT ptype_t-ptype.t.o -MD -MP -MF "$(DEPDIR)/ptype_t-ptype.t.Tpo" -c -o ptype_t-ptype.t.o `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc; \
+	then mv -f "$(DEPDIR)/ptype_t-ptype.t.Tpo" "$(DEPDIR)/ptype_t-ptype.t.Po"; else rm -f "$(DEPDIR)/ptype_t-ptype.t.Tpo"; exit 1; fi
+#	source='ptype.t.cc' object='ptype_t-ptype.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_CXXFLAGS) $(CXXFLAGS) -c -o ptype_t-ptype.t.o `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc
+
+ptype_t-ptype.t.obj: ptype.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_CXXFLAGS) $(CXXFLAGS) -MT ptype_t-ptype.t.obj -MD -MP -MF "$(DEPDIR)/ptype_t-ptype.t.Tpo" -c -o ptype_t-ptype.t.obj `if test -f 'ptype.t.cc'; then $(CYGPATH_W) 'ptype.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptype.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/ptype_t-ptype.t.Tpo" "$(DEPDIR)/ptype_t-ptype.t.Po"; else rm -f "$(DEPDIR)/ptype_t-ptype.t.Tpo"; exit 1; fi
+#	source='ptype.t.cc' object='ptype_t-ptype.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_CXXFLAGS) $(CXXFLAGS) -c -o ptype_t-ptype.t.obj `if test -f 'ptype.t.cc'; then $(CYGPATH_W) 'ptype.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptype.t.cc'; fi`
+
+ptype_t_gdb-ptype.t.o: ptype.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT ptype_t_gdb-ptype.t.o -MD -MP -MF "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo" -c -o ptype_t_gdb-ptype.t.o `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc; \
+	then mv -f "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo" "$(DEPDIR)/ptype_t_gdb-ptype.t.Po"; else rm -f "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo"; exit 1; fi
+#	source='ptype.t.cc' object='ptype_t_gdb-ptype.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o ptype_t_gdb-ptype.t.o `test -f 'ptype.t.cc' || echo '$(srcdir)/'`ptype.t.cc
+
+ptype_t_gdb-ptype.t.obj: ptype.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT ptype_t_gdb-ptype.t.obj -MD -MP -MF "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo" -c -o ptype_t_gdb-ptype.t.obj `if test -f 'ptype.t.cc'; then $(CYGPATH_W) 'ptype.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptype.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo" "$(DEPDIR)/ptype_t_gdb-ptype.t.Po"; else rm -f "$(DEPDIR)/ptype_t_gdb-ptype.t.Tpo"; exit 1; fi
+#	source='ptype.t.cc' object='ptype_t_gdb-ptype.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptype_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o ptype_t_gdb-ptype.t.obj `if test -f 'ptype.t.cc'; then $(CYGPATH_W) 'ptype.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptype.t.cc'; fi`
+
+ptypeList_t-ptypeList.t.o: ptypeList.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_CXXFLAGS) $(CXXFLAGS) -MT ptypeList_t-ptypeList.t.o -MD -MP -MF "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo" -c -o ptypeList_t-ptypeList.t.o `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc; \
+	then mv -f "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo" "$(DEPDIR)/ptypeList_t-ptypeList.t.Po"; else rm -f "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo"; exit 1; fi
+#	source='ptypeList.t.cc' object='ptypeList_t-ptypeList.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_CXXFLAGS) $(CXXFLAGS) -c -o ptypeList_t-ptypeList.t.o `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc
+
+ptypeList_t-ptypeList.t.obj: ptypeList.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_CXXFLAGS) $(CXXFLAGS) -MT ptypeList_t-ptypeList.t.obj -MD -MP -MF "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo" -c -o ptypeList_t-ptypeList.t.obj `if test -f 'ptypeList.t.cc'; then $(CYGPATH_W) 'ptypeList.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptypeList.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo" "$(DEPDIR)/ptypeList_t-ptypeList.t.Po"; else rm -f "$(DEPDIR)/ptypeList_t-ptypeList.t.Tpo"; exit 1; fi
+#	source='ptypeList.t.cc' object='ptypeList_t-ptypeList.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_CXXFLAGS) $(CXXFLAGS) -c -o ptypeList_t-ptypeList.t.obj `if test -f 'ptypeList.t.cc'; then $(CYGPATH_W) 'ptypeList.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptypeList.t.cc'; fi`
+
+ptypeList_t_gdb-ptypeList.t.o: ptypeList.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT ptypeList_t_gdb-ptypeList.t.o -MD -MP -MF "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo" -c -o ptypeList_t_gdb-ptypeList.t.o `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc; \
+	then mv -f "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo" "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Po"; else rm -f "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo"; exit 1; fi
+#	source='ptypeList.t.cc' object='ptypeList_t_gdb-ptypeList.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o ptypeList_t_gdb-ptypeList.t.o `test -f 'ptypeList.t.cc' || echo '$(srcdir)/'`ptypeList.t.cc
+
+ptypeList_t_gdb-ptypeList.t.obj: ptypeList.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT ptypeList_t_gdb-ptypeList.t.obj -MD -MP -MF "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo" -c -o ptypeList_t_gdb-ptypeList.t.obj `if test -f 'ptypeList.t.cc'; then $(CYGPATH_W) 'ptypeList.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptypeList.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo" "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Po"; else rm -f "$(DEPDIR)/ptypeList_t_gdb-ptypeList.t.Tpo"; exit 1; fi
+#	source='ptypeList.t.cc' object='ptypeList_t_gdb-ptypeList.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(ptypeList_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o ptypeList_t_gdb-ptypeList.t.obj `if test -f 'ptypeList.t.cc'; then $(CYGPATH_W) 'ptypeList.t.cc'; else $(CYGPATH_W) '$(srcdir)/ptypeList.t.cc'; fi`
+
+repetitionCounter_t-repetitionCounter.t.o: repetitionCounter.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_CXXFLAGS) $(CXXFLAGS) -MT repetitionCounter_t-repetitionCounter.t.o -MD -MP -MF "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo" -c -o repetitionCounter_t-repetitionCounter.t.o `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc; \
+	then mv -f "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo" "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Po"; else rm -f "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo"; exit 1; fi
+#	source='repetitionCounter.t.cc' object='repetitionCounter_t-repetitionCounter.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_CXXFLAGS) $(CXXFLAGS) -c -o repetitionCounter_t-repetitionCounter.t.o `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc
+
+repetitionCounter_t-repetitionCounter.t.obj: repetitionCounter.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_CXXFLAGS) $(CXXFLAGS) -MT repetitionCounter_t-repetitionCounter.t.obj -MD -MP -MF "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo" -c -o repetitionCounter_t-repetitionCounter.t.obj `if test -f 'repetitionCounter.t.cc'; then $(CYGPATH_W) 'repetitionCounter.t.cc'; else $(CYGPATH_W) '$(srcdir)/repetitionCounter.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo" "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Po"; else rm -f "$(DEPDIR)/repetitionCounter_t-repetitionCounter.t.Tpo"; exit 1; fi
+#	source='repetitionCounter.t.cc' object='repetitionCounter_t-repetitionCounter.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_CXXFLAGS) $(CXXFLAGS) -c -o repetitionCounter_t-repetitionCounter.t.obj `if test -f 'repetitionCounter.t.cc'; then $(CYGPATH_W) 'repetitionCounter.t.cc'; else $(CYGPATH_W) '$(srcdir)/repetitionCounter.t.cc'; fi`
+
+repetitionCounter_t_gdb-repetitionCounter.t.o: repetitionCounter.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT repetitionCounter_t_gdb-repetitionCounter.t.o -MD -MP -MF "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo" -c -o repetitionCounter_t_gdb-repetitionCounter.t.o `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc; \
+	then mv -f "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo" "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Po"; else rm -f "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo"; exit 1; fi
+#	source='repetitionCounter.t.cc' object='repetitionCounter_t_gdb-repetitionCounter.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o repetitionCounter_t_gdb-repetitionCounter.t.o `test -f 'repetitionCounter.t.cc' || echo '$(srcdir)/'`repetitionCounter.t.cc
+
+repetitionCounter_t_gdb-repetitionCounter.t.obj: repetitionCounter.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT repetitionCounter_t_gdb-repetitionCounter.t.obj -MD -MP -MF "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo" -c -o repetitionCounter_t_gdb-repetitionCounter.t.obj `if test -f 'repetitionCounter.t.cc'; then $(CYGPATH_W) 'repetitionCounter.t.cc'; else $(CYGPATH_W) '$(srcdir)/repetitionCounter.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo" "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Po"; else rm -f "$(DEPDIR)/repetitionCounter_t_gdb-repetitionCounter.t.Tpo"; exit 1; fi
+#	source='repetitionCounter.t.cc' object='repetitionCounter_t_gdb-repetitionCounter.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(repetitionCounter_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o repetitionCounter_t_gdb-repetitionCounter.t.obj `if test -f 'repetitionCounter.t.cc'; then $(CYGPATH_W) 'repetitionCounter.t.cc'; else $(CYGPATH_W) '$(srcdir)/repetitionCounter.t.cc'; fi`
+
+test_template_t-test-template.t.o: test-template.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_CXXFLAGS) $(CXXFLAGS) -MT test_template_t-test-template.t.o -MD -MP -MF "$(DEPDIR)/test_template_t-test-template.t.Tpo" -c -o test_template_t-test-template.t.o `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc; \
+	then mv -f "$(DEPDIR)/test_template_t-test-template.t.Tpo" "$(DEPDIR)/test_template_t-test-template.t.Po"; else rm -f "$(DEPDIR)/test_template_t-test-template.t.Tpo"; exit 1; fi
+#	source='test-template.t.cc' object='test_template_t-test-template.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_CXXFLAGS) $(CXXFLAGS) -c -o test_template_t-test-template.t.o `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc
+
+test_template_t-test-template.t.obj: test-template.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_CXXFLAGS) $(CXXFLAGS) -MT test_template_t-test-template.t.obj -MD -MP -MF "$(DEPDIR)/test_template_t-test-template.t.Tpo" -c -o test_template_t-test-template.t.obj `if test -f 'test-template.t.cc'; then $(CYGPATH_W) 'test-template.t.cc'; else $(CYGPATH_W) '$(srcdir)/test-template.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/test_template_t-test-template.t.Tpo" "$(DEPDIR)/test_template_t-test-template.t.Po"; else rm -f "$(DEPDIR)/test_template_t-test-template.t.Tpo"; exit 1; fi
+#	source='test-template.t.cc' object='test_template_t-test-template.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_CXXFLAGS) $(CXXFLAGS) -c -o test_template_t-test-template.t.obj `if test -f 'test-template.t.cc'; then $(CYGPATH_W) 'test-template.t.cc'; else $(CYGPATH_W) '$(srcdir)/test-template.t.cc'; fi`
+
+test_template_t_gdb-test-template.t.o: test-template.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT test_template_t_gdb-test-template.t.o -MD -MP -MF "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo" -c -o test_template_t_gdb-test-template.t.o `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc; \
+	then mv -f "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo" "$(DEPDIR)/test_template_t_gdb-test-template.t.Po"; else rm -f "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo"; exit 1; fi
+#	source='test-template.t.cc' object='test_template_t_gdb-test-template.t.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o test_template_t_gdb-test-template.t.o `test -f 'test-template.t.cc' || echo '$(srcdir)/'`test-template.t.cc
+
+test_template_t_gdb-test-template.t.obj: test-template.t.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_gdb_CXXFLAGS) $(CXXFLAGS) -MT test_template_t_gdb-test-template.t.obj -MD -MP -MF "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo" -c -o test_template_t_gdb-test-template.t.obj `if test -f 'test-template.t.cc'; then $(CYGPATH_W) 'test-template.t.cc'; else $(CYGPATH_W) '$(srcdir)/test-template.t.cc'; fi`; \
+	then mv -f "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo" "$(DEPDIR)/test_template_t_gdb-test-template.t.Po"; else rm -f "$(DEPDIR)/test_template_t_gdb-test-template.t.Tpo"; exit 1; fi
+#	source='test-template.t.cc' object='test_template_t_gdb-test-template.t.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(test_template_t_gdb_CXXFLAGS) $(CXXFLAGS) -c -o test_template_t_gdb-test-template.t.obj `if test -f 'test-template.t.cc'; then $(CYGPATH_W) 'test-template.t.cc'; else $(CYGPATH_W) '$(srcdir)/test-template.t.cc'; fi`
+
+testAll-testAll.o: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testAll_CXXFLAGS) $(CXXFLAGS) -MT testAll-testAll.o -MD -MP -MF "$(DEPDIR)/testAll-testAll.Tpo" -c -o testAll-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc; \
+	then mv -f "$(DEPDIR)/testAll-testAll.Tpo" "$(DEPDIR)/testAll-testAll.Po"; else rm -f "$(DEPDIR)/testAll-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testAll-testAll.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testAll_CXXFLAGS) $(CXXFLAGS) -c -o testAll-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc
+
+testAll-testAll.obj: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testAll_CXXFLAGS) $(CXXFLAGS) -MT testAll-testAll.obj -MD -MP -MF "$(DEPDIR)/testAll-testAll.Tpo" -c -o testAll-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`; \
+	then mv -f "$(DEPDIR)/testAll-testAll.Tpo" "$(DEPDIR)/testAll-testAll.Po"; else rm -f "$(DEPDIR)/testAll-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testAll-testAll.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testAll_CXXFLAGS) $(CXXFLAGS) -c -o testAll-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`
+
+testNtesuki-testAll.o: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testNtesuki_CXXFLAGS) $(CXXFLAGS) -MT testNtesuki-testAll.o -MD -MP -MF "$(DEPDIR)/testNtesuki-testAll.Tpo" -c -o testNtesuki-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc; \
+	then mv -f "$(DEPDIR)/testNtesuki-testAll.Tpo" "$(DEPDIR)/testNtesuki-testAll.Po"; else rm -f "$(DEPDIR)/testNtesuki-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testNtesuki-testAll.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testNtesuki_CXXFLAGS) $(CXXFLAGS) -c -o testNtesuki-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc
+
+testNtesuki-testAll.obj: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testNtesuki_CXXFLAGS) $(CXXFLAGS) -MT testNtesuki-testAll.obj -MD -MP -MF "$(DEPDIR)/testNtesuki-testAll.Tpo" -c -o testNtesuki-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`; \
+	then mv -f "$(DEPDIR)/testNtesuki-testAll.Tpo" "$(DEPDIR)/testNtesuki-testAll.Po"; else rm -f "$(DEPDIR)/testNtesuki-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testNtesuki-testAll.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testNtesuki_CXXFLAGS) $(CXXFLAGS) -c -o testNtesuki-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`
+
+testOpening-testAll.o: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testOpening_CXXFLAGS) $(CXXFLAGS) -MT testOpening-testAll.o -MD -MP -MF "$(DEPDIR)/testOpening-testAll.Tpo" -c -o testOpening-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc; \
+	then mv -f "$(DEPDIR)/testOpening-testAll.Tpo" "$(DEPDIR)/testOpening-testAll.Po"; else rm -f "$(DEPDIR)/testOpening-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testOpening-testAll.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testOpening_CXXFLAGS) $(CXXFLAGS) -c -o testOpening-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc
+
+testOpening-testAll.obj: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testOpening_CXXFLAGS) $(CXXFLAGS) -MT testOpening-testAll.obj -MD -MP -MF "$(DEPDIR)/testOpening-testAll.Tpo" -c -o testOpening-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`; \
+	then mv -f "$(DEPDIR)/testOpening-testAll.Tpo" "$(DEPDIR)/testOpening-testAll.Po"; else rm -f "$(DEPDIR)/testOpening-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testOpening-testAll.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testOpening_CXXFLAGS) $(CXXFLAGS) -c -o testOpening-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`
+
+testSearch-testAll.o: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testSearch_CXXFLAGS) $(CXXFLAGS) -MT testSearch-testAll.o -MD -MP -MF "$(DEPDIR)/testSearch-testAll.Tpo" -c -o testSearch-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc; \
+	then mv -f "$(DEPDIR)/testSearch-testAll.Tpo" "$(DEPDIR)/testSearch-testAll.Po"; else rm -f "$(DEPDIR)/testSearch-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testSearch-testAll.o' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testSearch_CXXFLAGS) $(CXXFLAGS) -c -o testSearch-testAll.o `test -f 'testAll.cc' || echo '$(srcdir)/'`testAll.cc
+
+testSearch-testAll.obj: testAll.cc
+	if $(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testSearch_CXXFLAGS) $(CXXFLAGS) -MT testSearch-testAll.obj -MD -MP -MF "$(DEPDIR)/testSearch-testAll.Tpo" -c -o testSearch-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`; \
+	then mv -f "$(DEPDIR)/testSearch-testAll.Tpo" "$(DEPDIR)/testSearch-testAll.Po"; else rm -f "$(DEPDIR)/testSearch-testAll.Tpo"; exit 1; fi
+#	source='testAll.cc' object='testSearch-testAll.obj' libtool=no \
+#	DEPDIR=$(DEPDIR) $(CXXDEPMODE) $(depcomp) \
+#	$(CXX) $(DEFS) $(DEFAULT_INCLUDES) $(INCLUDES) $(AM_CPPFLAGS) $(CPPFLAGS) $(testSearch_CXXFLAGS) $(CXXFLAGS) -c -o testSearch-testAll.obj `if test -f 'testAll.cc'; then $(CYGPATH_W) 'testAll.cc'; else $(CYGPATH_W) '$(srcdir)/testAll.cc'; fi`
+
 mostlyclean-libtool:
 	-rm -f *.lo
 
@@ -1352,6 +1398,77 @@ clean-libtool:
 distclean-libtool:
 	-rm -f libtool
 uninstall-info-am:
+
+# This directory's subdirectories are mostly independent; you can cd
+# into them and run `make' without going through this Makefile.
+# To change the values of `make' variables: instead of editing Makefiles,
+# (1) if the variable is set in `config.status', edit `config.status'
+#     (which will cause the Makefiles to be regenerated when you run `make');
+# (2) otherwise, pass the desired values on the `make' command line.
+$(RECURSIVE_TARGETS):
+	@failcom='exit 1'; \
+	for f in x $$MAKEFLAGS; do \
+	  case $$f in \
+	    *=* | --[!k]*);; \
+	    *k*) failcom='fail=yes';; \
+	  esac; \
+	done; \
+	dot_seen=no; \
+	target=`echo $@ | sed s/-recursive//`; \
+	list='$(SUBDIRS)'; for subdir in $$list; do \
+	  echo "Making $$target in $$subdir"; \
+	  if test "$$subdir" = "."; then \
+	    dot_seen=yes; \
+	    local_target="$$target-am"; \
+	  else \
+	    local_target="$$target"; \
+	  fi; \
+	  (cd $$subdir && $(MAKE) $(AM_MAKEFLAGS) $$local_target) \
+	  || eval $$failcom; \
+	done; \
+	if test "$$dot_seen" = "no"; then \
+	  $(MAKE) $(AM_MAKEFLAGS) "$$target-am" || exit 1; \
+	fi; test -z "$$fail"
+
+mostlyclean-recursive clean-recursive distclean-recursive \
+maintainer-clean-recursive:
+	@failcom='exit 1'; \
+	for f in x $$MAKEFLAGS; do \
+	  case $$f in \
+	    *=* | --[!k]*);; \
+	    *k*) failcom='fail=yes';; \
+	  esac; \
+	done; \
+	dot_seen=no; \
+	case "$@" in \
+	  distclean-* | maintainer-clean-*) list='$(DIST_SUBDIRS)' ;; \
+	  *) list='$(SUBDIRS)' ;; \
+	esac; \
+	rev=''; for subdir in $$list; do \
+	  if test "$$subdir" = "."; then :; else \
+	    rev="$$subdir $$rev"; \
+	  fi; \
+	done; \
+	rev="$$rev ."; \
+	target=`echo $@ | sed s/-recursive//`; \
+	for subdir in $$rev; do \
+	  echo "Making $$target in $$subdir"; \
+	  if test "$$subdir" = "."; then \
+	    local_target="$$target-am"; \
+	  else \
+	    local_target="$$target"; \
+	  fi; \
+	  (cd $$subdir && $(MAKE) $(AM_MAKEFLAGS) $$local_target) \
+	  || eval $$failcom; \
+	done && test -z "$$fail"
+tags-recursive:
+	list='$(SUBDIRS)'; for subdir in $$list; do \
+	  test "$$subdir" = . || (cd $$subdir && $(MAKE) $(AM_MAKEFLAGS) tags); \
+	done
+ctags-recursive:
+	list='$(SUBDIRS)'; for subdir in $$list; do \
+	  test "$$subdir" = . || (cd $$subdir && $(MAKE) $(AM_MAKEFLAGS) ctags); \
+	done
 
 ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
 	list='$(SOURCES) $(HEADERS) $(LISP) $(TAGS_FILES)'; \
@@ -1363,10 +1480,23 @@ ID: $(HEADERS) $(SOURCES) $(LISP) $(TAGS_FILES)
 	mkid -fID $$unique
 tags: TAGS
 
-TAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
+TAGS: tags-recursive $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
 		$(TAGS_FILES) $(LISP)
 	tags=; \
 	here=`pwd`; \
+	if ($(ETAGS) --etags-include --version) >/dev/null 2>&1; then \
+	  include_option=--etags-include; \
+	  empty_fix=.; \
+	else \
+	  include_option=--include; \
+	  empty_fix=; \
+	fi; \
+	list='$(SUBDIRS)'; for subdir in $$list; do \
+	  if test "$$subdir" = .; then :; else \
+	    test ! -f $$subdir/TAGS || \
+	      tags="$$tags $$include_option=$$here/$$subdir/TAGS"; \
+	  fi; \
+	done; \
 	list='$(SOURCES) $(HEADERS)  $(LISP) $(TAGS_FILES)'; \
 	unique=`for i in $$list; do \
 	    if test -f "$$i"; then echo $$i; else echo $(srcdir)/$$i; fi; \
@@ -1379,7 +1509,7 @@ TAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
 	    $$tags $$unique; \
 	fi
 ctags: CTAGS
-CTAGS:  $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
+CTAGS: ctags-recursive $(HEADERS) $(SOURCES)  $(TAGS_DEPENDENCIES) \
 		$(TAGS_FILES) $(LISP)
 	tags=; \
 	here=`pwd`; \
@@ -1428,20 +1558,36 @@ distdir: $(DISTFILES)
 	    || exit 1; \
 	  fi; \
 	done
+	list='$(DIST_SUBDIRS)'; for subdir in $$list; do \
+	  if test "$$subdir" = .; then :; else \
+	    test -d "$(distdir)/$$subdir" \
+	    || $(mkdir_p) "$(distdir)/$$subdir" \
+	    || exit 1; \
+	    distdir=`$(am__cd) $(distdir) && pwd`; \
+	    top_distdir=`$(am__cd) $(top_distdir) && pwd`; \
+	    (cd $$subdir && \
+	      $(MAKE) $(AM_MAKEFLAGS) \
+	        top_distdir="$$top_distdir" \
+	        distdir="$$distdir/$$subdir" \
+	        distdir) \
+	      || exit 1; \
+	  fi; \
+	done
 check-am: all-am
 	$(MAKE) $(AM_MAKEFLAGS) $(check_PROGRAMS)
-check: check-am
-all-am: Makefile
-installdirs:
-install: install-am
-install-exec: install-exec-am
-install-data: install-data-am
-uninstall: uninstall-am
+check: check-recursive
+all-am: Makefile $(LTLIBRARIES)
+installdirs: installdirs-recursive
+installdirs-am:
+install: install-recursive
+install-exec: install-exec-recursive
+install-data: install-data-recursive
+uninstall: uninstall-recursive
 
 install-am: all-am
 	@$(MAKE) $(AM_MAKEFLAGS) install-exec-am install-data-am
 
-installcheck: installcheck-am
+installcheck: installcheck-recursive
 install-strip:
 	$(MAKE) $(AM_MAKEFLAGS) INSTALL_PROGRAM="$(INSTALL_STRIP_PROGRAM)" \
 	  install_sh_PROGRAM="$(INSTALL_STRIP_PROGRAM)" INSTALL_STRIP_FLAG=-s \
@@ -1453,78 +1599,28 @@ clean-generic:
 
 distclean-generic:
 	-test -z "$(CONFIG_CLEAN_FILES)" || rm -f $(CONFIG_CLEAN_FILES)
-	-rm -f category/$(DEPDIR)/$(am__dirstamp)
-	-rm -f category/$(am__dirstamp)
-	-rm -f checkmate/$(DEPDIR)/$(am__dirstamp)
-	-rm -f checkmate/$(am__dirstamp)
-	-rm -f checkmate/analyzer/$(DEPDIR)/$(am__dirstamp)
-	-rm -f checkmate/analyzer/$(am__dirstamp)
-	-rm -f container/$(DEPDIR)/$(am__dirstamp)
-	-rm -f container/$(am__dirstamp)
-	-rm -f effect/$(DEPDIR)/$(am__dirstamp)
-	-rm -f effect/$(am__dirstamp)
-	-rm -f effect_util/$(DEPDIR)/$(am__dirstamp)
-	-rm -f effect_util/$(am__dirstamp)
-	-rm -f enter_king/$(DEPDIR)/$(am__dirstamp)
-	-rm -f enter_king/$(am__dirstamp)
-	-rm -f eval/$(DEPDIR)/$(am__dirstamp)
-	-rm -f eval/$(am__dirstamp)
-	-rm -f eval/endgame/$(DEPDIR)/$(am__dirstamp)
-	-rm -f eval/endgame/$(am__dirstamp)
-	-rm -f eval/ppair/$(DEPDIR)/$(am__dirstamp)
-	-rm -f eval/ppair/$(am__dirstamp)
-	-rm -f game_playing/$(DEPDIR)/$(am__dirstamp)
-	-rm -f game_playing/$(am__dirstamp)
-	-rm -f hash/$(DEPDIR)/$(am__dirstamp)
-	-rm -f hash/$(am__dirstamp)
-	-rm -f misc/$(DEPDIR)/$(am__dirstamp)
-	-rm -f misc/$(am__dirstamp)
-	-rm -f move_action/$(DEPDIR)/$(am__dirstamp)
-	-rm -f move_action/$(am__dirstamp)
-	-rm -f move_classifier/$(DEPDIR)/$(am__dirstamp)
-	-rm -f move_classifier/$(am__dirstamp)
-	-rm -f move_generator/$(DEPDIR)/$(am__dirstamp)
-	-rm -f move_generator/$(am__dirstamp)
-	-rm -f move_order/$(DEPDIR)/$(am__dirstamp)
-	-rm -f move_order/$(am__dirstamp)
-	-rm -f ntesuki/$(DEPDIR)/$(am__dirstamp)
-	-rm -f ntesuki/$(am__dirstamp)
-	-rm -f progress/$(DEPDIR)/$(am__dirstamp)
-	-rm -f progress/$(am__dirstamp)
-	-rm -f record/$(DEPDIR)/$(am__dirstamp)
-	-rm -f record/$(am__dirstamp)
-	-rm -f record/opening/$(DEPDIR)/$(am__dirstamp)
-	-rm -f record/opening/$(am__dirstamp)
-	-rm -f search/$(DEPDIR)/$(am__dirstamp)
-	-rm -f search/$(am__dirstamp)
-	-rm -f search/analyzer/$(DEPDIR)/$(am__dirstamp)
-	-rm -f search/analyzer/$(am__dirstamp)
-	-rm -f state/$(DEPDIR)/$(am__dirstamp)
-	-rm -f state/$(am__dirstamp)
-	-rm -f threatmate/$(DEPDIR)/$(am__dirstamp)
-	-rm -f threatmate/$(am__dirstamp)
 
 maintainer-clean-generic:
 	@echo "This command is intended for maintainers to use"
 	@echo "it deletes files that may require special tools to rebuild."
-clean: clean-am
+clean: clean-recursive
 
 clean-am: clean-checkPROGRAMS clean-generic clean-libtool \
-	mostlyclean-am
+	clean-noinstLTLIBRARIES mostlyclean-am
 
-distclean: distclean-am
-	-rm -rf ./$(DEPDIR) category/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_action/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) move_order/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) state/$(DEPDIR) threatmate/$(DEPDIR)
+distclean: distclean-recursive
+	-rm -rf ./$(DEPDIR)
 	-rm -f Makefile
 distclean-am: clean-am distclean-compile distclean-generic \
 	distclean-libtool distclean-tags
 
-dvi: dvi-am
+dvi: dvi-recursive
 
 dvi-am:
 
-html: html-am
+html: html-recursive
 
-info: info-am
+info: info-recursive
 
 info-am:
 
@@ -1532,43 +1628,48 @@ install-data-am:
 
 install-exec-am:
 
-install-info: install-info-am
+install-info: install-info-recursive
 
 install-man:
 
 installcheck-am:
 
-maintainer-clean: maintainer-clean-am
-	-rm -rf ./$(DEPDIR) category/$(DEPDIR) checkmate/$(DEPDIR) checkmate/analyzer/$(DEPDIR) container/$(DEPDIR) effect/$(DEPDIR) effect_util/$(DEPDIR) enter_king/$(DEPDIR) eval/$(DEPDIR) eval/endgame/$(DEPDIR) eval/ppair/$(DEPDIR) game_playing/$(DEPDIR) hash/$(DEPDIR) misc/$(DEPDIR) move_action/$(DEPDIR) move_classifier/$(DEPDIR) move_generator/$(DEPDIR) move_order/$(DEPDIR) ntesuki/$(DEPDIR) progress/$(DEPDIR) record/$(DEPDIR) record/opening/$(DEPDIR) search/$(DEPDIR) search/analyzer/$(DEPDIR) state/$(DEPDIR) threatmate/$(DEPDIR)
+maintainer-clean: maintainer-clean-recursive
+	-rm -rf ./$(DEPDIR)
 	-rm -f Makefile
 maintainer-clean-am: distclean-am maintainer-clean-generic
 
-mostlyclean: mostlyclean-am
+mostlyclean: mostlyclean-recursive
 
 mostlyclean-am: mostlyclean-compile mostlyclean-generic \
 	mostlyclean-libtool
 
-pdf: pdf-am
+pdf: pdf-recursive
 
 pdf-am:
 
-ps: ps-am
+ps: ps-recursive
 
 ps-am:
 
 uninstall-am: uninstall-info-am
 
-.PHONY: CTAGS GTAGS all all-am check check-am clean \
-	clean-checkPROGRAMS clean-generic clean-libtool ctags \
+uninstall-info: uninstall-info-recursive
+
+.PHONY: $(RECURSIVE_TARGETS) CTAGS GTAGS all all-am check check-am \
+	clean clean-checkPROGRAMS clean-generic clean-libtool \
+	clean-noinstLTLIBRARIES clean-recursive ctags ctags-recursive \
 	distclean distclean-compile distclean-generic \
-	distclean-libtool distclean-tags distdir dvi dvi-am html \
-	html-am info info-am install install-am install-data \
-	install-data-am install-exec install-exec-am install-info \
-	install-info-am install-man install-strip installcheck \
-	installcheck-am installdirs maintainer-clean \
-	maintainer-clean-generic mostlyclean mostlyclean-compile \
-	mostlyclean-generic mostlyclean-libtool pdf pdf-am ps ps-am \
-	tags uninstall uninstall-am uninstall-info-am
+	distclean-libtool distclean-recursive distclean-tags distdir \
+	dvi dvi-am html html-am info info-am install install-am \
+	install-data install-data-am install-exec install-exec-am \
+	install-info install-info-am install-man install-strip \
+	installcheck installcheck-am installdirs installdirs-am \
+	maintainer-clean maintainer-clean-generic \
+	maintainer-clean-recursive mostlyclean mostlyclean-compile \
+	mostlyclean-generic mostlyclean-libtool mostlyclean-recursive \
+	pdf pdf-am ps ps-am tags tags-recursive uninstall uninstall-am \
+	uninstall-info-am
 
 # Tell versions [3.59,3.63) of GNU make to not export all variables.
 # Otherwise a system limit (for SysV at least) may be exceeded.

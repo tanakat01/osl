@@ -131,5 +131,30 @@ AC_CONFIG_FILES([Makefile
                  sample/progress/Makefile
                  sample/quiescence/Makefile
                  test/Makefile
+                 test/category/Makefile
+                 test/checkmate/Makefile
+                 test/checkmate/analyzer/Makefile
+                 test/container/Makefile
+                 test/effect/Makefile
+                 test/effect_util/Makefile
+                 test/enter_king/Makefile
+                 test/eval/Makefile
+                 test/eval/endgame/Makefile
+                 test/eval/ppair/Makefile
+                 test/game_playing/Makefile
+                 test/hash/Makefile
+                 test/misc/Makefile
+                 test/move_action/Makefile
+                 test/move_classifier/Makefile
+                 test/move_generator/Makefile
+                 test/move_order/Makefile
+                 test/ntesuki/Makefile
+                 test/progress/Makefile
+                 test/record/Makefile
+                 test/record/opening/Makefile
+                 test/search/Makefile
+                 test/search/analyzer/Makefile
+                 test/state/Makefile
+                 test/threatmate/Makefile
                  doc/Makefile ])
 AC_OUTPUT
