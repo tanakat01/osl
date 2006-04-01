@@ -10,12 +10,12 @@
 template <typename Record>
 struct osl::container::GeneralSimpleHashTable<Record>::Table 
 {
-  // Object larger than 192 bytes will cause malloc at each allocation.
-  // in USE_GPL_POOL_ALLOCATOR
+  // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
+  // usually 256 is too large.
   BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
   const unsigned int capacity;
-  int numCacheHit, numRecordAfterFull;
+  int num_cache_hit, num_record_after_full;
   typedef hash_map<HashKey, Record> base_t;
   static const unsigned int DIVSIZE=1;
   base_t base[DIVSIZE];
@@ -24,7 +24,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   Mutex mutex[DIVSIZE];
 #endif
   Table(unsigned int c) 
-    : capacity(c), numCacheHit(0), numRecordAfterFull(0)
+    : capacity(c), num_cache_hit(0), num_record_after_full(0)
   {
     for(size_t i=0;i<DIVSIZE;i++)
       base[i]=base_t(c/DIVSIZE);
@@ -40,8 +40,8 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 #endif
       base[i].clear();
     }
-    numCacheHit = 0;
-    numRecordAfterFull = 0;
+    num_cache_hit = 0;
+    num_record_after_full = 0;
   }
   size_t size() const
   {
@@ -57,7 +57,7 @@ private:
     if (pos == base[i].end())
       return 0;
 
-    ++numCacheHit;
+    ++num_cache_hit;
     return &pos->second;
   }
   static int keyToIndex(const HashKey& key)
@@ -86,12 +86,12 @@ public:
     {
       Record *record = &base[i].operator[](key);
       if (currentSize == base[i].size())
-	++numCacheHit;
+	++num_cache_hit;
       return record;
     }
     // サイズを増やさないように探す
     Record *result = findInLock(key,i);
-    if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
+    if ((result == 0) && (num_record_after_full++ == 0) && capacity)
     {
       throw TableFull();
     }
@@ -161,14 +161,14 @@ template <typename Record>
 int osl::container::GeneralSimpleHashTable<Record>::
 numCacheHit() const
 {
-  return table->numCacheHit;
+  return table->num_cache_hit;
 }
 
 template <typename Record>
 int osl::container::GeneralSimpleHashTable<Record>::
 numRecordAfterFull() const
 {
-  return table->numRecordAfterFull;
+  return table->num_record_after_full;
 }
 
 /* ------------------------------------------------------------------------- */
