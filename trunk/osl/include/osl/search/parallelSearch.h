@@ -182,7 +182,7 @@ namespace osl
 	  throw StopNow(to_stop);
 	}
       }
-      void reset() {
+      void resetStopJob() {
 	*stop_job=0;
       }
       unsigned int threadId() const { return thread_id; }
