@@ -269,6 +269,8 @@ computeBestMoveOfPlayer(int limit)
   if (move_set.size() == 1)
     return move_set.begin()->getMove();
 
+  const bool my_king_in_check
+    = memory_tester.state().hasEffectBy(alt(P),memory_tester.state().template getKingPosition<P>());
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   if (record_in_table)
@@ -282,8 +284,6 @@ computeBestMoveOfPlayer(int limit)
     if (checkmate_node > 0)
     {
       PathEncoding path = memory_tester.path();
-      const bool my_king_in_check
-	= memory_tester.state().hasEffectBy(alt(P),memory_tester.state().template getKingPosition<P>());
       if (my_king_in_check)
       {
 	// 相手から王手がかかっている
@@ -403,6 +403,10 @@ computeBestMoveOfPlayer(int limit)
     if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	::isMember(memory_tester.state(), p->getMove()))
       continue; // 打歩詰
+    if (! my_king_in_check)
+      if (p->getMove().isPass()
+	  || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
+	continue;
 
     if (higher_moves.empty() 	// 重複させない
 	|| (p->getMove() != higher_moves.begin()->second->getMove()))
@@ -609,10 +613,6 @@ examineMoves(const char *category_name,
       assert(! higher_moves.empty());
       return;
     }
-    if ((*p)->getMove().isPass()
-	|| ShouldPromoteCut::canIgnoreAndNotDrop((*p)->getMove()))
-      continue;
-
     int val;
     if (testMove<P>(**p, val, current_value, limit))
     {
