@@ -215,6 +215,8 @@ ParallelSearch::waitAll() {
       boost::mutex::scoped_lock lk(shared_mutex);
       for (size_t i=0;i<workers.size();i++) {
 	workers[i]->stopNow(&dummy);
+	while (! workers[i]->getJob(0).isNull())
+	  ;
       }
       worker->reset();
       n=num_actives.value();
