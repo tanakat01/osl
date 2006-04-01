@@ -22,24 +22,24 @@ namespace osl
   namespace search
   {
     struct DecActiveHelper{
-      osl::search::ParallelSearch & parallelSearch;
-      DecActiveHelper(osl::search::ParallelSearch & parallelSearch)
-	: parallelSearch(parallelSearch){
-	parallelSearch.decActives();
+      ParallelSearch & parallel_search;
+      explicit DecActiveHelper(ParallelSearch & parallel_search)
+	: parallel_search(parallel_search){
+	parallel_search.decActives();
       }
       ~DecActiveHelper(){
-	parallelSearch.incActives();
+	parallel_search.incActives();
       }
   
     };
     struct IncWaitingHelper{
-      osl::search::ParallelSearch & parallelSearch;
-      IncWaitingHelper(osl::search::ParallelSearch & parallelSearch)
-	: parallelSearch(parallelSearch){
-	parallelSearch.incWaiting();
+      ParallelSearch & parallel_search;
+      explicit IncWaitingHelper(ParallelSearch & parallel_search)
+	: parallel_search(parallel_search){
+	parallel_search.incWaiting();
       }
       ~IncWaitingHelper(){
-	parallelSearch.decWaiting();
+	parallel_search.decWaiting();
       }
   
     };

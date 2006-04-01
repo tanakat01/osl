@@ -23,8 +23,8 @@ osl::search::SimpleHashTable::
   if (verbose)
   {
     std::cerr << "SimpleHashTable size: " << size() 
-	      << ", cache hit " << table->numCacheHit
-	      << ", table full " << table->numRecordAfterFull << "\n";
+	      << ", cache hit " << table->num_cache_hit
+	      << ", table full " << table->num_record_after_full << "\n";
   }
 }
 
