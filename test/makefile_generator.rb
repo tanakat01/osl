@@ -63,7 +63,7 @@ class TestFile < TestAbstractFile
   def make_exe
     <<EOF
 #{output_exe_bar}_SOURCES  = #{basename}
-#{output_exe_bar}_CXXFLAGS = $(AM_CXXFLAGS)
+#{output_exe_bar}_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
 #{output_exe_bar}_LDADD    = $(top_builddir)/test/libtestOne.la $(LDADD)
 EOF
   end
@@ -82,7 +82,7 @@ class TestMtFile < TestFile
   def make_exe
     <<EOF
 #{output_exe_bar}_SOURCES  = #{basename} 
-#{output_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS)
+#{output_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS) -g -O2
 #{output_exe_bar}_LDADD    = $(top_builddir)/test/libtestOne.la $(top_builddir)/test/search/libsearch.la $(LDADD)
 EOF
   end
@@ -151,7 +151,7 @@ check_PROGRAMS         = #{files}
 noinst_LTLIBRARIES     = lib#{basename}.la
 lib#{basename}_la_LIBADD   = #{sublibs}
 lib#{basename}_la_SOURCES  = #{sources}
-lib#{basename}_la_CXXFLAGS = $(AM_CXXFLAGS)
+lib#{basename}_la_CXXFLAGS = $(AM_CXXFLAGS) -g -O2
 EOF
   end
 
@@ -180,7 +180,8 @@ LDADD = $(top_builddir)/lib/libosl.la
 AM_CXXFLAGS = -I. -I$(top_srcdir)/include \\
 							-DOSL_HOME=\\"@prefix@/share/@PACKAGE@\\" \\
 							-DOSL_DATADIR=\\"@prefix@/share/@PACKAGE@/data/\\" \\
-							-DCSAFILES=\\"@prefix@/share/@PACKAGE@/data/kifdat/\\"  											
+							-DCSAFILES=\\"@prefix@/share/@PACKAGE@/data/kifdat/\\" \\
+              $(CUSTOM_FLAGS) 
 EOF
     f.puts
     f.puts dir.programs

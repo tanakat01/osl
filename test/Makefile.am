@@ -12,13 +12,7 @@ libtestOne_la_SOURCES = testOne.cc
 libtestOne_CXXFLAGS   = $(AM_CXXFLAGS)
 
 
-check_PROGRAMS += testAll testSearch testNtesuki \
-								 testCategory testOpening
-#LDADD = libtest.la $(top_builddir)/lib/libosl.la
-#AM_CXXFLAGS = -I$(top_srcdir)/include \
-#							-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
-#							-DOSL_DATADIR=\"@prefix@/share/@PACKAGE@/data/\" \
-#							-DCSAFILES=\"@prefix@/share/@PACKAGE@/data/kifdat/\"  											
+check_PROGRAMS += testAll testSearch testNtesuki testCategory testOpening
 
 testAll_SOURCES    = testAll.cc
 testAll_LDADD      = libtestAll.la libtest.la $(LDADD)
