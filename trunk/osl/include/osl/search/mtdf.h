@@ -18,6 +18,7 @@ namespace osl
     class SimpleHashTable;
     class SearchMove;
     class BigramKillerMove;
+    class MtdfParShared;
     /**
      * MTDF
      *
@@ -138,13 +139,8 @@ namespace osl
 			SearchMoveSorter<P>& lower_moves, 
 			SearchMoveSorter<P>& higher_moves);
       template<Player P>
-      void examineMovesPar(boost::shared_ptr<int> current_val_shared,
-			   boost::shared_ptr<int> threshold_shared,
-			   int limit, 
-			   boost::shared_ptr<SearchMoveVector> moves, 
-			   int index,
-			   boost::shared_ptr<vector<int> > vals,
-			   boost::shared_ptr<vector<int> > thresholds);
+      void examineMovesPar(const boost::shared_ptr<MtdfParShared>&,
+			   int limit, int index);
       /** 
        * 生成された moves を out に集める
        */
