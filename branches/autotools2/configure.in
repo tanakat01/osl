@@ -25,7 +25,9 @@ if test X$user_set_cxxflags != Xyes; then
   CXXFLAGS=""
 fi
 
+
 # release build
+CUSTOM_FLAGS=""
 RELEASE_FLAGS=""
 AC_MSG_CHECKING([whether to enable release build])
 release_default="no"
@@ -53,14 +55,14 @@ case "$host_os" in
 esac
 case "$host_cpu" in
   x86_64)
-    CPU_FLAGS = -march=k8 
+    CPU_FLAGS=-march=k8 
     ;;
   *)
     ;;
 esac
 
 # As result
-CXXFLAGS="$CXXFLAGS $RELEASE_FLAGS $CPU_FLAGS"
+CUSTOM_FLAGS="$RELEASE_FLAGS $CPU_FLAGS"
 
 #
 #
@@ -81,7 +83,7 @@ AC_CXX_NAMESPACES
 ACX_PTHREAD
 LIBS="$LIBS $PTHREAD_LIBS"
 LDFLAGS="$LDFLAGS $PTHREAD_CFLAGS"
-CXXFLAGS="$CXXFLAGS $PTHREAD_CFLAGS"
+CUSTOM_FLAGS="$CUSTOM_FLAGS $PTHREAD_CFLAGS"
 AX_BOOST_THREAD
 if test -z "$BOOST_THREAD_LIB" ; then
   AC_MSG_ERROR([The boost_thread library is required.])

@@ -1,9 +1,9 @@
 pkglib_PROGRAMS = generate generatorstat make_move
 LDADD = $(top_builddir)/lib/libosl.la
-AM_CXXFLAGS = -I$(top_srcdir)/include 											
+AM_CXXFLAGS = -I$(top_srcdir)/include $(CUSTOM_FLAGS) 											
 
-generate_SOURCES = generate.cc
+generate_SOURCES      = generate.cc
 generatorstat_SOURCES = generatorstat.cc
-make_move_SOURCES = make_move.cc
+make_move_SOURCES     = make_move.cc
 
 

@@ -1,5 +1,5 @@
-lib_LTLIBRARIES    = libosl.la libosl_tcmalloc.la 
-# AM_LDFLAGS      = $(PTHREAD_CFLAGS)
+lib_LTLIBRARIES = libosl.la libosl_tcmalloc.la 
+AM_CXXFLAGS     = $(CUSTOM_FLAGS)
 
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
 
