@@ -170,11 +170,16 @@ namespace osl
       boost::thread* getThread() const{
 	return th;
       }
+      /** shared_mutex を lock する */
       void push_back(Job job);
+      /** shared_mutex を lock する */
       bool pop_back_job();
+      /** shared_mutex を lock する */
+      void clearJobs();
+      
       void stopNow(Job* job) {
 	*stop_job=job;
-	(*job_pool).clear();
+	clearJobs();
       }
       void checkStop() {
 	if (Job* to_stop = *stop_job) {

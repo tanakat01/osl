@@ -89,6 +89,11 @@ bool osl::search::Worker::pop_back_job() {
   return job_pool->pop_back();
 }
 
+void osl::search::Worker::clearJobs() {
+  boost::mutex::scoped_lock lk(parent->shared_mutex);
+  job_pool->clear();
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::search::
@@ -211,17 +216,13 @@ ParallelSearch::waitAll() {
   Job dummy;
   for (;;) {
     int n=0;
-    {
-      boost::mutex::scoped_lock lk(shared_mutex);
-      for (size_t i=0;i<workers.size();i++) {
-	// sending stop signal even for sleeping workers
-	workers[i]->stopNow(&dummy);
-	while (! workers[i]->getJob(0).isNull())
-	  ;
-      }
-      worker->resetStopJob();
-      n=num_actives.value();
+    for (size_t i=0;i<workers.size();i++) {
+      // sending stop signal even for sleeping workers
+      workers[i]->stopNow(&dummy);
     }
+    worker->resetStopJob();
+    n=num_actives.value();
+
     if (n<=1) break;
     nanosleep(&t, 0);
   }
