@@ -453,12 +453,14 @@ namespace osl
       vector<int> thresholds;
       int current_value;
       int threshold;
+      /** true if not all moves are examined */
+      bool stopped;
 
       MtdfParShared(const SearchMoveVector& m, int initial_values,
 		    int current_value, int threshold)
 	: moves(m), values(moves.size(), initial_values),
-	  thresholds(moves.size(), threshold), current_value(current_value), 
-	  threshold(threshold)
+	  thresholds(moves.size(), 0), current_value(current_value), 
+	  threshold(threshold), stopped(false)
       {
       }
     };
@@ -503,7 +505,10 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
   assert(shared->moves.size()-index>0);
   threshold= shared->threshold;
   int my_current_value= shared->current_value;
-  if (base_t::isWinValue(P,my_current_value)) return;
+  if (base_t::isWinValue(P,my_current_value)) {
+    shared->stopped = true;
+    return;
+  }
   if (shared->moves.size()-index==1) {
     int val;
     shared->thresholds[index]=threshold;
@@ -529,6 +534,7 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
     threshold= shared->threshold;
     if (base_t::isWinValue(P, my_current_value)){
       job.stopNow();
+      shared->stopped = true;
       return;
     }
     if (shared->moves.size()-index>1)
@@ -540,6 +546,8 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
       ret=testMove<P>(*(shared->moves[index]), val, my_current_value, limit);
     }
     catch (StopNow& e){
+      shared->stopped = true;
+      std::cerr << "break worker " << worker->threadId() << "\n";
       if (!worker->pop_back_job()) { // stolen
 	job.stopNow();
       }
@@ -588,10 +596,14 @@ examineMoves(const char *category_name,
     examineMovesPar<P>(shared, limit, 0);
     current_value= shared->current_value;
     threshold= shared->threshold;
+    bool all_even = true;
     for (size_t i=0; i<moves.size(); i++) {
       if (EvalTraits<P>::betterThan(shared->values[i],shared->thresholds[i]))
 	higher_moves.insert(std::make_pair(shared->values[i], moves[i]));
+      if (! shared->thresholds[i] % 2)
+	all_even = false;
     }
+    assert(shared->stopped || all_even);
     if (higher_moves.empty())
     {
       for (size_t i=0; i<moves.size(); i++)
