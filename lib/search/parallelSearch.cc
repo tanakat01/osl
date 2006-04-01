@@ -72,7 +72,7 @@ void osl::search::Worker::operator()(void) {
     }
     catch (...) {
     }
-    reset();
+    resetStopJob();
   }
 }
 
@@ -214,16 +214,19 @@ ParallelSearch::waitAll() {
     {
       boost::mutex::scoped_lock lk(shared_mutex);
       for (size_t i=0;i<workers.size();i++) {
+	// sending stop signal even for sleeping workers
 	workers[i]->stopNow(&dummy);
 	while (! workers[i]->getJob(0).isNull())
 	  ;
       }
-      worker->reset();
+      worker->resetStopJob();
       n=num_actives.value();
     }
     if (n<=1) break;
     nanosleep(&t, 0);
   }
+  for (size_t i=0;i<workers.size();i++)
+    workers[i]->resetStopJob();
 }
 
 /* ------------------------------------------------------------------------- */
