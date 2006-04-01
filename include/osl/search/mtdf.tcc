@@ -519,14 +519,15 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
 			threshold_shared,limit,moves,index+1,vals,thresholds));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
-  while (moves->size()-index>1) {
+  while (moves->size()-index>0) {
     int my_current_val= *current_val_shared;
     threshold= *threshold_shared;
     if (base_t::isWinValue(P, my_current_val)){
       job.stopNow();
       return;
     }
-    worker->push_back(job);
+    if (moves->size()-index>1)
+      worker->push_back(job);
     int val;
     (*thresholds)[index]=threshold;
     bool ret=false;
@@ -549,14 +550,17 @@ examineMovesPar(boost::shared_ptr<int> current_val_shared,
 	*current_val_shared=my_current_val;
     }
     (*vals)[index]=val;
-    if (worker->pop_back_job()) { // not stolen
-      helper->setIndex(index+1);
-      helper->setFinished(false);
-      helper->setPriority(index);
-    }
-    else{ // wait for the result
-      helper->waitResult();
-      return;
+    ++index;
+    if (moves->size()-index>0) {
+      if (worker->pop_back_job()) { // not stolen
+	helper->setIndex(index+1);
+	helper->setFinished(false);
+	helper->setPriority(index);
+      }
+      else{ // wait for the result
+	helper->waitResult();
+	return;
+      }
     }
   }
 }
