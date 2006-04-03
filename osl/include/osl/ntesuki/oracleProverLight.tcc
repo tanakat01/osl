@@ -157,9 +157,16 @@ attack(const PdNtesukiRecord* record_orig,
   {
     return false;
   }
-  else if(0 == pass_left &&
-	  !move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
-	  isMember(state, move))
+  const bool move_is_check = (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
+			      isMember(state, move));
+  /* 即詰探索中は王手のみ読む */
+  if(0 == pass_left && !move_is_check)
+  {
+    return false;
+  }
+
+  /* 以前は check だったのが今は違ってしまった・その逆 */
+  if (best_move_orig->isCheck() != move_is_check)
   {
     return false;
   }
@@ -171,7 +178,9 @@ attack(const PdNtesukiRecord* record_orig,
   AttackHelper<OracleProverLight, P> helper(this,
 					    record_child_orig,
 					    pass_left);
+  TRY_DFPN;
   ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
+  CATCH_DFPN;
 
   return helper.result;
 }
@@ -254,7 +263,9 @@ defense(const PdNtesukiRecord* record_orig,
     ntesuki_assert(record_child_orig);
 
     DefenseHelper<OracleProverLight, P> helper(this, record_child_orig, pass_left);
+    TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
+    CATCH_DFPN;
     if (false == helper.result) return false;
   }
 
