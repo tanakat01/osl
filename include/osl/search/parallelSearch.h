@@ -6,6 +6,7 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/thread.hpp>
 #include <deque>
+#include <stdexcept>
 
 namespace osl
 {
@@ -15,10 +16,10 @@ namespace osl
 
     class Worker;
     class Job;
-    struct StopNow
+    struct StopNow : std::runtime_error
     {
       Job* job;
-      explicit StopNow(Job* job) :job(job) {}
+      explicit StopNow(Job*);
     };
     class JobContent
     {
