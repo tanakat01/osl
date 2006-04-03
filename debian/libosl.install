@@ -1,3 +1,4 @@
 usr/lib/libosl.so.*
+usr/lib/libosl_tcmalloc.so.*
 usr/lib/osl
 usr/share/osl
