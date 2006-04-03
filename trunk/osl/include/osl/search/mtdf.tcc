@@ -485,21 +485,21 @@ namespace osl
       boost::shared_ptr<MtdfParShared> shared;
       holder_t *checkmate_holder;
       int limit;
-      int index;
+      int index, last;
     public:
       MtdfParHelper(int priority,
 		    const boost::shared_ptr<MtdfParShared>& shared,
 		    framework_t const& f1, holder_t *holder,
-		    int limit, int index)
+		    int limit, int index, int last)
 	: JobContent(priority), f(f1), shared(shared),
 	  checkmate_holder(holder),
-	  limit(limit), index(index) {
+	  limit(limit), index(index), last(last) {
       }
       void setIndex(int newIndex) { index=newIndex;}
       void operator()(void) {
 	checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
 	f.setCheckmateSearcher(my_checkmate);
-	f.template examineMovesPar<Turn>(shared, limit, index);
+	f.template examineMovesParBlock<Turn>(shared, limit, index, last);
 	setFinished(true);
       }
     };
@@ -510,17 +510,18 @@ namespace osl
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P>
 void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
-		int limit, int index)
+examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
+		     int limit, size_t index, size_t last)
 {
-  assert(shared->moves.size()-index>0);
+  assert(last <= shared->moves.size());
+  assert(last - index > 0);
   threshold= shared->threshold;
   int my_current_value= shared->current_value;
   if (base_t::isWinValue(P,my_current_value)) {
     shared->stopped = true;
     return;
   }
-  if (shared->moves.size()-index==1) {
+  if (last - index == 1) {
     int val;
     shared->thresholds[index]=threshold;
     if (testMove<P>(*(shared->moves[index]), val, my_current_value, limit))
@@ -537,10 +538,10 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
   int priority=index;
   boost::shared_ptr<helper_t> 
     helper(new helper_t(priority, shared, *this, checkmate_holder.get(), 
-			limit, index+1));
+			limit, index+1, last));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
-  while (shared->moves.size()-index>0) {
+  while (last - index > 0) {
     int my_current_value= shared->current_value;
     threshold= shared->threshold;
     if (base_t::isWinValue(P, my_current_value)){
@@ -548,7 +549,7 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
       shared->stopped = true;
       return;
     }
-    if (shared->moves.size()-index>1)
+    if (last - index > 1)
       worker->push_back(job);
     int val;
     shared->thresholds[index]=threshold;
@@ -575,7 +576,7 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
     }
     shared->values[index]=val;
     ++index;
-    if (shared->moves.size()-index>0) {
+    if (last - index > 0) {
       if (worker->pop_back_job()) { // not stolen
 	helper->setIndex(index+1);
 	helper->setFinished(false);
@@ -588,6 +589,50 @@ examineMovesPar(const boost::shared_ptr<MtdfParShared>& shared,
     }
   }
 }
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player P>
+void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves, 
+		SearchMoveSorter<P>& lower_moves, SearchMoveSorter<P>& higher_moves) 
+{
+  boost::shared_ptr<MtdfParShared> shared
+    (new MtdfParShared(moves, base_t::winThreshold(alt(P)), current_value,
+		       threshold));
+  const int block_size = 8;
+  for (size_t first=0; first<moves.size(); first+=block_size)
+  {
+    if (base_t::isWinValue(P, current_value))
+    {
+      assert(! higher_moves.empty());
+      return;
+    }
+    const size_t last = std::min(moves.size(), first+block_size);
+    examineMovesParBlock<P>(shared, limit, first, last);
+    current_value= shared->current_value;
+    threshold= shared->threshold;
+    bool all_even = true;
+    for (size_t i=first; i<last; i++) {
+      if (EvalTraits<P>::betterThan(shared->values[i],shared->thresholds[i]))
+	higher_moves.insert(std::make_pair(shared->values[i], moves[i]));
+      if (! shared->thresholds[i] % 2)
+	all_even = false;
+    }
+    assert(shared->stopped || all_even);
+    if (higher_moves.empty())
+    {
+      for (size_t i=first; i<last; i++)
+	lower_moves.insert(std::make_pair(shared->values[i], moves[i]));
+      typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
+      assert(best != lower_moves.rend());
+      threshold = best->first - eval::delta(P);
+      threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
+      threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
+      current_value = threshold - eval::delta(P);
+    }
+  }
+}
+
 #endif
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -601,31 +646,7 @@ examineMoves(const char *category_name,
 #ifdef OSL_SMP
   if (moves.size()>1)
   {
-    boost::shared_ptr<MtdfParShared> shared
-      (new MtdfParShared(moves, base_t::winThreshold(alt(P)), current_value,
-			 threshold));
-    examineMovesPar<P>(shared, limit, 0);
-    current_value= shared->current_value;
-    threshold= shared->threshold;
-    bool all_even = true;
-    for (size_t i=0; i<moves.size(); i++) {
-      if (EvalTraits<P>::betterThan(shared->values[i],shared->thresholds[i]))
-	higher_moves.insert(std::make_pair(shared->values[i], moves[i]));
-      if (! shared->thresholds[i] % 2)
-	all_even = false;
-    }
-    assert(shared->stopped || all_even);
-    if (higher_moves.empty())
-    {
-      for (size_t i=0; i<moves.size(); i++)
-	lower_moves.insert(std::make_pair(shared->values[i], moves[i]));
-      typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
-      assert(best != lower_moves.rend());
-      threshold = best->first - eval::delta(P);
-      threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
-      threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));
-      current_value = threshold - eval::delta(P);
-    }
+    examineMovesPar<P>(current_value, limit, moves, lower_moves, higher_moves);
     return;
   }
 #endif
