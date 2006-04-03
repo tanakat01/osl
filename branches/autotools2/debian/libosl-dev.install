@@ -1,4 +1,7 @@
 usr/include/osl
 usr/lib/libosl.a
 usr/lib/libosl.la
-
+usr/lib/libosl.so
+usr/lib/libosl_tcmalloc.a
+usr/lib/libosl_tcmalloc.la
+usr/lib/libosl_tcmalloc.so
