@@ -13,6 +13,11 @@
 osl::search::ParallelSearch osl::search::parallelSearch;
 #endif
 
+osl::search::StopNow::StopNow(Job* j)
+  : std::runtime_error("StopNow"), job(j)
+{
+}
+
 osl::search::JobContent::~JobContent()
 {
 }
@@ -172,18 +177,20 @@ ParallelSearch::checkStop() {
 
 void osl::search::
 ParallelSearch::makeWorkers() {
-  boost::mutex::scoped_lock lk(shared_mutex);
-  if (waiting.value()==0) {
-    if (num_actives.value()<num_cpus) {
-      thread_count.inc();
-      incActives();
-      Worker *worker=new Worker(this);
-      addInLock(worker);
-      new boost::thread(*worker);
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+    if (waiting.value()==0) {
+      if (num_actives.value()<num_cpus) {
+	thread_count.inc();
+	incActives();
+	Worker *worker=new Worker(this);
+	addInLock(worker);
+	new boost::thread(*worker);
+      }
     }
-  }
-  else if (num_actives.value()<num_cpus) {
-    notify_one();
+    else if (num_actives.value()<num_cpus) {
+      notify_one();
+    }
   }
   checkTime();
 }
