@@ -58,8 +58,8 @@ void osl::search::JobContent::waitResult()
 
 void osl::search::JobContent::stopNow(Job* job)
 {
-  if (worker)
-    worker->stopNow(job);
+  if (worker) 
+    worker->stopNowInLock(job);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -90,8 +90,12 @@ bool osl::search::Worker::pop_back_job() {
 }
 
 void osl::search::Worker::clearJobs() {
-  boost::mutex::scoped_lock lk(parent->shared_mutex);
   job_pool->clear();
+}
+
+void osl::search::Worker::stopNow(Job *job) {
+  boost::mutex::scoped_lock lk(parent->shared_mutex);
+  stopNowInLock(job);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -215,13 +219,13 @@ ParallelSearch::waitAll() {
   Worker* worker=getWorker();
   Job dummy;
   for (;;) {
-    int n=0;
+    boost::mutex::scoped_lock lk(shared_mutex);
     for (size_t i=0;i<workers.size();i++) {
       // sending stop signal even for sleeping workers
-      workers[i]->stopNow(&dummy);
+      workers[i]->stopNowInLock(&dummy);
     }
     worker->resetStopJob();
-    n=num_actives.value();
+    const int n=num_actives.value();
 
     if (n<=1) break;
     nanosleep(&t, 0);

@@ -174,13 +174,17 @@ namespace osl
       void push_back(Job job);
       /** shared_mutex を lock する */
       bool pop_back_job();
-      /** shared_mutex を lock する */
+    private:
+      /** shared_mutex を lock した状態で呼ぶ */
       void clearJobs();
-      
-      void stopNow(Job* job) {
+    public:      
+      /** shared_mutex を lock した状態で呼ぶ */
+      void stopNowInLock(Job* job) {
 	*stop_job=job;
 	clearJobs();
       }
+      /** shared_mutex を lock する */
+      void stopNow(Job* job);
       void checkStop() {
 	if (Job* to_stop = *stop_job) {
 	  //*stop_job = 0;
