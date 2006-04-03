@@ -225,15 +225,16 @@ ParallelSearch::waitAll() {
   Worker* worker=getWorker();
   Job dummy;
   for (;;) {
-    boost::mutex::scoped_lock lk(shared_mutex);
-    for (size_t i=0;i<workers.size();i++) {
-      // sending stop signal even for sleeping workers
-      workers[i]->stopNowInLock(&dummy);
+    {
+      boost::mutex::scoped_lock lk(shared_mutex);
+      for (size_t i=0;i<workers.size();i++) {
+	// sending stop signal even for sleeping workers
+	workers[i]->stopNowInLock(&dummy);
+      }
+      worker->resetStopJob();
+      const int n=num_actives.value();
+      if (n<=1) break;
     }
-    worker->resetStopJob();
-    const int n=num_actives.value();
-
-    if (n<=1) break;
     nanosleep(&t, 0);
   }
   for (size_t i=0;i<workers.size();i++)
