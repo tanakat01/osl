@@ -156,7 +156,7 @@ namespace osl
     public:
       explicit Worker(ParallelSearch* parent,boost::thread* th=0) 
 	: parent(parent),th(th),job_pool(new JobPool()),stop_job(new Job*(0)),
-	  thread_id(-1)
+	  thread_id(static_cast<unsigned int>(-1))
       {
       }
       void operator()(void);
