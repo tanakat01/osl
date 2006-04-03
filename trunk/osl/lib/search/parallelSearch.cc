@@ -75,15 +75,30 @@ void osl::search::Worker::operator()(void) {
       Job job=parent->getJob(this);
       job();
     }
+    catch (StopNow& e) {
+      std::cerr << "ignore StopNow at root " << threadId() << " "
+		<< e.job << "\n";
+    }
     catch (std::exception& e) {
-      std::cerr << "ignored exception at root " << threadId() << "\n"
+      std::cerr << "\ncaught exception at root " << threadId() << " "
 		<< e.what() << "\n";
+      stopMaster();
     }
     catch (...)
     {
-      std::cerr << "ignored unknown exception at root " << threadId() << "\n";
+      std::cerr << "\ncaught unknown exception at root " << threadId() << "\n";
+      stopMaster();
     }
     resetStopJob();
+  }
+}
+
+void osl::search::Worker::stopMaster() {
+  std::cerr << "\a";
+  const bool success = parent->stopMaster();
+  if (! success) {
+    std::cerr << "stopMaster failed in worker " << threadId()
+	      << std::endl;
   }
 }
 
@@ -113,7 +128,7 @@ void osl::search::Worker::stopNow(Job *job) {
 
 osl::search::
 ParallelSearch::ParallelSearch() 
-  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS)
+  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0)
 {
   workers.reserve(num_cpus*8);
 }
@@ -228,6 +243,7 @@ ParallelSearch::decWaiting() {
 
 void osl::search::
 ParallelSearch::waitAll() {
+  std::cerr << "ParallelSearch::waitAll\n";
   struct timespec t = { 0, 100000 };
   Worker* worker=getWorker();
   Job dummy;
@@ -246,6 +262,19 @@ ParallelSearch::waitAll() {
   }
   for (size_t i=0;i<workers.size();i++)
     workers[i]->resetStopJob();
+}
+
+bool osl::search::
+ParallelSearch::stopMaster()
+{
+  if (! master_stop_flag.notify)
+  {
+    std::cerr << "ParallelSearch master_stop_flag is null\n";
+    return false;
+  }
+  *master_stop_flag.notify = Alarm::TIMEOUT;
+  master_stop_flag = AlarmSwitch(0);
+  return true;
 }
 
 /* ------------------------------------------------------------------------- */
