@@ -134,13 +134,20 @@ namespace osl
        * @param higher_moves threshold を上回る手のみを良い順に保存する場所
        */
       template<Player P>
-      void examineMoves(const char *categoryName, int& current_value, 
+      void examineMoves(const char *category_name, int& current_value, 
 			int limit, const SearchMoveVector& moves, 
 			SearchMoveSorter<P>& lower_moves, 
 			SearchMoveSorter<P>& higher_moves);
+#ifdef OSL_SMP
       template<Player P>
-      void examineMovesPar(const boost::shared_ptr<MtdfParShared>&,
-			   int limit, int index);
+      void examineMovesParBlock(const boost::shared_ptr<MtdfParShared>&,
+				int limit, size_t first, size_t last);
+      template<Player P>
+      void examineMovesPar(int& current_value, 
+			   int limit, const SearchMoveVector& moves, 
+			   SearchMoveSorter<P>& lower_moves, 
+			   SearchMoveSorter<P>& higher_moves);
+#endif
       /** 
        * 生成された moves を out に集める
        */
