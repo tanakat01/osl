@@ -417,27 +417,37 @@ computeBestMoveOfPlayer(int limit)
     }
   }
   all_moves.sortByValue<P>(threshold + Eval::captureValue(newPtypeO(P,PAWN))*2);
-  examineMoves<P>("uniqued moves", current_value, limit, all_moves,
-		  lower_moves, higher_moves);
-
   Move best_move;
-  if (higher_moves.empty()) // low fail
-  {
-    best_move 
-      = retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
-  } 
-  else 
-  {
-    // high fail: loop 先頭での threshold の値以上の手を複数確認
-    best_move = selectBestMoveByHigherF<P>(record_in_table, limit, 
-					   lower_moves, higher_moves);
+#ifdef OSL_SMP
+  try
+  {    
+#endif
+    examineMoves<P>("uniqued moves", current_value, limit, all_moves,
+		    lower_moves, higher_moves);
+    if (higher_moves.empty()) // low fail
+    {
+      best_move 
+	= retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
+    } 
+    else 
+    {
+      // high fail: loop 先頭での threshold の値以上の手を複数確認
+      best_move = selectBestMoveByHigherF<P>(record_in_table, limit, 
+					     lower_moves, higher_moves);
+    }
+#ifdef OSL_SMP
   }
+  catch (...)
+  {
+    parallelSearch.waitAll();
+    throw;
+  }
+  parallelSearch.waitAll();
+#endif
+
   base_t::recorder.setCheckmateCount(checkmate_searcher->totalNodeCount());
   const double consumed = timer.getConsumedInDouble();
   base_t::recorder.finishSearch(best_move, consumed,base_t::table->isVerbose());
-#ifdef OSL_SMP
-  parallelSearch.waitAll();
-#endif
   return best_move;
 }
 

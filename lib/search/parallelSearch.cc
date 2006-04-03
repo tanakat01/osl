@@ -70,7 +70,13 @@ void osl::search::Worker::operator()(void) {
       Job job=parent->getJob(this);
       job();
     }
-    catch (...) {
+    catch (std::exception& e) {
+      std::cerr << "ignored exception at root " << threadId() << "\n"
+		<< e.what() << "\n";
+    }
+    catch (...)
+    {
+      std::cerr << "ignored unknown exception at root " << threadId() << "\n";
     }
     resetStopJob();
   }
