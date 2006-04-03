@@ -2,6 +2,7 @@
 #define _PARALLEL_SEARCH_H
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/atomicCounter.h"
+#include "osl/misc/alarm.h"
 #include "osl/stl/vector.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/thread.hpp>
@@ -197,6 +198,8 @@ namespace osl
       }
       unsigned int threadId() const { return thread_id; }
       friend class ParallelSearch;
+
+      void stopMaster();
     private:
       void setThreadId(unsigned int id) { thread_id = id; }
     };
@@ -212,9 +215,10 @@ namespace osl
       vector<Worker*> workers;
       int num_cpus;
       time_t last_time;
+      AlarmSwitch master_stop_flag;
+
       void checkTime();
     public:
-
       boost::condition shared_condition;
       boost::mutex shared_mutex;
 
@@ -245,6 +249,9 @@ namespace osl
       int numCpus() const { return num_cpus; }
       void checkStop();
       void waitAll();
+
+      void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }
+      bool stopMaster();
     private:
       friend class JobContent;
       friend class DecActiveHelper;

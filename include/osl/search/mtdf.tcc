@@ -111,10 +111,24 @@ computeBestMove(int limit, const RealTime& timer)
     this->timer = RealTime(6000); // INFTY
   }
   Move best_move;
-  if (memory_tester.state().getTurn()==BLACK)
-    best_move = computeBestMoveOfPlayer<BLACK>(limit);
-  else
-    best_move = computeBestMoveOfPlayer<WHITE>(limit);
+#if OSL_SMP
+  parallelSearch.setMasterAlarm(alarmSwitch());
+  try
+  {    
+#endif
+    if (memory_tester.state().getTurn()==BLACK)
+      best_move = computeBestMoveOfPlayer<BLACK>(limit);
+    else
+      best_move = computeBestMoveOfPlayer<WHITE>(limit);
+#ifdef OSL_SMP
+  }
+  catch (...)
+  {
+    parallelSearch.waitAll();
+    throw;
+  }
+  parallelSearch.waitAll();
+#endif
   if (use_timer)
     memory_tester.resetTimeOut();
   return best_move;
@@ -418,32 +432,19 @@ computeBestMoveOfPlayer(int limit)
   }
   all_moves.sortByValue<P>(threshold + Eval::captureValue(newPtypeO(P,PAWN))*2);
   Move best_move;
-#ifdef OSL_SMP
-  try
-  {    
-#endif
-    examineMoves<P>("uniqued moves", current_value, limit, all_moves,
-		    lower_moves, higher_moves);
-    if (higher_moves.empty()) // low fail
-    {
-      best_move 
-	= retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
-    } 
-    else 
-    {
-      // high fail: loop 先頭での threshold の値以上の手を複数確認
-      best_move = selectBestMoveByHigherF<P>(record_in_table, limit, 
-					     lower_moves, higher_moves);
-    }
-#ifdef OSL_SMP
-  }
-  catch (...)
+  examineMoves<P>("uniqued moves", current_value, limit, all_moves,
+		  lower_moves, higher_moves);
+  if (higher_moves.empty()) // low fail
   {
-    parallelSearch.waitAll();
-    throw;
+    best_move 
+      = retryByLowerF<P>(record_in_table, limit, lower_moves, higher_moves);
+  } 
+  else 
+  {
+    // high fail: loop 先頭での threshold の値以上の手を複数確認
+    best_move = selectBestMoveByHigherF<P>(record_in_table, limit, 
+					   lower_moves, higher_moves);
   }
-  parallelSearch.waitAll();
-#endif
 
   base_t::recorder.setCheckmateCount(checkmate_searcher->totalNodeCount());
   const double consumed = timer.getConsumedInDouble();
