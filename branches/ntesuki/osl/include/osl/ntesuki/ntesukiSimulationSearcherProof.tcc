@@ -193,9 +193,14 @@ attackForProof(PdNtesukiRecord* record,
     result = ProofDisproof::NoCheckmate();
     RETURN;
   }
-  else if(0 == pass_left &&
-	  !move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
-	  isMember(state, move))
+  const bool move_is_check = (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
+			      isMember(state, move));
+  if (0 == pass_left && !move_is_check)
+  {
+    result = ProofDisproof::NoCheckmate();
+    RETURN;
+  }
+  if (move_is_check != best_move_orig->isCheck())
   {
     result = ProofDisproof::NoCheckmate();
     RETURN;
