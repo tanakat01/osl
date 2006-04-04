@@ -42,8 +42,8 @@ visit(const HashKey& key, int limit,
   {
     writer->showNode(key.turn(), record, limit, 
 		     LogWriter::NORMAL);
-    for (SearchMoveSet::const_iterator p=moves.begin();
-	 p!=moves.end(); ++p)
+    SearchMoveSet::const_range r(moves);
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
       assert(p->getMove().isPass() 
 	     || (key.isPlayerOfTurn(BLACK)

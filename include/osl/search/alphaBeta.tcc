@@ -366,21 +366,24 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   }
   if (move_set.size() == 1)
   {
-    best_move = move_set.begin()->moveLogProb();
+    best_move = move_set.front().moveLogProb();
     return 0;
   }
   SearchMoveVector all_moves;
-  for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
   {
-    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	::isMember(base_t::state(), p->getMove()))
-      continue; // 打歩詰
-    if ((! p->getMove().isNormal())
-	|| ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
-      continue;
-    p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
-    if (p->getLogProb() <= base_t::curLimit())
-      all_moves.push_back(&*p);
+    SearchMoveSet::range r(move_set);
+    for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
+    {
+      if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(base_t::state(), p->getMove()))
+	continue; // 打歩詰
+      if ((! p->getMove().isNormal())
+	  || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
+	continue;
+      p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
+      if (p->getLogProb() <= base_t::curLimit())
+	all_moves.push_back(&*p);
+    }
   }
   all_moves.sortByValue<P>(window.alpha()
 			   + Eval::captureValue(newPtypeO(P,PAWN)));
