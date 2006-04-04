@@ -94,9 +94,11 @@ QuiescenceRecord::dump(std::ostream& os) const
     os << " " << record::csa::show(sendoffs[i]);
   }
   os << "\n";
-  os << "moves " << moves().size();
+  os << "moves " << moves_size();
   size_t i=0;
-  for (vector<Move>::const_iterator p=moves().begin(); p!=moves().end(); ++p, ++i)
+  MoveVector moves_copy;
+  loadMoves(moves_copy);
+  for (MoveVector::const_iterator p=moves_copy.begin(); p!=moves_copy.end(); ++p, ++i)
   {
     os << " " << record::csa::show(*p);
     if (i % 8 == 7)

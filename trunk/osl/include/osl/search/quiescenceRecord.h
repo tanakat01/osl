@@ -357,10 +357,6 @@ namespace osl
       int upperBound() const { return upper_bound; }
       int lowerBound() const { return lower_bound; }
       const Move bestMove() const { return best_move; }
-      /**
-       * multi thread¤Ç¤Ï´í¸±
-       */
-      const vector<Move>& moves() const { return move_cache; }
       int moves_size() const { 
 	return move_cache.size(); 
       }

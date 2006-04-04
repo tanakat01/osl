@@ -853,7 +853,7 @@ searchMain(QuiescenceRecord *record,
 
   // TakeBack Í¥Àè
   assert(moves.empty());
-  if (((! has_record) || record->moves().empty())
+  if (((! has_record) || record->moves_size()==0)
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
