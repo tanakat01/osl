@@ -5,10 +5,11 @@ Maintainer: Daigo Moriwaki <daigo@debian.org>
 Build-Depends: @cdbs@, libstdc++6-dev (>= 3.4.4), libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.1-1), libboost-filesystem-dev (>= 1.33.1-1), ruby, doxygen, graphviz, nkf
 Standards-Version: 3.6.2
 
-Package: libosl
+Package: libosl0
 Section: libs
 Architecture: any
 Depends: ${shlibs:Depends}
+Suggests: libosl-doc
 Description: library for OpenShogiLib (OSL), a Shogi playing program
  OpenShogiLib provides an open/free source library for a Shogi playing program.
  Shogi is a Japanese board game like Chess. You can create your own Shogi program
@@ -19,7 +20,7 @@ Description: library for OpenShogiLib (OSL), a Shogi playing program
 Package: libosl-dev
 Section: libdevel
 Architecture: any
-Depends: libosl (= ${Source-Version})
+Depends: libosl0 (= ${Source-Version})
 Description: development library for OpenShogiLib (OSL), a Shogi playing program
  This is a development package that contains header files and static libraries 
  for OpenShogiLib (OSL). 
