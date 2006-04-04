@@ -216,6 +216,7 @@ namespace osl
       int num_cpus;
       time_t last_time;
       AlarmSwitch master_stop_flag;
+      bool verbose;
 
       void checkTime();
     public:
@@ -224,7 +225,8 @@ namespace osl
 
       ParallelSearch();
       ~ParallelSearch();
-      
+
+      void setVerbose(bool v=true) { verbose = v; }
       void addInLock(Worker* worker) {
 	workers.push_back(worker);
 	worker->setThreadId(workers.size()-1);

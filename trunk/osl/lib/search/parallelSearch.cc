@@ -128,7 +128,8 @@ void osl::search::Worker::stopNow(Job *job) {
 
 osl::search::
 ParallelSearch::ParallelSearch() 
-  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0)
+  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0),
+    verbose(false)
 {
   workers.reserve(num_cpus*8);
 }
@@ -136,9 +137,10 @@ ParallelSearch::ParallelSearch()
 osl::search::
 ParallelSearch::~ParallelSearch()
 {
-  std::cerr << "ParallelSearch"
-	    << " max_num_actives " << max_num_actives.value()
-	    << " workers " << workers.size() << std::endl;
+  if (verbose)
+    std::cerr << "ParallelSearch"
+	      << " max_num_actives " << max_num_actives.value()
+	      << " workers " << workers.size() << std::endl;
 }
 
 const osl::search::Job osl::search::
@@ -212,6 +214,8 @@ ParallelSearch::makeWorkers() {
 
 void osl::search::
 ParallelSearch::checkTime() {
+  if (! verbose)
+    return;
   time_t new_time=time(NULL);
   if (last_time != new_time) {
     last_time=new_time;
@@ -243,7 +247,8 @@ ParallelSearch::decWaiting() {
 
 void osl::search::
 ParallelSearch::waitAll() {
-  std::cerr << "ParallelSearch::waitAll\n";
+  if (verbose)
+    std::cerr << "ParallelSearch::waitAll\n";
   struct timespec t = { 0, 100000 };
   Worker* worker=getWorker();
   Job dummy;
