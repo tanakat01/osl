@@ -282,7 +282,7 @@ computeBestMoveOfPlayer(int limit)
     limit += 100;
   }
   if (move_set.size() == 1)
-    return move_set.begin()->getMove();
+    return move_set.front().getMove();
 
   const bool my_king_in_check
     = memory_tester.state().hasEffectBy(alt(P),memory_tester.state().template getKingPosition<P>());
@@ -413,22 +413,25 @@ computeBestMoveOfPlayer(int limit)
   }
   // すべての手を試す
   SearchMoveVector all_moves;
-  for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
   {
-    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	::isMember(memory_tester.state(), p->getMove()))
-      continue; // 打歩詰
-    if (! my_king_in_check)
-      if (p->getMove().isPass()
-	  || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
-	continue;
-
-    if (higher_moves.empty() 	// 重複させない
-	|| (p->getMove() != higher_moves.begin()->second->getMove()))
+    SearchMoveSet::range r(move_set);
+    for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
     {
-      p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
-      if (p->getMove().isNormal() && (p->getLogProb() <= limit))
-	all_moves.push_back(&*p);
+      if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(memory_tester.state(), p->getMove()))
+	continue; // 打歩詰
+      if (! my_king_in_check)
+	if (p->getMove().isPass()
+	    || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
+	  continue;
+
+      if (higher_moves.empty() 	// 重複させない
+	  || (p->getMove() != higher_moves.begin()->second->getMove()))
+      {
+	p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
+	if (p->getMove().isNormal() && (p->getLogProb() <= limit))
+	  all_moves.push_back(&*p);
+      }
     }
   }
   all_moves.sortByValue<P>(threshold + Eval::captureValue(newPtypeO(P,PAWN))*2);

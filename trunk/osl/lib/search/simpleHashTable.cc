@@ -81,8 +81,8 @@ migrate(const HashKey& root, int max_depth, int min_limit,
   copy->copyFrom(*original);
   if (max_depth > 0)
   {
-    for (SearchMoveSet::const_iterator p=copy->moves().begin();
-	 p!=copy->moves().end(); ++p)
+    SearchMoveSet::const_range r(copy->moves());
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
       const HashKey next = root.newHashWithMove(p->getMove());
       p->record = migrate(next, max_depth - 1, min_limit, out);
@@ -100,8 +100,8 @@ isConsistent() const
     {
       const HashKey& key = p->first;
       const SimpleHashRecord& record = p->second;
-      for (SearchMoveSet::const_iterator q=record.moves().begin();
-	   q!=record.moves().end(); ++q)
+      SearchMoveSet::const_range r(record.moves());
+      for (SearchMoveSet::const_iterator q=r.first; q!=r.last; ++q)
       {
 	if (q->record == 0)
 	  continue;

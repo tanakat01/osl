@@ -673,11 +673,13 @@ checkmate_done:
   {
     SearchMoveVector moves;
     assert(record->moves().isValidAll());
-    for (SearchMoveSet::const_iterator p=record->moves().begin(); 
-	 p!=record->moves().end(); ++p)
     {
-      if (p->getLogProb() <= curLimit())
-	moves.push_back(&*p);
+      SearchMoveSet::range r(record->moves());
+      for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
+      {
+	if (p->getLogProb() <= curLimit())
+	  moves.push_back(&*p);
+      }
     }
     // É¾²ÁÃÍ½ç¤ËÊÂ¤Ù¤ë
     //

@@ -271,8 +271,8 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
   Move best_move = Move::INVALID();
   for (int limit=600; limit<=1200; limit+=200)
   {
-    for (SearchMoveSet::const_iterator it=record->moves().begin();
-	 it != record->moves().end(); it++)
+    SearchMoveSet::const_range r(record->moves());
+    for (SearchMoveSet::const_iterator it=r.first; it != r.last; it++)
     {
       if (! it->record)
 	continue;
