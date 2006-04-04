@@ -1,3 +1,12 @@
+libosl (0.2.0+20060218-1) unstable; urgency=low
+
+  * Upstream CVS HEAD version.
+  * Use Common Debian Build System (CDBS).
+  * Make the package into separate packages.  
+
+ -- Daigo Moriwaki <beatles@sgtpepper.net>  Tue,  4 Apr 2006 23:35:48 +0900
+
+
 libosl (0.2.0-1) unstable; urgency=low
 
   * Initial release.

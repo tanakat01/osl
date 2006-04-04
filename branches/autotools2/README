@@ -1,0 +1,14 @@
+* How to compile
+
+First, you have to generate make files.
+  $ cd test
+  $ ./makefile_generator.rb
+  $ cd ..
+  $ aclocal -I config
+  $ autoconf -I config
+  $ automake -a
+
+Then,
+  $ ./configure
+
+ 
