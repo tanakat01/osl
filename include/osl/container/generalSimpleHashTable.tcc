@@ -14,11 +14,11 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   typedef hash_map<HashKey, Record> table_t;
   typedef typename table_t::const_iterator const_iterator;
   static const unsigned int DIVSIZE=1;
-  table_t tables[DIVSIZE];
+  CArray<table_t,DIVSIZE> tables;
 
 #ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;
-  Mutex mutex[DIVSIZE];
+  CArray<Mutex,DIVSIZE> mutex;
 #endif
 
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
