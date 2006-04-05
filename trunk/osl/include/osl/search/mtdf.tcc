@@ -622,6 +622,7 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
       if (! shared->thresholds[i] % 2)
 	all_even = false;
     }
+    memory_tester.testTimeOut();
     assert(shared->stopped || all_even);
     if (higher_moves.empty())
     {
