@@ -474,7 +474,8 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     assert(hit == NO_HIT);
     assert(max_val == base_t::minusInfty(P));
-    best_move_in_table = &record->bestMove();
+    SearchMove best_move_in_table_content = record->bestMove();
+    best_move_in_table = &best_move_in_table_content;
   }
 
   search_assert(policy.window().isConsistent(P), lastMove());
