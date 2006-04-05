@@ -226,7 +226,12 @@ namespace osl
       int lowerBound() const { return lower_bound; }
       /** º£¤Þ¤Ç¤ËµÍ¾­´ý¤ÇÃµ¤·¤¿¥Î¡¼¥É¿ô */
       int checkmateNodes() const { return checkmate_nodes; }
-      const SearchMove& bestMove() const { return best_move; }
+      SearchMove bestMove() const { 
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	return best_move; 
+      }
       SearchMoveSet& moves() { return move_cache; }
       const SearchMoveSet& moves() const { return move_cache; }
 
