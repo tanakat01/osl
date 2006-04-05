@@ -8,7 +8,6 @@
 #include <boost/thread/mutex.hpp>
 #include <boost/shared_ptr.hpp>
 #include <deque>
-#include <iostream>
 
 template <class Checkmate>
 struct osl::search::CheckmateSearcherHolder<Checkmate>::Table

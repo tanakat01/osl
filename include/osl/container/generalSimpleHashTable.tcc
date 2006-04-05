@@ -5,6 +5,7 @@
 #include "osl/stl/hash_map.h"
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
+#  include <iostream>
 #endif
 
 template <typename Record>
@@ -91,9 +92,17 @@ public:
     }
     // サイズを増やさないように探す
     Record *result = findInLock(key,i);
-    if ((result == 0) && (num_record_after_full++ == 0) && capacity)
+    if ((result == 0) && capacity)
     {
+#ifdef OSL_SMP
+      if (capacity > 10000)
+	std::cerr << "table full " << size() << " " << capacity << "\n";
+      // SMP環境では全てのthreadに投げる必要がある
       throw TableFull();
+#else
+      if (num_record_after_full++ == 0) 
+	throw TableFull();
+#endif
     }
     return result;
   }
