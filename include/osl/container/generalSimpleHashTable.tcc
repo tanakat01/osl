@@ -98,6 +98,7 @@ public:
       if (capacity > 10000)
 	std::cerr << "table full " << size() << " " << capacity << "\n";
       // SMP環境では全てのthreadに投げる必要がある
+      ++num_record_after_full;
       throw TableFull();
 #else
       if (num_record_after_full++ == 0) 
