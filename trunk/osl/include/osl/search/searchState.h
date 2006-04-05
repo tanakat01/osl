@@ -17,6 +17,7 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/alarm.h"
 #include <boost/shared_ptr.hpp>
+#include <boost/utility.hpp>
 
 namespace osl
 {
@@ -25,10 +26,13 @@ namespace osl
     /**
      * 並列探索をする場合に共有されるもの
      */
-    struct SearchStateShared
+    struct SearchStateShared : boost::noncopyable
     {
       BigramKillerMove bigram_killers;
       HistoryTable history_table;
+
+      SearchStateShared();
+      ~SearchStateShared();
     };
     /**
      * QuiescenceSearch でも必要な部分
