@@ -11,24 +11,29 @@
 template <typename Record>
 struct osl::container::GeneralSimpleHashTable<Record>::Table 
 {
-  // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
-  // usually 256 is too large.
-  BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
-  /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
-  const unsigned int capacity;
-  int num_cache_hit, num_record_after_full;
-  typedef hash_map<HashKey, Record> base_t;
+  typedef hash_map<HashKey, Record> table_t;
+  typedef typename table_t::const_iterator const_iterator;
   static const unsigned int DIVSIZE=1;
-  base_t base[DIVSIZE];
+  table_t tables[DIVSIZE];
+
 #ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;
   Mutex mutex[DIVSIZE];
 #endif
+
+  /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
+  const unsigned int capacity;
+  int num_cache_hit, num_record_after_full;
+
+  // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
+  // usually 256 is too large.
+  BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
+
   Table(unsigned int c) 
     : capacity(c), num_cache_hit(0), num_record_after_full(0)
   {
     for(size_t i=0;i<DIVSIZE;i++)
-      base[i]=base_t(c/DIVSIZE);
+      tables[i]=table_t(c/DIVSIZE);
   }
   ~Table()
   {
@@ -39,7 +44,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 #ifdef OSL_SMP
       Mutex::scoped_lock lk(mutex[i]);
 #endif
-      base[i].clear();
+      tables[i].clear();
     }
     num_cache_hit = 0;
     num_record_after_full = 0;
@@ -48,14 +53,14 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   {
     size_t ret=0;
     for(size_t i=0;i<DIVSIZE;i++)
-      ret+=base[i].size();
+      ret+=tables[i].size();
     return ret;
   }
 private:
   Record *findInLock(const HashKey& key,int i)
   {
-    typename base_t::iterator pos = base[i].find(key);
-    if (pos == base[i].end())
+    typename table_t::iterator pos = tables[i].find(key);
+    if (pos == tables[i].end())
       return 0;
 
     ++num_cache_hit;
@@ -82,11 +87,11 @@ public:
 #ifdef OSL_SMP
     Mutex::scoped_lock lk(mutex[i]);
 #endif
-    const size_t currentSize = base[i].size();
-    if (currentSize < capacity/DIVSIZE)
+    const size_t current_size = tables[i].size();
+    if (current_size < capacity/DIVSIZE)
     {
-      Record *record = &base[i].operator[](key);
-      if (currentSize == base[i].size())
+      Record *record = &tables[i].operator[](key);
+      if (current_size == tables[i].size())
 	++num_cache_hit;
       return record;
     }

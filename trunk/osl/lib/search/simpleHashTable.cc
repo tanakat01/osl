@@ -96,7 +96,8 @@ bool osl::search::SimpleHashTable::
 isConsistent() const
 {
   for(size_t i=0;i<Table::DIVSIZE;i++){
-    for (Table::base_t::const_iterator p=(*table).base[i].begin(); p!=(*table).base[i].end(); ++p)
+    for (Table::const_iterator p=table->tables[i].begin(); 
+	 p!=table->tables[i].end(); ++p)
     {
       const HashKey& key = p->first;
       const SimpleHashRecord& record = p->second;
