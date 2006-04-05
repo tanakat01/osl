@@ -8,12 +8,29 @@
 #include <iostream>
 
 osl::search::
+SearchStateShared::SearchStateShared()
+{
+#ifdef OSL_SMP_DEBUG
+  std::cerr << ">> SearchStateShared " << this << "\n";
+#endif
+}
+
+osl::search::
+SearchStateShared::~SearchStateShared()
+{
+#ifdef OSL_SMP_DEBUG
+  std::cerr << "<< SearchStateShared " << this << "\n";
+#endif
+}
+
+
+osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(&c), current_path(s.getTurn()),
-    root_depth(0), shared(new SearchStateShared()),
+    root_depth(0), 
     stop_flag(Alarm::UNAVAILABLE)
 {
-  setState(s);
+  setState(s);			// initialize shared
   assert(hasLastRecord());
 }
 osl::search::
