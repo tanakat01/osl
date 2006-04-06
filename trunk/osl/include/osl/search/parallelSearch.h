@@ -189,6 +189,9 @@ namespace osl
       bool pop_back_job();
     public:      
       void checkStop();
+      Job getCurrentJob() const{
+	return current_job;
+      }
       void setCurrentJob(Job const& job) {
 	current_job=job;
       }
@@ -208,12 +211,13 @@ namespace osl
     class SetCurrentJobLock
     {
       Worker& worker;
+      Job backup;
     public:
-      SetCurrentJobLock(Worker& w,Job const& job) :worker(w){
+      SetCurrentJobLock(Worker& w,Job const& job) :worker(w),backup(w.getCurrentJob()){
 	worker.setCurrentJob(job);
       }
       ~SetCurrentJobLock(){
-	worker.setCurrentJob(Job());
+	worker.setCurrentJob(backup);
       }
     };
 
