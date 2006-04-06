@@ -201,6 +201,8 @@ namespace osl
       void stopMaster();
     private:
       void setThreadId(unsigned int id) { thread_id = id; }
+      /** shared_mutex を lock した状態で呼ぶ */
+      void clearJobs() { job_pool->clear(); };
     };
 
     class SetCurrentJobLock
