@@ -13,7 +13,11 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 {
   typedef hash_map<HashKey, Record> table_t;
   typedef typename table_t::const_iterator const_iterator;
+#ifdef OSL_SMP
+  static const unsigned int DIVSIZE=8;
+#else
   static const unsigned int DIVSIZE=1;
+#endif
   CArray<table_t,DIVSIZE> tables;
 
 #ifdef OSL_SMP
