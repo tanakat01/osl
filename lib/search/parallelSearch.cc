@@ -125,8 +125,6 @@ bool osl::search::Worker::pop_back_job() {
 void osl::search::Worker::checkStop() {
   if (!current_job.isNull()) { // sometimes, root worker has no job
     boost::mutex::scoped_lock lk(parent->shared_mutex);
-    job_pool->clear();
-    current_job.checkStop();
   }
 }
 
@@ -291,6 +289,10 @@ ParallelSearch::waitAll() {
     {
       boost::mutex::scoped_lock lk(shared_mutex);
       stop_all=true;
+
+      for (size_t i=0;i<workers.size();i++) 
+	workers[i]->clearJobs();
+
       const int n=num_actives.value();
       if (n<=1) 
 	break;
