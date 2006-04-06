@@ -18,38 +18,46 @@ osl::search::StopNow::StopNow(Job* j)
 {
 }
 
+/* ------------------------------------------------------------------------- */
+
+osl::search::DecActiveHelper::DecActiveHelper(ParallelSearch & parallel_search)
+  : parallel_search(parallel_search){
+  parallel_search.decActives();
+}
+osl::search::DecActiveHelper::~DecActiveHelper(){
+  parallel_search.incActives();
+}
+
+osl::search::IncActiveHelper::IncActiveHelper(ParallelSearch & parallel_search)
+  : parallel_search(parallel_search){
+  parallel_search.incActives();
+}
+osl::search::IncActiveHelper::~IncActiveHelper(){
+  parallel_search.decActives();
+}
+
+osl::search::IncWaitingHelper::IncWaitingHelper(ParallelSearch & parallel_search)
+  : parallel_search(parallel_search){
+  parallel_search.incWaiting();
+}
+osl::search::IncWaitingHelper::~IncWaitingHelper(){
+  parallel_search.decWaiting();
+}
+
+osl::search::DecWaitingHelper::DecWaitingHelper(ParallelSearch & parallel_search)
+  : parallel_search(parallel_search){
+  parallel_search.decWaiting();
+}
+osl::search::DecWaitingHelper::~DecWaitingHelper(){
+  parallel_search.incWaiting();
+}
+
+/* ------------------------------------------------------------------------- */
+
 osl::search::JobContent::~JobContent()
 {
 }
 
-namespace osl
-{
-  namespace search
-  {
-    struct DecActiveHelper{
-      ParallelSearch & parallel_search;
-      explicit DecActiveHelper(ParallelSearch & parallel_search)
-	: parallel_search(parallel_search){
-	parallel_search.decActives();
-      }
-      ~DecActiveHelper(){
-	parallel_search.incActives();
-      }
-  
-    };
-    struct IncWaitingHelper{
-      ParallelSearch & parallel_search;
-      explicit IncWaitingHelper(ParallelSearch & parallel_search)
-	: parallel_search(parallel_search){
-	parallel_search.incWaiting();
-      }
-      ~IncWaitingHelper(){
-	parallel_search.decWaiting();
-      }
-  
-    };
-  }
-}
 void osl::search::JobContent::waitResult()
 {
   boost::mutex::scoped_lock lk(mutex);
