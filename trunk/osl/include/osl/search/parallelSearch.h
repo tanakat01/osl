@@ -9,6 +9,9 @@
 #include <deque>
 #include <stdexcept>
 
+/* 一つのプロセッサに作成するスレッドはたかだか1つにする */
+// #define ONE_THREAD_PER_PROC
+
 namespace osl
 {
   namespace search
@@ -19,8 +22,7 @@ namespace osl
     class Job;
     struct StopNow : std::runtime_error
     {
-      Job* job;
-      explicit StopNow(Job*);
+      StopNow();
     };
     class JobContent
     {
@@ -33,12 +35,15 @@ namespace osl
       Worker* worker;
       bool finished;
       int priority;
+      bool must_stop_now;
     public:
-      JobContent() : worker(0), finished(0), priority(DefaultPriority)
+      JobContent() : worker(0), finished(0), priority(DefaultPriority),
+		     must_stop_now(false)
       {
       }
       explicit JobContent(int priority)
-	: worker(0), finished(0), priority(priority)
+	: worker(0), finished(0), priority(priority),
+	  must_stop_now(false)
       {
 	assert(priority<NotFoundPriority);
       }
@@ -54,6 +59,7 @@ namespace osl
       }
       void setWorker(Worker* w) { worker=w; }
       const Worker *getWorker() const { return worker; }
+      void checkStop();
       void waitResult();
       int getPriority() const{
 	return priority;
@@ -61,7 +67,9 @@ namespace osl
       void setPriority(int p) {
 	priority=p;
       }
-      void stopNow(Job* job);
+      void stopNow() {
+	must_stop_now=true;
+      }
     };
     class ExitNullJobLock
     {
@@ -92,8 +100,6 @@ namespace osl
 	  (*job_content)();
 	}
 	catch (StopNow& e) {
-	  if (e.job!=this)
-	    throw e;
 	}
       }
       void setWorker(Worker* w) {
@@ -109,7 +115,10 @@ namespace osl
 	return job_content->getPriority();
       }
       void stopNow() {
-	job_content->stopNow(this);
+	job_content->stopNow();
+      }
+      void checkStop(){
+	job_content->checkStop();
       }
     };
     class JobPool
@@ -152,11 +161,11 @@ namespace osl
       ParallelSearch* parent;
       boost::thread *th;
       boost::shared_ptr<JobPool> job_pool;
-      boost::shared_ptr<Job*> stop_job;
+      Job current_job;
       unsigned int thread_id;
     public:
       explicit Worker(ParallelSearch* parent,boost::thread* th=0) 
-	: parent(parent),th(th),job_pool(new JobPool()),stop_job(new Job*(0)),
+	: parent(parent),th(th),job_pool(new JobPool()),
 	  thread_id(static_cast<unsigned int>(-1))
       {
       }
@@ -180,21 +189,15 @@ namespace osl
       /** shared_mutex を lock した状態で呼ぶ */
       void clearJobs();
     public:      
-      /** shared_mutex を lock した状態で呼ぶ */
-      void stopNowInLock(Job* job) {
-	*stop_job=job;
-	clearJobs();
-      }
-      /** shared_mutex を lock する */
-      void stopNow(Job* job);
       void checkStop() {
-	if (Job* to_stop = *stop_job) {
-	  //*stop_job = 0;
-	  throw StopNow(to_stop);
-	}
+	if (!current_job.isNull()) // sometimes, root worker has no job
+	  current_job.checkStop();
       }
-      void resetStopJob() {
-	*stop_job=0;
+      void setCurrentJob(Job const& job) {
+	current_job=job;
+      }
+      void resetCrurrentJob() {
+	current_job=Job();
       }
       unsigned int threadId() const { return thread_id; }
       friend class ParallelSearch;
@@ -202,6 +205,18 @@ namespace osl
       void stopMaster();
     private:
       void setThreadId(unsigned int id) { thread_id = id; }
+    };
+
+    class SetCurrentJobLock
+    {
+      Worker& worker;
+    public:
+      SetCurrentJobLock(Worker& w,Job const& job) :worker(w){
+	worker.setCurrentJob(job);
+      }
+      ~SetCurrentJobLock(){
+	worker.setCurrentJob(Job());
+      }
     };
 
     struct DecActiveHelper{
@@ -236,7 +251,7 @@ namespace osl
       time_t last_time;
       AlarmSwitch master_stop_flag;
       bool verbose;
-
+      bool stop_all;
       void checkTime();
     public:
       boost::condition shared_condition;
@@ -271,6 +286,7 @@ namespace osl
       }
       int numCpus() const { return num_cpus; }
       void checkStop();
+      bool stopping() const { return stop_all;}
       void waitAll();
 
       void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }

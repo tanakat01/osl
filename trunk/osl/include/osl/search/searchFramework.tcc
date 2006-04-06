@@ -371,7 +371,32 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
       helper->setPriority(curDepth()*100+index);
     }
     else{ // wait for the result
+#ifdef ONE_THREAD_PER_PROC
+      {
+	DecActiveHelper dec_lock(parallelSearch);
+	IncWaitingHelper inc_waiting_lock(parallelSearch);
+	while (!helper->isFinished()) {
+	  Job job=parallelSearch.getJobNonBlock(worker);
+	  if (!job.isNull()) {
+	    try{
+	      SetCurrentJobLock(*worker,job);
+	      IncActiveHelper inc_lock(parallelSearch);
+	      DecWaitingHelper dec_waiting_lock(parallelSearch);
+	      job();
+	    }
+	    catch (StopNow& e) {
+	      std::cerr << "catch StopNow "
+			<< &job << "\n";
+	    }
+	  }
+	  else {
+	    boost::thread::yield();
+	  }
+	}
+      }
+#else
       helper->waitResult();
+#endif
       assert(helper->isFinished());
       const int new_max_val=helper->getMaxVal();
       const bool has_result=helper->getResult();
