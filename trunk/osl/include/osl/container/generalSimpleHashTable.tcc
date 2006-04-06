@@ -190,6 +190,13 @@ numRecordAfterFull() const
   return table->num_record_after_full;
 }
 
+template <typename Record>
+int osl::container::GeneralSimpleHashTable<Record>::
+divSize() const
+{
+  return Table::DIVSIZE;
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
