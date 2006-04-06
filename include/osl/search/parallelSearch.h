@@ -185,14 +185,8 @@ namespace osl
       void push_back(Job job);
       /** shared_mutex を lock する */
       bool pop_back_job();
-    private:
-      /** shared_mutex を lock した状態で呼ぶ */
-      void clearJobs();
     public:      
-      void checkStop() {
-	if (!current_job.isNull()) // sometimes, root worker has no job
-	  current_job.checkStop();
-      }
+      void checkStop();
       void setCurrentJob(Job const& job) {
 	current_job=job;
       }

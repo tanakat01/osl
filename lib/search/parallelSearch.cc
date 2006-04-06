@@ -70,7 +70,7 @@ void osl::search::JobContent::waitResult()
 }
 
 void osl::search::JobContent::checkStop(){
-  if (must_stop_now || parallelSearch.stopping()){
+  if (must_stop_now || parallelSearch.stopping()) {
     throw StopNow();
   }
 }
@@ -122,10 +122,13 @@ bool osl::search::Worker::pop_back_job() {
   return job_pool->pop_back();
 }
 
-void osl::search::Worker::clearJobs() {
-  job_pool->clear();
+void osl::search::Worker::checkStop() {
+  if (!current_job.isNull()) { // sometimes, root worker has no job
+    boost::mutex::scoped_lock lk(parent->shared_mutex);
+    job_pool->clear();
+    current_job.checkStop();
+  }
 }
-
 
 /* ------------------------------------------------------------------------- */
 
