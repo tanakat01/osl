@@ -204,8 +204,27 @@ namespace osl
       void setThreadId(unsigned int id) { thread_id = id; }
     };
 
-    class DecActiveHelper;
-    class IncWaitingHelper;
+    struct DecActiveHelper{
+      ParallelSearch & parallel_search;
+      explicit DecActiveHelper(ParallelSearch & parallel_search);
+      ~DecActiveHelper();
+    };
+    struct IncActiveHelper{
+      ParallelSearch & parallel_search;
+      explicit IncActiveHelper(ParallelSearch & parallel_search);
+      ~IncActiveHelper();
+    };
+    struct IncWaitingHelper{
+      ParallelSearch & parallel_search;
+      explicit IncWaitingHelper(ParallelSearch & parallel_search);
+      ~IncWaitingHelper();
+    };
+    struct DecWaitingHelper{
+      ParallelSearch & parallel_search;
+      explicit DecWaitingHelper(ParallelSearch & parallel_search);
+      ~DecWaitingHelper();
+    };
+
     class ParallelSearch
     {
       AtomicCounter num_actives;
@@ -256,8 +275,10 @@ namespace osl
       bool stopMaster();
     private:
       friend class JobContent;
+      friend class IncActiveHelper;
       friend class DecActiveHelper;
       friend class IncWaitingHelper;
+      friend class DecWaitingHelper;
       void incActives();
       void decActives();
       void incWaiting();
