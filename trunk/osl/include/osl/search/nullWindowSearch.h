@@ -29,6 +29,7 @@ namespace osl
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,
 			      Probabilities> framework_t;
+      int black_lower_bound, black_upper_bound;
     protected:
       NullWindow null_window;
     public:
@@ -49,6 +50,28 @@ namespace osl
 			   int limit);
       int nullWindowSearchOfTurn(int threshold, const SearchMove& move, 
 				 int limit);
+      void setRootBounds(Player root_turn, int lower, int upper)
+      {
+	if (root_turn == BLACK) {
+	  black_lower_bound = lower;
+	  black_upper_bound = upper;
+	} else {
+	  black_lower_bound = upper;
+	  black_upper_bound = lower;
+	}
+      }
+      int rootLowerBound(Player turn) const
+      {
+	if (turn == BLACK)
+	  return black_lower_bound;
+	return black_upper_bound;
+      }
+      int rootUpperBound(Player turn) const
+      {
+	if (turn == BLACK)
+	  return black_upper_bound;
+	return black_lower_bound;
+      }
       /**
        * (private) 
        * 再探索を含め move を探索し，max_value と bestMove を(可能なら)更新する.

@@ -52,6 +52,7 @@ namespace osl
 #endif
     private:
       int threshold;
+      int lower_bound, upper_bound;
       checkmate_t *checkmate_searcher;
       tester_t memory_tester;
       RealTime timer;
