@@ -35,9 +35,9 @@ namespace osl
       boost::condition condition;
       boost::mutex mutex;
       Worker* worker;
-      bool finished;
+      volatile bool finished;
       int priority;
-      bool must_stop_now;
+      volatile bool must_stop_now;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
 		     must_stop_now(false)
@@ -71,6 +71,9 @@ namespace osl
       }
       void stopNow() {
 	must_stop_now=true;
+      }
+      bool stopping() const {
+	return must_stop_now;
       }
     };
     class ExitNullJobLock
@@ -189,7 +192,7 @@ namespace osl
       bool pop_back_job();
     public:      
       void checkStop();
-      Job getCurrentJob() const{
+      const Job getCurrentJob() const{
 	return current_job;
       }
       void setCurrentJob(Job const& job) {
@@ -253,7 +256,7 @@ namespace osl
       time_t last_time;
       AlarmSwitch master_stop_flag;
       bool verbose;
-      bool stop_all;
+      volatile bool stop_all;
       void checkTime();
     public:
       boost::condition shared_condition;
