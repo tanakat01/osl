@@ -152,29 +152,48 @@ ParallelSearch::~ParallelSearch()
 }
 
 const osl::search::Job osl::search::
+ParallelSearch::getJobInLock(Worker *w)
+{
+  int min_priority=JobContent::NotFoundPriority;
+  int min_i= -1;
+  for (size_t i=0;i<workers.size();i++) {
+    int priority=workers[i]->getPriority();
+    if (priority<min_priority) {
+      min_priority=priority;
+      min_i=i;
+    }
+  }
+  if (min_i>=0) {
+    Job ret=workers[min_i]->getJob(w);
+    assert(!ret.isNull());
+    return ret;
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlock(Worker *w)
+{
+  Job ret;
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+    ret=getJobInLock(w);
+  }
+  w->checkStop();
+  return ret;
+}
+
+const osl::search::Job osl::search::
 ParallelSearch::getJob(Worker *w)
 {
   IncWaitingHelper incWaitingHelper(parallelSearch);
   DecActiveHelper decActiveHelper(parallelSearch);
   for (;;) {
-    int minPriority=JobContent::NotFoundPriority;
-    int min_i= -1;
-    {
-      boost::mutex::scoped_lock lk(shared_mutex);
-      for (size_t i=0;i<workers.size();i++) {
-	int priority=workers[i]->getPriority();
-	if (priority<minPriority) {
-	  minPriority=priority;
-	  min_i=i;
-	}
-      }
-      if (min_i>=0) {
-	Job ret=workers[min_i]->getJob(w);
-	assert(!ret.isNull());
-	return ret;
-      }
-      shared_condition.wait(lk);
-    }
+    boost::mutex::scoped_lock lk(shared_mutex);
+    Job ret=getJobInLock(w);
+    if (!ret.isNull())
+      return ret;
+    shared_condition.wait(lk);
     w->checkStop();
   }
 }
