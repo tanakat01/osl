@@ -470,14 +470,17 @@ namespace osl
       vector<int> thresholds;
       int current_value;
       int threshold;
+      int lower_bound;
       /** true if not all moves are examined */
       bool stopped;
 
+      LightMutex mutex;
+
       MtdfParShared(const SearchMoveVector& m, int initial_values,
-		    int current_value, int threshold)
+		    int current_value, int threshold, int lb)
 	: moves(m), values(moves.size(), initial_values),
 	  thresholds(moves.size(), 0), current_value(current_value), 
-	  threshold(threshold), stopped(false)
+	  threshold(threshold), lower_bound(lb), stopped(false)
       {
       }
     };
@@ -521,8 +524,13 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
 {
   assert(last <= shared->moves.size());
   assert(last - index > 0);
-  threshold= shared->threshold;
-  int my_current_value= shared->current_value;
+  int my_current_value;
+  {
+    LightMutex::scoped_lock lk(shared->mutex);
+    threshold= shared->threshold;
+    lower_bound = shared->lower_bound;
+    my_current_value= shared->current_value;
+  }
   if (base_t::isWinValue(P,my_current_value)) {
     shared->stopped = true;
     return;
@@ -533,9 +541,15 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
     if (testMove<P>(*(shared->moves[index]), val, my_current_value, limit))
     {
       threshold = my_current_value + eval::delta(P);
-      // 本当はロックが必要だが，致命的な race conditionではない
-      if(eval::betterThan(P, threshold, shared->threshold))
-	shared->threshold=threshold;
+      {
+	LightMutex::scoped_lock lk(shared->mutex);
+	if(EvalTraits<P>::betterThan(threshold, shared->threshold))
+	  shared->threshold=threshold;
+	if(EvalTraits<P>::betterThan(my_current_value, shared->current_value))
+	  shared->current_value=my_current_value;
+	if(EvalTraits<P>::betterThan(lower_bound, shared->lower_bound))
+	  shared->lower_bound=lower_bound;
+      }
     }
     shared->values[index]=val;
     return;
@@ -548,8 +562,13 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
   while (last - index > 0) {
-    int my_current_value= shared->current_value;
-    threshold= shared->threshold;
+    int my_current_value;
+    {
+      LightMutex::scoped_lock lk(shared->mutex);
+      my_current_value= shared->current_value;
+      threshold= shared->threshold;
+      lower_bound = shared->lower_bound;
+    }
     if (base_t::isWinValue(P, my_current_value)){
       job.stopNow();
       shared->stopped = true;
@@ -574,11 +593,15 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
     if (ret)
     {
       threshold = my_current_value + eval::delta(P);
-      // 本当はロックが必要だが，致命的な race conditionではない
-      if(eval::betterThan(P, threshold, shared->threshold))
-	shared->threshold=threshold;
-      if(eval::betterThan(P, my_current_value, shared->current_value))
-	shared->current_value=my_current_value;
+      {
+	LightMutex::scoped_lock lk(shared->mutex);
+	if(EvalTraits<P>::betterThan(threshold, shared->threshold))
+	  shared->threshold=threshold;
+	if(EvalTraits<P>::betterThan(my_current_value, shared->current_value))
+	  shared->current_value=my_current_value;
+	if(EvalTraits<P>::betterThan(lower_bound, shared->lower_bound))
+	  shared->lower_bound=lower_bound;
+      }
     }
     shared->values[index]=val;
     ++index;
@@ -604,7 +627,7 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
 {
   boost::shared_ptr<MtdfParShared> shared
     (new MtdfParShared(moves, base_t::winThreshold(alt(P)), current_value,
-		       threshold));
+		       threshold, lower_bound));
   const int block_size = 8;
   for (size_t first=0; first<moves.size(); first+=block_size)
   {
@@ -617,6 +640,7 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
     examineMovesParBlock<P>(shared, limit, first, last);
     current_value= shared->current_value;
     threshold= shared->threshold;
+    lower_bound = shared->lower_bound;
     bool all_even = true;
     for (size_t i=first; i<last; i++) {
       if (EvalTraits<P>::betterThan(shared->values[i],shared->thresholds[i]))
@@ -765,7 +789,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 	 p!=lower_moves.end(); ++p)
     {
       // p->first には 上限が入っている， lower_moves は上限の高い順に並んでいる
-      if (! eval::betterThan(P, p->first, threshold))
+      if (! EvalTraits<P>::betterThan(p->first, threshold))
 	break;
       moves_maybe_beyond_f.push_back(p->second);
     }
@@ -890,7 +914,7 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
 {
   assert(P == move.getMove().player());
   assert(P == memory_tester.state().getTurn());
-  assert(eval::betterThan(P, threshold,max_value));
+  assert(EvalTraits<P>::betterThan(threshold,max_value));
   assert(threshold % 2);
   assert(! base_t::isWinValue(BLACK, threshold));
   assert(! base_t::isWinValue(WHITE, threshold));
@@ -917,10 +941,10 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
 						   limit);
   move.record = adjusted_move.record;
   
-  if (eval::betterThan(P, val,max_value))
+  if (EvalTraits<P>::betterThan(val,max_value))
   {
     max_value = val;
-    if (eval::betterThan(P, val,threshold))
+    if (EvalTraits<P>::betterThan(val,threshold))
     {
       lower_bound = EvalTraits<P>::max(val, lower_bound);
       memory_tester.setKillerMove(move.getMove());
