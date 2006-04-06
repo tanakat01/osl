@@ -236,7 +236,8 @@ setUpAttackNode(NumEffectState& state,
   }
 }
 
-
+/* !!! attacker を引数として渡す？統一すべし
+ */
 template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
@@ -283,6 +284,7 @@ setUpDefenseNode(NumEffectState& state,
     {
       setResult<P>(0, result_fixed,
 		   NULL, NULL, false);
+      /* !!! 必至では result_fixed は使ってはいけない */
       setResult<P>(1, result_fixed,
 		   NULL, NULL, false);
     }
@@ -312,7 +314,7 @@ setUpDefenseNode(NumEffectState& state,
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::defenseH(attacker,
 					  state,
-					  move_it->getMove(),
+					  move,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
@@ -841,9 +843,9 @@ movesForSimulation(int pass_left) const
 
 #ifdef GHI_WORKAROUND
 static bool
-is_loop(const osl::ntesuki::PdNtesukiRecord* record,
-	const osl::PathEncoding& path,
-	int pass_left)
+is_registered_loop(const osl::ntesuki::PdNtesukiRecord* record,
+		   const osl::PathEncoding& path,
+		   int pass_left)
 {
   typedef osl::ntesuki::PathEncodingList list_t;
   const list_t& list = record->loop_path_list[pass_left];
@@ -872,13 +874,14 @@ osl::ntesuki::PdNtesukiRecord::
 getValueWithPath(int i,
 		 const PathEncoding path) const
 {
+  if (values<P>()[i].isFinal()) return values<P>()[i];
 #ifdef GHI_WORKAROUND
-  if (is_loop(this, path, i))
+  if (is_registered_loop(this, path, i))
   {
     return ProofDisproof::LoopDetection();
   }
 #endif
-  return  values<P>()[i];
+  return values<P>()[i];
 }
 
 
@@ -888,8 +891,9 @@ osl::ntesuki::PdNtesukiRecord::
 getValueOr(int max_pass_left,
 	   const PathEncoding path) const
 {
+  if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
 #ifdef GHI_WORKAROUND
-  if (is_loop(this, path, max_pass_left))
+  if (is_registered_loop(this, path, max_pass_left))
   {
     return ProofDisproof::LoopDetection();
   }
@@ -921,8 +925,9 @@ osl::ntesuki::PdNtesukiRecord::
 getValueAnd(int max_pass_left,
 	    const PathEncoding path) const
 {
+  if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
 #ifdef GHI_WORKAROUND
-  if (is_loop(this, path, max_pass_left))
+  if (is_registered_loop(this, path, max_pass_left))
   {
     return ProofDisproof::LoopDetection();
   }

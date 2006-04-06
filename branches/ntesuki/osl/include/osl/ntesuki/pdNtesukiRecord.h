@@ -35,7 +35,7 @@ namespace osl
       /**
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
-      static const unsigned int SIZE = 2;
+      static const unsigned int SIZE = NTESUKI_LIMIT;
 
       /* Visit Lock
        */

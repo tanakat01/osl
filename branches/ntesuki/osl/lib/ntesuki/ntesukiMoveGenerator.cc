@@ -174,14 +174,28 @@ namespace osl
 	  move_it->setAttack();
 	  continue;
 	}
-	const Position from = m.from();
-#if 0
+	
+#if 1
+	//Nagai's attack move in his PhD thesis
 	if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
 					  opKingPosition))
 	{
 	  move_it->setAttack();
 	}
+	else
+	{
+	  Ptype c_ptype = m.capturePtype();
+	  if (!isBasic(c_ptype)) c_ptype = unpromote(c_ptype);
+	  if (c_ptype != PTYPE_EMPTY &&
+	      c_ptype != PAWN &&
+	      c_ptype != LANCE
+	      )
+	  {
+	    move_it->setAttack();
+	  }
+	}
 #else
+	const Position from = m.from();
 	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
 					  opKingPosition))
 	{
