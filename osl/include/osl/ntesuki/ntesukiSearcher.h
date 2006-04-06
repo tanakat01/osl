@@ -76,6 +76,8 @@ namespace osl
 
       unsigned int pass_count, pass_success_count;
       unsigned int pass_attack_count, pass_attack_success_count;
+      unsigned int sibling_defense_count, sibling_defense_success_count;
+      unsigned int sibling_attack_count, sibling_attack_success_count;
       unsigned int isshogi_defense_count, isshogi_defense_success_count;
       unsigned int isshogi_attack_count, isshogi_attack_success_count;
       unsigned int immediate_win, immediate_lose;
@@ -150,6 +152,33 @@ namespace osl
 						unsigned int disproof_limit,
 						int pass_left);
       /**
+       * 受け手番で，ある手が Success だとわかった場合，
+       * 他の手も同様に Success にならないか Simulaition で調べる.
+       * 現在 $\lambda^n$ 探索中の場合には，原則 $\lambda^(n-1)$ move の場合には調べない.
+       *
+       * e.g. 必至探索中には王手は調べない.
+       */
+      template <Player P> void simulateSiblingsSuccess(PdNtesukiRecord *record,
+						       PdNtesukiRecord *record_best,
+						       int pass_left,
+						       unsigned short distance,
+						       unsigned int& success_count,
+						       unsigned int& total_count);
+
+      /**
+       * 受け手番で，ある手が Success だとわかった場合，
+       * 他の手も同様に Success にならないか Simulaition で調べる.
+       * 現在 $\lambda^n$ 探索中の場合には，原則 $\lambda^(n-1)$ move の場合には調べない.
+       *
+       * e.g. 必至探索中には王手は調べない.
+       */
+      template <Player P> void simulateSiblingsFail(PdNtesukiRecord *record,
+						    PdNtesukiRecord *record_best,
+						    int pass_left,
+						    unsigned short distance,
+						    unsigned int& success_count,
+						    unsigned int& total_count);
+      /**
        * 受け手の局面で，詰めろがかかっているか確認する
        */
       template <Player P> bool verifyNtesuki(PdNtesukiRecord* record,
@@ -163,6 +192,7 @@ namespace osl
       template <Player P> void handleInterpose(PdNtesukiRecord *record,
 					       int distance,
 					       int pass_left);
+
     public:
       /* ======================
        * 外から呼ばれる関数

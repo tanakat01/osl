@@ -25,6 +25,8 @@ NtesukiSearcher(State& state,
     pass_disproof(50),
     pass_count(0), pass_success_count(0),
     pass_attack_count(0), pass_attack_success_count(0),
+    sibling_defense_count(0), sibling_defense_success_count(0),
+    sibling_attack_count(0), sibling_attack_success_count(0),
     isshogi_defense_count(0), isshogi_defense_success_count(0),
     isshogi_attack_count(0), isshogi_attack_success_count(0),
     immediate_win(0), immediate_lose(0),
@@ -44,10 +46,22 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << node_count
 	      << "/" << read_node_limit << "\t"
 	      << "pass(" << pass_success_count << "/" << pass_count << ")\t"
+#ifdef PASS_ON_ATTACK
 	      << "pass_a(" << pass_attack_success_count
 	      << "/" << pass_attack_count << ")\n"
-	      << "immidate(" << immediate_win << ", " << immediate_lose << ")\t"
+#endif
+	      << "immidate(" << immediate_win << ", " << immediate_lose << ")\n"
+#ifdef READ_ATTACK_BACK_LIMIT      
 	      << "attack_back(" << attack_back_count << ")\n"
+#endif
+#ifdef SIMULATE_SIBLINGS_SUCCESS
+	      << "sibling_success(" << sibling_defense_success_count
+	      << "/" << sibling_defense_count << ")\n"
+#endif
+#ifdef SIMULATE_SIBLINGS_FAIL
+	      << "sibling_fail(" << sibling_attack_success_count
+	      << "/" << sibling_attack_count << ")\n"
+#endif
 #if 0
 	      << "is_att(" << isshogi_attack_success_count
 	      << "/" << isshogi_attack_count << ")\t"

@@ -44,8 +44,8 @@ void
 osl::ntesuki::NtesukiMove::
 setCheckmateSuccess(int pass_left)
 {
-  assert(!(flags & is_success_flag<P>(pass_left)));
-  assert(!(flags & is_fail_flag<P>(pass_left)));
+  ntesuki_assert(!(flags & is_success_flag<P>(pass_left)));
+  ntesuki_assert(!(flags & is_fail_flag<P>(pass_left)));
   flags |= is_success_flag<P>(pass_left);
 };
 
@@ -60,7 +60,7 @@ template<osl::Player P>
 void osl::ntesuki::NtesukiMove::
 setCheckmateFail(int pass_left)
 {
-  assert(!(flags & is_fail_flag<P>(pass_left)));
+  ntesuki_assert(!(flags & is_fail_flag<P>(pass_left)));
   ntesuki_assert(!(flags & is_success_flag<P>(pass_left)));
   flags |= is_fail_flag<P>(pass_left);
 };
@@ -70,7 +70,7 @@ template<osl::Player P>
 bool osl::ntesuki::NtesukiMove::
 isCheckmateFail(int pass_left) const
 {
-  return 	(flags & is_fail_flag<P>(pass_left)) == is_fail_flag<P>(pass_left);
+  return (flags & is_fail_flag<P>(pass_left)) == is_fail_flag<P>(pass_left);
 }
 
 // ;;; Local Variables:

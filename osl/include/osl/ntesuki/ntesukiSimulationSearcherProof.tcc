@@ -20,12 +20,12 @@ using namespace osl::ntesuki;
 #ifndef NDEBUG
 #define RETURN \
   ntesuki_assert(result.isCheckmateSuccess() ==\
-   record->getValue<attacker>(pass_left).isCheckmateSuccess());\
+   record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());\
   ntesuki_assert(table.isConsistent<attacker>(record, state));\
-  if (record->getValue<attacker>(pass_left).proof() == 0)\
-    ntesuki_assert(record->getValue<attacker>(pass_left).disproof() > ProofDisproof::DISPROOF_LIMIT);\
-  if (record->getValue<attacker>(pass_left).disproof() == 0)\
-    ntesuki_assert(record->getValue<attacker>(pass_left).proof() > ProofDisproof::PROOF_LIMIT);\
+  if (record->getValueWithPath<attacker>(pass_left, path).proof() == 0)\
+    ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).disproof() > ProofDisproof::DISPROOF_LIMIT);\
+  if (record->getValueWithPath<attacker>(pass_left, path).disproof() == 0)\
+    ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).proof() > ProofDisproof::PROOF_LIMIT);\
   return
 #else
 #define RETURN return
@@ -126,11 +126,11 @@ attackForProof(PdNtesukiRecord* record,
   ntesuki_assert(P == state.getTurn());
 
   ntesuki_assert(record);
-  ntesuki_assert(!record->getValue<attacker>(pass_left).isFinal());
+  ntesuki_assert(!record->getValueWithPath<attacker>(pass_left, path).isFinal());
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
 
   ntesuki_assert(record_orig);
-  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  ntesuki_assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
   ntesuki_assert(record_orig->getBestMove<attacker>(pass_left));
 
   if (record->isVisited())
@@ -143,15 +143,15 @@ attackForProof(PdNtesukiRecord* record,
     TRY_DFPN;
     record->setUpAttackNode<P>(state, mg, false);
     CATCH_DFPN;
-    if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
+    if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess())
     {
       /* Immediate Checkmate */
       result = ProofDisproof::Checkmate();  
       RETURN;
     }
-    else if (record->getValue<attacker>(pass_left).isFinal())
+    else if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
     {
-      result = record->getValue<attacker>(pass_left);
+      result = record->getValueWithPath<attacker>(pass_left, path);
       return;
     }
   }
@@ -167,15 +167,18 @@ attackForProof(PdNtesukiRecord* record,
   PdNtesukiRecord::VisitLock visitLock(record);
   /* n が少ないときの結果を参照 */
   if ((pass_left > 0) && 
-      record_orig->getValue<attacker>(pass_left - 1).isCheckmateSuccess())
+      record_orig->getValueWithPath<attacker>(pass_left - 1, path)
+      .isCheckmateSuccess())
   {
-    if (record->getValue<attacker>(pass_left - 1).isCheckmateFail())
+    if (record->getValueWithPath<attacker>(pass_left - 1, path)
+	.isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();
       RETURN;
     }
     
-    ntesuki_assert(!record->getValue<attacker>(pass_left - 1).isFinal());
+    ntesuki_assert(!record->getValueWithPath<attacker>(pass_left - 1, path)
+		   .isFinal());
     PdNtesukiRecord::UnVisitLock unVisitLock(record);
 
     TRY_DFPN;
@@ -193,6 +196,7 @@ attackForProof(PdNtesukiRecord* record,
     result = ProofDisproof::NoCheckmate();
     RETURN;
   }
+
   const bool move_is_check = (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
 			      isMember(state, move));
   if (0 == pass_left && !move_is_check)
@@ -216,11 +220,8 @@ attackForProof(PdNtesukiRecord* record,
   const PdNtesukiRecord* record_child_orig = best_move_orig->getRecord();
   ntesuki_assert(record_child_orig);
 
-  if (record_child->getValue<attacker>(pass_left).isFinal())
-  {
-    result = record_child->getValue<attacker>(pass_left);
-  }
-  else
+  result = record_child->getValueWithPath<attacker>(pass_left, path);
+  if (result.isUnknown())
   {
     AttackHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							   record_child,
@@ -229,16 +230,15 @@ attackForProof(PdNtesukiRecord* record,
 							   distance + 1);
     TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
-    if (record->getValue<attacker>(pass_left).isFinal())
+    if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
     {
-      result = record->getValue<attacker>(pass_left);
+      result = record->getValueWithPath<attacker>(pass_left, path);
       RETURN;
     }
     CATCH_DFPN;
   }
 
-  if (0 == pass_left &&
-      result.isPawnDropFoul(move))
+  if (result.isPawnDropFoul(move))
   {
     result = ProofDisproof::PawnCheckmate();
     RETURN;
@@ -247,14 +247,20 @@ attackForProof(PdNtesukiRecord* record,
   {
     result = ProofDisproof::Checkmate();
     NtesukiMove* best_move = record->moves.add(move);
-    best_move->setRecord(record_child);
-    best_move->setCheckmateSuccess<attacker>(pass_left);
 
     TRY_DFPN;
+    best_move->setRecord(record_child);
+    best_move->setCheckmateSuccess<attacker>(pass_left);
     record->setResult<attacker>(pass_left, result, best_move, NULL, true);
     CATCH_DFPN;
     RETURN;
   }
+#ifdef GHI_WORKAROUND
+  else if (result == ProofDisproof::LoopDetection())
+  {
+    result = ProofDisproof::NoCheckmate();
+  }
+#endif
 
   ntesuki_assert(result.isCheckmateFail());
   RETURN;
@@ -276,7 +282,7 @@ defenseForProof(PdNtesukiRecord* record,
   ntesuki_assert(record_orig);
 
   /* 元のシナリオが間違っている */
-  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  ntesuki_assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
   if (record->isVisited())
   {
     result = ProofDisproof::LoopDetection();
@@ -300,14 +306,16 @@ defenseForProof(PdNtesukiRecord* record,
 
   /* n が少ないときの結果を参照 */
   if (pass_left > 0 &&
-      record_orig->getValue<attacker>(pass_left - 1).isCheckmateSuccess())
+      record_orig->getValueWithPath<attacker>(pass_left - 1, path)
+      .isCheckmateSuccess())
   {
-    if(record->getValue<attacker>(pass_left - 1).isCheckmateFail())
+    result = (record->getValueWithPath<attacker>(pass_left - 1, path));
+    if(result.isCheckmateFail())
     {
-      result = ProofDisproof::NoCheckmate();
       RETURN;
     }
-    ntesuki_assert(!record->getValue<attacker>(pass_left - 1).isFinal());
+    ntesuki_assert(!record->getValueWithPath<attacker>(pass_left - 1, path)
+		   .isFinal());
     PdNtesukiRecord::UnVisitLock unVisitLock(record);
 
     TRY_DFPN;
@@ -336,15 +344,16 @@ defenseForProof(PdNtesukiRecord* record,
       CATCH_DFPN;
       RETURN;
     }
-    else if (record->getValue<attacker>(pass_left).isFinal())
+    else if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
     {
-      result = record->getValue<attacker>(pass_left);
+      result = record->getValueWithPath<attacker>(pass_left, path);
       return;
     }
   }
 
   /* パスを調べる */
-  if (pass_left > 0 && !EffectUtil::isKingInCheck(P, state))
+  if (pass_left > 0 &&
+      !EffectUtil::isKingInCheck(P, state))
   {
     PdNtesukiRecord *record_pass = table.allocatePass<P>(record, distance);
     const PdNtesukiRecord *record_pass_orig = record_orig->getPass();
@@ -354,11 +363,8 @@ defenseForProof(PdNtesukiRecord* record,
       RETURN;
     }
 
-    if (record_pass->getValue<attacker>(pass_left - 1).isFinal())
-    {
-      result = record_pass->getValue<attacker>(pass_left - 1);
-    }
-    else
+    result = record_pass->getValueWithPath<attacker>(pass_left - 1, path);
+    if (!result.isFinal())
     {
       DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							      record_pass,
@@ -368,17 +374,16 @@ defenseForProof(PdNtesukiRecord* record,
       TRY_DFPN;
       ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
       CATCH_DFPN;
-      if (record->getValue<attacker>(pass_left).isFinal())
+      if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
       {
-	result = record->getValue<attacker>(pass_left);
+	result = record->getValueWithPath<attacker>(pass_left, path);
+	RETURN;
+      }
+      else if (result.isCheckmateFail())
+      {
 	RETURN;
       }
     }
-    if (result.isCheckmateFail())
-    {
-      RETURN;
-    }
-    ntesuki_assert(result.isCheckmateSuccess());
   }//pass
   
   NtesukiMoveList& moves = record->moves;
@@ -408,20 +413,24 @@ defenseForProof(PdNtesukiRecord* record,
     if(record_child->isVisited())
     {
       result = ProofDisproof::LoopDetection();
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, &move, NULL, true);
-      CATCH_DFPN;
+#ifdef GHI_WORKAROUND
+    record->loop_path_list[pass_left].push_front(path);
+    TRY_DFPN;
+    record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
+    CATCH_DFPN;
+#else
+    TRY_DFPN;
+    record->setResult<attacker>(pass_left, result, &move, NULL, true);
+    CATCH_DFPN;
+#endif
       RETURN;
     }
 
     const PdNtesukiRecord* record_child_orig = move_orig->getRecord();
     ntesuki_assert(record_child_orig);
 
-    if (record_child->getValue<attacker>(pass_left).isFinal())
-    {
-      result = record_child->getValue<attacker>(pass_left);
-    }
-    else
+    result = record_child->getValueWithPath<attacker>(pass_left, path);
+    if (result.isUnknown())
     {
       DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							      record_child,
@@ -431,9 +440,9 @@ defenseForProof(PdNtesukiRecord* record,
       TRY_DFPN;
       ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
       CATCH_DFPN;
-      if (record->getValue<attacker>(pass_left).isFinal())
+      if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
       {
-	result = record->getValue<attacker>(pass_left);
+	result = record->getValueWithPath<attacker>(pass_left, path);
 	RETURN;
       }
     }
@@ -476,18 +485,18 @@ startFromAttackProof(PdNtesukiRecord* record,
   ntesuki_assert(record);
   ntesuki_assert(record_orig);
 
-  assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
 
   if (record->needMoveGeneration<P>())
   {
     record->setUpAttackNode<P>(state, mg, false);
-    if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
+    if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess())
     {
       /* Immediate Checkmate */
       result = ProofDisproof::Checkmate();  
       return true;
     }
-    else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+    else if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();  
       return false;
@@ -507,10 +516,10 @@ startFromAttackProof(PdNtesukiRecord* record,
   {
     ++proof_success_count;
     ++light_proof_success_count;
-    assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
+    ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
     return true;
   }
-  else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+  else if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateFail())
   {
     result = ProofDisproof::NoCheckmate();  
     return false;
@@ -544,19 +553,26 @@ startFromDefenseProof(PdNtesukiRecord* record,
   const Player attacker = PlayerTraits<P>::opponent;
   ntesuki_assert(record);
   ntesuki_assert(record_orig);
+  ntesuki_assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
 
-  assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  const PdNtesukiRecord *dominator = record_orig->getDominator<attacker>(pass_left);
+  if (dominator)
+  {
+    return startFromDefenseProof<P>(record, dominator,
+				    pass_left, distance,
+				    last_to);
+  }
 
   if (record->needMoveGeneration<P>())
   {
     record->setUpAttackNode<P>(state, mg, false);
-    if (record->getValue<attacker>(pass_left).isCheckmateSuccess())
+    if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess())
     {
       /* Immediate Checkmate */
       result = ProofDisproof::Checkmate();  
       return true;
     }
-    else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+    else if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateFail())
     {
       result = ProofDisproof::NoCheckmate();  
       return false;
@@ -575,10 +591,10 @@ startFromDefenseProof(PdNtesukiRecord* record,
   {
     ++proof_success_count;
     ++light_proof_success_count;
-    assert(record->getValue<attacker>(pass_left).isCheckmateSuccess());
+    assert(record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
     return true;
   }
-  else if (record->getValue<attacker>(pass_left).isCheckmateFail())
+  else if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateFail())
   {
     result = ProofDisproof::NoCheckmate();  
     return false;

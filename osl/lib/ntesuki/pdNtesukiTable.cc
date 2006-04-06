@@ -226,6 +226,21 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
     = state.getKingPosition(state.getTurn());
   const bool under_attack
     = state.hasEffectBy(alt(state.getTurn()), defense_king_position);
+  if (!under_attack)
+  {
+    const PdNtesukiRecord *record_pass = record->getPass();
+    if (!record_pass)
+    {
+      std::cerr << "checkDefenseProof : no record after pass\n";
+      return false;
+    }
+    PdNtesukiResult pass_result = record_pass->getValue<attacker>(pass_left - 1);
+    if (!pass_result.isCheckmateSuccess())
+    {
+      std::cerr << "checkDefenseProof : record after pass is not success\n";
+      return false;
+    }
+  }
 
   if (record->getDominator<attacker>(pass_left))
   {
@@ -252,7 +267,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
       return false;
     }
   }
-
+  
   if (0 != pass_left &&
       !under_attack)
   {
@@ -519,7 +534,6 @@ isConsistent(const PdNtesukiRecord* record,
 	    std::cerr << *dominance;
 	  return false;
 	}
-      
 	if (!(record->getValueSlow(player, i).isCheckmateSuccess()))
 	{
 	  std::cerr << "best move set for " << player << " and not a checkmate\n"
@@ -564,6 +578,7 @@ isConsistent(const PdNtesukiRecord* record,
 	}
       }
 
+#ifndef GHI_WORKAROUND
       if (!(record->getValueSlow(opponent, i).isCheckmateFail()))
       {
 	std::cerr << "best move set and not a checkmate\n"
@@ -572,6 +587,7 @@ isConsistent(const PdNtesukiRecord* record,
 		  << "\n" << *record;
 	return false;
       }
+#endif
     }
   }
   
