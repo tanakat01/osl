@@ -255,6 +255,8 @@ namespace osl
 	addInLock(worker);
       }
       const Job getJob(Worker *w);
+      const Job getJobInLock(Worker *w);
+      const Job getJobNonBlock(Worker *w);
       /**
        * 現在のスレッドに相当するWorkerを返す．
        * 対応するものがない場合は，新たにallocateする．
