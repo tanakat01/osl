@@ -355,6 +355,8 @@ computeBestMoveOfPlayer(int limit)
    * lower bound だったりするので threshold を変更する時は注意 
    */
   int current_value = base_t::minusInfty(P);
+  upper_bound = base_t::minusInfty(alt(P));
+  lower_bound = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
   base_t::recorder.newCategory("table",limit);
   if (base_t::validTableMove(memory_tester.state(), best_move_in_table.moveLogProb(), limit))
@@ -708,6 +710,7 @@ retryByLowerF(SimpleHashRecord *record, int limit,
 					   threshold);
     if (base_t::table->isVerbose())
       std::cerr << "low fail " << threshold << "\n";
+    upper_bound = lower_moves.begin()->first;
     const int old_threshold = threshold;
     for (typename SearchMoveSorter<P>::const_iterator p=lower_moves.begin(); p!=lower_moves.end(); ++p)
       moves.push_back(p->second);
@@ -905,6 +908,11 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   if (history_logp < move.getLogProb())
     adjusted_move = SearchMove(MoveLogProb(move.getMove(), history_logp),
 			       move.record);
+  lower_bound = EvalTraits<P>::min(lower_bound, 
+				   Eval::captureValue(newPtypeO(alt(P),ROOK)));
+  upper_bound = EvalTraits<P>::max(upper_bound, 
+				   Eval::captureValue(newPtypeO(P,ROOK)));
+  memory_tester.setRootBounds(P, lower_bound, upper_bound);
   val = memory_tester.template nullWindowSearch<P>(threshold, adjusted_move,
 						   limit);
   move.record = adjusted_move.record;
@@ -914,6 +922,7 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
     max_value = val;
     if (eval::betterThan(P, val,threshold))
     {
+      lower_bound = EvalTraits<P>::max(val, lower_bound);
       memory_tester.setKillerMove(move.getMove());
       return true;
     }
