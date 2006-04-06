@@ -376,17 +376,26 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 	DecActiveHelper dec_lock(parallelSearch);
 	IncWaitingHelper inc_waiting_lock(parallelSearch);
 	while (!helper->isFinished()) {
-	  Job job=parallelSearch.getJobNonBlock(worker);
-	  if (!job.isNull()) {
+	  Job another_job;
+	  try
+	  {
+	    another_job=parallelSearch.getJobNonBlock(worker);
+	  }
+	  catch (StopNow&)
+	  {
+	    helper->stopNow();
+	    throw;
+	  }
+	  if (! another_job.isNull()) {
 	    try{
-	      SetCurrentJobLock(*worker,job);
+	      SetCurrentJobLock(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
 	      DecWaitingHelper dec_waiting_lock(parallelSearch);
-	      job();
+	      another_job();
 	    }
 	    catch (StopNow& e) {
 	      std::cerr << "catch StopNow "
-			<< &job << "\n";
+			<< &another_job << "\n";
 	    }
 	  }
 	  else {
