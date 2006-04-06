@@ -13,8 +13,8 @@
 osl::search::ParallelSearch osl::search::parallelSearch;
 #endif
 
-osl::search::StopNow::StopNow(Job* j)
-  : std::runtime_error("StopNow"), job(j)
+osl::search::StopNow::StopNow()
+  : std::runtime_error("StopNow")
 {
 }
 
@@ -69,10 +69,10 @@ void osl::search::JobContent::waitResult()
   parallelSearch.checkStop();
 }
 
-void osl::search::JobContent::stopNow(Job* job)
-{
-  if (worker) 
-    worker->stopNowInLock(job);
+void osl::search::JobContent::checkStop(){
+  if (must_stop_now || parallelSearch.stopping()){
+    throw StopNow();
+  }
 }
 
 /* ------------------------------------------------------------------------- */
@@ -81,11 +81,11 @@ void osl::search::Worker::operator()(void) {
   for (;;) {
     try{
       Job job=parent->getJob(this);
+      SetCurrentJobLock lock(*this,job);
       job();
     }
     catch (StopNow& e) {
-      std::cerr << "ignore StopNow at root " << threadId() << " "
-		<< e.job << "\n";
+      std::cerr << "ignore StopNow at root " << threadId() << "\n";
     }
     catch (std::exception& e) {
       std::cerr << "\ncaught exception at root " << threadId() << " "
@@ -97,7 +97,6 @@ void osl::search::Worker::operator()(void) {
       std::cerr << "\ncaught unknown exception at root " << threadId() << "\n";
       stopMaster();
     }
-    resetStopJob();
   }
 }
 
@@ -127,10 +126,6 @@ void osl::search::Worker::clearJobs() {
   job_pool->clear();
 }
 
-void osl::search::Worker::stopNow(Job *job) {
-  boost::mutex::scoped_lock lk(parent->shared_mutex);
-  stopNowInLock(job);
-}
 
 /* ------------------------------------------------------------------------- */
 
@@ -208,7 +203,7 @@ ParallelSearch::getWorker() {
       return workers[i];
   }
   Worker *worker=new Worker(this,new boost::thread());
-  workers.push_back(worker);
+  addInLock(worker);
   return worker;
 }
 
@@ -223,6 +218,17 @@ void osl::search::
 ParallelSearch::makeWorkers() {
   {
     boost::mutex::scoped_lock lk(shared_mutex);
+#ifdef ONE_THREAD_PER_PROC
+    while(workers.size()<static_cast<size_t>(num_cpus)){
+      thread_count.inc();
+      incActives();
+      Worker *worker=new Worker(this);
+      addInLock(worker);
+      new boost::thread(*worker);
+    }
+    if (waiting.value()!=0) 
+      notify_one();
+#else
     if (waiting.value()==0) {
       if (num_actives.value()<num_cpus) {
 	thread_count.inc();
@@ -235,6 +241,7 @@ ParallelSearch::makeWorkers() {
     else if (num_actives.value()<num_cpus) {
       notify_one();
     }
+#endif
   }
   checkTime();
 }
@@ -277,23 +284,17 @@ ParallelSearch::waitAll() {
   if (verbose)
     std::cerr << "ParallelSearch::waitAll\n";
   struct timespec t = { 0, 100000 };
-  Worker* worker=getWorker();
-  Job dummy;
   for (;;) {
     {
       boost::mutex::scoped_lock lk(shared_mutex);
-      for (size_t i=0;i<workers.size();i++) {
-	// sending stop signal even for sleeping workers
-	workers[i]->stopNowInLock(&dummy);
-      }
-      worker->resetStopJob();
+      stop_all=true;
       const int n=num_actives.value();
-      if (n<=1) break;
+      if (n<=1) 
+	break;
     }
     nanosleep(&t, 0);
   }
-  for (size_t i=0;i<workers.size();i++)
-    workers[i]->resetStopJob();
+  stop_all=false;
 }
 
 bool osl::search::
