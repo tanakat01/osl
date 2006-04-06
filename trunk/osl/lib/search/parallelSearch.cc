@@ -124,7 +124,7 @@ bool osl::search::Worker::pop_back_job() {
 
 void osl::search::Worker::checkStop() {
   if (!current_job.isNull()) { // sometimes, root worker has no job
-    boost::mutex::scoped_lock lk(parent->shared_mutex);
+    current_job.checkStop();
   }
 }
 
