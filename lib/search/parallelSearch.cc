@@ -170,12 +170,12 @@ ParallelSearch::getJobInLock(Worker *w)
 const osl::search::Job osl::search::
 ParallelSearch::getJobNonBlock(Worker *w)
 {
+  w->checkStop();		// may throw
   Job ret;
   {
     boost::mutex::scoped_lock lk(shared_mutex);
     ret=getJobInLock(w);
   }
-  w->checkStop();
   return ret;
 }
 
