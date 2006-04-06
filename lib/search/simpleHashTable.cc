@@ -115,6 +115,12 @@ isConsistent() const
   return true;
 }
 
+int osl::search::SimpleHashTable::
+divSize() const
+{
+  return GeneralSimpleHashTable<SimpleHashRecord>::divSize();
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
