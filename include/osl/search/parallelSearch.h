@@ -9,8 +9,10 @@
 #include <deque>
 #include <stdexcept>
 
-/* 一つのプロセッサに作成するスレッドはたかだか1つにする */
-// #define ONE_THREAD_PER_PROC
+#ifndef NOT_ONE_THREAD_PER_PROC
+/** 一つのプロセッサに作成するスレッドはたかだか1つにする */
+#  define ONE_THREAD_PER_PROC
+#endif
 
 namespace osl
 {
