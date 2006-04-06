@@ -507,14 +507,14 @@ attack(PdNtesukiRecord* record,
       {
 	ntesuki_assert(record->getValueWithPath<attacker>(pass_left,
 							  path).isCheckmateSuccess());
-	RETURN result_st;
+	RETURN(result_st);
       }
       else if (!result_st.isCheckmateFail())
       {
 	record->setResult<attacker>(pass_left, result_st,
 				    NULL, NULL, false,
 				    NULL, &state);
-	RETURN result_st;
+	RETURN(result_st);
       }
     }
     else if (!result_st.isCheckmateFail())
@@ -522,7 +522,7 @@ attack(PdNtesukiRecord* record,
       record->setResult<attacker>(pass_left, result_st,
 				  NULL, NULL, false,
 				  NULL, &state);
-      RETURN result_st;
+      RETURN(result_st);
     }
     ntesuki_assert(record->getValueWithPath<attacker>(pass_left - 1,
 						      path).isCheckmateFail());
@@ -554,7 +554,7 @@ attack(PdNtesukiRecord* record,
     }
     else if (result_imm.isCheckmateFail() && pass_left == 0)
     {
-      RETURN (result_imm);
+      RETURN(result_imm);
     }
 
     /* 攻め手がなくなる→失敗 */
@@ -566,7 +566,7 @@ attack(PdNtesukiRecord* record,
 				  NULL, NULL, false,
 				  NULL, &state);
       CATCH_DFPN;
-      RETURN (ProofDisproof::NoCheckmate());
+      RETURN(ProofDisproof::NoCheckmate());
     }
   }
   NtesukiMoveList& moves = record->moves;
@@ -599,6 +599,9 @@ attack(PdNtesukiRecord* record,
    */
 #ifdef DELAY_NOPROMOTE
   bool read_nopromote = false;
+#endif
+#ifdef SIMULATE_SIBLINGS_FAIL
+ re_search_attack:
 #endif
   for (;;)
   {
@@ -683,7 +686,7 @@ attack(PdNtesukiRecord* record,
 				    sibling_attack_success_count,
 				    sibling_attack_count);
 	    CATCH_DFPN;
-	    return ProofDisproof(1, 1);
+	    goto re_search_attack;
 	  }
 #endif
 	  continue;
@@ -1278,6 +1281,9 @@ defense(PdNtesukiRecord* record,
   bool read_check_defense = record->readCheckDefense(pass_left);
 #endif
 
+#ifdef SIMULATE_SIBLINGS_SUCCESS
+ re_search_defense:
+#endif
   for (;;)
   {
     /* min_disproof, sum_proof, selectChild を実行
@@ -1362,7 +1368,7 @@ defense(PdNtesukiRecord* record,
 	    CATCH_DFPN;
 	  }
 	  //re search as simulation is done.
-	  return ProofDisproof(1, 1);
+	  goto re_search_defense;
 #else
 	  continue;
 #endif
@@ -1742,6 +1748,7 @@ search()
 	!EffectUtil::isKingInCheck(defender, state))
     {
       if (verbose) std::cerr << "No Check" << std::endl;
+      return NtesukiNotFound;
     }
     else
     {
@@ -1760,7 +1767,7 @@ search()
   }
   else
   {
-    if (verbose) std::cerr << result << std::endl;
+    if (verbose) std::cerr << "result:\t" << result << std::endl;
     ntesuki_assert(table.isConsistent<attacker>(record, state));
     if (result.isCheckmateSuccess())
     {
@@ -1774,7 +1781,6 @@ search()
     }
   }
   
-  if (verbose) std::cerr << result << "\n";
   ntesuki_assert(result.isCheckmateFail());
   return NtesukiNotFound;
 }
@@ -1782,28 +1788,3 @@ search()
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
-
-#if 0
-BUGS
-assertion failed
-in ../include/osl/ntesuki/pdNtesukiRecord.tcc line 546
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 871
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 1129
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 789
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 1483
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 789
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 1483
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 789
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 1483
-assertion failed
-in ../include/osl/ntesuki/ntesukiSearcher.tcc line 789
-assertion failed
-#endif

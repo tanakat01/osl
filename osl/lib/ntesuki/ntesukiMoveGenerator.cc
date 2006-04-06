@@ -185,10 +185,9 @@ namespace osl
 	else
 	{
 	  Ptype c_ptype = m.capturePtype();
-	  if (!isBasic(c_ptype)) c_ptype = unpromote(c_ptype);
 	  if (c_ptype != PTYPE_EMPTY &&
-	      c_ptype != PAWN &&
-	      c_ptype != LANCE
+	      c_ptype != PPAWN && c_ptype != PAWN && 
+	      c_ptype != PLANCE && c_ptype != LANCE
 	      )
 	  {
 	    move_it->setAttack();
