@@ -77,9 +77,9 @@ void osl::search::JobContent::checkStop(){
 
 void osl::search::JobContent::stopNow() {
   must_stop_now=true;
-  if (child && ! child->stopping()) {
-    child->stopNow();
-    child.reset();	// avoid possible circular connection
+  if (boost::shared_ptr<JobContent> ptr = child.lock()) {
+    if (! ptr->stopping())
+      ptr->stopNow();
   }
 }
 
