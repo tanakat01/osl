@@ -300,7 +300,7 @@ ParallelSearch::waitAll() {
       for (size_t i=0;i<workers.size();i++) 
 	workers[i]->clearJobs();
 
-#ifdef NOT_ONE_THREAD_PER_PROC
+#ifdef ONE_THREAD_PER_PROC
       const int n=1+thread_count.value()-waiting.value();
 #else
       const int n=num_actives.value();
