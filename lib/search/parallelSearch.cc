@@ -126,6 +126,9 @@ void osl::search::Worker::checkStop() {
   if (!current_job.isNull()) { // sometimes, root worker has no job
     current_job.checkStop();
   }
+  else if (parallelSearch.stopping()) {
+    throw StopNow();
+  }
 }
 
 /* ------------------------------------------------------------------------- */
@@ -135,7 +138,11 @@ ParallelSearch::ParallelSearch()
   : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0),
     verbose(false)
 {
+#ifdef ONE_THREAD_PER_PROC
+  workers.reserve(num_cpus);
+#else
   workers.reserve(num_cpus*8);
+#endif
 }
 
 osl::search::
@@ -220,7 +227,7 @@ ParallelSearch::makeWorkers() {
   {
     boost::mutex::scoped_lock lk(shared_mutex);
 #ifdef ONE_THREAD_PER_PROC
-    while(workers.size()<static_cast<size_t>(num_cpus)){
+    while(thread_count.value()<num_cpus-1){
       thread_count.inc();
       incActives();
       Worker *worker=new Worker(this);
@@ -293,7 +300,11 @@ ParallelSearch::waitAll() {
       for (size_t i=0;i<workers.size();i++) 
 	workers[i]->clearJobs();
 
+#ifdef NOT_ONE_THREAD_PER_PROC
+      const int n=1+thread_count.value()-waiting.value();
+#else
       const int n=num_actives.value();
+#endif
       if (n<=1) 
 	break;
     }
