@@ -5,6 +5,7 @@
 #include "osl/misc/alarm.h"
 #include "osl/stl/vector.h"
 #include <boost/shared_ptr.hpp>
+#include <boost/weak_ptr.hpp>
 #include <boost/thread.hpp>
 #include <deque>
 #include <stdexcept>
@@ -38,7 +39,7 @@ namespace osl
       volatile bool finished;
       int priority;
       volatile bool must_stop_now;
-      boost::shared_ptr<JobContent> child;
+      boost::weak_ptr<JobContent> child;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
 		     must_stop_now(false)
