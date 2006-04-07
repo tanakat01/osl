@@ -332,6 +332,10 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     helper(new helper_t(priority,dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
+  {
+    Job current = worker->getCurrentJob();
+    current.setChildJob(helper);
+  }
   while (moves->size()-index>1) {
     worker->push_back(job);
     bool ret=false;

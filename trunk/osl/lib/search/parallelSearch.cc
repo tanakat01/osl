@@ -75,6 +75,14 @@ void osl::search::JobContent::checkStop(){
   }
 }
 
+void osl::search::JobContent::stopNow() {
+  must_stop_now=true;
+  if (child && ! child->stopping()) {
+    child->stopNow();
+    child.reset();	// avoid possible circular connection
+  }
+}
+
 /* ------------------------------------------------------------------------- */
 void osl::search::Worker::operator()(void) {
   th=new boost::thread();

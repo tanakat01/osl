@@ -38,6 +38,7 @@ namespace osl
       volatile bool finished;
       int priority;
       volatile bool must_stop_now;
+      boost::shared_ptr<JobContent> child;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
 		     must_stop_now(false)
@@ -69,8 +70,9 @@ namespace osl
       void setPriority(int p) {
 	priority=p;
       }
-      void stopNow() {
-	must_stop_now=true;
+      void stopNow();
+      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
+	child = new_child;
       }
       bool stopping() const {
 	return must_stop_now;
@@ -124,6 +126,10 @@ namespace osl
       }
       void checkStop(){
 	job_content->checkStop();
+      }
+      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
+	if (job_content)
+	  job_content->setChildJob(new_child);
       }
     };
     class JobPool
