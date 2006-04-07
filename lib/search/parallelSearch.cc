@@ -151,6 +151,9 @@ ParallelSearch::ParallelSearch()
 #else
   workers.reserve(num_cpus*8);
 #endif
+  Worker *self=new Worker(this, new boost::thread());
+  addInLock(self);
+  assert(self == getWorker());
 }
 
 osl::search::
