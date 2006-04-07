@@ -561,6 +561,10 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
 			limit, index+1, last));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
+  {
+    Job current = worker->getCurrentJob();
+    current.setChildJob(helper);
+  }
   while (last - index > 0) {
     int my_current_value;
     {
