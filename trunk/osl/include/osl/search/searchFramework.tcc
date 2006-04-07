@@ -374,7 +374,6 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 #ifdef ONE_THREAD_PER_PROC
       {
 	DecActiveHelper dec_lock(parallelSearch);
-	IncWaitingHelper inc_waiting_lock(parallelSearch);
 	while (!helper->isFinished()) {
 	  Job another_job;
 	  try
@@ -390,7 +389,6 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 	    try{
 	      SetCurrentJobLock(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
-	      DecWaitingHelper dec_waiting_lock(parallelSearch);
 	      another_job();
 	    }
 	    catch (StopNow& e) {

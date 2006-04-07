@@ -614,7 +614,6 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
       else{ // wait for the result
 #ifdef ONE_THREAD_PER_PROC
 	DecActiveHelper dec_lock(parallelSearch);
-	IncWaitingHelper inc_waiting_lock(parallelSearch);
 	while (!helper->isFinished()) {
 	  Job another_job;
 	  try
@@ -630,7 +629,6 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
 	    try{
 	      SetCurrentJobLock(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
-	      DecWaitingHelper dec_waiting_lock(parallelSearch);
 	      another_job();
 	    }
 	    catch (StopNow& e) {

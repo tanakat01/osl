@@ -250,7 +250,7 @@ namespace osl
       AtomicCounter num_actives;
       AtomicCounter max_num_actives;
       AtomicCounter thread_count;
-      AtomicCounter waiting;
+      AtomicCounter waiting; // Workerのトップレベルで待っているスレッド数
       vector<Worker*> workers;
       int num_cpus;
       time_t last_time;
