@@ -4,6 +4,7 @@
 #define _FIXED_CAPACITY_VECTOR_H
 
 #include "osl/misc/carray.h"
+#include <boost/cstdint.hpp>
 #include <algorithm>
 #include <cstddef>
 #include <cassert>
@@ -16,7 +17,7 @@ namespace osl
   {
   protected:
     typedef CArray<T, Capacity> array_t;
-    CArray<int, (sizeof(T[Capacity])+sizeof(int)-1)/sizeof(int)> relements;
+    CArray<int64_t, (sizeof(T[Capacity])+sizeof(int64_t)-1)/sizeof(int64_t)> relements;
     size_t index;
   private:
     const array_t &elements() const{
