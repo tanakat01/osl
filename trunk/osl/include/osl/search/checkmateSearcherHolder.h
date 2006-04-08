@@ -24,6 +24,7 @@ namespace osl
       
       Checkmate *clone(const Worker *key);
       void clear();
+      size_t totalNodeCount() const;
     };
     
   }
