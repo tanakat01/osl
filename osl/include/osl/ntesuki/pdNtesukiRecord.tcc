@@ -186,7 +186,7 @@ setUpAttackNode(NumEffectState& state,
 		   NULL, NULL, false);
       CATCH_DFPN;
       TRY_DFPN;
-      setResult<P>(1, ProofDisproof(),
+      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
 		   NULL, NULL, false);
       CATCH_DFPN;
       by_fixed<P>() = true;
@@ -284,8 +284,7 @@ setUpDefenseNode(NumEffectState& state,
     {
       setResult<P>(0, result_fixed,
 		   NULL, NULL, false);
-      /* !!! 必至では result_fixed は使ってはいけない */
-      setResult<P>(1, result_fixed,
+      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
 		   NULL, NULL, false);
     }
   }
