@@ -16,7 +16,7 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
   typedef boost::shared_ptr<Checkmate> element_t;
   typedef std::deque<element_t> base_t;
   typedef boost::mutex Mutex;
-  Mutex mutex;
+  mutable Mutex mutex;
   const Checkmate *seed;
 
   explicit Table(const Checkmate& seed)
@@ -46,6 +46,17 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
     // 別スレッド行きの方が良いか
     base_t::clear();
   }
+  size_t totalNodeCount() const
+  {
+    size_t result = seed->totalNodeCount();
+    Mutex::scoped_lock lk(mutex);
+    for (size_t i=0; i<size(); ++i) {
+      const element_t& checkmate = operator[](i);
+      if (checkmate)
+	result += checkmate->totalNodeCount();
+    }
+    return result;
+  }
 };
 
 template <class Checkmate>
@@ -74,6 +85,13 @@ void osl::search::CheckmateSearcherHolder<Checkmate>::
 clear()
 {
   table->clear();
+}
+
+template <class Checkmate>
+size_t osl::search::CheckmateSearcherHolder<Checkmate>::
+totalNodeCount() const
+{
+  return table->totalNodeCount();
 }
 
 #endif /* OSL_CHECKMATESEARCHERHOLDER_TCC */
