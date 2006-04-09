@@ -724,10 +724,14 @@ checkmate_done:
     }
     // …æ≤¡√ÕΩÁ§À ¬§Ÿ§Î
     //
+#ifdef OSL_SMP
+    moves.sortByProbability();
+#else
     const int default_value 
       = ((policy.window().alpha()+policy.window().beta())/2 
 	 + Eval::captureValue(newPtypeO(P,PAWN)));
     moves.sortByValue<P>(default_value);
+#endif
     const bool try_next
       = examineMoves<P,Policy>("recorded", moves, policy, best_move, max_val);
     if (! try_next)
