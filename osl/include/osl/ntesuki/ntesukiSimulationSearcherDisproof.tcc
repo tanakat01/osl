@@ -296,8 +296,10 @@ defenseForDisproof(PdNtesukiRecord* record,
   const Position defense_king_position
     = state.template getKingPosition<P>();
 #ifdef ITERATIVE_WIDENING
+# ifndef PN_BASED_WIDENING
   const bool under_attack
     = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
+# endif
 #else
 # ifndef NDEBUG
   const bool under_attack
