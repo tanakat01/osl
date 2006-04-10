@@ -477,7 +477,7 @@ attack(PdNtesukiRecord* record,
 	result_st.proof() < result_cur.proof())
     {
       unsigned int proof_limit_child =
-	std::min(proof_limit, result_cur.proof() + NTESUKI_READ_ONE_MOVE);
+	std::min(proof_limit, result_cur.proof() + 1);
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
 
       TRY_DFPN;      
@@ -619,6 +619,10 @@ attack(PdNtesukiRecord* record,
     bool pawn_checkmate = false;
     unsigned short min_old_child_age = SHRT_MAX;
 
+#ifdef KISHIMOTO_STEP_COST
+    int average_cost = 0;
+    int average_cost_count = 0;
+#endif
     /* 手を選ぶ
      */
     for (NtesukiMoveList::iterator move_it = moves.begin();
@@ -638,6 +642,11 @@ attack(PdNtesukiRecord* record,
 
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;
+
+#ifdef KISHIMOTO_STEP_COST
+      average_cost += proof;
+      average_cost_count++;
+#endif
 
       bool is_old = false;
       //bool is_ntesuki = false;
@@ -744,7 +753,6 @@ attack(PdNtesukiRecord* record,
 	proof_child2 = proof;
       }
     }
-
     /* 選んだ手を吟味する
      */
     if (best_move == NULL)
@@ -829,7 +837,14 @@ attack(PdNtesukiRecord* record,
 
     /* 手を試す
      */
-    proof_child = std::min(proof_limit, proof_child2 + NTESUKI_READ_ONE_MOVE);
+    
+#ifdef KISHIMOTO_STEP_COST
+    average_cost /= average_cost_count;
+    const int step_cost = std::max(average_cost, NTESUKI_READ_ONE_MOVE);
+#else
+    const int step_cost = NTESUKI_READ_ONE_MOVE;
+#endif
+    proof_child = std::min(proof_limit, proof_child2 + step_cost);
     ntesuki_assert(disproof_limit > sum_disproof);// disproof_child
     disproof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 				       disproof_limit, disproof_child) - sum_disproof;
@@ -1296,8 +1311,9 @@ defense(PdNtesukiRecord* record,
     NtesukiMove *best_move = NULL;
 
     unsigned short min_old_child_age = SHRT_MAX;
-#ifdef DELAY_CHECK_DEFENSE
-    unsigned int delayed_check_count = 0;
+#ifdef KISHIMOTO_STEP_COST
+    int average_cost = 0;
+    int average_cost_count = 0;
 #endif
 
     /* 手を選ぶ
@@ -1317,7 +1333,6 @@ defense(PdNtesukiRecord* record,
 	  !under_attack &&
 	  !read_check_defense)
       {
-	delayed_check_count++;
 	continue;
       }
 #endif
@@ -1404,6 +1419,11 @@ defense(PdNtesukiRecord* record,
       /* defense としての cost!!! */
       proof += move.c_proof;
       disproof += move.c_disproof;
+#endif
+
+#ifdef KISHIMOTO_STEP_COST
+      average_cost += disproof;
+      average_cost_count++;
 #endif
 
       if (!is_old)
@@ -1551,7 +1571,13 @@ defense(PdNtesukiRecord* record,
     ntesuki_assert(proof_limit > sum_proof);// disproof_child
     proof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
 				    proof_limit, proof_child) - sum_proof;
-    disproof_child = std::min(disproof_limit, disproof_child2 + NTESUKI_READ_ONE_MOVE);
+#ifdef KISHIMOTO_STEP_COST
+    average_cost /= average_cost_count;
+    const int step_cost = std::max(average_cost, NTESUKI_READ_ONE_MOVE);
+#else
+    const int step_cost = NTESUKI_READ_ONE_MOVE;
+#endif
+    disproof_child = std::min(disproof_limit, disproof_child2 + step_cost);
 
     /* 手を試す
      */
