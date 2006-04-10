@@ -49,6 +49,18 @@ TableStack::TableStack(const TableStack& copy)
 osl::game_playing::
 TableStack::~TableStack()
 {
+  clear();
+}
+
+void osl::game_playing::
+TableStack::clear()
+{
+  while (! stack->empty())
+  {
+    TableWithRoot *top = stack->front();
+    stack->pop_front();
+    delete top;
+  }
 }
 
 void osl::game_playing::
