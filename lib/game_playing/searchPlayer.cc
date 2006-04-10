@@ -130,20 +130,41 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   if (table_ptr.get() && table_ptr->isVerbose())
     std::cerr << "setUpTable " << ctime(&t) << std::flush;
   
+  checkmate_ptr.reset();	// release first
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
-  if (! table_ptr.get())
-    table_ptr.reset(new SimpleHashTable(config.table_size, 
-					config.table_record_limit, config.verbose));
-  else
+  if (table_ptr.get()) {
     table_ptr->clear();
+  }
+  else {
+    try 
+    {
+      table_ptr.reset(new SimpleHashTable(config.table_size, 
+					  config.table_record_limit, config.verbose));
+    }
+    catch (std::bad_alloc&)
+    {
+      enableTableStack(false);
+      std::cerr << "\atable allocation failed, try agaian" << std::endl;
+      table_ptr.reset(new SimpleHashTable(config.table_size, 
+					  config.table_record_limit, config.verbose));
+    }
+  }
   table_ptr->setVerbose(config.verbose);
   if (table_stack_ptr)
     table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
-
-  checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  try 
+  {
+    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  }
+  catch (std::bad_alloc&)
+  {
+    enableTableStack(false);
+    std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
+    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  }
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
 
@@ -189,13 +210,20 @@ SearchPlayer::pushMove(Move move)
 {
   if (table_stack_ptr)
   {
-    if (table_ptr.get() && (move == key_of_move->best_move))
+    try
     {
-      table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
+      if (table_ptr.get() && (move == key_of_move->best_move))
+      {
+	table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
+      }
+      else
+      {
+	table_stack_ptr->pushMove(move);
+      }
     }
-    else
+    catch (std::bad_alloc&)
     {
-      table_stack_ptr->pushMove(move);
+      enableTableStack(false);
     }
   }
 }
@@ -315,11 +343,18 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   const search::SearchMove *sm = record->moves().find(move.move);
   if (! sm || ! sm->record)
     return;
-  search::SearchMoveList pv;
-  TableAnalyzer::makeBestMoveList(sm->record, pv);
-  for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
+  try
   {
-    move.moves.push_back(p->getMove());
+    search::SearchMoveList pv;
+    TableAnalyzer::makeBestMoveList(sm->record, pv);
+    for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
+    {
+      move.moves.push_back(p->getMove());
+    }
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "stop fillMoveComment by bad_alloc" << std::cerr;
   }
 }
 
