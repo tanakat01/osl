@@ -512,8 +512,12 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     assert(max_val == base_t::minusInfty(P));
     const SearchMove best_move_in_table_content = record->bestMove();
     if (best_move_in_table_content.validMove()) {
+#ifdef OSL_SMP
       best_move_in_table
 	= record->moves().find(best_move_in_table_content.getMove());
+#else
+      best_move_in_table = &best_move_in_table_content;
+#endif
       assert(best_move_in_table);
     }
   }
