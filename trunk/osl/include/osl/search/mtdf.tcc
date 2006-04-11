@@ -114,20 +114,24 @@ computeBestMove(int limit, const RealTime& timer)
   Move best_move;
 #if OSL_SMP
   parallelSearch.setMasterAlarm(alarmSwitch());
+#endif
   try
   {    
-#endif
     if (memory_tester.state().getTurn()==BLACK)
       best_move = computeBestMoveOfPlayer<BLACK>(limit);
     else
       best_move = computeBestMoveOfPlayer<WHITE>(limit);
-#ifdef OSL_SMP
   }
   catch (...)
   {
+#ifdef OSL_SMP
     parallelSearch.waitAll();
+#endif
+    if (use_timer)
+      memory_tester.resetTimeOut();
     throw;
   }
+#ifdef OSL_SMP
   parallelSearch.waitAll();
 #endif
   if (use_timer)
