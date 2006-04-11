@@ -26,7 +26,6 @@ namespace osl
     {
     public:
       struct CheckmateSearcher;
-      struct NtesukiThread;
       struct Config
       {
 	int limit;

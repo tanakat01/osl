@@ -9,11 +9,6 @@
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
 
-#ifdef USE_NTESUKI
-#  include "osl/ntesuki/ntesukiSearcher.h"
-#  include "osl/ntesuki/ntesukiMoveGenerator.h"
-#endif
-
 #include <boost/scoped_ptr.hpp>
 
 struct osl::game_playing::SearchPlayer::CheckmateSearcher
@@ -30,24 +25,6 @@ struct osl::game_playing::SearchPlayer::KeyOfMove
   HashKey root;
   Move best_move;
 };
-
-#ifdef USE_NTESUKI
-struct
-osl::game_playing::SearchPlayer::NtesukiThread
-{
-  explicit NtesukiThread(Move& next_move,
-			 volatile bool *thread_finished,
-			 volatile bool *stop_flag,
-			 NumEffectState state);
-
-  void operator()();
-
-  Move& next_move;
-  volatile bool *thread_finished;
-  volatile bool *stop_flag;
-  NumEffectState state;
-};
-#endif
 
 template <class Searcher>
 osl::game_playing::ComputerPlayer* osl::game_playing::
@@ -67,15 +44,6 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
   
   const MoveStack& history = state.moveHistory();
 
-#ifdef USE_NTESUKI
-  volatile bool ntesuki_thread_finished;
-  volatile bool stop_ntesuki;
-  Move ntesuki_next_move = Move::INVALID();
-
-  NtesukiThread thread(ntesuki_next_move, &ntesuki_thread_finished,
-		       &stop_ntesuki, state.state());
-  boost::thread ntesuki_thread(thread);
-#endif
   category::BigramHistory::setupTable(state.getInitialState(),
 				      state.state(), history);
   searcher.setHistory(history);
@@ -89,6 +57,7 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   stop_flag = searcher.alarmSwitch();
+  //stop_flag = AlarmSwitch(0);
   MoveWithComment best_move;
   best_move.move 
     = searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
@@ -106,25 +75,6 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
 #endif
   key_of_move->root = state.state().getHash();
   key_of_move->best_move = best_move.move;
-#ifdef USE_NTESUKI
-  if (ntesuki_thread_finished)
-  {
-    if (ntesuki_next_move.isNormal())
-    {
-      return ntesuki_next_move;
-    }
-    else
-    {
-      //ntesuki_finished
-    }
-  }
-  else
-  {
-    //force_finish
-    stop_ntesuki = true;
-    ntesuki_thread.join();
-  }
-#endif
   if (copy_history_table)
     history_table = searcher.historyTable();
   return best_move;
