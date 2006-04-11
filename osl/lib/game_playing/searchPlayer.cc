@@ -323,60 +323,6 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   }
 }
 
-#ifdef USE_NTESUKI
-osl::game_playing::SearchPlayer::
-NtesukiThread::NtesukiThread(Move& next_move,
-	      volatile bool *thread_finished,
-	      volatile bool *stop_flag,
-	      NumEffectState state)
-  : next_move(next_move), thread_finished(thread_finished),
-    stop_flag(stop_flag), state(state)
-{
-}
-
-void osl::game_playing::SearchPlayer::
-NtesukiThread::operator()()
-{
-  std::cerr << "start ntesuki search\n";
-  *thread_finished = false;
-
-  const Player P = state.getTurn();
-  const HashKey key = osl::HashKey::calcHash(state);;
-
-  boost::scoped_ptr<osl::ntesuki::NtesukiAttackMoveGenerator>
-    gam(new osl::ntesuki::GetAttackMoves());
-  boost::scoped_ptr<osl::ntesuki::NtesukiDefenseMoveGenerator>
-    gdm(new osl::ntesuki::GetDefenseMoves());
-
-  osl::ntesuki::NtesukiSearcher
-    searcher(state, gam.get(), gdm.get(), 500000u, stop_flag, true, 2);
-   
-  try
-  {
-    int ntesuki_num = searcher.searchSlow(P, 10000000);
-    if (-1 != ntesuki_num)
-    {
-      const osl::ntesuki::PdNtesukiTable& table
-	= searcher.getTableSlow(P);
-      const osl::ntesuki::PdNtesukiRecord *record
-	= table.find(key);
-      next_move = record->getBestMove(ntesuki_num).getMove();
-    }
-  }
-  catch (ntesuki::ReadNodeLimit& e)
-  {
-  }
-  catch (ntesuki::TableFull& e)
-  {
-  }
-  catch (std::runtime_error& e)
-  {
-    std::cerr << e.what() << "\n";
-  }
-  std::cerr << "end ntesuki search\n";
-  *thread_finished = true;
-}
-#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
