@@ -45,6 +45,7 @@ namespace osl
        * @param show_elements 表示する要素の数 0 なら全部
        */
       void dump(size_t show_elements=0) const;
+      void summary(size_t show_elements=0) const;
       bool isValidAll() const;
     };
   } // namespace search

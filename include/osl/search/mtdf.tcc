@@ -846,7 +846,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     if (base_t::table->isVerbose())
     {
       std::cerr << "higher " << higher_moves.size() << "\n";
-      higher_moves.dump(3);
+      higher_moves.summary(8);
     }
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
     int best_value = p->first;
@@ -922,7 +922,7 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit,
     if (base_t::table->isVerbose())
     {
       std::cerr << "triage " << higher_moves.size() << " " << threshold << "\n";
-      higher_moves.dump(3);
+      higher_moves.summary(8);
     }
     next_jobs.insert(*p);	// 最初の手は試さずにいれる
     while (++p != higher_moves.end())
