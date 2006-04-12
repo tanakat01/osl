@@ -40,6 +40,8 @@ namespace osl
       }
 
       const MoveWithComment selectBestMove(const GameState&, int seconds, int byoyomi);
+    private:
+      void selectBestMoveCleanUp(const GameState& state);
     };
   } // game_playing
 } // osl
