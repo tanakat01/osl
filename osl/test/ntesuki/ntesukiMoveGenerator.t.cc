@@ -49,7 +49,7 @@ testGetAttackMoves()
     osl::Position lastTo = Position::STAND();
     
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL(size_t(84), moves.size());
+    CPPUNIT_ASSERT_EQUAL(size_t(85), moves.size());
   }
   {
     SimpleState state=CsaString(
@@ -72,7 +72,7 @@ testGetAttackMoves()
     osl::Position lastTo = Position::STAND();
     
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)90, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)91, moves.size());
   }
   {
     SimpleState state = CsaString(
@@ -117,7 +117,7 @@ testGetAttackMoves()
     NtesukiMoveList moves;
       
     gam.generate<BLACK>(nState, moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)85, moves.size());
+    CPPUNIT_ASSERT_EQUAL((size_t)86, moves.size());
   }
 }
 

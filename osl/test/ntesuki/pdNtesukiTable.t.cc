@@ -15,7 +15,9 @@ class PdNtesukiTableTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAllocate);
   CPPUNIT_TEST(testFind);
   CPPUNIT_TEST(testAllocateWithMove);
+#if 0
   CPPUNIT_TEST(testPass);
+#endif
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCreation();
@@ -23,7 +25,9 @@ public:
   void testAllocate();
   void testFind();
   void testAllocateWithMove();
+#if 0
   void testPass();
+#endif
 };
 
 void PdNtesukiTableTest::testCreation()
@@ -95,6 +99,7 @@ void PdNtesukiTableTest::testAllocateWithMove()
 }
 
 
+#if 0
 void PdNtesukiTableTest::testPass()
 {
   PdNtesukiTable table(100,false);
@@ -115,6 +120,7 @@ void PdNtesukiTableTest::testPass()
   CPPUNIT_ASSERT_EQUAL(2u, table.size());
   CPPUNIT_ASSERT_EQUAL(record, record_pass_pass);
 }
+#endif
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiTableTest);
 

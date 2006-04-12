@@ -46,10 +46,10 @@ static void compare_simulation(SimpleState& sstate_orig,
     mg(new movegen_t());
 
   NtesukiSearcher searcher(state_orig, mg.get(),
-			   100000, &stop_flag, !isShortTest);
+			   100000, &stop_flag, !isShortTest, ntesuki_correct + 1);
 
   const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
-  CPPUNIT_ASSERT(ntesuki_correct == ntesuki_num);
+  CPPUNIT_ASSERT_EQUAL(ntesuki_correct, ntesuki_num);
   
   NumEffectState state(sstate);
 

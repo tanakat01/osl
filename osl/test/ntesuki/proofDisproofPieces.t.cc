@@ -79,7 +79,7 @@ void ProofDisproofPieces::test_proof0tesuki0()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, !isShortTest, 1);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
@@ -318,6 +318,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
 
   PieceStand correct;
   correct.add(GOLD, 1);
+  correct.add(KNIGHT, 1);
   CPPUNIT_ASSERT_EQUAL(correct, ans);
   }
   {
@@ -380,6 +381,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   PieceStand correct;
   correct.add(SILVER, 1);
   correct.add(GOLD, 1);
+  correct.add(KNIGHT, 1);
   CPPUNIT_ASSERT_EQUAL(correct, ans);
   }
 
@@ -411,6 +413,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
 
   PieceStand correct;
   correct.add(SILVER, 1);
+  correct.add(KNIGHT, 1);
   //althogh opponent does not have any KNIGHTs,
   //we checkmate with unescapable moves
   //a gold will be captured
