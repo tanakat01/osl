@@ -191,7 +191,7 @@ namespace osl
 	{
 	  PieceStand white_stand = record->white_stand;
 	  const Move m = move.getMove();
-	  if (m.player())
+	  if (!move.isPass() && m.player())
 	  {
 	    if (m.isDrop())
 	    {
@@ -215,7 +215,7 @@ namespace osl
       {
 	PieceStand white_stand = record->white_stand;
 	const Move m = move.getMove();
-	if (m.player())
+	if (!move.isPass() && m.player())
 	{
 	  if (m.isDrop())
 	  {
@@ -229,23 +229,6 @@ namespace osl
 	return table->allocate(record->key.newHashWithMove(move.getMove()),
 			       white_stand,
 			       distance);
-      }
-
-      /**
-       * パスを allocate する. 登録する先は PdNtesukiRecord.
-       */
-      template <Player P>
-      PdNtesukiRecord *allocatePass(PdNtesukiRecord* record,
-				    signed short distance)
-      {
-	assert(record->turn() == P);
-	if (record->getPass()) return record->getPass();
-	const HashKey key_pass = record->key.newHashWithMove(Move::PASS(P));
-	PdNtesukiRecord *after_pass = table->allocate(key_pass,
-						      record->white_stand,
-						      distance + 1);
-	record->setPass(after_pass);
-	return after_pass;
       }
 
       /**

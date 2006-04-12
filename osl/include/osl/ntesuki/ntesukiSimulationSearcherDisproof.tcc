@@ -295,15 +295,15 @@ defenseForDisproof(PdNtesukiRecord* record,
 
   const Position defense_king_position
     = state.template getKingPosition<P>();
-#ifdef ITERATIVE_WIDENING
-# ifndef PN_BASED_WIDENING
+#ifndef NDEBUG
   const bool under_attack
     = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
-# endif
 #else
-# ifndef NDEBUG
+# ifdef ITERATIVE_WIDENING
+#  ifndef PN_BASED_WIDENING
   const bool under_attack
     = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
+#  endif
 # endif
 #endif
 
@@ -358,95 +358,6 @@ defenseForDisproof(PdNtesukiRecord* record,
   /* 以前の bestMove を実行
    */
   const NtesukiMove* best_move = record_orig->getBestMove<attacker>(pass_left);
-
-  /* PASS 後を調べる  */
-  if (!best_move)
-  {
-    ntesuki_assert(pass_left > 0);
-
-    const PdNtesukiRecord *record_child_orig = record_orig->getPass();
-    if (!record_child_orig)
-    {
-      /* dominance 等で駄目 */
-      result = ProofDisproof::Checkmate();
-      RETURN;
-    }
-
-    PdNtesukiRecord *record_child = table.allocatePass<P>(record, distance);
-    ntesuki_assert(record_child);
-      
-    if (record_child->isVisited())
-    {
-      TRY_DFPN;
-      result = ProofDisproof::LoopDetection();
-#ifdef GHI_WORKAROUND
-      record->loop_path_list[pass_left].push_front(path);
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
-      CATCH_DFPN;
-#else
-      record->setResult<attacker>(pass_left, result, NULL, NULL, true);
-#endif
-      CATCH_DFPN;
-      RETURN;
-    }
-    else if (!record_child_orig->getValue<attacker>(pass_left - 1)
-	     .isCheckmateFail())
-    {
-#ifndef GHI_WORKAROUND
-      ntesuki_assert(record_orig->getValue<attacker>(pass_left)
-		     == ProofDisproof::LoopDetection());
-#endif
-      result = ProofDisproof::Checkmate();
-      RETURN;
-    }
-
-    const PathEncoding path_child(path, Move::PASS(P));
-    result = record_child->getValueWithPath<attacker>(pass_left - 1, path_child);
-    if (result.isUnknown())
-    {
-      DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
-								 record_child,
-								 record_child_orig,
-								 pass_left - 1,
-								 distance + 1);
-      TRY_DFPN;
-      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
-      CATCH_DFPN;
-      if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
-      {
-	result = record->getValueWithPath<attacker>(pass_left, path);
-	RETURN;
-      }
-    }
-      
-    //成功
-#ifdef GHI_WORKAROUND
-    if (result == ProofDisproof::LoopDetection())
-    {
-      record->loop_path_list[pass_left].push_front(path);
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
-      CATCH_DFPN;
-      RETURN;
-    }
-    else 
-#endif
-      if (result.isCheckmateFail())
-    {
-      result = ProofDisproof::NoCheckmate();
-      TRY_DFPN;
-      record->setResult<attacker>(pass_left, result, NULL, NULL, true);
-      CATCH_DFPN;
-      RETURN;
-    }
-    RETURN;
-  }//pass
-
-  /* 通常の受けを調べる
-   */
-  ntesuki_assert(best_move->isNormal());
-
   const PdNtesukiRecord *record_child_orig = best_move->getRecord();
   if (!record_child_orig)
   {
@@ -493,15 +404,17 @@ defenseForDisproof(PdNtesukiRecord* record,
     RETURN;
   }
 
+  int pass_left_child = pass_left;
+  if (best_move->isPass()) --pass_left_child;
   const PathEncoding path_child(path, best_move->getMove());
-  result = record_child->getValueWithPath<attacker>(pass_left, path_child);
+  result = record_child->getValueWithPath<attacker>(pass_left_child, path_child);
 
   if (result.isUnknown())
   {
     DefenseHelperDisproof<NtesukiSimulationSearcher, P> helper(this,
 							       record_child,
 							       record_child_orig,
-							       pass_left,
+							       pass_left_child,
 							       distance + 1);
     TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, best_move->getMove(), helper);

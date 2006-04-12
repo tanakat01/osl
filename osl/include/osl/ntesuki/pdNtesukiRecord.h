@@ -151,11 +151,6 @@ namespace osl
       const PdNtesukiResult getValueOfTurn(int i) const;
       const PdNtesukiResult valueBeforeFinal() const;
 
-      /** PASS の後のノードの Record を返す. */
-      PdNtesukiRecord *getPass();
-      const PdNtesukiRecord *getPass() const;
-      void setPass(PdNtesukiRecord *record);
-
       /**
        * 登録されてる最善手を返す.
        */
@@ -272,7 +267,6 @@ namespace osl
       pdpieces_t pd_pieces_black, pd_pieces_white;
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
-      PdNtesukiRecord *after_pass;/** この局面からパスをしたときに得られる局面のレコード */
 
       bool visited;
       bool by_simulation;

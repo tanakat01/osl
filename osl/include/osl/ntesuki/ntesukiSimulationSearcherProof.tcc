@@ -351,41 +351,6 @@ defenseForProof(PdNtesukiRecord* record,
     }
   }
 
-  /* パスを調べる */
-  if (pass_left > 0 &&
-      !EffectUtil::isKingInCheck(P, state))
-  {
-    PdNtesukiRecord *record_pass = table.allocatePass<P>(record, distance);
-    const PdNtesukiRecord *record_pass_orig = record_orig->getPass();
-    if (!record_pass_orig)
-    {
-      result = ProofDisproof::NoCheckmate();
-      RETURN;
-    }
-
-    result = record_pass->getValueWithPath<attacker>(pass_left - 1, path);
-    if (!result.isFinal())
-    {
-      DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
-							      record_pass,
-							      record_pass_orig,
-							      pass_left - 1,
-							      distance + 1);
-      TRY_DFPN;
-      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
-      CATCH_DFPN;
-      if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
-      {
-	result = record->getValueWithPath<attacker>(pass_left, path);
-	RETURN;
-      }
-      else if (result.isCheckmateFail())
-      {
-	RETURN;
-      }
-    }
-  }//pass
-  
   NtesukiMoveList& moves = record->moves;
   const NtesukiMoveList& moves_orig = record_orig->movesForSimulation<attacker>(pass_left);
 
@@ -429,13 +394,16 @@ defenseForProof(PdNtesukiRecord* record,
     const PdNtesukiRecord* record_child_orig = move_orig->getRecord();
     ntesuki_assert(record_child_orig);
 
-    result = record_child->getValueWithPath<attacker>(pass_left, path);
+    int pass_left_child = pass_left;
+    if (move.isPass()) --pass_left_child;
+    const PathEncoding path_child(path, move.getMove());
+    result = record_child->getValueWithPath<attacker>(pass_left_child, path_child);
     if (result.isUnknown())
     {
       DefenseHelperProof<NtesukiSimulationSearcher, P> helper(this,
 							      record_child,
 							      record_child_orig,
-							      pass_left,
+							      pass_left_child,
 							      distance + 1);
       TRY_DFPN;
       ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
