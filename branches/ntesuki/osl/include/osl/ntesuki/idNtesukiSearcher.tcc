@@ -379,84 +379,6 @@ attack(PdNtesukiRecord* record,
   CATCH_DFPN;
 }
 
-template <Player P>
-bool osl::ntesuki::IdNtesukiSearcher::
-verifyNtesuki(PdNtesukiRecord* record,
-	      unsigned short distance,
-	      unsigned int depth,
-	      unsigned int depth_left,
-	      int pass_left)
-{
-  const Player attacker = PlayerTraits<P>::opponent;
-  ntesuki_assert(P == state.getTurn());
-  ntesuki_assert (pass_left > 0);
-
-  PdNtesukiRecord* record_pass = table.allocatePass<P>(record, distance);
-  result = record_pass->getValue<attacker>(pass_left - 1);
-
-  if (record_pass->isVisited())
-  {
-    ++blockByPass;
-    result = ProofDisproof::LoopDetection();
-    TRY_DFPN;
-    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-    CATCH_DFPN;
-    return false;
-  }
-
-  if (0 == result.proof())//詰み
-  {
-    record->setNtesuki<attacker>(pass_left);
-    return true;
-  }
-  else if (0 == result.disproof())//不詰み
-  {
-    ntesuki_assert(result.proof() >= ProofDisproof::PROOF_LIMIT);
-    TRY_DFPN;
-    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-    CATCH_DFPN;
-    return false;
-  }
-
-  if (result.proof() >= depth_left)//既に十分読んでいる
-  {
-    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-    return false;
-  }
-
-  ntesuki_assert(!result.isFinal());
-  DefenseHelper<IdNtesukiSearcher, P> helper(this, record_pass, depth, depth_left,
-					     pass_left - 1, distance + 1);
-
-  TRY_DFPN;
-  ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
-  CATCH_DFPN;
-
-  if (*stop_flag ||
-      node_count > read_node_limit)
-  {
-    return false;
-  }
-
-  result = record_pass->getValue<attacker>(pass_left - 1);
-  if (result.isCheckmateSuccess())
-  {
-    record->setNtesuki<attacker>(pass_left);
-    return true;
-  }
-  else if (result.isCheckmateFail())
-  {
-    ++blockByPass;
-    TRY_DFPN;
-    record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-    CATCH_DFPN;
-    return false;
-  }
-
-  record->setResult<attacker>(pass_left, result, NULL, NULL, false);
-  return false;
-}
-
 /* ===================
  * defense
  */
@@ -547,73 +469,6 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(!moves.empty());
   ntesuki_assert(!record->getValue<attacker>(pass_left).isFinal());
 
-  //PASS
-  if (!record->isNtesuki<attacker>(pass_left) &&
-      !under_attack)
-  {
-    TRY_DFPN;
-    if (!verifyNtesuki<P>(record, distance,
-			  depth,
-			  depth_left,
-			  pass_left))
-    {
-      RETURN;
-    }
-    CATCH_DFPN;
-
-    if (record->getValue<attacker>(pass_left).isFinal())
-    {
-      result = record->getValue<attacker>(pass_left);
-      RETURN;
-    }
-    
-    //the first time we succeeded a pass
-#ifdef PASS_SIMULATION
-    const PdNtesukiRecord* record_best = record->getPass();
-    for (NtesukiMoveList::iterator move_it = moves.begin();
-	 move_it != moves.end(); ++move_it)
-    {
-      NtesukiMove& move = *move_it;
-      PdNtesukiRecord *record_child = table.allocateWithMove(record,
-							     distance + 1,
-							     move);
-      ntesuki_assert(record_child);
-      if(record_child->getValue<attacker>(pass_left).isCheckmateFail())
-      {
-	break;
-      }
-      else if(record_child->getValue<attacker>(pass_left).isCheckmateSuccess())
-      {
-	continue;
-      }
-      bool simulation_result;
-      pass_count++;
-      CallSimulationDefense<NtesukiSimulationSearcher, P>
-	helper(simulator, record_child, record_best,
-	       pass_left, distance + 1, simulation_result);
-      TRY_DFPN;
-      ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
-      CATCH_DFPN;
-      RETURN_ON_STOP;
-
-      if (simulation_result)
-      {
-	pass_success_count++;
-	assert(record_child->getValue<attacker>(pass_left).isCheckmateSuccess());
-	move.setBySimulation();
-	move.setCheckmateSuccess<attacker>(pass_left);
-      }
-      else if (record_child->getValue<attacker>(pass_left).isCheckmateFail())
-      {
-	break;
-      }
-      else
-      {
-      }
-    }
-#endif
-  }
-
   /* 手を選ぶ
    */
   bool unknown = false;
@@ -673,6 +528,8 @@ defense(PdNtesukiRecord* record,
       result = record_child->getValue<attacker>(pass_left);
       if (!result.isFinal())
       {
+	int pass_left_child = pass_left;
+	if (move.isPass()) --pass_left_child;
 	DefenseHelper<IdNtesukiSearcher, P> helper(this,
 						   record_child,
 						   depth + 1,

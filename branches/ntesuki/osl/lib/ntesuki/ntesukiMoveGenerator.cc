@@ -160,7 +160,6 @@ namespace osl
 	  move_it->setAttack();
 	return;
       }
-      
 
       const Position opKingPosition =
 	state.getKingPosition (alt(state.getTurn()));
@@ -217,6 +216,9 @@ namespace osl
 	}
 #endif
       }//for each move in all_moves
+
+      //add pass here
+      moves.push_front(NtesukiMove(Move::PASS(P)));
     }//generate
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
 							NtesukiMoveList& moves);

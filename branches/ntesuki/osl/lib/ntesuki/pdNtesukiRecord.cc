@@ -13,7 +13,7 @@ PdNtesukiRecord(signed short distance,
 		RecordList* same_board_list)
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
-     after_pass(NULL), visited(false), by_simulation(false),
+     visited(false), by_simulation(false),
      by_fixed_black(false), by_fixed_white(false)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
@@ -163,28 +163,6 @@ osl::ntesuki::PdNtesukiRecord::
 valueBeforeFinal() const
 {
   return value_before_final;
-}
-
-osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::PdNtesukiRecord::
-getPass()
-{
-  return after_pass;
-}
-
-const osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::PdNtesukiRecord::
-getPass() const
-{
-  return after_pass;
-}
-
-void
-osl::ntesuki::PdNtesukiRecord::
-setPass(PdNtesukiRecord *record)
-{
-  assert(NULL == after_pass);
-  after_pass = record;
 }
 
 const osl::ntesuki::NtesukiMove*

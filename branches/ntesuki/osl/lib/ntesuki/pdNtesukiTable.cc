@@ -224,23 +224,6 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
   const Player attacker = P;
   const Position defense_king_position
     = state.getKingPosition(state.getTurn());
-  const bool under_attack
-    = state.hasEffectBy(alt(state.getTurn()), defense_king_position);
-  if (!under_attack)
-  {
-    const PdNtesukiRecord *record_pass = record->getPass();
-    if (!record_pass)
-    {
-      std::cerr << "checkDefenseProof : no record after pass\n";
-      return false;
-    }
-    PdNtesukiResult pass_result = record_pass->getValue<attacker>(pass_left - 1);
-    if (!pass_result.isCheckmateSuccess())
-    {
-      std::cerr << "checkDefenseProof : record after pass is not success\n";
-      return false;
-    }
-  }
 
   if (record->getDominator<attacker>(pass_left))
   {
@@ -268,17 +251,6 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
     }
   }
   
-  if (0 != pass_left &&
-      !under_attack)
-  {
-    if (record->getPass() == NULL ||
-	!record->getPass()->template getValue<attacker>(pass_left - 1).isCheckmateSuccess())
-    {
-      std::cerr << "pass not checked\n"
-		<< *record;
-      return false;
-    }
-  }
   return true;
 }
 
@@ -324,29 +296,13 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
    */
   if (NULL == m)
   {
-    if (NULL == record->getPass())
-    {
-      std::cerr << "no best move set?\nattacker:"
-		<< attacker << "\npass_left: "
-		<< pass_left << "\n"
-		<< *record
-		<< "no move after pass recorded\n";
-      return false;
-    }
-    else if (pass_left > 0 &&
-	     !record->getPass()->template getValue<attacker>(pass_left - 1).isCheckmateFail())
-    {
-      std::cerr << "no best move set?\nattacker:"
-		<< attacker << "\npass_left: "
-		<< pass_left << "\n"
-		<< *record
-		<< "record after pass:\n"
-		<< *record->getPass();
-      return false;
-    }
-    return true;
-  }//pass
-
+    std::cerr << "no best move set?\nattacker:"
+	      << attacker << "\npass_left: "
+	      << pass_left << "\n"
+	      << *record
+	      << "no move after pass recorded\n";
+    return false;
+  }
   const HashKey key_child = key.newHashWithMove(m->getMove());
   const PdNtesukiRecord* record_child = table->find(key_child);
 
@@ -367,6 +323,7 @@ checkDefenseDisproof(const osl::ntesuki::PdNtesukiTable* table,
        !record_child->getValue<attacker>(pass_left_child).isCheckmateFail()))
   {
     std::cerr << "checkDefenseDisproof : record_child\n";
+    std::cerr << pass_left_child << "\n";
     dump_error(key, record, key_child, record_child, *m, pass_left);
     return false;
   }

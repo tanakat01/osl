@@ -193,17 +193,24 @@ setUpAttackNode(NumEffectState& state,
     }
   }
 #endif
+  
+  if (!generate_move) return;
 
   /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
    */
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
+  const Player O = PlayerTraits<P>::opponent;
   if (!under_attack)
   {
-    const Player O = PlayerTraits<P>::opponent;
     values<O>()[0] = ProofDisproof::NoCheckmate();
   }
-  
-  if (!generate_move) return;
+  else
+  {
+    for (size_t i = 0; i < SIZE; ++i)
+    {
+      setNtesuki<O>(i);
+    }
+  }
 
   //generate moves
   mg->generateSlow(P, state, moves);
@@ -211,11 +218,16 @@ setUpAttackNode(NumEffectState& state,
        move_it != moves.end(); move_it++)
   {
     const Move move = move_it->getMove();
+    if (move_it->isPass())
+    {
+      move_it->setHEstimates(1, 1);
+      move_it->setCEstimates(0, 0);
+      continue;
+    }
 
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::attackH(P, state, move,
 					 proof, disproof);
-    
     move_it->setHEstimates(proof, disproof);
 #ifdef NTESUKI_COST_NON_CHECK
     if (!move_it->isCheck()) move_it->setCEstimates(NTESUKI_COST_NON_CHECK,
@@ -293,10 +305,17 @@ setUpDefenseNode(NumEffectState& state,
   /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
    */
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
+  const Player O = PlayerTraits<P>::opponent;
   if (!under_attack)
   {
-    const Player O = PlayerTraits<P>::opponent;
     values<O>()[0] = ProofDisproof::NoCheckmate();
+  }
+  else
+  {
+    for (size_t i = 0; i < SIZE; ++i)
+    {
+      setNtesuki<O>(i);
+    }
   }
   
   mg->generateSlow(P, state, moves);
@@ -309,6 +328,13 @@ setUpDefenseNode(NumEffectState& state,
        move_it != moves.end(); move_it++)
   {
     const Move move = move_it->getMove();
+
+    if (move_it->isPass())
+    {
+      move_it->setHEstimates(1, 1);
+      move_it->setCEstimates(0, 0);
+      continue;
+    }
 
     unsigned int proof, disproof;
     checkmate::LibertyEstimator::defenseH(attacker,
@@ -453,18 +479,17 @@ setProofPieces(int pass_left,
      */
     proof_pieces = *ps;
   }
-  else if (P != turn() &&
-	   pass_left > 0 &&
-	   after_pass &&
-	   after_pass->getValue<P>(pass_left - 1).isCheckmateFail())
-  {
-    /* Pass
-     */
-    proof_pieces =after_pass->getPDPieces<P>(pass_left - 1);
-  }
   else if (best_move)
   {
-    proof_pieces = calcProofPiecesOr<P>(pass_left, best_move, state);
+    if (best_move->isPass())
+    {
+      const PdNtesukiRecord *record_pass = best_move->getRecord();
+      proof_pieces = record_pass->getPDPieces<P>(pass_left - 1);
+    }
+    else
+    {
+      proof_pieces = calcProofPiecesOr<P>(pass_left, best_move, state);
+    }
   }
   else
   {
@@ -511,33 +536,31 @@ setDisproofPieces(int pass_left,
      */
     disproof_pieces = *ps;
   }
-  else if (P != turn() &&
-	   pass_left > 0 &&
-	   after_pass &&
-	   (after_pass->getValue<P>(pass_left - 1).isCheckmateFail() ||
-	    after_pass->isVisited()))
-  {
-    /* Pass
-     */
-    disproof_pieces =after_pass->getPDPieces<P>(pass_left - 1);
-  }
   else if (m)
   {
-    /* set_disproof_tree_OR
-     */
-    ntesuki_assert(turn() != P);
-
-    const PdNtesukiRecord* record_child = m->getRecord();
-    ntesuki_assert(record_child);
-    disproof_pieces = record_child->getPDPieces<P>(pass_left);
-
-    if (m->isDrop())
+    if (m->isPass())
     {
-      disproof_pieces.add(m->ptype());
+      const PdNtesukiRecord *record_pass = m->getRecord();
+      disproof_pieces = record_pass->getPDPieces<P>(pass_left - 1);
     }
-    else if (m->getMove().capturePtype() != PTYPE_EMPTY)
+    else
     {
-      disproof_pieces.trySub(unpromote(m->getMove().capturePtype()));
+      /* set_disproof_tree_OR
+       */
+      ntesuki_assert(turn() != P);
+
+      const PdNtesukiRecord* record_child = m->getRecord();
+      ntesuki_assert(record_child);
+      disproof_pieces = record_child->getPDPieces<P>(pass_left);
+
+      if (m->isDrop())
+      {
+	disproof_pieces.add(m->ptype());
+      }
+      else if (m->getMove().capturePtype() != PTYPE_EMPTY)
+      {
+	disproof_pieces.trySub(unpromote(m->getMove().capturePtype()));
+      }
     }
   }
   else
@@ -552,7 +575,11 @@ setDisproofPieces(int pass_left,
       const PdNtesukiRecord* record_child = move_it->getRecord();
       if (!record_child)
       {
-	ntesuki_assert(0 == pass_left &&
+	ntesuki_assert(move_it->isPass() ||
+#ifdef READ_ATTACK_MOVES_ONLY
+		       !move_it->isAttack() ||
+#endif
+		       0 == pass_left &&
 		       (!move_it->isCheck() || move_it->isNoPromote()));
 	continue;
       }
@@ -968,7 +995,7 @@ void
 osl::ntesuki::PdNtesukiRecord::
 setNtesuki(int pass_left)
 {
-  assert(false == is_ntesuki<P>()[pass_left]);
+  ntesuki_assert(false == is_ntesuki<P>()[pass_left]);
   is_ntesuki<P>()[pass_left] = true;
 }
 

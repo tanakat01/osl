@@ -52,7 +52,6 @@ namespace osl
       
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
-      //AttackBackOraclePool attackBackOraclePool;
       
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
@@ -138,20 +137,6 @@ namespace osl
       };
 
       /**
-       * 受け手の反撃に関する OraclePool を Populate する
-       */
-      //template <Player P> void populateAttackBackOraclePool(int);
-
-      /**
-       * 遅い攻めを除く
-       */
-      template <Player P> void removeSlowAttack(PdNtesukiRecord* record,
-						const PdNtesukiRecord* oracle,
-						unsigned short distance,
-						unsigned int proof_limit,
-						unsigned int disproof_limit,
-						int pass_left);
-      /**
        * 受け手番で，ある手が Success だとわかった場合，
        * 他の手も同様に Success にならないか Simulaition で調べる.
        * 現在 $\lambda^n$ 探索中の場合には，原則 $\lambda^(n-1)$ move の場合には調べない.
@@ -178,14 +163,6 @@ namespace osl
 						    unsigned short distance,
 						    unsigned int& success_count,
 						    unsigned int& total_count);
-      /**
-       * 受け手の局面で，詰めろがかかっているか確認する
-       */
-      template <Player P> bool verifyNtesuki(PdNtesukiRecord* record,
-					     unsigned short distance,
-					     unsigned int proof_limit,
-					     unsigned int disproof_limit,
-					     int pass_left);
       /**
        * 無駄合候補が本当に無駄合が調べる
        */

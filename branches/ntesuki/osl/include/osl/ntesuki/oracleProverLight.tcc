@@ -222,23 +222,6 @@ defense(const PdNtesukiRecord* record_orig,
   mg->generateSlow(P, state, moves);
   if (moves.empty()) return true;
 
-  /* PASS を調べる */
-  if (!EffectUtil::isKingInCheck(P, state) &&
-      pass_left > 0)
-  {
-    const PdNtesukiRecord *record_pass_orig = record_orig->getPass();
-    if (!record_pass_orig) return false;
-
-    DefenseHelper<OracleProverLight, P> helper(this,
-					       record_pass_orig,
-					       pass_left);
-    TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, Move::PASS(P), helper);
-    CATCH_DFPN;
-
-    if (false == helper.result) return false;
-  }//PASS
-
   /* 受ける手の実行 */
   const NtesukiMoveList& moves_orig = record_orig->movesForSimulation<attacker>(pass_left);
 
@@ -262,7 +245,9 @@ defense(const PdNtesukiRecord* record_orig,
     const PdNtesukiRecord* record_child_orig = move_orig->getRecord();
     ntesuki_assert(record_child_orig);
 
-    DefenseHelper<OracleProverLight, P> helper(this, record_child_orig, pass_left);
+    int pass_left_child = pass_left;
+    if (move.isPass()) --pass_left_child;
+    DefenseHelper<OracleProverLight, P> helper(this, record_child_orig, pass_left_child);
     TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
     CATCH_DFPN;
