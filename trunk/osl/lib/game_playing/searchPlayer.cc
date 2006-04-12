@@ -203,6 +203,8 @@ void osl::game_playing::
 SearchPlayer::setVerbose(bool v)
 {
   config.verbose = v;
+  if (table_ptr)
+    table_ptr->setVerbose(v);
 }
 
 void osl::game_playing::

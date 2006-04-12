@@ -180,7 +180,7 @@ pushMove(Move m)
     if (speculative_thread0->predicted_move != m)
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
-      if (speculative_search_allowed)
+      if (speculative_search_allowed && max_threads > 0)
       {
 	time_t now = time(0);
 	std::cerr << "stop thread0 " << ctime(&now);
@@ -191,7 +191,7 @@ pushMove(Move m)
     if (speculative_thread1->predicted_move != m)
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
-      if (speculative_search_allowed)
+      if (speculative_search_allowed && max_threads > 1)
       {
 	time_t now = time(0);
 	std::cerr << "stop thread1 " << ctime(&now);
@@ -244,6 +244,7 @@ selectBestMove(const GameState& state, int seconds, int byoyomi)
     std::cerr << "match " << ctime(&start_time);
     std::cerr << "wait for " << ctime(&stop_time);
 #endif
+    match->player->setVerbose(main_player->getConfig().verbose);
     while (true)
     {
       if (match->thread_finished)
