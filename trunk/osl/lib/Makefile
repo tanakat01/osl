@@ -90,7 +90,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
 	searchMoveSet.o threatmateState.o dualThreatmateState.o \
-	recordStack.o searchState.o historyTable.o \
+	recordStack.o searchState.o historyTable.o hasTimer.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \

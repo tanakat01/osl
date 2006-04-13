@@ -5,6 +5,7 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchRecorder.h"
+#include "osl/misc/realTime.h"
 #include "osl/container/moveStack.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
@@ -137,6 +138,26 @@ public:
     }
     predicted_move = Move::INVALID();
   }
+  void waitRunning() const
+  {
+    if (thread_finished)
+      return;
+    while ((! thread_finished)
+	   && (! player->canStopSearch()))
+    {
+      timespec rq = { 0, 20000000 }, rm;
+      while (nanosleep(&rq, &rm) == -1) 
+      {
+	rq = rm;
+      }
+    }
+  }
+  void changeTimer(const misc::RealTime& timer)
+  {
+    waitRunning();
+    if (! thread_finished)
+      player->setStopSchedule(timer);
+  }
   void stopSearchNow()
   {
     if (! thread_finished)
@@ -145,15 +166,7 @@ public:
       time_t now = time(0);
       std::cerr << "need to call stopSearchNow " << ctime(&now);
 #endif
-      while ((! thread_finished)
-	     && (! player->canStopSearch()))	// TODO:conditional wait
-      {
-	timespec rq = { 0, 20000000 }, rm;
-	while (nanosleep(&rq, &rm) == -1) 
-	{
-	  rq = rm;
-	}
-      }
+      waitRunning();
       if (! thread_finished)
       {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
@@ -279,9 +292,11 @@ selectBestMove(const GameState& state, int seconds, int byoyomi)
   
   if (match)
   {
-    time_t stop_time = start_time
-      + std::max(1,
+    const int wait_for
+      = std::max(1,
 		 match->player->secondsForThisMove(state, seconds, byoyomi)-1);
+    const time_t stop_time = start_time + wait_for;
+    match->changeTimer(misc::RealTime(wait_for));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "match " << ctime(&start_time);
     std::cerr << "wait for " << ctime(&stop_time);

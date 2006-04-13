@@ -6,6 +6,7 @@
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
 #include "osl/search/searchMoveSorter.h"
+#include "osl/search/hasTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/container/moveStack.h"
 #include "osl/eval/concept.h"
@@ -37,7 +38,8 @@ namespace osl
 	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
-      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+	public HasTimer
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;

@@ -47,21 +47,24 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::Move osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initial_limit, int node_limit,
-			   const misc::RealTime& timer)
+			   const misc::RealTime& initial_stop_shedule)
 {
-  int last_iteration_consumed = 0;
-  int last_time_left = timer.getTimeLeftApprox();
-  const bool use_timer = ! timer.isNegative();
-  if (use_timer)
+  setStopSchedule(initial_stop_shedule);
+
+  const bool use_signal_timer = hasSchedule();
+  if (use_signal_timer)
   {
-    this->timer = timer;
+    this->timer = stopSchedule();
     base_t::setTimeOut(timer.getTimeLeftInSeconds());
   }
   else
   {
     this->timer = misc::RealTime(6000);
   }
+
   base_t::recorder.resetNodeCount();
+
+  double last_iteration_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
 
@@ -70,33 +73,33 @@ computeBestMoveIteratively(int limit, const int step,
     MoveLogProb search_move;
     while (limit_iterative < limit)
     {
+      this->timer = stopSchedule();
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftApprox() << " left\n";
+		  << " " << timer.getTimeLeftInDouble() << " left\n";
       base_t::recorder.startSearch(limit_iterative);
       alphaBetaSearch(search_move, limit_iterative);
-      const double consumed = timer.getConsumedInDouble();
+      last_iteration_consumed = timer.getConsumedInDouble();
       base_t::recorder.setCheckmateCount
 	(base_t::checkmateSearcher().totalNodeCount());
-      base_t::recorder.finishSearch(search_move.getMove(), consumed,
+      base_t::recorder.finishSearch(search_move.getMove(), 
+				    last_iteration_consumed,
 				    base_t::table->isVerbose());
       base_t::testTimeOut();
 
       limit_iterative += step;
       last_best_move = search_move.getMove();
       bool time_over = false;
-      if (use_timer)
+      if (hasSchedule())
       {
-	const int current_time_left = timer.getTimeLeftApprox();
-	last_iteration_consumed = (last_time_left - current_time_left);
-	last_time_left = current_time_left;
+	const double current_time_left = stopSchedule().getTimeLeftInDouble();
 	if (current_time_left < last_iteration_consumed)
 	  time_over = true;
       }
       if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
       {
 	if (base_t::table->isVerbose())
-	  std::cerr << "iteration stop\n";
+	  std::cerr << "iteration stop at " << limit_iterative << "\n";
 	goto finish;
       }
       if (base_t::table->isVerbose())
@@ -139,7 +142,7 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "unkown exception\n";
   }
 finish:
-  if (use_timer)
+  if (use_signal_timer)
     base_t::resetTimeOut();
   if (base_t::table->isVerbose())
     std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
@@ -425,7 +428,7 @@ alphaBetaSearch(const SearchMove& move,
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
   assert(eval::betterThan(P, w.alpha(), base_value));
 
-  if ((! base_t::timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
+  if ((! base_t::timerAvailable()) && (! timer.isInvalid()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 #ifdef OSL_SMP
   parallelSearch.checkStop();
