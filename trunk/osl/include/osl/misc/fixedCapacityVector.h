@@ -40,6 +40,9 @@ namespace osl
       std::uninitialized_copy(rhs.begin(),rhs.end(),begin());
     }
     FixedCapacityVector& operator=(FixedCapacityVector const& rhs){
+      if (this == &rhs)
+	return *this;
+      
       if(size()>rhs.size()){
 	iterator it=std::copy(rhs.begin(),rhs.end(),begin());
 	std::_Destroy(it,end());

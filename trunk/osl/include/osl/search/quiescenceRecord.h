@@ -169,6 +169,9 @@ namespace osl
       }
       QuiescenceRecord& operator=(const QuiescenceRecord& src)
       {
+	if (this == &src)
+	  return *this;
+	
 	QuiescenceRecordBase::operator=(src);
 	threatmate = src.threatmate;
 	attack_oracle = src.attack_oracle;
