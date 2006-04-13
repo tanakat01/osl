@@ -13,6 +13,7 @@ using namespace osl::game_playing;
 
 int main()
 {
+#ifdef OSL_SMP
   int search_limit=1200;
   int table_size=5000000;
   int check_table_size=5000000;
@@ -84,5 +85,5 @@ int main()
 			   nodes + recorder.checkmateCount());
 #endif
   }
-  
+#endif  
 }
