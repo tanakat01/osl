@@ -99,17 +99,17 @@ setBigramKillerMove(const BigramKillerMove& killers)
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-computeBestMove(int limit, const RealTime& timer)
+computeBestMove(int limit, const RealTime& shedule)
 {
-  const bool use_timer = ! timer.isNegative();
-  if (use_timer)
+  const bool use_signal_timer = ! shedule.isInvalid();
+  if (use_signal_timer)
   {
-    this->timer = timer;
+    timer = shedule;
     memory_tester.setTimeOut(timer.getTimeLeftInSeconds());
   }
   else
   {
-    this->timer = RealTime(6000); // INFTY
+    timer = RealTime(6000); // INFTY;
   }
   Move best_move;
 #if OSL_SMP
@@ -127,14 +127,14 @@ computeBestMove(int limit, const RealTime& timer)
 #ifdef OSL_SMP
     parallelSearch.waitAll();
 #endif
-    if (use_timer)
+    if (use_signal_timer)
       memory_tester.resetTimeOut();
     throw;
   }
 #ifdef OSL_SMP
   parallelSearch.waitAll();
 #endif
-  if (use_timer)
+  if (use_signal_timer)
     memory_tester.resetTimeOut();
   return best_move;
 }
@@ -143,10 +143,11 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 const osl::Move osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initial_limit, int node_limit, 
-			   const RealTime& timer)
+			   const RealTime& initial_stop_shedule)
 {
-  int last_iteration_consumed = 0;
-  int last_time_left = timer.getTimeLeftApprox();
+  setStopSchedule(initial_stop_shedule);
+  double last_iteration_consumed = 0;
+
   base_t::recorder.resetNodeCount();
   int limit_iterative=initial_limit;
   Move best_move = Move::INVALID();
@@ -154,22 +155,23 @@ computeBestMoveIteratively(int limit, const int step,
   {
     while (limit_iterative < limit)
     {
+      RealTime current_timer = stopSchedule();
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftApprox() << " left\n"
+		  << " " << current_timer.getTimeLeftInDouble() << " left\n"
 		  << std::flush;
-      best_move = computeBestMove(limit_iterative, timer);
+      best_move = computeBestMove(limit_iterative, current_timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
       memory_tester.testTimeOut();
       if (best_move.isNormal())
       {
 	bool time_over = false;
-	if (! timer.isNegative())
-	{
-	  const int current_time_left = timer.getTimeLeftInSeconds();
-	  last_iteration_consumed = (last_time_left - current_time_left);
-	  last_time_left = current_time_left;
+	last_iteration_consumed = timer.getConsumedInDouble();
+	if (hasSchedule())
+	{	
+	  const double current_time_left
+	    = stopSchedule().getTimeLeftInDouble();
 	  if (current_time_left < last_iteration_consumed)
 	  {
 	    time_over = true;
@@ -183,7 +185,7 @@ computeBestMoveIteratively(int limit, const int step,
 	if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
 	{
 	  if (base_t::table->isVerbose())
-	    std::cerr << "iteration stop\n";
+	    std::cerr << "iteration stop at " << limit_iterative << "\n";
 	  return best_move;
 	}
       }
@@ -191,10 +193,10 @@ computeBestMoveIteratively(int limit, const int step,
     }
     if (base_t::table->isVerbose())
       std::cerr << "final iteration " << limit
-		<< " " << timer.getTimeLeftApprox() << " left\n";
+		<< " " << stopSchedule().getTimeLeftInDouble() << " left\n";
     while (true)
     {
-      best_move = computeBestMove(limit, timer);
+      best_move = computeBestMove(limit, stopSchedule());
       if (best_move.isNormal())
 	break;
       memory_tester.testTimeOut();
@@ -961,7 +963,7 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
   assert(! base_t::isWinValue(WHITE, threshold));
   assert(move.getMove().isNormal());
 
-  if ((! memory_tester.timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
+  if ((! memory_tester.timerAvailable()) && (! timer.isInvalid()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
 #ifdef OSL_SMP
   parallelSearch.checkStop();

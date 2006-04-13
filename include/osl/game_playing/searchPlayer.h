@@ -3,6 +3,7 @@
 
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/search/historyTable.h"
+#include "osl/search/hasTimer.h"
 #include "osl/misc/alarm.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
@@ -10,6 +11,10 @@
 
 namespace osl
 {
+  namespace misc
+  {
+    class RealTime;
+  }
   namespace search
   {
     class SearchRecorder;
@@ -52,6 +57,7 @@ namespace osl
       AlarmSwitch stop_flag;
       HistoryTable history_table;
       bool copy_history_table;
+      boost::scoped_ptr<search::HasTimer> searcher;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);
@@ -92,7 +98,7 @@ namespace osl
       /** @return time consumed in seconds */
       int setUpTable(const GameState&, int draw);
       template <class Searcher>
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, Searcher&, int);
+      const MoveWithComment search(const GameState&, int);
       template <class Searcher>
       bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
@@ -111,6 +117,7 @@ namespace osl
 	copy_history_table = new_value;
       }
       const HistoryTable& historyTable() const { return history_table; }
+      void setStopSchedule(const misc::RealTime& new_timer);
     private:
       void fillMoveComment(MoveWithComment&, const GameState&, 
 			   const search::SimpleHashTable *, int pawn_value);

@@ -360,6 +360,16 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   }
 }
 
+void osl::game_playing::
+SearchPlayer::setStopSchedule(const misc::RealTime& new_timer)
+{
+  if (searcher)
+  {
+    std::cerr << "schedule stop" << std::endl;
+    searcher->setStopSchedule(new_timer);
+  }
+}
+
 #ifdef USE_NTESUKI
 osl::game_playing::SearchPlayer::
 NtesukiThread::NtesukiThread(Move& next_move,

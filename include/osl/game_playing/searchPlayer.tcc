@@ -58,9 +58,10 @@ SearchPlayer::cloneIt(const Searcher& copy) const
 
 template <class Searcher>
 const osl::game_playing::MoveWithComment osl::game_playing::
-SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
-					   int seconds_for_this_move)
+SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 {
+  Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
+  
   typedef typename Searcher::eval_t eval_t;
   if (! eval_t::initialized())
     throw std::runtime_error("evaluation function not initialized");
