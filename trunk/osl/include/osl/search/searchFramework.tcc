@@ -332,6 +332,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     helper(new helper_t(priority,dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
   Job job(helper);
   Worker *worker=parallelSearch.getWorker();
+  worker->checkStop();
   {
     Job current = worker->getCurrentJob();
     current.setChildJob(helper);
@@ -369,6 +370,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     }
     index++;
     if (worker->pop_back_job()) { // not stolen
+      parallelSearch.checkStop();
       helper->setIndex(index+1);
       helper->setFinished(false);
       // indexが変わるのでpriorityではいけない．
