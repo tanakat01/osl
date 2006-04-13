@@ -14,7 +14,8 @@ SearchMoveSet::SearchMoveSet(const SearchMoveSet& src)
 osl::search::SearchMoveSet& osl::search::
 SearchMoveSet::operator=(const SearchMoveSet& src)
 {
-  base_t::operator=(src);
+  if (this != &src)
+    base_t::operator=(src);
   return *this;
 }
 

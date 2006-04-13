@@ -70,6 +70,9 @@ namespace osl
       }
       SimpleHashRecord& operator=(const SimpleHashRecord& src)
       {
+	if (this == &src)
+	  return *this;
+	
 	SimpleHashRecordBase::operator=(src);
 	qrecord = src.qrecord;
 	is_king_in_check = src.is_king_in_check;

@@ -29,7 +29,8 @@ namespace osl
       }
       LRUMoves& operator=(const LRUMoves& src)
       {
-	moves = src.moves;
+	if (this != &src)
+	  moves = src.moves;
 	return *this;
       }
 
