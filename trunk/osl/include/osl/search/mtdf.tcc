@@ -738,9 +738,7 @@ examineMoves(const char *category_name,
       higher_moves.insert(std::make_pair(current_value, *p));
       if ((moves.size() > 30) && base_t::table->isVerbose())
       {
-	std::cerr << current_value << " ";
-	csaShow(std::cerr, (*p)->getMove());
-	std::cerr << "\n";
+	std::cerr << ".";
       }
     }
     if (higher_moves.empty() 
@@ -847,8 +845,8 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
   {
     if (base_t::table->isVerbose())
     {
-      std::cerr << "higher " << higher_moves.size() << "\n";
-      higher_moves.summary(8);
+      std::cerr << "higher " << higher_moves.size() << ":\t";
+      higher_moves.summary(4);
     }
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
     int best_value = p->first;
@@ -923,8 +921,8 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit,
 
     if (base_t::table->isVerbose())
     {
-      std::cerr << "triage " << higher_moves.size() << " " << threshold << "\n";
-      higher_moves.summary(8);
+      std::cerr << "triage " << higher_moves.size() << " " << threshold << ": ";
+      higher_moves.summary(4);
     }
     next_jobs.insert(*p);	// 最初の手は試さずにいれる
     while (++p != higher_moves.end())

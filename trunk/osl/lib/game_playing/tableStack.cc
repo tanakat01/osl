@@ -3,6 +3,7 @@
 #include "osl/game_playing/tableStack.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hash/hashKey.h"
+#include "osl/record/csa.h"
 #include <boost/scoped_ptr.hpp>
 #include <list>
 #include <iostream>
@@ -81,7 +82,8 @@ TableStack::pushMove(Move selected, const HashKey& root,
   }
   if (table.isVerbose() && store.table->size())
     std::cerr << "preserved " << store.table->size() << " entries for "
-	      << selected << " stack " << stack->size() << "\n";
+	      << record::csa::show(selected)
+	      << " stack " << stack->size() << "\n";
   
   if (stack->size() > max_size)
   {

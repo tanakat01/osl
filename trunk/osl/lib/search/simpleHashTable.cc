@@ -20,7 +20,7 @@ SimpleHashTable(unsigned int capacity, int minimum_recordlimit, bool v)
 osl::search::SimpleHashTable::
 ~SimpleHashTable() 
 {
-  if (verbose)
+  if (verbose && size())
   {
     std::cerr << "SimpleHashTable size: " << size() 
 	      << ", cache hit " << table->num_cache_hit
