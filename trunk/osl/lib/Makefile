@@ -133,7 +133,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	mtdfPlayer.o alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	tableStack.o speculativeSearchPlayer.o speculativeModel.o \
-	threadForEachMove.o
+	threadForEachMove.o speculativeAllMoves.o
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o

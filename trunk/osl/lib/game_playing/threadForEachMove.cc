@@ -198,7 +198,7 @@ ThreadForEachMove::~ThreadForEachMove()
 
 void osl::game_playing::ThreadForEachMove::
 startSpeculative(const boost::shared_ptr<GameState> state,
-		 SearchPlayer& main_player)
+		 const SearchPlayer& main_player)
 {
   assert(speculative_thread0.get());
   assert(speculative_thread1.get());
