@@ -70,12 +70,13 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   SearchPlayer& player;
   MoveVector moves;
   int index;
-  Generator(GameState& s) : state(s), index(-1)
+  Generator(GameState& s, SearchPlayer& p) : state(s), player(p), index(-1)
   {
   }
   const Move bestMove()
   {
-    result = player->selectBestMove(*state, 1, 0);
+    MoveWithComment result = player.selectBestMove(state, 1, 0);
+    return result.move;
   }
   const Move nextMove()
   {
