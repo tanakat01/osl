@@ -1,0 +1,114 @@
+/* speculativeAllMoves.h
+ */
+#ifndef OSL_SPECULATIVEALLMOVES_H
+#define OSL_SPECULATIVEALLMOVES_H
+
+#include "osl/game_playing/computerPlayer.h"
+#include "osl/game_playing/speculativeModel.h"
+#include "osl/misc/lightMutex.h"
+#include "osl/misc/fixedCapacityVector.h"
+#include <boost/thread/thread.hpp>
+#include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
+
+namespace osl
+{
+  namespace misc
+  {
+    class RealTime;
+  }
+  namespace game_playing
+  {
+    class SearchPlayer;
+    /**
+     * 1threadで全ての手を順番に投機的探索をする
+     */
+    class SpeculativeAllMoves : public SpeculativeModel
+    {
+    public:
+      struct SearchAllMoves;
+      struct ResultVector;
+    private:
+      boost::scoped_ptr<SearchAllMoves> searcher;
+      boost::scoped_ptr<boost::thread> thread;
+      boost::scoped_ptr<ResultVector> results;
+    public:
+      SpeculativeAllMoves();
+      ~SpeculativeAllMoves();
+
+      void startSpeculative(const boost::shared_ptr<GameState> state,
+			    const SearchPlayer& main_player);
+      void stopOtherThan(Move);
+      void stopAll();
+
+      const MoveWithComment waitResult(Move last_move, int wait_for,
+				       SearchPlayer& main_player);
+
+      void selectBestMoveCleanUp();
+    private:
+      class Runner;
+    };
+
+    class SpeculativeAllMoves::ResultVector
+    {
+      typedef FixedCapacityVector<std::pair<Move,MoveWithComment>,Move::MaxUniqMoves> vector_t;
+      vector_t data;
+      typedef LightMutex Mutex;
+      mutable Mutex mutex;
+    public:
+      ResultVector();
+      ~ResultVector();
+      
+      void add(Move prediction, const MoveWithComment& result);
+      const MoveWithComment* find(Move prediction) const;
+      void clear();
+    };
+
+    /**
+     * 指手を生成し，結果をresultsにためる．
+     * run を別threadで動かすことを想定しているが，逐次でもテスト可
+     */
+    class SpeculativeAllMoves::SearchAllMoves
+    {
+    public:
+      enum Status { INITIAL, RUNNING, FINISHED };
+      class Generator;
+    private:
+      boost::shared_ptr<GameState> state;
+      boost::scoped_ptr<SearchPlayer> player;
+      boost::scoped_ptr<Generator> generator;
+      SpeculativeAllMoves::ResultVector& results;
+      Move current_move;
+      volatile Status status;
+      typedef LightMutex Mutex;
+      mutable Mutex mutex;
+      /** true なら次の予想探索にはいらない */
+      volatile bool stop_flag;
+    public:
+      explicit SearchAllMoves(SpeculativeAllMoves::ResultVector&);
+      ~SearchAllMoves();
+
+      void setUp(const GameState&, const SearchPlayer&);
+
+      void run();
+      
+      void stopNow();
+      void stopOtherThan(Move);
+      void waitRunning();
+
+      void setStopSchedule(const misc::RealTime& timer);
+      const Move currentMove() const;
+
+      SearchPlayer* currentPlayer() { return player.get(); }
+    private:
+      const MoveWithComment testMove(Move);
+      class StatusLock;
+    };
+  } // game_playing
+} // osl
+
+#endif /* OSL_SPECULATIVEALLMOVES_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

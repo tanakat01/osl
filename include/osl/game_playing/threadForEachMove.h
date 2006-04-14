@@ -31,7 +31,7 @@ namespace osl
 	max_threads = new_max_threads;
       }
       void startSpeculative(const boost::shared_ptr<GameState> state,
-			    SearchPlayer& main_player);
+			    const SearchPlayer& main_player);
       void stopOtherThan(Move);
       void stopAll();
 

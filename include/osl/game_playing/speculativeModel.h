@@ -22,7 +22,7 @@ namespace osl
       virtual void setMaxThreads(int);
 
       virtual void startSpeculative(const boost::shared_ptr<GameState> state,
-				    SearchPlayer& main_player)=0;
+				    const SearchPlayer& main_player)=0;
       virtual void stopOtherThan(Move)=0;
       virtual void stopAll()=0;
 
