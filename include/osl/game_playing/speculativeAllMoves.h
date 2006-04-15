@@ -95,6 +95,7 @@ namespace osl
       void stopNow();
       void stopOtherThan(Move);
       void waitRunning();
+      bool isFinished() const { return status == FINISHED; }
 
       void setStopSchedule(const misc::RealTime& timer);
       const Move currentMove() const;
