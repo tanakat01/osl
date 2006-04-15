@@ -174,6 +174,33 @@ Table::Table()
 	adhoc_adjust(valueOf(king, BLACK, w, PLANCE),  0.5);
 	adhoc_adjust(valueOf(king, BLACK, w, PPAWN),   0.5);
       }
+      // 1段玉に対する3段目の駒は価値を1.25倍に
+      if (king_y == 1)
+      {
+	for (int x = 1; x <= 9; ++x)
+	{
+	  const Position three(x, 3);
+	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
+	  {
+	    if (ptype != KING)
+	      adhoc_adjust(valueOf(king, WHITE, three,
+				   static_cast<osl::Ptype>(ptype)), 1.25);
+	  }
+	}
+      }
+      if (king_y == 9)
+      {
+	for (int x = 1; x <= 9; ++x)
+	{
+	  const Position three(x, 7);
+	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
+	  {
+	    if (ptype != KING)
+	      adhoc_adjust(valueOf(king, BLACK, three,
+				   static_cast<osl::Ptype>(ptype)), 1.25);
+	  }
+	}
+      }
     }
   }
 }
