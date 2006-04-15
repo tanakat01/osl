@@ -85,39 +85,7 @@ public:
       player->recorder().reportCount(std::cerr);
   }
   void run(Move prediction, const GameState& main_state,
-	   const SearchPlayer& main_player, bool verbose)
-  {
-    try
-    {
-      player.reset();
-      player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
-      parent_is_verbose = player->getConfig().verbose;
-      assert(! thread.get());
-      predicted_move = prediction;
-      state = main_state.clone();
-      this->verbose = verbose;
-      thread.reset(new boost::thread(*this));
-#ifdef DEBUG_SPECULATIVE_EXECUTION
-      time_t now = time(0);
-      std::cerr << "speculative search for " << record::csa::show(predicted_move) 
-		<< " " << ctime(&now);
-#endif
-    }
-    catch (boost::thread_resource_error&)
-    {
-      spawnFailed();
-    }
-    catch (std::exception& e)
-    {
-      spawnFailed();
-      std::cerr << e.what() << std::endl;
-    }
-    catch (...)
-    {
-      spawnFailed();
-      std::cerr << "unkown exception" << std::endl;
-    }
-  }
+	   const SearchPlayer& main_player, bool verbose);
 private:
   void spawnFailed()
   {
@@ -183,6 +151,42 @@ public:
     join();
   }
 };
+
+void osl::game_playing::ThreadForEachMove::SpeculativeThread::
+run(Move prediction, const GameState& main_state,
+    const SearchPlayer& main_player, bool verbose)  
+{
+  try
+  {
+    player.reset();
+    player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
+    parent_is_verbose = player->getConfig().verbose;
+    assert(! thread.get());
+    predicted_move = prediction;
+    state = main_state.clone();
+    this->verbose = verbose;
+    thread.reset(new boost::thread(*this));
+#ifdef DEBUG_SPECULATIVE_EXECUTION
+    time_t now = time(0);
+    std::cerr << "speculative search for " << record::csa::show(predicted_move) 
+	      << " " << ctime(&now);
+#endif
+  }
+  catch (boost::thread_resource_error&)
+  {
+    spawnFailed();
+  }
+  catch (std::exception& e)
+  {
+    spawnFailed();
+    std::cerr << e.what() << std::endl;
+  }
+  catch (...)
+  {
+    spawnFailed();
+    std::cerr << "unkown exception" << std::endl;
+  }
+}
 
 osl::game_playing::ThreadForEachMove::
 ThreadForEachMove(int threads)
