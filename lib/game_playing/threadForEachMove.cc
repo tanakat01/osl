@@ -198,6 +198,8 @@ ThreadForEachMove(int threads)
 osl::game_playing::
 ThreadForEachMove::~ThreadForEachMove()
 {
+  stopAll();
+  selectBestMoveCleanUp();
 }
 
 void osl::game_playing::ThreadForEachMove::
