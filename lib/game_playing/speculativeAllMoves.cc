@@ -377,7 +377,7 @@ struct osl::game_playing::SpeculativeAllMoves::Runner
 
 osl::game_playing::SpeculativeAllMoves::
 SpeculativeAllMoves()
-  : results(new ResultVector()), last_search_seconds(-1)
+  : results(new ResultVector()), last_search_seconds(-1), allowed(true)
 {
 }
 
@@ -390,6 +390,9 @@ void osl::game_playing::SpeculativeAllMoves::
 startSpeculative(const boost::shared_ptr<GameState> state,
 		 const SearchPlayer& main_player)
 {
+  if (! allowed)
+    return;
+  
   try
   {
     results->clear();
@@ -423,7 +426,7 @@ osl::game_playing::SpeculativeAllMoves::
 waitResult(Move last_move, int wait_for,
 	   SearchPlayer& main_player)
 {
-  if (! searcher)
+  if (! allowed || ! searcher)
     return MoveWithComment(Move::INVALID());
 
   last_search_seconds = wait_for;
