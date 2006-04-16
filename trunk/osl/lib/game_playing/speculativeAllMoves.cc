@@ -83,7 +83,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
       return value;
     return -value;
   }
-  typedef std::multimap<int, Move> map_t;
+  typedef std::multimap<int, Move, std::greater<int> > map_t;
   static void insert(map_t& sorter, int value, Move move)
   {
     sorter.insert(std::make_pair(value, move));
@@ -91,7 +91,6 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   void pickUpFromRecord(const HashKey& key, const SimpleHashRecord& record,
 			const SimpleHashTable& table)
   {
-    typedef std::multimap<int, Move> map_t;
     map_t sorter;
     const Player turn = key.turn();
     MoveVector qmoves;
@@ -115,12 +114,13 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
       
       insert(sorter, convert(turn, p->record->lowerBound()), p->getMove());
     }
+    map_t::const_iterator last = sorter.end();
     if (record.qrecord.hasStaticValue())
     {
       const int base_value = convert(turn, record.qrecord.staticValue());
-      sorter.erase(sorter.begin(), sorter.lower_bound(base_value));
+      last = sorter.lower_bound(base_value);
     }
-    for (map_t::const_reverse_iterator p=sorter.rbegin(); p!=sorter.rend(); ++p)
+    for (map_t::const_iterator p=sorter.begin(); p != last; ++p)
     {
       if (std::find(moves.begin(), moves.end(), p->second) != moves.end())
 	continue;
