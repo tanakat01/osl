@@ -272,8 +272,9 @@ ParallelSearch::checkTime() {
   time_t new_time=time(NULL);
   if (last_time != new_time) {
     last_time=new_time;
-    std::cerr << "num_actives=" << num_actives.value() << 
-      ",waiting=" << waiting.value() << std::endl;
+    if (num_actives.value() != num_cpus)
+      std::cerr << "num_actives=" << num_actives.value() << 
+	",waiting=" << waiting.value() << std::endl;
   }
 }
 

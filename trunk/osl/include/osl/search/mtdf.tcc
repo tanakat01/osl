@@ -219,7 +219,8 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "unkown exception\n";
   }
   if (base_t::table->isVerbose())
-    std::cerr << "selected " << record::csa::show(best_move) << "\n";
+    std::cerr << "selected " << record::csa::show(best_move) 
+	      << " at limit " << limit_iterative << "\n";
   return best_move;
 }
 

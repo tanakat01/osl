@@ -109,7 +109,7 @@ TopLevelAnalyzer::showMoves()
     csaShow(os, p->second.best_move);
     os << " ";
     SearchMoveList best_moves;
-    TableAnalyzer::makeBestMoveList(p->second.record, best_moves);
+    TableAnalyzer::makeBestMoveList(p->second.record, best_moves, 16);
     for (SearchMoveList::const_iterator p=best_moves.begin(); 
 	 p!=best_moves.end(); ++p)
     {
@@ -213,10 +213,11 @@ TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
 }
 
 void osl::search::analyzer::
-TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves)
+TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves,
+				int max)
 {
   RecordSet dejavu;
-  while (true)
+  for (int i=0; i<max; ++i)
   {
     if (! record)
       break;

@@ -338,6 +338,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
     current.setChildJob(helper);
   }
   while (moves->size()-index>1) {
+    testTimeOut();
     worker->push_back(job);
     bool ret=false;
     try {
@@ -381,6 +382,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
       {
 	DecActiveHelper dec_lock(parallelSearch);
 	while (!helper->isFinished()) {
+	  testTimeOut();
 	  Job another_job;
 	  try
 	  {
@@ -523,6 +525,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       assert(best_move_in_table);
     }
   }
+#ifdef OSL_SMP
+  parallelSearch.checkStop();
+#endif
 
   search_assert(policy.window().isConsistent(P), lastMove());
 
