@@ -33,6 +33,7 @@ namespace osl
       boost::scoped_ptr<boost::thread> thread;
       boost::scoped_ptr<ResultVector> results;
       int last_search_seconds;
+      bool allowed;
     public:
       SpeculativeAllMoves();
       ~SpeculativeAllMoves();
@@ -41,6 +42,11 @@ namespace osl
 			    const SearchPlayer& main_player);
       void stopOtherThan(Move);
       void stopAll();
+
+      void setMaxThreads(int new_max_threads)
+      {
+	allowed = (new_max_threads > 0);
+      }
 
       const MoveWithComment waitResult(Move last_move, int wait_for,
 				       SearchPlayer& main_player);
