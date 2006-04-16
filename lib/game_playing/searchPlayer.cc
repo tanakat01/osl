@@ -18,9 +18,9 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
-#include <cmath>
-#include <ctime>
 #include <iostream>
+#include <ctime>
+#include <cmath>
 
 osl::game_playing::SearchPlayer::
 Config::Config()
@@ -103,7 +103,9 @@ SearchPlayer::stopSearchNow()
 {
   if (! stop_flag.notify)
   {
-    std::cerr << "SearchPlayer stop_flag is null\n";
+    std::cerr << "SearchPlayer stop_flag is null ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now);
     return false;
   }
   *stop_flag.notify = Alarm::TIMEOUT;
@@ -348,7 +350,7 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   try
   {
     search::SearchMoveList pv;
-    TableAnalyzer::makeBestMoveList(sm->record, pv);
+    TableAnalyzer::makeBestMoveList(sm->record, pv, 8);
     for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
     {
       move.moves.push_back(p->getMove());
@@ -365,7 +367,6 @@ SearchPlayer::setStopSchedule(const misc::RealTime& new_timer)
 {
   if (searcher)
   {
-    std::cerr << "schedule stop" << std::endl;
     searcher->setStopSchedule(new_timer);
   }
 }

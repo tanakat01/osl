@@ -32,6 +32,7 @@ namespace osl
       boost::scoped_ptr<SearchAllMoves> searcher;
       boost::scoped_ptr<boost::thread> thread;
       boost::scoped_ptr<ResultVector> results;
+      int last_search_seconds;
     public:
       SpeculativeAllMoves();
       ~SpeculativeAllMoves();
@@ -80,6 +81,7 @@ namespace osl
       SpeculativeAllMoves::ResultVector& results;
       Move current_move;
       volatile Status status;
+      int seconds;
       typedef LightMutex Mutex;
       mutable Mutex mutex;
       /** true なら次の予想探索にはいらない */
@@ -88,7 +90,7 @@ namespace osl
       explicit SearchAllMoves(SpeculativeAllMoves::ResultVector&);
       ~SearchAllMoves();
 
-      void setUp(const GameState&, const SearchPlayer&);
+      void setUp(const GameState&, const SearchPlayer&, int standard_seconds);
 
       void run();
       

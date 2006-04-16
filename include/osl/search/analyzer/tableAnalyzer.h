@@ -51,7 +51,8 @@ namespace osl
 	 */
 	void examineUpperBounds(const HashKey& key, int num_print_moves) const;
 
-	static void makeBestMoveList(const SimpleHashRecord *, SearchMoveList&);
+	static void makeBestMoveList(const SimpleHashRecord *, SearchMoveList&,
+				     int max);
       };
     } // namespace analyzer
   } // namespace search

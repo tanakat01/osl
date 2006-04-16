@@ -7,9 +7,9 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
+#include "osl/search/simpleHashTable.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/standardMoveGenerator.h"
-#include "osl/move_generator/legalMoves.h"
 #include "osl/misc/realTime.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
@@ -77,18 +77,87 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   Generator(GameState& s, SearchPlayer& p) : state(s), player(p), index(-1)
   {
   }
-  const Move bestMove()
+  static int convert(Player player, int value)
+  {
+    if (player == BLACK)
+      return value;
+    return -value;
+  }
+  typedef std::multimap<int, Move> map_t;
+  static void insert(map_t& sorter, int value, Move move)
+  {
+    sorter.insert(std::make_pair(value, move));
+  }
+  void pickUpFromRecord(const HashKey& key, const SimpleHashRecord& record,
+			const SimpleHashTable& table)
+  {
+    typedef std::multimap<int, Move> map_t;
+    map_t sorter;
+    const Player turn = key.turn();
+    MoveVector qmoves;
+    record.qrecord.loadMoves(qmoves);
+    for (size_t i = 0; i < qmoves.size(); i++)
+    {
+      const HashKey new_key = key.newHashWithMove(qmoves[i]);
+      const SimpleHashRecord *new_record = table.find(new_key);
+      if (! new_record)
+	continue;
+      if (new_record->lowerLimit() >= 0)
+	insert(sorter, convert(turn, new_record->lowerBound()), qmoves[i]);
+      else if (new_record->upperLimit() >= 0)
+	insert(sorter, convert(turn, new_record->upperBound()), qmoves[i]);
+    }
+    SearchMoveSet::const_range r(record.moves());
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
+    {
+      if (! p->record || ! p->record->hasLowerBound(0))
+	continue;
+      
+      insert(sorter, convert(turn, p->record->lowerBound()), p->getMove());
+    }
+    if (record.qrecord.hasStaticValue())
+    {
+      const int base_value = convert(turn, record.qrecord.staticValue());
+      sorter.erase(sorter.begin(), sorter.lower_bound(base_value));
+    }
+    for (map_t::const_reverse_iterator p=sorter.rbegin(); p!=sorter.rend(); ++p)
+    {
+      if (std::find(moves.begin(), moves.end(), p->second) != moves.end())
+	continue;
+      moves.push_back(p->second);
+    }
+  }
+  void pickUpMoves()
   {
     try
     {
-      MoveWithComment result = player.selectBestMove(state, 1, 0);
-      return result.move;
+      const MoveWithComment result = player.selectBestMove(state, 1, 0);
+      if (result.move.isNormal())
+      {
+	moves.push_back(result.move);
+      }
+      const search::SimpleHashTable* table = player.table();
+      if (! table)
+	return;
+      const HashKey key = state.state().getHash();
+      const SimpleHashRecord *record = table->find(key);
+      if (! record)
+	return;
+      pickUpFromRecord(key, *record, *table);
+#ifndef NDEBUG
+      if (moves.size())
+      {
+	std::cerr << "search prediction ";
+	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+	  std::cerr << record::csa::show(*p);
+	std::cerr << "\n";
+      }
+#endif
     }
     catch (std::exception& e)
     {
       std::cerr << "Generator::bestMove " << e.what() << "\n";
     }
-    return Move::INVALID();
   }
   void generateOtherMoves()
   {
@@ -97,7 +166,6 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
     const category::CategoryEnv env(&state.state(), 1000, 
 				    &state.moveHistory());
     CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, move_set);
-    LegalMoves::generate(state.state(), moves);
     SearchMoveVector all_moves;
     {
       const Player turn = state.state().getTurn();
@@ -111,7 +179,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 	  if (p->getMove().isPass()
 	      || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
 	    continue;
-	if (std::find(moves.begin(), moves.end(), p->getMove()) == moves.end())
+	if (std::find(moves.begin(), moves.end(), p->getMove()) != moves.end())
 	  continue;
 	all_moves.push_back(&*p);
       }
@@ -127,21 +195,21 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   {
     if (index < 0)
     {
-      const Move best_move = bestMove();
-      if (best_move.isNormal())
-	moves.push_back(best_move);
+      pickUpMoves();
       generateOtherMoves();
     }
     ++index;
     if (index < (int)moves.size())
       return moves[index];
+    std::cerr << "finish\n";
     return Move::INVALID();
   }
 };
 
 osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::SearchAllMoves(ResultVector& r)
-  : results(r), current_move(Move::INVALID()), status(INITIAL), stop_flag(false)
+  : results(r), current_move(Move::INVALID()), status(INITIAL), seconds(-1),
+    stop_flag(false)
 {
 }
 
@@ -152,7 +220,8 @@ SearchAllMoves::~SearchAllMoves()
 
 void osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::setUp(const GameState& main_state,
-		      const SearchPlayer& main_player)
+		      const SearchPlayer& main_player,
+		      int standard_seconds)
 {
   player.reset();
   try
@@ -161,6 +230,7 @@ SearchAllMoves::setUp(const GameState& main_state,
     player->setVerbose(false);
     state = main_state.clone();
     generator.reset(new Generator(*state, *player));
+    seconds = standard_seconds;
   }
   catch (std::exception& e)
   {
@@ -202,11 +272,15 @@ SearchAllMoves::testMove(Move predicted_move)
   assert(player);
   player->pushMove(predicted_move);
   MoveWithComment result(Move::INVALID());
-  std::cerr << "prediction " << record::csa::show(predicted_move) << " ";
+  std::cerr << "prediction (" << seconds << ") "
+	    << record::csa::show(predicted_move) << " ";
   try
   {
-    result = player->selectBestMove(*state, -1, -1); // infinity
-    std::cerr << record::csa::show(result.move) << "\n";
+    result = (seconds > 0)
+      ? player->searchWithSecondsForThisMove(*state, seconds)
+      : player->selectBestMove(*state, -1, -1); // infty
+    if (! stop_flag)
+      std::cerr << record::csa::show(result.move) << "\n";
   }
   catch (std::exception& e)
   {
@@ -303,7 +377,7 @@ struct osl::game_playing::SpeculativeAllMoves::Runner
 
 osl::game_playing::SpeculativeAllMoves::
 SpeculativeAllMoves()
-  : results(new ResultVector())
+  : results(new ResultVector()), last_search_seconds(-1)
 {
 }
 
@@ -320,7 +394,7 @@ startSpeculative(const boost::shared_ptr<GameState> state,
   {
     results->clear();
     searcher.reset(new SearchAllMoves(*results));
-    searcher->setUp(*state, main_player);
+    searcher->setUp(*state, main_player, last_search_seconds);
     thread.reset(new boost::thread(Runner(this)));
   }
   catch (std::exception& e)
@@ -346,17 +420,23 @@ stopAll()
 
 const osl::game_playing::MoveWithComment
 osl::game_playing::SpeculativeAllMoves::
-waitResult(Move last_move, const int wait_for,
+waitResult(Move last_move, int wait_for,
 	   SearchPlayer& main_player)
 {
   if (! searcher)
     return MoveWithComment(Move::INVALID());
 
+  last_search_seconds = wait_for;
   const time_t start_time = time(0);
   assert(last_move.isNormal());
   const MoveWithComment *result = 0;
+  bool stop_now = false;
+  if (searcher->currentMove() != last_move)
+  {
+    stop_now = true;
+    wait_for = 0;
+  }
   const time_t stop_time = start_time + wait_for;
-  bool stop_called = false;
 
   if (searcher->isFinished())
   {
@@ -364,8 +444,8 @@ waitResult(Move last_move, const int wait_for,
       goto found;
     return MoveWithComment(Move::INVALID());
   }
-  
   searcher->setStopSchedule(misc::RealTime(wait_for));
+  std::cerr << "wait for (" << wait_for << ") " << ctime(&stop_time);
 
   while (true)
   {
@@ -375,20 +455,21 @@ waitResult(Move last_move, const int wait_for,
     if (searcher->isFinished())
       return MoveWithComment(Move::INVALID());
     
-    if (! stop_called)
+    if (! stop_now)
     {
       time_t now = time(0);
-      if (now >= stop_time)
-      {
-	stop_called = true;
-	searcher->stopNow();
-	continue;
-      }
+      stop_now = now >= stop_time;
     }
-    timespec rq = { 1, 0 }, rm;
+    if (stop_now) {
+      searcher->stopNow();
+    }
+    boost::thread::yield();
+    timespec rq = { 0, 100000000 }, rm;
     nanosleep(&rq, &rm);
   }
 found:
+  if (! searcher->isFinished())
+    searcher->stopNow();
   if (result->move.isNormal()) {
     SearchPlayer *player = searcher->currentPlayer();
     if (player)
@@ -403,6 +484,8 @@ selectBestMoveCleanUp()
   if (! thread)
     return;
     
+  if (searcher && ! searcher->isFinished())
+    searcher->stopNow();
   thread->join();
   thread.reset();
 }

@@ -1,7 +1,7 @@
 /* speculativeSearchPlayer.cc
  */
 #include "osl/game_playing/speculativeSearchPlayer.h"
-#include "osl/game_playing/threadForEachMove.h"
+#include "osl/game_playing/speculativeAllMoves.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/container/moveStack.h"
@@ -14,7 +14,7 @@
 osl::game_playing::SpeculativeSearchPlayer::
 SpeculativeSearchPlayer(Player my_turn, SearchPlayer *player)
   : main_player(player), 
-    speculative(new ThreadForEachMove()),
+    speculative(new SpeculativeAllMoves()),
     my_turn(my_turn)
 {
 }
@@ -71,17 +71,22 @@ stopSearchNow()
   return main_player->stopSearchNow();
 }
 
+int osl::game_playing::SpeculativeSearchPlayer::
+standardSearchSeconds(const GameState& state, int total_left, int byoyomi) const
+{
+  return 
+    std::max(1, main_player->secondsForThisMove(state, total_left, byoyomi)-1);
+}
+
 const osl::game_playing::MoveWithComment
 osl::game_playing::SpeculativeSearchPlayer::
-selectBestMove(const GameState& state, int seconds, int byoyomi)
+selectBestMove(const GameState& state, int total_left, int byoyomi)
 {
   const time_t start_time = time(0);
   MoveWithComment result = MoveWithComment(Move::INVALID());
   const Move last_move = state.moveHistory().lastMove();
 
-  const int wait_for
-    = std::max(1,
-	       main_player->secondsForThisMove(state, seconds, byoyomi)-1);
+  const int wait_for = standardSearchSeconds(state, total_left, byoyomi);
   
   if (last_move.isNormal())
     result = speculative->waitResult(last_move, wait_for, *main_player);
@@ -98,12 +103,12 @@ selectBestMove(const GameState& state, int seconds, int byoyomi)
   std::cerr << "search again " << ctime(&now);
 
   const int consumed = (now - start_time);
-  if (seconds)
-    seconds = std::max(1, seconds - consumed);
+  if (total_left)
+    total_left = std::max(1, total_left - consumed);
   if (byoyomi)
     byoyomi = std::max(1, byoyomi - consumed);
 
-  result = main_player->selectBestMove(state, seconds, byoyomi);
+  result = main_player->selectBestMove(state, total_left, byoyomi);
   selectBestMoveCleanUp(state);
   return result;
 }
