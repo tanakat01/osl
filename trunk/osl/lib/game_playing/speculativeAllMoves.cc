@@ -384,6 +384,8 @@ SpeculativeAllMoves()
 osl::game_playing::
 SpeculativeAllMoves::~SpeculativeAllMoves()
 {
+  stopAll();
+  selectBestMoveCleanUp();
 }
 
 void osl::game_playing::SpeculativeAllMoves::
