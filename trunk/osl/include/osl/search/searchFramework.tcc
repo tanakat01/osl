@@ -519,10 +519,18 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 #ifdef OSL_SMP
       best_move_in_table
 	= record->moves().find(best_move_in_table_content.getMove());
+      if (! best_move_in_table)	// another thread recorded checkmate
+      {
+	const TableHit hit = policy.isOutOfWindow(P, *record, curLimit(),
+						  max_val, base_t::recorder);
+	assert(hit == LOWER_HIT);
+	if (hit == LOWER_HIT)
+	  return max_val;
+      }
 #else
       best_move_in_table = &best_move_in_table_content;
-#endif
       assert(best_move_in_table);
+#endif
     }
   }
 #ifdef OSL_SMP
