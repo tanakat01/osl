@@ -298,7 +298,11 @@ namespace osl
       }
       int numCpus() const { return num_cpus; }
       void checkStop();
-      bool stopping() const { return stop_all;}
+      bool stopping() const { 
+	return stop_all 
+	  || (master_stop_flag.notify
+	      && *master_stop_flag.notify == Alarm::TIMEOUT);
+      }
       void waitAll();
 
       void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }
