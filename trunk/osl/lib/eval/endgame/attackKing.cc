@@ -68,7 +68,36 @@ namespace osl
   } // anonymous namespace
 } // namespace osl
 
+void osl::eval::endgame::AttackKing::
+Table::adhoc_edge_king_1(const Player player,
+			 const Position king,
+			 const Position attack)
+{
+  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
+  {
+    if (ptype != KING)
+    {
+      adhoc_adjust(valueOf(king, player, attack,
+			   static_cast<osl::Ptype>(ptype)), 1.25);
+    }
+  }
+}
 
+void osl::eval::endgame::AttackKing::
+Table::adhoc_edge_king_2(const Player player,
+			 const Position king,
+			 const Position attack)
+{
+  adhoc_adjust(valueOf(king, player, attack,
+		       GOLD), 1.25);
+  adhoc_adjust(valueOf(king, player, attack,
+		       SILVER), 1.25);
+  for (int ptype = PPAWN; ptype <= PSILVER; ptype++)
+  {
+    adhoc_adjust(valueOf(king, player, attack,
+			 static_cast<osl::Ptype>(ptype)), 1.25);
+  }
+}
 
 osl::eval::endgame::AttackKing::
 Table::Table()
@@ -201,8 +230,42 @@ Table::Table()
 	  }
 	}
       }
+      // 端玉に対するボーナス
+      if (king_x == 1 || king_x == 9)
+      {
+	int next = king_x == 1 ? 2 : 8;
+	adhoc_edge_king_1(BLACK, king, Position(next, king_y));
+	adhoc_edge_king_1(WHITE, king, Position(next, king_y));
+	if (king_y > 1)
+	{
+	  adhoc_edge_king_1(BLACK, king, Position(next, king_y - 1));
+	}
+	if (king_y > 2)
+	{
+	  // 7段目は 1.25 * 1.25 倍されるけど気にしない
+	  adhoc_edge_king_1(BLACK, king, Position(next, king_y - 2));
+	}
+	if (king_y < 9)
+	{
+	  adhoc_edge_king_1(WHITE, king, Position(next, king_y + 1));
+	}
+	if (king_y < 8)
+	{
+	  // 3段目は 1.25 * 1.25 倍されるけど気にしない
+	  adhoc_edge_king_1(WHITE, king, Position(next, king_y + 2));
+	}
+
+      }
     }
   }
+  adhoc_edge_king_2(BLACK, Position(1, 9), Position(3, 8));
+  adhoc_edge_king_2(BLACK, Position(1, 8), Position(3, 7));
+  adhoc_edge_king_2(BLACK, Position(9, 9), Position(7, 8));
+  adhoc_edge_king_2(BLACK, Position(9, 8), Position(7, 7));
+  adhoc_edge_king_2(WHITE, Position(1, 1), Position(3, 2));
+  adhoc_edge_king_2(WHITE, Position(1, 2), Position(3, 3));
+  adhoc_edge_king_2(WHITE, Position(9, 1), Position(7, 2));
+  adhoc_edge_king_2(WHITE, Position(9, 2), Position(7, 3));
 }
 
 // ;;; Local Variables:
