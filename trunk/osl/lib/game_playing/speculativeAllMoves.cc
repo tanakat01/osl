@@ -248,6 +248,7 @@ SearchAllMoves::run()
   StatusLock lk(&status);
   while (true) 
   {
+    boost::thread::yield(); // test whether opponent's move has arrived
     if (stop_flag)
       return;
     Move prediction = generator->nextMove();
