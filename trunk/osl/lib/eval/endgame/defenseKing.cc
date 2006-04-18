@@ -118,14 +118,13 @@ Table::Table()
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
 	    const Position defender(defense_x, defense_y);
-	    if (isMajorBasic(basic_type))
+	    // 馬以外の大駒は0.9
+	    if (isMajorBasic(basic_type) && ptype != PBISHOP)
 	    {
-	      // 大駒はとりあえずそのまま 
-	      valueOf(king, BLACK, defender, ptype) = ptype_value;
-	      valueOf(king, WHITE, defender, ptype) = -ptype_value;
+	      valueOf(king, BLACK, defender, ptype) = multiply(ptype_value, 90);
+	      valueOf(king, WHITE, defender, ptype) = -multiply(ptype_value, 90);
 	      continue;
 	    }
-
 	    const int relative_y_black_king 
 	      = (((ptype == KNIGHT)||(ptype == LANCE))
 		 ? king_y - defense_y + 1 // 桂香は一段遠くから評価
