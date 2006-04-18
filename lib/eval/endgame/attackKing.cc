@@ -159,11 +159,30 @@ Table::Table()
 
 	    if (isMajorBasic(basic_type))
 	    {
-	      // 大駒は max を取る
-	      valueOf(king, BLACK, attacker, ptype) 
-		= EvalTraits<WHITE>::max(-ptype_value, white_attack);
-	      valueOf(king, WHITE, attacker, ptype) 
-		= EvalTraits<BLACK>::max(ptype_value, black_attack);
+	      // 大駒は攻撃に利いていれば max を取る
+	      const int relative_y = abs(king_y - attack_y);
+	      const int diff1 = king_x + king_y - (attack_x + attack_y);
+	      const int diff2 = king_x - king_y - (attack_x - attack_y);
+
+	      if ((basic_type == ROOK &&
+		   relative_y <= 2) ||
+		  (basic_type == BISHOP &&
+		   ((-1 <= diff1 && diff1 <= 1) ||
+		    (-1 <= diff2 && diff2 <= 1))))
+	      {
+		valueOf(king, BLACK, attacker, ptype) 
+		  = EvalTraits<WHITE>::max(-ptype_value, white_attack);
+		valueOf(king, WHITE, attacker, ptype) 
+		  = EvalTraits<BLACK>::max(ptype_value, black_attack);
+	      }
+	      else
+	      {
+		// その他は 90 に
+		valueOf(king, BLACK, attacker, ptype) 
+		  = -multiply(ptype_value, 90);
+		valueOf(king, WHITE, attacker, ptype) 
+		  = multiply(ptype_value, 90);
+	      }
 	      continue;
 	    }
 	    valueOf(king, BLACK, attacker, ptype) = white_attack;

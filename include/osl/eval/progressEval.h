@@ -70,7 +70,7 @@ namespace osl
 	
 	int result = value_opening*16 + 
 	  progress16.value() * (value_endgame-value_opening +
-				(white.value() - black.value()) * ((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) /  16));
+				(white.value() - black.value()) * ((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4) /  16));
 
 	result += pawn_bonus;
 	result &= ~(ROUND_UP-1);
