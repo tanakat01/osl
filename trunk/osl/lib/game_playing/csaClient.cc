@@ -35,6 +35,9 @@ CsaClient::readAndProcessCommand()
   const long op_think_time = timer.read();
   if (! is)
   {
+    const char *message = "istream error (maybe closed)";
+    std::cerr << message << std::cerr;
+    logger->writeComment(message);
     throw EndGame();
   }
   
