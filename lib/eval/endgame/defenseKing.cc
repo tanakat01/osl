@@ -121,8 +121,15 @@ Table::Table()
 	    // 馬以外の大駒は0.9
 	    if (isMajorBasic(basic_type) && ptype != PBISHOP)
 	    {
-	      valueOf(king, BLACK, defender, ptype) = multiply(ptype_value, 90);
-	      valueOf(king, WHITE, defender, ptype) = -multiply(ptype_value, 90);
+	      // 1段目と2段目の玉に対する2段目の飛車は 0.95 あげる
+	      if (basic_type == ROOK && defense_y == 8 && king_y <= 8)
+		valueOf(king, BLACK, defender, ptype) = multiply(ptype_value, 95);
+	      else
+		valueOf(king, BLACK, defender, ptype) = multiply(ptype_value, 90);
+	      if (basic_type == ROOK && defense_y == 2 && king_y <= 2)
+		valueOf(king, WHITE, defender, ptype) = -multiply(ptype_value, 95);
+	      else
+		valueOf(king, WHITE, defender, ptype) = -multiply(ptype_value, 90);
 	      continue;
 	    }
 	    int relative_y_black_king = king_y - defense_y;
