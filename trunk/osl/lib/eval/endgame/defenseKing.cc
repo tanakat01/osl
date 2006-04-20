@@ -125,14 +125,34 @@ Table::Table()
 	      valueOf(king, WHITE, defender, ptype) = -multiply(ptype_value, 90);
 	      continue;
 	    }
-	    const int relative_y_black_king 
-	      = (((ptype == KNIGHT)||(ptype == LANCE))
-		 ? king_y - defense_y + 1 // 桂香は一段遠くから評価
-		 : king_y - defense_y);
-	    const int relative_y_white_king 
-	      = (((ptype == KNIGHT)||(ptype == LANCE))
-		 ? defense_y - king_y + 1 // 桂香は一段遠くから評価
-		 : defense_y - king_y);
+	    int relative_y_black_king = king_y - defense_y;
+	    int relative_y_white_king = defense_y - king_y;
+	    if (ptype == KNIGHT || ptype == LANCE)
+	    {
+	      // 桂香は一段遠くから評価
+	      relative_y_black_king++;
+	      relative_y_white_king++;
+	    }
+	    else if (ptype == PAWN)
+	    {
+	      // 歩は玉の真上の段とその上の段のボーナスを交換する
+	      if (relative_y_black_king == 1)
+	      {
+		relative_y_black_king = 2;
+	      }
+	      else if (relative_y_black_king == 2)
+	      {
+		relative_y_black_king = 1;
+	      }
+	      if (relative_y_white_king == 1)
+	      {
+		relative_y_white_king = 2;
+	      }
+	      else if (relative_y_white_king == 2)
+	      {
+		relative_y_white_king = 1;
+	      }
+	    }
 
 	    int bonus_black_king
 	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
