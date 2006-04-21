@@ -18,6 +18,7 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <iostream>
 #include <ctime>
 #include <cmath>
@@ -132,7 +133,9 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   if (table_ptr.get() && table_ptr->isVerbose())
     std::cerr << "setUpTable " << ctime(&t) << std::flush;
   
-  checkmate_ptr.reset();	// release first
+  // release cherkmate_ptr first
+  NonBlockDelete::reset(checkmate_ptr);
+
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
   if (table_ptr.get()) {
@@ -147,6 +150,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
     catch (std::bad_alloc&)
     {
       enableTableStack(false);
+      NonBlockDelete::deleteAll();
       std::cerr << "\atable allocation failed, try agaian" << std::endl;
       table_ptr.reset(new SimpleHashTable(config.table_size, 
 					  config.table_record_limit, config.verbose));
@@ -164,6 +168,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   catch (std::bad_alloc&)
   {
     enableTableStack(false);
+    NonBlockDelete::deleteAll();
     std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
     checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
   }
@@ -228,6 +233,7 @@ SearchPlayer::pushMove(Move move)
     catch (std::bad_alloc&)
     {
       enableTableStack(false);
+      NonBlockDelete::deleteAll();
     }
   }
 }
@@ -359,6 +365,7 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   catch (std::bad_alloc&)
   {
     std::cerr << "stop fillMoveComment by bad_alloc" << std::cerr;
+    NonBlockDelete::deleteAll();
   }
 }
 

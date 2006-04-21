@@ -7,7 +7,7 @@
 #include "osl/misc/alarm.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
-#include <boost/thread.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
@@ -48,7 +48,7 @@ namespace osl
     protected:
       Config config;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
-      boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
+      boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       boost::scoped_ptr<TableStack> table_stack_ptr;

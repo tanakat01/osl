@@ -4,6 +4,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/hash/hashKey.h"
 #include "osl/record/csa.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <boost/scoped_ptr.hpp>
 #include <list>
 #include <iostream>
@@ -60,7 +61,7 @@ TableStack::clear()
   {
     TableWithRoot *top = stack->front();
     stack->pop_front();
-    delete top;
+    NonBlockDelete::planDelete(top);
   }
 }
 
@@ -89,7 +90,7 @@ TableStack::pushMove(Move selected, const HashKey& root,
   {
     TableWithRoot *top = stack->front();
     stack->pop_front();
-    delete top;
+    NonBlockDelete::planDelete(top);
   }
   assert(stack->size() <= max_size);
   assert(! stack->empty());

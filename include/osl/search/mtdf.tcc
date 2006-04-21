@@ -9,6 +9,7 @@
 #include "osl/record/csa.h"
 #ifdef OSL_SMP
 #  include "osl/search/parallelSearch.h"
+#  include "osl/misc/nonBlockDelete.h"
 #endif
 #include <stdexcept>
 #include <iostream>
@@ -35,6 +36,10 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~MTDF() 
 {
+#ifdef OSL_SMP
+  if (checkmate_holder.use_count() == 1)
+    NonBlockDelete::reset(checkmate_holder);
+#endif
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
