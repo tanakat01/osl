@@ -165,11 +165,17 @@ Table::Table()
 	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
 	    int bonus_white_king
 	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
-	    // 端の方にはボーナスをあげない
+	    // 端の方にはボーナスをあげない (自玉の近くの端歩以外
 	    if (near_edge)
 	    {
-	      bonus_black_king = std::min(100, bonus_black_king);
-	      bonus_white_king = std::min(100, bonus_white_king);
+	      if (!(ptype == PAWN &&
+		    (defense_x == 1 || defense_x == 9) &&
+		    defense_y < king_y))
+		bonus_black_king = std::min(100, bonus_black_king);
+	      if (!(ptype == PAWN &&
+		    (defense_x == 1 || defense_x == 9) &&
+		    defense_y > king_y))
+		bonus_white_king = std::min(100, bonus_white_king);
 	    }
 
 	    const int black_defense =  multiply(ptype_value,bonus_black_king);
