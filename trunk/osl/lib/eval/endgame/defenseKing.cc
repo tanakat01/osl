@@ -67,6 +67,11 @@ namespace osl
       // yss では持駒の付加価値が2割程度あるため1.2で割る
       return (value * bonus / 120) & (~1);
     }
+    inline void adhoc_adjust(int& value, double scale)
+    {
+      value = static_cast<int>(value * scale);
+      value &= (~1);
+    }
   } // anonymous namespace
 } // namespace osl
 
@@ -200,6 +205,12 @@ Table::Table()
 	valueOf(king, BLACK, b, LANCE) = valueOf(king, BLACK, b, PAWN);
 	const Position w(x,8);
 	valueOf(king, WHITE, w, LANCE) = valueOf(king, WHITE, w, PAWN);
+	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), GOLD), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), SILVER), 0.5);
+	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), PSILVER), 0.5);
+	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), GOLD), 0.5);
+	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), SILVER), 0.5);
+	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), PSILVER), 0.5);
       }
     }
   }
