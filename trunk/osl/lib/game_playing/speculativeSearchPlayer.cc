@@ -6,6 +6,7 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <iostream>
 #include <ctime>
 #include <unistd.h>
@@ -47,7 +48,7 @@ pushMove(Move m)
     {
       previous_state->pushMove(m);
       speculative->startSpeculative(previous_state, *main_player);
-      previous_state.reset();
+      NonBlockDelete::reset(previous_state);
     }
   }
   else

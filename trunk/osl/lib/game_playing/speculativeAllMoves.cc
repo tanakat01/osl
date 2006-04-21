@@ -14,6 +14,7 @@
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
 #include "osl/misc/lightMutex.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <boost/thread.hpp>
 #include <exception>
 #include <iostream>
@@ -223,7 +224,7 @@ SearchAllMoves::setUp(const GameState& main_state,
 		      const SearchPlayer& main_player,
 		      int standard_seconds)
 {
-  player.reset();
+  NonBlockDelete::reset(player);
   try
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));

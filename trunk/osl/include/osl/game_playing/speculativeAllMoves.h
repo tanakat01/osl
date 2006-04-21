@@ -82,7 +82,7 @@ namespace osl
       class Generator;
     private:
       boost::shared_ptr<GameState> state;
-      boost::scoped_ptr<SearchPlayer> player;
+      boost::shared_ptr<SearchPlayer> player;
       boost::scoped_ptr<Generator> generator;
       SpeculativeAllMoves::ResultVector& results;
       Move current_move;

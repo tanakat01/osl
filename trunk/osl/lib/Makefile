@@ -74,7 +74,7 @@ OBJS = 	\
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
-	misc/alarm.o \
+	misc/alarm.o misc/nonBlockDelete.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	enter_king/enterKing.o
 
