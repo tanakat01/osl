@@ -83,6 +83,40 @@ namespace osl
 	      || (abs(toY-targetY) < abs(fromY-targetY)));
       }
     };
+
+    /**
+     * 玉の上下、2筋離れた場所でで退路を封鎖しそうな駒を打つ手。
+     * 本来は取り合いをみてスケールさせるべきかもしれない。進行度も
+     * 加味したいような気もする。
+     */
+    struct DropPieceOnEscapeRoute : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 799
+      static const char *getName() { return "DropPieceOnEscapeRoute"; }
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	if (!move.isDrop())
+	  return false;
+	const Position king =
+	  env.state->getKingPosition(alt(env.state->getTurn()));
+	if (abs(king.x() - move.to().x()) != 2 ||
+	    abs(king.y() - move.to().y()) > 1 )
+	  return false;
+
+	const Player p = move.player();
+	const Position up = Board_Table.nextPosition(p, move.to(), U);
+	const Position down = Board_Table.nextPosition(p, move.to(), D);
+	const Piece piece1 = up.isOnBoard() ? env.state->getPieceAt(up)
+	  : env.state->getPieceAt(Board_Table.nextPosition(p, down, D));
+	// この場合は入玉されてるので false になるように盤から出ていても
+	// 放置
+	const Piece piece2 = env.state->getPieceAt(down);
+	return (piece1.isPiece() &&
+		piece1.owner() == alt(p) &&
+		piece2.isPiece() &&
+		piece2.owner() == alt(p));
+      }
+    };
   } // namespace category
 } // namespace osl
 
