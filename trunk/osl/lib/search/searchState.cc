@@ -41,9 +41,12 @@ SearchStateCore::~SearchStateCore()
 void osl::search::
 SearchStateCore::setTimeOut(int seconds)
 {
-  assert(seconds >= 0);
-  if (seconds == 0)
-    ++seconds;
+  if (seconds <= 0)
+  {
+    if (seconds < 0)
+      std::cerr << "warning: setTimeOut negative " << seconds << "\n";
+    seconds = 1;
+  }
   const bool success = Alarm::set(seconds, AlarmSwitch(&stop_flag));
   if (! success)
   {
