@@ -1007,6 +1007,10 @@ searchMain(QuiescenceRecord *record,
   }
   else if ((depthFromRoot() < QSearchPrivateTraits::EscapeFromLastMoveDepthFromRoot)
 	   || (last_move.isDrop() && isMajorBasic(last_move.ptype()))
+	   || (last_move.isNormal() && last2_move.isNormal() 
+	       && isMajor(last2_move.ptype())
+	       && state.state().hasEffectByPiece
+	       (state.state().getPieceOnBoard(last_to), last2_move.to()))
 	   || QSearchUtil<has_record>::moreMoves(record))
   {
     if (! QSearchUtil<has_record>::isRecorded
