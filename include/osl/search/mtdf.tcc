@@ -867,6 +867,11 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
     while (++p != higher_moves.end())
     {
       threshold = best_value + eval::delta(P);
+      if (EvalTraits<P>::betterThan(threshold, upper_bound))
+      {
+	// relax upper_bound (in case for search instability)
+	upper_bound += triage_value/8;
+      }
 
       const SearchMove *target = p->second;
       SearchMove move_to_try = *target;
@@ -981,6 +986,8 @@ testMove(const SearchMove& move, int& val, int& max_value, int limit)
 				   Eval::captureValue(newPtypeO(alt(P),ROOK)));
   upper_bound = EvalTraits<P>::max(upper_bound, 
 				   Eval::captureValue(newPtypeO(P,ROOK)));
+  assert(EvalTraits<P>::betterThan(threshold, lower_bound));
+  assert(EvalTraits<P>::betterThan(upper_bound, threshold));
   memory_tester.setRootBounds(P, lower_bound, upper_bound);
   val = memory_tester.template nullWindowSearch<P>(threshold, adjusted_move,
 						   limit);
