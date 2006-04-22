@@ -919,11 +919,9 @@ triageMovesSpeculatively(SearchMoveSorter<P>& higher_moves, int limit,
     typename SearchMoveSorter<P>::iterator p = higher_moves.begin();
     const int best_value = p->first;
     threshold = best_value + jump + eval::delta(P);
-    if (base_t::isWinValue(P, threshold))
-    {
-      // 十分高ければもうどの手でも良い
+    if (base_t::isWinValue(P, threshold)
+	|| EvalTraits<P>::betterThan(threshold, upper_bound))
       return;
-    }
 
     if (base_t::table->isVerbose())
     {
