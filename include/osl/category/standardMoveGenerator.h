@@ -130,10 +130,11 @@ namespace osl
 												      CL(AntiPromotion,
 													 CL(AnchorPawn,
 													    CL(ForwardPawnWithRookSupport,
-													       CL(EnteringKing,
-														  CL(PtypePosition,
-														     NullCategory
-														    )))))))))))))))))))))))))))))))))))))>
+													       CL(DropPieceOnEscapeRoute,
+														  CL(EnteringKing,
+														     CL(PtypePosition,
+															NullCategory
+														       ))))))))))))))))))))))))))))))))))))))>
     LegacyClassifier_t;
     struct LegacyClassifier : public LegacyClassifier_t
     {
