@@ -179,7 +179,7 @@ computeBestMoveIteratively(int limit, const int step,
 	{	
 	  const double current_time_left
 	    = stopSchedule().getTimeLeftInDouble();
-	  if (current_time_left < last_iteration_consumed)
+	  if (current_time_left < last_iteration_consumed * 4)
 	  {
 	    time_over = true;
 	    if (base_t::table->isVerbose())

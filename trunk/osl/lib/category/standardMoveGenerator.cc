@@ -17,7 +17,7 @@ namespace osl
   template void category::CategoryListUtil::generate<category::AddEffectToLastMove>(CategoryEnv const&, container::MoveLogProbVector&);
   template void category::CategoryListUtil::generate<category::Escape<ROOK> >(CategoryEnv const&, container::MoveLogProbVector&);
   template void category::CategoryListUtil::generate<category::Escape<BISHOP> >(CategoryEnv const&, container::MoveLogProbVector&);
-  template void category::CategoryListUtil::generate<category::LegacyClassifier>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::StandardClassifier>(CategoryEnv const&, container::MoveLogProbVector&);
   template void category::CategoryListUtil::generate<category::Pass>(CategoryEnv const&, container::MoveLogProbVector&);
 #endif
 
