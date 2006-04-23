@@ -29,7 +29,7 @@ namespace osl
       struct SearchAllMoves;
       struct ResultVector;
     private:
-      boost::scoped_ptr<SearchAllMoves> searcher;
+      boost::shared_ptr<SearchAllMoves> searcher;
       boost::scoped_ptr<boost::thread> thread;
       boost::scoped_ptr<ResultVector> results;
       int last_search_seconds;
@@ -52,6 +52,7 @@ namespace osl
 				       SearchPlayer& main_player);
 
       void selectBestMoveCleanUp();
+      void clearResource();
     private:
       class Runner;
     };

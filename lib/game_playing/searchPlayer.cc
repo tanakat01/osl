@@ -232,6 +232,7 @@ SearchPlayer::pushMove(Move move)
     }
     catch (std::bad_alloc&)
     {
+      std::cerr << "disabled table stack because of bad_alloc\n";
       enableTableStack(false);
       NonBlockDelete::deleteAll();
     }

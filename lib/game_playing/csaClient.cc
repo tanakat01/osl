@@ -90,6 +90,7 @@ void osl::game_playing::
 CsaClient::processComputerMove(const MoveWithComment& selected, 
 			       int my_think_time)
 {
+  static std::string reserved="+7776FU";
   const Move best_move = selected.move;
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
@@ -107,7 +108,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     throw EndGame();
   }
 
-  os << record::csa::show(best_move);
+  os << record::csa::show(best_move, reserved);
   if (show_move_with_comment)
   {
     os << ",'* " << selected.value;
@@ -115,7 +116,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
 	 p!=selected.moves.end(); ++p)
     {
       os << " ";
-      csaShow(os, *p);
+      os << record::csa::show(*p, reserved);
     }    
   }
   os << std::endl << std::flush;

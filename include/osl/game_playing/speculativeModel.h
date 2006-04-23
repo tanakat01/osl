@@ -30,6 +30,7 @@ namespace osl
 					       SearchPlayer& main_player)=0;
 
       virtual void selectBestMoveCleanUp()=0;
+      void clearResource();
     };
   } // game_playing
 } // osl

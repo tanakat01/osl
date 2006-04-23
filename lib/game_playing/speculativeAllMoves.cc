@@ -237,6 +237,7 @@ SearchAllMoves::setUp(const GameState& main_state,
   {
     player.reset();
     std::cerr << "setUp " << e.what() << "\n";
+    throw;
   }
 }
 
@@ -287,11 +288,14 @@ SearchAllMoves::testMove(Move predicted_move)
   catch (std::exception& e)
   {
     // TODO table full ¤Ïclear?
-    std::cerr << "error in thread " << e.what() << "\n";
+    std::cerr << "error in speculative thread " << e.what() << "\n";
+    stop_flag = true;
+    NonBlockDelete::deleteAll();
   }
   catch (...)
   {
-    std::cerr << "error in threa\n";
+    std::cerr << "error in speculative thread\n";
+    stop_flag = true;
   }
   state->popMove();
   player->popMove();
@@ -412,6 +416,13 @@ startSpeculative(const boost::shared_ptr<GameState> state,
 }
 
 void osl::game_playing::SpeculativeAllMoves::
+clearResource()
+{
+  assert(! thread);
+  searcher.reset();
+}
+
+void osl::game_playing::SpeculativeAllMoves::
 stopOtherThan(Move the_move)
 {
   if (searcher)
@@ -495,6 +506,8 @@ selectBestMoveCleanUp()
     searcher->stopNow();
   thread->join();
   thread.reset();
+  if (searcher)
+    NonBlockDelete::reset(searcher);
 }
 
 /* ------------------------------------------------------------------------- */

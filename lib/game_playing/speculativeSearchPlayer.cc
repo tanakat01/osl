@@ -46,8 +46,16 @@ pushMove(Move m)
   {
     if (previous_state.get() && speculative_search_allowed)
     {
-      previous_state->pushMove(m);
-      speculative->startSpeculative(previous_state, *main_player);
+      try
+      {
+	previous_state->pushMove(m);
+	speculative->startSpeculative(previous_state, *main_player);
+      }
+      catch (std::exception& e)
+      {
+	std::cerr << e.what() << " in SpeculativeSearchPlayer::pushMove\n";
+	speculative->clearResource();
+      }
       NonBlockDelete::reset(previous_state);
     }
   }
