@@ -55,15 +55,6 @@ namespace osl
       static bool escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves, bool check_by_lance); 
       static void dropMajorPiece(const NumEffectState& state, MoveVector& moves); 
 
-      static void attackMajorPieceSecondSelection(const NumEffectState& state,
-						  bool target_has_support,
-						  const MoveVector& src,
-						  MoveVector& out);
-      static void attackMajorPieceFirstSelection(const NumEffectState& state,
-						 const MoveVector& all_moves,
-						 MoveVector& moves,
-						 MoveVector& expensive_drops);
-
       static void attackMajorPiece(const NumEffectState& state,
 				   MoveVector& moves); 
       static void escapeAll(const NumEffectState& state, MoveVector& moves); 
@@ -131,6 +122,21 @@ namespace osl
 	    QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
 	}
       };
+
+    private:
+      static void attackMajorPieceSecondSelection(const NumEffectState& state,
+						  bool target_has_support,
+						  const MoveVector& src,
+						  MoveVector& out);
+      static void attackMajorPieceFirstSelection(const NumEffectState& state,
+						 const MoveVector& all_moves,
+						 MoveVector& moves,
+						 MoveVector& expensive_drops);
+      static void attackMajorPieceZerothSelection(const NumEffectState& state,
+						  const MoveVector& src,
+						  Position target,
+						  MoveVector& open_out,
+						  MoveVector& out);
     };
   } // namespace search
 } // namespace osl

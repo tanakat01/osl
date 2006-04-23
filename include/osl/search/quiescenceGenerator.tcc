@@ -91,9 +91,6 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
   {
     // 取る手は重複
     const Position to = p->to();
-    if ((p->capturePtype() == PTYPE_EMPTY)
-	&& !p->isPromote()
-	&& (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p)))
     {
       const int defense = state.countEffect(alt(P),to);
       const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
@@ -167,13 +164,36 @@ attackMajorPieceSecondSelection(const NumEffectState& state,
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
+attackMajorPieceZerothSelection(const NumEffectState& state,
+				const MoveVector& src,
+				Position target,
+				MoveVector& open_out,
+				MoveVector& out)
+{
+  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p)
+  {
+    if ((p->capturePtype() != PTYPE_EMPTY)
+	|| p->isPromote()
+	|| ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+      continue;
+    const bool is_open
+      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
+    if (is_open)
+      open_out.push_back(*p);
+    else
+      out.push_back(*p);
+  }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackMajorPiece(const NumEffectState& state, MoveVector& moves) 
 {
   assert(moves.empty());
   using namespace move_action;
+  MoveVector work;
+  Store store(work);
   MoveVector unsupported, supported;
-  Store store_unsupported(unsupported);
-  Store store_supported(supported);
   assert(PtypeTraits<BISHOP>::indexLimit == PtypeTraits<ROOK>::indexMin);
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; i++)
@@ -181,20 +201,24 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
     const Piece p = state.getPieceOf(i);
     if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     {
+      const Position target = p.position();
       assert(isMajor(p.ptype()));
       const bool unstable_rook = (p.ptype() == ROOK)
-	&& (state.getPieceAt(Board_Table.nextPosition(alt(P), p.position(), U))
+	&& (state.getPieceAt(Board_Table.nextPosition(alt(P), target, U))
 	    != Piece::EMPTY());	// 前に進めない
-      if (state.hasEffectBy(alt(P), p.position()) && (! unstable_rook))
+      work.clear();
+      if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
       {
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
-	  (P, state, p.position(), store_supported);
+	  (P, state, target, store);
+	attackMajorPieceZerothSelection(state, work, target, moves, supported);	
       }
-      else if (unstable_rook || (! state.hasEffectBy(P, p.position())))
+      else if (unstable_rook || (! state.hasEffectBy(P, target)))
       {
 	// ただで取れる時には利きをつけない
 	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
-	  (P, state, p.position(), store_unsupported);
+	  (P, state, target, store);
+	attackMajorPieceZerothSelection(state, work, target, moves, unsupported);
       }
     }
   }
