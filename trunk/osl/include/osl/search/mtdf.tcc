@@ -158,9 +158,11 @@ computeBestMoveIteratively(int limit, const int step,
   Move best_move = Move::INVALID();
   try
   {
+    RealTime current_timer = stopSchedule();
+    best_move = computeBestMove(0, current_timer);
     while (limit_iterative < limit)
     {
-      RealTime current_timer = stopSchedule();
+      current_timer = stopSchedule();
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
 		  << " " << current_timer.getTimeLeftInDouble() << " left\n"
@@ -410,6 +412,9 @@ computeBestMoveOfPlayer(int limit)
   const int qvalue
     = memory_tester.template quiescenceValue<P>(base_t::winThreshold(alt(P)),
 						base_t::winThreshold(P));
+  if (limit == 0)
+    return record->qrecord.bestMove();
+  
   if (higher_moves.empty())
   {
     const int safe_threshold 
