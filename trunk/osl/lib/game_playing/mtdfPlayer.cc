@@ -36,6 +36,7 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
+  searcher.reset();
   searcher.reset
     (new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr));
   return SearchPlayer::search<mtdf_t>(gs, seconds);
@@ -79,6 +80,7 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
+  searcher.reset();
   searcher.reset
     (new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr));
   return SearchPlayer::search<mtdf_t>(gs, seconds);
@@ -123,6 +125,7 @@ EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, 
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
+  searcher.reset();
   searcher.reset(new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, 
 			    *recorder_ptr));
   return SearchPlayer::search<mtdf_t>(gs, seconds);

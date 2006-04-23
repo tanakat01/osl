@@ -17,6 +17,9 @@ namespace osl
     vector_t data;
   public:
     MoveStack();
+    ~MoveStack();
+
+    void reserve(size_t);
     void clear();
     void push(Move m) { data.push_back(m); }
     void pop() { data.pop_back(); }

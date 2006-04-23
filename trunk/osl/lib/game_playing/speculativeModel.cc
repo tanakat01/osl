@@ -12,4 +12,9 @@ SpeculativeModel::setMaxThreads(int)
 {
 }
 
+void osl::game_playing::
+SpeculativeModel::clearResource()
+{
+}
+
 /* ------------------------------------------------------------------------- */

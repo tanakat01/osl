@@ -323,6 +323,7 @@ ParallelSearch::waitAll() {
     nanosleep(&t, 0);
   }
   stop_all=false;
+  master_stop_flag = AlarmSwitch(0);
 }
 
 bool osl::search::
@@ -334,7 +335,6 @@ ParallelSearch::stopMaster()
     return false;
   }
   *master_stop_flag.notify = Alarm::TIMEOUT;
-  master_stop_flag = AlarmSwitch(0);
   return true;
 }
 
