@@ -7,6 +7,7 @@
 #include "osl/category/categoryList.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/misc/loki.h"
 #include <iosfwd>
 namespace osl
 {
@@ -42,7 +43,7 @@ namespace osl
 	 * @return match
 	 */
 	template <typename Category>
-	bool analyzeOne(Category)
+	bool analyzeOne(Category, Int2Type<false>)
 	{
 	  if (MinProb<Category>::minProb() > env.limit)
 	    return false;
@@ -60,8 +61,13 @@ namespace osl
 	  return false;
 	}
 	bool analyze(NullCategory);
+	template <class Category>
+	bool analyzeOne(Category, Int2Type<true>)
+	{
+	  return analyzeClassifyRoot(Category());
+	}
 	template <typename SubCategories>
-	bool analyzeOne(Classify<SubCategories>)
+	bool analyzeClassifyRoot(Classify<SubCategories>)
 	{
 	  if (MinProb<Classify<SubCategories> >::minProb() > env.limit)
 	    return false;
@@ -89,7 +95,7 @@ template <typename Head, typename Tail>
 void osl::category::analyzer::
 ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
 {
-  const bool match = analyzeOne(Head());
+  const bool match = analyzeOne(Head(), Int2Type<Head::IsClassifier>());
   if (Head::IsKingEscape && match)
     return;		// 王手の時は逃げる手だけ
   analyze(Tail());
