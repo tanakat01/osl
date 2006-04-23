@@ -361,6 +361,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   while (true)
   {
     const category::CategoryEnv env(&base_t::state(), limit, &base_t::history(),
+				    base_t::getEval().progress32(),
 				    record, base_t::curDepth());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
