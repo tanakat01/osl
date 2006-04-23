@@ -24,6 +24,7 @@ namespace osl
     struct Classify : public SpecialProbabilityCategory
     {
       BOOST_STATIC_ASSERT(IsCategoryList<SubCategories>::isCategoryList);
+      static const bool IsClassifier = true;
 
       static int minProb() { return 180; } // Å¬Åö
       static const char *getName() { return "*classify*"; }
