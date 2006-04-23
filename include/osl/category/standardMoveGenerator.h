@@ -30,67 +30,7 @@ namespace osl
   namespace category
   {
     /**
-     * NewMoveGenerator で使うカテゴリの一部 
-     */
-    typedef 
-    Classify<
-      CL(Escape<GOLD>,
-	 CL(Escape<SILVER>,
-	    CL(Capture<PAWN>,
-	       CL(StabInTheBack,
-		  CL(Promote,
-		     CL(SideAttack,
-			CL(SideAttackDrop,
-			   CL(AddEffect,
-			      CL(AddSupport,
-				 CL(DirectAttackToKing8,
-				    CL(DirectDefenseToKing8,
-				       CL(SilverHeadOfKnight,
-					  CL(SlowApproach,
-					     CL(Escape<KNIGHT>,
-						CL(Escape<LANCE>,
-						   CL(Escape<PAWN>,
-						      CL(AntiPromotion,
-							 CL(EnteringKing,
-							    CL(PtypePosition,
-							       NullCategory
-							      )))))))))))))))))))>    
-    NewClassifier_t;
-    struct NewClassifier : public NewClassifier_t
-    {
-    };
-    typedef Classify<CL(EnoughEffectCheck,
-			NullCategory)>
-    MiscClassifier;
-    /**
-     * 確率探索で使う MoveGenerator.
-     */
-    typedef 
-    CL(KingEscape, 
-       CL(BigramPosition,
-	  CL(SamePlayerBigramPosition,
-	     CL(BigramHistory,
-		CL(PawnBeforePawn,
-		   CL(MiscClassifier,
-		      CL(Capture<ROOK>,
-			 CL(Capture<BISHOP>,
-			    CL(Pass,
-			       CL(Check,
-				  CL(Escape<ROOK>,
-				     CL(Escape<BISHOP>,
-					CL(Capture<GOLD>,
-					   CL(Capture<SILVER>,
-					      CL(Capture<KNIGHT>,
-						 CL(Capture<LANCE>,
-						    CL(NewClassifier,
-						       NullCategory
-						      )))))))))))))))))
-      NewMoveGenerator_t;
-    struct NewMoveGenerator : public NewMoveGenerator_t
-    {
-    };
-    /**
-     * LegacyMoveGenerator で使うカテゴリの一部.
+     * StandardMoveGenerator で使うカテゴリの一部.
      * 確率がそれほど高くない手をまとめて作ってから分類するカテゴリ
      */
     typedef 
@@ -135,8 +75,8 @@ namespace osl
 														     CL(PtypePosition,
 															NullCategory
 														       ))))))))))))))))))))))))))))))))))))))>
-    LegacyClassifier_t;
-    struct LegacyClassifier : public LegacyClassifier_t
+    StandardClassifier_t;
+    struct StandardClassifier : public StandardClassifier_t
     {
     };
     /**
@@ -167,18 +107,13 @@ namespace osl
 							  CL(Capture<LANCE>,
 							     CL(AddEffectToLastMove,
 								CL(SafeDropMajorPiece,
-								   CL(LegacyClassifier,
+								   CL(StandardClassifier,
 								      NullCategory
 								     )))))))))))))))))))))))
-      LegacyMoveGenerator_t;
-    struct LegacyMoveGenerator : public LegacyMoveGenerator_t
+      StandardMoveGenerator_t;
+    struct StandardMoveGenerator : public StandardMoveGenerator_t
     {
     };
-#ifdef USE_NEW_GENERATOR
-    typedef NewMoveGenerator StandardMoveGenerator;
-#else
-    typedef LegacyMoveGenerator StandardMoveGenerator;
-#endif
   } // namespace category
 
   using category::StandardMoveGenerator;
