@@ -172,16 +172,23 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 {
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p)
   {
-    if ((p->capturePtype() != PTYPE_EMPTY)
-	|| p->isPromote()
-	|| ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const bool is_open
       = ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
-    if (is_open)
-      open_out.push_back(*p);
-    else
-      out.push_back(*p);
+    const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
+			      || p->isPromote());
+    if (is_open) 
+    {
+      if (! may_overlap		// 取り返される場合はたぶん重複しない
+	  || state.hasEffectBy<PlayerTraits<P>::opponent>(p->to()))
+	open_out.push_back(*p);
+    }
+    else 
+    {
+      if (! may_overlap)
+	out.push_back(*p);
+    }
   }
 }
 
