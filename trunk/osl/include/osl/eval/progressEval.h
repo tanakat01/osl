@@ -8,6 +8,7 @@
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/progress/effect5x3.h"
+#include "osl/progress/progress32.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
 namespace osl
@@ -93,6 +94,10 @@ namespace osl
 			     pawn_bonus.value(progress16()));
 	  return cache;
 	}
+      }
+      const Progress32 progress32() const { 
+	return Progress32(current_progress.progress16(BLACK).value()
+			  + current_progress.progress16(WHITE).value()); 
       }
       static void setValues(const SimpleState&, Progress16 progress16,
 			    container::PieceValues&);

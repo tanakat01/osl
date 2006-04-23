@@ -5,12 +5,9 @@
 
 #include "osl/eval/ptypeEvalTraits.h"
 #include "osl/eval/evalTraits.h"
-#include "osl/piece.h"
-#include "osl/ptype.h"
-#include "osl/move.h"
+#include "osl/progress/progress32.h"
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
-#include "osl/misc/loki.h"
 #include <cassert>
 
 namespace osl
@@ -273,6 +270,7 @@ namespace osl
 	       Ptype_Eval_Table.value(capturePtypeO));
       }
 
+      const Progress32 progress32() const { return Progress32(0); }
       /**
        * QuiescenceSearch §Œªﬁ¥¢§«ª»Õ—
        */

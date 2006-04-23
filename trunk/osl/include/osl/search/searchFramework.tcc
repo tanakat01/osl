@@ -764,6 +764,7 @@ checkmate_done:
   // ¥«¥Æ¥´¥ê¤ò½ç¤Ë»î¤¹
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
+				    eval.progress32(),
 				    record, curDepth(), &historyTable());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 

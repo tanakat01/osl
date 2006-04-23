@@ -92,6 +92,7 @@ namespace osl
       template<Player P, class Helper>
       int searchWithMove(const SearchMove& move, Helper& helper);
     public:
+      const eval_t& getEval() const { return eval; }
       template<Player P, class Policy>
       int quiescenceValue(const Policy&);
       template<Player P>
