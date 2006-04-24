@@ -961,15 +961,13 @@ getValueAnd(int max_pass_left,
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
 #ifdef PN_BASED_WIDENING
+  unsigned int min_proof = ret.proof();
   for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
   {
     const PdNtesukiResult result = values<P>()[pass_left];
-    if (!result.isFinal() &&
-	result.proof() < ret.proof())
-    {
-      ret = result;
-    }
+    min_proof = std::min(min_proof, ret.proof());
   }
+  ret = PdNtesukiResult(min_proof, ret.disproof());
 #endif
   return  ret;
 }
