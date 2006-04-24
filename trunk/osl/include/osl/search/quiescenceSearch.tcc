@@ -969,6 +969,19 @@ searchMain(QuiescenceRecord *record,
     {
       moves.clear();
       QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
+      if (last_move.isNormal() && isPiece(last_move.capturePtype())
+	  && unpromote(last_move.capturePtype())== BISHOP
+	  && last2_move.isNormal() && last2_move.capturePtype() == BISHOP
+	  && unpromote(last2_move.ptype()) == BISHOP) // 合わせた角を取った
+      {
+	const Position drop_again = last2_move.from();
+	if (! state.state().hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
+	    // これ以降は多分常にtrue
+	    && state.state().getPieceOnBoard(drop_again) == Piece::EMPTY()
+	    && state.state().hasPieceOnStand<P,BISHOP>())
+	  moves.push_back(Move(drop_again, BISHOP, P));
+      }
+
       recordGeneration<has_record>(record, QuiescenceFlags::DROP, moves);
       if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
