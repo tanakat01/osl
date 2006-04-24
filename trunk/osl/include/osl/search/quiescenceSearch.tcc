@@ -975,10 +975,10 @@ searchMain(QuiescenceRecord *record,
 	  && unpromote(last2_move.ptype()) == BISHOP) // 合わせた角を取った
       {
 	const Position drop_again = last2_move.from();
-	if (! state.state().hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
+	if (! state.state().template hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
 	    // これ以降は多分常にtrue
 	    && state.state().getPieceOnBoard(drop_again) == Piece::EMPTY()
-	    && state.state().hasPieceOnStand<P,BISHOP>())
+	    && state.state().template hasPieceOnStand<P,BISHOP>())
 	  moves.push_back(Move(drop_again, BISHOP, P));
       }
 
