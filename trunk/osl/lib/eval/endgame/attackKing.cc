@@ -165,7 +165,7 @@ Table::Table()
 	      const int diff2 = king_x - king_y - (attack_x - attack_y);
 
 	      if ((basic_type == ROOK &&
-		   relative_y <= 2) ||
+		   relative_y <= 1) ||
 		  (basic_type == BISHOP &&
 		   ((-1 <= diff1 && diff1 <= 1) ||
 		    (-1 <= diff2 && diff2 <= 1))))
@@ -174,6 +174,14 @@ Table::Table()
 		  = EvalTraits<WHITE>::max(-ptype_value, white_attack);
 		valueOf(king, WHITE, attacker, ptype) 
 		  = EvalTraits<BLACK>::max(ptype_value, black_attack);
+		// 玉と同じ筋の方のボーナスを高くする
+		if (relative_y == 1)
+		{
+		  adhoc_adjust(valueOf(king, BLACK, attacker, ptype),
+			       0.98);
+		  adhoc_adjust(valueOf(king, WHITE, attacker, ptype),
+			       0.98);
+		}
 	      }
 	      else
 	      {
@@ -230,7 +238,7 @@ Table::Table()
 	  const Position three(x, 3);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING)
+	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
 	      adhoc_adjust(valueOf(king, WHITE, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
@@ -243,7 +251,7 @@ Table::Table()
 	  const Position three(x, 7);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING)
+	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
 	      adhoc_adjust(valueOf(king, BLACK, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
