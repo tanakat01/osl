@@ -406,7 +406,9 @@ defenseForProof(PdNtesukiRecord* record,
 							      pass_left_child,
 							      distance + 1);
       TRY_DFPN;
-      ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
+      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path,
+					     move.getMove(),
+					     helper);
       CATCH_DFPN;
       if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
       {
@@ -453,7 +455,7 @@ startFromAttackProof(PdNtesukiRecord* record,
   ntesuki_assert(record);
   ntesuki_assert(record_orig);
 
-  assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
+  ntesuki_assert(record_orig->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
 
   if (record->needMoveGeneration<P>())
   {
@@ -559,7 +561,7 @@ startFromDefenseProof(PdNtesukiRecord* record,
   {
     ++proof_success_count;
     ++light_proof_success_count;
-    assert(record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
+    ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).isCheckmateSuccess());
     return true;
   }
   else if (record->getValueWithPath<attacker>(pass_left, path).isCheckmateFail())

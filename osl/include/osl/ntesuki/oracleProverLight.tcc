@@ -233,7 +233,7 @@ defense(const PdNtesukiRecord* record_orig,
     if (move.isCheck() && pass_left > 0) continue;
 #endif
 
-    assert(move.isNormal());
+    ntesuki_assert(move.isPass() || move.isNormal());
 
     const NtesukiMove *move_orig = find_move(move, moves_orig);
     if (!move_orig ||
@@ -249,7 +249,7 @@ defense(const PdNtesukiRecord* record_orig,
     if (move.isPass()) --pass_left_child;
     DefenseHelper<OracleProverLight, P> helper(this, record_child_orig, pass_left_child);
     TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
+    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.getMove(), helper);
     CATCH_DFPN;
     if (false == helper.result) return false;
   }
