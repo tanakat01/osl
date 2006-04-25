@@ -257,6 +257,24 @@ Table::Table()
 	  }
 	}
       }
+      if (king_y <= 2)
+      {
+	for (int x = std::max(king_x - 1, 1);
+	     x < std::min(king_x + 1, 9); x++)
+	{
+	  adhoc_adjust(valueOf(king, WHITE, Position(x, 4), PAWN),
+		       1.25);
+	}
+      }
+      if (king_y >= 8)
+      {
+	for (int x = std::max(king_x - 1, 1);
+	     x < std::min(king_x + 1, 9); x++)
+	{
+	  adhoc_adjust(valueOf(king, BLACK, Position(x, 6), PAWN),
+		       1.25);
+	}
+      }
       // 端玉に対するボーナス
       if (king_x == 1 || king_x == 9)
       {
