@@ -20,7 +20,7 @@ struct osl::RepetitionCounter::Table : public map_t
 {
 };
 
-static const int initial_capacity = 1024;
+static const int initial_capacity = 256;
 
 void osl::RepetitionCounter::
 clear() 
