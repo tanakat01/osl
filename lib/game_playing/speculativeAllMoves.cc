@@ -59,13 +59,18 @@ clear()
 struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::StatusLock
 {
   volatile Status& status;
-  StatusLock(volatile Status *s) : status(*s)
+  const Status in, out;
+  StatusLock(volatile Status *s, Status i, Status o) : status(*s), in(i), out(o)
   {
-    status = RUNNING;
+    status = in;
+  }
+  StatusLock(volatile Status *s, Status i) : status(*s), in(i), out(*s)
+  {
+    status = in;
   }
   ~StatusLock()
   {
-    status = FINISHED;
+    status = out;
   }
 };
 
@@ -74,8 +79,10 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   GameState& state;
   SearchPlayer& player;
   MoveVector moves;
+  volatile Status& status;
   int index;
-  Generator(GameState& s, SearchPlayer& p) : state(s), player(p), index(-1)
+  Generator(GameState& s, SearchPlayer& p, volatile Status& st) 
+    : state(s), player(p), status(st), index(-1)
   {
   }
   static int convert(Player player, int value)
@@ -132,7 +139,11 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   {
     try
     {
-      const MoveWithComment result = player.selectBestMove(state, 1, 0);
+      MoveWithComment result;
+      {
+	StatusLock lk(&status, PREDICTION2);
+	result = player.selectBestMove(state, 1, 0);
+      }
       if (result.move.isNormal())
       {
 	moves.push_back(result.move);
@@ -230,7 +241,7 @@ SearchAllMoves::setUp(const GameState& main_state,
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     player->setVerbose(false);
     state = main_state.clone();
-    generator.reset(new Generator(*state, *player));
+    generator.reset(new Generator(*state, *player, status));
     seconds = standard_seconds;
   }
   catch (std::exception& e)
@@ -247,13 +258,17 @@ SearchAllMoves::run()
   if (! player)
     return;
   
-  StatusLock lk(&status);
+  StatusLock lk(&status, RUNNING, FINISHED);
   while (true) 
   {
     boost::thread::yield(); // test whether opponent's move has arrived
     if (stop_flag)
       return;
-    Move prediction = generator->nextMove();
+    Move prediction;
+    {
+      StatusLock lk(&status, PREDICTION1);
+      prediction = generator->nextMove();
+    }
     if (! prediction.isNormal())
       return;
     if (stop_flag)
@@ -266,6 +281,7 @@ SearchAllMoves::run()
 const osl::game_playing::MoveWithComment osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::testMove(Move predicted_move)
 {
+  StatusLock lk(&status, SEARCH1);
   {
     Mutex::scoped_lock lk(mutex);
     current_move = predicted_move;
@@ -277,8 +293,11 @@ SearchAllMoves::testMove(Move predicted_move)
   MoveWithComment result(Move::INVALID());
   std::cerr << "prediction (" << seconds << ") "
 	    << record::csa::show(predicted_move) << " ";
+  const time_t now = time(0);
+  std::cerr << ctime(&now);
   try
   {
+    StatusLock lk(&status, SEARCH2);
     result = (seconds > 0)
       ? player->searchWithSecondsForThisMove(*state, seconds)
       : player->selectBestMove(*state, -1, -1); // infty
@@ -327,6 +346,7 @@ SearchAllMoves::stopNow()
   waitRunning();
   if (player && status != FINISHED)
   {
+    std::cerr << "stopNow " << status << "\n";
     const bool success
       = player->stopSearchNow();
     if (! success)

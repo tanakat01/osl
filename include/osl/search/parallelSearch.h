@@ -122,10 +122,10 @@ namespace osl
       int getPriority() const{
 	return job_content->getPriority();
       }
-      void stopNow() {
+      void stopNow() const {
 	job_content->stopNow();
       }
-      void checkStop(){
+      void checkStop() const {
 	job_content->checkStop();
       }
       void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
@@ -198,7 +198,7 @@ namespace osl
       /** shared_mutex ¤ò lock ¤¹¤ë */
       bool pop_back_job();
     public:      
-      void checkStop();
+      void checkStop() const;
       const Job getCurrentJob() const{
 	return current_job;
       }

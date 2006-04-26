@@ -16,6 +16,11 @@
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/alarm.h"
+
+#ifdef OSL_SMP
+# include "osl/search/parallelSearch.h"
+#endif
+
 #include <boost/shared_ptr.hpp>
 #include <boost/utility.hpp>
 
@@ -44,10 +49,13 @@ namespace osl
     private:
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
+      const Worker *worker_cache;
 #ifdef OSL_SMP
     public:
-      void setCheckmateSearcher(checkmate_t *new_checkmate) {
+      void setCheckmateSearcher(checkmate_t *new_checkmate,
+				const Worker *new_worker) {
 	checkmate_searcher = new_checkmate;
+	worker_cache = new_worker;
       }
     private:
 #endif
@@ -79,6 +87,10 @@ namespace osl
       void testTimeOut() { 
 	if (stop_flag == Alarm::TIMEOUT)
 	  throwTimeOut();
+#ifdef OSL_SMP
+	if (worker_cache)
+	  worker_cache->checkStop();
+#endif
       }
       /**
        * state のコピーを行う.

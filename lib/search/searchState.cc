@@ -26,8 +26,8 @@ SearchStateShared::~SearchStateShared()
 
 osl::search::
 SearchStateCore::SearchStateCore(const NumEffectState& s, checkmate_t& c)
-  : current_state(s), checkmate_searcher(&c), current_path(s.getTurn()),
-    root_depth(0), 
+  : current_state(s), checkmate_searcher(&c), worker_cache(0),
+    current_path(s.getTurn()), root_depth(0), 
     stop_flag(Alarm::UNAVAILABLE)
 {
   setState(s);			// initialize shared

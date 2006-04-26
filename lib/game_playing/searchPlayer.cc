@@ -51,7 +51,7 @@ SearchPlayer::SearchPlayer()
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
     stop_flag(0),
-    copy_history_table(false)
+    copy_history_table(false), plan_stop(false)
 {
 }
 
@@ -62,7 +62,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),
-    stop_flag(0)
+    stop_flag(0), copy_history_table(copy.copy_history_table), plan_stop(false)
 {
   if (copy.table_stack_ptr)
     table_stack_ptr.reset(new TableStack(*copy.table_stack_ptr));
@@ -102,6 +102,7 @@ SearchPlayer::canStopSearch()
 bool osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
+  plan_stop = true;
   if (! stop_flag.notify)
   {
     std::cerr << "SearchPlayer stop_flag is null ";

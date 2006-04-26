@@ -58,6 +58,8 @@ namespace osl
       HistoryTable history_table;
       bool copy_history_table;
       boost::scoped_ptr<search::HasTimer> searcher;
+      /** 探索に入る前に止める */
+      volatile bool plan_stop;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);

@@ -89,8 +89,11 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
     if (seconds_for_this_move < 10)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
-  stop_flag = searcher.alarmSwitch();
   MoveWithComment best_move;
+  if (plan_stop)
+    return best_move;
+
+  stop_flag = searcher.alarmSwitch();
   best_move.move 
     = searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
 					config.initial_limit,

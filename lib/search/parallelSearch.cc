@@ -130,7 +130,7 @@ bool osl::search::Worker::pop_back_job() {
   return job_pool->pop_back();
 }
 
-void osl::search::Worker::checkStop() {
+void osl::search::Worker::checkStop() const {
   if (!current_job.isNull()) { // sometimes, root worker has no job
     current_job.checkStop();
   }
