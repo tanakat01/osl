@@ -28,6 +28,7 @@ namespace osl
 {
   namespace search
   {
+    class Worker;
     /**
      * 並列探索をする場合に共有されるもの
      */
