@@ -289,7 +289,7 @@ namespace osl
       void setIndex(int newIndex) { index=newIndex;}
       void operator()(void) {
 	checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
-	f.setCheckmateSearcher(my_checkmate);
+	f.setCheckmateSearcher(my_checkmate, getWorker());
 	result=f.template examineMovesPar<Turn,Policy>(moves,index,policy,best_move,max_val);
 	assert(result || best_move.validMove());
 	setFinished(true);

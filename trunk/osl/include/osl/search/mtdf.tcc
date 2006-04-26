@@ -59,15 +59,15 @@ setInitialGuess()
   setInitialGuess(eval.value());
 }
 
+#ifdef OSL_SMP
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 void osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
-setCheckmateSearcher(checkmate_t * c)
+setCheckmateSearcher(checkmate_t * c, const Worker *w)
 {
   checkmate_searcher=c;
-#ifdef OSL_SMP
-  memory_tester.setCheckmateSearcher(c);
-#endif
+  memory_tester.setCheckmateSearcher(c, w);
 }
+#endif
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 bool osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
@@ -529,7 +529,7 @@ namespace osl
       void setIndex(int newIndex) { index=newIndex;}
       void operator()(void) {
 	checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
-	f.setCheckmateSearcher(my_checkmate);
+	f.setCheckmateSearcher(my_checkmate, getWorker());
 	f.template examineMovesParBlock<Turn>(shared, limit, index, last);
 	setFinished(true);
       }

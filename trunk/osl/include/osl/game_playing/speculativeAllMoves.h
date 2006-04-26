@@ -79,7 +79,9 @@ namespace osl
     class SpeculativeAllMoves::SearchAllMoves
     {
     public:
-      enum Status { INITIAL, RUNNING, FINISHED };
+      enum Status { 
+	INITIAL, RUNNING, PREDICTION1, PREDICTION2, SEARCH1, SEARCH2, FINISHED
+      };
       class Generator;
     private:
       boost::shared_ptr<GameState> state;

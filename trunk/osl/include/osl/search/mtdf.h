@@ -70,8 +70,9 @@ namespace osl
       void setInitialGuess(int guess);
       /** threshold の初期値を推定 */
       void setInitialGuess();
-      void setCheckmateSearcher(checkmate_t *c);
-
+#ifdef OSL_SMP
+      void setCheckmateSearcher(checkmate_t *c, const Worker *w);
+#endif
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
 
       // 探索の入り口
