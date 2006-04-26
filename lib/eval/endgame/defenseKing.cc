@@ -200,6 +200,18 @@ Table::Table()
 		    defense_y > king_y))
 		bonus_white_king = std::min(100, bonus_white_king);
 	    }
+	    if (ptype == KNIGHT)
+	    {
+	      if ((defense_x == 2 || defense_x == 8) &&
+		  (defense_y == 1 || defense_y == 9))
+	      {
+	      }
+	      else
+	      {
+		bonus_black_king = std::min(100, bonus_black_king);
+		bonus_white_king = std::min(100, bonus_white_king);
+	      }
+	    }
 
 	    const int black_defense =  multiply(ptype_value,bonus_black_king);
 	    const int white_defense = -multiply(ptype_value,bonus_white_king);
