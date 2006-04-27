@@ -189,7 +189,7 @@ Table::Table()
 	    int bonus_white_king
 	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
 	    // 端の方にはボーナスをあげない (自玉の近くの端歩以外
-	    if (near_edge)
+	    if (near_edge || ptype == LANCE)
 	    {
 	      if (!(ptype == PAWN &&
 		    (defense_x == 1 || defense_x == 9) &&
