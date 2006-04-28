@@ -18,12 +18,18 @@ namespace osl
     class PawnBonus
     {
       CArray<int,2> pawn_on_stand;
+      CArray<int,2> lance_on_stand;
+      CArray<int,2> knight_on_stand;
       CArray<int,2> pawns;
     public:
       PawnBonus(const SimpleState& state) 
       {
 	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
 	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
+	lance_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, LANCE);
+	lance_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, LANCE);
+	knight_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, KNIGHT);
+	knight_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, KNIGHT);
 	pawns[playerToIndex(BLACK)] = 0;
 	pawns[playerToIndex(WHITE)] = 0;
 	for (int i = PtypeTraits<PAWN>::indexMin;
@@ -38,7 +44,9 @@ namespace osl
       }
       static int value(Progress16 progress16,
 		       int black_pawn, int white_pawn,
-		       int black_pawn_total, int white_pawn_total)
+		       int black_pawn_total, int white_pawn_total,
+		       int black_lance, int white_lance,
+		       int black_knight, int white_knight)
       {
 	int result = 0;
 	if (black_pawn > 1)
@@ -56,6 +64,23 @@ namespace osl
 	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
 	  result += PtypeEvalTraits<PAWN>::val / 2;
 	}
+	if (black_lance > 1)
+	{
+	  result -= (black_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
+	}
+	if (black_knight > 1)
+	{
+	  result -= (black_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+	if (white_lance > 1)
+	{
+	  result += (white_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
+	}
+	if (white_knight > 1)
+	{
+	  result += (white_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+
 	return result;
       }
       int value(Progress16 progress16) const { 
@@ -64,7 +89,11 @@ namespace osl
 	return value(progress16, 
 		     pawn_on_stand[playerToIndex(BLACK)], 
 		     pawn_on_stand[playerToIndex(WHITE)],
-		     pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)]);
+		     pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)],
+		     lance_on_stand[playerToIndex(BLACK)], 
+		     lance_on_stand[playerToIndex(WHITE)],
+		     knight_on_stand[playerToIndex(BLACK)], 
+		     knight_on_stand[playerToIndex(WHITE)]);
       }
 
       void doSimpleMove(const SimpleState&, Position, Position, int)
@@ -78,6 +107,14 @@ namespace osl
 	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
 	}
+	if (ptype == LANCE)
+	{
+	  lance_on_stand[playerToIndex(state.getTurn())]--;
+	}
+	if (ptype == KNIGHT)
+	{
+	  knight_on_stand[playerToIndex(state.getTurn())]--;
+	}
       }
       void doCaptureMove(const SimpleState& state, Position, Position, 
 			 Piece victim, int)
@@ -90,6 +127,14 @@ namespace osl
 	  assert(pawns[playerToIndex(BLACK)] + pawns[playerToIndex(WHITE)] == 18);
 	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
 	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	}
+	if (unpromote(victim.ptype()) == LANCE)
+	{
+	  lance_on_stand[playerToIndex(state.getTurn())]++;
+	}
+	if (unpromote(victim.ptype()) == KNIGHT)
+	{
+	  knight_on_stand[playerToIndex(state.getTurn())]++;
 	}
       }
     };
