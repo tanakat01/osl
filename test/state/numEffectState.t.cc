@@ -44,6 +44,7 @@ class EffectTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST(testCountEffect2);
   CPPUNIT_TEST(testCountEffect);
+  CPPUNIT_TEST(testCountEffectPin);
   CPPUNIT_TEST(testCountKingEffect);
   CPPUNIT_TEST(testKingCanBeCaptured);
 
@@ -73,6 +74,7 @@ public:
 
   void testCountEffect2();
   void testCountEffect();
+  void testCountEffectPin();
   void testCountKingEffect();
   void testKingCanBeCaptured();
   void testCsaFiles();
@@ -513,6 +515,28 @@ void EffectTest::testCountEffect()
   CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(WHITE, Position(5,5)));
   CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect(WHITE, Position(4,5)));
   CPPUNIT_ASSERT_EQUAL(4, ne_state.countEffect(WHITE, Position(5,2)));
+}
+
+void EffectTest::testCountEffectPin()
+{
+  SimpleState state=CsaString(
+    "P1-KY * -KI * -KE *  *  * +RY\n"
+    "P2 * -OU * -GI+GI *  *  *  * \n"
+    "P3 * -GI * -KI *  *  *  *  * \n"
+    "P4-FU+KE-FU-FU-FU * +KA * -FU\n"
+    "P5 * -FU *  *  * +FU *  *  * \n"
+    "P6+FU * +FU+FU+FU *  *  * +FU\n"
+    "P7 * +FU *  *  * +GI *  *  * \n"
+    "P8 * +OU+KI-RY *  * +FU *  * \n"
+    "P9+KY *  *  *  *  *  *  * +KY\n"
+    "P+00KA00KE00KY00FU00FU00FU\n"
+    "P-00KI00KE00FU\n"
+    "-\n").getInitialState();
+  state_t ne_state(state);
+  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect(BLACK, Position(7,7)));
+  PieceMask pin;
+  pin.set(ne_state.getPieceOnBoard(Position(7,8)).number());
+  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(BLACK, Position(7,7), pin));
 }
 
 void EffectTest::testCountKingEffect()

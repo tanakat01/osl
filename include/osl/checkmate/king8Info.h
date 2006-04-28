@@ -31,8 +31,14 @@ namespace osl
       static const King8Info make(NumEffectState const& state,Position king,PieceMask pinned);
       template<Player P>
       static const King8Info make(NumEffectState const& state,Position king);
+      template<Player P>
+      static const King8Info makeAndSetPin(NumEffectState const& state,Position king,
+					   PieceMask& out);
       /** alt(attack) のking について計算 */
       static const King8Info make(Player attack, NumEffectState const& state);
+      /** alt(attack) のking について計算. 副作用でpinも求める */
+      static const King8Info makeAndSetPin(Player attack, NumEffectState const& state,
+					   PieceMask& pins);
 
       /** 0-7 bit 目を返す */
       unsigned int dropCandidate() const

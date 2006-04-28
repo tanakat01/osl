@@ -10,6 +10,7 @@
 #include "osl/effect_util/shadowEffect.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/pin.h"
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 
@@ -550,14 +551,15 @@ check(const NumEffectState& state, MoveVector& moves,
   Position8 sendoffs;
   const Position king_position = state.getKingPosition(alt(P));
   effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
-  check(state, no_liberty, sendoffs, moves);
+  const PieceMask pins = effect_util::Pin::make(state,king_position,alt(P));
+  check(state, no_liberty, sendoffs, pins, moves);
 }
 
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
-      MoveVector& moves)
+      PieceMask pins, MoveVector& moves)
 {
   assert(moves.empty());
   using namespace move_action;
@@ -596,7 +598,7 @@ check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
       }
       if (! sendoffs.isMember(to))
       {
-	const int defense = state.countEffect(alt(P),to);
+	const int defense = state.countEffect(alt(P),to, pins);
 	int offense = state.countEffect(P,to) + no_liberty;
 	const bool may_effective = offense && (! sendoffs.empty());
 	if (p->isDrop())

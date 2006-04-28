@@ -13,6 +13,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(QuiescenceGeneratorTest);
   CPPUNIT_TEST(testOpenCheck);
   CPPUNIT_TEST(testCheck);
+  CPPUNIT_TEST(testCheckPin);
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testEscapeFromLastMove);
   CPPUNIT_TEST(testEscapeByMoveOnly);
@@ -36,6 +37,7 @@ public:
   void testEscapeByMoveOnly();
   void testOpenCheck();
   void testCheck();
+  void testCheckPin();
   void testAdvanceBishop();
   void testAttackKing8();
   void testAttackMajorPiece();
@@ -235,6 +237,30 @@ void QuiescenceGeneratorTest::testOpenCheck()
   }
 }
 
+void QuiescenceGeneratorTest::testCheckPin()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * -KI * -KE *  *  * +RY\n"
+			   "P2 * -OU * -GI+GI *  *  *  * \n"
+			   "P3 * -GI * -KI *  *  *  *  * \n"
+			   "P4-FU+KE-FU-FU-FU * +KA * -FU\n"
+			   "P5 * -FU *  *  * +FU *  *  * \n"
+			   "P6+FU * +FU+FU+FU *  *  * +FU\n"
+			   "P7 * +FU *  *  * +GI *  *  * \n"
+			   "P8 * +OU+KI-RY *  * +FU *  * \n"
+			   "P9+KY *  *  *  *  *  *  * +KY\n"
+			   "P+00KA00KE00KY00FU00FU00FU\n"
+			   "P-00KI00KE00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::check(state, moves);
+    // ¢§7º∑∂‚§«…È§±
+    const Move m77ki(Position(7,7),GOLD,WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m77ki)); 
+  }
+}
+
 void QuiescenceGeneratorTest::testCheck()
 {
   {
@@ -296,9 +322,9 @@ void QuiescenceGeneratorTest::testCheck()
   }
   {
     NumEffectState state(CsaString(
-			   "P1-KY *  *  *  *  *  *  *  * \n"
-			   "P2-OU-KI+RY *  *  *  *  *  * \n"
-			   "P3-FU-FU *  *  *  *  *  *  * \n"
+			   "P1-KY-KE *  *  *  *  *  *  * \n"
+			   "P2 * -OU-KI+RY *  *  *  *  * \n"
+			   "P3-FU-FU-FU-GI *  *  *  *  * \n"
 			   "P4 *  *  *  *  *  *  *  *  * \n"
 			   "P5 *  *  *  *  *  *  *  *  * \n"
 			   "P6 *  *  *  *  *  *  *  *  * \n"
@@ -309,7 +335,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::check(state, moves, true); // 81GI
+    QuiescenceGenerator<BLACK>::check(state, moves, false); // 71GI
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
 }

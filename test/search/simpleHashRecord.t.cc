@@ -15,9 +15,7 @@ class SimpleHashRecordTest : public CppUnit::TestFixture
 public:
   void testSize()
   {
-#ifndef OSL_SMP
-    CPPUNIT_ASSERT(sizeof(SimpleHashRecord) <= 192);
-#endif
+    CPPUNIT_ASSERT(sizeof(SimpleHashRecord) <= 256);
   }
   void testAbsoluteBound()
   {
