@@ -926,6 +926,7 @@ searchMain(QuiescenceRecord *record,
     if (has_record)
       QuiescenceGenerator<P>::check(state.state(), (king_info.liberty() == 0),
 				    record->sendOffPosition<P>(state.state()), 
+				    record->pins(state.state()),
 				    moves);
     else
       QuiescenceGenerator<P>::check(state.state(), moves,

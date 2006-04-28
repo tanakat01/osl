@@ -117,9 +117,18 @@ template<osl::Player P>
 const osl::checkmate::King8Info osl::checkmate::
 King8Info::make(NumEffectState const& state,Position target)
 {
+  PieceMask dummy;
+  return makeAndSetPin<P>(state, target, dummy);
+}
+
+template <osl::Player P>
+const osl::checkmate::King8Info osl::checkmate::
+King8Info::makeAndSetPin(NumEffectState const& state, Position target,
+			 PieceMask& pins)
+{
   const Player altP=PlayerTraits<P>::opponent;
-  PieceMask pinned=effect_util::Pin::make(state,target,altP);
-  return make<P>(state,target,pinned);
+  pins=effect_util::Pin::make(state,target,altP);
+  return make<P>(state,target,pins);
 }
 
 const osl::checkmate::King8Info osl::checkmate::
@@ -130,6 +139,17 @@ King8Info::make(Player attack, NumEffectState const& state)
     return make<BLACK>(state, king);
   else
     return make<WHITE>(state, king);
+}
+
+const osl::checkmate::King8Info osl::checkmate::
+King8Info::makeAndSetPin(Player attack, NumEffectState const& state,
+			 PieceMask& pins)
+{
+  const Position king=state.getKingPosition(alt(attack));
+  if (attack == BLACK)
+    return makeAndSetPin<BLACK>(state, king, pins);
+  else
+    return makeAndSetPin<WHITE>(state, king, pins);
 }
 
 

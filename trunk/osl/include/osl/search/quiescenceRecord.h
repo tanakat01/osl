@@ -115,6 +115,7 @@ namespace osl
       QuiescenceThreat threat1, threat2;
       mutable Position8 sendoffs;
       mutable King8Info king8info;
+      mutable PieceMask pin_cache;
       /** upper_bound, lower_bound, static_value ¤òÃµº÷¤·¤¿¿¼¤µ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
@@ -203,18 +204,33 @@ namespace osl
 	else
 	  return sendOffPosition<WHITE>(state);
       }
+    private:
+      void makeKing8InfoInLock(const NumEffectState& state) const
+      {
+	if (! king8info_initialized)
+	{
+	  king8info = King8Info::makeAndSetPin(state.getTurn(), state, pin_cache);
+	  king8info_initialized = true;
+	}
+      }
+    public:
       const King8Info& 
       king8Info(const NumEffectState& state) const
       {
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
-	if (! king8info_initialized)
-	{
-	  king8info = King8Info::make(state.getTurn(), state);
-	  king8info_initialized = true;
-	}
+	makeKing8InfoInLock(state);
 	return king8info;
+      }
+      const PieceMask 
+      pins(const NumEffectState& state) const
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	makeKing8InfoInLock(state);
+	return pin_cache;
       }
 
       void setVisited(bool value=true) { 
