@@ -217,15 +217,31 @@ Table::Table()
       for (int x=1; x<=9; ++x)
       {
 	const Position b(x,1);
-	adhoc_adjust(valueOf(king, WHITE, b, GOLD),    0.5);
-	adhoc_adjust(valueOf(king, WHITE, b, PSILVER), 0.5);
+	if (x <= 2 || x >= 8)
+	{
+	  adhoc_adjust(valueOf(king, WHITE, b, GOLD),    0.25);
+	  adhoc_adjust(valueOf(king, WHITE, b, PSILVER), 0.25);
+	}
+	else
+	{
+	  adhoc_adjust(valueOf(king, WHITE, b, GOLD),    0.5);
+	  adhoc_adjust(valueOf(king, WHITE, b, PSILVER), 0.5);
+	}
 	adhoc_adjust(valueOf(king, WHITE, b, PKNIGHT), 0.5);
 	adhoc_adjust(valueOf(king, WHITE, b, PLANCE),  0.5);
 	adhoc_adjust(valueOf(king, WHITE, b, PPAWN),   0.5);
 
 	const Position w(x,9);
-	adhoc_adjust(valueOf(king, BLACK, w, GOLD),    0.5);
-	adhoc_adjust(valueOf(king, BLACK, w, PSILVER), 0.5);
+	if (x <= 2 || x >= 8)
+	{
+	  adhoc_adjust(valueOf(king, BLACK, w, GOLD),    0.25);
+	  adhoc_adjust(valueOf(king, BLACK, w, PSILVER), 0.25);
+	}
+	else
+	{
+	  adhoc_adjust(valueOf(king, BLACK, w, GOLD),    0.5);
+	  adhoc_adjust(valueOf(king, BLACK, w, PSILVER), 0.5);
+	}
 	adhoc_adjust(valueOf(king, BLACK, w, PKNIGHT), 0.5);
 	adhoc_adjust(valueOf(king, BLACK, w, PLANCE),  0.5);
 	adhoc_adjust(valueOf(king, BLACK, w, PPAWN),   0.5);
