@@ -1070,7 +1070,8 @@ searchMain(QuiescenceRecord *record,
     if ((depthFromRoot() < QSearchPrivateTraits::AttackKing8DepthFromRoot)
 	|| (last_move.isNormal() && last_move.ptype() == KING
 	    && last_move.capturePtype() != PTYPE_EMPTY)
-	|| (parent && parent->threatmate.isThreatmate(alt(P))
+	|| ((parent && parent->threatmate.isThreatmate(alt(P))
+	     || (king_info.liberty() == 0))
 	    && depthFromRoot() < 2+QSearchPrivateTraits::AttackKing8DepthFromRoot)
 	|| QSearchUtil<has_record>::moreMoves(record))
     {

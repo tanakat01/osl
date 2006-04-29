@@ -624,7 +624,9 @@ check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
 	}
 	else if (defense == offense)
 	{
-	  if (unpromote(p->ptype()) == PAWN)
+	  if ((unpromote(p->ptype()) == PAWN)
+	      || state.hasEffectByPtype<PAWN>(P, to)
+	      || state.hasEffectByPtype<LANCE>(P, to))
 	    moves.push_back(*p);
 	  else if (may_effective)
 	    merginal_moves.push_back(*p);

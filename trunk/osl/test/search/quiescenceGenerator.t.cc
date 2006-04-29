@@ -265,6 +265,25 @@ void QuiescenceGeneratorTest::testCheck()
 {
   {
     NumEffectState state(CsaString(
+			   "P1-KY * -KI * -KE *  *  * +RY\n"
+			   "P2 * -OU * -GI+GI *  *  *  * \n"
+			   "P3 * -GI * -KI *  *  *  *  * \n"
+			   "P4-FU+KE-FU-FU-FU * +KA * -FU\n"
+			   "P5 * -FU *  *  * +FU *  *  * \n"
+			   "P6+FU * +FU+FU+FU *  *  * +FU\n"
+			   "P7 * +OU+KA *  * +GI *  *  * \n"
+			   "P8 *  *  * -RY *  * +FU *  * \n"
+			   "P9+KY *  *  *  *  *  *  * +KY\n"
+			   "P+00KI00KE00KY00FU00FU00FU\n"
+			   "P-00KI00KE00FU00FU\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::check(state, moves);
+    const Move m86ki(Position(8,6), GOLD, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m86ki));
+  }
+  {
+    NumEffectState state(CsaString(
 			   "P1-KY-KE * -KI *  *  *  * +RY\n"
 			   "P2 * -OU *  * -GI *  * +NG-KY\n"
 			   "P3 * -FU *  *  *  *  * -FU * \n"
