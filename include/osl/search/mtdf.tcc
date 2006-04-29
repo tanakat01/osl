@@ -879,7 +879,7 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
       if (EvalTraits<P>::betterThan(threshold, upper_bound))
       {
 	// relax upper_bound (in case for search instability)
-	upper_bound += triage_value/8;
+	upper_bound = (threshold + triage_value/8)&(~1);
       }
 
       const SearchMove *target = p->second;
