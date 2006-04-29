@@ -637,6 +637,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   // killer move を試す
   if ((! record->is_king_in_check)	// TODO: はずす
+#ifdef NO_KILLER_MOVES_IN_THREATMATE
+      && ! record->threatmate().maybeThreatmate(P)
+#endif
       && (curLimit() >= Probabilities_t::KillerMove))
   {
     // killer move
