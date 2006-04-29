@@ -9,6 +9,7 @@
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
@@ -285,6 +286,14 @@ namespace osl
 	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
 	return win;
+      }
+      /** FixedDepthSearcher を呼ぶ */
+      template <Player P>
+      bool isWinningStateShort(int depth, Move& checkmate_move)
+      {
+	checkmate::FixedDepthSearcher searcher(current_state);
+	const ProofDisproof pdp=searcher.hasCheckmateMove<P>(depth, checkmate_move);
+	return pdp.isCheckmateSuccess();
       }
       /**
        * P の手番でPの玉に詰めろがかかっているかどうか
