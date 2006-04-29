@@ -841,6 +841,28 @@ void QuiescenceGeneratorTest::testBreakThreatmate()
 						moves);
     CPPUNIT_ASSERT(! moves.empty());
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  * -KY\n"
+			   "P2 *  *  * -FU+FU *  *  *  * \n"
+			   "P3-FU+RY *  *  *  * +TO+HI-FU\n"
+			   "P4 *  *  * +FU * -GI+KA *  * \n"
+			   "P5 *  * +FU * -GI-FU-FU *  * \n"
+			   "P6 * +KI *  * -OU * -KE *  * \n"
+			   "P7+FU+FU-KI *  * -TO *  * +FU\n"
+			   "P8+OU * -KI *  *  *  *  *  * \n"
+			   "P9+KY *  *  *  *  * +GI * +KY\n"
+			   "P+00KA00KI00GI00KE00FU00FU00FU\n"
+			   "P-00KE00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    const Move m88ki(Position(7,8), Position(8,8), GOLD, PTYPE_EMPTY, false, WHITE);
+    QuiescenceGenerator<BLACK>::breakThreatmate(state, m88ki, PieceMask(),
+						moves);
+    const Move m96fu(Position(9,7), Position(9,6), PAWN, PTYPE_EMPTY, false, BLACK);
+    
+    CPPUNIT_ASSERT(moves.isMember(m96fu));
+  }
 }
 
 
