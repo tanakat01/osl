@@ -924,7 +924,8 @@ breakThreatmate(const NumEffectState& state,
   move_action::Store store(all_moves);
   assert(threatmate.isNormal());
   const Position target = threatmate.to();
-  
+
+  // defense by add effect
   move_generator::GenerateAddEffect<false>::generate<NumEffectState>
     (P, state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
@@ -969,7 +970,20 @@ breakThreatmate(const NumEffectState& state,
   }
   // 長い利きのblock他
 
-  // unusual moves
+  const Position king_position = state.getKingPosition(P);
+  // make a space for king
+  {
+    move_action::Store store(moves);
+    for (int i=UL; i<=DR; ++i)
+    {
+      const Piece p = state.getPieceAt(Board_Table.nextPosition
+				       (P,king_position,Direction(i)));
+      if (! (p.isPiece() && p.owner() == P))
+	continue;
+      move_generator::PieceOnBoard<P>::generate(state, p, store);
+    }
+  }
+  // defence by add effect: unusual moves
   const size_t minimum_moves = 8;
   for (MoveVector::const_iterator p=major_piece.begin(); 
        p!=major_piece.end() && moves.size() < minimum_moves; ++p)
