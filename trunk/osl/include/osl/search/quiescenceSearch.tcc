@@ -506,6 +506,17 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
   QuiescenceRecord *record
     = qallocate(table, state.currentHash(), depth()-QSearchTraits::MaxDepth,
 		state.lastRecordPtr());
+  const QuiescenceRecord *parent 
+    = (state.hasLastRecord(1) && state.lastRecord(1)) 
+    ? &(state.lastRecord(1)->qrecord) : 0;
+  if (! record && parent 
+      && (parent->threatmate.maybeThreatmate(alt(P))
+	  || (parent->threatmate.status(P).status()
+	      == ThreatmateState::CHECK_AFTER_THREATMATE)))
+  {
+    record
+      = qallocate(table, state.currentHash(), 0, state.lastRecordPtr());
+  }
   int result;
   if (record)
   {
@@ -513,6 +524,9 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
     assert((! record->isVisited()) || state.abort(Move::INVALID()));
 #endif
     record->setVisited();
+    const bool is_king_in_check = EffectUtil::isKingInCheck(P, state.state());
+    record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
+			      is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth);
     record->setVisited(false);
@@ -646,8 +660,14 @@ searchMain(QuiescenceRecord *record,
     assert(record);
     // try simulation if record exists
     Move checkmate_move=Move::INVALID();
-    const bool win = state.isWinningState<P>
+    bool win = state.isWinningState<P>
       (0, checkmate_move, record->attack_oracle);
+#ifdef FIXED_DEPTH_SEARCHER_IN_QUIESCENCE
+    if (! win && record->threatmate.mayHaveCheckmate(alt(P)))
+    {
+      win = state.isWinningStateShort<P>(2, checkmate_move);
+    }
+#endif
     if (win)
     {      
       const int result = base_t::winByCheckmate(P);
@@ -734,23 +754,30 @@ searchMain(QuiescenceRecord *record,
   }
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
-  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move))
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move)) {
+    const int result = base_t::winByCheckmate(P);
+    assert(checkmate_move.isValid());
+    if(has_record)
     {
-      const int result = base_t::winByCheckmate(P);
-      assert(checkmate_move.isValid());
-      if(has_record)
-      {
-	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
-			      result, checkmate_move);
-      }
-      return result;
+      record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
+			    result, checkmate_move);
     }
+    return result;
+  }
+
+  if (depth() <= 0 && has_record) {
+    if (record->threatmate.maybeThreatmate(P))
+      return ev.value() + base_t::threatmatePenalty(P);
+    if (record->threatmate.mayHaveCheckmate(alt(P)))
+      return ev.value() + base_t::threatmatePenalty(alt(P));
+  }
 
   const Ptype last_capture = last_move.isNormal() 
     ? last_move.capturePtype() : PTYPE_EMPTY;
   const Ptype last_ptype = last_move.isNormal() 
     ? last_move.ptype() : PTYPE_EMPTY;
   const bool king_escape = (last_ptype == KING) && last_capture == PTYPE_EMPTY;
+
   if ((depth() + std::min(additional_depth,2) <= -2)
       || (depth() <= 0 && additional_depth == 0)
       || (! king_escape
@@ -925,8 +952,9 @@ searchMain(QuiescenceRecord *record,
 
   // ²¦¼ê
   const Move last2_move = state.lastMove(2);
-  if ((depth() > 0 || (last2_move.isNormal() 
-		       && last2_move.capturePtype() == ROOK))
+  if ((depth() > 2
+       || (depth() > 0 && !(has_record && record->threatmate.maybeThreatmate(P)))
+       || (last2_move.isNormal() && last2_move.capturePtype() == ROOK))
       && ! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
   {
     moves.clear();
