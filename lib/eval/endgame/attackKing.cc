@@ -175,7 +175,7 @@ Table::Table()
 		valueOf(king, WHITE, attacker, ptype) 
 		  = EvalTraits<BLACK>::max(ptype_value, black_attack);
 		// 玉と同じ筋の方のボーナスを高くする
-		if (relative_y == 1)
+		if (relative_y == 0)
 		{
 		  adhoc_adjust(valueOf(king, BLACK, attacker, ptype),
 			       0.98);
