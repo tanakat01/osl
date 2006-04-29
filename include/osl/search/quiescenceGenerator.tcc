@@ -83,7 +83,7 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 template <osl::Player P> inline
 void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceFirstSelection(const NumEffectState& state,
-			       const MoveVector& all_moves,
+			       PieceMask pins, const MoveVector& all_moves,
 			       MoveVector& moves,
 			       MoveVector& expensive_drops)
 {
@@ -93,7 +93,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
     // 取る手は重複
     const Position to = p->to();
     {
-      const int defense = state.countEffect(alt(P),to);
+      const int defense = state.countEffect(alt(P),to, pins);
       const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
       if (p->ptype() != PAWN)
       {
@@ -195,7 +195,8 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-attackMajorPiece(const NumEffectState& state, MoveVector& moves) 
+attackMajorPiece(const NumEffectState& state, PieceMask pins,
+		 MoveVector& moves) 
 {
   assert(moves.empty());
   using namespace move_action;
@@ -233,9 +234,9 @@ attackMajorPiece(const NumEffectState& state, MoveVector& moves)
 
   // first pass
   MoveVector drops_supported, drops_unsupported;
-  attackMajorPieceFirstSelection(state, unsupported, moves, 
+  attackMajorPieceFirstSelection(state, pins, unsupported, moves, 
 				 drops_unsupported);
-  attackMajorPieceFirstSelection(state, supported, moves, 
+  attackMajorPieceFirstSelection(state, pins, supported, moves, 
 				 drops_supported);
   // second pass
   if (moves.size() > 5)
@@ -545,21 +546,20 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-check(const NumEffectState& state, MoveVector& moves,
+check(const NumEffectState& state, PieceMask pins, MoveVector& moves,
       bool no_liberty)
 {
   Position8 sendoffs;
   const Position king_position = state.getKingPosition(alt(P));
   effect_util::SendOffPosition::find<P>(state, king_position, sendoffs);
-  const PieceMask pins = effect_util::Pin::make(state,king_position,alt(P));
-  check(state, no_liberty, sendoffs, pins, moves);
+  check(state, pins, no_liberty, sendoffs, moves);
 }
 
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
-      PieceMask pins, MoveVector& moves)
+check(const NumEffectState& state, PieceMask pins, bool no_liberty, 
+      const Position8& sendoffs, MoveVector& moves)
 {
   assert(moves.empty());
   using namespace move_action;
@@ -651,7 +651,7 @@ check(const NumEffectState& state, bool no_liberty, const Position8& sendoffs,
 
 template <osl::Player P> 
 void osl::search::QuiescenceGenerator<P>::
-promote(const NumEffectState& state, MoveVector& moves)
+promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   assert(moves.empty());
   using namespace move_action;
@@ -662,7 +662,7 @@ promote(const NumEffectState& state, MoveVector& moves)
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
     const Position to = p->to();
-    const int defense = state.countEffect(alt(P),to);
+    const int defense = state.countEffect(alt(P),to, pins);
     int offense = state.countEffect(P,to);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
@@ -708,7 +708,7 @@ promote(const NumEffectState& state, MoveVector& moves)
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-attackKing8(const NumEffectState& state, MoveVector& moves) 
+attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves) 
 {
   using namespace move_action;
   MoveVector all_moves;
@@ -734,7 +734,7 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
 
     const Ptype ptype = p->ptype();
 
-    const int defense = state.countEffect(alt(P),to);
+    const int defense = state.countEffect(alt(P),to,pins);
     int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
@@ -812,7 +812,7 @@ attackKing8(const NumEffectState& state, MoveVector& moves)
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-attackToPinned(const NumEffectState& state, MoveVector& moves)
+attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   using namespace move_action;
   MoveVector all_moves;
@@ -833,7 +833,7 @@ attackToPinned(const NumEffectState& state, MoveVector& moves)
 
     const Ptype ptype = p->ptype();
 
-    const int defense = state.countEffect(alt(P),to);
+    const int defense = state.countEffect(alt(P),to,pins);
     int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
     if (defense >= offense)
       offense += AdditionalEffect::count2(state, to, P);
@@ -917,7 +917,7 @@ utilizePromoted(const NumEffectState& state, Piece target,
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 breakThreatmate(const NumEffectState& state, 
-		Move threatmate, MoveVector& moves)
+		Move threatmate, PieceMask pins, MoveVector& moves)
 {
   assert(moves.empty());
   MoveVector all_moves, major_piece, major_sacrifice;
@@ -943,7 +943,7 @@ breakThreatmate(const NumEffectState& state,
     }
     const Position to = p->to();
     const int me = state.countEffect(P, to) + (p->isDrop() ? 1 : 0);
-    const int op = state.countEffect(alt(P), to);
+    const int op = state.countEffect(alt(P), to, pins);
     if ((me >= 2) || (op == 0))
     {
       if (isMajor(ptype))
@@ -985,7 +985,102 @@ breakThreatmate(const NumEffectState& state,
 
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
-attackSilverWithPawn(const NumEffectState& state, MoveVector& moves) 
+attackGoldWithPawn(const NumEffectState& state, PieceMask pins, 
+		   MoveVector& moves) 
+{
+  assert(moves.empty());
+  using namespace move_action;
+
+  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  for (int i = PtypeTraits<GOLD>::indexMin;
+       i < PtypeTraits<GOLD>::indexLimit; ++i)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+      continue;
+    const Position head = (Board_Table.nextPosition(P, p.position(), D));
+    if (state.getPieceAt(head).isEmpty())
+    {
+      // TODO: ただの歩は利きがはずれる時に許す
+      const int defense = state.countEffect(alt(P), head, pins);
+      const int attack = state.countEffect(P, head)
+	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+
+      // move
+      if (! head.canPromote<P>()) // 成りはすでに生成されているはず
+      {
+	const Position origin = (Board_Table.nextPosition(P, head, D));
+	if (defense <= attack
+	    || state.hasEffectByPtype<BISHOP>(P, origin)) // open attack
+	{
+	  const Piece candidate = state.getPieceAt(origin);
+	  if (candidate.ptype() == PAWN && candidate.owner() == P)
+	  {
+	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
+	    moves.push_back(move);
+	  }
+	}
+      }      
+      // drop
+      if (defense <= attack)
+      {
+	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
+	{
+	  const Move move(head, PAWN, P);
+	  moves.push_back(move);
+	}
+      }
+    }
+  }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
+		     MoveVector& moves) 
+{
+  assert(moves.empty());
+  using namespace move_action;
+
+  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  for (int i = PtypeTraits<KNIGHT>::indexMin;
+       i < PtypeTraits<KNIGHT>::indexLimit; ++i)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (p.isOnBoard() && p.ptype() == KNIGHT && p.owner() == alt(P))
+    {
+      const Position head = (Board_Table.nextPosition(P, p.position(), D));
+      // ただの歩を許すかどうか...
+      if (state.getPieceAt(head).isEmpty())
+      {
+	const int defense = state.countEffect(alt(P), head, pins);
+	const int offense = state.countEffect(P, head);
+	if ((defense <= offense)
+	    && (! head.canPromote<P>())) // 成りはすでに生成されているはず
+	{
+	  const Position origin = (Board_Table.nextPosition(P, head, D));
+	  const Piece candidate = state.getPieceAt(origin);
+	  if (candidate.ptype() == PAWN && candidate.owner() == P)
+	  {
+	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
+	    moves.push_back(move);
+	  }
+	}
+	if (has_pawn && !state.template isPawnMaskSet<P>(head.x())
+	    && (defense <= offense+1))
+	{
+	  const Move move(head, PAWN, P);
+	  moves.push_back(move);
+	}
+      }
+    }
+  }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
+		     MoveVector& moves) 
 {
   // assert(moves.empty());
   using namespace move_action;
@@ -1002,7 +1097,7 @@ attackSilverWithPawn(const NumEffectState& state, MoveVector& moves)
     const Position head = (Board_Table.nextPosition(P, p.position(), D));
     if (state.getPieceAt(head).isEmpty())
     {
-      const int defense = state.countEffect(alt(P), head);
+      const int defense = state.countEffect(alt(P), head, pins);
       const int attack = state.countEffect(P, head) 
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
       if (defense > attack)

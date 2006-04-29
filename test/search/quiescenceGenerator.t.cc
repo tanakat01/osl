@@ -1,6 +1,7 @@
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
+#include "osl/effect_util/pin.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -65,7 +66,7 @@ void QuiescenceGeneratorTest::testPromote()
 			   "P+00AL\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::promote(state, moves);
+    QuiescenceGenerator<WHITE>::promote(state, PieceMask(), moves);
     // 98成銀をcheck は省くのでpromoteで生成していないと読まない
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());     
   }
@@ -84,7 +85,7 @@ void QuiescenceGeneratorTest::testPromote()
 			   "P-00KA00FU\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::promote(state, moves);
+    QuiescenceGenerator<BLACK>::promote(state, PieceMask(), moves);
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // 12TO
   }
 }
@@ -231,7 +232,7 @@ void QuiescenceGeneratorTest::testOpenCheck()
 		    "P9+KY+KE+GI+KI+OU *  *  *  * \n"
 		    "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::check(state, moves);
+    QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
     // 一見ただでも玉が逃げている間に飛車がとれる
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +5645KI
   }
@@ -254,7 +255,8 @@ void QuiescenceGeneratorTest::testCheckPin()
 			   "P-00KI00KE00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::check(state, moves);
+    const PieceMask pins = effect_util::Pin::make(state,Position(8,8),BLACK);
+    QuiescenceGenerator<WHITE>::check(state, pins, moves);
     // △7七金で負け
     const Move m77ki(Position(7,7),GOLD,WHITE);
     CPPUNIT_ASSERT(moves.isMember(m77ki)); 
@@ -278,7 +280,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00KI00KE00FU00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::check(state, moves);
+    QuiescenceGenerator<WHITE>::check(state, PieceMask(), moves);
     const Move m86ki(Position(8,6), GOLD, WHITE);
     CPPUNIT_ASSERT(moves.isMember(m86ki));
   }
@@ -297,7 +299,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00KA00GI00FU00FU00FU00FU00FU00KE\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::check(state, moves);
+    QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
     // 74桂は指してね
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
@@ -316,7 +318,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00GI00GI00KE00KY00FU00FU\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::check(state, moves);
+    QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
     // 43金に対するsendoffpositionがあるので，
     // 33金のような多少乱暴な王手も読む
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
@@ -336,7 +338,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00KE00FU00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::check(state, moves); // 87桂
+    QuiescenceGenerator<WHITE>::check(state, PieceMask(), moves); // 87桂
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
   {
@@ -354,7 +356,8 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00AL\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::check(state, moves, false); // 71GI
+    const PieceMask pins = effect_util::Pin::make(state, Position(8,2), WHITE);
+    QuiescenceGenerator<BLACK>::check(state, pins, moves, false); // 71GI
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
 }
@@ -491,7 +494,7 @@ void QuiescenceGeneratorTest::testAttackKing8()
 			   "P-00KI00FU00FU00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::attackKing8(state, moves);
+    QuiescenceGenerator<WHITE>::attackKing8(state, PieceMask(), moves);
     // 86歩と88金，95歩くらい?
     // 場合によっては76TO とか 76KI とかもしょうがない?
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size()); 
@@ -515,7 +518,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P-00GI00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<WHITE>::attackMajorPiece(state, PieceMask(), moves);
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());
 // Drop(-,PAWN,Position(36)) これを作るかどうかは微妙
 // Drop(-,PAWN,Position(37))
@@ -539,7 +542,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P-00KA00GI00GI00KE00FU00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<WHITE>::attackMajorPiece(state, PieceMask(), moves);
     const Move m62gi(Position(6,2), SILVER, WHITE);
     CPPUNIT_ASSERT(moves.isMember(m62gi));
   }
@@ -559,7 +562,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "+\n").getInitialState());
     // 上に逃げられる
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     CPPUNIT_ASSERT(moves.empty());
   }
   {
@@ -578,7 +581,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "+\n").getInitialState());
     // 仕留められる
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     const Move m22ki(Position(2,2), GOLD, BLACK);
     CPPUNIT_ASSERT(moves.isMember(m22ki));
   }
@@ -596,7 +599,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P-00FU00FU\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     const Move m65gi(Position(6,6), Position(6,5), SILVER, PTYPE_EMPTY, false, BLACK);
     CPPUNIT_ASSERT(moves.isMember(m65gi));
   }
@@ -615,7 +618,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P-00FU\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::attackMajorPiece(state, moves);
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     const Move m42um(Position(8,6), Position(4,2), PBISHOP, PTYPE_EMPTY, true, BLACK);
     CPPUNIT_ASSERT(moves.isMember(m42um));
   }
@@ -638,7 +641,7 @@ void QuiescenceGeneratorTest::testAttackGoldWithPawn()
 			   "P-00GI00KE00FU\n"
 			   "+\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<BLACK>::attackGoldWithPawn(state, moves);
+    QuiescenceGenerator<BLACK>::attackGoldWithPawn(state, PieceMask(), moves);
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
 }
@@ -834,7 +837,8 @@ void QuiescenceGeneratorTest::testBreakThreatmate()
 			   "-\n").getInitialState());
     MoveVector moves;
     const Move m33ke(Position(3,3), KNIGHT, BLACK);
-    QuiescenceGenerator<WHITE>::breakThreatmate(state, m33ke, moves);
+    QuiescenceGenerator<WHITE>::breakThreatmate(state, m33ke, PieceMask(),
+						moves);
     CPPUNIT_ASSERT(! moves.empty());
   }
 }
