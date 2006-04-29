@@ -853,6 +853,10 @@ selectBestMoveByHigherF(SimpleHashRecord *record,
 		    moves_maybe_beyond_f, lower_moves, higher_moves);
   }
   const int triage_value = Eval::captureValue(newPtypeO(alt(P),PAWN))/2;
+  if (higher_moves.size() > 32)
+    triageMovesSpeculatively<P>(higher_moves, limit, triage_value*8);
+  if (higher_moves.size() > 16)
+    triageMovesSpeculatively<P>(higher_moves, limit, triage_value*4);
   triageMovesSpeculatively<P>(higher_moves, limit, triage_value);
   triageMovesSpeculatively<P>(higher_moves, limit, triage_value/8);
 
