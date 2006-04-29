@@ -964,6 +964,8 @@ breakThreatmate(const NumEffectState& state,
       }
     }
   }
+  all_moves.clear();
+  
   if (threatmate.isDrop())
   {
     ;				// 場所を指定して、Drop を作る方法は?
@@ -973,14 +975,28 @@ breakThreatmate(const NumEffectState& state,
   const Position king_position = state.getKingPosition(P);
   // make a space for king
   {
-    move_action::Store store(moves);
     for (int i=UL; i<=DR; ++i)
     {
       const Piece p = state.getPieceAt(Board_Table.nextPosition
 				       (P,king_position,Direction(i)));
       if (! (p.isPiece() && p.owner() == P))
 	continue;
+      if (state.hasEffectBy(alt(P), p.position()))
+	continue;
       move_generator::PieceOnBoard<P>::generate(state, p, store);
+    }
+    for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
+    {
+      assert(! p->isDrop());
+      if (p->isPromote() 
+	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
+	continue;
+      const Ptype captured = p->capturePtype();
+      if ((captured != PTYPE_EMPTY)
+	  && (eval::Ptype_Eval_Table.value(captured)
+	      >= eval::PtypeEvalTraits<KNIGHT>::val))
+	continue;
+      moves.push_back(*p);
     }
   }
   // defence by add effect: unusual moves
