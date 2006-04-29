@@ -41,14 +41,14 @@ namespace osl
        */
       static void capture(const NumEffectState&,
 			  Position target, MoveVector& moves);
-      static void promote(const NumEffectState&, MoveVector& moves);
+      static void promote(const NumEffectState&, PieceMask pins,
+			  MoveVector& moves);
       template <Ptype PTYPE>
       static void promote(const NumEffectState&, MoveVector& moves);
-      static void check(const NumEffectState&, MoveVector& moves,
-			bool no_liberty=false);
-      static void check(const NumEffectState&, bool no_liberty,
-			const Position8& sendoffs, PieceMask pins,
-			MoveVector& moves);
+      static void check(const NumEffectState&, PieceMask pins,
+			MoveVector& moves, bool no_liberty=false);
+      static void check(const NumEffectState&, PieceMask pins, bool no_liberty,
+			const Position8& sendoffs, MoveVector& moves);
       static void escapeKing(const NumEffectState& state, MoveVector& moves); 
       /**
        * @return existance of safe (in takeback) move
@@ -56,7 +56,7 @@ namespace osl
       static bool escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves, bool check_by_lance); 
       static void dropMajorPiece(const NumEffectState& state, MoveVector& moves); 
 
-      static void attackMajorPiece(const NumEffectState& state,
+      static void attackMajorPiece(const NumEffectState& state, PieceMask pins,
 				   MoveVector& moves); 
       static void escapeAll(const NumEffectState& state, MoveVector& moves); 
       /**
@@ -78,11 +78,11 @@ namespace osl
       static bool escapeByMoveOnly(const NumEffectState& state, 
 				   Piece piece, MoveVector& moves); 
       static void attackGoldWithPawn(const NumEffectState& state,
-				     MoveVector& moves); 
+				     PieceMask pins, MoveVector& moves); 
       static void attackSilverWithPawn(const NumEffectState& state,
-				       MoveVector& moves); 
+				       PieceMask pins, MoveVector& moves); 
       static void attackKnightWithPawn(const NumEffectState& state,
-				       MoveVector& moves); 
+				       PieceMask pins, MoveVector& moves); 
       /**
        * 角が前に進む. 覗いて成を受けにくい読み抜けを防ぐ
        */
@@ -91,15 +91,18 @@ namespace osl
       template <Direction DIR>
       static void advanceBishop(const NumEffectState& state, 
 				const Position from, MoveVector& moves); 
-      static void attackKing8(const NumEffectState& state, MoveVector& moves); 
-      static void attackToPinned(const NumEffectState& state, MoveVector& moves); 
+      static void attackKing8(const NumEffectState& state, PieceMask pins,
+			      MoveVector& moves); 
+      static void attackToPinned(const NumEffectState& state, PieceMask pins,
+				 MoveVector& moves); 
 
       static void utilizePromoted(const NumEffectState& state, 
 				  Piece target,
 				  MoveVector& moves); 
 
       static void breakThreatmate(const NumEffectState& state, 
-				  Move threatmate, MoveVector& moves);
+				  Move threatmate, PieceMask pins,
+				  MoveVector& moves);
       static void kingWalk(const NumEffectState& state, 
 			   MoveVector& moves);
 
@@ -130,6 +133,7 @@ namespace osl
 						  const MoveVector& src,
 						  MoveVector& out);
       static void attackMajorPieceFirstSelection(const NumEffectState& state,
+						 PieceMask pins,
 						 const MoveVector& all_moves,
 						 MoveVector& moves,
 						 MoveVector& expensive_drops);
@@ -279,100 +283,6 @@ dropMajorPiece(const NumEffectState& state, MoveVector& moves)
   using namespace move_action;
   Store store(moves);
   move_generator::SafeDropMajorPiece<P>::generate(state, store);
-}
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
-attackGoldWithPawn(const NumEffectState& state, MoveVector& moves) 
-{
-  assert(moves.empty());
-  using namespace move_action;
-
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  for (int i = PtypeTraits<GOLD>::indexMin;
-       i < PtypeTraits<GOLD>::indexLimit; ++i)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-      continue;
-    const Position head = (Board_Table.nextPosition(P, p.position(), D));
-    if (state.getPieceAt(head).isEmpty())
-    {
-      // TODO: ただの歩は利きがはずれる時に許す
-      const int defense = state.countEffect(alt(P), head);
-      const int attack = state.countEffect(P, head)
-	+ state.hasEffectByPtype<BISHOP>(P, p.position());
-
-      // move
-      if (! head.canPromote<P>()) // 成りはすでに生成されているはず
-      {
-	const Position origin = (Board_Table.nextPosition(P, head, D));
-	if (defense <= attack
-	    || state.hasEffectByPtype<BISHOP>(P, origin)) // open attack
-	{
-	  const Piece candidate = state.getPieceAt(origin);
-	  if (candidate.ptype() == PAWN && candidate.owner() == P)
-	  {
-	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
-	    moves.push_back(move);
-	  }
-	}
-      }      
-      // drop
-      if (defense <= attack)
-      {
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x()))
-	{
-	  const Move move(head, PAWN, P);
-	  moves.push_back(move);
-	}
-      }
-    }
-  }
-}
-
-template <osl::Player P>
-inline
-void osl::search::QuiescenceGenerator<P>::
-attackKnightWithPawn(const NumEffectState& state, MoveVector& moves) 
-{
-  assert(moves.empty());
-  using namespace move_action;
-
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  for (int i = PtypeTraits<KNIGHT>::indexMin;
-       i < PtypeTraits<KNIGHT>::indexLimit; ++i)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard() && p.ptype() == KNIGHT && p.owner() == alt(P))
-    {
-      const Position head = (Board_Table.nextPosition(P, p.position(), D));
-      // ただの歩を許すかどうか...
-      if (state.getPieceAt(head).isEmpty())
-      {
-	const int defense = state.countEffect(alt(P), head);
-	const int offense = state.countEffect(P, head);
-	if ((defense <= offense)
-	    && (! head.canPromote<P>())) // 成りはすでに生成されているはず
-	{
-	  const Position origin = (Board_Table.nextPosition(P, head, D));
-	  const Piece candidate = state.getPieceAt(origin);
-	  if (candidate.ptype() == PAWN && candidate.owner() == P)
-	  {
-	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
-	    moves.push_back(move);
-	  }
-	}
-	if (has_pawn && !state.template isPawnMaskSet<P>(head.x())
-	    && (defense <= offense+1))
-	{
-	  const Move move(head, PAWN, P);
-	  moves.push_back(move);
-	}
-      }
-    }
-  }
 }
 
 template <osl::Player P>

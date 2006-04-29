@@ -721,9 +721,17 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  const King8Info king_info = has_record 
-    ? record->king8Info(state.state())
-    : King8Info::make(P, state.state());
+  King8Info king_info(0);
+  PieceMask pins;
+  if (has_record)
+  {
+    king_info = record->king8Info(state.state());
+    pins = record->pins(state.state());
+  }
+  else
+  {
+    king_info = King8Info::makeAndSetPin(P, state.state(), pins);
+  }
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
   if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move))
@@ -882,7 +890,7 @@ searchMain(QuiescenceRecord *record,
   {
     moves.clear();
     QuiescenceGenerator<P>::breakThreatmate
-      (state.state(), record->threatmate.threatmateMove(P), moves);
+      (state.state(), record->threatmate.threatmateMove(P), pins, moves);
     recordGeneration<has_record>(record, QuiescenceFlags::BREAK_THREATMATE, 
 				 moves);
     if (examineMoves<P,has_record,false,KING_ESCAPE>
@@ -924,12 +932,12 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
 
     if (has_record)
-      QuiescenceGenerator<P>::check(state.state(), (king_info.liberty() == 0),
+      QuiescenceGenerator<P>::check(state.state(), pins,
+				    (king_info.liberty() == 0),
 				    record->sendOffPosition<P>(state.state()), 
-				    record->pins(state.state()),
 				    moves);
     else
-      QuiescenceGenerator<P>::check(state.state(), moves,
+      QuiescenceGenerator<P>::check(state.state(), pins, moves,
 				    (king_info.liberty() == 0));
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
@@ -950,7 +958,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::PINNED_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackToPinned(state.state(), moves);
+      QuiescenceGenerator<P>::attackToPinned(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::PINNED_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
@@ -1000,7 +1008,7 @@ searchMain(QuiescenceRecord *record,
   if (! QSearchUtil<has_record>::isRecorded(record, QuiescenceFlags::PROMOTE))
   {
     moves.clear();
-    QuiescenceGenerator<P>::promote(state.state(), moves);
+    QuiescenceGenerator<P>::promote(state.state(), pins, moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
     if (examineMoves<P,has_record,false,PROMOTE>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1055,7 +1063,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::MAJOR_PIECE_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackMajorPiece(state.state(), moves);
+      QuiescenceGenerator<P>::attackMajorPiece(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::MAJOR_PIECE_ATTACK, 
 				   moves);
       if (examineMoves<P,has_record,true,ATTACK>
@@ -1079,7 +1087,7 @@ searchMain(QuiescenceRecord *record,
 	  (record, QuiescenceFlags::KING8_ATTACK))
       {
 	moves.clear();
-	QuiescenceGenerator<P>::attackKing8(state.state(), moves);
+	QuiescenceGenerator<P>::attackKing8(state.state(), pins, moves);
 	recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
 	if (examineMoves<P,has_record,false,ATTACK>
 	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1094,8 +1102,8 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::GOLDSILVER_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), moves);
-      QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), moves);
+      QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), pins, moves);
+      QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::GOLDSILVER_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1109,7 +1117,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::KNIGHT_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), moves);
+      QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1589,15 +1597,15 @@ staticValueWithThreat(eval_t const& ev, int alpha,
     if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
     {
       moves.clear();
-      QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), moves);
-      QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), moves);
+      QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), PieceMask(), moves);
+      QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), PieceMask(), moves);
       if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
 	goto finish;
     }
     if (depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
     {
       moves.clear();
-      QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), moves);
+      QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), PieceMask(), moves);
       if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
 	goto finish;
     }
