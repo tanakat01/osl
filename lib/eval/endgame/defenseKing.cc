@@ -103,6 +103,11 @@ Table::Table()
 	  + stand_bonus;
 	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value 
 	  - stand_bonus;
+	if (ptype == KNIGHT || ptype == LANCE)
+	{
+	  adhoc_adjust(valueOf(king, BLACK, Position::STAND(), ptype), 0.85);
+	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 0.85);
+	}
 	// хв╬Е
 	if (basic_type == KING)
 	{
@@ -291,6 +296,32 @@ Table::Table()
 	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
 	valueOf(king, WHITE, Position(2, 9), PSILVER) =
 	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
+      }
+
+      if (king_x < 6)
+      {
+	valueOf(king, BLACK, Position(9, 9), LANCE) = 0;
+	valueOf(king, BLACK, Position(9, 8), LANCE) = 0;
+	valueOf(king, BLACK, Position(9, 7), LANCE) = 0;
+	valueOf(king, BLACK, Position(8, 9), KNIGHT) = 0;
+
+	valueOf(king, WHITE, Position(9, 1), LANCE) = 0;
+	valueOf(king, WHITE, Position(9, 2), LANCE) = 0;
+	valueOf(king, WHITE, Position(9, 3), LANCE) = 0;
+	valueOf(king, WHITE, Position(8, 1), KNIGHT) = 0;
+      }
+
+      if (king_x > 4)
+      {
+	valueOf(king, BLACK, Position(1, 9), LANCE) = 0;
+	valueOf(king, BLACK, Position(1, 8), LANCE) = 0;
+	valueOf(king, BLACK, Position(1, 7), LANCE) = 0;
+	valueOf(king, BLACK, Position(2, 9), KNIGHT) = 0;
+
+	valueOf(king, WHITE, Position(1, 1), LANCE) = 0;
+	valueOf(king, WHITE, Position(1, 2), LANCE) = 0;
+	valueOf(king, WHITE, Position(1, 3), LANCE) = 0;
+	valueOf(king, WHITE, Position(2, 1), KNIGHT) = 0;
       }
     }
   }
