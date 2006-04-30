@@ -179,14 +179,14 @@ computeBestMoveIteratively(int limit, const int step,
 	{	
 	  const double current_time_left
 	    = stopSchedule().getTimeLeftInDouble();
-	  const int scale = 4;
-	  if (current_time_left < last_iteration_consumed * scale)
+	  if (current_time_left 
+	      < last_iteration_consumed * base_t::next_iteration_coefficient)
 	  {
 	    time_over = true;
 	    if (base_t::table->isVerbose())
 	      std::cerr << "time limit " << current_time_left 
 			<< " < " << last_iteration_consumed 
-			<< " (*" << scale << ")\n";
+			<< " (*" << base_t::next_iteration_coefficient << ")\n";
 	  }
 	}
 	// depth を 200 増やすと8倍くらいになるだろうという読み

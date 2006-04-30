@@ -98,7 +98,8 @@ selectBestMove(const GameState& state, int total_left, int byoyomi)
   const int wait_for = standardSearchSeconds(state, total_left, byoyomi);
   
   if (last_move.isNormal())
-    result = speculative->waitResult(last_move, wait_for, *main_player);
+    result = speculative->waitResult(last_move, wait_for, *main_player,
+				     byoyomi);
 
   const time_t now = time(0);
   if (result.move.isNormal()) {

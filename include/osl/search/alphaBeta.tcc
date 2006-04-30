@@ -93,7 +93,8 @@ computeBestMoveIteratively(int limit, const int step,
       if (hasSchedule())
       {
 	const double current_time_left = stopSchedule().getTimeLeftInDouble();
-	if (current_time_left < last_iteration_consumed)
+	if (current_time_left 
+	    < last_iteration_consumed * base_t::next_iteration_coefficient)
 	  time_over = true;
       }
       if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))

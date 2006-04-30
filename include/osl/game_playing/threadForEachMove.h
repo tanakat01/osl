@@ -36,7 +36,7 @@ namespace osl
       void stopAll();
 
       const MoveWithComment waitResult(Move last_move, int wait_for,
-				       SearchPlayer& main_player);
+				       SearchPlayer& main_player, int);
 
       void selectBestMoveCleanUp();
     };
