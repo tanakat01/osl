@@ -246,56 +246,6 @@ Table::Table()
 	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), GOLD), 0.5);
 	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), SILVER), 0.5);
 	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), PSILVER), 0.5);
-
-	valueOf(king, BLACK, Position(9, 1), GOLD) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, BLACK, Position(9, 1), SILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, BLACK, Position(9, 1), PSILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, BLACK, Position(8, 1), GOLD) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, BLACK, Position(8, 1), SILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, BLACK, Position(8, 1), PSILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, BLACK, Position(1, 1), GOLD) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, BLACK, Position(1, 1), PSILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, BLACK, Position(1, 1), SILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, BLACK, Position(2, 1), GOLD) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, BLACK, Position(2, 1), SILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, BLACK, Position(2, 1), PSILVER) =
-	  multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-
-	valueOf(king, WHITE, Position(9, 9), GOLD) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, WHITE, Position(9, 9), SILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, WHITE, Position(9, 9), PSILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, WHITE, Position(8, 9), GOLD) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, WHITE, Position(8, 9), SILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, WHITE, Position(8, 9), PSILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, WHITE, Position(1, 9), GOLD) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, WHITE, Position(1, 9), SILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, WHITE, Position(1, 9), PSILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
-	valueOf(king, WHITE, Position(2, 9), GOLD) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,GOLD)), 10);
-	valueOf(king, WHITE, Position(2, 9), SILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,SILVER)), 10);
-	valueOf(king, WHITE, Position(2, 9), PSILVER) =
-	  -multiply(Ptype_Eval_Table.value(newPtypeO(BLACK,PSILVER)), 10);
       }
 
       if (king_x < 6)
@@ -309,6 +259,20 @@ Table::Table()
 	valueOf(king, WHITE, Position(9, 2), LANCE) = 0;
 	valueOf(king, WHITE, Position(9, 3), LANCE) = 0;
 	valueOf(king, WHITE, Position(8, 1), KNIGHT) = 0;
+
+	valueOf(king, BLACK, Position(9, 1), GOLD) = 0;
+	valueOf(king, BLACK, Position(9, 1), SILVER) = 0;
+	valueOf(king, BLACK, Position(9, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Position(8, 1), GOLD) = 0;
+	valueOf(king, BLACK, Position(8, 1), SILVER) = 0;
+	valueOf(king, BLACK, Position(8, 1), PSILVER) = 0;
+
+	valueOf(king, WHITE, Position(9, 9), GOLD) = 0;
+	valueOf(king, WHITE, Position(9, 9), SILVER) = 0;
+	valueOf(king, WHITE, Position(9, 9), PSILVER) = 0;
+	valueOf(king, WHITE, Position(8, 9), GOLD) = 0;
+	valueOf(king, WHITE, Position(8, 9), SILVER) = 0;
+	valueOf(king, WHITE, Position(8, 9), PSILVER) = 0;
       }
 
       if (king_x > 4)
@@ -322,6 +286,20 @@ Table::Table()
 	valueOf(king, WHITE, Position(1, 2), LANCE) = 0;
 	valueOf(king, WHITE, Position(1, 3), LANCE) = 0;
 	valueOf(king, WHITE, Position(2, 1), KNIGHT) = 0;
+
+	valueOf(king, BLACK, Position(1, 1), GOLD) = 0;
+	valueOf(king, BLACK, Position(1, 1), PSILVER) = 0;
+	valueOf(king, BLACK, Position(1, 1), SILVER) = 0;
+	valueOf(king, BLACK, Position(2, 1), GOLD) = 0;
+	valueOf(king, BLACK, Position(2, 1), SILVER) = 0;
+	valueOf(king, BLACK, Position(2, 1), PSILVER) = 0;
+
+	valueOf(king, WHITE, Position(1, 9), GOLD) = 0;
+	valueOf(king, WHITE, Position(1, 9), SILVER) = 0;
+	valueOf(king, WHITE, Position(1, 9), PSILVER) = 0;
+	valueOf(king, WHITE, Position(2, 9), GOLD) = 0;
+	valueOf(king, WHITE, Position(2, 9), SILVER) = 0;
+	valueOf(king, WHITE, Position(2, 9), PSILVER) = 0;
       }
     }
   }

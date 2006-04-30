@@ -332,6 +332,20 @@ Table::Table()
 	valueOf(king, BLACK, Position(9, 2), LANCE) = 0;
 	valueOf(king, BLACK, Position(9, 3), LANCE) = 0;
 	valueOf(king, BLACK, Position(8, 1), KNIGHT) = 0;
+
+	valueOf(king, WHITE, Position(9, 1), GOLD) = 0;
+	valueOf(king, WHITE, Position(9, 1), SILVER) = 0;
+	valueOf(king, WHITE, Position(9, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Position(8, 1), GOLD) = 0;
+	valueOf(king, WHITE, Position(8, 1), SILVER) = 0;
+	valueOf(king, WHITE, Position(8, 1), PSILVER) = 0;
+
+	valueOf(king, BLACK, Position(9, 9), GOLD) = 0;
+	valueOf(king, BLACK, Position(9, 9), SILVER) = 0;
+	valueOf(king, BLACK, Position(9, 9), PSILVER) = 0;
+	valueOf(king, BLACK, Position(8, 9), GOLD) = 0;
+	valueOf(king, BLACK, Position(8, 9), SILVER) = 0;
+	valueOf(king, BLACK, Position(8, 9), PSILVER) = 0;
       }
 
       if (king_x > 4)
@@ -345,6 +359,20 @@ Table::Table()
 	valueOf(king, BLACK, Position(1, 2), LANCE) = 0;
 	valueOf(king, BLACK, Position(1, 3), LANCE) = 0;
 	valueOf(king, BLACK, Position(2, 1), KNIGHT) = 0;
+
+	valueOf(king, WHITE, Position(1, 1), GOLD) = 0;
+	valueOf(king, WHITE, Position(1, 1), PSILVER) = 0;
+	valueOf(king, WHITE, Position(1, 1), SILVER) = 0;
+	valueOf(king, WHITE, Position(2, 1), GOLD) = 0;
+	valueOf(king, WHITE, Position(2, 1), SILVER) = 0;
+	valueOf(king, WHITE, Position(2, 1), PSILVER) = 0;
+
+	valueOf(king, BLACK, Position(1, 9), GOLD) = 0;
+	valueOf(king, BLACK, Position(1, 9), SILVER) = 0;
+	valueOf(king, BLACK, Position(1, 9), PSILVER) = 0;
+	valueOf(king, BLACK, Position(2, 9), GOLD) = 0;
+	valueOf(king, BLACK, Position(2, 9), SILVER) = 0;
+	valueOf(king, BLACK, Position(2, 9), PSILVER) = 0;
       }
     }
   }
