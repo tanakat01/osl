@@ -26,8 +26,12 @@ namespace osl
       virtual void stopOtherThan(Move)=0;
       virtual void stopAll()=0;
 
+      /**
+       * @param byoyomi 対局条件を伝えるために利用
+       */
       virtual const MoveWithComment waitResult(Move last_move, int wait_for,
-					       SearchPlayer& main_player)=0;
+					       SearchPlayer& main_player,
+					       int byoyomi)=0;
 
       virtual void selectBestMoveCleanUp()=0;
       void clearResource();

@@ -33,6 +33,7 @@ namespace osl
       boost::scoped_ptr<boost::thread> thread;
       boost::scoped_ptr<ResultVector> results;
       int last_search_seconds;
+      bool has_byoyomi;
       bool allowed;
     public:
       SpeculativeAllMoves();
@@ -49,7 +50,7 @@ namespace osl
       }
 
       const MoveWithComment waitResult(Move last_move, int wait_for,
-				       SearchPlayer& main_player);
+				       SearchPlayer& main_player, int byoyomi);
 
       void selectBestMoveCleanUp();
       void clearResource();
@@ -99,7 +100,8 @@ namespace osl
       explicit SearchAllMoves(SpeculativeAllMoves::ResultVector&);
       ~SearchAllMoves();
 
-      void setUp(const GameState&, const SearchPlayer&, int standard_seconds);
+      void setUp(const GameState&, const SearchPlayer&, int standard_seconds,
+		 bool has_byoyomi);
 
       void run();
       

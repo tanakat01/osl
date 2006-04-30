@@ -233,13 +233,14 @@ SearchAllMoves::~SearchAllMoves()
 void osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::setUp(const GameState& main_state,
 		      const SearchPlayer& main_player,
-		      int standard_seconds)
+		      int standard_seconds, bool has_byoyomi)
 {
   NonBlockDelete::reset(player);
   try
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     player->setVerbose(false);
+    player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 §Œ»æ ¨
     state = main_state.clone();
     generator.reset(new Generator(*state, *player, status));
     seconds = standard_seconds;
@@ -403,7 +404,8 @@ struct osl::game_playing::SpeculativeAllMoves::Runner
 
 osl::game_playing::SpeculativeAllMoves::
 SpeculativeAllMoves()
-  : results(new ResultVector()), last_search_seconds(-1), allowed(true)
+  : results(new ResultVector()), last_search_seconds(-1), has_byoyomi(false),
+    allowed(true)
 {
 }
 
@@ -425,7 +427,7 @@ startSpeculative(const boost::shared_ptr<GameState> state,
   {
     results->clear();
     searcher.reset(new SearchAllMoves(*results));
-    searcher->setUp(*state, main_player, last_search_seconds);
+    searcher->setUp(*state, main_player, last_search_seconds, has_byoyomi);
     thread.reset(new boost::thread(Runner(this)));
   }
   catch (std::exception& e)
@@ -459,12 +461,14 @@ stopAll()
 const osl::game_playing::MoveWithComment
 osl::game_playing::SpeculativeAllMoves::
 waitResult(Move last_move, int wait_for,
-	   SearchPlayer& main_player)
+	   SearchPlayer& main_player, int byoyomi)
 {
   if (! allowed || ! searcher)
     return MoveWithComment(Move::INVALID());
 
   last_search_seconds = wait_for;
+  has_byoyomi = (byoyomi > 0);
+  
   const time_t start_time = time(0);
   assert(last_move.isNormal());
   const MoveWithComment *result = 0;

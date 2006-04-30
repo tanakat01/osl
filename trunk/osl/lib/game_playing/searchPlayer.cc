@@ -28,7 +28,7 @@ Config::Config()
   : limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(false)
+    verbose(false), next_iteration_coefficient(4)
 {
 }
 
@@ -216,6 +216,12 @@ SearchPlayer::setVerbose(bool v)
 }
 
 void osl::game_playing::
+SearchPlayer::setNextIterationCoefficient(double new_value)
+{
+  config.next_iteration_coefficient = new_value;
+}
+
+void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
   if (table_stack_ptr)
@@ -288,6 +294,10 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
     return MoveWithComment(Move::DeclareWin());
   const int seconds_for_this_move
     = secondsForThisMove(state, total_seconds_left, byoyomi);
+  if (byoyomi > 0 
+      && total_seconds_left < byoyomi 
+      && config.next_iteration_coefficient > 1.0)
+    setNextIterationCoefficient(1.0);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
 
