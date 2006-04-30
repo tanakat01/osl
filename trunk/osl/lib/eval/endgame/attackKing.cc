@@ -125,6 +125,11 @@ Table::Table()
 	  - stand_bonus;
 	valueOf(king, WHITE, Position::STAND(), ptype) = +ptype_value
 	  + stand_bonus;
+	if (ptype == KNIGHT || ptype == LANCE)
+	{
+	  adhoc_adjust(valueOf(king, BLACK, Position::STAND(), ptype), 0.85);
+	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 0.85);
+	}
 	// 盤上
 	for (int attack_x=1; attack_x<=9; ++attack_x)
 	{
@@ -315,7 +320,31 @@ Table::Table()
 	  // 3段目は 1.25 * 1.25 倍されるけど気にしない
 	  adhoc_edge_king_1(WHITE, king, Position(next, king_y + 2));
 	}
+      }
+      if (king_x < 6)
+      {
+	valueOf(king, WHITE, Position(9, 9), LANCE) = 0;
+	valueOf(king, WHITE, Position(9, 8), LANCE) = 0;
+	valueOf(king, WHITE, Position(9, 7), LANCE) = 0;
+	valueOf(king, WHITE, Position(8, 9), KNIGHT) = 0;
 
+	valueOf(king, BLACK, Position(9, 1), LANCE) = 0;
+	valueOf(king, BLACK, Position(9, 2), LANCE) = 0;
+	valueOf(king, BLACK, Position(9, 3), LANCE) = 0;
+	valueOf(king, BLACK, Position(8, 1), KNIGHT) = 0;
+      }
+
+      if (king_x > 4)
+      {
+	valueOf(king, WHITE, Position(1, 9), LANCE) = 0;
+	valueOf(king, WHITE, Position(1, 8), LANCE) = 0;
+	valueOf(king, WHITE, Position(1, 7), LANCE) = 0;
+	valueOf(king, WHITE, Position(2, 9), KNIGHT) = 0;
+
+	valueOf(king, BLACK, Position(1, 1), LANCE) = 0;
+	valueOf(king, BLACK, Position(1, 2), LANCE) = 0;
+	valueOf(king, BLACK, Position(1, 3), LANCE) = 0;
+	valueOf(king, BLACK, Position(2, 1), KNIGHT) = 0;
       }
     }
   }
