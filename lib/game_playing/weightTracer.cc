@@ -83,25 +83,29 @@ WeightTracer::selectMove() const
 {
   int maxIndex = -1;
   vector<record::opening::WMove> moves = book.getMoves(state_index);
+  int max_weight = 0;
   
+#if 0
   int random_value = time_seeded_random() % 10001;
   int weight = 0;
 
   if (verbose)
     std::cerr << "random number: " << random_value << std::endl;
+#endif
 
   for (size_t index = 0; index < moves.size(); index++)
   {
-    weight += moves[index].getWeight();
-    if (random_value <= weight)
+    const int weight = moves[index].getWeight();
+    if (weight > max_weight)
     {
+      max_weight = weight;
       maxIndex = index;
-      break;
     }
   }
 
   if (maxIndex >= 0)
     return moves[maxIndex].getMove();
+
   return Move::INVALID();
 }
 
