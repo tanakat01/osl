@@ -58,24 +58,25 @@ namespace osl
 								  CL(SlowApproach,
 								     CL(LureGoldDiagonally,
 									CL(PrepareForkGold,
-									   CL(TrapRook,
-									      CL(DanglingPawn,
-										 CL(GambitPawn,
-										    CL(PawnAttackBase,
-										       CL(MoveSaGWithPawn,
-											  CL(Escape<KNIGHT>,
-											     CL(Escape<LANCE>,
-												CL(PawnStopBishopEffect,
-												   CL(PawnOnLance,
-												      CL(Escape<PAWN>,
-													 CL(AntiPromotion,
-													    CL(AnchorPawn,
-													       CL(ForwardPawnWithRookSupport,
-														  CL(DropPieceOnEscapeRoute,
-														     CL(EnteringKing,
-															CL(PtypePosition,
-															   NullCategory
-															  )))))))))))))))))))))))))))))))))))))))>
+									   CL(BlockLong,
+									      CL(TrapRook,
+										 CL(DanglingPawn,
+										    CL(GambitPawn,
+										       CL(PawnAttackBase,
+											  CL(MoveSaGWithPawn,
+											     CL(Escape<KNIGHT>,
+												CL(Escape<LANCE>,
+												   CL(PawnStopBishopEffect,
+												      CL(PawnOnLance,
+													 CL(Escape<PAWN>,
+													    CL(AntiPromotion,
+													       CL(AnchorPawn,
+														  CL(ForwardPawnWithRookSupport,
+														     CL(DropPieceOnEscapeRoute,
+															CL(EnteringKing,
+															   CL(PtypePosition,
+															      NullCategory
+															     ))))))))))))))))))))))))))))))))))))))))>
     StandardClassifier_t;
     struct StandardClassifier : public StandardClassifier_t
     {
