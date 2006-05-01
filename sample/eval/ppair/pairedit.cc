@@ -364,6 +364,9 @@ int main(int argc, char **argv)
   addPenalty(BLACK, *table, Position(2,6), SILVER, Position(3,7), KNIGHT, -80);
   addPenalty(WHITE, *table, Position(8,4), SILVER, Position(7,3), KNIGHT, +80);
 
+  addPenalty(BLACK, *table, Position(2,6), SILVER, Position(1,5), PAWN, -80);
+  addPenalty(WHITE, *table, Position(8,4), SILVER, Position(9,5), PAWN, +80);
+
   addPenalty(BLACK, *table, Position(9,7), SILVER, Position(8,8), BISHOP, -80);
   addPenalty(BLACK, *table, Position(1,7), SILVER, Position(2,8), BISHOP, -80);
   addPenalty(WHITE, *table, Position(9,3), SILVER, Position(8,2), BISHOP, +80);
@@ -466,8 +469,8 @@ int main(int argc, char **argv)
   for (int x=1; x<=9; ++x)
   {
     // 危ない飛車
-    addPenalty(BLACK, *table, Position(x,6), ROOK, Position(x,7), PAWN, -80);
-    addPenalty(WHITE, *table, Position(x,4), ROOK, Position(x,3), PAWN, +80);
+    addPenalty(BLACK, *table, Position(x,6), ROOK, Position(x,7), PAWN, -95);
+    addPenalty(WHITE, *table, Position(x,4), ROOK, Position(x,3), PAWN, +95);
     // 捌きにくい銀
     if (x == 1 || x == 3 || x == 7 || x == 9) 
     {
@@ -589,6 +592,25 @@ int main(int argc, char **argv)
 	    }
 	  }
 	}
+      }
+    }
+  }
+
+  // 飛車先の歩を切る
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=5; y<=7; ++y)
+    {
+      const Position pawn(x,y);
+      for (int ry=6; ry<=9; ++ry)
+      {
+	if (y == ry)
+	  continue;
+	const Position rook(x,ry);
+	const int p = -y*10-25;
+	addPenalty(BLACK, *table, rook, ROOK, pawn, PAWN, p);
+	addPenalty(WHITE, *table, rook.positionForBlack<WHITE>(), ROOK, 
+		   pawn.positionForBlack<WHITE>(), PAWN, -p);
       }
     }
   }
