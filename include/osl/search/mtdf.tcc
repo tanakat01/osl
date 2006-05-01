@@ -559,9 +559,12 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
     shared->stopped = true;
     return;
   }
+  const int relax_value = Eval::captureValue(newPtypeO(alt(P),PAWN))/2/8;
   if (last - index == 1) {
     int val;
     shared->thresholds[index]=threshold;
+    if (EvalTraits<P>::betterThan(threshold, upper_bound))
+      upper_bound = (threshold + relax_value)&(~1);
     if (testMove<P>(*(shared->moves[index]), val, my_current_value, limit))
     {
       threshold = my_current_value + eval::delta(P);
@@ -608,6 +611,8 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
     shared->thresholds[index]=threshold;
     bool ret=false;
     try {
+      if (EvalTraits<P>::betterThan(threshold, upper_bound))
+	upper_bound = (threshold + relax_value)&(~1);
       ret=testMove<P>(*(shared->moves[index]), val, my_current_value, limit);
     }
     catch (StopNow& e){
