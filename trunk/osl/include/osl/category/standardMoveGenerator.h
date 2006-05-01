@@ -14,6 +14,7 @@
 #include "osl/category/defense.h"
 #include "osl/category/ptypePosition.h"
 #include "osl/category/pawn.h"
+#include "osl/category/lance.h"
 #include "osl/category/silver.h"
 #include "osl/category/mate.h"
 #include "osl/category/bigramPosition.h"
@@ -48,35 +49,37 @@ namespace osl
 				    CL(AddEffect,
 				       CL(AddSupport,
 					  CL(RookAddPawnSupport,
-					     CL(KnightToAttack,
-						CL(JoiningKnights,
-						   CL(RookAddLanceSupport,
-						      CL(DirectAttackToKing8,
-							 CL(PrepareRookPromotion,
-							    CL(DirectDefenseToKing8,
-							       CL(SilverHeadOfKnight,
-								  CL(SlowApproach,
-								     CL(LureGoldDiagonally,
-									CL(PrepareForkGold,
-									   CL(BlockLong,
-									      CL(TrapRook,
-										 CL(DanglingPawn,
-										    CL(GambitPawn,
-										       CL(PawnAttackBase,
-											  CL(MoveSaGWithPawn,
-											     CL(Escape<KNIGHT>,
-												CL(Escape<LANCE>,
-												   CL(PawnStopBishopEffect,
-												      CL(PawnOnLance,
-													 CL(Escape<PAWN>,
-													    CL(AntiPromotion,
-													       CL(AnchorPawn,
-														  CL(ForwardPawnWithRookSupport,
-														     CL(DropPieceOnEscapeRoute,
-															CL(EnteringKing,
-															   CL(PtypePosition,
-															      NullCategory
-															     ))))))))))))))))))))))))))))))))))))))))>
+					     CL(LanceAttackMinoGold,
+						CL(KnightToAttack,
+						   CL(JoiningKnights,
+						      CL(RookAddLanceSupport,
+							 CL(DirectAttackToKing8,
+							    CL(PrepareRookPromotion,
+							       CL(DirectDefenseToKing8,
+								  CL(SilverHeadOfKnight,
+								     CL(SlowApproach,
+									CL(LureGoldDiagonally,
+									   CL(PrepareForkGold,
+									      CL(BlockLong,
+										 CL(TrapRook,
+										    CL(DanglingPawn,
+										       CL(GambitPawn,
+											  CL(PawnAttackBase,
+											     CL(MoveSaGWithPawn,
+												CL(LanceAttackKing,
+												   CL(Escape<KNIGHT>,
+												      CL(Escape<LANCE>,
+													 CL(PawnStopBishopEffect,
+													    CL(PawnOnLance,
+													       CL(Escape<PAWN>,
+														  CL(AntiPromotion,
+														     CL(AnchorPawn,
+															CL(ForwardPawnWithRookSupport,
+															   CL(DropPieceOnEscapeRoute,
+															      CL(EnteringKing,
+																 CL(PtypePosition,
+																    NullCategory
+																   ))))))))))))))))))))))))))))))))))))))))))>
     StandardClassifier_t;
     struct StandardClassifier : public StandardClassifier_t
     {
