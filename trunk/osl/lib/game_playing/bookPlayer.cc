@@ -8,7 +8,7 @@
 osl::game_playing::
 BookPlayer::
 BookPlayer(OpeningBookTracer *b, ComputerPlayer *s)
-  : book(b), searcher(s)
+  : book(b), searcher(s), book_limit(-1), current_moves(0)
 {
 }
 
@@ -24,22 +24,37 @@ BookPlayer::clone() const
 }
 
 void osl::game_playing::
+BookPlayer::setBookLimit(int new_limit)
+{
+  book_limit = new_limit;
+}
+
+void osl::game_playing::
 BookPlayer::pushMove(Move m)
 {
+  ++current_moves;
   book->update(m);
   searcher->pushMove(m);
 }
 void osl::game_playing::
 BookPlayer::popMove()
 {
+  --current_moves;
   book->popMove();
   searcher->popMove();
+}
+
+bool osl::game_playing::
+BookPlayer::bookAvailable() const
+{
+  return (! book->isOutOfBook())
+    && (book_limit < 0 || current_moves < book_limit);
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
 BookPlayer::selectBestMove(const GameState& state, int seconds, int byoyomi)
 {
-  if (! book->isOutOfBook())
+  if (bookAvailable())
   {
     const Move best_move = book->selectMove();
     if (best_move.isNormal()

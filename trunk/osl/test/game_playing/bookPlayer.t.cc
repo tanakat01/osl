@@ -14,6 +14,7 @@ class BookPlayerTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(BookPlayerTest);
   CPPUNIT_TEST(testUndo);
+  CPPUNIT_TEST(testLimit);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testUndo() 
@@ -45,6 +46,26 @@ public:
     state.pushMove(m26fu);
     CPPUNIT_ASSERT_EQUAL(Move::INVALID(), 
 			 white.selectBestMove(state, 10, 0).move);
+  }
+  void testLimit()
+  {
+    vector<Move> moves;
+    const Move m76fu(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
+    const Move m34fu(Position(3,3),Position(3,4),PAWN,PTYPE_EMPTY,false,WHITE);
+
+    moves.push_back(m76fu);
+    moves.push_back(m34fu);
+
+    BookPlayer player(new RecordTracer(moves), new ResignPlayer());
+    CPPUNIT_ASSERT(player.bookAvailable());
+
+    player.pushMove(m76fu);
+
+    CPPUNIT_ASSERT(player.bookAvailable());
+    
+    player.setBookLimit(0);
+
+    CPPUNIT_ASSERT(! player.bookAvailable());
   }
 };
 
