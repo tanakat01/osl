@@ -774,6 +774,15 @@ setResult(int i,			//i tesuki
   else
   {
     values<P>()[i] = r;
+    /* Dominance between lambda order */
+    for (unsigned int j = i + 1; j < SIZE; j++)
+    {
+      if (values<P>()[j].disproof() <  r.disproof())
+      {
+	values<P>()[j] = ProofDisproof(values<P>()[j].proof(),
+				       r.disproof());
+      }
+    }
   }
   
 #ifndef NDEBUG
