@@ -71,7 +71,9 @@ print_node(const HashKey& parent,
 
 
   os << "\"" << key
-     << "\"\t[label=\"(A, d="
+     << "\"\t[label=\"("
+     << (is_attack ? "A" : "D")
+     << ", d="
      << distance << ", n="
      << pass_left
      <<")\\n";
@@ -90,7 +92,7 @@ print_node(const HashKey& parent,
   }
   os     << "\""
      << ", color=\""
-     << colors[pass_left * 2+ (is_attack ?  1 : 2)]
+     << colors[pass_left * 2+ (is_attack ?  2 : 1)]
      << "\"];\n";
 }
 
@@ -117,57 +119,34 @@ attack (int min_ntesuki,
 
   if (0 == depth_left) return;
 
-  NtesukiMoveList moves = record->moves;
-  for (NtesukiMoveList::const_iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
+  const NtesukiMove* move = record->getBestMoveSlow(attacker, pass_left);
+  if (NULL == move) return;
+  if (move->isInvalid()) return;
+
+  const HashKey key_child = key.newHashWithMove(move->getMove());
+  const PdNtesukiRecord *record_child = move->getRecord();
+  if (move->isImmediateCheckmate())
   {
-    const NtesukiMove& move = *move_it;
-    if (move.isInvalid()) continue;
+    print_node(key, key_child, record_child, *move, 0, false);
+    return;
+  }
 
-    size_t child_ntesuki = 0;
-    for (; child_ntesuki < PdNtesukiRecord::SIZE; child_ntesuki++)
+  if (NULL == record_child) return;
+
+  int child_ntesuki = 0;
+  for (; child_ntesuki < pass_left; child_ntesuki++)
+  {
+    if (record_child->getValueSlow(attacker, child_ntesuki)
+	.isCheckmateSuccess())
     {
-      if (move.isCheckmateSuccessSlow(attacker, child_ntesuki)) break;
+      break;
     }
-
-    if (child_ntesuki == PdNtesukiRecord::SIZE)
-    {
-      if (!verbose) continue;
-      child_ntesuki = PdNtesukiRecord::SIZE - 1;
-    }
-
-    const HashKey key_child = key.newHashWithMove(move.getMove());
-    const PdNtesukiRecord *record_child = move.getRecord();
-
-    if (move.isImmediateCheckmate())
-    {
-      print_node(key, key_child, record_child, move, 0, false);
-      return;
-    }
-    assert(verbose || record_child);
-
-    print_node(key, key_child, record_child, move, child_ntesuki, false);
-
-    if (verbose)
-    {
-      bool next_move = false;
-      for (size_t i = 0; i < PdNtesukiRecord::SIZE; i++)
-      {
-	if (move.isCheckmateSuccessSlow(attacker, i) ||
-	    move.isCheckmateFailSlow(attacker, i))
-	{
-	  next_move = true;
-	  break;
-	}
-      }
-      if (next_move) continue;
-    }
-
-    if (record_child)
-    {
-      defense (min_ntesuki, child_ntesuki, key_child, record_child,
-	       move, depth_left - 1);
-    }
+  }
+  print_node(key, key_child, record_child, *move, child_ntesuki, false);
+  if (child_ntesuki == pass_left)
+  {
+    defense(min_ntesuki, child_ntesuki, key_child, record_child,
+	    *move, depth_left - 1);
   }
 }
       
@@ -204,6 +183,8 @@ defense(int min_ntesuki,
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& move = *move_it;
+    if (move.isBySimulation()) continue;
+
     assert (move.isPass() || move.isNormal());
 
     size_t child_ntesuki = 0;
