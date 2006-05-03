@@ -10,6 +10,8 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
+extern bool isShortTest;
+
 class PdNtesukiRecordTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PdNtesukiRecordTest);
@@ -95,6 +97,7 @@ public:
   //for experiments with positions where black is to play
 #define TEST_DOMINANCE_BEFORE(I,PL,PV,BV, WV) \
     {\
+      if (!isShortTest) std::cerr << "\nBEFORE " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
@@ -124,6 +127,7 @@ public:
 
 #define TEST_DOMINANCE_AFTER(I,PL,PV,BV,WV) \
     {\
+      if (!isShortTest) std::cerr << "\nAFTER  " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
       RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
