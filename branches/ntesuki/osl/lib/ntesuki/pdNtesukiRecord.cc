@@ -40,13 +40,13 @@ void
 osl::ntesuki::PdNtesukiRecord::
 lookup_same_board_list()
 {
-  for (size_t pass_left = 0; pass_left < SIZE; pass_left++)
+  for (RecordList::iterator it = same_board_list->begin();
+       it != same_board_list->end(); it++)
   {
-    for (RecordList::iterator it = same_board_list->begin();
-	 it != same_board_list->end(); it++)
+    if (&(*it) == this) continue;
+    
+    for (size_t pass_left = 0; pass_left < SIZE; pass_left++)
     {
-      if (&(*it) == this) continue;
-
       if (isDominatedByProofPieces<BLACK>(&(*it), pass_left)
 	  && !it->getDominator<BLACK>(pass_left))
       {
@@ -67,8 +67,11 @@ lookup_same_board_list()
 	CATCH_DFPN;
 	return;
       }
-      else if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left)
-	       && !it->getDominator<BLACK>(pass_left))
+    }
+    for (int pass_left = (int)SIZE - 1; pass_left >= 0; pass_left--)
+    {
+      if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left)
+	  && !it->getDominator<BLACK>(pass_left))
       {
 	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
 	TRY_DFPN;
@@ -86,52 +89,6 @@ lookup_same_board_list()
 			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
 	CATCH_DFPN;
 	return;
-      }
-      else if (it->isBetterFor<BLACK>(this))
-      {
-	if (it->getValue<WHITE>(pass_left).isCheckmateSuccess() &&
-	    !it->getDominator<WHITE>(pass_left))
-	{
-	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
-	  TRY_DFPN;
-	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
-	  CATCH_DFPN;
-	  return;
-	}
-	if (it->getValue<BLACK>(pass_left).isCheckmateFail() &&
-	    !it->getDominator<BLACK>(pass_left))
-	{
-	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
-	  TRY_DFPN;
-	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
-	  CATCH_DFPN;
-	  break;
-	}
-      }
-      else if (isBetterFor<BLACK>(&(*it)))
-      {
-	if (it->getValue<BLACK>(pass_left).isCheckmateSuccess() &&
-	    !it->getDominator<BLACK>(pass_left))
-	{
-	  PieceStand ps = it->getPDPieces<BLACK>(pass_left);
-	  TRY_DFPN;
-	  setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			   it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
-	  CATCH_DFPN;
-	  return;
-	}
-	else if (it->getValue<WHITE>(pass_left).isCheckmateFail() &&
-		 !it->getDominator<WHITE>(pass_left))
-	{
-	  PieceStand ps = it->getPDPieces<WHITE>(pass_left);
-	  TRY_DFPN;
-	  setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			   it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
-	  CATCH_DFPN;
-	  break;
-	}
       }
     }
   }

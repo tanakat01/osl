@@ -703,11 +703,18 @@ setFinal(int pass_left,
   }
   else //fail
   {
+    ntesuki_assert(r.isCheckmateFail());
     setDisproofPieces<P>(pass_left, r, m, d, ps, state);
 
     values<P>()[pass_left] = r;
     best_move<P>()[pass_left] = m;
     dominator<P>()[pass_left] = d;
+
+    if (pass_left != 0 &&
+	!values<P>()[pass_left - 1].isCheckmateFail())
+    {
+      setFinal<P>(pass_left - 1, r, m, d, ps, state);
+    }
 
 #ifdef USE_DOMINANCE
     if (!d)
@@ -740,7 +747,7 @@ setFinal(int pass_left,
 }
 
 /* set result
- *  also propagte values to deeper threats if checkmate success
+ *  also propagate values to deeper threats if checkmate success
  *  P is the attacker
  */
 template <osl::Player P>
@@ -774,13 +781,24 @@ setResult(int i,			//i tesuki
   else
   {
     values<P>()[i] = r;
+
     /* Dominance between lambda order */
-    for (unsigned int j = i + 1; j < SIZE; j++)
+    int order = 0;
+    for (; order < i; order++)
     {
-      if (values<P>()[j].disproof() <  r.disproof())
+      if (values<P>()[order].disproof() >  r.disproof())
       {
-	values<P>()[j] = ProofDisproof(values<P>()[j].proof(),
-				       r.disproof());
+	values<P>()[order] = ProofDisproof(values<P>()[order].proof(),
+					   r.disproof());
+      }
+    }
+    ++order;
+    for (; order < (int)SIZE; order++)
+    {
+      if (values<P>()[order].disproof() <  r.disproof())
+      {
+	values<P>()[order] = ProofDisproof(values<P>()[order].proof(),
+					   r.disproof());
       }
     }
   }
