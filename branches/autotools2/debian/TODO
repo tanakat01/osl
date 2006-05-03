@@ -1,11 +1,8 @@
 * Procedure to create a new branch
 svn co ... libosl_0.2.0+20060428
 make a source tarball without .svn
+make ./configure by ./bootstrap
+make debian/control by fakeroot debian/rules clean
 
 * TODO
-
-W: libosl0: extra-license-file usr/share/doc/libosl0/LICENSE
-W: libosl0: package-contains-upstream-install-documentation usr/share/doc/libosl0/INSTALL.gz  
-W: libosl0: extended-description-line-too-long
-W: libosl-doc: extended-description-line-too-long
 
