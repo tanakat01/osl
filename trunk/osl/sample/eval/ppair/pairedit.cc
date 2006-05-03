@@ -614,6 +614,42 @@ int main(int argc, char **argv)
       }
     }
   }
+
+  // 自陣の歩
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=8; y<=9; ++y)
+    {
+      const Position pawn(x,y);
+      const Position pawn_white = pawn.positionForBlack<WHITE>();
+#if 0
+      addPenalty(BLACK, *table, pawn, PAWN, pawn, PAWN, -60);
+      addPenalty(WHITE, *table, pawn_white, PAWN, pawn_white, PAWN, 60);
+#endif
+      // 玉に近いとさらに減点
+      for (int kx=1; kx<=9; ++kx)
+      {
+	for (int ky=7; ky<=9; ++ky)
+	{
+	  const Position king(kx,ky);
+	  const Position king_white = king.positionForBlack<WHITE>();
+	  if (king == pawn)
+	    continue;
+	  const int penalty = -(8-abs(kx-x))*10;	// 0-80
+	  if (penalty == 0)
+	    continue;
+	  addPenalty(BLACK, *table, pawn, PAWN, king, KING, penalty);
+	  addPenalty(WHITE, *table, pawn_white, PAWN, king_white, KING, -penalty);
+
+	  // 敵玉の居る筋に対するペナルティ
+	  adjust(*table, pawn, newPtypeO(BLACK,PAWN), 
+		 Position(kx,10-ky), newPtypeO(WHITE,KING), penalty);
+	  adjust(*table, Position(x,10-y), newPtypeO(WHITE,PAWN), 
+		 king, newPtypeO(BLACK,KING), -penalty);
+	}
+      }
+    }
+  }
   
   table->writeInBinaryFile(write_pairfilename);
 }
