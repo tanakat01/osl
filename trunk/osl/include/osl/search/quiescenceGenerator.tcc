@@ -110,7 +110,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	}
       }
       const Ptype ptype = p->ptype();
-      if ((defense == offense)
+      if ((defense >= offense)
 	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
@@ -176,7 +176,12 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const bool is_open
-      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
+      = (! p->isDrop())
+      && state.hasEffectBy<P>(p->from())
+      && (state.hasEffectByPtype<LANCE>(P, p->from())
+	  || state.hasEffectByPtype<BISHOP>(P, p->from())
+	  || state.hasEffectByPtype<ROOK>(P, p->from()))
+      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
     const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
 			      || p->isPromote());
     if (is_open) 
@@ -584,7 +589,12 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	    >= eval::PtypeEvalTraits<KNIGHT>::val))
       continue;
     const bool is_open
-      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
+      = (! p->isDrop())
+      && state.hasEffectBy<P>(p->from())
+      && (state.hasEffectByPtype<LANCE>(P, p->from())
+	  || state.hasEffectByPtype<BISHOP>(P, p->from())
+	  || state.hasEffectByPtype<ROOK>(P, p->from()))
+      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
     if (! is_open)
     {
       if ((p->ptype() != PAWN) && (p->ptype() != KNIGHT))
