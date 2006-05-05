@@ -113,6 +113,8 @@ namespace osl
       int static_value;
       /** static_value への脅威 */
       QuiescenceThreat threat1, threat2;
+      int checkmate_nodes;
+      int threatmate_nodes;
       mutable Position8 sendoffs;
       mutable King8Info king8info;
       mutable PieceMask pin_cache;
@@ -130,7 +132,8 @@ namespace osl
       enum StaticValueType { UNKNOWN, UPPER_BOUND, EXACT };
     protected:
       QuiescenceRecordBase() 
-	: best_move(Move::INVALID()), king8info(0),
+	: best_move(Move::INVALID()), checkmate_nodes(0), threatmate_nodes(0),
+	  king8info(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
 	  static_value_type(UNKNOWN), sendoffs_initialized(false), 
@@ -232,6 +235,44 @@ namespace osl
 	makeKing8InfoInLock(state);
 	return pin_cache;
       }
+
+      /**
+       * @param max このrecordで使って良いノード数
+       * @return 詰将棋に使えるノード数を返す
+       */
+      int checkmateNodesLeft(int max)
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	if (max > checkmate_nodes)
+	{
+	  const int left = max - checkmate_nodes;
+	  checkmate_nodes = max;
+	  return left;
+	}
+	return 0;
+      }
+      /**
+       * @param max このrecordで使って良いノード数
+       * @return 詰めろ確認の詰将棋に使えるノード数を返す
+       */
+      int threatmateNodesLeft(int max)
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	if (max > threatmate_nodes)
+	{
+	  const int left = max - threatmate_nodes;
+	  threatmate_nodes = max;
+	  return left;
+	}
+	return 0;
+      }
+      /** 今までに詰将棋で探したノード数 */
+      int checkmateNodes() const { return checkmate_nodes; }
+      int threatmateNodes() const { return threatmate_nodes; }
 
       void setVisited(bool value=true) { 
 #ifndef OSL_SMP
