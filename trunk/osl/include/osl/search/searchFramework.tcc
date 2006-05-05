@@ -38,11 +38,22 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 SearchFramework(const HashEffectState& s, checkmate_t& c, 
 		Table *t, Recorder& r)
-  : base_t(r, t), SearchState(s, c), eval(s)
+  : base_t(r, t), SearchState(s, c), eval(s), node_count(0)
 {
 #ifdef OSL_SMP
   checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
 			 (checkmateSearcher()));
+#endif
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+SearchFramework(const SearchFramework& src)
+  : base_t(src), SearchState(src), eval(src.eval), pass_count(src.pass_count),
+    node_count(0)
+{
+#ifdef OSL_SMP
+  checkmate_holder = src.checkmate_holder;
 #endif
 }
   
@@ -165,11 +176,17 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   int result;
   helper.setResultAddress(&result);
   base_t::recorder.addNodeCount();
+
+  const size_t previous_node_count = nodeCount();
+  ++node_count;
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper);
   eval = old_eval;
+
+  if (search_move.record)
+    search_move.record->addNodeCount(nodeCount() - previous_node_count);
 
   if (move.isPass())
     pass_count.dec(P);
@@ -305,7 +322,7 @@ namespace osl
       int getMaxVal() const{
 	return max_val;
       }
-
+      size_t nodeCount() const { return f.nodeCount(); }
     };
   }
 }
@@ -365,6 +382,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 	    max_val= new_max_val;
 	  }
 	}
+	node_count += helper->nodeCount();
 	job.stopNow();
       }
       return false;
@@ -412,6 +430,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 #else
       helper->waitResult();
 #endif
+      node_count += helper->nodeCount();
       assert(helper->isFinished());
       const int new_max_val=helper->getMaxVal();
       const bool has_result=helper->getResult();
@@ -481,7 +500,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     Move checkmate_move=Move::INVALID();
     if ((!record->is_king_in_check)
-	&& record->checkmateNodesLeft(1)
+	&& record->qrecord.checkmateNodesLeft(1)
 	&& (checkmate::ImmediateCheckmate::hasCheckmateMove<P>
 	    (state(), checkmate_move)))
     {
@@ -493,9 +512,10 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     assert(record);
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
-    if (parent && parent->threatmate().mayHaveCheckmate(alt(P)))
+    if (parent && parent->threatmate().maybeThreatmate(alt(P)))
     {
-      additional_limit = record->checkmateNodesLeft(100);
+      additional_limit = std::max(100, parent->qrecord.threatmateNodes()/8);
+      additional_limit = record->qrecord.checkmateNodesLeft(additional_limit);
     }
     base_t::recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
@@ -545,10 +565,11 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       && (! (record && record->threatmate().isThreatmate(P)))
       && tryThreatmate())
   {
-    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
+    int threatmate_limit = 4500-curDepth()*1000;
+    threatmate_limit = std::max(threatmate_limit, 100);
     if (record_memorize)
     {
-      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
+      threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
     }
     else
     {
@@ -637,7 +658,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   // killer move を試す
   if ((! record->is_king_in_check)	// TODO: はずす
-#ifdef NO_KILLER_MOVES_IN_THREATMATE
+#if 1 // def NO_KILLER_MOVES_IN_THREATMATE
       && ! record->threatmate().maybeThreatmate(P)
 #endif
       && (curLimit() >= Probabilities_t::KillerMove))
@@ -700,7 +721,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   if (record_memorize)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
-    checkmate_limit = record->checkmateNodesLeft(checkmate_limit);
+    checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
     if (checkmate_limit <= 0)
       goto checkmate_done;
   }
@@ -793,15 +814,17 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (base_t::isWinValue(alt(P),max_val))
+  if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
   {
-    // 詰将棋以外でalt(P)の勝 => この局面が必死
+    // この局面は必死 or 詰将棋以外のalt(P)の勝
     // もう一度，相手を詰ますことを考える 
+#ifndef DONT_USE_CHECKMATE
+    checkmate_limit = record->sumOfNodeCountOfChildren() / 2;
     {
       Move checkmate_move=Move::INVALID();
       checkmate_limit += 100;
       if (record_memorize)
-	checkmate_limit = record->checkmateNodesLeft(checkmate_limit*2);
+	checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit*2);
       base_t::recorder.gotoCheckmateSearch(state(), checkmate_limit);
       const bool win = isWinningState<P>
 	(checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
@@ -815,10 +838,20 @@ register_table:
 	return max_val;
       }
     }
+  }
+#endif
+  if (base_t::isWinValue(alt(P),max_val)) 
+  {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
-    // 逆に，まともな王手だったら取り合いを呼んだ方が良い
     max_val = brinkmatePenalty(P, curLimit()) + eval.value();
+    if (record_memorize)
+    {
+      // (この深さでは)上限==下限
+      record_memorize->setLowerBound(P, curLimit(), best_move, max_val);
+      record_memorize->setUpperBound(P, curLimit(), best_move, max_val);
+    }
+    return max_val;
   }
   else
   {
@@ -872,6 +905,7 @@ quiescenceValue(int alpha, int beta, int depth)
   {
     result = qs.template search<P>(alpha, beta, eval, last_move, depth);
   }
+  node_count += qs.nodeCount();
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
 }

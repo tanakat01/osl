@@ -90,8 +90,6 @@ namespace osl
 		 || (val == drawValue()) || best_move.getMove().isPass()
 		 || table->minimumRecordLimit() >= 0))
 	  {
-	    if (! best_move.record)
-	      abort(best_move.getMove());
 	    assert(best_move.record || abort(best_move.getMove()));
 	  }
 	  MoveLogProb store_move = best_move.moveLogProb();
