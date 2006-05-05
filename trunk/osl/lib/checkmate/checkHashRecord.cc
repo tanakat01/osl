@@ -516,8 +516,8 @@ namespace osl
 	  }
 	  else
 	  {
-	    os << " h " << p->h_proof << " " << p->h_disproof
-	       << " c " << p->cost_proof << " " << p->cost_disproof
+	    os << " h " << (int)p->h_proof << " " << (int)p->h_disproof
+	       << " c " << (int)p->cost_proof << " " << (int)p->cost_disproof
 	       << "\n";
 	  }
 	  os << "\n";
