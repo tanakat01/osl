@@ -31,21 +31,18 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
 all : update-headers
-	$(MAKE) libosl.a
+	$(MAKE) $(LIBOSL_BOARD)
+	$(MAKE) $(LIBOSL_SEARCH)
 
-OBJS = 	\
+OBJS = 	$(LIB_BOARD_OBJS) $(LIB_SEARCH_OBJS)
+LIB_BOARD_OBJS = \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
-	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
-	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
-	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,stat/%.o,$(STAT_OBJS)) \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
-	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
-	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
-	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
+	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS))  \
+	$(EXCEPTIONAL_SEARCH_OBJS) \
 	stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o \
@@ -77,6 +74,19 @@ OBJS = 	\
 	misc/alarm.o misc/nonBlockDelete.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	enter_king/enterKing.o
+LIB_SEARCH_OBJS = \
+	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
+	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
+	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
+	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
+	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS))
+
+# LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
+# 入れる必要があるもの
+EXCEPTIONAL_SEARCH_OBJS = \
+	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
+	checkmate/king8Info.o 
 
 MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
 	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \
@@ -105,8 +115,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o proofNumberTable.o king8Info.o \
-	immediateCheckmate.o immediateCheckmateTable.o \
+	checkmateIfCapture.o immediateCheckmate.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
@@ -147,21 +156,23 @@ endif
 
 -include $(DEPS) $(HEADER_DEPS)
 
-libosl.a : $(OBJS)
+libosl_board.a : $(LIB_BOARD_OBJS)
+libosl_search.a : $(LIB_SEARCH_OBJS)
+libosl_%.a:
 	-mkdir .objs
-	(cd .objs; for o in $(OBJS); do \
+	(cd .objs; for o in $^; do \
 	  target=`echo $$o|sed -e 's/\//-/g'`; \
 	  if [ ! -f $$target ]; then \
 	    ln -s ../$$o $$target; \
 	  fi; \
 	done)
-	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$(OBJS)))
+	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$^))
 	-$(RANLIB) $@
 
 ### 今まであったファイルが消えた時に必要 (ファイル名の変更など)
 light-clean:
 	-rm -rf .deps .objs .gch 
-	-rm -f libosl.a
+	-rm -f *.a
 ### バイナリ互換性がなくなった時に必要 (gcc のバージョンアップなど)
 clean: light-clean
 	-rm $(OBJS)

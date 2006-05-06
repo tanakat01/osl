@@ -7,7 +7,7 @@ include $(OSL_HOME)/makefile.conf
 # type make DEBUG=yes to build programs for debugging
 
 LDFLAGS +=  -L$(OSL_LIB_DIR)
-LOADLIBES += -losl -lm -lboost_thread
+LOADLIBES += -lm -lboost_thread
 
 ifndef RELEASE
 CXXOPTFLAGS ?= -O -DDEBUG
@@ -38,35 +38,39 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
 RECORD_SRCS = check-kisen.cc
-SRCS = 	checkstat.cc fixed-checkmate.cc random_play.cc legal_moves.cc \
-	showRecord.cc showOpening.cc convent.cc show_repetition.cc \
+
+BOARD_SRCS = random_play.cc legal_moves.cc \
+	showRecord.cc show_repetition.cc \
 	progress/show-state.cc \
-	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
-	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
-	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS)) \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
-	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
+	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
+SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc \
+	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
-	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS))
+	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
+	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS))
 
-
-PROGRAMS = $(SRCS:.cc=) 
+BOARD_PROGRAMS = $(BOARD_SRCS:.cc=) 
+SEARCH_PROGRAMS = $(SEARCH_SRCS:.cc=) 
 CC = $(CXX)
+
+all: $(BOARD_PROGRAMS) $(SEARCH_PROGRAMS)
 
 # CC, LDFLAGS, LOADLIBES を定義しておくと
 # %.o から % を勝手に作ってくれるので
 # 特別なもの以外は書く必要がない
-
-all: $(PROGRAMS)
-$(PROGRAMS): $(OSL_LIB_DIR)/libosl.a 
-
 opening/convert: opening/convert.o opening/openingBookConverter.o
 opening/openingBookConverter.o: opening/openingBookConverter.cc opening/openingBookConverter.h
+
+$(SEARCH_PROGRAMS): $(FILE_OSL_ALL)
+$(BOARD_PROGRAMS): $(FILE_OSL_BOARD)
 
 clean: 
 	rm -f core *.o $(PROGRAMS) nohup.out *~
 distclean: clean 
 	rm -f *~
 
--include $(patsubst %.cc,.deps/%.cc.d,$(SRCS))
+-include $(patsubst %.cc,.deps/%.cc.d,$(BOARD_SRCS))
+-include $(patsubst %.cc,.deps/%.cc.d,$(SEARCH_SRCS))
