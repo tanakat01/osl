@@ -17,7 +17,10 @@
 #endif
 
 #include "osl/misc/carray.h"
+
+#include <boost/shared_ptr.hpp>
 #include <cassert>
+
 /** ORACLE を最初に試す */
 #define USE_ORACLE
 
@@ -37,8 +40,20 @@ namespace osl
       return limitToCheckCountTable[limit>>7];
     }
 
+    struct SharedOracles
+    {
+      OraclePool oracles;
+      OraclePoolLastMove oracles_last_move;
+      OraclePool oracles_after_attack;
+      void showStatus() const;
+
+      SharedOracles(Player attack);
+    };
+
     /**
-     * 両方の Player の詰みを扱える詰将棋
+     * 両方の Player の詰みを扱える詰将棋.
+     * CAVEAT: コピーした場合は、全てのobjectの寿命を揃える必要がある.
+     * 共有される SharedOracles がテーブル内部へのポインタを含むため.
      */
     template <class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class DualCheckmateSearcher
@@ -54,11 +69,11 @@ namespace osl
 	checkmate_t searcher;
 	prover_t prover;
 	disprover_t disprover;
-	OraclePool oracles;
-	OraclePoolLastMove oracles_last_move;
-	OraclePool oracles_after_attack;
-	CheckmatorWithOracle(Player attacker, size_t total_nodecount);
-	void showOracleStatus() const;
+	boost::shared_ptr<SharedOracles> shared;
+
+	CheckmatorWithOracle(Player attacker, size_t total_nodelimit);
+	/** shared をshareする以外は新規に作る */
+	CheckmatorWithOracle(const CheckmatorWithOracle& src);
       };
     private:
       CheckmatorWithOracle black, white;
@@ -69,6 +84,10 @@ namespace osl
       const CheckmatorWithOracle& get(Player attacker) const
       {
 	return (attacker == BLACK) ? black : white;
+      }
+      SharedOracles& oracles(Player attacker)
+      {
+	return *(get(attacker).shared);
       }
       static const int disproof_oracle_record_limit = 500;
       // statistics
@@ -81,7 +100,8 @@ namespace osl
        * isWinningState などで適切な node_limit を与えていれば通常は
        * 非常に大きな値で良い.
        */
-      explicit DualCheckmateSearcher(size_t total_node_count=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
+      explicit DualCheckmateSearcher(size_t total_node_limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
+      
       virtual ~DualCheckmateSearcher();
       void setVerbose(bool verbose=true) { 
 	get(BLACK).searcher.setVerbose(verbose);
@@ -155,7 +175,7 @@ namespace osl
 	  const unsigned int old_age = oracle_age;
 #endif
 	  const CheckHashRecord *guide 
-	    = get(P).oracles.findProofOracle(state, black_stand, oracle_age);
+	    = oracles(P).oracles.findProofOracle(state, black_stand, oracle_age);
 	  if (! guide)
 	    break;
 	  assert(old_age < oracle_age);
@@ -179,7 +199,7 @@ namespace osl
 	assert(state.getTurn() == P);
 	const PieceStand black_stand = key.blackStand();
 	const CheckHashRecord *guide 
-	  = get(P).oracles.findDisproofOracle(state, black_stand, oracle_age);
+	  = oracles(P).oracles.findDisproofOracle(state, black_stand, oracle_age);
 	DisproofOracleAttack<P> oracle(guide);
 	return isNotWinningStateByOracle(state, key, path, oracle);
       }
@@ -200,7 +220,7 @@ namespace osl
 
 	const PieceStand black_stand = key.blackStand();
 	const CheckHashRecord *guide 
-	  = get(P).oracles_last_move.findOracle(state, last_move, black_stand,
+	  = oracles(P).oracles_last_move.findOracle(state, last_move, black_stand,
 						oracle_age);
 	ProofOracleAttack<P> oracle(guide);
 	return isWinningStateByOracle(memorize,
@@ -260,10 +280,10 @@ namespace osl
 	  const CheckHashRecord *record 
 	    = get(P).searcher.getTable().find(key);
 	  assert(record);
-	  get(P).oracles.addProofOracle(state, record);
+	  oracles(P).oracles.addProofOracle(state, record);
 	  if (last_move.isNormal() && (! last_move.isDrop()))
 	  {
-	    get(P).oracles_last_move.addOracle(state, last_move, record);
+	    oracles(P).oracles_last_move.addOracle(state, last_move, record);
 	  }
 #endif
 	  return true;
@@ -278,7 +298,7 @@ namespace osl
 	    const CheckHashRecord *record 
 	      = get(P).searcher.getTable().find(key);
 	    assert(record);
-	    get(P).oracles.addDisproofOracle(state, record);
+	    oracles(P).oracles.addDisproofOracle(state, record);
 	  }
 #endif
 	}
@@ -314,7 +334,7 @@ namespace osl
 	assert(state.getTurn() == P);
 	assert(path.turn() == P);
 	const Player attacker = PlayerTraits<P>::opponent;
-	OraclePool& oracles = get(attacker).oracles_after_attack;
+	OraclePool& oracles = this->oracles(attacker).oracles_after_attack;
 #ifdef USE_ORACLE
 	unsigned short castle_oracle_age=0; // dummy
 	const PieceStand black_stand = key.blackStand();

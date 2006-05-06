@@ -11,6 +11,11 @@
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/concept.h"
 
+#ifdef OSL_SMP
+#  include "osl/search/checkmateSearcherHolder.h"
+#  include <boost/shared_ptr.hpp>
+#endif
+
 namespace osl
 {
   namespace container
@@ -60,6 +65,10 @@ namespace osl
       eval_t eval;
     private:
       PassCounter pass_count;
+#ifdef OSL_SMP
+      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
+      boost::shared_ptr<holder_t> checkmate_holder;
+#endif
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
 			       Table *t, Recorder& r);
@@ -71,7 +80,9 @@ namespace osl
        * move を指した後の評価値を求める
        *
        * move に対して doUndoMove を行ない、中で Helper のコードを実行する。
-       * 
+       * @move 指手. 
+       *   CAVEAT: &move がスタックにあると並列化したときに問題を起こす。
+       *   SimpleHashRecord 上にあるものを使うようにする必要がある。
        * @param P 手番
        * @param Helper 着手後に実行するコード
        * @param baseVal 評価値を更新したとみなして再探索をする基準
@@ -81,6 +92,7 @@ namespace osl
       template<Player P, class Helper>
       int searchWithMove(const SearchMove& move, Helper& helper);
     public:
+      const eval_t& getEval() const { return eval; }
       template<Player P, class Policy>
       int quiescenceValue(const Policy&);
       template<Player P>
@@ -129,6 +141,20 @@ namespace osl
       template<Player P, class Helper>
       bool examineMoves(const char *category_name, const SearchMoveVector& moves,
 			const Helper&, SearchMove& best_move, int& max_value);
+      template<Player P, class Helper>
+      bool examineOneMove(const SearchMove& move,
+			  const Helper&, SearchMove& best_move, int& max_value);
+#ifdef OSL_SMP
+      /**
+       * moves のindex以降を試す．
+       * @return try_next.
+       */
+      template<Player P, class Helper>
+      bool examineMovesPar(boost::shared_ptr<SearchMoveVector> moves,
+			   size_t index,
+			   const Helper&, SearchMove& best_move, int& max_value);
+      void shareCheckmateHolder(boost::shared_ptr<holder_t>&);
+#endif
     }; // class AlphaBeta
   } // namespace search
 } // namespace osl

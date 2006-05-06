@@ -8,6 +8,15 @@ osl::MoveStack::MoveStack()
   clear();
 }
 
+osl::MoveStack::~MoveStack()
+{
+}
+
+void osl::MoveStack::reserve(size_t capacity)
+{
+  data.reserve(capacity);
+}
+
 void osl::MoveStack::clear()
 {
   data.clear(); 

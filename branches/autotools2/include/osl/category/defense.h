@@ -5,6 +5,9 @@
 
 #include "osl/category/categoryTraits.h"
 #include "osl/category/ptypePtypeProbTable.h"
+#include "osl/category/categoryEnv.h"
+#include "osl/move_classifier/blockLongEffect.h"
+#include "osl/move_classifier/moveAdaptor.h"
 
 namespace osl
 {
@@ -47,6 +50,19 @@ namespace osl
       static bool isInCategory(const CategoryEnv& env, Move move);
     };
     
+    /**
+     * 利きを止める
+     */
+    struct BlockLong : public StandardProbabilityCategory
+    {
+      static Interpolator<PieceValueTable> probTable;
+      static const char *getName() { return "BlockLong"; }
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	return move_classifier::PlayerMoveAdaptor<move_classifier::BlockLongAny>
+	  ::isMember(*env.state, move);
+      }
+    };
   } // namespace category
 } // namespace oslb
 

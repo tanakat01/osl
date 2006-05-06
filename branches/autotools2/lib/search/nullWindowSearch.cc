@@ -12,6 +12,12 @@
 
 namespace osl
 {
+  template int search::NullWindowSearch<eval::ProgressEval, category::StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<BLACK>(int, SearchMove const&, int);
+  template int search::NullWindowSearch<eval::ProgressEval, category::StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<WHITE>(int, SearchMove const&, int);
+
+  template int search::NullWindowSearch<eval::PieceEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<BLACK>(int, SearchMove const&, int);
+  template int search::NullWindowSearch<eval::PieceEval, StandardMoveGenerator, SimpleHashTable, CountRecorder, RealizationProbability>::nullWindowSearch<WHITE>(int, SearchMove const&, int);
+
   namespace search
   {
     template class NullWindowSearch<PieceEval,StandardMoveGenerator,
@@ -22,6 +28,7 @@ namespace osl
     template class NullWindowSearch<eval::EachPlayerAttackDefense,StandardMoveGenerator,
 			SimpleHashTable,CountRecorder,RealizationProbability>;
 #endif
+
   }
 }
 

@@ -20,6 +20,8 @@ struct osl::RepetitionCounter::Table : public map_t
 {
 };
 
+static const int initial_capacity = 256;
+
 void osl::RepetitionCounter::
 clear() 
 {
@@ -27,13 +29,16 @@ clear()
   continuous_check[0].clear();
   continuous_check[1].clear();
   hash_history.clear();
+
+  continuous_check[0].reserve(initial_capacity);
+  continuous_check[1].reserve(initial_capacity);
   
   continuous_check[0].push_back(0);
   continuous_check[1].push_back(0);
 }
 
 osl::RepetitionCounter::
-RepetitionCounter() : table(new Table()), hash_history(255)
+RepetitionCounter() : table(new Table()), hash_history(initial_capacity)
 {
   clear();
 }
@@ -51,7 +56,7 @@ RepetitionCounter(const RepetitionCounter& c)
 
 osl::RepetitionCounter::
 RepetitionCounter(const HashEffectState& initial) 
-  : table(new Table()), hash_history(255)
+  : table(new Table()), hash_history(initial_capacity)
 {
   clear();
   push(initial);
@@ -59,7 +64,7 @@ RepetitionCounter(const HashEffectState& initial)
 
 osl::RepetitionCounter::
 RepetitionCounter(const NumEffectState& initial)
-  : table(new Table()), hash_history(255)
+  : table(new Table()), hash_history(initial_capacity)
 {
   clear();
   const HashKey key = HashKey::calcHash(initial);
@@ -69,7 +74,6 @@ RepetitionCounter(const NumEffectState& initial)
 osl::RepetitionCounter::
 ~RepetitionCounter()
 {
-  assert(isConsistent());
 }
 
 void osl::RepetitionCounter::
@@ -132,6 +136,7 @@ void osl::RepetitionCounter::
 pop()
 {
   assert(order());
+  assert(hash_history.size()>0);
   const HashKey last_key = hash_history.top();
   hash_history.pop();
   

@@ -3,12 +3,12 @@
 #ifndef _SEARCHBASE_H
 #define _SEARCHBASE_H
 
-#include "osl/search/searchEvalBase.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/searchTable.h"
 #include "osl/search/realizationProbability.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchWindow.h"
+#include "osl/search/fixedEval.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/hash/hashKey.h"
 #include "osl/state/numEffectState.h"
@@ -25,25 +25,31 @@ namespace osl
      */
     template<typename Eval, typename MoveGenerator, 
 	     typename Table, typename Recorder, typename Probabilities>
-    struct SearchBase :
-      protected SearchEvalBase<Eval>
+    struct SearchBase : protected FixedEval
     {
       // types
       typedef Eval eval_t;
-      typedef SearchEvalBase<eval_t> base_t;
     
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
     protected:
       Recorder& recorder;
       Table *table;		// acquaintance
+      /** 時間が何倍残っていたら次のiteration に進むか */
+      double next_iteration_coefficient;
     public:
-      SearchBase(Recorder& r, Table *t) : recorder(r), table(t)
+      SearchBase(Recorder& r, Table *t) 
+	: recorder(r), table(t), next_iteration_coefficient(4)
       {
 	assert(table);
+	assert(winThreshold(BLACK) > eval_t::infty());
       }
       virtual ~SearchBase() {}
       virtual bool abort(Move) const { return false; }
+
+      void setNextIterationCoefficient(double new_value) {
+	next_iteration_coefficient = new_value;
+      }
       /** 
        * テーブルの指手の正しさを確かめる
        *
@@ -148,12 +154,12 @@ namespace osl
 	recordCheckmateResult(P, record, winByCheckmate(alt(P)), Move::INVALID());
       }
 
-      using base_t::isWinValue;
-      using base_t::winByCheckmate;
-      using base_t::winByFoul;
-      using base_t::winByLoop;
-      using base_t::minusInfty;
-      using base_t::drawValue;
+      using FixedEval::isWinValue;
+      using FixedEval::winByCheckmate;
+      using FixedEval::winByFoul;
+      using FixedEval::winByLoop;
+      using FixedEval::minusInfty;
+      using FixedEval::drawValue;
     
     };
   } // namespace search

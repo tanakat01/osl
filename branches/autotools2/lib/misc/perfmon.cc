@@ -5,7 +5,7 @@
 #include <iomanip>
 
 void osl::misc::PerfMon::message(unsigned long long cycles,
-				 const char *message,int loop)
+				 const char *message,long long int loop)
 {
 #ifdef HAVE_TSC
   const char *unit = "clocks";

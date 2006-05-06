@@ -16,6 +16,8 @@ class CsaTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testSpeed );
   CPPUNIT_TEST( testSpeedGame );
+
+  CPPUNIT_TEST( testSearchInfo );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -28,12 +30,43 @@ class CsaTest : public CppUnit::TestFixture
   void testLoad();
   void testSpeed();
   void testSpeedGame();
+
+  void testSearchInfo();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CsaTest);
 
 using namespace osl;
 using namespace osl::record;
+
+void CsaTest::testSearchInfo()
+{
+  CsaString csa(
+    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+    "P2 * -HI *  *  *  *  * -KA * \n"
+    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+    "P8 * +KA *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "+\n"
+    "+7776FU\n"
+    "'** 3\n"
+    "-8384FU\n"
+    "'** -5\n");
+  const Record& record = csa.getRecord();
+  vector<Move> moves;
+  vector<int> times;
+  vector<std::string> comments;
+  vector<SearchInfo> info;
+  record.getMoves(moves, times, comments, info);
+
+  CPPUNIT_ASSERT_EQUAL((size_t)2, info.size());
+  CPPUNIT_ASSERT_EQUAL( 3, info[0].value);
+  CPPUNIT_ASSERT_EQUAL(-5, info[1].value);
+}
 
 void CsaTest::setUp(){
   rec=CsaFile(OSL_DATADIR "../../osl/test/kcc2.csa").getRecord();

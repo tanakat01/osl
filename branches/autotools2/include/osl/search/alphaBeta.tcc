@@ -8,6 +8,9 @@
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#ifdef OSL_SMP
+#include "osl/search/parallelSearch.h"
+#endif
 #include <iostream>
 
 #ifndef _ALPHABETA_TCC
@@ -44,21 +47,24 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::Move osl::search::AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 computeBestMoveIteratively(int limit, const int step, 
 			   const int initial_limit, int node_limit,
-			   const misc::RealTime& timer)
+			   const misc::RealTime& initial_stop_shedule)
 {
-  int last_iteration_consumed = 0;
-  int last_time_left = timer.getTimeLeftApprox();
-  const bool use_timer = ! timer.isNegative();
-  if (use_timer)
+  setStopSchedule(initial_stop_shedule);
+
+  const bool use_signal_timer = hasSchedule();
+  if (use_signal_timer)
   {
-    this->timer = timer;
+    this->timer = stopSchedule();
     base_t::setTimeOut(timer.getTimeLeftInSeconds());
   }
   else
   {
     this->timer = misc::RealTime(6000);
   }
+
   base_t::recorder.resetNodeCount();
+
+  double last_iteration_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
 
@@ -67,33 +73,34 @@ computeBestMoveIteratively(int limit, const int step,
     MoveLogProb search_move;
     while (limit_iterative < limit)
     {
+      this->timer = stopSchedule();
       if (base_t::table->isVerbose())
 	std::cerr << "iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftApprox() << " left\n";
+		  << " " << timer.getTimeLeftInDouble() << " left\n";
       base_t::recorder.startSearch(limit_iterative);
       alphaBetaSearch(search_move, limit_iterative);
-      const double consumed = timer.getConsumedInDouble();
+      last_iteration_consumed = timer.getConsumedInDouble();
       base_t::recorder.setCheckmateCount
 	(base_t::checkmateSearcher().totalNodeCount());
-      base_t::recorder.finishSearch(search_move.getMove(), consumed,
+      base_t::recorder.finishSearch(search_move.getMove(), 
+				    last_iteration_consumed,
 				    base_t::table->isVerbose());
       base_t::testTimeOut();
 
       limit_iterative += step;
       last_best_move = search_move.getMove();
       bool time_over = false;
-      if (use_timer)
+      if (hasSchedule())
       {
-	const int current_time_left = timer.getTimeLeftApprox();
-	last_iteration_consumed = (last_time_left - current_time_left);
-	last_time_left = current_time_left;
-	if (current_time_left < last_iteration_consumed)
+	const double current_time_left = stopSchedule().getTimeLeftInDouble();
+	if (current_time_left 
+	    < last_iteration_consumed * base_t::next_iteration_coefficient)
 	  time_over = true;
       }
       if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
       {
 	if (base_t::table->isVerbose())
-	  std::cerr << "iteration stop\n";
+	  std::cerr << "iteration stop at " << limit_iterative << "\n";
 	goto finish;
       }
       if (base_t::table->isVerbose())
@@ -136,7 +143,7 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "unkown exception\n";
   }
 finish:
-  if (use_timer)
+  if (use_signal_timer)
     base_t::resetTimeOut();
   if (base_t::table->isVerbose())
     std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
@@ -158,6 +165,7 @@ namespace osl
       struct AlphaBetaSearchPolicy
       {
 	typedef AlphaBetaWindow window_t;
+	typedef AlphaBeta searcher_t;
 	
 	AlphaBeta *searcher;
 	mutable AlphaBetaWindow ab_window;	
@@ -174,6 +182,9 @@ namespace osl
 	}
 	static const bool isBestMoveExtension = false;
 	AlphaBetaWindow& window() const { return ab_window; }
+	void setSearcher(AlphaBeta *new_searcher){
+	  searcher = new_searcher;
+	}
 	template <class Recorder>
 	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
 			       int limit, int& val, const Recorder& recorder) const
@@ -351,6 +362,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   while (true)
   {
     const category::CategoryEnv env(&base_t::state(), limit, &base_t::history(),
+				    base_t::getEval().progress32(),
 				    record, base_t::curDepth());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
     if ((move_set.size() > 1) || (limit > 2000))
@@ -359,21 +371,24 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
   }
   if (move_set.size() == 1)
   {
-    best_move = move_set.begin()->moveLogProb();
+    best_move = move_set.front().moveLogProb();
     return 0;
   }
   SearchMoveVector all_moves;
-  for (SearchMoveSet::iterator p=move_set.begin(); p!=move_set.end(); ++p)
   {
-    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	::isMember(base_t::state(), p->getMove()))
-      continue; // 打歩詰
-    if ((! p->getMove().isNormal())
-	|| ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
-      continue;
-    p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
-    if (p->getLogProb() <= base_t::curLimit())
-      all_moves.push_back(&*p);
+    SearchMoveSet::range r(move_set);
+    for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
+    {
+      if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	  ::isMember(base_t::state(), p->getMove()))
+	continue; // 打歩詰
+      if ((! p->getMove().isNormal())
+	  || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
+	continue;
+      p->setLogProbAtMost(1000);	// 初手だけは漏れの無いように
+      if (p->getLogProb() <= base_t::curLimit())
+	all_moves.push_back(&*p);
+    }
   }
   all_moves.sortByValue<P>(window.alpha()
 			   + Eval::captureValue(newPtypeO(P,PAWN)));
@@ -415,8 +430,11 @@ alphaBetaSearch(const SearchMove& move,
   assert(eval::notLessThan(P, w.beta(), w.alpha()));
   assert(eval::betterThan(P, w.alpha(), base_value));
 
-  if ((! base_t::timerAvailable()) && (! timer.isNegative()) && (! timer.timeLeft()))
+  if ((! base_t::timerAvailable()) && (! timer.isInvalid()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
+#ifdef OSL_SMP
+  parallelSearch.checkStop();
+#endif
 
   typedef alpha_beta::DoUndoAlphaBeta<AlphaBeta,P> helper_t;
   helper_t helper(this, move, w);

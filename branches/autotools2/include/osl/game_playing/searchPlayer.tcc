@@ -58,9 +58,10 @@ SearchPlayer::cloneIt(const Searcher& copy) const
 
 template <class Searcher>
 const osl::game_playing::MoveWithComment osl::game_playing::
-SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& searcher, 
-					   int seconds_for_this_move)
+SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 {
+  Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
+  
   typedef typename Searcher::eval_t eval_t;
   if (! eval_t::initialized())
     throw std::runtime_error("evaluation function not initialized");
@@ -88,13 +89,19 @@ SearchPlayer::searchWithSecondsForThisMove(const GameState& state, Searcher& sea
     if (seconds_for_this_move < 10)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
-  stop_flag = searcher.alarmSwitch();
+  searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
+
   MoveWithComment best_move;
+  if (plan_stop)
+    return best_move;
+
+  stop_flag = searcher.alarmSwitch();
   best_move.move 
-    = searcher.computeBestMoveIteratively(config.limit, deepening_step_for_this_move,
-					config.initial_limit,
-					config.node_limit,
-					misc::RealTime(seconds_for_this_move));
+    = searcher.computeBestMoveIteratively(config.limit, 
+					  deepening_step_for_this_move,
+					  config.initial_limit,
+					  config.node_limit,
+					  misc::RealTime(seconds_for_this_move));
   {
     typedef typename Searcher::eval_t eval_t;
     const int pawn_value = abs(eval_t::captureValue(newPtypeO(BLACK,PAWN)))/2;

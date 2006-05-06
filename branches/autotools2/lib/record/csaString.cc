@@ -8,7 +8,7 @@ CsaString::CsaString(const char *recordString) : rec(new Record())
 {
   std::istringstream 
     iss(recordString);
-  ICsaRecordStream irs(iss);
+  InputStream irs(iss);
   irs.load(&*rec);
 }
 

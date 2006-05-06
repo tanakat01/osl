@@ -87,10 +87,10 @@ void BlockLongEffectTest::testBlockRookBlack()
     Move move(Position(9,5),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(3,3),Position(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
-    CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
+    CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
@@ -140,10 +140,10 @@ void BlockLongEffectTest::testBlockRookWhite()
     Move move(Position(4,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(6,6),Position(6,7),PPAWN,PTYPE_EMPTY,true,WHITE);
-    CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
+    CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
@@ -211,10 +211,10 @@ void BlockLongEffectTest::testBlockBishopBlack()
     Move move(Position(2,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(8,3),SILVER,BLACK);
-    CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
+    CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
@@ -269,10 +269,10 @@ void BlockLongEffectTest::testBlockBishopWhite()
     Move move(Position(2,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(7,4),SILVER,WHITE);
-    CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
+    CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
@@ -335,10 +335,10 @@ void BlockLongEffectTest::testBlockLanceBlack()
     Move move(Position(1,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(2,4),SILVER,BLACK);
-    CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
+    CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {
@@ -388,10 +388,10 @@ void BlockLongEffectTest::testBlockLanceWhite()
     Move move(Position(2,1),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // 利きを止めた先が相手の駒の時はfalse
+  // 利きを止めた先が相手の駒でもtrue
   {
     Move move(Position(9,7),SILVER,WHITE);
-    CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
+    CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
   // 利きを止めた先が自分の駒の時はOK
   {

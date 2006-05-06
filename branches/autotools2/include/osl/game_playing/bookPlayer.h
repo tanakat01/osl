@@ -17,11 +17,16 @@ namespace osl
     {
       boost::scoped_ptr<OpeningBookTracer> book;
       boost::scoped_ptr<ComputerPlayer> searcher;
+      int book_limit;
+      int current_moves;
     public:
       /** 所有権移転: new したものを渡すこと */
       BookPlayer(OpeningBookTracer*, ComputerPlayer*);
       ~BookPlayer();
       ComputerPlayer* clone() const;
+
+      /** 何手まで定跡を使うかを設定. -1 なら無限大 */
+      void setBookLimit(int new_limit);
 
       void pushMove(Move m);
       void popMove();
@@ -29,6 +34,7 @@ namespace osl
 					int byoyomi);
 
       void allowSpeculativeSearch(bool value);
+      bool bookAvailable() const;
     };
 
   } // namespace game_playing

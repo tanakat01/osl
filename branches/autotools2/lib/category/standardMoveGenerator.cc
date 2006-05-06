@@ -10,6 +10,17 @@
 
 namespace osl
 {
+#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+  template void category::CategoryListUtil::generate<category::BigramAttack>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::BreakThreatmate>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::ImmediateEscape>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::AddEffectToLastMove>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::Escape<ROOK> >(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::Escape<BISHOP> >(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::StandardClassifier>(CategoryEnv const&, container::MoveLogProbVector&);
+  template void category::CategoryListUtil::generate<category::Pass>(CategoryEnv const&, container::MoveLogProbVector&);
+#endif
+
   namespace category
   {
     // explicit instantiation
@@ -17,16 +28,6 @@ namespace osl
     gatherAllMoves<StandardMoveGenerator>(const CategoryEnv&, MoveLogProbSet&);
     template void CategoryListUtil::
     gatherAllMoves<StandardMoveGenerator>(const CategoryEnv&, SearchMoveSet&);
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
-    template void CategoryListUtil::generate<BigramAttack>(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<BreakThreatmate>(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<ImmediateEscape>(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<AddEffectToLastMove>(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<Escape<ROOK> >(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<Escape<BISHOP> >(CategoryEnv const&, osl::container::MoveLogProbVector&);
-    template void CategoryListUtil::generate<LegacyClassifier>(CategoryEnv const&, osl::container::MoveLogProbVector&);
-#endif
-
   } // namespace category
 } // namespace category
 

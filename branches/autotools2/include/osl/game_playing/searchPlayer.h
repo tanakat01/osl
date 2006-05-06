@@ -3,13 +3,18 @@
 
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/search/historyTable.h"
+#include "osl/search/hasTimer.h"
 #include "osl/misc/alarm.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
-#include <boost/thread.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace osl
 {
+  namespace misc
+  {
+    class RealTime;
+  }
   namespace search
   {
     class SearchRecorder;
@@ -37,13 +42,15 @@ namespace osl
 	int deepening_step;
 	size_t total_checkmate_limit;
 	bool verbose;
+	/** SearchBase::next_iteration_coefficient に設定するもの */
+	double next_iteration_coefficient;
 	Config();
 	friend bool operator==(const Config& l, const Config& r);
       };
     protected:
       Config config;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
-      boost::scoped_ptr<CheckmateSearcher> checkmate_ptr;
+      boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       boost::scoped_ptr<TableStack> table_stack_ptr;
@@ -52,6 +59,9 @@ namespace osl
       AlarmSwitch stop_flag;
       HistoryTable history_table;
       bool copy_history_table;
+      boost::scoped_ptr<search::HasTimer> searcher;
+      /** 探索に入る前に止める */
+      volatile bool plan_stop;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);
@@ -64,6 +74,7 @@ namespace osl
       void setNodeLimit(int node_limit);
       void setTableLimit(int size, int record_limit);
       void setVerbose(bool verbose=true);
+      void setNextIterationCoefficient(double new_value);
 
       void enableTableStack(bool enable=true);
       /** 所有権移転 */
@@ -92,7 +103,7 @@ namespace osl
       /** @return time consumed in seconds */
       int setUpTable(const GameState&, int draw);
       template <class Searcher>
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, Searcher&, int);
+      const MoveWithComment search(const GameState&, int);
       template <class Searcher>
       bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
     public:
@@ -111,6 +122,7 @@ namespace osl
 	copy_history_table = new_value;
       }
       const HistoryTable& historyTable() const { return history_table; }
+      void setStopSchedule(const misc::RealTime& new_timer);
     private:
       void fillMoveComment(MoveWithComment&, const GameState&, 
 			   const search::SimpleHashTable *, int pawn_value);
