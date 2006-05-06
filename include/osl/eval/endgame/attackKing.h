@@ -21,6 +21,13 @@ namespace osl
 	struct Table : public KingPieceTable
 	{
 	  Table();
+	private:
+	  void adhoc_edge_king_1(const Player player,
+				 const Position king,
+				 const Position attack);
+	  void adhoc_edge_king_2(const Player player,
+				 const Position king,
+				 const Position attack);
 	};
 	static const Table table;
       public:

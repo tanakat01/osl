@@ -1,10 +1,13 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
+#include "osl/state/pawnMaskState.h"
+#include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <fstream>
 #include <stdexcept>
 #include <cassert>
 #include <string>
+#include <sstream>
 
 /* ------------------------------------------------------------------------- */
 
@@ -14,7 +17,39 @@ namespace osl
   {
     namespace
     {
-      static void csaParseLine(RecordVisitor& rv,const std::string& s)
+      const SearchInfo makeInfo(const SimpleState& initial,
+				const std::string& line)
+      {
+	std::istringstream is(line);
+	SearchInfo info;
+	is >> info.value;
+
+	PawnMaskState state(initial);
+	std::string s;
+	while (is >> s)
+	{
+	  try
+	  {
+	    const Move move = (s == "%PASS" 
+			       ? Move::PASS(state.getTurn())
+			       : csa::strToMove(s, state));
+	    if (move.isPass() || state.isValidMove(move))
+	    {
+	      info.moves.push_back(move);
+	      ApplyMoveOfTurn::doMove(state, move);
+	    }
+	    continue;
+	  }
+	  catch(CsaIOError& e)
+	  {
+	    // fall through
+	  }
+	  std::cerr << "drop illegal move in comment " << s << std::endl;
+	  break;
+	}
+	return info;
+      }
+      void csaParseLine(RecordVisitor& rv,const std::string& s)
       {
 	Record *rec=rv.getRecord();
 	SimpleState* state=rv.getState();
@@ -22,9 +57,11 @@ namespace osl
 	if (s.length()==0) 
 	  return;
 	switch(s.at(0)){
-	case '\'': /* コメント行 */
+ 	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
 	    rv.getLastMove()->setComment(s.substr(3));
+	  else if (s.substr(1,2) == "**")
+	    rv.getLastMove()->info = makeInfo(*state, s.substr(3));
 	  return;
 	case '$': /* コメント行 */
 	  return;
@@ -108,20 +145,20 @@ namespace osl
 } // namespace osl
 
 osl::record::csa::
-ICsaRecordStream::ICsaRecordStream(std::istream& is) : is(is)
+InputStream::InputStream(std::istream& is) : is(is)
 {
   if (! is)
   {
-    std::cerr << "ICsaRecordStream::ICsaRecordStream cannot read \n";
+    std::cerr << "InputStream::InputStream cannot read \n";
     abort();
   }
 }
   
 osl::record::csa::
-ICsaRecordStream::~ICsaRecordStream(){}
+InputStream::~InputStream(){}
   
 void osl::record::csa::
-ICsaRecordStream::load(Record* rec)
+InputStream::load(Record* rec)
 {
   //  rec->init();
   state.init();
@@ -130,7 +167,6 @@ ICsaRecordStream::load(Record* rec)
   std::string line;
   while (std::getline(is, line)) 
   {
-    //    std::cerr << "Read: " << s << std::endl;
     // quick hack for \r
     if ((! line.empty())
 	&& (line[line.size()-1] == 13))
@@ -140,7 +176,7 @@ ICsaRecordStream::load(Record* rec)
 }
 
 osl::record::csa::
-CsaFile::CsaFile(std::string fileName)
+CsaFile::CsaFile(const std::string& fileName)
 {
   std::ifstream ifs(fileName.c_str());
   if (! ifs)
@@ -149,7 +185,7 @@ CsaFile::CsaFile(std::string fileName)
     std::cerr << msg << fileName << "\n";
     throw CsaIOError(msg + fileName);
   }
-  ICsaRecordStream irs(ifs);
+  InputStream irs(ifs);
   irs.load(&rec);
 }
 const osl::record::Record& osl::record::csa::

@@ -95,6 +95,9 @@ namespace effect
       return (mask[0]|mask[1])==0ull;
     }
     BoardBitMask& operator=(BoardBitMask const& rhs){
+      if (this == &rhs)
+	return *this;
+      
 #ifdef USE_XMM
       xmm=rhs.xmm;
 #else

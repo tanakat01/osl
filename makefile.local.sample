@@ -21,6 +21,13 @@ CXX_HOME = /usr/local/gcc-3.4
 # マシン次第
 CPUOPTION = -march=athlon-xp
 
+# # gcc 4.1
+# CXX_HOME = /usr/local/gcc-4.1
+# GXX = $(CXX_HOME)/bin/g++
+# CXX = $(GXX)
+# CPUOPTION = -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION
+# USE_GPL_POOL_ALLOCATOR = 0
+
 # icc 用
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include

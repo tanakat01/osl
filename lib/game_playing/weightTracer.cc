@@ -3,9 +3,11 @@
 #include "osl/game_playing/weightTracer.h"
 #include "osl/game_playing/openingBookTracer.h"
 #include "osl/record/opening/openingBook.h"
+#include "osl/record/csa.h"
 #include "osl/stl/vector.h"
 #include "osl/misc/random.h"
 #include <iostream>
+#include <ctime>
 
 osl::game_playing::
 WeightTracer::WeightTracer(WeightedBook& b, bool v)
@@ -29,8 +31,12 @@ WeightTracer::clone() const
 void osl::game_playing::
 WeightTracer::update(Move move)
 {
-  if (verbose)
-    std::cerr << "WeightTracer " << this << " Move: " << move << std::endl;
+  if (verbose) {
+    std::cerr << "\n\nWeightTracer "
+	      << " Move: " << record::csa::show(move) << " ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now) << std::endl;
+  }
 
   state_stack.push(state_index);
   assert(move.player() == turn);

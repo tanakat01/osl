@@ -29,7 +29,7 @@ namespace osl
        * @param to - 動かす駒の移動後の位置
        */
       static bool isMember(NumEffectState const& state,
-			   Ptype ptype,Position from,Position to){
+			   Ptype /*ptype*/,Position /*from*/,Position to){
 	BOOST_STATIC_ASSERT((PtypeFuns<T>::hasLongMove));
 	if(!state.getPieceAt(to).isEmpty())return false;
 	mask_t e1=state.getOnBoardMask(PlayerTraits<P>::opponent).getMask(PtypeFuns<T>::indexNum);
@@ -42,12 +42,23 @@ namespace osl
 	  assert(p.owner()==PlayerTraits<P>::opponent);
 	  assert(unpromote(p.ptype())==T);
 	  Offset o=Board_Table.getShortOffset(Offset32(to,p.position()));
-	  // EMPTY or Pのpiece
+	  // EMPTY or Pのpiece or alt(P)のpiece
 	  Piece p1=state.getPieceAt(to+o);
-	  if(p1.canMoveOn<PlayerTraits<P>::opponent>())
+	  if(! p1.isEdge())
 	    return true;
 	}
 	return false;
+      }
+    };
+
+    template<Player P>
+    struct BlockLongAny
+    {
+      static bool isMember(const NumEffectState& state,
+			   Ptype ptype,Position from,Position to) {
+	return BlockLongEffect<P,ROOK>::isMember(state, ptype, from, to)
+	  || BlockLongEffect<P,BISHOP>::isMember(state, ptype, from, to)
+	  || BlockLongEffect<P,LANCE>::isMember(state, ptype, from, to);
       }
     };
   }

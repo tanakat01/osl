@@ -42,8 +42,8 @@ visit(const HashKey& key, int limit,
   {
     writer->showNode(key.turn(), record, limit, 
 		     LogWriter::NORMAL);
-    for (SearchMoveSet::const_iterator p=moves.begin();
-	 p!=moves.end(); ++p)
+    SearchMoveSet::const_range r(moves);
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
       assert(p->getMove().isPass() 
 	     || (key.isPlayerOfTurn(BLACK)
@@ -92,9 +92,11 @@ visitQuiescence(const HashKey& key, int id,
   writer->showNodeQuiescence(key.turn(), record, 0, LogWriter::NORMAL);
 
   const QuiescenceRecord& qrecord = record->qrecord;
-  for (size_t i=0; i<qrecord.moves().size(); ++i)
+  MoveVector moves;
+  qrecord.loadMoves(moves);
+  for (size_t i=0; i<moves.size(); ++i)
   {
-    const Move move = qrecord.moves()[i];
+    const Move move = moves[i];
     assert(key.isPlayerOfTurn(BLACK)
 	   == (move.player() == BLACK));
     const HashKey newKey = key.newHashWithMove(move);

@@ -20,11 +20,11 @@ SimpleHashTable(unsigned int capacity, int minimum_recordlimit, bool v)
 osl::search::SimpleHashTable::
 ~SimpleHashTable() 
 {
-  if (verbose)
+  if (verbose && size())
   {
     std::cerr << "SimpleHashTable size: " << size() 
-	      << ", cache hit " << table->numCacheHit
-	      << ", table full " << table->numRecordAfterFull << "\n";
+	      << ", cache hit " << table->num_cache_hit
+	      << ", table full " << table->num_record_after_full << "\n";
   }
 }
 
@@ -81,8 +81,8 @@ migrate(const HashKey& root, int max_depth, int min_limit,
   copy->copyFrom(*original);
   if (max_depth > 0)
   {
-    for (SearchMoveSet::const_iterator p=copy->moves().begin();
-	 p!=copy->moves().end(); ++p)
+    SearchMoveSet::const_range r(copy->moves());
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
       const HashKey next = root.newHashWithMove(p->getMove());
       p->record = migrate(next, max_depth - 1, min_limit, out);
@@ -95,21 +95,30 @@ migrate(const HashKey& root, int max_depth, int min_limit,
 bool osl::search::SimpleHashTable::
 isConsistent() const
 {
-  for (Table::const_iterator p=table->begin(); p!=table->end(); ++p)
-  {
-    const HashKey& key = p->first;
-    const SimpleHashRecord& record = p->second;
-    for (SearchMoveSet::const_iterator q=record.moves().begin();
-	 q!=record.moves().end(); ++q)
+  for(size_t i=0;i<Table::DIVSIZE;i++){
+    for (Table::const_iterator p=table->tables[i].begin(); 
+	 p!=table->tables[i].end(); ++p)
     {
-      if (q->record == 0)
-	continue;
-      const HashKey next = key.newHashWithMove(q->getMove());
-      if (q->record != find(next))
-	return false;
+      const HashKey& key = p->first;
+      const SimpleHashRecord& record = p->second;
+      SearchMoveSet::const_range r(record.moves());
+      for (SearchMoveSet::const_iterator q=r.first; q!=r.last; ++q)
+      {
+	if (q->record == 0)
+	  continue;
+	const HashKey next = key.newHashWithMove(q->getMove());
+	if (q->record != find(next))
+	  return false;
+      }
     }
   }
   return true;
+}
+
+int osl::search::SimpleHashTable::
+divSize() const
+{
+  return GeneralSimpleHashTable<SimpleHashRecord>::divSize();
 }
 
 /* ------------------------------------------------------------------------- */

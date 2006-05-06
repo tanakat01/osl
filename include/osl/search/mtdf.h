@@ -6,6 +6,7 @@
 #include "osl/search/searchFramework.h"
 #include "osl/search/nullWindowSearch.h"
 #include "osl/search/searchMoveSorter.h"
+#include "osl/search/hasTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/container/moveStack.h"
 #include "osl/eval/concept.h"
@@ -18,6 +19,7 @@ namespace osl
     class SimpleHashTable;
     class SearchMove;
     class BigramKillerMove;
+    class MtdfParShared;
     /**
      * MTDF
      *
@@ -36,7 +38,8 @@ namespace osl
 	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
-      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>
+      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+	public HasTimer
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
@@ -46,9 +49,13 @@ namespace osl
       typedef typename base_t::eval_t eval_t;
       typedef misc::RealTime RealTime;
       typedef DualCheckmateSearcher<> checkmate_t;
+#ifdef OSL_SMP
+      boost::shared_ptr<CheckmateSearcherHolder<checkmate_t> > checkmate_holder;
+#endif
     private:
       int threshold;
-      checkmate_t& checkmate_searcher;
+      int lower_bound, upper_bound;
+      checkmate_t *checkmate_searcher;
       tester_t memory_tester;
       RealTime timer;
     public:
@@ -63,7 +70,9 @@ namespace osl
       void setInitialGuess(int guess);
       /** threshold の初期値を推定 */
       void setInitialGuess();
-
+#ifdef OSL_SMP
+      void setCheckmateSearcher(checkmate_t *c, const Worker *w);
+#endif
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
 
       // 探索の入り口
@@ -124,15 +133,25 @@ namespace osl
        * lower_moves や higher_moves をメンテナンスする
        * また threshold を適切に変更する
        *
-       * @param currentVal 現在の最善手の値 betterThan<P>(threshold, currentVal) が前提
+       * @param current_value 現在の最善手の値 betterThan<P>(threshold, current_value) が前提
        * @param lower_moves threshold を上回る手がなかったときに全ての手を良い順に保存する場所
        * @param higher_moves threshold を上回る手のみを良い順に保存する場所
        */
       template<Player P>
-      void examineMoves(const char *categoryName, int& currentVal, 
+      void examineMoves(const char *category_name, int& current_value, 
 			int limit, const SearchMoveVector& moves, 
 			SearchMoveSorter<P>& lower_moves, 
 			SearchMoveSorter<P>& higher_moves);
+#ifdef OSL_SMP
+      template<Player P>
+      void examineMovesParBlock(const boost::shared_ptr<MtdfParShared>&,
+				int limit, size_t first, size_t last);
+      template<Player P>
+      void examineMovesPar(int& current_value, 
+			   int limit, const SearchMoveVector& moves, 
+			   SearchMoveSorter<P>& lower_moves, 
+			   SearchMoveSorter<P>& higher_moves);
+#endif
       /** 
        * 生成された moves を out に集める
        */
@@ -148,7 +167,7 @@ namespace osl
       template<Player P>
       bool testMove(const SearchMove& move, int& val, int& max_value, int limit);
     public:
-      const DualCheckmateSearcher<>&
+      const DualCheckmateSearcher<> *
       checkmateSearcher() const { return checkmate_searcher; }
       const HistoryTable& historyTable() const { 
 	return memory_tester.historyTable();

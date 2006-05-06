@@ -9,6 +9,7 @@
 #include "osl/search/recordStack.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
@@ -17,10 +18,29 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/alarm.h"
 
+#ifdef OSL_SMP
+# include "osl/search/parallelSearch.h"
+#endif
+
+#include <boost/shared_ptr.hpp>
+#include <boost/utility.hpp>
+
 namespace osl
 {
   namespace search
   {
+    class Worker;
+    /**
+     * 並列探索をする場合に共有されるもの
+     */
+    struct SearchStateShared : boost::noncopyable
+    {
+      BigramKillerMove bigram_killers;
+      HistoryTable history_table;
+
+      SearchStateShared();
+      ~SearchStateShared();
+    };
     /**
      * QuiescenceSearch でも必要な部分
      */
@@ -30,17 +50,25 @@ namespace osl
       typedef DualCheckmateSearcher<> checkmate_t;
     private:
       NumEffectState current_state;
-      checkmate_t& checkmate_searcher;
-      // カプセル化の途中
+      checkmate_t* checkmate_searcher;
+      const Worker *worker_cache;
+#ifdef OSL_SMP
+    public:
+      void setCheckmateSearcher(checkmate_t *new_checkmate,
+				const Worker *new_worker) {
+	checkmate_searcher = new_checkmate;
+	worker_cache = new_worker;
+      }
+    private:
+#endif
       PathEncoding current_path;
       MoveStack move_history;
       KillerMoveTable killer_moves;
-      BigramKillerMove bigram_killers;
       int root_depth;
       RecordStack record_stack;
     protected:
-      HistoryTable history_table;
       RepetitionCounter repetition_counter;
+      boost::shared_ptr<SearchStateShared> shared;
       /**
        * 値によっては探索中止
        */
@@ -61,6 +89,10 @@ namespace osl
       void testTimeOut() { 
 	if (stop_flag == Alarm::TIMEOUT)
 	  throwTimeOut();
+#ifdef OSL_SMP
+	if (worker_cache)
+	  worker_cache->checkStop();
+#endif
       }
       /**
        * state のコピーを行う.
@@ -102,15 +134,15 @@ namespace osl
 	const Move last_move = lastMove();
 	if (! last_move.isInvalid())
 	{
-	  bigram_killers.setMove(last_move, best_move);
+	  shared->bigram_killers.setMove(last_move, best_move);
 	}
       }
       void getBigramKillerMoves(MoveVector& moves) const
       {
-	bigram_killers.getMove(state(), lastMove(), moves);
+	shared->bigram_killers.getMove(state(), lastMove(), moves);
 #ifdef TRI_PLY_BIGRAM_KILLERS
 	if (move_history.hasLastMove(3))
-	  bigram_killers.getMove(state(), lastMove(3), moves);
+	  shared->bigram_killers.getMove(state(), lastMove(3), moves);
 #endif
       }
       void getKillerMoves(MoveVector& moves) const
@@ -119,12 +151,12 @@ namespace osl
 	killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
-	return bigram_killers;
+	return shared->bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
       const HistoryTable& historyTable() const
       {
-	return history_table;
+	return shared->history_table;
       }
       
       // doUndo
@@ -215,7 +247,7 @@ namespace osl
       const RecordStack& recordHistory() const { return record_stack; }
       const PathEncoding& path() const { return current_path; }
       const NumEffectState& state() const { return current_state; }
-      const checkmate_t& checkmateSearcher() const { return checkmate_searcher; }
+      const checkmate_t& checkmateSearcher() const { return *checkmate_searcher; }
       const RepetitionCounter& repetitionCounter() const { 
 	return repetition_counter;
       }
@@ -240,7 +272,7 @@ namespace osl
       {
 	assert(P == path().turn());
 	const bool lose = 
-	  checkmate_searcher.isLosingState<P>
+	  checkmate_searcher->isLosingState<P>
 	  (node_limit, current_state, currentHash(), path(), lastMove());
 	return lose;
       }
@@ -250,10 +282,18 @@ namespace osl
 			  AttackOracleAges& age)
       {
 	assert(P == path().turn());
-	const bool win = checkmate_searcher.isWinningState<P>
+	const bool win = checkmate_searcher->isWinningState<P>
 	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
 	return win;
+      }
+      /** FixedDepthSearcher を呼ぶ */
+      template <Player P>
+      bool isWinningStateShort(int depth, Move& checkmate_move)
+      {
+	checkmate::FixedDepthSearcher searcher(current_state);
+	const ProofDisproof pdp=searcher.hasCheckmateMove<P>(depth, checkmate_move);
+	return pdp.isCheckmateSuccess();
       }
       /**
        * P の手番でPの玉に詰めろがかかっているかどうか
@@ -269,7 +309,7 @@ namespace osl
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
 	const bool threatmate 
-	  = checkmate_searcher.template isWinningState<Opponent>
+	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
 	   threatmate_hash, threatmate_path, threatmate_move, age);
 	current_state.changeTurn();
@@ -312,7 +352,7 @@ namespace osl
       {
 	if (best_move.isPass())
 	  return;
-	history_table.setMove(curLimit(), best_move);
+	shared->history_table.setMove(curLimit(), best_move);
 	SearchStateCore::setKillerMove(best_move);
       }
       

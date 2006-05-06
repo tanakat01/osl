@@ -56,7 +56,8 @@ HistoryTable::~HistoryTable()
 osl::search::HistoryTable& osl::search::
 HistoryTable::operator=(const HistoryTable& o)
 {
-  *table = *o.table;
+  if (this != &o)
+    *table = *o.table;
   return *this;
 }
 

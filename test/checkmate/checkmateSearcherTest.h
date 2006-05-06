@@ -53,7 +53,7 @@ private:
 static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
 
 template <class Searcher>
-osl::CArray<int,2> CheckmateSearcherTest<Searcher>::numSolved = { 0 };
+osl::CArray<int,2> CheckmateSearcherTest<Searcher>::numSolved = {{ 0 }};
 
 template <class Searcher>
 void CheckmateSearcherTest<Searcher>::testPawnCheckmate()

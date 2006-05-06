@@ -5,7 +5,6 @@
 //#include "osl/state/simpleHashState.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-
 extern bool isShortTest;
 
 // 一部を simpleHashRecordTest に分離する必要がある
@@ -128,10 +127,10 @@ void SimpleHashTableTest::testOverWrite() {
 
 /** capacity を越えて insert しない */
 void SimpleHashTableTest::testCapacity() {
-  const unsigned int capacity = 100;
+  const unsigned int capacity = 128;
   SimpleHashTable table(capacity,1,false);
   CPPUNIT_ASSERT_EQUAL(capacity, table.capacity());
-  // MoveLogProb m1;
+  int table_full = 0;
   
   for (unsigned int i=1; i<=capacity*5; ++i)
   {
@@ -141,11 +140,19 @@ void SimpleHashTableTest::testCapacity() {
     // const int value = i*2;
     if (table.size() < capacity)
     {
-      SimpleHashRecord *r = table.allocate(k, limit);
-      CPPUNIT_ASSERT_EQUAL(i, table.size());
-      const SimpleHashRecord *record = table.find(k);
-      // std::cerr << r << " " << record << "\n";
-      CPPUNIT_ASSERT_EQUAL(const_cast<const SimpleHashRecord*>(r), record);
+      try 
+      {
+	SimpleHashRecord *r = table.allocate(k, limit);
+	CPPUNIT_ASSERT_EQUAL(i, table.size()+table_full);
+	const SimpleHashRecord *record = table.find(k);
+	// std::cerr << r << " " << record << "\n";
+	CPPUNIT_ASSERT_EQUAL(const_cast<const SimpleHashRecord*>(r), record);
+      }
+      catch (TableFull&)
+      {
+	CPPUNIT_ASSERT(table.size() >= (capacity / table.divSize()));
+	++table_full;
+      }
     }
     else 
     {

@@ -1,5 +1,6 @@
 #ifndef _REAL_TIME_H
 #define _REAL_TIME_H
+
 #include <string>
 #include <sys/time.h>
 #include <stdexcept>
@@ -15,6 +16,7 @@ namespace misc
     {
     }
   };
+
   class RealTime
   {
     timeval start, end;
@@ -36,30 +38,43 @@ namespace misc
       end.tv_sec += timeleft.tv_sec;
       end.tv_usec += timeleft.tv_usec;
     }
-    bool isNegative() const
-    {
+
+    bool isInvalid() const {
       return end.tv_sec - start.tv_sec < 0;
     }
 
     bool
     timeLeft () const
     {
+      return getTimeLeftInSeconds() > 0;
+    }
+
+    timeval getTimeLeft () const
+    {
       timeval now;
       gettimeofday (&now , 0);
-
-      if (now.tv_sec < end.tv_sec)
-	{
-	  return true;
-	}
-      else if (now.tv_sec == end.tv_sec)
-	{
-	  if (now.tv_usec < end.tv_usec)
-	    {
-	      return true;
-	    }
-	}
-      return false;
+      return diff(end, now);
     }
+    int getTimeLeftInSeconds () const
+    {
+      return getTimeLeft().tv_sec;
+    }
+    double getTimeLeftInDouble () const
+    {
+      return toDouble(getTimeLeft());
+    }
+    timeval getConsumed () const
+    {
+      timeval now;
+      gettimeofday (&now , 0);
+      return diff(now, start);
+    }
+    double getConsumedInDouble() const
+    {
+      return toDouble(getConsumed());
+    }
+
+    const std::string getEnd() const;
 
     static timeval diff(timeval l, timeval r)
     {
@@ -75,40 +90,9 @@ namespace misc
 
       return ret;
     }
-    timeval getTimeLeft () const
-    {
-      timeval now;
-      gettimeofday (&now , 0);
-      return diff(end, now);
+    static double toDouble(timeval t) {
+      return t.tv_sec + t.tv_usec/1000000.0;
     }
-    int getTimeLeftInSeconds () const
-    {
-      timeval now;
-      gettimeofday (&now , 0);
-      return diff(end, now).tv_sec;
-    }
-    timeval getConsumed () const
-    {
-      timeval now;
-      gettimeofday (&now , 0);
-      return diff(now, start);
-    }
-    double getConsumedInDouble() const
-    {
-      timeval consumed = getConsumed();
-      return consumed.tv_sec + consumed.tv_usec/1000000.0;
-    }
-
-    long getTimeLeftApprox () const
-    {
-      timeval now;
-
-      gettimeofday (&now , 0);
-      long ret = end.tv_sec - now.tv_sec;
-      return ret;
-    }
-
-    const std::string getEnd() const;
   };
 } // namespace misc
 } // namespace osl

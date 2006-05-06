@@ -36,6 +36,7 @@ namespace osl
       /** 相手が指した */
       void pushMove(Move);
       void popMove();
+      void clear();
 
       void migrate(SimpleHashTable&) const;
     };

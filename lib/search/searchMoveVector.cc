@@ -84,6 +84,7 @@ template <osl::Player P>
 void osl::search::
 SearchMoveVector::sortByValue(int default_value)
 {
+  // CAVEAT: this implementation is mt-unsafe
   std::sort(begin(), end(), SearchValueCompare<P>(default_value));
 }
 

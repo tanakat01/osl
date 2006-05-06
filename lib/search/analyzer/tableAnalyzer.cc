@@ -109,7 +109,7 @@ TopLevelAnalyzer::showMoves()
     csaShow(os, p->second.best_move);
     os << " ";
     SearchMoveList best_moves;
-    TableAnalyzer::makeBestMoveList(p->second.record, best_moves);
+    TableAnalyzer::makeBestMoveList(p->second.record, best_moves, 16);
     for (SearchMoveList::const_iterator p=best_moves.begin(); 
 	 p!=best_moves.end(); ++p)
     {
@@ -137,26 +137,29 @@ TopLevelAnalyzer::examineAll(const SimpleHashRecord *record)
 {
   assert(record);
   const SearchMoveSet& moves = record->moves();
-  for (SearchMoveSet::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
-    const SearchMove& cur_move = *p;
-    /** 表に登録されていたかどうかの判定に使っている */
-    int value=INVALID_VALUE;
-    const SimpleHashRecord *next_record = cur_move.record;
-    if (cur_move.getMove() == record->bestMove().getMove())
+    SearchMoveSet::const_range r(moves);
+    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
-      if (next_record && next_record->hasUpperBound(1))
-	value = next_record->upperBound() + eval::delta(player)*2;
+      const SearchMove& cur_move = *p;
+      /** 表に登録されていたかどうかの判定に使っている */
+      int value=INVALID_VALUE;
+      const SimpleHashRecord *next_record = cur_move.record;
+      if (cur_move.getMove() == record->bestMove().getMove())
+      {
+	if (next_record && next_record->hasUpperBound(1))
+	  value = next_record->upperBound() + eval::delta(player)*2;
+      }
+      else
+      {
+	// P の着手後なので Lower_bound が P にとっての Upper_bound
+	if (next_record && next_record->hasLowerBound(1))
+	  value = next_record->lowerBound();
+      }
+      if (value != INVALID_VALUE)
+	sorter.insert(std::make_pair
+		      (value, MoveEntry(cur_move.getMove(), next_record)));
     }
-    else
-    {
-      // P の着手後なので Lower_bound が P にとっての Upper_bound
-      if (next_record && next_record->hasLowerBound(1))
-	value = next_record->lowerBound();
-    }
-    if (value != INVALID_VALUE)
-      sorter.insert(std::make_pair
-		    (value, MoveEntry(cur_move.getMove(), next_record)));
   }
   showMoves();
 }
@@ -210,10 +213,11 @@ TableAnalyzer::examineUpperBounds(const HashKey& key, int num_print_moves) const
 }
 
 void osl::search::analyzer::
-TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves)
+TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& moves,
+				int max)
 {
   RecordSet dejavu;
-  while (true)
+  for (int i=0; i<max; ++i)
   {
     if (! record)
       break;

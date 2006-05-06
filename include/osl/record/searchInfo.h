@@ -1,0 +1,29 @@
+/* searchInfo.h
+ */
+#ifndef OSL_RECORD_SEARCHINFO_H
+#define OSL_RECORD_SEARCHINFO_H
+
+#include "osl/move.h"
+#include "osl/stl/vector.h"
+#include <string>
+
+namespace osl
+{
+  namespace record
+  {
+    struct SearchInfo
+    {
+      int value;
+      vector<Move> moves;
+      SearchInfo() : value(0)
+      {
+      }
+    };
+  }
+} // namespace osl
+
+#endif /* OSL_RECORD_SEARCHINFO_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -41,6 +41,11 @@ namespace osl
        * 送り金補正.
        */
       static const bool AdjustSendOff = false;
+      /**
+       * Classify のsub class であることを示す
+       * 真の場合、analyzer::ProbOfEachCategory が中を詳しくみる 
+       */
+      static const bool IsClassifier = false;
     };
     
     /** カテゴリの確率に関する種類 */

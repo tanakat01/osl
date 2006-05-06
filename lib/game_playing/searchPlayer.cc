@@ -9,7 +9,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/timeControl.h"
-#include "osl/search/searchEvalBase.h"
+#include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/searchMoveList.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
@@ -18,16 +18,17 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
-#include <cmath>
-#include <ctime>
+#include "osl/misc/nonBlockDelete.h"
 #include <iostream>
+#include <ctime>
+#include <cmath>
 
 osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(false)
+    verbose(false), next_iteration_coefficient(4)
 {
 }
 
@@ -50,7 +51,7 @@ SearchPlayer::SearchPlayer()
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
     stop_flag(0),
-    copy_history_table(false)
+    copy_history_table(false), plan_stop(false)
 {
 }
 
@@ -61,7 +62,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),
-    stop_flag(0)
+    stop_flag(0), copy_history_table(copy.copy_history_table), plan_stop(false)
 {
   if (copy.table_stack_ptr)
     table_stack_ptr.reset(new TableStack(*copy.table_stack_ptr));
@@ -101,9 +102,12 @@ SearchPlayer::canStopSearch()
 bool osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
+  plan_stop = true;
   if (! stop_flag.notify)
   {
-    std::cerr << "SearchPlayer stop_flag is null\n";
+    std::cerr << "SearchPlayer stop_flag is null ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now);
     return false;
   }
   *stop_flag.notify = Alarm::TIMEOUT;
@@ -130,20 +134,45 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   if (table_ptr.get() && table_ptr->isVerbose())
     std::cerr << "setUpTable " << ctime(&t) << std::flush;
   
+  // release cherkmate_ptr first
+  NonBlockDelete::reset(checkmate_ptr);
+
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
-  if (! table_ptr.get())
-    table_ptr.reset(new SimpleHashTable(config.table_size, 
-					config.table_record_limit, config.verbose));
-  else
+  if (table_ptr.get()) {
     table_ptr->clear();
+  }
+  else {
+    try 
+    {
+      table_ptr.reset(new SimpleHashTable(config.table_size, 
+					  config.table_record_limit, config.verbose));
+    }
+    catch (std::bad_alloc&)
+    {
+      enableTableStack(false);
+      NonBlockDelete::deleteAll();
+      std::cerr << "\atable allocation failed, try agaian" << std::endl;
+      table_ptr.reset(new SimpleHashTable(config.table_size, 
+					  config.table_record_limit, config.verbose));
+    }
+  }
   table_ptr->setVerbose(config.verbose);
   if (table_stack_ptr)
     table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
-
-  checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  try 
+  {
+    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  }
+  catch (std::bad_alloc&)
+  {
+    enableTableStack(false);
+    NonBlockDelete::deleteAll();
+    std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
+    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+  }
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
 
@@ -182,6 +211,14 @@ void osl::game_playing::
 SearchPlayer::setVerbose(bool v)
 {
   config.verbose = v;
+  if (table_ptr)
+    table_ptr->setVerbose(v);
+}
+
+void osl::game_playing::
+SearchPlayer::setNextIterationCoefficient(double new_value)
+{
+  config.next_iteration_coefficient = new_value;
 }
 
 void osl::game_playing::
@@ -189,13 +226,22 @@ SearchPlayer::pushMove(Move move)
 {
   if (table_stack_ptr)
   {
-    if (table_ptr.get() && (move == key_of_move->best_move))
+    try
     {
-      table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
+      if (table_ptr.get() && (move == key_of_move->best_move))
+      {
+	table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
+      }
+      else
+      {
+	table_stack_ptr->pushMove(move);
+      }
     }
-    else
+    catch (std::bad_alloc&)
     {
-      table_stack_ptr->pushMove(move);
+      std::cerr << "disabled table stack because of bad_alloc\n";
+      enableTableStack(false);
+      NonBlockDelete::deleteAll();
     }
   }
 }
@@ -248,6 +294,10 @@ SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
     return MoveWithComment(Move::DeclareWin());
   const int seconds_for_this_move
     = secondsForThisMove(state, total_seconds_left, byoyomi);
+  if (byoyomi > 0 
+      && total_seconds_left < byoyomi 
+      && config.next_iteration_coefficient > 1.0)
+    setNextIterationCoefficient(1.0);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);
 }
 
@@ -271,8 +321,8 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
   Move best_move = Move::INVALID();
   for (int limit=600; limit<=1200; limit+=200)
   {
-    for (SearchMoveSet::const_iterator it=record->moves().begin();
-	 it != record->moves().end(); it++)
+    SearchMoveSet::const_range r(record->moves());
+    for (SearchMoveSet::const_iterator it=r.first; it != r.last; it++)
     {
       if (! it->record)
 	continue;
@@ -315,11 +365,28 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   const search::SearchMove *sm = record->moves().find(move.move);
   if (! sm || ! sm->record)
     return;
-  search::SearchMoveList pv;
-  TableAnalyzer::makeBestMoveList(sm->record, pv);
-  for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
+  try
   {
-    move.moves.push_back(p->getMove());
+    search::SearchMoveList pv;
+    TableAnalyzer::makeBestMoveList(sm->record, pv, 8);
+    for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
+    {
+      move.moves.push_back(p->getMove());
+    }
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "stop fillMoveComment by bad_alloc" << std::cerr;
+    NonBlockDelete::deleteAll();
+  }
+}
+
+void osl::game_playing::
+SearchPlayer::setStopSchedule(const misc::RealTime& new_timer)
+{
+  if (searcher)
+  {
+    searcher->setStopSchedule(new_timer);
   }
 }
 
