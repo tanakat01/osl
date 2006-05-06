@@ -374,6 +374,37 @@ Table::Table()
 	valueOf(king, BLACK, Position(2, 9), SILVER) = 0;
 	valueOf(king, BLACK, Position(2, 9), PSILVER) = 0;
       }
+
+      for (int x = king_x + 6; x <= 9; x++)
+      {
+	for (int y = 1; y <= 9; y++)
+	{
+	  for (int p = PTYPE_BASIC_MIN; p <= PTYPE_MAX; p++)
+	  {
+	    Ptype ptype = static_cast<Ptype>(p);
+	    if (!isMajor(ptype) && ptype != KING)
+	    {
+	      valueOf(king, BLACK, Position(x, y), ptype) = 0;
+	      valueOf(king, WHITE, Position(x, y), ptype) = 0;
+	    }
+	  }
+	}
+      }
+      for (int x = king_x - 6; x >= 9; x--)
+      {
+	for (int y = 1; y <= 9; y++)
+	{
+	  for (int p = PTYPE_BASIC_MIN; p <= PTYPE_MAX; p++)
+	  {
+	    Ptype ptype = static_cast<Ptype>(p);
+	    if (!isMajor(ptype) && ptype != KING)
+	    {
+	      valueOf(king, BLACK, Position(x, y), ptype) = 0;
+	      valueOf(king, WHITE, Position(x, y), ptype) = 0;
+	    }
+	  }
+	}
+      }
     }
   }
   adhoc_edge_king_2(BLACK, Position(1, 9), Position(3, 8));
