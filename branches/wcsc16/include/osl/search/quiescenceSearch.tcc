@@ -417,19 +417,42 @@ int osl::search::QuiescenceSearch<EvalT>::
 staticValue(eval_t const& ev, int alpha, QuiescenceRecord *record)
 {
 #ifndef DONT_USE_CHECKMATE
-  if (has_record)
+  const Move last_move = state.lastMove();
+  const Position king = state.state().getKingPosition(P);
+  const bool one_hop_prook
+    = (last_move.isNormal() && last_move.ptype() == PROOK
+       && (last_move.capturePtype() == GOLD
+	    || last_move.capturePtype() == SILVER)
+	&& ((king.y() == last_move.to().y()
+	     && abs(king.x() - last_move.to().x()) < 3)
+	    || (king.x() == last_move.to().x()
+		&& abs(king.y() - last_move.to().y()) < 3)));
+  if (one_hop_prook && ! has_record)
+    record = qallocate(table, state.currentHash(), 0, state.lastRecordPtr());
+  if (has_record || record)
   {
     // try simulation if record exists
     Move checkmate_move=Move::INVALID();
     int threatmate_node = 0;
+
+    if (record && record->threatmate.maybeThreatmate(P))
+    {
+      threatmate_node += 50;
+    }
+    else if (one_hop_prook)
+    {
+      threatmate_node += 20;
+    }
 #ifdef QSEARCH_THREATMATE
-    if ((depthFromRoot() < QSearchPrivateTraits::ThreatMateDepthFromRoot)
+    else if ((depthFromRoot() < QSearchPrivateTraits::ThreatMateDepthFromRoot)
 	&& state.tryThreatmate())
       threatmate_node += 20;
 #endif
-    const bool lose = state.isThreatmateState<P>
-      (threatmate_node, checkmate_move, record->threatmate_oracle);
- 
+    bool lose = state.isThreatmateState<P>
+      (record->threatmateNodesLeft(threatmate_node),
+       checkmate_move, record->threatmate_oracle);
+    if (! lose && record->threatmateNodesLeft(2))
+      lose = state.isThreatmateStateShort<P>(2, checkmate_move);
     if (lose)
     {      
       const int result = ev.value() + base_t::threatmatePenalty(P);
@@ -511,6 +534,7 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
     ? &(state.lastRecord(1)->qrecord) : 0;
   if (! record && parent 
       && (parent->threatmate.maybeThreatmate(alt(P))
+	  || parent->threatmate.mayHaveCheckmate(P)
 	  || (parent->threatmate.status(P).status()
 	      == ThreatmateState::CHECK_AFTER_THREATMATE)))
   {
@@ -634,6 +658,7 @@ searchMain(QuiescenceRecord *record,
   assert((last_move == state.lastMove()) 
 	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
 
+  const int node_count_before = node_count;
   const Position last_to = last_move.to();
   int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
@@ -662,12 +687,10 @@ searchMain(QuiescenceRecord *record,
     Move checkmate_move=Move::INVALID();
     bool win = state.isWinningState<P>
       (0, checkmate_move, record->attack_oracle);
-#ifdef FIXED_DEPTH_SEARCHER_IN_QUIESCENCE
     if (! win && record->threatmate.mayHaveCheckmate(alt(P)))
     {
       win = state.isWinningStateShort<P>(2, checkmate_move);
     }
-#endif
     if (win)
     {      
       const int result = base_t::winByCheckmate(P);
@@ -1207,6 +1230,38 @@ finish:
   // cut しなかった
   assert(EvalTraits<P>::betterThan(beta, cur_val));
 #ifndef DONT_USE_CHECKMATE
+  const bool threatmate
+    = EvalTraits<P>::betterThan(ev.captureValue(newPtypeO(P,KING)), cur_val);
+  if (threatmate)
+  {
+    // test sudden checkmate
+    int checkmate_nodes = (node_count - node_count_before)/2;
+    if (threatmate)
+    {
+      if (! has_record)
+	record = qallocate(table, state.currentHash(), 0, state.lastRecordPtr());
+      checkmate_nodes = std::max(checkmate_nodes, 200);
+    }
+    Move check_move;
+    const bool win = (record && checkmate_nodes > 50)
+      ? state.isWinningState<P>(record->checkmateNodesLeft(checkmate_nodes), 
+				checkmate_move, record->attack_oracle)
+      : (((record && record->checkmateNodesLeft(2))
+	  || (! has_record && threatmate))
+	 ? state.isWinningStateShort<P>(2, checkmate_move)
+	 : false);
+    if (win)
+    {
+      const int result = base_t::winByCheckmate(P);
+      assert(checkmate_move.isValid());
+      if (! has_record && ! record)
+	record = qallocate(table, state.currentHash(), 0, state.lastRecordPtr());
+      if (has_record || record)
+	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
+			      result, checkmate_move);
+      return result;
+    }
+  }
 #if 0
   // cache がないと重いのでとりあえずoff
   // しょうがないので詰将棋 (シミュレーションのみ) を呼ぶ
