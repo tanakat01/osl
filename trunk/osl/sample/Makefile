@@ -44,10 +44,10 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
-	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) \
-	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS))
+	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) 
 SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
+	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
 	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS))
