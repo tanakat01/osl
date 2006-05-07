@@ -151,6 +151,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   const RealTime& initial_stop_shedule)
 {
   setStopSchedule(initial_stop_shedule);
+  double total_consumed = 0;
   double last_iteration_consumed = 0;
 
   base_t::recorder.resetNodeCount();
@@ -175,6 +176,8 @@ computeBestMoveIteratively(int limit, const int step,
       {
 	bool time_over = false;
 	last_iteration_consumed = timer.getConsumedInDouble();
+	total_consumed += last_iteration_consumed;
+	
 	if (hasSchedule())
 	{	
 	  const double current_time_left
@@ -187,6 +190,17 @@ computeBestMoveIteratively(int limit, const int step,
 	      std::cerr << "time limit " << current_time_left 
 			<< " < " << last_iteration_consumed 
 			<< " (*" << base_t::next_iteration_coefficient << ")\n";
+	  }
+	  if (! time_over)
+	  {
+	    SimpleHashRecord *record
+	      = base_t::table->find(memory_tester.currentHash());
+	    if (record)
+	    {
+	      record->setSumNodeCountOfChildren();
+	      if (base_t::table->isVerbose())
+		record->dumpNodeCount(std::cerr, 3);
+	    }
 	  }
 	}
 	// depth を 200 増やすと8倍くらいになるだろうという読み
@@ -313,7 +327,7 @@ computeBestMoveOfPlayer(int limit)
 	 ? 800 
 	 : ((limit < 700) ? 3800 : 4000));
     const int checkmate_max = checkmate::limitToCheckCount(check_limit);
-    const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
+    const int checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
     {
       PathEncoding path = memory_tester.path();
