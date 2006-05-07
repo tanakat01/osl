@@ -259,7 +259,7 @@ Table::Table()
 	  const Position three(x, 3);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
+	    if (ptype != KING && ptype != ROOK && ptype != PROOK)
 	      adhoc_adjust(valueOf(king, WHITE, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
@@ -267,12 +267,13 @@ Table::Table()
       }
       if (king_y == 9)
       {
-	for (int x = 1; x <= 9; ++x)
+	for (int x = std::max(king_x - 2, 1);
+	     x <= std::min(king_x + 2, 9); ++x)
 	{
 	  const Position three(x, 7);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
+	    if (ptype != KING && ptype != ROOK && ptype != PROOK)
 	      adhoc_adjust(valueOf(king, BLACK, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
