@@ -26,6 +26,13 @@ namespace osl
        */
       template <Player P>
       void sortByValue(int default_value);
+
+      /** sortByValue for single thread */
+      template <Player P>
+      void sortByValueUP(int default_value);
+      template <Player P>
+      void sortByValueMP(int default_value);
+
       /** ³ÎÎ¨¤¬¹â¤¤½ç¤Ësort */
       void sortByProbability();
       /** ³ÎÎ¨¤¬Äã¤¤½ç¤Ësort */
