@@ -28,7 +28,6 @@
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || abort(m))
-#define GUIDE_BY_QSEARCH_LIMITED
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
