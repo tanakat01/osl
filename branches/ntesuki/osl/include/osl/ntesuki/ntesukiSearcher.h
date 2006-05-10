@@ -58,8 +58,15 @@ namespace osl
       template<class Search,Player P> class CallSimulationAttack;
       template<class Search,Player P> class CallSimulationDefense;
 
+      /* statistic information */
       unsigned int blockByAttackBack;
       unsigned int blockByPass;
+      unsigned int attack_node_count;
+      unsigned int attack_node_under_attack_count;
+      unsigned int attack_node_moves_count;
+      unsigned int defense_node_count;
+      unsigned int defense_node_under_attack_count;
+      unsigned int defense_node_moves_count;
 
     public:
       static const int NtesukiNotFound = -1;

@@ -304,9 +304,9 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
-
   ++node_count;
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
+  const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
   ntesuki_assert (record->getValueAnd<attacker>(pass_left, path).proof()
 		  < proof_limit);
@@ -404,6 +404,14 @@ attack(PdNtesukiRecord* record,
     TRY_DFPN;
     record->setUpAttackNode<P>(state, mg);
     CATCH_DFPN;
+
+    /* collect statistic information */
+    ++attack_node_count;
+    if (under_attack)
+    {
+      ++attack_node_under_attack_count;
+    }
+    attack_node_moves_count += record->moves.size();
 
     const PdNtesukiResult result_imm = record->getValueWithPath<attacker>(pass_left, path);
     if (result_imm.isCheckmateSuccess())
@@ -987,6 +995,14 @@ defense(PdNtesukiRecord* record,
     TRY_DFPN;
     record->setUpDefenseNode<P>(state, mg);
     CATCH_DFPN;
+
+    /* collect statistic information */
+    ++defense_node_count;
+    if (under_attack)
+    {
+      ++defense_node_under_attack_count;
+    }
+    defense_node_moves_count += record->moves.size();
     
     const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     if (result_cur.isCheckmateFail())
