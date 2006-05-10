@@ -17,6 +17,12 @@ NtesukiSearcher(State& state,
     table(table_limit, verbose),
     simulator(state, mg, path, table, verbose),
     blockByAttackBack(0), blockByPass(0),
+    attack_node_count(0),
+    attack_node_under_attack_count(0),
+    attack_node_moves_count(0),
+    defense_node_count(0),
+    defense_node_under_attack_count(0),
+    defense_node_moves_count(0),
     attack_back_estimated_proof(ProofDisproof::BigProofNumber),
     attack_back_estimated_disproof(ProofDisproof::BigProofNumber),
     pass_estimated_proof(1),
@@ -46,22 +52,37 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << node_count
 	      << "/" << read_node_limit << "\t"
 	      << "pass(" << pass_success_count << "/" << pass_count << ")\t"
+
+	      << "attack_node\t"
+	      << attack_node_under_attack_count << "/"
+	      << attack_node_count << "\t"
+	      << attack_node_moves_count << "\n"
+	      << "defense_node\t"
+	      << defense_node_under_attack_count << "/"
+	      << defense_node_count << "\t"
+	      << defense_node_moves_count << "\n"
+      
 #ifdef PASS_ON_ATTACK
 	      << "pass_a(" << pass_attack_success_count
 	      << "/" << pass_attack_count << ")\n"
 #endif
+      
 	      << "immidate(" << immediate_win << ", " << immediate_lose << ")\n"
+      
 #ifdef READ_ATTACK_BACK_LIMIT      
 	      << "attack_back(" << attack_back_count << ")\n"
 #endif
+      
 #ifdef SIMULATE_SIBLINGS_SUCCESS
 	      << "sibling_success(" << sibling_defense_success_count
 	      << "/" << sibling_defense_count << ")\n"
 #endif
+      
 #ifdef SIMULATE_SIBLINGS_FAIL
 	      << "sibling_fail(" << sibling_attack_success_count
 	      << "/" << sibling_attack_count << ")\n"
 #endif
+      
 #if 0
 	      << "is_att(" << isshogi_attack_success_count
 	      << "/" << isshogi_attack_count << ")\t"
