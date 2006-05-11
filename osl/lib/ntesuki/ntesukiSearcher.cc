@@ -10,6 +10,7 @@ NtesukiSearcher(State& state,
 		volatile int *stop_flag,
 		bool verbose,
 		int max_pass,
+		IWScheme iwscheme,
 		bool dual_lambda,
 		int tsumero_cost)
   : state(state),
@@ -22,6 +23,7 @@ NtesukiSearcher(State& state,
     simulator(state, mg, path, table, verbose),
     /* control on search */
     max_pass(max_pass),
+    iwscheme(iwscheme),
     dual_lambda(dual_lambda),
     tsumero_cost(tsumero_cost),
     /* statistical information */
@@ -47,6 +49,7 @@ NtesukiSearcher(State& state,
   if (verbose)
   {
     std::cerr << "NtesukiSearcher \n"
+	      << "IWScheme:\t" << iwscheme << "\n"
 	      << "Dual Lambda:\t" << dual_lambda << "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
       ;
