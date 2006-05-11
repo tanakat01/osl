@@ -22,6 +22,9 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
 
   Position8 sendoffs;
   CategoryUtilBase::findSendOff(env, sendoffs);
+  bool threatmate =
+    (env.record &&
+     env.record->threatmate().threatmateMove(env.state->getTurn()).isNormal());
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     // TODO: ここで分類/確率を調べるコードを効率化したい
@@ -33,6 +36,8 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
     assert(prob);
     if (prob < max)
       out.push_back(*p, prob);
+    else if (threatmate)
+      out.push_back(*p, std::min(prob, env.limit));
   }
 }
       
