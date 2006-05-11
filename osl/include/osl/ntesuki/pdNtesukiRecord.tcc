@@ -944,7 +944,8 @@ template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
 getValueOr(int max_pass_left,
-	   const PathEncoding path) const
+	   const PathEncoding path,
+	   bool dual_lambda) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
 #ifdef GHI_WORKAROUND
@@ -955,22 +956,23 @@ getValueOr(int max_pass_left,
 #endif
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
-#ifdef DUAL_LAMBDA
-  /* max_pass_left - 1 まで敵の PN を見て，
-   * こちらの DN より小さかったら先に読む.
-   */
-  for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
+  if (dual_lambda)
   {
-    const Player O = PlayerTraits<P>::opponent;
-    const PdNtesukiResult result_opponent = values<O>()[pass_left];
-    if (!result_opponent.isFinal() &&
-	result_opponent.disproof() < ret.proof())
+    /* max_pass_left - 1 まで敵の PN を見て，
+     * こちらの DN より小さかったら先に読む.
+     */
+    for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
     {
-      ret = ProofDisproof(result_opponent.disproof(),
-			  result_opponent.proof());
+      const Player O = PlayerTraits<P>::opponent;
+      const PdNtesukiResult result_opponent = values<O>()[pass_left];
+      if (!result_opponent.isFinal() &&
+	  result_opponent.disproof() < ret.proof())
+      {
+	ret = ProofDisproof(result_opponent.disproof(),
+			    result_opponent.proof());
+      }
     }
   }
-#endif
   return  ret;
 }
 

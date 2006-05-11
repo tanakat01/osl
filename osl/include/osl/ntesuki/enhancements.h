@@ -2,7 +2,6 @@
  */
 #ifndef _NTESUKI_ENHANCEMENTS_H
 #define _NTESUKI_ENHANCEMENTS_H
-//#define DUAL_LAMBDA
 //#define PASS_ON_ATTACK
 #define GHI_WORKAROUND
 #define NTESUKI_LIMIT 2

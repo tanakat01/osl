@@ -9,13 +9,20 @@ NtesukiSearcher(State& state,
 		unsigned int table_limit,
 		volatile int *stop_flag,
 		bool verbose,
-		int maxPass)
-  : state(state), mg(mg),
+		int max_pass,
+		bool dual_lambda)
+  : state(state),
+    mg(mg),
     node_count(0),
-    maxPass(maxPass),  verbose(verbose), stop_flag(stop_flag),
+    verbose(verbose),
+    stop_flag(stop_flag),
     path(state.getTurn()),
     table(table_limit, verbose),
     simulator(state, mg, path, table, verbose),
+    /* control on search */
+    max_pass(max_pass),
+    dual_lambda(dual_lambda),
+    /* statistical information */
     blockByAttackBack(0), blockByPass(0),
     attack_node_count(0),
     attack_node_under_attack_count(0),
@@ -23,12 +30,6 @@ NtesukiSearcher(State& state,
     defense_node_count(0),
     defense_node_under_attack_count(0),
     defense_node_moves_count(0),
-    attack_back_estimated_proof(ProofDisproof::BigProofNumber),
-    attack_back_estimated_disproof(ProofDisproof::BigProofNumber),
-    pass_estimated_proof(1),
-    pass_estimated_disproof(1),
-    pass_proof(10),
-    pass_disproof(50),
     pass_count(0), pass_success_count(0),
     pass_attack_count(0), pass_attack_success_count(0),
     sibling_defense_count(0), sibling_defense_success_count(0),
@@ -38,8 +39,15 @@ NtesukiSearcher(State& state,
     immediate_win(0), immediate_lose(0),
     attack_back_count(0)
 {
-  if (this->maxPass > (int)PdNtesukiRecord::SIZE)
-    this->maxPass = PdNtesukiRecord::SIZE;
+  if (this->max_pass > (int)PdNtesukiRecord::SIZE)
+    this->max_pass = PdNtesukiRecord::SIZE;
+
+  if (verbose)
+  {
+    std::cerr << "NtesukiSearcher \n"
+	      << "Dual Lambda:" << dual_lambda << "\n"
+      ;
+  }
 }
 
 osl::ntesuki::NtesukiSearcher::
