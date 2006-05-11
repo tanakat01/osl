@@ -167,6 +167,7 @@ attackForDisproof(PdNtesukiRecord* record,
        move_it != moves.end(); move_it++)
   {
     NtesukiMove& move = *move_it;
+    if (move.isPass()) continue;
     if (move.isCheckmateFail<attacker>(pass_left)) continue;
     if (!move.isCheck() && 0 == pass_left) continue;
 
@@ -367,7 +368,8 @@ defenseForDisproof(PdNtesukiRecord* record,
   }
   ntesuki_assert(record_child_orig);
 
-  if (!state.template isAlmostValidMove<false>(best_move->getMove()))
+  if (!best_move->isPass() &&
+      !state.template isAlmostValidMove<false>(best_move->getMove()))
   {
     result = ProofDisproof::Checkmate();
     RETURN;

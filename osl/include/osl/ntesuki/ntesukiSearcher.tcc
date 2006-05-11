@@ -268,7 +268,7 @@ simulateSiblingsFail(PdNtesukiRecord *record,
       helper(simulator, record_child, record_best,
 	     pass_left, distance + 1, simulation_result);
     TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
+    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.getMove(), helper);
     CATCH_DFPN;
     RETURN_ON_STOP;
 
