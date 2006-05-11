@@ -969,7 +969,8 @@ template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
 getValueAnd(int max_pass_left,
-	    const PathEncoding path) const
+	    const PathEncoding path,
+	    IWScheme iwscheme) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
 #ifdef GHI_WORKAROUND
@@ -980,15 +981,17 @@ getValueAnd(int max_pass_left,
 #endif
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
-#ifdef PN_BASED_WIDENING
-  unsigned int min_proof = ret.proof();
-  for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
+
+  if (iwscheme == pnbased)
   {
-    const PdNtesukiResult result = values<P>()[pass_left];
-    min_proof = std::min(min_proof, ret.proof());
+    unsigned int min_proof = ret.proof();
+    for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
+    {
+      const PdNtesukiResult result = values<P>()[pass_left];
+      min_proof = std::min(min_proof, ret.proof());
+    }
+    ret = PdNtesukiResult(min_proof, ret.disproof());
   }
-  ret = PdNtesukiResult(min_proof, ret.disproof());
-#endif
   return  ret;
 }
 

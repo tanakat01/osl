@@ -308,9 +308,9 @@ attack(PdNtesukiRecord* record,
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
-  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path).proof()
+  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path, iwscheme).proof()
 		  < proof_limit);
-  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path).disproof()
+  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path, iwscheme).disproof()
 		  < disproof_limit);
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
   ntesuki_assert(table.isConsistent<attacker>(record, state));
@@ -321,53 +321,61 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(proof_limit > 0);
   ntesuki_assert(disproof_limit > 0);
 
-  /* If we want to iterate on attacker, this would be a nice place.
-   */
-  
-#ifdef ITERATIVE_WIDENING
   /* n が少ないときの結果を参照
    */
-  if (pass_left > 0)
+  if (iwscheme != none && pass_left > 0)
   {
     const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
-# ifdef PN_BASED_WIDENING
-    if (result_st.proof() < proof_limit &&
-	result_st.disproof() < disproof_limit &&
-	result_st.proof() < result_cur.proof())
+    
+    if (iwscheme == pnbased)
     {
-      unsigned int proof_limit_child =
-	std::min(proof_limit, result_cur.proof() + 1);
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-
-      TRY_DFPN;      
-      attack<P>(record, NULL, NULL,
-		proof_limit_child, disproof_limit,
-		pass_left - 1, distance, gyakuoute_count);
-      
-      CATCH_DFPN;
-      RETURN_ON_STOP ProofDisproof::NoCheckmate();
-    }
-# else
-    /* 少ないλが確定するまで，そちらをサーチ.
-     */
-    if (result_st.proof()  < proof_limit  &&
-	result_st.disproof()  < disproof_limit)
-    {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-
-      TRY_DFPN;
-      result_st = attack<P>(record, NULL, NULL,
-			    proof_limit, disproof_limit,
-			    pass_left - 1, distance, gyakuoute_count);
-      CATCH_DFPN;
-      RETURN_ON_STOP ProofDisproof::NoCheckmate();
-
-      if (result_st.isCheckmateSuccess())
+      if (result_st.proof() < proof_limit &&
+	  result_st.disproof() < disproof_limit &&
+	  result_st.proof() < result_cur.proof())
       {
-	ntesuki_assert(record->getValueWithPath<attacker>(pass_left,
-							  path).isCheckmateSuccess());
-	RETURN(result_st);
+	unsigned int proof_limit_child =
+	  std::min(proof_limit, result_cur.proof() + 1);
+	PdNtesukiRecord::UnVisitLock unVisitLock(record);
+	
+	TRY_DFPN;      
+	attack<P>(record, NULL, NULL,
+		  proof_limit_child, disproof_limit,
+		  pass_left - 1, distance, gyakuoute_count);
+	
+	CATCH_DFPN;
+	RETURN_ON_STOP ProofDisproof::NoCheckmate();
+      }
+    }
+    else if (iwscheme == strict)
+    {
+      /* 少ないλが確定するまで，そちらをサーチ.
+       */
+      if (result_st.proof()  < proof_limit  &&
+	  result_st.disproof()  < disproof_limit)
+      {
+	PdNtesukiRecord::UnVisitLock unVisitLock(record);
+	
+	TRY_DFPN;
+	result_st = attack<P>(record, NULL, NULL,
+			      proof_limit, disproof_limit,
+			      pass_left - 1, distance, gyakuoute_count);
+	CATCH_DFPN;
+	RETURN_ON_STOP ProofDisproof::NoCheckmate();
+	
+	if (result_st.isCheckmateSuccess())
+	{
+	  ntesuki_assert(record->getValueWithPath<attacker>(pass_left,
+							    path).isCheckmateSuccess());
+	  RETURN(result_st);
+	}
+	else if (!result_st.isCheckmateFail())
+	{
+	  record->setResult<attacker>(pass_left, result_st,
+				      NULL, NULL, false,
+				      NULL, &state);
+	  RETURN(result_st);
+	}
       }
       else if (!result_st.isCheckmateFail())
       {
@@ -376,19 +384,10 @@ attack(PdNtesukiRecord* record,
 				    NULL, &state);
 	RETURN(result_st);
       }
+      ntesuki_assert(record->getValueWithPath<attacker>(pass_left - 1,
+							path).isCheckmateFail());
     }
-    else if (!result_st.isCheckmateFail())
-    {
-      record->setResult<attacker>(pass_left, result_st,
-				  NULL, NULL, false,
-				  NULL, &state);
-      RETURN(result_st);
-    }
-    ntesuki_assert(record->getValueWithPath<attacker>(pass_left - 1,
-						      path).isCheckmateFail());
-# endif
   }
-#endif
   
   const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
   if ((result_cur.proof() >= proof_limit) ||
@@ -1090,7 +1089,7 @@ defense(PdNtesukiRecord* record,
 	if (move.isPass()) --pass_left_child;
 	const PathEncoding path_child(path, move.getMove());
 	const PdNtesukiResult result_child =
-	  record_child->getValueAnd<attacker>(pass_left_child, path_child);
+	  record_child->getValueAnd<attacker>(pass_left_child, path_child, iwscheme);
 	
 	if (record_child->isVisited())
 	{

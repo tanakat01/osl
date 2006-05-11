@@ -36,6 +36,7 @@ namespace osl
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
       static const unsigned int SIZE = NTESUKI_LIMIT;
+      enum IWScheme { none = 0, strict = 1, pnbased = 2 };
 
       /* Visit Lock
        */

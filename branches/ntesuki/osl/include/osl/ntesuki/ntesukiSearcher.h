@@ -56,6 +56,10 @@ namespace osl
       /** root node で最大何手すきを調べるのか */
       unsigned int max_pass;
 
+      /** Iterative widening の scheme */
+    private:
+      PdNtesukiRecord::IWScheme iwscheme;
+
       /** Dual Lambda search をするか */
       bool dual_lambda;
 
@@ -182,6 +186,7 @@ namespace osl
 		      volatile int *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE,
+		      PdNtesukiRecord::IWScheme iwscheme,
 		      bool dual_lambda = false,
 		      int tsumero_cost = 0);
       ~NtesukiSearcher();
