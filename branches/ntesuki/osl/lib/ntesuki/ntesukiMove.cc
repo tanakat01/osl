@@ -15,22 +15,19 @@ NtesukiMove()
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m)
   : record(NULL), move(m), flags(0),
-    h_proof(1), h_disproof(1),
-    c_proof(0), c_disproof(0)
+    h_proof(1), h_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m, Flags f)
   : record(NULL), move(m), flags(f),
-    h_proof(1), h_disproof(1),
-    c_proof(0), c_disproof(0)
+    h_proof(1), h_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(const NtesukiMove& m)
   : record(NULL), move(m.move), flags(m.flags),
-    h_proof(m.h_proof), h_disproof(m.h_disproof),
-    c_proof(m.c_proof), c_disproof(m.c_disproof)
+    h_proof(m.h_proof), h_disproof(m.h_disproof)
 {
   if (m.record) setRecord(m.record);
 };
@@ -45,8 +42,6 @@ operator=(const NtesukiMove& m)
   flags = m.flags;
   h_proof = m.h_proof;
   h_disproof = m.h_disproof;
-  c_proof = m.c_proof;
-  c_disproof = m.c_disproof;
 
   record = NULL;
   if (m.record) setRecord(m.record);
@@ -170,13 +165,6 @@ setHEstimates(unsigned short p, unsigned short d)
 {
   h_proof = p;
   h_disproof = d;
-}
-
-void osl::ntesuki::NtesukiMove::
-setCEstimates(unsigned short p, unsigned short d)
-{
-  c_proof = p;
-  c_disproof = d;
 }
 
 bool osl::ntesuki::NtesukiMove::

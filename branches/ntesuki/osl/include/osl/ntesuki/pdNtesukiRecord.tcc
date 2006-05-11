@@ -221,7 +221,6 @@ setUpAttackNode(NumEffectState& state,
     if (move_it->isPass())
     {
       move_it->setHEstimates(1, 1);
-      move_it->setCEstimates(0, 0);
       continue;
     }
 
@@ -229,10 +228,6 @@ setUpAttackNode(NumEffectState& state,
     checkmate::LibertyEstimator::attackH(P, state, move,
 					 proof, disproof);
     move_it->setHEstimates(proof, disproof);
-#ifdef NTESUKI_COST_NON_CHECK
-    if (!move_it->isCheck()) move_it->setCEstimates(NTESUKI_COST_NON_CHECK,
-						    NTESUKI_COST_NON_CHECK);
-#endif
 
 #ifdef PAWN_CHECKMATE_SENSITIVE
     const Position from = move.from();
@@ -332,7 +327,6 @@ setUpDefenseNode(NumEffectState& state,
     if (move_it->isPass())
     {
       move_it->setHEstimates(1, 1);
-      move_it->setCEstimates(0, 0);
       continue;
     }
 
@@ -343,11 +337,6 @@ setUpDefenseNode(NumEffectState& state,
 					  proof,
 					  disproof);
     move_it->setHEstimates(proof, disproof);
-
-#ifdef NTESUKI_COST_NON_CHECK
-    if (!move_it->isCheck()) move_it->setCEstimates(NTESUKI_COST_NON_CHECK,
-						    NTESUKI_COST_NON_CHECK);
-#endif
 
 #ifdef DELAY_INTERPOSE
     const Position from = move.from();

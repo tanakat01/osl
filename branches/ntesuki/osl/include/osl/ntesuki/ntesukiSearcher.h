@@ -49,12 +49,18 @@ namespace osl
       
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
-      
+
+      /**
+       * 探索を調整するための変数.
+       */
       /** root node で最大何手すきを調べるのか */
       unsigned int max_pass;
 
       /** Dual Lambda search をするか */
       bool dual_lambda;
+
+      /** 詰めろな手に関する cost */
+      int tsumero_cost;
 
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
@@ -176,7 +182,8 @@ namespace osl
 		      volatile int *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE,
-		      bool dual_lambda = false);
+		      bool dual_lambda = false,
+		      int tsumero_cost = 0);
       ~NtesukiSearcher();
 
 

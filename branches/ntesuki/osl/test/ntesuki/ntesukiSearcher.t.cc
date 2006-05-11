@@ -204,7 +204,8 @@ void NtesukiSearcherTest::testRecognizeAttackBack0()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
+			   !isShortTest, 2, true, 0);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);

@@ -10,7 +10,8 @@ NtesukiSearcher(State& state,
 		volatile int *stop_flag,
 		bool verbose,
 		int max_pass,
-		bool dual_lambda)
+		bool dual_lambda,
+		int tsumero_cost)
   : state(state),
     mg(mg),
     node_count(0),
@@ -22,6 +23,7 @@ NtesukiSearcher(State& state,
     /* control on search */
     max_pass(max_pass),
     dual_lambda(dual_lambda),
+    tsumero_cost(tsumero_cost),
     /* statistical information */
     blockByAttackBack(0), blockByPass(0),
     attack_node_count(0),
@@ -45,7 +47,8 @@ NtesukiSearcher(State& state,
   if (verbose)
   {
     std::cerr << "NtesukiSearcher \n"
-	      << "Dual Lambda:" << dual_lambda << "\n"
+	      << "Dual Lambda:\t" << dual_lambda << "\n"
+	      << "Tsumero cost:\t" << tsumero_cost << "\n"
       ;
   }
 }

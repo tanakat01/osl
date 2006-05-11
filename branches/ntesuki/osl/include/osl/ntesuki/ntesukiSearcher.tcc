@@ -579,8 +579,11 @@ attack(PdNtesukiRecord* record,
       }
     
       /* Proof Disproof の調整はここで */
-      proof += move.c_proof;
-      disproof += move.c_disproof;
+      if (!move.isCheck())
+      {
+	proof += tsumero_cost;
+	disproof += tsumero_cost;
+      }
 
       if (!is_old)
       {
