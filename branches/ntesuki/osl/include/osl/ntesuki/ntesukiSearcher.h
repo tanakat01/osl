@@ -186,7 +186,7 @@ namespace osl
 		      volatile int *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE,
-		      PdNtesukiRecord::IWScheme iwscheme,
+		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pnbased,
 		      bool dual_lambda = false,
 		      int tsumero_cost = 0);
       ~NtesukiSearcher();

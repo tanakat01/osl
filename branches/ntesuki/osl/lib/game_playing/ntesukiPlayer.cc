@@ -32,7 +32,8 @@ searchWithSecondsForThisMove(const GameState& gstate,
       nmg(new osl::ntesuki::NtesukiMoveGenerator());
 
     osl::ntesuki::NtesukiSearcher
-      searcher(state, nmg.get(), 500000u, &stop_ntesuki, true, 2);
+      searcher(state, nmg.get(), 500000u, &stop_ntesuki,
+	       true, 2, osl::ntesuki::PdNtesukiRecord::pnbased, true, 2);
 
     try
     {

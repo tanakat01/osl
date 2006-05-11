@@ -452,7 +452,8 @@ void ProofDisproofPieces::test_proof1tesuki3()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
-			   !isShortTest, 2, false, 2);
+			   !isShortTest, 2,
+			   osl::ntesuki::PdNtesukiRecord::pnbased,false, 2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -489,7 +490,8 @@ void ProofDisproofPieces::test_proof1tesuki3()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
-			   !isShortTest, 2, false, 2);
+			   !isShortTest,2,
+			    osl::ntesuki::PdNtesukiRecord::pnbased, false, 2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -525,7 +527,8 @@ void ProofDisproofPieces::test_proof1tesuki3()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
-			   !isShortTest, 2, false, 2);
+			   !isShortTest,2,
+			    osl::ntesuki::PdNtesukiRecord::pnbased, false, 2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
