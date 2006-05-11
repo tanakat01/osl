@@ -10,7 +10,7 @@ NtesukiSearcher(State& state,
 		volatile int *stop_flag,
 		bool verbose,
 		int max_pass,
-		IWScheme iwscheme,
+		PdNtesukiRecord::IWScheme iwscheme,
 		bool dual_lambda,
 		int tsumero_cost)
   : state(state),

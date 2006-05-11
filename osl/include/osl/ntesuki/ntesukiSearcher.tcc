@@ -323,12 +323,12 @@ attack(PdNtesukiRecord* record,
 
   /* n が少ないときの結果を参照
    */
-  if (iwscheme != none && pass_left > 0)
+  if (iwscheme != PdNtesukiRecord::none && pass_left > 0)
   {
     const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
     
-    if (iwscheme == pnbased)
+    if (iwscheme == PdNtesukiRecord::pnbased)
     {
       if (result_st.proof() < proof_limit &&
 	  result_st.disproof() < disproof_limit &&
@@ -347,7 +347,7 @@ attack(PdNtesukiRecord* record,
 	RETURN_ON_STOP ProofDisproof::NoCheckmate();
       }
     }
-    else if (iwscheme == strict)
+    else if (iwscheme == PdNtesukiRecord::strict)
     {
       /* 少ないλが確定するまで，そちらをサーチ.
        */
