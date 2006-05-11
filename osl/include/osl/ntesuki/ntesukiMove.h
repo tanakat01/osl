@@ -78,7 +78,6 @@ namespace osl
       int flags;
     public:
       unsigned short h_proof, h_disproof;	// 4 byte
-      unsigned short c_proof, c_disproof;	// 4 byte
       
     public:
       NtesukiMove();
