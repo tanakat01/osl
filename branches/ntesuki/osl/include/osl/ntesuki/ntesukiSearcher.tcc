@@ -522,7 +522,7 @@ attack(PdNtesukiRecord* record,
 
 	const PathEncoding path_child(path, move.getMove());
 	const PdNtesukiResult result_child =
-	  record_child->getValueOr<attacker>(pass_left, path_child);
+	  record_child->getValueOr<attacker>(pass_left, path_child, dual_lambda);
 	proof = result_child.proof();
 	disproof = result_child.disproof();
 
@@ -914,20 +914,14 @@ defense(PdNtesukiRecord* record,
 	int gyakuoute_count)
 {
   const Player attacker = PlayerTraits<P>::opponent;
-#ifdef DUAL_LAMBDA
   const Player defender = P;
-#else
-# ifdef READ_ATTACK_BACK_LIMIT
-  const Player defender = P;
-# endif
-#endif
 
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proof_limit    < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path).proof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, dual_lambda).proof()
 		  < proof_limit);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path).disproof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, dual_lambda).disproof()
 		  < disproof_limit);
 
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
@@ -947,8 +941,7 @@ defense(PdNtesukiRecord* record,
   record->distance = distance < record->distance ?
     distance : record->distance;
 
-#ifdef DUAL_LAMBDA
-  if (pass_left > 0)
+  if (dual_lambda && pass_left > 0)
   {
     const PdNtesukiResult result_defender =
       record->getValueWithPath<defender>(pass_left - 1, path);
@@ -961,14 +954,12 @@ defense(PdNtesukiRecord* record,
       /* 反撃が成功した場合には，こちらの record の値も変わっているので
        * 帰り値は参照しない.
        */
-      //!!! ノード数制限をかけられるようにする？ !!!
-      //!!! ノード数と PN/DN どっちが良い？ !!!
       TRY_DFPN;
       attack<P>(record, NULL, NULL,
 		disproof_limit, proof_limit,
 		pass_left - 1, distance, gyakuoute_count);
       CATCH_DFPN;
-
+      
       const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
 
       if (result_cur.proof() >= proof_limit  ||
@@ -978,7 +969,6 @@ defense(PdNtesukiRecord* record,
       }
     }
   }
-#endif
 
   //make this an assertion
   const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
@@ -1532,7 +1522,7 @@ search()
   const HashKey key = HashKey::calcHash(state);  
 
   PdNtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
-  passLimit = maxPass - 1;
+  passLimit = max_pass - 1;
 
   PdNtesukiResult result;
   if (attacker == state.getTurn())

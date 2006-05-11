@@ -145,7 +145,7 @@ namespace osl
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
       template <Player P> const PdNtesukiResult getValueWithPath(int i, const PathEncoding path) const;
-      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path) const;
+      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path, bool dual_lambda) const;
       template <Player P> const PdNtesukiResult getValueAnd(int i, const PathEncoding path) const;
       const PdNtesukiResult getValueSlow(const Player player, int i) const;
       const PdNtesukiResult getValueOfTurn(int i) const;

@@ -285,11 +285,11 @@ namespace osl
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<BLACK>(int max_pass_left, const PathEncoding path) const;
+    getValueOr<BLACK>(int max_pass_left, const PathEncoding path, bool dual_lambda) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<WHITE>(int max_pass_left, const PathEncoding pat) const;
+    getValueOr<WHITE>(int max_pass_left, const PathEncoding pat, bool dual_lambda) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::

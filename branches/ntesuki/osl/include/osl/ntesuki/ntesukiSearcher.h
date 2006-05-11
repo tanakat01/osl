@@ -38,9 +38,6 @@ namespace osl
       /** root node の何手すきを調べているのか */
       unsigned int passLimit;
 
-      /** root node で最大何手すきを調べるのか */
-      unsigned int maxPass;
-
       /** 経過をどこまで表示するか */
       bool verbose;
 
@@ -53,6 +50,12 @@ namespace osl
       PdNtesukiTable table;
       NtesukiSimulationSearcher simulator;
       
+      /** root node で最大何手すきを調べるのか */
+      unsigned int max_pass;
+
+      /** Dual Lambda search をするか */
+      bool dual_lambda;
+
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
       template<class Search,Player P> class CallSimulationAttack;
@@ -67,19 +70,6 @@ namespace osl
       unsigned int defense_node_count;
       unsigned int defense_node_under_attack_count;
       unsigned int defense_node_moves_count;
-
-    public:
-      static const int NtesukiNotFound = -1;
-      static const int ReadLimitReached = -2;
-    private:
-      static const unsigned int INITIAL_PROOF_LIMIT =
-      ProofDisproof::PROOF_LIMIT / 4;
-      static const unsigned int INITIAL_DISPROOF_LIMIT =
-      ProofDisproof::DISPROOF_LIMIT / 4;
-      unsigned int attack_back_estimated_proof, attack_back_estimated_disproof;
-      unsigned int pass_estimated_proof, pass_estimated_disproof;
-      unsigned int pass_proof, pass_disproof;
-
       unsigned int pass_count, pass_success_count;
       unsigned int pass_attack_count, pass_attack_success_count;
       unsigned int sibling_defense_count, sibling_defense_success_count;
@@ -90,15 +80,14 @@ namespace osl
       unsigned int attack_back_count;
 
     public:
-      NtesukiSearcher(State& state,
-		      NtesukiMoveGenerator *mg,
-		      unsigned int table_limit,
-		      volatile int *stop_flag,
-		      bool verbose,
-		      int maxPass = PdNtesukiRecord::SIZE);
-      ~NtesukiSearcher();
-
+      static const int NtesukiNotFound = -1;
+      static const int ReadLimitReached = -2;
     private:
+      static const unsigned int INITIAL_PROOF_LIMIT =
+      ProofDisproof::PROOF_LIMIT / 4;
+      static const unsigned int INITIAL_DISPROOF_LIMIT =
+      ProofDisproof::DISPROOF_LIMIT / 4;
+
       /**
        * 攻撃側の処理
        */
@@ -181,6 +170,16 @@ namespace osl
       /* ======================
        * 外から呼ばれる関数
        */
+      NtesukiSearcher(State& state,
+		      NtesukiMoveGenerator *mg,
+		      unsigned int table_limit,
+		      volatile int *stop_flag,
+		      bool verbose,
+		      int maxPass = PdNtesukiRecord::SIZE,
+		      bool dual_lambda = false);
+      ~NtesukiSearcher();
+
+
       template <Player P> int search();
 
       int searchSlow(Player attacker, int rnl = 160000)
