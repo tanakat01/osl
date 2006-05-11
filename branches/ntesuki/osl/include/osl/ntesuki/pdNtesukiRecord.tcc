@@ -711,7 +711,9 @@ setFinal(int pass_left,
     dominator<P>()[pass_left] = d;
 
     if (pass_left != 0 &&
-	!values<P>()[pass_left - 1].isCheckmateFail())
+	!(m && m->isPass()) &&
+	!values<P>()[pass_left - 1].isCheckmateFail()
+	)
     {
       setFinal<P>(pass_left - 1, r, m, d, ps, state);
     }
