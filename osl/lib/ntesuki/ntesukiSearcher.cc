@@ -12,7 +12,8 @@ NtesukiSearcher(State& state,
 		int max_pass,
 		PdNtesukiRecord::IWScheme iwscheme,
 		bool dual_lambda,
-		int tsumero_cost)
+		int tsumero_cost,
+		int tsumero_estimate)
   : state(state),
     mg(mg),
     node_count(0),
@@ -26,6 +27,7 @@ NtesukiSearcher(State& state,
     iwscheme(iwscheme),
     dual_lambda(dual_lambda),
     tsumero_cost(tsumero_cost),
+    tsumero_estimate(tsumero_estimate),
     /* statistical information */
     blockByAttackBack(0), blockByPass(0),
     attack_node_count(0),
@@ -52,6 +54,7 @@ NtesukiSearcher(State& state,
 	      << "IWScheme:\t" << iwscheme << "\n"
 	      << "Dual Lambda:\t" << dual_lambda << "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
+	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
       ;
   }
 }

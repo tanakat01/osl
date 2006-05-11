@@ -66,6 +66,9 @@ namespace osl
       /** 詰めろな手に関する cost */
       int tsumero_cost;
 
+      /** 詰めろな手に関する証明数の予測値 */
+      int tsumero_estimate;
+
       template<class Search,Player P> class AttackHelper;
       template<class Search,Player P> class DefenseHelper;
       template<class Search,Player P> class CallSimulationAttack;
@@ -188,7 +191,8 @@ namespace osl
 		      int maxPass = PdNtesukiRecord::SIZE,
 		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pnbased,
 		      bool dual_lambda = false,
-		      int tsumero_cost = 0);
+		      int tsumero_cost = 0,
+		      int tsumero_estimate = 0);
       ~NtesukiSearcher();
 
 

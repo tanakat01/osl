@@ -1070,7 +1070,6 @@ defense(PdNtesukiRecord* record,
 #endif
 #ifdef DELAY_CHECK_DEFENSE
       if (move.isCheck() &&
-	  pass_left > 0 &&
 	  !under_attack &&
 	  !read_check_defense)
       {
@@ -1080,6 +1079,11 @@ defense(PdNtesukiRecord* record,
 
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;
+      if (tsumero_estimate && !move.isCheck())
+      {
+	proof = tsumero_estimate;
+	disproof = 1;
+      }
 
       bool is_old = false;
       PdNtesukiRecord *record_child = table.findWithMove(record, move);
@@ -1158,11 +1162,6 @@ defense(PdNtesukiRecord* record,
 
 
       /* Proof Disproof の調整はここで */
-#if 0
-      /* defense としての cost!!! */
-      proof += move.c_proof;
-      disproof += move.c_disproof;
-#endif
 
 #ifdef KISHIMOTO_STEP_COST
       average_cost += disproof;
