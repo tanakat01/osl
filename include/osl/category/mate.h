@@ -78,9 +78,10 @@ namespace osl
 	int toY = to.y();
 	int targetX = target.x();
 	int targetY = target.y();
-	return (abs(toY-targetY) < 4)
-	  && ((abs(toX-targetX) < abs(fromX-targetX)) // 現実的には敵陣かその直前
-	      || (abs(toY-targetY) < abs(fromY-targetY)));
+	return(abs(toY-targetY) < 2
+	       && ((abs(toX-targetX) < abs(fromX-targetX))
+		   || (toX-targetX == fromX-targetX // 現実的には敵陣かその直前
+		       && abs(toY-targetY) <= abs(fromY-targetY))));
       }
     };
 
