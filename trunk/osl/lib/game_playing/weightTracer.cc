@@ -32,7 +32,7 @@ void osl::game_playing::
 WeightTracer::update(Move move)
 {
   if (verbose) {
-    std::cerr << "\n\nWeightTracer "
+    std::cerr << "WeightTracer "
 	      << " Move: " << record::csa::show(move) << " ";
     const time_t now = time(0);
     std::cerr << ctime(&now) << std::endl;
