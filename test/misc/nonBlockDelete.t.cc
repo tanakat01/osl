@@ -76,6 +76,7 @@ testClearAll() {
   NonBlockDelete::deleteAll();
   CPPUNIT_ASSERT_EQUAL(0, NonBlockDelete::waiting());
   boost::thread::yield();
+  sleep(1);
   CPPUNIT_ASSERT_EQUAL(0, X::counter.value()); 
   CPPUNIT_ASSERT_EQUAL(0, Y::counter.value()); 
 }
