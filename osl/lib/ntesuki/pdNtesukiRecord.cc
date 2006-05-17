@@ -305,6 +305,7 @@ namespace osl
     {
       os << "player:\t"  << record.key.turn() << "\n"
 	 << "visited:\t"  << record.isVisited() << "\n"
+	 << "distance:\t"  << record.distance << "\n"
 	 << record.key << "\n"
 	 << record.black_stand << "\n"
 	 << record.white_stand << "\n";

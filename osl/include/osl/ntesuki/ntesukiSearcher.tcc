@@ -450,6 +450,7 @@ attack(PdNtesukiRecord* record,
 #ifdef SIMULATE_SIBLINGS_FAIL
  re_search_attack:
 #endif
+  bool use_old = false;
 
   for (;;)
   {
@@ -462,7 +463,6 @@ attack(PdNtesukiRecord* record,
       disproof_child = ProofDisproof::BigProofNumber;
     NtesukiMove *best_move = NULL;
 
-    bool all_old = true;
     bool loop = false;
     bool pawn_checkmate = false;
     unsigned short min_old_child_age = SHRT_MAX;
@@ -498,13 +498,18 @@ attack(PdNtesukiRecord* record,
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;
 
+      if (tsumero_estimate && !move.isCheck())
+      {
+	proof = tsumero_estimate;
+	disproof = 1;
+      }
+
+
 #ifdef KISHIMOTO_STEP_COST
       average_cost += proof;
       average_cost_count++;
 #endif
 
-      bool is_old = false;
-      //bool is_ntesuki = false;
       PdNtesukiRecord *record_child = table.findWithMove(record, move);
       if (record_child)
       {
@@ -573,8 +578,14 @@ attack(PdNtesukiRecord* record,
 	  RETURN (ProofDisproof::Checkmate());
 	}
 
-	assert(INITIAL_DISPROOF_LIMIT <= disproof ^ proof != 0);
-	is_old = (record_child->distance <= record->distance);
+	if (record_child->distance <= record->distance)
+	{
+	  min_old_child_age = std::min(record_child->distance, min_old_child_age);
+	  if (!use_old)
+	  {
+	    continue;
+	  }
+	}
       }
     
       /* Proof Disproof の調整はここで */
@@ -584,19 +595,14 @@ attack(PdNtesukiRecord* record,
 	disproof += tsumero_cost;
       }
 
-      if (!is_old)
+      if (!use_old)
       {
 	sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 					 disproof, sum_disproof);
-	all_old = false;
       }
       else
       {
-	move.setToOld();
 	max_disproof = std::max(disproof, max_disproof);
-	
-	assert(disproof != 0);
-	min_old_child_age = std::min(record_child->distance, min_old_child_age);
       }
 
       if (proof < proof_child)
@@ -615,6 +621,11 @@ attack(PdNtesukiRecord* record,
      */
     if (best_move == NULL)
     {
+      if (!use_old)
+      {
+	use_old = true;
+	continue;
+      }
 #ifdef DELAY_NOPROMOTE
       if (!read_nopromote && (pass_left > 0 || pawn_checkmate))
       {
@@ -667,7 +678,7 @@ attack(PdNtesukiRecord* record,
     /* we only have older children
      *  We might have to re-search
      */
-    if (all_old)
+    if (use_old)
     {
       sum_disproof = max_disproof;
       record->distance = min_old_child_age;
@@ -1033,6 +1044,7 @@ defense(PdNtesukiRecord* record,
   bool read_non_pass = record->isNtesuki<attacker>(pass_left);
   if (under_attack) ntesuki_assert(read_non_pass);
 #endif
+  bool use_old = false;
 
 #ifdef SIMULATE_SIBLINGS_SUCCESS
  re_search_defense:
@@ -1079,13 +1091,7 @@ defense(PdNtesukiRecord* record,
 
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;
-      if (tsumero_estimate && !move.isCheck())
-      {
-	proof = tsumero_estimate;
-	disproof = 1;
-      }
 
-      bool is_old = false;
       PdNtesukiRecord *record_child = table.findWithMove(record, move);
       if (record_child)
       {
@@ -1155,9 +1161,14 @@ defense(PdNtesukiRecord* record,
 	  RETURN (result_child);
 	}
 
-	ntesuki_assert(proof < INITIAL_PROOF_LIMIT);
-	ntesuki_assert(disproof < INITIAL_DISPROOF_LIMIT);
-	is_old = (record_child->distance <= record->distance);
+	if (record_child->distance <= record->distance)
+	{
+	  if (!use_old)
+	  {
+	    min_old_child_age = std::min(record_child->distance, min_old_child_age);
+	    continue;
+	  }
+	}
       }//has record
 
 
@@ -1168,7 +1179,7 @@ defense(PdNtesukiRecord* record,
       average_cost_count++;
 #endif
 
-      if (!is_old)
+      if (!use_old)
       {
 	sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
 				      proof, sum_proof);
@@ -1176,10 +1187,6 @@ defense(PdNtesukiRecord* record,
       else
       {
 	max_proof = std::max(proof, max_proof);
-
-	assert(proof != 0);
-	assert(record_child);
-	min_old_child_age = std::min(record_child->distance, min_old_child_age);
       }
 
       if (disproof < disproof_child)
@@ -1199,6 +1206,11 @@ defense(PdNtesukiRecord* record,
      */
     if (NULL == best_move)
     {
+      if (!use_old)
+      {
+	use_old = true;
+	continue;
+      }
 #ifdef DELAY_NON_PASS
       if (read_non_pass == false)
       {
@@ -1312,7 +1324,7 @@ defense(PdNtesukiRecord* record,
     }
     ntesuki_assert(disproof_child != 0);
 
-    if (0 == sum_proof)/* we only have older children */
+    if (use_old)
     {
       sum_proof = max_proof;
       record->distance = min_old_child_age;
