@@ -30,6 +30,11 @@ Alarm::set(int timeout, AlarmSwitch notify)
     *notify.notify = UNAVAILABLE;
     return false;
   }
+  if (*notify.notify == TIMEOUT)
+  {
+    std::cerr << "Alarm::set leave already timeout flag\n";
+    return false;
+  }
   Alarm::notify = notify.notify;
   signal(SIGALRM, catchSignal);
   alarm(timeout);

@@ -23,6 +23,7 @@ struct osl::game_playing::GameState::State
   State(const SimpleState& initial_state) 
     : state(initial_state), counter(state), initial_state(initial_state)
   {
+    move_history.reserve(1024);
   }
   enum CopyType { FORK };	// 今はforkしかない
   State(CopyType, const State& src)

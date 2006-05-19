@@ -174,6 +174,40 @@ namespace osl
 	return false;
       }
     };
+
+    struct LanceAttackMinoGold : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "LanceAttackMinoGold"; }
+
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != LANCE)
+	  return false;
+
+	const Player player = move.player();
+
+	if ((player == BLACK && move.to().y() != 3) ||
+	    (player == WHITE && move.to().y() != 7))
+	  return false;
+
+	const Position target =
+	  (player == BLACK) ? Position(move.to().x(), 1) : Position(move.to().x(), 9);
+	const Piece piece = env.state->getPieceAt(target);
+
+	if (piece.isEmpty() || piece.ptype() != GOLD)
+	  return false;
+	
+	if (env.state->countEffect(alt(player), target) == 1 &&
+	    env.state->hasEffectByPtype<SILVER>(alt(player), move.to()) &&
+	    (env.state->hasEffectByPtype<ROOK>(player, target) ||
+	     env.state->hasEffectByPtype<PROOK>(player, target)) &&
+	    env.state->countEffect(alt(player), move.to()) == 1)
+	  return true;
+
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 

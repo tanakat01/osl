@@ -3,6 +3,8 @@
 #include "osl/game_playing/tableStack.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/hash/hashKey.h"
+#include "osl/record/csa.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <boost/scoped_ptr.hpp>
 #include <list>
 #include <iostream>
@@ -49,6 +51,18 @@ TableStack::TableStack(const TableStack& copy)
 osl::game_playing::
 TableStack::~TableStack()
 {
+  clear();
+}
+
+void osl::game_playing::
+TableStack::clear()
+{
+  while (! stack->empty())
+  {
+    TableWithRoot *top = stack->front();
+    stack->pop_front();
+    NonBlockDelete::planDelete(top);
+  }
 }
 
 void osl::game_playing::
@@ -69,13 +83,14 @@ TableStack::pushMove(Move selected, const HashKey& root,
   }
   if (table.isVerbose() && store.table->size())
     std::cerr << "preserved " << store.table->size() << " entries for "
-	      << selected << " stack " << stack->size() << "\n";
+	      << record::csa::show(selected)
+	      << " stack " << stack->size() << "\n";
   
   if (stack->size() > max_size)
   {
     TableWithRoot *top = stack->front();
     stack->pop_front();
-    delete top;
+    NonBlockDelete::planDelete(top);
   }
   assert(stack->size() <= max_size);
   assert(! stack->empty());

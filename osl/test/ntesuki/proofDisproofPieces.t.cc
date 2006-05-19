@@ -176,7 +176,9 @@ void ProofDisproofPieces::test_proof1tesuki2()
   NumEffectState nState(state);
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
-  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
+			   &stop_flag, !isShortTest,
+			   2, PdNtesukiRecord::pnbased, 2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);

@@ -6,6 +6,20 @@
 #include <iostream>
 
 osl::search::
+SearchMoveSet::SearchMoveSet(const SearchMoveSet& src)
+  : base_t(src)
+{
+}
+
+osl::search::SearchMoveSet& osl::search::
+SearchMoveSet::operator=(const SearchMoveSet& src)
+{
+  if (this != &src)
+    base_t::operator=(src);
+  return *this;
+}
+
+osl::search::
 SearchMoveSet::~SearchMoveSet()
 {
   assert(isValidAll());
@@ -14,6 +28,9 @@ SearchMoveSet::~SearchMoveSet()
 bool osl::search::
 SearchMoveSet::isValidAll() const
 {
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk(mutex);
+#endif
   for (const_iterator p=begin(); p!=end(); ++p)
   {
     if (! p->getMove().isValidOrPass())
@@ -25,6 +42,9 @@ SearchMoveSet::isValidAll() const
 void osl::search::
 SearchMoveSet::dump(std::ostream& os) const
 {
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk(mutex);
+#endif
   size_t i=0;
   for (const_iterator p=begin(); p!=end(); ++p, ++i)
   {

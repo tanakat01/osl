@@ -88,7 +88,7 @@ namespace osl
 	       (pl==WHITE && mask1==playerEffectMask<WHITE>()));
 	return mask1;
       }
-      int countEffect(Player pl){
+      int countEffect(Player pl) const {
 	int shift=48+(6&pl);
 	mask_t mask=getMask(1);
 	mask>>=numToOffset(shift);

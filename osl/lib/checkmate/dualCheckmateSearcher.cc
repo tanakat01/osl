@@ -14,6 +14,23 @@ namespace osl
   }
 }
 
+osl::checkmate::
+SharedOracles::SharedOracles(Player attacker)
+  : oracles(attacker), oracles_last_move(attacker),
+    oracles_after_attack(attacker)
+{
+}
+
+void osl::checkmate::
+SharedOracles::showStatus() const
+{
+  std::cerr << oracles.keySize() << ":"
+	    << oracles.totalSize() << " "
+	    << oracles_after_attack.keySize() << ":"
+	    << oracles_after_attack.totalSize();
+}
+
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

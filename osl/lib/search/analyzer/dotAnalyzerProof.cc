@@ -85,20 +85,23 @@ absoluteBound(unsigned int depth, bool is_lower, int bound, Player turn,
       return;
     bound = new_bound;
     const MoveLogProb best_move = record->bestMove().moveLogProb();
-    for (SearchMoveSet::const_iterator p=moves.begin();
-	 p!=moves.end(); ++p)
+    
     {
-      assert(turn == p->getMove().player());
-      if (p->getMove() == best_move.getMove()) 
+      SearchMoveSet::const_range r(moves);
+      for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
       {
-	// assume best move meets bounding condition
-	absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record,
-		      p->record, best_move);
-      }
-      else 
-      {
-	absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record, 
-		      p->record, p->moveLogProb());
+	assert(turn == p->getMove().player());
+	if (p->getMove() == best_move.getMove()) 
+	{
+	  // assume best move meets bounding condition
+	  absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record,
+			p->record, best_move);
+	}
+	else 
+	{
+	  absoluteBound(depth+1, is_lower, bound, alt(turn), limit, record, 
+			p->record, p->moveLogProb());
+	}
       }
     }
   }

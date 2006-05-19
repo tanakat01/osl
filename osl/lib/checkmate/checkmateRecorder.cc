@@ -136,6 +136,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 			 const HashKey& key, const PathEncoding& path,
 			 unsigned int proofLimit, unsigned int disProofLimit)
 {
+#ifndef OSL_SMP
   check_assert(depth >= 0);
   check_stack.push_back(CheckStackEntry(nextMove, name, record, key, path,
 				       proofLimit, disProofLimit));
@@ -184,11 +185,14 @@ CheckmateRecorder::enter(int depth, const char *name,
     record->dump(stream(), 1);
 #  endif
 #endif
+
+#endif /* OSL_SMP */
 }
   
 void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name, 
 			      const CheckHashRecord *record)
 {
+#ifndef OSL_SMP
   check_assert(depth >= 0);
   check_stack.pop_back();
 
@@ -204,6 +208,7 @@ void osl::checkmate::CheckmateRecorder::leave(int depth, const char *name,
     leaveReason = 0;
   }
   stream() << " " << record << "\n" << std::flush;
+#endif
 }
 
 void osl::checkmate::

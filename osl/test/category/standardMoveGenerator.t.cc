@@ -103,6 +103,7 @@ void StandardMoveGeneratorTest::testNotEscapeCut()
   CPPUNIT_ASSERT_EQUAL((size_t)101, allMoves.size()); // 100+pass
 }
 
+static int over_fifteen = 0;
 static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
@@ -113,7 +114,7 @@ static void testFile(std::string const& fileName)
   CategoryEnv env(&state, limit, &history);
 
   stat::Histogram stat(200,10);
-  stat::Average orderAverage;
+  stat::Average order_average;
   ProbOfEachCategory::Reporter reporter(std::cerr);
   for (size_t i=0; i<moves.size(); ++i)
   {
@@ -142,7 +143,7 @@ static void testFile(std::string const& fileName)
 		   || (std::cerr << state << move << "\n", 0));
     stat.add(found.getLogProb());
     // std::cerr << "order " << order << " " << category << "\n";
-    orderAverage.add(order.order);
+    order_average.add(order.order);
 
     if ((! isShortTest) && (found.getLogProb() > 1600))
     {
@@ -159,10 +160,12 @@ static void testFile(std::string const& fileName)
   if (! isShortTest)
   {
     std::cout << fileName 
-	      << " average order " << orderAverage.getAverage() << "\n";
+	      << " average order " << order_average.getAverage() << "\n";
     stat.show(std::cout);
   }
-  CPPUNIT_ASSERT(orderAverage.getAverage() < 21);
+  CPPUNIT_ASSERT(order_average.getAverage() < 22);
+  if (order_average.getAverage() >= 15)
+    over_fifteen++;
 }
 
 void StandardMoveGeneratorTest::testCover()
@@ -173,6 +176,7 @@ void StandardMoveGeneratorTest::testCover()
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     testFile(CSAFILES "/" + fileName);
   }
+  CPPUNIT_ASSERT(over_fifteen < 5);
 }
 
 // ;;; Local Variables:

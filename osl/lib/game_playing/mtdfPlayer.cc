@@ -36,8 +36,10 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
-  mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
-  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+  searcher.reset();
+  searcher.reset
+    (new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr));
+  return SearchPlayer::search<mtdf_t>(gs, seconds);
 }
 
 bool osl::game_playing::
@@ -78,8 +80,10 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
-  mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
-  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+  searcher.reset();
+  searcher.reset
+    (new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr));
+  return SearchPlayer::search<mtdf_t>(gs, seconds);
 }
 
 bool osl::game_playing::
@@ -121,8 +125,10 @@ EachPlayerProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, 
   const int consumed = setUpTable(gs, 0);
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
-  mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);
-  return SearchPlayer::searchWithSecondsForThisMove(gs, searcher, seconds);
+  searcher.reset();
+  searcher.reset(new mtdf_t(gs.state(), *checkmate_ptr, *table_ptr, 
+			    *recorder_ptr));
+  return SearchPlayer::search<mtdf_t>(gs, seconds);
 }
 
 bool osl::game_playing::

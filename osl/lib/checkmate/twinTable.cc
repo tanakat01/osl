@@ -6,7 +6,11 @@ namespace osl
 {
   namespace checkmate
   {
+#ifdef OSL_SMP
+    static const int initial_capacity = 0;
+#else
     static const int initial_capacity = 100;
+#endif
 
     /**
      * set にいれたデータの一部を変更するための mutable wrapper.

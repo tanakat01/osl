@@ -29,12 +29,25 @@ CsaClient::~CsaClient()
 void osl::game_playing::
 CsaClient::readAndProcessCommand()
 {
+  {
+    std::cerr << "\nCsaClient start waiting ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now) << std::endl;
+  }
   CsaStopwatch timer;
   std::string line;
   std::getline(is, line);
+  {
+    std::cerr << "\nCsaClient read " << line << " ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now) << std::endl;
+  }
   const long op_think_time = timer.read();
   if (! is)
   {
+    const char *message = "istream error (maybe closed)";
+    std::cerr << message << std::cerr;
+    logger->writeComment(message);
     throw EndGame();
   }
   
@@ -87,6 +100,7 @@ void osl::game_playing::
 CsaClient::processComputerMove(const MoveWithComment& selected, 
 			       int my_think_time)
 {
+  static std::string reserved="+7776FU";
   const Move best_move = selected.move;
   if ((! best_move.isNormal())
       || (state->isIllegal(best_move)))
@@ -104,7 +118,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     throw EndGame();
   }
 
-  os << record::csa::show(best_move);
+  os << record::csa::show(best_move, reserved);
   if (show_move_with_comment)
   {
     os << ",'* " << selected.value;
@@ -112,7 +126,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
 	 p!=selected.moves.end(); ++p)
     {
       os << " ";
-      csaShow(os, *p);
+      os << record::csa::show(*p, reserved);
     }    
   }
   os << std::endl << std::flush;

@@ -21,10 +21,13 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
+
+#ifdef OSL_SMP
+#  include "osl/search/parallelSearch.h"
+#endif
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || abort(m))
-#define GUIDE_BY_QSEARCH_LIMITED
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -34,8 +37,23 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 SearchFramework(const HashEffectState& s, checkmate_t& c, 
 		Table *t, Recorder& r)
-  : base_t(r, t), SearchState(s, c), eval(s)
+  : base_t(r, t), SearchState(s, c), eval(s), node_count(0)
 {
+#ifdef OSL_SMP
+  checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
+			 (checkmateSearcher()));
+#endif
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+SearchFramework(const SearchFramework& src)
+  : base_t(src), SearchState(src), eval(src.eval), pass_count(src.pass_count),
+    node_count(0)
+{
+#ifdef OSL_SMP
+  checkmate_holder = src.checkmate_holder;
+#endif
 }
   
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -50,6 +68,15 @@ abort(Move best_move) const
 {
   return SearchState::abort(best_move);
 }
+
+#ifdef OSL_SMP
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+void osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+shareCheckmateHolder(boost::shared_ptr<holder_t>& share)
+{
+  share = checkmate_holder;
+}
+#endif
 
 /* ------------------------------------------------------------------------- */
 /*	Methods								     */
@@ -148,11 +175,17 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   int result;
   helper.setResultAddress(&result);
   base_t::recorder.addNodeCount();
+
+  const size_t previous_node_count = nodeCount();
+  ++node_count;
   
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper);
   eval = old_eval;
+
+  if (search_move.record)
+    search_move.record->addNodeCount(nodeCount() - previous_node_count);
 
   if (move.isPass())
     pass_count.dec(P);
@@ -214,9 +247,16 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
 {
   assert(Turn == state().getTurn());
   base_t::recorder.newCategory(category_name, curLimit());
+#ifdef OSL_SMP
+  if (moves.size()>1)
+  {
+    boost::shared_ptr<SearchMoveVector> shared(new SearchMoveVector(moves));
+    return examineMovesPar<Turn,Policy>(shared,0,policy,best_move,max_val);
+  }
+#endif
   for (SearchMoveVector::const_iterator p=moves.begin(); p!=moves.end(); p++)
   {
-    if (policy.searchWithMove(**p, max_val, best_move))
+    if (! examineOneMove<Turn,Policy>(**p, policy, best_move, max_val))
     {
       assert(! base_t::isWinValue(alt(Turn),max_val));
       return false;
@@ -224,6 +264,188 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
   }
   return true;
 }
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player Turn, class Policy>
+inline 
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+examineOneMove(const SearchMove& move, 
+	       const Policy& policy, SearchMove& best_move, int& max_val)
+{
+  return !policy.searchWithMove(move, max_val, best_move);
+}
+
+#ifdef OSL_SMP
+namespace osl
+{
+  namespace search
+  {
+    template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities,typename Policy,typename Framework,osl::Player Turn>
+    class ParHelper : public JobContent
+    {
+      Framework f; // copy of framework
+      typedef typename Framework::checkmate_t checkmate_t;
+      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
+      holder_t *checkmate_holder;
+      boost::shared_ptr<SearchMoveVector> moves;
+      int index;
+      Policy policy;
+      SearchMove best_move;
+      int max_val;
+      bool result;
+    public:
+      ParHelper(int priority,Framework const& f1, holder_t *holder,
+		boost::shared_ptr<osl::search::SearchMoveVector> moves,
+		int index,
+		Policy policy1,int max_val)
+	: JobContent(priority),f(f1),checkmate_holder(holder),
+	  moves(moves),index(index),policy(policy1),max_val(max_val),result(true) {
+	policy.setSearcher(&f);
+      }
+      void setIndex(int newIndex) { index=newIndex;}
+      void operator()(void) {
+	checkmate_t *my_checkmate = checkmate_holder->clone(getWorker());
+	f.setCheckmateSearcher(my_checkmate, getWorker());
+	result=f.template examineMovesPar<Turn,Policy>(moves,index,policy,best_move,max_val);
+	assert(result || best_move.validMove());
+	setFinished(true);
+      }
+      bool getResult() const{ 
+	assert(isFinished());
+	return result; 
+      }
+      const SearchMove getBestMove() const{
+	assert(isFinished());
+	return best_move;
+      }
+      int getMaxVal() const{
+	return max_val;
+      }
+      size_t nodeCount() const { return f.nodeCount(); }
+    };
+  }
+}
+
+template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
+template <osl::Player Turn, class Policy>
+bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilities>::
+examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
+	     const Policy& policy, SearchMove& best_move, int& max_val)
+{
+  if (moves->size()-index==0)
+    return true;
+  if (moves->size()-index==1) {
+    const bool try_next
+      =examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+    assert (try_next || best_move.validMove());
+    return try_next;
+  }
+  typedef typename Policy::searcher_t framework_t;
+  typedef ParHelper<Eval,MoveGenerator,Table,Recorder,Probabilities,Policy,framework_t,Turn> helper_t;
+  const int priority=curDepth()*100+index;
+
+  boost::shared_ptr<helper_t> 
+    helper(new helper_t(priority,dynamic_cast<framework_t const&>(*this),checkmate_holder.get(), moves,index+1,policy,max_val));
+  Job job(helper);
+  Worker *worker=parallelSearch.getWorker();
+  worker->checkStop();
+  {
+    Job current = worker->getCurrentJob();
+    current.setChildJob(helper);
+  }
+  while (moves->size()-index>1) {
+    testTimeOut();
+    worker->push_back(job);
+    bool ret=false;
+    try {
+      ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+    }
+    catch (StopNow& e){
+      if (!worker->pop_back_job()) { // stolen
+	job.stopNow();
+      }
+      throw e;
+    }
+    if (!ret) {
+      assert(best_move.validMove());
+      if (!worker->pop_back_job()) { // stolen
+	if (helper->isFinished()) {
+	  const int new_max_val=helper->getMaxVal();
+#ifndef NDEBUG
+	  const bool has_result=helper->getResult();
+#endif
+	  if (eval::betterThan(Turn, new_max_val, max_val)) {
+	    assert(!has_result);
+	    assert(helper->getBestMove().validMove());
+	    best_move= helper->getBestMove();
+	    max_val= new_max_val;
+	  }
+	}
+	node_count += helper->nodeCount();
+	job.stopNow();
+      }
+      return false;
+    }
+    index++;
+    if (worker->pop_back_job()) { // not stolen
+      parallelSearch.checkStop();
+      helper->setIndex(index+1);
+      helper->setFinished(false);
+      // indexが変わるのでpriorityではいけない．
+      helper->setPriority(curDepth()*100+index);
+    }
+    else{ // wait for the result
+#ifdef ONE_THREAD_PER_PROC
+      {
+	DecActiveHelper dec_lock(parallelSearch);
+	while (!helper->isFinished()) {
+	  testTimeOut();
+	  Job another_job;
+	  try
+	  {
+	    another_job=parallelSearch.getJobNonBlock(worker);
+	  }
+	  catch (StopNow&)
+	  {
+	    helper->stopNow();
+	    throw;
+	  }
+	  if (! another_job.isNull()) {
+	    try{
+	      SetCurrentJobLock(*worker,another_job);
+	      IncActiveHelper inc_lock(parallelSearch);
+	      another_job();
+	    }
+	    catch (StopNow& e) {
+	      std::cerr << "catch StopNow "
+			<< &another_job << "\n";
+	    }
+	  }
+	  else {
+	    boost::thread::yield();
+	  }
+	}
+      }
+#else
+      helper->waitResult();
+#endif
+      node_count += helper->nodeCount();
+      assert(helper->isFinished());
+      const int new_max_val=helper->getMaxVal();
+      const bool has_result=helper->getResult();
+      if (EvalTraits<Turn>::betterThan(new_max_val, max_val) || !has_result) {
+	best_move= helper->getBestMove();
+	assert(best_move.validMove());
+	max_val= new_max_val;
+      }
+      return has_result;
+    }
+  }
+  bool ret=examineOneMove<Turn,Policy>(*((*moves)[index]),policy,best_move,max_val);
+  assert(ret || best_move.validMove());
+  return ret;
+}
+#endif
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
 template <osl::Player P, class Policy>
@@ -266,7 +488,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
-  SearchMove best_move_in_table;
+  const SearchMove *best_move_in_table=0;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
   if (record_memorize)
@@ -277,21 +499,22 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     Move checkmate_move=Move::INVALID();
     if ((!record->is_king_in_check)
-	&& record->checkmateNodesLeft(1)
+	&& record->qrecord.checkmateNodesLeft(1)
 	&& (checkmate::ImmediateCheckmate::hasCheckmateMove<P>
 	    (state(), checkmate_move)))
     {
       max_val= base_t::winByCheckmate(P);
       base_t::recordWinByCheckmate(P, record, checkmate_move);
       return max_val;
-    }
+    }    
 #ifndef DONT_USE_CHECKMATE
     assert(record);
     // try simulation or simple checkmate search
     int additional_limit = 0;		// simulation only
-    if (parent && parent->threatmate().mayHaveCheckmate(alt(P)))
+    if (parent && parent->threatmate().maybeThreatmate(alt(P)))
     {
-      additional_limit = record->checkmateNodesLeft(100);
+      additional_limit = std::max(100, parent->qrecord.threatmateNodes()/8);
+      additional_limit = record->qrecord.checkmateNodesLeft(additional_limit);
     }
     base_t::recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
@@ -310,8 +533,28 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     assert(hit == NO_HIT);
     assert(max_val == base_t::minusInfty(P));
-    best_move_in_table = record->bestMove();
+    const SearchMove best_move_in_table_content = record->bestMove();
+    if (best_move_in_table_content.validMove()) {
+#ifdef OSL_SMP
+      best_move_in_table
+	= record->moves().find(best_move_in_table_content.getMove());
+      if (! best_move_in_table)	// another thread recorded checkmate
+      {
+	const TableHit hit = policy.isOutOfWindow(P, *record, curLimit(),
+						  max_val, base_t::recorder);
+	assert(hit == LOWER_HIT);
+	if (hit == LOWER_HIT)
+	  return max_val;
+      }
+#else
+      best_move_in_table = &best_move_in_table_content;
+      assert(best_move_in_table);
+#endif
+    }
   }
+#ifdef OSL_SMP
+  parallelSearch.checkStop();
+#endif
 
   search_assert(policy.window().isConsistent(P), lastMove());
 
@@ -321,10 +564,11 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       && (! (record && record->threatmate().isThreatmate(P)))
       && tryThreatmate())
   {
-    int threatmate_limit = std::max(4500-curDepth()*1000, 100);
+    int threatmate_limit = 4500-curDepth()*1000;
+    threatmate_limit = std::max(threatmate_limit, 100);
     if (record_memorize)
     {
-      threatmate_limit = record->threatmateNodesLeft(threatmate_limit);
+      threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
     }
     else
     {
@@ -359,18 +603,23 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 			      EffectUtil::isKingInCheck(P, state()));
 
   // テーブルにある手を試す
-  if (base_t::validTableMove(state(), best_move_in_table.moveLogProb(), 
+  if (best_move_in_table && 
+      base_t::validTableMove(state(), best_move_in_table->moveLogProb(), 
 			     curLimit()))
   {
-    MoveLogProb ml=best_move_in_table.moveLogProb();
+    base_t::recorder.newCategory("table", curLimit());
+#ifdef OSL_SMP
+    const bool try_next = examineOneMove<P,Policy>
+      (*best_move_in_table, policy, best_move, max_val);
+#else
+    MoveLogProb ml=best_move_in_table->moveLogProb();
     assert(ml.getLogProb() >= Probabilities_t::TableMove);
     if (Policy::isBestMoveExtension)
       ml.setLogProbAtMost(Probabilities_t::ReSearch);
-    SearchMove trying_move(ml, best_move_in_table.record);
-    SearchMoveVector moves;
-    moves.push_back(&trying_move);
-    const bool try_next = examineMoves<P,Policy>
-      ("table", moves, policy, best_move, max_val);
+    SearchMove trying_move(ml, best_move_in_table->record);
+    const bool try_next = examineOneMove<P,Policy>
+      (trying_move, policy, best_move, max_val);
+#endif
     if (! try_next)
     {
       assert(best_move.validMove());
@@ -408,6 +657,9 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   // killer move を試す
   if ((! record->is_king_in_check)	// TODO: はずす
+#if 1 // def NO_KILLER_MOVES_IN_THREATMATE
+      && ! record->threatmate().maybeThreatmate(P)
+#endif
       && (curLimit() >= Probabilities_t::KillerMove))
   {
     // killer move
@@ -468,7 +720,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   if (record_memorize)
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
-    checkmate_limit = record->checkmateNodesLeft(checkmate_limit);
+    checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
     if (checkmate_limit <= 0)
       goto checkmate_done;
   }
@@ -504,11 +756,13 @@ checkmate_done:
   {
     SearchMoveVector moves;
     assert(record->moves().isValidAll());
-    for (SearchMoveSet::const_iterator p=record->moves().begin(); 
-	 p!=record->moves().end(); ++p)
     {
-      if (p->getLogProb() <= curLimit())
-	moves.push_back(&*p);
+      SearchMoveSet::range r(record->moves());
+      for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
+      {
+	if (p->getLogProb() <= curLimit())
+	  moves.push_back(&*p);
+      }
     }
     // 評価値順に並べる
     //
@@ -529,6 +783,7 @@ checkmate_done:
   // カテゴリを順に試す
   {
     const category::CategoryEnv env(&state(), curLimit(), &history(),
+				    eval.progress32(),
 				    record, curDepth(), &historyTable());
     bool cut_occurred;
     category::CategoryFlags& category_cache = 
@@ -554,15 +809,17 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (base_t::isWinValue(alt(P),max_val))
+  if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
   {
-    // 詰将棋以外でalt(P)の勝 => この局面が必死
+    // この局面は必死 or 詰将棋以外のalt(P)の勝
     // もう一度，相手を詰ますことを考える 
+#ifndef DONT_USE_CHECKMATE
+    checkmate_limit = record->sumOfNodeCountOfChildren() / 2;
     {
       Move checkmate_move=Move::INVALID();
       checkmate_limit += 100;
       if (record_memorize)
-	checkmate_limit = record->checkmateNodesLeft(checkmate_limit*2);
+	checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit*2);
       base_t::recorder.gotoCheckmateSearch(state(), checkmate_limit);
       const bool win = isWinningState<P>
 	(checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
@@ -576,10 +833,20 @@ register_table:
 	return max_val;
       }
     }
+  }
+#endif
+  if (base_t::isWinValue(alt(P),max_val)) 
+  {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
-    // 逆に，まともな王手だったら取り合いを呼んだ方が良い
     max_val = brinkmatePenalty(P, curLimit()) + eval.value();
+    if (record_memorize)
+    {
+      // (この深さでは)上限==下限
+      record_memorize->setLowerBound(P, curLimit(), best_move, max_val);
+      record_memorize->setUpperBound(P, curLimit(), best_move, max_val);
+    }
+    return max_val;
   }
   else
   {
@@ -633,6 +900,7 @@ quiescenceValue(int alpha, int beta, int depth)
   {
     result = qs.template search<P>(alpha, beta, eval, last_move, depth);
   }
+  node_count += qs.nodeCount();
   base_t::recorder.addQuiescenceCount(qs.nodeCount());
   return result;
 }

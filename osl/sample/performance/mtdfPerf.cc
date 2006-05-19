@@ -5,6 +5,7 @@
 #include "osl/misc/perfmon.h"
 #include "osl/misc/random.h"
 #include "osl/eval/progressEval.h"
+#include "osl/search/parallelSearch.h"
 #include <iostream>
 
 using namespace osl;
@@ -12,6 +13,7 @@ using namespace osl::game_playing;
 
 int main()
 {
+#ifdef OSL_SMP
   int search_limit=1200;
   int table_size=5000000;
   int check_table_size=5000000;
@@ -24,7 +26,10 @@ int main()
   int initial_limit = 400, deepening_step=200;
   int node_limit = 1600000;
   int seconds = 120;
+  int nproc=4;
+  osl::search::parallelSearch.setNumCPUs(nproc);
   GameState state(CsaString(
+#if 0
 			    "P1-KY-KE * -OU * +KA *  * -KY\n"
 			    "P2 * -GI-KI *  * -GI-KI *  * \n"
 			    "P3-FU *  * -FU-FU-FU-KE * -FU\n"
@@ -36,7 +41,22 @@ int main()
 			    "P9+KY *  *  *  *  *  *  * +KY\n"
 			    "P+00FU00FU\n"
 			    "P-00FU00FU00FU\n"
-			    "+\n").getInitialState());
+			    "+\n"
+#else
+			    "P1-KY-KE-GI-KI * -KI * -KE-KY\n"
+			    "P2 *  * -OU *  *  * -GI *  * \n"
+			    "P3-FU-FU-FU-FU-FU * -KA-FU-FU\n"
+			    "P4 *  *  *  *  * -HI-FU *  * \n"
+			    "P5 *  *  *  *  *  *  *  *  * \n"
+			    "P6 *  * +FU *  *  * +FU *  * \n"
+			    "P7+FU+FU * +FU+FU *  *  * +FU\n"
+			    "P8 * +KA+OU * +KI+GI * +HI * \n"
+			    "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
+			    "P+00FU00FU\n"
+			    "P-00FU\n"
+			    "+\n"
+#endif
+			    ).getInitialState());
   ProgressMtdfPlayer player;
   const char *pair_table_filename="../data/sibling-attack.pair";
   int load_success = eval::ProgressEval::setUp(pair_table_filename);
@@ -65,5 +85,5 @@ int main()
 			   nodes + recorder.checkmateCount());
 #endif
   }
-  
+#endif  
 }

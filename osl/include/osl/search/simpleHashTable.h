@@ -87,6 +87,7 @@ namespace osl
 				int max_depth, int min_limit,
 				SimpleHashTable& out) const;
       bool isConsistent() const;
+      int divSize() const;
     };
     
   } // namespace search

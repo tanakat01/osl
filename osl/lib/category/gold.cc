@@ -9,6 +9,7 @@ namespace osl
   {
     DEF_CATEGORY_TABLE(FixedValueTable, LureGoldDiagonally);
     DEF_CATEGORY_TABLE(FixedValueTable, PrepareForkGold);
+    DEF_CATEGORY_TABLE(FixedValueTable, LanceAttackMinoGold);
   }
 }
 
