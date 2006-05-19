@@ -55,8 +55,8 @@ CountRecorder::finishSearch(Move /*best_move*/, double sec, bool verbose) const
 void osl::search::
 CountRecorder::reportCount(std::ostream& os) const
 {
-  os << "#normal    : " << nodeCount() << "\n";
-  os << "#quiescence: " << quiescenceCount() << "\n";
+  os << "#normal : " << nodeCount() << ", ";
+  os << "#quiescence: " << quiescenceCount() << ", ";
   os << "#checkmate : " << checkmateCount() << "\n";
 }
 
@@ -65,7 +65,7 @@ CountRecorder::reportCount(std::ostream& os, double seconds) const
 {
   reportCount(os);
   const double total = nodeCount() + quiescenceCount() + checkmateCount();
-  os << "#total     : " << total
+  os << "#total : " << total
      << " in " << seconds << " sec., " << total/seconds << " nodes/sec.\n";
 }
 

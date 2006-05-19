@@ -66,46 +66,85 @@ strToMove(const std::string& s,const SimpleState& state)
 
 /* ------------------------------------------------------------------------- */
 const std::string osl::record::csa::
-show(Player player)
+show(Player player, std::string& buf, size_t offset)
 {
-  if (player==BLACK)
-    return "+";
-  else
-    return "-";
+  assert(buf.size() >= offset+1);
+  buf[offset] = (player==BLACK) ? '+' : '-';
+  return buf;
+}
+
+const std::string osl::record::csa::
+show(Move move, std::string& buf)
+{
+  assert(buf.capacity() >= 7);
+  buf.resize(7);
+  if (move == Move::DeclareWin())
+    return buf = "%KACHI";
+  if (move.isInvalid())
+    return buf = "%TORYO";
+  if (move.isPass())
+    return buf = "%PASS";		// FIXME: not in CSA protocol
+  show(move.player(), buf);
+  show(move.from(), buf, 1);
+  show(move.to(), buf, 3);
+  show(move.ptype(), buf, 5);
+  return buf;
+}
+
+const std::string osl::record::csa::
+show(Position pos, std::string& buf, size_t offset)
+{
+  assert(buf.size() >= offset+2);
+  if (pos.isPieceStand()) 
+  {
+    buf[0+offset] = '0';
+    buf[1+offset] = '0';
+    return buf;
+  }
+  const int x = pos.x();
+  const int y = pos.y();
+  buf[offset+0] = x + '0';
+  buf[offset+1] = y + '0';
+  return buf;
+}
+
+const std::string osl::record::csa::
+show(Ptype ptype, std::string& buf, size_t offset)
+{
+  assert(buf.size() >= offset+2);
+  const char *name = Ptype_Table.getCsaName(ptype);
+  buf[0+offset] = name[0];
+  buf[1+offset] = name[1];
+  return buf;
 }
 
 const std::string osl::record::csa::
 show(Move move)
 {
-  if (move == Move::DeclareWin())
-    return "%KACHI";
-  if (move.isInvalid())
-    return "%TORYO";
-  if (move.isPass())
-    return "%PASS";		// FIXME: not in CSA protocol
-  return show(move.player())
-    + show(move.from())
-    + show(move.to())
-    + show(move.ptype());
+  // NOTE: copy コピーを返すので dangling pointer ではない
+  std::string buf("+7776FU");
+  return show(move, buf);
 }
 
 const std::string osl::record::csa::
-show(Position pos)
+show(Player player)
 {
-  if (pos.isPieceStand())
-    return "00";
-  const int x = pos.x();
-  const int y = pos.y();
-  std::string result = "XX";
-  result[0] = x + '0';
-  result[1] = y + '0';
-  return result;
+  std::string buf("+");
+  return show(player, buf);
+}
+
+const std::string osl::record::csa::
+show(Position position)
+{
+  std::string buf("00");
+  return show(position, buf);
 }
 
 const std::string osl::record::csa::
 show(Ptype ptype)
 {
-  return Ptype_Table.getCsaName(ptype);
+  std::string buf("OU");
+  return show(ptype, buf);
 }
 
 const std::string osl::record::csa::

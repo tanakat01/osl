@@ -80,6 +80,28 @@ SearchMoveSorter<P>::dump(size_t show_elements) const
 
 template <osl::Player P>
 void osl::search::
+SearchMoveSorter<P>::summary(size_t show_elements) const
+{
+  if ((show_elements == 0)
+      || (show_elements > size()))
+    show_elements = size();
+    
+  size_t i=0;
+  for (typename base_t::const_iterator p=begin(); i<show_elements; ++p, ++i)
+  {
+    assert(p != end());
+    if (p == begin())
+      std::cerr << p->first << " ";
+    else
+      std::cerr << "/";
+    std::cerr << record::csa::show(p->second->getMove());
+    assert(p->second->getMove().isValid());
+  }
+  std::cerr << std::endl;
+}
+
+template <osl::Player P>
+void osl::search::
 SearchMoveSorter<P>::swap(SearchMoveSorter& o)
 {
   base_t::swap(o);

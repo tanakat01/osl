@@ -17,7 +17,10 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 NullWindowSearch(const HashEffectState& s, typename framework_t::checkmate_t& c, 
 		 Table *t, Recorder& r)
-  : framework_t(s, c, t, r), null_window(0)
+  : framework_t(s, c, t, r), 
+    black_lower_bound(framework_t::minusInfty(BLACK)),
+    black_upper_bound(framework_t::minusInfty(WHITE)),
+    null_window(0)
 {
 }
   
@@ -49,6 +52,8 @@ nullWindowSearch(int threshold, const SearchMove& move, int limit)
   assert(threshold % 2);
   assert(! framework_t::isWinValue(BLACK, threshold));
   assert(! framework_t::isWinValue(WHITE, threshold));
+  assert(EvalTraits<P>::betterThan(threshold, rootLowerBound(P)));
+  assert(EvalTraits<P>::betterThan(rootUpperBound(P), threshold));
 
   null_window = NullWindow(threshold);
   framework_t::setRoot(limit);
@@ -123,11 +128,12 @@ nullWindowSearchAfterMove(const SearchMove& moved, int base_value)
   typedef null_window::NullWindowSearchPolicy<NullWindowSearch,Turn,true>
     extend_policy_t;
   SearchMove best_move;
-
+  assert(EvalTraits<P>::betterThan(rootUpperBound(P), rootLowerBound(P)));
+  const int extend_base = EvalTraits<P>::max(rootLowerBound(P), base_value);
   // normal search
   int val = normalSearch<P>(moved, moved.getLogProb(), base_value, best_move);
 
-  if (! eval::betterThan(P, val, base_value))
+  if (! eval::betterThan(P, val, extend_base))
     return val;
   if ((! best_move_extension) 
       && (! eval::betterThan(P, val, null_window.alpha())))
@@ -139,7 +145,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int base_value)
       > Probabilities::ReSearch*4 + framework_t::ReSearchLimitMargin) 
   {
     val = normalSearch<P>(moved, Probabilities::ReSearch*4, base_value, best_move);
-    if (! eval::betterThan(P, val, base_value))
+    if (! eval::betterThan(P, val, extend_base))
       return val;
     if ((! best_move_extension)
 	&& (! eval::betterThan(P, val, null_window.alpha())))
@@ -149,7 +155,7 @@ nullWindowSearchAfterMove(const SearchMove& moved, int base_value)
       > Probabilities::ReSearch*2 + framework_t::ReSearchLimitMargin) 
   {
     val = normalSearch<P>(moved, Probabilities::ReSearch*2, base_value, best_move);
-    if (! eval::betterThan(P, val, base_value))
+    if (! eval::betterThan(P, val, extend_base))
       return val;
     if ((! best_move_extension) 
 	&& (! eval::betterThan(P, val, null_window.alpha())))

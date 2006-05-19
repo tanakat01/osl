@@ -22,10 +22,13 @@ namespace osl
       typedef std::pair<int,const SearchMove*> pair_t;
       using base_t::iterator;
       using base_t::const_iterator;
+      using base_t::const_reverse_iterator;
       using base_t::size;
       using base_t::empty;
       using base_t::begin;
+      using base_t::rbegin;
       using base_t::end;
+      using base_t::rend;
 
       // 重いメンバはあらかじめコンパイルする
       SearchMoveSorter();
@@ -42,6 +45,7 @@ namespace osl
        * @param show_elements 表示する要素の数 0 なら全部
        */
       void dump(size_t show_elements=0) const;
+      void summary(size_t show_elements=0) const;
       bool isValidAll() const;
     };
   } // namespace search

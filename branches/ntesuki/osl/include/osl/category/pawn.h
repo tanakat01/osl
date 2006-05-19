@@ -534,6 +534,34 @@ namespace osl
 	return false;
       }
     };
+
+    struct PawnAttackBase : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 500
+      static const char *getName() { return "PawnAttackBase";}
+      static bool isInCategory(const CategoryEnv& env, Move move)
+      {
+	if (move.ptype() != PAWN || !move.isDrop())
+	  return false;
+
+	const Player player = move.player();
+	const Position king = env.state->getKingPosition(alt(player));
+
+	if (move.to().x() < king.x() - 1 || move.to().x() > king.x() + 1)
+	  return false;
+
+	if ((player == BLACK && (move.to().y() != 4 || king.y() > 2)) ||
+	    (player == WHITE && (move.to().y() != 6 || king.y() < 8)))
+	  return false;
+
+
+	const Piece target = env.state->getPieceAt(Board_Table.nextPosition(player, move.to(), U));
+	if (!target.isEmpty())
+	  return false;
+	return !env.state->hasEffectBy(alt(player), move.to()) ||
+	  env.state->hasEffectBy(player, move.to());
+      }
+    };
   } // namespace category
 } // namespace osl
 

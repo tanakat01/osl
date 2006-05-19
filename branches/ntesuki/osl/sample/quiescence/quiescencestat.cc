@@ -10,6 +10,8 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/misc/perfmon.h"
 
 #include <iostream>
@@ -23,7 +25,7 @@ void qsearch(const char *filename);
 
 void usage(const char *program_name)
 {
-  std::cerr << program_name << " [-C] [-d depth] [-s skip] [-v] csafiles\n";
+  std::cerr << program_name << " [-C] [-P] [-d depth] [-s skip] [-v] csafiles\n";
   std::cerr << "-C comparison w,w/o table\n";
   exit(1);
 }
@@ -32,6 +34,10 @@ int depth = -6;
 bool verbose = false;
 size_t skip_first = 0;
 bool comparison = false;
+bool use_progress_eval = false;
+
+template <class Eval>
+void qsearch(const char *filename);
 
 int main(int argc, char **argv)
 {
@@ -41,13 +47,15 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
   char c;
-  while ((c = getopt(argc, argv, "C:d:s:vh")) != EOF)
+  while ((c = getopt(argc, argv, "C:Pd:s:vh")) != EOF)
   {
     switch(c)
     {
     case 'C':   comparison = true;
       break;
     case 'd':	depth = atoi(optarg);
+      break;
+    case 'P':	use_progress_eval = true;
       break;
     case 's':	skip_first = atoi(optarg);
       break;
@@ -67,7 +75,10 @@ int main(int argc, char **argv)
   {
     for (int i=0; i<argc; ++i)
     {
-      qsearch(argv[i]);
+      if (use_progress_eval)
+	qsearch<eval::ProgressEval>(argv[i]);
+      else
+	qsearch<PieceEval>(argv[i]);
     }
   }
   catch (std::exception& e)
@@ -81,6 +92,7 @@ int main(int argc, char **argv)
   }
 }
 
+template <class Eval>
 void qsearch(const char *filename)
 {
   unsigned long long total_cycles=0;
@@ -89,12 +101,12 @@ void qsearch(const char *filename)
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<PieceEval> qsearch_t;
+  typedef QuiescenceSearch<Eval> qsearch_t;
 
   SimpleHashTable table(1000000,depth,verbose);
   SimpleHashTable nulltable(0,0,false);
   SearchStateCore::checkmate_t  checkmate_searcher;
-  PieceEval ev(state);
+  Eval ev(state);
   size_t i=0;
   while (true)
   {
@@ -130,8 +142,8 @@ void qsearch(const char *filename)
 	  std::cerr << ev.value() << " " ;
 	  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
 	    std::cerr  << ((state.getTurn() == BLACK)
-			   ? qs.staticValueWithThreat<BLACK>(ev) 
-			   : qs.staticValueWithThreat<WHITE>(ev)) << " ";
+			   ? qs.template staticValueWithThreat<BLACK>(ev) 
+			   : qs.template staticValueWithThreat<WHITE>(ev)) << " ";
 	  std::cerr << val << " " << valnull << "\n";
 	  // break;
 	}

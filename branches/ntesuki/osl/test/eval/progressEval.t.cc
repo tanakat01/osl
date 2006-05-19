@@ -43,7 +43,8 @@ void ProgressEvalTest::testBeginning()
   ProgressEval eval(state);
   CPPUNIT_ASSERT_EQUAL(0, eval.progress16().value());
   ProgressEval::opening_eval_t opening(state);
-  CPPUNIT_ASSERT_EQUAL(opening.value()*16, eval.value());
+  CPPUNIT_ASSERT(abs(opening.value()*16 - eval.value())
+		 < ProgressEval::ROUND_UP);
 }
 
 void ProgressEvalTest::testLoad()

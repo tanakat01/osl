@@ -8,6 +8,7 @@
 #include "osl/search/searchBase.h"
 #include "osl/search/searchWindow.h"
 #include "osl/search/killerMoveTable.h"
+#include "osl/search/hasTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/misc/realTime.h"
@@ -32,7 +33,8 @@ namespace osl
 	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class AlphaBeta
-      : public PlainNullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>
+      : public PlainNullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+	public HasTimer
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
       typedef SearchFramework<Eval,MoveGenerator,Table,Recorder,

@@ -32,6 +32,10 @@ namespace osl
       const std::string show(Piece);
       const std::string show(Player);
 
+      const std::string show(Move, std::string& buf);
+      const std::string show(Position, std::string& buf, size_t offset=0);
+      const std::string show(Ptype, std::string& buf, size_t offset=0);
+      const std::string show(Player, std::string& buf, size_t offset=0);
     } // namespace csa
   } // namespace record
 

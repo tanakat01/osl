@@ -20,6 +20,8 @@ namespace osl
     class CheckMoveList : public CheckMoveListBase
     {
     public:
+      const CheckMove* find(Move move) const;
+      void dump(std::ostream&) const;
     };
 
     std::ostream& operator<<(std::ostream&, const CheckMoveList&);

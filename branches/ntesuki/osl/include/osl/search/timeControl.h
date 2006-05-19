@@ -9,7 +9,7 @@ namespace osl
   {
     struct TimeControl
     {
-      static int secondsForThisMove(int totalSeconds);
+      static int secondsForThisMove(int total_seconds);
     };
   } // namespace search
 } // namespace osl

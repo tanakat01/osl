@@ -13,6 +13,8 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 
+namespace osl
+{
 class CategoryBigramTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CategoryBigramTest);
@@ -23,11 +25,11 @@ class CategoryBigramTest : public CppUnit::TestFixture
   void testGenerate();
   void test5x5();
 };
+}
 
+CPPUNIT_TEST_SUITE_REGISTRATION(osl::CategoryBigramTest);
 
-CPPUNIT_TEST_SUITE_REGISTRATION(CategoryBigramTest);
-
-void CategoryBigramTest::testGenerate()
+void osl::CategoryBigramTest::testGenerate()
 {
   osl::record::csa::CsaString csa("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 				  "P2 * -HI *  *  *  *  * -KA * \n"
@@ -54,8 +56,8 @@ void CategoryBigramTest::testGenerate()
     history.push(moves[i]);
   }
   osl::container::MoveLogProbVector generatedMoves;
-  osl::category::CategoryEnv env(&state, 1000, &history, 0, 1);
-  osl::category::CategoryEnv nEnv(&state, 1000, &history, 0, 4);
+  osl::category::CategoryEnv env(&state,  1000, &history, Progress32(0), 0, 1);
+  osl::category::CategoryEnv nEnv(&state, 1000, &history, Progress32(0), 0, 4);
   osl::category::BigramHistory::setupTable(initialState, state, history);
 
   osl::container::MoveLogProbVector directMoves;;
@@ -78,7 +80,7 @@ void CategoryBigramTest::testGenerate()
       osl::ApplyMoveOfTurn::doMove(tmpState, move);
       tmpHistory.push(move);
     }
-    osl::category::CategoryEnv tmpEnv(&tmpState, 1000, &tmpHistory, 0, 3);
+    osl::category::CategoryEnv tmpEnv(&tmpState, 1000, &tmpHistory, Progress32(0), 0, 3);
 
     osl::category::BigramHistory::generate(tmpEnv, generatedMoves);
     generatedMoves.clear();
@@ -118,7 +120,7 @@ void CategoryBigramTest::testGenerate()
   }
 }
 
-void CategoryBigramTest::test5x5()
+void osl::CategoryBigramTest::test5x5()
 {
   osl::record::csa::CsaString csa("P1-KY-KE *  *  *  * -GI-OU * \n"
 				  "P2 *  *  *  *  *  * -KI *  * \n"
@@ -144,7 +146,7 @@ void CategoryBigramTest::test5x5()
     history.push(moves[i]);
   }
   osl::container::MoveLogProbVector generatedMoves;
-  osl::category::CategoryEnv env(&state, 1000, &history, 0, 1);
+  osl::category::CategoryEnv env(&state, 1000, &history, Progress32(0), 0, 1);
   osl::category::BigramDefense::generate(env, generatedMoves);
   CPPUNIT_ASSERT_EQUAL((size_t)1, generatedMoves.size());
 }

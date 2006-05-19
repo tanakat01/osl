@@ -38,6 +38,8 @@ void adjust(PiecePairRawTable& table,
 	    Position pos2, PtypeO ptypeo2,
 	    int value)
 {
+  assert(pos1.isOnBoard());
+  assert(pos2.isOnBoard());
   const unsigned int index1 = table.indexOf(pos1, ptypeo1);
   const unsigned int index2 = table.indexOf(pos2, ptypeo2);
   
@@ -68,12 +70,13 @@ void adjustKingBonus(PiecePairRawTable& table,
   adjust(table, pos1, ptypeo1, pos2, ptypeo2, bonus);
 }
 
+/** king: white, attacker: black*/
 void adjustDual(PiecePairRawTable& table, 
 		Position king, Position attacker, Ptype attackerType,
 		int blackAttackBonus, int whiteAttackBonus)
 {
-  adjustKingBonus(table, king, newPtypeO(BLACK, KING),
-	 attacker, newPtypeO(WHITE, attackerType),
+  adjustKingBonus(table, king.positionForBlack<WHITE>(), newPtypeO(BLACK, KING),
+	 attacker.positionForBlack<WHITE>(), newPtypeO(WHITE, attackerType),
 	 whiteAttackBonus);
   adjustKingBonus(table, king, newPtypeO(WHITE, KING),
 	 attacker, newPtypeO(BLACK, attackerType),
@@ -159,25 +162,27 @@ int main(int argc, char **argv)
   table->loadFromBinaryFile(read_pairfilename);
 
   // 通常の5x5の範囲
-  for (int kingX=1; kingX<=9; ++kingX)
+  CArray2d<bool,Position::SIZE,Position::SIZE> adjusted;
+  adjusted.fill(false);
+  for (int king_x=1; king_x<=9; ++king_x)
   {
-    for (int kingY=1; kingY<=9; ++kingY)
+    for (int king_y=1; king_y<=9; ++king_y)
     {
-      const Position king(kingX,kingY);
-      for (int attacker_x = ((kingX==9) ? kingX-3 : kingX-2); 
-	   attacker_x <= ((kingX==1) ? kingX+3 : kingX+2); ++attacker_x)
+      const Position king(king_x,king_y);
+      for (int attacker_x = ((king_x==9) ? king_x-3 : king_x-2); 
+	   attacker_x <= ((king_x==1) ? king_x+3 : king_x+2); ++attacker_x)
       {
 	if ((attacker_x < 1) || (attacker_x > 9))
 	  continue;
-	for (int attacker_y = ((kingY==9) ? kingY-3 : kingY-2); 
-	     attacker_y <= ((kingY==1) ? kingY+3 : kingY+2); ++attacker_y)
+	for (int attacker_y = ((king_y==9) ? king_y-3 : king_y-2); 
+	     attacker_y <= ((king_y==1) ? king_y+3 : king_y+2); ++attacker_y)
 	{
 	  if ((attacker_y < 1) || (attacker_y > 9))
 	    continue;
 	  const Position attacker(attacker_x,attacker_y);
 	  if (king == attacker)
 	    continue;
-
+	  adjusted[king.index()][attacker.index()] = true;
 	  adjustDual(*table, king, attacker, PPAWN,   100, -100);
 	  adjustDual(*table, king, attacker, PLANCE,  100, -100);
 	  adjustDual(*table, king, attacker, PKNIGHT, 100, -100);
@@ -191,7 +196,7 @@ int main(int argc, char **argv)
 	  if (attacker_y != 1)
 	  {
 	    const int bonus = 
-	      (attacker_y >= kingY) ? 100 : 50;
+	      (attacker_y >= king_y) ? 100 : 50;
 	    adjustKingBonus(*table, king, newPtypeO(WHITE, KING),
 			    attacker, newPtypeO(BLACK, PSILVER),
 			    bonus);
@@ -202,7 +207,7 @@ int main(int argc, char **argv)
 	  if (attacker_y != 9)
 	  {
 	    const int bonus = 
-	      (attacker_y <= kingY) ? -100 : -50;
+	      (attacker_y <= king_y) ? -100 : -50;
 	    adjustKingBonus(*table, king, newPtypeO(BLACK, KING),
 			    attacker, newPtypeO(WHITE, PSILVER),
 			    bonus);
@@ -211,13 +216,13 @@ int main(int argc, char **argv)
 			    bonus);
 	  }
 	  // 歩は王と同列かより手前
-	  if (attacker_y >= kingY)
+	  if (attacker_y >= king_y)
 	  {
 	    adjustKingBonus(*table, king, newPtypeO(WHITE, KING),
 			    attacker, newPtypeO(BLACK, PAWN),
 			    100);
 	  }
-	  if (attacker_y <= kingY)
+	  if (attacker_y <= king_y)
 	  {
 	    adjustKingBonus(*table, king, newPtypeO(BLACK, KING),
 			    attacker, newPtypeO(WHITE, PAWN),
@@ -225,8 +230,8 @@ int main(int argc, char **argv)
 	  }
 	} // attacker_y
 	// 桂香は長目にとる
-	for (int attacker_y = ((kingY==9) ? kingY-4 : kingY-3);
-	     attacker_y <= ((kingY==1) ? kingY+4 : kingY+3); ++attacker_y)
+	for (int attacker_y = ((king_y==9) ? king_y-4 : king_y-3);
+	     attacker_y <= ((king_y==1) ? king_y+4 : king_y+3); ++attacker_y)
 	{
 	  if ((attacker_y < 1) || (attacker_y > 9))
 	    continue;
@@ -241,7 +246,7 @@ int main(int argc, char **argv)
 		     || (attacker_x == 6)
 		     || (attacker_x == 8))))
 	  {
-	    if ((attacker_y > kingY) && (attacker_y > 2))
+	    if ((attacker_y > king_y) && (attacker_y > 2))
 	    {
 	      adjustKingBonus(*table, king, newPtypeO(WHITE, KING),
 			      attacker, newPtypeO(BLACK, LANCE),
@@ -250,7 +255,7 @@ int main(int argc, char **argv)
 			      attacker, newPtypeO(BLACK, KNIGHT),
 			      100);
 	    }
-	    if ((attacker_y < kingY) && (attacker_y < 8))
+	    if ((attacker_y < king_y) && (attacker_y < 8))
 	    {
 	      adjustKingBonus(*table, king, newPtypeO(BLACK, KING),
 			      attacker, newPtypeO(WHITE, LANCE),
@@ -262,9 +267,81 @@ int main(int argc, char **argv)
 	  }
 	} // attacker_y, knight, lance
       }	// attacker_x
-    } // kingY
-  } // kingX
-  
+    } // king_y
+  } // king_x
+  // 5x5の範囲外の補正 x+1
+  for (int king_x=1; king_x<=9; ++king_x)
+  {
+    for (int king_y=1; king_y<=3; ++king_y)
+    {
+      const Position king(king_x,king_y);
+      for (int rook_x=1; rook_x<=9; ++rook_x)
+      {
+	for (int rook_y=king_y-1; rook_y<=king_y+1; ++rook_y)
+	{
+	  if ((rook_y < 1) || (rook_y > 9))
+	    continue;
+	  const Position rook(rook_x, rook_y);
+	  if (king == rook)
+	    continue;
+	  if (! adjusted[king.index()][rook.index()])
+	  {
+	    adjustDual(*table, king, rook, ROOK,   30, -30);
+	    adjustDual(*table, king, rook, PROOK,  30, -30);
+	  }
+	}
+      }
+      for (int attacker_x = ((king_x==9) ? king_x-4 : king_x-3); 
+	   attacker_x <= ((king_x==1) ? king_x+4 : king_x+3); ++attacker_x)
+      {
+	if ((attacker_x < 1) || (attacker_x > 9))
+	  continue;
+	for (int attacker_y = king_y; attacker_y <= ((king_y==1) ? king_y+3 : king_y+2); ++attacker_y)
+	{
+	  if ((attacker_y < 1) || (attacker_y > 9))
+	    continue;
+	  const Position attacker(attacker_x,attacker_y);
+	  if (king == attacker)
+	    continue;
+	  if (adjusted[king.index()][attacker.index()])
+	    continue;
+	  adjusted[king.index()][attacker.index()] = true;
+	  adjustDual(*table, king, attacker, PPAWN,   40, -40);
+	  adjustDual(*table, king, attacker, PLANCE,  40, -40);	  
+	  adjustDual(*table, king, attacker, PKNIGHT, 40, -40);	  
+	  adjustDual(*table, king, attacker, SILVER,  40, -40);	  
+	}
+      }
+    }
+  }
+  // x+2
+  for (int king_x=1; king_x<=9; ++king_x)
+  {
+    for (int king_y=1; king_y<=3; ++king_y)
+    {
+      const Position king(king_x,king_y);
+      for (int attacker_x = ((king_x==9) ? king_x-5 : king_x-4); 
+	   attacker_x <= ((king_x==1) ? king_x+5 : king_x+4); ++attacker_x)
+      {
+	if ((attacker_x < 1) || (attacker_x > 9))
+	  continue;
+	for (int attacker_y = king_y+1; attacker_y <= ((king_y==1) ? king_y+3 : king_y+2); ++attacker_y)
+	{
+	  if ((attacker_y < 1) || (attacker_y > 9))
+	    continue;
+	  const Position attacker(attacker_x,attacker_y);
+	  if (king == attacker)
+	    continue;
+	  if (adjusted[king.index()][attacker.index()])
+	    continue;
+	  adjustDual(*table, king, attacker, PPAWN,   10, -10);
+	  adjustDual(*table, king, attacker, PLANCE,  10, -10);	  
+	  adjustDual(*table, king, attacker, PKNIGHT, 10, -10);	  
+	  adjustDual(*table, king, attacker, SILVER,  10, -10);	  
+	}
+      }
+    }
+  }
   for (int attacker_x=1; attacker_x<=9; ++attacker_x)
   {
     for (int attacker_y=1; attacker_y<=9; ++attacker_y)
@@ -286,6 +363,14 @@ int main(int argc, char **argv)
   // 捌きにくい銀
   addPenalty(BLACK, *table, Position(2,6), SILVER, Position(3,7), KNIGHT, -80);
   addPenalty(WHITE, *table, Position(8,4), SILVER, Position(7,3), KNIGHT, +80);
+
+  addPenalty(BLACK, *table, Position(2,6), SILVER, Position(1,5), PAWN, -80);
+  addPenalty(WHITE, *table, Position(8,4), SILVER, Position(9,5), PAWN, +80);
+
+  addPenalty(BLACK, *table, Position(9,7), SILVER, Position(8,8), BISHOP, -80);
+  addPenalty(BLACK, *table, Position(1,7), SILVER, Position(2,8), BISHOP, -80);
+  addPenalty(WHITE, *table, Position(9,3), SILVER, Position(8,2), BISHOP, +80);
+  addPenalty(WHITE, *table, Position(1,3), SILVER, Position(2,2), BISHOP, +80);
   
   // 穴熊関係
   addPenalty(BLACK, *table, Position(9,9), KING, Position(7,7), KNIGHT, -120);
@@ -379,6 +464,191 @@ int main(int argc, char **argv)
     const Position white_position(x,6);
     addBonus(BLACK, *table, black_position, PAWN, black_position, PAWN, 100);
     addBonus(WHITE, *table, white_position, PAWN, white_position, PAWN,-100);
+  }
+
+  for (int x=1; x<=9; ++x)
+  {
+    // 危ない飛車
+    addPenalty(BLACK, *table, Position(x,6), ROOK, Position(x,7), PAWN, -95);
+    addPenalty(WHITE, *table, Position(x,4), ROOK, Position(x,3), PAWN, +95);
+    // 捌きにくい銀
+    if (x == 1 || x == 3 || x == 7 || x == 9) 
+    {
+      addPenalty(BLACK, *table, Position(x,6), SILVER, Position(x,7), PAWN, -80);
+      addPenalty(WHITE, *table, Position(x,4), SILVER, Position(x,3), PAWN, +80);
+    }
+    // 捻り飛車失敗?
+    for (int i=x-1; i<=x+1; ++i)
+    {
+      if (i<1 || i > 9)
+	continue;
+      addPenalty(BLACK, *table, Position(x,6), ROOK, Position(i,8), KING, -100);
+      addPenalty(BLACK, *table, Position(x,6), ROOK, Position(i,9), KING,  -90);
+      addPenalty(WHITE, *table, Position(x,4), ROOK, Position(i,2), KING, +100);
+      addPenalty(WHITE, *table, Position(x,4), ROOK, Position(i,1), KING,  +90);
+    }
+    // 玉飛接近
+    for (int y=7; y<=9; ++y)
+    {
+      const int wy = 10-y;
+      addPenalty(BLACK, *table, Position(x,y), KING, Position(x,y-1), ROOK, -70);
+      addPenalty(BLACK, *table, Position(x,y-1), KING, Position(x,y), ROOK, -70);
+      addPenalty(WHITE, *table, Position(x,wy), KING, Position(x,wy+1), ROOK, +70);
+      addPenalty(WHITE, *table, Position(x,wy+1), KING, Position(x,wy), ROOK, +70);
+      if (x > 1)
+      {
+	addPenalty(BLACK, *table, Position(x,y), KING, Position(x-1,y), ROOK, -70);
+	addPenalty(WHITE, *table, Position(x,wy), KING, Position(x-1,wy), ROOK, +70);
+      }
+      if (x > 2) 
+      {
+	addPenalty(BLACK, *table, Position(x,y), KING, Position(x-2,y), ROOK, -50);
+	addPenalty(WHITE, *table, Position(x,wy), KING, Position(x-2,wy), ROOK, +50);
+      }
+      if (x < 9)
+      {
+	addPenalty(BLACK, *table, Position(x,y), KING, Position(x+1,y), ROOK, -70);
+	addPenalty(WHITE, *table, Position(x,wy), KING, Position(x+1,wy), ROOK, +70);
+      }
+      if (x < 8)
+      {
+	addPenalty(BLACK, *table, Position(x,y), KING, Position(x+2,y), ROOK, -50);
+	addPenalty(WHITE, *table, Position(x,wy), KING, Position(x+2,wy), ROOK, +50);
+      }
+    } // for y
+  } // for x
+
+  // 桂馬と飛車
+  addPenalty(BLACK, *table, Position(1,7), ROOK, Position(2,9), KNIGHT, -70);
+  addPenalty(BLACK, *table, Position(3,7), ROOK, Position(2,9), KNIGHT, -70);
+  addPenalty(BLACK, *table, Position(7,7), ROOK, Position(8,9), KNIGHT, -70);
+  addPenalty(BLACK, *table, Position(9,7), ROOK, Position(8,9), KNIGHT, -70);
+  addPenalty(WHITE, *table, Position(1,3), ROOK, Position(2,1), KNIGHT, +70);
+  addPenalty(WHITE, *table, Position(3,3), ROOK, Position(2,1), KNIGHT, +70);
+  addPenalty(WHITE, *table, Position(7,3), ROOK, Position(8,1), KNIGHT, +70);
+  addPenalty(WHITE, *table, Position(9,3), ROOK, Position(8,1), KNIGHT, +70);
+  // 角道を防ぐ金
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=8; y<=9; ++y) 
+    {
+      const Position bishop(x, y);
+      if (x < 9)
+      {
+	const Position ul(x+1, y-1);
+	addPenalty(BLACK, *table, bishop, BISHOP, ul, GOLD, -65);
+	addPenalty(WHITE, *table, bishop.positionForBlack<WHITE>(), BISHOP, 
+		   ul.positionForBlack<WHITE>(), GOLD, 65);
+      }
+      if (x > 1) 
+      {
+	const Position ur(x-1, y-1);
+	addPenalty(BLACK, *table, bishop, BISHOP, ur, GOLD, -65);
+	addPenalty(WHITE, *table, bishop.positionForBlack<WHITE>(), BISHOP, 
+		   ur.positionForBlack<WHITE>(), GOLD, 65);
+      }
+    }
+  }
+
+  // 隣接する成駒
+  const CArray<Ptype, 6> types = 
+    {{ LANCE, KNIGHT, PPAWN, PLANCE, PKNIGHT, PSILVER }};
+  for (int x1=1; x1<=9; ++x1)
+  {
+    for (int x2=x1; x2<=9; ++x2)
+    {
+      const int xdiff = abs(x1 - x2);
+      if (xdiff > 2)
+	continue;
+      for (int y1=1; y1<=3; ++y1) 
+      {
+	const Position p1(x1,y1);
+	for (int y2=y1; y2<=3; ++y2) 
+	{
+	  if (x1 == x2 && y1 == y2)
+	    continue;
+	  const Position p2(x2,y2);
+	  const int py = (3-std::min(y1, y2))*10; // 3段目のほうがマシに
+	  const int center = std::min(abs(5-x1), abs(5-x2)); // 端を減点
+	  const int p = 0-py-center*15; // y=1:0,-80
+	  if (p == 0)
+	    continue;
+	  for (int t1=0; t1<types.capacity(); ++t1)
+	  {
+	    assert(isPiece(types[t1]));
+	    if (y1 < 3 && types[t1] == KNIGHT)
+	      continue;
+	    if (y1 == 1 && (types[t1] == LANCE || types[t1] == PAWN))
+	      continue;
+	    for (int t2=0; t2<types.capacity(); ++t2)
+	    {
+	      if (y2 < 3 && types[t2] == KNIGHT)
+		continue;
+	      if (y2 == 1 && (types[t2] == LANCE || types[t2] == PAWN))
+		continue;
+	      addPenalty(BLACK, *table, p1, types[t1], p2, types[t2], p);
+	      addPenalty(WHITE, *table, p1.positionForBlack<WHITE>(), types[t1], 
+			 p2.positionForBlack<WHITE>(), types[t2], -p);
+	    }
+	  }
+	}
+      }
+    }
+  }
+
+  // 飛車先の歩を切る
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=5; y<=7; ++y)
+    {
+      const Position pawn(x,y);
+      for (int ry=6; ry<=9; ++ry)
+      {
+	if (y == ry)
+	  continue;
+	const Position rook(x,ry);
+	const int p = -y*10-25;
+	addPenalty(BLACK, *table, rook, ROOK, pawn, PAWN, p);
+	addPenalty(WHITE, *table, rook.positionForBlack<WHITE>(), ROOK, 
+		   pawn.positionForBlack<WHITE>(), PAWN, -p);
+      }
+    }
+  }
+
+  // 自陣の歩
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=8; y<=9; ++y)
+    {
+      const Position pawn(x,y);
+      const Position pawn_white = pawn.positionForBlack<WHITE>();
+#if 0
+      addPenalty(BLACK, *table, pawn, PAWN, pawn, PAWN, -60);
+      addPenalty(WHITE, *table, pawn_white, PAWN, pawn_white, PAWN, 60);
+#endif
+      // 玉に近いとさらに減点
+      for (int kx=1; kx<=9; ++kx)
+      {
+	for (int ky=7; ky<=9; ++ky)
+	{
+	  const Position king(kx,ky);
+	  const Position king_white = king.positionForBlack<WHITE>();
+	  if (king == pawn)
+	    continue;
+	  const int penalty = -(8-abs(kx-x))*10;	// 0-80
+	  if (penalty == 0)
+	    continue;
+	  addPenalty(BLACK, *table, pawn, PAWN, king, KING, penalty);
+	  addPenalty(WHITE, *table, pawn_white, PAWN, king_white, KING, -penalty);
+
+	  // 敵玉の居る筋に対するペナルティ
+	  adjust(*table, pawn, newPtypeO(BLACK,PAWN), 
+		 Position(kx,10-ky), newPtypeO(WHITE,KING), penalty);
+	  adjust(*table, Position(x,10-y), newPtypeO(WHITE,PAWN), 
+		 king, newPtypeO(BLACK,KING), -penalty);
+	}
+      }
+    }
   }
   
   table->writeInBinaryFile(write_pairfilename);

@@ -213,7 +213,7 @@ void QuiescenceSearchTest::testLose()
   PieceEval ev(state);
   const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
   // TODO: まだ必死は認識できない
-  // CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winValue(WHITE), val1);
+  // CPPUNIT_ASSERT_EQUAL(FixedEval::winValue(WHITE), val1);
   // std::cerr << val1 << "\n";
   CPPUNIT_ASSERT(val1 < -1000);
 }
@@ -539,7 +539,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(BLACK, ev, Move(Position(2,3),PAWN,WHITE));
-    CPPUNIT_ASSERT_EQUAL(SearchEvalBase<PieceEval>::winByCheckmate(BLACK), val1);
+    CPPUNIT_ASSERT_EQUAL(FixedEval::winByCheckmate(BLACK), val1);
   }
   {
     // 王手じゃなければ飛車がとれるが，逃げている間に歩をとられる．
@@ -623,7 +623,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 				     Move(Position(5,1),Position(4,1),
 					     PKNIGHT,PTYPE_EMPTY,false,BLACK));
     CPPUNIT_ASSERT(eval::isConsistentValueForNormalState<PieceEval>(val1));
-    CPPUNIT_ASSERT(! SearchEvalBase<PieceEval>::isWinValue(BLACK, val1));
+    CPPUNIT_ASSERT(! FixedEval::isWinValue(BLACK, val1));
   }
 }
 

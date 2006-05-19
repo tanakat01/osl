@@ -63,6 +63,7 @@ namespace osl
 			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
       ~CheckmateSearcher();
       size_t totalNodeCount() const { return total_node_count; }
+      size_t totalNodeLimit() const { return total_node_limit; }
       bool verbose() const { return verbose_destructor; }
       void setVerbose(bool verbose=true) { verbose_destructor = verbose; }
       /**

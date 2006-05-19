@@ -360,13 +360,26 @@ namespace osl
 	return std::min(2,countEffect(player,target));
       }
       /**
-       * 利きの数を数える. 余り速くない．
+       * 利きの数を数える. 
        * targetが盤をはみ出してはいけない
        */
       int countEffect(Player player,Position target) const 
       {
 	assert(target.isOnBoard());
 	return getEffect(target).countEffect(player);
+      }
+      /**
+       * 利きの数を数える. 
+       * targetが盤をはみ出してはいけない
+       * @param pins この駒の利きは数えない
+       */
+      int countEffect(Player player,Position target, PieceMask pins) const 
+      {
+	assert(target.isOnBoard());
+	const NumBitmapEffect effect = getEffect(target);
+	const int all = effect.countEffect(player);
+	pins &= effect;
+	return all - pins.countBit();
       }
     private:
       int countKingEffect(Player P, PieceMask pieces) const 

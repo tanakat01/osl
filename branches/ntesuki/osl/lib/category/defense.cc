@@ -16,6 +16,7 @@ namespace osl
 DEF_CATEGORY_TABLE_IP(PtypePtypeProbTable, AddSupport);
 DEF_CATEGORY_TABLE_IP(PieceValueTable, AntiPromotion);
 DEF_CATEGORY_TABLE_IP(PieceValueTable, AddEffectToLastEffect);
+DEF_CATEGORY_TABLE_IP(PieceValueTable, BlockLong);
   }
 }
 

@@ -74,6 +74,8 @@ namespace osl
     int numRecordAfterFull() const;
 
     bool isVerbose() const;
+    /** lock contention を下げるために分割した大きさ */
+    int divSize() const;
   };
 } // namespace container
   using container::TableFull;
