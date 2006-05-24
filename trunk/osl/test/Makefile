@@ -46,6 +46,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	effect/liberty8.t.o \
 	hash/boardKey.t.o hash/hashKey.t.o \
 	progress/ptypeProgress.t.o progress/effect5x3.t.o \
+	progress/effect5x3d.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
