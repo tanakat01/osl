@@ -45,7 +45,8 @@ namespace osl
     struct QSearchPrivateTraits
     {
       enum { 
-	KnightCaptureDepth = 3, 
+	KnightCaptureDepth = 1, 
+	PawnCaptureDepth = 3, 
 	UtilizePromotedDepth = 5, 
 	AttackPinnedDepth = 6,
       };
@@ -1049,7 +1050,7 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-  if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+  if ((depth() >= QSearchPrivateTraits::PawnCaptureDepth)
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,PAWN,has_record>
@@ -1673,7 +1674,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  if (depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::PawnCaptureDepth)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
