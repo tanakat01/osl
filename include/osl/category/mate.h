@@ -118,6 +118,26 @@ namespace osl
 		piece2.owner() == alt(p));
       }
     };
+
+    /**
+     * 玉は下段に落とせ
+     */
+    struct LureKingToBottom : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "LureKingToBottom"; }
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	Player player = move.player();
+	if ((player == BLACK && move.to().y() == 1) ||
+	    (player == WHITE && move.to().y() == 9))
+	{
+	  return (env.state->hasEffectByPtype<KING>(alt(player), move.to()) &&
+		  env.state->countEffect(alt(player), move.to()) == 1);
+	}
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 
