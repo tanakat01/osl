@@ -69,20 +69,21 @@ namespace osl
 												CL(MoveSaGWithPawn,
 												   CL(LanceAttackKing,
 												      CL(LanceSacrifice,
-													 CL(Escape<KNIGHT>,
-													    CL(Escape<LANCE>,
-													       CL(PawnStopBishopEffect,
-														  CL(PawnOnSilver,
-														     CL(PawnOnLance,
-															CL(Escape<PAWN>,
-															   CL(AntiPromotion,
-															      CL(AnchorPawn,
-																 CL(ForwardPawnWithRookSupport,
-																    CL(DropPieceOnEscapeRoute,
-																       CL(EnteringKing,
-																	  CL(PtypePosition,
-																	     NullCategory
-																	    )))))))))))))))))))))))))))))))))))))))))))))>
+													 CL(KnightAttackYagura,
+													    CL(Escape<KNIGHT>,
+													       CL(Escape<LANCE>,
+														  CL(PawnStopBishopEffect,
+														     CL(PawnOnSilver,
+															CL(PawnOnLance,
+															   CL(Escape<PAWN>,
+															      CL(AntiPromotion,
+																 CL(AnchorPawn,
+																    CL(ForwardPawnWithRookSupport,
+																       CL(DropPieceOnEscapeRoute,
+																	  CL(EnteringKing,
+																	     CL(PtypePosition,
+																		NullCategory
+																	       ))))))))))))))))))))))))))))))))))))))))))))))>
     StandardClassifier_t;
     struct StandardClassifier : public StandardClassifier_t
     {
