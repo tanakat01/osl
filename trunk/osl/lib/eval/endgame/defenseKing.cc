@@ -333,39 +333,6 @@ Table::Table()
   valueOf(Position(2,1), WHITE, Position(2,1), KING) -= pawn_value*3;
   valueOf(Position(3,1), WHITE, Position(3,1), KING) -= pawn_value*2;
 
-  for (int x = 1; x <= 9; x++)
-  {
-    for (int y = 1; y <= 9; y++)
-    {
-      adhoc_adjust(valueOf(Position(1,1), BLACK, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(9,1), BLACK, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(1,1), BLACK, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(9,1), BLACK, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(1,1), BLACK, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(1,1), BLACK, Position(x, y), PBISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,1), BLACK, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,1), BLACK, Position(x, y), PBISHOP), 0.95);
-      for (int ptype = PPAWN; ptype <= PSILVER; ptype++)
-      {
-	adhoc_adjust(valueOf(Position(1, 1), BLACK, Position(x,y),
-			     static_cast<osl::Ptype>(ptype)), 1.05);
-	adhoc_adjust(valueOf(Position(9, 1), BLACK, Position(x,y),
-			     static_cast<osl::Ptype>(ptype)), 1.05);
-	adhoc_adjust(valueOf(Position(1, 9), WHITE, Position(x,y),
-			     static_cast<osl::Ptype>(ptype)), 1.05);
-	adhoc_adjust(valueOf(Position(9, 9), WHITE, Position(x,y),
-			     static_cast<osl::Ptype>(ptype)), 1.05);
-      }
-      adhoc_adjust(valueOf(Position(1,9), WHITE, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(9,9), WHITE, Position(x, y), GOLD), 1.05);
-      adhoc_adjust(valueOf(Position(1,9), WHITE, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(9,9), WHITE, Position(x, y), SILVER), 1.05);
-      adhoc_adjust(valueOf(Position(1,9), WHITE, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(1,9), WHITE, Position(x, y), PBISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,9), WHITE, Position(x, y), BISHOP), 0.95);
-      adhoc_adjust(valueOf(Position(9,9), WHITE, Position(x, y), PBISHOP), 0.95);
-    }
-  }
   adhoc_adjust(valueOf(Position(1,1), BLACK, Position::STAND(), BISHOP), 0.95);
   adhoc_adjust(valueOf(Position(9,1), BLACK, Position::STAND(), BISHOP), 0.95);
   adhoc_adjust(valueOf(Position(1,9), WHITE, Position::STAND(), BISHOP), 0.95);
