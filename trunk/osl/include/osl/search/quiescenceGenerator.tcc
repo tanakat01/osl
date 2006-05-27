@@ -1086,6 +1086,23 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	  moves.push_back(move);
 	}
       }
+      const bool generate_long_lance = has_lance 
+	&& (! state.hasPieceOnStand<PlayerTraits<P>::opponent, PAWN>()
+	    || state.template isPawnMaskSet<PlayerTraits<P>::opponent>(head.x()));
+      if (generate_long_lance) 
+      {
+	for (Position to=Board_Table.nextPosition(P, head, D); 
+	     state.getPieceAt(to).isEmpty(); 
+	     to=Board_Table.nextPosition(P, to, D))
+	{
+	  const int defense = state.countEffect(alt(P), to, pins);
+	  const int attack = state.countEffect(P, to);
+	  if (defense > attack)
+	    continue;
+	  const Move move(to, LANCE, P);
+	  moves.push_back(move);
+	}
+      }
     }
     // knight
     if (! state.getPieceAt(head).isEdge())
