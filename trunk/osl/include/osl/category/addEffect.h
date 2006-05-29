@@ -92,6 +92,23 @@ namespace osl
 			   int *indices);
     };
 
+    /**
+     * 角道を開ける。ただし銀が角の利きに沿って進むのも含む
+     */
+    struct OpenBishop : public StandardProbabilityCategory
+    {
+      static Interpolator<PieceValueTable> probTable;
+      static const char *getName() { return "OpenBishop"; }
+      static bool isInCategory(const CategoryEnv& env,
+			       Move move)
+      {
+	const Player player = move.player();
+	return
+	  (env.state->hasEffectByPtype<BISHOP>(player, move.from()) &&
+	   (move.from().x() >= 3 && move.from().x() <= 7 &&
+	    move.from().y() >= 3 && move.from().y() <= 7));
+      }
+    };
   } // namespace category
 } // namespace osl
 
