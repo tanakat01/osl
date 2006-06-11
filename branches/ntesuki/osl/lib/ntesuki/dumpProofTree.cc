@@ -1,19 +1,33 @@
 /* dumpPdNtesukiTable.cc
  */
 
-#include "osl/ntesuki/dumpPdNtesukiTable.h"
+#include "osl/ntesuki/dumpProofTree.h"
 
 /* =============================================================================
  * 細々とした処理
  */
-osl::ntesuki::DumpPdNtesukiTable::
-DumpPdNtesukiTable(std::ostream& os, PdNtesukiTable const& table,
-		   bool verbose, int lpn)
-  : os(os), table(table), verbose(verbose), large_proof_num(lpn)
+osl::ntesuki::DumpProofTree::
+DumpProofTree(std::ostream& os,
+		   PdNtesukiTable const& table,
+		   bool verbose)
+  : os(os), table(table), verbose(verbose)
 {
+  node_count[0] = 0;
+  node_count[1] = 0;
 }
 
-bool osl::ntesuki::DumpPdNtesukiTable::
+osl::ntesuki::DumpProofTree::
+~DumpProofTree()
+{
+  if (verbose)
+  {
+    std::cerr << "~DumpProofTree\t"
+	      << node_count[0] << "/"
+	      << node_count[1] << "\n";
+  }
+}
+
+bool osl::ntesuki::DumpProofTree::
 check_update_visited(const HashKey& key)
 {
   if (visited_nodes.find(key) != visited_nodes.end())
@@ -26,7 +40,7 @@ check_update_visited(const HashKey& key)
 }
 
 const char *
-osl::ntesuki::DumpPdNtesukiTable::colors[] = 
+osl::ntesuki::DumpProofTree::colors[] = 
   {
     "white",
     "red",
@@ -42,7 +56,7 @@ osl::ntesuki::DumpPdNtesukiTable::colors[] =
   };
 
 void
-osl::ntesuki::DumpPdNtesukiTable::
+osl::ntesuki::DumpProofTree::
 print_node(const HashKey& parent,
 	   const HashKey& key,
 	   const PdNtesukiRecord* record,
@@ -100,24 +114,25 @@ print_node(const HashKey& parent,
  * 攻撃側の処理
  */
 void
-osl::ntesuki::DumpPdNtesukiTable::
-attack (int min_ntesuki,
-	int pass_left,
-	const HashKey& key,
-	const PdNtesukiRecord* record,
-	const NtesukiMove& last_move,
-	int depth_left)
+osl::ntesuki::DumpProofTree::
+attack(int min_ntesuki,
+       int pass_left,
+       const HashKey& key,
+       const PdNtesukiRecord* record,
+       const NtesukiMove& last_move,
+       int depth_left)
 {
   const Player attacker = key.turn();
+
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
-  if (check_update_visited(key)) return;
-
   assert(record);
-  assert(verbose ||
-	 record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
+  assert(record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
 
+  if (check_update_visited(key)) return;
   if (0 == depth_left) return;
+
+  node_count[pass_left]++;
 
   const NtesukiMove* move = record->getBestMoveSlow(attacker, pass_left);
   if (NULL == move) return;
@@ -154,7 +169,7 @@ attack (int min_ntesuki,
  * 防御側のノードの処理
  */
 
-void osl::ntesuki::DumpPdNtesukiTable::
+void osl::ntesuki::DumpProofTree::
 defense(int min_ntesuki,
 	int pass_left,
 	const HashKey& key,
@@ -165,15 +180,15 @@ defense(int min_ntesuki,
   const Player attacker = alt(key.turn());
   assert(pass_left >= 0); 
   assert(pass_left < (int)PdNtesukiRecord::SIZE); 
+  assert(record);
+  assert(record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
+
 
   if (check_update_visited(key)) return;
-
-  assert(record);
-  assert(verbose ||
-	 record->getValueSlow(attacker, pass_left).isCheckmateSuccess());
-
-
   if (0 == depth_left) return;
+
+  node_count[pass_left]++;
+
   if (record->getValueSlow(attacker, pass_left)
       == ProofDisproof::NoEscape()) return;
 
@@ -183,7 +198,6 @@ defense(int min_ntesuki,
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& move = *move_it;
-    if (move.isBySimulation()) continue;
 
     assert (move.isPass() || move.isNormal());
 
@@ -194,48 +208,34 @@ defense(int min_ntesuki,
     }
 
     if (move.isPass()) child_ntesuki--;
+
     if (child_ntesuki == PdNtesukiRecord::SIZE)
     {
-      if (!verbose) continue;
       child_ntesuki = PdNtesukiRecord::SIZE - 1;
     }
 
     const HashKey key_child = key.newHashWithMove(move.getMove());
     const PdNtesukiRecord *record_child = move.getRecord();
 
-    assert(verbose ||
-	   (record_child &&
-	    record_child->getValueSlow(attacker, child_ntesuki).isCheckmateSuccess()));
+    assert(record_child);
+#if 0
+    assert(record_child->getValueSlow(attacker, child_ntesuki)
+	   .isCheckmateSuccess());
+#endif
 
     print_node(key, key_child, record_child, move, child_ntesuki, true);
 
-    if (verbose)
-    {
-      bool next_move = false;
-      for (size_t i = 0; i < PdNtesukiRecord::SIZE; i++)
-      {
-	if (move.isCheckmateSuccessSlow(attacker, i) ||
-	    move.isCheckmateFailSlow(attacker, i))
-	{
-	  next_move = true;
-	  break;
-	}
-      }
-      if (next_move) continue;
-    }
-
-    if (record_child)
-    {
+    if (record_child->getValueSlow(attacker, child_ntesuki)
+	.isCheckmateSuccess())
       attack(min_ntesuki, child_ntesuki, key_child, record_child,
 	     move, depth_left - 1);
-    }
   }//for each moves
 }
 
 /* =============================================================================
  * 外から呼び出される関数
  */
-void osl::ntesuki::DumpPdNtesukiTable::
+void osl::ntesuki::DumpProofTree::
 dump(int min_ntesuki, int depth,
      const HashKey key, bool start_from_attack)
 {
