@@ -1,52 +1,28 @@
-/* dumpPdNtesukiTable.h
+/* dumpProofTree.h
  */
-#ifndef _NTESUKI_DUMP_PDNTESUKI_TABLE_H
-#define _NTESUKI_DUMP_PDNTESUKI_TABLE_H
+#ifndef _NTESUKI_DUMP_PROOF_TREE_H
+#define _NTESUKI_DUMP_PROOF_TREE_H
 #include "pdNtesukiTable.h"
 #include "osl/stl/hash_set.h"
 #include <iostream>
-/*
- * Table の中身を出力するための関数
- *
- *  本来はここらあたりは一つのテンプレートクラスにまとめた上で、
- *  テンプレート引数で table_t や state_t を渡せるようにするべき
- */
 
 namespace osl
 {
-#if 0
   namespace ntesuki
   {
-    typedef std::pair<HashKey, Position> hash_pos;
-  }
-
-  namespace stl
-  {
-    template <typename T> struct hash;
-    template <>
-    struct hash<ntesuki::hash_pos>
-    {
-      unsigned long operator()(const ntesuki::hash_pos& hs) const{
-	return hs.first.getSignature() + hs.second.uintValue();
-      }
-    };
-  }
-#endif
-
-  namespace ntesuki
-  {
-    class DumpPdNtesukiTable
+    class DumpProofTree
     {
       std::ostream& os;
       const PdNtesukiTable& table;
       
       hash_set<HashKey> visited_nodes, printed_nodes;
-
+      unsigned int node_count[2];
       bool verbose;
-      unsigned int large_proof_num;
     public:
-      DumpPdNtesukiTable(std::ostream& os, PdNtesukiTable const& table,
-			 bool verbose, int lpn = 500);
+      DumpProofTree(std::ostream& os,
+		    PdNtesukiTable const& table,
+		    bool verbose);
+      ~DumpProofTree();
       
     private:
       bool
@@ -84,13 +60,15 @@ namespace osl
 	      int depth_left);
 
     public:  
-      void dump(int min_ntesuki, int depth,
-		const HashKey hash_key, bool start_from_attack = true);
+      void dump(int min_ntesuki,
+		int depth,
+		const HashKey hash_key,
+		bool start_from_attack = true);
     };
   }
 }
 
-#endif /* _NTESUKI_DUMP_PDNTESUKI_TABLE_H */
+#endif /* _NTESUKI_DUMP_PROOF_TREE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

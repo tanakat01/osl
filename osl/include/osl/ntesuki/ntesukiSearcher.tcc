@@ -325,7 +325,7 @@ attack(PdNtesukiRecord* record,
    */
   if (iwscheme != PdNtesukiRecord::none && pass_left > 0)
   {
-    const PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
+    PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
     
     if (iwscheme == PdNtesukiRecord::pnbased)
@@ -339,12 +339,26 @@ attack(PdNtesukiRecord* record,
 	PdNtesukiRecord::UnVisitLock unVisitLock(record);
 	
 	TRY_DFPN;      
-	attack<P>(record, NULL, NULL,
-		  proof_limit_child, disproof_limit,
-		  pass_left - 1, distance, gyakuoute_count);
+	result_st = attack<P>(record, NULL, NULL,
+			      proof_limit_child, disproof_limit,
+			      pass_left - 1, distance, gyakuoute_count);
 	
 	CATCH_DFPN;
 	RETURN_ON_STOP ProofDisproof::NoCheckmate();
+
+	result_cur = record->getValueWithPath<attacker>(pass_left, path);
+	if (result_st.disproof() > result_cur.disproof())
+	{
+	  ntesuki_assert(result_cur.isUnknown());
+	  ntesuki_assert(result_st.isUnknown());
+
+	  result_cur = ProofDisproof(result_cur.proof(),
+				     result_st.disproof());
+
+	  record->setResult<attacker>(pass_left, result_cur,
+				      NULL, NULL, false,
+				      NULL, &state);
+	}
       }
     }
     else if (iwscheme == PdNtesukiRecord::strict)
