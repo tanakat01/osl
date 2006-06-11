@@ -1,3 +1,6 @@
+# boost libboost_xxx-gcc-mt がインストールされている場合
+BOOST_POSTFIX = -gcc-mt
+
 # gdb debug 中以外はおすすめ (testの実行が速い)
 CXXOPTFLAGS += -O
 
