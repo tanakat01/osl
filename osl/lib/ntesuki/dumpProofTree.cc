@@ -158,11 +158,8 @@ attack(int min_ntesuki,
     }
   }
   print_node(key, key_child, record_child, *move, child_ntesuki, false);
-  if (child_ntesuki == pass_left)
-  {
-    defense(min_ntesuki, child_ntesuki, key_child, record_child,
-	    *move, depth_left - 1);
-  }
+  defense(min_ntesuki, child_ntesuki, key_child, record_child,
+	  *move, depth_left - 1);
 }
       
 /* =============================================================================
