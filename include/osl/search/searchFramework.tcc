@@ -248,7 +248,7 @@ examineMoves(const char *category_name, const SearchMoveVector& moves,
   assert(Turn == state().getTurn());
   base_t::recorder.newCategory(category_name, curLimit());
 #ifdef OSL_SMP
-  if (moves.size()>1)
+  if (moves.size() > 1 && parallelSearch.numCpus() > 1)
   {
     boost::shared_ptr<SearchMoveVector> shared(new SearchMoveVector(moves));
     return examineMovesPar<Turn,Policy>(shared,0,policy,best_move,max_val);
