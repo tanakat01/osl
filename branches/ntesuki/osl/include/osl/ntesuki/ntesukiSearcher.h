@@ -55,13 +55,19 @@ namespace osl
        */
       /** root node で最大何手すきを調べるのか */
       unsigned int max_pass;
-
-      /** Iterative widening の scheme */
+    public:
+      /* Schemes for searching inversions. */
+      enum ISScheme { no_is = 0,
+		      tonshi_is = 1,
+		      delay_is = 2,
+		      normal_is = 3 };
     private:
+      /** Iterative widening の scheme */
       PdNtesukiRecord::IWScheme iwscheme;
-
-      /** Dual Lambda search をするか */
-      bool dual_lambda;
+      /** Player selection の scheme */
+      PdNtesukiRecord::PSScheme psscheme;
+      /** Inversion searching の scheme */
+      ISScheme isscheme;
 
       /** 詰めろな手に関する cost */
       int tsumero_cost;
@@ -189,8 +195,9 @@ namespace osl
 		      volatile int *stop_flag,
 		      bool verbose,
 		      int maxPass = PdNtesukiRecord::SIZE,
-		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pnbased,
-		      bool dual_lambda = false,
+		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pn_iw,
+		      PdNtesukiRecord::PSScheme psscheme = PdNtesukiRecord::no_ps,
+		      ISScheme isscheme = no_is,
 		      int tsumero_cost = 0,
 		      int tsumero_estimate = 0);
       ~NtesukiSearcher();
@@ -214,6 +221,7 @@ namespace osl
     };
   } //ntesuki
 } //osl
+
 #endif /* _NTESUKI_SEACHER_H */
 // ;;; Local Variables:
 // ;;; mode:c++

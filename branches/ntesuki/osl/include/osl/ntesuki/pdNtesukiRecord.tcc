@@ -982,7 +982,7 @@ getValueAnd(int max_pass_left,
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
 
-  if (iwscheme == pnbased)
+  if (iwscheme == pn_iw)
   {
     unsigned int min_proof = ret.proof();
     for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
