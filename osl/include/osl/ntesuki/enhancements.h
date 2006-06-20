@@ -10,7 +10,7 @@
  * (/ 40960 8) => 5120
  *  cf. 1600 for brinkmate searcher
  */
-//#define READ_ATTACK_BACK_LIMIT 5120
+#define READ_ATTACK_BACK_LIMIT 5120
 //#define ATTACK_BACK_BACK_GIVE_PIECE
 #define DELAY_CHECK_DEFENSE
 #define NO_CHECK_DEFENSE

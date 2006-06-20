@@ -177,8 +177,11 @@ void ProofDisproofPieces::test_proof1tesuki2()
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
-			   &stop_flag, !isShortTest,
-			   2, PdNtesukiRecord::pnbased, 2);
+			   &stop_flag, !isShortTest, 2,
+			   osl::ntesuki::PdNtesukiRecord::pn_iw,
+			   osl::ntesuki::PdNtesukiRecord::no_ps,
+			   osl::ntesuki::NtesukiSearcher::no_is,
+			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -455,7 +458,10 @@ void ProofDisproofPieces::test_proof1tesuki3()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
 			   !isShortTest, 2,
-			   osl::ntesuki::PdNtesukiRecord::pnbased,false, 2);
+			   osl::ntesuki::PdNtesukiRecord::pn_iw,
+			   osl::ntesuki::PdNtesukiRecord::no_ps,
+			   osl::ntesuki::NtesukiSearcher::no_is,
+			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -493,7 +499,10 @@ void ProofDisproofPieces::test_proof1tesuki3()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
 			   !isShortTest,2,
-			    osl::ntesuki::PdNtesukiRecord::pnbased, false, 2);
+			   osl::ntesuki::PdNtesukiRecord::pn_iw,
+			   osl::ntesuki::PdNtesukiRecord::no_ps,
+			   osl::ntesuki::NtesukiSearcher::no_is,
+			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
@@ -530,7 +539,10 @@ void ProofDisproofPieces::test_proof1tesuki3()
     gam(new movegen_t());
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
 			   !isShortTest,2,
-			    osl::ntesuki::PdNtesukiRecord::pnbased, false, 2);
+			   osl::ntesuki::PdNtesukiRecord::pn_iw,
+			   osl::ntesuki::PdNtesukiRecord::no_ps,
+			   osl::ntesuki::NtesukiSearcher::no_is,
+			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);

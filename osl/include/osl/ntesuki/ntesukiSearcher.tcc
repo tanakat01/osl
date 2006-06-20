@@ -323,12 +323,12 @@ attack(PdNtesukiRecord* record,
 
   /* n が少ないときの結果を参照
    */
-  if (iwscheme != PdNtesukiRecord::none && pass_left > 0)
+  if (iwscheme != PdNtesukiRecord::no_iw && pass_left > 0)
   {
     PdNtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
     PdNtesukiResult result_st = record->getValueWithPath<attacker>(pass_left - 1, path);
     
-    if (iwscheme == PdNtesukiRecord::pnbased)
+    if (iwscheme == PdNtesukiRecord::pn_iw)
     {
       if (result_st.proof() < proof_limit &&
 	  result_st.disproof() < disproof_limit &&
@@ -361,7 +361,7 @@ attack(PdNtesukiRecord* record,
 	}
       }
     }
-    else if (iwscheme == PdNtesukiRecord::strict)
+    else if (iwscheme == PdNtesukiRecord::strict_iw)
     {
       /* 少ないλが確定するまで，そちらをサーチ.
        */
@@ -540,7 +540,7 @@ attack(PdNtesukiRecord* record,
 
 	const PathEncoding path_child(path, move.getMove());
 	const PdNtesukiResult result_child =
-	  record_child->getValueOr<attacker>(pass_left, path_child, dual_lambda);
+	  record_child->getValueOr<attacker>(pass_left, path_child, psscheme);
 	proof = result_child.proof();
 	disproof = result_child.disproof();
 
@@ -946,9 +946,9 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proof_limit    < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, dual_lambda).proof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, psscheme).proof()
 		  < proof_limit);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, dual_lambda).disproof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, psscheme).disproof()
 		  < disproof_limit);
 
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
@@ -968,7 +968,7 @@ defense(PdNtesukiRecord* record,
   record->distance = distance < record->distance ?
     distance : record->distance;
 
-  if (dual_lambda && pass_left > 0)
+  if (psscheme && pass_left > 0)
   {
     const PdNtesukiResult result_defender =
       record->getValueWithPath<defender>(pass_left - 1, path);
@@ -1051,13 +1051,17 @@ defense(PdNtesukiRecord* record,
 #ifdef DELAY_INTERPOSE
   bool read_interpose = record->readInterpose(pass_left);
 #endif
-#ifdef DELAY_CHECK_DEFENSE
-  bool read_check_defense = record->readCheckDefense(pass_left);
-#endif
+
 #ifdef DELAY_NON_PASS
   bool read_non_pass = record->isNtesuki<attacker>(pass_left);
   if (under_attack) ntesuki_assert(read_non_pass);
 #endif
+
+  bool read_check_defense = record->readCheckDefense(pass_left);
+  if (isscheme == normal_is)
+  {
+    read_check_defense = true;
+  }
   bool use_old = false;
 
 #ifdef SIMULATE_SIBLINGS_SUCCESS
@@ -1094,14 +1098,12 @@ defense(PdNtesukiRecord* record,
 #ifdef DELAY_INTERPOSE
       if (move.isInterpose() && !read_interpose) continue;
 #endif
-#ifdef DELAY_CHECK_DEFENSE
       if (move.isCheck() &&
 	  !under_attack &&
 	  !read_check_defense)
       {
 	continue;
       }
-#endif
 
       unsigned int proof = move.h_proof;
       unsigned int disproof = move.h_disproof;
@@ -1259,76 +1261,77 @@ defense(PdNtesukiRecord* record,
       }
 #endif
 
-#ifdef DELAY_CHECK_DEFENSE
-# ifdef NO_CHECK_DEFENSE
-
-#  ifdef GYAKUOUTE_LIMIT
-      if (read_check_defense == false &&
-	  gyakuoute_count < GYAKUOUTE_LIMIT)
+      /* Handling inversions.
+       *  - isscheme = tonshi -> 
+       *  - isscheme = delay  -> 
+       */
+      if (isscheme == no_is)
       {
-	read_check_defense = true;
-	record->setReadCheckDefense(pass_left);
-	continue;
+	ntesuki_assert(read_check_defense == false);
       }
-#  endif
-
-#  ifdef READ_ATTACK_BACK_LIMIT
-      if (!under_attack &&
-	  pass_left > 0)
+      else if (isscheme == tonshi_is)
       {
-	PdNtesukiResult result_defender =
-	  record->getValueWithPath<defender>(pass_left - 1, path);
-	if (!result_defender.isFinal())
+	if (pass_left > 0)
 	{
-	  /* to make sure not to come back here
-	   */
-	  record->setResult<attacker>(pass_left, ProofDisproof::Bottom(),
-				      NULL, NULL, false,
-				      NULL, &state);
-	  const unsigned int read_node_limit_orig = read_node_limit;
-	  int ratio = 1;
-
-	  if ((distance / 2) == 0)
-	    ratio = 8;
-	  else if ((distance / 2) == 1)
-	    ratio = 2;
-
-	  read_node_limit = node_count + READ_ATTACK_BACK_LIMIT * ratio;
-
-	  PdNtesukiRecord::UnVisitLock unVisitLock(record);
-	  TRY_DFPN;
-	  result_defender = attack<P>(record, NULL, NULL,
-				      INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
-				      pass_left - 1, distance, 0);
-	  CATCH_DFPN;
-
-	  if (result_defender.isCheckmateSuccess())
+	  PdNtesukiResult result_defender =
+	    record->getValueWithPath<defender>(pass_left - 1, path);
+	  if (!result_defender.isFinal())
 	  {
-	    ++attack_back_count;
+	    /* to make sure not to come back here
+	     */
+	    record->setResult<attacker>(pass_left, ProofDisproof::Bottom(),
+					NULL, NULL, false,
+					NULL, &state);
+	    const unsigned int read_node_limit_orig = read_node_limit;
+	    int ratio = 1;
+	    
+	    if ((distance / 2) == 0)
+	      ratio = 8;
+	    else if ((distance / 2) == 1)
+	      ratio = 2;
+	    
+	    read_node_limit = node_count + READ_ATTACK_BACK_LIMIT * ratio;
+	    
+	    PdNtesukiRecord::UnVisitLock unVisitLock(record);
+	    TRY_DFPN;
+	    result_defender = attack<P>(record, NULL, NULL,
+					INITIAL_PROOF_LIMIT, INITIAL_PROOF_LIMIT,
+					pass_left - 1, distance, 0);
+	    CATCH_DFPN;
+	    
+	    if (result_defender.isCheckmateSuccess())
+	    {
+	      ++attack_back_count;
+	    }
+	    
+	    read_node_limit = read_node_limit_orig;
+	    RETURN_ON_STOP ProofDisproof::NoCheckmate();
 	  }
-
-	  read_node_limit = read_node_limit_orig;
-	  RETURN_ON_STOP ProofDisproof::NoCheckmate();
-	}
-
-	result_defender = record->getValueWithPath<attacker>(pass_left, path);
-
-	if (result_defender.isFinal())
-	{
-	  RETURN (result_defender);
+	  
+	  result_defender = record->getValueWithPath<attacker>(pass_left, path);
+	  
+	  if (result_defender.isFinal())
+	  {
+	    RETURN (result_defender);
+	  }
 	}
       }
-#  endif
-
-# else
-      if (read_check_defense == false)
+      else if (isscheme == delay_is)
       {
-	read_check_defense = true;
-	record->setReadCheckDefense(pass_left);
-	continue;
+	if (read_check_defense == false)
+	{
+	  read_check_defense = true;
+	  record->setReadCheckDefense(pass_left);
+	  continue;
+	}
       }
-# endif
-#endif
+      else
+      {
+	ntesuki_assert(isscheme == normal_is);
+	ntesuki_assert(read_check_defense == true);
+      }
+      /* Handling inversions ends. */
+      
       TRY_DFPN;
       record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
 				  NULL, NULL, false,

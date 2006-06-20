@@ -11,7 +11,8 @@ NtesukiSearcher(State& state,
 		bool verbose,
 		int max_pass,
 		PdNtesukiRecord::IWScheme iwscheme,
-		bool dual_lambda,
+		PdNtesukiRecord::PSScheme psscheme,
+		ISScheme isscheme,
 		int tsumero_cost,
 		int tsumero_estimate)
   : state(state),
@@ -25,7 +26,8 @@ NtesukiSearcher(State& state,
     /* control on search */
     max_pass(max_pass),
     iwscheme(iwscheme),
-    dual_lambda(dual_lambda),
+    psscheme(psscheme),
+    isscheme(isscheme),
     tsumero_cost(tsumero_cost),
     tsumero_estimate(tsumero_estimate),
     /* statistical information */
@@ -52,7 +54,8 @@ NtesukiSearcher(State& state,
   {
     std::cerr << "NtesukiSearcher \n"
 	      << "IWScheme:\t" << iwscheme << "\n"
-	      << "Dual Lambda:\t" << dual_lambda << "\n"
+	      << "PSScheme:\t" << psscheme << "\n"
+	      << "ISScheme:\t" << isscheme << "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
 	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
       ;
