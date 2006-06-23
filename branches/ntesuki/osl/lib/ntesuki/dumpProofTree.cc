@@ -213,12 +213,14 @@ defense(int min_ntesuki,
 
     const HashKey key_child = key.newHashWithMove(move.getMove());
     const PdNtesukiRecord *record_child = move.getRecord();
-
-    assert(record_child);
-#if 0
-    assert(record_child->getValueSlow(attacker, child_ntesuki)
-	   .isCheckmateSuccess());
-#endif
+    
+    if (!record_child)
+    {
+      /* In serveral cases, this move might not be searched.
+       *  e.g.this is a check move and no inversions are searched
+       */
+      continue;
+    }
 
     print_node(key, key_child, record_child, move, child_ntesuki, true);
 
