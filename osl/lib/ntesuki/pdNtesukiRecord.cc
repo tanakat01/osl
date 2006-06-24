@@ -4,6 +4,10 @@
 #include <iostream>
 #include <algorithm>
 
+
+unsigned int osl::ntesuki::PdNtesukiRecord::
+fixed_search_depth = 0;
+
 /* constructor
  */
 osl::ntesuki::PdNtesukiRecord::

@@ -126,15 +126,15 @@ attack(const PdNtesukiRecord* record_orig,
 
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
-#ifdef NTESUKI_USE_FIXED_CHECKMATE
-  if (!EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(NTESUKI_USE_FIXED_CHECKMATE,
+
+  if (PdNtesukiRecord::fixed_search_depth &&
+      !EffectUtil::isKingInCheck(P, state) &&
+      fixed_searcher.hasCheckmateMove<P>(PdNtesukiRecord::fixed_search_depth,
 					 check_move).isCheckmateSuccess())
   {
     /* Immediate Checkmate */
     return true;
   }
-#endif
 
   /* Simulation 元が immediate checkmate ならこの先は simulate できない */
   const NtesukiMove* best_move_orig = record_orig->getBestMove<attacker>(pass_left);
