@@ -267,6 +267,27 @@ namespace osl
     setPDPieces<WHITE>(int pass_left,
 		       const PieceStand p);
 
+#ifdef GHI_WORKAROUND
+    template
+    bool PdNtesukiRecord::
+    isLoopWithPath<BLACK>(int pass_left,
+			  const PathEncoding& path) const;
+    template
+    bool PdNtesukiRecord::
+    isLoopWithPath<WHITE>(int pass_left,
+			  const PathEncoding& path) const;
+
+    template
+    void  PdNtesukiRecord::
+    setLoopWithPath<BLACK>(int pass_left,
+			   const PathEncoding& path);
+
+    template
+    void  PdNtesukiRecord::
+    setLoopWithPath<WHITE>(int pass_left,
+			   const PathEncoding& path);
+
+#endif
     template
     const NtesukiMoveList& PdNtesukiRecord::
     movesForSimulation<BLACK>(int pass_left) const;
@@ -285,19 +306,23 @@ namespace osl
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<BLACK>(int max_pass_left, const PathEncoding path, bool dual_lambda) const;
+    getValueOr<BLACK>(int max_pass_left, const PathEncoding path,
+		      IWScheme iwscheme) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueOr<WHITE>(int max_pass_left, const PathEncoding pat, bool dual_lambda) const;
+    getValueOr<WHITE>(int max_pass_left, const PathEncoding pat,
+		      IWScheme iwscheme) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueAnd<BLACK>(int max_pass_left, const PathEncoding pat, IWScheme iwscheme) const;
+    getValueAnd<BLACK>(int max_pass_left, const PathEncoding pat,
+		       IWScheme iwscheme, bool dual_lambda) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
-    getValueAnd<WHITE>(int max_pass_left, const PathEncoding pat, IWScheme iwscheme) const;
+    getValueAnd<WHITE>(int max_pass_left, const PathEncoding pat,
+		       IWScheme iwscheme, bool dual_lambda) const;
 
 
     std::ostream&

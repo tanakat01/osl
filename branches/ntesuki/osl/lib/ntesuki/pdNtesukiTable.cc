@@ -30,19 +30,6 @@ isVerbose() const
   return verbose;
 }
 
-void osl::ntesuki::PdNtesukiTable::
-loopSetPath(PathEncoding const& path, int passLeft)
-{
-  loopPathSet[passLeft].insert(path);
-}
-
-bool osl::ntesuki::PdNtesukiTable::
-loopFindPath(PathEncoding const& path, int passLeft) const
-{
-  PathSet::const_iterator phit = loopPathSet[passLeft].find(path);
-  return (phit != loopPathSet[passLeft].end());
-}
-
 using namespace osl;
 using namespace osl::ntesuki;
 using namespace osl::hash;
@@ -117,7 +104,7 @@ checkAttackProof(const osl::ntesuki::PdNtesukiTable* table,
       (!record_child || 
        !(record_child->getValue<attacker>(pass_left).isCheckmateSuccess())))
   {
-    std::cerr << "checkAttackProof : record_child\n";
+    std::cerr << "checkAttackProof : record_child\n" << state;
     dump_error(key, record, key_child, record_child, *m, pass_left);
     return false;
   }

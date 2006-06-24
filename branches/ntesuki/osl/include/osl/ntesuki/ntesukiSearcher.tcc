@@ -305,12 +305,22 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
   ++node_count;
+  if (node_count > read_node_limit - 100)
+  {
+    std::cerr << "A d=" << distance
+	      << " p=" << P
+	      << " l=" << pass_left
+	      << "\n"
+	      << proof_limit << "/" << disproof_limit << "\n"
+	      << *record
+	      << "\n";
+  }
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
-  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path, iwscheme).proof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, iwscheme).proof()
 		  < proof_limit);
-  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path, iwscheme).disproof()
+  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, iwscheme).disproof()
 		  < disproof_limit);
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
   ntesuki_assert(table.isConsistent<attacker>(record, state));
@@ -540,7 +550,8 @@ attack(PdNtesukiRecord* record,
 
 	const PathEncoding path_child(path, move.getMove());
 	const PdNtesukiResult result_child =
-	  record_child->getValueOr<attacker>(pass_left, path_child, psscheme);
+	  record_child->getValueAnd<attacker>(pass_left, path_child,
+					      iwscheme, psscheme);
 	proof = result_child.proof();
 	disproof = result_child.disproof();
 
@@ -664,7 +675,7 @@ attack(PdNtesukiRecord* record,
       else if (loop) /* ループがあった */
       {
 #ifdef GHI_WORKAROUND
-	record->loop_path_list[pass_left].push_front(path);
+	record->setLoopWithPath<attacker>(pass_left, path);
 	TRY_DFPN;
 	record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
 	CATCH_DFPN;
@@ -946,9 +957,11 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(P == state.getTurn());
   ntesuki_assert(proof_limit    < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, psscheme).proof()
+  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path,
+						iwscheme, psscheme).proof()
 		  < proof_limit);
-  ntesuki_assert (record->getValueOr<attacker>(pass_left, path, psscheme).disproof()
+  ntesuki_assert (record->getValueAnd<attacker>(pass_left, path,
+						iwscheme, psscheme).disproof()
 		  < disproof_limit);
 
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
@@ -957,6 +970,16 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(!EffectUtil::isKingInCheck(attacker, state));
 
   ++node_count;
+  if (node_count > read_node_limit - 100)
+  {
+    std::cerr << "D d=" << distance
+	      << " p=" << P
+	      << " l=" << pass_left
+	      << "\n"
+	      << proof_limit << "/" << disproof_limit << "\n"
+	      << *record
+	      << "\n";
+  }
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
 
   ntesuki_assert(record);
@@ -973,6 +996,10 @@ defense(PdNtesukiRecord* record,
     const PdNtesukiResult result_defender =
       record->getValueWithPath<defender>(pass_left - 1, path);
 
+    if (node_count > read_node_limit - 100)
+    {
+      std::cerr << "dd " << result_defender << "\n";
+    }
     if (result_defender.proof() < disproof_limit &&
 	result_defender.disproof() < proof_limit)
     {
@@ -1115,13 +1142,15 @@ defense(PdNtesukiRecord* record,
 	if (move.isPass()) --pass_left_child;
 	const PathEncoding path_child(path, move.getMove());
 	const PdNtesukiResult result_child =
-	  record_child->getValueAnd<attacker>(pass_left_child, path_child, iwscheme);
+	  record_child->getValueOr<attacker>(pass_left_child, path_child,
+					     iwscheme);
 	
 	if (record_child->isVisited())
 	{
 	  /* ループ発見 */
 #ifdef GHI_WORKAROUND
-	  record->loop_path_list[pass_left].push_front(path);
+	  record->setLoopWithPath<attacker>(pass_left, path);
+	  assert(record->isLoopWithPath<attacker>(pass_left, path));
 	  TRY_DFPN;
 	  record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
 	  CATCH_DFPN;
@@ -1132,6 +1161,7 @@ defense(PdNtesukiRecord* record,
 				      &move, NULL, false);
 	  CATCH_DFPN;
 #endif
+	  PdNtesukiResult val = ProofDisproof::LoopDetection();
 	  RETURN (ProofDisproof::LoopDetection());
 	}
 
@@ -1162,7 +1192,7 @@ defense(PdNtesukiRecord* record,
 #ifdef GHI_WORKAROUND
 	  if (result_child == ProofDisproof::LoopDetection())
 	  {
-	    record->loop_path_list[pass_left].push_front(path);
+	    record->setLoopWithPath<attacker>(pass_left, path);
 	    TRY_DFPN;
 	    record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
 	    CATCH_DFPN;
@@ -1416,7 +1446,7 @@ defense(PdNtesukiRecord* record,
 #ifdef GHI_WORKAROUND
       if (result_child == ProofDisproof::LoopDetection())
       {
-	record->loop_path_list[pass_left].push_front(path);
+	record->setLoopWithPath<attacker>(pass_left, path);
 	TRY_DFPN;
 	record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
 	CATCH_DFPN;
