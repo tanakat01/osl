@@ -249,7 +249,7 @@ attackForDisproof(PdNtesukiRecord* record,
 #ifdef GHI_WORKAROUND
   if (has_loop)
   {
-    record->loop_path_list[pass_left].push_front(path);
+    record->setLoopWithPath<attacker>(pass_left, path);
     result = ProofDisproof::LoopDetection();
     TRY_DFPN;
     record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
@@ -384,7 +384,7 @@ defenseForDisproof(PdNtesukiRecord* record,
     NtesukiMove* move = record->moves.add(*best_move);
     move->setRecord(record_child);
 #ifdef GHI_WORKAROUND
-    record->loop_path_list[pass_left].push_front(path);
+    record->setLoopWithPath<attacker>(pass_left, path);
     TRY_DFPN;
     record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
     CATCH_DFPN;
@@ -434,7 +434,7 @@ defenseForDisproof(PdNtesukiRecord* record,
     TRY_DFPN;
     NtesukiMove* move = record->moves.add(*best_move);
     move->setRecord(record_child);
-    record->loop_path_list[pass_left].push_front(path);
+    record->setLoopWithPath<attacker>(pass_left, path);
     record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
     CATCH_DFPN;
     RETURN;

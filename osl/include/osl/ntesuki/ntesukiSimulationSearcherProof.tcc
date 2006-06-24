@@ -379,10 +379,10 @@ defenseForProof(PdNtesukiRecord* record,
     {
       result = ProofDisproof::LoopDetection();
 #ifdef GHI_WORKAROUND
-    record->loop_path_list[pass_left].push_front(path);
-    TRY_DFPN;
-    record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
-    CATCH_DFPN;
+      record->setLoopWithPath<attacker>(pass_left, path);
+      TRY_DFPN;
+      record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
+      CATCH_DFPN;
 #else
     TRY_DFPN;
     record->setResult<attacker>(pass_left, result, &move, NULL, true);

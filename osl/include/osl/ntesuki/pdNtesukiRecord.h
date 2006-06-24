@@ -57,11 +57,6 @@ namespace osl
       /** 盤面・手番が同じで，持駒だけ違う局面のリスト */
       RecordList *same_board_list;
 
-#ifdef GHI_WORKAROUND
-      /** 同一の局面で，Loop になっているものの Path */
-      PathEncodingList loop_path_list[SIZE];
-#endif
-
       /** この局面の手 */
       NtesukiMoveList moves;
 
@@ -147,8 +142,8 @@ namespace osl
       /** このノードの PdNtesukiResult の値を調べる */
       template <Player P> const PdNtesukiResult getValue(int i) const;
       template <Player P> const PdNtesukiResult getValueWithPath(int i, const PathEncoding path) const;
-      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path, bool dual_lambda) const;
-      template <Player P> const PdNtesukiResult getValueAnd(int i, const PathEncoding path, IWScheme iwscheme) const;
+      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path, IWScheme iwscheme) const;
+      template <Player P> const PdNtesukiResult getValueAnd(int i, const PathEncoding path, IWScheme iwscheme, bool dual_lambda) const;
       const PdNtesukiResult getValueSlow(const Player player, int i) const;
       const PdNtesukiResult getValueOfTurn(int i) const;
       const PdNtesukiResult valueBeforeFinal() const;
@@ -233,16 +228,35 @@ namespace osl
 	read_check_defense[pass_left] = true;
       }
 
+#ifdef GHI_WORKAROUND
+      /**
+       * この path で loop になるか．
+       */
+      template <Player P> bool
+      isLoopWithPath(int pass_left,
+		     const PathEncoding& path) const;
+
+      template <Player P> void
+      setLoopWithPath(int pass_left,
+		      const PathEncoding& path);
+
+      template <Player P> bool
+      hasLoop(int pass_left) const
+      {
+	return !loop_path_list<P>()[pass_left].empty();
+      }
+#endif
+
       /**
        * 最初に訪ずれたとき，手生成等を行う.
        */
-      template <osl::Player P>
+      template <Player P>
       bool needMoveGeneration() const
       {
 	return moves.empty();
       }
 
-      template <osl::Player P> void
+      template <Player P> void
       setUpAttackNode(NumEffectState& state,
 		      NtesukiMoveGenerator *mg,
 		      bool generate_move = true);
@@ -263,10 +277,16 @@ namespace osl
       typedef CArray<short, SIZE - 1> nodesread_t;
       typedef CArray<PieceStand, SIZE> pdpieces_t;
       typedef CArray<bool, SIZE> flags_t;
+      typedef CArray<PathEncodingList, SIZE> pell_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       records_t dominator_black, dominator_white;
       pdpieces_t pd_pieces_black, pd_pieces_white;
+#ifdef GHI_WORKAROUND
+      /** 同一の局面で，Loop になっているものの Path */
+      pell_t loop_path_list_black, loop_path_list_white;
+#endif
+
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
 
@@ -406,6 +426,22 @@ namespace osl
 	  return propagated_oracle_black;
 	else
 	  return propagated_oracle_white;
+      }
+
+      template <Player P> pell_t& loop_path_list()
+      {
+	if (P == BLACK)
+	  return loop_path_list_black;
+	else
+	  return loop_path_list_white;
+      }
+
+      template <Player P> const pell_t& loop_path_list() const
+      {
+	if (P == BLACK)
+	  return loop_path_list_black;
+	else
+	  return loop_path_list_white;
       }
 
       template <Player P> void

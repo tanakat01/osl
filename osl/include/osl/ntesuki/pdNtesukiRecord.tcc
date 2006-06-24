@@ -886,13 +886,13 @@ movesForSimulation(int pass_left) const
 }
 
 #ifdef GHI_WORKAROUND
-static bool
-is_registered_loop(const osl::ntesuki::PdNtesukiRecord* record,
-		   const osl::PathEncoding& path,
-		   int pass_left)
+template <osl::Player P>
+bool osl::ntesuki::PdNtesukiRecord::
+isLoopWithPath(int pass_left,
+	       const PathEncoding& path) const
 {
   typedef osl::ntesuki::PathEncodingList list_t;
-  const list_t& list = record->loop_path_list[pass_left];
+  const list_t& list = loop_path_list<P>()[pass_left];
   for (list_t::const_iterator it = list.begin(); it != list.end(); it++)
   {
     if (*it == path)
@@ -901,6 +901,16 @@ is_registered_loop(const osl::ntesuki::PdNtesukiRecord* record,
     }
   }
   return false;
+}
+
+template <osl::Player P>
+void  osl::ntesuki::PdNtesukiRecord::
+setLoopWithPath(int pass_left,
+		const PathEncoding& path)
+{
+  typedef osl::ntesuki::PathEncodingList list_t;
+  list_t& list = loop_path_list<P>()[pass_left];
+  list.push_front(path);
 }
 #endif
 
@@ -920,7 +930,7 @@ getValueWithPath(int i,
 {
   if (values<P>()[i].isFinal()) return values<P>()[i];
 #ifdef GHI_WORKAROUND
-  if (is_registered_loop(this, path, i))
+  if (isLoopWithPath<P>(i, path))
   {
     return ProofDisproof::LoopDetection();
   }
@@ -934,47 +944,11 @@ const osl::ntesuki::PdNtesukiResult
 osl::ntesuki::PdNtesukiRecord::
 getValueOr(int max_pass_left,
 	   const PathEncoding path,
-	   bool dual_lambda) const
+	   IWScheme iwscheme) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
 #ifdef GHI_WORKAROUND
-  if (is_registered_loop(this, path, max_pass_left))
-  {
-    return ProofDisproof::LoopDetection();
-  }
-#endif
-
-  PdNtesukiResult ret = values<P>()[max_pass_left];
-  if (dual_lambda)
-  {
-    /* max_pass_left - 1 まで敵の PN を見て，
-     * こちらの DN より小さかったら先に読む.
-     */
-    for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
-    {
-      const Player O = PlayerTraits<P>::opponent;
-      const PdNtesukiResult result_opponent = values<O>()[pass_left];
-      if (!result_opponent.isFinal() &&
-	  result_opponent.disproof() < ret.proof())
-      {
-	ret = ProofDisproof(result_opponent.disproof(),
-			    result_opponent.proof());
-      }
-    }
-  }
-  return  ret;
-}
-
-template <osl::Player P>
-const osl::ntesuki::PdNtesukiResult
-osl::ntesuki::PdNtesukiRecord::
-getValueAnd(int max_pass_left,
-	    const PathEncoding path,
-	    IWScheme iwscheme) const
-{
-  if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
-#ifdef GHI_WORKAROUND
-  if (is_registered_loop(this, path, max_pass_left))
+  if (isLoopWithPath<P>(max_pass_left, path))
   {
     return ProofDisproof::LoopDetection();
   }
@@ -987,10 +961,49 @@ getValueAnd(int max_pass_left,
     unsigned int min_proof = ret.proof();
     for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
     {
+#ifdef GHI_WORKAROUND
+      if (isLoopWithPath<P>(pass_left, path)) continue;
+#endif
       const PdNtesukiResult result = values<P>()[pass_left];
       min_proof = std::min(min_proof, ret.proof());
     }
     ret = PdNtesukiResult(min_proof, ret.disproof());
+  }
+  return  ret;
+}
+
+template <osl::Player P>
+const osl::ntesuki::PdNtesukiResult
+osl::ntesuki::PdNtesukiRecord::
+getValueAnd(int max_pass_left,
+	    const PathEncoding path,
+	    IWScheme iwscheme,
+	    bool dual_lambda) const
+{
+  if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
+#ifdef GHI_WORKAROUND
+  if (isLoopWithPath<P>(max_pass_left, path))
+  {
+    return ProofDisproof::LoopDetection();
+  }
+#endif
+
+  PdNtesukiResult ret = values<P>()[max_pass_left];
+  if (dual_lambda && max_pass_left != 0)
+  {
+    /* max_pass_left - 1 まで敵の PN を見て，
+     * こちらの DN より小さかったら先に読む.
+     */
+    const Player O = PlayerTraits<P>::opponent;
+    const PdNtesukiResult result_opponent = getValueOr<O>(max_pass_left - 1,
+							  path,
+							  iwscheme);
+    if (!result_opponent.isFinal() &&
+	result_opponent.disproof() < ret.proof())
+    {
+      ret = ProofDisproof(result_opponent.disproof(),
+			  result_opponent.proof());
+    }
   }
   return  ret;
 }

@@ -145,10 +145,6 @@ namespace osl
 	}
       };
       typedef hash_set<PathEncoding, HashPathEncoding> PathSet;
-      /**
-       * Loop になったときの PATH をしまっておくための Set
-       */
-      CArray<PathSet, record_t::SIZE> loopPathSet;
 
       /**
        * @param capacity 表に保持する最大局面
@@ -273,10 +269,9 @@ namespace osl
 
       bool isVerbose() const;
 
-      void loopSetPath(PathEncoding const& path, int passLeft);
-      bool loopFindPath(PathEncoding const& path, int passLeft) const;
       template <Player attacker>
-      bool isConsistent(const PdNtesukiRecord *record, const NumEffectState& state) const;
+      bool isConsistent(const PdNtesukiRecord *record,
+			const NumEffectState& state) const;
     };
   } //ntesuki
 }// osl

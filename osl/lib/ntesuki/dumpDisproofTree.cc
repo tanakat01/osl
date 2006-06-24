@@ -94,15 +94,23 @@ print_node(const HashKey& parent,
   {
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; i++)
     {
-      if (record->loop_path_list[i].empty())
+      os << i << "  ";
+      if (record->hasLoop<BLACK>(i))
       {
-	os << i << "  "
-	   << record->getValueSlow(BLACK, i) << " "
-	   << record->getValueSlow(WHITE, i) << "\\n";
+	os << "Loop ";
       }
       else
       {
-	os << i << "  Loop Loop\\n";
+	os << record->getValueSlow(BLACK, i) << " ";
+      }
+
+      if (record->hasLoop<WHITE>(i))
+      {
+	os << "Loop\\n";
+      }
+      else
+      {
+	os << record->getValueSlow(WHITE, i) << "\\n";
       }
     }
   }
@@ -198,7 +206,7 @@ defense(int min_ntesuki,
       const PdNtesukiRecord *record_child = move_it->getRecord();
       if (!record_child) continue;
 
-      if (!record_child->loop_path_list[pass_left].empty())
+      if (record_child->hasLoop<BLACK>(pass_left))
       {
 	move = *move_it;
 	break;
