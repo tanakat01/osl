@@ -32,7 +32,6 @@
 #define DELAY_INTERPOSE
 #define DELAY_NOPROMOTE
 #define PAWN_CHECKMATE_SENSITIVE
-//#define NTESUKI_USE_FIXED_CHECKMATE 5
 
 
 /* constraints

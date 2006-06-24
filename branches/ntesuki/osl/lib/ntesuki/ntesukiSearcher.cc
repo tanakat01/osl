@@ -56,6 +56,7 @@ NtesukiSearcher(State& state,
 	      << "IWScheme:\t" << iwscheme << "\n"
 	      << "PSScheme:\t" << psscheme << "\n"
 	      << "ISScheme:\t" << isscheme << "\n"
+	      << "Fixed:\t" << PdNtesukiRecord::fixed_search_depth<< "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
 	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
       ;

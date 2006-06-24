@@ -39,6 +39,8 @@ namespace osl
       enum IWScheme { no_iw = 0, strict_iw = 1, pn_iw = 2 };
       enum PSScheme { no_ps = 0, pn_ps = 1 };
 
+      static unsigned int fixed_search_depth;
+
       /* Visit Lock
        */
       class VisitLock;

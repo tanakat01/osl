@@ -150,11 +150,11 @@ setUpAttackNode(NumEffectState& state,
   FixedDepthSearcher fixed_searcher(state);
   PieceStand proof_pieces;
 
-#ifdef NTESUKI_USE_FIXED_CHECKMATE
   if (!EffectUtil::isKingInCheck(P, state) &&
-      !by_fixed<P>())
+      !by_fixed<P>() &&
+      fixed_search_depth)
   {
-    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(NTESUKI_USE_FIXED_CHECKMATE,
+    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(fixed_search_depth,
 									 check_move, proof_pieces);
     if (result_fixed.isCheckmateSuccess())
     {
@@ -192,7 +192,6 @@ setUpAttackNode(NumEffectState& state,
       by_fixed<P>() = true;
     }
   }
-#endif
   
   if (!generate_move) return;
 
@@ -255,15 +254,15 @@ setUpDefenseNode(NumEffectState& state,
 
   ntesuki_assert(moves.empty());
   //first see if we have an immediate checmate
-#ifdef NTESUKI_USE_FIXED_CHECKMATE
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
   PieceStand proof_pieces;
 
   if (!EffectUtil::isKingInCheck(P, state) &&
-      !by_fixed<P>())
+      !by_fixed<P>() &&
+      fixed_search_depth)
   {
-    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(NTESUKI_USE_FIXED_CHECKMATE,
+    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(fixed_search_depth,
 									 check_move, proof_pieces);
     if (result_fixed.isCheckmateSuccess())
     {
@@ -295,7 +294,6 @@ setUpDefenseNode(NumEffectState& state,
 		   NULL, NULL, false);
     }
   }
-#endif
 
   /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
    */
