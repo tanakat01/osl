@@ -997,10 +997,10 @@ getValueAnd(int max_pass_left,
 							  path,
 							  iwscheme);
     if (!result_opponent.isFinal() &&
-	result_opponent.disproof() < ret.proof())
+	result_opponent.proof() + inversion_cost < ret.disproof())
     {
-      ret = ProofDisproof(result_opponent.disproof(),
-			  result_opponent.proof());
+      ret = ProofDisproof(result_opponent.disproof(), //本来は ret.proof()
+			  result_opponent.proof() + inversion_cost);
     }
   }
   return  ret;

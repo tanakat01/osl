@@ -8,6 +8,9 @@
 unsigned int osl::ntesuki::PdNtesukiRecord::
 fixed_search_depth = 0;
 
+unsigned int osl::ntesuki::PdNtesukiRecord::
+inversion_cost = 0;
+
 /* constructor
  */
 osl::ntesuki::PdNtesukiRecord::
