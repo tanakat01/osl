@@ -1000,7 +1000,7 @@ defense(PdNtesukiRecord* record,
     {
       std::cerr << "dd " << result_defender << "\n";
     }
-    if (result_defender.proof() < disproof_limit &&
+    if (result_defender.proof() + PdNtesukiRecord::inversion_cost < disproof_limit &&
 	result_defender.disproof() < proof_limit)
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record);

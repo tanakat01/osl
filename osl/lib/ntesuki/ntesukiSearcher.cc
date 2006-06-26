@@ -59,6 +59,7 @@ NtesukiSearcher(State& state,
 	      << "Fixed:\t" << PdNtesukiRecord::fixed_search_depth<< "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
 	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
+	      << "Inversion cost:\t" << PdNtesukiRecord::inversion_cost << "\n"
       ;
   }
 }

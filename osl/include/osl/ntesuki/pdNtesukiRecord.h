@@ -40,6 +40,7 @@ namespace osl
       enum PSScheme { no_ps = 0, pn_ps = 1 };
 
       static unsigned int fixed_search_depth;
+      static unsigned int inversion_cost;
 
       /* Visit Lock
        */
