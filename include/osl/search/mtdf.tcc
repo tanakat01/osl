@@ -309,7 +309,7 @@ computeBestMoveOfPlayer(int limit)
 				    record, 0,
 				    &memory_tester.historyTable());
     CategoryListUtil::gatherAllMoves<MoveGenerator>(env, move_set);
-    if ((move_set.size() > 1) || (limit > 2000))
+    if (move_set.size() > 1 || limit > 2000 || limit == 0)
       break;
     limit += 100;
   }
