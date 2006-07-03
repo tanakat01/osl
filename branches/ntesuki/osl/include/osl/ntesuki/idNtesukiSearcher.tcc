@@ -280,6 +280,7 @@ attack(PdNtesukiRecord* record,
 
     if (move.isCheckmateFail<attacker>(pass_left)) continue;
     if (!move.isCheck() && 0 == pass_left) continue;
+    if (move.isPass()) continue;
 
     unsigned int proof = 1;
     PdNtesukiRecord *record_child = table.findWithMove(record, move);
@@ -297,7 +298,7 @@ attack(PdNtesukiRecord* record,
 	continue;
       }
       if (record_child->getValue<attacker>(pass_left)
-	  == ProofDisproof::Checkmate())
+	  .isCheckmateSuccess())
       {
 	if (record_child->getValue<attacker>(pass_left).
 	    isPawnDropFoul(move.getMove()))
@@ -478,15 +479,15 @@ defense(PdNtesukiRecord* record,
     NtesukiMove& move = *move_it;
     if (move.isCheckmateSuccess<attacker>(pass_left)) continue;
     ntesuki_assert(!move.isCheckmateFail<attacker>(pass_left));
+    int pass_left_child = pass_left;
+    if (move.isPass()) pass_left_child--;
 
-#ifdef DELAY_CHECK_DEFENSE
     if (move.isCheck() &&
 	pass_left > 0 &&
 	!under_attack)
     {
       continue;
     }
-#endif
 
     unsigned int proof = 1;
 
@@ -504,42 +505,40 @@ defense(PdNtesukiRecord* record,
 	RETURN;
       }
 	
-      record_child->getValue<attacker>(pass_left);
-      if (record_child->getValue<attacker>(pass_left)
+      if (record_child->getValue<attacker>(pass_left_child)
 	  == ProofDisproof::Checkmate())//µÍ¤ß
       {
 	continue;
       }
-      else if (record_child->getValue<attacker>(pass_left).isCheckmateFail())//ÉÔµÍ¤ß
+      else if (record_child->getValue<attacker>(pass_left_child)
+	       .isCheckmateFail())//ÉÔµÍ¤ß
       {
-	result = record_child->getValue<attacker>(pass_left);
+	result = record_child->getValue<attacker>(pass_left_child);
 	TRY_DFPN;
 	record->setResult<attacker>(pass_left, result, &move, NULL, false);
 	CATCH_DFPN;
 	RETURN;
       }
-      proof    = record_child->getValue<attacker>(pass_left).proof();
+      proof = record_child->getValue<attacker>(pass_left_child).proof();
     }
 
     if (proof < depth_left)
-    {
+      {
       PdNtesukiRecord *record_child =
 	table.allocateWithMove(record, distance + 1, move);
-      result = record_child->getValue<attacker>(pass_left);
+      result = record_child->getValue<attacker>(pass_left_child);
       if (!result.isFinal())
       {
-	int pass_left_child = pass_left;
-	if (move.isPass()) --pass_left_child;
 	DefenseHelper<IdNtesukiSearcher, P> helper(this,
 						   record_child,
 						   depth + 1,
 						   depth_left - 1,
-						   pass_left,
+						   pass_left_child,
 						   distance + 1);
 
 	PlayMoveLock pml(moves_played, move.getMove());
 	TRY_DFPN;
-	ApplyMoveWithPath<P>::doUndoMove(state, path, move.getMove(), helper);
+	ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, move.getMove(), helper);
 	CATCH_DFPN;
 	RETURN_ON_STOP;
 
