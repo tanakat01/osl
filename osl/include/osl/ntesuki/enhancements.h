@@ -12,8 +12,6 @@
  */
 #define READ_ATTACK_BACK_LIMIT 5120
 //#define ATTACK_BACK_BACK_GIVE_PIECE
-#define DELAY_CHECK_DEFENSE
-#define NO_CHECK_DEFENSE
 
 #define DELAY_NON_PASS
 #define PASS_SIMULATION
@@ -33,47 +31,4 @@
 #define DELAY_NOPROMOTE
 #define PAWN_CHECKMATE_SENSITIVE
 
-
-/* constraints
- */
-#ifdef PN_BASED_WIDENING
-# ifndef ITERATIVE_WIDENING
-#  error PN_BASED_WIDENING must be used with ITERATIVE_WIDENING
-# endif
 #endif
-
-//must use with delay DELAY_CHECK_DEFENSE
-#ifdef NO_CHECK_DEFENSE
-#ifndef DELAY_CHECK_DEFENSE
-#error   NO_CHECK_DEFENSE must be used with DELAY_CHECK_DEFENSE
-#endif
-#endif
-
-//must use with delay NO_CHECK_DEFENSE
-#ifdef GYAKUOUTE_LIMIT
-#ifndef NO_CHECK_DEFENSE
-#error   GYAKUOUTE_LIMIT must be used with NO_CHECK_DEFENSE
-#endif
-#endif
-
-//must use with delay NO_CHECK_DEFENSE
-#ifdef READ_ATTACK_BACK_LIMIT
-#ifndef NO_CHECK_DEFENSE
-#error   READ_ATTACK_BACK_LIMIT must be used with NO_CHECK_DEFENSE
-#endif
-#endif
-
-//both gyakuoute limit and attack back limit should not be used
-#ifdef GYAKUOUTE_LIMIT
-#ifdef READ_ATTACK_BACK_LIMIT
-#warning   GYAKUOUTE_LIMIT should not be used with READ_ATTACK_BACK_LIMIT
-#endif
-#endif
-
-#ifdef DELAY_NOPROMOTE
-#ifndef PAWN_CHECKMATE_SENSITIVE
-#error DELAY_NOPROMOTE muts be used with PAWN_CHECKMATE_SENSITIVE
-#endif
-#endif
-
-#endif /* _NTESUKI_ENHANCEMENTS_H */
