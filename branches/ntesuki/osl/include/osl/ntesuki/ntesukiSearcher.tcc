@@ -1120,7 +1120,11 @@ defense(PdNtesukiRecord* record,
       if (move.isCheckmateSuccess<attacker>(pass_left)) continue;
       ntesuki_assert(!move.isCheckmateFail<attacker>(pass_left));
 #ifdef DELAY_NON_PASS
-      if (!read_non_pass && !move.isPass()) continue;
+      if (!read_non_pass && !move.isPass())
+      {
+	//++sum_proof;
+	continue;
+      }
 #endif
 #ifdef DELAY_INTERPOSE
       if (move.isInterpose() && !read_interpose) continue;
