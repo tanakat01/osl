@@ -11,7 +11,9 @@
 
 osl::ntesuki::PdNtesukiTable::
 PdNtesukiTable(unsigned int capacity, bool verbose)
-  : table(new Table(capacity)), verbose(verbose) {}
+  : table(new Table(capacity)), verbose(verbose),
+    depths(200,0)
+ {}
 
 osl::ntesuki::PdNtesukiTable::
 ~PdNtesukiTable()
@@ -21,6 +23,27 @@ osl::ntesuki::PdNtesukiTable::
     std::cerr << "~NtesukiTable size " << size()
 	      << ", cache hit " << table->numCacheHit
 	      << ", table full " << table->numRecordAfterFull << "\n";
+
+    ntesuki_hash_map::const_iterator hit = this->begin();
+    while (hit != this->end())
+    {
+      const RecordList record_list = hit->second;
+      for (RecordList::const_iterator p = record_list.begin();
+	   p != record_list.end(); ++p)
+      {
+	const PdNtesukiRecord& r = *p;
+	depths[r.distance]++;
+      }
+      hit++;
+    }
+
+    for (int depth = 0; depth < 200; depth++)
+    {
+      if (depths[depth] != 0)
+      {
+	std::cerr << "depth: " << depth << " " << depths[depth] << "\n";
+      }
+    }
   }
 }
 
