@@ -465,7 +465,7 @@ void QuiescenceSearchTest::testCaptureCheck()
   }
   {
     state_t state2(CsaString(
-		     "P1-KY-KE * -KI *  *  * +RY-KY\n"
+		     "P1-KY-KE-KE-KI *  *  * +RY-KY\n"
 		     "P2-KA-GI-OU-FU *  *  *  *  * \n"
 		     "P3-FU-FU * -KI *  *  *  *  * \n"
 		     "P4 *  *  *  * +FU *  * -FU-FU\n"
@@ -475,7 +475,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P8 *  *  *  *  * -RY+FU+OU * \n"
 		     "P9+KY+KE *  *  *  * -GI+KE+KY\n"
 		     "P+00FU00FU00KI00KA\n"
-		     "P-00FU00FU00FU00FU00KE\n"
+		     "P-00FU00FU00FU00FU\n"
 		     "+\n"
 		     ).getInitialState());
     // +2818OU -6354KI +2111RY で損なので後手は2手目でパス

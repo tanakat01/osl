@@ -26,6 +26,12 @@ namespace osl
 	const double prob = probability(stabilizer);
 	return log(prob)/log(0.5)*100;
       }
+
+      void merge(const Probability& other)
+      {
+	numerator += other.numerator;
+	denominator += other.denominator;
+      }
     };
   } // namespace stat
 } // namespace osl

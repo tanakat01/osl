@@ -53,6 +53,28 @@ namespace osl
 	return false;
       }
     };
+
+    // ¾ÇÅÀ¤Î¹á
+    struct LanceSacrifice : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "LanceSacrifice"; }
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	if (move.ptype() != LANCE || ! move.isDrop())
+	  return false;
+
+	const Player player = move.player();
+	const Position king = env.state->getKingPosition(alt(player));
+
+	return (env.progress32.value() > 15 &&
+		abs(move.to().x() - king.x()) <= 2 &&
+		abs(move.to().y() - king.y()) <= 2 &&
+		(move.to().x() == 3 || move.to().x() == 7) &&
+		(move.to().y() == 3 || move.to().y() == 7) &&
+		env.state->countEffect(alt(player),  move.to()) > 1);
+      }
+    };
   } // namespace category
 } // namespace osl
 

@@ -25,6 +25,7 @@ class QuiescenceGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAttackKing8);
   CPPUNIT_TEST(testAttackMajorPiece);
   CPPUNIT_TEST(testAttackGoldWithPawn);
+  CPPUNIT_TEST(testAttackSilverWithPawn);
   CPPUNIT_TEST(testAddLance);
   CPPUNIT_TEST(testUtilizePromoted);
   CPPUNIT_TEST(testBreakThreatmate);
@@ -43,6 +44,7 @@ public:
   void testAttackKing8();
   void testAttackMajorPiece();
   void testAttackGoldWithPawn();
+  void testAttackSilverWithPawn();
   void testAddLance();
   void testUtilizePromoted();
   void testBreakThreatmate();
@@ -622,6 +624,27 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
     const Move m42um(Position(8,6), Position(4,2), PBISHOP, PTYPE_EMPTY, true, BLACK);
     CPPUNIT_ASSERT(moves.isMember(m42um));
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * +UM *  *  *  * -KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -OU * \n"
+			   "P3 *  *  *  *  * -HI * -FU-FU\n"
+			   "P4-FU * -FU * -FU-KI-FU-GI * \n"
+			   "P5 *  *  *  *  *  *  *  * +FU\n"
+			   "P6+FU+FU+FU+KI+FU * +FU *  * \n"
+			   "P7 * +KI * +FU *  * -UM *  * \n"
+			   "P8 * +OU * +GI *  * -NG *  * \n"
+			   "P9+KY+KE *  *  *  *  *  * -RY\n"
+			   "P+00KI00GI00KY00FU\n"
+			   "P-00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
+    const Move m52gi(Position(5,2), SILVER, BLACK);
+    const Move m82um(Position(7,1), Position(8,2), PBISHOP, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(! moves.isMember(m82um));
+    CPPUNIT_ASSERT(moves.isMember(m52gi));
+  }
 }
 
 void QuiescenceGeneratorTest::testAttackGoldWithPawn()
@@ -642,7 +665,99 @@ void QuiescenceGeneratorTest::testAttackGoldWithPawn()
 			   "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::attackGoldWithPawn(state, PieceMask(), moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
+    CPPUNIT_ASSERT(moves.size() >= 1);
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  * -KI *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  * +OU *  *  *  * \n"
+			   "P+00KY00KE00GI\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackGoldWithPawn(state, PieceMask(), moves);
+    const Move m53ky(Position(5,3), LANCE, BLACK);
+    const Move m53gi(Position(5,3), SILVER, BLACK);
+    const Move m44ke(Position(4,4), KNIGHT, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m53ky));
+    CPPUNIT_ASSERT(moves.isMember(m53gi));
+    CPPUNIT_ASSERT(moves.isMember(m44ke));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  * -KE\n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  * -KA \n"
+			   "P8 *  *  *  *  *  * +KI *  * \n"
+			   "P9 *  *  *  * +OU * +KI *  * \n"
+			   "P-00AL\n"
+			   "-\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<WHITE>::attackGoldWithPawn(state, PieceMask(), moves);
+    const Move m47ke(Position(4,7), KNIGHT, WHITE);
+    const Move m27ke(Position(1,5), Position(2,7), KNIGHT, PTYPE_EMPTY, false, WHITE);
+    CPPUNIT_ASSERT(moves.isMember(m47ke));
+    CPPUNIT_ASSERT(moves.isMember(m27ke));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY *  * -KI *  * +TO *  * \n"
+			   "P2 * -OU-GI * -KI *  *  *  * \n"
+			   "P3 * -FU-KE * -FU *  *  * -FU\n"
+			   "P4-FU * -FU *  *  * -FU *  * \n"
+			   "P5 *  *  * -FU *  *  *  *  * \n"
+			   "P6+FU+FU+FU * -KY * +KA *  * \n"
+			   "P7 * +OU+GI *  *  * +FU * +FU\n"
+			   "P8 *  * +GI+KI *  *  * -RY * \n"
+			   "P9+KY+KE * +KI *  *  *  *  * \n"
+			   "P+00HI00GI00KY00FU\n"
+			   "P-00KA00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackGoldWithPawn(state, PieceMask(), moves);
+    const Move m64ky(Position(6,4), LANCE, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m64ky));
+  }
+}
+
+void QuiescenceGeneratorTest::testAttackSilverWithPawn()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  * -GI *  * -GI * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  * +FU *  * +FU * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  * +OU *  *  *  * \n"
+			   "P+00KY00KE\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackSilverWithPawn(state, PieceMask(), moves);
+    const Move m53ky(Position(5,3), LANCE, BLACK);
+    const Move m44ke(Position(4,4), KNIGHT, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m53ky));
+    CPPUNIT_ASSERT(moves.isMember(m44ke));
+
+    const Move m23ky(Position(2,3), LANCE, BLACK);
+    const Move m34ke(Position(3,4), KNIGHT, BLACK);
+    CPPUNIT_ASSERT(! moves.isMember(m23ky));
+    CPPUNIT_ASSERT(! moves.isMember(m34ke));
   }
 }
 

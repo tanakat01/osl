@@ -110,7 +110,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 	}
       }
       const Ptype ptype = p->ptype();
-      if ((defense == offense)
+      if ((defense >= offense)
 	  && (unpromote(ptype) != PAWN)
 	  && (! AdditionalEffect::hasEffect(state, to, P)))
 	continue;
@@ -176,7 +176,12 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const bool is_open
-      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
+      = (! p->isDrop())
+      && state.hasEffectBy<P>(p->from())
+      && (state.hasEffectByPtype<LANCE>(P, p->from())
+	  || state.hasEffectByPtype<BISHOP>(P, p->from())
+	  || state.hasEffectByPtype<ROOK>(P, p->from()))
+      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
     const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
 			      || p->isPromote());
     if (is_open) 
@@ -584,7 +589,12 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	    >= eval::PtypeEvalTraits<KNIGHT>::val))
       continue;
     const bool is_open
-      = ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
+      = (! p->isDrop())
+      && state.hasEffectBy<P>(p->from())
+      && (state.hasEffectByPtype<LANCE>(P, p->from())
+	  || state.hasEffectByPtype<BISHOP>(P, p->from())
+	  || state.hasEffectByPtype<ROOK>(P, p->from()))
+      && ! state.hasEffectFromTo(p->ptypeO(), p->to(), king_position);
     if (! is_open)
     {
       if ((p->ptype() != PAWN) && (p->ptype() != KNIGHT))
@@ -1022,6 +1032,9 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  const bool has_lance = state.hasPieceOnStand<P, LANCE>();
+  const bool has_knight = state.hasPieceOnStand<P, KNIGHT>();
+  const bool has_silver = state.hasPieceOnStand<P, SILVER>();
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
@@ -1033,8 +1046,10 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
     {
       // TODO: ただの歩は利きがはずれる時に許す
       const int defense = state.countEffect(alt(P), head, pins);
-      const int attack = state.countEffect(P, head)
+      int attack = state.countEffect(P, head)
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+      if (defense >= attack)
+	attack += AdditionalEffect::count2(state, head, P);
 
       // move
       if (! head.canPromote<P>()) // 成りはすでに生成されているはず
@@ -1048,6 +1063,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	  {
 	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
 	    moves.push_back(move);
+	    ++attack;		// 歩の利きがある
 	  }
 	}
       }      
@@ -1059,7 +1075,99 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	  const Move move(head, PAWN, P);
 	  moves.push_back(move);
 	}
+	if (has_lance)
+	{
+	  const Move move(head, LANCE, P);
+	  moves.push_back(move);
+	}
+	if (has_silver)
+	{
+	  const Move move(head, SILVER, P);
+	  moves.push_back(move);
+	}
       }
+      const bool generate_long_lance = has_lance 
+	&& (! state.hasPieceOnStand<PlayerTraits<P>::opponent, PAWN>()
+	    || state.template isPawnMaskSet<PlayerTraits<P>::opponent>(head.x()));
+      if (generate_long_lance) 
+      {
+	for (Position to=Board_Table.nextPosition(P, head, D); 
+	     state.getPieceAt(to).isEmpty(); 
+	     to=Board_Table.nextPosition(P, to, D))
+	{
+	  const int defense = state.countEffect(alt(P), to, pins);
+	  const int attack = state.countEffect(P, to);
+	  if (defense > attack)
+	    continue;
+	  const Move move(to, LANCE, P);
+	  moves.push_back(move);
+	}
+      }
+    }
+    // knight
+    if (! state.getPieceAt(head).isEdge())
+    {
+      const Position knight_l = Board_Table.nextPosition(P, head, DL);
+      attackWithKnight(state, pins, knight_l, p.position(), has_knight, moves);
+      const Position knight_r = Board_Table.nextPosition(P, head, DR);
+      attackWithKnight(state, pins, knight_r, p.position(), has_knight, moves);
+    }
+  }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+attackWithKnight(const NumEffectState& state, PieceMask pins, 
+		     Position attack_from, Position attack_to,
+		     bool has_knight, MoveVector& moves) 
+{
+  if (state.getPieceAt(attack_from) != Piece::EMPTY())
+    return;
+  
+  const int defense = state.countEffect(alt(P), attack_from, pins);
+  int attack = state.countEffect(P, attack_from);
+
+  if (defense == 1 
+      && (attack == 1 || (has_knight && attack == 0)))
+  {
+    const Piece gold = state.hasEffectPiece(alt(P), attack_from);
+    if (gold.ptype() == GOLD)
+    {
+      // 取ると敵の金の守りが外れる
+      const Position guarded
+	= Board_Table.nextPosition(P, gold.position(), U);
+      if (state.getPieceAt(guarded).isOnBoardByOwner(alt(P))
+	  && (state.countEffect(alt(P), guarded) 
+	      <= state.countEffect(P, guarded)))
+	++attack;
+    }
+  }
+  
+  if (defense > attack)
+    return;
+  
+  if (has_knight)
+  {
+    const Move drop(attack_from, KNIGHT, P);
+    moves.push_back(drop);
+  }
+
+  if (defense < attack)
+  {
+    mask_t mask=state.getEffect(attack_from).getMask(PtypeFuns<KNIGHT>::indexNum);
+    mask &= mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
+    mask &= state.getOnBoardMask(P).getMask(PtypeFuns<KNIGHT>::indexNum);
+    BOOST_STATIC_ASSERT(PtypeTraits<KNIGHT>::indexLimit < 32);
+    while (mask.any())
+    {
+      const int n = mask.takeOneBit();
+      const Piece knight = state.getPieceOf(n);
+      if (knight.isPromoted())
+	continue;
+      
+      const Move move(knight.position(), attack_from, KNIGHT, PTYPE_EMPTY, false, P);
+      assert(state.isAlmostValidMove<false>(move));
+      moves.push_back(move);
     }
   }
 }
@@ -1116,6 +1224,9 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  const bool has_lance = state.hasPieceOnStand<P, LANCE>();
+  const bool has_knight = state.hasPieceOnStand<P, KNIGHT>();
+  const bool has_silver = state.hasPieceOnStand<P, SILVER>();
   const Position opponent_king = state.getKingPosition(alt(P));
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)
@@ -1128,13 +1239,17 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
     if (state.getPieceAt(head).isEmpty())
     {
       const int defense = state.countEffect(alt(P), head, pins);
-      const int attack = state.countEffect(P, head) 
+      int attack = state.countEffect(P, head) 
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
+      if (defense >= attack)
+	attack += AdditionalEffect::count2(state, head, P);
+      const bool near_king 
+	= Neighboring8Direct::hasEffect(state, p.ptypeO(), p.position(),
+					opponent_king);
       if (defense > attack)
       {
-	if (! Neighboring8Direct::hasEffect(state, p.ptypeO(), p.position(),
-					    opponent_king))
-	    continue;
+	if (! near_king)
+	  continue;
 	// TODO: ただの歩は利きがはずれる時に許す
       }
       if (! head.canPromote<P>()) // 成りはすでに生成されているはず
@@ -1152,6 +1267,29 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 	const Move move(head, PAWN, P);
 	moves.push_back(move);
       }
+      if (! near_king)
+	continue;
+      if (defense <= attack)
+      {
+	if (has_lance)
+	{
+	  const Move move(head, LANCE, P);
+	  moves.push_back(move);
+	}
+	if (has_silver)
+	{
+	  const Move move(head, SILVER, P);
+	  moves.push_back(move);
+	}
+      }
+    }
+    // knight
+    if (! state.getPieceAt(head).isEdge())
+    {
+      const Position knight_l = Board_Table.nextPosition(P, head, DL);
+      attackWithKnight(state, pins, knight_l, p.position(), has_knight, moves);
+      const Position knight_r = Board_Table.nextPosition(P, head, DR);
+      attackWithKnight(state, pins, knight_r, p.position(), has_knight, moves);
     }
   }
 }
@@ -1170,6 +1308,205 @@ kingWalk(const NumEffectState& state, MoveVector& moves)
       continue;
     moves.push_back(*p);
   }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+escapeKing(const NumEffectState& state, MoveVector& moves) 
+{
+  assert(moves.empty());
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    const Position to = p->to();
+    if (p->isDrop())
+    {
+      // 焦点以外の中合は読まない
+      if (! state.hasEffectBy<P>(to))
+      {
+	if (! ((p->ptype() == PAWN)
+	       && state.hasMultipleEffectBy(alt(P), to)))
+	  continue;
+      }
+    }
+    else if (p->ptype() != KING)
+    {
+      // 焦点以外の中合は読まない
+      if (p->capturePtype() == PTYPE_EMPTY)
+      {
+	if (! state.hasMultipleEffectBy(P, to))
+	{
+	  if (! ((p->ptype() == PAWN)
+		 && state.hasMultipleEffectBy(alt(P), to)))
+	    continue;
+	}
+      }
+    }
+    moves.push_back(*p);
+  }
+}
+
+template <osl::Player P>
+bool osl::search::QuiescenceGenerator<P>::
+escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
+		     bool check_by_lance) 
+{
+  bool has_safe_move = false;
+  assert(moves.empty());
+  MoveVector all_moves;
+  move_action::Store store(all_moves);
+  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
+  Position last_drop_to = Position::STAND();
+  MoveVector drops;
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+       ++p)
+  {
+    const Position to = p->to();
+    if (p->ptype() == KING)
+    {
+      // TODO: 何か犠牲があるはず
+      has_safe_move = true; // KFEND 流: 逃げる場所があれば良しとする
+      continue;
+    }
+    if (p->capturePtype() != PTYPE_EMPTY)
+    {
+      moves.push_back(*p);
+      continue;
+    }
+    // 無駄合は読まない
+    const int attack_count = state.countEffect(alt(P),to);
+    const int defense_count 
+      = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+    if (defense_count <= attack_count)
+      continue;
+    if ((attack_count == 1) && (! check_by_lance))
+    {
+      // 大駒の攻撃に対して自分の利きが充分なら良いとする
+      has_safe_move = true;
+      continue;
+    }
+
+    // 攻方がこれ以上drop の王手をかけないので合駒は1手で詰の判定には充分
+    // TODO: 一番安い駒にする
+    if (to != last_drop_to)
+    {
+      last_drop_to = to;
+      drops.push_back(*p);
+    }
+  }
+  if (! has_safe_move)
+    moves.push_back(drops.begin(), drops.end());
+  return has_safe_move;
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+advanceBishop(const NumEffectState& state, MoveVector& moves) 
+{
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    const Piece bishop = state.getPieceOf(i);
+    if (! bishop.isOnBoardByOwner<P>())
+      continue;
+    if (bishop.ptype() != BISHOP)
+      continue;
+    const Position from = bishop.position();
+    if (state.hasEffectBy<PlayerTraits<P>::opponent>(from))
+      continue;			// escape は重複
+    advanceBishop<UL>(state, from, moves);
+    advanceBishop<UR>(state, from, moves);
+  }
+}
+
+template <osl::Player P>
+template <osl::Direction DIR>
+void osl::search::QuiescenceGenerator<P>::
+advanceBishop(const NumEffectState& state, 
+	      const Position from, MoveVector& moves)
+{
+  const Offset offset = DirectionPlayerTraits<DIR,P>::offset();
+  for (Position to=from+offset;; to+=offset)
+  {
+    if (! state.getPieceAt(to).isEmpty())
+      break;		// capture は重複．ついでに盤外判定
+    if (to.canPromote<P>())
+      break;		// promote は重複
+    if (state.hasEffectBy<PlayerTraits<P>::opponent>(to))
+      continue;
+    const Move move(from, to, BISHOP, PTYPE_EMPTY, false, P);
+    assert(state.isAlmostValidMove<false>(move));
+    moves.push_back(move);
+  }
+}
+      
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& moves)
+{
+  if (! last_move.isNormal())
+    return;
+  if (last_move.ptype() != PAWN)
+  {
+    escapeFromLastMoveOtherThanPawn(state, last_move, moves);
+    return;
+  }
+  const Position attack_from = last_move.to();
+  const Position attack_to = (Board_Table.nextPosition(alt(P),attack_from, U));
+  const Piece target = state.getPieceOnBoard(attack_to);
+  if (! target.isOnBoardByOwner<P>())
+    return;
+
+  using namespace move_action;
+  MoveVector all_moves;
+  Store store(all_moves);
+  
+  GenerateEscape<P>::generate(state, target, store);
+  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
+	 ++p)
+  {
+    assert(! p->isDrop());
+    const Position to = p->to();
+    // 逃げる時には利きの充分なところへ
+    const int defense = state.countEffect(P, to);
+    const int offense = state.countEffect(alt(P), to);
+    if (offense > defense)
+      continue;
+    if (to == attack_from)
+    {
+      // 取る手は重複だけど歩の場合は深さによるので入れておく
+      if (offense == defense)
+	continue;
+      assert(p->capturePtype() == PAWN);
+      if (! ShouldPromoteCut::canIgnoreMove<P>(*p))
+	moves.push_back(*p);
+      continue;
+    }
+    assert(p->from() == attack_to);
+    if ((offense == defense)
+	&& (p->capturePtype() == PTYPE_EMPTY))
+      continue;
+
+    // TODO: KnightCaptureDepth
+    if ((! p->isPromote())
+	&& (! ShouldPromoteCut::canIgnoreMove<P>(*p)))
+    {
+      moves.push_back(*p);
+    }
+  }
+}
+
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
+dropMajorPiece(const NumEffectState& state, MoveVector& moves) 
+{
+  assert(moves.empty());
+  using namespace move_action;
+  Store store(moves);
+  move_generator::SafeDropMajorPiece<P>::generate(state, store);
 }
 
 #endif /* QUIESCENCEGENERATOR_TCC */

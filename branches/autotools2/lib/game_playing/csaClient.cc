@@ -29,9 +29,19 @@ CsaClient::~CsaClient()
 void osl::game_playing::
 CsaClient::readAndProcessCommand()
 {
+  {
+    std::cerr << "\nCsaClient start waiting ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now) << std::endl;
+  }
   CsaStopwatch timer;
   std::string line;
   std::getline(is, line);
+  {
+    std::cerr << "\nCsaClient read " << line << " ";
+    const time_t now = time(0);
+    std::cerr << ctime(&now) << std::endl;
+  }
   const long op_think_time = timer.read();
   if (! is)
   {

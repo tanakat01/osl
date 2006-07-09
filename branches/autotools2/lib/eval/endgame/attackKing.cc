@@ -35,25 +35,25 @@ namespace osl
   {
     const CArray<int,19*9> yss_bonus = {{
       // 桂，香は一段下げるため，+9 から -9 まで取る
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
-         62,  60,  58,  52,  50,  50,  50,  50,  50, 
-         80,  78,  72,  67,  55,  51,  50,  50,  50, 
-        100,  99,  95,  87,  78,  69,  50,  50,  50, 
-        140, 130, 110, 100,  95,  75,  54,  50,  50, 
-        170, 160, 142, 114,  98,  80,  62,  55,  50,
-        170, 165, 150, 121,  94,  78,  58,  52,  50, 
-        170, 145, 137, 115,  91,  75,  57,  50,  50,
-        132, 132, 129, 102,  84,  71,  51,  50,  50, 
-        100,  97,  95,  85,  70,  62,  50,  50,  50, 
-         90,  85,  80,  68,  60,  53,  50,  50,  50, 
-         70,  66,  62,  55,  52,  50,  50,  50,  50, 
-         54,  53,  51,  50,  50,  50,  50,  50,  50, 
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
-         50,  50,  50,  50,  50,  50,  50,  50,  50,
-         50,  50,  50,  50,  50,  50,  50,  50,  50, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
+         62,  60,  58,  52,  50,  50,  0,  0,  0, 
+         80,  78,  72,  67,  55,  51,  0,  0,  0, 
+        100,  99,  95,  87,  78,  69,  0,  0,  0, 
+        140, 130, 110, 100,  95,  75,  0,  0,  0, 
+        170, 160, 142, 114,  98,  80,  0,  0,  0,
+        170, 165, 150, 121,  94,  78,  0,  0,  0, 
+        170, 145, 137, 115,  91,  75,  0,  0,  0,
+        132, 132, 129, 102,  84,  71,  0,  0,  0, 
+        100,  97,  95,  85,  70,  62,  0,  0,  0, 
+         90,  85,  80,  68,  60,  53,  0,  0,  0, 
+         70,  66,  62,  55,  52,  50,  0,  0,  0, 
+         54,  53,  51,  50,  50,  50,  0,  0,  0, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
+         50,  50,  50,  50,  50,  50,  0,  0,  0,
+         50,  50,  50,  50,  50,  50,  0,  0,  0, 
     }};
     inline int multiply(int value, int bonus)
     {
@@ -259,7 +259,7 @@ Table::Table()
 	  const Position three(x, 3);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
+	    if (ptype != KING && ptype != ROOK && ptype != PROOK)
 	      adhoc_adjust(valueOf(king, WHITE, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
@@ -267,12 +267,13 @@ Table::Table()
       }
       if (king_y == 9)
       {
-	for (int x = 1; x <= 9; ++x)
+	for (int x = std::max(king_x - 2, 1);
+	     x <= std::min(king_x + 2, 9); ++x)
 	{
 	  const Position three(x, 7);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
-	    if (ptype != KING || ptype != ROOK || ptype != PROOK)
+	    if (ptype != KING && ptype != ROOK && ptype != PROOK)
 	      adhoc_adjust(valueOf(king, BLACK, three,
 				   static_cast<osl::Ptype>(ptype)), 1.25);
 	  }
@@ -374,6 +375,7 @@ Table::Table()
 	valueOf(king, BLACK, Position(2, 9), SILVER) = 0;
 	valueOf(king, BLACK, Position(2, 9), PSILVER) = 0;
       }
+
     }
   }
   adhoc_edge_king_2(BLACK, Position(1, 9), Position(3, 8));
@@ -384,6 +386,45 @@ Table::Table()
   adhoc_edge_king_2(WHITE, Position(1, 2), Position(3, 3));
   adhoc_edge_king_2(WHITE, Position(9, 1), Position(7, 2));
   adhoc_edge_king_2(WHITE, Position(9, 2), Position(7, 3));
+
+  for (int x = 1; x <= 9; x++)
+  {
+    for (int y = 1; y <= 9; y++)
+    {
+      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(1,1), WHITE, Position(x, y), PBISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(9,1), WHITE, Position(x, y), PBISHOP), 0.95);
+      for (int ptype = PPAWN; ptype <= PSILVER; ptype++)
+      {
+	adhoc_adjust(valueOf(Position(1, 1), WHITE, Position(x,y),
+			     static_cast<osl::Ptype>(ptype)), 1.05);
+	adhoc_adjust(valueOf(Position(9, 1), WHITE, Position(x,y),
+			     static_cast<osl::Ptype>(ptype)), 1.05);
+	adhoc_adjust(valueOf(Position(1, 9), BLACK, Position(x,y),
+			     static_cast<osl::Ptype>(ptype)), 1.05);
+	adhoc_adjust(valueOf(Position(9, 9), BLACK, Position(x,y),
+			     static_cast<osl::Ptype>(ptype)), 1.05);
+      }
+      adhoc_adjust(valueOf(Position(1,9), BLACK, Position(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Position(9,9), BLACK, Position(x, y), GOLD), 1.05);
+      adhoc_adjust(valueOf(Position(1,9), BLACK, Position(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Position(9,9), BLACK, Position(x, y), SILVER), 1.05);
+      adhoc_adjust(valueOf(Position(1,9), BLACK, Position(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(1,9), BLACK, Position(x, y), PBISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(9,9), BLACK, Position(x, y), BISHOP), 0.95);
+      adhoc_adjust(valueOf(Position(9,9), BLACK, Position(x, y), PBISHOP), 0.95);
+
+    }
+  }
+  adhoc_adjust(valueOf(Position(1,1), WHITE, Position::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Position(9,1), WHITE, Position::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Position(1,9), BLACK, Position::STAND(), BISHOP), 0.95);
+  adhoc_adjust(valueOf(Position(9,9), BLACK, Position::STAND(), BISHOP), 0.95);
 }
 
 // ;;; Local Variables:

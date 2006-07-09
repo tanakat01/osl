@@ -359,7 +359,7 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
     return;
   const HashKey& key = state.state().getHash();
   const SimpleHashRecord *record = table->find(key);
-  if (! record)
+  if (! record || ! record->hasLowerBound(0))
     return;
   move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
   const search::SearchMove *sm = record->moves().find(move.move);

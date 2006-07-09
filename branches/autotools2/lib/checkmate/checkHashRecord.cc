@@ -494,57 +494,6 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
   }
 }
 
-namespace osl
-{
-  namespace checkmate
-  {
-    namespace
-    {
-      void printMoves(std::ostream& os, const CheckMoveList& moves)
-      {
-	if (moves.empty())
-	  return;
-	os << "moves size " << moves.size() << "\n";
-	for (CheckMoveList::const_iterator p=moves.begin();
-	     p!=moves.end(); ++p)
-	{
-	  os << "moves " << p->flags << " " << p->move;
-	  if (p->record)
-	  {
-	    os << " " << p->record->proofDisproof()
-	       << " " << p->record << " parent " << p->record->parent;
-	  }
-	  else
-	  {
-	    os << " h " << p->h_proof << " " << p->h_disproof
-	       << " c " << p->cost_proof << " " << p->cost_disproof
-	       << "\n";
-	  }
-	  os << "\n";
-	}
-      }
-      void printTwins(std::ostream& os, const TwinList& twins)
-      {
-	if (twins.empty())
-	  return;
-	os << "twins size " << twins.size() << "\n";
-	for (TwinList::const_iterator p=twins.begin(); p!=twins.end(); ++p)
-	{
-	  os << "twins " << p->path << " " << p->move.move 
-	     << " loopTo " << p->loopTo;
-	  if (p->move.record)
-	  {
-	    os << " " << p->move.record->proofDisproof()
-	       << " " << p->move.record
-	       << " #next-twins " << p->move.record->twins.size();
-	  }
-	  os << "\n";
-	}
-      }
-    }
-  } // checkmate
-} // namespace osl
-
 void osl::checkmate::CheckHashRecord::dump(int dump_depth) const
 {
   dump(std::cerr, dump_depth);
@@ -586,8 +535,8 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
       os << " f " << final_by_dominance;
     os << "\n";
   }
-  printMoves(os, moves);
-  printTwins(os, twins);
+  moves.dump(os);
+  twins.dump(os);
   if (bestMove)
   {
     os << "depth " << dump_depth << " " << bestMove->record << "\n";

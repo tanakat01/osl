@@ -78,9 +78,10 @@ namespace osl
 	int toY = to.y();
 	int targetX = target.x();
 	int targetY = target.y();
-	return (abs(toY-targetY) < 4)
-	  && ((abs(toX-targetX) < abs(fromX-targetX)) // 現実的には敵陣かその直前
-	      || (abs(toY-targetY) < abs(fromY-targetY)));
+	return(abs(toY-targetY) < 2
+	       && ((abs(toX-targetX) < abs(fromX-targetX))
+		   || (toX-targetX == fromX-targetX // 現実的には敵陣かその直前
+		       && abs(toY-targetY) <= abs(fromY-targetY))));
       }
     };
 
@@ -115,6 +116,26 @@ namespace osl
 		piece1.owner() == alt(p) &&
 		piece2.isPiece() &&
 		piece2.owner() == alt(p));
+      }
+    };
+
+    /**
+     * 玉は下段に落とせ
+     */
+    struct LureKingToBottom : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "LureKingToBottom"; }
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	Player player = move.player();
+	if ((player == BLACK && move.to().y() == 1) ||
+	    (player == WHITE && move.to().y() == 9))
+	{
+	  return (env.state->hasEffectByPtype<KING>(alt(player), move.to()) &&
+		  env.state->countEffect(alt(player), move.to()) == 1);
+	}
+	return false;
       }
     };
   } // namespace category

@@ -65,6 +65,7 @@ computeBestMoveIteratively(int limit, const int step,
   base_t::recorder.resetNodeCount();
 
   double last_iteration_consumed = 0;
+  double total_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
 
@@ -80,6 +81,7 @@ computeBestMoveIteratively(int limit, const int step,
       base_t::recorder.startSearch(limit_iterative);
       alphaBetaSearch(search_move, limit_iterative);
       last_iteration_consumed = timer.getConsumedInDouble();
+      total_consumed += last_iteration_consumed;
       base_t::recorder.setCheckmateCount
 	(base_t::checkmateSearcher().totalNodeCount());
       base_t::recorder.finishSearch(search_move.getMove(), 
@@ -96,6 +98,17 @@ computeBestMoveIteratively(int limit, const int step,
 	if (current_time_left 
 	    < last_iteration_consumed * base_t::next_iteration_coefficient)
 	  time_over = true;
+	if (! time_over)
+	{
+	  SimpleHashRecord *record
+	    = base_t::table->find(base_t::currentHash());
+	  if (record)
+	  {
+	    record->setSumNodeCountOfChildren();
+	    if (base_t::table->isVerbose())
+	      record->dumpNodeCount(std::cerr, 3);
+	  }
+	}
       }
       if (time_over || (base_t::recorder.nodeCount() *8 > node_limit))
       {
@@ -290,7 +303,7 @@ alphaBetaSearch(AlphaBetaWindow window, MoveLogProb& best_move, int limit)
        ? 800 
        : ((limit < 700) ? 3800 : 4000));
   const int checkmate_max = checkmate::limitToCheckCount(check_limit);
-  const int checkmate_node = record->checkmateNodesLeft(checkmate_max);
+  const int checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
   if (checkmate_node > 0)
   {
     PathEncoding path(base_t::path());
