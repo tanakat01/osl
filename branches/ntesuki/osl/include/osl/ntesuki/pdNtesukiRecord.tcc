@@ -187,7 +187,7 @@ setUpNode(NumEffectState& state,
 		     NULL, NULL, false);
       }
     }
-    else // not under attack
+    else if (state.template getKingPosition<O>().isOnBoard())
     {
       Move check_move;
       const PdNtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
