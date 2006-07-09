@@ -276,9 +276,7 @@ defenseForDisproof(PdNtesukiRecord* record,
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 
-  const bool under_attack = EffectUtil::isKingInCheck(P, state);
-
-  ntesuki_assert(under_attack || (pass_left > 0));
+  ntesuki_assert(EffectUtil::isKingInCheck(P, state) || (pass_left > 0));
 
   ntesuki_assert(record);
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
@@ -292,31 +290,6 @@ defenseForDisproof(PdNtesukiRecord* record,
 #ifndef NDEBUG
   /* 攻撃側に王手がかかっていないか調べる */
   ntesuki_assert(EffectUtil::isKingInCheck(attacker, state));
-#endif
-
-  /* n が少ないときの結果を確定 */
-#ifdef ITERATIVE_WIDENING
-#ifndef PN_BASED_WIDENING
-  if (pass_left > 1 ||
-      (pass_left == 1 && under_attack))
-  {
-    result = record->getValueWithPath<attacker>(pass_left - 1, path);
-    if (!result.isFinal())
-    {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      TRY_DFPN;
-      defenseForDisproof<P>(record, record_orig,
-			    pass_left - 1, distance, last_to);
-      CATCH_DFPN;
-    }
-	    
-    if (result.isCheckmateSuccess())
-    {
-      RETURN;
-    }
-    ntesuki_assert(result.isCheckmateFail());
-  }
-# endif
 #endif
 
   /* 以前の bestMove を実行
