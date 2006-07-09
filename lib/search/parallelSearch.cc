@@ -9,9 +9,7 @@
 #  define OSL_NCPUS 4
 #endif
 
-#ifdef OSL_SMP
 osl::search::ParallelSearch osl::search::parallelSearch;
-#endif
 
 osl::search::StopNow::StopNow()
   : std::runtime_error("StopNow")

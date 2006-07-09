@@ -1,4 +1,4 @@
-pkglib_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf
+pkglib_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf mtdfPerf
 LDADD = $(top_builddir)/lib/libosl.la
 AM_CXXFLAGS = -I$(top_srcdir)/include $(CUSTOM_FLAGS)											
 
@@ -6,3 +6,4 @@ generatorPerf_SOURCES = generatorPerf.cc
 checkHashPerf_SOURCES = checkHashPerf.cc
 isCheckPerf_SOURCES   = isCheckPerf.cc
 pin_perf_SOURCES      = pin_perf.cc
+mtdfPerf_SOURCES      = mtdfPerf.cc
