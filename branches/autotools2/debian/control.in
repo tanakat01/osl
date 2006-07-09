@@ -2,7 +2,7 @@ Source: libosl
 Section: libs
 Priority: optional
 Maintainer: Daigo Moriwaki <daigo@debian.org>
-Build-Depends: @cdbs@, libstdc++6-dev (>= 3.4.4), libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.1-1), libboost-filesystem-dev (>= 1.33.1-1), ruby, doxygen, graphviz, nkf
+Build-Depends: @cdbs@, libstdc++6-dev (>= 3.4.3), libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.1-1), libboost-filesystem-dev (>= 1.33.1-1), ruby, doxygen, graphviz, nkf
 Standards-Version: 3.6.2
 
 Package: libosl0
