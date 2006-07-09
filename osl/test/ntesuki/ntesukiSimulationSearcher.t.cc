@@ -62,10 +62,11 @@ static void compare_simulation(SimpleState& sstate_orig,
   NumEffectState state(sstate);
 
   NtesukiSimulationSearcher simulator(state, gam.get(), path,
-				      table, !isShortTest);
+				      table, osl::ntesuki::PdNtesukiRecord::no_is,
+				      !isShortTest);
   PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					   PieceStand(WHITE, state), 0);
-  bool result = simulator.startFromAttackProof<BLACK>(record, record_orig, ntesuki_num, 0);
+  bool result = simulator.startFromAttackProof<BLACK>(record, record_orig, ntesuki_num, 0, Move::INVALID());
   CPPUNIT_ASSERT(correct == result);
 }
 
@@ -222,12 +223,12 @@ test1Tesuki0()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
   
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -248,13 +249,13 @@ test1Tesuki0()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
   
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
 
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   //moved -91KY to -92KY
@@ -309,11 +310,11 @@ test1Tesuki1()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -334,11 +335,11 @@ test1Tesuki1()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -359,11 +360,11 @@ test1Tesuki1()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);    
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
   {
@@ -384,11 +385,11 @@ test1Tesuki1()
     NumEffectState state(sstate);
     
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);    
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0);
+							ntesuki_num, 0, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
 }
@@ -438,11 +439,11 @@ test0Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   0, 0);
+							   0, 0, Move::INVALID());
     CPPUNIT_ASSERT(result);
   }
 
@@ -463,11 +464,11 @@ test0Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   0, 0);
+							   0, 0, Move::INVALID());
     CPPUNIT_ASSERT(!result);
   }
 }
@@ -518,11 +519,11 @@ test1Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   1, 0);
+							   1, 0, Move::INVALID());
     CPPUNIT_ASSERT(result);
   }
 
@@ -543,12 +544,12 @@ test1Tesuki0Fail()
     NumEffectState state(sstate);
 
     NtesukiSimulationSearcher simulator(state, gam.get(), path,
-					table, !isShortTest);
+					table, osl::ntesuki::PdNtesukiRecord::no_is, !isShortTest);
   
     PdNtesukiRecord* record = table.allocate(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   1, 0);
+							   1, 0, Move::INVALID());
     CPPUNIT_ASSERT(!result);
   }
 }

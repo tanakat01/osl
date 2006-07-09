@@ -180,7 +180,7 @@ void ProofDisproofPieces::test_proof1tesuki2()
 			   &stop_flag, !isShortTest, 2,
 			   osl::ntesuki::PdNtesukiRecord::pn_iw,
 			   osl::ntesuki::PdNtesukiRecord::no_ps,
-			   osl::ntesuki::NtesukiSearcher::no_is,
+			   osl::ntesuki::PdNtesukiRecord::no_is,
 			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
@@ -323,7 +323,6 @@ void ProofDisproofPieces::test_proof0tesuki2()
 
   PieceStand correct;
   correct.add(GOLD, 1);
-  correct.add(KNIGHT, 1);
   CPPUNIT_ASSERT_EQUAL(correct, ans);
   }
   {
@@ -460,7 +459,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   !isShortTest, 2,
 			   osl::ntesuki::PdNtesukiRecord::pn_iw,
 			   osl::ntesuki::PdNtesukiRecord::no_ps,
-			   osl::ntesuki::NtesukiSearcher::no_is,
+			   osl::ntesuki::PdNtesukiRecord::no_is,
 			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
@@ -501,7 +500,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   !isShortTest,2,
 			   osl::ntesuki::PdNtesukiRecord::pn_iw,
 			   osl::ntesuki::PdNtesukiRecord::no_ps,
-			   osl::ntesuki::NtesukiSearcher::no_is,
+			   osl::ntesuki::PdNtesukiRecord::no_is,
 			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
@@ -541,7 +540,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
 			   !isShortTest,2,
 			   osl::ntesuki::PdNtesukiRecord::pn_iw,
 			   osl::ntesuki::PdNtesukiRecord::no_ps,
-			   osl::ntesuki::NtesukiSearcher::no_is,
+			   osl::ntesuki::PdNtesukiRecord::no_is,
 			   2);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);

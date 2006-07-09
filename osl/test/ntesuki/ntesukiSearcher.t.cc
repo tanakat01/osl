@@ -208,7 +208,7 @@ void NtesukiSearcherTest::testRecognizeAttackBack0()
 			   !isShortTest, 2,
 			   osl::ntesuki::PdNtesukiRecord::pn_iw,
 			   osl::ntesuki::PdNtesukiRecord::pn_ps,
-			   osl::ntesuki::NtesukiSearcher::tonshi_is,
+			   osl::ntesuki::PdNtesukiRecord::tonshi_is,
 			   0);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());

@@ -1,5 +1,17 @@
 #include "osl/ntesuki/ntesukiSearcher.tcc"
 
+bool osl::ntesuki::NtesukiSearcher::
+delay_non_pass = true;
+
+bool osl::ntesuki::NtesukiSearcher::
+pass_simulation = true;
+
+bool osl::ntesuki::NtesukiSearcher::
+delay_interpose = true;
+
+bool osl::ntesuki::NtesukiSearcher::
+delay_nopromote = true;
+
 /* ===================
  * Constructor / Destructor
  */
@@ -12,7 +24,7 @@ NtesukiSearcher(State& state,
 		int max_pass,
 		PdNtesukiRecord::IWScheme iwscheme,
 		PdNtesukiRecord::PSScheme psscheme,
-		ISScheme isscheme,
+		PdNtesukiRecord::ISScheme isscheme,
 		int tsumero_cost,
 		int tsumero_estimate)
   : state(state),
@@ -22,7 +34,7 @@ NtesukiSearcher(State& state,
     stop_flag(stop_flag),
     path(state.getTurn()),
     table(table_limit, verbose),
-    simulator(state, mg, path, table, verbose),
+    simulator(state, mg, path, table, isscheme, verbose),
     /* control on search */
     max_pass(max_pass),
     iwscheme(iwscheme),

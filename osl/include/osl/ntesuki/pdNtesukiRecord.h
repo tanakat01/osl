@@ -19,11 +19,9 @@ namespace osl
   {
     class PdNtesukiRecord;
     class RecordList;
-#ifdef GHI_WORKAROUND
     class PathEncodingList : public slist<PathEncoding>
     {
     };
-#endif
 
     /**
      * ある局面について，その局面を n手すきで探索した場合の
@@ -36,11 +34,21 @@ namespace osl
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
       static const unsigned int SIZE = NTESUKI_LIMIT;
-      enum IWScheme { no_iw = 0, strict_iw = 1, pn_iw = 2 };
-      enum PSScheme { no_ps = 0, pn_ps = 1 };
+      enum IWScheme { no_iw = 0,
+		      strict_iw = 1,
+		      pn_iw = 2 };
+
+      enum PSScheme { no_ps = 0,
+		      pn_ps = 1 };
+
+      enum ISScheme { no_is = 0,
+		      tonshi_is = 1,
+		      delay_is = 2,
+		      normal_is = 3 };
 
       static unsigned int fixed_search_depth;
       static unsigned int inversion_cost;
+      static bool use_dominance;
 
       /* Visit Lock
        */
@@ -231,7 +239,6 @@ namespace osl
 	read_check_defense[pass_left] = true;
       }
 
-#ifdef GHI_WORKAROUND
       /**
        * この path で loop になるか．
        */
@@ -248,7 +255,6 @@ namespace osl
       {
 	return !loop_path_list<P>()[pass_left].empty();
       }
-#endif
 
       /**
        * 最初に訪ずれたとき，手生成等を行う.
@@ -260,13 +266,11 @@ namespace osl
       }
 
       template <Player P> void
-      setUpAttackNode(NumEffectState& state,
-		      NtesukiMoveGenerator *mg,
-		      bool generate_move = true);
+      setUpNode(NumEffectState& state,
+		NtesukiMoveGenerator *mg,
+		bool generate_move = true,
+		const Move last_move = Move::INVALID());
 
-      template <Player P> void
-      setUpDefenseNode(NumEffectState& state,
-		       NtesukiMoveGenerator *mg);
 
       bool operator==(const PdNtesukiRecord& record)
       {
@@ -285,10 +289,8 @@ namespace osl
       moves_t best_move_black, best_move_white;
       records_t dominator_black, dominator_white;
       pdpieces_t pd_pieces_black, pd_pieces_white;
-#ifdef GHI_WORKAROUND
       /** 同一の局面で，Loop になっているものの Path */
       pell_t loop_path_list_black, loop_path_list_white;
-#endif
 
 
       PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */

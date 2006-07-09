@@ -152,6 +152,13 @@ namespace osl
       generate_all_moves(state, all_moves);
       moves = NtesukiMoveList(state, all_moves);
 
+      for (NtesukiMoveList::iterator move_it = moves.begin();
+	   move_it != moves.end(); move_it++)
+	move_it->setAttack();
+
+      if (!EffectUtil::isKingInCheck(P, state))
+	moves.push_front(NtesukiMove(Move::PASS(P)));
+#if 0
       //if under attack, all moves are treated as attack move
       if (EffectUtil::isKingInCheck(P, state))
       {
@@ -216,9 +223,10 @@ namespace osl
 	}
 #endif
       }//for each move in all_moves
-
       //add pass here
       moves.push_front(NtesukiMove(Move::PASS(P)));
+#endif
+
     }//generate
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
 							NtesukiMoveList& moves);

@@ -36,7 +36,7 @@ searchWithSecondsForThisMove(const GameState& gstate,
 	       true, 2,
 	       osl::ntesuki::PdNtesukiRecord::pn_iw,
 	       osl::ntesuki::PdNtesukiRecord::pn_ps,
-	       osl::ntesuki::NtesukiSearcher::delay_is, 2);
+	       osl::ntesuki::PdNtesukiRecord::delay_is, 2);
 
     try
     {

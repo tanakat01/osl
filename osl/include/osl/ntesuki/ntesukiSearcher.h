@@ -55,19 +55,20 @@ namespace osl
        */
       /** root node で最大何手すきを調べるのか */
       unsigned int max_pass;
-    public:
-      /* Schemes for searching inversions. */
-      enum ISScheme { no_is = 0,
-		      tonshi_is = 1,
-		      delay_is = 2,
-		      normal_is = 3 };
+
+      static bool delay_non_pass;
+      static bool pass_simulation;
+
+      static bool delay_interpose;
+      static bool delay_nopromote;
+
     private:
       /** Iterative widening の scheme */
       PdNtesukiRecord::IWScheme iwscheme;
       /** Player selection の scheme */
       PdNtesukiRecord::PSScheme psscheme;
       /** Inversion searching の scheme */
-      ISScheme isscheme;
+      PdNtesukiRecord::ISScheme isscheme;
 
       /** 詰めろな手に関する cost */
       int tsumero_cost;
@@ -118,7 +119,8 @@ namespace osl
 			     unsigned int disproofLimit,
 			     int pass_left,
 			     unsigned short distance,
-			     int non_checkmove_count);
+			     int non_checkmove_count,
+			     const Move last_move);
 
       /**
        * 防御に関する計算
@@ -131,7 +133,8 @@ namespace osl
 			      unsigned int disproofLimit,
 			      int pass_left,
 			      unsigned short distance,
-			      int non_checkmove_count);
+			      int non_checkmove_count,
+			      const Move last_move);
 
       template <Player P>
       class StateModifier
@@ -197,7 +200,7 @@ namespace osl
 		      int maxPass = PdNtesukiRecord::SIZE,
 		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pn_iw,
 		      PdNtesukiRecord::PSScheme psscheme = PdNtesukiRecord::no_ps,
-		      ISScheme isscheme = no_is,
+		      PdNtesukiRecord::ISScheme isscheme = PdNtesukiRecord::no_is,
 		      int tsumero_cost = 0,
 		      int tsumero_estimate = 0);
       ~NtesukiSearcher();

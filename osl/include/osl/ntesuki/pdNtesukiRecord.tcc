@@ -133,172 +133,99 @@ namespace osl
   }
 }
 
-/* - まず一手詰みがあるかどうか調べる
- * - ない場合は手生成をして，各手に関してコスト予想関数を呼び出す
+/* ノードの準備
+ * - 深さ固定 checkmate searcher を呼び出す
+ * - 手生成を行う
  */
 template <osl::Player P>
 void
 osl::ntesuki::PdNtesukiRecord::
-setUpAttackNode(NumEffectState& state,
-		NtesukiMoveGenerator *mg,
-		bool generate_move)
+setUpNode(NumEffectState& state,
+	  NtesukiMoveGenerator *mg,
+	  bool generate_move,
+	  const Move last_move)
 {
+  const Player O = PlayerTraits<P>::opponent;
+  const bool under_attack = EffectUtil::isKingInCheck(P, state);
+
   ntesuki_assert(moves.empty());
 
-  //first see if we have an immediate checmate
-  Move check_move;
-  FixedDepthSearcher fixed_searcher(state);
-  PieceStand proof_pieces;
-
-  if (!EffectUtil::isKingInCheck(P, state) &&
-      !by_fixed<P>() &&
-      fixed_search_depth)
+  /* 深さ固定 checkmate searcher を呼び出す */
+  if (!by_fixed<P>())
   {
-    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(fixed_search_depth,
-									 check_move, proof_pieces);
-    if (result_fixed.isCheckmateSuccess())
-    {
-      NtesukiMove* best_move = moves.add(check_move);
-      best_move->setCheck();
-      best_move->setImmediateCheckmate<P>();
+    FixedDepthSearcher fixed_searcher(state);
+    PieceStand proof_pieces;
 
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   best_move, NULL, false, &proof_pieces);
-      CATCH_DFPN;
-      by_fixed<P>() = true;
-      return;
-    }
-    else if (result_fixed.isCheckmateFail())
+    by_fixed<P>() = true;
+    if (under_attack)
     {
-      const Player O = PlayerTraits<P>::opponent;
-      PieceStand disproof_pieces = getPieceStand<O>();
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   NULL, NULL, false, &disproof_pieces);
-      CATCH_DFPN;
-      by_fixed<P>() = true;
+      //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
+      // the last move
+      const PdNtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
+									   fixed_search_depth,
+									   proof_pieces);
+      if (result_fixed.isCheckmateSuccess())
+      {
+	TRY_DFPN;
+	setResult<O>(0, result_fixed,
+		     NULL, NULL, false, &proof_pieces);
+	CATCH_DFPN;
+	
+	return;
+      }
+      else if (result_fixed.isCheckmateFail())
+      {
+	PieceStand disproof_pieces = getPieceStand<O>();
+	setResult<O>(0, result_fixed,
+		     NULL, NULL, false, &disproof_pieces);
+      }
+      else
+      {
+	setResult<O>(0, result_fixed,
+		     NULL, NULL, false);
+	setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
+		     NULL, NULL, false);
+      }
     }
-    else
+    else // not under attack
     {
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   NULL, NULL, false);
-      CATCH_DFPN;
-      TRY_DFPN;
-      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
-		   NULL, NULL, false);
-      CATCH_DFPN;
-      by_fixed<P>() = true;
+      Move check_move;
+      const PdNtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
+									      check_move,
+									      proof_pieces);
+      if (result_fixed.isCheckmateSuccess())
+      {
+	NtesukiMove* best_move = moves.add(check_move);
+	best_move->setCheck();
+	best_move->setImmediateCheckmate<P>();
+	
+	TRY_DFPN;
+	setResult<P>(0, result_fixed,
+		     best_move, NULL, false, &proof_pieces);
+	CATCH_DFPN;
+	
+	return;
+      }
+      else if (result_fixed.isCheckmateFail())
+      {
+	PieceStand disproof_pieces = getPieceStand<O>();
+	setResult<P>(0, result_fixed,
+		     NULL, NULL, false, &disproof_pieces);
+      }
+      else
+      {
+	setResult<P>(0, result_fixed,
+		     NULL, NULL, false);
+	setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
+		     NULL, NULL, false);
+      }
     }
   }
-  
+
   if (!generate_move) return;
 
   /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
    */
-  const bool under_attack = EffectUtil::isKingInCheck(P, state);
-  const Player O = PlayerTraits<P>::opponent;
-  if (!under_attack)
-  {
-    values<O>()[0] = ProofDisproof::NoCheckmate();
-  }
-  else
-  {
-    for (size_t i = 0; i < SIZE; ++i)
-    {
-      setNtesuki<O>(i);
-    }
-  }
-
-  //generate moves
-  mg->generateSlow(P, state, moves);
-  for (NtesukiMoveList::iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
-  {
-    const Move move = move_it->getMove();
-    if (move_it->isPass())
-    {
-      move_it->setHEstimates(1, 1);
-      continue;
-    }
-
-    unsigned int proof, disproof;
-    checkmate::LibertyEstimator::attackH(P, state, move,
-					 proof, disproof);
-    move_it->setHEstimates(proof, disproof);
-
-#ifdef PAWN_CHECKMATE_SENSITIVE
-    const Position from = move.from();
-    const Position to = move.to();
-    const Ptype ptype = move.ptype();
-
-    if (from.isOnBoard() &&
-	PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
-    {
-      move_it->setNoPromote();
-    }
-#endif
-  }
-}
-
-/* !!! attacker を引数として渡す？統一すべし
- */
-template <osl::Player P>
-void
-osl::ntesuki::PdNtesukiRecord::
-setUpDefenseNode(NumEffectState& state,
-		 NtesukiMoveGenerator *mg)
-{
-  const Player attacker = PlayerTraits<P>::opponent;
-
-  ntesuki_assert(moves.empty());
-  //first see if we have an immediate checmate
-  Move check_move;
-  FixedDepthSearcher fixed_searcher(state);
-  PieceStand proof_pieces;
-
-  if (!EffectUtil::isKingInCheck(P, state) &&
-      !by_fixed<P>() &&
-      fixed_search_depth)
-  {
-    PdNtesukiResult result_fixed = fixed_searcher.attack<P, true, false>(fixed_search_depth,
-									 check_move, proof_pieces);
-    if (result_fixed.isCheckmateSuccess())
-    {
-      NtesukiMove* best_move = moves.add(check_move);
-      best_move->setCheck();
-      best_move->setImmediateCheckmate<P>();
-    
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   best_move, NULL, false, &proof_pieces);
-      CATCH_DFPN;
-      by_fixed<P>() = true;
-    
-      return;
-    }
-    else if (result_fixed.isCheckmateFail())
-    {
-      const Player O = PlayerTraits<P>::opponent;
-      PieceStand disproof_pieces = getPieceStand<O>();
-      setResult<P>(0, result_fixed,
-		   NULL, NULL, false, &disproof_pieces);
-      by_fixed<P>() = true;
-    }
-    else
-    {
-      setResult<P>(0, result_fixed,
-		   NULL, NULL, false);
-      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
-		   NULL, NULL, false);
-    }
-  }
-
-  /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
-   */
-  const bool under_attack = EffectUtil::isKingInCheck(P, state);
-  const Player O = PlayerTraits<P>::opponent;
   if (!under_attack)
   {
     values<O>()[0] = ProofDisproof::NoCheckmate();
@@ -312,10 +239,8 @@ setUpDefenseNode(NumEffectState& state,
   }
   
   mg->generateSlow(P, state, moves);
-#ifdef DELAY_INTERPOSE
   const Ptype cheapest = getCheapestDrop(P, state);
   const Ptype secondCheapest = getSecondCheapestDrop(P, state, cheapest);
-#endif
 
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
@@ -328,37 +253,52 @@ setUpDefenseNode(NumEffectState& state,
       continue;
     }
 
-    unsigned int proof, disproof;
+    unsigned int proof = 1, disproof = 1;
+#if 0
     checkmate::LibertyEstimator::defenseH(attacker,
 					  state,
 					  move,
 					  proof,
 					  disproof);
+    checkmate::LibertyEstimator::attackH(P, state, move,
+					 proof, disproof);
+#endif
+
     move_it->setHEstimates(proof, disproof);
 
-#ifdef DELAY_INTERPOSE
     const Position from = move.from();
     const Position to = move.to();
     const Ptype ptype = move.ptype();
-    if (from.isPieceStand())
+
+    /* 駒のただ捨て(無駄合を含む)を記録 */
+    if (state.hasEffectBy(O, to))
     {
-      if ((ptype != cheapest)  && (ptype != secondCheapest))
+      if (from.isPieceStand())
       {
-	move_it->setInterpose();
+	if ((ptype != cheapest)  && (ptype != secondCheapest))
+	{
+	  move_it->setInterpose();
+	}
+	else if((! state.hasEffectBy(P, to))	// 自分の利きがない
+		&& (! state.hasMultipleEffectBy(O, to)))// 焦点でもない
+	{
+	  move_it->setInterpose();
+	}
       }
-      else if((! state.hasEffectBy(P, to))	// 自分の利きがない
-	      && (! state.hasMultipleEffectBy(alt(P), to)))// 焦点でもない
+      else if ((ptype != KING) &&
+	       (move.capturePtype() == PTYPE_EMPTY) &&
+	       (! state.hasMultipleEffectBy(P, to)))
       {
 	move_it->setInterpose();
       }
     }
-    else if ((ptype != KING) &&
-	     (move.capturePtype() == PTYPE_EMPTY) &&
-	     (! state.hasMultipleEffectBy(P, to)))
+
+    /* 不成を記録 */
+    if (from.isOnBoard() &&
+	PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
     {
-      move_it->setInterpose();
+      move_it->setNoPromote();
     }
-#endif
   }
 }
 
@@ -672,12 +612,10 @@ setFinal(int pass_left,
       }
     }
 
-#ifdef USE_DOMINANCE
-    if (!d)
+    if (!d && use_dominance)
     {
       propagate_proof<P>(pass_left);
     }
-#endif
     
 #ifdef COLLECT_GARBAGE
     //collect garbage
@@ -705,12 +643,10 @@ setFinal(int pass_left,
       setFinal<P>(pass_left - 1, r, m, d, ps, state);
     }
 
-#ifdef USE_DOMINANCE
-    if (!d)
+    if (!d && use_dominance)
     {
       propagate_disproof<P>(pass_left);
     }
-#endif
 
 #ifdef COLLECT_GARBAGE
     //collect garbage
@@ -883,7 +819,6 @@ movesForSimulation(int pass_left) const
   }
 }
 
-#ifdef GHI_WORKAROUND
 template <osl::Player P>
 bool osl::ntesuki::PdNtesukiRecord::
 isLoopWithPath(int pass_left,
@@ -910,7 +845,6 @@ setLoopWithPath(int pass_left,
   list_t& list = loop_path_list<P>()[pass_left];
   list.push_front(path);
 }
-#endif
 
 template <osl::Player P>
 const osl::ntesuki::PdNtesukiResult
@@ -927,12 +861,10 @@ getValueWithPath(int i,
 		 const PathEncoding path) const
 {
   if (values<P>()[i].isFinal()) return values<P>()[i];
-#ifdef GHI_WORKAROUND
   if (isLoopWithPath<P>(i, path))
   {
     return ProofDisproof::LoopDetection();
   }
-#endif
   return values<P>()[i];
 }
 
@@ -945,12 +877,10 @@ getValueOr(int max_pass_left,
 	   IWScheme iwscheme) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
-#ifdef GHI_WORKAROUND
   if (isLoopWithPath<P>(max_pass_left, path))
   {
     return ProofDisproof::LoopDetection();
   }
-#endif
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
 
@@ -959,9 +889,7 @@ getValueOr(int max_pass_left,
     unsigned int min_proof = ret.proof();
     for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
     {
-#ifdef GHI_WORKAROUND
       if (isLoopWithPath<P>(pass_left, path)) continue;
-#endif
       const PdNtesukiResult result = values<P>()[pass_left];
       min_proof = std::min(min_proof, ret.proof());
     }
@@ -979,12 +907,10 @@ getValueAnd(int max_pass_left,
 	    bool dual_lambda) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
-#ifdef GHI_WORKAROUND
   if (isLoopWithPath<P>(max_pass_left, path))
   {
     return ProofDisproof::LoopDetection();
   }
-#endif
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
   if (dual_lambda && max_pass_left != 0)
