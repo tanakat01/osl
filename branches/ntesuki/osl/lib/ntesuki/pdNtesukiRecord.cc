@@ -353,5 +353,135 @@ namespace osl
       }
       return os;
     }
+
+    std::ostream&
+    operator<<(std::ostream& os,
+	       const PdNtesukiRecord::IWScheme& s)
+    {
+      switch (s)
+      {
+      case PdNtesukiRecord::no_iw: os << "no_widening";
+	break;
+      case PdNtesukiRecord::strict_iw: os << "iterative_widening";
+	break;
+      case PdNtesukiRecord::pn_iw: os << "pnbased_widening";
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+      return os;
+    }
+
+    std::istream&
+    operator>>(std::istream& is,
+	       PdNtesukiRecord::IWScheme& s)
+    {
+      std::string token;
+      is >> token;
+
+      switch (token[0])
+      {
+      case 'n':
+	s = PdNtesukiRecord::no_iw;
+	break;
+      case 'i':
+	s = PdNtesukiRecord::strict_iw;
+	break;
+      case 'p':
+	s = PdNtesukiRecord::pn_iw;
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+      return is;
+    }
+
+    std::ostream&
+    operator<<(std::ostream& os,
+	       const PdNtesukiRecord::PSScheme& s)
+    {
+      switch (s)
+      {
+      case PdNtesukiRecord::no_ps: os << "single_lambda";
+	break;
+      case PdNtesukiRecord::pn_ps: os << "dual_lambda";
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+      return os;
+    }
+
+    std::istream&
+    operator>>(std::istream& is,
+	       PdNtesukiRecord::PSScheme& s)
+    {
+      std::string token;
+      is >> token;
+
+      switch (token[0])
+      {
+      case 'n':
+      case 's':
+	s = PdNtesukiRecord::no_ps;
+	break;
+      case 'p':
+      case 'd':
+	s = PdNtesukiRecord::pn_ps;
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+      return is;
+    }
+
+    std::ostream&
+    operator<<(std::ostream& os,
+	       const PdNtesukiRecord::ISScheme& s)
+    {
+      switch (s)
+      {
+      case PdNtesukiRecord::no_is: os << "katagyoku";
+	break;
+      case PdNtesukiRecord::tonshi_is: os << "tonshi-only";
+	break;
+      case PdNtesukiRecord::delay_is: os << "delay-inversion";
+	break;
+      case PdNtesukiRecord::normal_is: os << "full-inversion";
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+
+      return os;
+    }
+
+    std::istream&
+    operator>>(std::istream& is,
+	       PdNtesukiRecord::ISScheme& s)
+    {
+      std::string token;
+      is >> token;
+
+      switch (token[0])
+      {
+      case 'n':
+	s = PdNtesukiRecord::no_is;
+	break;
+      case 't':
+	s = PdNtesukiRecord::tonshi_is;
+	break;
+      case 'd':
+	s = PdNtesukiRecord::delay_is;
+	break;
+      case 'f':
+	s = PdNtesukiRecord::normal_is;
+	break;
+      default:
+	throw std::runtime_error("cannot parse string");
+      }
+      return is;
+    }
+
   }
 }

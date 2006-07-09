@@ -156,7 +156,6 @@ setUpNode(NumEffectState& state,
     FixedDepthSearcher fixed_searcher(state);
     PieceStand proof_pieces;
 
-    by_fixed<P>() = true;
     if (under_attack)
     {
       //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
@@ -171,13 +170,17 @@ setUpNode(NumEffectState& state,
 		     NULL, NULL, false, &proof_pieces);
 	CATCH_DFPN;
 	
+	by_fixed<O>() = true;
+
 	return;
       }
       else if (result_fixed.isCheckmateFail())
       {
-	PieceStand disproof_pieces = getPieceStand<O>();
+	PieceStand disproof_pieces = getPieceStand<P>();
 	setResult<O>(0, result_fixed,
 		     NULL, NULL, false, &disproof_pieces);
+
+	by_fixed<O>() = true;
       }
       else
       {
@@ -203,6 +206,8 @@ setUpNode(NumEffectState& state,
 	setResult<P>(0, result_fixed,
 		     best_move, NULL, false, &proof_pieces);
 	CATCH_DFPN;
+
+	by_fixed<P>() = true;
 	
 	return;
       }
@@ -211,6 +216,8 @@ setUpNode(NumEffectState& state,
 	PieceStand disproof_pieces = getPieceStand<O>();
 	setResult<P>(0, result_fixed,
 		     NULL, NULL, false, &disproof_pieces);
+
+	by_fixed<P>() = true;
       }
       else
       {

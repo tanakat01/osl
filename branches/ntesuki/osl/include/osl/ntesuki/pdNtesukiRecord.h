@@ -481,6 +481,21 @@ namespace osl
     };
     std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
 
+    std::ostream& operator<<(std::ostream&,
+			     const osl::ntesuki::PdNtesukiRecord::IWScheme&);
+    std::istream& operator>>(std::istream&,
+			     osl::ntesuki::PdNtesukiRecord::IWScheme&);
+
+    std::ostream& operator<<(std::ostream&,
+			     const osl::ntesuki::PdNtesukiRecord::PSScheme&);
+    std::istream& operator>>(std::istream&,
+			     osl::ntesuki::PdNtesukiRecord::PSScheme&);
+
+    std::ostream& operator<<(std::ostream&,
+			     const osl::ntesuki::PdNtesukiRecord::ISScheme&);
+    std::istream& operator>>(std::istream&,
+			     osl::ntesuki::PdNtesukiRecord::ISScheme&);
+
     class PdNtesukiRecord::VisitLock
     {
       PdNtesukiRecord* record;
