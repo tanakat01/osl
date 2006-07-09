@@ -1,16 +1,16 @@
 #include "osl/ntesuki/ntesukiSearcher.tcc"
 
 bool osl::ntesuki::NtesukiSearcher::
-delay_non_pass = true;
+delay_non_pass = false;
 
 bool osl::ntesuki::NtesukiSearcher::
-pass_simulation = true;
+pass_simulation = false;
 
 bool osl::ntesuki::NtesukiSearcher::
-delay_interpose = true;
+delay_interpose = false;
 
 bool osl::ntesuki::NtesukiSearcher::
-delay_nopromote = true;
+delay_nopromote = false;
 
 /* ===================
  * Constructor / Destructor
@@ -73,6 +73,18 @@ NtesukiSearcher(State& state,
 	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
 	      << "Inversion cost:\t" << PdNtesukiRecord::inversion_cost << "\n"
       ;
+    std::cerr << "enhancements: ";
+    if(NtesukiSearcher::delay_non_pass)
+      std::cerr << " DELAY_NON_PASS";
+    if (NtesukiSearcher::pass_simulation)
+      std::cerr << " PASS_SIMULATION";
+    if (NtesukiSearcher::delay_interpose)
+      std::cerr << " DELAY_INTERPOSE";
+    if(NtesukiSearcher::delay_nopromote)
+      std::cerr << " DELAY_NOPROMOTE";
+    if (PdNtesukiRecord::use_dominance)
+      std::cerr << " USE_DOMINANCE";
+    std::cerr << "\n";
   }
 }
 

@@ -56,6 +56,7 @@ namespace osl
       /** root node で最大何手すきを調べるのか */
       unsigned int max_pass;
 
+    public:
       static bool delay_non_pass;
       static bool pass_simulation;
 
