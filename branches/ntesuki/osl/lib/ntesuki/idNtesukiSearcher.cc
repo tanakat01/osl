@@ -15,7 +15,7 @@ IdNtesukiSearcher(State& state,
     maxPass(maxPass),  verbose(verbose), stop_flag(stop_flag),
     path(state.getTurn()),
     table(table_limit, verbose),
-    simulator(state, mg, path, table, verbose),
+    simulator(state, mg, path, table, PdNtesukiRecord::no_is, verbose),
     blockByAttackBack(0), blockByPass(0),
     pass_count(0), pass_success_count(0),
     pass_attack_count(0), pass_attack_success_count(0)

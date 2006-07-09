@@ -2,6 +2,7 @@
  */
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiSearcher.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
@@ -246,9 +247,7 @@ checkDefenseProof(const osl::ntesuki::PdNtesukiTable* table,
        move_it != moves.end(); move_it++)
   {
     const NtesukiMove& m = *move_it;
-#ifdef NO_CHECK_DEFENSE
     if (move_it->isCheck()) continue;
-#endif
     const HashKey key_child = key.newHashWithMove(m.getMove());
     const PdNtesukiRecord* record_child = table->find(key_child);
     if (!record->getDominator<attacker>(pass_left) &&
@@ -349,7 +348,6 @@ isConsistent(const PdNtesukiRecord* record,
   ntesuki_assert(record);
   const HashKey key = record->key;
 
-#ifdef GHI_WORKAROUND
   for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
   {
     if (record->getValue<attacker>(i) == ProofDisproof::LoopDetection())
@@ -358,7 +356,6 @@ isConsistent(const PdNtesukiRecord* record,
       return false;
     }
   }
-#endif
 
   const NtesukiMoveList& moves = record->moves;
   /* Check if each moves are sane
@@ -545,7 +542,6 @@ isConsistent(const PdNtesukiRecord* record,
 	}
       }
 
-#ifndef GHI_WORKAROUND
       if (!(record->getValueSlow(opponent, i).isCheckmateFail()))
       {
 	std::cerr << "best move set and not a checkmate\n"
@@ -554,7 +550,6 @@ isConsistent(const PdNtesukiRecord* record,
 		  << "\n" << *record;
 	return false;
       }
-#endif
     }
   }
   

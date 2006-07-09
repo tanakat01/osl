@@ -11,6 +11,9 @@ fixed_search_depth = 0;
 unsigned int osl::ntesuki::PdNtesukiRecord::
 inversion_cost = 0;
 
+bool osl::ntesuki::PdNtesukiRecord::
+use_dominance = false;
+
 /* constructor
  */
 osl::ntesuki::PdNtesukiRecord::
@@ -197,25 +200,17 @@ namespace osl
 
     template
     void PdNtesukiRecord::
-    setUpAttackNode<BLACK>(NumEffectState& state,
-			   NtesukiMoveGenerator *mg,
-			   bool generate_move);
+    setUpNode<BLACK>(NumEffectState& state,
+		     NtesukiMoveGenerator *mg,
+		     bool generate_move,
+		     const Move last_move);
 
     template
     void PdNtesukiRecord::
-    setUpAttackNode<WHITE>(NumEffectState& state,
-			   NtesukiMoveGenerator *mg,
-			   bool generate_move);
-
-    template
-    void PdNtesukiRecord::
-    setUpDefenseNode<BLACK>(NumEffectState& state,
-			    NtesukiMoveGenerator *mg);
-    
-    template
-    void PdNtesukiRecord::
-    setUpDefenseNode<WHITE>(NumEffectState& state,
-			    NtesukiMoveGenerator *mg);
+    setUpNode<WHITE>(NumEffectState& state,
+		     NtesukiMoveGenerator *mg,
+		     bool generate_move,
+		     const Move last_move);
 
     template
     const PdNtesukiRecord* PdNtesukiRecord::
@@ -274,7 +269,6 @@ namespace osl
     setPDPieces<WHITE>(int pass_left,
 		       const PieceStand p);
 
-#ifdef GHI_WORKAROUND
     template
     bool PdNtesukiRecord::
     isLoopWithPath<BLACK>(int pass_left,
@@ -294,7 +288,6 @@ namespace osl
     setLoopWithPath<WHITE>(int pass_left,
 			   const PathEncoding& path);
 
-#endif
     template
     const NtesukiMoveList& PdNtesukiRecord::
     movesForSimulation<BLACK>(int pass_left) const;

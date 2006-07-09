@@ -216,7 +216,7 @@ attack(PdNtesukiRecord* record,
   if (record->needMoveGeneration<attacker>())
   {
     TRY_DFPN;
-    record->setUpAttackNode<P>(state, mg);
+    record->setUpNode<P>(state, mg);
     CATCH_DFPN;
 
     if (record->getValue<attacker>(pass_left).isFinal())
@@ -442,7 +442,7 @@ defense(PdNtesukiRecord* record,
   if (record->needMoveGeneration<attacker>())
   {
     TRY_DFPN;
-    record->setUpDefenseNode<P>(state, mg);
+    record->setUpNode<P>(state, mg);
     CATCH_DFPN;
 
     if (record->getValue<attacker>(pass_left).isCheckmateFail())

@@ -30,12 +30,12 @@ namespace osl
     public:
       bool debug;
     private:
-
       PdNtesukiResult result;
       state_t& state;
       NtesukiMoveGenerator *mg;
       PathEncoding& path;
       PdNtesukiTable& table;
+      PdNtesukiRecord::ISScheme isscheme;
 
       /*
        * helpers
@@ -82,7 +82,8 @@ namespace osl
       void attackForProof(PdNtesukiRecord* record,
 			  const PdNtesukiRecord* record_orig,
 			  const unsigned int passLeft,
-			  unsigned short distance);
+			  unsigned short distance,
+			  const Move last_move);
       /**
        * Disproof 防御に関する計算
        */
@@ -91,7 +92,7 @@ namespace osl
 			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
-			   Position last_to);
+			   const Move last_move);
       /**
        * Disproof 攻撃に関する計算
        */
@@ -99,7 +100,8 @@ namespace osl
       void attackForDisproof(PdNtesukiRecord* record,
 			     const PdNtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance);
+			     unsigned short distancee,
+			     const Move last_move);
       /**
        * Disproof 防御に関する計算
        */
@@ -108,13 +110,14 @@ namespace osl
 			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance,
-			      Position last_to);
+			      const Move last_move);
 
     public:
       NtesukiSimulationSearcher(state_t& state,
 				NtesukiMoveGenerator *mg,
 				PathEncoding& path,
 				PdNtesukiTable& table,
+				PdNtesukiRecord::ISScheme ischeme,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
@@ -127,7 +130,8 @@ namespace osl
       startFromAttackProof(PdNtesukiRecord* record,
 			   const PdNtesukiRecord* record_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance);
+			   unsigned short distance,
+			   const Move last_move);
 
       /**
        * Start simulation to proof, P as Defender.
@@ -139,7 +143,7 @@ namespace osl
 			    const PdNtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
-			    const Position& last_to);
+			    const Move last_move);
 
       /**
        * Start simulation to disproof, P as Attacker.
@@ -150,7 +154,8 @@ namespace osl
       startFromAttackDisproof(PdNtesukiRecord* record,
 			      const PdNtesukiRecord* record_orig,
 			      const unsigned int passLeft,
-			      unsigned short distance);
+			      unsigned short distance,
+			      const Move last_move);
 
       /**
        * Start simulation to disproof, P as Defender.
@@ -162,7 +167,7 @@ namespace osl
 			       const PdNtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,
-			       const Position& last_to);
+			       const Move last_move);
 
       unsigned int nodeCount() const { return node_count; }
     };
