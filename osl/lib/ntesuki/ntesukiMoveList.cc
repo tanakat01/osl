@@ -13,13 +13,25 @@ NtesukiMoveList(const NumEffectState& state,
 		const osl::MoveVector& mv)
 {
   ntesuki_assert(empty());
-  for (size_t i = 0; i < mv.size(); ++i)
+  if (!state.getKingPosition(alt(state.getTurn())).isOnBoard())
   {
-    NtesukiMove move(mv[i]);
-    if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
-      move.setCheck();
-    assert(move.getRecord() == NULL);
-    push_front(move);
+    for (size_t i = 0; i < mv.size(); ++i)
+    {
+      NtesukiMove move(mv[i]);
+      assert(move.getRecord() == NULL);
+      push_front(move);
+    }
+  }
+  else
+  {
+    for (size_t i = 0; i < mv.size(); ++i)
+    {
+      NtesukiMove move(mv[i]);
+      if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
+	move.setCheck();
+      assert(move.getRecord() == NULL);
+      push_front(move);
+    }
   }
 }
 

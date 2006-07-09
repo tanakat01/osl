@@ -298,10 +298,7 @@ defenseForProof(PdNtesukiRecord* record,
     (distance < record->distance) ? distance : record->distance;
 
   /* 攻撃側に王手がかかっていないか調べる */
-  const Position attackKingPosition 
-    = state.template getKingPosition<PlayerTraits<P>::opponent>();
-  const bool invalidAttack
-    = state.hasEffectBy(P, attackKingPosition);
+  const bool invalidAttack = EffectUtil::isKingInCheck(PlayerTraits<P>::opponent, state);
   if (invalidAttack)
   {
     result = ProofDisproof::AttackBack();

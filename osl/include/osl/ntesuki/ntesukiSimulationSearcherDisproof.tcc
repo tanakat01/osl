@@ -111,10 +111,7 @@ attackForDisproof(PdNtesukiRecord* record,
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
   ntesuki_assert(record_orig);
 
-  const Position defenseKingPosition 
-    = state.template getKingPosition<PlayerTraits<P>::opponent>();
-  const bool invalid_defense
-    = state.hasEffectBy(P, defenseKingPosition);
+  const bool invalid_defense = EffectUtil::isKingInCheck(PlayerTraits<P>::opponent, state);
   if (invalid_defense)
   {
     result = ProofDisproof::Checkmate();
@@ -279,19 +276,7 @@ defenseForDisproof(PdNtesukiRecord* record,
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 
-  const Position defense_king_position
-    = state.template getKingPosition<P>();
-#ifndef NDEBUG
-  const bool under_attack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
-#else
-# ifdef ITERATIVE_WIDENING
-#  ifndef PN_BASED_WIDENING
-  const bool under_attack
-    = state.hasEffectBy(PlayerTraits<P>::opponent, defense_king_position);
-#  endif
-# endif
-#endif
+  const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
   ntesuki_assert(under_attack || (pass_left > 0));
 
@@ -306,11 +291,7 @@ defenseForDisproof(PdNtesukiRecord* record,
 
 #ifndef NDEBUG
   /* 攻撃側に王手がかかっていないか調べる */
-  const Position attackKingPosition 
-    = state.template getKingPosition<attacker>();
-  const bool invalidAttack
-    = state.hasEffectBy(P, attackKingPosition);
-  ntesuki_assert(!invalidAttack);
+  ntesuki_assert(EffectUtil::isKingInCheck(attacker, state));
 #endif
 
   /* n が少ないときの結果を確定 */
