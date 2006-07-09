@@ -6,15 +6,22 @@
   $ svn merge -r 2484:2543 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
   $ svn status >> debian/TODO
   $ svn commit -m "Merged the trunk changes r2484:2543 into this branch."
-2. Make a source tarball without .svn
-  svn export libosl_0.3.0+20060709 libosl_0.3.0+20060709.orig
-  tar libosl_0.3.0+20060709.orig.tar.gz libosl_0.3.0+20060709.orig
-3. Make ./configure by ./bootstrap
+
+2. Make configure files
+  Upgrage OSL version in the configure.in file.
+  $ cd test; ./makefile_generator.rb
+  $ ./configure by ./bootstrap
+
+3. Make a source tarball without .svn
+  $ svn export libosl_0.3.0+20060709 libosl_0.3.0+20060709.orig
+  $ tar libosl_0.3.0+20060709.orig.tar.gz libosl_0.3.0+20060709.orig
+
 4. make debian/control by fakeroot debian/rules clean
 
 * TODO
 
 SMP support
+tools
 
 
 ?      configure
@@ -22,9 +29,9 @@ SMP support
 M      test/search/quiescenceGenerator.t.cc
 M      test/search/quiescenceSearch.t.cc
 M      test/state/simpleState.t.cc
-A  +   test/misc/reorder.t.cc
+  A  +   test/misc/reorder.t.cc
 M      test/misc/nonBlockDelete.t.cc
-A  +   test/progress/effect5x3d.t.cc
+  A  +   test/progress/effect5x3d.t.cc
 ?      sample/Makefile.in
 ?      sample/quiescence/Makefile.in
 ?      sample/debug/Makefile.in
@@ -58,12 +65,12 @@ M      include/osl/category/silver.h
 M      include/osl/category/pawn.h
 M      include/osl/checkmate/checkMoveList.h
 M      include/osl/eval/progressEval.h
-A  +   include/osl/misc/reorder.h
-A  +   include/osl/progress/effect5x3d.h
+  A  +   include/osl/misc/reorder.h
+  A  +   include/osl/progress/effect5x3d.h
 M      include/osl/stat/probability.h
 M      makefile.local.sample
 M      tools/bi.pl
-A  +   tools/same-opening.pl
+  A  +   tools/same-opening.pl
 M      makefile.conf
 M      doc/Makefile.in
 ?      lib/Makefile.in
@@ -85,4 +92,4 @@ M      lib/eval/progressEval.cc
 M      lib/game_playing/csaClient.cc
 M      lib/game_playing/searchPlayer.cc
 M      lib/game_playing/weightTracer.cc
-A  +   lib/progress/effect5x3d.cc
+  A  +   lib/progress/effect5x3d.cc
