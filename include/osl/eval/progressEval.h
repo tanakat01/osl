@@ -8,6 +8,7 @@
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/progress/effect5x3.h"
+#include "osl/progress/effect5x3d.h"
 #include "osl/progress/progress32.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
@@ -25,10 +26,12 @@ namespace osl
       typedef PiecePairPieceEval opening_eval_t;
       typedef endgame::AttackDefense endgame_eval_t;
       typedef progress::Effect5x3 progress_t;
+      typedef progress::Effect5x3d defense_t;
     private:
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
       progress_t current_progress;
+      defense_t defense_effect;
       PawnBonus pawn_bonus;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
@@ -37,7 +40,8 @@ namespace osl
     public:
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
-	  current_progress(state), pawn_bonus(state), cache(INVALID)
+	  current_progress(state), defense_effect(state),
+	  pawn_bonus(state), cache(INVALID)
       {
       }
       static bool initialized() 
@@ -59,6 +63,8 @@ namespace osl
 			      Progress16 progress16,
 			      Progress16 black,
 			      Progress16 white,
+			      Progress16 black_defense,
+			      Progress16 white_defense,
 			      int pawn_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
@@ -71,7 +77,9 @@ namespace osl
 	
 	int result = value_opening*16 + 
 	  progress16.value() * (value_endgame-value_opening +
-				(white.value() - black.value()) * ((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4) /  16));
+				((white.value() - black.value()) * (PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4) +
+				 (black_defense.value() - white_defense.value()) *
+				 PtypeEvalTraits<BISHOP>::val) / 16);
 
 	result += pawn_bonus;
 	result &= ~(ROUND_UP-1);
@@ -91,6 +99,8 @@ namespace osl
 	  cache=composeValue(opening_eval.value(), endgame_eval.value(), 
 			     progress16(), current_progress.progress16(BLACK),
 			     current_progress.progress16(WHITE),
+			     defense_effect.progress16(BLACK),
+			     defense_effect.progress16(WHITE),
 			     pawn_bonus.value(progress16()));
 	  return cache;
 	}
@@ -109,6 +119,7 @@ namespace osl
 	opening_eval.doSimpleMove(state,from,to,promote_mask);
 	endgame_eval.doSimpleMove(state,from,to,promote_mask);
 	current_progress.doSimpleMove(state,from,to,promote_mask);
+	defense_effect.doSimpleMove(state,from,to,promote_mask);
 	pawn_bonus.doSimpleMove(state,from,to,promote_mask);
 	invalidateCache();
       }
@@ -117,6 +128,7 @@ namespace osl
 	opening_eval.doDropMove(state,to,ptype);
 	endgame_eval.doDropMove(state,to,ptype);
 	current_progress.doDropMove(state,to,ptype);
+	defense_effect.doDropMove(state,to,ptype);
 	pawn_bonus.doDropMove(state,to,ptype);
 	invalidateCache();
       }
@@ -127,6 +139,7 @@ namespace osl
 	opening_eval.doCaptureMove(state,from,to,victim,promote_mask);
 	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
 	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
+	defense_effect.doCaptureMove(state,from,to,victim,promote_mask);
 	pawn_bonus.doCaptureMove(state,from,to,victim,promote_mask);
 	invalidateCache();
       }
@@ -136,7 +149,8 @@ namespace osl
 	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
-			    Progress16(0), Progress16(0), 0);
+			    Progress16(0), Progress16(0), Progress16(0),
+			    Progress16(0), 0);
       }
 
       static int captureValue(PtypeO ptypeO)
@@ -144,7 +158,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
 			    Progress16(0), Progress16(0), Progress16(0),
-			    0);
+			    Progress16(0), Progress16(0), 0);
       }
     };
 

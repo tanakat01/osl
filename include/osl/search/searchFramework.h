@@ -69,12 +69,15 @@ namespace osl
       typedef CheckmateSearcherHolder<checkmate_t> holder_t;
       boost::shared_ptr<holder_t> checkmate_holder;
 #endif
+      size_t node_count;
     public:
       explicit SearchFramework(const HashEffectState& s, checkmate_t& checker,
 			       Table *t, Recorder& r);
+      SearchFramework(const SearchFramework&);
       ~SearchFramework();
 
       bool abort(Move) const;
+      size_t nodeCount() const { return node_count; }
     protected:
       /**
        * move を指した後の評価値を求める
@@ -155,7 +158,7 @@ namespace osl
 			   const Helper&, SearchMove& best_move, int& max_value);
       void shareCheckmateHolder(boost::shared_ptr<holder_t>&);
 #endif
-    }; // class AlphaBeta
+    }; // class SearchFramework
   } // namespace search
 } // namespace osl
 

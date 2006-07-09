@@ -90,6 +90,29 @@ namespace osl
 	return false;
       }
     };
+    /**
+     * 無理矢理矢倉をこじあげける
+     */
+    struct KnightAttackYagura : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char* getName() { return "KnightAttackYagura"; }
+      
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	if (move.ptype() != KNIGHT)
+	  return false;
+	const Player player = move.player();
+	if (!env.state->hasEffectByPtype<PAWN>(player, move.to()) ||
+	    !env.state->hasEffectByPtype<PAWN>(alt(player), move.to()))
+	  return false;
+	const Piece king = env.state->getKingPiece(alt(player));
+	// 敵の駒のあたりになってるのも調べる?
+	return king.position().x() == move.to().x() &&
+	  ((player == BLACK && king.position().y() - move.to().y() == 2) ||
+	   (player == WHITE && move.to().y() - king.position().y() == 2));
+      }
+    };
   } // namespace category
 } // namespace osl
 

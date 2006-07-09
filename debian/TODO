@@ -1,11 +1,88 @@
 * Procedure to create a new branch
-svn co ... libosl_0.2.0+20060428
-make a source tarball without .svn
-make ./configure by ./bootstrap
-make debian/control by fakeroot debian/rules clean
+
+1. Check out a new working directory 
+  $ svn co svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/branches/autotools2 \
+           libosl_0.3.0+20060709
+  $ svn merge -r 2484:2543 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
+  $ svn status >> debian/TODO
+  $ svn commit -m "Merged the trunk changes r2484:2543 into this branch."
+2. Make a source tarball without .svn
+  svn export libosl_0.3.0+20060709 libosl_0.3.0+20060709.orig
+  tar libosl_0.3.0+20060709.orig.tar.gz libosl_0.3.0+20060709.orig
+3. Make ./configure by ./bootstrap
+4. make debian/control by fakeroot debian/rules clean
 
 * TODO
 
 SMP support
 
 
+?      configure
+?      autom4te.cache
+M      test/search/quiescenceGenerator.t.cc
+M      test/search/quiescenceSearch.t.cc
+M      test/state/simpleState.t.cc
+A  +   test/misc/reorder.t.cc
+M      test/misc/nonBlockDelete.t.cc
+A  +   test/progress/effect5x3d.t.cc
+?      sample/Makefile.in
+?      sample/quiescence/Makefile.in
+?      sample/debug/Makefile.in
+?      sample/eval/Makefile.in
+?      sample/eval/ppair/Makefile.in
+?      sample/opening/Makefile.in
+?      sample/performance/Makefile.in
+?      sample/progress/Makefile.in
+?      sample/category/Makefile.in
+?      sample/record/Makefile.in
+M      debian/TODO
+M      include/osl/search/quiescenceSearch.tcc
+M      include/osl/search/simpleHashRecord.h
+M      include/osl/search/searchBase.h
+M      include/osl/search/alphaBeta.tcc
+M      include/osl/search/searchFramework.tcc
+M      include/osl/search/mtdf.tcc
+M      include/osl/search/quiescenceGenerator.tcc
+M      include/osl/search/searchMoveVector.h
+M      include/osl/search/quiescenceRecord.h
+M      include/osl/search/searchFramework.h
+M      include/osl/search/quiescenceGenerator.h
+M      include/osl/search/searchState.h
+M      include/osl/category/standardMoveGenerator.h
+M      include/osl/category/classify.tcc
+M      include/osl/category/addEffect.h
+M      include/osl/category/lance.h
+M      include/osl/category/knight.h
+M      include/osl/category/mate.h
+M      include/osl/category/silver.h
+M      include/osl/category/pawn.h
+M      include/osl/checkmate/checkMoveList.h
+M      include/osl/eval/progressEval.h
+A  +   include/osl/misc/reorder.h
+A  +   include/osl/progress/effect5x3d.h
+M      include/osl/stat/probability.h
+M      makefile.local.sample
+M      tools/bi.pl
+A  +   tools/same-opening.pl
+M      makefile.conf
+M      doc/Makefile.in
+?      lib/Makefile.in
+ M     lib
+M      lib/search/simpleHashRecord.cc
+M      lib/search/searchMoveVector.cc
+M      lib/category/silver.cc
+M      lib/category/pawn.cc
+M      lib/category/addEffect.cc
+M      lib/category/lance.cc
+M      lib/category/knight.cc
+M      lib/category/mate.cc
+M      lib/checkmate/checkMoveList.cc
+M      lib/checkmate/twinList.cc
+M      lib/checkmate/checkHashRecord.cc
+M      lib/eval/endgame/attackKing.cc
+M      lib/eval/endgame/defenseKing.cc
+M      lib/eval/progressEval.cc
+M      lib/game_playing/csaClient.cc
+M      lib/game_playing/searchPlayer.cc
+M      lib/game_playing/weightTracer.cc
+A  +   lib/progress/effect5x3d.cc

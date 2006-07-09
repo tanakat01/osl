@@ -15,6 +15,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
   PieceValues opening, endgame;
   const NumEffectState nstate(state);
   const progress_t progress(nstate);
+  const defense_t defense_effect(nstate);
   const PawnBonus pawn_bonus(state);
   opening_eval_t::setValues(state, opening);
   endgame_eval_t::setValues(state, endgame);
@@ -23,6 +24,8 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
     out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16,
 			  progress.progress16(BLACK),
 			  progress.progress16(WHITE),
+			  defense_effect.progress16(BLACK),
+			  defense_effect.progress16(WHITE),
 			  pawn_bonus.value(progress16));
   }
 }

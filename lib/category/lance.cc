@@ -8,6 +8,7 @@ namespace osl
   namespace category
   {
     DEF_CATEGORY_TABLE(FixedValueTable, LanceAttackKing);
+    DEF_CATEGORY_TABLE(FixedValueTable, LanceSacrifice);
   }
 }
 

@@ -104,6 +104,40 @@ namespace osl
 	moves.push_back(Move(to, SILVER, P));
       }
     };
+
+    /**
+     * Ê¢¶ä
+     */ 
+    struct SilverNextToKing : public FixedProbabilityCategory
+    {
+      static FixedValueTable probTable;
+      static const char *getName() { return "SilverNextToKing"; }
+
+      static bool isInCategory(const CategoryEnv &env, Move move)
+      {
+	if (move.ptype() != SILVER)
+	  return false;
+
+	const Player player = move.player();
+	const Piece king = env.state->getKingPiece(alt(player));
+	if (move.to().y() != king.position().y() ||
+	    !env.state->hasEffectByPtype<KING>(alt(player), move.to()) ||
+	    env.state->countEffect(alt(player), move.to()) != 1)
+	  return false;
+	if (((player == BLACK && move.to().y()) == 2 ||
+	     (player == WHITE && move.to().y() == 8)) &&
+	    ((move.to().x() < 4 && move.to().x() == king.position().y() + 1) ||
+	     (move.to().x() > 6 && move.to().x() + 1 == king.position().y())))
+	{
+	  return
+	    env.state->hasEffectBy(player,
+				   Board_Table.nextPosition(player, move.to(), U)) ||
+	    env.state->hasEffectBy(player,
+				   Board_Table.nextPosition(player, move.to(), D));
+	}
+	return false;
+      }
+    };
   } // namespace category
 } // namespace osl
 

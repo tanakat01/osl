@@ -15,6 +15,9 @@ printf "%4d / %4d \t... %f %s\n",
     $win, $total, $prob, ($prob < $significance) ? "*" : "";
 printf "%4d / %4d \tfor significance %f\n",
     &significant_win($p, $total, $significance), $total, $significance;
+printf "[%f : %f ]\tfor significance %f\n",
+    &significant_prob($total, $win, $significance), 
+    1.0 - &significant_prob($total, $total-$win, $significance), $significance;
 
 # foreach my $s (0.01, 0.05, 0.1) {
 #     foreach my $t (10, 20, 50, 100, 200, 500, 1000) {
@@ -75,4 +78,21 @@ sub cnr($$){
     return 1
 	if (($n == $r) || ($r == 0));
     return exp(log_cnr($n,$r));
+}
+
+sub significant_prob ($$$) {
+    my ($total, $win, $significance) = @_;
+    my $last_significant = 0.0;
+    my $step = 1; # 1.0/$step is used
+    while ($step <= 128) {
+	for (my $i=0; $last_significant*$step+$i<$step; ++$i) {
+	    my $p=($step*$last_significant + $i) / $step;
+	    my $prob = &probability_cumulative($p, $total, $win);
+	    last
+		if ($prob > $significance);
+	    $last_significant = $p;
+	}
+	$step *= 2;
+    }   
+    return $last_significant;
 }

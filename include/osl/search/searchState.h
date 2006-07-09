@@ -315,6 +315,21 @@ namespace osl
 	current_state.changeTurn();
 	return threatmate;
       }
+      template <Player P>
+      bool isThreatmateStateShort(int depth, Move& threatmate_move)
+      {
+	assert(P == path().turn());
+	current_state.changeTurn();
+
+	const Player Opponent = PlayerTraits<P>::opponent;
+
+	checkmate::FixedDepthSearcher searcher(current_state);
+	const ProofDisproof pdp
+	  = searcher.hasCheckmateMove<Opponent>(depth, threatmate_move);
+
+	current_state.changeTurn();
+	return pdp.isCheckmateSuccess();
+      }
       virtual bool abort(Move) const;
 
       bool tryThreatmate() const 

@@ -2,6 +2,8 @@
 #include "osl/search/searchMove.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/misc/fixedCapacityVector.h"
+#include "osl/misc/reorder.h"
 #include <algorithm>
 #include <iostream>
 
@@ -63,6 +65,29 @@ namespace osl
 	return EvalTraits<P>::betterThan(l_value, r_value);
       }
     };
+    template <Player P>
+    struct SearchValueIndexCompare
+    {
+      typedef FixedCapacityVector<std::pair<int,int>,Move::MaxUniqMoves> vector_t;
+      vector_t *values;
+      const int default_value;
+      
+      explicit SearchValueIndexCompare(vector_t *v, int d) 
+	: values(v), default_value(d) {}
+      int value(int index) const { return (*values)[index].first; }
+      int logProb(int index) const { return (*values)[index].second; }
+      bool operator()(int l, int r) const
+      {
+	const int l_value = value(l);
+	const int r_value = value(r);
+	if (l_value == default_value && r_value == default_value)
+	{
+	  if (logProb(l) != logProb(r))
+	    return logProb(l) < logProb(r);
+	}	
+	return EvalTraits<P>::betterThan(l_value, r_value);
+      }
+    };
 
     template void SearchMoveVector::sortByValue<BLACK>(int);
     template void SearchMoveVector::sortByValue<WHITE>(int);
@@ -82,10 +107,41 @@ SearchMoveVector::sortByProbabilityReverse()
 
 template <osl::Player P>
 void osl::search::
-SearchMoveVector::sortByValue(int default_value)
+SearchMoveVector::sortByValueUP(int default_value)
 {
   // CAVEAT: this implementation is mt-unsafe
   std::sort(begin(), end(), SearchValueCompare<P>(default_value));
+}
+
+template <osl::Player P>
+void osl::search::
+SearchMoveVector::sortByValueMP(int default_value)
+{
+  if (empty())
+    return;
+  
+  FixedCapacityVector<std::pair<int,int>,Move::MaxUniqMoves> values;
+  FixedCapacityVector<int,Move::MaxUniqMoves> indices;
+  SearchValueCompare<P> comp(default_value);
+  for (const_iterator p=begin(); p!=end(); ++p) {
+    values.push_back(std::make_pair(comp.value(**p), (*p)->getLogProb()));
+    indices.push_back(indices.size());
+  }
+  std::sort(indices.begin(), indices.end(), 
+	    SearchValueIndexCompare<P>(&values, default_value));
+
+  misc::Reorder::reorder(begin(), end(), indices);
+}
+
+template <osl::Player P>
+void osl::search::
+SearchMoveVector::sortByValue(int default_value)
+{
+#ifndef OSL_SMP
+  sortByValueUP<P>(default_value);
+#else
+  sortByValueMP<P>(default_value);
+#endif
 }
 
 // ;;; Local Variables:
