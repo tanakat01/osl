@@ -12,7 +12,7 @@ NtesukiSimulationSearcher(state_t& state,
 			  PathEncoding&
 			  path,
 			  PdNtesukiTable& table,
-			  PdNtesukiRecord::ISScheme ischeme,
+			  PdNtesukiRecord::ISScheme isscheme,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
