@@ -72,6 +72,10 @@ namespace osl
 	{
 	  result -= (black_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
 	}
+	if (black_knight > 2)
+	{
+	  result -= (black_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
 	if (white_lance > 1)
 	{
 	  result += (white_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
@@ -79,6 +83,10 @@ namespace osl
 	if (white_knight > 1)
 	{
 	  result += (white_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+	if (white_knight > 2)
+	{
+	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
 
 	return result;
