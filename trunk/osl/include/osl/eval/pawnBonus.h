@@ -56,6 +56,10 @@ namespace osl
 	else if (black_pawn == 0 && black_pawn_total < white_pawn_total){
 	  result -= PtypeEvalTraits<PAWN>::val / 2;
 	}
+	if (black_pawn >= 9)
+	{
+	  result -= (black_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
 	if (white_pawn > 1)
 	  {
 	    result += (white_pawn - 1) * progress16.value() * 
@@ -63,6 +67,10 @@ namespace osl
 	  }
 	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
 	  result += PtypeEvalTraits<PAWN>::val / 2;
+	}
+	if (white_pawn >= 9)
+	{
+	  result += (white_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
 	if (black_lance > 1)
 	{
