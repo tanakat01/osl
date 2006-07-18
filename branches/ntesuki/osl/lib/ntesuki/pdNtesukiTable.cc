@@ -28,12 +28,18 @@ osl::ntesuki::PdNtesukiTable::
     ntesuki_hash_map::const_iterator hit = this->begin();
     while (hit != this->end())
     {
-      const RecordList record_list = hit->second;
-      for (RecordList::const_iterator p = record_list.begin();
+      const PdNtesukiRecord::RecordList& record_list = hit->second;
+      for (PdNtesukiRecord::RecordList::const_iterator p = record_list.begin();
 	   p != record_list.end(); ++p)
       {
 	const PdNtesukiRecord& r = *p;
-	depths[r.distance]++;
+	const unsigned short d = r.distance;
+	if (d >= 200)
+	{
+	  std::cerr << d << r << "\n";
+	  abort();
+	}
+	depths[d]++;
       }
       hit++;
     }
