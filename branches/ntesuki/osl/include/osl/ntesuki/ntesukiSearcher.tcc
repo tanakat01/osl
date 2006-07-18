@@ -481,11 +481,12 @@ attack(PdNtesukiRecord* record,
   /* 攻める手の実行
    */
   bool read_nopromote = false;
+  bool use_old = false;
+ old_child_rejuvinated_attack:
+
 #ifdef SIMULATE_SIBLINGS_FAIL
  re_search_attack:
 #endif
-  bool use_old = false;
-
   for (;;)
   {
     ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).proof() != 0);
@@ -613,6 +614,11 @@ attack(PdNtesukiRecord* record,
 	    continue;
 	  }
 	}
+	else if (use_old)
+	{
+	  use_old = false;
+	  goto old_child_rejuvinated_attack;
+	}
       }
     
       /* Proof Disproof の調整はここで */
@@ -658,6 +664,7 @@ attack(PdNtesukiRecord* record,
 	  !read_nopromote && (pass_left > 0 || pawn_checkmate))
       {
 	read_nopromote = true;
+	use_old = false;
 	continue;
       }
 
@@ -988,7 +995,8 @@ defense(PdNtesukiRecord* record,
     {
       std::cerr << "dd " << result_defender << "\n";
     }
-    if (result_defender.proof() + PdNtesukiRecord::inversion_cost < disproof_limit &&
+    if (!result_defender.isFinal() &&
+	result_defender.proof() + PdNtesukiRecord::inversion_cost < disproof_limit &&
 	result_defender.disproof() < proof_limit)
     {
       PdNtesukiRecord::UnVisitLock unVisitLock(record);
@@ -1079,6 +1087,7 @@ defense(PdNtesukiRecord* record,
   }
   bool use_old = false;
 
+ old_child_rejuvinated_defense:
 #ifdef SIMULATE_SIBLINGS_SUCCESS
  re_search_defense:
 #endif
@@ -1193,11 +1202,17 @@ defense(PdNtesukiRecord* record,
 
 	if (record_child->distance <= record->distance)
 	{
+	  min_old_child_age = std::min(record_child->distance,
+				       min_old_child_age);
 	  if (!use_old)
 	  {
-	    min_old_child_age = std::min(record_child->distance, min_old_child_age);
 	    continue;
 	  }
+	}
+	else if (use_old)
+	{
+	  use_old = false;
+	  goto old_child_rejuvinated_defense;
 	}
       }//has record
 
@@ -1247,6 +1262,7 @@ defense(PdNtesukiRecord* record,
 	ntesuki_assert(!under_attack);
 
 	read_non_pass = true;
+	use_old = false;
 	record->setNtesuki<attacker>(pass_left);
 
 	NtesukiMove move_pass = moves.front();
@@ -1268,6 +1284,7 @@ defense(PdNtesukiRecord* record,
 	  read_interpose == false)
       {
 	read_interpose = true;
+	use_old = false;
 	record->setReadInterpose(pass_left);
 	TRY_DFPN;
 	handleInterpose<P>(record, distance, pass_left);
