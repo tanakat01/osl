@@ -218,10 +218,6 @@ defense(int min_ntesuki,
 
   if(!record_child)
   {
-    std::cerr << "--------------------\n"
-	      << *record
-	      << move << "\n"
-	      << "--------------------\n";
     return;
   }
   const HashKey key_child = record_child->key;
