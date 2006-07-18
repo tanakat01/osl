@@ -410,32 +410,6 @@ defense(PdNtesukiRecord* record,
     distance : record->distance;
 
   result = record->getValue<attacker>(pass_left);
-  /* n が少ないときの結果を参照
-   * - when n equals 0, this node is disproven unless is under attack
-   */
-  if (pass_left > 1 ||
-      (pass_left == 1 && under_attack))
-  {
-    result = record->getValue<attacker>(pass_left - 1);
-
-    if (result.proof() < depth_left)
-    {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
-      TRY_DFPN;
-
-      defense<P>(record, depth, depth_left,
-		 pass_left - 1, distance);
-
-      CATCH_DFPN;
-      RETURN_ON_STOP;
-    }
-
-    result = record->getValue<attacker>(pass_left);
-    if (result.isFinal())
-    {
-      RETURN;
-    }
-  }
 
   /* 通常の手生成
    */
@@ -523,7 +497,7 @@ defense(PdNtesukiRecord* record,
     }
 
     if (proof < depth_left)
-      {
+    {
       PdNtesukiRecord *record_child =
 	table.allocateWithMove(record, distance + 1, move);
       result = record_child->getValue<attacker>(pass_left_child);
@@ -565,7 +539,6 @@ defense(PdNtesukiRecord* record,
       {
 	unknown = true;
       }
-      
     }
     else//move not considered
     {
@@ -578,10 +551,14 @@ defense(PdNtesukiRecord* record,
   {
     result = ProofDisproof::ProofDisproof(depth_left, 100);
   }
-  else /* 全ての手が普通に反証された */
+  else
   {
-    result = ProofDisproof::NoCheckmate();
+    result = ProofDisproof::Checkmate();
   }
+  TRY_DFPN;
+  record->setResult<attacker>(pass_left, result, NULL, NULL, false,
+			      NULL, &state);
+  CATCH_DFPN;
   RETURN;
 }
 

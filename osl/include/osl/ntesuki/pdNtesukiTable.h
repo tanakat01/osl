@@ -41,7 +41,7 @@ namespace osl
     class PdNtesukiTable
     {
     private:
-      typedef hash_map<SignatureKey, RecordList> ntesuki_hash_map;
+      typedef hash_map<SignatureKey, PdNtesukiRecord::RecordList> ntesuki_hash_map;
 
     public:
       class Table : public ntesuki_hash_map
@@ -69,8 +69,9 @@ namespace osl
 	{
 	  if (numEntry < capacity)
 	  {
-	    RecordList *record_list = &(ntesuki_hash_map::operator[](key.getSignatureKey()));
-	    for (RecordList::iterator p = record_list->begin();
+	    PdNtesukiRecord::RecordList *record_list =
+	      &(ntesuki_hash_map::operator[](key.getSignatureKey()));
+	    for (PdNtesukiRecord::RecordList::iterator p = record_list->begin();
 		 p != record_list->end(); ++p)
 	    {
 	      if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
@@ -81,8 +82,8 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    record_list->push_front(PdNtesukiRecord(distance, key,
-						    white_stand, record_list));
+	    const PdNtesukiRecord r(distance, key, white_stand, record_list);
+	    record_list->push_front(r);
 	    PdNtesukiRecord *result = &(record_list->front());
 
 	    return result;
@@ -112,7 +113,7 @@ namespace osl
 	  {
 	    return 0;
 	  }
-	  for (RecordList::iterator p = hit->second.begin();
+	  for (PdNtesukiRecord::RecordList::iterator p = hit->second.begin();
 	       p != hit->second.end(); ++p)
 	  {
 	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く

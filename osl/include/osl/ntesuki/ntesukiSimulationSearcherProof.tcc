@@ -365,6 +365,7 @@ defenseForProof(PdNtesukiRecord* record,
 
     const NtesukiMove *move_orig = find_move(move, moves_orig);
     if (isscheme != PdNtesukiRecord::normal_is &&
+	isscheme != PdNtesukiRecord::delay_is &&
 	move.isCheck() && pass_left > 0) continue;
     if (!move_orig ||
 	move_orig->isCheck() != move.isCheck())

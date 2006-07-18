@@ -18,7 +18,6 @@ namespace osl
   namespace ntesuki
   {
     class PdNtesukiRecord;
-    class RecordList;
     class PathEncodingList : public slist<PathEncoding>
     {
     };
@@ -27,9 +26,11 @@ namespace osl
      * ある局面について，その局面を n手すきで探索した場合の
      * 結果を保持しておくクラス
      */
+
     class PdNtesukiRecord
     {
     public:
+      typedef slist<PdNtesukiRecord> RecordList;
       /**
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
@@ -529,14 +530,6 @@ namespace osl
 	record->setVisited();
       }
     };
-    /**
-     * PdNtesukiRecord のリスト.
-     * - PdNtesukiTable で同じ局面を持つ
-     */
-    class RecordList : public slist<PdNtesukiRecord>
-    {
-    };
-
   }//ntesuki
 }//osl
 
