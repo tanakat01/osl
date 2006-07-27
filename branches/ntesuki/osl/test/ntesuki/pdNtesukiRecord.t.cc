@@ -28,7 +28,7 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
 public:
   void testGenerate()
   {
-    RecordList list;
+    PdNtesukiRecord::RecordList list;
     PdNtesukiRecord nr(0u, HashKey(), PieceStand(), &list);
 
     for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
@@ -44,7 +44,7 @@ public:
 
   void testModify()
   {
-    RecordList list;
+    PdNtesukiRecord::RecordList list;
     PdNtesukiRecord nr(0, HashKey(), PieceStand(), &list);
     const PdNtesukiRecord& nrc = nr;
 
@@ -99,7 +99,7 @@ public:
     {\
       if (!isShortTest) std::cerr << "\nBEFORE " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
-      RecordList list;\
+      PdNtesukiRecord::RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
@@ -129,7 +129,7 @@ public:
     {\
       if (!isShortTest) std::cerr << "\nAFTER  " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
-      RecordList list;\
+      PdNtesukiRecord::RecordList list;\
       PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
       best_move.setRecord(&best_record);\
@@ -270,7 +270,7 @@ public:
 #if 0
   void testSmartPtr()
   {
-    RecordList list;
+    PdNtesukiRecord::RecordList list;
     PdNtesukiRecord nr(0u, HashKey(), &list);
 
     {
