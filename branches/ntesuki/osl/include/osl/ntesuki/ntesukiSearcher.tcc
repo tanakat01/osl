@@ -484,9 +484,7 @@ attack(PdNtesukiRecord* record,
   bool use_old = false;
  old_child_rejuvinated_attack:
 
-#ifdef SIMULATE_SIBLINGS_FAIL
  re_search_attack:
-#endif
   for (;;)
   {
     ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).proof() != 0);
@@ -574,9 +572,9 @@ attack(PdNtesukiRecord* record,
 
 	  ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	  move.setCheckmateFail<attacker>(pass_left);
-#ifdef SIMULATE_SIBLINGS_FAIL
-	  if (!move.isCheck() &&
-	  result_child != ProofDisproof::LoopDetection())
+	  if (ptt_siblings_fail &&
+	      !move.isCheck() &&
+	      result_child != ProofDisproof::LoopDetection())
 	  {
 	    TRY_DFPN;
 	    simulateSiblingsFail<P>(record, record_child, pass_left, distance,
@@ -585,7 +583,6 @@ attack(PdNtesukiRecord* record,
 	    CATCH_DFPN;
 	    goto re_search_attack;
 	  }
-#endif
 	  continue;
 	}
 	else if (0 == proof)//µÍ¤ß / brinkmate
@@ -801,8 +798,9 @@ attack(PdNtesukiRecord* record,
       {
 	best_move->setPawnDropCheckmate();
       }
-#ifdef SIMULATE_SIBLINGS_FAIL
-      if (!best_move->isCheck() &&
+
+      if (ptt_siblings_fail &&
+	  !best_move->isCheck() &&
 	  result_child != ProofDisproof::LoopDetection())
       {
 	TRY_DFPN;
@@ -811,7 +809,6 @@ attack(PdNtesukiRecord* record,
 				sibling_attack_count);
 	CATCH_DFPN;
       }
-#endif
     }
     ntesuki_assert(table.isConsistent<attacker>(record, state));
   }//for(;;)
@@ -1088,9 +1085,7 @@ defense(PdNtesukiRecord* record,
   bool use_old = false;
 
  old_child_rejuvinated_defense:
-#ifdef SIMULATE_SIBLINGS_SUCCESS
  re_search_defense:
-#endif
   for (;;)
   {
     /* min_disproof, sum_proof, selectChild ¤ò¼Â¹Ô
@@ -1166,8 +1161,7 @@ defense(PdNtesukiRecord* record,
 	{
 	  ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	  move.setCheckmateSuccess<attacker>(pass_left);
-#ifdef SIMULATE_SIBLINGS_SUCCESS
-	  if (!move.isCheck())
+	  if (ptt_siblings_success && !move.isCheck())
 	  {
 	    TRY_DFPN;
 	    simulateSiblingsSuccess<P>(record, record_child, pass_left, distance,
@@ -1177,9 +1171,6 @@ defense(PdNtesukiRecord* record,
 	  }
 	  //re search as simulation is done.
 	  goto re_search_defense;
-#else
-	  continue;
-#endif
 	}
 	else if (result_child.isCheckmateFail())//È¿¾Ú
 	{
@@ -1268,7 +1259,7 @@ defense(PdNtesukiRecord* record,
 	NtesukiMove move_pass = moves.front();
 	ntesuki_assert(move_pass.isPass());
 
-	if (pass_simulation)
+	if (ptt_invalid_defense)
 	{
 	  PdNtesukiRecord *record_pass = move_pass.getRecord();
 	  TRY_DFPN;
@@ -1464,13 +1455,8 @@ defense(PdNtesukiRecord* record,
     else if (result_child.isCheckmateSuccess())
     {
       best_move->setCheckmateSuccess<attacker>(pass_left);
-      if (0
-#ifdef PASS_SIMULATION
-	  || best_move->isPass()
-#endif
-#ifdef SIMULATE_SIBLINGS_SUCCESS
-	  || !best_move->isCheck()
-#endif
+      if ((ptt_invalid_defense && best_move->isPass()) ||
+	  (ptt_siblings_success && !best_move->isCheck())
 	  )
       {
 	TRY_DFPN;

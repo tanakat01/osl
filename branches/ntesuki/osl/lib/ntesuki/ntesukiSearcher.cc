@@ -4,13 +4,19 @@ bool osl::ntesuki::NtesukiSearcher::
 delay_non_pass = false;
 
 bool osl::ntesuki::NtesukiSearcher::
-pass_simulation = false;
+ptt_invalid_defense = false;
 
 bool osl::ntesuki::NtesukiSearcher::
 delay_interpose = false;
 
 bool osl::ntesuki::NtesukiSearcher::
 delay_nopromote = false;
+
+bool osl::ntesuki::NtesukiSearcher::
+ptt_siblings_fail = false;
+
+bool osl::ntesuki::NtesukiSearcher::
+ptt_siblings_success = false;
 
 /* ===================
  * Constructor / Destructor
