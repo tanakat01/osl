@@ -82,7 +82,7 @@ NtesukiSearcher(State& state,
     std::cerr << "enhancements: ";
     if(NtesukiSearcher::delay_non_pass)
       std::cerr << " DELAY_NON_PASS";
-    if (NtesukiSearcher::pass_simulation)
+    if (NtesukiSearcher::ptt_invalid_defense)
       std::cerr << " PASS_SIMULATION";
     if (NtesukiSearcher::delay_interpose)
       std::cerr << " DELAY_INTERPOSE";

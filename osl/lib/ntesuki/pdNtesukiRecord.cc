@@ -317,12 +317,12 @@ namespace osl
     template
     const PdNtesukiResult PdNtesukiRecord::
     getValueAnd<BLACK>(int max_pass_left, const PathEncoding pat,
-		       IWScheme iwscheme, bool dual_lambda) const;
+		       IWScheme iwscheme, PSScheme psscheme) const;
 
     template
     const PdNtesukiResult PdNtesukiRecord::
     getValueAnd<WHITE>(int max_pass_left, const PathEncoding pat,
-		       IWScheme iwscheme, bool dual_lambda) const;
+		       IWScheme iwscheme, PSScheme psscheme) const;
 
 
     std::ostream&
