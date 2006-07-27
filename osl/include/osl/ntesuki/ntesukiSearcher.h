@@ -58,10 +58,13 @@ namespace osl
 
     public:
       static bool delay_non_pass;
-      static bool pass_simulation;
+      static bool ptt_invalid_defense;
 
       static bool delay_interpose;
       static bool delay_nopromote;
+
+      static bool ptt_siblings_fail;
+      static bool ptt_siblings_success;
 
     private:
       /** Iterative widening ¤Î scheme */
@@ -136,6 +139,7 @@ namespace osl
 			      unsigned short distance,
 			      int non_checkmove_count,
 			      const Move last_move);
+
 
       template <Player P>
       class StateModifier
