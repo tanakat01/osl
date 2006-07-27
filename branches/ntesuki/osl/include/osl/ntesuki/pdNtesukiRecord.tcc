@@ -911,7 +911,7 @@ osl::ntesuki::PdNtesukiRecord::
 getValueAnd(int max_pass_left,
 	    const PathEncoding path,
 	    IWScheme iwscheme,
-	    bool dual_lambda) const
+	    PSScheme psscheme) const
 {
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
   if (isLoopWithPath<P>(max_pass_left, path))
@@ -920,7 +920,7 @@ getValueAnd(int max_pass_left,
   }
 
   PdNtesukiResult ret = values<P>()[max_pass_left];
-  if (dual_lambda && max_pass_left != 0)
+  if (psscheme && max_pass_left != 0)
   {
     /* max_pass_left - 1 まで敵の PN を見て，
      * こちらの DN より小さかったら先に読む.
