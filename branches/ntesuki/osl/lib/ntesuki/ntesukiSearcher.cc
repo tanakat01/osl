@@ -18,6 +18,9 @@ ptt_siblings_fail = false;
 bool osl::ntesuki::NtesukiSearcher::
 ptt_siblings_success = false;
 
+bool osl::ntesuki::NtesukiSearcher::
+ptt_uncle = false;
+
 /* ===================
  * Constructor / Destructor
  */
@@ -80,6 +83,8 @@ NtesukiSearcher(State& state,
 	      << "Inversion cost:\t" << PdNtesukiRecord::inversion_cost << "\n"
       ;
     std::cerr << "enhancements: ";
+    if(NtesukiSearcher::ptt_uncle)
+      std::cerr << " PTT_UNCLE";
     if(NtesukiSearcher::delay_non_pass)
       std::cerr << " DELAY_NON_PASS";
     if (NtesukiSearcher::ptt_invalid_defense)
@@ -125,12 +130,10 @@ osl::ntesuki::NtesukiSearcher::
 	      << "sibling_fail(" << sibling_attack_success_count
 	      << "/" << sibling_attack_count << ")\n"
       
-#if 0
 	      << "is_att(" << isshogi_attack_success_count
 	      << "/" << isshogi_attack_count << ")\t"
 	      << "is_def(" << isshogi_defense_success_count
 	      << "/" << isshogi_defense_count << ")\n"
-#endif
       ;
   }
 }

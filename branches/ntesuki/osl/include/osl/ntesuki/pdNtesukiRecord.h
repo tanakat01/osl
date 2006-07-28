@@ -263,7 +263,7 @@ namespace osl
       template <Player P>
       bool needMoveGeneration() const
       {
-	return moves.empty();
+	return !moves_generated;
       }
 
       template <Player P> void
@@ -299,6 +299,10 @@ namespace osl
       bool visited;
       bool by_simulation;
       bool by_fixed_black, by_fixed_white;
+      bool moves_generated;
+    public:
+      bool do_oracle_attack;
+    private:
       CArray<bool, SIZE> read_interpose;
       CArray<bool, SIZE> read_check_defense;
       flags_t is_ntesuki_black, is_ntesuki_white;
