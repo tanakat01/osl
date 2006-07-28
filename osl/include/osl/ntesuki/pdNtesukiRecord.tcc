@@ -25,8 +25,8 @@ propagate_proof(int pass_left)
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
-	TRY_DFPN;
 	PieceStand ps = getPDPieces<P>(pass_left);
+	TRY_DFPN;
 	it->setResult<P>(pass_left, getValue<P>(pass_left),
 			 getBestMove<P>(pass_left), this, false,
 			 &ps);
@@ -64,8 +64,8 @@ propagate_disproof(int pass_left)
     {
       if (!it->getValue<P>(pass_left).isFinal())
       {
-	TRY_DFPN;
 	PieceStand ps = getPDPieces<P>(pass_left);
+	TRY_DFPN;
 	it->setResult<P>(pass_left, getValue<P>(pass_left),
 			 getBestMove<P>(pass_left), this, false,
 			 &ps);
@@ -148,89 +148,98 @@ setUpNode(NumEffectState& state,
   const Player O = PlayerTraits<P>::opponent;
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
-  ntesuki_assert(moves.empty());
+  /* Simulation 等で lambda^2 が証明・反証されたときには moves は empty ではないが，
+   * 全ての手が生成されているわけではないので set up が必要．
+   * TODO: simulation 時の best move が二重生成されるので，重複チェックが必要
+   */
+  //ntesuki_assert(moves.empty());
+  ntesuki_assert(!moves_generated);
 
   /* 深さ固定 checkmate searcher を呼び出す */
-  if (!by_fixed<P>())
+
+  if (under_attack && !by_fixed<O>())
   {
+    by_fixed<O>() = true;
+
     FixedDepthSearcher fixed_searcher(state);
     PieceStand proof_pieces;
-
-    if (under_attack)
+    //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
+    // the last move
+    const PdNtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
+									 fixed_search_depth,
+									 proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
     {
-      //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
-      // the last move
-      const PdNtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
-									   fixed_search_depth,
-									   proof_pieces);
-      if (result_fixed.isCheckmateSuccess())
-      {
-	TRY_DFPN;
-	setResult<O>(0, result_fixed,
-		     NULL, NULL, false, &proof_pieces);
-	CATCH_DFPN;
-	
-	by_fixed<O>() = true;
-
-	return;
-      }
-      else if (result_fixed.isCheckmateFail())
-      {
-	PieceStand disproof_pieces = getPieceStand<P>();
-	setResult<O>(0, result_fixed,
-		     NULL, NULL, false, &disproof_pieces);
-
-	by_fixed<O>() = true;
-      }
-      else
-      {
-	setResult<O>(0, result_fixed,
-		     NULL, NULL, false);
-	setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
-		     NULL, NULL, false);
-      }
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   NULL, NULL, false, &proof_pieces);
+      CATCH_DFPN;
+            
+      return;
     }
-    else if (state.template getKingPosition<O>().isOnBoard())
+    else if (result_fixed.isCheckmateFail())
     {
-      Move check_move;
-      const PdNtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
-									      check_move,
-									      proof_pieces);
-      if (result_fixed.isCheckmateSuccess())
-      {
-	NtesukiMove* best_move = moves.add(check_move);
-	best_move->setCheck();
-	best_move->setImmediateCheckmate<P>();
-	
-	TRY_DFPN;
-	setResult<P>(0, result_fixed,
-		     best_move, NULL, false, &proof_pieces);
-	CATCH_DFPN;
+      PieceStand disproof_pieces = getPieceStand<P>();
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   NULL, NULL, false, &disproof_pieces);
+      CATCH_DFPN;      
+    }
+    else
+    {
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   NULL, NULL, false);
+      setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
+		   NULL, NULL, false);
+      CATCH_DFPN;
+    }
+  }
+  else if (state.template getKingPosition<O>().isOnBoard() && !by_fixed<P>())
+  {
+    by_fixed<P>() = true;
 
-	by_fixed<P>() = true;
-	
-	return;
-      }
-      else if (result_fixed.isCheckmateFail())
-      {
-	PieceStand disproof_pieces = getPieceStand<O>();
-	setResult<P>(0, result_fixed,
-		     NULL, NULL, false, &disproof_pieces);
-
-	by_fixed<P>() = true;
-      }
-      else
-      {
-	setResult<P>(0, result_fixed,
-		     NULL, NULL, false);
-	setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
-		     NULL, NULL, false);
-      }
+    FixedDepthSearcher fixed_searcher(state);
+    PieceStand proof_pieces;
+    Move check_move;
+    
+    const PdNtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
+									    check_move,
+									    proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
+    {
+      NtesukiMove* best_move = moves.add(check_move);
+      best_move->setCheck();
+      best_move->setImmediateCheckmate<P>();
+      
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   best_move, NULL, false, &proof_pieces);
+      CATCH_DFPN;            
+      return;
+    }
+    else if (result_fixed.isCheckmateFail())
+    {
+      PieceStand disproof_pieces = getPieceStand<O>();
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false, &disproof_pieces);
+      CATCH_DFPN;
+    }
+    else
+    {
+      TRY_DFPN;
+      setResult<P>(0, result_fixed,
+		   NULL, NULL, false);
+      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
+		   NULL, NULL, false);
+      CATCH_DFPN;
     }
   }
 
   if (!generate_move) return;
-
+  moves_generated = true;
+  
   /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
    */
   if (!under_attack)
@@ -643,10 +652,10 @@ setFinal(int pass_left,
     dominator<P>()[pass_left] = d;
 
     if (pass_left != 0 &&
-	!(m && m->isPass()) &&
 	!values<P>()[pass_left - 1].isCheckmateFail()
 	)
     {
+      ntesuki_assert(!m || !m->isPass());
       setFinal<P>(pass_left - 1, r, m, d, ps, state);
     }
 
@@ -713,7 +722,6 @@ setResult(int i,			//i tesuki
   else
   {
     values<P>()[i] = r;
-
     /* Dominance between lambda order */
     int order = 0;
     for (; order < i; order++)
@@ -727,6 +735,9 @@ setResult(int i,			//i tesuki
     ++order;
     for (; order < (int)SIZE; order++)
     {
+      /* L^order が AttackBack等で既に disproof されている場合 */
+      if (values<P>()[order].isCheckmateFail()) continue;
+      
       if (values<P>()[order].disproof() <  r.disproof())
       {
 	values<P>()[order] = ProofDisproof(values<P>()[order].proof(),
@@ -898,7 +909,8 @@ getValueOr(int max_pass_left,
     {
       if (isLoopWithPath<P>(pass_left, path)) continue;
       const PdNtesukiResult result = values<P>()[pass_left];
-      min_proof = std::min(min_proof, ret.proof());
+      ntesuki_assert(result.disproof() <= ret.disproof());
+      min_proof = std::min(min_proof, result.proof());
     }
     ret = PdNtesukiResult(min_proof, ret.disproof());
   }
@@ -932,7 +944,7 @@ getValueAnd(int max_pass_left,
     if (!result_opponent.isFinal() &&
 	result_opponent.proof() + inversion_cost < ret.disproof())
     {
-      ret = ProofDisproof(result_opponent.disproof(), //本来は ret.proof()
+      ret = ProofDisproof(result_opponent.disproof(), //最も単純なモデルでは ret.proof()
 			  result_opponent.proof() + inversion_cost);
     }
   }

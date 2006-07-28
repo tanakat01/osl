@@ -550,9 +550,12 @@ attack(PdNtesukiRecord* record,
 	}
 
 	const PathEncoding path_child(path, move.getMove());
-	const PdNtesukiResult result_child =
+	PdNtesukiResult result_child;
+	TRY_DFPN;
+	result_child =
 	  record_child->getValueAnd<attacker>(pass_left, path_child,
 					      iwscheme, psscheme);
+	CATCH_DFPN;
 	proof = result_child.proof();
 	disproof = result_child.disproof();
 
@@ -748,6 +751,11 @@ attack(PdNtesukiRecord* record,
 									    path_child);
     if (!result_child.isFinal())
     {
+      if (best_move->isCheck())
+      {
+	oracle_attack = NULL;
+      }
+
       AttackHelper<NtesukiSearcher, P> helper(this,
 					      result_child,
 					      record_child,
@@ -1061,18 +1069,75 @@ defense(PdNtesukiRecord* record,
       CATCH_DFPN;
       RETURN (ProofDisproof::NoEscape());
     }
-    else if (result_cur.isFinal())//will this happen?
-    {
-      RETURN (result_cur);
-    }
   }
   NtesukiMoveList& moves = record->moves;
   ntesuki_assert(!moves.empty());
   ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).isUnknown());
 
+  /* IS 将棋の simulation */
+  if (record->do_oracle_attack && oracle_attack)
+  {
+    record->do_oracle_attack = false;
+    
+    ntesuki_assert(ptt_uncle && !under_attack); // 本来は pass_left >= 1 か
+    NtesukiMove& pass = record->moves.front();
+    ntesuki_assert(pass.isPass());
+    
+    PdNtesukiRecord *record_pass = table.allocateWithMove(record,
+							  distance + 1,
+							  pass);
+    if (record_pass->isVisited())
+    {
+      /* ループ発見 */
+      record->setLoopWithPath<attacker>(pass_left, path);
+      assert(record->isLoopWithPath<attacker>(pass_left, path));
+      TRY_DFPN;
+      record->setResult<attacker>(pass_left, PdNtesukiResult(1, 1), NULL, NULL, false);
+      CATCH_DFPN;
+      PdNtesukiResult val = ProofDisproof::LoopDetection();
+      RETURN (ProofDisproof::LoopDetection());
+    }
+    
+    ntesuki_assert(record_pass);
+    const PathEncoding path_pass(path, pass.getMove());
+    const PdNtesukiResult result_pass = record_pass->getValueWithPath<attacker>(pass_left - 1,
+										path_pass);
+    if (!result_pass.isFinal())
+    {
+      ++isshogi_attack_count;
+      
+      bool simulation_result;
+      CallSimulationDefense<NtesukiSimulationSearcher, P>
+	helper(simulator, record_pass, oracle_attack,
+	       pass_left - 1, distance + 1, simulation_result, pass.getMove());
+      TRY_DFPN;
+      ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, pass.getMove(), helper);
+      CATCH_DFPN;
+      RETURN_ON_STOP ProofDisproof::NoCheckmate();
+      
+      if (simulation_result)
+      {
+	++isshogi_attack_success_count;
+	ntesuki_assert(record_pass->getValueWithPath<attacker>(pass_left - 1,
+							       path_pass).isCheckmateSuccess());
+	pass.setBySimulation();
+	pass.setCheckmateSuccess<attacker>(pass_left);
+	record->setNtesuki<attacker>(pass_left);
+	
+	if (ptt_invalid_defense)
+	{
+	  TRY_DFPN;
+	  simulateSiblingsSuccess<P>(record, record_pass, pass_left, distance,
+				     pass_success_count,
+				     pass_count);
+	  CATCH_DFPN;
+	}
+      }
+    }
+  }
+
   /* 受ける手の実行
    */
-  
   bool read_interpose = record->readInterpose(pass_left);
   bool read_non_pass = record->isNtesuki<attacker>(pass_left);
   if (under_attack) ntesuki_assert(read_non_pass);
@@ -1138,9 +1203,12 @@ defense(PdNtesukiRecord* record,
 	int pass_left_child = pass_left;
 	if (move.isPass()) --pass_left_child;
 	const PathEncoding path_child(path, move.getMove());
-	const PdNtesukiResult result_child =
+	PdNtesukiResult result_child;
+	TRY_DFPN;
+	result_child =
 	  record_child->getValueOr<attacker>(pass_left_child, path_child,
 					     iwscheme);
+	CATCH_DFPN;
 	
 	if (record_child->isVisited())
 	{
@@ -1407,7 +1475,18 @@ defense(PdNtesukiRecord* record,
     if (!result_child.isFinal())
     {
       int gyakuoute_count_child = gyakuoute_count;
-      if (best_move->isCheck()) ++gyakuoute_count_child;
+      if (best_move->isCheck())
+      {
+	++gyakuoute_count_child;
+	if (ptt_uncle && !under_attack &&
+	    delay_non_pass && read_non_pass)
+	{
+	  NtesukiMove& pass = moves.front();
+	  ntesuki_assert(pass.isPass());
+	  oracle_attack = pass.getRecord();
+	  ntesuki_assert(oracle_attack);
+	}
+      }
 
       DefenseHelper<NtesukiSearcher, P> helper(this,
 					       result_child,

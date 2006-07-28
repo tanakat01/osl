@@ -66,6 +66,8 @@ namespace osl
       static bool ptt_siblings_fail;
       static bool ptt_siblings_success;
 
+      static bool ptt_uncle;
+
     private:
       /** Iterative widening ¤Î scheme */
       PdNtesukiRecord::IWScheme iwscheme;
