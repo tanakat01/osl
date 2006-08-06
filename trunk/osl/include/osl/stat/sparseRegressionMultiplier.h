@@ -70,9 +70,11 @@ namespace osl
     {
       /** 調整する重みの dimension.  訓練例の数は直接管理しない */
       unsigned int m_dimA;
+      /** regularization term */
+      double m_lambda;
     public:
       // CREATORS
-      explicit SparseRegressionMultiplier(unsigned int dimA=0);
+      explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
     protected:
@@ -110,9 +112,11 @@ namespace osl
     class BinarySparseRegressionMultiplier : public MatrixMultiplier
     {
       unsigned int m_dimA;
+      double m_lambda;
     public:
       // CREATORS
-      explicit BinarySparseRegressionMultiplier(unsigned int dimA);
+      explicit BinarySparseRegressionMultiplier(unsigned int dimA,
+						double lambda=0.0);
       ~BinarySparseRegressionMultiplier();
       // MANIPULATORS
       // ACCESSORS

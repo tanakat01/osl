@@ -7,8 +7,9 @@
 
 // CREATORS
 osl::stat::
-SparseRegressionMultiplier::SparseRegressionMultiplier(unsigned int dimA)
-  : m_dimA(dimA)
+SparseRegressionMultiplier::SparseRegressionMultiplier(unsigned int dimA,
+						       double lambda)
+  : m_dimA(dimA), m_lambda(lambda)
 {
 }
 
@@ -28,7 +29,7 @@ void osl::stat::
 SparseRegressionMultiplier::prod(const double *x, double *out) const
 {
   newIteration();
-  std::fill(&out[0], &out[m_dimA], 0.0);
+  std::fill(&out[0], &out[m_dimA], m_lambda);
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
@@ -49,7 +50,7 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
   boost::scoped_array<double> values(new double[dim()]);
 	
   std::fill(&xty[0], &xty[dim()], 0.0);
-  std::fill(&diag_inv[0], &diag_inv[dim()], 0.0);
+  std::fill(&diag_inv[0], &diag_inv[dim()], m_lambda);
 
   unsigned int instance_id=0;
   unsigned int non_zeros;
@@ -114,8 +115,9 @@ SparseRegressionMultiplier::dim() const
 /* ------------------------------------------------------------------------- */
 // CREATORS
 osl::stat::
-BinarySparseRegressionMultiplier::BinarySparseRegressionMultiplier(unsigned int dimA)
-  : m_dimA(dimA)
+BinarySparseRegressionMultiplier::
+BinarySparseRegressionMultiplier(unsigned int dimA, double lambda)
+  : m_dimA(dimA), m_lambda(lambda)
 {
 }
 
@@ -135,7 +137,7 @@ void osl::stat::
 BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
 {
   newIteration();
-  std::fill(&out[0], &out[m_dimA], 0.0);
+  std::fill(&out[0], &out[m_dimA], m_lambda);
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   unsigned int non_zeros;
