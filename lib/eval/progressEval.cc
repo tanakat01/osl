@@ -16,7 +16,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
   const NumEffectState nstate(state);
   const progress_t progress(nstate);
   const defense_t defense_effect(nstate);
-  const PawnBonus pawn_bonus(state);
+  const MinorPieceBonus minor_piece_bonus(state);
   opening_eval_t::setValues(state, opening);
   endgame_eval_t::setValues(state, endgame);
   for (int i=0; i<Piece::SIZE; ++i)
@@ -26,7 +26,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  pawn_bonus.value(progress16));
+			  minor_piece_bonus.value(progress16));
   }
 }
 

@@ -1,7 +1,7 @@
-/* pawnBonus.h
+/* minorPieceBonus.h
  */
-#ifndef EVAL_PAWNBONUS_H
-#define EVAL_PAWNBONUS_H
+#ifndef EVAL_MINORPIECEBONUS_H
+#define EVAL_MINORPIECEBONUS_H
 
 #include "osl/eval/pieceEval.h"
 #include "osl/progress/progress16.h"
@@ -15,14 +15,14 @@ namespace osl
     /**
      * 歩切れなどの評価
      */
-    class PawnBonus
+    class MinorPieceBonus
     {
       CArray<int,2> pawn_on_stand;
       CArray<int,2> lance_on_stand;
       CArray<int,2> knight_on_stand;
       CArray<int,2> pawns;
     public:
-      PawnBonus(const SimpleState& state) 
+      MinorPieceBonus(const SimpleState& state) 
       {
 	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
 	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
@@ -165,7 +165,7 @@ namespace osl
   } // namespace eval
 } // namespace osl
 
-#endif /* EVAL_PAWNBONUS_H */
+#endif /* EVAL_MINORPIECEBONUS_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
