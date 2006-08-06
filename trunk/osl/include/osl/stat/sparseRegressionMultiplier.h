@@ -25,6 +25,17 @@ namespace osl
 	return value;
       }
     };
+    struct DoubleReferenceReader : public DoubleReader
+    {
+      const double& value;
+      explicit DoubleReferenceReader(double& v) : value(v)
+      {
+      }
+      double read()
+      {
+	return value;
+      }
+    };
     struct DoubleArrayReader : public DoubleReader
     {
       const double *array;
