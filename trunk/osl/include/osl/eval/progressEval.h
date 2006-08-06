@@ -4,7 +4,7 @@
 #define EVAL_PROGRESSEVAL_H
 
 #include "osl/eval/pieceEval.h"
-#include "osl/eval/pawnBonus.h"
+#include "osl/eval/minorPieceBonus.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/progress/effect5x3.h"
@@ -32,7 +32,7 @@ namespace osl
       endgame_eval_t endgame_eval;
       progress_t current_progress;
       defense_t defense_effect;
-      PawnBonus pawn_bonus;
+      MinorPieceBonus minor_piece_bonus;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
       };
@@ -41,7 +41,7 @@ namespace osl
       ProgressEval(const NumEffectState& state) 
 	: opening_eval(state), endgame_eval(state),
 	  current_progress(state), defense_effect(state),
-	  pawn_bonus(state), cache(INVALID)
+	  minor_piece_bonus(state), cache(INVALID)
       {
       }
       static bool initialized() 
@@ -65,7 +65,7 @@ namespace osl
 			      Progress16 white,
 			      Progress16 black_defense,
 			      Progress16 white_defense,
-			      int pawn_bonus)
+			      int minor_piece_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
 	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
@@ -81,7 +81,7 @@ namespace osl
 				 (black_defense.value() - white_defense.value()) *
 				 PtypeEvalTraits<BISHOP>::val) / 16);
 
-	result += pawn_bonus;
+	result += minor_piece_bonus;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
@@ -101,7 +101,7 @@ namespace osl
 			     current_progress.progress16(WHITE),
 			     defense_effect.progress16(BLACK),
 			     defense_effect.progress16(WHITE),
-			     pawn_bonus.value(progress16()));
+			     minor_piece_bonus.value(progress16()));
 	  return cache;
 	}
       }
@@ -120,7 +120,7 @@ namespace osl
 	endgame_eval.doSimpleMove(state,from,to,promote_mask);
 	current_progress.doSimpleMove(state,from,to,promote_mask);
 	defense_effect.doSimpleMove(state,from,to,promote_mask);
-	pawn_bonus.doSimpleMove(state,from,to,promote_mask);
+	minor_piece_bonus.doSimpleMove(state,from,to,promote_mask);
 	invalidateCache();
       }
       void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
@@ -129,7 +129,7 @@ namespace osl
 	endgame_eval.doDropMove(state,to,ptype);
 	current_progress.doDropMove(state,to,ptype);
 	defense_effect.doDropMove(state,to,ptype);
-	pawn_bonus.doDropMove(state,to,ptype);
+	minor_piece_bonus.doDropMove(state,to,ptype);
 	invalidateCache();
       }
       void doCaptureMove(const NumEffectState& state,
@@ -140,7 +140,7 @@ namespace osl
 	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
 	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
 	defense_effect.doCaptureMove(state,from,to,victim,promote_mask);
-	pawn_bonus.doCaptureMove(state,from,to,victim,promote_mask);
+	minor_piece_bonus.doCaptureMove(state,from,to,victim,promote_mask);
 	invalidateCache();
       }
     public:
