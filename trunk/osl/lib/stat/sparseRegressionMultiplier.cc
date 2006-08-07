@@ -29,7 +29,14 @@ void osl::stat::
 SparseRegressionMultiplier::prod(const double *x, double *out) const
 {
   newIteration();
-  std::fill(&out[0], &out[m_dimA], m_lambda);
+  if (m_lambda) {
+    for (size_t i=0; i<m_dimA; ++i) {
+      out[i] = m_lambda * x[i];
+    }
+  }
+  else {
+    std::fill(&out[0], &out[m_dimA], 0.0);
+  }
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
@@ -137,7 +144,14 @@ void osl::stat::
 BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
 {
   newIteration();
-  std::fill(&out[0], &out[m_dimA], m_lambda);
+  if (m_lambda) {
+    for (size_t i=0; i<m_dimA; ++i) {
+      out[i] = m_lambda * x[i];
+    }
+  }
+  else {
+    std::fill(&out[0], &out[m_dimA], 0.0);
+  }
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   unsigned int non_zeros;
