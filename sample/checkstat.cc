@@ -53,7 +53,7 @@ bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
 bool showEscapeFilename = false;
-bool forceAttack = false;
+bool force_attack = false;
 bool useDominanceRelation = false;
 int numCheckmate=0, numEscape=0, numUnkown=0;
 bool useOutlineFormat = false;
@@ -113,7 +113,7 @@ int main(int argc, char **argv)
       break;
     case 'p':	showProofTree = true;
       break;
-    case 't':	forceAttack = true;
+    case 't':	force_attack = true;
       break;
     case 'T':	treesizefs.reset(new std::ofstream(optarg));
       tree_size_out = &*treesizefs;
@@ -231,8 +231,9 @@ void testWinOrLose(const char *curFilename,
   typedef typename Searcher::table_t table_t;
   HashEffectState state((NumEffectState(sstate)));
   const PathEncoding path(state.getTurn());
-  if ((! forceAttack) 
-      && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+  const Position my_king = state.template getKingPosition<P>();
+  if ((! force_attack) 
+      && ! my_king.isPieceStand() && state.hasEffectBy(alt(P), my_king))
   {
     // 相手から王手がかかっている
     RealTime timer(0);

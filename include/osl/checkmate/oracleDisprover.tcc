@@ -407,9 +407,9 @@ namespace osl
       }
       void operator()(Position)
       {
-	const Position defenseKingPosition
+	const Position defense_king_position
 	  = (*state).template getKingPosition<PlayerTraits<Attacker>::opponent>();
-	*result = state->hasEffectBy(Attacker, defenseKingPosition);
+	*result = state->hasEffectBy(Attacker, defense_king_position);
       }
     };
   } // namespace checkmate
@@ -449,10 +449,11 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
   check_assert(! record->proofDisproof().isFinal());
   check_assert(! record->findLoop(path, table.getTwinTable()));
 #ifdef CHECKMATE_DEBUG
-  const Position attackKingPosition=(*state).template getKingPosition<P>();
-  const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  check_assert(! state->hasEffectBy(alt(P),attackKingPosition)); // 王手をかけたら自玉が取られる
-  check_assert(state->hasEffectBy(P,defenseKingPosition)); // 王手になってない
+  const Position attack_king_position=(*state).template getKingPosition<P>();
+  const Position defense_king_position=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
+  check_assert(attack_king_position.isPieceStand()
+	       || ! state->hasEffectBy(alt(P),attack_king_position)); // 王手をかけたら自玉が取られる
+  check_assert(state->hasEffectBy(P,defense_king_position)); // 王手になってない
 #endif
   if (oracle.guide->proofDisproof() == ProofDisproof::NoEscape())
   {
