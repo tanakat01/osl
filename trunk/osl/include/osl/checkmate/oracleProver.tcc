@@ -317,12 +317,13 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
   check_assert(! record->isVisited);
   record->isVisited = true;
 #ifndef NDEBUG
-  const Position attackKingPosition=(*state).template getKingPosition<P>();
-  const Position defenseKingPosition=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
+  const Position attack_king_position=(*state).template getKingPosition<P>();
+  const Position defense_king_position=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   // 王手をかけたら自玉が取られる状態 or 王手になっていなかった場合
   // 今はないはず
-  check_assert((! state->hasEffectBy(alt(P),attackKingPosition))
-	       && state->hasEffectBy(P,defenseKingPosition));
+  check_assert((attack_king_position.isPieceStand()
+		|| ! state->hasEffectBy(alt(P),attack_king_position))
+	       && state->hasEffectBy(P,defense_king_position));
 #endif
   if (record->needMoveGeneration())
   {

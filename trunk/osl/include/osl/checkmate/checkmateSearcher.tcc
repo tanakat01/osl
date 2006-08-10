@@ -144,9 +144,9 @@ setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
 #ifndef NDEBUG
-  const Position opKingPosition
+  const Position op_king_position
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
+  check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
   Move check_move;
   const bool in_check = EffectUtil::isKingInCheck(P, *state);
@@ -461,9 +461,10 @@ setUpDefenseNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面
 #ifdef CHECKMATE_DEBUG
-  const Position opKingPosition=(*state).template getKingPosition<P>();
+  const Position op_king_position=(*state).template getKingPosition<P>();
   // 王手をかけたら自玉が取られる状態
-  check_assert(! state->hasEffectBy(alt(P),opKingPosition));
+  check_assert(op_king_position.isPieceStand()
+	       || ! state->hasEffectBy(alt(P),op_king_position));
 #endif
   CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
 					record->parent->bestMove->move);
