@@ -38,7 +38,7 @@ namespace osl
 		   MoveVector& out) const
       {
 	const LRUMoves& moves = killer_moves[depth];
-	for (size_t i=0; i<moves.capacity(); ++i)
+	for (size_t i=0; i<moves.size(); ++i)
 	{
 	  if (! moves[i].isNormal())
 	    return;

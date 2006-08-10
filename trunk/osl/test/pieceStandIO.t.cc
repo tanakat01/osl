@@ -16,7 +16,7 @@ public:
   void testNumbers() 
   {
     PieceStand src;
-    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    for (unsigned int i=0; i<PieceStand::order.size(); ++i)
     {
       const Ptype ptype = PieceStand::order[i];
       src.add(ptype, osl::random() % 3);

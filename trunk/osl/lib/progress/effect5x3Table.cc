@@ -6,7 +6,7 @@
 #include "osl/ptypeTable.h"
 #include "osl/boardTable.h"
 
-#include <iosfwd>
+#include <iostream>
 
 namespace osl
 {

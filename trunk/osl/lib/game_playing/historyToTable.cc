@@ -19,7 +19,7 @@ HistoryToTable::adjustDominance(const HashKey& key,
 {
   const PieceStand black_stand = key.getPieceStand();
   const Player turn = key.turn();
-  for (size_t i=0; i<PieceStand::order.capacity(); ++i)
+  for (size_t i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     if (black_stand.get(ptype))

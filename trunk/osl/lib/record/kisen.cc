@@ -92,7 +92,7 @@ namespace record
     //
     Player turn=BLACK;
     for(size_t turnCount=0; 
-	(turnCount*2 < cbuf.capacity())
+	(turnCount*2 < cbuf.size())
 	  && cbuf[turnCount*2]!=0 && cbuf[turnCount*2+1]!=0;
 	turnCount++, turn=alt(turn)){
       if(turnCount==KisenFile::maxMoves || cbuf[  turnCount *2 ] == 0 || cbuf[ turnCount * 2 + 1 ] == 0 ){ break; }

@@ -35,7 +35,7 @@ osl::PieceStand::
 PieceStand(Player pl, const SimpleState& state)
   : flags(0)
 {
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     add(ptype, state.countPiecesOnStand(pl, ptype));
@@ -82,7 +82,7 @@ carryUnchangedAfterSub(const PieceStand& original, const PieceStand& other) cons
 std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
 {
   os << "(stand";
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     os << ' ' << stand.get(ptype);
