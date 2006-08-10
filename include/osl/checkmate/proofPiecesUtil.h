@@ -25,7 +25,7 @@ namespace osl
 				const PieceStand max, PieceStand& out)
       {
 	const Player opponent = alt(player);
-	for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+	for (unsigned int i=0; i<PieceStand::order.size(); ++i)
 	{
 	  const Ptype ptype = PieceStand::order[i];
 	  if (! state.hasPieceOnStand(opponent, ptype))

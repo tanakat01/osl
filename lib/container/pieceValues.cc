@@ -18,7 +18,7 @@ int osl::container::
 PieceValues::sum() const
 {
   int result = 0;
-  for (unsigned int i=0; i<capacity(); ++i)
+  for (unsigned int i=0; i<size(); ++i)
   {
     result += operator[](i);
   }

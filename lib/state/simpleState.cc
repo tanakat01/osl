@@ -616,7 +616,7 @@ namespace osl
 	return;
       
       os << "P" << csa::show(player);
-      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+      for (unsigned int i=0; i<PieceStand::order.size(); ++i)
       {
 	const Ptype ptype = PieceStand::order[i];
 	for (unsigned int j=0; j<stand.get(ptype); ++j)
