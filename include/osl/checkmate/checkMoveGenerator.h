@@ -42,16 +42,15 @@ namespace osl
     {
       /** 
        * 防御側の move を生成し out に書き出す 
-       * @return 生成した手の数
+       * @return 駒を取らない王の移動
        */
-      static void generateEscape(const NumEffectState& state, 
-				 CheckMoveList& out, 
-				 Move last_move=Move::INVALID());
+      static unsigned int generateEscape(const NumEffectState& state, 
+					 CheckMoveList& out, 
+					 Move last_move=Move::INVALID());
       
       /** 
        * 攻撃側の move を生成し out に書き出す.
        * last_move がないと，王手がかかっている状況で安全でない手を作ることがある
-       * @return 生成した手の数
        */
       static void generateAttack(const NumEffectState& state, 
 				 CheckMoveList& out,

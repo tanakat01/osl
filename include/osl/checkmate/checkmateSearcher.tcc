@@ -466,8 +466,9 @@ setUpDefenseNode(CheckHashRecord *record)
   check_assert(op_king_position.isPieceStand()
 	       || ! state->hasEffectBy(alt(P),op_king_position));
 #endif
-  CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
-					record->parent->bestMove->move);
+  const unsigned int simple_king_moves =
+    CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
+					  record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
     assert(! record->proofDisproof().isFinal());
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
@@ -475,7 +476,9 @@ setUpDefenseNode(CheckHashRecord *record)
     check_assert(record->isConsistent());
     return true; // 一手ばったり
   }
-
+  if (simple_king_moves == 2)
+    record->false_branch_candidate = true;
+  
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {

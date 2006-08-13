@@ -305,7 +305,7 @@ selectBestDefenseMove(const PathEncoding& path,
 		      const TwinTable& table,
 		      unsigned int& childBestDisproofNumber,
 		      unsigned int& childSecondBestDisproofNumber,
-		      unsigned int& currentProofNumber,
+		      unsigned int& sum_proof,
 		      unsigned int& childBestProofNumber,
 		      ProofDisproof& bestResultInSolved,
 		      CheckMove *&bestChild)
@@ -314,11 +314,14 @@ selectBestDefenseMove(const PathEncoding& path,
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
   childBestDisproofNumber=ProofDisproof::BigProofNumber;
   childSecondBestDisproofNumber=ProofDisproof::BigProofNumber;
-  currentProofNumber=0;
+  sum_proof=0;
   childBestProofNumber=ProofDisproof::BigProofNumber;
   bestChild = 0;
   bestResultInSolved = this->bestResultInSolved;
   unsigned int sum_disproofs = 0;
+  // ³ÁÌÚ2005
+  unsigned int simple_king_move_proofmax = 0;
+  const CheckHashRecord *converge_candidate = 0;
 
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -396,19 +399,36 @@ selectBestDefenseMove(const PathEncoding& path,
       childSecondBestDisproofNumber=childBestDisproofNumber;
       childBestDisproofNumber=child_disproof;
       childBestProofNumber=child_proof;
-      currentProofNumber = add(currentProofNumber, child_proof);
     }
     else if (child_disproof < childSecondBestDisproofNumber)
     {
       childSecondBestDisproofNumber=child_disproof;
-      currentProofNumber = add(currentProofNumber, child_proof);
     }
-    else 
-    {
-      currentProofNumber = add(currentProofNumber, child_proof);
+    if (false_branch_candidate && p->record && p->move.ptype() == KING 
+	&& p->move.capturePtype() == PTYPE_EMPTY) {
+      if (! false_branch
+	  && p->record->hasBestMove() && p->record->getBestMove()->record) {
+	if (converge_candidate) {
+	  if (converge_candidate != p->record->getBestMove()->record)
+	    false_branch = true;
+	}
+	else {
+	  converge_candidate = p->record->getBestMove()->record;
+	}
+      }
+      if (false_branch) {
+	if (simple_king_move_proofmax < child_proof)
+	  simple_king_move_proofmax = child_proof;
+      }
+      else {
+	simple_king_move_proofmax = add(simple_king_move_proofmax, child_proof);
+      }
+    }
+    else {
+      sum_proof = add(sum_proof, child_proof);
     }
   }
-
+  sum_proof += simple_king_move_proofmax;
   bestResultInSolved 
     = bestResultInSolved.betterForDefense(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF

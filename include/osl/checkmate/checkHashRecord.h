@@ -91,6 +91,9 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
+      /** 柿木2005 */
+      bool false_branch_candidate;
+      bool false_branch;
     private:
       enum ProofPiecesType {
 	UNSET = 0, PROOF, DISPROOF,
@@ -109,6 +112,7 @@ namespace osl
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), 
+	  false_branch_candidate(false), false_branch(false),
 	  proof_pieces_type(UNSET)
       {
       }
@@ -119,6 +123,7 @@ namespace osl
 	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), 
+	  false_branch_candidate(false), false_branch(false),
 	  proof_pieces_type(UNSET)
       {
       }
