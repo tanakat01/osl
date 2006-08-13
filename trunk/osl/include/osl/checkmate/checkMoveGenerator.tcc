@@ -154,12 +154,15 @@ namespace osl
 }
 
 template <osl::Player P>
-void osl::checkmate::
+unsigned int osl::checkmate::
 CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList& out,
 				      Move last_move)
 {
   using namespace move_classifier;
   const Player Defense = PlayerTraits<P>::opponent;
+
+  unsigned int simple_king_moves = 0;
+
   MoveVector moves;
   {
     move_action::Store store(moves);
@@ -204,9 +207,12 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
 	cm.flags = MoveFlags::BlockingBySacrifice;
       }
 #endif
+      if (ptype == KING && m.capturePtype() == PTYPE_EMPTY)
+	++simple_king_moves;
     }
     out.push_back(cm);
   }
+  return simple_king_moves;
 }
 
 #endif /* _CHECKMOVEGENERATOR_TCC */
