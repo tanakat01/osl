@@ -409,7 +409,7 @@ selectBestDefenseMove(const PathEncoding& path,
       if (! false_branch
 	  && p->record->hasBestMove() && p->record->getBestMove()->record) {
 	if (converge_candidate) {
-	  if (converge_candidate != p->record->getBestMove()->record)
+	  if (converge_candidate == p->record->getBestMove()->record)
 	    false_branch = true;
 	}
 	else {
