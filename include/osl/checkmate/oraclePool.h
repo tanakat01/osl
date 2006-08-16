@@ -28,8 +28,10 @@ namespace osl
       explicit OraclePool(Player attacker);
       ~OraclePool();
 
-      void addProofOracle(const SimpleState&, const CheckHashRecord*);
-      void addDisproofOracle(const SimpleState&, const CheckHashRecord*);
+      void addProofOracle(const SimpleState&, const CheckHashRecord*,
+			  int node_count);
+      void addDisproofOracle(const SimpleState&, const CheckHashRecord*,
+			     int node_count);
       const CheckHashRecord *findProofOracle(const SimpleState&, 
 					     PieceStand black_stand,
 					     unsigned short& oracle_age) const;

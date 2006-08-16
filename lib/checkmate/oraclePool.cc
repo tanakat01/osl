@@ -24,7 +24,7 @@ namespace osl
     };
 
     // TODO: list の方がメモリは使うが速いはず
-    typedef vector<const CheckHashRecord*> vector_t;
+    typedef vector<std::pair<const CheckHashRecord*,int> > vector_t;
     typedef hash_map<HashKey,vector_t> hash_map_t;
 
     const unsigned int max_oracles_for_key_soft_limit = 128;
@@ -48,6 +48,17 @@ struct osl::checkmate::OraclePool::Table
   explicit Table(Player attacker) : defender(alt(attacker))
   {
   }
+  ~Table() 
+  {
+#ifdef CHECKMATE_DEBUG
+    size_t max_length = 0;
+    for (hash_map_t::const_iterator p=table.begin(); p!=table.end(); ++p) {
+      max_length = std::max(p->second.size(), max_length);
+    }
+    if (max_length > 10)
+      std::cerr << "OraclePool " << max_length << "\n";
+#endif
+  }
   template <Direction DIR>
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
@@ -63,7 +74,7 @@ struct osl::checkmate::OraclePool::Table
 
     HashKey key;
     hash::Hash_Gen_Table.addHashKey(key, center, 
-			    state.getPieceOnBoard(center).ptypeO());
+				    state.getPieceOnBoard(center).ptypeO());
     addKey<UL>(key, state, center);
     addKey<U> (key, state, center);
     addKey<UR>(key, state, center);
@@ -74,13 +85,22 @@ struct osl::checkmate::OraclePool::Table
     addKey<DR>(key, state, center);
     return key;
   }
-  void addOracle(const SimpleState& state, const CheckHashRecord* oracle)
+  void addOracle(const SimpleState& state, const CheckHashRecord* oracle,
+		 int node_count)
   {
 #ifdef OSL_SMP
     Mutex::scoped_lock lk(mutex);
 #endif
     const HashKey key = makeKey(state);
     vector_t& v = table[key];
+    if (! v.empty()) {
+      // perhaps, we should reduce entries more
+      const vector_t::value_type& last_one = v.back();
+      assert(last_one.first->hasBestMove());
+      if (last_one.second == node_count
+	  && last_one.first->getBestMove()->move == oracle->getBestMove()->move)
+	return;
+    }
     if (v.size() >= max_oracles_for_key_soft_limit)
     {
 #ifdef CHECKMATE_DEBUG
@@ -90,7 +110,7 @@ struct osl::checkmate::OraclePool::Table
 #endif
       return;
     }
-    v.push_back(oracle);
+    v.push_back(std::make_pair(oracle, node_count));
   }
   template <bool is_attack>
   const CheckHashRecord * find(const SimpleState& state, PieceStand stand,
@@ -131,16 +151,16 @@ Table::find(const SimpleState& state, PieceStand stand,
   assert(v.size() <= max_oracles_for_key_hard_limit);
   while (age<v.size())
   {
-    const CheckHashRecord *record = v[age++];
+    const vector_t::value_type& record = v[age++];
     if (is_attack)
     {
-      if (stand.hasMoreThan<BLACK>(record->proofPieces()))
-	return record;
+      if (stand.hasMoreThan<BLACK>(record.first->proofPieces()))
+	return record.first;
     }
     else
     {
-      if (stand.hasMoreThan<BLACK>(record->disproofPieces()))
-	return record;
+      if (stand.hasMoreThan<BLACK>(record.first->disproofPieces()))
+	return record.first;
     }
   }
   return 0;
@@ -160,19 +180,20 @@ OraclePool::~OraclePool()
   
 void osl::checkmate::
 OraclePool::addProofOracle(const SimpleState& state, 
-			   const CheckHashRecord* oracle)
+			   const CheckHashRecord* oracle,
+			   int node_count)
 {
   assert(oracle->hasProofPieces());
-  proof_oracles->addOracle(state, oracle);
+  proof_oracles->addOracle(state, oracle, node_count);
 }
 void osl::checkmate::
 OraclePool::addDisproofOracle(const SimpleState& state, 
-			      const CheckHashRecord* oracle)
+			      const CheckHashRecord* oracle, int node_count)
 {
   assert(oracle->proofDisproof().isCheckmateFail()
 	 || (! oracle->twins.empty()));
   if (oracle->hasDisproofPieces()) // TODO: loop でも持たせると効率向上
-    disproof_oracles->addOracle(state, oracle);
+    disproof_oracles->addOracle(state, oracle, node_count);
 }
   
 const osl::checkmate::CheckHashRecord *

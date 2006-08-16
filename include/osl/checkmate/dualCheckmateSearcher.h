@@ -272,6 +272,7 @@ namespace osl
 	  = get(P).searcher.template hasCheckmateMove<P>
 	  (state, key, path, node_limit, best_move);
 	const size_t node_count_after = searcher(P).totalNodeCount();
+	const int node_visited = node_count_after - node_count_before;
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  assert(best_move.isValid());
@@ -280,7 +281,7 @@ namespace osl
 	  const CheckHashRecord *record 
 	    = get(P).searcher.getTable().find(key);
 	  assert(record);
-	  oracles(P).oracles.addProofOracle(state, record);
+	  oracles(P).oracles.addProofOracle(state, record, node_visited);
 	  if (last_move.isNormal() && (! last_move.isDrop()))
 	  {
 	    oracles(P).oracles_last_move.addOracle(state, last_move, record);
@@ -292,13 +293,12 @@ namespace osl
 	{
 	  ++disproof_by_search;
 #ifdef USE_ORACLE
-	  if (static_cast<int>(node_count_after - node_count_before)
-	      > disproof_oracle_record_limit)
+	  if (node_visited > disproof_oracle_record_limit)
 	  {
 	    const CheckHashRecord *record 
 	      = get(P).searcher.getTable().find(key);
 	    assert(record);
-	    oracles(P).oracles.addDisproofOracle(state, record);
+	    oracles(P).oracles.addDisproofOracle(state, record, node_visited);
 	  }
 #endif
 	}
@@ -352,9 +352,12 @@ namespace osl
 	  ++unknown_by_oracle;
 	}
 #endif
+	const size_t node_count_before = searcher(P).totalNodeCount();
+	const size_t node_count_after = searcher(P).totalNodeCount();
 	const ProofDisproof proof_disproof = get(attacker).searcher.template 
 	  hasEscapeMove<attacker>(state, key, path, 
 				  node_limit, last_move);
+	const int node_visited = node_count_after - node_count_before;
 	if (proof_disproof.isCheckmateSuccess())
 	{
 	  ++proof_by_search;
@@ -362,7 +365,7 @@ namespace osl
 	  const CheckHashRecord *record
 	    = get(attacker).searcher.getTable().find(key);
 	  assert(record);
-	  oracles.addProofOracle(state, record);
+	  oracles.addProofOracle(state, record, node_visited);
 #endif
 	  return true;
 	}
