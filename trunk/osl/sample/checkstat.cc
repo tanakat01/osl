@@ -195,8 +195,6 @@ void dumpTree(const CheckTableAnalyzer& analyzer,
 
 void searchFile(const char *filename)
 {
-  if (verbose)
-    std::cerr << "\nsolving " << filename << "\n";
   if (useDominanceRelation)
   {
     if (useHeuristics)
@@ -399,6 +397,13 @@ template <class Table, class H, class Cost>
 void search(const char *filename)
 {
   std::ifstream is(filename);
+  if (! is) {
+    std::cerr << "\nskipping " << filename << "\n";
+    return;
+  }
+  if (verbose)
+    std::cerr << "\nsolving " << filename << "\n";
+  
   typedef DualCheckmateSearcher<Table, H, Cost> searcher_t;
   searcher_t searcher(20000000);
   searcher.setVerbose(verbose);
