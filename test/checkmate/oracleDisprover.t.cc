@@ -405,6 +405,16 @@ static bool isNoCheckmate(const char *org, const char *similar)
 
 void OracleDisproverTest::testNoCheckLong()
 {
+  // この辺のテストがfail したら。
+  // - -DCHECKMATE_DEBUG つきでコンパイル
+  // - CheckmateRecorder::maxVerboseLogDepth あたりを増やす
+  // - 該当テスト以外を #if 0 で囲み、oracleDiprover.t を実行
+  // - simplationのログが test/checkmate.log に、
+  //   simulationのお手本が、同/oracleDisproverTest.log に出来ているので比較
+  // - emacs で開くと、outline-mode になっている/自分でする必要がある。
+  //   ファイルが大きい場合は、font-lock-mode をoffに。
+  // - C-c d 閉じる C-c i 1レベル開く
+  // - 局面が違うせいで思わぬ王手が現れていたら問題が悪い:(
   CPPUNIT_ASSERT(! isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -525,11 +535,11 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P4 *  *  *  *  *  *  *  *  * \n"
 		   "P5 *  *  *  *  *  *  * +FU+FU\n"
 		   "P6+KY+OU * +FU+KY+KE-HI *  * \n"
-		   "P7 *  *  *  * +FU+FU+KE *  * \n"
-		   "P8+KI+FU *  *  *  * +GI *  * \n"
-		   "P9 *  *  *  *  * +KI * +HI+KY\n"
+		   "P7 * +FU *  * +FU+FU+KE *  * \n"
+		   "P8+KI *  *  *  *  * +GI *  * \n"
+		   "P9-TO *  *  *  * +KI * +HI+KY\n"
 		   "P-00FU00FU00KA\n"
-		   "P+00FU00FU00FU00GI00KI00KA\n"
+		   "P+00FU00FU00GI00KI00KA\n"
 		   "+\n"));
   CPPUNIT_ASSERT(isNoCheckmate(
 		   "P1+RY *  *  *  *  * -KI-KE-OU\n"
