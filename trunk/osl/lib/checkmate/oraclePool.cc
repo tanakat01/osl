@@ -10,12 +10,19 @@
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #endif
+#ifdef CHECKMATE_DEBUG
+#  include <iostream>
+#endif
 #include <algorithm>
 
 namespace osl
 {
   namespace checkmate
   {
+    struct AddOracleError
+    {
+    };
+
     // TODO: list の方がメモリは使うが速いはず
     typedef vector<const CheckHashRecord*> vector_t;
     typedef hash_map<HashKey,vector_t> hash_map_t;
@@ -77,7 +84,9 @@ struct osl::checkmate::OraclePool::Table
     if (v.size() >= max_oracles_for_key_soft_limit)
     {
 #ifdef CHECKMATE_DEBUG
+      std::cerr << state;
       oracle->dump();
+      throw AddOracleError();
 #endif
       return;
     }
