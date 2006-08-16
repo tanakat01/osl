@@ -115,19 +115,19 @@ TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) 
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
-mt%.t: mt%.t.o $(FILE_OSL_ALL) testOne.o search/mtdfdebug.o search/problems.o
+mt%.t: mt%.t.o testOne.o search/mtdfdebug.o search/problems.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
-progressMt%.t: progressMt%.t.o $(FILE_OSL_ALL) testOne.o search/mtdfdebug.o search/problems.o
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LDFLAGS) $(LOADLIBES) 
+progressMt%.t: progressMt%.t.o testOne.o search/mtdfdebug.o search/problems.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ testOne.o $< search/mtdfdebug.o search/problems.o $(LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LDFLAGS) $(LOADLIBES) 
 %.t: %.t.o $(FILE_OSL_ALL) testOne.o
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LDFLAGS) $(LOADLIBES) 
 # make binary forcibly adding -O0 flags so that gdb can well trace the program
 mt%.t.gdb: mt%.t.o $(FILE_OSL_ALL) mtdfdebug.cc
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
-	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc mtdfdebug.cc $< $$(FILE_OSL_ALL) (LDFLAGS) $(LOADLIBES) 
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc mtdfdebug.cc $< $$(FILE_OSL_ALL) $(LDFLAGS) $(LOADLIBES) 
 %.t.gdb: %.t.cc %.t.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ -O0 testOne.cc $< $(FILE_OSL_ALL) $(LDFLAGS) $(LOADLIBES) 
