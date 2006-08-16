@@ -490,16 +490,11 @@ setUpDefenseNode(CheckHashRecord *record)
     check_assert(p->h_proof && p->h_disproof);
   }
 
-  int minCost = 128;		// 正になるよう補正
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
     CostEstimator::setDefenseCost(P, *state, *p);
-    minCost = std::min((int)p->cost_disproof, minCost);
   }
-  for (CheckMoveList::iterator p=record->moves.begin();
-       p!=record->moves.end(); ++p)
-    p->cost_disproof -= minCost;
   return false;
 }
   

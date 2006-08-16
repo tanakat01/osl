@@ -99,16 +99,17 @@ SparseRegressionMultiplier::addProduct(unsigned int non_zeros,
   for (unsigned int ip=0; ip<non_zeros; ++ip)
   {
     const unsigned int p = indices[ip];
-    const double vp = values[ip];
     assert(p < m_dimA);
-    out[p] += x[p]*vp*vp;
+    const double vp = values[ip];
+    const double xpvp = x[p]*vp;
+    out[p] += xpvp*vp;
     for (unsigned int iq=ip+1; iq<non_zeros; ++iq)
     {
       const unsigned int q = indices[iq];
       const double vq = values[iq];
       assert(q < m_dimA);
       out[p] += x[q]*vp*vq;
-      out[q] += x[p]*vp*vq;
+      out[q] += xpvp*vq;
     }
   }
 }
