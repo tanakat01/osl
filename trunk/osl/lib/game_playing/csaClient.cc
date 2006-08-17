@@ -16,7 +16,7 @@ osl::game_playing::
 CsaClient::CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		     CsaLogger *l, std::istream& is, std::ostream& os)
   : CuiClient(black, white, l, is, os),
-    show_move_with_comment(false)
+    show_move_with_comment(false), silent(false)
 {
   setComputerPlayer(WHITE, true);
 }
@@ -29,7 +29,7 @@ CsaClient::~CsaClient()
 void osl::game_playing::
 CsaClient::readAndProcessCommand()
 {
-  {
+  if (! silent) {
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
     std::cerr << ctime(&now) << std::endl;
@@ -37,7 +37,7 @@ CsaClient::readAndProcessCommand()
   CsaStopwatch timer;
   std::string line;
   std::getline(is, line);
-  {
+  if (! silent) {
     std::cerr << "\nCsaClient read " << line << " ";
     const time_t now = time(0);
     std::cerr << ctime(&now) << std::endl;

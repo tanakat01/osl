@@ -32,6 +32,7 @@ public:
     std::ostringstream os;
 
     CsaClient client(0, &white, logger, is, os);
+    client.setSilent(true);
     client.run();
     CPPUNIT_ASSERT_EQUAL(std::string("-3334FU\n"), os.str());
   }
