@@ -143,17 +143,19 @@ bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
-#ifndef NDEBUG
   const Position op_king_position
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
+#ifndef NDEBUG
   check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
   Move check_move;
   const bool in_check = EffectUtil::isKingInCheck(P, *state);
+  King8Info info = King8Info::make<P>(*state, op_king_position);
   if (in_check)
     record->updateBestResultInSolvedAttack(ProofDisproof::PawnCheckmate());
   if ((! in_check)
-      && ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
+      && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, 
+						 op_king_position, check_move))
   {
     CheckMove best_move(check_move);
     best_move.flags.set(MoveFlags::ImmediateCheckmate);
@@ -172,7 +174,7 @@ setUpAttackNode(CheckHashRecord *record)
     CostEstimator::setAttackCost(P, *state, *p);
     {
       unsigned int proof, disproof;
-      HEstimator::attackH(attacker, *state, p->move, 
+      HEstimator::attackH(attacker, *state, info, p->move, 
 			  proof, disproof);
       p->h_proof = proof;
       p->h_disproof = disproof;
@@ -269,7 +271,6 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(! record->isVisited);
   check_assert(proof_limit && disproof_limit);
   record->isVisited = true;
-  record->setProofDisproof(proof_limit, disproof_limit);
   check_assert(record->isConsistent());
   for (;;)
   {
@@ -574,7 +575,6 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(! record->needMoveGeneration());
   check_assert(proof_limit && disproof_limit);
   record->isVisited = true;
-  record->setProofDisproof(proof_limit, disproof_limit);
   check_assert(record->isConsistent());
   for (;;)
   {
