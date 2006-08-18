@@ -3,6 +3,7 @@
 #ifndef _NULLESTIMATOR_H
 #define _NULLESTIMATOR_H
 
+#include "osl/checkmate/king8Info.h"
 #include "osl/move.h"
 namespace osl
 {
@@ -11,22 +12,22 @@ namespace osl
     /** plain df-pn のためのHの予想 */
     struct NullEstimator
     {
-      /** 攻撃側の move に対する proofNumber と disproofNumber を予想する */
+      /** 攻撃側の move に対する proof_number と disproof_number を予想する */
       template <class State>
-      static void attackH(Player attacker, const State&, Move move, 
-			  unsigned int& proofNumber, unsigned int& disproofNumber)
+      static void attackH(Player attacker, const State&, King8Info, Move move, 
+			  unsigned int& proof_number, unsigned int& disproof_number)
       {
-	proofNumber = 1;
-	disproofNumber = 1;
+	proof_number = 1;
+	disproof_number = 1;
       }
       
-      /** 防御側の move に対する proofNumber と disproofNumber を予想する */
+      /** 防御側の move に対する proof_number と disproof_number を予想する */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
-			   unsigned int& proofNumber, unsigned int& disproofNumber)
+			   unsigned int& proof_number, unsigned int& disproof_number)
       {
-	proofNumber = 1;
-	disproofNumber = 1;
+	proof_number = 1;
+	disproof_number = 1;
       }
     };
   } // namespace checkmate
