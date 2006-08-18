@@ -23,12 +23,12 @@
  * @def CHECK_EXTRA_LIMIT_PROOF
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT_PROOF
+#define CHECK_EXTRA_LIMIT_PROOF
 /**
  * @def CHECK_EXTRA_LIMIT_DISPROOF
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT_DISPROOF
+#define CHECK_EXTRA_LIMIT_DISPROOF
 
 /**
  * @def CHECK_DELAY_UPWARDS

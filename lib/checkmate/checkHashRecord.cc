@@ -141,7 +141,8 @@ selectBestAttackMoveMain(const PathEncoding& path,
   disproof_of_bestchild=ProofDisproof::BigProofNumber;
   bestResultInSolved = this->bestResultInSolved;
   best_child = 0;
-  unsigned int sum_proofs = 0;
+  unsigned int sum_frontier_proofs = 0;
+  unsigned int num_frontiers = 0;
 
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
@@ -252,13 +253,14 @@ selectBestAttackMoveMain(const PathEncoding& path,
     {
       child_proof = p->h_proof + p->cost_proof;
       child_disproof = p->h_disproof + p->cost_proof;
+      sum_frontier_proofs += p->h_proof;
+      ++num_frontiers;
     }
     
     check_assert(child_proof != 0);
     check_assert(child_disproof != 0);
 
     p->addCost(child_proof,child_disproof);
-    sum_proofs += p->h_proof;
 
     if (child_proof <= min_proof2)
     {
@@ -288,8 +290,9 @@ selectBestAttackMoveMain(const PathEncoding& path,
 #ifdef CHECK_EXTRA_LIMIT_PROOF
   // (分母が)いい加減な平均
   const unsigned int proof_average
-    = sum_proofs / (moves.size()+1); // guard against div by 0 
-  return std::max((unsigned int)1, proof_average);
+    = num_frontiers ? (sum_frontier_proofs / num_frontiers) : 1;
+  assert(proof_average >= 1);
+  return proof_average;
 #else
   return 0;
 #endif
@@ -314,7 +317,8 @@ selectBestDefenseMove(const PathEncoding& path,
   proof_of_bestchild=ProofDisproof::BigProofNumber;
   best_child = 0;
   bestResultInSolved = this->bestResultInSolved;
-  unsigned int sum_disproofs = 0;
+  unsigned int sum_frontier_disproofs = 0;
+  unsigned int num_frontiers=0;
   // 柿木2005
   unsigned int simple_king_move_proofmax = 0;
   const CheckHashRecord *converge_candidate = 0;
@@ -382,12 +386,13 @@ selectBestDefenseMove(const PathEncoding& path,
     {
       child_proof = p->h_proof + p->cost_proof;
       child_disproof = p->h_disproof + p->cost_disproof;
+      sum_frontier_disproofs += p->h_disproof;
+      ++num_frontiers;
     }
     assert(child_proof);
     assert(child_disproof);
     
     p->addCost(child_proof, child_disproof);
-    sum_disproofs += p->h_disproof;
 
     if ((child_disproof < min_disproof)
 	|| ((child_disproof == min_disproof)
@@ -432,8 +437,9 @@ selectBestDefenseMove(const PathEncoding& path,
     = bestResultInSolved.betterForDefense(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF
   const unsigned int disproof_average
-    = sum_disproofs / (moves.size() +1); // guard against div by 0 
-  return std::max((unsigned int)1, disproof_average);
+    = num_frontiers ? (sum_frontier_disproofs / num_frontiers) : 1;
+  assert(disproof_average >= 1);
+  return disproof_average;
 #else
   return 0;
 #endif
