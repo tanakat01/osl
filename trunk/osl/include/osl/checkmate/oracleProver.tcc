@@ -74,6 +74,7 @@ proofWin(state_t& state, const HashKey& key, const PathEncoding& root_path,
   check_assert(state.getTurn() == P);
   path = root_path;
   this->state = &state;
+  fixed_searcher.setState(state);
   CheckmateRecorder::setState(&state);
   this->key = key;
 
@@ -115,6 +116,7 @@ proofLose(state_t& state, const HashKey& key, const PathEncoding& root_path,
   check_assert(state.getTurn() == alt(P));
   path = root_path;
   this->state = &state;
+  fixed_searcher.setState(state);
   CheckmateRecorder::setState(&state);
   this->key = key;
 
@@ -144,6 +146,37 @@ proofLose(state_t& state, const HashKey& key, const PathEncoding& root_path,
 template <class Table>
 template <osl::Player P>
 void osl::checkmate::OracleProver<Table>::
+testFixedDepthAttack(CheckHashRecord *record, Move guide)
+{
+  assert(guide.isNormal());
+  
+  PieceStand proof_pieces;
+  const ProofDisproof pdp
+    = fixed_searcher.hasCheckmateWithGuide<P>(2, guide, proof_pieces);
+  if (pdp.isCheckmateSuccess())
+  {
+    CheckMove best_move(guide);
+    best_move.flags.set(MoveFlags::ImmediateCheckmate);
+    record->moves.push_back(best_move);
+    record->bestMove = &*(record->moves.begin());
+    record->setProofPieces(proof_pieces);
+    record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+  }
+  else if (pdp.isCheckmateFail())
+  {
+    // 反証駒があれば登録できる
+  }
+  else
+  {
+    assert(pdp.isUnknown());
+    record->setProofDisproof(std::max(pdp.proof(), record->proof()),
+			     std::max(pdp.disproof(), record->disproof()));
+  }
+}
+
+template <class Table>
+template <osl::Player P>
+void osl::checkmate::OracleProver<Table>::
 attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 {
   ++node_count;
@@ -151,12 +184,12 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   CheckmateRecorder::Tracer tracer("oracle attack ", record, 
 				   key, path, 0, 0);
 #endif
-  check_assert(oracle.isValid());
   check_assert(state->getTurn() == P);
   check_assert(record);
   check_assert(! record->proofDisproof().isFinal());
   check_assert(! record->findLoop(path, table.getTwinTable()));
   check_assert(! record->isVisited);
+  check_assert(oracle.isValid());
   record->isVisited = true;
 #ifdef CHECKMATE_DEBUG
   const Position targetKingPosition
@@ -178,6 +211,12 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 	proof_pieces.add(check_move.ptype());
       record->setProofPieces(proof_pieces);
       record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+      return;
+    }
+    if (oracle.guide && oracle.guide->hasBestMove() 
+	&& oracle.guide->getBestMove()->flags.isSet(MoveFlags::ImmediateCheckmate))
+    {
+      testFixedDepthAttack<P>(record, oracle.guide->getBestMove()->move);
       return;
     }
   }

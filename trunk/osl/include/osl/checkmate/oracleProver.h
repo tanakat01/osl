@@ -4,6 +4,7 @@
 #define _ORACLEPROVER_H
 
 #include "osl/checkmate/proofOracle.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
 #include "osl/player.h"
@@ -27,6 +28,7 @@ namespace osl
       HashKey key;
       PathEncoding path;
       Player attacker;
+      FixedDepthSearcher fixed_searcher;
       int node_count;
     public:
       explicit OracleProver(Table& t) : table(t), attacker(t.getAttacker()),
@@ -59,6 +61,8 @@ namespace osl
       void attack(CheckHashRecord *record, ProofOracleAttack<P> oracle);
       template <Player P>
       void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
+      template <Player P>
+      void testFixedDepthAttack(CheckHashRecord *record, Move);
 
       // •∆•π•»∑Ûtemplate instantiation Õ—≈”
       bool proofWin(state_t& state, const PathEncoding& path,

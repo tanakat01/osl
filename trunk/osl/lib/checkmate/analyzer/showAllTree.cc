@@ -20,6 +20,7 @@ osl::checkmate::analyzer::
 ShowAllTree::ShowAllTree(std::ostream& o, int m, bool e, bool s)
   : os(o), maxDepth(m), expandFinalState(e), showTerminalMoves(s)
 {
+  os << "// ShowAllTree::config " << m << " " << e << " " << s << "\n";
 }
 
 bool osl::checkmate::analyzer::
