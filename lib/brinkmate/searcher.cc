@@ -37,10 +37,10 @@ const osl::Move osl::brinkmate::
 Searcher::search(HashEffectState& state, int depth)
 {
   max_depth = depth;
-  int t = 100;
-  int c = 200;
+  int t = 60; // 100;
+  int c = 120; // 200;
   int d = 0;
-  int r = 100;
+  int r = 60; // 100;
   BrinkmateResult last_result = UNKNOWN;
   int solution_depth = -1;
   try
@@ -169,7 +169,7 @@ Searcher::threatmateCandidate(const BrinkmateState& state, Move move,
 {
   const Position to = move.to();
   const Move last_move = state.lastMove();
-  if (last_move.to() != to)	// allow takeback
+  if (last_move.isNormal() && (last_move.to() != to))	// allow takeback
     return true;
   if (Neighboring8::isNeighboring8(to, king))
     return true;
@@ -261,18 +261,19 @@ Searcher::setUpAttack(BrinkmateRecord *record)
 	record->moves.push_back(*p);
 	continue;
       }
-
+      bool is_candidate = threatmateCandidate(state, *p, king);
       if ((state.depth() > 0) && (! in_check)
 	  && (std::find(candidates.begin(), candidates.end(), *p)
 	      == candidates.end()) // consider threatmate move in other node
-	  && (! threatmateCandidate(state, *p, king)))
+	  && (! is_candidate))
 	continue;
       
       // threat
       state.push(*p, false);
-
-      const ProofDisproof threatmate
-	= state.testThreatmateState(root_conf.threatmate_node);
+      const int tnode = (state.depth() && is_candidate 
+			 && (root_conf.threatmate_node > 400))
+	? 26000 : root_conf.threatmate_node;
+      const ProofDisproof threatmate = state.testThreatmateState(tnode);
       if (threatmate.isCheckmateSuccess())
       {
 	record->moves.push_back(*p);

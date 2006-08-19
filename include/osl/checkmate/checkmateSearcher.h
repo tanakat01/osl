@@ -3,6 +3,7 @@
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/checkmate/checkHashRecord.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
@@ -41,6 +42,7 @@ namespace osl
     private:
       state_t *state;		// acquaintance, delete しないこと
       Table& table;
+      FixedDepthSearcher fixed_searcher;
       HashKey key;
       PathEncoding path;
       int depth;

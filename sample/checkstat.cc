@@ -405,7 +405,7 @@ void search(const char *filename)
     std::cerr << "\nsolving " << filename << "\n";
   
   typedef DualCheckmateSearcher<Table, H, Cost> searcher_t;
-  searcher_t searcher(20000000);
+  searcher_t searcher(std::max(limit, (size_t)20000000));
   searcher.setVerbose(verbose);
 
   SimpleState state;

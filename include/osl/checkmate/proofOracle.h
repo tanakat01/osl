@@ -99,8 +99,10 @@ namespace osl
     ProofOracleDefense<Attacker> ProofOracleAttack<Attacker>::expandOracle()
     {
       check_assert(guide);
-      const CheckHashRecord *nextGuide 
-	= guide->hasBestMove() ? guide->getBestMove()->record : 0;
+      const CheckHashRecord *nextGuide =0;
+      if (guide->hasBestMove() && guide->getBestMove()->record
+	  && guide->getBestMove()->record->proofDisproof().isCheckmateSuccess())
+	nextGuide = guide->getBestMove()->record;
       return ProofOracleDefense<Attacker>(nextGuide);
     }
   } // namespace checkmate

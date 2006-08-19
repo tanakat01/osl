@@ -67,10 +67,13 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == Attacker);
   this->state = &state;
+  fixed_searcher.setState(state);
   if ((! EffectUtil::isKingInCheck(Attacker, state))
       && ImmediateCheckmate::hasCheckmateMove<Attacker>(state, best_move))
     return true;
-
+  if (oracle.guide->getBestMove() 
+      && oracle.guide->getBestMove()->flags.isSet(MoveFlags::ImmediateCheckmate))
+    return fixed_searcher.hasCheckmateMove<Attacker>(2, best_move).isCheckmateSuccess();
   const ProofDisproof result = attack(oracle);
   if (! result.isCheckmateSuccess())
     return false;
@@ -87,6 +90,7 @@ proofLose(state_t& state, ProofOracleDefense<Attacker> oracle, Move last_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(Attacker));
   this->state = &state;
+  fixed_searcher.setState(state);
 
   const ProofDisproof result = defense(oracle);
   if (result.isPawnDropFoul(last_move))
@@ -105,6 +109,9 @@ attack(ProofOracleAttack<Attacker> oracle)
   if ((! EffectUtil::isKingInCheck(Attacker, *state))
       && ImmediateCheckmate::hasCheckmateMove<Attacker>(*state))
     return ProofDisproof::Checkmate();
+  if (oracle.guide->getBestMove() 
+      && oracle.guide->getBestMove()->flags.isSet(MoveFlags::ImmediateCheckmate))
+    return fixed_searcher.hasCheckmateMove<Attacker>(2);
 
   ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
   if (! new_oracle.isValid())

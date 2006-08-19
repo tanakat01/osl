@@ -181,7 +181,7 @@ namespace osl
       /** 全て */
       int libertyAfterAllCheck(const NumEffectState& state) const;
 
-      int disproofAfterAllCheck(King8Info) const;
+      int disproofAfterAllCheck(const NumEffectState&, Player, King8Info) const;
       /** 全て */
       const ProofDisproof attackEstimation(const NumEffectState& state) const;
       const ProofDisproof attackEstimation(const NumEffectState& state,

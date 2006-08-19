@@ -363,7 +363,8 @@ namespace osl
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(pdp.isFinal());
-	check_assert(move.record->proofDisproof().isFinal());
+	check_assert(move.record == 0
+		     || move.record->proofDisproof().isFinal());
 	check_assert(! pdp.isLoopDetection());
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);
