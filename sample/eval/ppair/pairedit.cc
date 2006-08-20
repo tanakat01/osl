@@ -573,14 +573,14 @@ int main(int argc, char **argv)
 	  const int p = 0-py-center*15; // y=1:0,-80
 	  if (p == 0)
 	    continue;
-	  for (int t1=0; t1<types.capacity(); ++t1)
+	  for (int t1=0; t1<types.size(); ++t1)
 	  {
 	    assert(isPiece(types[t1]));
 	    if (y1 < 3 && types[t1] == KNIGHT)
 	      continue;
 	    if (y1 == 1 && (types[t1] == LANCE || types[t1] == PAWN))
 	      continue;
-	    for (int t2=0; t2<types.capacity(); ++t2)
+	    for (int t2=0; t2<types.size(); ++t2)
 	    {
 	      if (y2 < 3 && types[t2] == KNIGHT)
 		continue;
