@@ -29,7 +29,8 @@ endif
 CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
-PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc
+PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
+  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc category_perf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
 EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
