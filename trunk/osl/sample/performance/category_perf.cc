@@ -46,7 +46,7 @@ bool verbose = false;
 bool very_verbose = false;
 bool all_moves = false;
 
-stat::Average moves, cycles, cycles_per_move;
+stat::Average moves, cycles, cycles_per_move, probs;
 stat::Histogram moves_histogram(2, 10);
 
 struct CategoryStat
@@ -97,6 +97,7 @@ int main(int argc, char **argv)
   }
 
   std::cout << "\n"
+	    << "average probability " << probs.getAverage() << "\n"
 	    << "average moves/position " << moves.getAverage() << "\n";
   if (verbose) {
     moves_histogram.show(std::cout);
@@ -113,6 +114,7 @@ struct CategoryCount
 {
   Move the_move;
   size_t& counter;
+  int& prob;
   const char *& last_category;
   size_t& last_category_generated;
   template <bool is_king_escape>
@@ -121,8 +123,10 @@ struct CategoryCount
     last_category = category_name;
     last_category_generated = moves.size();
     for (size_t i=0; i<moves.size(); ++i,++counter) {
-      if (moves[i].getMove() == the_move)
+      if (moves[i].getMove() == the_move) {
+	prob = moves[i].getLogProb();
 	return false;
+      }
     }
     return true;
   }
@@ -138,10 +142,11 @@ void test_position(Move next_move,
   const category::CategoryEnv env(&state, limit, &history,
 				  eval.progress32(), &record);
   size_t count=0;
+  int prob = limit;
   const char *last_category = 0;
   size_t last_category_generated = 0;
   CategoryCount counter
-    = { next_move, count, last_category, last_category_generated };
+    = { next_move, count, prob, last_category, last_category_generated };
   misc::PerfMon clock;
   CategoryListUtil::forEachCategory(StandardMoveGenerator(), env, counter);
   const size_t consumed = clock.stop();
@@ -150,6 +155,7 @@ void test_position(Move next_move,
     moves_histogram.add(count);
     cycles.add(consumed);
     cycles_per_move.add(consumed/count);
+    probs.add(prob);
     assert(last_category);
     CategoryStat& stat = category_table[last_category];
     stat.cycles_per_move.add(consumed/count);
