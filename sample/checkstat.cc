@@ -1,6 +1,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/analyzer/proofTreeDepth.h"
