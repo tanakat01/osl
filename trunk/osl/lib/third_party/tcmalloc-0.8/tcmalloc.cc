@@ -73,7 +73,7 @@
 #else
 #include <sys/types.h>
 #endif
-#include <malloc.h>
+#include <stdlib.h>
 #include <string.h>
 #include <pthread.h>
 #include <unistd.h>
@@ -958,7 +958,7 @@ void TCMalloc_PageHeap::Dump(TCMalloc_Printer* out) {
 
 static void RecordGrowth(size_t growth) {
   StackTrace* t = stacktrace_allocator.New();
-  t->depth = GetStackTrace(t->stack, kMaxStackDepth-1, 3);
+  t->depth = 0; // GetStackTrace(t->stack, kMaxStackDepth-1, 3);
   t->size = growth;
   t->stack[kMaxStackDepth-1] = reinterpret_cast<void*>(growth_stacks);
   growth_stacks = t;
@@ -2143,7 +2143,7 @@ static Span* DoSampledAllocation(size_t size) {
   }
 
   // Fill stack trace and record properly
-  stack->depth = GetStackTrace(stack->stack, kMaxStackDepth, 1);
+  stack->depth = 0; // GetStackTrace(stack->stack, kMaxStackDepth, 1);
   stack->size = size;
   span->sample = 1;
   span->objects = stack;
@@ -2543,6 +2543,7 @@ extern "C" int mallopt(int cmd, int value) {
   return 1;     // Indicates error
 }
 
+#ifndef __FreeBSD__
 extern "C" struct mallinfo mallinfo(void) {
   TCMallocStats stats;
   ExtractStats(&stats, NULL);
@@ -2566,6 +2567,7 @@ extern "C" struct mallinfo mallinfo(void) {
 
   return info;
 }
+#endif
 
 //-------------------------------------------------------------------
 // Some library routines on RedHat 9 allocate memory using malloc()
