@@ -82,7 +82,6 @@
 #include "base/commandlineflags.h"
 #include "google/malloc_hook.h"
 #include "google/malloc_extension.h"
-#include "google/stacktrace.h"
 #include "internal_logging.h"
 #include "internal_spinlock.h"
 #include "pagemap.h"
@@ -2543,7 +2542,7 @@ extern "C" int mallopt(int cmd, int value) {
   return 1;     // Indicates error
 }
 
-#ifndef __FreeBSD__
+#if 0
 extern "C" struct mallinfo mallinfo(void) {
   TCMallocStats stats;
   ExtractStats(&stats, NULL);

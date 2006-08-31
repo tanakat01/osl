@@ -32,13 +32,13 @@
 
 #include <google/malloc_hook.h>
 #include "base/basictypes.h"
-#include "base/linux_syscall_support.h"
 
 MallocHook::NewHook    MallocHook::new_hook_ = NULL;
 MallocHook::DeleteHook MallocHook::delete_hook_ = NULL;
 MallocHook::MmapHook   MallocHook::mmap_hook_ = NULL;
 MallocHook::MunmapHook MallocHook::munmap_hook_ = NULL;
 
+#if 0
 // On Linux/x86, we override mmap/munmap and provide support for
 // calling the related hooks.  
 //
@@ -134,4 +134,5 @@ extern "C" int munmap(void* start, size_t length) __THROW {
   return syscall(SYS_munmap, start, length);
 }
 
+#endif
 #endif

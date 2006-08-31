@@ -140,7 +140,7 @@
 #define PACKAGE_VERSION "0.8"
 
 /* printf format code for printing a size_t */
-#define PRIuS "u"
+#define PRIuS "lu"
 
 /* Define to necessary symbol if this constant uses a non-standard name on
    your system. */
