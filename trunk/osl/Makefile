@@ -1,20 +1,18 @@
 -include makefile.local
+include makefile.conf
 ETAGS ?= etags
-JOBS ?= -j2
 
 all : 
-	$(MAKE) $(JOBS) -C lib
+	$(MAKE) -C lib
 ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
 else
-	$(MAKE) $(JOBS) -C lib/third_party/tcmalloc
+	$(MAKE) -C lib/third_party/$(TCMALLOC)
 endif
-	$(MAKE) $(JOBS) -C test
-	$(MAKE) $(JOBS) -C sample
+	$(MAKE) -C test
+	$(MAKE) -C sample
 prof : 
-	$(MAKE) PROFILE=true $(JOBS) -C lib
-#	$(MAKE) PROFILE=true $(JOBS) -C test mtdfTest
-#	./test/mtdfTest 1>mtdfTest.log 2> mtdfTest.err
-#	gprof ./test/mtdfTest > ./mtdfTest.prof
+	$(MAKE) PROFILE=true -C lib
+
 clean:
 	$(MAKE) -C lib clean
 	$(MAKE) -C release clean
