@@ -85,10 +85,14 @@ int perftools_pthread_once(pthread_once_t *ctl,
   if (pthread_once) {
     return pthread_once(ctl, init_routine);
   } else {
+#ifdef __FreeBSD__
+    abort();
+#else
     if (*ctl == PTHREAD_ONCE_INIT) {
       init_routine();
       *ctl = 1;
     }
     return 0;
+#endif
   }
 }
