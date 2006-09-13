@@ -15,6 +15,11 @@
 #endif
 #include <algorithm>
 
+// #define CHECKMATE_DEBUG_EXTRA
+#ifdef CHECKMATE_DEBUG_EXTRA
+#  include <sstream>
+#endif
+
 namespace osl
 {
   namespace checkmate
@@ -23,8 +28,46 @@ namespace osl
     {
     };
 
+    struct OracleInfo
+    {
+      const CheckHashRecord *record;
+      short attack_count, defense_count;
+      int node_count;
+#ifdef CHECKMATE_DEBUG_EXTRA
+      std::string state;
+#endif
+      OracleInfo() : record(0), attack_count(0), defense_count(0), 
+		     node_count(0) {}
+      OracleInfo(const CheckHashRecord *oracle, int node,
+		 const NumEffectState& state, Player defender)
+	: record(oracle), attack_count(0), defense_count(0), node_count(node) 
+      {
+	if (record->hasBestMove()) {
+	  const Move move = record->getBestMove()->move;
+	  attack_count = state.countEffect(alt(defender), move.to());
+	  defense_count = state.countEffect(defender, move.to());
+	}			    
+#ifdef CHECKMATE_DEBUG_EXTRA
+	std::ostringstream os;
+	os << state;
+	this->state = os.str();
+#endif
+      }
+      bool suitableInProof(const NumEffectState& state, 
+			   Player defender) const
+      {
+	if (! record->hasBestMove())
+	  return true;
+	const Move move = record->getBestMove()->move;
+	if (defense_count < state.countEffect(defender, move.to()))
+	  return false;
+	if (attack_count > state.countEffect(alt(defender), move.to()))
+	  return false;
+	return state.isAlmostValidMove<false>(move);
+      }
+    };
     // TODO: list の方がメモリは使うが速いはず
-    typedef vector<std::pair<const CheckHashRecord*,int> > vector_t;
+    typedef vector<OracleInfo> vector_t;
     typedef hash_map<HashKey,vector_t> hash_map_t;
 
     const unsigned int max_oracles_for_key_soft_limit = 128;
@@ -85,7 +128,9 @@ struct osl::checkmate::OraclePool::Table
     addKey<DR>(key, state, center);
     return key;
   }
-  void addOracle(const SimpleState& state, const CheckHashRecord* oracle,
+  void dump(const NumEffectState& state, const CheckHashRecord* oracle,
+	    const vector_t& v) const;
+  void addOracle(const NumEffectState& state, const CheckHashRecord* oracle,
 		 int node_count)
   {
 #ifdef OSL_SMP
@@ -96,24 +141,25 @@ struct osl::checkmate::OraclePool::Table
     if (! v.empty()) {
       // perhaps, we should reduce entries more
       const vector_t::value_type& last_one = v.back();
-      assert(last_one.first->hasBestMove());
-      if (last_one.second == node_count
-	  && last_one.first->getBestMove()->move == oracle->getBestMove()->move)
+      if (last_one.record->hasBestMove()
+	  && last_one.node_count == node_count
+	  && last_one.record->getBestMove()->move == oracle->getBestMove()->move)
 	return;
     }
+    if (v.size() > 16)
+      return;
     if (v.size() >= max_oracles_for_key_soft_limit)
     {
 #ifdef CHECKMATE_DEBUG
-      std::cerr << state;
-      oracle->dump();
+      dump(state, oracle, v);
       throw AddOracleError();
 #endif
       return;
     }
-    v.push_back(std::make_pair(oracle, node_count));
+    v.push_back(OracleInfo(oracle, node_count, state, defender));
   }
   template <bool is_attack>
-  const CheckHashRecord * find(const SimpleState& state, PieceStand stand,
+  const CheckHashRecord * find(const NumEffectState& state, PieceStand stand,
 			       unsigned short& age) const;
   size_t keySize() const
   {
@@ -133,10 +179,28 @@ struct osl::checkmate::OraclePool::Table
   }
 };
 
+#ifdef CHECKMATE_DEBUG
+void osl::checkmate::OraclePool::
+Table::dump(const NumEffectState& state, const CheckHashRecord* oracle,
+	    const vector_t& v) const
+{
+  std::cerr << state;
+  for (size_t i=0; i<v.size(); ++i) {
+    std::cerr << "(" << i << ") " << v[i].record->getBestMove()->move
+	      << " " << v[i].defense_count << " " << v[i].node_count << "\n";
+    // v[i].record->dump();
+#ifdef CHECKMATE_DEBUG_EXTRA
+    std::cerr << v[i].state;
+#endif
+  }
+  oracle->dump();
+}
+#endif
+
 template <bool is_attack>
 const osl::checkmate::CheckHashRecord *
 osl::checkmate::OraclePool::
-Table::find(const SimpleState& state, PieceStand stand,
+Table::find(const NumEffectState& state, PieceStand stand,
 	    unsigned short& age) const
 {
 #ifdef OSL_SMP
@@ -154,13 +218,15 @@ Table::find(const SimpleState& state, PieceStand stand,
     const vector_t::value_type& record = v[age++];
     if (is_attack)
     {
-      if (stand.hasMoreThan<BLACK>(record.first->proofPieces()))
-	return record.first;
+      if (! record.suitableInProof(state, defender))
+	continue;
+      if (stand.hasMoreThan<BLACK>(record.record->proofPieces()))
+	return record.record;
     }
     else
     {
-      if (stand.hasMoreThan<BLACK>(record.first->disproofPieces()))
-	return record.first;
+      if (stand.hasMoreThan<BLACK>(record.record->disproofPieces()))
+	return record.record;
     }
   }
   return 0;
@@ -179,7 +245,7 @@ OraclePool::~OraclePool()
 }
   
 void osl::checkmate::
-OraclePool::addProofOracle(const SimpleState& state, 
+OraclePool::addProofOracle(const NumEffectState& state, 
 			   const CheckHashRecord* oracle,
 			   int node_count)
 {
@@ -187,7 +253,7 @@ OraclePool::addProofOracle(const SimpleState& state,
   proof_oracles->addOracle(state, oracle, node_count);
 }
 void osl::checkmate::
-OraclePool::addDisproofOracle(const SimpleState& state, 
+OraclePool::addDisproofOracle(const NumEffectState& state, 
 			      const CheckHashRecord* oracle, int node_count)
 {
   assert(oracle->proofDisproof().isCheckmateFail()
@@ -198,7 +264,7 @@ OraclePool::addDisproofOracle(const SimpleState& state,
   
 const osl::checkmate::CheckHashRecord *
 osl::checkmate::
-OraclePool::findProofOracle(const SimpleState& state, PieceStand black_stand,
+OraclePool::findProofOracle(const NumEffectState& state, PieceStand black_stand,
 			    unsigned short& age) const
 {
   const PieceStand attack_stand 
@@ -208,7 +274,7 @@ OraclePool::findProofOracle(const SimpleState& state, PieceStand black_stand,
 
 const osl::checkmate::CheckHashRecord *
 osl::checkmate::
-OraclePool::findDisproofOracle(const SimpleState& state, PieceStand black_stand,
+OraclePool::findDisproofOracle(const NumEffectState& state, PieceStand black_stand,
 			       unsigned short& age) const
 {
   const PieceStand defense_stand 
