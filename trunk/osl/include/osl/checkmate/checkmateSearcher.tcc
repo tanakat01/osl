@@ -534,37 +534,8 @@ setUpDefenseNode(CheckHashRecord *record)
 
     if (pdp.isCheckmateSuccess())
     {
-      const HashKey new_key = key.newHashWithMove(p->move);
-      const PathEncoding new_path(path, p->move);
-      assert(! p->record);
-      CheckTableUtil::allocate
-      (p->move, p->record, table, new_key, new_path, record);
-      if (! p->record->proofDisproof().isCheckmateSuccess())
-      {
-	if (p->record->moves.empty())
-	{
-	  CheckMove best_move(check_move);
-	  best_move.flags.set(MoveFlags::ImmediateCheckmate);
-	  p->record->moves.push_back(best_move);
-	  p->record->bestMove = &*(p->record->moves.begin());
-	}
-	else
-	{
-	  for (CheckMoveList::iterator q=p->record->moves.begin();
-	       q!=p->record->moves.end(); ++q)
-	  {
-	    if (q->move == check_move)
-	    {
-	      p->record->bestMove = &*q;
-	      p->record->bestMove->flags.set(MoveFlags::ImmediateCheckmate);
-	      break;
-	    }
-	  }
-	}
-	p->record->setProofPieces(proof_pieces);
-	p->record->propagateCheckmate<P>(ProofDisproof::Checkmate());
-      }
-      record->addToSolvedInDefense(*p, pdp);
+      CheckTableUtil::registerImmediateCheckmateInDefense<P,Table>
+	(key, path, record, *p, pdp, check_move, proof_pieces, table);
     }
     else if (pdp.isCheckmateFail())
     {

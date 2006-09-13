@@ -21,6 +21,7 @@ namespace osl
     {
     public:
       const CheckMove* find(Move move) const;
+      CheckMove* find(Move move);
       void dump(std::ostream&) const;
     };
 
