@@ -23,6 +23,7 @@ namespace osl
       state_t *state;
       FixedDepthSearcher fixed_searcher;
       int node_count;
+      Move best_move;
     public:
       OracleProverLight() : node_count(0)
       {

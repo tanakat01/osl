@@ -10,6 +10,7 @@
 #include "osl/checkmate/checkmateRecorder.h"
 #include "osl/checkmate/proofPieces.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 
@@ -101,6 +102,7 @@ proofWin(state_t& state, const HashKey& key, const PathEncoding& root_path,
     best_move = record->getBestMove()->move;
     check_assert(best_move.isValid());
     check_assert(best_move.player() == P);
+    assert(state.isValidMove(best_move));
     return true;
   }
   return false;
@@ -148,19 +150,51 @@ template <osl::Player P>
 void osl::checkmate::OracleProver<Table>::
 testFixedDepthAttack(CheckHashRecord *record, Move guide)
 {
-  assert(guide.isNormal());
-  
   PieceStand proof_pieces;
-  const ProofDisproof pdp
-    = fixed_searcher.hasCheckmateWithGuide<P>(2, guide, proof_pieces);
+  ProofDisproof pdp;
+  if (guide.isNormal())
+    pdp = fixed_searcher.hasCheckmateWithGuide<P>(2, guide, proof_pieces);
+  else
+    pdp = fixed_searcher.hasCheckmateMove<P>(2, guide, proof_pieces);
   if (pdp.isCheckmateSuccess())
   {
-    CheckMove best_move(guide);
-    best_move.flags.set(MoveFlags::ImmediateCheckmate);
-    record->moves.push_back(best_move);
-    record->bestMove = &*(record->moves.begin());
+    CheckMove *attack = record->moves.find(guide);
+    if (attack == 0) {
+      CheckMove best_move(guide);
+      record->moves.push_back(best_move);
+      attack = &*(record->moves.begin());
+    }
+    attack->flags.set(MoveFlags::ImmediateCheckmate);
+    record->bestMove = attack;
     record->setProofPieces(proof_pieces);
     record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+  }
+  else if (pdp.isCheckmateFail())
+  {
+    // 反証駒があれば登録できる
+  }
+  else
+  {
+    assert(pdp.isUnknown());
+    record->setProofDisproof(std::max(pdp.proof(), record->proof()),
+			     std::max(pdp.disproof(), record->disproof()));
+  }
+}
+
+template <class Table>
+template <osl::Player P>
+void osl::checkmate::OracleProver<Table>::
+testFixedDepthDefense(CheckHashRecord *record, CheckMove& next_move)
+{
+  PieceStand proof_pieces;
+  Move check_move;
+  const ProofDisproof pdp
+    = fixed_searcher.hasEscapeByMove<P>(next_move.move, 2, check_move, 
+					proof_pieces);
+  if (pdp.isCheckmateSuccess())
+  {
+    CheckTableUtil::registerImmediateCheckmateInDefense<P,Table>
+	(key, path, record, next_move, pdp, check_move, proof_pieces, table);
   }
   else if (pdp.isCheckmateFail())
   {
@@ -221,8 +255,10 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
   }
   ProofOracleDefense<P> new_oracle = oracle.expandOracle();
-  if (! new_oracle.isValid())
+  if (! new_oracle.isValid()) {
+    testFixedDepthAttack<P>(record, Move::INVALID());
     return;
+  }
   Move check_move = oracle.oracle();
   check_assert(check_move.player() == P);
   assert(check_move.isValid());
@@ -375,7 +411,9 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
       return;
     }
     check_assert(record->moves.size());
-    record->setProofDisproof(record->moves.size(), 1);
+    record->setProofDisproof(std::max((size_t)record->proofDisproof().proof(),
+				      record->moves.size()), 
+			     record->proofDisproof().disproof());
   }
 examine_moves:
   int proved = 0;		// このループで証明が判明した数
@@ -411,8 +449,12 @@ examine_moves:
     if (! pdp.isFinal())
     {
       ProofOracleAttack<P> new_oracle = oracle.expandOracle(p->move);
-      if (! new_oracle.isValid())
+      if (! new_oracle.isValid()) {
+	testFixedDepthDefense<P>(record, *p);
+	if (record->proofDisproof().isCheckmateSuccess())
+	  continue;
 	return;
+      }
       OracleProverAttack<P,OracleProver> 
 	oracle_prover(this, p->record, new_oracle);
       CheckmateRecorder::setNextMove(&*p);

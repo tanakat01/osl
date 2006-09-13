@@ -611,7 +611,7 @@ void OracleProverLightTest::testCheck()
       "P2+FU *  *  *  * -GI-KI *  *\n"
       "P3 * +RY *  * +UM * -KI-FU-FU\n"
       "P4 *  * +FU-FU *  *  *  *  *\n"
-      "P5 *  * -KE * +FU *  * +FU *\n"
+      "P5 *  *  * -KE+FU *  * +FU *\n"
       "P6-KE *  * +FU+GI-FU *  * +FU\n"
       "P7 *  * -UM+GI *  *  *  *  *\n"
       "P8 *  *  *  *  *  *  *  *  * \n"
@@ -638,8 +638,7 @@ void OracleProverLightTest::testCheck()
   ProofOracleAttack<WHITE> oracle(record);
   const bool result = prover.proofWin(e_state, oracle, best_move);
   CPPUNIT_ASSERT_EQUAL(true, result);
-  CPPUNIT_ASSERT_EQUAL(best_move, record->bestMove->move);
-
+  CPPUNIT_ASSERT_EQUAL(record->bestMove->move, best_move);
   // Îà»÷¶ÉÌÌ¤âµÍ¤à
   best_move = Move::INVALID();
   ApplyMoveOfTurn::doMove(e_state, Move(Position(3,7),PAWN,WHITE));

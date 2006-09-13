@@ -132,6 +132,8 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     {
       std::cerr << "ineffective proof solution\n";
     }
+    if (p->flags.isSet(MoveFlags::ImmediateCheckmate))
+      continue;
     if ((! p->record) || (! p->flags.isSet(MoveFlags::Solved)))
     {
       csaShow(std::cerr, p->move);

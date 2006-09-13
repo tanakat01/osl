@@ -696,6 +696,7 @@ searchMain(QuiescenceRecord *record,
     {      
       const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
+      assert(state.state().isValidMove(checkmate_move));
       record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			    result, checkmate_move);
       return result;
@@ -783,6 +784,7 @@ searchMain(QuiescenceRecord *record,
     assert(checkmate_move.isValid());
     if(has_record)
     {
+      assert(state.state().isValidMove(checkmate_move));
       record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			    result, checkmate_move);
     }
@@ -1257,9 +1259,11 @@ finish:
       assert(checkmate_move.isValid());
       if (! has_record && ! record)
 	record = qallocate(table, state.currentHash(), 0, state.lastRecordPtr());
-      if (has_record || record)
+      if (has_record || record) {
+	assert(state.state().isValidMove(checkmate_move));	
 	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			      result, checkmate_move);
+      }
       return result;
     }
   }

@@ -226,6 +226,8 @@ examineMoves(const char *category_name, const MoveLogProbVector& moves,
     }
     if (! next_move)
       continue;
+    assert(next_move->getMove().isPass()
+	   || this->state().isValidMove(next_move->getMove()));
     if (try_next)
     {
       try_next = (! policy.searchWithMove(*next_move, max_val, best_move));
@@ -272,6 +274,7 @@ bool osl::search::SearchFramework<Eval,MoveGenerator,Table,Recorder,Probabilitie
 examineOneMove(const SearchMove& move, 
 	       const Policy& policy, SearchMove& best_move, int& max_val)
 {
+  assert(move.getMove().isPass() || this->state().isValidMove(move.getMove()));
   return !policy.searchWithMove(move, max_val, best_move);
 }
 
@@ -657,9 +660,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   // killer move を試す
   if ((! record->is_king_in_check)	// TODO: はずす
-#if 1 // def NO_KILLER_MOVES_IN_THREATMATE
       && ! record->threatmate().maybeThreatmate(P)
-#endif
       && (curLimit() >= Probabilities_t::KillerMove))
   {
     // killer move
@@ -676,6 +677,7 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
     // QuiescenceSearch のbest move
     if (record->qrecord.bestMove().isNormal())
     {
+      assert(this->state().isValidMove(record->qrecord.bestMove()));
       const MoveLogProb quiescence_move(record->qrecord.bestMove(),
 					Probabilities_t::KillerMove);
       moves.push_back(quiescence_move);

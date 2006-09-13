@@ -63,6 +63,8 @@ namespace osl
       void defense(CheckHashRecord *record, ProofOracleDefense<P> oracle);
       template <Player P>
       void testFixedDepthAttack(CheckHashRecord *record, Move);
+      template <Player P>
+      void testFixedDepthDefense(CheckHashRecord *record, CheckMove&);
 
       // •∆•π•»∑Ûtemplate instantiation Õ—≈”
       bool proofWin(state_t& state, const PathEncoding& path,
