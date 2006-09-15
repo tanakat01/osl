@@ -66,7 +66,8 @@ NtesukiSearcher(State& state,
     isshogi_defense_count(0), isshogi_defense_success_count(0),
     isshogi_attack_count(0), isshogi_attack_success_count(0),
     immediate_win(0), immediate_lose(0),
-    attack_back_count(0)
+    attack_back_count(0),
+    proof_without_inversion_count(0), proof_AND_count(0), disproof_by_inversion_count(0)
 {
   if (this->max_pass > (int)PdNtesukiRecord::SIZE)
     this->max_pass = PdNtesukiRecord::SIZE;
@@ -134,6 +135,10 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << isshogi_attack_count << ")\t"
 	      << "is_def(" << isshogi_defense_success_count
 	      << "/" << isshogi_defense_count << ")\n"
+
+	      << "inversion_win(" << disproof_by_inversion_count
+	      << "/" << proof_AND_count
+	      << "/" << proof_without_inversion_count << ")\n"
       ;
   }
 }

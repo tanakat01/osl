@@ -1242,6 +1242,10 @@ defense(PdNtesukiRecord* record,
 	}
 	else if (result_child.isCheckmateFail())//È¿¾Ú
 	{
+	  if (move.isCheck() && read_check_defense)
+	  {
+	    ++disproof_by_inversion_count;
+	  }
 	  if (result_child == ProofDisproof::LoopDetection())
 	  {
 	    record->setLoopWithPath<attacker>(pass_left, path);
@@ -1361,6 +1365,7 @@ defense(PdNtesukiRecord* record,
       }
       else if (isscheme == PdNtesukiRecord::tonshi_is)
       {
+	++proof_without_inversion_count;
 	if (pass_left > 0)
 	{
 	  PdNtesukiResult result_defender =
@@ -1410,6 +1415,7 @@ defense(PdNtesukiRecord* record,
       {
 	if (read_check_defense == false)
 	{
+	  ++proof_without_inversion_count;
 	  read_check_defense = true;
 	  record->setReadCheckDefense(pass_left);
 	  continue;
@@ -1422,6 +1428,7 @@ defense(PdNtesukiRecord* record,
       }
       /* Handling inversions ends. */
 
+      ++proof_AND_count;
       TRY_DFPN;
       record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
 				  NULL, NULL, false,
@@ -1516,6 +1523,10 @@ defense(PdNtesukiRecord* record,
      */
     if (result_child.isCheckmateFail())
     {
+      if (best_move->isCheck() && read_check_defense)
+      {
+	++disproof_by_inversion_count;
+      }
       if (result_child == ProofDisproof::LoopDetection())
       {
 	record->setLoopWithPath<attacker>(pass_left, path);

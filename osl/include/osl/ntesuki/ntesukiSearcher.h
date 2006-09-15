@@ -104,6 +104,7 @@ namespace osl
       unsigned int isshogi_attack_count, isshogi_attack_success_count;
       unsigned int immediate_win, immediate_lose;
       unsigned int attack_back_count;
+      unsigned int proof_without_inversion_count, proof_AND_count, disproof_by_inversion_count;
 
     public:
       static const int NtesukiNotFound = -1;
