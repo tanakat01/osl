@@ -38,7 +38,26 @@ public:
     }
     CPPUNIT_ASSERT(!nr.isVisited());
     CPPUNIT_ASSERT(nr.needMoveGeneration<BLACK>());
-    nr.moves.push_front(Move(Position(5,5), KNIGHT, WHITE));
+
+    SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  * +FU * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+    NumEffectState nState(state);
+  
+    osl::Position lastTo = Position::STAND();
+    
+    NtesukiMoveGenerator mg(!isShortTest);
+    nr.setUpNode<BLACK>(nState, &mg);
     CPPUNIT_ASSERT(!nr.needMoveGeneration<BLACK>());
   }
 
