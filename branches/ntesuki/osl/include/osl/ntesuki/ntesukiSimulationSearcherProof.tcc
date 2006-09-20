@@ -110,7 +110,7 @@ NtesukiSimulationSearcher::
 isSafeMove(const Move move,
 	   int pass_left)
 {
-  if (!state.template isValidMove(move, false)) return false;
+  if (!state.isValidMove(move, false)) return false;
 
   if (move.isDrop()) return true;
 
