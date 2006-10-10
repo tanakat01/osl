@@ -11,7 +11,7 @@ doxygen :
 install-data-local :
 	-cp -pPR $(srcdir)/html $(htmldir)
 
-clean-local :
+reallyclean :
 	-rm -f  $(distdir)/doxygen.err
 	-rm -rf $(distdir)/html
 	-rm -rf $(distdir)/latex

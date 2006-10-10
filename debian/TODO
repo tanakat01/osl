@@ -1,5 +1,9 @@
 * Procedure to create a new branch
 
+0. Pre-requires
+  ccache speeds up re-compilation.
+  $ sudo aptitude install ccache
+
 1. Check out a new working directory 
   $ svn co svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/branches/autotools2 \
            libosl-0.3.0+20060709
@@ -19,11 +23,21 @@
   $ rm -rf libosl_0.3.0+20060709.orig/debian
   $ tar czvf libosl_0.3.0+20060709.orig.tar.gz libosl_0.3.0+20060709.orig
 
-4. time nice debuild -us -uc (-nc) (-sa)
+4. Build a Debian package
+
+export PATH="/usr/lib/ccache:$PATH"
+
+time nice debuild -e PATH -us -uc -nc (-sa)
+ex. $ time nice debuild -e PATH -us -uc -nc 2>&1 | tee ../build.log
+
+Notes:
+  -us -uc : do not sign
+  -nc : do not clean; binary only
+  -e PATH : do not reset PATH env
+
 
 * TODO
 
-google-perftools
 SMP support
 tools
 
