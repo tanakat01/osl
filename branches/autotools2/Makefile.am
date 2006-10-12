@@ -67,8 +67,11 @@ nobase_pkgdata_DATA = data/bigram/attack.txt \
                       data/category/TrapRook.txt 
 
 
-.PHONY: doxygen
+.PHONY: doxygen reallyclean
 # An original rule. This is not automatically revoked.
 doxygen :
 	$(MAKE) -C doc doxygen
 
+# An origianl rule. Clean all the files that are generated.
+reallyclean :
+	$(MAKE) -C doc reallyclean
