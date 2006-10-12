@@ -8,10 +8,6 @@
 #  include "osl/stat/ratio.h"
 #endif
 
-// TODO: 4 くらいとどちらが良いか?
-#define MAX_CHECK_EXTRA_LIMIT_PROOF 1
-#define MAX_CHECK_EXTRA_LIMIT_DISPROOF 1
-
 // #define TWINLIST_STAT
 
 #ifdef TWINLIST_STAT
@@ -19,10 +15,8 @@
 #endif
 #include <iostream>
 
-/** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
-#define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
-
-static const unsigned int check_extra_limit_max = 8u;
+// /** 定義すると局面の優越関係を記憶し，詰/不詰だけでなく証明数を伝播させる */
+// #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 
 namespace osl
 {
@@ -78,12 +72,12 @@ osl::checkmate::CheckHashRecord::
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMove(const PathEncoding& path,
 		     const TwinTable& table,
-		     unsigned int& childBestProofNumber,
-		     unsigned int& childSecondBestProofNumber,
-		     unsigned int& currentDisproofNumber,
-		     unsigned int& childBestDisproofNumber,
+		     unsigned int& min_proof,
+		     unsigned int& min_proof2,
+		     unsigned int& sum_disproof,
+		     unsigned int& disproof_of_bestchild,
 		     ProofDisproof& bestResultInSolved,
-		     CheckMove *& bestChild)
+		     CheckMove *& best_child)
 {
 #ifdef DELAY_SACRIFICE
   if ((! filter.isTarget(MoveFlags::Sacrifice))
@@ -93,12 +87,12 @@ selectBestAttackMove(const PathEncoding& path,
   while (true)
   {
     const unsigned int result = 
-      selectBestAttackMoveMain(path, table, childBestProofNumber,
-			       childSecondBestProofNumber,
-			       currentDisproofNumber,
-			       childBestDisproofNumber, 
-			       bestResultInSolved, bestChild);
-    if (! bestChild)
+      selectBestAttackMoveMain(path, table, min_proof,
+			       min_proof2,
+			       sum_disproof,
+			       disproof_of_bestchild, 
+			       bestResultInSolved, best_child);
+    if (! best_child)
     {
 #ifdef DELAY_SACRIFICE
       if (! filter.isTarget(MoveFlags::Sacrifice))
@@ -124,8 +118,8 @@ selectBestAttackMove(const PathEncoding& path,
     }
     else
     {
-      if (bestChild->record)
-	check_assert(! bestChild->findLoop(path, table));
+      if (best_child->record)
+	check_assert(! best_child->findLoop(path, table));
     }
     return result;
   }
@@ -134,20 +128,21 @@ selectBestAttackMove(const PathEncoding& path,
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestAttackMoveMain(const PathEncoding& path,
 			 const TwinTable& table,
-			 unsigned int& childBestProofNumber,
-			 unsigned int& childSecondBestProofNumber,
-			 unsigned int& currentDisproofNumber,
-			 unsigned int& childBestDisproofNumber,
+			 unsigned int& min_proof,
+			 unsigned int& min_proof2,
+			 unsigned int& sum_disproof,
+			 unsigned int& disproof_of_bestchild,
 			 ProofDisproof& bestResultInSolved,
-			 CheckMove*& bestChild)
+			 CheckMove*& best_child)
 {
-  childBestProofNumber=ProofDisproof::BigProofNumber;
-  childSecondBestProofNumber=ProofDisproof::BigProofNumber;
-  currentDisproofNumber=0;
-  childBestDisproofNumber=ProofDisproof::BigProofNumber;
+  min_proof=ProofDisproof::BigProofNumber;
+  min_proof2=ProofDisproof::BigProofNumber;
+  sum_disproof=0;
+  disproof_of_bestchild=ProofDisproof::BigProofNumber;
   bestResultInSolved = this->bestResultInSolved;
-  bestChild = 0;
-  unsigned int sum_proofs = 0;
+  best_child = 0;
+  unsigned int sum_frontier_proofs = 0;
+  unsigned int num_frontiers = 0;
 
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
@@ -162,7 +157,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
       {
 	if (! pdp.isPawnDropFoul(p->move))
 	{
-	  bestChild = &*p;
+	  best_child = &*p;
 	  return 0;
 	}
 	else
@@ -228,7 +223,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
       {
 	if (! child_pdp.isPawnDropFoul(p->move))
 	{
-	  bestChild = &*p;
+	  best_child = &*p;
 	  return 0;
 	}
 	else
@@ -243,57 +238,61 @@ selectBestAttackMoveMain(const PathEncoding& path,
 	addToSolvedInAttack(*p, child_pdp);
 	continue;
       }
+      else {
 #ifdef CHECK_DELAY_UPWARDS
-      else if ((!targetUpwards) && (p->record->distance <= distance))
-      {
-	p->flags.set(MoveFlags::Upward);
-	continue;
+	if ((!targetUpwards) && (p->record->distance <= distance)) {
+	  p->flags.set(MoveFlags::Upward);
+	  continue;
+	}
+	child_proof += p->cost_proof;
+	child_disproof += p->cost_disproof;
       }
 #endif
     }
     else
     {
-      child_proof = p->h_proof;
-      child_disproof = p->h_disproof;
+      child_proof = p->h_proof + p->cost_proof;
+      child_disproof = p->h_disproof + p->cost_proof;
+      sum_frontier_proofs += p->h_proof;
+      ++num_frontiers;
     }
     
     check_assert(child_proof != 0);
     check_assert(child_disproof != 0);
 
     p->addCost(child_proof,child_disproof);
-    sum_proofs += p->h_proof;
 
-    if (child_proof <= childSecondBestProofNumber)
+    if (child_proof <= min_proof2)
     {
-      if ((child_proof < childBestProofNumber)
-	  || ((child_proof == childBestProofNumber)
-	      && (child_disproof < childBestDisproofNumber)))
+      if ((child_proof < min_proof)
+	  || ((child_proof == min_proof)
+	      && (child_disproof < disproof_of_bestchild)))
       {
-	bestChild=&*p;
-	childSecondBestProofNumber=childBestProofNumber;
-	childBestProofNumber=child_proof;
-	childBestDisproofNumber=child_disproof;
+	best_child=&*p;
+	min_proof2=min_proof;
+	min_proof=child_proof;
+	disproof_of_bestchild=child_disproof;
       }
       else
       {
-	childSecondBestProofNumber=child_proof;
+	min_proof2=child_proof;
       }
-      currentDisproofNumber 
-	= add(child_disproof, currentDisproofNumber);
+      sum_disproof 
+	= add(child_disproof, sum_disproof);
       continue;
     }
-    currentDisproofNumber 
-      = add(child_disproof, currentDisproofNumber);
+    sum_disproof 
+      = add(child_disproof, sum_disproof);
   }
 
   bestResultInSolved
     = bestResultInSolved.betterForAttack(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_PROOF
   // (分母が)いい加減な平均
-  const unsigned int proofAverage = 
-    std::min((size_t)MAX_CHECK_EXTRA_LIMIT_PROOF,
-	     1 + (sum_proofs / (moves.size()+1))); // guard against div by 0 
-  return std::min(check_extra_limit_max, proofAverage);
+  const unsigned int proof_average
+    = num_frontiers ? (sum_frontier_proofs / num_frontiers) : 1;
+  assert(proof_average >= 1);
+  return proof_average;
 #else
   return 0;
 #endif
@@ -303,22 +302,26 @@ selectBestAttackMoveMain(const PathEncoding& path,
 unsigned int osl::checkmate::CheckHashRecord::
 selectBestDefenseMove(const PathEncoding& path,
 		      const TwinTable& table,
-		      unsigned int& childBestDisproofNumber,
-		      unsigned int& childSecondBestDisproofNumber,
-		      unsigned int& currentProofNumber,
-		      unsigned int& childBestProofNumber,
+		      unsigned int& min_disproof,
+		      unsigned int& min_disproof2,
+		      unsigned int& sum_proof,
+		      unsigned int& proof_of_bestchild,
 		      ProofDisproof& bestResultInSolved,
-		      CheckMove *&bestChild)
+		      CheckMove *&best_child)
 {
   // TODO: targetUpwards でtemplate にして分けた方が良いか
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
-  childBestDisproofNumber=ProofDisproof::BigProofNumber;
-  childSecondBestDisproofNumber=ProofDisproof::BigProofNumber;
-  currentProofNumber=0;
-  childBestProofNumber=ProofDisproof::BigProofNumber;
-  bestChild = 0;
+  min_disproof=ProofDisproof::BigProofNumber;
+  min_disproof2=ProofDisproof::BigProofNumber;
+  sum_proof=0;
+  proof_of_bestchild=ProofDisproof::BigProofNumber;
+  best_child = 0;
   bestResultInSolved = this->bestResultInSolved;
-  unsigned int sum_disproofs = 0;
+  unsigned int sum_frontier_disproofs = 0;
+  unsigned int num_frontiers=0;
+  // 柿木2005
+  unsigned int simple_king_move_proofmax = 0;
+  const CheckHashRecord *converge_candidate = 0;
 
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -330,7 +333,7 @@ selectBestDefenseMove(const PathEncoding& path,
       if ((pdp.disproof()==0) || p->record->isVisited // 不詰
 	  || p->findLoop(path, table))
       {
-	bestChild = &*p;
+	best_child = &*p;
 	return 0;
       }
       continue;
@@ -360,7 +363,7 @@ selectBestDefenseMove(const PathEncoding& path,
       if ((child_disproof==0) || p->record->isVisited // 不詰
 	  || p->findLoop(path, table))
       {
-	bestChild = &*p;
+	best_child = &*p;
 	return 0;
       }
       else if (child_proof == 0) // 詰
@@ -368,54 +371,75 @@ selectBestDefenseMove(const PathEncoding& path,
 	addToSolvedInDefense(*p, child_pdp);
 	continue;
       }
+      else {
 #ifdef CHECK_DELAY_UPWARDS
-      else if ((! targetUpwards) && (p->record->distance <= distance))
-      {
-	p->flags.set(MoveFlags::Upward);
-	continue;
-      }
+	if ((! targetUpwards) && (p->record->distance <= distance)) {
+	  p->flags.set(MoveFlags::Upward);
+	  continue;
+	}
 #endif
+	child_proof += p->cost_proof;
+	child_disproof += p->cost_disproof;
+      }
     }
     else
     {
-      child_proof = p->h_proof;
-      child_disproof = p->h_disproof;
+      child_proof = p->h_proof + p->cost_proof;
+      child_disproof = p->h_disproof + p->cost_disproof;
+      sum_frontier_disproofs += p->h_disproof;
+      ++num_frontiers;
     }
     assert(child_proof);
     assert(child_disproof);
     
     p->addCost(child_proof, child_disproof);
-    sum_disproofs += p->h_disproof;
 
-    if ((child_disproof < childBestDisproofNumber)
-	|| ((child_disproof == childBestDisproofNumber)
-	    && (child_proof < childBestProofNumber)))
+    if ((child_disproof < min_disproof)
+	|| ((child_disproof == min_disproof)
+	    && (child_proof < proof_of_bestchild)))
     {
-      bestChild = &*p;
+      best_child = &*p;
 
-      childSecondBestDisproofNumber=childBestDisproofNumber;
-      childBestDisproofNumber=child_disproof;
-      childBestProofNumber=child_proof;
-      currentProofNumber = add(currentProofNumber, child_proof);
+      min_disproof2=min_disproof;
+      min_disproof=child_disproof;
+      proof_of_bestchild=child_proof;
     }
-    else if (child_disproof < childSecondBestDisproofNumber)
+    else if (child_disproof < min_disproof2)
     {
-      childSecondBestDisproofNumber=child_disproof;
-      currentProofNumber = add(currentProofNumber, child_proof);
+      min_disproof2=child_disproof;
     }
-    else 
-    {
-      currentProofNumber = add(currentProofNumber, child_proof);
+    if (false_branch_candidate && p->record && p->move.ptype() == KING 
+	&& p->move.capturePtype() == PTYPE_EMPTY) {
+      if (! false_branch
+	  && p->record->hasBestMove() && p->record->getBestMove()->record) {
+	if (converge_candidate) {
+	  if (converge_candidate == p->record->getBestMove()->record)
+	    false_branch = true;
+	}
+	else {
+	  converge_candidate = p->record->getBestMove()->record;
+	}
+      }
+      if (false_branch) {
+	if (simple_king_move_proofmax < child_proof)
+	  simple_king_move_proofmax = child_proof;
+      }
+      else {
+	simple_king_move_proofmax = add(simple_king_move_proofmax, child_proof);
+      }
+    }
+    else {
+      sum_proof = add(sum_proof, child_proof);
     }
   }
-
+  sum_proof += simple_king_move_proofmax;
   bestResultInSolved 
     = bestResultInSolved.betterForDefense(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_DISPROOF
-  const unsigned int disproofAverage
-    = std::min((size_t)MAX_CHECK_EXTRA_LIMIT_DISPROOF, 
-	       1 + (sum_disproofs / (moves.size() +1))); // guard against div by 0 
-  return std::min(check_extra_limit_max, disproofAverage);
+  const unsigned int disproof_average
+    = num_frontiers ? (sum_frontier_disproofs / num_frontiers) : 1;
+  assert(disproof_average >= 1);
+  return disproof_average;
 #else
   return 0;
 #endif

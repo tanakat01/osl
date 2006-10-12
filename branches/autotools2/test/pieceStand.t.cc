@@ -30,7 +30,7 @@ public:
   void testAddSubAtmostOnePiece();
   bool isMax(PieceStand l, PieceStand r, PieceStand m)
   {
-    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    for (unsigned int i=0; i<PieceStand::order.size(); ++i)
     {
       const Ptype ptype = PieceStand::order[i];
       if (std::max(l.get(ptype), r.get(ptype)) != m.get(ptype))
@@ -62,7 +62,7 @@ void PieceStandTest::
 testMaxRecursive(PieceStand stand, unsigned int ptype_index)
 {
   using osl::random;
-  if (ptype_index < PieceStand::order.capacity())
+  if (ptype_index < PieceStand::order.size())
   {
     const Ptype ptype = PieceStand::order[ptype_index];
     const int max_pieces
@@ -97,7 +97,7 @@ testMaxRecursive(PieceStand stand, unsigned int ptype_index)
 void PieceStandTest::
 testMaxRecursive2(PieceStand l, PieceStand r, unsigned int ptype_index)
 {
-  if (ptype_index < PieceStand::order.capacity())
+  if (ptype_index < PieceStand::order.size())
   {
     const Ptype ptype = PieceStand::order[ptype_index];
     const int max_pieces

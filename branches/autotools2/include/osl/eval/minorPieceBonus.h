@@ -1,7 +1,7 @@
-/* pawnBonus.h
+/* minorPieceBonus.h
  */
-#ifndef EVAL_PAWNBONUS_H
-#define EVAL_PAWNBONUS_H
+#ifndef EVAL_MINORPIECEBONUS_H
+#define EVAL_MINORPIECEBONUS_H
 
 #include "osl/eval/pieceEval.h"
 #include "osl/progress/progress16.h"
@@ -15,14 +15,14 @@ namespace osl
     /**
      * 歩切れなどの評価
      */
-    class PawnBonus
+    class MinorPieceBonus
     {
       CArray<int,2> pawn_on_stand;
       CArray<int,2> lance_on_stand;
       CArray<int,2> knight_on_stand;
       CArray<int,2> pawns;
     public:
-      PawnBonus(const SimpleState& state) 
+      MinorPieceBonus(const SimpleState& state) 
       {
 	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
 	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
@@ -56,6 +56,10 @@ namespace osl
 	else if (black_pawn == 0 && black_pawn_total < white_pawn_total){
 	  result -= PtypeEvalTraits<PAWN>::val / 2;
 	}
+	if (black_pawn >= 9)
+	{
+	  result -= (black_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
 	if (white_pawn > 1)
 	  {
 	    result += (white_pawn - 1) * progress16.value() * 
@@ -64,21 +68,40 @@ namespace osl
 	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
 	  result += PtypeEvalTraits<PAWN>::val / 2;
 	}
+	if (white_pawn >= 9)
+	{
+	  result += (white_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
 	if (black_lance > 1)
 	{
 	  result -= (black_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
+	}
+	if (black_lance > 2)
+	{
+	  result -= (black_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
 	}
 	if (black_knight > 1)
 	{
 	  result -= (black_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
 	}
+	if (black_knight > 2)
+	{
+	  result -= (black_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
 	if (white_lance > 1)
 	{
 	  result += (white_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
 	}
-	if (white_knight > 1)
+	if (white_lance > 2)
+	{
+	  result -= (white_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
+	}	if (white_knight > 1)
 	{
 	  result += (white_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+	if (white_knight > 2)
+	{
+	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
 
 	return result;
@@ -142,7 +165,7 @@ namespace osl
   } // namespace eval
 } // namespace osl
 
-#endif /* EVAL_PAWNBONUS_H */
+#endif /* EVAL_MINORPIECEBONUS_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

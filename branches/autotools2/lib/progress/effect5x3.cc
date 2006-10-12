@@ -2,6 +2,7 @@
  */
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/effect5x3Table.h"
+#include "osl/pieceStand.h"
 
 int osl::progress::
 Effect5x3::makeProgress(Player defense, const NumEffectState& state,
@@ -31,14 +32,11 @@ Effect5x3::makeProgress(Player defense, const NumEffectState& state,
 
   // »ý¶ð
   int sum_pieces = 0;
-  sum_pieces += state.countPiecesOnStand(attack, PAWN  );
-  sum_pieces += state.countPiecesOnStand(attack, LANCE ) * 4;
-  sum_pieces += state.countPiecesOnStand(attack, KNIGHT) * 8;
-  sum_pieces += state.countPiecesOnStand(attack, SILVER) * 8;
-  sum_pieces += state.countPiecesOnStand(attack, GOLD  ) * 8;
-  sum_pieces += state.countPiecesOnStand(attack, BISHOP) * 12;
-  sum_pieces += state.countPiecesOnStand(attack, ROOK  ) * 12;
-
+  for (size_t i=0; i<PieceStand::order.size(); ++i) {
+    const Ptype ptype = PieceStand::order[i];
+    sum_pieces += state.countPiecesOnStand(attack, ptype)
+      * Effect5x3_Table.piecesOnStand(ptype);
+  }
   return sum_effect * 8 + sum_pieces;
 }
 

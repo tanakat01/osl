@@ -19,12 +19,18 @@
 #include "osl/checkmate/defenseSimulation.tcc"
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
 #endif
 #include <algorithm>
+
+// CHECKMATE_A3 or CHECKMATE_D2
+// see kaneko's paper@gpw2005
+#define CHECKMATE_D2
+// #define CHECKMATE_A3
 
 /** 証明のシミュレーションを有効に */
 #define PROOF_SIMULATION
@@ -143,17 +149,21 @@ bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面    
-#ifndef NDEBUG
-  const Position opKingPosition
+  const Position op_king_position
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  check_assert(! state->hasEffectBy(P,opKingPosition)); // 逃げる手になっていなかった
+#ifndef NDEBUG
+  check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
-  Move check_move;
   const bool in_check = EffectUtil::isKingInCheck(P, *state);
+  King8Info info = King8Info::make<P>(*state, op_king_position);
+#if ((! defined CHECKMATE_A3) || (! defined CHECKMATE_D2))
+  // fixed_searcher を使う場合は不要
+  Move check_move;
   if (in_check)
     record->updateBestResultInSolvedAttack(ProofDisproof::PawnCheckmate());
   if ((! in_check)
-      && ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
+      && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, 
+						 op_king_position, check_move))
   {
     CheckMove best_move(check_move);
     best_move.flags.set(MoveFlags::ImmediateCheckmate);
@@ -166,13 +176,14 @@ setUpAttackNode(CheckHashRecord *record)
     record->propagateCheckmate<P>(ProofDisproof::Checkmate());
     return true;
   }
+#endif
   CheckMoveGenerator<P>::generateAttack(*state, record->moves);
   for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
   {
     CostEstimator::setAttackCost(P, *state, *p);
     {
       unsigned int proof, disproof;
-      HEstimator::attackH(attacker, *state, p->move, 
+      HEstimator::attackH(attacker, *state, info, p->move, 
 			  proof, disproof);
       p->h_proof = proof;
       p->h_disproof = disproof;
@@ -228,7 +239,41 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
   }
   if (record->needMoveGeneration()) // 初めて訪れる局面
   {
-    if (setUpAttackNode<P>(record))
+    {
+      Move check_move;
+#ifdef CHECKMATE_A3
+      if (record->distance >= 0)
+      {
+	PieceStand proof_pieces;
+	const ProofDisproof pdp
+	  = fixed_searcher.hasCheckmateMove<P>(2, check_move, proof_pieces);
+	if (pdp.isCheckmateSuccess())
+	{
+	  CheckMove best_move(check_move);
+	  best_move.flags.set(MoveFlags::ImmediateCheckmate);
+	  record->moves.push_back(best_move);
+	  record->bestMove = &*(record->moves.begin());
+	  record->setProofPieces(proof_pieces);
+	  record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+	  return;
+	}
+	else if (pdp.isCheckmateFail())
+	{
+	  // 本当はここで return したいが反証駒がない
+	}
+	else
+	{
+	  assert(pdp.isUnknown());
+	  record->setProofDisproof(std::max(pdp.proof(), record->proof()),
+				   std::max(pdp.disproof(), record->disproof()));
+	  if ((pdp.proof() >= proof_limit)
+	      || (pdp.disproof() >= disproof_limit))
+	    return;
+	}
+      }
+#endif
+    }
+    if (record->needMoveGeneration() && setUpAttackNode<P>(record))
       return;
   }
 #ifdef DISPROOF_SIMULATION
@@ -269,7 +314,6 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(! record->isVisited);
   check_assert(proof_limit && disproof_limit);
   record->isVisited = true;
-  record->setProofDisproof(proof_limit, disproof_limit);
   check_assert(record->isConsistent());
   for (;;)
   {
@@ -461,12 +505,14 @@ setUpDefenseNode(CheckHashRecord *record)
 {
   check_assert(record->needMoveGeneration()); // 初めて訪れる局面
 #ifdef CHECKMATE_DEBUG
-  const Position opKingPosition=(*state).template getKingPosition<P>();
+  const Position op_king_position=(*state).template getKingPosition<P>();
   // 王手をかけたら自玉が取られる状態
-  check_assert(! state->hasEffectBy(alt(P),opKingPosition));
+  check_assert(op_king_position.isPieceStand()
+	       || ! state->hasEffectBy(alt(P),op_king_position));
 #endif
-  CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
-					record->parent->bestMove->move);
+  const unsigned int simple_king_moves =
+    CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
+					  record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
     assert(! record->proofDisproof().isFinal());
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
@@ -474,28 +520,51 @@ setUpDefenseNode(CheckHashRecord *record)
     check_assert(record->isConsistent());
     return true; // 一手ばったり
   }
-
+  if (simple_king_moves == 2)
+    record->false_branch_candidate = true;
+  
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
+#ifdef CHECKMATE_D2
+    PieceStand proof_pieces;
+    Move check_move;
+    const ProofDisproof pdp
+      = fixed_searcher.hasEscapeByMove<P>(p->move, 0, check_move, proof_pieces);
+
+    if (pdp.isCheckmateSuccess())
+    {
+      CheckTableUtil::registerImmediateCheckmateInDefense<P,Table>
+	(key, path, record, *p, pdp, check_move, proof_pieces, table);
+    }
+    else if (pdp.isCheckmateFail())
+    {
+      CheckMove best_move = *p; // copy
+      record->moves.clear();	// 大丈夫?
+      record->moves.push_back(best_move);
+      break;
+    }
+    else
+    {
+      p->h_proof = pdp.proof();
+      p->h_disproof = pdp.disproof();
+    }
+#endif
+#if (! defined CHECKMATE_D2)
     unsigned int proof, disproof;
     HEstimator::defenseH(attacker, *state, p->move, 
 			 proof, disproof);
     p->h_proof = proof;
     p->h_disproof = disproof;
+#endif
     check_assert(p->h_proof && p->h_disproof);
   }
 
-  int minCost = 128;		// 正になるよう補正
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
     CostEstimator::setDefenseCost(P, *state, *p);
-    minCost = std::min((int)p->cost_disproof, minCost);
   }
-  for (CheckMoveList::iterator p=record->moves.begin();
-       p!=record->moves.end(); ++p)
-    p->cost_disproof -= minCost;
   return false;
 }
   
@@ -575,7 +644,6 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
   check_assert(! record->needMoveGeneration());
   check_assert(proof_limit && disproof_limit);
   record->isVisited = true;
-  record->setProofDisproof(proof_limit, disproof_limit);
   check_assert(record->isConsistent());
   for (;;)
   {
@@ -771,6 +839,7 @@ hasCheckmateMove(state_t& s, const HashKey& root_key,
   path = root_path;
   key = root_key;
   CheckmateRecorder::setState(state);
+  fixed_searcher.setState(*state);
 
   CheckHashRecord *record = table.find(key);
   if (! record)
@@ -856,6 +925,7 @@ hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path
   path = root_path;
   key = root_key;
   CheckmateRecorder::setState(state);
+  fixed_searcher.setState(*state);
   check_assert(state->hasEffectBy(P,(*state).template getKingPosition<PlayerTraits<P>::opponent>()));
 
   CheckHashRecord *record = table.find(key);

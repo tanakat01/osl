@@ -56,7 +56,7 @@ namespace osl
       {
 	return moves[i];
       }
-      static size_t capacity() { return moves_t::capacity(); }
+      static size_t size() { return moves_t::size(); }
     };
   }
 } // namespace osl

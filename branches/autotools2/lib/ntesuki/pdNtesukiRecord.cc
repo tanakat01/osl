@@ -42,10 +42,11 @@ setUpAttackNode(const NumEffectState& state,
 
   //generate moves
   gam->generateSlow(P, state, moves);
+  King8Info info = King8Info::make(P, state);
   for (size_t i = 0; i < moves.size(); ++i)
   {
     unsigned int proof, disproof;
-    checkmate::LibertyEstimator::attackH(P, state, moves[i].getMove(),
+    checkmate::LibertyEstimator::attackH(P, state, info, moves[i].getMove(),
 					 proof, disproof);
     
     moves[i].setHEstimates(proof, disproof);

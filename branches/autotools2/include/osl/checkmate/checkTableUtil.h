@@ -66,10 +66,53 @@ namespace osl
 			white_stand,
 			PathEncoding(path_before, next_move), parent);
       }
+      /** defense node で move を指すと check_move でfixed_searher で詰みと記録 */
+      template <Player P, class Table>
+      static void registerImmediateCheckmateInDefense
+      (const HashKey& key, const PathEncoding& path,
+       CheckHashRecord *record, CheckMove& move, 
+       ProofDisproof pdp, Move check_move, PieceStand proof_pieces,
+       Table& table);
     };
-
   } // namespace checkmate
 } // namespace osl
+
+template <osl::Player P, class Table>
+void osl::checkmate::CheckTableUtil::
+registerImmediateCheckmateInDefense(const HashKey& key, const PathEncoding& path,
+				    CheckHashRecord *record, CheckMove& move,
+				    ProofDisproof pdp,
+				    Move check_move, PieceStand proof_pieces,
+				    Table& table)
+{
+  assert(pdp.isCheckmateSuccess());
+  const HashKey new_key = key.newHashWithMove(move.move);
+  const PathEncoding new_path(path, move.move);
+  if (! move.record)
+    CheckTableUtil::allocate
+      (move.move, move.record, table, new_key, new_path, record);
+  if (! move.record->proofDisproof().isCheckmateSuccess())
+  {
+    if (move.record->moves.empty())
+    {
+      CheckMove best_move(check_move);
+      best_move.flags.set(MoveFlags::ImmediateCheckmate);
+      move.record->moves.push_back(best_move);
+      move.record->bestMove = &*(move.record->moves.begin());
+    }
+    else
+    {
+      CheckMove *attack = move.record->moves.find(check_move);
+      assert(attack);
+      move.record->bestMove = attack;
+      move.record->bestMove->flags.set(MoveFlags::ImmediateCheckmate);
+      move.record->bestMove->record = 0;
+    }
+    move.record->setProofPieces(proof_pieces);
+    move.record->propagateCheckmate<P>(ProofDisproof::Checkmate());
+  }
+  record->addToSolvedInDefense(move, pdp);
+}
 
 #endif /* _CHECKTABLEUTIL_H */
 // ;;; Local Variables:

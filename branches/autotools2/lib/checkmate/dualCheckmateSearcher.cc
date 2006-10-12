@@ -11,6 +11,24 @@ namespace osl
   {
     // explicit template instantiation
     template class DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>;
+
+    template bool DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>
+    ::isWinningStateByOracle<BLACK>
+    (NumEffectState&, const HashKey&, const PathEncoding&, Move&, 
+     unsigned short&, int);
+    template bool DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>
+    ::isWinningStateByOracle<WHITE>
+    (NumEffectState&, const HashKey&, const PathEncoding&, Move&,
+     unsigned short&, int);
+
+    template bool DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>
+    ::isWinningStateByOracleLastMove<BLACK>
+    (NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move,
+     unsigned short&, int);
+    template bool DualCheckmateSearcher<DominanceTable,LibertyEstimator,PieceCost>
+    ::isWinningStateByOracleLastMove<WHITE>
+    (NumEffectState&, const HashKey&, const PathEncoding&, Move&, Move,
+     unsigned short&, int);
   }
 }
 

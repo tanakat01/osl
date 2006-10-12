@@ -25,7 +25,7 @@ namespace osl
 
       const PieceMask dropMask(King8Info canMoveMask) const
       {
-	return dropMasks[canMoveMask.value&0xffff];
+	return dropMasks[canMoveMask.libertyDropMask()];
       }
       unsigned int ptypeDropMask(Ptype ptype,King8Info canMoveMask) const
       {
