@@ -1,28 +1,26 @@
 AM_CXXFLAGS     = $(CUSTOM_FLAGS)
 
 noinst_LTLIBRARIES = libosl_tcmalloc.la
-
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
-
 libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
 	third_party/tcmalloc/internal_logging.h \
        	third_party/tcmalloc/malloc_hook.cc \
-       third_party/tcmalloc/tcmalloc.cc \
-       third_party/tcmalloc/malloc_extension.cc \
-       third_party/tcmalloc/system-alloc.cc \
-       third_party/tcmalloc/system-alloc.h \
-       third_party/tcmalloc/stacktrace.cc \
-       third_party/tcmalloc/google/perftools/config.h \
-       third_party/tcmalloc/google/malloc_hook.h \
-       third_party/tcmalloc/google/malloc_extension.h \
-       third_party/tcmalloc/google/stacktrace.h \
-       third_party/tcmalloc/google/perftools/hash_set.h \
-       third_party/tcmalloc/google/perftools/basictypes.h \
-       third_party/tcmalloc/google/malloc_extension.h \
-       third_party/tcmalloc/base/commandlineflags.h \
-       third_party/tcmalloc/internal_spinlock.h \
-       third_party/tcmalloc/pagemap.h \
-       third_party/tcmalloc/internal_spinlock.h
+	third_party/tcmalloc/tcmalloc.cc \
+	third_party/tcmalloc/malloc_extension.cc \
+	third_party/tcmalloc/system-alloc.cc \
+	third_party/tcmalloc/system-alloc.h \
+	third_party/tcmalloc/stacktrace.cc \
+	third_party/tcmalloc/google/perftools/config.h \
+	third_party/tcmalloc/google/malloc_hook.h \
+	third_party/tcmalloc/google/malloc_extension.h \
+	third_party/tcmalloc/google/stacktrace.h \
+	third_party/tcmalloc/google/perftools/hash_set.h \
+	third_party/tcmalloc/google/perftools/basictypes.h \
+	third_party/tcmalloc/google/malloc_extension.h \
+	third_party/tcmalloc/base/commandlineflags.h \
+	third_party/tcmalloc/internal_spinlock.h \
+	third_party/tcmalloc/pagemap.h \
+	third_party/tcmalloc/internal_spinlock.h
 
 lib_LTLIBRARIES = libosl.la 
 libosl_la_LIBADD   = libosl_tcmalloc.la
