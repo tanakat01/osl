@@ -30,7 +30,7 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
     return;
   const LRUMoves& moves = operator[](last_move);
 
-  for (size_t i=0; i<moves.capacity(); ++i)
+  for (size_t i=0; i<moves.size(); ++i)
   {
     Move bigram_move = moves[i];
     if (bigram_move.isInvalid())

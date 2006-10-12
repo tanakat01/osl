@@ -5,6 +5,7 @@
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/proofPieces.h"
+#include "osl/checkmate/proofNumberTable.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_action/store.h"
@@ -91,15 +92,14 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
 	      && move_classifier::
 	      Check<P>::isMember(*state, best_move.ptype(), best_move.from(), 
 				 best_move.to())));
-#ifndef NDEBUG
-  {
-    const Position target_king
-      = state->template getKingPosition<PlayerTraits<P>::opponent>();
-    assert(! state->hasEffectBy<P>(target_king));
-  }
-#endif
+  addCount();
+  const Position target_king
+    = state->template getKingPosition<PlayerTraits<P>::opponent>();
+  assert(! state->hasEffectBy<P>(target_king));
+  const King8Info info = King8Info::make<P>(*state, target_king);
   if ((! EffectUtil::isKingInCheck(P, *state))
-      && ImmediateCheckmate::hasCheckmateMove<P>(*state, best_move))
+      && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, target_king,
+						 best_move))
   {
     if (SetPieces)
     {
@@ -109,11 +109,9 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     }
     return ProofDisproof::Checkmate();
   }
-  addCount();
   if (depth <= 0) 
   {
-    // not count check moves
-    return ProofDisproof(1,1);
+    return Proof_Number_Table.attackEstimation(*state, P, info, target_king);
   }
 
   ProofDisproof pdp;

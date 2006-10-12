@@ -7,7 +7,7 @@
 std::ostream& osl::
 PieceStandIO::writeNumbers(std::ostream& os, const PieceStand& stand)
 {
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     os << stand.get(ptype) << " ";
@@ -18,7 +18,7 @@ std::istream& osl::
 PieceStandIO::readNumbers(std::istream& is, PieceStand& stand)
 {
   stand  = PieceStand();
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     int val;

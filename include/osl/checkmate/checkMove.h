@@ -133,7 +133,7 @@ namespace osl
 	assert(l.record == r.record);
 	return true;
       }
-      assert(l.record != r.record);
+      assert(l.record != r.record || (l.record == 0 && r.record == 0));
       return false;
     }
   } // namespace checkmate

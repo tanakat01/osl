@@ -46,18 +46,33 @@ sub significant_win($$$) {
     return $win+2;
 }
 
+my %probability_memoize;
 sub probability_cumulative($$$){
     my ($p, $total, $win) = @_;
+    my $key = $p."-".$total."-".$win;
+    return $probability_memoize{$key}
+	if ($probability_memoize{$key});
+
     my $sum = 0.0;
     foreach my $i ($win .. $total) {
-	$sum += probability($p, $total, $i);
+	my $key_i = $p."-".$total."-".$i;
+	if ($probability_memoize{$key}) {
+	    $sum += $probability_memoize{$key};
+	    last;
+	}
+	$sum += probability($p, $total, $i)
     }
-    return $sum;
+    return $probability_memoize{$key} = $sum;
 }
 
 sub probability($$$){
     my ($p, $total, $win) = @_;
-    return &cnr($total, $win) * pow($p, $win)*pow(1-$p, $total-$win);
+    return exp(log_probability($p, $total, $win));
+}
+
+sub log_probability($$$){
+    my ($p, $total, $win) = @_;
+    return log_cnr($total, $win) + $win * log($p) + ($total-$win) * log(1-$p);
 }
 
 sub log_factorial($){
@@ -70,6 +85,8 @@ sub log_factorial($){
 
 sub log_cnr($$){
     my ($n, $r) = @_;
+    return 0
+	if (($n == $r) || ($r == 0));
     return log_factorial($n)-log_factorial($r)-log_factorial($n-$r);
 }
 
@@ -85,7 +102,7 @@ sub significant_prob ($$$) {
     my $last_significant = 0.0;
     my $step = 1; # 1.0/$step is used
     while ($step <= 128) {
-	for (my $i=0; $last_significant*$step+$i<$step; ++$i) {
+	for (my $i=1; $last_significant*$step+$i<$step; ++$i) {
 	    my $p=($step*$last_significant + $i) / $step;
 	    my $prob = &probability_cumulative($p, $total, $win);
 	    last

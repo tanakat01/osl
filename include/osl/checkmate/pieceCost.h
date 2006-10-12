@@ -16,7 +16,6 @@ namespace osl
     struct PieceCost
     {
       static const CArray<signed char, PTYPE_SIZE> attack_sacrifice_cost;
-      static const CArray<signed char, PTYPE_SIZE> defense_capture_cost;
       
       /** 攻撃側の move に対する cost を計算する */
       template <class State>
@@ -24,8 +23,9 @@ namespace osl
 				CheckMove& move);
       /** 防御側の move に対する cost を計算する */
       template <class State>
-      static void setDefenseCost(Player attacker, const State&, 
-				 CheckMove& move);
+      static void setDefenseCost(Player, const State&, CheckMove&)
+      {
+      }
     };
   } // namespace checkmate
 } // namespace osl
@@ -54,21 +54,6 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
     }
   }
 }
-
-template<typename State> inline
-void osl::checkmate::PieceCost::
-setDefenseCost(Player attacker, const State& state, CheckMove& move)
-{
-  const Position to=move.move.to();
-  const Ptype capturePtype = move.move.capturePtype();
-
-  // ただでとれる駒は先にとる
-  if (! state.hasEffectBy(attacker,to))
-  {
-    move.cost_disproof = defense_capture_cost[capturePtype];
-  }
-}
-
 
 #endif /* _PIECECOST_H */
 // ;;; Local Variables:

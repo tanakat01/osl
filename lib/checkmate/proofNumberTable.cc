@@ -289,10 +289,16 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state) const
 }
 
 int osl::checkmate::
-ProofNumberTable::disproofAfterAllCheck(King8Info info) const
+ProofNumberTable::disproofAfterAllCheck(const NumEffectState& state, 
+					Player attack,
+					King8Info info) const
 {
-  return std::max(1, misc::BitOp::countBit(info.dropCandidate())
-		  + misc::BitOp::countBit(info.moveCandidate()));
+  int num_checks = misc::BitOp::countBit(info.moveCandidate());
+  int drop_scale = state.hasPieceOnStand(attack, GOLD) 
+    + state.hasPieceOnStand(attack, SILVER);  
+  if (drop_scale)
+    num_checks += misc::BitOp::countBit(info.dropCandidate()) * drop_scale;
+  return std::max(1, num_checks);
 }
 
 const osl::checkmate::ProofDisproof osl::checkmate::
@@ -305,7 +311,7 @@ ProofNumberTable::attackEstimation(const NumEffectState& state,
   {
     p = std::min(p, libertyAfterAllMove(state, attack, info, king));
   }
-  return ProofDisproof(p, disproofAfterAllCheck(info));
+  return ProofDisproof(p, disproofAfterAllCheck(state, attack, info));
 }
 
 const osl::checkmate::ProofDisproof osl::checkmate::

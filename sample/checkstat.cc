@@ -1,6 +1,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/checkmateSearcher.tcc"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
 
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/analyzer/proofTreeDepth.h"
@@ -47,15 +48,16 @@ void usage(const char *prog)
 }
 
 bool verbose=false;
-unsigned long long totalCycles=0;
+unsigned long long total_cycles=0;
 size_t limit = 409600; // 3900;
 bool showProofTree = false;
 int showAllTreeDepth = 0;
 int showTreeDepth = 0;
 bool showEscapeFilename = false;
-bool forceAttack = false;
+bool force_attack = false;
 bool useDominanceRelation = false;
-int numCheckmate=0, numEscape=0, numUnkown=0;
+int num_checkmate=0, num_escape=0, num_unkown=0;
+double total_nodes=0, total_tables=0;
 bool useOutlineFormat = false;
 size_t logThreshold = 0;
 bool useHeuristics = true;
@@ -113,7 +115,7 @@ int main(int argc, char **argv)
       break;
     case 'p':	showProofTree = true;
       break;
-    case 't':	forceAttack = true;
+    case 't':	force_attack = true;
       break;
     case 'T':	treesizefs.reset(new std::ofstream(optarg));
       tree_size_out = &*treesizefs;
@@ -135,7 +137,7 @@ int main(int argc, char **argv)
     for (int i=0; i<argc; ++i)
     {
       searchFile(argv[i]);
-      totalCycles = 0;
+      total_cycles = 0;
     }
     if (FILES)
     {
@@ -147,11 +149,13 @@ int main(int argc, char **argv)
 	if (tree_size_out && (++count % 512) == 0)
 	  *tree_size_out << std::flush;
 	searchFile(filename.c_str());
-	totalCycles = 0;
+	total_cycles = 0;
       }
     }
-    std::cerr << "check " << numCheckmate << " escape " << numEscape
-	      << " unknown " << numUnkown << "\n";
+    std::cerr << "check " << num_checkmate << " escape " << num_escape
+	      << " unknown " << num_unkown << "\n";
+    std::cerr << "total nodes " << total_nodes 
+	      << " tables " << total_tables << "\n";
   }
   catch (std::exception& e)
   {
@@ -192,8 +196,6 @@ void dumpTree(const CheckTableAnalyzer& analyzer,
 
 void searchFile(const char *filename)
 {
-  if (verbose)
-    std::cerr << "\nsolving " << filename << "\n";
   if (useDominanceRelation)
   {
     if (useHeuristics)
@@ -231,75 +233,84 @@ void testWinOrLose(const char *curFilename,
   typedef typename Searcher::table_t table_t;
   HashEffectState state((NumEffectState(sstate)));
   const PathEncoding path(state.getTurn());
-  if ((! forceAttack) 
-      && state.hasEffectBy(alt(P),state.template getKingPosition<P>()))
+  const Position my_king = state.template getKingPosition<P>();
+  if ((! force_attack) 
+      && ! my_king.isPieceStand() && state.hasEffectBy(alt(P), my_king))
   {
     // 相手から王手がかかっている
     RealTime timer(0);
     misc::PerfMon clock;
     const bool lose
       = searcher.template isLosingState<P>(limit, state, state.getHash(), path);
-    totalCycles += clock.stop();
+    total_cycles += clock.stop();
     real_seconds = timer.getConsumedInDouble();
-#if 0
-    std::cerr << " done\n";
-#endif
+
     const HashKey& key = state.getHash();
-    if (verbose)
+    const table_t& table = searcher.getTable(alt(P));
+    const CheckHashRecord *record = table.find(key);
+    if (lose) {
+      ++num_checkmate;
+    }
+    else {
+      if (record->proofDisproof().isCheckmateFail()
+	  || record->findLoop(path, table.getTwinTable()))
+	++num_escape;
+      else {
+	assert(! record->proofDisproof().isFinal());
+	++num_unkown;
+      }
+    }
+      
+    if (! verbose)
+      return;
+
+    CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
+    dumpTree(analyzer, record);
+    if (lose)
     {
-      const table_t& table = searcher.getTable(alt(P));
-      const CheckHashRecord *record = table.find(key);
-      CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
-      dumpTree(analyzer, record);
-      if (lose)
+      size_t leaf_size;
+      const size_t tree_size 
+	= analyzer.proofTreeSize(record,key,path,false,leaf_size);
+      ProofTreeDepth depth_analyzer;
+      const unsigned int depth = depth_analyzer.depth(record, false);
+      std::cerr << "lose\n";
+      std::cerr << "proof tree " << tree_size 
+		<< " leaf " << leaf_size
+		<< " depth " << depth << "\n";
+      if (tree_size_out)
       {
-	++numCheckmate;
+	*tree_size_out << tree_size << " " << table.size() << "\n";
+      }
+      if (showProofTree)
+	analyzer.showProofTree(record,key,path,false,*treeOut);
+      return;
+    }
+    else
+    {
+      assert(record);
+      if (showEscapeFilename)
+	std::cerr << curFilename << "\n";
+      if (record->proofDisproof().isCheckmateFail()
+	  || record->findLoop(path, table.getTwinTable()))
+      {
 	size_t leaf_size;
 	const size_t tree_size 
-	  = analyzer.proofTreeSize(record,key,path,false,leaf_size);
-	ProofTreeDepth depth_analyzer;
-	const unsigned int depth = depth_analyzer.depth(record, false);
-	std::cerr << "lose\n";
-	std::cerr << "proof tree " << tree_size 
-		  << " leaf " << leaf_size
-		  << " depth " << depth << "\n";
+	  = analyzer.disproofTreeSize(record,key,path,true, leaf_size);
+	std::cerr << "escape\n";
+	std::cerr << "disproof tree " << tree_size 
+		  << " leaf " << leaf_size << "\n";
 	if (tree_size_out)
-	{
 	  *tree_size_out << tree_size << " " << table.size() << "\n";
-	}
+
 	if (showProofTree)
-	  analyzer.showProofTree(record,key,path,false,*treeOut);
+	  analyzer.showProofTree(record,key,path,true,*treeOut);
 	return;
       }
       else
       {
-	assert(record);
-	if (showEscapeFilename)
-	  std::cerr << curFilename << "\n";
-	if (record->proofDisproof().isCheckmateFail()
-	    || record->findLoop(path, table.getTwinTable()))
-	{
-	  ++numEscape;
-	  size_t leaf_size;
-	  const size_t tree_size 
-	    = analyzer.disproofTreeSize(record,key,path,true, leaf_size);
-	  std::cerr << "escape\n";
-	  std::cerr << "disproof tree " << tree_size 
-		    << " leaf " << leaf_size << "\n";
-	  if (tree_size_out)
-	    *tree_size_out << tree_size << " " << table.size() << "\n";
-
-	  if (showProofTree)
-	    analyzer.showProofTree(record,key,path,true,*treeOut);
-	  return;
-	}
-	else
-	{
-	  assert(! record->proofDisproof().isFinal());
-	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisproof() << "\n";
-	  return;
-	}
+	assert(! record->proofDisproof().isFinal());
+	std::cerr << "unknown " << record->proofDisproof() << "\n";
+	return;
       }
     }
   }
@@ -311,65 +322,73 @@ void testWinOrLose(const char *curFilename,
     AttackOracleAges age;
     const bool win = searcher.
       template isWinningState<P>(limit, state, state.getHash(), path, checkmateMove, age);
-    totalCycles += clock.stop();
+    total_cycles += clock.stop();
     real_seconds = timer.getConsumedInDouble();
 #if 0
     std::cerr << " done\n";
 #endif
     const HashKey& key = state.getHash();
-    if (verbose)
+    const table_t& table = searcher.getTable(P);
+    const CheckHashRecord *record = table.find(state.getHash());
+    if (win) {
+      ++num_checkmate;
+    }
+    else {
+      assert(record);
+      if (record->proofDisproof().isFinal()
+	  || record->findLoop(path, table.getTwinTable()))
+	++num_escape;
+      else
+	++num_unkown;
+    }
+    if (! verbose)
+      return;
+
+    CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
+    if ((record->proofDisproof() != ProofDisproof::Checkmate())
+	&& (record->proofDisproof() != ProofDisproof::NoCheckmate()))
+      std::cerr << record->proofDisproof() << "\n";
+    // std::cerr << record->bestResultInSolved << "\n";
+    dumpTree(analyzer, record);
+    if (win)
     {
-      const table_t& table = searcher.getTable(P);
-      const CheckHashRecord *record = table.find(state.getHash());
-      CheckTableAnalyzer analyzer(table.getTwinTable(), useOutlineFormat);
-      if ((record->proofDisproof() != ProofDisproof::Checkmate())
-	  && (record->proofDisproof() != ProofDisproof::NoCheckmate()))
-	std::cerr << record->proofDisproof() << "\n";
-      // std::cerr << record->bestResultInSolved << "\n";
-      dumpTree(analyzer, record);
-      if (win)
+      size_t leaf_size;
+      const size_t tree_size = analyzer.proofTreeSize(record,key,path,true,
+						      leaf_size);
+      ProofTreeDepth depth_analyzer;
+      const unsigned int depth = depth_analyzer.depth(record, true);
+      std::cerr << "win by " << checkmateMove << "\n";
+      std::cerr << "proof tree " << tree_size 
+		<< " leaf " << leaf_size 
+		<< " depth " << depth << "\n";
+      if (tree_size_out)
+	*tree_size_out << tree_size << " " << table.size() << "\n";
+      if (showProofTree)
+	analyzer.showProofTree(record,key,path,true,*treeOut);
+      return;
+    }
+    else
+    {
+      assert(record);
+      if (record->proofDisproof().isFinal()
+	  || record->findLoop(path, table.getTwinTable()))
       {
-	++numCheckmate;
 	size_t leaf_size;
-	const size_t tree_size = analyzer.proofTreeSize(record,key,path,true,
-						       leaf_size);
-	ProofTreeDepth depth_analyzer;
-	const unsigned int depth = depth_analyzer.depth(record, true);
-	std::cerr << "win by " << checkmateMove << "\n";
-	std::cerr << "proof tree " << tree_size 
-		  << " leaf " << leaf_size 
-		  << " depth " << depth << "\n";
+	const size_t tree_size 
+	  = analyzer.disproofTreeSize(record,key,path,false, leaf_size);
+	std::cerr << "no checkmate\n";
+	std::cerr << "disproof tree " << tree_size 
+		  << " leaf " << leaf_size << "\n";
 	if (tree_size_out)
 	  *tree_size_out << tree_size << " " << table.size() << "\n";
 	if (showProofTree)
-	  analyzer.showProofTree(record,key,path,true,*treeOut);
+	  analyzer.showProofTree(record,key,path,false,*treeOut);
 	return;
       }
       else
       {
-	assert(record);
-	if (record->proofDisproof().isFinal()
-	    || record->findLoop(path, table.getTwinTable()))
-	{
-	  ++numEscape;
-	  size_t leaf_size;
-	  const size_t tree_size 
-	    = analyzer.disproofTreeSize(record,key,path,false, leaf_size);
-	  std::cerr << "no checkmate\n";
-	  std::cerr << "disproof tree " << tree_size 
-		    << " leaf " << leaf_size << "\n";
-	  if (tree_size_out)
-	    *tree_size_out << tree_size << " " << table.size() << "\n";
-	  if (showProofTree)
-	    analyzer.showProofTree(record,key,path,false,*treeOut);
-	  return;
-	}
-	else
-	{
-	  ++numUnkown;
-	  std::cerr << "unknown " << record->proofDisproof() << "\n";
-	  return;
-	}
+	std::cerr << "unknown " << record->proofDisproof() << "\n";
+	return;
       }
     }
   }
@@ -379,8 +398,15 @@ template <class Table, class H, class Cost>
 void search(const char *filename)
 {
   std::ifstream is(filename);
+  if (! is) {
+    std::cerr << "\nskipping " << filename << "\n";
+    return;
+  }
+  if (verbose)
+    std::cerr << "\nsolving " << filename << "\n";
+  
   typedef DualCheckmateSearcher<Table, H, Cost> searcher_t;
-  searcher_t searcher(20000000);
+  searcher_t searcher(std::max(limit, (size_t)20000000));
   searcher.setVerbose(verbose);
 
   SimpleState state;
@@ -391,13 +417,18 @@ void search(const char *filename)
   else
     testWinOrLose<WHITE,searcher_t>(filename, searcher, state, limit);
 
+  const size_t table_used = searcher.getTable(BLACK).size()
+    + searcher.getTable(WHITE).size();
 
-  PerfMon::message(totalCycles, "total ", 
-		   searcher.totalNodeCount());
-  PerfMon::message(totalCycles, "unique", 
-		   searcher.getTable(BLACK).size()
-		   + searcher.getTable(WHITE).size());
-  std::cerr << "real " << real_seconds << " sec.\n";
+  total_nodes += searcher.totalNodeCount();
+  total_tables += table_used;
+
+  if (verbose) {
+    PerfMon::message(total_cycles, "total ", 
+		     searcher.totalNodeCount());
+    PerfMon::message(total_cycles, "unique", table_used);
+    std::cerr << "real " << real_seconds << " sec.\n";
+  }
 }
 
 

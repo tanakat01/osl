@@ -25,6 +25,17 @@ CheckMoveList::find(Move move) const
   return 0;
 }
 
+osl::checkmate::CheckMove* osl::checkmate::
+CheckMoveList::find(Move move)
+{
+  for (iterator p=begin(); p!=end(); ++p)
+  {
+    if (p->move == move)
+      return &*p;
+  }
+  return 0;
+}
+
 void osl::checkmate::
 CheckMoveList::dump(std::ostream& os) const
 {

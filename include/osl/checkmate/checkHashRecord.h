@@ -23,12 +23,12 @@
  * @def CHECK_EXTRA_LIMIT_PROOF
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT_PROOF
+#define CHECK_EXTRA_LIMIT_PROOF
 /**
  * @def CHECK_EXTRA_LIMIT_DISPROOF
  * 内部ノードの再展開抑制のための大きめの閾値 (Kishimoto2003?)
  */
-// #define CHECK_EXTRA_LIMIT_DISPROOF
+#define CHECK_EXTRA_LIMIT_DISPROOF
 
 /**
  * @def CHECK_DELAY_UPWARDS
@@ -91,6 +91,9 @@ namespace osl
       bool useMaxInsteadOfSum;
       /** 探索中に書き換えられる */
       bool isVisited;
+      /** 柿木2005 */
+      bool false_branch_candidate;
+      bool false_branch;
     private:
       enum ProofPiecesType {
 	UNSET = 0, PROOF, DISPROOF,
@@ -109,6 +112,7 @@ namespace osl
 	  bestMove(0), parent(0), final_by_dominance(0), sameBoards(0),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), 
+	  false_branch_candidate(false), false_branch(false),
 	  proof_pieces_type(UNSET)
       {
       }
@@ -119,6 +123,7 @@ namespace osl
 	  black_stand(black), white_stand(white),
 	  distance(0), isConfluence(false),
 	  useMaxInsteadOfSum(false), isVisited(false), 
+	  false_branch_candidate(false), false_branch(false),
 	  proof_pieces_type(UNSET)
       {
       }
@@ -358,7 +363,8 @@ namespace osl
       {
 	check_assert(std::find(moves.begin(), moves.end(), move) != moves.end());
 	check_assert(pdp.isFinal());
-	check_assert(move.record->proofDisproof().isFinal());
+	check_assert(move.record == 0
+		     || move.record->proofDisproof().isFinal());
 	check_assert(! pdp.isLoopDetection());
 	if (isAttack)
 	  updateBestResultInSolvedAttack(pdp);

@@ -4,6 +4,7 @@
 #define _ORACLEPROVERLIGHT_H
 
 #include "osl/checkmate/proofOracle.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/state/numEffectState.h"
 #include "osl/player.h"
 namespace osl
@@ -20,7 +21,9 @@ namespace osl
       typedef NumEffectState state_t;
     private:
       state_t *state;
+      FixedDepthSearcher fixed_searcher;
       int node_count;
+      Move best_move;
     public:
       OracleProverLight() : node_count(0)
       {

@@ -53,7 +53,7 @@ print(const SimpleState& state)
   }
   // 持ち駒の表示
   os << "先手持駒 ";
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(BLACK, ptype);
@@ -63,7 +63,7 @@ print(const SimpleState& state)
   }
   os << std::endl;  
   os << "後手持駒 ";
-  for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+  for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(WHITE, ptype);

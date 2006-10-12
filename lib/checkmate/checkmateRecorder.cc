@@ -13,7 +13,7 @@
 
 /** この値は必要に応じて編集する */
 int osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth=1;
-int osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth=32;
+int osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth=1;
 /** depth の初期値は 0 に固定 */
 int osl::checkmate::CheckmateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckmateRecorder::nextMove;

@@ -8,8 +8,6 @@
 #include "osl/move_action/store.h"
 #include "osl/apply_move/applyMove.h"
 
-
-
 namespace osl
 {
   namespace checkmate
@@ -67,16 +65,20 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == Attacker);
   this->state = &state;
+  fixed_searcher.setState(state);
   if ((! EffectUtil::isKingInCheck(Attacker, state))
-      && ImmediateCheckmate::hasCheckmateMove<Attacker>(state, best_move))
+      && ImmediateCheckmate::hasCheckmateMove<Attacker>(state, best_move)) {
+    assert(state.isValidMove(best_move));
     return true;
-
+  }
+  if (oracle.guide->getBestMove() 
+      && oracle.guide->getBestMove()->flags.isSet(MoveFlags::ImmediateCheckmate))
+    return fixed_searcher.hasCheckmateMove<Attacker>(2, best_move).isCheckmateSuccess();
   const ProofDisproof result = attack(oracle);
   if (! result.isCheckmateSuccess())
     return false;
-  best_move = oracle.guide->bestMove->move;
-  best_move = adjustMove(best_move);
-  assert(best_move.capturePtype() != KING);
+  best_move = this->best_move;
+  assert(state.isValidMove(best_move));
   return true;
 }
 
@@ -87,6 +89,7 @@ proofLose(state_t& state, ProofOracleDefense<Attacker> oracle, Move last_move)
   check_assert(oracle.isValid());
   check_assert(state.getTurn() == alt(Attacker));
   this->state = &state;
+  fixed_searcher.setState(state);
 
   const ProofDisproof result = defense(oracle);
   if (result.isPawnDropFoul(last_move))
@@ -102,9 +105,18 @@ attack(ProofOracleAttack<Attacker> oracle)
   ++node_count;
   check_assert(oracle.isValid());
   check_assert(state->getTurn() == Attacker);
+#if 0
   if ((! EffectUtil::isKingInCheck(Attacker, *state))
-      && ImmediateCheckmate::hasCheckmateMove<Attacker>(*state))
+      && ImmediateCheckmate::hasCheckmateMove<Attacker>(*state, best_move))
     return ProofDisproof::Checkmate();
+  if (oracle.guide->getBestMove() 
+      && oracle.guide->getBestMove()->flags.isSet(MoveFlags::ImmediateCheckmate))
+    return fixed_searcher.hasCheckmateMove<Attacker>(2, best_move);
+#endif
+  if (fixed_searcher.hasCheckmateMove<Attacker>(2, best_move).isCheckmateSuccess()) {
+    state->isValidMove(best_move);
+    return ProofDisproof::Checkmate();
+  }
 
   ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
   if (! new_oracle.isValid())
@@ -122,6 +134,8 @@ attack(ProofOracleAttack<Attacker> oracle)
   ApplyMove<Attacker>::doUndoMove(*state, check_move, oracle_prover);
   if (oracle_prover.result.isPawnDropFoul(check_move))
     return ProofDisproof::Unknown();
+
+  best_move = check_move;
   return oracle_prover.result;
 }
 
@@ -153,8 +167,12 @@ defense(ProofOracleDefense<Attacker> oracle)
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     ProofOracleAttack<Attacker> new_oracle = oracle.expandOracle(*p);
-    if (! new_oracle.isValid())
+    if (! new_oracle.isValid()) {
+      const ProofDisproof pdp = fixed_searcher.hasEscapeMove<Attacker>(*p, 2);
+      if (pdp.isCheckmateSuccess())
+	return pdp;
       return ProofDisproof::Unknown();
+    }
     OracleProverLightAttack<Attacker> oracle_prover = {this, new_oracle };
     ApplyMove<Defense>::doUndoMove(*state, *p, oracle_prover);
     

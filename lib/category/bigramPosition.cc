@@ -23,7 +23,7 @@ namespace osl
 osl::category::BigramHelper::
 BigramHelper()
 {
-  for (size_t i = 0; i < osl::PieceStand::order.capacity(); i++)
+  for (size_t i = 0; i < osl::PieceStand::order.size(); i++)
   {
     pieceMap[osl::PieceStand::order[i]] = i;
   }

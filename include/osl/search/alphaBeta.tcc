@@ -153,7 +153,10 @@ computeBestMoveIteratively(int limit, const int step,
   }
   catch (...)
   {
-    std::cerr << "unkown exception\n";
+    std::cerr << "unknown exception\n";
+#ifndef NDEBUG
+    throw;
+#endif
   }
 finish:
   if (use_signal_timer)

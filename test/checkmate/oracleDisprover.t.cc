@@ -405,6 +405,16 @@ static bool isNoCheckmate(const char *org, const char *similar)
 
 void OracleDisproverTest::testNoCheckLong()
 {
+  // この辺のテストがfail したら。
+  // - -DCHECKMATE_DEBUG つきでコンパイル
+  // - CheckmateRecorder::maxVerboseLogDepth あたりを増やす
+  // - 該当テスト以外を #if 0 で囲み、oracleDiprover.t を実行
+  // - simplationのログが test/checkmate.log に、
+  //   simulationのお手本が、同/oracleDisproverTest.log に出来ているので比較
+  // - emacs で開くと、outline-mode になっている/自分でする必要がある。
+  //   ファイルが大きい場合は、font-lock-mode をoffに。
+  // - C-c d 閉じる C-c i 1レベル開く
+  // - 局面が違うせいで思わぬ王手が現れていたら問題が悪い:(
   CPPUNIT_ASSERT(! isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -525,35 +535,35 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P4 *  *  *  *  *  *  *  *  * \n"
 		   "P5 *  *  *  *  *  *  * +FU+FU\n"
 		   "P6+KY+OU * +FU+KY+KE-HI *  * \n"
-		   "P7 *  *  *  * +FU+FU+KE *  * \n"
-		   "P8+KI+FU *  *  *  * +GI *  * \n"
-		   "P9 *  *  *  *  * +KI * +HI+KY\n"
+		   "P7 * +FU *  * +FU+FU+KE *  * \n"
+		   "P8+KI *  *  *  *  * +GI *  * \n"
+		   "P9-TO *  *  *  * +KI * +HI+KY\n"
 		   "P-00FU00FU00KA\n"
-		   "P+00FU00FU00FU00GI00KI00KA\n"
+		   "P+00FU00FU00GI00KI00KA\n"
 		   "+\n"));
   CPPUNIT_ASSERT(isNoCheckmate(
-		   "P1+RY *  *  *  *  * -KI-KE-OU\n"
-		   "P2 * -FU+RY * +NG * -KI-GI-KY\n"
+		   "P1+NY+RY *  *  *  * -KI-KE-OU\n"
+		   "P2+RY-FU *  * +NG * -KI-GI-KY\n"
 		   "P3 * -KE *  * -FU *  * -FU-FU\n"
 		   "P4-FU-KA * +FU *  * -FU *  * \n"
 		   "P5 *  *  *  *  *  *  *  *  * \n"
-		   "P6+FU+FU *  * +KY-FU *  *  * \n"
+		   "P6+FU+FU *  *  * -FU *  *  * \n"
 		   "P7 *  *  *  *  *  * +FU+FU+FU\n"
 		   "P8 *  *  *  *  *  * +GI+OU * \n"
 		   "P9 *  *  * -NK *  * +KI+KE+KY\n"
 		   "P+00FU00FU00FU00KA\n"
 		   "P-00FU00FU00GI00KI00KY\n"
 		   "-\n",
-		   "P1+RY *  *  *  *  * -KI-OU-KE\n"
-		   "P2 * -FU+RY * +NG * -KI-GI-KY\n"
+		   "P1 * +RY *  *  *  * -KI-KE-OU\n"
+		   "P2+RY-FU *  * +NG * -KI-GI-KY\n"
 		   "P3 * -KE *  * -FU *  * -FU-FU\n"
 		   "P4-FU-KA * +FU *  * -FU *  * \n"
 		   "P5 *  *  *  *  *  *  *  *  * \n"
-		   "P6+FU+FU *  * +KY-FU *  *  * \n"
+		   "P6+FU+FU *  *  * -FU *  *  * \n"
 		   "P7 *  *  *  *  *  * +FU+FU+FU\n"
 		   "P8 *  *  *  *  *  * +GI+OU * \n"
 		   "P9 *  *  * -NK *  * +KI+KE+KY\n"
-		   "P+00FU00FU00FU00KA\n"
+		   "P+00FU00FU00FU00KY00KA\n"
 		   "P-00FU00FU00GI00KI00KY\n"
 		   "-\n"));
   CPPUNIT_ASSERT(isNoCheckmate(

@@ -71,7 +71,7 @@ public:
     catch (...)
     {
       errorInThread();
-      std::cerr << "unkown exception" << std::endl;
+      std::cerr << "unknown exception" << std::endl;
       return;
     }
     *thread_finished_for_thread = true;
@@ -184,7 +184,7 @@ run(Move prediction, const GameState& main_state,
   catch (...)
   {
     spawnFailed();
-    std::cerr << "unkown exception" << std::endl;
+    std::cerr << "unknown exception" << std::endl;
   }
 }
 
