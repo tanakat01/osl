@@ -13,17 +13,29 @@
 
 2. Make configure files
   Upgrage OSL version in the configure.in file.
-  Upgrade version in the changelog file.
 
   $ cd test; ./makefile_generator.rb
-  $ ./configure by ./bootstrap
+  $ cp /usr/share/libtool/libtool.m4 acinclude.m4
+  Copy autoconf macro files in config/ :
+  $ cp -a /usr/share/autoconf-archive/... config/
+  $ ./bootstrap
 
-3. Make a source tarball without .svn
-  $ svn export libosl_0.3.0+20060709 libosl_0.3.0+20060709.orig
-  $ rm -rf libosl_0.3.0+20060709.orig/debian
-  $ tar czvf libosl_0.3.0+20060709.orig.tar.gz libosl_0.3.0+20060709.orig
+3. Make documents
 
-4. Build a Debian package
+  $ cd doc
+  $ nice doxygen
+  $ rm -rf html/*.dot html/*.md5
+
+4. Make a source tarball without .svn
+  $ svn export . ../libosl_0.3.0+20061012.orig
+  $ cd ../libosl_0.3.0+20061012.orig
+  Do (2)
+  Copy the doc dir of (3) 
+  $ rm -rf debian
+  $ tar czvf libosl_0.3.0+20061012.orig.tar.gz libosl_0.3.0+20061012.orig
+
+5. Build a Debian package
+  Upgrade version in the changelog file.
 
 export PATH="/usr/lib/ccache:$PATH"
 
@@ -41,107 +53,3 @@ Notes:
 SMP support
 tools
 
-
-M      test/checkmate/oracleProverLight.t.cc
-M      test/checkmate/oracleDisprover.t.cc
-M      test/checkmate/checkmateSearcherPlain.t.cc
-M      test/game_playing/csaClient.t.cc
-M      test/pieceStandIO.t.cc
-M      test/pieceStand.t.cc
-M      sample/eval/ppair/pairedit.cc
-M      sample/checkstat.cc
-A  +   sample/performance/category_perf.cc
-M      debian/TODO
-M      include/osl/search/quiescenceSearch.tcc
-M      include/osl/search/alphaBeta.tcc
-M      include/osl/search/searchFramework.tcc
-M      include/osl/search/lRUMoves.h
-M      include/osl/search/mtdf.tcc
-M      include/osl/search/killerMoveTable.h
-M      include/osl/checkmate/dualCheckmateSearcher.tcc
-M      include/osl/checkmate/oraclePool.h
-M      include/osl/checkmate/oracleProver.h
-M      include/osl/checkmate/dualCheckmateSearcher.h
-M      include/osl/checkmate/immediateCheckmateTable.h
-M      include/osl/checkmate/proofPiecesUtil.h
-M      include/osl/checkmate/checkHashRecord.h
-M      include/osl/checkmate/checkmateSearcher.tcc
-M      include/osl/checkmate/fixedDepthSearcher.tcc
-M      include/osl/checkmate/checkTableUtil.h
-M      include/osl/checkmate/oracleDisprover.tcc
-M      include/osl/checkmate/oracleProverLight.h
-M      include/osl/checkmate/checkMoveGenerator.tcc
-M      include/osl/checkmate/checkMoveList.h
-M      include/osl/checkmate/checkmateSearcher.h
-M      include/osl/checkmate/nullEstimator.h
-M      include/osl/checkmate/libertyEstimator.h
-M      include/osl/checkmate/checkMove.h
-M      include/osl/checkmate/proofNumberTable.h
-M      include/osl/checkmate/proofOracle.h
-M      include/osl/checkmate/checkMoveGenerator.h
-M      include/osl/checkmate/pieceCost.h
-M      include/osl/checkmate/oracleProver.tcc
-A  +   include/osl/eval/minorPieceBonus.h
-D      include/osl/eval/pawnBonus.h
-M      include/osl/eval/progressEval.h
-M      include/osl/misc/carray.h
-M      include/osl/game_playing/csaClient.h
-M      include/osl/stat/sparseRegressionMultiplier.h
-M      tools/bi.pl
-M      tools/chi.pl
-A  +   tools/checkstat-summary.pl
-A  +   tools/multi-mtdfstat
-A  +   tools/multi-mtdfstat/run.rb
-A  +   tools/multi-mtdfstat/machine-conf.rb
-A  +   tools/multi-mtdfstat/run.sh
-M      makefile.conf
-M      lib/ntesuki/pdNtesukiRecord.cc
-M      lib/pieceStandIO.cc
-M      lib/pieceStand.cc
-M      lib/search/bigramKillerMove.cc
-M      lib/search/killerMoveTable.cc
-M      lib/brinkmate/searcher.cc
-M      lib/category/bigramPosition.cc
-M      lib/record/kanjiPrint.cc
-M      lib/record/kisen.cc
-M      lib/state/simpleState.cc
-M      lib/container/pieceValues.cc
-M      lib/checkmate/oraclePool.cc
-M      lib/checkmate/checkMoveList.cc
-M      lib/checkmate/proofNumberTable.cc
-M      lib/checkmate/dualCheckmateSearcher.cc
-M      lib/checkmate/checkmateRecorder.cc
-M      lib/checkmate/pieceCost.cc
-M      lib/checkmate/oracleProverLight.cc
-M      lib/checkmate/analyzer/proofTreeTraverser.cc
-M      lib/checkmate/analyzer/showAllTree.cc
-M      lib/checkmate/checkHashRecord.cc
-M      lib/eval/progressEval.cc
-A  +   lib/third_party/tcmalloc-0.8
-A  +   lib/third_party/tcmalloc-0.8/tcmalloc.cc
-A  +   lib/third_party/tcmalloc-0.8/malloc_extension.cc
-A  +   lib/third_party/tcmalloc-0.8/config.h
-A  +   lib/third_party/tcmalloc-0.8/maybe_threads.cc
-A  +   lib/third_party/tcmalloc-0.8/maybe_threads.h
-A  +   lib/third_party/tcmalloc-0.8/system-alloc.cc
-A  +   lib/third_party/tcmalloc-0.8/pagemap.h
-A  +   lib/third_party/tcmalloc-0.8/system-alloc.h
-A  +   lib/third_party/tcmalloc-0.8/internal_spinlock.h
-A  +   lib/third_party/tcmalloc-0.8/internal_logging.cc
-A  +   lib/third_party/tcmalloc-0.8/internal_logging.h
-A  +   lib/third_party/tcmalloc-0.8/base
-A  +   lib/third_party/tcmalloc-0.8/base/commandlineflags.h
-A  +   lib/third_party/tcmalloc-0.8/base/basictypes.h
-A  +   lib/third_party/tcmalloc-0.8/malloc_hook.cc
-A  +   lib/third_party/tcmalloc-0.8/google
-A  +   lib/third_party/tcmalloc-0.8/google/malloc_extension.h
-A  +   lib/third_party/tcmalloc-0.8/google/perftools
-A  +   lib/third_party/tcmalloc-0.8/google/perftools/hash_set.h
-A  +   lib/third_party/tcmalloc-0.8/google/malloc_hook.h
-A  +   lib/third_party/tcmalloc-0.8/Makefile
-M      lib/game_playing/csaClient.cc
-M      lib/game_playing/historyToTable.cc
-M      lib/game_playing/threadForEachMove.cc
-M      lib/progress/effect5x3.cc
-M      lib/progress/effect5x3Table.cc
-M      lib/stat/sparseRegressionMultiplier.cc

@@ -12,7 +12,7 @@ dnl This macro calls AC_SUBST(BOOST_FILESYSTEM_LIB).
 dnl
 dnl @category InstalledPackages
 dnl @author Michael Tindal <mtindal@paradoxpoint.com>
-dnl @version 2005-05-20
+dnl @version 2005-12-30
 dnl @license GPLWithACException
 
 AC_DEFUN([AX_BOOST_FILESYSTEM],

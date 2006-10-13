@@ -1,4 +1,8 @@
 #!/bin/sh
-
-autoreconf --force --install --include=config
+aclocal -I config
+libtoolize --force --copy
+automake --add-missing
+autoconf
+ 
+#autoreconf --force --install --include=config
 
