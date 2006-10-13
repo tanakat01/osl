@@ -2,25 +2,23 @@ AM_CXXFLAGS     = $(CUSTOM_FLAGS)
 
 noinst_LTLIBRARIES = libosl_tcmalloc.la
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
-libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc/internal_logging.cc \
-	third_party/tcmalloc/internal_logging.h \
-       	third_party/tcmalloc/malloc_hook.cc \
-	third_party/tcmalloc/tcmalloc.cc \
-	third_party/tcmalloc/malloc_extension.cc \
-	third_party/tcmalloc/system-alloc.cc \
-	third_party/tcmalloc/system-alloc.h \
-	third_party/tcmalloc/stacktrace.cc \
-	third_party/tcmalloc/google/perftools/config.h \
-	third_party/tcmalloc/google/malloc_hook.h \
-	third_party/tcmalloc/google/malloc_extension.h \
-	third_party/tcmalloc/google/stacktrace.h \
-	third_party/tcmalloc/google/perftools/hash_set.h \
-	third_party/tcmalloc/google/perftools/basictypes.h \
-	third_party/tcmalloc/google/malloc_extension.h \
-	third_party/tcmalloc/base/commandlineflags.h \
-	third_party/tcmalloc/internal_spinlock.h \
-	third_party/tcmalloc/pagemap.h \
-	third_party/tcmalloc/internal_spinlock.h
+libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
+                              third_party/tcmalloc-0.8/malloc_extension.cc \
+                              third_party/tcmalloc-0.8/config.h \
+                              third_party/tcmalloc-0.8/maybe_threads.cc \
+                              third_party/tcmalloc-0.8/maybe_threads.h \
+                              third_party/tcmalloc-0.8/system-alloc.cc \
+                              third_party/tcmalloc-0.8/pagemap.h \
+                              third_party/tcmalloc-0.8/system-alloc.h \
+                              third_party/tcmalloc-0.8/internal_spinlock.h \
+                              third_party/tcmalloc-0.8/internal_logging.cc \
+                              third_party/tcmalloc-0.8/internal_logging.h \
+                              third_party/tcmalloc-0.8/base/commandlineflags.h \
+                              third_party/tcmalloc-0.8/base/basictypes.h \
+                              third_party/tcmalloc-0.8/malloc_hook.cc \
+                              third_party/tcmalloc-0.8/google/malloc_extension.h \
+                              third_party/tcmalloc-0.8/google/perftools/hash_set.h \
+                              third_party/tcmalloc-0.8/google/malloc_hook.h
 
 lib_LTLIBRARIES = libosl.la 
 libosl_la_LIBADD   = libosl_tcmalloc.la
@@ -490,7 +488,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/eval/evalState.h \
                          ../include/osl/eval/evalState.tcc \
                          ../include/osl/eval/evalTraits.h \
-                         ../include/osl/eval/pawnBonus.h \
+                         ../include/osl/eval/minorPieceBonus.h \
                          ../include/osl/eval/pieceEval.h \
                          ../include/osl/eval/pieceEval.tcc \
                          ../include/osl/eval/ppair/piecePairAssert.h \
