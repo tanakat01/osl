@@ -1,7 +1,7 @@
 AM_CXXFLAGS     = $(CUSTOM_FLAGS)
 
 noinst_LTLIBRARIES = libosl_tcmalloc.la
-libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc -DNDEBUG $(AM_CXXFLAGS)
+libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 -DNDEBUG $(AM_CXXFLAGS)
 libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
                               third_party/tcmalloc-0.8/malloc_extension.cc \
                               third_party/tcmalloc-0.8/config.h \
