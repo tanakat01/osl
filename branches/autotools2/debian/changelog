@@ -1,3 +1,9 @@
+libosl (0.3.0+20061012) unstable; urgency=low
+
+  * New upstream snapshot. 
+
+ -- Daigo Moriwaki <daigo@debian.org>  Sat, 14 Oct 2006 17:19:41 +0900
+
 libosl (0.3.0+20060709) unstable; urgency=low
 
   * New upstream snapshot on Jul 9, 2006.

@@ -16,9 +16,9 @@ MAKE := $(MAKE) $(JOBS)
 include /usr/share/cdbs/1/rules/debhelper.mk
 include /usr/share/cdbs/1/class/autotools.mk
 
-DEB_CONFIGURE_EXTRA_FLAGS := --enable-release
+DEB_CONFIGURE_EXTRA_FLAGS := --enable-release --enable-smp
 DEB_AC_AUX_DIR := $(DEB_SRCDIR)/config
-# DEB_DH_INSTALL_SOURCEDIR := $(DEB_DESTDIR)
+DEB_DH_INSTALL_SOURCEDIR := $(DEB_DESTDIR)
 DEB_MAKE_CHECK_TARGET := check
 # DEB_MAKE_INSTALL_TARGET = install prefix=$(CURDIR)/debian/tmp/usr
 

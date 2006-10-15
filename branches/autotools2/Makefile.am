@@ -1,5 +1,5 @@
 ACLOCAL_AMFLAGS = -I config
-SUBDIRS = . lib sample test doc
+SUBDIRS = . lib sample test doc tools
 
 EXTRA_DIST = data
 
@@ -73,5 +73,5 @@ doxygen :
 	$(MAKE) -C doc doxygen
 
 # An origianl rule. Clean all the files that are generated.
-reallyclean :
+reallyclean : clean
 	$(MAKE) -C doc reallyclean

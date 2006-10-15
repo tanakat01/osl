@@ -1,5 +1,3 @@
-htmldir = $(datadir)/doc/$(PACKAGE)
-
 EXTRA_DIST = $(srcdir)/html
 
 .PHONY: doxygen
@@ -8,10 +6,10 @@ doxygen :
 	doxygen
 
 # A hook of automake
-install-data-local :
-	-cp -pPR $(srcdir)/html $(htmldir)
+#install-data-local :
+#	-cp -pPR $(srcdir)/html $(docdir)
 
-reallyclean :
+reallyclean : clean
 	-rm -f  $(distdir)/doxygen.err
 	-rm -rf $(distdir)/html
 	-rm -rf $(distdir)/latex
