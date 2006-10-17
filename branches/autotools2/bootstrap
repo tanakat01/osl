@@ -5,7 +5,7 @@
 aclocal -I config
 libtoolize --force --copy
 automake --add-missing
-autoconf
+autoconf -I config
  
 #autoreconf --force --install --include=config
 
