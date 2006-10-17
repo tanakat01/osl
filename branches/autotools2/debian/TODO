@@ -34,6 +34,9 @@
   $ rm -rf debian
   $ tar czvf libosl_0.3.0+20061012.orig.tar.gz libosl_0.3.0+20061012.orig
 
+Notes:
+The steps #2 to #4 are implemented as ./release.rb
+
 5. Build a Debian package
   Upgrade version in the changelog file.
 
