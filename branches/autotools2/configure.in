@@ -86,8 +86,11 @@ AC_PROG_AWK
 AC_PROG_INSTALL
 AC_PROG_LN_S
 
-# libtool
+## libtool
+AC_LIBTOOL_DLOPEN
 AC_PROG_LIBTOOL
+# automatically update ./libtool
+AC_SUBST(LIBTOOL_DEPS)
 
 # required libraries
 AC_CXX_NAMESPACES

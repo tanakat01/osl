@@ -68,6 +68,10 @@ nobase_pkgdata_DATA = data/bigram/attack.txt \
 
 
 .PHONY: doxygen reallyclean
+
+libtool: $(LIBTOOL_DEPS)
+	$(SHELL) ./config.status --recheck
+
 # An original rule. This is not automatically revoked.
 doxygen :
 	$(MAKE) -C doc doxygen
