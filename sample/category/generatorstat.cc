@@ -8,6 +8,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbSet.h"
 #include "osl/eval/pieceEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/moveLogProb.h"
 #include "osl/record/csaRecord.h"
@@ -16,14 +17,19 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/apply_move/applyMove.h"
 #include <boost/format.hpp>
+#include <boost/version.hpp>
 #include <iostream>
 #include <string>
 #include <map>
 using namespace osl;
+using namespace osl::eval;
 using namespace osl::category;
 using namespace osl::category::analyzer;
 
-#define BOOST_FORMAT_BUG
+#if (BOOST_VERSION / 100) < 1033 // 1033?
+// BOOST_FORMAT did not work in linux x64 in some old version
+#  define BOOST_FORMAT_BUG
+#endif
 
 /**
  * @file 
@@ -46,7 +52,7 @@ int limit = 0;
 /** print state if generated move has a greater order than this */
 int orderLimit=0;
 /** skip first n moves */
-size_t firstSkip = 0;
+size_t first_skip = 0;
 bool verbose = false;
 bool very_verbose = false;
 bool all_moves = false;
@@ -169,7 +175,7 @@ int main(int argc, char **argv)
       break;
     case 'l':	limit = atoi(optarg);
       break;
-    case 'f':	firstSkip = atoi(optarg);
+    case 'f':	first_skip = atoi(optarg);
       break;
     case 'O':	orderLimit = atoi(optarg);
       break;
@@ -250,7 +256,7 @@ void testFile(const char *filename)
 
   record::KanjiPrint printer(std::cout);
   MoveStack history;
-  CategoryEnv env(&state, 2000, &history);
+  ProgressEval eval(state);
 
   stat::Histogram probHistogram(phWidth,phLength);
   stat::Histogram orderHistogram(ohWidth, ohLength);
@@ -262,8 +268,10 @@ void testFile(const char *filename)
     const Move move = moves[i];
     assert(state.isValidMove(move));
     /** 定跡が終ってから */
-    if (i >= firstSkip)
+    if (i >= first_skip)
     {
+      CategoryEnv env(&state, 2000, &history, eval.progress32());
+
       int order=0, generated = 0;
       const MoveLogProb found = 
 	book.analyzeMove<StandardMoveGenerator>(env, move, &order, &generated);
@@ -297,6 +305,7 @@ void testFile(const char *filename)
 	totalAllProbAverage.add(p->getLogProb());
       }
     }
+    ApplyMoveOfTurn::doMove(eval, state, move);
     ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
   }
