@@ -42,6 +42,9 @@ void consistencyTest()
       ApplyMoveOfTurn::doMove(eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
       const Eval new_eval(state);
+      if (new_eval.value() != eval.value()) {
+	std::cerr << state << std::endl << m << std::endl;
+      }
       CPPUNIT_ASSERT_EQUAL(new_eval.value(), eval.value());
     }
   }
