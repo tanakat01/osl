@@ -21,6 +21,7 @@ namespace osl
       CArray<int,2> lance_on_stand;
       CArray<int,2> knight_on_stand;
       CArray<int,2> pawns;
+      CArray<int,2> golds;
     public:
       MinorPieceBonus(const SimpleState& state) 
       {
@@ -32,6 +33,8 @@ namespace osl
 	knight_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, KNIGHT);
 	pawns[playerToIndex(BLACK)] = 0;
 	pawns[playerToIndex(WHITE)] = 0;
+	golds[playerToIndex(BLACK)] = 0;
+	golds[playerToIndex(WHITE)] = 0;
 	for (int i = PtypeTraits<PAWN>::indexMin;
 	     i < PtypeTraits<PAWN>::indexLimit; i++)
 	{
@@ -41,12 +44,21 @@ namespace osl
 	  else
 	    pawns[playerToIndex(WHITE)]++;
 	}
+
+	for (int i = PtypeTraits<GOLD>::indexMin;
+	     i < PtypeTraits<GOLD>::indexLimit; i++)
+	{
+	  const Piece gold = state.getPieceOf(i);
+	  golds[playerToIndex(gold.owner())]++;
+	}
       }
+
       static int value(Progress16 progress16,
 		       int black_pawn, int white_pawn,
 		       int black_pawn_total, int white_pawn_total,
 		       int black_lance, int white_lance,
-		       int black_knight, int white_knight)
+		       int black_knight, int white_knight,
+		       int black_gold, int white_gold)
       {
 	int result = 0;
 	if (black_pawn > 1)
@@ -103,6 +115,16 @@ namespace osl
 	{
 	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
+	if (black_gold >= 3)
+	{
+	  result += progress16.value() * PtypeEvalTraits<GOLD>::val
+	    * (black_gold - 2) / 2;
+	}
+	else if (white_gold >= 3)
+	{
+	  result -= progress16.value() * PtypeEvalTraits<GOLD>::val
+	    * (white_gold - 2) / 2;
+	}
 
 	return result;
       }
@@ -113,10 +135,12 @@ namespace osl
 		     pawn_on_stand[playerToIndex(BLACK)], 
 		     pawn_on_stand[playerToIndex(WHITE)],
 		     pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)],
-		     lance_on_stand[playerToIndex(BLACK)], 
+		     lance_on_stand[playerToIndex(BLACK)],
 		     lance_on_stand[playerToIndex(WHITE)],
-		     knight_on_stand[playerToIndex(BLACK)], 
-		     knight_on_stand[playerToIndex(WHITE)]);
+		     knight_on_stand[playerToIndex(BLACK)],
+		     knight_on_stand[playerToIndex(WHITE)],
+		     golds[playerToIndex(BLACK)],
+		     golds[playerToIndex(WHITE)]);
       }
 
       void doSimpleMove(const SimpleState&, Position, Position, int)
@@ -158,6 +182,12 @@ namespace osl
 	if (unpromote(victim.ptype()) == KNIGHT)
 	{
 	  knight_on_stand[playerToIndex(state.getTurn())]++;
+	}
+	if (unpromote(victim.ptype()) == GOLD)
+	{
+	  golds[playerToIndex(state.getTurn())]++;
+	  golds[playerToIndex(alt(state.getTurn()))]--;
+	  assert(golds[playerToIndex(BLACK)] + golds[playerToIndex(WHITE)] == 4);
 	}
       }
     };
