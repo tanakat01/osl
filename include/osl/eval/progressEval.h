@@ -75,6 +75,9 @@ namespace osl
 	assert(value_opening % 2 == 0);
 	assert(value_endgame % 2 == 0);
 	
+	/*
+	  value_opening * (16 - progress16) + value_endgame * progress16
+	  + bonus * (white_progress - black_progress) * prorgress16 / 16 */
 	int result = value_opening*16 + 
 	  progress16.value() * (value_endgame-value_opening +
 				((white.value() - black.value()) * (PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4) +
