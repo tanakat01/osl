@@ -2,10 +2,12 @@
  */
 #ifndef _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
 #define _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
+
 #include "osl/position.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
-#include "osl/piece.h"
+#include "osl/move_classifier/classifierTraits.h"
+
 namespace osl
 {
   namespace state
@@ -38,6 +40,13 @@ namespace osl
 			   Ptype ptype,Position from,Position to,
 			   Position exceptFor);
     };
+
+    template <Player P> struct ClassifierTraits<KingOpenMove<P> >
+    {
+      static const bool drop_suitable = false;
+      static const bool result_if_drop = false;
+    };
+    
   } // namespace move_classifier
 } // namespace osl
 #endif /* _MOVE_CLASSIFIER_NOT_KING_OPEN_MOVE_H */

@@ -6,6 +6,7 @@
 #include "osl/move.h"
 #include "osl/position.h"
 #include "osl/ptype.h"
+#include "osl/move_classifier/classifierTraits.h"
 namespace osl
 {
   namespace move_classifier
@@ -31,6 +32,20 @@ namespace osl
 	  return Classifier<BLACK>::isMember(state, m.ptype(), m.from(), m.to());
 	else
 	  return Classifier<WHITE>::isMember(state, m.ptype(), m.from(), m.to());
+      }
+    };
+
+    /** drop の時は呼べないなどの条件を代わりにテスト */
+    template <template <Player> class Classifier>
+    struct ConditionAdaptor
+    {
+      template <class State>
+      static bool isMember(const State& state, Move m) 
+      {
+	if (! ClassifierTraits<Classifier<BLACK> >::drop_suitable
+	    && m.isDrop())
+	  return ClassifierTraits<Classifier<BLACK> >::result_if_drop;
+	return PlayerMoveAdaptor<Classifier>::isMember(state, m);
       }
     };
   } // namespace move_classifier
