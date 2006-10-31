@@ -7,6 +7,7 @@
 #include "osl/ptype.h"
 #include "osl/piece.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/move_classifier/classifierTraits.h"
 namespace osl
 {
   namespace move_classifier
@@ -32,6 +33,12 @@ namespace osl
 	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);
 	return ! KingOpenMove<P>::isMember(state,ptype,from,to);
       }
+    };
+
+    template <Player P> struct ClassifierTraits<SafeMove<P> >
+    {
+      static const bool drop_suitable = false;
+      static const bool result_if_drop = true;
     };
   }
 }
