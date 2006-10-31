@@ -3,6 +3,7 @@
 #include "osl/record/csaString.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/eval/progressEval.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <algorithm>
@@ -84,7 +85,8 @@ void CheckTest::testCount()
 			   "+\n").getInitialState());
 
   MoveLogProbVector moves;
-  CategoryEnv env(&neState, 1000, 0);
+  eval::ProgressEval eval(neState);
+  CategoryEnv env(&neState, 1000, 0, eval.progress32());
   CategoryUtil<Check>::generate(env,moves);
   CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(8u), moves.size());
 #if 0
@@ -105,7 +107,7 @@ void CheckTest::testCount()
   CategoryUtil<Check>::generate(env,moves);
   if (! isShortTest)
     std::cerr << moves;
-  CPPUNIT_ASSERT_EQUAL(static_cast<size_t>(3u), moves.size());
+  CPPUNIT_ASSERT(moves.size() >= 3u);
 // Drop(+,ROOK,Position(51)) 取り返されないと認識していれば生成できる
 // Drop(+,ROOK,Position(61))
 // Drop(+,ROOK,Position(71))
