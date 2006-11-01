@@ -35,7 +35,8 @@ WeightTracer::update(Move move)
     std::cerr << "WeightTracer "
 	      << " Move: " << record::csa::show(move) << " ";
     const time_t now = time(0);
-    std::cerr << ctime(&now) << std::endl;
+    char ctime_buf[64];
+    std::cerr << ctime_r(&now, ctime_buf) << std::endl;
   }
 
   state_stack.push(state_index);

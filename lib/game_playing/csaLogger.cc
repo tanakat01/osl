@@ -79,8 +79,9 @@ CsaLogger::writeComment(const char *comment)
 void osl::game_playing::
 CsaLogger::writeCurrentDate()
 {
+  char ctime_buf[64];
   const time_t t = time(0);
-  output << "'" << ctime(&t);	// ctime returns string with "\n"
+  output << "'" << ctime_r(&t, ctime_buf);	// ctime returns string with "\n"
 }
 
 void osl::game_playing::

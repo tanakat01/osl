@@ -102,15 +102,16 @@ selectBestMove(const GameState& state, int total_left, int byoyomi)
 				     byoyomi);
 
   const time_t now = time(0);
+  char ctime_buf[64];
   if (result.move.isNormal()) {
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "returned " << record::csa::show(result.move) 
-	      << " " << ctime(&now);
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
     selectBestMoveCleanUp(state);
     return result;
   }
-  std::cerr << "search again " << ctime(&now);
+  std::cerr << "search again " << ctime_r(&now, ctime_buf);
 
   const int consumed = (now - start_time);
   if (total_left)

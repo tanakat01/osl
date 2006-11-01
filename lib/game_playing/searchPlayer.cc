@@ -107,7 +107,8 @@ SearchPlayer::stopSearchNow()
   {
     std::cerr << "SearchPlayer stop_flag is null ";
     const time_t now = time(0);
-    std::cerr << ctime(&now);
+    char ctime_buf[64];
+    std::cerr << ctime_r(&now, ctime_buf);
     return false;
   }
   *stop_flag.notify = Alarm::TIMEOUT;
@@ -131,8 +132,9 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
 {
   misc::RealTime timer(0);
   time_t t = time(0);
+  char ctime_buf[64];
   if (table_ptr.get() && table_ptr->isVerbose())
-    std::cerr << "setUpTable " << ctime(&t) << std::flush;
+    std::cerr << "setUpTable " << ctime_r(&t, ctime_buf) << std::flush;
   
   // release cherkmate_ptr first
   NonBlockDelete::reset(checkmate_ptr);
@@ -179,7 +181,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   if (table_ptr->isVerbose())
   {
     t = time(0);
-    std::cerr << "setup done " << ctime(&t) << std::flush;
+    std::cerr << "setup done " << ctime_r(&t, ctime_buf) << std::flush;
   }
   return static_cast<int>(ceil(timer.getConsumedInDouble()));
 }

@@ -295,7 +295,8 @@ SearchAllMoves::testMove(Move predicted_move)
   std::cerr << "prediction (" << seconds << ") "
 	    << record::csa::show(predicted_move) << " ";
   const time_t now = time(0);
-  std::cerr << ctime(&now);
+  char ctime_buf[64];
+  std::cerr << ctime_r(&now, ctime_buf);
   try
   {
     StatusLock lk(&status, SEARCH2);
@@ -487,7 +488,9 @@ waitResult(Move last_move, int wait_for,
     return MoveWithComment(Move::INVALID());
   }
   searcher->setStopSchedule(misc::RealTime(wait_for));
-  std::cerr << "wait for (" << wait_for << ") " << ctime(&stop_time);
+  char ctime_buf[64];
+  std::cerr << "wait for (" << wait_for << ") "
+	    << ctime_r(&stop_time, ctime_buf);
 
   while (true)
   {
