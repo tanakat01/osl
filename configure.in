@@ -117,8 +117,8 @@ LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
 AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 # cppunit
 AM_PATH_CPPUNIT(1.12.0, , AC_MSG_ERROR([cppunit is required.]) )
-LIBS="$LIBS $CPPUNIT_LIBS"
-CUSTOM_FLAGS="$CUSTOM_FLAGS $CPPUNIT_CFLAGS"
+#LIBS="$LIBS $CPPUNIT_LIBS"
+#CUSTOM_FLAGS="$CUSTOM_FLAGS $CPPUNIT_CFLAGS"
  
 
 # Checks for header files.
@@ -156,6 +156,7 @@ AC_CONFIG_FILES([Makefile
                  sample/progress/Makefile
                  sample/quiescence/Makefile
                  test/Makefile
+                 test/common/Makefile
                  test/category/Makefile
                  test/checkmate/Makefile
                  test/checkmate/analyzer/Makefile
