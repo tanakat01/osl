@@ -71,7 +71,8 @@ struct osl::misc::NonBlockDelete::Runner
   {
     while (! queue->finish)
     {
-      boost::shared_ptr<void> ptr = queue->pop_front();
+      boost::shared_ptr<void> ptr;
+      ptr = queue->pop_front();
       const int count = ptr.use_count();
       if (count > 1)
 	std::cerr << "NonBlockDelete " << count << " > 1 " 
