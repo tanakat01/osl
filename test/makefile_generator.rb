@@ -104,7 +104,7 @@ class TestMtFile < TestFile
       srcs << f_path.relative_path_from(node_path)
     end
     <<EOF
-#{output_exe_bar}_SOURCES  = #{basename} #{srcs.join(" ")}
+#{output_exe_bar}_SOURCES  = #{srcs.join(" ")}
 #{output_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS) -g -O0
 #{output_exe_bar}_LDADD    = $(top_builddir)/test/common/libtestOne.la $(LDADD)
 EOF
@@ -119,7 +119,7 @@ EOF
       srcs << f_path.relative_path_from(node_path)
     end
     <<EOF
-#{gdb_exe_bar}_SOURCES  = #{basename} #{srcs.join(" ")}
+#{gdb_exe_bar}_SOURCES  = #{srcs.join(" ")}
 #{gdb_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS) -g -O0
 #{gdb_exe_bar}_LDADD    = $(top_builddir)/test/common/libtestOne.la $(LDADD)
 EOF
