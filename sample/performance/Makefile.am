@@ -1,6 +1,6 @@
 pkglib_PROGRAMS = generatorPerf checkHashPerf isCheckPerf pin_perf mtdfPerf \
                   category_perf
-LDADD = $(top_builddir)/lib/libosl.la
+LDADD = $(top_builddir)/lib/libosl.la $(top_builddir)/lib/libosl_tcmalloc.la
 AM_CXXFLAGS = -I$(top_srcdir)/include $(CUSTOM_FLAGS)											
 
 generatorPerf_SOURCES = generatorPerf.cc

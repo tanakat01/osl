@@ -1,5 +1,5 @@
 pkglib_PROGRAMS = printPdp printPosition printMove printPiece printPtypeO 
-LDADD = $(top_builddir)/lib/libosl.la
+LDADD = $(top_builddir)/lib/libosl.la $(top_builddir)/lib/libosl_tcmalloc.la
 AM_CXXFLAGS = -I$(top_srcdir)/include $(CUSTOM_FLAGS)											
 
 printPdp_SOURCES      = printPdp.cc

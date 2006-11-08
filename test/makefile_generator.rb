@@ -2,30 +2,39 @@
 require 'find'
 require 'pathname'
 
+#################################################
+# Contains a factory method that creates a TestFile object basing on a file name.
+#
 class FileFactory
+
+  # Some files should be ignored because they are now deprecated.
+  # testOne.cc and testAll.cc are written in Makefile.am by hand.
   EXCEPT_FILES = %w!dfpnntesukiNopass.t.cc idNtesukiRecord.t.cc idNtesukiResult.t.cc idNtesukiTable.t.cc idntesuki.t.cc testOne.cc testAll.cc!
   
+  ###############################################
+  # Class methods
+  #
   
   class << self
-    def create(path)
+    def create(node, path)
       return nil if EXCEPT_FILES.include?(File.basename(path))
       
       case File.basename(path)
       when /\.t\.cc$/
         if /^mt.*\.t/ =~ File.basename(path)
-          return TestMtFile.new(path)
+          return TestMtFile.new(node, path)
         elsif /^progressMt.*\.t/ =~ File.basename(path)
-          return TestMtFile.new(path)
+          return TestMtFile.new(node, path)
         else
           return TestFile.new(path)
         end
       when /\.h$/, /\.cc$/
         return TestSourceFile.new(path)
-      else return nil
+      else
+        return nil
       end
     end
   end
-
 end
 
 class TestAbstractFile
@@ -79,20 +88,40 @@ EOF
 end
 
 # mt%t.t or progressMt%t.t
+# for test/search directory
 class TestMtFile < TestFile
+  def initialize(node, file)
+    super(file)
+    @node = node
+  end
+
   def make_exe
+    # include all source files in test/search
+    srcs = []
+    @node.each_with_source_files(true) do |f|
+      node_path = Pathname.new(@node.to_s)
+      f_path = Pathname.new(f.file)
+      srcs << f_path.relative_path_from(node_path)
+    end
     <<EOF
-#{output_exe_bar}_SOURCES  = #{basename}
+#{output_exe_bar}_SOURCES  = #{basename} #{srcs.join(" ")}
 #{output_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS) -g -O0
-#{output_exe_bar}_LDADD    = $(top_builddir)/test/search/libsearch.la $(top_builddir)/test/common/libtestOne.la $(LDADD)
+#{output_exe_bar}_LDADD    = $(top_builddir)/test/common/libtestOne.la $(LDADD)
 EOF
   end
 
   def make_gdb
+    # include all source files in test/search
+    srcs = []
+    @node.each_with_source_files(true) do |f|
+      node_path = Pathname.new(@node.to_s)
+      f_path = Pathname.new(f.file)
+      srcs << f_path.relative_path_from(node_path)
+    end
     <<EOF
-#{gdb_exe_bar}_SOURCES  = #{basename}
+#{gdb_exe_bar}_SOURCES  = #{basename} #{srcs.join(" ")}
 #{gdb_exe_bar}_CXXFLAGS = -I$(top_srcdir)/test/search $(AM_CXXFLAGS) -g -O0
-#{gdb_exe_bar}_LDADD    = $(top_builddir)/test/search/libsearch.la $(top_builddir)/test/common/libtestOne.la $(LDADD)
+#{gdb_exe_bar}_LDADD    = $(top_builddir)/test/common/libtestOne.la $(LDADD)
 EOF
   end
 end
@@ -163,77 +192,13 @@ class TestDir
       files << f.output_exe << f.gdb_exe
     end
 
-    sources = ""
-    sources += @files.collect do |f|
-      f.basename
-    end.join(" ")
-
-    sublibs = ""
-    sublibs += subdirs.collect do |d|
-      "%s/lib%s.la" % [d.basename, d.basename]
-    end.join(" ")
-
     <<EOF
-check_PROGRAMS         = #{files.join(" ")}
-## noinst_LTLIBRARIES     = lib#{basename}.la
-## lib#{basename}_la_LIBADD   = #{sublibs}
-## lib#{basename}_la_SOURCES  = #{sources}
-## lib#{basename}_la_CXXFLAGS = $(AM_CXXFLAGS) -g -O0
+check_PROGRAMS = #{files.join(" ")}
 EOF
   end
 
   def to_s
     @dir
-  end
-
-  private
-  
-  def subdirs
-    result = []
-    Pathname.new(@dir).children.each do |path|
-      next if /^\./ =~ path.basename
-      result << TestDir.new(path.to_s) if path.directory?
-    end
-    result
-  end
-end
-
-def testAll(dir)
-  root_path = Pathname.new(dir.dir)
-  srcs = []
-  dir.each_with_source_files(true) do |f|
-    path = Pathname.new(f.file)
-    relative_path = path.relative_path_from(root_path)
-    srcs << relative_path.to_s
-  end
-  open("#{dir.to_s}/#{dir.basename}.am", "a") do |f|    
-    f.puts <<EOF
-check_PROGRAMS    += testAll
-testAll_CXXFLAGS   = $(AM_CXXFLAGS)
-testAll_LDADD      = $(LDADD)
-testAll_SOURCES    = testAll.cc #{srcs.join(" ")}
-EOF
-  end
-end
-
-def testSearch(dir)
-  include_dir = ["search", "checkmate", "game_playing"]
-  root_path = Pathname.new(dir.dir)
-  srcs = []
-  dir.each(true) do |f|
-    path = Pathname.new(f.file)
-    relative_path = path.relative_path_from(root_path)
-    srcs << relative_path.to_s
-  end
-  open("#{dir.to_s}/#{dir.basename}.am", "a") do |f|    
-    f.puts <<EOF
-check_PROGRAMS    += testSearch
-testSearch_CXXFLAGS   = $(AM_CXXFLAGS)
-LDADD = $(top_builddir)/lib/libosl.la \\
-        $(top_builddir)/lib/libosl_tcmalloc.la \\
-        $(CPPUNIT_LIBS)
-testSearch_SOURCES = testAll.cc #{srcs.join(" ")}
-EOF
   end
 end
 
@@ -260,30 +225,80 @@ EOF
   end
 end
 
-def find_file(dir, path)
-  obj = FileFactory::create(path)
-  dir.add(obj) if obj
-end
-
 def find_directory(node)
   Dir.foreach(node.dir) do |dirname|
-    path = File.join(node.dir, dirname)
+    path = File.join(node.dir, dirname) # path is a abolute path.
     next if /^\./ =~ File.basename(path)
     if FileTest.directory?(path)
       dir = TestDir.new(path)
       node.add_child(dir)
-      find_directory(dir)
+      find_directory(dir) # recursive call
     else
-      find_file(node, path)
+      obj = FileFactory::create(node, path)
+      node.add(obj) if obj
     end
   end
   write_dir(node)
+end
+
+#################################################
+# Generates lines for a check_program.
+#
+def test_group(root, group_name, included_dirs)
+  if included_dirs && included_dirs.size > 0
+    included_dirs.collect! do |d|
+      Pathname.new(d).realpath.to_s
+    end
+  else
+    included_dirs = nil
+  end
+  root_path = Pathname.new(root.dir)
+  srcs = []
+  root.each_with_source_files(true) do |f|
+    path = Pathname.new(f.file)
+    next if included_dirs && ! included_dirs.find do |d|
+        path.to_s.index(d) == 0
+    end
+    relative_path = path.relative_path_from(root_path)
+    srcs << relative_path.to_s
+  end
+  open("#{root.to_s}/#{root.basename}.am", "a") do |f|    
+    f.puts
+    f.puts <<EOF
+check_PROGRAMS             += test#{group_name}
+test#{group_name}_SOURCES   = testAll.cc #{srcs.join(" ")}
+EOF
+  end
+end
+
+def testAll(dir)
+  test_group(dir, "All", nil)
+end
+
+def testSearch(dir)
+  test_group(dir, "Search", ["search", "checkmate", "game_playing"])
+end
+
+def testNtesuki(dir)
+  test_group(dir, "Ntesuki", ["ntesuki"])
+end
+
+def testCategory(dir)
+  test_group(dir, "Category", ["category"])
+end
+
+def testOpening(dir)
+  test_group(dir, "Opening", ["record/opening"])
 end
 
 def main
   root = TestDir.new(Dir.pwd)
   find_directory(root)
   testAll(root)
+  testSearch(root)
+  testNtesuki(root)
+  testCategory(root)
+  testOpening(root)
 end
 
 if __FILE__ == $0
