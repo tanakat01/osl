@@ -116,7 +116,7 @@ LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
 # m
 AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 # cppunit
-AM_PATH_CPPUNIT(1.10.2, , AC_MSG_ERROR([cppunit is required.]) )
+AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
 #LIBS="$LIBS $CPPUNIT_LIBS"
 #CUSTOM_FLAGS="$CUSTOM_FLAGS $CPPUNIT_CFLAGS"
  
