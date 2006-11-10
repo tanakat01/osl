@@ -96,29 +96,30 @@ AC_SUBST(LIBTOOL_DEPS)
 AC_CXX_NAMESPACES
 
 ### Checks for libraries.
+# m
+AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 # pthread
 ACX_PTHREAD
-LIBS="$LIBS $PTHREAD_LIBS"
+LIBS="$PTHREAD_LIBS $LIBS"
 LDFLAGS="$LDFLAGS $PTHREAD_CFLAGS"
 CUSTOM_FLAGS="$CUSTOM_FLAGS $PTHREAD_CFLAGS"
+# cppunit
+AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
+## Override CPPUNIT_LIBS because as of now it is "-lcppunit -ldl".
+## I don't need "-ldl".
+CPPUNIT_LIBS="-lcppunit"
 # boost-thread
 AX_BOOST_THREAD
 if test -z "$BOOST_THREAD_LIB" ; then
   AC_MSG_ERROR([The boost_thread library is required.])
 fi
-LIBS="$LIBS -l$BOOST_THREAD_LIB"
+LIBS="-l$BOOST_THREAD_LIB $LIBS"
 # boost-filesystem
 AX_BOOST_FILESYSTEM
 if test -z "$BOOST_FILESYSTEM_LIB" ; then
   AC_MSG_ERROR([The boost_filesystem library is required.])
 fi
-LIBS="$LIBS -l$BOOST_FILESYSTEM_LIB"
-# m
-AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
-# cppunit
-AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
-#LIBS="$LIBS $CPPUNIT_LIBS"
-#CUSTOM_FLAGS="$CUSTOM_FLAGS $CPPUNIT_CFLAGS"
+LIBS="-l$BOOST_FILESYSTEM_LIB $LIBS"
  
 
 # Checks for header files.
