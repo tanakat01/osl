@@ -5,7 +5,6 @@ lib_LTLIBRARIES = libosl_tcmalloc.la libosl.la
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 -DNDEBUG $(AM_CXXFLAGS)
 libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
                               third_party/tcmalloc-0.8/malloc_extension.cc \
-                              third_party/tcmalloc-0.8/config.h \
                               third_party/tcmalloc-0.8/maybe_threads.cc \
                               third_party/tcmalloc-0.8/maybe_threads.h \
                               third_party/tcmalloc-0.8/system-alloc.cc \
@@ -21,7 +20,7 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
                               third_party/tcmalloc-0.8/google/perftools/hash_set.h \
                               third_party/tcmalloc-0.8/google/malloc_hook.h
 
-libosl_la_LIBADD   = $(top_builddir)/lib/libosl_tcmalloc.la
+libosl_la_LIBADD   = libosl_tcmalloc.la
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
@@ -224,7 +223,7 @@ libosl_la_SOURCES = boardTable.cc \
                     ntesuki/pdNtesukiTable.cc \
                     progress/effect5x3.cc \
                     progress/effect5x3d.cc \
-		    progress/effect5x3Table.cc \
+		            progress/effect5x3Table.cc \
                     progress/ptypeProgress.cc \
                     record/compactBoard.cc \
                     record/csa.cc \
