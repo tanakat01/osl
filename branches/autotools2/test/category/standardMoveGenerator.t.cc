@@ -8,6 +8,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbSet.h"
 #include "osl/eval/pieceEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
@@ -108,10 +109,10 @@ static void testFile(std::string const& fileName)
 {
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
+  eval::ProgressEval eval(state);
   const vector<osl::Move> moves=rec.getMoves();
   MoveStack history;
   const size_t limit = 1800;	// 理想は800位?
-  CategoryEnv env(&state, limit, &history);
 
   stat::Histogram stat(200,10);
   stat::Average order_average;
@@ -119,6 +120,7 @@ static void testFile(std::string const& fileName)
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move move = moves[i];
+    CategoryEnv env(&state, limit, &history, eval.progress32());
 
     // 合法手生成のテスト
     {
@@ -154,6 +156,7 @@ static void testFile(std::string const& fileName)
     }
     CPPUNIT_ASSERT(found.getLogProb() < 1700);
 
+    ApplyMoveOfTurn::doMove(eval, state, move);
     ApplyMoveOfTurn::doMove(state, move);
     history.push(move);
   }
