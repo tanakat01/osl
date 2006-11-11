@@ -57,7 +57,6 @@ libosl_la_SOURCES = boardTable.cc \
                     category/addEffect.cc \
                     category/analyzer/categoryMoveVector.cc \
                     category/analyzer/probOfEachCategory.cc \
-                    category/attackDefenceAroundKing.cc \
                     category/bigramPosition.cc \
                     category/breakThreatmate.cc \
                     category/capture.cc \
@@ -308,7 +307,6 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/category/analyzer/categoryMoveVector.h \
                          ../include/osl/category/analyzer/orderOfMove.h \
                          ../include/osl/category/analyzer/probOfEachCategory.h \
-                         ../include/osl/category/attackDefenceAroundKing.h \
                          ../include/osl/category/bigramPosition.h \
                          ../include/osl/category/breakThreatmate.h \
                          ../include/osl/category/capture.h \
@@ -328,6 +326,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/category/fWMoveGen.h \
                          ../include/osl/category/fullWidth.h \
                          ../include/osl/category/gold.h \
+                         ../include/osl/category/indexUtil.h \
                          ../include/osl/category/kingEscape.h \
                          ../include/osl/category/knight.h \
                          ../include/osl/category/lance.h \
@@ -580,6 +579,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/move_classifier/blockLongEffect.h \
                          ../include/osl/move_classifier/canAttackInNMoves.h \
                          ../include/osl/move_classifier/check.h \
+                         ../include/osl/move_classifier/classifierTraits.h \
                          ../include/osl/move_classifier/directCheck.h \
                          ../include/osl/move_classifier/kingOpenMove.h \
                          ../include/osl/move_classifier/moveAdaptor.h \
