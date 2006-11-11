@@ -6,10 +6,10 @@
 
 1. Check out a new working directory 
   $ svn co svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/branches/autotools2 \
-           libosl-0.3.0+20061012
-  $ svn merge -r 2543:2606 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
+           libosl-0.3.0+20061111
+  $ svn merge -r 2606:2640 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
   $ svn status >> debian/TODO
-  $ svn commit -m "Merged the trunk changes r2543:2606 into this branch."
+  $ svn commit -m "Merged the trunk changes r2606:2640 into this branch."
 
 2. Make configure files
   Upgrage OSL version in the configure.in file.
@@ -53,28 +53,3 @@ Notes:
 
 * TODO
 
-M      test/category/check.t.cc
-M      test/category/standardMoveGenerator.t.cc
-M      test/eval/consistencyTest.h
- M     release
-M      sample/category/generatorstat.cc
-M      debian/TODO
-M      include/osl/category/categoryUtil.h
-D      include/osl/category/attackDefenceAroundKing.h
-A  +   include/osl/category/indexUtil.h
-M      include/osl/eval/minorPieceBonus.h
-M      include/osl/eval/progressEval.h
-A  +   include/osl/move_classifier/classifierTraits.h
-M      include/osl/move_classifier/kingOpenMove.h
-M      include/osl/move_classifier/moveAdaptor.h
-M      include/osl/move_classifier/safeMove.h
-D      lib/category/attackDefenceAroundKing.cc
-M      lib/misc/nonBlockDelete.cc
-M      lib/game_playing/csaClient.cc
-M      lib/game_playing/csaLogger.cc
-M      lib/game_playing/tableStack.cc
-M      lib/game_playing/searchPlayer.cc
-M      lib/game_playing/threadForEachMove.cc
-M      lib/game_playing/speculativeSearchPlayer.cc
-M      lib/game_playing/speculativeAllMoves.cc
-M      lib/game_playing/weightTracer.cc
