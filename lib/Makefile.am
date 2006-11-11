@@ -20,7 +20,8 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
                               third_party/tcmalloc-0.8/google/perftools/hash_set.h \
                               third_party/tcmalloc-0.8/google/malloc_hook.h
 
-libosl_la_LIBADD   = libosl_tcmalloc.la
+## tcmalloc should be linked with programs.
+## libosl_la_LIBADD   = libosl_tcmalloc.la
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
