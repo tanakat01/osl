@@ -128,8 +128,9 @@ TableStack::migrate(SimpleHashTable& table) const
 #ifndef NDEBUG
   if (table.isVerbose() && table.size())
   {
+    char ctime_buf[64];
     time_t t = time(0);
-    std::cerr << "consistency " << ctime(&t) << std::flush;
+    std::cerr << "consistency " << ctime_r(&t, ctime_buf) << std::flush;
   }
   assert(table.isConsistent());
 #endif

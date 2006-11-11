@@ -77,9 +77,10 @@ public:
     *thread_finished_for_thread = true;
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
+    char ctime_buf[64];
     std::cerr << "if " << record::csa::show(predicted_move) 
 	      << " then " << record::csa::show(next_move_for_thread->move)
-	      << " " << ctime(&now);
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
     if (parent_is_verbose)
       player->recorder().reportCount(std::cerr);
@@ -89,8 +90,9 @@ public:
 private:
   void spawnFailed()
   {
+    char ctime_buf[64];
     time_t now = time(0);
-    std::cerr << "thread creation failure " << ctime(&now);
+    std::cerr << "thread creation failure " << ctime_r(&now, ctime_buf);
     thread.reset();
     player.reset();
     predicted_move = Move::INVALID();
@@ -127,18 +129,19 @@ public:
   }
   void stopSearchNow()
   {
+    char ctime_buf[64];
     if (! thread_finished)
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
       time_t now = time(0);
-      std::cerr << "need to call stopSearchNow " << ctime(&now);
+      std::cerr << "need to call stopSearchNow " << ctime_r(&now, ctime_buf);
 #endif
       waitRunning();
       if (! thread_finished)
       {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
 	time_t now = time(0);
-	std::cerr << "calling stopSearchNow " << ctime(&now);
+	std::cerr << "calling stopSearchNow " << ctime_r(&now, ctime_buf);
 #endif
 	const bool success
 	  = player->stopSearchNow();
@@ -167,9 +170,10 @@ run(Move prediction, const GameState& main_state,
     this->verbose = verbose;
     thread.reset(new boost::thread(*this));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
+    char ctime_buf[64];
     time_t now = time(0);
     std::cerr << "speculative search for " << record::csa::show(predicted_move) 
-	      << " " << ctime(&now);
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
   }
   catch (boost::thread_resource_error&)
@@ -223,13 +227,14 @@ startSpeculative(const boost::shared_ptr<GameState> state,
 void osl::game_playing::ThreadForEachMove::
 stopOtherThan(Move m)
 {
+  char ctime_buf[64];
   if (speculative_thread0->predicted_move != m)
   {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
     if (max_threads > 0)
     {
       time_t now = time(0);
-      std::cerr << "stop thread0 " << ctime(&now);
+      std::cerr << "stop thread0 " << ctime_r(&now, ctime_buf);
     }
 #endif
     speculative_thread0->stopSearchNow();
@@ -240,7 +245,7 @@ stopOtherThan(Move m)
     if (max_threads > 1)
     {
       time_t now = time(0);
-      std::cerr << "stop thread1 " << ctime(&now);
+      std::cerr << "stop thread1 " << ctime_r(&now, ctime_buf);
     }
 #endif
     speculative_thread1->stopSearchNow();
@@ -275,8 +280,9 @@ waitResult(Move last_move, const int wait_for,
   {
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     time_t now = time(0);
+    char ctime_buf[64];
     std::cerr << "unexpected " << record::csa::show(last_move)
-	      << " " << ctime(&now);
+	      << " " << ctime_r(&now, ctime_buf);
 #endif    
     return result;
   }
@@ -284,8 +290,9 @@ waitResult(Move last_move, const int wait_for,
   const time_t stop_time = start_time + wait_for;
   match->changeTimer(misc::RealTime(wait_for));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
-  std::cerr << "match " << ctime(&start_time);
-  std::cerr << "wait for " << ctime(&stop_time);
+  char ctime_buf[64];
+  std::cerr << "match " << ctime_r(&start_time, ctime_buf);
+  std::cerr << "wait for " << ctime_r(&stop_time, ctime_buf);
 #endif
   match->player->setVerbose(main_player.getConfig().verbose);
   while (true)
@@ -298,7 +305,7 @@ waitResult(Move last_move, const int wait_for,
     {
       match->stopSearchNow();
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
-      std::cerr << "stop search (match): " << ctime(&now);
+      std::cerr << "stop search (match): " << ctime_r(&now, ctime_buf);
 #endif
       break;
     }
