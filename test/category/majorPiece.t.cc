@@ -19,11 +19,13 @@ class MajorPieceTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testOpenAttack);
   CPPUNIT_TEST(testRookAddLanceSupport);
+  CPPUNIT_TEST(testForcePawnAdvanceOnRook);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testGenerate();
   void testOpenAttack();
   void testRookAddLanceSupport();
+  void testForcePawnAdvanceOnRook();
 private:
   template<class Category>
   void testGenerateOne(const char *board, const char *move);
@@ -405,6 +407,23 @@ void MajorPieceTest::testRookAddLanceSupport()
      "-\n", "");
 
 }
+
+void MajorPieceTest::testForcePawnAdvanceOnRook()
+{
+  testGenerateOne<osl::category::ForcePawnAdvanceOnRook>
+    ("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+     "P2 * -HI *  *  *  *  * -KA * \n"
+     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+     "P4 *  *  *  *  *  *  *  *  * \n"
+     "P5 * +FU * +UM *  *  *  *  * \n"
+     "P6 *  * +FU *  *  *  *  *  * \n"
+     "P7+FU *  * +FU+FU+FU+FU+FU+FU\n"
+     "P8 * +HI *  *  *  *  *  *  * \n"
+     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+     "+\n", "+6583UM");
+}
+
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
