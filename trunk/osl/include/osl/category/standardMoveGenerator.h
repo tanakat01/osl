@@ -83,10 +83,11 @@ namespace osl
 																       CL(AnchorPawn,
 																	  CL(ForwardPawnWithRookSupport,
 																	     CL(DropPieceOnEscapeRoute,
-																		CL(EnteringKing,
-																		   CL(PtypePosition,
-																		      NullCategory
-																		     ))))))))))))))))))))))))))))))))))))))))))))))))>
+																		CL(ForcePawnAdvanceOnRook,
+																		   CL(EnteringKing,
+																		      CL(PtypePosition,
+																			 NullCategory
+																			 )))))))))))))))))))))))))))))))))))))))))))))))))>
     StandardClassifier_t;
     struct StandardClassifier : public StandardClassifier_t
     {

@@ -217,6 +217,34 @@ namespace osl
 	return false;
       }
     };
+    // 飛車が同じ筋にいるときに向いあっている相手の歩をむしり取るカテゴリ
+    // 伸ばした歩が成れるところのみ。本当は段によって実現確率を変えた方が良いかも
+    struct ForcePawnAdvanceOnRook : FixedProbabilityCategory
+    {
+      static FixedValueTable probTable; // 100
+      static const char *getName() { return "ForcePawnAdvanceOnRook"; }
+      static bool isInCategory(const CategoryEnv &e, Move m) {
+	const Player p = e.state->getTurn();
+	if (m.capturePtype() == PAWN &&
+	    m.to().canPromote(p) &&
+	    e.state->hasEffectByPtype<ROOK>(alt(p), m.to()) &&
+	    e.state->countEffect(alt(p), m.to()) == 1 &&
+	    e.state->getPieceAt(
+	      Board_Table.nextPosition(p,
+				       Board_Table.nextPosition(p, m.to(), D),
+				       D)).ptype() == PAWN)
+	{
+	  const Piece rook1 = e.state->getPieceOf(PtypeTraits<ROOK>::indexMin);
+	  const Piece rook2 = e.state->getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
+
+	  return rook1.isOnBoard() && rook2.isOnBoard() &&
+	    rook1.position().x() == rook2.position().x() &&
+	    rook1.position().x() == m.to().x();
+	}
+
+	return false;
+      }
+    };
   }
 }
 
