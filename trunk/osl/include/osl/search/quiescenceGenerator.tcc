@@ -90,11 +90,12 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    // 取る手は重複
     const Position to = p->to();
     {
       const int defense = state.countEffect(alt(P),to, pins);
-      const int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+      int offense = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
+      if (defense >= offense)
+	offense += AdditionalEffect::count2(state, to, P);
       if (p->ptype() != PAWN)
       {
 	if (defense > offense)
@@ -111,8 +112,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
       }
       const Ptype ptype = p->ptype();
       if ((defense >= offense)
-	  && (unpromote(ptype) != PAWN)
-	  && (! AdditionalEffect::hasEffect(state, to, P)))
+	  && (unpromote(ptype) != PAWN))
 	continue;
       if (ptype != PAWN)
       {
@@ -182,6 +182,7 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 	  || state.hasEffectByPtype<BISHOP>(P, p->from())
 	  || state.hasEffectByPtype<ROOK>(P, p->from()))
       && ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
+    // 取る手は重複
     const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
 			      || p->isPromote());
     if (is_open) 
