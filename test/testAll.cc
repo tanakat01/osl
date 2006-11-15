@@ -41,10 +41,10 @@ int main(int argc, char **argv)
     CPPUNIT_NS::CompilerOutputter outputter( &result, std::cerr );
     runner.setOutputter( &outputter );
     
-    std::cout << "Running "  <<  testPath;
+    std::cerr << "Running "  <<  testPath << std::flush;
     runner.run(testPath);// controller, testPath );
 
-    std::cerr << std::endl;
+    std::cerr << "Finished." << std::endl;
   }
   catch ( std::invalid_argument &e )  // Test path not resolved
   {
