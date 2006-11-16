@@ -78,9 +78,9 @@ LIB_SEARCH_OBJS = \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
-	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS))
+#	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
 
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの

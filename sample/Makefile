@@ -7,7 +7,7 @@ include $(OSL_HOME)/makefile.conf
 # type make DEBUG=yes to build programs for debugging
 
 LDFLAGS +=  -L$(OSL_LIB_DIR)
-LOADLIBES += -lm -lboost_thread
+LOADLIBES += -lm -lboost_thread$(BOOST_POSTFIX_MT)
 
 ifndef RELEASE
 CXXOPTFLAGS ?= -O -DDEBUG
