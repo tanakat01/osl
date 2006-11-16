@@ -7,7 +7,7 @@ OSL_HOME = ..
 OSL_DATADIR = $(shell dirname `pwd`)/data/
 CSAFILES = $(OSL_DATADIR)kifdat/
 
-LOADLIBES += -lcppunit -lboost_thread $(LDLIBS)
+LOADLIBES += -lcppunit -lboost_thread$(BOOST_POSTFIX_MT) $(LDLIBS)
 
 CXXOPTFLAGS ?= -O -DDEBUG
 ifneq ($(CXX),icc)
