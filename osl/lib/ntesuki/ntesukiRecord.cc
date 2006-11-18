@@ -1,23 +1,32 @@
-#include "osl/ntesuki/pdNtesukiRecord.h"
-#include "osl/ntesuki/pdNtesukiRecord.tcc"
+#include "osl/ntesuki/ntesukiRecord.h"
+#include "osl/ntesuki/ntesukiRecord.tcc"
 #include "osl/player.h"
 #include <iostream>
 #include <algorithm>
 
 
-unsigned int osl::ntesuki::PdNtesukiRecord::
+unsigned int osl::ntesuki::NtesukiRecord::
 fixed_search_depth = 0;
 
-unsigned int osl::ntesuki::PdNtesukiRecord::
+unsigned int osl::ntesuki::NtesukiRecord::
 inversion_cost = 0;
 
-bool osl::ntesuki::PdNtesukiRecord::
+bool osl::ntesuki::NtesukiRecord::
 use_dominance = false;
+
+osl::ntesuki::NtesukiTable *
+osl::ntesuki::NtesukiRecord::table = NULL;
+
+osl::NumEffectState *
+osl::ntesuki::NtesukiRecord::state = NULL;
+
+osl::ntesuki::NtesukiMoveGenerator *
+osl::ntesuki::NtesukiRecord::mg = NULL;
 
 /* constructor
  */
-osl::ntesuki::PdNtesukiRecord::
-PdNtesukiRecord(signed short distance,
+osl::ntesuki::NtesukiRecord::
+NtesukiRecord(signed short distance,
 		const HashKey& key,
 		const PieceStand& white_stand,
 		RecordList* same_board_list)
@@ -25,16 +34,11 @@ PdNtesukiRecord(signed short distance,
      distance(distance), key(key), same_board_list(same_board_list),
      visited(false), by_simulation(false),
      by_fixed_black(false), by_fixed_white(false),
-     moves_generated(false),
      do_oracle_attack(true)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
 
-  std::fill(best_move_black.begin(), best_move_black.end(), (NtesukiMove*)NULL);
-  std::fill(best_move_white.begin(), best_move_white.end(), (NtesukiMove*)NULL);
-  std::fill(dominator_black.begin(), dominator_black.end(), (PdNtesukiRecord*)NULL);
-  std::fill(dominator_white.begin(), dominator_white.end(), (PdNtesukiRecord*)NULL);
   std::fill(read_interpose.begin(), read_interpose.end(), false);
   std::fill(read_check_defense.begin(), read_check_defense.end(), false);
 
@@ -49,7 +53,7 @@ PdNtesukiRecord(signed short distance,
 }
 
 void
-osl::ntesuki::PdNtesukiRecord::
+osl::ntesuki::NtesukiRecord::
 lookup_same_board_list()
 {
   for (RecordList::iterator it = same_board_list->begin();
@@ -59,46 +63,42 @@ lookup_same_board_list()
     
     for (size_t pass_left = 0; pass_left < SIZE; pass_left++)
     {
-      if (isDominatedByProofPieces<BLACK>(&(*it), pass_left)
-	  && !it->getDominator<BLACK>(pass_left))
+      if (isDominatedByProofPieces<BLACK>(&(*it), pass_left))
       {
 	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
 	TRY_DFPN;
 	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+			 it->getBestMove<BLACK>(pass_left), false, &ps);
 	CATCH_DFPN;
 	return;	
       }
-      else if (isDominatedByProofPieces<WHITE>(&(*it), pass_left)
-	       && !it->getDominator<WHITE>(pass_left))
+      else if (isDominatedByProofPieces<WHITE>(&(*it), pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
 	TRY_DFPN;
 	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+			 it->getBestMove<WHITE>(pass_left), false, &ps);
 	CATCH_DFPN;
 	return;
       }
     }
     for (int pass_left = (int)SIZE - 1; pass_left >= 0; pass_left--)
     {
-      if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left)
-	  && !it->getDominator<BLACK>(pass_left))
+      if (isDominatedByDisproofPieces<BLACK>(&(*it), pass_left))
       {
 	PieceStand ps = it->getPDPieces<BLACK>(pass_left);
 	TRY_DFPN;
 	setResult<BLACK>(pass_left, it->getValue<BLACK>(pass_left),
-			 it->getBestMove<BLACK>(pass_left), &(*it), false, &ps);
+			 it->getBestMove<BLACK>(pass_left), false, &ps);
 	CATCH_DFPN;
 	return;
       }
-      else if (isDominatedByDisproofPieces<WHITE>(&(*it), pass_left)
-	       && !it->getDominator<WHITE>(pass_left))
+      else if (isDominatedByDisproofPieces<WHITE>(&(*it), pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
 	TRY_DFPN;
 	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			 it->getBestMove<WHITE>(pass_left), &(*it), false, &ps);
+			 it->getBestMove<WHITE>(pass_left), false, &ps);
 	CATCH_DFPN;
 	return;
       }
@@ -110,8 +110,8 @@ lookup_same_board_list()
 /* =============================================================================
  * 'slow' accessors
  */
-const osl::ntesuki::PdNtesukiResult
-osl::ntesuki::PdNtesukiRecord::
+const osl::ntesuki::NtesukiResult
+osl::ntesuki::NtesukiRecord::
 getValueSlow(const Player player, int i) const
 {
   if (BLACK == player)
@@ -120,22 +120,22 @@ getValueSlow(const Player player, int i) const
     return  values<WHITE>()[i];
 }
 
-const osl::ntesuki::PdNtesukiResult
-osl::ntesuki::PdNtesukiRecord::
+const osl::ntesuki::NtesukiResult
+osl::ntesuki::NtesukiRecord::
 getValueOfTurn(int i) const
 {
   return getValueSlow(turn(), i);
 }
 
-const osl::ntesuki::PdNtesukiResult
-osl::ntesuki::PdNtesukiRecord::
+const osl::ntesuki::NtesukiResult
+osl::ntesuki::NtesukiRecord::
 valueBeforeFinal() const
 {
   return value_before_final;
 }
 
-const osl::ntesuki::NtesukiMove*
-osl::ntesuki::PdNtesukiRecord::
+const osl::ntesuki::NtesukiMove&
+osl::ntesuki::NtesukiRecord::
 getBestMoveSlow(Player P, int i) const
 {
   if (BLACK == P)
@@ -145,7 +145,7 @@ getBestMoveSlow(Player P, int i) const
 }
 
 bool
-osl::ntesuki::PdNtesukiRecord::
+osl::ntesuki::NtesukiRecord::
 isByFixedSlow(Player P) const
 {
   if (P == BLACK)
@@ -154,18 +154,8 @@ isByFixedSlow(Player P) const
     return isByFixed<WHITE>();
 }
 
-const osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::PdNtesukiRecord::
-getDominatorSlow(Player P, int i) const
-{
-  if (P == BLACK)
-    return getDominator<BLACK>(i);
-  else
-    return getDominator<WHITE>(i);
-}
-
 osl::PieceStand
-osl::ntesuki::PdNtesukiRecord::
+osl::ntesuki::NtesukiRecord::
 getPDPiecesSlow(Player p, int pass_left) const
 {
   if (p == BLACK)
@@ -182,153 +172,131 @@ namespace osl
   namespace ntesuki
   {
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setResult<BLACK>(int i,
-		     const PdNtesukiResult& r,
-		     const NtesukiMove *m,
-		     const PdNtesukiRecord* d,
+		     const NtesukiResult& r,
+		     const NtesukiMove& m,
 		     bool bs,
-		     const PieceStand* psa,
-		     const NumEffectState* state);
+		     const PieceStand* ps);
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setResult<WHITE>(int i,
-		     const PdNtesukiResult& r,
-		     const NtesukiMove *m,
-		     const PdNtesukiRecord* d,
+		     const NtesukiResult& r,
+		     const NtesukiMove& m,
 		     bool bs,
-		     const PieceStand* ps,
-		     const NumEffectState* state);
+		     const PieceStand* ps);
 
     template
-    void PdNtesukiRecord::
-    setUpNode<BLACK>(NumEffectState& state,
-		     NtesukiMoveGenerator *mg,
+    void NtesukiRecord::
+    setUpNode<BLACK>(NtesukiMoveList& moves,
 		     bool generate_move,
 		     const Move last_move);
 
     template
-    void PdNtesukiRecord::
-    setUpNode<WHITE>(NumEffectState& state,
-		     NtesukiMoveGenerator *mg,
+    void NtesukiRecord::
+    setUpNode<WHITE>(NtesukiMoveList& moves,
 		     bool generate_move,
 		     const Move last_move);
 
     template
-    const PdNtesukiRecord* PdNtesukiRecord::
-    getDominator<BLACK>(int i) const;
-
-    template
-    const PdNtesukiRecord* PdNtesukiRecord::
-    getDominator<WHITE>(int i) const;
-
-    template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     isNtesuki<BLACK>(int pass_left) const;
 
     template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     isNtesuki<WHITE>(int pass_left) const;
 
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setNtesuki<BLACK>(int pass_left);
 
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setNtesuki<WHITE>(int pass_left);
 
     template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     hasTriedPropagatedOracle<BLACK>(int pass_left) const;
 
     template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     hasTriedPropagatedOracle<WHITE>(int pass_left) const;
 
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     triedPropagatedOracle<BLACK>(int pass_left);
 
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     triedPropagatedOracle<WHITE>(int pass_left);
     
     template
-    PieceStand PdNtesukiRecord::
+    PieceStand NtesukiRecord::
     getPDPieces<BLACK>(int pass_left) const;
 
     template
-    PieceStand PdNtesukiRecord::
+    PieceStand NtesukiRecord::
     getPDPieces<WHITE>(int pass_left) const;
 
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setPDPieces<BLACK>(int pass_left,
 		       const PieceStand p);
     template
-    void PdNtesukiRecord::
+    void NtesukiRecord::
     setPDPieces<WHITE>(int pass_left,
 		       const PieceStand p);
 
     template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     isLoopWithPath<BLACK>(int pass_left,
 			  const PathEncoding& path) const;
     template
-    bool PdNtesukiRecord::
+    bool NtesukiRecord::
     isLoopWithPath<WHITE>(int pass_left,
 			  const PathEncoding& path) const;
 
     template
-    void  PdNtesukiRecord::
+    void  NtesukiRecord::
     setLoopWithPath<BLACK>(int pass_left,
 			   const PathEncoding& path);
 
     template
-    void  PdNtesukiRecord::
+    void  NtesukiRecord::
     setLoopWithPath<WHITE>(int pass_left,
 			   const PathEncoding& path);
 
     template
-    const NtesukiMoveList& PdNtesukiRecord::
-    movesForSimulation<BLACK>(int pass_left) const;
-
-    template
-    const NtesukiMoveList& PdNtesukiRecord::
-    movesForSimulation<WHITE>(int pass_left) const;
-
-    template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueWithPath<BLACK>(int max_pass_left, const PathEncoding path) const;
 
     template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueWithPath<WHITE>(int max_pass_left, const PathEncoding pat) const;
 
     template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueOr<BLACK>(int max_pass_left, const PathEncoding path,
 		      IWScheme iwscheme) const;
 
     template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueOr<WHITE>(int max_pass_left, const PathEncoding pat,
 		      IWScheme iwscheme) const;
 
     template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueAnd<BLACK>(int max_pass_left, const PathEncoding pat,
 		       IWScheme iwscheme, PSScheme psscheme) const;
 
     template
-    const PdNtesukiResult PdNtesukiRecord::
+    const NtesukiResult NtesukiRecord::
     getValueAnd<WHITE>(int max_pass_left, const PathEncoding pat,
 		       IWScheme iwscheme, PSScheme psscheme) const;
 
 
     std::ostream&
-    operator<<(std::ostream& os, const PdNtesukiRecord& record)
+    operator<<(std::ostream& os, const NtesukiRecord& record)
     {
       os << "player:\t"  << record.key.turn() << "\n"
 	 << "visited:\t"  << record.isVisited() << "\n"
@@ -338,18 +306,16 @@ namespace osl
 	 << record.white_stand << "\n";
 
 
-      for(size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+      for(size_t i = 0; i < NtesukiRecord::SIZE; ++i)
       {
 	os << i << " B\tmove("
 	   << record.getBestMove<BLACK>(i) << ")\t"
 	   << record.getValue<BLACK>(i) << "\tdom("
-	   << record.getDominator<BLACK>(i) << ")\t"
 	   << record.getPDPieces<BLACK>(i)
 	   << "\n"
 	   << i << " W\tmove("
 	   << record.getBestMove<WHITE>(i) << ")\t"
 	   << record.getValue<WHITE>(i) << "\tdom("
-	   << record.getDominator<WHITE>(i) << ")\t"
 	   << record.getPDPieces<WHITE>(i)
 	   << "\n";
       }
@@ -358,15 +324,15 @@ namespace osl
 
     std::ostream&
     operator<<(std::ostream& os,
-	       const PdNtesukiRecord::IWScheme& s)
+	       const NtesukiRecord::IWScheme& s)
     {
       switch (s)
       {
-      case PdNtesukiRecord::no_iw: os << "no_widening";
+      case NtesukiRecord::no_iw: os << "no_widening";
 	break;
-      case PdNtesukiRecord::strict_iw: os << "iterative_widening";
+      case NtesukiRecord::strict_iw: os << "iterative_widening";
 	break;
-      case PdNtesukiRecord::pn_iw: os << "pnbased_widening";
+      case NtesukiRecord::pn_iw: os << "pnbased_widening";
 	break;
       default:
 	throw std::runtime_error("cannot parse string");
@@ -376,7 +342,7 @@ namespace osl
 
     std::istream&
     operator>>(std::istream& is,
-	       PdNtesukiRecord::IWScheme& s)
+	       NtesukiRecord::IWScheme& s)
     {
       std::string token;
       is >> token;
@@ -384,13 +350,13 @@ namespace osl
       switch (token[0])
       {
       case 'n':
-	s = PdNtesukiRecord::no_iw;
+	s = NtesukiRecord::no_iw;
 	break;
       case 'i':
-	s = PdNtesukiRecord::strict_iw;
+	s = NtesukiRecord::strict_iw;
 	break;
       case 'p':
-	s = PdNtesukiRecord::pn_iw;
+	s = NtesukiRecord::pn_iw;
 	break;
       default:
 	throw std::runtime_error("cannot parse string");
@@ -400,13 +366,13 @@ namespace osl
 
     std::ostream&
     operator<<(std::ostream& os,
-	       const PdNtesukiRecord::PSScheme& s)
+	       const NtesukiRecord::PSScheme& s)
     {
       switch (s)
       {
-      case PdNtesukiRecord::no_ps: os << "single_lambda";
+      case NtesukiRecord::no_ps: os << "single_lambda";
 	break;
-      case PdNtesukiRecord::pn_ps: os << "dual_lambda";
+      case NtesukiRecord::pn_ps: os << "dual_lambda";
 	break;
       default:
 	throw std::runtime_error("cannot parse string");
@@ -416,7 +382,7 @@ namespace osl
 
     std::istream&
     operator>>(std::istream& is,
-	       PdNtesukiRecord::PSScheme& s)
+	       NtesukiRecord::PSScheme& s)
     {
       std::string token;
       is >> token;
@@ -425,11 +391,11 @@ namespace osl
       {
       case 'n':
       case 's':
-	s = PdNtesukiRecord::no_ps;
+	s = NtesukiRecord::no_ps;
 	break;
       case 'p':
       case 'd':
-	s = PdNtesukiRecord::pn_ps;
+	s = NtesukiRecord::pn_ps;
 	break;
       default:
 	throw std::runtime_error("cannot parse string");
@@ -439,17 +405,17 @@ namespace osl
 
     std::ostream&
     operator<<(std::ostream& os,
-	       const PdNtesukiRecord::ISScheme& s)
+	       const NtesukiRecord::ISScheme& s)
     {
       switch (s)
       {
-      case PdNtesukiRecord::no_is: os << "katagyoku";
+      case NtesukiRecord::no_is: os << "katagyoku";
 	break;
-      case PdNtesukiRecord::tonshi_is: os << "tonshi-only";
+      case NtesukiRecord::tonshi_is: os << "tonshi-only";
 	break;
-      case PdNtesukiRecord::delay_is: os << "delay-inversion";
+      case NtesukiRecord::delay_is: os << "delay-inversion";
 	break;
-      case PdNtesukiRecord::normal_is: os << "full-inversion";
+      case NtesukiRecord::normal_is: os << "full-inversion";
 	break;
       default:
 	throw std::runtime_error("cannot parse string");
@@ -460,7 +426,7 @@ namespace osl
 
     std::istream&
     operator>>(std::istream& is,
-	       PdNtesukiRecord::ISScheme& s)
+	       NtesukiRecord::ISScheme& s)
     {
       std::string token;
       is >> token;
@@ -468,16 +434,16 @@ namespace osl
       switch (token[0])
       {
       case 'n':
-	s = PdNtesukiRecord::no_is;
+	s = NtesukiRecord::no_is;
 	break;
       case 't':
-	s = PdNtesukiRecord::tonshi_is;
+	s = NtesukiRecord::tonshi_is;
 	break;
       case 'd':
-	s = PdNtesukiRecord::delay_is;
+	s = NtesukiRecord::delay_is;
 	break;
       case 'f':
-	s = PdNtesukiRecord::normal_is;
+	s = NtesukiRecord::normal_is;
 	break;
       default:
 	throw std::runtime_error("cannot parse string");

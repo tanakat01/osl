@@ -2,15 +2,18 @@
  */
 
 #include "osl/ntesuki/dumpDisproofTree.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 /* =============================================================================
  * 細々とした処理
  */
 osl::ntesuki::DumpDisproofTree::
 DumpDisproofTree(std::ostream& os,
-		   PdNtesukiTable const& table,
-		   bool verbose)
-  : os(os), table(table), verbose(verbose)
+		 PdNtesukiTable const& table,
+		 NtesukiMoveGenerator *mg,
+		 NumEffectState *state,
+		 bool verbose)
+  : os(os), table(table), mg(mg), state(state), verbose(verbose)
 {
   node_count[0] = 0;
   node_count[1] = 0;
@@ -148,7 +151,10 @@ attack(int min_ntesuki,
   node_count[pass_left]++;
 
   //attack moves
-  NtesukiMoveList moves = record->moves;
+  //defence moves
+  NtesukiMoveList moves;
+  mg->generateSlow(state->getTurn(), *state, moves);
+
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
@@ -188,18 +194,19 @@ defense(int min_ntesuki,
 
   node_count[pass_left]++;
 
-  const NtesukiMove* best_move = record->getBestMoveSlow(attacker, pass_left);
+  const NtesukiMove& best_move = record->getBestMoveSlow(attacker, pass_left);
   NtesukiMove move = NtesukiMove::INVALID();
   const PdNtesukiRecord *record_child = NULL;
-  if (best_move)
+  if (best_move.isValid())
   {
-    assert(best_move->getRecord());
-    move = *best_move;
-    record_child = best_move->getRecord();
+    move = best_move;
+    record_child = best_move.getRecord();
   }
   else
   {
-    NtesukiMoveList moves = record->moves;
+    NtesukiMoveList moves;
+    mg->generateSlow(state->getTurn(), *state, moves);
+
     for (NtesukiMoveList::const_iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
     {

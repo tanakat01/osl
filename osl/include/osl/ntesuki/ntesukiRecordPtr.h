@@ -5,25 +5,25 @@ namespace osl
 {
   namespace ntesuki
   {
-    class PdNtesukiRecord;
+    class NtesukiRecord;
     /* Smart Pointer
      *  (from http://www.parashift.com/c++-faq-lite/freestore-mgmt.html#faq-16.22)
      */
     class NtesukiRecordPtr
     {
-      PdNtesukiRecord* record;    // record is never NULL
+      NtesukiRecord* record;    // record is never NULL
     public:
-      PdNtesukiRecord* operator->()
+      NtesukiRecord* operator->()
       {
 	return record;
       }
 
-      PdNtesukiRecord& operator*()
+      NtesukiRecord& operator*()
       {
 	return *record;
       }
 
-      NtesukiRecordPtr(PdNtesukiRecord* p)
+      NtesukiRecordPtr(NtesukiRecord* p)
       : record(p)
       {
 	++record->ref_count;
@@ -42,7 +42,7 @@ namespace osl
 
       NtesukiRecordPtr& operator= (const NtesukiRecordPtr& p)
       {
-	PdNtesukiRecord* const old = record;
+	NtesukiRecord* const old = record;
 	record = p.record;
 	++record->ref_count;
 	--old->ref_count;

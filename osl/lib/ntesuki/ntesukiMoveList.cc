@@ -18,7 +18,6 @@ NtesukiMoveList(const NumEffectState& state,
     for (size_t i = 0; i < mv.size(); ++i)
     {
       NtesukiMove move(mv[i]);
-      assert(move.getRecord() == NULL);
       push_front(move);
     }
   }
@@ -28,8 +27,9 @@ NtesukiMoveList(const NumEffectState& state,
     {
       NtesukiMove move(mv[i]);
       if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
+      {
 	move.setCheck();
-      assert(move.getRecord() == NULL);
+      }
       push_front(move);
     }
   }

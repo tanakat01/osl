@@ -2,7 +2,6 @@
  */
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMove.tcc"
-#include "osl/ntesuki/pdNtesukiRecord.h"
 #include <iostream>
 
 
@@ -10,27 +9,25 @@
  */
 osl::ntesuki::NtesukiMove::
 NtesukiMove()
-  : record(NULL), move(Move::INVALID()), flags(0) {};
+  : move(Move::INVALID()), flags(0) {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m)
-  : record(NULL), move(m), flags(0),
+  : move(m), flags(0),
     h_proof(1), h_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m, Flags f)
-  : record(NULL), move(m), flags(f),
+  : move(m), flags(f),
     h_proof(1), h_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(const NtesukiMove& m)
-  : record(NULL), move(m.move), flags(m.flags),
+  : move(m.move), flags(m.flags),
     h_proof(m.h_proof), h_disproof(m.h_disproof)
-{
-  if (m.record) setRecord(m.record);
-};
+{};
 
 osl::ntesuki::NtesukiMove
 osl::ntesuki::NtesukiMove::
@@ -43,16 +40,12 @@ operator=(const NtesukiMove& m)
   h_proof = m.h_proof;
   h_disproof = m.h_disproof;
 
-  record = NULL;
-  if (m.record) setRecord(m.record);
-
   return *this;
 };
 
 osl::ntesuki::NtesukiMove::
 ~NtesukiMove()
 {
-  clearRecord();
 }
 
 /* static methods */
@@ -183,49 +176,6 @@ isCheckmateFailSlow(Player P, int pass_left) const
     return isCheckmateFail<BLACK>(pass_left);
   else
     return isCheckmateFail<WHITE>(pass_left);
-}
-
-/* about the node after the move
- */
-void osl::ntesuki::NtesukiMove::
-setRecord(PdNtesukiRecord *r)
-{
-  ntesuki_assert(r);
-  if (record)
-  {
-    if (record == r)
-    {
-      return;
-    }
-    clearRecord();
-  }
-
-  record = r;
-}
-
-osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::NtesukiMove::
-getRecord()
-{
-  return record;
-}
-
-const osl::ntesuki::PdNtesukiRecord*
-osl::ntesuki::NtesukiMove::
-getRecord() const
-{
-  return record;
-}
-
-/* about the node after the move
- */
-void osl::ntesuki::NtesukiMove::
-clearRecord()
-{
-  if (record)
-  {
-    record = NULL;
-  }
 }
 
 /* about the move */

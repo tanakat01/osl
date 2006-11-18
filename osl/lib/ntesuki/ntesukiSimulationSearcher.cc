@@ -11,8 +11,8 @@ NtesukiSimulationSearcher(state_t& state,
 			  NtesukiMoveGenerator *mg,
 			  PathEncoding&
 			  path,
-			  PdNtesukiTable& table,
-			  PdNtesukiRecord::ISScheme isscheme,
+			  NtesukiTable& table,
+			  NtesukiRecord::ISScheme isscheme,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
@@ -47,57 +47,57 @@ osl::ntesuki::NtesukiSimulationSearcher::
 }
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackProof<BLACK>(PdNtesukiRecord *record,
-			    const PdNtesukiRecord* record_orig,
+startFromAttackProof<BLACK>(NtesukiRecord *record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
 			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackProof<WHITE>(PdNtesukiRecord *record,
-			    const PdNtesukiRecord* record_orig,
+startFromAttackProof<WHITE>(NtesukiRecord *record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
 			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseProof<BLACK>(PdNtesukiRecord *record,
-			     const PdNtesukiRecord* record_orig,
+startFromDefenseProof<BLACK>(NtesukiRecord *record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
 			     unsigned short distance,
 			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseProof<WHITE>(PdNtesukiRecord *record,
-			     const PdNtesukiRecord* record_orig,
+startFromDefenseProof<WHITE>(NtesukiRecord *record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
 			     unsigned short distance,
 			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackDisproof<BLACK>(PdNtesukiRecord *record,
-			       const PdNtesukiRecord* record_orig,
+startFromAttackDisproof<BLACK>(NtesukiRecord *record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,
 			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackDisproof<WHITE>(PdNtesukiRecord *record,
-			       const PdNtesukiRecord* record_orig,
+startFromAttackDisproof<WHITE>(NtesukiRecord *record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,
 			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseDisproof<BLACK>(PdNtesukiRecord *record,
-				const PdNtesukiRecord* record_orig,
+startFromDefenseDisproof<BLACK>(NtesukiRecord *record,
+				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
 				unsigned short distance,
 				const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseDisproof<WHITE>(PdNtesukiRecord *record,
-				const PdNtesukiRecord* record_orig,
+startFromDefenseDisproof<WHITE>(NtesukiRecord *record,
+				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
 				unsigned short distance,
 				const Move last_move);

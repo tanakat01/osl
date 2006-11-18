@@ -31,9 +31,9 @@ NtesukiSearcher(State& state,
 		volatile int *stop_flag,
 		bool verbose,
 		int max_pass,
-		PdNtesukiRecord::IWScheme iwscheme,
-		PdNtesukiRecord::PSScheme psscheme,
-		PdNtesukiRecord::ISScheme isscheme,
+		NtesukiRecord::IWScheme iwscheme,
+		NtesukiRecord::PSScheme psscheme,
+		NtesukiRecord::ISScheme isscheme,
 		int tsumero_cost,
 		int tsumero_estimate)
   : state(state),
@@ -69,8 +69,12 @@ NtesukiSearcher(State& state,
     attack_back_count(0),
     proof_without_inversion_count(0), proof_AND_count(0), disproof_by_inversion_count(0)
 {
-  if (this->max_pass > (int)PdNtesukiRecord::SIZE)
-    this->max_pass = PdNtesukiRecord::SIZE;
+  NtesukiRecord::table = &table;
+  NtesukiRecord::state = &state;
+  NtesukiRecord::mg = mg;
+  
+  if (this->max_pass > (int)NtesukiRecord::SIZE)
+    this->max_pass = NtesukiRecord::SIZE;
 
   if (verbose)
   {
@@ -78,10 +82,10 @@ NtesukiSearcher(State& state,
 	      << "IWScheme:\t" << iwscheme << "\n"
 	      << "PSScheme:\t" << psscheme << "\n"
 	      << "ISScheme:\t" << isscheme << "\n"
-	      << "Fixed:\t" << PdNtesukiRecord::fixed_search_depth<< "\n"
+	      << "Fixed:\t" << NtesukiRecord::fixed_search_depth<< "\n"
 	      << "Tsumero cost:\t" << tsumero_cost << "\n"
 	      << "Tsumero estimate:\t" << tsumero_estimate << "\n"
-	      << "Inversion cost:\t" << PdNtesukiRecord::inversion_cost << "\n"
+	      << "Inversion cost:\t" << NtesukiRecord::inversion_cost << "\n"
       ;
     std::cerr << "enhancements: ";
     if(NtesukiSearcher::ptt_uncle)
@@ -94,7 +98,7 @@ NtesukiSearcher(State& state,
       std::cerr << " DELAY_INTERPOSE";
     if(NtesukiSearcher::delay_nopromote)
       std::cerr << " DELAY_NOPROMOTE";
-    if (PdNtesukiRecord::use_dominance)
+    if (NtesukiRecord::use_dominance)
       std::cerr << " USE_DOMINANCE";
     std::cerr << "\n";
   }
@@ -143,7 +147,7 @@ osl::ntesuki::NtesukiSearcher::
   }
 }
 
-PdNtesukiTable& 
+NtesukiTable& 
 osl::ntesuki::NtesukiSearcher::
 getTable()
 {

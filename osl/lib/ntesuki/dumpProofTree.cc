@@ -2,15 +2,18 @@
  */
 
 #include "osl/ntesuki/dumpProofTree.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 /* =============================================================================
  * 細々とした処理
  */
 osl::ntesuki::DumpProofTree::
 DumpProofTree(std::ostream& os,
-		   PdNtesukiTable const& table,
-		   bool verbose)
-  : os(os), table(table), verbose(verbose)
+	      PdNtesukiTable const& table,
+	      NtesukiMoveGenerator *mg,
+	      NumEffectState *state,
+	      bool verbose)
+  : os(os), table(table), mg(mg), state(state), verbose(verbose)
 {
   node_count[0] = 0;
   node_count[1] = 0;
@@ -134,15 +137,14 @@ attack(int min_ntesuki,
 
   node_count[pass_left]++;
 
-  const NtesukiMove* move = record->getBestMoveSlow(attacker, pass_left);
-  if (NULL == move) return;
-  if (move->isInvalid()) return;
+  const NtesukiMove& move = record->getBestMoveSlow(attacker, pass_left);
+  if (move.isInvalid()) return;
 
-  const HashKey key_child = key.newHashWithMove(move->getMove());
-  const PdNtesukiRecord *record_child = move->getRecord();
-  if (move->isImmediateCheckmate())
+  const HashKey key_child = key.newHashWithMove(move.getMove());
+  const PdNtesukiRecord *record_child = move.getRecord();
+  if (move.isImmediateCheckmate())
   {
-    print_node(key, key_child, record_child, *move, 0, false);
+    print_node(key, key_child, record_child, move, 0, false);
     return;
   }
 
@@ -157,9 +159,9 @@ attack(int min_ntesuki,
       break;
     }
   }
-  print_node(key, key_child, record_child, *move, child_ntesuki, false);
+  print_node(key, key_child, record_child, move, child_ntesuki, false);
   defense(min_ntesuki, child_ntesuki, key_child, record_child,
-	  *move, depth_left - 1);
+	  move, depth_left - 1);
 }
       
 /* =============================================================================
@@ -190,7 +192,9 @@ defense(int min_ntesuki,
       == ProofDisproof::NoEscape()) return;
 
   //defence moves
-  NtesukiMoveList moves = record->moves;
+  NtesukiMoveList moves;
+  mg->generateSlow(state->getTurn(), *state, moves);
+
   for (NtesukiMoveList::const_iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {

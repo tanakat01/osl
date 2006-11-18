@@ -3,8 +3,8 @@
 #ifndef _ID_NTESUKI_SEACHER_H
 #define _ID_NTESUKI_SEACHER_H
 #include "osl/state/numEffectState.h"
-#include "osl/ntesuki/pdNtesukiTable.h"
-#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiTable.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 #include "osl/ntesuki/ntesukiExceptions.h"
@@ -48,9 +48,9 @@ namespace osl
       PathEncoding path;
       typedef std::vector<Move> moves_t;
       moves_t moves_played;
-      PdNtesukiResult result;
+      NtesukiResult result;
       
-      PdNtesukiTable table;
+      NtesukiTable table;
       NtesukiSimulationSearcher simulator;
       
       template<class Search,Player P> class AttackHelper;
@@ -74,7 +74,7 @@ namespace osl
 			unsigned int table_limit,
 			volatile int *stop_flag,
 			bool verbose,
-			int maxPass = PdNtesukiRecord::SIZE);
+			int maxPass = NtesukiRecord::SIZE);
       ~IdNtesukiSearcher();
 
     private:
@@ -82,7 +82,7 @@ namespace osl
        * 攻撃側の処理
        */
       template <Player P>
-      void attack(PdNtesukiRecord* record,
+      void attack(NtesukiRecord* record,
 		  unsigned int depth,
 		  unsigned int depth_left,
 		  const int pass_left,
@@ -92,7 +92,7 @@ namespace osl
        * 防御に関する計算
        */
       template <Player P>
-      void defense(PdNtesukiRecord* record,
+      void defense(NtesukiRecord* record,
 		   unsigned int depth,
 		   unsigned int depth_limit,
 		   const int pass_left,
@@ -101,8 +101,8 @@ namespace osl
       /**
        * 遅い攻めを除く
        */
-      template <Player P> void removeSlowAttack(PdNtesukiRecord* record,
-						const PdNtesukiRecord* oracle,
+      template <Player P> void removeSlowAttack(NtesukiRecord* record,
+						const NtesukiRecord* oracle,
 						unsigned short distance,
 						unsigned int proof_limit,
 						unsigned int disproof_limit,
@@ -110,7 +110,7 @@ namespace osl
       /**
        * 受け手の局面で，詰めろがかかっているか確認する
        */
-      template <Player P> bool verifyNtesuki(PdNtesukiRecord* record,
+      template <Player P> bool verifyNtesuki(NtesukiRecord* record,
 					     unsigned short distance,
 					     unsigned int proof_limit,
 					     unsigned int disproof_limit,
@@ -118,7 +118,7 @@ namespace osl
       /**
        * 無駄合候補が本当に無駄合が調べる
        */
-      template <Player P> void handleInterpose(PdNtesukiRecord *record,
+      template <Player P> void handleInterpose(NtesukiRecord *record,
 					       int distance,
 					       int pass_left);
     public:
@@ -136,7 +136,7 @@ namespace osl
 	  return search<WHITE>();
       }
 
-      PdNtesukiTable& getTable();
+      NtesukiTable& getTable();
       int getNodeCount() const { return node_count; }
       bool exceedReadNodeLimit() const {return node_count > read_node_limit;}
 

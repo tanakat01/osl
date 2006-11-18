@@ -1,7 +1,8 @@
-#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/move.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 //#include "osl/ntesuki/ntesukiRecordPtr.h"
 
 #include <cppunit/TestCase.h>
@@ -12,9 +13,9 @@ using namespace osl::ntesuki;
 
 extern bool isShortTest;
 
-class PdNtesukiRecordTest : public CppUnit::TestFixture
+class NtesukiRecordTest : public CppUnit::TestFixture
 {
-  CPPUNIT_TEST_SUITE(PdNtesukiRecordTest);
+  CPPUNIT_TEST_SUITE(NtesukiRecordTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST(testModify);
 #ifdef USE_DOMINANCE
@@ -28,16 +29,15 @@ class PdNtesukiRecordTest : public CppUnit::TestFixture
 public:
   void testGenerate()
   {
-    PdNtesukiRecord::RecordList list;
-    PdNtesukiRecord nr(0u, HashKey(), PieceStand(), &list);
+    NtesukiRecord::RecordList list;
+    NtesukiRecord nr(0u, HashKey(), PieceStand(), &list);
 
-    for (size_t i = 0; i < PdNtesukiRecord::SIZE; ++i)
+    for (size_t i = 0; i < NtesukiRecord::SIZE; ++i)
     {
       CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getValue<BLACK>(i));
       CPPUNIT_ASSERT_EQUAL(ProofDisproof(1, 1), nr.getValue<WHITE>(i));
     }
     CPPUNIT_ASSERT(!nr.isVisited());
-    CPPUNIT_ASSERT(nr.needMoveGeneration<BLACK>());
 
     SimpleState state=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
@@ -55,23 +55,25 @@ public:
     NumEffectState nState(state);
   
     osl::Position lastTo = Position::STAND();
-    
+
     NtesukiMoveGenerator mg(!isShortTest);
-    nr.setUpNode<BLACK>(nState, &mg);
-    CPPUNIT_ASSERT(!nr.needMoveGeneration<BLACK>());
+    NtesukiRecord::mg = &mg;
+    NtesukiRecord::state = &nState;
+    NtesukiMoveList movelist;
+    nr.setUpNode<BLACK>(movelist, true);
   }
 
   void testModify()
   {
-    PdNtesukiRecord::RecordList list;
-    PdNtesukiRecord nr(0, HashKey(), PieceStand(), &list);
-    const PdNtesukiRecord& nrc = nr;
+    NtesukiRecord::RecordList list;
+    NtesukiRecord nr(0, HashKey(), PieceStand(), &list);
+    const NtesukiRecord& nrc = nr;
 
-    nr.setResult<BLACK>(0, ProofDisproof(), NULL, NULL, false);
+    nr.setResult<BLACK>(0, ProofDisproof(), NtesukiMove::INVALID(), false);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(0));
 
-    nr.setResult<BLACK>(1, ProofDisproof(), NULL, NULL, false);
+    nr.setResult<BLACK>(1, ProofDisproof(), NtesukiMove::INVALID(), false);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof(),
 			 nrc.getValue<BLACK>(1));
   }
@@ -118,27 +120,27 @@ public:
     {\
       if (!isShortTest) std::cerr << "\nBEFORE " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
-      PdNtesukiRecord::RecordList list;\
-      PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
+      NtesukiRecord::RecordList list;\
+      NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
-      best_move.setRecord(&best_record);\
 \
-      list.push_front(PdNtesukiRecord(0, key_P, ps_P_W, &list));\
-      PdNtesukiRecord& record_P = list.front();\
+      list.push_front(NtesukiRecord(0, key_P, ps_P_W, &list));\
+      NtesukiRecord& record_P = list.front();\
+      NtesukiRecord::state = &state;\
 \
       if (PL == BLACK && PV == SUCC)\
-        record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+        record_P.setResult<PL>(I, PV, best_move, false, &pp_B);\
       else if (PL == WHITE && PV == SUCC)\
-	record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
+	record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, &pp_W);\
       else if (PL == BLACK && PV == FAIL)\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
+        record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, &pp_W);\
       else if (PL == WHITE && PV == FAIL)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+	record_P.setResult<PL>(I, PV, best_move, false, &pp_B);\
       else\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+        record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, NULL);\
 \
-      list.push_front(PdNtesukiRecord(0, key_Q, ps_Q_W, &list));\
-      PdNtesukiRecord& record_Q = list.front();\
+      list.push_front(NtesukiRecord(0, key_Q, ps_Q_W, &list));\
+      NtesukiRecord& record_Q = list.front();\
 \
       CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
       CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\
@@ -148,26 +150,26 @@ public:
     {\
       if (!isShortTest) std::cerr << "\nAFTER  " << I << "\t" << PL << "\t" << PV << "\t" << BV << "\t" << WV;\
       NumEffectState state(sstate);\
-      PdNtesukiRecord::RecordList list;\
-      PdNtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
+      NtesukiRecord::RecordList list;\
+      NtesukiRecord best_record(0, HashKey(), PieceStand(), &list);\
       NtesukiMove best_move = Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, PL);\
-      best_move.setRecord(&best_record);\
+      NtesukiRecord::state = &state;\
 \
-      list.push_front(PdNtesukiRecord(0, key_P, ps_P_W, &list));\
-      PdNtesukiRecord& record_P = list.front();\
-      list.push_front(PdNtesukiRecord(0, key_Q, ps_Q_W, &list));\
-      PdNtesukiRecord& record_Q = list.front();\
+      list.push_front(NtesukiRecord(0, key_P, ps_P_W, &list));\
+      NtesukiRecord& record_P = list.front();\
+      list.push_front(NtesukiRecord(0, key_Q, ps_Q_W, &list));\
+      NtesukiRecord& record_Q = list.front();\
 \
       if (PL == BLACK && PV == SUCC)\
-        record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+        record_P.setResult<PL>(I, PV, best_move, false, &pp_B);\
       else if (PL == WHITE && PV == SUCC)\
-	record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
+	record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, &pp_W);\
       else if (PL == BLACK && PV == FAIL)\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, &pp_W);\
+        record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, &pp_W);\
       else if (PL == WHITE && PV == FAIL)\
-	record_P.setResult<PL>(I, PV, &best_move, NULL, false, &pp_B);\
+	record_P.setResult<PL>(I, PV, best_move, false, &pp_B);\
       else\
-        record_P.setResult<PL>(I, PV, NULL, NULL, false, NULL, &state);\
+        record_P.setResult<PL>(I, PV, NtesukiMove::INVALID(), false, NULL);\
 \
       CPPUNIT_ASSERT_EQUAL(BV, record_Q.getValue<BLACK>(I));\
       CPPUNIT_ASSERT_EQUAL(WV, record_Q.getValue<WHITE>(I));\
@@ -289,8 +291,8 @@ public:
 #if 0
   void testSmartPtr()
   {
-    PdNtesukiRecord::RecordList list;
-    PdNtesukiRecord nr(0u, HashKey(), &list);
+    NtesukiRecord::RecordList list;
+    NtesukiRecord nr(0u, HashKey(), &list);
 
     {
       NtesukiRecordPtr ptr(&nr);
@@ -307,7 +309,7 @@ public:
 #endif
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiRecordTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiRecordTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++

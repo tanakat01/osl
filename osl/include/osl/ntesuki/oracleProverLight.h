@@ -3,7 +3,7 @@
 #ifndef _NTESUKI_ORACLE_PROVER_LIGHT_H
 #define _NTESUKI_ORACLE_PROVER_LIGHT_H
 
-#include "osl/ntesuki/pdNtesukiTable.h"
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
 #include "osl/player.h"
@@ -17,7 +17,7 @@ namespace osl
     class OracleProverLight
     {
     public:
-      typedef PdNtesukiTable table_t;
+      typedef NtesukiTable table_t;
       typedef NumEffectState state_t;
       typedef NtesukiMoveGenerator gen_t;
     private:
@@ -39,20 +39,20 @@ namespace osl
       }
       
       template <Player P>
-      bool startFromAttack(PdNtesukiRecord* record,
-			   const PdNtesukiRecord* record_orig,
+      bool startFromAttack(NtesukiRecord* record,
+			   const NtesukiRecord* record_orig,
 			   const unsigned int pass_left);
       template <Player P>
-      bool startFromDefense(PdNtesukiRecord* record,
-			    const PdNtesukiRecord* record_orig,
+      bool startFromDefense(NtesukiRecord* record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int pass_left);
 
     private:
       template <Player P>
-      bool attack(const PdNtesukiRecord *oracle,
+      bool attack(const NtesukiRecord *oracle,
 		  const unsigned int pass_left);
       template <Player P>
-      bool defense(const PdNtesukiRecord *oracle,
+      bool defense(const NtesukiRecord *oracle,
 		   const unsigned int pass_left);
 
     };

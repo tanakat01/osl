@@ -3,8 +3,8 @@
 #ifndef _NTESUKI_SEACHER_H
 #define _NTESUKI_SEACHER_H
 #include "osl/state/numEffectState.h"
-#include "osl/ntesuki/pdNtesukiTable.h"
-#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiTable.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 
 #include "osl/ntesuki/ntesukiExceptions.h"
@@ -41,13 +41,21 @@ namespace osl
       /** 経過をどこまで表示するか */
       bool verbose;
 
+      /** 探索を途中で強制的に終了させるための flag */
       volatile int *stop_flag;
-      
+
+      /** ルートから現在探索中のノードまでの path の hash値 */
       PathEncoding path;
+
+      /** ルートから現在探索中のノードまでの move */
       typedef std::vector<Move> moves_t;
       moves_t moves_played;
       
-      PdNtesukiTable table;
+      /** ルートから現在探索中のノードまでの局面 */
+      typedef std::vector<NtesukiRecord *> nodes_t;
+      nodes_t nodes_played;
+      
+      NtesukiTable table;
       NtesukiSimulationSearcher simulator;
 
       /**
@@ -70,11 +78,11 @@ namespace osl
 
     private:
       /** Iterative widening の scheme */
-      PdNtesukiRecord::IWScheme iwscheme;
+      NtesukiRecord::IWScheme iwscheme;
       /** Player selection の scheme */
-      PdNtesukiRecord::PSScheme psscheme;
+      NtesukiRecord::PSScheme psscheme;
       /** Inversion searching の scheme */
-      PdNtesukiRecord::ISScheme isscheme;
+      NtesukiRecord::ISScheme isscheme;
 
       /** 詰めろな手に関する cost */
       int tsumero_cost;
@@ -119,9 +127,9 @@ namespace osl
        * 攻撃側の処理
        */
       template <Player P>
-      PdNtesukiResult attack(PdNtesukiRecord* record,
-			     const PdNtesukiRecord* oracle_attack,
-			     const PdNtesukiRecord* oracle_defense,
+      NtesukiResult attack(NtesukiRecord* record,
+			     const NtesukiRecord* oracle_attack,
+			     const NtesukiRecord* oracle_defense,
 			     unsigned int proofLimit,
 			     unsigned int disproofLimit,
 			     int pass_left,
@@ -133,9 +141,9 @@ namespace osl
        * 防御に関する計算
        */
       template <Player P>
-      PdNtesukiResult defense(PdNtesukiRecord* record,
-			      const PdNtesukiRecord* oracle_attack,
-			      const PdNtesukiRecord* oracle_defense,
+      NtesukiResult defense(NtesukiRecord* record,
+			      const NtesukiRecord* oracle_attack,
+			      const NtesukiRecord* oracle_defense,
 			      unsigned int proofLimit,
 			      unsigned int disproofLimit,
 			      int pass_left,
@@ -169,8 +177,8 @@ namespace osl
        *
        * e.g. 必至探索中には王手は調べない.
        */
-      template <Player P> void simulateSiblingsSuccess(PdNtesukiRecord *record,
-						       PdNtesukiRecord *record_best,
+      template <Player P> void simulateSiblingsSuccess(NtesukiRecord *record,
+						       NtesukiRecord *record_best,
 						       int pass_left,
 						       unsigned short distance,
 						       unsigned int& success_count,
@@ -183,8 +191,8 @@ namespace osl
        *
        * e.g. 必至探索中には王手は調べない.
        */
-      template <Player P> void simulateSiblingsFail(PdNtesukiRecord *record,
-						    PdNtesukiRecord *record_best,
+      template <Player P> void simulateSiblingsFail(NtesukiRecord *record,
+						    NtesukiRecord *record_best,
 						    int pass_left,
 						    unsigned short distance,
 						    unsigned int& success_count,
@@ -192,7 +200,7 @@ namespace osl
       /**
        * 無駄合候補が本当に無駄合が調べる
        */
-      template <Player P> void handleInterpose(PdNtesukiRecord *record,
+      template <Player P> void handleInterpose(NtesukiRecord *record,
 					       int distance,
 					       int pass_left);
 
@@ -205,10 +213,10 @@ namespace osl
 		      unsigned int table_limit,
 		      volatile int *stop_flag,
 		      bool verbose,
-		      int maxPass = PdNtesukiRecord::SIZE,
-		      PdNtesukiRecord::IWScheme iwscheme = PdNtesukiRecord::pn_iw,
-		      PdNtesukiRecord::PSScheme psscheme = PdNtesukiRecord::no_ps,
-		      PdNtesukiRecord::ISScheme isscheme = PdNtesukiRecord::no_is,
+		      int maxPass = NtesukiRecord::SIZE,
+		      NtesukiRecord::IWScheme iwscheme = NtesukiRecord::pn_iw,
+		      NtesukiRecord::PSScheme psscheme = NtesukiRecord::no_ps,
+		      NtesukiRecord::ISScheme isscheme = NtesukiRecord::no_is,
 		      int tsumero_cost = 0,
 		      int tsumero_estimate = 0);
       ~NtesukiSearcher();
@@ -225,7 +233,7 @@ namespace osl
 	  return search<WHITE>();
       }
 
-      PdNtesukiTable& getTable();
+      NtesukiTable& getTable();
       int getNodeCount() const { return node_count; }
       bool exceedReadNodeLimit() const {return node_count > read_node_limit;}
 
