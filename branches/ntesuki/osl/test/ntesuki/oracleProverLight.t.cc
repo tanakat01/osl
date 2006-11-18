@@ -1,6 +1,6 @@
 #include "osl/ntesuki/oracleProverLight.h"
 #include "osl/ntesuki/ntesukiSearcher.h"
-#include "osl/ntesuki/pdNtesukiTable.h"
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/record/csaString.h"
 
@@ -56,10 +56,10 @@ static void compare_simulation(SimpleState& sstate_orig,
   OracleProverLight simulator(state, mg.get(), path,
 			      searcher.getTable());
 
-  PdNtesukiRecord *record = searcher.getTable().allocate(HashKey::calcHash(state), PieceStand(), 0);
-  PdNtesukiRecord *record_orig = searcher.getTable().allocate(HashKey::calcHash(state_orig), PieceStand(), 0);
-  const NtesukiMove *m = record_orig->getBestMove<BLACK>(ntesuki_num);
-  if (m->isImmediateCheckmate()) return;
+  NtesukiRecord *record = searcher.getTable().allocate(HashKey::calcHash(state), PieceStand(), 0);
+  NtesukiRecord *record_orig = searcher.getTable().allocate(HashKey::calcHash(state_orig), PieceStand(), 0);
+  const NtesukiMove& m = record_orig->getBestMove<BLACK>(ntesuki_num);
+  if (m.isImmediateCheckmate()) return;
 
   bool result = simulator.startFromAttack<BLACK>(record, record_orig, ntesuki_num);
   CPPUNIT_ASSERT(correct == result);

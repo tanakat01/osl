@@ -10,7 +10,6 @@ namespace osl
 {
   namespace ntesuki
   {
-    class PdNtesukiRecord;
     /**
      * Move に ntesuki 探索に関する情報を加えたもの
      *
@@ -73,7 +72,6 @@ namespace osl
       template <Player P>
       int is_fail_flag(int pass_left) const;
 
-      PdNtesukiRecord *record;
       osl::Move move;
       int flags;
     public:
@@ -141,12 +139,6 @@ namespace osl
       /* estimates used before the node after the move is expanded */
       void setHEstimates(unsigned short p, unsigned short d);
       void setCEstimates(unsigned short p, unsigned short d);
-
-      /* the node after the move */
-      void setRecord(PdNtesukiRecord *r);
-      PdNtesukiRecord *getRecord();
-      const PdNtesukiRecord *getRecord() const;
-      void clearRecord();
 
       /* about the move itself */
       bool isValid() const;

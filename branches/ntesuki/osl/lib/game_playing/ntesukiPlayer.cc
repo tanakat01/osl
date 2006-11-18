@@ -34,9 +34,9 @@ searchWithSecondsForThisMove(const GameState& gstate,
     osl::ntesuki::NtesukiSearcher
       searcher(state, nmg.get(), 500000u, &stop_ntesuki,
 	       true, 2,
-	       osl::ntesuki::PdNtesukiRecord::pn_iw,
-	       osl::ntesuki::PdNtesukiRecord::pn_ps,
-	       osl::ntesuki::PdNtesukiRecord::delay_is, 2);
+	       osl::ntesuki::NtesukiRecord::pn_iw,
+	       osl::ntesuki::NtesukiRecord::pn_ps,
+	       osl::ntesuki::NtesukiRecord::delay_is, 2);
 
     try
     {
@@ -44,11 +44,11 @@ searchWithSecondsForThisMove(const GameState& gstate,
 
       if (ntesuki_num >= 0)
       {
-	const osl::ntesuki::PdNtesukiTable& table
+	const osl::ntesuki::NtesukiTable& table
 	  = searcher.getTable();
-	const osl::ntesuki::PdNtesukiRecord *record
+	const osl::ntesuki::NtesukiRecord *record
 	  = table.find(key);
-	next_move = record->getBestMoveSlow(P, ntesuki_num)->getMove();
+	next_move = record->getBestMoveSlow(P, ntesuki_num).getMove();
 	std::cerr << "NTESUKI_MOVE\t" << next_move << "\n";
 	return MoveWithComment(next_move, ntesuki_num);
       }

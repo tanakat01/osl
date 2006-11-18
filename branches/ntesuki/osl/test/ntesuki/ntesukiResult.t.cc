@@ -1,4 +1,4 @@
-#include "osl/ntesuki/pdNtesukiResult.h"
+#include "osl/ntesuki/ntesukiResult.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -8,23 +8,23 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
-class PdNtesukiResultTest : public CppUnit::TestFixture 
+class NtesukiResultTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(PdNtesukiResultTest);
+  CPPUNIT_TEST_SUITE(NtesukiResultTest);
   CPPUNIT_TEST(testGenerate);
   CPPUNIT_TEST_SUITE_END();
   
 public:
   void testGenerate()
   {
-    PdNtesukiResult nr;
+    NtesukiResult nr;
     nr = ProofDisproof::NoCheckmate();
     nr = ProofDisproof::Checkmate();
     nr = ProofDisproof(1, 1);
   }
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(PdNtesukiResultTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiResultTest);
 
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -1,9 +1,10 @@
 /* oracleProverLight.tcc
  */
 #include "osl/ntesuki/oracleProverLight.h"
+#include "osl/ntesuki/ntesukiRecord.h"
+#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
-#include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
@@ -21,13 +22,13 @@ OracleProverLight::
 AttackHelper
 {
   Searcher* searcher;
-  const PdNtesukiRecord *record_orig;
+  const NtesukiRecord *record_orig;
   unsigned int pass_left;
 public:
   bool result;
 
   AttackHelper(Searcher* searcher,
-	       const PdNtesukiRecord* record_orig,
+	       const NtesukiRecord* record_orig,
 	       unsigned int pass_left)
     : searcher(searcher), record_orig(record_orig), pass_left(pass_left)
   {}
@@ -44,14 +45,14 @@ class OracleProverLight::
 DefenseHelper
 {
   Searcher* searcher;
-  const PdNtesukiRecord *record_orig;
+  const NtesukiRecord *record_orig;
   unsigned int pass_left;
 
 public:
   bool result;
 
   DefenseHelper(Searcher* searcher,
-		const PdNtesukiRecord* record_orig,
+		const NtesukiRecord* record_orig,
 		unsigned int pass_left)
     : searcher(searcher), record_orig(record_orig), pass_left(pass_left)
   {}
@@ -79,19 +80,6 @@ is_safe_move(const osl::ntesuki::OracleProverLight::state_t state,
   return move_classifier::SafeMove<P>::isMember(state, m.ptype(), m.from(), m.to());
 }
 
-/* find a move from a move list */
-static const NtesukiMove*
-find_move(const osl::ntesuki::NtesukiMove& move,
-	  const osl::ntesuki::NtesukiMoveList &moves)
-{
-  for (osl::ntesuki::NtesukiMoveList::const_iterator move_it = moves.begin();
-       move_it != moves.end(); move_it++)
-  {
-    if (*move_it == move) return &(*move_it);
-  }
-  return NULL;
-}
-
 /* adjust the captuer ptype of a move */
 template <Player P>
 static osl::Move
@@ -114,7 +102,7 @@ adjustMove(const osl::ntesuki::OracleProverLight::state_t state,
 template <Player P>
 bool
 OracleProverLight::
-attack(const PdNtesukiRecord* record_orig,
+attack(const NtesukiRecord* record_orig,
        const unsigned int pass_left)
 {
   const Player attacker = P;
@@ -122,14 +110,14 @@ attack(const PdNtesukiRecord* record_orig,
 
   ntesuki_assert(record_orig);
   ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
-  ntesuki_assert(record_orig->getBestMove<attacker>(pass_left));
+  ntesuki_assert(record_orig->getBestMove<attacker>(pass_left).isValid());
 
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
 
-  if (PdNtesukiRecord::fixed_search_depth &&
+  if (NtesukiRecord::fixed_search_depth &&
       !EffectUtil::isKingInCheck(P, state) &&
-      fixed_searcher.hasCheckmateMove<P>(PdNtesukiRecord::fixed_search_depth,
+      fixed_searcher.hasCheckmateMove<P>(NtesukiRecord::fixed_search_depth,
 					 check_move).isCheckmateSuccess())
   {
     /* Immediate Checkmate */
@@ -137,8 +125,8 @@ attack(const PdNtesukiRecord* record_orig,
   }
 
   /* Simulation 元が immediate checkmate ならこの先は simulate できない */
-  const NtesukiMove* best_move_orig = record_orig->getBestMove<attacker>(pass_left);
-  if (best_move_orig->isImmediateCheckmate())
+  const NtesukiMove best_move_orig = record_orig->getBestMove<attacker>(pass_left);
+  if (best_move_orig.isImmediateCheckmate())
   {
     return false;
   }
@@ -150,7 +138,7 @@ attack(const PdNtesukiRecord* record_orig,
     return attack<P>(record_orig, pass_left - 1);
   }
 
-  const Move move = adjustMove<P>(state, best_move_orig->getMove());
+  const Move move = adjustMove<P>(state, best_move_orig.getMove());
 
   /* invalid move となってしまった */
   if (!is_safe_move<P>(state, move, pass_left))
@@ -166,13 +154,13 @@ attack(const PdNtesukiRecord* record_orig,
   }
 
   /* 以前は check だったのが今は違ってしまった・その逆 */
-  if (best_move_orig->isCheck() != move_is_check)
+  if (best_move_orig.isCheck() != move_is_check)
   {
     return false;
   }
 
   /* 以前の bestMove を実行 */
-  const PdNtesukiRecord* record_child_orig = best_move_orig->getRecord();
+  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig, best_move_orig);
   assert(record_child_orig);
 
   AttackHelper<OracleProverLight, P> helper(this,
@@ -188,7 +176,7 @@ attack(const PdNtesukiRecord* record_orig,
 /* defense */
 template <Player P>
 bool OracleProverLight::
-defense(const PdNtesukiRecord* record_orig,
+defense(const NtesukiRecord* record_orig,
 	const unsigned int pass_left)
 {
   const Player attacker = PlayerTraits<P>::opponent;
@@ -223,8 +211,6 @@ defense(const PdNtesukiRecord* record_orig,
   if (moves.empty()) return true;
 
   /* 受ける手の実行 */
-  const NtesukiMoveList& moves_orig = record_orig->movesForSimulation<attacker>(pass_left);
-
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {
@@ -235,15 +221,12 @@ defense(const PdNtesukiRecord* record_orig,
 
     ntesuki_assert(move.isPass() || move.isNormal());
 
-    const NtesukiMove *move_orig = find_move(move, moves_orig);
-    if (!move_orig ||
-	move_orig->isCheck() != move.isCheck())
+    const NtesukiRecord *record_child_orig = table.findWithMove(record_orig, move);
+    if (!record_child_orig ||
+	!record_child_orig->getValue<attacker>(pass_left).isCheckmateSuccess())
     {
       return false;
     }
-
-    const PdNtesukiRecord* record_child_orig = move_orig->getRecord();
-    ntesuki_assert(record_child_orig);
 
     int pass_left_child = pass_left;
     if (move.isPass()) --pass_left_child;
@@ -262,8 +245,8 @@ defense(const PdNtesukiRecord* record_orig,
 template <Player P>
 bool
 OracleProverLight::
-startFromAttack(PdNtesukiRecord* record,
-		const PdNtesukiRecord* record_orig,
+startFromAttack(NtesukiRecord* record,
+		const NtesukiRecord* record_orig,
 		const unsigned int pass_left)
 {
   const Player attacker = P;
@@ -281,15 +264,14 @@ startFromAttack(PdNtesukiRecord* record,
   if (attack<P>(record_orig, pass_left))
   {
 #ifndef NDEBUG
-    const NtesukiMove *m = (record_orig->getBestMove<attacker>(pass_left));
-    ntesuki_assert(m);
-    ntesuki_assert(!m->isImmediateCheckmate());
+    const NtesukiMove m = (record_orig->getBestMove<attacker>(pass_left));
+    ntesuki_assert(m.isValid());
+    ntesuki_assert(!m.isImmediateCheckmate());
 #endif
 
     TRY_DFPN;
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
-				(record_orig->getBestMove<attacker>(pass_left)),
-				record_orig, true);
+				(record_orig->getBestMove<attacker>(pass_left)), true);
     CATCH_DFPN;
     return true;
   }
@@ -299,8 +281,8 @@ startFromAttack(PdNtesukiRecord* record,
 template <Player P>
 bool
 OracleProverLight::
-startFromDefense(PdNtesukiRecord* record,
-		 const PdNtesukiRecord* record_orig,
+startFromDefense(NtesukiRecord* record,
+		 const NtesukiRecord* record_orig,
 		 const unsigned int pass_left)
 {
   const Player attacker = PlayerTraits<P>::opponent;
@@ -318,8 +300,7 @@ startFromDefense(PdNtesukiRecord* record,
   {
     TRY_DFPN;
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
-				record_orig->getBestMove<attacker>(pass_left),
-				record_orig, true);
+				record_orig->getBestMove<attacker>(pass_left), true);
     CATCH_DFPN;
     return true;
   }

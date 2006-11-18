@@ -1,9 +1,8 @@
 #ifndef _NTESUKI_PD_NTESUKI_RECORD_H
 #define _NTESUKI_PD_NTESUKI_RECORD_H
-#include "osl/ntesuki/pdNtesukiResult.h"
+#include "osl/ntesuki/ntesukiResult.h"
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
-#include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
@@ -17,20 +16,23 @@ namespace osl
 {
   namespace ntesuki
   {
-    class PdNtesukiRecord;
+    class NtesukiRecord;
     class PathEncodingList : public slist<PathEncoding>
     {
     };
+
+    class NtesukiMoveGenerator;
+    class NtesukiTable;
 
     /**
      * ある局面について，その局面を n手すきで探索した場合の
      * 結果を保持しておくクラス
      */
 
-    class PdNtesukiRecord
+    class NtesukiRecord
     {
     public:
-      typedef slist<PdNtesukiRecord> RecordList;
+      typedef slist<NtesukiRecord> RecordList;
       /**
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
@@ -47,20 +49,25 @@ namespace osl
 		      delay_is = 2,
 		      normal_is = 3 };
 
+      /**
+       * 探索関係の色々な情報
+       */
       static unsigned int fixed_search_depth;
       static unsigned int inversion_cost;
       static bool use_dominance;
 
-      /* Visit Lock
-       */
+      static NumEffectState *state;
+      static NtesukiMoveGenerator *mg;
+      static NtesukiTable *table;
+
+      /* Visit Lock */
       class VisitLock;
       class UnVisitLock;
 
       /** 各プレイヤの持駒 */
       PieceStand black_stand, white_stand;
 
-      /** root からの最短 path の距離
-       */
+      /** root からの最短 path の距離 */
       unsigned short distance;
 
       /** 局面の HashKey */
@@ -69,13 +76,10 @@ namespace osl
       /** 盤面・手番が同じで，持駒だけ違う局面のリスト */
       RecordList *same_board_list;
 
-      /** この局面の手 */
-      NtesukiMoveList moves;
-
       /**
        * コンストラクタ.
        */
-      PdNtesukiRecord(signed short distance,
+      NtesukiRecord(signed short distance,
 		      const HashKey& key,
 		      const PieceStand& white_stand,
 		      RecordList* same_board_list);
@@ -96,26 +100,16 @@ namespace osl
       }
 
       /**
-       * シミュレーションで使う手.
-       * dominance で証明された局面の moves は空なので，
-       * dominator の moves を使う.
-       */
-      template<Player P> const NtesukiMoveList&
-      movesForSimulation(int pass_left) const;
-
-      /**
        * 証明駒を計算する.
        */
       template <Player P>
       PieceStand
       calcProofPiecesOr(int pass_left,
-			const NtesukiMove *m,
-			const NumEffectState* state);
+			const NtesukiMove& m);
 
       template <Player P>
       PieceStand
-      calcProofPiecesAnd(int pass_left,
-			 const NumEffectState* state);
+      calcProofPiecesAnd(int pass_left);
       
       /**
        * 証明駒を設定する.
@@ -123,48 +117,42 @@ namespace osl
       template <Player P>
       void
       setProofPieces(int pass_left,
-		     const PdNtesukiResult& r,
-		     const NtesukiMove *m,
-		     const PdNtesukiRecord* d,
-		     const PieceStand* ps,
-		     const NumEffectState* state);
+		     const NtesukiResult& r,
+		     const NtesukiMove& m,
+		     const PieceStand* ps);
       /**
        * 反証駒を設定する.
        */
       template <osl::Player P>
       void
       setDisproofPieces(int pass_left,
-			const PdNtesukiResult& r,
-			const NtesukiMove *m,
-			const PdNtesukiRecord* d,
-			const PieceStand* ps,
-			const NumEffectState* state);
+			const NtesukiResult& r,
+			const NtesukiMove& m,
+			const PieceStand* ps);
       /**
        * 探索の結果を格納する
        */
       template <Player P> void
       setResult(int i,
-		const PdNtesukiResult& r,
-		const NtesukiMove *m,
-		const PdNtesukiRecord* d,
+		const NtesukiResult& r,
+		const NtesukiMove& m,
 		bool bs,
-		const PieceStand* ps = NULL,
-		const NumEffectState* state = NULL);
+		const PieceStand* ps = NULL);
 
-      /** このノードの PdNtesukiResult の値を調べる */
-      template <Player P> const PdNtesukiResult getValue(int i) const;
-      template <Player P> const PdNtesukiResult getValueWithPath(int i, const PathEncoding path) const;
-      template <Player P> const PdNtesukiResult getValueOr(int i, const PathEncoding path, IWScheme iwscheme) const;
-      template <Player P> const PdNtesukiResult getValueAnd(int i, const PathEncoding path, IWScheme iwscheme, PSScheme psscheme) const;
-      const PdNtesukiResult getValueSlow(const Player player, int i) const;
-      const PdNtesukiResult getValueOfTurn(int i) const;
-      const PdNtesukiResult valueBeforeFinal() const;
+      /** このノードの NtesukiResult の値を調べる */
+      template <Player P> const NtesukiResult getValue(int i) const;
+      template <Player P> const NtesukiResult getValueWithPath(int i, const PathEncoding path) const;
+      template <Player P> const NtesukiResult getValueOr(int i, const PathEncoding path, IWScheme iwscheme) const;
+      template <Player P> const NtesukiResult getValueAnd(int i, const PathEncoding path, IWScheme iwscheme, PSScheme psscheme) const;
+      const NtesukiResult getValueSlow(const Player player, int i) const;
+      const NtesukiResult getValueOfTurn(int i) const;
+      const NtesukiResult valueBeforeFinal() const;
 
       /**
        * 登録されてる最善手を返す.
        */
-      template <Player P> const NtesukiMove* getBestMove(int i) const;
-      const NtesukiMove* getBestMoveSlow(Player P, int i) const;
+      template <Player P> const NtesukiMove& getBestMove(int i) const;
+      const NtesukiMove& getBestMoveSlow(Player P, int i) const;
 
       /**
        * Loop になっているかチェック.
@@ -189,12 +177,6 @@ namespace osl
       template <Player P> bool isByFixed() const;
       bool isByFixedSlow(Player P) const;
       
-      /**
-       * Dominance によって決まったノードだったら，その Dominate しているノード.
-       */
-      template <Player P> const PdNtesukiRecord* getDominator(int i) const;
-      const PdNtesukiRecord* getDominatorSlow(Player P, int i) const;
-
       /**
        * このノードが n手すきになっているか.
        */
@@ -257,49 +239,37 @@ namespace osl
 	return !loop_path_list<P>()[pass_left].empty();
       }
 
-      /**
-       * 最初に訪ずれたとき，手生成等を行う.
-       */
-      template <Player P>
-      bool needMoveGeneration() const
-      {
-	return !moves_generated;
-      }
-
       template <Player P> void
-      setUpNode(NumEffectState& state,
-		NtesukiMoveGenerator *mg,
+      setUpNode(NtesukiMoveList& moves,
 		bool generate_move = true,
 		const Move last_move = Move::INVALID());
 
 
-      bool operator==(const PdNtesukiRecord& record)
+      bool operator==(const NtesukiRecord& record)
       {
 	return key == record.key;
       }
       
     private:
-      typedef CArray<PdNtesukiResult, SIZE> values_t;
-      typedef CArray<const NtesukiMove *, SIZE> moves_t;
-      typedef CArray<const PdNtesukiRecord *, SIZE> records_t;
+      typedef CArray<NtesukiResult, SIZE> values_t;
+      typedef CArray<NtesukiMove, SIZE> moves_t;
       typedef CArray<short, SIZE - 1> nodesread_t;
       typedef CArray<PieceStand, SIZE> pdpieces_t;
       typedef CArray<bool, SIZE> flags_t;
       typedef CArray<PathEncodingList, SIZE> pell_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
-      records_t dominator_black, dominator_white;
       pdpieces_t pd_pieces_black, pd_pieces_white;
       /** 同一の局面で，Loop になっているものの Path */
       pell_t loop_path_list_black, loop_path_list_white;
 
 
-      PdNtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
+      NtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
 
       bool visited;
       bool by_simulation;
       bool by_fixed_black, by_fixed_white;
-      bool moves_generated;
+
     public:
       bool do_oracle_attack;
     private:
@@ -308,7 +278,7 @@ namespace osl
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
       
-      PdNtesukiRecord();
+      NtesukiRecord();
 
       template <Player P> bool& by_fixed()
       {
@@ -372,22 +342,6 @@ namespace osl
 	  return best_move_black;
 	else
 	  return best_move_white;
-      }
-
-      template <Player P> records_t& dominator()
-      {
-	if (P == BLACK)
-	  return dominator_black;
-	else
-	  return dominator_white;
-      }
-
-      template <Player P> const records_t& dominator() const
-      {
-	if (P == BLACK)
-	  return dominator_black;
-	else
-	  return dominator_white;
       }
 
       template <Player P> pdpieces_t& pdpieces()
@@ -456,11 +410,9 @@ namespace osl
 
       template <Player P> void
       setFinal(int i,
-	       const PdNtesukiResult& r,
-	       const NtesukiMove *m,
-	       const PdNtesukiRecord* d,
-	       const PieceStand* ps,
-	       const NumEffectState* state);
+	       const NtesukiResult& r,
+	       const NtesukiMove& m,
+	       const PieceStand* ps);
 
       /**
        * Dominace の伝播用.
@@ -474,38 +426,38 @@ namespace osl
       void propagate_disproof(int pass_left);
 
       template <Player P>
-      bool isDominatedByProofPieces(PdNtesukiRecord* record,
+      bool isDominatedByProofPieces(NtesukiRecord* record,
 				 int pass_left);
 
       template <Player P>
-      bool isDominatedByDisproofPieces(PdNtesukiRecord* record,
+      bool isDominatedByDisproofPieces(NtesukiRecord* record,
 				       int pass_left);
 
       template <Player P>
-      bool isBetterFor(PdNtesukiRecord* record);
+      bool isBetterFor(NtesukiRecord* record);
     };
-    std::ostream& operator<<(std::ostream&, const osl::ntesuki::PdNtesukiRecord&);
+    std::ostream& operator<<(std::ostream&, const osl::ntesuki::NtesukiRecord&);
 
     std::ostream& operator<<(std::ostream&,
-			     const osl::ntesuki::PdNtesukiRecord::IWScheme&);
+			     const osl::ntesuki::NtesukiRecord::IWScheme&);
     std::istream& operator>>(std::istream&,
-			     osl::ntesuki::PdNtesukiRecord::IWScheme&);
+			     osl::ntesuki::NtesukiRecord::IWScheme&);
 
     std::ostream& operator<<(std::ostream&,
-			     const osl::ntesuki::PdNtesukiRecord::PSScheme&);
+			     const osl::ntesuki::NtesukiRecord::PSScheme&);
     std::istream& operator>>(std::istream&,
-			     osl::ntesuki::PdNtesukiRecord::PSScheme&);
+			     osl::ntesuki::NtesukiRecord::PSScheme&);
 
     std::ostream& operator<<(std::ostream&,
-			     const osl::ntesuki::PdNtesukiRecord::ISScheme&);
+			     const osl::ntesuki::NtesukiRecord::ISScheme&);
     std::istream& operator>>(std::istream&,
-			     osl::ntesuki::PdNtesukiRecord::ISScheme&);
+			     osl::ntesuki::NtesukiRecord::ISScheme&);
 
-    class PdNtesukiRecord::VisitLock
+    class NtesukiRecord::VisitLock
     {
-      PdNtesukiRecord* record;
+      NtesukiRecord* record;
     public:
-      VisitLock(PdNtesukiRecord* record)
+      VisitLock(NtesukiRecord* record)
 	: record(record)
       {
 	assert(!record->isVisited());
@@ -518,11 +470,11 @@ namespace osl
       }
     };
 
-    class PdNtesukiRecord::UnVisitLock
+    class NtesukiRecord::UnVisitLock
     {
-      PdNtesukiRecord* record;
+      NtesukiRecord* record;
     public:
-      UnVisitLock(PdNtesukiRecord* record)
+      UnVisitLock(NtesukiRecord* record)
 	: record(record)
       {
 	assert(record->isVisited());

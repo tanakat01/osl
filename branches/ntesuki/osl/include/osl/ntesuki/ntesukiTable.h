@@ -1,6 +1,6 @@
 #ifndef _PD_NTESUKI_TABLE_H
 #define _PD_NTESUKI_TABLE_H
-#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/misc/carray.h"
 #include "osl/stl/hash_set.h"
@@ -36,12 +36,12 @@ namespace osl
       }
     };
     /**
-     * A table to hold pdNtesukiRecord.
+     * A table to hold ntesukiRecord.
      */
-    class PdNtesukiTable
+    class NtesukiTable
     {
     private:
-      typedef hash_map<SignatureKey, PdNtesukiRecord::RecordList> ntesuki_hash_map;
+      typedef hash_map<SignatureKey, NtesukiRecord::RecordList> ntesuki_hash_map;
 
     public:
       class Table : public ntesuki_hash_map
@@ -60,18 +60,18 @@ namespace osl
 	 * @c key に対応する Record を Table から探す.
 	 * もし登録されていなかったら新たに登録する.
 	 * @param key 局面の Hash値
-	 * @return 対応する PdNtesukiRecord へのポインタ.
+	 * @return 対応する NtesukiRecord へのポインタ.
 	 *         (外部から delete 等してはならない)
 	 */
-	PdNtesukiRecord *allocate(const HashKey& key,
+	NtesukiRecord *allocate(const HashKey& key,
 				  const PieceStand& white_stand,
 				  signed short distance)
 	{
 	  if (numEntry < capacity)
 	  {
-	    PdNtesukiRecord::RecordList *record_list =
+	    NtesukiRecord::RecordList *record_list =
 	      &(ntesuki_hash_map::operator[](key.getSignatureKey()));
-	    for (PdNtesukiRecord::RecordList::iterator p = record_list->begin();
+	    for (NtesukiRecord::RecordList::iterator p = record_list->begin();
 		 p != record_list->end(); ++p)
 	    {
 	      if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
@@ -82,15 +82,15 @@ namespace osl
 	    }
 
 	    ++numEntry;
-	    const PdNtesukiRecord r(distance, key, white_stand, record_list);
+	    const NtesukiRecord r(distance, key, white_stand, record_list);
 	    record_list->push_front(r);
-	    PdNtesukiRecord *result = &(record_list->front());
+	    NtesukiRecord *result = &(record_list->front());
 
 	    return result;
 	  }
 
 	  // サイズを増やさないように探す
-	  PdNtesukiRecord *result = find(key);
+	  NtesukiRecord *result = find(key);
 
 	  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
 	  {
@@ -105,7 +105,7 @@ namespace osl
 	 *   そうでなければ内部で確保した場所へのポインタ
 	 *   (間違っても delete しないこと)
 	 */
-	PdNtesukiRecord *find(const HashKey& key)
+	NtesukiRecord *find(const HashKey& key)
 	{
 	  ntesuki_hash_map::iterator hit =
 	    ntesuki_hash_map::find(key.getSignatureKey());
@@ -113,7 +113,7 @@ namespace osl
 	  {
 	    return 0;
 	  }
-	  for (PdNtesukiRecord::RecordList::iterator p = hit->second.begin();
+	  for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
 	       p != hit->second.end(); ++p)
 	  {
 	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
@@ -136,7 +136,7 @@ namespace osl
       bool verbose;
 
     public:
-      typedef PdNtesukiRecord record_t;
+      typedef NtesukiRecord record_t;
 
       struct HashPathEncoding
       {
@@ -152,9 +152,9 @@ namespace osl
       /**
        * @param capacity 表に保持する最大局面
        */
-      PdNtesukiTable(unsigned int capacity,
+      NtesukiTable(unsigned int capacity,
 		     bool verbose=false);
-      ~PdNtesukiTable();
+      ~NtesukiTable();
 
       void clear()
       {
@@ -175,42 +175,16 @@ namespace osl
        * テーブルの大きさを増やして良いのなら，
        * 新しい要素を allocate する.
        */
-      PdNtesukiRecord *allocate(const HashKey& key,
-				const PieceStand& white_stand,
-				signed short distance)
+      NtesukiRecord *allocate(const HashKey& key,
+			      const PieceStand& white_stand,
+			      signed short distance)
       {
 	return table->allocate(key, white_stand, distance);
       }
 
-      PdNtesukiRecord *allocateWithMove(const PdNtesukiRecord* record,
-					signed short distance,
-					NtesukiMove& move)
-      {
-	if (!move.getRecord())
-	{
-	  PieceStand white_stand = record->white_stand;
-	  const Move m = move.getMove();
-	  if (!move.isPass() && m.player())
-	  {
-	    if (m.isDrop())
-	    {
-	      white_stand.sub(m.ptype());
-	    }
-	    else if (m.capturePtype() != PTYPE_EMPTY)
-	    {
-	      white_stand.add(unpromote(m.capturePtype()));
-	    }
-	  }
-	  move.setRecord(table->allocate(record->key.newHashWithMove(m),
-					 white_stand,
-					 distance));
-	}
-	return move.getRecord();
-      }
-
-      PdNtesukiRecord *allocateWithConstMove(const PdNtesukiRecord* record,
-					     signed short distance,
-					     const NtesukiMove& move)
+      NtesukiRecord *allocateWithMove(const NtesukiRecord* record,
+				      signed short distance,
+				      const NtesukiMove& move)
       {
 	PieceStand white_stand = record->white_stand;
 	const Move m = move.getMove();
@@ -225,20 +199,19 @@ namespace osl
 	    white_stand.add(unpromote(m.capturePtype()));
 	  }
 	}
-	return table->allocate(record->key.newHashWithMove(move.getMove()),
-			       white_stand,
-			       distance);
+	return table->allocate(record->key.newHashWithMove(m),
+			       white_stand, distance);
       }
 
       /**
        * テーブルの大きさを変化させずに find する.
        */
-      PdNtesukiRecord *find(const HashKey& key)
+      NtesukiRecord *find(const HashKey& key)
       {
 	return table->find(key);
       }
 
-      const PdNtesukiRecord *find(const HashKey& key) const
+      const NtesukiRecord *find(const HashKey& key) const
       {
 	return table->find(key);
       }
@@ -247,17 +220,12 @@ namespace osl
        * 与えられた @param move に格納されている手を返そうとする.
        * なかったらテーブルから引く.
        */
-      PdNtesukiRecord *findWithMove(PdNtesukiRecord *record,
-				    NtesukiMove& move)
+      NtesukiRecord *findWithMove(const NtesukiRecord *record,
+				  const NtesukiMove& move)
       {
-	PdNtesukiRecord* ret = move.getRecord();
-	if (ret)  return ret;//もし move に登録されているのならそのまま返す
-
 	/* テーブルを調べ，あったら move に登録しておく
 	 */
-	ret = table->find(record->key.newHashWithMove(move.getMove()));
-	if (ret) move.setRecord(ret);
-	return ret;
+	return table->find(record->key.newHashWithMove(move.getMove()));
       }
 
       unsigned int size() const
@@ -271,10 +239,6 @@ namespace osl
       }
 
       bool isVerbose() const;
-
-      template <Player attacker>
-      bool isConsistent(const PdNtesukiRecord *record,
-			const NumEffectState& state) const;
     };
   } //ntesuki
 }// osl

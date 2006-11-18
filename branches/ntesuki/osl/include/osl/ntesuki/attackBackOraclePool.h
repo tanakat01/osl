@@ -1,6 +1,6 @@
 #ifndef _ATTACK_BACK_ORACLE_POOL_H
 #define _ATTACK_BACK_ORACLE_POOL_H
-#include <osl/ntesuki/pdNtesukiRecord.h>
+#include <osl/ntesuki/ntesukiRecord.h>
 #include <osl/hash/hashKey.h>
 #include <osl/stl/vector.h>
 namespace osl
@@ -10,14 +10,14 @@ namespace osl
     class AttackBackOraclePool
     {
       /** AttackBack に成功した手順 */
-      vector<const PdNtesukiRecord *> success_list[PdNtesukiRecord::SIZE];
+      vector<const NtesukiRecord *> success_list[NtesukiRecord::SIZE];
       /** AttackBack に失敗した手順 */
-      vector<const PdNtesukiRecord *> fail_list[PdNtesukiRecord::SIZE];
+      vector<const NtesukiRecord *> fail_list[NtesukiRecord::SIZE];
 
       /*
        * 現在は \lambda 1 search までしか考えていないので．
        */
-      typedef PdNtesukiRecord::Age Age;
+      typedef NtesukiRecord::Age Age;
 
     public:
       /**
@@ -25,7 +25,7 @@ namespace osl
        * @param pass_left \lambda いくつの手順か.
        * @param key 手順の開始ノードの HashKey.
        */
-      void addSuccess(int pass_left, const PdNtesukiRecord *record)
+      void addSuccess(int pass_left, const NtesukiRecord *record)
       {
 	success_list[pass_left].push_back(record);
       }
@@ -35,7 +35,7 @@ namespace osl
        * @param pass_left \lambda いくつの手順か.
        * @param key 手順の開始ノードの HashKey.
        */
-      void addFail(int pass_left, const PdNtesukiRecord *record)
+      void addFail(int pass_left, const NtesukiRecord *record)
       {
 	fail_list[pass_left].push_back(record);
       }
@@ -43,18 +43,18 @@ namespace osl
       /**
        * 成功した手順
        */
-      const PdNtesukiRecord* getSuccess(int pass_left, Age& age) const
+      const NtesukiRecord* getSuccess(int pass_left, Age& age) const
       {
 	if (age.getAttackBackSuccess() >= success_list[pass_left].size()) return NULL;
-	const PdNtesukiRecord *record = success_list[pass_left][age.getAttackBackSuccess()];
+	const NtesukiRecord *record = success_list[pass_left][age.getAttackBackSuccess()];
 	age.incAttackBackSuccess();
 	return record;;
       }
 
-      const PdNtesukiRecord* getFail(int pass_left, Age& age) const
+      const NtesukiRecord* getFail(int pass_left, Age& age) const
       {
 	if (age.getAttackBackFail() >= fail_list[pass_left].size()) return NULL;
-	const PdNtesukiRecord *record = fail_list[pass_left][age.getAttackBackFail()];
+	const NtesukiRecord *record = fail_list[pass_left][age.getAttackBackFail()];
 	age.incAttackBackFail();
 	return record;
       }

@@ -5,7 +5,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
-#include "osl/ntesuki/pdNtesukiTable.h"
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/checkmate/proofDisproof.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -206,9 +206,9 @@ void NtesukiSearcherTest::testRecognizeAttackBack0()
   NumEffectState nState(state);
   NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,
 			   !isShortTest, 2,
-			   osl::ntesuki::PdNtesukiRecord::pn_iw,
-			   osl::ntesuki::PdNtesukiRecord::pn_ps,
-			   osl::ntesuki::PdNtesukiRecord::tonshi_is,
+			   osl::ntesuki::NtesukiRecord::pn_iw,
+			   osl::ntesuki::NtesukiRecord::pn_ps,
+			   osl::ntesuki::NtesukiRecord::tonshi_is,
 			   0);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
@@ -232,10 +232,10 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
     CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
   }
 
-  const PdNtesukiTable& table = searcher.getTable();
+  const NtesukiTable& table = searcher.getTable();
   const HashKey key = HashKey::calcHash(state).
     newHashWithMove(Move(Position(6,2), BISHOP, BLACK));
-  const PdNtesukiRecord *record = table.find(key);
+  const NtesukiRecord *record = table.find(key);
   if (record)
   {
     CPPUNIT_ASSERT(!record->getValue<BLACK>(1).isCheckmateSuccess());

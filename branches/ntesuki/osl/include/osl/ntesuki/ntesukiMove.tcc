@@ -1,7 +1,7 @@
 /* ntesukiMove.tcc
  */
 #include "osl/ntesuki/ntesukiMove.h"
-#include "osl/ntesuki/pdNtesukiRecord.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 
 template<osl::Player P>
 void osl::ntesuki::NtesukiMove::

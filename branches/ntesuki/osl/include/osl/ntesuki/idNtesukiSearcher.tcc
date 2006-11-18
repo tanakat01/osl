@@ -51,11 +51,11 @@ AttackHelper
 {
   unsigned int depth, depth_left, pass_left;
   Search* searcher;
-  PdNtesukiRecord* record;
+  NtesukiRecord* record;
   int distance;
 public:
   AttackHelper(Search* searcher,
-	       PdNtesukiRecord* record,
+	       NtesukiRecord* record,
 	       unsigned int depth,
 	       unsigned int depth_left,
 	       unsigned int pass_left,
@@ -83,16 +83,16 @@ osl::ntesuki::IdNtesukiSearcher::
 CallSimulationAttack
 {
   Search &simulator;
-  PdNtesukiRecord *record;
-  const PdNtesukiRecord *record_orig;
+  NtesukiRecord *record;
+  const NtesukiRecord *record_orig;
   unsigned int pass_left;
   int distance;
   bool& simulation_result;
 
 public:
   CallSimulationAttack(Search& simulator,
-		       PdNtesukiRecord *record,
-		       const PdNtesukiRecord *record_orig,
+		       NtesukiRecord *record,
+		       const NtesukiRecord *record_orig,
 		       unsigned int pass_left,
 		       int distance,
 		       bool& simulation_result)
@@ -121,12 +121,12 @@ DefenseHelper
 {
   unsigned int depth, depth_left, pass_left;
   Search* searcher;
-  PdNtesukiRecord* record;
+  NtesukiRecord* record;
 
   int distance;
 public:
   DefenseHelper(Search* searcher,
-		PdNtesukiRecord* record,
+		NtesukiRecord* record,
 		unsigned int depth,
 		unsigned int depth_left,
 		unsigned int pass_left,
@@ -153,16 +153,16 @@ osl::ntesuki::IdNtesukiSearcher::
 CallSimulationDefense
 {
   Search &simulator;
-  PdNtesukiRecord *record;
-  const PdNtesukiRecord *record_orig;
+  NtesukiRecord *record;
+  const NtesukiRecord *record_orig;
   unsigned int pass_left;
   int distance;
   bool& simulation_result;
 
 public:
   CallSimulationDefense(Search& simulator,
-			PdNtesukiRecord *record,
-			const PdNtesukiRecord *record_orig,
+			NtesukiRecord *record,
+			const NtesukiRecord *record_orig,
 			unsigned int pass_left,
 			int distance,
 			bool& simulation_result)
@@ -186,7 +186,7 @@ public:
  */
 template <Player P>
 void osl::ntesuki::IdNtesukiSearcher::
-attack(PdNtesukiRecord* record,
+attack(NtesukiRecord* record,
        unsigned int depth, unsigned int depth_left,
        const int pass_left, unsigned short distance)
 {
@@ -201,7 +201,7 @@ attack(PdNtesukiRecord* record,
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
   ntesuki_assert(table.isConsistent<attacker>(record, state));
   
-  PdNtesukiRecord::VisitLock visitLock(record);
+  NtesukiRecord::VisitLock visitLock(record);
   record->distance = distance < record->distance ? distance : record->distance;
 
   ntesuki_assert(record->getValue<attacker>(pass_left).proof() != 0);
@@ -247,7 +247,7 @@ attack(PdNtesukiRecord* record,
     result = record->getValue<attacker>(pass_left - 1);
     if (result.proof() < depth_left)
     {
-      PdNtesukiRecord::UnVisitLock unVisitLock(record);
+      NtesukiRecord::UnVisitLock unVisitLock(record);
       TRY_DFPN;
       
       attack<P>(record, depth, depth_left,
@@ -283,7 +283,7 @@ attack(PdNtesukiRecord* record,
     if (move.isPass()) continue;
 
     unsigned int proof = 1;
-    PdNtesukiRecord *record_child = table.findWithMove(record, move);
+    NtesukiRecord *record_child = table.findWithMove(record, move);
 
     if (record_child)
     {
@@ -318,7 +318,7 @@ attack(PdNtesukiRecord* record,
     if (proof < depth_left)
     {
       //try move
-      PdNtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
+      NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
       result = record_child->getValue<attacker>(pass_left);
 
       if (!result.isFinal())
@@ -385,7 +385,7 @@ attack(PdNtesukiRecord* record,
  */
 template <Player P>
 void osl::ntesuki::IdNtesukiSearcher::
-defense(PdNtesukiRecord* record,
+defense(NtesukiRecord* record,
 	unsigned int depth, unsigned int depth_left,
 	const int pass_left, unsigned short distance)
 {
@@ -405,7 +405,7 @@ defense(PdNtesukiRecord* record,
   ntesuki_assert(!record->getValue<attacker>(pass_left).isFinal());
   ntesuki_assert(record->getBestMove<attacker>(pass_left) == NULL);
 
-  PdNtesukiRecord::VisitLock visitLock(record);
+  NtesukiRecord::VisitLock visitLock(record);
   record->distance = distance < record->distance ?
     distance : record->distance;
 
@@ -465,7 +465,7 @@ defense(PdNtesukiRecord* record,
 
     unsigned int proof = 1;
 
-    PdNtesukiRecord *record_child = table.findWithMove(record, move);
+    NtesukiRecord *record_child = table.findWithMove(record, move);
 
     if (record_child)
     {
@@ -498,7 +498,7 @@ defense(PdNtesukiRecord* record,
 
     if (proof < depth_left)
     {
-      PdNtesukiRecord *record_child =
+      NtesukiRecord *record_child =
 	table.allocateWithMove(record, distance + 1, move);
       result = record_child->getValue<attacker>(pass_left_child);
       if (!result.isFinal())
@@ -570,7 +570,7 @@ search()
   const Player defender = PlayerTraits<P>::opponent;
   const HashKey key = HashKey::calcHash(state);  
 
-  PdNtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
+  NtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
   passLimit = maxPass - 1;
   result = record->getValue<attacker>(passLimit);
 

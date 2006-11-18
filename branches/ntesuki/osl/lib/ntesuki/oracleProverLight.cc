@@ -11,22 +11,22 @@ OracleProverLight(state_t& s,
 		  table_t& t);
 
 template bool osl::ntesuki::OracleProverLight::
-startFromAttack<BLACK>(PdNtesukiRecord *record,
-		       const PdNtesukiRecord* record_orig,
+startFromAttack<BLACK>(NtesukiRecord *record,
+		       const NtesukiRecord* record_orig,
 		       const unsigned int pass_left);
 template bool osl::ntesuki::OracleProverLight::
-startFromAttack<WHITE>(PdNtesukiRecord *record,
-		       const PdNtesukiRecord* record_orig,
+startFromAttack<WHITE>(NtesukiRecord *record,
+		       const NtesukiRecord* record_orig,
 		       const unsigned int pass_left);
 
 
 template bool osl::ntesuki::OracleProverLight::
-startFromDefense<BLACK>(PdNtesukiRecord *record,
-			const PdNtesukiRecord* record_orig,
+startFromDefense<BLACK>(NtesukiRecord *record,
+			const NtesukiRecord* record_orig,
 			const unsigned int pass_left);
 template bool osl::ntesuki::OracleProverLight::
-startFromDefense<WHITE>(PdNtesukiRecord *record,
-			const PdNtesukiRecord* record_orig,
+startFromDefense<WHITE>(NtesukiRecord *record,
+			const NtesukiRecord* record_orig,
 			const unsigned int pass_left);
 
 

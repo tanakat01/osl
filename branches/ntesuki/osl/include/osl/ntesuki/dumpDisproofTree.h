@@ -2,7 +2,7 @@
  */
 #ifndef _NTESUKI_DUMP_DISPROOF_TREE_H
 #define _NTESUKI_DUMP_DISPROOF_TREE_H
-#include "pdNtesukiTable.h"
+#include "ntesukiTable.h"
 #include "osl/stl/hash_set.h"
 #include <iostream>
 
@@ -13,14 +13,18 @@ namespace osl
     class DumpDisproofTree
     {
       std::ostream& os;
-      const PdNtesukiTable& table;
+      const NtesukiTable& table;
+      NtesukiMoveGenerator* mg;
+      NumEffectState* state;
       
       hash_set<HashKey> visited_nodes, printed_nodes;
       unsigned int node_count[2];
       bool verbose;
     public:
       DumpDisproofTree(std::ostream& os,
-		    PdNtesukiTable const& table,
+		    NtesukiTable const& table,
+		    NtesukiMoveGenerator *mg,
+		    NumEffectState *state,
 		    bool verbose);
       ~DumpDisproofTree();
       
@@ -33,7 +37,7 @@ namespace osl
       void
       print_node(const HashKey& parent,
 		 const HashKey& key,
-		 const PdNtesukiRecord *record,
+		 const NtesukiRecord *record,
 		 const NtesukiMove &last_move,
 		 int cur_ntesuki,
 		 bool is_attack);
@@ -44,7 +48,7 @@ namespace osl
       void
       attack (int min_ntesuki,
 	      int cur_ntesuki,
-	      const PdNtesukiRecord *record,
+	      const NtesukiRecord *record,
 	      int depth_left);
       /**
        * 侂豢礎及用□玉及質咥
@@ -52,7 +56,7 @@ namespace osl
       void
       defense(int min_ntesuki,
 	      int cur_ntesuki,
-	      const PdNtesukiRecord *record,
+	      const NtesukiRecord *record,
 	      int depth_left);
 
     public:  

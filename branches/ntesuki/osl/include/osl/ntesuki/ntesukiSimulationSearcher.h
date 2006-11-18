@@ -2,7 +2,7 @@
  */
 #ifndef __NTESUKI_SIMULATION_SEARCHER_H
 #define __NTESUKI_SIMULATION_SEARCHER_H
-#include "osl/ntesuki/pdNtesukiTable.h"
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "ntesukiExceptions.h"
 #include "enhancements.h"
@@ -30,12 +30,12 @@ namespace osl
     public:
       bool debug;
     private:
-      PdNtesukiResult result;
+      NtesukiResult result;
       state_t& state;
       NtesukiMoveGenerator *mg;
       PathEncoding& path;
-      PdNtesukiTable& table;
-      PdNtesukiRecord::ISScheme isscheme;
+      NtesukiTable& table;
+      NtesukiRecord::ISScheme isscheme;
 
       /*
        * helpers
@@ -47,16 +47,6 @@ namespace osl
 
       /* Utilities
        */
-      const NtesukiMove* find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
-      {
-	for (NtesukiMoveList::const_iterator move_it = moves.begin();
-	     move_it != moves.end(); move_it++)
-	{
-	  if (*move_it == move) return &(*move_it);
-	}
-	return NULL;
-      }
-
       template<Player P>
       bool
       isSafeMove(const Move move,
@@ -79,8 +69,8 @@ namespace osl
        * Proof 攻撃に関する計算
        */
       template <Player P>
-      void attackForProof(PdNtesukiRecord* record,
-			  const PdNtesukiRecord* record_orig,
+      void attackForProof(NtesukiRecord* record,
+			  const NtesukiRecord* record_orig,
 			  const unsigned int passLeft,
 			  unsigned short distance,
 			  const Move last_move);
@@ -88,8 +78,8 @@ namespace osl
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForProof(PdNtesukiRecord* record,
-			   const PdNtesukiRecord* record_orig,
+      void defenseForProof(NtesukiRecord* record,
+			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
 			   const Move last_move);
@@ -97,8 +87,8 @@ namespace osl
        * Disproof 攻撃に関する計算
        */
       template <Player P>
-      void attackForDisproof(PdNtesukiRecord* record,
-			     const PdNtesukiRecord* record_orig,
+      void attackForDisproof(NtesukiRecord* record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
 			     unsigned short distancee,
 			     const Move last_move);
@@ -106,8 +96,8 @@ namespace osl
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForDisproof(PdNtesukiRecord* record,
-			      const PdNtesukiRecord* record_orig,
+      void defenseForDisproof(NtesukiRecord* record,
+			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance,
 			      const Move last_move);
@@ -116,8 +106,8 @@ namespace osl
       NtesukiSimulationSearcher(state_t& state,
 				NtesukiMoveGenerator *mg,
 				PathEncoding& path,
-				PdNtesukiTable& table,
-				PdNtesukiRecord::ISScheme ischeme,
+				NtesukiTable& table,
+				NtesukiRecord::ISScheme ischeme,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
@@ -127,8 +117,8 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackProof(PdNtesukiRecord* record,
-			   const PdNtesukiRecord* record_orig,
+      startFromAttackProof(NtesukiRecord* record,
+			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
 			   unsigned short distance,
 			   const Move last_move);
@@ -139,8 +129,8 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseProof(PdNtesukiRecord* record,
-			    const PdNtesukiRecord* record_orig,
+      startFromDefenseProof(NtesukiRecord* record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
 			    unsigned short distance,
 			    const Move last_move);
@@ -151,8 +141,8 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackDisproof(PdNtesukiRecord* record,
-			      const PdNtesukiRecord* record_orig,
+      startFromAttackDisproof(NtesukiRecord* record,
+			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
 			      unsigned short distance,
 			      const Move last_move);
@@ -163,8 +153,8 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseDisproof(PdNtesukiRecord* record,
-			       const PdNtesukiRecord* record_orig,
+      startFromDefenseDisproof(NtesukiRecord* record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
 			       unsigned short distance,
 			       const Move last_move);
