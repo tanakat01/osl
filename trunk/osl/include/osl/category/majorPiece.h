@@ -228,16 +228,23 @@ namespace osl
 	if (m.capturePtype() == PAWN &&
 	    m.to().canPromote(p) &&
 	    e.state->hasEffectByPtype<ROOK>(alt(p), m.to()) &&
-	    e.state->countEffect(alt(p), m.to()) == 1 &&
-	    e.state->getPieceAt(
-	      Board_Table.nextPosition(p,
-				       Board_Table.nextPosition(p, m.to(), D),
-				       D)).ptype() == PAWN)
+	    e.state->countEffect(alt(p), m.to()) == 1)
 	{
+	  const Piece pawn_expected = e.state->getPieceAt(
+	    Board_Table.nextPosition(p,
+				     Board_Table.nextPosition(p, m.to(), D),
+				     D));
+
+	  if (pawn_expected.ptype() != PAWN ||
+	      !e.state->hasEffectByPtype<ROOK>(p, pawn_expected.position()))
+	  {
+	    return false;
+	  }
 	  const Piece rook1 = e.state->getPieceOf(PtypeTraits<ROOK>::indexMin);
 	  const Piece rook2 = e.state->getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
 
 	  return rook1.isOnBoard() && rook2.isOnBoard() &&
+	    rook1.owner() != rook2.owner() &&
 	    rook1.position().x() == rook2.position().x() &&
 	    rook1.position().x() == m.to().x();
 	}
