@@ -958,13 +958,13 @@ isReasonableMove(Move move, int pawn_sacrifice)
   SimpleHashRecord *record = 0;
   if (turn == BLACK)
   {
-    NextQuiescenceFramework<WHITE,SearchFramework> helper = {this, beta, alpha};
+    NextQuiescenceFramework<WHITE,SearchFramework> helper = {this, beta, alpha, 0};
     doUndoMoveOrPass<BLACK>(new_hash, move, &record, helper);
     result = helper.result;
   }
   else
   {
-    NextQuiescenceFramework<BLACK,SearchFramework> helper = {this, beta, alpha};
+    NextQuiescenceFramework<BLACK,SearchFramework> helper = {this, beta, alpha, 0};
     doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper);
     result = helper.result;
   }

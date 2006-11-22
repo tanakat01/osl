@@ -57,7 +57,7 @@ SearchPlayer::SearchPlayer()
 
 osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
-  : config(copy.config),
+  : ComputerPlayer(copy), config(copy.config),
     recorder_ptr(new SearchRecorder("/dev/null")),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),

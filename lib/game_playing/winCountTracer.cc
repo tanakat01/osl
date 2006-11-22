@@ -17,7 +17,8 @@ WinCountTracer::WinCountTracer(WinCountBook& b, int r, bool v)
 
 osl::game_playing::
 WinCountTracer::WinCountTracer(const WinCountTracer& copy)
-  : book(copy.book), state_index(copy.state_index), turn(copy.turn),
+  : OpeningBookTracer(copy),
+    book(copy.book), state_index(copy.state_index), turn(copy.turn),
     randomness(copy.randomness), verbose(copy.verbose), 
     state_stack(copy.state_stack)
 {

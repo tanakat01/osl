@@ -17,7 +17,7 @@ CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
 	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
-PROGRAMS = testBoard testSearch testNtesuki testAll testCategory testOpening
+PROGRAMS = testBoard testSearch testAll testCategory testOpening
 
 all : 
 	$(MAKE) update-lib

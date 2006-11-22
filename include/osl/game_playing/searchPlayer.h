@@ -105,7 +105,7 @@ namespace osl
       template <class Searcher>
       const MoveWithComment search(const GameState&, int);
       template <class Searcher>
-      bool isReasonableMove(Searcher&, Move move, int pawn_sacrifice);
+      bool isReasonableMoveBySearch(Searcher&, Move move, int pawn_sacrifice);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, int)=0;
       /**
