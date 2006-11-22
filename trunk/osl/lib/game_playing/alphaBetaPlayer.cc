@@ -51,7 +51,7 @@ PlainAlphaBetaPlayer::isReasonableMove(const GameState& gs,
   setUpTable(gs, 0);
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 		      *recorder_ptr);
-  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+  return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -95,7 +95,7 @@ ProgressAlphaBetaPlayer::isReasonableMove(const GameState& gs,
   setUpTable(gs, 0);
   searcher_t searcher(gs.state(), *checkmate_ptr, table_ptr.get(), 
 		      *recorder_ptr);
-  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+  return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 
 /* ------------------------------------------------------------------------- */

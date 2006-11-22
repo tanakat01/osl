@@ -34,7 +34,7 @@ namespace osl
 	virtual ~TreeWriter();
 	void incDepth() { ++depth; }
 	void decDepth() { --depth; }
-	virtual const std::string header() { return ""; }
+	virtual const std::string header() const { return ""; }
 	int getDepth() const { return depth; }
 	virtual void showRecord(const CheckHashRecord */*record*/) {}
 	/**
