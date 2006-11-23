@@ -106,7 +106,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o \
-	parallelSearch.o checkmateSearcherHolder.o 
+	parallelSearch.o checkmateSearcherHolder.o sortCaptureMoves.o
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o visitedCounter.o \
 	proofPieces.o disproofPieces.o fixedDepthSearcher.o \

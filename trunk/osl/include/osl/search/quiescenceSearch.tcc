@@ -9,6 +9,7 @@
 #include "osl/search/searchTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/sortCaptureMoves.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
