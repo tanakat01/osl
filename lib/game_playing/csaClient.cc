@@ -73,7 +73,7 @@ CsaClient::readAndProcessCommand()
 	logger->writeComment("unsafe king");
       else if (illegal_move == GameState::OTHER_INVALID)
 	logger->writeComment("other illegal move");
-      return;
+      throw EndGame();
     }
     const Sennichite result = pushMove(MoveWithComment(op_move), op_think_time);
     if (! result.isNormal())
@@ -87,6 +87,7 @@ CsaClient::readAndProcessCommand()
   {
     std::cerr << "bad input: " << line << "\n";
     logger->inputError(line.c_str());
+    throw EndGame();
   }
   return;
 }
