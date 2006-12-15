@@ -1,0 +1,336 @@
+/* dualCheckmateSearcher.tcc
+ */
+#ifndef _DUALCHECKMATESEARCHER_TCC
+#define _DUALCHECKMATESEARCHER_TCC
+
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/checkHistoryToTable.h"
+#include <iostream>
+#include <iomanip>
+
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+CheckmatorWithOracle::
+CheckmatorWithOracle(Player attacker, size_t total_nodelimit)
+  : table(attacker), 
+    searcher(attacker, table, total_nodelimit),
+    prover(table), disprover(table),
+    shared(new SharedOracles(attacker))
+{
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+CheckmatorWithOracle::
+CheckmatorWithOracle(const CheckmatorWithOracle& src)
+  : table(src.table.getAttacker()), 
+    searcher(src.table.getAttacker(), table, src.searcher.totalNodeLimit()),
+    prover(table), disprover(table),
+    shared(src.shared)
+{
+}
+
+/* ------------------------------------------------------------------------- */
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+DualCheckmateSearcher(size_t total_nodelimit)
+  : black(BLACK, total_nodelimit), white(WHITE, total_nodelimit), 
+    simulation_node_count(0),
+    proof_by_oracle(0), unknown_by_oracle(0), disproof_by_oracle(0),
+    proof_by_search(0), unknown_by_search(0), disproof_by_search(0)
+{
+}
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+~DualCheckmateSearcher()
+{
+  if (get(BLACK).searcher.verbose() && (oracles(BLACK).oracles.keySize() > 1))
+  {
+    std::cerr << "oracle p " << std::setw(5) << proof_by_oracle 
+	      << " u " << std::setw(5) << unknown_by_oracle
+	      << " d " << std::setw(5) << disproof_by_oracle << "\n";
+    std::cerr << "search p " << std::setw(5) << proof_by_search
+	      << " u " << std::setw(5) << unknown_by_search 
+	      << " d " << std::setw(5) << disproof_by_search << "\n";
+    std::cerr << "oracles ";
+    oracles(BLACK).showStatus();
+    std::cerr << " ";
+    oracles(WHITE).showStatus();
+    std::cerr << "\n";
+  }
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+inline
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningStateByOracle(int node_limit, NumEffectState& state, 
+		       const HashKey& key, const PathEncoding& path,
+		       Move& best_move, ProofOracleAttack<P> oracle)
+{
+  if (! oracle.isValid())
+    return false;
+
+  if (node_limit > 120)
+  {
+    if (get(P).prover.proofWin(state, key, path, oracle, best_move))
+    {
+      ++proof_by_oracle;
+      assert(state.isValidMove(best_move));
+      return true;
+    }
+  }
+  else 
+  {
+    OracleProverLight<P> prover;
+    const bool result = prover.proofWin(state, oracle, best_move);
+    simulation_node_count += prover.nodeCount();
+    if (result)
+    {
+      ++proof_by_oracle;
+      assert(state.isValidMove(best_move));
+      return true;
+    }
+  }
+  ++unknown_by_oracle;
+  return false;
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+inline
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isNotWinningStateByOracle(NumEffectState& state, 
+			  const HashKey& key, const PathEncoding& path,
+			  const DisproofOracleAttack<P>& oracle)
+{
+  if (oracle.isValid())
+  {
+    if (get(P).disprover.proofNoCheckmate(state, key, path, oracle))
+    {
+      ++disproof_by_oracle;
+      return true;
+    }
+    ++unknown_by_oracle;
+    return false;
+  }
+  return false;
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningStateByOracle(NumEffectState& state, 
+		       const HashKey& key, const PathEncoding& path,
+		       Move& best_move, unsigned short& oracle_age,
+		       int node_limit)
+{
+  assert(state.getTurn() == P);
+  const PieceStand black_stand = key.blackStand();
+  while (true)
+  {
+#ifndef NDEBUG
+    const unsigned int old_age = oracle_age;
+#endif
+    const CheckHashRecord *guide 
+      = oracles(P).oracles.findProofOracle(state, black_stand, oracle_age);
+    if (! guide)
+      break;
+    assert(old_age < oracle_age);
+    ProofOracleAttack<P> oracle(guide);
+    if (isWinningStateByOracle(node_limit, state, key, path, best_move, oracle))
+      return true;
+    if (node_limit <= 20 && oracle_age == 1)
+      break;
+  }
+  return false;
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningStateByOracleLastMove(NumEffectState& state, 
+			       const HashKey& key, const PathEncoding& path,
+			       Move& best_move, Move last_move,
+			       unsigned short& oracle_age,
+			       int node_limit)
+{
+  assert(state.getTurn() == P);
+  if ((! last_move.isNormal()) || last_move.isDrop())
+    return false;
+
+  const PieceStand black_stand = key.blackStand();
+  const CheckHashRecord *guide 
+    = oracles(P).oracles_last_move.findOracle(state, last_move, black_stand,
+					      oracle_age);
+  ProofOracleAttack<P> oracle(guide);
+  return isWinningStateByOracle(node_limit,
+				state, key, path, best_move, oracle);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningState(int node_limit, NumEffectState& state, 
+	       const HashKey& key, const PathEncoding& path,
+	       Move& best_move, AttackOracleAges& oracle_age, Move last_move)
+{
+  assert(state.getTurn() == P);
+  assert(path.turn() == P);
+#ifdef USE_ORACLE
+  if (isWinningStateByOracleLastMove<P>(state, key, path, best_move, last_move,
+					oracle_age.proof_last_move,
+					node_limit))
+    return true;
+  if (isWinningStateByOracle<P>(state, key, path, best_move,oracle_age.proof,
+				node_limit))
+    return true;
+  if (node_limit == 0)
+    return false;
+  if (node_limit > disproof_oracle_record_limit)
+  {
+    if (isNotWinningStateByOracle<P>(state, key, path, oracle_age.disproof))
+      return false;
+  }
+#endif
+  const size_t node_count_before = searcher(P).totalNodeCount();
+  const ProofDisproof proof_disproof 
+    = get(P).searcher.template hasCheckmateMove<P>
+    (state, key, path, node_limit, best_move);
+  const size_t node_count_after = searcher(P).totalNodeCount();
+  const int node_visited = node_count_after - node_count_before;
+  if (proof_disproof.isCheckmateSuccess())
+  {
+    assert(state.isValidMove(best_move));
+    ++proof_by_search;
+#ifdef USE_ORACLE
+    const CheckHashRecord *record 
+      = get(P).searcher.getTable().find(key);
+    assert(record);
+    oracles(P).oracles.addProofOracle(state, record, node_visited);
+    if (last_move.isNormal() && (! last_move.isDrop()))
+    {
+      oracles(P).oracles_last_move.addOracle(state, last_move, record);
+    }
+#endif
+    return true;
+  }
+  if (proof_disproof.isCheckmateFail())
+  {
+    ++disproof_by_search;
+#ifdef USE_ORACLE
+    if (node_visited > disproof_oracle_record_limit)
+    {
+      const CheckHashRecord *record 
+	= get(P).searcher.getTable().find(key);
+      assert(record);
+      oracles(P).oracles.addDisproofOracle(state, record, node_visited);
+    }
+#endif
+  }
+  else
+  {
+    ++unknown_by_search;
+  }
+  return false;
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+template <osl::Player P>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isLosingState(int node_limit, NumEffectState& state, 
+	      const HashKey& key, const PathEncoding& path, Move last_move)
+{
+  assert(state.getTurn() == P);
+  assert(path.turn() == P);
+  const Player attacker = PlayerTraits<P>::opponent;
+  OraclePool& oracles = this->oracles(attacker).oracles_after_attack;
+#ifdef USE_ORACLE
+  unsigned short castle_oracle_age=0; // dummy
+  const PieceStand black_stand = key.blackStand();
+  const CheckHashRecord *guide 
+    = oracles.findProofOracle(state, black_stand, castle_oracle_age);
+  ProofOracleDefense<attacker> oracle(guide);
+  if (oracle.isValid())
+  {
+    if (get(attacker).prover.proofLose(state, key,
+				       path, oracle, last_move))
+    {
+      ++proof_by_oracle;
+      return true;
+    }
+    ++unknown_by_oracle;
+  }
+#endif
+  const size_t node_count_before = searcher(P).totalNodeCount();
+  const size_t node_count_after = searcher(P).totalNodeCount();
+  const ProofDisproof proof_disproof = get(attacker).searcher.template 
+    hasEscapeMove<attacker>(state, key, path, 
+			    node_limit, last_move);
+  const int node_visited = node_count_after - node_count_before;
+  if (proof_disproof.isCheckmateSuccess())
+  {
+    ++proof_by_search;
+#ifdef USE_ORACLE
+    const CheckHashRecord *record
+      = get(attacker).searcher.getTable().find(key);
+    assert(record);
+    oracles.addProofOracle(state, record, node_visited);
+#endif
+    return true;
+  }
+  ++unknown_by_search;
+  return false;
+}
+
+
+template <class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isWinningState(int node_limit, NumEffectState& state, 
+	       const HashKey& key, const PathEncoding& path,
+	       Move& best_move, AttackOracleAges& age, Move last_move)
+{
+  if (state.getTurn() == BLACK)
+    return isWinningState<BLACK>(node_limit, state, key, path, best_move, age, last_move);
+  else
+    return isWinningState<WHITE>(node_limit, state, key, path, best_move, age, last_move);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+bool osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+isLosingState(int node_limit, NumEffectState& state, 
+	      const HashKey& key, const PathEncoding& path,
+	      Move last_move)
+{
+  if (state.getTurn() == BLACK)
+    return isLosingState<BLACK>(node_limit, state, key, path, last_move);
+  else
+    return isLosingState<WHITE>(node_limit, state, key, path, last_move);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+writeRootHistory(const RepetitionCounter& counter, const MoveStack& moves,
+		 const SimpleState& state, Player attack)
+{
+  CheckHistoryToTable::write(getTable(attack), counter, moves,
+			     state, attack);
+}
+
+template <class Table,class HEstimator,class CostEstimator>
+void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+undoWriteRootHistory(const RepetitionCounter& counter,
+		     const MoveStack&,
+		     const SimpleState&, Player attack)
+{
+#ifdef CHECKMATE_DEBUG
+  CheckHistoryToTable::undoWrite(getTable(attack), counter, attack);
+#endif
+}
+
+#endif /* _DUALCHECKMATESEARCHER_TCC */
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
