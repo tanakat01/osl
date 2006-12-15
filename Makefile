@@ -4,10 +4,10 @@ ETAGS ?= etags
 
 all : 
 	$(MAKE) -C lib
-ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
-else
-	$(MAKE) -C lib/third_party/$(TCMALLOC)
-endif
+# ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
+# else
+# 	$(MAKE) -C lib/third_party/$(TCMALLOC)
+# endif
 	$(MAKE) -C test
 	$(MAKE) -C sample
 prof : 
