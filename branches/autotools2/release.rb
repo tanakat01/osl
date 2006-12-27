@@ -14,6 +14,7 @@ def mk_configure_files
   `cd test; ./makefile_generator.rb`
   `cp /usr/share/libtool/libtool.m4 acinclude.m4`
   Dir.glob("config/*.m4") do |f|
+    next unless File.exists?(f)
     `cp /usr/share/autoconf-archive/#{File.basename(f)} config/`
   end
   `./bootstrap`
