@@ -1,13 +1,11 @@
-* How to compile
+How to compile
+==============
 
-First, you have to generate make files.
+First, generate files for autotools.
   ## makefile_generator.rb generates automake files for "./test"
-  $ cd test
-  $ ./makefile_generator.rb  
-  $ cd ..
-  $ aclocal -I config
-  $ autoconf -I config
-  $ automake -a
+  $ ./bootstrap
+
+You might as well type $ autoreconf --force --install --include=config 
 
 Then,
   $ ./configure
@@ -16,17 +14,28 @@ Then,
   $ make doxygen
   ## If you want test cases.
   $ make check
+  ## To run tests
+  $ test/testAll
+  ## Install 
   $ sodo make install
   or
   $ sudo make install --prefix=/usr
 
-** configuration options
+
+Configuration options
+=====================
 
 GPSShogi extensions:
   --enable-release[=no/yes] turn on release build [default=no]
+  --enable-smp[=no/yes]     trun on SMP support [default=yes]
 
-See $ configure --help
+Others:
+  --enable-static[=no/yes]  static links [default=yes]
+  --enable-shared[=no/yes]  dynamic links [default=yes]
 
+See also $ ./configure --help
 
+For example,
+  $ ./configure --enable-static=no --enable-shared=yes --enable-release=no --enable-smp=yes
 
 
