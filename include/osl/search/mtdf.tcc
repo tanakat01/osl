@@ -735,7 +735,9 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
       for (size_t i=first; i<last; i++)
 	lower_moves.insert(std::make_pair(shared->values[i], moves[i]));
       typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
+#ifndef __APPLE__
       assert(best != lower_moves.rend());
+#endif
       threshold = best->first - eval::delta(P);
       threshold += Eval::captureValue(newPtypeO(P,PAWN)); // 歩2枚さらに下げる
       threshold = EvalTraits<P>::max(threshold, base_t::winThreshold(alt(P)));

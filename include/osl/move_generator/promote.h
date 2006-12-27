@@ -22,6 +22,23 @@ namespace osl
       static void generateMovesPtype(const State& state, Action& action);
       static void generateMoves(const State& state, Action& action);
     };
+
+
+    /**
+     * Player で特殊化した Action でinstantiate すると無駄なので注意．
+     */
+    template<bool NoCapture>
+    struct GeneratePromote
+    {
+      template<class State,class Action>
+      static void generate(Player p, const State& state, Action& action)
+      {
+	if (p == BLACK)
+	  Promote<BLACK,State,Action,NoCapture>::generateMoves(state, action);
+	else
+	  Promote<WHITE,State,Action,NoCapture>::generateMoves(state, action);
+      }
+    };
   }
 }
 #endif /* _MOVE_GENERATOR_PROMOTE_H */

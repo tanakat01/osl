@@ -645,6 +645,25 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
     CPPUNIT_ASSERT(! moves.isMember(m82um));
     CPPUNIT_ASSERT(moves.isMember(m52gi));
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -KA * \n"
+			   "P3-FU-HI-FU-FU-FU-FU-FU-FU-FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 * +FU *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU * +FU+FU+FU+FU+FU+FU+FU\n"
+			   "P8 * +HI *  *  *  *  *  *  * \n"
+			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			   "P+00FU\n"
+			   "P-00KA\n"
+			   "+\n").getInitialState());
+    MoveVector moves;
+    QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
+    const Move m84fu(Position(8,5), Position(8,4), PAWN, PTYPE_EMPTY, false, BLACK);
+    CPPUNIT_ASSERT(moves.isMember(m84fu));
+  }
 }
 
 void QuiescenceGeneratorTest::testAttackGoldWithPawn()
