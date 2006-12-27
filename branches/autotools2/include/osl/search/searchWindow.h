@@ -46,7 +46,11 @@ namespace osl
 			     AlphaBetaWindow& w, int& val,
 			     const Recorder& recorder) 
       {
+#ifdef __APPLE__
+	int table_value=0;
+#else
 	int table_value;
+#endif
 	if (record.template hasGreaterLowerBound<P>(limit, w.alpha(), 
 						    table_value))
 	{
@@ -109,7 +113,11 @@ namespace osl
 			     int& val, const Recorder& recorder)
       {
 	const int lookUpLimit = (best_move_extension ? limit + 200 : limit);
+#ifdef __APPLE__
+	int table_value=0;
+#else
 	int table_value;
+#endif
 	if (record.template hasGreaterLowerBound<P>
 	    (lookUpLimit, w.beta(), table_value))
 	{

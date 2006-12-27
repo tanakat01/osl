@@ -9,6 +9,7 @@
 #include "osl/search/searchTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/sortCaptureMoves.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
@@ -1722,7 +1723,16 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   }
 finish:
   state.popPass();
-
+  // handle the first threat more seriously in some condition 
+  if (threat1.move == threat2.move && threat1.move.isNormal()) {
+    const Piece target = state.state().getPieceOnBoard(threat1.move.to());
+    if (isMajorBasic(target.ptype())
+	&& target.position().canPromote<O>()) {
+      assert(alt(target.owner()) == O);
+      return threat1.value;
+    }
+  }
+  // usual KFEND-like threat handling
   const int result1 = (static_value - (static_value - threat1.value)/FirstThreat);
   const int result2 = (static_value - (static_value - threat2.value)/SecondThreat);
 

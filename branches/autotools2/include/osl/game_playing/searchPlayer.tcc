@@ -139,7 +139,7 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 
 template <class Searcher>
 bool osl::game_playing::
-SearchPlayer::isReasonableMove(Searcher& searcher, Move move, int pawn_sacrifice)
+SearchPlayer::isReasonableMoveBySearch(Searcher& searcher, Move move, int pawn_sacrifice)
 {
   return searcher.isReasonableMove(move, pawn_sacrifice);
 }

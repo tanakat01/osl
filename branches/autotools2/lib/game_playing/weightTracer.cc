@@ -17,7 +17,8 @@ WeightTracer::WeightTracer(WeightedBook& b, bool v)
 
 osl::game_playing::
 WeightTracer::WeightTracer(const WeightTracer& copy)
-  : book(copy.book), state_index(copy.state_index), turn(copy.turn), 
+  : OpeningBookTracer(copy),
+    book(copy.book), state_index(copy.state_index), turn(copy.turn), 
     verbose(copy.verbose), state_stack(copy.state_stack)
 {
 }

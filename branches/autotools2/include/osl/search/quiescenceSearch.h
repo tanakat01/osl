@@ -245,20 +245,6 @@ namespace osl
       const NumEffectState& currentState() const { return state.state(); }
     };
 
-    /**
-     * 安い駒の順にsort する.
-     */
-    struct SortCaptureMoves
-    {
-      /** 取り返しを考慮する．*/
-      static void sortByTakeBack(const NumEffectState& state, 
-				 container::MoveVector& moves);
-      /** 取る駒は考えない．*/
-      static void sortByMovingPiece(container::MoveVector& moves);
-      /** 取る駒は考えない．from が一致する指手優先 */
-      static void sortBySpecifiedPiece(container::MoveVector& moves, 
-				       Position from);
-    };
   } // namespace search
   using search::QuiescenceSearch;
 } // namespace osl

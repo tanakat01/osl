@@ -43,6 +43,7 @@ namespace osl
 	  current_progress(state), defense_effect(state),
 	  minor_piece_bonus(state), cache(INVALID)
       {
+	assert(initialized());
       }
       static bool initialized() 
       { 
@@ -59,6 +60,20 @@ namespace osl
 
       /** roundup は 2^n であること */
       static const int ROUND_UP = 64;
+      /** 危険度ペナルティの16倍 */
+      static int attackBonusT16(Progress16 black, Progress16 white) 
+      {
+	return 
+	  (white.value() - black.value())
+	  * (PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4);
+      }
+      /** 守備ボーナスの16倍 */
+      static int defenseBonusT16(Progress16 black_defense, Progress16 white_defense) 
+      {
+	return
+	  (black_defense.value() - white_defense.value()) 
+	  * PtypeEvalTraits<BISHOP>::val;
+      }
       static int composeValue(int value_opening, int value_endgame, 
 			      Progress16 progress16,
 			      Progress16 black,
@@ -80,9 +95,9 @@ namespace osl
 	  + bonus * (white_progress - black_progress) * prorgress16 / 16 */
 	int result = value_opening*16 + 
 	  progress16.value() * (value_endgame-value_opening +
-				((white.value() - black.value()) * (PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4) +
-				 (black_defense.value() - white_defense.value()) *
-				 PtypeEvalTraits<BISHOP>::val) / 16);
+				(attackBonusT16(black, white) +
+				 defenseBonusT16(black_defense, white_defense))
+				/ 16);
 
 	result += minor_piece_bonus;
 	result &= ~(ROUND_UP-1);
@@ -163,6 +178,28 @@ namespace osl
 			    Progress16(0), Progress16(0), Progress16(0),
 			    Progress16(0), Progress16(0), 0);
       }
+      // for debug
+      int minorPieceValue() const { 
+	return minor_piece_bonus.value(progress16()); 
+      }
+      int openingValue() const { return opening_eval.value(); }
+      int endgameValue() const { return endgame_eval.value(); }
+
+      int attackBonus() const
+      {
+	return progress16().value()
+	  * attackBonusT16(current_progress.progress16(BLACK),
+			   current_progress.progress16(WHITE))
+	  / 16;
+      }
+      int defenseBonus() 
+      {
+	return progress16().value()
+	  * defenseBonusT16(defense_effect.progress16(BLACK),
+			    defense_effect.progress16(WHITE)) 
+	  / 16;
+      }
+
     };
 
   } // namespace eval

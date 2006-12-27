@@ -66,7 +66,7 @@ struct osl::category::analyzer::CategoryMoveVector::DetailFinder
     if (prob == expected)
       match = name;
   }
-  void notFound()
+  void notFound(const char *)
   {
   }
 };

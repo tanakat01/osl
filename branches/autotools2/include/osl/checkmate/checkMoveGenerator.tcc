@@ -75,9 +75,6 @@ CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList
       const Ptype ptype = moves[i].ptype();
       const Position to = moves[i].to();
       // 自殺手はfilter済み
-      // 本来はSafeMoveは王手のかかった状況でしか使えないはずだが，
-      // たまたま正しく動くはず
-      check_assert(SafeMove<P>::isMember(state, ptype, from, to));
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {

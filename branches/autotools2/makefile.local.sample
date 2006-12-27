@@ -1,5 +1,6 @@
-# boost libboost_xxx-gcc-mt がインストールされている場合
-BOOST_POSTFIX = -gcc-mt
+# boost libboost_xxx-gcc がインストールされている場合
+BOOST_POSTFIX = -gcc
+BOOST_POSTFIX_MT = -gcc-mt
 
 # gdb debug 中以外はおすすめ (testの実行が速い)
 CXXOPTFLAGS += -O
@@ -45,3 +46,12 @@ LOADLIBES =
 RELEASE_CXX_OPTFLAGS = -O3 -funroll-loops  -funswitch-loops -fpeel-loops \
 --param large-function-growth=48000 \
 --param inline-unit-growth=8000 --param max-inline-insns-single=16000
+
+# for MacOSX 64bit
+INCLUDES += -I/usr/local/include/boost-1_33_1 -I/sw/include
+CXXOPTFLAGS += -m64 -O2 
+CPUOPTION = -D__WORDSIZE=64 -DNEED_EXTRA_TEMPLATE_INSTANTIATION  -DOSL_SMP -DOSL_NCPUS=2
+LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib 
+LDFLAGS += -m64 -L/usr/local/lib64 -L/sw/lib
+RELEASE_CXX_OPTFLAGS = -O3 -m64 -funroll-loops  -funswitch-loops -fpeel-loops
+WARN_INLINE = 

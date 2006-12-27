@@ -50,7 +50,7 @@ PlainMtdfPlayer::isReasonableMove(const GameState& gs,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
   setUpTable(gs, 0);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
-  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+  return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -94,7 +94,7 @@ ProgressMtdfPlayer::isReasonableMove(const GameState& gs,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
   setUpTable(gs, 0);
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
-  return SearchPlayer::isReasonableMove(searcher, move, pawn_sacrifice);
+  return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 
 /* ------------------------------------------------------------------------- */
