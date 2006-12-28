@@ -6,7 +6,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
-#include "osl/ntesuki/enhancements.h"
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
 

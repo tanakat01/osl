@@ -121,10 +121,8 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o 
 NTESUKI_OBJS = ntesukiRecord.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
-	ntesukiTable.o ntesukiCheckmateReason.o ntesukiSearcher.o ntesukiSimulationSearcher.o \
+	ntesukiTable.o ntesukiSearcher.o ntesukiSimulationSearcher.o \
 	oracleProverLight.o
-#	dumpProofTree.o dumpDisproofTree.o \
-#	 idNtesukiSearcher.o
 
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \

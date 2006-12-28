@@ -9,7 +9,6 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/pathEncoding.h"
-#include "enhancements.h"
 #include <iosfwd>
 
 namespace osl
@@ -36,7 +35,7 @@ namespace osl
       /**
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
-      static const unsigned int SIZE = NTESUKI_LIMIT;
+      static const unsigned int SIZE = 2;
       enum IWScheme { no_iw = 0,
 		      strict_iw = 1,
 		      pn_iw = 2 };

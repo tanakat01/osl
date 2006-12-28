@@ -88,7 +88,6 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	analyzer/proofTreeDepth.t.o 
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o \
-	ntesukiCheckmateReason.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o \
 	oracleProverLight.t.o proofDisproofPieces.t.o
 #idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 

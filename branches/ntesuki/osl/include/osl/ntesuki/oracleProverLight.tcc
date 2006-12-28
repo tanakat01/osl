@@ -9,7 +9,6 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
-#include "enhancements.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -215,9 +214,9 @@ defense(const NtesukiRecord* record_orig,
        move_it != moves.end(); move_it++)
   {
     NtesukiMove& move = *move_it;
-#ifdef NO_CHECK_DEFENSE
-    if (move.isCheck() && pass_left > 0) continue;
-#endif
+    if (isscheme != NtesukiRecord::normal_is &&
+	isscheme != NtesukiRecord::delay_is &&
+	move.isCheck() && pass_left > 0) continue;
 
     ntesuki_assert(move.isPass() || move.isNormal());
 

@@ -482,7 +482,7 @@ startFromAttackProof(NtesukiRecord* record,
 
 #ifdef USE_LIGHT
   TRY_DFPN;
-  OracleProverLight light(state, mg, path, table);
+  OracleProverLight light(state, mg, path, table,isscheme);
   if (light.startFromAttack<P>(record, record_orig, pass_left))
   {
     ++proof_success_count;
@@ -547,7 +547,7 @@ startFromDefenseProof(NtesukiRecord* record,
   ++proof_count;
 
 #ifdef USE_LIGHT
-  OracleProverLight light(state, mg, path, table);
+  OracleProverLight light(state, mg, path, table, isscheme);
   TRY_DFPN;
   if (light.startFromDefense<P>(record, record_orig, pass_left))
   {

@@ -10,7 +10,6 @@
 #include "osl/move_classifier/check.h"
 #include "osl/move_generator/escape.h"
 #include "osl/apply_move/applyMoveWithPath.h"
-#include "enhancements.h"
 
 #ifndef NDEBUG
 #define RETURN \

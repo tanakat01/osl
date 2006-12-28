@@ -47,9 +47,10 @@ NtesukiRecord(signed short distance,
 
   std::fill(propagated_oracle_black.begin(), propagated_oracle_black.end(), false);
   std::fill(propagated_oracle_white.begin(), propagated_oracle_white.end(), false);
-#ifdef USE_DOMINANCE
-  lookup_same_board_list();
-#endif
+  if (use_dominance)
+  {
+    lookup_same_board_list();
+  }
 }
 
 void

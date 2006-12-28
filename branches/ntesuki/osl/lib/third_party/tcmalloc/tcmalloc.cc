@@ -211,12 +211,12 @@ static inline size_t ByteSizeForClass(size_t cl) {
 // Initialize the mapping arrays
 static void InitSizeClasses() {
   // Special initialization for small sizes
-  for (int lg = 0; lg < kAlignShift; lg++) {
+  for (unsigned int lg = 0; lg < kAlignShift; lg++) {
     size_base[lg] = 1;
     size_shift[lg] = kAlignShift;
   }
 
-  int next_class = 1;
+  unsigned int next_class = 1;
   int alignshift = kAlignShift;
   int last_lg = -1;
   for (size_t size = kAlignment; size <= kMaxSize; size += (1 << alignshift)) {
@@ -261,7 +261,7 @@ static void InitSizeClasses() {
 
   // Double-check sizes just to be safe
   for (size_t size = 0; size <= kMaxSize; size++) {
-    const int sc = SizeClass(size);
+    const unsigned int sc = SizeClass(size);
     if (sc == 0) {
       MESSAGE("Bad size class %d for %" PRIuS "\n", sc, size);
       abort();

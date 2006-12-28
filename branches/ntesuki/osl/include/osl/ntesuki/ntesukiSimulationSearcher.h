@@ -5,7 +5,6 @@
 #include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "ntesukiExceptions.h"
-#include "enhancements.h"
 
 typedef osl::state::NumEffectState state_t;
 
@@ -107,7 +106,7 @@ namespace osl
 				NtesukiMoveGenerator *mg,
 				PathEncoding& path,
 				NtesukiTable& table,
-				NtesukiRecord::ISScheme ischeme,
+				NtesukiRecord::ISScheme isscheme,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
