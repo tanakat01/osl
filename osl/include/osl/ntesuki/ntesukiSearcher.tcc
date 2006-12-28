@@ -318,16 +318,6 @@ attack(NtesukiRecord* record,
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
   ++node_count;
-  if (node_count > read_node_limit - 100)
-  {
-    std::cerr << "A d=" << distance
-	      << " p=" << P
-	      << " l=" << pass_left
-	      << "\n"
-	      << proof_limit << "/" << disproof_limit << "\n"
-	      << *record
-	      << "\n";
-  }
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
   const bool under_attack = EffectUtil::isKingInCheck(P, state);
 
@@ -342,6 +332,22 @@ attack(NtesukiRecord* record,
 
   ntesuki_assert(proof_limit > 0);
   ntesuki_assert(disproof_limit > 0);
+  
+  /* Check if win by fixed searcher */
+  if (record->setUpNode<P>())
+  {
+    const NtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
+    if (result_cur.isCheckmateSuccess())
+    {
+      /* By fixed searcher */
+      ++immediate_win;
+      RETURN (result_cur);
+    }
+    else if (result_cur.isCheckmateFail() && pass_left == 0)
+    {
+      RETURN (result_cur);
+    }
+  }
 
   /* n が少ないときの結果を参照
    */
@@ -433,7 +439,7 @@ attack(NtesukiRecord* record,
   /* 攻め手の生成
    */
   TRY_DFPN;
-  record->setUpNode<P>(moves, true, last_move);
+  record->generateMoves<P>(moves, last_move);
   CATCH_DFPN;
 
   /* collect statistic information */
@@ -444,18 +450,6 @@ attack(NtesukiRecord* record,
   }
   attack_node_moves_count += moves.size();
 
-  const NtesukiResult result_imm = record->getValueWithPath<attacker>(pass_left, path);
-  if (result_imm.isCheckmateSuccess())
-  {
-    /* By fixed searcher */
-    ++immediate_win;
-    RETURN(result_imm);
-  }
-  else if (result_imm.isCheckmateFail() && pass_left == 0)
-  {
-    RETURN(result_imm);
-  }
-  
   /* 攻め手がなくなる→失敗 */
   if (moves.empty())
   {
@@ -967,16 +961,6 @@ defense(NtesukiRecord* record,
   ntesuki_assert(!EffectUtil::isKingInCheck(attacker, state));
 
   ++node_count;
-  if (node_count > read_node_limit - 100)
-  {
-    std::cerr << "D d=" << distance
-	      << " p=" << P
-	      << " l=" << pass_left
-	      << "\n"
-	      << proof_limit << "/" << disproof_limit << "\n"
-	      << *record
-	      << "\n";
-  }
   RETURN_ON_STOP ProofDisproof::NoCheckmate();
 
   ntesuki_assert(record);
@@ -987,15 +971,27 @@ defense(NtesukiRecord* record,
   record->distance = distance < record->distance ?
     distance : record->distance;
 
+  /* Check if win by fixed searcher */
+  if (record->setUpNode<P>())
+  {
+    const NtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
+    if (result_cur.isCheckmateFail())
+    {
+      /* By fixed searcher */
+      ++immediate_lose;
+      RETURN (result_cur);
+    }
+    else if (result_cur.isFinal())
+    {
+      RETURN (result_cur);
+    }
+  }
+
   if (psscheme && pass_left > 0)
   {
     const NtesukiResult result_defender =
       record->getValueWithPath<defender>(pass_left - 1, path);
 
-    if (node_count > read_node_limit - 100)
-    {
-      std::cerr << "dd " << result_defender << "\n";
-    }
     if (!result_defender.isFinal() &&
 	result_defender.proof() + NtesukiRecord::inversion_cost < disproof_limit &&
 	result_defender.disproof() < proof_limit)
@@ -1034,8 +1030,17 @@ defense(NtesukiRecord* record,
   NtesukiMoveList moves;
 
   TRY_DFPN;
-  record->setUpNode<P>(moves, true, last_move);
+  record->generateMoves<P>(moves, last_move);
   CATCH_DFPN;
+
+  if (moves.empty())
+  {
+    TRY_DFPN;
+    record->setResult<attacker>(0, ProofDisproof::NoEscape(),
+				NtesukiMove::INVALID(), false);
+    CATCH_DFPN;
+    RETURN (ProofDisproof::NoEscape());
+  }
 
   /* collect statistic information */
   ++defense_node_count;
@@ -1044,29 +1049,6 @@ defense(NtesukiRecord* record,
     ++defense_node_under_attack_count;
   }
   defense_node_moves_count += moves.size();
-
-  /* Check if win by fixed searcher */
-  {
-    const NtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
-    if (result_cur.isCheckmateFail())
-    {
-      /* By fixed searcher */
-      ++immediate_lose;
-      RETURN (result_cur);
-    }
-    else if (result_cur.isFinal())
-    {
-      RETURN (result_cur);
-    }
-    else if (moves.empty())
-    {
-      TRY_DFPN;
-      record->setResult<attacker>(0, ProofDisproof::NoEscape(),
-				  NtesukiMove::INVALID(), false);
-      CATCH_DFPN;
-      RETURN (ProofDisproof::NoEscape());
-    }
-  }
 
   ntesuki_assert(!moves.empty());
   ntesuki_assert(record->getValueWithPath<attacker>(pass_left, path).isUnknown());

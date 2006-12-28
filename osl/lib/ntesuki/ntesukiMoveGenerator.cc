@@ -59,50 +59,6 @@ namespace osl
 #endif
     }
 
-#if 0
-    template <Player P>
-    static
-    void
-    getCheckMoves (const NumEffectState& state, MoveVector& moves)
-    {
-      using namespace move_classifier;
-
-      const Position targetKing
-	= state.getKingPosition<PlayerTraits<P>::opponent>();
-
-      move_action::Store store(moves);
-      move_action::SafeFilter<P, state::NumEffectState, move_action::Store> store_safe(state, store);
-      move_generator::AddEffect<P, true>::generate(state, targetKing, store_safe);
-    }
-
-    template <Player P>
-    struct CaptureHelper
-    {
-      CaptureHelper(const NumEffectState& state,
-                    move_action::Store& action)
-        : state(state), action(action)
-      {
-      }
-
-      void operator()(Piece p)
-      {
-        move_generator::Capture<P>::generate(state, p.position(), action);
-      }
-    private:
-      const NumEffectState& state;
-      move_action::Store& action;
-    };
-
-    template <Player P, Ptype T>
-    static
-    void
-    capture(const NumEffectState& state, move_action::Store action)
-    {
-      CaptureHelper<P> captureHelper(state, action);
-      state.forEachOnBoard<PlayerTraits<P>::opponent, T, CaptureHelper<P> >(captureHelper);
-    }
-
-#endif
     /* NtesukiMoveGenerator
      */
     NtesukiMoveGenerator::NtesukiMoveGenerator(bool verbose)
@@ -158,74 +114,6 @@ namespace osl
 
       if (!EffectUtil::isKingInCheck(P, state))
 	moves.push_front(NtesukiMove(Move::PASS(P)));
-#if 0
-      //if under attack, all moves are treated as attack move
-      if (EffectUtil::isKingInCheck(P, state))
-      {
-	for (NtesukiMoveList::iterator move_it = moves.begin();
-	     move_it != moves.end(); move_it++)
-	  move_it->setAttack();
-	return;
-      }
-
-      const Position opKingPosition =
-	state.getKingPosition (alt(state.getTurn()));
-
-      for (NtesukiMoveList::iterator move_it = moves.begin();
-	   move_it != moves.end(); move_it++)
-      {
-	const Move m = move_it->getMove();
-	if (move_it->isCheck())
-	{
-	  move_it->setAttack();
-	  continue;
-	}
-	
-#if 1
-	//Nagai's attack move in his PhD thesis
-	if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(),
-					  opKingPosition))
-	{
-	  move_it->setAttack();
-	}
-	else
-	{
-	  Ptype c_ptype = m.capturePtype();
-	  if (c_ptype != PTYPE_EMPTY &&
-	      c_ptype != PPAWN && c_ptype != PAWN && 
-	      c_ptype != PLANCE && c_ptype != LANCE
-	      )
-	  {
-	    move_it->setAttack();
-	  }
-	}
-#else
-	const Position from = m.from();
-	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
-					  opKingPosition))
-	{
-	  move_it->setAttack();
-	}
-	else if (hasEffectByBigPieces (state, state.getTurn(), from))
-	{
-	  move_it->setAttack();
-	}
-	else
-	{
-	  const Position to = m.to();
-	  const Piece atTo = state.getPieceOnBoard (to);
-	    
-	  if ((atTo.isPiece())
-	      && (atTo.owner() == alt (state.getTurn ())))
-	  {
-	    move_it->setAttack();
-	  }
-	}
-#endif
-      }//for each move in all_moves
-      //add pass here
-      moves.push_front(NtesukiMove(Move::PASS(P)));
-#endif
 
     }//generate
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
