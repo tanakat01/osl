@@ -158,41 +158,47 @@ setUpNode()
       setNtesuki<O>(i);
     }
 
-    /* 深さ固定 checkmate searcher を呼び出す */
-    FixedDepthSearcher fixed_searcher(*state);
-    PieceStand proof_pieces;
-    //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
-    // the last move
-    const NtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
-								       fixed_search_depth,
-								       proof_pieces);
-    if (result_fixed.isCheckmateSuccess())
+    if (!values<O>()[0].isFinal())
     {
-      TRY_DFPN;
-      setResult<O>(0, result_fixed,
-		   NtesukiMove::INVALID(), false, &proof_pieces);
-      CATCH_DFPN;
-
-      return true;
-    }
-    else if (result_fixed.isCheckmateFail())
-    {
-      PieceStand disproof_pieces = getPieceStand<P>();
-      TRY_DFPN;
-      setResult<O>(0, result_fixed,
-		   NtesukiMove::INVALID(), false, &disproof_pieces);
-      CATCH_DFPN;
-      
-      return true;
-    }
-    else
-    {
-      TRY_DFPN;
-      setResult<O>(0, result_fixed,
-		   NtesukiMove::INVALID(), false);
-      setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
-		   NtesukiMove::INVALID(), false);
-      CATCH_DFPN;
+      /* 深さ固定 checkmate searcher を呼び出す */
+      FixedDepthSearcher fixed_searcher(*state);
+      PieceStand proof_pieces;
+      //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
+      // the last move
+      const NtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
+									 fixed_search_depth,
+									 proof_pieces);
+      if (result_fixed.isCheckmateSuccess())
+      {
+	TRY_DFPN;
+	setResult<O>(0, result_fixed,
+		     NtesukiMove::INVALID(), false, &proof_pieces);
+	CATCH_DFPN;
+	
+	return true;
+      }
+      else if (result_fixed.isCheckmateFail())
+      {
+	PieceStand disproof_pieces = getPieceStand<P>();
+	TRY_DFPN;
+	setResult<O>(0, result_fixed,
+		     NtesukiMove::INVALID(), false, &disproof_pieces);
+	CATCH_DFPN;
+	
+	return true;
+      }
+      else
+      {
+	TRY_DFPN;
+	setResult<O>(0, result_fixed,
+		     NtesukiMove::INVALID(), false);
+	if (!values<O>()[1].isFinal())
+	{
+	  setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
+		       NtesukiMove::INVALID(), false);
+	}
+	CATCH_DFPN;
+      }
     }
   }
   /* 相手から王手がかかっていない */
@@ -204,44 +210,50 @@ setUpNode()
      */
     values<O>()[0] = ProofDisproof::NoCheckmate();
 
-    /* 深さ固定 checkmate searcher を呼び出す */
-    FixedDepthSearcher fixed_searcher(*state);
-    PieceStand proof_pieces;
-    Move check_move;
-    
-    const NtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
-									  check_move,
-									  proof_pieces);
-    if (result_fixed.isCheckmateSuccess())
+    if (!values<P>()[0].isFinal())
     {
-      NtesukiMove best_move(check_move);
-      best_move.setCheck();
-      best_move.setImmediateCheckmate<P>();
+      /* 深さ固定 checkmate searcher を呼び出す */
+      FixedDepthSearcher fixed_searcher(*state);
+      PieceStand proof_pieces;
+      Move check_move;
       
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   best_move, false, &proof_pieces);
-      CATCH_DFPN;            
-      return true;
-    }
-    else if (result_fixed.isCheckmateFail())
-    {
-      PieceStand disproof_pieces = getPieceStand<O>();
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   NtesukiMove::INVALID(), false, &disproof_pieces);
-      CATCH_DFPN;
-
-      return true;
-    }
-    else
-    {
-      TRY_DFPN;
-      setResult<P>(0, result_fixed,
-		   NtesukiMove::INVALID(), false);
-      setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
-		   NtesukiMove::INVALID(), false);
-      CATCH_DFPN;
+      const NtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
+									    check_move,
+									    proof_pieces);
+      if (result_fixed.isCheckmateSuccess())
+      {
+	NtesukiMove best_move(check_move);
+	best_move.setCheck();
+	best_move.setImmediateCheckmate<P>();
+	
+	TRY_DFPN;
+	setResult<P>(0, result_fixed,
+		     best_move, false, &proof_pieces);
+	CATCH_DFPN;            
+	return true;
+      }
+      else if (result_fixed.isCheckmateFail())
+      {
+	PieceStand disproof_pieces = getPieceStand<O>();
+	TRY_DFPN;
+	setResult<P>(0, result_fixed,
+		     NtesukiMove::INVALID(), false, &disproof_pieces);
+	CATCH_DFPN;
+	
+	return true;
+      }
+      else
+      {
+	TRY_DFPN;
+	setResult<P>(0, result_fixed,
+		     NtesukiMove::INVALID(), false);
+	if (!values<P>()[1].isFinal())
+	{
+	  setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
+		       NtesukiMove::INVALID(), false);
+	}
+	CATCH_DFPN;
+      }
     }
   }
   return false;
@@ -692,8 +704,6 @@ setResult(int i,			//i tesuki
    * as this is a result of a loop gaining/losing pieces
    */
   ntesuki_assert(!values<P>()[i].isFinal());
-  if (values<P>()[i].isFinal()) return;
-
   ntesuki_assert(best_move<P>()[i].isInvalid());
 
   by_simulation = bs;
