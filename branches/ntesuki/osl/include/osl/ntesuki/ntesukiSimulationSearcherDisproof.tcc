@@ -122,19 +122,14 @@ attackForDisproof(NtesukiRecord* record,
 
   record->distance =
     (distance < record->distance) ? distance : record->distance;
-
-  /* 攻め手の生成
-   */
-  NtesukiMoveList moves;
-
-  TRY_DFPN;
-  record->setUpNode<P>(moves, true, last_move);
-  CATCH_DFPN;
-  result = record->getValueWithPath<attacker>(pass_left, path);
-  if (result.isFinal())
+  if (record->setUpNode<P>())
   {
-    /* result by fixed depth searcher */
-    RETURN;
+    result = record->getValueWithPath<attacker>(pass_left, path);
+    if (result.isFinal())
+    {
+      /* result by fixed depth searcher */
+      RETURN;
+    }
   }
 
   /* n が少ないときの結果を確定 */
@@ -153,6 +148,11 @@ attackForDisproof(NtesukiRecord* record,
     }
     ntesuki_assert(result.isCheckmateFail());
   }
+
+  /* 攻め手の生成
+   */
+  NtesukiMoveList moves;
+  record->generateMoves<P>(moves, last_move);
 
   /* 攻める手の実行
    */
@@ -273,6 +273,16 @@ defenseForDisproof(NtesukiRecord* record,
 
   record->distance =
     (distance < record->distance) ? distance : record->distance;
+
+  if (record->setUpNode<P>())
+  {
+    result = record->getValueWithPath<attacker>(pass_left, path);
+    if (result.isFinal())
+    {
+      /* result by fixed depth searcher */
+      RETURN;
+    }
+  }
 
 #ifndef NDEBUG
   /* 攻撃側に王手がかかっていないか調べる */

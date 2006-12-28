@@ -15,8 +15,8 @@
 class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(NtesukiSearcherTest);
   CPPUNIT_TEST(test0tesuki0);
+  CPPUNIT_TEST(test0tesuki0op);
   CPPUNIT_TEST(test1tesuki0);
-
   CPPUNIT_TEST(testKatagyoku0);
   CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(testRecognizeAttackBack0);
@@ -38,6 +38,7 @@ class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE_END();
 public:
   void test0tesuki0();
+  void test0tesuki0op();
   void test0tesuki1();
   void test1tesuki0();
   void test2tesuki0();
@@ -83,6 +84,35 @@ void NtesukiSearcherTest::test0tesuki0()
     "P+00KI\n"
     "P-00AL\n"
     "+\n").getInitialState();
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NumEffectState nState(state);
+  NtesukiSearcher searcher(nState, gam.get(),  TABLE_LIMIT, &stop_flag, !isShortTest, 1);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+}
+
+void NtesukiSearcherTest::test0tesuki0op()
+{
+  SimpleState state=CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  *  * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  * -FU *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  * +OU *  *  *  *  *  * \n"
+    "P+00FU00FU00FU00FU00FU00FU00FU00FU\n"
+    "P+00FU00FU00FU00FU00FU00FU00FU00FU\n"
+    "P+00FU\n"
+    "P+00KY00KY00KY00KY00KE00KE00KE00KE\n"
+    "P+00GI00GI00GI00GI00KI00KI00KI\n"
+    "P+00KA00KA00HI00HI\n"
+    "P-00KI\n"
+    "-\n").getInitialState();
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
   NumEffectState nState(state);

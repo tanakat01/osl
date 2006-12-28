@@ -239,10 +239,12 @@ namespace osl
 	return !loop_path_list<P>()[pass_left].empty();
       }
 
+      template <Player P> bool
+      setUpNode();
+
       template <Player P> void
-      setUpNode(NtesukiMoveList& moves,
-		bool generate_move = true,
-		const Move last_move = Move::INVALID());
+      generateMoves(NtesukiMoveList& moves,
+		     const Move last_move = Move::INVALID());
 
 
       bool operator==(const NtesukiRecord& record)

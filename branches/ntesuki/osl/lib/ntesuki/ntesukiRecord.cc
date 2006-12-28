@@ -27,9 +27,9 @@ osl::ntesuki::NtesukiRecord::mg = NULL;
  */
 osl::ntesuki::NtesukiRecord::
 NtesukiRecord(signed short distance,
-		const HashKey& key,
-		const PieceStand& white_stand,
-		RecordList* same_board_list)
+	      const HashKey& key,
+	      const PieceStand& white_stand,
+	      RecordList* same_board_list)
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
      visited(false), by_simulation(false),
@@ -187,16 +187,22 @@ namespace osl
 		     const PieceStand* ps);
 
     template
-    void NtesukiRecord::
-    setUpNode<BLACK>(NtesukiMoveList& moves,
-		     bool generate_move,
-		     const Move last_move);
+    bool NtesukiRecord::
+    setUpNode<BLACK>();
+
+    template
+    bool NtesukiRecord::
+    setUpNode<WHITE>();
 
     template
     void NtesukiRecord::
-    setUpNode<WHITE>(NtesukiMoveList& moves,
-		     bool generate_move,
-		     const Move last_move);
+    generateMoves<BLACK>(NtesukiMoveList& moves,
+			 const Move last_move);
+
+    template
+    void NtesukiRecord::
+    generateMoves<WHITE>(NtesukiMoveList& moves,
+			 const Move last_move);
 
     template
     bool NtesukiRecord::
@@ -301,8 +307,8 @@ namespace osl
       os << "player:\t"  << record.key.turn() << "\n"
 	 << "visited:\t"  << record.isVisited() << "\n"
 	 << "distance:\t"  << record.distance << "\n"
-	 << record.key << "\n"
-	 << record.black_stand << "\n"
+	 << record.key << "\nBS"
+	 << record.black_stand << "\nWS"
 	 << record.white_stand << "\n";
 
 

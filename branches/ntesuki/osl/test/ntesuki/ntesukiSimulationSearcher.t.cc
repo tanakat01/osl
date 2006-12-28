@@ -54,8 +54,12 @@ static void compare_simulation(SimpleState& sstate_orig,
 			   100000, &stop_flag, !isShortTest, ntesuki_correct + 1);
   NtesukiTable& table = searcher.getTable();
 
-  const int ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  int ntesuki_num = 0;
+  TRY_DFPN;
+  ntesuki_num = searcher.searchSlow(state_orig.getTurn());
+  CATCH_DFPN;
   CPPUNIT_ASSERT_EQUAL(ntesuki_correct,ntesuki_num);
+
   const NtesukiRecord* record_orig = table.allocate(HashKey::calcHash(state_orig),
 						      PieceStand(WHITE, state_orig), 0);
   
@@ -65,9 +69,12 @@ static void compare_simulation(SimpleState& sstate_orig,
 				      table, osl::ntesuki::NtesukiRecord::no_is,
 				      !isShortTest);
   NtesukiRecord* record = table.allocate(HashKey::calcHash(state),
-					   PieceStand(WHITE, state), 0);
+					 PieceStand(WHITE, state), 0);
+  NtesukiRecord::state = &state;
+  TRY_DFPN;
   bool result = simulator.startFromAttackProof<BLACK>(record, record_orig, ntesuki_num, 0, Move::INVALID());
   CPPUNIT_ASSERT(correct == result);
+  CATCH_DFPN;
 }
 
 void NtesukiSimulationSearcherTest::
