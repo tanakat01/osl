@@ -122,6 +122,9 @@ fi
 LIBS="-l$BOOST_FILESYSTEM_LIB $LIBS"
  
 
+# 2006.12.05 should be required
+AC_SUBST([CUSTOM_FLAGS])
+
 # Checks for header files.
 AC_HEADER_STDC
 AC_CHECK_HEADERS([fcntl.h inttypes.h stddef.h stdint.h stdlib.h string.h sys/time.h unistd.h])
