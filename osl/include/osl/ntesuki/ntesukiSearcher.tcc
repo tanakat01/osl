@@ -339,6 +339,7 @@ attack(NtesukiRecord* record,
   ntesuki_assert(disproof_limit > 0);
   
   /* Check if win by fixed searcher */
+  TRY_DFPN;
   if (record->setUpNode<P>())
   {
     const NtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
@@ -353,6 +354,7 @@ attack(NtesukiRecord* record,
       RETURN (result_cur);
     }
   }
+  CATCH_DFPN;
 
   /* n が少ないときの結果を参照
    */
@@ -969,6 +971,7 @@ defense(NtesukiRecord* record,
     distance : record->distance;
 
   /* Check if win by fixed searcher */
+  TRY_DFPN;
   if (record->setUpNode<P>())
   {
     const NtesukiResult result_cur = record->getValueWithPath<attacker>(pass_left, path);
@@ -983,6 +986,7 @@ defense(NtesukiRecord* record,
       RETURN (result_cur);
     }
   }
+  CATCH_DFPN;
 
   if (psscheme && pass_left > 0)
   {
