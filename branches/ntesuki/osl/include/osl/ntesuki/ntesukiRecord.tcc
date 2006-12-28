@@ -379,7 +379,6 @@ calcProofPiecesAnd(int pass_left)
 
     if (!record_child)
     {
-      std::cerr << "\n" << *state << move << "\n";
       ntesuki_assert(move.isCheck() ||
 		     (0 == pass_left &&
 		      (!move.isCheck() || move.isNoPromote())));
