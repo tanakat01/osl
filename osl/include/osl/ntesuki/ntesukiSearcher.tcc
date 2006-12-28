@@ -6,10 +6,15 @@
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
-#include "enhancements.h"
 
 using namespace osl;
 using namespace osl::ntesuki;
+
+/* 409600 nodes at root node for MTDF
+ * (/ 40960 8) => 5120
+ *  cf. 1600 for brinkmate searcher
+ */
+const int READ_ATTACK_BACK_LIMIT = 5120;
 
 #ifndef NDEBUG
 #define RETURN(val) \
@@ -489,10 +494,9 @@ attack(NtesukiRecord* record,
     bool pawn_checkmate = false;
     unsigned short min_old_child_age = SHRT_MAX;
 
-#ifdef KISHIMOTO_STEP_COST
     int average_cost = 0;
     int average_cost_count = 0;
-#endif
+
     /* 手を選ぶ
      */
     for (NtesukiMoveList::iterator move_it = moves.begin();
@@ -518,11 +522,8 @@ attack(NtesukiRecord* record,
 	disproof = 1;
       }
 
-
-#ifdef KISHIMOTO_STEP_COST
       average_cost += proof;
       average_cost_count++;
-#endif
 
       NtesukiRecord *record_child = table.findWithMove(record, move);
       if (record_child)
@@ -720,12 +721,8 @@ attack(NtesukiRecord* record,
 
     /* 手を試す
      */
-#ifdef KISHIMOTO_STEP_COST
     average_cost /= average_cost_count;
-    const int step_cost = std::max(average_cost, NTESUKI_READ_ONE_MOVE);
-#else
-    const int step_cost = NTESUKI_READ_ONE_MOVE;
-#endif
+    const int step_cost = std::max(average_cost, 1);
     proof_child = std::min(proof_limit, proof_child2 + step_cost);
     ntesuki_assert(disproof_limit > sum_disproof);// disproof_child
     disproof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
@@ -1142,10 +1139,10 @@ defense(NtesukiRecord* record,
     NtesukiMove *best_move = NULL;
 
     unsigned short min_old_child_age = SHRT_MAX;
-#ifdef KISHIMOTO_STEP_COST
+
     int average_cost = 0;
     int average_cost_count = 0;
-#endif
+
 
     /* 手を選ぶ
      */
@@ -1264,10 +1261,8 @@ defense(NtesukiRecord* record,
 
       /* Proof Disproof の調整はここで */
 
-#ifdef KISHIMOTO_STEP_COST
       average_cost += disproof;
       average_cost_count++;
-#endif
 
       if (!use_old)
       {
@@ -1442,12 +1437,8 @@ defense(NtesukiRecord* record,
     ntesuki_assert(proof_limit > sum_proof);// disproof_child
     proof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT, 
 				    proof_limit, proof_child) - sum_proof;
-#ifdef KISHIMOTO_STEP_COST
     average_cost /= average_cost_count;
-    const int step_cost = std::max(average_cost, NTESUKI_READ_ONE_MOVE);
-#else
-    const int step_cost = NTESUKI_READ_ONE_MOVE;
-#endif
+    const int step_cost = std::max(average_cost, 1);
     disproof_child = std::min(disproof_limit, disproof_child2 + step_cost);
 
     /* 手を試す
@@ -1457,7 +1448,7 @@ defense(NtesukiRecord* record,
     NtesukiRecord *record_child =
       table.allocateWithMove(record, distance + 1, *best_move);
     const PathEncoding path_child(path, best_move->getMove());
-    ntesuki_assert(pass_left_child >= 0 && pass_left_child < NTESUKI_LIMIT);
+    ntesuki_assert(pass_left_child >= 0);
     NtesukiResult result_child = record_child->getValueWithPath<attacker>(pass_left_child,
 									    path_child);
     if (!result_child.isFinal())

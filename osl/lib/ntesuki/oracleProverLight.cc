@@ -8,7 +8,8 @@ osl::ntesuki::OracleProverLight::
 OracleProverLight(state_t& s,
 		  gen_t *g,
 		  PathEncoding p,
-		  table_t& t);
+		  table_t& t,
+		  NtesukiRecord::ISScheme ischeme);
 
 template bool osl::ntesuki::OracleProverLight::
 startFromAttack<BLACK>(NtesukiRecord *record,

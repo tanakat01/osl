@@ -8,7 +8,6 @@
 #include "osl/hash/hashKey.h"
 #include "osl/player.h"
 #include "osl/pathEncoding.h"
-#include "enhancements.h"
 
 namespace osl
 {
@@ -25,6 +24,7 @@ namespace osl
       gen_t *mg;
       PathEncoding path;
       table_t& table;
+      NtesukiRecord::ISScheme isscheme;
 
       template<class Searcher, Player P> class AttackHelper;
       template<class Searcher, Player P> class DefenseHelper;
@@ -33,8 +33,9 @@ namespace osl
       explicit OracleProverLight(state_t& s,
 				 gen_t *g,
 				 PathEncoding p,
-				 table_t& t)
-	: state(s), mg(g), path(p), table(t)
+				 table_t& t,
+				 NtesukiRecord::ISScheme isscheme = NtesukiRecord::no_is)
+	: state(s), mg(g), path(p), table(t), isscheme(isscheme)
       {
       }
       

@@ -10,7 +10,6 @@
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
-//#include "osl/ntesuki/attackBackOraclePool.h"
 
 #include <osl/stl/vector.h>
 
