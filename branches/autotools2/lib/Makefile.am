@@ -1,27 +1,41 @@
 AM_CXXFLAGS     = $(CUSTOM_FLAGS)
 
-lib_LTLIBRARIES = libosl_tcmalloc.la libosl.la 
+# The libraries (.so's) you want to install
+# We'll add to this later, on a library-by-library basis
+lib_LTLIBRARIES =
 
-libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 -DNDEBUG $(AM_CXXFLAGS)
-libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
-                              third_party/tcmalloc-0.8/malloc_extension.cc \
-                              third_party/tcmalloc-0.8/maybe_threads.cc \
-                              third_party/tcmalloc-0.8/maybe_threads.h \
-                              third_party/tcmalloc-0.8/system-alloc.cc \
-                              third_party/tcmalloc-0.8/pagemap.h \
+#################################################
+# libosl_tcmalloc.la
+#
+
+lib_LTLIBRARIES += libosl_tcmalloc.la
+libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 \
+							  $(AM_CXXFLAGS) -DHAVE_CONFIG_H -D_THREAD_SAFE \
+							  -Wno-sign-compare
+libosl_tcmalloc_INCLUDES    = third_party/tcmalloc-0.8/maybe_threads.h \
+							  third_party/tcmalloc-0.8/pagemap.h \
                               third_party/tcmalloc-0.8/system-alloc.h \
                               third_party/tcmalloc-0.8/internal_spinlock.h \
-                              third_party/tcmalloc-0.8/internal_logging.cc \
                               third_party/tcmalloc-0.8/internal_logging.h \
                               third_party/tcmalloc-0.8/base/commandlineflags.h \
                               third_party/tcmalloc-0.8/base/basictypes.h \
-                              third_party/tcmalloc-0.8/malloc_hook.cc \
                               third_party/tcmalloc-0.8/google/malloc_extension.h \
                               third_party/tcmalloc-0.8/google/perftools/hash_set.h \
                               third_party/tcmalloc-0.8/google/malloc_hook.h
+libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
+                              third_party/tcmalloc-0.8/malloc_extension.cc \
+                              third_party/tcmalloc-0.8/maybe_threads.cc \
+                              third_party/tcmalloc-0.8/system-alloc.cc \
+                              third_party/tcmalloc-0.8/internal_logging.cc \
+                              third_party/tcmalloc-0.8/malloc_hook.cc \
+							  $(libosl_tcmalloc_INCLUDES)
 
-## tcmalloc should be linked with programs.
-## libosl_la_LIBADD   = libosl_tcmalloc.la
+
+#################################################
+# libosl.la
+#
+
+lib_LTLIBRARIES += libosl.la 
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \

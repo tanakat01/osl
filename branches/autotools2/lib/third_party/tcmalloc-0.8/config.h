@@ -122,22 +122,34 @@
 #define INSTALL_PREFIX "/usr/local"
 
 /* Name of package */
+#ifndef PACKAGE
 #define PACKAGE "google-perftools"
+#endif
 
 /* Define to the address where bug reports for this package should be sent. */
+#ifndef PACKAGE_BUGREPORT
 #define PACKAGE_BUGREPORT "opensource@google.com"
+#endif
 
 /* Define to the full name of this package. */
+#ifndef PACKAGE_NAME
 #define PACKAGE_NAME "google-perftools"
+#endif
 
 /* Define to the full name and version of this package. */
+#ifndef PACKAGE_STRING
 #define PACKAGE_STRING "google-perftools 0.8"
+#endif
 
 /* Define to the one symbol short name of this package. */
+#ifndef PACKAGE_TARNAME
 #define PACKAGE_TARNAME "google-perftools"
+#endif
 
 /* Define to the version of this package. */
+#ifndef PACKAGE_VERSION
 #define PACKAGE_VERSION "0.8"
+#endif
 
 /* printf format code for printing a size_t */
 #define PRIuS "lu"
@@ -153,7 +165,9 @@
 #define STL_NAMESPACE std
 
 /* Version number of package */
+#ifndef VERSION
 #define VERSION "0.8"
+#endif
 
 /* Define as `__inline' if that's what the C compiler calls it, or to nothing
    if it is not supported. */
