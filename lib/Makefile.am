@@ -39,6 +39,7 @@ lib_LTLIBRARIES += libosl.la
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
+	-Werror \
 	$(AM_CXXFLAGS)       
 
 libosl_la_SOURCES = boardTable.cc \

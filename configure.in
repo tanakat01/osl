@@ -12,7 +12,7 @@ AM_INIT_AUTOMAKE([subdir-objects])
 #
 # Various compiler options
 #
-
+AC_CANONICAL_HOST
 # TODO not required
 AM_PROG_CC_C_O
 
@@ -27,7 +27,7 @@ if test X$user_set_cxxflags != Xyes; then
 fi
 
 WARN_INLINE="-Winline"
-WARNING_FLAGS="-Werror"
+WARNING_FLAGS=""
 WARN_UNUSED=""
 WARN_FIELD_INITIALIZER=""
 CPU_FLAGS=""
