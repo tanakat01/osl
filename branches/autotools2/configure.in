@@ -26,6 +26,8 @@ if test X$user_set_cxxflags != Xyes; then
   CXXFLAGS=""
 fi
 
+AX_BOOST_BASE([1.33.1])
+
 WARN_INLINE="-Winline"
 WARNING_FLAGS=""
 WARN_UNUSED=""
@@ -33,12 +35,17 @@ WARN_FIELD_INITIALIZER=""
 CPU_FLAGS=""
 RELEASE_FLAGS="-DNDEBUG" 
 SMP_FLAGS=""
-CUSTOM_FLAGS="-D_REENTRANT"
-# TODO
-BOOST_POSTFIX="-gcc"
-BOOST_POSTFIX_MT="-gcc-mt"
-# TODO -g -pg
-PROF=""
+CUSTOM_FLAGS="$BOOST_CPPFLAGS -D_REENTRANT"
+
+# profile
+AC_ARG_ENABLE([profile],
+              AS_HELP_STRING([--enable-profile], [trun on profile build @<:@default no@>:@]))
+if test "$enable_prpfile" = yes; then
+  PROF="-g -pg"
+  AC_MSG_RESULT(yes)
+else
+  AC_MSG_RESULT(no)
+fi
 
 case $cc_basename in
     icc*)
@@ -52,10 +59,9 @@ case $cc_basename in
         WARNING_FLAGS+=" -Wall -Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith $WARN_UNUSED $WARN_FIELD_INITIALIZER"
         RELEASE_FLAGS+=" -O3 -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 --param inline-unit-growth=8000 --param max-inline-insns-single=8000"
         CUSTOM_FLAGS+=" -pipe -g"
-        # TODO
-        #ifndef PROF
-        #  CXXOPTFLAGS+=-fomit-frame-pointer
-        #endif
+        ifndef PROF
+          CUSTOM_FLAGS+=" -fomit-frame-pointer"
+        endif
         # TODO gcc-4.1
         CPU_FLAGS+=" -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION"
       fi
@@ -64,8 +70,8 @@ esac
 
 # release build
 AC_MSG_CHECKING([whether to enable release build])
-AC_ARG_ENABLE(release,
-[  --enable-release            trun on release build [default no]])
+AC_ARG_ENABLE([release],
+              AS_HELP_STRING([--enable-release], [trun on release build @<:@default no@>:@]))
 if test "$enable_release" = yes; then
   case $cc_basename in
       icc*)
@@ -86,8 +92,8 @@ fi
 
 # SMP support
 AC_MSG_CHECKING([whether to support smp])
-AC_ARG_ENABLE(smp,
-[  --enable-smp            trun on smp support [default yes]])
+AC_ARG_ENABLE([smp],
+              AS_HELP_STRING([--enable-smp], [trun on smp support @<:default yes@>:]))
 if test "$enable_smp" = yes -o "x$enable_smp" = x; then
   SMP_FLAGS+=" -DOSL_SMP"
   AC_MSG_RESULT(yes)
@@ -108,15 +114,14 @@ case "$host_os" in
     ;;
 esac
 case "$host_cpu" in
+  # TODO athlon-xp
   x86_64)
-    # TODO or athlon-xp ???
     CPU_FLAGS+=" -march=k8" 
     ;;
   powerpc64*)
     CPU_FLAGS+=" -m64 -O2 -D__WORDSIZE=64 -DNEED_EXTRA_TEMPLATE_INSTANTIATION -DOSL_SMP -DOSL_NCPUS=2"
-    #TODO
-    #LDFLAGS_LOCAL ?= -L$(CXX_HOME)/lib 
-    #LDFLAGS += -m64 -L/usr/local/lib64 -L/sw/lib
+    LDFLAGS_LOCAL="-L$CXX_HOME/lib" 
+    LDFLAGS="$LDFLAGS -m64 -L/usr/local/lib64 -L/sw/lib"
     if test "$enable_release" = yes; then
       # reset
       RELEASE_FLAGS="-DNDEBUG -O3 -m64 -funroll-loops  -funswitch-loops -fpeel-loops"
@@ -129,7 +134,7 @@ case "$host_cpu" in
 esac
 
 # As result
-CUSTOM_FLAGS="$RELEASE_FLAGS $CPU_FLAGS $SMP_FLAGS $WARNING_FLAGS $PROF"
+CUSTOM_FLAGS+=" $RELEASE_FLAGS $CPU_FLAGS $SMP_FLAGS $WARNING_FLAGS $PROF"
 
 #
 #
@@ -156,7 +161,7 @@ AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 ACX_PTHREAD
 LIBS="$PTHREAD_LIBS $LIBS"
 LDFLAGS="$LDFLAGS $PTHREAD_CFLAGS"
-CUSTOM_FLAGS="$CUSTOM_FLAGS $PTHREAD_CFLAGS"
+CUSTOM_FLAGS+=" $PTHREAD_CFLAGS"
 # cppunit
 AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
 ## Override CPPUNIT_LIBS because as of now it is "-lcppunit -ldl".
@@ -167,13 +172,13 @@ AX_BOOST_THREAD
 if test -z "$BOOST_THREAD_LIB" ; then
   AC_MSG_ERROR([The boost_thread library is required.])
 fi
-LIBS="-l$BOOST_THREAD_LIB $LIBS"
+LIBS="$BOOST_THREAD_LIB $LIBS"
 # boost-filesystem
 AX_BOOST_FILESYSTEM
 if test -z "$BOOST_FILESYSTEM_LIB" ; then
   AC_MSG_ERROR([The boost_filesystem library is required.])
 fi
-LIBS="-l$BOOST_FILESYSTEM_LIB $LIBS"
+LIBS="$BOOST_FILESYSTEM_LIB $LIBS"
  
 
 # 2006.12.05 should be required
