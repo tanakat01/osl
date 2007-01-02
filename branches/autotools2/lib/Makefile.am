@@ -9,6 +9,7 @@ lib_LTLIBRARIES =
 #
 
 lib_LTLIBRARIES += libosl_tcmalloc.la
+libosl_tcmalloc_la_LDFLAGS = -version-info 0.8.0
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 \
 							  $(AM_CXXFLAGS) -DHAVE_CONFIG_H -D_THREAD_SAFE \
 							  -Wno-sign-compare
@@ -36,11 +37,12 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
 #
 
 lib_LTLIBRARIES += libosl.la 
+libosl_la_LDFLAGS = -version-info 0.3.0
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
 	-Werror \
-	$(AM_CXXFLAGS)       
+	$(AM_CXXFLAGS)     
 
 libosl_la_SOURCES = boardTable.cc \
                     centering3x3.cc \
@@ -281,6 +283,7 @@ libosl_la_SOURCES = boardTable.cc \
                     search/searchWindow.cc \
                     search/simpleHashRecord.cc \
                     search/simpleHashTable.cc \
+                    search/sortCaptureMoves.cc \
                     search/threatmateState.cc \
                     search/timeControl.cc \
                     stat/activityCount.cc \
@@ -301,8 +304,9 @@ libosl_la_SOURCES = boardTable.cc \
                     state/simpleState.cc \
                     stl/pool_allocator.cc \
                     threatmate/kfendPredictor.cc \
-                    threatmate/richPredictor.cc
-
+                    threatmate/richPredictor.cc \
+					$(libosl_la_INCLUDES)
+# For libraries public headers should be declared in this way
 nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/apply_move/applyDoUndoXMove.h \
                          ../include/osl/apply_move/applyMove.h \
@@ -754,6 +758,7 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/search/shouldPromoteCut.h \
                          ../include/osl/search/simpleHashRecord.h \
                          ../include/osl/search/simpleHashTable.h \
+                         ../include/osl/search/sortCaptureMoves.h \
                          ../include/osl/search/threatmateState.h \
                          ../include/osl/search/timeControl.h \
                          ../include/osl/sennichite.h \
@@ -793,4 +798,3 @@ nobase_include_HEADERS = ../include/osl/oslConfig.h \
                          ../include/osl/template.h \
                          ../include/osl/threatmate/kfendPredictor.h \
                          ../include/osl/threatmate/richPredictor.h
-
