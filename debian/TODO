@@ -7,9 +7,9 @@
 1. Check out a new working directory 
   $ svn co svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/branches/autotools2 \
            libosl-0.3.0+20061111
-  $ svn merge -r 2606:2640 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
+  $ svn merge -r 2641:2667 svn+ssh://gps.tanaka.ecc.u-tokyo.ac.jp/usr/local/svn/osl/trunk/osl
   $ svn status >> debian/TODO
-  $ svn commit -m "Merged the trunk changes r2606:2640 into this branch."
+  $ svn commit -m "Merged the trunk changes r2641:2667 into this branch."
 
 2. Make configure files
   Upgrage OSL version in the configure.in file.
@@ -54,59 +54,3 @@ Notes:
 * TODO
 
 apple64
-
-M      test/search/quiescenceGenerator.t.cc
-M      test/category/majorPiece.t.cc
-M      debian/TODO
-M      include/osl/search/quiescenceSearch.tcc
-M      include/osl/search/searchFramework.tcc
-M      include/osl/search/quiescenceSearch.h
-M      include/osl/search/mtdf.tcc
-M      include/osl/search/quiescenceGenerator.tcc
-M      include/osl/search/searchWindow.h
-A  +   include/osl/search/sortCaptureMoves.h
-M      include/osl/move_generator/promote.h
-M      include/osl/category/standardMoveGenerator.h
-M      include/osl/category/majorPiece.h
-M      include/osl/checkmate/checkMoveGenerator.tcc
-M      include/osl/checkmate/analyzer/treeWriter.h
-M      include/osl/eval/progressEval.h
-M      include/osl/game_playing/searchPlayer.tcc
-M      include/osl/game_playing/searchPlayer.h
-M      makefile.local.sample
-M      makefile.conf
-M      lib/search/quiescenceSearch.cc
-A  +   lib/search/sortCaptureMoves.cc
-M      lib/move_generator/promote.cc
-M      lib/category/analyzer/categoryMoveVector.cc
-M      lib/category/majorPiece.cc
-M      lib/third_party/tcmalloc-0.8/maybe_threads.cc
-D      lib/third_party/tcmalloc
-D      lib/third_party/tcmalloc/pagemap.h
-D      lib/third_party/tcmalloc/system-alloc.cc
-D      lib/third_party/tcmalloc/system-alloc.h
-D      lib/third_party/tcmalloc/tcmalloc.cc
-D      lib/third_party/tcmalloc/internal_spinlock.h
-D      lib/third_party/tcmalloc/internal_logging.cc
-D      lib/third_party/tcmalloc/malloc_extension.cc
-D      lib/third_party/tcmalloc/internal_logging.h
-D      lib/third_party/tcmalloc/stacktrace.cc
-D      lib/third_party/tcmalloc/base
-D      lib/third_party/tcmalloc/base/commandlineflags.h
-D      lib/third_party/tcmalloc/malloc_hook.cc
-D      lib/third_party/tcmalloc/google
-D      lib/third_party/tcmalloc/google/malloc_extension.h
-D      lib/third_party/tcmalloc/google/stacktrace.h
-D      lib/third_party/tcmalloc/google/perftools
-D      lib/third_party/tcmalloc/google/perftools/hash_set.h
-D      lib/third_party/tcmalloc/google/perftools/config.h
-D      lib/third_party/tcmalloc/google/perftools/basictypes.h
-D      lib/third_party/tcmalloc/google/malloc_hook.h
-D      lib/third_party/tcmalloc/Makefile
-M      lib/game_playing/alphaBetaPlayer.cc
-M      lib/game_playing/csaClient.cc
-M      lib/game_playing/mtdfPlayer.cc
-M      lib/game_playing/winCountTracer.cc
-M      lib/game_playing/recordTracer.cc
-M      lib/game_playing/searchPlayer.cc
-M      lib/game_playing/weightTracer.cc
