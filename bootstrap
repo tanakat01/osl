@@ -4,6 +4,7 @@
 
 aclocal -I config
 libtoolize --force --copy
+autoheader
 automake --add-missing
 autoconf -I config
  
