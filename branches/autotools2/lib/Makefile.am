@@ -9,7 +9,7 @@ lib_LTLIBRARIES =
 #
 
 lib_LTLIBRARIES += libosl_tcmalloc.la
-libosl_tcmalloc_la_LDFLAGS = -version-info 0.8.0
+libosl_tcmalloc_la_LDFLAGS = -version-info 0:8:0
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 \
 							  $(AM_CXXFLAGS) -DHAVE_CONFIG_H -D_THREAD_SAFE \
 							  -Wno-sign-compare
@@ -37,7 +37,7 @@ libosl_tcmalloc_la_SOURCES  = third_party/tcmalloc-0.8/tcmalloc.cc \
 #
 
 lib_LTLIBRARIES += libosl.la 
-libosl_la_LDFLAGS = -version-info 0.3.0
+libosl_la_LDFLAGS = -version-info 0:3:0
 libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
