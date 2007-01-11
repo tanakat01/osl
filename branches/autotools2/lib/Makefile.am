@@ -11,8 +11,9 @@ lib_LTLIBRARIES =
 lib_LTLIBRARIES += libosl_tcmalloc.la
 libosl_tcmalloc_la_LDFLAGS = -version-info 0:8:0
 libosl_tcmalloc_la_CXXFLAGS = -Ithird_party/tcmalloc-0.8 \
-							  $(AM_CXXFLAGS) -DHAVE_CONFIG_H -D_THREAD_SAFE \
-							  -Wno-sign-compare
+							  -Wno-sign-compare \
+							  -DHAVE_CONFIG_H -D_THREAD_SAFE $(PTHREAD_CFLAGS) $(AM_CXXFLAGS)
+libosl_tcmalloc_la_LIBADD = $(PTHREAD_LIBS)
 libosl_tcmalloc_INCLUDES    = third_party/tcmalloc-0.8/maybe_threads.h \
 							  third_party/tcmalloc-0.8/pagemap.h \
                               third_party/tcmalloc-0.8/system-alloc.h \
@@ -42,8 +43,8 @@ libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DOSL_HOME=\"@prefix@/share/@PACKAGE@\" \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
 	-Werror \
-	$(AM_CXXFLAGS)     
-
+    $(BOOST_CPPFLAGS) $(PTHREAD_CFLAGS) $(AM_CXXFLAGS)     
+libosl_la_LIBADD = $(BOOST_FILESYSTEM_LIB) $(BOOST_THREAD_LIB)
 libosl_la_SOURCES = boardTable.cc \
                     centering3x3.cc \
                     centering5x3.cc \
