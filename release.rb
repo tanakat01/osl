@@ -15,6 +15,7 @@ def mk_configure_files
   `cp /usr/share/libtool/libtool.m4 acinclude.m4`
   Dir.glob("config/*.m4") do |f|
     next unless File.exists?(f)
+    next if /ax_boost_/ =~ File.basename(f) # which are locally modified 
     `cp /usr/share/autoconf-archive/#{File.basename(f)} config/`
   end
   `./bootstrap`

@@ -66,7 +66,7 @@ WARN_FIELD_INITIALIZER=""
 CPU_FLAGS=""
 RELEASE_FLAGS="-DNDEBUG" 
 SMP_FLAGS=""
-CUSTOM_FLAGS="$BOOST_CPPFLAGS -D_REENTRANT"
+CUSTOM_FLAGS="-D_REENTRANT"
 
 # profile
 AC_ARG_ENABLE([profile],
@@ -186,13 +186,10 @@ AC_SUBST(LIBTOOL_DEPS)
 AC_CXX_NAMESPACES
 
 ### Checks for libraries.
-# m
+# math
 AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 # pthread
 ACX_PTHREAD
-LIBS="$PTHREAD_LIBS $LIBS"
-LDFLAGS="$LDFLAGS $PTHREAD_CFLAGS"
-CUSTOM_FLAGS+=" $PTHREAD_CFLAGS"
 # cppunit
 AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
 ## Override CPPUNIT_LIBS because as of now it is "-lcppunit -ldl".
@@ -203,16 +200,14 @@ AX_BOOST_THREAD
 if test -z "$BOOST_THREAD_LIB" ; then
   AC_MSG_ERROR([The boost_thread library is required.])
 fi
-LIBS="$BOOST_THREAD_LIB $LIBS"
 # boost-filesystem
 AX_BOOST_FILESYSTEM
 if test -z "$BOOST_FILESYSTEM_LIB" ; then
   AC_MSG_ERROR([The boost_filesystem library is required.])
 fi
-LIBS="$BOOST_FILESYSTEM_LIB $LIBS"
  
 
-# 2006.12.05 should be required
+# this is required
 AC_SUBST([CUSTOM_FLAGS])
 
 # Checks for header files.
