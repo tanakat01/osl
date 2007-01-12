@@ -21,16 +21,16 @@ namespace osl
       Position removed;
     public:
       NoEffectFilter(const State& s, OrigAction & action,Position pos) : state(s), action(action),removed(pos) {}
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
+      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player /* p */){
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.simpleMove(from,to,ptype,isPromote,P);
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player /* p */){
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed)){
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
 	}
       }
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position to,Ptype ptype,Player /* p */){
 	/** ここは呼ばれないはず */
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.dropMove(to,ptype,P);

@@ -1723,7 +1723,7 @@ finish:
   if (threat1.move == threat2.move && threat1.move.isNormal()) {
     const Piece target = state.state().getPieceOnBoard(threat1.move.to());
     if (isMajorBasic(target.ptype())
-	&& target.position().canPromote<O>()) {
+	&& target.position().template canPromote<O>()) {
       assert(alt(target.owner()) == O);
       return threat1.value;
     }
