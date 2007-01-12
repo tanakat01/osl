@@ -19,8 +19,10 @@ ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
 WARNING_FLAGS += -Werror $(WARN_INLINE)
+else
+OTHERFLAGS = $(DEBUGFLAGS)
 endif
-OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
+OTHERFLAGS += -pipe $(CPUOPTION)
 ifndef PROF
 CXXOPTFLAGS += -fomit-frame-pointer
 endif
