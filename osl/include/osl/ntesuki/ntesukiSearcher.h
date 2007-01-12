@@ -89,10 +89,10 @@ namespace osl
       /** 詰めろな手に関する証明数の予測値 */
       int tsumero_estimate;
 
-      template<class Search,Player P> class AttackHelper;
-      template<class Search,Player P> class DefenseHelper;
-      template<class Search,Player P> class CallSimulationAttack;
-      template<class Search,Player P> class CallSimulationDefense;
+      template<class Search,Player T> class AttackHelper;
+      template<class Search,Player T> class DefenseHelper;
+      template<class Search,Player T> class CallSimulationAttack;
+      template<class Search,Player T> class CallSimulationDefense;
 
       /* statistic information */
       unsigned int blockByAttackBack;
@@ -125,7 +125,7 @@ namespace osl
       /**
        * 攻撃側の処理
        */
-      template <Player P>
+      template <Player T>
       NtesukiResult attack(NtesukiRecord* record,
 			     const NtesukiRecord* oracle_attack,
 			     const NtesukiRecord* oracle_defense,
@@ -139,7 +139,7 @@ namespace osl
       /**
        * 防御に関する計算
        */
-      template <Player P>
+      template <Player T>
       NtesukiResult defense(NtesukiRecord* record,
 			      const NtesukiRecord* oracle_attack,
 			      const NtesukiRecord* oracle_defense,
@@ -151,24 +151,6 @@ namespace osl
 			      const Move last_move);
 
 
-      template <Player P>
-      class StateModifier
-      {
-	NumEffectState& state;
-	NumEffectState state_orig;
-	bool verbose;
-
-	static const int Ptype_Variance = 6; /** 考慮する Ptype の種類の数 */
-	typedef CArray<int,Ptype_Variance> hand_t;
-
-	vector<hand_t> success_hand_list;
-	static const Ptype ptype[Ptype_Variance];
-	hand_t handed, max_handed;
-      public:
-	StateModifier(NumEffectState& state, bool verbose);
-	bool next(bool);
-      };
-
       /**
        * 受け手番で，ある手が Success だとわかった場合，
        * 他の手も同様に Success にならないか Simulaition で調べる.
@@ -176,7 +158,7 @@ namespace osl
        *
        * e.g. 必至探索中には王手は調べない.
        */
-      template <Player P> void simulateSiblingsSuccess(NtesukiRecord *record,
+      template <Player T> void simulateSiblingsSuccess(NtesukiRecord *record,
 						       NtesukiRecord *record_best,
 						       int pass_left,
 						       unsigned short distance,
@@ -190,7 +172,7 @@ namespace osl
        *
        * e.g. 必至探索中には王手は調べない.
        */
-      template <Player P> void simulateSiblingsFail(NtesukiRecord *record,
+      template <Player T> void simulateSiblingsFail(NtesukiRecord *record,
 						    NtesukiRecord *record_best,
 						    int pass_left,
 						    unsigned short distance,
@@ -199,7 +181,7 @@ namespace osl
       /**
        * 無駄合候補が本当に無駄合が調べる
        */
-      template <Player P> void handleInterpose(NtesukiRecord *record,
+      template <Player T> void handleInterpose(NtesukiRecord *record,
 					       int distance,
 					       int pass_left);
 
@@ -221,7 +203,7 @@ namespace osl
       ~NtesukiSearcher();
 
 
-      template <Player P> int search();
+      template <Player T> int search();
 
       int searchSlow(Player attacker, int rnl = 160000)
       {

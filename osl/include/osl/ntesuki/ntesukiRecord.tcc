@@ -138,16 +138,17 @@ namespace osl
 /* ノードの準備
  * - 深さ固定 checkmate searcher を呼び出す
  */
-template <osl::Player P>
+template <osl::Player T>
 bool
 osl::ntesuki::NtesukiRecord::
 setUpNode()
 {
-  const Player O = PlayerTraits<P>::opponent;
-  const bool under_attack = EffectUtil::isKingInCheck(P, *state);
+  const Player O = PlayerTraits<T>::opponent;
+  const bool under_attack = EffectUtil::isKingInCheck(T, *state);
 
   /* 相手から王手がかかっている */
-  if (!by_fixed<O>() && under_attack)
+  if (!by_fixed<O>() &&
+      under_attack)
   {
     by_fixed<O>() = true;
 
@@ -158,7 +159,9 @@ setUpNode()
       setNtesuki<O>(i);
     }
 
-    if (!values<O>()[0].isFinal())
+    /* もし自玉が盤面上にあるのなら, fixed depth searcher を呼び出す */
+    if (!values<O>()[0].isFinal() &&
+	state->template getKingPosition<T>().isOnBoard())
     {
       /* 深さ固定 checkmate searcher を呼び出す */
       FixedDepthSearcher fixed_searcher(*state);
@@ -179,7 +182,7 @@ setUpNode()
       }
       else if (result_fixed.isCheckmateFail())
       {
-	PieceStand disproof_pieces = getPieceStand<P>();
+	PieceStand disproof_pieces = getPieceStand<T>();
 	TRY_DFPN;
 	setResult<O>(0, result_fixed,
 		     NtesukiMove::INVALID(), false, &disproof_pieces);
@@ -202,59 +205,60 @@ setUpNode()
     }
   }
   /* 相手から王手がかかっていない */
-  else if (!by_fixed<P>() && state->template getKingPosition<O>().isOnBoard())
+  else if (!by_fixed<T>() &&
+	   !under_attack)
   {
-    by_fixed<P>() = true;
+    by_fixed<T>() = true;
 
     /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
      */
     values<O>()[0] = ProofDisproof::NoCheckmate();
 
-    if (!values<P>()[0].isFinal())
+    if (!values<T>()[0].isFinal() &&
+	state->template getKingPosition<O>().isOnBoard())
     {
       /* 深さ固定 checkmate searcher を呼び出す */
       FixedDepthSearcher fixed_searcher(*state);
       PieceStand proof_pieces;
       Move check_move;
       
-      const NtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<P>(fixed_search_depth,
+      const NtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<T>(fixed_search_depth,
 									    check_move,
 									    proof_pieces);
       if (result_fixed.isCheckmateSuccess())
       {
 	NtesukiMove best_move(check_move);
 	best_move.setCheck();
-	best_move.setImmediateCheckmate<P>();
+	best_move.setImmediateCheckmate<T>();
 	
 	TRY_DFPN;
-	setResult<P>(0, result_fixed,
+	setResult<T>(0, result_fixed,
 		     best_move, false, &proof_pieces);
-	CATCH_DFPN;            
-	return true;
+	CATCH_DFPN;
+
       }
       else if (result_fixed.isCheckmateFail())
       {
 	PieceStand disproof_pieces = getPieceStand<O>();
 	TRY_DFPN;
-	setResult<P>(0, result_fixed,
+	setResult<T>(0, result_fixed,
 		     NtesukiMove::INVALID(), false, &disproof_pieces);
 	CATCH_DFPN;
-	
-	return true;
       }
       else
       {
 	TRY_DFPN;
-	setResult<P>(0, result_fixed,
+	setResult<T>(0, result_fixed,
 		     NtesukiMove::INVALID(), false);
-	if (!values<P>()[1].isFinal())
+	if (!values<T>()[1].isFinal())
 	{
-	  setResult<P>(1, ProofDisproof(1, result_fixed.disproof()),
+	  setResult<T>(1, ProofDisproof(1, result_fixed.disproof()),
 		       NtesukiMove::INVALID(), false);
 	}
 	CATCH_DFPN;
       }
     }
+    return true;
   }
   return false;
 }

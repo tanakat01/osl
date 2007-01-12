@@ -25,14 +25,14 @@ namespace osl {
 
       NtesukiMoveGenerator(bool verbose = false);
       ~NtesukiMoveGenerator();
-      template <Player P>
+      template <Player T>
       void generate(const NumEffectState& state,
 		    NtesukiMoveList& moves);
-      void generateSlow(const Player P,
+      void generateSlow(const Player T,
 			const NumEffectState& state,
 			NtesukiMoveList& moves)
       {
-	if (P == BLACK)
+	if (T == BLACK)
 	  generate<BLACK>(state, moves);
 	else
 	  generate<WHITE>(state, moves);

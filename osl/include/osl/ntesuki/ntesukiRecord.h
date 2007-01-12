@@ -1,5 +1,5 @@
-#ifndef _NTESUKI_PD_NTESUKI_RECORD_H
-#define _NTESUKI_PD_NTESUKI_RECORD_H
+#ifndef _NTESUKI_NTESUKI_RECORD_H
+#define _NTESUKI_NTESUKI_RECORD_H
 #include "osl/ntesuki/ntesukiResult.h"
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
@@ -79,9 +79,9 @@ namespace osl
        * コンストラクタ.
        */
       NtesukiRecord(signed short distance,
-		      const HashKey& key,
-		      const PieceStand& white_stand,
-		      RecordList* same_board_list);
+		    const HashKey& key,
+		    const PieceStand& white_stand,
+		    RecordList* same_board_list);
 
       /** 手番 */
       const Player turn() const
@@ -90,7 +90,8 @@ namespace osl
       }
 
       /**
-       * この局面での各プレイヤの持駒.
+       * この局面でのプレイヤの持駒.
+       * - @const P プレイヤ
        */
       template<Player P> const PieceStand&
       getPieceStand() const
@@ -100,20 +101,22 @@ namespace osl
 
       /**
        * 証明駒を計算する.
+       * - @const A 攻撃側のプレイヤ
        */
-      template <Player P>
+      template <Player A>
       PieceStand
       calcProofPiecesOr(int pass_left,
 			const NtesukiMove& m);
 
-      template <Player P>
+      template <Player A>
       PieceStand
       calcProofPiecesAnd(int pass_left);
       
       /**
        * 証明駒を設定する.
+       * - @const A 攻撃側のプレイヤ
        */
-      template <Player P>
+      template <Player A>
       void
       setProofPieces(int pass_left,
 		     const NtesukiResult& r,
@@ -121,8 +124,9 @@ namespace osl
 		     const PieceStand* ps);
       /**
        * 反証駒を設定する.
+       * - @const A 攻撃側のプレイヤ
        */
-      template <osl::Player P>
+      template <osl::Player A>
       void
       setDisproofPieces(int pass_left,
 			const NtesukiResult& r,
@@ -130,28 +134,33 @@ namespace osl
 			const PieceStand* ps);
       /**
        * 探索の結果を格納する
+       * - @const A 攻撃側のプレイヤ
        */
-      template <Player P> void
+      template <Player A> void
       setResult(int i,
 		const NtesukiResult& r,
 		const NtesukiMove& m,
 		bool bs,
 		const PieceStand* ps = NULL);
 
-      /** このノードの NtesukiResult の値を調べる */
-      template <Player P> const NtesukiResult getValue(int i) const;
-      template <Player P> const NtesukiResult getValueWithPath(int i, const PathEncoding path) const;
-      template <Player P> const NtesukiResult getValueOr(int i, const PathEncoding path, IWScheme iwscheme) const;
-      template <Player P> const NtesukiResult getValueAnd(int i, const PathEncoding path, IWScheme iwscheme, PSScheme psscheme) const;
-      const NtesukiResult getValueSlow(const Player player, int i) const;
+      /** このノードの NtesukiResult の値を調べる
+       * - @const A 攻撃側のプレイヤ
+       */
+      template <Player A> const NtesukiResult getValue(int i) const;
+      template <Player A> const NtesukiResult getValueWithPath(int i, const PathEncoding path) const;
+      template <Player A> const NtesukiResult getValueOr(int i, const PathEncoding path,
+							 IWScheme iwscheme) const;
+      template <Player A> const NtesukiResult getValueAnd(int i, const PathEncoding path,
+							  IWScheme iwscheme, PSScheme psscheme) const;
+      const NtesukiResult getValueSlow(const Player attacker, int i) const;
       const NtesukiResult getValueOfTurn(int i) const;
       const NtesukiResult valueBeforeFinal() const;
 
       /**
        * 登録されてる最善手を返す.
        */
-      template <Player P> const NtesukiMove& getBestMove(int i) const;
-      const NtesukiMove& getBestMoveSlow(Player P, int i) const;
+      template <Player A> const NtesukiMove& getBestMove(int i) const;
+      const NtesukiMove& getBestMoveSlow(Player attacker, int i) const;
 
       /**
        * Loop になっているかチェック.
@@ -173,27 +182,27 @@ namespace osl
       /**
        * Fixed Depth Searcher によって値が設定されたか.
        */
-      template <Player P> bool isByFixed() const;
-      bool isByFixedSlow(Player P) const;
+      template <Player A> bool isByFixed() const;
+      bool isByFixedSlow(Player attacker) const;
       
       /**
        * このノードが n手すきになっているか.
        */
-      template <Player> bool isNtesuki(int pass_left) const;
-      template <Player> void setNtesuki(int pass_left);
+      template <Player A> bool isNtesuki(int pass_left) const;
+      template <Player A> void setNtesuki(int pass_left);
 
       /**
        * このノードで親から来た oracle を試したか
        */
-      template <Player> bool hasTriedPropagatedOracle(int pass_left) const;
-      template <Player> void triedPropagatedOracle(int pass_left);
+      template <Player A> bool hasTriedPropagatedOracle(int pass_left) const;
+      template <Player A> void triedPropagatedOracle(int pass_left);
 
       /**
        * 証明駒を得る
        */
-      template <Player P> PieceStand getPDPieces(int pass_left) const;
-      PieceStand getPDPiecesSlow(Player p, int pass_left) const;
-      template <Player P> void setPDPieces(int pass_left, const PieceStand p);
+      template <Player A> PieceStand getPDPieces(int pass_left) const;
+      PieceStand getPDPiecesSlow(Player attacker, int pass_left) const;
+      template <Player A> void setPDPieces(int pass_left, const PieceStand p);
 
       /**
        * 無駄合いを読むべきか.
@@ -224,18 +233,18 @@ namespace osl
       /**
        * この path で loop になるか．
        */
-      template <Player P> bool
+      template <Player A> bool
       isLoopWithPath(int pass_left,
 		     const PathEncoding& path) const;
 
-      template <Player P> void
+      template <Player A> void
       setLoopWithPath(int pass_left,
 		      const PathEncoding& path);
 
-      template <Player P> bool
+      template <Player A> bool
       hasLoop(int pass_left) const
       {
-	return !loop_path_list<P>()[pass_left].empty();
+	return !loop_path_list<A>()[pass_left].empty();
       }
 
       template <Player P> bool
@@ -490,7 +499,7 @@ namespace osl
   }//ntesuki
 }//osl
 
-#endif /* _NTESUKI_PD_NTESUKI_RECORD_H */
+#endif /* _NTESUKI_NTESUKI_RECORD_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

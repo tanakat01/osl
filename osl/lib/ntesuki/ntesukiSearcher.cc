@@ -162,9 +162,6 @@ namespace osl
   {
     template int NtesukiSearcher::search<BLACK>();
     template int NtesukiSearcher::search<WHITE>();
-
-    template class NtesukiSearcher::StateModifier<BLACK>;
-    template class NtesukiSearcher::StateModifier<WHITE>;
   }
 }
 
