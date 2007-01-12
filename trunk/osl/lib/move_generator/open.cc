@@ -9,20 +9,20 @@ namespace osl
 {
   // explicit template instantiation
   template void move_generator::GenerateOpen::generate
-  (Player, const SimpleState&, Position, Piece, move_action::Store&,
+  (Player, const SimpleState&, Piece, move_action::Store&,
    Position, Direction);
 
   template void move_generator::Open<BLACK>::generate
-  (const SimpleState&, Position, Piece,
+  (const SimpleState&, Piece,
    move_action::SafeFilter<BLACK,NumEffectState,move_action::Store>&,
    Position,Direction);
   template void move_generator::Open<WHITE>::generate
-  (const SimpleState&, Position, Piece,
+  (const SimpleState&, Piece,
    move_action::SafeFilter<WHITE,NumEffectState,move_action::Store>&,
    Position,Direction);
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
-  template void move_generator::Open<BLACK>::generate<move_action::Store>(SimpleState const&, Position, Piece, move_action::Store&, Position, Direction);
-  template void move_generator::Open<WHITE>::generate<move_action::Store>(SimpleState const&, Position, Piece, move_action::Store&, Position, Direction);
+  template void move_generator::Open<BLACK>::generate<move_action::Store>(SimpleState const&, Piece, move_action::Store&, Position, Direction);
+  template void move_generator::Open<WHITE>::generate<move_action::Store>(SimpleState const&, Piece, move_action::Store&, Position, Direction);
 #endif
 }
 

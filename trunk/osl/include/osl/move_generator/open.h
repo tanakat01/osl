@@ -86,10 +86,10 @@ namespace osl
        * ただし，toに対する利きが生ずるものは除く
        */
       template<class Action,Direction Dir>
-      static void generateOpenAttack(const SimpleState& state,Position from,Piece p,Action& action,Position to);
+      static void generateOpenAttack(const SimpleState& state,Piece p,Action& action,Position to);
 
       template<class Action>
-      static void generate(const SimpleState& state,Position from,Piece p,Action& action,Position to,Direction dir);
+      static void generate(const SimpleState& state,Piece p,Action& action,Position to,Direction dir);
       
     };
 
@@ -97,13 +97,13 @@ namespace osl
     {
       template<class Action>
       static void 
-      generate(Player pl,const SimpleState& state,Position from,Piece p,
+      generate(Player pl,const SimpleState& state,Piece p,
 	       Action& action,Position to,Direction dir)
       {
 	if (pl == BLACK)
-	  Open<BLACK>::generate(state, from, p, action, to, dir);
+	  Open<BLACK>::generate(state, p, action, to, dir);
 	else
-	  Open<WHITE>::generate(state, from, p, action, to, dir);
+	  Open<WHITE>::generate(state, p, action, to, dir);
       }
     };
     

@@ -182,6 +182,13 @@ namespace osl
     template<Player P>
     bool canMoveOn() const { return canMoveOn(Int2Type<P>()); }
 
+    bool canMoveOn(Player pl) const{
+      if(pl==BLACK) 
+	return canMoveOn<BLACK>();
+      else 
+	return canMoveOn<WHITE>();
+    }
+
     bool isOnBoard() const {
       assert(position().isValid());
       return ! position().isPieceStand();

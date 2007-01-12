@@ -476,6 +476,14 @@ namespace osl
       template<Player P>
       bool hasEffectByWithRemove(Position target,Position removed) const;
     
+      bool hasEffectByWithRemove(Player player, Position target,Position removed) const{
+	if (player==BLACK)
+	  return hasEffectByWithRemove<BLACK>(target,removed);
+	else
+	  return hasEffectByWithRemove<WHITE>(target,removed);
+      }
+
+
       /**
        * @param P(template) - 利きをつけている側のプレイヤ
        * @param target - 利きをつけられた場所
@@ -484,6 +492,13 @@ namespace osl
        */
       template<Player P>
       bool hasEffectBy(Position target,Piece& attackerPiece) const;
+
+      bool hasEffectBy(Player pl,Position target,Piece& attackerPiece) const{
+	if(pl==BLACK)
+	  return hasEffectBy<BLACK>(target,attackerPiece);
+	else
+	  return hasEffectBy<WHITE>(target,attackerPiece);
+      }
 
       /**
        * 遅くても良いところで呼ぶ

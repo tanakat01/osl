@@ -9,7 +9,7 @@ namespace osl
     template<Player P,Ptype Type,PromoteType CanP,Direction Dir>
     template<class Action>
     void bits::PieceOnBoardLong<P,Type,CanP,Dir>::
-    generate(const SimpleState& state,Piece p,int num,Position pos, Action& action)
+    generate(const SimpleState& state,Position pos, Action& action)
     {
       //BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -46,27 +46,27 @@ namespace osl
     template<Player P,Ptype T,Ptype MoveT,PromoteType CanP>
     template<class Action>
     void PieceOnBoardTypePromotion<P,T,MoveT,CanP>::
-    generate(const SimpleState& state,Piece p,int num,Position pos, 
+    generate(const SimpleState& state,Position pos, 
 	     Action& action)
     {
-      PieceOnBoardDir<P,T,MoveT,CanP,UL>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,U>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,UR>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,L>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,R>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,DL>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,D>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,DR>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,UUL>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,UUR>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_UL>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_U>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_UR>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_L>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_R>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_DL>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_D>::generate(state,p,num,pos,action);
-      PieceOnBoardDir<P,T,MoveT,CanP,LONG_DR>::generate(state,p,num,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,UL>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,U>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,UR>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,L>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,R>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,DL>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,D>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,DR>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,UUL>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,UUR>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_UL>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_U>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_UR>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_L>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_R>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_DL>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_D>::generate(state,pos,action);
+      PieceOnBoardDir<P,T,MoveT,CanP,LONG_DR>::generate(state,pos,action);
     }
 
     template <Player P>
