@@ -47,8 +47,14 @@ namespace osl
       static void stat(const char *msg, Player P, unsigned int tableSize,
 		       unsigned int totalNodeCount, unsigned int totalNodeLimit);
       /** root での情報を記録 */
-      static void rootLog(const char *msg, unsigned int tableSize,
-			  unsigned int continuousNoExpandLoop)
+      static void rootLog(
+#ifdef CHECKMATE_DEBUG
+	const char *msg, unsigned int tableSize,
+	unsigned int continuousNoExpandLoop
+#else
+	const char *, unsigned int, unsigned int 
+#endif
+	)
       {
 #ifdef CHECKMATE_DEBUG
 	writeRootLog(msg, tableSize, continuousNoExpandLoop);
@@ -64,19 +70,31 @@ namespace osl
       /** attack/defense から帰る時記録 */
       static void leave(int depth, const char *name, 
 			const CheckHashRecord *record);
-      static void setNextMove(CheckMove *m)
+      static void setNextMove(CheckMove *
+#ifdef CHECKMATE_DEBUG
+			      m
+#endif
+	)
       {
 #ifdef CHECKMATE_DEBUG
 	nextMove = m;
 #endif
       }
-      static void setLeaveReason(const char *reason)
+      static void setLeaveReason(const char *
+#ifdef CHECKMATE_DEBUG
+				 reason
+#endif
+	)
       {
 #ifdef CHECKMATE_DEBUG
 	leaveReason = reason;
 #endif
       }
-      static void setState(const SimpleState *state)
+      static void setState(const SimpleState *
+#ifdef CHECKMATE_DEBUG
+			   state
+#endif
+	)
       {
 #ifdef CHECKMATE_DEBUG
 	currentState = state;
