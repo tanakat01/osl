@@ -14,12 +14,12 @@ namespace osl
     {
       /** 攻撃側の move に対する cost を計算する */
       template <class State>
-      static void setAttackCost(Player attacker, const State&, CheckMove&)
+      static void setAttackCost(Player, const State&, CheckMove&)
       {
       }
       /** 防御側の move に対する cost を計算する */
       template <class State>
-      static void setDefenseCost(Player attacker, const State&, CheckMove&)
+      static void setDefenseCost(Player, const State&, CheckMove&)
       {
       }
     };

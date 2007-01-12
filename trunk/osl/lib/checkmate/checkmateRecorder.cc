@@ -108,8 +108,13 @@ dumpRecord(const SimpleState& state,
   stream() << std::flush;
 }
 
-void osl::checkmate::CheckmateRecorder::writeRootLog(const char *msg, unsigned int tableSize,
-				     unsigned int continuousNoExpandLoop)
+void osl::checkmate::CheckmateRecorder::writeRootLog(
+#ifdef CHECKMATE_DEBUG
+  const char *msg, unsigned int tableSize, unsigned int continuousNoExpandLoop
+#else
+  const char *, unsigned int, unsigned int
+#endif
+  )
 {
 #ifdef CHECKMATE_DEBUG
   if (DepthTracer::maxVerboseLogDepth <= 1)
