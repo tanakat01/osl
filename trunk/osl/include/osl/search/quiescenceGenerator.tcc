@@ -146,8 +146,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
 
 template <osl::Player P> inline
 void osl::search::QuiescenceGenerator<P>::
-attackMajorPieceSecondSelection(const NumEffectState& state,
-				bool target_has_support,
+attackMajorPieceSecondSelection(bool target_has_support,
 				const MoveVector& src,
 				MoveVector& out)
 {
@@ -247,10 +246,10 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
   // second pass
   if (moves.size() > 5)
     return;
-  attackMajorPieceSecondSelection(state, false, drops_unsupported, moves);
+  attackMajorPieceSecondSelection(false, drops_unsupported, moves);
   if (moves.size() > 5)
     return;
-  attackMajorPieceSecondSelection(state, true, drops_supported, moves);
+  attackMajorPieceSecondSelection(true, drops_supported, moves);
 }
 
 template <osl::Player P>
@@ -1109,9 +1108,9 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
     if (! state.getPieceAt(head).isEdge())
     {
       const Position knight_l = Board_Table.nextPosition(P, head, DL);
-      attackWithKnight(state, pins, knight_l, p.position(), has_knight, moves);
+      attackWithKnight(state, pins, knight_l, has_knight, moves);
       const Position knight_r = Board_Table.nextPosition(P, head, DR);
-      attackWithKnight(state, pins, knight_r, p.position(), has_knight, moves);
+      attackWithKnight(state, pins, knight_r, has_knight, moves);
     }
   }
 }
@@ -1119,7 +1118,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 attackWithKnight(const NumEffectState& state, PieceMask pins, 
-		     Position attack_from, Position attack_to,
+		     Position attack_from, 
 		     bool has_knight, MoveVector& moves) 
 {
   if (state.getPieceAt(attack_from) != Piece::EMPTY())
@@ -1288,9 +1287,9 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
     if (! state.getPieceAt(head).isEdge())
     {
       const Position knight_l = Board_Table.nextPosition(P, head, DL);
-      attackWithKnight(state, pins, knight_l, p.position(), has_knight, moves);
+      attackWithKnight(state, pins, knight_l, has_knight, moves);
       const Position knight_r = Board_Table.nextPosition(P, head, DR);
-      attackWithKnight(state, pins, knight_r, p.position(), has_knight, moves);
+      attackWithKnight(state, pins, knight_r, has_knight, moves);
     }
   }
 }

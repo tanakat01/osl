@@ -189,12 +189,10 @@ namespace osl
        * @param attack_piece last_move が王手回避の時に王手をかけていた駒
        */
       template <Player P>
-      int takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move,
-			Piece last_attack_piece=Piece::EMPTY());
+      int takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move);
       template <Player P>
       bool examineTakeBack(const MoveVector& moves,
-			   int& cur_val, int& alpha, int beta, eval_t const& ev,
-			   Piece king_attack_piece=Piece::EMPTY());
+			   int& cur_val, int& alpha, int beta, eval_t const& ev);
 
       /**
        * 末端の取り返し用. 二つthreatを求める

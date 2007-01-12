@@ -17,7 +17,7 @@ namespace osl
       {
       }
       /** コマをとらないMove */
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
+      void simpleMove(Position /*from*/,Position /*to*/,Ptype /*ptype*/, bool /*isPromote*/,Player /*p*/){
 	count++;
       }
       /** 
@@ -29,11 +29,11 @@ namespace osl
        * @param isPromote - 成りか?
        * @param p - プレイヤー
        */
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+      void unknownMove(Position /*from*/,Position /*to*/,Piece /*p1*/,Ptype /*ptype*/,bool /*isPromote*/,Player /*p*/){
 	count++;
       }
       /** コマを打つMove */
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position /*to*/,Ptype /*ptype*/,Player /*p*/){
 	count++;
       }
     };

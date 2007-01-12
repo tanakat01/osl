@@ -22,7 +22,7 @@ namespace osl
     {
       template <class Eval> 
       static const std::pair<int,int>
-      make(Player P, const AlphaBetaWindow& window, Eval ev)
+      make(Player /*P*/, const AlphaBetaWindow& window, Eval /*ev*/)
       {
 	return std::make_pair(window.alpha(), window.beta());
       }

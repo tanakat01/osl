@@ -117,17 +117,14 @@ namespace osl
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
       eval_t const& ev;
-      Piece king_attack_piece;
-      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t const& e, Move l,
-			  Piece k=Piece::EMPTY())
-	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e),
-	  king_attack_piece(k)
+      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t const& e, Move l)
+	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
       {
       }
       void operator()(Position)
       {
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
-	  (beta, alpha, ev, last_move, king_attack_piece);
+	  (beta, alpha, ev, last_move);
       }
     };
     template <class QSearch,Player P>
@@ -1310,8 +1307,7 @@ template <class EvalT>
 template <osl::Player P>
 bool osl::search::QuiescenceSearch<EvalT>::
 examineTakeBack(const MoveVector& moves,
-		int& cur_val, int& alpha, int beta, eval_t const& ev,
-		Piece king_attack_piece)
+		int& cur_val, int& alpha, int beta, eval_t const& ev)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -1329,7 +1325,7 @@ examineTakeBack(const MoveVector& moves,
 
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
-    helper_t helper(result, this, alpha, beta, new_ev, *p, king_attack_piece);
+    helper_t helper(result, this, alpha, beta, new_ev, *p);
     // 表を使わないのでcast
     state.doUndoMoveLight<P,helper_t>(*p, helper);
 
@@ -1556,7 +1552,7 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch<EvalT>::
-takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move, Piece last_attack_piece)
+takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
 {
   assert(alpha % 2);
   assert(beta % 2);
@@ -1600,7 +1596,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move, Piece last_
   }
 
   assert(EvalTraits<P>::betterThan(alpha, cur_val));
-  if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev, king_attack_piece))
+  if (examineTakeBack<P>(moves, cur_val, alpha, beta, ev))
     return cur_val;
   
   // cut しなかった
