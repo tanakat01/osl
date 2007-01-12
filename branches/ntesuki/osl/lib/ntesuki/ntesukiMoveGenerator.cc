@@ -65,11 +65,12 @@ namespace osl
       :verbose(verbose) {}
     NtesukiMoveGenerator::~NtesukiMoveGenerator() {}
 
+    template <osl::Player T>
     static void
     generate_all_moves(const NumEffectState& state,
 		       MoveVector& moves)
     {
-      if (EffectUtil::isKingInCheck(state.getTurn(), state))
+      if (EffectUtil::isKingInCheck(T, state))
       {
 	// 王手がかかっている時は防ぐ手のみを生成
 	GenerateEscapeKing::generate(state, moves);
@@ -78,7 +79,7 @@ namespace osl
       {
 	MoveVector all_moves;
 	// そうでなければ全ての手を生成
-	GenerateAllMoves::generate(state.getTurn(), state, all_moves);
+	GenerateAllMoves::generate(T, state, all_moves);
 	// この指手は，玉の素抜きがあったり，打歩詰の可能性があるので
 	// 確認が必要
 	using namespace osl::move_classifier;
@@ -99,23 +100,24 @@ namespace osl
      *  - 角道・飛車道を空ける手 (CHECK)
      *  - 取る手
      */
-    template <Player P>
+    template <Player T>
     void NtesukiMoveGenerator::
     generate(const NumEffectState& state,
 	     NtesukiMoveList& moves)
     {
       MoveVector all_moves;
-      generate_all_moves(state, all_moves);
+      generate_all_moves<T>(state, all_moves);
       moves = NtesukiMoveList(state, all_moves);
 
       for (NtesukiMoveList::iterator move_it = moves.begin();
 	   move_it != moves.end(); move_it++)
 	move_it->setAttack();
 
-      if (!EffectUtil::isKingInCheck(P, state))
-	moves.push_front(NtesukiMove(Move::PASS(P)));
+      if (!EffectUtil::isKingInCheck(T, state))
+	moves.push_front(NtesukiMove(Move::PASS(T)));
 
     }//generate
+
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
 							NtesukiMoveList& moves);
     template void NtesukiMoveGenerator::generate<WHITE>(const NumEffectState& state,

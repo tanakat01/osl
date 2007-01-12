@@ -7,6 +7,7 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/ntesukiTable.h"
 #include "osl/checkmate/proofDisproof.h"
+#include "osl/apply_move/applyMove.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -16,9 +17,10 @@ class NtesukiSearcherTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(NtesukiSearcherTest);
   CPPUNIT_TEST(test0tesuki0);
   CPPUNIT_TEST(test0tesuki0op);
+  CPPUNIT_TEST(test0tesuki2);
+  CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(test1tesuki0);
   CPPUNIT_TEST(testKatagyoku0);
-  CPPUNIT_TEST(test0tesuki1);
   CPPUNIT_TEST(testRecognizeAttackBack0);
   CPPUNIT_TEST(testRecognizeAttackBack1);
   CPPUNIT_TEST(test1tesukiTest13);
@@ -40,6 +42,7 @@ public:
   void test0tesuki0();
   void test0tesuki0op();
   void test0tesuki1();
+  void test0tesuki2();
   void test1tesuki0();
   void test2tesuki0();
   void test2tesuki1();
@@ -62,8 +65,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(NtesukiSearcherTest);
 using namespace osl;
 using namespace osl::ntesuki;
 extern bool isShortTest;
-const size_t TABLE_LIMIT = 1000000;
-const size_t READ_LIMIT = 2000000;
+const size_t TABLE_LIMIT = 5000000;
+const size_t READ_LIMIT = 10000000;
 
 typedef  NtesukiMoveGenerator movegen_t;
 
@@ -122,6 +125,93 @@ void NtesukiSearcherTest::test0tesuki0op()
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
+void NtesukiSearcherTest::test0tesuki1()
+{
+  SimpleState state=CsaString(
+    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
+    "P2 * -HI *  * +KA *  *  *  * \n"
+    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+    "P4 *  *  *  *  *  * -FU *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  * +FU *  *  *  *  *  * \n"
+    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+    "P8 *  *  *  *  *  *  * +HI * \n"
+    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+    "P+00GI\n"
+    "+\n").getInitialState();
+  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+    gam(new movegen_t());
+  NumEffectState nState(state);
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,!isShortTest, 1);
+
+  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
+  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+}
+
+void NtesukiSearcherTest::test0tesuki2()
+{
+  for (int i = 17; i >= 0; i--)
+  {
+    CsaString csa_str(
+     "P1-KY *  * +TO-KI-OU *  *  * \n"
+     "P2 *  * +RY-GI *  * -KI *  * \n"
+     "P3-FU * -FU-FU *  *  * -GI-FU\n"
+     "P4 *  *  *  * -KE-FU *  *  * \n"
+     "P5 *  *  *  *  * -KE-FU *  * \n"
+     "P6 * +FU+FU *  *  *  *  * +FU\n"
+     "P7+FU+OU * +FU * +FU+GI *  * \n"
+     "P8 *  *  *  * -RY *  *  *  * \n"
+     "P9+KY+KE+KE *  *  * -UM * +KY\n"
+     "P+00FU00FU00FU00GI00KY00KA\n"
+     "P-00FU00FU00KI00KI\n"
+     "-\n"
+     "-0088KI\n"
+     "+8796OU\n"
+     "-0095KI\n"
+     "+9695OU\n"
+     "-9394FU\n"
+     "+9596OU\n"
+     "-9495FU\n"
+     "+9685OU\n"
+     "-5855RY\n"
+     "+0075KY\n"
+     "-0084FU\n"
+     "+8584OU\n"
+     "-5564RY\n"
+     "+8483OU\n"
+     "-6494RY\n"
+     "+8382OU\n"
+     "-9492RY\n"
+   );
+    SimpleState state = csa_str.getInitialState();
+    const osl::vector<Move> moves = csa_str.getRecord().getMoves();
+    
+    for (int j = 0; j < i; j++)
+    {
+      ApplyMoveOfTurn::doMove(state, moves[j]);
+    }
+
+    NumEffectState nState(state);
+    boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+      gam(new movegen_t());
+    NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
+			     &stop_flag, !isShortTest, 1);
+    
+    if (!isShortTest)
+    {
+      std::cerr << "trying" << i << "\n"
+		<< state;
+    }
+    const int ntesuki_num = searcher.searchSlow(osl::WHITE, READ_LIMIT);
+    if (!isShortTest)
+    {
+      std::cerr << "\tresult\t" << ntesuki_num
+		<< std::endl;
+    }
+    CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+  }
+}
+
 void NtesukiSearcherTest::test1tesuki0()
 {
   SimpleState state=CsaString(
@@ -168,29 +258,6 @@ void NtesukiSearcherTest::test2tesuki0()
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn());
   CPPUNIT_ASSERT_EQUAL(2, ntesuki_num);
-}
-
-void NtesukiSearcherTest::test0tesuki1()
-{
-  SimpleState state=CsaString(
-    "P1-KY-KE-GI-KI-OU-KI+UM-KE-KY\n"
-    "P2 * -HI *  * +KA *  *  *  * \n"
-    "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
-    "P4 *  *  *  *  *  * -FU *  * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  * +FU *  *  *  *  *  * \n"
-    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
-    "P8 *  *  *  *  *  *  * +HI * \n"
-    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-    "P+00GI\n"
-    "+\n").getInitialState();
-  boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
-    gam(new movegen_t());
-  NumEffectState nState(state);
-  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag,!isShortTest, 1);
-
-  const int ntesuki_num = searcher.searchSlow(nState.getTurn());
-  CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 }
 
 void NtesukiSearcherTest::test2tesuki1()
@@ -254,7 +321,8 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
 
   boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
     gam(new movegen_t());
-  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT, &stop_flag, !isShortTest);
+  NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
+			   &stop_flag, !isShortTest);
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   if (!searcher.exceedReadNodeLimit())
