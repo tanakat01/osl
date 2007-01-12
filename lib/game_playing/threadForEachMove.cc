@@ -264,7 +264,7 @@ stopAll()
 const osl::game_playing::MoveWithComment
 osl::game_playing::ThreadForEachMove::
 waitResult(Move last_move, const int wait_for,
-	   SearchPlayer& main_player, int byoyomi)
+	   SearchPlayer& main_player, int /*byoyomi*/)
 {
   const time_t start_time = time(0);
   assert(last_move.isNormal());

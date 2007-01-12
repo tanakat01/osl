@@ -26,8 +26,8 @@ namespace osl
 	struct CallBack
 	{
 	  virtual ~CallBack() {}
-	  virtual void found(const char *name, int prob){}
-	  virtual void notFound(const char *name) {}
+	  virtual void found(const char */*name*/, int /*prob*/){}
+	  virtual void notFound(const char */*name*/) {}
 	};
       private:
 	const CategoryEnv& env;

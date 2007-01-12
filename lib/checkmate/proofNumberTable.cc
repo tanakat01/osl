@@ -221,9 +221,8 @@ int osl::checkmate::
 ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
-  const Position king = state.getKingPosition(alt(attack));
   const King8Info info = King8Info::make(attack, state);
-  return libertyAfterAllDrop(state, attack, info, king);
+  return libertyAfterAllDrop(state, attack, info);
 }
 
 int osl::checkmate::
@@ -306,7 +305,7 @@ ProofNumberTable::attackEstimation(const NumEffectState& state,
 				   Player attack,
 				   King8Info info, Position king) const
 {
-  int p = libertyAfterAllDrop(state, attack, info, king);
+  int p = libertyAfterAllDrop(state, attack, info);
   if (p >= 2)
   {
     p = std::min(p, libertyAfterAllMove(state, attack, info, king));
