@@ -26,9 +26,10 @@ Configuration options
 =====================
 
 GPSShogi extensions:
-  --enable-release[=no/yes] turn on release build [default=no]
-  --enable-smp[=no/yes]     trun on SMP support [default=yes]
+  --enable-release[=no/yes]  turn on release build [default=no]
+  --enable-smp[=no/yes]      trun on SMP support [default=yes]
   --enable-gopteron[=no/yes] build with gcc4 on gopteron (only used by GPSShogi team) [default=no]
+  --enable-apple64[=no/yes]  build with 64 bits on Macintosh G5 or Core 2 Duo [default=no]
 
 Others:
   --enable-static[=no/yes]  static links [default=yes]
@@ -37,7 +38,18 @@ Others:
 See also $ ./configure --help
 
 For example,
+
+* Generally
   $ ./configure --enable-static=no --enable-shared=yes --enable-release=no --enable-smp=yes
   or, equivalent,
   $ ./configure --disable-static --enable-shared --disable-release --enable-smp
+
+* gopteron
+  $ ./configure --enable-gopteron --disable-shared --prefix=/opt/gps/kaneko/osl-autotools2/install
+
+* FreeBSD
+  $ LDFLAGS=-L/usr/local/lib CPPFLAGS=-I/usr/local/include ./configure
+
+* Apple 64-bit
+  $ ./configure --enable-apple64
 

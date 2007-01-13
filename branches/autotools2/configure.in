@@ -49,7 +49,7 @@ AC_ARG_ENABLE([gopteron],
                    CC=/usr/local/gcc-4.1/bin/gcc
                    CXX=/usr/local/gcc-4.1/bin/g++
                    LDFLAGS="-L/usr/local/gcc-4.1/lib64 -Wl,-rpath,/usr/local/gcc-4.1/lib64 -L/usr/local/gcc-4.1/lib -Wl,-rpath,/usr/local/gcc-4.1/lib -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64"
-                   CPPFLAGS=-I/usr/local/gcc-4.1/include
+                   CXXFLAGS=-I/usr/local/gcc-4.1/include
                    ;;
                no)
                    ;;
@@ -150,6 +150,19 @@ else
 fi
 
 # options for OS and CPU
+AC_ARG_ENABLE([apple64],
+              AS_HELP_STRING([--enable-apple64],
+                             [build with 64 bits on Macintosh G5 or Core 2 Duo @<:@default=no@:>@]),
+              [case $enableval in
+               yes)
+                   enable_apple64=yes
+                   ;;
+               no)
+                   ;;
+               *)
+                   ;;
+               esac]               
+             )
 case "$host_os" in
   darwin*)
     CPU_FLAGS+=" -D__WORDSIZE=32 -DNEED_EXTRA_TEMPLATE_INSTANTIATION"
@@ -166,15 +179,17 @@ case "$host_cpu" in
   x86_64)
     CPU_FLAGS+=" -march=k8" 
     ;;
-  powerpc64*)
-    CPU_FLAGS+=" -m64 -O2 -D__WORDSIZE=64 -DNEED_EXTRA_TEMPLATE_INSTANTIATION -DOSL_SMP -DOSL_NCPUS=2"
-    LDFLAGS_LOCAL="-L$CXX_HOME/lib" 
-    LDFLAGS="$LDFLAGS -m64 -L/usr/local/lib64 -L/sw/lib"
-    if test "$enable_release" = yes; then
-      # reset
-      RELEASE_FLAGS="-DNDEBUG -O3 -m64 -funroll-loops  -funswitch-loops -fpeel-loops"
-      # reset
-      WARN_INLINE=""
+  powerpc*|i*86)
+    if test "$enable_apple64" = yes; then
+        CPU_FLAGS+=" -m64 -O2 -D__WORDSIZE=64 -DNEED_EXTRA_TEMPLATE_INSTANTIATION -DOSL_SMP -DOSL_NCPUS=2"
+        LDFLAGS_LOCAL="-L$CXX_HOME/lib" 
+        LDFLAGS="$LDFLAGS -m64 -L/usr/local/lib64 -L/sw/lib"
+        if test "$enable_release" = yes; then
+          # reset
+          RELEASE_FLAGS="-DNDEBUG -O3 -m64 -funroll-loops  -funswitch-loops -fpeel-loops"
+          # reset
+          WARN_INLINE=""
+        fi
     fi
     ;;
   *)
