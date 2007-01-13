@@ -438,7 +438,7 @@ setProofPieces(int pass_left,
 
   if (ps)
   {
-    /* Immediate checkmate or dominance
+    /* Immediate checkmate or dominance or oracel prover light
      */
     proof_pieces = *ps;
   }
@@ -529,7 +529,7 @@ setDisproofPieces(int pass_left,
     ntesuki_assert(turn() == P);
 
     NtesukiMoveList moves;
-    mg->generateSlow(state->getTurn(), *state, moves);
+    generateMoves<P>(moves, Move::INVALID());
 
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
@@ -592,7 +592,7 @@ setDisproofPieces(int pass_left,
     else if (state) std::cerr << *state;
 
     NtesukiMoveList moves;
-    mg->generateSlow(state->getTurn(), *state, moves);
+    generateMoves<P>(moves, Move::INVALID());
     
     for (NtesukiMoveList::const_iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
@@ -617,7 +617,9 @@ setFinal(int pass_left,
 
   if (r.isCheckmateSuccess())
   {
+    TRY_DFPN;
     setProofPieces<P>(pass_left, r, m, ps);
+    CATCH_DFPN;
 
     for (unsigned int j = pass_left; j < SIZE; j++)
     {

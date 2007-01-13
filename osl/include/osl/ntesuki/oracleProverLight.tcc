@@ -159,8 +159,14 @@ attack(const NtesukiRecord* record_orig,
   }
 
   /* 以前の bestMove を実行 */
-  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig, best_move_orig);
-  assert(record_child_orig);
+  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
+							      best_move_orig);
+  if (!record_child_orig)
+  {
+    //ntesuki_assert (record_orig->isBySimulation());
+    return false;
+  }
+  //ntesuki_assert(record_child_orig);
 
   AttackHelper<OracleProverLight, P> helper(this,
 					    record_child_orig,
@@ -269,8 +275,10 @@ startFromAttack(NtesukiRecord* record,
 #endif
 
     TRY_DFPN;
+    const PieceStand ps = record->getPieceStand<attacker>();
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
-				(record_orig->getBestMove<attacker>(pass_left)), true);
+				record_orig->getBestMove<attacker>(pass_left),
+				true, &ps);
     CATCH_DFPN;
     return true;
   }
@@ -298,8 +306,10 @@ startFromDefense(NtesukiRecord* record,
   if (defense<P>(record_orig, pass_left))
   {
     TRY_DFPN;
+    const PieceStand ps = record->getPieceStand<attacker>();
     record->setResult<attacker>(pass_left, ProofDisproof::Checkmate(),
-				record_orig->getBestMove<attacker>(pass_left), true);
+				record_orig->getBestMove<attacker>(pass_left),
+				true, &ps);
     CATCH_DFPN;
     return true;
   }
