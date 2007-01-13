@@ -285,7 +285,7 @@ defenseForDisproof(NtesukiRecord* record,
 
 #ifndef NDEBUG
   /* 攻撃側に王手がかかっていないか調べる */
-  ntesuki_assert(EffectUtil::isKingInCheck(attacker, state));
+  ntesuki_assert(!EffectUtil::isKingInCheck(attacker, state));
 #endif
 
   /* 以前の bestMove を実行
@@ -420,6 +420,7 @@ startFromDefenseDisproof(NtesukiRecord *record,
 			 unsigned short distance,
 			 const Move last_move)
 {
+  ntesuki_assert (P == state.getTurn());
   ++disproof_count;
   const Player attacker = PlayerTraits<P>::opponent;
   ntesuki_assert(record_orig);

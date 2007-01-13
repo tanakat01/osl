@@ -19,7 +19,6 @@ const int READ_ATTACK_BACK_LIMIT = 5120;
 
 #ifndef NDEBUG
 #define RETURN(val)							\
-  if (record->getValueWithPath<A>(pass_left, path).isFinal())	\
   if (record->getValueWithPath<A>(pass_left, path).proof() == 0)\
     ntesuki_assert(record->getValueWithPath<A>(pass_left, path).disproof() > ProofDisproof::DISPROOF_LIMIT);\
   if (record->getValueWithPath<A>(pass_left, path).disproof() == 0)\

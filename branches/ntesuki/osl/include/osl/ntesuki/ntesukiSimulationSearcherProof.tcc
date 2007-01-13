@@ -221,8 +221,14 @@ attackForProof(NtesukiRecord* record,
    */
   NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
   ntesuki_assert(record_child);
-  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig, best_move_orig);
-  ntesuki_assert(record_child_orig);
+  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
+							      best_move_orig);
+  if (!record_child_orig)
+  {
+    //ntesuki_assert (record_orig->isBySimulation());
+    result = ProofDisproof::NoCheckmate();
+    RETURN;
+  }
 
   result = record_child->getValueWithPath<attacker>(pass_left, path);
   if (result.isUnknown())
@@ -251,7 +257,7 @@ attackForProof(NtesukiRecord* record,
   else if (result.isCheckmateSuccess())
   {
     result = ProofDisproof::Checkmate();
-    NtesukiMove best_move;
+    NtesukiMove best_move(move);
 
     TRY_DFPN;
     best_move.setCheckmateSuccess<attacker>(pass_left);

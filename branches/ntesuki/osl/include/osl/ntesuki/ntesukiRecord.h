@@ -89,6 +89,11 @@ namespace osl
 	return key.turn();
       }
 
+      /** simulation によって値が決まったか */
+      const bool isBySimulation() const
+      {
+	return by_simulation;
+      }
       /**
        * この局面でのプレイヤの持駒.
        * - @const P プレイヤ
@@ -147,10 +152,13 @@ namespace osl
        * - @const A 攻撃側のプレイヤ
        */
       template <Player A> const NtesukiResult getValue(int i) const;
-      template <Player A> const NtesukiResult getValueWithPath(int i, const PathEncoding path) const;
-      template <Player A> const NtesukiResult getValueOr(int i, const PathEncoding path,
+      template <Player A> const NtesukiResult getValueWithPath(int i,
+							       const PathEncoding path) const;
+      template <Player A> const NtesukiResult getValueOr(int i,
+							 const PathEncoding path,
 							 IWScheme iwscheme) const;
-      template <Player A> const NtesukiResult getValueAnd(int i, const PathEncoding path,
+      template <Player A> const NtesukiResult getValueAnd(int i,
+							  const PathEncoding path,
 							  IWScheme iwscheme, PSScheme psscheme) const;
       const NtesukiResult getValueSlow(const Player attacker, int i) const;
       const NtesukiResult getValueOfTurn(int i) const;
