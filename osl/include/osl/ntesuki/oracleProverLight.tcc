@@ -9,6 +9,11 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
+#ifdef NDEBUG
+# include "osl/ntesuki/ntesukiMove.tcc"
+# include "osl/ntesuki/ntesukiRecord.tcc"
+# include "osl/move_generator/escape.tcc"
+#endif
 
 using namespace osl;
 using namespace osl::ntesuki;
