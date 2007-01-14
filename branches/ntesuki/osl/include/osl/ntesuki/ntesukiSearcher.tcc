@@ -6,6 +6,12 @@
 #include "osl/ntesuki/ntesukiSimulationSearcher.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
+// for release, inline the following templates as well
+#ifdef NDEBUG
+# include "osl/ntesuki/ntesukiMove.tcc"
+# include "osl/ntesuki/ntesukiRecord.tcc"
+# include "osl/move_generator/escape.tcc"
+#endif
 
 
 using namespace osl;

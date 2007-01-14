@@ -14,6 +14,10 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
+#ifdef NDEBUG
+# include "osl/move_generator/escape.tcc"
+# include "osl/move_generator/capture.tcc"
+#endif
 
 /*
  * n 手すき探索で用いる move generator.
