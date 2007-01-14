@@ -341,6 +341,7 @@ void NtesukiSearcherTest::testRecognizeAttackBack1()
   NtesukiSearcher::delay_interpose = true;
   NtesukiSearcher::delay_nopromote = true;
   NtesukiRecord::use_dominance = true;
+  NtesukiRecord::fixed_search_depth = 4;
 
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   if (!searcher.exceedReadNodeLimit())
@@ -398,6 +399,7 @@ test_state(const char *csa_filename)
     NtesukiSearcher::delay_interpose = true;
     NtesukiSearcher::delay_nopromote = true;
     NtesukiRecord::use_dominance = true;
+    NtesukiRecord::fixed_search_depth = 4;
 
     const int ntesuki_num = searcher.searchSlow(winner, READ_LIMIT);
     std::cerr << ntesuki_num << "\n";

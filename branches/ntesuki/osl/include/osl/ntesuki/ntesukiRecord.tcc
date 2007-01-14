@@ -146,6 +146,7 @@ setUpNode()
   const Player O = PlayerTraits<T>::opponent;
   const bool under_attack = EffectUtil::isKingInCheck(T, *state);
 
+  ntesuki_assert(!EffectUtil::isKingInCheck(O, *state));
   /* 相手から王手がかかっている */
   if (!by_fixed<O>() &&
       under_attack)
@@ -772,7 +773,8 @@ setResult(int i,			//i tesuki
 template <osl::Player P>
 bool
 osl::ntesuki::NtesukiRecord::
-isDominatedByProofPieces(NtesukiRecord* record, int pass_left)
+isDominatedByProofPieces(const NtesukiRecord* record,
+			 int pass_left) const
 {
   if (!record->getValue<P>(pass_left).isCheckmateSuccess()) return false;
 
@@ -787,7 +789,8 @@ isDominatedByProofPieces(NtesukiRecord* record, int pass_left)
 template <osl::Player P>
 bool
 osl::ntesuki::NtesukiRecord::
-isDominatedByDisproofPieces(NtesukiRecord* record, int pass_left)
+isDominatedByDisproofPieces(const NtesukiRecord* record,
+			    int pass_left) const
 {
   const Player O = PlayerTraits<P>::opponent;
   if (!record->getValue<P>(pass_left).isCheckmateFail()) return false;

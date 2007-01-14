@@ -198,7 +198,44 @@ void ProofDisproofPieces::test_proof1tesuki2()
 
 void ProofDisproofPieces::test_proof0tesuki1()
 {
+  {
+    CsaString csa_str(
+    "P1-KY *  * +TO-KI-OU *  *  * \n"
+    "P2 *  * +RY-GI *  * -KI *  * \n"
+    "P3-FU * -FU-FU *  *  * -GI-FU\n"
+    "P4 *  *  *  * -KE-FU *  *  * \n"
+    "P5 *  *  *  *  * -KE-FU *  * \n"
+    "P6 * +FU+FU *  *  *  *  * +FU\n"
+    "P7+FU+OU * +FU * +FU+GI *  * \n"
+    "P8 *  *  *  * -RY *  *  *  * \n"
+    "P9+KY+KE+KE *  *  * -UM * +KY\n"
+    "P+00FU00FU00FU00FU00GI00KY00KA\n"
+    "P-00FU00KI00KI\n"
+    "-\n"
+    );
+    SimpleState state = csa_str.getInitialState();
+    const osl::vector<Move> moves = csa_str.getRecord().getMoves();
+    
+    NumEffectState nState(state);
+    boost::scoped_ptr<osl::ntesuki::NtesukiMoveGenerator>
+      gam(new movegen_t());
+    NtesukiSearcher searcher(nState, gam.get(), TABLE_LIMIT,
+			     &stop_flag, !isShortTest, 1);
+    
+    const int ntesuki_num = searcher.searchSlow(osl::WHITE, READ_LIMIT);
+    CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
+    
+    HashKey key = HashKey::calcHash(state);
+    NtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
+    PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
+    PieceStand correct;
+    correct.add(PAWN, 1);
+    correct.add(GOLD, 2);
+
+    CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
+  {
   CsaString csa_str(
     "P1-KY *  * +TO-KI-OU *  *  * \n"
     "P2 *  * +RY-GI *  * -KI *  * \n"
@@ -228,12 +265,13 @@ void ProofDisproofPieces::test_proof0tesuki1()
     HashKey key = HashKey::calcHash(state);
     NtesukiRecord *record = searcher.getTable().allocate(key, PieceStand(), 0);
     PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
-
+    
     PieceStand correct;
     correct.add(PAWN, 1);
     correct.add(GOLD, 2);
 
     CPPUNIT_ASSERT_EQUAL(correct, ans);
+  }
 }
 
 void ProofDisproofPieces::test_proof0tesuki2()
