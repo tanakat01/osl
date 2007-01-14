@@ -104,6 +104,19 @@ namespace osl
 	return piece_stand<P>();
       }
 
+      const PieceStand&
+      getPieceStandSlow(Player P) const
+      {
+	if (P == BLACK)
+	{
+	  return piece_stand<BLACK>();
+	}
+	else
+	{
+	  return piece_stand<WHITE>();
+	}
+      }
+
       /**
        * ¾ÚÌÀ¶ð¤ò·×»»¤¹¤ë.
        * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
@@ -443,13 +456,14 @@ namespace osl
       template <Player P>
       void propagate_disproof(int pass_left);
 
+    public:
       template <Player P>
-      bool isDominatedByProofPieces(NtesukiRecord* record,
-				 int pass_left);
+      bool isDominatedByProofPieces(const NtesukiRecord* record,
+				    int pass_left) const;
 
       template <Player P>
-      bool isDominatedByDisproofPieces(NtesukiRecord* record,
-				       int pass_left);
+      bool isDominatedByDisproofPieces(const NtesukiRecord* record,
+				       int pass_left) const;
 
       template <Player P>
       bool isBetterFor(NtesukiRecord* record);

@@ -225,6 +225,16 @@ namespace osl
       {
 	/* テーブルを調べ，あったら move に登録しておく
 	 */
+	//関係ないところから持ってきた move だと record にない piece を drop する可能性が
+	if (move.isNormal() && move.isDrop())
+	{
+	  const Ptype drop_type = unpromote(move.getMove().ptype());
+	  const PieceStand ps = record->getPieceStandSlow(move.getMove().player());
+	  if (ps.get(drop_type) == 0)
+	  {
+	    return NULL;
+	  }
+	}
 	return table->find(record->key.newHashWithMove(move.getMove()));
       }
 
