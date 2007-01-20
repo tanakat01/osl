@@ -48,7 +48,11 @@ namespace osl
 template <class Eval> 
 const std::pair<int,int> 
 osl::search::QuiescenceWindow<osl::search::NullWindow>::
-make(Player turn, NullWindow window, Eval eval)
+make(Player turn, NullWindow window, Eval
+#ifdef EXPERIMENTAL_WINDOW_SIZE
+     eval
+#endif
+  )
 {
   const int pawn_value2 = Eval::captureValue(newPtypeO(alt(turn),PAWN));
   const int current = window.beta();

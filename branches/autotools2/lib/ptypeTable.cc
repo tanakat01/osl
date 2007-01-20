@@ -18,7 +18,7 @@ osl::PtypeTable::PtypeTable()
 }
 
 template<osl::Ptype T>
-void osl::PtypeTable::initPtypeSub(Int2Type<true> isBasic)
+void osl::PtypeTable::initPtypeSub(Int2Type<true> /*is_basic*/)
 {
   initPtypeSub<T>(Int2Type<false>());
   numMaskLows[static_cast<int>(T)]=mask_t::makeDirect(PtypeFuns<T>::indexMask);

@@ -245,7 +245,7 @@ generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
 
 template <osl::Player Defense> inline
 int osl::checkmate::FixedDepthSearcher::
-blockEstimation(Position attack_from, Position defense_king) const
+blockEstimation(Position /*attack_from*/, Position /*defense_king*/) const
 {
   // 利きのあるマスを数えようと思ったら効果がなかった
   return 1;

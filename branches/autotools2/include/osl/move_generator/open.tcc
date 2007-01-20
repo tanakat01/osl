@@ -22,7 +22,7 @@ namespace osl
       
       // toを今は捨てている
       bits::PieceOnBoardDirUnsafe<P,Type,CanP,Dir>::
-	generate(state,p,p.number(),p.position(),newAction);
+	generate(state,p.position(),newAction);
     }
 
 
@@ -37,7 +37,7 @@ namespace osl
     template <Player P> 
     template<class Action,Direction Dir>
     void Open<P>::
-    generateOpenAttack(const SimpleState& state,Position from,Piece p,Action& action,Position to){
+    generateOpenAttack(const SimpleState& state,Piece p,Action& action,Position to){
       // 
       assert(p.owner()==P);
       switch(p.ptype()){
@@ -67,17 +67,17 @@ namespace osl
 template<osl::Player P>
 template<class Action>
 void osl::move_generator::Open<P>::
-generate(const SimpleState& state,Position from,Piece p,Action& action,Position to,Direction dir)
+generate(const SimpleState& state,Piece p,Action& action,Position to,Direction dir)
 {
   switch(dir){
-  case UL: generateOpenAttack<Action,UL>(state,from,p,action,to); break;
-  case U: generateOpenAttack<Action,U>(state,from,p,action,to); break;
-  case UR: generateOpenAttack<Action,UR>(state,from,p,action,to); break;
-  case L: generateOpenAttack<Action,L>(state,from,p,action,to); break;
-  case R: generateOpenAttack<Action,L>(state,from,p,action,to); break;
-  case DL: generateOpenAttack<Action,UR>(state,from,p,action,to); break;
-  case D: generateOpenAttack<Action,U>(state,from,p,action,to); break;
-  case DR: generateOpenAttack<Action,UL>(state,from,p,action,to); break;
+  case UL: generateOpenAttack<Action,UL>(state,p,action,to); break;
+  case U: generateOpenAttack<Action,U>(state,p,action,to); break;
+  case UR: generateOpenAttack<Action,UR>(state,p,action,to); break;
+  case L: generateOpenAttack<Action,L>(state,p,action,to); break;
+  case R: generateOpenAttack<Action,L>(state,p,action,to); break;
+  case DL: generateOpenAttack<Action,UR>(state,p,action,to); break;
+  case D: generateOpenAttack<Action,U>(state,p,action,to); break;
+  case DR: generateOpenAttack<Action,UL>(state,p,action,to); break;
   default: assert(0);
   }
 }

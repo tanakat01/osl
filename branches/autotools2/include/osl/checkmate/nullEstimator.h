@@ -14,7 +14,7 @@ namespace osl
     {
       /** 攻撃側の move に対する proof_number と disproof_number を予想する */
       template <class State>
-      static void attackH(Player attacker, const State&, King8Info, Move move, 
+      static void attackH(Player, const State&, King8Info, Move, 
 			  unsigned int& proof_number, unsigned int& disproof_number)
       {
 	proof_number = 1;

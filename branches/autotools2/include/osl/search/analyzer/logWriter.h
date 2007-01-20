@@ -36,7 +36,7 @@ namespace osl
 	virtual void showArc(const SimpleHashRecord *from,
 			     const SimpleHashRecord *to,
 			     const MoveLogProb& move, bool important) const = 0;
-	virtual void showComment(const char *line) const {}
+	virtual void showComment(const char */*line*/) const {}
       };
     } // namespace analyzer
   } // namespace search

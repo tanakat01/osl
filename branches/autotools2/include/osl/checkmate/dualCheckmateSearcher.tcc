@@ -317,16 +317,24 @@ writeRootHistory(const RepetitionCounter& counter, const MoveStack& moves,
 			     state, attack);
 }
 
+#ifdef CHECKMATE_DEBUG
 template <class Table,class HEstimator,class CostEstimator>
 void osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
-undoWriteRootHistory(const RepetitionCounter& counter,
-		     const MoveStack&,
-		     const SimpleState&, Player attack)
-{
+undoWriteRootHistory(
 #ifdef CHECKMATE_DEBUG
-  CheckHistoryToTable::undoWrite(getTable(attack), counter, attack);
+		     const RepetitionCounter& counter,
+		     const MoveStack&,
+		     const SimpleState&, Player attack
+#else
+		     const RepetitionCounter&,
+		     const MoveStack&,
+		     const SimpleState&, Player
 #endif
+)
+{
+  CheckHistoryToTable::undoWrite(getTable(attack), counter, attack);
 }
+#endif
 
 #endif /* _DUALCHECKMATESEARCHER_TCC */
 /* ------------------------------------------------------------------------- */
