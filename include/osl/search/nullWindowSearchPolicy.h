@@ -40,14 +40,22 @@ namespace osl
 	static const bool isBestMoveExtension = best_move_extension;
 	const NullWindow window() const { return my_window; }
 	template <class Recorder>
-	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
+	TableHit isOutOfWindow(Player
+#ifndef NDEBUG
+			       p
+#endif
+			       , const SimpleHashRecord& record, 
 			       int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);
 	  return NullWindowUtil<P,NullWindowSearch,best_move_extension>::
 	    isOutOfWindow(record, limit, my_window, val, recorder);
 	}
-	void recordToTable(Player p,
+	void recordToTable(Player 
+#ifndef NDEBUG
+			   p
+#endif
+			   ,
 			   SimpleHashRecord *record, int limit, 
 			   const SearchMove& best_move, int val) const
 	{

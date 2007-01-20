@@ -202,14 +202,22 @@ namespace osl
 	  searcher = new_searcher;
 	}
 	template <class Recorder>
-	TableHit isOutOfWindow(Player p, const SimpleHashRecord& record, 
+	TableHit isOutOfWindow(Player
+#ifndef NDEBUG
+			       p
+#endif
+			       , const SimpleHashRecord& record, 
 			       int limit, int& val, const Recorder& recorder) const
 	{
 	  assert(P == p);
 	  return AlphaBetaWindowUtil<P,AlphaBeta>::
 	    isOutOfWindow(record, limit, ab_window, val, recorder);
 	}
-	void recordToTable(Player p, SimpleHashRecord *record, int limit, 
+	void recordToTable(Player
+#ifndef NDEBUG
+			   p
+#endif
+			   , SimpleHashRecord *record, int limit, 
 			   const SearchMove& best_move, int val) const
 	{
 	  assert(P == p);
