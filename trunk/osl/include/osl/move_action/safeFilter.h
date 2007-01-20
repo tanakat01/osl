@@ -35,13 +35,21 @@ namespace osl
       {
 	return move_classifier::SafeMove<P>::isMember(state, ptype, from, to);
       }
-      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
+      void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player
+#ifndef NDEBUG
+		      p
+#endif
+	){
 	assert(p == P);
 	if(isSafeMove(ptype,from,to))
 	  action.simpleMove(from,to,ptype,isPromote,P);
       
       }
-      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p){
+      void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player 
+#ifndef NDEBUG
+		       p
+#endif
+	){
 	assert(p == P);
 	if(isSafeMove(ptype,from,to))
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
@@ -49,7 +57,11 @@ namespace osl
       /**
        * dropMoveが自殺手になることはない
        */
-      void dropMove(Position to,Ptype ptype,Player p){
+      void dropMove(Position to,Ptype ptype,Player
+#ifndef NDEBUG
+		    p
+#endif
+	){
 	assert(p == P);
 	action.dropMove(to,ptype,P);
       }
