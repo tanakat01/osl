@@ -44,7 +44,7 @@ libosl_la_CXXFLAGS = -I$(top_srcdir)/include \
 	-DGPSSHOGI_HOME=\"@prefix@/share/gpsshogi\" \
 	-Werror \
     $(BOOST_CPPFLAGS) $(PTHREAD_CFLAGS) $(AM_CXXFLAGS)     
-libosl_la_LIBADD = $(BOOST_FILESYSTEM_LIB) $(BOOST_THREAD_LIB)
+libosl_la_LIBADD = 
 libosl_la_SOURCES = boardTable.cc \
                     centering3x3.cc \
                     centering5x3.cc \
