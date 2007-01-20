@@ -158,7 +158,7 @@ namespace osl
       /** drop ¤Î¤ß */
       int libertyAfterAllDrop(const NumEffectState& state) const;
       int libertyAfterAllDrop(const NumEffectState& state, Player attack,
-			      King8Info info, Position king) const
+			      King8Info info) const
       {
 	assert(state.getTurn() == attack);
 	int result = info.libertyCount()-1;

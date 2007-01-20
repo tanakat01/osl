@@ -29,7 +29,7 @@ namespace osl
       Helper(DoUndoMoveLockTest *t) : tester(t)
       {
       }
-      void operator()(Position lastTo)
+      void operator()(Position /*last_to*/)
       {
 	++tester->depth;
 	tester->runRecord();

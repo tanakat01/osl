@@ -6,7 +6,11 @@
 #endif
 
 osl::misc::StaticInitializeTracer::
-StaticInitializeTracer(const char *filename)
+StaticInitializeTracer(const char *
+#ifdef OSL_STATIC_INITIALIZER_TRACE
+		       filename
+#endif
+  )
 {
 #ifdef OSL_STATIC_INITIALIZER_TRACE
   std::cerr << "init " << filename << "\n";

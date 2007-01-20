@@ -256,7 +256,7 @@ namespace osl
 	      if(blocker.isOnBoardByOwner<P>()){
 		// open
 		Open<P>::generate
-		  (state,pos1,blocker,action,pos,
+		  (state,blocker,action,pos,
 		   longToShort(Board_Table.getLongDirection<BLACK>(Offset32(pos,from).blackOffset32<P>())));
 	      }
 	      else{

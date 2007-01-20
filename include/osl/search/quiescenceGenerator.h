@@ -81,7 +81,6 @@ namespace osl
 				     PieceMask pins, MoveVector& moves); 
       static void attackWithKnight(const NumEffectState& state,
 				       PieceMask pins, Position attack_from, 
-				       Position attack_to,
 				       bool has_knight, MoveVector& moves); 
       static void attackSilverWithPawn(const NumEffectState& state,
 				       PieceMask pins, MoveVector& moves); 
@@ -132,8 +131,7 @@ namespace osl
       };
 
     private:
-      static void attackMajorPieceSecondSelection(const NumEffectState& state,
-						  bool target_has_support,
+      static void attackMajorPieceSecondSelection(bool target_has_support,
 						  const MoveVector& src,
 						  MoveVector& out);
       static void attackMajorPieceFirstSelection(const NumEffectState& state,

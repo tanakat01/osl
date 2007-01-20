@@ -159,7 +159,7 @@ struct StorePositionVector{
     store.push_back(pos);
   }
   template<Player P>
-  void doAction(Piece p,Position pos){
+  void doAction(Piece /*p*/,Position pos){
     store.push_back(pos);
   }
   bool isMember(Position pos) const{
@@ -197,7 +197,7 @@ struct CheckOnBoard{
   CheckOnBoard(State& s) : state(s)
   {
   }
-  void operator()(Position to){
+  void operator()(Position /*to*/){
     CPPUNIT_ASSERT(state.isConsistent());
     int count=0;
     for(int num=0;num<40;num++)
