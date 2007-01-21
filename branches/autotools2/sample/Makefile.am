@@ -3,7 +3,7 @@ SUBDIRS = . category performance eval debug opening progress quiescence record
 pkglib_PROGRAMS = checkstat fixed-checkmate random_play legal_moves \
 				  showRecord show_repetition 
 LDADD = $(top_builddir)/lib/libosl.la $(top_builddir)/lib/libosl_tcmalloc.la \
-	$(BOOST_FILESYSTEM_LIB) $(BOOST_THREAD_LIB)
+	$(BOOST_LDFLAGS) $(BOOST_FILESYSTEM_LIB) $(BOOST_THREAD_LIB)
 AM_CXXFLAGS = -I$(top_srcdir)/include $(CUSTOM_FLAGS)											
 
 checkstat_SOURCES       = checkstat.cc
