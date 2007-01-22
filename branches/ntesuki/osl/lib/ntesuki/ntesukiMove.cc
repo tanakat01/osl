@@ -14,19 +14,22 @@ NtesukiMove()
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m)
   : move(m), flags(0),
-    h_proof(1), h_disproof(1)
+    h_a_proof(1), h_a_disproof(1),
+    h_d_proof(1), h_d_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m, Flags f)
   : move(m), flags(f),
-    h_proof(1), h_disproof(1)
+    h_a_proof(1), h_a_disproof(1),
+    h_d_proof(1), h_d_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(const NtesukiMove& m)
   : move(m.move), flags(m.flags),
-    h_proof(m.h_proof), h_disproof(m.h_disproof)
+    h_a_proof(1), h_a_disproof(1),
+    h_d_proof(1), h_d_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove
@@ -37,8 +40,10 @@ operator=(const NtesukiMove& m)
 
   move = m.move;
   flags = m.flags;
-  h_proof = m.h_proof;
-  h_disproof = m.h_disproof;
+  h_a_proof = m.h_a_proof;
+  h_a_disproof = m.h_a_disproof;
+  h_d_proof = m.h_d_proof;
+  h_d_disproof = m.h_d_disproof;
 
   return *this;
 };
@@ -154,10 +159,13 @@ isPawnDropCheckmate() const
 }
 
 void osl::ntesuki::NtesukiMove::
-setHEstimates(unsigned short p, unsigned short d)
+setHEstimates(unsigned short p_a, unsigned short d_a,
+	      unsigned short p_d, unsigned short d_d)
 {
-  h_proof = p;
-  h_disproof = d;
+  h_a_proof = p_a;
+  h_a_disproof = d_a;
+  h_d_proof = p_d;
+  h_d_disproof = d_d;
 }
 
 bool osl::ntesuki::NtesukiMove::
