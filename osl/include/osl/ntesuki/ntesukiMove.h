@@ -75,7 +75,8 @@ namespace osl
       osl::Move move;
       int flags;
     public:
-      unsigned short h_proof, h_disproof;	// 4 byte
+      unsigned short h_a_proof, h_a_disproof;	// 4 byte
+      unsigned short h_d_proof, h_d_disproof;	// 4 byte
       
     public:
       NtesukiMove();
@@ -137,7 +138,8 @@ namespace osl
       bool isPawnDropCheckmate() const;
 
       /* estimates used before the node after the move is expanded */
-      void setHEstimates(unsigned short p, unsigned short d);
+      void setHEstimates(unsigned short p_a, unsigned short d_a,
+			 unsigned short p_d, unsigned short d_d);
       void setCEstimates(unsigned short p, unsigned short d);
 
       /* about the move itself */

@@ -131,7 +131,9 @@ attackForProof(NtesukiRecord* record,
 	       const Move last_move)
 {
   const Player A = P;
+#ifndef NDEBUG
   const Player O = PlayerTraits<P>::opponent;
+#endif
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 

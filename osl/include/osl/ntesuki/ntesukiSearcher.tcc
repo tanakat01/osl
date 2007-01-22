@@ -522,8 +522,8 @@ attack(NtesukiRecord* record,
 	  !read_nopromote && move.isNoPromote()) continue;
       if (!move.isAttack()) continue;
 
-      unsigned int proof = move.h_proof;
-      unsigned int disproof = move.h_disproof;
+      unsigned int proof = move.h_a_proof;
+      unsigned int disproof = move.h_a_disproof;
 
       if (tsumero_estimate && !move.isCheck())
       {
@@ -1181,8 +1181,8 @@ defense(NtesukiRecord* record,
 	continue;
       }
 
-      unsigned int proof = move.h_proof;
-      unsigned int disproof = move.h_disproof;
+      unsigned int proof = move.h_d_proof;
+      unsigned int disproof = move.h_d_disproof;
 
       NtesukiRecord *record_child = table.findWithMove(record, move);
       if (record_child)

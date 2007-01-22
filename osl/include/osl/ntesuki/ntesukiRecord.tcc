@@ -285,22 +285,26 @@ generateMoves(NtesukiMoveList& move_list,
 
     if (move_it->isPass())
     {
-      move_it->setHEstimates(1, 1);
+      unsigned int p_a = 1, d_a = 1, p_d = 1, d_d = 1;
+      move_it->setHEstimates(p_a, d_a, p_d, d_d);
       continue;
     }
 
-    unsigned int proof = 1, disproof = 1;
-#if 0
-    checkmate::LibertyEstimator::defenseH(attacker,
-					  *state,
-					  move,
-					  proof,
-					  disproof);
-    checkmate::LibertyEstimator::attackH(P, *state, move,
-					 proof, disproof);
+    unsigned int p_a = 1, d_a = 1, p_d = 1, d_d = 1;
+#if 1
+    if (state->template getKingPosition<O>().isOnBoard())
+    {
+      checkmate::LibertyEstimator::attackH(P, *state, move_it->getMove(),
+					   p_a, d_a);
+    }
+    if (state->template getKingPosition<P>().isOnBoard())
+    {
+      checkmate::LibertyEstimator::defenseH(P, *state, move_it->getMove(),
+					    p_d, d_d);
+    }
 #endif
 
-    move_it->setHEstimates(proof, disproof);
+    move_it->setHEstimates(p_a, d_a, p_d, d_d);
 
     const Position from = move.from();
     const Position to = move.to();
