@@ -222,6 +222,8 @@ AC_CXX_NAMESPACES
 AC_CHECK_LIB([m], [main], , AC_MSG_ERROR([The math library is required.]), )
 # pthread
 ACX_PTHREAD
+LIBS="$PTHREAD_LIBS $LIBS"
+CUSTOM_FLAGS="$CUSTOM_FLAGS $PTHREAD_CFLAGS"
 # cppunit
 AM_PATH_CPPUNIT(1.8.0, , AC_MSG_ERROR([cppunit is required.]) )
 ## Override CPPUNIT_LIBS because as of now it is "-lcppunit -ldl".
