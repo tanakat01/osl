@@ -2,7 +2,7 @@ Source: libosl
 Section: libs
 Priority: optional
 Maintainer: Daigo Moriwaki <daigo@debian.org>
-Build-Depends: @cdbs@, libstdc++6-4.1-dev, libcppunit-dev (>= 1.10.2-5), libboost-dev (>= 1.33.1-1), libboost-thread-dev (>= 1.33.1-1), libboost-filesystem-dev (>= 1.33.1-1)
+Build-Depends: @cdbs@, libstdc++6-4.1-dev, libcppunit-dev (>= 1.10.2-5), libboost-thread-dev (>= 1.33.1-1), libboost-filesystem-dev (>= 1.33.1-1)
 Standards-Version: 3.6.2
 
 Package: libosl0
