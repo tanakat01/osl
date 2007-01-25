@@ -127,28 +127,38 @@ namespace osl
        */
       template <Player T>
       NtesukiResult attack(NtesukiRecord* record,
-			     const NtesukiRecord* oracle_attack,
-			     const NtesukiRecord* oracle_defense,
-			     unsigned int proofLimit,
-			     unsigned int disproofLimit,
-			     int pass_left,
-			     unsigned short distance,
-			     int non_checkmove_count,
-			     const Move last_move);
+			   const NtesukiRecord* oracle_attack,
+			   const NtesukiRecord* oracle_defense,
+			   unsigned int proofLimit,
+			   unsigned int disproofLimit,
+			   int pass_left,
+			   unsigned short distance,
+			   int non_checkmove_count,
+			   const Move last_move);
+      template <Player T>
+      NtesukiResult attackWithOrder(NtesukiRecord* record,
+				    const NtesukiRecord* oracle_attack,
+				    const NtesukiRecord* oracle_defense,
+				    unsigned int proofLimit,
+				    unsigned int disproofLimit,
+				    int pass_left,
+				    unsigned short distance,
+				    int non_checkmove_count,
+				    const Move last_move);
 
       /**
        * 防御に関する計算
        */
       template <Player T>
       NtesukiResult defense(NtesukiRecord* record,
-			      const NtesukiRecord* oracle_attack,
-			      const NtesukiRecord* oracle_defense,
-			      unsigned int proofLimit,
-			      unsigned int disproofLimit,
-			      int pass_left,
-			      unsigned short distance,
-			      int non_checkmove_count,
-			      const Move last_move);
+			    const NtesukiRecord* oracle_attack,
+			    const NtesukiRecord* oracle_defense,
+			    unsigned int proofLimit,
+			    unsigned int disproofLimit,
+			    int pass_left,
+			    unsigned short distance,
+			    int non_checkmove_count,
+			    const Move last_move);
 
 
       /**

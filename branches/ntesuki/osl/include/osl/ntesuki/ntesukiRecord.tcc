@@ -540,7 +540,8 @@ setDisproofPieces(int pass_left,
 	 move_it != moves.end(); move_it++)
     {
       const NtesukiRecord* record_child = table->findWithMove(this, *move_it);
-      if (!record_child)
+      if (!record_child ||
+	  !record_child->getValue<P>(pass_left).isCheckmateSuccess())
       {
 	ntesuki_assert(move_it->isPass() ||
 		       !move_it->isAttack() ||
