@@ -1,6 +1,7 @@
 /* oslConfig.cc
  */
 #include "osl/oslConfig.h"
+#include <map>
 #include <boost/filesystem/operations.hpp>
 #include <iostream>
 #include <cstdlib>
@@ -54,10 +55,29 @@ const char * osl::OslConfig::home_c_str()
   return home().c_str();
 }
 
-const char *osl::OslConfig::openingBook()
+const char *osl::OslConfig::openingBook(const std::string& filename)
 {
-  static std::string opening = home() + "/data/joseki.dat";
-  return opening.c_str();
+  typedef std::map<std::string,std::string> map_t;
+  static map_t table;
+  map_t::iterator p=table.find(filename);
+  if (p == table.end()) {
+    if (! filename.empty() && filename[0] == '/') {
+      // absolute path
+      p = table.insert(std::make_pair(filename, filename)).first;
+    }
+    else {
+      // relative path
+      std::string opening = home() + "/data/";
+      if (filename == "") {
+	opening += "joseki.dat";      // default
+      }
+      else {
+	opening += filename;
+      }
+      p = table.insert(std::make_pair(filename, opening)).first;
+    }
+  }
+  return p->second.c_str();
 }
 
 /* ------------------------------------------------------------------------- */
