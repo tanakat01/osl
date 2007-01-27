@@ -1,5 +1,8 @@
 /* oslConfig.cc
  */
+#ifdef HAVE_CONFIG_H
+#include "osl/config.h"
+#endif
 #include "osl/oslConfig.h"
 #include <map>
 #include <boost/filesystem/operations.hpp>
