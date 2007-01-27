@@ -14,8 +14,11 @@ namespace osl
     static const std::string& home();
     static const char * home_c_str();
 
-    /** 標準の定跡ファイルを返す */
-    static const char *openingBook();
+    /** 標準の定跡ファイルを返す
+     * @param filename specify to use non-standard file
+     * (absolute path, or home()/data/filename otherwise)
+     */
+    static const char *openingBook(const std::string& filenamme="");
   private:
     static const std::string makeHome();
     static bool isGoodHome(const std::string&);
