@@ -1,5 +1,5 @@
 ACLOCAL_AMFLAGS = -I config
-SUBDIRS = . lib sample test doc tools
+SUBDIRS = . lib sample doc tools
 
 EXTRA_DIST = data
 
@@ -71,6 +71,9 @@ nobase_pkgdata_DATA = data/bigram/attack.txt \
 
 libtool: $(LIBTOOL_DEPS)
 	$(SHELL) ./config.status --recheck
+	
+hoge :
+	cd test; $(MAKE) $(AM_MAKEFLAGS) -f Makefile.orig 
 
 # An original rule. This is not automatically revoked.
 doxygen :
