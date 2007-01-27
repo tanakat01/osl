@@ -77,12 +77,12 @@ fi
 if test "x$GPSSHOGI_HOME" = "x" ; then
   GPSSHOGI_HOME=/usr/share/gpsshogi
 fi
-AC_DEFINE_UNQUOTED([GPSSHOGI_HOME], [$GPSSHOGI_HOME],
+AC_DEFINE_UNQUOTED([GPSSHOGI_HOME], ["$GPSSHOGI_HOME"],
                    [The default GPSSHOGI home directory to look for books and so forth.])
 if test "x$OSL_HOME" = "x" ; then
   OSL_HOME=/usr/share/osl
 fi
-AC_DEFINE_UNQUOTED([OSL_HOME], [$OSL_HOME], 
+AC_DEFINE_UNQUOTED([OSL_HOME], ["$OSL_HOME"], 
                    [The default OSL home directory to look for books and so forth.])
 
 AX_BOOST_BASE([1.33.1])
