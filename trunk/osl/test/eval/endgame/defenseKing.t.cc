@@ -5,6 +5,8 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
+#include <iostream>
+
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::endgame;
@@ -16,6 +18,7 @@ class EndgameDefenseKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testStand);
   CPPUNIT_TEST(testKing);
   CPPUNIT_TEST(testPawnLance);
+  CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testStand();
@@ -28,9 +31,45 @@ public:
   }
   void testKing();
   void testPawnLance();
+  void testSymmetry();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameDefenseKingTest);
+
+void EndgameDefenseKingTest::testSymmetry()
+{
+  for (int king_x=1; king_x <= 9; ++king_x) {
+    for (int king_y=1; king_y <= 9; ++king_y) {
+      const Position bkp(king_x, king_y);
+      const Piece king_b = Piece::makeKing(BLACK, bkp);
+      const Piece king_w = Piece::makeKing(WHITE, bkp.rotate180());
+
+      for (int ptype=PTYPE_PIECE_MIN; ptype<=PTYPE_MAX; ++ptype) {
+	const PtypeO ptypeo_b = newPtypeO(BLACK, static_cast<Ptype>(ptype));
+	const PtypeO ptypeo_w = newPtypeO(WHITE, static_cast<Ptype>(ptype));
+	for (int x=1; x <= 9; ++x) {
+	  for (int y=1; y <= 9; ++y) {
+	    const Position position_b(x,y);
+	    const Position position_w = position_b.rotate180();
+
+	    if (king_b.position() == position_b)
+	      continue;
+
+	    const int value_b=DefenseKing::valueOf(king_b, ptypeo_b, position_b);
+	    const int value_w=DefenseKing::valueOf(king_w, ptypeo_w, position_w);
+	    if (value_b != -value_w) {
+	      std::cerr << king_b << " " << ptypeo_b << " " << position_b
+			<< std::endl;
+	      std::cerr << king_w << " " << ptypeo_w << " " << position_w
+			<< std::endl;
+	    }
+	    CPPUNIT_ASSERT_EQUAL(value_b, -value_w);
+	  }
+	}
+      }
+    }
+  }
+}
 
 void EndgameDefenseKingTest::testPawnLance()
 {
