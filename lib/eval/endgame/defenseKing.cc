@@ -57,6 +57,14 @@ namespace osl
     const CArray<int,9> yss_king_bonus = {{
       0, 0, 0, 150, 450, 900,1300,1550,1600
     }};
+    inline int toEven(int value) 
+    {
+      if (value % 2 == 0)
+	return value;
+      if (value > 0)
+	return value - 1;
+      return value + 1;
+    }
     inline int multiply(int value, int bonus)
     {
       // http://www32.ocn.ne.jp/~yss/book.html#SEC3
@@ -65,12 +73,11 @@ namespace osl
       if (bonus > 100)
 	bonus = (bonus - 100)/3 + 100;
       // yss では持駒の付加価値が2割程度あるため1.2で割る
-      return (value * bonus / 120) & (~1);
+      return toEven(value * bonus / 120);
     }
     inline void adhoc_adjust(int& value, double scale)
     {
-      value = static_cast<int>(value * scale);
-      value &= (~1);
+      value = toEven(static_cast<int>(value * scale));
     }
   } // anonymous namespace
 } // namespace osl
@@ -138,7 +145,7 @@ Table::Table()
 	      else if (king_y == 4)
 		black_bonus = 100;
 	      // 1段目と2段目の玉に対する2段目の飛車は 0.95 あげる
-	      else if (basic_type == ROOK && defense_y == 8 && king_y <= 8)
+	      else if (basic_type == ROOK && defense_y == 8 && king_y >= 8)
 		black_bonus = 95;
 	      else
 		black_bonus = 90;
