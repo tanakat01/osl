@@ -20,7 +20,7 @@ ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
 WARNING_FLAGS += $(WARN_INLINE)
-#else
+else
 OTHERFLAGS = $(DEBUGFLAGS)
 endif
 OTHERFLAGS += -pipe $(CPUOPTION)
