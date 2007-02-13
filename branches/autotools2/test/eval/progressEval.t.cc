@@ -13,11 +13,14 @@ class ProgressEvalTest : public CppUnit::TestFixture
   // 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testBeginning);
   CPPUNIT_TEST(testConsistent);
+  // 
+  CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testBeginning();
   void testConsistent();
+  void testInitial();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEvalTest);
@@ -46,6 +49,24 @@ void ProgressEvalTest::testBeginning()
   CPPUNIT_ASSERT(abs(opening.value()*16 - eval.value())
 		 < ProgressEval::ROUND_UP);
 }
+
+void ProgressEvalTest::testInitial()
+{
+  const NumEffectState state(CsaString(
+			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			       "P2 * -HI *  *  *  *  * -KA * \n"
+			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			       "P4 *  *  *  *  *  *  *  *  * \n"
+			       "P5 *  *  *  *  *  *  *  *  * \n"
+			       "P6 *  *  *  *  *  *  *  *  * \n"
+			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			       "P8 * +KA *  *  *  *  * +HI * \n"
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			       "+\n").getInitialState());
+  ProgressEval eval(state);
+  CPPUNIT_ASSERT_EQUAL(0, eval.endgameValue());
+}
+
 
 void ProgressEvalTest::testLoad()
 {

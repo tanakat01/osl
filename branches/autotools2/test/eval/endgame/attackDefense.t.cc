@@ -19,6 +19,7 @@ class EndgameAttackDeffenseTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testYagura);
   CPPUNIT_TEST(testBlockingSilver);
+  CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMax();
@@ -26,9 +27,27 @@ public:
   void testConsistent();
   void testYagura();
   void testBlockingSilver();
+  void testInitial();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(EndgameAttackDeffenseTest);
+
+void EndgameAttackDeffenseTest::testInitial()
+{
+  const NumEffectState state(CsaString(
+			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			       "P2 * -HI *  *  *  *  * -KA * \n"
+			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			       "P4 *  *  *  *  *  *  *  *  * \n"
+			       "P5 *  *  *  *  *  *  *  *  * \n"
+			       "P6 *  *  *  *  *  *  *  *  * \n"
+			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			       "P8 * +KA *  *  *  *  * +HI * \n"
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			       "+\n").getInitialState());
+  AttackDefense eval(state);
+  CPPUNIT_ASSERT_EQUAL(0, eval.value());
+}
 
 void EndgameAttackDeffenseTest::testMax() 
 {

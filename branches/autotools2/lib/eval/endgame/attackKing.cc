@@ -55,15 +55,22 @@ namespace osl
          50,  50,  50,  50,  50,  50,  0,  0,  0,
          50,  50,  50,  50,  50,  50,  0,  0,  0, 
     }};
+    inline int toEven(int value) 
+    {
+      if (value % 2 == 0)
+	return value;
+      if (value > 0)
+	return value - 1;
+      return value + 1;
+    }
     inline int multiply(int value, int bonus)
     {
       // yss では持駒の付加価値が2割程度あるため1.2で割る
-      return (value * bonus / 120) & (~1); 
+      return toEven(value * bonus / 120); 
     }
     inline void adhoc_adjust(int& value, double scale)
     {
-      value = static_cast<int>(value * scale);
-      value &= (~1);
+      value = toEven(static_cast<int>(value * scale));
     }
   } // anonymous namespace
 } // namespace osl
@@ -254,8 +261,7 @@ Table::Table()
       // 1段玉に対する3段目の駒は価値を1.25倍に
       if (king_y == 1)
       {
-	for (int x = 1; x <= 9; ++x)
-	{
+	for (int x = 1; x <= 9; ++x) {
 	  const Position three(x, 3);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
@@ -267,9 +273,7 @@ Table::Table()
       }
       if (king_y == 9)
       {
-	for (int x = std::max(king_x - 2, 1);
-	     x <= std::min(king_x + 2, 9); ++x)
-	{
+	for (int x = 1; x <= 9; ++x) {
 	  const Position three(x, 7);
 	  for (int ptype = PPAWN; ptype <= ROOK; ptype++)
 	  {
@@ -281,8 +285,8 @@ Table::Table()
       }
       if (king_y <= 2)
       {
-	for (int x = std::max(king_x - 1, 1);
-	     x < std::min(king_x + 1, 9); x++)
+	for (int x = std::max(king_x - 1, 2);
+	     x <= std::min(king_x + 1, 8); x++)
 	{
 	  adhoc_adjust(valueOf(king, WHITE, Position(x, 4), PAWN),
 		       1.25);
@@ -290,8 +294,8 @@ Table::Table()
       }
       if (king_y >= 8)
       {
-	for (int x = std::max(king_x - 1, 1);
-	     x < std::min(king_x + 1, 9); x++)
+	for (int x = std::max(king_x - 1, 2);
+	     x <= std::min(king_x + 1, 8); x++)
 	{
 	  adhoc_adjust(valueOf(king, BLACK, Position(x, 6), PAWN),
 		       1.25);
