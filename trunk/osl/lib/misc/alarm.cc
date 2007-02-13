@@ -10,7 +10,11 @@
 volatile int * volatile osl::misc::Alarm::notify = 0;
 
 void osl::misc::
-Alarm::catchSignal(int signum)
+Alarm::catchSignal(int 
+#ifndef NDEBUG
+	signum
+#endif
+  )
 {
   assert(SIGALRM == signum);
   if (notify)
