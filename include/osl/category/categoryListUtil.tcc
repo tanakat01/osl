@@ -53,7 +53,11 @@ gatherAllMoves(const CategoryEnv& env, MoveSet& out)
 }
 
 template <class Generator>
-void osl::category::CategoryListUtil::
+void 
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+osl::category::CategoryListUtil::
 generate(const CategoryEnv& env, MoveLogProbVector& out)
 {
   boost::function_requires<category::CategoryConcept<Generator> >();

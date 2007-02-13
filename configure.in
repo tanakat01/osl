@@ -118,9 +118,9 @@ case $cc_basename in
         WARNING_FLAGS="$WARNING_FLAGS -Wall -Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith $WARN_UNUSED $WARN_FIELD_INITIALIZER"
         RELEASE_FLAGS="$RELEASE_FLAGS -O3 -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 --param inline-unit-growth=8000 --param max-inline-insns-single=8000"
         CUSTOM_FLAGS="$CUSTOM_FLAGS -pipe"
-        ifndef PROF
+        if test "x$PROF" = x; then
           CUSTOM_FLAGS="$CUSTOM_FLAGS -fomit-frame-pointer"
-        endif
+        fi
         # TODO gcc-4.1
         CPU_FLAGS="$CPU_FLAGS -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION"
       fi
