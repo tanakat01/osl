@@ -4,6 +4,7 @@
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
 #include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -69,7 +70,7 @@ void CsaTest::testSearchInfo()
 }
 
 void CsaTest::setUp(){
-  rec=CsaFile(OSL_DATADIR "../../osl/test/kcc2.csa").getRecord();
+  rec=CsaFile(OslConfig::testFile("hirate.csa")).getRecord();
   state=rec.getInitialState();
   moves=rec.getMoves();
 }

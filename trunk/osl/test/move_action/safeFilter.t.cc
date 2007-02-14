@@ -10,6 +10,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -144,7 +145,7 @@ static void testFile(const std::string& fileName)
 void SafeFilterTest::testFile()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -155,7 +156,7 @@ void SafeFilterTest::testFile()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    ::testFile(CSAFILES "/" + fileName);
+    ::testFile(OslConfig::testCsaFile(fileName));
   }
 }
 

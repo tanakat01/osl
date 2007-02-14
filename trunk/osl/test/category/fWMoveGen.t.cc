@@ -4,6 +4,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -44,13 +45,13 @@ static void testFile(std::string const& fileName)
 
 void FWMoveGenTest::testCover()
 {
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
-    testFile(CSAFILES "/" + fileName);
+    testFile(OslConfig::testCsaFile(fileName));
   }
 }
 

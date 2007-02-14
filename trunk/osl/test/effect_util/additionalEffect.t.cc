@@ -3,6 +3,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/record.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -86,7 +87,7 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 void AdditionalEffectTest::testFiles()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   const int count = isShortTest ? 10 : 100;
@@ -96,7 +97,7 @@ void AdditionalEffectTest::testFiles()
       break;
     if (! isShortTest)
       std::cerr << filename << " ";
-    testFile(CSAFILES "/" + filename);
+    testFile(OslConfig::testCsaFile(filename));
   }
 }
 

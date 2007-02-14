@@ -9,6 +9,7 @@
 // SimpleHashState の DoUndoMoveLock 関係はinstantiate されていないので
 #include "osl/apply_move/doUndoMoveLock.tcc"
 #include "osl/state/pawnMaskState.tcc"
+#include "osl/oslConfig.h"
 
 #include <boost/scoped_array.hpp>
 #include <fstream>
@@ -135,13 +136,13 @@ static void testDiffFile(const std::string& fileName){
 
 
 void SimpleHashStateTest::testDiff(){
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
-    testDiffFile(CSAFILES "/" + fileName);
+    testDiffFile(OslConfig::testCsaFile(fileName));
   }
 }
 
@@ -178,20 +179,20 @@ static void testHashUniqueness(const std::string& fileName){
 }
 
 void SimpleHashStateTest::testHashUniqueness(){
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") 
       break;
-    ::testHashUniqueness(CSAFILES "/" + fileName);
+    ::testHashUniqueness(OslConfig::testCsaFile(fileName));
   }
 }
 
 void SimpleHashStateTest::testDoUndoMove(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -204,7 +205,7 @@ void SimpleHashStateTest::testDoUndoMove(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file(CSAFILES "/"+fileName);
+    CsaFile file(OslConfig::testCsaFile(fileName));
     Record rec=file.getRecord();
     PawnMaskState state(rec.getInitialState());
     SimpleHashState hState(state);

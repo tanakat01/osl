@@ -5,6 +5,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 #include <iostream>
 #include <fstream>
 #include <iomanip>
@@ -337,7 +338,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
 void RepetitionCounterTest::testCsaFiles()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=1000;
@@ -349,7 +350,7 @@ void RepetitionCounterTest::testCsaFiles()
 	break;
     if (! isShortTest)
       std::cerr << filename << " ";
-    testFile(CSAFILES "/" + filename);
+    testFile(OslConfig::testCsaFile(filename));
   }
 }
 

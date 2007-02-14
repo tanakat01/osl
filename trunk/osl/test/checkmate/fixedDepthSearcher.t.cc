@@ -3,6 +3,8 @@
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
+#include "osl/oslConfig.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
@@ -413,10 +415,12 @@ void CheckmateFixedDepthSearcherTest::testCheckInCheck()
 
 int checkCount;
 int checkCounts[20];
-static void testCheckFile(std::string const& fileName)
+static void testCheckFile(std::string filename)
 {
+  filename = OslConfig::testFile(filename);
+  
   checkCount++;
-  Record rec=CsaFile(fileName).getRecord();
+  Record rec=CsaFile(filename).getRecord();
   vector<osl::Move> dummy=rec.getMoves();
   SimpleState sstate=rec.getInitialState();
 
@@ -439,19 +443,19 @@ static void testCheckFile(std::string const& fileName)
 }
 void CheckmateFixedDepthSearcherTest::testCheckFiles()
 {
-  std::ifstream ifs(OSL_DATADIR "kisenCheckProblems/FILES");
+  std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
   if (isShortTest)
     count=2;
-  std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
+  std::string filename;
+  while((ifs >> filename) && (++i<count)) {
+    if(filename == "") 
       break;
     if (! isShortTest)
-      std::cerr << "testCheckFile: " << fileName << " ";
-    testCheckFile(OSL_DATADIR "kisenCheckProblems/" + fileName);
+      std::cerr << "testCheckFile: " << filename << " ";
+    testCheckFile("kisenCheckProblems/" + filename);
   }
   if(!isShortTest){
     std::cerr << std::endl << "checkCount=" << checkCount << std::endl;
@@ -463,10 +467,12 @@ void CheckmateFixedDepthSearcherTest::testCheckFiles()
 
 int noCheckCount;
 int noCheckCounts[20];
-static void testNoCheckFile(std::string const& fileName)
+static void testNoCheckFile(std::string filename)
 {
+  filename = OslConfig::testFile(filename);
+
   noCheckCount++;
-  Record rec=CsaFile(fileName).getRecord();
+  Record rec=CsaFile(filename).getRecord();
   vector<osl::Move> dummy=rec.getMoves();
   SimpleState sstate=rec.getInitialState();
 
@@ -489,19 +495,19 @@ static void testNoCheckFile(std::string const& fileName)
 }
 void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
 {
-  std::ifstream ifs(OSL_DATADIR "kisenNoCheckProblems/FILES");
+  std::ifstream ifs(OslConfig::testFile("kisenNoCheckProblems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=500;
   if (isShortTest)
     count=2;
-  std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
+  std::string filename;
+  while((ifs >> filename) && (++i<count)) {
+    if(filename == "") 
       break;
     if (! isShortTest)
-      std::cerr << "testNoCheckFile: " << fileName << " ";
-    testNoCheckFile(OSL_DATADIR "kisenNoCheckProblems/" + fileName);
+      std::cerr << "testNoCheckFile: " << filename << " ";
+    testNoCheckFile("kisenNoCheckProblems/" + filename);
   }
   if(!isShortTest){
     std::cerr << std::endl << "noCheckCount=" << noCheckCount << std::endl;

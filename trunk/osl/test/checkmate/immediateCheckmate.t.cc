@@ -13,6 +13,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -1131,9 +1132,11 @@ static void level1(NumEffectState &state)
     }
   }
 }
-static void testFile(std::string const& fileName)
+static void testFile(std::string filename)
 {
-  Record rec=CsaFile(fileName).getRecord();
+  filename = OslConfig::testFile(filename);
+  
+  Record rec=CsaFile(filename).getRecord();
   vector<osl::Move> dummy=rec.getMoves();
   SimpleState sstate=rec.getInitialState();
 
@@ -1154,19 +1157,19 @@ void ImmediateCheckmateTest::testFiles()
 {
 	bsearcher.setVerbose(false);
 	wsearcher.setVerbose(false);
-  std::ifstream ifs(OSL_DATADIR "kisenCheckProblems/FILES");
+  std::ifstream ifs(OslConfig::testFile("kisenCheckProblems/FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=10;
   if (isShortTest)
     count=2;
-  std::string fileName;
-  while((ifs >> fileName) && (++i<count)) {
-    if(fileName == "") 
+  std::string filename;
+  while((ifs >> filename) && (++i<count)) {
+    if(filename == "") 
       break;
     if (! isShortTest)
-      std::cerr << "testFilesCheck: " << fileName << " ";
-    testFile(OSL_DATADIR "kisenCheckProblems/" + fileName);
+      std::cerr << "testFilesCheck: " << filename << " ";
+    testFile("kisenCheckProblems/" + filename);
   }
   if(!isShortTest)
     std::cerr << std::endl << "stateCount=" << stateCount <<

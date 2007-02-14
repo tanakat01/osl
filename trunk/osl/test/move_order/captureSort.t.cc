@@ -7,6 +7,8 @@
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -79,13 +81,13 @@ void CaptureSortTest::testOrder(const std::string& fileName)
 }
 
 void CaptureSortTest::testOrder(){
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<10){
     if(fileName == "") break;
-    testOrder(std::string(CSAFILES "/") + fileName);
+    testOrder(std::string(OslConfig::testCsaFile(fileName)));
   }
 }
 

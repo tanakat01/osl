@@ -33,7 +33,7 @@ void OpeningBookTest::testOpen()
 void OpeningBookTest::testMove()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -44,8 +44,7 @@ void OpeningBookTest::testMove()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    std::string fullFileName = CSAFILES "/";
-    fullFileName += fileName;
+    std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
     const osl::vector<osl::Move> moves=rec.getMoves();
@@ -67,7 +66,7 @@ void OpeningBookTest::testMove()
 void OpeningBookTest::testCompactBoard()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -78,8 +77,7 @@ void OpeningBookTest::testCompactBoard()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    std::string fullFileName = CSAFILES "/";
-    fullFileName += fileName;
+    std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
     const osl::vector<osl::Move> moves=rec.getMoves();
@@ -113,7 +111,7 @@ void OpeningBookTest::testCompactBoard()
 void OpeningBookTest::testCompactBoardOrder()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(osl::OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -124,8 +122,7 @@ void OpeningBookTest::testCompactBoardOrder()
   {
     if (! isShortTest)
       std::cerr << fileName << " ";
-    std::string fullFileName = CSAFILES "/";
-    fullFileName += fileName;
+    std::string fullFileName = osl::OslConfig::testCsaFile(fileName);
 
     osl::Record rec=osl::CsaFile(fullFileName).getRecord();
     const osl::vector<osl::Move> moves=rec.getMoves();

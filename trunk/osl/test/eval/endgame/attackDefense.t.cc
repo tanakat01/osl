@@ -52,7 +52,7 @@ void EndgameAttackDeffenseTest::testInitial()
 void EndgameAttackDeffenseTest::testMax() 
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0; i<(isShortTest ? 10 : 100) && (ifs >> file_name) ; i++)
@@ -61,7 +61,7 @@ void EndgameAttackDeffenseTest::testMax()
       std::cerr << '.';
     if (file_name == "") 
       break;
-    file_name = CSAFILES "/" + file_name;
+    file_name = OslConfig::testCsaFile(file_name);
 
     const Record record=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=record.getMoves();

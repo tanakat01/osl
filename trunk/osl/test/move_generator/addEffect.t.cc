@@ -10,6 +10,8 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
+#include "osl/oslConfig.h"
+
 typedef osl::NumEffectState test_state_t;
 
 #include <algorithm>
@@ -592,7 +594,7 @@ static void testMoveFile(const std::string& fileName){
 
 void AddEffectTest::testMoveMember(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=20;
@@ -604,7 +606,7 @@ void AddEffectTest::testMoveMember(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testMoveFile<test_state_t>(CSAFILES "/" + fileName);
+    testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }
 

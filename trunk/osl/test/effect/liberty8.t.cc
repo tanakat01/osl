@@ -4,6 +4,8 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -287,7 +289,7 @@ static void testFile(const std::string& fileName)
 
 void liberty8Test::testCsaFiles(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -299,7 +301,7 @@ void liberty8Test::testCsaFiles(){
 	break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile<SimpleState, NumEffectState>(CSAFILES "/" + fileName);
+    testFile<SimpleState, NumEffectState>(OslConfig::testCsaFile(fileName));
   }
 }
 /* ------------------------------------------------------------------------- */

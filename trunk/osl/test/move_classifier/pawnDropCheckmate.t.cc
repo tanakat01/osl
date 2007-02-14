@@ -12,6 +12,8 @@
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <string>
@@ -179,7 +181,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
 void PawnDropCheckmateTest::testFile()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=1000;
@@ -192,7 +194,7 @@ void PawnDropCheckmateTest::testFile()
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile(CSAFILES "/" + fileName);
+    testFile(OslConfig::testCsaFile(fileName));
     std::cerr << '.';
   }
 }

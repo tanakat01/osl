@@ -5,6 +5,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/pawnMaskState.h"
 #include "osl/record/csaRecord.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -28,7 +29,7 @@ using namespace osl::progress;
 void PtypeProgressTest::testConsistent()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -39,8 +40,7 @@ void PtypeProgressTest::testConsistent()
   {
     if (! isShortTest)
       std::cerr << filename << " ";
-    std::string full_filename = CSAFILES "/";
-    full_filename += filename;
+    std::string full_filename = OslConfig::testCsaFile(filename);
 
     Record rec=CsaFile(full_filename).getRecord();
     PawnMaskState state(rec.getInitialState());

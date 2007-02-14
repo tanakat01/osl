@@ -31,7 +31,7 @@ namespace osl
       }
 
       template <Player PP>
-      void doAction (Piece const& p, Position const& to)
+      void doAction (Piece const& p, Position const& /*to*/)
       {
 	move_generator::Capture<PlayerTraits<PP>::opponent>::template
 	  generate(state, p.position(), action);

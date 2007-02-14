@@ -4,8 +4,8 @@ OSL_HOME = ..
 -include $(OSL_HOME)/makefile.conf
 
 #OSL_DATADIR = $(OSL_HOME)/data
-OSL_DATADIR = $(shell dirname `pwd`)/data/
-CSAFILES = $(OSL_DATADIR)kifdat/
+#OSL_DATADIR = $(shell dirname `pwd`)/data/
+#CSAFILES = $(OSL_DATADIR)kifdat/
 
 LOADLIBES += -lcppunit -lboost_thread$(BOOST_POSTFIX_MT) $(LDLIBS)
 
@@ -13,8 +13,7 @@ CXXOPTFLAGS ?= -O -DDEBUG
 ifneq ($(CXX),icc)
 OTHERFLAGS = -pipe $(DEBUGFLAGS) $(CPUOPTION)
 endif
-CXXFLAGS = -DCSAFILES=\"$(CSAFILES)\" \
-	-DOSL_DATADIR=\"$(OSL_DATADIR)\"  $(CXXOPTFLAGS) $(OTHERFLAGS) \
+CXXFLAGS = $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(GCH_INCLUDES) $(INCLUDES)
 
 PROGRAMS = testBoard testSearch testAll testCategory testOpening

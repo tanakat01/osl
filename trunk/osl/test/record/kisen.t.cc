@@ -1,6 +1,7 @@
 #include "osl/record/kisen.h"
 #include "osl/stl/vector.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -36,8 +37,8 @@ extern bool isShortTest;
 void KisenTest::setUp(){
 }
 
-const char *filename = OSL_DATADIR "kisen/01.kif";
-const char *ipxFilename = OSL_DATADIR "kisen/01.ipx";
+const char *filename = OslConfig::testFile("kisen/01.kif");
+const char *ipxFilename = OslConfig::testFile("kisen/01.ipx");
 
 void KisenTest::testShow(){
   KisenFile kisenFile(filename);

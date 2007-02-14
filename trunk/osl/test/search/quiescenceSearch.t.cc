@@ -13,6 +13,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/misc/realTime.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -696,13 +697,13 @@ static void testIsEvalValueConsistent(std::string const& fileName)
 
 void QuiescenceSearchTest::testEquality()
 {
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0; i<(isShortTest ? 10: 100) && (ifs >> file_name); i++){
     if (file_name == "") 
       break;
-    ::testIsEvalValueConsistent(CSAFILES "/" + file_name);
+    ::testIsEvalValueConsistent(OslConfig::testCsaFile(file_name));
   }
   CPPUNIT_ASSERT(error_count < 50);
   // CPPUNIT_ASSERT_EQUAL(0, error_count);

@@ -3,6 +3,7 @@
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/pawnMaskState.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -128,7 +129,7 @@ void Neighboring8DirectTest::testTable()
 void Neighboring8DirectTest::testEqual()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int max=100;
   if (isShortTest)
@@ -139,8 +140,7 @@ void Neighboring8DirectTest::testEqual()
   {
     if (! isShortTest)
       std::cerr << filename << " ";
-    std::string full_filename = CSAFILES "/";
-    full_filename += filename;
+    std::string full_filename = OslConfig::testCsaFile(filename);
 
     Record rec=CsaFile(full_filename).getRecord();
     PawnMaskState state(rec.getInitialState());
