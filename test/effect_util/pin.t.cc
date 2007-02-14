@@ -2,6 +2,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -209,7 +210,7 @@ public:
   }
   void testEquality()
   {
-    std::ifstream ifs(CSAFILES "/FILES");
+    std::ifstream ifs(OslConfig::testCsaFile("FILES"));
     CPPUNIT_ASSERT(ifs);
     int i=0;
     int count=100;
@@ -221,7 +222,7 @@ public:
 	break;
       if (! isShortTest)
 	std::cerr << file_name << " ";
-      testEquality(CSAFILES "/" + file_name);
+      testEquality(OslConfig::testCsaFile(file_name));
     }
   }
   void testCount();

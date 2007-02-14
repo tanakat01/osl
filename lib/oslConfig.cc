@@ -6,36 +6,36 @@
 #include <iostream>
 #include <cstdlib>
 
-bool osl::OslConfig::isGoodHome(const std::string& dir)
+bool osl::OslConfig::isGoodDir(const std::string& dir)
 {
   return boost::filesystem::exists(dir)
     && boost::filesystem::is_directory(dir);
 }
 
-void osl::OslConfig::trySetHome(std::string& home, const std::string& dir)
+void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
 {
-  if (isGoodHome(dir))
+  if (isGoodDir(candidate))
   {
-    home = dir;
+    dir = candidate;
     return;
   }
-  std::cerr << "skipping " << dir << std::endl;
+  std::cerr << "skipping " << candidate << std::endl;
 }
 
 const std::string osl::OslConfig::makeHome()
 {
   std::string result;
   if (const char *env = getenv("GPSSHOGI_HOME"))
-    trySetHome(result, env);
+    trySetDir(result, env);
   
 #if defined GPSSHOGI_HOME
   if (result.empty())
-    trySetHome(result, GPSSHOGI_HOME);
+    trySetDir(result, GPSSHOGI_HOME);
 #endif
 
   if (result.empty())
     if (const char *env = getenv("OSL_HOME"))
-      trySetHome(result, env);
+      trySetDir(result, env);
 
   if (result.empty())
     result = OSL_HOME;
@@ -55,26 +55,85 @@ const char * osl::OslConfig::home_c_str()
   return home().c_str();
 }
 
+const std::string osl::OslConfig::makeTest()
+{
+  std::string result;
+  if (const char *env = getenv("OSL_TEST"))
+    trySetDir(result, env);
+
+  if (result.empty())
+    result = home() + "/data";	// 今はdata内に混在
+
+  std::cerr << "using " << result << " as OSL_TEST" << std::endl;
+  return result;
+}
+
+const std::string osl::OslConfig::test()
+{
+  static const std::string test_directory = makeTest();
+  return test_directory;
+}
+
+namespace 
+{
+  struct NameHolder : std::map<std::string,std::string>
+  {
+    std::string directory;
+
+    NameHolder(const std::string& d) : directory(d)
+    {
+      directory += "/";
+    }
+
+    iterator add(const std::string& key, const std::string& value)
+    {
+      return insert(std::make_pair(key, value)).first;
+    }
+    iterator addRelative(const std::string& key, const std::string& filename)
+    {
+      std::string value = directory + filename;
+      return add(key, value);
+    }
+    iterator addRelative(const std::string& filename)
+    {
+      return addRelative(filename, filename);
+    }
+  };
+}
+
+const char * osl::OslConfig::testFile(const std::string& filename)
+{
+  static NameHolder table(test());
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char * osl::OslConfig::testCsaFile(const std::string& filename)
+{
+  static NameHolder table(test()+"/kifdat");
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
 const char *osl::OslConfig::openingBook(const std::string& filename)
 {
-  typedef std::map<std::string,std::string> map_t;
-  static map_t table;
-  map_t::iterator p=table.find(filename);
+  static NameHolder table(home()+"/data");
+  NameHolder::iterator p=table.find(filename);
   if (p == table.end()) {
     if (! filename.empty() && filename[0] == '/') {
       // absolute path
-      p = table.insert(std::make_pair(filename, filename)).first;
+      p = table.add(filename, filename);
     }
     else {
       // relative path
-      std::string opening = home() + "/data/";
-      if (filename == "") {
-	opening += "joseki.dat";      // default
-      }
-      else {
-	opening += filename;
-      }
-      p = table.insert(std::make_pair(filename, opening)).first;
+      p = table.addRelative(filename, 
+			    (filename == "" ? "joseki.dat" : filename));
     }
   }
   return p->second.c_str();

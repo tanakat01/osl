@@ -7,6 +7,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include "osl/oslConfig.h"
 #include <fstream>
 #include <string>
 
@@ -18,14 +19,14 @@ void consistencyTest()
   using namespace osl;
 
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
   {
     if (file_name == "") 
       break;
-    file_name = CSAFILES "/" + file_name;
+    file_name = OslConfig::testCsaFile(file_name);
 
     const Record rec=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=rec.getMoves();

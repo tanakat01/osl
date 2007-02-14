@@ -9,6 +9,8 @@
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 #include <fstream>
 #include <iostream>
 #include <cppunit/TestCase.h>
@@ -99,13 +101,13 @@ static void testMoveFile(const std::string& fileName){
 
 void generateAllMovesTest::testMoveMember(){
   // std::cerr << std::endl << " generateAllMovesTest::testMoveMember" << std::endl;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   std::string fileName;
   while((ifs >> fileName) && ++i<100){
     if(fileName == "") break;
-    testMoveFile(CSAFILES "/" + fileName);
+    testMoveFile(OslConfig::testCsaFile(fileName));
   }
 }
 

@@ -10,9 +10,14 @@ namespace osl
   /** osl の実行環境に関する指定 */
   struct OslConfig
   {
-    /** compile時に指定されたディレクトリを返す. まだ実行時の指定はできない */
+    /** compile時に指定されたディレクトリを返す. 実行時の指定は環境変数で */
     static const std::string& home();
     static const char * home_c_str();
+
+    /** テストケースのデータ */
+    static const std::string test();
+    static const char *testFile(const std::string& filename);
+    static const char *testCsaFile(const std::string& filename);
 
     /** 標準の定跡ファイルを返す
      * @param filename specify to use non-standard file
@@ -21,8 +26,9 @@ namespace osl
     static const char *openingBook(const std::string& filenamme="");
   private:
     static const std::string makeHome();
-    static bool isGoodHome(const std::string&);
-    static void trySetHome(std::string&, const std::string&);
+    static const std::string makeTest();
+    static bool isGoodDir(const std::string&);
+    static void trySetDir(std::string&, const std::string&);
   };
 }
 

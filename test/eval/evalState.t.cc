@@ -5,6 +5,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -70,13 +71,13 @@ static void testFileConsistent(std::string const& fileName){
 }
 
 void EvalTest::testConsistent(){
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
     if(fileName == "") 
       break;
-    testFileConsistent(CSAFILES "/" + fileName);
+    testFileConsistent(OslConfig::testCsaFile(fileName));
   }
 }
 
@@ -108,7 +109,7 @@ void EvalTest::testSimpleEval()
 void EvalTest::testDoUndoMove()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -121,7 +122,7 @@ void EvalTest::testDoUndoMove()
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    CsaFile file(CSAFILES "/"+fileName);
+    CsaFile file(OslConfig::testCsaFile(fileName));
     Record rec=file.getRecord();
     EvalHashEffectState eState(rec.getInitialState());
 

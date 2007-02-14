@@ -4,6 +4,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -86,7 +87,7 @@ testSuicide0()
 void AddEffect8DefenseTest::
 testTest11()
 {
-  CsaFile file(OSL_DATADIR "grimbergen_testset/test11.csa");
+  CsaFile file(OslConfig::testFile("grimbergen_testset/test11.csa"));
   SimpleState sstate = file.getInitialState ();
   const osl::vector<Move> moves=file.getRecord().getMoves();
   NumEffectState state(sstate);

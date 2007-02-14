@@ -12,6 +12,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -173,11 +174,11 @@ static void testFile(std::string const& fileName)
 
 void StandardMoveGeneratorTest::testCover()
 {
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName) ; i++){
-    testFile(CSAFILES "/" + fileName);
+    testFile(OslConfig::testCsaFile(fileName));
   }
   CPPUNIT_ASSERT(over_fifteen < 5);
 }

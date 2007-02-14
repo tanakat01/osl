@@ -4,6 +4,7 @@
 #include "osl/misc/random.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -265,7 +266,7 @@ void PieceStandTest::testAddSubAtmostOnePiece()
 void PieceStandTest::testNextPrev() 
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0;i<(isShortTest ? 10 : 900) && (ifs >> file_name) ; i++)
@@ -274,7 +275,7 @@ void PieceStandTest::testNextPrev()
       std::cerr << '.';
     if (file_name == "") 
       break;
-    file_name = CSAFILES "/" + file_name;
+    file_name = OslConfig::testCsaFile(file_name);
 
     const Record record=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=record.getMoves();

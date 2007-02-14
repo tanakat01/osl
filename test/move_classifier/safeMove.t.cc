@@ -7,6 +7,8 @@
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 #include <iostream>
 #include <fstream>
 #include <cppunit/TestCase.h>
@@ -136,7 +138,7 @@ static void testMoveFile(const std::string& fileName){
 }
 void SafeMoveTest::testFile(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=50;
@@ -148,6 +150,6 @@ void SafeMoveTest::testFile(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testMoveFile<test_state_t>(CSAFILES "/" + fileName);
+    testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }

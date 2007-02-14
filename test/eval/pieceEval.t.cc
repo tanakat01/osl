@@ -498,13 +498,13 @@ static void testIsEvalValueConsistent(std::string const& fileName){
 
 void PieceEvalTest::testIsEvalValueConsistent()
 {
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
   for(int i=0;i<100 && (ifs >> fileName); i++){
     if(fileName == "") 
       break;
-    ::testIsEvalValueConsistent(CSAFILES "/" + fileName);
+    ::testIsEvalValueConsistent(OslConfig::testCsaFile(fileName));
   }
 }
 

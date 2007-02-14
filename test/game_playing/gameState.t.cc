@@ -4,6 +4,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -120,7 +121,7 @@ void GameStateTest::testRootHistoryImmediateUse()
 void GameStateTest::testRootHistoryFiles()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0; i<(isShortTest ? 10: 300) && (ifs >> file_name); i++){
@@ -128,7 +129,7 @@ void GameStateTest::testRootHistoryFiles()
       break;
     if (! isShortTest)
       std::cerr << file_name << "\n";
-    file_name = CSAFILES "/" + file_name;
+    file_name = OslConfig::testCsaFile(file_name);
     Record rec=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=rec.getMoves();
     testRootHistoryRecord(SimpleState(HIRATE), moves);

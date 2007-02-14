@@ -4,6 +4,7 @@
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -29,13 +30,13 @@ void TrapRookTest::testFindInRecord()
   extern bool isShortTest;
   if (isShortTest)
     return;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
   for (int i=0; i<1000 && (ifs >> file_name); i++){
     if (file_name == "") 
       break;
-    file_name = CSAFILES "/" + file_name;
+    file_name = OslConfig::testCsaFile(file_name);
     const Record record=CsaFile(file_name).getRecord();
     NumEffectState state(record.getInitialState());
     const vector<osl::Move> moves=record.getMoves();

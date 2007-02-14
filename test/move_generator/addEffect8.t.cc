@@ -10,6 +10,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -908,7 +909,7 @@ static void testDropFile(const std::string& fileName){
 
 void AddEffect8Test::testDropMember(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=20;
@@ -920,7 +921,7 @@ void AddEffect8Test::testDropMember(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testDropFile(CSAFILES "/" + fileName);
+    testDropFile(OslConfig::testCsaFile(fileName));
   }
 }
 
@@ -966,7 +967,7 @@ static void testMoveFile(const std::string& fileName){
 
 void AddEffect8Test::testMoveMember(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=20;
@@ -978,6 +979,6 @@ void AddEffect8Test::testMoveMember(){
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testMoveFile(CSAFILES "/" + fileName);
+    testMoveFile(OslConfig::testCsaFile(fileName));
   }
 }

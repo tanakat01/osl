@@ -11,6 +11,8 @@
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
+
 typedef osl::NumEffectState test_state_t;
 #include <fstream>
 #include <iostream>
@@ -220,7 +222,7 @@ static void testFile(const std::string& fileName)
 void generatePromoteTest::testFile()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -233,7 +235,7 @@ void generatePromoteTest::testFile()
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    ::testFile(CSAFILES "/" + fileName);
+    ::testFile(OslConfig::testCsaFile(fileName));
   }
 }
 // ;;; Local Variables:

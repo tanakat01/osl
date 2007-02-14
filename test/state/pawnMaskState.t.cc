@@ -4,6 +4,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/pawnMaskState.h"
 #include "osl/state/simpleState.tcc"
+#include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -217,7 +218,7 @@ void pawnMaskStateTest::testDoUndoMove(){
 
 
 void pawnMaskStateTest::testDoUndoMoveFiles(){
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -230,7 +231,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
     if (! isShortTest)
       std::cerr << fileName << " ";
 
-    fileName = CSAFILES "/" + fileName;
+    fileName = OslConfig::testCsaFile(fileName);
     Record rec=CsaFile(fileName).getRecord();
     PawnMaskState state(rec.getInitialState());
     vector<osl::Move> moves=rec.getMoves();

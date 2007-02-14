@@ -9,6 +9,7 @@
 #include "osl/container/pieceVector.h"
 #include "osl/effect_action/storePiece.h"
 #include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/oslConfig.h"
 
 #include <iomanip>
 #include <fstream>
@@ -412,7 +413,7 @@ static void testFile(const std::string& fileName)
 void EffectTest::testCsaFiles()
 {
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -424,7 +425,7 @@ void EffectTest::testCsaFiles()
       break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile(CSAFILES "/" + fileName);
+    testFile(OslConfig::testCsaFile(fileName));
   }
 }
 
@@ -432,7 +433,7 @@ class MyAction
 {
   vector<Piece> pieces;
 public:
-  void doAction(state_t& state,Piece p,Position pos)
+  void doAction(state_t& /*state*/,Piece p,Position /*pos*/)
   {
     pieces.push_back(p);
   }

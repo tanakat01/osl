@@ -8,6 +8,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/oslConfig.h"
 
 // typedef osl::SimpleState test_state_t;
 typedef osl::NumEffectState test_state_t;
@@ -417,7 +418,7 @@ static void testMoveFile(const std::string& fileName){
 
 void EscapeMovesTest::testMoveMember(){
   extern bool isShortTest;
-  std::ifstream ifs(CSAFILES "/FILES");
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   int i=0;
   int count=100;
@@ -427,7 +428,7 @@ void EscapeMovesTest::testMoveMember(){
   while((ifs >> fileName) && ++i<count){
     if (fileName == "") 
 	break;
-    testMoveFile<test_state_t>(CSAFILES "/" + fileName);
+    testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }
 
