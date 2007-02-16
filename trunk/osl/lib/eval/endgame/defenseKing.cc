@@ -87,6 +87,7 @@ namespace osl
 osl::eval::endgame::DefenseKing::
 Table::Table()
 {
+  // BLACKのKINGに対するBLACKの価値を書き，WHITEの駒の価値は最後に反転させる．
   data.fill(0);
   for (int king_x=1; king_x<=9; ++king_x)
   {
@@ -108,12 +109,9 @@ Table::Table()
 	     : 0);
 	valueOf(king, BLACK, Position::STAND(), ptype) = ptype_value
 	  + stand_bonus;
-	valueOf(king, WHITE, Position::STAND(), ptype) = -ptype_value 
-	  - stand_bonus;
 	if (ptype == KNIGHT || ptype == LANCE)
 	{
 	  adhoc_adjust(valueOf(king, BLACK, Position::STAND(), ptype), 0.85);
-	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 0.85);
 	}
 	// 盤上
 	if (basic_type == KING)
@@ -121,8 +119,6 @@ Table::Table()
 	  // 玉は入玉を考慮
 	  valueOf(king, BLACK, king, ptype) 
 	    = ptype_value + yss_king_bonus[9-king_y];
-	  valueOf(king, WHITE, king, ptype) 
-	    = -ptype_value - yss_king_bonus[king_y-1];
 	  continue;
 	}
 	      
@@ -152,28 +148,13 @@ Table::Table()
 
 	      valueOf(king, BLACK, defender, ptype) =
 		multiply(ptype_value, black_bonus);
-
-	      int white_bonus;
-	      if (king_y > 6)
-		white_bonus = 105;
-	      else if (king_y == 6)
-		white_bonus = 100;
-	      else if (basic_type == ROOK && defense_y == 2 && king_y <= 2)
-		white_bonus = 95;
-	      else
-		white_bonus = 90;
-
-	      valueOf(king, WHITE, defender, ptype) =
-		-multiply(ptype_value, white_bonus);
 	      continue;
 	    }
 	    int relative_y_black_king = king_y - defense_y;
-	    int relative_y_white_king = defense_y - king_y;
 	    if (ptype == KNIGHT || ptype == LANCE)
 	    {
 	      // 桂香は一段遠くから評価
 	      relative_y_black_king++;
-	      relative_y_white_king++;
 	    }
 	    else if (ptype == PAWN)
 	    {
@@ -186,20 +167,10 @@ Table::Table()
 	      {
 		relative_y_black_king = 1;
 	      }
-	      if (relative_y_white_king == 1)
-	      {
-		relative_y_white_king = 2;
-	      }
-	      else if (relative_y_white_king == 2)
-	      {
-		relative_y_white_king = 1;
-	      }
 	    }
 
 	    int bonus_black_king
 	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
-	    int bonus_white_king
-	      = yss_bonus[relative_x + (-relative_y_white_king+9)*9];
 	    // 端の方にはボーナスをあげない (自玉の近くの端歩以外
 	    if (near_edge || ptype == LANCE)
 	    {
@@ -207,10 +178,6 @@ Table::Table()
 		    (defense_x == 1 || defense_x == 9) &&
 		    defense_y < king_y))
 		bonus_black_king = std::min(100, bonus_black_king);
-	      if (!(ptype == PAWN &&
-		    (defense_x == 1 || defense_x == 9) &&
-		    defense_y > king_y))
-		bonus_white_king = std::min(100, bonus_white_king);
 	    }
 	    if (ptype == KNIGHT)
 	    {
@@ -221,15 +188,11 @@ Table::Table()
 	      else
 	      {
 		bonus_black_king = std::min(100, bonus_black_king);
-		bonus_white_king = std::min(100, bonus_white_king);
 	      }
 	    }
 
 	    const int black_defense =  multiply(ptype_value,bonus_black_king);
-	    const int white_defense = -multiply(ptype_value,bonus_white_king);
-
 	    valueOf(king, BLACK, defender, ptype) = black_defense;
-	    valueOf(king, WHITE, defender, ptype) = white_defense;
 	  }
 	}
       }
@@ -245,14 +208,9 @@ Table::Table()
       {
 	const Position b(x,2);
 	valueOf(king, BLACK, b, LANCE) = valueOf(king, BLACK, b, PAWN);
-	const Position w(x,8);
-	valueOf(king, WHITE, w, LANCE) = valueOf(king, WHITE, w, PAWN);
 	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), GOLD), 0.5);
 	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), SILVER), 0.5);
 	adhoc_adjust(valueOf(king, BLACK, Position(x, 1), PSILVER), 0.5);
-	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), GOLD), 0.5);
-	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), SILVER), 0.5);
-	adhoc_adjust(valueOf(king, WHITE, Position(x, 9), PSILVER), 0.5);
       }
 
       if (king_x < 6)
@@ -262,24 +220,12 @@ Table::Table()
 	valueOf(king, BLACK, Position(9, 7), LANCE) = 0;
 	valueOf(king, BLACK, Position(8, 9), KNIGHT) = 0;
 
-	valueOf(king, WHITE, Position(9, 1), LANCE) = 0;
-	valueOf(king, WHITE, Position(9, 2), LANCE) = 0;
-	valueOf(king, WHITE, Position(9, 3), LANCE) = 0;
-	valueOf(king, WHITE, Position(8, 1), KNIGHT) = 0;
-
 	valueOf(king, BLACK, Position(9, 1), GOLD) = 0;
 	valueOf(king, BLACK, Position(9, 1), SILVER) = 0;
 	valueOf(king, BLACK, Position(9, 1), PSILVER) = 0;
 	valueOf(king, BLACK, Position(8, 1), GOLD) = 0;
 	valueOf(king, BLACK, Position(8, 1), SILVER) = 0;
 	valueOf(king, BLACK, Position(8, 1), PSILVER) = 0;
-
-	valueOf(king, WHITE, Position(9, 9), GOLD) = 0;
-	valueOf(king, WHITE, Position(9, 9), SILVER) = 0;
-	valueOf(king, WHITE, Position(9, 9), PSILVER) = 0;
-	valueOf(king, WHITE, Position(8, 9), GOLD) = 0;
-	valueOf(king, WHITE, Position(8, 9), SILVER) = 0;
-	valueOf(king, WHITE, Position(8, 9), PSILVER) = 0;
       }
 
       if (king_x > 4)
@@ -289,24 +235,12 @@ Table::Table()
 	valueOf(king, BLACK, Position(1, 7), LANCE) = 0;
 	valueOf(king, BLACK, Position(2, 9), KNIGHT) = 0;
 
-	valueOf(king, WHITE, Position(1, 1), LANCE) = 0;
-	valueOf(king, WHITE, Position(1, 2), LANCE) = 0;
-	valueOf(king, WHITE, Position(1, 3), LANCE) = 0;
-	valueOf(king, WHITE, Position(2, 1), KNIGHT) = 0;
-
 	valueOf(king, BLACK, Position(1, 1), GOLD) = 0;
 	valueOf(king, BLACK, Position(1, 1), PSILVER) = 0;
 	valueOf(king, BLACK, Position(1, 1), SILVER) = 0;
 	valueOf(king, BLACK, Position(2, 1), GOLD) = 0;
 	valueOf(king, BLACK, Position(2, 1), SILVER) = 0;
 	valueOf(king, BLACK, Position(2, 1), PSILVER) = 0;
-
-	valueOf(king, WHITE, Position(1, 9), GOLD) = 0;
-	valueOf(king, WHITE, Position(1, 9), SILVER) = 0;
-	valueOf(king, WHITE, Position(1, 9), PSILVER) = 0;
-	valueOf(king, WHITE, Position(2, 9), GOLD) = 0;
-	valueOf(king, WHITE, Position(2, 9), SILVER) = 0;
-	valueOf(king, WHITE, Position(2, 9), PSILVER) = 0;
       }
     }
   }
@@ -326,24 +260,36 @@ Table::Table()
   valueOf(Position(2,9), BLACK, Position(2,9), KING) += pawn_value*3;
   valueOf(Position(3,9), BLACK, Position(3,9), KING) += pawn_value*2;
 
-  valueOf(Position(9,2), WHITE, Position(9,2), KING) -= pawn_value*3;
-  valueOf(Position(8,2), WHITE, Position(8,2), KING) -= pawn_value*3;
-  valueOf(Position(7,2), WHITE, Position(7,2), KING) -= pawn_value*3;
-  valueOf(Position(1,2), WHITE, Position(1,2), KING) -= pawn_value*3;
-  valueOf(Position(2,2), WHITE, Position(2,2), KING) -= pawn_value*3;
-  valueOf(Position(3,2), WHITE, Position(3,2), KING) -= pawn_value*3;
-
-  valueOf(Position(9,1), WHITE, Position(9,1), KING) -= pawn_value*3;
-  valueOf(Position(8,1), WHITE, Position(8,1), KING) -= pawn_value*3;
-  valueOf(Position(7,1), WHITE, Position(7,1), KING) -= pawn_value*2;
-  valueOf(Position(1,1), WHITE, Position(1,1), KING) -= pawn_value*3;
-  valueOf(Position(2,1), WHITE, Position(2,1), KING) -= pawn_value*3;
-  valueOf(Position(3,1), WHITE, Position(3,1), KING) -= pawn_value*2;
-
   adhoc_adjust(valueOf(Position(1,1), BLACK, Position::STAND(), BISHOP), 0.95);
   adhoc_adjust(valueOf(Position(9,1), BLACK, Position::STAND(), BISHOP), 0.95);
-  adhoc_adjust(valueOf(Position(1,9), WHITE, Position::STAND(), BISHOP), 0.95);
-  adhoc_adjust(valueOf(Position(9,9), WHITE, Position::STAND(), BISHOP), 0.95);
+
+  // BLACK/WHITE 反転
+  for (int king_x=1; king_x<=9; ++king_x) {
+    for (int king_y=1; king_y<=9; ++king_y) {
+      const Position king_b(king_x, king_y);
+      const Position king_w = king_b.rotate180();
+      
+      for (int p=PTYPE_PIECE_MIN; p<=PTYPE_MAX; ++p) {
+	const Ptype ptype = static_cast<Ptype>(p);
+	assert(isPiece(ptype));
+
+	// 持駒
+	valueOf(king_w, WHITE, Position::STAND(), ptype)
+	  = - valueOf(king_b, BLACK, Position::STAND(), ptype);
+
+	// 盤上
+	for (int defense_x=1; defense_x<=9; ++defense_x) {
+	  for (int defense_y=1; defense_y<=9; ++defense_y) {
+	    const Position defense_b(defense_x, defense_y); // blackへのblackの防御
+	    const Position defense_w = defense_b.rotate180();
+
+	    valueOf(king_w, WHITE, defense_w, ptype)
+	      = - valueOf(king_b, BLACK, defense_b, ptype);
+	  }
+	}
+      }
+    }
+  }
 }
 // ;;; Local Variables:
 // ;;; mode:c++
