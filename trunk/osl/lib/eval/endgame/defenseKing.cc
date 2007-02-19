@@ -191,7 +191,21 @@ Table::Table()
 	      }
 	    }
 
-	    const int black_defense =  multiply(ptype_value,bonus_black_king);
+	    int black_defense =  multiply(ptype_value,bonus_black_king);
+	    const bool near_center 
+	      = abs(defense_x-king_x)==1 &&
+	      (((king_x < 3) && (defense_x > king_x))
+	       || ((king_x > 7) && (defense_x < king_x)));
+	    if(defense_x==king_x || near_center){
+	      if(defense_y==king_y-1){
+		if(king_y==9 && (king_x==1 || king_x==9))
+		  black_defense+=600;
+		else if(defense_x!=king_x && king_y==8 && (king_x==2 || king_x==8))
+		  black_defense+=200;
+		else
+		  black_defense+=400;
+	      }
+	    }
 	    valueOf(king, BLACK, defender, ptype) = black_defense;
 	  }
 	}
