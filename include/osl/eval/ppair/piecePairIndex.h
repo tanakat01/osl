@@ -25,6 +25,11 @@ namespace osl
 	static const unsigned int maxPieceIndex = maxPositionIndex*maxPtypeOIndex;
 	static const unsigned int maxPairIndex = maxPieceIndex*maxPieceIndex;
 
+	static unsigned int selfIndexOf(unsigned int i) 
+	{
+	  return indexOf(i, i);
+	}
+
 	static unsigned int indexOf(unsigned int i1, unsigned int i2)
 	{
 	  assert(i1 < maxPieceIndex);
