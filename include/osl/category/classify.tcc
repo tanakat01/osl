@@ -29,15 +29,15 @@ generate(const CategoryEnv& env, MoveLogProbVector& out)
   {
     // TODO: ここで分類/確率を調べるコードを効率化したい
     // 例えば，drop moveではCaptureやPromoteはないなど
-    const int max = env.limit+1;
+    const int max = threatmate ? ((env.limit+1)*5/4+1) : (env.limit+1);
     const int diff = MoveEvaluation::evalDetailed(env, *p, sendoffs);
     
-    const int prob = getMinProb(SubCategories(), env, *p, diff, max);
+    int prob = getMinProb(SubCategories(), env, *p, diff, max);
     assert(prob);
-    if (prob < max)
+    if (threatmate)
+      prob = prob*4/5;
+    if (prob < env.limit+1)
       out.push_back(*p, prob);
-    else if (threatmate)
-      out.push_back(*p, std::min(prob, env.limit));
   }
 }
       
