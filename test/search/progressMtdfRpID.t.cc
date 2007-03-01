@@ -68,7 +68,7 @@ testProblems(SearchRecorder& recorder,
     recorder.stream() << "\nfile " << i << " limit " << depth << "\n";
     recorder.stream() << state;
     mtdf_searcher.setInitialGuess();
-    const Move bestMove = mtdf_searcher.computeBestMoveIteratively(depth);
+    const Move bestMove = mtdf_searcher.computeBestMoveIteratively(depth,200);
 
     if (! problems[i].acceptable(bestMove))
     {
