@@ -332,20 +332,12 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
       SimpleHashRecord *next_record=0;
       state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &next_record, helper);
 
-      // root だけ打歩詰を厳密に
+      // 打歩詰を厳密に
       if (base_t::isWinValue(P, result) && (! move.isPass())
 	  && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	  ::isMember(state.state(), move))
       {
-	if (depthFromRoot() == 0)
-	{
-	  result = base_t::winByFoul(alt(P));
-	}
-	else
-	{
-	  // 勝に近いはず
-	  result = ev.value() + base_t::threatmatePenalty(alt(P));
-	}
+	result = base_t::winByFoul(alt(P));
       }
     }
     if (EvalTraits<P>::betterThan(result, cur_val))

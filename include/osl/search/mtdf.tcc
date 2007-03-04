@@ -329,7 +329,8 @@ computeBestMoveOfPlayer(int limit)
       = ((limit < 500) 
 	 ? 800 
 	 : ((limit < 700) ? 3800 : 4000));
-    const int checkmate_max = checkmate::limitToCheckCount(check_limit);
+    const int checkmate_max = std::max((size_t)20000,
+				       checkmate::limitToCheckCount(check_limit));
     const int checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
     if (checkmate_node > 0)
     {

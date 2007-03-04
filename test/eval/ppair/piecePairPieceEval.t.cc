@@ -60,7 +60,7 @@ void PiecePairPieceEvalTest::testPieces()
 	const unsigned int index = PiecePairIndex::indexOf(position, ptypeo);
 	const int value = PiecePairPieceTable::Table.valueOf(index, index);
 	const int ptype_value = Ptype_Eval_Table.value(ptypeo);
-	CPPUNIT_ASSERT(abs(value - ptype_value) <= 150/*128*/);
+	CPPUNIT_ASSERT((abs(value - ptype_value) <= 150+PtypeEvalTraits<GOLD>::val*4/5));
       }
     }
   }
@@ -110,7 +110,7 @@ void PiecePairPieceEvalTest::testSum()
   CPPUNIT_ASSERT(ifs);
   std::string file_name;
 
-  const int tolerance = (40*39/2)*128/100; // cumulative errors
+  const int tolerance = (40*39/2)*128/100+PtypeEvalTraits<GOLD>::val*4/5*4; // cumulative errors
   int large_errors = 0;
   for (int i=0;i<(isShortTest ? 20 : 400) && (ifs >> file_name) ; i++)
   {
@@ -139,7 +139,7 @@ void PiecePairPieceEvalTest::testSum()
       const int expected = piece_eval.value() + (raw_eval.rawValue()*128/100)
 	+ PiecePairPieceEval::standBonus(state);
       const int actual = sum_eval.rawValue();
-      if (abs(expected - actual) >= 100)
+      if (abs(expected - actual) >= tolerance)
       {
 	++large_errors;
 	std::cerr << expected - actual << "\n";
