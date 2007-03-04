@@ -75,12 +75,23 @@ void adjustDual(PiecePairRawTable& table,
 		Position king, Position attacker, Ptype attackerType,
 		int blackAttackBonus, int whiteAttackBonus)
 {
-  adjustKingBonus(table, king.positionForBlack<WHITE>(), newPtypeO(BLACK, KING),
-	 attacker.positionForBlack<WHITE>(), newPtypeO(WHITE, attackerType),
+  adjustKingBonus(table, king.rotate180(), newPtypeO(BLACK, KING),
+	 attacker.rotate180(), newPtypeO(WHITE, attackerType),
 	 whiteAttackBonus);
   adjustKingBonus(table, king, newPtypeO(WHITE, KING),
 	 attacker, newPtypeO(BLACK, attackerType),
 	 blackAttackBonus);
+}
+
+void adjustDual(PiecePairRawTable& table, 
+		Position black, Ptype black_ptype,
+		Position white, Ptype white_ptype,
+		int value)
+{
+  adjust(table, black, newPtypeO(BLACK, black_ptype),
+	 white, newPtypeO(WHITE, white_ptype), value);
+  adjust(table, black.rotate180(), newPtypeO(WHITE, black_ptype),
+	 white.rotate180(), newPtypeO(BLACK, white_ptype), -value);
 }
 
 void addValue(Player player, PiecePairRawTable& table,
@@ -537,15 +548,15 @@ int main(int argc, char **argv)
       {
 	const Position ul(x+1, y-1);
 	addPenalty(BLACK, *table, bishop, BISHOP, ul, GOLD, -65);
-	addPenalty(WHITE, *table, bishop.positionForBlack<WHITE>(), BISHOP, 
-		   ul.positionForBlack<WHITE>(), GOLD, 65);
+	addPenalty(WHITE, *table, bishop.rotate180(), BISHOP, 
+		   ul.rotate180(), GOLD, 65);
       }
       if (x > 1) 
       {
 	const Position ur(x-1, y-1);
 	addPenalty(BLACK, *table, bishop, BISHOP, ur, GOLD, -65);
-	addPenalty(WHITE, *table, bishop.positionForBlack<WHITE>(), BISHOP, 
-		   ur.positionForBlack<WHITE>(), GOLD, 65);
+	addPenalty(WHITE, *table, bishop.rotate180(), BISHOP, 
+		   ur.rotate180(), GOLD, 65);
       }
     }
   }
@@ -587,8 +598,8 @@ int main(int argc, char **argv)
 	      if (y2 == 1 && (types[t2] == LANCE || types[t2] == PAWN))
 		continue;
 	      addPenalty(BLACK, *table, p1, types[t1], p2, types[t2], p);
-	      addPenalty(WHITE, *table, p1.positionForBlack<WHITE>(), types[t1], 
-			 p2.positionForBlack<WHITE>(), types[t2], -p);
+	      addPenalty(WHITE, *table, p1.rotate180(), types[t1], 
+			 p2.rotate180(), types[t2], -p);
 	    }
 	  }
 	}
@@ -609,8 +620,23 @@ int main(int argc, char **argv)
 	const Position rook(x,ry);
 	const int p = -y*10-25;
 	addPenalty(BLACK, *table, rook, ROOK, pawn, PAWN, p);
-	addPenalty(WHITE, *table, rook.positionForBlack<WHITE>(), ROOK, 
-		   pawn.positionForBlack<WHITE>(), PAWN, -p);
+	addPenalty(WHITE, *table, rook.rotate180(), ROOK, 
+		   pawn.rotate180(), PAWN, -p);
+      }
+    }
+  }
+
+  // 相手の飛車/香車を受ける
+  for (int x=1; x<=9; ++x)
+  {
+    for (int y=3; y<=7; ++y)
+    {
+      const Position pawn(x,y);
+      for (int ry=1; ry<y; ++ry)
+      {
+	const Position rook(x,ry);
+	adjustDual(*table, pawn, PAWN, rook, ROOK, 90);
+	adjustDual(*table, pawn, PAWN, rook, LANCE, 90);
       }
     }
   }
@@ -621,7 +647,7 @@ int main(int argc, char **argv)
     for (int y=8; y<=9; ++y)
     {
       const Position pawn(x,y);
-      const Position pawn_white = pawn.positionForBlack<WHITE>();
+      const Position pawn_white = pawn.rotate180();
 #if 0
       addPenalty(BLACK, *table, pawn, PAWN, pawn, PAWN, -60);
       addPenalty(WHITE, *table, pawn_white, PAWN, pawn_white, PAWN, 60);
@@ -632,7 +658,7 @@ int main(int argc, char **argv)
 	for (int ky=7; ky<=9; ++ky)
 	{
 	  const Position king(kx,ky);
-	  const Position king_white = king.positionForBlack<WHITE>();
+	  const Position king_white = king.rotate180();
 	  if (king == pawn)
 	    continue;
 	  const int penalty = -(8-abs(kx-x))*10;	// 0-80
