@@ -811,12 +811,15 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
+  if (record && record->threatmate().isThreatmate(P))
   {
-    // この局面は必死 or 詰将棋以外のalt(P)の勝
-    // もう一度，相手を詰ますことを考える 
+    // もう一度，相手を詰ますことを考える
 #ifndef DONT_USE_CHECKMATE
-    checkmate_limit = record->sumOfNodeCountOfChildren() / 2;
+    if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
+
+      checkmate_limit = record->sumOfNodeCountOfChildren() / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
+    else 
+      checkmate_limit = record->sumOfNodeCountOfChildren() / 8;
     {
       Move checkmate_move=Move::INVALID();
       checkmate_limit += 100;
