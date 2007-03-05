@@ -66,8 +66,8 @@ namespace osl
 	if (move.getMove().isPass())
 	  return false;		// TODO: この条件分岐は取れそうな気がする
 	const bool valid
-	  = ((move.getMove().player() != state.getTurn())
-	     || state.isAlmostValidMove<false>(move.getMove()));
+	  = ((move.getMove().player() == state.getTurn())
+	     && state.isAlmostValidMove<false>(move.getMove()));
 	if (! valid)
 	{
 	  // 本来ここに来てはいけない
