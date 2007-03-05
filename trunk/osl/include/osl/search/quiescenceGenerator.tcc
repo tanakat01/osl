@@ -1291,6 +1291,30 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
       const Position knight_r = Board_Table.nextPosition(P, head, DR);
       attackWithKnight(state, pins, knight_r, has_knight, moves);
     }
+    // ppawn
+    const CArray<Position,2> side = {{
+      p.position() + DirectionTraits<L>::blackOffset(),
+      p.position() + DirectionTraits<R>::blackOffset(),
+    }};
+    for (size_t i=0; i<side.size(); ++i) {
+      if (! state.getPieceAt(side[i]).isEmpty())
+	continue;
+      if (state.countEffect(P, side[i]) 
+	  < state.countEffect(alt(P), side[i]))
+	continue;
+      MoveVector candidate;
+      move_action::Store store(candidate);
+      move_generator::Capture<P>::generate(state, side[i], store);
+      for (MoveVector::const_iterator q=candidate.begin(); q!=candidate.end();
+	   ++q) {
+	if (q->isPromote() 
+	    || state.hasEffectByPiece(state.getPieceOnBoard(q->from()),
+				      p.position())
+	    || ShouldPromoteCut::canIgnoreMove<P>(*q))
+	  continue;
+	moves.push_back(*q);
+      }
+    }
   }
 }
 
