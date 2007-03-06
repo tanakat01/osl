@@ -811,7 +811,7 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (record && record->threatmate().isThreatmate(P))
+  if (record && record->threatmate().maybeThreatmate(P))
   {
     // もう一度，相手を詰ますことを考える
 #ifndef DONT_USE_CHECKMATE
