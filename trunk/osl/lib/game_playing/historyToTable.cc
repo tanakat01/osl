@@ -79,7 +79,7 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     const Move last_move = move_history.lastMove();
     move_history.pop();
 
-    if (key != state.state().getHash())
+    if (key != state.state().getHash())	// keep current state clean
       reverse_history.push(key);
 
     // set dominance

@@ -110,6 +110,8 @@ SearchStateCore::abort(Move best_move) const
   {
     record->dump(std::cerr);
   }
+  record_stack.dump();
+  repetition_counter.history().dump();
   return false;
 }
 
