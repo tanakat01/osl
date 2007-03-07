@@ -29,6 +29,8 @@ namespace osl
       bool empty() const { return data.empty(); }
       size_t size() const { return data.size(); }
 
+      void dump() const;
+
       friend bool operator==(const HashKeyStack&, const HashKeyStack&);
     };
   } // namespace hash
