@@ -4,7 +4,7 @@
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/moveVector.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_action/store.h"
 #include "osl/apply_move/applyMove.h"
 

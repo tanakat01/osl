@@ -1,7 +1,7 @@
 /* dotWriter.cc
  */
 #include "osl/search/analyzer/dotWriter.h"
-#include "osl/search/analyzer/recordSet.h"
+#include "osl/search/analyzer/recordSet_.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/record/csa.h"
 #include <boost/format.hpp>

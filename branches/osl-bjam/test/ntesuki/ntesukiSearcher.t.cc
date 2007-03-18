@@ -5,7 +5,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/pdNtesukiTable.h"
 #include "osl/checkmate/proofDisproof.h"

@@ -1,7 +1,7 @@
 /* generateCaptureMoves.cc
  */
-#include "osl/move_generator/capture.h"
-#include "osl/move_generator/capture.tcc"
+#include "osl/move_generator/capture_.h"
+#include "osl/move_generator/capture_.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_action/notKingOpenFilter.h"
 #if 0

@@ -4,7 +4,7 @@
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include <iostream>
 
 osl::ntesuki::PdNtesukiTable::

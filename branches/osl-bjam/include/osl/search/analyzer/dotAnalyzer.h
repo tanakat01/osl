@@ -4,7 +4,7 @@
 #define _DOTANALYZER_H
 
 #include "osl/move.h"
-#include "osl/search/analyzer/recordSet.h"
+#include "osl/search/analyzer/recordSet_.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 

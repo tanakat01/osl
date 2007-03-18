@@ -1,5 +1,5 @@
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/addEffect.tcc"
+#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffect_.tcc"
 #include "osl/move_action/store.h"
 #include "osl/state/numEffectState.h"
 #ifdef RELEASE

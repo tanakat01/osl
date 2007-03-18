@@ -6,7 +6,7 @@
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 
 namespace osl
 {

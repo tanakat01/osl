@@ -1,6 +1,7 @@
 /* recordStack.cc
  */
 #include "osl/search/recordStack.h"
+#include <iostream>
 
 osl::search::
 RecordStack::RecordStack()
@@ -34,6 +35,17 @@ RecordStack::clear()
 {
   data.clear();
   push(&root_record); 
+}
+
+void osl::search::
+RecordStack::dump() const 
+{
+  for (size_t i=0; i<data.size(); ++i) {
+    std::cerr << data[i];
+    if (data[i])
+      std::cerr << "\t" << *(data[i]);
+    std::cerr << std::endl;
+  }
 }
 
 /* ------------------------------------------------------------------------- */

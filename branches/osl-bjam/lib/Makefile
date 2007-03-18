@@ -90,10 +90,10 @@ EXCEPTIONAL_SEARCH_OBJS = \
 	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
 	checkmate/king8Info.o 
 
-MOVE_GENERATOR_OBJS = open.o addEffect.o drop.o allMoves.o escape.o \
-	pieceOnBoard.o capture.o promote.o addEffectTable.o legalMoves.o \
+MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
+	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
 	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o
-MOVE_CLASSIFIER_OBJS = check.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
+MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 	blockLongEffect.o trapRook.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
@@ -105,7 +105,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
 	recordStack.o searchState.o historyTable.o hasTimer.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	mtdf.o alphaBeta.o nullWindowSearch.o plainNullWindowSearch.o \
-	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet.o \
+	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet_.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o \
 	parallelSearch.o checkmateSearcherHolder.o sortCaptureMoves.o

@@ -2,7 +2,7 @@
  */
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/checkmate/checkHashTable.h"
 #include "osl/record/csaRecord.h"

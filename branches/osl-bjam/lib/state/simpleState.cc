@@ -482,8 +482,10 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
 bool osl::SimpleState::isValidMove(Move move,bool show_error) const
 {
   if (getTurn() != move.player()) {
-    if (show_error) 
+    if (show_error) {
       std::cerr << "invalid player move : " << move << std::endl;
+      std::cerr << *this;
+    }
     return false;
   }
   if (! isValidMoveByRule(move, show_error))

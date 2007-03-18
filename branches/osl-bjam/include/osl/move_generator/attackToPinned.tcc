@@ -3,7 +3,7 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/ptypeTable.h"
 #include "osl/effectContent.h"
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/misc/loki.h"
 using namespace osl;
 

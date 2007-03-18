@@ -5,7 +5,7 @@
 
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveStack.h"
 #include "osl/effect_util/neighboring8Direct.h"
