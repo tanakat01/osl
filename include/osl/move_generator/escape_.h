@@ -1,7 +1,7 @@
 #ifndef _GENERATE_ESCAPE_MOVES_H
 #define _GENERATE_ESCAPE_MOVES_H
 #include "osl/move_generator/pieceOnBoard.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/effect_action/simpleMove.h"
 #include "osl/effect_action/pieceFilter.h"
 #include "osl/move_action/noEffectFilter.h"

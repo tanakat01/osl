@@ -16,7 +16,7 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/move_order/captureSort.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/effect_util/unblockableEffect.h"

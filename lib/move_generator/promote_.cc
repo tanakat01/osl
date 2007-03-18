@@ -1,5 +1,5 @@
-#include "osl/move_generator/promote.h"
-#include "osl/move_generator/promote.tcc"
+#include "osl/move_generator/promote_.h"
+#include "osl/move_generator/promote_.tcc"
 #include "osl/move_action/store.h"
 #include "osl/state/numEffectState.h"
 

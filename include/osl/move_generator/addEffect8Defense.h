@@ -1,7 +1,7 @@
 #ifndef _GENERATE_ADD_EFFECT8_DEFENSE_H
 #define _GENERATE_ADD_EFFECT8_DEFENSE_H
 #include "osl/move_generator/pieceOnBoard.h"
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/move_action/store.h"
 #include "osl/centering3x3.h"
 #include "osl/state/numEffectState.h"

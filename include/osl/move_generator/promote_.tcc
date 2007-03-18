@@ -1,7 +1,7 @@
 #ifndef _MOVE_GENERATOR_PROMOTE_TCC
 #define _MOVE_GENERATOR_PROMOTE_TCC
 
-#include "osl/move_generator/promote.h"
+#include "osl/move_generator/promote_.h"
 #include "osl/direction.h"
 #include "osl/directionTraits.h"
 #include "osl/ptypeTraits.h"

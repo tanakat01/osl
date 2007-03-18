@@ -1,5 +1,5 @@
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
 #include "osl/record/csaString.h"

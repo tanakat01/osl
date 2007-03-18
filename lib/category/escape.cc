@@ -5,7 +5,7 @@
 #include "osl/category/moveEvaluation.h"
 #include "osl/category/probTableDefine.h"
 #include "osl/move_action/store.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/state/simpleState.tcc"

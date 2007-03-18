@@ -7,7 +7,7 @@
 #  include "osl/category/categoryListUtil.tcc"
 #endif
 #include "osl/search/realizationProbability.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveVector.h"

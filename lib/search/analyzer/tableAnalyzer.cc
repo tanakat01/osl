@@ -1,7 +1,7 @@
 /* tableAnalyzer.cc
  */
 #include "osl/search/analyzer/tableAnalyzer.h"
-#include "osl/search/analyzer/recordSet.h"
+#include "osl/search/analyzer/recordSet_.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchMoveList.h"

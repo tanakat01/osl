@@ -6,7 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/probTable.h"
 #include "osl/category/categoryTraits.h"
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/move_action/store.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
