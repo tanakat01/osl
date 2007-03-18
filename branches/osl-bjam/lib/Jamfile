@@ -1,0 +1,47 @@
+import path ;
+
+dirs = .
+       apply_move
+       brinkmate
+       category
+       category/analyzer
+       checkmate
+       checkmate/analyzer
+       container
+       effect
+       effect_util
+       enter_king
+       eval
+       eval/endgame
+       eval/ppair
+       game_playing
+       hash
+       misc
+       misc/log
+       move_classifier
+       move_generator
+       progress
+       record
+       record/opening
+       search
+       search/analyzer
+       stat
+       state
+       stl
+       third_party
+       threatmate ;
+
+lib libosl
+    : [ path.glob $(dirs) : *.cc ]
+      ntesuki/pdNtesukiRecord.cc ntesuki/pdNtesukiTable.cc ntesuki/ntesukiMove.cc 
+      ntesuki/ntesukiMoveList.cc ntesuki/ntesukiMoveGenerator.cc ntesuki/dumpPdNtesukiTable.cc 
+      ntesuki/ntesukiSearcher.cc ntesuki/ntesukiCheckmateReason.cc ntesuki/ntesukiSimulationSearcher.cc 
+      ntesuki/ntesukiMoveGeneratorAttack.cc ntesuki/ntesukiMoveGeneratorDefense.cc
+    : <include>../include
+      <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
+      <use>third_party/tcmalloc-0.8//libosltcmalloc
+      <use>/site-config//libboost_thread <use>/site-config//libboost_filesystem
+    :
+    : <include>../include
+      <library>third_party/tcmalloc-0.8//libosltcmalloc 
+    ;

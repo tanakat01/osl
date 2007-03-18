@@ -28,7 +28,6 @@ namespace osl
 } // namespace osl
 
 #endif /* _GENERATE_DROP_AROUND_KING8_H */
-#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

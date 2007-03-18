@@ -1,0 +1,48 @@
+project site-config ;
+
+lib libosl
+    : 
+    : <name>osl
+      <variant>release:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/release/usr/lib
+      <variant>debug:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/debug/usr/lib
+    :
+    : <include>/home/daigo/cprojects/gpsshogi/osl-bjam/include
+    ;
+
+lib libosl-tcmalloc
+    : 
+    : <name>osltcmalloc
+      <variant>release:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/release/usr/lib
+      <variant>debug:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/debug/usr/lib
+    ;
+
+lib libboost_thread
+    :
+    : <link>shared:<file>/usr/lib/libboost_thread.so
+      <link>static:<file>/usr/lib/libboost_thread.a
+    ;
+
+lib libboost_filesystem
+    :
+    : <link>shared:<file>/usr/lib/libboost_filesystem.so
+      <link>static:<file>/usr/lib/libboost_filesystem.a
+    ;
+
+lib libboost_program_options
+    :
+    : <link>shared:<file>/usr/lib/libboost_program_options.so
+      <link>static:<file>/usr/lib/libboost_program_options.a
+    ;
+
+lib libcppunit
+    :
+    : <name>cppunit
+    ;
+
+# lib libosl
+#     : /home/daigo/cprojects/gpsshogi/osl-bjam
+#     : <file>/usr/local/lib/libosl.so
+#     :
+#     : <include>/usr/local/include
+#     ;
+

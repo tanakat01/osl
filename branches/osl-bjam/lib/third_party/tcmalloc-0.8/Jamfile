@@ -1,0 +1,6 @@
+lib libosltcmalloc
+    : [ glob *.cc ]
+    : <include>.
+    :
+    : <include>.
+    ;
