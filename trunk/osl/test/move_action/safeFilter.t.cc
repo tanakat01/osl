@@ -3,7 +3,7 @@
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/store.h"
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"

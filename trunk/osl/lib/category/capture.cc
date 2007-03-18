@@ -2,7 +2,7 @@
  */
 #include "osl/category/capture.h"
 #include "osl/category/probTableDefine.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/move_generator/additionalLance.h"
 #include "osl/move_action/store.h"
 #include "osl/state/simpleState.tcc"

@@ -5,7 +5,7 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/safeMove.h"
 #include "osl/move_generator/allMoves.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
 

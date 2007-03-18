@@ -5,7 +5,7 @@
 
 #include "osl/ntesuki/pdNtesukiRecord.h"
 #include "osl/container/moveVector.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/checkmate/immediateCheckmate.h"
 

@@ -1,7 +1,7 @@
 #ifndef _GENERATE_ESCAPE_MOVES_TCC
 #define _GENERATE_ESCAPE_MOVES_TCC
 
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveVector.h"

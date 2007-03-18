@@ -1,7 +1,7 @@
 #ifndef _MOVE_GENERATOR_ADD_EFFECT_TCC
 #define _MOVE_GENERATOR_ADD_EFFECT_TCC
 
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_generator/open.h"
 #include <boost/type_traits.hpp>

@@ -4,7 +4,7 @@
 #include "osl/hash/hashKey.h"
 #include "osl/state/simpleState.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/stl/hash_map.h"
 #include <iostream>

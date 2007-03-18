@@ -3,7 +3,7 @@
 #ifndef _GENERATECAPTUREMOVES_TCC
 #define _GENERATECAPTUREMOVES_TCC
 
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/effect_action/alwaysMove.h"
 #include "osl/player.h"
 

@@ -3,7 +3,7 @@
 #include "osl/checkmate/checkmateIfCapture.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/move_action/store.h"
 #include "osl/apply_move/applyMove.h"
 
