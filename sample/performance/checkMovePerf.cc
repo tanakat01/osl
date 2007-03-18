@@ -6,16 +6,16 @@
 #define NO_SAFE_MOVE_ACTION_IN_LIBOSL
 #define SIMPLE_STATE_ONLY
 
-#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/move_generator/addEffectWithEffect.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 
 #ifdef NO_SAFE_MOVE_ACTION_IN_LIBOSL
 #  include "osl/move_generator/open.tcc"
 #  include "osl/move_generator/allMoves.tcc"
-#  include "osl/move_generator/escape.tcc"
-#  include "osl/move_generator/capture.tcc"
-#  include "osl/move_generator/addEffect.tcc"
+#  include "osl/move_generator/escape_.tcc"
+#  include "osl/move_generator/capture_.tcc"
+#  include "osl/move_generator/addEffect_.tcc"
 #  include "osl/move_generator/addEffectWithEffect.tcc"
 #endif
 

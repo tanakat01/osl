@@ -2,8 +2,8 @@
  */
 #include "osl/category/breakThreatmate.h"
 #include "osl/container/moveLogProbVector.h"
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/store.h"
 #include "osl/boardTable.h"

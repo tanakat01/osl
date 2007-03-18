@@ -1,6 +1,6 @@
 #include "osl/brinkmate/searcher.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_order/captureEstimation.h"
 #include "osl/effect_util/effectUtil.h"

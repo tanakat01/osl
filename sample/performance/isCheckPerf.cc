@@ -4,7 +4,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/record/csaString.h"
 #include "osl/misc/perfmon.h"
 #include <iostream>

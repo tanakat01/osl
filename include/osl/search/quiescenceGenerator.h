@@ -4,10 +4,10 @@
 #define QUIESCENCEGENERATOR_H
 
 #include "osl/search/shouldPromoteCut.h"
-#include "osl/move_generator/addEffect.h"
-#include "osl/move_generator/capture.h"
-#include "osl/move_generator/escape.h"
-#include "osl/move_generator/promote.h"
+#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/capture_.h"
+#include "osl/move_generator/escape_.h"
+#include "osl/move_generator/promote_.h"
 #include "osl/move_generator/safeDropMajorPiece.h"
 #include "osl/move_generator/addEffect8.h"
 #include "osl/move_generator/additionalLance.h"

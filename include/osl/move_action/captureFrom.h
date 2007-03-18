@@ -6,7 +6,7 @@
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/move_action/concept.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 
 namespace osl
 {

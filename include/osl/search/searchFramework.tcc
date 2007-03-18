@@ -491,7 +491,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
   }
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
-  const SearchMove *best_move_in_table=0;
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   // テーブルにある値を調べる
   if (record_memorize)
@@ -536,24 +535,6 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
       return max_val;
     assert(hit == NO_HIT);
     assert(max_val == base_t::minusInfty(P));
-    const SearchMove best_move_in_table_content = record->bestMove();
-    if (best_move_in_table_content.validMove()) {
-#ifdef OSL_SMP
-      best_move_in_table
-	= record->moves().find(best_move_in_table_content.getMove());
-      if (! best_move_in_table)	// another thread recorded checkmate
-      {
-	const TableHit hit = policy.isOutOfWindow(P, *record, curLimit(),
-						  max_val, base_t::recorder);
-	assert(hit == LOWER_HIT);
-	if (hit == LOWER_HIT)
-	  return max_val;
-      }
-#else
-      best_move_in_table = &best_move_in_table_content;
-      assert(best_move_in_table);
-#endif
-    }
   }
 #ifdef OSL_SMP
   parallelSearch.checkStop();
@@ -606,28 +587,48 @@ searchAllMoves(SimpleHashRecord *& record_memorize,
 			      EffectUtil::isKingInCheck(P, state()));
 
   // テーブルにある手を試す
-  if (best_move_in_table && 
-      base_t::validTableMove(state(), best_move_in_table->moveLogProb(), 
-			     curLimit()))
-  {
-    base_t::recorder.newCategory("table", curLimit());
+  if (record_memorize) {
+    const SearchMove *best_move_in_table = 0;
+    const SearchMove best_move_in_table_content = record->bestMove();
+    if (best_move_in_table_content.validMove()) {
 #ifdef OSL_SMP
-    const bool try_next = examineOneMove<P,Policy>
-      (*best_move_in_table, policy, best_move, max_val);
+      best_move_in_table
+	= record->moves().find(best_move_in_table_content.getMove());
+      if (! best_move_in_table)	// another thread recorded checkmate
+      {
+	const TableHit hit = policy.isOutOfWindow(P, *record, curLimit(),
+						  max_val, base_t::recorder);
+	assert(hit == LOWER_HIT);
+	if (hit == LOWER_HIT)
+	  return max_val;
+      }
 #else
-    MoveLogProb ml=best_move_in_table->moveLogProb();
-    assert(ml.getLogProb() >= Probabilities_t::TableMove);
-    if (Policy::isBestMoveExtension)
-      ml.setLogProbAtMost(Probabilities_t::ReSearch);
-    SearchMove trying_move(ml, best_move_in_table->record);
-    const bool try_next = examineOneMove<P,Policy>
-      (trying_move, policy, best_move, max_val);
+      best_move_in_table = &best_move_in_table_content;
+      assert(best_move_in_table);
 #endif
-    if (! try_next)
-    {
-      assert(best_move.validMove());
-      assert(! base_t::isWinValue(alt(P),max_val));
-      goto register_table;
+    }
+    if (best_move_in_table && 
+	base_t::validTableMove(state(), best_move_in_table->moveLogProb(), 
+			       curLimit())) {
+      base_t::recorder.newCategory("table", curLimit());
+#ifdef OSL_SMP
+      const bool try_next = examineOneMove<P,Policy>
+	(*best_move_in_table, policy, best_move, max_val);
+#else
+      MoveLogProb ml=best_move_in_table->moveLogProb();
+      assert(ml.getLogProb() >= Probabilities_t::TableMove);
+      if (Policy::isBestMoveExtension)
+	ml.setLogProbAtMost(Probabilities_t::ReSearch);
+      SearchMove trying_move(ml, best_move_in_table->record);
+      const bool try_next = examineOneMove<P,Policy>
+	(trying_move, policy, best_move, max_val);
+#endif
+      if (! try_next)
+      {
+	assert(best_move.validMove());
+	assert(! base_t::isWinValue(alt(P),max_val));
+	goto register_table;
+      }
     }
   }
   // QuiescenceSearch のbest moveを収集
@@ -811,12 +812,15 @@ register_table:
   assert(best_move.validMove());
   assert(eval::isConsistentValue(max_val));
 
-  if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
+  if (record && record->threatmate().maybeThreatmate(P))
   {
-    // この局面は必死 or 詰将棋以外のalt(P)の勝
-    // もう一度，相手を詰ますことを考える 
+    // もう一度，相手を詰ますことを考える
 #ifndef DONT_USE_CHECKMATE
-    checkmate_limit = record->sumOfNodeCountOfChildren() / 2;
+    if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), max_val))
+
+      checkmate_limit = record->sumOfNodeCountOfChildren() / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
+    else 
+      checkmate_limit = record->sumOfNodeCountOfChildren() / 8;
     {
       Move checkmate_move=Move::INVALID();
       checkmate_limit += 100;

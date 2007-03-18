@@ -6,7 +6,7 @@
 #include "osl/category/categoryEnv.h"
 #include "osl/category/categoryTraits.h"
 #include "osl/category/probTable.h"
-#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture_.h"
 #include "osl/move_action/store.h"
 #include "osl/container/moveStack.h"
 

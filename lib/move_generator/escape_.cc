@@ -1,5 +1,5 @@
-#include "osl/move_generator/escape.h"
-#include "osl/move_generator/escape.tcc"
+#include "osl/move_generator/escape_.h"
+#include "osl/move_generator/escape_.tcc"
 #include "osl/move_generator/pieceOnBoard.tcc"
 #if 0
 #  include "osl/move_action/checkFilter.h"

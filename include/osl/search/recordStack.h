@@ -44,6 +44,8 @@ namespace osl
       {
 	return size() > n;
       }
+
+      void dump() const;
     };
   } // namespace search
 } // namespace osl
