@@ -1,0 +1,15 @@
+project
+    : build-dir build
+    ;
+
+build-project lib ;
+
+alias install : install-lib ;
+install install-lib
+    : lib//libosl
+      lib//third_party/tcmalloc-0.8//libosltcmalloc
+    : <install-dependencies>on
+      <install-type>LIB
+      <variant>release:<location>dist/release/usr/lib
+      <variant>debug:<location>dist/debug/usr/lib
+    ;
