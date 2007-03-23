@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
-#include "osl/checkmate/checkMoveProvider.h"
+#include "osl/checkmate/checkMoveListProvider.h"
 #include "osl/record/csaString.h"
 #include "osl/state/hashEffectState.h"
 
