@@ -161,7 +161,7 @@ testFixedDepthAttack(CheckHashRecord *record, Move guide)
     CheckMove *attack = record->moves.find(guide);
     if (attack == 0) {
       CheckMove best_move(guide);
-      record->moves.push_back(best_move);
+      record->moves.setOne(best_move, table.listProvider());
       attack = &*(record->moves.begin());
     }
     attack->flags.set(MoveFlags::ImmediateCheckmate);
@@ -238,7 +238,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     {
       CheckMove best_move(check_move);
       best_move.flags.set(MoveFlags::ImmediateCheckmate);
-      record->moves.push_back(best_move);
+      record->moves.setOne(best_move, table.listProvider());
       record->bestMove = &*(record->moves.begin());
       PieceStand proof_pieces;
       if (check_move.isDrop())
@@ -273,7 +273,8 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     return;
 
   if (record->moves.empty())
-    CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+    CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
+					  record->moves);
   
   record->bestMove = 0;
   for (CheckMoveList::iterator p=record->moves.begin();
@@ -402,7 +403,8 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 #endif
   if (record->needMoveGeneration())
   {
-    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+    CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
+					  record->moves);
     if (record->moves.empty()) 
     {
       record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));

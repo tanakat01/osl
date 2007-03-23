@@ -1,6 +1,7 @@
 /* checkMoveList.cc
  */
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkMoveListProvider.h"
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
@@ -13,6 +14,25 @@ operator<<(std::ostream& os, const CheckMoveList& l)
   }
   return os << "\n";
 }
+
+/* ------------------------------------------------------------------------- */
+
+void osl::checkmate::
+CheckMoveListBase::setSize(size_t length, CheckMoveListProvider& src)
+{
+  first = src.alloc(length);
+  last = first + length;
+}
+
+void osl::checkmate::
+CheckMoveListBase::setOne(const CheckMove& data, CheckMoveListProvider& src)
+{
+  if (first == last)
+    setSize(1, src);
+  *first = data;
+}
+
+/* ------------------------------------------------------------------------- */
 
 const osl::checkmate::CheckMove* osl::checkmate::
 CheckMoveList::find(Move move) const

@@ -167,7 +167,7 @@ setUpAttackNode(CheckHashRecord *record)
   {
     CheckMove best_move(check_move);
     best_move.flags.set(MoveFlags::ImmediateCheckmate);
-    record->moves.push_back(best_move);
+    record->moves.setOne(best_move, table.listProvider());
     record->bestMove = &*(record->moves.begin());
     PieceStand proof_pieces;	// Note: ImmediateCheckmate が合駒が必要な王手を使わないことに依存
     if (check_move.isDrop())
@@ -177,7 +177,8 @@ setUpAttackNode(CheckHashRecord *record)
     return true;
   }
 #endif
-  CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+  CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
+					record->moves);
   for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
   {
     CostEstimator::setAttackCost(P, *state, *p);
@@ -511,7 +512,8 @@ setUpDefenseNode(CheckHashRecord *record)
 	       || ! state->hasEffectBy(alt(P),op_king_position));
 #endif
   const unsigned int simple_king_moves =
-    CheckMoveGenerator<P>::generateEscape(*state, record->moves, 
+    CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
+					  record->moves, 
 					  record->parent->bestMove->move);
   if (record->moves.empty()) { // 逃げる手がない
     assert(! record->proofDisproof().isFinal());
@@ -540,8 +542,7 @@ setUpDefenseNode(CheckHashRecord *record)
     else if (pdp.isCheckmateFail())
     {
       CheckMove best_move = *p; // copy
-      record->moves.clear();	// 大丈夫?
-      record->moves.push_back(best_move);
+      record->moves.setOne(best_move, table.listProvider());
       break;
     }
     else
@@ -934,8 +935,7 @@ hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path
     const PieceStand white_stand(WHITE, *state);
     CheckHashRecord *root = table.root();
     root->distance = path.getDepth()-1;
-    root->moves.clear();
-    root->moves.push_back(CheckMove(last_move));
+    root->moves.setOne(CheckMove(last_move), table.listProvider());
     root->bestMove = &*root->moves.begin();
     CheckTableUtil::allocate(record, table, key, white_stand, path, root);
   }

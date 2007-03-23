@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkMoveProvider.h"
 #include "osl/record/csaString.h"
 #include "osl/state/hashEffectState.h"
 
@@ -13,10 +14,8 @@
 class CheckMoveGeneratorTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckMoveGeneratorTest);
-#if 1
   CPPUNIT_TEST(testEscape);
   CPPUNIT_TEST(testAttack);
-#endif
   CPPUNIT_TEST(testBug);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -48,12 +47,14 @@ void CheckMoveGeneratorTest::testBug()
   HashEffectState hState(state);
   const Move last_move = Move(Position(7,5),SILVER,WHITE);
   CheckMoveList moves;
-  CheckMoveGenerator<WHITE>::generateEscape(hState, moves);
+
+  CheckMoveListProvider src;
+  CheckMoveGenerator<WHITE>::generateEscape(hState, src, moves);
   if (! isShortTest)
     std::cerr << moves;
 
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState, moves, last_move);
+  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves, last_move);
   if (! isShortTest)
     std::cerr << moves;
 }
@@ -75,7 +76,8 @@ void CheckMoveGeneratorTest::testEscape()
     "-\n").getInitialState();
   HashEffectState hState(state);
   CheckMoveList moves;
-  CheckMoveGenerator<BLACK>::generateEscape(hState, moves);
+  CheckMoveListProvider src;
+  CheckMoveGenerator<BLACK>::generateEscape(hState, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 
   SimpleState state2=CsaString(
@@ -93,7 +95,7 @@ void CheckMoveGeneratorTest::testEscape()
     "-\n").getInitialState();
   HashEffectState hState2(state2);
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateEscape(hState2, moves);
+  CheckMoveGenerator<BLACK>::generateEscape(hState2, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
 
 
@@ -112,7 +114,7 @@ void CheckMoveGeneratorTest::testEscape()
     "+\n").getInitialState();
   HashEffectState hState3(state3);
   moves.clear();
-  CheckMoveGenerator<WHITE>::generateEscape(hState3, moves);
+  CheckMoveGenerator<WHITE>::generateEscape(hState3, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 }
 
@@ -132,7 +134,8 @@ void CheckMoveGeneratorTest::testAttack()
     "+\n").getInitialState();
   HashEffectState hState(state);
   CheckMoveList moves;
-  CheckMoveGenerator<BLACK>::generateAttack(hState, moves);
+  CheckMoveListProvider src;
+  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 
   SimpleState state2=CsaString(
@@ -149,7 +152,7 @@ void CheckMoveGeneratorTest::testAttack()
     "+\n").getInitialState();
   HashEffectState hState2(state2);
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState2, moves);
+  CheckMoveGenerator<BLACK>::generateAttack(hState2, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
 
   SimpleState state3=CsaString(
@@ -166,7 +169,7 @@ void CheckMoveGeneratorTest::testAttack()
     "+\n").getInitialState();
   HashEffectState hState3(state3);
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState3, moves);
+  CheckMoveGenerator<BLACK>::generateAttack(hState3, src, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
   const Move counter1 = Move(Position(9,8),Position(8,7),KING,
 			       PTYPE_EMPTY,false,BLACK);
