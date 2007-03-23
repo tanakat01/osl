@@ -12,6 +12,7 @@ namespace osl
 
   namespace checkmate
   {
+    class CheckMoveListProvider;
     /**
      * 詰将棋のGHI対策用テーブル.
      * TwinListに入れなかったものが入る
@@ -34,11 +35,11 @@ namespace osl
 
     class TwinTableHolder : private TwinTable
     {
+      boost::scoped_ptr<CheckMoveListProvider> list_provider;
     protected:
-      ~TwinTableHolder()
-      {
-      }
+      ~TwinTableHolder();
     public:
+      TwinTableHolder();
       using TwinTable::addTwin;
       using TwinTable::clearTwins;
       using TwinTable::findTwin;
@@ -55,6 +56,8 @@ namespace osl
       {
 	addTwin(TwinEntry(path, CheckMove(), loopTo));
       }
+      CheckMoveListProvider& listProvider() { return *list_provider; }
+      void clear();
     };
     
     

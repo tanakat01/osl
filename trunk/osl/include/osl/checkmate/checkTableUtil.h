@@ -97,7 +97,7 @@ registerImmediateCheckmateInDefense(const HashKey& key, const PathEncoding& path
     {
       CheckMove best_move(check_move);
       best_move.flags.set(MoveFlags::ImmediateCheckmate);
-      move.record->moves.push_back(best_move);
+      move.record->moves.setOne(best_move, table.listProvider());
       move.record->bestMove = &*(move.record->moves.begin());
     }
     else

@@ -12,8 +12,39 @@ namespace osl
 {
   namespace checkmate
   {
-    // TODO: 自作すべき
-    typedef vector<CheckMove> CheckMoveListBase;
+    class CheckMoveListProvider;
+    class CheckMoveListBase
+    {
+      CheckMove *first, *last;
+    public:
+      CheckMoveListBase() : first(0), last(0)
+      {
+      }
+
+      void setSize(size_t length, CheckMoveListProvider&);
+      void setOne(const CheckMove& data, CheckMoveListProvider&);
+
+      typedef const CheckMove* const_iterator;
+      typedef CheckMove* iterator;
+      
+      CheckMove *begin() { return first; }
+      CheckMove *end() { return last; }
+
+      const CheckMove *begin() const { return first; }
+      const CheckMove *end() const { return last; }
+
+      CheckMove& operator[](size_t i) { 
+	assert(first+i<last); return first[i]; 
+      }
+      const CheckMove& operator[](size_t i) const { 
+	assert(first+i<last); return first[i]; 
+      }
+
+      void clear() { first = last = 0; }
+
+      size_t size() const { return last - first; }
+      bool empty() const { return last == first; }
+    };
     /** 
      * 詰将棋で使う指手
      */

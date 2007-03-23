@@ -206,7 +206,8 @@ attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
   
   if (record->needMoveGeneration())
   {
-    CheckMoveGenerator<P>::generateAttack(*state, record->moves);
+    CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
+					  record->moves);
     if (record->moves.empty()) 
     {
       record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
@@ -421,7 +422,8 @@ void osl::checkmate::OracleDisprover<Table>::
 confirmNoEscape(CheckHashRecord *record)
 {
   if (record->moves.empty())
-    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+    CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
+					  record->moves);
   if (record->moves.empty()) 
   {
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
@@ -507,7 +509,8 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
   }
   
   if (record->moves.empty())
-    CheckMoveGenerator<P>::generateEscape(*state, record->moves);
+    CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
+					  record->moves);
 
   record->bestMove = 0;
   for (CheckMoveList::iterator p=record->moves.begin();

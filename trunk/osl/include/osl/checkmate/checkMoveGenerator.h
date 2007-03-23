@@ -33,6 +33,7 @@ namespace osl
   namespace checkmate
   {
     class CheckMoveList;
+    class CheckMoveListProvider;
     /** 
      * CheckmateSearcher と OracleProver で共通に使う move generator
      * @param P 攻撃側
@@ -45,6 +46,7 @@ namespace osl
        * @return 駒を取らない王の移動
        */
       static unsigned int generateEscape(const NumEffectState& state, 
+					 CheckMoveListProvider& src,
 					 CheckMoveList& out, 
 					 Move last_move=Move::INVALID());
       
@@ -53,6 +55,7 @@ namespace osl
        * last_move がないと，王手がかかっている状況で安全でない手を作ることがある
        */
       static void generateAttack(const NumEffectState& state, 
+				 CheckMoveListProvider& src,
 				 CheckMoveList& out,
 				 Move last_move=Move::INVALID());
     
