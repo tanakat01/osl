@@ -1,19 +1,34 @@
 project site-config ;
 
+import feature : feature ;
+feature smp : off on : composite propagated optional ;
+
+local OSL_DIR = /home/daigo/cprojects/gpsshogi/osl-bjam ;
+
 lib libosl
     : 
-    : <name>osl
-      <variant>release:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/release/usr/lib
-      <variant>debug:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/debug/usr/lib
+    : <variant>release,<smp>off,<link>shared:<file>$(OSL_DIR)/dist/release/usr/lib/libosl.so
+      <variant>release,<smp>on,<link>shared:<file>$(OSL_DIR)/dist-smp/release/usr/lib/libosl.so
+      <variant>debug,<smp>off,<link>shared:<file>$(OSL_DIR)/dist/debug/usr/lib/libosl.so
+      <variant>debug,<smp>on,<link>shared:<file>$(OSL_DIR)/dist-smp/debug/usr/lib/libosl.so
+      <variant>release,<smp>off,<link>static:<file>$(OSL_DIR)/dist/release/usr/lib/libosl.a
+      <variant>release,<smp>on,<link>static:<file>$(OSL_DIR)/dist-smp/release/usr/lib/libosl.a
+      <variant>debug,<smp>off,<link>static:<file>$(OSL_DIR)/dist/debug/usr/lib/libosl.a
+      <variant>debug,<smp>on,<link>static:<file>$(OSL_DIR)/dist-smp/debug/usr/lib/libosl.a
     :
     : <include>/home/daigo/cprojects/gpsshogi/osl-bjam/include
     ;
 
 lib libosl-tcmalloc
     : 
-    : <name>osltcmalloc
-      <variant>release:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/release/usr/lib
-      <variant>debug:<search>/home/daigo/cprojects/gpsshogi/osl-bjam/dist/debug/usr/lib
+    : <variant>release,<smp>off,<link>shared:<file>$(OSL_DIR)/dist/release/usr/lib/libosltcmalloc.so
+      <variant>release,<smp>on,<link>shared:<file>$(OSL_DIR)/dist-smp/release/usr/lib/libosltcmalloc.so
+      <variant>debug,<smp>off,<link>shared:<file>$(OSL_DIR)/dist/debug/usr/lib/libosltcmalloc.so
+      <variant>debug,<smp>on,<link>shared:<file>$(OSL_DIR)/dist-smp/debug/usr/lib/libosltcmalloc.so
+      <variant>release,<smp>off,<link>static:<file>$(OSL_DIR)/dist/release/usr/lib/libosltcmalloc.a
+      <variant>release,<smp>on,<link>static:<file>$(OSL_DIR)/dist-smp/release/usr/lib/libosltcmalloc.a
+      <variant>debug,<smp>off,<link>static:<file>$(OSL_DIR)/dist/debug/usr/lib/libosltcmalloc.a
+      <variant>debug,<smp>on,<link>static:<file>$(OSL_DIR)/dist-smp/debug/usr/lib/libosltcmalloc.a
     ;
 
 lib libboost_thread

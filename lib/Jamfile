@@ -32,7 +32,7 @@ dirs = .
        threatmate ;
 
 lib libosl
-    : [ path.glob $(dirs) : *.cc ]
+    : [ path.glob $(TOP)/lib/$(dirs) : *.cc ]
       ntesuki/pdNtesukiRecord.cc ntesuki/pdNtesukiTable.cc ntesuki/ntesukiMove.cc 
       ntesuki/ntesukiMoveList.cc ntesuki/ntesukiMoveGenerator.cc ntesuki/dumpPdNtesukiTable.cc 
       ntesuki/ntesukiSearcher.cc ntesuki/ntesukiCheckmateReason.cc ntesuki/ntesukiSimulationSearcher.cc 
@@ -44,4 +44,5 @@ lib libosl
     :
     : <include>../include
       <library>third_party/tcmalloc-0.8//libosltcmalloc 
+      <library>/site-config//libboost_thread <library>/site-config//libboost_filesystem
     ;
