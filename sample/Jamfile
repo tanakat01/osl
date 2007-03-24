@@ -1,0 +1,31 @@
+project
+    : requirements <source>../lib//libosl
+                   <source>../lib/third_party/tcmalloc-0.8//libosltcmalloc
+    ;
+
+exe checkstat
+    : checkstat.cc
+    ;
+
+# explicit binary-dist binary-dist-smp ;
+# install binary-dist
+#     : lib//libosl
+#       lib//third_party/tcmalloc-0.8//libosltcmalloc
+#     : <install-dependencies>on
+#       <install-type>LIB
+#       <location>dist/binary-dist
+#     : <variant>release 
+#       <link>static
+#       <smp>off
+#     ;
+#     
+# install binary-dist-smp
+#     : lib//libosl
+#       lib//third_party/tcmalloc-0.8//libosltcmalloc
+#     : <install-dependencies>on
+#       <install-type>LIB
+#       <location>dist/binary-dist-smp
+#     : <variant>release 
+#       <link>static
+#       <smp>on
+#     ;
