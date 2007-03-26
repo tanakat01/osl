@@ -6,6 +6,28 @@
 #include <iostream>
 #include <cstdlib>
 
+static bool verbose = false;
+
+void osl::OslConfig::setVerbose(bool v)
+{
+  ::verbose = v;
+}
+
+bool osl::OslConfig::verbose()
+{
+  return ::verbose;
+}
+
+void osl::OslConfig::showOslHome(const std::string& home)
+{
+  std::cerr << "using " << home << " as OSL_HOME" << std::endl;
+}
+
+void osl::OslConfig::showOslHome()
+{
+  showOslHome(home());
+}
+
 bool osl::OslConfig::isGoodDir(const std::string& dir)
 {
   return boost::filesystem::exists(dir)
@@ -19,7 +41,8 @@ void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
     dir = candidate;
     return;
   }
-  std::cerr << "skipping " << candidate << std::endl;
+  if (verbose())
+    std::cerr << "skipping " << candidate << std::endl;
 }
 
 const std::string osl::OslConfig::makeHome()
@@ -40,7 +63,8 @@ const std::string osl::OslConfig::makeHome()
   if (result.empty())
     result = OSL_HOME;
 
-  std::cerr << "using " << result << " as OSL_HOME" << std::endl;
+  if (verbose())
+    showOslHome(result);
   return result;
 }
 
