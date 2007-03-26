@@ -1,3 +1,4 @@
+#include "osl/oslConfig.h"
 #include <cppunit/ui/text/TestRunner.h>
 #include <cppunit/extensions/TestFactoryRegistry.h>
 #include <iostream>
@@ -26,6 +27,9 @@ int main(int argc, char **argv)
     std::cerr << "unknown option\n";
     return 1;
   } 
+
+  osl::OslConfig::setVerbose(true);
+  osl::OslConfig::showOslHome();
   
   CppUnit::TextUi::TestRunner runner;
 

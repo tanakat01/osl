@@ -3,6 +3,7 @@
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairEval.tcc"
 #include "osl/stl/vector.h"
+#include "osl/oslConfig.h"
 #include <boost/static_assert.hpp>
 #include <algorithm>
 #include <fstream>
@@ -64,7 +65,8 @@ bool osl::eval::ppair::
 PiecePairRawTable::
 loadFromBinaryFile(const char *filename) const
 {
-  std::cerr << "PiecePairRawTable loading  " << filename << "\n";
+  if (OslConfig::verbose())
+    std::cerr << "PiecePairRawTable loading  " << filename << "\n";
   std::ifstream is(filename);
   osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
   is.read(reinterpret_cast<char*>(&*buffer.begin()), buffer.size());
