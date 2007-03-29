@@ -1,6 +1,6 @@
 project
-    : requirements <source>../lib//libosl
-                   <source>../lib/third_party/tcmalloc-0.8//libosltcmalloc
+    : requirements <source>$(TOP)/lib//libosl
+                   <source>$(TOP)/lib/third_party/tcmalloc-0.8//libosltcmalloc
     ;
 
 exe checkstat
