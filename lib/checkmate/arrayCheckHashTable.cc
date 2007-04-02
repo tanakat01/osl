@@ -14,6 +14,7 @@ osl::checkmate::ArrayCheckHashTable::~ArrayCheckHashTable()
 
 void osl::checkmate::ArrayCheckHashTable::clear()
 {
+  TwinTableHolder::clear();
   for (unsigned int i=0; i<bucketSize; ++i)
   {
     ElementList& e = buckets[i];

@@ -1,5 +1,6 @@
 #include "osl/checkmate/twinTable.h"
 #include "osl/checkmate/twinList.h"
+#include "osl/checkmate/checkMoveListProvider.h"
 #include "osl/stl/hash_set.h"
 
 namespace osl
@@ -101,6 +102,25 @@ TwinTable::size() const
   return table->size();
 }
 
+/* ------------------------------------------------------------------------- */
+
+osl::checkmate::  
+TwinTableHolder::TwinTableHolder() : list_provider(new CheckMoveListProvider())
+{
+}
+
+osl::checkmate::  
+TwinTableHolder::~TwinTableHolder()
+{
+}
+
+void osl::checkmate::  
+TwinTableHolder::clear()
+{
+  list_provider->clear();
+}
+
+/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

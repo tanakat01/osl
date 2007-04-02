@@ -49,6 +49,7 @@ namespace osl
     }
 
     void SimpleCheckHashTable::clear(){
+      TwinTableHolder::clear();
       table->clear();
     }
 

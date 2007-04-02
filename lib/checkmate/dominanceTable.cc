@@ -80,6 +80,7 @@ DominanceTable::allocate(const HashKey& key, const PieceStand& white_stand,
 void osl::checkmate::  
 DominanceTable::clear()
 {
+  TwinTableHolder::clear();
   table->clear();
 }
 

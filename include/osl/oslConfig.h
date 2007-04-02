@@ -24,11 +24,17 @@ namespace osl
      * (absolute path, or home()/data/filename otherwise)
      */
     static const char *openingBook(const std::string& filenamme="");
+
+    static void setVerbose(bool verbose);
+    static bool verbose();
+
+    static void showOslHome();
   private:
     static const std::string makeHome();
     static const std::string makeTest();
     static bool isGoodDir(const std::string&);
     static void trySetDir(std::string&, const std::string&);
+    static void showOslHome(const std::string&);
   };
 }
 

@@ -1,3 +1,6 @@
+#ifndef _ALPHABETA_TCC
+#define _ALPHABETA_TCC
+
 #include "osl/search/alphaBeta.h"
 #include "osl/search/nullWindowSearch.h"
 #include "osl/search/nullWindowSearchPolicy.h"
@@ -9,12 +12,9 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #ifdef OSL_SMP
-#include "osl/search/parallelSearch.h"
+#  include "osl/search/parallelSearch.h"
 #endif
 #include <iostream>
-
-#ifndef _ALPHABETA_TCC
-#define _ALPHABETA_TCC
 
 /** 再々探索をさせたくないときに定義する */
 // #define NO_BEST_MOVE_EXTENSION
