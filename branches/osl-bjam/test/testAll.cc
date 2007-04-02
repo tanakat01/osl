@@ -1,3 +1,4 @@
+#include "osl/oslConfig.h"
 #include <cppunit/ui/text/TestRunner.h>
 #include <cppunit/extensions/TestFactoryRegistry.h>
 #include <iostream>
@@ -10,6 +11,8 @@ bool isShortTest=true;
 int main(int /* argc */, char ** /* argv */)
 {
   nice(20);
+  osl::OslConfig::setVerbose(true);
+  osl::OslConfig::showOslHome();
   
   CppUnit::TextUi::TestRunner runner;
 

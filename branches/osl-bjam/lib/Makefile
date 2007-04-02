@@ -20,13 +20,11 @@ ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
 WARNING_FLAGS += $(WARN_INLINE)
+CXXOPTFLAGS += -fomit-frame-pointer
 else
 OTHERFLAGS = $(DEBUGFLAGS)
 endif
 OTHERFLAGS += -pipe $(CPUOPTION)
-ifndef PROF
-CXXOPTFLAGS += -fomit-frame-pointer
-endif
 endif
 
 CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \

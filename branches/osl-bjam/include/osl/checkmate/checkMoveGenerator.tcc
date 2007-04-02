@@ -5,6 +5,7 @@
 
 #include "osl/checkmate/checkMoveGenerator.h"
 #include "osl/checkmate/checkMoveList.h"
+#include "osl/checkmate/checkMoveListProvider.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/move_generator/escape_.h"
@@ -21,9 +22,9 @@
 // TODO: 専用の move_action を作って高速化する
 
 template <osl::Player P>
-void osl::checkmate::
-CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList& out,
-				      Move last_move)
+void osl::checkmate::CheckMoveGenerator<P>::
+generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
+	       CheckMoveList& out, Move last_move)
 {
   using namespace move_classifier;
   check_assert(out.empty());
@@ -65,7 +66,7 @@ CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList
     }
   }
   
-  out.reserve(moves.size());
+  out.setSize(moves.size(), src);
   for (size_t i=0; i<moves.size(); ++i)
   {
     CheckMove new_move(moves[i]);
@@ -99,7 +100,7 @@ CheckMoveGenerator<P>::generateAttack(const NumEffectState& state, CheckMoveList
 #endif
     check_assert(std::find(moves.begin(), moves.begin()+=i, moves[i])
 		 == (moves.begin()+=i)); // unique moves
-    out.push_back(new_move);
+    out[i] = new_move;
   }
 }
 
@@ -151,9 +152,9 @@ namespace osl
 }
 
 template <osl::Player P>
-unsigned int osl::checkmate::
-CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList& out,
-				      Move last_move)
+unsigned int osl::checkmate::CheckMoveGenerator<P>::
+generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
+	       CheckMoveList& out, Move last_move)
 {
   using namespace move_classifier;
   const Player Defense = PlayerTraits<P>::opponent;
@@ -167,7 +168,7 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
       generateKingEscape(state, last_move, store);
   }
   assert(out.empty());
-  out.reserve(moves.size());
+  out.setSize(moves.size(), src);
 #ifdef DELAY_INTERPOSE
   const Ptype cheapest = getCheapestDrop(alt(P), state);
   const Ptype secondCheapest = getSecondCheapestDrop(alt(P), state, cheapest);
@@ -207,7 +208,7 @@ CheckMoveGenerator<P>::generateEscape(const NumEffectState& state, CheckMoveList
       if (ptype == KING && m.capturePtype() == PTYPE_EMPTY)
 	++simple_king_moves;
     }
-    out.push_back(cm);
+    out[i] = cm;
   }
   return simple_king_moves;
 }
