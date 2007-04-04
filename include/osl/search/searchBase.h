@@ -23,14 +23,13 @@ namespace osl
      * MTDF と SearchFramework に共通の
      * 小物のメソッド.
      */
-    template<typename Eval, typename MoveGenerator, 
+    template<typename Eval, 
 	     typename Table, typename Recorder, typename Probabilities>
     struct SearchBase : protected FixedEval
     {
       // types
       typedef Eval eval_t;
     
-      typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
       typedef Probabilities Probabilities_t;
     protected:
       Recorder& recorder;

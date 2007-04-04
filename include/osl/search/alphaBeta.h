@@ -43,12 +43,7 @@ namespace osl
 				    Probabilities> base_t;
       misc::RealTime timer;
     public:
-      typedef HashEffectState state_t;
-      typedef typename state_t::effect_state_t effect_state_t;
-      typedef Eval eval_t;
-    
-      typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?
-      typedef Probabilities Probabilities_t;
+      typedef Eval eval_t;    
       typedef AlphaBeta<Eval,MoveGenerator,Table,Recorder,Probabilities> 
       alpha_beta_t;
     public:

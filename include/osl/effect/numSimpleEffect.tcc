@@ -350,7 +350,8 @@ bool osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
     }
     // capturePtypeが一致しているか?
     if (toPiece.ptype()!=move.capturePtype()) {
-      if (show_error) std::cerr << " Not such capture : " << move << std::endl;
+      if (show_error) std::cerr << " Not such capture : " << move 
+				<< std::endl << *this;
       return false;
     }
   }

@@ -4,7 +4,7 @@
 #define _SIMPLE_HASHTABLE_H
 
 #include "osl/container/generalSimpleHashTable.h"
-
+#include "osl/container/moveVector.h"
 namespace osl
 {
   namespace search
@@ -88,6 +88,8 @@ namespace osl
 				SimpleHashTable& out) const;
       bool isConsistent() const;
       int divSize() const;
+
+      void getPV(const HashKey&, MoveVector&) const;      
     };
     
   } // namespace search
