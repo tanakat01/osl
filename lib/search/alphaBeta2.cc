@@ -27,7 +27,8 @@
 osl::search::AlphaBeta2::
 AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
-  : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), SearchState(s, c), eval(s), node_count(0), timer(60),
+  : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
+    SearchState(s, c), eval(s), node_count(0), timer(60),
     generators(new MoveGenerator[MaxDepth])
 {
 #ifdef OSL_SMP
@@ -40,7 +41,7 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 osl::search::AlphaBeta2::
 AlphaBeta2(const AlphaBeta2& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
-    SearchState(src), eval(src.eval), 
+    SearchState(src), HasTimer(src), eval(src.eval), 
     pass_count(src.pass_count), node_count(0), timer(60),
     generators(new MoveGenerator[MaxDepth])
 {
