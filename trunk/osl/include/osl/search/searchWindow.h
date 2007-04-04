@@ -30,6 +30,7 @@ namespace osl
       {
 	return eval::notLessThan(P, beta(), alpha());
       }
+      bool null() const { return alpha() == beta(); }
       void dump() const;
     };
 

@@ -2,6 +2,7 @@
  */
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/analyzer/recordSet_.h"
 #include "osl/container/generalSimpleHashTable.tcc"
 #include <iostream>
 
@@ -119,6 +120,26 @@ int osl::search::SimpleHashTable::
 divSize() const
 {
   return GeneralSimpleHashTable<SimpleHashRecord>::divSize();
+}
+
+void osl::search::SimpleHashTable::
+getPV(const HashKey& root, MoveVector& out) const
+{
+  analyzer::RecordSet dejavu;
+  HashKey key = root;
+  while (true) {
+    const SimpleHashRecord *record = table->find(key);
+    if (! record || dejavu.find(record) != dejavu.end()) {
+      break;
+    }
+    const Move best_move = record->bestMove().getMove();
+    if (best_move.isInvalid()) {
+      break;
+    }
+    dejavu.insert(record);
+    out.push_back(best_move);
+    key = key.newHashWithMove(best_move);
+  }
 }
 
 /* ------------------------------------------------------------------------- */

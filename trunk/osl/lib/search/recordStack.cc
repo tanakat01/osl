@@ -16,16 +16,15 @@ RecordStack::RecordStack(RecordStack const& r)
 {
   clear();
   assert(r.size()<=static_cast<size_t>(SEARCH_DEPTH_MAX));
-  backup.push_back(0);
   for(size_t i=1;i<r.size();i++){
     if(r.data[i]!=0){
-      backup.push_back(*(r.data[i]));
-      assert(backup.size()==i+1);
+      backup[i] = *(r.data[i]);
+      // assert(backup.size()==i+1);
       data.push_back( &backup[i] );
     }
     else{
       data.push_back(0);
-      backup.push_back(0);
+      backup[i] = 0;
     }
   }
 }
@@ -34,6 +33,7 @@ void osl::search::
 RecordStack::clear()
 {
   data.clear();
+  backup.fill(0);
   push(&root_record); 
 }
 

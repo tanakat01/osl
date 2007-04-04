@@ -18,7 +18,7 @@ namespace osl
     {
       static const int SEARCH_DEPTH_MAX = 128;
       FixedCapacityVector<SimpleHashRecord**, SEARCH_DEPTH_MAX> data;
-      FixedCapacityVector<SimpleHashRecord*, SEARCH_DEPTH_MAX> backup;
+      CArray<SimpleHashRecord*, SEARCH_DEPTH_MAX> backup;
       SimpleHashRecord *root_record;
     public:
       RecordStack();
@@ -45,6 +45,8 @@ namespace osl
 	return size() > n;
       }
 
+      /** XXX */
+      SimpleHashRecord** nextSeed() { return &backup[data.size()]; }
       void dump() const;
     };
   } // namespace search

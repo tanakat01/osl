@@ -38,11 +38,11 @@ namespace osl
 	     typename Recorder=CountRecorder, 
 	     typename Probabilities=RealizationProbability>
     class MTDF 
-      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+      : public SearchBase<Eval,Table,Recorder,Probabilities>,
 	public HasTimer
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
-      typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
+      typedef SearchBase<Eval,Table,Recorder,Probabilities> base_t;
     public:
       typedef MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities> mtdf_t;
       typedef NullWindowSearch<Eval,MoveGenerator,Table,Recorder,Probabilities> tester_t;

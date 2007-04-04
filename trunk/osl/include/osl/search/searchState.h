@@ -65,8 +65,8 @@ namespace osl
       MoveStack move_history;
       KillerMoveTable killer_moves;
       int root_depth;
-      RecordStack record_stack;
     protected:
+      RecordStack record_stack;
       RepetitionCounter repetition_counter;
       boost::shared_ptr<SearchStateShared> shared;
       /**
@@ -385,7 +385,7 @@ namespace osl
 	cur_limit = limit;
       }
       void addLimit(int limit) { cur_limit += limit; assert(cur_limit >= 0); }
-      void subLimit(int limit) { cur_limit -= limit; }
+      void subLimit(int limit) { cur_limit -= limit; assert(cur_limit >= 0); }
 
       /** 王手の捨て駒の連続を2ループまで数える 
        * @param history_max これ以上を逆上らない
