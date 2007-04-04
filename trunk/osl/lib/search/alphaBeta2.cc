@@ -692,7 +692,6 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
 			      EffectUtil::isKingInCheck(P, state()));
 
-  /** 詰将棋に渡す深さ root の下だけ大きめに．あまり深い時はoracle だけ */
   MoveLogProb best_move = MoveLogProb();	// invalidate
   int best_value = minusInfty(P);
 
@@ -869,6 +868,7 @@ isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 void osl::search::AlphaBeta2::
 showPV(std::ostream& os, Move m) const
 {
+  assert(m.isNormal()); // do not pass at root
   MoveVector moves;
   moves.push_back(m);
   HashKey key = currentHash().newHashWithMove(m);

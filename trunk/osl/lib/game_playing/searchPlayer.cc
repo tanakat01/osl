@@ -366,10 +366,12 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
   try
   {
-    MoveVector pv;
-    table->getPV(key.newHashWithMove(move.move), pv);
-    for (size_t i=0; i<pv.size(); ++i) {
-      move.moves.push_back(pv[i]);
+    if (! move.move.isInvalid()) {
+      MoveVector pv;
+      table->getPV(key.newHashWithMove(move.move), pv);
+      for (size_t i=0; i<pv.size(); ++i) {
+	move.moves.push_back(pv[i]);
+      }
     }
   }
   catch (std::bad_alloc&)
