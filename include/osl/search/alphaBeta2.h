@@ -19,6 +19,11 @@
 #include <boost/scoped_array.hpp>
 #include <iosfwd>
 
+#ifdef OSL_SMP
+#  include "osl/search/checkmateSearcherHolder.h"
+#  include <boost/shared_ptr.hpp>
+#endif
+
 namespace osl
 {
   namespace search
