@@ -8,6 +8,7 @@
 #include "osl/search/dominanceCheck.h"
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/moveGenerator.h"
+#include "osl/search/realizationProbability.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
@@ -19,6 +20,8 @@
 #include <iostream>
 
 #define search_assert(x, m) assert((x) || SearchState::abort(m))
+
+typedef osl::search::RealizationProbability Probabilities_t;
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -94,6 +97,7 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftInDouble() << " left\n";
       recorder.startSearch(limit_iterative);
+      const int previous_node_count = nodeCount();
       alphaBetaSearchRoot(search_move, limit_iterative);
       last_iteration_consumed = timer.getConsumedInDouble();
       total_consumed += last_iteration_consumed;
@@ -117,9 +121,8 @@ computeBestMoveIteratively(int limit, const int step,
 	{
 	  SimpleHashRecord *record
 	    = table->find(currentHash());
-	  if (record)
-	  {
-	    record->setSumNodeCountOfChildren();
+	  if (record) {
+	    record->addNodeCount(nodeCount() - previous_node_count);
 	    if (table->isVerbose())
 	      record->dumpNodeCount(std::cerr, 3);
 	  }
@@ -209,17 +212,39 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(rootRecord() == 0 || rootRecord() == record);
   setRootRecord(record);
 
-  if (record_in_table)
-  {
+  if (record_in_table) {
     int table_value;
-    if (! record_in_table->bestMove().getMove().isNormal())
+    const MoveLogProb m = record_in_table->bestMove().moveLogProb();
+    if (! m.getMove().isNormal())
       record_in_table->resetValue();
     else if (record->hasGreaterLowerBound<P>(curLimit(), window.beta(P), 
 					     table_value)) {
-      best_move = record->bestMove().moveLogProb();
+      best_move = m;
       return table_value;
     }
   }
+
+  // gather all moves
+  // TODO: clean up losing moves
+  MoveLogProbVector moves;
+  MoveGenerator& generator = generators[curDepth()];
+  MoveLogProb m = record->bestMove().moveLogProb();
+  generator.init(curLimit(), record, state(), m.getMove());
+  if (m.getMove().isNormal())
+    moves.push_back(best_move);
+  for (m = generator.nextTacticalMove<P>(*this);
+       m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
+    moves.push_back(m);
+  }
+  for (m = generator.nextMove<P>(*this); m.validMove(); 
+       m = generator.nextMove<P>(*this)) {
+    moves.push_back(m);
+  }
+  if (moves.size() == 1) {
+    best_move = moves[0];
+    return (window.alpha(P)+window.beta(P))/2;	// XXX
+  }
+  
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   const int check_limit 
@@ -282,26 +307,22 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
 #endif
 
-  MoveGenerator& generator = generators[curDepth()];
-  MoveLogProb m = record->bestMove().moveLogProb();
-  generator.init(curLimit(), record, state(), m);
-  if (! m.getMove().isNormal())
-    m = generator.nextMove<P>(state());
 
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
-  for (; m.validMove(); m = generator.nextMove<P>(state())) {
+  for (MoveLogProbVector::const_iterator p=moves.begin();
+       p!=moves.end(); ++p) {
     const int last_value = best_value;
-    const int result = alphaBetaSearch<P>(m, window, 
+    const int result = alphaBetaSearch<P>(*p, window, 
 					  best_value == ValueNone);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
-      best_move = m;
+      best_move = *p;
       best_value = result;
       if (table->isVerbose()
 	  && EvalTraits<P>::betterThan(result, last_value)) {
 	std::cerr << result << " ";
-	showPV(std::cerr, m.getMove());
+	showPV(std::cerr, p->getMove());
       }
       if (eval::betterThan(P, result, window.beta(P))) {
 	assert(! isWinValue(alt(P), result));
@@ -457,14 +478,16 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 
   // hash の手がない場合のiid
   if (in_pv 
-      && curLimit() >= moved.getLogProb() + 200
       && (! record->bestMove().getMove().isNormal())) {
-    searchAllMoves<Turn>(moved.getMove(), moved.getLogProb() + 200, 
-			 record, w);
-    if (! record->bestMove().getMove().isNormal()) {
-      Move quiesce_best = record->qrecord.bestMove();
-      if (quiesce_best.isNormal())
-	record->setBestMove(SearchMove(MoveLogProb(quiesce_best, 100)));
+    for (int limit = curLimit(); limit > moved.getLogProb()+200;
+	 limit -= 200) {
+      searchAllMoves<Turn>(moved.getMove(), limit, 
+			   record, w);
+      if (! record->bestMove().getMove().isNormal()) {
+	Move quiesce_best = record->qrecord.bestMove();
+	if (quiesce_best.isNormal())
+	  record->setBestMove(SearchMove(MoveLogProb(quiesce_best, 100)));
+      }
     }
   }
   if (! in_pv) {
@@ -478,10 +501,13 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 				  record, w);
   }
   // extension if the alpha value is updated
-  if (eval::betterThan(P, result, w.alpha(P))
-      && (moved.getLogProb() > 100
-	  || ! in_pv)) {
-    result = searchAllMoves<Turn>(moved.getMove(), 100, record, w);
+  if (eval::betterThan(P, result, w.alpha(P))) {
+    const bool is_pass = moved.getMove().isPass();
+    if ((! in_pv && ! is_pass)
+	|| (moved.getLogProb() > 100 && ! is_pass)
+	|| (in_pv && is_pass)) {
+      result = searchAllMoves<Turn>(moved.getMove(), 100, record, w);
+    }
   }
 
   if (has_table_record)
@@ -672,7 +698,6 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     if (win) {      
       assert(checkmate_move.isValid());
       recordWinByCheckmate(P, record, checkmate_move);
-      setKillerMove(checkmate_move);
       return winByCheckmate(P);
     }
 #endif
@@ -692,23 +717,24 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
 			      EffectUtil::isKingInCheck(P, state()));
 
-  MoveLogProb best_move = MoveLogProb();	// invalidate
+  MoveLogProb best_move;	// invalidated
   int best_value = minusInfty(P);
 
-  // テーブルにある手を試す
-  if (true /* record_memorize */) {
-    const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
-    if (best_move_in_table.validMove() && 
-	validTableMove(state(), best_move_in_table, curLimit())) {
-      recorder.newCategory("table", curLimit());
-      const bool cut = examineOneMove<P>
-	(best_move_in_table, w, best_move, best_value, 
-	 ! best_move.validMove());
-      if (cut) {
-	assert(best_move.validMove());
-	assert(! isWinValue(alt(P), best_value));
-	goto register_table;
-      }
+  MoveGenerator& generator = generators[curDepth()];
+  // テーブルの最善手を試す
+  const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
+  generator.init(curLimit(), record, state(), 
+		 best_move_in_table.getMove());
+
+  if (best_move_in_table.validMove() && 
+      validTableMove(state(), best_move_in_table, curLimit())) {
+    recorder.newCategory("table", curLimit());
+    const bool cut = examineOneMove<P>
+      (best_move_in_table, w, best_move, best_value, true);
+    if (cut) {
+      assert(best_move.validMove());
+      assert(! isWinValue(alt(P), best_value));
+      goto register_table;
     }
   }
   testTimeOut();
@@ -720,7 +746,6 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       assert(checkmate_move.isValid());
       best_value= winByCheckmate(P);
       recordWinByCheckmate(P, record, checkmate_move);
-      setKillerMove(checkmate_move);
       return best_value;
     }
   }
@@ -729,34 +754,69 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (curLimit() < 200)
     goto move_generation_failure;
     
-  // TODO // 既にテーブルに登録された手を試す
-
-  // TODO n 手目でcutしなければ並列に
-  // TODO pv でなければ null window search
+  // TODO // 既にテーブルに登録された全ての手を試す?
+  // tactical moves
+  for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
+       m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
+    const bool cut
+      = examineOneMove<P>(m, w, best_move, best_value,
+			  ! best_move.validMove());
+    if (cut) {
+      assert(best_move.validMove());
+      goto register_table;
+    }
+  }
+  // killer moves
+  if ((! record->is_king_in_check)
+      && ! record->threatmate().maybeThreatmate(P)
+      && (curLimit() >= 300))
   {
-    MoveGenerator& generator = generators[curDepth()];
-    generator.init(curLimit(),
-		   record, state(), record->bestMove().moveLogProb());
-    MoveLogProb m;
-    for (m = generator.nextMove<P>(state()); 
-	 m.validMove(); m = generator.nextMove<P>(state())) {
+    MoveVector killer_moves;
+    getKillerMoves(killer_moves);
+    for (MoveVector::const_iterator p=killer_moves.begin(); 
+	 p!=killer_moves.end(); ++p) {
       const bool cut
-	= examineOneMove<P>(m, w, best_move, best_value,
+	= examineOneMove<P>(MoveLogProb(*p, 300),
+			    w, best_move, best_value,
 			    ! best_move.validMove());
+      generator.registerMove(state(), *p);
       if (cut) {
 	assert(best_move.validMove());
 	goto register_table;
       }
     }
-    mpn.add(generator.triedMoves());
-    if (generator.hasOnlyPass()) {
-      // goto quiescence search if tried move is only null move
-      goto move_generation_failure;
+  }
+  // null move pruning 
+  if (curLimit() >= 500)
+  {
+    const bool cut
+      = examineOneMove<P>(MoveLogProb(Move::PASS(P), 300),
+			  w, best_move, best_value,
+			  ! best_move.validMove());
+    if (cut) {
+      goto register_table;
     }
+  }
+  // other moves
+  for (MoveLogProb m = generator.nextMove<P>(*this); 
+       m.validMove(); m = generator.nextMove<P>(*this)) {
+    const bool cut
+      = examineOneMove<P>(m, w, best_move, best_value,
+			  ! best_move.validMove());
+    if (cut) {
+      assert(best_move.validMove());
+      setKillerMove(best_move.getMove());
+      goto register_table;
+    }
+  }
+  if (generator.triedMoves() == 0) {
+    // goto quiescence search if tried move is only null move
+    goto move_generation_failure;
   }
 register_table:
   assert(best_value == minusInfty(P) || best_move.validMove());
   assert(eval::isConsistentValue(best_value));
+  mpn.add(generator.triedMoves());
 
   if (record && record->threatmate().maybeThreatmate(P)) {
     // もう一度，相手を詰ますことを考える
@@ -766,7 +826,6 @@ register_table:
       assert(checkmate_move.isValid());
       best_value= winByCheckmate(P);
       recordWinByCheckmate(P, record, checkmate_move);
-      setKillerMove(checkmate_move);
       return best_value;
     }
   }
@@ -783,7 +842,6 @@ register_table:
   }
   else if (EvalTraits<P>::betterThan(w.alpha(P), initial_alpha)) {
     if (best_move.validMove()) {
-      setKillerMove(best_move.getMove());
       best_move.setLogProb(RealizationProbability::TableMove);
       record->setLowerBound(P, curLimit(), 
 			    SearchMove(best_move), best_value);

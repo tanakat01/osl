@@ -34,6 +34,8 @@ namespace osl
   template <typename T, size_t Capacity1, size_t Capacity2>
   class CArray2d
   {
+  public:
+    /** {} による初期化を許すために public にしておく */
     T elements[Capacity1][Capacity2];
   public:
     typedef CArray2d<T,Capacity1,Capacity2> array_t;
