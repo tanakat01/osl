@@ -5,6 +5,10 @@
 
 #include "osl/search/simpleHashRecord.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveStack.h"
+#include "osl/misc/carray.h"
+#include "osl/misc/carray2d.h"
+#include <boost/cstdint.hpp>
 
 namespace osl
 {
@@ -17,63 +21,94 @@ namespace osl
   }
   namespace search
   {
+    class SearchState;
+    class MoveMarker
+    {
+      CArray2d<uint16_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
+      uint16_t cur;
+    public:
+      MoveMarker();
+      void clear();
+      static unsigned int pieceIndex(const NumEffectState& state, Move m)
+      {
+	if (m.isPass() || m.isDrop()) 
+	  return Piece::SIZE*2+m.ptype();
+	return state.getPieceOnBoard(m.from()).number()*(1+m.isPromote());
+      }
+      void registerMove(const NumEffectState& state, Move m)
+      {
+	marker(m.to().index(), pieceIndex(state,m)) = cur;
+      }
+      bool registerIfNew(const NumEffectState& state, Move m);
+    };
     class MoveGenerator
     {
-      enum State { INITIAL, KING_ESCAPE, BREAK_THREATMATE, CAPTURE, ALL, FINISH };
+      enum State { INITIAL, KING_ESCAPE, BREAK_THREATMATE, CAPTURE, TACTICAL_FINISH, ALL, FINISH };
+      typedef void (MoveGenerator::*generator_t)(const SearchState&);
+      static const CArray2d<generator_t, 2, FINISH> Generators;
+      static const CArray<const char *, FINISH> GeneratorNames;
       MoveLogProbVector moves;
-      State cur_state;
+      int cur_state;
       size_t cur_index;
       SimpleHashRecord *record;
       int limit;
       int tried;
+      MoveMarker marker;
     public:
-      MoveGenerator() : record(0) {}
-      void init(int l, SimpleHashRecord *r,
-		const NumEffectState&, const MoveLogProb& /*hash_move*/) 
-      {
-	limit = l;
-	record = r;
-	cur_state = INITIAL;
-	moves.clear();
-	cur_index = tried = 0;
-      }
+      MoveGenerator();
+      void init(int limit, SimpleHashRecord *record,
+		const NumEffectState&, Move hash_move);
       /** @param P turn */
       template <Player P>
-      const MoveLogProb nextMove(const NumEffectState& state) 
+      const MoveLogProb nextTacticalMove(const SearchState& state) 
       {
+	assert(cur_state < TACTICAL_FINISH);
 	if (cur_index < moves.size()) {
 	  ++tried;
 	  return moves[cur_index++];
 	}
-	return nextMoveWithGeneration<P>(state);
+	return nextTacticalMoveWithGeneration<P>(state);
+      }
+      template <Player P>
+      const MoveLogProb nextMove(const SearchState& state) 
+      {
+	assert(cur_state >= TACTICAL_FINISH);
+	if (cur_index < moves.size()) {
+	  ++tried;
+	  return moves[cur_index++];
+	}
+	if (cur_state < FINISH)
+	  return nextMoveWithGeneration<P>(state);
+	return MoveLogProb();
+      }
+
+      /** killer move など */
+      void registerMove(const NumEffectState& state, Move m)
+      {
+	++tried;
+	marker.registerMove(state, m);
       }
       
-      template <Player P>
-      const MoveLogProb nextMoveWithGeneration(const NumEffectState&) ;
-      template <Player P>
-      void generateKingEscape(const NumEffectState& state);
-      template <Player P>
-      void generateCapture(const NumEffectState& state);
-      template <Player P>
-      void generateAll(const NumEffectState& state);
-      template <Player P>
-      void generateBreakThreatmate(const NumEffectState& state);
-
-      bool hasOnlyPass() const
-      {
-	// TODO make pass
-	// TODO illegal move
-	return moves.size() == 1 && moves[0].getMove().isPass();
-      }
       int triedMoves() const { return tried; }
       void dump() const;
 
       // construct直後に呼ぶこと
-      void generateAll(Player P, const NumEffectState& state, 
+      void generateAll(Player P, const SearchState& state, 
 		       category::analyzer::CategoryMoveVector&);
+    private:
       template <Player P>
-      void generateAll(const NumEffectState& state, 
-		       category::analyzer::CategoryMoveVector&);
+      const MoveLogProb nextMoveWithGeneration(const SearchState&) ;
+      template <Player P>
+      const MoveLogProb nextTacticalMoveWithGeneration(const SearchState&) ;
+      template <Player P>
+      void generateKingEscape(const SearchState& state);
+      template <Player P>
+      void generateCapture(const SearchState& state);
+      template <Player P>
+      void generateAll(const SearchState& state);
+      template <Player P>
+      void generateBreakThreatmate(const SearchState& state);
+
     };
   }
 }
