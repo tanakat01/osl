@@ -95,6 +95,9 @@ namespace osl
       // construct直後に呼ぶこと
       void generateAll(Player P, const SearchState& state, 
 		       category::analyzer::CategoryMoveVector&);
+      template <Player P>
+      void generateAll(const SearchState&, MoveLogProbVector&);
+      void generateAll(Player P, const SearchState& state, MoveLogProbVector& out);
 
       template <Player P>
       static Piece findAttacked1(const NumEffectState& state);

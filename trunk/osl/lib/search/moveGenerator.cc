@@ -213,7 +213,7 @@ MoveGenerator::findAttacked1(const NumEffectState& state)
       const Piece p = state.getPieceOf(i);
       if (! p.isOnBoardByOwner<P>())
 	continue;
-      if (state.hasEffectBy(alt(P), p.position()))
+      if (! state.hasEffectBy(alt(P), p.position()))
 	continue;
       if (abs(eval::Ptype_Eval_Table.captureValue(p.ptypeO()))
 	  <= highest)
@@ -257,7 +257,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
     const int see_base = eval::Ptype_Eval_Table.value(highest_attacked.ptype());
     for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
       if (! marker.registerIfNew(state, *p)
-	  || ShouldPromoteCut::canIgnoreMove<P>(*p))
+	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
 	continue;
       int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
       if (see >= 0) {
@@ -370,6 +370,29 @@ MoveGenerator::generateAll(Player P, const SearchState& state,
     moves.clear();    
   }
   out.reverse();
+}
+
+template <osl::Player P>
+void osl::search::
+MoveGenerator::generateAll(const SearchState& state, MoveLogProbVector& out) 
+{
+  for (MoveLogProb m = nextTacticalMove<P>(state);
+       m.validMove(); m = nextTacticalMove<P>(state)) {
+    out.push_back(m);
+  }
+  for (MoveLogProb m = nextMove<P>(state); m.validMove(); 
+       m = nextMove<P>(state)) {
+    out.push_back(m);
+  }
+}
+
+void osl::search::
+MoveGenerator::generateAll(Player P, const SearchState& state, MoveLogProbVector& out) 
+{
+  if (P==BLACK)
+    generateAll<BLACK>(state, out);
+  else
+    generateAll<WHITE>(state, out);
 }
 
 namespace osl
