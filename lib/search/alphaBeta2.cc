@@ -450,11 +450,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     return this->minusInfty(P);
   }
   const Player Turn = PlayerTraits<P>::opponent;
-  if (pass_count.loopByBothPass()) {
-    return quiesce<Turn>(w);
-  }
   const size_t previous_node_count = nodeCount();
-  ++node_count;
   int result;
   // 局面表が利用不可能の場合にこの関数と子孫で利用するrecord
   // TODO: class に max_depth だけ持たせるべき
@@ -469,6 +465,11 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   *lastRecordPtr(0) = record;
   record->is_king_in_check = EffectUtil::isKingInCheck(Turn, state());
 
+  if (pass_count.loopByBothPass()) {
+    return quiesce<Turn>(w);
+  }
+
+  ++node_count;
   int consumption = moved.getLogProb();
   if (record->is_king_in_check)
     consumption = std::min(150, consumption);
@@ -569,12 +570,14 @@ tryCheckmate(SimpleHashRecord *record, Move& checkmate_move)
   int checkmate_limit = 1;
   if (root_limit >= 500) {
     int depth = curDepth();
-    if (/*record_memorize &&*/ (depth <= 1))
-      checkmate_limit = checkmate::limitToCheckCount(3500);
-    else if (/* record_memorize &&*/ (depth == 2))
-      checkmate_limit = 1000;
-    else if (/* record_memorize &&*/ (depth == 3))
-      checkmate_limit = 200;
+    if (root_limit >= 700 && depth <= 3) {
+      if (/*record_memorize &&*/ (depth <= 1))
+	checkmate_limit = checkmate::limitToCheckCount(3500);
+      else if (/* record_memorize &&*/ (depth == 2))
+	checkmate_limit = 1000;
+      else if (/* record_memorize &&*/ (depth == 3))
+	checkmate_limit = 200;
+    }
     else if (((root_limit - curLimit()) <= 600) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit()) < 4096);
@@ -906,8 +909,9 @@ quiesce(Window w)
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
-  int result = eval.value();
-  // = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 1);
+
+  int result = // eval.value();
+    qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 2);
 
   node_count += qs.nodeCount();
   recorder.addQuiescenceCount(qs.nodeCount());
