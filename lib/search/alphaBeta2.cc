@@ -229,17 +229,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   MoveLogProbVector moves;
   MoveGenerator& generator = generators[curDepth()];
   MoveLogProb m = record->bestMove().moveLogProb();
+  record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   generator.init(curLimit(), record, state(), m.getMove());
   if (m.getMove().isNormal())
     moves.push_back(best_move);
-  for (m = generator.nextTacticalMove<P>(*this);
-       m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
-    moves.push_back(m);
-  }
-  for (m = generator.nextMove<P>(*this); m.validMove(); 
-       m = generator.nextMove<P>(*this)) {
-    moves.push_back(m);
-  }
+  generator.generateAll<P>(*this, moves);
   if (moves.size() == 1) {
     best_move = moves[0];
     return (window.alpha(P)+window.beta(P))/2;	// XXX
@@ -790,10 +784,10 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     }
   }
   // null move pruning 
-  if (curLimit() >= 500)
   {
+    const int pass_consumption = (curLimit() >= 500) ? 300 : 200;
     const bool cut
-      = examineOneMove<P>(MoveLogProb(Move::PASS(P), 300),
+      = examineOneMove<P>(MoveLogProb(Move::PASS(P), pass_consumption),
 			  w, best_move, best_value,
 			  ! best_move.validMove());
     if (cut) {
@@ -912,8 +906,8 @@ quiesce(Window w)
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
-  int result
-    = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 2);
+  int result = eval.value();
+  // = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 1);
 
   node_count += qs.nodeCount();
   recorder.addQuiescenceCount(qs.nodeCount());
