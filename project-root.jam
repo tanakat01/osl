@@ -63,10 +63,11 @@ rule my-rule ( properties * )
             }
             ECHO "+++ <optimization>speed +++" ;
             result ?= <define>NDEBUG ;
+            result += <cxxflags>-fomit-frame-pointer ;
         }
         if <profiling>off in $(properties)
         {
-            result += <cxxflags>-fomit-frame-pointer ;
+            # nothing 
         }
     }
 
