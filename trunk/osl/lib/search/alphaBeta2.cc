@@ -459,7 +459,6 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (pass_count.loopByBothPass()) {
     return quiesce<Turn>(w);
   }
-
   const size_t previous_node_count = nodeCount();
   ++node_count;
   int result;
@@ -476,14 +475,18 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   *lastRecordPtr(0) = record;
   record->is_king_in_check = EffectUtil::isKingInCheck(Turn, state());
 
+  int consumption = moved.getLogProb();
+  if (record->is_king_in_check)
+    consumption = std::min(150, consumption);
+  
   // hash の手がない場合のiid
   if (in_pv 
       && (! record->bestMove().getMove().isNormal())) {
-    for (int limit = curLimit(); limit > moved.getLogProb()+200;
+    for (int limit = curLimit(); limit > consumption+200;
 	 limit -= 200) {
       searchAllMoves<Turn>(moved.getMove(), limit, 
 			   record, w);
-      if (! record->bestMove().getMove().isNormal()) {
+      if (! record->bestMove().validMove()) {
 	Move quiesce_best = record->qrecord.bestMove();
 	if (quiesce_best.isNormal())
 	  record->setBestMove(SearchMove(MoveLogProb(quiesce_best, 100)));
@@ -493,18 +496,18 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (! in_pv) {
     // null window search
     result = searchAllMoves<Turn>
-      (moved.getMove(), moved.getLogProb(), record, 
+      (moved.getMove(), consumption, record, 
        Window(w.alpha(P), w.alpha(P)));
   } else {
     // normal search
-    result = searchAllMoves<Turn>(moved.getMove(), moved.getLogProb(), 
+    result = searchAllMoves<Turn>(moved.getMove(), consumption, 
 				  record, w);
   }
   // extension if the alpha value is updated
   if (eval::betterThan(P, result, w.alpha(P))) {
     const bool is_pass = moved.getMove().isPass();
     if ((! in_pv && ! is_pass)
-	|| (moved.getLogProb() > 100 && ! is_pass)
+	|| (consumption > 100 && ! is_pass)
 	|| (in_pv && is_pass)) {
       result = searchAllMoves<Turn>(moved.getMove(), 100, record, w);
     }
