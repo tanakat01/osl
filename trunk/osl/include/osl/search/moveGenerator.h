@@ -33,13 +33,17 @@ namespace osl
       {
 	if (m.isPass() || m.isDrop()) 
 	  return Piece::SIZE*2+m.ptype();
-	return state.getPieceOnBoard(m.from()).number()*(1+m.isPromote());
+	int base = state.getPieceOnBoard(m.from()).number();
+	if (m.isPromote())
+	  return base+ Piece::SIZE;
+	return base;
       }
       void registerMove(const NumEffectState& state, Move m)
       {
 	marker(m.to().index(), pieceIndex(state,m)) = cur;
       }
       bool registerIfNew(const NumEffectState& state, Move m);
+      bool registered(const NumEffectState& state, Move m) const;
     };
     class MoveGenerator
     {
@@ -101,6 +105,8 @@ namespace osl
 
       template <Player P>
       static Piece findAttacked1(const NumEffectState& state);
+
+      const MoveLogProbVector& generated() const { return moves; }
     private:
       template <Player P>
       const MoveLogProb nextMoveWithGeneration(const SearchState&) ;

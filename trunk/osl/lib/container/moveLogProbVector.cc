@@ -36,15 +36,23 @@ namespace osl
 #endif
     }
   };
+}
 
-  void MoveLogProbVector::sortByProbability()
-  {
-    std::sort(begin(), end(), LogProbCompare<true>());
-  }
-  void MoveLogProbVector::sortByProbabilityReverse()
-  {
-    std::sort(begin(), end(), LogProbCompare<false>());
-  }
+void osl::container::MoveLogProbVector::sortByProbability()
+{
+  std::sort(begin(), end(), LogProbCompare<true>());
+}
+void osl::container::MoveLogProbVector::sortByProbabilityReverse()
+{
+  std::sort(begin(), end(), LogProbCompare<false>());
+}
+
+const osl::MoveLogProb* osl::container::MoveLogProbVector::find(Move m) const
+{
+  for (const_iterator p=begin(); p!=end(); ++p)
+    if (p->getMove() == m)
+      return &*p;
+  return 0;
 }
 
 // ;;; Local Variables:

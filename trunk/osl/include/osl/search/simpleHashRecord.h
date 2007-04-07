@@ -112,7 +112,8 @@ namespace osl
       }
       void setBestMove(SearchMove m) 
       {
-	assert(! best_move.validMove());
+	assert(! best_move.validMove()
+	       || (best_move.getMove() == m.getMove() && m.record));
 	best_move = m;
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)

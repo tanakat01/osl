@@ -78,6 +78,12 @@ MoveMarker::registerIfNew(const NumEffectState& state, Move m)
   return true;
 }
 
+bool osl::search::
+MoveMarker::registered(const NumEffectState& state, Move m) const
+{
+  return false; // marker(m.to().index(), pieceIndex(state, m)) == cur;
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::search::
@@ -256,7 +262,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
     GenerateEscape<P>::generate(state, highest_attacked, store);
     const int see_base = eval::Ptype_Eval_Table.value(highest_attacked.ptype());
     for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-      if (! marker.registerIfNew(state, *p)
+      if (marker.registered(state, *p)
 	  || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
 	continue;
       int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
@@ -279,7 +285,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
   if (sstate.lastMove().isNormal())
     last_to = sstate.lastMove().to();
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-    if (! marker.registerIfNew(state, *p)
+    if (marker.registered(state, *p)
 	|| ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
     if (p->capturePtype() == PTYPE_EMPTY
@@ -309,6 +315,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
 	    (state, m.ptype(), m.from(), m.to())))
       base_prob = 50;
     moves.push_back(MoveLogProb(m, base_prob-good_moves.size()+i));
+    marker.registerMove(state, m);
   }
 }
 
@@ -335,8 +342,8 @@ MoveGenerator::generateAll(const SearchState& sstate)
 	+ p->isDrop();
       if (defense >= attack
 	  && p->ptype() != PAWN
-	  && (state.hasEffectByPtype<BISHOP>(P, p->from())
-	      && state.hasEffectByPtype<ROOK>(P, p->from())))
+	  && (! state.hasEffectByPtype<BISHOP>(P, p->from())
+	      || ! state.hasEffectByPtype<ROOK>(P, p->from())))
 	count = -100;
       // TODO: redundant drops
     }
@@ -361,7 +368,6 @@ MoveGenerator::generateAll(Player P, const SearchState& state,
 {
   assert(moves.size() == 0);
 
-  // TODO: for loop
   for (int i=0; i<FINISH; ++i) {
     if (! Generators[playerToIndex(P)][i])
       continue;
