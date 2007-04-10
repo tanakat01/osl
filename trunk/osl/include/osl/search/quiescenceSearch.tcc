@@ -956,6 +956,7 @@ searchMain(QuiescenceRecord *record,
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+      || max_depth <= 2
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,KNIGHT,has_record>
@@ -1043,6 +1044,7 @@ searchMain(QuiescenceRecord *record,
     }
   }
   if ((depth() >= QSearchPrivateTraits::PawnCaptureDepth)
+      || max_depth <= 2
       || QSearchUtil<has_record>::moreMoves(record))
   {
     if (examineCapture<P,PAWN,has_record>
@@ -1644,6 +1646,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   if ((depth() >= QSearchPrivateTraits::KnightCaptureDepth)
+      || max_depth <= 2
       || (threat2.value == static_value
 	  && last_move.isNormal() 
 	  && (isMajorBasic(last_move.oldPtype())
@@ -1667,24 +1670,27 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  if (depth() >= QSearchPrivateTraits::PawnCaptureDepth)
+  if (depth() >= QSearchPrivateTraits::PawnCaptureDepth 
+      || max_depth <= 2)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
-    if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
-    {
-      moves.clear();
-      QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), PieceMask(), moves);
-      QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), PieceMask(), moves);
-      if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-	goto finish;
-    }
-    if (depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
-    {
-      moves.clear();
-      QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), PieceMask(), moves);
-      if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-	goto finish;
+    if (depth() >= QSearchPrivateTraits::PawnCaptureDepth) {
+      if (depthFromRoot() < QSearchPrivateTraits::AttackGoldSilverDepthFromRoot)
+      {
+	moves.clear();
+	QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), PieceMask(), moves);
+	QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), PieceMask(), moves);
+	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+	  goto finish;
+      }
+      if (depthFromRoot() < QSearchPrivateTraits::AttackKnightDepthFromRoot)
+      {
+	moves.clear();
+	QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), PieceMask(), moves);
+	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+	  goto finish;
+      }
     }
   }
   // 手がなさそうな時は、他の成る手も試す
