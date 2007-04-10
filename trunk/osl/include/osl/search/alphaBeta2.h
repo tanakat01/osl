@@ -133,6 +133,7 @@ namespace osl
 
       size_t nodeCount() const { return node_count; }
       void showPV(std::ostream&, Move) const;
+      void showPV(std::ostream&, int, Move) const;
     private:
       template <Player P> class NextMove;
       friend class NextMove<BLACK>;
@@ -177,6 +178,31 @@ namespace osl
       /** 詰めろの有無を確認 */
       template <Player P>
       void testThreatmate(SimpleHashRecord *record);
+
+      /** alpha値が求まった後で他の手を調べる */
+      template <Player P>
+      void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
+			    MoveLogProb&, int&);
+    public:
+      template <Player P> struct SearchJob;
+      struct Shared;
+      friend class SearchJob<BLACK>;
+      friend class SearchJob<WHITE>;
+    private:
+#ifdef OSL_SMP
+      template <Player P>
+      void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
+			       MoveLogProb&, int&);
+      template <Player P>
+      void testMoveRoot(Shared&, const MoveLogProb&);
+
+      template <Player P>
+      bool
+ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
+			     int& tried_moves);
+      template <Player P>
+      bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
+#endif
     }; // class AlphaBeta2
 
   } // namespace search
