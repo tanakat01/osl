@@ -203,7 +203,6 @@ void osl::search::QuiescenceGenerator<P>::
 attackMajorPiece(const NumEffectState& state, PieceMask pins,
 		 MoveVector& moves) 
 {
-  assert(moves.empty());
   using namespace move_action;
   MoveVector work;
   Store store(work);
@@ -383,8 +382,6 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
-  assert(moves.empty());
-
   bool found_attacked_piece = false;
   // 逃げるのは大駒か価値の一番高い駒のみ
   for (int i = PtypeTraits<ROOK>::indexMin;
@@ -566,7 +563,6 @@ void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, PieceMask pins, bool no_liberty, 
       const Position8& sendoffs, MoveVector& moves)
 {
-  assert(moves.empty());
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
@@ -663,7 +659,6 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
-  assert(moves.empty());
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
@@ -929,7 +924,6 @@ void osl::search::QuiescenceGenerator<P>::
 breakThreatmate(const NumEffectState& state, 
 		Move threatmate, PieceMask pins, MoveVector& moves)
 {
-  assert(moves.empty());
   MoveVector all_moves, major_piece, major_sacrifice;
   move_action::Store store(all_moves);
   assert(threatmate.isNormal());
@@ -1028,7 +1022,6 @@ void osl::search::QuiescenceGenerator<P>::
 attackGoldWithPawn(const NumEffectState& state, PieceMask pins, 
 		   MoveVector& moves) 
 {
-  assert(moves.empty());
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
@@ -1177,7 +1170,6 @@ void osl::search::QuiescenceGenerator<P>::
 attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
 		     MoveVector& moves) 
 {
-  assert(moves.empty());
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
@@ -1220,7 +1212,6 @@ void osl::search::QuiescenceGenerator<P>::
 attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 		     MoveVector& moves) 
 {
-  // assert(moves.empty());
   using namespace move_action;
 
   const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
@@ -1338,7 +1329,6 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 escapeKing(const NumEffectState& state, MoveVector& moves) 
 {
-  assert(moves.empty());
   MoveVector all_moves;
   move_action::Store store(all_moves);
   GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
@@ -1527,7 +1517,6 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 dropMajorPiece(const NumEffectState& state, MoveVector& moves) 
 {
-  assert(moves.empty());
   using namespace move_action;
   Store store(moves);
   move_generator::SafeDropMajorPiece<P>::generate(state, store);

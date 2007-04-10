@@ -52,7 +52,7 @@ namespace osl
       size_t node_count;
       misc::RealTime timer;
       boost::scoped_array<MoveGenerator> generators;
-      stat::Average mpn;
+      stat::Average mpn, mpn_cut;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 			  SimpleHashTable *t, CountRecorder&);
@@ -171,6 +171,7 @@ namespace osl
       /** 負けそうな時にさらに詰みを読む */
       template <Player P>
       bool tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
+			     int node_count,
 			     int best_value);
 
       /** 詰めろの有無を確認 */

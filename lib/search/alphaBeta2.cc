@@ -18,6 +18,7 @@
 #  include "osl/search/parallelSearch.h"
 #endif
 #include <iostream>
+#include <iomanip>
 
 #define search_assert(x, m) assert((x) || SearchState::abort(m))
 
@@ -94,63 +95,70 @@ computeBestMoveIteratively(int limit, const int step,
     {
       this->timer = stopSchedule();
       if (table->isVerbose())
-	std::cerr << "iteration " << limit_iterative 
+	std::cerr << "=> iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftInDouble() << " left\n";
+
       recorder.startSearch(limit_iterative);
       const int previous_node_count = nodeCount();
       alphaBetaSearchRoot(search_move, limit_iterative);
+
+      last_best_move = search_move.getMove();
       last_iteration_consumed = timer.getConsumedInDouble();
       total_consumed += last_iteration_consumed;
+
       recorder.setCheckmateCount
 	(checkmateSearcher().totalNodeCount());
       recorder.finishSearch(search_move.getMove(), 
-				    last_iteration_consumed,
-				    table->isVerbose());
+			    last_iteration_consumed,
+			    false);
       testTimeOut();
-
-      limit_iterative += step;
-      last_best_move = search_move.getMove();
+      if (table->isVerbose()) {
+	std::cerr << "selected " 
+		  << record::csa::show(search_move.getMove());
+	std::cerr << "  mpn " << mpn.getAverage() 
+		  << " cut " << mpn_cut.getAverage() << "\n";
+      }
       bool time_over = false;
-      if (hasSchedule())
-      {
+      if (hasSchedule()) {
 	const double current_time_left = stopSchedule().getTimeLeftInDouble();
 	if (current_time_left 
 	    < last_iteration_consumed * next_iteration_coefficient)
 	  time_over = true;
-	if (! time_over)
-	{
+	if (! time_over) {
 	  SimpleHashRecord *record
 	    = table->find(currentHash());
 	  if (record) {
 	    record->addNodeCount(nodeCount() - previous_node_count);
-	    if (table->isVerbose())
-	      record->dumpNodeCount(std::cerr, 3);
 	  }
-	  std::cerr << "mpn " << mpn.getAverage() << "\n";
 	}
       }
-      if (time_over || (recorder.nodeCount() *8 > node_limit))
-      {
+      if (time_over || (recorder.nodeCount() *8 > node_limit)) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << "\n";
 	goto finish;
       }
-      if (table->isVerbose())
-	std::cerr << "selected " 
-		  << record::csa::show(search_move.getMove()) << "\n";
+      limit_iterative += step;
     }
     if (table->isVerbose())
-      std::cerr << "go to final iteration\n";
-
-    while (true)
-    {
+      std::cerr << "=> iteration " << limit_iterative 
+		<< " " << timer.getTimeLeftInDouble() << " left (final)\n";
+    while (true) {
       recorder.startSearch(limit);
-      alphaBetaSearchRoot(search_move, limit);
+      try {
+	alphaBetaSearchRoot(search_move, limit);
+      } catch (...) {
+	const double consumed = timer.getConsumedInDouble();
+	recorder.setCheckmateCount
+	  (checkmateSearcher().totalNodeCount());
+	recorder.finishSearch(search_move.getMove(), consumed,
+			      table->isVerbose());
+	throw;
+      }
       const double consumed = timer.getConsumedInDouble();
       recorder.setCheckmateCount
 	(checkmateSearcher().totalNodeCount());
       recorder.finishSearch(search_move.getMove(), consumed,
-				    table->isVerbose());
+			    table->isVerbose());
       last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
@@ -163,7 +171,7 @@ computeBestMoveIteratively(int limit, const int step,
 
       limit += 200;
       if (table->isVerbose())
-	std::cerr << "extend limit to " << limit << " before resign\n";
+	std::cerr << "  extend limit to " << limit << " before resign\n";
     }
   }
   catch (std::exception& e)
@@ -181,8 +189,9 @@ finish:
   if (use_signal_timer)
     resetTimeOut();
   if (table->isVerbose()) {
-    std::cerr << "selected " << record::csa::show(last_best_move) << "\n";
-    std::cerr << "mpn " << mpn.getAverage() << "\n";
+    std::cerr << "selected " << record::csa::show(last_best_move);
+    std::cerr << "  mpn " << mpn.getAverage()
+	      << " cut " << mpn_cut.getAverage() << "\n";
   }
   return last_best_move;
 }
@@ -228,10 +237,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   // TODO: clean up losing moves
   MoveLogProbVector moves;
   MoveGenerator& generator = generators[curDepth()];
-  MoveLogProb m = record->bestMove().moveLogProb();
+  const MoveLogProb last_best_move = record->bestMove().moveLogProb();
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
-  generator.init(curLimit(), record, state(), m.getMove());
-  if (m.getMove().isNormal())
+  generator.init(curLimit(), record, state(), last_best_move.getMove());
+  if (last_best_move.getMove().isNormal())
     moves.push_back(best_move);
   generator.generateAll<P>(*this, moves);
   if (moves.size() == 1) {
@@ -294,37 +303,46 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	if (record)
 	  record->threatmate().setThreatmate(P, threatmate_move);
 	if (table->isVerbose())
-	  std::cerr << "root threatmate " << threatmate_move << "\n";
+	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
     }
 
   }
 #endif
 
-
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
-  for (MoveLogProbVector::const_iterator p=moves.begin();
-       p!=moves.end(); ++p) {
-    const int last_value = best_value;
-    const int result = alphaBetaSearch<P>(*p, window, 
-					  best_value == ValueNone);
-    if (eval::betterThan(P, result, best_value)) {
-      window.alpha(P) = result + EvalTraits<P>::delta;
-      best_move = *p;
-      best_value = result;
-      if (table->isVerbose()
-	  && EvalTraits<P>::betterThan(result, last_value)) {
-	std::cerr << result << " ";
-	showPV(std::cerr, p->getMove());
-      }
-      if (eval::betterThan(P, result, window.beta(P))) {
-	assert(! isWinValue(alt(P), result));
-	break;
+  try {
+    for (MoveLogProbVector::const_iterator p=moves.begin();
+	 p!=moves.end(); ++p) {
+      const int last_value = best_value;
+      const int result = alphaBetaSearch<P>(*p, window, 
+					    best_value == ValueNone);
+      if (eval::betterThan(P, result, best_value)) {
+	window.alpha(P) = result + EvalTraits<P>::delta;
+	best_move = *p;
+	best_value = result;
+	if (table->isVerbose()
+	    && EvalTraits<P>::betterThan(result, last_value)) {
+	  std::cerr << "  " << std::setw(6) << result << " ";
+	  showPV(std::cerr, p->getMove());
+	}
+	if (eval::betterThan(P, result, window.beta(P))) {
+	  assert(! isWinValue(alt(P), result));
+	  break;
+	}
       }
     }
+  } catch (misc::NoMoreTime&) {
+    if (best_move.validMove()
+	&& best_move.getMove() != last_best_move.getMove()) {
+      if (table->isVerbose())
+	std::cerr << "! use better move than the last best move\n";
+    }
+    else
+      throw;
   }
-
+  
   record->setLowerBound(P, curLimit(), SearchMove(best_move),
 			best_value);
   return best_value;
@@ -464,11 +482,12 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
   *lastRecordPtr(0) = record;
   record->is_king_in_check = EffectUtil::isKingInCheck(Turn, state());
-
+#if 0
+  // harmful now
   if (pass_count.loopByBothPass()) {
     return quiesce<Turn>(w);
   }
-
+#endif
   ++node_count;
   int consumption = moved.getLogProb();
   if (record->is_king_in_check)
@@ -613,14 +632,13 @@ tryCheckmate(SimpleHashRecord *record, Move& checkmate_move)
 template <osl::Player P>
 bool osl::search::AlphaBeta2::
 tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
-		  int best_value)
+		  int node_count, int best_value)
 {
   int checkmate_limit = 1;
   if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), best_value))
-
-    checkmate_limit = record->sumOfNodeCountOfChildren() / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
+    checkmate_limit = node_count / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
   else 
-    checkmate_limit = record->sumOfNodeCountOfChildren() / 8;
+    checkmate_limit = node_count / 8;
 
   checkmate_limit += 100;
   if (true /*record_memorize*/)
@@ -646,6 +664,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
+  const int node_count_at_beginning = nodeCount();
 
   const bool in_pv = ! w.null();
 
@@ -719,6 +738,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 
   MoveLogProb best_move;	// invalidated
   int best_value = minusInfty(P);
+  int tried_moves = 0;
 
   MoveGenerator& generator = generators[curDepth()];
   // テーブルの最善手を試す
@@ -729,6 +749,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (best_move_in_table.validMove() && 
       validTableMove(state(), best_move_in_table, curLimit())) {
     recorder.newCategory("table", curLimit());
+    ++tried_moves;
     const bool cut = examineOneMove<P>
       (best_move_in_table, w, best_move, best_value, true);
     if (cut) {
@@ -754,17 +775,20 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (curLimit() < 200)
     goto move_generation_failure;
     
-  // TODO // 既にテーブルに登録された全ての手を試す?
+  // TODO? 既にテーブルに登録された全ての手を試す?
   // tactical moves
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
        m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
+    ++tried_moves;
     const bool cut
       = examineOneMove<P>(m, w, best_move, best_value,
 			  ! best_move.validMove());
     if (cut) {
       assert(best_move.validMove());
+      mpn_cut.add(tried_moves);
       goto register_table;
     }
+    // TODO: 打歩詰めはここでチェックすると早そう
   }
   // killer moves
   if ((! record->is_king_in_check)
@@ -775,6 +799,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     getKillerMoves(killer_moves);
     for (MoveVector::const_iterator p=killer_moves.begin(); 
 	 p!=killer_moves.end(); ++p) {
+      ++tried_moves;
       const bool cut
 	= examineOneMove<P>(MoveLogProb(*p, 300),
 			    w, best_move, best_value,
@@ -782,47 +807,61 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       generator.registerMove(state(), *p);
       if (cut) {
 	assert(best_move.validMove());
+	mpn_cut.add(tried_moves);
 	goto register_table;
       }
     }
   }
   // null move pruning 
+  assert(record->is_king_in_check == EffectUtil::isKingInCheck(P, state()));
+  if (/*! in_pv
+      &&*/ ! record->is_king_in_check
+      && ! record->threatmate().maybeThreatmate(P))
   {
     const int pass_consumption = (curLimit() >= 500) ? 300 : 200;
+    ++tried_moves;
     const bool cut
       = examineOneMove<P>(MoveLogProb(Move::PASS(P), pass_consumption),
 			  w, best_move, best_value,
 			  ! best_move.validMove());
     if (cut) {
+      mpn_cut.add(tried_moves);
       goto register_table;
     }
   }
+  // TODO: pass の後の最善手
   // other moves
   for (MoveLogProb m = generator.nextMove<P>(*this); 
        m.validMove(); m = generator.nextMove<P>(*this)) {
+    ++tried_moves;
     const bool cut
       = examineOneMove<P>(m, w, best_move, best_value,
 			  ! best_move.validMove());
     if (cut) {
       assert(best_move.validMove());
       setKillerMove(best_move.getMove());
+      mpn_cut.add(tried_moves);
       goto register_table;
     }
   }
-  if (generator.triedMoves() == 0) {
+#if 1
+  if (tried_moves <= 1) {
     // goto quiescence search if tried move is only null move
     goto move_generation_failure;
   }
+#endif
+  mpn.add(tried_moves);
 register_table:
   assert(best_value == minusInfty(P) || best_move.validMove());
   assert(eval::isConsistentValue(best_value));
-  mpn.add(generator.triedMoves());
 
   if (record && record->threatmate().maybeThreatmate(P)) {
     // もう一度，相手を詰ますことを考える
 #ifndef DONT_USE_CHECKMATE
     Move checkmate_move=Move::INVALID();
-    if (tryCheckmateAgain<P>(record, checkmate_move, best_value)) {
+    if (tryCheckmateAgain<P>(record, checkmate_move, 
+			     nodeCount() - node_count_at_beginning,
+			     best_value)) {
       assert(checkmate_move.isValid());
       best_value= winByCheckmate(P);
       recordWinByCheckmate(P, record, checkmate_move);
@@ -910,6 +949,8 @@ quiesce(Window w)
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
 
+  // 静止探索が詰将棋読みすぎ?
+  // knight capture depth を何とかする
   int result = // eval.value();
     qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 2);
 

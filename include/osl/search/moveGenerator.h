@@ -47,17 +47,23 @@ namespace osl
     };
     class MoveGenerator
     {
-      enum State { INITIAL, KING_ESCAPE, BREAK_THREATMATE, CAPTURE, TACTICAL_FINISH, ALL, FINISH };
+      enum State { 
+	INITIAL, KING_ESCAPE, TAKE_BACK, BREAK_THREATMATE, CAPTURE, TACTICAL_FINISH, 
+	TESUJI, ALL, FINISH 
+      };
       typedef void (MoveGenerator::*generator_t)(const SearchState&);
       static const CArray2d<generator_t, 2, FINISH> Generators;
       static const CArray<const char *, FINISH> GeneratorNames;
       MoveLogProbVector moves;
+      MoveLogProbVector bad_capture;
       int cur_state;
       size_t cur_index;
       SimpleHashRecord *record;
       int limit;
       int tried;
+      int max_see;
       MoveMarker marker;
+      PieceMask my_pins;
     public:
       MoveGenerator();
       void init(int limit, SimpleHashRecord *record,
@@ -94,6 +100,7 @@ namespace osl
       }
       
       int triedMoves() const { return tried; }
+      const PieceMask& myPins() const { return my_pins; }
       void dump() const;
 
       // construct直後に呼ぶこと
@@ -104,9 +111,12 @@ namespace osl
       void generateAll(Player P, const SearchState& state, MoveLogProbVector& out);
 
       template <Player P>
-      static Piece findAttacked1(const NumEffectState& state);
+      static Piece findAttacked1(const NumEffectState& state, 
+				 const PieceMask&, const PieceMask&);
 
       const MoveLogProbVector& generated() const { return moves; }
+      static int captureValue(Ptype);
+      static int distancePenalty(const NumEffectState&, Move, Position, Position);
     private:
       template <Player P>
       const MoveLogProb nextMoveWithGeneration(const SearchState&) ;
@@ -115,12 +125,15 @@ namespace osl
       template <Player P>
       void generateKingEscape(const SearchState& state);
       template <Player P>
-      void generateCapture(const SearchState& state);
-      template <Player P>
-      void generateAll(const SearchState& state);
+      void generateTakeBack(const SearchState& state);
       template <Player P>
       void generateBreakThreatmate(const SearchState& state);
-
+      template <Player P>
+      void generateCapture(const SearchState& state);
+      template <Player P>
+      void generateTesuji(const SearchState& state);
+      template <Player P>
+      void generateAll(const SearchState& state);
     };
   }
 }
