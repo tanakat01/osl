@@ -1,7 +1,7 @@
 /* moveGenerator.cc
  */
 #include "osl/search/moveGenerator.h"
-#include "osl/search/searchState.h"
+#include "osl/search/searchState2.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/sortCaptureMoves.h"
 #include "osl/search/quiescenceGenerator.h"
@@ -32,6 +32,10 @@
   // 1手だけ
   // 詰めろ防ぎ失敗、打歩詰めの掃除
   // sort
+
+#ifndef NDEBUG
+#  define SAFE_MOVE_ONLY
+#endif
 
 namespace osl
 {
@@ -86,7 +90,7 @@ MoveMarker::clear()
 bool osl::search::
 MoveMarker::registerIfNew(const NumEffectState& state, Move m)
 {
-  uint16_t& val = marker(m.to().index(), pieceIndex(state, m));
+  value_t& val = marker(m.to().index(), pieceIndex(state, m));
   if (val == cur)
     return false;
   val = cur;
@@ -119,7 +123,8 @@ MoveGenerator::captureValue(Ptype ptype)
 
 void osl::search::
 MoveGenerator::init(int l, SimpleHashRecord *r,
-		    const NumEffectState& state, Move hash_move) 
+		    const NumEffectState& state, Move hash_move,
+		    bool quiesce) 
 {
   assert(r);
   limit = l;
@@ -133,6 +138,7 @@ MoveGenerator::init(int l, SimpleHashRecord *r,
   if (! hash_move.isInvalid())
     marker.registerMove(state, hash_move);
   my_pins = effect_util::Pin::make(state, state.getTurn());
+  in_quiesce = quiesce;
 }
 
 void osl::search::
@@ -145,7 +151,7 @@ MoveGenerator::dump() const
 
 template <osl::Player P>
 const osl::MoveLogProb osl::search::
-MoveGenerator::nextTacticalMoveWithGeneration(const SearchState& state) 
+MoveGenerator::nextTacticalMoveWithGeneration(const SearchState2& state) 
 {	
   assert(record);
   while (true) {
@@ -169,7 +175,7 @@ MoveGenerator::nextTacticalMoveWithGeneration(const SearchState& state)
 
 template <osl::Player P>
 const osl::MoveLogProb osl::search::
-MoveGenerator::nextMoveWithGeneration(const SearchState& state) 
+MoveGenerator::nextMoveWithGeneration(const SearchState2& state) 
 {	
   assert(record);
   while (true) {
@@ -189,7 +195,7 @@ MoveGenerator::nextMoveWithGeneration(const SearchState& state)
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateKingEscape(const SearchState& sstate)
+MoveGenerator::generateKingEscape(const SearchState2& sstate)
 {
   if (! record->is_king_in_check) 
     return;
@@ -211,19 +217,20 @@ MoveGenerator::generateKingEscape(const SearchState& sstate)
 
   SortCaptureMoves::sortByTakeBack(state, src);
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-    int limit = 100;
+    int consume = 100;
     if (p->capturePtype() != PTYPE_EMPTY)
-      limit = 50;
-    else if (state.hasEffectBy(alt(P), p->to())
+      consume = 50;
+    else if (limit > 150
+	     && state.hasEffectBy(alt(P), p->to())
 	     && (state.countEffect(P, p->to()) + p->isDrop() < 2))
-      limit = 150;
-    moves.push_back(MoveLogProb(*p, limit));
+      consume = 150;
+    moves.push_back(MoveLogProb(*p, consume));
   }
 }
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateBreakThreatmate(const SearchState& sstate)
+MoveGenerator::generateBreakThreatmate(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
   const category::CategoryEnv env(&state, limit, &sstate.history(), Progress32(16),
@@ -255,6 +262,7 @@ MoveGenerator::findAttacked1(const NumEffectState& state,
 	continue;
       if (captureValue(p.ptype()) <= highest)
 	continue;
+      // TODO umm
       bool consider = (state.countEffect(P, p.position(), my_pins)
 		       < state.countEffect(alt(P), p.position(), op_pins));
       if (! consider) {
@@ -278,7 +286,7 @@ MoveGenerator::findAttacked1(const NumEffectState& state,
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateTakeBack(const SearchState& sstate)
+MoveGenerator::generateTakeBack(const SearchState2& sstate)
 {
   using namespace move_action;
   const Move last_move = sstate.lastMove();
@@ -290,30 +298,35 @@ MoveGenerator::generateTakeBack(const SearchState& sstate)
   MoveVector src;
   Store store(src);
 
-  move_generator::Capture<P>::generate(state, last_to, store);
+  if (in_quiesce)
+    quiesceCapture<P>(state, last_to, src);
+  else
+    move_generator::Capture<P>::generate(state, last_to, store);
   MoveLogProbVector good_moves;
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     if (marker.registered(state, *p)
 	|| ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
-    int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
+    int see = this->see(state, *p, in_quiesce);
     if (state.hasEffectBy(alt(P), p->from()))
       see += 100;
     if (see > 0) {
       max_see = std::max(see, max_see);
       good_moves.push_back(MoveLogProb(*p, see));
-    }  else {
+    }  else if (! in_quiesce) {
       bad_capture.push_back(MoveLogProb(*p, see));
     } 
   }
   good_moves.sortByProbabilityReverse();
   for (size_t i=0; i<good_moves.size(); ++i) {    
     const Move m = good_moves[i].getMove();
+#ifdef SAFE_MOVE_ONLY
     if (! m.isDrop() && m.ptype() != KING
 	&& my_pins.test(state.getPieceOnBoard(m.from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	continue;
     }
+#endif
     int base_prob = 50;
     if (marker.registerIfNew(state, m))
       moves.push_back(MoveLogProb(m, base_prob-good_moves.size()+i));
@@ -322,7 +335,7 @@ MoveGenerator::generateTakeBack(const SearchState& sstate)
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateCapture(const SearchState& sstate)
+MoveGenerator::generateCapture(const SearchState2& sstate)
 {
   using namespace move_action;
 
@@ -350,9 +363,10 @@ MoveGenerator::generateCapture(const SearchState& sstate)
   
   Piece highest_attacked = findAttacked1<P>(state, my_pins, op_pins);
   Position escape_from = highest_attacked.position();
-  const int see_base = captureValue(highest_attacked.ptype());
+  int see_base = captureValue(highest_attacked.ptype());
   if (highest_attacked.isPiece()) {
     const Piece attacker = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape_from);
+    see_base = std::max(100, see_base - captureValue(attacker.ptype()));
     if (pawn_front_rook_generated
 	&& attacker == state.getPieceAt(last_move.to())
 	&& (DirectionPlayerTraits<U,P>::offset()
@@ -367,7 +381,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
     if (marker.registered(state, *p)
 	|| ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
-    int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
+    int see = this->see(state, *p, in_quiesce);
     if (see >= 0) {
       good_moves.push_back(MoveLogProb(*p, see+see_base));
     }
@@ -375,26 +389,35 @@ MoveGenerator::generateCapture(const SearchState& sstate)
   src.clear();
 
   // TODO: 他に駒があれば歩を取る手は後回し
-  Position last_to;
+  // static const CArray<Ptype,7> ptypes = 
+  // {{ ROOK, BISHOP, GOLD, SILVER, KNIGHT, LANCE, PAWN }};
   for (int i=0; i<Piece::SIZE; ++i) {
     const Piece p = state.getPieceOf(i);
     if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>()) {
-      move_generator::Capture<P>::generate(state, p.position(), store);
+      if (in_quiesce)
+	quiesceCapture<P>(state, p.position(), src);
+      else
+	move_generator::Capture<P>::generate(state, p.position(), store);
     }
   }
   move_generator::Promote<P,NumEffectState,Store>::generateMoves(state, store);
 
+  Position last_to;
   if (last_move.isNormal())
     last_to = sstate.lastMove().to();
+  bool promote_back_generated = false;
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     if (marker.registered(state, *p)
 	|| ShouldPromoteCut::canIgnoreMove<P>(*p))
       continue;
     if (p->capturePtype() == PTYPE_EMPTY
 	&& isMajor(p->ptype())	// 敵陣からの空なり
-	&& p->from().template canPromote<P>())
-      continue;
-    int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
+	&& p->from().template canPromote<P>()) {
+      if (promote_back_generated)
+	continue;
+      promote_back_generated = true;
+    }
+    int see = this->see(state, *p, in_quiesce);
     if (p->from() == escape_from)
       see += see_base;
     if (p->to() == last_to)
@@ -402,7 +425,7 @@ MoveGenerator::generateCapture(const SearchState& sstate)
     if (see >= 0) {
       max_see = std::max(see, max_see);
       good_moves.push_back(MoveLogProb(*p, see));
-    } else {
+    } else if (! in_quiesce) {
       bad_capture.push_back(MoveLogProb(*p, see));
     }
   }
@@ -427,29 +450,31 @@ MoveGenerator::generateCapture(const SearchState& sstate)
   }
   // pin
   src.clear();
-  move_generator::AttackToPinned<P>::generate(state, store);
-  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-    // 取る手，成る手は重複
-    if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
-      continue;
-    const Position to = p->to();
-    const Ptype captured = p->capturePtype();    
-    if (captured != PTYPE_EMPTY)
-      continue;
-    const Ptype ptype = p->ptype();
-    if (ptype == KING)
-      continue;			// attack to pinned...
-
-    const int defense = state.countEffect(alt(P),to,op_pins);
-    int offense = state.countEffect(P,to,my_pins) + (p->isDrop() ? 1 : 0);
-    if (defense >= offense)
-      offense += AdditionalEffect::count2(state, to, P);
-    if (defense > offense)
-      continue;
-    if (defense == offense) 
-      if (ptype != PAWN)
+  if (! in_quiesce) {
+    move_generator::AttackToPinned<P>::generate(state, store);
+    for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
+      // 取る手，成る手は重複
+      if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
 	continue;
-    good_moves.push_back(MoveLogProb(*p, 300));
+      const Position to = p->to();
+      const Ptype captured = p->capturePtype();    
+      if (captured != PTYPE_EMPTY)
+	continue;
+      const Ptype ptype = p->ptype();
+      if (ptype == KING)
+	continue;			// attack to pinned...
+
+      const int defense = state.countEffect(alt(P),to,op_pins);
+      int offense = state.countEffect(P,to,my_pins) + (p->isDrop() ? 1 : 0);
+      if (defense >= offense)
+	offense += AdditionalEffect::count2(state, to, P);
+      if (defense > offense)
+	continue;
+      if (defense == offense) 
+	if (ptype != PAWN)
+	  continue;
+      good_moves.push_back(MoveLogProb(*p, 300));
+    }
   }
   // TODO: pinned to pinned
 
@@ -457,11 +482,13 @@ MoveGenerator::generateCapture(const SearchState& sstate)
   for (size_t i=0; i<good_moves.size(); ++i) {    
     // takeback, check
     const Move m = good_moves[i].getMove();
+#ifdef SAFE_MOVE_ONLY
     if (! m.isDrop() && m.ptype() != KING
 	&& my_pins.test(state.getPieceOnBoard(m.from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	continue;
     }
+#endif
 
     int base_prob = 200;
     if (move_classifier::Check<P>::isMember
@@ -476,8 +503,10 @@ MoveGenerator::generateCapture(const SearchState& sstate)
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateTesuji(const SearchState& sstate)
+MoveGenerator::generateTesuji(const SearchState2& sstate)
 {
+  if (in_quiesce)
+    return;
   // TODO: original check?
   // TODO: more addEffect
 
@@ -532,7 +561,7 @@ MoveGenerator::generateTesuji(const SearchState& sstate)
       const Position head = pawn.position() + DirectionPlayerTraits<U,P>::offset();
       if (! state.hasEffectBy(alt(P), head)
 	  || head.canPromote<P>()
-	  || ! state.getPieceOnBoard(head).template canMoveOn<P>())
+	  || ! state.getPieceOnBoard(head).isEmpty())
 	continue;
       bool consider = state.countEffect(P, head) > 1
 	|| state.hasEffectByPtype<ROOK>(P, pawn.position())
@@ -561,18 +590,19 @@ MoveGenerator::generateTesuji(const SearchState& sstate)
   for (size_t i=0; i<src.size(); ++i) {
     const Move m = src[i];
     int consumption = std::max(200,(int)(base_prob-src.size()+i));
+#ifdef SAFE_MOVE_ONLY
+    if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
+      continue;
+    if (! m.isDrop() && m.ptype() != KING
+	&& my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+      if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	continue;
+    }
+#endif
     if (consumption <= limit && marker.registerIfNew(state, m))
       moves.push_back(MoveLogProb(m, consumption));
   }
 
-  if (limit >= 200) {
-    for (size_t i=0; i<bad_capture.size(); ++i) {
-      const Move m = bad_capture[i].getMove();
-      if (marker.registerIfNew(state, m))
-	moves.push_back(MoveLogProb(m, 200));
-    }
-  }
-  
   // bigram attack
   if (limit >= 300) {
     MoveLogProbVector src;
@@ -580,10 +610,56 @@ MoveGenerator::generateTesuji(const SearchState& sstate)
 				    record);
     category::BigramAttack::generate(env, src);
     for (size_t i=0; i<src.size(); ++i) {
-      if (marker.registerIfNew(state, src[i].getMove()))
-	moves.push_back(src[i]);
+      Move m = src[i].getMove();
+      if (! marker.registerIfNew(state, m))
+	continue;
+#ifdef SAFE_MOVE_ONLY
+      if (! m.isDrop() && m.ptype() != KING
+	  && my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	  continue;
+      }
+#endif      
+      moves.push_back(src[i]);
     }
   }
+  if (limit >= 200) {
+    for (size_t i=0; i<bad_capture.size(); ++i) {
+      const Move m = bad_capture[i].getMove();
+      if (! marker.registerIfNew(state, m))
+	continue;
+      if (m.ptype() == KING)
+	continue;
+#ifdef SAFE_MOVE_ONLY
+      if (my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	  continue;
+      }
+#endif
+      moves.push_back(MoveLogProb(m, 200));
+    }
+  }  
+}
+
+template <osl::Player P>
+void osl::search::
+MoveGenerator::quiesceCapture(const NumEffectState& state, Position last_to, MoveVector& out)
+{
+  // TODO
+  move_action::Store store(out);
+  move_generator::Capture<P>::generate(state, last_to, store);
+}
+
+
+int osl::search::
+MoveGenerator::see(const NumEffectState& state, Move m, bool in_quiesce)
+{
+  // TODO
+#if 0
+  if (in_quiesce)
+    return quiesceSee(state, m);
+#endif
+  return PieceEval::computeDiffAfterMoveForRP(state, m);
 }
 
 int osl::search::
@@ -611,7 +687,7 @@ MoveGenerator::distancePenalty(const NumEffectState& state, Move m, Position my_
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateAll(const SearchState& sstate)
+MoveGenerator::generateAll(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
   if (limit < 600)
@@ -639,10 +715,12 @@ MoveGenerator::generateAll(const SearchState& sstate)
       if (state.hasEffectBy(alt(P), p->to()))
 	continue;
     }
+#ifdef SAFE_MOVE_ONLY
     else if (! p->isDrop() && my_pins.test(state.getPieceOnBoard(p->from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, p->ptype(), p->from(), p->to()))
 	continue;
     }
+#endif
 
     int count = static_cast<int>(history_table.count(*p)/64/128); // at least 200*200 if registered
 
@@ -694,7 +772,7 @@ MoveGenerator::generateAll(const SearchState& sstate)
 }
 
 void osl::search::
-MoveGenerator::generateAll(Player P, const SearchState& state, 
+MoveGenerator::generateAll(Player P, const SearchState2& state, 
 			   category::analyzer::CategoryMoveVector& out)
 {
   assert(moves.size() == 0);
@@ -711,7 +789,7 @@ MoveGenerator::generateAll(Player P, const SearchState& state,
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::generateAll(const SearchState& state, MoveLogProbVector& out) 
+MoveGenerator::generateAll(const SearchState2& state, MoveLogProbVector& out) 
 {
   for (MoveLogProb m = nextTacticalMove<P>(state);
        m.validMove(); m = nextTacticalMove<P>(state)) {
@@ -724,7 +802,7 @@ MoveGenerator::generateAll(const SearchState& state, MoveLogProbVector& out)
 }
 
 void osl::search::
-MoveGenerator::generateAll(Player P, const SearchState& state, MoveLogProbVector& out) 
+MoveGenerator::generateAll(Player P, const SearchState2& state, MoveLogProbVector& out) 
 {
   if (P==BLACK)
     generateAll<BLACK>(state, out);
@@ -736,11 +814,11 @@ namespace osl
 {
   namespace search
   {
-    template const MoveLogProb MoveGenerator::nextMoveWithGeneration<BLACK>(const SearchState&);
-    template const MoveLogProb MoveGenerator::nextMoveWithGeneration<WHITE>(const SearchState&);
+    template const MoveLogProb MoveGenerator::nextMoveWithGeneration<BLACK>(const SearchState2&);
+    template const MoveLogProb MoveGenerator::nextMoveWithGeneration<WHITE>(const SearchState2&);
 
-    template const MoveLogProb MoveGenerator::nextTacticalMoveWithGeneration<BLACK>(const SearchState&);
-    template const MoveLogProb MoveGenerator::nextTacticalMoveWithGeneration<WHITE>(const SearchState&);
+    template const MoveLogProb MoveGenerator::nextTacticalMoveWithGeneration<BLACK>(const SearchState2&);
+    template const MoveLogProb MoveGenerator::nextTacticalMoveWithGeneration<WHITE>(const SearchState2&);
   }
 }
 
