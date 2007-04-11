@@ -1391,10 +1391,15 @@ quiesce(Window w, int depth_left, Move& best_move)
   }
 
   ++node_count;
+
+  SimpleHashRecord record;
+  record.is_king_in_check = EffectUtil::isKingInCheck(P, state());
+
   if (depth_left <= 0) {
-    // TODO: we can update evaluation funtion only
-    assert(! EffectUtil::isKingInCheck(P, state()));
-    return eval.value();
+    if (! record.is_king_in_check)
+      return eval.value();
+    if (lastMove().capturePtype() != PTYPE_EMPTY)
+      depth_left+=2;
   }
 
   // TODO: ÀÅ»ßÃµº÷¤ÎµÍ¾­´ý
@@ -1406,25 +1411,18 @@ quiesce(Window w, int depth_left, Move& best_move)
   MoveGenerator& generator = generators[curDepth()];
   int tried_moves = 0;
   // previous ºÇÁ±¼ê¤ò»î¤¹
-  SimpleHashRecord record;
-  record.is_king_in_check = EffectUtil::isKingInCheck(P, state());
-  const int next_depth_base = record.is_king_in_check ? depth_left : depth_left - 1;
   generator.init(200, &record, state(), 
 		 best_move, true);
   if (best_move.isNormal()) {
     ++tried_moves;
-    int next_depth_left
-      = next_depth_base + MoveAdaptor<Check<P> >::isMember(state(), best_move);
-    if (quiesceWithMove<P>(best_move, w, next_depth_left, best_move, best_value))
+    if (quiesceWithMove<P>(best_move, w, depth_left-1, best_move, best_value))
       goto finish;
   }
   // captures or king escape
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
        m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
     ++tried_moves;
-    int next_depth_left
-      = next_depth_base + MoveAdaptor<Check<P> >::isMember(state(), m.getMove());
-    if (quiesceWithMove<P>(m.getMove(), w, next_depth_left, best_move, best_value))
+    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value))
       goto finish;
   } 
   // pawn drop foul?
