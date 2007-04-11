@@ -1,8 +1,9 @@
 /* moveGenerator.t.cc
  */
 #include "osl/search/moveGenerator.h"
-#include "osl/search/searchState.h"
+#include "osl/search/searchState2.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/category/analyzer/categoryMoveVector.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -87,7 +88,7 @@ void MoveGeneratorTest::testAllMoves()
 
       SimpleHashRecord record;
       record.is_king_in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
-      SearchState sstate(state, checkmate);
+      SearchState2 sstate(state, checkmate);
       gen.init(2000, &record, state, Move());
       MoveLogProbVector search_moves;
       gen.generateAll(state.getTurn(), sstate, search_moves);
@@ -113,6 +114,15 @@ void MoveGeneratorTest::testAllMoves()
 	    continue;
 	  std::cerr << "\n" << state;
 	  std::cerr << "not legal " << *search_moves.find(diff[j]) << "\n";
+	  category::analyzer::CategoryMoveVector a;
+	  MoveGenerator g2;
+	  gen.init(400, &record, state, Move());
+	  gen.generateAll(state.getTurn(), sstate, a);
+	  for (category::analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
+	    std::cerr << p->category << "\n";
+	    std::cerr << p->moves << "\n";
+	  }
+	  
 	  CPPUNIT_ASSERT(search_moves.size() <= all_moves.size());
 	}
       }

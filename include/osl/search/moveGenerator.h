@@ -21,11 +21,13 @@ namespace osl
   }
   namespace search
   {
-    class SearchState;
+    class SearchState2;
     class MoveMarker
     {
-      CArray2d<uint16_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
-      uint16_t cur;
+      typedef uint8_t value_t;
+      CArray2d<value_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
+      // TODO: uint8_t in smp?
+      value_t cur;
     public:
       MoveMarker();
       void clear();
@@ -51,7 +53,7 @@ namespace osl
 	INITIAL, KING_ESCAPE, TAKE_BACK, BREAK_THREATMATE, CAPTURE, TACTICAL_FINISH, 
 	TESUJI, ALL, FINISH 
       };
-      typedef void (MoveGenerator::*generator_t)(const SearchState&);
+      typedef void (MoveGenerator::*generator_t)(const SearchState2&);
       static const CArray2d<generator_t, 2, FINISH> Generators;
       static const CArray<const char *, FINISH> GeneratorNames;
       MoveLogProbVector moves;
@@ -64,13 +66,14 @@ namespace osl
       int max_see;
       MoveMarker marker;
       PieceMask my_pins;
+      bool in_quiesce;
     public:
       MoveGenerator();
       void init(int limit, SimpleHashRecord *record,
-		const NumEffectState&, Move hash_move);
+		const NumEffectState&, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>
-      const MoveLogProb nextTacticalMove(const SearchState& state) 
+      const MoveLogProb nextTacticalMove(const SearchState2& state) 
       {
 	assert(cur_state < TACTICAL_FINISH);
 	if (cur_index < moves.size()) {
@@ -80,7 +83,7 @@ namespace osl
 	return nextTacticalMoveWithGeneration<P>(state);
       }
       template <Player P>
-      const MoveLogProb nextMove(const SearchState& state) 
+      const MoveLogProb nextMove(const SearchState2& state) 
       {
 	assert(cur_state >= TACTICAL_FINISH);
 	if (cur_index < moves.size()) {
@@ -104,11 +107,11 @@ namespace osl
       void dump() const;
 
       // construct直後に呼ぶこと
-      void generateAll(Player P, const SearchState& state, 
+      void generateAll(Player P, const SearchState2& state, 
 		       category::analyzer::CategoryMoveVector&);
       template <Player P>
-      void generateAll(const SearchState&, MoveLogProbVector&);
-      void generateAll(Player P, const SearchState& state, MoveLogProbVector& out);
+      void generateAll(const SearchState2&, MoveLogProbVector&);
+      void generateAll(Player P, const SearchState2& state, MoveLogProbVector& out);
 
       template <Player P>
       static Piece findAttacked1(const NumEffectState& state, 
@@ -117,23 +120,26 @@ namespace osl
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
       static int distancePenalty(const NumEffectState&, Move, Position, Position);
+      static int see(const NumEffectState&, Move, bool);
+      template <Player P>
+      static void quiesceCapture(const NumEffectState&, Position, MoveVector&);
     private:
       template <Player P>
-      const MoveLogProb nextMoveWithGeneration(const SearchState&) ;
+      const MoveLogProb nextMoveWithGeneration(const SearchState2&) ;
       template <Player P>
-      const MoveLogProb nextTacticalMoveWithGeneration(const SearchState&) ;
+      const MoveLogProb nextTacticalMoveWithGeneration(const SearchState2&) ;
       template <Player P>
-      void generateKingEscape(const SearchState& state);
+      void generateKingEscape(const SearchState2& state);
       template <Player P>
-      void generateTakeBack(const SearchState& state);
+      void generateTakeBack(const SearchState2& state);
       template <Player P>
-      void generateBreakThreatmate(const SearchState& state);
+      void generateBreakThreatmate(const SearchState2& state);
       template <Player P>
-      void generateCapture(const SearchState& state);
+      void generateCapture(const SearchState2& state);
       template <Player P>
-      void generateTesuji(const SearchState& state);
+      void generateTesuji(const SearchState2& state);
       template <Player P>
-      void generateAll(const SearchState& state);
+      void generateAll(const SearchState2& state);
     };
   }
 }

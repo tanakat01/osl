@@ -5,7 +5,7 @@
 
 #include "osl/search/realizationProbability.h"
 #include "osl/search/searchBase.h"
-#include "osl/search/searchState.h"
+#include "osl/search/searchState2.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/passCounter.h"
 #include "osl/search/killerMoveTable.h"
@@ -36,11 +36,11 @@ namespace osl
      */
     class AlphaBeta2
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState, public HasTimer
+	public SearchState2, public HasTimer
     {
     public:
       typedef eval::ProgressEval eval_t;
-      enum { MaxDepth = 128 };
+      enum { MaxDepth = 64 };
     private:
       eval_t eval;
       PassCounter pass_count;
@@ -138,6 +138,9 @@ namespace osl
       template <Player P> class NextMove;
       friend class NextMove<BLACK>;
       friend class NextMove<WHITE>;
+      template <Player P> class NextQMove;
+      friend class NextQMove<BLACK>;
+      friend class NextQMove<WHITE>;
 
       /**
        * alphaBetaSearch (move)
@@ -183,6 +186,10 @@ namespace osl
       template <Player P>
       void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
 			    MoveLogProb&, int&);
+
+      template <Player P> int quiesce(Window, int depth_left, Move& best_move);
+      template <Player P>
+      bool quiesceWithMove(Move, Window, int, Move&, int&);
     public:
       template <Player P> struct SearchJob;
       struct Shared;

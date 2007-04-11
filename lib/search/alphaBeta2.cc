@@ -6,12 +6,12 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/dominanceCheck.h"
-#include "osl/search/quiescenceSearch.h"
 #include "osl/search/moveGenerator.h"
 #include "osl/search/realizationProbability.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/additionalEffect.h"
 #ifdef OSL_SMP
@@ -20,7 +20,7 @@
 #include <iostream>
 #include <iomanip>
 
-#define search_assert(x, m) assert((x) || SearchState::abort(m))
+#define search_assert(x, m) assert((x) || SearchState2::abort(m))
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
@@ -129,7 +129,7 @@ osl::search::AlphaBeta2::
 AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState(s, c), eval(s), node_count(0), timer(60),
+    SearchState2(s, c), eval(s), node_count(0), timer(60),
     generators(new MoveGenerator[MaxDepth])
 {
 #ifdef OSL_SMP
@@ -137,13 +137,12 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 			 (checkmateSearcher()));
   parallelSearch.setVerbose(t->isVerbose());
 #endif
-  assert(hasLastRecord());
 }
 
 osl::search::AlphaBeta2::
 AlphaBeta2(const AlphaBeta2& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
-    SearchState(src), HasTimer(src), eval(src.eval), 
+    SearchState2(src), HasTimer(src), eval(src.eval), 
     pass_count(src.pass_count), 
 #ifdef OSL_SMP
     checkmate_holder(src.checkmate_holder),
@@ -198,7 +197,8 @@ computeBestMoveIteratively(int limit, const int step,
       this->timer = stopSchedule();
       if (table->isVerbose())
 	std::cerr << "=> iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftInDouble() << " left\n";
+		  << " " << timer.getTimeLeftInDouble() << " left ("
+		  << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
 
       recorder.startSearch(limit_iterative);
       const int previous_node_count = nodeCount();
@@ -210,10 +210,6 @@ computeBestMoveIteratively(int limit, const int step,
 
       recorder.setCheckmateCount
 	(checkmateSearcher().totalNodeCount());
-      recorder.finishSearch(search_move.getMove(), 
-			    last_iteration_consumed,
-			    false);
-      testTimeOut();
       if (table->isVerbose()) {
 	std::cerr << "selected " 
 		  << record::csa::show(search_move.getMove());
@@ -234,7 +230,12 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-      if (time_over || (recorder.nodeCount() *8 > node_limit)) {
+      time_over = time_over || (recorder.nodeCount() *8 > node_limit);
+      recorder.finishSearch(search_move.getMove(), 
+			    last_iteration_consumed,
+			    time_over && table->isVerbose());
+      testTimeOut();
+      if (time_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << "\n";
 	goto finish;
@@ -242,8 +243,9 @@ computeBestMoveIteratively(int limit, const int step,
       limit_iterative += step;
     }
     if (table->isVerbose())
-      std::cerr << "=> iteration " << limit_iterative 
-		<< " " << timer.getTimeLeftInDouble() << " left (final)\n";
+      std::cerr << "=> final iteration " << limit_iterative 
+		<< " " << timer.getTimeLeftInDouble() << " left "
+		<< last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
     while (true) {
       recorder.startSearch(limit);
       try {
@@ -319,9 +321,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
-  assert(hasLastRecord());
-  assert(rootRecord() == 0 || rootRecord() == record);
   setRootRecord(record);
+  assert(rootRecord() == record);
+  assert(hasLastRecord() && lastRecord() == record);
 
   if (record_in_table) {
     int table_value;
@@ -618,6 +620,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 #ifdef OSL_SMP
   parallelSearch.checkStop();
 #endif
+  // TODO: more efficient way to find foul
   if (! move.isPass()
       && (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	  ::isMember(state(), move))) {
@@ -674,7 +677,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   const eval_t old_eval = eval;
   ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,NextMove<P> >
-    (new_hash, move, record_stack.nextSeed(), helper);
+    (new_hash, move, helper);
   eval = old_eval;
 
   if (move.isPass())
@@ -711,7 +714,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     record_if_unavailable.reset(new SimpleHashRecord());
     record = record_if_unavailable.get(); // memorize してはいけない
   }
-  *lastRecordPtr(0) = record;
+  setCurrentRecord(record);
   record->is_king_in_check = EffectUtil::isKingInCheck(Turn, state());
 #if 0
   // harmful now
@@ -1315,20 +1318,129 @@ int osl::search::AlphaBeta2::
 quiesce(Window w)
 {
   testTimeOut();
-  typedef QuiescenceSearch<eval_t> qsearcher_t;
-  qsearcher_t qs(static_cast<SearchStateCore&>(*this), *table);
-  Move last_move = lastMove();
-  if (last_move.isInvalid())
-    last_move = Move::PASS(alt(P));
 
-  // 静止探索が詰将棋読みすぎ?
-  // knight capture depth を何とかする
+  // TODO: 静止探索の詰将棋
+  // TODO: futility margin
+  SimpleHashRecord *record = lastRecord();
+  assert(record);
+  Move best_move = record->qrecord.bestMove();
+  const int qdepth = 2;
+  const int previous_node_count = nodeCount();
+
   int result = // eval.value();
-    qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 2);
+    quiesce<P>(w, qdepth, best_move);
 
-  node_count += qs.nodeCount();
-  recorder.addQuiescenceCount(qs.nodeCount());
+  recorder.addQuiescenceCount(nodeCount() - previous_node_count);
+  record->qrecord.setLowerBound(qdepth, result, best_move);
   return result;
+}
+
+template <osl::Player P>
+struct osl::search::AlphaBeta2::NextQMove
+{
+  AlphaBeta2 *searcher;
+  Window window;
+  const int depth;
+  int *result;
+  NextQMove(AlphaBeta2 *s, Window w, int d, int *r)
+    : searcher(s), window(w), depth(d), result(r) {
+  }
+  void operator()(Position /*last_to*/) {
+    Move best_move;
+    *result = 
+      searcher->quiesce<P>(window, depth, best_move);
+    assert(best_move.isInvalid() || best_move.player() == P);
+  }
+};
+
+template <osl::Player P>
+bool osl::search::AlphaBeta2::
+quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_value)
+{
+  // TODO: futility margin
+
+  int result;
+  typedef NextQMove<PlayerTraits<P>::opponent> next_t;
+  next_t helper(this, w, depth_left, &result);
+
+  const HashKey new_hash = currentHash().newHashWithMove(move);
+  const eval_t old_eval = eval;
+  ApplyMoveOfTurn::doMove(eval, state(), move);
+  doUndoMoveOrPass<P,next_t>(new_hash, move, helper);
+  eval = old_eval;
+
+  if (eval::betterThan(P, result, best_value)) {
+    best_value = result;
+    best_move = move;
+    if (eval::betterThan(P, best_value, w.alpha(P))) {
+      w.alpha(P) = result + EvalTraits<P>::delta;;
+      if (eval::betterThan(P, result, w.beta(P))) {
+	return true;
+      }
+    }
+  }
+  return false;
+}
+
+template <osl::Player P>
+int osl::search::AlphaBeta2::
+quiesce(Window w, int depth_left, Move& best_move)
+{
+  if (EffectUtil::isKingInCheck(alt(P), state())) {
+    return this->minusInfty(alt(P));
+  }
+
+  ++node_count;
+  if (depth_left <= 0) {
+    // TODO: we can update evaluation funtion only
+    assert(! EffectUtil::isKingInCheck(P, state()));
+    return eval.value();
+  }
+
+  // TODO: 静止探索の詰将棋
+  // TODO: threatmate and simulation
+
+  using namespace move_classifier;
+
+  int best_value = minusInfty(P);
+  MoveGenerator& generator = generators[curDepth()];
+  int tried_moves = 0;
+  // previous 最善手を試す
+  SimpleHashRecord record;
+  record.is_king_in_check = EffectUtil::isKingInCheck(P, state());
+  const int next_depth_base = record.is_king_in_check ? depth_left : depth_left - 1;
+  generator.init(200, &record, state(), 
+		 best_move, true);
+  if (best_move.isNormal()) {
+    ++tried_moves;
+    int next_depth_left
+      = next_depth_base + MoveAdaptor<Check<P> >::isMember(state(), best_move);
+    if (quiesceWithMove<P>(best_move, w, next_depth_left, best_move, best_value))
+      goto finish;
+  }
+  // captures or king escape
+  for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
+       m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
+    ++tried_moves;
+    int next_depth_left
+      = next_depth_base + MoveAdaptor<Check<P> >::isMember(state(), m.getMove());
+    if (quiesceWithMove<P>(m.getMove(), w, next_depth_left, best_move, best_value))
+      goto finish;
+  } 
+  // pawn drop foul?
+  if (record.is_king_in_check && tried_moves == 0
+      && lastMove().ptype() == PAWN && lastMove().isDrop()) {
+    return winByFoul(P);
+  }
+
+  // pass
+  if (! record.is_king_in_check) {
+    ++tried_moves;
+    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value))
+      goto finish;
+  }
+finish:
+  return best_value;
 }
 
 bool osl::search::AlphaBeta2::
