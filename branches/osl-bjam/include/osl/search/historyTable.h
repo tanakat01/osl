@@ -30,6 +30,8 @@ namespace osl
       /** @return 2000 if not found */
       int logp(Move) const;
       static int logp(double);
+
+      double count(Move) const;
       void dump(std::ostream&) const;
     };
   } // namespace search

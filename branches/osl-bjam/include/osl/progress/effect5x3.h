@@ -69,6 +69,7 @@ namespace osl
 	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
 	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
       }
+      void changeTurn() {}
       int progress(Player p) const { return progresses[playerToIndex(p)]; }
       const Progress16 progress16() const
       {

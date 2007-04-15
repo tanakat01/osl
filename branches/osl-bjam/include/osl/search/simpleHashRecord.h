@@ -110,6 +110,23 @@ namespace osl
 	upper_bound = value;
 	this->best_move = SearchMove(MoveLogProb(best_move, value));
       }
+      void setBestMove(SearchMove m) 
+      {
+	assert(! best_move.validMove()
+	       || (best_move.getMove() == m.getMove() && m.record));
+	best_move = m;
+      }
+      void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
+      {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
+	lower_limit = limit;
+	lower_bound = value;
+	upper_limit = limit;
+	upper_bound = value;
+	this->best_move = SearchMove(best_move);
+      }
 
       /**
        * lowerBound ¤ÎÀßÄê.

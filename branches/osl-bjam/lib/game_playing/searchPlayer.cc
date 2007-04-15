@@ -359,21 +359,19 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
 {
   if (! table)
     return;
-  const HashKey& key = state.state().getHash();
+  HashKey key = state.state().getHash();
   const SimpleHashRecord *record = table->find(key);
   if (! record || ! record->hasLowerBound(0))
     return;
   move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
-  const search::SearchMove *sm = record->moves().find(move.move);
-  if (! sm || ! sm->record)
-    return;
   try
   {
-    search::SearchMoveList pv;
-    TableAnalyzer::makeBestMoveList(sm->record, pv, 8);
-    for (search::SearchMoveList::const_iterator p=pv.begin(); p!=pv.end(); ++p)
-    {
-      move.moves.push_back(p->getMove());
+    if (! move.move.isInvalid()) {
+      MoveVector pv;
+      table->getPV(key.newHashWithMove(move.move), pv);
+      for (size_t i=0; i<pv.size(); ++i) {
+	move.moves.push_back(pv[i]);
+      }
     }
   }
   catch (std::bad_alloc&)

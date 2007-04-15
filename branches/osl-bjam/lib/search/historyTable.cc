@@ -115,6 +115,12 @@ HistoryTable::logp(Move move) const
   return std::max(50,logp(sqrt(count) / sqrt(table->total)));
 }
 
+double osl::search::
+HistoryTable::count(Move move) const
+{
+  return table->count(move);
+}
+
 namespace osl
 {
   namespace
