@@ -1,4 +1,5 @@
 #include "osl/search/sacrificeCheck.h"
+#include "osl/search/recordStack.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
