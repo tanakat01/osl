@@ -151,6 +151,7 @@ namespace osl
       {
 	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(state.getTurn() == move.player());
+	e.changeTurn();
 	if (move.isPass())
 	  return;
 	const Position from = move.from();

@@ -70,7 +70,7 @@ namespace osl
       explicit PieceEval(const SimpleState& state);
       explicit PieceEval(int v) : val(v) {}
       static bool initialized() { return true; }
-
+      void changeTurn() {}
       int value() const
       { 
 	assert(isConsistentValueForNormalState<PieceEval>(val)); 

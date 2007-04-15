@@ -136,6 +136,7 @@ namespace osl
 	explicit PiecePairEval(const SimpleState& state);
       public:
 	typedef PiecePairEvalTableBase<Table> base_t;
+	void changeTurn() {}
 	/** この時 state は move する前
 	 */
 	void doSimpleMove(const SimpleState& state,Position from, Position to, 
