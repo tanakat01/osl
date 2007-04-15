@@ -118,6 +118,12 @@ SearchState2Core::setBigramKillerMove(const BigramKillerMove& killers)
 }
 
 bool osl::search::
+SearchState2Core::abort() const
+{
+  return abort(Move());
+}
+
+bool osl::search::
 SearchState2Core::abort(Move best_move) const
 {
   std::cerr << state();

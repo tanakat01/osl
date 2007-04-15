@@ -34,6 +34,18 @@ namespace osl
 	Mutex::scoped_lock lk(m);
 	return count; 
       }
+      struct IncLock
+      {
+	AtomicCounter& counter;
+	explicit IncLock(AtomicCounter& c) : counter(c) 
+	{
+	  counter.inc();
+	}
+	~IncLock() 
+	{
+	  counter.dec();
+	}
+      };
     };
   }
   using misc::AtomicCounter;
