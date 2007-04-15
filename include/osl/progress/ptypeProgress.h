@@ -37,6 +37,7 @@ namespace osl
     private:
       void addVal(int d) { val+=d; }
     public:
+      void changeTurn() {}
       static int getProgress(const SimpleState& state)
       {
 	const PtypeProgress progress(state);

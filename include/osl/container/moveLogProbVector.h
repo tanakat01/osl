@@ -25,6 +25,7 @@ namespace osl
     void sortByProbability();
     /** ³ÎÎ¨¤¬Äã¤¤½ç¤Ësort */
     void sortByProbabilityReverse();
+    const MoveLogProb* find(Move) const;
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
 

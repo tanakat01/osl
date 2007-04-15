@@ -42,6 +42,7 @@ namespace osl
 	}
       public:
 	explicit AttackDefense(const SimpleState&);
+	void changeTurn() {}
 	static bool initialized() { return true; }
 
 	int value() const { return values[0] + values[1]; }

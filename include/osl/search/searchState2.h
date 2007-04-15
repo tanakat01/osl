@@ -1,0 +1,447 @@
+/* searchState2.h
+ */
+#ifndef SEARCHSTATE2_H
+#define SEARCHSTATE2_H
+
+#include "osl/search/killerMoveTable.h"
+#include "osl/search/bigramKillerMove.h"
+#include "osl/search/historyTable.h"
+#include "osl/search/firstMoveThreatmate.h"
+#include "osl/search/simpleHashRecord.h"
+#ifdef OSL_SMP
+# include "osl/search/parallelSearch.h"
+#endif
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/effect_util/neighboring8Direct.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
+#include "osl/repetitionCounter.h"
+#include "osl/container/moveStack.h"
+#include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/misc/alarm.h"
+#include "osl/misc/fixedCapacityVector.h"
+
+#include <boost/shared_ptr.hpp>
+#include <boost/utility.hpp>
+
+namespace osl
+{
+  namespace search
+  {
+    /**
+     * SimpleHashRecord* のstack. 
+     * 先頭要素はrootを意味する。
+     */
+    class RecordStack2
+    {
+      static const int SEARCH_DEPTH_MAX = 64;
+      FixedCapacityVector<SimpleHashRecord*, SEARCH_DEPTH_MAX> data;
+    public:
+      RecordStack2();
+      void clear();
+      void push(SimpleHashRecord *r) { data.push_back(r); }
+      void pop() { assert(size() > 1); data.pop_back(); }
+
+      SimpleHashRecord* lastRecord(unsigned int n=0) const
+      {
+	assert(size() > n);
+	return data[size()-1-n];
+      }
+      SimpleHashRecord* rootRecord() const
+      {
+	assert(! empty());
+	return data[0];
+      }
+      void setRootRecord(SimpleHashRecord *root) { data[0] = root; }
+      void setLastRecord(SimpleHashRecord *r) { 
+	assert(size() > 1);	// 1 for root
+	data[size()-1] = r;
+      }
+
+      size_t size() const { return data.size(); }
+      bool empty() const { return data.empty(); }
+      bool hasLastRecord(unsigned int n=0) const
+      {
+	return size() > n;
+      }
+
+      void dump() const;
+    };
+
+    class Worker;
+    /**
+     * 並列探索をする場合に共有されるもの
+     */
+    struct SearchState2Shared : boost::noncopyable
+    {
+      BigramKillerMove bigram_killers;
+      HistoryTable history_table;
+
+      SearchState2Shared();
+      ~SearchState2Shared();
+    };
+    /**
+     * QuiescenceSearch でも必要な部分
+     */
+    class SearchState2Core
+    {
+    public:
+      typedef DualCheckmateSearcher<> checkmate_t;
+    private:
+      NumEffectState current_state;
+      checkmate_t* checkmate_searcher;
+      const Worker *worker_cache;
+#ifdef OSL_SMP
+    public:
+      void setCheckmateSearcher(checkmate_t *new_checkmate,
+				const Worker *new_worker) {
+	checkmate_searcher = new_checkmate;
+	worker_cache = new_worker;
+      }
+    private:
+#endif
+      PathEncoding current_path;
+      MoveStack move_history;
+      KillerMoveTable killer_moves;
+      int root_depth;
+    protected:
+      RecordStack2 record_stack;
+      RepetitionCounter repetition_counter;
+      boost::shared_ptr<SearchState2Shared> shared;
+      /**
+       * 値によっては探索中止
+       */
+      volatile int stop_flag;
+    public:
+      SearchState2Core(const NumEffectState& s, checkmate_t& checker);
+      virtual ~SearchState2Core();
+      int curDepth() const { return history().size() - root_depth; }
+
+      // timer 関係
+      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_flag); }
+      void setTimeOut(int seconds);
+      void resetTimeOut();
+      bool timerAvailable() const { return stop_flag == Alarm::WATCHING; }
+    private:
+      void throwTimeOut();
+    public:
+      void testTimeOut() { 
+	if (stop_flag == Alarm::TIMEOUT)
+	  throwTimeOut();
+#ifdef OSL_SMP
+	if (worker_cache)
+	  worker_cache->checkStop();
+#endif
+      }
+      /**
+       * state のコピーを行う.
+       *
+       * this->state は探索終了後も保存されるが，探索中に exception が起こると
+       * 破壊されている
+       */
+      virtual void setState(const NumEffectState& s);
+      void setHistory(const MoveStack& h);
+      bool hasLastRecord(unsigned int n=0) const
+      {
+	return record_stack.hasLastRecord(n);
+      }
+      SimpleHashRecord* lastRecord(unsigned int n=0) 
+      {
+	return record_stack.lastRecord(n); 
+      }
+      SimpleHashRecord *rootRecord()
+      {
+	return record_stack.rootRecord();
+      }
+      void setCurrentRecord(SimpleHashRecord *r)
+      {
+	if ((int)record_stack.size() != curDepth()+1) {
+	  abort(Move());
+	}
+	assert((int)record_stack.size() == curDepth()+1);
+	record_stack.setLastRecord(r);
+      }
+      void setRootRecord(SimpleHashRecord *root)
+      {
+	assert(record_stack.size() == 1);
+	assert(curDepth() == 0);
+	record_stack.setRootRecord(root); 
+      }
+
+      // killer move
+      void setKillerMove(Move best_move)
+      {
+	if (best_move.isPass())
+	  return;
+	killer_moves.setMove(curDepth(), best_move);
+	const Move last_move = lastMove();
+	if (! last_move.isInvalid())
+	{
+	  shared->bigram_killers.setMove(last_move, best_move);
+	}
+      }
+      void getBigramKillerMoves(MoveVector& moves) const
+      {
+	shared->bigram_killers.getMove(state(), lastMove(), moves);
+#ifdef TRI_PLY_BIGRAM_KILLERS
+	if (move_history.hasLastMove(3))
+	  shared->bigram_killers.getMove(state(), lastMove(3), moves);
+#endif
+      }
+      void getKillerMoves(MoveVector& moves) const
+      {
+	getBigramKillerMoves(moves);	
+	killer_moves.getMove(state(), curDepth(), moves);
+      }
+      const BigramKillerMove& bigramKillerMove() const { 
+	return shared->bigram_killers;
+      }
+      void setBigramKillerMove(const BigramKillerMove& killers);
+      const HistoryTable& historyTable() const
+      {
+	return shared->history_table;
+      }
+      
+      // doUndo
+      void pushPass()
+      {
+	const Move pass = Move::PASS(current_state.getTurn());
+	current_state.changeTurn();
+	current_path.pushMove(pass);
+	move_history.push(pass);
+      }
+      void popPass()
+      {
+	const Move pass = Move::PASS(alt(current_state.getTurn()));
+	current_state.changeTurn();
+	current_path.popMove(pass);
+	move_history.pop();
+      }
+    private:
+      /**
+       * ApplyMoveの前に行うこと
+       */
+      void pushBeforeApply(Move move)
+      {
+	move_history.push(move);
+	record_stack.push(0);
+      }
+      struct Updator
+      {
+	const HashKey& new_hash;
+	SearchState2Core *state;
+	Updator(const HashKey& h, SearchState2Core *s)
+	  : new_hash(h), state(s)
+	{
+	}
+	void update()
+	{
+	  state->updateRepetitionCounterAfterMove(new_hash);
+	}
+      };
+      template <class Function>
+      struct UpdateWrapper : public Updator
+      {
+	Function& function;
+	UpdateWrapper(const HashKey& h, SearchState2Core *s, Function& f)
+	  : Updator(h, s), function(f)
+	{
+	}
+	void operator()(Position to)
+	{
+	  update();
+	  function(to);
+	}
+      };
+      friend class Updator;
+      /**
+       * pushBeforeApply の後，ApplyMoveの中，Functionを呼ぶ前に呼ばれる
+       */
+      void updateRepetitionCounterAfterMove(const HashKey& new_hash)
+      {
+	repetition_counter.push(new_hash, current_state);
+      }
+      /**
+       * ApplyMoveの後に行うこと
+       */
+      void popAfterApply()
+      {
+	record_stack.pop();
+	repetition_counter.pop();
+	move_history.pop();
+      }
+    public:
+      /**
+       * まともなdoUndo
+       */
+      template <Player P, class Function>
+      void doUndoMoveOrPass(const HashKey& new_hash,
+			    Move move, Function& f)
+      {
+	pushBeforeApply(move);
+	UpdateWrapper<Function> wrapper(new_hash, this, f);
+	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
+					       move, wrapper);
+	popAfterApply();
+      }
+      const Move lastMove(int i=1) const { return move_history.lastMove(i); }
+      const MoveStack& history() const { return move_history; }
+      const RecordStack2& recordHistory() const { return record_stack; }
+      const PathEncoding& path() const { return current_path; }
+      const NumEffectState& state() const { return current_state; }
+      const checkmate_t& checkmateSearcher() const { return *checkmate_searcher; }
+      const RepetitionCounter& repetitionCounter() const { 
+	return repetition_counter;
+      }
+      const HashKey& currentHash() const
+      {
+	return repetition_counter.history().top();
+      }
+
+      /**
+       * 軽量化版 doUndo 千日手情報や, hash を更新しない
+       */
+      template <Player P, class Function>
+      void doUndoMoveLight(Move move, Function& f)
+      {
+	ApplyMoveWithPath<P>::doUndoMoveOrPass
+	  (static_cast<NumEffectState&>(current_state), current_path, 
+	   move, f);
+      }
+
+      template <Player P>
+      bool isLosingState(int node_limit)
+      {
+	assert(P == path().turn());
+	const bool lose = 
+	  checkmate_searcher->isLosingState<P>
+	  (node_limit, current_state, currentHash(), path(), lastMove());
+	return lose;
+      }
+    public:
+      template <Player P>
+      bool isWinningState(int node_limit, Move& checkmate_move, 
+			  AttackOracleAges& age)
+      {
+	assert(P == path().turn());
+	const bool win = checkmate_searcher->isWinningState<P>
+	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
+	   lastMove());
+	return win;
+      }
+      /** FixedDepthSearcher を呼ぶ */
+      template <Player P>
+      bool isWinningStateShort(int depth, Move& checkmate_move)
+      {
+	checkmate::FixedDepthSearcher searcher(current_state);
+	const ProofDisproof pdp=searcher.hasCheckmateMove<P>(depth, checkmate_move);
+	return pdp.isCheckmateSuccess();
+      }
+      /**
+       * P の手番でPの玉に詰めろがかかっているかどうか
+       */
+      template <Player P>
+      bool isThreatmateState(int node_limit, Move& threatmate_move, 
+			     AttackOracleAges& age)
+      {
+	assert(P == path().turn());
+	current_state.changeTurn();
+	HashKey threatmate_hash = currentHash();
+	threatmate_hash.changeTurn();
+	const PathEncoding threatmate_path(current_state.getTurn());
+	const Player Opponent = PlayerTraits<P>::opponent;
+	const bool threatmate 
+	  = checkmate_searcher->template isWinningState<Opponent>
+	  (node_limit, current_state, 
+	   threatmate_hash, threatmate_path, threatmate_move, age);
+	current_state.changeTurn();
+	return threatmate;
+      }
+      template <Player P>
+      bool isThreatmateStateShort(int depth, Move& threatmate_move)
+      {
+	assert(P == path().turn());
+	current_state.changeTurn();
+
+	const Player Opponent = PlayerTraits<P>::opponent;
+
+	checkmate::FixedDepthSearcher searcher(current_state);
+	const ProofDisproof pdp
+	  = searcher.hasCheckmateMove<Opponent>(depth, threatmate_move);
+
+	current_state.changeTurn();
+	return pdp.isCheckmateSuccess();
+      }
+      virtual bool abort(Move) const;
+
+      bool tryThreatmate() const 
+      {
+	const Move last_move = lastMove();
+	if (! last_move.isNormal())
+	  return false;
+	const Position king = state().getKingPosition(state().getTurn());
+	if (curDepth() == 1)
+	  return FirstMoveThreatmate::isMember(last_move, king);
+	return Neighboring8Direct::hasEffect
+	  (state(), last_move.ptypeO(), last_move.to(), king);
+
+      }
+
+    };
+    
+    /**
+     * SearchFramework のうち，template parameter を含まない部分.
+     */
+    class SearchState2 : public SearchState2Core
+    {
+    public:
+      /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */
+      static const int ReSearchLimitMargin = 80;
+    protected:
+      int root_limit;
+      int cur_limit;
+    public:
+      SearchState2(const NumEffectState& s, checkmate_t& checker);
+      virtual ~SearchState2();
+
+      void setState(const NumEffectState& s);
+      void setKillerMove(Move best_move)
+      {
+	if (best_move.isPass())
+	  return;
+	shared->history_table.setMove(curLimit(), best_move);
+	SearchState2Core::setKillerMove(best_move);
+      }
+      
+      int curLimit() const { return cur_limit; }
+
+      bool abort(Move) const;
+
+    protected:
+      /**
+       * root で limitを閾値に探索を始めることを設定
+       */
+      void setRoot(int limit)
+      {
+	root_limit = limit;
+	cur_limit = limit;
+      }
+      void addLimit(int limit) { cur_limit += limit; assert(cur_limit >= 0); }
+      void subLimit(int limit) { cur_limit -= limit; assert(cur_limit >= 0); }
+
+      /** 王手の捨て駒の連続を2ループまで数える 
+       * @param history_max これ以上を逆上らない
+       */
+      int countSacrificeCheck2(int history_max) const;
+      /** debug 用途 */
+      void checkPointSearchAllMoves();
+    };
+  } // namespace search
+} // namespace osl
+
+#endif /* SEARCHSTATE2_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

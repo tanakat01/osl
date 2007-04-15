@@ -52,11 +52,11 @@ namespace osl
 	     typename Table, typename Recorder, 
 	     typename Probabilities=RealizationProbability>
     class SearchFramework
-      : public SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities>,
+      : public SearchBase<Eval,Table,Recorder,Probabilities>,
 	public SearchState
     {
       BOOST_CLASS_REQUIRE(Eval, osl::eval, Concept);
-      typedef SearchBase<Eval,MoveGenerator,Table,Recorder,Probabilities> base_t;
+      typedef SearchBase<Eval,Table,Recorder,Probabilities> base_t;
     public:
       typedef Eval eval_t;
       typedef MoveGenerator MoveGenerator_t; // 名前のつけ方どうする?

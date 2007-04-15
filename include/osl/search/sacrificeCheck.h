@@ -3,7 +3,6 @@
 #ifndef OSL_SACRIFICECHECK_H
 #define OSL_SACRIFICECHECK_H
 
-#include "osl/search/recordStack.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/container/moveStack.h"
 
@@ -13,6 +12,7 @@ namespace osl
   {
     struct SacrificeCheck
     {
+      template<class RecordStack>
       static int count2(const RecordStack& record_stack,
 			 const MoveStack& history,
 			 int history_max)

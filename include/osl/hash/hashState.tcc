@@ -144,12 +144,8 @@ template<class State>
 void osl::hash::HashState<State>::
 doSimpleMove(Position from, Position to, int promoteMask)
 {
-#ifndef NDEBUG
-  PtypeO newPtypeo = 
-#endif
-    hash.doSimpleMove(*this, from,to,promoteMask);
+  hash.doSimpleMove(*this, from,to,promoteMask);
   State::doSimpleMove(from,to,promoteMask);
-  assert(newPtypeo==State::getPieceAt(to).ptypeO());
 }
 
 template<class State>

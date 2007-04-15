@@ -36,7 +36,8 @@ namespace osl
       }
     public:
       EachPlayerAttackDefense(const NumEffectState& state);
-
+      void changeTurn() {}
+      
       static bool initialized() 
       { 
 	return additional_eval_t::initialized();

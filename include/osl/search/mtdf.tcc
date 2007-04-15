@@ -736,7 +736,7 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
       for (size_t i=first; i<last; i++)
 	lower_moves.insert(std::make_pair(shared->values[i], moves[i]));
       typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
-#ifndef __APPLE__
+#if (__GNUC__ >= 4)
       assert(best != lower_moves.rend());
 #endif
       threshold = best->first - eval::delta(P);
