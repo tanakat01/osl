@@ -20,6 +20,7 @@ class DualCheckmateSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInfty2);
   CPPUNIT_TEST(testNoCheckmate);
   CPPUNIT_TEST(testPawnCheckmate);
+  CPPUNIT_TEST(testPawnCheckmateDefense);
   CPPUNIT_TEST(testCopy);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -29,6 +30,7 @@ public:
   void testInfty2();
   void testNoCheckmate();
   void testPawnCheckmate();
+  void testPawnCheckmateDefense();
   void testCopy();
 };
 CPPUNIT_TEST_SUITE_REGISTRATION(DualCheckmateSearcherTest);
@@ -123,6 +125,30 @@ void DualCheckmateSearcherTest::testPawnCheckmate()
   CPPUNIT_ASSERT_EQUAL(false, 
 		       checker.isLosingState<WHITE>(500, hStateNoEscape, hStateNoEscape.getHash(),
 						    path, last_move));
+}
+
+void DualCheckmateSearcherTest::testPawnCheckmateDefense()
+{
+  // 逃げられないので打歩詰 (bug 33)
+  HashEffectState state(CsaString(
+    "P1+KA *  * -KI *  *  *  *  * \n"
+    "P2 *  *  * -KI *  *  *  *  * \n"
+    "P3 * -FU+KY-OU-UM+RY-FU-FU * \n"
+    "P4-FU *  * -FU-FU *  *  *  * \n"
+    "P5 * +FU-FU *  * -FU * +FU * \n"
+    "P6+FU+OU+FU+FU+FU *  *  *  * \n"
+    "P7 *  *  *  * +GI+FU+KE *  * \n"
+    "P8 *  * +GI+KI *  *  *  *  * \n"
+    "P9+KY *  * +KI *  *  *  *  * \n"
+    "P+00GI00GI00KY00FU\n"
+    "P-00HI00KE00KE00KE00KY00FU00FU\n"
+    "-\n").getInitialState());
+  DualCheckmateSearcher<> checker(limit);
+  const PathEncoding path(WHITE);
+  Move check_move;
+  checker.isWinningState(500, state, state.getHash(),
+			 path, check_move);
+// 動かすだけ 途中で攻め方を打ち歩詰めにする王手回避が出現
 }
 
 /**
