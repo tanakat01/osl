@@ -190,23 +190,31 @@ namespace osl
       template <Player P> int quiesce(Window, int depth_left, Move& best_move);
       template <Player P>
       bool quiesceWithMove(Move, Window, int, Move&, int&);
+#ifdef OSL_SMP
     public:
+      struct NodeProperty;
       template <Player P> struct SearchJob;
+      template <Player P> struct SearchJobCommon;
       struct Shared;
+      friend class Shared;
       friend class SearchJob<BLACK>;
       friend class SearchJob<WHITE>;
     private:
-#ifdef OSL_SMP
       template <Player P>
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
 			       MoveLogProb&, int&);
       template <Player P>
+      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared, 
+			       const boost::shared_ptr<SearchJob<P> >&);
+      template <Player P>
       void testMoveRoot(Shared&, const MoveLogProb&);
 
       template <Player P>
-      bool
- examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
+      bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 			     int& tried_moves);
+      template <Player P>
+      void examineMovesOther(const boost::shared_ptr<Shared>&, 
+			     const boost::shared_ptr<SearchJob<P> >&);
       template <Player P>
       bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
 #endif
