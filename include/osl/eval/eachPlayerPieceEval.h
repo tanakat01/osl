@@ -24,6 +24,8 @@ namespace osl
       CArray<int,2> values;
     public:
       explicit EachPlayerPieceEval(const SimpleState& state);
+      void changeTurn() {}
+
       static bool initialized() { return true; }
       static void setValues(const SimpleState&, container::PieceValues&);
 

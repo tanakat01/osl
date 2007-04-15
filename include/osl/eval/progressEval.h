@@ -45,6 +45,7 @@ namespace osl
       {
 	assert(initialized());
       }
+      void changeTurn() {}
       static bool initialized() 
       { 
 	return opening_eval_t::initialized();
