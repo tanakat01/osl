@@ -129,7 +129,6 @@ void DualCheckmateSearcherTest::testPawnCheckmate()
 
 void DualCheckmateSearcherTest::testPawnCheckmateDefense()
 {
-  // 逃げられないので打歩詰 (bug 33)
   HashEffectState state(CsaString(
     "P1+KA *  * -KI *  *  *  *  * \n"
     "P2 *  *  * -KI *  *  *  *  * \n"
