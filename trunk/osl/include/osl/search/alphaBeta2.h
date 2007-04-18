@@ -31,26 +31,43 @@ namespace osl
     class SimpleHashRecord;
     class SimpleHashTable;
     class MoveGenerator;
+
+    /**
+     * AlphaBeta2のデータメンバーでdefault copy constructor でcopy可能なもの。
+     */
+    struct AlphaBeta2Common
+    {
+      enum { MaxDepth = 128 };
+      eval::ProgressEval eval;
+      PassCounter pass_count;
+      misc::RealTime timer;
+      enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
+      /** 現在の深さでの作成状態, nextMove() で利用 */
+      CArray<MoveType, MaxDepth> move_type;
+      typedef FixedCapacityVector<Move,4> killer_t;
+      CArray<killer_t, MaxDepth> killers;
+#ifdef OSL_SMP
+      typedef CheckmateSearcherHolder<SearchState2::checkmate_t> holder_t;
+      boost::shared_ptr<holder_t> checkmate_holder;
+#endif
+
+      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60)
+      {
+      }
+    };
+
     /**
      * AlphaBeta の書き直し版
      */
     class AlphaBeta2
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer
+	public SearchState2, public HasTimer, private AlphaBeta2Common
     {
     public:
       typedef eval::ProgressEval eval_t;
-      enum { MaxDepth = 64 };
     private:
-      eval_t eval;
-      PassCounter pass_count;
-#ifdef OSL_SMP
-      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
-      boost::shared_ptr<holder_t> checkmate_holder;
-#endif
       /** 静止探索も含めたノード数 */
       size_t node_count;
-      misc::RealTime timer;
       boost::scoped_array<MoveGenerator> generators;
       stat::Average mpn, mpn_cut;
     public:
@@ -190,6 +207,11 @@ namespace osl
       template <Player P> int quiesce(Window, int depth_left, Move& best_move);
       template <Player P>
       bool quiesceWithMove(Move, Window, int, Move&, int&);
+    private:
+      template <Player P>
+      const MoveLogProb nextMove();
+      void updateCheckmateCount();
+      bool tryPass(SimpleHashRecord *record, Player P) const;
 #ifdef OSL_SMP
     public:
       struct NodeProperty;
