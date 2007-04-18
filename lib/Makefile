@@ -20,7 +20,9 @@ ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
 WARNING_FLAGS += $(WARN_INLINE)
+ifndef PROFILE
 CXXOPTFLAGS += -fomit-frame-pointer
+endif
 else
 OTHERFLAGS = $(DEBUGFLAGS)
 endif

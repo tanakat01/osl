@@ -80,7 +80,7 @@ namespace osl
       std::uninitialized_copy(first, last, insert_point);
     }
     void pop_back() { 
-      std::_Destroy(&elements()[index]);
+      std::_Destroy(&elements().elements[index]); // work around for range over in &elements[index]
       --index; 
     }
     // 該当する部分のdestructorを呼ぶ
