@@ -366,7 +366,7 @@ computeBestMoveIteratively(int limit, const int step,
       time_over = time_over || (recorder.nodeCount() *8 > node_limit);
       recorder.finishSearch(search_move.getMove(), 
 			    last_iteration_consumed,
-			    time_over && */tle->isVerbose());
+			    time_over && table->isVerbose());
 #ifdef OSL_SMP
       if (table->isVerbose()) {
 	std::cerr << "node_count " << node_count << " " << total_consumed << " " 
@@ -469,7 +469,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(hasLastRecord() && lastRecord() == record);
 
   if (record_in_table) {
-    int table_value;
+    int table_value = 0;
     const MoveLogProb m = record_in_table->bestMove().moveLogProb();
     if (! m.getMove().isNormal())
       record_in_table->resetValue();
@@ -1138,7 +1138,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   // テーブルにある値を調べる
   if (record) {
     if (! in_pv) {
-      int table_value;
+      int table_value = 0;
       if (record->hasGreaterLowerBound<P>(curLimit(), w.alpha(P), 
 					  table_value)) {
 	assert(eval::isConsistentValue(table_value));
