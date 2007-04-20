@@ -79,6 +79,7 @@ public:
       node_count(0), stopped(false), 
       num_working(0), property(p)
   {
+    assert(w.isConsistent());
   }
   Shared(const AlphaBeta2& s, 
 	 int v, MoveLogProb b, Window w, const NodeProperty& p)
@@ -87,6 +88,7 @@ public:
       node_count(0), stopped(false), 
       num_working(0), property(p)
   {
+    assert(w.isConsistent());
   }
   size_t moveSize() const { return moves.size(); }
   template <Player P>
@@ -612,6 +614,7 @@ AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
   {
     LightMutex::scoped_lock lk(shared.mutex);
     w = shared.window;
+    assert(w.isConsistent());
   }
   const int result = alphaBetaSearch<P>(m, w, false);
 
@@ -619,12 +622,15 @@ AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
   {
     LightMutex::scoped_lock lk(shared.mutex);
     if (eval::betterThan(P, result, shared.best_value)) {
+      assert(shared.window.isConsistent());
       shared.window.alpha(P) = result + EvalTraits<P>::delta;
       shared.best_move = m;
       shared.best_value = result;
       show_pv = true;
       if (eval::betterThan(P, result, w.beta(P))) {
 	shared.stopNowInLock();
+      } else {
+	assert(shared.window.isConsistent());
       }
     }
   }  
@@ -1348,7 +1354,10 @@ AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m,
   {
     LightMutex::scoped_lock lk(shared.mutex);
     w = shared.window;
+    assert(w.isConsistent() || shared.stopped);
   }
+  if (shared.stopped)
+    return false;
   const int result = alphaBetaSearch<P>(m, w, in_pv);
 
   LightMutex::scoped_lock lk(shared.mutex);
@@ -1360,6 +1369,9 @@ AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m,
       shared.stopNowInLock();
       return true;
     }
+    else {
+      assert(shared.window.isConsistent());
+    }
   }  
   return false;
 }
@@ -1369,6 +1381,7 @@ bool osl::search::AlphaBeta2::
 examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 		  int& tried_moves)
 {
+  assert(w.isConsistent());
   const bool in_pv = ! w.null();  
   const int priority = root_limit - curLimit() + tried_moves;
   NodeProperty property = { priority, false, in_pv && ! best_move.validMove() };  
