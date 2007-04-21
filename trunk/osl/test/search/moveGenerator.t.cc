@@ -26,9 +26,11 @@ class MoveGeneratorTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(MoveGeneratorTest);
   CPPUNIT_TEST(testAllMoves);
+  CPPUNIT_TEST(testCopy);
   CPPUNIT_TEST(testFindAttacked1);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testCopy();
   void testAllMoves();
   void testFindAttacked1();
 };
@@ -58,6 +60,51 @@ void MoveGeneratorTest::testFindAttacked1()
       = MoveGenerator::findAttacked1<BLACK>(state, PieceMask(), PieceMask());
     CPPUNIT_ASSERT_EQUAL(Position(6,7), attacked.position());
   }
+}
+
+void MoveGeneratorTest::testCopy()
+{
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=100;
+  if (isShortTest) 
+    count=10;
+  DualCheckmateSearcher<> checkmate;
+  std::string file_name;
+  while((ifs >> file_name) && ++i<count)
+  {
+    if(file_name == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << file_name << " ";
+    Record rec=CsaFile(OslConfig::testCsaFile(file_name)).getRecord();
+    NumEffectState initial_state(rec.getInitialState());
+    SearchState2 sstate(initial_state, checkmate);
+    vector<osl::Move> moves=rec.getMoves();
+    MoveGenerator gen;
+    for (unsigned int i=0; i<std::min((size_t)63,moves.size()); i++) {
+      const int limit = 600;
+      // generate all
+      SimpleHashRecord record;
+      record.is_king_in_check = EffectUtil::isKingInCheck(sstate.state().getTurn(), sstate.state());
+
+      gen.init(limit, &record, sstate.state(), Move());
+      MoveGenerator gen2(gen);
+      MoveLogProbVector search_moves;
+      gen.generateAll(sstate.state().getTurn(), sstate, search_moves);
+
+      // generate all by copy
+      SearchState2 sstate_copy(sstate);
+      MoveLogProbVector search_moves2;
+      gen2.generateAll(sstate_copy.state().getTurn(), sstate_copy, search_moves2);
+
+      CPPUNIT_ASSERT_EQUAL(search_moves, search_moves2);
+
+      sstate.makeMove(moves[i]);
+    }
+  }  
 }
 
 void MoveGeneratorTest::testAllMoves()

@@ -26,7 +26,6 @@ namespace osl
     {
       typedef uint8_t value_t;
       CArray2d<value_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
-      // TODO: uint8_t in smp?
       value_t cur;
     public:
       MoveMarker();

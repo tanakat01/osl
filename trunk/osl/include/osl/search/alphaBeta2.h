@@ -37,7 +37,7 @@ namespace osl
      */
     struct AlphaBeta2Common
     {
-      enum { MaxDepth = 128 };
+      enum { MaxDepth = 64 };
       eval::ProgressEval eval;
       PassCounter pass_count;
       misc::RealTime timer;
@@ -207,9 +207,20 @@ namespace osl
       template <Player P> int quiesce(Window, int depth_left, Move& best_move);
       template <Player P>
       bool quiesceWithMove(Move, Window, int, Move&, int&);
-    private:
+    public:
+      // only for test
       template <Player P>
       const MoveLogProb nextMove();
+      const MoveLogProb nextMoveOfTurn() 
+      {
+	if (state().getTurn() == BLACK)
+	  return nextMove<BLACK>();
+	else
+	  return nextMove<WHITE>();
+      }
+      void setRoot(int limit);
+      void makeMove(Move);
+    private:
       void updateCheckmateCount();
       bool tryPass(SimpleHashRecord *record, Player P) const;
 #ifdef OSL_SMP
