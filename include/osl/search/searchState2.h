@@ -84,7 +84,7 @@ namespace osl
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
     /**
-     * QuiescenceSearch でも必要な部分
+     * QuiescenceSearch でも必要な部分 だったけど、いまやSearchState2と統合してよい
      */
     class SearchState2Core
     {
@@ -158,9 +158,6 @@ namespace osl
       }
       void setCurrentRecord(SimpleHashRecord *r)
       {
-	if ((int)record_stack.size() != curDepth()+1) {
-	  abort(Move());
-	}
 	search_assert((int)record_stack.size() == curDepth()+1);
 	record_stack.setLastRecord(r);
       }
@@ -287,6 +284,14 @@ namespace osl
 					       move, wrapper);
 	popAfterApply();
       }
+      void makeMove(Move move)	// for debug
+      {
+	HashKey new_hash = currentHash().newHashWithMove(move);
+	pushBeforeApply(move);
+	ApplyMoveOfTurn::doMove(current_state, move);
+	updateRepetitionCounterAfterMove(new_hash);
+      }
+      
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
       const MoveStack& history() const { return move_history; }
       const RecordStack2& recordHistory() const { return record_stack; }

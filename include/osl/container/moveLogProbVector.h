@@ -28,6 +28,7 @@ namespace osl
     const MoveLogProb* find(Move) const;
   };
   std::ostream& operator<<(std::ostream& os,MoveLogProbVector const& mv);
+  bool operator==(const MoveLogProbVector& l, const MoveLogProbVector& r);
 
   } // namespace container
   using container::MoveLogProbVector;

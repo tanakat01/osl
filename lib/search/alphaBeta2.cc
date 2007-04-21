@@ -28,8 +28,13 @@
 // #define OSL_SMP_SPLIT1
 // splitしない (逐次と同じ実行)
 // #define OSL_SMP_NO_SPLIT
+// #define OSL_SMP_NO_SPLIT_ROOT
 // 内部ノードではsplitしない
 // #define OSL_SMP_NO_SPLIT_INTERNAL
+#ifdef OSL_SMP_NO_SPLIT
+#  define OSL_SMP_NO_SPLIT_ROOT
+#  define OSL_SMP_NO_SPLIT_INTERNAL
+#endif
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
@@ -50,6 +55,7 @@ struct osl::search::AlphaBeta2::NodeProperty
 
 class osl::search::AlphaBeta2::Shared
 {
+  friend class AlphaBeta2;
   AlphaBeta2 searcher;
   // TODO direct nextMoves
   const MoveLogProbVector moves;
@@ -197,7 +203,7 @@ public:
   void operator()()
   {
 #if 0
-    Worker *worker=parallelSearch.getWorker();
+    Worker *worker=getWorker();
     if (! this->is_root) {
       std::cerr << this->shared.get() << " id " << this->id << " " 
 		<< this->shared->numSplits() << " " << worker->threadId() 
@@ -286,7 +292,7 @@ AlphaBeta2(const AlphaBeta2& src)
     generators(new MoveGenerator[MaxDepth])
 	  // TODO: share mpn?
 {
-  for (int i=0; i<=curDepth(); ++i) {
+  for (int i=0; i<MaxDepth; ++i) {
     generators[i] = src.generators[i]; // TODO: curDepth() is enough?
   }
 }
@@ -581,7 +587,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       // others
-#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT)
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
       examineMovesRootPar<P>(moves, i, window, best_move, best_value);
 #else
       examineMovesRoot<P>(moves, i, window, best_move, best_value);
@@ -836,6 +842,29 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
     pass_count.dec(P);
 
   return result;
+}
+
+void osl::search::AlphaBeta2::setRoot(int limit)
+{
+  SearchState2::setRoot(limit);
+  SimpleHashRecord *record = table->allocate(currentHash(), limit);
+  assert(record);
+  setRootRecord(record);  
+  move_type[curDepth()] = INITIAL;
+}
+
+void osl::search::AlphaBeta2::makeMove(Move move)
+{
+  assert(state().isValidMove(move));
+  ApplyMoveOfTurn::doMove(eval, state(), move);
+  SearchState2::makeMove(move);
+
+  SimpleHashRecord *record 
+    = table->allocate(currentHash(), curLimit());
+  assert(record);
+  move_type[curDepth()] = INITIAL;
+  record->is_king_in_check = EffectUtil::isKingInCheck(state().getTurn(), state());
+  setCurrentRecord(record);
 }
 
 template <osl::Player P>
@@ -1114,10 +1143,10 @@ AlphaBeta2::nextMove()
     MoveLogProb m = generator.nextMove<P>(*this);
     if (m.validMove())
       return m;
+    move_type[curDepth()] = FINISH;
   }
-  case FINISH:
   default:
-    ;
+    assert(move_type[curDepth()] == FINISH);
   }
   return MoveLogProb();
 }
@@ -1387,11 +1416,12 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   NodeProperty property = { priority, false, in_pv && ! best_move.validMove() };  
   boost::shared_ptr<Shared> shared
     (new Shared(*this, best_value, best_move, w, property));
-#if 0 && (defined OSL_SMP_SPLIT1)
+#if 1 && (defined OSL_SMP_SPLIT1)
   // split but execute in the same thread
 #if 1
   boost::shared_ptr<SearchJob<P> > next_split;
-  examineMovesOther<P>(shared, next_split);
+  // examineMovesOther<P>(shared, next_split);
+  shared->searcher.examineMovesOther<P>(shared, next_split);
 #else
   boost::shared_ptr<SearchJob<P> >  
     next_split(new SearchJob<P>(*this, shared, 1));
