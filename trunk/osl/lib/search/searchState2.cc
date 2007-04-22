@@ -92,7 +92,6 @@ SearchState2Core::setState(const NumEffectState& s)
   if (&current_state != &s)
     current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
-  killer_moves.clear();
   shared.reset(new SearchState2Shared());
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);

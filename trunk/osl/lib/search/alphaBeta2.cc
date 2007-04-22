@@ -347,7 +347,7 @@ computeBestMoveIteratively(int limit, const int step,
       alphaBetaSearchRoot(search_move, limit_iterative);
 
       last_best_move = search_move.getMove();
-      last_iteration_consumed = timer.getConsumedInDouble();
+      last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
       total_consumed += last_iteration_consumed;
 
       updateCheckmateCount();
@@ -375,12 +375,6 @@ computeBestMoveIteratively(int limit, const int step,
       recorder.finishSearch(search_move.getMove(), 
 			    last_iteration_consumed,
 			    time_over && table->isVerbose());
-#ifdef OSL_SMP
-      if (table->isVerbose()) {
-	std::cerr << "node_count " << node_count << " " << total_consumed << " " 
-		  << node_count/total_consumed << "\n";
-      }
-#endif
       testTimeOut();
       if (time_over) {
 	if (table->isVerbose())
@@ -1416,20 +1410,15 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   NodeProperty property = { priority, false, in_pv && ! best_move.validMove() };  
   boost::shared_ptr<Shared> shared
     (new Shared(*this, best_value, best_move, w, property));
-#if 1 && (defined OSL_SMP_SPLIT1)
+#if 0 && (defined OSL_SMP_SPLIT1)
   // split but execute in the same thread
-#if 1
-  boost::shared_ptr<SearchJob<P> > next_split;
-  // examineMovesOther<P>(shared, next_split);
-  shared->searcher.examineMovesOther<P>(shared, next_split);
-#else
   boost::shared_ptr<SearchJob<P> >  
     next_split(new SearchJob<P>(*this, shared, 1));
   Job job(next_split);
   job.setWorker(parallelSearch.getWorker());
   job();
-#endif
 #else
+  // real split
   boost::shared_ptr<SearchJob<P> > next_split = shared->makeSplit<P>(shared);
   Worker *worker = parallelSearch.getWorker();
 
