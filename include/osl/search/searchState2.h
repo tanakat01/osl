@@ -76,6 +76,7 @@ namespace osl
     struct SearchState2Shared : boost::noncopyable
     {
       BigramKillerMove bigram_killers;
+      KillerMoveTable killer_moves;
       HistoryTable history_table;
 
       SearchState2Shared();
@@ -105,7 +106,6 @@ namespace osl
 #endif
       PathEncoding current_path;
       MoveStack move_history;
-      KillerMoveTable killer_moves;
       int root_depth;
     protected:
       RecordStack2 record_stack;
@@ -173,7 +173,7 @@ namespace osl
       {
 	if (best_move.isPass())
 	  return;
-	killer_moves.setMove(curDepth(), best_move);
+	shared->killer_moves.setMove(curDepth(), best_move);
 	const Move last_move = lastMove();
 	if (! last_move.isInvalid()) {
 	  search_assert(best_move.player() != last_move.player());
@@ -191,7 +191,7 @@ namespace osl
       void getKillerMoves(MoveVector& moves) const
       {
 	getBigramKillerMoves(moves);	
-	killer_moves.getMove(state(), curDepth(), moves);
+	shared->killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
 	return shared->bigram_killers;

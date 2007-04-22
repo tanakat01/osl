@@ -211,6 +211,7 @@ namespace osl
       // only for test
       template <Player P>
       const MoveLogProb nextMove();
+      MoveType currentMoveType() const { return move_type[curDepth()]; }
       const MoveLogProb nextMoveOfTurn() 
       {
 	if (state().getTurn() == BLACK)
