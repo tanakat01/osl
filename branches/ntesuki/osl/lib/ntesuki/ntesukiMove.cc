@@ -9,25 +9,25 @@
  */
 osl::ntesuki::NtesukiMove::
 NtesukiMove()
-  : move(Move::INVALID()), flags(0) {};
+  : move(Move::INVALID()), flags(0), order(-1)  {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m)
-  : move(m), flags(0),
+  : move(m), flags(0), order(-1),
     h_a_proof(1), h_a_disproof(1),
     h_d_proof(1), h_d_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(osl::Move m, Flags f)
-  : move(m), flags(f),
+  : move(m), flags(f), order(-1),
     h_a_proof(1), h_a_disproof(1),
     h_d_proof(1), h_d_disproof(1)
 {};
 
 osl::ntesuki::NtesukiMove::
 NtesukiMove(const NtesukiMove& m)
-  : move(m.move), flags(m.flags),
+  : move(m.move), flags(m.flags), order(m.order),
     h_a_proof(1), h_a_disproof(1),
     h_d_proof(1), h_d_disproof(1)
 {};
@@ -40,6 +40,7 @@ operator=(const NtesukiMove& m)
 
   move = m.move;
   flags = m.flags;
+  order = m.order;
   h_a_proof = m.h_a_proof;
   h_a_disproof = m.h_a_disproof;
   h_d_proof = m.h_d_proof;
@@ -63,12 +64,27 @@ setCheck()
 {
   ntesuki_assert(!(flags & CHECK_FLAG));
   flags |= CHECK_FLAG;
+  order = 0;
 };
 
 bool osl::ntesuki::NtesukiMove::
 isCheck() const
 {
   return flags & CHECK_FLAG;
+}
+
+void osl::ntesuki::NtesukiMove::
+setOrder(int o)
+{
+  ntesuki_assert(order == -1);
+  order = o;
+};
+
+int osl::ntesuki::NtesukiMove::
+getOrder() const
+{
+  ntesuki_assert(order != -1);
+  return order;
 }
 
 void osl::ntesuki::NtesukiMove::
@@ -95,20 +111,6 @@ bool osl::ntesuki::NtesukiMove::
 isInterpose() const
 {
   return flags & INTERPOSE;
-}
-
-void osl::ntesuki::NtesukiMove::
-setAttack()
-{
-  ntesuki_assert(!(flags & ATTACK_FLAG));
-  flags |= ATTACK_FLAG;
-};
-
-
-bool osl::ntesuki::NtesukiMove::
-isAttack() const
-{
-  return flags & ATTACK_FLAG;
 }
 
 void osl::ntesuki::NtesukiMove::

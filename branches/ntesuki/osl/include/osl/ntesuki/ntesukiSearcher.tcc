@@ -310,6 +310,30 @@ simulateSiblingsFail(NtesukiRecord *record,
 }
 
 /* ===================
+ * Count the increase of child nodes
+ */
+class CountChildLock
+{
+public:
+  CountChildLock(NtesukiRecord* r,
+		 const NtesukiTable& t)
+    : record(r), table(t)
+  {
+    size_start = table.size();
+  }
+
+  ~CountChildLock()
+  {
+    record->addChildCount(table.size() - size_start);
+  }
+private:
+  osl::ntesuki::NtesukiRecord* record;
+  const osl::ntesuki::NtesukiTable& table;
+  unsigned int size_start;
+};
+
+
+/* ===================
  * Attack
  */
 template <Player T>
@@ -322,6 +346,7 @@ attack(NtesukiRecord* record,
        int gyakuoute_count,
        const Move last_move)
 {
+  CountChildLock cclock(record, table);
   const Player A = T;
 #ifndef NDEBUG
   const Player D = PlayerTraits<T>::opponent;
@@ -480,6 +505,7 @@ attackWithOrder(NtesukiRecord* record,
 		const Move last_move)
 {
   ++node_count;
+
   const Player A = T;
   const Player D = PlayerTraits<T>::opponent;
   ntesuki_assert(T == state.getTurn());
@@ -1003,6 +1029,7 @@ defense(NtesukiRecord* record,
 {
   const Player A = PlayerTraits<T>::opponent;
   const Player D = T;
+  CountChildLock cclock(record, table);
 
   ntesuki_assert(T == state.getTurn());
   ntesuki_assert(proof_limit    < ProofDisproof::PROOF_LIMIT);
