@@ -323,7 +323,9 @@ attack(NtesukiRecord* record,
        const Move last_move)
 {
   const Player A = T;
+#ifndef NDEBUG
   const Player D = PlayerTraits<T>::opponent;
+#endif
   ntesuki_assert(T == state.getTurn());
   ntesuki_assert(!EffectUtil::isKingInCheck(D, state));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
@@ -351,7 +353,8 @@ attack(NtesukiRecord* record,
   TRY_DFPN;
   if (record->setUpNode<T>())
   {
-    const NtesukiResult result_cur = record->getValueWithPath<A>(pass_left, path);
+    const NtesukiResult result_cur =
+      record->getValueWithPath<A>(pass_left, path);
     if (result_cur.isCheckmateSuccess())
     {
       /* By fixed searcher */
@@ -400,6 +403,11 @@ attack(NtesukiRecord* record,
 	NtesukiResult result_st = record->getValueWithPath<A>(pass_left_child, path);
 	if (!result_st.isCheckmateFail())
 	{
+#if 0
+	  std::cerr << record->getValueOr<A>(pass_left, path, iwscheme)<< "\t";
+	  std::cerr << pass_left_child << "/" << pass_left << "\t" << record->getValueWithPath<A>(pass_left_child, path)
+		    << "\tlimit(" << proof_limit << ", " << disproof_limit << ")\n";
+#endif
 	  ntesuki_assert(result_st.proof() < proof_limit);
 	  ntesuki_assert(result_st.disproof() < disproof_limit);
 	  NtesukiResult result_st;
@@ -565,7 +573,7 @@ attackWithOrder(NtesukiRecord* record,
 
       if (delay_nopromote &&
 	  !read_nopromote && move.isNoPromote()) continue;
-      if (!move.isAttack()) continue;
+      if (move.getOrder() > pass_left) continue;
 
       unsigned int proof = move.h_a_proof;
       unsigned int disproof = move.h_a_disproof;

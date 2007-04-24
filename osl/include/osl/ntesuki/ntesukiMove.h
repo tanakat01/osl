@@ -74,6 +74,7 @@ namespace osl
 
       osl::Move move;
       int flags;
+      int order;
     public:
       unsigned short h_a_proof, h_a_disproof;	// 4 byte
       unsigned short h_d_proof, h_d_disproof;	// 4 byte
@@ -95,9 +96,9 @@ namespace osl
       void setCheck();
       bool isCheck() const;
 
-      /* if it is a attack move */
-      void setAttack();
-      bool isAttack() const;
+      /* if it is a check move */
+      void setOrder(int o);
+      int getOrder() const;
 
       /* interpose */
       void setInterpose();
