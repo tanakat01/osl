@@ -115,10 +115,17 @@ namespace osl
 
       for (NtesukiMoveList::iterator move_it = moves.begin();
 	   move_it != moves.end(); move_it++)
-	move_it->setAttack();
+      {
+	if (!move_it->isCheck())
+	{
+	  move_it->setOrder(1);
+	}
+      }
 
       if (!EffectUtil::isKingInCheck(T, state))
+      {
 	moves.push_front(NtesukiMove(Move::PASS(T)));
+      }
 
     }//generate
 

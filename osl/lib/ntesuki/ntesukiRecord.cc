@@ -32,6 +32,7 @@ NtesukiRecord(signed short distance,
 	      RecordList* same_board_list)
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
+     child_count(0), read_count(0), written_count(0),
      visited(false), by_simulation(false),
      by_fixed_black(false), by_fixed_white(false),
      do_oracle_attack(true)

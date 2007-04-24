@@ -273,14 +273,34 @@ namespace osl
 
       template <Player P> void
       generateMoves(NtesukiMoveList& moves,
-		     const Move last_move = Move::INVALID());
+		    const Move last_move = Move::INVALID());
 
 
       bool operator==(const NtesukiRecord& record)
       {
 	return key == record.key;
       }
-      
+
+      unsigned int getChildCount() const
+      {
+	return child_count;
+      }
+
+      void addChildCount(unsigned int i)
+      {
+	child_count += i;
+      }
+
+      unsigned int getReadCount() const
+      {
+	return read_count;
+      }
+
+      unsigned int getWrittenCount() const
+      {
+	return written_count;
+      }
+
     private:
       typedef CArray<NtesukiResult, SIZE> values_t;
       typedef CArray<NtesukiMove, SIZE> moves_t;
@@ -293,6 +313,7 @@ namespace osl
       pdpieces_t pd_pieces_black, pd_pieces_white;
       /** 同一の局面で，Loop になっているものの Path */
       pell_t loop_path_list_black, loop_path_list_white;
+      mutable unsigned int child_count, read_count, written_count;
 
 
       NtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */

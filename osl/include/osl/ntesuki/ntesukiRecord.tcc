@@ -540,11 +540,9 @@ setDisproofPieces(int pass_left,
 	 move_it != moves.end(); move_it++)
     {
       const NtesukiRecord* record_child = table->findWithMove(this, *move_it);
-      if (!record_child ||
-	  !record_child->getValue<P>(pass_left).isCheckmateSuccess())
+      if (!record_child)
       {
 	ntesuki_assert(move_it->isPass() ||
-		       !move_it->isAttack() ||
 		       0 == pass_left &&
 		       (!move_it->isCheck() || move_it->isNoPromote()));
 	continue;
@@ -712,6 +710,7 @@ setResult(int i,			//i tesuki
 	  const PieceStand* ps		//when set by fixed depth searcher
 	  )
 {
+  ++written_count;
   /* TODO something that should dissapear,
    * as this is a result of a loop gaining/losing pieces
    */
@@ -855,6 +854,7 @@ const osl::ntesuki::NtesukiResult
 osl::ntesuki::NtesukiRecord::
 getValue(int i) const
 {
+  ++read_count;
   return  values<P>()[i];
 }
 
@@ -864,6 +864,7 @@ osl::ntesuki::NtesukiRecord::
 getValueWithPath(int i,
 		 const PathEncoding path) const
 {
+  ++read_count;
   if (values<P>()[i].isFinal()) return values<P>()[i];
   if (isLoopWithPath<P>(i, path))
   {
@@ -880,6 +881,7 @@ getValueOr(int max_pass_left,
 	   const PathEncoding path,
 	   IWScheme iwscheme) const
 {
+  ++read_count;
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
   if (isLoopWithPath<P>(max_pass_left, path))
   {
@@ -900,6 +902,19 @@ getValueOr(int max_pass_left,
     }
     ret = NtesukiResult(min_proof, ret.disproof());
   }
+  else if (iwscheme == strict_iw)
+  {
+    for (int pass_left = 0; pass_left < max_pass_left; ++pass_left)
+    {
+      if (isLoopWithPath<P>(pass_left, path)) continue;
+      const NtesukiResult result = values<P>()[pass_left];
+      if (!result.isCheckmateFail())
+      {
+	ret = result;
+	break;
+      }
+    }
+  }
   return  ret;
 }
 
@@ -911,6 +926,7 @@ getValueAnd(int max_pass_left,
 	    IWScheme iwscheme,
 	    PSScheme psscheme) const
 {
+  ++read_count;
   if (values<P>()[max_pass_left].isFinal()) return values<P>()[max_pass_left];
   if (isLoopWithPath<P>(max_pass_left, path))
   {
