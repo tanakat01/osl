@@ -1065,6 +1065,8 @@ AlphaBeta2::tryPass(SimpleHashRecord *record, Player P) const
     && ! record->threatmate().maybeThreatmate(P);
 }
 
+const int leaf_limit = 200;
+
 template <osl::Player P>
 const osl::MoveLogProb osl::search::
 AlphaBeta2::nextMove()
@@ -1082,7 +1084,7 @@ AlphaBeta2::nextMove()
 	validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
     }
-    if (curLimit() < 200) {
+    if (curLimit() < leaf_limit) {
       move_type[curDepth()] = FINISH;
       break;
     }
@@ -1125,7 +1127,7 @@ AlphaBeta2::nextMove()
     assert(record->is_king_in_check == EffectUtil::isKingInCheck(P, state()));
     move_type[curDepth()] = ALL;
     if (tryPass(record, P)) {
-      const int pass_consumption = (curLimit() >= 500) ? 300 : 200;
+      const int pass_consumption = (curLimit() >= 600) ? 300 : 200;
       return MoveLogProb(Move::PASS(P), pass_consumption);
     }
     // TODO: pass の後の最善手
@@ -1237,7 +1239,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   // the first move
   MoveLogProb m = nextMove<P>();
   ++tried_moves;
-  if (! m.validMove()) {
+  if (! m.validMove() || m.getLogProb() > curLimit()) {
     goto move_generation_failure;
   }
   int first_move_node;
@@ -1269,7 +1271,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   }
 #endif
   search_assert(w.isConsistent(), lastMove());
-  if (curLimit() < 200)
+  if (curLimit() < leaf_limit)
     goto move_generation_failure;
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   if (curLimit() >= 800 || (curLimit() >= 400 && curDepth() < 2)

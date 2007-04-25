@@ -119,7 +119,7 @@ namespace osl
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
       static int distancePenalty(const NumEffectState&, Move, Position, Position);
-      static int see(const NumEffectState&, Move, bool);
+      static int see(const NumEffectState&, Move);
       template <Player P>
       static void quiesceCapture(const NumEffectState&, Position, MoveVector&);
     private:

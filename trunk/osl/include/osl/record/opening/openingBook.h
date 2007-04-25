@@ -124,6 +124,14 @@ namespace osl
 	friend std::istream& operator>>(std::istream& is, WMove& w);
       };
 
+      struct WMoveSort
+      {
+	bool operator()(const WMove& l, const WMove& r) const 
+	{
+	  return l.getWeight() > r.getWeight();
+	}
+      };
+
       /**
        * StateとWMoveを保持する.
        * Stateはvector<WMove>を保持する
