@@ -168,7 +168,14 @@ attackForDisproof(NtesukiRecord* record,
     /* DANGEROUS  this time pawn checkmate might be avoidable */
     if (move.isNoPromote()) continue; 
 
-    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
+    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
+							 move);
+    if (record_child == 0)
+    {
+      result = ProofDisproof::Checkmate();
+      RETURN;
+    }
+    ntesuki_assert(record_child);
     if(record_child->isVisited())
     {
       //move.setCheckmateFail<attacker>(pass_left);
@@ -308,7 +315,14 @@ defenseForDisproof(NtesukiRecord* record,
     RETURN;
   }
   
-  NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, best_move);
+  NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
+						       best_move);
+  if (record_child == 0)
+  {
+    result = ProofDisproof::Checkmate();
+    RETURN;
+  }
+  ntesuki_assert(record_child);
   
   if (record_child->isVisited())
   {

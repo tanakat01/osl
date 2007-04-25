@@ -33,8 +33,9 @@ NtesukiRecord(signed short distance,
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
      child_count(0), read_count(0), written_count(0),
-     visited(false), by_simulation(false),
+     visited(false), by_simulation(false), 
      by_fixed_black(false), by_fixed_white(false),
+     final(false),
      do_oracle_attack(true)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));

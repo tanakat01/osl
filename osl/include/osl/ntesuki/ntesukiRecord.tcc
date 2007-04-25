@@ -617,6 +617,7 @@ setFinal(int pass_left,
 	 const NtesukiMove& m,
 	 const PieceStand* ps)
 {
+  if (r.isCheckmateSuccess()) final = true;
   const Player O = PlayerTraits<P>::opponent;
 
   if (r.isCheckmateSuccess())

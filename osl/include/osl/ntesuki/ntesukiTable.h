@@ -48,8 +48,7 @@ namespace osl
       {
       public:
 	unsigned int capacity, numEntry, numCacheHit, numRecordAfterFull;
-	Table(unsigned int capacity,
-	      unsigned int gc_size);
+	Table(unsigned int capacity);
 
 	~Table();
 
@@ -77,14 +76,11 @@ namespace osl
 	 */
 	void erase(const HashKey& key);
 
-      private:
 	/**
-	 * Collect garbage to this size.
-	 * Set to 0 for no GC.
+	 * Collect garbage, until the size of the table reduces to
+	 * @c gc_size
 	 */
-	int gc_size;
-
-	void collect_garbage();
+	void collectGarbage(int gc_size);
       };
 
 
@@ -110,8 +106,7 @@ namespace osl
        * @param capacity 表に保持する最大局面
        */
       NtesukiTable(unsigned int capacity,
-		   bool verbose=false,
-		   unsigned int gc_size = 0);
+		   bool verbose=false);
       ~NtesukiTable();
 
       void clear()
@@ -180,6 +175,14 @@ namespace osl
       void erase(const HashKey& key)
       {
 	table->erase(key);
+      }
+
+      /**
+       * 表を整理する.
+       */
+      void collectGarbage(unsigned int gc_size)
+      {
+	table->collectGarbage(gc_size);
       }
 
       /**
