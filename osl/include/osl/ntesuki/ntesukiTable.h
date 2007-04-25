@@ -48,13 +48,10 @@ namespace osl
       {
       public:
 	unsigned int capacity, numEntry, numCacheHit, numRecordAfterFull;
-	Table(unsigned int c) : ntesuki_hash_map(c), capacity(c), numEntry(0), 
-				numCacheHit(0), numRecordAfterFull(0)
-	{
-	}
-	~Table()
-	{
-	}
+	Table(unsigned int capacity,
+	      unsigned int gc_size);
+
+	~Table();
 
 	/**
 	 * @c key に対応する Record を Table から探す.
@@ -64,40 +61,8 @@ namespace osl
 	 *         (外部から delete 等してはならない)
 	 */
 	NtesukiRecord *allocate(const HashKey& key,
-				  const PieceStand& white_stand,
-				  signed short distance)
-	{
-	  if (numEntry < capacity)
-	  {
-	    NtesukiRecord::RecordList *record_list =
-	      &(ntesuki_hash_map::operator[](key.getSignatureKey()));
-	    for (NtesukiRecord::RecordList::iterator p = record_list->begin();
-		 p != record_list->end(); ++p)
-	    {
-	      if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
-	      {
-		++numCacheHit;
-		return &(*p);
-	      }
-	    }
-
-	    ++numEntry;
-	    const NtesukiRecord r(distance, key, white_stand, record_list);
-	    record_list->push_front(r);
-	    NtesukiRecord *result = &(record_list->front());
-
-	    return result;
-	  }
-
-	  // サイズを増やさないように探す
-	  NtesukiRecord *result = find(key);
-
-	  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
-	  {
-	    throw TableFull();
-	  }
-	  return result;
-	}
+				const PieceStand& white_stand,
+				signed short distance);
 
 	/**
 	 * 表を探す．新たに登録する事はない
@@ -105,58 +70,27 @@ namespace osl
 	 *   そうでなければ内部で確保した場所へのポインタ
 	 *   (間違っても delete しないこと)
 	 */
-	NtesukiRecord *find(const HashKey& key)
-	{
-	  ntesuki_hash_map::iterator hit =
-	    ntesuki_hash_map::find(key.getSignatureKey());
-	  if (hit == ntesuki_hash_map::end())
-	  {
-	    return 0;
-	  }
-	  for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
-	       p != hit->second.end(); ++p)
-	  {
-	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
-	    {
-	      ++numCacheHit;
-	      return &(*p);
-	    }
-	  }
-	  return 0;
-	}
-
-	/**
-	 * 取り返しの手がない場合は同じ局面として扱う
-	 */
+	NtesukiRecord *find(const HashKey& key);
 
 	/**
 	 * 表に登録された要素を削除する.
 	 */
-	void erase(const HashKey& key)
-	{
-	  ntesuki_hash_map::iterator hit =
-	    ntesuki_hash_map::find(key.getSignatureKey());
-	  if (hit == ntesuki_hash_map::end())
-	  {
-	    return;
-	  }
-	  for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
-	       p != hit->second.end(); ++p)
-	  {
-	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
-	    {
-	      hit->second.erase(p);
-	      --numEntry;
-	      return;
-	    }
-	  }
-	}
+	void erase(const HashKey& key);
+
+      private:
+	/**
+	 * Collect garbage to this size.
+	 * Set to 0 for no GC.
+	 */
+	int gc_size;
+
+	void collect_garbage();
       };
 
 
     private:
       boost::scoped_ptr<Table> table;
-      bool verbose;
+      bool verbose,;
 
     public:
       typedef NtesukiRecord record_t;
@@ -176,7 +110,8 @@ namespace osl
        * @param capacity 表に保持する最大局面
        */
       NtesukiTable(unsigned int capacity,
-		     bool verbose=false);
+		   bool verbose=false,
+		   unsigned int gc_size = 0);
       ~NtesukiTable();
 
       void clear()

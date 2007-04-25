@@ -1,5 +1,12 @@
 #include "osl/ntesuki/ntesukiTable.h"
 #include "osl/hash/hashKey.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_action/store.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/effect_util/effectUtil.h"
+#include "osl/move_generator/escape.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/safeMove.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -16,6 +23,7 @@ class NtesukiTableTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFind);
   CPPUNIT_TEST(testAllocateWithMove);
   CPPUNIT_TEST(testErase);
+  CPPUNIT_TEST(testGC);
 #if 0
   CPPUNIT_TEST(testPass);
 #endif
@@ -27,6 +35,7 @@ public:
   void testFind();
   void testAllocateWithMove();
   void testErase();
+  void testGC();
 #if 0
   void testPass();
 #endif
@@ -117,6 +126,59 @@ void NtesukiTableTest::testErase()
 
     record = table.find(k);
     CPPUNIT_ASSERT_EQUAL((NtesukiRecord *)NULL, record);
+  }
+}
+
+void generate_valid_moves(const NumEffectState& state,
+			  MoveVector& moves)
+{
+  if (EffectUtil::isKingInCheck(state.getTurn(), state))
+  {
+    GenerateEscapeKing::generate(state, moves);
+    return;
+  }
+  GenerateAllMoves::generate(state.getTurn(), state, moves);
+
+}
+void NtesukiTableTest::testGC()
+{
+  NtesukiTable table(100,false,10);
+  SimpleState sstate(HIRATE);
+  NumEffectState state(sstate);
+  HashKey key;
+
+  unsigned int correct_size = 0;
+  for (int i = 0; i < 1000; ++i)
+  {
+    std::cerr << state << "\n";
+    CPPUNIT_ASSERT_EQUAL(correct_size, table.size());
+    MoveVector moves;
+    generate_valid_moves(state, moves);
+    unsigned int j;
+    HashKey new_key;
+    for (j = 0; j < moves.size(); j++)
+    {
+      using namespace osl::move_classifier;
+      if (!PlayerMoveAdaptor<SafeMove>::isMember(state, moves[j]))
+	continue;
+      new_key = key.newHashWithMove(moves[j]);
+      if(!table.find(new_key))
+	break;
+    }
+    if (j == moves.size())
+    { 
+     return;
+    }
+      
+    key = new_key;
+    ApplyMoveOfTurn::doMove(state, moves[j]);
+
+    NtesukiRecord *record = table.allocate(key, PieceStand(), 0);
+    CPPUNIT_ASSERT(record);
+    record->addChildCount(rand() % 1000);
+    ++correct_size;
+    if (correct_size > 100) correct_size = 11;
+    CPPUNIT_ASSERT_EQUAL(correct_size, table.size());
   }
 }
 
