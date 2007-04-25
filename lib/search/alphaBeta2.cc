@@ -488,7 +488,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
   generator.init(curLimit(), record, state(), last_best_move.getMove());
   if (last_best_move.getMove().isNormal())
-    moves.push_back(best_move);
+    moves.push_back(last_best_move);
   generator.generateAll<P>(*this, moves);
   if (moves.size() == 1) {
     best_move = moves[0];
