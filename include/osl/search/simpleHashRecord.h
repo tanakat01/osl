@@ -112,10 +112,14 @@ namespace osl
       }
       void setBestMove(SearchMove m) 
       {
-#ifndef NDEBUG
-	const SearchMove best_move_copy = best_move;
-	assert(! best_move_copy.validMove()
-	       || (best_move_copy.getMove() == m.getMove() && m.record));
+	// 普通の更新はsetLowerBoundで。
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+	if (best_move.validMove() && ! m.record)
+	  return;
+#else
+	assert(! best_move.validMove()
+	       || (best_move.getMove() == m.getMove() && m.record));
 #endif
 	best_move = m;
       }

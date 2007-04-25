@@ -292,9 +292,7 @@ AlphaBeta2(const AlphaBeta2& src)
     generators(new MoveGenerator[MaxDepth])
 	  // TODO: share mpn?
 {
-  for (int i=0; i<MaxDepth; ++i) {
-    generators[i] = src.generators[i]; // TODO: curDepth() is enough?
-  }
+  generators[curDepth()] = src.generators[curDepth()];
 }
 
 osl::search::AlphaBeta2::
@@ -1236,17 +1234,26 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   int best_value = minusInfty(P);
   int tried_moves = 0;
 
+  // the first move
   MoveLogProb m = nextMove<P>();
   ++tried_moves;
-  if (m.validMove()) {
+  if (! m.validMove()) {
+    goto move_generation_failure;
+  }
+  int first_move_node;
+  {
+    const int previous_node_count = nodeCount();
     const bool cut = examineOneMove<P>
       (m, w, best_move, best_value, in_pv);
     if (cut) {
       mpn_cut.add(tried_moves);
+      if (move_type[curDepth()] >= ALL)
+	setKillerMove(best_move.getMove());
       assert(best_move.validMove());
       assert(! isWinValue(alt(P), best_value));
       goto register_table;
     }
+    first_move_node = nodeCount() - previous_node_count;
   }
   testTimeOut();
 
@@ -1265,7 +1272,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (curLimit() < 200)
     goto move_generation_failure;
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
-  if (curLimit() >= 800 || (curLimit() >= 400 && curDepth() < 2)) {
+  if (curLimit() >= 800 || (curLimit() >= 400 && curDepth() < 2)
+      || (first_move_node >= 50000)) {
     if (examineMovesOther<P>(w, best_move, best_value, tried_moves)) {
       assert(best_move.validMove());
       assert(best_move.getMove().player() == P);
