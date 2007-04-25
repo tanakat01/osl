@@ -273,6 +273,12 @@ simulateSiblingsFail(NtesukiRecord *record,
     NtesukiRecord *record_child = table.allocateWithMove(record,
 							 distance + 1,
 							 move);
+    if (record_child == 0)
+    {
+      *stop_flag = TableLimitReached;
+      return;
+    }
+    ntesuki_assert(record_child);
     if (record_child == record_best) continue;
     if (record_child->isVisited()) continue;
     if (move.isCheckmateFail<A>(pass_left)) continue;
@@ -816,9 +822,14 @@ attackWithOrder(NtesukiRecord* record,
     disproof_child = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 				       disproof_limit, disproof_child) - sum_disproof;
 
-    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, *best_move);
+    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
+							 *best_move);
+    if (record_child == 0)
+    {
+      *stop_flag = TableLimitReached;
+      RETURN (result_cur);
+    }
     ntesuki_assert(record_child);
-
     const PathEncoding path_child(path, best_move->getMove());
     NtesukiResult result_child = record_child->getValueWithPath<A>(pass_left,
 								   path_child);
@@ -914,8 +925,14 @@ simulateSiblingsSuccess(NtesukiRecord *record,
   {
     NtesukiMove& move = *move_it;
     NtesukiRecord *record_child = table.allocateWithMove(record,
-							   distance + 1,
-							   move);
+							 distance + 1,
+							 move);
+    if (record_child == 0)
+    {
+      *stop_flag = TableLimitReached;
+      return;
+    }
+    ntesuki_assert(record_child);
     if (record_child == record_best) continue;
     if (record_child->isVisited()) continue;
     
@@ -968,10 +985,16 @@ handleInterpose(NtesukiRecord* record,
 	!move_it->isCheckmateSuccess<A>(pass_left))
     {
       NtesukiRecord *record_child = table.allocateWithMove(record,
-							     distance + 1,
-							     *move_it);
+							   distance + 1,
+							   *move_it);
+      if (record_child == 0)
+      {
+	*stop_flag = TableLimitReached;
+	return;
+      }
+      ntesuki_assert(record_child);
+
       const PathEncoding path_child(path, move_it->getMove());
-      
       if(record_child->getValueWithPath<A>(pass_left,
 					   path_child).isFinal())
       {
@@ -1152,6 +1175,13 @@ defense(NtesukiRecord* record,
     NtesukiRecord *record_pass = table.allocateWithMove(record,
 							distance + 1,
 							pass);
+    if (record_pass == 0)
+    {
+      *stop_flag = TableLimitReached;
+      RETURN(result_cur);
+    }
+    ntesuki_assert(record_pass);
+
     if (record_pass->isVisited())
     {
       /* ループ発見 */
@@ -1538,6 +1568,12 @@ defense(NtesukiRecord* record,
     if (best_move->isPass()) --pass_left_child;
     NtesukiRecord *record_child =
       table.allocateWithMove(record, distance + 1, *best_move);
+    if (record_child == 0)
+    {
+      *stop_flag = TableLimitReached;
+      return result_cur;
+    }
+    ntesuki_assert(record_child);
     const PathEncoding path_child(path, best_move->getMove());
     ntesuki_assert(pass_left_child >= 0);
     NtesukiResult result_child = record_child->getValueWithPath<A>(pass_left_child,
@@ -1631,10 +1667,14 @@ template <Player A>
 int  osl::ntesuki::NtesukiSearcher::
 search()
 {
+  unsigned int gc_count = 0;
+  ProofDisproof last_root_values[NtesukiRecord::SIZE * 2];
   const Player D = PlayerTraits<A>::opponent;
   const HashKey key = HashKey::calcHash(state);  
 
+ retry:
   NtesukiRecord *record = table.allocate(key, PieceStand(WHITE, state), 0);
+  ntesuki_assert(record);
   passLimit = max_pass - 1;
 
   NtesukiResult result;
@@ -1658,11 +1698,61 @@ search()
     else
     {
       result = defense<T>(record, NULL, NULL,
-				 INITIAL_PROOF_LIMIT,
-				 INITIAL_DISPROOF_LIMIT,
-				 passLimit,
-				 0, 0, Move::INVALID());
+			  INITIAL_PROOF_LIMIT,
+			  INITIAL_DISPROOF_LIMIT,
+			  passLimit,
+			  0, 0, Move::INVALID());
     }
+  }
+
+  if (*stop_flag ==  TableLimitReached)
+  {
+    const int gc_size = table.size() / 5;
+    if (verbose)
+    {
+      std::cerr << "GC\t" << gc_count << "\n"
+		<< "collecting maximum of " << table.size() - gc_size << " nodes\n";
+      for (unsigned int i = 0; i < max_pass; i++)
+      {
+	std::cerr << "B" << i << " " << record->getValue<BLACK>(i) << "\n"
+		  << "W" << i << " " << record->getValue<WHITE>(i) << "\n";
+      }
+      std::cerr << "table size: "
+		<< table.size() << " -> ";
+    }
+    table.collectGarbage(gc_size);
+    if (verbose)
+    {
+      std::cerr << table.size() << "\n";
+    }
+    bool has_updates= false;
+    for (unsigned int i = 0; i < max_pass; i++)
+    {
+      if (last_root_values[i*2] != record->getValue<BLACK>(i))
+      {
+	has_updates = true;
+	break;
+      }
+      else if (last_root_values[i*2+ 1] != record->getValue<WHITE>(i))
+      {
+	has_updates = true;
+	break;
+      }
+    }
+      
+    for (unsigned int i = 0; i < max_pass; i++)
+    {
+      last_root_values[i*2] = record->getValue<BLACK>(i);
+      last_root_values[i*2 + 1] = record->getValue<WHITE>(i);
+    }
+    if (has_updates)
+    {
+      *stop_flag = 0;
+      ++gc_count;
+      goto retry;
+    }
+    if (verbose) std::cerr << "Limit Reached\t" << result << std::endl;
+    return TableLimitReached;
   }
 
   if (node_count > read_node_limit || *stop_flag)

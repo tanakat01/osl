@@ -187,6 +187,7 @@ namespace osl
        * Loop になっているかチェック.
        */
       bool isVisited() const { return visited; }
+      bool isFinal() {return final; }
 
       void setVisited()
       {
@@ -321,6 +322,7 @@ namespace osl
       bool visited;
       bool by_simulation;
       bool by_fixed_black, by_fixed_white;
+      bool final;
 
     public:
       bool do_oracle_attack;

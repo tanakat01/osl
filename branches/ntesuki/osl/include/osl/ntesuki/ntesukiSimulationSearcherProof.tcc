@@ -229,7 +229,13 @@ attackForProof(NtesukiRecord* record,
 
   /* 以前の bestMove を実行
    */
-  NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
+  NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
+						       move);
+  if (record_child == 0)
+  {
+    result = ProofDisproof::NoCheckmate();
+    RETURN;
+  }
   ntesuki_assert(record_child);
   const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
 							      best_move_orig);
@@ -404,7 +410,15 @@ defenseForProof(NtesukiRecord* record,
       continue;
     }
 
-    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1, move);
+    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
+							 move);
+    if (record_child == 0)
+    {
+      result = ProofDisproof::NoCheckmate();
+      RETURN;
+    }
+    ntesuki_assert(record_child);
+
     if(record_child->isVisited())
     {
       result = ProofDisproof::LoopDetection();

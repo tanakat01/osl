@@ -142,7 +142,7 @@ void generate_valid_moves(const NumEffectState& state,
 }
 void NtesukiTableTest::testGC()
 {
-  NtesukiTable table(100,false,10);
+  NtesukiTable table(100,false);
   SimpleState sstate(HIRATE);
   NumEffectState state(sstate);
   HashKey key;
@@ -150,7 +150,6 @@ void NtesukiTableTest::testGC()
   unsigned int correct_size = 0;
   for (int i = 0; i < 1000; ++i)
   {
-    std::cerr << state << "\n";
     CPPUNIT_ASSERT_EQUAL(correct_size, table.size());
     MoveVector moves;
     generate_valid_moves(state, moves);
@@ -174,6 +173,12 @@ void NtesukiTableTest::testGC()
     ApplyMoveOfTurn::doMove(state, moves[j]);
 
     NtesukiRecord *record = table.allocate(key, PieceStand(), 0);
+    if (!record)
+    {
+      table.collectGarbage(10);
+      record = table.allocate(key, PieceStand(), 0);
+    }
+
     CPPUNIT_ASSERT(record);
     record->addChildCount(rand() % 1000);
     ++correct_size;

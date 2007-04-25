@@ -116,6 +116,7 @@ namespace osl
     public:
       static const int NtesukiNotFound = -1;
       static const int ReadLimitReached = -2;
+      static const int TableLimitReached = -3;
     private:
       static const unsigned int INITIAL_PROOF_LIMIT =
       ProofDisproof::PROOF_LIMIT / 4;

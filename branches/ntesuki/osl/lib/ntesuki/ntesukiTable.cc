@@ -11,11 +11,9 @@
 #include <queue>
 
 osl::ntesuki::NtesukiTable::Table::
-Table(unsigned int c,
-      unsigned int g)
+Table(unsigned int c)
   : ntesuki_hash_map(c), capacity(c), numEntry(0), 
-    numCacheHit(0), numRecordAfterFull(0),
-    gc_size(g)
+    numCacheHit(0), numRecordAfterFull(0)
 {
 }
 
@@ -30,7 +28,6 @@ allocate(const HashKey& key,
 	 const PieceStand& white_stand,
 	 signed short distance)
 {
- reallocate:
   if (numEntry < capacity)
   {
     numRecordAfterFull = 0;
@@ -55,20 +52,6 @@ allocate(const HashKey& key,
   
   // サイズを増やさないように探す
   NtesukiRecord *result = find(key);
-  
-  if ((result == 0) && (numRecordAfterFull++ == 0) && capacity)
-  {
-    if (gc_size)
-    {
-      std::cerr << "4\t" << key << "\n";
-      collect_garbage();
-      goto reallocate;
-    }
-    else
-    {
-      throw TableFull();
-    }
-  }
   return result;
 }
 
@@ -83,7 +66,7 @@ struct CompareChildSize
 
 void
 osl::ntesuki::NtesukiTable::Table::
-collect_garbage()
+collectGarbage(int gc_size)
 {
   std::priority_queue<NtesukiRecord *,
     std::vector<NtesukiRecord *>,
@@ -96,6 +79,12 @@ collect_garbage()
 	 p != it->second.end(); ++p)
     {
       NtesukiRecord *record = &(*p);
+#if 0
+      if (record->isVisited() || record->isFinal())
+      {
+	continue;
+      }
+#endif
 
       garbage_list.push(record);
 
@@ -105,7 +94,6 @@ collect_garbage()
       }
     }
   }
-
   while (!garbage_list.empty())
   {
     NtesukiRecord *garbage = garbage_list.top();
@@ -160,9 +148,8 @@ erase(const HashKey& key)
 
 osl::ntesuki::NtesukiTable::
 NtesukiTable(unsigned int capacity,
-	     bool verbose,
-	     unsigned gc_size)
-  : table(new Table(capacity, gc_size)),
+	     bool verbose)
+  : table(new Table(capacity)),
     verbose(verbose),
     depths(200,0)
  {}
