@@ -15,6 +15,7 @@ class NtesukiTableTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAllocate);
   CPPUNIT_TEST(testFind);
   CPPUNIT_TEST(testAllocateWithMove);
+  CPPUNIT_TEST(testErase);
 #if 0
   CPPUNIT_TEST(testPass);
 #endif
@@ -25,6 +26,7 @@ public:
   void testAllocate();
   void testFind();
   void testAllocateWithMove();
+  void testErase();
 #if 0
   void testPass();
 #endif
@@ -96,6 +98,26 @@ void NtesukiTableTest::testAllocateWithMove()
   CPPUNIT_ASSERT(record_move);
   CPPUNIT_ASSERT_EQUAL(record_move, table.findWithMove(record, move));
   CPPUNIT_ASSERT_EQUAL(2u, table.size());
+}
+
+void NtesukiTableTest::testErase()
+{
+  NtesukiTable table(10,false);
+  const HashKey k;
+
+  for (int i = 0; i < 100; ++i)
+  {
+    CPPUNIT_ASSERT_EQUAL(0u, table.size());
+    NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+    CPPUNIT_ASSERT(record);
+    CPPUNIT_ASSERT_EQUAL(1u, table.size());
+
+    table.erase(k);
+    CPPUNIT_ASSERT_EQUAL(0u, table.size());
+
+    record = table.find(k);
+    CPPUNIT_ASSERT_EQUAL((NtesukiRecord *)NULL, record);
+  }
 }
 
 

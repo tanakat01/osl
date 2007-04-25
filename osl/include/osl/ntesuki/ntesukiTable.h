@@ -128,6 +128,29 @@ namespace osl
 	/**
 	 * 取り返しの手がない場合は同じ局面として扱う
 	 */
+
+	/**
+	 * 表に登録された要素を削除する.
+	 */
+	void erase(const HashKey& key)
+	{
+	  ntesuki_hash_map::iterator hit =
+	    ntesuki_hash_map::find(key.getSignatureKey());
+	  if (hit == ntesuki_hash_map::end())
+	  {
+	    return;
+	  }
+	  for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
+	       p != hit->second.end(); ++p)
+	  {
+	    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
+	    {
+	      hit->second.erase(p);
+	      --numEntry;
+	      return;
+	    }
+	  }
+	}
       };
 
 
@@ -214,6 +237,14 @@ namespace osl
       const NtesukiRecord *find(const HashKey& key) const
       {
 	return table->find(key);
+      }
+
+      /**
+       * 表に登録された要素を削除する.
+       */
+      void erase(const HashKey& key)
+      {
+	table->erase(key);
       }
 
       /**
