@@ -1707,49 +1707,52 @@ search()
 
   if (*stop_flag ==  TableLimitReached)
   {
-    const int gc_size = table.size() / 5;
-    if (verbose)
+    if (gc_ratio != 0.0)
     {
-      std::cerr << "GC\t" << gc_count << "\n"
-		<< "collecting maximum of " << table.size() - gc_size << " nodes\n";
+      const unsigned int gc_size = static_cast<unsigned int>(table.size() * gc_ratio);
+      if (verbose)
+      {
+	std::cerr << "GC\t" << gc_count << "\n"
+		  << "collecting maximum of " << table.size() - gc_size << " nodes\n";
+	for (unsigned int i = 0; i < max_pass; i++)
+	{
+	  std::cerr << "B" << i << " " << record->getValue<BLACK>(i) << "\n"
+		    << "W" << i << " " << record->getValue<WHITE>(i) << "\n";
+	}
+	std::cerr << "table size: "
+		  << table.size() << " -> ";
+      }
+      table.collectGarbage(gc_size);
+      if (verbose)
+      {
+	std::cerr << table.size() << "\n";
+      }
+      bool has_updates= false;
       for (unsigned int i = 0; i < max_pass; i++)
       {
-	std::cerr << "B" << i << " " << record->getValue<BLACK>(i) << "\n"
-		  << "W" << i << " " << record->getValue<WHITE>(i) << "\n";
+	if (last_root_values[i*2] != record->getValue<BLACK>(i))
+	{
+	  has_updates = true;
+	  break;
+	}
+	else if (last_root_values[i*2+ 1] != record->getValue<WHITE>(i))
+	{
+	  has_updates = true;
+	  break;
+	}
       }
-      std::cerr << "table size: "
-		<< table.size() << " -> ";
-    }
-    table.collectGarbage(gc_size);
-    if (verbose)
-    {
-      std::cerr << table.size() << "\n";
-    }
-    bool has_updates= false;
-    for (unsigned int i = 0; i < max_pass; i++)
-    {
-      if (last_root_values[i*2] != record->getValue<BLACK>(i))
-      {
-	has_updates = true;
-	break;
-      }
-      else if (last_root_values[i*2+ 1] != record->getValue<WHITE>(i))
-      {
-	has_updates = true;
-	break;
-      }
-    }
       
-    for (unsigned int i = 0; i < max_pass; i++)
-    {
-      last_root_values[i*2] = record->getValue<BLACK>(i);
-      last_root_values[i*2 + 1] = record->getValue<WHITE>(i);
-    }
-    if (has_updates)
-    {
-      *stop_flag = 0;
-      ++gc_count;
-      goto retry;
+      for (unsigned int i = 0; i < max_pass; i++)
+      {
+	last_root_values[i*2] = record->getValue<BLACK>(i);
+	last_root_values[i*2 + 1] = record->getValue<WHITE>(i);
+      }
+      if (has_updates)
+      {
+	*stop_flag = 0;
+	++gc_count;
+	goto retry;
+      }
     }
     if (verbose) std::cerr << "Limit Reached\t" << result << std::endl;
     return TableLimitReached;
