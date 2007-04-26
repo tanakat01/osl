@@ -35,7 +35,8 @@ NtesukiSearcher(State& state,
 		NtesukiRecord::PSScheme psscheme,
 		NtesukiRecord::ISScheme isscheme,
 		int tsumero_cost,
-		int tsumero_estimate)
+		int tsumero_estimate,
+		double gc_ratio)
   : state(state),
     mg(mg),
     node_count(0),
@@ -51,6 +52,7 @@ NtesukiSearcher(State& state,
     isscheme(isscheme),
     tsumero_cost(tsumero_cost),
     tsumero_estimate(tsumero_estimate),
+    gc_ratio(gc_ratio),
     /* statistical information */
     blockByAttackBack(0), blockByPass(0),
     attack_node_count(0),

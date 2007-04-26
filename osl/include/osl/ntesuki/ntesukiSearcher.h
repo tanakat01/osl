@@ -89,6 +89,9 @@ namespace osl
       /** 詰めろな手に関する証明数の予測値 */
       int tsumero_estimate;
 
+      /** GC の際にテーブル をどこまで小さくするか */
+      double gc_ratio;
+
       template<class Search,Player T> class AttackHelper;
       template<class Search,Player T> class DefenseHelper;
       template<class Search,Player T> class CallSimulationAttack;
@@ -210,7 +213,8 @@ namespace osl
 		      NtesukiRecord::PSScheme psscheme = NtesukiRecord::no_ps,
 		      NtesukiRecord::ISScheme isscheme = NtesukiRecord::no_is,
 		      int tsumero_cost = 0,
-		      int tsumero_estimate = 0);
+		      int tsumero_estimate = 0,
+		      double gc_ratio = 0.33);
       ~NtesukiSearcher();
 
 
