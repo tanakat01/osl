@@ -41,7 +41,7 @@ allocate(const HashKey& key,
     for (NtesukiRecord::RecordList::iterator p = record_list->begin();
 	 p != record_list->end(); ++p)
     {
-      if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
+      if (p->key.getPieceStand() == key.getPieceStand())
       {
 	++numCacheHit;
 	return &(*p);
@@ -81,6 +81,10 @@ void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(int gc_size)
 {
+  static int gc_count = 0;
+  return;
+  if (gc_count++ == 0) return;
+
   const unsigned int garbage_size = numEntry - gc_size;
   if (verbose)
   {
@@ -107,11 +111,11 @@ collectGarbage(int gc_size)
 	  //|| record->isFinal()
 	  )
       {
+	record->addChildCount(garbage_size);
 	continue;
       }
 
       garbage_list.push(record);
-
       if (garbage_list.size() > garbage_size)
       {
 	garbage_list.pop();
@@ -145,7 +149,7 @@ find(const HashKey& key)
   for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
        p != hit->second.end(); ++p)
   {
-    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
+    if (p->key.getPieceStand() == key.getPieceStand())
     {
       ++numCacheHit;
       return &(*p);
@@ -167,7 +171,7 @@ erase(const HashKey& key)
   for (NtesukiRecord::RecordList::iterator p = hit->second.begin();
        p != hit->second.end(); ++p)
   {
-    if (p->key.getPieceStand() == key.getPieceStand())//ここに条件を書く
+    if (p->key.getPieceStand() == key.getPieceStand())
     {
       hit->second.erase(p);
       --numEntry;

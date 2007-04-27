@@ -100,6 +100,29 @@ public:
   }
 };
 
+/* ===================
+ * Count the increase of child nodes
+ */
+class CountChildLock
+{
+public:
+  CountChildLock(NtesukiRecord* r,
+		 const NtesukiTable& t)
+    : record(r), table(t)
+  {
+    size_start = table.size();
+  }
+
+  ~CountChildLock()
+  {
+    record->addChildCount(table.size() - size_start);
+  }
+private:
+  osl::ntesuki::NtesukiRecord* record;
+  const osl::ntesuki::NtesukiTable& table;
+  unsigned int size_start;
+};
+
 /*======================================================================
  * Proof
  *======================================================================
@@ -130,6 +153,7 @@ attackForProof(NtesukiRecord* record,
 	       unsigned short distance,
 	       const Move last_move)
 {
+  CountChildLock cclock(record, table);
   const Player A = P;
 #ifndef NDEBUG
   const Player O = PlayerTraits<P>::opponent;
@@ -296,6 +320,7 @@ defenseForProof(NtesukiRecord* record,
 		unsigned short distance,
 		const Move last_move)
 {
+  CountChildLock cclock(record, table);
   const Player A = PlayerTraits<P>::opponent;
   const Player O = PlayerTraits<P>::opponent;
 
@@ -388,7 +413,7 @@ defenseForProof(NtesukiRecord* record,
     result = ProofDisproof::NoEscape();
     TRY_DFPN;
     record->setResult<A>(pass_left, result,
-				NtesukiMove::INVALID(), false);
+			 NtesukiMove::INVALID(), false);
     
     CATCH_DFPN;
     RETURN;
@@ -474,7 +499,7 @@ defenseForProof(NtesukiRecord* record,
   {
     TRY_DFPN;
     record->setResult<A>(pass_left, result,
-				NtesukiMove::INVALID(), true);
+			 NtesukiMove::INVALID(), true);
     CATCH_DFPN;
   }
   RETURN;

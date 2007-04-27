@@ -202,7 +202,7 @@ namespace osl
       {
 	/* テーブルを調べ，あったら move に登録しておく
 	 */
-	//関係ないところから持ってきた move だと record にない piece を drop する可能性が
+	/* 関係ないところから持ってきた move だと record にない piece を drop する可能性が */
 	if (move.isNormal() && move.isDrop())
 	{
 	  const Ptype drop_type = unpromote(move.getMove().ptype());
@@ -217,7 +217,7 @@ namespace osl
 
       unsigned int size() const
       {
-	return table->numEntry;//not size()
+	return table->numEntry;/* not size() */
       }
 
       unsigned int capacity() const
