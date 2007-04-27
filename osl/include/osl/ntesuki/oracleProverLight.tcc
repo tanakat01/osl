@@ -113,7 +113,8 @@ attack(const NtesukiRecord* record_orig,
   ntesuki_assert(P == state.getTurn());
 
   if (!record_orig ||
-      record_orig->getValue<attacker>(pass_left).isCheckmateSuccess())
+      !record_orig->getValue<attacker>(pass_left)
+      .isCheckmateSuccess())
   {
     return false;
   }
@@ -267,8 +268,7 @@ startFromAttack(NtesukiRecord* record,
 		const unsigned int pass_left)
 {
   const Player attacker = P;
-  ntesuki_assert(record);
-  ntesuki_assert(record_orig);
+  if (!record || !record_orig) return false;
   
   if (!record->getPieceStand<attacker>().isSuperiorOrEqualTo
       (record_orig->getPDPieces<attacker>(pass_left)))
@@ -305,10 +305,10 @@ startFromDefense(NtesukiRecord* record,
 		 const unsigned int pass_left)
 {
   const Player attacker = PlayerTraits<P>::opponent;
-  ntesuki_assert(record);
-  ntesuki_assert(record_orig);
+  if (!record || !record_orig) return false;
 
-  if (!record->getPieceStand<attacker>().isSuperiorOrEqualTo(record_orig->getPDPieces<attacker>(pass_left)))
+  if (!record->getPieceStand<attacker>().isSuperiorOrEqualTo
+      (record_orig->getPDPieces<attacker>(pass_left)))
   {
     return false;
   }
