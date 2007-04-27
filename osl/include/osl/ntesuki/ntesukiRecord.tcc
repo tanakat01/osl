@@ -397,15 +397,19 @@ calcProofPiecesAnd(int pass_left)
   {
     const NtesukiMove& move = *move_it;
     const NtesukiRecord* record_child = table->findWithMove(this, move);
-
     if (!record_child)
     {
-      ntesuki_assert(move.isCheck() ||
-		     (0 == pass_left &&
-		      (!move.isCheck() || move.isNoPromote())));
-      continue;
+      if (move.isCheck() ||
+	  (0 == pass_left &&
+	   (!move.isCheck() || move.isNoPromote())))
+      {
+	continue;
+      }
+      else
+      {
+	return piece_stand<P>();
+      }
     }
-    
     PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
     
     proof_pieces = proof_pieces.max(proof_pieces_child);
@@ -542,10 +546,18 @@ setDisproofPieces(int pass_left,
       const NtesukiRecord* record_child = table->findWithMove(this, *move_it);
       if (!record_child)
       {
-	ntesuki_assert(move_it->isPass() ||
-		       0 == pass_left &&
-		       (!move_it->isCheck() || move_it->isNoPromote()));
-	continue;
+	if (move_it->isPass() ||
+	    0 == pass_left &&
+	    (!move_it->isCheck() || move_it->isNoPromote()))
+	{
+	  continue;
+	}
+	else
+	{
+	  setPDPieces<P>(pass_left, piece_stand<O>());
+	  return;
+	}
+	
       }
 
       PieceStand disproof_pieces_child = record_child->getPDPieces<P>(pass_left);
@@ -617,7 +629,10 @@ setFinal(int pass_left,
 	 const NtesukiMove& m,
 	 const PieceStand* ps)
 {
-  if (r.isCheckmateSuccess()) final = true;
+  if (r.isCheckmateSuccess())
+  {
+    final = true;
+  }
   const Player O = PlayerTraits<P>::opponent;
 
   if (r.isCheckmateSuccess())

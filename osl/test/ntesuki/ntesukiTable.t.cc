@@ -43,18 +43,18 @@ public:
 
 void NtesukiTableTest::testCreation()
 {
-  NtesukiTable table(1,false);
+  NtesukiTable table(1, 0, false);
 }
 
 void NtesukiTableTest::testSize()
 {
-  NtesukiTable table(1,false);
+  NtesukiTable table(1,0, false);
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 }
 
 void NtesukiTableTest::testAllocate()
 {
-  NtesukiTable table(100,false);
+  NtesukiTable table(100,0, false);
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
@@ -65,7 +65,7 @@ void NtesukiTableTest::testAllocate()
 
 void NtesukiTableTest::testFind()
 {
-  NtesukiTable table(100,false);
+  NtesukiTable table(100,0, false);
   const HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
@@ -92,7 +92,7 @@ void NtesukiTableTest::testFind()
 
 void NtesukiTableTest::testAllocateWithMove()
 {
-  NtesukiTable table(100,false);
+  NtesukiTable table(100,0, false);
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
@@ -111,7 +111,7 @@ void NtesukiTableTest::testAllocateWithMove()
 
 void NtesukiTableTest::testErase()
 {
-  NtesukiTable table(10,false);
+  NtesukiTable table(10,0, false);
   const HashKey k;
 
   for (int i = 0; i < 100; ++i)
@@ -142,7 +142,7 @@ void generate_valid_moves(const NumEffectState& state,
 }
 void NtesukiTableTest::testGC()
 {
-  NtesukiTable table(100,false);
+  NtesukiTable table(100, 10, false);
   SimpleState sstate(HIRATE);
   NumEffectState state(sstate);
   HashKey key;
@@ -173,11 +173,6 @@ void NtesukiTableTest::testGC()
     ApplyMoveOfTurn::doMove(state, moves[j]);
 
     NtesukiRecord *record = table.allocate(key, PieceStand(), 0);
-    if (!record)
-    {
-      table.collectGarbage(10);
-      record = table.allocate(key, PieceStand(), 0);
-    }
 
     CPPUNIT_ASSERT(record);
     record->addChildCount(rand() % 1000);
@@ -191,7 +186,7 @@ void NtesukiTableTest::testGC()
 #if 0
 void NtesukiTableTest::testPass()
 {
-  NtesukiTable table(100,false);
+  NtesukiTable table(100, 0, false);
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
