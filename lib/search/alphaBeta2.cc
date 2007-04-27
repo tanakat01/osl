@@ -1651,11 +1651,12 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 
   // pawn drop foul?
   if (record.is_king_in_check) {
-    if (tried_moves == 0
-	&& lastMove().ptype() == PAWN && lastMove().isDrop()) {
-      return winByFoul(P);
+    if (tried_moves == 0) {
+      if (lastMove().ptype() == PAWN && lastMove().isDrop())
+	return winByFoul(P);
+      return winByCheckmate(alt(P));
     }
-    return winByCheckmate(alt(P));
+    goto finish;
   }
   
   // pass
@@ -1749,11 +1750,12 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 
   // pawn drop foul?
   if (record.is_king_in_check) {
-    if (tried_moves == 0
-	&& lastMove().ptype() == PAWN && lastMove().isDrop()) {
-      return winByFoul(P);
+    if (tried_moves == 0) {
+      if (lastMove().ptype() == PAWN && lastMove().isDrop()) 
+	return winByFoul(P);
+      return winByCheckmate(alt(P));
     }
-    return winByCheckmate(alt(P));
+    goto finish;
   }
   
   // pass
