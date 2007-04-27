@@ -112,8 +112,11 @@ attack(const NtesukiRecord* record_orig,
   const Player attacker = P;
   ntesuki_assert(P == state.getTurn());
 
-  ntesuki_assert(record_orig);
-  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  if (!record_orig ||
+      record_orig->getValue<attacker>(pass_left).isCheckmateSuccess())
+  {
+    return false;
+  }
   ntesuki_assert(record_orig->getBestMove<attacker>(pass_left).isValid());
 
   Move check_move;
@@ -192,8 +195,12 @@ defense(const NtesukiRecord* record_orig,
   const Player attacker = PlayerTraits<P>::opponent;
 
   ntesuki_assert(P == state.getTurn());
-  ntesuki_assert(record_orig);
-  ntesuki_assert(record_orig->getValue<attacker>(pass_left).isCheckmateSuccess());
+  if (!record_orig ||
+      !record_orig->getValue<attacker>(pass_left)
+      .isCheckmateSuccess())
+  {
+    return false;
+  }
 
   /* 攻撃側に王手がかかっていないか調べる */
   if (EffectUtil::isKingInCheck(attacker, state))

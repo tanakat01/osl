@@ -236,13 +236,10 @@ attackForProof(NtesukiRecord* record,
     result = ProofDisproof::NoCheckmate();
     RETURN;
   }
-  ntesuki_assert(record_child);
   const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
 							      best_move_orig);
   if (!record_child_orig)
   {
-    //FIXME!! why????
-    //ntesuki_assert (record_orig->isBySimulation());
     result = ProofDisproof::NoCheckmate();
     RETURN;
   }
@@ -306,7 +303,11 @@ defenseForProof(NtesukiRecord* record,
   ntesuki_assert(P == state.getTurn());
 
   ntesuki_assert(record);
-  ntesuki_assert(record_orig);
+  if (!record_orig)
+  {
+    result = ProofDisproof::NoCheckmate();
+    return;
+  }
 
   if (EffectUtil::isKingInCheck(O, state))
   {
@@ -326,7 +327,11 @@ defenseForProof(NtesukiRecord* record,
   }
 
   /* 元のシナリオが間違っている */
-  ntesuki_assert(record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
+  if (!record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess())
+  {
+    result = ProofDisproof::NoCheckmate();
+    return;
+  }
 
   if (record->isVisited())
   {
@@ -417,7 +422,6 @@ defenseForProof(NtesukiRecord* record,
       result = ProofDisproof::NoCheckmate();
       RETURN;
     }
-    ntesuki_assert(record_child);
 
     if(record_child->isVisited())
     {
@@ -458,7 +462,6 @@ defenseForProof(NtesukiRecord* record,
     {
       RETURN;
     }
-    ntesuki_assert(result.isCheckmateSuccess());
   }
 
   ntesuki_assert(result.isCheckmateSuccess());
@@ -492,9 +495,15 @@ startFromAttackProof(NtesukiRecord* record,
 
   const Player A = P;
   ntesuki_assert(record);
-  ntesuki_assert(record_orig);
+  if (!record_orig)
+  {
+    return false;
+  }
 
-  ntesuki_assert(record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
+  if (!record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess())
+  {
+    return false;
+  }
 
   if (!record->isDominatedByProofPieces<A>(record_orig, pass_left))
   {
@@ -532,7 +541,8 @@ startFromAttackProof(NtesukiRecord* record,
   {
     ++proof_success_count;
     ++light_proof_success_count;
-    ntesuki_assert(record->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
+    ntesuki_assert(record->getValueWithPath<A>(pass_left, path)
+		   .isCheckmateSuccess());
     return true;
   }
   else if (record->getValueWithPath<A>(pass_left, path).isCheckmateFail())
@@ -542,7 +552,6 @@ startFromAttackProof(NtesukiRecord* record,
   }
   CATCH_DFPN;
 #endif
-
   TRY_DFPN;
   attackForProof<P>(record, record_orig, pass_left, distance, last_move);
   CATCH_DFPN;
@@ -568,8 +577,12 @@ startFromDefenseProof(NtesukiRecord* record,
 
   const Player A = PlayerTraits<P>::opponent;
   ntesuki_assert(record);
-  ntesuki_assert(record_orig);
-  ntesuki_assert(record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
+  if (!record_orig ||
+      !record_orig->getValueWithPath<A>(pass_left, path).
+      isCheckmateSuccess())
+  {
+    return false;
+  }
 
   if (!record->isDominatedByProofPieces<A>(record_orig, pass_left))
   {
@@ -603,7 +616,8 @@ startFromDefenseProof(NtesukiRecord* record,
   {
     ++proof_success_count;
     ++light_proof_success_count;
-    ntesuki_assert(record->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
+    ntesuki_assert(record->getValueWithPath<A>(pass_left, path).
+		   isCheckmateSuccess());
     return true;
   }
   else if (record->getValueWithPath<A>(pass_left, path).isCheckmateFail())

@@ -47,8 +47,14 @@ namespace osl
       class Table : public ntesuki_hash_map
       {
       public:
-	unsigned int capacity, numEntry, numCacheHit, numRecordAfterFull;
-	Table(unsigned int capacity);
+	unsigned int capacity, default_gc_size;
+	bool verbose, no_gc, gc_request;
+	unsigned int numEntry, numCacheHit, numRecordAfterFull;
+	NtesukiRecord *root;
+
+	Table(unsigned int capacity,
+	      unsigned int default_gc_size,
+	      bool verbose);
 
 	~Table();
 
@@ -86,7 +92,7 @@ namespace osl
 
     private:
       boost::scoped_ptr<Table> table;
-      bool verbose,;
+      bool verbose;
 
     public:
       typedef NtesukiRecord record_t;
@@ -106,6 +112,7 @@ namespace osl
        * @param capacity 表に保持する最大局面
        */
       NtesukiTable(unsigned int capacity,
+		   unsigned int default_gc_size=0,
 		   bool verbose=false);
       ~NtesukiTable();
 
@@ -128,11 +135,12 @@ namespace osl
        * テーブルの大きさを増やして良いのなら，
        * 新しい要素を allocate する.
        */
-      NtesukiRecord *allocate(const HashKey& key,
+      NtesukiRecord *allocateRoot(const HashKey& key,
 			      const PieceStand& white_stand,
 			      signed short distance)
       {
-	return table->allocate(key, white_stand, distance);
+	table->root = table->allocate(key, white_stand, distance);
+	return table->root;
       }
 
       NtesukiRecord *allocateWithMove(const NtesukiRecord* record,
@@ -215,6 +223,21 @@ namespace osl
       unsigned int capacity() const
       {
 	return table->capacity;
+      }
+
+      void lockGC()
+      {
+	table->no_gc = true;
+      }
+
+      void unlockGC()
+      {
+	table->no_gc = false;
+	if (table->gc_request)
+	{
+	  table->collectGarbage(table->default_gc_size);
+	  table->gc_request = false;
+	}
       }
 
       bool isVerbose() const;
