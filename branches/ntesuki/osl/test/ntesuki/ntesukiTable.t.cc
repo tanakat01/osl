@@ -58,7 +58,7 @@ void NtesukiTableTest::testAllocate()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+  NtesukiRecord *record = table.allocateRoot(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 }
@@ -69,7 +69,7 @@ void NtesukiTableTest::testFind()
   const HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+  NtesukiRecord *record = table.allocateRoot(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
 
   NtesukiRecord *newrecord = table.find(k);
@@ -77,7 +77,7 @@ void NtesukiTableTest::testFind()
   CPPUNIT_ASSERT_EQUAL(record, newrecord);
 
   const HashKey kb = k.newHashWithMove(Move::PASS(BLACK));
-  NtesukiRecord *brecord = table.allocate(kb, PieceStand(), 0);
+  NtesukiRecord *brecord = table.allocateRoot(kb, PieceStand(), 0);
   CPPUNIT_ASSERT(brecord);
   CPPUNIT_ASSERT(record != brecord);
   CPPUNIT_ASSERT(newrecord != brecord);
@@ -96,7 +96,7 @@ void NtesukiTableTest::testAllocateWithMove()
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
-  NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+  NtesukiRecord *record = table.allocateRoot(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 
@@ -117,7 +117,7 @@ void NtesukiTableTest::testErase()
   for (int i = 0; i < 100; ++i)
   {
     CPPUNIT_ASSERT_EQUAL(0u, table.size());
-    NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+    NtesukiRecord *record = table.allocateRoot(k, PieceStand(), 0);
     CPPUNIT_ASSERT(record);
     CPPUNIT_ASSERT_EQUAL(1u, table.size());
 
@@ -172,7 +172,7 @@ void NtesukiTableTest::testGC()
     key = new_key;
     ApplyMoveOfTurn::doMove(state, moves[j]);
 
-    NtesukiRecord *record = table.allocate(key, PieceStand(), 0);
+    NtesukiRecord *record = table.allocateRoot(key, PieceStand(), 0);
 
     CPPUNIT_ASSERT(record);
     record->addChildCount(rand() % 1000);
@@ -190,7 +190,7 @@ void NtesukiTableTest::testPass()
   const HashKey k;
 
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
-  NtesukiRecord *record = table.allocate(k, PieceStand(), 0);
+  NtesukiRecord *record = table.allocateRoot(k, PieceStand(), 0);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 

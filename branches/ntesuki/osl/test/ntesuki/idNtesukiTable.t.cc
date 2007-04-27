@@ -39,7 +39,7 @@ void IdNtesukiTableTest::testAllocate()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  IdNtesukiRecord *record = table.allocate(k);
+  IdNtesukiRecord *record = table.allocateRoot(k);
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT_EQUAL(1u, table.size());
 }
@@ -50,7 +50,7 @@ void IdNtesukiTableTest::testFind()
   HashKey k;
   CPPUNIT_ASSERT_EQUAL(0u, table.size());
 
-  IdNtesukiRecord *record = table.allocate(k);
+  IdNtesukiRecord *record = table.allocateRoot(k);
 
   IdNtesukiRecord *newrecord = table.find(k);
   CPPUNIT_ASSERT_EQUAL(record, newrecord);
