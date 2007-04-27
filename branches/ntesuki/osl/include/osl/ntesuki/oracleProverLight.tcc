@@ -123,8 +123,7 @@ attack(const NtesukiRecord* record_orig,
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
 
-  if (NtesukiRecord::fixed_search_depth &&
-      !EffectUtil::isKingInCheck(P, state) &&
+  if (!EffectUtil::isKingInCheck(P, state) &&
       fixed_searcher.hasCheckmateMove<P>(NtesukiRecord::fixed_search_depth,
 					 check_move).isCheckmateSuccess())
   {

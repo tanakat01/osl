@@ -25,6 +25,7 @@ namespace osl
       PathEncoding path;
       table_t& table;
       NtesukiRecord::ISScheme isscheme;
+      int fixed_search_depth;
 
       template<class Searcher, Player P> class AttackHelper;
       template<class Searcher, Player P> class DefenseHelper;

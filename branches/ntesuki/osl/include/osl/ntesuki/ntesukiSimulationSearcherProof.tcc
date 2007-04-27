@@ -19,8 +19,6 @@
 using namespace osl;
 using namespace osl::ntesuki;
 
-#define USE_LIGHT
-
 #ifndef RETURN
 #ifndef NDEBUG
 #define RETURN \
@@ -559,7 +557,6 @@ startFromAttackProof(NtesukiRecord* record,
 
   ++proof_count;
 
-#ifdef USE_LIGHT
   TRY_DFPN;
   OracleProverLight light(state, mg, path, table,isscheme);
   if (light.startFromAttack<P>(record, record_orig, pass_left))
@@ -576,11 +573,10 @@ startFromAttackProof(NtesukiRecord* record,
     return false;
   }
   CATCH_DFPN;
-#endif
+
   TRY_DFPN;
   attackForProof<P>(record, record_orig, pass_left, distance, last_move);
   CATCH_DFPN;
-
   if (result.isCheckmateSuccess())
   {
     ++proof_success_count;
@@ -634,7 +630,6 @@ startFromDefenseProof(NtesukiRecord* record,
 
   ++proof_count;
 
-#ifdef USE_LIGHT
   OracleProverLight light(state, mg, path, table, isscheme);
   TRY_DFPN;
   if (light.startFromDefense<P>(record, record_orig, pass_left))
@@ -651,7 +646,6 @@ startFromDefenseProof(NtesukiRecord* record,
     return false;
   }
   CATCH_DFPN;
-#endif
 
   TRY_DFPN;
   defenseForProof<P>(record, record_orig, pass_left, distance, last_move);
