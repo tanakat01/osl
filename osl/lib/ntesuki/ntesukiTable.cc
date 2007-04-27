@@ -81,10 +81,6 @@ void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(int gc_size)
 {
-  static int gc_count = 0;
-  return;
-  if (gc_count++ == 0) return;
-
   const unsigned int garbage_size = numEntry - gc_size;
   if (verbose)
   {
