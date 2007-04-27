@@ -481,15 +481,30 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
 
   // gather all moves
-  // TODO: clean up losing moves
   MoveLogProbVector moves;
   MoveGenerator& generator = generators[curDepth()];
   const MoveLogProb last_best_move = record->bestMove().moveLogProb();
-  record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
-  generator.init(curLimit(), record, state(), last_best_move.getMove());
-  if (last_best_move.getMove().isNormal())
-    moves.push_back(last_best_move);
-  generator.generateAll<P>(*this, moves);
+  {
+    MoveLogProbVector raw_moves;
+    record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
+    generator.init(curLimit(), record, state(), last_best_move.getMove());
+    if (last_best_move.getMove().isNormal())
+      raw_moves.push_back(last_best_move);
+    generator.generateAll<P>(*this, raw_moves);
+    // TODO: clean up losing moves
+
+    for (size_t i=0; i<raw_moves.size(); ++i) {
+      const HashKey key = currentHash().newHashWithMove(raw_moves[i].getMove());
+      const SimpleHashRecord *record = table->find(key);
+      if (record) {
+	if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)
+	    && isWinValue(alt(P), record->lowerBound()))
+	  continue;
+      }
+      moves.push_back(raw_moves[i]);
+    }
+  }
+
   if (moves.size() == 1) {
     best_move = moves[0];
     return (window.alpha(P)+window.beta(P))/2;	// XXX
@@ -1004,16 +1019,16 @@ tryCheckmate(SimpleHashRecord *record, Move& checkmate_move)
       else if (/* record_memorize &&*/ (depth == 3))
 	checkmate_limit = 200;
     }
-    else if (((root_limit - curLimit()) <= 600) || (depth <= 5))
+    else if (((root_limit - curLimit()) <= 500) || (depth <= 5))
     {
       assert(static_cast<unsigned int>(curLimit()) < 4096);
-      checkmate_limit = checkmate::limitToCheckCount(curLimit());
+      checkmate_limit = checkmate::limitToCheckCount(std::max(0,curLimit()-200));
     }
     const SimpleHashRecord *parent = lastRecord(1);
     if (record->threatmate().mayHaveCheckmate(alt(P))
 	|| (parent && parent->threatmate().maybeThreatmate(alt(P))))
       checkmate_limit += std::max(100, checkmate_limit);
-    if (root_limit < 600)
+    if (root_limit < 800)
       checkmate_limit /= 2;
   }
   if (true /*record_memorize*/)
@@ -1531,7 +1546,7 @@ quiesce(Window w)
   const int previous_node_count = nodeCount();
 
   int result = // eval.value();
-    quiesce<P>(w, qdepth, best_move);
+    quiesceRoot<P>(w, qdepth, best_move, record->threatmate());
   
   const size_t qnode = nodeCount() - previous_node_count;
   recorder.addQuiescenceCount(qnode);
@@ -1546,26 +1561,26 @@ struct osl::search::AlphaBeta2::NextQMove
   Window window;
   const int depth;
   int *result;
-  NextQMove(AlphaBeta2 *s, Window w, int d, int *r)
-    : searcher(s), window(w), depth(d), result(r) {
+  DualThreatmateState threatmate;
+  NextQMove(AlphaBeta2 *s, Window w, int d, int *r,
+	    DualThreatmateState t)
+    : searcher(s), window(w), depth(d), result(r), threatmate(t) {
   }
   void operator()(Position /*last_to*/) {
-    Move best_move;
     *result = 
-      searcher->quiesce<P>(window, depth, best_move);
-    assert(best_move.isInvalid() || best_move.player() == P);
+      searcher->quiesce<P>(window, depth, threatmate);
   }
 };
 
 template <osl::Player P>
 bool osl::search::AlphaBeta2::
-quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_value)
+quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_value, 
+		const DualThreatmateState& threatmate)
 {
   // TODO: futility margin
-
   int result;
   typedef NextQMove<PlayerTraits<P>::opponent> next_t;
-  next_t helper(this, w, depth_left, &result);
+  next_t helper(this, w, depth_left, &result, threatmate);
 
   const HashKey new_hash = currentHash().newHashWithMove(move);
   const eval_t old_eval = eval;
@@ -1588,7 +1603,74 @@ quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_
 
 template <osl::Player P>
 int osl::search::AlphaBeta2::
-quiesce(Window w, int depth_left, Move& best_move)
+quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threatmate)
+{
+  assert(! EffectUtil::isKingInCheck(alt(P), state()));
+  ++node_count;
+
+  SimpleHashRecord& record = *lastRecord();
+  assert(record.is_king_in_check == EffectUtil::isKingInCheck(P, state()));
+  assert(depth_left > 0);
+
+  int best_value = minusInfty(P);
+  MoveGenerator& generator = generators[curDepth()];
+  generator.init(200, &record, state(), 
+		 best_move, true);
+  int tried_moves = 0, tried_pass = 0;
+  // previous ºÇÁ±¼ê¤ò»î¤¹
+  if (best_move.isNormal()) {
+    ++tried_moves;
+    if (quiesceWithMove<P>(best_move, w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  }
+
+  // fake stand pat
+  if (! record.is_king_in_check 
+      && ! threatmate.maybeThreatmate(P)
+      && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
+    ++tried_moves, ++tried_pass;
+    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  } else if (threatmate.maybeThreatmate(P)) {
+    const int value = eval.value() + threatmatePenalty(P);
+    best_value = EvalTraits<P>::max(best_value, value);
+    if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
+      goto finish;
+  }
+
+  // captures or king escape
+  for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
+       m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
+    ++tried_moves;
+    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  } 
+
+  // pawn drop foul?
+  if (record.is_king_in_check) {
+    if (tried_moves == 0
+	&& lastMove().ptype() == PAWN && lastMove().isDrop()) {
+      return winByFoul(P);
+    }
+    return winByCheckmate(alt(P));
+  }
+  
+  // pass
+  if (! tried_pass) {
+    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  }
+finish:
+  return best_value;
+}
+
+template <osl::Player P>
+int osl::search::AlphaBeta2::
+quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 {
   if (EffectUtil::isKingInCheck(alt(P), state())) {
     return this->minusInfty(alt(P));
@@ -1599,46 +1681,85 @@ quiesce(Window w, int depth_left, Move& best_move)
   SimpleHashRecord record;
   record.is_king_in_check = EffectUtil::isKingInCheck(P, state());
 
-  if (depth_left <= 0) {
-    if (! record.is_king_in_check)
-      return eval.value();
-    if (lastMove().capturePtype() != PTYPE_EMPTY)
-      depth_left+=2;
-  }
-
-  // TODO: ÀÅ»ßÃµº÷¤ÎµÍ¾­´ý
-  // TODO: threatmate and simulation
-
-  using namespace move_classifier;
+  DualThreatmateState threatmate;
+  threatmate.update(P, &parent_threatmate, record.is_king_in_check);
 
   int best_value = minusInfty(P);
-  MoveGenerator& generator = generators[curDepth()];
-  int tried_moves = 0;
-  // previous ºÇÁ±¼ê¤ò»î¤¹
-  generator.init(200, &record, state(), 
-		 best_move, true);
-  if (best_move.isNormal()) {
-    ++tried_moves;
-    if (quiesceWithMove<P>(best_move, w, depth_left-1, best_move, best_value))
-      goto finish;
+  if (threatmate.maybeThreatmate(P)) {
+    best_value = eval.value() + threatmatePenalty(P);
+    if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
+      return best_value;
   }
+
+  // TODO: ¶Ì¤Î²ó¤ê¤Îtakeback±äÄ¹
+  if (depth_left <= 0) {
+    if (record.is_king_in_check) {
+      if (lastMove().capturePtype() != PTYPE_EMPTY)
+	depth_left +=2;
+      else
+	depth_left = 0;
+    }
+    else if (threatmate.maybeThreatmate(P)) {
+      if (threatmate.mayHaveCheckmate(alt(P))) {
+	Move checkmate_move;
+	bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
+	if (win)
+	  return winByCheckmate(P);
+      }
+      return best_value;
+    }
+    else {
+      if (threatmate.mayHaveCheckmate(alt(P))
+	  || ImmediateCheckmate::hasCheckmateMove<P>(state()))
+	return eval.value() + threatmatePenalty(alt(P));
+      if (ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>(state()))
+	return eval.value() + threatmatePenalty(P);
+      return eval.value();
+    }
+  }
+
+  if (! record.is_king_in_check) {
+    if (ImmediateCheckmate::hasCheckmateMove<P>(state())) {
+      return winByCheckmate(P);
+    }
+  }
+  MoveGenerator& generator = generators[curDepth()];
+  generator.init(200, &record, state(), 
+		 Move(), true);
+  int tried_moves = 0, tried_pass = 0;
+  Move best_move;
+  // fake stand pat
+  if (! record.is_king_in_check 
+      && ! threatmate.maybeThreatmate(P)
+      && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
+    ++tried_moves, ++tried_pass;
+    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  } 
+
   // captures or king escape
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
        m.validMove(); m = generator.nextTacticalMove<P>(*this)) {
     ++tried_moves;
-    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value))
+    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+			   threatmate))
       goto finish;
   } 
-  // pawn drop foul?
-  if (record.is_king_in_check && tried_moves == 0
-      && lastMove().ptype() == PAWN && lastMove().isDrop()) {
-    return winByFoul(P);
-  }
 
+  // pawn drop foul?
+  if (record.is_king_in_check) {
+    if (tried_moves == 0
+	&& lastMove().ptype() == PAWN && lastMove().isDrop()) {
+      return winByFoul(P);
+    }
+    return winByCheckmate(alt(P));
+  }
+  
   // pass
-  if (! record.is_king_in_check) {
-    ++tried_moves;
-    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value))
+  if (! tried_pass) {
+    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
+			   threatmate))
       goto finish;
   }
 finish:

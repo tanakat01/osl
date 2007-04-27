@@ -204,9 +204,10 @@ namespace osl
       void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
 			    MoveLogProb&, int&);
 
-      template <Player P> int quiesce(Window, int depth_left, Move& best_move);
+      template <Player P> int quiesceRoot(Window, int depth_left, Move& best_move, DualThreatmateState);
+      template <Player P> int quiesce(Window, int depth_left, DualThreatmateState);
       template <Player P>
-      bool quiesceWithMove(Move, Window, int, Move&, int&);
+      bool quiesceWithMove(Move, Window, int, Move&, int&, const DualThreatmateState&);
     public:
       // only for test
       template <Player P>

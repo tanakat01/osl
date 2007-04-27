@@ -449,10 +449,17 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
       }
     }
   }
-  // pin
+  // pin, add effect
+  const Position my_king = state.getKingPosition<P>();
+  const Position op_king = state.getKingPosition<O>();
   src.clear();
   if (! in_quiesce) {
     move_generator::AttackToPinned<P>::generate(state, store);
+    if (last_move.isNormal() 
+	&& (last_move.ptype() != KING)
+	&& king8(state, last_move, my_king, op_king))
+      move_generator::AddEffect<P,false>::generate(state, last_to, store);
+
     for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
       // 取る手，成る手は重複
       if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
@@ -492,13 +499,14 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
 #endif
 
     int base_prob = 200;
-    if (move_classifier::Check<P>::isMember
-	(state, m.ptype(), m.from(), m.to()))
+    if (move_classifier::Check<P>::isMember(state, m.ptype(), m.from(), m.to())
+	|| (m.capturePtype() != PTYPE_EMPTY 
+	    && Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(), op_king)))
       base_prob = 50;
     else if (good_moves[i].getLogProb() >= eval::PtypeEvalTraits<SILVER>::val*2)
       base_prob = 100;
     if (marker.registerIfNew(state, m))
-      moves.push_back(MoveLogProb(m, std::max(10,base_prob)));
+      moves.push_back(MoveLogProb(m, base_prob));
   }
 }
 
@@ -690,17 +698,25 @@ MoveGenerator::see(const NumEffectState& state, Move m)
   return PieceEval::computeDiffAfterMoveForRP(state, m);
 }
 
-int osl::search::
-MoveGenerator::distancePenalty(const NumEffectState& state, Move m, Position my_king, Position op_king)
+bool osl::search::
+MoveGenerator::king8(const NumEffectState& state, Move m, Position my_king, Position op_king)
 {
   if (Neighboring8::isNeighboring8(m.to(), my_king)
       || Neighboring8::isNeighboring8(m.to(), op_king)
       || (! m.isDrop()
 	  && (Neighboring8::isNeighboring8(m.from(), my_king)
 	      || Neighboring8::isNeighboring8(m.from(), op_king))))
-    return 0;
+    return true;
   if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(), my_king)
       || Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(), op_king))
+    return true;
+  return false;
+}
+
+int osl::search::
+MoveGenerator::distancePenalty(const NumEffectState& state, Move m, Position my_king, Position op_king)
+{
+  if (king8(state, m, my_king, op_king))
     return 0;
   // consider neighboring25?
   const int x = m.to().x();
@@ -768,7 +784,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
       count += 100;		// TODO: 取れらないaddEffect
     // redundant drops
     if (p->isDrop()) {
-      count += distancePenalty(state, *p, my_king, op_king);
+      count -= distancePenalty(state, *p, my_king, op_king);
       if (isMajorBasic(p->ptype())) {
 	if (! p->to().template canPromote<P>())
 	  count -= 200;
@@ -785,8 +801,11 @@ MoveGenerator::generateAll(const SearchState2& sstate)
       }
     } else {
       // move
+      count -= distancePenalty(state, *p, my_king, op_king)/2;
       if (p->ptype() == GOLD || p->ptype() == SILVER || p->ptype() == KING)
 	count += 50;
+      if (isMajor(p->ptype()))
+	count += 60;
       if (major_piece_effect)
 	count += 100;
     }
