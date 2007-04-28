@@ -1,6 +1,7 @@
 /* ntesukiTable.cc
  */
 #include "osl/ntesuki/ntesukiTable.h"
+#include "osl/ntesuki/ntesukiTable.tcc"
 #include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/ntesuki/ntesukiSearcher.h"
 #include "osl/state/numEffectState.h"
@@ -9,6 +10,10 @@
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
 #include <queue>
+#include <set>
+
+int osl::ntesuki::NtesukiTable::Table::
+largeGCCount = 0;
 
 osl::ntesuki::NtesukiTable::Table::
 Table(unsigned int c,
@@ -77,10 +82,93 @@ struct CompareChildSize
   }
 };
 
+struct RecordPrinter
+{
+  osl::state::NumEffectState &state;
+  osl::ntesuki::NtesukiTable::Table &table;
+  std::vector<osl::ntesuki::NtesukiRecord*> records;
+  std::set<HashKey> read_keys;
+  int depth, pass_count, pass_depth;
+
+  RecordPrinter(osl::state::NumEffectState &s,
+		osl::ntesuki::NtesukiTable::Table &t,
+		osl::ntesuki::NtesukiRecord *r)
+    : state(s), table(t),
+      depth(0), pass_count(0)
+  {
+    std::cerr << state;
+  }
+
+  void enter(osl::ntesuki::NtesukiRecord *r)
+  {
+    read_keys.insert(r->key);
+    records.push_back(r);
+    ++depth;
+  }
+  void exit()
+  {
+    read_keys.erase(records.back()->key);
+    records.pop_back();
+    if (pass_depth) pass_count--;
+    --depth;
+  }
+  bool withChildMove(const osl::ntesuki::NtesukiMove& move,
+		     osl::ntesuki::NtesukiRecord *child)
+  {
+    if (move.isPass())
+    {
+      if (pass_count) return false;
+      pass_count++;
+      pass_depth = depth;
+    }
+
+    for (int i = 0; i < depth - 1; i++)
+      std::cerr << "|";
+    if (read_keys.find(child->key) != read_keys.end())
+    {
+      std::cerr << "-" << move.getMove();
+      std::cerr << "(loop)\n";
+      return false;
+    }
+    std::cerr << "+" << move.getMove() << "\t"
+	      << child->getChildCount() << "\n";
+    return true;
+  }
+
+  void noChildMove(const osl::ntesuki::NtesukiMove& move)
+  {
+  }
+
+  bool operator()(const osl::ntesuki::NtesukiMove& lhs,
+		  const osl::ntesuki::NtesukiMove& rhs)
+  {
+    osl::ntesuki::NtesukiRecord *record = records.back();
+    ntesuki_assert(record);
+    NtesukiRecord *lchild = table.find(record->key.newHashWithMove(lhs.getMove()));
+    if (!lchild) return false;
+    NtesukiRecord *rchild = table.find(record->key.newHashWithMove(rhs.getMove()));
+    if (!rchild) return true;
+    return lchild->getChildCount() > rchild->getChildCount();
+  }
+};
+
 void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(int gc_size)
 {
+  static int gc_count = 0;
+  ++gc_count;
+  if (largeGCCount >= 0 && 
+      gc_count > largeGCCount)
+  {
+    if (verbose)
+    {
+      std::cerr << "\ntoo many GCs, failing\n\n";
+      forEachRecordFromRoot<RecordPrinter>();//DEBUG
+    }
+    throw TableFull();
+    return;
+  }
   const unsigned int garbage_size = numEntry - gc_size;
   if (verbose)
   {

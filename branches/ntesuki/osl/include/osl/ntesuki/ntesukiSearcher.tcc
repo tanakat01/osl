@@ -1699,7 +1699,8 @@ search()
   const Player D = PlayerTraits<A>::opponent;
   const HashKey key = HashKey::calcHash(state);  
 
-  NtesukiRecord *record = table.allocateRoot(key, PieceStand(WHITE, state), 0);
+  NtesukiRecord *record = table.allocateRoot(key, PieceStand(WHITE, state),
+					     0, &state);
   ntesuki_assert(record);
   passLimit = max_pass - 1;
 

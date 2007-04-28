@@ -310,6 +310,7 @@ namespace osl
       os << "player:\t"  << record.key.turn() << "\n"
 	 << "visited:\t"  << record.isVisited() << "\n"
 	 << "distance:\t"  << record.distance << "\n"
+	 << "subtree:\t" << record.getChildCount() << "\n"
 	 << record.key << "\nBS"
 	 << record.black_stand << "\nWS"
 	 << record.white_stand << "\n";
