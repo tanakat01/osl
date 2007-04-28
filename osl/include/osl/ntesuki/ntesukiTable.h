@@ -27,11 +27,22 @@ namespace osl
   namespace ntesuki
   {
     /**
-     * An exception to throw when the table is full.
+     * An exception thrown when the table is full.
      */
     struct TableFull : std::runtime_error
     {
       TableFull() : std::runtime_error("table full")
+      {
+      }
+    };
+
+    /**
+     * An exception thrown when forEcachRecordFromRoot is called
+     * althogh the root state is not set.
+     */
+    struct RootStateNotSet : std::runtime_error
+    {
+      RootStateNotSet () : std::runtime_error("root node not set")
       {
       }
     };
@@ -51,6 +62,8 @@ namespace osl
 	bool verbose, no_gc, gc_request;
 	unsigned int numEntry, numCacheHit, numRecordAfterFull;
 	NtesukiRecord *root;
+	boost::scoped_ptr<NumEffectState> rootState;
+	static int largeGCCount;
 
 	Table(unsigned int capacity,
 	      unsigned int default_gc_size,
@@ -81,6 +94,15 @@ namespace osl
 	 * 表に登録された要素を削除する.
 	 */
 	void erase(const HashKey& key);
+
+	/**
+	 * テーブルに登録された各 record を F で処理する.
+	 */
+	template <class F> void forEachRecord();
+	template <class F> void forEachRecordFrom(F&,
+						  NumEffectState&,
+						  NtesukiRecord *);
+	template <class F> void forEachRecordFromRoot();
 
 	/**
 	 * Collect garbage, until the size of the table reduces to
@@ -136,10 +158,15 @@ namespace osl
        * 新しい要素を allocate する.
        */
       NtesukiRecord *allocateRoot(const HashKey& key,
-			      const PieceStand& white_stand,
-			      signed short distance)
+				  const PieceStand& white_stand,
+				  signed short distance,
+				  const NumEffectState* root_state = NULL)
       {
 	table->root = table->allocate(key, white_stand, distance);
+	if (root_state)
+	{
+	  table->rootState.reset(new NumEffectState(*root_state));
+	}
 	return table->root;
       }
 
@@ -201,12 +228,15 @@ namespace osl
 				  const NtesukiMove& move)
       {
 	/* テーブルを調べ，あったら move に登録しておく
+	 *
+	 * (関係ないところから持ってきた move だと
+	 *  record にない piece を drop する可能性が)
 	 */
-	/* 関係ないところから持ってきた move だと record にない piece を drop する可能性が */
 	if (move.isNormal() && move.isDrop())
 	{
 	  const Ptype drop_type = unpromote(move.getMove().ptype());
-	  const PieceStand ps = record->getPieceStandSlow(move.getMove().player());
+	  const PieceStand ps = record->getPieceStandSlow(move.getMove()
+							  .player());
 	  if (ps.get(drop_type) == 0)
 	  {
 	    return NULL;
@@ -215,6 +245,25 @@ namespace osl
 	return table->find(record->key.newHashWithMove(move.getMove()));
       }
 
+      /**
+       * テーブルに登録された各 record を F で処理する.
+       */
+      template <class F> void forEachRecord()
+      {
+	table->forEachRecord<F>();
+      }
+
+      /**
+       * テーブルを root node から順番に調べる.
+       */
+      template <class F> void forEachRecordFromRoot()
+      {
+	table->forEachRecordFromRoot<F>();
+      }
+
+      /**
+       * テーブルに登録された record の数.
+       */
       unsigned int size() const
       {
 	return table->numEntry;/* not size() */
