@@ -68,7 +68,7 @@ namespace osl
     private:
       /** ÀÅ»ßÃµº÷¤â´Þ¤á¤¿¥Î¡¼¥É¿ô */
       size_t node_count;
-      boost::scoped_array<MoveGenerator> generators;
+      FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
@@ -225,6 +225,9 @@ namespace osl
     private:
       void updateCheckmateCount();
       bool tryPass(SimpleHashRecord *record, Player P) const;
+      MoveGenerator& makeGenerator();
+      static MoveGenerator *alloc();
+      static void dealloc(MoveGenerator *);
 #ifdef OSL_SMP
     public:
       struct NodeProperty;

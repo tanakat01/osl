@@ -18,10 +18,15 @@
 #  include "osl/search/parallelSearch.h"
 #  include "osl/misc/atomicCounter.h"
 #endif
+#include <stdexcept>
 #include <iostream>
 #include <iomanip>
 
 #define search_assert(x, m) assert((x) || SearchState2::abort(m))
+
+const int leaf_limit = 200;
+const int split_min_limit = 400;
+const int split_limit = 32;
 
 // 実験用
 // splitするが同時に働くのは1 thread
@@ -39,12 +44,7 @@
 typedef osl::search::RealizationProbability Probabilities_t;
 
 #ifdef OSL_SMP
-namespace osl
-{
-  namespace search
-  {
-  }
-}
+static osl::AtomicCounter current_splits;
 
 struct osl::search::AlphaBeta2::NodeProperty
 {
@@ -113,7 +113,7 @@ public:
       return m;
     }
   }
-  void doAnotherJob(Worker *worker);
+  void doAnotherJob(SearchState2 *searcher, Worker *worker);
   void stopNowInLock() 
   {
     stopped = true;
@@ -135,10 +135,11 @@ public:
 };
 
 void osl::search::AlphaBeta2::
-Shared::doAnotherJob(Worker *worker) 
+Shared::doAnotherJob(SearchState2 *searcher, Worker *worker) 
 {
   DecActiveHelper dec_lock(parallelSearch);
   do {
+    searcher->testTimeOut();
     Job another_job;
     try {
       another_job=parallelSearch.getJobNonBlock(worker);
@@ -184,7 +185,7 @@ struct osl::search::AlphaBeta2::SearchJobCommon
 
 template <osl::Player Turn>
 class osl::search::AlphaBeta2::SearchJob 
-  : public JobContent, private SearchJobCommon<Turn>
+  : public JobContent, private SearchJobCommon<Turn>, boost::noncopyable
 {
 public:
   SearchJob(const AlphaBeta2& searcher,
@@ -193,11 +194,17 @@ public:
     : JobContent(shared->property.priority), 
       SearchJobCommon<Turn>(searcher, shared, id)
   {
+    current_splits.inc();
   }
   SearchJob(const SearchJob& src) 
     : JobContent(src.getPriority()),
       SearchJobCommon<Turn>(src)
   {
+    current_splits.inc();
+  }
+  ~SearchJob()
+  {
+    current_splits.dec();
   }
   void setIndex(size_t new_index) { index = new_index; }
   void operator()()
@@ -213,7 +220,8 @@ public:
     boost::shared_ptr<SearchJob<Turn> > next_split;
 #ifndef OSL_SMP_SPLIT1
     if (this->id == this->shared->numSplits()
-	&& (int)this->id+1 < parallelSearch.numCpus()) {
+	&& (int)this->id+1 < parallelSearch.numCpus()
+	&& current_splits.value() < split_limit) {
       // clone job!
       next_split = this->shared->template makeSplit<Turn>(this->shared);
     }
@@ -274,8 +282,7 @@ osl::search::AlphaBeta2::
 AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState2(s, c), AlphaBeta2Common(s), node_count(0),
-    generators(new MoveGenerator[MaxDepth])
+    SearchState2(s, c), AlphaBeta2Common(s), node_count(0)
 {
 #ifdef OSL_SMP
   checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
@@ -288,16 +295,75 @@ osl::search::AlphaBeta2::
 AlphaBeta2(const AlphaBeta2& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0), 
-    generators(new MoveGenerator[MaxDepth])
+    node_count(0)
 	  // TODO: share mpn?
 {
-  generators[curDepth()] = src.generators[curDepth()];
+  if ((int)src.generators.size() > curDepth())
+    makeGenerator() = *src.generators[curDepth()];
 }
 
 osl::search::AlphaBeta2::
 ~AlphaBeta2()
 {
+  for (size_t i=0; i<generators.size(); ++i)
+    dealloc(generators[i]);
+}
+
+namespace osl
+{
+  namespace search
+  {
+    namespace 
+    {
+      const size_t initial_size = 2048;
+      vector<MoveGenerator> global_generators(initial_size);
+      vector<size_t> global_generator_frees(initial_size);
+      struct Initializer
+      {
+	Initializer() 
+	{
+	  for (size_t i=0; i<initial_size; ++i) {
+	    global_generator_frees[i] = initial_size-i-1;	// 0 at the last
+	  }
+	}
+      } initializer;
+      LightMutex generator_mutex;
+    }
+  }
+}
+
+osl::search::MoveGenerator *
+osl::search::AlphaBeta2::alloc()
+{
+  LightMutex::scoped_lock lk(generator_mutex);
+  if (global_generator_frees.empty()) {
+    std::cerr << "generator exhausted\n";
+    throw std::bad_alloc();
+  }
+  size_t cur = global_generator_frees.back();
+  global_generator_frees.pop_back();
+  assert(cur < global_generators.size());
+  return &global_generators[cur];
+}
+
+void osl::search::AlphaBeta2::dealloc(MoveGenerator *p)
+{
+  if (p) {
+    LightMutex::scoped_lock lk(generator_mutex);
+    size_t index = p - &global_generators[0];
+    assert(index < global_generators.size());
+    global_generator_frees.push_back(index);
+  }
+}
+
+osl::search::MoveGenerator& osl::search::AlphaBeta2::makeGenerator()
+{
+  const size_t cur_depth = curDepth();
+  while (generators.size() <= cur_depth)
+    generators.push_back(0);
+  if (generators[cur_depth] == 0)
+    generators[cur_depth] = alloc();
+  return *generators[cur_depth];
 }
 
 /* ------------------------------------------------------------------------- */
@@ -328,6 +394,12 @@ computeBestMoveIteratively(int limit, const int step,
   double total_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
+
+#ifdef OSL_SMP
+  if (current_splits.value())
+    std::cerr << "split error " << current_splits.value() << "\a\n";
+  // assert(current_splits.value() == 0);
+#endif
 
   try
   {
@@ -482,7 +554,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 
   // gather all moves
   MoveLogProbVector moves;
-  MoveGenerator& generator = generators[curDepth()];
+  MoveGenerator& generator = makeGenerator();
   const MoveLogProb last_best_move = record->bestMove().moveLogProb();
   {
     MoveLogProbVector raw_moves;
@@ -620,6 +692,7 @@ template <osl::Player P>
 void osl::search::
 AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
 {
+  testTimeOut();
   if (shared.stopped)
     return;
   
@@ -669,12 +742,12 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   Worker *worker = parallelSearch.getWorker();
   try {
 #ifdef ONE_THREAD_PER_PROC
-    shared->doAnotherJob(worker);
+    shared->doAnotherJob(this, worker);
 #else
 # error "not supported"
 #endif
   }
-  catch (StopNow&) {
+  catch (...) {
     // timeout?
     std::cerr << "break worker root " << worker->threadId() << "\n";
   }
@@ -694,17 +767,9 @@ examineMovesRootPar(const boost::shared_ptr<Shared>& shared,
     try {
       testMoveRoot<P>(*shared, m);
     }
-    catch (StopNow& e) {
+    catch (...) {
       shared->stopped = true;
-      if (next_split.get()) {
-	Worker *worker=parallelSearch.getWorker();
-	if (worker->pop_back_job()) {
-	  shared->num_working.dec();
-	} else {
-          // stolen
-	  next_split->stopNow();
-	}
-      }
+      break;
     }
   }
   // cut or no more moves to search
@@ -729,6 +794,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 		 MoveLogProb& best_move, int& best_value)
 {
   for (;i<moves.size(); ++i) {
+    testTimeOut();
     const MoveLogProb& m = moves[i];
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
@@ -848,6 +914,11 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   if (move.isPass())
     pass_count.dec(P);
 
+  while ((int)generators.size() > curDepth()+1) {
+    dealloc(generators[generators.size()-1]);
+    generators.pop_back();
+  }
+    
   return result;
 }
 
@@ -896,7 +967,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // TODO: class に max_depth だけ持たせるべき
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   SimpleHashRecord *record 
-    = table->allocate(currentHash(), curLimit());
+    = table->allocate(currentHash(), curLimit() >= split_min_limit ? curLimit() : -100);
   const bool has_table_record = record;
   if (! record) {
     record_if_unavailable.reset(new SimpleHashRecord());
@@ -1080,13 +1151,11 @@ AlphaBeta2::tryPass(SimpleHashRecord *record, Player P) const
     && ! record->threatmate().maybeThreatmate(P);
 }
 
-const int leaf_limit = 200;
-
 template <osl::Player P>
 const osl::MoveLogProb osl::search::
 AlphaBeta2::nextMove()
 {
-  MoveGenerator& generator = generators[curDepth()];
+  MoveGenerator& generator = makeGenerator();
   SimpleHashRecord *record = lastRecord();
   switch (move_type[curDepth()]) {
   case HASH:
@@ -1289,8 +1358,10 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (curLimit() < leaf_limit)
     goto move_generation_failure;
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
-  if (curLimit() >= 800 || (curLimit() >= 400 && curDepth() < 2)
-      || (first_move_node >= 50000)) {
+  if (curLimit() >= split_min_limit
+      && (curLimit() >= 600 || (curLimit() >= 400 && curDepth() < 2)
+	  || (first_move_node >= 50000))
+      && current_splits.value() < split_limit) {
     if (examineMovesOther<P>(w, best_move, best_value, tried_moves)) {
       assert(best_move.validMove());
       assert(best_move.getMove().player() == P);
@@ -1450,15 +1521,17 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   try {
     // wait result here
 #ifdef ONE_THREAD_PER_PROC
-   shared->doAnotherJob(worker);
+   shared->doAnotherJob(this, worker);
 #else
 #  error "not supported"
 #endif
   }
-  catch (StopNow&) {
+  catch (...) {
     std::cerr << "break worker " << worker->threadId() << "\n";
   }
 #endif
+  testTimeOut();
+  
   LightMutex::scoped_lock lk(shared->mutex);
   best_value = shared->best_value;
   best_move = shared->best_move;
@@ -1613,7 +1686,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   assert(depth_left > 0);
 
   int best_value = minusInfty(P);
-  MoveGenerator& generator = generators[curDepth()];
+  MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, state(), 
 		 best_move, true);
   int tried_moves = 0, tried_pass = 0;
@@ -1724,7 +1797,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
       return winByCheckmate(P);
     }
   }
-  MoveGenerator& generator = generators[curDepth()];
+  MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, state(), 
 		 Move(), true);
   int tried_moves = 0, tried_pass = 0;
