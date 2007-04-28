@@ -115,6 +115,7 @@ namespace osl
        * 値によっては探索中止
        */
       volatile int stop_flag;
+      bool has_stop_alarm;
     public:
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();

@@ -88,7 +88,7 @@ MoveMarker::clear()
 bool osl::search::
 MoveMarker::registerIfNew(const NumEffectState& state, Move m)
 {
-  value_t& val = marker(m.to().index(), pieceIndex(state, m));
+  value_t& val = marker(toIndex(m), pieceIndex(state, m));
   if (val == cur)
     return false;
   val = cur;
@@ -98,7 +98,7 @@ MoveMarker::registerIfNew(const NumEffectState& state, Move m)
 bool osl::search::
 MoveMarker::registered(const NumEffectState& state, Move m) const
 {
-  return marker(m.to().index(), pieceIndex(state, m)) == cur;
+  return marker(toIndex(m), pieceIndex(state, m)) == cur;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -133,7 +133,7 @@ MoveGenerator::init(int l, SimpleHashRecord *r,
   max_see = cur_index = tried = 0;
 
   marker.clear();
-  if (! hash_move.isInvalid())
+  if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
   my_pins = effect_util::Pin::make(state, state.getTurn());
   in_quiesce = quiesce;

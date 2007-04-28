@@ -34,6 +34,7 @@ Alarm::set(int timeout, AlarmSwitch notify)
   LightMutex::scoped_lock lk(alarm_mutex);
   if (Alarm::notify)
   {
+    std::cerr << "Alarm reject " << notify.notify << " (" << Alarm::notify << ")" << "\n";
     *notify.notify = UNAVAILABLE;
     return false;
   }
@@ -55,7 +56,8 @@ Alarm::reset(AlarmSwitch notify)
   LightMutex::scoped_lock lk(alarm_mutex);
   if (Alarm::notify && notify.notify != Alarm::notify)
   {
-    std::cerr << "warning: Alarm::reset inconsistency\n";
+    std::cerr << "warning: Alarm::reset inconsistency " 
+	      << const_cast<int*>(notify.notify) << " " << const_cast<int*>(Alarm::notify) << "\n";
     return;
   }
   Alarm::notify = 0;

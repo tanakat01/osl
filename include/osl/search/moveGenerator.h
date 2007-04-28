@@ -25,7 +25,7 @@ namespace osl
     class MoveMarker
     {
       typedef uint8_t value_t;
-      CArray2d<value_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
+      CArray2d<value_t,Offset::BOARD_HEIGHT*9,Piece::SIZE*2+PTYPE_SIZE> marker;
       value_t cur;
     public:
       MoveMarker();
@@ -39,9 +39,13 @@ namespace osl
 	  return base+ Piece::SIZE;
 	return base;
       }
+      static unsigned int toIndex(Move m)
+      {
+	return m.to().index()-Position::onBoardMin().index();
+      }
       void registerMove(const NumEffectState& state, Move m)
       {
-	marker(m.to().index(), pieceIndex(state,m)) = cur;
+	marker(toIndex(m), pieceIndex(state,m)) = cur;
       }
       bool registerIfNew(const NumEffectState& state, Move m);
       bool registered(const NumEffectState& state, Move m) const;
@@ -98,6 +102,8 @@ namespace osl
       void registerMove(const NumEffectState& state, Move m)
       {
 	++tried;
+	if (! m.isNormal())
+	  return;
 	marker.registerMove(state, m);
       }
       
