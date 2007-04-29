@@ -266,6 +266,8 @@ namespace osl
       volatile bool stop_all;
       void checkTime();
     public:
+      static const int MaxCPUs = 16;
+
       boost::condition shared_condition;
       boost::mutex shared_mutex;
 
@@ -294,6 +296,7 @@ namespace osl
       }
       void makeWorkers();
       void setNumCPUs(int n) {
+	assert(n <= MaxCPUs);
 	num_cpus=n;
       }
       int numCpus() const { return num_cpus; }

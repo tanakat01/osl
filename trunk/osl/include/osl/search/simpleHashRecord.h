@@ -114,7 +114,6 @@ namespace osl
       {
 	// 普通の更新はsetLowerBoundで。
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
 	if (best_move.validMove() && ! m.record)
 	  return;
 #else

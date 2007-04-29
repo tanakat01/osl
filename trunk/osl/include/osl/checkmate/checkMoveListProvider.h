@@ -16,46 +16,30 @@ namespace osl
       list_t data;
       list_t::iterator cur;
       size_t index;
-      static const size_t BucketSize = 2048*16;
+#ifdef OSL_SMP
+      enum { BucketSize = 128 };
+#else
+      enum { BucketSize = 2048*16 };
+#endif
     public:
-      CheckMoveListProvider()
-	: cur(data.begin()), index(BucketSize)
-      {
-      }
-      ~CheckMoveListProvider()
-      {
-	clear();
-      }
+      CheckMoveListProvider();
+      ~CheckMoveListProvider();
     private:
-      void newBucket() 
-      {
-	data.push_front(new CheckMove[BucketSize]);
-	cur = data.begin();
-	index = 0;
-      }
+      void newBucket(size_t length);
     public:
       CheckMove* alloc(size_t length) 
       {
 	if (length == 0)
 	  return 0;
 	if (index + length > BucketSize)
-	  newBucket();
+	  newBucket(std::max(length, (size_t)BucketSize));
 	assert(cur != data.end());
 	assert(index + length <= BucketSize);
 	CheckMove *result = &(*cur)[index];
 	index += length;
 	return result;
       }
-      void clear() 
-      {
-	while (! data.empty()) {
-	  list_t::iterator p = data.begin();
-	  delete [] *p;
-	  data.pop_front();
-	}
-	index = BucketSize;
-	cur = data.end();
-      }
+      void clear();
     };
   }
 }

@@ -34,6 +34,10 @@ namespace osl
 	Mutex::scoped_lock lk(m);
 	return count; 
       }
+      void setValue(int value) { 
+	Mutex::scoped_lock lk(m);
+	count = value; 
+      }
       struct IncLock
       {
 	AtomicCounter& counter;

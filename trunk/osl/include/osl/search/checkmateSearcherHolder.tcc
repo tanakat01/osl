@@ -8,6 +8,7 @@
 #include <boost/thread/mutex.hpp>
 #include <boost/shared_ptr.hpp>
 #include <deque>
+#include <iostream>
 
 template <class Checkmate>
 struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
@@ -25,7 +26,7 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
   }
   using base_t::size;
   using base_t::operator[];
-  Checkmate *clone(const Worker *key)
+  boost::shared_ptr<Checkmate> clone(const Worker *key)
   {
     if (key->threadId() >= size())
     {
@@ -36,9 +37,10 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
       } while (key->threadId() >= size());
     }
     element_t& result = operator[](key->threadId());
-    if (! result)
+    if (! result) {
       result.reset(new Checkmate(*seed));
-    return result.get();
+    }
+    return result;
   }
   void clear()
   {
@@ -56,6 +58,18 @@ struct osl::search::CheckmateSearcherHolder<Checkmate>::Table
 	result += checkmate->totalNodeCount();
     }
     return result;
+  }
+  void dumpUseCount()
+  {
+    std::cerr << " holders " << size() << "\n";
+    Mutex::scoped_lock lk(mutex);
+    for (size_t i=0; i<size(); ++i) {
+      element_t& checkmate = operator[](i);
+      if (checkmate) {
+	std::cerr << " holder " << i << "/" << size() << " " << checkmate.use_count() << "\n";
+	checkmate.reset();
+      }
+    }
   }
 };
 
@@ -76,6 +90,14 @@ template <class Checkmate>
 Checkmate *
 osl::search::CheckmateSearcherHolder<Checkmate>::
 clone(const Worker *key)
+{
+  return table->clone(key).get();
+}
+
+template <class Checkmate>
+boost::shared_ptr<Checkmate>
+osl::search::CheckmateSearcherHolder<Checkmate>::
+cloneShared(const Worker *key)
 {
   return table->clone(key);
 }
