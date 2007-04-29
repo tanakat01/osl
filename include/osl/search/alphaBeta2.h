@@ -73,7 +73,10 @@ namespace osl
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 			  SimpleHashTable *t, CountRecorder&);
+      // do *not* share checkmate_holder to clear table after makemove
       AlphaBeta2(const AlphaBeta2& src);
+      // share checkmate_holder
+      AlphaBeta2(const AlphaBeta2& src, bool in_split);
       ~AlphaBeta2();
 
       class Window
@@ -197,7 +200,7 @@ namespace osl
 
       /** 詰めろの有無を確認 */
       template <Player P>
-      void testThreatmate(SimpleHashRecord *record);
+      void testThreatmate(SimpleHashRecord *record, bool in_pv);
 
       /** alpha値が求まった後で他の手を調べる */
       template <Player P>
@@ -232,7 +235,7 @@ namespace osl
     public:
       struct NodeProperty;
       template <Player P> struct SearchJob;
-      template <Player P> struct SearchJobCommon;
+      template <Player P> struct SearchJobData;
       struct Shared;
       friend class Shared;
       friend class SearchJob<BLACK>;

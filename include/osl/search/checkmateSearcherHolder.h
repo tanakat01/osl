@@ -4,6 +4,8 @@
 #define OSL_CHECKMATESEARCHERHOLDER_H
 
 #include <boost/scoped_ptr.hpp>
+#include <boost/shared_ptr.hpp>
+#include <boost/utility.hpp>
 
 namespace osl
 {
@@ -14,7 +16,7 @@ namespace osl
      * スレッドと DualCheckmateSearcher を対応づける.
      */
     template <class Checkmate>
-    class CheckmateSearcherHolder
+    class CheckmateSearcherHolder : boost::noncopyable
     {
       class Table;
       boost::scoped_ptr<Table> table;
@@ -23,6 +25,7 @@ namespace osl
       ~CheckmateSearcherHolder();
       
       Checkmate *clone(const Worker *key);
+      boost::shared_ptr<Checkmate> cloneShared(const Worker *key);
       void clear();
       size_t totalNodeCount() const;
     };
