@@ -305,7 +305,9 @@ AlphaBeta2(const AlphaBeta2& src)
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
     node_count(0), generators(src.generators)
 {
+#ifdef OSL_SMP
   checkmate_holder.reset();
+#endif
 }
 
 osl::search::AlphaBeta2::
