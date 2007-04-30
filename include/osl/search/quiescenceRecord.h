@@ -299,11 +299,12 @@ namespace osl
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
-	static_value_type = type;
+	assert(value % 2 == 0);
 	static_value = value;
-	static_value_depth = depth;
 	threat1 = t1;
 	threat2 = t2;
+	static_value_type = type;
+	static_value_depth = depth;
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {
