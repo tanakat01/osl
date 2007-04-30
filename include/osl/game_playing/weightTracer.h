@@ -26,7 +26,7 @@ namespace osl
       typedef record::opening::WeightedBook WeightedBook;
     private:
       WeightedBook& book;
-      int state_index;
+      int state_index, start_index;
       Player turn;
       bool verbose;
       osl::stack<int> state_stack;
