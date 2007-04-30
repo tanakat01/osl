@@ -5,6 +5,7 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/sortCaptureMoves.h"
 #include "osl/search/quiescenceGenerator.h"
+#include "osl/category/standardMoveGenerator.h"
 #include "osl/category/breakThreatmate.h"
 #include "osl/category/bigramPosition.h"
 #include "osl/category/analyzer/categoryMoveVector.h"
@@ -104,7 +105,7 @@ MoveMarker::registered(const NumEffectState& state, Move m) const
 /* ------------------------------------------------------------------------- */
 
 osl::search::
-MoveGenerator::MoveGenerator() : record(0) 
+MoveGenerator::MoveGenerator() : record(0), progress(16)
 {
 }
 
@@ -120,7 +121,7 @@ MoveGenerator::captureValue(Ptype ptype)
 }
 
 void osl::search::
-MoveGenerator::init(int l, SimpleHashRecord *r,
+MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
 		    const NumEffectState& state, Move hash_move,
 		    bool quiesce) 
 {
@@ -131,6 +132,7 @@ MoveGenerator::init(int l, SimpleHashRecord *r,
   moves.clear();
   bad_capture.clear();
   max_see = cur_index = tried = 0;
+  progress = pr;
 
   marker.clear();
   if (hash_move.isNormal())
@@ -231,7 +233,7 @@ void osl::search::
 MoveGenerator::generateBreakThreatmate(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
-  const category::CategoryEnv env(&state, limit, &sstate.history(), Progress32(16),
+  const category::CategoryEnv env(&state, limit, &sstate.history(), progress,
 				  record);
   category::BreakThreatmate::generate(env, moves);
   for (size_t i=0; i<moves.size(); ++i)
@@ -638,7 +640,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   // bigram attack
   if (limit >= 300) {
     MoveLogProbVector src;
-    const category::CategoryEnv env(&state, limit, &sstate.history(), Progress32(16),
+    const category::CategoryEnv env(&state, limit, &sstate.history(), progress,
 				    record);
     category::BigramAttack::generate(env, src);
     for (size_t i=0; i<src.size(); ++i) {
@@ -732,6 +734,37 @@ MoveGenerator::distancePenalty(const NumEffectState& state, Move m, Position my_
 template <osl::Player P>
 void osl::search::
 MoveGenerator::generateAll(const SearchState2& sstate)
+{
+  const NumEffectState& state = sstate.state();
+  MoveLogProbVector all;
+  const category::CategoryEnv env(&state, limit,
+				  &sstate.history(), progress,
+				  record);
+  category::StandardClassifier::generate(env, all);
+  all.sortByProbability();
+  for (size_t i=0; i<all.size(); ++i) {
+    const Move m = all[i].getMove();
+    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
+      continue;
+    if (all[i].getLogProb() <= limit
+	&& marker.registerIfNew(state, m)) {
+#ifdef SAFE_MOVE_ONLY
+      if (! m.isDrop()) {
+	if (my_pins.test(state.getPieceOnBoard(m.from()).number())
+	    && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	  continue;
+	if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
+	  continue;
+      }
+#endif
+      moves.push_back(all[i]);
+    }
+  }
+}
+
+template <osl::Player P>
+void osl::search::
+MoveGenerator::generateAllExp(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
   if (limit < 600)

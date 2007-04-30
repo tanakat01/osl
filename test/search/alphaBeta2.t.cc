@@ -40,7 +40,7 @@ void AlphaBeta2Test::testCopy()
   if (isShortTest) 
     count=10;
   DualCheckmateSearcher<> checkmate;
-  SimpleHashTable table(300, -1);
+  SimpleHashTable table(800, -1);
   CountRecorder recorder;
   std::string file_name;
   while((ifs >> file_name) && ++i<count)
@@ -57,8 +57,10 @@ void AlphaBeta2Test::testCopy()
     vector<osl::Move> moves=rec.getMoves();
     const int limit = 800;
     searcher.setRoot(limit);
-    
+
     for (unsigned int i=0; i<std::min((size_t)63,moves.size()); i++) {
+      MoveLogProbVector generated;
+
       MoveLogProb m = searcher.nextMoveOfTurn(); // drop first move
       if (! m.validMove())
 	break;
@@ -66,11 +68,16 @@ void AlphaBeta2Test::testCopy()
       AlphaBeta2 searcher2(searcher);
       for (m = searcher.nextMoveOfTurn(); m.validMove(); 
 	   m = searcher.nextMoveOfTurn()) {	
+	generated.push_back(m);
+
 	if (! isShortTest) {
 	  AlphaBeta2 searcher3(searcher2);
-	  CPPUNIT_ASSERT_EQUAL(m, searcher3.nextMoveOfTurn());
+	  MoveLogProb m3 = searcher3.nextMoveOfTurn();
+	  CPPUNIT_ASSERT_EQUAL(m, m3);
 	}
-	CPPUNIT_ASSERT_EQUAL(m, searcher2.nextMoveOfTurn());
+
+	MoveLogProb m2 = searcher2.nextMoveOfTurn();
+	CPPUNIT_ASSERT_EQUAL(m, m2);
       }
 
       searcher.makeMove(moves[i]);

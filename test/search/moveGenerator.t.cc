@@ -9,6 +9,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/pin.h"
+#include "osl/eval/progressEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/oslConfig.h"
@@ -42,6 +43,8 @@ using namespace osl::search;
 
 void MoveGeneratorTest::testFindAttacked1()
 {
+  eval::ProgressEval::setUp();
+  
   {
     NumEffectState state(CsaString(
 			   "P1-KY-KE *  *  * -KI-GI-KE-KY\n"
@@ -64,6 +67,8 @@ void MoveGeneratorTest::testFindAttacked1()
 
 void MoveGeneratorTest::testCopy()
 {
+  eval::ProgressEval::setUp();
+  
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -89,8 +94,9 @@ void MoveGeneratorTest::testCopy()
       // generate all
       SimpleHashRecord record;
       record.is_king_in_check = EffectUtil::isKingInCheck(sstate.state().getTurn(), sstate.state());
+      eval::ProgressEval eval(sstate.state());
 
-      gen.init(limit, &record, sstate.state(), Move());
+      gen.init(limit, &record, eval.progress32(), sstate.state(), Move());
       MoveGenerator gen2(gen);
       MoveLogProbVector search_moves;
       gen.generateAll(sstate.state().getTurn(), sstate, search_moves);
@@ -109,6 +115,8 @@ void MoveGeneratorTest::testCopy()
 
 void MoveGeneratorTest::testAllMoves()
 {
+  eval::ProgressEval::setUp();
+  
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -135,8 +143,9 @@ void MoveGeneratorTest::testAllMoves()
 
       SimpleHashRecord record;
       record.is_king_in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+      eval::ProgressEval eval(state);
       SearchState2 sstate(state, checkmate);
-      gen.init(2000, &record, state, Move());
+      gen.init(2000, &record, eval.progress32(), state, Move());
       MoveLogProbVector search_moves;
       gen.generateAll(state.getTurn(), sstate, search_moves);
       if (search_moves.size() > all_moves.size()) {
@@ -163,7 +172,8 @@ void MoveGeneratorTest::testAllMoves()
 	  std::cerr << "not legal " << *search_moves.find(diff[j]) << "\n";
 	  category::analyzer::CategoryMoveVector a;
 	  MoveGenerator g2;
-	  gen.init(400, &record, state, Move());
+	  eval::ProgressEval eval(state);
+	  gen.init(400, &record, eval.progress32(), state, Move());
 	  gen.generateAll(state.getTurn(), sstate, a);
 	  for (category::analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
 	    std::cerr << p->category << "\n";

@@ -4,6 +4,7 @@
 #define _MOVEGENERATOR_H
 
 #include "osl/search/simpleHashRecord.h"
+#include "osl/progress/progress32.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/carray.h"
@@ -69,10 +70,11 @@ namespace osl
       int max_see;
       MoveMarker marker;
       PieceMask my_pins;
+      Progress32 progress;
       bool in_quiesce;
     public:
       MoveGenerator();
-      void init(int limit, SimpleHashRecord *record,
+      void init(int limit, SimpleHashRecord *record, Progress32,
 		const NumEffectState&, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>
@@ -144,6 +146,8 @@ namespace osl
       void generateCapture(const SearchState2& state);
       template <Player P>
       void generateTesuji(const SearchState2& state);
+      template <Player P>
+      void generateAllExp(const SearchState2& state);
       template <Player P>
       void generateAll(const SearchState2& state);
     };
