@@ -8,6 +8,8 @@
 #include "osl/search/dominanceCheck.h"
 #include "osl/search/moveGenerator.h"
 #include "osl/search/realizationProbability.h"
+#include "osl/search/quiescenceSearch2.h"
+#include "osl/search/realizationProbability.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
@@ -26,8 +28,8 @@
 #define search_assert(x, m) assert((x) || SearchState2::abort(m))
 
 const int leaf_limit = 200;
-const int split_min_limit = 600;
-const int split_limit = 32;
+const int split_min_limit = 400;
+const int split_limit = 32;	// 0->1
 
 // 実験用
 // splitするが同時に働くのは1 thread
@@ -37,6 +39,8 @@ const int split_limit = 32;
 // #define OSL_SMP_NO_SPLIT_ROOT
 // 内部ノードではsplitしない
 // #define OSL_SMP_NO_SPLIT_INTERNAL
+// split数を表示
+#define SPLIT_STAT
 #ifdef OSL_SMP_NO_SPLIT
 #  define OSL_SMP_NO_SPLIT_ROOT
 #  define OSL_SMP_NO_SPLIT_INTERNAL
@@ -225,7 +229,7 @@ public:
 #ifndef OSL_SMP_SPLIT1
     if (data->id == data->shared->numSplits()
 	&& (int)data->id+1 < parallelSearch.numCpus()
-	&& current_splits.value() < split_limit) {
+	/*&& (current_splits.value() < split_limit*/) {
       // clone job!
       data->next_split = data->shared->template makeSplit<Turn>(data->shared);
     }
@@ -295,7 +299,6 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 #ifdef OSL_SMP
   checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
 			 (checkmateSearcher()));
-  parallelSearch.setVerbose(t->isVerbose());
 #endif
 }
 
@@ -303,11 +306,15 @@ osl::search::AlphaBeta2::
 AlphaBeta2(const AlphaBeta2& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0), generators(src.generators)
+    node_count(0)
 {
 #ifdef OSL_SMP
   checkmate_holder.reset();
 #endif
+  for (size_t i=0; i<src.generators.size(); ++i) {
+    generators.push_back(alloc());
+    *generators[i] = *src.generators[i];
+  }
 }
 
 osl::search::AlphaBeta2::
@@ -425,10 +432,19 @@ computeBestMoveIteratively(int limit, const int step,
     std::cerr << "split error " << current_splits.value() << "\a\n";
   // assert(current_splits.value() == 0);
 #endif
+  if (table->isVerbose()) {
+    std::cerr << state() << "eval " << eval.value()
+	      << " progress " << eval.progress32().value() << "\n";
+  }
 
+  clock();
   try
   {
     MoveLogProb search_move;
+    alphaBetaSearchRoot(search_move, 0);
+    if (table->isVerbose())
+      std::cerr << "=> quiesce "
+		<< record::csa::show(search_move.getMove()) << "\n";
     while (limit_iterative < limit)
     {
       this->timer = stopSchedule();
@@ -436,7 +452,6 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "=> iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftInDouble() << " left ("
 		  << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
-
       recorder.startSearch(limit_iterative);
       const int previous_node_count = nodeCount();
       alphaBetaSearchRoot(search_move, limit_iterative);
@@ -450,10 +465,13 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "selected " 
 		  << record::csa::show(search_move.getMove());
 	std::cerr << "  mpn " << mpn.getAverage() 
-		  << " cut " << mpn_cut.getAverage() << "\n";
+		  << " cut " << mpn_cut.getAverage();
+	clock_t clock_used = clock();
+	std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #ifdef SPLIT_STAT
-	std::cerr << "splits " << total_splits.value() << "\n";
+	std::cerr << " splits " << total_splits.value();
 #endif
+	std::cerr << "\n";
       }
       bool time_over = false;
       if (hasSchedule()) {
@@ -471,8 +489,8 @@ computeBestMoveIteratively(int limit, const int step,
       }
       time_over = time_over || (recorder.nodeCount() *8 > node_limit);
       recorder.finishSearch(search_move.getMove(), 
-			    last_iteration_consumed,
-			    time_over && table->isVerbose());
+			    total_consumed,
+			    /*time_over &&*/ table->isVerbose());
       testTimeOut();
       if (time_over) {
 	if (table->isVerbose())
@@ -490,15 +508,17 @@ computeBestMoveIteratively(int limit, const int step,
       try {
 	alphaBetaSearchRoot(search_move, limit);
       } catch (...) {
-	const double consumed = timer.getConsumedInDouble();
 	updateCheckmateCount();
-	recorder.finishSearch(search_move.getMove(), consumed,
+	last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
+	total_consumed += last_iteration_consumed;
+	recorder.finishSearch(search_move.getMove(), total_consumed,
 			      table->isVerbose());
 	throw;
       }
-      const double consumed = timer.getConsumedInDouble();
+      last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
+      total_consumed += last_iteration_consumed;
       updateCheckmateCount();
-      recorder.finishSearch(search_move.getMove(), consumed,
+      recorder.finishSearch(search_move.getMove(), total_consumed,
 			    table->isVerbose());
 #ifdef SPLIT_STAT
       if (table->isVerbose()) {
@@ -518,6 +538,7 @@ computeBestMoveIteratively(int limit, const int step,
       limit += 200;
       if (table->isVerbose())
 	std::cerr << "  extend limit to " << limit << " before resign\n";
+      clock();
     }
   }
   catch (std::exception& e)
@@ -537,7 +558,13 @@ finish:
   if (table->isVerbose()) {
     std::cerr << "selected " << record::csa::show(last_best_move);
     std::cerr << "  mpn " << mpn.getAverage()
-	      << " cut " << mpn_cut.getAverage() << "\n";
+	      << " cut " << mpn_cut.getAverage();
+    clock_t clock_used = clock();
+    std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
+#ifdef SPLIT_STAT
+    std::cerr << " splits " << total_splits.value();
+#endif
+    std::cerr << "\n";
   }
   return last_best_move;
 }
@@ -586,7 +613,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
-    generator.init(curLimit(), record, state(), last_best_move.getMove());
+    generator.init(curLimit(), record, eval.progress32(), state(), last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
     generator.generateAll<P>(*this, raw_moves);
@@ -607,6 +634,12 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (moves.size() == 1) {
     best_move = moves[0];
     return (window.alpha(P)+window.beta(P))/2;	// XXX
+  }
+
+  if (limit == 0) {
+    int result = quiesce<P>(fullWindow(P));
+    best_move = MoveLogProb(record->qrecord.bestMove(), 100);
+    return result;
   }
   
 #ifndef DONT_USE_CHECKMATE
@@ -716,6 +749,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
   }
   
+  assert(best_value % 2 == 0);
   record->setLowerBound(P, curLimit(), SearchMove(best_move),
 			best_value);
 #ifdef OSL_SMP
@@ -758,6 +792,8 @@ AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
     }
   }  
   if (show_pv && table->isVerbose()) {
+    static LightMutex cerr_mutex;
+    LightMutex::scoped_lock lk(cerr_mutex);
     showPV(std::cerr, result, m.getMove());
   }
 }
@@ -1006,7 +1042,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // TODO: class に max_depth だけ持たせるべき
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   SimpleHashRecord *record 
-    = table->allocate(currentHash(), curLimit() >= split_min_limit ? curLimit() : -100);
+    = table->allocate(currentHash(), curLimit());
   const bool has_table_record = record;
   if (! record) {
     record_if_unavailable.reset(new SimpleHashRecord());
@@ -1095,7 +1131,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     if (in_pv) {
       threatmate_limit = 4500-curDepth()*1000;
       threatmate_limit = std::max(threatmate_limit, 100);
-      if (curLimit() >= split_min_limit)
+      if (curLimit() >= table->minimumRecordLimit())
       {
 	threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
       }
@@ -1144,7 +1180,7 @@ tryCheckmate(SimpleHashRecord *record, Move& checkmate_move)
     if (root_limit < 800)
       checkmate_limit /= 2;
   }
-  if (true /*record_memorize*/)
+  if (curLimit() >= table->minimumRecordLimit())
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
@@ -1204,7 +1240,7 @@ AlphaBeta2::nextMove()
   {
     move_type[curDepth()] = TACTICAL; 
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
-    generator.init(curLimit(), record, state(), 
+    generator.init(curLimit(), record, eval.progress32(), state(), 
 		   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
@@ -1410,6 +1446,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   if (curLimit() >= split_min_limit
       && (curLimit() >= 800 
+	  // || (curLimit() >= 400 && in_pv)
 	  || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 50000))
       && current_splits.value() < split_limit) {
@@ -1476,6 +1513,7 @@ register_table:
   else if (EvalTraits<P>::betterThan(w.alpha(P), initial_alpha)) {
     if (best_move.validMove()) {
       best_move.setLogProb(RealizationProbability::TableMove);
+      assert(best_value % 2 == 0);
       record->setLowerBound(P, curLimit(), 
 			    SearchMove(best_move), best_value);
     }
@@ -1668,6 +1706,36 @@ int osl::search::AlphaBeta2::
 quiesce(Window w)
 {
   testTimeOut();
+  
+  typedef QuiescenceSearch2<eval::ProgressEval> qsearcher_t;
+  qsearcher_t qs(*this, *table);
+  Move last_move = lastMove();
+  if (last_move.isInvalid())
+    last_move = Move::PASS(alt(P));
+  assert(w.alpha(P) % 2);
+  assert(w.beta(P) % 2);
+
+  bool probcut_suitable = w.null() || ! last_move.isNormal();
+  if (! probcut_suitable) {
+    const Position my_king = state().getKingPosition(P);
+    probcut_suitable = (! Neighboring8Direct::hasEffect(state(), last_move.ptypeO(), 
+							last_move.to(), my_king));
+  }
+  int result = probcut_suitable
+    ? qs.template searchProbCut<P>(w.alpha(P), w.beta(P), eval, last_move)
+    : qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 8);
+
+  node_count += qs.nodeCount();
+  recorder.addQuiescenceCount(qs.nodeCount());
+  assert(result % 2 == 0);
+  return result;
+}
+
+template <osl::Player P>
+int osl::search::AlphaBeta2::
+quiesceExp(Window w)
+{
+  testTimeOut();
 
   // TODO: 静止探索の詰将棋
   // TODO: futility margin
@@ -1746,7 +1814,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 
   int best_value = minusInfty(P);
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, state(), 
+  generator.init(200, &record, eval.progress32(), state(), 
 		 best_move, true);
   int tried_moves = 0, tried_pass = 0;
   // previous 最善手を試す
@@ -1857,7 +1925,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
     }
   }
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, state(), 
+  generator.init(200, &record, eval.progress32(), state(), 
 		 Move(), true);
   int tried_moves = 0, tried_pass = 0;
   Move best_move;

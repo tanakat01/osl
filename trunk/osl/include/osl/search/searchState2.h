@@ -55,7 +55,7 @@ namespace osl
       }
       void setRootRecord(SimpleHashRecord *root) { data[0] = root; }
       void setLastRecord(SimpleHashRecord *r) { 
-	assert(size() > 1);	// 1 for root
+	assert(size() > 0);	// 1 for root
 	data[size()-1] = r;
       }
 
@@ -85,7 +85,6 @@ namespace osl
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
     /**
-     * QuiescenceSearch でも必要な部分 だったけど、いまやSearchState2と統合してよい
      */
     class SearchState2Core
     {
@@ -191,7 +190,7 @@ namespace osl
       }
       void getKillerMoves(MoveVector& moves) const
       {
-	getBigramKillerMoves(moves);	
+	getBigramKillerMoves(moves);
 	shared->killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 

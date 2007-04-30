@@ -97,7 +97,7 @@ MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 	blockLongEffect.o trapRook.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
-SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
+SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o searchMoveSorter.o searchWindow.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
