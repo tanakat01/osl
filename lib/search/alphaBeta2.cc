@@ -468,7 +468,7 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " cut " << mpn_cut.getAverage();
 	clock_t clock_used = clock();
 	std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
-#ifdef SPLIT_STAT
+#if (defined OSL_SMP) && (defined SPLIT_STAT)
 	std::cerr << " splits " << total_splits.value();
 #endif
 	std::cerr << "\n";
@@ -520,7 +520,7 @@ computeBestMoveIteratively(int limit, const int step,
       updateCheckmateCount();
       recorder.finishSearch(search_move.getMove(), total_consumed,
 			    table->isVerbose());
-#ifdef SPLIT_STAT
+#if (defined SPLIT_STAT) && (defined OSL_SMP)
       if (table->isVerbose()) {
 	std::cerr << "splits " << total_splits.value() << "\n";
       }
@@ -561,7 +561,7 @@ finish:
 	      << " cut " << mpn_cut.getAverage();
     clock_t clock_used = clock();
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
-#ifdef SPLIT_STAT
+#if (defined SPLIT_STAT) && (defined OSL_SMP)
     std::cerr << " splits " << total_splits.value();
 #endif
     std::cerr << "\n";
