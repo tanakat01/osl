@@ -120,6 +120,7 @@ namespace osl
 	Move getMove() const { return move; }
 	int getStateIndex() const { return stateIndex; }
 	int getWeight() const { return weight; }
+        void setWeight(const int w) { weight = w; };
 	friend std::ostream& operator<<(std::ostream& os, const WMove& w);
 	friend std::istream& operator>>(std::istream& is, WMove& w);
       };
