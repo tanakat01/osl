@@ -792,8 +792,6 @@ AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
     }
   }  
   if (show_pv && table->isVerbose()) {
-    static LightMutex cerr_mutex;
-    LightMutex::scoped_lock lk(cerr_mutex);
     showPV(std::cerr, result, m.getMove());
   }
 }
@@ -1987,6 +1985,8 @@ isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 void osl::search::AlphaBeta2::
 showPV(std::ostream& os, int result, Move m) const
 {
+  static LightMutex cerr_mutex;
+  LightMutex::scoped_lock lk(cerr_mutex);
   os << "  " << std::setfill(' ') << std::setw(6) << result << " ";
   showPV(os, m);
 }
@@ -1996,12 +1996,15 @@ showPV(std::ostream& os, Move m) const
 {
   assert(m.isNormal()); // do not pass at root
   MoveVector moves;
+  size_t quiesce_start = (size_t)-1;
   moves.push_back(m);
   HashKey key = currentHash().newHashWithMove(m);
-  table->getPV(key, moves);
+  table->getPV(key, moves, &quiesce_start);
 
   for (size_t i=0; i<moves.size(); ++i) {
     os << record::csa::show(moves[i]) << " ";
+    if (i == quiesce_start)
+      os << "| ";
   }
   os << std::endl;
 }

@@ -89,7 +89,7 @@ namespace osl
       bool isConsistent() const;
       int divSize() const;
 
-      void getPV(const HashKey&, MoveVector&) const;      
+      void getPV(const HashKey&, MoveVector&, size_t *quiesce_start=0) const;
     };
     
   } // namespace search
