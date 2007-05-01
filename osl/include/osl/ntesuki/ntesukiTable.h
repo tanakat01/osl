@@ -93,7 +93,7 @@ namespace osl
 	/**
 	 * 表に登録された要素を削除する.
 	 */
-	void erase(const HashKey& key);
+	void erase(const HashKey key);
 
 	/**
 	 * テーブルに登録された各 record を F で処理する.
@@ -108,7 +108,7 @@ namespace osl
 	 * Collect garbage, until the size of the table reduces to
 	 * @c gc_size
 	 */
-	void collectGarbage(int gc_size);
+	void collectGarbage(unsigned int gc_size);
       };
 
 
@@ -207,7 +207,7 @@ namespace osl
       /**
        * 表に登録された要素を削除する.
        */
-      void erase(const HashKey& key)
+      void erase(const HashKey key)
       {
 	table->erase(key);
       }

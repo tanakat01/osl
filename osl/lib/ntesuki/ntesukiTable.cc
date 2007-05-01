@@ -8,6 +8,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/record/csaRecord.h"
 #include <iostream>
 #include <queue>
 #include <set>
@@ -96,7 +97,6 @@ struct RecordPrinter
     : state(s), table(t),
       depth(0), pass_count(0)
   {
-    std::cerr << state;
   }
 
   void enter(osl::ntesuki::NtesukiRecord *r)
@@ -122,16 +122,25 @@ struct RecordPrinter
       pass_depth = depth;
     }
 
-    for (int i = 0; i < depth - 1; i++)
-      std::cerr << "|";
     if (read_keys.find(child->key) != read_keys.end())
     {
-      std::cerr << "-" << move.getMove();
-      std::cerr << "(loop)\n";
       return false;
     }
-    std::cerr << "+" << move.getMove() << "\t"
-	      << child->getChildCount() << "\n";
+
+    for (int i = 0; i <= depth; i++) std::cerr << "*";
+    std::cerr << record::csa::show(move.getMove());
+    if (child->isVisited()) std::cerr << "(*)";
+#if 0
+    if (depth > 4)
+    {
+      std::cerr << "\t" << child->getChildCount() << " |\n";
+      return false;
+    }
+    else
+#endif
+    {
+      std::cerr << "\t" << child->getChildCount() << "\n";
+    }
     return true;
   }
 
@@ -148,27 +157,120 @@ struct RecordPrinter
     if (!lchild) return false;
     NtesukiRecord *rchild = table.find(record->key.newHashWithMove(rhs.getMove()));
     if (!rchild) return true;
+
+    if (lchild->isVisited()) return true;
+    if (rchild->isVisited()) return false;
+    return lchild->getChildCount() > rchild->getChildCount();
+  }
+};
+
+struct RecordPrinter2
+{
+  osl::state::NumEffectState &state;
+  osl::ntesuki::NtesukiTable::Table &table;
+  std::vector<osl::ntesuki::NtesukiRecord*> records;
+  std::set<HashKey> read_keys;
+  int depth, pass_count, pass_depth, depth_visited;
+
+  RecordPrinter2(osl::state::NumEffectState &s,
+		 osl::ntesuki::NtesukiTable::Table &t,
+		 osl::ntesuki::NtesukiRecord *r)
+    : state(s), table(t),
+      depth(0), pass_count(0), pass_depth(0), depth_visited(0)
+  {
+  }
+
+  void enter(osl::ntesuki::NtesukiRecord *r)
+  {
+    if (r->isVisited()) ++depth_visited;
+    read_keys.insert(r->key);
+    records.push_back(r);
+    ++depth;
+  }
+  void exit()
+  {
+    read_keys.erase(records.back()->key);
+    records.pop_back();
+    if (pass_depth) pass_count--;
+    --depth;
+  }
+  bool withChildMove(const osl::ntesuki::NtesukiMove& move,
+		     osl::ntesuki::NtesukiRecord *child)
+  {
+    if (move.isPass())
+    {
+      if (pass_count) return false;
+      pass_count++;
+      pass_depth = depth;
+    }
+
+    bool result = true;
+
+    if (depth < depth_visited)
+    {
+      return false;
+    }
+
+    for (int i = 0; i <= depth; i++) std::cerr << "*";
+    std::cerr << record::csa::show(move.getMove());
+    if (child->isVisited()) std::cerr << "(*)";
+    if (read_keys.find(child->key) != read_keys.end())
+    {
+      std::cerr << "loop";
+      result = false;
+    }
+
+    std::cerr << "\t" << child->getChildCount() << "\t"
+	      << child->getValue<osl::BLACK>(0) << "\t"
+	      << child->getValue<osl::BLACK>(1) << "\n";
+
+    return result;
+  }
+
+  void noChildMove(const osl::ntesuki::NtesukiMove& move)
+  {
+    if (depth < depth_visited)
+    {
+      return;
+    }
+    for (int i = 0; i <= depth; i++) std::cerr << "*";
+    std::cerr << record::csa::show(move.getMove()) << "|\n";
+  }
+
+  bool operator()(const osl::ntesuki::NtesukiMove& lhs,
+		  const osl::ntesuki::NtesukiMove& rhs)
+  {
+    osl::ntesuki::NtesukiRecord *record = records.back();
+    ntesuki_assert(record);
+    NtesukiRecord *lchild = table.find(record->key.newHashWithMove(lhs.getMove()));
+    if (!lchild) return false;
+    NtesukiRecord *rchild = table.find(record->key.newHashWithMove(rhs.getMove()));
+    if (!rchild) return true;
+
+    if (lchild->isVisited()) return true;
+    if (rchild->isVisited()) return false;
     return lchild->getChildCount() > rchild->getChildCount();
   }
 };
 
 void
 osl::ntesuki::NtesukiTable::Table::
-collectGarbage(int gc_size)
+collectGarbage(unsigned int gc_size)
 {
   static int gc_count = 0;
   ++gc_count;
   if (largeGCCount >= 0 && 
-      gc_count > largeGCCount)
+      gc_count >= largeGCCount)
   {
     if (verbose)
     {
       std::cerr << "\ntoo many GCs, failing\n\n";
-      forEachRecordFromRoot<RecordPrinter>();//DEBUG
+      //forEachRecordFromRoot<RecordPrinter>();//DEBUG
     }
     throw TableFull();
     return;
   }
+#if 0
   const unsigned int garbage_size = numEntry - gc_size;
   if (verbose)
   {
@@ -207,6 +309,10 @@ collectGarbage(int gc_size)
     }
   }
 
+  std::cerr << "\n*before GC\n";//DEBUG
+  //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+  forEachRecordFromRoot<RecordPrinter2>();//DEBUG
+
   while (!garbage_list.empty())
   {
     NtesukiRecord *garbage = garbage_list.top();
@@ -218,6 +324,101 @@ collectGarbage(int gc_size)
   {
     std::cerr << numEntry << "\n";
   }
+  std::cerr << "*after GC\n";//DEBUG
+  forEachRecordFromRoot<RecordPrinter2>();//DEBUG
+  //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+  //throw TableFull();//DEBUG
+#else
+  if (verbose)
+  {
+    std::cerr << "GC: ";
+    for (int i = 0; i < 2; i++)
+    {
+      std::cerr << root->getValue<BLACK>(i) << "\t"
+		<< root->getValue<WHITE>(i) << "\t";
+    }
+    std::cerr << "\n";
+  }
+  //std::cerr << "\n*before GC\n";//DEBUG
+  //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+  //forEachRecordFromRoot<RecordPrinter2>();//DEBUG
+
+  unsigned int orig_size = numEntry;
+  unsigned int small_subtree_size = 1,
+    garbage_size = 0;
+  while (numEntry > gc_size)
+  {
+    for (iterator it = begin(); it != end(); ++it)
+    {
+      NtesukiRecord::RecordList::iterator p = it->second.begin(),
+	np = it->second.begin();
+      if (np != it->second.end())
+      {
+	np++;
+	for (;p != it->second.end() && np != it->second.end(); ++p, ++np)
+	{
+	  NtesukiRecord *record = &(*np);
+	  if (np == it->second.end()) break;
+	  if (record->isVisited())
+	  {
+	    continue;
+	  }
+	  if (record->getChildCount() < small_subtree_size)
+	  {
+	    ++garbage_size;
+	    --numEntry;
+	    it->second.erase_after(p);
+	    np = p;
+	    np++;
+	    if (np == it->second.end()) break;
+	  }
+	}
+      }
+      {
+	NtesukiRecord::RecordList::iterator p = it->second.begin();
+	if (p != it->second.end())
+	{
+	  NtesukiRecord *record = &(*p);
+	  if (!record->isVisited() &&
+	      record->getChildCount() < small_subtree_size)
+	  {
+	    ++garbage_size;
+	    --numEntry;
+	    it->second.erase(p);
+	  }
+	}
+      }
+    }
+    std::cerr << small_subtree_size << "\t"
+	      << garbage_size << "\t"
+	      << numEntry << "\n";//DEBUG
+    small_subtree_size += 4;
+  }
+  small_subtree_size -= 4;
+
+  for (iterator it = begin(); it != end(); ++it)
+  {
+    for (NtesukiRecord::RecordList::iterator p = it->second.begin();
+	 p != it->second.end(); ++p)
+    {
+      NtesukiRecord *record = &(*p);
+      if (record->isVisited())
+      {
+	record->addChildCount(garbage_size);
+      }
+    }
+  }
+
+  if (verbose)
+  {
+    std::cerr << numEntry << "\tcollected up to " << small_subtree_size << "\n";
+    std::cerr << " " << orig_size << " -> " << numEntry << "\n";
+  }
+  //std::cerr << "*after GC\n";//DEBUG
+  //forEachRecordFromRoot<RecordPrinter2>();//DEBUG
+  //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+  //throw TableFull();//DEBUG
+#endif
 }
 
 osl::ntesuki::NtesukiRecord *
@@ -244,7 +445,7 @@ find(const HashKey& key)
 
 void
 osl::ntesuki::NtesukiTable::Table::
-erase(const HashKey& key)
+erase(const HashKey key)
 {
   ntesuki_hash_map::iterator hit =
     ntesuki_hash_map::find(key.getSignatureKey());
