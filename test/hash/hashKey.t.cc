@@ -7,16 +7,19 @@
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
+#include <sstream>
 
 using namespace osl;
 
 class HashKeyTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(HashKeyTest);
+  CPPUNIT_TEST(testDump);
   CPPUNIT_TEST(testPass);
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testDump();
   void testFiles();
   void testPass() { 
     const HashKey key;
@@ -28,6 +31,19 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(HashKeyTest);
+
+void HashKeyTest::testDump()
+{
+  SimpleState state(HIRATE);
+  HashKey key = HashKey::calcHash(state);
+  HashKey null_key;
+  CPPUNIT_ASSERT(null_key != key);
+  
+  std::ostringstream ss;
+  key.dumpContents(ss);
+  HashKey key2 = HashKey::readFromDump(ss.str());
+  CPPUNIT_ASSERT_EQUAL(key, key2);
+}
 
 void HashKeyTest::testFiles(){
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
