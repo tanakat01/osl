@@ -2,6 +2,8 @@
 #include <iomanip>
 #include <cstdlib>
 #include <iostream>
+#include <sstream>
+
 namespace osl
 {
   BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
@@ -21,6 +23,35 @@ std::ostream& osl::hash::operator<<(std::ostream& os,const osl::HashKey& h)
        << board_key[i];
   }
   return os << ':' << std::setbase(10);
+}
+
+void osl::hash::HashKey::dumpContents(std::ostream& os) const
+{
+  os << getPieceStand().getFlags() << ' ' << getSignature();
+  for (size_t i=0; i<size(); ++i) {
+    os << ' ' << operator[](i);
+  }
+}
+
+const osl::hash::HashKey osl::hash::HashKey::readFromDump(const std::string& str)
+{
+  std::istringstream is(str);
+  return readFromDump(is);
+}
+
+const osl::hash::HashKey osl::hash::HashKey::readFromDump(std::istream& is)
+{
+  HashKey key;
+  int stand;
+  is >> stand;
+  key.pieceStand = PieceStand(stand);
+  unsigned int signature;
+  is >> signature;
+  key.setSignature(signature);
+  for (size_t i=0; i<key.size(); ++i) {
+    is >> key[i];
+  }
+  return key;
 }
 
 osl::HashKey osl::HashKey::
