@@ -221,8 +221,8 @@ public:
   void operator()()
   {
 #if 0
-    Worker *worker=getWorker();
-    if (! data->is_root) {
+    const Worker *worker=getWorker();
+    if (data->is_root) {
       std::cerr << data->shared.get() << " id " << data->id << " " 
 		<< data->shared->numSplits() << " " << worker->threadId() 
 		<< "\n";
@@ -230,7 +230,7 @@ public:
 #endif
 #ifndef OSL_SMP_SPLIT1
     if (data->id == data->shared->numSplits()
-	&& (int)data->id+1 < parallelSearch.numCpus()
+	&& (int)data->id+1 <= parallelSearch.numCpus()
 	/*&& (current_splits.value() < split_limit*/) {
       // clone job!
       data->next_split = data->shared->template makeSplit<Turn>(data->shared);
