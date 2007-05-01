@@ -41,6 +41,7 @@ forEachRecordFrom(F& func,
   std::vector<NtesukiMove> moves;
   std::copy(all_moves.begin(), all_moves.end(),
 	    std::back_insert_iterator<std::vector<NtesukiMove> >(moves));
+
   std::sort(moves.begin(), moves.end(), func);
   for (std::vector<NtesukiMove>::const_iterator it = moves.begin();
        it != moves.end(); ++it)
