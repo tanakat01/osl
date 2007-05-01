@@ -1512,7 +1512,7 @@ register_table:
     }
   }
 #endif
-  if (isWinValue(alt(P), w.alpha(P)))
+  if (isWinValue(alt(P), best_value))
   {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
@@ -2016,9 +2016,9 @@ showPV(std::ostream& os, Move m) const
   table->getPV(key, moves, &quiesce_start);
 
   for (size_t i=0; i<moves.size(); ++i) {
-    os << record::csa::show(moves[i]) << " ";
     if (i == quiesce_start)
       os << "| ";
+    os << record::csa::show(moves[i]) << " ";
   }
   os << std::endl;
 }
