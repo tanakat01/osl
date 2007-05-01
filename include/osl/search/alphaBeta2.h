@@ -192,7 +192,7 @@ namespace osl
 
       /** 初めの方で詰みを読む */
       template <Player P>
-      bool tryCheckmate(SimpleHashRecord *record, Move& checkmate_move);
+      bool tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move);
       /** 負けそうな時にさらに詰みを読む */
       template <Player P>
       bool tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,

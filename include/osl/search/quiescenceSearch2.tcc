@@ -287,7 +287,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
   assert(beta % 2);
 
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_SMP)
   const bool in_pv = (alpha != beta);
 #endif
   while (first != last)

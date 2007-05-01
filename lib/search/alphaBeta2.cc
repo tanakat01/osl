@@ -39,8 +39,10 @@ const int split_limit = 32;	// 0->1
 // #define OSL_SMP_NO_SPLIT_ROOT
 // 内部ノードではsplitしない
 // #define OSL_SMP_NO_SPLIT_INTERNAL
+#ifndef NDEBUG
 // split数を表示
-#define SPLIT_STAT
+#  define SPLIT_STAT
+#endif
 #ifdef OSL_SMP_NO_SPLIT
 #  define OSL_SMP_NO_SPLIT_ROOT
 #  define OSL_SMP_NO_SPLIT_INTERNAL
@@ -299,6 +301,9 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 #ifdef OSL_SMP
   checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
 			 (checkmateSearcher()));
+#  ifndef NDEBUG
+  parallelSearch.setVerbose(table->isVerbose());
+#  endif
 #endif
 }
 
@@ -437,7 +442,7 @@ computeBestMoveIteratively(int limit, const int step,
 	      << " progress " << eval.progress32().value() << "\n";
   }
 
-  clock();
+  clock_t last_clock = clock();
   try
   {
     MoveLogProb search_move;
@@ -466,12 +471,13 @@ computeBestMoveIteratively(int limit, const int step,
 		  << record::csa::show(search_move.getMove());
 	std::cerr << "  mpn " << mpn.getAverage() 
 		  << " cut " << mpn_cut.getAverage();
-	clock_t clock_used = clock();
-	std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
+	clock_t clock_next = clock();
+	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
 #if (defined OSL_SMP) && (defined SPLIT_STAT)
 	std::cerr << " splits " << total_splits.value();
 #endif
 	std::cerr << "\n";
+	last_clock = clock_next;
       }
       bool time_over = false;
       if (hasSchedule()) {
@@ -487,7 +493,7 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-      time_over = time_over || (recorder.nodeCount() *8 > node_limit);
+      time_over = time_over || (nodeCount() *8 > (size_t)node_limit);
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    /*time_over &&*/ table->isVerbose());
@@ -538,7 +544,7 @@ computeBestMoveIteratively(int limit, const int step,
       limit += 200;
       if (table->isVerbose())
 	std::cerr << "  extend limit to " << limit << " before resign\n";
-      clock();
+      last_clock = clock();
     }
   }
   catch (std::exception& e)
@@ -559,7 +565,7 @@ finish:
     std::cerr << "selected " << record::csa::show(last_best_move);
     std::cerr << "  mpn " << mpn.getAverage()
 	      << " cut " << mpn_cut.getAverage();
-    clock_t clock_used = clock();
+    clock_t clock_used = clock() - last_clock;
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #if (defined SPLIT_STAT) && (defined OSL_SMP)
     std::cerr << " splits " << total_splits.value();
@@ -1153,10 +1159,17 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 
 template <osl::Player P>
 bool osl::search::AlphaBeta2::
-tryCheckmate(SimpleHashRecord *record, Move& checkmate_move)
+tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 {
   int checkmate_limit = 1;
-  if (root_limit >= 500) {
+  if (! in_pv) {
+    const SimpleHashRecord *parent = lastRecord(1);
+    if (! (record->threatmate().mayHaveCheckmate(alt(P))
+	   || (parent && parent->threatmate().maybeThreatmate(alt(P)))))
+      return false;
+    // simulation only
+  }
+  if (in_pv && root_limit >= 500) {
     int depth = curDepth();
     if (root_limit >= 700 && depth <= 3) {
       if (/*record_memorize &&*/ (depth <= 1))
@@ -1430,7 +1443,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (in_pv)
   {
     Move checkmate_move;
-    if (tryCheckmate<P>(record, checkmate_move)) {
+    if (tryCheckmate<P>(record, in_pv, checkmate_move)) {
       assert(checkmate_move.isValid());
       best_value= winByCheckmate(P);
       recordWinByCheckmate(P, record, checkmate_move);
