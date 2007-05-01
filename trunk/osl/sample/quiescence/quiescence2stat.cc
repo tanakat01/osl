@@ -79,6 +79,8 @@ int main(int argc, char **argv)
 
 void qsearch(const char *filename)
 {
+  if (verbose)
+    std::cerr << filename;
   unsigned long long total_cycles=0;
   unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
@@ -91,13 +93,14 @@ void qsearch(const char *filename)
   SearchState2Core::checkmate_t  checkmate_searcher;
   eval::ProgressEval ev(state);
   size_t i=0;
+  Player initial_turn = state.getTurn();
   while (true)
   {
     if (i >= skip_first)
     {
       SearchState2Core core(state, checkmate_searcher);
       qsearch_t qs(core, table);
-      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));
+      const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(initial_turn));
       if (verbose)
 	std::cerr << i << " " << last_move << "\n";
       PerfMon clock;
