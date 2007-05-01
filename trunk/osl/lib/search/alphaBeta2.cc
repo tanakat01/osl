@@ -493,7 +493,8 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-      time_over = time_over || (nodeCount() *8 > (size_t)node_limit);
+      time_over = time_over || (recorder.nodeCount() *8 > node_limit)
+	|| recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    /*time_over &&*/ table->isVerbose());
