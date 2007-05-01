@@ -166,7 +166,7 @@ namespace osl
 			  int beta, eval_t const& ev, Piece last_piece,
 			  int additional_depth);
       template <Player P, bool has_record>
-      int staticValue(eval_t const& ev, int alpha, QuiescenceRecord *record);
+      int staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record);
       template <Player P>
       int passValue(int alpha, int beta, eval_t const& ev);
       int currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece);

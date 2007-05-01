@@ -193,20 +193,22 @@ template <osl::Player P>
 int osl::search::QuiescenceSearch2<EvalT>::
 searchProbCut(int alpha, int beta, eval_t const& ev, Move last_move)
 {
-  max_depth = QSearchTraits::MaxDepth/2;
-  const int pawn_value2 = EvalT::captureValue(newPtypeO(alt(P),PAWN));
-  const int margin = pawn_value2/2;
-  const int alpha4 = EvalTraits<P>::max(alpha-margin, 
-					base_t::winThreshold(alt(P)));
-  assert(EvalTraits<P>::notLessThan(alpha, alpha4));
-  const int beta4  = EvalTraits<P>::min(beta +margin,
-					base_t::winThreshold(P));
-  assert(EvalTraits<P>::notLessThan(beta4, beta));
-  const int val4 = searchInternal<P>(alpha4, beta4, ev, last_move);
-  if (EvalTraits<P>::betterThan(val4, beta4))
-    return val4 - (beta4-beta);
-  if (EvalTraits<P>::betterThan(alpha4, val4))
-    return val4 - (alpha4-alpha);
+  if (alpha != beta) {
+    max_depth = QSearchTraits::MaxDepth/2;
+    const int pawn_value2 = EvalT::captureValue(newPtypeO(alt(P),PAWN));
+    const int margin = pawn_value2/2;
+    const int alpha4 = EvalTraits<P>::max(alpha-margin, 
+					  base_t::winThreshold(alt(P)));
+    assert(EvalTraits<P>::notLessThan(alpha, alpha4));
+    const int beta4  = EvalTraits<P>::min(beta +margin,
+					  base_t::winThreshold(P));
+    assert(EvalTraits<P>::notLessThan(beta4, beta));
+    const int val4 = searchInternal<P>(alpha4, beta4, ev, last_move);
+    if (EvalTraits<P>::betterThan(val4, beta4))
+      return val4 - (beta4-beta);
+    if (EvalTraits<P>::betterThan(alpha4, val4))
+      return val4 - (alpha4-alpha);
+  }
   max_depth = QSearchTraits::MaxDepth;
   return searchInternal<P>(alpha, beta, ev, last_move);
 }
@@ -285,6 +287,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
   assert(beta % 2);
 
   assert(EvalTraits<P>::notLessThan(alpha, cur_val));
+#ifndef NDEBUG
+  const bool in_pv = (alpha != beta);
+#endif
   while (first != last)
   {
     const Move move = *first++;
@@ -295,8 +300,6 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	  && ! isMajor(move.ptype()))
 	continue;
     }
-    eval_t new_ev = ev;
-    ApplyMoveOfTurn::doMove(new_ev, state.state(), move);
 
     if (has_dont_capture)
     {
@@ -325,12 +328,30 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     }
     else
     {
+      eval_t new_ev = ev;
+      ApplyMoveOfTurn::doMove(new_ev, state.state(), move);
+
       assert(next_sennichite.isNormal());
       typedef QSearchNextMove<QuiescenceSearch2,P> helper_t;
-      helper_t helper(result, this, alpha, beta, new_ev, move, 
-		      additional_depth);
-      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, helper);
-
+      if (has_record && alpha != beta
+	  && record->bestMove().isNormal()) {
+	// cut node
+	helper_t helper(result, this, alpha, alpha, new_ev, move, 
+			additional_depth);
+	state.doUndoMoveOrPass<P,helper_t>(new_hash, move, helper);
+	if (EvalTraits<P>::betterThan(result, alpha)) {
+	  helper_t helper(result, this, alpha, beta, new_ev, move, 
+			  additional_depth);
+	  state.doUndoMoveOrPass<P,helper_t>(new_hash, move, helper);
+	}
+      }
+      else {
+	// pv or all node
+	helper_t helper(result, this, alpha, beta, new_ev, move, 
+			additional_depth);
+	state.doUndoMoveOrPass<P,helper_t>(new_hash, move, helper);
+      }
+      
       // ÂÇÊâµÍ¤ò¸·Ì©¤Ë
       if (base_t::isWinValue(P, result) && (! move.isPass())
 	  && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
@@ -359,6 +380,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 #ifndef OSL_SMP
 	    assert((record->lowerDepth() < depth())
 		   || EvalTraits<P>::notLessThan(cur_val, record->lowerBound())
+		   || in_pv
 		   || state.abort(move));
 #endif
 	    record->setLowerBound(depth(), cur_val, move);
@@ -400,59 +422,57 @@ template <class EvalT>
 template <osl::Player P, bool has_record>
 inline
 int osl::search::QuiescenceSearch2<EvalT>::
-staticValue(eval_t const& ev, int alpha, QuiescenceRecord *record)
+staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 {
+  const bool in_pv = (alpha != beta);
 #ifndef DONT_USE_CHECKMATE
-  const Move last_move = state.lastMove();
-  const Position king = state.state().getKingPosition(P);
-  const bool one_hop_prook
-    = (last_move.isNormal() && last_move.ptype() == PROOK
-       && (last_move.capturePtype() == GOLD
-	    || last_move.capturePtype() == SILVER)
-	&& ((king.y() == last_move.to().y()
-	     && abs(king.x() - last_move.to().x()) < 3)
-	    || (king.x() == last_move.to().x()
-		&& abs(king.y() - last_move.to().y()) < 3)));
-  if (one_hop_prook && ! has_record) {
-    record = qallocate(table, state.currentHash(), 0, state);
-  }
-  if (has_record || record)
-  {
-    // try simulation if record exists
-    Move checkmate_move=Move::INVALID();
-    int threatmate_node = 0;
-
-    if (record && record->threatmate.maybeThreatmate(P))
-    {
-      threatmate_node += 50;
+  if (in_pv) {
+    const Move last_move = state.lastMove();
+    const Position king = state.state().getKingPosition(P);
+    const bool one_hop_prook
+      = (last_move.isNormal() && last_move.ptype() == PROOK
+	 && (last_move.capturePtype() == GOLD
+	     || last_move.capturePtype() == SILVER)
+	 && ((king.y() == last_move.to().y()
+	      && abs(king.x() - last_move.to().x()) < 3)
+	     || (king.x() == last_move.to().x()
+		 && abs(king.y() - last_move.to().y()) < 3)));
+    if (one_hop_prook && ! has_record) {
+      record = qallocate(table, state.currentHash(), 0, state);
     }
-    else if (one_hop_prook)
-    {
-      threatmate_node += 20;
-    }
+    if (has_record || record) {
+      // try simulation if record exists
+      Move checkmate_move=Move::INVALID();
+      int threatmate_node = 0;
+      if (record && record->threatmate.maybeThreatmate(P)) {
+	threatmate_node += 50;
+      } else if (one_hop_prook) {
+	threatmate_node += 20;
+      }
 #ifdef QSEARCH_THREATMATE
-    else if ((depthFromRoot() < QSearchPrivateTraits::ThreatMateDepthFromRoot)
-	&& state.tryThreatmate())
-      threatmate_node += 20;
+      else if ((depthFromRoot() < QSearchPrivateTraits::ThreatMateDepthFromRoot)
+	       && state.tryThreatmate())
+	threatmate_node += 20;
 #endif
-    bool lose = state.isThreatmateState<P>
-      (record->threatmateNodesLeft(threatmate_node),
-       checkmate_move, record->threatmate_oracle);
-    if (! lose && record->threatmateNodesLeft(2))
-      lose = state.isThreatmateStateShort<P>(2, checkmate_move);
-    if (lose)
-    {      
-      const int result = ev.value() + base_t::threatmatePenalty(P);
-      assert(checkmate_move.isValid());
-      record->threatmate.setThreatmate(P, checkmate_move);
-      record->setStaticValue(QuiescenceRecord::EXACT, result,
-			     QSearchTraits::CheckmateSpecialDepth);
-      assert(result % 2 == 0);
-      return result;
+      bool lose = state.isThreatmateState<P>
+	(record->threatmateNodesLeft(threatmate_node),
+	 checkmate_move, record->threatmate_oracle);
+      if (! lose && record->threatmateNodesLeft(2))
+	lose = state.isThreatmateStateShort<P>(2, checkmate_move);
+      if (lose)
+      {      
+	const int result = ev.value() + base_t::threatmatePenalty(P);
+	assert(checkmate_move.isValid());
+	record->threatmate.setThreatmate(P, checkmate_move);
+	record->setStaticValue(QuiescenceRecord::EXACT, result,
+			       QSearchTraits::CheckmateSpecialDepth);
+	assert(result % 2 == 0);
+	return result;
+      }
     }
   }
 #endif
-  if (has_record)
+  if (! in_pv && has_record)
   {
     if (record->hasStaticValue())
     {
@@ -643,6 +663,7 @@ searchMain(QuiescenceRecord *record,
 	   int alpha, int beta, eval_t const& ev, Move last_move,
 	   int additional_depth)
 {
+  const bool in_pv = (alpha != beta);
 #ifndef NDEBUG
   static stat::Ratio ratio("QSearch: cut");
 #endif
@@ -657,7 +678,7 @@ searchMain(QuiescenceRecord *record,
   int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
   {
-    if (record->lowerDepth() >= depth())
+    if (! in_pv && record->lowerDepth() >= depth())
     {
       if (EvalTraits<P>::notLessThan(record->lowerBound(), cur_val))
       {
@@ -678,24 +699,24 @@ searchMain(QuiescenceRecord *record,
 #ifndef DONT_USE_CHECKMATE
     assert(record);
     // try simulation if record exists
-    Move checkmate_move=Move::INVALID();
-    bool win = state.isWinningState<P>
-      (0, checkmate_move, record->attack_oracle);
-    if (! win && record->threatmate.mayHaveCheckmate(alt(P)))
-    {
-      win = state.isWinningStateShort<P>(2, checkmate_move);
-    }
-    if (win)
-    {      
-      const int result = base_t::winByCheckmate(P);
-      assert(checkmate_move.isValid());
-      assert(state.state().isValidMove(checkmate_move));
-      record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
-			    result, checkmate_move);
-      return result;
+    if (in_pv) {
+      Move checkmate_move=Move::INVALID();
+      bool win = state.isWinningState<P>
+	(0, checkmate_move, record->attack_oracle);
+      if (! win && record->threatmate.mayHaveCheckmate(alt(P))) {
+	win = state.isWinningStateShort<P>(2, checkmate_move);
+      }
+      if (win) {      
+	const int result = base_t::winByCheckmate(P);
+	assert(checkmate_move.isValid());
+	assert(state.state().isValidMove(checkmate_move));
+	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
+			      result, checkmate_move);
+	return result;
+      }
     }
 #endif
-    if (record->upperDepth() >= depth())
+    if (! in_pv && record->upperDepth() >= depth())
     {
       if (EvalTraits<P>::betterThan(beta, record->upperBound()))
       {
@@ -825,7 +846,7 @@ searchMain(QuiescenceRecord *record,
 	  && (! last_move.isPass()))
        ? passValue<P>(alpha, beta, ev)
 #endif
-       : staticValue<P,has_record>(ev, alpha, record));
+       : staticValue<P,has_record>(ev, alpha, beta, record));
   assert(static_value % 2 == 0);
 #ifdef QSEARCH_DEBUG
   QuiescenceLog::staticValue(depth(), static_value);
@@ -840,7 +861,8 @@ searchMain(QuiescenceRecord *record,
       {
 #ifndef OSL_SMP
 	assert((record->lowerDepth() < depth())
-	       || EvalTraits<P>::notLessThan(cur_val, record->lowerBound()));
+	       || EvalTraits<P>::notLessThan(cur_val, record->lowerBound())
+	       || in_pv);
 #endif
 	record->setLowerBound(depth(), cur_val, record->bestMove());
       }
@@ -930,9 +952,9 @@ searchMain(QuiescenceRecord *record,
   // µÍ¤á¤íËÉ»ß
   const bool has_threatmate
     = has_record 
-      && record->threatmate.isThreatmate(P)
-      && (! QSearchUtil<has_record>::
-	  isRecorded(record, QuiescenceFlags::BREAK_THREATMATE));
+    && record->threatmate.isThreatmate(P)
+    && (! QSearchUtil<has_record>::
+	isRecorded(record, QuiescenceFlags::BREAK_THREATMATE));
   if (has_threatmate)
   {
     moves.clear();
@@ -1231,7 +1253,7 @@ finish:
 #ifndef DONT_USE_CHECKMATE
   const bool threatmate
     = EvalTraits<P>::betterThan(ev.captureValue(newPtypeO(P,KING)), cur_val);
-  if (threatmate)
+  if (in_pv && threatmate)
   {
     // test sudden checkmate
     int checkmate_nodes = (node_count - node_count_before)/2;
