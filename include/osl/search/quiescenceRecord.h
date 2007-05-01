@@ -315,9 +315,9 @@ namespace osl
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= lower_depth)
 	{
-	  lower_depth = depth;
-	  lower_bound = bound;
 	  this->best_move = best_move;
+	  lower_bound = bound;
+	  lower_depth = depth;
 	}
       }
       void setUpperBound(int depth, int bound)
@@ -329,8 +329,8 @@ namespace osl
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= upper_depth)
 	{
-	  upper_depth = depth;
 	  upper_bound = bound;
+	  upper_depth = depth;
 	}
       }
       void setHistoryValue(int value)
