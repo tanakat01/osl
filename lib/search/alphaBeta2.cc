@@ -28,8 +28,8 @@
 #define search_assert(x, m) assert((x) || SearchState2::abort(m))
 
 const int leaf_limit = 200;
-const int split_min_limit = 400;
-const int split_limit = 32;	// 0->1
+const int split_min_limit = 0;
+const int split_limit = 64;	// 0->1
 
 // 実験用
 // splitするが同時に働くのは1 thread
@@ -343,51 +343,15 @@ osl::search::AlphaBeta2::
 #endif
 }
 
-namespace osl
-{
-  namespace search
-  {
-    namespace 
-    {
-      const size_t initial_size = 2048;
-      vector<MoveGenerator> global_generators(initial_size);
-      vector<size_t> global_generator_frees(initial_size);
-      struct Initializer
-      {
-	Initializer() 
-	{
-	  for (size_t i=0; i<initial_size; ++i) {
-	    global_generator_frees[i] = initial_size-i-1;	// 0 at the last
-	  }
-	}
-      } initializer;
-      LightMutex generator_mutex;
-    }
-  }
-}
-
 osl::search::MoveGenerator *
 osl::search::AlphaBeta2::alloc()
 {
-  LightMutex::scoped_lock lk(generator_mutex);
-  if (global_generator_frees.empty()) {
-    std::cerr << "generator exhausted\n";
-    throw std::bad_alloc();
-  }
-  size_t cur = global_generator_frees.back();
-  global_generator_frees.pop_back();
-  assert(cur < global_generators.size());
-  return &global_generators[cur];
+  return new MoveGenerator;
 }
 
 void osl::search::AlphaBeta2::dealloc(MoveGenerator *p)
 {
-  if (p) {
-    LightMutex::scoped_lock lk(generator_mutex);
-    size_t index = p - &global_generators[0];
-    assert(index < global_generators.size());
-    global_generator_frees.push_back(index);
-  }
+  delete p;
 }
 
 osl::search::MoveGenerator& osl::search::AlphaBeta2::makeGenerator()
@@ -994,7 +958,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   if (move.isPass())
     pass_count.dec(P);
 
-  while ((int)generators.size() > curDepth()+1) {
+  while ((int)generators.size() > curDepth()+2) {
     dealloc(generators[generators.size()-1]);
     generators.pop_back();
   }
@@ -1457,8 +1421,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     goto move_generation_failure;
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   if (curLimit() >= split_min_limit
-      && (curLimit() >= 800 
-	  // || (curLimit() >= 400 && in_pv)
+      && (curLimit() >= 700 
+	  || (curLimit() >= 400 && in_pv)
 	  || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 50000))
       && current_splits.value() < split_limit) {
