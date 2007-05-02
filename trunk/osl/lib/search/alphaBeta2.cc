@@ -1111,10 +1111,14 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     }
     Move threatmate_move;
     recorder.gotoCheckmateSearch(state(), threatmate_limit);
-    const bool threatmate
+    bool threatmate
       = isThreatmateState<P>(threatmate_limit, threatmate_move, 
 			     record->qrecord.threatmate_oracle);
     recorder.backFromCheckmateSearch();
+    if (!threatmate && threatmate_limit == 0
+	&& record->qrecord.threatmateNodesLeft(2)) {
+      threatmate = isThreatmateStateShort<P>(2, threatmate_move);
+    }
     if (threatmate)
     {
       record->threatmate().setThreatmate(P, threatmate_move);

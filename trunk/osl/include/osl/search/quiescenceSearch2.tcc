@@ -440,6 +440,17 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 {
   const bool in_pv = (alpha != beta);
 #ifndef DONT_USE_CHECKMATE
+  if (! in_pv) {
+    bool in_threatmate = has_record && record->threatmate.maybeThreatmate(P);
+    if (! in_threatmate
+	&& (state.hasLastRecord(1) && state.lastRecord(1)))
+      in_threatmate
+	= (state.lastRecord(1)->threatmate().status(P).status() == ThreatmateState::CHECK_AFTER_THREATMATE);
+    if (in_threatmate) {
+      const int result = ev.value() + base_t::threatmatePenalty(P);
+      return result;
+    }
+  }
   if (in_pv) {
     const Move last_move = state.lastMove();
     const Position king = state.state().getKingPosition(P);
