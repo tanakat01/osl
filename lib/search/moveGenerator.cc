@@ -658,6 +658,34 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
     }
   }
   if (limit >= 200) {
+    const bool has_silver = state.hasPieceOnStand<P,SILVER>();
+    const bool has_gold = state.hasPieceOnStand<P,GOLD>();
+    if (has_silver || has_gold) {
+      for (size_t i=0; i<bad_capture.size(); ++i) {
+	const Move m = bad_capture[i].getMove();
+	if (! state.getPieceOnBoard(m.to()).isEmpty())
+	  continue;
+	// drop before bad promote
+	if (state.hasEffectByPtype<GOLD>(alt(P), m.to())
+	    || state.hasEffectByPtype<SILVER>(alt(P), m.to()) 
+	    || state.hasEffectByPtype<KING>(alt(P), m.to())) {
+	  if (has_silver) {
+	    Move drop(m.to(), SILVER, P);
+	    assert(state.isAlmostValidMove<false>(drop));
+	    if (! marker.registerIfNew(state, drop))
+	      continue;
+	    moves.push_back(MoveLogProb(drop, 200));
+	  }
+	  if (has_gold) {
+	    Move drop(m.to(), GOLD, P);
+	    assert(state.isAlmostValidMove<false>(drop));
+	    if (! marker.registerIfNew(state, drop))
+	      continue;
+	    moves.push_back(MoveLogProb(drop, 200));
+	  }
+	}
+      }
+    }
     for (size_t i=0; i<bad_capture.size(); ++i) {
       const Move m = bad_capture[i].getMove();
       if (! marker.registerIfNew(state, m))
