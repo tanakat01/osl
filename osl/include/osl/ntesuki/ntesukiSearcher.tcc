@@ -281,6 +281,8 @@ simulateSiblingsFail(NtesukiRecord *record,
 		     unsigned int& success_count,
 		     unsigned int& total_count)
 {
+  LockGC glock(table);
+
   const Player A = T;
   if (!record_best) return;
   ntesuki_assert(record_best);
@@ -935,6 +937,8 @@ simulateSiblingsSuccess(NtesukiRecord *record,
 			unsigned int& success_count,
 			unsigned int& total_count)
 {
+  LockGC glock(table);
+
   const Player A = PlayerTraits<T>::opponent;
   if (!record_best) return;
   ntesuki_assert(record_best);
@@ -1261,7 +1265,18 @@ defense(NtesukiRecord* record,
   /* 受ける手の実行
    */
   bool read_interpose = record->readInterpose(pass_left);
-  bool read_non_pass = record->isNtesuki<A>(pass_left);
+  /* GCによって情報がかわっている可能性が
+   * bool read_non_pass = record->isNtesuki<A>(pass_left);*/
+  bool read_non_pass = under_attack;
+  if (pass_left > 0)
+  {
+    NtesukiMove pass(Move::PASS(T));
+    NtesukiRecord *record_pass = table.findWithMove(record, pass);
+    if (record_pass)
+    {
+      read_non_pass = record_pass->getValue<A>(pass_left - 1).isCheckmateSuccess();
+    }
+  }
   if (under_attack) ntesuki_assert(read_non_pass);
 
   bool read_check_defense = record->readCheckDefense(pass_left);
@@ -1593,7 +1608,10 @@ defense(NtesukiRecord* record,
     /* 手を試す
      */
     int pass_left_child = pass_left;
-    if (best_move->isPass()) --pass_left_child;
+    if (best_move->isPass())
+    {
+      --pass_left_child;
+    }
     NtesukiRecord *record_child =
       table.allocateWithMove(record, distance + 1, *best_move);
     if (record_child == 0)
@@ -1637,9 +1655,17 @@ defense(NtesukiRecord* record,
 					       best_move->getMove());
 
       PlayMoveLock pml(moves_played, best_move->getMove());
+      if (best_move->isPass())
+      {
+	NtesukiRecord::pass_count++;
+      }
       TRY_DFPN;
       ApplyMoveWithPath<T>::doUndoMoveOrPass(state, path, best_move->getMove(), helper);
       CATCH_DFPN;
+      if (best_move->isPass())
+      {
+	NtesukiRecord::pass_count--;
+      }
       RETURN_ON_STOP (result_cur);
 
       if (record->getValueWithPath<A>(pass_left, path).isFinal())
@@ -1696,6 +1722,7 @@ template <Player A>
 int  osl::ntesuki::NtesukiSearcher::
 search()
 {
+  NtesukiRecord::pass_count = 0;
   const Player D = PlayerTraits<A>::opponent;
   const HashKey key = HashKey::calcHash(state);  
 

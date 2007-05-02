@@ -60,10 +60,10 @@ namespace osl
       public:
 	unsigned int capacity, default_gc_size;
 	bool verbose, no_gc, gc_request;
-	unsigned int numEntry, numCacheHit, numRecordAfterFull;
+	unsigned int numEntry, numCacheHit, gcCount;
 	NtesukiRecord *root;
 	boost::scoped_ptr<NumEffectState> rootState;
-	static int largeGCCount;
+	static unsigned int largeGCCount;
 
 	Table(unsigned int capacity,
 	      unsigned int default_gc_size,
