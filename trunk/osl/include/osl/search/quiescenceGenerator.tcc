@@ -1134,6 +1134,14 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
 	      <= state.countEffect(P, guarded)))
 	++attack;
     }
+    // 取ると角道が開く
+    const Position head = attack_from + DirectionPlayerTraits<U,P>::offset();
+    const Piece head_piece = state.getPieceOnBoard(head);
+    if (head_piece.isOnBoardByOwner<PlayerTraits<P>::opponent>()) {
+      if (state.hasEffectByPiece(head_piece, attack_from)
+	  && state.hasEffectByPtype<BISHOP>(P, head))
+	++attack;
+    }
   }
   
   if (defense > attack)
