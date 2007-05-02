@@ -629,7 +629,7 @@ setFinal(int pass_left,
 	 const NtesukiMove& m,
 	 const PieceStand* ps)
 {
-  if (r.isCheckmateSuccess())
+  if (r.isCheckmateSuccess() && pass_count)
   {
     final = true;
   }
@@ -990,7 +990,7 @@ void
 osl::ntesuki::NtesukiRecord::
 setNtesuki(int pass_left)
 {
-  ntesuki_assert(false == is_ntesuki<P>()[pass_left]);
+  //ntesuki_assert(false == is_ntesuki<P>()[pass_left]);
   is_ntesuki<P>()[pass_left] = true;
 }
 

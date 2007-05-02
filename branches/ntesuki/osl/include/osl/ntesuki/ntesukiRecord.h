@@ -54,6 +54,7 @@ namespace osl
       static unsigned int fixed_search_depth;
       static unsigned int inversion_cost;
       static bool use_dominance;
+      static int pass_count;
 
       static NumEffectState *state;
       static NtesukiMoveGenerator *mg;

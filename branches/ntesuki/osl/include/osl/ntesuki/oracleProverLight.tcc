@@ -114,11 +114,11 @@ attack(const NtesukiRecord* record_orig,
 
   if (!record_orig ||
       !record_orig->getValue<attacker>(pass_left)
-      .isCheckmateSuccess())
+      .isCheckmateSuccess() ||
+      !record_orig->getBestMove<attacker>(pass_left).isValid())
   {
     return false;
   }
-  ntesuki_assert(record_orig->getBestMove<attacker>(pass_left).isValid());
 
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);

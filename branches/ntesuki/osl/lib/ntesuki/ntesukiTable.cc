@@ -13,7 +13,7 @@
 #include <queue>
 #include <set>
 
-int osl::ntesuki::NtesukiTable::Table::
+unsigned int osl::ntesuki::NtesukiTable::Table::
 largeGCCount = 0;
 
 osl::ntesuki::NtesukiTable::Table::
@@ -22,7 +22,7 @@ Table(unsigned int c,
       bool v)
   : ntesuki_hash_map(c), capacity(c), default_gc_size(g),
     verbose(v), no_gc(false), gc_request(false),
-    numEntry(0), numCacheHit(0), numRecordAfterFull(0)
+    numEntry(0), numCacheHit(0), gcCount(0)
 {
 }
 
@@ -64,7 +64,6 @@ allocate(const HashKey& key,
   NtesukiRecord *result = find(key);
   if (result == 0 && full++ == 0 && capacity)
   {
-    ++numRecordAfterFull;
     if (default_gc_size > 0)
     {
       collectGarbage(default_gc_size);
@@ -257,10 +256,8 @@ void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(unsigned int gc_size)
 {
-  static int gc_count = 0;
-  ++gc_count;
   if (largeGCCount >= 0 && 
-      gc_count >= largeGCCount)
+      gcCount >= largeGCCount)
   {
     if (verbose)
     {
@@ -270,6 +267,7 @@ collectGarbage(unsigned int gc_size)
     throw TableFull();
     return;
   }
+  ++gcCount;
 #if 0
   const unsigned int garbage_size = numEntry - gc_size;
   if (verbose)
@@ -379,7 +377,7 @@ collectGarbage(unsigned int gc_size)
 	if (p != it->second.end())
 	{
 	  NtesukiRecord *record = &(*p);
-	  if (!record->isVisited() &&
+	  if (!record->isVisited() && !record->isFinal() &&
 	      record->getChildCount() < small_subtree_size)
 	  {
 	    ++garbage_size;
@@ -417,6 +415,7 @@ collectGarbage(unsigned int gc_size)
   //std::cerr << "*after GC\n";//DEBUG
   //forEachRecordFromRoot<RecordPrinter2>();//DEBUG
   //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+  //if (largeGCCount >= 0 && gc_count >= largeGCCount) throw TableFull();//DEBUG
   //throw TableFull();//DEBUG
 #endif
 }
@@ -481,7 +480,7 @@ osl::ntesuki::NtesukiTable::
   {
     std::cerr << "~NtesukiTable size " << size()
 	      << ", cache hit " << table->numCacheHit
-	      << ", table full " << table->numRecordAfterFull << "\n";
+	      << ", table full " << table->gcCount << "\n";
 
     ntesuki_hash_map::const_iterator hit = this->begin();
     while (hit != this->end())

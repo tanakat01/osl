@@ -23,6 +23,9 @@ osl::ntesuki::NtesukiRecord::state = NULL;
 osl::ntesuki::NtesukiMoveGenerator *
 osl::ntesuki::NtesukiRecord::mg = NULL;
 
+int osl::ntesuki::NtesukiRecord::
+pass_count = 0;
+
 /* constructor
  */
 osl::ntesuki::NtesukiRecord::
