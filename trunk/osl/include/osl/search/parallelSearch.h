@@ -4,6 +4,7 @@
 #include "osl/misc/atomicCounter.h"
 #include "osl/misc/alarm.h"
 #include "osl/stl/vector.h"
+#include "osl/stl/slist.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/thread.hpp>
@@ -41,7 +42,8 @@ namespace osl
       int priority;
       uint64_t blocking;
       volatile bool must_stop_now;
-      boost::weak_ptr<JobContent> child;
+      typedef slist<boost::weak_ptr<JobContent> > list_t;
+      list_t children;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
 		     blocking(0),
@@ -78,8 +80,9 @@ namespace osl
 	priority=p;
       }
       void stopNow();
-      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
-	child = new_child;
+      void addChildJob(const boost::shared_ptr<JobContent>& new_child) {
+	boost::mutex::scoped_lock lk(mutex);
+	children.push_front(new_child);
       }
       bool stopping() const {
 	return must_stop_now;
@@ -137,17 +140,19 @@ namespace osl
       void checkStop() const {
 	job_content->checkStop();
       }
-      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
+      void addChildJob(const boost::shared_ptr<JobContent>& new_child) {
 	if (job_content)
-	  job_content->setChildJob(new_child);
+	  job_content->addChildJob(new_child);
       }
       friend class JobPool;
     };
     class JobPool
     {
       std::list<Job> jobs;
+      friend class ParallelSearch;
     public:
       typedef std::list<Job>::iterator iterator;
+      typedef std::list<Job>::const_iterator const_iterator;
       void push_back(Job job) {
 	jobs.push_back(job);
       }
@@ -367,6 +372,7 @@ namespace osl
 
       void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }
       bool stopMaster();
+      void reportWorkers();
     private:
       friend class JobContent;
       friend class IncActiveHelper;

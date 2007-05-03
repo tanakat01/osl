@@ -354,7 +354,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
   worker->checkStop();
   {
     Job current = worker->getCurrentJob();
-    current.setChildJob(helper);
+    current.addChildJob(helper);
   }
   while (moves->size()-index>1) {
     testTimeOut();

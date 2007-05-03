@@ -497,16 +497,15 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
     }
   }
 #endif
-  if (has_record) {
+  if (! in_pv && has_record) {
     if (record->hasStaticValue()) {
-      // upper bound は depth/pv に因らない
+      // upper bound は depth に因らない
       if (EvalTraits<P>::betterThan(alpha, record->staticValue())) {
 	assert(record->staticValue() % 2 == 0);
 	return record->staticValue();
       }
       if (record->staticValueType() == QuiescenceRecord::EXACT
-	  && ((! in_pv && record->staticValueDepth() >= depth())
-	      || record->staticValueDepth() == QSearchTraits::CheckmateSpecialDepth)) {
+	  && (record->staticValueDepth() >= depth())) {
 	assert(record->staticValue() % 2 == 0);
 	return record->staticValue();
       }
@@ -611,7 +610,7 @@ void osl::search::QuiescenceSearch2<EvalT>::
 recordGeneration(QuiescenceRecord *record, MOVE_TYPE type, 
 		 const MoveVector& moves)
 {
-  if (has_record)
+  if (has_record && depthFromRoot() < 2)
   {
     record->addMoves(type, moves);
   }
@@ -817,7 +816,9 @@ searchMain(QuiescenceRecord *record,
   }
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
-  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move)) {
+  if ((depth() <= 4)
+      ? ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move)
+      : state.isWinningStateShort<P>(2, checkmate_move)) {
     const int result = base_t::winByCheckmate(P);
     assert(checkmate_move.isValid());
     if(has_record)
