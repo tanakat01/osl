@@ -344,6 +344,25 @@ ParallelSearch::checkStop() {
   worker->checkStop();
 }
 
+namespace osl
+{
+  namespace search
+  {
+    struct WorkerProxy 
+    {
+      Worker *original;
+      explicit WorkerProxy(Worker *o) : original(o)
+      {
+      }
+      void operator()()
+      {
+	original->operator()();
+      }
+    };
+  }
+}
+
+
 void osl::search::
 ParallelSearch::makeWorkers() {
   {
@@ -354,7 +373,7 @@ ParallelSearch::makeWorkers() {
       incActives();
       Worker *worker=new Worker(this);
       addInLock(worker);
-      new boost::thread(*worker);
+      new boost::thread(WorkerProxy(worker));
     }
     if (waiting.value()!=0) 
       shared_condition.notify_all();
