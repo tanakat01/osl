@@ -252,6 +252,76 @@ struct RecordPrinter2
   }
 };
 
+struct
+MarkAndSweep
+{
+  osl::state::NumEffectState &state;
+  osl::ntesuki::NtesukiTable::Table &table;
+  std::set<HashKey> reachable_keys;
+  int depth;
+
+  MarkAndSweep(osl::state::NumEffectState &s,
+	       osl::ntesuki::NtesukiTable::Table &t,
+	       osl::ntesuki::NtesukiRecord *r)
+    : state(s), table(t)
+  {
+  }
+
+  ~MarkAndSweep()
+  {
+    typedef std::vector<HashKey> keys_t;
+    keys_t garbage_list;
+    for (osl::ntesuki::NtesukiTable::Table::iterator it = table.begin();
+	 it != table.end(); ++it)
+    {
+      for (NtesukiRecord::RecordList::iterator p = it->second.begin();
+	   p != it->second.end(); ++p)
+      {
+	NtesukiRecord *record = &(*p);
+	if (reachable_keys.find(record->key) == reachable_keys.end())
+	{
+	  garbage_list.push_back(record->key);
+	}
+	else
+	{
+	  reachable_keys.erase(record->key);
+	}
+      }
+    }
+    for (keys_t::iterator it = garbage_list.begin();
+	 it != garbage_list.end(); ++it)
+    {
+      table.erase(*it);
+    }
+  }
+  void enter(osl::ntesuki::NtesukiRecord *r)
+  {
+    reachable_keys.insert(r->key);
+  }
+  void exit()
+  {
+  }
+
+  bool withChildMove(const osl::ntesuki::NtesukiMove& move,
+		     osl::ntesuki::NtesukiRecord *child)
+  {
+    return reachable_keys.find(child->key) == reachable_keys.end();
+  }
+
+  void noChildMove(const osl::ntesuki::NtesukiMove& move)
+  {
+  }
+
+  struct Compare
+  {
+    bool operator()(const osl::ntesuki::NtesukiMove& lhs,
+		    const osl::ntesuki::NtesukiMove& rhs)
+    {
+      return lhs.getMove() < rhs.getMove();
+    }
+  };
+};
+
 void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(unsigned int gc_size)
@@ -387,6 +457,9 @@ collectGarbage(unsigned int gc_size)
 	}
       }
     }
+    unsigned int before_mark_and_sweep = numEntry;
+    forEachRecordFromRoot<MarkAndSweep>();
+    garbage_size += before_mark_and_sweep - numEntry;
     std::cerr << small_subtree_size << "\t"
 	      << garbage_size << "\t"
 	      << numEntry << "\n";//DEBUG
