@@ -46,12 +46,13 @@ namespace osl
       CArray<MoveType, MaxDepth> move_type;
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
+      uint64_t blocking;
 #ifdef OSL_SMP
       typedef CheckmateSearcherHolder<SearchState2::checkmate_t> holder_t;
       boost::shared_ptr<holder_t> checkmate_holder;
 #endif
 
-      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60)
+      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60), blocking(0)
       {
       }
     };

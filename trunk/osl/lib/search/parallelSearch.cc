@@ -82,6 +82,30 @@ void osl::search::JobContent::stopNow() {
 }
 
 /* ------------------------------------------------------------------------- */
+osl::search::JobPool::iterator
+osl::search::JobPool::getBlockingJob(uint64_t blocking)
+{
+  for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+    if (blocking & ~(p->getBlocking()))
+      continue;
+    return p;
+  }
+  return end();
+}
+
+osl::search::JobPool::iterator
+osl::search::JobPool::getBlockingJobLeast(uint64_t blocking)
+{
+  iterator last_found = jobs.end();
+  for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+    if (blocking & ~(p->getBlocking()))
+      continue;
+    last_found = p;
+  }
+  return last_found;
+}
+
+/* ------------------------------------------------------------------------- */
 void osl::search::Worker::operator()(void) {
   th=new boost::thread();
   for (;;) {
@@ -126,6 +150,11 @@ void osl::search::Worker::push_back(Job job) {
 bool osl::search::Worker::pop_back_job() {
   boost::mutex::scoped_lock lk(parent->shared_mutex);
   return job_pool->pop_back();
+}
+
+bool osl::search::Worker::pop_back_job(JobContent *content) {
+  boost::mutex::scoped_lock lk(parent->shared_mutex);
+  return job_pool->pop_back(content);
 }
 
 void osl::search::Worker::checkStop() const {
@@ -196,6 +225,90 @@ ParallelSearch::getJobNonBlock(Worker *w)
 }
 
 const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlockLeast(Worker *w)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+    int max_priority=-1;
+    int max_i= -1;
+    for (size_t i=0;i<workers.size();i++) {
+      int priority=workers[i]->getPriorityMax();
+      if (priority>max_priority) {
+	max_priority=priority;
+	max_i=i;
+      }
+    }
+    if (max_i>=0) {
+      Job ret=workers[max_i]->getJobMax(w);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+
+    int min_priority=JobContent::NotFoundPriority;
+    int min_i= -1;
+    JobPool::iterator min_p;
+    for (size_t i=0;i<workers.size();i++) {
+      JobPool::iterator p = workers[i]->job_pool->getBlockingJob(blocking);
+      if (p == workers[i]->job_pool->end())
+	continue;
+      int priority=p->getPriority();
+      if (priority<min_priority) {
+	min_priority=priority;
+	min_i=i;
+	min_p = p;
+      }
+    }
+    if (min_i>=0) {
+      Job ret=workers[min_i]->job_pool->getJob(w, min_p);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlockLeast(Worker *w, uint64_t blocking)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+
+    int max_priority=-1;
+    int max_i= -1;
+    JobPool::iterator max_p;
+    for (size_t i=0;i<workers.size();i++) {
+      JobPool::iterator p = workers[i]->job_pool->getBlockingJobLeast(blocking);
+      if (p == workers[i]->job_pool->end())
+	continue;
+      int priority=p->getPriority();
+      if (priority>max_priority) {
+	max_priority=priority;
+	max_i=i;
+	max_p = p;
+      }
+    }
+    if (max_i>=0) {
+      Job ret=workers[max_i]->job_pool->getJob(w, max_p);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
 ParallelSearch::getJob(Worker *w)
 {
   IncWaitingHelper incWaitingHelper(parallelSearch);
@@ -244,7 +357,7 @@ ParallelSearch::makeWorkers() {
       new boost::thread(*worker);
     }
     if (waiting.value()!=0) 
-      notify_one();
+      shared_condition.notify_all();
 #else
     if (waiting.value()==0) {
       if (num_actives.value()<num_cpus) {

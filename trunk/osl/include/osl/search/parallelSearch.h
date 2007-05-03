@@ -7,6 +7,7 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/thread.hpp>
+#include <boost/cstdint.hpp>
 #include <deque>
 #include <stdexcept>
 
@@ -38,15 +39,17 @@ namespace osl
       Worker* worker;
       volatile bool finished;
       int priority;
+      uint64_t blocking;
       volatile bool must_stop_now;
       boost::weak_ptr<JobContent> child;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
+		     blocking(0),
 		     must_stop_now(false)
       {
       }
-      explicit JobContent(int priority)
-	: worker(0), finished(0), priority(priority),
+      explicit JobContent(int priority, uint64_t b=0)
+	: worker(0), finished(0), priority(priority), blocking(b),
 	  must_stop_now(false)
       {
 	assert(priority<NotFoundPriority);
@@ -67,6 +70,9 @@ namespace osl
       void waitResult();
       int getPriority() const{
 	return priority;
+      }
+      uint64_t getBlocking() const{
+	return blocking;
       }
       void setPriority(int p) {
 	priority=p;
@@ -122,6 +128,9 @@ namespace osl
       int getPriority() const{
 	return job_content->getPriority();
       }
+      uint64_t getBlocking() const{
+	return job_content->getBlocking();
+      }
       void stopNow() const {
 	job_content->stopNow();
       }
@@ -132,11 +141,13 @@ namespace osl
 	if (job_content)
 	  job_content->setChildJob(new_child);
       }
+      friend class JobPool;
     };
     class JobPool
     {
-      std::deque<Job> jobs;
+      std::list<Job> jobs;
     public:
+      typedef std::list<Job>::iterator iterator;
       void push_back(Job job) {
 	jobs.push_back(job);
       }
@@ -146,10 +157,24 @@ namespace osl
 	jobs.pop_back();
 	return true;
       }
+      bool pop_back(JobContent *content) {
+	for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+	  if (p->job_content.get() == content) {
+	    jobs.erase(p);
+	    return true;
+	  }
+	}
+	return false;
+      }
       int getPriority() const{
 	if (jobs.empty()) 
 	  return JobContent::NotFoundPriority;
 	return jobs.front().getPriority();
+      }
+      int getPriorityMax() const{
+	if (jobs.empty()) 
+	  return -1;
+	return jobs.back().getPriority();
       }
       /** call with shared_mutex locked */
       const Job getJob(Worker *worker) {
@@ -160,6 +185,26 @@ namespace osl
 	ret.setWorker(worker);
 	return ret;
       }
+      const Job getJobMax(Worker *worker) {
+	if (jobs.empty()) 
+	  return Job();
+	Job ret=jobs.back();
+	jobs.pop_back();
+	ret.setWorker(worker);
+	return ret;
+      }
+      // iterator を操作する間は shared_mutex をlock
+      iterator getBlockingJob(uint64_t);
+      iterator getBlockingJobLeast(uint64_t);
+      const Job getJob(Worker *worker, iterator p) 
+      {
+	assert(p!=jobs.end());
+	Job ret = *p;
+	jobs.erase(p);
+	ret.setWorker(worker);
+	return ret;
+      }
+      iterator end() { return jobs.end(); }
       void clear(){
 	jobs.clear();
       }
@@ -187,8 +232,15 @@ namespace osl
 	Job ret=job_pool->getJob(w);
 	return ret;
       }
+      const Job getJobMax(Worker *w) {
+	Job ret=job_pool->getJobMax(w);
+	return ret;
+      }
       int getPriority() const{
 	return job_pool->getPriority();
+      }
+      int getPriorityMax() const{
+	return job_pool->getPriorityMax();
       }
       boost::thread* getThread() const{
 	return th;
@@ -197,6 +249,7 @@ namespace osl
       void push_back(Job job);
       /** shared_mutex を lock する */
       bool pop_back_job();
+      bool pop_back_job(JobContent*);
     public:      
       void checkStop() const;
       const Job getCurrentJob() const{
@@ -286,6 +339,10 @@ namespace osl
       const Job getJob(Worker *w);
       const Job getJobInLock(Worker *w);
       const Job getJobNonBlock(Worker *w);
+      const Job getJobNonBlockLeast(Worker *w);
+      /** blocking にbitが立っていれば、そのbitを持つjobのみ */
+      const Job getJobNonBlock(Worker *w, uint64_t blocking);
+      const Job getJobNonBlockLeast(Worker *w, uint64_t blocking);
       /**
        * 現在のスレッドに相当するWorkerを返す．
        * 対応するものがない場合は，新たにallocateする．
