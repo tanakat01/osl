@@ -607,7 +607,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(window.beta(P) % 2);
   setRoot(limit);
   assert(curDepth() == 0);
+#ifdef OSL_SMP
   assert(shared_id.shared_available);
+#endif
 
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
