@@ -678,7 +678,7 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
 	  }
 	  if (! another_job.isNull()) {
 	    try{
-	      SetCurrentJobLock(*worker,another_job);
+	      SetCurrentJobLock lk(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
 	      another_job();
 	    }

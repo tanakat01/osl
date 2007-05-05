@@ -563,7 +563,7 @@ void osl::search::QuiescenceSearch<EvalT>::
 recordGeneration(QuiescenceRecord *record, MOVE_TYPE type, 
 		 const MoveVector& moves)
 {
-  if (has_record)
+  if (has_record && depthFromRoot() <= 1)
   {
     record->addMoves(type, moves);
   }

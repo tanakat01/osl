@@ -75,6 +75,7 @@ void osl::search::JobContent::checkStop(){
 }
 
 void osl::search::JobContent::stopNow() {
+  // std::cerr << "stopped job id " << id() << "\n";
   must_stop_now=true;
   boost::mutex::scoped_lock lk(mutex);
   for (list_t::iterator p=children.begin(); p!=children.end(); ++p) {
@@ -87,11 +88,26 @@ void osl::search::JobContent::stopNow() {
 #else
     if (boost::shared_ptr<JobContent> ptr = p->lock()) {
       if (! ptr->stopping()) {
+	// std::cerr << "  => stop job id " << (ptr ? ptr->id() : -1) << "\n";
 	ptr->stopNow();
       }
     }
 #endif
   }
+}
+
+void osl::search::JobContent::dump() const {
+  std::cerr << " id " << id() << " w " << worker
+	    << " f " << std::boolalpha << finished
+	    << " p " << priority << " b " <<blocking
+	    << " stop " << must_stop_now << " children ";
+  for (list_t::const_iterator p=children.begin(); p!=children.end(); ++p) {
+    if (boost::shared_ptr<JobContent> ptr = p->lock()) {
+      std::cerr << "job id " << (ptr ? ptr->id() : -1) << " " 
+		<< std::boolalpha << ptr->stopping() << " ";
+    }
+  }
+  std::cerr << "\n";
 }
 
 /* ------------------------------------------------------------------------- */

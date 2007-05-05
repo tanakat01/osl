@@ -58,11 +58,13 @@ namespace osl
       }
       virtual ~JobContent();
       virtual void operator()(void)=0;
+      virtual int id() const { return 0; }
       void setFinished(bool val) {
 	boost::mutex::scoped_lock lk(mutex);
 	finished=val;
 	condition.notify_all();
       }
+      void dump() const;
       bool isFinished() const{
 	return finished;
       }
@@ -110,6 +112,7 @@ namespace osl
       bool isNull() const{
 	return !job_content;
       }
+      JobContent* getContent() { return job_content.get(); }
       void operator()(void) {
 	ExitNullJobLock lock(job_content);
 	assert(!isNull());
