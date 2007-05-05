@@ -22,6 +22,10 @@ namespace osl
 	Mutex::scoped_lock lk(m);
 	count++;
       }
+      int valueAndinc(){
+	Mutex::scoped_lock lk(m);
+	return count++;
+      }
       void dec(){
 	Mutex::scoped_lock lk(m);
 	count--;

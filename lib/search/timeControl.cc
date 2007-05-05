@@ -15,8 +15,9 @@ secondsForThisMove(int totalSeconds)
     return 15;
   if (totalSeconds < 6*60)
     return 22;
-  if (totalSeconds < 8*60)
-    return 30;
+  // if (totalSeconds < 8*60)
+  return 43;
+#if 0
   if (totalSeconds < 10*60)
     return 42;
   if (totalSeconds < 12*60)
@@ -28,6 +29,7 @@ secondsForThisMove(int totalSeconds)
   if (totalSeconds < 2*60*60)	// 2h
     return 270;
   return 600;
+#endif
 }
 
 /* ------------------------------------------------------------------------- */

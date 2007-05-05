@@ -565,7 +565,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
       || (! my_king.template canPromote<PlayerTraits<P>::opponent>())) //¼«¿Ø°Ê³°
     QuiescenceGenerator<P>::kingWalk(state, src);
 
-  if (limit >= 400) {
+  if (1/*limit >= 400*/) {
     // advance pawn
     for (int i=Ptype_Table.getIndexMin(PAWN); i<Ptype_Table.getIndexLimit(PAWN); ++i) {
       const Piece pawn = state.getPieceOf(i);
@@ -620,25 +620,26 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
     base_prob = 200;
   else if (moves.size() < 3 || src.size() < 5)
     base_prob = 350;
-  
-  for (size_t i=0; i<src.size(); ++i) {
-    const Move m = src[i];
-    int consumption = std::max(200,(int)(base_prob-src.size()+i));
+  if (base_prob <= limit) {
+    for (size_t i=0; i<src.size(); ++i) {
+      const Move m = src[i];
+      int consumption = std::max(200,(int)(base_prob-src.size()+i));
 #ifdef SAFE_MOVE_ONLY
-    if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
-      continue;
-    if (! m.isDrop() && m.ptype() != KING
-	&& my_pins.test(state.getPieceOnBoard(m.from()).number())) {
-      if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+      if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
 	continue;
-    }
+      if (! m.isDrop() && m.ptype() != KING
+	  && my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	  continue;
+      }
 #endif
-    if (consumption <= limit && marker.registerIfNew(state, m))
-      moves.push_back(MoveLogProb(m, consumption));
+      if (consumption <= limit && marker.registerIfNew(state, m))
+	moves.push_back(MoveLogProb(m, consumption));
+    }
   }
-
+  
   // bigram attack
-  if (limit >= 300) {
+  if (1/*limit >= 300*/) {
     MoveLogProbVector src;
     const category::CategoryEnv env(&state, limit, &sstate.history(), progress,
 				    record);
@@ -653,8 +654,9 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
 	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	  continue;
       }
-#endif      
-      moves.push_back(src[i]);
+#endif
+      if (src[i].getLogProb() <= limit)
+	moves.push_back(src[i]);
     }
   }
   if (limit >= 200) {
