@@ -457,12 +457,12 @@ collectGarbage(unsigned int gc_size)
 	}
       }
     }
+#if 0
     unsigned int before_mark_and_sweep = numEntry;
     forEachRecordFromRoot<MarkAndSweep>();
     garbage_size += before_mark_and_sweep - numEntry;
-    std::cerr << small_subtree_size << "\t"
-	      << garbage_size << "\t"
-	      << numEntry << "\n";//DEBUG
+#endif
+    //std::cerr << small_subtree_size << "\t" << garbage_size << "\t" << numEntry << "\n";//DEBUG
     small_subtree_size += 4;
   }
   small_subtree_size -= 4;
