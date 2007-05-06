@@ -1,0 +1,93 @@
+/* alphaBeta2.t.cc
+ */
+#include "osl/search/alphaBeta2.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/record/csaRecord.h"
+#include "osl/record/csaString.h"
+#include "osl/oslConfig.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+
+#include <fstream>
+#include <iostream>
+#include <string>
+
+class AlphaBeta2Test : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(AlphaBeta2Test);
+  CPPUNIT_TEST(testCopy);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testCopy();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBeta2Test);
+
+using namespace osl;
+using namespace osl::search;
+
+extern bool isShortTest;
+void AlphaBeta2Test::testCopy()
+{
+  eval::ProgressEval::setUp();
+  
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=100;
+  if (isShortTest) 
+    count=10;
+  DualCheckmateSearcher<> checkmate;
+  SimpleHashTable table(800, -1);
+  CountRecorder recorder;
+  std::string file_name;
+  while((ifs >> file_name) && ++i<count)
+  {
+    if(file_name == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << file_name << " ";
+    Record rec=CsaFile(OslConfig::testCsaFile(file_name)).getRecord();
+    table.clear();
+    HashEffectState initial_state(rec.getInitialState());
+
+    AlphaBeta2 searcher(initial_state, checkmate, &table, recorder);
+    vector<osl::Move> moves=rec.getMoves();
+    const int limit = 800;
+    searcher.setRoot(limit);
+
+    for (unsigned int i=0; i<std::min((size_t)63,moves.size()); i++) {
+      MoveLogProbVector generated;
+
+      MoveLogProb m = searcher.nextMoveOfTurn(); // drop first move
+      if (! m.validMove())
+	break;
+
+      AlphaBeta2 searcher2(searcher);
+      for (m = searcher.nextMoveOfTurn(); m.validMove(); 
+	   m = searcher.nextMoveOfTurn()) {	
+	generated.push_back(m);
+
+	if (! isShortTest) {
+	  AlphaBeta2 searcher3(searcher2);
+	  MoveLogProb m3 = searcher3.nextMoveOfTurn();
+	  CPPUNIT_ASSERT_EQUAL(m, m3);
+	}
+
+	MoveLogProb m2 = searcher2.nextMoveOfTurn();
+	CPPUNIT_ASSERT_EQUAL(m, m2);
+      }
+
+      searcher.makeMove(moves[i]);
+    }
+  }  
+}
+
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

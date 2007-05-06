@@ -1,0 +1,34 @@
+-include makefile.local
+include makefile.conf
+ETAGS ?= etags
+
+all : 
+	$(MAKE) -C lib
+ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
+else
+	$(MAKE) -C lib/third_party/$(TCMALLOC)
+endif
+	$(MAKE) -C test
+	$(MAKE) -C sample
+prof : 
+	$(MAKE) PROFILE=true -C lib
+
+clean:
+	$(MAKE) -C lib clean
+	$(MAKE) -C release clean
+	$(MAKE) -C test clean
+	$(MAKE) -C sample clean
+	$(MAKE) -C doc clean
+cleandeps:
+	rm -rf lib/.deps lib/.objs lib/lib*.a
+	rm -rf release/.deps release/.objs release/lib*.a
+	rm -rf sample/.deps sample/.objs
+	rm -rf test/.deps test/.objs
+
+tags:
+	-rm TAGS
+	for d in include/osl lib; do \
+          find $$d \( -name "*.h" -o -name "*.cc" -o -name "*.tcc" \) -exec $(ETAGS) --append --language=c++ {} \;; \
+	done
+html:
+	cd doc; $(MAKE)

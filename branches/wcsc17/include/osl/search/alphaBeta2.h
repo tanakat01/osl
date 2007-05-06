@@ -1,0 +1,274 @@
+/* alphaBeta2.h
+ */
+#ifndef _ALPHA_BETA2_H
+#define _ALPHA_BETA2_H
+
+#include "osl/search/realizationProbability.h"
+#include "osl/search/searchBase.h"
+#include "osl/search/searchState2.h"
+#include "osl/search/searchRecorder.h"
+#include "osl/search/passCounter.h"
+#include "osl/search/killerMoveTable.h"
+#include "osl/search/hasTimer.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/eval/evalTraits.h"
+#include "osl/eval/progressEval.h"
+#include "osl/misc/realTime.h"
+#include "osl/container/moveStack.h"
+#include "osl/stat/average.h"
+#include <boost/scoped_array.hpp>
+#include <iosfwd>
+
+#ifdef OSL_SMP
+#  include "osl/search/checkmateSearcherHolder.h"
+#  include <boost/shared_ptr.hpp>
+#endif
+
+namespace osl
+{
+  namespace search
+  {
+    class SimpleHashRecord;
+    class SimpleHashTable;
+    class MoveGenerator;
+
+    /**
+     * AlphaBeta2のデータメンバーでdefault copy constructor でcopy可能なもの。
+     */
+    struct AlphaBeta2Common
+    {
+      enum { MaxDepth = 64 };
+      eval::ProgressEval eval;
+      PassCounter pass_count;
+      misc::RealTime timer;
+      enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
+      /** 現在の深さでの作成状態, nextMove() で利用 */
+      CArray<MoveType, MaxDepth> move_type;
+      typedef FixedCapacityVector<Move,4> killer_t;
+      CArray<killer_t, MaxDepth> killers;
+      uint64_t blocking;
+#ifdef OSL_SMP
+      typedef CheckmateSearcherHolder<SearchState2::checkmate_t> holder_t;
+      boost::shared_ptr<holder_t> checkmate_holder;
+#endif
+
+      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60), blocking(0)
+      {
+      }
+    };
+
+    /**
+     * AlphaBeta の書き直し版
+     */
+    class AlphaBeta2
+      : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
+	public SearchState2, public HasTimer, private AlphaBeta2Common
+    {
+    public:
+      typedef eval::ProgressEval eval_t;
+    private:
+      /** 静止探索も含めたノード数 */
+      size_t node_count;
+      FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
+      stat::Average mpn, mpn_cut;
+    public:
+      explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
+			  SimpleHashTable *t, CountRecorder&);
+      // do *not* share checkmate_holder to clear table after makemove
+      AlphaBeta2(const AlphaBeta2& src);
+      // share checkmate_holder
+      AlphaBeta2(const AlphaBeta2& src, bool in_split);
+      ~AlphaBeta2();
+
+      class Window
+      {
+	CArray<int,2> values;
+      public:
+	explicit Window(int a=0) { values.fill(a); }
+	Window(int a, int b) 
+	{
+	  values[0] = a;
+	  values[1] = b;
+	}
+	Window(Player P, int a=0, int b=0) 
+	{
+	  alpha(P) = a;
+	  beta(P) = b;
+	}
+	int& alpha(Player P) { 
+	  return values[playerToIndex(P)]; 
+	}
+	int& beta(Player P) { 
+	  return values[playerToIndex(alt(P))]; 
+	}
+
+	int alpha(Player P) const { 
+	  return values[playerToIndex(P)]; 
+	}
+	int beta(Player P) const { 
+	  return values[playerToIndex(alt(P))]; 
+	}
+	bool isConsistent() const { 
+	  return eval::notLessThan(BLACK, beta(BLACK), alpha(BLACK));
+	}
+	bool null() const { return values[0] == values[1]; }
+      };
+
+      /** 
+       * entrance of alpha beta window search.
+       *
+       * see http://www.logos.t.u-tokyo.ac.jp/~gekisashi/algorithm/re_search.html.
+       * rootDepth, curLimit are initialized here.
+       */
+      template <Player P>
+      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move,
+			      int limit);
+      static const Window fullWindow(Player P)
+      {
+	return Window(P, winThreshold(alt(P)), winThreshold(P));
+      }
+      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
+      {
+	const Player P = state().getTurn();
+	if (P == BLACK)
+	  return alphaBetaSearchRoot<BLACK>(window, best_move, limit);
+	else
+	  return alphaBetaSearchRoot<WHITE>(window, best_move, limit);
+      }
+      int alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
+      {
+	Window full_window = fullWindow(state().getTurn());
+	return alphaBetaSearchRoot(full_window, best_move, limit);
+      }
+    
+      /**
+       * entrance of alpha beta iterative search.
+       */
+      Move computeBestMoveIteratively(int limit,
+				      const int step=100, 
+				      const int initialLimit=600,
+				      int nodeLimit=1600000,
+				      const misc::RealTime& timer
+				      =misc::RealTime(60));
+      bool isReasonableMove(Move move, int pawn_sacrifice=1);
+
+      size_t nodeCount() const { return node_count; }
+      void showPV(std::ostream&, Move) const;
+      void showPV(std::ostream&, int, Move) const;
+    private:
+      template <Player P> class NextMove;
+      friend class NextMove<BLACK>;
+      friend class NextMove<WHITE>;
+      template <Player P> class NextQMove;
+      friend class NextQMove<BLACK>;
+      friend class NextQMove<WHITE>;
+
+      /**
+       * alphaBetaSearch (move)
+       * - makeMove(move)
+       * - => alphaBetaSearchAfterMove
+       * -- search extension etc.
+       * -- => searchAllMoves => alphaBetaSearch (child move)
+       * - unmakeMove(move)
+       */
+      template <Player P>
+      int alphaBetaSearch(const MoveLogProb& move, Window window,
+			  bool in_pv);
+      template <Player P>
+      int alphaBetaSearchAfterMove(const MoveLogProb& move, 
+				   Window window, bool in_pv);
+      template <Player P> int quiesce(Window);
+      template <Player P> int quiesceExp(Window);
+
+      template <Player P>
+      int searchAllMoves(SimpleHashRecord*, Window w);
+      template <Player P>
+      int searchAllMoves(Move m, int limit_consumption, 
+			 SimpleHashRecord*, Window w);
+
+      template <Player P>
+      bool examineOneMove(const MoveLogProb& m, Window& w, 
+			  MoveLogProb& best_move, int& best_value,
+			  bool in_pv);
+
+      /** 初めの方で詰みを読む */
+      template <Player P>
+      bool tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move);
+      /** 負けそうな時にさらに詰みを読む */
+      template <Player P>
+      bool tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
+			     int node_count,
+			     int best_value);
+
+      /** 詰めろの有無を確認 */
+      template <Player P>
+      void testThreatmate(SimpleHashRecord *record, bool in_pv);
+
+      /** alpha値が求まった後で他の手を調べる */
+      template <Player P>
+      void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
+			    MoveLogProb&, int&);
+
+      template <Player P> int quiesceRoot(Window, int depth_left, Move& best_move, DualThreatmateState);
+      template <Player P> int quiesce(Window, int depth_left, DualThreatmateState);
+      template <Player P>
+      bool quiesceWithMove(Move, Window, int, Move&, int&, const DualThreatmateState&);
+    public:
+      // only for test
+      template <Player P>
+      const MoveLogProb nextMove();
+      MoveType currentMoveType() const { return move_type[curDepth()]; }
+      const MoveLogProb nextMoveOfTurn() 
+      {
+	if (state().getTurn() == BLACK)
+	  return nextMove<BLACK>();
+	else
+	  return nextMove<WHITE>();
+      }
+      void setRoot(int limit);
+      void makeMove(Move);
+    private:
+      void updateCheckmateCount();
+      bool tryPass(SimpleHashRecord *record, Player P) const;
+      MoveGenerator& makeGenerator();
+      static MoveGenerator *alloc();
+      static void dealloc(MoveGenerator *);
+#ifdef OSL_SMP
+    public:
+      struct NodeProperty;
+      template <Player P> struct SearchJob;
+      template <Player P> struct SearchJobData;
+      struct Shared;
+      friend class Shared;
+      friend class SearchJob<BLACK>;
+      friend class SearchJob<WHITE>;
+    private:
+      template <Player P>
+      void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
+			       MoveLogProb&, int&);
+      template <Player P>
+      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared, 
+			       const boost::shared_ptr<SearchJob<P> >&);
+      template <Player P>
+      void testMoveRoot(Shared&, const MoveLogProb&);
+
+      template <Player P>
+      bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
+			     int& tried_moves);
+      template <Player P>
+      void examineMovesOther(const boost::shared_ptr<Shared>&, 
+			     const boost::shared_ptr<SearchJob<P> >&);
+      template <Player P>
+      bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
+#endif
+    }; // class AlphaBeta2
+
+  } // namespace search
+  using search::AlphaBeta2;
+} // namespace osl
+
+#endif /* _ALPHA_BETA2_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
