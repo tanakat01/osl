@@ -75,24 +75,14 @@ void osl::search::JobContent::checkStop(){
 }
 
 void osl::search::JobContent::stopNow() {
-  // std::cerr << "stopped job id " << id() << "\n";
   must_stop_now=true;
   boost::mutex::scoped_lock lk(mutex);
   for (list_t::iterator p=children.begin(); p!=children.end(); ++p) {
-#if 0
-    if (*p) {
-      if (! (*p)->stopping()) 
-	(*p)->stopNow();
-      p->reset();
-    }
-#else
     if (boost::shared_ptr<JobContent> ptr = p->lock()) {
       if (! ptr->stopping()) {
-	// std::cerr << "  => stop job id " << (ptr ? ptr->id() : -1) << "\n";
 	ptr->stopNow();
       }
     }
-#endif
   }
 }
 
