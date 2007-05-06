@@ -7,19 +7,18 @@
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/safeMove.h"
-#include "osl/move_classifier/check_.h"
-#include "osl/move_generator/escape_.h"
+#include "osl/move_classifier/check.h"
+#include "osl/move_generator/escape.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/move_generator/addEffect_.h"
-#include "osl/move_generator/addEffect_.tcc"
+#include "osl/move_generator/addEffect.h"
+#include "osl/move_generator/addEffect.tcc"
 #include "osl/move_generator/addEffect8.h"
-#include "osl/move_generator/addEffect8Defense.h"
 #include "osl/move_generator/kingWalk.h"
 #include "osl/move_generator/drop.h"
 #include "osl/move_generator/dropAroundKing8.h"
 #include "osl/move_generator/openKingRoad.h"
-#include "osl/move_generator/capture_.h"
-#include "osl/move_generator/capture_.tcc"
+#include "osl/move_generator/capture.h"
+#include "osl/move_generator/capture.tcc"
 #include "osl/move_generator/captureEffectToAroundKing8.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
@@ -187,13 +186,6 @@ namespace osl
 	}
       }
       
-      moves.reserve(check_candidates.size()
-		    + move_candidates.size()
-		    - deleted);
-      for (size_t i = 0; i < check_candidates.size(); ++i)
-      {
-	moves.push_back(NtesukiMove(check_candidates[i], NtesukiMove::CHECK_FLAG));
-      }
       for (size_t i = 0; i < move_candidates.size(); ++i)
       {
 	if (move_candidates[i] == Move::INVALID()) continue;
@@ -209,7 +201,11 @@ namespace osl
 			     0));
 	}
 
-	moves.push_back(NtesukiMove(move_candidates[i], NtesukiMove::NONE));
+	moves.push_front(NtesukiMove(move_candidates[i], NtesukiMove::NONE));
+      }
+      for (size_t i = 0; i < check_candidates.size(); ++i)
+      {
+	moves.push_front(NtesukiMove(check_candidates[i], NtesukiMove::CHECK_FLAG));
       }
       
 #else
@@ -219,7 +215,7 @@ namespace osl
       
       const Position opKingPosition =
 	state.getKingPosition (alt(state.getTurn ()));
-      
+
       for (unsigned int i=0; i<all_moves.size(); ++i)
       {
 	const Move m = all_moves[i];
@@ -231,7 +227,7 @@ namespace osl
 	 *  - ¼è¤ë¼ê
 	 */
 	const Position from = m.from();
-      
+
 	if (Neighboring25Direct::hasEffect(state, m.ptypeO(), m.to(),
 					   opKingPosition))
 	{
