@@ -2184,7 +2184,9 @@ isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 void osl::search::AlphaBeta2::
 showPV(std::ostream& os, int result, Move m) const
 {
+#ifdef OSL_SMP
   LightMutex::scoped_lock lk(cerr_mutex);
+#endif
   os << "  " << std::setfill(' ') << std::setw(6) << result << " ";
   showPV(os, m);
 }
