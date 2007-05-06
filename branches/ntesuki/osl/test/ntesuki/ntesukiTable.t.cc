@@ -13,6 +13,7 @@
 
 using namespace osl;
 using namespace osl::ntesuki;
+extern int isShortTest;
 
 class NtesukiTableTest : public CppUnit::TestFixture 
 {
@@ -142,7 +143,8 @@ void generate_valid_moves(const NumEffectState& state,
 }
 void NtesukiTableTest::testGC()
 {
-  NtesukiTable table(100, 10, false);
+  NtesukiTable table(100, 10, !isShortTest);
+  NtesukiTable::Table::largeGCCount = 1000;
   SimpleState sstate(HIRATE);
   NumEffectState state(sstate);
   HashKey key;
@@ -175,7 +177,7 @@ void NtesukiTableTest::testGC()
     NtesukiRecord *record = table.allocateRoot(key, PieceStand(), 0);
 
     CPPUNIT_ASSERT(record);
-    record->addChildCount(rand() % 1000);
+    record->addChildCount(i * 4);//Must be multiple of 4
     ++correct_size;
     if (correct_size > 100) correct_size = 11;
     CPPUNIT_ASSERT_EQUAL(correct_size, table.size());
