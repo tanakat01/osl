@@ -85,6 +85,7 @@ void CheckTest::testCount()
 			   "+\n").getInitialState());
 
   MoveLogProbVector moves;
+  eval::ProgressEval::setUp();
   eval::ProgressEval eval(neState);
   CategoryEnv env(&neState, 1000, 0, eval.progress32());
   CategoryUtil<Check>::generate(env,moves);

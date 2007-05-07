@@ -118,6 +118,7 @@ void osl::checkmate::
 TwinTableHolder::clear()
 {
   list_provider->clear();
+  clearTwins();
 }
 
 /* ------------------------------------------------------------------------- */

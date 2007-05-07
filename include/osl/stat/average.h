@@ -33,6 +33,8 @@ namespace osl
       }
       void merge(const Average& r) 
       {
+	if (r.elements == 0)
+	  return;
 	const double sum = average*elements + r.average*r.elements;
 	elements += r.elements;
 	average = sum / elements;

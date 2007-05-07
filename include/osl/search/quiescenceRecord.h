@@ -299,11 +299,12 @@ namespace osl
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
-	static_value_type = type;
+	assert(value % 2 == 0);
 	static_value = value;
-	static_value_depth = depth;
 	threat1 = t1;
 	threat2 = t2;
+	static_value_type = type;
+	static_value_depth = depth;
       }
       void setLowerBound(int depth, int bound, Move best_move)
       {
@@ -314,9 +315,9 @@ namespace osl
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= lower_depth)
 	{
-	  lower_depth = depth;
-	  lower_bound = bound;
 	  this->best_move = best_move;
+	  lower_bound = bound;
+	  lower_depth = depth;
 	}
       }
       void setUpperBound(int depth, int bound)
@@ -328,8 +329,8 @@ namespace osl
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= upper_depth)
 	{
-	  upper_depth = depth;
 	  upper_bound = bound;
+	  upper_depth = depth;
 	}
       }
       void setHistoryValue(int value)

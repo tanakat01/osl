@@ -20,7 +20,9 @@ ifneq ($(CXX),icc)
 ## gcc
 ifdef RELEASE
 WARNING_FLAGS += $(WARN_INLINE)
+ifndef PROFILE
 CXXOPTFLAGS += -fomit-frame-pointer
+endif
 else
 OTHERFLAGS = $(DEBUGFLAGS)
 endif
@@ -95,7 +97,7 @@ MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 	blockLongEffect.o trapRook.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o kanjiPrint.o 
-SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o \
+SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o searchMoveSorter.o searchWindow.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
 	quiescenceGenerator.o timeControl.o categoryFlags.o \
@@ -116,7 +118,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o \
-	checkmateIfCapture.o immediateCheckmate.o \
+	checkmateIfCapture.o immediateCheckmate.o checkMoveListProvider.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \

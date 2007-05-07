@@ -36,6 +36,7 @@ namespace osl
      * @param last_n 最後のn個を表示，0なら全て．
      */
     void dump(size_t last_n=0) const;
+    void dump(std::ostream&, size_t last_n=0) const;
   };
 } // namespace container
   using container::MoveStack;

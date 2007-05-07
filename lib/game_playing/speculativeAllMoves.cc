@@ -10,6 +10,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/category/categoryListUtil.h"
 #include "osl/category/standardMoveGenerator.h"
+#include "osl/move_generator/legalMoves.h"
 #include "osl/misc/realTime.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
@@ -113,6 +114,19 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 	insert(sorter, convert(turn, new_record->lowerBound()), qmoves[i]);
       else if (new_record->upperLimit() >= 0)
 	insert(sorter, convert(turn, new_record->upperBound()), qmoves[i]);
+    }
+    if (qmoves.empty()) {
+      LegalMoves::generate(state.state(), qmoves);
+      for (size_t i = 0; i < qmoves.size(); i++) {
+	const HashKey new_key = key.newHashWithMove(qmoves[i]);
+	const SimpleHashRecord *new_record = table.find(new_key);
+	if (! new_record)
+	  continue;
+	if (new_record->lowerLimit() >= 0)
+	  insert(sorter, 10000+convert(turn, new_record->lowerBound()), qmoves[i]); // trust lower bound
+	else if (new_record->upperLimit() >= 0)
+	  insert(sorter, convert(turn, new_record->upperBound()), qmoves[i]);
+      }
     }
     SearchMoveSet::const_range r(record.moves());
     for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)

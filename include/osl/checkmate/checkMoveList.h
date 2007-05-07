@@ -22,6 +22,11 @@ namespace osl
       }
 
       void setSize(size_t length, CheckMoveListProvider&);
+      void shrinkSize(size_t length)
+      {
+	assert(length <= static_cast<size_t>(last - first));
+	last = first + length;
+      }
       void setOne(const CheckMove& data, CheckMoveListProvider&);
 
       typedef const CheckMove* const_iterator;

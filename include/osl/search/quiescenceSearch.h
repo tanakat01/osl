@@ -149,7 +149,7 @@ namespace osl
       int searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
 			 int additional_depth=0);
     private:
-      template <Player P, bool has_record> inline
+      template <Player P, bool has_record>
       int searchMain(QuiescenceRecord *record, 
 		     int alpha, int beta, eval_t const& ev, Move last_move,
 		     int additional_depth);

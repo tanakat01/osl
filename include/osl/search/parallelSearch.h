@@ -4,9 +4,11 @@
 #include "osl/misc/atomicCounter.h"
 #include "osl/misc/alarm.h"
 #include "osl/stl/vector.h"
+#include "osl/stl/slist.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/thread.hpp>
+#include <boost/cstdint.hpp>
 #include <deque>
 #include <stdexcept>
 
@@ -38,26 +40,31 @@ namespace osl
       Worker* worker;
       volatile bool finished;
       int priority;
+      uint64_t blocking;
       volatile bool must_stop_now;
-      boost::weak_ptr<JobContent> child;
+      typedef slist<boost::weak_ptr<JobContent> > list_t;
+      list_t children;
     public:
       JobContent() : worker(0), finished(0), priority(DefaultPriority),
+		     blocking(0),
 		     must_stop_now(false)
       {
       }
-      explicit JobContent(int priority)
-	: worker(0), finished(0), priority(priority),
+      explicit JobContent(int priority, uint64_t b=0)
+	: worker(0), finished(0), priority(priority), blocking(b),
 	  must_stop_now(false)
       {
 	assert(priority<NotFoundPriority);
       }
       virtual ~JobContent();
       virtual void operator()(void)=0;
+      virtual int id() const { return 0; }
       void setFinished(bool val) {
 	boost::mutex::scoped_lock lk(mutex);
 	finished=val;
 	condition.notify_all();
       }
+      void dump() const;
       bool isFinished() const{
 	return finished;
       }
@@ -68,12 +75,16 @@ namespace osl
       int getPriority() const{
 	return priority;
       }
+      uint64_t getBlocking() const{
+	return blocking;
+      }
       void setPriority(int p) {
 	priority=p;
       }
       void stopNow();
-      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
-	child = new_child;
+      void addChildJob(const boost::shared_ptr<JobContent>& new_child) {
+	boost::mutex::scoped_lock lk(mutex);
+	children.push_front(new_child);
       }
       bool stopping() const {
 	return must_stop_now;
@@ -101,6 +112,7 @@ namespace osl
       bool isNull() const{
 	return !job_content;
       }
+      JobContent* getContent() { return job_content.get(); }
       void operator()(void) {
 	ExitNullJobLock lock(job_content);
 	assert(!isNull());
@@ -122,21 +134,28 @@ namespace osl
       int getPriority() const{
 	return job_content->getPriority();
       }
+      uint64_t getBlocking() const{
+	return job_content->getBlocking();
+      }
       void stopNow() const {
 	job_content->stopNow();
       }
       void checkStop() const {
 	job_content->checkStop();
       }
-      void setChildJob(const boost::shared_ptr<JobContent>& new_child) {
+      void addChildJob(const boost::shared_ptr<JobContent>& new_child) {
 	if (job_content)
-	  job_content->setChildJob(new_child);
+	  job_content->addChildJob(new_child);
       }
+      friend class JobPool;
     };
     class JobPool
     {
-      std::deque<Job> jobs;
+      std::list<Job> jobs;
+      friend class ParallelSearch;
     public:
+      typedef std::list<Job>::iterator iterator;
+      typedef std::list<Job>::const_iterator const_iterator;
       void push_back(Job job) {
 	jobs.push_back(job);
       }
@@ -146,10 +165,24 @@ namespace osl
 	jobs.pop_back();
 	return true;
       }
+      bool pop_back(JobContent *content) {
+	for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+	  if (p->job_content.get() == content) {
+	    jobs.erase(p);
+	    return true;
+	  }
+	}
+	return false;
+      }
       int getPriority() const{
 	if (jobs.empty()) 
 	  return JobContent::NotFoundPriority;
 	return jobs.front().getPriority();
+      }
+      int getPriorityMax() const{
+	if (jobs.empty()) 
+	  return -1;
+	return jobs.back().getPriority();
       }
       /** call with shared_mutex locked */
       const Job getJob(Worker *worker) {
@@ -160,6 +193,26 @@ namespace osl
 	ret.setWorker(worker);
 	return ret;
       }
+      const Job getJobMax(Worker *worker) {
+	if (jobs.empty()) 
+	  return Job();
+	Job ret=jobs.back();
+	jobs.pop_back();
+	ret.setWorker(worker);
+	return ret;
+      }
+      // iterator を操作する間は shared_mutex をlock
+      iterator getBlockingJob(uint64_t);
+      iterator getBlockingJobLeast(uint64_t);
+      const Job getJob(Worker *worker, iterator p) 
+      {
+	assert(p!=jobs.end());
+	Job ret = *p;
+	jobs.erase(p);
+	ret.setWorker(worker);
+	return ret;
+      }
+      iterator end() { return jobs.end(); }
       void clear(){
 	jobs.clear();
       }
@@ -187,8 +240,15 @@ namespace osl
 	Job ret=job_pool->getJob(w);
 	return ret;
       }
+      const Job getJobMax(Worker *w) {
+	Job ret=job_pool->getJobMax(w);
+	return ret;
+      }
       int getPriority() const{
 	return job_pool->getPriority();
+      }
+      int getPriorityMax() const{
+	return job_pool->getPriorityMax();
       }
       boost::thread* getThread() const{
 	return th;
@@ -197,6 +257,7 @@ namespace osl
       void push_back(Job job);
       /** shared_mutex を lock する */
       bool pop_back_job();
+      bool pop_back_job(JobContent*);
     public:      
       void checkStop() const;
       const Job getCurrentJob() const{
@@ -266,6 +327,8 @@ namespace osl
       volatile bool stop_all;
       void checkTime();
     public:
+      static const int MaxCPUs = 16;
+
       boost::condition shared_condition;
       boost::mutex shared_mutex;
 
@@ -284,6 +347,10 @@ namespace osl
       const Job getJob(Worker *w);
       const Job getJobInLock(Worker *w);
       const Job getJobNonBlock(Worker *w);
+      const Job getJobNonBlockLeast(Worker *w);
+      /** blocking にbitが立っていれば、そのbitを持つjobのみ */
+      const Job getJobNonBlock(Worker *w, uint64_t blocking);
+      const Job getJobNonBlockLeast(Worker *w, uint64_t blocking);
       /**
        * 現在のスレッドに相当するWorkerを返す．
        * 対応するものがない場合は，新たにallocateする．
@@ -294,6 +361,7 @@ namespace osl
       }
       void makeWorkers();
       void setNumCPUs(int n) {
+	assert(n <= MaxCPUs);
 	num_cpus=n;
       }
       int numCpus() const { return num_cpus; }
@@ -307,6 +375,7 @@ namespace osl
 
       void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }
       bool stopMaster();
+      void reportWorkers();
     private:
       friend class JobContent;
       friend class IncActiveHelper;

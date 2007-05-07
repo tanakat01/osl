@@ -15,6 +15,12 @@ std::ostream& osl::container::operator<<(std::ostream& os,MoveLogProbVector cons
   return os << std::endl;
 }
 
+bool osl::container::operator==(const MoveLogProbVector& l, const MoveLogProbVector& r)
+{
+  return l.size() == r.size()
+    && std::equal(l.begin(), l.end(), r.begin());
+}
+
 namespace osl
 {
   template <bool isLess>

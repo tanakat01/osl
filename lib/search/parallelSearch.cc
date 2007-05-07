@@ -2,6 +2,7 @@
  * parallelSearch.cc
  */
 #include "osl/search/parallelSearch.h"
+#include <bitset>
 #include <iostream>
 #include <time.h>
 
@@ -74,11 +75,63 @@ void osl::search::JobContent::checkStop(){
 }
 
 void osl::search::JobContent::stopNow() {
+  // std::cerr << "stopped job id " << id() << "\n";
   must_stop_now=true;
-  if (boost::shared_ptr<JobContent> ptr = child.lock()) {
-    if (! ptr->stopping())
-      ptr->stopNow();
+  boost::mutex::scoped_lock lk(mutex);
+  for (list_t::iterator p=children.begin(); p!=children.end(); ++p) {
+#if 0
+    if (*p) {
+      if (! (*p)->stopping()) 
+	(*p)->stopNow();
+      p->reset();
+    }
+#else
+    if (boost::shared_ptr<JobContent> ptr = p->lock()) {
+      if (! ptr->stopping()) {
+	// std::cerr << "  => stop job id " << (ptr ? ptr->id() : -1) << "\n";
+	ptr->stopNow();
+      }
+    }
+#endif
   }
+}
+
+void osl::search::JobContent::dump() const {
+  std::cerr << " id " << id() << " w " << worker
+	    << " f " << std::boolalpha << finished
+	    << " p " << priority << " b " <<blocking
+	    << " stop " << must_stop_now << " children ";
+  for (list_t::const_iterator p=children.begin(); p!=children.end(); ++p) {
+    if (boost::shared_ptr<JobContent> ptr = p->lock()) {
+      std::cerr << "job id " << (ptr ? ptr->id() : -1) << " " 
+		<< std::boolalpha << ptr->stopping() << " ";
+    }
+  }
+  std::cerr << "\n";
+}
+
+/* ------------------------------------------------------------------------- */
+osl::search::JobPool::iterator
+osl::search::JobPool::getBlockingJob(uint64_t blocking)
+{
+  for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+    if (blocking & ~(p->getBlocking()))
+      continue;
+    return p;
+  }
+  return end();
+}
+
+osl::search::JobPool::iterator
+osl::search::JobPool::getBlockingJobLeast(uint64_t blocking)
+{
+  iterator last_found = jobs.end();
+  for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
+    if (blocking & ~(p->getBlocking()))
+      continue;
+    last_found = p;
+  }
+  return last_found;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -126,6 +179,11 @@ void osl::search::Worker::push_back(Job job) {
 bool osl::search::Worker::pop_back_job() {
   boost::mutex::scoped_lock lk(parent->shared_mutex);
   return job_pool->pop_back();
+}
+
+bool osl::search::Worker::pop_back_job(JobContent *content) {
+  boost::mutex::scoped_lock lk(parent->shared_mutex);
+  return job_pool->pop_back(content);
 }
 
 void osl::search::Worker::checkStop() const {
@@ -196,6 +254,90 @@ ParallelSearch::getJobNonBlock(Worker *w)
 }
 
 const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlockLeast(Worker *w)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+    int max_priority=-1;
+    int max_i= -1;
+    for (size_t i=0;i<workers.size();i++) {
+      int priority=workers[i]->getPriorityMax();
+      if (priority>max_priority) {
+	max_priority=priority;
+	max_i=i;
+      }
+    }
+    if (max_i>=0) {
+      Job ret=workers[max_i]->getJobMax(w);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+
+    int min_priority=JobContent::NotFoundPriority;
+    int min_i= -1;
+    JobPool::iterator min_p;
+    for (size_t i=0;i<workers.size();i++) {
+      JobPool::iterator p = workers[i]->job_pool->getBlockingJob(blocking);
+      if (p == workers[i]->job_pool->end())
+	continue;
+      int priority=p->getPriority();
+      if (priority<min_priority) {
+	min_priority=priority;
+	min_i=i;
+	min_p = p;
+      }
+    }
+    if (min_i>=0) {
+      Job ret=workers[min_i]->job_pool->getJob(w, min_p);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
+ParallelSearch::getJobNonBlockLeast(Worker *w, uint64_t blocking)
+{
+  w->checkStop();		// may throw
+  {
+    boost::mutex::scoped_lock lk(shared_mutex);
+
+    int max_priority=-1;
+    int max_i= -1;
+    JobPool::iterator max_p;
+    for (size_t i=0;i<workers.size();i++) {
+      JobPool::iterator p = workers[i]->job_pool->getBlockingJobLeast(blocking);
+      if (p == workers[i]->job_pool->end())
+	continue;
+      int priority=p->getPriority();
+      if (priority>max_priority) {
+	max_priority=priority;
+	max_i=i;
+	max_p = p;
+      }
+    }
+    if (max_i>=0) {
+      Job ret=workers[max_i]->job_pool->getJob(w, max_p);
+      assert(!ret.isNull());
+      return ret;
+    }
+  }
+  return Job();
+}
+
+const osl::search::Job osl::search::
 ParallelSearch::getJob(Worker *w)
 {
   IncWaitingHelper incWaitingHelper(parallelSearch);
@@ -231,6 +373,25 @@ ParallelSearch::checkStop() {
   worker->checkStop();
 }
 
+namespace osl
+{
+  namespace search
+  {
+    struct WorkerProxy 
+    {
+      Worker *original;
+      explicit WorkerProxy(Worker *o) : original(o)
+      {
+      }
+      void operator()()
+      {
+	original->operator()();
+      }
+    };
+  }
+}
+
+
 void osl::search::
 ParallelSearch::makeWorkers() {
   {
@@ -241,10 +402,10 @@ ParallelSearch::makeWorkers() {
       incActives();
       Worker *worker=new Worker(this);
       addInLock(worker);
-      new boost::thread(*worker);
+      new boost::thread(WorkerProxy(worker));
     }
     if (waiting.value()!=0) 
-      notify_one();
+      shared_condition.notify_all();
 #else
     if (waiting.value()==0) {
       if (num_actives.value()<num_cpus) {
@@ -334,6 +495,33 @@ ParallelSearch::stopMaster()
   }
   *master_stop_flag.notify = Alarm::TIMEOUT;
   return true;
+}
+
+void osl::search::
+ParallelSearch::reportWorkers()
+{
+  boost::mutex::scoped_lock lk(shared_mutex);
+  std::cerr << "+++ workers\n";
+  for (size_t i=0;i<workers.size();i++) {
+    std::cerr << "worker " << i << " ";
+    if (workers[i]->current_job.isNull()) {
+      std::cerr << "null\n";
+      continue;
+    }
+    std::cerr << std::bitset<64>(workers[i]->current_job.getBlocking())
+	      << std::endl;
+    std::cerr << "pool " << i << "\n";
+    for (JobPool::const_iterator p=workers[i]->job_pool->jobs.begin();
+	 p!=workers[i]->job_pool->jobs.end(); ++p) {
+      std::cerr << p->getPriority() << " " << std::bitset<64>(p->getBlocking())
+		<< "\n";
+    }
+  }
+}
+
+void debug()
+{
+  osl::search::parallelSearch.reportWorkers();
 }
 
 /* ------------------------------------------------------------------------- */

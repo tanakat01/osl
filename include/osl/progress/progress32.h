@@ -13,7 +13,7 @@ namespace osl
      */
     class Progress32
     {
-      const int progress32;
+      int progress32;
     public:
       explicit Progress32(int value) : progress32(value)
       {

@@ -608,7 +608,7 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
   Worker *worker=parallelSearch.getWorker();
   {
     Job current = worker->getCurrentJob();
-    current.setChildJob(helper);
+    current.addChildJob(helper);
   }
   while (last - index > 0) {
     int my_current_value;
@@ -678,7 +678,7 @@ examineMovesParBlock(const boost::shared_ptr<MtdfParShared>& shared,
 	  }
 	  if (! another_job.isNull()) {
 	    try{
-	      SetCurrentJobLock(*worker,another_job);
+	      SetCurrentJobLock lk(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
 	      another_job();
 	    }
@@ -736,7 +736,7 @@ examineMovesPar(int& current_value, int limit, const SearchMoveVector& moves,
       for (size_t i=first; i<last; i++)
 	lower_moves.insert(std::make_pair(shared->values[i], moves[i]));
       typename SearchMoveSorter<P>::const_reverse_iterator best = lower_moves.rbegin();
-#if (__GNUC__ >= 4)
+#if (__GNUC__ >= 4) && ! (defined __APPLE__)
       assert(best != lower_moves.rend());
 #endif
       threshold = best->first - eval::delta(P);

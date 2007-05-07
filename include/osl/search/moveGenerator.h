@@ -4,6 +4,7 @@
 #define _MOVEGENERATOR_H
 
 #include "osl/search/simpleHashRecord.h"
+#include "osl/progress/progress32.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
 #include "osl/misc/carray.h"
@@ -25,8 +26,7 @@ namespace osl
     class MoveMarker
     {
       typedef uint8_t value_t;
-      CArray2d<value_t,Position::SIZE,Piece::SIZE*2+PTYPE_SIZE> marker;
-      // TODO: uint8_t in smp?
+      CArray2d<value_t,Offset::BOARD_HEIGHT*9,Piece::SIZE*2+PTYPE_SIZE> marker;
       value_t cur;
     public:
       MoveMarker();
@@ -40,9 +40,13 @@ namespace osl
 	  return base+ Piece::SIZE;
 	return base;
       }
+      static unsigned int toIndex(Move m)
+      {
+	return m.to().index()-Position::onBoardMin().index();
+      }
       void registerMove(const NumEffectState& state, Move m)
       {
-	marker(m.to().index(), pieceIndex(state,m)) = cur;
+	marker(toIndex(m), pieceIndex(state,m)) = cur;
       }
       bool registerIfNew(const NumEffectState& state, Move m);
       bool registered(const NumEffectState& state, Move m) const;
@@ -66,10 +70,11 @@ namespace osl
       int max_see;
       MoveMarker marker;
       PieceMask my_pins;
+      Progress32 progress;
       bool in_quiesce;
     public:
       MoveGenerator();
-      void init(int limit, SimpleHashRecord *record,
+      void init(int limit, SimpleHashRecord *record, Progress32,
 		const NumEffectState&, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>
@@ -99,6 +104,8 @@ namespace osl
       void registerMove(const NumEffectState& state, Move m)
       {
 	++tried;
+	if (! m.isNormal())
+	  return;
 	marker.registerMove(state, m);
       }
       
@@ -119,8 +126,9 @@ namespace osl
 
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
+      static bool king8(const NumEffectState&, Move, Position, Position);
       static int distancePenalty(const NumEffectState&, Move, Position, Position);
-      static int see(const NumEffectState&, Move, bool);
+      static int see(const NumEffectState&, Move);
       template <Player P>
       static void quiesceCapture(const NumEffectState&, Position, MoveVector&);
     private:
@@ -138,6 +146,8 @@ namespace osl
       void generateCapture(const SearchState2& state);
       template <Player P>
       void generateTesuji(const SearchState2& state);
+      template <Player P>
+      void generateAllExp(const SearchState2& state);
       template <Player P>
       void generateAll(const SearchState2& state);
     };
