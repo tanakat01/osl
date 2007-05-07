@@ -50,6 +50,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) 
 SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
+	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
 	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \

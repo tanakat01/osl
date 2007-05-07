@@ -528,6 +528,7 @@ setUpDefenseNode(CheckHashRecord *record)
   for (CheckMoveList::iterator p=record->moves.begin();
        p!=record->moves.end(); ++p)
   {
+    check_assert(p->move.isNormal());
 #ifdef CHECKMATE_D2
     PieceStand proof_pieces;
     Move check_move;

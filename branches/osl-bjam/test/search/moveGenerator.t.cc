@@ -9,6 +9,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/pin.h"
+#include "osl/eval/progressEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/oslConfig.h"
@@ -26,9 +27,11 @@ class MoveGeneratorTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(MoveGeneratorTest);
   CPPUNIT_TEST(testAllMoves);
+  CPPUNIT_TEST(testCopy);
   CPPUNIT_TEST(testFindAttacked1);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testCopy();
   void testAllMoves();
   void testFindAttacked1();
 };
@@ -40,6 +43,8 @@ using namespace osl::search;
 
 void MoveGeneratorTest::testFindAttacked1()
 {
+  eval::ProgressEval::setUp();
+  
   {
     NumEffectState state(CsaString(
 			   "P1-KY-KE *  *  * -KI-GI-KE-KY\n"
@@ -60,8 +65,58 @@ void MoveGeneratorTest::testFindAttacked1()
   }
 }
 
+void MoveGeneratorTest::testCopy()
+{
+  eval::ProgressEval::setUp();
+  
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=100;
+  if (isShortTest) 
+    count=10;
+  DualCheckmateSearcher<> checkmate;
+  std::string file_name;
+  while((ifs >> file_name) && ++i<count)
+  {
+    if(file_name == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << file_name << " ";
+    Record rec=CsaFile(OslConfig::testCsaFile(file_name)).getRecord();
+    NumEffectState initial_state(rec.getInitialState());
+    SearchState2 sstate(initial_state, checkmate);
+    vector<osl::Move> moves=rec.getMoves();
+    MoveGenerator gen;
+    for (unsigned int i=0; i<std::min((size_t)63,moves.size()); i++) {
+      const int limit = 600;
+      // generate all
+      SimpleHashRecord record;
+      record.is_king_in_check = EffectUtil::isKingInCheck(sstate.state().getTurn(), sstate.state());
+      eval::ProgressEval eval(sstate.state());
+
+      gen.init(limit, &record, eval.progress32(), sstate.state(), Move());
+      MoveGenerator gen2(gen);
+      MoveLogProbVector search_moves;
+      gen.generateAll(sstate.state().getTurn(), sstate, search_moves);
+
+      // generate all by copy
+      SearchState2 sstate_copy(sstate);
+      MoveLogProbVector search_moves2;
+      gen2.generateAll(sstate_copy.state().getTurn(), sstate_copy, search_moves2);
+
+      CPPUNIT_ASSERT_EQUAL(search_moves, search_moves2);
+
+      sstate.makeMove(moves[i]);
+    }
+  }  
+}
+
 void MoveGeneratorTest::testAllMoves()
 {
+  eval::ProgressEval::setUp();
+  
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -88,8 +143,9 @@ void MoveGeneratorTest::testAllMoves()
 
       SimpleHashRecord record;
       record.is_king_in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+      eval::ProgressEval eval(state);
       SearchState2 sstate(state, checkmate);
-      gen.init(2000, &record, state, Move());
+      gen.init(2000, &record, eval.progress32(), state, Move());
       MoveLogProbVector search_moves;
       gen.generateAll(state.getTurn(), sstate, search_moves);
       if (search_moves.size() > all_moves.size()) {
@@ -116,7 +172,8 @@ void MoveGeneratorTest::testAllMoves()
 	  std::cerr << "not legal " << *search_moves.find(diff[j]) << "\n";
 	  category::analyzer::CategoryMoveVector a;
 	  MoveGenerator g2;
-	  gen.init(400, &record, state, Move());
+	  eval::ProgressEval eval(state);
+	  gen.init(400, &record, eval.progress32(), state, Move());
 	  gen.generateAll(state.getTurn(), sstate, a);
 	  for (category::analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
 	    std::cerr << p->category << "\n";

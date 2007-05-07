@@ -31,32 +31,53 @@ namespace osl
     class SimpleHashRecord;
     class SimpleHashTable;
     class MoveGenerator;
+
+    /**
+     * AlphaBeta2のデータメンバーでdefault copy constructor でcopy可能なもの。
+     */
+    struct AlphaBeta2Common
+    {
+      enum { MaxDepth = 64 };
+      eval::ProgressEval eval;
+      PassCounter pass_count;
+      misc::RealTime timer;
+      enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
+      /** 現在の深さでの作成状態, nextMove() で利用 */
+      CArray<MoveType, MaxDepth> move_type;
+      typedef FixedCapacityVector<Move,4> killer_t;
+      CArray<killer_t, MaxDepth> killers;
+      uint64_t blocking;
+#ifdef OSL_SMP
+      typedef CheckmateSearcherHolder<SearchState2::checkmate_t> holder_t;
+      boost::shared_ptr<holder_t> checkmate_holder;
+#endif
+
+      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60), blocking(0)
+      {
+      }
+    };
+
     /**
      * AlphaBeta の書き直し版
      */
     class AlphaBeta2
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer
+	public SearchState2, public HasTimer, private AlphaBeta2Common
     {
     public:
       typedef eval::ProgressEval eval_t;
-      enum { MaxDepth = 64 };
     private:
-      eval_t eval;
-      PassCounter pass_count;
-#ifdef OSL_SMP
-      typedef CheckmateSearcherHolder<checkmate_t> holder_t;
-      boost::shared_ptr<holder_t> checkmate_holder;
-#endif
       /** 静止探索も含めたノード数 */
       size_t node_count;
-      misc::RealTime timer;
-      boost::scoped_array<MoveGenerator> generators;
+      FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 			  SimpleHashTable *t, CountRecorder&);
+      // do *not* share checkmate_holder to clear table after makemove
       AlphaBeta2(const AlphaBeta2& src);
+      // share checkmate_holder
+      AlphaBeta2(const AlphaBeta2& src, bool in_split);
       ~AlphaBeta2();
 
       class Window
@@ -157,6 +178,7 @@ namespace osl
       int alphaBetaSearchAfterMove(const MoveLogProb& move, 
 				   Window window, bool in_pv);
       template <Player P> int quiesce(Window);
+      template <Player P> int quiesceExp(Window);
 
       template <Player P>
       int searchAllMoves(SimpleHashRecord*, Window w);
@@ -171,7 +193,7 @@ namespace osl
 
       /** 初めの方で詰みを読む */
       template <Player P>
-      bool tryCheckmate(SimpleHashRecord *record, Move& checkmate_move);
+      bool tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move);
       /** 負けそうな時にさらに詰みを読む */
       template <Player P>
       bool tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
@@ -180,33 +202,62 @@ namespace osl
 
       /** 詰めろの有無を確認 */
       template <Player P>
-      void testThreatmate(SimpleHashRecord *record);
+      void testThreatmate(SimpleHashRecord *record, bool in_pv);
 
       /** alpha値が求まった後で他の手を調べる */
       template <Player P>
       void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
 			    MoveLogProb&, int&);
 
-      template <Player P> int quiesce(Window, int depth_left, Move& best_move);
+      template <Player P> int quiesceRoot(Window, int depth_left, Move& best_move, DualThreatmateState);
+      template <Player P> int quiesce(Window, int depth_left, DualThreatmateState);
       template <Player P>
-      bool quiesceWithMove(Move, Window, int, Move&, int&);
+      bool quiesceWithMove(Move, Window, int, Move&, int&, const DualThreatmateState&);
     public:
+      // only for test
+      template <Player P>
+      const MoveLogProb nextMove();
+      MoveType currentMoveType() const { return move_type[curDepth()]; }
+      const MoveLogProb nextMoveOfTurn() 
+      {
+	if (state().getTurn() == BLACK)
+	  return nextMove<BLACK>();
+	else
+	  return nextMove<WHITE>();
+      }
+      void setRoot(int limit);
+      void makeMove(Move);
+    private:
+      void updateCheckmateCount();
+      bool tryPass(SimpleHashRecord *record, Player P) const;
+      MoveGenerator& makeGenerator();
+      static MoveGenerator *alloc();
+      static void dealloc(MoveGenerator *);
+#ifdef OSL_SMP
+    public:
+      struct NodeProperty;
       template <Player P> struct SearchJob;
+      template <Player P> struct SearchJobData;
       struct Shared;
+      friend class Shared;
       friend class SearchJob<BLACK>;
       friend class SearchJob<WHITE>;
     private:
-#ifdef OSL_SMP
       template <Player P>
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
 			       MoveLogProb&, int&);
       template <Player P>
+      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared, 
+			       const boost::shared_ptr<SearchJob<P> >&);
+      template <Player P>
       void testMoveRoot(Shared&, const MoveLogProb&);
 
       template <Player P>
-      bool
- examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
+      bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 			     int& tried_moves);
+      template <Player P>
+      void examineMovesOther(const boost::shared_ptr<Shared>&, 
+			     const boost::shared_ptr<SearchJob<P> >&);
       template <Player P>
       bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
 #endif

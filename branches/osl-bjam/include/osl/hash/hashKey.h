@@ -37,6 +37,9 @@ namespace osl
 			 Position from, Position to, Piece p1, int promote_mask);
       static HashKey calcHash(const SimpleState& state);
 
+      void dumpContents(std::ostream& os) const;
+      static const HashKey readFromDump(const std::string&);
+      static const HashKey readFromDump(std::istream&);
     };
     std::ostream& operator<<(std::ostream& os,const HashKey& h);
 

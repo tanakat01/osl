@@ -48,7 +48,7 @@ osl::search::
 SearchState2Core::SearchState2Core(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(&c), worker_cache(0),
     current_path(s.getTurn()), root_depth(0), 
-    stop_flag(Alarm::UNAVAILABLE)
+    stop_flag(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
   setState(s);			// initialize shared
   assert(hasLastRecord());
@@ -67,8 +67,8 @@ SearchState2Core::setTimeOut(int seconds)
       std::cerr << "warning: setTimeOut negative " << seconds << "\n";
     seconds = 1;
   }
-  const bool success = Alarm::set(seconds, AlarmSwitch(&stop_flag));
-  if (! success)
+  has_stop_alarm = Alarm::set(seconds, AlarmSwitch(&stop_flag));
+  if (! has_stop_alarm)
   {
     std::cerr << "warning: search without alarm\n";
   }
@@ -76,12 +76,16 @@ SearchState2Core::setTimeOut(int seconds)
 void osl::search::
 SearchState2Core::resetTimeOut()
 {
-  Alarm::reset(AlarmSwitch(&stop_flag));
+  if (has_stop_alarm)
+    Alarm::reset(AlarmSwitch(&stop_flag));
 }
 
 void osl::search::
 SearchState2Core::throwTimeOut()
 {
+  const time_t now = time(0);
+  char ctime_buf[64];
+  std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
   resetTimeOut();
   throw misc::NoMoreTime();
 }
@@ -92,7 +96,6 @@ SearchState2Core::setState(const NumEffectState& s)
   if (&current_state != &s)
     current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
-  killer_moves.clear();
   shared.reset(new SearchState2Shared());
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);
@@ -115,6 +118,12 @@ SearchState2Core::setBigramKillerMove(const BigramKillerMove& killers)
 {
   shared.reset(new SearchState2Shared());
   shared->bigram_killers = killers;
+}
+
+bool osl::search::
+SearchState2Core::abort() const
+{
+  return abort(Move());
 }
 
 bool osl::search::

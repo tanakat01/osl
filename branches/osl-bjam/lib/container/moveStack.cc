@@ -24,19 +24,24 @@ void osl::MoveStack::clear()
   data.push_back(Move::INVALID());
 }
 
-void osl::MoveStack::dump(size_t last_n) const
+void osl::MoveStack::dump(std::ostream& os, size_t last_n) const
 {
   const size_t start = (last_n == 0) ? 0 : size() - last_n;
-  std::cerr << "move stack";
+  os << "move stack";
   vector_t::const_iterator p=data.begin();
   ++p;				// skip first element, pass
   for (size_t i=0; p!=data.end(); ++p, ++i)
   {
     if (i < start)
       continue;
-    std::cerr << " " << record::csa::show(*p);
+    os << " " << record::csa::show(*p);
   }
-  std::cerr << "\n";
+  os << "\n";
+}
+
+void osl::MoveStack::dump(size_t last_n) const
+{
+  dump(std::cerr, last_n);
 }
 
 // ;;; Local Variables:

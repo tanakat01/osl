@@ -123,12 +123,13 @@ divSize() const
 }
 
 void osl::search::SimpleHashTable::
-getPV(const HashKey& root, MoveVector& out) const
+getPV(const HashKey& root, MoveVector& out, size_t *quiesce_start) const
 {
   analyzer::RecordSet dejavu;
   HashKey key = root;
+  const SimpleHashRecord *record;
   while (true) {
-    const SimpleHashRecord *record = table->find(key);
+    record = table->find(key);
     if (! record || dejavu.find(record) != dejavu.end()) {
       break;
     }
@@ -139,6 +140,23 @@ getPV(const HashKey& root, MoveVector& out) const
     dejavu.insert(record);
     out.push_back(best_move);
     key = key.newHashWithMove(best_move);
+  }
+  if (! quiesce_start || ! record)
+    return;
+  *quiesce_start = out.size();
+  while (true) {
+    const Move best_move = record->qrecord.bestMove();
+    if (best_move.isInvalid()) {
+      break;
+    }
+    out.push_back(best_move);
+
+    key = key.newHashWithMove(best_move);
+    record = table->find(key);
+    if (! record || dejavu.find(record) != dejavu.end()) {
+      break;
+    }
+    dejavu.insert(record);
   }
 }
 

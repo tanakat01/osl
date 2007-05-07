@@ -40,10 +40,14 @@ namespace osl
 	const LRUMoves& moves = killer_moves[depth];
 	for (size_t i=0; i<moves.size(); ++i)
 	{
-	  if (! moves[i].isNormal())
+	  Move m;
+	  {
+	    m = moves[i];
+	  }
+	  if (! m.isNormal())
 	    return;
-	  if (state.isAlmostValidMove<false>(moves[i]))
-	    out.push_back(moves[i]);
+	  if (state.isAlmostValidMove<false>(m))
+	    out.push_back(m);
 	}
       }
     };

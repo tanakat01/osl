@@ -55,7 +55,7 @@ namespace osl
       }
       void setRootRecord(SimpleHashRecord *root) { data[0] = root; }
       void setLastRecord(SimpleHashRecord *r) { 
-	assert(size() > 1);	// 1 for root
+	assert(size() > 0);	// 1 for root
 	data[size()-1] = r;
       }
 
@@ -76,13 +76,15 @@ namespace osl
     struct SearchState2Shared : boost::noncopyable
     {
       BigramKillerMove bigram_killers;
+      KillerMoveTable killer_moves;
       HistoryTable history_table;
 
       SearchState2Shared();
       ~SearchState2Shared();
     };
+#define search_assert(x) assert(((x) || (SearchState2Core::abort())))
+#define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
     /**
-     * QuiescenceSearch でも必要な部分
      */
     class SearchState2Core
     {
@@ -103,7 +105,6 @@ namespace osl
 #endif
       PathEncoding current_path;
       MoveStack move_history;
-      KillerMoveTable killer_moves;
       int root_depth;
     protected:
       RecordStack2 record_stack;
@@ -113,6 +114,7 @@ namespace osl
        * 値によっては探索中止
        */
       volatile int stop_flag;
+      bool has_stop_alarm;
     public:
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();
@@ -156,16 +158,13 @@ namespace osl
       }
       void setCurrentRecord(SimpleHashRecord *r)
       {
-	if ((int)record_stack.size() != curDepth()+1) {
-	  abort(Move());
-	}
-	assert((int)record_stack.size() == curDepth()+1);
+	search_assert((int)record_stack.size() == curDepth()+1);
 	record_stack.setLastRecord(r);
       }
       void setRootRecord(SimpleHashRecord *root)
       {
-	assert(record_stack.size() == 1);
-	assert(curDepth() == 0);
+	search_assert(record_stack.size() == 1);
+	search_assert(curDepth() == 0);
 	record_stack.setRootRecord(root); 
       }
 
@@ -174,10 +173,10 @@ namespace osl
       {
 	if (best_move.isPass())
 	  return;
-	killer_moves.setMove(curDepth(), best_move);
+	shared->killer_moves.setMove(curDepth(), best_move);
 	const Move last_move = lastMove();
-	if (! last_move.isInvalid())
-	{
+	if (! last_move.isInvalid()) {
+	  search_assert(best_move.player() != last_move.player());
 	  shared->bigram_killers.setMove(last_move, best_move);
 	}
       }
@@ -191,8 +190,8 @@ namespace osl
       }
       void getKillerMoves(MoveVector& moves) const
       {
-	getBigramKillerMoves(moves);	
-	killer_moves.getMove(state(), curDepth(), moves);
+	getBigramKillerMoves(moves);
+	shared->killer_moves.getMove(state(), curDepth(), moves);
       }
       const BigramKillerMove& bigramKillerMove() const { 
 	return shared->bigram_killers;
@@ -285,6 +284,14 @@ namespace osl
 					       move, wrapper);
 	popAfterApply();
       }
+      void makeMove(Move move)	// for debug
+      {
+	HashKey new_hash = currentHash().newHashWithMove(move);
+	pushBeforeApply(move);
+	ApplyMoveOfTurn::doMove(current_state, move);
+	updateRepetitionCounterAfterMove(new_hash);
+      }
+      
       const Move lastMove(int i=1) const { return move_history.lastMove(i); }
       const MoveStack& history() const { return move_history; }
       const RecordStack2& recordHistory() const { return record_stack; }
@@ -313,7 +320,7 @@ namespace osl
       template <Player P>
       bool isLosingState(int node_limit)
       {
-	assert(P == path().turn());
+	search_assert(P == path().turn());
 	const bool lose = 
 	  checkmate_searcher->isLosingState<P>
 	  (node_limit, current_state, currentHash(), path(), lastMove());
@@ -324,7 +331,7 @@ namespace osl
       bool isWinningState(int node_limit, Move& checkmate_move, 
 			  AttackOracleAges& age)
       {
-	assert(P == path().turn());
+	search_assert(P == path().turn());
 	const bool win = checkmate_searcher->isWinningState<P>
 	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
@@ -345,7 +352,7 @@ namespace osl
       bool isThreatmateState(int node_limit, Move& threatmate_move, 
 			     AttackOracleAges& age)
       {
-	assert(P == path().turn());
+	search_assert(P == path().turn());
 	current_state.changeTurn();
 	HashKey threatmate_hash = currentHash();
 	threatmate_hash.changeTurn();
@@ -361,7 +368,7 @@ namespace osl
       template <Player P>
       bool isThreatmateStateShort(int depth, Move& threatmate_move)
       {
-	assert(P == path().turn());
+	search_assert(P == path().turn());
 	current_state.changeTurn();
 
 	const Player Opponent = PlayerTraits<P>::opponent;
@@ -373,6 +380,7 @@ namespace osl
 	current_state.changeTurn();
 	return pdp.isCheckmateSuccess();
       }
+      bool abort() const;
       virtual bool abort(Move) const;
 
       bool tryThreatmate() const 
@@ -389,7 +397,11 @@ namespace osl
       }
 
     };
-    
+
+#undef search_assert    
+#undef search_assert2
+#define search_assert(x) assert((x) || SearchState2Core::abort())
+#define search_assert2(x, m) assert((x) || SearchState2Core::abort(m))
     /**
      * SearchFramework のうち，template parameter を含まない部分.
      */
@@ -427,8 +439,8 @@ namespace osl
 	root_limit = limit;
 	cur_limit = limit;
       }
-      void addLimit(int limit) { cur_limit += limit; assert(cur_limit >= 0); }
-      void subLimit(int limit) { cur_limit -= limit; assert(cur_limit >= 0); }
+      void addLimit(int limit) { cur_limit += limit; search_assert(cur_limit >= 0); }
+      void subLimit(int limit) { cur_limit -= limit; search_assert(cur_limit >= 0); }
 
       /** 王手の捨て駒の連続を2ループまで数える 
        * @param history_max これ以上を逆上らない
@@ -439,6 +451,9 @@ namespace osl
     };
   } // namespace search
 } // namespace osl
+
+#undef search_assert
+#undef search_assert2
 
 #endif /* SEARCHSTATE2_H */
 // ;;; Local Variables:

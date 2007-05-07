@@ -173,6 +173,7 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
   const Ptype cheapest = getCheapestDrop(alt(P), state);
   const Ptype secondCheapest = getSecondCheapestDrop(alt(P), state, cheapest);
 #endif
+  size_t num_output = 0;
   for (size_t i=0; i<moves.size(); ++i)
   {
     const Move m = moves[i];
@@ -208,8 +209,9 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
       if (ptype == KING && m.capturePtype() == PTYPE_EMPTY)
 	++simple_king_moves;
     }
-    out[i] = cm;
+    out[num_output++] = cm;
   }
+  out.shrinkSize(num_output);
   return simple_king_moves;
 }
 

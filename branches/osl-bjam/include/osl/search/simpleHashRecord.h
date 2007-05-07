@@ -112,8 +112,14 @@ namespace osl
       }
       void setBestMove(SearchMove m) 
       {
+	// 普通の更新はsetLowerBoundで。
+#ifdef OSL_SMP
+	if (best_move.validMove() && ! m.record)
+	  return;
+#else
 	assert(! best_move.validMove()
 	       || (best_move.getMove() == m.getMove() && m.record));
+#endif
 	best_move = m;
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
@@ -150,8 +156,8 @@ namespace osl
 	{
 	  this->best_move= best_move;
 	}
-	lower_limit = limit;
 	lower_bound = value;
+	lower_limit = limit;
 	if (hasUpperBound(0))
 	  makeConsistent<true>(P);
       }
@@ -177,8 +183,8 @@ namespace osl
 	  // best move はupper boundでは基本的には更新しない
 	  this->best_move= best_move;
 	}
-	upper_limit = limit;
 	upper_bound = value;
+	upper_limit = limit;
 	if (hasLowerBound(0))
 	  makeConsistent<false>(P);
       }

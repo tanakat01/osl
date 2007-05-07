@@ -354,7 +354,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
   worker->checkStop();
   {
     Job current = worker->getCurrentJob();
-    current.setChildJob(helper);
+    current.addChildJob(helper);
   }
   while (moves->size()-index>1) {
     testTimeOut();
@@ -415,7 +415,7 @@ examineMovesPar(boost::shared_ptr<SearchMoveVector> moves, size_t index,
 	  }
 	  if (! another_job.isNull()) {
 	    try{
-	      SetCurrentJobLock(*worker,another_job);
+	      SetCurrentJobLock lk(*worker,another_job);
 	      IncActiveHelper inc_lock(parallelSearch);
 	      another_job();
 	    }

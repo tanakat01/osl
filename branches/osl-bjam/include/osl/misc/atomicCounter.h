@@ -22,6 +22,10 @@ namespace osl
 	Mutex::scoped_lock lk(m);
 	count++;
       }
+      int valueAndinc(){
+	Mutex::scoped_lock lk(m);
+	return count++;
+      }
       void dec(){
 	Mutex::scoped_lock lk(m);
 	count--;
@@ -34,6 +38,22 @@ namespace osl
 	Mutex::scoped_lock lk(m);
 	return count; 
       }
+      void setValue(int value) { 
+	Mutex::scoped_lock lk(m);
+	count = value; 
+      }
+      struct IncLock
+      {
+	AtomicCounter& counter;
+	explicit IncLock(AtomicCounter& c) : counter(c) 
+	{
+	  counter.inc();
+	}
+	~IncLock() 
+	{
+	  counter.dec();
+	}
+      };
     };
   }
   using misc::AtomicCounter;

@@ -11,14 +11,16 @@
 
 osl::game_playing::
 WeightTracer::WeightTracer(WeightedBook& b, bool v)
-  : book(b), state_index(b.getStartState()), turn(BLACK), verbose(v)
+  : book(b), state_index(b.getStartState()), start_index(b.getStartState()),
+    turn(BLACK), verbose(v)
 {
 }
 
 osl::game_playing::
 WeightTracer::WeightTracer(const WeightTracer& copy)
   : OpeningBookTracer(copy),
-    book(copy.book), state_index(copy.state_index), turn(copy.turn), 
+    book(copy.book), state_index(copy.state_index), 
+    start_index(copy.start_index), turn(copy.turn), 
     verbose(copy.verbose), state_stack(copy.state_stack)
 {
 }
@@ -84,9 +86,30 @@ const osl::Move osl::game_playing::
 WeightTracer::selectMove() const
 {
   int maxIndex = -1;
-  vector<record::opening::WMove> moves = book.getMoves(state_index);
+  vector<record::opening::WMove> raw_moves = book.getMoves(state_index);
+  vector<record::opening::WMove> moves;
+
+  int max_weight_index = 0;
+  int max_weight = 0;
+  for (size_t i=0; i<raw_moves.size(); ++i) {
+    if (max_weight < raw_moves[i].getWeight()) {
+      max_weight = raw_moves[i].getWeight();
+      max_weight_index = i;
+    }
+  }
+  int sum = 0;
+  const int coef = (state_index == start_index) ? 16 : 10;
+  for (size_t i=0; i<raw_moves.size(); ++i) {
+    if (raw_moves[i].getWeight()*coef < max_weight)
+      continue;
+    moves.push_back(raw_moves[i]);
+    sum += raw_moves[i].getWeight();
+  }
+
+  if (sum == 0)
+    return Move::INVALID();
   
-  int random_value = time_seeded_random() % 10001;
+  int random_value = time_seeded_random() % sum;
   int weight = 0;
 
   if (verbose)
@@ -102,8 +125,19 @@ WeightTracer::selectMove() const
     }
   }
 
-  if (maxIndex >= 0)
+  if (maxIndex >= 0) {
+    if (verbose) {
+      int weight = moves[maxIndex].getWeight();
+      std::cerr << "book " 
+		<< 100.0*weight/sum << '%';
+      if (weight != max_weight)
+	std::cerr << " (c.f. " << 100.0*max_weight/sum
+		  << " " << record::csa::show(raw_moves[max_weight_index].getMove())
+		  << ")";
+      std::cerr  << std::endl;
+    }
     return moves[maxIndex].getMove();
+  }
   return Move::INVALID();
 }
 
