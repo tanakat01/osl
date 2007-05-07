@@ -1,6 +1,7 @@
 lib libosltcmalloc
     : [ glob *.cc ]
     : <include>.
+      <define>_THREAD_SAFE
     :
     : <include>.
     ;
