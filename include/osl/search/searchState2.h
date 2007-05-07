@@ -93,14 +93,16 @@ namespace osl
     private:
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
-      const Worker *worker_cache;
+      Worker *worker_cache;
 #ifdef OSL_SMP
     public:
       void setCheckmateSearcher(checkmate_t *new_checkmate,
-				const Worker *new_worker) {
+				Worker *new_worker) {
 	checkmate_searcher = new_checkmate;
 	worker_cache = new_worker;
       }
+      Worker *getWorker() { return worker_cache; }
+      void setWorker(Worker *w) { assert(worker_cache==0); worker_cache = w; }
     private:
 #endif
       PathEncoding current_path;

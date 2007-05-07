@@ -237,7 +237,7 @@ namespace osl
     public:
       struct NodeProperty;
       template <Player P> struct SearchJob;
-      template <Player P> struct SearchJobData;
+      struct SearchJobData;
       struct Shared;
       friend class Shared;
       friend class SearchJob<BLACK>;
@@ -247,8 +247,7 @@ namespace osl
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
 			       MoveLogProb&, int&);
       template <Player P>
-      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared, 
-			       const boost::shared_ptr<SearchJob<P> >&);
+      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared);
       template <Player P>
       void testMoveRoot(Shared&, const MoveLogProb&);
 
@@ -256,8 +255,7 @@ namespace osl
       bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 			     int& tried_moves);
       template <Player P>
-      void examineMovesOther(const boost::shared_ptr<Shared>&, 
-			     const boost::shared_ptr<SearchJob<P> >&);
+      void examineMovesOther(const boost::shared_ptr<Shared>&);
       template <Player P>
       bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
 #endif
