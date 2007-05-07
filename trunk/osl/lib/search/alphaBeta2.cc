@@ -1724,11 +1724,11 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   if (curLimit() < leaf_limit)
     goto move_generation_failure;
   while (true) {
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const bool prefer_split = curLimit() >= split_min_limit
       && (curLimit() >= 500 
 	  // || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 100000));
-#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     try {
       Worker *dummy;
       if (prefer_split
