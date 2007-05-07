@@ -54,6 +54,8 @@ const int max_splits_per_node = 5;
 #if 1 // ndef NDEBUG
 #  define SPLIT_STAT
 #endif
+// experimental
+// #define DELAY_SPLIT
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
@@ -148,6 +150,8 @@ public:
   MoveLogProb best_move;
   Window window;
   size_t node_count;
+  int alpha_update;
+  int last_alpha_update;
   /** true if not all moves are examined */
   volatile bool stopped;
   volatile bool stopped_by_stopnow;
@@ -177,9 +181,9 @@ public:
     all_shared.push_back(this);
 #endif
   }
-  Shared(const AlphaBeta2& s, Worker *wo,
+  Shared(const AlphaBeta2& s, Worker *wo, int tried,
 	 int v, MoveLogProb b, Window w, const NodeProperty& p) // not root
-    : searcher(s, true), moves(0), index(0), num_working(0), 
+    : searcher(s, true), moves(0), index(tried), num_working(0), 
       best_value(v), best_move(b), window(w), 
       node_count(0), stopped(false), stopped_by_stopnow(false),
       property(p),
@@ -204,20 +208,23 @@ public:
   bool validId() const { return my_id >= 0; }
   size_t moveSize() const { assert(moves); return moves->size(); }
   template <Player P>
-  const MoveLogProb nextMove()
+  const std::pair<MoveLogProb,size_t> nextMove()
   {
     LightMutex::scoped_lock lk(next_move_mutex);
+    const size_t old_index = index;
     if (property.is_root) {
       assert(moves);
-      if (index < moves->size())
-	return (*moves)[index++];
-      return MoveLogProb();
+      if (index < moves->size()) {
+	++index;
+	return std::make_pair((*moves)[old_index], old_index);
+      }
+      return std::make_pair(MoveLogProb(), old_index);
     }
     else {
       MoveLogProb m = searcher.nextMove<P>();
       if (m.validMove())
 	++index;
-      return m;
+      return std::make_pair(m, old_index);
     }
   }
   void doAnotherJob(SearchState2 *searcher, Worker *worker);
@@ -331,6 +338,13 @@ Shared::trySplit(Worker *worker, const boost::shared_ptr<Shared>& shared)
 {
   if (! try_more_split)
     return;
+#ifdef DELAY_SPLIT
+  {
+    LightMutex::scoped_lock lk(mutex);
+    if (splits.size() >= index)
+      return;
+  }
+#endif
 #ifndef OSL_SMP_SPLIT1
   Worker *target;
   if (! parallelSearch.hasWaiting(searcher.blocking, target))
@@ -405,7 +419,6 @@ public:
   {
     current_splits.dec();
   }
-  void setIndex(size_t new_index) { index = new_index; }
   int id() const { return my_id + playerToIndex(Turn)*200; }
   void operator()()
   {
@@ -439,6 +452,8 @@ public:
       this->shared->decNumWorking();
       this->shared->searcher.mpn.merge(this->searcher.mpn);
       this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
+      this->shared->searcher.alpha_update.merge(this->searcher.alpha_update);
+      this->shared->searcher.last_alpha_update.merge(this->searcher.last_alpha_update);
       setFinished(true);
       throw;
     }
@@ -447,6 +462,8 @@ public:
       this->shared->node_count += this->searcher.nodeCount();
       this->shared->searcher.mpn.merge(this->searcher.mpn);
       this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
+      this->shared->searcher.alpha_update.merge(this->searcher.alpha_update);
+      this->shared->searcher.last_alpha_update.merge(this->searcher.last_alpha_update);
     }
     this->shared->decNumWorking();
     setFinished(true);    
@@ -699,11 +716,15 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "selected " 
 		  << record::csa::show(search_move.getMove());
 	std::cerr << "  mpn " << mpn.getAverage() 
-		  << " cut " << mpn_cut.getAverage();
+		  << " cut " << mpn_cut.getAverage()
+		  << " alpha " << alpha_update.getAverage()
+		  << " last " << last_alpha_update.getAverage();
 	clock_t clock_next = clock();
+#ifdef OSL_SMP
 	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
-#if (defined OSL_SMP) && (defined SPLIT_STAT)
+#  ifdef SPLIT_STAT
 	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value();
+#  endif
 #endif
 	std::cerr << "\n";
 	last_clock = clock_next;
@@ -794,11 +815,15 @@ finish:
   if (table->isVerbose()) {
     std::cerr << "selected " << record::csa::show(last_best_move);
     std::cerr << "  mpn " << mpn.getAverage()
-	      << " cut " << mpn_cut.getAverage();
+	      << " cut " << mpn_cut.getAverage()
+	      << " alpha " << alpha_update.getAverage()
+	      << " last " << last_alpha_update.getAverage();
     clock_t clock_used = clock() - last_clock;
+#ifdef OSL_SMP
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
-#if (defined SPLIT_STAT) && (defined OSL_SMP)
+#  ifdef SPLIT_STAT
     std::cerr << " splits " << total_splits.value();
+#  endif
 #endif
     std::cerr << "\n";
   }
@@ -1106,8 +1131,8 @@ void osl::search::AlphaBeta2::
 examineMovesRootPar(const boost::shared_ptr<Shared>& shared)
 {
   Worker *worker = getWorker();
-  for (MoveLogProb m = shared->nextMove<P>(); m.validMove() && !shared->stopped; 
-       m = shared->nextMove<P>()) {
+  for (MoveLogProb m = shared->nextMove<P>().first; m.validMove() && !shared->stopped; 
+       m = shared->nextMove<P>().first) {
     try {
       shared->trySplit<P>(worker, shared);
       testMoveRoot<P>(*shared, m);
@@ -1684,6 +1709,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   MoveLogProb best_move;	// invalidated
   int best_value = minusInfty(P);
   int tried_moves = 0;
+  int alpha_update = 0;
+  int last_alpha_update = 0;
 
   // the first move
   MoveLogProb m = nextMove<P>();
@@ -1694,15 +1721,26 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   int first_move_node;
   {
     const int previous_node_count = nodeCount();
-    const bool cut = examineOneMove<P>
-      (m, w, best_move, best_value, in_pv);
-    if (cut) {
-      mpn_cut.add(tried_moves);
-      if (move_type[curDepth()] >= ALL)
-	setKillerMove(best_move.getMove());
-      assert(best_move.validMove());
-      assert(! isWinValue(alt(P), best_value));
-      goto register_table;
+
+    assert(eval::betterThan(P, w.alpha(P), best_value));
+    const int result = alphaBetaSearch<P>(m, w, in_pv);
+    if (eval::betterThan(P, result, best_value)) {
+      best_value = result;
+      best_move = m;
+      if (eval::betterThan(P, best_value, w.alpha(P))) {
+	w.alpha(P) = result + EvalTraits<P>::delta;;
+	assert(best_move.validMove());
+	++alpha_update;
+	last_alpha_update = 1;
+	if (eval::betterThan(P, result, w.beta(P))) {
+	  mpn_cut.add(tried_moves);
+	  if (move_type[curDepth()] >= ALL)
+	    setKillerMove(best_move.getMove());
+	  assert(best_move.validMove());
+	  assert(! isWinValue(alt(P), best_value));
+	  goto register_table;
+	}
+      }
     }
     first_move_node = nodeCount() - previous_node_count;
   }
@@ -1733,7 +1771,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       Worker *dummy;
       if (prefer_split
 	  && parallelSearch.hasWaiting(blocking, dummy)) {
-	if (examineMovesOther<P>(w, best_move, best_value, tried_moves)) {
+	if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
+				 alpha_update, last_alpha_update)) {
 	  assert(best_move.validMove());
 	  assert(best_move.getMove().player() == P);
 	  if (move_type[curDepth()] >= ALL)
@@ -1752,15 +1791,25 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     if (! m.validMove())
       break;
     ++tried_moves;
-    const bool cut
-      = examineOneMove<P>(m, w, best_move, best_value,
-			  in_pv && ! best_move.validMove());
-    if (cut) {
-      assert(best_move.validMove());
-      if (move_type[curDepth()] >= ALL)
-	setKillerMove(best_move.getMove());
-      mpn_cut.add(tried_moves);
-      goto register_table;
+
+    assert(eval::betterThan(P, w.alpha(P), best_value));
+    const int result = alphaBetaSearch<P>(m, w, in_pv && ! best_move.validMove());
+    if (eval::betterThan(P, result, best_value)) {
+      best_value = result;
+      best_move = m;
+      if (eval::betterThan(P, best_value, w.alpha(P))) {
+	w.alpha(P) = result + EvalTraits<P>::delta;;
+	assert(best_move.validMove());
+	++alpha_update;
+	last_alpha_update = tried_moves;
+	if (eval::betterThan(P, result, w.beta(P))) {
+	  assert(best_move.validMove());
+	  if (move_type[curDepth()] >= ALL)
+	    setKillerMove(best_move.getMove());
+	  mpn_cut.add(tried_moves);
+	  goto register_table;
+	}
+      }
     }
   }
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
@@ -1771,6 +1820,10 @@ all_moves_done:
     goto move_generation_failure;
   }
   mpn.add(tried_moves);
+  if (alpha_update) {
+    this->alpha_update.add(alpha_update);
+    this->last_alpha_update.add(last_alpha_update);
+  }
 register_table:
   assert(best_value == minusInfty(P) || best_move.validMove());
   assert(eval::isConsistentValue(best_value));
@@ -1841,7 +1894,7 @@ move_generation_failure:
 #ifdef OSL_SMP
 template <osl::Player P>
 bool osl::search::
-AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m,
+AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m, size_t index,
 			  bool in_pv)
 {
   if (shared.stopped)
@@ -1864,6 +1917,8 @@ AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m,
     shared.window.alpha(P) = result + EvalTraits<P>::delta;
     shared.best_move = m;
     shared.best_value = result;
+    shared.alpha_update++;
+    shared.last_alpha_update = index;
     if (eval::betterThan(P, result, w.beta(P))) {
       shared.stopNowInLock();
       return true;
@@ -1878,7 +1933,7 @@ AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m,
 template <osl::Player P>
 bool osl::search::AlphaBeta2::
 examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
-		  int& tried_moves)
+		  int& tried_moves, int& alpha_update, int& last_alpha_update)
 {
   assert(w.isConsistent());
   const bool in_pv = ! w.null();  
@@ -1886,7 +1941,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   NodeProperty property = { priority, false, in_pv && ! best_move.validMove() };  
   Worker *worker = getWorker();
   boost::shared_ptr<Shared> shared
-    (new Shared(*this, worker, best_value, best_move, w, property));
+    (new Shared(*this, worker, tried_moves, best_value, best_move, w, property));
   Shared::FreeEldest hook(shared);
 
   if (! shared->validId())
@@ -1948,6 +2003,8 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   best_move = shared->best_move;
   w = shared->window;
   tried_moves = shared->index;
+  alpha_update += shared->alpha_update;
+  last_alpha_update = shared->last_alpha_update;
   node_count += shared->node_count;
   return EvalTraits<P>::betterThan(best_value, w.beta(P));
 }
@@ -1958,7 +2015,7 @@ examineMovesOther(const boost::shared_ptr<Shared>& shared)
 {
   bool cut = false;
   Worker *worker = getWorker();
-  for (MoveLogProb m = shared->nextMove<P>(); m.validMove() && !shared->stopped; 
+  for (std::pair<MoveLogProb,size_t> m = shared->nextMove<P>(); m.first.validMove() && !shared->stopped; 
        m = shared->nextMove<P>()) {
     bool in_pv = shared->property.in_pv;
     if (in_pv) {
@@ -1967,7 +2024,7 @@ examineMovesOther(const boost::shared_ptr<Shared>& shared)
     try {
       shared->trySplit<P>(worker, shared);
       const bool cut_by_move =
-	testMoveOther<P>(*shared, m, in_pv);
+	testMoveOther<P>(*shared, m.first, m.second, in_pv);
       if (cut_by_move) {
 	cut = true;
 	break;
@@ -1982,27 +2039,6 @@ examineMovesOther(const boost::shared_ptr<Shared>& shared)
   shared->pop_back_all();
 }
 #endif /* OSL_SMP */
-
-template <osl::Player P>
-bool osl::search::AlphaBeta2::
-examineOneMove(const MoveLogProb& m, Window& w, MoveLogProb& best_move,
-	       int& best_value, bool in_pv)
-{
-  assert(eval::betterThan(P, w.alpha(P), best_value));
-  const int result = alphaBetaSearch<P>(m, w, in_pv);
-  if (eval::betterThan(P, result, best_value)) {
-    best_value = result;
-    best_move = m;
-    if (eval::betterThan(P, best_value, w.alpha(P))) {
-      w.alpha(P) = result + EvalTraits<P>::delta;;
-      assert(best_move.validMove());
-      if (eval::betterThan(P, result, w.beta(P))) {
-	return true;
-      }
-    }
-  }
-  return false;
-}
 
 template <osl::Player P>
 int osl::search::AlphaBeta2::

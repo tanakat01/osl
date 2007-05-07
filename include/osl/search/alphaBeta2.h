@@ -70,7 +70,7 @@ namespace osl
       /** 静止探索も含めたノード数 */
       size_t node_count;
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
-      stat::Average mpn, mpn_cut;
+      stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 			  SimpleHashTable *t, CountRecorder&);
@@ -186,11 +186,6 @@ namespace osl
       int searchAllMoves(Move m, int limit_consumption, 
 			 SimpleHashRecord*, Window w);
 
-      template <Player P>
-      bool examineOneMove(const MoveLogProb& m, Window& w, 
-			  MoveLogProb& best_move, int& best_value,
-			  bool in_pv);
-
       /** 初めの方で詰みを読む */
       template <Player P>
       bool tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move);
@@ -253,11 +248,11 @@ namespace osl
 
       template <Player P>
       bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
-			     int& tried_moves);
+			     int& tried_moves, int& alpha_update, int& last_alpha_update);
       template <Player P>
       void examineMovesOther(const boost::shared_ptr<Shared>&);
       template <Player P>
-      bool testMoveOther(Shared&, const MoveLogProb&, bool in_pv);
+      bool testMoveOther(Shared&, const MoveLogProb&, size_t index, bool in_pv);
 #endif
     }; // class AlphaBeta2
 
