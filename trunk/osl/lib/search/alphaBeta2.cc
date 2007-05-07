@@ -32,6 +32,8 @@ const int leaf_limit = 200;
 const int split_min_limit = 0;
 const int split_limit = 64;	// 0->1
 
+const int max_splits_per_node = 5;
+
 // 実験用
 // splitするが同時に働くのは1 thread
 // #define OSL_SMP_SPLIT1
@@ -40,10 +42,6 @@ const int split_limit = 64;	// 0->1
 // #define OSL_SMP_NO_SPLIT_ROOT
 // 内部ノードではsplitしない
 // #define OSL_SMP_NO_SPLIT_INTERNAL
-#ifndef NDEBUG
-// split数を表示
-#  define SPLIT_STAT
-#endif
 #ifdef OSL_SMP_NO_SPLIT
 #  define OSL_SMP_NO_SPLIT_ROOT
 #  define OSL_SMP_NO_SPLIT_INTERNAL
@@ -51,11 +49,17 @@ const int split_limit = 64;	// 0->1
 
 // debug
 // #define REMEMBER_ALL_SHARED
+// #define SEARCH_JOB_ID
+// #define SHARED_ID
+#if 1 // ndef NDEBUG
+#  define SPLIT_STAT
+#endif
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
 #ifdef OSL_SMP
 static osl::AtomicCounter current_splits;
+
 struct SharedID
 {
   osl::LightMutex mutex;
@@ -74,6 +78,9 @@ struct SharedID
   /** @return 0..63 id, -1 otherwise*/
   int getId()
   {
+#ifndef SHARED_ID
+    return 0;
+#endif
     osl::LightMutex::scoped_lock lk(mutex);
     if (shared_available) {
       for (int i=cur; i<cur+64; ++i) {
@@ -90,6 +97,9 @@ struct SharedID
   }
   void freeId(int id)
   {
+#ifndef SHARED_ID
+    return;
+#endif
     if (id < 0)
       return;
     assert(id >= 0 && id < 64);
@@ -98,11 +108,13 @@ struct SharedID
   }
 };
 static SharedID shared_id;
+
 struct SplitFailed
 {
 };
 #  ifdef SPLIT_STAT
 static osl::AtomicCounter total_splits;
+static osl::AtomicCounter cancelled_splits;
 #  endif
 
 struct osl::search::AlphaBeta2::NodeProperty
@@ -122,11 +134,14 @@ class osl::search::AlphaBeta2::Shared : boost::noncopyable
   AlphaBeta2 searcher;
   // TODO direct nextMoves
   const MoveLogProbVector *moves;
+  LightMutex next_move_mutex;
 public:
   size_t index;
 private:
-  typedef std::list<boost::weak_ptr<JobContent> > list_t;
+  typedef std::list<std::pair<Worker*,boost::weak_ptr<JobContent> > > list_t;
   list_t splits;
+  /** push したら増やす、popしたら減らす. lock はwating (Worker)のもの */
+  int num_working;
 public:
   Job eldest;
   int best_value;
@@ -138,39 +153,40 @@ public:
   volatile bool stopped_by_stopnow;
   /** mutex for variables all above */
   LightMutex mutex;
-  /** push したら増やす、popしたら減らす */
-  AtomicCounter num_working;
   const NodeProperty property;
   const int my_id;
+  volatile bool try_more_split;
+  Worker * volatile main_worker;
+  volatile uint64_t siblings;
 
-  Shared(const AlphaBeta2& s,
+  Shared(const AlphaBeta2& s, Worker *wo,
 	 const MoveLogProbVector& m, size_t start,
 	 int v, MoveLogProb b, Window w, 
 	 const NodeProperty& p) // root
-    : searcher(s, true), moves(&m), index(start),
+    : searcher(s, true), moves(&m), index(start), num_working(0), 
       best_value(v), best_move(b), window(w), 
       node_count(0), stopped(false), stopped_by_stopnow(false),
-      num_working(0), property(p),
-      my_id(shared_id.getId())
+      property(p),
+      my_id(shared_id.getId()), try_more_split(true), main_worker(wo)
   {
     assert(w.isConsistent());
     if (validId())
-      searcher.blocking |= (static_cast<uint64_t>(1) << my_id);
+      searcher.blocking |= (static_cast<uint64_t>(1) << main_worker->threadId());
 #ifdef REMEMBER_ALL_SHARED
     LightMutex::scoped_lock lk(all_mutex);
     all_shared.push_back(this);
 #endif
   }
-  Shared(const AlphaBeta2& s, 
+  Shared(const AlphaBeta2& s, Worker *wo,
 	 int v, MoveLogProb b, Window w, const NodeProperty& p) // not root
-    : searcher(s, true), moves(0), index(0),
+    : searcher(s, true), moves(0), index(0), num_working(0), 
       best_value(v), best_move(b), window(w), 
       node_count(0), stopped(false), stopped_by_stopnow(false),
-      num_working(0), property(p),
-      my_id(shared_id.getId())
+      property(p),
+      my_id(shared_id.getId()), try_more_split(true), main_worker(wo)
   {
     if (validId())
-      searcher.blocking |= static_cast<uint64_t>(1) << my_id;
+      searcher.blocking |= static_cast<uint64_t>(1) << main_worker->threadId();
     assert(w.isConsistent());
 #ifdef REMEMBER_ALL_SHARED
     LightMutex::scoped_lock lk(all_mutex);
@@ -190,12 +206,11 @@ public:
   template <Player P>
   const MoveLogProb nextMove()
   {
-    LightMutex::scoped_lock lk(mutex);
+    LightMutex::scoped_lock lk(next_move_mutex);
     if (property.is_root) {
       assert(moves);
       if (index < moves->size())
 	return (*moves)[index++];
-      // std::cerr << "root finish \n";
       return MoveLogProb();
     }
     else {
@@ -221,11 +236,33 @@ public:
     stopNowInLock();
   }
   template <Player P>
-  const boost::shared_ptr<SearchJob<P> > makeSplit(const boost::shared_ptr<Shared>&);
+  const boost::shared_ptr<SearchJob<P> > makeSplit(Worker *, const boost::shared_ptr<Shared>&);
+  template <Player P>
+  void trySplit(Worker *, const boost::shared_ptr<Shared>&);
+  void pop_back_all();
   size_t numSplits() 
   {
     LightMutex::scoped_lock lk(mutex);
     return splits.size();
+  }
+
+  void incNumWorking() 
+  {
+    boost::mutex::scoped_lock lk(main_worker->block_mutex);
+    ++num_working;
+  }
+  void decNumWorking(int dec=1) 
+  {
+    boost::mutex::scoped_lock lk(main_worker->block_mutex);
+    num_working -= dec;
+    if (num_working == 0) {
+      main_worker->block_condition.notify_one();
+    }
+  }
+  int numWorking()
+  {
+    boost::mutex::scoped_lock lk(main_worker->block_mutex);
+    return num_working;
   }
 
   static LightMutex all_mutex;
@@ -269,39 +306,56 @@ public:
 osl::LightMutex osl::search::AlphaBeta2::Shared::all_mutex;
 osl::FixedCapacityVector<osl::search::AlphaBeta2::Shared*, 128> osl::search::AlphaBeta2::Shared::all_shared;
 
-
 void osl::search::AlphaBeta2::
-Shared::doAnotherJob(SearchState2 *searcher, Worker *worker) 
+Shared::pop_back_all()
 {
-  DecActiveHelper dec_lock(parallelSearch);
-  do {
-    searcher->testTimeOut();
-    Job another_job;
-    try {
-      // another_job=parallelSearch.getJobNonBlock(worker);
-      another_job=parallelSearch.getJobNonBlock(worker, this->searcher.blocking);
-      // another_job=parallelSearch.getJobNonBlockLeast(worker, this->searcher.blocking);
-      // another_job=parallelSearch.getJobNonBlockLeast(worker);
-    } catch (StopNow&) {
-      stopNowShared();
-      return;
+  int decreased = 0;
+  LightMutex::scoped_lock lk(mutex);
+  for (list_t::iterator p=splits.begin(); p!=splits.end(); ++p) {
+    if (boost::shared_ptr<JobContent> q = p->second.lock()) {
+      assert(q.get());
+      if (p->first->pop_back_job(q.get())) {
+#ifdef SPLIT_STAT
+	cancelled_splits.inc();
+#endif
+	++decreased;
+      }
     }
-    if (another_job.isNull()) {
-      boost::thread::yield();
-      continue;
-    }
-    try{
-      SetCurrentJobLock lk(*worker,another_job);
-      IncActiveHelper inc_lock(parallelSearch);
-      another_job();
-    } catch (StopNow& e) {
-      std::cerr << "ignore StopNow  "
-		<< &another_job << "\n";
-    }
-  } while (this->num_working.value() > 0);
+  }
+  decNumWorking(decreased);
 }
 
-template <osl::Player Turn>
+template <osl::Player P>
+void osl::search::AlphaBeta2::
+Shared::trySplit(Worker *worker, const boost::shared_ptr<Shared>& shared)
+{
+  if (! try_more_split)
+    return;
+#ifndef OSL_SMP_SPLIT1
+  Worker *target;
+  if (! parallelSearch.hasWaiting(searcher.blocking, target))
+    return;
+  
+  // clone job
+  boost::shared_ptr<JobContent> next_split = makeSplit<P>(worker, shared);
+  if (! next_split) {
+    assert(stopped);
+    if (stopped) {
+      shared->decNumWorking();
+      return;
+    }
+  } else {
+    Job job(next_split);
+    worker->push_back(job);
+  }
+  if (target) {
+    target->block_condition.notify_one();
+  }
+#endif
+}
+
+/* ------------------------------------------------------------------------- */
+
 struct osl::search::AlphaBeta2::SearchJobData : boost::noncopyable
 {
   AlphaBeta2 searcher;		// copy
@@ -311,7 +365,6 @@ struct osl::search::AlphaBeta2::SearchJobData : boost::noncopyable
   holder_t *checkmate_holder;
   size_t id;
   const bool is_root;
-  boost::shared_ptr<SearchJob<Turn> > next_split;
   SearchJobData(const AlphaBeta2& s,
 		const boost::shared_ptr<Shared>& sh,
 		int i)
@@ -323,16 +376,15 @@ struct osl::search::AlphaBeta2::SearchJobData : boost::noncopyable
     total_splits.inc();
 #endif
   }
-  ~SearchJobData()
+  virtual ~SearchJobData()
   {
   }
 };
 
 template <osl::Player Turn>
 class osl::search::AlphaBeta2::SearchJob 
-  : public JobContent, boost::noncopyable
+  : public JobContent, public SearchJobData
 {
-  boost::scoped_ptr<SearchJobData<Turn> > data;
   int my_id;
 public:
   static AtomicCounter counter;
@@ -340,9 +392,13 @@ public:
 	    const boost::shared_ptr<Shared>& shared,
 	    int id)
     : JobContent(shared->property.priority, searcher.blocking), 
-      data(new SearchJobData<Turn>(searcher, shared, id))
+      SearchJobData(searcher, shared, id)
   {
+#ifdef SEARCH_JOB_ID
     my_id = counter.valueAndinc();
+#else
+    my_id = 0;
+#endif
     current_splits.inc();
   }
   ~SearchJob()
@@ -353,65 +409,49 @@ public:
   int id() const { return my_id + playerToIndex(Turn)*200; }
   void operator()()
   {
+    if ((shared->searcher.blocking & (static_cast<uint64_t>(1) << getWorker()->threadId()))
+	== 0) {
+      shared->siblings |= (static_cast<uint64_t>(1) << getWorker()->threadId());
+    }
+    
     {
       assert(getWorker() == parallelSearch.getWorker());
-      Job m = parallelSearch.getWorker()->getCurrentJob();
+      Job m = getWorker()->getCurrentJob();
       assert(! m.isNull());
       assert(id()== m.getContent()->id());
     }
-#ifndef OSL_SMP_SPLIT1
-    if (data->id == data->shared->numSplits()) {
-      int max_split = parallelSearch.numCpus();
-      if ((int)data->id+1 <= max_split) {
-	// clone job!
-	data->next_split = data->shared->template makeSplit<Turn>(data->shared);
-	if (! data->next_split) {
-	  assert(data->shared->stopped);
-	  if (data->shared->stopped) {
-	    data->shared->num_working.dec();
-	    setFinished(true);
-	    return;
-	  }
-	} else {
-	  Job job(data->next_split);
-	  Worker *worker=parallelSearch.getWorker();
-	  worker->push_back(job);
-	}
-      }
-    }
-#endif
-    checkmate_t *my_checkmate = data->checkmate_holder->clone(getWorker());
-    data->searcher.setCheckmateSearcher(my_checkmate, getWorker());
+    checkmate_t *my_checkmate = this->checkmate_holder->clone(getWorker());
+    this->searcher.setCheckmateSearcher(my_checkmate, getWorker());
 
     try {
-      if (data->is_root) {
-	data->searcher.template examineMovesRootPar<Turn>
-	  (data->shared, data->next_split);
+      if (this->is_root) {
+	this->searcher.template examineMovesRootPar<Turn>
+	  (this->shared);
       } else {
-	data->searcher.template examineMovesOther<Turn>
-	  (data->shared, data->next_split);
+	this->searcher.template examineMovesOther<Turn>
+	  (this->shared);
       }
     }
     catch (StopNow&){
     }
     catch (...) {
-      data->shared->node_count += data->searcher.nodeCount();
-      data->shared->num_working.dec();
-      data->shared->searcher.mpn.merge(data->searcher.mpn);
-      data->shared->searcher.mpn_cut.merge(data->searcher.mpn_cut);
+      this->shared->node_count += this->searcher.nodeCount();
+      this->shared->decNumWorking();
+      this->shared->searcher.mpn.merge(this->searcher.mpn);
+      this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
       setFinished(true);
       throw;
     }
     {
-      LightMutex::scoped_lock lk(data->shared->mutex);
-      data->shared->node_count += data->searcher.nodeCount();
-      data->shared->searcher.mpn.merge(data->searcher.mpn);
-      data->shared->searcher.mpn_cut.merge(data->searcher.mpn_cut);
+      LightMutex::scoped_lock lk(this->shared->mutex);
+      this->shared->node_count += this->searcher.nodeCount();
+      this->shared->searcher.mpn.merge(this->searcher.mpn);
+      this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
     }
-    data->shared->num_working.dec();
+    this->shared->decNumWorking();
     setFinished(true);    
   }
-  size_t nodeCount() const { return data->searcher.nodeCount(); }
+  size_t nodeCount() const { return this->searcher.nodeCount(); }
 };
 
 template <osl::Player Turn>
@@ -419,7 +459,7 @@ osl::AtomicCounter  osl::search::AlphaBeta2::SearchJob<Turn>::counter;
 
 template <osl::Player P>
 const boost::shared_ptr<osl::search::AlphaBeta2::SearchJob<P> > osl::search::AlphaBeta2::
-Shared::makeSplit(const boost::shared_ptr<Shared>& shared)
+Shared::makeSplit(Worker *worker, const boost::shared_ptr<Shared>& shared)
 {
   LightMutex::scoped_lock lk(mutex);
   if (stopped)
@@ -428,14 +468,80 @@ Shared::makeSplit(const boost::shared_ptr<Shared>& shared)
   boost::shared_ptr<SearchJob<P> >  
     next_split(new SearchJob<P>(searcher, /* *this */ shared, splits.size()+1));
 
-  // Worker *worker=parallelSearch.getWorker();
   if (eldest.isNull())
     eldest = Job(next_split);
   else
     eldest.addChildJob(next_split);
-  num_working.inc();
-  splits.push_front(next_split);
+  incNumWorking();
+  splits.push_front(std::make_pair(worker, next_split));
+  if ((int)splits.size() >= std::min(max_splits_per_node, parallelSearch.numCpus()))
+    try_more_split = false;
   return next_split;
+}
+
+namespace osl
+{
+  namespace search
+  {
+    struct BlockingLock
+    {
+      Worker *worker;
+      BlockingLock(Worker *w, uint64_t me, uint64_t sibling) : worker(w)
+      {
+	worker->setWaitingBlock(me, sibling);
+      }
+      ~BlockingLock() 
+      {
+	worker->resetWaitingBlock();	
+      }
+    };
+  }
+}
+
+void osl::search::AlphaBeta2::
+Shared::doAnotherJob(SearchState2 *searcher, Worker *worker) 
+{
+  DecActiveHelper dec_lock(parallelSearch);
+  BlockingLock lk(worker, this->searcher.blocking, siblings);
+  while (this->numWorking() > 0) {
+    searcher->testTimeOut();
+    Job another_job;
+    try {
+      {
+	boost::mutex::scoped_lock lk(worker->block_mutex);
+	if (this->num_working > 0) {
+	  worker->block_condition.wait(lk);
+	  if (this->num_working <= 0)
+	    return;
+	}
+      }
+      searcher->testTimeOut();
+      // another_job=parallelSearch.getJobNonBlock(worker);
+      another_job=parallelSearch.getJobNonBlock(worker, this->searcher.blocking, siblings);
+    } catch (StopNow&) {
+      stopNowShared();
+      return;
+    }
+    if (another_job.isNull()) {
+      boost::thread::yield();
+      continue;
+    }
+    try{
+#if 0
+      std::cerr << "wait "; this->searcher.history().dump();
+      std::cerr << std::bitset<64>(this->searcher.blocking) << "\n";
+      const AlphaBeta2& s2 = dynamic_cast<SearchJobData*>(another_job.getContent())->searcher;
+      std::cerr << "help "; s2.history().dump();
+      std::cerr << std::bitset<64>(s2.blocking) << "\n";
+#endif
+      SetCurrentJobLock lk(*worker,another_job);
+      IncActiveHelper inc_lock(parallelSearch);
+      another_job();
+    } catch (StopNow& e) {
+      std::cerr << "ignore StopNow  "
+		<< &another_job << "\n";
+    }
+  }
 }
 
 #endif
@@ -453,6 +559,7 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 #ifdef OSL_SMP
   checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
 			 (checkmateSearcher()));
+  setWorker(parallelSearch.getWorker());
 #  ifndef NDEBUG
   parallelSearch.setVerbose(table->isVerbose());
 #  endif
@@ -465,7 +572,9 @@ AlphaBeta2(const AlphaBeta2& src)
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
     node_count(0)
 {
+  // copy outside of search
 #ifdef OSL_SMP
+  setWorker(parallelSearch.getWorker());
   checkmate_holder.reset();
 #endif
   assert(src.blocking == 0);
@@ -481,6 +590,7 @@ AlphaBeta2(const AlphaBeta2& src, bool)
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
     node_count(0)
 {
+  // clone in search
   if ((int)src.generators.size() > curDepth())
     makeGenerator() = *src.generators[curDepth()];
 }
@@ -550,6 +660,7 @@ computeBestMoveIteratively(int limit, const int step,
   assert(shared_id.shared_available);
 #  ifdef SPLIT_STAT
   total_splits.setValue(0);
+  cancelled_splits.setValue(0);
 #  endif
   if (current_splits.value())
     std::cerr << "info: alive split " << current_splits.value() << "\a\n";
@@ -592,7 +703,7 @@ computeBestMoveIteratively(int limit, const int step,
 	clock_t clock_next = clock();
 	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
 #if (defined OSL_SMP) && (defined SPLIT_STAT)
-	std::cerr << " splits " << total_splits.value();
+	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value();
 #endif
 	std::cerr << "\n";
 	last_clock = clock_next;
@@ -647,7 +758,7 @@ computeBestMoveIteratively(int limit, const int step,
 			    table->isVerbose());
 #if (defined SPLIT_STAT) && (defined OSL_SMP)
       if (table->isVerbose()) {
-	std::cerr << "splits " << total_splits.value() << "\n";
+	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value() << "\n";
       }
 #endif
       last_best_move = search_move.getMove();
@@ -858,7 +969,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       // others
-      // std::cerr << "other " << moves.size() << "\n";
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
       examineMovesRootPar<P>(moves, i, window, best_move, best_value);
 #else
@@ -937,10 +1047,12 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     examineMovesRoot<P>(moves, start, window, best_move, best_value);
     return;
   }
+
   NodeProperty property = { 0, true, false };
   
+  Worker *worker = getWorker();
   boost::shared_ptr<Shared> shared
-    (new Shared(*this, moves, start, best_value, best_move, window, property));
+    (new Shared(*this, worker, moves, start, best_value, best_move, window, property));
   Shared::FreeEldest hook(shared);
   if (! shared->validId()) {
     // failed
@@ -948,29 +1060,34 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     return;
   }
 
-  boost::shared_ptr<SearchJob<P> > my_split = shared->makeSplit<P>(shared);
+  boost::shared_ptr<SearchJob<P> > my_split = shared->makeSplit<P>(worker, shared);
   if (shared->stopped) {
     std::cerr << "split abort\n";
     return;
   }
   assert(my_split);
-  Worker *worker = parallelSearch.getWorker();
+  {
+    Job current_job = worker->getCurrentJob();
+#ifndef NDEBUG
+    assert(shared->eldest.getContent() == my_split.get());
+#endif
+    current_job.addChildJob(my_split);
+  }
   Job job(my_split);
   assert(! job.isNull());
-  // worker->push_back(job);
   try {
-#if 1
     {
+      // do it myself worker->push_back(job);
       SetCurrentJobLock lk(*worker,job);
+      ExitNullJobLock lkj(my_split);
       job.setWorker(worker);
-      job();
-    }
-#endif
+      my_split->operator()();
 #ifdef ONE_THREAD_PER_PROC
-    shared->doAnotherJob(this, worker);
+      shared->doAnotherJob(this, worker);
 #else
 # error "not supported"
 #endif
+    }
   }
   catch (...) {
     // timeout?
@@ -986,12 +1103,13 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
 
 template <osl::Player P>
 void osl::search::AlphaBeta2::
-examineMovesRootPar(const boost::shared_ptr<Shared>& shared,
-		    const boost::shared_ptr<SearchJob<P> >& next_split)
+examineMovesRootPar(const boost::shared_ptr<Shared>& shared)
 {
+  Worker *worker = getWorker();
   for (MoveLogProb m = shared->nextMove<P>(); m.validMove() && !shared->stopped; 
        m = shared->nextMove<P>()) {
     try {
+      shared->trySplit<P>(worker, shared);
       testMoveRoot<P>(*shared, m);
     }
     catch (std::exception& e) {
@@ -1006,18 +1124,7 @@ examineMovesRootPar(const boost::shared_ptr<Shared>& shared,
     }
   }
   // cut or no more moves to search
-  if (next_split.get()) {
-    Worker *worker=parallelSearch.getWorker();
-    if (worker->pop_back_job(next_split.get())) {
-      shared->num_working.dec();
-    }
-    else {
-      // stolen
-      if (shared->stopped) {
-	next_split->stopNow();
-      }
-    }
-  }
+  shared->pop_back_all();
 }
 #endif
 
@@ -1616,30 +1723,34 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   search_assert(w.isConsistent(), lastMove());
   if (curLimit() < leaf_limit)
     goto move_generation_failure;
+  while (true) {
+    const bool prefer_split = curLimit() >= split_min_limit
+      && (curLimit() >= 500 
+	  // || (curLimit() >= 400 && curDepth() < 2)
+	  || (first_move_node >= 100000));
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
-  try {
-  if (curLimit() >= split_min_limit
-      && (curLimit() >= 700 
-	  // || (curLimit() >= 400 && in_pv)
-	  || (curLimit() >= 400 && curDepth() < 2)
-	  || (first_move_node >= 80000))
-      && current_splits.value() < split_limit) {
-    if (examineMovesOther<P>(w, best_move, best_value, tried_moves)) {
-      assert(best_move.validMove());
-      assert(best_move.getMove().player() == P);
-      if (move_type[curDepth()] >= ALL)
-	setKillerMove(best_move.getMove());
-      mpn_cut.add(tried_moves);    
-      goto register_table;
+    try {
+      Worker *dummy;
+      if (prefer_split
+	  && parallelSearch.hasWaiting(blocking, dummy)) {
+	if (examineMovesOther<P>(w, best_move, best_value, tried_moves)) {
+	  assert(best_move.validMove());
+	  assert(best_move.getMove().player() == P);
+	  if (move_type[curDepth()] >= ALL)
+	    setKillerMove(best_move.getMove());
+	  mpn_cut.add(tried_moves);    
+	  goto register_table;
+	}
+	goto all_moves_done;
+      }
     }
-    goto all_moves_done;
-  }
-  }
-  catch(SplitFailed&) {
-    // fall through
-  }
+    catch(SplitFailed&) {
+      // fall through
+    }
 #endif
-  for (MoveLogProb m = nextMove<P>(); m.validMove(); m = nextMove<P>()) {
+    MoveLogProb m = nextMove<P>(); 
+    if (! m.validMove())
+      break;
     ++tried_moves;
     const bool cut
       = examineOneMove<P>(m, w, best_move, best_value,
@@ -1773,8 +1884,9 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   const bool in_pv = ! w.null();  
   const int priority = root_limit - curLimit() + tried_moves;
   NodeProperty property = { priority, false, in_pv && ! best_move.validMove() };  
+  Worker *worker = getWorker();
   boost::shared_ptr<Shared> shared
-    (new Shared(*this, best_value, best_move, w, property));
+    (new Shared(*this, worker, best_value, best_move, w, property));
   Shared::FreeEldest hook(shared);
 
   if (! shared->validId())
@@ -1784,35 +1896,40 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   boost::shared_ptr<SearchJob<P> >  
     next_split(new SearchJob<P>(*this, shared, 1));
   Job job(next_split);
-  job.setWorker(parallelSearch.getWorker());
+  job.setWorker(getWorker());
   job();
 #else
   // real split
-  boost::shared_ptr<SearchJob<P> > my_split = shared->makeSplit<P>(shared);
+  boost::shared_ptr<SearchJob<P> > my_split = shared->makeSplit<P>(worker, shared);
   if (shared->stopped)
     return false;
   assert(my_split);
-  Worker *worker = parallelSearch.getWorker();
   Job job(my_split);
+  {
+    Job current_job = worker->getCurrentJob();
+#ifndef NDEBUG
+    assert(shared->eldest.getContent() == my_split.get());
+#endif
+    current_job.addChildJob(my_split);
+  }
 
   try {
     {
-      // do it myself instead 
-      // worker->push_back(job);
-#if 1
+      // do it myself instead of worker->push_back(job);
       SetCurrentJobLock lk(*worker,job);
+      ExitNullJobLock lkj(my_split);
       job.setWorker(worker);
       job();
-#endif
-    }
-    // wait result here
+      // wait result here
 #ifdef ONE_THREAD_PER_PROC
-   shared->doAnotherJob(this, worker);
+      shared->doAnotherJob(this, worker);
 #else
 #  error "not supported"
 #endif
+    }
   }
   catch (StopNow&) {
+    // job stopped
   }
   catch (std::exception& e) {
     std::cerr << "break worker " << worker->threadId() 
@@ -1837,11 +1954,10 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
 
 template <osl::Player P>
 void osl::search::AlphaBeta2::
-examineMovesOther(const boost::shared_ptr<Shared>& shared,
-		  const boost::shared_ptr<SearchJob<P> >& next_split) 
+examineMovesOther(const boost::shared_ptr<Shared>& shared) 
 {
   bool cut = false;
-
+  Worker *worker = getWorker();
   for (MoveLogProb m = shared->nextMove<P>(); m.validMove() && !shared->stopped; 
        m = shared->nextMove<P>()) {
     bool in_pv = shared->property.in_pv;
@@ -1849,6 +1965,7 @@ examineMovesOther(const boost::shared_ptr<Shared>& shared,
       in_pv = ! shared->best_move.validMove();
     }
     try {
+      shared->trySplit<P>(worker, shared);
       const bool cut_by_move =
 	testMoveOther<P>(*shared, m, in_pv);
       if (cut_by_move) {
@@ -1862,18 +1979,7 @@ examineMovesOther(const boost::shared_ptr<Shared>& shared,
     }
   }
   // cut or no more moves to search
-  if (next_split.get()) {
-    Worker *worker=parallelSearch.getWorker();
-    if (worker->pop_back_job(next_split.get())) {
-      shared->num_working.dec();
-    }
-    else {
-      // stolen
-      if (shared->stopped) {
-	next_split->stopNow();
-      }
-    }
-  }
+  shared->pop_back_all();
 }
 #endif /* OSL_SMP */
 
