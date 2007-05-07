@@ -818,8 +818,8 @@ finish:
 	      << " cut " << mpn_cut.getAverage()
 	      << " alpha " << alpha_update.getAverage()
 	      << " last " << last_alpha_update.getAverage();
-    clock_t clock_used = clock() - last_clock;
 #ifdef OSL_SMP
+    clock_t clock_used = clock() - last_clock;
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
     std::cerr << " splits " << total_splits.value();
