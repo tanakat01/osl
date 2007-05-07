@@ -73,7 +73,7 @@ $(SEARCH_PROGRAMS): $(FILE_OSL_ALL)
 $(BOARD_PROGRAMS): $(FILE_OSL_BOARD)
 
 clean: 
-	rm -f core *.o $(PROGRAMS) nohup.out *~
+	rm -f core *.o */*.o $(PROGRAMS) nohup.out *~
 distclean: clean 
 	rm -f *~
 
