@@ -610,7 +610,7 @@ void osl::search::QuiescenceSearch2<EvalT>::
 recordGeneration(QuiescenceRecord *record, MOVE_TYPE type, 
 		 const MoveVector& moves)
 {
-  if (has_record && depthFromRoot() == 0)
+  if (has_record && state.curDepth() == 0)
   {
     record->addMoves(type, moves);
   }
@@ -695,6 +695,8 @@ searchMain(QuiescenceRecord *record,
   assert(beta % 2);
   assert((last_move == state.lastMove()) 
 	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
+
+  state.depth_node_count_quiesce[state.curDepth()]++;
 
   const int node_count_before = node_count;
   const Position last_to = last_move.to();

@@ -567,6 +567,8 @@ Shared::doAnotherJob(SearchState2 *searcher, Worker *worker)
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
+osl::CArray<int, osl::search::AlphaBeta2::MaxDepth> osl::search::AlphaBeta2::depth_node_count;
+
 osl::search::AlphaBeta2::
 AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
@@ -1628,6 +1630,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
   const int node_count_at_beginning = nodeCount();
+  depth_node_count[curDepth()]++;
 
   move_type[curDepth()] = INITIAL;
   const bool in_pv = ! w.null();
@@ -2351,6 +2354,37 @@ showPV(std::ostream& os, Move m) const
   os << std::endl;
 }
 
+void osl::search::AlphaBeta2::
+showNodeDepth(std::ostream& os)
+{
+  int max_depth=0;
+  for (int i=MaxDepth-1; i>=0; --i) {
+    if (depth_node_count[i] || depth_node_count_quiesce[i]) {
+      max_depth = i;
+      break;
+    }
+  }
+  int max_count=0;
+  for (int i=0; i<max_depth; ++i) {
+    max_count = std::max(max_count, 
+			 depth_node_count[i]+depth_node_count_quiesce[i]);
+  }
+
+  int unit = std::max(max_count/79, 100);
+  for (int i=0; i<max_depth; ++i) {
+    os << std::setw(3) << i << " " 
+       << std::string(depth_node_count[i]/unit, '*')
+       << std::string(depth_node_count_quiesce[i]/unit, '+')
+       << std::endl;
+  }
+}
+
+void osl::search::AlphaBeta2::
+clearNodeDepth()
+{
+  depth_node_count.fill(0);
+  depth_node_count_quiesce.fill(0);  
+}
 /* ------------------------------------------------------------------------- */
 
 #endif /* _ALPHABETA_TCC */
