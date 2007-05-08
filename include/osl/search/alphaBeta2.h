@@ -37,7 +37,7 @@ namespace osl
      */
     struct AlphaBeta2Common
     {
-      enum { MaxDepth = 64 };
+      enum { MaxDepth = SearchState2Core::MaxDepth };
       eval::ProgressEval eval;
       PassCounter pass_count;
       misc::RealTime timer;
@@ -66,11 +66,13 @@ namespace osl
     {
     public:
       typedef eval::ProgressEval eval_t;
+      enum { MaxDepth = SearchState2Core::MaxDepth };
     private:
       /** ÀÅ»ßÃµº÷¤â´Þ¤á¤¿¥Î¡¼¥É¿ô */
       size_t node_count;
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
+      static CArray<int, MaxDepth> depth_node_count;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 			  SimpleHashTable *t, CountRecorder&);
@@ -155,6 +157,9 @@ namespace osl
       size_t nodeCount() const { return node_count; }
       void showPV(std::ostream&, Move) const;
       void showPV(std::ostream&, int, Move) const;
+
+      static void showNodeDepth(std::ostream&);
+      static void clearNodeDepth();
     private:
       template <Player P> class NextMove;
       friend class NextMove<BLACK>;
@@ -222,6 +227,7 @@ namespace osl
       }
       void setRoot(int limit);
       void makeMove(Move);
+
     private:
       void updateCheckmateCount();
       bool tryPass(SimpleHashRecord *record, Player P) const;

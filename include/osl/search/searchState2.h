@@ -89,6 +89,7 @@ namespace osl
     class SearchState2Core
     {
     public:
+      enum { MaxDepth = 64 };
       typedef DualCheckmateSearcher<> checkmate_t;
     private:
       NumEffectState current_state;
@@ -118,6 +119,7 @@ namespace osl
       volatile int stop_flag;
       bool has_stop_alarm;
     public:
+      static CArray<int, MaxDepth> depth_node_count_quiesce;
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();
       int curDepth() const { return history().size() - root_depth; }
