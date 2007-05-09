@@ -103,7 +103,9 @@ namespace osl
 	worker_cache = new_worker;
       }
       Worker *getWorker() { return worker_cache; }
+    protected:
       void setWorker(Worker *w) { assert(worker_cache==0); worker_cache = w; }
+      void setWorkerInCopy(Worker *w) { worker_cache = w; }
     private:
 #endif
       PathEncoding current_path;
