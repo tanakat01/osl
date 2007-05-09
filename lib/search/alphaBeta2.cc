@@ -117,6 +117,7 @@ struct SplitFailed
 #  ifdef SPLIT_STAT
 static osl::AtomicCounter total_splits;
 static osl::AtomicCounter cancelled_splits;
+static osl::AtomicCounter parallel_abort;
 #  endif
 
 struct osl::search::AlphaBeta2::NodeProperty
@@ -684,6 +685,7 @@ computeBestMoveIteratively(int limit, const int step,
 #  ifdef SPLIT_STAT
   total_splits.setValue(0);
   cancelled_splits.setValue(0);
+  parallel_abort.setValue(0);
 #  endif
   if (current_splits.value())
     std::cerr << "info: alive split " << current_splits.value() << "\a\n";
@@ -731,7 +733,8 @@ computeBestMoveIteratively(int limit, const int step,
 #ifdef OSL_SMP
 	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value();
+	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value()
+		  << " abort " << parallel_abort.value();
 #  endif
 #endif
 	std::cerr << "\n";
@@ -785,11 +788,6 @@ computeBestMoveIteratively(int limit, const int step,
       updateCheckmateCount();
       recorder.finishSearch(search_move.getMove(), total_consumed,
 			    table->isVerbose());
-#if (defined SPLIT_STAT) && (defined OSL_SMP)
-      if (table->isVerbose()) {
-	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value() << "\n";
-      }
-#endif
       last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
@@ -832,7 +830,8 @@ finish:
     clock_t clock_used = clock() - last_clock;
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-    std::cerr << " splits " << total_splits.value();
+    std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value() 
+	      << " abort " << parallel_abort.value();
 #  endif
 #endif
     std::cerr << "\n";
@@ -1063,6 +1062,7 @@ AlphaBeta2::testMoveRoot(Shared& shared, const MoveLogProb& m)
       show_pv = true;
       if (eval::betterThan(P, result, w.beta(P))) {
 	shared.stopNowInLock();
+	parallel_abort.inc();
       } else {
 	assert(shared.window.isConsistent());
       }
@@ -1941,6 +1941,7 @@ AlphaBeta2::testMoveOther(Shared& shared, const MoveLogProb& m, size_t index,
     shared.last_alpha_update = index;
     if (eval::betterThan(P, result, w.beta(P))) {
       shared.stopNowInLock();
+      parallel_abort.inc();
       return true;
     }
     else {
