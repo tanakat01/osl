@@ -454,6 +454,8 @@ public:
       this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
       this->shared->searcher.alpha_update.merge(this->searcher.alpha_update);
       this->shared->searcher.last_alpha_update.merge(this->searcher.last_alpha_update);
+      this->shared->searcher.ext.merge(this->searcher.ext);
+      this->shared->searcher.ext_limit.merge(this->searcher.ext_limit);
       setFinished(true);
       throw;
     }
@@ -464,6 +466,8 @@ public:
       this->shared->searcher.mpn_cut.merge(this->searcher.mpn_cut);
       this->shared->searcher.alpha_update.merge(this->searcher.alpha_update);
       this->shared->searcher.last_alpha_update.merge(this->searcher.last_alpha_update);
+      this->shared->searcher.ext.merge(this->searcher.ext);
+      this->shared->searcher.ext_limit.merge(this->searcher.ext_limit);
     }
     this->shared->decNumWorking();
     setFinished(true);    
@@ -593,7 +597,7 @@ AlphaBeta2(const AlphaBeta2& src)
 {
   // copy outside of search
 #ifdef OSL_SMP
-  setWorker(parallelSearch.getWorker());
+  setWorkerInCopy(parallelSearch.getWorker());
   checkmate_holder.reset();
 #endif
   assert(src.blocking == 0);
@@ -720,7 +724,9 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "  mpn " << mpn.getAverage() 
 		  << " cut " << mpn_cut.getAverage()
 		  << " alpha " << alpha_update.getAverage()
-		  << " last " << last_alpha_update.getAverage();
+		  << " last " << last_alpha_update.getAverage()
+		  << " ext " << ext.getAverage()
+		  << " ext_limit " << ext_limit.getAverage();
 	clock_t clock_next = clock();
 #ifdef OSL_SMP
 	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
@@ -819,7 +825,9 @@ finish:
     std::cerr << "  mpn " << mpn.getAverage()
 	      << " cut " << mpn_cut.getAverage()
 	      << " alpha " << alpha_update.getAverage()
-	      << " last " << last_alpha_update.getAverage();
+	      << " last " << last_alpha_update.getAverage()
+	      << " ext " << ext.getAverage()
+	      << " ext_limit " << ext_limit.getAverage();
 #ifdef OSL_SMP
     clock_t clock_used = clock() - last_clock;
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
@@ -1126,6 +1134,10 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   node_count += shared->node_count;
   mpn.merge(shared->searcher.mpn);
   mpn_cut.merge(shared->searcher.mpn_cut);
+  alpha_update.merge(shared->searcher.alpha_update);
+  last_alpha_update.merge(shared->searcher.last_alpha_update);
+  ext.merge(shared->searcher.ext);
+  ext_limit.merge(shared->searcher.ext_limit);
 }
 
 template <osl::Player P>
@@ -1377,15 +1389,20 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     result = searchAllMoves<Turn>(moved.getMove(), consumption, 
 				  record, w);
   }
+  bool extended = false;
   // extension if the alpha value is updated
   if (eval::betterThan(P, result, w.alpha(P))) {
     const bool is_pass = moved.getMove().isPass();
     if ((! in_pv && ! is_pass)
 	|| (consumption > 100 && ! is_pass)
 	|| (in_pv && is_pass)) {
+      extended = true;
+      if (consumption > 100)
+	ext_limit.add(consumption - 100);
       result = searchAllMoves<Turn>(moved.getMove(), 100, record, w);
     }
   }
+  ext.add(extended);
 
   if (has_table_record)
     record->addNodeCount(nodeCount() - previous_node_count);

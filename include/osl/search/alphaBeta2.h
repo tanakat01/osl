@@ -72,6 +72,7 @@ namespace osl
       size_t node_count;
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
+      stat::Average ext, ext_limit;
       static CArray<int, MaxDepth> depth_node_count;
     public:
       explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
