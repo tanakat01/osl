@@ -37,7 +37,7 @@ PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
 EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
-	printPtypeO.cc
+	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc
