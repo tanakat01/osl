@@ -24,7 +24,7 @@ void usage(const char *program_name)
   exit(1);
 }
 
-int depth = -6;
+int depth = -2;
 bool verbose = false;
 size_t skip_first = 0;
 
