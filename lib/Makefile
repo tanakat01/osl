@@ -75,6 +75,7 @@ LIB_BOARD_OBJS = \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o misc/nonBlockDelete.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
+	misc/ncores.o \
 	enter_king/enterKing.o
 LIB_SEARCH_OBJS = \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
