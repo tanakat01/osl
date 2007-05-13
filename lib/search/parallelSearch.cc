@@ -2,12 +2,15 @@
  * parallelSearch.cc
  */
 #include "osl/search/parallelSearch.h"
+#include "osl/misc/ncores.h"
 #include <bitset>
 #include <iostream>
 #include <time.h>
 
 #ifndef OSL_NCPUS
-#  define OSL_NCPUS 4
+static const int default_ncpus = osl::misc::ncores();
+#else
+static const int default_ncpus = OSL_NCPUS;
 #endif
 
 osl::search::ParallelSearch osl::search::parallelSearch;
@@ -187,7 +190,7 @@ void osl::search::Worker::checkStop() const {
 
 osl::search::
 ParallelSearch::ParallelSearch() 
-  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0),
+  : num_actives(1), waiting(0), num_cpus(default_ncpus), master_stop_flag(0),
     verbose(false)
 {
 #ifdef ONE_THREAD_PER_PROC
