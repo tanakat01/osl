@@ -1,11 +1,15 @@
 #include "osl/misc/ncores.h"
-#include <assert.h>
+#include <cassert>
 
 #if defined(__linux)
 #   include <unistd.h>
 #elif defined(__APPLE__)
 #   include <mach/mach.h>
 #   include <mach/machine.h>
+#elif defined(__FreeBSD__)
+#   include <sys/types.h>
+#   include <sys/sysctl.h>
+#   include <unistd.h>
 #endif
 
 int osl::misc::
@@ -35,6 +39,10 @@ ncores() {
 #endif
 #endif
 
+#ifdef __FreeBSD__
+  cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
+#endif
+
   assert(cpuCount > 0);
   return cpuCount;
 }
@@ -47,60 +55,6 @@ ncores() {
  * See http://www.nabble.com/-gomp--Speed-up-and-improve-CPU-number-checking-t3681303.html
  *
  */
-
-
-/**
- * The following code may work on FreeBSD.
- */
-#if 0
-#include <stdio.h>
-#include <assert.h>
-#include <sys/sysctl.h>
-
-struct foo { const char *s;  int id; int val;  size_t len; };
-struct foo data[] = {
-  { "hw.ncpu",             HW_NCPU,     -1, sizeof(int) },
-  { "hw.availcpu",         HW_AVAILCPU, -1, sizeof(int) },
-  /*   { "hw.cpufrequency",     HW_, -1, sizeof(int) }, */ /*   { "hw.activecpu",        HW_, -1, sizeof(int) }, */
-  /*   { "hw.physicalcpu",      HW_, -1, sizeof(int) }, */
-  /*   { "hw.physicalcpu_max",  HW_, -1, sizeof(int) }, */
-  /*   { "hw.logicalcpu",       HW_, -1, sizeof(int) }, */
-  /*   { "hw.logicalcpu_max",   HW_, -1, sizeof(int) }, */
-  /*   { "hw.cputype",          HW_, -1, sizeof(int) }, */
-  /*   { "hw.cpusubtype",       HW_, -1, sizeof(int) }, */
-  /*   { "hw.cpufrequency",     HW_, -1, sizeof(int) }, */
-  /*   { "hw.cpufrequency_min", HW_, -1, sizeof(int) }, */
-  /*   { "hw.cpufrequency_max", HW_, -1, sizeof(int) } */
-};
-
-
-int main() {
-  size_t array_len = (sizeof(data)/sizeof(data[0]));
-  size_t len = 2;
-  int    mib[len];
-  int    i;
-
-  std::cout << "_SC_NPROCESSORS_ONLN: Number of logical processors is " 
-    << sysconf(_SC_NPROCESSORS_ONLN) << std::endl;
-
-  mib[0] = CTL_HW;
-
-  for ( i = 0 ; i < array_len; i++ ) {
-    mib[1] = data[i].id;
-
-    printf( "**********\n%d: %s: ", i, data[i].s );
-    sysctlnametomib( data[i].s, mib, &len );
-
-    if ( sysctl( mib, len, &(data[i].val), &(data[i].len), NULL, 0) == -1 ) {
-      perror( "sysctl" ); printf( "\n" );
-    } else {
-      assert( data[i].len > 0 );
-      printf( "%d\n", data[i].val );
-    }
-  }
-}
-
-#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
