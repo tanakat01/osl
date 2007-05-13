@@ -58,31 +58,31 @@ namespace osl
     };
 
     /**
-     * AlphaBeta の書き直し版
+     * part of AlphaBeta2, copied by split
      */
-    class AlphaBeta2
+    class AlphaBeta2Core
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer, private AlphaBeta2Common
+	public SearchState2, public HasTimer, protected AlphaBeta2Common
     {
     public:
       typedef eval::ProgressEval eval_t;
       enum { MaxDepth = SearchState2Core::MaxDepth };
-    private:
+    protected:
       /** 静止探索も含めたノード数 */
       size_t node_count;
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
       stat::Average ext, ext_limit;
+    protected:
       static CArray<int, MaxDepth> depth_node_count;
+      AlphaBeta2Core(const HashEffectState& s, checkmate_t& checker,
+		     SimpleHashTable *t, CountRecorder&);
+      // share checkmate_holder for split
+      AlphaBeta2Core(const AlphaBeta2Core& src);
+      // do not share checkmate_holder for no-split
+      AlphaBeta2Core(const AlphaBeta2Core& src, bool);
+      ~AlphaBeta2Core();
     public:
-      explicit AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
-			  SimpleHashTable *t, CountRecorder&);
-      // do *not* share checkmate_holder to clear table after makemove
-      AlphaBeta2(const AlphaBeta2& src);
-      // share checkmate_holder
-      AlphaBeta2(const AlphaBeta2& src, bool in_split);
-      ~AlphaBeta2();
-
       class Window
       {
 	CArray<int,2> values;
@@ -117,51 +117,13 @@ namespace osl
 	bool null() const { return values[0] == values[1]; }
       };
 
-      /** 
-       * entrance of alpha beta window search.
-       *
-       * see http://www.logos.t.u-tokyo.ac.jp/~gekisashi/algorithm/re_search.html.
-       * rootDepth, curLimit are initialized here.
-       */
-      template <Player P>
-      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move,
-			      int limit);
-      static const Window fullWindow(Player P)
-      {
-	return Window(P, winThreshold(alt(P)), winThreshold(P));
-      }
-      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
-      {
-	const Player P = state().getTurn();
-	if (P == BLACK)
-	  return alphaBetaSearchRoot<BLACK>(window, best_move, limit);
-	else
-	  return alphaBetaSearchRoot<WHITE>(window, best_move, limit);
-      }
-      int alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
-      {
-	Window full_window = fullWindow(state().getTurn());
-	return alphaBetaSearchRoot(full_window, best_move, limit);
-      }
-    
-      /**
-       * entrance of alpha beta iterative search.
-       */
-      Move computeBestMoveIteratively(int limit,
-				      const int step=100, 
-				      const int initialLimit=600,
-				      int nodeLimit=1600000,
-				      const misc::RealTime& timer
-				      =misc::RealTime(60));
-      bool isReasonableMove(Move move, int pawn_sacrifice=1);
-
       size_t nodeCount() const { return node_count; }
       void showPV(std::ostream&, Move) const;
       void showPV(std::ostream&, int, Move) const;
 
-      static void showNodeDepth(std::ostream&);
-      static void clearNodeDepth();
-    private:
+      template <Player P>
+      const MoveLogProb nextMove();
+    protected:
       template <Player P> class NextMove;
       friend class NextMove<BLACK>;
       friend class NextMove<WHITE>;
@@ -214,22 +176,7 @@ namespace osl
       template <Player P> int quiesce(Window, int depth_left, DualThreatmateState);
       template <Player P>
       bool quiesceWithMove(Move, Window, int, Move&, int&, const DualThreatmateState&);
-    public:
-      // only for test
-      template <Player P>
-      const MoveLogProb nextMove();
-      MoveType currentMoveType() const { return move_type[curDepth()]; }
-      const MoveLogProb nextMoveOfTurn() 
-      {
-	if (state().getTurn() == BLACK)
-	  return nextMove<BLACK>();
-	else
-	  return nextMove<WHITE>();
-      }
-      void setRoot(int limit);
-      void makeMove(Move);
 
-    private:
       void updateCheckmateCount();
       bool tryPass(SimpleHashRecord *record, Player P) const;
       MoveGenerator& makeGenerator();
@@ -244,7 +191,7 @@ namespace osl
       friend class Shared;
       friend class SearchJob<BLACK>;
       friend class SearchJob<WHITE>;
-    private:
+    protected:
       template <Player P>
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
 			       MoveLogProb&, int&);
@@ -261,6 +208,73 @@ namespace osl
       template <Player P>
       bool testMoveOther(Shared&, const MoveLogProb&, size_t index, bool in_pv);
 #endif
+    };
+
+    /**
+     * AlphaBeta の書き直し版
+     */
+    class AlphaBeta2
+      : public AlphaBeta2Core
+    {
+    public:
+      AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
+		 SimpleHashTable *t, CountRecorder&);
+      // do *not* share checkmate_holder to clear table after makemove
+      AlphaBeta2(const AlphaBeta2& src);
+      ~AlphaBeta2();
+
+      /** 
+       * entrance of alpha beta window search.
+       *
+       * see http://www.logos.t.u-tokyo.ac.jp/~gekisashi/algorithm/re_search.html.
+       * rootDepth, curLimit are initialized here.
+       */
+      template <Player P>
+      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move,
+			      int limit);
+      static const Window fullWindow(Player P)
+      {
+	return Window(P, winThreshold(alt(P)), winThreshold(P));
+      }
+      int alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
+      {
+	const Player P = state().getTurn();
+	if (P == BLACK)
+	  return alphaBetaSearchRoot<BLACK>(window, best_move, limit);
+	else
+	  return alphaBetaSearchRoot<WHITE>(window, best_move, limit);
+      }
+      int alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
+      {
+	Window full_window = fullWindow(state().getTurn());
+	return alphaBetaSearchRoot(full_window, best_move, limit);
+      }
+    
+      /**
+       * entrance of alpha beta iterative search.
+       */
+      Move computeBestMoveIteratively(int limit,
+				      const int step=100, 
+				      const int initialLimit=600,
+				      int nodeLimit=1600000,
+				      const misc::RealTime& timer
+				      =misc::RealTime(60));
+      bool isReasonableMove(Move move, int pawn_sacrifice=1);
+
+      static void showNodeDepth(std::ostream&);
+      static void clearNodeDepth();
+    public:
+      // only for test
+      MoveType currentMoveType() const { return move_type[curDepth()]; }
+      const MoveLogProb nextMoveOfTurn() 
+      {
+	if (state().getTurn() == BLACK)
+	  return nextMove<BLACK>();
+	else
+	  return nextMove<WHITE>();
+      }
+      void setRoot(int limit);
+      void makeMove(Move);
     }; // class AlphaBeta2
 
   } // namespace search
