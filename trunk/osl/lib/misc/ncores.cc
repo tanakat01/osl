@@ -19,15 +19,15 @@ ncores() {
 #if defined(__linux)
   cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
 #elif defined(__APPLE__)
-  kern_return_tkr;
-  struct host_basic_infohostinfo;
-  unsigned int64_tcount;
-
-  count = HOST_BASIC_INFO_COUNT;
+  kern_return_t kr;
+  struct host_basic_info hostinfo;
+  mach_msg_type_number_t count = HOST_BASIC_INFO_COUNT;
   kr = host_info(mach_host_self(), HOST_BASIC_INFO, (host_info_t)&hostinfo, &count);
   if(kr == KERN_SUCCESS) {
     cpuCount = hostinfo.avail_cpus;
   }
+#endif
+
 #if 0
 #if defined(__WIN32) || defined(__WIN64)
   {
@@ -35,7 +35,6 @@ ncores() {
     GetSystemInfo(&si);
     cpuCount = si.dwNumberOfProcessors;
   }
-#endif
 #endif
 #endif
 
