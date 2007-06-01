@@ -82,8 +82,11 @@ LIB_SEARCH_OBJS = \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
-	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS))
-#	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) 
+
+ifdef USE_NTESUKI
+ LIB_SEARCH_OBJS += $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
+endif
 
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの
@@ -125,7 +128,7 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o 
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
-	ntesukiSearcher.o ntesukiSimulationSearcher.o \
+	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
 	ntesukiMoveGenerator.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \

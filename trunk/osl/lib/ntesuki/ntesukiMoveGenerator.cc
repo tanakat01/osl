@@ -4,19 +4,18 @@
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/effect_util/neighboring25Direct.h"
-#include "osl/move_generator/escape.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/safeMove.h"
-#include "osl/move_classifier/check.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
 #ifdef NDEBUG
-# include "osl/move_generator/escape.tcc"
-# include "osl/move_generator/capture.tcc"
+//# include "osl/move_generator/escape_.tcc"
+//# include "osl/move_generator/capture.tcc"
 #endif
 
 /*

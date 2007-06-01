@@ -18,6 +18,11 @@ CXXFLAGS = $(CXXOPTFLAGS) $(OTHERFLAGS) \
 
 PROGRAMS = testBoard testSearch testAll testCategory testOpening
 
+ifdef USE_NTESUKI
+ TEST_OBJS += $(Q_NTESUKI_OBJS)
+ PROGRAMS += testNtesuki
+endif
+
 all : 
 	$(MAKE) update-lib
 	$(MAKE) test-target
@@ -88,10 +93,8 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	analyzer/proofTreeDepth.t.o 
-NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
-	ntesukiCheckmateReason.t.o \
+NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
-#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
@@ -112,7 +115,7 @@ Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) \
  $(MISC_OBJS)
-# $(Q_NTESUKI_OBJS)
+
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 

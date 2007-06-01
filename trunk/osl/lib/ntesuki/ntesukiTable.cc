@@ -6,14 +6,13 @@
 #include "osl/ntesuki/ntesukiSearcher.h"
 #include "osl/state/numEffectState.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/check.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
 #include <iostream>
 #include <queue>
 #include <set>
 
-unsigned int osl::ntesuki::NtesukiTable::Table::
+int osl::ntesuki::NtesukiTable::Table::
 largeGCCount = 0;
 
 osl::ntesuki::NtesukiTable::Table::
@@ -327,7 +326,7 @@ osl::ntesuki::NtesukiTable::Table::
 collectGarbage(unsigned int gc_size)
 {
   if (largeGCCount >= 0 && 
-      gcCount >= largeGCCount)
+      gcCount >= static_cast<unsigned int>(largeGCCount))
   {
     if (verbose)
     {

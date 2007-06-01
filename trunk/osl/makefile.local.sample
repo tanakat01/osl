@@ -11,6 +11,9 @@ USE_GPL_POOL_ALLOCATOR = 1
 # 詰将棋デバッグ single thread only
 CXXOPTFLAGS += -DCHECKMATE_DEBUG
 
+# ntesuki を使う場合
+#USE_NTESUKI = true
+
 # opteron (64bit linux) 用
 CXXOPTFLAGS += -O2 
 CPUOPTION = -march=k8 

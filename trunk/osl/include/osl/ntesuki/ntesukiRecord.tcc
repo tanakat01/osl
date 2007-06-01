@@ -291,7 +291,7 @@ generateMoves(NtesukiMoveList& move_list,
     }
 
     unsigned int p_a = 1, d_a = 1, p_d = 1, d_d = 1;
-#if 1
+#if 0
     if (state->template getKingPosition<O>().isOnBoard())
     {
       checkmate::LibertyEstimator::attackH(P, *state, move_it->getMove(),
@@ -420,7 +420,7 @@ calcProofPiecesAnd(int pass_left)
   
   if (! effect_util::UnblockableCheck::isMember(O, *state))
   {
-    for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+    for (unsigned int i=0; i<PieceStand::order.size(); ++i)
     {
       const Ptype ptype = PieceStand::order[i];
       if (!state->hasPieceOnStand(O, ptype))
@@ -571,7 +571,7 @@ setDisproofPieces(int pass_left,
     //if (! effect_util::UnblockableCheck::isMember(P, *state))
     if (true)
     {
-      for (unsigned int i=0; i<PieceStand::order.capacity(); ++i)
+      for (unsigned int i=0; i<PieceStand::order.size(); ++i)
       {
 	const Ptype ptype = PieceStand::order[i];
 	if (!state->hasPieceOnStand(P, ptype))

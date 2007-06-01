@@ -7,8 +7,6 @@
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/check.h"
-#include "osl/move_generator/escape.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 
 #ifndef NDEBUG

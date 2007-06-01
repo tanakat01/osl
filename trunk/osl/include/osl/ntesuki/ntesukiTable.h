@@ -63,7 +63,7 @@ namespace osl
 	unsigned int numEntry, numCacheHit, gcCount;
 	NtesukiRecord *root;
 	boost::scoped_ptr<NumEffectState> rootState;
-	static unsigned int largeGCCount;
+	static int largeGCCount;
 
 	Table(unsigned int capacity,
 	      unsigned int default_gc_size,
