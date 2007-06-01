@@ -8,7 +8,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_classifier/moveAdaptor.h"
-#include "osl/move_classifier/check.h"
+#include "osl/move_classifier/check_.h"
 #include "osl/stl/slist.h"
 #include <cassert>
 #include <algorithm>

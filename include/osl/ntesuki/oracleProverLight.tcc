@@ -12,7 +12,7 @@
 #ifdef NDEBUG
 # include "osl/ntesuki/ntesukiMove.tcc"
 # include "osl/ntesuki/ntesukiRecord.tcc"
-# include "osl/move_generator/escape.tcc"
+//# include "osl/move_generator/escape.tcc"
 #endif
 
 using namespace osl;

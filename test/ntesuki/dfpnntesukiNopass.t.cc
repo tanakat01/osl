@@ -4,7 +4,7 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/move_generator/escape_.h"
+#include "osl/move_generator/escape.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
