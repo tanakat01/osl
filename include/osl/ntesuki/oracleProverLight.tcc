@@ -167,8 +167,8 @@ attack(const NtesukiRecord* record_orig,
   }
 
   /* 以前の bestMove を実行 */
-  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
-							      best_move_orig);
+  const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig,
+								   best_move_orig);
   if (!record_child_orig)
   {
     //ntesuki_assert (record_orig->isBySimulation());
@@ -238,7 +238,7 @@ defense(const NtesukiRecord* record_orig,
 
     ntesuki_assert(move.isPass() || move.isNormal());
 
-    const NtesukiRecord *record_child_orig = table.findWithMove(record_orig, move);
+    const NtesukiRecord *record_child_orig = table.findWithMoveConst(record_orig, move);
     if (!record_child_orig ||
 	!record_child_orig->getValue<attacker>(pass_left).isCheckmateSuccess())
     {

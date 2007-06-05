@@ -737,8 +737,20 @@ attackWithOrder(NtesukiRecord* record,
 
       if (!use_old)
       {
+#ifdef MAX_FOR_SPLIT
+	if (record->is_split)
+	{
+	  sum_disproof = std::max(disproof, sum_disproof);
+	}
+	else
+	{
+	  sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
+					   disproof, sum_disproof);
+	}
+#else
 	sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 					 disproof, sum_disproof);
+#endif
       }
       else
       {
@@ -1428,8 +1440,20 @@ defense(NtesukiRecord* record,
 
       if (!use_old)
       {
+#ifdef MAX_FOR_SPLIT
+	if (record->is_split)
+	{
+	  sum_proof = std::max(proof, sum_proof);
+	}
+	else
+	{
+	  sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
+					proof, sum_proof);
+	}
+#else
 	sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
 				      proof, sum_proof);
+#endif
       }
       else
       {

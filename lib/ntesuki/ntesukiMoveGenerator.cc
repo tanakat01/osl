@@ -14,8 +14,8 @@
 #include "osl/effect_util/effectUtil.h"
 #include <iostream>
 #ifdef NDEBUG
-//# include "osl/move_generator/escape_.tcc"
-//# include "osl/move_generator/capture.tcc"
+# include "osl/move_generator/escape_.tcc"
+# include "osl/move_generator/capture_.tcc"
 #endif
 
 /*

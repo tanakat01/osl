@@ -11,6 +11,8 @@
 #include "osl/pathEncoding.h"
 #include <iosfwd>
 
+#define MAX_FOR_SPLIT /* DAG対策 */
+
 namespace osl
 {
   namespace ntesuki
@@ -32,6 +34,7 @@ namespace osl
     {
     public:
       typedef slist<NtesukiRecord> RecordList;
+      typedef slist<NtesukiRecord*> RecordPList;
       /**
        * 各配列のサイズ. SIZE - 1 手すきまで調べられる.
        */
@@ -75,6 +78,13 @@ namespace osl
 
       /** 盤面・手番が同じで，持駒だけ違う局面のリスト */
       RecordList *same_board_list;
+
+      /** 親局面のリスト */
+#ifdef MAX_FOR_SPLIT
+      RecordPList parents;
+#else
+      NtesukiRecord *parent;
+#endif
 
       /**
        * コンストラクタ.
@@ -283,6 +293,7 @@ namespace osl
 	return key == record.key;
       }
 
+      /* GC 関係 */
       unsigned int getChildCount() const
       {
 	return child_count;
@@ -302,6 +313,111 @@ namespace osl
       {
 	return written_count;
       }
+
+      /* DAG 対策関係 */
+    private:
+#ifdef MAX_FOR_SPLIT
+      static int hoge;
+      bool isNewParent(const NtesukiRecord* p) const
+      {
+	for (RecordPList::const_iterator it = parents.begin();
+	     it != parents.end(); ++it)
+	{
+	  if (*it == p) return false;
+	}
+	return true;
+      }
+
+      void find_split(NtesukiRecord *rhs,
+		      RecordPList& lvisited,
+		      RecordPList& rvisited)
+      {
+	if (find_split_right(rhs, lvisited, rvisited))
+	{
+	  return;
+	}
+
+	if (parents.size() > 1)
+	{
+	  //std::cerr << "lhs-split(" << parents.size() << ")\n";
+	}
+
+	for (RecordPList::iterator lp = parents.begin();
+	     lp != parents.end(); ++lp)
+	{
+	  if (std::find(lvisited.begin(), lvisited.end(), *lp)
+	      == lvisited.end())
+	  {
+	    lvisited.push_front(*lp);
+	    (*lp)->find_split(rhs, lvisited, rvisited);
+	    lvisited.pop_front();
+	  }
+	}
+      }
+
+      bool find_split_right(NtesukiRecord *rhs,
+			    RecordPList& lvisited,
+			    RecordPList& rvisited)
+      {
+	//std::cerr << lvisited.size() << "\t" << this << "\t" << rvisited.size() << "\t" << rhs << "\n";
+	if (this == rhs)
+	{
+	  //std::cerr << this << "(" << lvisited.size() << ", " << rvisited.size() << ")\n";
+	  is_split = true;
+	  return true;
+	}
+
+	bool result = false;
+	if (rhs->parents.size() > 1)
+	{
+	  //std::cerr << "rhs-split(" << rhs->parents.size() << ")\n";
+	}
+
+	for (RecordPList::iterator rp = rhs->parents.begin();
+	     rp != rhs->parents.end(); ++rp)
+	{
+	  if (std::find(rvisited.begin(), rvisited.end(), *rp)
+	      == rvisited.end())
+	  {
+	    rvisited.push_front(*rp);
+	    result |= find_split_right(*rp, lvisited, rvisited);
+	    rvisited.pop_front();
+	  }
+	}
+	return result;
+      }
+
+
+      void addNewParent(NtesukiRecord* p)
+      {
+	ntesuki_assert(isNewParent(p));
+	parents.push_front(p);
+      }
+#endif
+    public:
+      static unsigned int split_count;
+      
+      void checkNewParent(NtesukiRecord *p)
+      {
+#ifdef MAX_FOR_SPLIT
+	if (parents.empty())
+	{
+	  addNewParent(p);
+	}
+	else if (isNewParent(p))
+	{
+	  ++split_count;
+	  //std::cerr << "new parent for " << this << ", " << p << "\n";
+	  RecordPList lvisited, rvisited;
+	  lvisited.push_front(p);
+	  rvisited.push_front(this);
+	  //p->find_split(this, lvisited, rvisited);
+	  //std::cerr << "\n";
+	  addNewParent(p);
+	}
+#endif
+      }
+      
 
     private:
       typedef CArray<NtesukiResult, SIZE> values_t;
@@ -326,6 +442,7 @@ namespace osl
       bool final;
 
     public:
+      bool is_split; /** DAG の分流点 */
       bool do_oracle_attack;
     private:
       CArray<bool, SIZE> read_interpose;
