@@ -257,8 +257,8 @@ attackForProof(NtesukiRecord* record,
     result = ProofDisproof::NoCheckmate();
     RETURN;
   }
-  const NtesukiRecord* record_child_orig = table.findWithMove(record_orig,
-							      best_move_orig);
+  const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig,
+								   best_move_orig);
   if (!record_child_orig)
   {
     result = ProofDisproof::NoCheckmate();
@@ -429,7 +429,7 @@ defenseForProof(NtesukiRecord* record,
 	move.isCheck() && pass_left > 0) continue;
 
     /* シミュレーション元の子を探す */
-    const NtesukiRecord* record_child_orig = table.findWithMove(record_orig, move);
+    const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig, move);
     if (!record_child_orig ||
 	!record_child_orig->getValue<A>(pass_left).isCheckmateSuccess())
     {

@@ -8,6 +8,9 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
+#ifdef NDEBUG
+# include "osl/ntesuki/ntesukiRecord.tcc"
+#endif
 #include <iostream>
 #include <queue>
 #include <set>

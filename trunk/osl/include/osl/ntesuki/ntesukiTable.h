@@ -170,7 +170,7 @@ namespace osl
 	return table->root;
       }
 
-      NtesukiRecord *allocateWithMove(const NtesukiRecord* record,
+      NtesukiRecord *allocateWithMove(NtesukiRecord* record,
 				      signed short distance,
 				      const NtesukiMove& move)
       {
@@ -187,8 +187,10 @@ namespace osl
 	    white_stand.add(unpromote(m.capturePtype()));
 	  }
 	}
-	return table->allocate(record->key.newHashWithMove(m),
-			       white_stand, distance);
+	NtesukiRecord *child = table->allocate(record->key.newHashWithMove(m),
+					       white_stand, distance);
+	child->checkNewParent(record);
+	return child;
       }
 
       /**
@@ -224,8 +226,34 @@ namespace osl
        * 与えられた @param move に格納されている手を返そうとする.
        * なかったらテーブルから引く.
        */
-      NtesukiRecord *findWithMove(const NtesukiRecord *record,
+      NtesukiRecord *findWithMove(NtesukiRecord *record,
 				  const NtesukiMove& move)
+      {
+	/* テーブルを調べ，あったら move に登録しておく
+	 *
+	 * (関係ないところから持ってきた move だと
+	 *  record にない piece を drop する可能性が)
+	 */
+	if (move.isNormal() && move.isDrop())
+	{
+	  const Ptype drop_type = unpromote(move.getMove().ptype());
+	  const PieceStand ps = record->getPieceStandSlow(move.getMove()
+							  .player());
+	  if (ps.get(drop_type) == 0)
+	  {
+	    return NULL;
+	  }
+	}
+	NtesukiRecord *child = table->find(record->key.newHashWithMove(move.getMove()));
+	if (child)
+	{
+	  child->checkNewParent(record);
+	}
+	return child;
+      }
+
+      NtesukiRecord *findWithMoveConst(const NtesukiRecord *record,
+				       const NtesukiMove& move)
       {
 	/* テーブルを調べ，あったら move に登録しておく
 	 *

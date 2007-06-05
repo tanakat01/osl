@@ -186,7 +186,7 @@ attackForDisproof(NtesukiRecord* record,
 
     if(result.isUnknown())
     {
-      const NtesukiRecord* record_child_orig = table.findWithMove(record_orig, move);
+      const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig, move);
       if (!record_child_orig ||
 	  !record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
       {
@@ -296,7 +296,7 @@ defenseForDisproof(NtesukiRecord* record,
   /* 以前の bestMove を実行
    */
   const NtesukiMove best_move = record_orig->getBestMove<attacker>(pass_left);
-  const NtesukiRecord *record_child_orig = table.findWithMove(record_orig, best_move);
+  const NtesukiRecord *record_child_orig = table.findWithMoveConst(record_orig, best_move);
   if (!record_child_orig ||
       !record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
   {
