@@ -189,7 +189,10 @@ namespace osl
 	}
 	NtesukiRecord *child = table->allocate(record->key.newHashWithMove(m),
 					       white_stand, distance);
-	child->checkNewParent(record);
+	if (child)
+	{
+	  child->checkNewParent(record);
+	}
 	return child;
       }
 
