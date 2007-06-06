@@ -433,7 +433,11 @@ collectGarbage(unsigned int gc_size)
 	  {
 	    continue;
 	  }
-	  if (record->getChildCount() < small_subtree_size)
+	  if (record->getChildCount() < small_subtree_size
+#ifdef MAX_FOR_SPLIT
+	      && record->rev_refcount == 0
+#endif
+	      )
 	  {
 	    ++garbage_size;
 	    --numEntry;

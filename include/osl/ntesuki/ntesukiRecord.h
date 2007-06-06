@@ -82,6 +82,7 @@ namespace osl
       /** 親局面のリスト */
 #ifdef MAX_FOR_SPLIT
       RecordPList parents;
+      int rev_refcount;/* 子から親への reference の count なので注意 */
 #else
       NtesukiRecord *parent;
 #endif
@@ -93,6 +94,16 @@ namespace osl
 		    const HashKey& key,
 		    const PieceStand& white_stand,
 		    RecordList* same_board_list);
+      ~NtesukiRecord()
+      {
+#ifdef MAX_FOR_SPLIT
+	for (RecordPList::const_iterator it = parents.begin();
+	     it != parents.end(); ++it)
+	  {
+	    (*it)->rev_refcount--;
+	  }
+#endif
+      }
 
       /** 手番 */
       const Player turn() const
@@ -317,7 +328,6 @@ namespace osl
       /* DAG 対策関係 */
     private:
 #ifdef MAX_FOR_SPLIT
-      static int hoge;
       bool isNewParent(const NtesukiRecord* p) const
       {
 	for (RecordPList::const_iterator it = parents.begin();
@@ -387,11 +397,11 @@ namespace osl
 	return result;
       }
 
-
       void addNewParent(NtesukiRecord* p)
       {
 	ntesuki_assert(isNewParent(p));
 	parents.push_front(p);
+	p->rev_refcount++;
       }
 #endif
     public:
@@ -411,7 +421,7 @@ namespace osl
 	  RecordPList lvisited, rvisited;
 	  lvisited.push_front(p);
 	  rvisited.push_front(this);
-	  //p->find_split(this, lvisited, rvisited);
+	  p->find_split(this, lvisited, rvisited);
 	  //std::cerr << "\n";
 	  addNewParent(p);
 	}
