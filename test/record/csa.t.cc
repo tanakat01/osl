@@ -100,7 +100,7 @@ void CsaTest::testLoadKatagyoku(){
     "P-00AL\n"
     "+\n");
   SimpleState sstate=rec.getInitialState();
-  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(WHITE).owner());
+  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(BLACK).owner());
 }
 struct posToInt {
   int operator()(){
