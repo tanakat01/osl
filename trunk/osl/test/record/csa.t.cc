@@ -15,6 +15,7 @@ class CsaTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE( CsaTest );
   CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testLoadKatagyoku );
   CPPUNIT_TEST( testSpeed );
   CPPUNIT_TEST( testSpeedGame );
 
@@ -29,6 +30,7 @@ class CsaTest : public CppUnit::TestFixture
   void setUp();
   void testShow();
   void testLoad();
+  void testLoadKatagyoku();
   void testSpeed();
   void testSpeedGame();
 
@@ -83,6 +85,23 @@ void CsaTest::testLoad(){
   // st/d::cout << irs.getState() << std::endl;
 }
 
+void CsaTest::testLoadKatagyoku(){
+  CsaString csa(
+    "P1 *  *  *  *  *  *  *  * -OU\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  * +FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n");
+  SimpleState sstate=rec.getInitialState();
+  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(WHITE).owner());
+}
 struct posToInt {
   int operator()(){
     return 1;
