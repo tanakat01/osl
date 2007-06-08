@@ -25,6 +25,7 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testIsEvalValueConsistent);
   CPPUNIT_TEST(testCannotTake);
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSoma);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -38,6 +39,7 @@ public:
   void testComputeDiffAfterTakeBackMulti();
   void testIsEvalValueConsistent();
   void testConsistent();
+  void testConsistentUpdate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
@@ -508,9 +510,15 @@ void PieceEvalTest::testIsEvalValueConsistent()
   }
 }
 
+
 void PieceEvalTest::testConsistent()
 {
   consistencyTest<PieceEval>();
+}
+
+void PieceEvalTest::testConsistentUpdate()
+{
+  consistencyTestUpdate<PieceEval>();
 }
 
 /* ------------------------------------------------------------------------- */

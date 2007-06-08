@@ -117,6 +117,74 @@ adjustPairs(const SimpleState& state,
   return diff;
 }
 
+// update
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state,
+		     unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if (p.isOnBoard()) {
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff += Table::Table.valueOf(target, new_index);
+    }
+  }
+  return diff;
+}
+
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state,
+		     unsigned int old_index, unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff -= Table::Table.valueOf(target, old_index);
+      diff += Table::Table.valueOf(target, new_index);
+    }
+  }
+  diff -= Table::Table.valueOf(old_index, old_index);
+  diff += Table::Table.valueOf(new_index, old_index); // 引きすぎた分
+  return diff;
+}
+
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state, 
+		     unsigned int old_index, unsigned int old_index2, 
+		     unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0;i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff += Table::Table.valueOf(target, new_index);
+      diff -= Table::Table.valueOf(target, old_index);
+      diff -= Table::Table.valueOf(target, old_index2);
+    }
+  }
+
+  diff += Table::Table.valueOf(new_index, old_index);
+  diff += Table::Table.valueOf(new_index, old_index2);
+
+  diff -= Table::Table.valueOf(old_index, old_index2);
+  diff -= Table::Table.valueOf(old_index, old_index);
+  diff -= Table::Table.valueOf(old_index2, old_index2);
+  return diff;
+}
+
 template <class Table>
 void osl::eval::ppair::PiecePairEvalTableBase<Table>::
 setValues(const SimpleState& state, container::PieceValues& values) 
