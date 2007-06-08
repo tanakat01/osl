@@ -132,8 +132,6 @@ void osl::SimpleState::init() {
   //  promoteMask.clearAll();
   stand_mask[playerToIndex(BLACK)].resetAll();
   stand_mask[playerToIndex(WHITE)].resetAll();
-  /* 片玉しかない問題のため，あらかじめ先手玉をの所有者を先手にする */
-  setPiece(BLACK, Position::STAND(), KING);
   used_mask.resetAll();
 }
   
