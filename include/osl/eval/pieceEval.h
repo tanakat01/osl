@@ -282,6 +282,20 @@ namespace osl
       {
 	return Ptype_Eval_Table.value(ptypeO);
       }
+
+      void update(const SimpleState& new_state, Move last_move)
+      {
+	if (last_move.isPass() || last_move.isDrop())
+	  return;
+
+	addVal(Ptype_Eval_Table.value(last_move.ptypeO())
+	       - Ptype_Eval_Table.value(last_move.oldPtypeO()));
+	if (last_move.capturePtype() != PTYPE_EMPTY) {
+	  const PtypeO capture_ptypeo = last_move.capturePtypeO();
+	  addVal(Ptype_Eval_Table.value(captured(capture_ptypeo))
+		 - Ptype_Eval_Table.value(capture_ptypeo));
+	}
+      }
     };
 
   } // namespace eval

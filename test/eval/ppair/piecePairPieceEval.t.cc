@@ -17,6 +17,7 @@ class PiecePairPieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testPieces);
   CPPUNIT_TEST(testValues);
   CPPUNIT_TEST(testSum);
@@ -25,6 +26,7 @@ public:
   void testLoad();
   void testEval();
   void testConsistent();
+  void testConsistentUpdate();
   void testPieces();
   void testValues();
   void testSum();
@@ -42,9 +44,15 @@ void PiecePairPieceEvalTest::testLoad()
   CPPUNIT_ASSERT(PiecePairPieceEval::setUp());
 }
 
+
 void PiecePairPieceEvalTest::testConsistent()
 {
   consistencyTest<PiecePairPieceEval>();
+}
+
+void PiecePairPieceEvalTest::testConsistentUpdate()
+{
+  consistencyTestUpdate<PiecePairPieceEval>();
 }
 
 void PiecePairPieceEvalTest::testPieces()

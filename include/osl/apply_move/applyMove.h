@@ -173,7 +173,6 @@ namespace osl
 	  }
 	}
       }
-
     };
   } // namespace apply_move
   using apply_move::ApplyPass;
