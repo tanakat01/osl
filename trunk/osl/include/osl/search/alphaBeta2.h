@@ -21,7 +21,6 @@
 
 #ifdef OSL_SMP
 #  include "osl/search/checkmateSearcherHolder.h"
-#  include <boost/shared_ptr.hpp>
 #endif
 
 namespace osl
@@ -33,10 +32,12 @@ namespace osl
     class MoveGenerator;
 
     /**
-     * AlphaBeta2のデータメンバーでdefault copy constructor でcopy可能なもの。
+     * AlphaBeta2Tree のデータメンバーでdefault copy constructor でcopy可能なもの。
      */
     struct AlphaBeta2Common
     {
+      static const int leaf_limit = 200;
+
       enum { MaxDepth = SearchState2Core::MaxDepth };
       eval::ProgressEval eval;
       PassCounter pass_count;
@@ -58,9 +59,9 @@ namespace osl
     };
 
     /**
-     * part of AlphaBeta2, copied by split
+     * "tree" of AlphaBeta2, copied by split
      */
-    class AlphaBeta2Core
+    class AlphaBeta2Tree
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
 	public SearchState2, public HasTimer, protected AlphaBeta2Common
     {
@@ -75,13 +76,13 @@ namespace osl
       stat::Average ext, ext_limit;
     protected:
       static CArray<int, MaxDepth> depth_node_count;
-      AlphaBeta2Core(const HashEffectState& s, checkmate_t& checker,
+      AlphaBeta2Tree(const HashEffectState& s, checkmate_t& checker,
 		     SimpleHashTable *t, CountRecorder&);
       // share checkmate_holder for split
-      AlphaBeta2Core(const AlphaBeta2Core& src);
+      AlphaBeta2Tree(const AlphaBeta2Tree& src);
       // do not share checkmate_holder for no-split
-      AlphaBeta2Core(const AlphaBeta2Core& src, bool);
-      ~AlphaBeta2Core();
+      AlphaBeta2Tree(const AlphaBeta2Tree& src, bool);
+      ~AlphaBeta2Tree();
     public:
       class Window
       {
@@ -214,7 +215,7 @@ namespace osl
      * AlphaBeta の書き直し版
      */
     class AlphaBeta2
-      : public AlphaBeta2Core
+      : public AlphaBeta2Tree
     {
     public:
       AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
