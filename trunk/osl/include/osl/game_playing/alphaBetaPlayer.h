@@ -38,22 +38,6 @@ namespace osl
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
-#ifdef USE_EACH_PLAYER_PROGRESS_PLAYER
-    /**
-     * EachPlayerAttackDefense を使うもの
-     */
-    class EachPlayerProgressAlphaBetaPlayer : public SearchPlayer
-    {
-    public:
-      EachPlayerProgressAlphaBetaPlayer();
-      ~EachPlayerProgressAlphaBetaPlayer();
-      ComputerPlayer* clone() const;
-
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
-      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
-    };
-#endif /* USE_EACH_PLAYER_PROGRESS_PLAYER */
-
     class AlphaBeta2Player : public SearchPlayer
     {
     public:
