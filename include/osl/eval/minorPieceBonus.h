@@ -62,9 +62,9 @@ namespace osl
       {
 	int result = 0;
 	if (black_pawn > 1)
-	  {
-	    result -=  (black_pawn - 1) * progress16.value() * ( PtypeEvalTraits<PAWN>::val / 32) ;
-	  }
+	{
+	  result -=  (black_pawn - 1) * progress16.value() * ( PtypeEvalTraits<PAWN>::val / 32) ;
+	}
 	else if (black_pawn == 0 && black_pawn_total < white_pawn_total){
 	  result -= PtypeEvalTraits<PAWN>::val / 2;
 	}
@@ -73,10 +73,10 @@ namespace osl
 	  result -= (black_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
 	if (white_pawn > 1)
-	  {
-	    result += (white_pawn - 1) * progress16.value() * 
-	      (PtypeEvalTraits<PAWN>::val / 32);
-	  }
+	{
+	  result += (white_pawn - 1) * progress16.value() * 
+	    (PtypeEvalTraits<PAWN>::val / 32);
+	}
 	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
 	  result += PtypeEvalTraits<PAWN>::val / 2;
 	}
@@ -141,6 +141,52 @@ namespace osl
 		     knight_on_stand[playerToIndex(WHITE)],
 		     golds[playerToIndex(BLACK)],
 		     golds[playerToIndex(WHITE)]);
+      }
+
+      void update(const SimpleState& new_state, Move last_move)
+      {
+	const Player player = last_move.player();
+	const Ptype ptype = last_move.ptype();
+	if (last_move.isDrop()) {
+	  if (ptype == PAWN) {
+	    pawn_on_stand[playerToIndex(player)]--;
+	    assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	    assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	  }
+	  if (ptype == LANCE) {
+	    lance_on_stand[playerToIndex(player)]--;
+	  }
+	  if (ptype == KNIGHT) {
+	    knight_on_stand[playerToIndex(player)]--;
+	  }
+	  return;
+	}
+	const Ptype captured = last_move.capturePtype();
+	if (captured != PTYPE_EMPTY) {
+	  switch (unpromote(captured)) {
+	  case PAWN:
+	    pawn_on_stand[playerToIndex(player)]++;
+	    pawns[playerToIndex(player)]++;
+	    pawns[playerToIndex(alt(player))]--;
+	    assert(pawns[playerToIndex(BLACK)] + pawns[playerToIndex(WHITE)] == 18);
+	    assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	    assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	    break;
+	  case LANCE:
+	    lance_on_stand[playerToIndex(player)]++;
+	    break;
+	  case KNIGHT:
+	    knight_on_stand[playerToIndex(player)]++;
+	    break;
+	  case GOLD:
+	    golds[playerToIndex(player)]++;
+	    golds[playerToIndex(alt(player))]--;
+	    assert(golds[playerToIndex(BLACK)] + golds[playerToIndex(WHITE)] == 4);
+	    break;
+	  default:
+	    ;
+	  }
+	}
       }
 
       void doSimpleMove(const SimpleState&, Position, Position, int)

@@ -48,6 +48,8 @@ namespace osl
 	int value() const { return values[0] + values[1]; }
 	int value(Player p) const { return values[playerToIndex(p)]; }
 
+	void update(const SimpleState& new_state, Move last_move);
+	
 	// ApplyMoveOfTurn を使うためのinterface
 	void doSimpleMove(const SimpleState& state,
 			  Position from, Position to, int promote_mask)
