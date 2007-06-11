@@ -30,6 +30,54 @@ AttackDefense::AttackDefense(const SimpleState& state)
 }
 
 void osl::eval::endgame::
+AttackDefense::update(const SimpleState& new_state, Move last_move)
+{
+  if (last_move.isPass())
+    return;
+
+  const Piece black_king = new_state.getKingPiece<BLACK>();
+  const Piece white_king = new_state.getKingPiece<WHITE>();
+  const Position to = last_move.to();
+  const Player player = new_state.getTurn();
+
+  if (last_move.isDrop()) {
+    assert(last_move.ptype() != KING);
+    const int inc = valueOf(black_king, white_king, last_move.ptypeO(), to);
+    const int dec = valueOf(black_king, white_king, last_move.ptypeO(), 
+			    Position::STAND());
+    addValue(player, inc - dec);
+    return;
+  }
+  const Position from = last_move.from();
+
+  if (last_move.ptype() != KING) {
+    const int inc = valueOf(black_king, white_king, 
+			    last_move.ptypeO(), to);
+    const int dec = valueOf(black_king, white_king, 
+			    last_move.oldPtypeO(), from);
+    addValue(player, inc - dec);
+
+    if (last_move.capturePtype() != PTYPE_EMPTY) {
+      const int inc_capture
+	= valueOf(black_king, white_king, captured(last_move.capturePtypeO()), 
+		  Position::STAND());
+      const int dec_capture
+	= valueOf(black_king, white_king, last_move.capturePtypeO(), to);
+      addValue(player, inc_capture);
+      addValue(alt(player), -dec_capture);
+    }
+    return;
+  }
+  // KING
+  reset();
+
+  for (int i=0; i<Piece::SIZE; i++) {
+    const Piece target = new_state.getPieceOf(i);
+    addValue(black_king, white_king, target);
+  }
+}
+
+void osl::eval::endgame::
 AttackDefense::updateKingMove(const SimpleState& state, 
 			      Position from, Position to)
 {
