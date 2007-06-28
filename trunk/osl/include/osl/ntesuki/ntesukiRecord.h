@@ -11,7 +11,7 @@
 #include "osl/pathEncoding.h"
 #include <iosfwd>
 
-#define MAX_FOR_SPLIT /* DAG対策 */
+//#define MAX_FOR_SPLIT /* DAG対策 */
 
 namespace osl
 {
@@ -27,7 +27,7 @@ namespace osl
 
     /**
      * ある局面について，その局面を n手すきで探索した場合の
-     * 結果を保持しておくクラス
+     * 結果を保持しておくクラス.
      */
 
     class NtesukiRecord
@@ -52,16 +52,21 @@ namespace osl
 		      normal_is = 3 };
 
       /**
-       * 探索関係の色々な情報
+       * 探索関係の色々な情報.
        */
       static unsigned int fixed_search_depth;
       static unsigned int inversion_cost;
       static bool use_dominance;
       static int pass_count;
+      static bool max_for_split;
 
       static NumEffectState *state;
       static NtesukiMoveGenerator *mg;
       static NtesukiTable *table;
+
+      /* DAG関係の統計情報 */
+      static unsigned int split_count /** 分流点がいくつあるか. */,
+	confluence_count /** 合流点がいくつあるか. */;
 
       /* Visit Lock */
       class VisitLock;
@@ -80,12 +85,8 @@ namespace osl
       RecordList *same_board_list;
 
       /** 親局面のリスト */
-#ifdef MAX_FOR_SPLIT
       RecordPList parents;
-      int rev_refcount;/* 子から親への reference の count なので注意 */
-#else
-      NtesukiRecord *parent;
-#endif
+      int rev_refcount;/* 子から親への reference の count */
 
       /**
        * コンストラクタ.
@@ -96,13 +97,6 @@ namespace osl
 		    RecordList* same_board_list);
       ~NtesukiRecord()
       {
-#ifdef MAX_FOR_SPLIT
-	for (RecordPList::const_iterator it = parents.begin();
-	     it != parents.end(); ++it)
-	  {
-	    (*it)->rev_refcount--;
-	  }
-#endif
       }
 
       /** 手番 */
@@ -327,7 +321,6 @@ namespace osl
 
       /* DAG 対策関係 */
     private:
-#ifdef MAX_FOR_SPLIT
       bool isNewParent(const NtesukiRecord* p) const
       {
 	for (RecordPList::const_iterator it = parents.begin();
@@ -347,11 +340,22 @@ namespace osl
 	  return;
 	}
 
-	if (parents.size() > 1)
+#if 1
+	if (parents.empty())
 	{
-	  //std::cerr << "lhs-split(" << parents.size() << ")\n";
+	  return;
 	}
-
+	/* 最初の一つの親だけ見る */
+	RecordPList::iterator lp = parents.begin();
+	if (std::find(lvisited.begin(), lvisited.end(), *lp)
+	    != lvisited.end())
+	{
+	  return;
+	}
+	lvisited.push_front(*lp);
+	(*lp)->find_split(rhs, lvisited, rvisited);
+	lvisited.pop_front();
+#else
 	for (RecordPList::iterator lp = parents.begin();
 	     lp != parents.end(); ++lp)
 	{
@@ -363,26 +367,42 @@ namespace osl
 	    lvisited.pop_front();
 	  }
 	}
+#endif
       }
 
+      /* find_split 一つでやろうとすると， O(n^2) で済むところも O(2^n) かかるので注意 */
       bool find_split_right(NtesukiRecord *rhs,
 			    RecordPList& lvisited,
 			    RecordPList& rvisited)
       {
-	//std::cerr << lvisited.size() << "\t" << this << "\t" << rvisited.size() << "\t" << rhs << "\n";
 	if (this == rhs)
 	{
-	  //std::cerr << this << "(" << lvisited.size() << ", " << rvisited.size() << ")\n";
-	  is_split = true;
+	  if (!is_split)
+	  {
+	    ++split_count;
+	    is_split = true;
+	  }
 	  return true;
 	}
 
-	bool result = false;
-	if (rhs->parents.size() > 1)
+#if 1
+	if (rhs->parents.empty())
 	{
-	  //std::cerr << "rhs-split(" << rhs->parents.size() << ")\n";
+	  return false;
 	}
-
+	/* 最初の一つの親だけ見る */
+	RecordPList::iterator rp = rhs->parents.begin();
+	if (std::find(rvisited.begin(), rvisited.end(), *rp)
+	    != rvisited.end())
+	{
+	  return false;
+	}
+	rvisited.push_front(*rp);
+	bool result = find_split_right(*rp, lvisited, rvisited);
+	rvisited.pop_front();
+	return result;
+#else
+	bool result = false;
 	for (RecordPList::iterator rp = rhs->parents.begin();
 	     rp != rhs->parents.end(); ++rp)
 	{
@@ -395,6 +415,7 @@ namespace osl
 	  }
 	}
 	return result;
+#endif
       }
 
       void addNewParent(NtesukiRecord* p)
@@ -403,29 +424,30 @@ namespace osl
 	parents.push_front(p);
 	p->rev_refcount++;
       }
-#endif
+
     public:
-      static unsigned int split_count;
       
       void checkNewParent(NtesukiRecord *p)
       {
-#ifdef MAX_FOR_SPLIT
 	if (parents.empty())
 	{
+	  /* allocate されたばかりなら， parent を add して終了 */
 	  addNewParent(p);
 	}
 	else if (isNewParent(p))
 	{
-	  ++split_count;
-	  //std::cerr << "new parent for " << this << ", " << p << "\n";
-	  RecordPList lvisited, rvisited;
-	  lvisited.push_front(p);
-	  rvisited.push_front(this);
-	  p->find_split(this, lvisited, rvisited);
-	  //std::cerr << "\n";
+	  ++confluence_count;
+	  if (max_for_split)
+	  {
+	    /* DAG の分流接点(？)を探す
+	     */
+	    RecordPList lvisited, rvisited;
+	    lvisited.push_front(this);
+	    rvisited.push_front(p);
+	    find_split(p, lvisited, rvisited);
+	  }
 	  addNewParent(p);
 	}
-#endif
       }
       
 

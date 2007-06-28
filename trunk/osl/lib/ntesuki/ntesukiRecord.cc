@@ -26,11 +26,14 @@ osl::ntesuki::NtesukiRecord::mg = NULL;
 int osl::ntesuki::NtesukiRecord::
 pass_count = 0;
 
+bool osl::ntesuki::NtesukiRecord::
+max_for_split = true;
+
 unsigned int osl::ntesuki::NtesukiRecord::
 split_count = 0;
 
-int osl::ntesuki::NtesukiRecord::
-hoge = 0;
+unsigned int osl::ntesuki::NtesukiRecord::
+confluence_count = 0;
 
 /* constructor
  */
@@ -41,9 +44,7 @@ NtesukiRecord(signed short distance,
 	      RecordList* same_board_list)
   :  black_stand(key.getPieceStand()), white_stand(white_stand),
      distance(distance), key(key), same_board_list(same_board_list),
-#ifndef MAX_FOR_SPLIT
-     parent(0),
-#endif
+     rev_refcount(0),
      child_count(0), read_count(0), written_count(0),
      visited(false), by_simulation(false), 
      by_fixed_black(false), by_fixed_white(false),
