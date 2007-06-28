@@ -264,7 +264,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   /**
    * 直前の攻め方の手が自殺手
    */
-  if (state->hasEffectBy<Defense>(attackerKing))
+  if (attackerKing.isOnBoard() && state->hasEffectBy<Defense>(attackerKing))
     return ProofDisproof::NoCheckmate();
   const Piece target_king
     = state->template getKingPiece<Defense>();
