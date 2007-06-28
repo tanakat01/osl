@@ -77,6 +77,7 @@ NtesukiSearcher(State& state,
   NtesukiRecord::state = &state;
   NtesukiRecord::mg = mg;
   NtesukiRecord::split_count = 0;
+  NtesukiRecord::confluence_count = 0;
   
   if (this->max_pass > (int)NtesukiRecord::SIZE)
     this->max_pass = NtesukiRecord::SIZE;
@@ -149,7 +150,9 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << proof_AND_count
 	      << "/" << proof_without_inversion_count << ")\n"
 
-	      << "DAG\t" << NtesukiRecord::split_count << "\n"
+	      << "DAG\t"
+	      << NtesukiRecord::split_count << "/,"
+	      << NtesukiRecord::confluence_count << "\n"
       ;
   }
 }

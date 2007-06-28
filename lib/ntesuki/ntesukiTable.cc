@@ -418,52 +418,43 @@ collectGarbage(unsigned int gc_size)
     garbage_size = 0;
   while (numEntry > gc_size)
   {
-    for (iterator it = begin(); it != end(); ++it)
+    for (iterator list_it = begin();
+	 list_it != end(); ++list_it)
     {
-      NtesukiRecord::RecordList::iterator p = it->second.begin(),
-	np = it->second.begin();
-      if (np != it->second.end())
+      /* テーブルに登録された record の list について，
+       * リストの各要素の subtree のサイズを見て，必要なら collect する.
+       * ここでの list は所謂 same board list.
+       */
+
+      /* 対象とする record が削除された場合には，その record への iterator は無効になるので，
+       * 先頭から調べ直す.
+       */
+    retry_collect_list:
+      for (NtesukiRecord::RecordList::iterator r = list_it->second.begin();
+	   r != list_it->second.end(); ++r)
       {
-	np++;
-	for (;p != it->second.end() && np != it->second.end(); ++p, ++np)
+	NtesukiRecord *record = &(*r);
+	
+	if (record->isVisited())
 	{
-	  NtesukiRecord *record = &(*np);
-	  if (np == it->second.end()) break;
-	  if (record->isVisited())
-	  {
-	    continue;
-	  }
-	  if (record->getChildCount() < small_subtree_size
-#ifdef MAX_FOR_SPLIT
-	      && record->rev_refcount == 0
-#endif
-	      )
-	  {
-	    ++garbage_size;
-	    --numEntry;
-	    it->second.erase_after(p);
-	    np = p;
-	    np++;
-	    if (np == it->second.end()) break;
-	  }
+	  continue;
 	}
-      }
-      {
-	NtesukiRecord::RecordList::iterator p = it->second.begin();
-	if (p != it->second.end())
+	if (record->getChildCount() < small_subtree_size
+	    && record->rev_refcount == 0)
 	{
-	  NtesukiRecord *record = &(*p);
-	  if (!record->isVisited() && !record->isFinal() &&
-	      record->getChildCount() < small_subtree_size)
+	  ++garbage_size;
+	  --numEntry;
+	  for (NtesukiRecord::RecordPList::const_iterator pit = record->parents.begin();
+	       pit != record->parents.end(); ++pit)
 	  {
-	    ++garbage_size;
-	    --numEntry;
-	    it->second.erase(p);
+	    (*pit)->rev_refcount--;
 	  }
+	  list_it->second.erase(r); /* この時点で r は無効 */
+	  goto retry_collect_list;
 	}
       }
     }
-#if 0
+#ifdef MARK_AND_SWEEP_AFTER_SMALLTREEGC
     unsigned int before_mark_and_sweep = numEntry;
     forEachRecordFromRoot<MarkAndSweep>();
     garbage_size += before_mark_and_sweep - numEntry;
@@ -472,7 +463,7 @@ collectGarbage(unsigned int gc_size)
     small_subtree_size += 4;
   }
   small_subtree_size -= 4;
-
+  
   for (iterator it = begin(); it != end(); ++it)
   {
     for (NtesukiRecord::RecordList::iterator p = it->second.begin();

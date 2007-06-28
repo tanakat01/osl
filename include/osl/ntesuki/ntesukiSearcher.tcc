@@ -13,7 +13,6 @@
 //# include "osl/move_generator/escape.tcc"
 #endif
 
-
 using namespace osl;
 using namespace osl::ntesuki;
 
@@ -737,8 +736,7 @@ attackWithOrder(NtesukiRecord* record,
 
       if (!use_old)
       {
-#ifdef MAX_FOR_SPLIT
-	if (record->is_split)
+	if (NtesukiRecord::max_for_split && record->is_split)
 	{
 	  sum_disproof = std::max(disproof, sum_disproof);
 	}
@@ -747,10 +745,6 @@ attackWithOrder(NtesukiRecord* record,
 	  sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
 					   disproof, sum_disproof);
 	}
-#else
-	sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
-					 disproof, sum_disproof);
-#endif
       }
       else
       {
@@ -1440,8 +1434,7 @@ defense(NtesukiRecord* record,
 
       if (!use_old)
       {
-#ifdef MAX_FOR_SPLIT
-	if (record->is_split)
+	if (NtesukiRecord::max_for_split && record->is_split)
 	{
 	  sum_proof = std::max(proof, sum_proof);
 	}
@@ -1450,10 +1443,6 @@ defense(NtesukiRecord* record,
 	  sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
 					proof, sum_proof);
 	}
-#else
-	sum_proof = addWithSaturation(ProofDisproof::PROOF_LIMIT, 
-				      proof, sum_proof);
-#endif
       }
       else
       {
