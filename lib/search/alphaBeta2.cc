@@ -1,6 +1,5 @@
-#ifndef _ALPHABETA_TCC
-#define _ALPHABETA_TCC
-
+/* alphaBeta2.cc
+ */
 #include "osl/search/alphaBeta2.h"
 #include "osl/search/alphaBeta2Parallel.h"
 #include "osl/search/simpleHashRecord.h"
@@ -1604,8 +1603,18 @@ clearNodeDepth()
 }
 
 
+namespace osl
+{
+  namespace search
+  {
+    template
+    void AlphaBeta2Tree::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    template
+    void AlphaBeta2Tree::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+  }
+}
+
 /* ------------------------------------------------------------------------- */
-#endif /* _ALPHABETA_TCC */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
