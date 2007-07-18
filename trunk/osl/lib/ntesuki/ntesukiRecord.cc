@@ -27,7 +27,7 @@ int osl::ntesuki::NtesukiRecord::
 pass_count = 0;
 
 bool osl::ntesuki::NtesukiRecord::
-max_for_split = true;
+max_for_split = false;
 
 unsigned int osl::ntesuki::NtesukiRecord::
 split_count = 0;
@@ -62,6 +62,10 @@ NtesukiRecord(signed short distance,
 
   std::fill(propagated_oracle_black.begin(), propagated_oracle_black.end(), false);
   std::fill(propagated_oracle_white.begin(), propagated_oracle_white.end(), false);
+
+  std::fill(use_old_black.begin(), use_old_black.end(), false);
+  std::fill(use_old_white.begin(), use_old_white.end(), false);
+
   if (use_dominance)
   {
     lookup_same_board_list();
@@ -251,6 +255,22 @@ namespace osl
     template
     void NtesukiRecord::
     triedPropagatedOracle<WHITE>(int pass_left);
+    
+    template
+    bool NtesukiRecord::
+    useOld<BLACK>(int pass_left) const;
+
+    template
+    bool NtesukiRecord::
+    useOld<WHITE>(int pass_left) const;
+
+    template
+    void NtesukiRecord::
+    setUseOld<BLACK>(int pass_left, bool b);
+
+    template
+    void NtesukiRecord::
+    setUseOld<WHITE>(int pass_left, bool b);
     
     template
     PieceStand NtesukiRecord::

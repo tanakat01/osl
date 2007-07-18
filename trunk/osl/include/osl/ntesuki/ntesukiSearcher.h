@@ -26,44 +26,46 @@ namespace osl
     private:
       State& state;
 
-      /** Move Generator */
+      /** 手生成器. */
       NtesukiMoveGenerator *mg;
       
-      /** 現在までに何ノード読んだか */
+      /** トランスポジションテーブル. */
+      NtesukiTable table;
+
+      /** シミュレーション探索器. */
+      NtesukiSimulationSearcher simulator;
+
+      /** 現在までに何ノード読んだか. */
       unsigned int node_count;
-      /** 最大何ノードまで読むか */
+
+      /** 最大何ノードまで読むか. */
       unsigned int read_node_limit;
       
-      /** root node の何手すきを調べているのか */
-      unsigned int passLimit;
-
-      /** 経過をどこまで表示するか */
+      /** 経過をどこまで表示するか. */
       bool verbose;
 
-      /** 探索を途中で強制的に終了させるための flag */
+      /** 探索を途中で強制的に終了させるための flag. */
       volatile int *stop_flag;
 
-      /** ルートから現在探索中のノードまでの path の hash値 */
+      /** ルートから現在探索中のノードまでの path の hash値. */
       PathEncoding path;
 
-      /** ルートから現在探索中のノードまでの move */
+      /** ルートから現在探索中のノードまでの move. */
       typedef std::vector<Move> moves_t;
       moves_t moves_played;
       
-      /** ルートから現在探索中のノードまでの局面 */
+      /** ルートから現在探索中のノードまでの局面. */
       typedef std::vector<NtesukiRecord *> nodes_t;
       nodes_t nodes_played;
-      
-      NtesukiTable table;
-      NtesukiSimulationSearcher simulator;
 
-      /**
-       * 探索を調整するための変数.
-       */
-      /** root node で最大何手すきを調べるのか */
+      /** λオーダ */
       unsigned int max_pass;
 
+
     public:
+      /**
+       * 探索のふるまいを制御する変数.
+       */
       static bool delay_non_pass;
       static bool ptt_invalid_defense;
 
@@ -137,18 +139,26 @@ namespace osl
 			   unsigned int disproofLimit,
 			   int pass_left,
 			   unsigned short distance,
-			   int non_checkmove_count,
 			   const Move last_move);
       template <Player T>
-      NtesukiResult attackWithOrder(NtesukiRecord* record,
-				    const NtesukiRecord* oracle_attack,
-				    const NtesukiRecord* oracle_defense,
-				    unsigned int proofLimit,
-				    unsigned int disproofLimit,
-				    int pass_left,
-				    unsigned short distance,
-				    int non_checkmove_count,
-				    const Move last_move);
+      void attackWithOrder(NtesukiRecord* record,
+			   const NtesukiRecord* oracle_attack,
+			   const NtesukiRecord* oracle_defense,
+			   unsigned int proofLimit,
+			   unsigned int disproofLimit,
+			   int pass_left,
+			   unsigned short distance,
+			   const Move last_move);
+
+      template <Player T>
+      NtesukiMove* selectMoveAttack(NtesukiRecord* record,
+				    unsigned int& best_proof,
+				    unsigned int& sum_disproof,
+				    unsigned int& second_proof,
+				    unsigned int& best_disproof,
+				    unsigned int& step_cost,
+				    NtesukiMoveList& moves,
+				    const int pass_left);
 
       /**
        * 防御に関する計算
@@ -161,9 +171,30 @@ namespace osl
 			    unsigned int disproofLimit,
 			    int pass_left,
 			    unsigned short distance,
-			    int non_checkmove_count,
 			    const Move last_move);
 
+
+      template <Player T>
+      void defenseWithPlayer(NtesukiRecord* record,
+			     const NtesukiRecord* oracle_attack,
+			     const NtesukiRecord* oracle_defense,
+			     unsigned int proofLimit,
+			     unsigned int disproofLimit,
+			     int pass_left,
+			     unsigned short distance,
+			     const Move last_move);
+
+      template <Player T>
+      NtesukiMove* selectMoveDefense(NtesukiRecord* record,
+				     unsigned int& best_disproof,
+				     unsigned int& sum_proof,
+				     unsigned int& second_disproof,
+				     unsigned int& best_proof,
+				     unsigned int& step_cost,
+				     unsigned short& distance,
+				     NtesukiMoveList& moves,
+				     const int pass_left,
+				     const Move last_move);
 
       /**
        * 受け手番で，ある手が Success だとわかった場合，
@@ -180,11 +211,8 @@ namespace osl
 						       unsigned int& total_count);
 
       /**
-       * 受け手番で，ある手が Success だとわかった場合，
-       * 他の手も同様に Success にならないか Simulaition で調べる.
-       * 現在 $\lambda^n$ 探索中の場合には，原則 $\lambda^(n-1)$ move の場合には調べない.
-       *
-       * e.g. 必至探索中には王手は調べない.
+       * 攻め手番で，ある手が Fail だとわかった場合，
+       * 他の手も同様に Fail にならないか Simulaition で調べる.
        */
       template <Player T> void simulateSiblingsFail(NtesukiRecord *record,
 						    NtesukiRecord *record_best,
@@ -193,7 +221,14 @@ namespace osl
 						    unsigned int& success_count,
 						    unsigned int& total_count);
       /**
-       * 無駄合候補が本当に無駄合が調べる
+       * 頓死がないか調べる.
+       */
+      template <Player T> void handleTonshi(NtesukiRecord *record,
+					    int distance,
+					    int pass_left,
+					    const Move last_move);
+      /**
+       * 無駄合候補が本当に無駄合が調べる.
        */
       template <Player T> void handleInterpose(NtesukiRecord *record,
 					       int distance,

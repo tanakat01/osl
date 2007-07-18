@@ -838,6 +838,22 @@ isBetterFor(NtesukiRecord* record)
 /* =============================================================================
  * accessors
  */
+template <osl::Player A>
+bool osl::ntesuki::NtesukiRecord::
+useOld(int pass_left) const
+{
+  return use_old<A>()[pass_left];
+}
+
+template <osl::Player A>
+void osl::ntesuki::NtesukiRecord::
+setUseOld(int pass_left,
+	   bool value)
+{
+  use_old<A>()[pass_left] = value;
+}
+
+
 template <osl::Player P>
 bool osl::ntesuki::NtesukiRecord::
 isLoopWithPath(int pass_left,

@@ -11,8 +11,6 @@
 #include "osl/pathEncoding.h"
 #include <iosfwd>
 
-//#define MAX_FOR_SPLIT /* DAG対策 */
-
 namespace osl
 {
   namespace ntesuki
@@ -269,6 +267,16 @@ namespace osl
       }
 
       /**
+       * old child を読むべきか.
+       */
+      template <Player A> bool
+      useOld(int pass_left) const;
+      
+      template <Player A> void
+      setUseOld(int pass_left,
+		 bool value);
+      
+      /**
        * この path で loop になるか．
        */
       template <Player A> bool
@@ -285,9 +293,15 @@ namespace osl
 	return !loop_path_list<A>()[pass_left].empty();
       }
 
+      /**
+       * Fixed Depth Searcher を呼ぶ等.
+       */
       template <Player P> bool
       setUpNode();
 
+      /**
+       * 手の生成.
+       */
       template <Player P> void
       generateMoves(NtesukiMoveList& moves,
 		    const Move last_move = Move::INVALID());
@@ -477,10 +491,11 @@ namespace osl
       bool is_split; /** DAG の分流点 */
       bool do_oracle_attack;
     private:
-      CArray<bool, SIZE> read_interpose;
-      CArray<bool, SIZE> read_check_defense;
+      flags_t read_interpose;/* 受け方でのみ使われる */
+      flags_t read_check_defense;/* 受け方でのみ使われる */
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
+      flags_t use_old_black, use_old_white;
       
       NtesukiRecord();
 
@@ -594,6 +609,22 @@ namespace osl
 	  return propagated_oracle_black;
 	else
 	  return propagated_oracle_white;
+      }
+
+      template <Player P> flags_t& use_old()
+      {
+	if (P == BLACK)
+	  return use_old_black;
+	else
+	  return use_old_white;
+      }
+
+      template <Player P> const flags_t use_old() const
+      {
+	if (P == BLACK)
+	  return use_old_black;
+	else
+	  return use_old_white;
       }
 
       template <Player P> pell_t& loop_path_list()
