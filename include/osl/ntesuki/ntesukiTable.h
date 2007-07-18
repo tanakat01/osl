@@ -313,7 +313,7 @@ namespace osl
       void unlockGC()
       {
 	table->no_gc = false;
-	if (table->gc_request)
+	if (table->gc_request && (table->default_gc_size > 0))
 	{
 	  table->collectGarbage(table->default_gc_size);
 	  table->gc_request = false;

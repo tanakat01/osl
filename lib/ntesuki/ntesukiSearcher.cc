@@ -39,14 +39,14 @@ NtesukiSearcher(State& state,
 		double gc_ratio)
   : state(state),
     mg(mg),
-    node_count(0),
-    verbose(verbose),
-    stop_flag(stop_flag),
-    path(state.getTurn()),
     table(table_limit,
 	  static_cast<unsigned int>(table_limit * gc_ratio),
 	  verbose),
     simulator(state, mg, path, table, isscheme, verbose),
+    node_count(0),
+    verbose(verbose),
+    stop_flag(stop_flag),
+    path(state.getTurn()),
     /* control on search */
     max_pass(max_pass),
     iwscheme(iwscheme),
@@ -119,17 +119,17 @@ osl::ntesuki::NtesukiSearcher::
 	      << table.size()
 	      << "/" << node_count
 	      << "/" << read_node_limit << "\t"
-	      << "pass(" << pass_success_count << "/" << pass_count << ")\t"
+	      << "pass(" << pass_success_count << "/" << pass_count << ")\n"
 
 	      << "attack_node\t"
 	      << attack_node_under_attack_count << "/"
 	      << attack_node_count << "\t"
-	      << attack_node_moves_count << "\n"
+	      << attack_node_moves_count << "moves\n"
 
 	      << "defense_node\t"
 	      << defense_node_under_attack_count << "/"
 	      << defense_node_count << "\t"
-	      << defense_node_moves_count << "\n"
+	      << defense_node_moves_count << "moves\n"
             
 	      << "immidate(" << immediate_win << ", "
 	      << immediate_lose << ")\n"
@@ -151,7 +151,7 @@ osl::ntesuki::NtesukiSearcher::
 	      << "/" << proof_without_inversion_count << ")\n"
 
 	      << "DAG\t"
-	      << NtesukiRecord::split_count << "/,"
+	      << NtesukiRecord::split_count << "/"
 	      << NtesukiRecord::confluence_count << "\n"
       ;
   }
