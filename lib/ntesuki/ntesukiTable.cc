@@ -86,6 +86,9 @@ struct CompareChildSize
 
 struct RecordPrinter
 {
+  /* Prints each node.
+   * Leaf nodes are not printed.
+   */
   osl::state::NumEffectState &state;
   osl::ntesuki::NtesukiTable::Table &table;
   std::vector<osl::ntesuki::NtesukiRecord*> records;
@@ -96,7 +99,7 @@ struct RecordPrinter
 		osl::ntesuki::NtesukiTable::Table &t,
 		osl::ntesuki::NtesukiRecord *r)
     : state(s), table(t),
-      depth(0), pass_count(0)
+      depth(-1), pass_count(0)
   {
   }
 
@@ -128,19 +131,24 @@ struct RecordPrinter
       return false;
     }
 
-    for (int i = 0; i <= depth; i++) std::cerr << "*";
+    int i = 0;
+    for (; i <= depth; i++) std::cerr << "*";
     std::cerr << record::csa::show(move.getMove());
+    for (; i <= 11; i++) std::cerr << " ";
+
     if (child->isVisited()) std::cerr << "(*)";
-#if 0
-    if (depth > 4)
+    if (depth > 8)
     {
-      std::cerr << "\t" << child->getChildCount() << " |\n";
+      std::cerr << "\t" << child->getChildCount() << "\t"
+		<< child->getValue<BLACK>(0) << " \t"
+		<< child->getValue<BLACK>(1) << " |\n";
       return false;
     }
     else
-#endif
     {
-      std::cerr << "\t" << child->getChildCount() << "\n";
+      std::cerr << "\t" << child->getChildCount() << "\t"
+		<< child->getValue<BLACK>(0) << " \t"
+		<< child->getValue<BLACK>(1) << "\n";
     }
     return true;
   }
@@ -163,10 +171,22 @@ struct RecordPrinter
     if (rchild->isVisited()) return false;
     return lchild->getChildCount() > rchild->getChildCount();
   }
+  struct Compare
+  {
+    bool operator()(const osl::ntesuki::NtesukiMove& lhs,
+		    const osl::ntesuki::NtesukiMove& rhs)
+    {
+      return lhs.getMove() < rhs.getMove();
+    }
+  };
 };
 
 struct RecordPrinter2
 {
+  /* Prints each node.
+   * Leaf nodes are printed as well.
+   */
+
   osl::state::NumEffectState &state;
   osl::ntesuki::NtesukiTable::Table &table;
   std::vector<osl::ntesuki::NtesukiRecord*> records;
@@ -177,7 +197,7 @@ struct RecordPrinter2
 		 osl::ntesuki::NtesukiTable::Table &t,
 		 osl::ntesuki::NtesukiRecord *r)
     : state(s), table(t),
-      depth(0), pass_count(0), pass_depth(0), depth_visited(0)
+      depth(-1), pass_count(0), pass_depth(0), depth_visited(0)
   {
   }
 
@@ -212,7 +232,9 @@ struct RecordPrinter2
       return false;
     }
 
-    for (int i = 0; i <= depth; i++) std::cerr << "*";
+    int i = 0;
+    for (; i <= depth; i++) std::cerr << "*";
+    for (; i <= 10; i++) std::cerr << " ";
     std::cerr << record::csa::show(move.getMove());
     if (child->isVisited()) std::cerr << "(*)";
     if (read_keys.find(child->key) != read_keys.end())
@@ -234,8 +256,14 @@ struct RecordPrinter2
     {
       return;
     }
-    for (int i = 0; i <= depth; i++) std::cerr << "*";
-    std::cerr << record::csa::show(move.getMove()) << "|\n";
+    int i = 0;
+    for (; i <= depth; i++) std::cerr << "*";
+    for (; i <= 10; i++) std::cerr << " ";
+    std::cerr << record::csa::show(move.getMove())
+	      << "|\t"
+	      << move.h_a_proof << "/"  << move.h_a_disproof << "\t"
+	      << move.h_d_proof << "/"  << move.h_d_disproof
+	      << "\n";
   }
 
   bool operator()(const osl::ntesuki::NtesukiMove& lhs,
@@ -252,6 +280,15 @@ struct RecordPrinter2
     if (rchild->isVisited()) return false;
     return lchild->getChildCount() > rchild->getChildCount();
   }
+
+  struct Compare
+  {
+    bool operator()(const osl::ntesuki::NtesukiMove& lhs,
+		    const osl::ntesuki::NtesukiMove& rhs)
+    {
+      return lhs.getMove() < rhs.getMove();
+    }
+  };
 };
 
 struct
@@ -328,6 +365,10 @@ void
 osl::ntesuki::NtesukiTable::Table::
 collectGarbage(unsigned int gc_size)
 {
+  if (gc_size == 0)
+  {
+    throw TableFull();
+  }
   if (largeGCCount >= 0 && 
       gcCount >= static_cast<unsigned int>(largeGCCount))
   {
@@ -337,7 +378,6 @@ collectGarbage(unsigned int gc_size)
       //forEachRecordFromRoot<RecordPrinter>();//DEBUG
     }
     throw TableFull();
-    return;
   }
   ++gcCount;
 #if 0
@@ -546,6 +586,8 @@ NtesukiTable(unsigned int capacity,
 osl::ntesuki::NtesukiTable::
 ~NtesukiTable()
 {
+  //forEachRecordFromRoot<RecordPrinter>();//DEBUG
+
   if (verbose)
   {
     std::cerr << "~NtesukiTable size " << size()
@@ -564,7 +606,6 @@ osl::ntesuki::NtesukiTable::
 	if (d >= 200)
 	{
 	  std::cerr << d << r << "\n";
-	  abort();
 	}
 	depths[d]++;
       }
