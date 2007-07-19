@@ -3,6 +3,7 @@
 #include "osl/stat/sparseRegressionMultiplier.h"
 #include <boost/scoped_array.hpp>
 #include <algorithm>
+#include <cmath>
 #include <cassert>
 
 // CREATORS
@@ -50,6 +51,27 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
   }
 }
 
+void osl::stat::
+SparseRegressionMultiplier::prodRaw(const double *x, double *out) const
+{
+  newIteration();		// umm
+  boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
+  boost::scoped_array<double> values(new double[m_dimA]);
+  unsigned int non_zeros;
+  for (size_t i=0; true; ++i) {
+    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
+    out[i] = 0.0;
+    for (unsigned int ip=0; ip<non_zeros; ++ip) {
+      const unsigned int p = indices[ip];
+      assert(p < m_dimA);
+      const double vp = values[ip];
+      out[i] += x[p]*vp;
+    }
+    if (! go_next)
+      break;
+  }
+}
+
 unsigned int osl::stat::SparseRegressionMultiplier::
 computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 {
@@ -82,9 +104,8 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
       break;
   }
 
-  for (unsigned int i=0; i<dim(); ++i)
-  {
-    diag_inv[i] = diag_inv[i] ? 1.0/diag_inv[i] : 1.0;	    
+  for (unsigned int i=0; i<dim(); ++i) {
+    diag_inv[i] = (fabs(diag_inv[i]) > 1e-10) ? 1.0/diag_inv[i] : 1.0;	    
   }
   return instance_id;
 }
