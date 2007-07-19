@@ -98,7 +98,8 @@ IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
 {
   if (m_dim != b.size())
   {
-    std::cerr << "IterativeLinearSolver: size mismatch between A and b\n";
+    std::cerr << "IterativeLinearSolver: size mismatch between A " 
+	      << m_dim << " and b " << b.size() << "\n";
     return 2;
   }
   if (x.size() != m_dim)

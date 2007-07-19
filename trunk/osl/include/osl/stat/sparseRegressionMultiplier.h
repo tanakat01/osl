@@ -81,7 +81,10 @@ namespace osl
       void init(unsigned int new_dimA) { m_dimA = new_dimA; }
     public:
       // ACCESSORS
+      /** return X^tX * p */
       void prod(const double *p, double *out) const;
+      /** return X * q */
+      void prodRaw(const double *q, double *out) const;
       unsigned int dim() const;
       /**
        * @return false if the end of sequence (the next call must return
@@ -103,7 +106,7 @@ namespace osl
        * @param diag_inv used in order to make diagonal preconditioner of X^tX
        * @return #instances
        */
-      unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
+      virtual unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
     };    
 
     /**
