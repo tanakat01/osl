@@ -267,6 +267,19 @@ namespace osl
       }
 
       /**
+       * attack の際に，ヒューリスティックに判別された攻撃手以外も読むか.
+       */
+      bool readNonAttack(int pass_left) const
+      {
+	return read_non_attack[pass_left];
+      }
+
+      void setReadNonAttack(int pass_left)
+      {
+	read_non_attack[pass_left] = true;
+      }
+
+      /**
        * old child を読むべきか.
        */
       template <Player A> bool
@@ -493,6 +506,7 @@ namespace osl
     private:
       flags_t read_interpose;/* 受け方でのみ使われる */
       flags_t read_check_defense;/* 受け方でのみ使われる */
+      flags_t read_non_attack;/* 攻め方でのみ使われる */
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
       flags_t use_old_black, use_old_white;

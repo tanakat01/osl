@@ -352,7 +352,7 @@ defenseForDisproof(NtesukiRecord* record,
 							       distance + 1,
 							       best_move.getMove());
     TRY_DFPN;
-    ApplyMoveWithPath<P>::doUndoMove(state, path, best_move.getMove(), helper);
+    ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path, best_move.getMove(), helper);
     CATCH_DFPN;
     if (record->getValueWithPath<attacker>(pass_left, path).isFinal())
     {
@@ -372,8 +372,8 @@ defenseForDisproof(NtesukiRecord* record,
   }
   else if (result.isCheckmateFail())
   {
+    NtesukiMove move(best_move.getMove());
     TRY_DFPN;
-    NtesukiMove move(best_move);
     move.setCheckmateFail<attacker>(pass_left);
     record->setResult<attacker>(pass_left, result, move, true);
     CATCH_DFPN;

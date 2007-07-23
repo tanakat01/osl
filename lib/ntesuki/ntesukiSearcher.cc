@@ -13,6 +13,15 @@ bool osl::ntesuki::NtesukiSearcher::
 delay_nopromote = false;
 
 bool osl::ntesuki::NtesukiSearcher::
+delay_non_attack = false;
+
+bool osl::ntesuki::NtesukiSearcher::
+read_attack_only = false;
+
+bool osl::ntesuki::NtesukiSearcher::
+ptt_non_attack = false;
+
+bool osl::ntesuki::NtesukiSearcher::
 ptt_siblings_fail = false;
 
 bool osl::ntesuki::NtesukiSearcher::
@@ -104,6 +113,12 @@ NtesukiSearcher(State& state,
       std::cerr << " DELAY_INTERPOSE";
     if(NtesukiSearcher::delay_nopromote)
       std::cerr << " DELAY_NOPROMOTE";
+    if(NtesukiSearcher::delay_non_attack)
+      std::cerr << " DELAY_NON_ATTACK";
+    if(NtesukiSearcher::read_attack_only)
+      std::cerr << " READ_ATTACK_ONLY";
+    if(NtesukiSearcher::ptt_non_attack)
+      std::cerr << " PTT_NON_ATTACK";
     if (NtesukiRecord::use_dominance)
       std::cerr << " USE_DOMINANCE";
     std::cerr << "\n";

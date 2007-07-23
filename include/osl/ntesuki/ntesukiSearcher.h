@@ -71,6 +71,9 @@ namespace osl
 
       static bool delay_interpose;
       static bool delay_nopromote;
+      static bool delay_non_attack;
+      static bool read_attack_only;
+      static bool ptt_non_attack;
 
       static bool ptt_siblings_fail;
       static bool ptt_siblings_success;
@@ -220,6 +223,12 @@ namespace osl
 						    unsigned short distance,
 						    unsigned int& success_count,
 						    unsigned int& total_count);
+      /**
+       * 攻めになっていない手を除く.
+       */
+      template <Player T> void handleNonAttack(NtesukiRecord *record,
+					       int distance,
+					       int pass_left);
       /**
        * 頓死がないか調べる.
        */

@@ -112,12 +112,58 @@ namespace osl
       generate_all_moves<T>(state, all_moves);
       moves = NtesukiMoveList(state, all_moves);
 
+      const Position opKingPosition =
+	state.getKingPosition (alt(state.getTurn ()));
+
       for (NtesukiMoveList::iterator move_it = moves.begin();
 	   move_it != moves.end(); move_it++)
       {
-	if (!move_it->isCheck())
+	if (!opKingPosition.isOnBoard())
+	{
+	  move_it->setOrder(3);
+	  continue;
+	}
+	const Move m = move_it->getMove();
+	const Position from = m.from();
+	const Position to = m.to();
+	const Piece atTo = state.getPieceOnBoard (to);
+
+	/* order == 0 : 王手 */
+	if (move_it->isCheck())
+	{
+	  move_it->setOrder(0);
+	}
+	/* order == 1 : 王の近傍への利き, 大駒の道, 小駒以外を取る */
+	else if (Neighboring8Direct::hasEffect(state, m.ptypeO(), to,
+					       opKingPosition))
 	{
 	  move_it->setOrder(1);
+	}
+	else if (hasEffectByBigPieces (state, state.getTurn (), from))
+	{
+	  move_it->setOrder(1);
+	}
+	else if ((atTo.isPiece()) &&
+		 (atTo.owner() == alt (state.getTurn ()))&&
+		 (atTo.ptype() != PAWN))
+	{
+	  move_it->setOrder(1);
+	}
+	/* order == 2 : 王の25近傍，小駒を取る */
+	else if (Neighboring25Direct::hasEffect(state, m.ptypeO(), to,
+						opKingPosition))
+	{
+	  move_it->setOrder(2);
+	}
+	else if ((atTo.isPiece()) &&
+		 (atTo.owner() == alt (state.getTurn ())))
+	{
+	  move_it->setOrder(2);
+	}
+	/* order > 2 : それ以外の手 */
+	else
+	{
+	  move_it->setOrder(3);
 	}
       }
 
