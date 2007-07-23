@@ -56,6 +56,7 @@ NtesukiRecord(signed short distance,
 
   std::fill(read_interpose.begin(), read_interpose.end(), false);
   std::fill(read_check_defense.begin(), read_check_defense.end(), false);
+  std::fill(read_non_attack.begin(), read_non_attack.end(), false);
 
   std::fill(is_ntesuki_black.begin(), is_ntesuki_black.end(), false);
   std::fill(is_ntesuki_white.begin(), is_ntesuki_white.end(), false);

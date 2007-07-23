@@ -478,7 +478,7 @@ attack(NtesukiRecord* record,
 	}
 	else if (proof < p_2nd)
 	{
-	p_2nd = proof;
+	  p_2nd = proof;
 	}
       }
 
@@ -738,6 +738,7 @@ selectMoveAttack(NtesukiRecord* record,
     {
       continue;
     }
+
     if (move.isPass())
     {
       continue;
@@ -747,12 +748,17 @@ selectMoveAttack(NtesukiRecord* record,
     {
       continue;
     }
+
     if (delay_nopromote &&
-	!read_nopromote && move.isNoPromote())
+	!read_nopromote &&
+	move.isNoPromote())
     {
       continue;
     }
-    if (move.getOrder() > pass_left)
+
+    if (delay_non_attack &&
+	!record->readNonAttack(pass_left) &&
+	(move.getOrder() > pass_left))
     {
       continue;
     }
@@ -916,8 +922,26 @@ selectMoveAttack(NtesukiRecord* record,
       }
     }
 
+    if (!record->readNonAttack(pass_left) &&
+	pass_left != 0)
+    {
+      if (!read_attack_only)
+      {
+	record->setReadNonAttack(pass_left);
+	if (ptt_non_attack)
+	{
+	  TRY_DFPN;
+	  handleNonAttack<T>(record, record->distance, pass_left);
+	  CATCH_DFPN;
+	  RETURN_ON_STOP NULL;
+	}
+	goto re_select_move_attack;
+      }
+    }
+
     if (delay_nopromote &&
-	!read_nopromote && (pass_left > 0 || pawn_checkmate))
+	!read_nopromote &&
+	(pass_left > 0 || pawn_checkmate))
     {
       read_nopromote = true;
       record->setUseOld<A>(pass_left, false);
@@ -968,6 +992,78 @@ selectMoveAttack(NtesukiRecord* record,
   average_cost /= average_cost_count;
   step_cost = std::max(average_cost, 1);
   return best_move;
+}
+
+template <Player T>
+void osl::ntesuki::NtesukiSearcher::
+handleNonAttack(NtesukiRecord* record,
+		int distance,
+		int pass_left)
+{
+  const Player A = T;
+  ntesuki_assert(T == state.getTurn());
+
+  NtesukiMoveList moves;
+  mg->generate<T>(state, moves);
+
+  for (NtesukiMoveList::iterator move_it = moves.begin();
+       move_it != moves.end(); ++move_it)
+  {
+    NtesukiRecord *record_best = table.findWithMove(record,
+						     *move_it);
+    const PathEncoding path_best(path, move_it->getMove());
+    if (!record_best ||
+	!record_best->getValueWithPath<A>(pass_left,
+					  path_best).isCheckmateFail()) continue;
+
+    /* record_best is checkmate fail */
+    for (NtesukiMoveList::iterator move_it2 = moves.begin();
+	 move_it2 != moves.end(); ++move_it2)
+    {
+      if (move_it2->isPass())
+      {
+	continue;
+      }
+      if (*move_it2 == *move_it)
+      {
+	continue;
+      }
+      if (move_it2->isCheckmateFail<A>(pass_left))
+      {
+	continue;
+      }
+      NtesukiRecord *record_child = table.allocateWithMove(record,
+							   distance + 1,
+							   *move_it2);
+      if (record_child == 0)
+      {
+	*stop_flag = TableLimitReached;
+	return;
+      }
+      ntesuki_assert(record_child);
+      const PathEncoding path_child(path, move_it->getMove());
+      if(record_child->getValueWithPath<A>(pass_left,
+					   path_child).isFinal())
+      {
+	continue;
+      }
+
+      bool simulation_result;
+      CallSimulationAttack<NtesukiSimulationSearcher, T>
+	helper(simulator, table, record_child, record_best,
+	       pass_left, distance + 1, simulation_result, move_it2->getMove());
+      TRY_DFPN;
+      ApplyMoveWithPath<T>::doUndoMoveOrPass(state, path, move_it2->getMove(), helper);
+      CATCH_DFPN;
+      RETURN_ON_STOP;
+
+      if (simulation_result)
+      {
+	move_it2->setBySimulation();
+	move_it2->setCheckmateFail<A>(pass_left);
+      }
+    }
+  }
 }
 
 /* ===================
@@ -1464,7 +1560,7 @@ selectMoveDefense(NtesukiRecord* record,
     {
       continue;
     }
-    
+
     if (move.isCheck() &&
 	!under_attack &&
 	!read_check_defense)

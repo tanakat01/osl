@@ -64,7 +64,6 @@ setCheck()
 {
   ntesuki_assert(!(flags & CHECK_FLAG));
   flags |= CHECK_FLAG;
-  order = 0;
 };
 
 bool osl::ntesuki::NtesukiMove::
@@ -235,6 +234,7 @@ std::ostream& osl::ntesuki::
 operator<<(std::ostream& os, const osl::ntesuki::NtesukiMove& move)
 {
   os << "(" << move.getMove();
+  os << "o=" << move.getOrder() << " ";
   move.flagsToStream(os);
   return os << ")";
 }
