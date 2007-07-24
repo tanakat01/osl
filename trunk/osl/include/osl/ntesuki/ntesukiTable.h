@@ -171,9 +171,9 @@ namespace osl
       }
 
       NtesukiRecord *allocateWithMove(NtesukiRecord* record,
-				      signed short distance,
 				      const NtesukiMove& move)
       {
+	/* 毎回 white stand を計算しているのは無駄 */
 	PieceStand white_stand = record->white_stand;
 	const Move m = move.getMove();
 	if (!move.isPass() && m.player())
@@ -187,10 +187,12 @@ namespace osl
 	    white_stand.add(unpromote(m.capturePtype()));
 	  }
 	}
+	unsigned short distance = record->distance + 1;
 	NtesukiRecord *child = table->allocate(record->key.newHashWithMove(m),
 					       white_stand, distance);
 	if (child)
 	{
+	  child->distance = std::min(child->distance, distance);
 	  child->checkNewParent(record);
 	}
 	return child;

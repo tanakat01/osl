@@ -105,6 +105,10 @@ NtesukiSearcher(State& state,
     std::cerr << "enhancements: ";
     if(NtesukiSearcher::ptt_uncle)
       std::cerr << " PTT_UNCLE";
+    if(NtesukiSearcher::ptt_siblings_fail)
+      std::cerr << " PTT_SIBLINGS_FAIL";
+    if(NtesukiSearcher::ptt_siblings_success)
+      std::cerr << " PTT_SIBLINGS_SUCCESS";
     if(NtesukiSearcher::delay_non_pass)
       std::cerr << " DELAY_NON_PASS";
     if (NtesukiSearcher::ptt_invalid_defense)

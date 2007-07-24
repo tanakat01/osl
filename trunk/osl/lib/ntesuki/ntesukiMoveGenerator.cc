@@ -170,6 +170,7 @@ namespace osl
       if (!EffectUtil::isKingInCheck(T, state))
       {
 	moves.push_front(NtesukiMove(Move::PASS(T)));
+	moves.front().setOrder(0);
       }
 
     }//generate

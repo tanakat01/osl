@@ -82,7 +82,7 @@ setOrder(int o)
 int osl::ntesuki::NtesukiMove::
 getOrder() const
 {
-  ntesuki_assert(order != -1);
+  //ntesuki_assert(order != -1);
   return order;
 }
 

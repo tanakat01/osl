@@ -50,56 +50,48 @@ template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromAttackProof<BLACK>(NtesukiRecord *record,
 			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance,
 			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromAttackProof<WHITE>(NtesukiRecord *record,
 			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance,
 			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromDefenseProof<BLACK>(NtesukiRecord *record,
 			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance,
 			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromDefenseProof<WHITE>(NtesukiRecord *record,
 			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance,
 			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromAttackDisproof<BLACK>(NtesukiRecord *record,
 			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance,
 			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromAttackDisproof<WHITE>(NtesukiRecord *record,
 			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance,
 			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromDefenseDisproof<BLACK>(NtesukiRecord *record,
 				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
-				unsigned short distance,
 				const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
 startFromDefenseDisproof<WHITE>(NtesukiRecord *record,
 				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
-				unsigned short distance,
 				const Move last_move);
 
 /* ------------------------------------------------------------------------- */

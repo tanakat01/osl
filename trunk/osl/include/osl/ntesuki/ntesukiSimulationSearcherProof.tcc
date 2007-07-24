@@ -45,25 +45,23 @@ AttackHelperProof
   NtesukiRecord *record;
   const NtesukiRecord *record_orig;
   unsigned int pass_left;
-  unsigned short distance;
   const Move last_move;
 public:
   AttackHelperProof(Searcher* searcher,
 		    NtesukiRecord* record,
 		    const NtesukiRecord* record_orig,
 		    unsigned int pass_left,
-		    unsigned short distance,
 		    const Move last_move)
     : searcher(searcher),
       record(record), record_orig(record_orig),
-      pass_left(pass_left), distance(distance),
+      pass_left(pass_left),
       last_move(last_move)
   {}
 
   void operator()(Position p)
   {
     (*searcher).template defenseForProof<PlayerTraits<P>::opponent>
-      (record, record_orig, pass_left, distance, last_move);
+      (record, record_orig, pass_left, last_move);
   }
 };
       
@@ -75,25 +73,23 @@ DefenseHelperProof
   NtesukiRecord *record;
   const NtesukiRecord *record_orig;
   unsigned int pass_left;
-  unsigned short distance;
   const Move last_move;
 public:
   DefenseHelperProof(Searcher* searcher,
 		     NtesukiRecord* record,
 		     const NtesukiRecord* record_orig,
 		     unsigned int pass_left,
-		     unsigned short distance,
 		     const Move last_move)
     : searcher(searcher),
       record(record), record_orig(record_orig),
-      pass_left(pass_left), distance(distance),
+      pass_left(pass_left),
       last_move(last_move)
   {}
 
   void operator()(Position p)
   {
     (*searcher).template attackForProof<PlayerTraits<P>::opponent>
-      (record, record_orig, pass_left, distance, last_move);
+      (record, record_orig, pass_left, last_move);
   }
 };
 
@@ -147,7 +143,6 @@ NtesukiSimulationSearcher::
 attackForProof(NtesukiRecord* record,
 	       const NtesukiRecord* record_orig,
 	       const unsigned int pass_left,
-	       unsigned short distance,
 	       const Move last_move)
 {
   CountChildLock cclock(record, table);
@@ -217,7 +212,7 @@ attackForProof(NtesukiRecord* record,
     NtesukiRecord::UnVisitLock unVisitLock(record);
 
     TRY_DFPN;
-    attackForProof<P>(record, record_orig, pass_left - 1, distance, last_move);
+    attackForProof<P>(record, record_orig, pass_left - 1, last_move);
     CATCH_DFPN;
     RETURN;
   }
@@ -245,13 +240,9 @@ attackForProof(NtesukiRecord* record,
     RETURN;
   }
 
-  record->distance =
-    (distance < record->distance) ? distance : record->distance;
-
   /* 以前の bestMove を実行
    */
-  NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
-						       move);
+  NtesukiRecord *record_child = table.allocateWithMove(record, move);
   if (record_child == 0)
   {
     result = ProofDisproof::NoCheckmate();
@@ -272,7 +263,6 @@ attackForProof(NtesukiRecord* record,
 							   record_child,
 							   record_child_orig,
 							   pass_left,
-							   distance + 1,
 							   move);
     TRY_DFPN;
     ApplyMoveWithPath<P>::doUndoMove(state, path, move, helper);
@@ -314,7 +304,6 @@ void NtesukiSimulationSearcher::
 defenseForProof(NtesukiRecord* record,
 		const NtesukiRecord* record_orig,
 		const unsigned int pass_left,
-		unsigned short distance,
 		const Move last_move)
 {
   CountChildLock cclock(record, table);
@@ -362,9 +351,6 @@ defenseForProof(NtesukiRecord* record,
   }
   NtesukiRecord::VisitLock visitLock(record);
 
-  record->distance =
-    (distance < record->distance) ? distance : record->distance;
-
   /* 攻撃側に王手がかかっていないか調べる */
   const bool invalidAttack = EffectUtil::isKingInCheck(PlayerTraits<P>::opponent, state);
   if (invalidAttack)
@@ -388,7 +374,7 @@ defenseForProof(NtesukiRecord* record,
     NtesukiRecord::UnVisitLock unVisitLock(record);
 
     TRY_DFPN;
-    defenseForProof<P>(record, record_orig, pass_left - 1, distance, last_move);
+    defenseForProof<P>(record, record_orig, pass_left - 1, last_move);
     CATCH_DFPN;
     RETURN;
   }
@@ -437,8 +423,7 @@ defenseForProof(NtesukiRecord* record,
       continue;
     }
 
-    NtesukiRecord *record_child = table.allocateWithMove(record, distance + 1,
-							 move);
+    NtesukiRecord *record_child = table.allocateWithMove(record, move);
     if (record_child == 0)
     {
       result = ProofDisproof::NoCheckmate();
@@ -466,7 +451,6 @@ defenseForProof(NtesukiRecord* record,
 							      record_child,
 							      record_child_orig,
 							      pass_left_child,
-							      distance + 1,
 							      move.getMove());
       TRY_DFPN;
       ApplyMoveWithPath<P>::doUndoMoveOrPass(state, path,
@@ -510,7 +494,6 @@ NtesukiSimulationSearcher::
 startFromAttackProof(NtesukiRecord* record,
 		     const NtesukiRecord* record_orig,
 		     const unsigned int pass_left,
-		     unsigned short distance,
 		     const Move last_move)
 {
   assert(P == state.getTurn());
@@ -574,7 +557,7 @@ startFromAttackProof(NtesukiRecord* record,
   CATCH_DFPN;
 
   TRY_DFPN;
-  attackForProof<P>(record, record_orig, pass_left, distance, last_move);
+  attackForProof<P>(record, record_orig, pass_left, last_move);
   CATCH_DFPN;
   if (result.isCheckmateSuccess())
   {
@@ -590,7 +573,6 @@ NtesukiSimulationSearcher::
 startFromDefenseProof(NtesukiRecord* record,
 		      const NtesukiRecord* record_orig,
 		      const unsigned int pass_left,
-		      unsigned short distance,
 		      const Move last_move)
 {
   assert(P == state.getTurn());
@@ -647,7 +629,7 @@ startFromDefenseProof(NtesukiRecord* record,
   CATCH_DFPN;
 
   TRY_DFPN;
-  defenseForProof<P>(record, record_orig, pass_left, distance, last_move);
+  defenseForProof<P>(record, record_orig, pass_left, last_move);
   CATCH_DFPN;
 
   if (result.isCheckmateSuccess())
