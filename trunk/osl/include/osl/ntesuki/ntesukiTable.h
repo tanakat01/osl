@@ -187,12 +187,12 @@ namespace osl
 	    white_stand.add(unpromote(m.capturePtype()));
 	  }
 	}
-	unsigned short distance = record->distance + 1;
+	unsigned short child_distance = record->distance + 1;
 	NtesukiRecord *child = table->allocate(record->key.newHashWithMove(m),
-					       white_stand, distance);
+					       white_stand, child_distance);
 	if (child)
 	{
-	  child->distance = std::min(child->distance, distance);
+	  child->distance = std::min(child->distance, child_distance);
 	  child->checkNewParent(record);
 	}
 	return child;

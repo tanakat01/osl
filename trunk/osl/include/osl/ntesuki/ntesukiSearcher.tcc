@@ -912,6 +912,7 @@ selectMoveAttack(NtesukiRecord* record,
 	  CATCH_DFPN;
 	  RETURN_ON_STOP NULL;
 	}
+	record->setUseOld<A>(pass_left, false);
 	goto re_select_move_attack;
       }
     }
@@ -964,6 +965,7 @@ selectMoveAttack(NtesukiRecord* record,
 
   if (record->useOld<A>(pass_left))
   {
+    ntesuki_assert(min_child_age != SHRT_MAX);
     record->distance = min_child_age;
   }
   average_cost /= average_cost_count;
@@ -1770,6 +1772,7 @@ selectMoveDefense(NtesukiRecord* record,
 
   if (record->useOld<A>(pass_left))
   {
+    ntesuki_assert(min_child_age != SHRT_MAX);
     record->distance = min_child_age;
   }
   average_cost /= average_cost_count;
