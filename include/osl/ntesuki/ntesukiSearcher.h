@@ -141,7 +141,6 @@ namespace osl
 			   unsigned int proofLimit,
 			   unsigned int disproofLimit,
 			   int pass_left,
-			   unsigned short distance,
 			   const Move last_move);
       template <Player T>
       void attackWithOrder(NtesukiRecord* record,
@@ -150,7 +149,6 @@ namespace osl
 			   unsigned int proofLimit,
 			   unsigned int disproofLimit,
 			   int pass_left,
-			   unsigned short distance,
 			   const Move last_move);
 
       template <Player T>
@@ -173,7 +171,6 @@ namespace osl
 			    unsigned int proofLimit,
 			    unsigned int disproofLimit,
 			    int pass_left,
-			    unsigned short distance,
 			    const Move last_move);
 
 
@@ -184,7 +181,6 @@ namespace osl
 			     unsigned int proofLimit,
 			     unsigned int disproofLimit,
 			     int pass_left,
-			     unsigned short distance,
 			     const Move last_move);
 
       template <Player T>
@@ -194,7 +190,6 @@ namespace osl
 				     unsigned int& second_disproof,
 				     unsigned int& best_proof,
 				     unsigned int& step_cost,
-				     unsigned short& distance,
 				     NtesukiMoveList& moves,
 				     const int pass_left,
 				     const Move last_move);
@@ -209,7 +204,6 @@ namespace osl
       template <Player T> void simulateSiblingsSuccess(NtesukiRecord *record,
 						       NtesukiRecord *record_best,
 						       int pass_left,
-						       unsigned short distance,
 						       unsigned int& success_count,
 						       unsigned int& total_count);
 
@@ -220,27 +214,23 @@ namespace osl
       template <Player T> void simulateSiblingsFail(NtesukiRecord *record,
 						    NtesukiRecord *record_best,
 						    int pass_left,
-						    unsigned short distance,
 						    unsigned int& success_count,
 						    unsigned int& total_count);
       /**
        * 攻めになっていない手を除く.
        */
       template <Player T> void handleNonAttack(NtesukiRecord *record,
-					       int distance,
 					       int pass_left);
       /**
        * 頓死がないか調べる.
        */
       template <Player T> void handleTonshi(NtesukiRecord *record,
-					    int distance,
 					    int pass_left,
 					    const Move last_move);
       /**
        * 無駄合候補が本当に無駄合が調べる.
        */
       template <Player T> void handleInterpose(NtesukiRecord *record,
-					       int distance,
 					       int pass_left);
 
     public:

@@ -71,7 +71,6 @@ namespace osl
       void attackForProof(NtesukiRecord* record,
 			  const NtesukiRecord* record_orig,
 			  const unsigned int passLeft,
-			  unsigned short distance,
 			  const Move last_move);
       /**
        * Disproof 防御に関する計算
@@ -80,7 +79,6 @@ namespace osl
       void defenseForProof(NtesukiRecord* record,
 			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance,
 			   const Move last_move);
       /**
        * Disproof 攻撃に関する計算
@@ -89,7 +87,6 @@ namespace osl
       void attackForDisproof(NtesukiRecord* record,
 			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distancee,
 			     const Move last_move);
       /**
        * Disproof 防御に関する計算
@@ -98,7 +95,6 @@ namespace osl
       void defenseForDisproof(NtesukiRecord* record,
 			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
-			      unsigned short distance,
 			      const Move last_move);
 
     public:
@@ -119,7 +115,6 @@ namespace osl
       startFromAttackProof(NtesukiRecord* record,
 			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance,
 			   const Move last_move);
 
       /**
@@ -131,7 +126,6 @@ namespace osl
       startFromDefenseProof(NtesukiRecord* record,
 			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance,
 			    const Move last_move);
 
       /**
@@ -143,7 +137,6 @@ namespace osl
       startFromAttackDisproof(NtesukiRecord* record,
 			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
-			      unsigned short distance,
 			      const Move last_move);
 
       /**
@@ -155,7 +148,6 @@ namespace osl
       startFromDefenseDisproof(NtesukiRecord* record,
 			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance,
 			       const Move last_move);
 
       unsigned int nodeCount() const { return node_count; }
