@@ -79,6 +79,7 @@ namespace osl
       static bool ptt_siblings_success;
 
       static bool ptt_uncle;
+      static bool ptt_aunt;
 
     private:
       /** Iterative widening ¤Î scheme */
@@ -101,6 +102,7 @@ namespace osl
       template<class Search,Player T> class DefenseHelper;
       template<class Search,Player T> class CallSimulationAttack;
       template<class Search,Player T> class CallSimulationDefense;
+      template<class Search,Player T> class CallSimulationDefenseDisproof;
 
       /* statistic information */
       unsigned int blockByAttackBack;
