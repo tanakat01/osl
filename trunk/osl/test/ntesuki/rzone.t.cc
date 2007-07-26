@@ -1,4 +1,5 @@
 #include "osl/ntesuki/rzone.h"
+#include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -10,13 +11,44 @@ namespace osl
   class RzoneTest : public CppUnit::TestFixture 
   {
     CPPUNIT_TEST_SUITE(RzoneTest);
-    CPPUNIT_TEST(testConstructTest);
+    CPPUNIT_TEST(testConstruct);
+    CPPUNIT_TEST(testTest);
     CPPUNIT_TEST(testAdd);
     CPPUNIT_TEST(testSub);
     CPPUNIT_TEST(testUpdate);
     CPPUNIT_TEST_SUITE_END();
   public:
-    void testConstructTest()
+    void testConstruct()
+    {
+      {
+	SimpleState sstate(HIRATE);
+	NumEffectState state(sstate);
+	Rzone rzone(state, BLACK);
+      }
+
+      {
+	SimpleState sstate = CsaString(
+    "P1 *  *  *  *  *  *  * -OU * \n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  * +FU * \n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n").getInitialState();;
+
+	NumEffectState state(sstate);
+	Rzone rzone(state, BLACK);
+	CPPUNIT_ASSERT(!rzone.any());
+      }
+
+    }
+
+    void testTest()
     {
       SimpleState sstate(HIRATE);
       NumEffectState state(sstate);
