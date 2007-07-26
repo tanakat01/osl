@@ -29,16 +29,25 @@ namespace osl
 	     Player p)
       {
 	const Position pos = state.getKingPosition(p);
+	if (!pos.isOnBoard()) return;
 	unsigned int index = pos.index();
 	ntesuki_assert(index < Position::indexMax());
 	mask.set(index);
       }
+
+      Rzone() {}
 
       Rzone (const Position pos)
       {
 	unsigned int index = pos.index();
 	ntesuki_assert(index < Position::indexMax());
 	mask.set(index);
+      }
+
+      /** rzone が一箇所でも set されているか調べる. */
+      bool any() const
+      {
+	return mask.any();
       }
 
       /** pos に rzone が set されているか調べる. */
@@ -85,7 +94,6 @@ namespace osl
 	return os << rzone.mask;
       }
     private:
-      Rzone();
       Rzone(mask_t _mask) : mask(_mask) {}
       
     };
