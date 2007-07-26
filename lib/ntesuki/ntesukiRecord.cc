@@ -117,9 +117,10 @@ lookup_same_board_list()
       else if (isDominatedByDisproofPieces<WHITE>(&(*it), pass_left))
       {
 	PieceStand ps = it->getPDPieces<WHITE>(pass_left);
+	const NtesukiMove& best_move = it->getBestMove<WHITE>(pass_left);
 	TRY_DFPN;
 	setResult<WHITE>(pass_left, it->getValue<WHITE>(pass_left),
-			 it->getBestMove<WHITE>(pass_left), false, &ps);
+			 best_move, false, &ps);
 	CATCH_DFPN;
 	return;
       }
