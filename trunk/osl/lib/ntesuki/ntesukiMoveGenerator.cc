@@ -172,7 +172,6 @@ namespace osl
 	moves.push_front(NtesukiMove(Move::PASS(T)));
 	moves.front().setOrder(0);
       }
-
     }//generate
 
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,

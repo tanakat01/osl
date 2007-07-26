@@ -46,10 +46,12 @@ NtesukiRecord(signed short distance,
      distance(distance), key(key), same_board_list(same_board_list),
      rev_refcount(0),
      child_count(0), read_count(0), written_count(0),
-     visited(false), by_simulation(false), 
+     visited(false), by_simulation(false),
      by_fixed_black(false), by_fixed_white(false),
+     already_set_up(false),
      final(false), is_split(false),
-     do_oracle_attack(true)
+     do_oracle_attack(true),
+     do_oracle_aunt(true)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));
@@ -73,6 +75,17 @@ NtesukiRecord(signed short distance,
   }
 }
 
+void
+osl::ntesuki::NtesukiRecord::
+updateWithChild(osl::ntesuki::NtesukiRecord* child,
+		int pass_left)
+{
+  for (unsigned int i = pass_left; i < SIZE; i++)
+  {
+    rzone<BLACK>()[i].update(child->rzone<BLACK>()[i]);
+    rzone<WHITE>()[i].update(child->rzone<WHITE>()[i]);
+  }
+}
 void
 osl::ntesuki::NtesukiRecord::
 lookup_same_board_list()
@@ -219,12 +232,14 @@ namespace osl
     template
     void NtesukiRecord::
     generateMoves<BLACK>(NtesukiMoveList& moves,
-			 const Move last_move);
+			 int pass_left,
+			 bool all_moves);
 
     template
     void NtesukiRecord::
     generateMoves<WHITE>(NtesukiMoveList& moves,
-			 const Move last_move);
+			 int pass_left,
+			 bool all_moves);
 
     template
     bool NtesukiRecord::
@@ -364,6 +379,7 @@ namespace osl
 	   << record.getPDPieces<WHITE>(i)
 	   << "\n";
       }
+
       return os;
     }
 

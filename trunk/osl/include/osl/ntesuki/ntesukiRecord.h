@@ -3,6 +3,7 @@
 #include "osl/ntesuki/ntesukiResult.h"
 #include "osl/ntesuki/ntesukiMove.h"
 #include "osl/ntesuki/ntesukiMoveList.h"
+#include "osl/ntesuki/rzone.h"
 #include "osl/ntesuki/ntesukiExceptions.h"
 #include "osl/checkmate/checkAssert.h"
 #include "osl/misc/carray.h"
@@ -108,6 +109,7 @@ namespace osl
       {
 	return by_simulation;
       }
+
       /**
        * この局面でのプレイヤの持駒.
        * - @const P プレイヤ
@@ -312,12 +314,26 @@ namespace osl
       template <Player P> bool
       setUpNode();
 
+      /* 王手のかかっていない局面. */
+      template <Player P> void
+      setUpAttackNode();
+
+      /* 王手のかかっている局面. */
+      template <Player P> void
+      setUpDefenseNode();
+
+      /* 子ノードからの情報を使って現在の情報を更新する. */
+      void
+      updateWithChild(NtesukiRecord* child,
+		      int pass_left);
+      
       /**
        * 手の生成.
        */
       template <Player P> void
       generateMoves(NtesukiMoveList& moves,
-		    const Move last_move = Move::INVALID());
+		    int pass_left,
+		    bool all_moves);
 
 
       bool operator==(const NtesukiRecord& record)
@@ -453,7 +469,6 @@ namespace osl
       }
 
     public:
-      
       void checkNewParent(NtesukiRecord *p)
       {
 	if (parents.empty())
@@ -485,6 +500,7 @@ namespace osl
       typedef CArray<PieceStand, SIZE> pdpieces_t;
       typedef CArray<bool, SIZE> flags_t;
       typedef CArray<PathEncodingList, SIZE> pell_t;
+      typedef CArray<Rzone, SIZE> rzones_t;
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       pdpieces_t pd_pieces_black, pd_pieces_white;
@@ -492,17 +508,23 @@ namespace osl
       pell_t loop_path_list_black, loop_path_list_white;
       mutable unsigned int child_count, read_count, written_count;
 
-
       NtesukiResult value_before_final;/** setResult で final な値を設定される直前の result  */
 
       bool visited;
       bool by_simulation;
       bool by_fixed_black, by_fixed_white;
+      bool already_set_up;
       bool final;
 
     public:
       bool is_split; /** DAG の分流点 */
       bool do_oracle_attack;
+      /* AND節点について，親節点が pass_left = 0 で disproof
+       * された場合，この節点からパスで到達できる節点について，
+       * simulation をする.
+       */
+      bool do_oracle_aunt;
+
     private:
       flags_t read_interpose;/* 受け方でのみ使われる */
       flags_t read_check_defense;/* 受け方でのみ使われる */
@@ -510,6 +532,8 @@ namespace osl
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
       flags_t use_old_black, use_old_white;
+      rzones_t rzone_black, rzone_white;
+
       
       NtesukiRecord();
 
@@ -655,6 +679,14 @@ namespace osl
 	  return loop_path_list_black;
 	else
 	  return loop_path_list_white;
+      }
+
+      template <osl::Player P> rzones_t& rzone()
+      {
+	if (P == BLACK)
+	  return rzone_black;
+	else
+	  return rzone_white;
       }
 
       template <Player P> void

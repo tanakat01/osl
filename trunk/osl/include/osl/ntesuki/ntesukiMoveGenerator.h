@@ -37,6 +37,7 @@ namespace osl {
 	else
 	  generate<WHITE>(state, moves);
       }
+
     };
 
   } //ntesuki

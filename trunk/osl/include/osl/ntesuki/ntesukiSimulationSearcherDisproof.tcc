@@ -142,7 +142,7 @@ attackForDisproof(NtesukiRecord* record,
   /* 攻め手の生成
    */
   NtesukiMoveList moves;
-  record->generateMoves<P>(moves, last_move);
+  record->generateMoves<P>(moves, 0, true);
 
   /* 攻める手の実行
    */
