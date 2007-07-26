@@ -1025,6 +1025,15 @@ handleNonAttack(NtesukiRecord* record,
 	continue;
       }
 
+      if (record_child->isVisited())
+      {
+	TRY_DFPN;
+	move_it2->setCheckmateFail<A>(pass_left);
+	record->setLoopWithPath<A>(pass_left, path_child);
+	CATCH_DFPN;
+	continue;
+      }
+
       bool simulation_result;
       CallSimulationAttack<NtesukiSimulationSearcher, T>
 	helper(simulator, table, record_child, record_best,

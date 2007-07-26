@@ -262,7 +262,9 @@ defenseForDisproof(NtesukiRecord* record,
   ntesuki_assert(record);
   ntesuki_assert(record->getBestMove<attacker>(pass_left).isInvalid());
   ntesuki_assert(record_orig);
-  ntesuki_assert (!record->isVisited());
+  ntesuki_assert(!record->isVisited());
+  ntesuki_assert(record_orig->getValue<attacker>(pass_left).
+		 isCheckmateFail());
   NtesukiRecord::VisitLock visitLock(record);
 
   if (record->setUpNode<P>())
@@ -282,7 +284,14 @@ defenseForDisproof(NtesukiRecord* record,
 
   /* 以前の bestMove を実行
    */
-  const NtesukiMove best_move = record_orig->getBestMove<attacker>(pass_left);
+  const NtesukiMove best_move =
+    record_orig->getBestMove<attacker>(pass_left);
+  if (best_move.isInvalid())
+  {
+    /* is by fixed depth searcher */
+    result = ProofDisproof::Checkmate();
+    RETURN;
+  }
   const NtesukiRecord *record_child_orig = table.findWithMoveConst(record_orig, best_move);
   if (!record_child_orig ||
       !record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
@@ -308,6 +317,9 @@ defenseForDisproof(NtesukiRecord* record,
   }
   ntesuki_assert(record_child);
   
+  int pass_left_child = pass_left;
+  if (best_move.isPass()) --pass_left_child;
+
   if (record_child->isVisited())
   {
     TRY_DFPN;
@@ -318,14 +330,12 @@ defenseForDisproof(NtesukiRecord* record,
     CATCH_DFPN;
     RETURN;
   }
-  else if (!record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
+  else if (!record_child_orig->getValue<attacker>(pass_left_child).isCheckmateFail())
   {
     result = ProofDisproof::Checkmate();
     RETURN;
   }
 
-  int pass_left_child = pass_left;
-  if (best_move.isPass()) --pass_left_child;
   const PathEncoding path_child(path, best_move.getMove());
   result = record_child->getValueWithPath<attacker>(pass_left_child, path_child);
 

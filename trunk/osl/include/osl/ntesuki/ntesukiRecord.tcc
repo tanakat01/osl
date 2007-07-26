@@ -184,9 +184,12 @@ setUpNode()
       else if (result_fixed.isCheckmateFail())
       {
 	PieceStand disproof_pieces = getPieceStand<T>();
+	NtesukiMove best_move = NtesukiMove::INVALID();
+	/* might want to know the true best move, or
+	   mark best move as immediateCheckmate */
 	TRY_DFPN;
 	setResult<O>(0, result_fixed,
-		     NtesukiMove::INVALID(), false, &disproof_pieces);
+		     best_move, false, &disproof_pieces);
 	CATCH_DFPN;
 	
 	return true;
@@ -213,7 +216,9 @@ setUpNode()
 
     /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
      */
+    NtesukiMove pass(Move::PASS(T));
     values<O>()[0] = ProofDisproof::NoCheckmate();
+    best_move<O>()[0] = pass;
 
     if (!values<T>()[0].isFinal() &&
 	state->template getKingPosition<O>().isOnBoard())
@@ -814,7 +819,7 @@ isDominatedByDisproofPieces(const NtesukiRecord* record,
 {
   const Player O = PlayerTraits<P>::opponent;
   if (!record->getValue<P>(pass_left).isCheckmateFail()) return false;
-
+  
   const PieceStand& my_stand = piece_stand<O>();
   const PieceStand& other_dp = record->getPDPieces<P>(pass_left);
 
