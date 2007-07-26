@@ -254,6 +254,46 @@ public:
   }
 }; // Call Simulation Defense
 
+/* ===================
+ *  Call Simulation Defense Disproof
+ */
+template <class Search,Player T>
+class 
+osl::ntesuki::NtesukiSearcher::
+CallSimulationDefenseDisproof
+{
+  Search &simulator;
+  NtesukiTable &table;
+  NtesukiRecord *record;
+  const NtesukiRecord *record_orig;
+  unsigned int pass_left;
+  bool& simulation_result;
+  const Move last_move;
+public:
+  CallSimulationDefenseDisproof(Search& simulator,
+				NtesukiTable& table,
+				NtesukiRecord *record,
+				const NtesukiRecord *record_orig,
+				unsigned int pass_left,
+				bool& simulation_result,
+				const Move last_move)
+    : simulator(simulator), table(table),
+      record(record), record_orig(record_orig),
+      pass_left(pass_left),
+      simulation_result(simulation_result),
+      last_move(last_move)
+  {
+  }
+	
+  void operator()(Position last_to)
+  {
+    LockGC glock(table);
+    simulation_result = simulator.template
+      startFromAttackDisproof<PlayerTraits<T>::opponent>
+      (record, record_orig, pass_left, last_move);
+  }
+}; // Call Simulation Defense Disproof
+
 template <Player T>
 void osl::ntesuki::NtesukiSearcher::
 simulateSiblingsFail(NtesukiRecord *record,
@@ -608,6 +648,12 @@ attackWithOrder(NtesukiRecord* record,
       if (best_move->isCheck())
       {
 	oracle_attack = NULL;
+      }
+      if (ptt_aunt &&
+	  pass_left != 0 &&
+	  record->getValueWithPath<A>(pass_left - 1, path).isCheckmateFail())
+      {
+	oracle_defense = record;
       }
 
       AttackHelper<NtesukiSearcher, T> helper(this,
@@ -1191,6 +1237,60 @@ defenseWithPlayer(NtesukiRecord* record,
 
   ntesuki_assert(!moves.empty());
   ntesuki_assert(record->getValueWithPath<A>(pass_left, path).isUnknown());
+
+  /* Pass の disproof simulation. */
+  if (!under_attack &&
+      record->do_oracle_aunt &&
+      oracle_defense)
+  {
+    record->do_oracle_aunt = false;
+    
+    NtesukiMove pass(Move::PASS(T));
+    NtesukiRecord *record_pass = table.allocateWithMove(record,
+							pass);
+    if (record_pass == 0)
+    {
+      *stop_flag = TableLimitReached;
+      return;
+    }
+    ntesuki_assert(record_pass);
+
+    if (record_pass->isVisited())
+    {
+      /* ループ発見 */
+      record->setLoopWithPath<A>(pass_left, path);
+      assert(record->isLoopWithPath<A>(pass_left, path));
+      TRY_DFPN;
+      record->setResult<A>(pass_left, NtesukiResult(1, 1),
+			   NtesukiMove::INVALID(), false);
+      CATCH_DFPN;
+      return;
+    }
+    
+    ntesuki_assert(record_pass);
+    const PathEncoding path_pass(path, pass.getMove());
+    const NtesukiResult result_pass = record_pass->getValueWithPath<A>(pass_left - 1,
+								       path_pass);
+    if (!result_pass.isFinal())
+    {
+      bool simulation_result;
+      CallSimulationDefenseDisproof<NtesukiSimulationSearcher, T>
+	helper(simulator, table, record_pass, oracle_defense,
+	       pass_left - 1, simulation_result, pass.getMove());
+      TRY_DFPN;
+      ApplyMoveWithPath<T>::doUndoMoveOrPass(state, path, pass.getMove(), helper);
+      CATCH_DFPN;
+      return;
+      
+      if (simulation_result)
+      {
+	ntesuki_assert(record_pass->getValueWithPath<A>(pass_left - 1,
+							path_pass).isCheckmateFail());
+	pass.setBySimulation();
+	pass.setCheckmateFail<A>(pass_left);
+      }
+    }
+  }
 
   /* IS 将棋の simulation */
   if (record->do_oracle_attack && oracle_attack)

@@ -30,6 +30,9 @@ ptt_siblings_success = false;
 bool osl::ntesuki::NtesukiSearcher::
 ptt_uncle = false;
 
+bool osl::ntesuki::NtesukiSearcher::
+ptt_aunt = false;
+
 /* ===================
  * Constructor / Destructor
  */
