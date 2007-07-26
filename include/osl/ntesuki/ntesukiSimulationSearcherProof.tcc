@@ -388,7 +388,7 @@ defenseForProof(NtesukiRecord* record,
    *  - そうでないなら，通常の手生成を行う
    */
   NtesukiMoveList moves;
-  record->generateMoves<P>(moves, last_move);
+  record->generateMoves<P>(moves, 0, true);
   result = ProofDisproof::Checkmate();
 
   if (moves.empty())

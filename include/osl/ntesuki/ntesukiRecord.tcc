@@ -143,130 +143,154 @@ bool
 osl::ntesuki::NtesukiRecord::
 setUpNode()
 {
+  ntesuki_assert(state->getTurn() == turn());
   const Player O = PlayerTraits<T>::opponent;
   const bool under_attack = EffectUtil::isKingInCheck(T, *state);
 
   ntesuki_assert(!EffectUtil::isKingInCheck(O, *state));
-  /* 相手から王手がかかっている */
-  if (!by_fixed<O>() &&
-      under_attack)
+
+  if (already_set_up)
   {
-    by_fixed<O>() = true;
-
-    /* 王手がかかっているので自動的に相手からの n 手すきがかかっている.
-     */
-    for (size_t i = 0; i < SIZE; ++i)
-    {
-      setNtesuki<O>(i);
-    }
-
-    /* もし自玉が盤面上にあるのなら, fixed depth searcher を呼び出す */
-    if (!values<O>()[0].isFinal() &&
-	state->template getKingPosition<T>().isOnBoard())
-    {
-      /* 深さ固定 checkmate searcher を呼び出す */
-      FixedDepthSearcher fixed_searcher(*state);
-      PieceStand proof_pieces;
-      //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
-      // the last move
-      const NtesukiResult result_fixed = fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
-									 fixed_search_depth,
-									 proof_pieces);
-      if (result_fixed.isCheckmateSuccess())
-      {
-	TRY_DFPN;
-	setResult<O>(0, result_fixed,
-		     NtesukiMove::INVALID(), false, &proof_pieces);
-	CATCH_DFPN;
-	
-	return true;
-      }
-      else if (result_fixed.isCheckmateFail())
-      {
-	PieceStand disproof_pieces = getPieceStand<T>();
-	NtesukiMove best_move = NtesukiMove::INVALID();
-	/* might want to know the true best move, or
-	   mark best move as immediateCheckmate */
-	TRY_DFPN;
-	setResult<O>(0, result_fixed,
-		     best_move, false, &disproof_pieces);
-	CATCH_DFPN;
-	
-	return true;
-      }
-      else
-      {
-	TRY_DFPN;
-	setResult<O>(0, result_fixed,
-		     NtesukiMove::INVALID(), false);
-	if (!values<O>()[1].isFinal())
-	{
-	  setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
-		       NtesukiMove::INVALID(), false);
-	}
-	CATCH_DFPN;
-      }
-    }
+    return false;
   }
-  /* 相手から王手がかかっていない */
-  else if (!by_fixed<T>() &&
-	   !under_attack)
+  already_set_up = true;
+
+  /* 黒が攻めるときの Rzone は白の玉の位置 */
+  rzone<BLACK>()[0] = Rzone(*state, WHITE);
+  rzone<BLACK>()[1] = rzone<BLACK>()[0];
+  /* 白が攻めるときの Rzone は黒の玉の位置 */
+  rzone<WHITE>()[0] = Rzone(*state, BLACK);
+  rzone<WHITE>()[1] = rzone<WHITE>()[0];
+
+  if (!under_attack)
   {
-    by_fixed<T>() = true;
+    setUpAttackNode<T>();
+  }
+  else
+  {
+    setUpDefenseNode<T>();
+  }
+  return true;
+}
 
-    /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
-     */
-    NtesukiMove pass(Move::PASS(T));
-    values<O>()[0] = ProofDisproof::NoCheckmate();
-    best_move<O>()[0] = pass;
+template <osl::Player T>
+void
+osl::ntesuki::NtesukiRecord::
+setUpAttackNode()
+{
+  const Player O = PlayerTraits<T>::opponent;
 
-    if (!values<T>()[0].isFinal() &&
-	state->template getKingPosition<O>().isOnBoard())
-    {
-      /* 深さ固定 checkmate searcher を呼び出す */
-      FixedDepthSearcher fixed_searcher(*state);
-      PieceStand proof_pieces;
-      Move check_move;
+  /* 王手がかかっていないときは，相手の手番の即詰は失敗している.
+   */
+  NtesukiMove pass(Move::PASS(T));
+  values<O>()[0] = ProofDisproof::NoCheckmate();
+  best_move<O>()[0] = pass;
+
+  if (!values<T>()[0].isFinal() &&
+      state->template getKingPosition<O>().isOnBoard())
+  {
+    /* 深さ固定 checkmate searcher を呼び出す */
+    FixedDepthSearcher fixed_searcher(*state);
+    PieceStand proof_pieces;
+    Move check_move;
       
-      const NtesukiResult result_fixed = fixed_searcher.hasCheckmateMove<T>(fixed_search_depth,
-									    check_move,
-									    proof_pieces);
-      if (result_fixed.isCheckmateSuccess())
-      {
-	NtesukiMove best_move(check_move);
-	best_move.setCheck();
-	best_move.setImmediateCheckmate<T>();
+    const NtesukiResult result_fixed =
+      fixed_searcher.hasCheckmateMove<T>(fixed_search_depth,
+					 check_move,
+					 proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
+    {
+      NtesukiMove best_move(check_move);
+      best_move.setCheck();
+      best_move.setImmediateCheckmate<T>();
 	
-	TRY_DFPN;
-	setResult<T>(0, result_fixed,
-		     best_move, false, &proof_pieces);
-	CATCH_DFPN;
+      TRY_DFPN;
+      setResult<T>(0, result_fixed,
+		   best_move, false, &proof_pieces);
+      CATCH_DFPN;
 
-      }
-      else if (result_fixed.isCheckmateFail())
-      {
-	PieceStand disproof_pieces = getPieceStand<O>();
-	TRY_DFPN;
-	setResult<T>(0, result_fixed,
-		     NtesukiMove::INVALID(), false, &disproof_pieces);
-	CATCH_DFPN;
-      }
-      else
-      {
-	TRY_DFPN;
-	setResult<T>(0, result_fixed,
-		     NtesukiMove::INVALID(), false);
-	if (!values<T>()[1].isFinal())
-	{
-	  setResult<T>(1, ProofDisproof(1, result_fixed.disproof()),
-		       NtesukiMove::INVALID(), false);
-	}
-	CATCH_DFPN;
-      }
     }
-    return true;
+    else if (result_fixed.isCheckmateFail())
+    {
+      PieceStand disproof_pieces = getPieceStand<O>();
+      TRY_DFPN;
+      setResult<T>(0, result_fixed,
+		   NtesukiMove::INVALID(), false, &disproof_pieces);
+      CATCH_DFPN;
+    }
+    else
+    {
+      TRY_DFPN;
+      setResult<T>(0, result_fixed,
+		   NtesukiMove::INVALID(), false);
+      if (!values<T>()[1].isFinal())
+      {
+	setResult<T>(1, ProofDisproof(1, result_fixed.disproof()),
+		     NtesukiMove::INVALID(), false);
+      }
+      CATCH_DFPN;
+    }
   }
-  return false;
+}
+
+template <osl::Player T>
+void
+osl::ntesuki::NtesukiRecord::
+setUpDefenseNode()
+{
+  const Player O = PlayerTraits<T>::opponent;
+
+  /* 王手がかかっているので自動的に相手からの n 手すきがかかっている.
+   */
+  for (size_t i = 0; i < SIZE; ++i)
+  {
+    setNtesuki<O>(i);
+  }
+
+  /* もし自玉が盤面上にあるのなら, fixed depth searcher を呼び出す */
+  if (!values<O>()[0].isFinal() &&
+      state->template getKingPosition<T>().isOnBoard())
+  {
+    /* 深さ固定 checkmate searcher を呼び出す */
+    FixedDepthSearcher fixed_searcher(*state);
+    PieceStand proof_pieces;
+    //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
+    // the last move
+    const NtesukiResult result_fixed =
+      fixed_searcher.hasEscapeMove<O>(Move::INVALID(),
+				      fixed_search_depth,
+				      proof_pieces);
+    if (result_fixed.isCheckmateSuccess())
+    {
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   NtesukiMove::INVALID(), false, &proof_pieces);
+      CATCH_DFPN;
+    }
+    else if (result_fixed.isCheckmateFail())
+    {
+      PieceStand disproof_pieces = getPieceStand<T>();
+      NtesukiMove best_move = NtesukiMove::INVALID();
+      /* might want to know the true best move, or
+	 mark best move as immediateCheckmate */
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   best_move, false, &disproof_pieces);
+      CATCH_DFPN;
+    }
+    else
+    {
+      TRY_DFPN;
+      setResult<O>(0, result_fixed,
+		   NtesukiMove::INVALID(), false);
+      if (!values<O>()[1].isFinal())
+      {
+	setResult<O>(1, ProofDisproof(1, result_fixed.disproof()),
+		     NtesukiMove::INVALID(), false);
+      }
+      CATCH_DFPN;
+    }
+  }
 }
 
 /* 手生成を行う
@@ -275,7 +299,8 @@ template <osl::Player P>
 void
 osl::ntesuki::NtesukiRecord::
 generateMoves(NtesukiMoveList& move_list,
-	      const Move last_move)
+	      int pass_left,
+	      bool all_moves)
 {
   const Player O = PlayerTraits<P>::opponent;
 
@@ -390,6 +415,8 @@ osl::PieceStand
 osl::ntesuki::NtesukiRecord::
 calcProofPiecesAnd(int pass_left)
 {
+  ntesuki_assert(state->getTurn() == turn());
+
   const Player O = PlayerTraits<P>::opponent;
   ntesuki_assert(turn() != P);
   PieceStand proof_pieces;
@@ -474,17 +501,7 @@ setProofPieces(int pass_left,
   }
 
   const PieceStand& my_stand = piece_stand<P>();
-  if (!my_stand.hasMoreThan<BLACK>(proof_pieces))
-  {
-    std::cerr << "\nerror in proof" << P << "\n"
-	      << *state
-	      << *this
-	      << proof_pieces << "\n";
-    if (ps) std::cerr << *ps;
-    else if (best_move.isValid()) std::cerr << best_move << "\n";
-    else if (state) std::cerr << *state;
-    ntesuki_assert(false);
-  }
+  ntesuki_assert(my_stand.hasMoreThan<BLACK>(proof_pieces));
 
   for (unsigned int j = pass_left; j < SIZE; j++)
   {
@@ -543,7 +560,7 @@ setDisproofPieces(int pass_left,
     ntesuki_assert(turn() == P);
 
     NtesukiMoveList moves;
-    generateMoves<P>(moves, Move::INVALID());
+    generateMoves<P>(moves, 0, true);
 
     for (NtesukiMoveList::iterator move_it = moves.begin();
 	 move_it != moves.end(); move_it++)
@@ -572,6 +589,7 @@ setDisproofPieces(int pass_left,
 
     /* monopolized pieces */
     ntesuki_assert(state);
+    ntesuki_assert(state->getTurn() == turn());
 
     //if (! effect_util::UnblockableCheck::isMember(P, *state))
     if (true)
@@ -582,19 +600,6 @@ setDisproofPieces(int pass_left,
 	if (!state->hasPieceOnStand(P, ptype))
 	{
 	  const int diff = state->countPiecesOnStand(O, ptype) - disproof_pieces.get(ptype);
-	  
-	  if (diff < 0)
-	  {
-	    std::cerr << "\nerror!\n" << *this;
-	    for (NtesukiMoveList::iterator move_it = moves.begin();
-		 move_it != moves.end(); move_it++)
-	    {
-	      std::cerr << *move_it << "\n";
-	      const NtesukiRecord* record_child = table->findWithMove(this, *move_it);
-	      if (record_child) std::cerr << *record_child;
-	    }
-	  }
-	  
 	  ntesuki_assert(diff >= 0);
 	  if (diff) disproof_pieces.add(ptype, diff);
 	}
@@ -603,26 +608,7 @@ setDisproofPieces(int pass_left,
   }
 
   const PieceStand& my_stand = piece_stand<O>();
-  if (!my_stand.isSuperiorOrEqualTo(disproof_pieces))
-  {
-    std::cerr << "\nerror in disproof" << P << "\n"
-	      << *this
-	      << disproof_pieces << "\n";
-    if (ps) std::cerr << *ps;
-    else if (m.isValid()) std::cerr << m << "\n";
-    else if (state) std::cerr << *state;
-
-    NtesukiMoveList moves;
-    generateMoves<P>(moves, Move::INVALID());
-    
-    for (NtesukiMoveList::const_iterator move_it = moves.begin();
-	 move_it != moves.end(); move_it++)
-    {
-      std::cerr << *move_it << "\n";
-    }
-    ntesuki_assert(false);
-  }
-  
+  ntesuki_assert(my_stand.isSuperiorOrEqualTo(disproof_pieces))
   setPDPieces<P>(pass_left, disproof_pieces);
 }
 

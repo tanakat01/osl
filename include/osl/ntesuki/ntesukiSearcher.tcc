@@ -10,7 +10,6 @@
 #ifdef NDEBUG
 # include "osl/ntesuki/ntesukiMove.tcc"
 # include "osl/ntesuki/ntesukiRecord.tcc"
-//# include "osl/move_generator/escape.tcc"
 #endif
 
 #include "osl/record/csaRecord.h"
@@ -393,6 +392,7 @@ attack(NtesukiRecord* record,
       RETURN (result_cur);
     }
     else if (result_cur.isCheckmateFail() && pass_left == 0)
+	     //|| result_cur == ProofDisproof::NoEscape())
     {
       RETURN (result_cur);
     }
@@ -514,7 +514,7 @@ attackWithOrder(NtesukiRecord* record,
   /* 手の生成
    */
   TRY_DFPN;
-  record->generateMoves<T>(moves, last_move);
+  record->generateMoves<T>(moves, pass_left, true);
   CATCH_DFPN;
 
   /* collect statistic information */
@@ -623,6 +623,7 @@ attackWithOrder(NtesukiRecord* record,
       TRY_DFPN;
       ApplyMoveWithPath<T>::doUndoMoveOrPass(state, path, best_move->getMove(), helper);
       CATCH_DFPN;
+      record->updateWithChild(record_child, pass_left);
       RETURN_ON_STOP;
 
       const NtesukiResult result_cur = record->getValueWithPath<A>(pass_left, path_child);
@@ -790,19 +791,8 @@ selectMoveAttack(NtesukiRecord* record,
 	
 	ntesuki_assert(proof >= ProofDisproof::PROOF_LIMIT);
 	move.setCheckmateFail<A>(pass_left);
-#if 0
-	if (ptt_siblings_fail &&
-	    !move.isCheck() &&
-	    result_child != ProofDisproof::LoopDetection())
-	{
-	  TRY_DFPN;
-	  simulateSiblingsFail<T>(record, record_child, pass_left,
-				  sibling_attack_success_count,
-				  sibling_attack_count);
-	  CATCH_DFPN;
-	  goto re_search_attack;
-	}
-#endif
+
+	/* should do ptt_siblings_fail */
 	continue;
       }
       else if (0 == proof)/* 詰み */
@@ -1179,7 +1169,7 @@ defenseWithPlayer(NtesukiRecord* record,
   NtesukiMoveList moves;
 
   TRY_DFPN;
-  record->generateMoves<T>(moves, last_move);
+  record->generateMoves<T>(moves, 0, true);
   CATCH_DFPN;
 
   if (moves.empty())
@@ -1228,7 +1218,6 @@ defenseWithPlayer(NtesukiRecord* record,
       record->setResult<A>(pass_left, NtesukiResult(1, 1),
 			   NtesukiMove::INVALID(), false);
       CATCH_DFPN;
-      NtesukiResult val = ProofDisproof::LoopDetection();
       return;
     }
     
@@ -1405,10 +1394,12 @@ defenseWithPlayer(NtesukiRecord* record,
       TRY_DFPN;
       ApplyMoveWithPath<T>::doUndoMoveOrPass(state, path, best_move->getMove(), helper);
       CATCH_DFPN;
+
       if (best_move->isPass())
       {
 	NtesukiRecord::pass_count--;
       }
+      record->updateWithChild(record_child, pass_left);
       RETURN_ON_STOP;
 
       if (record->getValueWithPath<A>(pass_left, path).isFinal())
