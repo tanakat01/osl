@@ -29,6 +29,9 @@ pass_count = 0;
 bool osl::ntesuki::NtesukiRecord::
 max_for_split = false;
 
+bool osl::ntesuki::NtesukiRecord::
+use_rzone_move_generation= false;
+
 unsigned int osl::ntesuki::NtesukiRecord::
 split_count = 0;
 
@@ -51,7 +54,8 @@ NtesukiRecord(signed short distance,
      already_set_up(false),
      final(false), is_split(false),
      do_oracle_attack(true),
-     do_oracle_aunt(true)
+     do_oracle_aunt(true),
+     rzone_move_generation(use_rzone_move_generation)
 {
   std::fill(values_black.begin(), values_black.end(), ProofDisproof(1, 1));
   std::fill(values_white.begin(), values_white.end(), ProofDisproof(1, 1));

@@ -142,7 +142,7 @@ attackForDisproof(NtesukiRecord* record,
   /* 攻め手の生成
    */
   NtesukiMoveList moves;
-  record->generateMoves<P>(moves, 0, true);
+  record->generateMoves<P>(moves, pass_left, false);
 
   /* 攻める手の実行
    */
@@ -152,6 +152,7 @@ attackForDisproof(NtesukiRecord* record,
        move_it != moves.end(); move_it++)
   {
     NtesukiMove& move = *move_it;
+
     if (move.isPass()) continue;
     if (move.isCheckmateFail<attacker>(pass_left)) continue;
     if (!move.isCheck() && 0 == pass_left) continue;

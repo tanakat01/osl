@@ -58,6 +58,7 @@ namespace osl
       static bool use_dominance;
       static int pass_count;
       static bool max_for_split;
+      static bool use_rzone_move_generation;
 
       static NumEffectState *state;
       static NtesukiMoveGenerator *mg;
@@ -491,7 +492,6 @@ namespace osl
 	  addNewParent(p);
 	}
       }
-      
 
     private:
       typedef CArray<NtesukiResult, SIZE> values_t;
@@ -525,6 +525,9 @@ namespace osl
        */
       bool do_oracle_aunt;
 
+      /* OR 節点で，rzone を使用した手生成をする */
+      bool rzone_move_generation;
+
     private:
       flags_t read_interpose;/* 受け方でのみ使われる */
       flags_t read_check_defense;/* 受け方でのみ使われる */
@@ -533,7 +536,6 @@ namespace osl
       flags_t propagated_oracle_black, propagated_oracle_white;
       flags_t use_old_black, use_old_white;
       rzones_t rzone_black, rzone_white;
-
       
       NtesukiRecord();
 
@@ -681,6 +683,7 @@ namespace osl
 	  return loop_path_list_white;
       }
 
+    public:
       template <osl::Player P> rzones_t& rzone()
       {
 	if (P == BLACK)
@@ -688,7 +691,7 @@ namespace osl
 	else
 	  return rzone_white;
       }
-
+    private:
       template <Player P> void
       setFinal(int i,
 	       const NtesukiResult& r,
