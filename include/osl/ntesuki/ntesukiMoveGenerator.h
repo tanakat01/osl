@@ -8,10 +8,7 @@
 
 namespace osl {
   namespace ntesuki {
-    /* ----------------------------------------------------------------------
-     * Super classes
-     * ----------------------------------------------------------------------
-     */
+    class NtesukiRecord;
     /**
      * ntesuki で使う move generator の base class.
      * - 基本的には全ての手を生成.
@@ -37,6 +34,28 @@ namespace osl {
 	else
 	  generate<WHITE>(state, moves);
       }
+
+      template <Player T>
+      void generateWithRzone(const NumEffectState& state,
+			     NtesukiRecord *record,
+			     int pass_left,
+			     NtesukiMoveList& moves);
+      void generateWithRzoneSlow(const Player T,
+				 const NumEffectState& state,
+				 NtesukiRecord *record,
+				 int pass_left,
+				 NtesukiMoveList& moves)
+      {
+	if (T == BLACK)
+	  generateWithRzone<BLACK>(state, record, pass_left, moves);
+	else
+	  generateWithRzone<WHITE>(state, record, pass_left, moves);
+      }
+
+    private:
+      template <Player T>
+      void setOrder(const NumEffectState& state,
+		    NtesukiMoveList& moves);
 
     };
 

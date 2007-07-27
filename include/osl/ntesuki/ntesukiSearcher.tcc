@@ -432,7 +432,6 @@ attack(NtesukiRecord* record,
       RETURN (result_cur);
     }
     else if (result_cur.isCheckmateFail() && pass_left == 0)
-	     //|| result_cur == ProofDisproof::NoEscape())
     {
       RETURN (result_cur);
     }
@@ -530,7 +529,9 @@ attackWithOrder(NtesukiRecord* record,
   ++node_count;
 
   const Player A = T;
+#ifndef NDEBUG
   const Player D = PlayerTraits<T>::opponent;
+#endif
   ntesuki_assert(T == state.getTurn());
   ntesuki_assert(!EffectUtil::isKingInCheck(D, state));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
@@ -554,7 +555,7 @@ attackWithOrder(NtesukiRecord* record,
   /* 手の生成
    */
   TRY_DFPN;
-  record->generateMoves<T>(moves, pass_left, true);
+  record->generateMoves<T>(moves, pass_left, false);
   CATCH_DFPN;
 
   /* collect statistic information */
@@ -568,8 +569,37 @@ attackWithOrder(NtesukiRecord* record,
   /* 攻め手がなくなる→失敗 */
   if (moves.empty())
   {
+    if (pass_left != 0 &&
+	record->rzone_move_generation)
+    {	
+      /* まだ未生成の手がある */
+      NtesukiResult r = record->getValueWithPath<A>(pass_left - 1, path);
+      
+      if (r.isCheckmateFail())
+      {
+	/* rzone はこれ以上は拡大しない */
+	record->rzone_move_generation = false;
+	TRY_DFPN;
+	record->setResult<A>(pass_left, ProofDisproof(1,1),
+			     NtesukiMove::INVALID(), false);
+	CATCH_DFPN;
+      }
+      else
+      {
+	/* rzone が増えるまで，より低い order での探索を優先させる */
+	TRY_DFPN;
+	record->setResult<A>(pass_left, ProofDisproof(r.proof() + 2,
+						      r.disproof() + 2),
+			     NtesukiMove::INVALID(), false);
+	CATCH_DFPN;
+      }
+      return;
+    }
     TRY_DFPN;
-    record->setResult<D>(0, ProofDisproof::NoEscape(),
+    /* 双玉問題なら D の NoEscape だが，
+     * 片玉問題で，全合法手を生成しない場合(pass_left==0 の場合など)では
+     * ただの NoCheckmate */
+    record->setResult<A>(pass_left, ProofDisproof::NoCheckmate(),
 			 NtesukiMove::INVALID(), false);
     CATCH_DFPN;
     return;
@@ -601,7 +631,35 @@ attackWithOrder(NtesukiRecord* record,
 			  pass_left);
     if (best_move == NULL)
     {
-      ntesuki_assert(record->getValueWithPath<A>(pass_left, path).disproof() == 0);
+      if (pass_left != 0 &&
+	  record->rzone_move_generation)
+      {	
+	/* まだ未生成の手がある */
+	NtesukiResult r = record->getValueWithPath<A>(pass_left - 1, path);
+	
+	if (r.isCheckmateFail())
+	{
+	  /* rzone はこれ以上は拡大しない */
+	  record->rzone_move_generation = false;
+	  TRY_DFPN;
+	  record->setResult<A>(pass_left, ProofDisproof(1,1),
+			       NtesukiMove::INVALID(), false);
+	  CATCH_DFPN;
+	}
+	else
+	{
+	  /* rzone が増えるまで，より低い order での探索を優先させる */
+	  TRY_DFPN;
+	  record->setResult<A>(pass_left, ProofDisproof(r.proof() + 2,
+							r.disproof() + 2),
+			       NtesukiMove::INVALID(), false);
+	  CATCH_DFPN;
+	}
+      }
+      else
+      {
+	ntesuki_assert(record->getValueWithPath<A>(pass_left, path).disproof() == 0);
+      }
       return;
     }
     else if (best_move->isCheckmateSuccess<A>(pass_left))
@@ -757,11 +815,6 @@ selectMoveAttack(NtesukiRecord* record,
   {
     NtesukiMove& move = *move_it;
     pawn_checkmate |= move.isPawnDropCheckmate();
-    
-    if (move.isCheckmateFail<A>(pass_left))
-    {
-      continue;
-    }
 
     if (move.isPass())
     {
@@ -769,6 +822,11 @@ selectMoveAttack(NtesukiRecord* record,
     }
     
     if (!move.isCheck() && 0 == pass_left)
+    {
+      continue;
+    }
+
+    if (move.isCheckmateFail<A>(pass_left))
     {
       continue;
     }
@@ -883,6 +941,7 @@ selectMoveAttack(NtesukiRecord* record,
     /* Proof Disproof の調整はここで */
     if (!move.isCheck())
     {
+      ntesuki_assert(pass_left > 0);
       proof += tsumero_cost;
       disproof += tsumero_cost;
     }
@@ -935,13 +994,13 @@ selectMoveAttack(NtesukiRecord* record,
       }
     }
 
-    if (!record->readNonAttack(pass_left) &&
-	pass_left != 0)
+    if (!record->readNonAttack(pass_left))
     {
       if (!read_attack_only)
       {
 	record->setReadNonAttack(pass_left);
-	if (ptt_non_attack)
+	if (ptt_non_attack &&
+	    pass_left != 0)
 	{
 	  TRY_DFPN;
 	  handleNonAttack<T>(record, pass_left);
@@ -964,6 +1023,13 @@ selectMoveAttack(NtesukiRecord* record,
 
     ntesuki_assert(best_proof == ProofDisproof::BigProofNumber);
 
+    if (pass_left != 0 &&
+	record->rzone_move_generation)
+    {
+      /* まだ未生成の手がある */
+      return NULL;
+    }
+    /* 本当に disproof されてしまった */
     if (pawn_checkmate)/* 打歩詰めがあった */
     {
       if (delay_nopromote) assert(read_nopromote);
@@ -1215,7 +1281,7 @@ defenseWithPlayer(NtesukiRecord* record,
   NtesukiMoveList moves;
 
   TRY_DFPN;
-  record->generateMoves<T>(moves, 0, true);
+  record->generateMoves<T>(moves, pass_left, true);
   CATCH_DFPN;
 
   if (moves.empty())

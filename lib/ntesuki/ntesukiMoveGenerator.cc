@@ -1,10 +1,12 @@
 /* ntesukiMoveGenerator.cc
  */
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
+#include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/state/numEffectState.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_generator/escape_.h"
+#include "osl/move_generator/addEffect_.h"
 #include "osl/move_classifier/canAttackInNMoves.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/safeMove.h"
@@ -17,6 +19,15 @@
 # include "osl/move_generator/escape_.tcc"
 # include "osl/move_generator/capture_.tcc"
 #endif
+
+#include "osl/move_action/store.h"
+
+namespace osl
+{
+  namespace ntesuki
+  {
+  }
+}
 
 /*
  * n 手すき探索で用いる move generator.
@@ -62,6 +73,34 @@ namespace osl
 #endif
     }
 
+    template <Player P>
+    struct CaptureHelper
+    {
+      CaptureHelper(const NumEffectState& state,
+                    move_action::Store& action)
+        : state(state), action(action)
+      {
+      }
+
+      void operator()(Piece p)
+      {
+        move_generator::Capture<P>::generate(state, p.position(), action);
+      }
+    private:
+      const NumEffectState& state;
+      move_action::Store& action;
+    };
+
+    template <Player P, Ptype T>
+    static
+    void
+    capture(const NumEffectState& state, move_action::Store action)
+    {
+      CaptureHelper<P> captureHelper(state, action);
+      state.forEachOnBoard<PlayerTraits<P>::opponent, T, CaptureHelper<P> >(captureHelper);
+    }
+
+
     /* NtesukiMoveGenerator
      */
     NtesukiMoveGenerator::NtesukiMoveGenerator(bool verbose)
@@ -98,11 +137,134 @@ namespace osl
       }
 
     }
-    /* 次の手を攻撃の手として記録しておく
-     *  - 王に迫る可能性のある手(25近傍に利きをつける手)
-     *  - 角道・飛車道を空ける手 (CHECK)
-     *  - 取る手
-     */
+    template <Player T>
+    void NtesukiMoveGenerator::
+    generateWithRzone(const NumEffectState& state,
+		      NtesukiRecord *record,
+		      int pass_left,
+		      NtesukiMoveList& moves)
+    {
+      /* 攻め方の手番で， rzone を使っての手生成. */
+      ntesuki_assert(record->turn() == T);
+      const Player O = PlayerTraits<T>::opponent;
+
+      const Position targetKing
+	= state.getKingPosition<O>();
+      if (EffectUtil::isKingInCheck(T, state))
+      {
+	/* 自玉に王手がかかっている場合は，全合法手を生成 */
+	MoveVector move_candidates;
+	GenerateEscapeKing::generate(state, move_candidates);
+	moves = NtesukiMoveList(state, move_candidates);
+
+	setOrder<T>(state, moves);
+      }
+      else if (pass_left == 0)
+      {
+	/* 詰み探索の場合には，王手のみ生成 */
+	MoveVector move_candidates;
+	move_action::Store store(move_candidates);
+	move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
+	  store_safe(state, store);
+	move_generator::AddEffect<T, true>::generate(state,
+						     targetKing,
+						     store_safe);
+	moves = NtesukiMoveList(state, move_candidates);
+
+	for (NtesukiMoveList::iterator move_it = moves.begin();
+	     move_it != moves.end(); move_it++)
+	{
+	  /* 大駒のただ捨ては遅らせる */
+	  const Move m = move_it->getMove();
+	  const Position to = m.to();
+	  const Piece atTo = state.getPieceOnBoard(to);
+	  if (isMajor(m.ptype()) &&
+	      state.countEffect2(O, to) == 1)
+	  {
+	    move_it->setOrder(1);
+	  }
+	  else
+	  {
+	    move_it->setOrder(0);
+	  }
+	}
+
+	moves.push_front(NtesukiMove(Move::PASS(T)));
+	moves.front().setOrder(0);
+      }
+      else if (!record->rzone_move_generation)
+      {
+	return generate<T>(state, moves);
+      }
+      else
+      {
+	int rzone_order = pass_left - 1;
+	Rzone rzone_cur = record->rzone<T>()[rzone_order];
+	ntesuki_assert(rzone_cur.any());
+	
+	/* 取る手を生成 */
+	MoveVector captures;
+	move_action::Store store(captures);
+	
+	capture<T, ROOK>(state, store);
+	capture<T, BISHOP>(state, store);
+	capture<T, GOLD>(state, store);
+	capture<T, SILVER>(state, store);
+	capture<T, KNIGHT>(state, store);
+	capture<T, LANCE>(state, store);
+	
+	for (size_t i = 0; i < captures.size(); ++i)
+	{
+	  const Move m = captures[i];
+	  if (move_classifier::SafeMove<T>::isMember(state,
+						     m.ptype(),
+						     m.from(),
+						     m.to()))
+	  {
+	    moves.add(m);
+	  }
+	}
+	
+	/* 玉が逃げそうな位置に利きをつける手を生成 */
+	MoveVector king_blocks;
+	move_action::Store store2(king_blocks);
+	move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
+	  store_safe(state, store2);
+	for (int x = 1; x <=9; ++x)
+	{
+	  for (int y = 1; y <=9; ++y)
+	  {
+	    const Position pos(x,y);
+	    if (rzone_cur.test(pos))
+	    {
+#if 1
+	      move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
+#else
+	      if (pos == targetKing)
+	      {
+		move_generator::AddEffect<T, true>::generate(state, pos, store_safe);
+	      }
+	      else
+	      {
+		move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
+	      }
+#endif
+	    }
+	  }
+	}
+	for (size_t i = 0; i < king_blocks.size(); ++i)
+	{
+	  const Move m = king_blocks[i];
+	  moves.add(m);
+	}
+
+	setOrder<T>(state, moves);
+	moves.push_front(NtesukiMove(Move::PASS(T)));
+	moves.front().setOrder(0);
+      }
+    }
+
+
     template <Player T>
     void NtesukiMoveGenerator::
     generate(const NumEffectState& state,
@@ -112,6 +274,20 @@ namespace osl
       generate_all_moves<T>(state, all_moves);
       moves = NtesukiMoveList(state, all_moves);
 
+      setOrder<T>(state, moves);
+
+      if (!EffectUtil::isKingInCheck(T, state))
+      {
+	moves.push_front(NtesukiMove(Move::PASS(T)));
+	moves.front().setOrder(0);
+      }
+    }//generate
+
+    template <Player T>
+    void NtesukiMoveGenerator::
+    setOrder(const NumEffectState& state,
+	     NtesukiMoveList& moves)
+    {
       const Position opKingPosition =
 	state.getKingPosition (alt(state.getTurn ()));
 
@@ -166,18 +342,21 @@ namespace osl
 	  move_it->setOrder(3);
 	}
       }
-
-      if (!EffectUtil::isKingInCheck(T, state))
-      {
-	moves.push_front(NtesukiMove(Move::PASS(T)));
-	moves.front().setOrder(0);
-      }
-    }//generate
+    }
 
     template void NtesukiMoveGenerator::generate<BLACK>(const NumEffectState& state,
 							NtesukiMoveList& moves);
     template void NtesukiMoveGenerator::generate<WHITE>(const NumEffectState& state,
 							NtesukiMoveList& moves);
+
+    template void NtesukiMoveGenerator::generateWithRzone<BLACK>(const NumEffectState& state,
+								 NtesukiRecord* record,
+								 int pass_left,
+								 NtesukiMoveList& moves);
+    template void NtesukiMoveGenerator::generateWithRzone<WHITE>(const NumEffectState& state,
+								 NtesukiRecord* record,
+								 int pass_left,
+								 NtesukiMoveList& moves);
 
   }//ntesuki
 }//osl

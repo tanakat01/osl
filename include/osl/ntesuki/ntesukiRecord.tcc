@@ -144,7 +144,9 @@ osl::ntesuki::NtesukiRecord::
 setUpNode()
 {
   ntesuki_assert(state->getTurn() == turn());
+#ifndef NDEBUG
   const Player O = PlayerTraits<T>::opponent;
+#endif
   const bool under_attack = EffectUtil::isKingInCheck(T, *state);
 
   ntesuki_assert(!EffectUtil::isKingInCheck(O, *state));
@@ -304,7 +306,14 @@ generateMoves(NtesukiMoveList& move_list,
 {
   const Player O = PlayerTraits<P>::opponent;
 
-  mg->generateSlow(P, *state, move_list);
+  if (all_moves)
+  {
+    mg->generateSlow(P, *state, move_list);
+  }
+  else
+  {
+    mg->generateWithRzoneSlow(P, *state, this, pass_left, move_list);
+  }
   const Ptype cheapest = getCheapestDrop(P, *state);
   const Ptype secondCheapest = getSecondCheapestDrop(P, *state, cheapest);
 
@@ -499,9 +508,7 @@ setProofPieces(int pass_left,
      */
     proof_pieces = calcProofPiecesAnd<P>(pass_left);
   }
-
-  const PieceStand& my_stand = piece_stand<P>();
-  ntesuki_assert(my_stand.hasMoreThan<BLACK>(proof_pieces));
+  ntesuki_assert(piece_stand<P>().template hasMoreThan<BLACK>(proof_pieces));
 
   for (unsigned int j = pass_left; j < SIZE; j++)
   {
@@ -607,8 +614,9 @@ setDisproofPieces(int pass_left,
     }
   }
 
-  const PieceStand& my_stand = piece_stand<O>();
-  ntesuki_assert(my_stand.isSuperiorOrEqualTo(disproof_pieces))
+#ifndef NDEBUG
+  ntesuki_assert(piece_stand<O>().isSuperiorOrEqualTo(disproof_pieces))
+#endif
   setPDPieces<P>(pass_left, disproof_pieces);
 }
 
