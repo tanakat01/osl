@@ -83,6 +83,8 @@ namespace osl
       // ACCESSORS
       /** return X^tX * p */
       void prod(const double *p, double *out) const;
+      /** return X^t D X * p, where D is a diagonal matrix */
+      void prodDiag(const double *d, const double *p, double *out) const;
       /** return X * q */
       void prodRaw(const double *q, double *out) const;
       unsigned int dim() const;
@@ -100,6 +102,10 @@ namespace osl
 		      const unsigned int *non_zero_indices, 
 		      const double *non_zero_values,
 		      const double *p, double *out) const;
+      void addProductDiag(unsigned int non_zeros,
+			  const unsigned int *non_zero_indices, 
+			  const double *non_zero_values,
+			  const double d, const double *p, double *out) const;
     public:
       /**
        * @param xty is b such that Ax=b to solve x
@@ -107,6 +113,7 @@ namespace osl
        * @return #instances
        */
       virtual unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
+      virtual unsigned int computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_inv) const;
     };    
 
     /**
