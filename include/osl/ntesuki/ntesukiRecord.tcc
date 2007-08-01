@@ -372,6 +372,41 @@ generateMoves(NtesukiMoveList& move_list,
       }
     }
 
+    /* 無駄な遠い利き */
+    if (delay_lame_long &&
+	from.isPieceStand() &&
+	(isMajor(ptype) || ptype == LANCE) &&
+	(! state->hasMultipleEffectBy(P, to)))
+    {
+      const Position opKingPosition = state->template getKingPosition<O>();
+      const Position myKingPosition = state->template getKingPosition<P>();
+      bool close_to_king = false;
+      if (opKingPosition.isOnBoard())
+      {
+	int distance = (opKingPosition.x() - to.x()) * (opKingPosition.x() - to.x()) +
+	  (opKingPosition.y() - to.y()) * (opKingPosition.y() - to.y());
+	if (distance < 19)
+	{
+	  close_to_king = true;
+	}
+      }
+      if (myKingPosition.isOnBoard())
+      {
+	int distance = (myKingPosition.x() - to.x()) * (myKingPosition.x() - to.x()) +
+	  (myKingPosition.y() - to.y()) * (myKingPosition.y() - to.y());
+	if (distance < 19)
+	{
+	  close_to_king = true;
+	}
+      }
+
+      if (!close_to_king)
+      {
+	move_it->setLameLong();
+	ntesuki_assert(move_it->isLameLong());
+      }
+    }
+
     /* 不成を記録 */
     if (from.isOnBoard() &&
 	PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))

@@ -32,6 +32,12 @@ max_for_split = false;
 bool osl::ntesuki::NtesukiRecord::
 use_rzone_move_generation= false;
 
+bool osl::ntesuki::NtesukiRecord::
+delay_lame_long = false;
+
+bool osl::ntesuki::NtesukiRecord::
+use_9rzone = false;
+
 unsigned int osl::ntesuki::NtesukiRecord::
 split_count = 0;
 

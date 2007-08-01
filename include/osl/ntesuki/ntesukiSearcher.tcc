@@ -840,7 +840,9 @@ selectMoveAttack(NtesukiRecord* record,
 
     if (delay_non_attack &&
 	!record->readNonAttack(pass_left) &&
-	(move.getOrder() > pass_left))
+	((move.getOrder() > pass_left) ||
+	 move.isLameLong())
+	)
     {
       continue;
     }
@@ -1691,7 +1693,8 @@ selectMoveDefense(NtesukiRecord* record,
     }
 
     if (delay_interpose &&
-	move.isInterpose() &&
+	(move.isInterpose() ||
+	 move.isLameLong()) &&
 	!read_interpose)
     {
       continue;

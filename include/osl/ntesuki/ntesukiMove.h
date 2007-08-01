@@ -39,6 +39,7 @@ namespace osl
 	/* 2^8 */
 	BY_SIMULATION = 256,		/** Value of the node after this move determined by simulation */
 	/* 2^9 */
+	LAME_LONG = 512,
 	/* 2^10 */
 	/* 2^11 */
 	/* 2^12 */
@@ -103,6 +104,10 @@ namespace osl
       /* interpose */
       void setInterpose();
       bool isInterpose() const;
+
+      /* long move with no specific meaning */
+      void setLameLong();
+      bool isLameLong() const;
 
       /* by simulation */
       void setBySimulation();
