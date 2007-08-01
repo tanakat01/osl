@@ -113,6 +113,19 @@ isInterpose() const
 }
 
 void osl::ntesuki::NtesukiMove::
+setLameLong()
+{
+  ntesuki_assert(!(flags & LAME_LONG));
+  flags |= LAME_LONG;
+}
+
+bool osl::ntesuki::NtesukiMove::
+isLameLong() const
+{
+  return flags & LAME_LONG;
+}
+
+void osl::ntesuki::NtesukiMove::
 setToOld()
 {
   flags |= TO_OLDER_CHILD;
@@ -274,7 +287,7 @@ osl::ntesuki::NtesukiMove::FlagsStr[] =
     /* 2^8 */
     "BY_SIMULATION", 
     /* 2^9 */
-    "(BUG)", 
+    "LAME_LONG", 
     /* 2^10 */
     "(BUG)", 
     /* 2^11 */

@@ -3,7 +3,7 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "osl/ntesuki/ntesukiRecord.h"
 #include "osl/state/numEffectState.h"
-#include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/neighboring8Effect.h"
 #include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/addEffect_.h"
@@ -178,7 +178,8 @@ namespace osl
 	  const Move m = move_it->getMove();
 	  const Position to = m.to();
 	  const Piece atTo = state.getPieceOnBoard(to);
-	  if (isMajor(m.ptype()) &&
+	  if (m.isDrop() &&
+	      isMajor(m.ptype()) &&
 	      state.countEffect2(O, to) == 1)
 	  {
 	    move_it->setOrder(1);
@@ -226,36 +227,48 @@ namespace osl
 	}
 	
 	/* 玉が逃げそうな位置に利きをつける手を生成 */
-	MoveVector king_blocks;
-	move_action::Store store2(king_blocks);
-	move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
-	  store_safe(state, store2);
 	for (int x = 1; x <=9; ++x)
 	{
 	  for (int y = 1; y <=9; ++y)
 	  {
+	    bool close_to_target = false;
 	    const Position pos(x,y);
-	    if (rzone_cur.test(pos))
+	    if (NtesukiRecord::use_9rzone == true)
 	    {
-#if 1
+	      for (int dx = -1; dx <=1; dx++)
+	      {
+		for (int dy = -1; dy <=1; dy++)
+		{
+		  int xx = x + dx;
+		  int yy = y + dy;
+		  if (xx > 0 && xx < 10 && yy > 0 && yy < 10)
+		  {
+		    ntesuki_assert(xx >= 1 && xx <= 9);
+		    ntesuki_assert(yy >= 1 && yy <= 9);
+		    const Position pos2(xx,yy);
+		    close_to_target |= rzone_cur.test(pos2);
+		  }
+		}
+	      }
+	    }
+	    else
+	    {
+	      close_to_target = rzone_cur.test(pos);
+	    }
+	    if (close_to_target)
+	    {
+	      MoveVector king_blocks;
+	      move_action::Store store2(king_blocks);
+	      move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
+		store_safe(state, store2);
 	      move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
-#else
-	      if (pos == targetKing)
+	      for (size_t i = 0; i < king_blocks.size(); ++i)
 	      {
-		move_generator::AddEffect<T, true>::generate(state, pos, store_safe);
+		const Move m = king_blocks[i];
+		moves.add(m);
 	      }
-	      else
-	      {
-		move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
-	      }
-#endif
 	    }
 	  }
-	}
-	for (size_t i = 0; i < king_blocks.size(); ++i)
-	{
-	  const Move m = king_blocks[i];
-	  moves.add(m);
 	}
 
 	setOrder<T>(state, moves);
@@ -310,7 +323,7 @@ namespace osl
 	  move_it->setOrder(0);
 	}
 	/* order == 1 : 王の近傍への利き, 大駒の道, 小駒以外を取る */
-	else if (Neighboring8Direct::hasEffect(state, m.ptypeO(), to,
+	else if (Neighboring8Effect::hasEffect(state, m.ptypeO(), to,
 					       opKingPosition))
 	{
 	  move_it->setOrder(1);

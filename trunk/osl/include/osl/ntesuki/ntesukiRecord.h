@@ -59,6 +59,8 @@ namespace osl
       static int pass_count;
       static bool max_for_split;
       static bool use_rzone_move_generation;
+      static bool delay_lame_long;
+      static bool use_9rzone;
 
       static NumEffectState *state;
       static NtesukiMoveGenerator *mg;
