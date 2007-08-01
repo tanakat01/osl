@@ -140,7 +140,8 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
-	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o
+	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o \
+	neighboring8Effect.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
