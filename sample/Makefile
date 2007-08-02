@@ -48,7 +48,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) 
-SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc \
+SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc sort.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
