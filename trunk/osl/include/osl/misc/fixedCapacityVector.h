@@ -126,6 +126,11 @@ namespace osl
       return isMember(e, begin(), end());
     }
   };
+    template <typename T, size_t C> inline
+    bool operator==(const FixedCapacityVector<T,C>& l, const FixedCapacityVector<T,C>& r) 
+    {
+      return l.size() == r.size() && std::equal(l.begin(), l.end(), r.begin());
+    }
   } // namespace misc
   using misc::FixedCapacityVector;
 } // namespace osl
