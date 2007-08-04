@@ -80,7 +80,7 @@ osl::stat::
 IterativeLinearSolver::IterativeLinearSolver(const MatrixMultiplier& A, const Preconditioner *M,
 					     size_t max_iteration,
 					     double tolerance)
-  : m_A(&A), m_M(M), m_dim(A.dim()), m_max_iteration(std::max(max_iteration, m_dim)),
+  : m_A(&A), m_M(M), m_dim(A.dim()), m_max_iteration(max_iteration),
     m_tolerance(tolerance)
 {
 }
@@ -227,6 +227,8 @@ CG(const Matrix &A, Vector &x, const Vector &b,
   for (int i = 1; i <= max_iter; i++) {
     if (verbose)
       std::cerr << "(" << i << ") " << resid << "\n";
+    if (std::isnan(resid))
+      return 2;
     M.solve(r, z);
     rho = dot(r, z);
     
