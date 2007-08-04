@@ -9,8 +9,9 @@
 // CREATORS
 osl::stat::
 SparseRegressionMultiplier::SparseRegressionMultiplier(unsigned int dimA,
-						       double lambda)
-  : m_dimA(dimA), m_lambda(lambda)
+						       double lambda,
+						       unsigned int lambda_start)
+  : m_dimA(dimA), m_lambda(lambda), m_lambda_start(lambda_start)
 {
 }
 
@@ -31,9 +32,10 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
 {
   newIteration();
   if (m_lambda) {
-    for (size_t i=0; i<m_dimA; ++i) {
+    for (size_t i=0; i<m_lambda_start; ++i)
+      out[i] = 0;
+    for (size_t i=m_lambda_start; i<m_dimA; ++i)
       out[i] = m_lambda * x[i];
-    }
   }
   else {
     std::fill(&out[0], &out[m_dimA], 0.0);

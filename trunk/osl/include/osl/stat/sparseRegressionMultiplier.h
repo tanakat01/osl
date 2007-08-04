@@ -72,9 +72,10 @@ namespace osl
       unsigned int m_dimA;
       /** regularization term */
       double m_lambda;
+      unsigned int m_lambda_start;
     public:
       // CREATORS
-      explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0);
+      explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0, unsigned int lambda_start=0);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
     protected:
