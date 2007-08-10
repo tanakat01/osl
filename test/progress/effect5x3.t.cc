@@ -9,10 +9,12 @@ class ProgressEffect5x3Test : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(ProgressEffect5x3Test);
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testConsistent();
+  void testConsistentUpdate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
@@ -23,6 +25,11 @@ using namespace osl::progress;
 void ProgressEffect5x3Test::testConsistent()
 {
   consistencyTest<Effect5x3>();
+}
+
+void ProgressEffect5x3Test::testConsistentUpdate()
+{
+  consistencyTestUpdate<Effect5x3>();
 }
 
 
