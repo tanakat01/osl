@@ -86,6 +86,8 @@ namespace osl
       void doCaptureMove(const NumEffectState& state,
 			 Position from, Position to, 
 			 Piece victim,int promote_mask);
+      // 
+      void update(const NumEffectState& new_state, Move last_move);
     };
   } // namespace progress
 } // namespace osl
