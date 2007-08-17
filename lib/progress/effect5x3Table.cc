@@ -106,13 +106,13 @@ namespace osl
 
 void osl::progress::Effect5x3Table::setupOnStand()
 {
-  onStand[PAWN]=1;
-  onStand[LANCE]=4;
-  onStand[KNIGHT]=8;
-  onStand[SILVER]=8;
-  onStand[GOLD]=8;
-  onStand[BISHOP]=12;
-  onStand[ROOK]=12;
+  onStand[PAWN]  =StandPAWN;
+  onStand[LANCE] =StandLANCE;
+  onStand[KNIGHT]=StandKNIGHT;
+  onStand[SILVER]=StandSILVER;
+  onStand[GOLD]  =StandGOLD;
+  onStand[BISHOP]=StandBISHOP;
+  onStand[ROOK]  =StandROOK;
   for(int i=PTYPE_PIECE_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
     if(unpromote(ptype)!=ptype)

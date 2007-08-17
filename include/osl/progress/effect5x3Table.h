@@ -37,6 +37,16 @@ namespace osl
      */
     class Effect5x3Table
     {
+    public:
+      enum {
+	StandPAWN=1,
+	StandLANCE=4,
+	StandKNIGHT=8,
+	StandSILVER=8,
+	StandGOLD=8,
+	StandBISHOP=12,
+	StandROOK=12,
+      };
     private:
       CArray<unsigned int,PTYPE_SIZE> onStand;
       CArray2d<unsigned int,PTYPEO_SIZE,Offset32::SIZE> shortEffect;
