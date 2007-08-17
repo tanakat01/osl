@@ -25,6 +25,14 @@ namespace osl
      */
     struct Effect5x3
     {
+    private:
+      static void updateStand(int& old_stand, Move last_move);
+      static int makeProgressAll(Player defense, const NumEffectState& state,
+				 Position king);
+      static int makeProgressArea(Player attack, const NumEffectState& state,
+				  Position king);
+    public:
+      static int makeProgressStand(Player attack, const NumEffectState& state);
       /**
        * 王の位置を指定したprogressの計算.
        * @param defense - こちらの玉に注目したprogress
@@ -33,10 +41,8 @@ namespace osl
        * 一般には，盤面から玉の位置は特定できるが，差分計算の途中では
        * 一致しないとして呼び出すことがある．
        */
-      static int makeProgress(Player defense, const NumEffectState& state,
-			      Position king);
       static int makeProgress(Player defense, const NumEffectState& state){
-	return makeProgress(defense,state,state.getKingPosition(defense));
+	return makeProgressAll(defense,state,state.getKingPosition(defense));
       }
       static int makeProgress(const NumEffectState& state)
       {
@@ -62,12 +68,14 @@ namespace osl
 	return Progress16(std::min(rank, 15));
       }
     private:
-      CArray<int,2> progresses;
+      CArray<int,2> progresses, stand_progresses;
     public:
       explicit Effect5x3(const NumEffectState& state) 
       {
 	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
 	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
+	stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
+	stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
       }
       void changeTurn() {}
       int progress(Player p) const { return progresses[playerToIndex(p)]; }
