@@ -196,6 +196,24 @@ namespace osl
       const NtesukiResult getValueOfTurn(int i) const;
       const NtesukiResult valueBeforeFinal() const;
 
+      /* 勝ちか調べる.
+       * 勝ちだったら pass_left を，
+       * それ以外だったら SIZE を返す.
+       */
+      int isWin(const Player attacker) const
+      {
+	int o = 0;
+	for (; o < (int)SIZE; o++)
+	{
+	  if (getValueSlow(attacker, o).isCheckmateSuccess())
+	  {
+	    break;
+	  }
+	}
+	return o;
+      }
+      
+
       /**
        * 登録されてる最善手を返す.
        */
