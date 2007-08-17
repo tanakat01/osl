@@ -98,11 +98,11 @@ namespace osl
 	/**
 	 * テーブルに登録された各 record を F で処理する.
 	 */
-	template <class F> void forEachRecord();
+	template <class F> void forEachRecord(F& f);
 	template <class F> void forEachRecordFrom(F&,
 						  NumEffectState&,
 						  NtesukiRecord *);
-	template <class F> void forEachRecordFromRoot();
+	template <class F> void forEachRecordFromRoot(F& f);
 
 	/**
 	 * Collect garbage, until the size of the table reduces to
@@ -281,17 +281,17 @@ namespace osl
       /**
        * テーブルに登録された各 record を F で処理する.
        */
-      template <class F> void forEachRecord()
+      template <class F> void forEachRecord(F& f)
       {
-	table->forEachRecord<F>();
+	table->forEachRecord<F>(f);
       }
 
       /**
        * テーブルを root node から順番に調べる.
        */
-      template <class F> void forEachRecordFromRoot()
+      template <class F> void forEachRecordFromRoot(F& f)
       {
-	table->forEachRecordFromRoot<F>();
+	table->forEachRecordFromRoot<F>(f);
       }
 
       /**
