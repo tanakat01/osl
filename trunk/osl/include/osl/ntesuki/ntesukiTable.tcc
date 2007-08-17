@@ -11,14 +11,13 @@ using namespace osl::ntesuki;
 template <class F>
 void
 osl::ntesuki::NtesukiTable::Table::
-forEachRecord()
+forEachRecord(F& func)
 {
   for (iterator it = begin(); it != end(); ++it)
   {
     for (NtesukiRecord::RecordList::iterator p = it->second.begin();
 	 p != it->second.end(); ++p)
     {
-      F func;
       NtesukiRecord *r = &(*p);
       func(r);
     }
@@ -76,7 +75,7 @@ forEachRecordFrom(F& func,
 template <class F>
 void
 osl::ntesuki::NtesukiTable::Table::
-forEachRecordFromRoot()
+forEachRecordFromRoot(F& func)
 {
   if (rootState.get() == NULL)
   {
@@ -84,7 +83,6 @@ forEachRecordFromRoot()
   }
 
   NumEffectState state(*rootState);
-  F func(state, *this, root);
   forEachRecordFrom<F>(func, state, root);
 }
 // ;;; Local Variables:
