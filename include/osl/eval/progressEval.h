@@ -164,6 +164,8 @@ namespace osl
       }
       void update(const NumEffectState& new_state, Move last_move)
       {
+	if (last_move.isPass())
+	  return;
 	opening_eval.update(new_state, last_move);
 	endgame_eval.update(new_state, last_move);
 	current_progress.update(new_state, last_move);
