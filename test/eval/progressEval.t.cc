@@ -13,6 +13,7 @@ class ProgressEvalTest : public CppUnit::TestFixture
   // 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testBeginning);
   CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
   // 
   CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST_SUITE_END();
@@ -20,6 +21,7 @@ public:
   void testLoad();
   void testBeginning();
   void testConsistent();
+  void testConsistentUpdate();
   void testInitial();
 };
 
@@ -78,6 +80,10 @@ void ProgressEvalTest::testConsistent()
   consistencyTest<ProgressEval>();
 }
 
+void ProgressEvalTest::testConsistentUpdate()
+{
+  consistencyTestUpdate<ProgressEval>();
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
