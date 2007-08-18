@@ -3,7 +3,6 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/effect5x3Table.h"
 #include "osl/pieceStand.h"
-#include <iostream>
 
 int osl::progress::
 Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
