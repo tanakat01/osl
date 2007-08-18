@@ -1,4 +1,4 @@
-/* effect5x3.cc
+/* effect5x3d.cc
  */
 #include "osl/progress/effect5x3d.h"
 #include "osl/progress/effect5x3Table.h"
@@ -315,6 +315,13 @@ Effect5x3d::doCaptureMove(const NumEffectState& state,
   pieceMask.set(state.getPieceAt(to).number());
   mask_t removeMask=pieceMask.getMask(PtypeFuns<ROOK>::indexNum);
   progresses[playerToIndex(pl1)]-=blockingEffect(state,pl1,from,kp1,removeMask);
+}
+
+void osl::progress::
+Effect5x3d::update(const NumEffectState& new_state, Move last_move)
+{
+  progresses[playerToIndex(BLACK)]=makeProgress(BLACK,new_state,new_state.getKingPosition<BLACK>());
+  progresses[playerToIndex(WHITE)]=makeProgress(WHITE,new_state,new_state.getKingPosition<WHITE>());
 }
 
 /* ------------------------------------------------------------------------- */

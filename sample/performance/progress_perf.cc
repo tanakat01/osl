@@ -1,6 +1,7 @@
 /* progress_perf.cc
  */
 #include "osl/progress/effect5x3.h"
+#include "osl/progress/effect5x3d.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/misc/perfmon.h"
