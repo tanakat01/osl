@@ -162,6 +162,15 @@ namespace osl
 	minor_piece_bonus.doCaptureMove(state,from,to,victim,promote_mask);
 	invalidateCache();
       }
+      void update(const NumEffectState& new_state, Move last_move)
+      {
+	opening_eval.update(new_state, last_move);
+	endgame_eval.update(new_state, last_move);
+	current_progress.update(new_state, last_move);
+	defense_effect.update(new_state, last_move);
+	minor_piece_bonus.update(new_state, last_move);
+	invalidateCache();
+      }
     public:
       static int infty()
       {
