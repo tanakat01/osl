@@ -130,6 +130,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (EffectUtil::isKingInCheck(P, state())) {
     return this->minusInfty(P);
   }
+  eval.update(state(), moved.getMove());
   const Player Turn = PlayerTraits<P>::opponent;
   const size_t previous_node_count = nodeCount();
   int result;
@@ -768,6 +769,7 @@ struct osl::search::AlphaBeta2Tree::NextQMove
     : searcher(s), window(w), depth(d), result(r), threatmate(t) {
   }
   void operator()(Position /*last_to*/) {
+    searcher->eval.update(searcher->state(), searcher->lastMove());
     *result = 
       searcher->quiesce<P>(window, depth, threatmate);
   }
@@ -785,7 +787,6 @@ quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_
 
   const HashKey new_hash = currentHash().newHashWithMove(move);
   const eval_t old_eval = eval;
-  ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,next_t>(new_hash, move, helper);
   eval = old_eval;
 
@@ -1101,7 +1102,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 
   recorder.addNodeCount();  
   const eval_t old_eval = eval;
-  ApplyMoveOfTurn::doMove(eval, state(), move);
   doUndoMoveOrPass<P,NextMove<P> >
     (new_hash, move, helper);
   eval = old_eval;
@@ -1552,8 +1552,8 @@ void osl::search::AlphaBeta2::setRoot(int limit)
 void osl::search::AlphaBeta2::makeMove(Move move)
 {
   assert(state().isValidMove(move));
-  ApplyMoveOfTurn::doMove(eval, state(), move);
   SearchState2::makeMove(move);
+  eval.update(state(), move);
 
   SimpleHashRecord *record 
     = table->allocate(currentHash(), curLimit());
