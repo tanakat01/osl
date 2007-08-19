@@ -43,31 +43,20 @@ namespace osl
 	const PtypeProgress progress(state);
 	return progress.progress();
       }
-      void doSimpleMove(const SimpleState& state,Position from, Position to, 
-			int /*promote_mask*/)
+      void update(const SimpleState& new_state, Move last_move) 
       {
-	const Piece moving = state.getPieceOnBoard(from);
-	const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
-	val += Ptype_Progress_Table.progress(ptypeo,to)
-	  - Ptype_Progress_Table.progress(ptypeo,from);
-      }
-      void doDropMove(const SimpleState& state,Position to,Ptype ptype)
-      {
-	PtypeO ptypeo = newPtypeO(state.getTurn(), ptype);
-	val += Ptype_Progress_Table.progress(ptypeo,to)
-	  - Ptype_Progress_Table.progress(ptypeo,Position::STAND());
-      }
-      void doCaptureMove(const SimpleState& state,Position from, Position to, 
-			 Piece target,int /*promote_mask*/)
-      {
-	const Piece moving = state.getPieceOnBoard(from);
-	const PtypeO ptypeo = moving.ptypeO(); // 現在 promote は値に影響しない
-	const PtypeO capturePtypeO = target.ptypeO();
-
-	val += Ptype_Progress_Table.progress(capturePtypeO, Position::STAND())
-	  - Ptype_Progress_Table.progress(capturePtypeO, to)
-	  + Ptype_Progress_Table.progress(ptypeo, to)
-	  - Ptype_Progress_Table.progress(ptypeo, from);
+	const PtypeO ptypeo = last_move.ptypeO();
+	if (last_move.isDrop()) {
+	  val += Ptype_Progress_Table.progress(ptypeo,last_move.to())
+	    - Ptype_Progress_Table.progress(ptypeo,Position::STAND());
+	  return;
+	}
+	val += Ptype_Progress_Table.progress(ptypeo,last_move.to())
+	  - Ptype_Progress_Table.progress(ptypeo,last_move.from());
+	Ptype ptype = last_move.capturePtype();
+	if (ptype != PTYPE_EMPTY) 
+	  val += Ptype_Progress_Table.progress(last_move.capturePtypeO(), Position::STAND())
+	    - Ptype_Progress_Table.progress(last_move.capturePtypeO(), last_move.to());
       }
 
       bool operator==(const PtypeProgress rhs) const { return val == rhs.val; }

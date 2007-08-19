@@ -48,8 +48,8 @@ void PtypeProgressTest::testConsistent()
     PtypeProgress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)
     {
-      ApplyMoveOfTurn::doMove(incremental, state, moves[i]);
       ApplyMoveOfTurn::doMove(state, moves[i]);
+      incremental.update(state, moves[i]);
       const PtypeProgress batch(state);
       CPPUNIT_ASSERT_EQUAL(incremental, batch);
     }

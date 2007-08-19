@@ -482,8 +482,8 @@ public:
       if (i >= moves.size())
 	break;
       const Move move = moves[i++];
-      ApplyMoveOfTurn::doMove(ev, state, move);
       ApplyMoveOfTurn::doMove(state, move);
+      ev.update(state, move);
     }
     ++records;
     report();
