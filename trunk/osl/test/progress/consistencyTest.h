@@ -10,6 +10,7 @@
 #include "osl/oslConfig.h"
 #include <fstream>
 #include <string>
+#include <iostream>
 
 #include <cppunit/extensions/HelperMacros.h>
 
