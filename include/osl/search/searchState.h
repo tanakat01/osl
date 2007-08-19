@@ -196,17 +196,20 @@ namespace osl
 	  state->updateRepetitionCounterAfterMove(new_hash);
 	}
       };
-      template <class Function>
+      template <class Function, class Eval>
       struct UpdateWrapper : public Updator
       {
 	Function& function;
-	UpdateWrapper(const HashKey& h, SearchStateCore *s, Function& f)
-	  : Updator(h, s), function(f)
+	Eval& eval;
+	Move last_move;
+	UpdateWrapper(const HashKey& h, SearchStateCore *s, Function& f, Eval& e, Move l)
+	  : Updator(h, s), function(f), eval(e), last_move(l)
 	{
 	}
 	void operator()(Position to)
 	{
 	  update();
+	  eval.update(state->state(), last_move);
 	  function(to);
 	}
       };
@@ -231,13 +234,13 @@ namespace osl
       /**
        * まともなdoUndo
        */
-      template <Player P, class Function>
+      template <Player P, class Function, class Eval>
       void doUndoMoveOrPass(const HashKey& new_hash,
 			    Move move, SimpleHashRecord **move_record, 
-			    Function& f)
+			    Function& f, Eval& e)
       {
 	pushBeforeApply(move, move_record);
-	UpdateWrapper<Function> wrapper(new_hash, this, f);
+	UpdateWrapper<Function, Eval> wrapper(new_hash, this, f, e, move);
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
 					       move, wrapper);
 	popAfterApply();

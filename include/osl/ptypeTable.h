@@ -160,6 +160,11 @@ namespace osl
       Offset32 offset32=Offset32(to,from);
       return effectTableNotLongU[ptypeo-PTYPEO_MIN][offset32.index()];
     }
+    bool hasUnblockableEffect(PtypeO attacker, Position from, Position to) const
+    {
+      const EffectContent effect = getEffect(attacker, from, to);
+      return effect.hasUnblockableEffect();
+    }
   };
   
   extern const PtypeTable Ptype_Table;
