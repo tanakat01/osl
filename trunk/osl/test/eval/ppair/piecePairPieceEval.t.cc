@@ -16,7 +16,6 @@ class PiecePairPieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(PiecePairPieceEvalTest);
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
-  CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testPieces);
   CPPUNIT_TEST(testValues);
@@ -25,7 +24,6 @@ class PiecePairPieceEvalTest : public CppUnit::TestFixture
 public:
   void testLoad();
   void testEval();
-  void testConsistent();
   void testConsistentUpdate();
   void testPieces();
   void testValues();
@@ -44,11 +42,6 @@ void PiecePairPieceEvalTest::testLoad()
   CPPUNIT_ASSERT(PiecePairPieceEval::setUp());
 }
 
-
-void PiecePairPieceEvalTest::testConsistent()
-{
-  consistencyTest<PiecePairPieceEval>();
-}
 
 void PiecePairPieceEvalTest::testConsistentUpdate()
 {
@@ -102,8 +95,8 @@ void PiecePairPieceEvalTest::testValues()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
+      sum_eval.update(state, m);
       PiecePairPieceEval::setValues(state, values);
 
       CPPUNIT_ASSERT((sum_eval.rawValue() - values.sum()) < 40);
@@ -139,10 +132,10 @@ void PiecePairPieceEvalTest::testSum()
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
-      ApplyMoveOfTurn::doMove(piece_eval, state, m);
-      ApplyMoveOfTurn::doMove(raw_eval, state, m);
-      ApplyMoveOfTurn::doMove(sum_eval, state, m);
       ApplyMoveOfTurn::doMove(state, m);
+      piece_eval.update(state, m);
+      raw_eval.update(state, m);
+      sum_eval.update(state, m);
 
       const int expected = piece_eval.value() + (raw_eval.rawValue()*128/100)
 	+ PiecePairPieceEval::standBonus(state);

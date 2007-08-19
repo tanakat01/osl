@@ -24,7 +24,6 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testComputeDiffAfterTakeBackMulti);
   CPPUNIT_TEST(testIsEvalValueConsistent);
   CPPUNIT_TEST(testCannotTake);
-  CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSoma);
   CPPUNIT_TEST_SUITE_END();
@@ -38,7 +37,6 @@ public:
   void testComputeDiffAfterMoveMulti();
   void testComputeDiffAfterTakeBackMulti();
   void testIsEvalValueConsistent();
-  void testConsistent();
   void testConsistentUpdate();
 };
 
@@ -468,8 +466,8 @@ static void testIsEvalValueConsistent(std::string const& fileName){
     const int valWithMoveMulti
       = pb.value() 
       + PieceEval::computeDiffAfterMoveMulti(move.player(), state, move);
-    ApplyMoveOfTurn::doMove(pb, state, move);
     ApplyMoveOfTurn::doMove(state, move);
+    pb.update(state, move);
     
     const int valAfterMove = pb.computeValWithTakeBackLimited
       (move.player(), state, move.to());
@@ -508,12 +506,6 @@ void PieceEvalTest::testIsEvalValueConsistent()
       break;
     ::testIsEvalValueConsistent(OslConfig::testCsaFile(fileName));
   }
-}
-
-
-void PieceEvalTest::testConsistent()
-{
-  consistencyTest<PieceEval>();
 }
 
 void PieceEvalTest::testConsistentUpdate()

@@ -63,7 +63,7 @@ void HashKeyTest::testFiles(){
     {
       const HashKey next = key.newHashWithMove(moves[i]);
 
-      ApplyMoveOfTurn::doMove(key, state, moves[i]);
+      key = key.newHashWithMove(moves[i]);
       ApplyMoveOfTurn::doMove(state, moves[i]);
       
       const HashKey batch(HashKey::calcHash(state));

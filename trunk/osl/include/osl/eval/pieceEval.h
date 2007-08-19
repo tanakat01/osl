@@ -283,7 +283,7 @@ namespace osl
 	return Ptype_Eval_Table.value(ptypeO);
       }
 
-      void update(const SimpleState& new_state, Move last_move)
+      void update(const SimpleState& /*new_state*/, Move last_move)
       {
 	if (last_move.isPass() || last_move.isDrop())
 	  return;

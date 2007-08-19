@@ -686,8 +686,8 @@ static void testIsEvalValueConsistent(std::string const& fileName)
     }
 
     const Move move = moves[i];
-    ApplyMoveOfTurn::doMove(ev, state.state(), move);
     state.pushMove(move);
+    ev.update(state.state(), move);
   }
   if (! isShortTest)
   {

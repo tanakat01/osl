@@ -13,11 +13,9 @@ using namespace osl::eval;
 class MinorPieceBonusTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(MinorPieceBonusTest);
-  CPPUNIT_TEST(testConsistent);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST_SUITE_END();
 public:
-  void testConsistent();
   void testConsistentUpdate();
 };
 
@@ -63,11 +61,6 @@ struct MinorPieceWithProgress
     minor_piece_bonus.update(new_state, last_move);
   }
 };
-
-void MinorPieceBonusTest::testConsistent()
-{
-  consistencyTest<MinorPieceWithProgress>();
-}
 
 void MinorPieceBonusTest::testConsistentUpdate()
 {
