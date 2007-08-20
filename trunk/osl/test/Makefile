@@ -31,14 +31,14 @@ update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
 BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
-	centering3x3.t.o centering5x3.t.o neighboring8.t.o ptypeList.t.o \
+	centering3x3.t.o centering5x3.t.o ptypeList.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o repetitionCounter.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
 	container/moveLogProbVector.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
-	eval/evalState.t.o eval/pieceEval.t.o eval/progressEval.t.o  \
+	eval/pieceEval.t.o eval/progressEval.t.o  \
 	eval/minorPieceBonus.t.o \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
@@ -70,7 +70,7 @@ MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
-	effectUtil.t.o sendOffPosition.t.o
+	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o 
 THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \

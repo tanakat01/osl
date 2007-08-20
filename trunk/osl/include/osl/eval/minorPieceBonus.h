@@ -189,55 +189,49 @@ namespace osl
 	}
       }
 
-      void doSimpleMove(const SimpleState&, Position, Position, int)
+      int expect(const SimpleState& state, Move move, Progress16 progress16) const
       {
-      }
-      void doDropMove(const SimpleState& state, Position, Ptype ptype)
-      {
-	if (ptype == PAWN)
-	{
-	  pawn_on_stand[playerToIndex(state.getTurn())]--;
-	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	MinorPieceBonus new_eval = *this;
+	if (move.isDrop()){
+	  const Ptype ptype = move.ptype();
+	  if (ptype == PAWN) {
+	    new_eval.pawn_on_stand[playerToIndex(state.getTurn())]--;
+	    assert(new_eval.pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	    assert(new_eval.pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	  }
+	  else if (ptype == LANCE) {
+	    new_eval.lance_on_stand[playerToIndex(state.getTurn())]--;
+	  }
+	  else if (ptype == KNIGHT) {
+	    new_eval.knight_on_stand[playerToIndex(state.getTurn())]--;
+	  }
+	  return new_eval.value(progress16);
 	}
-	if (ptype == LANCE)
-	{
-	  lance_on_stand[playerToIndex(state.getTurn())]--;
+	Ptype ptype = move.capturePtype();
+	if (ptype != PTYPE_EMPTY) {
+	  if (unpromote(ptype) == PAWN) {
+	    new_eval.pawn_on_stand[playerToIndex(state.getTurn())]++;
+	    new_eval.pawns[playerToIndex(state.getTurn())]++;
+	    new_eval.pawns[playerToIndex(alt(state.getTurn()))]--;
+	    assert(new_eval.pawns[playerToIndex(BLACK)] + new_eval.pawns[playerToIndex(WHITE)] == 18);
+	    assert(new_eval.pawn_on_stand[playerToIndex(BLACK)] >= 0);
+	    assert(new_eval.pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	  }
+	  else if (unpromote(ptype) == LANCE) {
+	    new_eval.lance_on_stand[playerToIndex(state.getTurn())]++;
+	  }
+	  else if (unpromote(ptype) == KNIGHT) {
+	    new_eval.knight_on_stand[playerToIndex(state.getTurn())]++;
+	  }
+	  else if (unpromote(ptype) == GOLD) {
+	    new_eval.golds[playerToIndex(state.getTurn())]++;
+	    new_eval.golds[playerToIndex(alt(state.getTurn()))]--;
+	    assert(new_eval.golds[playerToIndex(BLACK)] + new_eval.golds[playerToIndex(WHITE)] == 4);
+	  }
 	}
-	if (ptype == KNIGHT)
-	{
-	  knight_on_stand[playerToIndex(state.getTurn())]--;
-	}
-      }
-      void doCaptureMove(const SimpleState& state, Position, Position, 
-			 Piece victim, int)
-      {
-	if (unpromote(victim.ptype()) == PAWN)
-	{
-	  pawn_on_stand[playerToIndex(state.getTurn())]++;
-	  pawns[playerToIndex(state.getTurn())]++;
-	  pawns[playerToIndex(alt(state.getTurn()))]--;
-	  assert(pawns[playerToIndex(BLACK)] + pawns[playerToIndex(WHITE)] == 18);
-	  assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	  assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
-	}
-	if (unpromote(victim.ptype()) == LANCE)
-	{
-	  lance_on_stand[playerToIndex(state.getTurn())]++;
-	}
-	if (unpromote(victim.ptype()) == KNIGHT)
-	{
-	  knight_on_stand[playerToIndex(state.getTurn())]++;
-	}
-	if (unpromote(victim.ptype()) == GOLD)
-	{
-	  golds[playerToIndex(state.getTurn())]++;
-	  golds[playerToIndex(alt(state.getTurn()))]--;
-	  assert(golds[playerToIndex(BLACK)] + golds[playerToIndex(WHITE)] == 4);
-	}
+	return new_eval.value(progress16);
       }
     };
-
   } // namespace eval
 } // namespace osl
 

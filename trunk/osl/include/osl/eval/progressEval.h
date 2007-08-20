@@ -132,35 +132,16 @@ namespace osl
 			    container::PieceValues&);
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
-      void doSimpleMove(const NumEffectState& state,
-			Position from, Position to,  int promote_mask)
-      {
-	opening_eval.doSimpleMove(state,from,to,promote_mask);
-	endgame_eval.doSimpleMove(state,from,to,promote_mask);
-	current_progress.doSimpleMove(state,from,to,promote_mask);
-	defense_effect.doSimpleMove(state,from,to,promote_mask);
-	minor_piece_bonus.doSimpleMove(state,from,to,promote_mask);
-	invalidateCache();
-      }
-      void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
-      {
-	opening_eval.doDropMove(state,to,ptype);
-	endgame_eval.doDropMove(state,to,ptype);
-	current_progress.doDropMove(state,to,ptype);
-	defense_effect.doDropMove(state,to,ptype);
-	minor_piece_bonus.doDropMove(state,to,ptype);
-	invalidateCache();
-      }
-      void doCaptureMove(const NumEffectState& state,
-			 Position from, Position to, 
-			 Piece victim,int promote_mask)
-      {
-	opening_eval.doCaptureMove(state,from,to,victim,promote_mask);
-	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
-	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
-	defense_effect.doCaptureMove(state,from,to,victim,promote_mask);
-	minor_piece_bonus.doCaptureMove(state,from,to,victim,promote_mask);
-	invalidateCache();
+      int expect(const NumEffectState& state, Move move) const {
+	if (move.isPass())
+	  return value();
+	progress_t new_progress = current_progress.expect(state, move);
+	return composeValue(opening_eval.expect(state, move), endgame_eval.expect(state, move), 
+			    progress16(), new_progress.progress16(BLACK),
+			    new_progress.progress16(WHITE),
+			    defense_effect.progress16(BLACK),
+			    defense_effect.progress16(WHITE),
+			    minor_piece_bonus.value(progress16()));
       }
       void update(const NumEffectState& new_state, Move last_move)
       {

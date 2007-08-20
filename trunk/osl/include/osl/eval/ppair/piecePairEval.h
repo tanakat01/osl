@@ -161,11 +161,7 @@ namespace osl
 	void changeTurn() {}
 	/** この時 state は move する前
 	 */
-	void doSimpleMove(const SimpleState& state,Position from, Position to, 
-			  int promote_mask);
-	void doDropMove(const SimpleState& state,Position to,Ptype ptype);
-	void doCaptureMove(const SimpleState& state,Position from, Position to, 
-			   Piece victim,int promote_mask);
+	int expect(const SimpleState& state, Move m) const;
 	/** この時 state は move した後
 	 */
 	void update(const SimpleState& new_state, Move last_move)

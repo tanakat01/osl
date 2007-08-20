@@ -14,9 +14,11 @@ class MinorPieceBonusTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(MinorPieceBonusTest);
   CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testConsistentUpdate();
+  void testConsistentExpect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MinorPieceBonusTest);
@@ -36,25 +38,15 @@ struct MinorPieceWithProgress
   {
     return minor_piece_bonus.value(current_progress.progress16());
   }
-  void doSimpleMove(const NumEffectState& state,
-		    Position from, Position to,  int promote_mask)
-  {
-    current_progress.doSimpleMove(state,from,to,promote_mask);
-    minor_piece_bonus.doSimpleMove(state,from,to,promote_mask);
-  }
-  void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
-  {
-    current_progress.doDropMove(state,to,ptype);
-    minor_piece_bonus.doDropMove(state,to,ptype);
-  }
-  void doCaptureMove(const NumEffectState& state,
-		     Position from, Position to, 
-		     Piece victim,int promote_mask)
-  {
-    current_progress.doCaptureMove(state,from,to,victim,promote_mask);
-    minor_piece_bonus.doCaptureMove(state,from,to,victim,promote_mask);
-  }
   void changeTurn() {}
+  int expect(const NumEffectState& state, Move move) const
+  {
+    NumEffectState new_state = state;
+    ApplyMoveOfTurn::doMove(new_state, move);
+    progress_t next = current_progress;
+    next.update(new_state, move);
+    return minor_piece_bonus.expect(state, move, next.progress16());
+  }
   void update(const NumEffectState& new_state, Move last_move)
   {
     current_progress = progress_t(new_state);
@@ -65,6 +57,11 @@ struct MinorPieceWithProgress
 void MinorPieceBonusTest::testConsistentUpdate()
 {
   consistencyTestUpdate<MinorPieceWithProgress>();
+}
+
+void MinorPieceBonusTest::testConsistentExpect()
+{
+  consistencyTestExpect<MinorPieceWithProgress>(0);
 }
 
 /* ------------------------------------------------------------------------- */

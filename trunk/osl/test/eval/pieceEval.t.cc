@@ -25,6 +25,7 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testIsEvalValueConsistent);
   CPPUNIT_TEST(testCannotTake);
   CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testSoma);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -38,6 +39,7 @@ public:
   void testComputeDiffAfterTakeBackMulti();
   void testIsEvalValueConsistent();
   void testConsistentUpdate();
+  void testConsistentExpect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
@@ -329,7 +331,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 			  "+\n").getInitialState());
   {
     const Position p36 = Position(3,6);
-    EffectUtil::showEffect(state2, p36, std::cerr);
+    // EffectUtil::showEffect(state2, p36, std::cerr);
     // 利きがない場所
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state2, p36);
@@ -511,6 +513,11 @@ void PieceEvalTest::testIsEvalValueConsistent()
 void PieceEvalTest::testConsistentUpdate()
 {
   consistencyTestUpdate<PieceEval>();
+}
+
+void PieceEvalTest::testConsistentExpect()
+{
+  consistencyTestExpect<PieceEval>();
 }
 
 /* ------------------------------------------------------------------------- */
