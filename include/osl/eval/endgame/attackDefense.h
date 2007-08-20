@@ -50,69 +50,40 @@ namespace osl
 
 	void update(const SimpleState& new_state, Move last_move);
 	
-	// ApplyMoveOfTurn を使うためのinterface
-	void doSimpleMove(const SimpleState& state,
-			  Position from, Position to, int promote_mask)
+	int expect(const SimpleState& state, Move move) const 
 	{
-	  const Piece old_piece = state.getPieceOnBoard(from);
-	  if (old_piece.ptype() == KING)
-	  {
-	    updateKingMove(state, from, to);
-	    return;
+	  const Piece black_king = state.getKingPiece<BLACK>();
+	  const Piece white_king = state.getKingPiece<WHITE>();
+	  const Position to = move.to();
+	  if (move.isDrop()) {
+	    const PtypeO ptypeO = move.ptypeO();
+	    assert(getPtype(ptypeO) != KING);
+	    const int inc = valueOf(black_king, white_king, ptypeO, to);
+	    const int dec = valueOf(black_king, white_king, ptypeO, 
+				    Position::STAND());
+	    return value() + inc - dec;
 	  }
-	  
-	  const PtypeO new_ptypeo 
-	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
-	  const Piece black_king = state.getKingPiece<BLACK>();
-	  const Piece white_king = state.getKingPiece<WHITE>();
-
-	  const int inc = valueOf(black_king, white_king, 
-				  new_ptypeo, to);
-	  const int dec = valueOf(black_king, white_king, 
-				  old_piece.ptypeO(), from);
-	  const Player player = old_piece.owner();
-	  addValue(player, inc - dec);
-	}
-	void doDropMove(const SimpleState& state, Position to, Ptype ptype)
-	{
-	  assert(ptype != KING);
-	  const Piece black_king = state.getKingPiece<BLACK>();
-	  const Piece white_king = state.getKingPiece<WHITE>();
-	  const Player player = state.getTurn();
-	  const PtypeO ptypeo = newPtypeO(player, ptype);
-	  const int inc = valueOf(black_king, white_king, ptypeo, to);
-	  const int dec = valueOf(black_king, white_king, ptypeo, 
-				  Position::STAND());
-	  addValue(player, inc - dec);
-	}
-	void doCaptureMove(const SimpleState& state, Position from, 
-			   Position to, Piece target, int promote_mask)
-	{
+	  const Position from = move.from();
 	  const Piece old_piece = state.getPieceOnBoard(from);
-	  if (old_piece.ptype() == KING)
-	  {
-	    updateKingMove(state, from, to, target);
-	    return;
+	  const PtypeO new_ptypeo = move.ptypeO();
+	  if (old_piece.ptype() == KING) {
+	    AttackDefense new_eval = *this;
+	    if (move.capturePtype() == PTYPE_EMPTY)
+	      new_eval.updateKingMove(state, from, to);
+	    else
+	      new_eval.updateKingMove(state, from, to, state.getPieceOnBoard(to));
+	    return new_eval.value();
 	  }
-
-	  const Piece black_king = state.getKingPiece<BLACK>();
-	  const Piece white_king = state.getKingPiece<WHITE>();
+	  const int inc = valueOf(black_king, white_king, new_ptypeo, to);
+	  const int dec = valueOf(black_king, white_king, old_piece.ptypeO(), from);
+	  if (move.capturePtype() == PTYPE_EMPTY)
+	    return value() + inc - dec;
 	  const int inc_capture
-	    = valueOf(black_king, white_king, captured(target.ptypeO()), 
+	    = valueOf(black_king, white_king, captured(move.capturePtypeO()), 
 		      Position::STAND());
 	  const int dec_capture
-	    = valueOf(black_king, white_king, target.ptypeO(), to);
-	  const Player player = old_piece.owner();
-	  addValue(player, inc_capture);
-	  addValue(alt(player), -dec_capture);
-
-	  const PtypeO new_ptypeo 
-	    = promoteWithMask(old_piece.ptypeO(), promote_mask);
-	  const int inc 
-	    = valueOf(black_king, white_king, new_ptypeo, to);
-	  const int dec 
-	    = valueOf(black_king, white_king, old_piece.ptypeO(), from);
-	  addValue(player, inc - dec);
+	    = valueOf(black_king, white_king, move.capturePtypeO(), to);
+	  return value() + inc - dec + inc_capture - dec_capture;
 	}
       private:
 	void updateKingMove(const SimpleState&, Position from, Position to);

@@ -14,12 +14,14 @@ class PiecePairRawEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testLoad);
   // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testEval);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testEval();
   void testConsistentUpdate();
+  void testConsistentExpect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PiecePairRawEvalTest);
@@ -124,6 +126,11 @@ void PiecePairRawEvalTest::testEval()
 void PiecePairRawEvalTest::testConsistentUpdate()
 {
   consistencyTestUpdate<PiecePairRawEval>();
+}
+
+void PiecePairRawEvalTest::testConsistentExpect()
+{
+  consistencyTestExpect<PiecePairRawEval>();
 }
 
 // ;;; Local Variables:

@@ -19,12 +19,14 @@ class Neighboring8DirectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testEqual);
   CPPUNIT_TEST(testRook);
   CPPUNIT_TEST(testBishop);
+  CPPUNIT_TEST(testLance);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testTable();
   void testEqual();
   void testRook();
   void testBishop();
+  void testLance();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8DirectTest);
@@ -66,6 +68,79 @@ void Neighboring8DirectTest::testRook()
 				    "+").getInitialState());
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,ROOK), Position(1,6), Position(1,9)));
+  
+}
+
+void Neighboring8DirectTest::testLance()
+{
+  {
+    const SimpleState state(CsaString(
+			      "P1-KY-KE *  *  *  *  *  * -KY\n"
+			      "P2 *  *  *  *  *  * -KI *  * \n"
+			      "P3 *  * -FU *  * -KI *  * -OU\n"
+			      "P4-FU-HI *  * -FU * -FU *  * \n"
+			      "P5 * -FU+FU * +GI-FU * -FU+KY\n"
+			      "P6+FU *  *  *  *  * +KE *  * \n"
+			      "P7 * +FU * -TO * +FU+FU+FU * \n"
+			      "P8+KY *  *  *  * +KI+KI+GI * \n"
+			      "P9 * +KE-UM * +KA *  * +KE+OU\n"
+			      "P+00GI00FU\n"
+			      "P-00HI00GI00FU00FU00FU\n"
+			      "-\n").getInitialState());
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
+		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,3)));
+  }
+  {
+    const SimpleState state(CsaString(
+			      "P1-KY-KE *  *  *  *  *  * -KY\n"
+			      "P2 *  *  *  *  *  * -KI *  * \n"
+			      "P3 *  * -FU *  * -KI *  * -OU\n"
+			      "P4-FU-HI *  * -FU * -FU *  * \n"
+			      "P5 * -FU+FU * +GI-FU * -FU+KY\n"
+			      "P6+FU *  *  *  *  * +KE *  * \n"
+			      "P7 * +FU * -TO * +FU+FU+FU * \n"
+			      "P8+KY *  *  *  * +KI+KI+GI * \n"
+			      "P9 * +KE-UM * +KA *  * +KE+OU\n"
+			      "P+00GI00FU\n"
+			      "P-00HI00GI00FU00FU00FU\n"
+			      "-\n").getInitialState());
+    CPPUNIT_ASSERT(! Neighboring8Direct::hasEffect
+		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,6)));
+  }
+  {
+    const SimpleState state(CsaString(
+			      "P1-KY-KE *  *  *  *  *  * -KY\n"
+			      "P2 *  *  *  *  *  * -KI * -OU\n"
+			      "P3 *  * -FU *  * -KI *  *  * \n"
+			      "P4-FU-HI *  * -FU * -FU *  * \n"
+			      "P5 * -FU+FU * +GI-FU * -FU+KY\n"
+			      "P6+FU *  *  *  *  * +KE *  * \n"
+			      "P7 * +FU * -TO * +FU+FU+FU * \n"
+			      "P8+KY *  *  *  * +KI+KI+GI * \n"
+			      "P9 * +KE-UM * +KA *  * +KE+OU\n"
+			      "P+00GI00FU\n"
+			      "P-00HI00GI00FU00FU00FU\n"
+			      "-\n").getInitialState());
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
+		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,2)));
+  }
+  {
+    const SimpleState state(CsaString(
+			      "P1-KY-KE *  *  *  *  *  * -KY\n"
+			      "P2 *  *  *  *  *  * -KI-OU * \n"
+			      "P3 *  * -FU *  * -KI *  *  * \n"
+			      "P4-FU-HI *  * -FU * -FU *  * \n"
+			      "P5 * -FU+FU * +GI-FU * -FU+KY\n"
+			      "P6+FU *  *  *  *  * +KE *  * \n"
+			      "P7 * +FU * -TO * +FU+FU+FU * \n"
+			      "P8+KY *  *  *  * +KI+KI+GI * \n"
+			      "P9 * +KE-UM * +KA *  * +KE+OU\n"
+			      "P+00GI00FU\n"
+			      "P-00HI00GI00FU00FU00FU\n"
+			      "-\n").getInitialState());
+    CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
+		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(2,2)));
+  }
   
 }
 
