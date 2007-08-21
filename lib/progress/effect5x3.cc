@@ -31,10 +31,12 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
       for (int y=min_y; y<=max_y; ++y)
 	{
 	  const Position target(x,y);
-	  sum_effect += state.countEffect(attack, target);
+	  sum_effect += state.countEffect(attack, target) * 16;
+	  sum_effect -= (state.countEffect(attack, target) *
+			 std::abs(king.x() - x));
 	}
     }
-  return sum_effect * 8;
+  return sum_effect / 2;
 }
 
 int osl::progress::

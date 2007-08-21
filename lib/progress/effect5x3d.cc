@@ -23,11 +23,13 @@ Effect5x3d::makeProgress(Player defense, const NumEffectState& state,
       for (int y=min_y; y<=max_y; ++y)
 	{
 	  const Position target(x,y);
-	  sum_effect += state.countEffect(defense, target);
+	  sum_effect += (state.countEffect(defense, target) * 16);
+	  sum_effect -= (state.countEffect(defense, target) *
+			 std::abs(king.x() - x));
 	}
     }
 
-  return sum_effect * 8;
+  return sum_effect / 2;
 }
 
 void osl::progress::
