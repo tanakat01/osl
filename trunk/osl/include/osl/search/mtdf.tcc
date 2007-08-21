@@ -171,7 +171,6 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit_iterative, current_timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
-      memory_tester.testTimeOut();
       if (best_move.isNormal())
       {
 	bool time_over = false;
@@ -211,6 +210,7 @@ computeBestMoveIteratively(int limit, const int step,
 	    std::cerr << "iteration stop at " << limit_iterative << "\n";
 	  return best_move;
 	}
+	memory_tester.testTimeOut();
       }
       limit_iterative += step;
     }
