@@ -185,8 +185,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // extension if the alpha value is updated
   if (eval::betterThan(P, result, w.alpha(P))) {
     const bool is_pass = moved.getMove().isPass();
-    if ((! in_pv && ! is_pass)
-	|| (consumption > 100 && ! is_pass)
+    if ((consumption > 100 && ! is_pass)
 	|| (in_pv && is_pass)) {
       extended = true;
       if (consumption > 100)
