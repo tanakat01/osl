@@ -1,7 +1,9 @@
 /* alphaBeta2.cc
  */
 #include "osl/search/alphaBeta2.h"
-#include "osl/search/alphaBeta2Parallel.h"
+#ifdef OSL_SMP
+#  include "osl/search/alphaBeta2Parallel.h"
+#endif
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
@@ -16,6 +18,7 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/additionalEffect.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -23,10 +26,6 @@
 #define search_assert(x, m) assert((x) || SearchState2::abort(m))
 
 typedef osl::search::RealizationProbability Probabilities_t;
-
-#ifdef OSL_SMP
-static osl::LightMutex cerr_mutex;
-#endif
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -41,25 +40,19 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
     SearchState2(s, c), AlphaBeta2Common(s), node_count(0)
 {
 #ifdef OSL_SMP
-  checkmate_holder.reset(new CheckmateSearcherHolder<checkmate_t>
-			 (checkmateSearcher()));
-  setWorker(parallelSearch.getWorker());
-#  ifndef NDEBUG
-  parallelSearch.setVerbose(table->isVerbose());
-#  endif
+  shared.reset(new AlphaBeta2Parallel(this));
 #endif
 }
 
 osl::search::AlphaBeta2Tree::
-AlphaBeta2Tree(const AlphaBeta2Tree& src, bool)
+AlphaBeta2Tree(const AlphaBeta2Tree& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
     node_count(0)
 {
   // copy outside of search
 #ifdef OSL_SMP
-  setWorkerInCopy(parallelSearch.getWorker());
-  checkmate_holder.reset();
+  shared.reset(new AlphaBeta2Parallel(this));
 #endif
   assert(src.blocking == 0);
   for (size_t i=0; i<src.generators.size(); ++i) {
@@ -69,10 +62,10 @@ AlphaBeta2Tree(const AlphaBeta2Tree& src, bool)
 }
 
 osl::search::AlphaBeta2Tree::
-AlphaBeta2Tree(const AlphaBeta2Tree& src)
+AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0)
+    node_count(0), shared(src.shared)
 {
   // clone in split
   if ((int)src.generators.size() > curDepth())
@@ -84,9 +77,9 @@ osl::search::AlphaBeta2Tree::
 {
   for (size_t i=0; i<generators.size(); ++i)
     dealloc(generators[i]);
-#ifdef OSL_SMP
-  if (checkmate_holder.use_count() == 1)
-    NonBlockDelete::reset(checkmate_holder);
+#if 0 // def OSL_SMP
+  if (shared.use_count() == 1)
+    NonBlockDelete::reset(shared);
 #endif
 }
 
@@ -502,9 +495,6 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     }
 #endif
   }
-#ifdef OSL_SMP
-  parallelSearch.checkStop();
-#endif
 
   search_assert(w.isConsistent(), lastMove());
   const int initial_alpha = w.alpha(P);
@@ -522,6 +512,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   int tried_moves = 0;
   int alpha_update = 0;
   int last_alpha_update = 0;
+  bool already_split = false;
 
   // the first move
   MoveLogProb m = nextMove<P>();
@@ -574,14 +565,14 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     goto move_generation_failure;
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
-    const bool prefer_split = curLimit() >= split_min_limit
+    const bool prefer_split = curLimit() >= shared->split_min_limit
       && (curLimit() >= 500 
 	  // || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 100000));
     try {
-      Worker *dummy;
-      if (prefer_split
-	  && parallelSearch.hasWaiting(blocking, dummy)) {
+      if (prefer_split && shared->smp_idle) {
+	assert(! already_split);
+	already_split = true;
 	if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
 				 alpha_update, last_alpha_update)) {
 	  assert(best_move.validMove());
@@ -595,6 +586,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       }
     }
     catch(SplitFailed&) {
+      already_split = false;
       // fall through
     }
 #endif
@@ -972,7 +964,7 @@ finish:
 void osl::search::AlphaBeta2Tree::updateCheckmateCount()
 {
 #ifdef OSL_SMP
-  recorder.setCheckmateCount(checkmate_holder->totalNodeCount());
+  recorder.setCheckmateCount(shared->checkmateCount());
 #else
   recorder.setCheckmateCount
     (checkmateSearcher().totalNodeCount());
@@ -983,7 +975,7 @@ void osl::search::AlphaBeta2Tree::
 showPV(std::ostream& os, int result, Move m) const
 {
 #ifdef OSL_SMP
-  LightMutex::scoped_lock lk(cerr_mutex);
+  boost::mutex::scoped_lock lk(shared->lock_io);
 #endif
   os << "  " << std::setfill(' ') << std::setw(6) << result << " ";
   showPV(os, m);
@@ -1043,9 +1035,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 
   if ((! timerAvailable()) && (! timer.isInvalid()) && (! timer.timeLeft()))
     throw misc::NoMoreTime();
-#ifdef OSL_SMP
-  parallelSearch.checkStop();
-#endif
   // TODO: more efficient way to find foul
   if (! move.isPass()
       && (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
@@ -1151,7 +1140,7 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 
 osl::search::AlphaBeta2::
 AlphaBeta2(const AlphaBeta2& src)
-  : AlphaBeta2Tree(src, true)
+  : AlphaBeta2Tree(src)
 {
   // copy outside of search
 }
@@ -1189,13 +1178,10 @@ computeBestMoveIteratively(int limit, const int step,
 #ifdef OSL_SMP
   // assert(shared_id.shared_available);
 #  ifdef SPLIT_STAT
-  total_splits.setValue(0);
-  cancelled_splits.setValue(0);
-  parallel_abort.setValue(0);
+  shared->parallel_splits = 0;
+  shared->cancelled_splits.setValue(0);
+  shared->parallel_abort.setValue(0);
 #  endif
-  if (current_splits.value())
-    std::cerr << "info: alive split " << current_splits.value() << "\a\n";
-  // assert(current_splits.value() == 0);
 #endif
   if (table->isVerbose()) {
     std::cerr << state() << "eval " << eval.value()
@@ -1239,8 +1225,8 @@ computeBestMoveIteratively(int limit, const int step,
 #ifdef OSL_SMP
 	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-	std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value()
-		  << " abort " << parallel_abort.value();
+	std::cerr << " splits " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+		  << " abort " << shared->parallel_abort.value();
 #  endif
 #endif
 	std::cerr << "\n";
@@ -1336,8 +1322,8 @@ finish:
     clock_t clock_used = clock() - last_clock;
     std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-    std::cerr << " splits " << total_splits.value() << " cancel " << cancelled_splits.value() 
-	      << " abort " << parallel_abort.value();
+    std::cerr << " splits " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+	      << " abort " << shared->parallel_abort.value();
 #  endif
 #endif
     std::cerr << "\n";
@@ -1354,10 +1340,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(window.beta(P) % 2);
   setRoot(limit);
   assert(curDepth() == 0);
-#ifdef OSL_SMP
-  // assert(shared_id.shared_available);
-  assert(Shared::all_shared.empty());
-#endif
 
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
@@ -1484,9 +1466,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
 #endif
 
-#if OSL_SMP
-  parallelSearch.setMasterAlarm(alarmSwitch());
-#endif
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
   try {
@@ -1523,7 +1502,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     else {
 #ifdef OSL_SMP
-      parallelSearch.waitAll();
+      shared->waitAll();
 #endif      
       throw;
     }
@@ -1533,7 +1512,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   record->setLowerBound(P, curLimit(), SearchMove(best_move),
 			best_value);
 #ifdef OSL_SMP
-  parallelSearch.waitAll();
+  shared->waitAll();
 #endif      
   return best_value;
 }

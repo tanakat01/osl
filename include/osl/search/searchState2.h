@@ -8,9 +8,6 @@
 #include "osl/search/historyTable.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
-#ifdef OSL_SMP
-# include "osl/search/parallelSearch.h"
-#endif
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
@@ -84,28 +81,23 @@ namespace osl
     };
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
+    class AlphaBeta2Parallel;
     /**
      */
     class SearchState2Core
     {
+      friend class AlphaBeta2Parallel;
     public:
       enum { MaxDepth = 64 };
       typedef DualCheckmateSearcher<> checkmate_t;
     private:
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
-      Worker *worker_cache;
 #ifdef OSL_SMP
     public:
-      void setCheckmateSearcher(checkmate_t *new_checkmate,
-				Worker *new_worker) {
+      void setCheckmateSearcher(checkmate_t *new_checkmate) {
 	checkmate_searcher = new_checkmate;
-	worker_cache = new_worker;
       }
-      Worker *getWorker() { return worker_cache; }
-    protected:
-      void setWorker(Worker *w) { assert(worker_cache==0); worker_cache = w; }
-      void setWorkerInCopy(Worker *w) { worker_cache = w; }
     private:
 #endif
       PathEncoding current_path;
@@ -118,29 +110,26 @@ namespace osl
       /**
        * 値によっては探索中止
        */
-      volatile int stop_flag;
+      volatile int stop_by_alarm;
       bool has_stop_alarm;
     public:
+      volatile bool stop;
       static CArray<int, MaxDepth> depth_node_count_quiesce;
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();
       int curDepth() const { return history().size() - root_depth; }
 
       // timer 関係
-      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_flag); }
+      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_by_alarm); }
       void setTimeOut(int seconds);
       void resetTimeOut();
-      bool timerAvailable() const { return stop_flag == Alarm::WATCHING; }
+      bool timerAvailable() const { return stop_by_alarm == Alarm::WATCHING; }
     private:
       void throwTimeOut();
     public:
       void testTimeOut() { 
-	if (stop_flag == Alarm::TIMEOUT)
+	if (stop_by_alarm == Alarm::TIMEOUT || stop)
 	  throwTimeOut();
-#ifdef OSL_SMP
-	if (worker_cache)
-	  worker_cache->checkStop();
-#endif
       }
       /**
        * state のコピーを行う.

@@ -49,9 +49,9 @@ osl::search::SearchState2Core::depth_node_count_quiesce;
 
 osl::search::
 SearchState2Core::SearchState2Core(const NumEffectState& s, checkmate_t& c)
-  : current_state(s), checkmate_searcher(&c), worker_cache(0),
+  : current_state(s), checkmate_searcher(&c), 
     current_path(s.getTurn()), root_depth(0), 
-    stop_flag(Alarm::UNAVAILABLE), has_stop_alarm(false)
+    stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false), stop(false)
 {
   setState(s);			// initialize shared
   assert(hasLastRecord());
@@ -70,7 +70,7 @@ SearchState2Core::setTimeOut(int seconds)
       std::cerr << "warning: setTimeOut negative " << seconds << "\n";
     seconds = 1;
   }
-  has_stop_alarm = Alarm::set(seconds, AlarmSwitch(&stop_flag));
+  has_stop_alarm = Alarm::set(seconds, AlarmSwitch(&stop_by_alarm));
   if (! has_stop_alarm)
   {
     std::cerr << "warning: search without alarm\n";
@@ -80,16 +80,18 @@ void osl::search::
 SearchState2Core::resetTimeOut()
 {
   if (has_stop_alarm)
-    Alarm::reset(AlarmSwitch(&stop_flag));
+    Alarm::reset(AlarmSwitch(&stop_by_alarm));
 }
 
 void osl::search::
 SearchState2Core::throwTimeOut()
 {
-  const time_t now = time(0);
-  char ctime_buf[64];
-  std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
-  resetTimeOut();
+  if (stop_by_alarm) {
+    const time_t now = time(0);
+    char ctime_buf[64];
+    std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
+    resetTimeOut();
+  }
   throw misc::NoMoreTime();
 }
 

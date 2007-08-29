@@ -1,12 +1,29 @@
 /* oslConfig.cc
  */
 #include "osl/oslConfig.h"
+#include "osl/misc/ncores.h"
 #include <map>
 #include <boost/filesystem/operations.hpp>
 #include <iostream>
 #include <cstdlib>
 
 static bool verbose = false;
+#ifndef OSL_NCPUS
+static const int default_ncpus = osl::misc::ncores();
+#else
+static const int default_ncpus = OSL_NCPUS;
+#endif
+static int num_cpu = default_ncpus;
+
+void osl::OslConfig::setNumCPUs(int ncpu)
+{
+  num_cpu = ncpu;
+}
+
+int osl::OslConfig::numCPUs()
+{
+  return num_cpu;
+}
 
 void osl::OslConfig::setVerbose(bool v)
 {

@@ -16,12 +16,9 @@
 #include "osl/misc/realTime.h"
 #include "osl/container/moveStack.h"
 #include "osl/stat/average.h"
+#include "osl/oslConfig.h"
 #include <boost/scoped_array.hpp>
 #include <iosfwd>
-
-#ifdef OSL_SMP
-#  include "osl/search/checkmateSearcherHolder.h"
-#endif
 
 namespace osl
 {
@@ -47,17 +44,14 @@ namespace osl
       CArray<MoveType, MaxDepth> move_type;
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
-      uint64_t blocking;
-#ifdef OSL_SMP
-      typedef CheckmateSearcherHolder<SearchState2::checkmate_t> holder_t;
-      boost::shared_ptr<holder_t> checkmate_holder;
-#endif
-
+      uint64_t blocking;	// obsolete
+      
       explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60), blocking(0)
       {
       }
     };
 
+    class AlphaBeta2Parallel;
     /**
      * "tree" of AlphaBeta2, copied by split
      */
@@ -74,14 +68,15 @@ namespace osl
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
       stat::Average ext, ext_limit;
+      boost::shared_ptr<AlphaBeta2Parallel> shared;
     protected:
       static CArray<int, MaxDepth> depth_node_count;
       AlphaBeta2Tree(const HashEffectState& s, checkmate_t& checker,
 		     SimpleHashTable *t, CountRecorder&);
-      // share checkmate_holder for split
+      // share parallel data for split
+      AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel*);
+      // do not share parallel data for no-split
       AlphaBeta2Tree(const AlphaBeta2Tree& src);
-      // do not share checkmate_holder for no-split
-      AlphaBeta2Tree(const AlphaBeta2Tree& src, bool);
       ~AlphaBeta2Tree();
     public:
       class Window
@@ -185,6 +180,7 @@ namespace osl
       static void dealloc(MoveGenerator *);
 #ifdef OSL_SMP
     public:
+      friend class AlphaBeta2Parallel;
       struct NodeProperty;
       template <Player P> struct SearchJob;
       struct SearchJobData;
@@ -196,18 +192,16 @@ namespace osl
       template <Player P>
       void examineMovesRootPar(const MoveLogProbVector&, size_t, Window,
 			       MoveLogProb&, int&);
+      void examineMovesRootPar(int tree_id);
       template <Player P>
-      void examineMovesRootPar(const boost::shared_ptr<Shared>& shared);
-      template <Player P>
-      void testMoveRoot(Shared&, const MoveLogProb&);
+      void testMoveRoot(int tree_id, const MoveLogProb&);
 
       template <Player P>
       bool examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 			     int& tried_moves, int& alpha_update, int& last_alpha_update);
+      void examineMovesOther(int tree_id);
       template <Player P>
-      void examineMovesOther(const boost::shared_ptr<Shared>&);
-      template <Player P>
-      bool testMoveOther(Shared&, const MoveLogProb&, size_t index, bool in_pv);
+      bool testMoveOther(int tree_id, const MoveLogProb&, size_t index, bool in_pv);
 #endif
     };
 
