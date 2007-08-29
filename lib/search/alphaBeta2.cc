@@ -512,7 +512,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   int tried_moves = 0;
   int alpha_update = 0;
   int last_alpha_update = 0;
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   bool already_split = false;
+#endif
 
   // the first move
   MoveLogProb m = nextMove<P>();
