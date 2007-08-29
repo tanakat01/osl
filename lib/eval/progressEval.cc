@@ -26,7 +26,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16));
+			  minor_piece_bonus.value(progress16), 0);
   }
 }
 
