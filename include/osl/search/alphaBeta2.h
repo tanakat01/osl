@@ -78,6 +78,33 @@ namespace osl
       // do not share parallel data for no-split
       AlphaBeta2Tree(const AlphaBeta2Tree& src);
       ~AlphaBeta2Tree();
+
+    private:
+      // timer ´Ø·¸
+      /**
+       * ÃÍ¤Ë¤è¤Ã¤Æ¤ÏÃµº÷Ãæ»ß
+       */
+      volatile int stop_by_alarm;
+      bool has_stop_alarm;
+      volatile int& stopByAlarm();
+      const volatile int& stopByAlarm() const;
+    public:
+      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stopByAlarm()); }
+      void setTimeOut(int seconds);
+      void resetTimeOut();
+      bool timerAvailable() const { return stopByAlarm() == Alarm::WATCHING; }
+    private:
+      void throwStop();
+    public:
+      struct BetaCut {};
+      bool stopping() const 
+      {
+	return stopByAlarm() == Alarm::TIMEOUT || stop;
+      }
+      void testStop() { 
+	if (stopping())
+	  throwStop();
+      }
     public:
       class Window
       {

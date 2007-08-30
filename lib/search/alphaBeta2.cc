@@ -37,7 +37,8 @@ osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState2(s, c), AlphaBeta2Common(s), node_count(0)
+    SearchState2(s, c), AlphaBeta2Common(s), node_count(0),
+    stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
 #ifdef OSL_SMP
   shared.reset(new AlphaBeta2Parallel(this));
@@ -48,7 +49,7 @@ osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const AlphaBeta2Tree& src)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0)
+    node_count(0), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
   // copy outside of search
 #ifdef OSL_SMP
@@ -65,11 +66,8 @@ osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0), shared(src.shared)
+    node_count(0), shared(src.shared), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
-  // clone in split
-  if ((int)src.generators.size() > curDepth())
-    makeGenerator() = *src.generators[curDepth()];
 }
 
 osl::search::AlphaBeta2Tree::
@@ -102,6 +100,64 @@ osl::search::MoveGenerator& osl::search::AlphaBeta2Tree::makeGenerator()
   if (generators[cur_depth] == 0)
     generators[cur_depth] = alloc();
   return *generators[cur_depth];
+}
+
+volatile int& osl::search::
+AlphaBeta2Tree::stopByAlarm()
+{
+#ifdef OSL_SMP
+  return shared->stop_by_alarm;
+#else
+  return stop_by_alarm;
+#endif
+}
+
+const volatile int& osl::search::
+AlphaBeta2Tree::stopByAlarm() const
+{
+#ifdef OSL_SMP
+  return shared->stop_by_alarm;
+#else
+  return stop_by_alarm;
+#endif
+}
+
+void osl::search::
+AlphaBeta2Tree::setTimeOut(int seconds)
+{
+  if (seconds <= 0)
+  {
+    if (seconds < 0)
+      std::cerr << "warning: setTimeOut negative " << seconds << "\n";
+    seconds = 1;
+  }
+  has_stop_alarm = Alarm::set(seconds, AlarmSwitch(&stopByAlarm()));
+  if (! has_stop_alarm)
+  {
+    std::cerr << "warning: search without alarm\n";
+  }
+}
+void osl::search::
+AlphaBeta2Tree::resetTimeOut()
+{
+  if (has_stop_alarm)
+    Alarm::reset(AlarmSwitch(&stopByAlarm()));
+}
+
+void osl::search::
+AlphaBeta2Tree::throwStop()
+{
+  if (stopByAlarm() == Alarm::TIMEOUT) {
+#ifdef DEBUG
+    const time_t now = time(0);
+    char ctime_buf[64];
+    std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
+#endif
+    resetTimeOut();
+    throw misc::NoMoreTime();
+  }
+  assert(stop);
+  throw BetaCut();
 }
 
 /* ------------------------------------------------------------------------- */
@@ -548,7 +604,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     }
     first_move_node = nodeCount() - previous_node_count;
   }
-  testTimeOut();
+  testStop();
 
 #ifndef DONT_USE_CHECKMATE
   if (in_pv)
@@ -568,9 +624,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const bool prefer_split = curLimit() >= shared->split_min_limit
-      && (curLimit() >= 500 
+      && (curLimit() >= 500
 	  // || (curLimit() >= 400 && curDepth() < 2)
-	  || (first_move_node >= 100000));
+	  || (first_move_node >= 40000));
     try {
       if (prefer_split && shared->smp_idle) {
 	assert(! already_split);
@@ -700,7 +756,7 @@ template <osl::Player P>
 int osl::search::AlphaBeta2Tree::
 quiesce(Window w)
 {
-  testTimeOut();
+  testStop();
   
   typedef QuiescenceSearch2<eval::ProgressEval> qsearcher_t;
   qsearcher_t qs(*this, *table);
@@ -730,7 +786,7 @@ template <osl::Player P>
 int osl::search::AlphaBeta2Tree::
 quiesceExp(Window w)
 {
-  testTimeOut();
+  testStop();
 
   // TODO: ÀÅ»ßÃµº÷¤ÎµÍ¾­´ý
   // TODO: futility margin
@@ -1113,7 +1169,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 		 MoveLogProb& best_move, int& best_value)
 {
   for (;i<moves.size(); ++i) {
-    testTimeOut();
+    testStop();
     const MoveLogProb& m = moves[i];
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
@@ -1253,12 +1309,12 @@ computeBestMoveIteratively(int limit, const int step,
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    /*time_over &&*/ table->isVerbose());
-      testTimeOut();
       if (time_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << "\n";
 	goto finish;
       }
+      testStop();
       limit_iterative += step;
     }
     if (table->isVerbose())
@@ -1286,7 +1342,7 @@ computeBestMoveIteratively(int limit, const int step,
 
       if (last_best_move.isNormal())
 	break;
-      testTimeOut();
+      testStop();
 
       // ¤Û¤Ã¤Æ¤ª¤¯¤ÈÅêÎ»
       if (limit >= 2000)

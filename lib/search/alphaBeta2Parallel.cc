@@ -39,7 +39,8 @@ static osl::misc::AtomicCounter parallel_counter;
 
 osl::search::AlphaBeta2Parallel::
 AlphaBeta2Parallel(AlphaBeta2Tree *m) 
-  : smp_idle(0), quit(false), parallel_splits(0), max_threads(OslConfig::numCPUs()), max_thread_group(4),
+  : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
+    parallel_splits(0), max_threads(OslConfig::numCPUs()), max_thread_group(4),
     split_min_limit(64), master(m), my_id(parallel_counter.valueAndinc())
 {
 #if DEBUG_SMP > 0
@@ -73,7 +74,7 @@ osl::search::AlphaBeta2Parallel::
     delete threads[i];
     delete checkmate[i];
   }  
-#if DEBUG_SMP > 0
+#if DEBUG_SMP > 1
   std::cerr << "<= AlphaBeta2Parallel " << my_id << "\n";
 #endif
 }
@@ -383,7 +384,6 @@ template <osl::Player P>
 void osl::search::
 AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
 {
-  testTimeOut();
   if (stop) {
     std::cerr << "root tree stop\n";
     return;
@@ -436,7 +436,7 @@ void osl::search::AlphaBeta2Tree::
 examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
 		    MoveLogProb& best_move, int& best_value)
 {
-  if (moves.size() - start <= 1) {
+  if (moves.size() - start <= 1 || shared->smp_idle == 0) {
     examineMovesRoot<P>(moves, start, window, best_move, best_value);
     return;
   }
@@ -463,6 +463,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     examineMovesRoot<P>(moves, start, window, best_move, best_value);
     return;
   }
+  testStop();
   LightMutex::scoped_lock lk(info->lock);
   best_value = info->search_value;
   best_move = info->best_move;
@@ -482,13 +483,26 @@ examineMovesRootPar(int tree_id)
       else
 	testMoveRoot<WHITE>(tree_id, m);
     }
+    catch (BetaCut& e) {
+      std::cerr << "caught BetaCut at root " << info->thread_id << "\n";
+      assert(stop);
+      break;
+    }
+    catch (misc::NoMoreTime&) {
+      stop = true;
+      break;
+    }
     catch (std::exception& e) {
-      std::cerr << "caught " << e.what() << " at root\n";
+#ifdef DEBUG_SMP > 0
+      boost::mutex::scoped_lock lk(shared->lock_io);
+      std::cerr << "caught " << e.what() << " at root " << info->thread_id << "\n";
+#endif
       stop = true;
       break;
     }
     catch (...) {
-      std::cerr << "caught something at root\n";
+      boost::mutex::scoped_lock lk(shared->lock_io);
+      std::cerr << "caught something at root " << info->thread_id << "\n";
       stop = true;
       break;
     }
@@ -514,18 +528,7 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
   if (stop)
     return false;
   assert(P == m.getMove().player());
-  int result = 0;
-  try {
-    result = alphaBetaSearch<P>(m, w, in_pv);
-  }
-  catch (misc::NoMoreTime&) {
-    assert(stop);
-  }
-  catch (...) {
-    boost::mutex::scoped_lock lk(shared->lock_io);
-    std::cerr << "caught exception at root " << tree_id << "\n";
-    throw;
-  }
+  const int result = alphaBetaSearch<P>(m, w, in_pv);
   if (stop)
     return false;
 
@@ -601,6 +604,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     shared->cancelled_splits.inc();
     throw SplitFailed();
   }
+  testStop();
   LightMutex::scoped_lock lk(info->lock);
   best_value = info->search_value;
   best_move = info->best_move;
@@ -645,8 +649,19 @@ examineMovesOther(int tree_id)
 	break;
       }
     }
-    catch (misc::NoMoreTime&) {
+    catch (BetaCut&) {
       assert(stop);
+    }
+    catch (TableFull&) {
+      stop = true;
+      break;
+    }
+    catch (misc::NoMoreTime&) {
+      stop = true;
+#if DEBUG_SMP > 2
+      boost::mutex::scoped_lock lk(shared->lock_io);
+      std::cerr << "caught timeout in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
+#endif
       break;
     }
     catch (...) {
