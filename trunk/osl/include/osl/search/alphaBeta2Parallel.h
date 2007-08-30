@@ -76,6 +76,7 @@ namespace osl
       boost::mutex lock_smp, lock_io, lock_root;
       volatile int smp_idle;
       volatile bool quit;
+      volatile int stop_by_alarm;
       unsigned int parallel_splits;
       AtomicCounter living_threads;
       int max_threads, max_thread_group;
@@ -87,6 +88,7 @@ namespace osl
 
       explicit AlphaBeta2Parallel(AlphaBeta2Tree *master);
       ~AlphaBeta2Parallel();
+      void testStop();
       void waitAll(bool quit=false);
 
       void search(int tree_id);

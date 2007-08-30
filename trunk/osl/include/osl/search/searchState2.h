@@ -107,11 +107,6 @@ namespace osl
       RecordStack2 record_stack;
       RepetitionCounter repetition_counter;
       boost::shared_ptr<SearchState2Shared> shared;
-      /**
-       * 値によっては探索中止
-       */
-      volatile int stop_by_alarm;
-      bool has_stop_alarm;
     public:
       volatile bool stop;
       static CArray<int, MaxDepth> depth_node_count_quiesce;
@@ -119,18 +114,6 @@ namespace osl
       virtual ~SearchState2Core();
       int curDepth() const { return history().size() - root_depth; }
 
-      // timer 関係
-      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_by_alarm); }
-      void setTimeOut(int seconds);
-      void resetTimeOut();
-      bool timerAvailable() const { return stop_by_alarm == Alarm::WATCHING; }
-    private:
-      void throwTimeOut();
-    public:
-      void testTimeOut() { 
-	if (stop_by_alarm == Alarm::TIMEOUT || stop)
-	  throwTimeOut();
-      }
       /**
        * state のコピーを行う.
        *
