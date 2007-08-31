@@ -15,7 +15,7 @@ osl::misc::log::TextPerformanceLog::~TextPerformanceLog()
 
 void osl::misc::log::TextPerformanceLog::
 record(const char *name, Move correctMove, Move result, 
-       unsigned int nodes, unsigned long long clocks, int depth)
+       unsigned int nodes, double seconds, int depth)
 {
   std::cout << name << "\t";
   if (correctMove == result)
@@ -27,7 +27,7 @@ record(const char *name, Move correctMove, Move result,
   std::cout << "\t";
   csaShow(std::cout, correctMove);
   std::cout << "\t" << nodes
-	    << "\t" << clocks 
+	    << "\t" << seconds 
 	    << "\t" << depth << std::endl
 	    << std::flush;
 }

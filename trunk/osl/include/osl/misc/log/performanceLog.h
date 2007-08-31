@@ -20,7 +20,7 @@ namespace osl
     virtual ~PerformanceLog() {}
     virtual void record(const char *name, Move correctMove,
 			Move result, unsigned int nodes,
-			unsigned long long clocks,
+			double seconds,
 			int depth) = 0;
   };
     }
