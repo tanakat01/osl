@@ -19,21 +19,18 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
   const Position center = Centering5x3::adjustCenter(king);
 
   const int min_x = center.x() - 2;
-  const int max_x = center.x() + 2;
   const int min_y = center.y() - 1;
-  const int max_y = center.y() + 1;
 
   // Íø¤­
   int sum_effect = 0;
 
-  for (int x=min_x; x<=max_x; ++x)
+  for (int dx=0; dx<5; ++dx)
     {
-      for (int y=min_y; y<=max_y; ++y)
+      for (int dy=0; dy<3; ++dy)
 	{
-	  const Position target(x,y);
-	  sum_effect += state.countEffect(attack, target) * 16;
-	  sum_effect -= (state.countEffect(attack, target) *
-			 std::abs(king.x() - x));
+	  const Position target(min_x+dx,min_y+dy);
+	  sum_effect += state.countEffect(attack, target) *
+	    Effect5x3_Table.getAttackEffect(attack,king,dx,dy);
 	}
     }
   return sum_effect / 2;
