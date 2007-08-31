@@ -2,6 +2,7 @@
  */
 
 #include "osl/progress/effect5x3Table.h"
+#include "osl/centering5x3.h"
 #include "osl/ptype.h"
 #include "osl/ptypeTable.h"
 #include "osl/boardTable.h"
@@ -167,12 +168,73 @@ void osl::progress::Effect5x3Table::setupLongEffect()
   }
 }
 
+void osl::progress::Effect5x3Table::setupAttackEffect()
+{
+  // 黒の攻める際のテーブルを作成
+  // 玉は白
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++){
+      const Position king(x,y);
+      const Position center = Centering5x3::adjustCenter(king);
+      for(int dx=0;dx<5;dx++){
+	for(int dy=0;dy<3;dy++){
+	  const Position p(center.x()+dx-2,center.y()+dy-1);
+	  int val=16-std::abs(p.x()-king.x());
+	  attackEffect[PlayerTraits<BLACK>::index][king.index()][dx*3+dy]=val;
+	}
+      }
+    }
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++){
+      const Position king(x,y);
+      const Position r_king=king.rotate180();
+      for(int dx=0;dx<5;dx++){
+	for(int dy=0;dy<3;dy++){
+	  int r_dx=4-dx,r_dy=2-dy;
+	  attackEffect[PlayerTraits<WHITE>::index][king.index()][dx*3+dy]=
+	    attackEffect[PlayerTraits<BLACK>::index][r_king.index()][r_dx*3+r_dy];
+	}
+      }
+    }
+}
+void osl::progress::Effect5x3Table::setupDefenseEffect()
+{
+  // 白が守る際のテーブルを作成
+  // 玉は白
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++){
+      const Position king(x,y);
+      const Position center = Centering5x3::adjustCenter(king);
+      for(int dx=0;dx<5;dx++){
+	for(int dy=0;dy<3;dy++){
+	  const Position p(center.x()+dx-2,center.y()+dy-1);
+	  int val=16-std::abs(p.x()-king.x());
+	  defenseEffect[PlayerTraits<WHITE>::index][king.index()][dx*3+dy]=val;
+	}
+      }
+    }
+  for(int x=1;x<=9;x++)
+    for(int y=1;y<=9;y++){
+      const Position king(x,y);
+      const Position r_king=king.rotate180();
+      for(int dx=0;dx<5;dx++){
+	for(int dy=0;dy<3;dy++){
+	  int r_dx=4-dx,r_dy=2-dy;
+	  defenseEffect[PlayerTraits<BLACK>::index][king.index()][dx*3+dy]=
+	    defenseEffect[PlayerTraits<WHITE>::index][r_king.index()][r_dx*3+r_dy];
+	}
+      }
+    }
+}
+
 osl::progress::Effect5x3Table::Effect5x3Table()
 {
   setupOnStand();
   setupShortEffect();
   setupBlockEffect();
   setupLongEffect();
+  setupAttackEffect();
+  setupDefenseEffect();
 }
 
 /* ------------------------------------------------------------------------- */

@@ -493,7 +493,7 @@ examineMovesRootPar(int tree_id)
       break;
     }
     catch (std::exception& e) {
-#ifdef DEBUG_SMP > 0
+#if DEBUG_SMP > 0
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught " << e.what() << " at root " << info->thread_id << "\n";
 #endif
