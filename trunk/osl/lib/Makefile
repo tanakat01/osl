@@ -80,7 +80,8 @@ LIB_SEARCH_OBJS = \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
-	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) 
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
+	c/facade.o
 
 ifdef USE_NTESUKI
  LIB_SEARCH_OBJS += $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
