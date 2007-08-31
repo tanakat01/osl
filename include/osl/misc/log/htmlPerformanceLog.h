@@ -21,7 +21,7 @@ namespace osl
     HtmlPerformanceLog(const char *filename, const char *title);
     ~HtmlPerformanceLog();
     void record(const char *name, Move correctMove, Move result, 
-		unsigned int nodes, unsigned long long clocks,
+		unsigned int nodes, double seconds,
 		int depth);
   };
     }

@@ -1035,7 +1035,8 @@ showPV(std::ostream& os, int result, Move m) const
 #ifdef OSL_SMP
   boost::mutex::scoped_lock lk(shared->lock_io);
 #endif
-  os << "  " << std::setfill(' ') << std::setw(6) << result << " ";
+  os << "  " << std::setfill(' ') << std::setw(5) 
+     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   showPV(os, m);
 }
 
@@ -1051,8 +1052,8 @@ showPV(std::ostream& os, Move m) const
 
   for (size_t i=0; i<moves.size(); ++i) {
     if (i == quiesce_start)
-      os << "| ";
-    os << record::csa::show(moves[i]) << " ";
+      os << " | ";
+    os << record::csa::show(moves[i]);
   }
   os << std::endl;
 }
@@ -1246,7 +1247,6 @@ computeBestMoveIteratively(int limit, const int step,
 	      << " progress " << eval.progress32().value() << "\n";
   }
 
-  clock_t last_clock = clock();
   try
   {
     MoveLogProb search_move;
@@ -1271,24 +1271,21 @@ computeBestMoveIteratively(int limit, const int step,
 
       updateCheckmateCount();
       if (table->isVerbose()) {
-	std::cerr << "selected " 
+	std::cerr << "<= " 
 		  << record::csa::show(search_move.getMove());
-	std::cerr << "  mpn " << mpn.getAverage() 
+	std::cerr << std::setprecision(3) << "  mpn " << mpn.getAverage() 
 		  << " cut " << mpn_cut.getAverage()
 		  << " alpha " << alpha_update.getAverage()
 		  << " last " << last_alpha_update.getAverage()
 		  << " ext " << ext.getAverage()
 		  << " ext_limit " << ext_limit.getAverage();
-	clock_t clock_next = clock();
 #ifdef OSL_SMP
-	std::cerr << " cpu " << 100.0*(clock_next - last_clock)/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-	std::cerr << " splits " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+	std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
 		  << " abort " << shared->parallel_abort.value();
 #  endif
 #endif
 	std::cerr << "\n";
-	last_clock = clock_next;
       }
       bool time_over = false;
       if (hasSchedule()) {
@@ -1308,7 +1305,7 @@ computeBestMoveIteratively(int limit, const int step,
 	|| recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
-			    /*time_over &&*/ table->isVerbose());
+			    time_over && table->isVerbose());
       if (time_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << "\n";
@@ -1351,7 +1348,6 @@ computeBestMoveIteratively(int limit, const int step,
       limit += 200;
       if (table->isVerbose())
 	std::cerr << "  extend limit to " << limit << " before resign\n";
-      last_clock = clock();
     }
   }
   catch (std::exception& e)
@@ -1369,7 +1365,7 @@ finish:
   if (use_signal_timer)
     resetTimeOut();
   if (table->isVerbose()) {
-    std::cerr << "selected " << record::csa::show(last_best_move);
+    std::cerr << "<= " << record::csa::show(last_best_move);
     std::cerr << "  mpn " << mpn.getAverage()
 	      << " cut " << mpn_cut.getAverage()
 	      << " alpha " << alpha_update.getAverage()
@@ -1377,10 +1373,8 @@ finish:
 	      << " ext " << ext.getAverage()
 	      << " ext_limit " << ext_limit.getAverage();
 #ifdef OSL_SMP
-    clock_t clock_used = clock() - last_clock;
-    std::cerr << " cpu " << 100.0*clock_used/CLOCKS_PER_SEC / last_iteration_consumed;
 #  ifdef SPLIT_STAT
-    std::cerr << " splits " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+    std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
 	      << " abort " << shared->parallel_abort.value();
 #  endif
 #endif
@@ -1617,13 +1611,13 @@ showNodeDepth(std::ostream& os)
     }
   }
   int max_count=0;
-  for (int i=0; i<max_depth; ++i) {
+  for (int i=0; i<=max_depth; i+=2) {
     max_count = std::max(max_count, 
 			 depth_node_count[i]+depth_node_count_quiesce[i]);
   }
 
   int unit = std::max(max_count/79, 100);
-  for (int i=0; i<max_depth; ++i) {
+  for (int i=0; i<=max_depth; i+=2) {
     os << std::setw(3) << i << " " 
        << std::string(depth_node_count[i]/unit, '*')
        << std::string(depth_node_count_quiesce[i]/unit, '+')

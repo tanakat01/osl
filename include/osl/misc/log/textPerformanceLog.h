@@ -21,8 +21,7 @@ namespace osl
     ~TextPerformanceLog();
     void record(const char *name, Move correctMove,
 		Move result, unsigned int nodes,
-		unsigned long long clocks,
-		int depth);
+		double seconds, int depth);
   };
     }
   }
