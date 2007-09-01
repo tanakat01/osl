@@ -626,7 +626,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     const bool prefer_split = curLimit() >= shared->split_min_limit
       && (curLimit() >= 500
 	  // || (curLimit() >= 400 && curDepth() < 2)
-	  || (first_move_node >= 40000));
+	  || (first_move_node >= 60000));
     try {
       if (prefer_split && shared->smp_idle) {
 	assert(! already_split);

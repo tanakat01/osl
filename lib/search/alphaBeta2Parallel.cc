@@ -40,7 +40,8 @@ static osl::misc::AtomicCounter parallel_counter;
 osl::search::AlphaBeta2Parallel::
 AlphaBeta2Parallel(AlphaBeta2Tree *m) 
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
-    parallel_splits(0), max_threads(OslConfig::numCPUs()), max_thread_group(4),
+    parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
+    max_threads(OslConfig::numCPUs()), max_thread_group(4),
     split_min_limit(64), master(m), my_id(parallel_counter.valueAndinc())
 {
 #if DEBUG_SMP > 0
@@ -56,6 +57,7 @@ AlphaBeta2Parallel(AlphaBeta2Tree *m)
   info[0].parent = -1;
   tree.fill(0);
   tree[0] = master;
+  waiting.fill(0);
   
   threads.fill(0);
   checkmate.fill(0);
@@ -76,6 +78,11 @@ osl::search::AlphaBeta2Parallel::
   }  
 #if DEBUG_SMP > 1
   std::cerr << "<= AlphaBeta2Parallel " << my_id << "\n";
+#endif
+#if DEBUG_SMP > 2
+  std::cerr << "descendant_reject " << descendant_reject 
+	    << " / " << descendant_test << " = " << (double)descendant_reject/descendant_test << "\n";
+  std::cerr << "max_split_depth " << max_split_depth << "\n";
 #endif
 }
 
@@ -112,6 +119,7 @@ threadWait(int thread_id, int waiting)
   }
 #endif
   while (1) {
+    this->waiting[thread_id] = waiting;
     {
       boost::mutex::scoped_lock lk(lock_smp);
       smp_idle++;
@@ -129,8 +137,8 @@ threadWait(int thread_id, int waiting)
 #if DEBUG_SMP > 1
       boost::mutex::scoped_lock lk(lock_io);
       std::cerr << "thread " << thread_id << " exiting\n";
-      return;
 #endif
+      return;
     }
     {
       boost::mutex::scoped_lock lk(lock_smp);
@@ -164,13 +172,11 @@ threadWait(int thread_id, int waiting)
     {
       boost::mutex::scoped_lock lk(lock_io);
       std::cerr << "thread " << thread_id << " go to job " << my_job << " waiting " << waiting << "\n";
+      if (! tree[my_job]) {
+	std::cerr << "thread " << thread_id << " null job " << my_job << " waiting " << waiting << "\n";
+      }
     }
 #endif
-    if (! tree[my_job])
-    {
-      boost::mutex::scoped_lock lk(lock_io);
-      std::cerr << "thread " << thread_id << " null job " << my_job << " waiting " << waiting << "\n";
-    }
     assert(tree[my_job]);
     search(my_job);
     int parent = info[my_job].parent;
@@ -196,17 +202,37 @@ threadWait(int thread_id, int waiting)
   }
 }
 
+bool osl::search::AlphaBeta2Parallel::isDescendant(int elder, int younger)
+{
+#ifndef ONLY_HELP_DESCENDANT
+  return true;
+#else
+  ++descendant_test;
+  if (elder < 0)
+    return true;
+  while (younger >= 0) {
+    if (elder == younger)
+      return true;
+    younger = info[younger].parent;
+  } 
+  ++descendant_reject;
+  return false;
+#endif
+}
+
 bool osl::search::AlphaBeta2Parallel::
 split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
 {
   TreeInfo *pinfo = &info[tree_id];
 #if DEBUG_SMP > 2
+  {
+    int depth = 0;
+    int parent = pinfo->parent;
+    while (parent >= 0)
+      ++depth, parent = info[parent].parent;;
+    max_split_depth = std::max(depth, max_split_depth);
+  }
   for (int i=0; i<max_threads; ++i) {
-    if (pinfo->siblings[i]) {
-      std::cerr << "error " << pinfo->siblings[i] << " " << i << " thread " << thread_id << "\n";
-      std::cerr << "real job " << job[i] << " cur tree " << tree_id << "\n";    
-      std::cerr << "split " << parallel_splits << "\n";
-    }
     assert(pinfo->siblings[i] == 0);
   }
 #endif
@@ -229,27 +255,25 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
     for (int tid = 0;
 	 tid < max_threads && nblocks < max_thread_group;
 	 ++tid) {    
-      if (pinfo->siblings[tid]) {
-	std::cerr << "error " << pinfo->siblings[tid] << " " << tid << " thread " << thread_id << "\n";
-	std::cerr << "error " << job[tid] << "\n";
-      }
       assert(pinfo->siblings[tid] == 0);
-      if (job[tid] == 0) {
-	int child_id = copyToChild(tree_id, tid);
-	if (!child_id)
-	  continue;
+      if (job[tid]) 	// he is working
+	continue;
+      if (! isDescendant(waiting[tid], pinfo->parent))
+	continue;
+      int child_id = copyToChild(tree_id, tid);
+      if (!child_id)
+	continue;
 #if DEBUG_SMP > 3
-	{
-	  boost::mutex::scoped_lock lk(lock_io);
-	  std::cerr << "split " << tree_id << " in " << thread_id << " => " << child_id << " in " << tid << "\n";
-	}
-#endif
-	nblocks++;
-	pinfo->siblings[tid] = child_id;
-	info[child_id].thread_id = tid;
-	info[child_id].parent = tree_id;
-	pinfo->nprocs++;
+      {
+	boost::mutex::scoped_lock lk(lock_io);
+	std::cerr << "split " << tree_id << " in " << thread_id << " => " << child_id << " in " << tid << "\n";
       }
+#endif
+      nblocks++;
+      pinfo->siblings[tid] = child_id;
+      info[child_id].thread_id = tid;
+      info[child_id].parent = tree_id;
+      pinfo->nprocs++;
     }  
     pinfo->search_value = pinfo->value;
   
