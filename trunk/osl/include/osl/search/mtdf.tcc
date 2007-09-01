@@ -36,10 +36,6 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~MTDF() 
 {
-#ifdef OSL_SMP
-  if (checkmate_holder.use_count() == 1)
-    NonBlockDelete::reset(checkmate_holder);
-#endif
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
