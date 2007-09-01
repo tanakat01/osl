@@ -14,6 +14,7 @@
 #include <boost/ptr_container/ptr_vector.hpp>
 
 #define SPLIT_STAT
+#define OSL_SMP_NO_SPLIT_ROOT
 
 namespace osl
 {
@@ -24,7 +25,6 @@ namespace osl
     {
       struct TreeInfoCommon
       {
-	uint64_t blocking;
 	int thread_id;
 	volatile int nprocs;
 	MoveLogProb best_move;
@@ -72,12 +72,15 @@ namespace osl
       CArray<checkmate_t*, OslConfig::MaxThreads> checkmate;
       CArray<AlphaBeta2Tree*,MaxBlocks> tree;
       CArray<TreeInfo,MaxBlocks> info;
+      /** job the thread waiting for, maybe obsolete */
+      CArray<volatile int,OslConfig::MaxThreads> waiting;
       CArray<boost::thread*,OslConfig::MaxThreads> threads;
       boost::mutex lock_smp, lock_io, lock_root;
       volatile int smp_idle;
       volatile bool quit;
       volatile int stop_by_alarm;
       unsigned int parallel_splits;
+      unsigned int max_split_depth, descendant_reject, descendant_test;
       AtomicCounter living_threads;
       int max_threads, max_thread_group;
       int split_min_limit;
@@ -104,6 +107,8 @@ namespace osl
       TreeInfo* parent(int tree_id) { return &info[info[tree_id].parent]; }
       const std::pair<MoveLogProb,size_t> nextMove(int tree_id);
       size_t checkmateCount() const;
+
+      bool isDescendant(int elder, int younger);
     };
     struct SplitFailed {};
   }
