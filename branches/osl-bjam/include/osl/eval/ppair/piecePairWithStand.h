@@ -51,6 +51,20 @@ namespace osl
 	  return base_t::diffAfterCaptureMove(state,from,to,victim,promote_mask) 
 	    + Ptype_Eval_Table.value(captured) + bonus;
 	}
+	static int diffWithUpdate(const SimpleState& new_state, Move last_move)
+	{
+	  int diff = base_t::diffWithUpdate(new_state, last_move);
+	  if (last_move.isDrop()) {
+	    const int bonus = standBonus(last_move.ptypeO());
+	    return diff - Ptype_Eval_Table.value(last_move.ptypeO()) - bonus;
+	  }
+	  if (last_move.capturePtype() != PTYPE_EMPTY) {
+	    const PtypeO captured = osl::captured(last_move.capturePtypeO());
+	    const int bonus = standBonus(captured);
+	    return diff + Ptype_Eval_Table.value(captured) + bonus;
+	  }
+	  return diff;
+	}
 	static void setValues(const SimpleState&, container::PieceValues&);
       };
       

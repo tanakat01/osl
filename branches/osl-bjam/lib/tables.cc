@@ -14,6 +14,7 @@
 #include "osl/centering3x3.h"
 #include "osl/centering5x3.h"
 #include "osl/effect_util/neighboring8Direct.h"
+#include "osl/effect_util/neighboring8Effect.h"
 #include "osl/effect_util/sendOffPosition.h"
 
 #include "osl/checkmate/immediateCheckmateTable.h"
@@ -119,6 +120,7 @@ namespace osl
   const Centering3x3::Table Centering3x3::table;
   const Centering5x3::Table Centering5x3::table;
   const effect_util::Neighboring8Direct::Table Neighboring8Direct::table;
+  const effect_util::Neighboring8Effect::Table Neighboring8Effect::table;
   const effect_util::SendOffPosition::Table effect_util::SendOffPosition::table;
 
   const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;

@@ -8,22 +8,25 @@ typedef NumEffectState state_t;
  */
 osl::ntesuki::NtesukiSimulationSearcher::
 NtesukiSimulationSearcher(state_t& state,
-			  NtesukiAttackMoveGenerator *gam,
-			  NtesukiDefenseMoveGenerator *gdm,
+			  NtesukiMoveGenerator *mg,
 			  PathEncoding&
 			  path,
-			  PdNtesukiTable& table_black,
-			  PdNtesukiTable& table_white,
+			  NtesukiTable& table,
+			  NtesukiRecord::ISScheme isscheme,
 			  bool verbose)
   : node_count(0),
     verbose(verbose),
+    proof_count(0),
+    proof_success_count(0),
+    light_proof_success_count(0),
+    disproof_count(0),
+    disproof_success_count(0),
     debug(false),
     state(state),
-    gam(gam),
-    gdm(gdm),
+    mg(mg),
     path(path),
-    table_black(table_black),
-    table_white(table_white)
+    table(table),
+    isscheme(isscheme)
 {
 }
 
@@ -33,60 +36,63 @@ osl::ntesuki::NtesukiSimulationSearcher::
   if (verbose)
     std::cerr << "~NtesukiSimulationSeacher:\t("
 	      << node_count
+	      << ")\tproof("
+	      << light_proof_success_count << "/"
+	      << proof_success_count << "/"
+	      << proof_count
+	      << ")\tdisproof("
+	      << disproof_success_count << "/"
+	      << disproof_count
 	      << ")" << std::endl;
 }
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackProof<BLACK>(const HashKey& key,
-			    const HashKey& key_orig,
+startFromAttackProof<BLACK>(NtesukiRecord *record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance);
+			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackProof<WHITE>(const HashKey& key,
-			    const HashKey& key_orig,
+startFromAttackProof<WHITE>(NtesukiRecord *record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance);
+			    const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseProof<BLACK>(const HashKey& key,
-			     const HashKey& key_orig,
+startFromDefenseProof<BLACK>(NtesukiRecord *record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance,
-			     const Position& last_to);
+			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseProof<WHITE>(const HashKey& key,
-			     const HashKey& key_orig,
+startFromDefenseProof<WHITE>(NtesukiRecord *record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance,
-			     const Position& last_to);
+			     const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackDisproof<BLACK>(const HashKey& key,
-			       const HashKey& key_orig,
+startFromAttackDisproof<BLACK>(NtesukiRecord *record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance);
+			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromAttackDisproof<WHITE>(const HashKey& key,
-			       const HashKey& key_orig,
+startFromAttackDisproof<WHITE>(NtesukiRecord *record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance);
+			       const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseDisproof<BLACK>(const HashKey& key,
-				const HashKey& key_orig,
+startFromDefenseDisproof<BLACK>(NtesukiRecord *record,
+				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
-				unsigned short distance,
-				const Position& last_to);
+				const Move last_move);
 
 template bool osl::ntesuki::NtesukiSimulationSearcher::
-startFromDefenseDisproof<WHITE>(const HashKey& key,
-				const HashKey& key_orig,
+startFromDefenseDisproof<WHITE>(NtesukiRecord *record,
+				const NtesukiRecord* record_orig,
 				const unsigned int passLeft,
-				unsigned short distance,
-				const Position& last_to);
+				const Move last_move);
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

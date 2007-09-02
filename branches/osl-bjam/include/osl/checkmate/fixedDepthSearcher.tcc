@@ -197,7 +197,7 @@ defenseEstimation(Move last_move, PieceStand& proof_pieces,
   }
 
   if (count==0){
-    if (last_move.isDrop() && last_move.ptype()==PAWN)
+    if (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN)
       return ProofDisproof::PawnCheckmate();
     if (SetPieces)
     {
@@ -264,7 +264,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   /**
    * 直前の攻め方の手が自殺手
    */
-  if (state->hasEffectBy<Defense>(attackerKing))
+  if (attackerKing.isOnBoard() && state->hasEffectBy<Defense>(attackerKing))
     return ProofDisproof::NoCheckmate();
   const Piece target_king
     = state->template getKingPiece<Defense>();
@@ -318,7 +318,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   }
 
   if (moves.empty()) {
-    if (last_move.isDrop() && last_move.ptype()==PAWN)
+    if (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN)
       return ProofDisproof::PawnCheckmate();
     if (SetPieces)
     {

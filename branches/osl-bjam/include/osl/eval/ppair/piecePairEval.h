@@ -107,6 +107,28 @@ namespace osl
 	  return adjustPairs(state, old_index, indexVictim, 
 			     new_index);
 	}
+	/** この時 state は move した後
+	 */
+	static int adjustPairsAfterMove(const SimpleState& state,
+					unsigned int new_index);    
+	static int adjustPairsAfterMove(const SimpleState& state,
+					unsigned int old_index, unsigned int new_index);    
+	static int adjustPairsAfterMove(const SimpleState& state, 
+					unsigned int old_index, unsigned int old_index2, 
+					unsigned int new_index);
+	static int diffWithUpdate(const SimpleState& new_state, Move last_move)
+	{
+	  const unsigned int new_index = PiecePairIndex::indexOf(last_move.to(), last_move.ptypeO());
+	  if (last_move.isDrop())
+	    return adjustPairsAfterMove(new_state, new_index);
+	  
+	  const unsigned int old_index = PiecePairIndex::indexOf(last_move.from(), last_move.oldPtypeO());
+	  if (last_move.capturePtype() == PTYPE_EMPTY)
+	    return adjustPairsAfterMove(new_state, old_index, new_index);
+
+	  const unsigned int index_victim = PiecePairIndex::indexOf(last_move.to(), last_move.capturePtypeO());
+	  return adjustPairsAfterMove(new_state, old_index, index_victim, new_index);
+	}
 	/**
 	 * 関係の値をPiece 毎の価値に変換する.
 	 * - 駒Aの価値は r(A,A) + \sum_B(r(A+B)/2)
@@ -139,11 +161,14 @@ namespace osl
 	void changeTurn() {}
 	/** この時 state は move する前
 	 */
-	void doSimpleMove(const SimpleState& state,Position from, Position to, 
-			  int promote_mask);
-	void doDropMove(const SimpleState& state,Position to,Ptype ptype);
-	void doCaptureMove(const SimpleState& state,Position from, Position to, 
-			   Piece victim,int promote_mask);
+	int expect(const SimpleState& state, Move m) const;
+	/** この時 state は move した後
+	 */
+	void update(const SimpleState& new_state, Move last_move)
+	{
+	  base_t::val += Eval::diffWithUpdate(new_state, last_move);
+	}
+	  
 	static int diffWithMove(const SimpleState& state, Move move)
 	{
 	  // TRICK: Eval::diffXXX とすることでsubclassによるoverrideを可能にする

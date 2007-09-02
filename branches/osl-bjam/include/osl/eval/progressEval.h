@@ -3,6 +3,7 @@
 #ifndef EVAL_PROGRESSEVAL_H
 #define EVAL_PROGRESSEVAL_H
 
+#include "osl/effect_util/pin.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/minorPieceBonus.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
@@ -33,6 +34,10 @@ namespace osl
       progress_t current_progress;
       defense_t defense_effect;
       MinorPieceBonus minor_piece_bonus;
+      int pin_bonus;
+      // Records pinned pieces of a player, not the opponent's
+      // (owner of pieces == player)
+      CArray<PieceMask, 2> pin_mask;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
       };
@@ -43,6 +48,7 @@ namespace osl
 	  current_progress(state), defense_effect(state),
 	  minor_piece_bonus(state), cache(INVALID)
       {
+	pin_bonus = calculatePinBonus(state);
 	assert(initialized());
       }
       void changeTurn() {}
@@ -81,7 +87,8 @@ namespace osl
 			      Progress16 white,
 			      Progress16 black_defense,
 			      Progress16 white_defense,
-			      int minor_piece_bonus)
+			      int minor_piece_bonus,
+			      int pin_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
 	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
@@ -101,6 +108,7 @@ namespace osl
 				/ 16);
 
 	result += minor_piece_bonus;
+	result += pin_bonus * progress16.value() / 16;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
@@ -120,7 +128,8 @@ namespace osl
 			     current_progress.progress16(WHITE),
 			     defense_effect.progress16(BLACK),
 			     defense_effect.progress16(WHITE),
-			     minor_piece_bonus.value(progress16()));
+			     minor_piece_bonus.value(progress16()),
+			     pin_bonus);
 	  return cache;
 	}
       }
@@ -132,34 +141,28 @@ namespace osl
 			    container::PieceValues&);
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
-      void doSimpleMove(const NumEffectState& state,
-			Position from, Position to,  int promote_mask)
-      {
-	opening_eval.doSimpleMove(state,from,to,promote_mask);
-	endgame_eval.doSimpleMove(state,from,to,promote_mask);
-	current_progress.doSimpleMove(state,from,to,promote_mask);
-	defense_effect.doSimpleMove(state,from,to,promote_mask);
-	minor_piece_bonus.doSimpleMove(state,from,to,promote_mask);
-	invalidateCache();
+      int expect(const NumEffectState& state, Move move) const {
+	if (move.isPass())
+	  return value();
+	progress_t new_progress = current_progress.expect(state, move);
+	return composeValue(opening_eval.expect(state, move), endgame_eval.expect(state, move), 
+			    progress16(), new_progress.progress16(BLACK),
+			    new_progress.progress16(WHITE),
+			    defense_effect.progress16(BLACK),
+			    defense_effect.progress16(WHITE),
+			    minor_piece_bonus.value(progress16()),
+			    pin_bonus);
       }
-      void doDropMove(const NumEffectState& state,Position to,Ptype ptype)
+      void update(const NumEffectState& new_state, Move last_move)
       {
-	opening_eval.doDropMove(state,to,ptype);
-	endgame_eval.doDropMove(state,to,ptype);
-	current_progress.doDropMove(state,to,ptype);
-	defense_effect.doDropMove(state,to,ptype);
-	minor_piece_bonus.doDropMove(state,to,ptype);
-	invalidateCache();
-      }
-      void doCaptureMove(const NumEffectState& state,
-			 Position from, Position to, 
-			 Piece victim,int promote_mask)
-      {
-	opening_eval.doCaptureMove(state,from,to,victim,promote_mask);
-	endgame_eval.doCaptureMove(state,from,to,victim,promote_mask);
-	current_progress.doCaptureMove(state,from,to,victim,promote_mask);
-	defense_effect.doCaptureMove(state,from,to,victim,promote_mask);
-	minor_piece_bonus.doCaptureMove(state,from,to,victim,promote_mask);
+	if (last_move.isPass())
+	  return;
+	opening_eval.update(new_state, last_move);
+	endgame_eval.update(new_state, last_move);
+	current_progress.update(new_state, last_move);
+	defense_effect.update(new_state, last_move);
+	minor_piece_bonus.update(new_state, last_move);
+	pin_bonus = calculatePinBonus(new_state);
 	invalidateCache();
       }
     public:
@@ -169,7 +172,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), 0);
+			    Progress16(0), 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)
@@ -177,7 +180,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), Progress16(0), 0);
+			    Progress16(0), Progress16(0), 0, 0);
       }
       // for debug
       int minorPieceValue() const { 
@@ -185,6 +188,36 @@ namespace osl
       }
       int openingValue() const { return opening_eval.value(); }
       int endgameValue() const { return endgame_eval.value(); }
+
+      // public for debugging purpose only
+      // also updates pin_mask
+      int calculatePinBonus(const NumEffectState& state)
+      {
+	int bonus = 0;
+	const Piece black_king = state.getKingPiece<BLACK>();
+	const Piece white_king = state.getKingPiece<WHITE>();
+	osl::container::PieceMask white_mask =
+	  pin_mask[playerToIndex(WHITE)] =
+	  osl::effect_util::Pin::make(state, WHITE);
+	while (white_mask.any())
+	{
+	  bonus += endgame_eval.valueOf(
+	    black_king, white_king,
+	    state.getPieceOf(white_mask.takeOneBit())) / 4;
+	}
+
+	osl::container::PieceMask black_mask =
+	  pin_mask[playerToIndex(BLACK)] = 
+	  osl::effect_util::Pin::make(state, BLACK);
+	while (black_mask.any())
+	{
+	  bonus -= endgame_eval.valueOf(
+	    black_king, white_king,
+	    state.getPieceOf(black_mask.takeOneBit())) / 4;
+	}
+	
+	return bonus;
+      }
 
       int attackBonus() const
       {

@@ -8,9 +8,6 @@
 #include "osl/search/historyTable.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
-#ifdef OSL_SMP
-# include "osl/search/parallelSearch.h"
-#endif
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
@@ -84,22 +81,22 @@ namespace osl
     };
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
+    class AlphaBeta2Parallel;
     /**
      */
     class SearchState2Core
     {
+      friend class AlphaBeta2Parallel;
     public:
+      enum { MaxDepth = 64 };
       typedef DualCheckmateSearcher<> checkmate_t;
     private:
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
-      const Worker *worker_cache;
 #ifdef OSL_SMP
     public:
-      void setCheckmateSearcher(checkmate_t *new_checkmate,
-				const Worker *new_worker) {
+      void setCheckmateSearcher(checkmate_t *new_checkmate) {
 	checkmate_searcher = new_checkmate;
-	worker_cache = new_worker;
       }
     private:
 #endif
@@ -110,32 +107,13 @@ namespace osl
       RecordStack2 record_stack;
       RepetitionCounter repetition_counter;
       boost::shared_ptr<SearchState2Shared> shared;
-      /**
-       * 値によっては探索中止
-       */
-      volatile int stop_flag;
-      bool has_stop_alarm;
     public:
+      volatile bool stop;
+      static CArray<int, MaxDepth> depth_node_count_quiesce;
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();
       int curDepth() const { return history().size() - root_depth; }
 
-      // timer 関係
-      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stop_flag); }
-      void setTimeOut(int seconds);
-      void resetTimeOut();
-      bool timerAvailable() const { return stop_flag == Alarm::WATCHING; }
-    private:
-      void throwTimeOut();
-    public:
-      void testTimeOut() { 
-	if (stop_flag == Alarm::TIMEOUT)
-	  throwTimeOut();
-#ifdef OSL_SMP
-	if (worker_cache)
-	  worker_cache->checkStop();
-#endif
-      }
       /**
        * state のコピーを行う.
        *

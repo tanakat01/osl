@@ -16,7 +16,8 @@ class EndgameAttackDeffenseTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(EndgameAttackDeffenseTest);
   CPPUNIT_TEST(testStand);
   CPPUNIT_TEST(testMax);
-  CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testYagura);
   CPPUNIT_TEST(testBlockingSilver);
   CPPUNIT_TEST(testInitial);
@@ -24,7 +25,8 @@ class EndgameAttackDeffenseTest : public CppUnit::TestFixture
 public:
   void testMax();
   void testStand();
-  void testConsistent();
+  void testConsistentUpdate();
+  void testConsistentExpect();
   void testYagura();
   void testBlockingSilver();
   void testInitial();
@@ -126,9 +128,14 @@ void EndgameAttackDeffenseTest::testStand()
 		       Ptype_Eval_Table.value(PAWN), white_rook);
 }
 
-void EndgameAttackDeffenseTest::testConsistent()
+void EndgameAttackDeffenseTest::testConsistentUpdate()
 {
-  consistencyTest<AttackDefense>();
+  consistencyTestUpdate<AttackDefense>();
+}
+
+void EndgameAttackDeffenseTest::testConsistentExpect()
+{
+  consistencyTestExpect<AttackDefense>();
 }
 
 void EndgameAttackDeffenseTest::testYagura()

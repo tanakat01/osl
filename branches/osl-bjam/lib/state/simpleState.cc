@@ -209,7 +209,13 @@ void osl::SimpleState::setPieceAll(Player player) {
     if (!used_mask.test(num)) {
       used_mask.set(num);
       stand_mask[playerToIndex(player)].set(num);
-      Piece p(player,Piece_Table.getPtypeOf(num),num,Position::STAND());
+      Player pplayer = player;
+      /* 片玉しかない問題のため */
+      if (num==PtypeTraits<KING>::indexMin+playerToIndex(alt(player)))
+      {
+	pplayer=alt(player);
+      }
+      Piece p(pplayer,Piece_Table.getPtypeOf(num),num,Position::STAND());
       setPieceOf(num,p);
     }
   }

@@ -56,13 +56,11 @@ LIB_BOARD_OBJS = \
 	container/pieceVector.o container/ptypeOPositionVector.o \
 	container/nearMask.o container/pieceValues.o container/position8.o \
 	eval/pieceEval.o eval/progressEval.o \
-	eval/eachPlayerPieceEval.o eval/eachPlayerAttackDefense.o \
-	eval/eachPlayerProgressEval.o \
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
-	state/pawnMaskState.o state/evalHashEffectState.o \
+	state/pawnMaskState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
@@ -75,14 +73,19 @@ LIB_BOARD_OBJS = \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o misc/nonBlockDelete.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
+	misc/ncores.o \
 	enter_king/enterKing.o
 LIB_SEARCH_OBJS = \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
-	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS))
-#	$(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
+	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
+	c/facade.o
+
+ifdef USE_NTESUKI
+ LIB_SEARCH_OBJS += $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
+endif
 
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの
@@ -108,7 +111,7 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o analyzer/recordSet_.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o \
-	parallelSearch.o checkmateSearcherHolder.o sortCaptureMoves.o \
+	parallelSearch.o alphaBeta2Parallel.o checkmateSearcherHolder.o sortCaptureMoves.o \
 	moveGenerator.o
 CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o visitedCounter.o \
@@ -123,9 +126,9 @@ CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
 	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
 	analyzer/proofTreeDepth.o 
-NTESUKI_OBJS = pdNtesukiRecord.o pdNtesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
-	dumpPdNtesukiTable.o ntesukiSearcher.o ntesukiCheckmateReason.o ntesukiSimulationSearcher.o \
-	ntesukiMoveGeneratorAttack.o ntesukiMoveGeneratorDefense.o
+NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
+	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
+	ntesukiMoveGenerator.o
 CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
@@ -138,7 +141,8 @@ STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	instanceMultiplier.o sparseInstance.o
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
-	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o
+	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o \
+	neighboring8Effect.o
 GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \

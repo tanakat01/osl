@@ -245,29 +245,20 @@ namespace osl
     private:
       void addVal(int d) { val+=d; }
     public:
-      // 駒の増減はなし
-      // しかし，promote時は変化
-      void doSimpleMove(const SimpleState& state,Position from, Position /*to*/, 
-			int promote_mask)
+      /** state でmoveを指した後の評価値を予測 */
+      int expect(const SimpleState& /*state*/, Move move) const
       {
-	const Piece p0=state.getPieceOnBoard(from);
-	const Piece new_piece=p0.promoteWithMask(promote_mask);
-	addVal(Ptype_Eval_Table.value(new_piece.ptypeO())
-	       - Ptype_Eval_Table.value(p0.ptypeO()));
-      }
-      void doDropMove(const SimpleState&, Position, Ptype)
-      {
-      }
-      void doCaptureMove(const SimpleState& state,Position from, Position /*to*/, 
-			 Piece target, int promote_mask)
-      {
-	const Piece p0=state.getPieceOnBoard(from);
-	const Piece new_piece=p0.promoteWithMask(promote_mask);
-	const PtypeO capturePtypeO=target.ptypeO();
-	addVal(Ptype_Eval_Table.value(new_piece.ptypeO())-
-	       Ptype_Eval_Table.value(p0.ptypeO())+
-	       Ptype_Eval_Table.value(captured(capturePtypeO))-
-	       Ptype_Eval_Table.value(capturePtypeO));
+	if (move.isPass() || move.isDrop())
+	  return value();
+	const PtypeO ptypeO=move.ptypeO();
+	const PtypeO captured=move.capturePtypeO();
+	int result = val 
+	  + Ptype_Eval_Table.value(ptypeO)
+	  - Ptype_Eval_Table.value(move.oldPtypeO());
+	if (getPtype(captured) != PTYPE_EMPTY)
+	  result += Ptype_Eval_Table.value(osl::captured(captured))
+	    - Ptype_Eval_Table.value(captured);
+	return result;
       }
 
       const Progress32 progress32() const { return Progress32(0); }
@@ -281,6 +272,20 @@ namespace osl
       static int value(PtypeO ptypeO)
       {
 	return Ptype_Eval_Table.value(ptypeO);
+      }
+
+      void update(const SimpleState& /*new_state*/, Move last_move)
+      {
+	if (last_move.isPass() || last_move.isDrop())
+	  return;
+
+	addVal(Ptype_Eval_Table.value(last_move.ptypeO())
+	       - Ptype_Eval_Table.value(last_move.oldPtypeO()));
+	if (last_move.capturePtype() != PTYPE_EMPTY) {
+	  const PtypeO capture_ptypeo = last_move.capturePtypeO();
+	  addVal(Ptype_Eval_Table.value(captured(capture_ptypeo))
+		 - Ptype_Eval_Table.value(capture_ptypeo));
+	}
       }
     };
 

@@ -12,7 +12,7 @@ namespace osl{
      * n 手すきを探索した結果を保存しておくための型.
      * 現在では checkmate の ProofDisProof
      */
-    typedef ProofDisproof PdNtesukiResult;
+    typedef ProofDisproof NtesukiResult;
   }
 }
 #endif /* _ID_NTESUKI_RESULT_H */

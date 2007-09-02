@@ -2,12 +2,15 @@
  * parallelSearch.cc
  */
 #include "osl/search/parallelSearch.h"
+#include "osl/misc/ncores.h"
 #include <bitset>
 #include <iostream>
 #include <time.h>
 
 #ifndef OSL_NCPUS
-#  define OSL_NCPUS 4
+static const int default_ncpus = osl::misc::ncores();
+#else
+static const int default_ncpus = OSL_NCPUS;
 #endif
 
 osl::search::ParallelSearch osl::search::parallelSearch;
@@ -75,24 +78,17 @@ void osl::search::JobContent::checkStop(){
 }
 
 void osl::search::JobContent::stopNow() {
-  // std::cerr << "stopped job id " << id() << "\n";
   must_stop_now=true;
   boost::mutex::scoped_lock lk(mutex);
   for (list_t::iterator p=children.begin(); p!=children.end(); ++p) {
-#if 0
-    if (*p) {
-      if (! (*p)->stopping()) 
-	(*p)->stopNow();
-      p->reset();
-    }
-#else
     if (boost::shared_ptr<JobContent> ptr = p->lock()) {
       if (! ptr->stopping()) {
-	// std::cerr << "  => stop job id " << (ptr ? ptr->id() : -1) << "\n";
 	ptr->stopNow();
+	Worker *worker = ptr->getWorker();
+	if (worker)
+	  worker->block_condition.notify_one();
       }
     }
-#endif
   }
 }
 
@@ -112,34 +108,29 @@ void osl::search::JobContent::dump() const {
 
 /* ------------------------------------------------------------------------- */
 osl::search::JobPool::iterator
-osl::search::JobPool::getBlockingJob(uint64_t blocking)
+osl::search::JobPool::getBlockingJob(uint64_t blocking, uint64_t sibling)
 {
   for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
-    if (blocking & ~(p->getBlocking()))
+    if ((blocking & p->getBlocking())
+	!= blocking)
+      continue;
+    if ((sibling | p->getBlocking())
+	== 0)
       continue;
     return p;
   }
   return end();
 }
 
-osl::search::JobPool::iterator
-osl::search::JobPool::getBlockingJobLeast(uint64_t blocking)
-{
-  iterator last_found = jobs.end();
-  for (iterator p=jobs.begin(); p!=jobs.end(); ++p) {
-    if (blocking & ~(p->getBlocking()))
-      continue;
-    last_found = p;
-  }
-  return last_found;
-}
-
 /* ------------------------------------------------------------------------- */
 void osl::search::Worker::operator()(void) {
   th=new boost::thread();
   for (;;) {
+    setWaiting(true);
+    assert(waitingBlock() == 0);
     try{
       Job job=parent->getJob(this);
+      setWaiting(false);
       SetCurrentJobLock lock(*this,job);
       job();
     }
@@ -199,7 +190,7 @@ void osl::search::Worker::checkStop() const {
 
 osl::search::
 ParallelSearch::ParallelSearch() 
-  : num_actives(1), waiting(0), num_cpus(OSL_NCPUS), master_stop_flag(0),
+  : num_actives(1), waiting(0), num_cpus(default_ncpus), master_stop_flag(0),
     verbose(false)
 {
 #ifdef ONE_THREAD_PER_PROC
@@ -254,31 +245,7 @@ ParallelSearch::getJobNonBlock(Worker *w)
 }
 
 const osl::search::Job osl::search::
-ParallelSearch::getJobNonBlockLeast(Worker *w)
-{
-  w->checkStop();		// may throw
-  {
-    boost::mutex::scoped_lock lk(shared_mutex);
-    int max_priority=-1;
-    int max_i= -1;
-    for (size_t i=0;i<workers.size();i++) {
-      int priority=workers[i]->getPriorityMax();
-      if (priority>max_priority) {
-	max_priority=priority;
-	max_i=i;
-      }
-    }
-    if (max_i>=0) {
-      Job ret=workers[max_i]->getJobMax(w);
-      assert(!ret.isNull());
-      return ret;
-    }
-  }
-  return Job();
-}
-
-const osl::search::Job osl::search::
-ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking)
+ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking, uint64_t sibling)
 {
   w->checkStop();		// may throw
   {
@@ -288,7 +255,7 @@ ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking)
     int min_i= -1;
     JobPool::iterator min_p;
     for (size_t i=0;i<workers.size();i++) {
-      JobPool::iterator p = workers[i]->job_pool->getBlockingJob(blocking);
+      JobPool::iterator p = workers[i]->job_pool->getBlockingJob(blocking, sibling);
       if (p == workers[i]->job_pool->end())
 	continue;
       int priority=p->getPriority();
@@ -301,36 +268,7 @@ ParallelSearch::getJobNonBlock(Worker *w, uint64_t blocking)
     if (min_i>=0) {
       Job ret=workers[min_i]->job_pool->getJob(w, min_p);
       assert(!ret.isNull());
-      return ret;
-    }
-  }
-  return Job();
-}
-
-const osl::search::Job osl::search::
-ParallelSearch::getJobNonBlockLeast(Worker *w, uint64_t blocking)
-{
-  w->checkStop();		// may throw
-  {
-    boost::mutex::scoped_lock lk(shared_mutex);
-
-    int max_priority=-1;
-    int max_i= -1;
-    JobPool::iterator max_p;
-    for (size_t i=0;i<workers.size();i++) {
-      JobPool::iterator p = workers[i]->job_pool->getBlockingJobLeast(blocking);
-      if (p == workers[i]->job_pool->end())
-	continue;
-      int priority=p->getPriority();
-      if (priority>max_priority) {
-	max_priority=priority;
-	max_i=i;
-	max_p = p;
-      }
-    }
-    if (max_i>=0) {
-      Job ret=workers[max_i]->job_pool->getJob(w, max_p);
-      assert(!ret.isNull());
+      w->setWaiting(false);
       return ret;
     }
   }
@@ -405,7 +343,7 @@ ParallelSearch::makeWorkers() {
       new boost::thread(WorkerProxy(worker));
     }
     if (waiting.value()!=0) 
-      shared_condition.notify_all();
+      shared_condition.notify_one();
 #else
     if (waiting.value()==0) {
       if (num_actives.value()<num_cpus) {
@@ -497,6 +435,29 @@ ParallelSearch::stopMaster()
   return true;
 }
 
+bool osl::search::
+ParallelSearch::hasWaiting(uint64_t blocking, osl::search::Worker *& who) {
+  who = 0;
+  if (waiting.value())
+    return true;
+  if (numActives() >= numCpus())
+    return false;
+  
+  boost::mutex::scoped_lock lk(shared_mutex);
+  for (size_t i=0;i<workers.size();i++) {
+    if (! workers[i]->isWaiting())
+      continue;
+    if ((workers[i]->waitingBlock() & blocking)
+	== workers[i]->waitingBlock()) {
+      if (workers[i]->waitingSibling() | blocking) {
+	who = workers[i];
+	return true;
+      }
+    }
+  }
+  return false;
+}
+
 void osl::search::
 ParallelSearch::reportWorkers()
 {
@@ -517,11 +478,6 @@ ParallelSearch::reportWorkers()
 		<< "\n";
     }
   }
-}
-
-void debug()
-{
-  osl::search::parallelSearch.reportWorkers();
 }
 
 /* ------------------------------------------------------------------------- */
