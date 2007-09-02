@@ -72,16 +72,22 @@ namespace osl
       unsigned int m_dimA;
       /** regularization term */
       double m_lambda;
+      unsigned int m_lambda_start;
     public:
       // CREATORS
-      explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0);
+      explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0, unsigned int lambda_start=0);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
     protected:
       void init(unsigned int new_dimA) { m_dimA = new_dimA; }
     public:
       // ACCESSORS
+      /** return X^tX * p */
       void prod(const double *p, double *out) const;
+      /** return X^t D X * p, where D is a diagonal matrix */
+      void prodDiag(const double *d, const double *p, double *out) const;
+      /** return X * q */
+      void prodRaw(const double *q, double *out) const;
       unsigned int dim() const;
       /**
        * @return false if the end of sequence (the next call must return
@@ -97,13 +103,18 @@ namespace osl
 		      const unsigned int *non_zero_indices, 
 		      const double *non_zero_values,
 		      const double *p, double *out) const;
+      void addProductDiag(unsigned int non_zeros,
+			  const unsigned int *non_zero_indices, 
+			  const double *non_zero_values,
+			  const double d, const double *p, double *out) const;
     public:
       /**
        * @param xty is b such that Ax=b to solve x
        * @param diag_inv used in order to make diagonal preconditioner of X^tX
        * @return #instances
        */
-      unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
+      virtual unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
+      virtual unsigned int computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_inv) const;
     };    
 
     /**

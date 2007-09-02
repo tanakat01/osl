@@ -69,7 +69,7 @@ namespace osl
 	return finished;
       }
       void setWorker(Worker* w) { worker=w; }
-      const Worker *getWorker() const { return worker; }
+      Worker *getWorker() const { return worker; }
       void checkStop();
       void waitResult();
       int getPriority() const{
@@ -193,17 +193,8 @@ namespace osl
 	ret.setWorker(worker);
 	return ret;
       }
-      const Job getJobMax(Worker *worker) {
-	if (jobs.empty()) 
-	  return Job();
-	Job ret=jobs.back();
-	jobs.pop_back();
-	ret.setWorker(worker);
-	return ret;
-      }
       // iterator を操作する間は shared_mutex をlock
-      iterator getBlockingJob(uint64_t);
-      iterator getBlockingJobLeast(uint64_t);
+      iterator getBlockingJob(uint64_t, uint64_t);
       const Job getJob(Worker *worker, iterator p) 
       {
 	assert(p!=jobs.end());
@@ -228,20 +219,19 @@ namespace osl
       boost::shared_ptr<JobPool> job_pool;
       Job current_job;
       unsigned int thread_id;
+      volatile bool waiting;
+      volatile uint64_t waiting_block;
+      volatile uint64_t sibling;
     public:
       explicit Worker(ParallelSearch* parent,boost::thread* th=0) 
 	: parent(parent),th(th),job_pool(new JobPool()),
-	  thread_id(static_cast<unsigned int>(-1))
+	  thread_id(static_cast<unsigned int>(-1)), waiting(true), waiting_block(0)
       {
       }
       void operator()(void);
       /** call with shared_mutex locked */
       const Job getJob(Worker *w) {
 	Job ret=job_pool->getJob(w);
-	return ret;
-      }
-      const Job getJobMax(Worker *w) {
-	Job ret=job_pool->getJobMax(w);
 	return ret;
       }
       int getPriority() const{
@@ -258,7 +248,10 @@ namespace osl
       /** shared_mutex を lock する */
       bool pop_back_job();
       bool pop_back_job(JobContent*);
-    public:      
+    public:
+      boost::mutex block_mutex;
+      boost::condition block_condition;
+      
       void checkStop() const;
       const Job getCurrentJob() const{
 	return current_job;
@@ -273,6 +266,12 @@ namespace osl
       friend class ParallelSearch;
 
       void stopMaster();
+      bool isWaiting() const { return waiting; }
+      void setWaiting(bool wait) { waiting = wait; }
+      void setWaitingBlock(uint64_t block, uint64_t sib) { waiting = true; waiting_block = block; sibling = sib; }
+      void resetWaitingBlock() { waiting = false; waiting_block = 0; }
+      uint64_t waitingBlock() const { return waiting_block; }
+      uint64_t waitingSibling() const { return sibling; }
     private:
       void setThreadId(unsigned int id) { thread_id = id; }
       /** shared_mutex を lock した状態で呼ぶ */
@@ -347,10 +346,8 @@ namespace osl
       const Job getJob(Worker *w);
       const Job getJobInLock(Worker *w);
       const Job getJobNonBlock(Worker *w);
-      const Job getJobNonBlockLeast(Worker *w);
       /** blocking にbitが立っていれば、そのbitを持つjobのみ */
-      const Job getJobNonBlock(Worker *w, uint64_t blocking);
-      const Job getJobNonBlockLeast(Worker *w, uint64_t blocking);
+      const Job getJobNonBlock(Worker *w, uint64_t blocking, uint64_t sibling);
       /**
        * 現在のスレッドに相当するWorkerを返す．
        * 対応するものがない場合は，新たにallocateする．
@@ -376,6 +373,12 @@ namespace osl
       void setMasterAlarm(AlarmSwitch alarm) { master_stop_flag = alarm; }
       bool stopMaster();
       void reportWorkers();
+
+      int numActives() const { return num_actives.value(); }
+      /* root でwaitしているworkerがあればtrueが帰り、who == 0.
+       * block している人が居れば who にアドレスが入る 
+       */
+      bool hasWaiting(uint64_t blocking, Worker *& who);
     private:
       friend class JobContent;
       friend class IncActiveHelper;

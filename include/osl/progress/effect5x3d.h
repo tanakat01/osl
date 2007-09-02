@@ -75,12 +75,7 @@ namespace osl
 	return progress16each(progress(p));
       }
       // 必要なもの
-      void doSimpleMove(const NumEffectState& state,
-			Position from, Position to,  int promote_mask);
-      void doDropMove(const NumEffectState& state,Position to,Ptype ptype);
-      void doCaptureMove(const NumEffectState& state,
-			 Position from, Position to, 
-			 Piece victim,int promote_mask);
+      void update(const NumEffectState& new_state, Move last_move);
     };
   } // namespace progress
 } // namespace osl

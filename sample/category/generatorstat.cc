@@ -305,8 +305,8 @@ void testFile(const char *filename)
 	totalAllProbAverage.add(p->getLogProb());
       }
     }
-    ApplyMoveOfTurn::doMove(eval, state, move);
     ApplyMoveOfTurn::doMove(state, move);
+    eval.update(state, move);
     history.push(move);
   }
   if (verbose)

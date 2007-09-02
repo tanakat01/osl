@@ -2,17 +2,27 @@
  */
 #include "osl/progress/effect5x3.h"
 #include "consistencyTest.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/record/csaString.h"
+#include "osl/record/csaRecord.h"
+#include "osl/oslConfig.h"
+#include <fstream>
+#include <string>
+#include <iostream>
 
 #include <cppunit/TestCase.h>
 
 class ProgressEffect5x3Test : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(ProgressEffect5x3Test);
-  CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testMakeProgress);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
-  void testConsistent();
+  void testConsistentUpdate();
+  void testMakeProgress();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
@@ -20,9 +30,72 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
 using namespace osl;
 using namespace osl::progress;
 
-void ProgressEffect5x3Test::testConsistent()
+void ProgressEffect5x3Test::testConsistentUpdate()
 {
-  consistencyTest<Effect5x3>();
+  consistencyTestUpdate<Effect5x3>();
+}
+
+static int slowMakeProgressArea(Player attack, const NumEffectState& state,
+				  Position king)
+{  
+  const Position center = Centering5x3::adjustCenter(king);
+
+  const int min_x = center.x() - 2;
+  const int max_x = center.x() + 2;
+  const int min_y = center.y() - 1;
+  const int max_y = center.y() + 1;
+
+
+  // Íø¤­
+  int sum_effect = 0;
+
+  for (int x=min_x; x<=max_x; ++x)
+    {
+      for (int y=min_y; y<=max_y; ++y)
+	{
+	  const Position target(x,y);
+	  sum_effect += state.countEffect(attack, target) * 16;
+	  sum_effect -= (state.countEffect(attack, target) *
+			 std::abs(king.x() - x));
+	}
+    }
+  return sum_effect / 2;
+}
+
+void ProgressEffect5x3Test::testMakeProgress()
+{
+  using namespace osl;
+
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = OslConfig::testCsaFile(file_name);
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    NumEffectState state(rec.getInitialState());
+    
+    for (unsigned int i=0; i<moves.size(); i++){
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+      const Position bk=state.getKingPosition(BLACK);
+      const Position wk=state.getKingPosition(WHITE);
+      int w0=osl::progress::Effect5x3::makeProgress(WHITE,state);
+      int w1=slowMakeProgressArea(BLACK,state,wk)+
+	osl::progress::Effect5x3::makeProgressStand(BLACK,state);
+      CPPUNIT_ASSERT_EQUAL(w0,w1);
+      int b0=osl::progress::Effect5x3::makeProgress(BLACK,state);
+      int b1=slowMakeProgressArea(WHITE,state,bk)+
+	osl::progress::Effect5x3::makeProgressStand(WHITE,state);
+      CPPUNIT_ASSERT_EQUAL(b0,b1);
+    }
+  }
 }
 
 

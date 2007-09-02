@@ -2,7 +2,7 @@
  * 指手生成の速さを見る
  */
 #include "osl/record/csaString.h"
-#include "osl/state/evalHashEffectState.h"
+#include "osl/state/hashEffectState.h"
 #include "osl/container/moveLogProbSet.h"
 #include "osl/apply_move/applyMove.h"
 
@@ -74,12 +74,11 @@ int main(int argc,char **argv)
 {
   // bool effectMode=false;
   bool hashMode=false;
-  bool evalMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:L:hE")) != EOF)
+  while ((c = getopt(argc, argv, "l:L:h")) != EOF)
   {
     switch(c)
     {
@@ -88,8 +87,6 @@ int main(int argc,char **argv)
     case 'L':	limit=atoi(optarg);
       break;
     case 'h':	hashMode=true;
-      break;
-    case 'E':	evalMode=true;
       break;
     default:
       std::cerr << "unknown option\n";
@@ -117,14 +114,7 @@ int main(int argc,char **argv)
   Move lastMove=Move(Position(4,4),Position(4,3),PROOK,
 		     PTYPE_EMPTY,false,BLACK);
   history.push(lastMove);
-  if(evalMode)
-  {
-    std::cerr << "evalMode" << std::endl;
-    EvalHashEffectState eState(state);
-    
-    nextMoves<WHITE,EvalHashEffectState>(eState,0);
-  }
-  else if(hashMode)
+  if(hashMode)
   {
     std::cerr << "hashMode" << std::endl;
     HashEffectState hState(state);

@@ -15,6 +15,8 @@ class CsaTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE( CsaTest );
   CPPUNIT_TEST( testShow );
+  CPPUNIT_TEST( testLoadKatagyoku );
+  CPPUNIT_TEST( testLoadKatagyokuFile );
   CPPUNIT_TEST( testSpeed );
   CPPUNIT_TEST( testSpeedGame );
 
@@ -29,6 +31,8 @@ class CsaTest : public CppUnit::TestFixture
   void setUp();
   void testShow();
   void testLoad();
+  void testLoadKatagyoku();
+  void testLoadKatagyokuFile();
   void testSpeed();
   void testSpeedGame();
 
@@ -81,6 +85,52 @@ void CsaTest::testShow(){
 void CsaTest::testLoad(){
   //  std::cout << rec << std::endl;
   // st/d::cout << irs.getState() << std::endl;
+}
+
+void CsaTest::testLoadKatagyoku(){
+  CsaString csa(
+    "P1 *  *  *  *  *  *  *  * -OU\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  * +FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n");
+  SimpleState sstate=csa.getInitialState();
+  CPPUNIT_ASSERT_EQUAL(BLACK, sstate.getKingPiece(BLACK).owner());
+  CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+		       sstate.getKingPiece(BLACK).position());
+}
+
+void CsaTest::testLoadKatagyokuFile(){
+  const char* test_file_name = "osl_record_csa_testLoadKatagyokuFile.csa";
+  std::ofstream os(test_file_name);
+  os <<
+    "P1 *  *  *  *  *  *  *  * -OU\n"
+    "P2 *  *  *  *  *  *  *  *  * \n"
+    "P3 *  *  *  *  *  *  *  * +FU\n"
+    "P4 *  *  *  *  *  *  *  *  * \n"
+    "P5 *  *  *  *  *  *  *  *  * \n"
+    "P6 *  *  *  *  *  *  *  *  * \n"
+    "P7 *  *  *  *  *  *  *  *  * \n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 *  *  *  *  *  *  *  *  * \n"
+    "P+00KI\n"
+    "P-00AL\n"
+    "+\n";
+  os.close();
+
+  osl::Record myrec=CsaFile(test_file_name).getRecord();
+  osl::SimpleState mystate=myrec.getInitialState();
+  CPPUNIT_ASSERT_EQUAL(BLACK, mystate.getKingPiece(BLACK).owner());
+  CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+		       mystate.getKingPiece(BLACK).position());
+  unlink(test_file_name);
 }
 
 struct posToInt {

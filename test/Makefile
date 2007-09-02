@@ -18,6 +18,11 @@ CXXFLAGS = $(CXXOPTFLAGS) $(OTHERFLAGS) \
 
 PROGRAMS = testBoard testSearch testAll testCategory testOpening
 
+ifdef USE_NTESUKI
+ TEST_OBJS += $(Q_NTESUKI_OBJS)
+ PROGRAMS += testNtesuki
+endif
+
 all : 
 	$(MAKE) update-lib
 	$(MAKE) test-target
@@ -26,17 +31,17 @@ update-lib:
 	cd $(OSL_HOME)/lib; $(MAKE)
 
 BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
-	centering3x3.t.o centering5x3.t.o neighboring8.t.o ptypeList.t.o \
+	centering3x3.t.o centering5x3.t.o ptypeList.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o repetitionCounter.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
 	container/moveLogProbVector.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
-	eval/evalState.t.o eval/pieceEval.t.o eval/progressEval.t.o  \
-	eval/eachPlayerAttackDefense.t.o \
+	eval/pieceEval.t.o eval/progressEval.t.o  \
+	eval/minorPieceBonus.t.o \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
-	eval/ppair/piecePairPieceEval.t.o eval/eachPlayerPieceEval.t.o \
+	eval/ppair/piecePairPieceEval.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
 	eval/endgame/attackDefense.t.o \
 	state/simpleState.t.o \
@@ -65,7 +70,7 @@ MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
-	effectUtil.t.o sendOffPosition.t.o
+	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o 
 THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
@@ -88,10 +93,8 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	analyzer/proofTreeDepth.t.o 
-NTESUKI_OBJS = pdNtesukiResult.t.o pdNtesukiRecord.t.o pdNtesukiTable.t.o \
-	ntesukiCheckmateReason.t.o \
+NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
-#idntesuki.t.o  idNtesukiResult.t.o idNtesukiRecord.t.o idNtesukiTable.t.o 
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
 	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
@@ -112,7 +115,7 @@ Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) \
  $(MISC_OBJS)
-# $(Q_NTESUKI_OBJS)
+
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 

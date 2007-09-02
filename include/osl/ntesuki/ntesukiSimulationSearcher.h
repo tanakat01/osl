@@ -1,8 +1,8 @@
-/* dfpnnteskiSimulation.h
+/* ntesukiSimulationSearcher.h
  */
-#ifndef _NTESUKI_DFPN_NTESUKI_SIMULATION
-#define _NTESUKI_DFPN_NTESUKI_SIMULATION
-#include "osl/ntesuki/pdNtesukiTable.h"
+#ifndef __NTESUKI_SIMULATION_SEARCHER_H
+#define __NTESUKI_SIMULATION_SEARCHER_H
+#include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
 #include "ntesukiExceptions.h"
 
@@ -19,17 +19,22 @@ namespace osl
       unsigned int node_count;
       /** 経過をどこまで表示するか */
       bool verbose;
+
+      /** Simulation 結果の統計 */
+      unsigned int proof_count;
+      unsigned int proof_success_count;
+      unsigned int light_proof_success_count;
+      unsigned int disproof_count;
+      unsigned int disproof_success_count;
     public:
       bool debug;
     private:
-
-      PdNtesukiResult result;
+      NtesukiResult result;
       state_t& state;
-      NtesukiAttackMoveGenerator *gam;
-      NtesukiDefenseMoveGenerator *gdm;
+      NtesukiMoveGenerator *mg;
       PathEncoding& path;
-      PdNtesukiTable& table_black;
-      PdNtesukiTable& table_white;
+      NtesukiTable& table;
+      NtesukiRecord::ISScheme isscheme;
 
       /*
        * helpers
@@ -41,62 +46,63 @@ namespace osl
 
       /* Utilities
        */
-      bool find_move(const NtesukiMove& move, const NtesukiMoveList &moves)
-      {
-	for (size_t i = 0; i < moves.size(); ++i)
-	  if (move == moves[i]) return true;
-	return false;
-      }
-
       template<Player P>
-      PdNtesukiTable &
-      getTable()
-      {
-	return (P == BLACK) ? table_black : table_white;
-      }
+      bool
+      isSafeMove(const Move move,
+		 int pass_left);
 
+      template <Player P>
+      Move
+      adjustMove(Move candidate) const
+      {
+	assert(candidate.isValid());
+	if (! candidate.isDrop())
+	{
+	  const Ptype existing = state.getPieceOnBoard(candidate.to()).ptype();
+	  candidate.setCapturePtype(existing);
+	}
+	return candidate;
+      }
+      
       /**
        * Proof 攻撃に関する計算
        */
       template <Player P>
-      void attackForProof(const HashKey& key,
-			  const HashKey& key_orig,
+      void attackForProof(NtesukiRecord* record,
+			  const NtesukiRecord* record_orig,
 			  const unsigned int passLeft,
-			  unsigned short distance);
+			  const Move last_move);
       /**
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForProof(const HashKey& key,
-			   const HashKey& key_orig,
+      void defenseForProof(NtesukiRecord* record,
+			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance,
-			   Position last_to);
+			   const Move last_move);
       /**
        * Disproof 攻撃に関する計算
        */
       template <Player P>
-      void attackForDisproof(const HashKey& key,
-			     const HashKey& key_orig,
+      void attackForDisproof(NtesukiRecord* record,
+			     const NtesukiRecord* record_orig,
 			     const unsigned int passLeft,
-			     unsigned short distance);
+			     const Move last_move);
       /**
        * Disproof 防御に関する計算
        */
       template <Player P>
-      void defenseForDisproof(const HashKey& key,
-			      const HashKey& key_orig,
+      void defenseForDisproof(NtesukiRecord* record,
+			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
-			      unsigned short distance,
-			      Position last_to);
+			      const Move last_move);
 
     public:
       NtesukiSimulationSearcher(state_t& state,
-				NtesukiAttackMoveGenerator *gam,
-				NtesukiDefenseMoveGenerator *gdm,
+				NtesukiMoveGenerator *mg,
 				PathEncoding& path,
-				PdNtesukiTable& table_black,
-				PdNtesukiTable& table_white,
+				NtesukiTable& table,
+				NtesukiRecord::ISScheme isscheme,
 				bool verbose = false);
       ~NtesukiSimulationSearcher();
 
@@ -106,10 +112,10 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackProof(const HashKey& key,
-			   const HashKey& key_orig,
+      startFromAttackProof(NtesukiRecord* record,
+			   const NtesukiRecord* record_orig,
 			   const unsigned int passLeft,
-			   unsigned short distance);
+			   const Move last_move);
 
       /**
        * Start simulation to proof, P as Defender.
@@ -117,11 +123,10 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseProof(const HashKey& key,
-			    const HashKey& key_orig,
+      startFromDefenseProof(NtesukiRecord* record,
+			    const NtesukiRecord* record_orig,
 			    const unsigned int passLeft,
-			    unsigned short distance,
-			    const Position& last_to);
+			    const Move last_move);
 
       /**
        * Start simulation to disproof, P as Attacker.
@@ -129,10 +134,10 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromAttackDisproof(const HashKey& key,
-			      const HashKey& key_orig,
+      startFromAttackDisproof(NtesukiRecord* record,
+			      const NtesukiRecord* record_orig,
 			      const unsigned int passLeft,
-			      unsigned short distance);
+			      const Move last_move);
 
       /**
        * Start simulation to disproof, P as Defender.
@@ -140,17 +145,16 @@ namespace osl
        */
       template <Player P>
       bool
-      startFromDefenseDisproof(const HashKey& key,
-			       const HashKey& key_orig,
+      startFromDefenseDisproof(NtesukiRecord* record,
+			       const NtesukiRecord* record_orig,
 			       const unsigned int passLeft,
-			       unsigned short distance,
-			       const Position& last_to);
+			       const Move last_move);
 
       unsigned int nodeCount() const { return node_count; }
     };
   } //ntesuki
 } //osl
-#endif /* _NTESUKI_DFPN_NTESUKI_SIMULATION */
+#endif /* _NTESUKI_SIMULATION_SEARCHER_H */
 
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -569,6 +569,53 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
   }
 }
 
+#ifdef USE_CHECKMATE_FIND_DAG_ORIGIN
+osl::CheckHashRecord*
+osl::CheckHashRecord::getGrandParentForDag(bool isAttackNode,
+					   osl::CheckHashRecord* child)
+{
+  if ((! parent) || (! parent->parent))
+    return NULL;
+  // loop ¤Îµ¿¤¤
+  if (parent->useMaxInsteadOfSum || parent->parent->useMaxInsteadOfSum)
+    return NULL;
+  if ((!isAttackNode)
+      ? (parent->proof() != proof())
+      : (parent->disproof() != disproof()))
+    return NULL;
+
+  child = parent;
+  return parent->parent;
+}
+
+
+osl::CheckHashRecord *
+osl::CheckHashRecord::findDagOrigin(CheckHashRecord *other, bool isAttackNode)
+{
+  if (! other)
+    return 0;
+  assert(this != other);
+
+  CheckHashRecord *cur_child = NULL;
+  CheckHashRecord *cur = getGrandParentForDag(isAttackNode, cur_child);
+  while (cur)
+  {
+    CheckHashRecord *work_child = NULL;
+    CheckHashRecord *work = other->getGrandParentForDag(isAttackNode,
+							work_child);
+    while (work)
+    {
+      if (cur == work)
+      {
+	
+      }
+      work = work->getGrandParentForDag(isAttackNode, work_child);
+    } 
+    cur = cur->getGrandParentForDag(isAttackNode, cur_child);
+  }
+  return 0;
+}
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

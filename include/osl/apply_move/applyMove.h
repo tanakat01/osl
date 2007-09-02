@@ -138,42 +138,6 @@ namespace osl
 	}
 	state.changeTurn();
       }
-
-      /**
-       * 評価関数などに変更を反映させるときの interface
-       *
-       * 普段は EvalState::doMove が面倒を見るが，
-       * EvalState とは別にテストしたいときに用いる
-       * @param Eval PieceEval とか Progress など
-       */
-      template<typename Eval, typename State>
-      static void doMove(Eval& e, const State& state, Move move)
-      {
-	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
-	assert(state.getTurn() == move.player());
-	e.changeTurn();
-	if (move.isPass())
-	  return;
-	const Position from = move.from();
-	const Position to = move.to();
-	if (from.isPieceStand())
-	{
-	  e.doDropMove(state, to, move.ptype());
-	}
-	else
-	{
-	  const Piece captured = state.getPieceOnBoard(to);
-	  if (captured != Piece::EMPTY())
-	  {
-	    e.doCaptureMove(state, from, to, captured, move.promoteMask());
-	  }
-	  else
-	  {
-	    e.doSimpleMove(state, from, to, move.promoteMask());
-	  }
-	}
-      }
-
     };
   } // namespace apply_move
   using apply_move::ApplyPass;

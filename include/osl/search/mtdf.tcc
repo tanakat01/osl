@@ -36,10 +36,6 @@ template <class Eval,typename MoveGenerator, typename Table, typename Recorder, 
 osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 ~MTDF() 
 {
-#ifdef OSL_SMP
-  if (checkmate_holder.use_count() == 1)
-    NonBlockDelete::reset(checkmate_holder);
-#endif
 }
 
 template <class Eval,typename MoveGenerator, typename Table, typename Recorder, typename Probabilities>
@@ -171,7 +167,6 @@ computeBestMoveIteratively(int limit, const int step,
       best_move = computeBestMove(limit_iterative, current_timer);
       if (base_t::table->isVerbose())
 	std::cerr << "selected " << record::csa::show(best_move) << "\n";
-      memory_tester.testTimeOut();
       if (best_move.isNormal())
       {
 	bool time_over = false;
@@ -211,6 +206,7 @@ computeBestMoveIteratively(int limit, const int step,
 	    std::cerr << "iteration stop at " << limit_iterative << "\n";
 	  return best_move;
 	}
+	memory_tester.testTimeOut();
       }
       limit_iterative += step;
     }
@@ -250,6 +246,29 @@ computeBestMoveIteratively(int limit, const int step,
   return best_move;
 }
 
+namespace osl
+{
+  namespace search
+  {
+    // 本来、new で確保したrecordをRecordStackに登録するとdangling pointerになる可能性がある。
+    // 今のところ読み出すことはないので問題ないはずだが、設計が悪い。
+    // assert があるため取り急ぎrootだけ対策。
+    struct ResetRootRecord
+    {
+      SearchState *state;
+      bool reset;
+      ResetRootRecord(SearchState *s, bool r) : state(s), reset(r)
+      {
+      }
+      ~ResetRootRecord()
+      {
+	if (reset)
+	  state->setRootRecord(0);
+      }
+    };
+  }
+}
+
 /**
  * メインの探索.
  * 最初に low/high fail を判定し専用関数に後を任せる
@@ -277,6 +296,7 @@ computeBestMoveOfPlayer(int limit)
     record_if_not_allocated.reset(new SimpleHashRecord());
     record = record_if_not_allocated.get();
   }
+  ResetRootRecord reset_root_record_lock(&memory_tester, record_if_not_allocated.get());
   assert(record);
   assert(memory_tester.rootRecord() == 0
 	 || memory_tester.rootRecord() == record);

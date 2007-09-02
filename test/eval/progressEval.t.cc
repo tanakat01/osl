@@ -1,5 +1,6 @@
 /* progressEval.t.cc
  */
+#include "osl/eval/endgame/attackDefense.h"
 #include "osl/eval/progressEval.h"
 #include "osl/record/csaString.h"
 #include "consistencyTest.h"
@@ -12,15 +13,18 @@ class ProgressEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testLoad);
   // 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testBeginning);
-  CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   // 
   CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testBeginning();
-  void testConsistent();
+  void testConsistentUpdate();
+  void testConsistentExpect();
   void testInitial();
+  void testPinBonus();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEvalTest);
@@ -73,11 +77,72 @@ void ProgressEvalTest::testLoad()
   CPPUNIT_ASSERT(ProgressEval::setUp());
 }
 
-void ProgressEvalTest::testConsistent()
+void ProgressEvalTest::testConsistentUpdate()
 {
-  consistencyTest<ProgressEval>();
+  consistencyTestUpdate<ProgressEval>();
 }
 
+void ProgressEvalTest::testConsistentExpect()
+{
+  consistencyTestExpect<ProgressEval>(16000); // 48000
+}
+
+void ProgressEvalTest::testPinBonus()
+{
+  {
+    const NumEffectState state(
+      CsaString("P1-KY-KE *  *  *  *  * -KE-KY\n"
+		"P2 * -HI *  *  *  * -KI-OU * \n"
+		"P3-FU-FU-FU-FU * -KI-GI-FU-FU\n"
+		"P4 *  *  *  * -FU-KA-FU *  * \n"
+		"P5 *  *  *  *  * -FU *  *  * \n"
+		"P6 *  * +FU+FU+FU *  *  *  * \n"
+		"P7+FU+FU * +KI * +FU+FU+FU+FU\n"
+		"P8 * +OU+GI *  *  *  * -HI * \n"
+		"P9+KY+KE+KA+KI *  *  * +KE+KY\n"
+		"P+00GI\n"
+		"P-00GI\n"
+		"+\n").getInitialState());
+    ProgressEval eval(state);
+    endgame::AttackDefense endgame(state);
+    const Piece black_king = state.getKingPiece<BLACK>();
+    const Piece white_king = state.getKingPiece<WHITE>();
+    const int bonus = eval.calculatePinBonus(state);
+    CPPUNIT_ASSERT(bonus < 0);
+    CPPUNIT_ASSERT_EQUAL(
+      -(endgame.valueOf(black_king, white_king,
+			state.getPieceAt(Position(6, 6))) +
+	endgame.valueOf(black_king, white_king,
+			state.getPieceAt(Position(7, 8)))) / 4,
+      bonus);
+  }
+
+  {
+    const NumEffectState state(
+      CsaString("P1-KY-KE *  *  *  *  * -KE-KY\n"
+		"P2 * +HI *  *  *  * -KI-OU * \n"
+		"P3-FU-FU-FU-FU * -KI-GI-FU-FU\n"
+		"P4 *  *  *  * -FU-KA-FU *  * \n"
+		"P5 *  *  *  *  * -FU *  *  * \n"
+		"P6 *  * +FU+FU+FU *  *  *  * \n"
+		"P7+FU+FU+KE+KI * +FU+FU+FU+FU\n"
+		"P8 * +OU+GI *  *  *  * +HI * \n"
+		"P9+KY * +KA+KI *  *  * +KE+KY\n"
+		"P+00GI\n"
+		"P-00GI\n"
+		"+\n").getInitialState());
+    ProgressEval eval(state);
+    endgame::AttackDefense endgame(state);
+    const Piece black_king = state.getKingPiece<BLACK>();
+    const Piece white_king = state.getKingPiece<WHITE>();
+    const int bonus = eval.calculatePinBonus(state);
+    CPPUNIT_ASSERT(bonus > 0);
+    CPPUNIT_ASSERT_EQUAL(
+      (endgame.valueOf(black_king, white_king,
+		       state.getPieceAt(Position(3, 2))) / 4),
+      bonus);
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

@@ -24,7 +24,8 @@ class PieceEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testComputeDiffAfterTakeBackMulti);
   CPPUNIT_TEST(testIsEvalValueConsistent);
   CPPUNIT_TEST(testCannotTake);
-  CPPUNIT_TEST(testConsistent);
+  CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testSoma);
   CPPUNIT_TEST_SUITE_END();
 public:
@@ -37,7 +38,8 @@ public:
   void testComputeDiffAfterMoveMulti();
   void testComputeDiffAfterTakeBackMulti();
   void testIsEvalValueConsistent();
-  void testConsistent();
+  void testConsistentUpdate();
+  void testConsistentExpect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceEvalTest);
@@ -329,7 +331,7 @@ void PieceEvalTest::testComputeDiffAfterTakeBack()
 			  "+\n").getInitialState());
   {
     const Position p36 = Position(3,6);
-    EffectUtil::showEffect(state2, p36, std::cerr);
+    // EffectUtil::showEffect(state2, p36, std::cerr);
     // 利きがない場所
     const int ret
       = PieceEval::computeDiffAfterTakeBackLimited(WHITE, state2, p36);
@@ -466,8 +468,8 @@ static void testIsEvalValueConsistent(std::string const& fileName){
     const int valWithMoveMulti
       = pb.value() 
       + PieceEval::computeDiffAfterMoveMulti(move.player(), state, move);
-    ApplyMoveOfTurn::doMove(pb, state, move);
     ApplyMoveOfTurn::doMove(state, move);
+    pb.update(state, move);
     
     const int valAfterMove = pb.computeValWithTakeBackLimited
       (move.player(), state, move.to());
@@ -508,9 +510,14 @@ void PieceEvalTest::testIsEvalValueConsistent()
   }
 }
 
-void PieceEvalTest::testConsistent()
+void PieceEvalTest::testConsistentUpdate()
 {
-  consistencyTest<PieceEval>();
+  consistencyTestUpdate<PieceEval>();
+}
+
+void PieceEvalTest::testConsistentExpect()
+{
+  consistencyTestExpect<PieceEval>();
 }
 
 /* ------------------------------------------------------------------------- */

@@ -157,8 +157,8 @@ static void testFile(std::string const& fileName)
     }
     CPPUNIT_ASSERT(found.getLogProb() < 1700);
 
-    ApplyMoveOfTurn::doMove(eval, state, move);
     ApplyMoveOfTurn::doMove(state, move);
+    eval.update(state, move);
     history.push(move);
   }
   if (! isShortTest)

@@ -117,6 +117,74 @@ adjustPairs(const SimpleState& state,
   return diff;
 }
 
+// update
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state,
+		     unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if (p.isOnBoard()) {
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff += Table::Table.valueOf(target, new_index);
+    }
+  }
+  return diff;
+}
+
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state,
+		     unsigned int old_index, unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0; i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff -= Table::Table.valueOf(target, old_index);
+      diff += Table::Table.valueOf(target, new_index);
+    }
+  }
+  diff -= Table::Table.valueOf(old_index, old_index);
+  diff += Table::Table.valueOf(new_index, old_index); // 引きすぎた分
+  return diff;
+}
+
+template <class Table>
+int osl::eval::ppair::PiecePairEvalTableBase<Table>::
+adjustPairsAfterMove(const SimpleState& state, 
+		     unsigned int old_index, unsigned int old_index2, 
+		     unsigned int new_index)
+{
+  int diff = 0;
+  for (int i=0;i<Piece::SIZE; i++) 
+  {
+    const Piece p=state.getPieceOf(i);
+    if(p.isOnBoard()){
+      const unsigned int target = 
+	PiecePairIndex::indexOf(p);
+      diff += Table::Table.valueOf(target, new_index);
+      diff -= Table::Table.valueOf(target, old_index);
+      diff -= Table::Table.valueOf(target, old_index2);
+    }
+  }
+
+  diff += Table::Table.valueOf(new_index, old_index);
+  diff += Table::Table.valueOf(new_index, old_index2);
+
+  diff -= Table::Table.valueOf(old_index, old_index2);
+  diff -= Table::Table.valueOf(old_index, old_index);
+  diff -= Table::Table.valueOf(old_index2, old_index2);
+  return diff;
+}
+
 template <class Table>
 void osl::eval::ppair::PiecePairEvalTableBase<Table>::
 setValues(const SimpleState& state, container::PieceValues& values) 
@@ -163,33 +231,25 @@ PiecePairEval<Eval,Table>::PiecePairEval(const SimpleState& state)
 }
 
 template <class Eval, class Table>
-void osl::eval::ppair::PiecePairEval<Eval,Table>::
-doSimpleMove(const SimpleState& state,Position from, Position to, 
-	     int promote_mask)
+int osl::eval::ppair::PiecePairEval<Eval,Table>::
+expect(const SimpleState& state, Move m) const
 {
-  piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
-  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
-  base_t::val += Eval::diffAfterSimpleMove(state, from, to, promote_mask);
-}
-
-
-template <class Eval, class Table>
-void osl::eval::ppair::PiecePairEval<Eval,Table>::
-doDropMove(const SimpleState& state,Position to,Ptype ptype)
-{
-  piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
+  const Ptype ptype = m.ptype();
+  const Position to = m.to();
   const Player player = state.getTurn();
-  base_t::val += Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype));
-}
-
-template <class Eval, class Table>
-void osl::eval::ppair::PiecePairEval<Eval,Table>::
-doCaptureMove(const SimpleState& state,
-	      Position from, Position to, Piece victim,int promote_mask)
-{
+  if (m.isDrop()) {
+    piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());    
+    return roundUp(this->val + Eval::diffAfterDropMove(state, to, newPtypeO(player, ptype)));
+  }
+  
+  const Position from = m.from();
   piece_pair_assert(state.getPieceAt(from) != Piece::EMPTY());
+  if (m.capturePtype() == PTYPE_EMPTY) {
+    piece_pair_assert(state.getPieceAt(to) == Piece::EMPTY());
+    return roundUp(this->val + Eval::diffAfterSimpleMove(state, from, to, m.promoteMask()));
+  }
   piece_pair_assert(state.getPieceAt(to) != Piece::EMPTY());
-  base_t::val += Eval::diffAfterCaptureMove(state, from, to, victim.ptypeO(), promote_mask);
+  return roundUp(this->val + Eval::diffAfterCaptureMove(state, from, to, m.capturePtypeO(), m.promoteMask()));
 }
 
 #endif /* EVAL_PIECE_PAIR_EVAL_TCC */

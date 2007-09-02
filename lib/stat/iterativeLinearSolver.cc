@@ -80,7 +80,7 @@ osl::stat::
 IterativeLinearSolver::IterativeLinearSolver(const MatrixMultiplier& A, const Preconditioner *M,
 					     size_t max_iteration,
 					     double tolerance)
-  : m_A(&A), m_M(M), m_dim(A.dim()), m_max_iteration(std::max(max_iteration, m_dim)),
+  : m_A(&A), m_M(M), m_dim(A.dim()), m_max_iteration(max_iteration),
     m_tolerance(tolerance)
 {
 }
@@ -98,7 +98,8 @@ IterativeLinearSolver::solve_by_CG(const valarray_t& b, valarray_t& x,
 {
   if (m_dim != b.size())
   {
-    std::cerr << "IterativeLinearSolver: size mismatch between A and b\n";
+    std::cerr << "IterativeLinearSolver: size mismatch between A " 
+	      << m_dim << " and b " << b.size() << "\n";
     return 2;
   }
   if (x.size() != m_dim)
@@ -226,6 +227,8 @@ CG(const Matrix &A, Vector &x, const Vector &b,
   for (int i = 1; i <= max_iter; i++) {
     if (verbose)
       std::cerr << "(" << i << ") " << resid << "\n";
+    if (std::isnan(resid))
+      return 2;
     M.solve(r, z);
     rho = dot(r, z);
     

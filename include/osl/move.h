@@ -152,6 +152,9 @@ namespace osl
       const Ptype result = static_cast<Ptype>((move>>20)&0xf);
       return result;
     }
+    PtypeO capturePtypeO() const {
+      return newPtypeO(alt(player()), capturePtype());
+    }
 
     Player player() const {
       assert(! isInvalid());

@@ -32,15 +32,16 @@ CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPT
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
 PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
-  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc category_perf.cc
+  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc category_perf.cc \
+  progress_perf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
 EVAL_SRCS = show-state.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
-	printPtypeO.cc
+	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
-RECORD_SRCS = check-kisen.cc
+RECORD_SRCS = check-kisen.cc show-ipx.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
 	showRecord.cc show_repetition.cc \
@@ -48,7 +49,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) 
-SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc \
+SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc sort.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
@@ -73,7 +74,7 @@ $(SEARCH_PROGRAMS): $(FILE_OSL_ALL)
 $(BOARD_PROGRAMS): $(FILE_OSL_BOARD)
 
 clean: 
-	rm -f core *.o $(PROGRAMS) nohup.out *~
+	rm -f core *.o */*.o $(PROGRAMS) nohup.out *~
 distclean: clean 
 	rm -f *~
 

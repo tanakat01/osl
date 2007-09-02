@@ -9,7 +9,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check_.h"
-#include "osl/stl/vector.h"
+#include "osl/stl/slist.h"
 #include <cassert>
 #include <algorithm>
 #include <iterator>
@@ -20,32 +20,29 @@ namespace osl
   namespace ntesuki
   {
     // TODO: 自作すべき
-    typedef vector<NtesukiMove> NtesukiMoveListBase;
+    typedef slist<NtesukiMove> NtesukiMoveListBase;
     /** 
-     * 詰将棋で使う指手
+     * ntesuki 探索で使う指手のリスト
      */
     class NtesukiMoveList : public NtesukiMoveListBase
     {
     public:
-      NtesukiMoveList()
-      {
-      }
-
+      NtesukiMoveList();
       NtesukiMoveList(const NumEffectState& state,
-		      const osl::MoveVector& mv)
-      {
-	ntesuki_assert(empty());
-	reserve(mv.size());
-	for (size_t i = 0; i < mv.size(); ++i)
-	{
-	  NtesukiMove move(mv[i]);
-	  if (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::isMember(state, mv[i]))
-	    move.setCheck();
-	  push_back(move);
-	}
-      }
-    };
+		      const osl::MoveVector& mv);
 
+      /**
+       * 重複をしないように手を追加するメソッド.
+       * @c move があるかどうか捜し，あった場合には
+       * 既にある move への参照を返す.
+       * なかった場合には @c move と同じ osl::Move を持つような
+       * NtesukiMove を追加する.
+       * 勝敗に関係する flags や record 等の情報は保持しないので注意.
+       * 通常の追加の場合には push_front を用いること.
+       */
+      NtesukiMove* add(const NtesukiMove& move);
+      const NtesukiMove& find(const NtesukiMove& move) const;
+    };
     std::ostream& operator<<(std::ostream&, const NtesukiMoveList&);
   } // namespace ntesukimate
 } // namespace osl

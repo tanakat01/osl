@@ -180,8 +180,7 @@ searchWithMove(const SearchMove& search_move, Helper& helper)
   ++node_count;
   
   const eval_t old_eval = eval;
-  ApplyMoveOfTurn::doMove(eval, state(), move);
-  doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper);
+  doUndoMoveOrPass<P,Helper>(new_hash, move, &search_move.record, helper, eval);
   eval = old_eval;
 
   if (search_move.record)
@@ -960,16 +959,17 @@ isReasonableMove(Move move, int pawn_sacrifice)
   const HashKey new_hash = currentHash().newHashWithMove(move);
   int result;
   SimpleHashRecord *record = 0;
+  Eval new_eval = eval;
   if (turn == BLACK)
   {
     NextQuiescenceFramework<WHITE,SearchFramework> helper = {this, beta, alpha, 0};
-    doUndoMoveOrPass<BLACK>(new_hash, move, &record, helper);
+    doUndoMoveOrPass<BLACK>(new_hash, move, &record, helper, new_eval);
     result = helper.result;
   }
   else
   {
     NextQuiescenceFramework<BLACK,SearchFramework> helper = {this, beta, alpha, 0};
-    doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper);
+    doUndoMoveOrPass<WHITE>(new_hash, move, &record, helper, new_eval);
     result = helper.result;
   }
   return eval::betterThan(turn, result, current + pawn_value);

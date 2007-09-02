@@ -5,332 +5,89 @@
 #include "osl/pieceStand.h"
 
 int osl::progress::
-Effect5x3::makeProgress(Player defense, const NumEffectState& state,
-			Position king)
-{
-  
+Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
+			   Position king)
+{  
+  return makeProgressArea(alt(defense), state, king) 
+    + makeProgressStand(alt(defense), state);
+}
+
+int osl::progress::
+Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
+			   Position king)
+{  
   const Position center = Centering5x3::adjustCenter(king);
 
-  const Player attack = alt(defense);
-
   const int min_x = center.x() - 2;
-  const int max_x = center.x() + 2;
   const int min_y = center.y() - 1;
-  const int max_y = center.y() + 1;
 
   // 利き
   int sum_effect = 0;
 
-  for (int x=min_x; x<=max_x; ++x)
+  for (int dx=0; dx<5; ++dx)
     {
-      for (int y=min_y; y<=max_y; ++y)
+      for (int dy=0; dy<3; ++dy)
 	{
-	  const Position target(x,y);
-	  sum_effect += state.countEffect(attack, target);
+	  const Position target(min_x+dx,min_y+dy);
+	  sum_effect += state.countEffect(attack, target) *
+	    Effect5x3_Table.getAttackEffect(attack,king,dx,dy);
 	}
     }
+  return sum_effect / 2;
+}
 
+int osl::progress::
+Effect5x3::makeProgressStand(Player attack, const NumEffectState& state)
+{  
   // 持駒
   int sum_pieces = 0;
-  for (size_t i=0; i<PieceStand::order.size(); ++i) {
-    const Ptype ptype = PieceStand::order[i];
-    sum_pieces += state.countPiecesOnStand(attack, ptype)
-      * Effect5x3_Table.piecesOnStand(ptype);
-  }
-  return sum_effect * 8 + sum_pieces;
-}
-
-namespace osl
-{
-  namespace progress
-  {
-    namespace
-    {
-      /**
-       * 5x3領域がいくつ入るかを数える.
-       * 8倍されたものを返す
-       * @param checkPass(template) - passを有効にするかどうか
-       * @param state - 盤面
-       * @param pos - 利きの始まる場所
-       * @param offset - 利きの方向に対応したoffset
-       * @param minIndex - 5x3領域の始まるindex
-       * @param maxIndex - 5x3領域の最後のindex
-       * @param pass - ここの位置は空白として扱う
-       */
-      template<bool checkPass>
-      inline int 
-      countLongEffect(NumEffectState const& state,Position pos,
-		      Offset offset, int minIndex,int maxIndex,
-		      Position pass=Position::STAND())
-      {
-	int ret=0;
-	pos+=offset;
-	int j;
-	for(j=1;j<minIndex;j++,pos+=offset){
-	  if(!state.getPieceAt(pos).isEmpty() && (!checkPass || pos!=pass))
-	    return 0;
-	}
-	for(;j<=maxIndex;j++,pos+=offset){
-	  ret+=8;
-	  if(!state.getPieceAt(pos).isEmpty() && (!checkPass || pos!=pass)){
-	    return ret;
-	  }
-	}
-	return ret;
-      }
-      /**
-       * 盤面上の駒が5x3領域に与える影響.
-       * @param pass - この位置はstateがなんであれ空白と見なす
-       * @param state - 移動前の状態
-       * @param ptypeO - 駒のタイプ
-       * @param from - 駒の位置
-       * @param kp - centering5x3後の玉の位置
-       * @param pass - ここの位置は空白として扱う
-       */
-      template<bool checkPass>
-      inline int onBoardEffect(const NumEffectState& state,
-				      PtypeO ptypeO, Position from, 
-				      Position kp, 
-				      Position pass=Position::STAND())
-      {
-	Offset32 offset32(kp,from);
-	// 短い利きによる数
-	int ret=Effect5x3_Table.countShortEffect(ptypeO,offset32);
-	// 長い利き
-	LongEffect4 const& longEffect4=
-	  Effect5x3_Table.getLongEffect(ptypeO,offset32);
-	for(int i=0;i<4;i++){
-	  Offset offset=longEffect4[i].offset;
-	  if(offset.zero())break;
-	  ret+=countLongEffect<checkPass>(state,from,offset,
-					  longEffect4[i].minIndex,
-					  longEffect4[i].maxIndex,pass);
-	}
-	return ret;
-      }
-
-      /**
-       * blockにより5x3領域に与える影響の変化.
-       * @param state - 移動前の状態
-       * @param pl - このプレイヤーの利きが重要
-       * @param from - 移動前の駒の位置
-       * @param to - 移動後の駒の位置
-       * @param kp - centering5x3後の玉の位置
-       */
-      inline int blockingEffect(NumEffectState const& state,Player pl,
-				       Position from, Position to, Position kp,
-				       mask_t removeMask=mask_t())
-      {
-	mask_t eFrom=
-	  state.getOnBoardMask(pl).getMask(PtypeFuns<ROOK>::indexNum) &
-	  (state.getEffect(from).getMask(PtypeFuns<ROOK>::indexNum)>>8);
-	mask_t eTo=
-	  state.getOnBoardMask(pl).getMask(PtypeFuns<ROOK>::indexNum) &
-	  (state.getEffect(to).getMask(PtypeFuns<ROOK>::indexNum)>>8);
-	mask_t e3=(eFrom|eTo)&
-	  mask_t::makeDirect(
-			     PtypeFuns<ROOK>::indexMask |
-			     PtypeFuns<BISHOP>::indexMask |
-			     PtypeFuns<LANCE>::indexMask
-			     ) & ~removeMask;
-	int ret=0;
-	while(!e3.none()){
-	  int num1=e3.takeOneBit();
-	  int num=num1+((PtypeFuns<ROOK>::indexNum)<<5);
-	  Piece p=state.getPieceOf(num);
-	  assert(p.isPiece());
-	  assert(p.owner()==pl);
-	  Position longPos=p.position();
-	  Direction dFrom=
-	    Board_Table.getLongDirection<BLACK>(Offset32(from,longPos));
-	  Direction dTo=
-	    Board_Table.getLongDirection<BLACK>(Offset32(to,longPos));
-	  if(dFrom==dTo){
-	    assert(dFrom!=0);
-	    Direction d=longToShort(dFrom);
-	    LongEffect const& blockEffectFrom=
-	      Effect5x3_Table.getBlockEffect(d,Offset32(kp,from));
-	    Offset offsetFrom=blockEffectFrom.offset;
-	    if(!offsetFrom.zero()){
-	      ret+=countLongEffect<true>(state,from,offsetFrom,
-					 blockEffectFrom.minIndex,
-					 blockEffectFrom.maxIndex,to);
-	    }
-	    LongEffect const& blockEffectTo=
-	      Effect5x3_Table.getBlockEffect(d,Offset32(kp,to));
-	    Offset offsetTo=blockEffectTo.offset;
-	    if(!offsetTo.zero()){
-	      ret-=countLongEffect<true>(state,to,offsetTo,
-					 blockEffectTo.minIndex,
-					 blockEffectTo.maxIndex,from);
-	    }
-	  }
-	  else {
-	    if((eFrom.value()&((mask_int_t)1<<num1))!=0){
-	      assert(dFrom!=0);
-	      Direction d=longToShort(dFrom);
-	      LongEffect const& blockEffectFrom=
-		Effect5x3_Table.getBlockEffect(d,Offset32(kp,from));
-	      Offset offsetFrom=blockEffectFrom.offset;
-	      if(!offsetFrom.zero()){
-		ret+=countLongEffect<false>(state,from,offsetFrom,
-					    blockEffectFrom.minIndex,
-					    blockEffectFrom.maxIndex);
-	      }
-	    }
-	    if((eTo.value()&((mask_int_t)1<<num1))!=0){
-	      assert(dTo!=0);
-	      Direction d=longToShort(dTo);
-	      LongEffect const& blockEffectTo=
-		Effect5x3_Table.getBlockEffect(d,Offset32(kp,to));
-	      Offset offsetTo=blockEffectTo.offset;
-	      if(!offsetTo.zero()){
-		ret-=countLongEffect<false>(state,to,offsetTo,
-					    blockEffectTo.minIndex,
-					    blockEffectTo.maxIndex);
-	      }
-	    }
-	  }
-	}
-	return ret;
-      }
-
-      /**
-       * dropの際のblockによる5x3領域に与える影響の変化.
-       * @param state - 移動前の状態
-       * @param pl - このプレイヤーの利きが重要
-       * @param to - drop後の駒の位置
-       * @param kp - centering5x3後の玉の位置
-       */
-      inline int blockingEffect(NumEffectState const& state,Player pl,
-				       Position to, Position kp, 
-				       mask_t removeMask=mask_t())
-      {
-	mask_t e1=state.getOnBoardMask(pl).getMask(PtypeFuns<ROOK>::indexNum);
-	mask_t e2=state.getEffect(to).getMask(PtypeFuns<ROOK>::indexNum)>>8;
-	mask_t e3=e1 & e2 &mask_t::makeDirect(
-					      PtypeFuns<ROOK>::indexMask |
-					      PtypeFuns<BISHOP>::indexMask |
-					      PtypeFuns<LANCE>::indexMask
-					      ) &
-	  ~removeMask;
-	int ret=0;
-	while(!e3.none()){
-	  int num=e3.takeOneBit()+((PtypeFuns<ROOK>::indexNum)<<5);
-	  Piece p=state.getPieceOf(num);
-	  assert(p.isPiece());
-	  assert(p.owner()==pl);
-	  Position longPos=p.position();
-	  Direction d=Board_Table.getLongDirection<BLACK>(Offset32(to,longPos));
-	  assert(isLong(d));
-	  d=longToShort(d);
-	  LongEffect const& blockEffect=
-	    Effect5x3_Table.getBlockEffect(d,Offset32(kp,to));
-	  Offset offset=blockEffect.offset;
-	  if(offset.zero()) continue;
-	  ret-=countLongEffect<false>(state,to,offset,blockEffect.minIndex,
-				      blockEffect.maxIndex);
-	}
-	return ret;
-      }
-    }
-  }
+  sum_pieces += state.countPiecesOnStand<PAWN>(attack)*Effect5x3Table::StandPAWN;
+  sum_pieces += state.countPiecesOnStand<LANCE>(attack)*Effect5x3Table::StandLANCE;
+  sum_pieces += state.countPiecesOnStand<KNIGHT>(attack)*Effect5x3Table::StandKNIGHT;
+  sum_pieces += state.countPiecesOnStand<SILVER>(attack)*Effect5x3Table::StandSILVER;
+  sum_pieces += state.countPiecesOnStand<GOLD>(attack)*Effect5x3Table::StandGOLD;
+  sum_pieces += state.countPiecesOnStand<BISHOP>(attack)*Effect5x3Table::StandBISHOP;
+  sum_pieces += state.countPiecesOnStand<ROOK>(attack)*Effect5x3Table::StandROOK;
+  return sum_pieces;
 }
 
 void osl::progress::
-Effect5x3::doSimpleMove(const NumEffectState& state,
-			Position from, Position to,  int promote_mask)
+Effect5x3::updateStand(int& old_stand, Move last_move)
 {
-  Player pl0=state.getTurn();
-  Player pl1=alt(pl0);
-  Position kp0=Centering5x3::adjustCenter(state.getKingPosition(pl0));
-  Position kp1=Centering5x3::adjustCenter(state.getKingPosition(pl1));
-  Piece p=state.getPieceAt(from);
-  PtypeO ptypeO0=p.ptypeO();
-  PtypeO ptypeO1=promoteWithMask(ptypeO0,promote_mask);
-  if(getPtype(ptypeO0)==KING &&
-     Centering5x3::adjustCenter(from)!=Centering5x3::adjustCenter(to)){
-    progresses[playerToIndex(pl0)]=makeProgress(pl0,state,to);
-    assert(kp0==Centering5x3::adjustCenter(from));
-    kp0=Centering5x3::adjustCenter(to);
+  if (last_move.isDrop()) {
+    const Ptype ptype = last_move.ptype();
+    old_stand -= Effect5x3_Table.piecesOnStand(ptype);
+    return;
   }
-  // 元の地点の利きの合計(長い利き，短い利き)
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]-=
-    onBoardEffect<false>(state,ptypeO0,from,kp1);
-  // 移動後の地点の利きの合計(長い利き，短い利き)
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]+=
-    onBoardEffect<true>(state,ptypeO1,to,kp1,from);
-  // ブロックした駒の差分
-  // 両方の5x3について
-  PieceMask pieceMask;
-  // 自分自身をブロックしたつもりになることをやめる
-  pieceMask.set(p.number());
-  mask_t removeMask=pieceMask.getMask(PtypeFuns<ROOK>::indexNum);
-  int val=blockingEffect(state,pl0,from,to,kp1,removeMask);
-  progresses[playerToIndex(pl1)]+=val;
-  progresses[playerToIndex(pl0)]+=blockingEffect(state,pl1,from,to,kp0);
+  const Ptype ptype = last_move.capturePtype();
+  if (ptype == PTYPE_EMPTY) {
+    return;
+  }
+  old_stand += Effect5x3_Table.piecesOnStand(unpromote(ptype));
 }
 
 void osl::progress::
-Effect5x3::doDropMove(const NumEffectState& state,Position to,Ptype ptype)
+Effect5x3::update(const NumEffectState& new_state, Move last_move)
 {
-  Player pl0=state.getTurn();
-  Player pl1=alt(pl0);
-  Position kp0=Centering5x3::adjustCenter(state.getKingPosition(pl0));
-  Position kp1=Centering5x3::adjustCenter(state.getKingPosition(pl1));
-  PtypeO ptypeO=newPtypeO(pl0,ptype);
-  // 移動後の地点の利きの合計(長い利き，短い利き)
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]+=onBoardEffect<false>(state,ptypeO,to,kp1);
-  // ブロックした駒の差分
-  // 両方の5x3について
-  progresses[playerToIndex(pl1)]+=blockingEffect(state,pl0,to,kp1);
-  progresses[playerToIndex(pl0)]+=blockingEffect(state,pl1,to,kp0);
-  // 手放した駒による差分
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]-=Effect5x3_Table.piecesOnStand(ptype);
+  const Player pl = last_move.player();
+  updateStand(stand_progresses[playerToIndex(alt(pl))], last_move);
+  progresses[playerToIndex(WHITE)]=makeProgressArea(BLACK,new_state,new_state.getKingPosition<WHITE>());
+  progresses[playerToIndex(BLACK)]=makeProgressArea(WHITE,new_state,new_state.getKingPosition<BLACK>());
+  progresses[playerToIndex(BLACK)]+=stand_progresses[playerToIndex(BLACK)];
+  progresses[playerToIndex(WHITE)]+=stand_progresses[playerToIndex(WHITE)];
 }
 
-void osl::progress::
-Effect5x3::doCaptureMove(const NumEffectState& state,
-			 Position from, Position to, 
-			 Piece victim,int promote_mask)
+osl::progress::Effect5x3 osl::progress::
+Effect5x3::expect(const NumEffectState& state, Move move) const
 {
-  Player pl0=state.getTurn();
-  Player pl1=alt(pl0);
-  Position kp0=Centering5x3::adjustCenter(state.getKingPosition(pl0));
-  Position kp1=Centering5x3::adjustCenter(state.getKingPosition(pl1));
-  Piece p=state.getPieceAt(from);
-  PtypeO ptypeO0=p.ptypeO();
-  PtypeO ptypeO1=promoteWithMask(ptypeO0,promote_mask);
-  if(getPtype(ptypeO0)==KING &&
-    Centering5x3::adjustCenter(from)!=Centering5x3::adjustCenter(to)){
-    progresses[playerToIndex(pl0)]=makeProgress(pl0,state,to);
-    assert(kp0==Centering5x3::adjustCenter(from));
-    kp0=Centering5x3::adjustCenter(to);
+  Effect5x3 new_progress = *this;
+  if (move.capturePtype() != PTYPE_EMPTY) {
+    const Player alt_pl = alt(move.player());
+    int old = stand_progresses[playerToIndex(alt_pl)];
+    updateStand(new_progress.stand_progresses[playerToIndex(alt_pl)], move);
+    new_progress.progresses[playerToIndex(alt_pl)] += new_progress.stand_progresses[playerToIndex(alt_pl)] - old;
   }
-  // 元の地点の利きの合計(長い利き，短い利き)
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]-=onBoardEffect<false>(state,ptypeO0,from,kp1);
-  // 移動後の地点の利きの合計(長い利き，短い利き)
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]+=onBoardEffect<true>(state,ptypeO1,to,kp1,from);
-  // captureした駒の利きの合計(長い利き, 短い利き)
-  // 自玉の5x3について
-  progresses[playerToIndex(pl0)]-=onBoardEffect<false>(state,victim.ptypeO(),to,kp0);
-  // ブロックしていた駒による利きは除く
-  // ブロックを解いた駒の差分
-  // 両方の5x3について
-  progresses[playerToIndex(pl1)]-=blockingEffect(state,pl0,from,kp1);
-  PieceMask pieceMask;
-  pieceMask.set(state.getPieceAt(to).number());
-  mask_t removeMask=pieceMask.getMask(PtypeFuns<ROOK>::indexNum);
-  progresses[playerToIndex(pl0)]-=blockingEffect(state,pl1,from,kp0,removeMask);
-  // captureした駒による差分
-  // 相手玉の5x3について
-  progresses[playerToIndex(pl1)]+=Effect5x3_Table.piecesOnStand(unpromote(victim.ptype()));
+  return new_progress;
 }
 
 /* ------------------------------------------------------------------------- */

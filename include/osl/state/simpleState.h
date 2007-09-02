@@ -194,9 +194,16 @@ namespace osl
       /**
        * 持駒の枚数を数える
        */
-      int countPiecesOnStand(Player pl,Ptype ptype) const{
+      int countPiecesOnStand(Player pl,Ptype ptype) const {
 	return (standMask(pl).getMask(Ptype_Table.getIndex(ptype))
 		& Ptype_Table.getMaskLow(ptype)).countBit();
+      }
+      /** */
+      template <Ptype Type>
+      int countPiecesOnStand(Player pl) const {
+	assert(isBasic(Type));
+	return (standMask(pl).getMask(PtypeFuns<Type>::indexNum)
+		& mask_t::makeDirect(PtypeFuns<Type>::indexMask)).countBit();
       }
       /**
        * diff方向にあるPiece を求める. 

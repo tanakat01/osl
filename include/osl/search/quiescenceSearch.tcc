@@ -116,13 +116,14 @@ namespace osl
     {
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
-      eval_t const& ev;
-      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t const& e, Move l)
+      eval_t& ev;
+      QSearchNextTakeBack(int& r, QSearch *s, int a, int b, eval_t& e, Move l)
 	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
       {
       }
       void operator()(Position)
       {
+	ev.update(searcher->currentState(), last_move);
 	result = (*searcher).template takeBackValue<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move);
       }
@@ -132,26 +133,29 @@ namespace osl
     {
       typedef typename QSearch::eval_t eval_t;
       QSearch *searcher;
-      eval_t const& ev;
-      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t const& e, Move l)
+      eval_t& ev;
+      QSearchTakeBackOrChase(int& r, QSearch *s, int a, int b, eval_t& e, Move l)
 	: QSearchHelperBase(r, a, b, l), searcher(s), ev(e)
       {
       }
       void operator()(Position)
       {
+	ev.update(searcher->currentState(), last_move);
 	result = (*searcher).template takeBackOrChase<PlayerTraits<P>::opponent>
 	  (beta, alpha, ev, last_move);
       }
     };
-    template <Player P>
+    template <class Eval, Player P>
     struct QSearchSafeEscape
     {
       const NumEffectState *state;
+      Eval& ev;
       Piece target;
       bool has_safe_escape;
       bool is_invalid;
-      QSearchSafeEscape(const NumEffectState *s, Piece t)
-	: state(s), target(t), has_safe_escape(false), is_invalid(false)
+      Move last_move;
+      QSearchSafeEscape(const NumEffectState *s, Piece t, Eval& e, Move l)
+	: state(s), ev(e), target(t), has_safe_escape(false), is_invalid(false), last_move(l)
       {
       }
       void operator()(Position)
@@ -164,6 +168,7 @@ namespace osl
 	  return;
 	}
 	MoveVector dummy;
+	ev.update(*state, last_move);
 	has_safe_escape
 	  = QuiescenceGenerator<Turn>::escapeByMoveOnly(*state, target, dummy);
       }
@@ -295,8 +300,6 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	  && ! isMajor(move.ptype()))
 	continue;
     }
-    eval_t new_ev = ev;
-    ApplyMoveOfTurn::doMove(new_ev, state.state(), move);
 
     if (has_dont_capture)
     {
@@ -327,10 +330,11 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     {
       assert(next_sennichite.isNormal());
       typedef QSearchNextMove<QuiescenceSearch,P> helper_t;
+      eval_t new_ev = ev;
       helper_t helper(result, this, alpha, beta, new_ev, move, 
 		      additional_depth);
       SimpleHashRecord *next_record=0;
-      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &next_record, helper);
+      state.doUndoMoveOrPass<P,helper_t>(new_hash, move, &next_record, helper, new_ev);
 
       // ÂÇÊâµÍ¤ò¸·Ì©¤Ë
       if (base_t::isWinValue(P, result) && (! move.isPass())
@@ -1313,10 +1317,12 @@ examineTakeBack(const MoveVector& moves,
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
     eval_t new_ev = ev;
+#if 0
+    // TODO: futility cut?
     ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
     if (! EvalTraits<P>::notLessThan(new_ev.value(), cur_val))
       continue;
-
+#endif
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
     helper_t helper(result, this, alpha, beta, new_ev, *p);
@@ -1365,10 +1371,13 @@ examineTakeBack2(const MoveVector& moves,
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
     eval_t new_ev = ev;
+#if 0
+    // TODO: futility pruning
     ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
     if ((! EvalTraits<P>::betterThan(new_ev.value(), best_value))
 	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
       continue;
+#endif
     const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
     int result;
     typedef QSearchNextTakeBack<QuiescenceSearch,P> helper_t;
@@ -1461,10 +1470,8 @@ examineTakeBack2(const MoveVector& moves,
 							  target, escape);
       if (safe_escape)
 	goto finish;
-      for (MoveVector::const_iterator p=escape.begin(); p!=escape.end(); ++p)
-      {
+      for (MoveVector::const_iterator p=escape.begin(); p!=escape.end(); ++p) {
 	eval_t new_ev = ev;
-	ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
 	int result;
 	if (isMajor(p->ptype()))
 	{
@@ -1522,11 +1529,11 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
     eval_t new_ev = ev;
-    ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
 
-    typedef QSearchSafeEscape<P> helper_t;
+    typedef QSearchSafeEscape<eval_t, P> helper_t;
     helper_t helper(&state.state(), 
-		    state.state().getPieceOnBoard(last_move.to()));
+		    state.state().getPieceOnBoard(last_move.to()),
+		    new_ev, *p);
     state.doUndoMoveLight<P,helper_t>(*p, helper);    
     if (helper.is_invalid)
       continue;

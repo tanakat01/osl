@@ -22,6 +22,11 @@ Alarm::catchSignal(int
   if (notify)
     *notify = TIMEOUT;
   notify = 0;
+#ifdef DEBUG
+  const time_t now = time(0);
+  char ctime_buf[64];
+  std::cerr << "\asignal alarm " << ctime_r(&now, ctime_buf);
+#endif
 }
 
 bool osl::misc::

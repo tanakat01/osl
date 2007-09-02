@@ -4,6 +4,9 @@
 #if 0
 #  include "osl/move_action/checkFilter.h"
 #endif
+#ifdef NDEBUG
+# include "osl/move_generator/capture_.tcc"
+#endif
 #include "osl/state/numEffectState.h"
 
 namespace osl

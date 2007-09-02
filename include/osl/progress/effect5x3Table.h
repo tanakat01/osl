@@ -5,6 +5,7 @@
 
 #include "osl/ptype.h"
 #include "osl/ptypeTraits.h"
+#include "osl/misc/carray3d.h"
 #include "osl/misc/carray2d.h"
 #include "osl/misc/carray.h"
 #include "osl/offset32.h"
@@ -37,15 +38,29 @@ namespace osl
      */
     class Effect5x3Table
     {
+    public:
+      enum {
+	StandPAWN=1,
+	StandLANCE=4,
+	StandKNIGHT=8,
+	StandSILVER=8,
+	StandGOLD=8,
+	StandBISHOP=12,
+	StandROOK=12,
+      };
     private:
       CArray<unsigned int,PTYPE_SIZE> onStand;
       CArray2d<unsigned int,PTYPEO_SIZE,Offset32::SIZE> shortEffect;
       CArray2d<LongEffect4,PTYPEO_SIZE,Offset32::SIZE> longEffect;
       CArray2d<LongEffect,8,Offset32::SIZE> blockEffect;
+      CArray3d<unsigned int,2,Position::SIZE,5*3> attackEffect;
+      CArray3d<unsigned int,2,Position::SIZE,5*3> defenseEffect;
       void setupOnStand();
       void setupShortEffect();
       void setupLongEffect();
       void setupBlockEffect();
+      void setupAttackEffect();
+      void setupDefenseEffect();
     public:
       Effect5x3Table();
       /**
@@ -90,6 +105,16 @@ namespace osl
       {
 	assert(d<8);
 	return blockEffect[d][offset32.index()];
+      }
+      unsigned int getAttackEffect(Player pl,Position pos,int x,int y) const
+      {
+	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
+	return attackEffect[playerToIndex(pl)][pos.index()][x*3+y];
+      }
+      unsigned int getDefenseEffect(Player pl,Position pos,int x,int y) const
+      {
+	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
+	return defenseEffect[playerToIndex(pl)][pos.index()][x*3+y];
       }
     };
     extern const Effect5x3Table Effect5x3_Table;

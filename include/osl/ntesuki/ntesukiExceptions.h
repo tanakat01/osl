@@ -6,7 +6,7 @@
 #include <stdexcept>
 
 #ifndef NDEBUG
-#define ntesuki_assert(assertion)\
+# define ntesuki_assert(assertion)\
 if (!(assertion))\
  throw DfpnError("assertion failed", __FILE__, __LINE__);
 #else
@@ -22,8 +22,7 @@ try\
 }\
 catch (DfpnError err)\
 {\
-  std::cerr << state << pass_left << "\n";\
-  ntesuki_assert(false);\
+ ntesuki_assert(false);\
 }
 #else
 #define TRY_DFPN
@@ -34,16 +33,6 @@ namespace osl
 {
   namespace ntesuki
   {
-    /**
-     * Throwed when the read node limit is reached.
-     */
-    struct ReadNodeLimit : std::runtime_error
-    {
-      ReadNodeLimit() : std::runtime_error("read node limit")
-      {
-      }
-    };
-
     /**
      * Throwed when something wrong happend with the df-pn search.
      */
