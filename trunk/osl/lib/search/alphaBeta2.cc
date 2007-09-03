@@ -775,7 +775,6 @@ quiesce(Window w)
   int result = probcut_suitable
     ? qs.template searchProbCut<P>(w.alpha(P), w.beta(P), eval, last_move)
     : qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 8);
-
   node_count += qs.nodeCount();
   recorder.addQuiescenceCount(qs.nodeCount());
   assert(result % 2 == 0);
@@ -1301,14 +1300,15 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-      time_over = time_over || (recorder.nodeCount() *8 > node_limit)
+      bool node_limit_over = (recorder.nodeCount() *8 > node_limit)
 	|| recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
-			    time_over && table->isVerbose());
-      if (time_over) {
+			    (time_over || node_limit_over) && table->isVerbose());
+      if (time_over || node_limit_over) {
 	if (table->isVerbose())
-	  std::cerr << "iteration stop at " << limit_iterative << "\n";
+	  std::cerr << "iteration stop at " << limit_iterative << " by "
+		    << (time_over ? "time" : "node count") << "\n";
 	goto finish;
       }
       testStop();
