@@ -17,6 +17,7 @@ class ProgressEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistentExpect);
   // 
   CPPUNIT_TEST(testInitial);
+  CPPUNIT_TEST(testPinBonus);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
@@ -138,7 +139,7 @@ void ProgressEvalTest::testPinBonus()
     const int bonus = eval.calculatePinBonus(state);
     CPPUNIT_ASSERT(bonus > 0);
     CPPUNIT_ASSERT_EQUAL(
-      (endgame.valueOf(black_king, white_king,
+      -(endgame.valueOf(black_king, white_king,
 		       state.getPieceAt(Position(3, 2))) / 4),
       bonus);
   }
