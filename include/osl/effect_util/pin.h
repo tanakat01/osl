@@ -37,6 +37,29 @@ namespace osl
 	    & DirectionTraits<DirectionTraits<DIR>::longDir>::mask)
 	  pins.set(pin.number());
       }
+      /**
+       * targetにはdefenseのKINGがあるという前提
+       * Pはdefense
+       * targetにdefenseのlanceがあると働かない．
+       */
+      template<Player P>
+      static void findLance(const NumEffectState& state, Position target,
+			    PieceMask& pins)
+      {
+	assert(target==state.getKingPosition<P>());
+	const Offset diff = DirectionPlayerTraits<U,P>::offset();
+	Position pos = target+diff;
+	Piece pin;
+	while ((pin=state.getPieceAt(pos)) == Piece::EMPTY())
+	  pos += diff;
+	if (! pin.isOnBoardByOwner<P>() )
+	  return;
+	NumBitmapEffect effect=state.getEffect(pos);
+	mask_t mask=(effect.getMask(1)&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8));
+	if(mask.any()){
+	  pins.set(pin.number());
+	}
+      }
     public:
       /**
        * 8方向計算する方法
@@ -129,6 +152,29 @@ namespace osl
       }
 
       /**
+       * 飛車角は駒の位置から判断, KINGに特化
+       * @see make, makeNaive
+       */
+      static PieceMask makeByPieceKing(const NumEffectState& state, Position target, 
+				   Player defense)
+      {
+	assert(target.isOnBoard());
+	const Player attack = alt(defense);
+	PieceMask result;
+	// 香車
+	if(defense==BLACK){
+	  findLance<BLACK>(state, target, result);
+	}
+	else{
+	  findLance<WHITE>(state, target, result);
+	}
+	// 飛車 角
+	findPtype<ROOK>(state, target, attack, defense, result);
+	findPtype<BISHOP>(state, target, attack, defense, result);
+	return result;
+      }
+
+      /**
        * pin されている駒を計算する
        * @param target 守るマス
        * @param defense pin されている駒の所有者
@@ -152,7 +198,7 @@ namespace osl
       }
       static PieceMask makeByPiece(const NumEffectState& state, Player defense)
       {
-	return makeByPiece(state, state.getKingPosition(defense), defense);
+	return makeByPieceKing(state, state.getKingPosition(defense), defense);
       }
       /**
        * defense の王について pin されている駒を計算する
