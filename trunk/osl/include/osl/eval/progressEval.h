@@ -201,9 +201,10 @@ namespace osl
 	  osl::effect_util::Pin::make(state, WHITE);
 	while (white_mask.any())
 	{
-	  bonus += endgame_eval.valueOf(
+	  const Piece piece = state.getPieceOf(white_mask.takeOneBit());
+	  bonus -= endgame_eval.valueOf(
 	    black_king, white_king,
-	    state.getPieceOf(white_mask.takeOneBit())) / 4;
+	    piece) / 4;
 	}
 
 	osl::container::PieceMask black_mask =
@@ -211,9 +212,10 @@ namespace osl
 	  osl::effect_util::Pin::make(state, BLACK);
 	while (black_mask.any())
 	{
+	  const Piece piece = state.getPieceOf(black_mask.takeOneBit());
 	  bonus -= endgame_eval.valueOf(
 	    black_king, white_king,
-	    state.getPieceOf(black_mask.takeOneBit())) / 4;
+	    piece) / 4;
 	}
 	
 	return bonus;
