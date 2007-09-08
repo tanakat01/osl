@@ -7,7 +7,7 @@ include $(OSL_HOME)/makefile.conf
 # type make DEBUG=yes to build programs for debugging
 
 LDFLAGS +=  -L$(OSL_LIB_DIR)
-LOADLIBES += -lm -lboost_thread$(BOOST_POSTFIX_MT)
+LOADLIBES += -lm -lboost_thread$(BOOST_POSTFIX_MT) -lboost_program_options$(BOOST_POSTFIX)
 
 ifndef RELEASE
 CXXOPTFLAGS ?= -O -DDEBUG
@@ -41,7 +41,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
-RECORD_SRCS = check-kisen.cc show-ipx.cc
+RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
 	showRecord.cc show_repetition.cc \
