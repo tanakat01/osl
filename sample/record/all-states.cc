@@ -4,9 +4,12 @@
 
 #include <boost/program_options.hpp>
 #include "osl/record/kisen.h"
+#include "osl/record/csa.h"
 #include "osl/stl/hash_map.h"
 
 #include <iostream>
+#include <fstream>
+#include <sstream>
 
 struct hash
 {
@@ -24,10 +27,19 @@ struct equalKey
   }
 };
 
-void find_all(const int num_ply, const int threshold,
-	      const std::vector<std::string> &files)
+struct State
 {
-  osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey> states;
+  State() : count(0)
+  {
+  }
+  int count;
+  osl::stl::vector<osl::Move> moves;
+};
+
+void find_all(const int num_ply, const int threshold,
+	      bool save, const std::vector<std::string> &files)
+{
+  osl::stl::hash_map<osl::state::SimpleState, State, hash, equalKey> states;
 
   for (size_t index = 0; index < files.size(); index++)
   {
@@ -50,26 +62,59 @@ void find_all(const int num_ply, const int threshold,
       }
       if (j == num_ply)
       {
-	osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.find(state);
+	osl::stl::hash_map<osl::state::SimpleState, State, hash, equalKey>::iterator it = states.find(state);
 	if (it != states.end())
 	{
-	  states[state] = it->second + 1;
+	  (it->second.count)++;
 	}
 	else
 	{
-	  states[state] = 1;
+	  State s;
+	  s.count = 1;
+	  for (size_t k = 0; k < num_ply; k++)
+	  {
+	    s.moves.push_back(moves[k]);
+	  }
+	  states[state] = s;
 	}
       }
     }
   }
 
-  for (osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.begin();
+  int index = 1;
+  for (osl::stl::hash_map<osl::state::SimpleState, State, hash, equalKey>::const_iterator it = states.begin();
        it != states.end();
        ++it)
   {
-    if (it->second >= threshold)
+    if (it->second.count >= threshold)
     {
-      std::cout << it->first << std::endl;
+      std::cout << index << " (" << it->second.count << ")" << std::endl;
+      std::cout << it->first;
+      std::ofstream output;
+      if (save)
+      {
+	std::ostringstream oss(std::ostringstream::out);
+	oss << index << ".csa";
+	const std::string &filename = oss.str();
+	output.open(filename.c_str());
+	output << "PI" << std::endl
+	       << "+" << std::endl;
+      }
+      const osl::stl::vector<osl::Move> &moves = it->second.moves;
+      for (size_t i = 0; i < moves.size(); i++)
+      {
+	std::cout << osl::record::csa::show(moves[i]) << " ";
+	if (save)
+	{
+	  output << osl::record::csa::show(moves[i]) << std::endl;
+	}
+      }
+      if (save)
+      {
+	output.close();
+      }
+      std::cout << std::endl;
+      index++;
     }
   }
 }
@@ -78,6 +123,7 @@ int main(int argc, char **argv)
 {
   int num_ply;
   int threshold;
+  bool save_moves;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("num-ply",
@@ -86,6 +132,9 @@ int main(int argc, char **argv)
     ("threshold",
      boost::program_options::value<int>(&threshold)->default_value(10),
      "Each state must appear this number of times to be shown")
+    ("save",
+     boost::program_options::value<bool>(&save_moves)->default_value(false),
+     "Save moves leading to states to files in CSA format")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in kisen format")
     ("help", "Show help message");
@@ -118,7 +167,7 @@ int main(int argc, char **argv)
 
   const std::vector<std::string> files =
     vm["input-file"].as< std::vector<std::string> >();
-  find_all(num_ply, threshold,files);
+  find_all(num_ply, threshold, save_moves, files);
 
   return 0;
 }
