@@ -4,8 +4,8 @@
 
 #include <boost/program_options.hpp>
 #include "osl/record/kisen.h"
+#include "osl/stl/hash_map.h"
 
-#include <ext/hash_map>
 #include <iostream>
 
 struct hash
@@ -27,7 +27,7 @@ struct equalKey
 void find_all(const int num_ply, const int threshold,
 	      const std::vector<std::string> &files)
 {
-  __gnu_cxx::hash_map<osl::state::SimpleState, int, hash, equalKey> states;
+  osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey> states;
 
   for (size_t index = 0; index < files.size(); index++)
   {
@@ -50,7 +50,7 @@ void find_all(const int num_ply, const int threshold,
       }
       if (j == num_ply)
       {
-	__gnu_cxx::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.find(state);
+	osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.find(state);
 	if (it != states.end())
 	{
 	  states[state] = it->second + 1;
@@ -63,7 +63,7 @@ void find_all(const int num_ply, const int threshold,
     }
   }
 
-  for (__gnu_cxx::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.begin();
+  for (osl::stl::hash_map<osl::state::SimpleState, int, hash, equalKey>::const_iterator it = states.begin();
        it != states.end();
        ++it)
   {
