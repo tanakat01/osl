@@ -1,5 +1,6 @@
 project
     : build-dir build
+    : requirements <qt3support>on
     ;
 
 build-project lib ;
