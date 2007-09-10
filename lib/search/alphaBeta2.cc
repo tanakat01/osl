@@ -1032,18 +1032,11 @@ void osl::search::AlphaBeta2Tree::updateCheckmateCount()
 void osl::search::AlphaBeta2Tree::
 showPV(std::ostream& os, int result, Move m) const
 {
-<<<<<<< .working
-#ifdef OSL_SMP
-  LightMutex::scoped_lock lk(cerr_mutex);
-#endif
-  os << "  " << std::setfill(' ') << std::setw(6) << result << " ";
-=======
 #ifdef OSL_SMP
   boost::mutex::scoped_lock lk(shared->lock_io);
 #endif
   os << "  " << std::setfill(' ') << std::setw(5) 
      << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
->>>>>>> .merge-right.r2908
   showPV(os, m);
 }
 
