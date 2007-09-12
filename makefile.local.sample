@@ -58,3 +58,12 @@ CXXOPTFLAGS = -O2
 INCLUDES += -I/usr/local/include/boost-1_33_1 -I/sw/include
 CPUOPTION = -m64 -D__WORDSIZE=64 -DNEED_EXTRA_TEMPLATE_INSTANTIATION -DOSL_SMP -DOSL_NCPUS=8
 LDFLAGS += -m64 -L/usr/local/lib64
+
+# cygwin gcc 3.4.4
+WARN_FIELD_INITIALIZER=
+INCLUDES += -I/usr/include/boost-1_33_1
+CXXOPTFLAGS = -O
+CPUOPTION= -march=pentium-m
+# USE_GPL_POOL_ALLOCATOR = 0
+BOOST_POSTFIX = -gcc-mt
+BOOST_POSTFIX_MT = -gcc-mt
