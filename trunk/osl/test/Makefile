@@ -58,6 +58,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	move_action/safeFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
+	$(patsubst %.o,mobility/%.o,$(MOBILITY_OBJS)) \
 	enter_king/enterKing.t.o 
 RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect_.t.o capture_.t.o \
@@ -71,6 +72,8 @@ MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o 
+MOBILITY_OBJS = countMobility.t.o rookMobility.t.o bishopMobility.t.o \
+	lanceMobility.t.o
 THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
 SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
