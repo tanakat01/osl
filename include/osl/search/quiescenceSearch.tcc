@@ -15,6 +15,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/pin.h"
 #include "osl/move_order/captureSort.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -761,19 +762,15 @@ searchMain(QuiescenceRecord *record,
   }
   assert(! is_king_in_check);
   King8Info king_info(0);
-  PieceMask pins;
+  Position king_position=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
+  PieceMask pins = effect_util::Pin::make(state.state(), king_position, alt(P));
   if (has_record)
-  {
-    king_info = record->king8Info(state.state());
-    pins = record->pins(state.state());
-  }
+    king_info = record->king8Info(state.state(), pins);
   else
-  {
-    king_info = King8Info::makeAndSetPin(P, state.state(), pins);
-  }
+    king_info = King8Info::makeWithPin(P, state.state(), pins);
+
   Move checkmate_move=Move::INVALID();
-  Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
-  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,kingPosition,checkmate_move)) {
+  if (ImmediateCheckmate::hasCheckmateMove<P>(state.state(), king_info,king_position,checkmate_move)) {
     const int result = base_t::winByCheckmate(P);
     assert(checkmate_move.isValid());
     if(has_record)
