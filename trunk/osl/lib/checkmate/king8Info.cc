@@ -15,6 +15,8 @@ namespace osl
       // force instantiation
       King8Info const (*fb)(NumEffectState const&,Position,PieceMask) = King8Info::make<BLACK>;
       King8Info const (*fw)(NumEffectState const&,Position,PieceMask) = King8Info::make<WHITE>;
+      King8Info const (*fb2)(NumEffectState const&,Position) = King8Info::make<BLACK>;
+      King8Info const (*fw2)(NumEffectState const&,Position) = King8Info::make<WHITE>;
     }
   }
 }
