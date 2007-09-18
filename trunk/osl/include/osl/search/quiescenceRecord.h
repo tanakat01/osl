@@ -117,7 +117,6 @@ namespace osl
       int threatmate_nodes;
       mutable Position8 sendoffs;
       mutable King8Info king8info;
-      mutable PieceMask pin_cache;
       /** upper_bound, lower_bound, static_value ¤òÃµº÷¤·¤¿¿¼¤µ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
@@ -208,32 +207,23 @@ namespace osl
 	  return sendOffPosition<WHITE>(state);
       }
     private:
-      void makeKing8InfoInLock(const NumEffectState& state) const
+      void makeKing8InfoInLock(const NumEffectState& state, PieceMask pins) const
       {
 	if (! king8info_initialized)
 	{
-	  king8info = King8Info::makeAndSetPin(state.getTurn(), state, pin_cache);
+	  king8info = King8Info::makeWithPin(state.getTurn(), state, pins);
 	  king8info_initialized = true;
 	}
       }
     public:
       const King8Info& 
-      king8Info(const NumEffectState& state) const
+      king8Info(const NumEffectState& state, const PieceMask& pin) const
       {
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
-	makeKing8InfoInLock(state);
+	makeKing8InfoInLock(state, pin);
 	return king8info;
-      }
-      const PieceMask 
-      pins(const NumEffectState& state) const
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	makeKing8InfoInLock(state);
-	return pin_cache;
       }
 
       /**

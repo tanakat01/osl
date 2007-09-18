@@ -182,6 +182,10 @@ namespace osl
 			    Progress16(0), Progress16(0), Progress16(0),
 			    Progress16(0), Progress16(0), 0, 0);
       }
+
+      const PieceMask pins(Player player) const { 
+	return pin_mask[playerToIndex(player)]; 
+      }
       // for debug
       int minorPieceValue() const { 
 	return minor_piece_bonus.value(progress16()); 
@@ -228,7 +232,7 @@ namespace osl
 			   current_progress.progress16(WHITE))
 	  / 16;
       }
-      int defenseBonus() 
+      int defenseBonus() const
       {
 	return progress16().value()
 	  * defenseBonusT16(defense_effect.progress16(BLACK),

@@ -13,8 +13,8 @@ namespace osl
     namespace 
     {
       // force instantiation
-      King8Info const (*fb)(NumEffectState const&,Position) = King8Info::make<BLACK>;
-      King8Info const (*fw)(NumEffectState const&,Position) = King8Info::make<WHITE>;
+      King8Info const (*fb)(NumEffectState const&,Position,PieceMask) = King8Info::make<BLACK>;
+      King8Info const (*fw)(NumEffectState const&,Position,PieceMask) = King8Info::make<WHITE>;
     }
   }
 }
@@ -113,21 +113,12 @@ King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
   return King8Info(canMoveMask);
 }
 
-template<osl::Player P>
-const osl::checkmate::King8Info osl::checkmate::
-King8Info::make(NumEffectState const& state,Position target)
-{
-  PieceMask dummy;
-  return makeAndSetPin<P>(state, target, dummy);
-}
-
 template <osl::Player P>
 const osl::checkmate::King8Info osl::checkmate::
-King8Info::makeAndSetPin(NumEffectState const& state, Position target,
-			 PieceMask& pins)
+King8Info::make(NumEffectState const& state, Position target)
 {
   const Player altP=PlayerTraits<P>::opponent;
-  pins=effect_util::Pin::make(state,target,altP);
+  PieceMask pins = effect_util::Pin::make(state,target,altP);
   return make<P>(state,target,pins);
 }
 
@@ -142,14 +133,14 @@ King8Info::make(Player attack, NumEffectState const& state)
 }
 
 const osl::checkmate::King8Info osl::checkmate::
-King8Info::makeAndSetPin(Player attack, NumEffectState const& state,
-			 PieceMask& pins)
+King8Info::makeWithPin(Player attack, NumEffectState const& state,
+		       const PieceMask& pins)
 {
   const Position king=state.getKingPosition(alt(attack));
   if (attack == BLACK)
-    return makeAndSetPin<BLACK>(state, king, pins);
+    return make<BLACK>(state, king, pins);
   else
-    return makeAndSetPin<WHITE>(state, king, pins);
+    return make<WHITE>(state, king, pins);
 }
 
 

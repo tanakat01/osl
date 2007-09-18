@@ -20,7 +20,6 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/effect_util/unblockableEffect.h"
-
 #include "osl/stat/ratio.h"
 
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
@@ -804,16 +803,11 @@ searchMain(QuiescenceRecord *record,
   }
   assert(! is_king_in_check);
   King8Info king_info(0);
-  PieceMask pins;
+  PieceMask pins = ev.pins(alt(P));
   if (has_record)
-  {
-    king_info = record->king8Info(state.state());
-    pins = record->pins(state.state());
-  }
+    king_info = record->king8Info(state.state(), pins);
   else
-  {
-    king_info = King8Info::makeAndSetPin(P, state.state(), pins);
-  }
+    king_info = King8Info::makeWithPin(P, state.state(), pins);
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();
   if ((depth() <= 4)

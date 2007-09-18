@@ -344,7 +344,7 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
   MoveVector src;
   Store store(src);
 
-  const PieceMask& op_pins = record->qrecord.pins(state);
+  const PieceMask& op_pins = effect_util::Pin::make(state, alt(state.getTurn()));
   MoveLogProbVector good_moves;	// XXX logProb() を駒得の変わりに使う
   const Move last_move = sstate.lastMove();
 
@@ -526,8 +526,8 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   
   MoveVector src;
   // TODO: 自作
-  const PieceMask& op_pins = record->qrecord.pins(state);
-  const King8Info& king_info = record->qrecord.king8Info(state);
+  const PieceMask& op_pins = effect_util::Pin::make(state, alt(state.getTurn()));
+  const King8Info& king_info = record->qrecord.king8Info(state, op_pins);
 
   QuiescenceGenerator<P>::check(state, op_pins, (king_info.liberty() == 0),
 				record->qrecord.sendOffPosition<P>(state), 
@@ -801,7 +801,7 @@ MoveGenerator::generateAllExp(const SearchState2& sstate)
     return;
 
   const HistoryTable& history_table = sstate.historyTable();
-  const PieceMask& op_pins = record->qrecord.pins(state);
+  const PieceMask& op_pins = effect_util::Pin::make(state, alt(state.getTurn()));
   
   MoveVector src;
   GenerateAllMoves::generate(P, state, src);
