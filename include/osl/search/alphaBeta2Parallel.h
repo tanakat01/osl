@@ -39,9 +39,9 @@ namespace osl
 	CArray<volatile int, OslConfig::MaxThreads> siblings;
 	volatile int parent;
 	MoveLogProbVector moves;
-	int move_index, search_value;
+	volatile int move_index, search_value;
 	int alpha_update, last_alpha_update;
-	bool used;
+	volatile bool used;
 	LightMutex lock;
 
 	TreeInfo() : used(0)
@@ -104,7 +104,8 @@ namespace osl
       int copyToChild(int parent, int thread_id);
 
       int treeId(AlphaBeta2Tree *tree);
-      TreeInfo* parent(int tree_id) { return &info[info[tree_id].parent]; }
+      int parentID(int tree_id) { return info[tree_id].parent; }
+      TreeInfo* parent(int tree_id) { return &info[parentID(tree_id)]; }
       const std::pair<MoveLogProb,size_t> nextMove(int tree_id);
       size_t checkmateCount() const;
 

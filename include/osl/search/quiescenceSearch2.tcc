@@ -38,6 +38,9 @@
 #  define QSEARCH_SET_MINIMUM_MOVES
 #endif
 
+// recordがないと意味があまりない
+// #define MAKE_PV_IN_QUIESCE2
+
 namespace osl
 {
   namespace search
@@ -547,6 +550,9 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
   if (depthFromRoot() == 0)
     QuiescenceLog::enter(state.state());
 #endif
+#ifdef MAKE_PV_IN_QUIESCE2
+  state.initPV();
+#endif
   ++node_count;
   assert(alpha % 2);
   assert(beta % 2);
@@ -588,6 +594,10 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth);
     record->setVisited(false);
+#ifdef MAKE_PV_IN_QUIESCE2
+    if ((alpha != beta) && EvalTraits<P>::betterThan(result, alpha)) 
+      state.makePV(record->bestMove());
+#endif
   }
   else
   {
