@@ -141,7 +141,6 @@ namespace osl
       };
 
       size_t nodeCount() const { return node_count; }
-      void showPV(std::ostream&, Move) const;
       void showPV(std::ostream&, int, Move) const;
 
       template <Player P>

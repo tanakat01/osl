@@ -182,6 +182,9 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   eval.update(state(), moved.getMove());
   const Player Turn = PlayerTraits<P>::opponent;
   const size_t previous_node_count = nodeCount();
+
+  pv[curDepth()].clear();
+
   int result;
   // 局面表が利用不可能の場合にこの関数と子孫で利用するrecord
   // TODO: class に max_depth だけ持たせるべき
@@ -592,6 +595,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	assert(best_move.validMove());
 	++alpha_update;
 	last_alpha_update = 1;
+	makePV(m.getMove());
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  mpn_cut.add(tried_moves);
 	  if (move_type[curDepth()] >= ALL)
@@ -663,6 +667,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	assert(best_move.validMove());
 	++alpha_update;
 	last_alpha_update = tried_moves;
+	makePV(m.getMove());
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  assert(best_move.validMove());
 	  if (move_type[curDepth()] >= ALL)
@@ -757,6 +762,7 @@ int osl::search::AlphaBeta2Tree::
 quiesce(Window w)
 {
   testStop();
+  initPV();
   
   typedef QuiescenceSearch2<eval::ProgressEval> qsearcher_t;
   qsearcher_t qs(*this, *table);
@@ -807,12 +813,12 @@ quiesceExp(Window w)
 template <osl::Player P>
 struct osl::search::AlphaBeta2Tree::NextQMove
 {
-  AlphaBeta2 *searcher;
+  AlphaBeta2Tree *searcher;
   Window window;
   const int depth;
   int *result;
   DualThreatmateState threatmate;
-  NextQMove(AlphaBeta2 *s, Window w, int d, int *r,
+  NextQMove(AlphaBeta2Tree *s, Window w, int d, int *r,
 	    DualThreatmateState t)
     : searcher(s), window(w), depth(d), result(r), threatmate(t) {
   }
@@ -842,7 +848,8 @@ quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_
     best_value = result;
     best_move = move;
     if (eval::betterThan(P, best_value, w.alpha(P))) {
-      w.alpha(P) = result + EvalTraits<P>::delta;;
+      w.alpha(P) = result + EvalTraits<P>::delta;
+      makePV(best_move);
       if (eval::betterThan(P, result, w.beta(P))) {
 	return true;
       }
@@ -856,6 +863,9 @@ int osl::search::AlphaBeta2Tree::
 quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threatmate)
 {
   assert(! EffectUtil::isKingInCheck(alt(P), state()));
+
+  initPV();
+  depth_node_count_quiesce[curDepth()]++;
   ++node_count;
 
   SimpleHashRecord& record = *lastRecord();
@@ -927,6 +937,8 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
     return this->minusInfty(alt(P));
   }
 
+  initPV();
+  depth_node_count_quiesce[curDepth()]++;
   ++node_count;
 
   SimpleHashRecord record;
@@ -1034,25 +1046,26 @@ showPV(std::ostream& os, int result, Move m) const
 #ifdef OSL_SMP
   boost::mutex::scoped_lock lk(shared->lock_io);
 #endif
-  os << "  " << std::setfill(' ') << std::setw(5) 
-     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
-  showPV(os, m);
-}
-
-void osl::search::AlphaBeta2Tree::
-showPV(std::ostream& os, Move m) const
-{
   assert(m.isNormal()); // do not pass at root
   MoveVector moves;
   size_t quiesce_start = (size_t)-1;
   moves.push_back(m);
   HashKey key = currentHash().newHashWithMove(m);
   table->getPV(key, moves, &quiesce_start);
-
+#ifdef SHOW_ALSO_OLD_PV
+  os << "! " << std::setfill(' ') << std::setw(5) 
+     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   for (size_t i=0; i<moves.size(); ++i) {
     if (i == quiesce_start)
       os << " | ";
     os << record::csa::show(moves[i]);
+  }
+  os << std::endl;
+#endif
+  os << "  " << std::setfill(' ') << std::setw(5) 
+     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
+  for (size_t i=0; i<pv[0].size(); ++i) {
+    os << record::csa::show(pv[0][i]);
   }
   os << std::endl;
 }
@@ -1155,11 +1168,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   if (move.isPass())
     pass_count.dec(P);
 
-  while ((int)generators.size() > curDepth()+2) {
-    dealloc(generators[generators.size()-1]);
-    generators.pop_back();
-  }
-    
   return result;
 }
 
@@ -1174,8 +1182,9 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
-      best_move = moves[i];
+      best_move = m;
       best_value = result;
+      makePV(m.getMove());
       if (table->isVerbose()) {
 	showPV(std::cerr, result, m.getMove());
       }
@@ -1234,7 +1243,6 @@ computeBestMoveIteratively(int limit, const int step,
   Move last_best_move = Move::INVALID();
 
 #ifdef OSL_SMP
-  // assert(shared_id.shared_available);
 #  ifdef SPLIT_STAT
   shared->parallel_splits = 0;
   shared->cancelled_splits.setValue(0);
@@ -1530,6 +1538,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	window.alpha(P) = result + EvalTraits<P>::delta;
 	best_move = m;
 	best_value = result;
+	makePV(m.getMove());
 	if (table->isVerbose()) {
 	  showPV(std::cerr, result, m.getMove());
 	}

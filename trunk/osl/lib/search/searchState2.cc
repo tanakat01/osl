@@ -115,6 +115,13 @@ SearchState2Core::abort(Move best_move) const
   return false;
 }
 
+void osl::search::SearchState2Core::makePV(MoveVector& parent, Move m, MoveVector& pv)
+{
+  parent.clear();
+  parent.push_back(m);
+  parent.push_back(pv.begin(), pv.end());
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::search::

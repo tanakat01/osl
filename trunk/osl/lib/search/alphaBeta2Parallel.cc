@@ -425,6 +425,7 @@ AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
 
   bool show_pv = false;
   if (eval::betterThan(P, result, parent->search_value)) {
+    makePV(m.getMove());
     if (eval::betterThan(P, result, w.beta(P))) {
       {
 	boost::mutex::scoped_lock lk_smp(shared->lock_smp);
@@ -441,13 +442,14 @@ AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
       shared->parallel_abort.inc();
     }
     LightMutex::scoped_lock lk(parent->lock);
-    if (! stop) {
+    if (! stop && eval::betterThan(P, result, parent->search_value)) {
       assert(parent->window.isConsistent());
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;
       show_pv = true;
       assert(parent->window.isConsistent());
+      shared->tree[shared->parentID(tree_id)]->pv[0] = pv[0];
     }
   }  
   if (show_pv && table->isVerbose()) {
@@ -558,6 +560,7 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
 
   bool cut = false;
   if (eval::betterThan(P, result, parent->search_value)) {
+    makePV(m.getMove());
     if (eval::betterThan(P, result, w.beta(P))) {
       cut = true;
       {
@@ -575,7 +578,7 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
       shared->parallel_abort.inc();
     }
     LightMutex::scoped_lock lk(parent->lock);
-    if (! stop) {
+    if (! stop && eval::betterThan(P, result, parent->search_value)) {
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;
@@ -583,6 +586,8 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
       parent->last_alpha_update = index;
       assert(cut || shared->tree[shared->info[tree_id].parent]->stop
 	     || parent->window.isConsistent());
+      AlphaBeta2Tree *pp = shared->tree[shared->parentID(tree_id)];
+      pp->pv[pp->curDepth()] = pv[curDepth()];
     }
     if (cut)
       return true;
@@ -655,12 +660,6 @@ examineMovesOther(int tree_id)
     bool in_pv = parent->in_pv;
     if (in_pv) {
       in_pv = ! parent->best_move.validMove();
-    }
-    if (parent->turn != m.first.getMove().player()) {
-      boost::mutex::scoped_lock lk(shared->lock_io);
-      std::cerr << "oops tree " << tree_id << " in " << shared->info[tree_id].thread_id
-		<< " " << parent->turn << " " << m.first << "\n";
-      history().dump();
     }
     assert(parent->turn == m.first.getMove().player());
     try {
