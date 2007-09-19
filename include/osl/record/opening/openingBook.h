@@ -108,6 +108,9 @@ namespace osl
 	void seek(int offset);
       };
 
+      class WMove;
+      std::ostream& operator<<(std::ostream& os, const WMove& w);
+      std::istream& operator>>(std::istream& is, WMove& w);
       class WMove
       {
 	Move move;
