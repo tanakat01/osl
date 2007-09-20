@@ -798,7 +798,7 @@ quiesceExp(Window w)
   SimpleHashRecord *record = lastRecord();
   assert(record);
   Move best_move = record->qrecord.bestMove();
-  const int qdepth = 2;
+  const int qdepth = 4;
   const int previous_node_count = nodeCount();
 
   int result = // eval.value();
@@ -885,14 +885,12 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
       goto finish;
   }
 
-  // fake stand pat
+  // stand pat
   if (! record.is_king_in_check 
       && ! threatmate.maybeThreatmate(P)
       && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
-    ++tried_moves, ++tried_pass;
-    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
-			   threatmate))
-      goto finish;
+    best_move = Move::PASS(P);
+    return eval.value();
   } else if (threatmate.maybeThreatmate(P)) {
     const int value = eval.value() + threatmatePenalty(P);
     best_value = EvalTraits<P>::max(best_value, value);
@@ -948,12 +946,6 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   threatmate.update(P, &parent_threatmate, record.is_king_in_check);
 
   int best_value = minusInfty(P);
-  if (threatmate.maybeThreatmate(P)) {
-    best_value = eval.value() + threatmatePenalty(P);
-    if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
-      return best_value;
-  }
-
   // TODO: 玉の回りのtakeback延長
   if (depth_left <= 0) {
     if (record.is_king_in_check) {
@@ -991,14 +983,12 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 		 Move(), true);
   int tried_moves = 0, tried_pass = 0;
   Move best_move;
-  // fake stand pat
+  // stand pat
   if (! record.is_king_in_check 
       && ! threatmate.maybeThreatmate(P)
       && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
-    ++tried_moves, ++tried_pass;
-    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
-			   threatmate))
-      goto finish;
+    best_move = Move::PASS(P);
+    return eval.value();
   } 
 
   // captures or king escape
