@@ -68,18 +68,14 @@ namespace osl
       /** roundup は 2^n であること */
       static const int ROUND_UP = 64;
       /** 危険度ペナルティの16倍 */
-      static int attackBonusT16(Progress16 black, Progress16 white) 
+      static int attackDefenseBonusT16(Progress16 black, Progress16 white,
+				       Progress16 black_defense,
+				       Progress16 white_defense) 
       {
 	return 
-	  (white.value() - black.value())
-	  * (PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val * 4);
-      }
-      /** 守備ボーナスの16倍 */
-      static int defenseBonusT16(Progress16 black_defense, Progress16 white_defense) 
-      {
-	return
-	  (black_defense.value() - white_defense.value()) 
-	  * PtypeEvalTraits<BISHOP>::val;
+	  (white.value() * 2 - white_defense.value()
+	   - black.value() * 2 + black_defense.value())
+	  * 3060 / 2;
       }
       static int composeValue(int value_opening, int value_endgame, 
 			      Progress16 progress16,
@@ -103,8 +99,9 @@ namespace osl
 	  + bonus * (white_progress - black_progress) * prorgress16 / 16 */
 	int result = value_opening*16 + 
 	  progress16.value() * (value_endgame-value_opening +
-				(attackBonusT16(black, white) +
-				 defenseBonusT16(black_defense, white_defense))
+				(attackDefenseBonusT16(black, white,
+						       black_defense,
+						       white_defense))
 				/ 16);
 
 	result += minor_piece_bonus;
@@ -225,21 +222,15 @@ namespace osl
 	return bonus;
       }
 
-      int attackBonus() const
+      int attackDefenseBonus() const
       {
 	return progress16().value()
-	  * attackBonusT16(current_progress.progress16(BLACK),
-			   current_progress.progress16(WHITE))
+	  * attackDefenseBonusT16(current_progress.progress16(BLACK),
+				  current_progress.progress16(WHITE),
+				  defense_effect.progress16(BLACK),
+				  defense_effect.progress16(WHITE))
 	  / 16;
       }
-      int defenseBonus() const
-      {
-	return progress16().value()
-	  * defenseBonusT16(defense_effect.progress16(BLACK),
-			    defense_effect.progress16(WHITE)) 
-	  / 16;
-      }
-
     };
 
   } // namespace eval
