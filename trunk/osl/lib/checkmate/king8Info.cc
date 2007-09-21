@@ -6,21 +6,6 @@
 #include <bitset>
 #include <iostream>
 
-namespace osl
-{
-  namespace checkmate
-  {
-    namespace 
-    {
-      // force instantiation
-      King8Info const (*fb)(NumEffectState const&,Position,PieceMask) = King8Info::make<BLACK>;
-      King8Info const (*fw)(NumEffectState const&,Position,PieceMask) = King8Info::make<WHITE>;
-      King8Info const (*fb2)(NumEffectState const&,Position) = King8Info::make<BLACK>;
-      King8Info const (*fw2)(NumEffectState const&,Position) = King8Info::make<WHITE>;
-    }
-  }
-}
-
 std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
 {
   typedef std::bitset<8> bs_t;
@@ -101,8 +86,11 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target,PieceMask p
 }
 
 template<osl::Player P>
-const osl::checkmate::King8Info osl::checkmate::
-King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
+const osl::checkmate::King8Info 
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+osl::checkmate::King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
 {
   unsigned int canMoveMask=hasEffectMask<P,UR>(state,target,pinned);
   canMoveMask|=hasEffectMask<P,R>(state,target,pinned);
@@ -116,7 +104,11 @@ King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
 }
 
 template <osl::Player P>
-const osl::checkmate::King8Info osl::checkmate::
+const osl::checkmate::King8Info 
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+osl::checkmate::
 King8Info::make(NumEffectState const& state, Position target)
 {
   const Player altP=PlayerTraits<P>::opponent;
