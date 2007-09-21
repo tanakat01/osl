@@ -235,14 +235,12 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
   bool extended = false;
   // extension if the alpha value is updated
-  if (eval::betterThan(P, result, w.alpha(P))) {
-    const bool is_pass = moved.getMove().isPass();
-    if ((consumption > 100 && ! is_pass)
-	|| (in_pv && is_pass)) {
+  if (eval::betterThan(P, result, w.alpha(P))
+      && ! w.null()) {
+    if (! in_pv || consumption > 100) {
       extended = true;
-      if (consumption > 100)
-	ext_limit.add(consumption - 100);
-      result = searchAllMoves<Turn>(moved.getMove(), 100, record, w);
+      ext_limit.add(std::max(consumption - 100, 0));
+      result = searchAllMoves<Turn>(moved.getMove(), std::min(100, consumption), record, w);
     }
   }
   ext.add(extended);
@@ -595,7 +593,6 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	assert(best_move.validMove());
 	++alpha_update;
 	last_alpha_update = 1;
-	makePV(m.getMove());
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  mpn_cut.add(tried_moves);
 	  if (move_type[curDepth()] >= ALL)
@@ -603,6 +600,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  assert(best_move.validMove());
 	  assert(! isWinValue(alt(P), best_value));
 	  goto register_table;
+	} else {
+	  if (in_pv) 
+	    makePV(m.getMove());
 	}
       }
     }
@@ -667,13 +667,15 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	assert(best_move.validMove());
 	++alpha_update;
 	last_alpha_update = tried_moves;
-	makePV(m.getMove());
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  assert(best_move.validMove());
 	  if (move_type[curDepth()] >= ALL)
 	    setKillerMove(best_move.getMove());
 	  mpn_cut.add(tried_moves);
 	  goto register_table;
+	} else {
+	  if (in_pv)
+	    makePV(m.getMove());
 	}
       }
     }
