@@ -23,6 +23,8 @@ namespace osl
   }
   namespace game_playing
   {
+    struct Config;
+    bool operator==(const Config& l, const Config& r);
     class TableStack;
     /**
      * MtdfPlayer と AlphaBetaPlayer の共通部分
