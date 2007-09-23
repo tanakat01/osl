@@ -50,7 +50,7 @@ LIB_BOARD_OBJS = \
 	effect/numBitmapEffect.o \
 	effect/moveSignature.o effect/boardBitMask.o \
 	effect/signatureEffect.o effect/liberty8.o effect/liberty8Table.o \
-	apply_move/doUndoMoveLock.o \
+	apply_move/doUndoMoveLock.o mobility/allMobility.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
 	container/pieceVector.o container/ptypeOPositionVector.o \
