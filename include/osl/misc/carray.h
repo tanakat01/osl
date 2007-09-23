@@ -35,13 +35,6 @@ namespace osl
       return *this;
     }
     CArrayIterator& operator-=(int diff) { return operator+=(-diff); }
-    CArrayIterator operator+(int diff) const
-    {
-      CArrayIterator result(*this);
-      result += diff;
-      return result;
-    }
-    CArrayIterator operator-(int diff) const { return operator+(-diff); }
     CArrayIterator& operator++() { return operator+=(1); }
     CArrayIterator operator++(int)
     {
@@ -63,6 +56,17 @@ namespace osl
   private:
     operator bool();		// not implemented
   };
+  template <class T> inline
+  const CArrayIterator<T> operator+(const CArrayIterator<T>& iter, int diff) 
+  {
+    CArrayIterator<T> result(iter);
+    result += diff;
+    return result;
+  }
+  template <class T> inline
+  const CArrayIterator<T> operator-(const CArrayIterator<T>& iter, int diff) { 
+    return iter + (-diff); 
+  }
   // T と const T の違いを吸収，それ以外はcompile error になるはず
   template <class T, class T2>
   inline int operator-(CArrayIterator<T> l, CArrayIterator<T2> r)
@@ -83,6 +87,11 @@ namespace osl
   inline bool operator<(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr < r.ptr;
+  };
+  template <class T, class T2>
+  inline bool operator>(CArrayIterator<T> l, CArrayIterator<T2> r)
+  {
+    return l.ptr > r.ptr;
   };
 
   /**
