@@ -66,20 +66,7 @@ namespace osl
        * @see make, makeByPiece
        */
       static PieceMask makeNaive(const SimpleState& state, Position target, 
-				 Player defense)
-      {
-	assert(target.isOnBoard());
-	PieceMask result;
-	findDirection<UL>(state, target, defense, result);
-	findDirection<U>(state, target, defense, result);
-	findDirection<UR>(state, target, defense, result);
-	findDirection<L>(state, target, defense, result);
-	findDirection<R>(state, target, defense, result);
-	findDirection<DL>(state, target, defense, result);
-	findDirection<D>(state, target, defense, result);
-	findDirection<DR>(state, target, defense, result);
-	return result;
-      }
+				 Player defense);
     private:
       static bool hasEffectWithOffset(const SimpleState& state, 
 				      Piece attack_piece, Piece pin, Offset diff)
@@ -138,41 +125,14 @@ namespace osl
        * @see make, makeNaive
        */
       static PieceMask makeByPiece(const NumEffectState& state, Position target, 
-				   Player defense)
-      {
-	assert(target.isOnBoard());
-	const Player attack = alt(defense);
-	PieceMask result;
-	// ¹á¼Ö
-	findDirection<U>(state, target, defense, result);
-	// Èô¼Ö ³Ñ
-	findPtype<ROOK>(state, target, attack, defense, result);
-	findPtype<BISHOP>(state, target, attack, defense, result);
-	return result;
-      }
+				   Player defense);
 
       /**
        * Èô¼Ö³Ñ¤Ï¶ð¤Î°ÌÃÖ¤«¤éÈ½ÃÇ, KING¤ËÆÃ²½
        * @see make, makeNaive
        */
       static PieceMask makeByPieceKing(const NumEffectState& state, Position target, 
-				   Player defense)
-      {
-	assert(target.isOnBoard());
-	const Player attack = alt(defense);
-	PieceMask result;
-	// ¹á¼Ö
-	if(defense==BLACK){
-	  findLance<BLACK>(state, target, result);
-	}
-	else{
-	  findLance<WHITE>(state, target, result);
-	}
-	// Èô¼Ö ³Ñ
-	findPtype<ROOK>(state, target, attack, defense, result);
-	findPtype<BISHOP>(state, target, attack, defense, result);
-	return result;
-      }
+				       Player defense);
 
       /**
        * pin ¤µ¤ì¤Æ¤¤¤ë¶ð¤ò·×»»¤¹¤ë

@@ -43,14 +43,7 @@ namespace osl
       };
       mutable int cache;
     public:
-      ProgressEval(const NumEffectState& state) 
-	: opening_eval(state), endgame_eval(state),
-	  current_progress(state), defense_effect(state),
-	  minor_piece_bonus(state), cache(INVALID)
-      {
-	pin_bonus = calculatePinBonus(state);
-	assert(initialized());
-      }
+      ProgressEval(const NumEffectState& state);
       void changeTurn() {}
       static bool initialized() 
       { 
@@ -150,18 +143,7 @@ namespace osl
 			    minor_piece_bonus.value(progress16()),
 			    pin_bonus);
       }
-      void update(const NumEffectState& new_state, Move last_move)
-      {
-	if (last_move.isPass())
-	  return;
-	opening_eval.update(new_state, last_move);
-	endgame_eval.update(new_state, last_move);
-	current_progress.update(new_state, last_move);
-	defense_effect.update(new_state, last_move);
-	minor_piece_bonus.update(new_state, last_move);
-	pin_bonus = calculatePinBonus(new_state);
-	invalidateCache();
-      }
+      void update(const NumEffectState& new_state, Move last_move);
     public:
       static int infty()
       {
@@ -192,35 +174,7 @@ namespace osl
 
       // public for debugging purpose only
       // also updates pin_mask
-      int calculatePinBonus(const NumEffectState& state)
-      {
-	int bonus = 0;
-	const Piece black_king = state.getKingPiece<BLACK>();
-	const Piece white_king = state.getKingPiece<WHITE>();
-	osl::container::PieceMask white_mask =
-	  pin_mask[playerToIndex(WHITE)] =
-	  osl::effect_util::Pin::make(state, WHITE);
-	while (white_mask.any())
-	{
-	  const Piece piece = state.getPieceOf(white_mask.takeOneBit());
-	  bonus -= endgame_eval.valueOf(
-	    black_king, white_king,
-	    piece) / 4;
-	}
-
-	osl::container::PieceMask black_mask =
-	  pin_mask[playerToIndex(BLACK)] = 
-	  osl::effect_util::Pin::make(state, BLACK);
-	while (black_mask.any())
-	{
-	  const Piece piece = state.getPieceOf(black_mask.takeOneBit());
-	  bonus -= endgame_eval.valueOf(
-	    black_king, white_king,
-	    piece) / 4;
-	}
-	
-	return bonus;
-      }
+      int calculatePinBonus(const NumEffectState& state);
 
       int attackDefenseBonus() const
       {
