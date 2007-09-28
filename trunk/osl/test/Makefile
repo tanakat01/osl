@@ -71,7 +71,8 @@ MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 MOVE_ORDER_OBJS = promotion.t.o cheapPtype.t.o captureSort.t.o \
 	captureEstimation.t.o
 EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
-	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o 
+	effectUtil.t.o sendOffPosition.t.o neighboring8Direct.t.o \
+	virtualPin.t.o
 MOBILITY_OBJS = countMobility.t.o rookMobility.t.o bishopMobility.t.o \
 	lanceMobility.t.o
 THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
