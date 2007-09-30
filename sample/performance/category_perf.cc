@@ -180,7 +180,7 @@ void test_file(const char *filename)
   }
   
   NumEffectState state(rec.getInitialState());
-  vector<osl::Move> moves=rec.getMoves();
+  const osl::stl::vector<osl::Move> moves=rec.getMoves();
 
   MoveStack history;
 
