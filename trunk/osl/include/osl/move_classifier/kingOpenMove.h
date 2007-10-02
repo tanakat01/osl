@@ -3,10 +3,10 @@
 #ifndef _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
 #define _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
 
+#include "osl/move_classifier/classifierTraits.h"
 #include "osl/position.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
-#include "osl/move_classifier/classifierTraits.h"
 
 namespace osl
 {

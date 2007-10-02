@@ -2,8 +2,10 @@
  */
 #ifndef _MOVE_CLASSIFIER_OPENCHECK_H
 #define _MOVE_CLASSIFIER_OPENCHECK_H
-#include "osl/state/simpleState.h"
+
+#include "osl/move_classifier/classifierTraits.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/state/simpleState.h"
 
 namespace osl
 {
@@ -18,6 +20,12 @@ namespace osl
 	return KingOpenMove<PlayerTraits<P>::opponent>::isMember
 	  (state,ptype,from,to);
       }
+    };
+
+    template <Player P> struct ClassifierTraits<OpenCheck<P> >
+    {
+      static const bool drop_suitable = false;
+      static const bool result_if_drop = false;
     };
   } // namespace move_classifier
 } // namespace osl

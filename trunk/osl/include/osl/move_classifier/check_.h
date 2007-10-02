@@ -1,4 +1,4 @@
-/* safeMove.h
+/* check_.h
  */
 #ifndef _MOVE_CLASSIFIER_CHECK_H
 #define _MOVE_CLASSIFIER_CHECK_H
