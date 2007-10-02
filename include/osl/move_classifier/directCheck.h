@@ -30,6 +30,11 @@ namespace osl
 				     state.template getKingPosition<PlayerTraits<P>::opponent>());
       }
 
+      template<class State>
+      static bool isMember(const State& state, Ptype ptype, Position /*from*/, Position to)
+      {
+	return isMember(state, ptype, to);
+      }
     };
   } // namespace move_classifier
 } // namespace osl
