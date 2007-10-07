@@ -24,6 +24,61 @@ const osl::record::Color osl::record::Color::LightPurple ("1;35");
 const osl::record::Color osl::record::Color::LightCyan   ("1;36");
 const osl::record::Color osl::record::Color::White       ("1;37");
 
+const osl::misc::CArray<string,32> osl::record::Characters::stand = 
+  {{// WHITE
+    "°¶", "+E",
+    "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
+    // BLACK
+    "°¶", "+E",
+    "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù" 
+  }};
+
+const osl::misc::CArray<string,10> osl::record::StandardCharacters::dan = {{"", "∞Ï", "∆Û", "ª∞", "ªÕ", "∏ﬁ", "œª", "º∑", "»¨", "∂Â"}};
+const osl::misc::CArray<string,10> osl::record::StandardCharacters::suji = {{"", "£±", "£≤", "£≥", "£¥", "£µ", "£∂", "£∑", "£∏", "£π"}};
+const osl::misc::CArray<string,32> osl::record::StandardCharacters::pieces = 
+  {{// WHITE
+    "°¶", "+E",
+    "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
+    // BLACK
+    "°¶", "+E",
+    "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù" 
+  }};
+
+const osl::misc::CArray<string,10> osl::record::RussianCharacters::dan = osl::record::StandardCharacters::dan;
+const osl::misc::CArray<string,10> osl::record::RussianCharacters::suji = osl::record::StandardCharacters::suji;
+const osl::misc::CArray<string,32> osl::record::RussianCharacters::pieces = 
+  {{ // WHITE
+    "°¶", "+E",
+    // "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    // "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
+    "ßØ", "ß≠"/*"ßΩ"*/, "ß´"/*"ßª"*/, "ß©" /*"ßπ"*/, "ß•", "ß£", "ß°",
+    "ßß", "ßÆ", "ß¨", "ß™", "ß®", "ß§", "ß¢", 
+    // BLACK
+    "°¶", "+E",
+    "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
+    "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù"
+  }};
+
+const osl::misc::CArray<string,10> osl::record::KIFCharacters::dan = osl::record::StandardCharacters::dan;
+const osl::misc::CArray<string,10> osl::record::KIFCharacters::suji = 
+  {{"", " £±", " £≤", " £≥", " £¥", " £µ", " £∂", " £∑", " £∏", " £π"}};
+const osl::misc::CArray<string,32> osl::record::KIFCharacters::pieces = 
+  {{// WHITE
+    " °¶", "+E",
+    // "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
+    "v§»", "v∞…", "v∑Ω", "v¡¥", "v«œ", "vŒ∂", "v∂Ã", 
+    "v∂‚", "v ‚", "vπ·", "v∑À", "v∂‰", "v≥—", "v»Ù", 
+    // BLACK
+    " °¶", "+E",
+    " §»", " ∞…", " ∑Ω", " ¡¥", " «œ", " Œ∂", " ∂Ã", 
+    " ∂‚", "  ‚", " π·", " ∑À", " ∂‰", " ≥—", " »Ù" 
+  }};
+
+
 ostream& osl::record::
 operator<<(ostream& os, const Color& c)
 {
@@ -36,6 +91,7 @@ escColSet() const
    if (!color.isValid()) return;
    os << "\033[" << color << "m"; // ∏ª˙§Œ¬∞¿≠§Ú•ª•√•»§π§Î
 }
+
 void osl::record::ChangeShellColor::
 escColReSet() const
 {
@@ -53,21 +109,20 @@ print(const osl::state::SimpleState& state,
     const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(WHITE, ptype);
     if (count)
-      os << stand_kanji.kanji(newPtypeO(BLACK, ptype))
+      os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";
   }
-  os << std::endl;  
-  os << std::endl;  
+  os << endl;  
 
   os << " ";
   for(int x=9;x>0;x--)
   {
-    os << pieces.suji[x];
+    os << pieces->getSuji(x);
   }
-  os << std::endl;  
+  os << endl;  
 
   os << "+";
-  for(int x=9*pieces.pieces[0].size();x>0;x--)
+  for(int x=9*pieces->getSuji(1).size();x>0;x--)
   {
     os << "-";
   }
@@ -84,7 +139,7 @@ print(const osl::state::SimpleState& state,
           last_move->to() == Position(x,y))
       {
         ChangeShellColor csc(os, last_move_color);
-        os << pieces.kanji(ptypeo);
+        os << pieces->kanji(ptypeo);
       } // csc destroyed
       else if (isPiece(ptypeo)) {
         Player owner = getOwner(ptypeo);
@@ -94,38 +149,37 @@ print(const osl::state::SimpleState& state,
         else
           color = white_color;
         ChangeShellColor csc(os, color);
-        os << pieces.kanji(ptypeo);
+        os << pieces->kanji(ptypeo);
       } // csc destroyed
       else
       { // empty space
-        os << pieces.kanji(ptypeo);
+        os << pieces->kanji(ptypeo);
       }
     }
     os << '|';  
-    os << pieces.dan[y];
-    os << std::endl;
+    os << pieces->getDan(y);
+    os << endl;
   }
 
   os << "+";
-  for(int x=9*pieces.pieces[0].size();x>0;x--)
+  for(int x=9*pieces->getSuji(1).size();x>0;x--)
   {
     os << "-";
   }
   os << "+" << endl;
 
   // ª˝§¡∂§Œ…Ωº®
-  os << std::endl;
   os << "¿ËºÍª˝∂ ";
   for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
     const int count = state.countPiecesOnStand(BLACK, ptype);
     if (count)
-      os << stand_kanji.kanji(newPtypeO(BLACK, ptype))
+      os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";
   }
-  os << std::endl;  
-  os << state.getTurn() << std::endl;
+  os << endl;  
+  os << state.getTurn() << endl;
 }
 
 /* ------------------------------------------------------------------------- */

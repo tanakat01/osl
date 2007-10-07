@@ -5,6 +5,7 @@
 
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
+#include "boost/shared_ptr.hpp"
 #include <iosfwd>
 #include <string>
 using namespace std;
@@ -62,7 +63,7 @@ namespace osl
     {
     private:
       ostream& os;
-      const Color& color;
+      const Color color;
 
       void escColSet() const;
       void escColReSet() const;
@@ -72,91 +73,85 @@ namespace osl
       ~ChangeShellColor() {escColReSet();}
     };
 
-    typedef osl::misc::CArray<std::string,10> DanArray;
-    typedef osl::misc::CArray<std::string,10> SujiArray;
-    typedef osl::misc::CArray<std::string,32> PiecesArray;
-
-    /** 段数の文字 */
-    static const DanArray dan  = 
-      {{"", "一", "二", "三", "四", "五", "六", "七", "八", "九"}};
-    static const DanArray rdan = dan;
-    static const DanArray vdan = dan;
-    /** 筋の文字。駒の文字幅に合わせる必要がある。 */
-    static const SujiArray suji = 
-      {{"", "１", "２", "３", "４", "５", "６", "７", "８", "９"}};
-    static const SujiArray rsuji = suji;
-    static const SujiArray vsuji = 
-      {{"", " １", " ２", " ３", " ４", " ５", " ６", " ７", " ８", " ９"}};
-    
-    /** 駒の漢字文字。これは盤面ではなく持ち駒に用いられる。 */
-    static const PiecesArray stand_pieces = 
-      {{// WHITE
-        "・", "+E",
-        "と", "杏", "圭", "全", "馬", "龍", "玉", 
-        "金", "歩", "香", "桂", "銀", "角", "飛", 
-        // BLACK
-        "・", "+E",
-        "と", "杏", "圭", "全", "馬", "龍", "玉", 
-        "金", "歩", "香", "桂", "銀", "角", "飛" 
-      }};
-
     /**
-     * 激指文字。激指フォントを使えば後手の駒はきちんと逆さまになる。
-     *  ロシア文字が入っているのでr 
+     * 駒の文字を管理するAbstract class。
      */
-    static const PiecesArray rpieces = 
-      {{ // WHITE
-        "・", "+E",
-        // "と", "杏", "圭", "全", "馬", "龍", "玉", 
-        // "金", "歩", "香", "桂", "銀", "角", "飛", 
-        "Н", "Л"/*"Ы"*/, "Й"/*"Щ"*/, "З" /*"Ч"*/, "Д", "В", "А",
-        "Ё", "М", "К", "И", "Ж", "Г", "Б", 
-        // BLACK
-        "・", "+E",
-        "と", "杏", "圭", "全", "馬", "龍", "玉", 
-        "金", "歩", "香", "桂", "銀", "角", "飛"
-      }};
-    /** 柿木形式（KIF）。頭にv */
-    static const PiecesArray vpieces =
-      {{// WHITE
-        " ・", "+E",
-        // "と", "杏", "圭", "全", "馬", "龍", "玉", "金", "歩", "香", "桂", "銀", "角", "飛", 
-        "vと", "v杏", "v圭", "v全", "v馬", "v龍", "v玉", 
-        "v金", "v歩", "v香", "v桂", "v銀", "v角", "v飛", 
-        // BLACK
-        " ・", "+E",
-        " と", " 杏", " 圭", " 全", " 馬", " 龍", " 玉", 
-        " 金", " 歩", " 香", " 桂", " 銀", " 角", " 飛" 
-      }};
-
-    /**
-     * 駒の表示文字を隠蔽するクラス
-     */
-    class KanjiPieces
+    class Characters
     {
     public:
-      explicit KanjiPieces(const DanArray& dan,
-                           const SujiArray& suji,
-                           const PiecesArray& pieces) :
-        dan(dan), suji(suji), pieces(pieces) {}
-      ~KanjiPieces() {}
+      static const osl::misc::CArray<string, 32> stand; 
 
-      const std::string& kanji(PtypeO ptypeo) const
+      /** 段数の文字を返す */
+      virtual const string& getDan(const size_t index) const = 0; 
+      /** 筋の文字を返す。駒の文字幅に合わせる必要がある。 */
+      virtual const string& getSuji(const size_t index) const = 0; 
+      /** 盤面上の駒を返す */
+      virtual const string& getPiece(const size_t index) const = 0; 
+
+      /** 持ち駒の漢字文字を返す。1文字を期待する */
+      const string& getStand(const size_t index) const 
+      {
+        return stand[index];
+      }
+
+      const string& stand_kanji(const PtypeO& ptypeo) const
+      {
+        return getStand(piece_index(ptypeo));
+      }
+
+      const string& kanji(const PtypeO& ptypeo) const
+      {
+        return getPiece(piece_index(ptypeo));
+      }
+
+    private:
+      size_t piece_index(const PtypeO& ptypeo) const
       {
         static const size_t NPieces = PTYPEO_MAX - PTYPEO_MIN+2;
         const size_t index = ptypeo - PTYPEO_MIN;
         assert(index < NPieces);
-        return pieces[index];
+        return index;
       }
-
-      const DanArray& dan;
-      const SujiArray& suji;
-      const PiecesArray& pieces;
     };
 
-    static const KanjiPieces rkanji = KanjiPieces(rdan, rsuji, rpieces);
-    static const KanjiPieces vkanji = KanjiPieces(vdan, vsuji, vpieces);
-    static const KanjiPieces stand_kanji = KanjiPieces(vdan, vsuji, stand_pieces);
+    /** 持ち駒用（標準文字）  */
+    struct StandardCharacters : public Characters
+    {
+      /** 段数の文字 */
+      static const osl::misc::CArray<string,10> dan;
+      /** 筋の文字。駒の文字幅に合わせる必要がある。 */
+      static const osl::misc::CArray<string,10> suji;
+      /** 盤面上の駒の漢字文字 */
+      static const osl::misc::CArray<string,32> pieces;
+
+      const string& getDan(const size_t index) const {return dan[index];} 
+      const string& getSuji(const size_t index) const {return suji[index];} 
+      const string& getPiece(const size_t index) const {return pieces[index];} 
+    };
+
+    /** ロシア文字（激指フォント用）*/
+    struct RussianCharacters : public Characters
+    {
+      static const osl::misc::CArray<string,10> dan;
+      static const osl::misc::CArray<string,10> suji;
+      static const osl::misc::CArray<string,32> pieces;
+
+      const string& getDan(const size_t index) const {return dan[index];} 
+      const string& getSuji(const size_t index) const {return suji[index];} 
+      const string& getPiece(const size_t index) const {return pieces[index];} 
+    };
+
+    /** 柿木形式（KIF）。頭にv */
+    struct KIFCharacters : public Characters
+    {
+      static const osl::misc::CArray<string,10> dan;
+      static const osl::misc::CArray<string,10> suji;
+      static const osl::misc::CArray<string,32> pieces;
+
+      const string& getDan(const size_t index) const {return dan[index];} 
+      const string& getSuji(const size_t index) const {return suji[index];} 
+      const string& getPiece(const size_t index) const {return pieces[index];} 
+    };
 
     /**
      * 局面を漢字でカラーで表示する.
@@ -164,15 +159,15 @@ namespace osl
     class KanjiPrint
     {
     private:
-      std::ostream& os;
-      const KanjiPieces& pieces;
+      ostream& os;
+      const boost::shared_ptr<Characters> pieces;
       Color black_color;
       Color white_color;
       Color last_move_color;
 
     public:
-      explicit KanjiPrint(std::ostream& os, 
-                          const KanjiPieces& pieces=rkanji)
+      explicit KanjiPrint(ostream& os, 
+                          const boost::shared_ptr<Characters> pieces=boost::shared_ptr<Characters>(new StandardCharacters()))
         : os(os), pieces(pieces), 
           black_color(Color::NONE), 
           white_color(Color::NONE),

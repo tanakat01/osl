@@ -1,6 +1,7 @@
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
+#include "boost/shared_ptr.hpp"
 #include <iostream>
 
 #include <cppunit/TestCase.h>
@@ -64,7 +65,8 @@ void KanjiPrintTest::testShowVKanji(){
 "P-00AL\n"
 "+\n").getInitialState();
 
-  KanjiPrint printer(std::cerr, vkanji);
+  KanjiPrint printer(std::cerr, 
+                     boost::shared_ptr<KIFCharacters>(new KIFCharacters()));
   if (! isShortTest)
     printer.print(state);
   SimpleState state1(HIRATE);
@@ -88,7 +90,8 @@ void KanjiPrintTest::testShowVKanjiColor(){
 "P-00AL\n"
 "+\n").getInitialState();
 
-  KanjiPrint printer(std::cerr, vkanji);
+  KanjiPrint printer(std::cerr, 
+                     boost::shared_ptr<KIFCharacters>(new KIFCharacters()));
   printer.setBlackColor(Color::Yellow);
   printer.setWhiteColor(Color::Blue);
   printer.setLastMoveColor(Color::Red);
