@@ -109,7 +109,9 @@ namespace osl
     private:
       size_t piece_index(const PtypeO& ptypeo) const
       {
+#ifndef NDEBUG
         static const size_t NPieces = PTYPEO_MAX - PTYPEO_MIN+2;
+#endif
         const size_t index = ptypeo - PTYPEO_MIN;
         assert(index < NPieces);
         return index;
