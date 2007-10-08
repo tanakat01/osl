@@ -81,6 +81,8 @@ namespace osl
     public:
       static const osl::misc::CArray<string, 32> stand; 
 
+      virtual ~Characters();
+
       /** 段数の文字を返す */
       virtual const string& getDan(const size_t index) const = 0; 
       /** 筋の文字を返す。駒の文字幅に合わせる必要がある。 */

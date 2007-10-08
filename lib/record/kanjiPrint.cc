@@ -24,6 +24,9 @@ const osl::record::Color osl::record::Color::LightPurple ("1;35");
 const osl::record::Color osl::record::Color::LightCyan   ("1;36");
 const osl::record::Color osl::record::Color::White       ("1;37");
 
+osl::record::Characters::~Characters()
+{
+}
 const osl::misc::CArray<string,32> osl::record::Characters::stand = 
   {{// WHITE
     "¡¦", "+E",
