@@ -774,7 +774,7 @@ quiesce(Window w)
   assert(w.alpha(P) % 2);
   assert(w.beta(P) % 2);
 
-#if 1
+#ifdef USE_RATING
   int result = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 4);
 #else
   bool probcut_suitable = w.null() || ! last_move.isNormal();
