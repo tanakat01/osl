@@ -102,10 +102,12 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
     for (size_t j=0; j<moves.size(); j++) {
       if (j<2)
 	goto next;
-      const Player turn = state.getTurn();
-      if (! EffectUtil::isKingInCheck(turn, state)
-	  && ImmediateCheckmate::hasCheckmateMove(turn, state))
-	break;
+      {
+	const Player turn = state.getTurn();
+	if (! EffectUtil::isKingInCheck(turn, state)
+	    && ImmediateCheckmate::hasCheckmateMove(turn, state))
+	  break;
+      }
       if (! addPosition(g, state, env, moves[j], wins, denominator))
 	break;
     next:
