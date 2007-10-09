@@ -8,7 +8,6 @@
 #include "boost/shared_ptr.hpp"
 #include <iosfwd>
 #include <string>
-using namespace std;
 
 namespace osl
 {
@@ -17,7 +16,7 @@ namespace osl
   namespace record
   {
     class Color;
-    ostream& operator<<(ostream& os, const Color& c);
+    std::ostream& operator<<(std::ostream& os, const Color& c);
     /**
      * カラーコードを保持するクラス。
      */
@@ -25,11 +24,11 @@ namespace osl
     {
     public:
       Color() : valid(false) {}
-      Color(const string& value, const bool valid=true)
+      Color(const std::string& value, const bool valid=true)
         : value(value), valid(valid) {}
       ~Color() {}
     private:
-      string value;    
+      std::string value;    
       bool valid;
     public:
       bool isValid() const {return valid;}
@@ -53,7 +52,7 @@ namespace osl
       static const Color LightCyan;  
       static const Color White;      
    
-      friend ostream& operator<<(ostream& os, const Color& c);
+      friend std::ostream& operator<<(std::ostream& os, const Color& c);
     };
 
     /**
@@ -62,13 +61,13 @@ namespace osl
     class ChangeShellColor
     {
     private:
-      ostream& os;
+      std::ostream& os;
       const Color color;
 
       void escColSet() const;
       void escColReSet() const;
     public:
-      ChangeShellColor(ostream& os, const Color& color)
+      ChangeShellColor(std::ostream& os, const Color& color)
         : os(os), color(color) {escColSet();}
       ~ChangeShellColor() {escColReSet();}
     };
@@ -79,29 +78,29 @@ namespace osl
     class Characters
     {
     public:
-      static const osl::misc::CArray<string, 32> stand; 
+      static const osl::misc::CArray<std::string, 32> stand; 
 
       virtual ~Characters();
 
       /** 段数の文字を返す */
-      virtual const string& getDan(const size_t index) const = 0; 
+      virtual const std::string& getDan(const size_t index) const = 0; 
       /** 筋の文字を返す。駒の文字幅に合わせる必要がある。 */
-      virtual const string& getSuji(const size_t index) const = 0; 
+      virtual const std::string& getSuji(const size_t index) const = 0; 
       /** 盤面上の駒を返す */
-      virtual const string& getPiece(const size_t index) const = 0; 
+      virtual const std::string& getPiece(const size_t index) const = 0; 
 
       /** 持ち駒の漢字文字を返す。1文字を期待する */
-      const string& getStand(const size_t index) const 
+      const std::string& getStand(const size_t index) const 
       {
         return stand[index];
       }
 
-      const string& stand_kanji(const PtypeO& ptypeo) const
+      const std::string& stand_kanji(const PtypeO& ptypeo) const
       {
         return getStand(piece_index(ptypeo));
       }
 
-      const string& kanji(const PtypeO& ptypeo) const
+      const std::string& kanji(const PtypeO& ptypeo) const
       {
         return getPiece(piece_index(ptypeo));
       }
@@ -122,39 +121,39 @@ namespace osl
     struct StandardCharacters : public Characters
     {
       /** 段数の文字 */
-      static const osl::misc::CArray<string,10> dan;
+      static const osl::misc::CArray<std::string,10> dan;
       /** 筋の文字。駒の文字幅に合わせる必要がある。 */
-      static const osl::misc::CArray<string,10> suji;
+      static const osl::misc::CArray<std::string,10> suji;
       /** 盤面上の駒の漢字文字 */
-      static const osl::misc::CArray<string,32> pieces;
+      static const osl::misc::CArray<std::string,32> pieces;
 
-      const string& getDan(const size_t index) const {return dan[index];} 
-      const string& getSuji(const size_t index) const {return suji[index];} 
-      const string& getPiece(const size_t index) const {return pieces[index];} 
+      const std::string& getDan(const size_t index) const {return dan[index];} 
+      const std::string& getSuji(const size_t index) const {return suji[index];} 
+      const std::string& getPiece(const size_t index) const {return pieces[index];} 
     };
 
     /** ロシア文字（激指フォント用）*/
     struct RussianCharacters : public Characters
     {
-      static const osl::misc::CArray<string,10> dan;
-      static const osl::misc::CArray<string,10> suji;
-      static const osl::misc::CArray<string,32> pieces;
+      static const osl::misc::CArray<std::string,10> dan;
+      static const osl::misc::CArray<std::string,10> suji;
+      static const osl::misc::CArray<std::string,32> pieces;
 
-      const string& getDan(const size_t index) const {return dan[index];} 
-      const string& getSuji(const size_t index) const {return suji[index];} 
-      const string& getPiece(const size_t index) const {return pieces[index];} 
+      const std::string& getDan(const size_t index) const {return dan[index];} 
+      const std::string& getSuji(const size_t index) const {return suji[index];} 
+      const std::string& getPiece(const size_t index) const {return pieces[index];} 
     };
 
     /** 柿木形式（KIF）。頭にv */
     struct KIFCharacters : public Characters
     {
-      static const osl::misc::CArray<string,10> dan;
-      static const osl::misc::CArray<string,10> suji;
-      static const osl::misc::CArray<string,32> pieces;
+      static const osl::misc::CArray<std::string,10> dan;
+      static const osl::misc::CArray<std::string,10> suji;
+      static const osl::misc::CArray<std::string,32> pieces;
 
-      const string& getDan(const size_t index) const {return dan[index];} 
-      const string& getSuji(const size_t index) const {return suji[index];} 
-      const string& getPiece(const size_t index) const {return pieces[index];} 
+      const std::string& getDan(const size_t index) const {return dan[index];} 
+      const std::string& getSuji(const size_t index) const {return suji[index];} 
+      const std::string& getPiece(const size_t index) const {return pieces[index];} 
     };
 
     /**
@@ -163,14 +162,14 @@ namespace osl
     class KanjiPrint
     {
     private:
-      ostream& os;
+      std::ostream& os;
       const boost::shared_ptr<Characters> pieces;
       Color black_color;
       Color white_color;
       Color last_move_color;
 
     public:
-      explicit KanjiPrint(ostream& os, 
+      explicit KanjiPrint(std::ostream& os, 
                           const boost::shared_ptr<Characters> pieces=boost::shared_ptr<Characters>(new StandardCharacters()))
         : os(os), pieces(pieces), 
           black_color(Color::NONE), 

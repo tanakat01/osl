@@ -4,7 +4,6 @@
 #include "osl/move.h"
 #include <iostream>
 #include <string>
-using namespace std;
 
 const osl::record::Color osl::record::Color::NONE        ("", false);
 const osl::record::Color osl::record::Color::Black       ("0;30");
@@ -27,7 +26,7 @@ const osl::record::Color osl::record::Color::White       ("1;37");
 osl::record::Characters::~Characters()
 {
 }
-const osl::misc::CArray<string,32> osl::record::Characters::stand = 
+const osl::misc::CArray<std::string,32> osl::record::Characters::stand = 
   {{// WHITE
     "°¶", "+E",
     "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
@@ -38,9 +37,9 @@ const osl::misc::CArray<string,32> osl::record::Characters::stand =
     "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù" 
   }};
 
-const osl::misc::CArray<string,10> osl::record::StandardCharacters::dan = {{"", "∞Ï", "∆Û", "ª∞", "ªÕ", "∏ﬁ", "œª", "º∑", "»¨", "∂Â"}};
-const osl::misc::CArray<string,10> osl::record::StandardCharacters::suji = {{"", "£±", "£≤", "£≥", "£¥", "£µ", "£∂", "£∑", "£∏", "£π"}};
-const osl::misc::CArray<string,32> osl::record::StandardCharacters::pieces = 
+const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::dan = {{"", "∞Ï", "∆Û", "ª∞", "ªÕ", "∏ﬁ", "œª", "º∑", "»¨", "∂Â"}};
+const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::suji = {{"", "£±", "£≤", "£≥", "£¥", "£µ", "£∂", "£∑", "£∏", "£π"}};
+const osl::misc::CArray<std::string,32> osl::record::StandardCharacters::pieces = 
   {{// WHITE
     "°¶", "+E",
     "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
@@ -51,9 +50,9 @@ const osl::misc::CArray<string,32> osl::record::StandardCharacters::pieces =
     "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù" 
   }};
 
-const osl::misc::CArray<string,10> osl::record::RussianCharacters::dan = osl::record::StandardCharacters::dan;
-const osl::misc::CArray<string,10> osl::record::RussianCharacters::suji = osl::record::StandardCharacters::suji;
-const osl::misc::CArray<string,32> osl::record::RussianCharacters::pieces = 
+const osl::misc::CArray<std::string,10> osl::record::RussianCharacters::dan = osl::record::StandardCharacters::dan;
+const osl::misc::CArray<std::string,10> osl::record::RussianCharacters::suji = osl::record::StandardCharacters::suji;
+const osl::misc::CArray<std::string,32> osl::record::RussianCharacters::pieces = 
   {{ // WHITE
     "°¶", "+E",
     // "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", 
@@ -66,10 +65,10 @@ const osl::misc::CArray<string,32> osl::record::RussianCharacters::pieces =
     "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù"
   }};
 
-const osl::misc::CArray<string,10> osl::record::KIFCharacters::dan = osl::record::StandardCharacters::dan;
-const osl::misc::CArray<string,10> osl::record::KIFCharacters::suji = 
+const osl::misc::CArray<std::string,10> osl::record::KIFCharacters::dan = osl::record::StandardCharacters::dan;
+const osl::misc::CArray<std::string,10> osl::record::KIFCharacters::suji = 
   {{"", " £±", " £≤", " £≥", " £¥", " £µ", " £∂", " £∑", " £∏", " £π"}};
-const osl::misc::CArray<string,32> osl::record::KIFCharacters::pieces = 
+const osl::misc::CArray<std::string,32> osl::record::KIFCharacters::pieces = 
   {{// WHITE
     " °¶", "+E",
     // "§»", "∞…", "∑Ω", "¡¥", "«œ", "Œ∂", "∂Ã", "∂‚", " ‚", "π·", "∑À", "∂‰", "≥—", "»Ù", 
@@ -82,8 +81,8 @@ const osl::misc::CArray<string,32> osl::record::KIFCharacters::pieces =
   }};
 
 
-ostream& osl::record::
-operator<<(ostream& os, const Color& c)
+std::ostream& osl::record::
+operator<<(std::ostream& os, const Color& c)
 {
   return os << c.value;
 }
@@ -115,21 +114,21 @@ print(const osl::state::SimpleState& state,
       os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";
   }
-  os << endl;  
+  os << std::endl;  
 
   os << " ";
   for(int x=9;x>0;x--)
   {
     os << pieces->getSuji(x);
   }
-  os << endl;  
+  os << std::endl;  
 
   os << "+";
   for(int x=9*pieces->getSuji(1).size();x>0;x--)
   {
     os << "-";
   }
-  os << "+" << endl;
+  os << "+" << std::endl;
 
   for(int y=1;y<=9;y++)
   {
@@ -161,7 +160,7 @@ print(const osl::state::SimpleState& state,
     }
     os << '|';  
     os << pieces->getDan(y);
-    os << endl;
+    os << std::endl;
   }
 
   os << "+";
@@ -169,7 +168,7 @@ print(const osl::state::SimpleState& state,
   {
     os << "-";
   }
-  os << "+" << endl;
+  os << "+" << std::endl;
 
   // ª˝§¡∂§Œ…Ωº®
   os << "¿ËºÍª˝∂ ";
@@ -181,8 +180,8 @@ print(const osl::state::SimpleState& state,
       os << pieces->stand_kanji(newPtypeO(BLACK, ptype))
 	 << count << " ";
   }
-  os << endl;  
-  os << state.getTurn() << endl;
+  os << std::endl;  
+  os << state.getTurn() << std::endl;
 }
 
 /* ------------------------------------------------------------------------- */
