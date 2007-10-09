@@ -190,6 +190,7 @@ void MoveGeneratorTest::testAllMoves()
 	    continue;
 	  if (! search_moves.find(m)) {
 	    std::cerr << m << "\n" << state;
+	    std::cerr << search_moves;
 	  }
 	  CPPUNIT_ASSERT(search_moves.find(m));
 	}

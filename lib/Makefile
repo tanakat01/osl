@@ -77,6 +77,7 @@ LIB_BOARD_OBJS = \
 	enter_king/enterKing.o
 LIB_SEARCH_OBJS = \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
+	$(patsubst %.o,rating/%.o,$(RATING_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
@@ -136,6 +137,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	majorPiece.o moveEvaluation.o \
 	bigramPosition.o knight.o breakThreatmate.o lance.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o 
+RATING_OBJS = feature.o group.o featureSet.o bradleyTerry.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \

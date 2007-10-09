@@ -6,10 +6,10 @@
 
 osl::stat::
 Histogram::Histogram(size_t w, size_t len, int s, bool sd)
-  : data(new size_t[len]), length(len), width(w), start(s),
+  : data(new size_t[len]), length_(len), width_(w), start(s),
     show_on_destruct(sd)
 {
-  std::fill(&data[0], &data[0]+length, 0);
+  std::fill(&data[0], &data[0]+length_, 0);
 }
 osl::stat::
 Histogram::~Histogram()
@@ -20,11 +20,11 @@ Histogram::~Histogram()
 void osl::stat::
 Histogram::merge(const Histogram& o)
 {
-  if ((width == o.width)
-      && (length == o.length)
+  if ((width_ == o.width_)
+      && (length_ == o.length_)
       && (start == o.start))
   {
-    for (size_t i=0; i<length; ++i)
+    for (size_t i=0; i<length_; ++i)
     {
       data[i] += o.data[i];
     }
@@ -35,10 +35,10 @@ void osl::stat::
 Histogram::show(std::ostream& os) const
 {
   int value=start;
-  for (size_t i=0; i<length; ++i, value+=width)
+  for (size_t i=0; i<length_; ++i, value+=width_)
   {
     os << std::setw(5) << value << " - " << std::setw(5);
-    os << value+(int)width;
+    os << value+(int)width_;
     os << " " << std::setw(8) << data[i] << "\n";
   }
 }
@@ -46,16 +46,16 @@ Histogram::show(std::ostream& os) const
 void osl::stat::
 Histogram::showRatio(std::ostream& os, const Histogram& o) const
 {
-  if ((width == o.width)
-      && (length == o.length)
+  if ((width_ == o.width_)
+      && (length_ == o.length_)
       && (start == o.start))
   {
     int value=start;
-    for (size_t i=0; i<length; ++i, value+=width)
+    for (size_t i=0; i<length_; ++i, value+=width_)
     {
       os << std::setw(5) << value << " - " << std::setw(5);
-      if (i+1 < length)
-	os << value+(int)width;
+      if (i+1 < length_)
+	os << value+(int)width_;
       else
 	os << " ";
       os << std::setw(8) << o.data[i]
