@@ -1,0 +1,69 @@
+/* featureSet.h
+ */
+#ifndef _FEATURESET_H
+#define _FEATURESET_H
+
+#include "osl/rating/range.h"
+#include "osl/state/numEffectState.h"
+#include "osl/container/moveLogProbVector.h"
+#include "osl/stl/vector.h"
+#include <boost/ptr_container/ptr_vector.hpp>
+#include <iosfwd>
+
+namespace osl
+{
+  namespace rating
+  {
+    class Group;
+    class Feature;
+    class RatingEnv;
+    class FeatureSet
+    {
+      boost::ptr_vector<Group> groups;
+      vector<Feature*> features;	// acquaintance
+      vector<range_t> ranges;
+      vector<double> weights, weightslog10;
+    public:
+      FeatureSet();
+      virtual ~FeatureSet();
+      void tryLoad(const std::string& input_directory);
+      void setWeight(size_t feature_id, const double& value);
+
+      const Group& group(size_t group_id) const { return groups[group_id]; }
+      const Feature& feature(size_t feature_id) const { return *features[feature_id]; }
+      const range_t& range(size_t group) const { return ranges[group]; }
+      const double& weight(size_t feature_id) const { return weights[feature_id]; }
+      size_t groupSize() const { return groups.size(); }
+      size_t featureSize() const { return features.size(); }
+      int makeRate(const NumEffectState& state, 
+		   const RatingEnv& env, Move move) const;
+      void generateRating(const NumEffectState& state, const RatingEnv& env,
+			  MoveLogProbVector& out) const;
+      void generateLogProb(const NumEffectState& state, const RatingEnv& env,
+			   MoveLogProbVector& out) const;
+      int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
+      int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
+      int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
+      void showGroup(std::ostream&, size_t group_id) const;
+      void save(const std::string& output_directory, size_t group_id) const;
+    protected:
+      void add(Feature *f);
+      void add(Group *g);
+      void addFinished();
+    private:
+      const range_t makeRange(size_t group) const;
+    };
+    
+    class StandardFeatureSet : public FeatureSet
+    {
+    public:
+      StandardFeatureSet();
+    };
+  }
+}
+
+#endif /* _FEATURESET_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

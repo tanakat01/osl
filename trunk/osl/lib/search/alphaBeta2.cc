@@ -628,7 +628,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const bool prefer_split = curLimit() >= shared->split_min_limit
-      && (curLimit() >= 500
+      && (curLimit() >= 600
 	  // || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 60000));
     try {
@@ -774,6 +774,9 @@ quiesce(Window w)
   assert(w.alpha(P) % 2);
   assert(w.beta(P) % 2);
 
+#if 1
+  int result = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 4);
+#else
   bool probcut_suitable = w.null() || ! last_move.isNormal();
   if (! probcut_suitable) {
     const Position my_king = state().getKingPosition(P);
@@ -783,6 +786,7 @@ quiesce(Window w)
   int result = probcut_suitable
     ? qs.template searchProbCut<P>(w.alpha(P), w.beta(P), eval, last_move)
     : qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 8);
+#endif
   node_count += qs.nodeCount();
   recorder.addQuiescenceCount(qs.nodeCount());
   assert(result % 2 == 0);

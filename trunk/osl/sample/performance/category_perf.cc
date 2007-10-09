@@ -89,6 +89,8 @@ int main(int argc, char **argv)
   if (error_flag || (argc < 1))
     usage(program_name);
 
+  eval::ProgressEval::setUp();
+
   for (int i=0; i<argc; ++i)
   {
     if (i % 128 == 0)

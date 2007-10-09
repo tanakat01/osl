@@ -70,6 +70,7 @@ namespace osl
       int max_see;
       MoveMarker marker;
       PieceMask my_pins;
+      Position8 send_offs;
       Progress32 progress;
       bool in_quiesce;
     public:

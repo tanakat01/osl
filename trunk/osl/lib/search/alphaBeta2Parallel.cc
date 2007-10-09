@@ -42,7 +42,7 @@ AlphaBeta2Parallel(AlphaBeta2Tree *m)
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
     max_threads(OslConfig::numCPUs()), max_thread_group(4),
-    split_min_limit(64), master(m), my_id(parallel_counter.valueAndinc())
+    split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc())
 {
 #if DEBUG_SMP > 0
   std::cerr << "=> AlphaBeta2Parallel " << max_threads << " threads ";
