@@ -774,19 +774,7 @@ quiesce(Window w)
   assert(w.alpha(P) % 2);
   assert(w.beta(P) % 2);
 
-#ifdef USE_RATING
-  int result = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 4);
-#else
-  bool probcut_suitable = w.null() || ! last_move.isNormal();
-  if (! probcut_suitable) {
-    const Position my_king = state().getKingPosition(P);
-    probcut_suitable = (! Neighboring8Direct::hasEffect(state(), last_move.ptypeO(), 
-							last_move.to(), my_king));
-  }
-  int result = probcut_suitable
-    ? qs.template searchProbCut<P>(w.alpha(P), w.beta(P), eval, last_move)
-    : qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 8);
-#endif
+  const int result = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 4);
   node_count += qs.nodeCount();
   recorder.addQuiescenceCount(qs.nodeCount());
   assert(result % 2 == 0);
