@@ -68,7 +68,7 @@ void osl::rating::Group::showAll(std::ostream& os, int name_width, const range_t
 void osl::rating::Group::showMinMax(std::ostream& os, int name_width, const range_t& range, 
 				    const vector<double>& weights) const 
 {
-  double min = 10000000000, max = -min;
+  double min = 10000000000.0, max = -min;
   for (size_t i=0; i<size(); ++i) {
     min = std::min(min, 400*log10(weights[i+range.first]));
     max = std::max(max, 400*log10(weights[i+range.first]));

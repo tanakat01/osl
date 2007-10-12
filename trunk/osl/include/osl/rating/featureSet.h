@@ -22,7 +22,8 @@ namespace osl
       boost::ptr_vector<Group> groups;
       vector<Feature*> features;	// acquaintance
       vector<range_t> ranges;
-      vector<double> weights, weightslog10;
+      vector<double> weights;
+      vector<int> weightslog10;
     public:
       FeatureSet();
       virtual ~FeatureSet();
