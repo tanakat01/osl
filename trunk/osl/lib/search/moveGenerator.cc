@@ -29,7 +29,7 @@
 #include "osl/boardTable.h"
 #include <iostream>
 
-// #define USE_RATING
+#define USE_RATING
 
 #ifndef NDEBUG
 #  define SAFE_MOVE_ONLY
@@ -144,10 +144,11 @@ MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
   progress = pr;
 
   marker.clear();
-  send_offs.clear();
+  env.my_pin = effect_util::Pin::make(state, state.getTurn());
+  env.op_pin = effect_util::Pin::make(state, alt(state.getTurn()));
+  env.sendoffs.clear();
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
-  my_pins = effect_util::Pin::make(state, state.getTurn());
   in_quiesce = quiesce;
 }
 
@@ -207,6 +208,7 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::generateKingEscape(const SearchState2& sstate)
 {
+  env.history = sstate.history();
   if (! record->is_king_in_check) 
     return;
   using namespace move_action;
@@ -225,11 +227,11 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
     return;
   }
 #ifdef USE_RATING
-  RatingEnv env = { sstate.history(), Position8() }; 
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     const int prob = std::min(limit, feature_set().logProbKingEscape(state, env, *p));
     moves.push_back(MoveLogProb(*p, prob));
   }
+  moves.sortByProbability();
 #else
   SortCaptureMoves::sortByTakeBack(state, src);
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
@@ -321,13 +323,15 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     move_generator::Capture<P>::generate(state, last_to, store);
 #ifdef USE_RATING
   const Position king_position = state.getKingPosition(alt(state.getTurn()));
-  effect_util::SendOffPosition::find(state.getTurn(), state, king_position, send_offs);
-  RatingEnv env = { sstate.history(), send_offs }; 
+  effect_util::SendOffPosition::find(state.getTurn(), state, king_position, env.sendoffs);
+  assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
+    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
+      continue;
     const int prob = feature_set().logProbTakeBack(state, env, *p);
-#ifdef SAFE_MOVE_ONLY
+#ifdef OSL_SMP
     if (! p->isDrop() && p->ptype() != KING
-	&& my_pins.test(state.getPieceOnBoard(p->from()).number())) {
+	&& env.my_pins.test(state.getPieceOnBoard(p->from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, p->ptype(), p->from(), p->to()))
 	continue;
     }
@@ -335,6 +339,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     if (prob <= std::min(200, limit) && marker.registerIfNew(state, *p))
       moves.push_back(MoveLogProb(*p, prob));
   }
+  moves.sortByProbability();
 #else
   MoveLogProbVector good_moves;
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
@@ -356,7 +361,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     const Move m = good_moves[i].getMove();
 #ifdef SAFE_MOVE_ONLY
     if (! m.isDrop() && m.ptype() != KING
-	&& my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	&& env.my_pins.test(state.getPieceOnBoard(m.from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	continue;
     }
@@ -378,8 +383,8 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
   MoveVector src;
   Store store(src);
 
+  const PieceMask& my_pins = env.my_pin;
 #ifdef USE_RATING
-  RatingEnv env = { sstate.history(), send_offs }; 
   for (int i = PtypeTraits<SILVER>::indexMin; // SILVER, BISHOP, ROOK
        i < PtypeTraits<ROOK>::indexLimit; i++) {
     const Piece p = state.getPieceOf(i);
@@ -393,6 +398,8 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
       move_generator::Capture<P>::generate(state, p.position(), store);
   }
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
+    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
+      continue;
 #ifdef SAFE_MOVE_ONLY
     if (! p->isDrop() && p->ptype() != KING
 	&& my_pins.test(state.getPieceOnBoard(p->from()).number())) {
@@ -401,13 +408,13 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
     }
 #endif
     const int prob = feature_set().logProbTakeBack(state, env, *p);
-    if (prob <= 250 && marker.registerIfNew(state, *p))
+    if (prob <= 200 && marker.registerIfNew(state, *p))
       moves.push_back(MoveLogProb(*p, prob));
   }
   return;
 #endif
 
-  const PieceMask& op_pins = effect_util::Pin::make(state, alt(state.getTurn()));
+  const PieceMask& op_pins = env.op_pin;
   MoveLogProbVector good_moves;	// XXX logProb() を駒得の変わりに使う
   const Move last_move = sstate.lastMove();
 
@@ -592,7 +599,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   
   MoveVector src;
   // TODO: 自作
-  const PieceMask& op_pins = effect_util::Pin::make(state, alt(state.getTurn()));
+  const PieceMask& op_pins = env.op_pin;
   const King8Info& king_info = record->qrecord.king8Info(state, op_pins);
 
   QuiescenceGenerator<P>::check(state, op_pins, (king_info.liberty() == 0),
@@ -694,7 +701,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
       if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
 	continue;
       if (! m.isDrop() && m.ptype() != KING
-	  && my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	  && env.my_pin.test(state.getPieceOnBoard(m.from()).number())) {
 	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	  continue;
       }
@@ -716,7 +723,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
 	continue;
 #ifdef SAFE_MOVE_ONLY
       if (! m.isDrop() && m.ptype() != KING
-	  && my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+	  && this->env.my_pin.test(state.getPieceOnBoard(m.from()).number())) {
 	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	  continue;
       }
@@ -761,7 +768,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
       if (m.ptype() == KING)
 	continue;
 #ifdef SAFE_MOVE_ONLY
-      if (my_pins.test(state.getPieceOnBoard(m.from()).number())) {
+      if (env.my_pin.test(state.getPieceOnBoard(m.from()).number())) {
 	if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	  continue;
       }
@@ -834,8 +841,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
   const NumEffectState& state = sstate.state();
   MoveLogProbVector all;
 #ifdef USE_RATING
-  RatingEnv env = { sstate.history(), send_offs }; 
-  feature_set().generateLogProb(state, env, all);
+  feature_set().generateLogProb(state, env, limit, all);
 #else
   const category::CategoryEnv env(&state, limit,
 				  &sstate.history(), progress,
@@ -847,18 +853,24 @@ MoveGenerator::generateAll(const SearchState2& sstate)
     const Move m = all[i].getMove();
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
-    if (all[i].getLogProb() <= limit
+    int limit = all[i].getLogProb();
+#ifdef USE_RATING
+    if (all[i].getMove().capturePtype() != PTYPE_EMPTY
+	|| all[i].getMove().isPromote())
+      limit = std::min(limit, 400);
+#endif
+    if (limit <= this->limit
 	&& marker.registerIfNew(state, m)) {
 #ifdef SAFE_MOVE_ONLY
       if (! m.isDrop()) {
-	if (my_pins.test(state.getPieceOnBoard(m.from()).number())
+	if (env.my_pin.test(state.getPieceOnBoard(m.from()).number())
 	    && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
 	  continue;
 	if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
 	  continue;
       }
 #endif
-      moves.push_back(all[i]);
+      moves.push_back(MoveLogProb(all[i].getMove(), limit));
     }
   }
 }

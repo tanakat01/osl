@@ -4,6 +4,7 @@
 #define _MOVEGENERATOR_H
 
 #include "osl/search/simpleHashRecord.h"
+#include "osl/rating/ratingEnv.h"
 #include "osl/progress/progress32.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/container/moveStack.h"
@@ -69,8 +70,7 @@ namespace osl
       int tried;
       int max_see;
       MoveMarker marker;
-      PieceMask my_pins;
-      Position8 send_offs;
+      RatingEnv env;
       Progress32 progress;
       bool in_quiesce;
     public:
@@ -111,7 +111,7 @@ namespace osl
       }
       
       int triedMoves() const { return tried; }
-      const PieceMask& myPins() const { return my_pins; }
+      const PieceMask& myPins() const { return env.my_pin; }
       void dump() const;
 
       // construct直後に呼ぶこと

@@ -33,7 +33,7 @@ namespace osl
      */
     struct AlphaBeta2Common
     {
-      static const int leaf_limit = 200;
+      static const int leaf_limit = 300;
 
       enum { MaxDepth = SearchState2Core::MaxDepth };
       eval::ProgressEval eval;

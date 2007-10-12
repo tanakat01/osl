@@ -88,7 +88,7 @@ namespace osl
     {
       CheckGroup() : Group("Check")
       {
-	for (int i=0; i<3; ++i)
+	for (int i=0; i<4; ++i)
 	  push_back(new Check(i));
       }
       void show(std::ostream& os, int name_width, const range_t& range, 
@@ -101,7 +101,11 @@ namespace osl
 	using namespace osl::move_classifier;
 	const bool direct = PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move);
 	const bool open = ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
-	const int index = direct + open*2 - 1;
+	int index = -1;
+	if (direct && !open)
+	  index = Check::openLong(state, move);
+	else if (open)
+	  index = direct + 2;
 	if (index >= 0)
 	  assert((*this)[index].match(state, move, env));
 	return index;
@@ -198,6 +202,27 @@ namespace osl
 	  || state.hasEffectByPtype<BISHOP>(move.player(), move.to())
 	  || state.hasEffectByPtype<ROOK>(move.player(), move.to());
 	const int index = block + block_self*2 -1;
+	if (index >= 0)
+	  assert((*this)[index].match(state, move, env));
+	return index;
+      }
+    };
+
+    struct OpenGroup : public Group
+    {
+      OpenGroup() : Group("Open")
+      {
+	for (int i=0; i<16; ++i)
+	  push_back(new Open(i));
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	const int index = Open::index(state, move);
 	if (index >= 0)
 	  assert((*this)[index].match(state, move, env));
 	return index;
@@ -336,6 +361,21 @@ namespace osl
 	  ? PatternLongGroup::bishop_direction4[direction_id] 
 	  : PatternLongGroup::rook_direction4[direction_id];
       }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move m, const RatingEnv& env) const;
+    };
+
+    class BigramAttackGroup : public Group
+    {
+      bool same, focus_x;
+    public:
+      static std::string name(bool same, bool focus_x);
+      BigramAttackGroup(bool same, bool focus_x);
+
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {

@@ -7,6 +7,7 @@
 #include "osl/oslConfig.h"
 #include <iostream>
 #include <iomanip>
+#include <stdexcept>
 #include <cmath>
 
 osl::rating::
@@ -59,13 +60,20 @@ FeatureSet::add(Group *g)
   groups.push_back(g);
 }
 
-void osl::rating::
+bool osl::rating::
 FeatureSet::tryLoad(const std::string& input_directory) 
 {
-  for (size_t i=0; i<groups.size(); ++i)
-    groups[i].load(input_directory, ranges[i], weights);
+  bool result = true;
+  for (size_t i=0; i<groups.size(); ++i) {
+    const bool success = groups[i].load(input_directory, ranges[i], weights);
+    if (! success && result)
+      std::cerr << "warning: rating load failed " << groups[i].group_name << " " << i 
+		<< " in " << input_directory << "\n";
+    result &= success;
+  }
   for (size_t i=0; i<features.size(); ++i)
     weightslog10[i] = static_cast<int>(400*log10(weights[i]));
+  return result;
 }
 
 void osl::rating::
@@ -87,40 +95,99 @@ FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
   out.sortByProbabilityReverse();
 }
 
-static const osl::CArray<int, 20> order_to_logprob = {{
-  // osl/sample/performance/rating-perf
-  // 100, 204, 355, 443, 508, 572, 587, 650, 666, 725,
-  100, 204, 355, 400, 400, 400, 450, 450, 450, 450, 
-  500, 500, 500, 500, 500, 600, 600, 600, 600, 700
+static const osl::CArray<int, 10> order_to_logprob = {{
+  // 211, 256, 313, 335, 360, 375, 386, 403, 408, 449,
+  200, 250, 300, 340, 360, 380, 390, 400, 410, 450
 }};
-const int max_score = 999, min_score = 0;
-static const osl::CArray<int, 10> score_to_logprob_tackback = {{
-  633, 445, 440, 364, 252, 175, 134, 126, 128,  83,
+static const osl::CArray<int, 10> order_to_logprob_limit = {{
+  // 273, 435, 561, 638, 712, 769, 819, 862, 883,1063,
+  270, 440, 550, 640, 710, 770, 820, 860, 880, 1060,
 }};
-static const osl::CArray<int, 10> score_to_logprob_seeplus = {{
-  729, 610, 516, 407, 344, 297, 258, 247, 220, 147,
+
+const int sc_width = 100, sc_length = 12, sc_start = -500;
+static const osl::CArray<int, sc_length> score_to_logprob = {{
+  //  -500 -  -400      378
+  //  -400 -  -300      378
+  //  -300 -  -200      380
+  //  -200 -  -100      364
+  //  -100 -     0      352
+  //     0 -   100      327
+  //   100 -   200      294
+  //   200 -   300      291
+  //   300 -   400      279
+  //   400 -   500      247
+  //   500 -   600      213
+  //   600 -   700      146
+  380, 380, 380, 360, 350, 330, 290, 290, 280, 250, 210, 150,
 }};
-static const osl::CArray<int, 10> score_to_logprob_kingescape = {{
-  358, 247, 199, 226, 171, 118, 128,  94, 100,  80,
+static const osl::CArray<int, sc_length> score_to_logprob_limit = {{
+  // 1203, 977, 883, 783, 681, 573, 474, 446, 421, 370, 320, 207,
+  1200, 980, 880, 780, 680, 580, 470, 450, 420, 370, 320, 200,
 }};
+
+static const osl::CArray<int, sc_length> relative_score_to_logprob = {{
+  // 232, 254, 287, 310, 328, 354, 371, 395, 402, 410, 421, 436,
+  230, 250, 280, 310, 330, 350, 370, 400, 400, 410, 420, 430
+}};
+static const osl::CArray<int, sc_length> relative_score_to_logprob_limit = {{
+  // 249, 331, 416, 492, 550, 619, 682, 750, 795, 848, 905, 1084,
+  250, 330, 410, 490, 550, 620, 680, 750, 790, 850, 900, 1080,
+}};
+
+inline int make_prob(int score, int order, int limit, int highest) 
+{
+  int result = limit+1;
+  const int order_index = std::min((int)order/4, 9);
+  if (order_to_logprob_limit[order_index] <= limit) {
+    result = (order == 0) ? 100 : order_to_logprob[order_index];
+  }
+  score = std::max(sc_start, score);
+  const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
+  if (score_to_logprob_limit[score_index] <= limit) {
+    result = std::min(result, score_to_logprob[score_index]);
+  }
+  if (order > 0) {
+    const int rscore_index = std::min((highest - score)/100, sc_length-1);
+    assert(rscore_index >= 0);
+    if (relative_score_to_logprob_limit[rscore_index] <= limit)
+      result = std::min(result, relative_score_to_logprob[rscore_index]);
+  }
+  return result;
+}
 
 void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
-			    MoveLogProbVector& out) const
+			    int limit, MoveLogProbVector& out) const
 {
   MoveLogProbVector score;
   generateRating(state, env, score);
+  if (score.empty())
+    return;
+  const int highest = score[0].getLogProb();
   for (size_t i=0; i<score.size(); ++i) {
-    const int prob = order_to_logprob[i/2 >= 20 ? 9 : i/2];
-    out.push_back(MoveLogProb(score[i].getMove(), prob));
+    out.push_back(MoveLogProb(score[i].getMove(), make_prob(score[i].getLogProb(), i, limit, highest)));
   }
 }
+
+const int max_score = 999, min_score = 0;
+static const osl::CArray<int, 10> score_to_logprob_takeback = {{
+  // 184, 280, 243, 176, 158, 131,  71,  74,  92,  64,
+  250, 250, 180, 160, 130,  80,  80,  80,  65, 50
+}};
+static const osl::CArray<int, 10> score_to_logprob_seeplus = {{
+  // 408, 444, 289, 287, 246, 203, 179, 190, 145, 127,
+  450, 300, 300, 250, 200, 180, 180, 150, 130, 100,
+}};
+static const osl::CArray<int, 10> score_to_logprob_kingescape = {{
+  // 75,  97,  97,  35, 100, 127,  47,  79,  48,  57, 
+  100, 100, 100, 100, 100, 100, 80, 80, 50, 50,
+}};
 
 int osl::rating::
 FeatureSet::logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move move) const
 {
   const int score = makeRate(state, env, move);
-  return score_to_logprob_tackback[std::max(min_score, std::min(max_score, score))/100];
+  return score_to_logprob_takeback[std::max(min_score, std::min(max_score, score))/100];
 }
 int osl::rating::
 FeatureSet::logProbSeePlus(const NumEffectState& state, const RatingEnv& env,
@@ -168,22 +235,26 @@ FeatureSet::save(const std::string& output_directory, size_t group_id) const
 /* ------------------------------------------------------------------------- */
 
 osl::rating::
-StandardFeatureSet::StandardFeatureSet()
+StandardFeatureSet::StandardFeatureSet(bool allow_load_failure)
 {
   add(new TakeBackGroup());
   add(new CaptureGroup());
   add(new ContinueCapture());
+  add(new AttackPin(true));
+  add(new AttackPin(false));
   add(new Karanari());
   add(new RookDefense());
+  add(new BadLance());
   add(new CheckGroup());
   add(new CheckmateIfCapture());
+  add(new Threatmate());
   add(new SendOff());
   add(new FromEffectGroup());
   add(new PtypeAttackedGroup());
   add(new ToSupported());
   add(new ShadowEffectGroup());
   add(new BlockGroup());
-  add(new Open());
+  add(new OpenGroup());
 
   add(new RelativeKingXGroup(true));
   add(new RelativeKingYGroup(true));
@@ -214,8 +285,17 @@ StandardFeatureSet::StandardFeatureSet()
   add(new PatternLongGroup2(2));
   add(new PatternLongGroup2(3));
 
+  add(new BigramAttackGroup(true, true));
+  add(new BigramAttackGroup(true, false));
+  add(new BigramAttackGroup(false, true));
+  add(new BigramAttackGroup(false, false));
+
   addFinished();
-  tryLoad(OslConfig::home()+"/data/rating");
+  bool success = tryLoad(OslConfig::home()+"/data/rating");
+  if (! allow_load_failure && ! success) {
+    std::cerr << "error: unable to load rating from " << OslConfig::home()+"/data/rating";
+    throw std::runtime_error("load failed " + OslConfig::home()+"/data/rating");
+  }
 }
 
 /* ------------------------------------------------------------------------- */
