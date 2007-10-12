@@ -28,42 +28,16 @@ class MoveGeneratorTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(MoveGeneratorTest);
   CPPUNIT_TEST(testAllMoves);
   CPPUNIT_TEST(testCopy);
-  CPPUNIT_TEST(testFindAttacked1);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCopy();
   void testAllMoves();
-  void testFindAttacked1();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(MoveGeneratorTest);
 
 using namespace osl;
 using namespace osl::search;
-
-void MoveGeneratorTest::testFindAttacked1()
-{
-  eval::ProgressEval::setUp();
-  
-  {
-    NumEffectState state(CsaString(
-			   "P1-KY-KE *  *  * -KI-GI-KE-KY\n"
-			   "P2 *  *  * -GI-KI-OU * -KA * \n"
-			   "P3-FU * -FU-FU * -FU * -FU-FU\n"
-			   "P4 *  *  *  * -FU * -FU *  * \n"
-			   "P5 *  *  *  *  * -KA *  *  * \n"
-			   "P6 * +HI+FU+FU *  *  *  *  * \n"
-			   "P7+FU *  * +GI+FU+FU+FU+FU+FU\n"
-			   "P8 *  *  *  *  * +OU *  *  * \n"
-			   "P9+KY+KE * +KI * +KI+GI+KE+KY\n"
-			   "P+00HI00FU\n"
-			   "P-00FU\n"
-			   "+\n").getInitialState());
-    const Piece attacked
-      = MoveGenerator::findAttacked1<BLACK>(state, PieceMask(), PieceMask());
-    CPPUNIT_ASSERT_EQUAL(Position(6,7), attacked.position());
-  }
-}
 
 void MoveGeneratorTest::testCopy()
 {
