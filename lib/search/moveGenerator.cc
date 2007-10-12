@@ -331,7 +331,7 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     const int prob = feature_set().logProbTakeBack(state, env, *p);
 #ifdef OSL_SMP
     if (! p->isDrop() && p->ptype() != KING
-	&& env.my_pins.test(state.getPieceOnBoard(p->from()).number())) {
+	&& env.my_pin.test(state.getPieceOnBoard(p->from()).number())) {
       if (move_classifier::KingOpenMove<P>::isMember(state, p->ptype(), p->from(), p->to()))
 	continue;
     }
