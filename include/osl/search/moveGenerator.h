@@ -121,10 +121,6 @@ namespace osl
       void generateAll(const SearchState2&, MoveLogProbVector&);
       void generateAll(Player P, const SearchState2& state, MoveLogProbVector& out);
 
-      template <Player P>
-      static Piece findAttacked1(const NumEffectState& state, 
-				 const PieceMask&, const PieceMask&);
-
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
       static bool king8(const NumEffectState&, Move, Position, Position);
