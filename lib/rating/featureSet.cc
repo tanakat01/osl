@@ -37,7 +37,7 @@ void osl::rating::
 FeatureSet::addFinished()
 {
   weights.resize(features.size(), 1.0);
-  weightslog10.resize(features.size(), 1.0);
+  weightslog10.resize(features.size(), 1);
   assert(weights.size() == features.size());
   ranges.resize(groups.size());
   for (size_t i=0; i<groups.size(); ++i)
