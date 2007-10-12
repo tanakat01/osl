@@ -15,9 +15,8 @@ namespace osl
     class Histogram
     {
       boost::scoped_array<size_t> data;
-      size_t length_;
-      size_t width_;
-      int start;
+      size_t length_, width_;
+      int start_;
       bool show_on_destruct;
     public:
       Histogram(size_t w, size_t len, int start=0, bool show_on_destruct=false);
@@ -29,10 +28,10 @@ namespace osl
       size_t& frequency(size_t i) { return data[safeIndex(i)]; }
       void add(int value) 
       {
-	if (value < start)
+	if (value < start_)
 	  value = 0;
 	else
-	  value -= start;
+	  value -= start_;
 	++frequency(value/width_); 
       }
       size_t frequency(size_t i) const { return data[safeIndex(i)]; }
@@ -40,6 +39,7 @@ namespace osl
 
       size_t length() const { return length_; }
       size_t width() const { return width_; }
+      int start() const { return start_; }
 
       /** 結果を合算する length や width が異なっていたら何もしない*/
       void merge(const Histogram&);

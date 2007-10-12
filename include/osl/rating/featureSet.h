@@ -26,7 +26,7 @@ namespace osl
     public:
       FeatureSet();
       virtual ~FeatureSet();
-      void tryLoad(const std::string& input_directory);
+      bool tryLoad(const std::string& input_directory);
       void setWeight(size_t feature_id, const double& value);
 
       const Group& group(size_t group_id) const { return groups[group_id]; }
@@ -40,7 +40,7 @@ namespace osl
       void generateRating(const NumEffectState& state, const RatingEnv& env,
 			  MoveLogProbVector& out) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
-			   MoveLogProbVector& out) const;
+			   int limit, MoveLogProbVector& out) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
@@ -57,7 +57,7 @@ namespace osl
     class StandardFeatureSet : public FeatureSet
     {
     public:
-      StandardFeatureSet();
+      explicit StandardFeatureSet(bool allow_load_failure=false);
     };
   }
 }

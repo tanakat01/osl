@@ -1,6 +1,7 @@
 /* feature.cc
  */
 #include "osl/rating/feature.h"
+#include "osl/apply_move/applyMove.h"
 #include <sstream>
 
 const int osl::rating::CountEffect2::Max;
@@ -29,9 +30,42 @@ const std::string osl::rating::Capture::name(int first, int last)
   return os.str();
 }
 
-const osl::CArray<const char*,3> osl::rating::Check::check_property = {{ "Direct", "Open", "Both" }};
+const osl::CArray<const char*,4> osl::rating::Check::check_property = {{ "Direct", "DirectOpen", "OpenCheck", "Both" }};
 osl::rating::Check::Check(int p) : Feature(check_property[p]), property(p) 
 {
+}
+
+struct osl::rating::Threatmate::Helper
+{
+  bool& result;
+  NumEffectState& state;
+  void operator()(Position) 
+  {
+    if (EffectUtil::isKingInCheck(state.getTurn(), state)
+	|| EffectUtil::isKingInCheck(alt(state.getTurn()), state)) {
+      result = false;
+      return;
+    }
+    state.changeTurn();
+    result = ImmediateCheckmate::hasCheckmateMove(state.getTurn(), state);
+    state.changeTurn();
+  }
+};
+
+bool osl::rating::Threatmate::match(const NumEffectState& cstate, Move move, const RatingEnv&) const
+{
+  NumEffectState& state = const_cast<NumEffectState&>(cstate);
+  bool result = false;
+  Helper helper = { result, state };
+  ApplyMoveOfTurn::doUndoMove(state, move, helper);
+  return result;
+}
+
+const std::string osl::rating::Open::name(int property)
+{
+  std::ostringstream os;
+  os << "Open" << property / 4 << property % 4;
+  return os.str();
 }
 
 const std::string osl::rating::RelativeKingX::name(int x, bool /*attack*/) 
@@ -141,6 +175,16 @@ PatternLong2::name(Direction d, Ptype self)
   std::ostringstream os;
   os << d << "-" << Ptype_Table.getCsaName(self);
   return os.str();
+}
+
+const std::string osl::rating::
+BigramAttack::name(int x1, int y1, int x2, int y2, int king_index, bool same, bool focus_x)
+{
+  std::ostringstream os;
+  os << "BA(" << x1 << "," << y1 << ")(" << x2 << "," << y2 << ")" << (same ? "=" : "!")
+     << (focus_x ? "X" : "Y") << king_index;
+  return os.str();
+
 }
 
 /* ------------------------------------------------------------------------- */

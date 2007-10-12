@@ -5,6 +5,7 @@
 
 #include "osl/container/moveStack.h"
 #include "osl/container/position8.h"
+#include "osl/container/pieceMask.h"
 
 namespace osl
 {
@@ -14,6 +15,7 @@ namespace osl
     {
       MoveStack history;
       Position8 sendoffs;
+      PieceMask my_pin, op_pin;
     };
   }
   using rating::RatingEnv;

@@ -81,19 +81,30 @@ namespace osl
       int property;
     public:
       Check(int p);
+      static bool openLong(const NumEffectState& state, Move move) 
+      {
+	if (move.isDrop())
+	  return false;
+	return state.hasEffectByPtype<LANCE>(move.player(), move.from())
+	  || state.hasEffectByPtype<BISHOP>(move.player(), move.from())
+	  || state.hasEffectByPtype<ROOK>(move.player(), move.from());
+      }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
 	using namespace osl::move_classifier;
-	if (property == 0)
-	  return PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
-	    && ! ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
-	if (property == 1)
+	if (property == 0 || property == 1) {
+	  if (! (PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
+		 && ! ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move)))
+	    return false;
+	  return property == openLong(state, move);
+	}
+	if (property == 2)
 	  return ! PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
 	    && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
 	return PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
 	  && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
       }
-      static const CArray<const char*,3> check_property;
+      static const CArray<const char*,4> check_property;
     };
 
     class CheckmateIfCapture : public Feature
@@ -105,6 +116,14 @@ namespace osl
 	return checkmate::CheckmateIfCapture::effectiveAttack
 	  (const_cast<NumEffectState&>(state), move, 0); // XXX: evil cast
       }
+    };
+
+    class Threatmate : public Feature
+    {
+    public:
+      Threatmate() : Feature("Threatmate") {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const;
+      struct Helper;
     };
 
     class SendOff : public Feature
@@ -232,18 +251,37 @@ namespace osl
       }
     };
 
+    // { none, tate, naname, both }
+    struct CountOpen
+    {
+      static int index(const NumEffectState& state, Player player, Position from) 
+      {
+	if (from.isPieceStand())
+	  return -1;
+	const bool vertical = state.hasEffectByPtype<LANCE>(player, from)
+	  || state.hasEffectByPtype<ROOK>(player, from);
+	const bool diagonal = state.hasEffectByPtype<BISHOP>(player, from);
+	return diagonal*2+vertical;
+      }
+    };
+    // { none, tate, naname, both } * { none, tate, naname, both }
     class Open : public Feature
     {
+      int property;
     public:
-      Open() : Feature("Open") {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      Open(int p) : Feature(name(p)), property(p) {}
+      static int index(const NumEffectState& state, Move move)
       {
 	if (move.isDrop())
-	  return false;
-	return state.hasEffectByPtype<LANCE>(move.player(), move.from())
-	  || state.hasEffectByPtype<BISHOP>(move.player(), move.from())
-	  || state.hasEffectByPtype<ROOK>(move.player(), move.from());
+	  return -1;
+	return CountOpen::index(state, move.player(), move.from())*4
+	  + CountOpen::index(state, alt(move.player()), move.from());
       }
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      {
+	return index(state, move) == property;
+      }
+      static const std::string name(int property);
     };
 
     class ContinueCapture : public Feature
@@ -253,6 +291,25 @@ namespace osl
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from();
+      }
+    };
+
+    class AttackPin : public Feature
+    {
+      bool attack;
+    public:
+      AttackPin(bool a) : Feature(a ? "PinAttack" : "PinDefense") {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (isMajor(move.ptype()))
+	  return false;
+	PieceMask pins = (attack ? env.op_pin : env.my_pin);
+	while (pins.any()) {
+	  const Piece p = state.getPieceOf(pins.takeOneBit());
+	  if (state.hasEffectFromTo(move.ptypeO(), move.to(), p.position()))
+	    return true;
+	}
+	return false;
       }
     };
 
@@ -288,6 +345,23 @@ namespace osl
 	    || rook2.position().x() != move.to().x())
 	  return false;
 	return (move.to().y() - rook2.position().y())*playerToMul(move.player()) > 0;
+      }
+    };
+
+    class BadLance : public Feature
+    {
+    public:
+      BadLance() : Feature("BadLance") 
+      {
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      {
+	if (! (move.isDrop() && move.ptype() == LANCE))
+	  return false;
+	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
+	return state.hasEffectBy(alt(move.player()), front)
+	  && state.hasPieceOnStand(alt(move.player()), PAWN)
+	  && !state.isPawnMaskSet(alt(move.player()), front.x());
       }
     };
 
@@ -533,6 +607,67 @@ namespace osl
 	  return false;
 	const Piece p = find(state, move, direction);
 	return target2.match(state, move, p);
+      }
+    };
+
+    class BigramAttack : public Feature
+    {
+      int property;
+      bool same, focus_x;
+    public:
+      static const std::string name(int x1, int y1, int x2, int y2, int king_index, bool s, bool f);
+      BigramAttack(int x1, int y1, int x2, int y2, int king_index, bool s, bool f) 
+	: Feature(name(x1,y1,x2,y2,king_index,s,f)), property((((x1+2)*5+y1+2)*25 + (x2+2)*5+y2+2)*5 + king_index), same(s), focus_x(f)
+      {
+      }
+      // [0,4]
+      static int indexKing(Player attack, Position king, bool focus_x)
+      {
+	int x = focus_x ? king.x() : king.y();
+	if (! focus_x && attack == WHITE)
+	  x = 10 - x;
+	if (x <= 3)
+	  return x-1;
+	if (x >= 7)
+	  return x-5;
+	return 2;
+      }
+      static int indexOfMove(Position king, Move move)
+      {
+	int x_diff = move.to().x() - king.x();
+	if (abs(x_diff) > 2)
+	  return -1;
+	x_diff += 2;
+	assert(x_diff >= 0 && x_diff <= 4);
+	int y_diff = move.to().y() - king.y();
+	if (abs(y_diff) > 2)
+	  return -1;
+	if (move.player() == WHITE)
+	  y_diff = -y_diff;
+	y_diff += 2;
+	assert(y_diff >= 0 && y_diff <= 4);
+	return x_diff * 5 + y_diff;
+      }
+      static int index(const NumEffectState& state, Move move, const RatingEnv& env, bool same, bool focus_x) 
+      {
+	if (! env.history.hasLastMove(same+1))
+	  return -1;
+	const Move prev = env.history.lastMove(same+1);
+	if (! prev.isNormal())
+	  return -1;
+	const Position king = state.getKingPosition(alt(state.getTurn()));
+	const int index1 = indexOfMove(king, prev);
+	if (index1 < 0)
+	  return -1;
+	const int index2 = indexOfMove(king, move);
+	if (index2 < 0)
+	  return -1;
+	return (index1 * 25 + index2) * 5 + indexKing(move.player(), king, focus_x);
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	int index = this->index(state, move, env, same, focus_x);
+	return index == property;
       }
     };
   }

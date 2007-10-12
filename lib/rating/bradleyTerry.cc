@@ -4,6 +4,7 @@
 #include "osl/rating/group.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/effect_util/sendOffPosition.h"
+#include "osl/effect_util/pin.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/kisen.h"
 #include "osl/container/moveVector.h"
@@ -117,6 +118,8 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
       const Position king_position = state.getKingPosition(alt(state.getTurn()));
       effect_util::SendOffPosition::find(state.getTurn(), state, king_position, 
 					 env.sendoffs);
+      env.my_pin = effect_util::Pin::make(state, state.getTurn());
+      env.op_pin = effect_util::Pin::make(state, alt(state.getTurn()));
     }
   }
 }

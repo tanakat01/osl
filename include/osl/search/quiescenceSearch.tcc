@@ -59,11 +59,11 @@ namespace osl
 	AttackGoldSilverDepthFromRoot = 2,
 	DropDepthFromRoot = 2,
 	AttackMajorPieceDepthFromRoot = 2,
-	AdvanceBishopDepthFromRoot = 2,
+	AdvanceBishopDepthFromRoot = 0,
 	AttackKing8DepthFromRoot = 2,
       };
       enum {
-	ThreatMateDepthFromRoot = 2,
+	ThreatMateDepthFromRoot = 1,
       };
       enum { 
 	/** pass をした時に消費する深さ */
