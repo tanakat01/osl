@@ -6,6 +6,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/oslConfig.h"
 #include <iostream>
+#include <sstream>
 #include <iomanip>
 #include <stdexcept>
 #include <cmath>
@@ -217,6 +218,29 @@ FeatureSet::makeRate(const NumEffectState& state,
     sum += weightslog10[found];
   }
   return sum;
+}
+
+const std::string osl::rating::
+FeatureSet::annotate(const NumEffectState& state, 
+		     const RatingEnv& env, Move move) const
+{
+  vector<std::pair<int, std::string> > values;
+  for (size_t j=0; j<groups.size(); ++j) {
+    int found = groups[j].findMatch(state, move, env);
+    if (found < 0)
+      continue;
+    found += ranges[j].first;
+    values.push_back(std::make_pair(weightslog10[found], groups[j].group_name));
+  }
+  std::sort(values.begin(), values.end());
+  std::reverse(values.begin(), values.end());
+  std::ostringstream ss;
+  for (size_t i=0; i<values.size(); ++i) {
+    if (i)
+      ss << "  ";
+    ss << values[i].second << " " << values[i].first;
+  }
+  return ss.str();
 }
 
 void osl::rating::

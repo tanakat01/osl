@@ -8,6 +8,7 @@
 #include "osl/container/moveLogProbVector.h"
 #include "osl/stl/vector.h"
 #include <boost/ptr_container/ptr_vector.hpp>
+#include <string>
 #include <iosfwd>
 
 namespace osl
@@ -38,6 +39,8 @@ namespace osl
       size_t featureSize() const { return features.size(); }
       int makeRate(const NumEffectState& state, 
 		   const RatingEnv& env, Move move) const;
+      const std::string annotate(const NumEffectState& state, 
+				 const RatingEnv& env, Move move) const;
       void generateRating(const NumEffectState& state, const RatingEnv& env,
 			  MoveLogProbVector& out) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
