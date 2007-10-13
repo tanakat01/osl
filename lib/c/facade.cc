@@ -7,7 +7,8 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/record/csaString.h"
-#include <sstream>
+#include "osl/record/csa.h"
+#include <string>
 
 extern "C" 
 int checkmate_attack(const char *state_str, int limit, char *move)
@@ -20,9 +21,9 @@ int checkmate_attack(const char *state_str, int limit, char *move)
   const bool win = checkmate.isWinningState(limit, state, key, pe,
 					    checkmate_move);
   if (win) {
-    std::ostringstream os;
-    os << checkmate_move;
-    sprintf(move, "%s", os.str().c_str());
+    const std::string checkmate_move_str = 
+      osl::record::csa::show(checkmate_move);
+    sprintf(move, "%s", checkmate_move_str.c_str());
   }
   return win;
 }
@@ -48,9 +49,8 @@ int search(const char *state_str, int seconds, char *move)
   osl::game_playing::GameState state(osl::CsaString(state_str).getInitialState());
   osl::Move best_move = player.searchWithSecondsForThisMove(state, seconds).move;
 
-  std::ostringstream os;
-  os << best_move;
-  sprintf(move, "%s", os.str().c_str());
+  const std::string best_move_str = osl::record::csa::show(best_move);
+  sprintf(move, "%s", best_move_str.c_str());
 
   const osl::SimpleHashTable *table = player.table();
   const osl::HashKey& key = state.state().getHash();
