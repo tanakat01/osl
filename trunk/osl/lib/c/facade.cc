@@ -44,6 +44,7 @@ int search(const char *state_str, int seconds, char *move)
 {
   osl::game_playing::AlphaBeta2Player player;
   player.setNextIterationCoefficient(1.0);
+  player.setTableLimit(3000000, -1);
   osl::game_playing::GameState state(osl::CsaString(state_str).getInitialState());
   osl::Move best_move = player.searchWithSecondsForThisMove(state, seconds).move;
 
