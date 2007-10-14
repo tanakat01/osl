@@ -63,6 +63,19 @@ namespace osl
     public:
       explicit StandardFeatureSet(bool allow_load_failure=false);
     };
+
+    /** 駒得のみ*/
+    class CaptureSet : public FeatureSet
+    {
+    public:
+      explicit CaptureSet(bool allow_load_failure=false);
+    };
+    /** 駒得のみ*/
+    class TacticalSet : public FeatureSet
+    {
+    public:
+      explicit TacticalSet(bool allow_load_failure=false);
+    };
   }
 }
 
