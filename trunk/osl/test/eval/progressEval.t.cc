@@ -45,12 +45,12 @@ void ProgressEvalTest::testBeginning()
 			       "P6 *  *  *  *  *  *  *  *  * \n"
 			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
 			       "P8 * +KA *  *  *  *  * +HI * \n"
-			       "P9+KY+KE+GI+KI+OU+KI+GI+KE * \n"
-			       "P-00KY\n" // 評価値を0にしない工夫
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			       "+\n").getInitialState());
   ProgressEval eval(state);
   CPPUNIT_ASSERT_EQUAL(0, eval.progress16().value());
   ProgressEval::opening_eval_t opening(state);
+  CPPUNIT_ASSERT(opening.value() != 0);
   CPPUNIT_ASSERT(abs(opening.value()*16 - eval.value())
 		 < ProgressEval::ROUND_UP);
 }
