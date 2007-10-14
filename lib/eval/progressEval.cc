@@ -15,7 +15,73 @@ ProgressEval::ProgressEval(const NumEffectState& state)
     minor_piece_bonus(state), cache(INVALID)
 {
   pin_bonus = calculatePinBonus(state);
+  mobility_bonus = calculateMobilityBonus(state);
   assert(initialized());
+}
+
+int osl::eval::
+ProgressEval::calculateMobilityBonus(const NumEffectState& state)
+{
+  int val=0;
+  for(int i=PtypeTraits<ROOK>::indexMin;
+      i<PtypeTraits<ROOK>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>()){
+      int vc= RookMobility::countVerticalAll(BLACK,state,p);
+      int hc= RookMobility::countHorizontalAll(BLACK,state,p);
+      if(p.isPromoted()){
+       val+=MobilityTable::prookVertical[vc];
+       val+=MobilityTable::prookHorizontal[hc];
+      }
+      else{
+       val+=MobilityTable::rookVertical[vc];
+       val+=MobilityTable::rookHorizontal[hc];
+      }
+    }
+    else if(p.isOnBoardByOwner<WHITE>()){
+      int vc= RookMobility::countVerticalAll(WHITE,state,p);
+      int hc= RookMobility::countHorizontalAll(WHITE,state,p);
+      if(p.isPromoted()){
+       val-=MobilityTable::prookVertical[vc];
+       val-=MobilityTable::prookHorizontal[hc];
+      }
+      else{
+       val-=MobilityTable::rookVertical[vc];
+       val-=MobilityTable::rookHorizontal[hc];
+      }
+    }
+  }
+  for(int i=PtypeTraits<BISHOP>::indexMin;
+      i<PtypeTraits<BISHOP>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>()){
+      int c= BishopMobility::countAll(BLACK,state,p);
+      if(p.isPromoted())
+       val+=MobilityTable::pbishop[c];
+      else
+       val+=MobilityTable::bishop[c];
+    }
+    else if(p.isOnBoardByOwner<WHITE>()){
+      int c= BishopMobility::countAll(WHITE,state,p);
+      if(p.isPromoted())
+       val-=MobilityTable::pbishop[c];
+      else
+       val-=MobilityTable::bishop[c];
+    }
+  }
+  for(int i=PtypeTraits<LANCE>::indexMin;
+      i<PtypeTraits<LANCE>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>() && !p.isPromoted()){
+      int c= LanceMobility::countAll(BLACK,state,p);
+      val+=MobilityTable::lance[c];
+    }
+    else if(p.isOnBoardByOwner<WHITE>()  && !p.isPromoted()){
+      int c= LanceMobility::countAll(WHITE,state,p);
+      val-=MobilityTable::lance[c];
+    }
+  }
+  return val*128/100;
 }
 
 void osl::eval::
@@ -29,6 +95,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   defense_effect.update(new_state, last_move);
   minor_piece_bonus.update(new_state, last_move);
   pin_bonus = calculatePinBonus(new_state);
+  mobility_bonus = calculateMobilityBonus(new_state);
   invalidateCache();
 }
 
@@ -81,7 +148,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0);
+			  minor_piece_bonus.value(progress16), 0, 0);
   }
 }
 
