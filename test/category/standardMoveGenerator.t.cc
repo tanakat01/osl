@@ -108,6 +108,8 @@ void StandardMoveGeneratorTest::testNotEscapeCut()
 static int over_fifteen = 0;
 static void testFile(std::string const& fileName)
 {
+  static bool success = eval::ProgressEval::setUp();
+
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
   eval::ProgressEval eval(state);
@@ -177,7 +179,7 @@ void StandardMoveGeneratorTest::testCover()
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
   std::string fileName;
-  for(int i=0;i<100 && (ifs >> fileName) ; i++){
+  for(int i=0;i<(isShortTest ? 20 : 100) && (ifs >> fileName) ; i++){
     testFile(OslConfig::testCsaFile(fileName));
   }
   CPPUNIT_ASSERT(over_fifteen < 5);

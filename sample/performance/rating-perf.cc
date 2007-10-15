@@ -27,7 +27,7 @@ void usage(const char *prog)
 {
   using namespace std;
   cerr << "Usage: " << prog << " [-v] [-f skip] csafiles\n"
-       << "-v verbose output\n"
+       << "-v verbose statistical output\n"
        << endl;
   exit(1);
 }
@@ -109,24 +109,26 @@ int main(int argc, char **argv)
   std::cout << "average cycles/position " << cycles.getAverage() << "\n"
 	    << "average cycles/position/move " << cycles_per_move.getAverage()
 	    << "\n";
-  std::cerr << "order to logprob\n";
-  showLogProb(selected_histogram, moves_histogram);
-  std::cerr << "order to logprob (accumulated)\n";
-  showLogProb(selected_histogram, all_moves_histogram);
-  std::cerr << "score to logprob (takeback)\n";
-  showLogProb(selected_takeback, takeback_histogram);
-  std::cerr << "score to logprob (see+)\n";
-  showLogProb(selected_seeplus, seeplus_histogram);
-  std::cerr << "score to logprob (king_escape)\n";
-  showLogProb(selected_king_escape, king_escape_histogram);
-  std::cerr << "score to logprob (all)\n";
-  showLogProb(selected_score_histogram, score_histogram);
-  std::cerr << "score to logprob (all/accumulated)\n";
-  showLogProb(selected_score_histogram, all_score_histogram);
-  std::cerr << "relative score to logprob (all)\n";
-  showLogProb(rselected_score_histogram, rscore_histogram);
-  std::cerr << "relative score to logprob (all/accumulated)\n";
-  showLogProb(rselected_score_histogram, rall_score_histogram);
+  if (verbose) {
+    std::cerr << "order to logprob\n";
+    showLogProb(selected_histogram, moves_histogram);
+    std::cerr << "order to logprob (accumulated)\n";
+    showLogProb(selected_histogram, all_moves_histogram);
+    std::cerr << "score to logprob (takeback)\n";
+    showLogProb(selected_takeback, takeback_histogram);
+    std::cerr << "score to logprob (see+)\n";
+    showLogProb(selected_seeplus, seeplus_histogram);
+    std::cerr << "score to logprob (king_escape)\n";
+    showLogProb(selected_king_escape, king_escape_histogram);
+    std::cerr << "score to logprob (all)\n";
+    showLogProb(selected_score_histogram, score_histogram);
+    std::cerr << "score to logprob (all/accumulated)\n";
+    showLogProb(selected_score_histogram, all_score_histogram);
+    std::cerr << "relative score to logprob (all)\n";
+    showLogProb(rselected_score_histogram, rscore_histogram);
+    std::cerr << "relative score to logprob (all/accumulated)\n";
+    showLogProb(rselected_score_histogram, rall_score_histogram);
+  }
 }
 
 /* ------------------------------------------------------------------------- */
