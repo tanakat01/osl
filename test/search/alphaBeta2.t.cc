@@ -1,5 +1,6 @@
 /* alphaBeta2.t.cc
  */
+#include "problems.h"
 #include "osl/search/alphaBeta2.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/record/csaRecord.h"
@@ -17,8 +18,15 @@ class AlphaBeta2Test : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(AlphaBeta2Test);
   CPPUNIT_TEST(testCopy);
+  CPPUNIT_TEST(testProblems1);
+  CPPUNIT_TEST(testProblems2);
+  CPPUNIT_TEST(testProblems3);
   CPPUNIT_TEST_SUITE_END();
+  void testProblems(const osl::Problem *problems, int num_problems, int depth);
 public:
+  void testProblems1();
+  void testProblems2();
+  void testProblems3();
   void testCopy();
 };
 
@@ -85,6 +93,38 @@ void AlphaBeta2Test::testCopy()
   }  
 }
 
+void AlphaBeta2Test::
+testProblems(const Problem *problems, int numProblems, int depth)
+{
+  static bool loaded = eval::ProgressEval::setUp();
+  CPPUNIT_ASSERT(loaded);
+  
+  CountRecorder recorder;
+
+  for (int i=0; i<numProblems; ++i)
+  {
+    HashEffectState state((CsaString(problems[i].state).getInitialState()));
+    DualCheckmateSearcher<> checkmate;
+    SimpleHashTable table(80000, -1);
+    AlphaBeta2 searcher(state, checkmate, &table, recorder);
+
+    const Move best_move = searcher.computeBestMoveIteratively(depth, 200);
+    CPPUNIT_ASSERT(problems[i].acceptable(best_move));
+  }
+}
+
+void AlphaBeta2Test::testProblems1()
+{
+  testProblems(problems1, numProblems1, 500);
+}
+void AlphaBeta2Test::testProblems2()
+{
+  testProblems(problems1, numProblems1, 800);
+}
+void AlphaBeta2Test::testProblems3()
+{
+  testProblems(problems3, numProblems3, 800);
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

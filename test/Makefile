@@ -76,17 +76,18 @@ EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 MOBILITY_OBJS = countMobility.t.o rookMobility.t.o bishopMobility.t.o \
 	lanceMobility.t.o
 THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
-SEARCH_OBJS = mtdf.t.o problems.o simpleHashRecord.t.o fixedEval.t.o \
+SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o searchMoveSorter.t.o \
-	mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o \
-	mtdfRpID.t.o mtdfdebug.o progressMtdfRpID.t.o \
+	moveGenerator.t.o alphaBeta2.t.o \
+	progressMtdfRpID.t.o \
 	threatmateState.t.o dualThreatmateState.t.o lRUMoves.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
 	shouldPromoteCut.t.o searchMoveVector.t.o historyTable.t.o \
-	moveGenerator.t.o alphaBeta2.t.o \
 	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
 	analyzer/tableAnalyzer.t.o 
+## these objects were removed from testSearch because they uses PieceEval
+# mtdfdebug.o mtdf.t.o mtdfSimpleHashTable.t.o mtdfIterativeDeepening.t.o mtdfRpID.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
 	oracleProverLight.t.o oracleProverLastMove.t.o proofPieces.t.o \
@@ -124,6 +125,9 @@ OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
 
 mt%.t: mt%.t.o testOne.o search/mtdfdebug.o search/problems.o $(FILE_OSL_ALL)
+	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
+	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LDFLAGS) $(LOADLIBES) 
+search/alphaBeta2.t: search/alphaBeta2.t.o testOne.o search/problems.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(CXXFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LDFLAGS) $(LOADLIBES) 
 progressMt%.t: progressMt%.t.o testOne.o search/mtdfdebug.o search/problems.o $(FILE_OSL_ALL)
