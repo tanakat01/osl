@@ -137,7 +137,11 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	majorPiece.o moveEvaluation.o \
 	bigramPosition.o knight.o breakThreatmate.o lance.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o 
-RATING_OBJS = feature.o group.o featureSet.o bradleyTerry.o
+RATING_OBJS = feature.o group.o featureSet.o bradleyTerry.o \
+	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
+	feature/countEffect2.o feature/bigramAttack.o \
+	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \
+	group/patternGroup.o
 STAT_OBJS = diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \

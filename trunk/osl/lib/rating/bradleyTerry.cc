@@ -2,6 +2,7 @@
  */
 #include "osl/rating/bradleyTerry.h"
 #include "osl/rating/group.h"
+#include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/effect_util/pin.h"

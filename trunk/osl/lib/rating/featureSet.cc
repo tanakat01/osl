@@ -2,6 +2,12 @@
  */
 #include "osl/rating/featureSet.h"
 #include "osl/rating/group.h"
+#include "osl/rating/group/captureGroup.h"
+#include "osl/rating/group/escape.h"
+#include "osl/rating/group/positionGroup.h"
+#include "osl/rating/group/patternGroup.h"
+#include "osl/rating/group/bigramGroup.h"
+#include "osl/rating/feature/checkmate.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/container/moveVector.h"
 #include "osl/oslConfig.h"

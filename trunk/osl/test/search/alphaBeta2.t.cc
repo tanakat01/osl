@@ -66,29 +66,34 @@ void AlphaBeta2Test::testCopy()
     const int limit = 800;
     searcher.setRoot(limit);
 
-    for (unsigned int i=0; i<std::min((size_t)63,moves.size()); i++) {
+    for (unsigned int i=0; i<std::min((size_t)63,moves.size()); ++i) {
       MoveLogProbVector generated;
 
       MoveLogProb m = searcher.nextMoveOfTurn(); // drop first move
       if (! m.validMove())
 	break;
 
-      AlphaBeta2 searcher2(searcher);
-      for (m = searcher.nextMoveOfTurn(); m.validMove(); 
-	   m = searcher.nextMoveOfTurn()) {	
-	generated.push_back(m);
+      bool skip = false;
+#ifdef OSL_SMP
+      skip = i % 4;
+#endif
+      if (! skip) {
+	AlphaBeta2 searcher2(searcher);
+	for (m = searcher.nextMoveOfTurn(); m.validMove(); 
+	     m = searcher.nextMoveOfTurn()) {	
+	  generated.push_back(m);
 
-	if (! isShortTest) {
-	  AlphaBeta2 searcher3(searcher2);
-	  MoveLogProb m3 = searcher3.nextMoveOfTurn();
-	  CPPUNIT_ASSERT_EQUAL(m, m3);
+	  if (! isShortTest) {
+	    AlphaBeta2 searcher3(searcher2);
+	    MoveLogProb m3 = searcher3.nextMoveOfTurn();
+	    CPPUNIT_ASSERT_EQUAL(m, m3);
+	  }
+
+	  MoveLogProb m2 = searcher2.nextMoveOfTurn();
+	  CPPUNIT_ASSERT_EQUAL(m, m2);
 	}
-
-	MoveLogProb m2 = searcher2.nextMoveOfTurn();
-	CPPUNIT_ASSERT_EQUAL(m, m2);
       }
-
-      searcher.makeMove(moves[i]);
+      searcher.makeMove(moves[i]);      
     }
   }  
 }

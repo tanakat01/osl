@@ -107,6 +107,7 @@ CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
 	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \
 	breakThreatmate.t.o mate.t.o
+RATING_OBJS = standardFeatureSet.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o
@@ -117,9 +118,10 @@ Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) 
 Q_NTESUKI_OBJS = $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS))
 Q_CATEGORY_OBJS = $(patsubst %.o,category/%.o,$(CATEGORY_OBJS))
+Q_RATING_OBJS = $(patsubst %.o,rating/%.o,$(RATING_OBJS))
 Q_OPENING_OBJS = $(patsubst %.o,record/opening/%.o,$(OPENING_OBJS))
 TEST_OBJS = $(BOARD_OBJS) $(Q_SEARCH_OBJS) $(Q_CATEGORY_OBJS) $(Q_OPENING_OBJS) \
- $(MISC_OBJS)
+ $(MISC_OBJS) $(Q_RATING_OBJS)
 
 OBJS = testAll.o $(TEST_OBJS)
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
@@ -163,6 +165,9 @@ testNtesuki: $(Q_NTESUKI_OBJS) testAll.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LOADLIBES) 
 testCategory: $(Q_CATEGORY_OBJS) testAll.o $(FILE_OSL_ALL)
+	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
+	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LOADLIBES) 
+testRating: $(Q_RATING_OBJS) testAll.o $(FILE_OSL_ALL)
 	-@mkdir -p `dirname $(OUTPUTPREFIX)$@` > /dev/null 2>&1
 	$(CXX) $(LDFLAGS) -o $(OUTPUTPREFIX)$@ $^ $(LOADLIBES) 
 testOpening: $(Q_OPENING_OBJS) testAll.o $(FILE_OSL_BOARD)
