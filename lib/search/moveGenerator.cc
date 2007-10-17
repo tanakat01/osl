@@ -424,7 +424,10 @@ MoveGenerator::generateAll(Player P, const SearchState2& state,
       continue;
     (this->*Generators[playerToIndex(P)][i])(state);
     out.push_front(category::analyzer::CategoryMoves(moves, GeneratorNames[i]));
+    bool generated = moves.size();
     moves.clear();    
+    if (i == KING_ESCAPE && generated)
+      break;
   }
   out.reverse();
 }

@@ -60,7 +60,7 @@ void showLogProb(const stat::Histogram& numerator, const stat::Histogram& denomi
     const double n = numerator.frequency(i);
     const double d = denominator.frequency(i);
     const double prob = n / d;
-    logprob.frequency(i) = d > 20 ? -100.0*log(prob)/log(2.0) : 0;
+    logprob.frequency(i) = d > 20 ? static_cast<int>(-100.0*log(prob)/log(2.0)) : 0;
   }  
   logprob.show(std::cerr);
 }
