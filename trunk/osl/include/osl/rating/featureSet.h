@@ -64,13 +64,13 @@ namespace osl
       explicit StandardFeatureSet(bool allow_load_failure=false);
     };
 
-    /** $B6pF@$N$_(B*/
+    /** ¶ðÆÀ¤Î¤ß*/
     class CaptureSet : public FeatureSet
     {
     public:
       explicit CaptureSet(bool allow_load_failure=false);
     };
-    /** $B6pF@$N$_(B*/
+    /** ¶ðÆÀ¤Î¤ß*/
     class TacticalSet : public FeatureSet
     {
     public:
