@@ -21,6 +21,11 @@ namespace osl
     void push_back(const MoveLogProb& move) {
       base_t::push_back(move);
     }
+    template <class RangeIterator>
+    void push_back(const RangeIterator& first, const RangeIterator& last)
+    {
+      MoveLogProbVectorBase::push_back(first, last);
+    }
     /** ³ÎÎ¨¤¬¹â¤¤½ç¤Ësort */
     void sortByProbability();
     /** ³ÎÎ¨¤¬Äã¤¤½ç¤Ësort */
