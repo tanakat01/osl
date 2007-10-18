@@ -109,6 +109,7 @@ static int over_fifteen = 0;
 static void testFile(std::string const& fileName)
 {
   static bool success = eval::ProgressEval::setUp();
+  CPPUNIT_ASSERT(success);
 
   const Record rec=CsaFile(fileName).getRecord();
   NumEffectState state(rec.getInitialState());
