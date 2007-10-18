@@ -161,6 +161,18 @@ local rule cpu-flags ( toolset variable : architecture : instruction-set + : val
     }
 }
 
+
+import testing ;
+
+rule run-tests ( sources * : extra-sources * : requirements * )
+{
+     for local s in $(sources)
+     {
+         local testexe = [ MATCH ^(.+)\.[^\.]+$ : $(s) ] ;
+         unit-test $(testexe) : $(s) $(extra-sources) : $(requirements) ;
+     }
+} 
+
 project
     : requirements <conditional>@my-rule <threading>multi
     ;

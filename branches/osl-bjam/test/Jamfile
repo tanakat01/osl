@@ -1,0 +1,14 @@
+import path ;
+
+lib cppunit ;
+
+# See http://boost.org/boost-build2/doc/html/bbv2/builtins/testing.html
+
+# ntesuki contains duplicated file names.
+
+run-tests [ glob-tree *.t.cc : ntesuki ]
+         : testOne.cc
+           $(TOP)/lib//libosl
+           cppunit
+         :
+         ; 
