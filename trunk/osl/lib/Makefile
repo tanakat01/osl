@@ -138,6 +138,7 @@ CATEGORY_OBJS = standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	bigramPosition.o knight.o breakThreatmate.o lance.o \
 	analyzer/probOfEachCategory.o analyzer/categoryMoveVector.o 
 RATING_OBJS = feature.o group.o featureSet.o bradleyTerry.o \
+	ratedMove.o ratedMoveVector.o \
 	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
 	feature/countEffect2.o feature/bigramAttack.o \
 	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \

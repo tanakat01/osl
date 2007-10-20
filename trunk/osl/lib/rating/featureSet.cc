@@ -92,14 +92,14 @@ FeatureSet::setWeight(size_t feature_id, const double& value)
 
 void osl::rating::
 FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
-			   MoveLogProbVector& out) const
+			   RatedMoveVector& out) const
 {
   MoveVector moves;
   LegalMoves::generate(state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
-    out.push_back(MoveLogProb(moves[i], makeRate(state, env, moves[i])));
+    out.push_back(RatedMove(moves[i], makeRate(state, env, moves[i])));
   }
-  out.sortByProbabilityReverse();
+  out.sort();
 }
 
 static const osl::CArray<int, 10> order_to_logprob = {{
@@ -166,13 +166,13 @@ void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			    int limit, MoveLogProbVector& out) const
 {
-  MoveLogProbVector score;
+  RatedMoveVector score;
   generateRating(state, env, score);
   if (score.empty())
     return;
-  const int highest = score[0].getLogProb();
+  const int highest = score[0].rating();
   for (size_t i=0; i<score.size(); ++i) {
-    out.push_back(MoveLogProb(score[i].getMove(), make_prob(score[i].getLogProb(), i, limit, highest)));
+    out.push_back(MoveLogProb(score[i].move(), make_prob(score[i].rating(), i, limit, highest)));
   }
 }
 
