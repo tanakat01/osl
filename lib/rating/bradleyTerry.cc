@@ -159,9 +159,9 @@ BradleyTerry::update(size_t g)
       sum_denom += denominator[i][f];
     }
 #ifdef DEBUG
-    std::cerr << "  " << std::setw(14) << features.feature(f)->name() 
-	      << " " << feature.weight(f) << " => " << sum_win/sum_denom
-	      << "  " << sum_wins << " / " << sum_denom
+    std::cerr << "  " << std::setw(14) << features.feature(f).name() 
+	      << " " << features.weight(f) << " => " << sum_win/sum_denom
+	      << "  " << sum_win << " / " << sum_denom
 	      << "  " << 400*log10(sum_win/sum_denom) << "\n";
 #endif
     // update
