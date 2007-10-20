@@ -4,6 +4,7 @@
 #define _FEATURESET_H
 
 #include "osl/rating/range.h"
+#include "osl/rating/ratedMoveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/stl/vector.h"
@@ -42,7 +43,7 @@ namespace osl
       const std::string annotate(const NumEffectState& state, 
 				 const RatingEnv& env, Move move) const;
       void generateRating(const NumEffectState& state, const RatingEnv& env,
-			  MoveLogProbVector& out) const;
+			  RatedMoveVector& out) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
 			   int limit, MoveLogProbVector& out) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;

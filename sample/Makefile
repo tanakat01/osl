@@ -41,6 +41,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
+RATING_SRCS = ratingstat.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
@@ -55,6 +56,7 @@ SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc sort.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
 	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
+	$(patsubst %.cc,rating/%.cc,$(RATING_SRCS)) \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS))
 
 BOARD_PROGRAMS = $(BOARD_SRCS:.cc=) 
