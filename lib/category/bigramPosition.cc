@@ -30,7 +30,7 @@ BigramHelper()
 }
 
 int osl::category::BigramHelper::
-moveToIndex(osl::Move move, bool from)
+moveToIndex(osl::Move move, bool from) const
 {
   osl::Position p = from ? move.from() : move.to();
 
@@ -42,7 +42,7 @@ moveToIndex(osl::Move move, bool from)
 
 
 int osl::category::BigramHelper::
-moveToIndex(osl::Move move, osl::Player player)
+moveToIndex(osl::Move move, osl::Player player) const
 {
   assert(move.isNormal());
   int value = (moveToIndex(move, true) << 8
@@ -54,7 +54,16 @@ moveToIndex(osl::Move move, osl::Player player)
 }
 
 int osl::category::BigramHelper::
-toIndex(osl::Position pos, osl::Move move, osl::Player player)
+moveToValue(osl::Move move) const
+{
+  assert(move.isNormal());
+  int value = (moveToIndex(move, true) << 8
+	       | (moveToIndex(move, false)));
+  return value;
+}
+
+int osl::category::BigramHelper::
+toIndex(osl::Position pos, osl::Move move, osl::Player player) const
 {
   assert(move.isNormal());
   int value = ((pos.x() * 10 + pos.y()) << 16 
@@ -67,7 +76,7 @@ toIndex(osl::Position pos, osl::Move move, osl::Player player)
 }
 
 osl::Move osl::category::BigramHelper::
-indexToMove(int value, const CategoryEnv::effect_state_t& state)
+indexToMove(int value, const CategoryEnv::effect_state_t& state) const
 {
   int from, to, mask;
   mask = (1 << 8) - 1;
@@ -381,8 +390,6 @@ isAttackByMajorPiece(const osl::category::CategoryEnv::effect_state_t& state,
 	      && osl::effect_util::Neighboring8Direct::hasEffect(state,
 								 osl::newPtypeO(state.getTurn(), ptype),
 								 pos, state.getKingPosition(turn))));
-								 
-									    
 }
 
 void osl::category::KingNeighborBigramTable::
@@ -433,6 +440,37 @@ generate(const CategoryEnv& env, MoveLogProbVector& out,
       }
     }
   }
+}
+
+int osl::category::KingNeighborBigramTable::
+probability(const CategoryEnv& env, Move move, int back) const
+{
+  assert(back == 1 || back == 2);
+  const osl::Move key_move = env.history->lastMove(back);
+
+  if (!key_move.isNormal())
+    return env.limit+1;
+  const osl::Player kingTurn = back == 2 ? alt(env.state->getTurn()) : env.state->getTurn();
+  const osl::Position kingPosition = env.state->getKingPosition(kingTurn);
+
+  if (!isIn5x5(kingPosition, key_move.to())
+      && !isAttackByMajorPiece(*env.state, key_move.to(), key_move.ptype(),
+			       kingTurn))
+    return env.limit+1;
+  int index = bigramHelper.toIndex(kingPosition, key_move, env.state->getTurn());
+  map_t::const_iterator p=table->find(index);
+  if (p != table->end()) {
+    typedef osl::stl::vector<std::pair<int, int> > vector_t;
+    const vector_t& moves = p->second;
+    const int value = bigramHelper.moveToValue(move);
+    for (size_t i = 0; i < moves.size(); i++) {
+      if (moves[i].first == value)
+	return moves[i].second;
+      if (moves[i].second > env.limit)
+	break;
+    }
+  }
+  return env.limit+1;
 }
 
 /* ------------------------------------------------------------------------- */
