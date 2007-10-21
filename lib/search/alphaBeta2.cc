@@ -1322,15 +1322,16 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
+      const bool checkmate_over = recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
       bool node_limit_over = (recorder.nodeCount() *8 > node_limit)
-	|| recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
+	|| checkmate_over;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    (time_over || node_limit_over) && table->isVerbose());
       if (time_over || node_limit_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
-		    << (time_over ? "time" : "node count") << "\n";
+		    << (time_over ? "time" : (checkmate_over ? "checkmate count" : "node count")) << "\n";
 	goto finish;
       }
       testStop();
