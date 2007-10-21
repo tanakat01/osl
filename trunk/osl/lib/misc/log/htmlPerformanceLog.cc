@@ -21,7 +21,7 @@ osl::misc::log::HtmlPerformanceLog::~HtmlPerformanceLog()
 
 void osl::misc::log::HtmlPerformanceLog::
 record(const char *name, Move correctMove, Move result, 
-       unsigned int nodes, double seconds, int depth)
+       unsigned int nodes, unsigned int qnodes, double seconds, int depth)
 {
   if (correctMove == result)
     os << "<tr bgcolor=\"green\">";
@@ -36,7 +36,7 @@ record(const char *name, Move correctMove, Move result,
   }
   os << "</td><td>";
   csaShow(os, correctMove);
-  os << "</td>\n\t<td id=\"nodes\" align=right>" << nodes << "</td>\n"
+  os << "</td>\n\t<td id=\"nodes\" align=right>" << nodes + qnodes << "</td>\n"
      << "\t<td id=\"seconds\" align=right>" << seconds << "</td>\n"
      << "\t<td id=\"depth\" align=right>" << depth << "</td></tr>\n"
      << std::flush;
