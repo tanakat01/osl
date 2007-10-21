@@ -20,7 +20,7 @@ namespace osl
     TextPerformanceLog();
     ~TextPerformanceLog();
     void record(const char *name, Move correctMove,
-		Move result, unsigned int nodes,
+		Move result, unsigned int nodes, unsigned int qnodes,
 		double seconds, int depth);
   };
     }
