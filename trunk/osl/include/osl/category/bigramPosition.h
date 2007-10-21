@@ -22,13 +22,14 @@ namespace osl
     struct BigramHelper
     {
       BigramHelper();
-      int moveToIndex(osl::Move move, osl::Player player);
-      int toIndex(osl::Position pos, osl::Move move, osl::Player player);
+      int moveToIndex(osl::Move move, osl::Player player) const;
+      int moveToValue(osl::Move move) const;
+      int toIndex(osl::Position pos, osl::Move move, osl::Player player) const;
       osl::Move indexToMove(int value,
-			    const CategoryEnv::effect_state_t& state);
+			    const CategoryEnv::effect_state_t& state) const;
     private:
       CArray<int, PTYPE_SIZE> pieceMap;
-      int moveToIndex(osl::Move move, bool from);
+      int moveToIndex(osl::Move move, bool from) const;
     };
 
     struct BigramTable
@@ -134,7 +135,7 @@ namespace osl
       void init(const char *filename);
       void generate(const CategoryEnv& env, MoveLogProbVector& out,
 		    int back) const;
-
+      int probability(const CategoryEnv& env, Move, int back) const;
     private:
       bool isIn5x5(const osl::Position kingPosition,
 		   const osl::Position targetPosition) const;
@@ -156,6 +157,10 @@ namespace osl
       {
 	probTable.generate(env, out, 2);
       }
+      static int probability(const CategoryEnv& env, Move move)
+      {
+	return probTable.probability(env, move, 2);
+      };
     };
 
     struct BigramDefense : public SpecialProbabilityCategory
