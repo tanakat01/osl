@@ -28,7 +28,6 @@ namespace osl
 	if (move.isDrop())
 	  return -1;
 	const int index = CountEffect2::index(state, move.from());
-	assert((*this)[index].match(state, move, env));
 	return index;    
       }
     };
@@ -55,7 +54,6 @@ namespace osl
 	const Ptype self = move.oldPtype();
 	const Ptype attack = EffectUtil::cheapestPiece(alt(move.player()), state, move.from()).ptype();
 	const int index = (self-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)+attack;
-	assert((*this)[index].match(state, move, env));
 	return index;    
       }
     };

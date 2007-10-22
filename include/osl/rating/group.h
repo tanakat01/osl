@@ -82,8 +82,6 @@ namespace osl
 	  index = Check::openLong(state, move);
 	else if (open)
 	  index = direct + 2;
-	if (index >= 0)
-	  assert((*this)[index].match(state, move, env));
 	return index;
       }
     };
@@ -110,8 +108,6 @@ namespace osl
 	  || state.hasEffectByPtype<BISHOP>(move.player(), move.to())
 	  || state.hasEffectByPtype<ROOK>(move.player(), move.to());
 	const int index = block + block_self*2 -1;
-	if (index >= 0)
-	  assert((*this)[index].match(state, move, env));
 	return index;
       }
     };
@@ -131,8 +127,6 @@ namespace osl
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	const int index = Open::index(state, move);
-	if (index >= 0)
-	  assert((*this)[index].match(state, move, env));
 	return index;
       }
     };

@@ -23,7 +23,6 @@ namespace osl
       {
 	int index = DropPtype::UNIT*RelativeKingX::makeX(attack, state, move);
 	index += DropPtype::index(move);
-	assert((*this)[index].match(state, move, env));
 	return index;    
       }  
     };
@@ -52,7 +51,6 @@ namespace osl
       {
 	int index = DropPtype::UNIT * (RelativeKingY::makeY(attack, state, move)+8);
 	index += DropPtype::index(move);
-	assert((*this)[index].match(state, move, env));
 	return index;
       }  
     };
@@ -69,7 +67,6 @@ namespace osl
       {
 	int index = DropPtype::UNIT*(PositionX::makeX(move)-1);
 	index += DropPtype::index(move);
-	assert((*this)[index].match(state, move, env));
 	return index;    
       }
     };
@@ -86,7 +83,6 @@ namespace osl
       {
 	int index = DropPtype::UNIT*(PositionY::makeY(move)-1);
 	index += DropPtype::index(move);
-	assert((*this)[index].match(state, move, env));
 	return index;    
       }
     };
