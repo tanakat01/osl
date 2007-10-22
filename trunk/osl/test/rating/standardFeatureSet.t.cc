@@ -1,8 +1,12 @@
 #include "osl/rating/featureSet.h"
+#include "osl/rating/group.h"
+#include "osl/rating/feature.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/container/moveVector.h"
 #include "osl/stat/histogram.h"
 #include "osl/stat/average.h"
 #include "osl/oslConfig.h"
@@ -17,8 +21,10 @@ class StandardFeatureSetTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(StandardFeatureSetTest);
   CPPUNIT_TEST(testCover);
+  CPPUNIT_TEST(testMatch);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testMatch();
   void testCover();
 };
 
@@ -27,6 +33,53 @@ CPPUNIT_TEST_SUITE_REGISTRATION(StandardFeatureSetTest);
 using namespace osl;
 using namespace osl::rating;
 extern bool isShortTest;
+
+static void testFileMatch(std::string const& filename)
+{
+  static StandardFeatureSet feature_set;
+  static int kifu_count = 0;
+  if ((++kifu_count % 8) == 0)
+    std::cerr << '.';
+  const Record rec=CsaFile(filename).getRecord();
+  NumEffectState state(rec.getInitialState());
+  const vector<osl::Move> moves=rec.getMoves();
+  MoveStack history;
+
+  for (size_t i=0; i<moves.size(); ++i) {
+    if (i > 150)
+      break;
+    const Move move = moves[i];
+    RatingEnv env;
+    env.history = history;
+    
+    {
+      MoveVector moves;
+      LegalMoves::generate(state, moves);
+      for (size_t k=0; k<moves.size(); ++k) {
+	for (size_t j=0; j<feature_set.groupSize(); ++j) {
+	  int match = feature_set.group(j).findMatch(state, moves[k], env);
+	  if (match < 0)
+	    continue;
+	  match += feature_set.range(j).first;
+	  CPPUNIT_ASSERT(feature_set.feature(match).match(state, moves[k], env));
+	}
+      }
+    }
+
+    ApplyMoveOfTurn::doMove(state, move);
+    history.push(move);
+  }
+}
+
+void StandardFeatureSetTest::testMatch()
+{
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string filename;
+  for(int i=0;i<100 && (ifs >> filename) ; i++){
+    testFileMatch(OslConfig::testCsaFile(filename));
+  }
+}
 
 static stat::Average all_average;
 static void testFile(std::string const& filename)

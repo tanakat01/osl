@@ -35,7 +35,6 @@ int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move,
   else {
     index += (target - PTYPE_PIECE_MIN)*2 + (p.owner() != move.player());
   }
-  assert((*this)[index].match(state, move, env));
   return index;
 }
 
@@ -119,7 +118,6 @@ int osl::rating::PatternLongGroup::findMatch(const NumEffectState& state, Move m
       index += (pp.first.owner() != move.player());
     }
   }
-  assert((*this)[index].match(state, move, env));
   return index;
 }
 
@@ -177,7 +175,6 @@ int osl::rating::PatternLongGroup2::findMatch(const NumEffectState& state, Move 
     index += (p.ptype()-PTYPE_PIECE_MIN)*2;
     index += (p.owner() != move.player());
   }
-  assert((*this)[index].match(state, move, env));
   return index;
 }
 

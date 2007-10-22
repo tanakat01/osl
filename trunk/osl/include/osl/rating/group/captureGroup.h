@@ -25,7 +25,6 @@ namespace osl
 	see = see*100/128;
 	for (size_t i=0; i<see_range.size()-1; ++i) {
 	  if (see < see_range[i+1]) {
-	    assert((*this)[i].match(state, move, env));
 	    return i;
 	  }
 	}

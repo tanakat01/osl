@@ -29,8 +29,6 @@ osl::rating::BigramAttackGroup::BigramAttackGroup(bool s, bool f)
 int osl::rating::BigramAttackGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {
   const int index = BigramAttack::index(state, move, env, same, focus_x);
-  if (index >= 0)
-    assert((*this)[index].match(state, move, env));
   return index;
 }
 
