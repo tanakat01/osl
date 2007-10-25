@@ -28,7 +28,7 @@ Config::Config()
   : limit(1200), node_limit(200000), table_size(10000),
     table_record_limit(-5), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(false), next_iteration_coefficient(4)
+    verbose(0), next_iteration_coefficient(4)
 {
 }
 
@@ -210,7 +210,7 @@ SearchPlayer::setTableLimit(int size, int record_limit)
 }
 
 void osl::game_playing::
-SearchPlayer::setVerbose(bool v)
+SearchPlayer::setVerbose(int v)
 {
   config.verbose = v;
   if (table_ptr)

@@ -12,7 +12,7 @@ namespace osl
 } // namespace osl
   
 osl::search::SimpleHashTable::
-SimpleHashTable(unsigned int capacity, int minimum_recordlimit, bool v) 
+SimpleHashTable(unsigned int capacity, int minimum_recordlimit, int v) 
   : GeneralSimpleHashTable<SimpleHashRecord>(capacity),
     minimum_limit(minimum_recordlimit), verbose(v)
 {
@@ -21,7 +21,7 @@ SimpleHashTable(unsigned int capacity, int minimum_recordlimit, bool v)
 osl::search::SimpleHashTable::
 ~SimpleHashTable() 
 {
-  if (verbose && size())
+  if (verbose > 1 && size())
   {
     std::cerr << "SimpleHashTable size: " << size() 
 	      << ", cache hit " << table->num_cache_hit
@@ -30,7 +30,7 @@ osl::search::SimpleHashTable::
 }
 
 void osl::search::SimpleHashTable::
-setVerbose(bool v)
+setVerbose(int v)
 {
   verbose = v;
 }
@@ -56,8 +56,8 @@ allocate(const HashKey& key, int limit)
   return GeneralSimpleHashTable <SimpleHashRecord>::allocate (key);
 }
 
-bool osl::search::SimpleHashTable::
-isVerbose() const
+int osl::search::SimpleHashTable::
+verboseLevel() const
 {
   return verbose;
 }
