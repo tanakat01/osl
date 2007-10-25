@@ -21,7 +21,7 @@ extern bool isShortTest;
 void CArray2dTest::testAddress()
 {
   const size_t c1 = 4, c2 = 3;
-  CArray2d<int,c1,c2> a;
+  CArray2d<int,c1,c2> a = { { {0, 1, 2}, {3, 4, 5}, {6, 7, 8}, {9, 10, 11} } };
   for (size_t i=0; i<c1; ++i)
   {
     for (size_t j=0; j<c2; ++j)
