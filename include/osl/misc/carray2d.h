@@ -73,6 +73,8 @@ namespace osl
 
     static size_t capacity1() { return Capacity1; }
     static size_t capacity2() { return Capacity2; }
+    static size_t size1() { return Capacity1; }
+    static size_t size2() { return Capacity2; }
   };
   } // namespace osl
   using misc::CArray2d;
