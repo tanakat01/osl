@@ -1263,22 +1263,17 @@ computeBestMoveIteratively(int limit, const int step,
   shared->parallel_abort.setValue(0);
 #  endif
 #endif
-  if (table->isVerbose()) {
-    std::cerr << state() << "eval " << eval.value()
-	      << " progress " << eval.progress32().value() << "\n";
-  }
-
   try
   {
     MoveLogProb search_move;
     alphaBetaSearchRoot(search_move, 0);
-    if (table->isVerbose())
+    if (table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
     while (limit_iterative < limit)
     {
       this->timer = stopSchedule();
-      if (table->isVerbose())
+      if (table->verboseLevel() > 1)
 	std::cerr << "=> iteration " << limit_iterative 
 		  << " " << timer.getTimeLeftInDouble() << " left ("
 		  << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
@@ -1291,7 +1286,7 @@ computeBestMoveIteratively(int limit, const int step,
       total_consumed += last_iteration_consumed;
 
       updateCheckmateCount();
-      if (table->isVerbose()) {
+      if (table->verboseLevel() > 1) {
 	std::cerr << "<= " 
 		  << record::csa::show(search_move.getMove());
 	std::cerr << std::setprecision(3) << "  mpn " << mpn.getAverage() 
@@ -1337,7 +1332,7 @@ computeBestMoveIteratively(int limit, const int step,
       testStop();
       limit_iterative += step;
     }
-    if (table->isVerbose())
+    if (table->verboseLevel() > 1)
       std::cerr << "=> final iteration " << limit_iterative 
 		<< " " << timer.getTimeLeftInDouble() << " left ("
 		<< last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
@@ -1387,7 +1382,7 @@ computeBestMoveIteratively(int limit, const int step,
 finish:
   if (use_signal_timer)
     resetTimeOut();
-  if (table->isVerbose()) {
+  if (table->verboseLevel() > 1) {
     std::cerr << "<= " << record::csa::show(last_best_move);
     std::cerr << "  mpn " << mpn.getAverage()
 	      << " cut " << mpn_cut.getAverage()
@@ -1548,7 +1543,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       {
 	if (record)
 	  record->threatmate().setThreatmate(P, threatmate_move);
-	if (table->isVerbose())
+	if (table->verboseLevel() > 1)
 	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
     }
@@ -1588,7 +1583,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   } catch (misc::NoMoreTime&) {
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
-      if (table->isVerbose())
+      if (table->verboseLevel() > 1)
 	std::cerr << "! use better move than the last best move\n";
     }
     else {

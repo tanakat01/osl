@@ -33,7 +33,7 @@ namespace osl
     {
     private:
       int minimum_limit;
-      bool verbose;
+      int verbose;
     public:
       /**
        * @param capacity 表に保持する最大局面
@@ -43,7 +43,7 @@ namespace osl
        */
       explicit SimpleHashTable(unsigned int capacity=100000, 
 			       int minimum_record_limit=0,
-			       bool verbose=false);
+			       int verbose=0);
       ~SimpleHashTable();
 
       using GeneralSimpleHashTable<SimpleHashRecord>::clear;
@@ -74,8 +74,9 @@ namespace osl
       using GeneralSimpleHashTable<SimpleHashRecord>::size;
       using GeneralSimpleHashTable<SimpleHashRecord>::capacity;
 
-      void setVerbose(bool verbose=true);
-      bool isVerbose() const;
+      void setVerbose(int verbose=1);
+      int verboseLevel() const;
+      bool isVerbose() const { return verboseLevel(); }
 
       /**
        * root から depth 以内の指手を outに保存する

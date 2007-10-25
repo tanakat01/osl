@@ -43,7 +43,7 @@ namespace osl
 	int initial_limit;
 	int deepening_step;
 	size_t total_checkmate_limit;
-	bool verbose;
+	int verbose;
 	/** SearchBase::next_iteration_coefficient に設定するもの */
 	double next_iteration_coefficient;
 	Config();
@@ -75,7 +75,7 @@ namespace osl
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
       void setNodeLimit(int node_limit);
       void setTableLimit(int size, int record_limit);
-      void setVerbose(bool verbose=true);
+      void setVerbose(int verbose=1);
       void setNextIterationCoefficient(double new_value);
 
       void enableTableStack(bool enable=true);

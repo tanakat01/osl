@@ -41,11 +41,12 @@ int checkmate_escape(const char *state_str, int limit)
 }
   
 extern "C" 
-int search(const char *state_str, int seconds, char *move)
+int search(const char *state_str, int seconds, int verbose, char *move)
 {
   osl::game_playing::AlphaBeta2Player player;
   player.setNextIterationCoefficient(1.0);
   player.setTableLimit(3000000, -1);
+  player.setVerbose(verbose);
   osl::game_playing::GameState state(osl::CsaString(state_str).getInitialState());
   osl::Move best_move = player.searchWithSecondsForThisMove(state, seconds).move;
 

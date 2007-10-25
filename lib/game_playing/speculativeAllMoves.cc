@@ -253,7 +253,7 @@ SearchAllMoves::setUp(const GameState& main_state,
   try
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
-    player->setVerbose(false);
+    player->setVerbose(1);
     player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 §Œ»æ ¨
     state = main_state.clone();
     generator.reset(new Generator(*state, *player, status));
@@ -351,7 +351,7 @@ SearchAllMoves::stopOtherThan(Move the_move)
   {
     std::cerr << "match " << record::csa::show(the_move) << "\n";
     assert(player);
-    player->setVerbose(true);
+    player->setVerbose(2);
   }
 }
       

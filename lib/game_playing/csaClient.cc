@@ -33,7 +33,8 @@ CsaClient::readAndProcessCommand()
   if (! silent) {
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
-    std::cerr << ctime_r(&now, ctime_buf) << std::endl;
+    std::cerr << ctime_r(&now, ctime_buf) 
+	      << state->state() << std::endl;
   }
   CsaStopwatch timer;
   std::string line;
