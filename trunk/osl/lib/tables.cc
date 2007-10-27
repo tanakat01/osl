@@ -20,6 +20,8 @@
 #include "osl/checkmate/immediateCheckmateTable.h"
 #include "osl/checkmate/proofNumberTable.h"
 
+#include "osl/rating/featureSet.h"
+
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
@@ -158,7 +160,7 @@ namespace osl
       -10,-7,2,6,18,25,27,24,24
     }};
 
-
+  rating::StandardFeatureSet Standard_Feature_Set;
 }
 
 

@@ -79,156 +79,48 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 {
   GameState& state;
   SearchPlayer& player;
-  MoveVector moves;
+  MoveVector tried_moves;
   volatile Status& status;
   int index;
   Generator(GameState& s, SearchPlayer& p, volatile Status& st) 
     : state(s), player(p), status(st), index(-1)
   {
   }
-  static int convert(Player player, int value)
-  {
-    if (player == BLACK)
-      return value;
-    return -value;
-  }
-  typedef std::multimap<int, Move, std::greater<int> > map_t;
-  static void insert(map_t& sorter, int value, Move move)
-  {
-    sorter.insert(std::make_pair(value, move));
-  }
-  void pickUpFromRecord(const HashKey& key, const SimpleHashRecord& record,
-			const SimpleHashTable& table)
-  {
-    map_t sorter;
-    const Player turn = key.turn();
-    MoveVector qmoves;
-    record.qrecord.loadMoves(qmoves);
-    for (size_t i = 0; i < qmoves.size(); i++)
-    {
-      const HashKey new_key = key.newHashWithMove(qmoves[i]);
-      const SimpleHashRecord *new_record = table.find(new_key);
-      if (! new_record)
-	continue;
-      if (new_record->lowerLimit() >= 0)
-	insert(sorter, convert(turn, new_record->lowerBound()), qmoves[i]);
-      else if (new_record->upperLimit() >= 0)
-	insert(sorter, convert(turn, new_record->upperBound()), qmoves[i]);
-    }
-    if (qmoves.empty()) {
-      LegalMoves::generate(state.state(), qmoves);
-      for (size_t i = 0; i < qmoves.size(); i++) {
-	const HashKey new_key = key.newHashWithMove(qmoves[i]);
-	const SimpleHashRecord *new_record = table.find(new_key);
-	if (! new_record)
-	  continue;
-	if (new_record->lowerLimit() >= 0)
-	  insert(sorter, 10000+convert(turn, new_record->lowerBound()), qmoves[i]); // trust lower bound
-	else if (new_record->upperLimit() >= 0)
-	  insert(sorter, convert(turn, new_record->upperBound()), qmoves[i]);
-      }
-    }
-    SearchMoveSet::const_range r(record.moves());
-    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
-    {
-      if (! p->record || ! p->record->hasLowerBound(0))
-	continue;
-      
-      insert(sorter, convert(turn, p->record->lowerBound()), p->getMove());
-    }
-    map_t::const_iterator last = sorter.end();
-    if (record.qrecord.hasStaticValue())
-    {
-      const int base_value = convert(turn, record.qrecord.staticValue());
-      last = sorter.lower_bound(base_value);
-    }
-    for (map_t::const_iterator p=sorter.begin(); p != last; ++p)
-    {
-      if (std::find(moves.begin(), moves.end(), p->second) != moves.end())
-	continue;
-      moves.push_back(p->second);
-    }
-  }
-  void pickUpMoves()
+  Move pickUpMove()
   {
     try
     {
       MoveWithComment result;
       {
 	StatusLock lk(&status, PREDICTION2);
+	player.setRootIgnoreMoves(&tried_moves);
 	result = player.selectBestMove(state, 1, 0);
+	player.setRootIgnoreMoves(0);
       }
-      if (result.move.isNormal())
-      {
-	moves.push_back(result.move);
-      }
-      const search::SimpleHashTable* table = player.table();
-      if (! table)
-	return;
-      const HashKey key = state.state().getHash();
-      const SimpleHashRecord *record = table->find(key);
-      if (! record)
-	return;
-      pickUpFromRecord(key, *record, *table);
 #ifndef NDEBUG
-      if (moves.size())
-      {
+      if (result.move.isNormal()) {
 	std::cerr << "search prediction ";
-	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-	  std::cerr << record::csa::show(*p);
+	std::cerr << record::csa::show(result.move);
 	std::cerr << "\n";
       }
 #endif
+      return result.move;
     }
     catch (std::exception& e)
     {
       std::cerr << "Generator::bestMove " << e.what() << "\n";
     }
-  }
-  void generateOtherMoves()
-  {
-    using namespace search;
-    SearchMoveSet move_set;
-    const category::CategoryEnv env(&state.state(), 1000, 
-				    &state.moveHistory());
-    CategoryListUtil::gatherAllMoves<StandardMoveGenerator>(env, move_set);
-    SearchMoveVector all_moves;
-    {
-      const Player turn = state.state().getTurn();
-      const bool my_king_in_check
-	= state.state().hasEffectBy(alt(turn),
-				    state.state().getKingPosition(turn));
-      SearchMoveSet::range r(move_set);
-      for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
-      {
-	if (! my_king_in_check)
-	  if (p->getMove().isPass()
-	      || ShouldPromoteCut::canIgnoreAndNotDrop(p->getMove()))
-	    continue;
-	if (std::find(moves.begin(), moves.end(), p->getMove()) != moves.end())
-	  continue;
-	all_moves.push_back(&*p);
-      }
-    }
-    all_moves.sortByProbability();
-    for (SearchMoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
-	 ++p)
-    {
-      moves.push_back((*p)->getMove());
-    }
+    return Move::INVALID();
   }
   const Move nextMove()
   {
-    if (index < 0)
-    {
-      pickUpMoves();
-      generateOtherMoves();
+    const Move move = pickUpMove();
+    if (! move.isNormal()) {
+      std::cerr << "finish\n";
+      return Move::INVALID();
     }
-    ++index;
-    if (index < (int)moves.size())
-      return moves[index];
-    std::cerr << "finish\n";
-    return Move::INVALID();
+    tried_moves.push_back(move);
+    return move;
   }
 };
 
@@ -306,7 +198,7 @@ SearchAllMoves::testMove(Move predicted_move)
   assert(player);
   player->pushMove(predicted_move);
   MoveWithComment result(Move::INVALID());
-  std::cerr << "prediction (" << seconds << ") "
+  std::cerr << "\nprediction (" << seconds << ") "
 	    << record::csa::show(predicted_move) << " ";
   const time_t now = time(0);
   char ctime_buf[64];

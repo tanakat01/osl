@@ -10,34 +10,6 @@ namespace osl
 {
   namespace game_playing
   {
-    /**
-     * PieceEval を使うプレイヤ(駒得だけ)
-     */
-    class PlainAlphaBetaPlayer : public SearchPlayer
-    {
-    public:
-      PlainAlphaBetaPlayer();
-      ~PlainAlphaBetaPlayer();
-      ComputerPlayer* clone() const;
-
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
-      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
-    };
-
-    /**
-     * ProgressEval を使うもの
-     */
-    class ProgressAlphaBetaPlayer : public SearchPlayer
-    {
-    public:
-      ProgressAlphaBetaPlayer();
-      ~ProgressAlphaBetaPlayer();
-      ComputerPlayer* clone() const;
-
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
-      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
-    };
-
     class AlphaBeta2Player : public SearchPlayer
     {
     public:

@@ -71,7 +71,7 @@ TableStack::pushMove(Move selected, const HashKey& root,
 {
   stack->push_back(new TableWithRoot());
   TableWithRoot& store = *(stack->back());
-  store.table.reset(new SimpleHashTable(100000,0,table.isVerbose()));
+  store.table.reset(new SimpleHashTable(100000,0,table.verboseLevel()));
   store.root = root.newHashWithMove(selected);
   try 
   {
@@ -81,7 +81,7 @@ TableStack::pushMove(Move selected, const HashKey& root,
   catch(TableFull&)
   {
   }
-  if (table.isVerbose() && store.table->size())
+  if (table.verboseLevel() > 1 && store.table->size())
     std::cerr << "preserved " << store.table->size() << " entries for "
 	      << record::csa::show(selected)
 	      << " stack " << stack->size() << "\n";
@@ -126,7 +126,7 @@ TableStack::migrate(SimpleHashTable& table) const
   {
   }
 #ifndef NDEBUG
-  if (table.isVerbose() && table.size())
+  if (table.verboseLevel() > 1 && table.size())
   {
     char ctime_buf[64];
     time_t t = time(0);
@@ -134,7 +134,7 @@ TableStack::migrate(SimpleHashTable& table) const
   }
   assert(table.isConsistent());
 #endif
-  if (table.isVerbose() && table.size())
+  if (table.verboseLevel() > 1 && table.size())
     std::cerr << "migrated " << table.size() << " entries\n";
 }
 

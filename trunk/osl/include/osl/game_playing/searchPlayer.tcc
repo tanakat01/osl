@@ -61,6 +61,7 @@ const osl::game_playing::MoveWithComment osl::game_playing::
 SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 {
   Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
+  searcher.setRootIgnoreMoves(root_ignore_moves);
   
   typedef typename Searcher::eval_t eval_t;
   if (! eval_t::initialized())

@@ -64,6 +64,7 @@ namespace osl
       boost::scoped_ptr<search::HasTimer> searcher;
       /** 探索に入る前に止める */
       volatile bool plan_stop;
+      const MoveVector *root_ignore_moves; // acquaintance
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);
@@ -110,6 +111,7 @@ namespace osl
       bool isReasonableMoveBySearch(Searcher&, Move move, int pawn_sacrifice);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, int)=0;
+      void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
       /**
        * state で有力な手をいくつか選ぶ
        */

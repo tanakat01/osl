@@ -208,7 +208,9 @@ FeatureSet::logProbKingEscape(const NumEffectState& state, const RatingEnv& env,
 			      Move move) const
 {
   const int score = makeRate(state, env, move);
-  return score_to_logprob_kingescape[std::max(min_score, std::min(max_score, score))/100];
+  const int prob = score_to_logprob_kingescape[std::max(min_score, std::min(max_score, score))/100];
+  assert(prob > 0);
+  return prob;
 }
 
 int osl::rating::

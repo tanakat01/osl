@@ -1,5 +1,6 @@
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/eval/progressEval.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
@@ -21,9 +22,16 @@ public:
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBetaPlayerTest);
 
-const int seconds = 30;
+static void load()
+{
+  static bool loaded = osl::eval::ProgressEval::setUp();
+  CPPUNIT_ASSERT(loaded);
+}
+
+const int seconds = 5;
 void AlphaBetaPlayerTest::testResign()
 {
+  load();
   const SimpleState state(CsaString(
 			 "P1 *  *  *  * -OU *  *  *  * \n"
 			 "P2 *  *  *  * +KI *  *  *  * \n"
@@ -37,13 +45,14 @@ void AlphaBetaPlayerTest::testResign()
 			 "P-00AL\n"
 			 "-\n").getInitialState());
   const GameState gs(state);
-  PlainAlphaBetaPlayer player;
+  AlphaBeta2Player player;
   const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move.move);
 }
 
 void AlphaBetaPlayerTest::testWin()
 {
+  load();
   const SimpleState state(CsaString(
 			 "P1 *  *  *  * -OU *  *  *  * \n"
 			 "P2 *  *  *  *  *  *  *  *  * \n"
@@ -58,7 +67,7 @@ void AlphaBetaPlayerTest::testWin()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   const GameState gs(state);
-  PlainAlphaBetaPlayer player;
+  AlphaBeta2Player player;
   const MoveWithComment best_move = player.selectBestMove(gs, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move.move);

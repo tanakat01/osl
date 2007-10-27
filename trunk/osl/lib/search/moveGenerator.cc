@@ -131,6 +131,7 @@ MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
 		    bool quiesce) 
 {
   assert(r);
+  assert(l > 0);
   limit = l;
   record = r;
   cur_state = INITIAL;
@@ -224,6 +225,7 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
   }
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     const int prob = std::min(limit, feature_set().logProbKingEscape(state, env, *p));
+    assert(prob > 0);
     moves.push_back(MoveLogProb(*p, prob));
   }
   moves.sortByProbability();

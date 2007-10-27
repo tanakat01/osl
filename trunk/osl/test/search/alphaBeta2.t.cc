@@ -3,6 +3,8 @@
 #include "problems.h"
 #include "osl/search/alphaBeta2.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/container/moveVector.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/oslConfig.h"
@@ -21,13 +23,17 @@ class AlphaBeta2Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testProblems1);
   CPPUNIT_TEST(testProblems2);
   CPPUNIT_TEST(testProblems3);
+  CPPUNIT_TEST(testRootIgnore);
+  CPPUNIT_TEST(testRootAllIgnore);
   CPPUNIT_TEST_SUITE_END();
   void testProblems(const osl::Problem *problems, int num_problems, int depth);
 public:
+  void testCopy();
   void testProblems1();
   void testProblems2();
   void testProblems3();
-  void testCopy();
+  void testRootIgnore();
+  void testRootAllIgnore();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBeta2Test);
@@ -129,6 +135,89 @@ void AlphaBeta2Test::testProblems2()
 void AlphaBeta2Test::testProblems3()
 {
   testProblems(problems3, numProblems3, 800);
+}
+
+void AlphaBeta2Test::testRootIgnore()
+{
+  HashEffectState state(CsaString(
+			 "P1-GI-KE-KI-GI-KE-TO-TO-TO-OU\n"
+			 "P2 *  *  *  *  *  *  * -TO-HI\n"
+			 "P3-FU * -FU-FU *  *  *  * -KY\n"
+			 "P4 * -KY *  *  *  *  * -KA-FU\n"
+			 "P5 *  *  *  *  * -KI-FU *  * \n"
+			 "P6 *  * +KE *  * +KY *  * +KE\n"
+			 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA+KI * +OU *  * +HI * \n"
+			 "P9+KY * +GI *  * +KI+GI *  * \n"
+			 "+\n").getInitialState());
+  
+  DualCheckmateSearcher<> checkmate;
+  SimpleHashTable table(1000000, -1);
+  CountRecorder recorder;
+  AlphaBeta2 searcher(state, checkmate, &table, recorder);
+
+  const Move best_move(Position(1,6),Position(2,4),KNIGHT,BISHOP,false,BLACK);
+  {
+    const Move move = searcher.computeBestMoveIteratively(1000, 200);
+    table.clear();
+    CPPUNIT_ASSERT_EQUAL(best_move, move);
+  }
+  
+  MoveVector ignores;
+  searcher.setRootIgnoreMoves(&ignores);
+
+  {
+    const Move move = searcher.computeBestMoveIteratively(1000, 200);
+    table.clear();
+    CPPUNIT_ASSERT_EQUAL(best_move, move);
+  }
+
+  ignores.push_back(best_move);
+
+  const Move best_move2(Position(4,6),Position(4,5),LANCE,GOLD,false,BLACK);
+  {
+    const Move move = searcher.computeBestMoveIteratively(1000, 200);
+    table.clear();
+    CPPUNIT_ASSERT_EQUAL(best_move2, move);
+  }
+
+  ignores.push_back(best_move2);
+
+  const Move best_move3(Position(7,6),Position(8,4),KNIGHT,LANCE,false,BLACK);
+  {
+    const Move move = searcher.computeBestMoveIteratively(1000, 200);
+    table.clear();
+    CPPUNIT_ASSERT_EQUAL(best_move3, move);
+  }
+}
+
+void AlphaBeta2Test::testRootAllIgnore()
+{
+  HashEffectState state(CsaString(
+			 "P1-GI-KE-KI-GI-KE-TO-TO-TO-OU\n"
+			 "P2 *  *  *  *  *  *  * -TO-HI\n"
+			 "P3-FU * -FU-FU *  *  *  * -KY\n"
+			 "P4 * -KY *  *  *  *  * -KA-FU\n"
+			 "P5 *  *  *  *  * -KI-FU *  * \n"
+			 "P6 *  * +KE *  * +KY *  * +KE\n"
+			 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA+KI * +OU *  * +HI * \n"
+			 "P9+KY * +GI *  * +KI+GI *  * \n"
+			 "+\n").getInitialState());
+  
+  DualCheckmateSearcher<> checkmate;
+  SimpleHashTable table(1000000, -1);
+  CountRecorder recorder;
+  AlphaBeta2 searcher(state, checkmate, &table, recorder);
+
+  MoveVector moves;
+  LegalMoves::generate(state, moves);
+  
+  searcher.setRootIgnoreMoves(&moves);
+
+  const Move move = searcher.computeBestMoveIteratively(1000, 200);
+  std::cerr << move << "\n";
+  CPPUNIT_ASSERT(move.isInvalid());
 }
 
 /* ------------------------------------------------------------------------- */

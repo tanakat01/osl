@@ -58,6 +58,7 @@ namespace osl
       checkmate_t *checkmate_searcher;
       tester_t memory_tester;
       RealTime timer;
+      const MoveVector *root_ignore_moves;
     public:
       explicit MTDF(const HashEffectState& s, 
 		    DualCheckmateSearcher<>& c,
@@ -81,6 +82,7 @@ namespace osl
       {
 	memory_tester.setHistory(history);
       }
+      void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
       /**
        * 通常呼ばれるメソッド
        * @param limit 1400で最大14手先まで読む
