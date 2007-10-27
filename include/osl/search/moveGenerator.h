@@ -4,6 +4,7 @@
 #define _MOVEGENERATOR_H
 
 #include "osl/search/simpleHashRecord.h"
+#include "osl/search/searchState2.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/progress/progress32.h"
 #include "osl/container/moveLogProbVector.h"
@@ -11,6 +12,7 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include <boost/cstdint.hpp>
+#include <iostream>
 
 namespace osl
 {
@@ -91,6 +93,9 @@ namespace osl
       template <Player P>
       const MoveLogProb nextMove(const SearchState2& state) 
       {
+	if (cur_state < TACTICAL_FINISH) {
+	  state.abort(Move());
+	}
 	assert(cur_state >= TACTICAL_FINISH);
 	if (cur_index < moves.size()) {
 	  ++tried;

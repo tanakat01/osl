@@ -45,8 +45,10 @@ namespace osl
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
       uint64_t blocking;	// obsolete
+      const MoveVector *root_ignore_moves; // acquaintance
       
-      explicit AlphaBeta2Common(const NumEffectState& s) : eval(s), timer(60), blocking(0)
+      explicit AlphaBeta2Common(const NumEffectState& s) 
+	: eval(s), timer(60), blocking(0), root_ignore_moves(0)
       {
       }
     };
@@ -281,6 +283,7 @@ namespace osl
 				      const misc::RealTime& timer
 				      =misc::RealTime(60));
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
+      void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();

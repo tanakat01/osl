@@ -23,7 +23,7 @@ osl::search::MTDF<Eval,MoveGenerator,Table,Recorder,Probabilities>::
 MTDF(const HashEffectState& s, checkmate_t& c, Table& t, Recorder& r) 
   : base_t(r, &t), checkmate_searcher(&c),
     memory_tester(s, *checkmate_searcher, &t, r),
-    timer(60)
+    timer(60), root_ignore_moves(0)
 {
   setInitialGuess();
   checkmate_searcher->setVerbose(base_t::table->isVerbose());
@@ -415,7 +415,8 @@ computeBestMoveOfPlayer(int limit)
   lower_bound = base_t::minusInfty(P);
   // 最初に前回の最善手を試す
   base_t::recorder.newCategory("table",limit);
-  if (base_t::validTableMove(memory_tester.state(), best_move_in_table.moveLogProb(), limit))
+  if (base_t::validTableMove(memory_tester.state(), best_move_in_table.moveLogProb(), limit)
+      && (root_ignore_moves == 0 || ! root_ignore_moves->isMember(best_move_in_table.getMove())))
   {
     SearchMove trying_move = best_move_in_table;
     trying_move.setLogProbAtMost(Probabilities::TableMove);
@@ -476,8 +477,9 @@ computeBestMoveOfPlayer(int limit)
   SearchMoveVector all_moves;
   {
     SearchMoveSet::range r(move_set);
-    for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
-    {
+    for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p) {
+      if (root_ignore_moves && root_ignore_moves->isMember(p->getMove()))
+	continue;
       if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	  ::isMember(memory_tester.state(), p->getMove()))
 	continue; // 打歩詰

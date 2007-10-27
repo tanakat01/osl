@@ -27,6 +27,7 @@
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
+// #define CHECKMATE_COUNT
 #ifdef CHECKMATE_COUNT
 static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
   count_threatmate = 0, quiesce_checkmate=0;
@@ -428,17 +429,18 @@ AlphaBeta2Tree::nextMove()
   switch (move_type[curDepth()]) {
   case HASH:
   {
+    if (curLimit() < leaf_limit) {
+      move_type[curDepth()] = FINISH;
+      break;
+    }
     move_type[curDepth()] = TACTICAL; 
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
+    assert(curLimit() > 0);
     generator.init(curLimit(), record, eval.progress32(), state(), 
 		   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
-    }
-    if (curLimit() < leaf_limit) {
-      move_type[curDepth()] = FINISH;
-      break;
     }
   }
   // fall through
@@ -1076,6 +1078,8 @@ showPV(std::ostream& os, int result, Move m) const
   }
   os << std::endl;
 #endif
+  if (root_ignore_moves)
+    os << "[" << root_ignore_moves->size() << "] ";
   os << "  " << std::setfill(' ') << std::setw(5) 
      << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   for (size_t i=0; i<pv[0].size(); ++i) {
@@ -1322,7 +1326,7 @@ computeBestMoveIteratively(int limit, const int step,
 	|| checkmate_over;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
-			    (time_over || node_limit_over) && table->isVerbose());
+			    (time_over || node_limit_over) && table->verboseLevel() > 1);
       if (time_over || node_limit_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
@@ -1345,14 +1349,14 @@ computeBestMoveIteratively(int limit, const int step,
 	last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
 	total_consumed += last_iteration_consumed;
 	recorder.finishSearch(search_move.getMove(), total_consumed,
-			      table->isVerbose());
+			      table->verboseLevel() > 1);
 	throw;
       }
       last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
       total_consumed += last_iteration_consumed;
       updateCheckmateCount();
       recorder.finishSearch(search_move.getMove(), total_consumed,
-			    table->isVerbose());
+			    table->verboseLevel() > 1);
       last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
@@ -1426,6 +1430,14 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(rootRecord() == record);
   assert(hasLastRecord() && lastRecord() == record);
 
+  if (limit == 0) {
+    int result = quiesce<P>(fullWindow(P));
+    best_move = MoveLogProb(record->qrecord.bestMove(), 100);
+    if (root_ignore_moves
+	&& root_ignore_moves->isMember(best_move.getMove()))
+      best_move = MoveLogProb();
+    return result;
+  }
   if (record_in_table) {
     int table_value = 0;
     const MoveLogProb m = record_in_table->bestMove().moveLogProb();
@@ -1433,8 +1445,11 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       record_in_table->resetValue();
     else if (record->hasGreaterLowerBound<P>(curLimit(), window.beta(P), 
 					     table_value)) {
-      best_move = m;
-      return table_value;
+      if (! root_ignore_moves 
+	  || ! root_ignore_moves->isMember(m.getMove())) {
+	best_move = m;
+	return table_value;
+      }
     }
   }
 
@@ -1445,6 +1460,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
+    assert(curLimit() > 0);
     generator.init(curLimit(), record, eval.progress32(), state(), last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
@@ -1459,6 +1475,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	    && isWinValue(alt(P), record->lowerBound()))
 	  continue;
       }
+      if (root_ignore_moves && root_ignore_moves->isMember(raw_moves[i].getMove()))
+	continue;
       moves.push_back(raw_moves[i]);
     }
   }
@@ -1468,24 +1486,20 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     return (window.alpha(P)+window.beta(P))/2;	// XXX
   }
 
-  if (limit == 0) {
-    int result = quiesce<P>(fullWindow(P));
-    best_move = MoveLogProb(record->qrecord.bestMove(), 100);
-    return result;
-  }
-  
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
-  const int check_limit 
-    = ((limit < 500) 
-       ? 800 
-       : ((limit < 700) ? 3800 : 4000));
-  const int checkmate_max = std::max((size_t)50000,
-				     checkmate::limitToCheckCount(check_limit));
-  const int checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
+  int checkmate_node = 0;
+  if (root_ignore_moves == 0) {
+    const int check_limit = ((limit < 500) 
+			     ? 800 
+			     : ((limit < 700) ? 3800 : 4000));
+    const int checkmate_max = std::max((size_t)50000,
+				       checkmate::limitToCheckCount(check_limit));
+    checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
 #ifdef CHECKMATE_COUNT
-  std::cerr << "limit " << limit << " checkmate " << checkmate_node << "\n";
+    std::cerr << "limit " << limit << " checkmate " << checkmate_node << "\n";
 #endif
+  }
   if (checkmate_node > 0)
   {
     const bool my_king_in_check

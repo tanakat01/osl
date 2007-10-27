@@ -51,7 +51,7 @@ SearchPlayer::SearchPlayer()
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
     stop_flag(0),
-    copy_history_table(false), plan_stop(false)
+    copy_history_table(false), plan_stop(false), root_ignore_moves(0)
 {
 }
 
@@ -62,7 +62,8 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),
-    stop_flag(0), copy_history_table(copy.copy_history_table), plan_stop(false)
+    stop_flag(0), copy_history_table(copy.copy_history_table), plan_stop(false),
+    root_ignore_moves(0)
 {
   if (copy.table_stack_ptr)
     table_stack_ptr.reset(new TableStack(*copy.table_stack_ptr));
@@ -133,7 +134,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   misc::RealTime timer(0);
   time_t t = time(0);
   char ctime_buf[64];
-  if (table_ptr.get() && table_ptr->isVerbose())
+  if (table_ptr.get() && table_ptr->verboseLevel() > 1)
     std::cerr << "setUpTable " << ctime_r(&t, ctime_buf) << std::flush;
   
   // release cherkmate_ptr first
@@ -178,7 +179,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
 
-  if (table_ptr->isVerbose())
+  if (table_ptr->verboseLevel() > 1)
   {
     t = time(0);
     std::cerr << "setup done " << ctime_r(&t, ctime_buf) << std::flush;
