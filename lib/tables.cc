@@ -159,8 +159,6 @@ namespace osl
   const CArray<int, 9> eval::MobilityTable::lance={{
       -10,-7,2,6,18,25,27,24,24
     }};
-
-  rating::StandardFeatureSet Standard_Feature_Set;
 }
 
 
