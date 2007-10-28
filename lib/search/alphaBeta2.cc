@@ -27,7 +27,6 @@
 
 typedef osl::search::RealizationProbability Probabilities_t;
 
-// #define CHECKMATE_COUNT
 #ifdef CHECKMATE_COUNT
 static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
   count_threatmate = 0, quiesce_checkmate=0;
@@ -1490,11 +1489,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   int checkmate_node = 0;
   if (root_ignore_moves == 0) {
-    const int check_limit = ((limit < 500) 
-			     ? 800 
-			     : ((limit < 700) ? 3800 : 4000));
-    const int checkmate_max = std::max((size_t)50000,
-				       checkmate::limitToCheckCount(check_limit));
+    int checkmate_max = 40000*std::max(limit - 300, 0)/100;
+    if (limit >= 1000)
+      checkmate_max = std::min(800000, 120000*(limit - 800)/100);
     checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
 #ifdef CHECKMATE_COUNT
     std::cerr << "limit " << limit << " checkmate " << checkmate_node << "\n";
