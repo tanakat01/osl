@@ -30,8 +30,10 @@ namespace osl
       virtual void load(Record*);
       virtual ~IKisenStream(){};
     };
-    // 「.kif」という拡張子を持つ棋泉形式ファイル
-    // 手のみの情報が入っている
+    /**
+     * 「.kif」という拡張子を持つ棋泉形式ファイル.
+     * 手のみの情報が入っている
+     */
     class KisenFile{
     private:
       std::ifstream ifs;
@@ -44,9 +46,11 @@ namespace osl
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
     };
-    // 「.ipx」という拡張子を持つ棋泉形式ファイル
-    // 対局者に関する情報(「プレイヤー名」，「レーティング」)
-    // が分かっている．
+    /**
+     * 「.ipx」という拡張子を持つ棋泉形式ファイル.
+     * 対局者に関する情報(「プレイヤー名」，「レーティング」)
+     * が分かっている．
+     */
     class KisenIpxFile{
       std::ifstream ifs;
       size_t numberOfGames;
@@ -57,8 +61,10 @@ namespace osl
       const std::string getTitle(size_t index,Player pl);
       unsigned int getRating(size_t index,Player pl);
     };
-    // 「.kpf」という拡張子を持つ棋泉プラス形式ファイル
-    // 手や消費時間の情報が入っている
+    /**
+     * 「.kpf」という拡張子を持つ棋泉プラス形式ファイル.
+     * 手や消費時間の情報が入っている
+     */
     class KisenPlusFile{
     private:
       std::ifstream ifs;
