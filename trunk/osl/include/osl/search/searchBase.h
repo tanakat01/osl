@@ -34,11 +34,9 @@ namespace osl
     protected:
       Recorder& recorder;
       Table *table;		// acquaintance
-      /** 時間が何倍残っていたら次のiteration に進むか */
-      double next_iteration_coefficient;
     public:
       SearchBase(Recorder& r, Table *t) 
-	: recorder(r), table(t), next_iteration_coefficient(4)
+	: recorder(r), table(t)
       {
 	assert(table);
 	assert(winThreshold(BLACK) > eval_t::infty());
@@ -46,9 +44,6 @@ namespace osl
       virtual ~SearchBase() {}
       virtual bool abort(Move) const { return false; }
 
-      void setNextIterationCoefficient(double new_value) {
-	next_iteration_coefficient = new_value;
-      }
       /** 
        * テーブルの指手の正しさを確かめる
        *

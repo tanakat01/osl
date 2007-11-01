@@ -178,13 +178,13 @@ computeBestMoveIteratively(int limit, const int step,
 	  const double current_time_left
 	    = stopSchedule().getTimeLeftInDouble();
 	  if (current_time_left 
-	      < last_iteration_consumed * base_t::next_iteration_coefficient)
+	      < last_iteration_consumed * nextIterationCoefficient())
 	  {
 	    time_over = true;
 	    if (base_t::table->isVerbose())
 	      std::cerr << "time limit " << current_time_left 
 			<< " < " << last_iteration_consumed 
-			<< " (*" << base_t::next_iteration_coefficient << ")\n";
+			<< " (*" << nextIterationCoefficient() << ")\n";
 	  }
 	  if (! time_over)
 	  {

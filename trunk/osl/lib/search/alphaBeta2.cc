@@ -1309,8 +1309,9 @@ computeBestMoveIteratively(int limit, const int step,
       bool time_over = false;
       if (hasSchedule()) {
 	const double current_time_left = stopSchedule().getTimeLeftInDouble();
+	const double coef = nextIterationCoefficient();
 	if (current_time_left 
-	    < last_iteration_consumed * next_iteration_coefficient)
+	    < last_iteration_consumed * coef)
 	  time_over = true;
 	if (! time_over) {
 	  SimpleHashRecord *record
