@@ -162,7 +162,7 @@ namespace osl
     {
       bool attack;
     public:
-      AttackPin(bool a) : Feature(a ? "PinAttack" : "PinDefense") {}
+      AttackPin(bool a) : Feature(a ? "PinAttack" : "PinDefense"), attack(a) {}
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (isMajor(move.ptype()))
