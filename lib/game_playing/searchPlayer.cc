@@ -222,6 +222,8 @@ void osl::game_playing::
 SearchPlayer::setNextIterationCoefficient(double new_value)
 {
   config.next_iteration_coefficient = new_value;
+  if (searcher)
+    searcher->setNextIterationCoefficient(new_value);
 }
 
 void osl::game_playing::

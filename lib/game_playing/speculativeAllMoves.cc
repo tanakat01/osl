@@ -243,6 +243,7 @@ SearchAllMoves::stopOtherThan(Move the_move)
   {
     std::cerr << "match " << record::csa::show(the_move) << "\n";
     assert(player);
+    player->setNextIterationCoefficient(4);
     player->setVerbose(2);
   }
 }

@@ -2,7 +2,6 @@
  */
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/searchPlayer.tcc"
-#include "osl/search/alphaBeta.h"
 #include "osl/search/alphaBeta2.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
