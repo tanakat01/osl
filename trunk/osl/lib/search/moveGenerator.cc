@@ -347,43 +347,6 @@ MoveGenerator::quiesceCapture(const NumEffectState& state, Position to, MoveVect
   }
 }
 
-int osl::search::
-MoveGenerator::see(const NumEffectState& state, Move m)
-{
-  return PieceEval::computeDiffAfterMoveForRP(state, m);
-}
-
-bool osl::search::
-MoveGenerator::king8(const NumEffectState& state, Move m, Position my_king, Position op_king)
-{
-  if (Neighboring8::isNeighboring8(m.to(), my_king)
-      || Neighboring8::isNeighboring8(m.to(), op_king)
-      || (! m.isDrop()
-	  && (Neighboring8::isNeighboring8(m.from(), my_king)
-	      || Neighboring8::isNeighboring8(m.from(), op_king))))
-    return true;
-  if (Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(), my_king)
-      || Neighboring8Direct::hasEffect(state, m.ptypeO(), m.to(), op_king))
-    return true;
-  return false;
-}
-
-int osl::search::
-MoveGenerator::distancePenalty(const NumEffectState& state, Move m, Position my_king, Position op_king)
-{
-  if (king8(state, m, my_king, op_king))
-    return 0;
-  // consider neighboring25?
-  const int x = m.to().x();
-  int y = m.to().y();
-  if (m.ptype() == KNIGHT || m.ptype() == LANCE)
-    y += (m.player() == BLACK ? +2 : -2);
-  else
-    y += (m.player() == BLACK ? +1 : -1);
-  return std::min((abs(my_king.x()-x)+abs(my_king.y()-y)),
-		  (abs(op_king.x()-x)+abs(op_king.y()-y)))*32;
-}
-
 template <osl::Player P>
 void osl::search::
 MoveGenerator::generateAll(const SearchState2& sstate)
