@@ -3,7 +3,7 @@
 #include <cassert>
 
 std::ostream& osl::rating::operator<<(std::ostream& os, RatedMove const& move){
-    return os << move.move() << "+rate " << move.rating();
+  return os << move.move() << "+rate " << move.rating() << " " << move.optimisticRating();
 }
 
 // ;;; Local Variables:
