@@ -133,6 +133,8 @@ Table::Table()
 	  + stand_bonus;
 	if (ptype == KNIGHT || ptype == LANCE)
 	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 0.85);
+	if (ptype == GOLD || ptype == SILVER)
+	  adhoc_adjust(valueOf(king, WHITE, Position::STAND(), ptype), 1.1);
 
 	// хв╬Е
 	for (int attack_x=1; attack_x<=9; ++attack_x)

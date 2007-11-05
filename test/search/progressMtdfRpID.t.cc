@@ -102,7 +102,7 @@ void ProgressMtdfRpIDTest::testProblems3()
   recorder.setLogMargin(100);
   testProblems(recorder, problems1, numProblems1, 1000);
   recorder.setLogMargin(100);
-  testProblems(recorder, problems3, numProblems3, 800);
+  testProblems(recorder, problems3, numProblems3, 1200);
 }
 
 /* ------------------------------------------------------------------------- */

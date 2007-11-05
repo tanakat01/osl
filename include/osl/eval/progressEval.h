@@ -121,8 +121,9 @@ namespace osl
 	}
 	else{
 	  cache=composeValue(opening_eval.value(), endgame_eval.value(), 
-			     progress16(), current_progress.progress16(BLACK),
-			     current_progress.progress16(WHITE),
+			     progress16(),
+			     current_progress.progress16bonus(BLACK),
+			     current_progress.progress16bonus(WHITE),
 			     defense_effect.progress16(BLACK),
 			     defense_effect.progress16(WHITE),
 			     minor_piece_bonus.value(progress16()),
@@ -188,8 +189,8 @@ namespace osl
       int attackDefenseBonus() const
       {
 	return progress16().value()
-	  * attackDefenseBonusT16(current_progress.progress16(BLACK),
-				  current_progress.progress16(WHITE),
+	  * attackDefenseBonusT16(current_progress.progress16bonus(BLACK),
+				  current_progress.progress16bonus(WHITE),
 				  defense_effect.progress16(BLACK),
 				  defense_effect.progress16(WHITE))
 	  / 16;

@@ -160,12 +160,14 @@ void EndgameAttackKingTest::testStand() {
   const int black_attack
     = AttackKing::valueOf(white_king, newPtypeO(BLACK,GOLD), 
 			  Position::STAND());
-  CPPUNIT_ASSERT_EQUAL(Ptype_Eval_Table.value(GOLD), black_attack);
+  CPPUNIT_ASSERT_EQUAL(static_cast<int>(Ptype_Eval_Table.value(GOLD) * 1.1),
+		       black_attack);
 
   const int white_attack
     = AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), 
 			  Position::STAND());
-  CPPUNIT_ASSERT_EQUAL(-Ptype_Eval_Table.value(GOLD), white_attack);
+  CPPUNIT_ASSERT_EQUAL(static_cast<int>(-Ptype_Eval_Table.value(GOLD) * 1.1),
+		       white_attack);
 }
 
 

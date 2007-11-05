@@ -31,6 +31,9 @@ namespace osl
 				 Position king);
       static int makeProgressArea(Player attack, const NumEffectState& state,
 				  Position king);
+      static int makeProgressAreaBonus(Player attack,
+				       const NumEffectState& state,
+				       Position king);
     public:
       static int makeProgressStand(Player attack, const NumEffectState& state);
       /**
@@ -68,12 +71,14 @@ namespace osl
 	return Progress16(std::min(rank, 15));
       }
     private:
-      CArray<int,2> progresses, stand_progresses;
+      CArray<int,2> progresses, progress_bonuses, stand_progresses;
     public:
       explicit Effect5x3(const NumEffectState& state) 
       {
 	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
 	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
+	progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus(WHITE, state, state.getKingPosition<BLACK>());
+	progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus(BLACK, state, state.getKingPosition<WHITE>());
 	stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
 	stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
       }
@@ -86,6 +91,11 @@ namespace osl
       const Progress16 progress16(Player p) const
       {
 	return progress16each(progress(p));
+      }
+      const Progress16 progress16bonus(Player p) const
+      {
+	return progress16each(progress_bonuses[playerToIndex(p)] +
+			      stand_progresses[playerToIndex(p)]);
       }
       // 必要なもの
       Effect5x3 expect(const NumEffectState& state, Move move) const;
