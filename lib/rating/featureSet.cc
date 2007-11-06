@@ -19,6 +19,7 @@
 
 osl::rating::
 FeatureSet::FeatureSet()
+  : capture_group(-1), checkmate_if_capture_group(-1)
 {
 }
 
@@ -43,6 +44,7 @@ FeatureSet::makeRange(size_t group) const
 void osl::rating::
 FeatureSet::addFinished()
 {
+  assert(normal_groups.size() == groups.size());
   weights.resize(features.size(), 1.0);
   weightslog10.resize(features.size(), 1);
   assert(weights.size() == features.size());
@@ -54,17 +56,39 @@ FeatureSet::addFinished()
 void osl::rating::
 FeatureSet::add(Feature *f)
 {
-  features.push_back(f);
-  groups.push_back(new Group(f));
+  add(new Group(f));
 }
 
 void osl::rating::
-FeatureSet::add(Group *g)
+FeatureSet::addCommon(Group *g)
 {
   for (size_t i=0; i<g->size(); ++i) {
     features.push_back(&(*g)[i]);
   }
   groups.push_back(g);
+}
+
+void osl::rating::
+FeatureSet::add(Group *g)
+{
+  normal_groups.push_back(true);
+  addCommon(g);
+}
+
+void osl::rating::
+FeatureSet::add(CaptureGroup *g)
+{
+  capture_group = normal_groups.size();
+  normal_groups.push_back(false);
+  addCommon(g);
+}
+
+void osl::rating::
+FeatureSet::add(CheckmateIfCapture *f)
+{
+  checkmate_if_capture_group = normal_groups.size();
+  normal_groups.push_back(false);  
+  addCommon(new Group(f));
 }
 
 bool osl::rating::
@@ -97,18 +121,21 @@ FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
   MoveVector moves;
   LegalMoves::generate(state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
-    out.push_back(RatedMove(moves[i], makeRate(state, env, moves[i])));
+    out.push_back(makeRate(state, env, moves[i]));
   }
   out.sort();
 }
 
-static const osl::CArray<int, 10> order_to_logprob = {{
+// width 4, [0,80]
+static const osl::CArray<int, 20> order_to_depth = {{
   // 211, 256, 313, 335, 360, 375, 386, 403, 408, 449,
-  200, 250, 300, 340, 360, 380, 390, 400, 410, 450
+  200, 250, 300, 340, 360, 380, 390, 400, 410, 420,
+  420, 450, 450, 450, 450, 450, 450, 450, 460, 460, 
 }};
-static const osl::CArray<int, 10> order_to_logprob_limit = {{
+static const osl::CArray<int, 20> order_to_width = {{
   // 273, 435, 561, 638, 712, 769, 819, 862, 883,1063,
-  270, 440, 550, 640, 710, 770, 820, 860, 880, 1060,
+  270, 440, 550, 640, 710, 770, 820, 860, 880, 910,
+  915, 940,1000,1000,1015,1060,1060,1060,1100,1200,
 }};
 
 const int sc_width = 100, sc_length = 12, sc_start = -500;
@@ -143,11 +170,11 @@ static const osl::CArray<int, sc_length> relative_score_to_logprob_limit = {{
 
 inline int make_prob(int score, int order, int limit, int highest) 
 {
+  const int order_index = std::min((int)order/4, 19);
   int result = limit+1;
-  const int order_index = std::min((int)order/4, 9);
-  if (order_to_logprob_limit[order_index] <= limit) {
-    result = (order == 0) ? 100 : order_to_logprob[order_index];
-  }
+  if (order_to_width[order_index] <= limit) {
+    result = (order == 0) ? 100 : order_to_depth[order_index];
+  }  
   score = std::max(sc_start, score);
   const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
   if (score_to_logprob_limit[score_index] <= limit) {
@@ -161,6 +188,7 @@ inline int make_prob(int score, int order, int limit, int highest)
   }
   return result;
 }
+
 
 void osl::rating::
 FeatureSet::generateLogProb(const NumEffectState& state, const RatingEnv& env,
@@ -193,39 +221,61 @@ static const osl::CArray<int, 10> score_to_logprob_kingescape = {{
 int osl::rating::
 FeatureSet::logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move move) const
 {
-  const int score = makeRate(state, env, move);
+  const int score = makeRate(state, env, move).rating();
   return score_to_logprob_takeback[std::max(min_score, std::min(max_score, score))/100];
 }
 int osl::rating::
 FeatureSet::logProbSeePlus(const NumEffectState& state, const RatingEnv& env,
 			   Move move) const
 {
-  const int score = makeRate(state, env, move);
+  const int score = makeRate(state, env, move).rating();
   return score_to_logprob_seeplus[std::max(min_score, std::min(max_score, score))/100];
 }
 int osl::rating::
 FeatureSet::logProbKingEscape(const NumEffectState& state, const RatingEnv& env,
 			      Move move) const
 {
-  const int score = makeRate(state, env, move);
+  const int score = makeRate(state, env, move).rating();
   const int prob = score_to_logprob_kingescape[std::max(min_score, std::min(max_score, score))/100];
   assert(prob > 0);
   return prob;
 }
 
 int osl::rating::
+FeatureSet::rating(const NumEffectState& state, 
+		   const RatingEnv& env, Move move, size_t group_id) const
+{
+  int found = groups[group_id].findMatch(state, move, env);
+  if (found < 0)
+    return 0;
+  found += ranges[group_id].first;
+  return weightslog10[found];
+}
+
+const osl::rating::RatedMove osl::rating::
 FeatureSet::makeRate(const NumEffectState& state, 
 		     const RatingEnv& env, Move move) const
 {
   int sum = 0;
   for (size_t j=0; j<groups.size(); ++j) {
-    int found = groups[j].findMatch(state, move, env);
-    if (found < 0)
+    if (! normal_groups[j])
       continue;
-    found += ranges[j].first;
-    sum += weightslog10[found];
+    sum += rating(state, env, move, j);
   }
-  return sum;
+  int capture = 0;
+  if (capture_group >= 0)
+    capture = rating(state, env, move, capture_group);
+  int checkmate_if_capture = 0;
+  if (checkmate_if_capture_group >= 0)
+    checkmate_if_capture = rating(state, env, move, checkmate_if_capture_group);
+  sum += checkmate_if_capture;
+
+  if (checkmate_if_capture > 0)
+    capture = std::max(0, capture);
+  const int optimistic = sum + std::max(0, capture);
+  sum += capture;
+  
+  return RatedMove(move, sum, optimistic);
 }
 
 const std::string osl::rating::

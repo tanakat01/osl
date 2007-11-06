@@ -281,6 +281,46 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   moves.sortByProbability();
 }
 
+namespace osl
+{
+  template <Player P>
+  static void makeCapture(const NumEffectState& state, int first, int last,
+			  MoveVector& out)
+  {
+    move_action::Store store(out);
+    for (int i = first; i < last; i++) {
+      const Piece p = state.getPieceOf(i);
+      if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
+	move_generator::Capture<P>::generate(state, p.position(), store);
+    }
+  }
+}
+
+template <osl::Player P>
+bool osl::search::
+MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, const MoveVector& src)
+{
+  bool added = false;  
+  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
+    const Move m = *p;
+    if (ShouldPromoteCut::canIgnoreMove<P>(m))
+      continue;
+#ifdef SAFE_MOVE_ONLY
+    if (! m.isDrop() && m.ptype() != KING
+	&& env.my_pin.test(state.getPieceOnBoard(m.from()).number())) {
+      if (move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
+	continue;
+    }
+#endif
+    const int prob = feature_set().logProbTakeBack(state, env, *p);
+    if (prob <= 200 && marker.registerIfNew(state, *p)) {
+      added = true;
+      moves.push_back(MoveLogProb(*p, prob));
+    }
+  }
+  return added;
+}
+
 template <osl::Player P>
 void osl::search::
 MoveGenerator::generateCapture(const SearchState2& sstate)
@@ -289,37 +329,12 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
 
   const NumEffectState& state = sstate.state();
   MoveVector src;
-  Store store(src);
-
-#ifdef SAFE_MOVE_ONLY
-  const PieceMask& my_pins = env.my_pin;
-#endif
-  for (int i = PtypeTraits<SILVER>::indexMin; // SILVER, BISHOP, ROOK
-       i < PtypeTraits<ROOK>::indexLimit; i++) {
-    const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-      move_generator::Capture<P>::generate(state, p.position(), store);
-  }
-  for (int i = PtypeTraits<GOLD>::indexMin;
-       i < PtypeTraits<GOLD>::indexLimit; i++) {
-    const Piece p = state.getPieceOf(i);
-    if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-      move_generator::Capture<P>::generate(state, p.position(), store);
-  }
-  for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
-      continue;
-#ifdef SAFE_MOVE_ONLY
-    if (! p->isDrop() && p->ptype() != KING
-	&& my_pins.test(state.getPieceOnBoard(p->from()).number())) {
-      if (move_classifier::KingOpenMove<P>::isMember(state, p->ptype(), p->from(), p->to()))
-	continue;
-    }
-#endif
-    const int prob = feature_set().logProbTakeBack(state, env, *p);
-    if (prob <= 200 && marker.registerIfNew(state, *p))
-      moves.push_back(MoveLogProb(*p, prob));
-  }
+  // lance, bishop, rook
+  makeCapture<P>(state, PtypeTraits<LANCE>::indexMin, PtypeTraits<ROOK>::indexLimit,
+		 src);		
+  // knight, silver, gold
+  makeCapture<P>(state, PtypeTraits<KNIGHT>::indexMin, PtypeTraits<GOLD>::indexLimit, src);
+  addCapture<P>(state, env, src);
 }
 
 template <osl::Player P>

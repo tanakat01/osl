@@ -149,6 +149,8 @@ namespace osl
       void generateAllExp(const SearchState2& state);
       template <Player P>
       void generateAll(const SearchState2& state);
+      template <Player P>
+      bool addCapture(const NumEffectState&, const RatingEnv&, const MoveVector&);
     };
   }
 }
