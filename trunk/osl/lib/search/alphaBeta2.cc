@@ -217,7 +217,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // hash の手がない場合のiid
   if (in_pv 
       && (! record->bestMove().getMove().isNormal())) {
-    for (int limit = curLimit(); limit > consumption+200;
+    for (int limit = curLimit() - 200+1; limit > consumption+200;
 	 limit -= 200) {
       searchAllMoves<Turn>(moved.getMove(), limit, 
 			   record, w);
@@ -1506,7 +1506,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     {
       // 相手から王手がかかっている
       recorder.gotoCheckmateSearch(state(), checkmate_node);
-      const bool lose = isLosingState<P>(checkmate_node/4);
+      const bool lose = isLosingState<P>(checkmate_node/8);
       recorder.backFromCheckmateSearch();
       if (lose)
       {

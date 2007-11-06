@@ -7,8 +7,10 @@
 #include "osl/rating/ratedMoveVector.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveVector.h"
 #include "osl/stl/vector.h"
 #include <boost/ptr_container/ptr_vector.hpp>
+#include <boost/noncopyable.hpp>
 #include <string>
 #include <iosfwd>
 
@@ -19,13 +21,19 @@ namespace osl
     class Group;
     class Feature;
     class RatingEnv;
-    class FeatureSet
+    class CheckmateIfCapture;
+    class CaptureGroup;
+    class FeatureSet : boost::noncopyable
     {
+      // range は Groupのメンバーにした方が綺麗な気も
       boost::ptr_vector<Group> groups;
       vector<Feature*> features;	// acquaintance
       vector<range_t> ranges;
       vector<double> weights;
       vector<int> weightslog10;
+      /** makeRateで特別扱いのgroup */
+      int capture_group, checkmate_if_capture_group;
+      vector<char> normal_groups;
     public:
       FeatureSet();
       virtual ~FeatureSet();
@@ -38,8 +46,8 @@ namespace osl
       const double& weight(size_t feature_id) const { return weights[feature_id]; }
       size_t groupSize() const { return groups.size(); }
       size_t featureSize() const { return features.size(); }
-      int makeRate(const NumEffectState& state, 
-		   const RatingEnv& env, Move move) const;
+      const RatedMove makeRate(const NumEffectState& state, 
+			       const RatingEnv& env, Move move) const;
       const std::string annotate(const NumEffectState& state, 
 				 const RatingEnv& env, Move move) const;
       void generateRating(const NumEffectState& state, const RatingEnv& env,
@@ -49,14 +57,20 @@ namespace osl
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
+
       void showGroup(std::ostream&, size_t group_id) const;
       void save(const std::string& output_directory, size_t group_id) const;
     protected:
       void add(Feature *f);
       void add(Group *g);
+      void add(CaptureGroup *g);
+      void add(CheckmateIfCapture *f);
+      void addCommon(Group *g);
       void addFinished();
     private:
       const range_t makeRange(size_t group) const;
+      int rating(const NumEffectState& state, 
+		 const RatingEnv& env, Move move, size_t group_id) const;
     };
     
     class StandardFeatureSet : public FeatureSet
