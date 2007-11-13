@@ -1490,9 +1490,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   int checkmate_node = 0;
   if (root_ignore_moves == 0) {
-    int checkmate_max = 40000*std::max(limit - 300, 0)/100;
+    int checkmate_max = 30000*std::max(limit - 300, 0)/100;
     if (limit >= 1000)
-      checkmate_max = std::min(800000, 120000*(limit - 800)/100);
+      checkmate_max = std::min(400000, 60000*(limit - 800)/100);
     checkmate_node = record->qrecord.checkmateNodesLeft(checkmate_max);
 #ifdef CHECKMATE_COUNT
     std::cerr << "limit " << limit << " checkmate " << checkmate_node << "\n";
