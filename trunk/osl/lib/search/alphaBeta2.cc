@@ -1322,7 +1322,7 @@ computeBestMoveIteratively(int limit, const int step,
 	}
       }
       const bool checkmate_over = recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
-      bool node_limit_over = (recorder.nodeCount() *8 > node_limit)
+      bool node_limit_over = (recorder.nodeCount() *4 > node_limit)
 	|| checkmate_over;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,

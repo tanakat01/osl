@@ -25,8 +25,8 @@
 
 osl::game_playing::SearchPlayer::
 Config::Config()
-  : limit(1200), node_limit(200000), table_size(10000),
-    table_record_limit(-5), initial_limit(600), deepening_step(200),
+  : limit(1200), node_limit(800000), table_size(10000),
+    table_record_limit(0), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(0), next_iteration_coefficient(4)
 {
