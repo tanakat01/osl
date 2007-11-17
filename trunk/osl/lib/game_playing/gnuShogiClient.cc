@@ -8,6 +8,7 @@
 #include "osl/record/psn.h"
 #include "osl/sennichite.h"
 #include <iostream>
+#include <sstream>
 
 osl::game_playing::
 GnuShogiClient::GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
@@ -15,7 +16,6 @@ GnuShogiClient::GnuShogiClient(ComputerPlayer *black, ComputerPlayer *white,
 			       std::istream& is, std::ostream& os)
   : CuiClient(black, white, l, is, os)
 {
-  setComputerPlayer(WHITE, true);
 }
 
 osl::game_playing::
@@ -30,8 +30,7 @@ GnuShogiClient::readAndProcessCommand()
   std::string line;
   std::getline(is, line);
   const long op_think_time = timer.read();
-  if (! is)
-  {
+  if (! is) {
     logger->inputError("(stream not available)");
     throw EndGame();
   }
@@ -49,14 +48,33 @@ GnuShogiClient::readAndProcessCommand()
     logger->breakGame();
     return;
   }
-  if ((line == "black"))
-  {
+  if (line == "black") {
     setComputerPlayer(BLACK, true);
+    setComputerPlayer(WHITE, false);
     return;
   }
-  if ((line == "white"))
-  {
+  if (line == "white") {
+    setComputerPlayer(BLACK, false);
     setComputerPlayer(WHITE, true);
+    return;
+  }
+  if (line == "go") {
+    const Player turn = state->state().getTurn();
+    setComputerPlayer(turn, true);
+    setComputerPlayer(alt(turn), false);
+    return;
+  }
+  if (line == "new" || line == "beep" || line == "random")
+    return; // XXX
+  if (line.find("time") == 0 || line.find("otime") == 0) {
+    if (line.find("time") == 0) {
+      std::istringstream ss(line);
+      std::string dummy;
+      int time;
+      ss >> dummy >> time;
+      setTimeLeft(time/100, time/100);
+    }
+    std::cerr << line << "\n";
     return;
   }
   
@@ -89,7 +107,7 @@ GnuShogiClient::readAndProcessCommand()
     return;
   }
 ignore:
-  std::cerr << "ignored line " << line << "\n";
+  std::cerr << line << "\n";
   std::string comment = "ignored line " + line;
   logger->writeComment(comment.c_str());
 }
@@ -113,7 +131,7 @@ GnuShogiClient::processComputerMove(const MoveWithComment& selected,
 
   const int ply = state->ply();
   os << ply << ". ... " << record::psn::show(best_move)
-     << "  " << time_keeper.timeLeft(turn) - my_think_time
+     << "  " << (time_keeper.timeLeft(turn) - my_think_time)*100
      << std::endl << std::flush;
 
   const Sennichite result = pushMove(selected, my_think_time);
