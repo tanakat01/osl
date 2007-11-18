@@ -58,7 +58,7 @@ GnuShogiClient::readAndProcessCommand()
     setComputerPlayer(WHITE, true);
     return;
   }
-  if (line == "go") {
+  if (line == "go" && ! isComputer(BLACK)) {
     const Player turn = state->state().getTurn();
     setComputerPlayer(turn, true);
     setComputerPlayer(alt(turn), false);
