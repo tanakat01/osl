@@ -480,7 +480,7 @@ AlphaBeta2Tree::nextMove()
     assert(record->is_king_in_check == EffectUtil::isKingInCheck(P, state()));
     move_type[curDepth()] = ALL;
     if (tryPass(record, P)) {
-      const int pass_consumption = (curLimit() >= 600) ? 300 : 200;
+      const int pass_consumption = (curLimit() >= 800) ? 300 : 200;
       return MoveLogProb(Move::PASS(P), pass_consumption);
     }
     // TODO: pass の後の最善手
