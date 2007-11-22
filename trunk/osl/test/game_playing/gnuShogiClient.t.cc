@@ -32,8 +32,9 @@ public:
     std::ostringstream os;
 
     GnuShogiClient client(0, &white, logger, is, os);
+    client.setComputerPlayer(WHITE, true);
     client.run();
-    CPPUNIT_ASSERT_EQUAL(std::string("1. ... 3c3d  1499\n"), os.str());
+    CPPUNIT_ASSERT_EQUAL(std::string("1. ... 3c3d  149900\n"), os.str());
   }
 };
 
