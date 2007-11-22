@@ -16,6 +16,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
 {
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
+  attack_rooks = calculateAttackRooks(state);
   assert(initialized());
 }
 
@@ -96,6 +97,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   minor_piece_bonus.update(new_state, last_move);
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
+  attack_rooks = calculateAttackRooks(new_state);
   invalidateCache();
 }
 
@@ -130,6 +132,26 @@ ProgressEval::calculatePinBonus(const NumEffectState& state)
   return bonus;
 }
 
+int osl::eval::
+ProgressEval::calculateAttackRooks(const NumEffectState& state)
+{
+  int rooks = 0;
+  for(int i = PtypeTraits<ROOK>::indexMin;
+      i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    const Piece rook = state.getPieceOf(i);
+    if (rook.isOnBoard() && rook.position().canPromote(rook.owner()) &&
+	state.getKingPiece(alt(rook.owner())).position().canPromote(rook.owner()))
+    {
+      if (rook.owner() == BLACK)
+	++rooks;
+      else
+	--rooks;
+    }
+  }
+  return rooks;
+}
+
 void osl::eval::
 ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)
@@ -148,7 +170,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0, 0);
   }
 }
 
