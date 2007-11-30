@@ -16,6 +16,7 @@ class KisenTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testConsistent );
   CPPUNIT_TEST( testGetPlayer );
   CPPUNIT_TEST( testGetRating );
+  CPPUNIT_TEST( testResult );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -27,6 +28,7 @@ class KisenTest : public CppUnit::TestFixture
   void testConsistent();
   void testGetPlayer();
   void testGetRating();
+  void testResult();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION( KisenTest );
@@ -79,6 +81,24 @@ void KisenTest::testGetRating(){
   KisenIpxFile kisenIpxFile(ipxFilename);
   CPPUNIT_ASSERT_EQUAL(2149u,kisenIpxFile.getRating(6,BLACK));
   CPPUNIT_ASSERT_EQUAL(2165u,kisenIpxFile.getRating(6,WHITE));
+}
+
+void KisenTest::testResult(){
+  KisenIpxFile kisenIpxFile(ipxFilename);
+  KisenFile kisenFile(filename);
+  extern bool isShortTest;
+  const size_t count=isShortTest ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
+  for(size_t i=0;i<count;i++){
+    if(i==553 || i==1683 || i==2187 || i==2545 || i==2803 || i==4432 || i==4641) continue; // ²¦¼êÊüÃÖ
+    moves = kisenFile.getMoves(i);  
+    unsigned int result=kisenIpxFile.getResult(i);
+    if(result==KisenIpxFile::BLACK_WIN || result==KisenIpxFile::BLACK_WIN_256){
+      CPPUNIT_ASSERT((moves.size()%2)==1);
+    }
+    else if(result==KisenIpxFile::WHITE_WIN || result==KisenIpxFile::WHITE_WIN_256){
+      CPPUNIT_ASSERT((moves.size()%2)==0);
+    }
+  }
 }
 
 

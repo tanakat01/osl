@@ -140,6 +140,14 @@ namespace record
     if(pl==WHITE)startIndex=0326;
     return cbuf[startIndex]+256*cbuf[startIndex+1];
   }
+  unsigned int KisenIpxFile::getResult(size_t index)
+  {
+    assert(index<size());
+    ifs.seekg(index*256,std::ios::beg);
+    CArray<unsigned char, 256> cbuf;
+    ifs.read(reinterpret_cast<char *>(&cbuf[0]),256);
+    return cbuf[64+48+6];
+  }
   const std::string KisenIpxFile::getTitle(size_t index,Player pl)
   {
     assert(index<size());

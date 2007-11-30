@@ -55,11 +55,23 @@ namespace osl
       std::ifstream ifs;
       size_t numberOfGames;
     public:
+      enum{
+	BY_PARITY=0,
+	BLACK_WIN=1,
+	WHITE_WIN=2,
+	SENNNICHITE=3,
+	JISHOGI=4,
+	BLACK_WIN_256=5,
+	WHITE_WIN_256=6,
+	SENNNICHITE_256=7,
+	JISHOGI_256=8,
+      };
       explicit KisenIpxFile(std::string const& fileName);
       size_t size() const{ return numberOfGames; }
       const std::string getPlayer(size_t index,Player pl);
       const std::string getTitle(size_t index,Player pl);
       unsigned int getRating(size_t index,Player pl);
+      unsigned int getResult(size_t index);
     };
     /**
      * 「.kpf」という拡張子を持つ棋泉プラス形式ファイル.
