@@ -23,15 +23,32 @@ namespace osl
     class Color
     {
     public:
-      Color() : valid(false) {}
-      Color(const std::string& value, const bool valid=true)
-        : value(value), valid(valid) {}
+      Color() : name(""), valid(false) {}
+      Color(const std::string& value, const std::string& name, const bool valid=true)
+        : value(value), name(name), valid(valid) {}
       ~Color() {}
     private:
       std::string value;    
+      std::string name;
       bool valid;
     public:
       bool isValid() const {return valid;}
+      const std::string& getName() const {return name;}
+      bool operator==(const Color& rhs) const
+      {
+        return (this->valid == rhs.valid) &&
+               (this->value == rhs.value); 
+      }
+      bool operator!=(const Color& rhs) const
+      {
+        return !(*this == rhs);
+               
+      }
+
+      /**
+       * 文字列に対応するColor objectを返す
+       */
+      static const Color colorFor(const std::string& str);
 
       /** 色指定しない（デフォルトのまま）ことを示す特別なオブジェクト */
       static const Color NONE;
@@ -54,6 +71,7 @@ namespace osl
    
       friend std::ostream& operator<<(std::ostream& os, const Color& c);
     };
+
 
     /**
      * shellの文字出力にて、色を変える。
