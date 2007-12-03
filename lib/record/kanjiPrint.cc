@@ -2,30 +2,68 @@
 #include "osl/ptype.h"
 #include "osl/pieceStand.h"
 #include "osl/move.h"
+#include "osl/misc/carray.h"
 #include <iostream>
 #include <string>
+#include <algorithm>
+#include <cctype>
 
-const osl::record::Color osl::record::Color::NONE        ("", false);
-const osl::record::Color osl::record::Color::Black       ("0;30");
-const osl::record::Color osl::record::Color::Red         ("0;31");
-const osl::record::Color osl::record::Color::Green       ("0;32");
-const osl::record::Color osl::record::Color::Brown       ("0;33");
-const osl::record::Color osl::record::Color::Blue        ("0;34");
-const osl::record::Color osl::record::Color::Purple      ("0;35");
-const osl::record::Color osl::record::Color::Cyan        ("0;36");
-const osl::record::Color osl::record::Color::LightGray   ("0;37");
-const osl::record::Color osl::record::Color::DarkGray    ("1;30");
-const osl::record::Color osl::record::Color::LightRed    ("1;31");
-const osl::record::Color osl::record::Color::LightGreen  ("1;32");
-const osl::record::Color osl::record::Color::Yellow      ("1;33");
-const osl::record::Color osl::record::Color::LightBlue   ("1;34");
-const osl::record::Color osl::record::Color::LightPurple ("1;35");
-const osl::record::Color osl::record::Color::LightCyan   ("1;36");
-const osl::record::Color osl::record::Color::White       ("1;37");
+bool caseInsentiveCharCompare(char a, char b)
+{
+  return toupper(a) == toupper(b);
+}
+
+bool caseInsentiveCompare(const std::string& s1, const std::string& s2)
+{
+  return s1.size() == s2.size() &&
+         equal(s1.begin(), s1.end(), s2.begin(), caseInsentiveCharCompare);
+}
+
+const osl::record::Color osl::record::Color::NONE        ("", "NONE", false);
+const osl::record::Color osl::record::Color::Black       ("0;30", "BLACK");
+const osl::record::Color osl::record::Color::Red         ("0;31", "RED");
+const osl::record::Color osl::record::Color::Green       ("0;32", "GREEN");
+const osl::record::Color osl::record::Color::Brown       ("0;33", "BROWN");
+const osl::record::Color osl::record::Color::Blue        ("0;34", "BLUE");
+const osl::record::Color osl::record::Color::Purple      ("0;35", "PURPLE");
+const osl::record::Color osl::record::Color::Cyan        ("0;36", "CYAN");
+const osl::record::Color osl::record::Color::LightGray   ("0;37", "LIGHTGRAY");
+const osl::record::Color osl::record::Color::DarkGray    ("1;30", "DARKGRAY");
+const osl::record::Color osl::record::Color::LightRed    ("1;31", "LIGHTRED");
+const osl::record::Color osl::record::Color::LightGreen  ("1;32", "LIGHTGREEN");
+const osl::record::Color osl::record::Color::Yellow      ("1;33", "YELLOW");
+const osl::record::Color osl::record::Color::LightBlue   ("1;34", "LIGHTBLUE");
+const osl::record::Color osl::record::Color::LightPurple ("1;35", "LIGHTPURPLE");
+const osl::record::Color osl::record::Color::LightCyan   ("1;36", "LIGHTCYAN");
+const osl::record::Color osl::record::Color::White       ("1;37", "WHITE");
+
+const osl::record::Color osl::record::
+Color::colorFor(const std::string& str)
+{
+  static const CArray<const osl::record::Color,17> colors = {{
+    osl::record::Color::NONE,
+    osl::record::Color::Black, osl::record::Color::Red, 
+    osl::record::Color::Green, osl::record::Color::Brown, 
+    osl::record::Color::Blue, osl::record::Color::Purple, 
+    osl::record::Color::Cyan, osl::record::Color::LightGray, 
+    osl::record::Color::DarkGray, osl::record::Color::LightRed,
+    osl::record::Color::LightGreen, osl::record::Color::Yellow, 
+    osl::record::Color::LightBlue, osl::record::Color::LightPurple, 
+    osl::record::Color::LightCyan, osl::record::Color::White}};
+
+  for (size_t i=0; i<colors.size(); i++)
+  {
+    const osl::record::Color& c = colors[i];
+    if (caseInsentiveCompare(str, c.getName()))
+      return c;
+  }
+  return osl::record::Color::NONE;
+}
 
 osl::record::Characters::~Characters()
 {
 }
+
 const osl::misc::CArray<std::string,32> osl::record::Characters::stand = 
   {{// WHITE
     "¡¦", "+E",

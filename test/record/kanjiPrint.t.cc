@@ -12,11 +12,13 @@ class KanjiPrintTest : public CppUnit::TestFixture {
   CPPUNIT_TEST(testShow);
   CPPUNIT_TEST(testShowVKanji);
   CPPUNIT_TEST(testShowVKanjiColor);
+  CPPUNIT_TEST(testColor);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testShow();
   void testShowVKanji();
   void testShowVKanjiColor();
+  void testColor();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(KanjiPrintTest);
@@ -100,6 +102,29 @@ void KanjiPrintTest::testShowVKanjiColor(){
   SimpleState state1(HIRATE);
   if (! isShortTest)
     printer.print(state1);
+}
+
+void KanjiPrintTest::testColor(){
+    CPPUNIT_ASSERT_EQUAL(Color::NONE, Color::colorFor("None"));
+    CPPUNIT_ASSERT_EQUAL(Color::Black, Color::colorFor("Black"));
+    CPPUNIT_ASSERT_EQUAL(Color::Red, Color::colorFor("Red"));
+    CPPUNIT_ASSERT_EQUAL(Color::Green, Color::colorFor("Green"));
+    CPPUNIT_ASSERT_EQUAL(Color::Brown, Color::colorFor("Brown"));
+    CPPUNIT_ASSERT_EQUAL(Color::Blue, Color::colorFor("Blue"));
+    CPPUNIT_ASSERT_EQUAL(Color::Purple, Color::colorFor("Purple"));
+    CPPUNIT_ASSERT_EQUAL(Color::Cyan, Color::colorFor("Cyan"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightGray, Color::colorFor("LightGray"));
+    CPPUNIT_ASSERT_EQUAL(Color::DarkGray, Color::colorFor("DarkGray"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightRed, Color::colorFor("LightRed"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightGreen, Color::colorFor("LightGreen"));
+    CPPUNIT_ASSERT_EQUAL(Color::Yellow, Color::colorFor("Yellow"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightBlue, Color::colorFor("LIghtBlue"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightPurple, Color::colorFor("LightPurple"));
+    CPPUNIT_ASSERT_EQUAL(Color::LightCyan, Color::colorFor("LightCyan"));
+    CPPUNIT_ASSERT_EQUAL(Color::White, Color::colorFor("White"));
+
+    CPPUNIT_ASSERT_EQUAL(Color::Blue, Color::colorFor("BLUE"));
+    CPPUNIT_ASSERT_EQUAL(Color::Blue, Color::colorFor("blue"));
 }
 
 // ;;; Local Variables:
