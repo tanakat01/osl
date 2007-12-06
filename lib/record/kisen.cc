@@ -97,6 +97,8 @@ namespace record
 	turnCount++, turn=alt(turn)){
       if(turnCount==KisenFile::maxMoves || cbuf[  turnCount *2 ] == 0 || cbuf[ turnCount * 2 + 1 ] == 0 ){ break; }
       int c0=cbuf[turnCount*2], c1=cbuf[turnCount*2+1];
+      if (moves.empty() && c0 == 0xff && c1 == 0xff) // komaochi
+	break;
       const Move move=KisenUtils::convertMove(state,c0,c1);
       if (move.isInvalid())
 	break;
