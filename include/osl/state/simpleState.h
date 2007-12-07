@@ -245,7 +245,10 @@ namespace osl
        */
       bool isAlmostValidMove(Move move,bool showError=true) const;
       /**
-       * 合法手かどうかを厳密に検査する．isAlmostValidMove の検査を含む．
+       * 合法手かどうかを検査する．
+       * isValidMoveByRule, isAlmostValidMove をおこなう．
+       * 玉の素抜きや王手を防いでいるか，
+       * 千日手，打歩詰かどうかは検査しない．
        */
       bool isValidMove(Move move,bool showError=true) const;
 
