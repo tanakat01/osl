@@ -20,7 +20,7 @@ namespace osl
       PtypeO charToPtypeO(char);
 
       const std::string show(Move);
-      /** $BHWLL$r<hF@(B */
+      /** È×ÌÌ¤ò¼èÆÀ */
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
       void parse(const std::string& line, state::SimpleState&);

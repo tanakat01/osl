@@ -30,7 +30,7 @@ namespace osl
 		& DirectionTraits<DirectionTraits<DIR>::longDir>::mask);
       }
     public:
-      /** remove $B$,A4$FF0$/$H(B defense$B$N6L$K96$aJ}$N8z$-$,H/@8$9$k$+!#(B*/
+      /** remove ¤¬Á´¤ÆÆ°¤¯¤È defense¤Î¶Ì¤Ë¹¶¤áÊý¤Î¸ú¤­¤¬È¯À¸¤¹¤ë¤«¡£*/
       static bool find(const NumEffectState& state, Player defense, const PieceMask& remove);
       static bool find(const NumEffectState& state, Player defense, Position target)
       {

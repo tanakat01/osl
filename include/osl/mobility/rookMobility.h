@@ -9,17 +9,17 @@ namespace osl
   namespace mobility
   {
     /**
-     * $BHW>e$NHt<V$*$h$SN5$NF0$1$k%^%9(B
+     * È×¾å¤ÎÈô¼Ö¤ª¤è¤ÓÎµ¤ÎÆ°¤±¤ë¥Þ¥¹
      */
     struct RookMobility
     {
     public:
       /**
-       * $B=DJ}8~!$(B
-       * P : $B6p(Bp$B$N;}$A<g(B
-       * countAll : $BMx$-$K4X78$J$/F0$1$k%^%9(B
-       * countSafe : $BAj<j$NMx$-$,$J$$F0$1$k%^%9(B
-       * $BN>J}$r5a$a$k(B
+       * ½ÄÊý¸þ¡¤
+       * P : ¶ðp¤Î»ý¤Á¼ç
+       * countAll : Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹
+       * countSafe : Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹
+       * Î¾Êý¤òµá¤á¤ë
        */
       template<Player P>
       static void countVerticalBoth(const NumEffectState& state,Piece p,int& countAll,int& countSafe){
@@ -37,7 +37,7 @@ namespace osl
 	  countVerticalBoth<WHITE>(state,p,countAll,countSafe);
       }
       /**
-       * $B=DJ}8~!$Mx$-$K4X78$J$/F0$1$k%^%9$N?t(B
+       * ½ÄÊý¸þ¡¤Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹¤Î¿ô
        */
       template<Player P>
       static int countVerticalAll(const NumEffectState& state,Piece p){
@@ -53,7 +53,7 @@ namespace osl
 	  return countVerticalAll<WHITE>(state,p);
       }
       /**
-       * $B=DJ}8~!$Aj<j$NMx$-$,$J$$F0$1$k%^%9$r5a$a$k(B
+       * ½ÄÊý¸þ¡¤Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹¤òµá¤á¤ë
        */
       template<Player P>
       static int countVerticalSafe(const NumEffectState& state,Piece p){
@@ -69,11 +69,11 @@ namespace osl
 	  return countVerticalSafe<WHITE>(state,p);
       }
       /**
-       * $B2#J}8~!$(B
-       * P : $B6p(Bp$B$N;}$A<g(B
-       * countAll : $BMx$-$K4X78$J$/F0$1$k%^%9(B
-       * countSafe : $BAj<j$NMx$-$,$J$$F0$1$k%^%9(B
-       * $BN>J}$r5a$a$k(B
+       * ²£Êý¸þ¡¤
+       * P : ¶ðp¤Î»ý¤Á¼ç
+       * countAll : Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹
+       * countSafe : Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹
+       * Î¾Êý¤òµá¤á¤ë
        */
       template<Player P>
       static void countHorizontalBoth(const NumEffectState& state,Piece p,int& countAll,int& countSafe){
@@ -91,7 +91,7 @@ namespace osl
 	  countHorizontalBoth<WHITE>(state,p,countAll,countSafe);
       }
       /**
-       * $B2#J}8~!$Mx$-$K4X78$J$/F0$1$k%^%9$N?t(B
+       * ²£Êý¸þ¡¤Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹¤Î¿ô
        */
       template<Player P>
       static int countHorizontalAll(const NumEffectState& state,Piece p){
@@ -107,7 +107,7 @@ namespace osl
 	  return countHorizontalAll<WHITE>(state,p);
       }
       /**
-       * $B2#J}8~!$Aj<j$NMx$-$,$J$$F0$1$k%^%9$r5a$a$k(B
+       * ²£Êý¸þ¡¤Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹¤òµá¤á¤ë
        */
       template<Player P>
       static int countHorizontalSafe(const NumEffectState& state,Piece p){

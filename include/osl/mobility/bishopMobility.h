@@ -9,17 +9,17 @@ namespace osl
   namespace mobility
   {
     /**
-     * $BHW>e$N3Q$*$h$SGO$,F0$1$k%^%9$N?t$r?t$($k(B
+     * È×¾å¤Î³Ñ¤ª¤è¤ÓÇÏ¤¬Æ°¤±¤ë¥Þ¥¹¤Î¿ô¤ò¿ô¤¨¤ë
      */
     struct BishopMobility
     {
     public:
       /**
-       * $B<P$aJ}8~!$(B
-       * P : $B6p(Bp$B$N;}$A<g(B
-       * countAll : $BMx$-$K4X78$J$/F0$1$k%^%9(B
-       * countSafe : $BAj<j$NMx$-$,$J$$F0$1$k%^%9(B
-       * $BN>J}$r5a$a$k(B
+       * ¼Ð¤áÊý¸þ¡¤
+       * P : ¶ðp¤Î»ý¤Á¼ç
+       * countAll : Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹
+       * countSafe : Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹
+       * Î¾Êý¤òµá¤á¤ë
        */
       template<Player P>
       static void countBoth(const NumEffectState& state,Piece p,int& countAll,int& countSafe){
@@ -39,7 +39,7 @@ namespace osl
 	  countBoth<WHITE>(state,p,countAll,countSafe);
       }
       /**
-       * $B<P$aJ}8~!$Mx$-$K4X78$J$/F0$1$k%^%9$N?t(B
+       * ¼Ð¤áÊý¸þ¡¤Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Þ¥¹¤Î¿ô
        */
       template<Player P>
       static int countAll(const NumEffectState& state,Piece p){
@@ -60,7 +60,7 @@ namespace osl
 	  return countAll<WHITE>(state,p);
       }
       /**
-       * $B<P$aJ}8~!$Aj<j$NMx$-$,$J$$F0$1$k%^%9$r5a$a$k(B
+       * ¼Ð¤áÊý¸þ¡¤Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Þ¥¹¤òµá¤á¤ë
        */
       template<Player P>
       static int countSafe(const NumEffectState& state,Piece p){

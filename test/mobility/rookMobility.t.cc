@@ -43,7 +43,7 @@ void RookMobilityTest::testVertical()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 83 $BHt<V(B 
+    // 83 Èô¼Ö 
     Piece p=state.getPieceAt(Position(8,3));
     CPPUNIT_ASSERT_EQUAL(6,RookMobility::countVerticalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countVerticalSafe(BLACK,state,p));
@@ -74,7 +74,7 @@ void RookMobilityTest::testHorizontal()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 83 $BHt<V(B 
+    // 83 Èô¼Ö 
     Piece p=state.getPieceAt(Position(8,3));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countHorizontalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(2,RookMobility::countHorizontalSafe(BLACK,state,p));
