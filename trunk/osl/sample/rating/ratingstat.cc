@@ -112,18 +112,18 @@ namespace osl
   }
   enum Property { 
     All, 
-    /** $B0l<jL\$N<h$jJV$7(B */
+    /** °ì¼êÌÜ¤Î¼è¤êÊÖ¤· */
     TakeBack, 
-    /** 2$B<jL\$N<h$jJV$7(B */
+    /** 2¼êÌÜ¤Î¼è¤êÊÖ¤· */
     TakeBack2, 
-    /** $B<h$jJV$7$G$J$$@hF,(B */
+    /** ¼è¤êÊÖ¤·¤Ç¤Ê¤¤ÀèÆ¬ */
     NoTakeBack, 
-    /** $B<h$jJV$70J30$N6pF@$N@hF,(B */
+    /** ¼è¤êÊÖ¤·°Ê³°¤Î¶ðÆÀ¤ÎÀèÆ¬ */
     SeePlus, 
     SeePlus2, 
-    /** 3$B<jL\$N6pF@$^$?$O6pF@0J30$N@hF,(B */
+    /** 3¼êÌÜ¤Î¶ðÆÀ¤Þ¤¿¤Ï¶ðÆÀ°Ê³°¤ÎÀèÆ¬ */
     SeePlusX, 
-    /** $B<h$jJV$7$G$b6pF@$G$b$J$$@hF,(B */
+    /** ¼è¤êÊÖ¤·¤Ç¤â¶ðÆÀ¤Ç¤â¤Ê¤¤ÀèÆ¬ */
     NoSeePlus 
   };
   size_t find(Property property, const NumEffectState& state, const RatingEnv& e,
@@ -190,7 +190,7 @@ namespace osl
     }
     return i;
   }
-  /** $B%+%F%4%jFb$G%H%C%W$N<j$,;X$5$l$?3NN((B */
+  /** ¥«¥Æ¥´¥êÆâ¤Ç¥È¥Ã¥×¤Î¼ê¤¬»Ø¤µ¤ì¤¿³ÎÎ¨ */
   struct TopProb
   {
     stat::Histogram selected;
@@ -221,7 +221,7 @@ namespace osl
       showLogProb(selected, generated, generated_all);
     }
   };
-  /** rating $B$H$=$N6ILL$N(Brating$B$N:GBgCM$H$N:9$K4p$E$/(B 2$B<!85$N<B8=3NN((B */
+  /** rating ¤È¤½¤Î¶ÉÌÌ¤Îrating¤ÎºÇÂçÃÍ¤È¤Îº¹¤Ë´ð¤Å¤¯ 2¼¡¸µ¤Î¼Â¸½³ÎÎ¨ */
   struct RatingDiffRange
   {
     stat::Histogram selected;

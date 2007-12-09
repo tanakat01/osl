@@ -42,7 +42,7 @@ void BishopMobilityTest::testCount()
 		).getInitialState();
     NumEffectState state(sState);
     {
-      // 53 $BGO(B
+      // 53 го
       Piece p=state.getPieceAt(Position(5,3));
       CPPUNIT_ASSERT_EQUAL(8,BishopMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(6,BishopMobility::countSafe(BLACK,state,p));
@@ -52,7 +52,7 @@ void BishopMobilityTest::testCount()
       CPPUNIT_ASSERT_EQUAL(6,countSafe);
     }
     {
-      // 77 $BGO(B
+      // 77 го
       Piece p=state.getPieceAt(Position(7,7));
       CPPUNIT_ASSERT_EQUAL(7,BishopMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(4,BishopMobility::countSafe(WHITE,state,p));

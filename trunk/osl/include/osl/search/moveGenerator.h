@@ -106,7 +106,7 @@ namespace osl
 	return MoveLogProb();
       }
 
-      /** killer move $B$J$I(B */
+      /** killer move ¤Ê¤É */
       void registerMove(const NumEffectState& state, Move m)
       {
 	++tried;
@@ -119,7 +119,7 @@ namespace osl
       const PieceMask& myPins() const { return env.my_pin; }
       void dump() const;
 
-      // construct$BD>8e$K8F$V$3$H(B
+      // constructÄ¾¸å¤Ë¸Æ¤Ö¤³¤È
       void generateAll(Player P, const SearchState2& state, 
 		       category::analyzer::CategoryMoveVector&);
       template <Player P>

@@ -41,7 +41,7 @@ void CountMobilityTest::testCount()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 83 $BHt<V(B 
+    // 83 Èô¼Ö 
     {
       const Position pos(8,3);
       {
@@ -81,7 +81,7 @@ void CountMobilityTest::testCount()
 	CPPUNIT_ASSERT_EQUAL(1,countSafe);      
       }
     }
-    // 53 $BGO(B
+    // 53 ÇÏ
     {
       const Position pos(5,3);
       {
@@ -121,7 +121,7 @@ void CountMobilityTest::testCount()
 	CPPUNIT_ASSERT_EQUAL(1,countSafe);      
       }
     }
-    // 77 $BGO(B
+    // 77 ÇÏ
     {
       const Position pos(7,7);
       {
@@ -161,7 +161,7 @@ void CountMobilityTest::testCount()
 	CPPUNIT_ASSERT_EQUAL(0,countSafe);      
       }
     }
-    // 11 $B9a<V(B
+    // 11 ¹á¼Ö
     {
       const Position pos(1,1);
       {

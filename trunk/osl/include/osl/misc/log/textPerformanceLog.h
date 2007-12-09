@@ -6,7 +6,7 @@
 #include "osl/misc/log/performanceLog.h"
 
 /**
- * mtdfstat, alphabetastat $BMQ$N5-O?MQ(B (text)
+ * mtdfstat, alphabetastat ÍÑ¤Îµ­Ï¿ÍÑ (text)
  * 
  */
 namespace osl
