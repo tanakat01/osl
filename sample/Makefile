@@ -45,7 +45,7 @@ RATING_SRCS = ratingstat.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
-	showRecord.cc show_repetition.cc \
+	showRecord.cc show_repetition.cc show-effect.cc \
 	progress/show-state.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
