@@ -176,6 +176,7 @@ inline int make_prob(int score, int order, int limit, int highest)
     result = (order == 0) ? 100 : order_to_depth[order_index];
   }  
   score = std::max(sc_start, score);
+  highest = std::max(sc_start, highest);
   const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
   if (score_to_logprob_limit[score_index] <= limit) {
     result = std::min(result, score_to_logprob[score_index]);
