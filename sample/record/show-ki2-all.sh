@@ -1,0 +1,16 @@
+#!/usr/bin/zsh
+
+# correct 28648
+for i in ../../../2chkifu/*.KI2
+do
+  basename=$(basename $i)
+  #if [[ ${basename%.KI2} < "32053" ]] then
+  #  continue
+  #fi
+  echo $i
+  #./show-ki2 <(nkf -Se $i)
+  ./show-ki2 -q $i
+  if [ $? -ne 0 ];then
+    exit 1
+  fi
+done

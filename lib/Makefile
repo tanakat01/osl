@@ -73,7 +73,7 @@ LIB_BOARD_OBJS = \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o misc/nonBlockDelete.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
-	misc/ncores.o \
+	misc/ncores.o misc/sjis2euc.o \
 	enter_king/enterKing.o
 LIB_SEARCH_OBJS = \
 	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
@@ -100,7 +100,7 @@ MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
 MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o canAttackInNMoves.o \
 	blockLongEffect.o trapRook.o
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
-	csaRecord.o compactBoard.o kanjiPrint.o usi.o
+	csaRecord.o compactBoard.o kanjiPrint.o usi.o kanjiMove.o ki2.o 
 SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o searchMoveSorter.o searchWindow.o \
 	simpleHashTable.o  quiescenceSearch.o quiescenceLog.o \
