@@ -89,10 +89,16 @@ namespace record
     return &nrs.at(index);
   }
   MoveRecord* Record::moveOf(int index){
-    return &mrs.at(index);
+    if (static_cast<size_t>(index) >= mrs.size())
+      return NULL;
+    else
+      return &mrs.at(index);
   }
   const MoveRecord* Record::moveOf(int index) const {
-    return &mrs.at(index);
+    if (static_cast<size_t>(index) >= mrs.size())
+      return NULL;
+    else
+      return &mrs.at(index);
   }
   NodeRecord& Record::operator[](int index){
     return nrs.at(index);
