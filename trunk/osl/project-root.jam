@@ -172,12 +172,12 @@ rule osl-sources ( name : sources * : requirements * )
         : $(requirements) 
           <include>$(TOP)/include
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
-          <use>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc
+          <use>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93
           <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
         :
         : <include>$(TOP)/include
-          <library>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc 
+          <library>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93 
           <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
           <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
         ;
