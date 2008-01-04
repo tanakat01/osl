@@ -13,6 +13,8 @@ test/testBoard
 test/testCategory
 test/testOpening
 test/testSearch
+*.testProblems*
+*.testShow
 # executables in sample/
 sample/category/generatorstat
 sample/category/make_move
@@ -44,6 +46,7 @@ sample/quiescence/range-vs-nodes
 sample/quiescence/quiescence2stat
 sample/record/check-kisen
 sample/record/show-ipx
+sample/record/show-ki2
 sample/record/bad-moves
 sample/record/all-states
 sample/legal_moves
