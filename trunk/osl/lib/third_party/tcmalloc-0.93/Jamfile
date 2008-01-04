@@ -1,5 +1,5 @@
 lib libosltcmalloc
-    : [ glob *.cc ]
+    : [ glob *.cc base/*.cc google/*.cc ]
     : <include>.
       <include>$(TOP)/include
       <define>_THREAD_SAFE
