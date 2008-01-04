@@ -14,9 +14,8 @@ cpu-type-g5       = i586 pentium pentium-mmx ;
 cpu-type-g6       = i686 pentiumpro pentium2 pentium3 pentium3m pentium-m k6 k6-2 k6-3
                     winchip-c6 winchip2 c3 c3-2 ;
 cpu-type-em64t    = prescott nocona ;
-cpu-type-amd64    = k8 opteron athlon64 athlon-fx ;
-cpu-type-g7       = pentium4 pentium4m athlon athlon-tbird athlon-4 athlon-xp athlon-mp
-                    $(cpu-type-em64t) $(cpu-type-amd64) ;
+cpu-type-amd64    = k8 opteron athlon64 athlon-fx ; 
+cpu-type-g7       = pentium4 pentium4m athlon athlon-tbird athlon-4 athlon-xp athlon-mp $(cpu-type-em64t) $(cpu-type-amd64) ;
 cpu-type-itanium  = itanium itanium1 merced ;
 cpu-type-itanium2 = itanium2 mckinley ;
 cpu-type-apple32  = power-common ec603e g3 g4 power power2 power3 power4 power5 powerpc ;
@@ -173,12 +172,12 @@ rule osl-sources ( name : sources * : requirements * )
         : $(requirements) 
           <include>$(TOP)/include
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
-          <use>$(TOP)/lib/third_party/tcmalloc-0.8//libosltcmalloc
+          <use>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc
           <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
         :
         : <include>$(TOP)/include
-          <library>$(TOP)/lib/third_party/tcmalloc-0.8//libosltcmalloc 
+          <library>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc 
           <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
           <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
         ;
