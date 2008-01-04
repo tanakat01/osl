@@ -1,5 +1,6 @@
 import toolset : flags ;
 import feature : feature ;
+import modules ;
 
 path-constant TOP : . ;
 
@@ -172,6 +173,25 @@ rule run-tests ( sources * : extra-sources * : requirements * )
          unit-test $(testexe) : $(s) $(extra-sources) : $(requirements) ;
      }
 } 
+
+rule osl-sources ( name : sources * : requirements * )
+{
+  local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
+  lib $(name) 
+        : $(sources) 
+        : $(requirements) 
+          <include>$(TOP)/include
+          <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
+          <use>$(TOP)/lib/third_party/tcmalloc-0.8//libosltcmalloc
+          <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
+          <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+        :
+        : <include>$(TOP)/include
+          <library>$(TOP)/lib/third_party/tcmalloc-0.8//libosltcmalloc 
+          <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
+          <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+        ;
+}
 
 project
     : requirements <conditional>@my-rule <threading>multi
