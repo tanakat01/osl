@@ -25,6 +25,10 @@ exe legal_moves
     : legal_moves.cc
     ;
 
+exe show-effect
+    : show-effect.cc
+    ;
+    
 exe random_play
     : random_play.cc
     ;
