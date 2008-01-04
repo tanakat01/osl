@@ -45,7 +45,7 @@ exe sort
 # explicit binary-dist binary-dist-smp ;
 # install binary-dist
 #     : lib//libosl
-#       lib//third_party/tcmalloc-0.93//libosltcmalloc
+#       lib//third_party/tcmalloc-0.8//libosltcmalloc-0.8
 #     : <install-dependencies>on
 #       <install-type>LIB
 #       <location>dist/binary-dist
@@ -56,7 +56,7 @@ exe sort
 #     
 # install binary-dist-smp
 #     : lib//libosl
-#       lib//third_party/tcmalloc-0.93//libosltcmalloc
+#       lib//third_party/tcmalloc-0.8//libosltcmalloc-0.8
 #     : <install-dependencies>on
 #       <install-type>LIB
 #       <location>dist/binary-dist-smp
