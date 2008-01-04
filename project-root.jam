@@ -160,7 +160,12 @@ rule run-tests ( sources * : extra-sources * : requirements * )
      for local s in $(sources)
      {
          local testexe = [ MATCH ^(.+)\.[^\.]+$ : $(s) ] ;
-         unit-test $(testexe) : $(s) $(extra-sources) : $(requirements) ;
+         run $(s) $(extra-sources)
+             : "-s"
+             :
+             : $(requirements)  
+             ;
+         # unit-test $(testexe) : $(s) $(extra-sources) : $(requirements) ;
      }
 } 
 
