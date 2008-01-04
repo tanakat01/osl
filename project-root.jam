@@ -1,6 +1,7 @@
 import toolset : flags ;
 import feature : feature ;
 import modules ;
+import os ;
 
 path-constant TOP : . ;
 
@@ -24,8 +25,6 @@ cpu-type-apple64  = powerpc64 g5 ;
 # defined by GPSShogi
 smp-aware   = $(cpu-type-amd64) $(cpu-type-em64t) ;
 
-import os ;
-
 rule my-rule ( properties * )
 {
     local result ;
@@ -40,7 +39,7 @@ rule my-rule ( properties * )
     # }
 
     # +++++ GCC on all platforms +++++
-    if <toolset>gcc in $(properties)
+    if <toolset>darwin in $(properties)
     {
         # ECHO "$(properties)" ;
         result += <define>_REENTRANT <define>NEED_EXTRA_TEMPLATE_INSTANTIATION ;
@@ -60,17 +59,30 @@ rule my-rule ( properties * )
         }
         if <optimization>speed in $(properties)
         {
+            ECHO "+++ <optimization>speed +++" ;
             if ! <smp>off in $(properties)
             {
                 ECHO "+++ SMP ON +++" ; 
                 result += <smp>on ; 
             }
-            ECHO "+++ <optimization>speed +++" ;
+            else
+            {
+                ECHO "+++ SMP OFF +++" ;
+            }
+
             if ! <define>DEBUG in $(properties)
             {
                 result += <define>NDEBUG ;
             }
             result += <cxxflags>-fomit-frame-pointer ;
+            result += <cxxflags>"-Wno-unused-parameter -Wno-missing-field-initializers" ;
+            result += <cxxflags>"-Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 " ;
+        }
+
+        if <inlining>full in $(properties)
+        {
+            ECHO "+++ <inlining>full +++" ;
+            result += <cxxflags>"--param inline-unit-growth=8000 --param max-inline-insns-single=8000" ;
         }
         if <profiling>off in $(properties)
         {
@@ -78,23 +90,13 @@ rule my-rule ( properties * )
         }
     }
 
-
     # +++++ UNIX +++++
-    if [ modules.peek : UNIX ]
+    if <os>LINUX in $(properties)
     {
         # +++ UNIX with gcc
-        if <toolset>gcc in $(properties)
+        if <toolset>darwin in $(properties)
         {
-             if <optimization>speed in $(properties)
-             {
-                 result += <cxxflags>"-Wno-unused-parameter -Wno-missing-field-initializers" ;
-                 result += <cxxflags>"-Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 " ;
-             }
-             if <inlining>full in $(properties)
-             {
-                 ECHO "+++ <inlining>full +++" ;
-                 result += <cxxflags>"--param inline-unit-growth=8000 --param max-inline-insns-single=8000" ;
-             }
+            # nothing
         } # UNIX with GCC
 
         # +++ UNIX with icc
@@ -109,37 +111,26 @@ rule my-rule ( properties * )
         }
     }
     
-    if [ modules.peek : MACOSX ]
+    if <os>MACOSX in $(properties)
     {
         # +++ MACOSX with gcc
-        if <toolset>gcc in $(properties)
+        if <toolset>gcc in $(properties) || <toolset>darwin in $(properties)
         {
+            result += <cxxflags>"-fno-common" ;
+            result += <linkflags>"-flat_namespace -undefined suppress" ;
             if <address-model>64 in $(properties)
             {
                 ECHO "+++ <address-model>64 +++" ;
                 result += <define>__WORDSIZE=64 ;
-                if <optimization>speed in $(properties)
-                {
-                    result += <cxxflags>"-m64 -funroll-loops  -funswitch-loops -fpeel-loops" ;
-                }
-                
+                result += <library-path>/usr/local/lib64 ;
             } # 64 bits
 
             if <address-model>32 in $(properties)
             {
                 ECHO "+++ <address-model>32 +++" ;
                 result += <define>__WORDSIZE=32 ;
-                if <optimization>speed in $(properties)
-                {
-                    result += <cxxflags>"-funroll-loops  -funswitch-loops -fpeel-loops" ;
-                }
-                if <inlining>full in $(properties)
-                {
-                    ECHO "+++ <inlining>full +++" ;
-                    result += <cxxflags>"--param large-function-growth=48000 --param inline-unit-growth=8000 --param max-inline-insns-single=16000" ;
-                }
             } # 32 bits
-        } # MAXOSX with GCC
+        } # MAXOSX with GCC (Darwin)
     } # MAXOSX
     return $(result) ;
 }   
