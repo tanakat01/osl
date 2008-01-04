@@ -53,7 +53,9 @@
 // Some code may do that.
 
 #include "config.h"
+#include "stacktrace_generic-inl.h"
 
+#if 0
 // First, the i386 case.
 #if defined(__i386__) && __GNUC__ >= 2
 # if !defined(NO_FRAME_POINTER)
@@ -92,4 +94,5 @@
 // OK, those are all the processors we know how to deal with.
 #else
 # error Cannot calculate stack trace: will need to write for your environment
+#endif
 #endif
