@@ -6,7 +6,7 @@ lib cppunit ;
 
 # ntesuki contains duplicated file names.
 
-run-tests [ glob-tree *.t.cc : ntesuki ]
+run-tests [ path.glob-tree $(TOP)/test : *.t.cc : ntesuki ]
          : testOne.cc
            $(TOP)/lib//libosl
            cppunit

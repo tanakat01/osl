@@ -5,52 +5,45 @@ local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
 
 ECHO "BOOST_ROOT is $(BOOST_ROOT)" ; 
 
-dirs = .
-       apply_move
-       brinkmate
-       c
-       category
-       category/analyzer
-       checkmate
-       checkmate/analyzer
-       container
-       effect
-       effect_util
-       enter_king
-       eval
-       eval/endgame
-       eval/ppair
-       game_playing
-       hash
-       misc
-       misc/log
-       move_classifier
-       move_generator
-       progress
-       record
-       record/opening
-       search
-       search/analyzer
-       stat
-       state
-       stl
-       third_party
-       threatmate ;
+# 2007.10.20
+# To work around a duplicate file name error, each directory should have
+# its own Jamfile
 
-lib libosl
-    : [ path.glob $(TOP)/lib/$(dirs) : *.cc ]
-      # ntesuki/ntesukiRecord.cc ntesuki/ntesukiTable.cc ntesuki/ntesukiMove.cc 
-      # ntesuki/ntesukiMoveList.cc ntesuki/ntesukiMoveGenerator.cc
-      # ntesuki/ntesukiSearcher.cc ntesuki/ntesukiSimulationSearcher.cc 
-      # ntesuki/oracleProverLight.cc ntesuki/ntesukiMoveGenerator.cc
-    : <include>../include
-      <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
-      <use>third_party/tcmalloc-0.8//libosltcmalloc
-      <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
-      <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
-    :
-    : <include>../include
-      <library>third_party/tcmalloc-0.8//libosltcmalloc 
-      <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
-      <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+osl-sources libosl
+    : 
+    [ path.glob $(TOP)/lib : *.cc ]
+    [ path.glob $(TOP)/lib : apply_move/*.cc ]
+    [ path.glob $(TOP)/lib : brinkmate/*.cc ]
+    [ path.glob $(TOP)/lib : c/*.cc ]
+    [ path.glob $(TOP)/lib : category/*.cc ]
+    [ path.glob $(TOP)/lib : category/analyzer/*.cc ]
+    [ path.glob $(TOP)/lib : checkmate/*.cc ]
+    [ path.glob $(TOP)/lib : checkmate/analyzer/*.cc ]
+    [ path.glob $(TOP)/lib : container/*.cc ]
+    [ path.glob $(TOP)/lib : effect/*.cc ]
+    [ path.glob $(TOP)/lib : effect_util/*.cc ]
+    [ path.glob $(TOP)/lib : enter_king/*.cc ]
+    [ path.glob $(TOP)/lib : eval/*.cc ]
+    [ path.glob $(TOP)/lib : eval/endgame/*.cc ]
+    [ path.glob $(TOP)/lib : eval/ppair/*.cc ]
+    [ path.glob $(TOP)/lib : game_playing/*.cc ]
+    [ path.glob $(TOP)/lib : hash/*.cc ]
+    [ path.glob $(TOP)/lib : misc/*.cc ]
+    [ path.glob $(TOP)/lib : misc/log/*.cc ]
+    [ path.glob $(TOP)/lib : mobility/*.cc ]
+    [ path.glob $(TOP)/lib : move_classifier/*.cc ]
+    [ path.glob $(TOP)/lib : move_generator/*.cc ]
+    [ path.glob $(TOP)/lib : progress/*.cc ]
+    [ path.glob $(TOP)/lib : record/*.cc ]
+    [ path.glob $(TOP)/lib : record/opening/*.cc ]
+    [ path.glob $(TOP)/lib : search/*.cc ]
+    [ path.glob $(TOP)/lib : search/analyzer/*.cc ]
+    [ path.glob $(TOP)/lib : stat/*.cc ]
+    [ path.glob $(TOP)/lib : state/*.cc ]
+    [ path.glob $(TOP)/lib : stl/*.cc ]
+    [ path.glob $(TOP)/lib : threatmate/*.cc ]
+    [ path.glob $(TOP)/lib : rating/*.cc ]
+    [ path.glob $(TOP)/lib : rating/group/*.cc ]
+    # ntesuki//ntesuki # fails to compile
+    rating/feature//osl-rating-feature
     ;
