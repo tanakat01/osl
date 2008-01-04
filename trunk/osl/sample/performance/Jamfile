@@ -1,0 +1,31 @@
+exe category_perf
+    : category_perf.cc
+    ;
+
+exe checkHashPerf
+    : checkHashPerf.cc
+    ;
+
+exe generatorPerf
+    : generatorPerf.cc
+    ;
+
+exe isCheckPerf
+    : isCheckPerf.cc
+    ;
+
+exe mtdfPerf
+    : mtdfPerf.cc
+    ;
+
+exe pin_perf
+    : pin_perf.cc
+    ;
+
+exe progress_perf
+    : progress_perf.cc
+    ;
+
+exe rating-perf
+    : rating-perf.cc
+    ;
