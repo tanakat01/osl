@@ -19,3 +19,7 @@ exe show-ipx
     : show-ipx.cc
     ;
 
+exe show-ki2
+    : show-ki2.cc
+      $(BOOST_ROOT)/libs/program_options/build//boost_program_options
+    ;
