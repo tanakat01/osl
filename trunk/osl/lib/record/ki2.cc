@@ -28,14 +28,14 @@ namespace osl
         else if (line.size() > 6 && line.substr(0,6) == "先手：")
         {
           Record *record = rv.getRecord();
-          const std::string player_name(line.substr(7,-1));
+          const std::string player_name(line.substr(7));
           record->setPlayer(osl::BLACK, player_name);
           return OK;
         }
         else if (line.size() > 6 && line.substr(0,6) == "後手：")
         {
           Record *record = rv.getRecord();
-          const std::string player_name(line.substr(7,-1));
+          const std::string player_name(line.substr(7));
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
