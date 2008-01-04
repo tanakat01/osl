@@ -1,0 +1,56 @@
+import path ;
+
+import modules ;
+local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
+
+ECHO "BOOST_ROOT is $(BOOST_ROOT)" ; 
+
+dirs = .
+       apply_move
+       brinkmate
+       c
+       category
+       category/analyzer
+       checkmate
+       checkmate/analyzer
+       container
+       effect
+       effect_util
+       enter_king
+       eval
+       eval/endgame
+       eval/ppair
+       game_playing
+       hash
+       misc
+       misc/log
+       move_classifier
+       move_generator
+       progress
+       record
+       record/opening
+       search
+       search/analyzer
+       stat
+       state
+       stl
+       third_party
+       threatmate ;
+
+lib libosl
+    : [ path.glob $(TOP)/lib/$(dirs) : *.cc ]
+      # ntesuki/ntesukiRecord.cc ntesuki/ntesukiTable.cc ntesuki/ntesukiMove.cc 
+      # ntesuki/ntesukiMoveList.cc ntesuki/ntesukiMoveGenerator.cc
+      # ntesuki/ntesukiSearcher.cc ntesuki/ntesukiSimulationSearcher.cc 
+      # ntesuki/oracleProverLight.cc ntesuki/ntesukiMoveGenerator.cc
+    : <include>../include
+      <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
+      <use>third_party/tcmalloc-0.8//libosltcmalloc
+      <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
+      <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+    :
+    : <include>../include
+      <library>third_party/tcmalloc-0.8//libosltcmalloc 
+      <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
+      <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+    ;

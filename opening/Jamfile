@@ -1,0 +1,8 @@
+exe opening-validator
+    : opening-validator.cc
+    ;
+
+exe convert
+    : convert.cc openingBookConverter.cc
+    : <include>.
+    ;
