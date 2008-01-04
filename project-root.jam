@@ -38,7 +38,7 @@ rule my-rule ( properties * )
     # }
 
     # +++++ GCC on all platforms +++++
-    if <toolset>darwin in $(properties)
+    if <toolset>gcc in $(properties) || <toolset>darwin in $(properties)
     {
         # ECHO "$(properties)" ;
         result += <define>_REENTRANT <define>NEED_EXTRA_TEMPLATE_INSTANTIATION ;
