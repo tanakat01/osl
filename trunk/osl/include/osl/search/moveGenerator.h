@@ -64,13 +64,11 @@ namespace osl
       static const CArray2d<generator_t, 2, FINISH> Generators;
       static const CArray<const char *, FINISH> GeneratorNames;
       MoveLogProbVector moves;
-      MoveLogProbVector bad_capture;
       int cur_state;
       size_t cur_index;
       SimpleHashRecord *record;
       int limit;
       int tried;
-      int max_see;
       MoveMarker marker;
       RatingEnv env;
       Progress32 progress;
@@ -129,7 +127,7 @@ namespace osl
       const MoveLogProbVector& generated() const { return moves; }
       static int captureValue(Ptype);
       template <Player P>
-      static void quiesceCapture(const NumEffectState&, Position, MoveVector&);
+      void quiesceCapture(const NumEffectState&, Position);
     private:
       template <Player P>
       const MoveLogProb nextMoveWithGeneration(const SearchState2&) ;
@@ -150,7 +148,7 @@ namespace osl
       template <Player P>
       void generateAll(const SearchState2& state);
       template <Player P>
-      bool addCapture(const NumEffectState&, const RatingEnv&, const MoveVector&);
+      void addCapture(const NumEffectState&, const RatingEnv&, const MoveVector&);
     };
   }
 }

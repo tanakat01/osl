@@ -818,15 +818,13 @@ quiesceExp(Window w)
 {
   testStop();
 
-  // TODO: ÀÅ»ßÃµº÷¤ÎµÍ¾­´ý
-  // TODO: futility margin
   SimpleHashRecord *record = lastRecord();
   assert(record);
-  Move best_move = record->qrecord.bestMove();
+  Move best_move;
   const int qdepth = 4;
   const int previous_node_count = nodeCount();
 
-  int result = // eval.value();
+  int result =
     quiesceRoot<P>(w, qdepth, best_move, record->threatmate());
   
   const size_t qnode = nodeCount() - previous_node_count;
@@ -856,10 +854,11 @@ struct osl::search::AlphaBeta2Tree::NextQMove
 
 template <osl::Player P>
 bool osl::search::AlphaBeta2Tree::
-quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_value, 
+quiesceWithMove(Move move, Window& w, int depth_left, Move& best_move, int& best_value, 
 		const DualThreatmateState& threatmate)
 {
   // TODO: futility margin
+  const bool in_pv = ! w.null();
   int result;
   typedef NextQMove<PlayerTraits<P>::opponent> next_t;
   next_t helper(this, w, depth_left, &result, threatmate);
@@ -874,7 +873,8 @@ quiesceWithMove(Move move, Window w, int depth_left, Move& best_move, int& best_
     best_move = move;
     if (eval::betterThan(P, best_value, w.alpha(P))) {
       w.alpha(P) = result + EvalTraits<P>::delta;
-      makePV(best_move);
+      if (in_pv)
+	makePV(best_move);
       if (eval::betterThan(P, result, w.beta(P))) {
 	return true;
       }
@@ -896,32 +896,37 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   SimpleHashRecord& record = *lastRecord();
   assert(record.is_king_in_check == EffectUtil::isKingInCheck(P, state()));
   assert(depth_left > 0);
-
+  
   int best_value = minusInfty(P);
+  // stand pat 
+  if (! record.is_king_in_check) {
+    if (! threatmate.maybeThreatmate(P)) {
+      best_value = eval.value();
+    } else {
+      const int value = eval.value() + threatmatePenalty(P);
+      best_value = EvalTraits<P>::max(best_value, value);
+    }
+    best_move = Move::PASS(P);
+    if (EvalTraits<P>::betterThan(best_value, w.alpha(P))) {
+      if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
+	return best_value;
+      w.alpha(P) = best_value + EvalTraits<P>::delta;
+    }
+  }
+
+  Move prev_best = record.qrecord.bestMove();
   MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, eval.progress32(), state(), 
-		 best_move, true);
-  int tried_moves = 0, tried_pass = 0;
+		 prev_best, true);
+  int tried_moves = 0;
   // previous ºÇÁ±¼ê¤ò»î¤¹
-  if (best_move.isNormal()) {
+  if (prev_best.isNormal()) {
     ++tried_moves;
-    if (quiesceWithMove<P>(best_move, w, depth_left-1, best_move, best_value,
+    if (quiesceWithMove<P>(prev_best, w, depth_left-1, best_move, best_value,
 			   threatmate))
       goto finish;
   }
 
-  // stand pat
-  if (! record.is_king_in_check 
-      && ! threatmate.maybeThreatmate(P)
-      && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
-    best_move = Move::PASS(P);
-    return eval.value();
-  } else if (threatmate.maybeThreatmate(P)) {
-    const int value = eval.value() + threatmatePenalty(P);
-    best_value = EvalTraits<P>::max(best_value, value);
-    if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
-      goto finish;
-  }
 
   // captures or king escape
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
@@ -935,19 +940,12 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   // pawn drop foul?
   if (record.is_king_in_check) {
     if (tried_moves == 0) {
-      if (lastMove().ptype() == PAWN && lastMove().isDrop())
+      if (lastMove().isNormal() && lastMove().ptype() == PAWN && lastMove().isDrop())
 	return winByFoul(P);
       return winByCheckmate(alt(P));
     }
     goto finish;
-  }
-  
-  // pass
-  if (! tried_pass) {
-    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
-			   threatmate))
-      goto finish;
-  }
+  }  
 finish:
   return best_value;
 }
@@ -986,7 +984,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 	if (win)
 	  return winByCheckmate(P);
       }
-      return best_value;
+      return eval.value() + threatmatePenalty(P);
     }
     else {
       if (threatmate.mayHaveCheckmate(alt(P))
@@ -1006,15 +1004,23 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, eval.progress32(), state(), 
 		 Move(), true);
-  int tried_moves = 0, tried_pass = 0;
+  int tried_moves = 0;
   Move best_move;
   // stand pat
-  if (! record.is_king_in_check 
-      && ! threatmate.maybeThreatmate(P)
-      && EvalTraits<P>::betterThan(eval.value(), w.alpha(P))) {
+  if (! record.is_king_in_check) {
+    if (! threatmate.maybeThreatmate(P)) {
+      best_value = eval.value();
+    } else {
+      const int value = eval.value() + threatmatePenalty(P);
+      best_value = EvalTraits<P>::max(best_value, value);
+    }
     best_move = Move::PASS(P);
-    return eval.value();
-  } 
+    if (EvalTraits<P>::betterThan(best_value, w.alpha(P))) {
+      if (EvalTraits<P>::betterThan(best_value, w.beta(P)))
+	return best_value;
+      w.alpha(P) = best_value + EvalTraits<P>::delta;
+    }
+  }
 
   // captures or king escape
   for (MoveLogProb m = generator.nextTacticalMove<P>(*this); 
@@ -1033,14 +1039,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
       return winByCheckmate(alt(P));
     }
     goto finish;
-  }
-  
-  // pass
-  if (! tried_pass) {
-    if (quiesceWithMove<P>(Move::PASS(P), w, depth_left-1, best_move, best_value,
-			   threatmate))
-      goto finish;
-  }
+  }  
 finish:
   return best_value;
 }
@@ -1429,6 +1428,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   setRootRecord(record);
   assert(rootRecord() == record);
   assert(hasLastRecord() && lastRecord() == record);
+  record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
 
   if (limit == 0) {
     int result = quiesce<P>(fullWindow(P));
@@ -1459,7 +1459,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   const MoveLogProb last_best_move = record->bestMove().moveLogProb();
   {
     MoveLogProbVector raw_moves;
-    record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
     assert(curLimit() > 0);
     generator.init(curLimit(), record, eval.progress32(), state(), last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
