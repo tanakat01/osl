@@ -136,8 +136,7 @@ MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
   record = r;
   cur_state = INITIAL;
   moves.clear();
-  bad_capture.clear();
-  max_see = cur_index = tried = 0;
+  cur_index = tried = 0;
   progress = pr;
 
   marker.clear();
@@ -258,9 +257,9 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   Store store(src);
 
   if (in_quiesce)
-    quiesceCapture<P>(state, last_to, src);
-  else
-    move_generator::Capture<P>::generate(state, last_to, store);
+    return quiesceCapture<P>(state, last_to);
+
+  move_generator::Capture<P>::generate(state, last_to, store);
   const Position king_position = state.getKingPosition(alt(state.getTurn()));
   effect_util::SendOffPosition::find(state.getTurn(), state, king_position, env.sendoffs);
   assert(moves.empty());
@@ -297,10 +296,21 @@ namespace osl
 }
 
 template <osl::Player P>
-bool osl::search::
+void osl::search::
 MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, const MoveVector& src)
 {
-  bool added = false;  
+  if (in_quiesce) {
+    for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
+      if (ShouldPromoteCut::canIgnoreMove<P>(*p))
+	continue;
+      const int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
+      if (see < 0)
+	continue;
+      moves.push_back(MoveLogProb(*p, see));
+    }
+    return;
+  }
+  
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     const Move m = *p;
     if (ShouldPromoteCut::canIgnoreMove<P>(m))
@@ -314,11 +324,10 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
 #endif
     const int prob = feature_set().logProbTakeBack(state, env, *p);
     if (prob <= 200 && marker.registerIfNew(state, *p)) {
-      added = true;
       moves.push_back(MoveLogProb(*p, prob));
     }
   }
-  return added;
+  return;
 }
 
 template <osl::Player P>
@@ -345,21 +354,20 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
 
 template <osl::Player P>
 void osl::search::
-MoveGenerator::quiesceCapture(const NumEffectState& state, Position to, MoveVector& out)
+MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
 {
   MoveVector moves;
   move_action::Store store(moves);
   move_generator::Capture<P>::generate(state, to, store);
-  int defense = state.countEffect(alt(P), to);
-  int target_value = captureValue(state.getPieceOnBoard(to).ptype());
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p) {
-    int value = target_value;
-    if (defense)
-      value -= captureValue(p->oldPtype());
-    if (value < 0)
+    if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
-    out.push_back(*p);
+    int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
+    if (see < 0)
+      continue;
+    this->moves.push_back(MoveLogProb(*p, see));
   }
+  this->moves.sortByProbabilityReverse();
 }
 
 template <osl::Player P>
