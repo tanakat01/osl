@@ -107,7 +107,8 @@ namespace osl
       RecordStack2 record_stack;
       RepetitionCounter repetition_counter;
       boost::shared_ptr<SearchState2Shared> shared;
-      CArray<MoveVector,MaxDepth> pv;
+      typedef FixedCapacityVector<Move,MaxDepth> PVVector;
+      CArray<PVVector,MaxDepth> pv;
     public:
       volatile bool stop;
       static CArray<int, MaxDepth> depth_node_count_quiesce;
@@ -385,7 +386,7 @@ namespace osl
 	const int depth = curDepth();
 	pv[depth].clear();
       }
-      static void makePV(MoveVector& parent, Move m, MoveVector& pv);
+      static void makePV(PVVector& parent, Move m, PVVector& pv);
     };
 
 #undef search_assert    

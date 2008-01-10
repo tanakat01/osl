@@ -34,7 +34,7 @@
 #ifndef NDEBUG
 #  define SAFE_MOVE_ONLY
 #endif
-
+const int max_see = 20000;
 static const osl::rating::FeatureSet& feature_set()
 {
   static osl::rating::StandardFeatureSet feature_set;
@@ -306,7 +306,7 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
       const int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
       if (see < 0)
 	continue;
-      moves.push_back(MoveLogProb(*p, see));
+      moves.push_back(MoveLogProb(*p, max_see - see));
     }
     return;
   }
@@ -350,6 +350,15 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::generateTesuji(const SearchState2& sstate)
 {
+  const NumEffectState& state = sstate.state();
+  if (in_quiesce) {
+    MoveVector src;
+    move_action::Store store(src);
+    move_generator::Promote<P,NumEffectState,move_action::Store>::
+      generateMoves(state, store);
+    makeCapture<P>(state, PtypeTraits<PAWN>::indexMin, PtypeTraits<PAWN>::indexLimit, src);
+    addCapture<P>(state, env, src);
+  }
 }
 
 template <osl::Player P>
@@ -365,7 +374,7 @@ MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
     int see = PieceEval::computeDiffAfterMoveForRP(state, *p);
     if (see < 0)
       continue;
-    this->moves.push_back(MoveLogProb(*p, see));
+    this->moves.push_back(MoveLogProb(*p, max_see - see));
   }
   this->moves.sortByProbabilityReverse();
 }
@@ -374,6 +383,8 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::generateAll(const SearchState2& sstate)
 {
+  if (in_quiesce) 
+    return;
   const NumEffectState& state = sstate.state();
   MoveLogProbVector all;
   feature_set().generateLogProb(state, env, limit, all);
