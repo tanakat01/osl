@@ -323,14 +323,17 @@ StandardFeatureSet::StandardFeatureSet(bool allow_load_failure)
   add(new TakeBackGroup());
   add(new CaptureGroup());
   add(new ContinueCapture());
+
   add(new AttackPin(true));
   add(new AttackPin(false));
   add(new Karanari());
   add(new RookDefense());
   add(new BadLance());
   add(new CheckGroup());
+
   add(new CheckmateIfCapture());
   add(new Threatmate());
+
   add(new SendOff());
   add(new FromEffectGroup());
   add(new PtypeAttackedGroup());

@@ -32,6 +32,8 @@ static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
   count_threatmate = 0, quiesce_checkmate=0;
 #endif
 
+// #define EXPERIMENTAL_QUIESCE
+
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
@@ -299,7 +301,12 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
       threatmate_limit /= 2;
     if (root_limit < 800)
       threatmate_limit /= 2;
-
+#ifdef EXPERIMENTAL_QUIESCE
+    if (curLimit() <= 400)
+      threatmate_limit /= 3;
+    else if (curLimit() <= 600)
+      threatmate_limit /= 2;
+#endif
     Move threatmate_move;
     recorder.gotoCheckmateSearch(state(), threatmate_limit);
 #ifdef CHECKMATE_COUNT
@@ -788,6 +795,17 @@ template <osl::Player P>
 int osl::search::AlphaBeta2Tree::
 quiesce(Window w)
 {
+#ifdef EXPERIMENTAL_QUIESCE
+  return quiesceExp<P>(w);
+#else
+  return quiesceStable<P>(w);
+#endif
+}
+
+template <osl::Player P>
+int osl::search::AlphaBeta2Tree::
+quiesceStable(Window w)
+{
   testStop();
   initPV();
   
@@ -936,6 +954,13 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 			   threatmate))
       goto finish;
   } 
+  for (MoveLogProb m = generator.nextMove<P>(*this); 
+       m.validMove(); m = generator.nextMove<P>(*this)) {
+    ++tried_moves;
+    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  } 
 
   // pawn drop foul?
   if (record.is_king_in_check) {
@@ -1030,6 +1055,13 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 			   threatmate))
       goto finish;
   } 
+  for (MoveLogProb m = generator.nextMove<P>(*this); 
+       m.validMove(); m = generator.nextMove<P>(*this)) {
+    ++tried_moves;
+    if (quiesceWithMove<P>(m.getMove(), w, depth_left-1, best_move, best_value,
+			   threatmate))
+      goto finish;
+  } 
 
   // pawn drop foul?
   if (record.is_king_in_check) {
@@ -1061,12 +1093,12 @@ showPV(std::ostream& os, int result, Move m) const
   boost::mutex::scoped_lock lk(shared->lock_io);
 #endif
   assert(m.isNormal()); // do not pass at root
+#ifdef SHOW_ALSO_OLD_PV
   MoveVector moves;
   size_t quiesce_start = (size_t)-1;
   moves.push_back(m);
   HashKey key = currentHash().newHashWithMove(m);
   table->getPV(key, moves, &quiesce_start);
-#ifdef SHOW_ALSO_OLD_PV
   os << "! " << std::setfill(' ') << std::setw(5) 
      << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   for (size_t i=0; i<moves.size(); ++i) {

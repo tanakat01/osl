@@ -170,6 +170,7 @@ namespace osl
       int alphaBetaSearchAfterMove(const MoveLogProb& move, 
 				   Window window, bool in_pv);
       template <Player P> int quiesce(Window);
+      template <Player P> int quiesceStable(Window);
       template <Player P> int quiesceExp(Window);
 
       template <Player P>
