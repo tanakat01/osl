@@ -288,15 +288,6 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 
     threatmate_limit = 4500-curDepth()*1000;
     threatmate_limit = std::max(threatmate_limit, 100);
-    if (curLimit() >= table->minimumRecordLimit())
-    {
-      threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
-    }
-    else
-    {
-      threatmate_limit /= 2;		// for safety against multiple calls
-    }
-
     if (! in_pv)
       threatmate_limit /= 2;
     if (root_limit < 800)
@@ -307,6 +298,16 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     else if (curLimit() <= 600)
       threatmate_limit /= 2;
 #endif
+
+    if (curLimit() >= table->minimumRecordLimit())
+    {
+      threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
+    }
+    else
+    {
+      threatmate_limit /= 2;		// for safety against multiple calls
+    }
+
     Move threatmate_move;
     recorder.gotoCheckmateSearch(state(), threatmate_limit);
 #ifdef CHECKMATE_COUNT
