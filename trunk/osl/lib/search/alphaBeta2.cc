@@ -1651,7 +1651,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 void osl::search::AlphaBeta2::setRoot(int limit)
 {
   SearchState2::setRoot(limit);
-  SimpleHashRecord *record = table->allocate(currentHash(), limit);
+  SimpleHashRecord *record = table->allocate(currentHash(), std::max(1000,limit));
   assert(record);
   setRootRecord(record);  
   move_type[curDepth()] = INITIAL;
