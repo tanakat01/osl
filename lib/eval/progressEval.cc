@@ -17,6 +17,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
+  effect_bonus = calculateEffectBonus(state);
   assert(initialized());
 }
 
@@ -98,6 +99,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
+  effect_bonus = calculateEffectBonus(new_state);
   invalidateCache();
 }
 
@@ -152,6 +154,53 @@ ProgressEval::calculateAttackRooks(const NumEffectState& state)
   return rooks;
 }
 
+int osl::eval::
+ProgressEval::calculateEffectBonus(const NumEffectState& state)
+{
+  return (calculateEffectBonusEach<BLACK>(state) +
+	  calculateEffectBonusEach<WHITE>(state));
+}
+
+// P is player with king (defense)
+template <osl::Player P>
+int osl::eval::
+ProgressEval::calculateEffectBonusEach(const NumEffectState& state)
+{
+  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
+
+  int result = 0;
+  for (int y = std::max(king.y() - 1, 1); y <= std::min(king.y() + 1, 9); ++y)
+  {
+    for (int x = std::max(king.x() - 1, 1);
+	 x <= std::min(king.x() + 1, 9); ++x)
+    {
+      const Position target(x, y);
+      const Piece p = state.getPieceAt(target);
+      int effect_diff = (state.countEffect(P, target) -
+			 state.countEffect(PlayerTraits<P>::opponent, target));
+      if ((effect_diff >= 0 && p.isEmpty()) ||
+	  (effect_diff >= 1 && !p.isEmpty() &&
+	   p.owner() == PlayerTraits<P>::opponent))
+      {
+	if ((P == BLACK && y == king.y() + 1) ||
+	    (P == WHITE && y == king.y() - 1))
+	  result += PtypeEvalTraits<PAWN>::val * 4 * 16;
+	else if (y == king.y())
+	  result += (PtypeEvalTraits<PAWN>::val * 2 +
+		     PtypeEvalTraits<PAWN>::val / 2) * 16;
+	else
+	  result += PtypeEvalTraits<PAWN>::val * 2 * 16;
+      }
+    }
+  }
+  if (result > 0 && state.countPiecesOnStand(P, GOLD) > 0)
+    result += PtypeEvalTraits<PAWN>::val * 16;
+  if (P == BLACK)
+    return result;
+  else
+    return -result;
+}
+
 void osl::eval::
 ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)
@@ -170,7 +219,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0, 0, 0);
   }
 }
 
