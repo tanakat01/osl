@@ -17,7 +17,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
-  effect_bonus = calculateEffectBonus(state);
+  calculateEffectBonus(state, effect_bonus, escape_bonus);
   assert(initialized());
 }
 
@@ -99,7 +99,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
-  effect_bonus = calculateEffectBonus(new_state);
+  calculateEffectBonus(new_state, effect_bonus, escape_bonus);
   invalidateCache();
 }
 
@@ -154,21 +154,29 @@ ProgressEval::calculateAttackRooks(const NumEffectState& state)
   return rooks;
 }
 
-int osl::eval::
-ProgressEval::calculateEffectBonus(const NumEffectState& state)
+void osl::eval::
+ProgressEval::calculateEffectBonus(const NumEffectState& state,
+				   int& bonus,
+				   CArray<int, 2> &escape_bonus)
 {
-  return (calculateEffectBonusEach<BLACK>(state) +
-	  calculateEffectBonusEach<WHITE>(state));
+  int black_bonus, white_bonus;
+  calculateEffectBonusEach<BLACK>(state, black_bonus,
+				  escape_bonus[playerToIndex(BLACK)]);
+  calculateEffectBonusEach<WHITE>(state, white_bonus,
+				  escape_bonus[playerToIndex(WHITE)]);
+  bonus = black_bonus + white_bonus;
 }
 
-// P is player with king (defense)
+// P is attacking player
 template <osl::Player P>
-int osl::eval::
-ProgressEval::calculateEffectBonusEach(const NumEffectState& state)
+void osl::eval::
+ProgressEval::calculateEffectBonusEach(const NumEffectState& state,
+				       int& bonus, int &escape_bonus)
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
 
   int result = 0;
+  int escape = 0;
   for (int y = std::max(king.y() - 1, 1); y <= std::min(king.y() + 1, 9); ++y)
   {
     for (int x = std::max(king.x() - 1, 1);
@@ -191,14 +199,30 @@ ProgressEval::calculateEffectBonusEach(const NumEffectState& state)
 	else
 	  result += PtypeEvalTraits<PAWN>::val * 2 * 16;
       }
+      if (p.isEmpty() && !state.hasEffectBy(PlayerTraits<P>::opponent, target))
+      {
+	if ((P == BLACK && y == king.y() + 1) ||
+	    (P == WHITE && y == king.y() - 1))
+	  escape += PtypeEvalTraits<PAWN>::val * 2;
+	else if (y == king.y())
+	  escape += PtypeEvalTraits<PAWN>::val;
+	else
+	  escape += PtypeEvalTraits<PAWN>::val / 4;
+      }
     }
   }
   if (result > 0 && state.countPiecesOnStand(P, GOLD) > 0)
     result += PtypeEvalTraits<PAWN>::val * 16;
   if (P == BLACK)
-    return result;
+  {
+    bonus = result;
+    escape_bonus = -bonus;
+  }
   else
-    return -result;
+  {
+    bonus = -result;
+    escape_bonus = bonus;
+  }
 }
 
 void osl::eval::
@@ -219,7 +243,8 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0, 0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0, 0, 0,
+			  0, 0);
   }
 }
 
