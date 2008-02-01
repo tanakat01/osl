@@ -46,6 +46,7 @@ namespace osl
       int mobility_bonus;
       int attack_rooks;
       int effect_bonus;
+      CArray<int, 2> escape_bonus;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
       };
@@ -86,7 +87,8 @@ namespace osl
 			      Progress16 white_defense,
 			      int minor_piece_bonus,
 			      int pin_bonus, int mobility_bonus,
-			      int attack_rooks, int effect_bonus)
+			      int attack_rooks, int effect_bonus,
+			      int black_escape_bonus, int white_escape_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
 	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
@@ -114,6 +116,8 @@ namespace osl
 	else if (attack_rooks == -2)
 	  result -= (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
 	result += effect_bonus;
+	result += black_escape_bonus * black.value() / 16;
+	result -= white_escape_bonus * white.value() / 16;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
@@ -136,7 +140,9 @@ namespace osl
 			     defense_effect.progress16(WHITE),
 			     minor_piece_bonus.value(progress16()),
 			     pin_bonus, mobility_bonus, attack_rooks,
-			     effect_bonus);
+			     effect_bonus,
+			     escape_bonus[playerToIndex(BLACK)],
+			     escape_bonus[playerToIndex(WHITE)]);
 	  return cache;
 	}
       }
@@ -159,11 +165,14 @@ namespace osl
 			    defense_effect.progress16(WHITE),
 			    minor_piece_bonus.value(progress16()),
 			    pin_bonus, mobility_bonus, attack_rooks,
-			    effect_bonus);
+			    effect_bonus,
+			    escape_bonus[playerToIndex(BLACK)],
+			    escape_bonus[playerToIndex(WHITE)]);
       }
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
-      int calculateEffectBonusEach(const NumEffectState& state);
+      void calculateEffectBonusEach(const NumEffectState& state,
+				    int& bonus, int &escape_bonus);
     public:
       static int infty()
       {
@@ -171,7 +180,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), 0, 0, 0, 0, 0);
+			    Progress16(0), 0, 0, 0, 0, 0, 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)
@@ -179,7 +188,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), Progress16(0), 0, 0, 0, 0, 0);
+			    Progress16(0), Progress16(0), 0, 0, 0, 0, 0, 0, 0);
       }
 
       const PieceMask pins(Player player) const { 
@@ -197,7 +206,9 @@ namespace osl
       int calculatePinBonus(const NumEffectState& state);
       int calculateMobilityBonus(const NumEffectState& state);
       int calculateAttackRooks(const NumEffectState& state);
-      int calculateEffectBonus(const NumEffectState& state);
+      void calculateEffectBonus(const NumEffectState& state,
+				int& bonus,
+				CArray<int, 2> &escape_bonus);
 
       int attackDefenseBonus() const
       {
