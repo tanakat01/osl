@@ -11,7 +11,9 @@ namespace osl
   namespace checkmate
   {
     // explicit template instantiation
+#ifdef CHECKMATE_TABLE_ALL
     template class OracleDisprover<SimpleCheckHashTable>;
+#endif
     template class OracleDisprover<DominanceTable>;
   }
 }

@@ -1,5 +1,6 @@
 // make_move.cc
 #include "osl/category/analyzer/categoryMoveVector.h"
+#include "osl/category/analyzer/generateCategoryMoves.h"
 #include "osl/category/standardMoveGenerator.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
@@ -59,9 +60,9 @@ void testState(const CategoryEnv& env)
   std::cout << *env.state;
   CategoryMoveVector moves;
   if (detailed)
-    moves.generateAndSetDetailed<StandardMoveGenerator>(env);
+    GenerateCategoryMoves::generateAndSetDetailed<StandardMoveGenerator>(env,moves);
   else
-    moves.generateAndSet<StandardMoveGenerator>(env);
+    GenerateCategoryMoves::generateAndSet<StandardMoveGenerator>(env,moves);
   for (CategoryMoveVector::const_iterator p=moves.begin();
        p!=moves.end(); ++p)
   {
