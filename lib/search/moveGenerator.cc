@@ -25,6 +25,7 @@
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/pieceEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/neighboring8.h"
 #include "osl/ptypeTable.h"
 #include "osl/directionTraits.h"
@@ -126,7 +127,7 @@ MoveGenerator::captureValue(Ptype ptype)
 }
 
 void osl::search::
-MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
+MoveGenerator::init(int l, SimpleHashRecord *r, const eval::ProgressEval& eval,
 		    const NumEffectState& state, Move hash_move,
 		    bool quiesce) 
 {
@@ -137,11 +138,11 @@ MoveGenerator::init(int l, SimpleHashRecord *r, Progress32 pr,
   cur_state = INITIAL;
   moves.clear();
   cur_index = tried = 0;
-  progress = pr;
+  progress = eval.progress32();
 
-  marker.clear();
-  env.my_pin = effect_util::Pin::make(state, state.getTurn());
-  env.op_pin = effect_util::Pin::make(state, alt(state.getTurn()));
+  marker.clear(); 
+  env.my_pin = eval.pins(state.getTurn());
+  env.op_pin = eval.pins(alt(state.getTurn()));
   env.sendoffs.clear();
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);

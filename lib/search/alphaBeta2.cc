@@ -443,7 +443,7 @@ AlphaBeta2Tree::nextMove()
     move_type[curDepth()] = TACTICAL; 
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
     assert(curLimit() > 0);
-    generator.init(curLimit(), record, eval.progress32(), state(), 
+    generator.init(curLimit(), record, eval, state(), 
 		   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
@@ -935,7 +935,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 
   Move prev_best = record.qrecord.bestMove();
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, eval.progress32(), state(), 
+  generator.init(200, &record, eval, state(), 
 		 prev_best, true);
   int tried_moves = 0;
   // previous ºÇÁ±¼ê¤ò»î¤¹
@@ -1028,7 +1028,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
     }
   }
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, eval.progress32(), state(), 
+  generator.init(200, &record, eval, state(), 
 		 Move(), true);
   int tried_moves = 0;
   Move best_move;
@@ -1493,7 +1493,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     assert(curLimit() > 0);
-    generator.init(curLimit(), record, eval.progress32(), state(), last_best_move.getMove());
+    generator.init(curLimit(), record, eval, state(), last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
     generator.generateAll<P>(*this, raw_moves);
