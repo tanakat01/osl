@@ -22,16 +22,9 @@ namespace osl
       class CategoryMoveVector
 	: public osl::slist<CategoryMoves>
       {
-	class Helper;
-	class DetailFinder;
       public:
 	CategoryMoveVector();
-	~CategoryMoveVector();
-	
-	template <class Categories>
-	void generateAndSet(const CategoryEnv& env);
-	template <class Categories>
-	void generateAndSetDetailed(const CategoryEnv& env);
+	~CategoryMoveVector();	
       };
     } // namespace analyzer
   } // namespace category

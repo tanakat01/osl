@@ -2,6 +2,8 @@
 #include "osl/checkmate/dualCheckmateSearcher.tcc"
 #include "osl/checkmate/checkmateSearcher.tcc"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/checkmate/oracleProver.tcc"
+#include "osl/checkmate/oracleDisprover.tcc"
 
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/analyzer/proofTreeDepth.h"
