@@ -17,7 +17,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
-  calculateEffectBonus(state, effect_bonus, escape_bonus);
+  calculateAttackEscapeBonus(state, effect_bonus, escape_bonus);
   assert(initialized());
 }
 
@@ -99,7 +99,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
-  calculateEffectBonus(new_state, effect_bonus, escape_bonus);
+  calculateAttackEscapeBonus(new_state, effect_bonus, escape_bonus);
   invalidateCache();
 }
 
@@ -155,23 +155,23 @@ ProgressEval::calculateAttackRooks(const NumEffectState& state)
 }
 
 void osl::eval::
-ProgressEval::calculateEffectBonus(const NumEffectState& state,
-				   int& bonus,
-				   CArray<int, 2> &escape_bonus)
+ProgressEval::calculateAttackEscapeBonus(const NumEffectState& state,
+					 int& bonus,
+					 CArray<int, 2> &escape_bonus)
 {
   int black_bonus, white_bonus;
-  calculateEffectBonusEach<BLACK>(state, black_bonus,
-				  escape_bonus[playerToIndex(BLACK)]);
-  calculateEffectBonusEach<WHITE>(state, white_bonus,
-				  escape_bonus[playerToIndex(WHITE)]);
+  calculateAttackEscapeBonusEach<BLACK>(state, black_bonus,
+					escape_bonus[playerToIndex(BLACK)]);
+  calculateAttackEscapeBonusEach<WHITE>(state, white_bonus,
+					escape_bonus[playerToIndex(WHITE)]);
   bonus = black_bonus + white_bonus;
 }
 
 // P is attacking player
 template <osl::Player P>
 void osl::eval::
-ProgressEval::calculateEffectBonusEach(const NumEffectState& state,
-				       int& bonus, int &escape_bonus)
+ProgressEval::calculateAttackEscapeBonusEach(const NumEffectState& state,
+					     int& bonus, int &escape_bonus)
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
 

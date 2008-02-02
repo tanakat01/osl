@@ -33,6 +33,7 @@ namespace osl
       typedef endgame::AttackDefense endgame_eval_t;
       typedef progress::Effect5x3 progress_t;
       typedef progress::Effect5x3d defense_t;
+      static int escape_up_bonus;
     private:
       opening_eval_t opening_eval;
       endgame_eval_t endgame_eval;
@@ -171,8 +172,8 @@ namespace osl
       }
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
-      void calculateEffectBonusEach(const NumEffectState& state,
-				    int& bonus, int &escape_bonus);
+      void calculateAttackEscapeBonusEach(const NumEffectState& state,
+					  int& bonus, int &escape_bonus);
     public:
       static int infty()
       {
@@ -206,9 +207,9 @@ namespace osl
       int calculatePinBonus(const NumEffectState& state);
       int calculateMobilityBonus(const NumEffectState& state);
       int calculateAttackRooks(const NumEffectState& state);
-      void calculateEffectBonus(const NumEffectState& state,
-				int& bonus,
-				CArray<int, 2> &escape_bonus);
+      void calculateAttackEscapeBonus(const NumEffectState& state,
+				      int& bonus,
+				      CArray<int, 2> &escape_bonus);
 
       int attackDefenseBonus() const
       {
