@@ -30,7 +30,11 @@
 #include "osl/ptypeTable.h"
 #include "osl/directionTraits.h"
 #include "osl/boardTable.h"
+#include "osl/stat/average.h"
 #include <iostream>
+#include <iomanip>
+
+// #define STAT_WIDTH_VS_LIMIT
 
 #ifndef NDEBUG
 #  define SAFE_MOVE_ONLY
@@ -71,6 +75,29 @@ namespace osl
     const CArray<const char *, MoveGenerator::FINISH> MoveGenerator::GeneratorNames = {{
       "INITIAL", "KING_ESCAPE", "TAKEBACK", "BREAK_THREATMATE", "TACTICAL", "SENTINEL", "TESUJI", "ALL", 
     }};
+#ifdef STAT_WIDTH_VS_LIMIT
+    struct WidthVSLimit 
+    {
+      CArray<stat::Average,10> averages;
+
+      ~WidthVSLimit()
+      {
+	report();
+      }
+      stat::Average& average(int limit) 
+      {
+	limit /= 100 - 3;
+	return averages[std::min(std::max(limit,0),(int)averages.size()-1)];
+      }
+      void report()
+      {
+	std::cerr << "WidthVSLimit@MoveGenerator\n";
+	for (int limit=300; limit<300+(int)averages.size()*100; limit+=100) {
+	  std::cerr << std::setw(5) << limit << " " << average(limit).getAverage() << std::endl;
+	}
+      }
+    } Width_VS_Limit;
+#endif
   }
 }
 
@@ -389,6 +416,9 @@ MoveGenerator::generateAll(const SearchState2& sstate)
   const NumEffectState& state = sstate.state();
   MoveLogProbVector all;
   feature_set().generateLogProb(state, env, limit, all);
+#ifdef STAT_WIDTH_VS_LIMIT
+  const size_t moves_size_before = moves.size();
+#endif
   for (size_t i=0; i<all.size(); ++i) {
     const Move m = all[i].getMove();
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
@@ -411,6 +441,9 @@ MoveGenerator::generateAll(const SearchState2& sstate)
       moves.push_back(MoveLogProb(all[i].getMove(), limit));
     }
   }
+#ifdef STAT_WIDTH_VS_LIMIT
+  Width_VS_Limit.average(limit).add(moves.size() - moves_size_before);
+#endif
 }
 
 void osl::search::
