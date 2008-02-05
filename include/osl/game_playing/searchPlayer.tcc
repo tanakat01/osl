@@ -5,7 +5,9 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
-#include "osl/category/bigramPosition.h"
+#ifdef MORE_BIGRAM
+#  include "osl/category/bigramPosition.h"
+#endif
 #include "osl/container/moveStack.h"
 #include "osl/misc/realTime.h"
 
@@ -78,8 +80,10 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 		       &stop_ntesuki, state.state());
   boost::thread ntesuki_thread(thread);
 #endif
+#ifdef MORE_BIGRAM
   category::BigramHistory::setupTable(state.getInitialState(),
 				      state.state(), history);
+#endif
   searcher.setHistory(history);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   searcher.setBigramKillerMove(*bigram_ptr);

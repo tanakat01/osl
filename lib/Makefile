@@ -152,9 +152,9 @@ CHECKMATE_OBJS = $(STD_CHECKMATE_OBJS) \
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
 	ntesukiMoveGenerator.o
-STD_CATEGORY_OBJS = bigramPosition.o breakThreatmate.o \
+STD_CATEGORY_OBJS = breakThreatmate.o \
 	analyzer/categoryMoveVector.o 
-CATEGORY_OBJS = $(STD_CATEGORY_OBJS) \
+CATEGORY_OBJS = $(STD_CATEGORY_OBJS) bigramPosition.o \
 	standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
 	capture.o escape.o promote.o addEffect.o ptypePosition.o \
 	mate.o defense.o probTable.o kingEscape.o gold.o\
