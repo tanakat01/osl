@@ -32,6 +32,7 @@ namespace osl
       int moveToIndex(osl::Move move, bool from) const;
     };
 
+#ifdef MORE_BIGRAM
     struct BigramTable
     {
       typedef std::map<int,osl::stl::vector<std::pair<int, int> > > map_t;
@@ -126,7 +127,7 @@ namespace osl
 	probTable.generate(env, out);
       }
     };
-
+#endif
     struct KingNeighborBigramTable
     {
       typedef std::map<int,osl::stl::vector<std::pair<int, int> > > map_t;

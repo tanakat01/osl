@@ -18,7 +18,9 @@ namespace osl
 class CategoryBigramTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CategoryBigramTest);
+#ifdef MORE_BIGRAM
   CPPUNIT_TEST(testGenerate);
+#endif
   CPPUNIT_TEST(test5x5);
   CPPUNIT_TEST_SUITE_END();
  public:
@@ -29,6 +31,7 @@ class CategoryBigramTest : public CppUnit::TestFixture
 
 CPPUNIT_TEST_SUITE_REGISTRATION(osl::CategoryBigramTest);
 
+#ifdef MORE_BIGRAM
 void osl::CategoryBigramTest::testGenerate()
 {
   osl::record::csa::CsaString csa("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -119,6 +122,7 @@ void osl::CategoryBigramTest::testGenerate()
     CPPUNIT_ASSERT(lastMoves[i].getLogProb() <= 500);
   }
 }
+#endif
 
 void osl::CategoryBigramTest::test5x5()
 {

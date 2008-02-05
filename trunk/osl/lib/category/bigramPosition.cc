@@ -11,12 +11,14 @@ namespace osl
 {
   namespace category
   {
-    BigramTable BigramPosition::probTable(OslConfig::home_c_str(), "prev");
-    BigramTable SamePlayerBigramPosition::probTable(OslConfig::home_c_str(), "prev-prev");
     KingNeighborBigramTable BigramAttack::probTable(OslConfig::home_c_str(), "attack");
     KingNeighborBigramTable BigramDefense::probTable(OslConfig::home_c_str(), "defense");
-    BigramHistoryTable BigramHistory::probTable(1);
     static BigramHelper bigramHelper = BigramHelper();
+#ifdef MORE_BIGRAM
+    BigramTable BigramPosition::probTable(OslConfig::home_c_str(), "prev");
+    BigramTable SamePlayerBigramPosition::probTable(OslConfig::home_c_str(), "prev-prev");
+    BigramHistoryTable BigramHistory::probTable(1);
+#endif
   }
 }
 
@@ -125,7 +127,7 @@ indexToMove(int value, const CategoryEnv::effect_state_t& state) const
   }
 }
 
-
+#ifdef MORE_BIGRAM
 osl::category::BigramTable::
 BigramTable() : table(new map_t)
 {
@@ -304,6 +306,7 @@ generate(const CategoryEnv& env, MoveLogProbVector& out) const
     }
   }
 }
+#endif
 
 osl::category::KingNeighborBigramTable::
 KingNeighborBigramTable() : table(new map_t)
