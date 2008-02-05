@@ -747,7 +747,7 @@ register_table:
   {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
-    best_value = brinkmatePenalty(P, curLimit()) + eval.value();
+    best_value = brinkmatePenalty(P, std::max(1,16-curDepth())*256) + eval.value();
 
     // (この深さでは)上限==下限
     record->setAbsoluteValue(best_move, best_value, curLimit());
