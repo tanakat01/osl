@@ -22,6 +22,11 @@
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/stat/ratio.h"
 
+#ifdef STAT_WIDTH_VS_LIMIT
+#  include "osl/stat/average.h"
+#  include <iostream>
+#endif
+
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
 
 #ifdef RICH_QSEARCH
@@ -282,6 +287,27 @@ examineCapture(QuiescenceRecord *record,
   return false;
 }
 
+#ifdef STAT_WIDTH_VS_LIMIT
+namespace osl 
+{
+  namespace 
+  {
+    struct Reporter
+    {
+      stat::Average average;
+      int count;
+      Reporter() : count(0) {}
+      ~Reporter()
+      {
+	std::cerr << "QuiescenceSearch2 " << average.getAverage() << std::endl;
+      }
+      void newRoot() { average.add(count); count=0; }
+      void add() { ++count; }
+    } _reporter;
+  }
+}
+#endif
+
 template <class EvalT>
 template <osl::Player P, bool has_record, bool has_dont_capture, 
 	  osl::search::QSearchTraits::MoveType move_type> 
@@ -337,7 +363,10 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     else
     {
       eval_t new_ev = ev;
-
+#ifdef STAT_WIDTH_VS_LIMIT
+      if (depthFromRoot() == 0)
+	_reporter.add();
+#endif
       assert(next_sennichite.isNormal());
       typedef QSearch2NextMove<QuiescenceSearch2,P> helper_t;
       if (has_record && alpha != beta
@@ -546,6 +575,10 @@ int osl::search::QuiescenceSearch2<EvalT>::
 searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
 	       int additional_depth)
 {
+#ifdef STAT_WIDTH_VS_LIMIT
+  if (depthFromRoot() == 0)
+    _reporter.newRoot();
+#endif
 #ifdef QSEARCH_DEBUG
   if (depthFromRoot() == 0)
     QuiescenceLog::enter(state.state());
