@@ -93,7 +93,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
   RatedMoveVector my_moves;
 
   misc::PerfMon clock;
-  f.generateRating(state, env, my_moves);
+  f.generateRating(state, env, 1400, my_moves);
   
   const size_t consumed = clock.stop();
   if (my_moves.size())
