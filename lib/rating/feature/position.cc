@@ -1,19 +1,32 @@
 /* position.cc
  */
 #include "osl/rating/feature/position.h"
+#include "osl/ptypeTable.h"
 #include <sstream>
 
-const std::string osl::rating::RelativeKingX::name(int x, bool /*attack*/) 
+const std::string osl::rating::
+RelativeKingX::name(int x, int old_x, bool /*attack*/, Ptype ptype)
 {
   std::ostringstream os;
-  os << "X" << x;
+  os << "X";
+  if (old_x == 9)
+      os << "d";
+  else 
+      os << old_x << "->";
+  os << x << Ptype_Table.getCsaName(ptype);
   return os.str();
 }
 
-const std::string osl::rating::RelativeKingY::name(int y, bool /*attack*/) 
+const std::string osl::rating::
+RelativeKingY::name(int y, int old_y, bool /*attack*/, Ptype ptype)
 {
   std::ostringstream os;
-  os << "Y" << y;
+  os << "Y";
+  if (old_y == 9)
+      os << "d";
+  else 
+      os << old_y << "->";
+  os << y << Ptype_Table.getCsaName(ptype);
   return os.str();
 }
 

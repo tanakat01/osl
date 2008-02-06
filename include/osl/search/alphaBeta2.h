@@ -42,6 +42,7 @@ namespace osl
       enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
       /** 現在の深さでの作成状態, nextMove() で利用 */
       CArray<MoveType, MaxDepth> move_type;
+      CArray<bool, MaxDepth> in_pv;
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
       uint64_t blocking;	// obsolete

@@ -70,7 +70,7 @@ void MoveGeneratorTest::testCopy()
       record.is_king_in_check = EffectUtil::isKingInCheck(sstate.state().getTurn(), sstate.state());
       eval::ProgressEval eval(sstate.state());
 
-      gen.init(limit, &record, eval, sstate.state(), Move());
+      gen.init(limit, &record, eval, sstate.state(), true, Move());
       MoveGenerator gen2(gen);
       MoveLogProbVector search_moves;
       gen.generateAll(sstate.state().getTurn(), sstate, search_moves);
@@ -119,7 +119,7 @@ void MoveGeneratorTest::testAllMoves()
       record.is_king_in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
       eval::ProgressEval eval(state);
       SearchState2 sstate(state, checkmate);
-      gen.init(2000, &record, eval, state, Move());
+      gen.init(2000, &record, eval, state, true, Move());
       MoveLogProbVector search_moves;
       gen.generateAll(state.getTurn(), sstate, search_moves);
       if (search_moves.size() > all_moves.size()) {
@@ -147,7 +147,7 @@ void MoveGeneratorTest::testAllMoves()
 	  category::analyzer::CategoryMoveVector a;
 	  MoveGenerator g2;
 	  eval::ProgressEval eval(state);
-	  gen.init(400, &record, eval, state, Move());
+	  gen.init(400, &record, eval, state, true, Move());
 	  gen.generateAll(state.getTurn(), sstate, a);
 	  for (category::analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
 	    std::cerr << p->category << "\n";

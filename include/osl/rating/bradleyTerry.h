@@ -19,6 +19,8 @@ namespace osl
       int kisen_start;
       size_t num_cpus, num_records;
       int verbose;
+      int fix_group;
+      size_t min_rating;
     public:
       BradleyTerry(FeatureSet& features, const std::string& kisen_file, int kisen_start=0);
       ~BradleyTerry();
@@ -26,7 +28,9 @@ namespace osl
       void setNumCpus(int new_num_cpus) { num_cpus = new_num_cpus; };
       void setNumRecords(size_t new_num_records) { num_records = new_num_records; };
       void setOutputDirectory(const std::string& new_output) { output_directory = new_output; };
+      void setFixGroup(int new_fix_group) { fix_group = new_fix_group; };
       void setVerbose(int new_verbose) { verbose = new_verbose; };
+      void setMinRating(int new_min) { min_rating = new_min; };
       
       void iterate();
     private:
@@ -37,7 +41,9 @@ namespace osl
 
       class Thread;
       friend class Thread;
-      void accumulate(size_t g, size_t first, size_t last, valarray_t& wins, std::valarray<long double>& denominator) const;
+      size_t accumulate(size_t g, size_t first, size_t last, valarray_t& wins, std::valarray<long double>& denominator) const;
+    public:
+      static std::string makeIpx(const std::string& kisen_filename);
     };
   }
 }

@@ -349,6 +349,18 @@ namespace osl
 	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
 	return mask.any();
       }
+      /** return a piece s.t. owner == attack, ptype == PTYPE, has effect on target.  return Piece::EMPTY() otherwise */
+      template <Ptype PTYPE>
+      const Piece effectPtype(Player attack, Position target) const
+      {
+	mask_t mask=getEffect(target).getMask(PtypeFuns<PTYPE>::indexNum);
+	mask&=mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
+	const PieceMask& onBoardMask=getOnBoardMask(attack);
+	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
+	if (mask.none())
+	  return Piece::EMPTY();
+	return getPieceOf(mask.takeOneBit());
+      }
 
       /**
        * 利きの数を2まで数える

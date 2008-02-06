@@ -4,6 +4,7 @@
 #define _BIGRAMATTACK_H
 
 #include "osl/rating/feature.h"
+#include "osl/category/bigramPosition.h"
 
 namespace osl
 {
@@ -67,6 +68,22 @@ namespace osl
       {
 	int index = this->index(state, move, env, same, focus_x);
 	return index == property;
+      }
+    };
+
+    class BigramAttackTable : public Feature
+    {
+      int first, last;
+    public:
+      static const std::string name(int first);
+      BigramAttackTable(int f, int l) : Feature(name(f)), first(f), last(l)
+      {
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	category::CategoryEnv e(&state, last, &env.history);
+	const int prob = category::BigramAttack::probability(e, move);
+	return first <= prob && prob < last;
       }
     };
   }

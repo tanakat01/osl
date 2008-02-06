@@ -23,6 +23,7 @@ namespace osl
       }
       virtual ~Feature();
       virtual bool match(const NumEffectState& state, Move, const RatingEnv&) const =0;
+      virtual bool effectiveInCheck() const { return false; }
       const std::string& name() const { return my_name; }
     };
 
@@ -36,6 +37,7 @@ namespace osl
       {
 	return env.history.hasLastMove() && move.to() == env.history.lastMove().to();
       }
+      virtual bool effectiveInCheck() const { return true; }
     };
 
     class TakeBack2 : public Feature
@@ -50,6 +52,7 @@ namespace osl
 	  && move.to() == env.history.lastMove().to()
 	  && move.to() == env.history.lastMove(2).to();
       }
+      bool effectiveInCheck() const { return true; }
     };
 
 
@@ -82,37 +85,38 @@ namespace osl
 	  && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
       }
       static const CArray<const char*,4> check_property;
+      bool effectiveInCheck() const { return true; }
     };
 
     class SendOff : public Feature
     {
+      bool capture;
     public:
-      SendOff() : Feature("SendOff") {}
+      SendOff(bool c) : Feature("SendOff"), capture(c) {}
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	return env.sendoffs.isMember(move.to());
+	return env.sendoffs.isMember(move.to()) && (move.capturePtype() !=PTYPE_EMPTY) == capture;
       }
     };
 
     class Block : public Feature
     {
-      int property;
+      int self, opponent;
     public:
-      Block(int p) : Feature((p == 0 ? "Block" : (p == 1 ? "BlockSelf" : "BlockBoth"))), property(p) {}
+      static const std::string name(int self, int opponent);
+      Block(int s, int o) : Feature(name(s, o)), self(s), opponent(o) {}
+      static int count(const NumEffectState& state, Position position, Player player) 
+      {
+	return (state.effectPtype<LANCE>(player, position).ptype() == LANCE)
+	  + state.hasEffectByPtype<BISHOP>(player, position)
+	  + state.hasEffectByPtype<ROOK>(player, position);
+      }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	const bool block = state.hasEffectByPtype<LANCE>(alt(move.player()), move.to())
-	  || state.hasEffectByPtype<BISHOP>(alt(move.player()), move.to())
-	  || state.hasEffectByPtype<ROOK>(alt(move.player()), move.to());
-	const bool block_self = state.hasEffectByPtype<LANCE>(move.player(), move.to())
-	  || state.hasEffectByPtype<BISHOP>(move.player(), move.to())
-	  || state.hasEffectByPtype<ROOK>(move.player(), move.to());
-	if (property == 0)
-	  return block && !block_self;
-	if (property == 1)
-	  return !block && block_self;
-	return block && block_self;
+	return count(state, move.to(), state.getTurn()) == self
+	  && count(state, move.to(), alt(state.getTurn())) == opponent;
       }
+      bool effectiveInCheck() const { return true; }
     };
 
     // { none, tate, naname, both }
@@ -146,6 +150,7 @@ namespace osl
 	return index(state, move) == property;
       }
       static const std::string name(int property);
+      bool effectiveInCheck() const { return true; }
     };
 
     class ContinueCapture : public Feature
@@ -154,38 +159,87 @@ namespace osl
       ContinueCapture() : Feature("Cont.Capture") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from();
+	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from()
+	  && move.capturePtype() != PTYPE_EMPTY;
       }
     };
 
-    class AttackPin : public Feature
+    /** 取った駒をすぐ使う */
+    class DropCaptured : public Feature
     {
-      bool attack;
+      Ptype ptype;
     public:
-      AttackPin(bool a) : Feature(a ? "PinAttack" : "PinDefense"), attack(a) {}
+      DropCaptured(Ptype ptype);
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	if (isMajor(move.ptype()))
-	  return false;
-	PieceMask pins = (attack ? env.op_pin : env.my_pin);
-	while (pins.any()) {
-	  const Piece p = state.getPieceOf(pins.takeOneBit());
-	  if (state.hasEffectFromTo(move.ptypeO(), move.to(), p.position()))
-	    return true;
-	}
-	return false;
+	return move.isDrop() && move.ptype() == ptype
+	  && env.history.hasLastMove(2) && env.history.lastMove(2).isNormal()
+	  && env.history.lastMove(2).capturePtype() != PTYPE_EMPTY
+	  && unpromote(env.history.lastMove(2).capturePtype()) == ptype;
       }
     };
 
-    class Karanari : public Feature
+    class Chase : public Feature
     {
     public:
-      Karanari() : Feature("Karanari") {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      enum OpponentType { CAPTURE, DROP, ESCAPE, OTHER, };
+    private:
+      Ptype self, target;
+      bool drop;
+      OpponentType opponent_type;
+    public:
+      Chase(Ptype s, Ptype t, bool d, OpponentType o) 
+	: Feature(name(s,t,d,o)), self(s), target(t), drop(d), opponent_type(o) {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	return move.isPromote() && move.capturePtype() == PTYPE_EMPTY
-	  && isMajorBasic(move.oldPtype()) && move.from().canPromote(move.player())
-	  && move.to().canPromote(move.player());
+	const Move last_move = env.history.lastMove();
+	if (! last_move.isNormal())
+	  return false;
+	if (! (move.ptype() == self && last_move.ptype() == target
+	       && drop == move.isDrop()))
+	  return false;
+	switch (opponent_type) {
+	case CAPTURE:
+	  if (last_move.capturePtype() == PTYPE_EMPTY)
+	    return false;
+	  break;
+	case DROP:
+	  if (! last_move.isDrop())
+	    return false;
+	  break;
+	case ESCAPE:
+	  if (last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY
+	      || ! state.hasEffectBy(state.getTurn(), last_move.from()))
+	    return false;
+	  break;
+	case OTHER:
+	  if (last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY)
+	    return false;
+	  break;
+	}
+	return state.hasEffectFromTo(move.ptypeO(), move.to(), last_move.to());
+      }
+      static const std::string name(Ptype, Ptype, bool, OpponentType);
+    };
+
+    class ImmediateAddSupport : public Feature
+    {
+      class Test;
+      Ptype self, attack;
+    public:
+      ImmediateAddSupport(Ptype self, Ptype attack);
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const;
+      bool effectiveInCheck() const { return true; }
+      static int index(const NumEffectState& state, Move move, const RatingEnv& env);
+    };
+
+    class EscapePin : public Feature
+    {
+    public:
+      EscapePin() : Feature("EscapePin") {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	return move.ptype() == KING && env.my_pin.any();
       }
     };
 
@@ -214,20 +268,44 @@ namespace osl
 
     class BadLance : public Feature
     {
+      bool has_effect;
     public:
-      BadLance() : Feature("BadLance") 
+      explicit BadLance(bool h) : Feature(h ? "StrongBadLance" : "WeakBadLance"), has_effect(h)
       {
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      static bool basicMatch(const NumEffectState& state, Move move, Position front) 
       {
 	if (! (move.isDrop() && move.ptype() == LANCE))
 	  return false;
-	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
-	return state.hasEffectBy(alt(move.player()), front)
+	return state.getPieceOnBoard(front).isEmpty()
 	  && state.hasPieceOnStand(alt(move.player()), PAWN)
 	  && !state.isPawnMaskSet(alt(move.player()), front.x());
       }
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      {
+	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
+	return basicMatch(state, move, front)
+	  && ((!has_effect) ^ state.hasEffectBy(alt(move.player()), front));
+      }
     };
+
+    class PawnAttack : public Feature
+    {
+    public:
+      PawnAttack() : Feature("PawnAttack") 
+      {
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (move.isDrop() && move.ptype() == PAWN))
+	  return false;
+	const Move last_move = env.history.lastMove();
+	if (! last_move.isNormal() || last_move.capturePtype() == PTYPE_EMPTY)
+	  return false;
+	return last_move.capturePtype() == PAWN && last_move.to().x() == move.to().x();
+      }
+    };
+    
   }
 }
 

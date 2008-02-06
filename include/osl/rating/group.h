@@ -35,6 +35,7 @@ namespace osl
 		      const vector<double>& weights) const;
       bool load(const std::string& directory, const range_t& range, 
 		vector<double>& weights) const;
+      virtual bool effectiveInCheck() const { return (*this)[0].effectiveInCheck(); }
     };
 
     struct TakeBackGroup : public Group
@@ -58,6 +59,7 @@ namespace osl
 	  return 0;
 	return 1;
       }
+      bool effectiveInCheck() const { return true; }
     };
 
     struct CheckGroup : public Group
@@ -84,15 +86,15 @@ namespace osl
 	  index = direct + 2;
 	return index;
       }
+      bool effectiveInCheck() const { return true; }
     };
 
-    struct BlockGroup : public Group
+    struct SendOffGroup : public Group
     {
-      BlockGroup() : Group("Block")
+      SendOffGroup() : Group("SendOff")
       {
-	push_back(new Block(0));
-	push_back(new Block(1));
-	push_back(new Block(2));
+	push_back(new SendOff(0));
+	push_back(new SendOff(1));
       }
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
@@ -101,15 +103,34 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	const bool block = state.hasEffectByPtype<LANCE>(alt(move.player()), move.to())
-	  || state.hasEffectByPtype<BISHOP>(alt(move.player()), move.to())
-	  || state.hasEffectByPtype<ROOK>(alt(move.player()), move.to());
-	const bool block_self = state.hasEffectByPtype<LANCE>(move.player(), move.to())
-	  || state.hasEffectByPtype<BISHOP>(move.player(), move.to())
-	  || state.hasEffectByPtype<ROOK>(move.player(), move.to());
-	const int index = block + block_self*2 -1;
+	if (! env.sendoffs.isMember(move.to()))
+	  return -1;
+	return move.capturePtype() != PTYPE_EMPTY;
+      }
+    };
+
+    struct BlockGroup : public Group
+    {
+      BlockGroup() : Group("Block")
+      {
+	for (int s=0; s<=3; ++s) {
+	  for (int o=0; o<=3; ++o) {
+	    push_back(new Block(s, o));
+	  }
+	}
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	const int index = Block::count(state, move.to(), state.getTurn())*4
+	  + Block::count(state, move.to(), alt(state.getTurn()));
 	return index;
       }
+      bool effectiveInCheck() const { return true; }
     };
 
     struct OpenGroup : public Group
@@ -129,8 +150,98 @@ namespace osl
 	const int index = Open::index(state, move);
 	return index;
       }
+      bool effectiveInCheck() const { return true; }
     };
 
+    struct ChaseGroup : public Group
+    {
+      ChaseGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const;
+    };
+
+    struct PinGroup : public Group
+    {
+      PinGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const;
+    };
+
+    struct KaranariGroup : public Group
+    {
+      KaranariGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv&) const;
+    };
+
+    struct ImmediateAddSupportGroup : public Group
+    {
+      ImmediateAddSupportGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	return ImmediateAddSupport::index(state, move, env);
+      }
+    };
+
+    struct DropCapturedGroup : public Group
+    {
+      DropCapturedGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (move.isDrop() && env.history.hasLastMove(2)))
+	  return -1;
+	const Move last2_move = env.history.lastMove(2);
+	if (! (last2_move.isNormal()
+	       && last2_move.capturePtype() != PTYPE_EMPTY
+	       && unpromote(last2_move.capturePtype()) == move.ptype()))
+	  return -1;
+	return move.ptype() - PTYPE_BASIC_MIN;
+      }
+    };
+
+    struct BadLanceGroup : public Group
+    {
+      BadLanceGroup() : Group("BadLance")
+      {
+	push_back(new BadLance(false));
+	push_back(new BadLance(true));
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
+	if (! BadLance::basicMatch(state, move, front))
+	  return -1;
+	const int index = state.hasEffectBy(alt(move.player()), front);
+	return index;
+      }
+    };
   }
 }
 

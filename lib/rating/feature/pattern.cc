@@ -3,10 +3,13 @@
 #include "osl/rating/feature/pattern.h"
 #include <sstream>
 
-const std::string osl::rating::Pattern::name(Direction d, Ptype self, Ptype target, bool same) 
+const std::string osl::rating::Pattern::name(Direction d, Direction d2, Ptype self, Ptype target, bool same) 
 {
   std::ostringstream os;
-  os << d << "-" << Ptype_Table.getCsaName(self) << "-" 
+  os << d;
+  if (d2 != Pattern::INVALID)
+      os << d2;
+  os << "-" << Ptype_Table.getCsaName(self) << "-" 
      << Ptype_Table.getCsaName(target) << (same ? "=" : "!");
   return os.str();
 }
@@ -34,11 +37,10 @@ PatternLong::PatternLong(Direction d, Ptype s, LongTarget t)
 }
 
 const osl::rating::PiecePosition osl::rating::
-PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction) 
+PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Offset diff) 
 {
   Position cur = start;
   assert(cur.isOnBoard());
-  const Offset diff = Board_Table.getOffset(player, direction);
   assert(! diff.zero());
   cur += diff;
   while (state.getPieceAt(cur) == Piece::EMPTY())
@@ -51,6 +53,13 @@ PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player pla
   if (cur == start)
     return std::make_pair(p, cur); // EDGE
   return std::make_pair(state.getPieceOnBoard(cur), cur); // EMPTY
+}
+
+const osl::rating::PiecePosition osl::rating::
+PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction) 
+{
+  const Offset diff = Board_Table.getOffset(player, direction);
+  return nextPieceOrEnd(state, start, player, diff);
 }
 
 const osl::rating::PiecePosition osl::rating::
@@ -85,4 +94,41 @@ PatternLong2::name(Direction d, Ptype self)
   return os.str();
 }
 
+osl::rating::
+PatternBlock::PatternBlock(Ptype s, Ptype a, LongTarget t) 
+  : Feature(std::string(Ptype_Table.getCsaName(s))/*+"-"+Ptype_Table.getCsaName(a)+">"*/+t.name()), 
+    self(s), attack(a), target(t)
+{
+}
+
+const osl::rating::PiecePosition osl::rating::
+PatternBlock::find(const NumEffectState& state, Move move, Ptype ap) 
+{
+  Piece attack;
+  if (ap == LANCE) {
+    attack = state.effectPtype<LANCE>(alt(state.getTurn()), move.to());
+    if (attack.ptype() == LANCE) 
+      return PatternLong::nextPieceOrEnd
+	(state, move.to(), move.player(), 
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+  } else if (ap == BISHOP) {
+    attack = state.effectPtype<BISHOP>(alt(state.getTurn()), move.to());
+    if (attack.isPiece()) 
+      return PatternLong::nextPieceOrEnd
+	(state, move.to(), move.player(), 
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+  } else if (ap == ROOK) {
+    attack = state.effectPtype<ROOK>(alt(state.getTurn()), move.to());
+    if (attack.isPiece()) 
+      return PatternLong::nextPieceOrEnd
+	(state, move.to(), move.player(), 
+	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
+  }
+  return std::make_pair(Piece::EDGE(), Position::STAND());
+}
+
 /* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

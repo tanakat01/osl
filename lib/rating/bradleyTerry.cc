@@ -4,8 +4,6 @@
 #include "osl/rating/group.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/effect_util/sendOffPosition.h"
-#include "osl/effect_util/pin.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/kisen.h"
 #include "osl/container/moveVector.h"
@@ -17,7 +15,7 @@
 osl::rating::
 BradleyTerry::BradleyTerry(FeatureSet& f, const std::string& kisen_file, int kisen_start)
   : features(f), kisen_filename(kisen_file), kisen_start(kisen_start), num_cpus(1), num_records(200),
-    verbose(1)
+    verbose(1), fix_group(-1), min_rating(0)
 {
 }
 
@@ -33,9 +31,12 @@ BradleyTerry::addPosition(size_t g, const NumEffectState& state,
   MoveVector moves;
   LegalMoves::generate(state, moves);
   if (! moves.isMember(selected))
-    return false;			// checkmate or illegal move
-  
+    return false;			// checkmate or illegal move  
   const range_t range = features.range(g);
+#ifdef SPEEDUP_TEST
+  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  if (! in_check || features.effectiveInCheck(g))
+#endif
   {
     int found = features.group(g).findMatch(state, selected, env);
     if (found >= 0)
@@ -49,6 +50,10 @@ BradleyTerry::addPosition(size_t g, const NumEffectState& state,
     int count = 0;
     int match_id = -1;
     for (size_t j=0; j<features.groupSize(); ++j) {
+#ifdef SPEEDUP_TEST
+      if (in_check && ! features.effectiveInCheck(j))
+	continue;
+#endif
       int found = features.group(j).findMatch(state, m, env);
       if (found < 0)
 	continue;
@@ -79,27 +84,46 @@ struct osl::rating::
   size_t first, last;
   valarray_t *wins;
   std::valarray<long double> *denominator;
-  Thread(const BradleyTerry *a, size_t t, size_t f, size_t l, valarray_t *w, std::valarray<long double> *d)
-    : features(a), target(t), first(f), last(l), wins(w), denominator(d)
+  size_t *skip;
+  Thread(const BradleyTerry *a, size_t t, size_t f, size_t l, valarray_t *w, std::valarray<long double> *d,
+	 size_t *s)
+    : features(a), target(t), first(f), last(l), wins(w), denominator(d), skip(s)
   {
   }
   void operator()()
   {
-    features->accumulate(target, first, last, *wins, *denominator);
+    *skip = features->accumulate(target, first, last, *wins, *denominator);
   }
 };
 
-void osl::rating::
+std::string osl::rating::
+BradleyTerry::makeIpx(const std::string& kisen_filename) 
+{
+  std::string result = kisen_filename;
+  size_t p = result.find(".kif");
+  assert(p != result.npos);
+  result.replace(p, 4, ".ipx");
+  return result;
+}
+
+size_t osl::rating::
 BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, std::valarray<long double>& denominator) const
 {
   assert(wins.size() == features.featureSize());
-
   KisenFile kisen_file(kisen_filename.c_str());
+  KisenIpxFile ipx(makeIpx(kisen_filename));
+  size_t skip = 0;
   for (size_t i=first; i<last; i++) {
     if ((i % 4000) == 0)
       std::cerr << ".";
+    if (ipx.getRating(i, BLACK) < min_rating 
+	|| ipx.getRating(i, WHITE) < min_rating) {
+      ++skip;
+      continue;
+    }
     NumEffectState state(kisen_file.getInitialState());
     RatingEnv env;
+    env.make(state);
     const vector<Move> moves=kisen_file.getMoves(i+kisen_start);
     for (size_t j=0; j<moves.size(); j++) {
       if (j<2)
@@ -114,15 +138,10 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
 	break;
     next:
       ApplyMoveOfTurn::doMove(state, moves[j]);
-      env.history.push(moves[j]);
-      env.sendoffs.clear();
-      const Position king_position = state.getKingPosition(alt(state.getTurn()));
-      effect_util::SendOffPosition::find(state.getTurn(), state, king_position, 
-					 env.sendoffs);
-      env.my_pin = effect_util::Pin::make(state, state.getTurn());
-      env.op_pin = effect_util::Pin::make(state, alt(state.getTurn()));
+      env.update(state, moves[j]);
     }
   }
+  return skip;
 }
 
 void osl::rating::
@@ -142,14 +161,16 @@ BradleyTerry::update(size_t g)
     size_t cur = 0;
     size_t last = num_records, step = (last - cur)/num_cpus;
     boost::ptr_vector<boost::thread> threads;  
+    std::valarray<size_t> skip((size_t)0, num_cpus);
     for (size_t i=0; i<num_cpus; ++i, cur += step) {
       size_t next = (i+1 == num_cpus) ? last : cur + step;
-      threads.push_back(new boost::thread(Thread(this, g, cur, next, &wins[i], &denominator[i])));
+      threads.push_back(new boost::thread(Thread(this, g, cur, next, &wins[i], &denominator[i], &skip[i])));
     }
     for (size_t i=0; i<num_cpus; ++i) 
       threads[i].join();
+    if (g == 0)
+      std::cerr << "skip " << skip.sum() << " / " << num_records << "\n";
   }
-
   const range_t range = features.range(g);
   for (int f=range.first; f<range.second; ++f) {
     double sum_win = 1.0;
@@ -182,6 +203,8 @@ BradleyTerry::iterate()
     for (size_t i=0; i<features.groupSize(); ++i) {
       update(i);
       features.save(output_directory, i); 
+      if ((int)(i+1) == fix_group)
+	break;
     }
   }
 }
