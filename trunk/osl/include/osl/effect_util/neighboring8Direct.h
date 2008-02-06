@@ -47,6 +47,22 @@ namespace osl
 	  }
 	  return state.isEmptyBetween(from, nearest, false);
 	}
+	Position findNearest(const SimpleState& state,
+			     PtypeO ptypeo, Position from, 
+			     Position target) const
+	{
+	  const Offset32 offset32 = Offset32(target, from);
+	  const Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
+	  if (e.has_unblockable_effect)
+	    return from;
+	  if (e.nearest.zero())
+	    return Position::STAND();
+	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
+	  const Position nearest = from+e.nearest;
+	  if (nearest.isOnBoard() && state.isEmptyBetween(from, nearest, false))
+	    return nearest;
+	  return Position::STAND();
+	}
       };
       static const Table table;
     public:
@@ -58,6 +74,12 @@ namespace osl
 			    Position target)
       {
 	return table.hasEffect(state, ptypeo, from, target);
+      }
+      static Position findNearest(const SimpleState& state,
+				  PtypeO ptypeo, Position from, 
+				  Position target)
+      {
+	return table.findNearest(state, ptypeo, from, target);
       }
     private:
       static bool hasEffectFromTo(const SimpleState& state,

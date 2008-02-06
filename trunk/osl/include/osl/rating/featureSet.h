@@ -16,6 +16,11 @@
 
 namespace osl
 {
+  namespace stat
+  {
+    class Average;
+    class Variance;
+  }
   namespace rating
   {
     class Group;
@@ -23,17 +28,24 @@ namespace osl
     class RatingEnv;
     class CheckmateIfCapture;
     class CaptureGroup;
+    class SendOffGroup;
     class FeatureSet : boost::noncopyable
     {
       // range は Groupのメンバーにした方が綺麗な気も
       boost::ptr_vector<Group> groups;
+      vector<char> effective_in_check;
       vector<Feature*> features;	// acquaintance
       vector<range_t> ranges;
       vector<double> weights;
       vector<int> weightslog10;
       /** makeRateで特別扱いのgroup */
-      int capture_group, checkmate_if_capture_group;
+      int capture_group, checkmate_if_capture_group, sendoff_group;
       vector<char> normal_groups;
+      /** 統計測定用 */
+      mutable vector<stat::Average> frequency;
+      mutable vector<stat::Variance> variance_match, variance_all;
+      struct Statistics;
+      vector<Statistics> statistics;
     public:
       FeatureSet();
       virtual ~FeatureSet();
@@ -41,29 +53,35 @@ namespace osl
       void setWeight(size_t feature_id, const double& value);
 
       const Group& group(size_t group_id) const { return groups[group_id]; }
+      bool effectiveInCheck(size_t group_id) const { return effective_in_check[group_id]; }
       const Feature& feature(size_t feature_id) const { return *features[feature_id]; }
       const range_t& range(size_t group) const { return ranges[group]; }
       const double& weight(size_t feature_id) const { return weights[feature_id]; }
       size_t groupSize() const { return groups.size(); }
       size_t featureSize() const { return features.size(); }
-      const RatedMove makeRate(const NumEffectState& state, 
+      const RatedMove makeRate(const NumEffectState& state, bool in_check,
 			       const RatingEnv& env, Move move) const;
+      const RatedMove makeRateWithCut(const NumEffectState& state, bool in_check, 
+				      const RatingEnv& env, int limit, Move move) const;
       const std::string annotate(const NumEffectState& state, 
 				 const RatingEnv& env, Move move) const;
       void generateRating(const NumEffectState& state, const RatingEnv& env,
-			  RatedMoveVector& out) const;
+			  int limit, RatedMoveVector& out, bool in_pv=true) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
-			   int limit, MoveLogProbVector& out) const;
+			   int limit, MoveLogProbVector& out, bool in_pv=true) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
 
       void showGroup(std::ostream&, size_t group_id) const;
       void save(const std::string& output_directory, size_t group_id) const;
+
+      void showStatistics(std::ostream&) const;
     protected:
       void add(Feature *f);
       void add(Group *g);
       void add(CaptureGroup *g);
+      void add(SendOffGroup *g);
       void add(CheckmateIfCapture *f);
       void addCommon(Group *g);
       void addFinished();

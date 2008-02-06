@@ -69,7 +69,7 @@ SendOffPosition::find(const NumEffectState& state, Position king_position,
   for (size_t i=0; i<offsets.size(); ++i)
   {
     const Position candidate = king_position + offsets[i];
-    if ((state.getPieceAt(candidate) == Piece::EMPTY())
+    if (! state.getPieceAt(candidate).isEdge()
 	&& state.countEffect(alt(Attack), candidate) == 1)
       out.push_back(candidate);
   }

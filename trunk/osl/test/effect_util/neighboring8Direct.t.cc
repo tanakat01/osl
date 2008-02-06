@@ -20,6 +20,7 @@ class Neighboring8DirectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testRook);
   CPPUNIT_TEST(testBishop);
   CPPUNIT_TEST(testLance);
+  CPPUNIT_TEST(testFindNearest);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testTable();
@@ -27,6 +28,7 @@ public:
   void testRook();
   void testBishop();
   void testLance();
+  void testFindNearest();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8DirectTest);
@@ -142,6 +144,31 @@ void Neighboring8DirectTest::testLance()
 		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(2,2)));
   }
   
+}
+
+void Neighboring8DirectTest::testFindNearest()
+{
+  {
+    const SimpleState state(CsaString(
+			      "P1-KY-KE-KI-GI * +HI-FU *  * \n"
+			      "P2 * -OU-GI * -FU *  *  *  * \n"
+			      "P3 *  * -FU-FU-KI *  *  * -FU\n"
+			      "P4 *  *  *  *  *  *  *  *  * \n"
+			      "P5-FU * +FU *  *  *  *  *  * \n"
+			      "P6 *  *  *  * +UM *  *  *  * \n"
+			      "P7+FU+FU+KE *  * +FU *  * +FU\n"
+			      "P8 *  * +OU * +FU *  *  *  * \n"
+			      "P9+KY * +GI+KI *  *  *  * +KY\n"
+			      "P+00KA00KI00GI00FU00FU00FU00FU00FU\n"
+			      "P-00HI00KE00KE00KY00FU\n"
+			      "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(Position(8,3),
+			 Neighboring8Direct::findNearest
+			 (state, newPtypeO(BLACK,BISHOP), Position(6,5), Position(8,2)));
+    CPPUNIT_ASSERT_EQUAL(Position::STAND(),
+			 Neighboring8Direct::findNearest
+			 (state, newPtypeO(BLACK,BISHOP), Position(3,6), Position(8,2)));
+  }
 }
 
 void Neighboring8DirectTest::testTable() 

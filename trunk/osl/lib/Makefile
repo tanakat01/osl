@@ -163,11 +163,11 @@ CATEGORY_OBJS = $(STD_CATEGORY_OBJS) bigramPosition.o \
 	knight.o lance.o \
 	analyzer/probOfEachCategory.o analyzer/generateCategoryMoves.o
 STD_RATING_OBJS = feature.o group.o featureSet.o \
-	ratedMove.o ratedMoveVector.o \
+	ratedMove.o ratedMoveVector.o ratingEnv.o \
 	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
-	feature/countEffect2.o feature/bigramAttack.o \
+	feature/countEffect2.o feature/bigramAttack.o feature/king8.o \
 	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \
-	group/patternGroup.o
+	group/patternGroup.o group/escape.o group/king8Group.o
 RATING_OBJS = $(STD_RATING_OBJS) bradleyTerry.o 
 STD_STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o activityCount.o
 STAT_OBJS = $(STD_STAT_OBJS) \

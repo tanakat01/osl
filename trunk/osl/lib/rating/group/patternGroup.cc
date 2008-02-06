@@ -3,17 +3,18 @@
 #include "osl/rating/group/patternGroup.h"
 #include <sstream>
 
-osl::rating::PatternGroup::PatternGroup(Direction d) : Group(name(d)), direction(d)
+osl::rating::PatternGroup::PatternGroup(Direction d, Direction d2) 
+  : Group(name(d, d2)), direction(d), direction2(d2)
 {
   for (int attack=0; attack<3; ++attack) {
     for (int defense=0; defense<3; ++defense) {
       for (int s=PTYPE_PIECE_MIN; s<= PTYPE_MAX; ++s) {
 	for (int t=PTYPE_PIECE_MIN; t<= PTYPE_MAX; ++t) {
-	  push_back(new Pattern(d, static_cast<Ptype>(s), static_cast<Ptype>(t), true, attack, defense));
-	  push_back(new Pattern(d, static_cast<Ptype>(s), static_cast<Ptype>(t), false, attack, defense));
+	  push_back(new Pattern(d, d2, static_cast<Ptype>(s), static_cast<Ptype>(t), true, attack, defense));
+	  push_back(new Pattern(d, d2, static_cast<Ptype>(s), static_cast<Ptype>(t), false, attack, defense));
 	}
-	push_back(new Pattern(d, static_cast<Ptype>(s), PTYPE_EMPTY, true, attack, defense));
-	push_back(new Pattern(d, static_cast<Ptype>(s), PTYPE_EDGE, true, attack, defense)); // redundant
+	push_back(new Pattern(d, d2, static_cast<Ptype>(s), PTYPE_EMPTY, true, attack, defense));
+	push_back(new Pattern(d, d2, static_cast<Ptype>(s), PTYPE_EDGE, true, attack, defense)); // redundant
       }
     }
   }
@@ -22,10 +23,10 @@ osl::rating::PatternGroup::PatternGroup(Direction d) : Group(name(d)), direction
 int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {
   const Ptype self = move.ptype();
-  const Position position = Board_Table.nextPosition(move.player(), move.to(), direction);
+  const Position position = Pattern::nextPosition(move, state, direction, direction2);
   const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
   const Ptype target = p.ptype();
-  const int base = CountEffect2::index(state, position) 
+  const int base = CountEffect2::index(state, position, env) 
     * (PTYPE_MAX+1-PTYPE_PIECE_MIN) * ((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +2);
 
   int index = base + (self - PTYPE_PIECE_MIN)*((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +2);
@@ -38,10 +39,12 @@ int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move,
   return index;
 }
 
-std::string osl::rating::PatternGroup::name(Direction direction) 
+std::string osl::rating::PatternGroup::name(Direction direction, Direction direction2) 
 {
   std::ostringstream ss;
   ss << "Pattern" << direction;
+  if (direction2 != Pattern::INVALID)
+      ss << direction2;
   return ss.str();
 }
 
@@ -106,7 +109,7 @@ int osl::rating::PatternLongGroup::findMatch(const NumEffectState& state, Move m
   if (pp.first.isEdge()) {
     index += unit - 1;
   } else {
-    index += ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*CountEffect2::index(state, pp.second);
+    index += ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*CountEffect2::index(state, pp.second, env);
     if (pp.first.isEmpty()) {
       index += (PTYPE_MAX+1-PTYPE_PIECE_MIN)*4;
       index += ! LongTarget::isPromotable(move, pp.second);
@@ -178,4 +181,53 @@ int osl::rating::PatternLongGroup2::findMatch(const NumEffectState& state, Move 
   return index;
 }
 
+osl::rating::
+PatternBlockGroup::PatternBlockGroup(Ptype a) 
+  : Group(std::string("PatternBlock")+Ptype_Table.getCsaName(a)), attacker(a)
+{
+  assert(a == LANCE || a == ROOK || a == BISHOP);
+  for (int s=PTYPE_PIECE_MIN; s<=PTYPE_MAX; ++s) {
+    const Ptype self = static_cast<Ptype>(s);
+    for (int attack=0; attack<3; ++attack) {
+      for (int defense=0; defense<3; ++defense) {
+	for (int t=PTYPE_PIECE_MIN; t<= PTYPE_MAX; ++t) {
+	  push_back(new PatternBlock(self, a, LongTarget(static_cast<Ptype>(t), true,  true, attack, defense)));
+	  push_back(new PatternBlock(self, a, LongTarget(static_cast<Ptype>(t), true,  false, attack, defense)));
+	  push_back(new PatternBlock(self, a, LongTarget(static_cast<Ptype>(t), false, true, attack, defense)));
+	  push_back(new PatternBlock(self, a, LongTarget(static_cast<Ptype>(t), false, false, attack, defense)));
+	}
+	push_back(new PatternBlock(self, a, LongTarget(PTYPE_EMPTY, true,  true, attack, defense)));
+	push_back(new PatternBlock(self, a, LongTarget(PTYPE_EMPTY, false,  true, attack, defense)));
+      }
+    }
+  }
+}
+
+int osl::rating::
+PatternBlockGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+{  
+  const size_t unit = ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*9;
+  const PiecePosition pp = PatternBlock::find(state, move, attacker);
+  if (pp.first.isEdge())
+    return -1;
+
+  int index = (move.ptype() - PTYPE_PIECE_MIN)*unit;
+  index += ((PTYPE_MAX+1-PTYPE_PIECE_MIN)*4+2)*CountEffect2::index(state, pp.second, env);
+  if (pp.first.isEmpty()) {
+    index += (PTYPE_MAX+1-PTYPE_PIECE_MIN)*4;
+    index += ! pp.second.canPromote(alt(state.getTurn()));
+  }
+  else {
+    assert(pp.first.isPiece());
+    index += (pp.first.ptype()-PTYPE_PIECE_MIN)*4;
+    index += (! pp.second.canPromote(pp.first.isPiece() ? alt(pp.first.owner()) : alt(move.player())))*2;
+    index += (pp.first.owner() != move.player());
+  }
+  return index;
+}
+
 /* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

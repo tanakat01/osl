@@ -24,6 +24,19 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move m, const RatingEnv& env) const;
     };
+
+    class BigramAttackTableGroup : public Group
+    {
+    public:
+      BigramAttackTableGroup();
+
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move m, const RatingEnv& env) const;
+    };
   }
 }
 

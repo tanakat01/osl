@@ -294,9 +294,11 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
       threatmate_limit /= 2;
 #ifdef EXPERIMENTAL_QUIESCE
     if (curLimit() <= 400)
-      threatmate_limit /= 3;
+      threatmate_limit = 1;
+    else if (curLimit() <= 500)
+      threatmate_limit /= 16;
     else if (curLimit() <= 600)
-      threatmate_limit /= 2;
+      threatmate_limit /= 4;
 #endif
 
     if (curLimit() >= table->minimumRecordLimit())
@@ -444,7 +446,7 @@ AlphaBeta2Tree::nextMove()
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
     assert(curLimit() > 0);
     generator.init(curLimit(), record, eval, state(), 
-		   best_move_in_table.getMove());
+		   in_pv[curDepth()], best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
@@ -524,7 +526,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   depth_node_count[curDepth()]++;
 
   move_type[curDepth()] = INITIAL;
-  const bool in_pv = ! w.null();
+  const bool in_pv = this->in_pv[curDepth()] = ! w.null();
 
   // テーブルにある値を調べる
   if (record) {
@@ -909,8 +911,8 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   assert(! EffectUtil::isKingInCheck(alt(P), state()));
 
   initPV();
-  depth_node_count_quiesce[curDepth()]++;
-  ++node_count;
+  // depth_node_count_quiesce[curDepth()]++;
+  // ++node_count;
 
   SimpleHashRecord& record = *lastRecord();
   assert(record.is_king_in_check == EffectUtil::isKingInCheck(P, state()));
@@ -936,6 +938,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   Move prev_best = record.qrecord.bestMove();
   MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, eval, state(), 
+		 w.alpha(P) == w.beta(P),
 		 prev_best, true);
   int tried_moves = 0;
   // previous 最善手を試す
@@ -1013,9 +1016,10 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
       return eval.value() + threatmatePenalty(P);
     }
     else {
-      if (threatmate.mayHaveCheckmate(alt(P))
-	  || ImmediateCheckmate::hasCheckmateMove<P>(state()))
+      if (threatmate.mayHaveCheckmate(alt(P)))
 	return eval.value() + threatmatePenalty(alt(P));
+      if (ImmediateCheckmate::hasCheckmateMove<P>(state()))
+	return winByCheckmate(P);
       if (ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>(state()))
 	return eval.value() + threatmatePenalty(P);
       return eval.value();
@@ -1027,8 +1031,15 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
       return winByCheckmate(P);
     }
   }
+  if (threatmate.mayHaveCheckmate(alt(P))) {
+    Move checkmate_move;
+    bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
+    if (win)
+      return winByCheckmate(P);
+  }
   MoveGenerator& generator = makeGenerator();
   generator.init(200, &record, eval, state(), 
+		 w.alpha(P) == w.beta(P),
 		 Move(), true);
   int tried_moves = 0;
   Move best_move;
@@ -1493,7 +1504,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     assert(curLimit() > 0);
-    generator.init(curLimit(), record, eval, state(), last_best_move.getMove());
+    generator.init(curLimit()+200, record, eval, state(), true, last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
     generator.generateAll<P>(*this, raw_moves);

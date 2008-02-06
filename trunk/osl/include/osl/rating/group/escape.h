@@ -12,12 +12,7 @@ namespace osl
   {
     struct FromEffectGroup : public Group
     {
-      FromEffectGroup() : Group("FromEffect")
-      {
-	for (int a=0; a<3; ++a)
-	  for (int d=0; d<3; ++d)
-	    push_back(new FromEffect(a, d));
-      }
+      FromEffectGroup();
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
@@ -27,21 +22,15 @@ namespace osl
       {
 	if (move.isDrop())
 	  return -1;
-	const int index = CountEffect2::index(state, move.from());
+	const int index = CountEffect2::index(state, move.from(), env);
 	return index;    
       }
+      bool effectiveInCheck() const { return true; }
     };
 
     struct PtypeAttackedGroup : public Group
     {
-      PtypeAttackedGroup() : Group("PtypeAttacked")
-      {
-	for (int s=PTYPE_PIECE_MIN; s<=PTYPE_MAX; ++s) {
-	  for (int a=PTYPE_MIN; a<=PTYPE_MAX; ++a) {
-	    push_back(new PtypeAttacked(static_cast<Ptype>(s), static_cast<Ptype>(a)));
-	  }
-	}
-      }
+      PtypeAttackedGroup();
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
@@ -56,6 +45,49 @@ namespace osl
 	const int index = (self-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)+attack;
 	return index;    
       }
+      bool effectiveInCheck() const { return true; }
+    };
+
+    struct ImmediateEscapeGroup : public Group
+    {
+      ImmediateEscapeGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (move.isDrop())
+	  return -1;
+	const Move last_move = env.history.lastMove();
+	if (! last_move.isNormal()
+	    || ! state.hasEffectFromTo(last_move.ptypeO(), last_move.to(), move.from()))
+	  return -1;
+	return (move.ptype() - PTYPE_PIECE_MIN) * (PTYPE_MAX+1 - PTYPE_PIECE_MIN)
+	  + last_move.ptype() - PTYPE_PIECE_MIN;
+      }
+    };
+
+    class KingEscapeGroup : public Group
+    {
+    public:
+      KingEscapeGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	  return -1;
+	const Ptype self = move.ptype();
+	const int index = self-PTYPE_PIECE_MIN;
+	assert((*this)[index].match(state, move, env));
+	return index;    
+      }
+      bool effectiveInCheck() const { return true; }
     };
   }
 }

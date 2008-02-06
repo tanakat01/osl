@@ -12,7 +12,6 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include <boost/cstdint.hpp>
-#include <iostream>
 
 namespace osl
 {
@@ -76,11 +75,11 @@ namespace osl
       MoveMarker marker;
       RatingEnv env;
       Progress32 progress;
-      bool in_quiesce;
+      bool in_quiesce, in_pv;
     public:
       MoveGenerator();
       void init(int limit, SimpleHashRecord *record, const eval::ProgressEval&,
-		const NumEffectState&, Move hash_move, bool quiesce=false);
+		const NumEffectState&, bool in_pv, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>
       const MoveLogProb nextTacticalMove(const SearchState2& state) 

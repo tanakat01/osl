@@ -12,25 +12,40 @@ namespace osl
   {
     class Pattern : public Feature, CountEffect2
     {
-      Direction direction;
+    public:
+      static const Direction INVALID = LONG_UL;
+    private:
+      Direction direction, direction2;
       Ptype self, target;
       bool same;
-      static const std::string name(Direction d, Ptype self, Ptype target, bool same);
+      static const std::string name(Direction d, Direction d2, Ptype self, Ptype target, bool same);
     public:
       Pattern(Direction d, Ptype s, Ptype t, bool ss, int attack, int defense) 
-	: Feature(name(d, s, t, ss)+CountEffect2::name(attack, defense)), CountEffect2(attack, defense),
-	  direction(d), self(s), target(t), same(ss)
+	: Feature(name(d, INVALID, s, t, ss)+CountEffect2::name(attack, defense)), CountEffect2(attack, defense),
+	  direction(d), direction2(INVALID), self(s), target(t), same(ss)
       {
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      Pattern(Direction d, Direction d2, Ptype s, Ptype t, bool ss, int attack, int defense) 
+	: Feature(name(d, d2, s, t, ss)+CountEffect2::name(attack, defense)), CountEffect2(attack, defense),
+	  direction(d), direction2(d2), self(s), target(t), same(ss)
+      {
+      }
+      static Position nextPosition(Move move, const NumEffectState& state, Direction direction, Direction direction2)
+      {
+	const Position p = Board_Table.nextPosition(move.player(), move.to(), direction);
+	if (direction2 == INVALID || state.getPieceAt(p).isEdge())
+	  return p;
+	return Board_Table.nextPosition(move.player(), p, direction2);
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
-	const Position position = Board_Table.nextPosition(move.player(), move.to(), direction);
+	const Position position = nextPosition(move, state, direction, direction2);
 	const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
 	if (p.ptype() != target)
 	  return false;
-	if (! CountEffect2::match(state, position))
+	if (! CountEffect2::match(state, position, env))
 	  return false;
 	if (!isPiece(target))
 	  return true;
@@ -52,7 +67,7 @@ namespace osl
 	assert(position.isOnBoard());
 	return position.canPromote(move.player()) || (! move.isDrop() && move.to().canPromote(move.player()));
       }
-      bool match(const NumEffectState& state, Move move, PiecePosition p) const
+      bool match(const NumEffectState& state, Move move, PiecePosition p, const RatingEnv& env) const
       {
 	if (p.first.ptype() != target)
 	  return false;
@@ -60,7 +75,19 @@ namespace osl
 	  return true;
 	if (isPromotable(move, p.second) != promotable)
 	  return false;
-	if (! CountEffect2::match(state, p.second))
+	if (! CountEffect2::match(state, p.second, env))
+	  return false;
+	if (! p.first.isPiece())
+	  return true;
+	return same == (p.first.owner() == move.player());
+      }
+      bool matchOtherThanPromotable(const NumEffectState& state, Move move, PiecePosition p, const RatingEnv& env) const
+      {
+	if (p.first.ptype() != target)
+	  return false;
+	if (target == PTYPE_EDGE)
+	  return true;
+	if (! CountEffect2::match(state, p.second, env))
 	  return false;
 	if (! p.first.isPiece())
 	  return true;
@@ -103,14 +130,15 @@ namespace osl
        * -- その手前が空白 -> その空白
        * -- その手前がスタート地点 -> PTYPE_EDGE
        */
-      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction) ;
+      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction);
+      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Offset);
       static const PiecePosition find(const NumEffectState& state, Move move, Direction direction);
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
 	PiecePosition pp = find(state, move, direction);
-	return target.match(state, move, pp);
+	return target.match(state, move, pp, env);
       }
     };
 
@@ -135,6 +163,24 @@ namespace osl
 	  return false;
 	const Piece p = find(state, move, direction);
 	return target2.match(state, move, p);
+      }
+    };
+
+    class PatternBlock : public Feature
+    {
+      Ptype self, attack;
+      LongTarget target;
+    public:
+      PatternBlock(Ptype s, Ptype a, LongTarget t);
+      static const PiecePosition find(const NumEffectState& state, Move move, Ptype attacker_ptype);
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (move.ptype() != self)
+	  return false;
+	PiecePosition pp = find(state, move, attack);
+	return ! pp.first.isEdge() && target.matchOtherThanPromotable(state, move, pp, env)
+	  && pp.second.canPromote(pp.first.isPiece() ? alt(pp.first.owner()) : alt(move.player()))
+	  == target.promotable;
       }
     };
   }

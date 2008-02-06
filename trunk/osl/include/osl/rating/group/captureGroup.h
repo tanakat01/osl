@@ -31,6 +31,7 @@ namespace osl
 	assert(0);
 	abort();
       }
+      bool effectiveInCheck() const { return true; }
     };
 
     struct ShadowEffectGroup : public Group

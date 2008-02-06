@@ -1,7 +1,6 @@
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/progressEval.h"
-#include "osl/effect_util/sendOffPosition.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
@@ -428,7 +427,7 @@ void test_position(const FeatureSet& f, Move next_move, Move last_move, const Ra
 {
   const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
   RatedMoveVector moves;
-  f.generateRating(state, env, moves);
+  f.generateRating(state, env, 1200, moves);
 
   rating_diff.add(state, moves, next_move);
   top_prob.add(state, env, moves, next_move);
@@ -582,6 +581,7 @@ void test_file(const FeatureSet& f, const char *filename)
   const osl::stl::vector<osl::Move> moves=rec.getMoves();
 
   RatingEnv env;
+  env.make(state);
   eval::ProgressEval eval(state);
   for (size_t i=0; i<moves.size(); ++i) {
     const Move move = moves[i];
@@ -592,11 +592,7 @@ void test_file(const FeatureSet& f, const char *filename)
     }
     ApplyMoveOfTurn::doMove(state, move);
     eval.update(state, move);
-    env.history.push(move);
-    env.sendoffs.clear();
-    const Position king_position = state.getKingPosition(alt(state.getTurn()));
-    effect_util::SendOffPosition::find(state.getTurn(), state, king_position, 	
-				       env.sendoffs);
+    env.update(state, move);
   }
 }
 

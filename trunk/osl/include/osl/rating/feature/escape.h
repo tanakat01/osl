@@ -16,9 +16,9 @@ namespace osl
     public:
       FromEffect(int attack, int defense) 
 	: Feature("FE"+CountEffect2::name(attack, defense)), CountEffect2(attack, defense) {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	return ! move.isDrop() && CountEffect2::match(state, move.from());
+	return ! move.isDrop() && CountEffect2::match(state, move.from(), env);
       }
     };
 
@@ -47,6 +47,44 @@ namespace osl
       {
 	return state.hasEffectBy(move.player(), move.to());
       }
+    };
+
+    class ImmediateEscape : public Feature
+    {
+      Ptype self, attack;
+    public:
+      ImmediateEscape(Ptype s, Ptype a) 
+	: Feature(std::string(Ptype_Table.getCsaName(s))+"<"+Ptype_Table.getCsaName(a)),
+	  self(s), attack(a)
+      {
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (move.isDrop())
+	  return false;
+	if (move.ptype() != self)
+	  return false;
+	const Move last_move = env.history.lastMove();
+	if (! last_move.isNormal() || last_move.ptype() != attack)
+	  return false;
+	return state.hasEffectFromTo(last_move.ptypeO(), last_move.to(), move.from());
+      }
+    };
+
+    class KingEscape : public Feature
+    {
+      Ptype ptype;
+    public:
+      KingEscape(Ptype s) 
+	: Feature(std::string(Ptype_Table.getCsaName(s))), ptype(s)
+      {
+      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      {
+	return EffectUtil::isKingInCheck(state.getTurn(), state)
+	  && move.ptype() == ptype;
+      }
+      bool effectiveInCheck() const { return true; }
     };
   }
 }

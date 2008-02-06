@@ -20,12 +20,14 @@
 class StandardFeatureSetTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(StandardFeatureSetTest);
-  CPPUNIT_TEST(testCover);
   CPPUNIT_TEST(testMatch);
+  CPPUNIT_TEST(testCover);
+  CPPUNIT_TEST(testPass);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMatch();
   void testCover();
+  void testPass();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(StandardFeatureSetTest);
@@ -51,6 +53,7 @@ static void testFileMatch(std::string const& filename)
     const Move move = moves[i];
     RatingEnv env;
     env.history = history;
+    env.make(state);
     
     {
       MoveVector moves;
@@ -61,6 +64,11 @@ static void testFileMatch(std::string const& filename)
 	  if (match < 0)
 	    continue;
 	  match += feature_set.range(j).first;
+	  if (! feature_set.feature(match).match(state, moves[k], env)) {
+	    std::cerr << feature_set.group(j).group_name << " " 
+		      << feature_set.feature(match).name() << " " << match - feature_set.range(j).first 
+		      << "\n" << state << moves[k];
+	  }
 	  CPPUNIT_ASSERT(feature_set.feature(match).match(state, moves[k], env));
 	}
       }
@@ -102,7 +110,7 @@ static void testFile(std::string const& filename)
     const Move move = moves[i];
     RatingEnv env;
     env.history = history;
-
+    env.make(state);
     // 合法手生成のテスト
     MoveLogProbVector all_moves;
     feature_set.generateLogProb(state, env, limit, all_moves);
@@ -144,6 +152,19 @@ void StandardFeatureSetTest::testCover()
     testFile(OslConfig::testCsaFile(filename));
   }
   CPPUNIT_ASSERT(all_average.getAverage() < 6);
+}
+
+void StandardFeatureSetTest::testPass()
+{
+  static StandardFeatureSet feature_set;
+  NumEffectState state((SimpleState(HIRATE)));
+  
+  RatingEnv env;
+  env.history.push(Move::PASS(WHITE));
+  env.make(state);
+
+  MoveLogProbVector all_moves;
+  feature_set.generateLogProb(state, env, 1200, all_moves);
 }
 
 // ;;; Local Variables:

@@ -103,7 +103,7 @@ void SendOffPositionTest::testDefense()
       std::cerr << *p << "\n";
     }
 #endif
-    CPPUNIT_ASSERT_EQUAL((size_t)2, sendoffs.size()); // 82, 83
+    CPPUNIT_ASSERT_EQUAL((size_t)3, sendoffs.size()); // 82, 83, 72
   }
 }
 

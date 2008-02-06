@@ -4,10 +4,7 @@
 #include "osl/search/searchState2.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/sortCaptureMoves.h"
-#include "osl/search/quiescenceGenerator.h"
-#include "osl/category/standardMoveGenerator.h"
 #include "osl/category/breakThreatmate.h"
-#include "osl/category/bigramPosition.h"
 #include "osl/category/analyzer/categoryMoveVector.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/escape_.h"
@@ -19,17 +16,10 @@
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/effect_util/pin.h"
-#include "osl/effect_util/neighboring8Direct.h"
-#include "osl/effect_util/additionalEffect.h"
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
-#include "osl/neighboring8.h"
-#include "osl/ptypeTable.h"
-#include "osl/directionTraits.h"
-#include "osl/boardTable.h"
 #include "osl/stat/average.h"
 #include <iostream>
 #include <iomanip>
@@ -155,7 +145,7 @@ MoveGenerator::captureValue(Ptype ptype)
 
 void osl::search::
 MoveGenerator::init(int l, SimpleHashRecord *r, const eval::ProgressEval& eval,
-		    const NumEffectState& state, Move hash_move,
+		    const NumEffectState& state, bool in_pv, Move hash_move,
 		    bool quiesce) 
 {
   assert(r);
@@ -167,13 +157,12 @@ MoveGenerator::init(int l, SimpleHashRecord *r, const eval::ProgressEval& eval,
   cur_index = tried = 0;
   progress = eval.progress32();
 
-  marker.clear(); 
-  env.my_pin = eval.pins(state.getTurn());
-  env.op_pin = eval.pins(alt(state.getTurn()));
-  env.sendoffs.clear();
+  marker.clear();
+  env.make(state, eval.pins(state.getTurn()), eval.pins(alt(state.getTurn())));
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
   in_quiesce = quiesce;
+  this->in_pv = in_pv;
 }
 
 void osl::search::
@@ -288,8 +277,6 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
     return quiesceCapture<P>(state, last_to);
 
   move_generator::Capture<P>::generate(state, last_to, store);
-  const Position king_position = state.getKingPosition(alt(state.getTurn()));
-  effect_util::SendOffPosition::find(state.getTurn(), state, king_position, env.sendoffs);
   assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     if (ShouldPromoteCut::canIgnoreMove<P>(*p))
@@ -350,7 +337,8 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
 	continue;
     }
 #endif
-    const int prob = feature_set().logProbTakeBack(state, env, *p);
+    const int prob = feature_set().logProbSeePlus(state, env, *p);
+    // const int prob = feature_set().logProbTakeBack(state, env, *p);
     if (prob <= 200 && marker.registerIfNew(state, *p)) {
       moves.push_back(MoveLogProb(*p, prob));
     }
@@ -415,7 +403,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
     return;
   const NumEffectState& state = sstate.state();
   MoveLogProbVector all;
-  feature_set().generateLogProb(state, env, limit, all);
+  feature_set().generateLogProb(state, env, limit, all, in_pv);
 #ifdef STAT_WIDTH_VS_LIMIT
   const size_t moves_size_before = moves.size();
 #endif

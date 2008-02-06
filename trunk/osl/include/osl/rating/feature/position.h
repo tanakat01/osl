@@ -40,35 +40,53 @@ namespace osl
       }
     };
 
-    class RelativeKingX : public Feature, DropPtype
+    class RelativeKingX : public Feature
     {
-      int x;
+      int x, old_x;
+      Ptype ptype;
       bool attack;
     public:
-      static const std::string name(int x, bool /*attack*/);
-      RelativeKingX(int ix, bool a, Ptype ptype, bool drop) 
-	: Feature(name(ix,a)+DropPtype::name(ptype, drop)), DropPtype(ptype, drop), x(ix), attack(a) {}
+      static const std::string name(int x, int old_x, bool /*attack*/, Ptype);
+      RelativeKingX(int ix, int iox, bool a, Ptype p) 
+	: Feature(name(ix,iox,a,p)), x(ix), old_x(iox), ptype(p), attack(a) {}
+      // [0,8]
       static int makeX(bool attack, const NumEffectState& state, Move move) 
       {
 	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
 	return abs(move.to().x() - king.x());
       }
+      // [0,9]
+      static int makeOldX(bool attack, const NumEffectState& state, Move move) 
+      {
+	if (move.isDrop())
+	  return 9;
+	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	return abs(move.from().x() - king.x());
+      }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	if (! DropPtype::match(move))
+	if (ptype != move.ptype())
 	  return false;
-	return makeX(attack, state, move) == x;
+	return makeX(attack, state, move) == x && makeOldX(attack, state, move) == old_x;
+      }
+      static int index(bool attack, const NumEffectState& state, Move move)
+      {
+	const int x = makeX(attack, state, move), old_x = makeOldX(attack, state, move);
+	const int ptype = move.ptype() - PTYPE_PIECE_MIN;
+	return (x*10+old_x)*(PTYPE_MAX+1 - PTYPE_PIECE_MIN) + ptype;
       }
     };
 
-    class RelativeKingY : public Feature, DropPtype
+    class RelativeKingY : public Feature
     {
-      int y;
+      int y, old_y;
+      Ptype ptype;
       bool attack;
     public:
-      static const std::string name(int y, bool /*attack*/);
-      RelativeKingY(int iy, bool a, Ptype ptype, bool drop) 
-	: Feature(name(iy,a)+DropPtype::name(ptype, drop)), DropPtype(ptype, drop), y(iy), attack(a) {}
+      static const std::string name(int y, int old_y, bool /*attack*/, Ptype ptype);
+      RelativeKingY(int iy, int ioy, bool a, Ptype p) 
+	: Feature(name(iy,ioy,a,p)), y(iy), old_y(ioy), ptype(p), attack(a) {}
+      // [-8,8]
       static int makeY(bool attack, const NumEffectState& state, Move move)
       {
 	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
@@ -77,11 +95,29 @@ namespace osl
 	  diff = -diff;
 	return diff;
       }
+      // [-8,9]
+      static int makeOldY(bool attack, const NumEffectState& state, Move move)
+      {
+	if (move.isDrop())
+	  return 9;
+	const Position king = state.getKingPosition(attack ? alt(move.player()) : move.player());
+	int diff = move.from().y() - king.y();
+	if (move.player() == WHITE)
+	  diff = -diff;
+	return diff;
+      }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	if (! DropPtype::match(move))
+	if (ptype != move.ptype())
 	  return false;
-	return makeY(attack, state, move) == y;
+	return makeY(attack, state, move) == y && makeOldY(attack, state, move) == old_y;
+      }
+      static int index(bool attack, const NumEffectState& state, Move move)
+      {
+	const int y = makeY(attack, state, move) + 8;
+	const int old_y = makeOldY(attack, state, move) + 8;
+	const int ptype = move.ptype() - PTYPE_PIECE_MIN;
+	return (y*18+old_y)*(PTYPE_MAX+1 - PTYPE_PIECE_MIN) + ptype;
       }
     };
 
