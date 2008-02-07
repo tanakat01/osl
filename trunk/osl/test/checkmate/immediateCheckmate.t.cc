@@ -52,7 +52,7 @@ using namespace osl::move_generator;
 using namespace osl::move_action;
 extern bool isShortTest;
 
-typedef CheckmateSearcher<SimpleCheckHashTable> Searcher;
+typedef CheckmateSearcher<DominanceTable> Searcher;
 
 typedef AllMoves<NumEffectState,Store> DoAll;
 
