@@ -33,28 +33,6 @@ int osl::rating::BigramAttackGroup::findMatch(const NumEffectState& state, Move 
 }
 
 /* ------------------------------------------------------------------------- */
-
-osl::rating::
-BigramAttackTableGroup::BigramAttackTableGroup() : Group("BigramAttackTable")
-{
-  for (int i=0; i<10; ++i) {
-    push_back(new BigramAttackTable(i*50, i*50+50));
-  }
-}
-
-int osl::rating::
-BigramAttackTableGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
-{
-  category::CategoryEnv e(&state, 500, &env.history);
-  const int prob = std::max(0, category::BigramAttack::probability(e, move));
-  if (prob >= 500)
-    return -1;
-  const int index =  prob / 50;
-  assert((*this)[index].match(state, move, env));
-  return index;
-}
-
-/* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
