@@ -173,6 +173,10 @@ namespace osl
       template <Player p>
       void calculateAttackEscapeBonusEach(const NumEffectState& state,
 					  int& bonus, int &escape_bonus);
+      int calculateKnightCheck(const NumEffectState& state);
+      template <osl::Player P>
+      int calculateKnightCheckEach(const NumEffectState& state);
+
     public:
       static int infty()
       {

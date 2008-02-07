@@ -18,6 +18,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
   calculateAttackEscapeBonus(state, effect_bonus, escape_bonus);
+  effect_bonus += calculateKnightCheck(state);
   assert(initialized());
 }
 
@@ -100,6 +101,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
   calculateAttackEscapeBonus(new_state, effect_bonus, escape_bonus);
+  effect_bonus += calculateKnightCheck(new_state);
   invalidateCache();
 }
 
@@ -223,6 +225,54 @@ ProgressEval::calculateAttackEscapeBonusEach(const NumEffectState& state,
     bonus = -result;
     escape_bonus = bonus;
   }
+}
+
+int osl::eval::
+ProgressEval::calculateKnightCheck(const NumEffectState& state)
+{
+  return calculateKnightCheckEach<BLACK>(state) +
+    calculateKnightCheckEach<WHITE>(state);
+}
+
+// P is attacking player
+template <osl::Player P>
+int osl::eval::
+ProgressEval::calculateKnightCheckEach(const NumEffectState& state)
+{
+  const int bonus = (P == BLACK ? 1 : -1) *
+    (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
+  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
+  const Position up = king +
+    (Board_Table.getOffset<PlayerTraits<P>::opponent>(U));
+  if  (up.isValid())
+  {
+    const Position ul =
+      up + (Board_Table.getOffset<PlayerTraits<P>::opponent>(UL));
+    const Position ur =
+      up + (Board_Table.getOffset<PlayerTraits<P>::opponent>(UR));
+    if (ur.isValid() && !state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
+	(state.hasPieceOnStand<P, KNIGHT>() ||
+	 state.hasEffectByPtype<KNIGHT>(P, ur)) &&
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(king))
+    {
+      if (state.hasPieceOnStand<P, GOLD>())
+	return bonus;
+      else
+	return bonus / 2;
+    }
+
+    if (ul.isValid() && !state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
+	(state.hasPieceOnStand<P, KNIGHT>() ||
+	 state.hasEffectByPtype<KNIGHT>(P, ul)) &&
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(king))
+    {
+      if (state.hasPieceOnStand<P, GOLD>())
+	return bonus;
+      else
+	return bonus / 2;
+    }
+  }
+  return 0;
 }
 
 void osl::eval::
