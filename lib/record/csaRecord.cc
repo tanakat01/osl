@@ -18,7 +18,8 @@ namespace osl
     namespace
     {
       const SearchInfo makeInfo(const SimpleState& initial,
-				const std::string& line)
+				const std::string& line,
+				Move last_move)
       {
 	std::istringstream is(line);
 	SearchInfo info;
@@ -28,6 +29,9 @@ namespace osl
 	std::string s;
 	while (is >> s)
 	{
+	  if (s == csa::show(last_move)) // effective only if s is the first move in a comment
+	    continue;
+	  last_move = Move::INVALID();
 	  try
 	  {
 	    const Move move = (s == "%PASS" 
@@ -60,8 +64,11 @@ namespace osl
  	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
 	    rv.getLastMove()->setComment(s.substr(3));
-	  else if (s.substr(1,2) == "**")
-	    rv.getLastMove()->info = makeInfo(*state, s.substr(3));
+	  else if (s.substr(1,2) == "**") 
+	  {
+	    MoveRecord *mr = rv.getLastMove();
+	    rv.getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
+	  }
 	  return;
 	case '$': /* コメント行 */
 	  return;
