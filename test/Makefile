@@ -107,7 +107,7 @@ CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
 	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \
 	breakThreatmate.t.o mate.t.o
-RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o
+RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o
 OPENING_OBJS = openingBook.t.o
 
 MISC_OBJS = misc/alarm.t.o

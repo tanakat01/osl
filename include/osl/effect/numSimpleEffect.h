@@ -359,7 +359,7 @@ namespace osl
 	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
 	if (mask.none())
 	  return Piece::EMPTY();
-	return getPieceOf(mask.takeOneBit());
+	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
 
       /**

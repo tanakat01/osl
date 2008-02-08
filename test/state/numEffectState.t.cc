@@ -50,6 +50,8 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testKingCanBeCaptured);
 
   CPPUNIT_TEST(testCsaFiles);
+
+  CPPUNIT_TEST(testEffectPtype);
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
@@ -79,6 +81,8 @@ public:
   void testCountKingEffect();
   void testKingCanBeCaptured();
   void testCsaFiles();
+
+  void testEffectPtype();
 };
 
 
@@ -593,6 +597,22 @@ void EffectTest::testKingCanBeCaptured()
   ApplyMoveOfTurn::doMove(ne_state, Move(Position(7,1),Position(8,1),PPAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT(kingCanBeCaptured(BLACK,ne_state));
   CPPUNIT_ASSERT(! kingCanBeCaptured(WHITE,ne_state));
+}
+
+void EffectTest::testEffectPtype()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  * -KA * \n"
+			 "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+			 "P4 *  *  *  *  *  * -FU *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  * +FU *  *  *  *  *  * \n"
+			 "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			 "+\n").getInitialState());
+  CPPUNIT_ASSERT_EQUAL(Position(2,2), state.effectPtype<BISHOP>(WHITE, Position(6,6)).position());
 }
 // ;;; Local Variables:
 // ;;; mode:c++
