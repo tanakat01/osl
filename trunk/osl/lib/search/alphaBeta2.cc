@@ -1279,11 +1279,12 @@ osl::search::AlphaBeta2::
 
 osl::Move osl::search::AlphaBeta2::
 computeBestMoveIteratively(int limit, const int step, 
-			   const int initial_limit, int node_limit,
+			   int initial_limit, int node_limit,
 			   const misc::RealTime& initial_stop_shedule)
 {
   setStopSchedule(initial_stop_shedule);
-
+  initial_limit = std::min(initial_limit, limit);
+  
   const bool use_signal_timer = hasSchedule();
   if (use_signal_timer)
   {
@@ -1520,6 +1521,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       }
       if (root_ignore_moves && root_ignore_moves->isMember(raw_moves[i].getMove()))
 	continue;
+      raw_moves[i].setLogProbAtMost(limit);
       moves.push_back(raw_moves[i]);
     }
   }
