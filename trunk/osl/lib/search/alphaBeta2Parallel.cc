@@ -42,7 +42,7 @@ AlphaBeta2Parallel(AlphaBeta2Tree *m)
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
     max_threads(OslConfig::numCPUs()), max_thread_group(4),
-    split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc())
+    split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc()), started(false)
 {
 #if DEBUG_SMP > 0
   std::cerr << "=> AlphaBeta2Parallel " << max_threads << " threads ";
@@ -63,17 +63,16 @@ AlphaBeta2Parallel(AlphaBeta2Tree *m)
   checkmate.fill(0);
   checkmate[0] = master->checkmate_searcher;
   for (int i=1; i<max_threads; ++i) {
-    threads[i] = new boost::thread(Worker(i, this));
-    checkmate[i] = new checkmate_t(master->checkmateSearcher());
+    threads[i] = 0;
+    checkmate[i] = 0;
   }
 }
 
 osl::search::AlphaBeta2Parallel::
 ~AlphaBeta2Parallel() 
 {
-  waitAll(true);
+  waitAll();
   for (int i=1; i<max_threads; ++i) {
-    delete threads[i];
     delete checkmate[i];
   }  
 #if DEBUG_SMP > 1
@@ -84,6 +83,20 @@ osl::search::AlphaBeta2Parallel::
 	    << " / " << descendant_test << " = " << (double)descendant_reject/descendant_test << "\n";
   std::cerr << "max_split_depth " << max_split_depth << "\n";
 #endif
+}
+
+void osl::search::AlphaBeta2Parallel::
+threadStart()
+{
+  if (started)
+    return;
+  started = true;
+  quit = false;
+  for (int i=1; i<max_threads; ++i) {
+    threads[i] = new boost::thread(Worker(i, this));
+    if (! checkmate[i])
+      checkmate[i] = new checkmate_t(master->checkmateSearcher());
+  }
 }
 
 void osl::search::AlphaBeta2Parallel::
@@ -357,14 +370,19 @@ AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
 }
 
 void osl::search::
-AlphaBeta2Parallel::waitAll(bool q) {
-  quit = q;
+AlphaBeta2Parallel::waitAll() {
+  quit = true;
+  started = false;
   for (;;) {
     if (living_threads.value() == (quit ? 0 : smp_idle))
-      return;
+      break;
     struct timespec t = { 0, 100000 };
     nanosleep(&t, 0);
   }
+  for (int i=1; i<max_threads; ++i) {
+    delete threads[i];
+    threads[i] = 0;
+  }  
 }
 
 const std::pair<osl::MoveLogProb,size_t> osl::search::
