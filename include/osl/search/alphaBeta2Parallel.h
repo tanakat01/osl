@@ -88,11 +88,14 @@ namespace osl
       int my_id;
       AtomicCounter parallel_abort;
       AtomicCounter cancelled_splits;
+      bool started;
 
       explicit AlphaBeta2Parallel(AlphaBeta2Tree *master);
       ~AlphaBeta2Parallel();
+      void threadStart();
+
       void testStop();
-      void waitAll(bool quit=false);
+      void waitAll();
 
       void search(int tree_id);
       void threadWait(int thread_id, int waiting);

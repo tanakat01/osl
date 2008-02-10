@@ -1459,6 +1459,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   setRoot(limit);
   assert(curDepth() == 0);
 
+#ifdef OSL_SMP
+  shared->threadStart();
+#endif
+
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
     = table->allocate(currentHash(), limit);
