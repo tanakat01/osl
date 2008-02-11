@@ -4,6 +4,7 @@
 #include "osl/move.h"
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
+#include <boost/ptr_container/ptr_vector.hpp>
 #include <iosfwd>
 
 namespace osl
@@ -106,6 +107,14 @@ namespace osl
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
     };
+
+    class RecordVisitor;
+
+    class RecordVisitorObserver {
+    public:
+        virtual ~RecordVisitorObserver() {}
+        virtual void update(RecordVisitor* rv) = 0;
+    };
   
     class RecordVisitor{
     private:
@@ -113,6 +122,7 @@ namespace osl
       SimpleState* state;
       int lastMoveIndex;
       int nodeIndex;
+      boost::ptr_vector<RecordVisitorObserver> observers;
     public:
       RecordVisitor():rec(NULL),state(NULL),lastMoveIndex(0),nodeIndex(0){}
       RecordVisitor(Record& r);
@@ -123,6 +133,8 @@ namespace osl
       MoveRecord *getLastMove(){ return rec->moveOf(lastMoveIndex); }
       void addMoveAndAdvance(Move move);
       NodeRecord *getNode(){ return rec->nodeOf(nodeIndex); }
+      void addObserver(RecordVisitorObserver *observer)
+      { observers.push_back(observer); }
     };
   
     std::ostream& operator<<(std::ostream&,const MoveRecord &);

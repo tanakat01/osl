@@ -116,6 +116,9 @@ namespace record
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
     ApplyMoveOfTurn::doMove(*state, move);
     assert(state->isConsistent() || ((std::cerr << move <<"\n"<< *state),0));
+    for(boost::ptr_vector<record::RecordVisitorObserver>::iterator each = observers.begin(); each != observers.end(); ++each){ 
+      each->update(this); 
+    }
   }
   
   
