@@ -82,7 +82,7 @@ osl::search::AlphaBeta2Tree::
 {
   for (size_t i=0; i<generators.size(); ++i)
     dealloc(generators[i]);
-#if 0 // def OSL_SMP
+#ifdef OSL_SMP
   if (shared.use_count() == 1)
     NonBlockDelete::reset(shared);
 #endif
