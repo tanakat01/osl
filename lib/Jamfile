@@ -43,7 +43,7 @@ osl-sources libosl
     [ path.glob $(TOP)/lib : stl/*.cc ]
     [ path.glob $(TOP)/lib : threatmate/*.cc ]
     [ path.glob $(TOP)/lib : rating/*.cc ]
-    [ path.glob $(TOP)/lib : rating/group/*.cc ]
     # ntesuki//ntesuki # fails to compile
     rating/feature//osl-rating-feature
+    rating/group//osl-rating-group
     ;
