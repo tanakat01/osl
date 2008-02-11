@@ -53,21 +53,21 @@ namespace osl
 	}
 	return info;
       }
-      void csaParseLine(RecordVisitor& rv,const std::string& s)
+      void csaParseLine(boost::shared_ptr<RecordVisitor> rv,const std::string& s)
       {
-	Record *rec=rv.getRecord();
-	SimpleState* state=rv.getState();
+	Record *rec=rv->getRecord();
+	SimpleState* state=rv->getState();
 	//  std::cerr << s << std::endl;
 	if (s.length()==0) 
 	  return;
 	switch(s.at(0)){
  	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
-	    rv.getLastMove()->setComment(s.substr(3));
+	    rv->getLastMove()->setComment(s.substr(3));
 	  else if (s.substr(1,2) == "**") 
 	  {
-	    MoveRecord *mr = rv.getLastMove();
-	    rv.getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
+	    MoveRecord *mr = rv->getLastMove();
+	    rv->getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
 	  }
 	  return;
 	case '$': /* コメント行 */
@@ -133,13 +133,13 @@ namespace osl
 	      std::cerr << "Illegal move " << m << std::endl;
 	      throw CsaIOError("illegal move "+s);
 	    }
-	    rv.addMoveAndAdvance(m);
+	    rv->addMoveAndAdvance(m);
 	    return;
 	  }
 	  break;
 	}
 	case 'T':
-	  (rv.getLastMove())->setTime(atoi(s.c_str()+1));
+	  (rv->getLastMove())->setTime(atoi(s.c_str()+1));
 	  return;
 	case '%':
 	  return;
@@ -152,7 +152,20 @@ namespace osl
 } // namespace osl
 
 osl::record::csa::
-InputStream::InputStream(std::istream& is) : is(is)
+InputStream::InputStream(std::istream& is) 
+  : is(is), 
+    rv(boost::shared_ptr<record::RecordVisitor>(new record::RecordVisitor()))
+{
+  if (! is)
+  {
+    std::cerr << "InputStream::InputStream cannot read \n";
+    abort();
+  }
+}
+  
+osl::record::csa::
+InputStream::InputStream(std::istream& is, boost::shared_ptr<record::RecordVisitor> rv) 
+  : is(is), rv(rv)
 {
   if (! is)
   {
@@ -169,8 +182,8 @@ InputStream::load(Record* rec)
 {
   //  rec->init();
   state.init();
-  rv.setState(&state);
-  rv.setRecord(rec);
+  rv->setState(&state);
+  rv->setRecord(rec);
   std::string line;
   while (std::getline(is, line)) 
   {

@@ -3,6 +3,7 @@
 
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
+#include <boost/shared_ptr.hpp>
 #include <string>
 #include <iosfwd>
 namespace osl
@@ -16,9 +17,10 @@ namespace osl
       private:
 	std::istream& is;
 	SimpleState state;
-	RecordVisitor rv;
+        boost::shared_ptr<RecordVisitor> rv;
       public:
 	InputStream(std::istream& is);
+	InputStream(std::istream& is, boost::shared_ptr<RecordVisitor> rv);
 	virtual ~InputStream();
 
 	/** @throw CsaIOError */
