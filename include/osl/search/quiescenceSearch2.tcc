@@ -46,6 +46,8 @@
 // recordがないと意味があまりない
 // #define MAKE_PV_IN_QUIESCE2
 
+const int allocate_depth_in_threatmate = 400;
+
 namespace osl
 {
   namespace search
@@ -449,7 +451,7 @@ namespace osl
 				       int minusDepthFromRoot,
 				       SearchState2Core& state)
     {
-      assert(minusDepthFromRoot <= 0);
+      assert(minusDepthFromRoot <= 0 || minusDepthFromRoot == allocate_depth_in_threatmate);
       SimpleHashRecord *record 
 	= table.allocate(key, minusDepthFromRoot);
       if (record) {
@@ -492,7 +494,7 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 	     || (king.x() == last_move.to().x()
 		 && abs(king.y() - last_move.to().y()) < 3)));
     if (one_hop_prook && ! has_record) {
-      record = qallocate(table, state.currentHash(), 0, state);
+      record = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
     }
     if (has_record || record) {
       // try simulation if record exists
@@ -605,16 +607,32 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
   const QuiescenceRecord *parent 
     = (state.hasLastRecord(1) && state.lastRecord(1)) 
     ? &(state.lastRecord(1)->qrecord) : 0;
-  if (! record && parent 
-      && (parent->threatmate.maybeThreatmate(alt(P))
-	  || parent->threatmate.mayHaveCheckmate(P)
-	  || (parent->threatmate.status(P).status()
-	      == ThreatmateState::CHECK_AFTER_THREATMATE)))
+  const bool near_checkmate = parent 
+    && (parent->threatmate.maybeThreatmate(alt(P))
+	|| parent->threatmate.mayHaveCheckmate(P)
+	|| (parent->threatmate.status(P).status()
+	    == ThreatmateState::CHECK_AFTER_THREATMATE));
+  if (! record && near_checkmate)
   {
+    const int depth = (alpha != beta) ? allocate_depth_in_threatmate : 0;
     record
-      = qallocate(table, state.currentHash(), 0, state);
+      = qallocate(table, state.currentHash(), depth, state);
   }
   int result;
+  if (! record) {
+    result = searchMain<P,false>(0, alpha, beta, ev, last_move,
+				 additional_depth);
+    if (near_checkmate) {
+      if ((EvalTraits<P>::betterThan(alpha, result)
+	   && parent->threatmate.maybeThreatmate(alt(P)))
+	  || (EvalTraits<P>::betterThan(result, alpha)
+	  && parent->threatmate.status(P).status()
+	   == ThreatmateState::CHECK_AFTER_THREATMATE)) {
+	record
+	  = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
+      }
+    }
+  }
   if (record)
   {
 #ifndef OSL_SMP
@@ -631,11 +649,6 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
     if ((alpha != beta) && EvalTraits<P>::betterThan(result, alpha)) 
       state.makePV(record->bestMove());
 #endif
-  }
-  else
-  {
-    result = searchMain<P,false>(0, alpha, beta, ev, last_move,
-				 additional_depth);
   }
 #ifdef QSEARCH_DEBUG
   QuiescenceLog::node(depth(), alpha, beta, result);
@@ -1324,7 +1337,7 @@ finish:
     if (threatmate)
     {
       if (! has_record)
-	record = qallocate(table, state.currentHash(), 0, state);
+	record = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
       checkmate_nodes = std::max(checkmate_nodes, 200);
     }
     Move check_move;
@@ -1340,7 +1353,7 @@ finish:
       const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
       if (! has_record && ! record)
-	record = qallocate(table, state.currentHash(), 0, state);
+	record = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
       if (has_record || record) {
 	assert(state.state().isValidMove(checkmate_move));	
 	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
@@ -1364,7 +1377,7 @@ finish:
     {
       const int result = base_t::winByCheckmate(P);
       assert(checkmate_move.isValid());
-      record = qallocate(table, state.currentHash(), 0, state);
+      record = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
       if (record)
       {
 #ifndef OSL_SMP
