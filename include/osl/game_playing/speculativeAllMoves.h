@@ -84,6 +84,8 @@ namespace osl
 	INITIAL, RUNNING, PREDICTION1, PREDICTION2, SEARCH1, SEARCH2, FINISHED
       };
       class Generator;
+      friend class Generator;
+      friend class SpeculativeAllMoves;
     private:
       boost::shared_ptr<GameState> state;
       boost::shared_ptr<SearchPlayer> player;
@@ -92,8 +94,9 @@ namespace osl
       Move current_move;
       volatile Status status;
       int seconds;
-      typedef LightMutex Mutex;
+      typedef boost::mutex Mutex;
       mutable Mutex mutex;
+      boost::condition condition;
       /** true なら次の予想探索にはいらない */
       volatile bool stop_flag;
     public:
