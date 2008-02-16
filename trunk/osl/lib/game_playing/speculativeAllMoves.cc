@@ -17,6 +17,7 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/nonBlockDelete.h"
 #include <boost/thread.hpp>
+#include <boost/thread/xtime.hpp>
 #include <exception>
 #include <iostream>
 #include <ctime>
@@ -60,18 +61,27 @@ clear()
 struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::StatusLock
 {
   volatile Status& status;
+  boost::mutex& mutex;
+  boost::condition *condition;
   const Status in, out;
-  StatusLock(volatile Status *s, Status i, Status o) : status(*s), in(i), out(o)
+  StatusLock(volatile Status *s, boost::mutex *m, boost::condition* c, Status i, Status o)
+    : status(*s), mutex(*m), condition(c), in(i), out(o)
   {
+    boost::mutex::scoped_lock lk(mutex);
     status = in;
+    condition->notify_all();
   }
-  StatusLock(volatile Status *s, Status i) : status(*s), in(i), out(*s)
+  StatusLock(volatile Status *s, boost::mutex *m, Status i) 
+    : status(*s), mutex(*m), condition(0), in(i), out(*s)
   {
+    boost::mutex::scoped_lock lk(mutex);
     status = in;
   }
   ~StatusLock()
   {
     status = out;
+    if (condition)
+      condition->notify_all();
   }
 };
 
@@ -81,9 +91,10 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   SearchPlayer& player;
   MoveVector tried_moves;
   volatile Status& status;
+  boost::mutex& mutex;
   int index;
-  Generator(GameState& s, SearchPlayer& p, volatile Status& st) 
-    : state(s), player(p), status(st), index(-1)
+  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent) 
+    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1)
   {
   }
   Move pickUpMove()
@@ -92,7 +103,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
     {
       MoveWithComment result;
       {
-	StatusLock lk(&status, PREDICTION2);
+	StatusLock lk(&status, &mutex, PREDICTION2);
 	player.setRootIgnoreMoves(&tried_moves);
 	result = player.selectBestMove(state, 1, 0);
 	player.setRootIgnoreMoves(0);
@@ -148,7 +159,7 @@ SearchAllMoves::setUp(const GameState& main_state,
     player->setVerbose(1);
     player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 ¤ÎÈ¾Ê¬
     state = main_state.clone();
-    generator.reset(new Generator(*state, *player, status));
+    generator.reset(new Generator(*state, *player, *this));
     seconds = standard_seconds;
   }
   catch (std::exception& e)
@@ -161,11 +172,10 @@ SearchAllMoves::setUp(const GameState& main_state,
 
 void osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::run()
-{
+{  
+  StatusLock lk(&status, &mutex, &condition, RUNNING, FINISHED);
   if (! player)
     return;
-  
-  StatusLock lk(&status, RUNNING, FINISHED);
   while (true) 
   {
     boost::thread::yield(); // test whether opponent's move has arrived
@@ -173,7 +183,7 @@ SearchAllMoves::run()
       return;
     Move prediction;
     {
-      StatusLock lk(&status, PREDICTION1);
+      StatusLock lk(&status, &mutex, PREDICTION1);
       prediction = generator->nextMove();
     }
     if (! prediction.isNormal())
@@ -188,7 +198,7 @@ SearchAllMoves::run()
 const osl::game_playing::MoveWithComment osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::testMove(Move predicted_move)
 {
-  StatusLock lk(&status, SEARCH1);
+  StatusLock lk(&status, &mutex, SEARCH1);
   {
     Mutex::scoped_lock lk(mutex);
     current_move = predicted_move;
@@ -205,7 +215,7 @@ SearchAllMoves::testMove(Move predicted_move)
   std::cerr << ctime_r(&now, ctime_buf);
   try
   {
-    StatusLock lk(&status, SEARCH2);
+    StatusLock lk(&status, &mutex, SEARCH2);
     result = (seconds > 0)
       ? player->searchWithSecondsForThisMove(*state, seconds)
       : player->selectBestMove(*state, -1, -1); // infty
@@ -266,15 +276,12 @@ SearchAllMoves::stopNow()
 void osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::waitRunning()
 {
+  Mutex::scoped_lock lk(mutex);
   while (status == INITIAL)
   {
+    condition.wait(lk);
     if (!player)
       return;
-    timespec rq = { 0, 20000000 }, rm;
-    while (nanosleep(&rq, &rm) == -1) 
-    {
-      rq = rm;
-    }
   }
 }
 
@@ -395,29 +402,33 @@ waitResult(Move last_move, int wait_for,
     return MoveWithComment(Move::INVALID());
   }
   searcher->setStopSchedule(misc::RealTime(wait_for));
-  char ctime_buf[64];
-  std::cerr << "wait for (" << wait_for << ") "
-	    << ctime_r(&stop_time, ctime_buf);
-
-  while (true)
   {
-    if ((result = results->find(last_move)))
-      break;
-    assert(searcher);
-    if (searcher->isFinished())
-      return MoveWithComment(Move::INVALID());
-    
-    if (! stop_now)
+    char ctime_buf[64];
+    std::cerr << "wait for (" << wait_for << ") "
+	      << ctime_r(&stop_time, ctime_buf);
+
+    while (true)
     {
-      time_t now = time(0);
-      stop_now = now >= stop_time;
+      if ((result = results->find(last_move)))
+	break;
+      assert(searcher);
+      if (searcher->isFinished())
+	return MoveWithComment(Move::INVALID());
+    
+      if (! stop_now)
+      {
+	time_t now = time(0);
+	stop_now = now >= stop_time;
+      }
+      if (stop_now) {
+	searcher->stopNow();
+      }
+      boost::mutex::scoped_lock lk(searcher->mutex);
+      boost::xtime xt;
+      boost::xtime_get(&xt, boost::TIME_UTC);
+      xt.sec += 1;		// 1 sec
+      searcher->condition.timed_wait(lk, xt);
     }
-    if (stop_now) {
-      searcher->stopNow();
-    }
-    boost::thread::yield();
-    timespec rq = { 0, 100000000 }, rm;
-    nanosleep(&rq, &rm);
   }
 found:
   if (! searcher->isFinished())
