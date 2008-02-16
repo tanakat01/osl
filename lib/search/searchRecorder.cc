@@ -63,10 +63,11 @@ CountRecorder::reportCount(std::ostream& os) const
 void osl::search::
 CountRecorder::reportCount(std::ostream& os, double seconds) const
 {
-  reportCount(os);
   const double total = nodeCount() + quiescenceCount() + checkmateCount();
   os << "#total : " << total
-     << " in " << seconds << " sec., " << total/seconds << " nodes/sec.\n";
+     << " in " << seconds << " sec., " << total/seconds << " nodes/sec."
+     << " (quiesce " << 100.0*quiescenceCount()/total << "%,"
+     << " checkmate " << 100.0*checkmateCount()/total << "%)\n";
 }
 
 /* ------------------------------------------------------------------------- */
