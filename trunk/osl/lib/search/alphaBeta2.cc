@@ -1370,7 +1370,7 @@ computeBestMoveIteratively(int limit, const int step,
 	|| checkmate_over;
       recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
-			    (time_over || node_limit_over) && table->verboseLevel() > 1);
+			    (time_over || node_limit_over) && table->verboseLevel());
       if (time_over || node_limit_over) {
 	if (table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
@@ -1393,14 +1393,14 @@ computeBestMoveIteratively(int limit, const int step,
 	last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
 	total_consumed += last_iteration_consumed;
 	recorder.finishSearch(search_move.getMove(), total_consumed,
-			      table->verboseLevel() > 1);
+			      table->verboseLevel());
 	throw;
       }
       last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
       total_consumed += last_iteration_consumed;
       updateCheckmateCount();
       recorder.finishSearch(search_move.getMove(), total_consumed,
-			    table->verboseLevel() > 1);
+			    table->verboseLevel());
       last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
