@@ -64,6 +64,7 @@ namespace osl
 	Worker(int tid, AlphaBeta2Parallel *shared);
 	void operator()();
       };
+      struct LivingThreadLock;
 
       typedef SearchState2::checkmate_t checkmate_t;
       static const int MaxBlocksPerCpu = 32;
@@ -81,7 +82,11 @@ namespace osl
       volatile int stop_by_alarm;
       unsigned int parallel_splits;
       unsigned int max_split_depth, descendant_reject, descendant_test;
-      AtomicCounter living_threads;
+
+      boost::mutex living_threads_lock;
+      boost::condition living_threads_condition;
+      int living_threads;
+
       int max_threads, max_thread_group;
       int split_min_limit;
       AlphaBeta2Tree *master;

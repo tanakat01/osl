@@ -10,10 +10,29 @@
 #define DEBUG_SMP 0
 
 /* ------------------------------------------------------------------------- */
+struct osl::search::AlphaBeta2Parallel::LivingThreadLock
+{
+  AlphaBeta2Parallel *shared;
+  LivingThreadLock(AlphaBeta2Parallel *s) : shared(s)
+  {
+    boost::mutex::scoped_lock lk(shared->living_threads_lock);
+    shared->living_threads += 1;
+    shared->living_threads_condition.notify_one();
+  }
+  ~LivingThreadLock()
+  {
+    boost::mutex::scoped_lock lk(shared->living_threads_lock);
+    shared->living_threads -= 1;
+    shared->living_threads_condition.notify_one();
+  }
+};
+
+/* ------------------------------------------------------------------------- */
 osl::search::AlphaBeta2Parallel::
 Worker::Worker(int tid, AlphaBeta2Parallel *s) : shared(s), thread_id(tid)
 {
 }
+
 void osl::search::AlphaBeta2Parallel::
 Worker::operator()()
 {
@@ -24,9 +43,8 @@ Worker::operator()()
   }
 #endif
   try {
-    shared->living_threads.inc();
+    LivingThreadLock lk(shared);
     shared->threadWait(thread_id, -1);
-    shared->living_threads.dec();
   }
   catch (...) {
     std::cerr << "warning caught exception in thread root\n";
@@ -41,7 +59,7 @@ osl::search::AlphaBeta2Parallel::
 AlphaBeta2Parallel(AlphaBeta2Tree *m) 
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
-    max_threads(OslConfig::numCPUs()), max_thread_group(4),
+    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(4),
     split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc()), started(false)
 {
 #if DEBUG_SMP > 0
@@ -373,11 +391,9 @@ void osl::search::
 AlphaBeta2Parallel::waitAll() {
   quit = true;
   started = false;
-  for (;;) {
-    if (living_threads.value() == (quit ? 0 : smp_idle))
-      break;
-    struct timespec t = { 0, 100000 };
-    nanosleep(&t, 0);
+  boost::mutex::scoped_lock lk(living_threads_lock);
+  while (living_threads != (quit ? 0 : smp_idle)) {
+    living_threads_condition.wait(lk);
   }
   for (int i=1; i<max_threads; ++i) {
     delete threads[i];
