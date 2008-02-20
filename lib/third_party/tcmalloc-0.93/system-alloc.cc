@@ -331,8 +331,21 @@ void InitSystemAllocators(void) {
   allocators[i++] = new (mmap_space) MmapSysAllocator();
 }
 
+static uint64_t allocated_bytes = 0;
+static uint64_t allowedBytes()
+{
+  rlimit rlp;
+  getrlimit(RLIMIT_AS, &rlp);
+  return rlp.rlim_cur;
+}
 void* TCMalloc_SystemAlloc(size_t size, size_t *actual_size,
                            size_t alignment) {
+  static const uint64_t allowed_bytes = allowedBytes();
+  if (allocated_bytes+size >= allowed_bytes) {
+    fprintf(stderr, "allocation failed %lld (max %lld)\n", (uint64_t)size, allowed_bytes);
+    return NULL;
+  }
+  allocated_bytes += size;
   // Discard requests that overflow
   if (size + alignment < size) return NULL;
 
