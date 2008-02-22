@@ -45,6 +45,7 @@
 #ifdef HAVE_MMAP
 #include <sys/mman.h>
 #endif
+#include <sys/resource.h>
 #include <errno.h>
 #include "system-alloc.h"
 #include "internal_logging.h"
