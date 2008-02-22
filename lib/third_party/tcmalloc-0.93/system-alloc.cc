@@ -332,6 +332,7 @@ void InitSystemAllocators(void) {
   allocators[i++] = new (mmap_space) MmapSysAllocator();
 }
 
+#if defined(__APPLE__)
 static uint64_t allocated_bytes = 0;
 static uint64_t allowedBytes()
 {
@@ -339,14 +340,17 @@ static uint64_t allowedBytes()
   getrlimit(RLIMIT_AS, &rlp);
   return rlp.rlim_cur;
 }
+#endif
 void* TCMalloc_SystemAlloc(size_t size, size_t *actual_size,
                            size_t alignment) {
+#if defined(__APPLE__)
   static const uint64_t allowed_bytes = allowedBytes();
   if (allocated_bytes+size >= allowed_bytes) {
     fprintf(stderr, "allocation failed %lld (max %lld)\n", (uint64_t)size, allowed_bytes);
     return NULL;
   }
   allocated_bytes += size;
+#endif
   // Discard requests that overflow
   if (size + alignment < size) return NULL;
 
