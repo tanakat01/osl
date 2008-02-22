@@ -536,6 +536,11 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	if (isWinValue(P, lower_bound))
 	  return lower_bound;
       }
+      if (record->hasUpperBound(SearchTable::CheckmateSpecialDepth)) {
+	int upper_bound = record->upperBound();
+	if (isWinValue(alt(P), upper_bound))
+	  return upper_bound;
+      }
     }
     else {			// ! in_pv
       int table_value = 0;
