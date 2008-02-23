@@ -18,6 +18,7 @@
 #include "osl/stat/average.h"
 #include "osl/oslConfig.h"
 #include <boost/scoped_array.hpp>
+#include <boost/noncopyable.hpp>
 #include <iosfwd>
 
 namespace osl
@@ -60,7 +61,7 @@ namespace osl
      */
     class AlphaBeta2Tree
       : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer, protected AlphaBeta2Common
+	public SearchState2, public HasTimer, protected AlphaBeta2Common, boost::noncopyable
     {
     public:
       typedef eval::ProgressEval eval_t;
@@ -78,8 +79,6 @@ namespace osl
 		     SimpleHashTable *t, CountRecorder&);
       // share parallel data for split
       AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel*);
-      // do not share parallel data for no-split
-      AlphaBeta2Tree(const AlphaBeta2Tree& src);
       ~AlphaBeta2Tree();
 
     private:
@@ -244,8 +243,6 @@ namespace osl
     public:
       AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 		 SimpleHashTable *t, CountRecorder&);
-      // do *not* share checkmate_holder to clear table after makemove
-      AlphaBeta2(const AlphaBeta2& src);
       ~AlphaBeta2();
 
       /** 
@@ -290,15 +287,6 @@ namespace osl
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
     public:
-      // only for test
-      MoveType currentMoveType() const { return move_type[curDepth()]; }
-      const MoveLogProb nextMoveOfTurn() 
-      {
-	if (state().getTurn() == BLACK)
-	  return nextMove<BLACK>();
-	else
-	  return nextMove<WHITE>();
-      }
       void setRoot(int limit);
       void makeMove(Move);
     }; // class AlphaBeta2

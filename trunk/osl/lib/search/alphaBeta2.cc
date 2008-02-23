@@ -53,23 +53,6 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
 }
 
 osl::search::AlphaBeta2Tree::
-AlphaBeta2Tree(const AlphaBeta2Tree& src)
-  : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
-    SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
-    node_count(0), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
-{
-  // copy outside of search
-#ifdef OSL_SMP
-  shared.reset(new AlphaBeta2Parallel(this));
-#endif
-  assert(src.blocking == 0);
-  for (size_t i=0; i<src.generators.size(); ++i) {
-    generators.push_back(alloc());
-    *generators[i] = *src.generators[i];
-  }
-}
-
-osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
   : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
@@ -1268,13 +1251,6 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 	   SimpleHashTable *t, CountRecorder& r)
   : AlphaBeta2Tree(s, c, t, r)
 {
-}
-
-osl::search::AlphaBeta2::
-AlphaBeta2(const AlphaBeta2& src)
-  : AlphaBeta2Tree(src)
-{
-  // copy outside of search
 }
 
 osl::search::AlphaBeta2::
