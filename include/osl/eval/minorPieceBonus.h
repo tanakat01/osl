@@ -143,7 +143,7 @@ namespace osl
 		     golds[playerToIndex(WHITE)]);
       }
 
-      void update(const SimpleState& new_state, Move last_move)
+      void update(const SimpleState& /*new_state*/, Move last_move)
       {
 	const Player player = last_move.player();
 	const Ptype ptype = last_move.ptype();
