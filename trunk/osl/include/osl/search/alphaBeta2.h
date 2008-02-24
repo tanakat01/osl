@@ -101,7 +101,7 @@ namespace osl
       struct BetaCut {};
       bool stopping() const 
       {
-	return stopByAlarm() == Alarm::TIMEOUT || stop;
+	return stop || stopByAlarm() == Alarm::TIMEOUT;
       }
       void testStop() { 
 	if (stopping())

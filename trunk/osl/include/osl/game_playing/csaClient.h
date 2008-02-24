@@ -12,6 +12,7 @@ namespace osl
     {
       bool show_move_with_comment;
       bool silent;
+      std::string line;
     public:
       CsaClient(ComputerPlayer *black, ComputerPlayer *white,
 		CsaLogger *l,

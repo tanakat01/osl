@@ -46,8 +46,11 @@ Worker::operator()()
     LivingThreadLock lk(shared);
     shared->threadWait(thread_id, -1);
   }
+  catch (std::exception& e) {
+    std::cerr << "warning caught exception in thread root " << e.what() << "\n";
+  }
   catch (...) {
-    std::cerr << "warning caught exception in thread root\n";
+    std::cerr << "warning caught unknown exception in thread root\n";
   }
 }
 
@@ -111,9 +114,22 @@ threadStart()
   started = true;
   quit = false;
   for (int i=1; i<max_threads; ++i) {
-    threads[i] = new boost::thread(Worker(i, this));
-    if (! checkmate[i])
-      checkmate[i] = new checkmate_t(master->checkmateSearcher());
+    try 
+    {
+      if (! checkmate[i])
+	checkmate[i] = new checkmate_t(master->checkmateSearcher());
+      threads[i] = new boost::thread(Worker(i, this));
+    } 
+    catch (std::bad_alloc&)
+    {
+      std::cerr << "error in start thread #" << i << "\n";
+      for (int j=i; j<max_threads; ++j) {
+	delete checkmate[j];
+	checkmate[j] = 0;
+      }
+      max_threads = i;
+      break;
+    }
   }
 }
 
@@ -379,9 +395,18 @@ AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
   }
 
   TreeInfo *c = &info[cid], *p = &info[parent];
+  try 
+  {
+    assert(tree[cid] == 0);
+    tree[cid] = new AlphaBeta2Tree(*tree[parent], this);
+  }
+  catch (std::bad_alloc&)
+  {
+    boost::mutex::scoped_lock lk(lock_io);
+    std::cerr << "ERROR.  split failed due to bad_alloc\n";
+    return 0;
+  }
   c->set(*p, max_threads);
-  assert(tree[cid] == 0);
-  tree[cid] = new AlphaBeta2Tree(*tree[parent], this);
   tree[cid]->setCheckmateSearcher(checkmate[thread_id]);
 
   return cid;
@@ -476,7 +501,8 @@ AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
       shared->parallel_abort.inc();
     }
     LightMutex::scoped_lock lk(parent->lock);
-    if (! stop && eval::betterThan(P, result, parent->search_value)) {
+    if (! stopping()
+	&& eval::betterThan(P, result, parent->search_value)) {
       assert(parent->window.isConsistent());
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
@@ -535,7 +561,7 @@ examineMovesRootPar(int tree_id)
   AlphaBeta2Parallel::TreeInfo *info = &shared->info[tree_id];
   const Player my_turn = info->turn;
   for (MoveLogProb m = shared->nextMove(tree_id).first; 
-       m.validMove() && ! stop;
+       m.validMove() && ! stopping();
        m = shared->nextMove(tree_id).first) {
     try {
       if (my_turn == BLACK)
@@ -550,6 +576,7 @@ examineMovesRootPar(int tree_id)
     }
     catch (misc::NoMoreTime&) {
       stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
       break;
     }
     catch (std::exception& e) {
@@ -558,12 +585,14 @@ examineMovesRootPar(int tree_id)
       std::cerr << "caught " << e.what() << " at root " << info->thread_id << "\n";
 #endif
       stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
       break;
     }
     catch (...) {
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught something at root " << info->thread_id << "\n";
       stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
       break;
     }
   }
@@ -575,7 +604,7 @@ bool osl::search::
 AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
 			      bool in_pv)
 {
-  if (stop)
+  if (stopping())
     return false;
 
   Window w;
@@ -585,11 +614,11 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
     w = parent->window;
     assert(w.isConsistent() || stop);
   }
-  if (stop)
+  if (stopping())
     return false;
   assert(P == m.getMove().player());
   const int result = alphaBetaSearch<P>(m, w, in_pv);
-  if (stop)
+  if (stopping())
     return false;
 
   bool cut = false;
@@ -612,7 +641,7 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
       shared->parallel_abort.inc();
     }
     LightMutex::scoped_lock lk(parent->lock);
-    if (! stop && eval::betterThan(P, result, parent->search_value)) {
+    if (! stopping() && eval::betterThan(P, result, parent->search_value)) {
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;
@@ -689,7 +718,7 @@ examineMovesOther(int tree_id)
 {
   bool cut = false;
   AlphaBeta2Parallel::TreeInfo *parent = shared->parent(tree_id);
-  for (std::pair<MoveLogProb,size_t> m = shared->nextMove(tree_id); m.first.validMove() && !stop; 
+  for (std::pair<MoveLogProb,size_t> m = shared->nextMove(tree_id); m.first.validMove() && !stopping(); 
        m = shared->nextMove(tree_id)) {
     bool in_pv = parent->in_pv;
     if (in_pv) {
@@ -711,19 +740,28 @@ examineMovesOther(int tree_id)
     }
     catch (TableFull&) {
       stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
       break;
     }
     catch (misc::NoMoreTime&) {
       stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
 #if DEBUG_SMP > 2
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught timeout in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
 #endif
       break;
     }
+    catch (std::exception& e) {
+      stop = true;
+      shared->stop_by_alarm = Alarm::TIMEOUT;
+      boost::mutex::scoped_lock lk(shared->lock_io);
+      std::cerr << "caught exception at " << tree_id << " " << e.what() << "\n";
+      break;
+    }
     catch (...) {
       boost::mutex::scoped_lock lk(shared->lock_io);
-      std::cerr << "caught exception at " << tree_id << "\n";
+      std::cerr << "caught unknown exception at " << tree_id << "\n";
       throw;
     }
   }

@@ -67,7 +67,15 @@ SearchState2Core::setState(const NumEffectState& s)
   if (&current_state != &s)
     current_state = s;
   current_path = PathEncoding(s.getTurn(), move_history.size());
-  shared.reset(new SearchState2Shared());
+  try 
+  {
+    shared.reset();
+    shared.reset(new SearchState2Shared());
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of SearchState2Shared failed\n";
+  }
   repetition_counter.clear();
   const HashKey key = HashKey::calcHash(s);
   repetition_counter.push(key, s);
@@ -87,7 +95,15 @@ SearchState2Core::setHistory(const MoveStack& h)
 void osl::search::
 SearchState2Core::setBigramKillerMove(const BigramKillerMove& killers)
 {
-  shared.reset(new SearchState2Shared());
+  try 
+  {
+    shared.reset();
+    shared.reset(new SearchState2Shared());
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of SearchState2Shared failed\n";
+  }
   shared->bigram_killers = killers;
 }
 
