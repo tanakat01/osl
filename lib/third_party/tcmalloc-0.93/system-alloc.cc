@@ -345,7 +345,7 @@ void* TCMalloc_SystemAlloc(size_t size, size_t *actual_size,
                            size_t alignment) {
 #if defined(__APPLE__)
   static const uint64_t allowed_bytes = allowedBytes();
-  if (allocated_bytes+size >= allowed_bytes) {
+  if (__builtin_expect(allocated_bytes+size >= allowed_bytes, 0)) {
     fprintf(stderr, "allocation failed %lld (max %lld)\n", (uint64_t)size, allowed_bytes);
     return NULL;
   }
