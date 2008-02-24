@@ -48,7 +48,14 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
     stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
 #ifdef OSL_SMP
-  shared.reset(new AlphaBeta2Parallel(this));
+  try 
+  {
+    shared.reset(new AlphaBeta2Parallel(this));
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of AlphaBeta2Parallel failed\n";
+  }
 #endif
 }
 
@@ -66,7 +73,7 @@ osl::search::AlphaBeta2Tree::
   for (size_t i=0; i<generators.size(); ++i)
     dealloc(generators[i]);
 #ifdef OSL_SMP
-  if (shared.use_count() == 1)
+  if (shared && shared.use_count() == 1)
     NonBlockDelete::reset(shared);
 #endif
 }
@@ -74,7 +81,16 @@ osl::search::AlphaBeta2Tree::
 osl::search::MoveGenerator *
 osl::search::AlphaBeta2Tree::alloc()
 {
-  return new MoveGenerator;
+  try 
+  {
+    return new MoveGenerator;
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of MoveGenerator failed\n";
+    throw TableFull();		// stop search anyway
+  }
+  return 0;
 }
 
 void osl::search::AlphaBeta2Tree::dealloc(MoveGenerator *p)
@@ -96,20 +112,20 @@ volatile int& osl::search::
 AlphaBeta2Tree::stopByAlarm()
 {
 #ifdef OSL_SMP
-  return shared->stop_by_alarm;
-#else
-  return stop_by_alarm;
+  if (shared)
+    return shared->stop_by_alarm;
 #endif
+  return stop_by_alarm;
 }
 
 const volatile int& osl::search::
 AlphaBeta2Tree::stopByAlarm() const
 {
 #ifdef OSL_SMP
-  return shared->stop_by_alarm;
-#else
-  return stop_by_alarm;
+  if (shared)
+    return shared->stop_by_alarm;
 #endif
+  return stop_by_alarm;
 }
 
 void osl::search::
@@ -650,7 +666,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     goto move_generation_failure;
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
-    const bool prefer_split = curLimit() >= shared->split_min_limit
+    const bool prefer_split = shared && curLimit() >= shared->split_min_limit
       && (curLimit() >= 600
 	  // || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 60000));
@@ -1079,18 +1095,22 @@ finish:
 void osl::search::AlphaBeta2Tree::updateCheckmateCount()
 {
 #ifdef OSL_SMP
-  recorder.setCheckmateCount(shared->checkmateCount());
-#else
+  if (shared) {
+    recorder.setCheckmateCount(shared->checkmateCount());
+    return;
+  }
+#endif
   recorder.setCheckmateCount
     (checkmateSearcher().totalNodeCount());
-#endif
 }
 
 void osl::search::AlphaBeta2Tree::
 showPV(std::ostream& os, int result, Move m) const
 {
 #ifdef OSL_SMP
-  boost::mutex::scoped_lock lk(shared->lock_io);
+  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+  if (shared)
+    lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
 #endif
   assert(m.isNormal()); // do not pass at root
 #ifdef SHOW_ALSO_OLD_PV
@@ -1286,9 +1306,11 @@ computeBestMoveIteratively(int limit, const int step,
 
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-  shared->parallel_splits = 0;
-  shared->cancelled_splits.setValue(0);
-  shared->parallel_abort.setValue(0);
+  if (shared) {
+    shared->parallel_splits = 0;
+    shared->cancelled_splits.setValue(0);
+    shared->parallel_abort.setValue(0);
+  }
 #  endif
 #endif
   try
@@ -1325,8 +1347,10 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " ext_limit " << ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-	std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
-		  << " abort " << shared->parallel_abort.value();
+	if (shared) {
+	  std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+		    << " abort " << shared->parallel_abort.value();
+	}
 #  endif
 #endif
 	std::cerr << "\n";
@@ -1421,8 +1445,10 @@ finish:
 	      << " ext_limit " << ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-    std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
-	      << " abort " << shared->parallel_abort.value();
+    if (shared) {
+      std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
+		<< " abort " << shared->parallel_abort.value();
+    }
 #  endif
 #endif
     std::cerr << "\n";
@@ -1441,7 +1467,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(curDepth() == 0);
 
 #ifdef OSL_SMP
-  shared->threadStart();
+  if (shared)
+    shared->threadStart();
 #endif
 
   // まずテーブルを牽く
@@ -1616,11 +1643,15 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       // others
+      bool done = false;
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
-      examineMovesRootPar<P>(moves, i, window, best_move, best_value);
-#else
-      examineMovesRoot<P>(moves, i, window, best_move, best_value);
+      if (shared) {
+	examineMovesRootPar<P>(moves, i, window, best_move, best_value);
+	done = true;
+      }
 #endif
+      if (! done)
+	examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
   } catch (misc::NoMoreTime&) {
     if (best_move.validMove()
@@ -1630,7 +1661,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     else {
 #ifdef OSL_SMP
-      shared->waitAll();
+      if (shared)
+	shared->waitAll();
 #endif      
       throw;
     }
@@ -1640,7 +1672,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   record->setLowerBound(P, curLimit(), SearchMove(best_move),
 			best_value);
 #ifdef OSL_SMP
-  shared->waitAll();
+  if (shared)
+    shared->waitAll();
 #endif      
   return best_value;
 }

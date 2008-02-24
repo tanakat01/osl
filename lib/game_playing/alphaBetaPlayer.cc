@@ -7,6 +7,7 @@
 #include "osl/eval/progressEval.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/category/standardMoveGenerator.h"
+#include <iostream>
 
 osl::game_playing::
 AlphaBeta2Player::AlphaBeta2Player()
@@ -31,8 +32,15 @@ AlphaBeta2Player::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
   searcher.reset();
-  searcher.reset(new AlphaBeta2(gs.state(), *checkmate_ptr, table_ptr.get(),
-				*recorder_ptr));
+  try 
+  {
+    searcher.reset(new AlphaBeta2(gs.state(), *checkmate_ptr, table_ptr.get(),
+				  *recorder_ptr));
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of AlphaBeta2 failed\n";
+  }
   return SearchPlayer::search<AlphaBeta2>(gs, seconds);
 }
 
