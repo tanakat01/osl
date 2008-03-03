@@ -89,94 +89,7 @@ namespace osl
 	return retVal;
       }
       static int infty() { return 57984; }
-      /**
-       * move 後の評価値を取り返しを加味して求める
-       */
-      template<class State,Player P>
-      int computeValWithMove(const State& state,Move move) const
-      {
-	typedef typename State::effect_state_t effect_state_t;
-	return computeDiffAfterMove<effect_state_t,P>(state,move) + value();
-      }
-      template<class State>
-      int computeValWithMove(const State& state,Move move) const
-      {
-	if (move.player() == BLACK)
-	  return computeValWithMove<State,BLACK>(state,move);
-	else
-	  return computeValWithMove<State,WHITE>(state,move);
-      }
 
-      /**
-       * EvalState 経由で探索の末端で呼ばれる評価関数
-       *
-       */
-      template<class State,Player P>
-      int computeValWithTakeBack(const State& state, Position /*focus*/) const
-      {
-	return computeValWithTakeBackMulti<State,P>(state);
-      }
-
-      /**
-       * 評価値を注目する位置に関する取り返しを加味して求める
-       *
-       * move.to() == focus だった場合 computeValWithMove(state,move)
-       * の結果と state.doMove(move), computeValWithTakeBack(focus)
-       * の結果は一致
-       * @param P focus にある駒の所有者 alt(P)が手番で取りを始める
-       *   とみなす．(実際のstate.getTurn() と一致している必要はない)
-       */
-      template<class State,Player P>
-      int computeValWithTakeBackLimited(const State& state, Position focus) const
-      {
-	typedef typename State::effect_state_t effect_state_t;
-	return computeDiffAfterTakeBackLimited<effect_state_t,P>(state,focus) 
-	  + value();
-      }
-      template<class State>
-      int computeValWithTakeBackLimited(Player P, const State& state, Position focus) const
-      {
-	if (P == BLACK)
-	  return computeValWithTakeBackLimited<State,BLACK>(state,focus);
-	else
-	  return computeValWithTakeBackLimited<State,WHITE>(state,focus);
-      }
-
-      template<class State,Player P>
-      static int computeDiffAfterTakeBackLimited(const State& state, Position focus);
-      template<class State>
-      static int computeDiffAfterTakeBackLimited(Player P, const State& state, Position focus)
-      {
-	if (P == BLACK)
-	  return PieceEval::template 
-	    computeDiffAfterTakeBackLimited<State,BLACK>(state, focus);
-	else
-	  return PieceEval::template 
-	    computeDiffAfterTakeBackLimited<State,WHITE>(state, focus);
-      }
-
-      /**
-       * alt(P)にとって一番得な場所での取り合いの値
-       *
-       * computeValWithTakeBack より若干正確のはず．
-       * @param P focus にある駒の所有者 alt(P)が手番で取りを始める
-       *   (実際のstate.getTurn() と一致している必要はない)
-       */
-      template<class State,Player P>
-      int computeValWithTakeBackMulti(const State& state) const
-      {
-	typedef typename State::effect_state_t effect_state_t;
-	return computeDiffAfterTakeBackMulti<effect_state_t,P>(state) + value();
-      }
-      template<class State>
-      int computeValWithTakeBackMulti(Player P, const State& state) const
-      {
-	if (P == BLACK)
-	  return computeValWithTakeBackMulti<State,BLACK>(state);
-	else
-	  return computeValWithTakeBackMulti<State,WHITE>(state);
-      }
-    
       /** 
        * move による取り返し値の変化 (SOMA)
        *
@@ -191,35 +104,14 @@ namespace osl
       template<class State,Player P>
       static int computeDiffAfterMove(const State& state,Move move);
       template<class State>
-      static int computeDiffAfterMove(Player P, const State& state,Move move)
+      static int computeDiffAfterMove(const State& state,Move move)
       {
-	if (P == BLACK)
+	assert(state.getTurn() == move.player());
+	if (state.getTurn() == BLACK)
 	  return computeDiffAfterMove<State,BLACK>(state,move);
 	else
 	  return computeDiffAfterMove<State,WHITE>(state,move);
       }
-      template<class State,Player P>
-      static int computeDiffAfterTakeBackMulti(const State& state);
-
-      /** 
-       * move による取り返し値の変化 
-       *
-       * - move 後のマスだけでなく他のマスも考えて一番得な場所に着手
-       *   利きはmove.to()に関してのみ伸びる
-       * - 王手などは気にしない
-       * - move の後の長い利きは取り合いに考慮されないことがある
-       */
-      template<class State,Player P>
-      static int computeDiffAfterMoveMulti(const State& state,Move move);
-      template<class State>
-      static int computeDiffAfterMoveMulti(Player P, const State& state,Move move)
-      {
-	if (P == BLACK)
-	  return computeDiffAfterMoveMulti<State,BLACK>(state,move);
-	else
-	  return computeDiffAfterMoveMulti<State,WHITE>(state,move);
-      }
-    
       /**
        * 実現確率探索用取り返し値
        * 
