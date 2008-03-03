@@ -175,6 +175,14 @@ namespace osl
       result += static_cast<unsigned int>(capture_ptype) << 20;
       move = result;
     }
+    void setFrom(Position new_from)
+    {
+      assert(isNormal());
+      unsigned int result = static_cast<unsigned int>(move);
+      result &= ~(0xff);
+      result += new_from.uintValue();
+      move = result;
+    }
 
     bool isValid() const;
     /** state に apply 可能でない場合にtrue */

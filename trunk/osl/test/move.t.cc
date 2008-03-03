@@ -12,6 +12,7 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testValid);
   CPPUNIT_TEST(testDeclareWin);
   CPPUNIT_TEST(testNormal);
+  CPPUNIT_TEST(testSetFrom);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testValid() {
@@ -61,6 +62,27 @@ public:
   {
     CPPUNIT_ASSERT(Move::DeclareWin().isInvalid());
     CPPUNIT_ASSERT(! Move::DeclareWin().isNormal());
+  }
+  void testSetFrom()
+  {
+    const Position from(7,7);
+    const Position to(7,6);
+    const Ptype ptype = GOLD;
+    const Player player = BLACK;
+    const Ptype capture_ptype = PTYPE_EMPTY;
+    const bool promote = false;
+    Move m(from, to, ptype, capture_ptype, promote, player);
+    Move m_copy(m);
+    m.setFrom(Position(8,7));
+    CPPUNIT_ASSERT_EQUAL(Position(8,7), m.from());
+    CPPUNIT_ASSERT_EQUAL(to, m.to());
+    CPPUNIT_ASSERT_EQUAL(ptype, m.ptype());
+    CPPUNIT_ASSERT_EQUAL(capture_ptype, m.capturePtype());
+    CPPUNIT_ASSERT_EQUAL(promote, m.isPromote());
+    CPPUNIT_ASSERT_EQUAL(player, m.player());
+
+    m.setFrom(Position(7,7));
+    CPPUNIT_ASSERT_EQUAL(m_copy, m);
   }
 };
 

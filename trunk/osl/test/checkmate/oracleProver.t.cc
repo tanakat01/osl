@@ -551,6 +551,59 @@ void OracleProverTest::testAdjustMove()
   CPPUNIT_ASSERT_EQUAL(checkmate_move.from(), checkmate_move2.from());
   CPPUNIT_ASSERT_EQUAL(checkmate_move.to(), checkmate_move2.to());
   CPPUNIT_ASSERT_EQUAL(checkmate_move.ptype(), checkmate_move2.ptype());
+  
+  {
+    // 初期位置が違っても詰む
+    HashEffectState state(CsaString(
+			   "P1 *  *  *  * +HI * -KI-OU * \n"
+			   "P2 *  *  *  *  *  *  * -FU-FU\n"
+			   "P3 *  *  *  *  *  * +FU *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 * +OU *  *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+
+    DualCheckmateSearcher<> checker(limit);
+    checker.setVerbose(!isShortTest);
+    CheckHashTable& table = checker.getTable(BLACK);
+    Move checkmate_move;
+    PathEncoding path(BLACK);
+    AttackOracleAges oracle_age;
+    const bool win = checker.isWinningState<BLACK>
+      (500, state, state.getHash(), path, checkmate_move, oracle_age);
+    CPPUNIT_ASSERT(win);
+    CPPUNIT_ASSERT(checkmate_move.isNormal());
+    const CheckHashRecord *oracle = table.find(state.getHash());
+    CPPUNIT_ASSERT(oracle);
+
+    // 飛車移動
+    HashEffectState state2(CsaString(
+			   "P1 *  *  * +HI *  * -KI-OU * \n"
+			   "P2 *  *  *  *  *  *  * -FU-FU\n"
+			   "P3 *  *  *  *  *  * +FU *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 * +OU *  *  *  *  *  *  * \n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+
+    Move checkmate_move2;
+    OracleProver<CheckHashTable> prover(table);
+    const bool result = prover.proofWin(state2, path, oracle, checkmate_move2);
+    CPPUNIT_ASSERT_EQUAL(true, result);
+    CPPUNIT_ASSERT_EQUAL(checkmate_move.to(), checkmate_move2.to());
+    CPPUNIT_ASSERT_EQUAL(checkmate_move.ptype(), checkmate_move2.ptype());
+    CPPUNIT_ASSERT_EQUAL(checkmate_move.capturePtype(), checkmate_move2.capturePtype());
+    CPPUNIT_ASSERT(checkmate_move.from() != checkmate_move2.from());
+    CPPUNIT_ASSERT_EQUAL(Position(6,1), checkmate_move2.from());
+  }
 }
 
 void OracleProverTest::testNoCheck()
