@@ -11,6 +11,7 @@
 #include "osl/checkmate/proofPieces.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/checkmate/oracleAdjust.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/effect_util/effectUtil.h"
 
@@ -259,19 +260,10 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     testFixedDepthAttack<P>(record, Move::INVALID());
     return;
   }
-  Move check_move = oracle.oracle();
-  check_assert(check_move.player() == P);
-  assert(check_move.isValid());
-  if (! check_move.isDrop())
-  {
-    const Ptype existing = state->getPieceOnBoard(check_move.to()).ptype();
-    if (existing == KING)
-      return;
-    check_move.setCapturePtype(existing);
-  }
-  if (! (*state).template isAlmostValidMove<false>(check_move))
+  check_assert(oracle.oracle().player() == P);
+  Move check_move = OracleAdjust::attack(*state, oracle.oracle());
+  if (! check_move.isNormal())
     return;
-
   if (record->moves.empty())
     CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
 					  record->moves);

@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/oracleProverLight.h"
 #include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/oracleAdjust.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/escape_.h"
@@ -44,19 +45,6 @@ namespace osl
 
   } // namespace checkmate
 } // namespace osl
-
-template <osl::Player Attacker> inline
-const osl::Move osl::checkmate::OracleProverLight<Attacker>::
-adjustMove(Move candidate) const
-{
-  assert(candidate.isValid());
-  if (! candidate.isDrop())
-  {
-    const Ptype existing = state->getPieceOnBoard(candidate.to()).ptype();
-    candidate.setCapturePtype(existing);
-  }
-  return candidate;
-}
 
 template <osl::Player Attacker>
 bool osl::checkmate::OracleProverLight<Attacker>::
@@ -121,13 +109,9 @@ attack(ProofOracleAttack<Attacker> oracle)
   ProofOracleDefense<Attacker> new_oracle = oracle.expandOracle();
   if (! new_oracle.isValid())
     return ProofDisproof::Unknown();
-  Move check_move = oracle.oracle();
-  check_assert(check_move.player() == Attacker);
-  assert(check_move.isValid());
-  check_move = adjustMove(check_move);
-  if (check_move.capturePtype() == KING)
-    return ProofDisproof::Unknown();
-  if (! (*state).template isAlmostValidMove<false>(check_move))
+  check_assert(oracle.oracle().player() == Attacker);
+  Move check_move = OracleAdjust::attack(*state, oracle.oracle());
+  if (! check_move.isNormal())
     return ProofDisproof::Unknown();
 
   OracleProverLightDefense<Attacker> oracle_prover = {this, new_oracle};
