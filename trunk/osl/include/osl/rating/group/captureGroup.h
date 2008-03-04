@@ -21,8 +21,7 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	int see = PieceEval::computeDiffAfterMoveForRP(state, move);
-	see = see*100/128;
+	int see = Capture::see(state, move, env);
 	for (size_t i=0; i<see_range.size()-1; ++i) {
 	  if (see < see_range[i+1]) {
 	    return i;
