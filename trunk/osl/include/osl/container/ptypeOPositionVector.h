@@ -18,6 +18,7 @@ namespace osl
     void sort();
   };
   } // namespace container
+  using container::PtypeOPositionVector;
 } // namespace osl
 #endif // _PTYPEOPOSITIONVECTOR_H
 // ;;; Local Variables:

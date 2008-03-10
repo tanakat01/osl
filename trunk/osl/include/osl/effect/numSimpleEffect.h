@@ -482,12 +482,44 @@ namespace osl
 
       /** 
        * pos にある駒を取る move を生成して action の member を呼び出す.
-       * @param action たとえば AlwayMoveAction
+       * @param action たとえば AlwaysMoveAction
        */
       template<Player P,class Action>
       void forEachEffect(Position pos,Action & action) const
       {
 	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+#if OSL_WORDSIZE == 64
+	mask_t mask=pieceMask.getMask(0);
+	while (mask.any())
+	  {
+	    const int num=mask.takeOneBit();
+	    action.template doAction<P>(getPieceOf(num),pos);
+	  }
+#elif OSL_WORDSIZE == 32
+	mask_t mask0=pieceMask.getMask(0);
+	while (mask0.any())
+	  {
+	    const int num=mask0.takeOneBit();
+	    action.template doAction<P>(getPieceOf(num),pos);
+	  }
+	mask_t mask1=pieceMask.getMask(1);
+	while (mask1.any())
+	  {
+	    const int num=mask1.takeOneBit()+32;
+	    action.template doAction<P>(getPieceOf(num),pos);
+	  }
+#endif
+      }
+      /** 
+       * pos にある駒を取る move を生成して action の member を呼び出す.
+       * @param pin 無視する駒
+       * @param action たとえば AlwaysMoveAction
+       */
+      template<Player P,class Action>
+      void forEachEffect(Position pos,Action & action,const PieceMask& pin) const
+      {
+	PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+	pieceMask &= ~pin;
 #if OSL_WORDSIZE == 64
 	mask_t mask=pieceMask.getMask(0);
 	while (mask.any())
@@ -543,8 +575,7 @@ namespace osl
 	    action.template doAction<P>(getPieceOf(num),pos);
 	  }
 #endif
-      }
-    
+      }    
 
       /** 速度重視ではなく，実装時間重視 
        * pos にある駒を取る move を生成して action の member を呼び出す
