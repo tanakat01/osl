@@ -10,3 +10,7 @@ exe opening-validator
 exe showOpening
     : showOpening.cc
     ;
+
+exe openingStatistics
+    : openingStatistics.cc
+    ;
