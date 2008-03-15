@@ -79,14 +79,12 @@ namespace osl
       template <class State>
       static int diffWithMove(const State&, Move move)
       {
-	const PtypeO capturePtypeO=newPtypeO(alt(move.player()),
-					     move.capturePtype());
-	int retVal=Ptype_Eval_Table.captureValue(capturePtypeO);
+	int ret = 0;
+	if (move.capturePtype() != PTYPE_EMPTY)
+	  ret += Ptype_Eval_Table.captureValue(move.capturePtypeO());
 	if (move.isPromote())
-	{
-	  retVal+=Ptype_Eval_Table.promoteValue(move.ptypeO());
-	}
-	return retVal;
+	  ret+=Ptype_Eval_Table.promoteValue(move.ptypeO());
+	return ret;
       }
       static int infty() { return 57984; }
 
@@ -143,7 +141,7 @@ namespace osl
 	if (move.isPass() || move.isDrop())
 	  return value();
 	const PtypeO ptypeO=move.ptypeO();
-	const PtypeO captured=move.capturePtypeO();
+	const PtypeO captured=move.capturePtypeOSafe();
 	int result = val 
 	  + Ptype_Eval_Table.value(ptypeO)
 	  - Ptype_Eval_Table.value(move.oldPtypeO());

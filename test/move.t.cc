@@ -13,6 +13,7 @@ class MoveTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDeclareWin);
   CPPUNIT_TEST(testNormal);
   CPPUNIT_TEST(testSetFrom);
+  CPPUNIT_TEST(testCapturePtpeO);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testValid() {
@@ -83,6 +84,13 @@ public:
 
     m.setFrom(Position(7,7));
     CPPUNIT_ASSERT_EQUAL(m_copy, m);
+  }
+  void testCapturePtpeO()
+  {
+    const Move drop_b(Position(5,5), KNIGHT, BLACK);
+    const Move drop_w(Position(5,5), KNIGHT, WHITE);
+    CPPUNIT_ASSERT_EQUAL(PTYPEO_EMPTY, drop_w.capturePtypeOSafe());
+    CPPUNIT_ASSERT_EQUAL(PTYPEO_EMPTY, drop_b.capturePtypeOSafe());
   }
 };
 

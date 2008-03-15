@@ -49,8 +49,8 @@ namespace osl
     if (Neighboring8Direct::hasEffect(state, m.ptypeO(), to, black_king)
 	|| Neighboring8Direct::hasEffect(state, m.ptypeO(), to, white_king))
 	return false;
-    if (Neighboring8Direct::hasEffect(state, m.capturePtypeO(), to, black_king)
-	|| Neighboring8Direct::hasEffect(state, m.capturePtypeO(), to, white_king))
+    if (Neighboring8Direct::hasEffect(state, m.capturePtypeOSafe(), to, black_king)
+	|| Neighboring8Direct::hasEffect(state, m.capturePtypeOSafe(), to, white_king))
 	return false;
     if (Neighboring8Direct::hasEffect(state, m.ptypeO(), to, black_king_c)
 	|| Neighboring8Direct::hasEffect(state, m.ptypeO(), to, white_king_c))

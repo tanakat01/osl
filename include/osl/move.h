@@ -153,7 +153,13 @@ namespace osl
       return result;
     }
     PtypeO capturePtypeO() const {
+      assert(capturePtype() != PTYPE_EMPTY);
       return newPtypeO(alt(player()), capturePtype());
+    }
+    PtypeO capturePtypeOSafe() const {
+      if (capturePtype() == PTYPE_EMPTY)
+	return PTYPEO_EMPTY;
+      return capturePtypeO();
     }
 
     Player player() const {
