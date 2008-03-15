@@ -35,7 +35,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	pathEncoding.t.o pieceStand.t.o pieceStandIO.t.o repetitionCounter.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
-	container/moveLogProbVector.t.o \
+	container/moveLogProbVector.t.o container/ptypeOPositionVector.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
 	eval/pieceEval.t.o eval/progressEval.t.o eval/see.t.o \
