@@ -576,7 +576,6 @@ StandardFeatureSet::StandardFeatureSet(bool allow_load_failure)
   add(new PawnAttack());
   add(new RookDefense());
 
-  add(new ShadowEffectGroup());
   add(new CheckmateIfCapture());
 
   add(new KingEscapeGroup());

@@ -9,10 +9,8 @@ namespace osl
     bool operator()(const std::pair<PtypeO,Position>& l,
 		    const std::pair<PtypeO,Position>& r)
     {
-      const Ptype ptypel=unpromote(getPtype(l.first));
-      const Ptype ptyper=unpromote(getPtype(r.first));
-      const int vall = eval::Ptype_Eval_Table.value(ptypel);
-      const int valr = eval::Ptype_Eval_Table.value(ptyper);
+      const int vall = abs(eval::Ptype_Eval_Table.captureValue(l.first));
+      const int valr = abs(eval::Ptype_Eval_Table.captureValue(r.first));
       if (vall != valr)
 	return vall < valr;
       return l.second.uintValue() < r.second.uintValue();
