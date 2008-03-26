@@ -25,15 +25,15 @@ void SearchPlayerTest::testSecondsForThisMove()
   const int moves_penalty = 1-240;
   {
     const SimpleState state(CsaString(
-			      "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			      "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
 			      "P2 * -HI *  *  *  *  * -KA * \n"
 			      "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
-			      "P4 *  *  *  *  *  *  *  *  * \n"
+			      "P4 *  *  *  * -OU *  *  *  * \n"
 			      "P5 *  *  *  *  *  *  *  *  * \n"
-			      "P6 *  *  *  *  *  *  *  *  * \n"
+			      "P6 *  *  *  * +OU *  *  *  * \n"
 			      "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
 			      "P8 * +KA *  *  *  *  * +HI * \n"
-			      "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			      "P9+KY+KE+GI+KI * +KI+GI+KE+KY\n"
 			      "+\n").getInitialState());
     const GameState gs(state);
     const int e1400 = search::TimeControl::secondsForThisMove(1400);
