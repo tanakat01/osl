@@ -36,8 +36,15 @@ namespace osl
 	    default:
 	      assert(0);
 	    }
-	    if (p.isPiece())
-	      check_move.setFrom(p.position());
+	    if (p.isPiece()) {
+	      if (check_move.oldPtype() == p.ptype())
+		check_move.setFrom(p.position());
+	      else if (check_move.ptype() == p.ptype())
+		check_move = Move(p.position(), check_move.to(), check_move.ptype(), 
+				  check_move.capturePtype(), false, check_move.player());
+	      if (! state.isValidMoveByRule(check_move, false))
+		return Move();
+	    }
 	  }
 	}
 	if (! state.isAlmostValidMove<false>(check_move))
