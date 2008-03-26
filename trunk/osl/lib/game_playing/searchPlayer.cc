@@ -280,14 +280,18 @@ SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left,
        : search::TimeControl::secondsForThisMove(total_seconds_left));
 
   // Think more if book leads us to near endgame
+  const progress::Effect5x3 progress(state.state());
   if (total_seconds_left >= 600)
   {
-    const progress::Effect5x3 progress(state.state());
     if ((progress.progress16().value() >= 15)
 	&& ((progress.progress16(BLACK).value() >= 13)
 	    || (progress.progress16(WHITE).value() >= 13)))
       return seconds_for_this_move*2;
   }
+  // do not think too much in opening
+  if (progress.progress16().value() == 0 && byoyomi == 0)
+    return std::min(25, seconds_for_this_move);
+  // others
   return std::max(byoyomi, seconds_for_this_move);
 }
 
