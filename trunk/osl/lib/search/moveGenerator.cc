@@ -158,7 +158,8 @@ MoveGenerator::init(int l, SimpleHashRecord *r, const eval::ProgressEval& eval,
   progress = eval.progress32();
 
   marker.clear();
-  env.make(state, eval.pins(state.getTurn()), eval.pins(alt(state.getTurn())));
+  env.make(state, eval.pins(state.getTurn()), eval.pins(alt(state.getTurn())),
+	   eval.progress16());
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
   in_quiesce = quiesce;

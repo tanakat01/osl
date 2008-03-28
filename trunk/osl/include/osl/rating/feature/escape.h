@@ -42,7 +42,7 @@ namespace osl
     class ToSupported : public Feature
     {
     public:
-      ToSupported() : Feature("ToSupported") {}
+      ToSupported() : Feature("TS") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
 	return state.hasEffectBy(move.player(), move.to());

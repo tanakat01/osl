@@ -92,7 +92,7 @@ namespace osl
     {
       bool capture;
     public:
-      SendOff(bool c) : Feature("SendOff"), capture(c) {}
+      SendOff(bool c) : Feature("SO"), capture(c) {}
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	return env.sendoffs.isMember(move.to()) && (move.capturePtype() !=PTYPE_EMPTY) == capture;
@@ -153,32 +153,6 @@ namespace osl
       bool effectiveInCheck() const { return true; }
     };
 
-    class ContinueCapture : public Feature
-    {
-    public:
-      ContinueCapture() : Feature("Cont.Capture") {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
-      {
-	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from()
-	  && move.capturePtype() != PTYPE_EMPTY;
-      }
-    };
-
-    /** 取った駒をすぐ使う */
-    class DropCaptured : public Feature
-    {
-      Ptype ptype;
-    public:
-      DropCaptured(Ptype ptype);
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
-      {
-	return move.isDrop() && move.ptype() == ptype
-	  && env.history.hasLastMove(2) && env.history.lastMove(2).isNormal()
-	  && env.history.lastMove(2).capturePtype() != PTYPE_EMPTY
-	  && unpromote(env.history.lastMove(2).capturePtype()) == ptype;
-      }
-    };
-
     class Chase : public Feature
     {
     public:
@@ -233,25 +207,15 @@ namespace osl
       static int index(const NumEffectState& state, Move move, const RatingEnv& env);
     };
 
-    class EscapePin : public Feature
-    {
-    public:
-      EscapePin() : Feature("EscapePin") {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
-      {
-	return move.ptype() == KING && env.my_pin.any();
-      }
-    };
-
     class RookDefense : public Feature
     {
     public:
       RookDefense() : Feature("RookDefense") 
       {
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	if (move.isDrop())
+	if (move.isDrop() || env.progress.value() > 8)
 	  return false;
 	Piece rook1 = state.getPieceOf(PtypeTraits<ROOK>::indexMin);
 	Piece rook2 = state.getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
@@ -292,7 +256,7 @@ namespace osl
     class PawnAttack : public Feature
     {
     public:
-      PawnAttack() : Feature("PawnAttack") 
+      PawnAttack() : Feature("PA") 
       {
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const

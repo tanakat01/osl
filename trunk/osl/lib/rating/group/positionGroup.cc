@@ -8,7 +8,8 @@ RelativeKingXGroup::RelativeKingXGroup(bool a) : Group(a ? "KingRelAX" : "KingRe
   for (int x=0; x<9; ++x) {
     for (int old_x=0; old_x<10; ++old_x) {
       for (int s=PTYPE_PIECE_MIN; s<=PTYPE_MAX; ++s) {
-	push_back(new RelativeKingX(x, old_x, a, static_cast<Ptype>(s)));
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new RelativeKingX(x, old_x, a, static_cast<Ptype>(s)));
       }
     }
   }
@@ -20,7 +21,8 @@ RelativeKingYGroup::RelativeKingYGroup(bool a) : Group(a ? "KingRelAY" : "KingRe
   for (int y=-8; y<9; ++y) {
     for (int old_y=-8; old_y<10; ++old_y) {
       for (int s=PTYPE_PIECE_MIN; s<=PTYPE_MAX; ++s) {
-	push_back(new RelativeKingY(y, old_y, a, static_cast<Ptype>(s)));
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new RelativeKingY(y, old_y, a, static_cast<Ptype>(s)));
       }
     }
   }
@@ -30,11 +32,14 @@ osl::rating::PositionXGroup::PositionXGroup() : Group("PositionX")
 {
   for (int x=1; x<=5; ++x) {
     for (int s=PTYPE_PIECE_MIN; s<=PTYPE_BASIC_MIN; ++s) { // we cannot drop KING 
-      push_back(new PositionX(x, static_cast<Ptype>(s), false));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionX(x, static_cast<Ptype>(s), false));
     }
     for (int s=PTYPE_BASIC_MIN+1; s<=PTYPE_MAX; ++s) {
-      push_back(new PositionX(x, static_cast<Ptype>(s), false));
-      push_back(new PositionX(x, static_cast<Ptype>(s), true));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionX(x, static_cast<Ptype>(s), false));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionX(x, static_cast<Ptype>(s), true));
     }
   }
 }
@@ -43,11 +48,14 @@ osl::rating::PositionYGroup::PositionYGroup() : Group("PositionY")
 {
   for (int y=1; y<=9; ++y) {
     for (int s=PTYPE_PIECE_MIN; s<=PTYPE_BASIC_MIN; ++s) { // we cannot drop KING 
-      push_back(new PositionY(y, static_cast<Ptype>(s), false));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionY(y, static_cast<Ptype>(s), false));
     }
     for (int s=PTYPE_BASIC_MIN+1; s<=PTYPE_MAX; ++s) {
-      push_back(new PositionY(y, static_cast<Ptype>(s), false));
-      push_back(new PositionY(y, static_cast<Ptype>(s), true));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionY(y, static_cast<Ptype>(s), false));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new PositionY(y, static_cast<Ptype>(s), true));
     }
   }
 }

@@ -14,7 +14,7 @@ namespace osl
     class CheckmateIfCapture : public Feature
     {
     public:
-      CheckmateIfCapture() : Feature("CheckmateCap") {}
+      CheckmateIfCapture() : Feature("CC") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
 	return checkmate::CheckmateIfCapture::effectiveAttack
@@ -25,7 +25,7 @@ namespace osl
     class Threatmate : public Feature
     {
     public:
-      Threatmate() : Feature("Threatmate") {}
+      Threatmate() : Feature("Tm") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const;
       struct Helper;
     };

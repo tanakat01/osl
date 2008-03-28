@@ -14,7 +14,7 @@ namespace osl
      */
     class Histogram
     {
-      boost::scoped_array<size_t> data;
+      boost::scoped_array<double> data;
       size_t length_, width_;
       int start_;
       bool show_on_destruct;
@@ -25,16 +25,16 @@ namespace osl
       {
 	return (i >= length_) ? length_-1 : i;
       }
-      size_t& frequency(size_t i) { return data[safeIndex(i)]; }
-      void add(int value) 
+      double& frequency(size_t i) { return data[safeIndex(i)]; }
+      void add(int value, double weight=1.0) 
       {
 	if (value < start_)
 	  value = 0;
 	else
 	  value -= start_;
-	++frequency(value/width_); 
+	frequency(value/width_) += weight; 
       }
-      size_t frequency(size_t i) const { return data[safeIndex(i)]; }
+      double frequency(size_t i) const { return data[safeIndex(i)]; }
       void show(std::ostream& os) const;
 
       size_t length() const { return length_; }

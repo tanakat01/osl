@@ -109,6 +109,8 @@ namespace osl
       boost::shared_ptr<SearchState2Shared> shared;
       typedef FixedCapacityVector<Move,MaxDepth> PVVector;
       CArray<PVVector,MaxDepth> pv;
+      enum NodeType { PvNode = 0, AllNode = 1, CutNode = -1, };
+      CArray<NodeType,MaxDepth> node_type;
     public:
       volatile bool stop;
       static CArray<int, MaxDepth> depth_node_count_quiesce;
@@ -205,6 +207,8 @@ namespace osl
       {
 	move_history.push(move);
 	record_stack.push(0);
+	assert(curDepth() > 0);
+	node_type[curDepth()] = static_cast<NodeType>(-node_type[curDepth()-1]);
       }
       struct Updator
       {

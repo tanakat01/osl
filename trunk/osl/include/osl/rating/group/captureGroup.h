@@ -21,10 +21,11 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	int see = Capture::see(state, move, env);
+	const int progress8 = env.progress.value()/2;
+	const int see = Capture::see(state, move, env);
 	for (size_t i=0; i<see_range.size()-1; ++i) {
 	  if (see < see_range[i+1]) {
-	    return i;
+	    return i*8+progress8;
 	  }
 	}
 	assert(0);
@@ -51,6 +52,55 @@ namespace osl
       }
     };
 
+    struct ContinueCaptureGroup : public Group
+    {
+      ContinueCaptureGroup() : Group("Cont.Capture")
+      {
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new ContinueCapture());
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (*this)[0].match(state, move, env))
+	  return -1;
+	const int progress8 = env.progress.value()/2;
+	return progress8;
+      }
+    };
+
+    struct DropCapturedGroup : public Group
+    {
+      DropCapturedGroup();
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showTopN(os, name_width, range, weights, 3);
+      }
+      int findMatchWithoutProgress(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (move.isDrop() && env.history.hasLastMove(2)))
+	  return -1;
+	const Move last2_move = env.history.lastMove(2);
+	if (! (last2_move.isNormal()
+	       && last2_move.capturePtype() != PTYPE_EMPTY
+	       && unpromote(last2_move.capturePtype()) == move.ptype()))
+	  return -1;
+	return move.ptype() - PTYPE_BASIC_MIN;
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	const int index = findMatchWithoutProgress(state, move, env);
+	if (index < 0)
+	  return index;	
+	const int progress8 = env.progress.value()/2;
+	return index*8 + progress8;	
+      }
+    };
   }
 }
 

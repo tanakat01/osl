@@ -7,6 +7,7 @@
 #include "osl/container/position8.h"
 #include "osl/container/pieceMask.h"
 #include "osl/state/numEffectState.h"
+#include "osl/progress/progress16.h"
 
 namespace osl
 {
@@ -18,11 +19,12 @@ namespace osl
       Position8 sendoffs;
       PieceMask my_pin, op_pin;
       int attack_count_for_turn;
+      Progress16 progress;
 
       void update(const NumEffectState& new_state, Move last_move);
       void make(const NumEffectState& new_state);
       void make(const NumEffectState& new_state, 
-		const PieceMask& my_pin, const PieceMask& op_pin);
+		const PieceMask& my_pin, const PieceMask& op_pin, Progress16);
     };
   }
   using rating::RatingEnv;

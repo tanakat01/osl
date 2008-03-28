@@ -26,7 +26,7 @@ namespace osl
     class Group;
     class Feature;
     class RatingEnv;
-    class CheckmateIfCapture;
+    class CheckmateIfCaptureGroup;
     class CaptureGroup;
     class SendOffGroup;
     class FeatureSet : boost::noncopyable
@@ -42,8 +42,9 @@ namespace osl
       int capture_group, checkmate_if_capture_group, sendoff_group;
       vector<char> normal_groups;
       /** Åý·×Â¬ÄêÍÑ */
-      mutable vector<stat::Average> frequency;
-      mutable vector<stat::Variance> variance_match, variance_all;
+      mutable vector<CArray<stat::Average,8> > frequency;
+      mutable vector<CArray<stat::Variance,8> > variance_match;
+      mutable vector<stat::Variance> variance_all;
       struct Statistics;
       vector<Statistics> statistics;
     public:
@@ -66,9 +67,9 @@ namespace osl
       const std::string annotate(const NumEffectState& state, 
 				 const RatingEnv& env, Move move) const;
       void generateRating(const NumEffectState& state, const RatingEnv& env,
-			  int limit, RatedMoveVector& out, bool in_pv=true) const;
+			  int limit, RatedMoveVector& out, bool in_pv_or_all=true) const;
       void generateLogProb(const NumEffectState& state, const RatingEnv& env,
-			   int limit, MoveLogProbVector& out, bool in_pv=true) const;
+			   int limit, MoveLogProbVector& out, bool in_pv_or_all=true) const;
       int logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbSeePlus(const NumEffectState& state, const RatingEnv& env, Move) const;
       int logProbKingEscape(const NumEffectState& state, const RatingEnv& env, Move) const;
@@ -82,7 +83,7 @@ namespace osl
       void add(Group *g);
       void add(CaptureGroup *g);
       void add(SendOffGroup *g);
-      void add(CheckmateIfCapture *f);
+      void add(CheckmateIfCaptureGroup *g);
       void addCommon(Group *g);
       void addFinished();
     private:
