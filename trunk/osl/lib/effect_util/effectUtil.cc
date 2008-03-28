@@ -189,6 +189,67 @@ findThreat(const NumEffectState& state, Position position,
   out.push_back(s, supported.end());
 }
 
+osl::Ptype osl::EffectUtil::
+cheapestPtype(Player P, const NumEffectState& state, Position effect_target)
+{
+  PieceMask pieces = state.getEffect(effect_target);
+  pieces &= state.getOnBoardMask(P);
+  Ptype result = PTYPE_EMPTY;
+  // sorted by capture value
+  if (pieces.none())
+    return result;
+  if ((pieces.getMask(PtypeFuns<PAWN>::indexNum) & mask_t::makeDirect(PtypeFuns<PAWN>::indexMask)).any()) {
+    Position d = Board_Table.nextPosition(P, effect_target, D);
+    if (state.getPieceAt(d).ptype() == PAWN)
+      return PAWN;
+    return PPAWN;
+  }
+  mask_t m = pieces.getMask(PtypeFuns<LANCE>::indexNum) & mask_t::makeDirect(PtypeFuns<LANCE>::indexMask);
+  while (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<LANCE>::indexNum<<5);
+    if (state.getPieceOf(num).ptype() == LANCE)
+      return LANCE;
+    result = PLANCE;
+  }
+  m = pieces.getMask(PtypeFuns<KNIGHT>::indexNum) & mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
+  while (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<KNIGHT>::indexNum<<5);
+    if (state.getPieceOf(num).ptype() == KNIGHT)
+      return KNIGHT;
+    if (result == PTYPE_EMPTY)
+      result = PKNIGHT;
+  }
+  m = pieces.getMask(PtypeFuns<SILVER>::indexNum) & mask_t::makeDirect(PtypeFuns<SILVER>::indexMask);
+  while (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<SILVER>::indexNum<<5);
+    if (state.getPieceOf(num).ptype() == SILVER)
+      return SILVER;
+    if (result == PTYPE_EMPTY)
+      result = PSILVER;
+  }
+  if (result != PTYPE_EMPTY)
+    return result;
+  if ((pieces.getMask(PtypeFuns<GOLD>::indexNum) & mask_t::makeDirect(PtypeFuns<GOLD>::indexMask)).any())
+    return GOLD;
+  
+  m = pieces.getMask(PtypeFuns<BISHOP>::indexNum) & mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask);
+  while (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<BISHOP>::indexNum<<5);
+    if (state.getPieceOf(num).ptype() == BISHOP)
+      return BISHOP;
+    result = PBISHOP;
+  }
+  m = pieces.getMask(PtypeFuns<ROOK>::indexNum) & mask_t::makeDirect(PtypeFuns<ROOK>::indexMask);
+  while (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<ROOK>::indexNum<<5);
+    if (state.getPieceOf(num).ptype() == ROOK)
+      return ROOK;
+    if (result == PTYPE_EMPTY)
+      result = PROOK;
+  }
+  return result;
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
