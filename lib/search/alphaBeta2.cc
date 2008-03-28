@@ -218,6 +218,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // hash の手がない場合のiid
   if (in_pv 
       && (! record->bestMove().getMove().isNormal())) {
+    assert(node_type[curDepth()] == PvNode);
     for (int limit = curLimit() - 200+1; limit > consumption+200;
 	 limit -= 200) {
       searchAllMoves<Turn>(moved.getMove(), limit, 
@@ -231,11 +232,14 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
   if (! in_pv) {
     // null window search
+    if (node_type[curDepth()] == PvNode)
+      node_type[curDepth()] = AllNode;
     result = searchAllMoves<Turn>
       (moved.getMove(), consumption, record, 
        Window(w.alpha(P), w.alpha(P)));
   } else {
     // normal search
+    assert(node_type[curDepth()] == PvNode);
     result = searchAllMoves<Turn>(moved.getMove(), consumption, 
 				  record, w);
   }
@@ -244,6 +248,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (eval::betterThan(P, result, w.alpha(P))
       && ! w.null()) {
     if (! in_pv || consumption > 100) {
+      node_type[curDepth()] = PvNode;
       extended = true;
       ext_limit.add(std::max(consumption - 100, 0));
       result = searchAllMoves<Turn>(moved.getMove(), std::min(100, consumption), record, w);
@@ -261,6 +266,8 @@ int osl::search::AlphaBeta2Tree::
 searchAllMoves(Move m, int limit_consumption, SimpleHashRecord *record, 
 	       Window w)
 {
+  if (! w.null())
+    assert(node_type[curDepth()] == PvNode);
   const Player P = PlayerTraits<Turn>::opponent;
   recorder.tryMove(MoveLogProb(m, limit_consumption),
 		   w.alpha(P), curLimit());
@@ -445,7 +452,8 @@ AlphaBeta2Tree::nextMove()
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
     assert(curLimit() > 0);
     generator.init(curLimit(), record, eval, state(), 
-		   in_pv[curDepth()], best_move_in_table.getMove());
+		   node_type[curDepth()] != CutNode,
+		   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
@@ -1465,6 +1473,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   assert(window.beta(P) % 2);
   setRoot(limit);
   assert(curDepth() == 0);
+  node_type[curDepth()] = PvNode;
 
 #ifdef OSL_SMP
   if (shared)

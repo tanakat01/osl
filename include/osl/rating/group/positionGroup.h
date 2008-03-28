@@ -21,8 +21,9 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
+	const int progress8 = env.progress.value()/2;
 	const int index = RelativeKingX::index(attack, state, move);
-	return index;
+	return index*8 + progress8;
       }  
       bool effectiveInCheck() const { return true; }
     };
@@ -38,8 +39,9 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
+	const int progress8 = env.progress.value()/2;
 	const int index = RelativeKingY::index(attack, state, move);
-	return index;
+	return index*8+progress8;
       }  
       bool effectiveInCheck() const { return true; }
     };
@@ -54,9 +56,10 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
+	const int progress8 = env.progress.value()/2;
 	int index = DropPtype::UNIT*(PositionX::makeX(move)-1);
 	index += DropPtype::index(move);
-	return index;    
+	return index*8+progress8;
       }
       bool effectiveInCheck() const { return true; }
     };
@@ -71,9 +74,10 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
+	const int progress8 = env.progress.value()/2;
 	int index = DropPtype::UNIT*(PositionY::makeY(move)-1);
 	index += DropPtype::index(move);
-	return index;    
+	return index*8+progress8;
       }
       bool effectiveInCheck() const { return true; }
     };

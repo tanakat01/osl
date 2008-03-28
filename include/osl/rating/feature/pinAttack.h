@@ -71,6 +71,20 @@ namespace osl
       }
     };
 
+    class EscapePin : public Feature
+    {
+      Ptype pinned;
+    public:
+      explicit EscapePin(Ptype p) : Feature(Ptype_Table.getCsaName(p)), pinned(p) {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (move.ptype() != KING)
+	  return false;
+	return (env.my_pin.getMask(Ptype_Table.getIndex(pinned)) 
+		& Ptype_Table.getMaskLow(pinned)).any();
+      }
+    };
+
   }
 }
 

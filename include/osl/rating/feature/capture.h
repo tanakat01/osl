@@ -54,6 +54,32 @@ namespace osl
       }
     };
 
+    class ContinueCapture : public Feature
+    {
+    public:
+      ContinueCapture() : Feature("Cont.C") {}
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from()
+	  && move.capturePtype() != PTYPE_EMPTY;
+      }
+    };
+
+    /** 取った駒をすぐ使う */
+    class DropCaptured : public Feature
+    {
+      Ptype ptype;
+    public:
+      DropCaptured(Ptype ptype);
+      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	return move.isDrop() && move.ptype() == ptype
+	  && env.history.hasLastMove(2) && env.history.lastMove(2).isNormal()
+	  && env.history.lastMove(2).capturePtype() != PTYPE_EMPTY
+	  && unpromote(env.history.lastMove(2).capturePtype()) == ptype;
+      }
+    };
+
   }
 }
 

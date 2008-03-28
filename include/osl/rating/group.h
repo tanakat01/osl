@@ -67,7 +67,8 @@ namespace osl
       CheckGroup() : Group("Check")
       {
 	for (int i=0; i<4; ++i)
-	  push_back(new Check(i));
+	  for (int p=0; p<8; ++p)	// progress8
+	    push_back(new Check(i));
       }
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
@@ -84,7 +85,8 @@ namespace osl
 	  index = Check::openLong(state, move);
 	else if (open)
 	  index = direct + 2;
-	return index;
+	const int progress8 = env.progress.value()/2;
+	return index*8 + progress8;
       }
       bool effectiveInCheck() const { return true; }
     };
@@ -93,8 +95,10 @@ namespace osl
     {
       SendOffGroup() : Group("SendOff")
       {
-	push_back(new SendOff(0));
-	push_back(new SendOff(1));
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new SendOff(0));
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new SendOff(1));
       }
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
@@ -105,7 +109,8 @@ namespace osl
       {
 	if (! env.sendoffs.isMember(move.to()))
 	  return -1;
-	return move.capturePtype() != PTYPE_EMPTY;
+	const int progress8 = env.progress.value()/2;
+	return (move.capturePtype() != PTYPE_EMPTY)*8 + progress8;
       }
     };
 
@@ -164,17 +169,6 @@ namespace osl
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const;
     };
 
-    struct PinGroup : public Group
-    {
-      PinGroup();
-      void show(std::ostream& os, int name_width, const range_t& range, 
-		const vector<double>& weights) const
-      {
-	showTopN(os, name_width, range, weights, 3);
-      }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const;
-    };
-
     struct KaranariGroup : public Group
     {
       KaranariGroup();
@@ -196,28 +190,11 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	return ImmediateAddSupport::index(state, move, env);
-      }
-    };
-
-    struct DropCapturedGroup : public Group
-    {
-      DropCapturedGroup();
-      void show(std::ostream& os, int name_width, const range_t& range, 
-		const vector<double>& weights) const
-      {
-	showAll(os, name_width, range, weights);
-      }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
-      {
-	if (! (move.isDrop() && env.history.hasLastMove(2)))
-	  return -1;
-	const Move last2_move = env.history.lastMove(2);
-	if (! (last2_move.isNormal()
-	       && last2_move.capturePtype() != PTYPE_EMPTY
-	       && unpromote(last2_move.capturePtype()) == move.ptype()))
-	  return -1;
-	return move.ptype() - PTYPE_BASIC_MIN;
+	const int index = ImmediateAddSupport::index(state, move, env);
+	if (index < 0)
+	  return index;	
+	const int progress8 = env.progress.value()/2;
+	return index*8 + progress8;
       }
     };
 
@@ -240,6 +217,27 @@ namespace osl
 	  return -1;
 	const int index = state.hasEffectBy(alt(move.player()), front);
 	return index;
+      }
+    };
+
+    struct PawnAttackGroup : public Group
+    {
+      PawnAttackGroup() : Group("PawnAttack")
+      {
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new PawnAttack());
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (*this)[0].match(state, move, env))
+	  return -1;
+	const int progress8 = env.progress.value()/2;
+	return progress8;
       }
     };
   }

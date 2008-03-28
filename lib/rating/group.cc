@@ -161,31 +161,6 @@ ChaseGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& e
   return index;
 }
 
-osl::rating::
-PinGroup::PinGroup() : Group("PinAttack")
-{
-  for (int s = PTYPE_PIECE_MIN; s<= PTYPE_MAX; ++s) {
-    for (int t = PTYPE_PIECE_MIN; t<= PTYPE_MAX; ++t) {
-      const Ptype self = static_cast<Ptype>(s);
-      const Ptype target = static_cast<Ptype>(t);
-      push_back(new PinAttack(true,  self, target));
-      push_back(new PinAttack(false, self, target));
-    }
-  }
-}
-
-int osl::rating::
-PinGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
-{
-  const int attack_index = PinAttack::index(state, move, env, true);
-  if (attack_index >= 0)
-    return attack_index;
-  const int defense_index = PinAttack::index(state, move, env, false);
-  if (defense_index >= 0)
-    return defense_index;
-  return -1;
-}
-
 osl::rating::KaranariGroup::KaranariGroup() : Group("Karanari")
 {
   push_back(new Karanari(false, true));
@@ -206,15 +181,9 @@ ImmediateAddSupportGroup::ImmediateAddSupportGroup()
 {
   for (int s=PTYPE_PIECE_MIN; s<=PTYPE_MAX; ++s) {
     for (int a=PTYPE_PIECE_MIN; a<=PTYPE_MAX; ++a) {
-      push_back(new ImmediateAddSupport(static_cast<Ptype>(s), static_cast<Ptype>(a)));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new ImmediateAddSupport(static_cast<Ptype>(s), static_cast<Ptype>(a)));
     }
-  }
-}
-
-osl::rating::DropCapturedGroup::DropCapturedGroup() : Group("DropCaptured")
-{
-  for (int p=PTYPE_BASIC_MIN; p<=PTYPE_MAX; ++p) {
-    push_back(new DropCaptured(static_cast<Ptype>(p)));
   }
 }
 

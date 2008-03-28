@@ -15,5 +15,9 @@ const std::string osl::rating::Capture::name(int first, int last)
   return os.str();
 }
 
+osl::rating::DropCaptured::DropCaptured(Ptype p)
+  : Feature(Ptype_Table.getCsaName(p)), ptype(p)
+{
+}
 
 /* ------------------------------------------------------------------------- */

@@ -9,7 +9,7 @@ osl::rating::Feature::~Feature()
 {
 }
 
-const osl::CArray<const char*,4> osl::rating::Check::check_property = {{ "Direct", "DirectOpen", "OpenCheck", "Both" }};
+const osl::CArray<const char*,4> osl::rating::Check::check_property = {{ "Di", "DO", "OC", "Bo" }};
 osl::rating::Check::Check(int p) : Feature(check_property[p]), property(p) 
 {
 }
@@ -67,7 +67,7 @@ ImmediateAddSupport::match(const NumEffectState& state, Move move, const RatingE
     return false;
   const Position last_to = last_move.to();
   if (last_to==move.to())
-    return false;		// TakeBack $B$O=|$/(B
+    return false;		// TakeBack ¤Ï½ü¤¯
   bool result = false;
   Test action(&result, state, move);
   state.forEachEffectOfPiece(state.getPieceOnBoard(last_to), action);
@@ -82,7 +82,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
     return -1;
   const Position last_to = last_move.to();
   if (last_to==move.to())
-    return -1;		// TakeBack $B$O=|$/(B
+    return -1;		// TakeBack ¤Ï½ü¤¯
   bool result = false;
   Test action(&result, state, move);
   state.forEachEffectOfPiece(state.getPieceOnBoard(last_to), action);
@@ -90,11 +90,6 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
     return -1;
   return (move.ptype() - PTYPE_PIECE_MIN) * (PTYPE_MAX+1 - PTYPE_PIECE_MIN)
     + last_move.ptype() - PTYPE_PIECE_MIN;
-}
-
-osl::rating::DropCaptured::DropCaptured(Ptype p)
-  : Feature(Ptype_Table.getCsaName(p)), ptype(p)
-{
 }
 
 const std::string osl::rating::Chase::name(Ptype self, Ptype target, bool drop, OpponentType opponent_type)

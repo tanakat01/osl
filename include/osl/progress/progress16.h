@@ -13,9 +13,9 @@ namespace osl
      */
     class Progress16
     {
-      const int progress16;
+      int progress16;
     public:
-      explicit Progress16(int value) : progress16(value)
+      explicit Progress16(int value=0) : progress16(value)
       {
 	assert(isValid());
       }

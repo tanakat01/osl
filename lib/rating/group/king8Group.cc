@@ -10,10 +10,13 @@ osl::rating::AttackKing8Group::AttackKing8Group()
     for (int defense=0; defense<3; ++defense) {
       for (int s=PTYPE_PIECE_MIN; s<= PTYPE_MAX; ++s) {
 	for (int t=PTYPE_PIECE_MIN; t<= PTYPE_MAX; ++t) {
-	  push_back(new AttackKing8(static_cast<Ptype>(s), static_cast<Ptype>(t), true, attack, defense));
-	  push_back(new AttackKing8(static_cast<Ptype>(s), static_cast<Ptype>(t), false, attack, defense));
+	  for (int p=0; p<8; ++p)	// progress8
+	    push_back(new AttackKing8(static_cast<Ptype>(s), static_cast<Ptype>(t), true, attack, defense));
+	  for (int p=0; p<8; ++p)	// progress8
+	    push_back(new AttackKing8(static_cast<Ptype>(s), static_cast<Ptype>(t), false, attack, defense));
 	}
-	push_back(new AttackKing8(static_cast<Ptype>(s), PTYPE_EMPTY, true, attack, defense));
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new AttackKing8(static_cast<Ptype>(s), PTYPE_EMPTY, true, attack, defense));
       }
     }
   }
@@ -43,7 +46,9 @@ int osl::rating::AttackKing8Group::findMatch(const NumEffectState& state, Move m
   else {
     index += (target - PTYPE_PIECE_MIN)*2 + (p.owner() != move.player());
   }
-  return index;
+
+  const int progress8 = env.progress.value()/2;
+  return index*8 + progress8;
 }
 
 osl::rating::DefenseKing8Group::DefenseKing8Group() 
@@ -51,8 +56,10 @@ osl::rating::DefenseKing8Group::DefenseKing8Group()
 {
   for (int danger=0; danger<=4; ++danger) {
     for (int s=PTYPE_PIECE_MIN; s<= PTYPE_MAX; ++s) {
-      push_back(new DefenseKing8(static_cast<Ptype>(s), true,  danger));
-      push_back(new DefenseKing8(static_cast<Ptype>(s), false, danger));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new DefenseKing8(static_cast<Ptype>(s), true,  danger));
+      for (int p=0; p<8; ++p)	// progress8
+	push_back(new DefenseKing8(static_cast<Ptype>(s), false, danger));
     }
   }
 }
@@ -61,11 +68,15 @@ int osl::rating::DefenseKing8Group::findMatch(const NumEffectState& state, Move 
 {
   assert(env.attack_count_for_turn == DefenseKing8::count(state));
   const int self_index = (move.ptype() - PTYPE_PIECE_MIN)*2;
+  int index;
   if (DefenseKing8::matchDrop(state, move))
-    return env.attack_count_for_turn*(PTYPE_MAX+1-PTYPE_PIECE_MIN)*2 + self_index;
-  if (DefenseKing8::matchMove(state, move))
-    return env.attack_count_for_turn*(PTYPE_MAX+1-PTYPE_PIECE_MIN)*2 + self_index + 1;
-  return -1;
+    index = env.attack_count_for_turn*(PTYPE_MAX+1-PTYPE_PIECE_MIN)*2 + self_index;
+  else if (DefenseKing8::matchMove(state, move))
+    index = env.attack_count_for_turn*(PTYPE_MAX+1-PTYPE_PIECE_MIN)*2 + self_index + 1;
+  else
+    return -1;
+  const int progress8 = env.progress.value()/2;
+  return index*8 + progress8;
 }
 
 /* ------------------------------------------------------------------------- */

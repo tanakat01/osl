@@ -173,8 +173,9 @@ BradleyTerry::update(size_t g)
   }
   const range_t range = features.range(g);
   for (int f=range.first; f<range.second; ++f) {
-    double sum_win = 1.0;
-    long double sum_denom = (1.0 / (features.weight(f) + 1.0)) * 2;	// prior 1 win, 1 loss
+    const int NPRIOR = 10; // assume NPRIOR wins, NPRIOR losses
+    double sum_win = NPRIOR;
+    long double sum_denom = (1.0 / (features.weight(f) + 1.0)) * 2 * NPRIOR;
     for (size_t i=0; i<num_cpus; ++i) {
       sum_win += wins[i][f];
       sum_denom += denominator[i][f];

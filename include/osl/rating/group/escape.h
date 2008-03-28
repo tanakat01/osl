@@ -16,14 +16,15 @@ namespace osl
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
-	showAll(os, name_width, range, weights);
+	showTopN(os, name_width, range, weights, 3);
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.isDrop())
 	  return -1;
 	const int index = CountEffect2::index(state, move.from(), env);
-	return index;    
+	const int progress8 = env.progress.value()/2;
+	return index*8 + progress8;
       }
       bool effectiveInCheck() const { return true; }
     };
@@ -40,10 +41,33 @@ namespace osl
       {
 	if (move.isDrop())
 	  return -1;
+	const int progress8 = env.progress.value()/2;
 	const Ptype self = move.oldPtype();
 	const Ptype attack = EffectUtil::cheapestPiece(alt(move.player()), state, move.from()).ptype();
 	const int index = (self-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)+attack;
-	return index;    
+	return index*8 + progress8;
+      }
+      bool effectiveInCheck() const { return true; }
+    };
+
+    struct ToSupportedGroup : public Group
+    {
+      ToSupportedGroup() : Group("ToSupported")
+      {
+	for (int p=0; p<8; ++p)	// progress8
+	  push_back(new ToSupported());
+      }
+      void show(std::ostream& os, int name_width, const range_t& range, 
+		const vector<double>& weights) const
+      {
+	showAll(os, name_width, range, weights);
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	if (! (*this)[0].match(state, move, env))
+	  return -1;
+	const int progress8 = env.progress.value()/2;
+	return progress8;
       }
       bool effectiveInCheck() const { return true; }
     };
@@ -56,7 +80,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatchWithoutProgress(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.isDrop())
 	  return -1;
@@ -66,6 +90,14 @@ namespace osl
 	  return -1;
 	return (move.ptype() - PTYPE_PIECE_MIN) * (PTYPE_MAX+1 - PTYPE_PIECE_MIN)
 	  + last_move.ptype() - PTYPE_PIECE_MIN;
+      }
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      {
+	const int index = findMatchWithoutProgress(state, move, env);
+	if (index < 0)
+	  return index;
+	const int progress8 = env.progress.value()/2;
+	return index*8 + progress8;
       }
     };
 

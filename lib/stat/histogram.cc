@@ -6,7 +6,7 @@
 
 osl::stat::
 Histogram::Histogram(size_t w, size_t len, int s, bool sd)
-  : data(new size_t[len]), length_(len), width_(w), start_(s),
+  : data(new double[len]), length_(len), width_(w), start_(s),
     show_on_destruct(sd)
 {
   std::fill(&data[0], &data[0]+length_, 0);
@@ -39,7 +39,7 @@ Histogram::show(std::ostream& os) const
   {
     os << std::setw(5) << value << " - " << std::setw(5);
     os << value+(int)width_;
-    os << " " << std::setw(8) << data[i] << "\n";
+    os << " " << std::setw(8) << (size_t)data[i] << "\n";
   }
 }
 

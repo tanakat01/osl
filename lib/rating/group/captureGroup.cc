@@ -19,7 +19,20 @@ osl::rating::CaptureGroup::CaptureGroup() : Group("Capture")
   see_range.push_back(1051);
   see_range.push_back(Capture::INF);
   for (size_t i=0; i<see_range.size()-1; ++i)
-    push_back(new Capture(see_range[i],see_range[i+1]));
+    for (int p=0; p<8; ++p)	// progress8
+      push_back(new Capture(see_range[i],see_range[i+1]));
+}
+
+osl::rating::DropCapturedGroup::DropCapturedGroup() : Group("DropCaptured")
+{
+  for (int pt=PTYPE_BASIC_MIN; pt<=PTYPE_MAX; ++pt) {
+    for (int p=0; p<8; ++p)	// progress8
+      push_back(new DropCaptured(static_cast<Ptype>(pt)));
+  }
 }
 
 /* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
