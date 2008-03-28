@@ -138,6 +138,7 @@ void test_file(const FeatureSet& f, const char *filename)
   const osl::stl::vector<osl::Move> moves=rec.getMoves();
 
   RatingEnv env;
+  env.make(state);
   for (size_t i=0; i<moves.size(); ++i) {
     const Move move = moves[i];
     assert(state.isValidMove(move));
@@ -146,11 +147,7 @@ void test_file(const FeatureSet& f, const char *filename)
 		    env, state);
     }
     ApplyMoveOfTurn::doMove(state, move);
-    env.history.push(move);
-    env.sendoffs.clear();
-    const Position king_position = state.getKingPosition(alt(state.getTurn()));
-    effect_util::SendOffPosition::find(state.getTurn(), state, king_position, 	
-				       env.sendoffs);
+    env.update(state, move);
   }
 }
 
