@@ -28,9 +28,9 @@ namespace osl
 	  attack = std::min(Max, state.countEffect(turn, position, env.my_pin));
 	  defense = std::min(Max, state.countEffect(alt(turn), position, env.op_pin));
 	  if (attack && (attack < Max))
-	    attack = std::min(Max, attack+AdditionalEffect::count2(state, position, turn));
+	    attack += AdditionalEffect::hasEffect(state, position, turn);
 	  if (defense && (defense < Max))
-	    defense = std::min(Max, defense+AdditionalEffect::count2(state, position, alt(turn)));
+	    defense += AdditionalEffect::hasEffect(state, position, alt(turn));
 	}
 	return std::make_pair(attack, defense);
       }
