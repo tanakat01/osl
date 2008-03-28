@@ -16,6 +16,7 @@ class EffectUtilTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMostValuableEffectOfMoveNotKing);
   CPPUNIT_TEST(testForEachEffectOfMove);
   CPPUNIT_TEST(testCheapest);
+  CPPUNIT_TEST(testCheapestPtype);
   CPPUNIT_TEST(testPromotable);
   CPPUNIT_TEST(testSafeCaptureNotByKing);
   CPPUNIT_TEST(testIsOpenAttackMove);
@@ -24,6 +25,7 @@ class EffectUtilTest : public CppUnit::TestFixture
 public:
   void testMostValuableEffectOfMoveNotKing();
   void testCheapest();
+  void testCheapestPtype();
   void testPromotable();
   void testForEachEffectOfMove();
   void testSafeCaptureNotByKing();
@@ -179,6 +181,29 @@ void EffectUtilTest::testCheapest()
   CPPUNIT_ASSERT_EQUAL(state.getPieceOnBoard(Position(3,2)),
 		       EffectUtil::cheapestPiece
 		       (WHITE, state, Position(2,2)));
+}
+
+void EffectUtilTest::testCheapestPtype()
+{
+  const char *endGameState =
+  "P1+NY * +TO *  *  * -OU-KE-KY\n"
+  "P2 *  *  *  *  * -GI-KI *  *\n"
+  "P3 * +RY *  * +UM * -KI-FU-FU\n"
+  "P4 *  * +FU-FU *  *  *  *  *\n"
+  "P5 *  * -KE * +FU *  * +FU *\n"
+  "P6-KE *  * +FU+GI-FU *  * +FU\n"
+  "P7 *  * -UM *  *  *  *  *  *\n"
+  "P8 *  *  *  *  *  *  *  *  * \n"
+  "P9 * +OU * -GI *  *  *  * -NG\n"
+  "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU00FU\n"
+  "P-00KI00KY00FU\n"
+  "P-00AL\n"
+  "+\n";
+  const NumEffectState state(CsaString(endGameState).getInitialState());
+  CPPUNIT_ASSERT_EQUAL(PROOK, EffectUtil::cheapestPtype(BLACK, state, Position(9,3)));
+  CPPUNIT_ASSERT_EQUAL(KNIGHT, EffectUtil::cheapestPtype(WHITE, state, Position(8,8)));
+  CPPUNIT_ASSERT_EQUAL(PTYPE_EMPTY, EffectUtil::cheapestPtype(BLACK, state, Position(2,8)));
+  CPPUNIT_ASSERT_EQUAL(GOLD, EffectUtil::cheapestPtype(WHITE, state, Position(2,2)));
 }
 
 void EffectUtilTest::testPromotable()

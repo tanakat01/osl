@@ -38,6 +38,8 @@ namespace osl
     template <class EffectState>
     static Piece cheapestPiece(Player P, const EffectState&, 
 			       Position effectTarget);
+    static Ptype cheapestPtype(Player P, const NumEffectState&, 
+			       Position effect_target);
     /**
      * pos に利きのある promote 可能な ptype を持つ駒を探す
      * pos が promote 可能なマスかどうかは検査しない
