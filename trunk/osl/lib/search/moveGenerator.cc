@@ -418,13 +418,11 @@ MoveGenerator::generateAll(const SearchState2& sstate)
       limit = std::min(limit, 400);
     if (limit <= this->limit
 	&& marker.registerIfNew(state, m)) {
-#ifdef SAFE_MOVE_ONLY
+#ifndef NDEBUG
       if (! m.isDrop()) {
-	if (env.my_pin.test(state.getPieceOnBoard(m.from()).number())
-	    && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to()))
-	  continue;
-	if (m.ptype() == KING && state.hasEffectBy(alt(P), m.to()))
-	  continue;
+	assert(! (env.my_pin.test(state.getPieceOnBoard(m.from()).number())
+		  && move_classifier::KingOpenMove<P>::isMember(state, m.ptype(), m.from(), m.to())));
+	assert(! (m.ptype() == KING && state.hasEffectBy(alt(P), m.to())));
       }
 #endif
       moves.push_back(MoveLogProb(all[i].getMove(), limit));

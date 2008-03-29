@@ -10,7 +10,10 @@
 #include "osl/rating/group/king8Group.h"
 #include "osl/rating/group/checkmateGroup.h"
 #include "osl/rating/group/pinGroup.h"
-#include "osl/move_generator/legalMoves.h"
+#include "osl/move_generator/allMoves.h"
+#include "osl/move_generator/escape_.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/container/moveVector.h"
 #include "osl/stat/variance.h"
 #include "osl/oslConfig.h"
@@ -200,9 +203,23 @@ FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
   in_pv_or_all = true;
 #endif
   MoveVector moves;
-  LegalMoves::generate(state, moves);
   const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  // generate legal moves except for pawn drop checkmate
+  if (in_check)
+    GenerateEscapeKing::generate(state, moves);
+  else
+    GenerateAllMoves::generate(state.getTurn(), state, moves);
+
   for (size_t i=0; i<moves.size(); ++i) {
+    if (moves[i].ptype() == KING) {
+      if (state.hasEffectBy(alt(state.getTurn()), moves[i].to()))
+	continue;
+    } else {
+      if (! in_check && env.my_pin.any() && ! moves[i].isDrop()
+	  && move_classifier::PlayerMoveAdaptor<move_classifier::KingOpenMove>::isMember(state, moves[i]))
+	continue;
+    }
+
     if (in_pv_or_all)
       out.push_back(makeRate(state, in_check, env, moves[i]));
     else {
