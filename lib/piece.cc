@@ -14,7 +14,7 @@ std::ostream& osl::operator<<(std::ostream& os,const Piece piece)
   if (piece.isPiece())
     os << "Piece(" << piece.owner() << "," << piece.ptype() 
 	       << ",num=" << piece.number() 
-	       << ",position=" << piece.position() << ')';
+	       << "," << piece.position() << ')';
   else if (piece == Piece::EMPTY())
     os << "PIECE_EMPTY";
   else if (piece == Piece::EDGE())
