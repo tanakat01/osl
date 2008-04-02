@@ -783,32 +783,6 @@ CaptureSet::CaptureSet(bool allow_load_failure)
   }
 }
 
-osl::rating::
-TacticalSet::TacticalSet(bool allow_load_failure)
-{
-  add(new TakeBackGroup());
-  add(new CaptureGroup());
-  add(new ContinueCapture());
-  add(new PinGroup());
-  add(new CheckGroup());
-  add(new CheckmateIfCapture());
-  add(new Threatmate());
-  add(new SendOffGroup());
-  add(new FromEffectGroup());
-  add(new PtypeAttackedGroup());
-  add(new ToSupported());
-  add(new ShadowEffectGroup());
-  add(new BlockGroup());
-  add(new OpenGroup());
-
-  addFinished();
-  bool success = tryLoad(OslConfig::home()+"/data/rating");
-  if (! allow_load_failure && ! success) {
-    std::cerr << "error: unable to load rating from " << OslConfig::home()+"/data/rating";
-    throw std::runtime_error("load failed " + OslConfig::home()+"/data/rating");
-  }
-}
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
