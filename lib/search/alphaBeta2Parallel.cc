@@ -8,6 +8,7 @@
 #include <bitset>
 
 #define DEBUG_SMP 0
+#define ONLY_HELP_DESCENDANT
 
 /* ------------------------------------------------------------------------- */
 struct osl::search::AlphaBeta2Parallel::LivingThreadLock

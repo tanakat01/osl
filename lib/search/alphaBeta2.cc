@@ -616,8 +616,11 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   int tried_moves = 0;
   int alpha_update = 0;
   int last_alpha_update = 0;
-#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
+#if (defined OSL_SMP) 
+  int last_smp_idle = 0;
+#  if (! defined OSL_SMP_NO_SPLIT_INTERNAL)
   bool already_split = false;
+#  endif
 #endif
 
   // the first move
@@ -679,7 +682,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  // || (curLimit() >= 400 && curDepth() < 2)
 	  || (first_move_node >= 60000));
     try {
-      if (prefer_split && shared->smp_idle) {
+      if (prefer_split && shared->smp_idle > last_smp_idle) {
+	last_smp_idle = shared->smp_idle;
 	assert(! already_split);
 	already_split = true;
 	if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
@@ -1351,7 +1355,7 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " cut " << mpn_cut.getAverage()
 		  << " alpha " << alpha_update.getAverage()
 		  << " last " << last_alpha_update.getAverage()
-		  << " ext " << ext.getAverage()
+		  << " ext " << 100.0*ext.getAverage() << "%"
 		  << " ext_limit " << ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
