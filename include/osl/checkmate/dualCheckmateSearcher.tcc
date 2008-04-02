@@ -14,6 +14,10 @@ CheckmatorWithOracle::
 CheckmatorWithOracle(Player attacker, size_t total_nodelimit)
   : table(attacker), 
     searcher(attacker, table, total_nodelimit),
+#ifdef OSL_SMP
+    table_small(attacker),
+    searcher_small(attacker, table_small, total_nodelimit),
+#endif
     prover(table), disprover(table),
     shared(new SharedOracles(attacker))
 {
@@ -25,6 +29,10 @@ CheckmatorWithOracle::
 CheckmatorWithOracle(const CheckmatorWithOracle& src)
   : table(src.table.getAttacker()), 
     searcher(src.table.getAttacker(), table, src.searcher.totalNodeLimit()),
+#ifdef OSL_SMP
+    table_small(src.table.getAttacker()), 
+    searcher_small(src.table.getAttacker(), table_small, src.searcher_small.totalNodeLimit()),
+#endif
     prover(table), disprover(table),
     shared(src.shared)
 {
@@ -191,6 +199,24 @@ isWinningState(int node_limit, NumEffectState& state,
   {
     if (isNotWinningStateByOracle<P>(state, key, path, oracle_age.disproof))
       return false;
+  }
+#endif
+#ifdef OSL_SMP
+  if (node_limit < 80)
+  {
+    const CheckHashRecord *record 
+      = get(P).searcher.getTable().find(key);
+    if (record && record->proofDisproof().isFinal())
+      return record->proofDisproof().isCheckmateSuccess();
+    if (get(P).table_small.size() >= 2000)
+      get(P).table_small.clear();
+    const ProofDisproof proof_disproof 
+      = get(P).searcher_small.template hasCheckmateMove<P>
+      (state, key, path, node_limit, best_move);
+    if (! proof_disproof.isCheckmateSuccess())
+      return false;
+    // fall through in the case of checkmate to ensure proof tree is written in the main table.
+    // TODO: better to migrate directly
   }
 #endif
   const size_t node_count_before = searcher(P).totalNodeCount();
