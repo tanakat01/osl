@@ -206,8 +206,13 @@ isWinningState(int node_limit, NumEffectState& state,
   {
     const CheckHashRecord *record 
       = get(P).searcher.getTable().find(key);
-    if (record && record->proofDisproof().isFinal())
-      return record->proofDisproof().isCheckmateSuccess();
+    if (record && record->proofDisproof().isFinal()) {
+      if (record->proofDisproof().isCheckmateSuccess()) {
+	best_move = record->bestMove->move;
+	return true;
+      }
+      return false;
+    }
     if (get(P).table_small.size() >= 2000)
       get(P).table_small.clear();
     const ProofDisproof proof_disproof 
