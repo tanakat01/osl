@@ -67,6 +67,10 @@ namespace osl
       {
 	table_t table;
 	checkmate_t searcher;
+#ifdef OSL_SMP
+	table_t table_small;
+	checkmate_t searcher_small;	
+#endif
 	prover_t prover;
 	disprover_t disprover;
 	boost::shared_ptr<SharedOracles> shared;
