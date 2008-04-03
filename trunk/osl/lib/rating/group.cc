@@ -9,6 +9,7 @@
 #include <fstream>
 #include <sstream>
 #include <iomanip>
+#include <cstdio>
 #include <cmath>
 
 osl::rating::Group::~Group()
@@ -42,10 +43,15 @@ bool osl::rating::Group::load(const std::string& directory, const range_t& range
 			      vector<double>& weights) const
 {  
   std::string filename = directory + "/" + group_name + ".txt";
-  std::ifstream is(filename.c_str());
-  for (int i=range.first; i<range.second; ++i)
-    is >> weights[i];
-  return is;
+  FILE *fp = fopen(filename.c_str(), "r");
+  if (! fp)
+    return false;
+  for (int i=range.first; i<range.second; ++i) {
+    if (fscanf(fp, "%lf", &weights[i]) != 1)
+      return false;
+  }
+  fclose(fp);
+  return true;
 }
 
 void osl::rating::Group::show(std::ostream& os, int name_width, const range_t& range, 
