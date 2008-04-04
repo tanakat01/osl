@@ -31,9 +31,10 @@ namespace osl
 				 Position king);
       static int makeProgressArea(Player attack, const NumEffectState& state,
 				  Position king);
-      static int makeProgressAreaBonus(Player attack,
-				       const NumEffectState& state,
+      template <Player Attack>
+      static int makeProgressAreaBonus(const NumEffectState& state,
 				       Position king);
+      static int attackEffect3(const NumEffectState& state, Player attack, Position target);
     public:
       static int makeProgressStand(Player attack, const NumEffectState& state);
       /**
@@ -77,8 +78,8 @@ namespace osl
       {
 	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
 	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
-	progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus(WHITE, state, state.getKingPosition<BLACK>());
-	progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus(BLACK, state, state.getKingPosition<WHITE>());
+	progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(state, state.getKingPosition<BLACK>());
+	progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
 	stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
 	stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
       }
