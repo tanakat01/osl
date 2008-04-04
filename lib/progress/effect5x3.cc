@@ -36,8 +36,22 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
   return sum_effect / 2;
 }
 
+inline
 int osl::progress::
-Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
+Effect5x3::attackEffect3(const NumEffectState& state, Player attack, Position target)
+{
+  const int a = state.countEffect(attack, target);
+  if (a <= 1)
+    return a;
+  if (state.countEffect(alt(attack), target) > 0
+      || state.getPieceAt(target).isOnBoardByOwner(attack))
+    return 1;
+  return 2;
+}
+
+template <osl::Player Attack>
+int osl::progress::
+Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
 				 Position king)
 {  
   const Position center = Centering5x3::adjustCenter(king);
@@ -51,12 +65,9 @@ Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
   for (int dy = 0; dy < 3; ++dy)
   {
     const Position target(king.x(), min_y + dy);
-    const int effect =
-      std::min(state.countEffect(attack, target),
-	       state.countEffect(alt(attack), target) +
-	       state.getPieceAt(target).isOnBoardByOwner(attack) ? 1 : 2);
+    const int effect = attackEffect3(state, Attack, target);
     sum_effect += effect *
-      Effect5x3_Table.getAttackEffect(attack, king, 0, dy);
+      Effect5x3_Table.getAttackEffect(Attack, king, 0, dy);
   }
   for (int x = king.x() - 1; x >= min_x; --x)
   {
@@ -64,12 +75,9 @@ Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
     for (int dy = 0; dy < 3; ++dy)
     {
       const Position target(x, min_y + dy);
-      const int effect =
-	std::min(state.countEffect(attack, target),
-		 state.countEffect(alt(attack), target) +
-		 state.getPieceAt(target).isOnBoardByOwner(attack) ? 1 : 2);
+      const int effect = attackEffect3(state, Attack, target);
       sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(attack, king, king.x() - x, dy);
+	Effect5x3_Table.getAttackEffect(Attack, king, king.x() - x, dy);
       if (effect > 0)
 	y_count++;
     }
@@ -77,7 +85,7 @@ Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
     {
       for (int dy = 0; dy < 3; ++dy)
       {
-	sum_effect += Effect5x3_Table.getAttackEffect(attack, king, king.x() - x, dy);
+	sum_effect += Effect5x3_Table.getAttackEffect(Attack, king, king.x() - x, dy);
       }
       break;
     }
@@ -88,12 +96,9 @@ Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
     for (int dy = 0; dy < 3; ++dy)
     {
       const Position target(x, min_y + dy);
-      const int effect =
-	std::min(state.countEffect(attack, target),
-		 state.countEffect(alt(attack), target) +
-		 state.getPieceAt(target).isOnBoardByOwner(attack) ? 1 : 2);
+      const int effect = attackEffect3(state, Attack, target); 
       sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(attack, king, x - king.x(), dy);
+	Effect5x3_Table.getAttackEffect(Attack, king, x - king.x(), dy);
       if (effect > 0)
 	y_count++;
     }
@@ -101,7 +106,7 @@ Effect5x3::makeProgressAreaBonus(Player attack, const NumEffectState& state,
     {
       for (int dy = 0; dy < 3; ++dy)
       {
-	sum_effect += Effect5x3_Table.getAttackEffect(attack, king, x - king.x(), dy);
+	sum_effect += Effect5x3_Table.getAttackEffect(Attack, king, x - king.x(), dy);
       }
       break;
     }
@@ -146,8 +151,8 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
   updateStand(stand_progresses[playerToIndex(alt(pl))], last_move);
   progresses[playerToIndex(WHITE)]=makeProgressArea(BLACK,new_state,new_state.getKingPosition<WHITE>());
   progresses[playerToIndex(BLACK)]=makeProgressArea(WHITE,new_state,new_state.getKingPosition<BLACK>());
-  progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus(BLACK,new_state,new_state.getKingPosition<WHITE>());
-  progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus(WHITE,new_state,new_state.getKingPosition<BLACK>());
+  progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(new_state,new_state.getKingPosition<WHITE>());
+  progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(new_state,new_state.getKingPosition<BLACK>());
   progresses[playerToIndex(BLACK)]+=stand_progresses[playerToIndex(BLACK)];
   progresses[playerToIndex(WHITE)]+=stand_progresses[playerToIndex(WHITE)];
 }
