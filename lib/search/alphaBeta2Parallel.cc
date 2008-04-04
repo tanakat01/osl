@@ -9,6 +9,7 @@
 
 #define DEBUG_SMP 0
 #define ONLY_HELP_DESCENDANT
+// #define OSL_BUSY_WAIT
 
 /* ------------------------------------------------------------------------- */
 struct osl::search::AlphaBeta2Parallel::LivingThreadLock
@@ -172,14 +173,24 @@ threadWait(int thread_id, int waiting)
       boost::mutex::scoped_lock lk(lock_smp);
       smp_idle++;
     }
+  {
+#ifndef OSL_BUSY_WAIT
+    boost::mutex::scoped_lock lk(lock_smp);
+#endif      
     while (! job[thread_id] 
 	   && ! quit 
 	   && (waiting < 0 || info[waiting].nprocs))
-      ;
-
+    {
+#ifndef OSL_BUSY_WAIT
+      condition_smp.wait(lk);
+#endif      
+    }
+    
     if (quit) {
       {
+#ifdef OSL_BUSY_WAIT
 	boost::mutex::scoped_lock lk(lock_smp);
+#endif
 	--smp_idle;
       }
 #if DEBUG_SMP > 1
@@ -189,11 +200,14 @@ threadWait(int thread_id, int waiting)
       return;
     }
     {
+#ifdef OSL_BUSY_WAIT
       boost::mutex::scoped_lock lk(lock_smp);
+#endif
       if (! job[thread_id])
 	job[thread_id] = waiting;
       --smp_idle;
     }
+  }
 
     if (job[thread_id] == waiting) {
 #ifndef NDEBUG
@@ -225,8 +239,10 @@ threadWait(int thread_id, int waiting)
       }
     }
 #endif
+
     assert(tree[my_job]);
     search(my_job);
+
     int parent = info[my_job].parent;
     boost::mutex::scoped_lock lk(lock_smp);
     {
@@ -234,6 +250,10 @@ threadWait(int thread_id, int waiting)
       copyToParent(parent, my_job);
       info[parent].nprocs--;
       info[parent].siblings[thread_id] = 0;
+#ifndef OSL_BUSY_WAIT
+      if (info[parent].nprocs == 0)
+	condition_smp.notify_all();
+#endif
     }
     job[thread_id] = 0;
     delete tree[my_job];
@@ -274,7 +294,7 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
   TreeInfo *pinfo = &info[tree_id];
 #if DEBUG_SMP > 2
   {
-    int depth = 0;
+    unsigned int depth = 0;
     int parent = pinfo->parent;
     while (parent >= 0)
       ++depth, parent = info[parent].parent;;
@@ -334,6 +354,9 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
       if (pinfo->siblings[tid])
 	job[tid] = pinfo->siblings[tid];  
   }
+#ifndef OSL_BUSY_WAIT
+  condition_smp.notify_all();
+#endif
   threadWait(pinfo->thread_id, tree_id);
   
   return true;
@@ -415,8 +438,16 @@ AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
 
 void osl::search::
 AlphaBeta2Parallel::waitAll() {
+#ifndef OSL_BUSY_WAIT
+  {
+  boost::mutex::scoped_lock lk(lock_smp);
+#endif      
   quit = true;
   started = false;
+#ifndef OSL_BUSY_WAIT
+  condition_smp.notify_all();
+  }
+#endif
   boost::mutex::scoped_lock lk(living_threads_lock);
   while (living_threads != (quit ? 0 : smp_idle)) {
     living_threads_condition.wait(lk);
