@@ -221,11 +221,15 @@ isWinningState(int node_limit, NumEffectState& state,
       get(P).table_small.clear();
     }
     // search
+    const size_t node_count_before = searcher(P).totalNodeCount();
     const ProofDisproof proof_disproof 
       = get(P).searcher_small.template hasCheckmateMove<P>
       (state, key, path, node_limit, best_move);
+    const size_t node_count_after = searcher(P).totalNodeCount();
+
     if (! proof_disproof.isCheckmateSuccess())
       return false;
+    ++proof_by_search;
     // migrate proof tree
     record = get(P).table_small.find(key);
     assert(record);
@@ -235,6 +239,16 @@ isWinningState(int node_limit, NumEffectState& state,
       get(P).prover.proofWin(state, key, path, ProofOracleAttack<P>(record), best_move);
     assert(win);
     assert(state.isValidMove(best_move));
+#ifdef USE_ORACLE
+    record = get(P).searcher.getTable().find(key);
+    assert(record);
+    const int node_visited = node_count_after - node_count_before;
+    oracles(P).oracles.addProofOracle(state, record, node_visited);
+    if (last_move.isNormal() && (! last_move.isDrop()))
+    {
+      oracles(P).oracles_last_move.addOracle(state, last_move, record);
+    }
+#endif
     return true;
   }
 #endif
