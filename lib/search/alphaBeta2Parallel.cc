@@ -493,6 +493,15 @@ AlphaBeta2Parallel::checkmateCount() const
   return result;
 }
 
+size_t osl::search::
+AlphaBeta2Parallel::mainCheckmateCount() const
+{
+  size_t result = master->checkmateSearcher().mainNodeCount();
+  for (int i=1; i<max_threads; ++i)
+    result += checkmate[i]->mainNodeCount();
+  return result;
+}
+
 /* ------------------------------------------------------------------------- */
 
 template <osl::Player P>

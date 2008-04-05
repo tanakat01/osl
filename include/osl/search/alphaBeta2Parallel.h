@@ -117,6 +117,7 @@ namespace osl
       TreeInfo* parent(int tree_id) { return &info[parentID(tree_id)]; }
       const std::pair<MoveLogProb,size_t> nextMove(int tree_id);
       size_t checkmateCount() const;
+      size_t mainCheckmateCount() const;
 
       bool isDescendant(int elder, int younger);
     };

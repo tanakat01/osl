@@ -1382,7 +1382,13 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-      const bool checkmate_over = recorder.checkmateCount() > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
+#ifdef OSL_SMP
+      const size_t main_checkmate_count
+	= shared ? shared->mainCheckmateCount() : checkmateSearcher().mainNodeCount();
+#else
+      const size_t main_checkmate_count = checkmateSearcher().mainNodeCount();
+#endif
+      const bool checkmate_over = main_checkmate_count > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
       bool node_limit_over = (recorder.nodeCount() *4 > node_limit)
 	|| checkmate_over;
       recorder.finishSearch(search_move.getMove(), 
