@@ -204,6 +204,7 @@ isWinningState(int node_limit, NumEffectState& state,
 #ifdef OSL_SMP
   if (node_limit < 80)
   {
+    // check if already recorded as checkmate
     const CheckHashRecord *record 
       = get(P).searcher.getTable().find(key);
     if (record && record->proofDisproof().isFinal()) {
@@ -213,15 +214,28 @@ isWinningState(int node_limit, NumEffectState& state,
       }
       return false;
     }
-    if (get(P).table_small.size() >= 2000)
+    // clear table?
+    if (get(P).table_small.size() >= 200000) {
+      std::cerr << "clear table: main " << get(P).table.size()
+		<< " sub " << get(P).table_small.size() << "\n";
       get(P).table_small.clear();
+    }
+    // search
     const ProofDisproof proof_disproof 
       = get(P).searcher_small.template hasCheckmateMove<P>
       (state, key, path, node_limit, best_move);
     if (! proof_disproof.isCheckmateSuccess())
       return false;
-    // fall through in the case of checkmate to ensure proof tree is written in the main table.
-    // TODO: better to migrate directly
+    // migrate proof tree
+    record = get(P).table_small.find(key);
+    assert(record);
+#ifndef NDEBUG
+    const bool win = 
+#endif
+      get(P).prover.proofWin(state, key, path, ProofOracleAttack<P>(record), best_move);
+    assert(win);
+    assert(state.isValidMove(best_move));
+    return true;
   }
 #endif
   const size_t node_count_before = searcher(P).totalNodeCount();
