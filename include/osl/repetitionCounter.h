@@ -78,6 +78,8 @@ namespace osl
 	return Sennichite::NORMAL();
       return isAlmostSennichiteUnsafe(first_move);
     }    
+    /** @return pair<isAlmostSennichite, count> */
+    const std::pair<Sennichite,int> distanceToSennichite(const HashKey& key) const;
     unsigned int countRepetition(const HashKey&) const;
     const list_t getRepetitions(const HashKey&) const;
     void printMatches(const HashKey& key) const;

@@ -194,6 +194,15 @@ isSennichite(const HashEffectState& state, Move move) const
   return isAlmostSennichite(key);
 }
 
+const std::pair<osl::Sennichite,int> osl::RepetitionCounter::
+distanceToSennichite(const HashKey& key) const
+{
+  const Table::const_iterator p=table->find(key);
+  if (p == table->end())
+    return std::make_pair(Sennichite::NORMAL(), 0);
+  return std::make_pair(isAlmostSennichite(key), p->second.size());
+}
+
 unsigned int osl::RepetitionCounter::
 countRepetition(const HashKey& key) const
 {

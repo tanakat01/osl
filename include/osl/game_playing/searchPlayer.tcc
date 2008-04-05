@@ -5,6 +5,7 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/eval/evalTraits.h"
 #ifdef MORE_BIGRAM
 #  include "osl/category/bigramPosition.h"
 #endif
@@ -59,6 +60,20 @@ SearchPlayer::cloneIt(const Searcher& copy) const
 }
 
 template <class Searcher>
+int osl::game_playing::
+SearchPlayer::pawnValue()
+{
+  typedef typename Searcher::eval_t eval_t;
+  return abs(eval_t::captureValue(newPtypeO(BLACK,PAWN)))/2;
+}
+template <class Searcher>
+int osl::game_playing::
+SearchPlayer::pawnValueOfTurn(Player turn)
+{
+  return pawnValue<Searcher>() * eval::delta(turn);
+}
+
+template <class Searcher>
 const osl::game_playing::MoveWithComment osl::game_playing::
 SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 {
@@ -107,11 +122,8 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
 					  config.initial_limit,
 					  config.node_limit,
 					  misc::RealTime(seconds_for_this_move));
-  {
-    typedef typename Searcher::eval_t eval_t;
-    const int pawn_value = abs(eval_t::captureValue(newPtypeO(BLACK,PAWN)))/2;
-    fillMoveComment(best_move, state, table(), pawn_value);
-  }
+
+  fillMoveComment(best_move, state, table(), pawnValue<Searcher>());
   stop_flag = AlarmSwitch(0);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();

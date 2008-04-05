@@ -32,7 +32,7 @@ PlainMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
   typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
-  const int consumed = setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, pawnValueOfTurn<mtdf_t>(gs.state().getTurn()));
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
   searcher.reset();
@@ -47,7 +47,7 @@ PlainMtdfPlayer::isReasonableMove(const GameState& gs,
 {
   typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-  setUpTable(gs, 0);
+  setUpTable(gs, pawnValueOfTurn<mtdf_t>(gs.state().getTurn()));
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
   return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
@@ -76,7 +76,7 @@ ProgressMtdfPlayer::searchWithSecondsForThisMove(const GameState& gs, int second
   typedef MTDF<eval::ProgressEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
 
-  const int consumed = setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, pawnValueOfTurn<mtdf_t>(gs.state().getTurn()));
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
   searcher.reset();
@@ -91,7 +91,7 @@ ProgressMtdfPlayer::isReasonableMove(const GameState& gs,
 {
   typedef MTDF<PieceEval,StandardMoveGenerator,
     SimpleHashTable,CountRecorder,RealizationProbability> mtdf_t;
-  setUpTable(gs, 0);
+  setUpTable(gs, pawnValueOfTurn<mtdf_t>(gs.state().getTurn()));
   mtdf_t searcher(gs.state(), *checkmate_ptr, *table_ptr, *recorder_ptr);  
   return isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
