@@ -46,6 +46,8 @@ namespace osl
 	int verbose;
 	/** SearchBase::next_iteration_coefficient に設定するもの */
 	double next_iteration_coefficient;
+	/** 千日手に対するボーナス/ペナルティの歩の相対値. -2なら1歩損しても避ける */
+	int draw_coef;
 	Config();
 	friend bool operator==(const Config& l, const Config& r);
       };
@@ -77,6 +79,7 @@ namespace osl
       void setNodeLimit(int node_limit);
       void setTableLimit(int size, int record_limit);
       void setVerbose(int verbose=1);
+      void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);
 
       void enableTableStack(bool enable=true);
@@ -104,11 +107,15 @@ namespace osl
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
       /** @return time consumed in seconds */
-      int setUpTable(const GameState&, int draw);
+      int setUpTable(const GameState&, int pawn_value);
       template <class Searcher>
       const MoveWithComment search(const GameState&, int);
       template <class Searcher>
       bool isReasonableMoveBySearch(Searcher&, Move move, int pawn_sacrifice);
+      template <class Searcher>
+      static int pawnValue();
+      template <class Searcher>
+      static int pawnValueOfTurn(Player turn);
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, int)=0;
       void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }

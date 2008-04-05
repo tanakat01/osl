@@ -28,7 +28,7 @@ Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(0), next_iteration_coefficient(4)
+    verbose(0), next_iteration_coefficient(4), draw_coef(-1)
 {
 }
 
@@ -41,7 +41,9 @@ bool osl::game_playing::operator==(const SearchPlayer::Config& l,
     && (l.initial_limit == r.initial_limit)
     && (l.deepening_step == r.deepening_step)
     && (l.total_checkmate_limit == r.total_checkmate_limit)
-    && (l.verbose == r.verbose);
+    && (l.verbose == r.verbose)
+    && (l.next_iteration_coefficient == r.next_iteration_coefficient)
+    && (l.draw_coef == r.draw_coef);
 }
 
 osl::game_playing::
@@ -129,7 +131,7 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
 }
 
 int osl::game_playing::
-SearchPlayer::setUpTable(const GameState& gs, int draw)
+SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
 {
   misc::RealTime timer(0);
   time_t t = time(0);
@@ -164,7 +166,7 @@ SearchPlayer::setUpTable(const GameState& gs, int draw)
   if (table_stack_ptr)
     table_stack_ptr->migrate(*table_ptr);
 
-  HistoryToTable::adjustTable(gs, *table_ptr, black_win, draw, white_win);
+  HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
   try 
   {
     checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));

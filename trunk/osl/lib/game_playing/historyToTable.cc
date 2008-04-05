@@ -93,16 +93,16 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     reverse_history.pop();
 
     SimpleHashRecord *record = table.allocate(key, LIMIT);
-    Sennichite result = counter.isAlmostSennichite(key);
-    if (result.isDraw())
+    const std::pair<Sennichite,int> result = counter.distanceToSennichite(key);
+    if (result.first.isDraw())
     {
-      record->setAbsoluteValue(Move::INVALID(), draw, LIMIT);
-      record->qrecord.setHistoryValue(draw);
+      record->setAbsoluteValue(Move::INVALID(), draw*result.second, LIMIT);
+      record->qrecord.setHistoryValue(draw*result.second);
     }
     else
     {
-      assert(result.hasWinner());
-      const int value = (result.winner() == BLACK) ? black_win : white_win;
+      assert(result.first.hasWinner());
+      const int value = (result.first.winner() == BLACK) ? black_win : white_win;
       record->setAbsoluteValue(Move::INVALID(), value, LIMIT);
       record->qrecord.setHistoryValue(value);
     }

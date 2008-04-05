@@ -28,7 +28,7 @@ AlphaBeta2Player::clone() const
 const osl::game_playing::MoveWithComment osl::game_playing::
 AlphaBeta2Player::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  const int consumed = setUpTable(gs, 0);
+  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2>(gs.state().getTurn()));
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
   searcher.reset();
@@ -48,7 +48,7 @@ bool osl::game_playing::
 AlphaBeta2Player::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, 0);
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2>(gs.state().getTurn()));
   AlphaBeta2 searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 		      *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
