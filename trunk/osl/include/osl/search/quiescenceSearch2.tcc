@@ -20,6 +20,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/effect_util/unblockableEffect.h"
+#include "osl/eval/see.h"
 #include "osl/stat/ratio.h"
 
 #ifdef STAT_WIDTH_VS_LIMIT
@@ -1415,19 +1416,21 @@ examineTakeBack(const MoveVector& moves,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
-    eval_t new_ev = ev;
+    // eval_t new_ev = ev;
 #if 0
     // TODO: futility pruning
     ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
     if (! EvalTraits<P>::notLessThan(new_ev.value(), cur_val))
       continue;
 #endif
-    int result;
+    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
+    int result = ev.value() + see*16*EvalTraits<P>::delta;
+#if 0
     typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
     helper_t helper(result, this, alpha, beta, new_ev, *p);
     // 表を使わないのでcast
     state.doUndoMoveLight<P,helper_t>(*p, helper);
-
+#endif
     // 安い順にsortしたので一直線に読む 王手回避はする
     if (! base_t::isWinValue(alt(P), result))
     {
@@ -1469,7 +1472,7 @@ examineTakeBack2(const MoveVector& moves,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
-    eval_t new_ev = ev;
+    // eval_t new_ev = ev;
 #if 0
     // TODO: futility pruning
     ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
@@ -1477,13 +1480,16 @@ examineTakeBack2(const MoveVector& moves,
 	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
       continue;
 #endif
+    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
+    int result = ev.value() + see*16*EvalTraits<P>::delta;
+#if 0
     const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
     int result;
     typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
     helper_t helper(result, this, 
 		    threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
     state.doUndoMoveLight<P,helper_t>(*p, helper);
-
+#endif
     // first_normal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
     if (base_t::isWinValue(alt(P), result))
       continue;
