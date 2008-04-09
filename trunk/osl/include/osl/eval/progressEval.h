@@ -194,6 +194,11 @@ namespace osl
 			    Progress16(0), Progress16(0), Progress16(0),
 			    Progress16(0), Progress16(0), 0, 0, 0, 0, 0, 0, 0);
       }
+      static int seeScale()
+      {
+	return captureValue(newPtypeO(WHITE,PAWN))
+	  / PieceEval::captureValue(newPtypeO(WHITE,PAWN));
+      }
 
       const PieceMask pins(Player player) const { 
 	return pin_mask[playerToIndex(player)]; 
