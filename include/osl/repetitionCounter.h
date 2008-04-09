@@ -14,8 +14,6 @@
 #include <iosfwd>
 namespace osl
 {
-  class RepetitionCounter;
-  bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
   /**
    * 千日手の検出.
    * 連続王手の千日手(同一局面の最初と4回目の間の一方の指し手が王手のみだった場合)は、連続王手をかけていたほうが負け。
@@ -100,7 +98,7 @@ namespace osl
     const HashKeyStack& history() const { return hash_history; }
     bool isConsistent() const;
 
-    friend bool operator==(const RepetitionCounter& l, const RepetitionCounter& r);
+    static bool maybeEqual(const RepetitionCounter& l, const RepetitionCounter& r);
   };
 
 }

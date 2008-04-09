@@ -1,4 +1,7 @@
 #include "osl/move_generator/addEffect_.h"
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
+#  include "osl/move_generator/addEffect_.tcc"
+#endif
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
 #include "osl/record/record.h"
@@ -496,7 +499,8 @@ static bool hasShadowEffect(State& state, PtypeO ptypeO,Position from, Position 
   if(ec.hasBlockableEffect()){
     Offset offset=ec.offset();
     Piece p;
-    for(from+=offset;(p=state.getPieceAt(from)).isEmpty();from+=offset);
+    for(from+=offset;(p=state.getPieceAt(from)).isEmpty();from+=offset)
+      ;
     if(!p.isEdge() && state.hasEffectTo(p,to)) return true;
   }
   return false;
@@ -520,11 +524,14 @@ static bool isAddEffectMove(State& state,Position pos,Move move){
       if(!offset.zero()){
 	Piece p;
 	Position pos2;
-	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	  ;
 	if(!p.isEdge() && state.hasEffectTo(p,pos)){
-	  for(pos2+=offset;pos2!=pos1 && (p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	  for(pos2+=offset;pos2!=pos1 && (p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	    ;
 	  if(pos2==pos1){
-	    for(pos2+=offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset);
+	    for(pos2+=offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
+	      ;
 	    if(pos2!=move.to() && p.isOnBoardByOwner(move.player()) &&
 	       Ptype_Table.getEffect(p.ptypeO(),pos2,pos).hasEffect())
 	      flag=true;

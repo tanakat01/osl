@@ -43,6 +43,7 @@ KanjiMove::KanjiMove()
   str2piece["¶Ì"] = osl::KING;
 }
 
+#if ! (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
 void osl::record::
 KanjiMove::selectCandidates(found_moves_t& found, 
                             std::string& str,
@@ -265,3 +266,4 @@ KanjiMove::strToMove(const std::string& orig,
   assert(found.size() == 1);
   return found.front();
 }
+#endif

@@ -93,7 +93,8 @@ namespace osl
 	assert(!o.zero());
 	Piece p;
 	Position pos;
-	for(pos=from+o;pos!=to && (p=state.getPieceAt(pos)).isEmpty();pos+=o);
+	for(pos=from+o;pos!=to && (p=state.getPieceAt(pos)).isEmpty();pos+=o)
+	  ;
 	if(pos==to) return true;
 	assert(!p.isEdge());
 	count=1;

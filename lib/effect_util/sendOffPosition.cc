@@ -55,7 +55,11 @@ Table::Table()
 }
 
 template <osl::Player Attack>
-void osl::effect_util::
+void
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+  osl::effect_util::
 SendOffPosition::find(const NumEffectState& state, Position king_position,
 		      Position8& out)
 {
@@ -85,7 +89,6 @@ SendOffPosition::find(Player attack, const NumEffectState& state,
   else
     find<WHITE>(state, king_position, out);
 }
-
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

@@ -481,7 +481,7 @@ namespace osl
 	  if (piece.ptype() == SILVER &&
 	      ((down_left.isOnBoard() && env.state->hasEffectBy(player, down_left))
 	       || (down_right.isOnBoard() && env.state->hasEffectBy(player, down_right))
-	       || up_left.isOnBoard() && env.state->hasEffectBy(player, up_left)
+	       || (up_left.isOnBoard() && env.state->hasEffectBy(player, up_left))
 	       || (up_right.isOnBoard() && env.state->hasEffectBy(player, up_right))))
 	      return true;
 	}

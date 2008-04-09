@@ -5,12 +5,29 @@
 
 #include "osl/stl/hash.h"
 #include "osl/stl/pool_allocator.h"
-#include <ext/hash_set>
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
+#  include <tr1/unordered_set>
+#else
+#  include <ext/hash_set>
+#endif
 
 namespace osl
 {
   namespace stl
   {
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
+    template<class Value, class HashFun=std::tr1::hash<Value>,
+	     class Equal=std::equal_to<Value> >
+    struct hash_set
+      : public std::tr1::unordered_set<Value, HashFun, Equal>
+    {
+      typedef std::tr1::unordered_set<Value, HashFun, Equal> base_t;
+      hash_set() {}
+      hash_set(size_t s) : base_t(s)
+      {
+      }
+    };
+#else
     template<class Value, class HashFun=hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
@@ -23,6 +40,7 @@ namespace osl
       {
       }
     };
+#endif
   } // namespace stl
   using stl::hash_set;
 } // namespace stl

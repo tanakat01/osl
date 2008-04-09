@@ -67,7 +67,7 @@ namespace osl
     {
       static Interpolator<PtypePtypeProbTable> probTable;
       static const char *getName();
-      static const int minProb() { return 381; }
+      static int minProb() { return 381; }
       static const int pieceValueLimit;
       static std::pair<bool,size_t> 
       getIndexIf(const CategoryEnv& env, Move move, int pieceValue)

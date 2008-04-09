@@ -43,6 +43,7 @@
 // tests and claiming that the address of a function is always
 // non-zero. I have no idea why ...
 #include <string>
+#include <cstring>
 #include "maybe_threads.h"
 #include "base/basictypes.h"
 

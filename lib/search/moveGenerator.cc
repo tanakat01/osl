@@ -453,7 +453,11 @@ MoveGenerator::generateAll(Player P, const SearchState2& state,
 }
 
 template <osl::Player P>
-void osl::search::
+void
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+  osl::search::
 MoveGenerator::generateAll(const SearchState2& state, MoveLogProbVector& out) 
 {
   for (MoveLogProb m = nextTacticalMove<P>(state);

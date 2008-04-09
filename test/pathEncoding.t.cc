@@ -1,9 +1,9 @@
 /* pathEncoding.t.cc
  */
 #include "osl/pathEncoding.h"
+#include "osl/stl/hash_set.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
-#include <ext/hash_set>
 #include <iostream>
 using namespace osl;
 
@@ -125,7 +125,7 @@ void PathEncodingTest::testPop()
 
 void PathEncodingTest::testUniq()
 {
-  typedef __gnu_cxx::hash_set<unsigned int> set_t;
+  typedef hash_set<unsigned int> set_t;
   set_t highs, lows;
   size_t deja_high = 0, deja_low = 0;
   for (size_t i=0; i<PathEncodingTable::MaxEncodingLength; ++i)

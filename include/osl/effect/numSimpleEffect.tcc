@@ -15,7 +15,11 @@
  */
 template<class State>
 template<osl::effect::NumBitmapEffect::Op OP>
-void osl::effect::
+void
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+osl::effect::
 NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
 {
   mask_t mask1 =((effects[pos.index()].getMask(1))
@@ -276,9 +280,15 @@ bool osl::effect::NumSimpleEffect<State>::isValidMoveByRule(Move move,bool showE
 {
   return State::isValidMoveByRule(move,showError);
 }
+
+
 template<class State>
 template <bool show_error>
-bool osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
+bool
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
   assert(move.isValid());
   assert(getTurn() == move.player());
   assert(isValidMoveByRule(move, true));
