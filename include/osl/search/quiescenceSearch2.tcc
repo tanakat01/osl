@@ -20,6 +20,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/effect_util/unblockableEffect.h"
+#include "osl/effect_util/neighboring8Direct.h"
 #include "osl/eval/see.h"
 #include "osl/stat/ratio.h"
 
@@ -1401,6 +1402,18 @@ finish:
   return cur_val;
 }
 
+namespace osl
+{  
+  inline bool importantMove(const NumEffectState& state, Move move,
+			    Position my_king, Position op_king)
+  {
+    if (Neighboring8Direct::hasEffect(state, move.ptypeO(), move.to(), op_king))
+      return true;
+    return move.capturePtype() != PTYPE_EMPTY
+      && Neighboring8Direct::hasEffect(state, move.capturePtypeO(), move.to(), my_king);
+  }
+}
+
 template <class EvalT>
 template <osl::Player P>
 bool osl::search::QuiescenceSearch2<EvalT>::
@@ -1411,26 +1424,30 @@ examineTakeBack(const MoveVector& moves,
   assert(beta % 2);
   assert(EvalTraits<P>::betterThan(alpha, cur_val));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
+
+  const Position my_king = state.state().getKingPosition<P>();
+  const Position op_king = state.state().getKingPosition<PlayerTraits<P>::opponent>();
+  
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
-    // eval_t new_ev = ev;
-#if 0
-    // TODO: futility pruning
-    ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
-    if (! EvalTraits<P>::notLessThan(new_ev.value(), cur_val))
-      continue;
-#endif
     const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
-    int result = ev.value() + see*16*EvalTraits<P>::delta;
-#if 0
-    typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
-    helper_t helper(result, this, alpha, beta, new_ev, *p);
-    // 表を使わないのでcast
-    state.doUndoMoveLight<P,helper_t>(*p, helper);
-#endif
+    int result;
+    if (see > 0 && importantMove(state.state(), *p, my_king, op_king)) 
+    {
+      eval_t new_ev = ev;
+      // TODO: futility pruning here
+      typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
+      helper_t helper(result, this, alpha, beta, new_ev, *p);
+      // 表を使わないのでcast
+      state.doUndoMoveLight<P,helper_t>(*p, helper);
+    }
+    else 
+    {
+      result = ev.value() + see*eval_t::seeScale()*EvalTraits<P>::delta;
+    }
     // 安い順にsortしたので一直線に読む 王手回避はする
     if (! base_t::isWinValue(alt(P), result))
     {
@@ -1461,6 +1478,10 @@ examineTakeBack2(const MoveVector& moves,
   assert(EvalTraits<P>::betterThan(beta2, threat2.value)); // beta2 > threat2
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
   assert(state.state().getTurn() == P);
+
+  const Position my_king = state.state().getKingPosition<P>();
+  const Position op_king = state.state().getKingPosition<PlayerTraits<P>::opponent>();
+
   int best_value = threat2.value;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -1472,24 +1493,22 @@ examineTakeBack2(const MoveVector& moves,
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), *p, 0);
 #endif
-    // eval_t new_ev = ev;
-#if 0
-    // TODO: futility pruning
-    ApplyMoveOfTurn::doMove(new_ev, state.state(), *p);
-    if ((! EvalTraits<P>::betterThan(new_ev.value(), best_value))
-	&& (! MoveAdaptor<Check<P> >::isMember(state.state(), *p)))
-      continue;
-#endif
-    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
-    int result = ev.value() + see*16*EvalTraits<P>::delta;
-#if 0
-    const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
     int result;
-    typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
-    helper_t helper(result, this, 
-		    threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
-    state.doUndoMoveLight<P,helper_t>(*p, helper);
-#endif
+    const int see = See::see(state.state(), *p, ev.pins(P), ev.pins(alt(P)));
+    if (see > 0 && importantMove(state.state(), *p, my_king, op_king)) 
+    {
+      eval_t new_ev = ev;
+      // TODO: futility pruning here
+      const int beta = EvalTraits<P>::notLessThan(threat1.value, beta2) ? beta2 : beta1;
+      typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
+      helper_t helper(result, this, 
+		      threat2.value+EvalTraits<P>::delta, beta, new_ev, *p);
+      state.doUndoMoveLight<P,helper_t>(*p, helper);
+    }
+    else
+    {
+      result = ev.value() + see*eval_t::seeScale()*EvalTraits<P>::delta;
+    }
     // first_normal_move_only:安い順にsortしたので一直線に読む (王手回避はする)
     if (base_t::isWinValue(alt(P), result))
       continue;

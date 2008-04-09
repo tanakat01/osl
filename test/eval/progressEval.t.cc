@@ -18,6 +18,7 @@ class ProgressEvalTest : public CppUnit::TestFixture
   // 
   CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST(testPinBonus);
+  CPPUNIT_TEST(testSeeScale);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
@@ -26,6 +27,7 @@ public:
   void testConsistentExpect();
   void testInitial();
   void testPinBonus();
+  void testSeeScale();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEvalTest);
@@ -143,6 +145,11 @@ void ProgressEvalTest::testPinBonus()
 		       state.getPieceAt(Position(3, 2))) / 4),
       bonus);
   }
+}
+
+void ProgressEvalTest::testSeeScale()
+{
+  CPPUNIT_ASSERT_EQUAL(16, ProgressEval::seeScale());
 }
 
 /* ------------------------------------------------------------------------- */
