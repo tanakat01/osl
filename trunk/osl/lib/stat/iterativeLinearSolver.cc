@@ -286,7 +286,7 @@ BiCGSTAB(const Matrix &A, Vector &x, const Vector &b,
          const Preconditioner &M, int &max_iter, Real &tol, bool verbose)
 {
   Real resid;
-  double rho_1, rho_2 = 0.0, alpha, beta, omega;
+  double rho_1, rho_2 = 0.0, alpha = 0, beta, omega;
   Vector p(b.size()), phat(b.size()), s(b.size()), shat(b.size()), t(b.size()), v(b.size());
 
   Real normb = norm(b);
