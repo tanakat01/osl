@@ -597,6 +597,16 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
   return newState;
 }
 
+const osl::state::SimpleState osl::state::SimpleState::rotate180() const
+{
+  SimpleState ret;
+  for (int i=0; i<40; ++i) {
+    const Piece p = getPieceOf(i);
+    ret.setPiece(alt(p.owner()), p.position().rotate180Safe(), p.ptype());
+  }
+  ret.setTurn(alt(getTurn()));
+  return ret;
+}
 
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {

@@ -596,6 +596,7 @@ namespace osl
        * from からto に ptypeの持駒を一枚渡した局面を作る.
        */
       const SimpleState emulateHandPiece(Player from, Player to, Ptype ptype) const;
+      const SimpleState rotate180() const;
     };  
   } // namespace state
   using state::SimpleState;

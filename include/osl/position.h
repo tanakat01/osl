@@ -118,6 +118,12 @@ namespace osl
     {
       return positionForBlack<WHITE>();
     }
+    const Position rotate180Safe() const 
+    {
+      if (isPieceStand())
+	return *this;
+      return positionForBlack<WHITE>();
+    }
 
     static const Position onBoardMax(){ return Position(9,9); }
     static const Position onBoardMin(){ return Position(1,1); }
