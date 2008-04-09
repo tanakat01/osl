@@ -1425,8 +1425,8 @@ examineTakeBack(const MoveVector& moves,
   assert(EvalTraits<P>::betterThan(alpha, cur_val));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
 
-  const Position my_king = state.state().getKingPosition<P>();
-  const Position op_king = state.state().getKingPosition<PlayerTraits<P>::opponent>();
+  const Position my_king = state.state().template getKingPosition<P>();
+  const Position op_king = state.state().template getKingPosition<PlayerTraits<P>::opponent>();
   
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -1479,8 +1479,8 @@ examineTakeBack2(const MoveVector& moves,
   assert(EvalTraits<P>::notLessThan(beta1, beta2)); // beta1 >= beta2
   assert(state.state().getTurn() == P);
 
-  const Position my_king = state.state().getKingPosition<P>();
-  const Position op_king = state.state().getKingPosition<PlayerTraits<P>::opponent>();
+  const Position my_king = state.state().template getKingPosition<P>();
+  const Position op_king = state.state().template getKingPosition<PlayerTraits<P>::opponent>();
 
   int best_value = threat2.value;
   for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
