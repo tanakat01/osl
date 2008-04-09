@@ -10,16 +10,12 @@
 #include "osl/apply_move/doUndoMoveLock.tcc"
 #include "osl/state/pawnMaskState.tcc"
 #include "osl/oslConfig.h"
+#include "osl/stl/hash_map.h"
 
 #include <boost/scoped_array.hpp>
 #include <fstream>
 #include <iostream>
 #include <map>
-#if __GNUG__ >= 3
-#  include <ext/hash_map>
-#else
-#  include <hash_map>
-#endif
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>

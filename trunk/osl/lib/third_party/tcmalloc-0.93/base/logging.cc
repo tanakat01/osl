@@ -31,6 +31,8 @@
 // This file just provides storage for FLAGS_verbose.
 
 #include "base/commandlineflags.h"
+#include <cstdlib>
+#include <cstring>
 
 DEFINE_int32(verbose, EnvToInt("PERFTOOLS_VERBOSE", 0),
              "Set to numbers >0 for more verbose output, or <0 for less.  "

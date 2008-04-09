@@ -100,13 +100,13 @@ namespace osl
   {
     template <typename T> struct hash;
     template <>
-    struct hash<hash::HashKey>{
+    struct hash<osl::hash::HashKey>{
       unsigned long operator()(const HashKey& h) const{
 	return h.getSignature();
       }
     };
     template<>
-    struct hash<hash::SignatureKey>
+    struct hash<osl::hash::SignatureKey>
     {
       unsigned long operator()(const SignatureKey& h) const
       {

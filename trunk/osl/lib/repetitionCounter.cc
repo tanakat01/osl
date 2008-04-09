@@ -270,10 +270,13 @@ isConsistent() const
   return true;
 }
 
-bool osl::operator==(const RepetitionCounter& l, const RepetitionCounter& r)
+bool osl::RepetitionCounter::maybeEqual(const RepetitionCounter& l, const RepetitionCounter& r)
 {
+#if ! (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
+  // oops
   if (*l.table != *r.table)
     return false;
+#endif
   if (l.continuous_check[0] != r.continuous_check[0])
     return false;
   if (l.continuous_check[1] != r.continuous_check[1])

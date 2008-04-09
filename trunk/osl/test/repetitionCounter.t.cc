@@ -302,7 +302,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     const HashKey new_key = state.getHash().newHashWithMove(move);
     counter.pop();
     counter.push(state, move);
-    CPPUNIT_ASSERT(copy == counter);
+    CPPUNIT_ASSERT(RepetitionCounter::maybeEqual(copy,counter));
     ApplyMoveOfTurn::doMove(state, move);
     states.push_back(state);
     const int repeated = counter.countRepetition(key);

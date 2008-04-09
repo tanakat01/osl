@@ -13,7 +13,7 @@ namespace osl
   {
     struct CategoryTraits
     {
-      static const size_t maxProb() { return 2000; }
+      static size_t maxProb() { return 2000; }
     };
     
     

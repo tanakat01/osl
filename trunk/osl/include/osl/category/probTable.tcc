@@ -11,6 +11,7 @@
 #include <iostream>
 #include <stdexcept>
 #include <cstdio>
+#include <cstring>
 
 template <int IndexMax>
 osl::category::ProbTable<IndexMax>::

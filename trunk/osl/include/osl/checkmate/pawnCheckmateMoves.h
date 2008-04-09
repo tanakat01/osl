@@ -36,7 +36,7 @@ namespace osl
       static bool hasParingNoPromote(bool isPromote, Ptype ptype)
       {
 	return isPromote
-	  && (ptype == PPAWN) || (ptype == PROOK) || (ptype == PBISHOP);
+	  && ((ptype == PPAWN) || (ptype == PROOK) || (ptype == PBISHOP));
       }
       /**
        * m を不成にした指手は打歩詰の時以外は試さなくて良い.
