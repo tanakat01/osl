@@ -33,7 +33,7 @@ namespace osl
       }
     };
 #else
-    template<class Key, class Value, class HashFun=hash<Key>,
+    template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key> >
     struct hash_map
       : public __gnu_cxx::hash_map<Key, Value, HashFun, EqualKey,

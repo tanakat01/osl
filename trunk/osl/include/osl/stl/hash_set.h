@@ -28,7 +28,7 @@ namespace osl
       }
     };
 #else
-    template<class Value, class HashFun=hash<Value>,
+    template<class Value, class HashFun=__gnu_cxx::hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
       : public __gnu_cxx::hash_set<Value, HashFun, Equal, pool_allocator<Value> >
