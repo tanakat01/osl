@@ -66,8 +66,9 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
   {
     const Position target(king.x(), min_y + dy);
     const int effect = attackEffect3(state, Attack, target);
-    sum_effect += effect *
-      Effect5x3_Table.getAttackEffect(Attack, king, 0, dy);
+    if (effect > 0)
+      sum_effect += effect *
+	Effect5x3_Table.getAttackEffect(Attack, king, 0, dy);
   }
   for (int x = king.x() - 1; x >= min_x; --x)
   {
@@ -76,10 +77,12 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
     {
       const Position target(x, min_y + dy);
       const int effect = attackEffect3(state, Attack, target);
-      sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(Attack, king, king.x() - x, dy);
       if (effect > 0)
+      {
+	sum_effect += effect *
+	  Effect5x3_Table.getAttackEffect(Attack, king, king.x() - x, dy);
 	y_count++;
+      }
     }
     if (y_count == 3)
     {
@@ -97,10 +100,12 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
     {
       const Position target(x, min_y + dy);
       const int effect = attackEffect3(state, Attack, target); 
-      sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(Attack, king, x - king.x(), dy);
       if (effect > 0)
+      {
+	sum_effect += effect *
+	  Effect5x3_Table.getAttackEffect(Attack, king, x - king.x(), dy);
 	y_count++;
+      }
     }
     if (y_count == 3)
     {
