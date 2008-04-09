@@ -11,7 +11,7 @@ namespace osl
   namespace container
   {
     template <class T>
-    struct PointerSet : public stl::hash_set<const T*>
+    struct PointerSet : public stl::hash_set<const T*, osl::stl::hash<T*> >
     {
     };
   } // namespace container
