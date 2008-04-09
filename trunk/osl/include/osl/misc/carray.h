@@ -6,6 +6,7 @@
 #include <cassert>
 #include <algorithm>
 #include <iterator>
+#include <boost/type_traits.hpp>
 namespace osl
 {
   namespace misc
@@ -103,12 +104,13 @@ namespace osl
   public:
     /** {} による初期化を許すために public にしておく */
     T elements[Capacity];
+    typedef typename boost::remove_cv<T>::type T_simple;
   public:
     typedef CArrayIterator<T> iterator;
     iterator begin() { return &elements[0]; }
     iterator end() { return &elements[Capacity]; }
 
-    void fill(T value=T())
+    void fill(T_simple value=T_simple())
     {
       std::fill(begin(), end(), value);
     }
