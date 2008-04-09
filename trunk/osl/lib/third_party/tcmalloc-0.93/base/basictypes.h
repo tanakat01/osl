@@ -223,8 +223,11 @@ struct CompileAssert {
 #elif defined(HAVE___ATTRIBUTE__) && defined(__MACH__)
 # define ATTRIBUTE_SECTION(name) __attribute__ ((section ("__DATA, " #name)))
 
+extern "C" {
 #include <mach-o/getsect.h>
 #include <mach-o/dyld.h>
+}
+
 class AssignAttributeStartEnd {
  public:
   AssignAttributeStartEnd(const char* name, char** pstart, char** pend) {
