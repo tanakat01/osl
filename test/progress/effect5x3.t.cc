@@ -18,11 +18,13 @@ class ProgressEffect5x3Test : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(ProgressEffect5x3Test);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testMakeProgress);
+  CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testConsistentUpdate();
   void testMakeProgress();
+  void testSymmetry();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
@@ -94,6 +96,49 @@ void ProgressEffect5x3Test::testMakeProgress()
       int b1=slowMakeProgressArea(WHITE,state,bk)+
 	osl::progress::Effect5x3::makeProgressStand(WHITE,state);
       CPPUNIT_ASSERT_EQUAL(b0,b1);
+    }
+  }
+}
+
+void ProgressEffect5x3Test::testSymmetry()
+{
+  using namespace osl;
+
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = OslConfig::testCsaFile(file_name);
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    NumEffectState state(rec.getInitialState());
+    progress::Effect5x3 progress(state);
+    for (unsigned int i=0; i<moves.size(); i++){
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+      progress.update(state, m);
+
+      NumEffectState state_r(state.rotate180());
+      progress::Effect5x3 progress_r(state_r);
+      CPPUNIT_ASSERT_EQUAL(progress.progress16(BLACK).value(), progress_r.progress16(WHITE).value());
+      CPPUNIT_ASSERT_EQUAL(progress.progress16(WHITE).value(), progress_r.progress16(BLACK).value());
+      if (progress.progress16bonus(BLACK).value() != progress_r.progress16bonus(WHITE).value()
+	  || progress.progress16bonus(WHITE).value() != progress_r.progress16bonus(BLACK).value()) 
+      {
+	std::cerr << "unsymmetry found\n" << state
+		  << progress.progress16bonus(BLACK).value() << " != " << progress_r.progress16bonus(WHITE).value()
+		  << " || "
+		  << progress.progress16bonus(WHITE).value() << " != " << progress_r.progress16bonus(BLACK).value()
+		  << "\n";
+      }
+      CPPUNIT_ASSERT_EQUAL(progress.progress16bonus(BLACK).value(), progress_r.progress16bonus(WHITE).value());
+      CPPUNIT_ASSERT_EQUAL(progress.progress16bonus(WHITE).value(), progress_r.progress16bonus(BLACK).value());
     }
   }
 }
