@@ -22,11 +22,13 @@ class SimpleStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testEmulateCapture);
   CPPUNIT_TEST(testEmulateHandPiece);
   CPPUNIT_TEST(testHasEffectFromTo);
+  CPPUNIT_TEST(testRotate180);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testEmulateCapture();
   void testEmulateHandPiece();
   void testHasEffectFromTo();
+  void testRotate180();
 };
 
 
@@ -172,6 +174,40 @@ void SimpleStateTest::testEmulateHandPiece()
     CPPUNIT_ASSERT_EQUAL(state1,state2);
   }
 }
+
+void SimpleStateTest::testRotate180()
+{
+  {
+    SimpleState state(CsaString(
+			"P1-KY * +UM *  *  *  * -KE-KY\n"
+			"P2 *  *  *  *  *  *  * -OU * \n"
+			"P3 *  *  *  *  * -HI * -FU-FU\n"
+			"P4-FU * -FU * -FU-KI-FU-GI * \n"
+			"P5 *  *  *  *  *  *  *  * +FU\n"
+			"P6+FU+FU+FU+KI+FU * +FU *  * \n"
+			"P7 * +KI * +FU *  * -UM *  * \n"
+			"P8 * +OU * +GI *  * -NG *  * \n"
+			"P9+KY+KE *  *  *  *  *  * -RY\n"
+			"P+00KI00GI00KY00FU\n"
+			"P-00KE00KE00FU00FU00FU00FU\n"
+			"+\n").getInitialState());
+    SimpleState state2(CsaString(
+			 "P1+RY *  *  *  *  *  * -KE-KY\n"
+			 "P2 *  * +NG *  * -GI * -OU * \n"
+			 "P3 *  * +UM *  * -FU * -KI * \n"
+			 "P4 *  * -FU * -FU-KI-FU-FU-FU\n"
+			 "P5-FU *  *  *  *  *  *  *  * \n"
+			 "P6 * +GI+FU+KI+FU * +FU * +FU\n"
+			 "P7+FU+FU * +HI *  *  *  *  * \n"
+			 "P8 * +OU *  *  *  *  *  *  * \n"
+			 "P9+KY+KE *  *  *  * -UM * +KY\n"
+			 "P+00KE00KE00FU00FU00FU00FU\n"
+			 "P-00KI00GI00KY00FU\n"
+			 "-\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(state2, state.rotate180());
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
