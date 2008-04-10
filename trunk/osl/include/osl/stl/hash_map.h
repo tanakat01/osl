@@ -31,7 +31,12 @@ namespace osl
       hash_map(size_t s) : base_t(s)
       {
       }
+      ~hash_map();
     };
+    template<class Key, class Value, class HashFun, class EqualKey>
+    hash_map<Key,Value,HashFun,EqualKey>::~hash_map()
+    {
+    }
 #else
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key> >

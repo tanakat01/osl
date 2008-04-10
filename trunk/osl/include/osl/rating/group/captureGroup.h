@@ -23,13 +23,24 @@ namespace osl
       {
 	const int progress8 = env.progress.value()/2;
 	const int see = Capture::see(state, move, env);
+	size_t index;
+	if (see > 50)
+	  index = std::min(12, 7 + (see - 51) / 200);
+	else if (see < -50)
+	  index = std::max(0, (see + 1250) / 200);
+	else
+	  index = 6;
+#ifndef NDEBUG
 	for (size_t i=0; i<see_range.size()-1; ++i) {
 	  if (see < see_range[i+1]) {
+	    assert(i == index);
 	    return i*8+progress8;
 	  }
 	}
 	assert(0);
 	abort();
+#endif
+	return index*8+progress8;
       }
       bool effectiveInCheck() const { return true; }
     };

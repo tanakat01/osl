@@ -24,9 +24,8 @@ namespace osl
     {
     public:
       Color() : name(""), valid(false) {}
-      Color(const std::string& value, const std::string& name, const bool valid=true)
-        : value(value), name(name), valid(valid) {}
-      ~Color() {}
+      Color(const std::string& value, const std::string& name, const bool valid=true);
+      ~Color();
     private:
       std::string value;    
       std::string name;

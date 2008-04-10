@@ -66,6 +66,11 @@ namespace
 }
 
 osl::checkmate::
+ProofNumberTable::Table::Table()
+{
+}
+
+osl::checkmate::
 ProofNumberTable::ProofNumberTable()
   : table(new Table())
 {

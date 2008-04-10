@@ -49,6 +49,8 @@ namespace osl
 	CArray2d<uint8_t,0x100u,0x100u> promote_liberty;
 	/** それ以外の移動liberty: [liberty][move_mask] */
 	CArray2d<uint8_t,0x100u,0x100u> other_move_liberty;
+
+	Table();
       };
       boost::scoped_ptr<Table> table;
     public:

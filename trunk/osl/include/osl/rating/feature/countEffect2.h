@@ -42,8 +42,14 @@ namespace osl
       static std::string name(int attack, int defense);
       static int index(const NumEffectState& state, Position position, const RatingEnv& env) 
       {
-	std::pair<int,int> ad = count(state, position, env);
-	return ad.first*(Max+1)+ad.second;
+	if (! position.isOnBoard())
+	  return 0;
+	if (env.counteffect2_cache[position.index()] < 0) 
+	{
+	  std::pair<int,int> ad = count(state, position, env);
+	  env.counteffect2_cache[position.index()] = ad.first*(Max+1)+ad.second;
+	}
+	return env.counteffect2_cache[position.index()];
       }
     };
   }

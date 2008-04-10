@@ -60,6 +60,14 @@ Color::colorFor(const std::string& str)
   return osl::record::Color::NONE;
 }
 
+osl::record::Color::Color(const std::string& value, const std::string& name, const bool valid)
+  : value(value), name(name), valid(valid) 
+{
+}
+osl::record::Color::~Color()
+{
+}
+
 osl::record::Characters::~Characters()
 {
 }
