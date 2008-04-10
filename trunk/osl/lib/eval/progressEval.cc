@@ -17,7 +17,7 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
-  calculateAttackEscapeBonus(state, effect_bonus, escape_bonus);
+  calculateAttackBonus(state, effect_bonus);
   effect_bonus += calculateKnightCheck(state);
   assert(initialized());
 }
@@ -100,7 +100,7 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
-  calculateAttackEscapeBonus(new_state, effect_bonus, escape_bonus);
+  calculateAttackBonus(new_state, effect_bonus);
   effect_bonus += calculateKnightCheck(new_state);
   invalidateCache();
 }
@@ -157,28 +157,24 @@ ProgressEval::calculateAttackRooks(const NumEffectState& state)
 }
 
 void osl::eval::
-ProgressEval::calculateAttackEscapeBonus(const NumEffectState& state,
-					 int& bonus,
-					 CArray<int, 2> &escape_bonus)
+ProgressEval::calculateAttackBonus(const NumEffectState& state,
+				   int& bonus)
 {
   int black_bonus, white_bonus;
-  calculateAttackEscapeBonusEach<BLACK>(state, black_bonus,
-					escape_bonus[playerToIndex(BLACK)]);
-  calculateAttackEscapeBonusEach<WHITE>(state, white_bonus,
-					escape_bonus[playerToIndex(WHITE)]);
+  calculateAttackBonusEach<BLACK>(state, black_bonus);
+  calculateAttackBonusEach<WHITE>(state, white_bonus);
   bonus = black_bonus + white_bonus;
 }
 
 // P is attacking player
 template <osl::Player P>
 void osl::eval::
-ProgressEval::calculateAttackEscapeBonusEach(const NumEffectState& state,
-					     int& bonus, int &escape_bonus)
+ProgressEval::calculateAttackBonusEach(const NumEffectState& state,
+				       int& bonus)
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
 
   int result = 0;
-  int escape = 0;
   for (int y = std::max(king.y() - 1, 1); y <= std::min(king.y() + 1, 9); ++y)
   {
     for (int x = std::max(king.x() - 1, 1);
@@ -201,29 +197,17 @@ ProgressEval::calculateAttackEscapeBonusEach(const NumEffectState& state,
 	else
 	  result += PtypeEvalTraits<PAWN>::val * 2 * 16;
       }
-      if (p.isEmpty() && !state.hasEffectBy(PlayerTraits<P>::opponent, target))
-      {
-	if ((P == BLACK && y == king.y() + 1) ||
-	    (P == WHITE && y == king.y() - 1))
-	  escape += PtypeEvalTraits<PAWN>::val * 2;
-	else if (y == king.y())
-	  escape += PtypeEvalTraits<PAWN>::val;
-	else
-	  escape += PtypeEvalTraits<PAWN>::val / 4;
-      }
     }
   }
   if (result > 0 && state.countPiecesOnStand(P, GOLD) > 0)
     result += PtypeEvalTraits<PAWN>::val * 16;
   if (P == BLACK)
   {
-    bonus = result;
-    escape_bonus = -bonus;
+    bonus = result + result * current_progress.progress16(BLACK).value() / 16;
   }
   else
   {
-    bonus = -result;
-    escape_bonus = bonus;
+    bonus = -result - result * current_progress.progress16(WHITE).value() / 16;
   }
 }
 
@@ -293,8 +277,7 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0, 0, 0,
-			  0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0, 0, 0);
   }
 }
 
