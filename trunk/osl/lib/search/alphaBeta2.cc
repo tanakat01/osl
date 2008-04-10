@@ -680,7 +680,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     const bool prefer_split = shared && curLimit() >= shared->split_min_limit
       && (curLimit() >= 600
 	  // || (curLimit() >= 400 && curDepth() < 2)
-	  || (first_move_node >= 60000));
+	  || (first_move_node >= 30000));
     try {
       if (prefer_split && shared->smp_idle > last_smp_idle) {
 	last_smp_idle = shared->smp_idle;
@@ -1258,6 +1258,18 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 {
   for (;i<moves.size(); ++i) {
     testStop();
+
+#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
+    if (shared && i > 8
+	&& moves.size() > i+1 && shared->smp_idle) {
+      try {
+	examineMovesRootPar<P>(moves, i, window, best_move, best_value);
+	break;
+      } catch (SplitFailed&) {
+      }
+    }
+#endif
+
     const MoveLogProb& m = moves[i];
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
@@ -1661,16 +1673,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       }
     }
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
-      // others
-      bool done = false;
-#if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
-      if (shared) {
-	examineMovesRootPar<P>(moves, i, window, best_move, best_value);
-	done = true;
-      }
-#endif
-      if (! done)
-	examineMovesRoot<P>(moves, i, window, best_move, best_value);
+      examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
   } catch (misc::NoMoreTime&) {
     if (best_move.validMove()
