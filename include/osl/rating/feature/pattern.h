@@ -30,18 +30,22 @@ namespace osl
 	  direction(d), direction2(d2), self(s), target(t), same(ss)
       {
       }
-      static Position nextPosition(Move move, const NumEffectState& state, Direction direction, Direction direction2)
+      static Position nextPosition(Player player, Position start, Direction direction, Direction direction2)
       {
-	const Position p = Board_Table.nextPosition(move.player(), move.to(), direction);
-	if (direction2 == INVALID || state.getPieceAt(p).isEdge())
+	const Position p = Board_Table.nextPosition(player, start, direction);
+	if (direction2 == INVALID || ! p.isOnBoard())
 	  return p;
-	return Board_Table.nextPosition(move.player(), p, direction2);
+	return Board_Table.nextPosition(player, p, direction2);
+      }
+      static Position nextPosition(Move move, Direction direction, Direction direction2)
+      {
+	return nextPosition(move.player(), move.to(), direction, direction2);
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != self)
 	  return false;
-	const Position position = nextPosition(move, state, direction, direction2);
+	const Position position = nextPosition(move, direction, direction2);
 	const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
 	if (p.ptype() != target)
 	  return false;

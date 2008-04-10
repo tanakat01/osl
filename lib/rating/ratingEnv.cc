@@ -25,6 +25,8 @@ RatingEnv::make(const NumEffectState& state,
   this->op_pin = op_pin;
   this->progress = progress;
   attack_count_for_turn = DefenseKing8::count(state);
+  counteffect2_cache.fill(-1);
+  pattern_cache.fill(-1);
 }
 
 void osl::rating::

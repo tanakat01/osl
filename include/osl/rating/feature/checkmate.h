@@ -17,7 +17,7 @@ namespace osl
       CheckmateIfCapture() : Feature("CC") {}
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	return checkmate::CheckmateIfCapture::effectiveAttack
+	return state.hasEffectBy(alt(move.player()), move.to()) && checkmate::CheckmateIfCapture::effectiveAttack
 	  (const_cast<NumEffectState&>(state), move, 0); // XXX: evil cast
       }
     };

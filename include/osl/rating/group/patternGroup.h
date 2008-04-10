@@ -14,6 +14,7 @@ namespace osl
     {
       static std::string name(Direction direction, Direction direction2);
       Direction direction, direction2;
+      CArray2d<unsigned char, 2, Position::SIZE> target_table;
       explicit PatternGroup(Direction d, Direction d2 = Pattern::INVALID);
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const

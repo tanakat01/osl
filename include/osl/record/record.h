@@ -126,6 +126,8 @@ namespace osl
     public:
       RecordVisitor():rec(NULL),state(NULL),lastMoveIndex(0),nodeIndex(0){}
       RecordVisitor(Record& r);
+      ~RecordVisitor();
+
       SimpleState *getState() const{ return state; }
       void setState(SimpleState *s){ state=s;}
       Record *getRecord() { return rec; }

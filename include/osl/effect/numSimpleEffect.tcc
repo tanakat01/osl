@@ -182,6 +182,12 @@ NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st)
 }
 
 template<class State>
+osl::effect::
+NumSimpleEffect<State>::~NumSimpleEffect() 
+{
+}
+
+template<class State>
 void osl::effect::NumSimpleEffect<State>::
 doSimpleMove(Position from, Position to, int promoteMask)
 {

@@ -18,16 +18,30 @@ osl::rating::PatternGroup::PatternGroup(Direction d, Direction d2)
       }
     }
   }
+  target_table.fill(0);
+  for (int x=1; x<=9; ++x) {
+    for (int y=1; y<=9; ++y) {
+      const Position src(x,y);
+      const Position target_b = Pattern::nextPosition(BLACK, src, direction, direction2);
+      const Position target_w = Pattern::nextPosition(WHITE, src, direction, direction2);
+      target_table[playerToIndex(BLACK)][src.index()] = target_b.uintValue();
+      target_table[playerToIndex(WHITE)][src.index()] = target_w.uintValue();
+    }
+  }
 }
 
 int osl::rating::PatternGroup::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
 {
   const Ptype self = move.ptype();
-  const Position position = Pattern::nextPosition(move, state, direction, direction2);
+  const Position position
+    = Position::makeDirect(target_table[playerToIndex(move.player())][move.to().index()]);
+  assert(position == Pattern::nextPosition(move, direction, direction2));
   const Piece p = (position == move.from()) ? Piece::EMPTY() : state.getPieceAt(position);
   const Ptype target = p.ptype();
-  const int base = CountEffect2::index(state, position, env) 
-    * (PTYPE_MAX+1-PTYPE_PIECE_MIN) * ((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +2);
+  if (env.pattern_cache[position.index()] < 0)
+    env.pattern_cache[position.index()] = CountEffect2::index(state, position, env) 
+      * (PTYPE_MAX+1-PTYPE_PIECE_MIN) * ((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +2);
+  const int base = env.pattern_cache[position.index()];
 
   int index = base + (self - PTYPE_PIECE_MIN)*((PTYPE_MAX+1 - PTYPE_PIECE_MIN)*2 +2);
   if (!isPiece(target)) {

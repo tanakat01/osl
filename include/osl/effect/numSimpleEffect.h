@@ -247,6 +247,8 @@ namespace osl
       }
 
       explicit NumSimpleEffect(const state::SimpleState& st);
+      ~NumSimpleEffect();
+      
       NumBitmapEffect getEffect(Position pos) const
       {
 	return effects.getEffect(pos);

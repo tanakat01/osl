@@ -15,13 +15,20 @@ namespace osl
     {
       typedef std::vector<T,pool_allocator<T> > base_t;
       vector() {}
-      explicit vector(size_t s) : base_t(s)
-      {
-      }
+      explicit vector(size_t s);
       vector(size_t s, const T& val) : base_t(s,val)
       {
       }
+      ~vector();
     };
+    template <class T>
+    vector<T>::~vector()
+    {
+    }
+    template <class T>
+    vector<T>::vector(size_t s) : base_t(s)
+    {
+    }
   } // namespace stl
   using stl::vector;
 } // namespace stl

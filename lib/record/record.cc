@@ -220,6 +220,11 @@ Record::getMoves(vector<Move>& moves, vector<int>& times) const
   getMoves(moves, times, dummy_comments, dummy_info);
 }
 
+osl::record::
+RecordVisitor::~RecordVisitor()
+{
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
