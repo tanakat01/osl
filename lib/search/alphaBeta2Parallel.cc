@@ -64,7 +64,7 @@ osl::search::AlphaBeta2Parallel::
 AlphaBeta2Parallel(AlphaBeta2Tree *m) 
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
-    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(4),
+    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(6),
     split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc()), started(false)
 {
 #if DEBUG_SMP > 0
@@ -563,11 +563,6 @@ void osl::search::AlphaBeta2Tree::
 examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
 		    MoveLogProb& best_move, int& best_value)
 {
-  if (moves.size() - start <= 1 || shared->smp_idle == 0) {
-    examineMovesRoot<P>(moves, start, window, best_move, best_value);
-    return;
-  }
-
   const int id = shared->treeId(this);
 #if DEBUG_SMP > 3
   {
@@ -587,8 +582,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   info->best_move = best_move;
   if (! shared->split(this, id, info->thread_id)) {
     shared->cancelled_splits.inc();
-    examineMovesRoot<P>(moves, start, window, best_move, best_value);
-    return;
+    throw SplitFailed();
   }
   testStop();
   LightMutex::scoped_lock lk(info->lock);

@@ -14,7 +14,7 @@
 #include <boost/ptr_container/ptr_vector.hpp>
 
 #define SPLIT_STAT
-#define OSL_SMP_NO_SPLIT_ROOT
+// #define OSL_SMP_NO_SPLIT_ROOT
 
 namespace osl
 {
