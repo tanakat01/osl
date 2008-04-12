@@ -204,6 +204,22 @@ cheapestPtype(Player P, const NumEffectState& state, Position effect_target)
       return PAWN;
     return PPAWN;
   }
+#ifndef CHEAPEST_PTYPE_STRICT
+  mask_t m = pieces.getMask(PtypeFuns<LANCE>::indexNum) & mask_t::makeDirect(PtypeFuns<LANCE>::indexMask);
+  if (m.any()) {
+    int num=m.takeOneBit()+(PtypeFuns<LANCE>::indexNum<<5);
+    return state.getPieceOf(num).ptype();
+  }
+  m = pieces.getMask(0);
+#  if OSL_WORDSIZE == 64
+  return state.getPieceOf(m.takeOneBit()).ptype();
+#  else
+  if (m.any())
+    return state.getPieceOf(m.takeOneBit()).ptype();
+  m = pieces.getMask(1);
+  return state.getPieceOf(m.takeOneBit()+32).ptype();
+#  endif
+#else
   mask_t m = pieces.getMask(PtypeFuns<LANCE>::indexNum) & mask_t::makeDirect(PtypeFuns<LANCE>::indexMask);
   while (m.any()) {
     int num=m.takeOneBit()+(PtypeFuns<LANCE>::indexNum<<5);
@@ -248,6 +264,7 @@ cheapestPtype(Player P, const NumEffectState& state, Position effect_target)
       result = PROOK;
   }
   return result;
+#endif
 }
 
 // ;;; Local Variables:

@@ -43,10 +43,10 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros;
+  unsigned int non_zeros, instance_id;
   while (true)
   {
-    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
+    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
     addProduct(non_zeros, &indices[0], &values[0], x, out);
     if (! go_next)
       break;
@@ -69,11 +69,10 @@ SparseRegressionMultiplier::prodDiag(const double *d, const double *x, double *o
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros;
-  size_t i = 0;
-  for (;true;++i) {
-    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
-    addProductDiag(non_zeros, &indices[0], &values[0], d[i], x, out);
+  unsigned int non_zeros, instance_id;
+  while (true) {
+    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+    addProductDiag(non_zeros, &indices[0], &values[0], d[instance_id], x, out);
     if (! go_next)
       break;
   }
@@ -85,15 +84,15 @@ SparseRegressionMultiplier::prodRaw(const double *x, double *out) const
   newIteration();		// umm
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros;
-  for (size_t i=0; true; ++i) {
-    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
-    out[i] = 0.0;
+  unsigned int non_zeros, instance_id;
+  while (true) {
+    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+    out[instance_id] = 0.0;
     for (unsigned int ip=0; ip<non_zeros; ++ip) {
       const unsigned int p = indices[ip];
       assert(p < m_dimA);
       const double vp = values[ip];
-      out[i] += x[p]*vp;
+      out[instance_id] += x[p]*vp;
     }
     if (! go_next)
       break;
@@ -101,7 +100,7 @@ SparseRegressionMultiplier::prodRaw(const double *x, double *out) const
 }
 
 unsigned int osl::stat::SparseRegressionMultiplier::
-computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
+computeXtY(const double *y, double *xty, double *diag_inv) const
 {
   boost::scoped_array<unsigned int> indices(new unsigned int[dim()]);
   boost::scoped_array<double> values(new double[dim()]);
@@ -109,12 +108,10 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
   std::fill(&xty[0], &xty[dim()], 0.0);
   std::fill(&diag_inv[0], &diag_inv[dim()], m_lambda);
 
-  unsigned int instance_id=0;
-  unsigned int non_zeros;
+  unsigned int instance_id, non_zeros;
   while (true)
   {
-    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
-    const double cur_y = y.read();
+    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
     for (unsigned int ip=0; ip<non_zeros; ++ip)
     {
       const unsigned int p = indices[ip];
@@ -124,10 +121,9 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 	std::cerr << p << " >= " << dim() << "\n";
 #endif
       assert(p < dim());
-      xty[p] += vp * cur_y;
+      xty[p] += vp * y[instance_id];
       diag_inv[p] += vp*vp;
     }
-    ++instance_id;
     if (! go_next)
       break;
   }
@@ -139,7 +135,7 @@ computeXtY(DoubleReader& y, double *xty, double *diag_inv) const
 }
 
 unsigned int osl::stat::SparseRegressionMultiplier::
-computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_inv) const
+computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_inv) const
 {
   boost::scoped_array<unsigned int> indices(new unsigned int[dim()]);
   boost::scoped_array<double> values(new double[dim()]);
@@ -147,12 +143,9 @@ computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_
   std::fill(&xty[0], &xty[dim()], 0.0);
   std::fill(&diag_inv[0], &diag_inv[dim()], m_lambda);
 
-  unsigned int instance_id=0;
-  unsigned int non_zeros;
-  size_t i=0;
-  for (;true;++i) {
-    const bool go_next = getVectorX(non_zeros, &indices[0], &values[0]);
-    const double cur_y = y.read();
+  unsigned int instance_id, non_zeros;
+  while (true) {
+    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
     for (unsigned int ip=0; ip<non_zeros; ++ip) {
       const unsigned int p = indices[ip];
       const double vp = values[ip];
@@ -161,10 +154,9 @@ computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_
 	std::cerr << p << " >= " << dim() << "\n";
 #endif
       assert(p < dim());
-      xty[p] += vp * cur_y * weight[i];
-      diag_inv[p] += vp*vp * weight[i];
+      xty[p] += vp * y[instance_id] * weight[instance_id];
+      diag_inv[p] += vp*vp * weight[instance_id];
     }
-    ++instance_id;
     if (! go_next)
       break;
   }
@@ -229,6 +221,35 @@ unsigned int osl::stat::
 SparseRegressionMultiplier::dim() const
 {
   return m_dimA;
+}
+
+/* ------------------------------------------------------------------------- */
+// CREATORS
+osl::stat::
+SparseRegressionMultiplierSeq::SparseRegressionMultiplierSeq(unsigned int dimA,
+							     double lambda,
+							     unsigned int lambda_start)
+  : SparseRegressionMultiplier(dimA, lambda, lambda_start),
+    current_id(0)
+{
+}
+
+osl::stat::
+SparseRegressionMultiplierSeq::~SparseRegressionMultiplierSeq()
+{
+}
+
+bool osl::stat::
+SparseRegressionMultiplierSeq::getVectorXWithID(unsigned int& instance_id,
+						unsigned int& num_elements,
+						unsigned int *non_zero_indices, 
+						double *non_zero_values) const
+{
+  instance_id = current_id++;
+  bool go_next = getVectorX(num_elements, non_zero_indices, non_zero_values);
+  if (! go_next)
+    current_id = 0;
+  return go_next;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -289,6 +289,20 @@ namespace osl
 	  }
 	return false;
       }
+      /**
+       * あるマスにPTYPEの長い利きがあるかどうか.
+       */
+      template <Ptype PTYPE>
+      bool hasEffectLong(Player P, Position to) const {
+	BOOST_STATIC_ASSERT( (PTYPE == LANCE || PTYPE == BISHOP || PTYPE == ROOK) );
+	const PieceMask& onBoardMask=getOnBoardMask(P);
+	mask_t mask1=onBoardMask.getMask(1);
+	mask1 &= mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
+	mask1 <<= 8;
+	// 短い利きを排除
+	mask1&=getEffect(to).getMask(1)& NumSimpleEffectUtil::longEffectMask();
+	return mask1.any();
+      }
       /** 
        * 対象とするマスにあるプレイヤーの利きがあるかどうか.
        * @param player 攻撃側
