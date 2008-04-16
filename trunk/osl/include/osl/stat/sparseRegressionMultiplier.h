@@ -20,11 +20,13 @@ namespace osl
       /** regularization term */
       double m_lambda;
       unsigned int m_lambda_start;
+      int split;
     public:
       // CREATORS
       explicit SparseRegressionMultiplier(unsigned int dimA=0, double lambda=0.0, unsigned int lambda_start=0);
       ~SparseRegressionMultiplier();
       // MANIPULATORS
+      void setSplit(int num_cpus=0) { split = num_cpus; }
     protected:
       void init(unsigned int new_dimA) { m_dimA = new_dimA; }
     public:
@@ -63,6 +65,9 @@ namespace osl
        */
       virtual unsigned int computeXtY(const double *y, double *xty, double *diag_inv) const;
       virtual unsigned int computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_inv) const;
+
+      struct ProdDiag;
+      struct ProdDiagShared;
     };    
 
     struct DoubleReader

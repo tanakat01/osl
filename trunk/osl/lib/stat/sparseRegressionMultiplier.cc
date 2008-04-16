@@ -1,7 +1,11 @@
 /* SparseRegressionMultiplier.cc
  */
 #include "osl/stat/sparseRegressionMultiplier.h"
+#include "osl/stl/vector.h"
 #include <boost/scoped_array.hpp>
+#include <boost/thread/thread.hpp>
+#include <boost/thread/mutex.hpp>
+#include <boost/ptr_container/ptr_vector.hpp>
 #include <algorithm>
 #include <cmath>
 #include <cassert>
@@ -11,7 +15,7 @@ osl::stat::
 SparseRegressionMultiplier::SparseRegressionMultiplier(unsigned int dimA,
 						       double lambda,
 						       unsigned int lambda_start)
-  : m_dimA(dimA), m_lambda(lambda), m_lambda_start(lambda_start)
+  : m_dimA(dimA), m_lambda(lambda), m_lambda_start(lambda_start), split(0)
 {
 }
 
@@ -53,6 +57,43 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
   }
 }
 
+struct osl::stat::SparseRegressionMultiplier::
+ProdDiag
+{
+  const SparseRegressionMultiplier *multiplier;
+  boost::mutex *mutex;
+  volatile int *stop;
+  const double *d, *x;
+  double *out;
+  ProdDiag(const SparseRegressionMultiplier *mult, boost::mutex *m, volatile int *s, 
+	   const double *id, const double *ix, double *o)
+    : multiplier(mult), mutex(m), stop(s), d(id), x(ix), out(o)
+  {
+  }
+  void operator()()
+  {
+    boost::scoped_array<unsigned int> indices(new unsigned int[multiplier->dim()]);
+    boost::scoped_array<double> values(new double[multiplier->dim()]);
+    unsigned int non_zeros, instance_id;
+    int processed = 0;
+    while (true) {
+      bool go_next;
+      {
+	boost::mutex::scoped_lock lk(*mutex);
+	if (*stop)
+	  break;
+	go_next = multiplier->getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+	if (! go_next)
+	  *stop = true;
+      }
+      ++processed;
+      multiplier->addProductDiag(non_zeros, &indices[0], &values[0], d[instance_id], x, out);
+      if (! go_next)
+	break;
+    }
+  }
+};
+
 void osl::stat::
 SparseRegressionMultiplier::prodDiag(const double *d, const double *x, double *out) const
 {
@@ -67,6 +108,26 @@ SparseRegressionMultiplier::prodDiag(const double *d, const double *x, double *o
     std::fill(&out[0], &out[m_dimA], 0.0);
   }
 
+  if (split > 0) 
+  {
+    boost::mutex mutex;
+    volatile int stop = false;
+    boost::ptr_vector<boost::thread> threads;
+    osl::vector<double> work[split];
+    for (int i=0; i<split; ++i) {
+      work[i].resize(m_dimA, 0);
+      threads.push_back(new boost::thread(ProdDiag(this, &mutex, &stop, d, x, &*work[i].begin())));
+    }
+    
+    for (int i=0; i<split; ++i) {
+      threads[i].join();
+      assert(stop);
+      for (size_t j=0; j<m_dimA; ++j)
+	out[j] += work[i][j];
+    }
+    
+    return;
+  }
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
   unsigned int non_zeros, instance_id;
