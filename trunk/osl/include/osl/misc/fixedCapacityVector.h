@@ -66,6 +66,9 @@ namespace osl
     iterator begin() {  return &elements()[0]; }
     iterator end() { return &elements()[0]+index; }
 
+    T& front() { return *begin(); }
+    T& back() { return *(end() - 1); }
+
     void push_back(const T& e)
     {
       assert(index < Capacity);
@@ -116,6 +119,9 @@ namespace osl
     }
     const_iterator begin() const { return &elements()[0]; }
     const_iterator end()   const { return &elements()[0]+index; }
+
+    const T& front() const { return *begin(); }
+    const T& back() const { return *(end() - 1); }
     
     bool isMember(const T& e, const_iterator first, const_iterator last) const
     {
