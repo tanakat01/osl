@@ -4,12 +4,14 @@
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
 
+using namespace osl::mobility;
+
 BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
 		     & (osl::eval::ProgressEval::ROUND_UP-1))
 		    == 0);
-
+template <class Opining>
 osl::eval::
-ProgressEval::ProgressEval(const NumEffectState& state) 
+ProgressEvalGeneral<Opining>::ProgressEvalGeneral(const NumEffectState& state) 
   : opening_eval(state), endgame_eval(state),
     current_progress(state), defense_effect(state),
     minor_piece_bonus(state), cache(INVALID)
@@ -22,8 +24,9 @@ ProgressEval::ProgressEval(const NumEffectState& state)
   assert(initialized());
 }
 
+template <class Opining>
 int osl::eval::
-ProgressEval::calculateMobilityBonus(const NumEffectState& state)
+ProgressEvalGeneral<Opining>::calculateMobilityBonus(const NumEffectState& state)
 {
   int val=0;
   for(int i=PtypeTraits<ROOK>::indexMin;
@@ -87,8 +90,9 @@ ProgressEval::calculateMobilityBonus(const NumEffectState& state)
   return val*128/100;
 }
 
+template <class Opining>
 void osl::eval::
-ProgressEval::update(const NumEffectState& new_state, Move last_move)
+ProgressEvalGeneral<Opining>::update(const NumEffectState& new_state, Move last_move)
 {
   if (last_move.isPass())
     return;
@@ -105,8 +109,9 @@ ProgressEval::update(const NumEffectState& new_state, Move last_move)
   invalidateCache();
 }
 
+template <class Opining>
 int osl::eval::
-ProgressEval::calculatePinBonus(const NumEffectState& state)
+ProgressEvalGeneral<Opining>::calculatePinBonus(const NumEffectState& state)
 {
   int bonus = 0;
   const Piece black_king = state.getKingPiece<BLACK>();
@@ -136,8 +141,9 @@ ProgressEval::calculatePinBonus(const NumEffectState& state)
   return bonus;
 }
 
+template <class Opining>
 int osl::eval::
-ProgressEval::calculateAttackRooks(const NumEffectState& state)
+ProgressEvalGeneral<Opining>::calculateAttackRooks(const NumEffectState& state)
 {
   int rooks = 0;
   for(int i = PtypeTraits<ROOK>::indexMin;
@@ -156,8 +162,9 @@ ProgressEval::calculateAttackRooks(const NumEffectState& state)
   return rooks;
 }
 
+template <class Opining>
 void osl::eval::
-ProgressEval::calculateAttackBonus(const NumEffectState& state,
+ProgressEvalGeneral<Opining>::calculateAttackBonus(const NumEffectState& state,
 				   int& bonus)
 {
   int black_bonus, white_bonus;
@@ -167,9 +174,10 @@ ProgressEval::calculateAttackBonus(const NumEffectState& state,
 }
 
 // P is attacking player
+template <class Opining>
 template <osl::Player P>
 void osl::eval::
-ProgressEval::calculateAttackBonusEach(const NumEffectState& state,
+ProgressEvalGeneral<Opining>::calculateAttackBonusEach(const NumEffectState& state,
 				       int& bonus)
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
@@ -211,17 +219,19 @@ ProgressEval::calculateAttackBonusEach(const NumEffectState& state,
   }
 }
 
+template <class Opining>
 int osl::eval::
-ProgressEval::calculateKnightCheck(const NumEffectState& state)
+ProgressEvalGeneral<Opining>::calculateKnightCheck(const NumEffectState& state)
 {
   return calculateKnightCheckEach<BLACK>(state) +
     calculateKnightCheckEach<WHITE>(state);
 }
 
 // P is attacking player
+template <class Opining>
 template <osl::Player P>
 int osl::eval::
-ProgressEval::calculateKnightCheckEach(const NumEffectState& state)
+ProgressEvalGeneral<Opining>::calculateKnightCheckEach(const NumEffectState& state)
 {
   const int bonus = (P == BLACK ? 1 : -1) *
     (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
@@ -259,8 +269,9 @@ ProgressEval::calculateKnightCheckEach(const NumEffectState& state)
   return 0;
 }
 
+template <class Opining>
 void osl::eval::
-ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
+ProgressEvalGeneral<Opining>::setValues(const SimpleState& state, Progress16 progress16,
 			PieceValues& out)
 {
   PieceValues opening, endgame;
@@ -281,12 +292,21 @@ ProgressEval::setValues(const SimpleState& state, Progress16 progress16,
   }
 }
 
+template <class Opining>
 void osl::eval::
-ProgressEval::setValues(const SimpleState& state, PieceValues& out)
+ProgressEvalGeneral<Opining>::setValues(const SimpleState& state, PieceValues& out)
 {
   const NumEffectState nstate(state);
   const progress_t progress(nstate);
   setValues(state, progress.progress16(), out);
+}
+
+namespace osl
+{
+  namespace eval
+  {
+    template class ProgressEvalGeneral<progress_eval_opening_t>;
+  }
 }
 
 /* ------------------------------------------------------------------------- */

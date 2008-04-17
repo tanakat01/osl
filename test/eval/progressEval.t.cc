@@ -34,7 +34,6 @@ CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEvalTest);
 
 using namespace osl;
 using namespace osl::eval;
-using namespace osl::eval::ppair;
 
 void ProgressEvalTest::testBeginning()
 {
@@ -52,7 +51,11 @@ void ProgressEvalTest::testBeginning()
   ProgressEval eval(state);
   CPPUNIT_ASSERT_EQUAL(0, eval.progress16().value());
   ProgressEval::opening_eval_t opening(state);
+#ifdef EXPERIMENTAL_EVAL
+  CPPUNIT_ASSERT(opening.value() == 0);
+#else
   CPPUNIT_ASSERT(opening.value() != 0);
+#endif
   CPPUNIT_ASSERT(abs(opening.value()*16 - eval.value())
 		 < ProgressEval::ROUND_UP);
 }
@@ -87,7 +90,9 @@ void ProgressEvalTest::testConsistentUpdate()
 
 void ProgressEvalTest::testConsistentExpect()
 {
+#ifndef EXPERIMENTAL_EVAL
   consistencyTestExpect<ProgressEval>(16000); // 48000
+#endif
 }
 
 void ProgressEvalTest::testPinBonus()

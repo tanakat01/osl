@@ -608,6 +608,17 @@ const osl::state::SimpleState osl::state::SimpleState::rotate180() const
   return ret;
 }
 
+const osl::state::SimpleState osl::state::SimpleState::flipHorizontal() const
+{
+  SimpleState ret;
+  for (int i=0; i<40; ++i) {
+    const Piece p = getPieceOf(i);
+    ret.setPiece(p.owner(), p.position().flipHorizontal(), p.ptype());
+  }
+  ret.setTurn(getTurn());
+  return ret;
+}
+
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {
   assert(st1.isConsistent(false));
