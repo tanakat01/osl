@@ -3,10 +3,17 @@
 #ifndef EVAL_PROGRESSEVAL_H
 #define EVAL_PROGRESSEVAL_H
 
+// #define EXPERIMENTAL_EVAL
+
 #include "osl/effect_util/pin.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/minorPieceBonus.h"
-#include "osl/eval/ppair/piecePairPieceEval.h"
+
+#ifdef EXPERIMENTAL_EVAL
+#  include "osl/eval/experimental/midgameEval.h"
+#else
+#  include "osl/eval/ppair/piecePairPieceEval.h"
+#endif
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/eval/mobilityTable.h"
 #include "osl/progress/effect5x3.h"
@@ -17,19 +24,19 @@
 #include "osl/mobility/lanceMobility.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
-using namespace osl::mobility;
+
 namespace osl
 {
   namespace eval
   {
     /**
      * 序盤と終盤の内分を使う評価関数.
-     * 必要ができれば，序盤と終盤の評価関数をtemplate parameterにする．
      */
-    class ProgressEval
+    template <class OponingEval>
+    class ProgressEvalGeneral
     {
     public:
-      typedef PiecePairPieceEval opening_eval_t;
+      typedef OponingEval opening_eval_t;
       typedef endgame::AttackDefense endgame_eval_t;
       typedef progress::Effect5x3 progress_t;
       typedef progress::Effect5x3d defense_t;
@@ -51,7 +58,7 @@ namespace osl
       };
       mutable int cache;
     public:
-      ProgressEval(const NumEffectState& state);
+      ProgressEvalGeneral(const NumEffectState& state);
       void changeTurn() {}
       static bool initialized() 
       { 
@@ -221,6 +228,19 @@ namespace osl
       }
     };
 
+#ifdef EXPERIMENTAL_EVAL
+    typedef experimental::MidgameEval progress_eval_opening_t;
+#else
+    typedef PiecePairPieceEval progress_eval_opening_t;
+#endif
+    class ProgressEval : public ProgressEvalGeneral<progress_eval_opening_t> 
+    {
+    public:
+      explicit ProgressEval(const NumEffectState& state) 
+	: ProgressEvalGeneral<progress_eval_opening_t>(state)
+      {
+      }
+    };
   } // namespace eval
 } // namespace osl
 

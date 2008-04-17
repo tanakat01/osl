@@ -124,6 +124,12 @@ namespace osl
 	return *this;
       return positionForBlack<WHITE>();
     }
+    const Position flipHorizontal() const
+    {
+      if (isPieceStand())
+	return *this;
+      return Position(10-x(), y());
+    }
 
     static const Position onBoardMax(){ return Position(9,9); }
     static const Position onBoardMin(){ return Position(1,1); }

@@ -597,6 +597,7 @@ namespace osl
        */
       const SimpleState emulateHandPiece(Player from, Player to, Ptype ptype) const;
       const SimpleState rotate180() const;
+      const SimpleState flipHorizontal() const;
     };  
   } // namespace state
   using state::SimpleState;
