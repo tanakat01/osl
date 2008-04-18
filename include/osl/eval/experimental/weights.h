@@ -14,7 +14,7 @@ namespace osl
       struct Weights
       {
       protected:
-	std::valarray<int> values;
+	std::valarray<signed short> values;
 	size_t dim;
       public:
 	explicit Weights(size_t dim=0);
@@ -29,6 +29,7 @@ namespace osl
 	{
 	  assert(index < dim);
 	  values[index] = value;
+	  assert(values[index] == value);
 	}
       };
     }

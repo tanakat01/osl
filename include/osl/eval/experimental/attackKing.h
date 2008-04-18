@@ -22,8 +22,9 @@ namespace osl
 	  range_y = max_y - min_y + 1,
 	  DIM = range_x*range_y*PTYPE_SIZE 
 	};
-	int eval(const NumEffectState&, const Weights&) const;
-	int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values) const
+	
+	static int eval(const NumEffectState&, const Weights&);
+	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
 	{
 	  if (moved.ptype() == KING)
 	    return eval(state, values);
@@ -42,7 +43,7 @@ namespace osl
 	  return result;
 	}
 
-	int pieceValue(const NumEffectState& state, Piece p, const Weights&) const;
+	static int pieceValue(const NumEffectState& state, Piece p, const Weights&);
 	/** ฤฬพ๏อั */
 	static int index(Piece king, Piece attack)
 	{
@@ -67,7 +68,7 @@ namespace osl
 	  const int y = std::max((int)min_y, std::min((int)max_y, king.y() - a.y())) - min_y;
 	  return (x * range_y + y)*PTYPE_SIZE+ptype;
 	}
-	int weight(Player attack, int index, const Weights& values) const
+	static int weight(Player attack, int index, const Weights& values)
 	{
 	  return osl::eval::delta(attack) * values.value(index);
 	}

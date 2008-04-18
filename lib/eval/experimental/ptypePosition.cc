@@ -3,7 +3,7 @@
 #include "osl/eval/experimental/ptypePosition.h"
 
 int osl::eval::experimental::
-PtypePosition::eval(const NumEffectState& state, const Weights& values) const
+PtypePosition::eval(const NumEffectState& state, const Weights& values)
 {
   int result = 0;
   for (int i=0; i<40; ++i) {
@@ -17,7 +17,7 @@ PtypePosition::eval(const NumEffectState& state, const Weights& values) const
 }
 
 int osl::eval::experimental::
-PtypePosition::pieceValue(const NumEffectState& state, Piece p, const Weights& values) const
+PtypePosition::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
 {
   return weight(p.owner(), index(p), values);
 }

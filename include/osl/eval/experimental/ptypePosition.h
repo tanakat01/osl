@@ -17,8 +17,9 @@ namespace osl
       {
       public:
 	enum { DIM = 9*5*PTYPE_SIZE };
-	int eval(const NumEffectState&, const Weights& values) const;
-	int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values) const
+	
+	static int eval(const NumEffectState&, const Weights& values);
+	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
 	{
 	  const Player player = moved.player();
 	  int result = last_value;
@@ -29,7 +30,7 @@ namespace osl
 	    result -= weight(alt(player), index(alt(player), moved.to(), moved.capturePtype()), values);
 	  return result;
 	}
-	int pieceValue(const NumEffectState& state, Piece p, const Weights& values) const;
+	static int pieceValue(const NumEffectState& state, Piece p, const Weights& values);
 	
 	static int index(Piece p)
 	{
@@ -54,7 +55,7 @@ namespace osl
 	  return (y*5 + x)*PTYPE_SIZE+ptype;
 	}
 
-	int weight(Player owner, int index, const Weights& values) const 
+	static int weight(Player owner, int index, const Weights& values)
 	{
 	  return osl::eval::delta(owner) * values.value(index);      
 	}

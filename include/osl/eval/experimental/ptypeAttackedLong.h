@@ -16,11 +16,9 @@ namespace osl
       {
       public:
 	enum { DIM = (PTYPE_MAX+1-PTYPE_PIECE_MIN)*6 };
-	PtypeAttackedLong();
-	~PtypeAttackedLong();
-	int eval(const NumEffectState&, const Weights&) const;
+	static int eval(const NumEffectState&, const Weights&);
 
-	int pieceValue(const NumEffectState& state, Piece p, const Weights&) const;
+	static int pieceValue(const NumEffectState& state, Piece p, const Weights&);
 	static int index(Piece, const NumEffectState& state);
 	static int index(Ptype self, Ptype attack, bool has_support)
 	{
