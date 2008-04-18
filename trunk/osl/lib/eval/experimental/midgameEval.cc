@@ -8,6 +8,7 @@
 #include "osl/eval/experimental/defenseKing.h"
 #include "osl/eval/experimental/neighbor.h"
 #include "neighbor.cc" // for optimization
+#include "fromEffect.cc" // for optimization
 #include "osl/oslConfig.h"
 #include <iostream>
 #include <iomanip>
@@ -19,25 +20,17 @@ namespace osl
   namespace
   {
     bool initialized_flag = false;
-    struct Features
-    {
-      const PtypeAttackedLong f0;
-      const FromEffect f1;
-      const PtypePosition f2;
-      const AttackKing f3;
-      const DefenseKing f4;
-      const NeighborAll f5, f6, f7, f8, f9, f10;
-      Features()
-	: f2(), f3(), f4(), f5(U), f6(UL, UR), f7(L, R), f8(DL, DR), f9(D), f10(UUL, UUR)
-      {
-      }
-    };
-    const Features* factory() 
-    {
-      static Features features;
-      return &features;
-    }
-    const Features *features = 0;
+    typedef PtypeAttackedLong f0;
+    typedef FromEffect f1;
+    typedef PtypePosition f2;
+    typedef AttackKing f3;
+    typedef DefenseKing f4;
+    typedef NeighborU f5;
+    typedef NeighborUL f6;
+    typedef NeighborL f7;
+    typedef NeighborDL f8;
+    typedef NeighborD f9;
+    typedef NeighborUUL f10;
     CArray<Weights,11> weights;
 
     CArray<size_t,11> dimensions = {{
@@ -47,9 +40,9 @@ namespace osl
   }
 }
 
-#define UPDATE(id, new_state, last_move, old_value) features->f##id.evalWithUpdate(new_state, last_move, old_value, weights[id])
-#define EVAL(id, state) features->f##id.eval(state, weights[id])
-#define PIECEVALUE(id, state, p) features->f##id.pieceValue(state, p, weights[id])
+#define UPDATE(id, new_state, last_move, old_value) f##id::evalWithUpdate(new_state, last_move, old_value, weights[id])
+#define EVAL(id, state) f##id::eval(state, weights[id])
+#define PIECEVALUE(id, state, p) f##id::pieceValue(state, p, weights[id])
 
 osl::eval::experimental::
 MidgameEval::MidgameEval(const NumEffectState& state)
@@ -79,7 +72,6 @@ MidgameEval::setUp(const char *filename)
 {
   if (initialized_flag)
     return true;
-  ::osl::features = factory();
 
   std::ifstream is(filename);
   int dummy_for_piece;
@@ -93,6 +85,9 @@ MidgameEval::setUp(const char *filename)
       weights[i].setValue(j, val);
     }
   }
+
+  FromEffect::init(weights[1]);
+
   initialized_flag = is;
   if (! is)
     std::cerr << "warning read weights failed in MidgameEval::setUp " << filename << "\n";

@@ -90,7 +90,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/ppair/piecePairEvalBase.o \
 	eval/experimental/weights.o \
 	eval/experimental/ptypeAttackedLong.o \
-	eval/experimental/fromEffect.o eval/experimental/ptypePosition.o \
+	eval/experimental/ptypePosition.o \
 	eval/experimental/attackKing.o eval/experimental/defenseKing.o \
 	eval/experimental/midgameEval.o \
 	state/pawnMaskState.o \

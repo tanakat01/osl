@@ -3,16 +3,6 @@
 #include "osl/eval/experimental/ptypeAttackedLong.h"
 #include "osl/eval/evalTraits.h"
 
-osl::eval::experimental::
-PtypeAttackedLong::PtypeAttackedLong()
-{
-}
-
-osl::eval::experimental::
-PtypeAttackedLong::~PtypeAttackedLong()
-{
-}
-
 int osl::eval::experimental::
 PtypeAttackedLong::index(Piece p, const NumEffectState& state)
 {
@@ -27,18 +17,18 @@ PtypeAttackedLong::index(Piece p, const NumEffectState& state)
 }
 
 int osl::eval::experimental::
-PtypeAttackedLong::pieceValue(const NumEffectState& state, Piece p, const Weights& values) const
+PtypeAttackedLong::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
 {
   if (p.position().isPieceStand())
     return 0;
-  const int index = this->index(p, state);
+  const int index = PtypeAttackedLong::index(p, state);
   if (index < 0)
     return 0;
   return eval::delta(p.owner())*values.value(index);
 }
 
 int osl::eval::experimental::
-PtypeAttackedLong::eval(const NumEffectState& state, const Weights& values) const
+PtypeAttackedLong::eval(const NumEffectState& state, const Weights& values)
 {
   int result = 0;
 #if 0

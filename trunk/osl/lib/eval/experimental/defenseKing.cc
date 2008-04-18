@@ -3,7 +3,7 @@
 #include "osl/eval/experimental/defenseKing.h"
 
 int osl::eval::experimental::
-DefenseKing::pieceValue(const NumEffectState& state, Piece p, const Weights& values) const
+DefenseKing::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
 {
   if (p.position().isPieceStand() || p.ptype() == KING)
     return 0;
@@ -11,7 +11,7 @@ DefenseKing::pieceValue(const NumEffectState& state, Piece p, const Weights& val
 }
 
 int osl::eval::experimental::
-DefenseKing::eval(const NumEffectState& state, const Weights& values) const
+DefenseKing::eval(const NumEffectState& state, const Weights& values)
 {
   int result = 0;
   Piece black = state.getKingPiece(BLACK);

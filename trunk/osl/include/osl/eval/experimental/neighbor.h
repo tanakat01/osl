@@ -78,24 +78,21 @@ namespace osl
       struct Size1Property : public Atom
       {
 	enum { size = 1 };
-	static CArray<int,size> index(const NumEffectState& state, PtypeO ptypeo, Position position) 
+	static void index(const NumEffectState& state, PtypeO ptypeo, Position position,
+		   int *out) 
 	{
-	  CArray<int,size> ret = {{ Atom::index(state, ptypeo, position) }};
-	  return ret;
+	  out[0] = Atom::index(state, ptypeo, position);
 	}
       };
       template <class L, class R>
       struct PropertiUnion
       {
 	enum { size = L::size + R::size, dim = L::dim + R::dim };
-	static CArray<int,size> index(const NumEffectState& state, PtypeO ptypeo, Position position) 
+	static void index(const NumEffectState& state, PtypeO ptypeo, Position position,
+			  int *out) 
 	{
-	  CArray<int,L::size> l = L::index(state, ptypeo, position);
-	  CArray<int,R::size> r = R::index(state, ptypeo, position);
-	  CArray<int,size> ret;
-	  std::copy(l.begin(), l.end(), ret.begin());
-	  std::copy(r.begin(), r.end(), ret.begin()+(int)l.size());
-	  return ret;
+	  L::index(state, ptypeo, position, out);
+	  R::index(state, ptypeo, position, out+L::size);
 	}
       };
       template <class E0, class E1>
@@ -116,38 +113,59 @@ namespace osl
       };
 
       template <class PieceProperty>
-      class Neighbor
+      struct NeighborCommon
       {
-      protected:
-	Direction dir1, dir2;
-      public:
 	enum {
 	  // self * all
 	  PAIR_DIM = (PTYPE_MAX+1-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)*2,
 	  DIM = PAIR_DIM*PieceProperty::dim,
 	}; 
+      };
+
+      template <class PieceProperty, Direction dir1, Direction dir2=dir1>
+      class Neighbor : public NeighborCommon<PieceProperty>
+      {
+      public:
+	enum { DIM = NeighborCommon<PieceProperty>::DIM };
 	typedef CArray<int, PieceProperty::size> index_t;
 	typedef PieceProperty property_t;
-	
-	explicit Neighbor(Direction d1);
-	Neighbor(Direction d1, Direction d2);
 
-	int eval(const NumEffectState&, const Weights& values) const;
-	int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values) const;
-	int pieceValue(const NumEffectState& state, Piece p, const Weights& values) const;
+	static int eval(const NumEffectState&, const Weights& values);
+	template <Player P>
+	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values);
+	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
+	{
+	  if (moved.player() == BLACK)
+	    return evalWithUpdate<BLACK>(state, moved, last_value, values);
+	  else
+	    return evalWithUpdate<WHITE>(state, moved, last_value, values);
+	}
+	static int pieceValue(const NumEffectState& state, Piece p, const Weights& values);
 
+	template <Player Owner, Direction D>
+	static index_t index(Piece p, const NumEffectState& state);
 	static index_t index(Piece, Direction, const NumEffectState& state);
 	static index_t index(const NumEffectState& state, PtypeO me, Position me_pos, PtypeO pair);
-
-	int weight(Player owner, index_t index, const Weights& values) const
+	
+	static int weight(Player owner, index_t index, const Weights& values)
 	{
 	  int sum = 0;
 	  for (size_t i=0; i<index.size(); ++i)
 	    sum += values.value(index[i]);
 	  return osl::eval::delta(owner) * sum;
 	}
+
+	template <Player P, Direction D>
+	static int update(const NumEffectState& state, Move moved, const Weights& values);
       };
-      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY> > NeighborAll;
+
+      typedef NeighborCommon<U5<Identity,PositionX,PositionY,DefenseX,DefenseY> > NeighborAll;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, U> NeighborU;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, UL,UR> NeighborUL;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, L,R> NeighborL;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, DL,DR> NeighborDL;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, D> NeighborD;
+      typedef Neighbor<U5<Identity,PositionX,PositionY,DefenseX,DefenseY>, UUL,UUR> NeighborUUL;
     }
   }
 }
