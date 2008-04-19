@@ -237,17 +237,16 @@ ProgressEvalGeneral<Opining>::calculateKnightCheckEach(const NumEffectState& sta
     (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
   const Position up = king +
-    (Board_Table.getOffset<PlayerTraits<P>::opponent>(U));
-  if  (up.isValid())
+    DirectionPlayerTraits<U,PlayerTraits<P>::opponent>::offset();
+  if (!state.hasEffectBy<PlayerTraits<P>::opponent>(king)
+      && ! state.getPieceAt(up).isEdge())
   {
-    const Position ul =
-      up + (Board_Table.getOffset<PlayerTraits<P>::opponent>(UL));
     const Position ur =
-      up + (Board_Table.getOffset<PlayerTraits<P>::opponent>(UR));
-    if (ur.isValid() && !state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
+      up + DirectionPlayerTraits<UR,PlayerTraits<P>::opponent>::offset();
+    if (! state.getPieceAt(ur).isEdge() && 
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
 	(state.hasPieceOnStand<P, KNIGHT>() ||
-	 state.hasEffectByPtype<KNIGHT>(P, ur)) &&
-	!state.hasEffectBy<PlayerTraits<P>::opponent>(king))
+	 state.hasEffectByPtype<KNIGHT>(P, ur)))
     {
       if (state.hasPieceOnStand<P, GOLD>())
 	return bonus;
@@ -255,10 +254,12 @@ ProgressEvalGeneral<Opining>::calculateKnightCheckEach(const NumEffectState& sta
 	return bonus / 2;
     }
 
-    if (ul.isValid() && !state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
+    const Position ul =
+      up + DirectionPlayerTraits<UL,PlayerTraits<P>::opponent>::offset();
+    if (! state.getPieceAt(ul).isEdge() && 
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
 	(state.hasPieceOnStand<P, KNIGHT>() ||
-	 state.hasEffectByPtype<KNIGHT>(P, ul)) &&
-	!state.hasEffectBy<PlayerTraits<P>::opponent>(king))
+	 state.hasEffectByPtype<KNIGHT>(P, ul)))
     {
       if (state.hasPieceOnStand<P, GOLD>())
 	return bonus;
