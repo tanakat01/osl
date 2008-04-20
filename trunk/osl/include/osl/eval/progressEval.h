@@ -32,11 +32,11 @@ namespace osl
     /**
      * 序盤と終盤の内分を使う評価関数.
      */
-    template <class OponingEval>
+    template <class OpeningEval>
     class ProgressEvalGeneral
     {
     public:
-      typedef OponingEval opening_eval_t;
+      typedef OpeningEval opening_eval_t;
       typedef endgame::AttackDefense endgame_eval_t;
       typedef progress::Effect5x3 progress_t;
       typedef progress::Effect5x3d defense_t;
