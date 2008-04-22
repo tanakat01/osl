@@ -65,54 +65,88 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
   for (int dy = 0; dy < 3; ++dy)
   {
     const Position target(king.x(), min_y + dy);
-    const int effect = attackEffect3(state, Attack, target);
+    int effect = attackEffect3(state, Attack, target) * 2;
     if (effect > 0)
+    {
+      if (!target.canPromote<Attack>())
+      {
+	// effect is max 2, pawn and lance cannot have the effect
+	// to a position at the same so this is OK
+	if (state.hasEffectByPtype<PAWN>(Attack, target))
+	  --effect;
+	if (state.hasEffectByPtype<LANCE>(Attack, target))
+	  --effect;
+	if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	  --effect;
+      }
       sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(Attack, king, target.x() - min_x, dy);
+	Effect5x3_Table.getAttackEffect(Attack, king, target.x() - min_x, dy) / 2;
+
+    }
   }
   for (int x = king.x() - 1; x >= min_x; --x)
   {
     int y_count = 0;
+    int sum = 0;
     for (int dy = 0; dy < 3; ++dy)
     {
       const Position target(x, min_y + dy);
-      const int effect = attackEffect3(state, Attack, target);
+      int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
-	sum_effect += effect *
-	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy);
+	if (!target.canPromote<Attack>())
+	{
+	  // effect is max 2, pawn and lance cannot have the effect
+	  // to a position at the same so this is OK
+	  if (state.hasEffectByPtype<PAWN>(Attack, target))
+	    --effect;
+	  if (state.hasEffectByPtype<LANCE>(Attack, target))
+	    --effect;
+	  if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	    --effect;
+	}
+	sum += effect *
+	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
 	y_count++;
       }
     }
+    sum_effect += sum;
     if (y_count == 3)
     {
-      for (int dy = 0; dy < 3; ++dy)
-      {
-	sum_effect += Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy);
-      }
+      sum_effect += sum;
       break;
     }
   }
   for (int x = king.x() + 1; x < min_x + 5; ++x)
   {
     int y_count = 0;
+    int sum = 0;
     for (int dy = 0; dy < 3; ++dy)
     {
       const Position target(x, min_y + dy);
-      const int effect = attackEffect3(state, Attack, target); 
+      int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
-	sum_effect += effect *
-	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy);
+	if (!target.canPromote<Attack>())
+	{
+	  // effect is max 2, pawn and lance cannot have the effect
+	  // to a position at the same so this is OK
+	  if (state.hasEffectByPtype<PAWN>(Attack, target))
+	    --effect;
+	  if (state.hasEffectByPtype<LANCE>(Attack, target))
+	    --effect;
+	  if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	    --effect;
+	}
+	sum += effect *
+	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
 	y_count++;
       }
     }
+    sum_effect += sum;
     if (y_count == 3)
     {
-      for (int dy = 0; dy < 3; ++dy)
-      {
-	sum_effect += Effect5x3_Table.getAttackEffect(Attack, king, x -min_x, dy);
-      }
+      sum_effect += sum;
       break;
     }
   }
