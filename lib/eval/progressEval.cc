@@ -21,6 +21,8 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   attack_rooks = calculateAttackRooks(state);
   calculateAttackBonus(state, effect_bonus);
   effect_bonus += calculateKnightCheck(state);
+  effect_bonus += calculateEnterKingBonus<BLACK>(state);
+  effect_bonus += calculateEnterKingBonus<WHITE>(state);
   assert(initialized());
 }
 
@@ -106,6 +108,8 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   attack_rooks = calculateAttackRooks(new_state);
   calculateAttackBonus(new_state, effect_bonus);
   effect_bonus += calculateKnightCheck(new_state);
+  effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
+  effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
   invalidateCache();
 }
 
@@ -268,6 +272,61 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(const NumEffectState& sta
     }
   }
   return 0;
+}
+
+// P is defense player
+template <class Opening>
+template <osl::Player P>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
+  const NumEffectState& state)
+{
+  const Position king = state.getKingPosition<P>();
+
+  if ((P == BLACK && king.y() > 4) ||
+      (P == WHITE && king.y() < 6))
+  {
+    return 0;
+  }
+
+  // If not the last rank, check one rank above
+  if ((P == BLACK && king.y() >= 2) ||
+      (P == WHITE && king.y() <= 8))
+  {
+    const int y = P == BLACK ? king.y() - 1 : king.y() + 1;
+    const int min_x = std::max(1, king.x() - 1);
+    const int max_x = std::min(9, king.x() + 1);
+    bool found_opening = false;
+    for (int x = min_x; x <= max_x; ++x)
+    {
+      Position pos(x, y);
+      Piece piece = state.getPieceAt(pos);
+      if (piece.isEmpty())
+      {
+	if (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos))
+	  found_opening = true;
+	else if (state.countEffect(P, pos) <=
+		 state.countEffect(PlayerTraits<P>::opponent, pos))
+	  return 0;
+      }
+      else if (piece.owner() == PlayerTraits<P>::opponent)
+      {
+	return 0;
+      }
+      else if (piece.owner() == P)
+      {
+	if (state.countEffect(P, pos) <
+	    state.countEffect(PlayerTraits<P>::opponent, pos))
+	  return 0;
+      }
+      else
+	abort();
+    }
+    if (!found_opening)
+      return 0;
+  }
+
+  return PtypeEvalTraits<PAWN>::val * 16 * PlayerTraits<P>::offsetMul * 4;
 }
 
 template <class Opening>
