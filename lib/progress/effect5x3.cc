@@ -49,6 +49,19 @@ Effect5x3::attackEffect3(const NumEffectState& state, Player attack, Position ta
   return 2;
 }
 
+struct CheckEffect
+{
+  bool has_exact_ptype;
+  CheckEffect() : has_exact_ptype(false)
+  {
+  }
+  template<osl::Player P,osl::Ptype Type>
+  void doActionPtype(osl::Piece p, osl::Position)
+  {
+    has_exact_ptype = has_exact_ptype || (p.ptype() == Type);
+  }
+};
+
 template <osl::Player Attack>
 int osl::progress::
 Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
@@ -71,13 +84,20 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
       if (!target.canPromote<Attack>())
       {
 	// effect is max 2, pawn and lance cannot have the effect
-	// to a position at the same so this is OK
-	if (state.hasEffectByPtype<PAWN>(Attack, target))
+	// to a position at the same time so this is OK
+	CheckEffect check_effect;
+	state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
+	if (check_effect.has_exact_ptype)
 	  --effect;
-	if (state.hasEffectByPtype<LANCE>(Attack, target))
+	check_effect.has_exact_ptype = false;
+	state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
+	if (check_effect.has_exact_ptype)
 	  --effect;
-	if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	check_effect.has_exact_ptype = false;
+	state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
+	if (check_effect.has_exact_ptype)
 	  --effect;
+	assert(effect >= 0);
       }
       sum_effect += effect *
 	Effect5x3_Table.getAttackEffect(Attack, king, target.x() - min_x, dy) / 2;
@@ -97,13 +117,20 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
 	if (!target.canPromote<Attack>())
 	{
 	  // effect is max 2, pawn and lance cannot have the effect
-	  // to a position at the same so this is OK
-	  if (state.hasEffectByPtype<PAWN>(Attack, target))
+	  // to a position at the same time so this is OK
+	  CheckEffect check_effect;
+	  state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
-	  if (state.hasEffectByPtype<LANCE>(Attack, target))
+	  check_effect.has_exact_ptype = false;
+	  state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
-	  if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	  check_effect.has_exact_ptype = false;
+	  state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
+	  assert(effect >= 0);
 	}
 	sum += effect *
 	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
@@ -130,13 +157,20 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
 	if (!target.canPromote<Attack>())
 	{
 	  // effect is max 2, pawn and lance cannot have the effect
-	  // to a position at the same so this is OK
-	  if (state.hasEffectByPtype<PAWN>(Attack, target))
+	  // to a position at the same time so this is OK
+	  CheckEffect check_effect;
+	  state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
-	  if (state.hasEffectByPtype<LANCE>(Attack, target))
+	  check_effect.has_exact_ptype = false;
+	  state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
-	  if (state.hasEffectByPtype<KNIGHT>(Attack, target))
+	  check_effect.has_exact_ptype = false;
+	  state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
+	  if (check_effect.has_exact_ptype)
 	    --effect;
+	  assert(effect >= 0);
 	}
 	sum += effect *
 	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
