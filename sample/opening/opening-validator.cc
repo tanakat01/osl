@@ -4,10 +4,11 @@
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/stl/vector.h"
+#include <iostream>
+#include <cstring>
 
 using namespace osl::record::opening;
 
-#include <iostream>
 
 static int qsearch(osl::state::SimpleState &s, osl::Move lastMove)
 {
