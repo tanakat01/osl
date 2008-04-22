@@ -175,6 +175,8 @@ namespace osl
       int calculateKnightCheck(const NumEffectState& state);
       template <osl::Player P>
       int calculateKnightCheckEach(const NumEffectState& state);
+      template <Player p>
+      int calculateEnterKingBonus(const NumEffectState& state);
 
     public:
       static int infty()
