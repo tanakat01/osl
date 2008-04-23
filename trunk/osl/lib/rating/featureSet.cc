@@ -100,6 +100,7 @@ FeatureSet::add(Feature *f)
 void osl::rating::
 FeatureSet::addCommon(Group *g)
 {
+  features.reserve(features.size()+g->size());
   for (size_t i=0; i<g->size(); ++i) {
     features.push_back(&(*g)[i]);
   }

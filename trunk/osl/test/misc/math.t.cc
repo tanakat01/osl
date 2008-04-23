@@ -18,7 +18,6 @@ public:
 };
 
 void MathTest::testNthPower() {
-  const int temp = misc::nthPower<0, int>(3);
   CPPUNIT_ASSERT_EQUAL(1, (osl::misc::nthPower<0>(3)));
   CPPUNIT_ASSERT_EQUAL(3, (osl::misc::nthPower<1>(3)));
   CPPUNIT_ASSERT_EQUAL(3*3, (osl::misc::nthPower<2>(3)));

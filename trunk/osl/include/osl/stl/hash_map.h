@@ -23,10 +23,10 @@ namespace osl
 	     class EqualKey=std::equal_to<Key> >
     struct hash_map
       : public std::tr1::unordered_map<Key, Value, HashFun, EqualKey,
-				  pool_allocator<Value> >
+				  pool_allocator<std::pair<const Key, Value> > >
     {
       typedef std::tr1::unordered_map<Key, Value, HashFun, EqualKey,
-				      pool_allocator<Value> > base_t;
+				      pool_allocator<std::pair<const Key, Value> > > base_t;
       hash_map() {}
       hash_map(size_t s) : base_t(s)
       {

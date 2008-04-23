@@ -1,13 +1,16 @@
+# tcmalloc を使わない場合 (defalut は1 で使う)
+USE_TCMALLOC = 0
+# intel threading building blocks の scalable_allocatorを使う場合 (別途libtbbmalloc.soのインストールが必要)
+USE_TBB_SCALABLE_ALLOCATOR = 1
+# (obsolete) GPL_POOL_ALLOCATOR を使う場合
+USE_GPL_POOL_ALLOCATOR = 1
+
 # boost libboost_xxx-gcc がインストールされている場合
 BOOST_POSTFIX = -gcc
 BOOST_POSTFIX_MT = -gcc-mt
 
 # gdb debug 中以外はおすすめ (testの実行が速い)
 CXXOPTFLAGS += -O
-
-# tcmalloc を使わない場合
-USE_GPL_POOL_ALLOCATOR = 1
-
 # 詰将棋デバッグ single thread only
 CXXOPTFLAGS += -DCHECKMATE_DEBUG
 
@@ -33,7 +36,6 @@ CPUOPTION = -march=athlon-xp
 # GXX = $(CXX_HOME)/bin/g++
 # CXX = $(GXX)
 # CPUOPTION = -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION
-# USE_GPL_POOL_ALLOCATOR = 0
 
 # icc 用
 LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
