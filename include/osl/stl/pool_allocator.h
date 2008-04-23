@@ -3,6 +3,9 @@
 #ifndef POOL_ALLOCATOR_H
 #define POOL_ALLOCATOR_H
 
+#ifdef USE_TBB_SCALABLE_ALLOCATOR
+#  include <tbb/scalable_allocator.h>
+#endif
 #ifdef USE_GPL_POOL_ALLOCATOR
 // gpsshogi と一緒に配布
 #  include "osl/stl/gnu_pool_alloc.h"
@@ -14,6 +17,12 @@ namespace osl
 {
   /**
    * stl コンテナのallocatorを取り替えたものを提供する.
+   *
+   * 選択肢
+   * - std::allocator を使って tcmalloc と組合せる (default)
+   * - intel thread building blocks の scalable_allocator を使う
+   * - gpl の pool_allocator を使う
+   *
    * gcc 3.4 から標準のallocatorはnew/deleteを呼ぶようになったため，
    * GPLで問題ない場合は以前のgccに付属のpool_allocatorを使うことで効率を保つ
    */
@@ -24,6 +33,16 @@ namespace osl
     {
       ConsistencyCheck(int);
     };
+#ifdef USE_TBB_SCALABLE_ALLOCATOR
+    static ConsistencyCheck consistency_check(-1);
+    template <class T>
+    struct pool_allocator : tbb::scalable_allocator<T>
+    {
+      pool_allocator() {}
+      template <class T2>
+      pool_allocator(const tbb::scalable_allocator<T2>&) {}
+    };
+#else
 #ifndef USE_GPL_POOL_ALLOCATOR
     static ConsistencyCheck consistency_check(0);
     template <class T>
@@ -90,8 +109,9 @@ namespace osl
     }
 #  endif
 #endif
+#endif
   } // namespace stl
-} // namespace stl
+} // namespace osl
 
 #endif /* POOL_ALLOCATOR_H */
 // ;;; Local Variables:

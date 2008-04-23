@@ -19,9 +19,9 @@ namespace osl
     template<class Value, class HashFun=std::tr1::hash<Value>,
 	     class Equal=std::equal_to<Value> >
     struct hash_set
-      : public std::tr1::unordered_set<Value, HashFun, Equal>
+      : public std::tr1::unordered_set<Value, HashFun, Equal, pool_allocator<Value> >
     {
-      typedef std::tr1::unordered_set<Value, HashFun, Equal> base_t;
+      typedef std::tr1::unordered_set<Value, HashFun, Equal, pool_allocator<Value> > base_t;
       hash_set() {}
       hash_set(size_t s) : base_t(s)
       {
