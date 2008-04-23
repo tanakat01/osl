@@ -34,6 +34,9 @@ namespace osl
       template <Player Attack>
       static int makeProgressAreaBonus(const NumEffectState& state,
 				       Position king);
+      template <Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
+      static int makeProgressAreaBonus(const NumEffectState& state, 
+				       Position king, Position center);
       static int attackEffect3(const NumEffectState& state, Player attack, Position target);
     public:
       static int makeProgressStand(Player attack, const NumEffectState& state);
@@ -74,15 +77,7 @@ namespace osl
     private:
       CArray<int,2> progresses, progress_bonuses, stand_progresses;
     public:
-      explicit Effect5x3(const NumEffectState& state) 
-      {
-	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
-	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
-	progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(state, state.getKingPosition<BLACK>());
-	progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
-	stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
-	stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
-      }
+      explicit Effect5x3(const NumEffectState& state);
       void changeTurn() {}
       int progress(Player p) const { return progresses[playerToIndex(p)]; }
       const Progress16 progress16() const
