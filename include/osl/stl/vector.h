@@ -10,10 +10,12 @@ namespace osl
 {
   namespace stl
   {
+    // 2008-04-23 vector は scalable_allocatorで動かないようにみえる
+    // gpl_pool_allocatorを使う意味もほとんどないので、標準のallocatorを使う
     template <class T>
-    struct vector : public std::vector<T,pool_allocator<T> >
+    struct vector : public std::vector<T>
     {
-      typedef std::vector<T,pool_allocator<T> > base_t;
+      typedef std::vector<T> base_t;
       vector() {}
       explicit vector(size_t s);
       vector(size_t s, const T& val) : base_t(s,val)
