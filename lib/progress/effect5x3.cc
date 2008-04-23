@@ -4,6 +4,17 @@
 #include "osl/progress/effect5x3Table.h"
 #include "osl/pieceStand.h"
 
+osl::progress::
+Effect5x3::Effect5x3(const NumEffectState& state)
+{
+  progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
+  progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
+  progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(state, state.getKingPosition<BLACK>());
+  progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
+  stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
+  stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
+}
+
 int osl::progress::
 Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
 			   Position king)
@@ -49,26 +60,49 @@ Effect5x3::attackEffect3(const NumEffectState& state, Player attack, Position ta
   return 2;
 }
 
-struct CheckEffect
+namespace osl
 {
-  bool has_exact_ptype;
-  CheckEffect() : has_exact_ptype(false)
+  namespace
   {
-  }
-  template<osl::Player P,osl::Ptype Type>
-  void doActionPtype(osl::Piece p, osl::Position)
-  {
-    has_exact_ptype = has_exact_ptype || (p.ptype() == Type);
-  }
-};
+    template <Player P>
+    int countPawnLanceKnight(const NumEffectState& state, Position target) 
+    {
+      // effect is max 2, pawn and lance cannot have the effect
+      // to a position at the same time so this is OK
+      const Position d = target+DirectionPlayerTraits<D,P>::offset();
+      const Piece pd = state.getPieceAt(d);
 
-template <osl::Player Attack>
+      // pawn and lance
+      int count = 0;
+      if (pd.ptypeO() == newPtypeO(P,PAWN))
+	++count;
+      else if (pd.ptypeO() == newPtypeO(P,LANCE))
+	++count;
+      else if (pd.isEmpty()) 
+      {
+	if (state.hasEffectLong<LANCE>(P, target))
+	  ++count;
+      }
+      else if (pd.isEdge())
+	return 0;
+      
+      // knight
+      const Piece pdl = state.getPieceAt(d+DirectionPlayerTraits<DL,P>::offset());
+      if (pdl.ptypeO() == newPtypeO(P,KNIGHT))
+	return count+1;
+      const Piece pdr = state.getPieceAt(d+DirectionPlayerTraits<DR,P>::offset());
+      if (pdr.ptypeO() == newPtypeO(P,KNIGHT))
+	return count+1;      
+      return count;
+    }
+  }
+}
+
+template <osl::Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
 int osl::progress::
-Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
-				 Position king)
+Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
+				 Position center)
 {  
-  const Position center = Centering5x3::adjustCenter(king);
-
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
@@ -81,22 +115,10 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
     int effect = attackEffect3(state, Attack, target) * 2;
     if (effect > 0)
     {
-      if (!target.canPromote<Attack>())
+      if (! AlwaysPromotable
+	  && (AlwaysNotPromotable || !target.canPromote<Attack>()) )
       {
-	// effect is max 2, pawn and lance cannot have the effect
-	// to a position at the same time so this is OK
-	CheckEffect check_effect;
-	state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
-	if (check_effect.has_exact_ptype)
-	  --effect;
-	check_effect.has_exact_ptype = false;
-	state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
-	if (check_effect.has_exact_ptype)
-	  --effect;
-	check_effect.has_exact_ptype = false;
-	state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
-	if (check_effect.has_exact_ptype)
-	  --effect;
+	effect -= countPawnLanceKnight<Attack>(state, target);
 	assert(effect >= 0);
       }
       sum_effect += effect *
@@ -114,22 +136,10 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
       int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
-	if (!target.canPromote<Attack>())
+	if (! AlwaysPromotable
+	    && (AlwaysNotPromotable || !target.canPromote<Attack>()) )
 	{
-	  // effect is max 2, pawn and lance cannot have the effect
-	  // to a position at the same time so this is OK
-	  CheckEffect check_effect;
-	  state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
-	  check_effect.has_exact_ptype = false;
-	  state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
-	  check_effect.has_exact_ptype = false;
-	  state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
+	  effect -= countPawnLanceKnight<Attack>(state, target);
 	  assert(effect >= 0);
 	}
 	sum += effect *
@@ -154,22 +164,10 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
       int effect = attackEffect3(state, Attack, target) * 2;
       if (effect > 0)
       {
-	if (!target.canPromote<Attack>())
+	if (! AlwaysPromotable
+	    && (AlwaysNotPromotable || !target.canPromote<Attack>()) )
 	{
-	  // effect is max 2, pawn and lance cannot have the effect
-	  // to a position at the same time so this is OK
-	  CheckEffect check_effect;
-	  state.forEachEffectPtype<Attack, PAWN, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
-	  check_effect.has_exact_ptype = false;
-	  state.forEachEffectPtype<Attack, LANCE, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
-	  check_effect.has_exact_ptype = false;
-	  state.forEachEffectPtype<Attack, KNIGHT, CheckEffect>(target, check_effect);
-	  if (check_effect.has_exact_ptype)
-	    --effect;
+	  effect -= countPawnLanceKnight<Attack>(state, target);
 	  assert(effect >= 0);
 	}
 	sum += effect *
@@ -185,6 +183,22 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
     }
   }
   return sum_effect / 2;
+}
+
+template <osl::Player Attack>
+int osl::progress::
+Effect5x3::makeProgressAreaBonus(const NumEffectState& state,
+				 Position king)
+{  
+  const Position center = Centering5x3::adjustCenter(king);
+
+  const bool always_promotable = center.positionForBlack<Attack>().y() <= 2;
+  if (always_promotable)
+    return makeProgressAreaBonus<Attack,true,false>(state, king, center);
+  const bool always_notpromotable = center.positionForBlack<Attack>().y() >= 5;
+  if (always_notpromotable)
+    return makeProgressAreaBonus<Attack,false,true>(state, king, center);
+  return makeProgressAreaBonus<Attack,false,false>(state, king, center);
 }
 
 int osl::progress::
