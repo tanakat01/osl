@@ -17,6 +17,7 @@ class KisenTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testGetPlayer );
   CPPUNIT_TEST( testGetRating );
   CPPUNIT_TEST( testResult );
+  CPPUNIT_TEST( testGetIpxFileName );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -29,6 +30,7 @@ class KisenTest : public CppUnit::TestFixture
   void testGetPlayer();
   void testGetRating();
   void testResult();
+  void testGetIpxFileName();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION( KisenTest );
@@ -99,6 +101,11 @@ void KisenTest::testResult(){
       CPPUNIT_ASSERT((moves.size()%2)==0);
     }
   }
+}
+
+void KisenTest::testGetIpxFileName() {
+  KisenFile kisenFile(filename);
+  CPPUNIT_ASSERT_EQUAL(std::string(ipxFilename), kisenFile.getIpxFileName());
 }
 
 

@@ -39,12 +39,15 @@ namespace osl
       std::ifstream ifs;
       size_t numberOfGames;
       SimpleState const initialState;
+      const std::string fileName;
     public:
       static const size_t maxMoves=256;
       explicit KisenFile(const std::string& fileName);
       size_t size() const{ return numberOfGames; }
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
+      const std::string& getFileName() const { return fileName; }
+      std::string getIpxFileName() const;
     };
     /**
      * 「.ipx」という拡張子を持つ棋泉形式ファイル.
