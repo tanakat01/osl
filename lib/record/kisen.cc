@@ -2,6 +2,7 @@
 #include "osl/record/csaIOError.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/pieceStand.h"
+#include <boost/filesystem/convenience.hpp>
 #include <iostream>
 
 namespace osl
@@ -71,7 +72,7 @@ namespace record
 
 
   KisenFile::KisenFile(const std::string& fileName) 
-    :ifs(fileName.c_str()),initialState(HIRATE) 
+    :ifs(fileName.c_str()),initialState(HIRATE), fileName(fileName) 
   {
     if (! ifs)
       throw CsaIOError("KisenFile not found");
@@ -108,6 +109,15 @@ namespace record
     }
     return moves;
   }
+
+  std::string KisenFile::getIpxFileName() const
+  {
+    namespace bf = boost::filesystem;
+    const bf::path ipxfilename = bf::change_extension(bf::path(fileName), ".ipx");
+    return ipxfilename.file_string();
+ 
+  }
+
   KisenIpxFile::KisenIpxFile(const std::string& fileName) 
     :ifs(fileName.c_str()) 
   {
