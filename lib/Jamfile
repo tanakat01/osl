@@ -46,4 +46,5 @@ osl-sources libosl
     # ntesuki//ntesuki # fails to compile
     rating/feature//osl-rating-feature
     rating/group//osl-rating-group
+    eval/experimental//osl-eval-experimental
     ;
