@@ -29,3 +29,7 @@ exe progress_perf
 exe rating-perf
     : rating-perf.cc
     ;
+
+exe see-perf
+    : see-perf.cc
+    ;
