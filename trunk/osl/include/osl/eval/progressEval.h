@@ -53,6 +53,7 @@ namespace osl
       int mobility_bonus;
       int attack_rooks;
       int effect_bonus;
+      int major_pieces;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
       };
@@ -183,6 +184,8 @@ namespace osl
       int calculateKnightCheckEach(const NumEffectState& state);
       template <Player p>
       int calculateEnterKingBonus(const NumEffectState& state);
+      template <Player p>
+      int calculateMiddleKingBonus(const NumEffectState& state);
 
     public:
       static int infty()

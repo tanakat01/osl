@@ -16,6 +16,18 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
     current_progress(state), defense_effect(state),
     minor_piece_bonus(state), cache(INVALID)
 {
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == osl::BLACK)
+      ++major_pieces;
+  }
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == osl::BLACK)
+      ++major_pieces;
+  }
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
@@ -23,6 +35,8 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   effect_bonus += calculateKnightCheck(state);
   effect_bonus += calculateEnterKingBonus<BLACK>(state);
   effect_bonus += calculateEnterKingBonus<WHITE>(state);
+  effect_bonus += calculateMiddleKingBonus<BLACK>(state);
+  effect_bonus += calculateMiddleKingBonus<WHITE>(state);
   assert(initialized());
 }
 
@@ -98,6 +112,14 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
 {
   if (last_move.isPass())
     return;
+  const Ptype captured = last_move.capturePtype();
+  if (captured != PTYPE_EMPTY && isMajor(captured))
+  {
+    if (last_move.player() == BLACK)
+      ++major_pieces;
+    else
+      --major_pieces;
+  }
   opening_eval.update(new_state, last_move);
   endgame_eval.update(new_state, last_move);
   current_progress.update(new_state, last_move);
@@ -110,6 +132,8 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   effect_bonus += calculateKnightCheck(new_state);
   effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
   effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
+  effect_bonus += calculateMiddleKingBonus<BLACK>(new_state);
+  effect_bonus += calculateMiddleKingBonus<WHITE>(new_state);
   invalidateCache();
 }
 
@@ -327,6 +351,23 @@ ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
   }
 
   return PtypeEvalTraits<PAWN>::val * 16 * PlayerTraits<P>::offsetMul * 4;
+}
+
+// P is defense player
+template <class Opening>
+template <osl::Player P>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
+  const NumEffectState& state)
+{
+  const Position king = state.getKingPosition<P>();
+
+  if ((P == BLACK && king.y() >= 6 && major_pieces == 4) ||
+      (P == WHITE && king.y() <= 4 && major_pieces == 0))
+  {
+    return PtypeEvalTraits<PAWN>::val * 2 * 16 * PlayerTraits<P>::offsetMul;
+  }
+  return 0;
 }
 
 template <class Opening>
