@@ -17,6 +17,7 @@ AttackKing::eval(const NumEffectState& state, const Weights& values)
   int result = 0;
   Piece black = state.getKingPiece(BLACK);
   Piece white = state.getKingPiece(WHITE);
+#if 0
   for (int i=0; i<Piece::SIZE; ++i) {
     Piece p = state.getPieceOf(i);
     if (p.position().isPieceStand() || p.ptype() == KING)
@@ -24,6 +25,9 @@ AttackKing::eval(const NumEffectState& state, const Weights& values)
     const int index = AttackKing::index(p.owner() == BLACK ? white : black, p);
     result += weight(p.owner(), index, values);
   }
+#endif
+  for (int x=
+  
   return result;
 }
 

@@ -3,41 +3,7 @@
 #include "osl/eval/experimental/fromEffect.h"
 #include "osl/eval/pieceEval.h"
 #include <iostream>
-namespace osl
-{
-  namespace
-  {
-    using namespace osl::eval::experimental;
-    CArray<double,PTYPEO_SIZE> scales;
-    CArray2d<int,FromEffect::DIM,PTYPEO_SIZE> compiled_values;
 
-    int value(size_t index, PtypeO ptypeo, const Weights& values) 
-    {
-#if 1
-      return compiled_values[index][ptypeOIndex(ptypeo)];
-#else
-      return values.value(index)*FromEffect::scale(ptypeo);
-#endif
-    }
-  }
-}
-
-void osl::eval::experimental::FromEffect::init(const Weights& values) 
-{
-  assert(values.dimension() == DIM);
-  for (int i=PTYPEO_MIN; i<=PTYPEO_MAX; ++i)
-    scales[ptypeOIndex((PtypeO)i)] = 
-      2*osl::eval::Ptype_Eval_Table.value((PtypeO)i)/(double)osl::eval::Ptype_Eval_Table.value(PAWN);
-  for (size_t i=0; i<values.dimension(); ++i) {
-    for (int j=PTYPEO_MIN; j<=PTYPEO_MAX; ++j)
-      compiled_values[i][ptypeOIndex((PtypeO)j)] = (int)(values.value(i)*scales[ptypeOIndex((PtypeO)j)]);
-  }
-}
-
-double osl::eval::experimental::FromEffect::scale(PtypeO ptypeo) 
-{
-  return scales[ptypeOIndex(ptypeo)];
-}
 
 std::pair<int,int> osl::eval::experimental::
 FromEffect::count(Player me, const NumEffectState& state, Position position) 
@@ -55,7 +21,7 @@ FromEffect::pieceValue(const NumEffectState& state, Piece p, const Weights& valu
 {
   if (p.position().isPieceStand() || p.ptype() == KING)
     return 0;
-  return  value(index(p, state), p.ptypeO(), values);
+  return  value(p, state, values);
 }
 
 
@@ -68,7 +34,7 @@ FromEffect::eval(const NumEffectState& state, const Weights& values)
     Piece p = state.getPieceOf(i);
     if (p.position().isPieceStand() || p.ptype() == KING)
       continue;
-    result += value(index(p, state), p.ptypeO(), values);
+    result += value(p, state, values);
   }
 #else
   PieceMask black = state.getOnBoardMask(BLACK);
@@ -77,7 +43,7 @@ FromEffect::eval(const NumEffectState& state, const Weights& values)
     const Piece p = state.getPieceOf(i);
     if (p.ptype() == KING)
       continue;
-    result += value(index<BLACK>(p, state), p.ptypeO(), values);
+    result += value<BLACK>(p, state, values);
     
   }
   PieceMask white = state.getOnBoardMask(WHITE);
@@ -86,71 +52,76 @@ FromEffect::eval(const NumEffectState& state, const Weights& values)
     const Piece p = state.getPieceOf(i);
     if (p.ptype() == KING)
       continue;
-    result += value(index<WHITE>(p, state), p.ptypeO(), values);
+    result += value<WHITE>(p, state, values);
     
   }
 #endif
   return result;
 }
 
-namespace osl
+template <osl::Player P, osl::Direction D>
+int osl::eval::experimental::
+FromEffect::update(const NumEffectState& state, Position from, Position moved_to,
+		   const PieceMask& ignore, const Weights& values) 
 {
-  namespace
-  {
-    template <osl::Player P, osl::Direction D>
-    int update(const NumEffectState& state, Position from, Position moved_to,
-	       const PieceMask& ignore, const Weights& values) 
-    {
-      const Position to = from + DirectionPlayerTraits<D,P>::offset();
-      if (to == moved_to) 	// only valid for moves without capture
-	return 0;
-      // std::cerr << P << D << " " << state << from << " " << moved_to << " " << to << "\n" << std::flush;
-      const Piece p = state.getPieceAt(to);
-      if (! p.isPiece() || p.ptype() == KING)
-	return 0;
+  const Position to = from + DirectionPlayerTraits<D,P>::offset();
+  if (to == moved_to) 	// only valid for moves without capture
+    return 0;
+  // std::cerr << P << D << " " << state << from << " " << moved_to << " " << to << "\n" << std::flush;
+  const Piece p = state.getPieceAt(to);
+  if (! p.isPiece() || p.ptype() == KING)
+    return 0;
 
-      const int me = state.countEffect(P, to, ignore);
-      if (me >= 2)
-	return 0;
-      int result = 0;
-      const int op = std::min(2, state.countEffect(alt(P), to));
-      if (p.owner() == P) {
-	result -= value(op*3+me+1, p.ptypeO(), values);
-	result += value(op*3+me,   p.ptypeO(), values);      
-      }
-      else {
-	result -= value((me+1)*3+op,p.ptypeO(), values);
-	result += value(me*3+op,    p.ptypeO(), values);      
-      }
-      return result;
-    }  
-    template <osl::Player P, osl::Direction D>
-    int update(const NumEffectState& state, Position from, const Weights& values) 
-    {
-      const Position to = from + DirectionPlayerTraits<D,P>::offset();
-      // std::cerr << P << D << " " << state << from << " " << to << "\n" << std::flush;
-      const Piece p = state.getPieceAt(to);
-      if (! p.isPiece() || p.ptype() == KING)
-	return 0;
-      const int me = state.countEffect(P, to);
-      assert(me > 0);
-      if (me > 2)
-	return 0;
-      int result = 0;
-      const int op = std::min(2, state.countEffect(alt(P), to));
-      if (p.owner() == P) {
-	result -= value(op*3+me-1,p.ptypeO(), values);
-	result += value(op*3+me,  p.ptypeO(), values);      
-      }
-      else {
-	result -= value((me-1)*3+op,p.ptypeO(), values);
-	result += value(me*3+op,    p.ptypeO(), values);      
-      }
-      return result;
-    }
+  const int me = state.countEffect(P, to, ignore);
+  if (me >= 2)
+    return 0;
+  int result = 0;
+  const int op = std::min(2, state.countEffect(alt(P), to));
+  if (p.owner() == P) {
+    result -= value(op*3+me+1, p.ptypeO(), values);
+    result += value(op*3+me,   p.ptypeO(), values);      
   }
+  else {
+    result -= value((me+1)*3+op,p.ptypeO(), values);
+    result += value(me*3+op,    p.ptypeO(), values);      
+  }
+  return result;
+}  
+
+template <osl::Player P, osl::Direction D>
+int osl::eval::experimental::
+FromEffect::update(const NumEffectState& state, Position from, const Weights& values) 
+{
+  const Position to = from + DirectionPlayerTraits<D,P>::offset();
+  // std::cerr << P << D << " " << state << from << " " << to << "\n" << std::flush;
+  const Piece p = state.getPieceAt(to);
+  if (! p.isPiece() || p.ptype() == KING)
+    return 0;
+  const int me = state.countEffect(P, to);
+  assert(me > 0);
+  if (me > 2)
+    return 0;
+  int result = 0;
+  const int op = std::min(2, state.countEffect(alt(P), to));
+  if (p.owner() == P) {
+    result -= value(op*3+me-1,p.ptypeO(), values);
+    result += value(op*3+me,  p.ptypeO(), values);      
+  }
+  else {
+    result -= value((me-1)*3+op,p.ptypeO(), values);
+    result += value(me*3+op,    p.ptypeO(), values);      
+  }
+  return result;
 }
 
+int osl::eval::experimental::
+FromEffect::evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
+{
+  if (moved.player() == BLACK)
+    return evalWithUpdate<BLACK>(state, moved, last_value, values);
+  else
+    return evalWithUpdate<WHITE>(state, moved, last_value, values);
+}
 
 template <osl::Player player>
 int osl::eval::experimental::
@@ -214,7 +185,7 @@ FromEffect::evalWithUpdate(const NumEffectState& state, Move moved, int last_val
   // to
   if (moved.ptype() != KING)
   {
-    result += value(index(state.getPieceOnBoard(moved.to()), state), moved.ptypeO(), values);
+    result += value(state.getPieceOnBoard(moved.to()), state, values);
   }
 
   switch (moved.ptype()) {

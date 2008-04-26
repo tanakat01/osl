@@ -6,6 +6,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/state/numEffectState.h"
 #include "osl/container/pieceValues.h"
+#include "osl/progress/progress16.h"
 #include <boost/static_assert.hpp>
 
 namespace osl
@@ -17,12 +18,11 @@ namespace osl
       class MidgameEval
       {
       private:
-	enum{
-	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
-	  };
+	enum {
+	  INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
+	};
 	PieceEval piece;
-	CArray<int,11> values;
-	mutable int cache;
+	CArray<int,3> values;
       public:
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
@@ -36,21 +36,24 @@ namespace osl
 	static bool setUp(const char *filename);
 	static bool setUp();
 
-	void invalidateCache() { cache=INVALID; }
 	int value() const
 	{
-	  if (cache!=INVALID)
-	    return cache;
-	  cache = 0;
+	  return value(Progress16(0));
+	}
+	int value(Progress16 progress) const
+	{
+	  int ret = 0;
 	  for (size_t i=0; i<values.size(); ++i)
-	    cache += values[i];
-	  cache = cache * 128 / 100; // oops
-	  cache += piece.value();
-	  cache = roundUp(cache);
-	  return cache;
+	    ret += values[i];
+	  ret = ret * std::min(8, 1+progress.value()) / 8;
+	  ret += piece.value();
+	  ret = roundUp(ret);
+	  return ret;
 	}
 	void update(const NumEffectState& new_state, Move last_move);
-	int expect(const NumEffectState& state, Move move) const { return value() + captureValue(move.ptypeO()); }
+	int expect(const NumEffectState& state, Move move) const { 
+	  return value(Progress16(0)) + captureValue(move.ptypeO()); 
+	}
 
 	static int pieceValue(const NumEffectState&, Piece);
 	static void setValues(const SimpleState& s, container::PieceValues& o);

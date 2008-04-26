@@ -28,17 +28,19 @@ namespace osl
 	{
 	  if (moved.ptype() == KING)
 	    return eval(state, values);
-	  const Piece op_king = state.getKingPiece(alt(moved.player()));
+	  const Player P = moved.player();
+	  const Player O = alt(P);
+	  const Piece op_king = state.getKingPiece(O);
 	  int result = last_value;
 	  if (! moved.isDrop()) {
-	    const int w = weight(moved.player(), index(op_king, moved.from(), moved.oldPtype()), values);
+	    const int w = weight(P, index(op_king, moved.from(), moved.oldPtype()), values);
 	    result -= w;
 	  }
-	  const int w = weight(moved.player(), index(op_king, state.getPieceOnBoard(moved.to())), values);
+	  const int w = weight(P, index(op_king, state.getPieceOnBoard(moved.to())), values);
 	  result += w;
 	  if (moved.capturePtype() != PTYPE_EMPTY) {
-	    const Piece my_king = state.getKingPiece(moved.player());
-	    result -= weight(alt(moved.player()), index(my_king, moved.to(), moved.capturePtype()), values);
+	    const Piece my_king = state.getKingPiece(P);
+	    result -= weight(O, index(my_king, moved.to(), moved.capturePtype()), values);
 	  }
 	  return result;
 	}
@@ -53,12 +55,15 @@ namespace osl
 	static int index(Piece king, Position a, Ptype ptype)
 	{
 	  Position k = king.position();
-	  if (king.owner() == BLACK) {
+#if 0
+	  assert(king.owner() == P);
+	  if (P == BLACK) {
 	    k = k.rotate180();
 	    a = a.rotate180();
 	  }
 	  if (Ptype_Table.getMoveMask(ptype) == Ptype_Table.getMoveMask(GOLD))
 	    ptype = GOLD;
+#endif
 	  return index(k, a, ptype);
 	}
 	/** rotateºÑ */
