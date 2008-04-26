@@ -14,7 +14,8 @@ osl::eval::
 ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state) 
   : opening_eval(state), endgame_eval(state),
     current_progress(state), defense_effect(state),
-    minor_piece_bonus(state), cache(INVALID)
+    minor_piece_bonus(state), major_pieces(0),
+    cache(INVALID)
 {
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i)
