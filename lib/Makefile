@@ -89,10 +89,9 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
 	eval/experimental/weights.o \
-	eval/experimental/ptypeAttackedLong.o \
-	eval/experimental/ptypePosition.o \
-	eval/experimental/attackKing.o eval/experimental/defenseKing.o \
-	eval/experimental/midgameEval.o \
+	eval/experimental/ptypeAttackedLong.o eval/experimental/fromEffect.o \
+	eval/experimental/ptypePosition.o eval/experimental/kingArea.o \
+	eval/experimental/midgameEval.o eval/experimental/piecePair.o \
 	state/pawnMaskState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \

@@ -45,7 +45,7 @@ int osl::eval::experimental::
 Neighbor<PieceProperty,dir1,dir2>::
 pieceValue(const NumEffectState& state, Piece p, const Weights& values)
 {
-  if (p.position().isPieceStand())
+  if (! p.isPiece() || p.position().isPieceStand())
     return 0;
   int result = 0;
   result += weight(p.owner(), index(p, dir1, state), values);

@@ -50,7 +50,7 @@ namespace osl
 	  --x;				// 0-4
 	  int y = p.y() - 1;		// 0-8
 	  if (Ptype_Table.getMoveMask(ptype) == Ptype_Table.getMoveMask(GOLD)
-	      && y > 4)
+	      && y > 3)
 	    ptype = GOLD;
 	  return (y*5 + x)*PTYPE_SIZE+ptype;
 	}

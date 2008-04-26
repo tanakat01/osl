@@ -19,6 +19,8 @@ PtypePosition::eval(const NumEffectState& state, const Weights& values)
 int osl::eval::experimental::
 PtypePosition::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
 {
+  if (! p.isPiece())
+    return 0;
   return weight(p.owner(), index(p), values);
 }
 
