@@ -326,7 +326,7 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
       assert(pinfo->siblings[tid] == 0);
       if (job[tid]) 	// he is working
 	continue;
-      if (! isDescendant(waiting[tid], pinfo->parent))
+      if (tid != thread_id && ! isDescendant(waiting[tid], pinfo->parent))
 	continue;
       int child_id = copyToChild(tree_id, tid);
       if (!child_id)
