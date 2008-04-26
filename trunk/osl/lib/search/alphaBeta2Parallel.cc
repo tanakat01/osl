@@ -64,7 +64,7 @@ osl::search::AlphaBeta2Parallel::
 AlphaBeta2Parallel(AlphaBeta2Tree *m) 
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
-    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(6),
+    living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(5),
     split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc()), started(false)
 {
 #if DEBUG_SMP > 0
@@ -320,13 +320,22 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
     pinfo->nprocs = 0;
 
     int nblocks = 0;
+    if (const int child_id = copyToChild(tree_id, thread_id))
+    {
+      // first, assgin job to splitting thread
+      nblocks++;
+      pinfo->siblings[thread_id] = child_id;
+      info[child_id].thread_id = thread_id;
+      info[child_id].parent = tree_id;
+      pinfo->nprocs++;
+    }
     for (int tid = 0;
 	 tid < max_threads && nblocks < max_thread_group;
 	 ++tid) {    
       assert(pinfo->siblings[tid] == 0);
-      if (job[tid]) 	// he is working
+      if (job[tid] || tid == thread_id) 	// he is working
 	continue;
-      if (tid != thread_id && ! isDescendant(waiting[tid], pinfo->parent))
+      if (! isDescendant(waiting[tid], pinfo->parent))
 	continue;
       int child_id = copyToChild(tree_id, tid);
       if (!child_id)
