@@ -9,7 +9,7 @@ require 'nkf'
 require 'fileutils'
 
 dir = ARGV.shift
-Dir.glob(File.join(dir, "*.KI2")) do |path|
+Dir.glob(File.join(dir, "*.ki2")) do |path|
   puts "Processing... #{path}"
   sjis = open(path, "r") {|f| f.read}
   euc = NKF.nkf("-Se", sjis)
