@@ -139,7 +139,10 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 	if (! AlwaysPromotable
 	    && (AlwaysNotPromotable || !target.canPromote<Attack>()) )
 	{
-	  effect -= countPawnLanceKnight<Attack>(state, target);
+	  if (king.x() - x > 1)
+	    effect = 0;
+	  else
+	    effect -= countPawnLanceKnight<Attack>(state, target);
 	  assert(effect >= 0);
 	}
 	sum += effect *
@@ -167,7 +170,10 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 	if (! AlwaysPromotable
 	    && (AlwaysNotPromotable || !target.canPromote<Attack>()) )
 	{
-	  effect -= countPawnLanceKnight<Attack>(state, target);
+	  if (x - king.x() > 1)
+	    effect = 0;
+	  else
+	    effect -= countPawnLanceKnight<Attack>(state, target);
 	  assert(effect >= 0);
 	}
 	sum += effect *
