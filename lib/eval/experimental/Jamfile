@@ -1,10 +1,11 @@
 osl-sources osl-eval-experimental
         : weights.cc
 	  ptypeAttackedLong.cc
+          fromEffect.cc
 	  ptypePosition.cc
-	  attackKing.cc
-          defenseKing.cc
+          kingArea.cc
 	  midgameEval.cc
+          piecePair.cc
           # do not include fromEffect.cc
         ;
 
