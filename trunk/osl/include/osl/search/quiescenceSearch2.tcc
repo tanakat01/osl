@@ -902,6 +902,10 @@ searchMain(QuiescenceRecord *record,
 	      || (depth() <= 0 && last_capture != PTYPE_EMPTY 
 		  && last_ptype != KING))))
   {
+    if (ev.progress16().value() == 15
+	&& state.tryThreatmate()
+	&& ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>(state.state()))
+      return ev.value() + base_t::threatmatePenalty(P);
     const int base = takeBackValue<P>(alpha, beta, ev, last_move);
 #ifdef QSEARCH_LAST_CHECK_PENALTY
     if ((last_move.ptype() == KING)
@@ -1076,6 +1080,7 @@ searchMain(QuiescenceRecord *record,
   if ((depth() > 2
        || (depth() > 0 && !(has_record && record->threatmate.maybeThreatmate(P)))
        || (last2_move.isNormal() && last2_move.capturePtype() == ROOK))
+      && ! (! in_pv && has_record && record->threatmate.maybeThreatmate(P))
       && ! QSearch2Util<has_record>::isRecorded(record, QuiescenceFlags::CHECK))
   {
     moves.clear();
@@ -1332,10 +1337,26 @@ finish:
 #ifndef DONT_USE_CHECKMATE
   const bool threatmate
     = EvalTraits<P>::betterThan(ev.captureValue(newPtypeO(P,KING)), cur_val);
-  if (in_pv && threatmate)
+  int check_after_threatmate = 0;
+  if (in_pv 
+      && (threatmate
+	  || (check_after_threatmate = state.countCheckAfterThreatmate(alt(P),2))))
   {
     // test sudden checkmate
     int checkmate_nodes = (node_count - node_count_before)/2;
+    if (check_after_threatmate)
+    {
+      if (depthFromRoot() == 1) 
+      {
+	const int sacrifice = state.countCheckAfterThreatmateSacrifice(alt(P),2);
+	checkmate_nodes = std::max(checkmate_nodes, 
+				   sacrifice*125+check_after_threatmate*50);
+      }
+      else 
+      {
+	checkmate_nodes = std::max(50, checkmate_nodes);
+      }
+    }
     if (threatmate)
     {
       if (! has_record)
@@ -1343,7 +1364,7 @@ finish:
       checkmate_nodes = std::max(checkmate_nodes, 200);
     }
     Move check_move;
-    const bool win = (record && checkmate_nodes > 50)
+    const bool win = (record && checkmate_nodes >= 50)
       ? state.isWinningState<P>(record->checkmateNodesLeft(checkmate_nodes), 
 				checkmate_move, record->attack_oracle)
       : (((record && record->checkmateNodesLeft(2))

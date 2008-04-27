@@ -5,7 +5,6 @@
 
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/bigramKillerMove.h"
-#include "osl/search/historyTable.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
@@ -74,7 +73,6 @@ namespace osl
     {
       BigramKillerMove bigram_killers;
       KillerMoveTable killer_moves;
-      HistoryTable history_table;
 
       SearchState2Shared();
       ~SearchState2Shared();
@@ -134,6 +132,10 @@ namespace osl
       {
 	return record_stack.lastRecord(n); 
       }
+      const SimpleHashRecord* lastRecord(unsigned int n=0) const
+      {
+	return record_stack.lastRecord(n); 
+      }
       SimpleHashRecord *rootRecord()
       {
 	return record_stack.rootRecord();
@@ -179,10 +181,6 @@ namespace osl
 	return shared->bigram_killers;
       }
       void setBigramKillerMove(const BigramKillerMove& killers);
-      const HistoryTable& historyTable() const
-      {
-	return shared->history_table;
-      }
       
       // doUndo
       void pushPass()
@@ -391,6 +389,39 @@ namespace osl
 	pv[depth].clear();
       }
       static void makePV(PVVector& parent, Move m, PVVector& pv);
+      /** turn の側が連続王手で詰ろを逃れている回数 */
+      int countCheckAfterThreatmate(Player turn, int depth=1) const
+      {
+	assert(((depth % 2) && state().getTurn() == turn)
+	       || ((depth % 2) == 0 && state().getTurn() != turn));
+	int result = 0;
+	for (int i=depth;; i+=2) {
+	  if (! hasLastRecord(i) || ! lastRecord(i))
+	    break;
+	  if (lastRecord(i)->qrecord.threatmate.status(turn).status()
+	      != ThreatmateState::CHECK_AFTER_THREATMATE)
+	    break;
+	  ++result;
+	}
+	return result;
+      }
+      int countCheckAfterThreatmateSacrifice(Player turn, int depth=1) const
+      {
+	assert(((depth % 2) && state().getTurn() == turn)
+	       || ((depth % 2) == 0 && state().getTurn() != turn));
+	assert(depth > 0);
+	int result = 0;
+	for (int i=depth;; i+=2) {
+	  if (! hasLastRecord(i) || ! lastRecord(i))
+	    break;
+	  if (lastRecord(i)->qrecord.threatmate.status(turn).status()
+	      != ThreatmateState::CHECK_AFTER_THREATMATE)
+	    break;
+	  if (lastMove(i-1).capturePtype() != PTYPE_EMPTY)
+	    ++result;
+	}
+	return result;
+      }
     };
 
 #undef search_assert    
@@ -417,7 +448,6 @@ namespace osl
       {
 	if (best_move.isPass())
 	  return;
-	shared->history_table.setMove(curLimit(), best_move);
 	SearchState2Core::setKillerMove(best_move);
       }
       

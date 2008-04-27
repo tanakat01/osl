@@ -405,12 +405,15 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 		  int node_count, int best_value)
 {
   int checkmate_limit = 1;
-  if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), best_value))
-    checkmate_limit = node_count / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
-  else 
-    checkmate_limit = node_count / 8;
-
-  checkmate_limit += 100;
+  if (record->threatmate().maybeThreatmate(P)) {
+    if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), best_value))
+      checkmate_limit = node_count / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
+    else 
+      checkmate_limit = node_count / 8;
+    checkmate_limit += 100;
+  } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
+    checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
+  }
   if (true /*record_memorize*/)
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
 
@@ -743,10 +746,7 @@ all_moves_done:
     this->alpha_update.add(alpha_update);
     this->last_alpha_update.add(last_alpha_update);
   }
-register_table:
-  assert(best_value == minusInfty(P) || best_move.validMove());
-  assert(eval::isConsistentValue(best_value));
-  if (record && record->threatmate().maybeThreatmate(P)) {
+  if (record) {
     // もう一度，相手を詰ますことを考える
 #ifndef DONT_USE_CHECKMATE
     Move checkmate_move=Move::INVALID();
@@ -760,7 +760,9 @@ register_table:
     }
 #endif
   }
-
+register_table:
+  assert(best_value == minusInfty(P) || best_move.validMove());
+  assert(eval::isConsistentValue(best_value));
   if (isWinValue(alt(P), best_value))
   {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
