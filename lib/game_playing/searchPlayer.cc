@@ -53,7 +53,7 @@ SearchPlayer::SearchPlayer()
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
     stop_flag(0),
-    copy_history_table(false), plan_stop(false), root_ignore_moves(0)
+    plan_stop(false), root_ignore_moves(0)
 {
 }
 
@@ -64,7 +64,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),
-    stop_flag(0), copy_history_table(copy.copy_history_table), plan_stop(false),
+    stop_flag(0), plan_stop(false),
     root_ignore_moves(0)
 {
   if (copy.table_stack_ptr)

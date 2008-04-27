@@ -62,7 +62,6 @@ namespace osl
       boost::scoped_ptr<KeyOfMove> key_of_move;
       AlarmSwitch stop_flag;
       HistoryTable history_table;
-      bool copy_history_table;
       boost::scoped_ptr<search::HasTimer> searcher;
       /** 探索に入る前に止める */
       volatile bool plan_stop;
@@ -129,9 +128,6 @@ namespace osl
       static int secondsForThisMove(const GameState& state,
 				    int total_seconds_left, int byoyomi);
 
-      void setCopyHistoryTable(bool new_value=true) { 
-	copy_history_table = new_value;
-      }
       const HistoryTable& historyTable() const { return history_table; }
       void setStopSchedule(const misc::RealTime& new_timer);
     private:

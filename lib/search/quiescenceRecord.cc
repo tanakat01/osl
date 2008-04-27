@@ -62,6 +62,8 @@ QuiescenceRecord::dump(std::ostream& os) const
        << " t2 " << threat2.value << " " << record::csa::show(threat2.move);
   }
   os << "\n";
+  os << "checkmate read " << checkmate_nodes << "\t"
+     << "threatmate read " << threatmate_nodes << "\n";
   os << "best move " <<  record::csa::show(best_move) << "\n";
   os << "threatmate " <<  threatmate << "\n";
   os << "king8info " <<  king8info << "\n";
