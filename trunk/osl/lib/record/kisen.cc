@@ -119,7 +119,7 @@ namespace record
   }
 
   KisenIpxFile::KisenIpxFile(const std::string& fileName) 
-    :ifs(fileName.c_str()) 
+    :ifs(fileName.c_str()), file_name(fileName) 
   {
     if (! ifs)
       throw CsaIOError("KisenIpxFile not found");
