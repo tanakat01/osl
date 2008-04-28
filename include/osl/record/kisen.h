@@ -76,7 +76,7 @@ namespace osl
       const std::string getTitle(size_t index,Player pl);
       unsigned int getRating(size_t index,Player pl);
       unsigned int getResult(size_t index);
-      const std::string& getFileName() { return file_name; }
+      const std::string& getFileName() const { return file_name; }
     };
     /**
      * 「.kpf」という拡張子を持つ棋泉プラス形式ファイル.
