@@ -103,7 +103,7 @@ int osl::progress::
 Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 				 Position center)
 {  
-  const int min_x = center.x() - 2;
+  const int min_x = std::max(center.x() - 2, king.x() - 2);
   const int min_y = center.y() - 1;
 
   // Íø¤­
@@ -157,7 +157,8 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
       break;
     }
   }
-  for (int x = king.x() + 1; x < min_x + 5; ++x)
+  const int max_x = std::min(center.x() + 2, king.x() + 2);
+  for (int x = king.x() + 1; x <= max_x ; ++x)
   {
     int y_count = 0;
     int sum = 0;
