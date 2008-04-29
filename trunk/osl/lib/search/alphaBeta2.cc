@@ -19,6 +19,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/enter_king/enterKing.h"
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -745,6 +746,15 @@ all_moves_done:
   if (alpha_update) {
     this->alpha_update.add(alpha_update);
     this->last_alpha_update.add(last_alpha_update);
+  }
+  // 宣言勝
+  if (((curDepth() % 2) == 0)
+      && EnterKing::canDeclareWin<P>(state())) {
+    best_value = brinkmatePenalty(alt(P), std::max(1,16-curDepth())*256)
+      + eval.value();
+    record->setAbsoluteValue(Move::DeclareWin(), best_value,
+			     SearchTable::CheckmateSpecialDepth);
+    return best_value;
   }
   if (record) {
     // もう一度，相手を詰ますことを考える
