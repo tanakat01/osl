@@ -74,6 +74,9 @@ namespace osl
 	const int rank = progress / 8; // Ä´À°Ãæ
 	return Progress16(std::min(rank, 15));
       }
+      // Public for testing
+      template <Player Attack>
+      static int countEffectPieces(const NumEffectState& state);
     private:
       CArray<int,2> progresses, progress_bonuses, stand_progresses;
     public:

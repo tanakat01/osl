@@ -19,12 +19,14 @@ class ProgressEffect5x3Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testMakeProgress);
   CPPUNIT_TEST(testSymmetry);
+  CPPUNIT_TEST(testCountEffectPieces);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
   void testConsistentUpdate();
   void testMakeProgress();
   void testSymmetry();
+  void testCountEffectPieces();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
@@ -143,6 +145,41 @@ void ProgressEffect5x3Test::testSymmetry()
   }
 }
 
+void ProgressEffect5x3Test::testCountEffectPieces()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -KA * \n"
+			   "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+			   "P4 *  *  *  *  *  * -FU *  * \n"
+			   "P5 *  *  * -HI * +FU *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU+FU+FU+FU+FU * +FU+FU+FU\n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(0, progress::Effect5x3::countEffectPieces<BLACK>(state));
+    CPPUNIT_ASSERT_EQUAL(2, progress::Effect5x3::countEffectPieces<WHITE>(state));
+  }
+
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE-KI-KI * +RY *  *  * \n"
+			   "P2-KY-GI-KI *  *  *  * -FU-KY\n"
+			   "P3-FU-FU * -KY * +TO *  *  * \n"
+			   "P4 *  * -FU-FU * +KA *  * -FU\n"
+			   "P5 *  *  *  * +GI *  * -KE * \n"
+			   "P6+FU+UM+FU * +FU *  *  * +FU\n"
+			   "P7 * +FU * +FU *  *  *  *  * \n"
+			   "P8+KY+GI+GI *  *  *  *  *  * \n"
+			   "P9+OU+KE+KI *  *  * -RY *  * \n"
+			   "P+00KE00FU00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(3, progress::Effect5x3::countEffectPieces<BLACK>(state));
+    CPPUNIT_ASSERT_EQUAL(1, progress::Effect5x3::countEffectPieces<WHITE>(state));
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

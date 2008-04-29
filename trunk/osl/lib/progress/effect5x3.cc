@@ -263,6 +263,40 @@ Effect5x3::expect(const NumEffectState& state, Move move) const
   return new_progress;
 }
 
+template <osl::Player Attack>
+int osl::progress::
+Effect5x3::countEffectPieces(const NumEffectState& state)
+{
+  const Position king =
+    state.getKingPosition<PlayerTraits<Attack>::opponent>();
+  const Position center =
+    Centering5x3::adjustCenter(king);
+
+  const int min_x = center.x() - 2;
+  const int min_y = center.y() - 1;
+
+  PieceMask mask;
+  for (int dx = 0; dx < 5; ++dx)
+  {
+    for (int dy = 0; dy < 3; ++dy)
+    {
+      const Position target(min_x+dx, min_y+dy);
+      mask = mask | state.getEffect(target);
+    }
+  }
+  mask = mask & state.getOnBoardMask(Attack);
+  return mask.countBit();
+}
+
+namespace osl
+{
+  namespace progress
+  {
+    template int osl::progress::Effect5x3::countEffectPieces<BLACK>(const NumEffectState&);
+    template int osl::progress::Effect5x3::countEffectPieces<WHITE>(const NumEffectState&);
+  }
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
