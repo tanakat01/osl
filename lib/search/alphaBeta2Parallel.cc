@@ -332,7 +332,7 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
     for (int tid = 0;
 	 tid < max_threads && nblocks < max_thread_group;
 	 ++tid) {    
-      assert(pinfo->siblings[tid] == 0);
+      assert(pinfo->siblings[tid] == 0 || tid == thread_id);
       if (job[tid] || tid == thread_id) 	// he is working
 	continue;
       if (! isDescendant(waiting[tid], pinfo->parent))
