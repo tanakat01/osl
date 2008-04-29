@@ -11,7 +11,8 @@ bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 }
 
 template <osl::Player Turn>
-bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
+bool
+osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 {
   //手番, 持時間は省略
   assert(Turn == state.getTurn());
@@ -63,6 +64,15 @@ bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
     return false;
 
   return true;
+}
+
+namespace osl
+{
+  namespace enter_king
+  {
+    template bool osl::enter_king::EnterKing::canDeclareWin<BLACK>(const NumEffectState&);
+    template bool osl::enter_king::EnterKing::canDeclareWin<WHITE>(const NumEffectState&);
+  }
 }
 
 // ;;; Local Variables:
