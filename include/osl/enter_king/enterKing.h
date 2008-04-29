@@ -3,10 +3,7 @@
 #ifndef OSl_ENTERKING_H
 #define OSl_ENTERKING_H
 
-#include "osl/effect_util/effectUtil.h"
 #include "osl/state/numEffectState.h"
-#include "osl/move.h"
-#include "osl/pieceStand.h"
 
 namespace osl
 {
@@ -14,6 +11,8 @@ namespace osl
   {
     struct EnterKing
     {
+      static bool canDeclareWin(const NumEffectState& state);
+      template <Player P>
       static bool canDeclareWin(const NumEffectState& state);
     };
 

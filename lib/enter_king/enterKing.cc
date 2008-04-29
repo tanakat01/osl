@@ -4,20 +4,29 @@
 
 bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 {
+  if (state.getTurn() == BLACK)
+    return canDeclareWin<BLACK>(state);
+  else
+    return canDeclareWin<WHITE>(state);
+}
+
+template <osl::Player Turn>
+bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
+{
   //手番, 持時間は省略
-  const Player turn = state.getTurn();
+  assert(Turn == state.getTurn());
   const Position myKingPosition
-    = state.getKingPosition(turn);
+    = state.getKingPosition(Turn);
 
   //王手がかかっていないか
-  if ( state.hasEffectBy(alt(turn), myKingPosition) )
+  if ( state.hasEffectBy(alt(Turn), myKingPosition) )
     return false;
 
   //自玉が敵陣にいるか
   //先手なら1~3
   //後手なら7~9
   const int y = myKingPosition.y();
-  const int enemyCampMin = (turn==BLACK) ? 1 : 7;
+  const int enemyCampMin = (Turn==BLACK) ? 1 : 7;
   const int enemyCampMax = enemyCampMin + 2;
 
   if( (y < enemyCampMin) || (y > enemyCampMax) )
@@ -32,27 +41,25 @@ bool osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
   for (int i = enemyCampMin; i <= enemyCampMax; i++)
     for (int j=1; j<=9; j++){
       Piece pieceOnEnemyCamp = state.getPieceOnBoard(Position(j,i));
-      countPiece += ((pieceOnEnemyCamp!=Piece::EMPTY())&&(pieceOnEnemyCamp.owner()==turn));
-      if ( (pieceOnEnemyCamp!=Piece::EMPTY()) && (pieceOnEnemyCamp.owner()==turn) )
-	onEnemyCamp += 1 + 4 * ( (pieceOnEnemyCamp.ptype()==ROOK) || 
-				 (pieceOnEnemyCamp.ptype()==PROOK) || 
-				 (pieceOnEnemyCamp.ptype()==BISHOP) || 
-				 (pieceOnEnemyCamp.ptype()==PBISHOP) );
+      if (pieceOnEnemyCamp.isOnBoardByOwner<Turn>()) {
+	++countPiece;
+	onEnemyCamp += 1 + 4 * isMajor(pieceOnEnemyCamp.ptype());
+      }
     }
 
   if (countPiece < 11)
     return false;
 
   int onStand =
-      5 * state.countPiecesOnStand(turn, ROOK)
-    + 5 * state.countPiecesOnStand(turn, BISHOP)
-    + state.countPiecesOnStand(turn, GOLD)
-    + state.countPiecesOnStand(turn, SILVER)
-    + state.countPiecesOnStand(turn, KNIGHT)
-    + state.countPiecesOnStand(turn, LANCE)
-    + state.countPiecesOnStand(turn, PAWN);
+    5 * state.countPiecesOnStand<ROOK>(Turn)
+    + 5 * state.countPiecesOnStand<BISHOP>(Turn)
+    + state.countPiecesOnStand<GOLD>(Turn)
+    + state.countPiecesOnStand<SILVER>(Turn)
+    + state.countPiecesOnStand<KNIGHT>(Turn)
+    + state.countPiecesOnStand<LANCE>(Turn)
+    + state.countPiecesOnStand<PAWN>(Turn);
 
-  if ( onEnemyCamp + onStand < 27 + (turn==BLACK) )
+  if ( onEnemyCamp + onStand < 27 + (Turn==BLACK) )
     return false;
 
   return true;
