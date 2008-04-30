@@ -25,7 +25,7 @@ Effect5x3::makeProgressAll(Player defense, const NumEffectState& state,
 
 int osl::progress::
 Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
-			   Position king)
+			    Position king)
 {  
   const Position center = Centering5x3::adjustCenter(king);
 
@@ -44,6 +44,24 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
 	    Effect5x3_Table.getAttackEffect(attack,king,dx,dy);
 	}
     }
+  if (attack == BLACK && king.y() == 3)
+  {
+    for (int dx=0; dx<5; ++dx)
+    {
+      const Position target(min_x+dx,1);
+      sum_effect += state.countEffect(attack, target) *
+	Effect5x3_Table.getAttackEffect(attack,king,dx,0);
+    }
+  }
+  if (attack == WHITE && king.y() == 7)
+  {
+    for (int dx=0; dx<5; ++dx)
+    {
+      const Position target(min_x+dx,9);
+      sum_effect += state.countEffect(attack, target) *
+	Effect5x3_Table.getAttackEffect(attack,king,dx,0);
+    }
+  }
   return sum_effect / 2;
 }
 
@@ -102,9 +120,8 @@ template <osl::Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
 int osl::progress::
 Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 				 Position center)
-{
-  const int centered_min_x = center.x() - 2;;
-  const int min_x = std::max(center.x() - 2, king.x() - 2);
+{  
+  const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
   // Íø¤­
@@ -123,8 +140,7 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 	assert(effect >= 0);
       }
       sum_effect += effect *
-	Effect5x3_Table.getAttackEffect(Attack, king,
-					target.x() - centered_min_x, dy) / 2;
+	Effect5x3_Table.getAttackEffect(Attack, king, target.x() - min_x, dy) / 2;
 
     }
   }
@@ -148,8 +164,7 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 	  assert(effect >= 0);
 	}
 	sum += effect *
-	  Effect5x3_Table.getAttackEffect(Attack, king,
-					  x - centered_min_x, dy) / 2;
+	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
 	y_count++;
       }
     }
@@ -160,8 +175,7 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
       break;
     }
   }
-  const int max_x = std::min(center.x() + 2, king.x() + 2);
-  for (int x = king.x() + 1; x <= max_x ; ++x)
+  for (int x = king.x() + 1; x < min_x + 5; ++x)
   {
     int y_count = 0;
     int sum = 0;
@@ -181,7 +195,7 @@ Effect5x3::makeProgressAreaBonus(const NumEffectState& state, Position king,
 	  assert(effect >= 0);
 	}
 	sum += effect *
-	  Effect5x3_Table.getAttackEffect(Attack, king, x - centered_min_x, dy) / 2;
+	  Effect5x3_Table.getAttackEffect(Attack, king, x - min_x, dy) / 2;
 	y_count++;
       }
     }
