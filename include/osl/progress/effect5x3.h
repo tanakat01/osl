@@ -79,6 +79,7 @@ namespace osl
       static int countEffectPieces(const NumEffectState& state);
     private:
       CArray<int,2> progresses, progress_bonuses, stand_progresses;
+      void updateProgressBonuses(const NumEffectState& state);
     public:
       explicit Effect5x3(const NumEffectState& state);
       void changeTurn() {}
