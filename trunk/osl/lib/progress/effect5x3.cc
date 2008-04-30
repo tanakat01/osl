@@ -13,6 +13,7 @@ Effect5x3::Effect5x3(const NumEffectState& state)
   progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
   stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
   stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
+  updateProgressBonuses(state);
 }
 
 int osl::progress::
@@ -266,6 +267,7 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
   progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(new_state,new_state.getKingPosition<BLACK>());
   progresses[playerToIndex(BLACK)]+=stand_progresses[playerToIndex(BLACK)];
   progresses[playerToIndex(WHITE)]+=stand_progresses[playerToIndex(WHITE)];
+  updateProgressBonuses(new_state);
 }
 
 osl::progress::Effect5x3 osl::progress::
@@ -279,6 +281,25 @@ Effect5x3::expect(const NumEffectState& state, Move move) const
     new_progress.progresses[playerToIndex(alt_pl)] += new_progress.stand_progresses[playerToIndex(alt_pl)] - old;
   }
   return new_progress;
+}
+
+void osl::progress::
+Effect5x3::updateProgressBonuses(const NumEffectState& state)
+{
+  if (progress_bonuses[playerToIndex(BLACK)] != 0)
+  {
+    const int pieces = countEffectPieces<WHITE>(state);
+    progress_bonuses[playerToIndex(BLACK)] =
+      std::min(pieces * pieces,
+	       progress_bonuses[playerToIndex(BLACK)]);
+  }
+  if (progress_bonuses[playerToIndex(WHITE)] != 0)
+  {
+    const int pieces = countEffectPieces<BLACK>(state);
+    progress_bonuses[playerToIndex(WHITE)] =
+      std::min(pieces * pieces,
+	       progress_bonuses[playerToIndex(WHITE)]);
+  }
 }
 
 template <osl::Player Attack>
