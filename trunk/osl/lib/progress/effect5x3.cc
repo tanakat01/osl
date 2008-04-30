@@ -45,24 +45,6 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
 	    Effect5x3_Table.getAttackEffect(attack,king,dx,dy);
 	}
     }
-  if (attack == BLACK && king.y() == 3)
-  {
-    for (int dx=0; dx<5; ++dx)
-    {
-      const Position target(min_x+dx,1);
-      sum_effect += state.countEffect(attack, target) *
-	Effect5x3_Table.getAttackEffect(attack,king,dx,0);
-    }
-  }
-  if (attack == WHITE && king.y() == 7)
-  {
-    for (int dx=0; dx<5; ++dx)
-    {
-      const Position target(min_x+dx,9);
-      sum_effect += state.countEffect(attack, target) *
-	Effect5x3_Table.getAttackEffect(attack,king,dx,0);
-    }
-  }
   return sum_effect / 2;
 }
 
