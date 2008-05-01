@@ -24,6 +24,7 @@ osl::Player the_player = osl::BLACK;
 bool is_dump = false;
 int error_threshold = 500;
 bool is_determinate = false;
+int max_depth;
 
 /**
  * qsearch
@@ -40,7 +41,7 @@ int qsearch(const osl::state::SimpleState &s,
   // TODO include/osl/search/fixedEval.h 
 
   osl::state::HashEffectState state(s);
-  osl::search::SimpleHashTable table(100000, -16, false);
+  osl::search::SimpleHashTable table(100000, -1, false);
   osl::search::SearchStateCore::checkmate_t checkmate_searcher;
   osl::search::SearchStateCore core(state, checkmate_searcher);
   qsearch_t qs(core, table);
@@ -124,7 +125,7 @@ void doMain(const std::string& file_name)
       moves.erase(each, moves.end());
     }
 
-    if (moves.empty()) // found leaves
+    if (moves.empty() || depth > max_depth) // found leaves
     {
       const int value = qsearch(state, osl::Move::PASS(alt(state.getTurn())));
       if ( (the_player == osl::BLACK && value < -1 * error_threshold) ||
@@ -201,6 +202,8 @@ int main(int argc, char **argv)
      "threshold of evaluatoin value to recognize a finishing game.")
     ("determinate", bp::value<bool>(&is_determinate)->default_value(false),
      "only search the top weight move.")
+    ("max-depth", bp::value<int>(&max_depth)->default_value(100),
+     "do not go beyond this depth from the root")
     ("help,h", "show this help message.");
   bp::positional_options_description p;
   p.add("input-file", 1);
@@ -239,4 +242,3 @@ int main(int argc, char **argv)
 
   return 0;
 }
-
