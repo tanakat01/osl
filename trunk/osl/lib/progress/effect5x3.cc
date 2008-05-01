@@ -272,14 +272,14 @@ Effect5x3::updateProgressBonuses(const NumEffectState& state)
   {
     const int pieces = countEffectPieces<WHITE>(state);
     progress_bonuses[playerToIndex(BLACK)] =
-      std::min(pieces * pieces,
+      std::min(pieces * pieces * 4,
 	       progress_bonuses[playerToIndex(BLACK)]);
   }
   if (progress_bonuses[playerToIndex(WHITE)] != 0)
   {
     const int pieces = countEffectPieces<BLACK>(state);
     progress_bonuses[playerToIndex(WHITE)] =
-      std::min(pieces * pieces,
+      std::min(pieces * pieces * 4,
 	       progress_bonuses[playerToIndex(WHITE)]);
   }
 }
