@@ -1,20 +1,39 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/csa.h"
+#include "osl/record/kanjiPrint.h"
 #include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceSearch.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/stl/vector.h"
 #include "osl/misc/math.h"
 #include "osl/search/fixedEval.h"
-
-using namespace osl::record::opening;
-
+#include <boost/shared_ptr.hpp>
+#include <boost/program_options.hpp>
 #include <boost/progress.hpp>
 #include <boost/format.hpp>
+#include <boost/lambda/lambda.hpp>
+#include <boost/lambda/bind.hpp>
 #include <iostream>
 #include <deque>
+#include <vector>
 
-int qsearch(const osl::state::SimpleState &s, const osl::Move& lastMove)
+using namespace boost::lambda;
+using namespace osl::record::opening;
+
+osl::Player the_player = osl::BLACK;
+bool is_dump = false;
+int error_threshold = 500;
+bool is_determinate = false;
+
+/**
+ * qsearch
+ *
+ * @param s state
+ * @param lastMove
+ * @return evaluation value
+ */
+int qsearch(const osl::state::SimpleState &s, 
+            const osl::Move& lastMove)
 {
   typedef osl::search::QuiescenceSearch<osl::eval::PieceEval> qsearch_t;
 
@@ -26,13 +45,10 @@ int qsearch(const osl::state::SimpleState &s, const osl::Move& lastMove)
   osl::search::SearchStateCore core(state, checkmate_searcher);
   qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
-  const int eval = qs.search(state.getTurn(), ev, lastMove);
+  return qs.search(state.getTurn(), ev, lastMove);
   // const osl::Player player = lastMove.player();
   // if (osl::search::FixedEval::isWinValue(player, eval))
   //   return -1;
-  if (eval > 2000 || eval < -2000)
-    return -1;
-  return eval;
 }
 
 void showStatistics(const std::deque<int>& src)
@@ -45,22 +61,32 @@ void showStatistics(const std::deque<int>& src)
             << boost::format(" dev:   %g\n")  % dev;
 }
 
-int main(int argc, char **argv)
+void printUsage(std::ostream& out, 
+                char **argv,
+                const boost::program_options::options_description& command_line_options)
 {
-  if (argc != 2)
-  {
-    std::cerr << "Usage: " << argv[0] << " FILENAME" << std::endl;
-    return 1;
-  }
+  out <<
+    "Usage: " << argv[0] << " [options] <a_joseki_file.dat>\n"
+      << command_line_options 
+      << std::endl;
+}
 
-  WeightedBook book(argv[1]);
+
+
+void doMain(const std::string& file_name)
+{
+  osl::record::KanjiPrint printer(std::cerr, 
+                                  boost::shared_ptr<osl::record::Characters>(
+                                            new osl::record::KIFCharacters())
+                                  );
+  WeightedBook book(file_name.c_str());
   bool states[book.getTotalState()];
   memset(states, 0, sizeof(bool) * book.getTotalState());
   boost::progress_display progress(book.getTotalState());
 
   typedef std::pair<int, int> state_depth_t;
   osl::stl::vector<state_depth_t> stateToVisit;
-  stateToVisit.push_back(state_depth_t(book.getStartState(), 0));
+  stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
 
   typedef std::pair<int, int> eval_depth_t;
   std::deque<eval_depth_t> evals;
@@ -76,29 +102,66 @@ int main(int argc, char **argv)
     ++progress;
 
     const osl::state::SimpleState state = book.getBoard(stateIndex);
-    const osl::stl::vector<WMove> moves = book.getMoves(stateIndex);
-    if (moves.empty())
+    typedef std::vector<WMove> WMoveContainer;
+    WMoveContainer moves = book.getMoves(stateIndex);
+    if ( !moves.empty() &&
+          ((the_player == osl::BLACK && depth % 2 == 1) ||
+           (the_player == osl::WHITE && depth % 2 == 0)) )
+    {
+      std::sort(moves.begin(), moves.end(), 
+                bind(&osl::record::opening::WMove::getWeight, _1) >
+                bind(&osl::record::opening::WMove::getWeight, _2) );
+      int min = 1;
+      if (is_determinate)
+        min = moves.at(0).getWeight();
+
+      WMoveContainer::iterator each = moves.begin();
+      for (; each != moves.end(); ++each)
+      {
+        if (each->getWeight() < min)
+          break;
+      }
+      moves.erase(each, moves.end());
+    }
+
+    if (moves.empty()) // found leaves
     {
       const int value = qsearch(state, osl::Move::PASS(alt(state.getTurn())));
-      if (value>=0)
-        evals.push_back(eval_depth_t(value, depth));
-      else
+      if ( (the_player == osl::BLACK && value < -1 * error_threshold) ||
+           (the_player == osl::WHITE && value > error_threshold) )
+      {
         ++finishing_games;
-
+        if (is_dump)
+        {
+          std::cerr << std::endl;
+          std::cerr << "eval: " << value << std::endl;
+          printer.print(state);
+        }
+      }
+      else
+      {
+        evals.push_back(eval_depth_t(value, depth));
+      }
       continue;
     }
-    for (osl::stl::vector<WMove>::const_iterator each = moves.begin();
+
+    // recursively search the tree
+    for (std::vector<WMove>::const_iterator each = moves.begin();
          each != moves.end(); ++each)
     {
       const int nextIndex = each->getStateIndex();
       if (! states[nextIndex])
 	stateToVisit.push_back(state_depth_t(nextIndex, depth+1));
     } // each wmove
-  } // while
+  } // while loop
 
+  // Show the result
+  std::cout << std::endl;
+  std::cout << "Book: "   << file_name << "\n";
+  std::cout << "Player: " << the_player << "\n";
   std::cout << "FU=128 points\n";
   std::cout << 
-    boost::format("#states: %d (+ %d finishing games)\n") % evals.size() % finishing_games;
+    boost::format("#states: %d (+ %d finishing games over %d points)\n") % evals.size() % finishing_games % error_threshold;
   {
     std::cout << "Eval\n";
     std::deque<int> tmp;
@@ -115,5 +178,65 @@ int main(int argc, char **argv)
       tmp.push_back(each->second);
     showStatistics(tmp);
   }
+}
+
+
+int main(int argc, char **argv)
+{
+  std::string player_str;
+  std::string file_name;
+
+  namespace bp = boost::program_options;
+  bp::variables_map vm;
+  bp::options_description command_line_options;
+  command_line_options.add_options()
+    ("player,p", bp::value<std::string>(&player_str)->default_value("black"),
+     "specify a player, black or white, in whose point of view the book is validated. "
+     "default black.")
+    ("input-file,f", bp::value<std::string>(&file_name)->default_value("./joseki.dat"),
+     "a joseki file to validate.")
+    ("dump", bp::value<bool>(&is_dump)->default_value(false),
+     "dump finishing games' states")
+    ("threshold", bp::value<int>(&error_threshold)->default_value(500),
+     "threshold of evaluatoin value to recognize a finishing game.")
+    ("determinate", bp::value<bool>(&is_determinate)->default_value(false),
+     "only search the top weight move.")
+    ("help,h", "show this help message.");
+  bp::positional_options_description p;
+  p.add("input-file", 1);
+
+  try
+  {
+    bp::store(
+      bp::command_line_parser(
+	argc, argv).options(command_line_options).positional(p).run(), vm);
+    bp::notify(vm);
+    if (vm.count("help"))
+    {
+      printUsage(std::cout, argv, command_line_options);
+      return 0;
+    }
+  }
+  catch (std::exception &e)
+  {
+    std::cerr << "error in parsing options\n"
+	      << e.what() << std::endl;
+    printUsage(std::cerr, argv, command_line_options);
+    return 1;
+  }
+
+  if (player_str == "black")
+    the_player = osl::BLACK;
+  else if (player_str == "white")
+    the_player = osl::WHITE;
+  else
+  {
+    printUsage(std::cerr, argv, command_line_options);
+    return 1;
+  }
+
+  doMain(file_name);
+
+  return 0;
 }
 
