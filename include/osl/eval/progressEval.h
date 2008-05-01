@@ -137,11 +137,7 @@ namespace osl
 	}
 	else{
 	  cache=composeValue(
-#ifdef EXPERIMENTAL_EVAL
-	    opening_eval.value(progress16()), 
-#else
-	    opening_eval.value(), 
-#endif
+	    openingValue(), 
 	    endgame_eval.value(), 
 			     progress16(),
 			     current_progress.progress16bonus(BLACK),
@@ -217,11 +213,7 @@ namespace osl
       int minorPieceValue() const { 
 	return minor_piece_bonus.value(progress16()); 
       }
-#ifdef EXPERIMENTAL_EVAL
-      int openingValue(Progress16 p) const { return opening_eval.value(p); }
-#else
       int openingValue() const { return opening_eval.value(); }
-#endif
       int endgameValue() const { return endgame_eval.value(); }
 
       // public for debugging purpose only

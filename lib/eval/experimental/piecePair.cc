@@ -1,7 +1,6 @@
 /* piecePair.cc
  */
 #include "osl/eval/experimental/piecePair.h"
-#include <iostream>
 
 osl::eval::experimental::PiecePair::IndexTable osl::eval::experimental::PiecePair::plain_table;
 osl::CArray<osl::eval::experimental::PiecePair::IndexTable, 10> osl::eval::experimental::PiecePair::x_table, 
@@ -586,6 +585,12 @@ PiecePair::pieceValueDouble(const NumEffectState& state, Piece p, const Weights&
     ret += v;
   }
   return ret;
+}
+
+int osl::eval::experimental::
+PiecePair::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
+{
+  return pieceValueDouble(state, p, values)/2;
 }
 
 /* ------------------------------------------------------------------------- */

@@ -29,12 +29,7 @@ namespace osl
 	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values);
 	static int evalWithUpdateCompiled(const NumEffectState& state, Move moved, int last_value);
 
-	static int pieceValue(const NumEffectState& state, Piece p, const Weights& values)
-	{
-	  if (! p.isPiece())
-	    return 0;
-	  return pieceValueDouble(state, p, values)/2;
-	}
+	static int pieceValue(const NumEffectState& state, Piece p, const Weights& values);
 	static int pieceValueDouble(const NumEffectState& state, Piece p, const Weights&);
 	static int weight(Player attack, int index, const Weights& values)
 	{
