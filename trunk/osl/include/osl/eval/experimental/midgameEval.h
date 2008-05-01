@@ -38,21 +38,18 @@ namespace osl
 
 	int value() const
 	{
-	  return value(Progress16(0));
-	}
-	int value(Progress16 progress) const
-	{
 	  int ret = 0;
 	  for (size_t i=0; i<values.size(); ++i)
 	    ret += values[i];
-	  ret = ret * std::min(8, 1+progress.value()) / 8;
+	  ret = ret*5/8;
 	  ret += piece.value();
 	  ret = roundUp(ret);
 	  return ret;
 	}
+	int elementValue(size_t i) const { return values[i]; }
 	void update(const NumEffectState& new_state, Move last_move);
-	int expect(const NumEffectState& state, Move move) const { 
-	  return value(Progress16(0)) + captureValue(move.ptypeO()); 
+	int expect(const NumEffectState& /*state*/, Move move) const { 
+	  return value() + captureValue(move.ptypeO()); 
 	}
 
 	static int pieceValue(const NumEffectState&, Piece);

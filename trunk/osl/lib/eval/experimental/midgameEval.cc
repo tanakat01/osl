@@ -98,7 +98,7 @@ MidgameEval::update(const NumEffectState& new_state, Move last_move)
 int osl::eval::experimental::
 MidgameEval::pieceValue(const NumEffectState& state, Piece p)
 {
-  int sum = 0;
+  int sum = eval::Ptype_Eval_Table.value(p.ptypeO());
   sum += PIECEVALUE(0, state, p);
   sum += PIECEVALUE(1, state, p);
   sum += PIECEVALUE(2, state, p);
@@ -111,8 +111,7 @@ MidgameEval::showEvalSummary(const NumEffectState& state)
 {
   {
     MidgameEval e(state);
-    progress::Effect5x3 progress(state);
-    std::cerr << "value " << e.value(progress.progress16()) << "   ";
+    std::cerr << "value " << e.value() << "   ";
     for (size_t i=0; i<e.values.size(); ++i)
       std::cerr << "  " << e.values[i];
     std::cerr << "\n";
