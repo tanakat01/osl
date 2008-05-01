@@ -17,6 +17,7 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_generator/legalMoves.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/misc/nonBlockDelete.h"
 #include "osl/enter_king/enterKing.h"
@@ -1351,6 +1352,20 @@ computeBestMoveIteratively(int limit, const int step,
 #endif
   try
   {
+    if (table->verboseLevel() > 1)
+    {
+      MoveVector moves;
+      move_generator::LegalMoves::generate(state(), moves);
+      for (size_t i=0; i<moves.size(); ++i) {
+	HashKey key = currentHash().newHashWithMove(moves[i]);
+	const SimpleHashRecord *record = table->find(key);
+	if (! record || record->lowerLimit() < SearchTable::HistorySpecialDepth)
+	  continue;
+	std::cerr << "prebound value " << record::csa::show(moves[i])
+		  << " " << record->lowerBound() << " " << record->upperBound() << "\n";
+      }
+    }
+
     MoveLogProb search_move;
     alphaBetaSearchRoot(search_move, 0);
     if (table->verboseLevel() > 1)
@@ -1513,7 +1528,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (shared)
     shared->threadStart();
 #endif
-
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
     = table->allocate(currentHash(), limit);
