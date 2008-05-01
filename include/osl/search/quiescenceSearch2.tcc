@@ -758,7 +758,8 @@ searchMain(QuiescenceRecord *record,
   int cur_val = base_t::winByCheckmate(alt(P));
   if (has_record)
   {
-    if (! in_pv && record->lowerDepth() >= depth())
+    if ((! in_pv && record->lowerDepth() >= depth())
+	|| record->lowerDepth() >= QSearchTraits::HistorySpecialDepth)
     {
       if (EvalTraits<P>::notLessThan(record->lowerBound(), cur_val))
       {
@@ -796,7 +797,8 @@ searchMain(QuiescenceRecord *record,
       }
     }
 #endif
-    if (! in_pv && record->upperDepth() >= depth())
+    if ((! in_pv && record->upperDepth() >= depth())
+	|| record->upperDepth() >= QSearchTraits::HistorySpecialDepth)
     {
       if (EvalTraits<P>::betterThan(beta, record->upperBound()))
       {

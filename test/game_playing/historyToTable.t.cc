@@ -20,12 +20,14 @@ class HistoryToTableTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testDominance);
   CPPUNIT_TEST(testBestMoveInWin);
   CPPUNIT_TEST(testBestMoveInLose);
+  CPPUNIT_TEST(testLose);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCurrentState();
   void testDominance();
   void testBestMoveInWin();
   void testBestMoveInLose();
+  void testLose();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(HistoryToTableTest);
@@ -191,6 +193,48 @@ void HistoryToTableTest::testDominance()
     CPPUNIT_ASSERT_EQUAL(WHITE_WIN, record->upperBound());
   }
 
+}
+
+void HistoryToTableTest::testLose()
+{
+  const char *oute_string = 
+    "P1-KY *  *  *  *  *  *  *  * \n"
+    "P2 * -KY+TO *  * +NK * +HI * \n"
+    "P3 *  *  * -FU-KI * -KE * -FU\n"
+    "P4-FU * +NK *  * -OU *  *  * \n"
+    "P5 *  *  *  *  *  * -GI *  * \n"
+    "P6 *  *  *  *  *  *  * -FU * \n"
+    "P7 * +FU * +FU+FU+OU+FU * +FU\n"
+    "P8 * +GI+KI+GI *  *  *  * +GI\n"
+    "P9 *  *  *  *  *  *  * +KE+KY\n"
+    "P+00HI00KA00KA00KI00KI00KY00FU00FU00FU00FU00FU00FU00FU00FU\n"
+    "-\n"
+    "-3546GI\n"
+    "+4736OU\n"
+    "-4635GI\n"
+    "+3647OU\n";
+
+  CsaString oute_sennnichite(oute_string);
+  GameState state(oute_sennnichite.getInitialState());
+  const vector<Move> moves = oute_sennnichite.getRecord().getMoves();
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    CPPUNIT_ASSERT(state.state().isValidMove(moves[i]));
+    CPPUNIT_ASSERT(state.pushMove(moves[i]).isNormal());
+  }
+
+  SimpleHashTable table;
+  HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
+
+  HashKey key = state.state().getHash();
+  key = key.newHashWithMove(Move(Position(3,5),Position(4,6), SILVER, PTYPE_EMPTY, false, WHITE));
+  const SimpleHashRecord *record = table.find(key);
+  CPPUNIT_ASSERT(record);
+  CPPUNIT_ASSERT(record->hasLowerBound(limit));
+  CPPUNIT_ASSERT(record->hasUpperBound(limit));
+  CPPUNIT_ASSERT_EQUAL(BLACK_WIN, record->lowerBound());
+  CPPUNIT_ASSERT_EQUAL(BLACK_WIN, record->upperBound());
+  CPPUNIT_ASSERT(record->bestMove().getMove().isInvalid());
 }
 
 // ;;; Local Variables:
