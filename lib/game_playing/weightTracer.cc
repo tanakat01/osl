@@ -142,6 +142,46 @@ WeightTracer::selectMove() const
 }
 
 
+osl::game_playing::OpeningBookTracer* osl::game_playing::
+DeterminateWeightTracer::clone() const
+{
+  return new DeterminateWeightTracer(*this);
+}
+
+const osl::Move osl::game_playing::
+DeterminateWeightTracer::selectMove() const
+{
+  const vector<record::opening::WMove> moves = book.getMoves(state_index);
+
+  int max_weight_index = 0;
+  int max_weight = 0;
+  for (size_t i=0; i<moves.size(); ++i) {
+    if (max_weight < moves[i].getWeight()) {
+      max_weight = moves[i].getWeight();
+      max_weight_index = i;
+    }
+  }
+
+  if (max_weight == 0)
+    return Move::INVALID();
+
+  if (verbose) {
+    int sum = 0;
+    for (size_t i=0; i<moves.size(); ++i)
+      sum += moves[i].getWeight();
+    if (sum > 0) {
+      int weight = moves[max_weight_index].getWeight();
+      std::cerr << "book " 
+        	<< 100.0*weight/sum << '%' << std::endl;
+    }
+    else {
+      assert(false);
+    }
+  }
+
+  return moves[max_weight_index].getMove();
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -24,7 +24,7 @@ namespace osl
     {
     public:
       typedef record::opening::WeightedBook WeightedBook;
-    private:
+    protected:
       WeightedBook& book;
       int state_index, start_index;
       Player turn;
@@ -42,6 +42,20 @@ namespace osl
       bool isOutOfBook() const;
       void popMove();
     };
+
+    class DeterminateWeightTracer : public WeightTracer
+    {
+    public:
+      explicit DeterminateWeightTracer(WeightedBook& book, bool verbose=false)
+        : WeightTracer(book, verbose) {} 
+      DeterminateWeightTracer(const DeterminateWeightTracer& copy)
+        : WeightTracer(copy) {}
+      OpeningBookTracer* clone() const;
+
+      const Move selectMove() const;
+      
+    };
+
   } // namespace game_playing
 } // namespace osl
 
