@@ -1,8 +1,9 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/csa.h"
 #include "osl/record/kanjiPrint.h"
-#include "osl/search/quiescenceSearch.h"
-#include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
+#include "osl/search/simpleHashTable.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/stl/vector.h"
 #include "osl/misc/math.h"
@@ -24,7 +25,8 @@ osl::Player the_player = osl::BLACK;
 bool is_dump = false;
 int error_threshold = 500;
 int is_determinate = 0;		// test only top n moves.  0 for all
-int max_depth;
+int max_depth, non_determinate_depth;
+double ratio;		// use moves[n+1] when the weight[n+1] >= ratio*weight[n]
 
 /**
  * qsearch
@@ -36,17 +38,17 @@ int max_depth;
 int qsearch(const osl::state::SimpleState &s, 
             const osl::Move& lastMove)
 {
-  typedef osl::search::QuiescenceSearch<osl::eval::PieceEval> qsearch_t;
+  typedef osl::search::QuiescenceSearch2<osl::eval::PieceEval> qsearch_t;
 
   // TODO include/osl/search/fixedEval.h 
 
   osl::state::HashEffectState state(s);
   osl::search::SimpleHashTable table(100000, -1, false);
-  osl::search::SearchStateCore::checkmate_t checkmate_searcher;
-  osl::search::SearchStateCore core(state, checkmate_searcher);
+  osl::search::SearchState2Core::checkmate_t checkmate_searcher;
+  osl::search::SearchState2Core core(state, checkmate_searcher);
   qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
-  return qs.search(state.getTurn(), ev, lastMove);
+  return qs.search(state.getTurn(), ev, lastMove, 4);
   // const osl::Player player = lastMove.player();
   // if (osl::search::FixedEval::isWinValue(player, eval))
   //   return -1;
@@ -113,8 +115,20 @@ void doMain(const std::string& file_name)
                 bind(&osl::record::opening::WMove::getWeight, _1) >
                 bind(&osl::record::opening::WMove::getWeight, _2) );
       int min = 1;
-      if (is_determinate)
-        min = moves.at(std::min((size_t)is_determinate, moves.size()-1)).getWeight();
+      if (is_determinate) 
+      {
+	min = moves.at(0).getWeight();
+	if (depth <= non_determinate_depth) 
+	{
+	  for (int i=1; i<=std::min(is_determinate, (int)moves.size()-1); ++i) 
+	  {
+	    const int weight = moves.at(i).getWeight();
+	    if ((double)weight < (double)moves.at(i-1).getWeight()*ratio)
+	      break;
+	    min = weight;
+	  }
+	}
+      }
 
       WMoveContainer::iterator each = moves.begin();
       for (; each != moves.end(); ++each)
@@ -137,6 +151,7 @@ void doMain(const std::string& file_name)
           std::cerr << std::endl;
           std::cerr << "eval: " << value << std::endl;
           printer.print(state);
+	  std::cerr << "piece value:" << osl::PieceEval(state).value() << "\n" << state;
         }
       }
       else
@@ -206,8 +221,12 @@ int main(int argc, char **argv)
      "threshold of evaluatoin value to recognize a finishing game.")
     ("determinate", bp::value<int>(&is_determinate)->default_value(0),
      "only search the top n moves.  (0 for all,  1 for determinate).")
+    ("non-determinate-depth", bp::value<int>(&non_determinate_depth)->default_value(100),
+     "use the best move where the depth is greater than this value")
     ("max-depth", bp::value<int>(&max_depth)->default_value(100),
      "do not go beyond this depth from the root")
+    ("ratio", bp::value<double>(&ratio)->default_value(0.0),
+     "skip move[i] (i >= n), if weight[n] < weight[n-1]*ratio")
     ("help,h", "show this help message.");
   bp::positional_options_description p;
   p.add("input-file", 1);
@@ -246,3 +265,7 @@ int main(int argc, char **argv)
 
   return 0;
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

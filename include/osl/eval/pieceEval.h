@@ -6,6 +6,7 @@
 #include "osl/eval/ptypeEvalTraits.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/progress/progress32.h"
+#include "osl/progress/progress16.h"
 #include "osl/state/simpleState.h"
 #include "osl/misc/carray.h"
 #include <cassert>
@@ -152,6 +153,8 @@ namespace osl
       }
 
       const Progress32 progress32() const { return Progress32(0); }
+      const Progress16 progress16() const { return Progress16(0); }
+      static int seeScale() { return 1; }
       /**
        * QuiescenceSearch §Œªﬁ¥¢§«ª»Õ—
        */
@@ -177,6 +180,7 @@ namespace osl
 		 - Ptype_Eval_Table.value(capture_ptypeo));
 	}
       }
+      const PieceMask pins(Player) const { return PieceMask(); }
     };
 
   } // namespace eval
