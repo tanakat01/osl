@@ -23,7 +23,7 @@ using namespace osl::record::opening;
 osl::Player the_player = osl::BLACK;
 bool is_dump = false;
 int error_threshold = 500;
-bool is_determinate = false;
+int is_determinate = 0;		// test only top n moves.  0 for all
 int max_depth;
 
 /**
@@ -114,7 +114,7 @@ void doMain(const std::string& file_name)
                 bind(&osl::record::opening::WMove::getWeight, _2) );
       int min = 1;
       if (is_determinate)
-        min = moves.at(0).getWeight();
+        min = moves.at(std::min((size_t)is_determinate, moves.size()-1)).getWeight();
 
       WMoveContainer::iterator each = moves.begin();
       for (; each != moves.end(); ++each)
@@ -200,8 +200,8 @@ int main(int argc, char **argv)
      "dump finishing games' states")
     ("threshold", bp::value<int>(&error_threshold)->default_value(500),
      "threshold of evaluatoin value to recognize a finishing game.")
-    ("determinate", bp::value<bool>(&is_determinate)->default_value(false),
-     "only search the top weight move.")
+    ("determinate", bp::value<int>(&is_determinate)->default_value(0),
+     "only search the top n moves.  (0 for all,  1 for determinate).")
     ("max-depth", bp::value<int>(&max_depth)->default_value(100),
      "do not go beyond this depth from the root")
     ("help,h", "show this help message.");
