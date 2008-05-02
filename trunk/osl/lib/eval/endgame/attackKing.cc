@@ -207,6 +207,11 @@ Table::Table()
 	const Position b(x,2);
 	valueOf(king, WHITE, b, LANCE) = valueOf(king, WHITE, b, PAWN);
       }
+      if (king_y <= 7)
+      {
+	adhoc_adjust(valueOf(king, WHITE, Position(king_x, king_y + 2), PAWN),
+		     1.25);
+      }
       // 1段目の金類は価値を半分に
       for (int x=1; x<=9; ++x)
       {
