@@ -65,6 +65,10 @@ namespace record
 	      << " " << piece_on_stand << std::endl, false));
       move=Move(to,ptype,state.getTurn());
     }
+    if (! state.isValidMove(move,true)) {
+      std::cerr << "warning: bad move in kisen\n" << state << move << "\n";
+      return Move();
+    }
     assert(state.isValidMove(move,true) ||
 	   (std::cerr << state << move << std::endl, false));
     return move;
