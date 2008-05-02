@@ -162,7 +162,11 @@ void doMain(const std::string& file_name)
   std::cout << "Player: " << the_player << "\n";
   std::cout << "FU=128 points\n";
   std::cout << 
-    boost::format("#states: %d (+ %d finishing games over %d points)\n") % evals.size() % finishing_games % error_threshold;
+    boost::format("#states: %d (+ %d finishing games over %d points; max %d)\n") 
+                  % evals.size() 
+                  % finishing_games 
+                  % error_threshold 
+                  % max_depth;
   {
     std::cout << "Eval\n";
     std::deque<int> tmp;
