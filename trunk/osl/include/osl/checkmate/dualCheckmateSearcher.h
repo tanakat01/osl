@@ -73,6 +73,7 @@ namespace osl
 #endif
 	prover_t prover;
 	disprover_t disprover;
+	int num_cleared;
 	boost::shared_ptr<SharedOracles> shared;
 
 	CheckmatorWithOracle(Player attacker, size_t total_nodelimit);

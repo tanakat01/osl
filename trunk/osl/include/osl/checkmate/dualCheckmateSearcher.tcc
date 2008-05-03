@@ -18,7 +18,7 @@ CheckmatorWithOracle(Player attacker, size_t total_nodelimit)
     table_small(attacker),
     searcher_small(attacker, table_small, total_nodelimit),
 #endif
-    prover(table), disprover(table),
+    prover(table), disprover(table), num_cleared(0),
     shared(new SharedOracles(attacker))
 {
 }
@@ -33,7 +33,7 @@ CheckmatorWithOracle(const CheckmatorWithOracle& src)
     table_small(src.table.getAttacker()), 
     searcher_small(src.table.getAttacker(), table_small, src.searcher_small.totalNodeLimit()),
 #endif
-    prover(table), disprover(table),
+    prover(table), disprover(table), num_cleared(0),
     shared(src.shared)
 {
 }
@@ -202,7 +202,7 @@ isWinningState(int node_limit, NumEffectState& state,
   }
 #endif
 #ifdef OSL_SMP
-  if (node_limit < 80)
+  if (node_limit < 80+get(P).num_cleared*10)
   {
     // check if already recorded as checkmate
     const CheckHashRecord *record 
@@ -216,6 +216,8 @@ isWinningState(int node_limit, NumEffectState& state,
     }
     // clear table?
     if (get(P).table_small.size() >= 200000) {
+      if (get(P).table.size() > get(P).table_small.size())
+	get(P).num_cleared++;
       std::cerr << "clear table: main " << get(P).table.size()
 		<< " sub " << get(P).table_small.size() << "\n";
       get(P).table_small.clear();
