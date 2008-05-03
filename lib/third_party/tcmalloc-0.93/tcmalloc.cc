@@ -242,7 +242,7 @@ static SpinLock sample_period_lock(SpinLock::LINKER_INITIALIZED);
 
 // Parameters for controlling how fast memory is returned to the OS.
 
-DEFINE_double(tcmalloc_release_rate, 1,
+DEFINE_double(tcmalloc_release_rate, 10,
               "Rate at which we release unused memory to the system.  "
               "Zero means we never release memory back to the system.  "
               "Increase this flag to return memory faster; decrease it "
