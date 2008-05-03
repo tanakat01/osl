@@ -187,7 +187,7 @@ void doMain(const std::string& file_name)
   // Show the result
   std::cout << std::endl;
   std::cout << boost::format("Book: %s\n") % file_name;
-  std::cout << boost::format("Player: %s\n" % the_player;
+  std::cout << boost::format("Player: %s\n") % the_player;
   std::cout << "FU=128 points\n";
   std::cout << 
     boost::format("#states: %d (+ %d finishing games over %d points; max %d)\n") 
