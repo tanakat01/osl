@@ -18,15 +18,26 @@
 #include <deque>
 #include <vector>
 
+#include "osl/move.h"
+#include "osl/record/csaRecord.h"
+#include "osl/record/record.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/applyMove.h"
+#include <boost/shared_ptr.hpp>
+
 using namespace boost::lambda;
 using namespace osl::record::opening;
 
 osl::Player the_player = osl::BLACK;
 bool is_dump = false;
 int error_threshold = 500;
-int is_determinate = 0;		// test only top n moves.  0 for all
+int is_determinate = 0;	   // test only top n moves.  0 for all
 int max_depth, non_determinate_depth;
-double ratio;		// use moves[n+1] when the weight[n+1] >= ratio*weight[n]
+double ratio;		   // use moves[n+1] when the weight[n+1] >= ratio*weight[n]
+bool is_quick = false;
+
+boost::shared_ptr<osl::NumEffectState> state_to_compare;
+size_t state_count = 0;
 
 /**
  * qsearch
@@ -38,10 +49,9 @@ double ratio;		// use moves[n+1] when the weight[n+1] >= ratio*weight[n]
 int qsearch(const osl::state::SimpleState &s, 
             const osl::Move& lastMove)
 {
+  if (is_quick) return 0;
+
   typedef osl::search::QuiescenceSearch2<osl::eval::PieceEval> qsearch_t;
-
-  // TODO include/osl/search/fixedEval.h 
-
   osl::state::HashEffectState state(s);
   osl::search::SimpleHashTable table(100000, -1, false);
   osl::search::SearchState2Core::checkmate_t checkmate_searcher;
@@ -49,9 +59,6 @@ int qsearch(const osl::state::SimpleState &s,
   qsearch_t qs(core, table);
   osl::eval::PieceEval ev(state);
   return qs.search(state.getTurn(), ev, lastMove, 4);
-  // const osl::Player player = lastMove.player();
-  // if (osl::search::FixedEval::isWinValue(player, eval))
-  //   return -1;
 }
 
 void showStatistics(const std::deque<int>& src)
@@ -105,6 +112,12 @@ void doMain(const std::string& file_name)
     ++progress;
 
     const osl::state::SimpleState state = book.getBoard(stateIndex);
+
+    // see if the state presents in the book
+    if (state_to_compare && 
+        state == *state_to_compare)
+      ++state_count;
+
     typedef std::vector<WMove> WMoveContainer;
     WMoveContainer moves = book.getMoves(stateIndex);
     if ( !moves.empty() &&
@@ -173,8 +186,8 @@ void doMain(const std::string& file_name)
 
   // Show the result
   std::cout << std::endl;
-  std::cout << "Book: "   << file_name << "\n";
-  std::cout << "Player: " << the_player << "\n";
+  std::cout << boost::format("Book: %s\n") % file_name;
+  std::cout << boost::format("Player: %s\n" % the_player;
   std::cout << "FU=128 points\n";
   std::cout << 
     boost::format("#states: %d (+ %d finishing games over %d points; max %d)\n") 
@@ -198,6 +211,11 @@ void doMain(const std::string& file_name)
       tmp.push_back(each->second);
     showStatistics(tmp);
   }
+  if (state_to_compare)
+  {
+    std::cout << "\nthe state hits: " << state_count << std::endl;
+    printer.print(*state_to_compare);
+  }
 }
 
 
@@ -205,6 +223,8 @@ int main(int argc, char **argv)
 {
   std::string player_str;
   std::string file_name;
+  size_t csa_move_index;
+  std::string csa_file_name;
 
   namespace bp = boost::program_options;
   bp::variables_map vm;
@@ -227,6 +247,12 @@ int main(int argc, char **argv)
      "do not go beyond this depth from the root")
     ("ratio", bp::value<double>(&ratio)->default_value(0.0),
      "skip move[i] (i >= n), if weight[n] < weight[n-1]*ratio")
+    ("csa-move", bp::value<size_t>(&csa_move_index)->default_value(1),
+     "n-th-move state in the csa file")
+    ("csa", bp::value<std::string>(&csa_file_name)->default_value(""),
+     "a csa file name. See if a state in the game exists in the book or not.")
+    ("quick", bp::value<bool>(&is_quick)->default_value(false),
+     "skip quiescence search.")
     ("help,h", "show this help message.");
   bp::positional_options_description p;
   p.add("input-file", 1);
@@ -259,6 +285,30 @@ int main(int argc, char **argv)
   {
     printUsage(std::cerr, argv, command_line_options);
     return 1;
+  }
+
+  if (!csa_file_name.empty())
+  {
+    is_quick = true;
+    const osl::record::csa::CsaFile csa(csa_file_name);
+    const osl::record::Record record = csa.getRecord();
+    const osl::stl::vector<osl::Move> moves = record.getMoves();
+    const osl::SimpleState initialState = record.getInitialState();
+    state_to_compare.reset(new osl::NumEffectState(initialState));
+
+    if (csa_move_index < 1) csa_move_index = 1;
+    if (csa_move_index > moves.size()) csa_move_index = moves.size();
+    if ( (the_player == osl::BLACK && csa_move_index%2 == 0) ||
+         (the_player == osl::WHITE && csa_move_index%2 == 1) )
+    {
+      std::cout << "Invalid csa move index: " << csa_move_index << std::endl;
+      return -1;
+    }
+    for (size_t i=0; i < csa_move_index; i++)
+    {
+       const osl::Move& move = moves[i];
+       osl::ApplyMoveOfTurn::doMove(*state_to_compare, move);
+    }
   }
 
   doMain(file_name);
