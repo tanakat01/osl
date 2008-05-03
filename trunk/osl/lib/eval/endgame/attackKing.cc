@@ -190,7 +190,16 @@ Table::Table()
 	      }
 	      continue;
 	    }
-	    valueOf(king, WHITE, attacker, ptype) = black_attack;
+	    //成れない歩と桂は減点
+	    if ((ptype == PAWN && attack_y >= 5) ||
+		(ptype == KNIGHT && attack_y >= 6))
+	    {
+	      int new_black_attack = black_attack;
+	      adhoc_adjust(new_black_attack, 0.95);
+	      valueOf(king, WHITE, attacker, ptype) = new_black_attack;
+	    }
+	    else
+	      valueOf(king, WHITE, attacker, ptype) = black_attack;
 	  }
 	}
       }
