@@ -182,6 +182,7 @@ namespace osl
       int calculateEnterKingBonus(const NumEffectState& state);
       template <Player p>
       int calculateMiddleKingBonus(const NumEffectState& state);
+      int calculateRookRankBonus(const NumEffectState& state);
 
     public:
       static int infty()
