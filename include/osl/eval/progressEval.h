@@ -50,6 +50,7 @@ namespace osl
       // Records pinned pieces of a player, not the opponent's
       // (owner of pieces == player)
       CArray<PieceMask, 2> pin_mask;
+      CArray2d<int, 2, DR+1> can_check_pieces;
       int mobility_bonus;
       int attack_rooks;
       int effect_bonus;
@@ -58,6 +59,10 @@ namespace osl
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
       };
       mutable int cache;
+      template<Player P, Ptype PTYPE, Direction Dir, Direction LongDir>
+      void initializeCheckPieceDir(const NumEffectState &state, int count);
+      template <Player P, Ptype PTYPE>
+      void initializeCheckPiece(const NumEffectState &state);
     public:
       ProgressEvalGeneral(const NumEffectState& state);
       void changeTurn() {}
@@ -173,8 +178,9 @@ namespace osl
       }
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
-      void calculateAttackBonusEach(const NumEffectState& state,
-				    int& bonus);
+      int calculateAttackBonusEach(const NumEffectState& state);
+      template <Player Attack, Direction Dir>
+      int calculateAttackBonusOne(const NumEffectState& state);
       int calculateKnightCheck(const NumEffectState& state);
       template <osl::Player P>
       int calculateKnightCheckEach(const NumEffectState& state);
@@ -222,8 +228,7 @@ namespace osl
       int calculatePinBonus(const NumEffectState& state);
       int calculateMobilityBonus(const NumEffectState& state);
       int calculateAttackRooks(const NumEffectState& state);
-      void calculateAttackBonus(const NumEffectState& state,
-				int& bonus);
+      int calculateAttackBonus(const NumEffectState& state);
 
       int attackDefenseBonus() const
       {
