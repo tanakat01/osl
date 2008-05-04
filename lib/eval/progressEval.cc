@@ -9,6 +9,7 @@ using namespace osl::mobility;
 BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
 		     & (osl::eval::ProgressEval::ROUND_UP-1))
 		    == 0);
+
 template <class Opening>
 osl::eval::
 ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state) 
@@ -34,6 +35,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   attack_rooks = calculateAttackRooks(state);
   calculateAttackBonus(state, effect_bonus);
   effect_bonus += calculateKnightCheck(state);
+  effect_bonus += calculateRookRankBonus(state);
   effect_bonus += calculateEnterKingBonus<BLACK>(state);
   effect_bonus += calculateEnterKingBonus<WHITE>(state);
   effect_bonus += calculateMiddleKingBonus<BLACK>(state);
@@ -131,6 +133,7 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   attack_rooks = calculateAttackRooks(new_state);
   calculateAttackBonus(new_state, effect_bonus);
   effect_bonus += calculateKnightCheck(new_state);
+  effect_bonus += calculateRookRankBonus(new_state);
   effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
   effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
   effect_bonus += calculateMiddleKingBonus<BLACK>(new_state);
@@ -369,6 +372,56 @@ ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
     return PtypeEvalTraits<PAWN>::val * 2 * 16 * PlayerTraits<P>::offsetMul;
   }
   return 0;
+}
+
+template<class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateRookRankBonus(
+  const NumEffectState& state)
+{
+  int bonus = 0;
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    const Piece rook = state.getPieceOf(i);
+    const Player owner = rook.owner();
+    const int target_y = owner == BLACK ? 3 : 7;
+    const int inbetween_y = owner == BLACK ? 4 : 6;
+    if (rook.isOnBoard() && !rook.position().canPromote(owner))
+    {
+      const Piece rank5 = state.getPieceAt(Position(rook.position().x(), 5));
+      const Position rank3_pos(rook.position().x(), target_y);
+      if (state.hasEffectByPtype<SILVER>(
+	    owner,
+	    Position(rook.position().x(),
+	    inbetween_y)) &&
+	  !rank5.isOnBoardByOwner(alt(owner)) &&
+	  !state.getPieceAt(rank3_pos).isOnBoardByOwner(owner) &&
+	  state.countEffect(alt(owner), 
+			    Position(rook.position().x(), target_y)) <= 1)
+      {
+	if (rook.owner() == BLACK)
+	  bonus += PtypeEvalTraits<PAWN>::val * 2 * 16;
+	else
+	  bonus -= PtypeEvalTraits<PAWN>::val * 2 * 16;
+      }
+      else if (rank5.isOnBoardByOwner(owner) &&
+	       rank5.ptype() == PAWN &&
+	       state.hasEffectByPtype<ROOK>(owner, rank5.position()) &&
+	       !state.hasEffectBy(alt(owner),
+				      rank3_pos) &&
+		  state.countEffect(alt(owner),
+				    Position(rook.position().x(),
+						  inbetween_y)) <= 1)
+      {
+	if (rook.owner() == BLACK)
+	  bonus += PtypeEvalTraits<PAWN>::val * 2 * 16;
+	else
+	  bonus -= PtypeEvalTraits<PAWN>::val * 2 * 16;
+      }
+    }
+  }
+  return bonus;
 }
 
 template <class Opening>
