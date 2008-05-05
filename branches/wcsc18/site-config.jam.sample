@@ -1,0 +1,5 @@
+project site-config ;
+
+import feature : feature ;
+feature smp : off on : composite propagated optional ;
+

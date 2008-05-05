@@ -1,0 +1,462 @@
+/* speculativeAllMoves.cc
+ */
+#include "osl/game_playing/speculativeAllMoves.h"
+#include "osl/game_playing/gameState.h"
+#include "osl/game_playing/searchPlayer.h"
+#include "osl/search/timeControl.h"
+#include "osl/search/searchRecorder.h"
+#include "osl/search/shouldPromoteCut.h"
+#include "osl/search/searchMoveVector.h"
+#include "osl/search/simpleHashTable.h"
+#include "osl/category/categoryListUtil.h"
+#include "osl/category/standardMoveGenerator.h"
+#include "osl/move_generator/legalMoves.h"
+#include "osl/misc/realTime.h"
+#include "osl/record/csa.h"
+#include "osl/sennichite.h"
+#include "osl/misc/lightMutex.h"
+#include "osl/misc/nonBlockDelete.h"
+#include <boost/thread.hpp>
+#include <boost/thread/xtime.hpp>
+#include <exception>
+#include <iostream>
+#include <ctime>
+#include <unistd.h>
+
+osl::game_playing::SpeculativeAllMoves::
+ResultVector::ResultVector()
+{
+}
+
+osl::game_playing::SpeculativeAllMoves::
+ResultVector::~ResultVector()
+{
+}
+
+void osl::game_playing::SpeculativeAllMoves::ResultVector::
+add(Move prediction, const MoveWithComment& result)
+{
+  Mutex::scoped_lock lk(mutex);
+  data.push_back(std::make_pair(prediction, result));
+}
+const osl::game_playing::MoveWithComment* osl::game_playing::SpeculativeAllMoves::ResultVector::
+find(Move prediction) const
+{
+  Mutex::scoped_lock lk(mutex);
+  for (vector_t::const_iterator p=data.begin(); p!=data.end(); ++p) {
+    if (p->first == prediction)
+      return &p->second;
+  }
+  return 0;
+}
+void osl::game_playing::SpeculativeAllMoves::ResultVector::
+clear()
+{
+  Mutex::scoped_lock lk(mutex);
+  data.clear();
+}
+
+/* ------------------------------------------------------------------------- */
+
+struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::StatusLock
+{
+  volatile Status& status;
+  boost::mutex& mutex;
+  boost::condition *condition;
+  const Status in, out;
+  StatusLock(volatile Status *s, boost::mutex *m, boost::condition* c, Status i, Status o)
+    : status(*s), mutex(*m), condition(c), in(i), out(o)
+  {
+    boost::mutex::scoped_lock lk(mutex);
+    status = in;
+    condition->notify_all();
+  }
+  StatusLock(volatile Status *s, boost::mutex *m, Status i) 
+    : status(*s), mutex(*m), condition(0), in(i), out(*s)
+  {
+    boost::mutex::scoped_lock lk(mutex);
+    status = in;
+  }
+  ~StatusLock()
+  {
+    status = out;
+    if (condition)
+      condition->notify_all();
+  }
+};
+
+struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
+{
+  GameState& state;
+  SearchPlayer& player;
+  MoveVector tried_moves;
+  volatile Status& status;
+  boost::mutex& mutex;
+  int index;
+  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent) 
+    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1)
+  {
+  }
+  Move pickUpMove()
+  {
+    try
+    {
+      MoveWithComment result;
+      {
+	StatusLock lk(&status, &mutex, PREDICTION2);
+	player.setRootIgnoreMoves(&tried_moves);
+	result = player.selectBestMove(state, 1, 0);
+	player.setRootIgnoreMoves(0);
+      }
+#ifndef NDEBUG
+      if (result.move.isNormal()) {
+	std::cerr << "search prediction ";
+	std::cerr << record::csa::show(result.move);
+	std::cerr << "\n";
+      }
+#endif
+      return result.move;
+    }
+    catch (std::exception& e)
+    {
+      std::cerr << "Generator::bestMove " << e.what() << "\n";
+    }
+    return Move::INVALID();
+  }
+  const Move nextMove()
+  {
+    const Move move = pickUpMove();
+    if (! move.isNormal()) {
+      std::cerr << "finish\n";
+      return Move::INVALID();
+    }
+    tried_moves.push_back(move);
+    return move;
+  }
+};
+
+osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::SearchAllMoves(ResultVector& r)
+  : results(r), current_move(Move::INVALID()), status(INITIAL), seconds(-1),
+    stop_flag(false)
+{
+}
+
+osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::~SearchAllMoves()
+{
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::setUp(const GameState& main_state,
+		      const SearchPlayer& main_player,
+		      int standard_seconds, bool has_byoyomi)
+{
+  NonBlockDelete::reset(player);
+  try
+  {
+    player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
+    player->setVerbose(1);
+    player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 §Œ»æ ¨
+    state = main_state.clone();
+    generator.reset(new Generator(*state, *player, *this));
+    seconds = standard_seconds;
+  }
+  catch (std::exception& e)
+  {
+    player.reset();
+    std::cerr << "setUp " << e.what() << "\n";
+    throw;
+  }
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::run()
+{  
+  StatusLock lk(&status, &mutex, &condition, RUNNING, FINISHED);
+  if (! player)
+    return;
+  while (true) 
+  {
+    boost::thread::yield(); // test whether opponent's move has arrived
+    if (stop_flag)
+      return;
+    Move prediction;
+    {
+      StatusLock lk(&status, &mutex, PREDICTION1);
+      prediction = generator->nextMove();
+    }
+    if (! prediction.isNormal())
+      return;
+    if (stop_flag)
+      return;
+    const MoveWithComment result = testMove(prediction);
+    results.add(prediction, result);
+  }
+}
+
+const osl::game_playing::MoveWithComment osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::testMove(Move predicted_move)
+{
+  StatusLock lk(&status, &mutex, SEARCH1);
+  {
+    Mutex::scoped_lock lk(mutex);
+    current_move = predicted_move;
+  }
+  assert(state);
+  state->pushMove(predicted_move);
+  assert(player);
+  player->pushMove(predicted_move);
+  MoveWithComment result(Move::INVALID());
+  std::cerr << "\nprediction (" << seconds << ") "
+	    << record::csa::show(predicted_move) << " ";
+  const time_t now = time(0);
+  char ctime_buf[64];
+  std::cerr << ctime_r(&now, ctime_buf);
+  try
+  {
+    StatusLock lk(&status, &mutex, SEARCH2);
+    result = (seconds > 0)
+      ? player->searchWithSecondsForThisMove(*state, seconds)
+      : player->selectBestMove(*state, -1, -1); // infty
+    if (! stop_flag)
+      std::cerr << record::csa::show(result.move) << "\n";
+  }
+  catch (std::exception& e)
+  {
+    // TODO table full §œclear?
+    std::cerr << "error in speculative thread " << e.what() << "\n";
+    stop_flag = true;
+    NonBlockDelete::deleteAll();
+  }
+  catch (...)
+  {
+    std::cerr << "error in speculative thread\n";
+    stop_flag = true;
+  }
+  state->popMove();
+  player->popMove();
+  {
+    Mutex::scoped_lock lk(mutex);
+    current_move = Move::INVALID();
+  }
+  return result;
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::stopOtherThan(Move the_move)
+{
+  stop_flag = true;
+  if (currentMove() != the_move)
+    stopNow();
+  else
+  {
+    std::cerr << "match " << record::csa::show(the_move) << "\n";
+    assert(player);
+    player->setNextIterationCoefficient(4);
+    player->setVerbose(2);
+  }
+}
+      
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::stopNow()
+{
+  stop_flag = true;
+  waitRunning();
+  if (player && status != FINISHED)
+  {
+    std::cerr << "stopNow " << status << "\n";
+    const bool success
+      = player->stopSearchNow();
+    if (! success)
+      std::cerr << "stop search failed\n";
+  }
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::waitRunning()
+{
+  Mutex::scoped_lock lk(mutex);
+  while (status == INITIAL)
+  {
+    condition.wait(lk);
+    if (!player)
+      return;
+  }
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::setStopSchedule(const misc::RealTime& timer)
+{
+  if (player && status != FINISHED)
+  {
+    waitRunning();
+    player->setStopSchedule(timer);
+  }
+}
+
+const osl::Move osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::currentMove() const
+{
+  Mutex::scoped_lock lk(mutex);
+  return current_move;
+}
+
+/* ------------------------------------------------------------------------- */
+
+
+struct osl::game_playing::SpeculativeAllMoves::Runner
+{
+  SpeculativeAllMoves *parent;
+  Runner(SpeculativeAllMoves *p) : parent(p)
+  {
+  }
+  void operator()()
+  {
+    parent->searcher->run();
+  }
+};
+
+osl::game_playing::SpeculativeAllMoves::
+SpeculativeAllMoves()
+  : results(new ResultVector()), last_search_seconds(-1), has_byoyomi(false),
+    allowed(true)
+{
+}
+
+osl::game_playing::
+SpeculativeAllMoves::~SpeculativeAllMoves()
+{
+  stopAll();
+  selectBestMoveCleanUp();
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+startSpeculative(const boost::shared_ptr<GameState> state,
+		 const SearchPlayer& main_player)
+{
+  if (! allowed)
+    return;
+  
+  try
+  {
+    results->clear();
+    searcher.reset(new SearchAllMoves(*results));
+    searcher->setUp(*state, main_player, last_search_seconds, has_byoyomi);
+    thread.reset(new boost::thread(Runner(this)));
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << "startSpeculative " << e.what();
+    searcher.reset();
+  }
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+clearResource()
+{
+  assert(! thread);
+  searcher.reset();
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+stopOtherThan(Move the_move)
+{
+  if (searcher)
+    searcher->stopOtherThan(the_move);
+}
+
+void osl::game_playing::SpeculativeAllMoves::
+stopAll()
+{
+  if (searcher)
+    searcher->stopNow();
+}
+
+const osl::game_playing::MoveWithComment
+osl::game_playing::SpeculativeAllMoves::
+waitResult(Move last_move, int wait_for,
+	   SearchPlayer& main_player, int byoyomi)
+{
+  if (! allowed || ! searcher)
+    return MoveWithComment(Move::INVALID());
+
+  last_search_seconds = wait_for;
+  has_byoyomi = (byoyomi > 0);
+  
+  const time_t start_time = time(0);
+  assert(last_move.isNormal());
+  const MoveWithComment *result = 0;
+  bool stop_now = false;
+  if (searcher->currentMove() != last_move)
+  {
+    stop_now = true;
+    wait_for = 0;
+  }
+  const time_t stop_time = start_time + wait_for;
+
+  if (searcher->isFinished())
+  {
+    if ((result = results->find(last_move)))
+      goto found;
+    return MoveWithComment(Move::INVALID());
+  }
+  searcher->setStopSchedule(misc::RealTime(wait_for));
+  {
+    char ctime_buf[64];
+    std::cerr << "wait for (" << wait_for << ") "
+	      << ctime_r(&stop_time, ctime_buf);
+
+    while (true)
+    {
+      if ((result = results->find(last_move)))
+	break;
+      assert(searcher);
+      if (searcher->isFinished())
+	return MoveWithComment(Move::INVALID());
+    
+      if (! stop_now)
+      {
+	time_t now = time(0);
+	stop_now = now >= stop_time;
+      }
+      if (stop_now) {
+	searcher->stopNow();
+      }
+      boost::mutex::scoped_lock lk(searcher->mutex);
+      boost::xtime xt;
+      boost::xtime_get(&xt, boost::TIME_UTC);
+      xt.sec += 1;		// 1 sec
+      searcher->condition.timed_wait(lk, xt);
+    }
+  }
+found:
+  if (! searcher->isFinished())
+    searcher->stopNow();
+  if (result->move.isNormal()) {
+    SearchPlayer *player = searcher->currentPlayer();
+    if (player)
+      main_player.swapTable(*player);
+  }
+  return *result;
+}
+  
+void osl::game_playing::SpeculativeAllMoves::
+selectBestMoveCleanUp()
+{
+  if (! thread)
+    return;
+    
+  if (searcher && ! searcher->isFinished())
+    searcher->stopNow();
+  thread->join();
+  thread.reset();
+  if (searcher)
+    NonBlockDelete::reset(searcher);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -1,0 +1,22 @@
+import path ;
+
+import modules ;
+local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
+
+exe convert
+    : convert.cc openingBookConverter.cc
+    : <include>.
+    ;
+
+exe opening-validator
+    : opening-validator.cc
+    ;
+
+exe showOpening
+    : showOpening.cc
+    ;
+
+exe openingStatistics
+    : openingStatistics.cc
+      $(BOOST_ROOT)/libs/program_options/build//boost_program_options
+    ;

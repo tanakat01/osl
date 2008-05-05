@@ -1,0 +1,12 @@
+exe generate
+    : generate.cc
+    ;
+
+exe generatorstat
+    : generatorstat.cc
+    ;
+
+exe make_move
+    : make_move.cc
+    ;
+

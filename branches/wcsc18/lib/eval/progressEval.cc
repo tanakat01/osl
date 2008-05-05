@@ -1,0 +1,418 @@
+/* progressEval.cc
+ */
+#include "osl/eval/progressEval.h"
+#include "osl/container/pieceValues.h"
+#include "osl/state/numEffectState.h"
+
+using namespace osl::mobility;
+
+BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
+		     & (osl::eval::ProgressEval::ROUND_UP-1))
+		    == 0);
+template <class Opening>
+osl::eval::
+ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state) 
+  : opening_eval(state), endgame_eval(state),
+    current_progress(state), defense_effect(state),
+    minor_piece_bonus(state), major_pieces(0),
+    cache(INVALID)
+{
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == osl::BLACK)
+      ++major_pieces;
+  }
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == osl::BLACK)
+      ++major_pieces;
+  }
+  pin_bonus = calculatePinBonus(state);
+  mobility_bonus = calculateMobilityBonus(state);
+  attack_rooks = calculateAttackRooks(state);
+  calculateAttackBonus(state, effect_bonus);
+  effect_bonus += calculateKnightCheck(state);
+  effect_bonus += calculateEnterKingBonus<BLACK>(state);
+  effect_bonus += calculateEnterKingBonus<WHITE>(state);
+  effect_bonus += calculateMiddleKingBonus<BLACK>(state);
+  effect_bonus += calculateMiddleKingBonus<WHITE>(state);
+  assert(initialized());
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMobilityBonus(const NumEffectState& state)
+{
+  int val=0;
+  for(int i=PtypeTraits<ROOK>::indexMin;
+      i<PtypeTraits<ROOK>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>()){
+      int vc= RookMobility::countVerticalAll(BLACK,state,p);
+      int hc= RookMobility::countHorizontalAll(BLACK,state,p);
+      if(p.isPromoted()){
+       val+=MobilityTable::prookVertical[vc];
+       val+=MobilityTable::prookHorizontal[hc];
+      }
+      else{
+       val+=MobilityTable::rookVertical[vc];
+       val+=MobilityTable::rookHorizontal[hc];
+      }
+    }
+    else if(p.isOnBoardByOwner<WHITE>()){
+      int vc= RookMobility::countVerticalAll(WHITE,state,p);
+      int hc= RookMobility::countHorizontalAll(WHITE,state,p);
+      if(p.isPromoted()){
+       val-=MobilityTable::prookVertical[vc];
+       val-=MobilityTable::prookHorizontal[hc];
+      }
+      else{
+       val-=MobilityTable::rookVertical[vc];
+       val-=MobilityTable::rookHorizontal[hc];
+      }
+    }
+  }
+  for(int i=PtypeTraits<BISHOP>::indexMin;
+      i<PtypeTraits<BISHOP>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>()){
+      int c= BishopMobility::countAll(BLACK,state,p);
+      if(p.isPromoted())
+       val+=MobilityTable::pbishop[c];
+      else
+       val+=MobilityTable::bishop[c];
+    }
+    else if(p.isOnBoardByOwner<WHITE>()){
+      int c= BishopMobility::countAll(WHITE,state,p);
+      if(p.isPromoted())
+       val-=MobilityTable::pbishop[c];
+      else
+       val-=MobilityTable::bishop[c];
+    }
+  }
+  for(int i=PtypeTraits<LANCE>::indexMin;
+      i<PtypeTraits<LANCE>::indexLimit;++i){
+    Piece p=state.getPieceOf(i);
+    if(p.isOnBoardByOwner<BLACK>() && !p.isPromoted()){
+      int c= LanceMobility::countAll(BLACK,state,p);
+      val+=MobilityTable::lance[c];
+    }
+    else if(p.isOnBoardByOwner<WHITE>()  && !p.isPromoted()){
+      int c= LanceMobility::countAll(WHITE,state,p);
+      val-=MobilityTable::lance[c];
+    }
+  }
+  return val*128/100;
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_move)
+{
+  if (last_move.isPass())
+    return;
+  const Ptype captured = last_move.capturePtype();
+  if (captured != PTYPE_EMPTY && isMajor(captured))
+  {
+    if (last_move.player() == BLACK)
+      ++major_pieces;
+    else
+      --major_pieces;
+  }
+  opening_eval.update(new_state, last_move);
+  endgame_eval.update(new_state, last_move);
+  current_progress.update(new_state, last_move);
+  defense_effect.update(new_state, last_move);
+  minor_piece_bonus.update(new_state, last_move);
+  pin_bonus = calculatePinBonus(new_state);
+  mobility_bonus = calculateMobilityBonus(new_state);
+  attack_rooks = calculateAttackRooks(new_state);
+  calculateAttackBonus(new_state, effect_bonus);
+  effect_bonus += calculateKnightCheck(new_state);
+  effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
+  effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
+  effect_bonus += calculateMiddleKingBonus<BLACK>(new_state);
+  effect_bonus += calculateMiddleKingBonus<WHITE>(new_state);
+  invalidateCache();
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculatePinBonus(const NumEffectState& state)
+{
+  int bonus = 0;
+  const Piece black_king = state.getKingPiece<BLACK>();
+  const Piece white_king = state.getKingPiece<WHITE>();
+  osl::container::PieceMask white_mask =
+    pin_mask[playerToIndex(WHITE)] =
+    osl::effect_util::Pin::make(state, WHITE);
+  while (white_mask.any())
+  {
+    const Piece piece = state.getPieceOf(white_mask.takeOneBit());
+    bonus -= endgame_eval.valueOf(
+      black_king, white_king,
+      piece) / 4;
+  }
+
+  osl::container::PieceMask black_mask =
+    pin_mask[playerToIndex(BLACK)] = 
+    osl::effect_util::Pin::make(state, BLACK);
+  while (black_mask.any())
+  {
+    const Piece piece = state.getPieceOf(black_mask.takeOneBit());
+    bonus -= endgame_eval.valueOf(
+      black_king, white_king,
+      piece) / 4;
+  }
+	
+  return bonus;
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackRooks(const NumEffectState& state)
+{
+  int rooks = 0;
+  for(int i = PtypeTraits<ROOK>::indexMin;
+      i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    const Piece rook = state.getPieceOf(i);
+    if (rook.isOnBoard() && rook.position().canPromote(rook.owner()) &&
+	state.getKingPiece(alt(rook.owner())).position().canPromote(rook.owner()))
+    {
+      if (rook.owner() == BLACK)
+	++rooks;
+      else
+	--rooks;
+    }
+  }
+  return rooks;
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackBonus(const NumEffectState& state,
+				   int& bonus)
+{
+  int black_bonus, white_bonus;
+  calculateAttackBonusEach<BLACK>(state, black_bonus);
+  calculateAttackBonusEach<WHITE>(state, white_bonus);
+  bonus = black_bonus + white_bonus;
+}
+
+// P is attacking player
+template <class Opening>
+template <osl::Player P>
+void osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackBonusEach(const NumEffectState& state,
+				       int& bonus)
+{
+  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
+
+  int result = 0;
+  for (int y = std::max(king.y() - 1, 1); y <= std::min(king.y() + 1, 9); ++y)
+  {
+    for (int x = std::max(king.x() - 1, 1);
+	 x <= std::min(king.x() + 1, 9); ++x)
+    {
+      const Position target(x, y);
+      const Piece p = state.getPieceAt(target);
+      int effect_diff = (state.countEffect(P, target) -
+			 state.countEffect(PlayerTraits<P>::opponent, target));
+      if ((effect_diff >= 0 && p.isEmpty()) ||
+	  (effect_diff >= 1 && !p.isEmpty() &&
+	   p.owner() == PlayerTraits<P>::opponent))
+      {
+	if ((P == BLACK && y == king.y() + 1) ||
+	    (P == WHITE && y == king.y() - 1))
+	  result += PtypeEvalTraits<PAWN>::val * 4 * 16;
+	else if (y == king.y())
+	  result += (PtypeEvalTraits<PAWN>::val * 2 +
+		     PtypeEvalTraits<PAWN>::val / 2) * 16;
+	else
+	  result += PtypeEvalTraits<PAWN>::val * 2 * 16;
+      }
+    }
+  }
+  if (result > 0 && state.countPiecesOnStand(P, GOLD) > 0)
+    result += PtypeEvalTraits<PAWN>::val * 16;
+  if (P == BLACK)
+  {
+    bonus = result + result * current_progress.progress16(BLACK).value() / 16;
+  }
+  else
+  {
+    bonus = -result - result * current_progress.progress16(WHITE).value() / 16;
+  }
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateKnightCheck(const NumEffectState& state)
+{
+  return calculateKnightCheckEach<BLACK>(state) +
+    calculateKnightCheckEach<WHITE>(state);
+}
+
+// P is attacking player
+template <class Opening>
+template <osl::Player P>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateKnightCheckEach(const NumEffectState& state)
+{
+  const int bonus = (P == BLACK ? 1 : -1) *
+    (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
+  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
+  const Position up = king +
+    DirectionPlayerTraits<U,PlayerTraits<P>::opponent>::offset();
+  if (!state.hasEffectBy<PlayerTraits<P>::opponent>(king)
+      && ! state.getPieceAt(up).isEdge())
+  {
+    const Position ur =
+      up + DirectionPlayerTraits<UR,PlayerTraits<P>::opponent>::offset();
+    if (! state.getPieceAt(ur).isEdge() && 
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
+	(state.hasPieceOnStand<P, KNIGHT>() ||
+	 state.hasEffectByPtype<KNIGHT>(P, ur)))
+    {
+      if (state.hasPieceOnStand<P, GOLD>())
+	return bonus;
+      else
+	return bonus / 2;
+    }
+
+    const Position ul =
+      up + DirectionPlayerTraits<UL,PlayerTraits<P>::opponent>::offset();
+    if (! state.getPieceAt(ul).isEdge() && 
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
+	(state.hasPieceOnStand<P, KNIGHT>() ||
+	 state.hasEffectByPtype<KNIGHT>(P, ul)))
+    {
+      if (state.hasPieceOnStand<P, GOLD>())
+	return bonus;
+      else
+	return bonus / 2;
+    }
+  }
+  return 0;
+}
+
+// P is defense player
+template <class Opening>
+template <osl::Player P>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
+  const NumEffectState& state)
+{
+  const Position king = state.getKingPosition<P>();
+
+  if ((P == BLACK && king.y() > 4) ||
+      (P == WHITE && king.y() < 6))
+  {
+    return 0;
+  }
+
+  // If not the last rank, check one rank above
+  if ((P == BLACK && king.y() >= 2) ||
+      (P == WHITE && king.y() <= 8))
+  {
+    const int y = P == BLACK ? king.y() - 1 : king.y() + 1;
+    const int min_x = std::max(1, king.x() - 1);
+    const int max_x = std::min(9, king.x() + 1);
+    bool found_opening = false;
+    for (int x = min_x; x <= max_x; ++x)
+    {
+      Position pos(x, y);
+      Piece piece = state.getPieceAt(pos);
+      if (piece.isEmpty())
+      {
+	if (!state.hasEffectBy<PlayerTraits<P>::opponent>(pos))
+	  found_opening = true;
+	else if (state.countEffect(P, pos) <=
+		 state.countEffect(PlayerTraits<P>::opponent, pos))
+	  return 0;
+      }
+      else if (piece.owner() == PlayerTraits<P>::opponent)
+      {
+	return 0;
+      }
+      else if (piece.owner() == P)
+      {
+	if (state.countEffect(P, pos) <
+	    state.countEffect(PlayerTraits<P>::opponent, pos))
+	  return 0;
+      }
+      else
+	abort();
+    }
+    if (!found_opening)
+      return 0;
+  }
+
+  return PtypeEvalTraits<PAWN>::val * 16 * PlayerTraits<P>::offsetMul * 4;
+}
+
+// P is defense player
+template <class Opening>
+template <osl::Player P>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
+  const NumEffectState& state)
+{
+  const Position king = state.getKingPosition<P>();
+
+  if ((P == BLACK && king.y() >= 6 && major_pieces == 4) ||
+      (P == WHITE && king.y() <= 4 && major_pieces == 0))
+  {
+    return PtypeEvalTraits<PAWN>::val * 2 * 16 * PlayerTraits<P>::offsetMul;
+  }
+  return 0;
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::setValues(const SimpleState& state, Progress16 progress16,
+			PieceValues& out)
+{
+  PieceValues opening, endgame;
+  const NumEffectState nstate(state);
+  const progress_t progress(nstate);
+  const defense_t defense_effect(nstate);
+  const MinorPieceBonus minor_piece_bonus(state);
+  opening_eval_t::setValues(state, opening);
+  endgame_eval_t::setValues(state, endgame);
+  for (int i=0; i<Piece::SIZE; ++i)
+  {
+    out[i] = composeValue(opening[i] & (~1), endgame[i] & (~1), progress16,
+			  progress.progress16(BLACK),
+			  progress.progress16(WHITE),
+			  defense_effect.progress16(BLACK),
+			  defense_effect.progress16(WHITE),
+			  minor_piece_bonus.value(progress16), 0, 0, 0, 0);
+  }
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::setValues(const SimpleState& state, PieceValues& out)
+{
+  const NumEffectState nstate(state);
+  const progress_t progress(nstate);
+  setValues(state, progress.progress16(), out);
+}
+
+namespace osl
+{
+  namespace eval
+  {
+    template class ProgressEvalGeneral<progress_eval_opening_t>;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
