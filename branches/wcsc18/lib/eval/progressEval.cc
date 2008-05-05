@@ -29,16 +29,60 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
     if (state.getPieceOf(i).owner() == osl::BLACK)
       ++major_pieces;
   }
+  can_check_pieces.fill(0);
+  // knight and pawn are intentionally omitted
+  initializeCheckPiece<BLACK, ROOK>(state);
+  initializeCheckPiece<BLACK, BISHOP>(state);
+  initializeCheckPiece<BLACK, GOLD>(state);
+  initializeCheckPiece<BLACK, SILVER>(state);
+  //initializeCheckPiece<BLACK, LANCE>(state);
+  initializeCheckPiece<WHITE, ROOK>(state);
+  initializeCheckPiece<WHITE, BISHOP>(state);
+  initializeCheckPiece<WHITE, GOLD>(state);
+  initializeCheckPiece<WHITE, SILVER>(state);
+  //initializeCheckPiece<WHITE, LANCE>(state);
   pin_bonus = calculatePinBonus(state);
   mobility_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
-  calculateAttackBonus(state, effect_bonus);
+  effect_bonus = calculateAttackBonus(state);
   effect_bonus += calculateKnightCheck(state);
   effect_bonus += calculateEnterKingBonus<BLACK>(state);
   effect_bonus += calculateEnterKingBonus<WHITE>(state);
   effect_bonus += calculateMiddleKingBonus<BLACK>(state);
   effect_bonus += calculateMiddleKingBonus<WHITE>(state);
   assert(initialized());
+}
+
+template <class Opening>
+template<osl::Player P, osl::Ptype PTYPE>
+void osl::eval::
+ProgressEvalGeneral<Opening>::initializeCheckPiece(
+  const NumEffectState &state)
+{
+  if (state.hasPieceOnStand<P, PTYPE>())
+  {
+    int count = state.countPiecesOnStand(P, PTYPE);
+    initializeCheckPieceDir<P, PTYPE, UL, LONG_UL>(state, count);
+    initializeCheckPieceDir<P, PTYPE, U, LONG_U>(state, count);
+    initializeCheckPieceDir<P, PTYPE, UR, LONG_UR>(state, count);
+    initializeCheckPieceDir<P, PTYPE, L, LONG_L>(state, count);
+    initializeCheckPieceDir<P, PTYPE, R, LONG_R>(state, count);
+    initializeCheckPieceDir<P, PTYPE, DL, LONG_DL>(state, count);
+    initializeCheckPieceDir<P, PTYPE, D, LONG_D>(state, count);
+    initializeCheckPieceDir<P, PTYPE, DR, LONG_DR>(state, count);
+  }
+}
+
+template <class Opening>
+template<osl::Player P, osl::Ptype PTYPE, osl::Direction Dir, osl::Direction LongDir>
+void osl::eval::
+ProgressEvalGeneral<Opening>::initializeCheckPieceDir(
+  const NumEffectState &state,
+  int count)
+{
+  if (PtypeTraits<PTYPE>::moveMask & (DirectionTraits<Dir>::mask
+				      | DirectionTraits<LongDir>::mask))
+    can_check_pieces[PlayerTraits<P>::index][Dir] = count;
 }
 
 template <class Opening>
@@ -114,12 +158,95 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   if (last_move.isPass())
     return;
   const Ptype captured = last_move.capturePtype();
-  if (captured != PTYPE_EMPTY && isMajor(captured))
+  if (last_move.isDrop())
   {
-    if (last_move.player() == BLACK)
-      ++major_pieces;
-    else
-      --major_pieces;
+    const Ptype ptype = last_move.ptype();
+    if (ptype == ROOK)
+    {
+      --can_check_pieces[playerToIndex(last_move.player())][U];
+      --can_check_pieces[playerToIndex(last_move.player())][D];
+      --can_check_pieces[playerToIndex(last_move.player())][L];
+      --can_check_pieces[playerToIndex(last_move.player())][R];
+    }
+    else if (ptype == BISHOP)
+    {
+      --can_check_pieces[playerToIndex(last_move.player())][UL];
+      --can_check_pieces[playerToIndex(last_move.player())][DL];
+      --can_check_pieces[playerToIndex(last_move.player())][UR];
+      --can_check_pieces[playerToIndex(last_move.player())][DR];
+    }
+    if (ptype == GOLD)
+    {
+      --can_check_pieces[playerToIndex(last_move.player())][U];
+      --can_check_pieces[playerToIndex(last_move.player())][D];
+      --can_check_pieces[playerToIndex(last_move.player())][L];
+      --can_check_pieces[playerToIndex(last_move.player())][R];
+      --can_check_pieces[playerToIndex(last_move.player())][UL];
+      --can_check_pieces[playerToIndex(last_move.player())][UR];
+    }
+    else if (ptype == SILVER)
+    {
+      --can_check_pieces[playerToIndex(last_move.player())][U];
+      --can_check_pieces[playerToIndex(last_move.player())][UL];
+      --can_check_pieces[playerToIndex(last_move.player())][DL];
+      --can_check_pieces[playerToIndex(last_move.player())][UR];
+      --can_check_pieces[playerToIndex(last_move.player())][DR];
+    }
+#if 0
+    if (ptype == LANCE)
+    {
+      --can_check_pieces[playerToIndex(last_move.player())][U];
+    }
+#endif
+  }
+
+  if (captured != PTYPE_EMPTY)
+  {
+    const Ptype captured_base = unpromote(captured);
+    if (isMajor(captured_base))
+    {
+      if (last_move.player() == BLACK)
+	++major_pieces;
+      else
+	--major_pieces;
+    }
+    if (captured_base == ROOK)
+    {
+      ++can_check_pieces[playerToIndex(last_move.player())][U];
+      ++can_check_pieces[playerToIndex(last_move.player())][D];
+      ++can_check_pieces[playerToIndex(last_move.player())][L];
+      ++can_check_pieces[playerToIndex(last_move.player())][R];
+    }
+    else if (captured_base == BISHOP)
+    {
+      ++can_check_pieces[playerToIndex(last_move.player())][UL];
+      ++can_check_pieces[playerToIndex(last_move.player())][DL];
+      ++can_check_pieces[playerToIndex(last_move.player())][UR];
+      ++can_check_pieces[playerToIndex(last_move.player())][DR];
+    }
+    if (captured_base == GOLD)
+    {
+      ++can_check_pieces[playerToIndex(last_move.player())][U];
+      ++can_check_pieces[playerToIndex(last_move.player())][D];
+      ++can_check_pieces[playerToIndex(last_move.player())][L];
+      ++can_check_pieces[playerToIndex(last_move.player())][R];
+      ++can_check_pieces[playerToIndex(last_move.player())][UL];
+      ++can_check_pieces[playerToIndex(last_move.player())][UR];
+    }
+    else if (captured_base == SILVER)
+    {
+      ++can_check_pieces[playerToIndex(last_move.player())][U];
+      ++can_check_pieces[playerToIndex(last_move.player())][UL];
+      ++can_check_pieces[playerToIndex(last_move.player())][DL];
+      ++can_check_pieces[playerToIndex(last_move.player())][UR];
+      ++can_check_pieces[playerToIndex(last_move.player())][DR];
+    }
+#if 0
+    if (captured_base == LANCE)
+    {
+      ++can_check_pieces[playerToIndex(last_move.player())][U];
+    }
+#endif
   }
   opening_eval.update(new_state, last_move);
   endgame_eval.update(new_state, last_move);
@@ -129,7 +256,7 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   pin_bonus = calculatePinBonus(new_state);
   mobility_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
-  calculateAttackBonus(new_state, effect_bonus);
+  effect_bonus = calculateAttackBonus(new_state);
   effect_bonus += calculateKnightCheck(new_state);
   effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
   effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
@@ -192,60 +319,84 @@ ProgressEvalGeneral<Opening>::calculateAttackRooks(const NumEffectState& state)
 }
 
 template <class Opening>
-void osl::eval::
-ProgressEvalGeneral<Opening>::calculateAttackBonus(const NumEffectState& state,
-				   int& bonus)
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackBonus(const NumEffectState& state)
 {
-  int black_bonus, white_bonus;
-  calculateAttackBonusEach<BLACK>(state, black_bonus);
-  calculateAttackBonusEach<WHITE>(state, white_bonus);
-  bonus = black_bonus + white_bonus;
+  return calculateAttackBonusEach<BLACK>(state) +
+    calculateAttackBonusEach<WHITE>(state);
+}
+
+template <class Opening>
+template <osl::Player Attack, osl::Direction Dir>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
+  const NumEffectState& state)
+{
+  const Player defense = PlayerTraits<Attack>::opponent;
+  const Position king = state.getKingPosition<defense>();
+
+  const Position target = king + DirectionPlayerTraits<Dir, defense>::offset();
+  int result = 0;
+
+  if (target.isValid())
+  {
+    const Piece p = state.getPieceAt(target);
+    int effect_diff = (state.countEffect(Attack, target) -
+		       state.countEffect(PlayerTraits<Attack>::opponent, target));
+    if ((effect_diff >= 0 && p.isEmpty()) ||
+	(effect_diff >= 1 && !p.isEmpty() &&
+	 p.owner() == PlayerTraits<Attack>::opponent))
+    {
+      if (Dir == UL || Dir == U || Dir == UR)
+	result = PtypeEvalTraits<PAWN>::val * 3 * 16;
+      else if (Dir == L || Dir == R)
+	result = (PtypeEvalTraits<PAWN>::val * 1 +
+		   PtypeEvalTraits<PAWN>::val / 2) * 16;
+      else
+	result = PtypeEvalTraits<PAWN>::val * 1 * 16;
+
+      if ((effect_diff > 0 &&
+	   (target.canPromote<Attack>() ||
+	    state.hasEffectByPtype<GOLD>(Attack,target) ||
+	    state.hasEffectByPtype<SILVER>(Attack,target) ||
+	    state.hasEffectByPtype<ROOK>(Attack,target) ||
+	    state.hasEffectByPtype<BISHOP>(Attack,target))) ||
+	  (p.isEmpty() &&
+	   can_check_pieces[PlayerTraits<Attack>::index][Dir] > 0))
+      {
+	if (Dir == UL || Dir == U || Dir == UR)
+	  result += PtypeEvalTraits<PAWN>::val * 16 * 2;
+	else
+	  result += PtypeEvalTraits<PAWN>::val * 16;
+      }
+    }
+  }
+
+  if (Attack == BLACK)
+    return result;
+  else
+    return -result;
 }
 
 // P is attacking player
 template <class Opening>
 template <osl::Player P>
-void osl::eval::
-ProgressEvalGeneral<Opening>::calculateAttackBonusEach(const NumEffectState& state,
-				       int& bonus)
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
+  const NumEffectState& state)
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
 
   int result = 0;
-  for (int y = std::max(king.y() - 1, 1); y <= std::min(king.y() + 1, 9); ++y)
-  {
-    for (int x = std::max(king.x() - 1, 1);
-	 x <= std::min(king.x() + 1, 9); ++x)
-    {
-      const Position target(x, y);
-      const Piece p = state.getPieceAt(target);
-      int effect_diff = (state.countEffect(P, target) -
-			 state.countEffect(PlayerTraits<P>::opponent, target));
-      if ((effect_diff >= 0 && p.isEmpty()) ||
-	  (effect_diff >= 1 && !p.isEmpty() &&
-	   p.owner() == PlayerTraits<P>::opponent))
-      {
-	if ((P == BLACK && y == king.y() + 1) ||
-	    (P == WHITE && y == king.y() - 1))
-	  result += PtypeEvalTraits<PAWN>::val * 4 * 16;
-	else if (y == king.y())
-	  result += (PtypeEvalTraits<PAWN>::val * 2 +
-		     PtypeEvalTraits<PAWN>::val / 2) * 16;
-	else
-	  result += PtypeEvalTraits<PAWN>::val * 2 * 16;
-      }
-    }
-  }
-  if (result > 0 && state.countPiecesOnStand(P, GOLD) > 0)
-    result += PtypeEvalTraits<PAWN>::val * 16;
-  if (P == BLACK)
-  {
-    bonus = result + result * current_progress.progress16(BLACK).value() / 16;
-  }
-  else
-  {
-    bonus = -result - result * current_progress.progress16(WHITE).value() / 16;
-  }
+  result += calculateAttackBonusOne<P, UL>(state);
+  result += calculateAttackBonusOne<P, U>(state);
+  result += calculateAttackBonusOne<P, UR>(state);
+  result += calculateAttackBonusOne<P, L>(state);
+  result += calculateAttackBonusOne<P, R>(state);
+  result += calculateAttackBonusOne<P, DL>(state);
+  result += calculateAttackBonusOne<P, D>(state);
+  result += calculateAttackBonusOne<P, DR>(state);
+  return  result * current_progress.progress16(BLACK).value() * 2 / 16;
 }
 
 template <class Opening>

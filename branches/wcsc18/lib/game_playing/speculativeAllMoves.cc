@@ -85,6 +85,10 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::StatusLock
   }
 };
 
+struct Suicide
+{
+};
+
 struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 {
   GameState& state;
@@ -120,6 +124,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
     catch (std::exception& e)
     {
       std::cerr << "Generator::bestMove " << e.what() << "\n";
+      throw Suicide();
     }
     return Move::INVALID();
   }
@@ -228,11 +233,13 @@ SearchAllMoves::testMove(Move predicted_move)
     std::cerr << "error in speculative thread " << e.what() << "\n";
     stop_flag = true;
     NonBlockDelete::deleteAll();
+    throw Suicide();
   }
   catch (...)
   {
     std::cerr << "error in speculative thread\n";
     stop_flag = true;
+    throw Suicide();
   }
   state->popMove();
   player->popMove();
@@ -349,6 +356,7 @@ startSpeculative(const boost::shared_ptr<GameState> state,
   {
     std::cerr << "startSpeculative " << e.what();
     searcher.reset();
+    throw Suicide();
   }
 }
 
