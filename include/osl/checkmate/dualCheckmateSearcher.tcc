@@ -218,8 +218,9 @@ isWinningState(int node_limit, NumEffectState& state,
     if (get(P).table_small.size() >= 200000) {
       if (get(P).table.size() > get(P).table_small.size())
 	get(P).num_cleared++;
-      std::cerr << "clear table: main " << get(P).table.size()
-		<< " sub " << get(P).table_small.size() << "\n";
+      if (get(P).table.size() >= 200000*8) 
+	std::cerr << "clear table: main " << get(P).table.size()
+		  << " sub " << get(P).table_small.size() << "\n";
       get(P).table_small.clear();
     }
     // search

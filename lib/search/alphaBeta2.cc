@@ -413,7 +413,8 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     else 
       checkmate_limit = node_count / 8;
     checkmate_limit += 100;
-  } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
+  } else if (record->threatmate().mayHaveCheckmate(alt(P))
+	     && countCheckAfterThreatmateSacrifice(alt(P),2)) {
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
   }
   if (true /*record_memorize*/)

@@ -98,6 +98,10 @@ CsaClient::setShowMoveWithComment(bool value)
   show_move_with_comment = value;
 }
 
+struct Suicide
+{
+};
+
 void osl::game_playing::
 CsaClient::processComputerMove(const MoveWithComment& selected, 
 			       int my_think_time)
@@ -114,6 +118,7 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     }
     else
     {
+      throw Suicide();
       os << "%TORYO\n";
       logger->resign(state->state().getTurn());
     }
