@@ -43,15 +43,15 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   initializeCheckPiece<WHITE, SILVER>(state);
   initializeCheckPiece<WHITE, LANCE>(state);
   pin_bonus = calculatePinBonus(state);
-  mobility_bonus = calculateMobilityBonus(state);
+  progress_independent_bonus = calculateMobilityBonus(state);
   attack_rooks = calculateAttackRooks(state);
-  effect_bonus = calculateAttackBonus(state);
-  effect_bonus += calculateKnightCheck(state);
-  effect_bonus += calculateRookRankBonus(state);
-  effect_bonus += calculateEnterKingBonus<BLACK>(state);
-  effect_bonus += calculateEnterKingBonus<WHITE>(state);
-  effect_bonus += calculateMiddleKingBonus<BLACK>(state);
-  effect_bonus += calculateMiddleKingBonus<WHITE>(state);
+  progress_dependent_bonus = calculateAttackBonus(state);
+  progress_independent_bonus += calculateKnightCheck(state);
+  progress_independent_bonus += calculateRookRankBonus(state);
+  progress_independent_bonus += calculateEnterKingBonus<BLACK>(state);
+  progress_independent_bonus += calculateEnterKingBonus<WHITE>(state);
+  progress_independent_bonus += calculateMiddleKingBonus<BLACK>(state);
+  progress_independent_bonus += calculateMiddleKingBonus<WHITE>(state);
   assert(initialized());
 }
 
@@ -150,7 +150,7 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonus(const NumEffectState& state
       val-=MobilityTable::lance[c];
     }
   }
-  return val*128/100;
+  return val*128/100 * 12;
 }
 
 template <class Opening>
@@ -252,15 +252,15 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   defense_effect.update(new_state, last_move);
   minor_piece_bonus.update(new_state, last_move);
   pin_bonus = calculatePinBonus(new_state);
-  mobility_bonus = calculateMobilityBonus(new_state);
+  progress_independent_bonus = calculateMobilityBonus(new_state);
   attack_rooks = calculateAttackRooks(new_state);
-  effect_bonus = calculateAttackBonus(new_state);
-  effect_bonus += calculateKnightCheck(new_state);
-  effect_bonus += calculateRookRankBonus(new_state);
-  effect_bonus += calculateEnterKingBonus<BLACK>(new_state);
-  effect_bonus += calculateEnterKingBonus<WHITE>(new_state);
-  effect_bonus += calculateMiddleKingBonus<BLACK>(new_state);
-  effect_bonus += calculateMiddleKingBonus<WHITE>(new_state);
+  progress_dependent_bonus = calculateAttackBonus(new_state);
+  progress_independent_bonus += calculateKnightCheck(new_state);
+  progress_independent_bonus += calculateRookRankBonus(new_state);
+  progress_independent_bonus += calculateEnterKingBonus<BLACK>(new_state);
+  progress_independent_bonus += calculateEnterKingBonus<WHITE>(new_state);
+  progress_independent_bonus += calculateMiddleKingBonus<BLACK>(new_state);
+  progress_independent_bonus += calculateMiddleKingBonus<WHITE>(new_state);
   invalidateCache();
 }
 
@@ -568,8 +568,9 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
 
 template <class Opening>
 void osl::eval::
-ProgressEvalGeneral<Opening>::setValues(const SimpleState& state, Progress16 progress16,
-			PieceValues& out)
+ProgressEvalGeneral<Opening>::setValues(const SimpleState& state,
+					Progress16 progress16,
+					PieceValues& out)
 {
   PieceValues opening, endgame;
   const NumEffectState nstate(state);
