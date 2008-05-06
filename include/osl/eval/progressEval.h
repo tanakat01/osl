@@ -51,9 +51,9 @@ namespace osl
       // (owner of pieces == player)
       CArray<PieceMask, 2> pin_mask;
       CArray2d<int, 2, DR+1> can_check_pieces;
-      int mobility_bonus;
       int attack_rooks;
-      int effect_bonus;
+      int progress_independent_bonus;
+      int progress_dependent_bonus;
       int major_pieces;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
@@ -98,8 +98,8 @@ namespace osl
 			      Progress16 black_defense,
 			      Progress16 white_defense,
 			      int minor_piece_bonus,
-			      int pin_bonus, int mobility_bonus,
-			      int attack_rooks, int effect_bonus)
+			      int pin_bonus, int progress_independent_bonus,
+			      int attack_rooks, int progress_dependent_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
 	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
@@ -119,14 +119,14 @@ namespace osl
 						       white_defense))
 				/ 16);
 
-	result += mobility_bonus * 12;
+	result += progress_independent_bonus;
 	result += minor_piece_bonus;
 	result += pin_bonus * progress16.value() / 16;
 	if (attack_rooks == 2)
 	  result += (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
 	else if (attack_rooks == -2)
 	  result -= (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
-	result += effect_bonus;
+	result += progress_dependent_bonus;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
 	return result;
@@ -144,14 +144,15 @@ namespace osl
 	  cache=composeValue(
 	    openingValue(), 
 	    endgame_eval.value(), 
-			     progress16(),
-			     current_progress.progress16bonus(BLACK),
-			     current_progress.progress16bonus(WHITE),
-			     defense_effect.progress16(BLACK),
-			     defense_effect.progress16(WHITE),
-			     minor_piece_bonus.value(progress16()),
-			     pin_bonus, mobility_bonus, attack_rooks,
-			     effect_bonus);
+	    progress16(),
+	    current_progress.progress16bonus(BLACK),
+	    current_progress.progress16bonus(WHITE),
+	    defense_effect.progress16(BLACK),
+	    defense_effect.progress16(WHITE),
+	    minor_piece_bonus.value(progress16()),
+	    pin_bonus, progress_independent_bonus,
+	    attack_rooks,
+	    progress_dependent_bonus);
 	  return cache;
 	}
       }
@@ -167,14 +168,16 @@ namespace osl
 	if (move.isPass())
 	  return value();
 	progress_t new_progress = current_progress.expect(state, move);
-	return composeValue(opening_eval.expect(state, move), endgame_eval.expect(state, move), 
+	return composeValue(opening_eval.expect(state, move),
+			    endgame_eval.expect(state, move), 
 			    progress16(), new_progress.progress16(BLACK),
 			    new_progress.progress16(WHITE),
 			    defense_effect.progress16(BLACK),
 			    defense_effect.progress16(WHITE),
 			    minor_piece_bonus.value(progress16()),
-			    pin_bonus, mobility_bonus, attack_rooks,
-			    effect_bonus);
+			    pin_bonus, progress_independent_bonus,
+			    attack_rooks,
+			    progress_dependent_bonus);
       }
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
