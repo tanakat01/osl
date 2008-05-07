@@ -29,6 +29,14 @@ namespace osl
 {
   namespace eval
   {
+    struct ProgressDebugInfo
+    {
+      int eval, opening, endgame;
+      int progress, progress_bonus;
+      int progress_independent_bonus, progress_dependent_bonus;
+      int minor_piece_bonus, pin_bonus;
+    };
+
     /**
      * ½øÈ×¤È½ªÈ×¤ÎÆâÊ¬¤ò»È¤¦É¾²Á´Ø¿ô.
      */
@@ -211,6 +219,7 @@ namespace osl
       }
       int openingValue() const { return opening_eval.value(); }
       int endgameValue() const { return endgame_eval.value(); }
+      ProgressDebugInfo debugInfo() const;
 
       // public for debugging purpose only
       // also updates pin_mask
