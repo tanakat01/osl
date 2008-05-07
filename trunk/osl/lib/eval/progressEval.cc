@@ -26,7 +26,6 @@ ProgressEvalGeneral<Opening>::expect(const NumEffectState& state, Move move) con
 		      defense_effect.progress16(WHITE),
 		      minor_piece_bonus.value(progress16()),
 		      pin_bonus, progress_independent_bonus,
-		      attack_rooks,
 		      progress_dependent_bonus);
 }
 
@@ -39,7 +38,7 @@ ProgressEvalGeneral<Opening>::setUpInternal()
     const PtypeO ptypeo = static_cast<PtypeO>(i+PTYPEO_MIN);
     capture_values[i] = composeValue(opening_eval_t::captureValue(ptypeo), 0, 
 				     Progress16(0), Progress16(0), Progress16(0),
-				     Progress16(0), Progress16(0), 0, 0, 0, 0, 0);
+				     Progress16(0), Progress16(0), 0, 0, 0, 0);
   }
 }
 
@@ -77,7 +76,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   initializeCheckPiece<WHITE, LANCE>(state);
   pin_bonus = calculatePinBonus(state);
   progress_independent_bonus = calculateMobilityBonus(state);
-  attack_rooks = calculateAttackRooks(state);
+  progress_independent_bonus += calculateAttackRooks(state);
   progress_dependent_bonus = calculateAttackBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
@@ -287,7 +286,7 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   minor_piece_bonus.update(new_state, last_move);
   pin_bonus = calculatePinBonus(new_state);
   progress_independent_bonus = calculateMobilityBonus(new_state);
-  attack_rooks = calculateAttackRooks(new_state);
+  progress_independent_bonus += calculateAttackRooks(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
@@ -348,7 +347,12 @@ ProgressEvalGeneral<Opening>::calculateAttackRooks(const NumEffectState& state)
 	--rooks;
     }
   }
-  return rooks;
+  if (rooks == 2)
+    return (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
+  else if (rooks == -2)
+    return (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
+
+  return 0;
 }
 
 template <class Opening>
@@ -620,7 +624,7 @@ ProgressEvalGeneral<Opening>::setValues(const SimpleState& state,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0, 0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0, 0);
   }
 }
 

@@ -59,7 +59,6 @@ namespace osl
       // (owner of pieces == player)
       CArray<PieceMask, 2> pin_mask;
       CArray2d<int, 2, DR+1> can_check_pieces;
-      int attack_rooks;
       int progress_independent_bonus;
       int progress_dependent_bonus;
       int major_pieces;
@@ -113,7 +112,7 @@ namespace osl
 			      Progress16 white_defense,
 			      int minor_piece_bonus,
 			      int pin_bonus, int progress_independent_bonus,
-			      int attack_rooks, int progress_dependent_bonus)
+			      int progress_dependent_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
 	BOOST_STATIC_ASSERT((PtypeEvalTraits<PAWN>::val % 32) == 0);
@@ -136,10 +135,6 @@ namespace osl
 	result += progress_independent_bonus;
 	result += minor_piece_bonus;
 	result += pin_bonus * progress16.value() / 16;
-	if (attack_rooks == 2)
-	  result += (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
-	else if (attack_rooks == -2)
-	  result -= (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
 	result += progress_dependent_bonus;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
@@ -162,7 +157,6 @@ namespace osl
 	    defense_effect.progress16(WHITE),
 	    minor_piece_bonus.value(progress16()),
 	    pin_bonus, progress_independent_bonus,
-	    attack_rooks,
 	    progress_dependent_bonus);
 
 	return cache;
@@ -197,7 +191,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), 0, 0, 0, 0, 0);
+			    Progress16(0), 0, 0, 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)
