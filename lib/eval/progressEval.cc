@@ -633,6 +633,23 @@ ProgressEvalGeneral<Opening>::setValues(const SimpleState& state, PieceValues& o
   setValues(state, progress.progress16(), out);
 }
 
+template <class Opening>
+osl::eval::ProgressDebugInfo osl::eval::
+ProgressEvalGeneral<Opening>::debugInfo() const
+{
+  ProgressDebugInfo debug_info;
+  debug_info.eval = value();
+  debug_info.opening = openingValue();
+  debug_info.endgame = endgameValue();
+  debug_info.progress = current_progress.progress16().value();
+  debug_info.progress_bonus = attackDefenseBonus();
+  debug_info.progress_independent_bonus = progress_independent_bonus;
+  debug_info.progress_dependent_bonus = progress_dependent_bonus;
+  debug_info.minor_piece_bonus = minorPieceValue();
+  debug_info.pin_bonus = pin_bonus;
+  return debug_info;
+}
+
 namespace osl
 {
   namespace eval
