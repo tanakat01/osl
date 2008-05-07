@@ -102,13 +102,13 @@ namespace osl
       }
 
       /** 手番 */
-      const Player turn() const
+      Player turn() const
       {
 	return key.turn();
       }
 
       /** simulation によって値が決まったか */
-      const bool isBySimulation() const
+      bool isBySimulation() const
       {
 	return by_simulation;
       }

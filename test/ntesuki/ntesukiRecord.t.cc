@@ -59,7 +59,7 @@ public:
     NtesukiRecord::mg = &mg;
     NtesukiRecord::state = &nState;
     NtesukiMoveList movelist;
-    nr.generateMoves<BLACK>(movelist);
+    mg.generate<BLACK>(nState, movelist);
   }
 
   void testModify()
