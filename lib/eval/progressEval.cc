@@ -371,9 +371,9 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
   const Position target = king + DirectionPlayerTraits<Dir, defense>::offset();
   int result = 0;
 
-  if (target.isValid())
+  const Piece p = state.getPieceAt(target);
+  if (! p.isEdge() && (Dir != UUR || Attack != BLACK || p.isOnBoard()))
   {
-    const Piece p = state.getPieceAt(target);
     int effect_diff = (state.countEffect(Attack, target) -
 		       state.countEffect(PlayerTraits<Attack>::opponent, target));
     if ((effect_diff >= 0 && p.isEmpty()) ||
