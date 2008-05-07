@@ -7,6 +7,10 @@ CategoryMoves::CategoryMoves(const MoveLogProbVector& v, const std::string& n)
   : moves(v), category(n)
 {
 }
+osl::category::analyzer::
+CategoryMoves::~CategoryMoves()
+{
+}
 
 osl::category::analyzer::
 CategoryMoveVector::CategoryMoveVector()

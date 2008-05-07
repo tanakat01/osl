@@ -129,6 +129,43 @@ AttackDefense::updateKingMove(const SimpleState& state,
   }
 }
 
+int osl::eval::endgame::
+AttackDefense::expect(const SimpleState& state, Move move) const 
+{
+  const Piece black_king = state.getKingPiece<BLACK>();
+  const Piece white_king = state.getKingPiece<WHITE>();
+  const Position to = move.to();
+  if (move.isDrop()) {
+    const PtypeO ptypeO = move.ptypeO();
+    assert(getPtype(ptypeO) != KING);
+    const int inc = valueOf(black_king, white_king, ptypeO, to);
+    const int dec = valueOf(black_king, white_king, ptypeO, 
+			    Position::STAND());
+    return value() + inc - dec;
+  }
+  const Position from = move.from();
+  const Piece old_piece = state.getPieceOnBoard(from);
+  const PtypeO new_ptypeo = move.ptypeO();
+  if (old_piece.ptype() == KING) {
+    AttackDefense new_eval = *this;
+    if (move.capturePtype() == PTYPE_EMPTY)
+      new_eval.updateKingMove(state, from, to);
+    else
+      new_eval.updateKingMove(state, from, to, state.getPieceOnBoard(to));
+    return new_eval.value();
+  }
+  const int inc = valueOf(black_king, white_king, new_ptypeo, to);
+  const int dec = valueOf(black_king, white_king, old_piece.ptypeO(), from);
+  if (move.capturePtype() == PTYPE_EMPTY)
+    return value() + inc - dec;
+  const int inc_capture
+    = valueOf(black_king, white_king, captured(move.capturePtypeO()), 
+	      Position::STAND());
+  const int dec_capture
+    = valueOf(black_king, white_king, move.capturePtypeO(), to);
+  return value() + inc - dec + inc_capture - dec_capture;
+}
+
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

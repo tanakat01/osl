@@ -75,13 +75,7 @@ namespace osl
       std::_Construct(&elements()[index++],e);
     }
     template <class RangeIterator>
-    void push_back(const RangeIterator& first, const RangeIterator& last)
-    {
-      iterator insert_point = end();
-      index += (last - first);
-      assert(index <= Capacity);
-      std::uninitialized_copy(first, last, insert_point);
-    }
+    void push_back(const RangeIterator& first, const RangeIterator& last);
     void pop_back() { 
       std::_Destroy(&elements().elements[index]); // work around for range over in &elements[index]
       --index; 
@@ -140,6 +134,16 @@ namespace osl
   } // namespace misc
   using misc::FixedCapacityVector;
 } // namespace osl
+
+template <typename T, size_t Capacity>
+template <class RangeIterator>
+void osl::misc::FixedCapacityVector<T,Capacity>::push_back(const RangeIterator& first, const RangeIterator& last)
+{
+  iterator insert_point = end();
+  index += (last - first);
+  assert(index <= Capacity);
+  std::uninitialized_copy(first, last, insert_point);
+}
 
 
 #endif /* _FIXED_CAPACITY_VECTOR_H */

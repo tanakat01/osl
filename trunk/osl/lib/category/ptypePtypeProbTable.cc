@@ -10,6 +10,11 @@ PtypePtypeProbTable::PtypePtypeProbTable(const char *h, const char *n)
 {
 }
 
+osl::category::
+PtypePtypeProbTable::~PtypePtypeProbTable()
+{
+}
+
 void osl::category::
 PtypePtypeProbTable::show()
 {
@@ -44,6 +49,11 @@ interpolate()
 osl::category::
 PtypePtype2ProbTable::PtypePtype2ProbTable(const char *h, const char *n)
   : base_t(h,n)
+{
+}
+
+osl::category::
+PtypePtype2ProbTable::~PtypePtype2ProbTable()
 {
 }
 
@@ -108,6 +118,11 @@ interpolate()
 osl::category::
 PtypeValueTable::PtypeValueTable(const char *h, const char *n)
   : base_t(h,n)
+{
+}
+
+osl::category::
+PtypeValueTable::~PtypeValueTable()
 {
 }
 

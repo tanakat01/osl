@@ -26,6 +26,8 @@ namespace osl
       PathEncoding path;
     public:
       BrinkmateState();
+      ~BrinkmateState();
+
       void init(const HashEffectState&);
       void init(checkmate_t&);
       

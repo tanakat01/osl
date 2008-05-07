@@ -56,6 +56,8 @@ namespace osl
     {
       typedef ProbTable<PieceValueTableLength> base_t;
       PieceValueTable(const char *home, const char *name);
+      ~PieceValueTable();
+      
       void interpolate();
       enum { RANGE = 2750 };
       /**
@@ -76,15 +78,18 @@ namespace osl
     template <class ProbTable>
     struct Interpolator : public ProbTable
     {
-      Interpolator(const char *home, const char *name)
-	: ProbTable(home, name)
-      {
-	ProbTable::interpolate();
-      }
-    };
-    
+      Interpolator(const char *home, const char *name);
+    };    
   } // namespace category
 } // namespace osl
+
+template <class ProbTable>
+osl::category::
+Interpolator<ProbTable>::Interpolator(const char *home, const char *name)
+  : ProbTable(home, name)
+{
+  ProbTable::interpolate();
+}
 
 #endif /* _PROBTABLE_H */
 // ;;; Local Variables:

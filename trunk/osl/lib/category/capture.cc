@@ -89,7 +89,11 @@ struct osl::category::ContinueCapture::PositionAction
   {
   }
   template<Player P>
-  void doAction(Piece, Position pos)
+  void
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+  doAction(Piece, Position pos)
   {
     const Piece target = state->getPieceAt(pos);
     if (target.isPiece() && (target.owner() == alt(state->getTurn())))

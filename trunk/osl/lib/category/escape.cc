@@ -26,7 +26,11 @@ struct osl::category::EscapeCommon::Generator
   {
   }
   /** @param p Æ¨¤²¤ë¶ğ */
-  void operator()(Piece p)
+  void
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+    operator()(Piece p)
   {
     const Player myself = state->getTurn();
     assert(p.owner() == myself);

@@ -18,6 +18,7 @@ namespace osl
 	: move(m), value(v)
       {
       }
+      ~MoveWithComment();
     };
   } // namespace game_playing
 } // namespace osl

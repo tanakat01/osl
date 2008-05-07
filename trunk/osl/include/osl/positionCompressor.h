@@ -27,7 +27,11 @@ namespace osl
       assert(result >= 0);
       return result;
     }
-    static Position melt(int index)
+    static Position
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+      melt(int index)
     {
       assert(0 <= index);
       assert(index < 82);

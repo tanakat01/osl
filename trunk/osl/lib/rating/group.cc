@@ -12,6 +12,11 @@
 #include <cstdio>
 #include <cmath>
 
+osl::rating::Group::Group(const std::string& name)
+  : group_name(name)
+{
+}
+
 osl::rating::Group::~Group()
 {
 }

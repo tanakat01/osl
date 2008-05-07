@@ -66,19 +66,7 @@ namespace osl
        * @return 次のカテゴリを試す必要があるかどうか
        */
       template <typename Category, typename Function>
-      static bool useOneCategory(const CategoryEnv& env, Function f)
-      {
-	if (MinProb<Category>::minProb() > env.limit)
-	  return true;
-
-	MoveLogProbVector moves;
-	generate<Category>(env, moves);
-      
-	const bool try_next = f.template operator()<Category::IsKingEscape>
-	  (Category::getName(), moves);
-
-	return try_next;
-      }
+      static bool useOneCategory(const CategoryEnv& env, Function f);
       /** 
        * Generator を使って out に指手を作る。
        */
@@ -127,6 +115,22 @@ namespace osl
   } // namespace category
   using category::CategoryListUtil;
 } // namespace osl
+
+template <typename Category, typename Function>
+bool osl::category::CategoryListUtil::
+useOneCategory(const CategoryEnv& env, Function f)
+{
+  if (MinProb<Category>::minProb() > env.limit)
+    return true;
+
+  MoveLogProbVector moves;
+  generate<Category>(env, moves);
+      
+  const bool try_next = f.template operator()<Category::IsKingEscape>
+    (Category::getName(), moves);
+
+  return try_next;
+}
 
 #endif /* _CATEGORYLISTUTIL_H */
 // ;;; Local Variables:

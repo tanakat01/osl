@@ -26,34 +26,7 @@ namespace osl
        */
       template <class State>
       static bool canEscape(const State& state, Position kingPosition, 
-			    Direction dir, Position dropAt) 
-      {
-	const Player Opponent = PlayerTraits<P>::opponent;
-	const Position target 
-	  = kingPosition + Board_Table.getOffset(Opponent, dir);
-	const Piece p = state.getPieceAt(target);
-	if (p.isOnBoardByOwner<Opponent>())
-	  return false;		// 自分の駒がいたら移動不能
-	if (! target.isOnBoard())
-	  return false;
-	Piece attacker;
-	if (! state.template hasEffectBy<P>(target, attacker))
-	  return true;		// 利きがない
-	if (attacker == Piece::EMPTY())
-	  return false;		// 攻撃側に複数の利き
-	assert(attacker.owner() == P);
-	// drop によりふさがれた利きなら逃げられる
-	//    -OU
-	// XXX+FU+HI
-	// の場合のXXXなど．
-	const Offset shortOffset
-	  = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
-	if (shortOffset.zero())
-	  return false;
-	const Position attackFrom = attacker.position();
-	return shortOffset
-	  == Board_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
-      }
+			    Direction dir, Position dropAt);
       /** 王が前以外に移動可能か */
       template <class State>
       static bool escape7(const State& state, 
@@ -87,6 +60,39 @@ namespace osl
     };
   } // namespace move_classifier
 } // namespace osl
+
+template <osl::Player P>
+template <class State>
+bool osl::move_classifier::PawnDropCheckmate<P>::
+canEscape(const State& state, Position kingPosition, 
+	  Direction dir, Position dropAt) 
+{
+  const Player Opponent = PlayerTraits<P>::opponent;
+  const Position target 
+    = kingPosition + Board_Table.getOffset(Opponent, dir);
+  const Piece p = state.getPieceAt(target);
+  if (p.isOnBoardByOwner<Opponent>())
+    return false;		// 自分の駒がいたら移動不能
+  if (! target.isOnBoard())
+    return false;
+  Piece attacker;
+  if (! state.template hasEffectBy<P>(target, attacker))
+    return true;		// 利きがない
+  if (attacker == Piece::EMPTY())
+    return false;		// 攻撃側に複数の利き
+  assert(attacker.owner() == P);
+  // drop によりふさがれた利きなら逃げられる
+  //    -OU
+  // XXX+FU+HI
+  // の場合のXXXなど．
+  const Offset shortOffset
+    = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
+  if (shortOffset.zero())
+    return false;
+  const Position attackFrom = attacker.position();
+  return shortOffset
+    == Board_Table.getShortOffsetNotKnight(Offset32(dropAt,attackFrom));
+}
 
 template <osl::Player P>
 template <class State>

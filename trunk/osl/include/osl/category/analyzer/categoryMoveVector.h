@@ -17,7 +17,9 @@ namespace osl
       {
 	MoveLogProbVector moves;
 	std::string category;
+
 	CategoryMoves(const MoveLogProbVector&, const std::string&);
+	~CategoryMoves();
       };
       class CategoryMoveVector
 	: public osl::slist<CategoryMoves>

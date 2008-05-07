@@ -14,6 +14,8 @@ namespace osl
       typedef ProbTable<2*16*16*PieceValueTableLength> base_t;
     public:
       PtypePtypeProbTable(const char *h, const char *n);
+      ~PtypePtypeProbTable();
+      
       static size_t getIndex(Ptype targetPtype,
 			     bool targetHasSupport,
 			     Ptype attackerPtype,
@@ -37,6 +39,7 @@ namespace osl
       typedef ProbTable<2*16*2*16*16*PieceValueTableLength> base_t;
     public:
       PtypePtype2ProbTable(const char *h, const char *n);
+      ~PtypePtype2ProbTable();
       static size_t getIndex(Ptype targetPtype0,
 			     Ptype targetPtype1,
 			     const CArray<bool,2>& targetHasSupport,
@@ -60,6 +63,8 @@ namespace osl
     {
       typedef ProbTable<PieceValueTableLength*16*2> base_t;
       PtypeValueTable(const char *h, const char *n);
+      ~PtypeValueTable();
+      
       static size_t getIndex(bool hasSupport,
 			     Ptype attackerPtype,
 			     int pieceValue)
