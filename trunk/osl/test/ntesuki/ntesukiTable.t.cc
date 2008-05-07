@@ -104,7 +104,7 @@ void NtesukiTableTest::testAllocateWithMove()
   NtesukiMove move(Move(Position(7, 7), Position(7, 6),
 			PAWN, PTYPE_EMPTY,
 			false, BLACK));
-  NtesukiRecord *record_move = table.allocateWithMove(record, 0, move);
+  NtesukiRecord *record_move = table.allocateWithMove(record, move);
   CPPUNIT_ASSERT(record_move);
   CPPUNIT_ASSERT_EQUAL(record_move, table.findWithMove(record, move));
   CPPUNIT_ASSERT_EQUAL(2u, table.size());

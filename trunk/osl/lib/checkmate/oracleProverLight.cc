@@ -114,7 +114,8 @@ attack(ProofOracleAttack<Attacker> oracle)
   if (! check_move.isNormal())
     return ProofDisproof::Unknown();
 
-  OracleProverLightDefense<Attacker> oracle_prover = {this, new_oracle};
+  OracleProverLightDefense<Attacker> oracle_prover = {this, new_oracle,
+						      ProofDisproof::Unknown()};
   ApplyMove<Attacker>::doUndoMove(*state, check_move, oracle_prover);
   if (oracle_prover.result.isPawnDropFoul(check_move))
     return ProofDisproof::Unknown();
@@ -157,7 +158,8 @@ defense(ProofOracleDefense<Attacker> oracle)
 	return pdp;
       return ProofDisproof::Unknown();
     }
-    OracleProverLightAttack<Attacker> oracle_prover = {this, new_oracle };
+    OracleProverLightAttack<Attacker> oracle_prover = {this, new_oracle,
+						       ProofDisproof::Unknown()};
     ApplyMove<Defense>::doUndoMove(*state, *p, oracle_prover);
     
     if (! oracle_prover.result.isCheckmateSuccess())

@@ -1,4 +1,5 @@
 #include "osl/ntesuki/ntesukiSearcher.tcc"
+#include <climits>
 
 bool osl::ntesuki::NtesukiSearcher::
 delay_non_pass = false;

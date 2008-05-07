@@ -72,7 +72,7 @@ static void compare_simulation(SimpleState& sstate_orig,
 					 PieceStand(WHITE, state), 0);
   NtesukiRecord::state = &state;
   TRY_DFPN;
-  bool result = simulator.startFromAttackProof<BLACK>(record, record_orig, ntesuki_num, 0, Move::INVALID());
+  bool result = simulator.startFromAttackProof<BLACK>(record, record_orig, ntesuki_num, Move::INVALID());
   CPPUNIT_ASSERT(correct == result);
   CATCH_DFPN;
 }
@@ -235,7 +235,7 @@ test1Tesuki0()
 					     PieceStand(WHITE, state), 0);
   
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -262,7 +262,7 @@ test1Tesuki0()
 					     PieceStand(WHITE, state), 0);
 
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   //moved -91KY to -92KY
@@ -321,7 +321,7 @@ test1Tesuki1()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -346,7 +346,7 @@ test1Tesuki1()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
   {
@@ -371,7 +371,7 @@ test1Tesuki1()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);    
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
   {
@@ -396,7 +396,7 @@ test1Tesuki1()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);    
     bool result = simulator.startFromAttackProof<BLACK>(record, record_orig,
-							ntesuki_num, 0, Move::INVALID());
+							ntesuki_num, Move::INVALID());
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
 }
@@ -450,7 +450,7 @@ test0Tesuki0Fail()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   0, 0, Move::INVALID());
+							   0, Move::INVALID());
     CPPUNIT_ASSERT(result);
   }
 
@@ -475,7 +475,7 @@ test0Tesuki0Fail()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   0, 0, Move::INVALID());
+							   0, Move::INVALID());
     CPPUNIT_ASSERT(!result);
   }
 }
@@ -530,7 +530,7 @@ test1Tesuki0Fail()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);  
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   1, 0, Move::INVALID());
+							   1, Move::INVALID());
     CPPUNIT_ASSERT(result);
   }
 
@@ -556,7 +556,7 @@ test1Tesuki0Fail()
     NtesukiRecord* record = table.allocateRoot(HashKey::calcHash(state),
 					     PieceStand(WHITE, state), 0);
     bool result = simulator.startFromAttackDisproof<BLACK>(record, record_orig,
-							   1, 0, Move::INVALID());
+							   1, Move::INVALID());
     CPPUNIT_ASSERT(!result);
   }
 }

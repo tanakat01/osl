@@ -611,8 +611,8 @@ setDisproofPieces(int pass_left,
       if (!record_child)
       {
 	if (move_it->isPass() ||
-	    0 == pass_left &&
-	    (!move_it->isCheck() || move_it->isNoPromote()))
+	    (0 == pass_left &&
+	     (!move_it->isCheck() || move_it->isNoPromote())))
 	{
 	  continue;
 	}

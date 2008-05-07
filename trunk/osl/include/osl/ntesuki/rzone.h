@@ -73,7 +73,7 @@ namespace osl
       Rzone operator-(const Rzone rhs) const
       {
 	ntesuki_assert((rhs.mask & mask) == rhs.mask);
-	mask_t m = rhs.mask ^ mask & mask;
+	mask_t m = (rhs.mask ^ mask) & mask;
 	return Rzone(m);
       }
 
@@ -83,7 +83,7 @@ namespace osl
 	mask_t mask_orig = mask;
 	mask |= rhs.mask;
 
-	mask_t mask_diff = mask_orig ^ mask & mask;
+	mask_t mask_diff = (mask_orig ^ mask) & mask;
 
 	return Rzone(mask_diff);
       }

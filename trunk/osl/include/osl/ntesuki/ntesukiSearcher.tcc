@@ -13,6 +13,7 @@
 #endif
 
 #include "osl/record/csaRecord.h"
+#include <climits>
 
 using namespace osl;
 using namespace osl::ntesuki;

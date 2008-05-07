@@ -22,7 +22,7 @@ struct osl::checkmate::CheckmateIfCapture::CallDefense
 bool osl::checkmate::
 CheckmateIfCapture::effectiveAttack(NumEffectState& state, Move move, int depth)
 {
-  CallDefense defense = { &state, depth };
+  CallDefense defense = { &state, depth, false};
   ApplyMoveOfTurn::doUndoMove(state, move, defense);
   return defense.result;
 }
