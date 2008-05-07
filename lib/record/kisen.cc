@@ -249,6 +249,16 @@ namespace record
 } // namespace record
 } // namespace osl
 
+osl::record::
+KisenFile::~KisenFile()
+{
+}
+
+osl::record::
+KisenIpxFile::~KisenIpxFile()
+{
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

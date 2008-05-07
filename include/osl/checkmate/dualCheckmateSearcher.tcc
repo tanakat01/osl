@@ -38,6 +38,13 @@ CheckmatorWithOracle(const CheckmatorWithOracle& src)
 {
 }
 
+template <class Table,class HEstimator,class CostEstimator>
+osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::
+CheckmatorWithOracle::
+~CheckmatorWithOracle()
+{
+}
+
 /* ------------------------------------------------------------------------- */
 template <class Table,class HEstimator,class CostEstimator>
 osl::checkmate::DualCheckmateSearcher<Table,HEstimator,CostEstimator>::

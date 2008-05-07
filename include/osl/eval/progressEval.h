@@ -57,12 +57,16 @@ namespace osl
       int major_pieces;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
-      };
+	  };
       mutable int cache;
+
+      static CArray<int, PTYPEO_SIZE> capture_values;
+
       template<Player P, Ptype PTYPE, Direction Dir, Direction LongDir>
       void initializeCheckPieceDir(const NumEffectState &state, int count);
       template <Player P, Ptype PTYPE>
       void initializeCheckPiece(const NumEffectState &state);
+      static void setUpInternal();
     public:
       ProgressEvalGeneral(const NumEffectState& state);
       void changeTurn() {}
@@ -72,10 +76,12 @@ namespace osl
       } 
       static bool setUp(const char *filename)
       {
+	setUpInternal();
 	return opening_eval_t::setUp(filename);
       }
       static bool setUp()
       {
+	setUpInternal();
 	return opening_eval_t::setUp();
       }
 
@@ -137,11 +143,8 @@ namespace osl
       }
       int value() const
       {
-	if(cache!=INVALID){
-	  return cache;
-	}
-	else{
-	  cache=composeValue(
+	if(cache==INVALID)
+	  cache = composeValue(
 	    openingValue(), 
 	    endgame_eval.value(), 
 	    progress16(),
@@ -153,8 +156,8 @@ namespace osl
 	    pin_bonus, progress_independent_bonus,
 	    attack_rooks,
 	    progress_dependent_bonus);
-	  return cache;
-	}
+
+	return cache;
       }
       const Progress32 progress32() const { 
 	return Progress32(current_progress.progress16(BLACK).value()
@@ -164,21 +167,7 @@ namespace osl
 			    container::PieceValues&);
       static void setValues(const SimpleState& s, container::PieceValues& o);
 
-      int expect(const NumEffectState& state, Move move) const {
-	if (move.isPass())
-	  return value();
-	progress_t new_progress = current_progress.expect(state, move);
-	return composeValue(opening_eval.expect(state, move),
-			    endgame_eval.expect(state, move), 
-			    progress16(), new_progress.progress16(BLACK),
-			    new_progress.progress16(WHITE),
-			    defense_effect.progress16(BLACK),
-			    defense_effect.progress16(WHITE),
-			    minor_piece_bonus.value(progress16()),
-			    pin_bonus, progress_independent_bonus,
-			    attack_rooks,
-			    progress_dependent_bonus);
-      }
+      int expect(const NumEffectState& state, Move move) const;
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
       int calculateAttackBonusEach(const NumEffectState& state);
@@ -205,10 +194,7 @@ namespace osl
 
       static int captureValue(PtypeO ptypeO)
       {
-	// ½øÈ×¤ò»ÈÍÑ
-	return composeValue(opening_eval_t::captureValue(ptypeO), 0, 
-			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), Progress16(0), 0, 0, 0, 0, 0);
+	return capture_values[ptypeOIndex(ptypeO)];
       }
       static int seeScale()
       {

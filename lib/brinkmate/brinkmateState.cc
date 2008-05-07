@@ -9,6 +9,11 @@ BrinkmateState::BrinkmateState()
   defense_check.push(0);
 }
 
+osl::brinkmate::
+BrinkmateState::~BrinkmateState()
+{
+}
+
 void osl::brinkmate::
 BrinkmateState::init(const HashEffectState& s)
 {

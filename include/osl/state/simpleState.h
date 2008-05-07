@@ -148,13 +148,7 @@ namespace osl
 		& p7.ptypeOMask(newPtypeO(P,PAWN))
 		& p8.ptypeOMask(newPtypeO(P,PAWN)))==0;
       }
-      bool isPawnMaskSet(Player player, int x)const {
-	if (player==BLACK)
-	  return isPawnMaskSet<BLACK>(x);
-	else
-	  return isPawnMaskSet<WHITE>(x);
-      }
-
+      bool isPawnMaskSet(Player player, int x) const;
 
       void setPiece(Player player,Position pos,Ptype ptype);
       void setPieceAll(Player player);

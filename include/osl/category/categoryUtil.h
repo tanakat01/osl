@@ -147,52 +147,9 @@ namespace osl
 	out.sortByProbability();
       }
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-			   Int2Type<STANDARD_TABLE>)
-      {
-	MoveVector moves;
-	Category::generate(env, moves);
-	Position8 sendoffs;
-	if (Category::AdjustSendOff)
-	{
-	  findSendOff(env, sendoffs);
-	}
-	const int limit = env.limit;
-	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-	{
-	  int diff = MoveEvaluation::evalLight(*env.state, *p);
-	  if (Category::AdjustSendOff
-	      && sendoffs.isMember(p->to()))
-	    diff = std::max(diff, (const int)SendOffBonus);
-	  
-	  const size_t index = Category::getIndex(env, *p, diff);
-	  const int moveProb = Category::probTable[index];
-	  assert(p->isValid());
-	  if (! Category::IsKingEscape)
-	  {
-	    if (moveProb <= limit) 
-	      out.push_back(*p, moveProb);
-	  }
-	  else
-	  {
-	    // 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
-	    out.push_back(*p, std::min(moveProb, limit));
-	  }
-	}
-	out.sortByProbability();
-      }
+			   Int2Type<STANDARD_TABLE>);
       static void generate(const CategoryEnv& env, MoveLogProbVector& out,
-			   Int2Type<FIXED>)
-      {
-	assert(env.limit >= Category::probTable[0]);
-	MoveVector moves;
-	Category::generate(env, moves);
-	for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
-	{
-	  assert(p->isValid());
-	  out.push_back(*p, Category::probTable[0]);
-	}
-	// no need to sort here
-      }
+			   Int2Type<FIXED>);
     public:
       /**
        * カテゴリ Category に指手を生成させる
@@ -207,6 +164,58 @@ namespace osl
   } // namespace category
 } // namespace osl
 
+template <class Category> 
+void osl::category::
+CategoryUtil<Category>::generate(const CategoryEnv& env, MoveLogProbVector& out,
+				 Int2Type<FIXED>)
+{
+  assert(env.limit >= Category::probTable[0]);
+  MoveVector moves;
+  Category::generate(env, moves);
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    assert(p->isValid());
+    out.push_back(*p, Category::probTable[0]);
+  }
+  // no need to sort here
+}
+
+template <class Category> 
+void osl::category::
+CategoryUtil<Category>::generate(const CategoryEnv& env, MoveLogProbVector& out,
+				 Int2Type<STANDARD_TABLE>)
+{
+  MoveVector moves;
+  Category::generate(env, moves);
+  Position8 sendoffs;
+  if (Category::AdjustSendOff)
+  {
+    findSendOff(env, sendoffs);
+  }
+  const int limit = env.limit;
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+  {
+    int diff = MoveEvaluation::evalLight(*env.state, *p);
+    if (Category::AdjustSendOff
+	&& sendoffs.isMember(p->to()))
+      diff = std::max(diff, (const int)SendOffBonus);
+	  
+    const size_t index = Category::getIndex(env, *p, diff);
+    const int moveProb = Category::probTable[index];
+    assert(p->isValid());
+    if (! Category::IsKingEscape)
+    {
+      if (moveProb <= limit) 
+	out.push_back(*p, moveProb);
+    }
+    else
+    {
+      // 玉が逃げる手は作る時は全部作らないと探索がうまく動かない
+      out.push_back(*p, std::min(moveProb, limit));
+    }
+  }
+  out.sortByProbability();
+}
 
 #endif /* _CATEGORYUTIL_H */
 // ;;; Local Variables:

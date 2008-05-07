@@ -69,21 +69,7 @@ namespace osl
 	  || state.hasEffectByPtype<BISHOP>(move.player(), move.from())
 	  || state.hasEffectByPtype<ROOK>(move.player(), move.from());
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
-      {
-	using namespace osl::move_classifier;
-	if (property == 0 || property == 1) {
-	  if (! (PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
-		 && ! ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move)))
-	    return false;
-	  return property == openLong(state, move);
-	}
-	if (property == 2)
-	  return ! PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
-	    && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
-	return PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
-	  && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
-      }
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const;
       static const CArray<const char*,4> check_property;
       bool effectiveInCheck() const { return true; }
     };

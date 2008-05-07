@@ -619,6 +619,16 @@ const osl::state::SimpleState osl::state::SimpleState::flipHorizontal() const
   return ret;
 }
 
+bool osl::state::
+SimpleState::isPawnMaskSet(Player player, int x) const 
+{
+  if (player==BLACK)
+    return isPawnMaskSet<BLACK>(x);
+  else
+    return isPawnMaskSet<WHITE>(x);
+}
+
+
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {
   assert(st1.isConsistent(false));

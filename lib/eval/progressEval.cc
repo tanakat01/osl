@@ -4,11 +4,44 @@
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
 
-using namespace osl::mobility;
-
 BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
 		     & (osl::eval::ProgressEval::ROUND_UP-1))
 		    == 0);
+
+template <class Opening>
+osl::CArray<int, osl::PTYPEO_SIZE> osl::eval::ProgressEvalGeneral<Opening>::capture_values;
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::expect(const NumEffectState& state, Move move) const 
+{
+  if (move.isPass())
+    return value();
+  progress_t new_progress = current_progress.expect(state, move);
+  return composeValue(opening_eval.expect(state, move),
+		      endgame_eval.expect(state, move), 
+		      progress16(), new_progress.progress16(BLACK),
+		      new_progress.progress16(WHITE),
+		      defense_effect.progress16(BLACK),
+		      defense_effect.progress16(WHITE),
+		      minor_piece_bonus.value(progress16()),
+		      pin_bonus, progress_independent_bonus,
+		      attack_rooks,
+		      progress_dependent_bonus);
+}
+
+template <class Opening>
+void osl::eval::
+ProgressEvalGeneral<Opening>::setUpInternal()
+{
+  for (int i=0; i<PTYPEO_SIZE; ++i) {
+    // ½øÈ×¤ò»ÈÍÑ
+    const PtypeO ptypeo = static_cast<PtypeO>(i+PTYPEO_MIN);
+    capture_values[i] = composeValue(opening_eval_t::captureValue(ptypeo), 0, 
+				     Progress16(0), Progress16(0), Progress16(0),
+				     Progress16(0), Progress16(0), 0, 0, 0, 0, 0);
+  }
+}
 
 template <class Opening>
 osl::eval::
@@ -91,6 +124,7 @@ template <class Opening>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateMobilityBonus(const NumEffectState& state)
 {
+  using namespace osl::mobility;
   int val=0;
   for(int i=PtypeTraits<ROOK>::indexMin;
       i<PtypeTraits<ROOK>::indexLimit;++i){

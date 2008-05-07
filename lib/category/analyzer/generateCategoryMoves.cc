@@ -45,6 +45,8 @@ struct osl::category::analyzer::GenerateCategoryMoves::DetailFinder
   explicit DetailFinder(int e) : expected(e)
   {
   }
+  ~DetailFinder();
+  
   void found(const char *name, int prob)
   {
     if (prob == expected)
@@ -54,6 +56,11 @@ struct osl::category::analyzer::GenerateCategoryMoves::DetailFinder
   {
   }
 };
+
+osl::category::analyzer::GenerateCategoryMoves::
+DetailFinder::~DetailFinder()
+{
+}
 
 template <class Categories>
 void osl::category::analyzer::

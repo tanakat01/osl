@@ -38,7 +38,7 @@ namespace hash
       : State(state), hash(HashKey::calcHash(state))
     {
     }
-    virtual ~HashState(){}
+    virtual ~HashState();
   private:
   public:
     void changeTurn()
@@ -134,8 +134,13 @@ namespace hash
   template <class BaseState>
   class apply_move::DoUndoMoveLockCapture<hash::HashState<BaseState> >;
 
-  } // namespace apply_move
+  } // namespace hash
 } // namespace osl
+
+template<class State>
+osl::hash::HashState<State>::~HashState()
+{
+}
 
 #endif /* _HASH_STATE_H */
 // ;;; Local Variables:

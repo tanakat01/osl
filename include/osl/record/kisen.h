@@ -43,6 +43,8 @@ namespace osl
     public:
       static const size_t maxMoves=256;
       explicit KisenFile(const std::string& fileName);
+      ~KisenFile();
+
       size_t size() const{ return numberOfGames; }
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
@@ -71,6 +73,8 @@ namespace osl
 	JISHOGI_256=8,
       };
       explicit KisenIpxFile(std::string const& fileName);
+      ~KisenIpxFile();
+      
       size_t size() const{ return numberOfGames; }
       const std::string getPlayer(size_t index,Player pl);
       const std::string getTitle(size_t index,Player pl);

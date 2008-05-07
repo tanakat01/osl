@@ -100,7 +100,11 @@ struct osl::category::AddEffectToLastEffect::CheckEffect
   {
   }
   template <Player P>
-  void doAction(Piece /*piece*/, Position lastAttack)
+  void
+#ifdef __GNUC__
+__attribute__ ((noinline))
+#endif
+    doAction(Piece /*piece*/, Position lastAttack)
   {
     if (! lastAttack.isOnBoard())
       return;

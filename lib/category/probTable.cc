@@ -35,6 +35,11 @@ PieceValueTable(const char *home, const char *name)
 {
 }
 
+osl::category::PieceValueTable::
+~PieceValueTable()
+{
+}
+
 void osl::category::PieceValueTable::
 interpolate()
 {

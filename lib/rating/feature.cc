@@ -14,6 +14,22 @@ osl::rating::Check::Check(int p) : Feature(check_property[p]), property(p)
 {
 }
 
+bool osl::rating::Check::match(const NumEffectState& state, Move move, const RatingEnv&) const
+{
+  using namespace osl::move_classifier;
+  if (property == 0 || property == 1) {
+    if (! (PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
+	   && ! ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move)))
+      return false;
+    return property == openLong(state, move);
+  }
+  if (property == 2)
+    return ! PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
+      && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
+  return PlayerMoveAdaptor<osl::move_classifier::DirectCheck>::isMember(state, move)
+    && ConditionAdaptor<osl::move_classifier::OpenCheck>::isMember(state, move);
+}
+
 const std::string osl::rating::
 Block::name(int self, int opponent)
 {

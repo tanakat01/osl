@@ -17,7 +17,7 @@ namespace osl
     {
       std::string group_name;
   
-      Group(const std::string& name) : group_name(name) {}
+      Group(const std::string& name);
       Group(Feature *f) : group_name(f->name()) { push_back(f); }
       virtual ~Group();
       virtual void show(std::ostream&, int name_width, const range_t& range, 

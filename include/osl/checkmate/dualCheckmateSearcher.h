@@ -79,6 +79,7 @@ namespace osl
 	CheckmatorWithOracle(Player attacker, size_t total_nodelimit);
 	/** shared をshareする以外は新規に作る */
 	CheckmatorWithOracle(const CheckmatorWithOracle& src);
+	~CheckmatorWithOracle();
       };
     private:
       CheckmatorWithOracle black, white;

@@ -43,23 +43,7 @@ namespace osl
 	 * @return match
 	 */
 	template <typename Category>
-	bool analyzeOne(Category, Int2Type<false>)
-	{
-	  if (MinProb<Category>::minProb() > env.limit)
-	    return false;
-	  MoveLogProbVector moves;
-	  CategoryUtil<Category>::generate(env,moves);
-	  for (size_t i=0; i<moves.size(); ++i)
-	  {
-	    if (moves[i].getMove() == target)
-	    {
-	      function->found(Category::getName(), moves[i].getLogProb());
-	      return true;
-	    }
-	  }
-	  function->notFound(Category::getName());
-	  return false;
-	}
+	bool analyzeOne(Category, Int2Type<false>);
 	bool analyze(NullCategory);
 	template <class Category>
 	bool analyzeOne(Category, Int2Type<true>)
@@ -99,6 +83,26 @@ ProbOfEachCategory::analyze(CategoryList<Head, Tail>)
   if (Head::IsKingEscape && match)
     return;		// 王手の時は逃げる手だけ
   analyze(Tail());
+}
+
+template <typename Category>
+bool osl::category::analyzer::
+ProbOfEachCategory::analyzeOne(Category, Int2Type<false>)
+{
+  if (MinProb<Category>::minProb() > env.limit)
+    return false;
+  MoveLogProbVector moves;
+  CategoryUtil<Category>::generate(env,moves);
+  for (size_t i=0; i<moves.size(); ++i)
+  {
+    if (moves[i].getMove() == target)
+    {
+      function->found(Category::getName(), moves[i].getLogProb());
+      return true;
+    }
+  }
+  function->notFound(Category::getName());
+  return false;
 }
 
 template <typename Head, typename Tail>

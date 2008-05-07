@@ -28,7 +28,7 @@ namespace osl
     {
     public:
       KanjiMove();
-      ~KanjiMove() {}
+      ~KanjiMove();
 
       /**
        * Convert a Japanese string (one token) to a move object

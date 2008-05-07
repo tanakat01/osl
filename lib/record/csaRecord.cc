@@ -208,6 +208,12 @@ CsaFile::CsaFile(const std::string& fileName)
   InputStream irs(ifs);
   irs.load(&rec);
 }
+
+osl::record::csa::
+CsaFile::~CsaFile()
+{
+}
+
 const osl::record::Record& osl::record::csa::
 CsaFile::getRecord() const
 {
