@@ -673,6 +673,9 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.king8_attack_bonus = calculateAttackBonus(state);
   debug_info.pin_bonus = calculatePinBonus(state);
 
+  debug_info.minor_piece_bonus_info =
+    minor_piece_bonus.debugInfo(progress16());
+
   return debug_info;
 }
 
