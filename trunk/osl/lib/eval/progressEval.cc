@@ -287,7 +287,7 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   progress_independent_bonus = calculateMobilityBonus(new_state);
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
-  progress_dependent_bonus = calculatePinBonus(new_state);
+  progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
   progress_independent_bonus += calculateEnterKingBonus<BLACK>(new_state);
