@@ -22,6 +22,108 @@ namespace osl
       CArray<int,2> knight_on_stand;
       CArray<int,2> pawns;
       CArray<int,2> golds;
+    private:
+      int pawnBonus(Progress16 progress16) const
+      {
+	const int black_pawn = pawn_on_stand[playerToIndex(BLACK)];
+	const int white_pawn = pawn_on_stand[playerToIndex(WHITE)];
+	const int black_pawn_total = pawns[playerToIndex(BLACK)];
+	const int white_pawn_total =  pawns[playerToIndex(WHITE)];
+	int result = 0;
+	if (black_pawn > 1)
+	{
+	  result -= (black_pawn - 1) * progress16.value() *
+	    PtypeEvalTraits<PAWN>::val / 32;
+	}
+	else if (black_pawn == 0 && black_pawn_total < white_pawn_total)
+	{
+	  result -= PtypeEvalTraits<PAWN>::val / 2;
+	}
+	if (black_pawn >= 9)
+	{
+	  result -= (black_pawn - 8) * progress16.value() *
+	    PtypeEvalTraits<PAWN>::val / 8;
+	}
+	if (white_pawn > 1)
+	{
+	  result += (white_pawn - 1) * progress16.value() * 
+	    PtypeEvalTraits<PAWN>::val / 32;
+	}
+	else if (white_pawn == 0 && white_pawn_total < black_pawn_total)
+	{
+	  result += PtypeEvalTraits<PAWN>::val / 2;
+	}
+	if (white_pawn >= 9)
+	{
+	  result += (white_pawn - 8) * progress16.value() *
+	    PtypeEvalTraits<PAWN>::val / 8;
+	}
+	return result;
+      }
+      int lanceBonus(Progress16 progress16) const
+      {
+	const int black_lance = lance_on_stand[playerToIndex(BLACK)];
+	const int white_lance = lance_on_stand[playerToIndex(WHITE)];
+	int result = 0;
+	if (black_lance > 1)
+	{
+	  result -= (black_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
+	}
+	if (black_lance > 2)
+	{
+	  result -= (black_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
+	}
+	if (white_lance > 1)
+	{
+	  result += (white_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
+	}
+	if (white_lance > 2)
+	{
+	  result -= (white_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
+	}
+	return result;
+      }
+      int knightBonus(Progress16 progress16) const
+      {
+	const int black_knight = knight_on_stand[playerToIndex(BLACK)];
+	const int white_knight = knight_on_stand[playerToIndex(WHITE)];
+	int result = 0;
+	if (black_knight > 1)
+	{
+	  result -= (black_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+	if (black_knight > 2)
+	{
+	  result -= (black_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
+	if (white_knight > 1)
+	{
+	  result += (white_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
+	}
+	if (white_knight > 2)
+	{
+	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	}
+	return result;
+      }
+      int goldBonus(Progress16 progress16) const
+      {
+	const int black_gold = golds[playerToIndex(BLACK)];
+	const int white_gold = golds[playerToIndex(WHITE)];
+	if (black_gold >= 3)
+	{
+	  return progress16.value() * PtypeEvalTraits<GOLD>::val
+	    * (black_gold - 2) / 2;
+	}
+	else if (white_gold >= 3)
+	{
+	  return -progress16.value() * PtypeEvalTraits<GOLD>::val
+	    * (white_gold - 2) / 2;
+	}
+	
+	return 0;
+      }
+
     public:
       MinorPieceBonus(const SimpleState& state) 
       {
@@ -53,94 +155,10 @@ namespace osl
 	}
       }
 
-      static int value(Progress16 progress16,
-		       int black_pawn, int white_pawn,
-		       int black_pawn_total, int white_pawn_total,
-		       int black_lance, int white_lance,
-		       int black_knight, int white_knight,
-		       int black_gold, int white_gold)
+      int value(Progress16 progress16) const
       {
-	int result = 0;
-	if (black_pawn > 1)
-	{
-	  result -=  (black_pawn - 1) * progress16.value() * ( PtypeEvalTraits<PAWN>::val / 32) ;
-	}
-	else if (black_pawn == 0 && black_pawn_total < white_pawn_total){
-	  result -= PtypeEvalTraits<PAWN>::val / 2;
-	}
-	if (black_pawn >= 9)
-	{
-	  result -= (black_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
-	}
-	if (white_pawn > 1)
-	{
-	  result += (white_pawn - 1) * progress16.value() * 
-	    (PtypeEvalTraits<PAWN>::val / 32);
-	}
-	else if (white_pawn == 0 && white_pawn_total < black_pawn_total){
-	  result += PtypeEvalTraits<PAWN>::val / 2;
-	}
-	if (white_pawn >= 9)
-	{
-	  result += (white_pawn - 8) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
-	}
-	if (black_lance > 1)
-	{
-	  result -= (black_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
-	}
-	if (black_lance > 2)
-	{
-	  result -= (black_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
-	}
-	if (black_knight > 1)
-	{
-	  result -= (black_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
-	}
-	if (black_knight > 2)
-	{
-	  result -= (black_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
-	}
-	if (white_lance > 1)
-	{
-	  result += (white_lance - 1) * progress16.value() * PtypeEvalTraits<LANCE>::val / 32;
-	}
-	if (white_lance > 2)
-	{
-	  result -= (white_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
-	}	if (white_knight > 1)
-	{
-	  result += (white_knight - 1) * progress16.value() * PtypeEvalTraits<KNIGHT>::val / 32;
-	}
-	if (white_knight > 2)
-	{
-	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
-	}
-	if (black_gold >= 3)
-	{
-	  result += progress16.value() * PtypeEvalTraits<GOLD>::val
-	    * (black_gold - 2) / 2;
-	}
-	else if (white_gold >= 3)
-	{
-	  result -= progress16.value() * PtypeEvalTraits<GOLD>::val
-	    * (white_gold - 2) / 2;
-	}
-
-	return result;
-      }
-      int value(Progress16 progress16) const { 
-	assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
-	return value(progress16, 
-		     pawn_on_stand[playerToIndex(BLACK)], 
-		     pawn_on_stand[playerToIndex(WHITE)],
-		     pawns[playerToIndex(BLACK)], pawns[playerToIndex(WHITE)],
-		     lance_on_stand[playerToIndex(BLACK)],
-		     lance_on_stand[playerToIndex(WHITE)],
-		     knight_on_stand[playerToIndex(BLACK)],
-		     knight_on_stand[playerToIndex(WHITE)],
-		     golds[playerToIndex(BLACK)],
-		     golds[playerToIndex(WHITE)]);
+	return pawnBonus(progress16) + lanceBonus(progress16) +
+	  knightBonus(progress16) + goldBonus(progress16);
       }
 
       void update(const SimpleState& /*new_state*/, Move last_move)
