@@ -34,10 +34,15 @@ namespace osl
       int eval, opening, endgame;
       int progress, progress_bonus;
       int progress_independent_bonus, progress_dependent_bonus;
-      int minor_piece_bonus, pin_bonus;
+      int minor_piece_bonus;
 
       // break down of progress bonus
       int black_danger, black_defense, white_danger, white_defense;
+      // progress independent bonus
+      int mobility_bonus, two_rook_bonus, knight_check_bonus, rook_rank_bonus,
+	enter_king_bonus, middle_king_bonus;
+      // progress dependent bonus
+      int king8_attack_bonus, pin_bonus;
     };
 
     /**
@@ -173,17 +178,17 @@ namespace osl
       int expect(const NumEffectState& state, Move move) const;
       void update(const NumEffectState& new_state, Move last_move);
       template <Player p>
-      int calculateAttackBonusEach(const NumEffectState& state);
+      int calculateAttackBonusEach(const NumEffectState& state) const;
       template <Player Attack, Direction Dir>
-      int calculateAttackBonusOne(const NumEffectState& state);
-      int calculateKnightCheck(const NumEffectState& state);
+      int calculateAttackBonusOne(const NumEffectState& state) const;
+      int calculateKnightCheck(const NumEffectState& state) const;
       template <osl::Player P>
-      int calculateKnightCheckEach(const NumEffectState& state);
+      int calculateKnightCheckEach(const NumEffectState& state) const;
       template <Player p>
-      int calculateEnterKingBonus(const NumEffectState& state);
+      int calculateEnterKingBonus(const NumEffectState& state) const ;
       template <Player p>
-      int calculateMiddleKingBonus(const NumEffectState& state);
-      int calculateRookRankBonus(const NumEffectState& state);
+      int calculateMiddleKingBonus(const NumEffectState& state) const;
+      int calculateRookRankBonus(const NumEffectState& state) const;
 
     public:
       static int infty()
@@ -219,9 +224,9 @@ namespace osl
       // public for debugging purpose only
       // also updates pin_mask
       int calculatePinBonus(const NumEffectState& state) const;
-      int calculateMobilityBonus(const NumEffectState& state);
-      int calculateAttackRooks(const NumEffectState& state);
-      int calculateAttackBonus(const NumEffectState& state);
+      int calculateMobilityBonus(const NumEffectState& state) const;
+      int calculateAttackRooks(const NumEffectState& state) const;
+      int calculateAttackBonus(const NumEffectState& state) const;
 
       int attackDefenseBonus() const
       {
