@@ -43,6 +43,8 @@ namespace osl
 	enter_king_bonus, middle_king_bonus;
       // progress dependent bonus
       int king8_attack_bonus, pin_bonus;
+
+      MinorPieceDebugInfo minor_piece_bonus_info;
     };
 
     /**

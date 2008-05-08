@@ -12,6 +12,10 @@ namespace osl
 {
   namespace eval
   {
+    struct MinorPieceDebugInfo
+    {
+      int pawn_bonus, lance_bonus, knight_bonus, gold_bonus;
+    };
     /**
      * 歩切れなどの評価
      */
@@ -248,6 +252,17 @@ namespace osl
 	  }
 	}
 	return new_eval.value(progress16);
+      }
+
+      MinorPieceDebugInfo debugInfo(Progress16 progress16) const
+      {
+	MinorPieceDebugInfo debug_info;
+	debug_info.pawn_bonus = pawnBonus(progress16);
+	debug_info.lance_bonus = lanceBonus(progress16);
+	debug_info.knight_bonus = knightBonus(progress16);
+	debug_info.gold_bonus = goldBonus(progress16);
+
+	return debug_info;
       }
     };
   } // namespace eval
