@@ -353,7 +353,7 @@ ProgressEvalGeneral<Opening>::calculateAttackRooks(
   if (rooks == 2)
     return (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
   else if (rooks == -2)
-    return (PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
+    return -(PtypeEvalTraits<KNIGHT>::val + PtypeEvalTraits<PAWN>::val) * 16;
 
   return 0;
 }
