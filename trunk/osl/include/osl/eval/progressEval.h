@@ -54,10 +54,9 @@ namespace osl
       progress_t current_progress;
       defense_t defense_effect;
       MinorPieceBonus minor_piece_bonus;
-      int pin_bonus;
       // Records pinned pieces of a player, not the opponent's
       // (owner of pieces == player)
-      CArray<PieceMask, 2> pin_mask;
+      mutable CArray<PieceMask, 2> pin_mask;
       CArray2d<int, 2, DR+1> can_check_pieces;
       int progress_independent_bonus;
       int progress_dependent_bonus;
@@ -111,7 +110,7 @@ namespace osl
 			      Progress16 black_defense,
 			      Progress16 white_defense,
 			      int minor_piece_bonus,
-			      int pin_bonus, int progress_independent_bonus,
+			      int progress_independent_bonus,
 			      int progress_dependent_bonus)
       {
 	BOOST_STATIC_ASSERT(((PtypeEvalTraits<BISHOP>::val * 2 + PtypeEvalTraits<PAWN>::val) %  16) == 0);
@@ -134,7 +133,6 @@ namespace osl
 
 	result += progress_independent_bonus;
 	result += minor_piece_bonus;
-	result += pin_bonus * progress16.value() / 16;
 	result += progress_dependent_bonus;
 	result &= ~(ROUND_UP-1);
 	assert(result % 2 == 0);
@@ -156,7 +154,7 @@ namespace osl
 	    defense_effect.progress16(BLACK),
 	    defense_effect.progress16(WHITE),
 	    minor_piece_bonus.value(progress16()),
-	    pin_bonus, progress_independent_bonus,
+	    progress_independent_bonus,
 	    progress_dependent_bonus);
 
 	return cache;
@@ -191,7 +189,7 @@ namespace osl
 	// ½øÈ×¤ò»ÈÍÑ
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
 			    Progress16(0), Progress16(0), Progress16(0),
-			    Progress16(0), 0, 0, 0, 0);
+			    Progress16(0), 0, 0, 0);
       }
 
       static int captureValue(PtypeO ptypeO)
@@ -213,11 +211,11 @@ namespace osl
       }
       int openingValue() const { return opening_eval.value(); }
       int endgameValue() const { return endgame_eval.value(); }
-      ProgressDebugInfo debugInfo() const;
+      ProgressDebugInfo debugInfo(const NumEffectState& state) const;
 
       // public for debugging purpose only
       // also updates pin_mask
-      int calculatePinBonus(const NumEffectState& state);
+      int calculatePinBonus(const NumEffectState& state) const;
       int calculateMobilityBonus(const NumEffectState& state);
       int calculateAttackRooks(const NumEffectState& state);
       int calculateAttackBonus(const NumEffectState& state);

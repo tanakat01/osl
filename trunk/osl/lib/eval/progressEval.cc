@@ -25,7 +25,7 @@ ProgressEvalGeneral<Opening>::expect(const NumEffectState& state, Move move) con
 		      defense_effect.progress16(BLACK),
 		      defense_effect.progress16(WHITE),
 		      minor_piece_bonus.value(progress16()),
-		      pin_bonus, progress_independent_bonus,
+		      progress_independent_bonus,
 		      progress_dependent_bonus);
 }
 
@@ -38,7 +38,7 @@ ProgressEvalGeneral<Opening>::setUpInternal()
     const PtypeO ptypeo = static_cast<PtypeO>(i+PTYPEO_MIN);
     capture_values[i] = composeValue(opening_eval_t::captureValue(ptypeo), 0, 
 				     Progress16(0), Progress16(0), Progress16(0),
-				     Progress16(0), Progress16(0), 0, 0, 0, 0);
+				     Progress16(0), Progress16(0), 0, 0, 0);
   }
 }
 
@@ -74,10 +74,10 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   initializeCheckPiece<WHITE, GOLD>(state);
   initializeCheckPiece<WHITE, SILVER>(state);
   initializeCheckPiece<WHITE, LANCE>(state);
-  pin_bonus = calculatePinBonus(state);
   progress_independent_bonus = calculateMobilityBonus(state);
   progress_independent_bonus += calculateAttackRooks(state);
   progress_dependent_bonus = calculateAttackBonus(state);
+  progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
   progress_independent_bonus += calculateEnterKingBonus<BLACK>(state);
@@ -284,10 +284,10 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   current_progress.update(new_state, last_move);
   defense_effect.update(new_state, last_move);
   minor_piece_bonus.update(new_state, last_move);
-  pin_bonus = calculatePinBonus(new_state);
   progress_independent_bonus = calculateMobilityBonus(new_state);
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
+  progress_dependent_bonus = calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
   progress_independent_bonus += calculateEnterKingBonus<BLACK>(new_state);
@@ -299,7 +299,8 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculatePinBonus(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculatePinBonus(
+  const NumEffectState& state) const
 {
   int bonus = 0;
   const Piece black_king = state.getKingPiece<BLACK>();
@@ -326,7 +327,7 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(const NumEffectState& state)
       piece) / 4;
   }
 	
-  return bonus;
+  return bonus * progress16().value() / 16;
 }
 
 template <class Opening>
@@ -624,7 +625,7 @@ ProgressEvalGeneral<Opening>::setValues(const SimpleState& state,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0, 0);
+			  minor_piece_bonus.value(progress16), 0, 0);
   }
 }
 
@@ -639,7 +640,7 @@ ProgressEvalGeneral<Opening>::setValues(const SimpleState& state, PieceValues& o
 
 template <class Opening>
 osl::eval::ProgressDebugInfo osl::eval::
-ProgressEvalGeneral<Opening>::debugInfo() const
+ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
 {
   ProgressDebugInfo debug_info;
   debug_info.eval = value();
@@ -650,7 +651,7 @@ ProgressEvalGeneral<Opening>::debugInfo() const
   debug_info.progress_independent_bonus = progress_independent_bonus;
   debug_info.progress_dependent_bonus = progress_dependent_bonus;
   debug_info.minor_piece_bonus = minorPieceValue();
-  debug_info.pin_bonus = pin_bonus;
+  debug_info.pin_bonus = calculatePinBonus(state);;
   return debug_info;
 }
 
