@@ -121,7 +121,8 @@ ProgressEvalGeneral<Opening>::initializeCheckPieceDir(
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateMobilityBonus(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculateMobilityBonus(
+  const NumEffectState& state) const
 {
   using namespace osl::mobility;
   int val=0;
@@ -332,7 +333,8 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateAttackRooks(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculateAttackRooks(
+  const NumEffectState& state) const
 {
   int rooks = 0;
   for(int i = PtypeTraits<ROOK>::indexMin;
@@ -358,7 +360,8 @@ ProgressEvalGeneral<Opening>::calculateAttackRooks(const NumEffectState& state)
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateAttackBonus(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculateAttackBonus(
+  const NumEffectState& state) const
 {
   return calculateAttackBonusEach<BLACK>(state) +
     calculateAttackBonusEach<WHITE>(state);
@@ -368,7 +371,7 @@ template <class Opening>
 template <osl::Player Attack, osl::Direction Dir>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateAttackBonusOne(
-  const NumEffectState& state)
+  const NumEffectState& state) const
 {
   const Player defense = PlayerTraits<Attack>::opponent;
   const Position king = state.getKingPosition<defense>();
@@ -416,7 +419,7 @@ template <class Opening>
 template <osl::Player P>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
-  const NumEffectState& state)
+  const NumEffectState& state) const
 {
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
 
@@ -434,7 +437,8 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateKnightCheck(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculateKnightCheck(
+  const NumEffectState& state) const
 {
   return calculateKnightCheckEach<BLACK>(state) +
     calculateKnightCheckEach<WHITE>(state);
@@ -444,7 +448,8 @@ ProgressEvalGeneral<Opening>::calculateKnightCheck(const NumEffectState& state)
 template <class Opening>
 template <osl::Player P>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateKnightCheckEach(const NumEffectState& state)
+ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
+  const NumEffectState& state) const
 {
   const int bonus = (P == BLACK ? 1 : -1) *
     (PtypeEvalTraits<PAWN>::val * 3 + PtypeEvalTraits<PAWN>::val / 2) * 16;
@@ -488,7 +493,7 @@ template <class Opening>
 template <osl::Player P>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateEnterKingBonus(
-  const NumEffectState& state)
+  const NumEffectState& state) const
 {
   const Position king = state.getKingPosition<P>();
 
@@ -543,7 +548,7 @@ template <class Opening>
 template <osl::Player P>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
-  const NumEffectState& state)
+  const NumEffectState& state) const
 {
   const Position king = state.getKingPosition<P>();
 
@@ -558,7 +563,7 @@ ProgressEvalGeneral<Opening>::calculateMiddleKingBonus(
 template<class Opening>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculateRookRankBonus(
-  const NumEffectState& state)
+  const NumEffectState& state) const
 {
   int bonus = 0;
   for (int i = PtypeTraits<ROOK>::indexMin;
@@ -651,12 +656,22 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.progress_independent_bonus = progress_independent_bonus;
   debug_info.progress_dependent_bonus = progress_dependent_bonus;
   debug_info.minor_piece_bonus = minorPieceValue();
-  debug_info.pin_bonus = calculatePinBonus(state);;
 
   debug_info.black_danger = current_progress.progress16bonus(BLACK).value();
   debug_info.white_danger = current_progress.progress16bonus(WHITE).value();
   debug_info.black_defense = defense_effect.progress16(BLACK).value();
   debug_info.white_defense = defense_effect.progress16(WHITE).value();
+
+  debug_info.mobility_bonus = calculateMobilityBonus(state);
+  debug_info.two_rook_bonus = calculateAttackRooks(state);
+  debug_info.knight_check_bonus = calculateKnightCheck(state);
+  debug_info.rook_rank_bonus = calculateRookRankBonus(state);
+  debug_info.enter_king_bonus = calculateEnterKingBonus<BLACK>(state) +
+    calculateEnterKingBonus<WHITE>(state);
+  debug_info.middle_king_bonus = calculateMiddleKingBonus<BLACK>(state) +
+    calculateMiddleKingBonus<WHITE>(state);
+  debug_info.king8_attack_bonus = calculateAttackBonus(state);
+  debug_info.pin_bonus = calculatePinBonus(state);
 
   return debug_info;
 }
