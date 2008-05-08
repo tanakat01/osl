@@ -652,6 +652,12 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.progress_dependent_bonus = progress_dependent_bonus;
   debug_info.minor_piece_bonus = minorPieceValue();
   debug_info.pin_bonus = calculatePinBonus(state);;
+
+  debug_info.black_danger = current_progress.progress16bonus(BLACK).value();
+  debug_info.white_danger = current_progress.progress16bonus(WHITE).value();
+  debug_info.black_defense = defense_effect.progress16(BLACK).value();
+  debug_info.white_defense = defense_effect.progress16(WHITE).value();
+
   return debug_info;
 }
 

@@ -35,6 +35,9 @@ namespace osl
       int progress, progress_bonus;
       int progress_independent_bonus, progress_dependent_bonus;
       int minor_piece_bonus, pin_bonus;
+
+      // break down of progress bonus
+      int black_danger, black_defense, white_danger, white_defense;
     };
 
     /**
