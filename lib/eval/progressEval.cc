@@ -462,6 +462,7 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
     const Position ur =
       up + DirectionPlayerTraits<UR,PlayerTraits<P>::opponent>::offset();
     if (! state.getPieceAt(ur).isEdge() && 
+	state.getPieceAt(ur).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
 	(state.hasPieceOnStand<P, KNIGHT>() ||
 	 state.hasEffectByPtype<KNIGHT>(P, ur)))
@@ -474,7 +475,8 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
 
     const Position ul =
       up + DirectionPlayerTraits<UL,PlayerTraits<P>::opponent>::offset();
-    if (! state.getPieceAt(ul).isEdge() && 
+    if (! state.getPieceAt(ul).isEdge() &&
+	state.getPieceAt(ul).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
 	(state.hasPieceOnStand<P, KNIGHT>() ||
 	 state.hasEffectByPtype<KNIGHT>(P, ul)))
