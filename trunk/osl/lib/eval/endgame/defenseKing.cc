@@ -258,21 +258,6 @@ Table::Table()
       }
     }
   }
-  // 玉が端に寄るとボーナス
-  const int pawn_value = Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN));
-  valueOf(Position(9,8), BLACK, Position(9,8), KING) += pawn_value*3;
-  valueOf(Position(8,8), BLACK, Position(8,8), KING) += pawn_value*3;
-  valueOf(Position(7,8), BLACK, Position(7,8), KING) += pawn_value*3;
-  valueOf(Position(1,8), BLACK, Position(1,8), KING) += pawn_value*3;
-  valueOf(Position(2,8), BLACK, Position(2,8), KING) += pawn_value*3;
-  valueOf(Position(3,8), BLACK, Position(3,8), KING) += pawn_value*3;
-
-  valueOf(Position(9,9), BLACK, Position(9,9), KING) += pawn_value*3;
-  valueOf(Position(8,9), BLACK, Position(8,9), KING) += pawn_value*3;
-  valueOf(Position(7,9), BLACK, Position(7,9), KING) += pawn_value*2;
-  valueOf(Position(1,9), BLACK, Position(1,9), KING) += pawn_value*3;
-  valueOf(Position(2,9), BLACK, Position(2,9), KING) += pawn_value*3;
-  valueOf(Position(3,9), BLACK, Position(3,9), KING) += pawn_value*2;
 
   adhoc_adjust(valueOf(Position(1,1), BLACK, Position::STAND(), BISHOP), 0.95);
   adhoc_adjust(valueOf(Position(9,1), BLACK, Position::STAND(), BISHOP), 0.95);

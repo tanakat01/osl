@@ -76,10 +76,10 @@ void AlphaBeta2Test::testRootIgnore()
 {
   HashEffectState state(CsaString(
 			 "P1-GI-KE-KI-GI-KE-TO-TO-TO-OU\n"
-			 "P2 *  *  *  *  *  *  * -TO-HI\n"
+			 "P2 *  *  *  *  *  *  * -TO-KI\n"
 			 "P3-FU * -FU-FU *  *  *  * -KY\n"
-			 "P4 * -KY *  *  *  *  * -KA-FU\n"
-			 "P5 *  *  *  *  * -KI-FU *  * \n"
+			 "P4 * -KY *  *  *  *  * -UM-FU\n"
+			 "P5 *  *  *  *  * -HI-FU *  * \n"
 			 "P6 *  * +KE *  * +KY *  * +KE\n"
 			 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
 			 "P8 * +KA+KI * +OU *  * +HI * \n"
@@ -91,7 +91,7 @@ void AlphaBeta2Test::testRootIgnore()
   CountRecorder recorder;
   AlphaBeta2 searcher(state, checkmate, &table, recorder);
 
-  const Move best_move(Position(1,6),Position(2,4),KNIGHT,BISHOP,false,BLACK);
+  const Move best_move(Position(1,6),Position(2,4),KNIGHT,PBISHOP,false,BLACK);
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
     table.clear();
@@ -109,7 +109,7 @@ void AlphaBeta2Test::testRootIgnore()
 
   ignores.push_back(best_move);
 
-  const Move best_move2(Position(4,6),Position(4,5),LANCE,GOLD,false,BLACK);
+  const Move best_move2(Position(4,6),Position(4,5),LANCE,ROOK,false,BLACK);
   {
     const Move move = searcher.computeBestMoveIteratively(1000, 200);
     table.clear();
