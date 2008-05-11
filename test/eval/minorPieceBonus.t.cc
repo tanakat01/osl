@@ -36,7 +36,9 @@ struct MinorPieceWithProgress
 
   int value() const
   {
-    return minor_piece_bonus.value(current_progress.progress16());
+    return minor_piece_bonus.value(current_progress.progress16(),
+				   current_progress.progress16bonus(BLACK),
+				   current_progress.progress16bonus(WHITE));
   }
   void changeTurn() {}
   int expect(const NumEffectState& state, Move move) const
@@ -45,7 +47,10 @@ struct MinorPieceWithProgress
     ApplyMoveOfTurn::doMove(new_state, move);
     progress_t next = current_progress;
     next.update(new_state, move);
-    return minor_piece_bonus.expect(state, move, next.progress16());
+    return minor_piece_bonus.expect(state, move,
+				    next.progress16(),
+				    next.progress16bonus(BLACK),
+				    next.progress16bonus(WHITE));
   }
   void update(const NumEffectState& new_state, Move last_move)
   {

@@ -110,19 +110,19 @@ namespace osl
 	}
 	return result;
       }
-      int goldBonus(Progress16 progress16) const
+      int goldBonus(Progress16 black, Progress16 white) const
       {
 	const int black_gold = golds[playerToIndex(BLACK)];
 	const int white_gold = golds[playerToIndex(WHITE)];
 	if (black_gold >= 3)
 	{
-	  return progress16.value() * PtypeEvalTraits<GOLD>::val
-	    * (black_gold - 2) / 2;
+	  return white.value() * PtypeEvalTraits<GOLD>::val
+	    * (black_gold - 2);
 	}
 	else if (white_gold >= 3)
 	{
-	  return -progress16.value() * PtypeEvalTraits<GOLD>::val
-	    * (white_gold - 2) / 2;
+	  return -black.value() * PtypeEvalTraits<GOLD>::val
+	    * (white_gold - 2);
 	}
 	
 	return 0;
@@ -159,10 +159,12 @@ namespace osl
 	}
       }
 
-      int value(Progress16 progress16) const
+      int value(Progress16 progress16,
+		Progress16 black,
+		Progress16 white) const
       {
 	return pawnBonus(progress16) + lanceBonus(progress16) +
-	  knightBonus(progress16) + goldBonus(progress16);
+	  knightBonus(progress16) + goldBonus(black, white);
       }
 
       void update(const SimpleState& /*new_state*/, Move last_move)
@@ -211,7 +213,9 @@ namespace osl
 	}
       }
 
-      int expect(const SimpleState& state, Move move, Progress16 progress16) const
+      int expect(const SimpleState& state, Move move, Progress16 progress16,
+		 Progress16 black,
+		 Progress16 white) const
       {
 	MinorPieceBonus new_eval = *this;
 	if (move.isDrop()){
@@ -227,7 +231,7 @@ namespace osl
 	  else if (ptype == KNIGHT) {
 	    new_eval.knight_on_stand[playerToIndex(state.getTurn())]--;
 	  }
-	  return new_eval.value(progress16);
+	  return new_eval.value(progress16, black, white);
 	}
 	Ptype ptype = move.capturePtype();
 	if (ptype != PTYPE_EMPTY) {
@@ -251,16 +255,17 @@ namespace osl
 	    assert(new_eval.golds[playerToIndex(BLACK)] + new_eval.golds[playerToIndex(WHITE)] == 4);
 	  }
 	}
-	return new_eval.value(progress16);
+	return new_eval.value(progress16, black, white);
       }
 
-      MinorPieceDebugInfo debugInfo(Progress16 progress16) const
+      MinorPieceDebugInfo debugInfo(Progress16 progress16,
+				    Progress16 black, Progress16 white) const
       {
 	MinorPieceDebugInfo debug_info;
 	debug_info.pawn_bonus = pawnBonus(progress16);
 	debug_info.lance_bonus = lanceBonus(progress16);
 	debug_info.knight_bonus = knightBonus(progress16);
-	debug_info.gold_bonus = goldBonus(progress16);
+	debug_info.gold_bonus = goldBonus(white, black);
 
 	return debug_info;
       }
