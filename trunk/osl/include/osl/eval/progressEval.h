@@ -149,6 +149,9 @@ namespace osl
 	return result;
       }
       const Progress16 progress16() const { return current_progress.progress16(); }
+      const Progress16 progress16bonus(Player p) const {
+	return current_progress.progress16bonus(p);
+      }
       void invalidateCache(){ 
 	cache=INVALID;
       }
@@ -163,7 +166,10 @@ namespace osl
 	    current_progress.progress16bonus(WHITE),
 	    defense_effect.progress16(BLACK),
 	    defense_effect.progress16(WHITE),
-	    minor_piece_bonus.value(progress16()),
+	    minor_piece_bonus.value(
+	      progress16(),
+	      progress16bonus(BLACK),
+	      progress16bonus(WHITE)),
 	    progress_independent_bonus,
 	    progress_dependent_bonus);
 
@@ -217,7 +223,9 @@ namespace osl
       }
       // for debug
       int minorPieceValue() const { 
-	return minor_piece_bonus.value(progress16()); 
+	return minor_piece_bonus.value(progress16(),
+				       progress16bonus(BLACK),
+				       progress16bonus(WHITE)); 
       }
       int openingValue() const { return opening_eval.value(); }
       int endgameValue() const { return endgame_eval.value(); }

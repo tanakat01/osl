@@ -24,7 +24,9 @@ ProgressEvalGeneral<Opening>::expect(const NumEffectState& state, Move move) con
 		      new_progress.progress16(WHITE),
 		      defense_effect.progress16(BLACK),
 		      defense_effect.progress16(WHITE),
-		      minor_piece_bonus.value(progress16()),
+		      minor_piece_bonus.value(progress16(),
+					      progress16bonus(BLACK),
+					      progress16bonus(WHITE)),
 		      progress_independent_bonus,
 		      progress_dependent_bonus);
 }
@@ -632,7 +634,9 @@ ProgressEvalGeneral<Opening>::setValues(const SimpleState& state,
 			  progress.progress16(WHITE),
 			  defense_effect.progress16(BLACK),
 			  defense_effect.progress16(WHITE),
-			  minor_piece_bonus.value(progress16), 0, 0);
+			  minor_piece_bonus.value(progress16,
+						  progress.progress16bonus(BLACK),
+						  progress.progress16bonus(WHITE)), 0, 0);
   }
 }
 
@@ -676,7 +680,9 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.pin_bonus = calculatePinBonus(state);
 
   debug_info.minor_piece_bonus_info =
-    minor_piece_bonus.debugInfo(progress16());
+    minor_piece_bonus.debugInfo(progress16(),
+				progress16bonus(BLACK),
+				progress16bonus(WHITE));
 
   return debug_info;
 }
