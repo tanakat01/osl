@@ -641,8 +641,8 @@ calculateBishopPenalty(const NumEffectState &state) const
 	else
 	  result += bonus;
       }
-      else if ((bishop.owner() == BLACK && !white_king.test(i)) ||
-	       (bishop.owner() == WHITE && !black_king.test(i)) &&
+      else if (((bishop.owner() == BLACK && !white_king.test(i)) ||
+		(bishop.owner() == WHITE && !black_king.test(i))) &&
 	       !bishop.isPromoted() &&
 	       bishop.position().canPromote(bishop.owner()))
       {
