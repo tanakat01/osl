@@ -74,11 +74,11 @@ namespace osl
 	const int rank = progress / 8; // 調整中
 	return Progress16(std::min(rank, 15));
       }
-      // Public for testing
-      template <Player Attack>
-      static int countEffectPieces(const NumEffectState& state);
+      template <Player Defense>
+      static PieceMask makeEffectMask(const NumEffectState& state);
     private:
       CArray<int,2> progresses, progress_bonuses, stand_progresses;
+      CArray<PieceMask, 2> effect_mask;
       void updateProgressBonuses(const NumEffectState& state);
     public:
       explicit Effect5x3(const NumEffectState& state);
@@ -97,6 +97,11 @@ namespace osl
 	return progress16each(progress_bonuses[playerToIndex(p)] +
 			      stand_progresses[playerToIndex(p)]);
       }
+      // Public for testing
+      int countEffectPieces(const NumEffectState &state, Player attack) const;
+      // p is defense player
+      const PieceMask effect5x3Mask(Player p) const {
+	return effect_mask[playerToIndex(p)]; }
       // 必要なもの
       Effect5x3 expect(const NumEffectState& state, Move move) const;
       void update(const NumEffectState& new_state, Move last_move);

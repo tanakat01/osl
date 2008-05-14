@@ -80,6 +80,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   progress_independent_bonus += calculateAttackRooks(state);
   progress_dependent_bonus = calculateAttackBonus(state);
   progress_dependent_bonus += calculatePinBonus(state);
+  progress_dependent_bonus += calculateBishopPenalty(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
   progress_independent_bonus += calculateEnterKingBonus<BLACK>(state);
@@ -191,7 +192,8 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonus(
 
 template <class Opening>
 void osl::eval::
-ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_move)
+ProgressEvalGeneral<Opening>::update(
+  const NumEffectState& new_state, Move last_move)
 {
   if (last_move.isPass())
     return;
@@ -291,6 +293,7 @@ ProgressEvalGeneral<Opening>::update(const NumEffectState& new_state, Move last_
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
   progress_dependent_bonus += calculatePinBonus(new_state);
+  progress_dependent_bonus += calculateBishopPenalty(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
   progress_independent_bonus += calculateEnterKingBonus<BLACK>(new_state);
@@ -612,6 +615,45 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
     }
   }
   return bonus;
+}
+
+
+template<class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::
+calculateBishopPenalty(const NumEffectState &state) const
+{
+  const PieceMask &white_king = current_progress.effect5x3Mask(BLACK);
+  const PieceMask &black_king = current_progress.effect5x3Mask(WHITE);
+  int result = 0;
+
+  const int bonus = PtypeEvalTraits<PAWN>::val * 4;
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    Piece bishop = state.getPieceOf(i);
+    if (bishop.isOnBoard())
+    {
+      if (!black_king.test(i) && !white_king.test(i))
+      {
+	if (bishop.owner() == BLACK)
+	  result -= bonus;
+	else
+	  result += bonus;
+      }
+      else if ((bishop.owner() == BLACK && !white_king.test(i)) ||
+	       (bishop.owner() == WHITE && !black_king.test(i)) &&
+	       !bishop.isPromoted() &&
+	       bishop.position().canPromote(bishop.owner()))
+      {
+	if (bishop.owner() == BLACK)
+	  result -= bonus / 2;
+	else
+	  result += bonus / 2;
+      }
+    }
+  }
+  return bonus * progress16().value();
 }
 
 template <class Opening>
