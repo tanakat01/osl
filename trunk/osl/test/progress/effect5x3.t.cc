@@ -159,8 +159,9 @@ void ProgressEffect5x3Test::testCountEffectPieces()
 			   "P8 * +KA *  *  *  *  * +HI * \n"
 			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(0, progress::Effect5x3::countEffectPieces<BLACK>(state));
-    CPPUNIT_ASSERT_EQUAL(2, progress::Effect5x3::countEffectPieces<WHITE>(state));
+    Effect5x3 progress(state);
+    CPPUNIT_ASSERT_EQUAL(0, progress.countEffectPieces(state, BLACK));
+    CPPUNIT_ASSERT_EQUAL(2, progress.countEffectPieces(state, WHITE));
   }
 
   {
@@ -176,8 +177,9 @@ void ProgressEffect5x3Test::testCountEffectPieces()
 			   "P9+OU+KE+KI *  *  * -RY *  * \n"
 			   "P+00KE00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    CPPUNIT_ASSERT_EQUAL(3, progress::Effect5x3::countEffectPieces<BLACK>(state));
-    CPPUNIT_ASSERT_EQUAL(1, progress::Effect5x3::countEffectPieces<WHITE>(state));
+    Effect5x3 progress(state);
+    CPPUNIT_ASSERT_EQUAL(3, progress.countEffectPieces(state, BLACK));
+    CPPUNIT_ASSERT_EQUAL(1, progress.countEffectPieces(state, WHITE));
   }
 }
 

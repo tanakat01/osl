@@ -3,6 +3,7 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/effect5x3Table.h"
 #include "osl/pieceStand.h"
+#include "osl/container/pieceMask.h"
 
 osl::progress::
 Effect5x3::Effect5x3(const NumEffectState& state)
@@ -13,7 +14,33 @@ Effect5x3::Effect5x3(const NumEffectState& state)
   progress_bonuses[playerToIndex(WHITE)]=makeProgressAreaBonus<BLACK>(state, state.getKingPosition<WHITE>());
   stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
   stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
+  effect_mask[playerToIndex(BLACK)] = makeEffectMask<BLACK>(state);
+  effect_mask[playerToIndex(WHITE)] = makeEffectMask<WHITE>(state);
   updateProgressBonuses(state);
+}
+
+template <osl::Player Defense>
+osl::container::PieceMask osl::progress::
+Effect5x3::makeEffectMask(const NumEffectState &state)
+{
+  const Position king =
+    state.getKingPosition<Defense>();
+  const Position center =
+    Centering5x3::adjustCenter(king);
+
+  const int min_x = center.x() - 2;
+  const int min_y = center.y() - 1;
+
+  PieceMask mask;
+  for (int dx = 0; dx < 5; ++dx)
+  {
+    for (int dy = 0; dy < 3; ++dy)
+    {
+      const Position target(min_x+dx, min_y+dy);
+      mask = mask | state.getEffect(target);
+    }
+  }
+  return mask;
 }
 
 int osl::progress::
@@ -249,6 +276,8 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
   progress_bonuses[playerToIndex(BLACK)]=makeProgressAreaBonus<WHITE>(new_state,new_state.getKingPosition<BLACK>());
   progresses[playerToIndex(BLACK)]+=stand_progresses[playerToIndex(BLACK)];
   progresses[playerToIndex(WHITE)]+=stand_progresses[playerToIndex(WHITE)];
+  effect_mask[playerToIndex(BLACK)] = makeEffectMask<BLACK>(new_state);
+  effect_mask[playerToIndex(WHITE)] = makeEffectMask<WHITE>(new_state);
   updateProgressBonuses(new_state);
 }
 
@@ -270,52 +299,26 @@ Effect5x3::updateProgressBonuses(const NumEffectState& state)
 {
   if (progress_bonuses[playerToIndex(BLACK)] != 0)
   {
-    const int pieces = countEffectPieces<WHITE>(state);
+    const int pieces = countEffectPieces(state, WHITE);
     progress_bonuses[playerToIndex(BLACK)] =
       std::min(pieces * pieces * 4,
 	       progress_bonuses[playerToIndex(BLACK)]);
   }
   if (progress_bonuses[playerToIndex(WHITE)] != 0)
   {
-    const int pieces = countEffectPieces<BLACK>(state);
+    const int pieces = countEffectPieces(state, BLACK);
     progress_bonuses[playerToIndex(WHITE)] =
       std::min(pieces * pieces * 4,
 	       progress_bonuses[playerToIndex(WHITE)]);
   }
 }
 
-template <osl::Player Attack>
 int osl::progress::
-Effect5x3::countEffectPieces(const NumEffectState& state)
+Effect5x3::countEffectPieces(const NumEffectState &state, Player attack) const
 {
-  const Position king =
-    state.getKingPosition<PlayerTraits<Attack>::opponent>();
-  const Position center =
-    Centering5x3::adjustCenter(king);
-
-  const int min_x = center.x() - 2;
-  const int min_y = center.y() - 1;
-
-  PieceMask mask;
-  for (int dx = 0; dx < 5; ++dx)
-  {
-    for (int dy = 0; dy < 3; ++dy)
-    {
-      const Position target(min_x+dx, min_y+dy);
-      mask = mask | state.getEffect(target);
-    }
-  }
-  mask = mask & state.getOnBoardMask(Attack);
+  PieceMask mask = effect5x3Mask(alt(attack));
+  mask = mask & state.getOnBoardMask(attack);
   return mask.countBit();
-}
-
-namespace osl
-{
-  namespace progress
-  {
-    template int osl::progress::Effect5x3::countEffectPieces<BLACK>(const NumEffectState&);
-    template int osl::progress::Effect5x3::countEffectPieces<WHITE>(const NumEffectState&);
-  }
 }
 
 /* ------------------------------------------------------------------------- */
