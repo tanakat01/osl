@@ -197,7 +197,6 @@ namespace osl
       template <Player p>
       int calculateMiddleKingBonus(const NumEffectState& state) const;
       int calculateRookRankBonus(const NumEffectState& state) const;
-      int calculateBishopPenalty(const NumEffectState& state) const;
 
     public:
       static int infty()
