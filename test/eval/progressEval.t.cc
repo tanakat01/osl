@@ -19,6 +19,7 @@ class ProgressEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testInitial);
   CPPUNIT_TEST(testPinBonus);
   CPPUNIT_TEST(testSeeScale);
+  CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testLoad();
@@ -28,6 +29,7 @@ public:
   void testInitial();
   void testPinBonus();
   void testSeeScale();
+  void testSymmetry();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEvalTest);
@@ -159,6 +161,53 @@ void ProgressEvalTest::testSeeScale()
   CPPUNIT_ASSERT_EQUAL(16, ProgressEval::seeScale());
 }
 
+void ProgressEvalTest::testSymmetry()
+{
+  using namespace osl;
+
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = OslConfig::testCsaFile(file_name);
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    NumEffectState state(rec.getInitialState());
+    ProgressEval eval(state);
+    for (unsigned int i=0; i<moves.size(); i++){
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+      eval.update(state, m);
+
+      NumEffectState state_r(state.rotate180());
+      ProgressEval eval_r(state_r);
+      ProgressDebugInfo debug = eval.debugInfo(state);
+      ProgressDebugInfo debug_r = eval_r.debugInfo(state_r);
+      // No opening value here because it's known to by assymetric.
+      CPPUNIT_ASSERT_EQUAL(debug.endgame, -debug_r.endgame);
+      CPPUNIT_ASSERT_EQUAL(debug.progress_bonus, -debug_r.progress_bonus);
+      CPPUNIT_ASSERT_EQUAL(debug.progress_independent_bonus,
+			   -debug_r.progress_independent_bonus);
+      if (debug.minor_piece_bonus !=
+	  -debug_r.minor_piece_bonus)
+      {
+	std::cout << state << moves[i]
+		  << std::endl
+		  << debug.minor_piece_bonus << " " << debug_r.minor_piece_bonus<< std::endl;
+      }
+      CPPUNIT_ASSERT_EQUAL(debug.progress_dependent_bonus,
+			   -debug_r.progress_dependent_bonus);
+      CPPUNIT_ASSERT_EQUAL(debug.minor_piece_bonus,
+			   -debug_r.minor_piece_bonus);
+    }
+  }
+}
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
