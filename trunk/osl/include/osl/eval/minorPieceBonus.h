@@ -83,7 +83,7 @@ namespace osl
 	}
 	if (white_lance > 2)
 	{
-	  result -= (white_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
+	  result += (white_lance - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 24;
 	}
 	return result;
       }
@@ -106,7 +106,7 @@ namespace osl
 	}
 	if (white_knight > 2)
 	{
-	  result -= (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
+	  result += (white_knight - 2) * progress16.value() * PtypeEvalTraits<PAWN>::val / 8;
 	}
 	return result;
       }
