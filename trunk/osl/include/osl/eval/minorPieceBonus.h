@@ -265,7 +265,7 @@ namespace osl
 	debug_info.pawn_bonus = pawnBonus(progress16);
 	debug_info.lance_bonus = lanceBonus(progress16);
 	debug_info.knight_bonus = knightBonus(progress16);
-	debug_info.gold_bonus = goldBonus(white, black);
+	debug_info.gold_bonus = goldBonus(black, white);
 
 	return debug_info;
       }
