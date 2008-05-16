@@ -436,7 +436,7 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
   result += calculateAttackBonusOne<P, D>(state);
   result += calculateAttackBonusOne<P, DR>(state);
   return result *
-    current_progress.progress16(PlayerTraits<P>::opponent).value() / 16 * 2;
+    current_progress.progress16(P).value() / 16 * 2;
 }
 
 template <class Opening>
