@@ -424,8 +424,6 @@ int osl::eval::
 ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
   const NumEffectState& state) const
 {
-  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
-
   int result = 0;
   result += calculateAttackBonusOne<P, UL>(state);
   result += calculateAttackBonusOne<P, U>(state);
@@ -435,8 +433,7 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
   result += calculateAttackBonusOne<P, DL>(state);
   result += calculateAttackBonusOne<P, D>(state);
   result += calculateAttackBonusOne<P, DR>(state);
-  return result *
-    current_progress.progress16(P).value() / 16 * 2;
+  return result * current_progress.progress16(PlayerTraits<P>::opponent).value() / 16 * 4;
 }
 
 template <class Opening>
