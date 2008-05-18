@@ -214,8 +214,6 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 #endif
   ++node_count;
   int consumption = moved.getLogProb();
-  if (record->is_king_in_check)
-    consumption = std::min(150, consumption);
   
   // hash の手がない場合のiid
   if (in_pv 
@@ -247,13 +245,24 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
   bool extended = false;
   // extension if the alpha value is updated
-  if (eval::betterThan(P, result, w.alpha(P))
-      && ! w.null()) {
-    if (! in_pv || consumption > 100) {
+  if (eval::betterThan(P, result, w.alpha(P))) {
+    const SimpleHashRecord *parent = lastRecord(1);
+    int consumption_here = consumption+1;
+    if (! w.null() && (! in_pv || consumption > 100))
+      consumption_here = std::min(consumption, 100);
+    else if (consumption > 100
+	     && (record->threatmate().status(P).status() == ThreatmateState::CHECK_AFTER_THREATMATE
+		 || record->threatmate().mayHaveCheckmate(P)))
+      consumption_here = 100;
+    else if (consumption > 150
+	     && ((parent && parent->is_king_in_check)
+		 || state().hasEffectBy(P, state().getKingPosition(alt(P)))))
+      consumption_here = 150;
+    if (consumption_here <= consumption) {
       node_type[curDepth()] = PvNode;
       extended = true;
-      ext_limit.add(std::max(consumption - 100, 0));
-      result = searchAllMoves<Turn>(moved.getMove(), std::min(100, consumption), record, w);
+      ext_limit.add(consumption - consumption_here);
+      result = searchAllMoves<Turn>(moved.getMove(), consumption_here, record, w);
     }
   }
   ext.add(extended);
