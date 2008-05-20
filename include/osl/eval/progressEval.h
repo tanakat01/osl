@@ -111,7 +111,7 @@ namespace osl
 	return 
 	  (white.value() * 2 - white_defense.value()
 	   - black.value() * 2 + black_defense.value())
-	  * 2800 / 2;
+	  * 3200 / 2;
       }
       static int composeValue(int value_opening, int value_endgame, 
 			      Progress16 progress16,
