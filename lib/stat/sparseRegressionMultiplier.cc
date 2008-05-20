@@ -113,7 +113,7 @@ SparseRegressionMultiplier::prodDiag(const double *d, const double *x, double *o
     boost::mutex mutex;
     volatile int stop = false;
     boost::ptr_vector<boost::thread> threads;
-    osl::vector<double> work[split];
+    osl::vector<osl::vector<double> > work(split);
     for (int i=0; i<split; ++i) {
       work[i].resize(m_dimA, 0);
       threads.push_back(new boost::thread(ProdDiag(this, &mutex, &stop, d, x, &*work[i].begin())));

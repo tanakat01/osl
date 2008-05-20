@@ -5,7 +5,7 @@
 
 #include "osl/position.h"
 #include "osl/misc/fixedCapacityVector.h"
-#include <boost/cstdint.hpp>
+#include "osl/misc/cstdint.h"
 #include <iosfwd>
 
 namespace osl
