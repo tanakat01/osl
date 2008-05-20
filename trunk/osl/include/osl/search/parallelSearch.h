@@ -5,10 +5,10 @@
 #include "osl/misc/alarm.h"
 #include "osl/stl/vector.h"
 #include "osl/stl/slist.h"
+#include "osl/misc/cstdint.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/weak_ptr.hpp>
 #include <boost/thread.hpp>
-#include <boost/cstdint.hpp>
 #include <deque>
 #include <stdexcept>
 

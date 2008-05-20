@@ -4,7 +4,7 @@
 #define _FIXED_CAPACITY_VECTOR_H
 
 #include "osl/misc/carray.h"
-#include <boost/cstdint.hpp>
+#include "osl/misc/cstdint.h"
 #include <algorithm>
 #include <cstddef>
 #include <cassert>

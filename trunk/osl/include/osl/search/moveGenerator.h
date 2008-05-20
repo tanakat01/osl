@@ -11,7 +11,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
-#include <boost/cstdint.hpp>
+#include "osl/misc/cstdint.h"
 
 namespace osl
 {

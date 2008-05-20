@@ -11,7 +11,7 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/carray2d.h"
 #include "osl/misc/bitOp.h"
-#include <boost/cstdint.hpp>
+#include "osl/misc/cstdint.h"
 #include <boost/scoped_ptr.hpp>
 
 namespace osl
