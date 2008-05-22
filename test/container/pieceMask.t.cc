@@ -71,7 +71,7 @@ void PieceMaskTest::testSetGet()
     piece_mask.set(10);
     CPPUNIT_ASSERT(piece_mask.getMask(0).value()==(1uLL<<10));
     piece_mask.set(37);
-    CPPUNIT_ASSERT(piece_mask.getMask(0).value()==(1uLL<<10)|(1uLL<<37));
+    CPPUNIT_ASSERT(piece_mask.getMask(0).value() == ((1uLL<<10)|(1uLL<<37)));
 #elif OSL_WORDSIZE == 32
     CPPUNIT_ASSERT(piece_mask.getMask(0).value()==0u 
 		   && piece_mask.getMask(1).value()==0u);
