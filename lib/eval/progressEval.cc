@@ -579,6 +579,8 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
     if (rook.isOnBoard() && !rook.position().canPromote(owner))
     {
       const Piece rank5 = state.getPieceAt(Position(rook.position().x(), 5));
+      const Piece rank4 = state.getPieceAt(Position(rook.position().x(),
+						    inbetween_y));
       const Position rank3_pos(rook.position().x(), target_y);
       if (state.hasEffectByPtype<SILVER>(
 	    owner,
@@ -594,9 +596,12 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
 	else
 	  bonus -= PtypeEvalTraits<PAWN>::val * 2 * 16;
       }
-      else if (rank5.isOnBoardByOwner(owner) &&
-	       rank5.ptype() == PAWN &&
-	       state.hasEffectByPtype<ROOK>(owner, rank5.position()) &&
+      else if (((rank5.isOnBoardByOwner(owner) &&
+		 rank5.ptype() == PAWN &&
+		 state.hasEffectByPiece(rook, rank5.position())) ||
+		(rank4.isOnBoardByOwner(owner) &&
+		 rank4.ptype() == PAWN &&
+		 state.hasEffectByPiece(rook, rank4.position()))) &&
 	       !state.hasEffectBy(alt(owner),
 				      rank3_pos) &&
 		  state.countEffect(alt(owner),
@@ -607,6 +612,15 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
 	  bonus += PtypeEvalTraits<PAWN>::val * 2 * 16;
 	else
 	  bonus -= PtypeEvalTraits<PAWN>::val * 2 * 16;
+      }
+      else if (state.hasEffectByPiece(rook, rank3_pos) &&
+	       !state.hasEffectBy(alt(owner), rank3_pos) &&
+	       !state.isPawnMaskSet(owner, rook.position().x()))
+      {
+	if (rook.owner() == BLACK)
+	  bonus += PtypeEvalTraits<PAWN>::val * 16;
+	else
+	  bonus -= PtypeEvalTraits<PAWN>::val * 16;
       }
     }
   }
