@@ -589,7 +589,11 @@ ProgressEvalGeneral<Opening>::calculateRookRankBonus(
 	  !rank5.isOnBoardByOwner(alt(owner)) &&
 	  !state.getPieceAt(rank3_pos).isOnBoardByOwner(owner) &&
 	  state.countEffect(alt(owner), 
-			    Position(rook.position().x(), target_y)) <= 1)
+			    Position(rook.position().x(), target_y)) <= 1 &&
+	  state.countEffect(owner,
+			    Position(rook.position().x(), inbetween_y)) >=
+	  state.countEffect(alt(owner),
+			    Position(rook.position().x(), inbetween_y)))
       {
 	if (rook.owner() == BLACK)
 	  bonus += PtypeEvalTraits<PAWN>::val * 2 * 16;
