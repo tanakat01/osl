@@ -78,6 +78,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   initializeCheckPiece<WHITE, LANCE>(state);
   progress_independent_bonus = calculateMobilityBonus(state);
   progress_independent_bonus += calculateAttackRooks(state);
+  progress_independent_bonus += calculateSilverPenalty(state);
   progress_dependent_bonus = calculateAttackBonus(state);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
@@ -290,6 +291,7 @@ ProgressEvalGeneral<Opening>::update(
   minor_piece_bonus.update(new_state, last_move);
   progress_independent_bonus = calculateMobilityBonus(new_state);
   progress_independent_bonus += calculateAttackRooks(new_state);
+  progress_independent_bonus += calculateSilverPenalty(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
@@ -434,6 +436,44 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
   result += calculateAttackBonusOne<P, D>(state);
   result += calculateAttackBonusOne<P, DR>(state);
   return result * current_progress.progress16(PlayerTraits<P>::opponent).value() / 16 * 4;
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateSilverPenalty(
+  const NumEffectState &state) const
+{
+  int result = 0;
+  const int bonus = PtypeEvalTraits<PAWN>::val / 4 * 16;
+  for (int i = PtypeTraits<SILVER>::indexMin;
+       i < PtypeTraits<SILVER>::indexLimit; ++i)
+  {
+    const Piece silver = state.getPieceOf(i);
+    if (!silver.isOnBoard() || silver.isPromoted())
+      continue;
+
+    if (silver.position().y() >= 4 && silver.position().y() <= 6)
+    {
+      Position dl = Board_Table.nextPosition(silver.owner(),
+					     silver.position(), DL);
+      Position dr = Board_Table.nextPosition(silver.owner(),
+					     silver.position(), DR);
+      if ((!dl.isOnBoard() ||
+	   state.getPieceAt(dl).isOnBoardByOwner(silver.owner()) ||
+	   state.hasEffectBy(alt(silver.owner()), dl)) &&
+	  (!dr.isOnBoard() ||
+	   state.getPieceAt(dr).isOnBoardByOwner(silver.owner()) ||
+	   state.hasEffectBy(alt(silver.owner()), dr)))
+      {
+	if (silver.owner() == BLACK)
+	  result -= bonus;
+	else
+	  result += bonus;
+      }
+    }
+	    
+  }
+  return result;
 }
 
 template <class Opening>
@@ -693,6 +733,8 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
     calculateEnterKingBonus<WHITE>(state);
   debug_info.middle_king_bonus = calculateMiddleKingBonus<BLACK>(state) +
     calculateMiddleKingBonus<WHITE>(state);
+  debug_info.silver_penalty = calculateSilverPenalty(state);
+
   debug_info.king8_attack_bonus = calculateAttackBonus(state);
   debug_info.pin_bonus = calculatePinBonus(state);
 
