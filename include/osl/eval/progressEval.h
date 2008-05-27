@@ -40,7 +40,7 @@ namespace osl
       int black_danger, black_defense, white_danger, white_defense;
       // progress independent bonus
       int mobility_bonus, two_rook_bonus, knight_check_bonus, rook_rank_bonus,
-	enter_king_bonus, middle_king_bonus;
+	enter_king_bonus, middle_king_bonus, silver_penalty;
       // progress dependent bonus
       int king8_attack_bonus, pin_bonus;
 
@@ -237,6 +237,7 @@ namespace osl
       int calculateMobilityBonus(const NumEffectState& state) const;
       int calculateAttackRooks(const NumEffectState& state) const;
       int calculateAttackBonus(const NumEffectState& state) const;
+      int calculateSilverPenalty(const NumEffectState& state) const;
 
       int attackDefenseBonus() const
       {
