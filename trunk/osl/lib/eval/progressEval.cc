@@ -79,6 +79,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   progress_independent_bonus = calculateMobilityBonus(state);
   progress_independent_bonus += calculateAttackRooks(state);
   progress_independent_bonus += calculateSilverPenalty(state);
+  progress_independent_bonus += calculateGoldPenalty(state);
   progress_dependent_bonus = calculateAttackBonus(state);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
@@ -292,6 +293,7 @@ ProgressEvalGeneral<Opening>::update(
   progress_independent_bonus = calculateMobilityBonus(new_state);
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_independent_bonus += calculateSilverPenalty(new_state);
+  progress_independent_bonus += calculateGoldPenalty(new_state);
   progress_dependent_bonus = calculateAttackBonus(new_state);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
@@ -466,6 +468,38 @@ ProgressEvalGeneral<Opening>::calculateSilverPenalty(
 	   state.hasEffectBy(alt(silver.owner()), dr)))
       {
 	if (silver.owner() == BLACK)
+	  result -= bonus;
+	else
+	  result += bonus;
+      }
+    }
+	    
+  }
+  return result;
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateGoldPenalty(
+  const NumEffectState &state) const
+{
+  int result = 0;
+  const int bonus = PtypeEvalTraits<PAWN>::val / 4 * 16;
+  for (int i = PtypeTraits<GOLD>::indexMin;
+       i < PtypeTraits<GOLD>::indexLimit; ++i)
+  {
+    const Piece gold = state.getPieceOf(i);
+    if (!gold.isOnBoard())
+      continue;
+
+    if (gold.position().y() >= 4 && gold.position().y() <= 6)
+    {
+      Position d = Board_Table.nextPosition(gold.owner(),
+					    gold.position(), D);
+      if ((state.getPieceAt(d).isOnBoardByOwner(gold.owner()) ||
+	   state.hasEffectBy(alt(gold.owner()), d)))
+      {
+	if (gold.owner() == BLACK)
 	  result -= bonus;
 	else
 	  result += bonus;
@@ -734,6 +768,7 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.middle_king_bonus = calculateMiddleKingBonus<BLACK>(state) +
     calculateMiddleKingBonus<WHITE>(state);
   debug_info.silver_penalty = calculateSilverPenalty(state);
+  debug_info.gold_penalty = calculateGoldPenalty(state);
 
   debug_info.king8_attack_bonus = calculateAttackBonus(state);
   debug_info.pin_bonus = calculatePinBonus(state);
