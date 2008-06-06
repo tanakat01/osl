@@ -33,7 +33,7 @@ extern bool isShortTest;
 
 void TestEvalTest::testInit()
 {
-  CPPUNIT_ASSERT(TestEval::setUp("/home/yoshiki/all.txt"));
+  CPPUNIT_ASSERT(TestEval::setUp());
 }
 
 void TestEvalTest::testConsistentUpdate()
