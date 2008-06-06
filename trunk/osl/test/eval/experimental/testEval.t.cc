@@ -1,0 +1,107 @@
+/* midgameEval.t.cc
+ */
+#include "osl/eval/experimental/testEval.h"
+#include "osl/state/numEffectState.h"
+#include "../consistencyTest.h"
+
+#include <cppunit/TestCase.h>
+#include <cppunit/extensions/HelperMacros.h>
+#include <iostream>
+#include <fstream>
+
+class TestEvalTest : public CppUnit::TestFixture 
+{
+  CPPUNIT_TEST_SUITE(TestEvalTest);
+  CPPUNIT_TEST(testInit);
+  CPPUNIT_TEST(testConsistentUpdate);
+  CPPUNIT_TEST(testSymmetry);
+  CPPUNIT_TEST(testBasic);
+  CPPUNIT_TEST_SUITE_END();
+public:
+  void testInit();
+  void testConsistentUpdate();
+  void testSymmetry();
+  void testBasic();
+};
+
+CPPUNIT_TEST_SUITE_REGISTRATION(TestEvalTest);
+
+using namespace osl;
+using namespace osl::eval;
+using namespace osl::eval::experimental;
+extern bool isShortTest;
+
+void TestEvalTest::testInit()
+{
+  CPPUNIT_ASSERT(TestEval::setUp("/home/yoshiki/all.txt"));
+}
+
+void TestEvalTest::testConsistentUpdate()
+{
+  consistencyTestUpdate<TestEval>();
+}
+
+void TestEvalTest::testSymmetry()
+{
+  using namespace osl;
+
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = OslConfig::testCsaFile(file_name);
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    NumEffectState state(rec.getInitialState());
+    TestEval eval(state);
+    for (unsigned int i=0; i<moves.size(); i++) {
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+      eval.update(state, m);
+
+      NumEffectState state_r(state.rotate180());
+      TestEval eval_r(state_r);
+      if (abs(eval.value() - -eval_r.value()) > 2)
+      {
+	std::cerr << state << state_r << "\n";
+      }
+      CPPUNIT_ASSERT(abs(eval.value() - -eval_r.value()) <= 2);
+      NumEffectState state_h(state.flipHorizontal());
+      TestEval eval_h(state_h);
+      if (eval.value() != eval_h.value())
+      {
+	std::cerr << state << state_h << "\n";
+      }
+      CPPUNIT_ASSERT_EQUAL(eval.value(), eval_h.value());
+    }
+  }
+}
+
+void TestEvalTest::testBasic()
+{
+  const NumEffectState state(CsaString(
+			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			       "P2 *  *  *  *  *  *  * -KA * \n"
+			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+			       "P4 *  *  *  *  *  *  *  *  * \n"
+			       "P5 *  *  *  *  *  *  *  *  * \n"
+			       "P6 *  *  *  *  *  *  *  *  * \n"
+			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+			       "P8 * +KA *  *  *  *  * +HI * \n"
+			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			       "P+00HI\n"
+			       "+\n").getInitialState());
+  TestEval eval(state);
+  CPPUNIT_ASSERT(eval.value() > 0);
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
