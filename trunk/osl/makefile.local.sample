@@ -69,3 +69,10 @@ CPUOPTION= -march=pentium-m
 # USE_GPL_POOL_ALLOCATOR = 0
 BOOST_POSTFIX = -gcc-mt
 BOOST_POSTFIX_MT = -gcc-mt
+
+# FreeBSD
+CXX = /usr/local/bin/g++41
+GXX = /usr/local/bin/g++41
+CXXOPTFLAGS += -O2
+CPUOPTION = -march=k8 -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION
+CXX_HOME = /usr/local
