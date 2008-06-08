@@ -4,6 +4,7 @@
 #define _STAT_SPARSEREGRESSIONMULTIPLIER_H
 
 #include "osl/stat/matrixMultiplier.h"
+#include "osl/stl/vector.h"
 
 namespace osl
 {
@@ -39,13 +40,24 @@ namespace osl
       void prodRaw(const double *q, double *out) const;
       unsigned int dim() const;
       /**
-       * @return false if the end of sequence (the next call must return
+       * @param num_elements negative if the end of sequence (the next call must return
        *   the beginning of the sequence)
        */
-      virtual bool getVectorXWithID(unsigned int& instance_id,
-				    unsigned int& num_elements,
+      virtual void getVectorXWithID(unsigned int& instance_id,
+				    int& num_elements,
 				    unsigned int *non_zero_indices, 
 				    double *non_zero_values) const =0;
+      virtual void getVectorXWithIDPar(unsigned int& instance_id,
+				       int& num_elements,
+				       unsigned int *non_zero_indices, 
+				       double *non_zero_values,
+				       int tid) const;
+      virtual int blockSize() const;
+      virtual void getVectorXWithIDBlock(int& num_filled,
+					 vector<unsigned int>& instance_id,
+					 vector<int>& num_elements,
+					 vector<unsigned int*>& non_zero_indices, 
+					 vector<double*>& non_zero_values) const;
       virtual void newIteration() const;
     protected:
       /** partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent one row in X */
@@ -67,7 +79,8 @@ namespace osl
       virtual unsigned int computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_inv) const;
 
       struct ProdDiag;
-      struct ProdDiagShared;
+      struct ProdDiagPar;
+      struct ProdDiagBlock;
     };    
 
     struct DoubleReader
@@ -132,24 +145,14 @@ namespace osl
       ~SparseRegressionMultiplierSeq();
       // MANIPULATORS
     public:
-      bool getVectorXWithID(unsigned int& instance_id,
-			    unsigned int& num_elements,
+      void getVectorXWithID(unsigned int& instance_id,
+			    int& num_elements,
 			    unsigned int *non_zero_indices, 
 			    double *non_zero_values) const;
-      virtual bool getVectorX(unsigned int& num_elements,
+      virtual void getVectorX(int& num_elements,
 			      unsigned int *non_zero_indices, 
 			      double *non_zero_values) const =0;
-    public:
-#if 0
-      /**
-       * @param xty is b such that Ax=b to solve x
-       * @param diag_inv used in order to make diagonal preconditioner of X^tX
-       * @return #instances
-       */
-      virtual unsigned int computeXtY(DoubleReader& y, double *xty, double *diag_inv) const;
-      virtual unsigned int computeXtYDiag(const double *weight, DoubleReader& y, double *xty, double *diag_inv) const;
-#endif
-    };    
+    };
 
     /**
      * 各feature の値が 1.0 に固定されているバージョン
@@ -167,11 +170,7 @@ namespace osl
       // ACCESSORS
       void prod(const double *p, double *out) const;
       unsigned int dim() const;
-      /**
-       * @return false if the end of sequence (the next call must return
-       *   the beginning of the sequence)
-       */
-      virtual bool getVectorX(unsigned int& num_elements,
+      virtual void getVectorX(int& num_elements,
 			      unsigned int *non_zero_indices) const =0;
       virtual void newIteration() const;
       /** partially compute X^tX*p and add to out where non_zero_indices reperesent one row in X */
