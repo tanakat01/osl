@@ -2,13 +2,17 @@
  */
 #include "osl/stat/sparseRegressionMultiplier.h"
 #include "osl/stl/vector.h"
+
 #include <boost/scoped_array.hpp>
 #include <boost/thread/thread.hpp>
 #include <boost/thread/mutex.hpp>
 #include <boost/ptr_container/ptr_vector.hpp>
+
 #include <algorithm>
+#include <stdexcept>
 #include <cmath>
 #include <cassert>
+#include <iostream>
 
 // CREATORS
 osl::stat::
@@ -47,49 +51,162 @@ SparseRegressionMultiplier::prod(const double *x, double *out) const
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros, instance_id;
-  while (true)
+  unsigned int instance_id;
+  int non_zeros;
+  while (getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]),
+	 non_zeros >= 0)
   {
-    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
     addProduct(non_zeros, &indices[0], &values[0], x, out);
-    if (! go_next)
-      break;
   }
 }
+
+void osl::stat::
+SparseRegressionMultiplier::getVectorXWithIDPar(unsigned int& instance_id,
+						int& num_elements,
+						unsigned int *non_zero_indices, 
+						double *non_zero_values,
+						int tid) const
+{
+  throw std::logic_error("getVectorXWithIDPar not supported");
+}
+
+int osl::stat::
+SparseRegressionMultiplier::blockSize() const
+{
+  return 1;			// not supported
+}
+
+void osl::stat::
+SparseRegressionMultiplier::getVectorXWithIDBlock(int& num_filled,
+						  vector<unsigned int>& instance_id,
+						  vector<int>& num_elements,
+						  vector<unsigned int*>& non_zero_indices, 
+						  vector<double*>& non_zero_values) const
+{
+  throw std::logic_error("getVectorXWithIDBlock not supported");
+}
+
+
+typedef volatile int atomic_int_t;
 
 struct osl::stat::SparseRegressionMultiplier::
 ProdDiag
 {
   const SparseRegressionMultiplier *multiplier;
   boost::mutex *mutex;
-  volatile int *stop;
+  atomic_int_t *stop;
   const double *d, *x;
   double *out;
-  ProdDiag(const SparseRegressionMultiplier *mult, boost::mutex *m, volatile int *s, 
-	   const double *id, const double *ix, double *o)
-    : multiplier(mult), mutex(m), stop(s), d(id), x(ix), out(o)
+  int tid;
+  ProdDiag(const SparseRegressionMultiplier *mult, boost::mutex *m, atomic_int_t *s,
+           const double *id, const double *ix, double *o, int itid)
+    : multiplier(mult), mutex(m), stop(s), d(id), x(ix), out(o), tid(itid)
   {
   }
   void operator()()
   {
     boost::scoped_array<unsigned int> indices(new unsigned int[multiplier->dim()]);
     boost::scoped_array<double> values(new double[multiplier->dim()]);
-    unsigned int non_zeros, instance_id;
-    int processed = 0;
+    unsigned int instance_id;
+    int processed = 0, non_zeros;
     while (true) {
-      bool go_next;
       {
 	boost::mutex::scoped_lock lk(*mutex);
-	if (*stop)
+        if (*stop) {
+	  // std::cerr << ":" << tid << *stop;
+	  ++(*stop);
+          break;
+	}
+        multiplier->getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+        if (non_zeros < 0) {
+	  // std::cerr << "!" << tid;
+          ++(*stop);
 	  break;
-	go_next = multiplier->getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
-	if (! go_next)
-	  *stop = true;
+	}
       }
       ++processed;
       multiplier->addProductDiag(non_zeros, &indices[0], &values[0], d[instance_id], x, out);
-      if (! go_next)
+    }
+  }
+};
+
+struct osl::stat::SparseRegressionMultiplier::
+ProdDiagBlock
+{
+  const SparseRegressionMultiplier *multiplier;
+  boost::mutex *mutex;
+  atomic_int_t *stop;
+  const double *d, *x;
+  double *out;
+  int tid;
+  ProdDiagBlock(const SparseRegressionMultiplier *mult, boost::mutex *m, atomic_int_t *s,
+		const double *id, const double *ix, double *o, int itid)
+    : multiplier(mult), mutex(m), stop(s), d(id), x(ix), out(o), tid(itid)
+  {
+  }
+  void operator()()
+  {
+    const int block_size = multiplier->blockSize();
+    boost::scoped_array<unsigned int> indices(new unsigned int[multiplier->dim()*block_size]);
+    boost::scoped_array<double> values(new double[multiplier->dim()*block_size]);
+    vector<unsigned int*> nzi(block_size);
+    vector<double*> nzv(block_size);
+    for (int i=0; i<block_size; ++i) {
+      nzi[i] = &indices[0] + i*multiplier->dim();
+      nzv[i] = &values[0] + i*multiplier->dim();
+    }
+    
+    vector<int> non_zeros(block_size);
+    vector<unsigned int> instance_id(block_size);
+    
+    int processed = 0, num_filled;
+    while (true) {
+      {
+	boost::mutex::scoped_lock lk(*mutex);
+        if (*stop) {
+	  // std::cerr << ":" << tid << *stop;
+	  ++(*stop);
+          break;
+	}
+        multiplier->getVectorXWithIDBlock(num_filled, instance_id, non_zeros, nzi, nzv);
+        if (num_filled == 0) {
+	  // std::cerr << "!" << tid;
+          ++(*stop);
+	  break;
+	}
+      }
+      for (int i=0; i<num_filled; ++i) {
+	++processed;
+	multiplier->addProductDiag(non_zeros[i], nzi[i], nzv[i], d[instance_id[i]], x, out);
+      }
+    }
+  }
+};
+
+struct osl::stat::SparseRegressionMultiplier::
+ProdDiagPar
+{
+  const SparseRegressionMultiplier *multiplier;
+  const double *d, *x;
+  double *out;
+  int tid;
+  ProdDiagPar(const SparseRegressionMultiplier *mult, 
+	      const double *id, const double *ix, double *o, int itid)
+    : multiplier(mult), d(id), x(ix), out(o), tid(itid)
+  {
+  }
+  void operator()()
+  {
+    boost::scoped_array<unsigned int> indices(new unsigned int[multiplier->dim()]);
+    boost::scoped_array<double> values(new double[multiplier->dim()]);
+    unsigned int instance_id;
+    int non_zeros, processed = 0;
+    while (true) {
+      multiplier->getVectorXWithIDPar(instance_id, non_zeros, &indices[0], &values[0], tid);
+      if (non_zeros < 0)
 	break;
+      ++processed;
+      multiplier->addProductDiag(non_zeros, &indices[0], &values[0], d[instance_id], x, out);
     }
   }
 };
@@ -111,31 +228,45 @@ SparseRegressionMultiplier::prodDiag(const double *d, const double *x, double *o
   if (split > 0) 
   {
     boost::mutex mutex;
-    volatile int stop = false;
+    const bool use_one_to_one_queue = false; // true;
+    atomic_int_t stop;
+    stop = 0;
     boost::ptr_vector<boost::thread> threads;
     osl::vector<osl::vector<double> > work(split);
-    for (int i=0; i<split; ++i) {
+    for (int i=0; i<split; ++i)
       work[i].resize(m_dimA, 0);
-      threads.push_back(new boost::thread(ProdDiag(this, &mutex, &stop, d, x, &*work[i].begin())));
+    if (use_one_to_one_queue) 
+    {
+      for (int i=0; i<split; ++i)
+	threads.push_back(new boost::thread(ProdDiagPar(this, d, x, &*work[i].begin(), i)));
+    }
+    else if (blockSize() > 1) 
+    {
+      for (int i=0; i<split; ++i)
+	threads.push_back(new boost::thread(ProdDiagBlock(this, &mutex, &stop, d, x, &*work[i].begin(), i)));
+    }
+    else
+    {
+      for (int i=0; i<split; ++i)
+	threads.push_back(new boost::thread(ProdDiag(this, &mutex, &stop, d, x, &*work[i].begin(), i)));
     }
     
     for (int i=0; i<split; ++i) {
       threads[i].join();
-      assert(stop);
+      assert(use_one_to_one_queue || stop);
       for (size_t j=0; j<m_dimA; ++j)
 	out[j] += work[i][j];
     }
-    
     return;
   }
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros, instance_id;
-  while (true) {
-    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+  int non_zeros;
+  unsigned int instance_id;
+  while (getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]),
+	 non_zeros >= 0)
+  {
     addProductDiag(non_zeros, &indices[0], &values[0], d[instance_id], x, out);
-    if (! go_next)
-      break;
   }
 }
 
@@ -145,18 +276,18 @@ SparseRegressionMultiplier::prodRaw(const double *x, double *out) const
   newIteration();		// umm
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
   boost::scoped_array<double> values(new double[m_dimA]);
-  unsigned int non_zeros, instance_id;
-  while (true) {
-    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
+  int non_zeros;
+  unsigned int instance_id;
+  while (getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]),
+	 non_zeros >= 0)
+  {
     out[instance_id] = 0.0;
-    for (unsigned int ip=0; ip<non_zeros; ++ip) {
+    for (int ip=0; ip<non_zeros; ++ip) {
       const unsigned int p = indices[ip];
       assert(p < m_dimA);
       const double vp = values[ip];
       out[instance_id] += x[p]*vp;
     }
-    if (! go_next)
-      break;
   }
 }
 
@@ -169,11 +300,12 @@ computeXtY(const double *y, double *xty, double *diag_inv) const
   std::fill(&xty[0], &xty[dim()], 0.0);
   std::fill(&diag_inv[0], &diag_inv[dim()], m_lambda);
 
-  unsigned int instance_id, non_zeros;
-  while (true)
+  unsigned int instance_id;
+  int non_zeros;
+  while (getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]),
+	 non_zeros >= 0)
   {
-    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
-    for (unsigned int ip=0; ip<non_zeros; ++ip)
+    for (int ip=0; ip<non_zeros; ++ip)
     {
       const unsigned int p = indices[ip];
       const double vp = values[ip];
@@ -185,8 +317,6 @@ computeXtY(const double *y, double *xty, double *diag_inv) const
       xty[p] += vp * y[instance_id];
       diag_inv[p] += vp*vp;
     }
-    if (! go_next)
-      break;
   }
 
   for (unsigned int i=0; i<dim(); ++i) {
@@ -204,10 +334,11 @@ computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_
   std::fill(&xty[0], &xty[dim()], 0.0);
   std::fill(&diag_inv[0], &diag_inv[dim()], m_lambda);
 
-  unsigned int instance_id, non_zeros;
-  while (true) {
-    const bool go_next = getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]);
-    for (unsigned int ip=0; ip<non_zeros; ++ip) {
+  unsigned int instance_id;
+  int non_zeros;
+  while (getVectorXWithID(instance_id, non_zeros, &indices[0], &values[0]),
+	 non_zeros >= 0) {
+    for (int ip=0; ip<non_zeros; ++ip) {
       const unsigned int p = indices[ip];
       const double vp = values[ip];
 #if 0
@@ -218,8 +349,6 @@ computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_
       xty[p] += vp * y[instance_id] * weight[instance_id];
       diag_inv[p] += vp*vp * weight[instance_id];
     }
-    if (! go_next)
-      break;
   }
 
   for (unsigned int i=0; i<dim(); ++i) {
@@ -300,17 +429,14 @@ SparseRegressionMultiplierSeq::~SparseRegressionMultiplierSeq()
 {
 }
 
-bool osl::stat::
+void osl::stat::
 SparseRegressionMultiplierSeq::getVectorXWithID(unsigned int& instance_id,
-						unsigned int& num_elements,
+						int& num_elements,
 						unsigned int *non_zero_indices, 
 						double *non_zero_values) const
 {
   instance_id = current_id++;
-  bool go_next = getVectorX(num_elements, non_zero_indices, non_zero_values);
-  if (! go_next)
-    current_id = 0;
-  return go_next;
+  getVectorX(num_elements, non_zero_indices, non_zero_values);
 }
 
 /* ------------------------------------------------------------------------- */
@@ -348,13 +474,11 @@ BinarySparseRegressionMultiplier::prod(const double *x, double *out) const
   }
 
   boost::scoped_array<unsigned int> indices(new unsigned int[m_dimA]);
-  unsigned int non_zeros;
-  while (true)
+  int non_zeros;
+  while (getVectorX(non_zeros, &indices[0]),
+	 non_zeros >= 0)
   {
-    const bool go_next = getVectorX(non_zeros, &indices[0]);
     addProduct(non_zeros, &indices[0], x, out);
-    if (! go_next)
-      break;
   }
 }
 
