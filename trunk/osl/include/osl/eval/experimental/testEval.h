@@ -7,6 +7,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress32.h"
 #include "osl/progress/effect5x3.h"
+#include "osl/progress/effect5x3d.h"
 #include "osl/effect_util/pin.h"
 #include "osl/eval/experimental/weights.h"
 #include "osl/eval/experimental/pieceEval.h"
@@ -15,6 +16,7 @@
 #include "osl/eval/experimental/mobility.h"
 #include "osl/eval/experimental/kingTable.h"
 #include "osl/eval/experimental/piecePair.h"
+#include "osl/eval/experimental/king8.h"
 
 namespace osl
 {
@@ -27,22 +29,31 @@ namespace osl
       private:
 	static bool initialized_flag;
 	static Weights piece_pair_weights;
+	static int progress_weight;
 	osl::progress::Effect5x3 progress;
+	osl::progress::Effect5x3d defense;
+	// Progress independent
 	PieceEval piece;
-	Pin pin;
 	PieceStand stand;
+	PiecePair piece_pair;
 	RookMobility rook_mobility;
 	BishopMobility bishop_mobility;
 	LanceMobility lance_mobility;
+	// Progress dependent
 	KingPieceRelative king_table;
-	PiecePair piece_pair;
+	Pin pin;
+	King8EffectEmptyPosition king8_empty;
+	King8EffectDefensePosition king8_defense;
 	CArray<PieceMask, 2> pin_mask;
-	int eval_value, recalculated_value, king_table_value, piece_pair_value;
+	int progress_independent_value,
+	  recalculated_value, king_table_value, piece_pair_value,
+	  recalculated_progress_value;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
 	  return v & (~(ROUND_UP-1)); 
 	}
+	int progressBonus() const;
       public:
 	TestEval(const NumEffectState &state);
 	void changeTurn() { }
@@ -54,8 +65,9 @@ namespace osl
 	static bool setUp();
 	int value() const
 	{
-	  return roundUp(eval_value + recalculated_value + king_table_value
-			 + piece_pair_value);
+	  return roundUp((progress_independent_value + recalculated_value + piece_pair_value) * 16 +
+			 (king_table_value + recalculated_progress_value) *
+			 progress.progress16().value());
 	}
 	int expect(const NumEffectState &state, Move move) const;
 	void update(const NumEffectState &new_state, Move last_move);
@@ -72,14 +84,14 @@ namespace osl
       public:
 	static int infty()
 	{
-	  return 57984; // same as PieceEval
+	  return 57984 * 16;
 	}
 	static int captureValue(PtypeO ptypeO) {
 	  assert(isValidPtypeO(ptypeO));
 	  return roundUp(-PieceEval::value(ptypeO) +
-			 PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO)))));
+			 PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO)))) * 16);
 	}
-	static int seeScale() { return 1; }
+	static int seeScale() { return 16; }
       };
     }
   }
