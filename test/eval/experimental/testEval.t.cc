@@ -71,6 +71,8 @@ void TestEvalTest::testSymmetry()
 	std::cerr << state << state_r << "\n";
       }
       CPPUNIT_ASSERT(abs(eval.value() - -eval_r.value()) <= 2);
+#if 0
+      // King8 is not horizontally symmetrical.
       NumEffectState state_h(state.flipHorizontal());
       TestEval eval_h(state_h);
       if (eval.value() != eval_h.value())
@@ -78,6 +80,7 @@ void TestEvalTest::testSymmetry()
 	std::cerr << state << state_h << "\n";
       }
       CPPUNIT_ASSERT_EQUAL(eval.value(), eval_h.value());
+#endif
     }
   }
 }

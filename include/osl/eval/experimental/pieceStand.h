@@ -15,11 +15,22 @@ namespace osl
   {
     namespace experimental
     {
-      class PieceStand
+      class SimplePieceStand
       {
 	static CArray<int, PTYPE_SIZE> table;
       public:
 	enum { DIM = 7 };
+	SimplePieceStand() { };
+	static void setUp(const Weights &weights);
+	int eval(const NumEffectState &state) const;
+	int evalWithUpdate(const NumEffectState &state,
+			   Move moved, int last_value) const;
+      };
+      class PieceStand
+      {
+	static CArray<int, osl::Piece::SIZE> table;
+      public:
+	enum { DIM = osl::Piece::SIZE };
 	PieceStand() { };
 	static void setUp(const Weights &weights);
 	int eval(const NumEffectState &state) const;

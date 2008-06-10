@@ -15,10 +15,22 @@ namespace osl
   {
     namespace experimental
     {
-      class Pin
+      class SimplePin
       {
 	static CArray<int, PTYPE_SIZE> table;
       public:
+	SimplePin() { };
+	static void setUp(const Weights &weights);
+	int eval(const NumEffectState &state,
+		 PieceMask black_mask, PieceMask white_mask) const;
+      };
+      class Pin
+      {
+	int index(const Position king,
+		  const Piece piece) const;
+	static CArray2d<int, PTYPE_SIZE, 17 * 9> table;
+      public:
+	enum { DIM = (osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) * 17 * 9};
 	Pin() { };
 	static void setUp(const Weights &weights);
 	int eval(const NumEffectState &state,
