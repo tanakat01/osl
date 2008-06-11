@@ -80,8 +80,8 @@ void osl::stat::
 SparseRegressionMultiplier::getVectorXWithIDBlock(int& num_filled,
 						  vector<unsigned int>& instance_id,
 						  vector<int>& num_elements,
-						  vector<unsigned int*>& non_zero_indices, 
-						  vector<double*>& non_zero_values) const
+						  vector<vector<unsigned int> >& non_zero_indices, 
+						  vector<vector<double> >& non_zero_values) const
 {
   throw std::logic_error("getVectorXWithIDBlock not supported");
 }
@@ -147,14 +147,8 @@ ProdDiagBlock
   void operator()()
   {
     const int block_size = multiplier->blockSize();
-    boost::scoped_array<unsigned int> indices(new unsigned int[multiplier->dim()*block_size]);
-    boost::scoped_array<double> values(new double[multiplier->dim()*block_size]);
-    vector<unsigned int*> nzi(block_size);
-    vector<double*> nzv(block_size);
-    for (int i=0; i<block_size; ++i) {
-      nzi[i] = &indices[0] + i*multiplier->dim();
-      nzv[i] = &values[0] + i*multiplier->dim();
-    }
+    vector<vector<unsigned int> > indices(block_size);
+    vector<vector<double> > values(block_size);
     
     vector<int> non_zeros(block_size);
     vector<unsigned int> instance_id(block_size);
@@ -168,7 +162,7 @@ ProdDiagBlock
 	  ++(*stop);
           break;
 	}
-        multiplier->getVectorXWithIDBlock(num_filled, instance_id, non_zeros, nzi, nzv);
+        multiplier->getVectorXWithIDBlock(num_filled, instance_id, non_zeros, indices, values);
         if (num_filled == 0) {
 	  // std::cerr << "!" << tid;
           ++(*stop);
@@ -177,7 +171,8 @@ ProdDiagBlock
       }
       for (int i=0; i<num_filled; ++i) {
 	++processed;
-	multiplier->addProductDiag(non_zeros[i], nzi[i], nzv[i], d[instance_id[i]], x, out);
+	multiplier->addProductDiag(non_zeros[i], &*indices[i].begin(), &*values[i].begin(),
+				   d[instance_id[i]], x, out);
       }
     }
   }

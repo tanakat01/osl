@@ -56,8 +56,8 @@ namespace osl
       virtual void getVectorXWithIDBlock(int& num_filled,
 					 vector<unsigned int>& instance_id,
 					 vector<int>& num_elements,
-					 vector<unsigned int*>& non_zero_indices, 
-					 vector<double*>& non_zero_values) const;
+					 vector<vector<unsigned int> >& non_zero_indices, 
+					 vector<vector<double> >& non_zero_values) const;
       virtual void newIteration() const;
     protected:
       /** partially compute X^tX*p and add to out where non_zero_{indices,values} reperesent one row in X */
