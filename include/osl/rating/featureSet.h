@@ -96,6 +96,7 @@ namespace osl
     {
     public:
       explicit StandardFeatureSet(bool allow_load_failure=false);
+      static const StandardFeatureSet& instance();
     };
 
     /** ¶ðÆÀ¤Î¤ß*/

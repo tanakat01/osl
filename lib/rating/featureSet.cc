@@ -770,6 +770,14 @@ StandardFeatureSet::StandardFeatureSet(bool allow_load_failure)
   }
 }
 
+const osl::rating::StandardFeatureSet& osl::rating::
+StandardFeatureSet::instance()
+{
+  static osl::rating::StandardFeatureSet common_instance;
+  return common_instance;
+}
+
+
 osl::rating::
 CaptureSet::CaptureSet(bool allow_load_failure)
 {

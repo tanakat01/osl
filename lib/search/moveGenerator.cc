@@ -32,7 +32,7 @@
 const int max_see = 20000;
 static const osl::rating::FeatureSet& feature_set()
 {
-  static osl::rating::StandardFeatureSet feature_set;
+  static const osl::rating::StandardFeatureSet& feature_set = osl::rating::StandardFeatureSet::instance();
   return feature_set;
 }
 
