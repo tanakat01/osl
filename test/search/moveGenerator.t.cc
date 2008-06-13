@@ -42,6 +42,7 @@ using namespace osl::search;
 void MoveGeneratorTest::testCopy()
 {
   eval::ProgressEval::setUp();
+  MoveGenerator::initOnce();
   
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
@@ -90,6 +91,7 @@ void MoveGeneratorTest::testCopy()
 void MoveGeneratorTest::testAllMoves()
 {
   eval::ProgressEval::setUp();
+  MoveGenerator::initOnce();
   
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
