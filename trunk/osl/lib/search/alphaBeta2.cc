@@ -1317,6 +1317,7 @@ AlphaBeta2(const HashEffectState& s, checkmate_t& c,
 	   SimpleHashTable *t, CountRecorder& r)
   : AlphaBeta2Tree(s, c, t, r)
 {
+  MoveGenerator::initOnce();
 }
 
 osl::search::AlphaBeta2::

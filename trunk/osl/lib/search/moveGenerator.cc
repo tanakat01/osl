@@ -30,10 +30,17 @@
 #  define SAFE_MOVE_ONLY
 #endif
 const int max_see = 20000;
+
+static const osl::rating::FeatureSet *static_feature_set;
 static const osl::rating::FeatureSet& feature_set()
 {
-  static const osl::rating::StandardFeatureSet& feature_set = osl::rating::StandardFeatureSet::instance();
-  return feature_set;
+  return *static_feature_set;
+}
+
+void osl::search::MoveGenerator::initOnce()
+{
+  if (static_feature_set == 0)
+    static_feature_set = &rating::StandardFeatureSet::instance();
 }
 
 namespace osl

@@ -152,6 +152,9 @@ namespace osl
       void generateAll(const SearchState2& state);
       template <Player P>
       void addCapture(const NumEffectState&, const RatingEnv&, const MoveVector&);
+    public:
+      /** call this before any use of instance of MoveGenerator */
+      static void initOnce();
     };
   }
 }
