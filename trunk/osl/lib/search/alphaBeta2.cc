@@ -45,7 +45,7 @@ osl::CArray<int, osl::search::AlphaBeta2Tree::MaxDepth> osl::search::AlphaBeta2T
 osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
-  : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
+  : SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
     SearchState2(s, c), AlphaBeta2Common(s), node_count(0),
     stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
@@ -63,7 +63,7 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
 
 osl::search::AlphaBeta2Tree::
 AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
-  : SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
+  : SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
     node_count(0), shared(src.shared), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
@@ -145,6 +145,7 @@ AlphaBeta2Tree::setTimeOut(int seconds)
     std::cerr << "warning: search without alarm\n";
   }
 }
+
 void osl::search::
 AlphaBeta2Tree::resetTimeOut()
 {
@@ -465,9 +466,9 @@ AlphaBeta2Tree::nextMove()
     move_type[curDepth()] = TACTICAL; 
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
     assert(curLimit() > 0);
-    generator.init(curLimit(), record, eval, state(), 
-		   node_type[curDepth()] != CutNode,
-		   best_move_in_table.getMove());
+    generator.init<eval_t>(curLimit(), record, eval, state(), 
+			   node_type[curDepth()] != CutNode,
+			   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
@@ -850,7 +851,7 @@ quiesceStable(Window w)
   testStop();
   initPV();
   
-  typedef QuiescenceSearch2<eval::ProgressEval> qsearcher_t;
+  typedef QuiescenceSearch2<eval_t> qsearcher_t;
   qsearcher_t qs(*this, *table);
   Move last_move = lastMove();
   if (last_move.isInvalid())

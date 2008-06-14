@@ -182,7 +182,7 @@ namespace osl
 	eval.update(*state, last_move);
 	MoveVector dummy;
 	has_safe_escape
-	  = QuiescenceGenerator<Turn>::escapeByMoveOnly(*state, target, dummy);
+	  = QuiescenceGenerator<Turn, Eval>::escapeByMoveOnly(*state, target, dummy);
       }
     };
     template <bool has_record>
@@ -248,7 +248,7 @@ generateAndExamineTakeBack2(MoveVector& moves,
       continue;
 
     assert(moves.empty());
-    QuiescenceGenerator<P>::capture(currentState(), target.position(), moves);
+    QuiescenceGenerator<P, EvalT>::capture(currentState(), target.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
     const bool result
       = examineTakeBack2<P,false,true>(moves, threat2, threat1, 
@@ -277,9 +277,9 @@ examineCapture(QuiescenceRecord *record,
     moves.clear();
     if (has_record)
       // 合流があるとTakeBackがPATHにより違うため表に保存する手は全部作る
-      QuiescenceGenerator<P>::template capture<PTYPE,false>(state.state(), moves, last_move_piece);
+      QuiescenceGenerator<P, EvalT>::template capture<PTYPE,false>(state.state(), moves, last_move_piece);
     else
-      QuiescenceGenerator<P>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
+      QuiescenceGenerator<P, EvalT>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
 
     SortCaptureMoves::sortByTakeBack(state.state(), moves);
 
@@ -683,8 +683,8 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
   const Player P = last_move_piece.owner();
   PieceVector targets;
   const Position from = last_move_piece.position();
-  EffectUtil::findThreat(state.state(), from, last_move_piece.ptypeO(),
-			 targets);
+  EffectUtil::findThreat<EvalT>(state.state(), from, last_move_piece.ptypeO(),
+				targets);
   if (targets.empty())
     return static_value;
   if (targets[0].ptype() == KING)
@@ -845,7 +845,7 @@ searchMain(QuiescenceRecord *record,
     }
     else
     {
-      QuiescenceGenerator<P>::escapeKing(state.state(), moves);
+      QuiescenceGenerator<P, EvalT>::escapeKing(state.state(), moves);
       // GenerateEscape は玉で取る手が逃げる手より後回しになることがあるので
       move_order::CaptureSort::sort(moves.begin(), moves.end());
       recordGeneration<has_record,QuiescenceFlags::Flags>
@@ -1018,8 +1018,8 @@ searchMain(QuiescenceRecord *record,
       && (! last_to.isPieceStand()))
   {
     last_capture_piece = state.state().getPieceOnBoard(last_to);
-    QuiescenceGenerator<P>::capture(state.state(), 
-				    last_capture_piece.position(), moves);
+    QuiescenceGenerator<P, EvalT>::capture(state.state(), 
+					   last_capture_piece.position(), moves);
     if (examineMoves<P,has_record,false,CAPTURE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev,
 	 additional_depth))
@@ -1042,7 +1042,7 @@ searchMain(QuiescenceRecord *record,
   if (has_threatmate)
   {
     moves.clear();
-    QuiescenceGenerator<P>::breakThreatmate
+    QuiescenceGenerator<P, EvalT>::breakThreatmate
       (state.state(), record->threatmate.threatmateMove(P), pins, moves);
     recordGeneration<has_record>(record, QuiescenceFlags::BREAK_THREATMATE, 
 				 moves);
@@ -1088,12 +1088,12 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
 
     if (has_record)
-      QuiescenceGenerator<P>::check(state.state(), pins,
+      QuiescenceGenerator<P, EvalT>::check(state.state(), pins,
 				    (king_info.liberty() == 0),
 				    record->sendOffPosition<P>(state.state()), 
 				    moves);
     else
-      QuiescenceGenerator<P>::check(state.state(), pins, moves,
+      QuiescenceGenerator<P, EvalT>::check(state.state(), pins, moves,
 				    (king_info.liberty() == 0));
     recordGeneration<has_record>(record, QuiescenceFlags::CHECK, moves);
     if (examineMoves<P,has_record,false,CHECK>
@@ -1114,7 +1114,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::PINNED_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackToPinned(state.state(), pins, moves);
+      QuiescenceGenerator<P, EvalT>::attackToPinned(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::PINNED_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev,
@@ -1133,7 +1133,7 @@ searchMain(QuiescenceRecord *record,
     if (! QSearch2Util<has_record>::isRecorded(record, QuiescenceFlags::DROP))
     {
       moves.clear();
-      QuiescenceGenerator<P>::dropMajorPiece(state.state(), moves);
+      QuiescenceGenerator<P, EvalT>::dropMajorPiece(state.state(), moves);
       if (last_move.isNormal() && isPiece(last_move.capturePtype())
 	  && unpromote(last_move.capturePtype())== BISHOP
 	  && last2_move.isNormal() && last2_move.capturePtype() == BISHOP
@@ -1165,7 +1165,7 @@ searchMain(QuiescenceRecord *record,
   if (! QSearch2Util<has_record>::isRecorded(record, QuiescenceFlags::PROMOTE))
   {
     moves.clear();
-    QuiescenceGenerator<P>::promote(state.state(), pins, moves);
+    QuiescenceGenerator<P, EvalT>::promote(state.state(), pins, moves);
     recordGeneration<has_record>(record, QuiescenceFlags::PROMOTE, moves);
     if (examineMoves<P,has_record,false,PROMOTE>
 	(record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1177,7 +1177,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::ALL_ESCAPE))
     {
       moves.clear();
-      QuiescenceGenerator<P>::escapeAll(state.state(), moves);
+      QuiescenceGenerator<P, EvalT>::escapeAll(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ALL_ESCAPE, moves);
       if (examineMoves<P,has_record,false,ESCAPE>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1196,7 +1196,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE))
     {
       moves.clear();
-      QuiescenceGenerator<P>::escapeFromLastMove(state.state(), last_move, moves);
+      QuiescenceGenerator<P, EvalT>::escapeFromLastMove(state.state(), last_move, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ESCAPE_FROM_LAST_MOVE, moves);
       if (examineMoves<P,has_record,false,ESCAPE>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1220,7 +1220,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::MAJOR_PIECE_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackMajorPiece(state.state(), pins, moves);
+      QuiescenceGenerator<P, EvalT>::attackMajorPiece(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::MAJOR_PIECE_ATTACK, 
 				   moves);
       if (examineMoves<P,has_record,true,ATTACK>
@@ -1244,7 +1244,7 @@ searchMain(QuiescenceRecord *record,
 	  (record, QuiescenceFlags::KING8_ATTACK))
       {
 	moves.clear();
-	QuiescenceGenerator<P>::attackKing8(state.state(), pins, moves);
+	QuiescenceGenerator<P, EvalT>::attackKing8(state.state(), pins, moves);
 	recordGeneration<has_record>(record, QuiescenceFlags::KING8_ATTACK, moves);
 	if (examineMoves<P,has_record,false,ATTACK>
 	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1259,8 +1259,8 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::GOLDSILVER_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackGoldWithPawn(state.state(), pins, moves);
-      QuiescenceGenerator<P>::attackSilverWithPawn(state.state(), pins, moves);
+      QuiescenceGenerator<P, EvalT>::attackGoldWithPawn(state.state(), pins, moves);
+      QuiescenceGenerator<P, EvalT>::attackSilverWithPawn(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::GOLDSILVER_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1274,7 +1274,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::KNIGHT_ATTACK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::attackKnightWithPawn(state.state(), pins, moves);
+      QuiescenceGenerator<P, EvalT>::attackKnightWithPawn(state.state(), pins, moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KNIGHT_ATTACK, moves);
       if (examineMoves<P,has_record,false,ATTACK>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1293,7 +1293,7 @@ searchMain(QuiescenceRecord *record,
       if (last_piece.owner() == P)
       {
 	moves.clear();
-	QuiescenceGenerator<P>::utilizePromoted(state.state(), last_piece, moves);
+	QuiescenceGenerator<P, EvalT>::utilizePromoted(state.state(), last_piece, moves);
 	recordGeneration<has_record>(record, QuiescenceFlags::UTILIZE_PROMOTED, moves);
 	if (examineMoves<P,has_record,true,OTHER>
 	    (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1309,7 +1309,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::ADVANCE_BISHOP))
     {
       moves.clear();
-      QuiescenceGenerator<P>::advanceBishop(state.state(), moves);
+      QuiescenceGenerator<P, EvalT>::advanceBishop(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::ADVANCE_BISHOP, moves);
       if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1325,7 +1325,7 @@ searchMain(QuiescenceRecord *record,
 	(record, QuiescenceFlags::KING_WALK))
     {
       moves.clear();
-      QuiescenceGenerator<P>::kingWalk(state.state(), moves);
+      QuiescenceGenerator<P, EvalT>::kingWalk(state.state(), moves);
       recordGeneration<has_record>(record, QuiescenceFlags::KING_WALK, moves);
       if (examineMoves<P,has_record,true,OTHER>
 	  (record, cur_val, &*moves.begin(), &*moves.end(), alpha, beta, ev, additional_depth))
@@ -1613,7 +1613,7 @@ examineTakeBack2(const MoveVector& moves,
       const Player Opponent = PlayerTraits<P>::opponent;
       MoveVector escape;
       const bool safe_escape
-	= QuiescenceGenerator<Opponent>::escapeByMoveOnly(state.state(), 
+	= QuiescenceGenerator<Opponent, EvalT>::escapeByMoveOnly(state.state(), 
 							  target, escape);
       if (safe_escape)
 	goto finish;
@@ -1670,7 +1670,7 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
     return best_value;
 
   MoveVector moves;
-  QuiescenceGenerator<P>::capture(state.state(), last_move.from(), moves);
+  QuiescenceGenerator<P, EvalT>::capture(state.state(), last_move.from(), moves);
   if (moves.empty())
     return best_value;
   SortCaptureMoves::sortByMovingPiece(moves);
@@ -1722,7 +1722,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   if (king_attack_piece != Piece::EMPTY())
   {
     const bool has_safe_move
-      = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves,
+      = QuiescenceGenerator<P, EvalT>::escapeKingInTakeBack(state.state(), moves,
 						     check_by_lance);
     cur_val = (has_safe_move 
 	       ? currentValueWithLastThreat(ev, last_move_piece) 
@@ -1735,7 +1735,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
     assert(cur_val % 2 == 0);
     if (EvalTraits<P>::betterThan(cur_val, beta)) // generate の省略
       return cur_val;
-    QuiescenceGenerator<P>::capture(state.state(), 
+    QuiescenceGenerator<P, EvalT>::capture(state.state(), 
 				    last_move_piece.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
   }
@@ -1819,15 +1819,15 @@ staticValueWithThreat(eval_t const& ev, int alpha,
       goto finish;
   }
   // 成る手は飛車と角と歩 (TODO: 玉の近傍)
-  QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
+  QuiescenceGenerator<O, EvalT>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  QuiescenceGenerator<O>::template promote<BISHOP>(state.state(), moves);
+  QuiescenceGenerator<O, EvalT>::template promote<BISHOP>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
-  QuiescenceGenerator<O>::template promote<PAWN>(state.state(), moves);
+  QuiescenceGenerator<O, EvalT>::template promote<PAWN>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
   moves.clear();
@@ -1840,15 +1840,15 @@ staticValueWithThreat(eval_t const& ev, int alpha,
       if (depthFromRoot() < QSearch2PrivateTraits::AttackGoldSilverDepthFromRoot)
       {
 	moves.clear();
-	QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), PieceMask(), moves);
-	QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), PieceMask(), moves);
+	QuiescenceGenerator<O, EvalT>::attackGoldWithPawn(state.state(), PieceMask(), moves);
+	QuiescenceGenerator<O, EvalT>::attackSilverWithPawn(state.state(), PieceMask(), moves);
 	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
 	  goto finish;
       }
       if (depthFromRoot() < QSearch2PrivateTraits::AttackKnightDepthFromRoot)
       {
 	moves.clear();
-	QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), PieceMask(), moves);
+	QuiescenceGenerator<O, EvalT>::attackKnightWithPawn(state.state(), PieceMask(), moves);
 	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
 	  goto finish;
       }
@@ -1858,21 +1858,21 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   if (threat1.value == static_value)
   {
     moves.clear();
-    QuiescenceGenerator<O>::template promote<SILVER>(state.state(), moves);
+    QuiescenceGenerator<O, EvalT>::template promote<SILVER>(state.state(), moves);
     if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
   if (threat1.value == static_value)
   {
     moves.clear();
-    QuiescenceGenerator<O>::template promote<KNIGHT>(state.state(), moves);
+    QuiescenceGenerator<O, EvalT>::template promote<KNIGHT>(state.state(), moves);
     if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
   if (threat1.value == static_value)
   {
     moves.clear();  
-    QuiescenceGenerator<O>::template promote<LANCE>(state.state(), moves);
+    QuiescenceGenerator<O, EvalT>::template promote<LANCE>(state.state(), moves);
     if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }

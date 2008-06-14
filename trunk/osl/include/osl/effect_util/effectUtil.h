@@ -195,10 +195,12 @@ namespace osl
     /**
      * state の position に ptypeo があった場合を仮定して，脅威をoutに集める
      */
+    template <class EvalT>
     static void findThreat(const NumEffectState& state, Position position,
 			   PtypeO ptypeo, PieceVector& out);
 
     class SelectMostValuable;
+    template <class EvalT>
     class FindThreat;
     template <int N> class SelectMostValuableN;
     template <class EffectState> class SafeCapture;

@@ -23,7 +23,7 @@ namespace osl
     /**
      * QuiescenceSearch で使う指手生成
      */
-    template <Player P>
+    template <Player P, class EvalT>
     struct QuiescenceGenerator
     {
       /**
@@ -115,7 +115,7 @@ namespace osl
 	MoveVector& out;
 	void operator()(Piece target_piece)
 	{
-	  QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
+	  QuiescenceGenerator<P, EvalT>::capture(*state, target_piece.position(), out);
 	}
       };
       struct CaptureGeneratorWithCheck
@@ -126,7 +126,7 @@ namespace osl
 	void operator()(Piece target_piece)
 	{
 	  if (target_piece != dont_capture)
-	    QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
+	    QuiescenceGenerator<P, EvalT>::capture(*state, target_piece.position(), out);
 	}
       };
 
@@ -151,9 +151,9 @@ namespace osl
 
 
 
-template <osl::Player P> 
+template <osl::Player P, class EvalT>
 inline
-void osl::search::QuiescenceGenerator<P>::
+void osl::search::QuiescenceGenerator<P, EvalT>::
 capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
   using namespace move_action;
@@ -168,10 +168,10 @@ capture(const NumEffectState& state, Position target, MoveVector& moves)
   }
 }
 
-template <osl::Player P> 
+template <osl::Player P, class EvalT> 
 template <osl::Ptype PTYPE> 
 inline
-void osl::search::QuiescenceGenerator<P>::
+void osl::search::QuiescenceGenerator<P, EvalT>::
 promote(const NumEffectState& state, MoveVector& moves)
 {
   assert(moves.empty());
