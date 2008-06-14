@@ -20,6 +20,7 @@
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/experimental/testEval.h"
 #include "osl/stat/average.h"
 #include <iostream>
 #include <iomanip>
@@ -95,6 +96,17 @@ namespace osl
       }
     } Width_VS_Limit;
 #endif
+    template
+    void MoveGenerator::init<osl::eval::ProgressEval>(
+      int limit, SimpleHashRecord *record, const osl::eval::ProgressEval&,
+      const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
+#ifdef USE_TEST_EVAL
+    template
+    void MoveGenerator::init<osl::eval::experimental::TestEval>(
+      int limit, SimpleHashRecord *record,
+      const osl::eval::experimental::TestEval&,
+      const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
+#endif
   }
 }
 
@@ -150,8 +162,10 @@ MoveGenerator::captureValue(Ptype ptype)
   return result;
 }
 
+template <class EvalT>
 void osl::search::
-MoveGenerator::init(int l, SimpleHashRecord *r, const eval::ProgressEval& eval,
+MoveGenerator::init(int l, SimpleHashRecord *r,
+		    const EvalT& eval,
 		    const NumEffectState& state, bool in_pv, Move hash_move,
 		    bool quiesce) 
 {

@@ -22,10 +22,6 @@ namespace osl
       class CategoryMoveVector;
     }
   }
-  namespace eval
-  {
-    class ProgressEval;
-  }
   namespace search
   {
     class SearchState2;
@@ -78,7 +74,8 @@ namespace osl
       bool in_quiesce, in_pv;
     public:
       MoveGenerator();
-      void init(int limit, SimpleHashRecord *record, const eval::ProgressEval&,
+      template <class EvalT>
+      void init(int limit, SimpleHashRecord *record, const EvalT&,
 		const NumEffectState&, bool in_pv, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>

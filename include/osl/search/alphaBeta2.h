@@ -13,6 +13,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/experimental/testEval.h"
 #include "osl/misc/realTime.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"
@@ -21,6 +22,12 @@
 #include <boost/scoped_array.hpp>
 #include <boost/noncopyable.hpp>
 #include <iosfwd>
+
+#ifdef USE_TEST_EVAL
+#define EVAL_CLASS osl::eval::experimental::TestEval
+#else
+#define EVAL_CLASS osl::eval::ProgressEval
+#endif
 
 namespace osl
 {
@@ -38,7 +45,7 @@ namespace osl
       static const int leaf_limit = 300;
 
       enum { MaxDepth = SearchState2Core::MaxDepth };
-      eval::ProgressEval eval;
+      EVAL_CLASS eval;
       PassCounter pass_count;
       misc::RealTime timer;
       enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
@@ -61,11 +68,11 @@ namespace osl
      * "tree" of AlphaBeta2, copied by split
      */
     class AlphaBeta2Tree
-      : public SearchBase<eval::ProgressEval,SimpleHashTable,CountRecorder,RealizationProbability>,
+      : public SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>,
 	public SearchState2, public HasTimer, protected AlphaBeta2Common, boost::noncopyable
     {
     public:
-      typedef eval::ProgressEval eval_t;
+      typedef EVAL_CLASS eval_t;
       enum { MaxDepth = SearchState2Core::MaxDepth };
     protected:
       /** ÀÅ»ßÃµº÷¤â´Þ¤á¤¿¥Î¡¼¥É¿ô */

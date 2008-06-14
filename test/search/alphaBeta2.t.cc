@@ -44,7 +44,10 @@ testProblems(const Problem *problems, int numProblems, int depth)
 {
   static bool loaded = eval::ProgressEval::setUp();
   CPPUNIT_ASSERT(loaded);
-  
+#ifdef USE_TEST_EVAL
+  CPPUNIT_ASSERT(osl::eval::experimental::TestEval::setUp());
+#endif
+ 
   CountRecorder recorder;
 
   for (int i=0; i<numProblems; ++i)

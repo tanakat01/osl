@@ -3,6 +3,8 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/effectUtil.tcc"
 #include "osl/eval/pieceEval.h"
+#include "osl/eval/progressEval.h"
+#include "osl/eval/experimental/testEval.h"
 #include "osl/state/numEffectState.h"
 
 namespace osl
@@ -25,6 +27,26 @@ namespace osl
   EffectUtil::isAddEffectMove<BLACK>(const SimpleState&, Position, Move);
   template bool
   EffectUtil::isAddEffectMove<WHITE>(const SimpleState&, Position, Move);
+
+  template void
+  EffectUtil::findThreat<PieceEval>(const NumEffectState& state,
+				    Position position,
+				    PtypeO ptypeo,
+				    PieceVector& out);
+  template void
+  EffectUtil::findThreat<osl::eval::ProgressEval>(const NumEffectState& state,
+						  Position position,
+						  PtypeO ptypeo,
+						  PieceVector& out);
+#ifdef USE_TEST_EVAL
+  template void
+  EffectUtil::findThreat<osl::eval::experimental::TestEval>(
+    const NumEffectState& state,
+    Position position,
+    PtypeO ptypeo,
+    PieceVector& out);
+#endif
+
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK, NumEffectState>(NumEffectState const&, Position, Piece);
@@ -129,6 +151,7 @@ mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state,
   forEachEffectPieceOfMove(state, m, selector);
 }
 
+template <class EvalT>
 struct osl::effect_util::EffectUtil::FindThreat
 {
   const NumEffectState& state;
@@ -148,7 +171,7 @@ struct osl::effect_util::EffectUtil::FindThreat
       return;
     if (state.hasEffectBy(target, pos))
     {
-      if (abs(eval::PieceEval::captureValue(cur.ptypeO()))
+      if (abs(EvalT::captureValue(cur.ptypeO()))
 	  > attacker_value)
 	supported.push_back(cur);
     }
@@ -159,15 +182,16 @@ struct osl::effect_util::EffectUtil::FindThreat
   }
 };
 
+template <class EvalT>
 void osl::EffectUtil::
 findThreat(const NumEffectState& state, Position position,
 	   PtypeO ptypeo, PieceVector& out)
 {
   PieceVector supported, unsupported;
-  const int attacker_value = abs(eval::PieceEval::captureValue(ptypeo));
-  FindThreat f(state, alt(getOwner(ptypeo)), attacker_value, 
-	       supported, unsupported);
-  forEachEffectOfPtypeO<NumEffectState, FindThreat, false>
+  const int attacker_value = abs(EvalT::captureValue(ptypeo));
+  FindThreat<EvalT> f(state, alt(getOwner(ptypeo)), attacker_value, 
+		      supported, unsupported);
+  forEachEffectOfPtypeO<NumEffectState, FindThreat<EvalT>, false>
     (state, position, ptypeo, f);
 
   unsupported.sortByPtype();
@@ -177,9 +201,9 @@ findThreat(const NumEffectState& state, Position position,
   if (u!=unsupported.end())
   {
     while ((s!=supported.end()) 
-	   && ((abs(eval::PieceEval::captureValue(s->ptypeO()))
+	   && ((abs(EvalT::captureValue(s->ptypeO()))
 		- attacker_value)
-	       > abs(eval::PieceEval::captureValue(u->ptypeO()))))
+	       > abs(EvalT::captureValue(u->ptypeO()))))
     {
       out.push_back(*s);
       ++s;
