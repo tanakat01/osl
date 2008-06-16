@@ -15,6 +15,7 @@ namespace osl
   {
     namespace experimental
     {
+      template <int N>
       class KingPieceRelative
       {
       private:
@@ -36,6 +37,32 @@ namespace osl
 	int eval(const NumEffectState &state) const;
 	int evalWithUpdate(const NumEffectState &state,
 			   Move moved, int last_value) const;
+      };
+
+      class KingPieceRelativeOpening : public KingPieceRelative<0>
+      {
+      public:
+	KingPieceRelativeOpening() : KingPieceRelative<0>() { }
+      };
+      class KingPieceRelativeEnding : public KingPieceRelative<1>
+      {
+      public:
+	KingPieceRelativeEnding() : KingPieceRelative<1>() { }
+      };
+
+      class King25Effect
+      {
+      private:
+	static void countEffectAndPieces(const osl::state::NumEffectState &state,
+					 const osl::Player attack,
+					 int &effect,
+					 int &piece);
+	static int index(int effect, int piece_count);
+      public:
+	enum { DIM = 17 * 128 };
+	static CArray<int, DIM> table;
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
       };
     }
   }

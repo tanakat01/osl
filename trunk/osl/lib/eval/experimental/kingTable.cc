@@ -1,10 +1,13 @@
 #include "osl/eval/experimental/kingTable.h"
 
-osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::attack_table;
-osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::defense_table;
+template <int N>
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative<N>::attack_table;
+template <int N>
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative<N>::defense_table;
 
+template <int N>
 void osl::eval::experimental::
-KingPieceRelative::setUp(const Weights &weights)
+KingPieceRelative<N>::setUp(const Weights &weights)
 {
   attack_table.fill(0);
   defense_table.fill(0);
@@ -24,11 +27,12 @@ KingPieceRelative::setUp(const Weights &weights)
   }
 }
 
+template <int N>
 int osl::eval::experimental::
-KingPieceRelative::index(const NumEffectState &state,
-			 const PtypeO ptypeO,
-			 const Position position,
-			 bool same_king) const
+KingPieceRelative<N>::index(const NumEffectState &state,
+			    const PtypeO ptypeO,
+			    const Position position,
+			    bool same_king) const
 {
   const Position king = state.getKingPosition(
     same_king ? getOwner(ptypeO) : alt(getOwner(ptypeO)));
@@ -37,16 +41,18 @@ KingPieceRelative::index(const NumEffectState &state,
      (position.y() - king.y())) + 8;
 }
 
+template <int N>
 int osl::eval::experimental::
-KingPieceRelative::index(const NumEffectState &state,
-			 const Piece piece,
-			 bool same_king) const
+KingPieceRelative<N>::index(const NumEffectState &state,
+			    const Piece piece,
+			    bool same_king) const
 {
   return index(state, piece.ptypeO(), piece.position(), same_king);
 }
 
+template <int N>
 int osl::eval::experimental::
-KingPieceRelative::eval(const NumEffectState &state) const
+KingPieceRelative<N>::eval(const NumEffectState &state) const
 {
   int value = 0;
   for (int i = 0; i < osl::Piece::SIZE; ++i)
@@ -71,9 +77,10 @@ KingPieceRelative::eval(const NumEffectState &state) const
   return value;
 }
 
+template <int N>
 int osl::eval::experimental::
-KingPieceRelative::evalWithUpdate(const NumEffectState &state,
-				  Move moved, int last_value) const
+KingPieceRelative<N>::evalWithUpdate(const NumEffectState &state,
+				     Move moved, int last_value) const
 {
   if (moved.isPass())
     return last_value;
@@ -132,4 +139,71 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
     }
   }
   return value;
+}
+
+osl::misc::CArray<int, osl::eval::experimental::King25Effect::DIM>
+osl::eval::experimental::King25Effect::table;
+
+void osl::eval::experimental::
+King25Effect::setUp(const Weights &weights)
+{
+  table.fill(0);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+void osl::eval::experimental::King25Effect::countEffectAndPieces(
+  const osl::state::NumEffectState &state,
+  const osl::Player attack,
+  int &effect,
+  int &piece)
+{
+  const Position king = state.getKingPosition(alt(attack));
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+
+  PieceMask mask;
+  int count = 0;
+  for (int y = min_y; y <= max_y; ++y)
+  {
+    for (int x = min_x; x <= max_x; ++x)
+    {
+      const Position target(x, y);
+      count += state.countEffect(attack, target);
+      mask = mask | state.getEffect(target);
+    }
+  }
+  effect = std::min(255, count);
+  mask = mask & state.getOnBoardMask(attack);
+  piece = std::min(16,  mask.countBit());
+}
+
+int osl::eval::experimental::King25Effect::index(int effect, int piece_count)
+{
+  return effect + 128 * piece_count;
+}
+
+int osl::eval::experimental::King25Effect::eval(
+  const osl::state::NumEffectState &state)
+{
+  int black_effect, black_piece, white_effect, white_piece;
+  countEffectAndPieces(state, osl::BLACK, black_effect, black_piece);
+  countEffectAndPieces(state, osl::WHITE, white_effect, white_piece);
+  return table[index(black_effect, black_piece)] - table[index(white_effect, white_piece)];
+}
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template class KingPieceRelative<0>;
+      template class KingPieceRelative<1>;
+    }
+  }
 }

@@ -42,13 +42,17 @@ namespace osl
 	BishopMobility bishop_mobility;
 	LanceMobility lance_mobility;
 	// Progress dependent
-	KingPieceRelative king_table;
+	// opening
+	KingPieceRelativeOpening king_opening_table;
+	// endgame
+	KingPieceRelativeEnding king_ending_table;
 	Pin pin;
 	King8EffectEmptyPosition king8_empty;
 	King8EffectDefensePosition king8_defense;
 	CArray<PieceMask, 2> pin_mask;
 	int progress_independent_value,
-	  recalculated_value, king_table_value, piece_pair_value,
+	  recalculated_value, king_table_opening_value,
+	  king_table_ending_value, piece_pair_value,
 	  recalculated_progress_value;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
@@ -68,7 +72,8 @@ namespace osl
 	int value() const
 	{
 	  return roundUp((progress_independent_value + recalculated_value + piece_pair_value) * 16 +
-			 (king_table_value + recalculated_progress_value) *
+			 king_table_opening_value * (16 - progress.progress16().value()) + 
+			 (king_table_ending_value + recalculated_progress_value) *
 			 progress.progress16().value());
 	}
 	int expect(const NumEffectState &state, Move move) const;
