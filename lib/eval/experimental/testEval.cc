@@ -35,6 +35,18 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   }
   PieceStand::setUp(weights);
 
+  PiecePair::init();
+  piece_pair_weights.resetDimension(PiecePair::DIM);
+  for (size_t i = 0; i < piece_pair_weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    piece_pair_weights.setValue(i, val);
+    ++read_count;
+  }
+  PiecePair::sanitize(piece_pair_weights);
+  PiecePair::compile(piece_pair_weights);
+
   weights.resetDimension(RookMobility::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -65,12 +77,42 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   }
   LanceMobility::setUp(weights);
 
+  weights.resetDimension(King25Effect::DIM);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    weights.setValue(i, val);
+    ++read_count;
+  }
+  King25Effect::setUp(weights);
+
+  weights.resetDimension(KingPieceRelativeOpening::DIM);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    weights.setValue(i, val);
+    ++read_count;
+  }
+  KingPieceRelativeOpening::setUp(weights);
+
   {
     int val;
     is >> val;
     progress_weight = val;
     ++read_count;
   }
+
+  weights.resetDimension(KingPieceRelativeEnding::DIM);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    weights.setValue(i, val);
+    ++read_count;
+  }
+  KingPieceRelativeEnding::setUp(weights);
 
   weights.resetDimension(Pin::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -81,28 +123,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     ++read_count;
   }
   Pin::setUp(weights);
-
-  weights.resetDimension(KingPieceRelative::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  KingPieceRelative::setUp(weights);
-
-  PiecePair::init();
-  piece_pair_weights.resetDimension(PiecePair::DIM);
-  for (size_t i = 0; i < piece_pair_weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    piece_pair_weights.setValue(i, val);
-    ++read_count;
-  }
-  PiecePair::sanitize(piece_pair_weights);
-  PiecePair::compile(piece_pair_weights);
 
   weights.resetDimension(King8EffectEmptyPosition::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -162,12 +182,14 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_value += lance_mobility.eval(state);
 
   recalculated_progress_value = progressBonus();
+  recalculated_progress_value += King25Effect::eval(state);
   recalculated_progress_value += pin.eval(state, pin_mask[playerToIndex(BLACK)],
 					 pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(state);
   recalculated_progress_value += king8_defense.eval(state);
 
-  king_table_value = king_table.eval(state);
+  king_table_opening_value = king_opening_table.eval(state);
+  king_table_ending_value = king_ending_table.eval(state);
 }
 
 int osl::eval::experimental::
@@ -179,7 +201,8 @@ TestEval::expect(const NumEffectState &state, Move move) const
 
   return roundUp((value + recalculated_value + 
 		  + piece_pair_value) * 16 +
-		 (king_table_value + recalculated_progress_value) *
+		 king_table_opening_value * (16 - progress.progress16().value()) +
+		 (king_table_ending_value + recalculated_progress_value) *
 		 progress.progress16().value());
 }
 
@@ -203,13 +226,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_value += lance_mobility.eval(new_state);
 
   recalculated_progress_value = progressBonus();
+  recalculated_progress_value += King25Effect::eval(new_state);
   recalculated_progress_value += pin.eval(new_state,
 					  pin_mask[playerToIndex(BLACK)],
 					  pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(new_state);
   recalculated_progress_value += king8_defense.eval(new_state);
-  king_table_value = king_table.evalWithUpdate(new_state,
-					       last_move, king_table_value);
+  king_table_opening_value =
+    king_opening_table.evalWithUpdate(new_state,
+				      last_move, king_table_opening_value);
+  king_table_ending_value =
+    king_ending_table.evalWithUpdate(new_state,
+				      last_move, king_table_ending_value);
   piece_pair_value = piece_pair.evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
