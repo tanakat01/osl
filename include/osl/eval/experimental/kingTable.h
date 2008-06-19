@@ -64,6 +64,25 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
       };
+
+      class King25EffectBoth
+      {
+      private:
+	static void countEffectAndPiecesBoth(
+	  const osl::state::NumEffectState &state,
+	  const osl::Player attack,
+	  int &attack_effect,
+	  int &attack_piece,
+	  int &defense_effect,
+	  int &defence_piece);
+	static int index(int effect, int piece_count);
+      public:
+	enum { DIM = 17 * 128 * 2};
+	static CArray<int, DIM/2> attack_table;
+	static CArray<int, DIM/2> defense_table;
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+      };
     }
   }
 }

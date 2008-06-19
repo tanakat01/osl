@@ -77,7 +77,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   }
   LanceMobility::setUp(weights);
 
-  weights.resetDimension(King25Effect::DIM);
+  weights.resetDimension(King25EffectBoth::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -85,7 +85,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  King25Effect::setUp(weights);
+  King25EffectBoth::setUp(weights);
 
   weights.resetDimension(KingPieceRelativeOpening::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -182,7 +182,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_value += lance_mobility.eval(state);
 
   recalculated_progress_value = progressBonus();
-  recalculated_progress_value += King25Effect::eval(state);
+  recalculated_progress_value += King25EffectBoth::eval(state);
   recalculated_progress_value += pin.eval(state, pin_mask[playerToIndex(BLACK)],
 					 pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(state);
@@ -226,7 +226,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_value += lance_mobility.eval(new_state);
 
   recalculated_progress_value = progressBonus();
-  recalculated_progress_value += King25Effect::eval(new_state);
+  recalculated_progress_value += King25EffectBoth::eval(new_state);
   recalculated_progress_value += pin.eval(new_state,
 					  pin_mask[playerToIndex(BLACK)],
 					  pin_mask[playerToIndex(WHITE)]);

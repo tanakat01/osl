@@ -141,6 +141,7 @@ KingPieceRelative<N>::evalWithUpdate(const NumEffectState &state,
   return value;
 }
 
+
 osl::misc::CArray<int, osl::eval::experimental::King25Effect::DIM>
 osl::eval::experimental::King25Effect::table;
 
@@ -196,6 +197,85 @@ int osl::eval::experimental::King25Effect::eval(
   return table[index(black_effect, black_piece)] - table[index(white_effect, white_piece)];
 }
 
+
+
+osl::misc::CArray<int, osl::eval::experimental::King25EffectBoth::DIM/2>
+osl::eval::experimental::King25EffectBoth::attack_table;
+osl::misc::CArray<int, osl::eval::experimental::King25EffectBoth::DIM/2>
+osl::eval::experimental::King25EffectBoth::defense_table;
+
+void osl::eval::experimental::
+King25EffectBoth::setUp(const Weights &weights)
+{
+  attack_table.fill(0);
+  defense_table.fill(0);
+  for (size_t i = 0; i < DIM/2; ++i)
+  {
+    attack_table[i] = weights.value(i);
+    defense_table[i] = weights.value(i+DIM/2);
+  }
+}
+
+void osl::eval::experimental::King25EffectBoth::countEffectAndPiecesBoth(
+  const osl::state::NumEffectState &state,
+  const osl::Player attack,
+  int &attack_effect,
+  int &attack_piece,
+  int &defense_effect,
+  int &defense_piece)
+{
+  const Position king = state.getKingPosition(alt(attack));
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+
+  PieceMask mask;
+  int attack_count = 0;
+  int defense_count = 0;
+  for (int y = min_y; y <= max_y; ++y)
+  {
+    for (int x = min_x; x <= max_x; ++x)
+    {
+      const Position target(x, y);
+      attack_count += state.countEffect(attack, target);
+      defense_count += state.countEffect(alt(attack), target);
+      mask = mask | state.getEffect(target);
+    }
+  }
+  attack_effect = std::min(255, attack_count);
+  defense_effect = std::min(255, defense_count);
+  PieceMask attack_mask = mask & state.getOnBoardMask(attack);
+  attack_piece = std::min(16,  attack_mask.countBit());
+  PieceMask defense_mask = mask & state.getOnBoardMask(alt(attack));
+  defense_piece = std::min(16,  defense_mask.countBit());
+}
+
+int osl::eval::experimental::King25EffectBoth::index(int effect, int piece_count)
+{
+  return effect + 128 * piece_count;
+}
+
+int osl::eval::experimental::King25EffectBoth::eval(
+  const osl::state::NumEffectState &state)
+{
+  int black_attack_effect, black_attack_piece,
+    white_attack_effect, white_attack_piece;
+  int black_defense_effect, black_defense_piece,
+    white_defense_effect, white_defense_piece;
+  countEffectAndPiecesBoth(state, osl::BLACK,
+			   black_attack_effect, black_attack_piece,
+			   white_defense_effect, white_defense_piece);
+  countEffectAndPiecesBoth(state, osl::WHITE,
+			   white_attack_effect, white_attack_piece,
+			   black_defense_effect, black_defense_piece);
+  return attack_table[index(black_attack_effect, black_attack_piece)] -
+    attack_table[index(white_attack_effect, white_attack_piece)] +
+    defense_table[index(black_defense_effect, black_defense_piece)] -
+    defense_table[index(white_defense_effect, white_defense_piece)];
+}
+
+
 namespace osl
 {
   namespace eval
