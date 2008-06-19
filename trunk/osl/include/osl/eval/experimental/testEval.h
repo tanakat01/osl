@@ -95,8 +95,8 @@ namespace osl
 	}
 	static int captureValue(PtypeO ptypeO) {
 	  assert(isValidPtypeO(ptypeO));
-	  return roundUp(-PieceEval::value(ptypeO) +
-			 PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO)))) * 16);
+	  return roundUp((-PieceEval::value(ptypeO) +
+			  PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO))))) * 16);
 	}
 	static int seeScale() { return 16; }
       };
