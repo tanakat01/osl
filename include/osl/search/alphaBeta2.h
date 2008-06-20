@@ -12,8 +12,11 @@
 #include "osl/search/hasTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
-#include "osl/eval/progressEval.h"
-#include "osl/eval/experimental/testEval.h"
+#ifdef USE_TEST_EVAL
+#  include "osl/eval/experimental/testEval.h"
+#else 
+#  include "osl/eval/progressEval.h"
+#endif
 #include "osl/misc/realTime.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"

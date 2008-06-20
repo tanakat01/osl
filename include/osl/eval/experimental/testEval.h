@@ -18,7 +18,7 @@
 #include "osl/eval/experimental/piecePair.h"
 #include "osl/eval/experimental/king8.h"
 
-#undef USE_TEST_EVAL
+// #undef USE_TEST_EVAL
 
 namespace osl
 {
