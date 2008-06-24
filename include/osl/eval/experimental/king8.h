@@ -84,7 +84,7 @@ namespace osl
 				const Player defense,
 				const Direction dir,
 				EffectState &empty,
-				EffectState &defense);
+				EffectState &/*defense*/);
 	static int index(const Direction dir, EffectState state);
       };
     }
