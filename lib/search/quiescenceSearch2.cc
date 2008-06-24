@@ -13,12 +13,10 @@ namespace osl
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<BLACK>(int, int, eval::ProgressEval const&, Move);
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<WHITE>(int, int, eval::ProgressEval const&, Move);
 
-#ifdef USE_TEST_EVAL
   template class search::QuiescenceSearch2<eval::experimental::TestEval>;
 
   template int search::QuiescenceSearch2<eval::experimental::TestEval>::searchProbCut<BLACK>(int, int, eval::experimental::TestEval const&, Move);
   template int search::QuiescenceSearch2<eval::experimental::TestEval>::searchProbCut<WHITE>(int, int, eval::experimental::TestEval const&, Move);
-#endif
 }
 
 // ;;; Local Variables:

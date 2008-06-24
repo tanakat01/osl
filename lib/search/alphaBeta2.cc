@@ -40,13 +40,15 @@ static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
-osl::CArray<int, osl::search::AlphaBeta2Tree::MaxDepth> osl::search::AlphaBeta2Tree::depth_node_count;
+template <class EvalT>
+osl::CArray<int, osl::search::SearchState2Core::MaxDepth> osl::search::AlphaBeta2Tree<EvalT>::depth_node_count;
 
-osl::search::AlphaBeta2Tree::
+template <class EvalT>
+osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
-  : SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState2(s, c), AlphaBeta2Common(s), node_count(0),
+  : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
+    SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0),
     stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
 #ifdef OSL_SMP
@@ -61,15 +63,17 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
 #endif
 }
 
-osl::search::AlphaBeta2Tree::
+template <class EvalT>
+osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
-  : SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
-    SearchState2(src), HasTimer(src), AlphaBeta2Common(src), 
+  : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
+    SearchState2(src), HasTimer(src), AlphaBeta2Common<EvalT>(src), 
     node_count(0), shared(src.shared), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
 }
 
-osl::search::AlphaBeta2Tree::
+template <class EvalT>
+osl::search::AlphaBeta2Tree<EvalT>::
 ~AlphaBeta2Tree()
 {
   for (size_t i=0; i<generators.size(); ++i)
@@ -80,8 +84,9 @@ osl::search::AlphaBeta2Tree::
 #endif
 }
 
+template <class EvalT>
 osl::search::MoveGenerator *
-osl::search::AlphaBeta2Tree::alloc()
+osl::search::AlphaBeta2Tree<EvalT>::alloc()
 {
   try 
   {
@@ -95,14 +100,16 @@ osl::search::AlphaBeta2Tree::alloc()
   return 0;
 }
 
-void osl::search::AlphaBeta2Tree::dealloc(MoveGenerator *p)
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::dealloc(MoveGenerator *p)
 {
   delete p;
 }
 
-osl::search::MoveGenerator& osl::search::AlphaBeta2Tree::makeGenerator()
+template <class EvalT>
+osl::search::MoveGenerator& osl::search::AlphaBeta2Tree<EvalT>::makeGenerator()
 {
-  const size_t cur_depth = curDepth();
+  const size_t cur_depth = this->curDepth();
   while (generators.size() <= cur_depth)
     generators.push_back(0);
   if (generators[cur_depth] == 0)
@@ -110,8 +117,9 @@ osl::search::MoveGenerator& osl::search::AlphaBeta2Tree::makeGenerator()
   return *generators[cur_depth];
 }
 
+template <class EvalT>
 volatile int& osl::search::
-AlphaBeta2Tree::stopByAlarm()
+AlphaBeta2Tree<EvalT>::stopByAlarm()
 {
 #ifdef OSL_SMP
   if (shared)
@@ -120,8 +128,9 @@ AlphaBeta2Tree::stopByAlarm()
   return stop_by_alarm;
 }
 
+template <class EvalT>
 const volatile int& osl::search::
-AlphaBeta2Tree::stopByAlarm() const
+AlphaBeta2Tree<EvalT>::stopByAlarm() const
 {
 #ifdef OSL_SMP
   if (shared)
@@ -130,8 +139,9 @@ AlphaBeta2Tree::stopByAlarm() const
   return stop_by_alarm;
 }
 
+template <class EvalT>
 void osl::search::
-AlphaBeta2Tree::setTimeOut(int seconds)
+AlphaBeta2Tree<EvalT>::setTimeOut(int seconds)
 {
   if (seconds <= 0)
   {
@@ -146,15 +156,17 @@ AlphaBeta2Tree::setTimeOut(int seconds)
   }
 }
 
+template <class EvalT>
 void osl::search::
-AlphaBeta2Tree::resetTimeOut()
+AlphaBeta2Tree<EvalT>::resetTimeOut()
 {
   if (has_stop_alarm)
     Alarm::reset(AlarmSwitch(&stopByAlarm()));
 }
 
+template <class EvalT>
 void osl::search::
-AlphaBeta2Tree::throwStop()
+AlphaBeta2Tree<EvalT>::throwStop()
 {
   if (stopByAlarm() == Alarm::TIMEOUT) {
 #ifdef DEBUG
@@ -173,8 +185,9 @@ AlphaBeta2Tree::throwStop()
 /*	Methods for alpha beta search					     */
 /* ------------------------------------------------------------------------- */
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 			 bool in_pv)
 {
@@ -188,18 +201,18 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   if (EffectUtil::isKingInCheck(P, state())) {
     return this->minusInfty(P);
   }
-  eval.update(state(), moved.getMove());
+  this->eval.update(state(), moved.getMove());
   const Player Turn = PlayerTraits<P>::opponent;
   const size_t previous_node_count = nodeCount();
 
-  pv[curDepth()].clear();
+  pv[this->curDepth()].clear();
 
   int result;
   // 局面表が利用不可能の場合にこの関数と子孫で利用するrecord
   // TODO: class に max_depth だけ持たせるべき
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   SimpleHashRecord *record 
-    = table->allocate(currentHash(), curLimit());
+    = this->table->allocate(currentHash(), curLimit());
   const bool has_table_record = record;
   if (! record) {
     record_if_unavailable.reset(new SimpleHashRecord());
@@ -219,7 +232,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   // hash の手がない場合のiid
   if (in_pv 
       && (! record->bestMove().getMove().isNormal())) {
-    assert(node_type[curDepth()] == PvNode);
+    assert(node_type[this->curDepth()] == PvNode);
     for (int limit = curLimit() - 200+1; limit > consumption+200;
 	 limit -= 200) {
       searchAllMoves<Turn>(moved.getMove(), limit, 
@@ -233,14 +246,14 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   }
   if (! in_pv) {
     // null window search
-    if (node_type[curDepth()] == PvNode)
-      node_type[curDepth()] = AllNode;
+    if (node_type[this->curDepth()] == PvNode)
+      node_type[this->curDepth()] = AllNode;
     result = searchAllMoves<Turn>
       (moved.getMove(), consumption, record, 
        Window(w.alpha(P), w.alpha(P)));
   } else {
     // normal search
-    assert(node_type[curDepth()] == PvNode);
+    assert(node_type[this->curDepth()] == PvNode);
     result = searchAllMoves<Turn>(moved.getMove(), consumption, 
 				  record, w);
   }
@@ -260,7 +273,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 		 || state().hasEffectBy(P, state().getKingPosition(alt(P)))))
       consumption_here = 150;
     if (consumption_here <= consumption) {
-      node_type[curDepth()] = PvNode;
+      node_type[this->curDepth()] = PvNode;
       extended = true;
       ext_limit.add(consumption - consumption_here);
       result = searchAllMoves<Turn>(moved.getMove(), consumption_here, record, w);
@@ -273,29 +286,31 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   return result;
 }
 
+template <class EvalT>
 template <osl::Player Turn>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 searchAllMoves(Move m, int limit_consumption, SimpleHashRecord *record, 
 	       Window w)
 {
   if (! w.null())
-    assert(node_type[curDepth()] == PvNode);
+    assert(node_type[this->curDepth()] == PvNode);
   const Player P = PlayerTraits<Turn>::opponent;
-  recorder.tryMove(MoveLogProb(m, limit_consumption),
+  this->recorder.tryMove(MoveLogProb(m, limit_consumption),
 		   w.alpha(P), curLimit());
   subLimit(limit_consumption);
 
   const int result = searchAllMoves<Turn>(record, w);
 
   addLimit(limit_consumption);
-  recorder.recordValue(MoveLogProb(m, limit_consumption),
-		       result,eval::betterThan(P, result, w.alpha(P)),
+  this->recorder.recordValue(MoveLogProb(m, limit_consumption),
+			     result,eval::betterThan(P, result, w.alpha(P)),
 		       curLimit());
   return result;
 }
 
+template <class EvalT>
 template <osl::Player P>
-void osl::search::AlphaBeta2Tree::
+void osl::search::AlphaBeta2Tree<EvalT>::
 testThreatmate(SimpleHashRecord *record, bool in_pv)
 {
   if ((! record->is_king_in_check)
@@ -304,7 +319,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
   {
     int threatmate_limit = 0;
 
-    threatmate_limit = 4500-curDepth()*1000;
+    threatmate_limit = 4500-this->curDepth()*1000;
     threatmate_limit = std::max(threatmate_limit, 100);
     if (! in_pv)
       threatmate_limit /= 2;
@@ -319,7 +334,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
       threatmate_limit /= 4;
 #endif
 
-    if (curLimit() >= table->minimumRecordLimit())
+    if (curLimit() >= this->table->minimumRecordLimit())
     {
       threatmate_limit = record->qrecord.threatmateNodesLeft(threatmate_limit);
     }
@@ -329,7 +344,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     }
 
     Move threatmate_move;
-    recorder.gotoCheckmateSearch(state(), threatmate_limit);
+    this->recorder.gotoCheckmateSearch(state(), threatmate_limit);
 #ifdef CHECKMATE_COUNT
     size_t count = checkmateSearcher().totalNodeCount();
 #endif
@@ -339,7 +354,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 #ifdef CHECKMATE_COUNT
     count_threatmate += checkmateSearcher().totalNodeCount() - count;
 #endif
-    recorder.backFromCheckmateSearch();
+    this->recorder.backFromCheckmateSearch();
     if (!threatmate && threatmate_limit == 0
 	&& record->qrecord.threatmateNodesLeft(2)) {
       threatmate = isThreatmateStateShort<P>(2, threatmate_move);
@@ -351,8 +366,9 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
   }
 }
 
+template <class EvalT>
 template <osl::Player P>
-bool osl::search::AlphaBeta2Tree::
+bool osl::search::AlphaBeta2Tree<EvalT>::
 tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 {
   int checkmate_limit = 1;
@@ -364,7 +380,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
     // simulation only
   }
   if (in_pv && root_limit >= 500) {
-    int depth = curDepth();
+    int depth = this->curDepth();
     if (root_limit >= 700 && depth <= 3) {
       if (/*record_memorize &&*/ (depth <= 1))
 	checkmate_limit = checkmate::limitToCheckCount(3500);
@@ -385,7 +401,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
     if (root_limit < 800)
       checkmate_limit /= 2;
   }
-  if (curLimit() >= table->minimumRecordLimit())
+  if (curLimit() >= this->table->minimumRecordLimit())
   {
     // 詰将棋はある程度深さが増えたときだけ呼ぶ
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
@@ -401,24 +417,25 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 #ifdef CHECKMATE_COUNT
   size_t count = checkmateSearcher().totalNodeCount();
 #endif
-  recorder.gotoCheckmateSearch(state(), checkmate_limit);
+  this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
     (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
-  recorder.backFromCheckmateSearch();
+  this->recorder.backFromCheckmateSearch();
 #ifdef CHECKMATE_COUNT
   checkmate_before += checkmateSearcher().totalNodeCount() - count;
 #endif
   return win;
 }
 
+template <class EvalT>
 template <osl::Player P>
-bool osl::search::AlphaBeta2Tree::
+bool osl::search::AlphaBeta2Tree<EvalT>::
 tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 		  int node_count, int best_value)
 {
   int checkmate_limit = 1;
   if (record->threatmate().maybeThreatmate(P)) {
-    if (EvalTraits<P>::betterThan(eval.captureValue(newPtypeO(P,KING)), best_value))
+    if (EvalTraits<P>::betterThan(this->eval.captureValue(newPtypeO(P,KING)), best_value))
       checkmate_limit = node_count / 2; // この局面は必死 or 詰将棋以外のalt(P)の勝
     else 
       checkmate_limit = node_count / 8;
@@ -432,10 +449,10 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #ifdef CHECKMATE_COUNT
   size_t count = checkmateSearcher().totalNodeCount();
 #endif
-  recorder.gotoCheckmateSearch(state(), checkmate_limit);
+  this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
     (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
-  recorder.backFromCheckmateSearch();
+  this->recorder.backFromCheckmateSearch();
 #ifdef CHECKMATE_COUNT
   checkmate_after += checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -443,31 +460,33 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
   return win;
 }
 
+template <class EvalT>
 bool osl::search::
-AlphaBeta2Tree::tryPass(SimpleHashRecord *record, Player P) const
+AlphaBeta2Tree<EvalT>::tryPass(SimpleHashRecord *record, Player P) const
 {
   return ! record->is_king_in_check
     && ! record->threatmate().maybeThreatmate(P);
 }
 
+template <class EvalT>
 template <osl::Player P>
 const osl::MoveLogProb osl::search::
-AlphaBeta2Tree::nextMove()
+AlphaBeta2Tree<EvalT>::nextMove()
 {
   MoveGenerator& generator = makeGenerator();
   SimpleHashRecord *record = lastRecord();
-  switch (move_type[curDepth()]) {
-  case HASH:
+  switch (this->move_type[this->curDepth()]) {
+  case common_t::HASH:
   {
-    if (curLimit() < leaf_limit) {
-      move_type[curDepth()] = FINISH;
+    if (curLimit() < this->leaf_limit) {
+      this->move_type[this->curDepth()] = common_t::FINISH;
       break;
     }
-    move_type[curDepth()] = TACTICAL; 
+    this->move_type[this->curDepth()] = common_t::TACTICAL;
     const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
     assert(curLimit() > 0);
-    generator.init<eval_t>(curLimit(), record, eval, state(), 
-			   node_type[curDepth()] != CutNode,
+    generator.init<eval_t>(curLimit(), record, this->eval, state(), 
+			   node_type[this->curDepth()] != CutNode,
 			   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
 	validTableMove(state(), best_move_in_table, curLimit())) {
@@ -476,14 +495,14 @@ AlphaBeta2Tree::nextMove()
   }
   // fall through
   // TODO: 打歩詰めはここでチェックすると早そう
-  case TACTICAL:
+  case common_t::TACTICAL:
   {
     MoveLogProb m = generator.nextTacticalMove<P>(*this);
     if (m.validMove())
       return m;
     // fall through
-    move_type[curDepth()] = KILLER;
-    killers[curDepth()].clear();
+    this->move_type[this->curDepth()] = common_t::KILLER;
+    this->killers[this->curDepth()].clear();
     if ((! record->is_king_in_check)
 	&& ! record->threatmate().maybeThreatmate(P)
 	&& (curLimit() >= 300)) {
@@ -491,48 +510,48 @@ AlphaBeta2Tree::nextMove()
       getKillerMoves(killer_moves);
       for (MoveVector::const_iterator p=killer_moves.begin(); 
 	   p!=killer_moves.end(); ++p) {
-	assert(killers[curDepth()].size() < killers[curDepth()].capacity());
-	killers[curDepth()].push_back(*p);
+	assert(this->killers[this->curDepth()].size() < this->killers[this->curDepth()].capacity());
+	this->killers[this->curDepth()].push_back(*p);
       }
-      std::reverse(killers[curDepth()].begin(), killers[curDepth()].end());
+      std::reverse(this->killers[this->curDepth()].begin(), this->killers[this->curDepth()].end());
     }
   }
-  case KILLER:
+  case common_t::KILLER:
   {
-    killer_t& killers = this->killers[curDepth()];
+    typename common_t::killer_t& killers = this->killers[this->curDepth()];
     if (! killers.empty()) {
       Move m = killers[killers.size()-1];
       killers.pop_back();
       return MoveLogProb(m, 300);
     }
     // fall through
-    move_type[curDepth()] = PASS;
+    this->move_type[this->curDepth()] = common_t::PASS;
   }
-  case PASS:
+  case common_t::PASS:
     assert(record->is_king_in_check == EffectUtil::isKingInCheck(P, state()));
-    move_type[curDepth()] = ALL;
+    this->move_type[this->curDepth()] = common_t::ALL;
     if (tryPass(record, P)) {
       const int pass_consumption = (curLimit() >= 800) ? 300 : 200;
       return MoveLogProb(Move::PASS(P), pass_consumption);
     }
     // TODO: pass の後の最善手
     // fall through
-  case ALL:
+  case common_t::ALL:
   {
     MoveLogProb m = generator.nextMove<P>(*this);
     if (m.validMove())
       return m;
-    move_type[curDepth()] = FINISH;
+    this->move_type[this->curDepth()] = common_t::FINISH;
   }
   default:
-    assert(move_type[curDepth()] == FINISH);
+    assert(this->move_type[this->curDepth()] == common_t::FINISH);
   }
   return MoveLogProb();
 }
   
-
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 searchAllMoves(SimpleHashRecord *record, Window w)
 {
 #ifndef NDEBUG
@@ -545,22 +564,22 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
   const int node_count_at_beginning = nodeCount();
-  depth_node_count[curDepth()]++;
+  depth_node_count[this->curDepth()]++;
 
-  move_type[curDepth()] = INITIAL;
-  const bool in_pv = this->in_pv[curDepth()] = ! w.null();
+  this->move_type[this->curDepth()] = common_t::INITIAL;
+  const bool in_pv = this->in_pv[this->curDepth()] = ! w.null();
 
   // テーブルにある値を調べる
   if (record) {
     if (in_pv) {
       if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)) {
 	int lower_bound = record->lowerBound();
-	if (isWinValue(P, lower_bound))
+	if (this->isWinValue(P, lower_bound))
 	  return lower_bound;
       }
       if (record->hasUpperBound(SearchTable::CheckmateSpecialDepth)) {
 	int upper_bound = record->upperBound();
-	if (isWinValue(alt(P), upper_bound))
+	if (this->isWinValue(alt(P), upper_bound))
 	  return upper_bound;
       }
     }
@@ -571,7 +590,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	assert(eval::isConsistentValue(table_value));
 	w.alpha(P) = table_value + EvalTraits<P>::delta;
 	if (EvalTraits<P>::betterThan(table_value, w.beta(P))) {
-	  recorder.tableHitLowerBound(P, table_value, w.beta(P), curLimit());
+	  this->recorder.tableHitLowerBound(P, table_value, w.beta(P), curLimit());
 	  return table_value;
 	}
       } 
@@ -580,7 +599,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	w.beta(P) = table_value - EvalTraits<P>::delta;
 	if (EvalTraits<P>::betterThan(w.alpha(P), table_value))
 	{
-	  recorder.tableHitUpperBound(P, table_value, w.alpha(P), curLimit());
+	  this->recorder.tableHitUpperBound(P, table_value, w.alpha(P), curLimit());
 	  return table_value;
 	}
       }
@@ -591,8 +610,8 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	&& record->qrecord.checkmateNodesLeft(1)
 	&& isWinningStateShort<P>(2, checkmate_move))
     {
-      recordWinByCheckmate(P, record, checkmate_move);
-      return winByCheckmate(P);
+      this->recordWinByCheckmate(P, record, checkmate_move);
+      return this->winByCheckmate(P);
     }    
 #ifndef DONT_USE_CHECKMATE
     assert(record);
@@ -603,14 +622,14 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       additional_limit = std::max(100, parent->qrecord.threatmateNodes()/8);
       additional_limit = record->qrecord.checkmateNodesLeft(additional_limit);
     }
-    recorder.gotoCheckmateSearch(state(), additional_limit);
+    this->recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
 				       record->qrecord.attack_oracle);
-    recorder.backFromCheckmateSearch();
+    this->recorder.backFromCheckmateSearch();
     if (win) {      
       assert(checkmate_move.isValid());
-      recordWinByCheckmate(P, record, checkmate_move);
-      return winByCheckmate(P);
+      this->recordWinByCheckmate(P, record, checkmate_move);
+      return this->winByCheckmate(P);
     }
 #endif
   }
@@ -627,7 +646,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 			      EffectUtil::isKingInCheck(P, state()));
 
   MoveLogProb best_move;	// invalidated
-  int best_value = minusInfty(P);
+  int best_value = this->minusInfty(P);
   int tried_moves = 0;
   int alpha_update = 0;
   int last_alpha_update = 0;
@@ -660,10 +679,10 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	last_alpha_update = 1;
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  mpn_cut.add(tried_moves);
-	  if (move_type[curDepth()] >= ALL)
+	  if (this->move_type[this->curDepth()] >= common_t::ALL)
 	    setKillerMove(best_move.getMove());
 	  assert(best_move.validMove());
-	  assert(! isWinValue(alt(P), best_value));
+	  assert(! this->isWinValue(alt(P), best_value));
 	  goto register_table;
 	} else {
 	  if (in_pv) 
@@ -681,20 +700,20 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     Move checkmate_move;
     if (tryCheckmate<P>(record, in_pv, checkmate_move)) {
       assert(checkmate_move.isValid());
-      best_value= winByCheckmate(P);
-      recordWinByCheckmate(P, record, checkmate_move);
+      best_value= this->winByCheckmate(P);
+      this->recordWinByCheckmate(P, record, checkmate_move);
       return best_value;
     }
   }
 #endif
   search_assert(w.isConsistent(), lastMove());
-  if (curLimit() < leaf_limit)
+  if (curLimit() < this->leaf_limit)
     goto move_generation_failure;
   while (true) {
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_INTERNAL)
     const bool prefer_split = shared && curLimit() >= shared->split_min_limit
       && (curLimit() >= 600
-	  // || (curLimit() >= 400 && curDepth() < 2)
+	  // || (curLimit() >= 400 && this->curDepth() < 2)
 	  || (first_move_node >= 30000));
     try {
       if (prefer_split && shared->smp_idle > last_smp_idle) {
@@ -705,7 +724,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 				 alpha_update, last_alpha_update)) {
 	  assert(best_move.validMove());
 	  assert(best_move.getMove().player() == P);
-	  if (move_type[curDepth()] >= ALL)
+	  if (move_type[this->curDepth()] >= ALL)
 	    setKillerMove(best_move.getMove());
 	  mpn_cut.add(tried_moves);    
 	  goto register_table;
@@ -735,7 +754,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	last_alpha_update = tried_moves;
 	if (eval::betterThan(P, result, w.beta(P))) {
 	  assert(best_move.validMove());
-	  if (move_type[curDepth()] >= ALL)
+	  if (this->move_type[this->curDepth()] >= common_t::ALL)
 	    setKillerMove(best_move.getMove());
 	  mpn_cut.add(tried_moves);
 	  goto register_table;
@@ -759,10 +778,10 @@ all_moves_done:
     this->last_alpha_update.add(last_alpha_update);
   }
   // 宣言勝
-  if (((curDepth() % 2) == 0)
+  if (((this->curDepth() % 2) == 0)
       && EnterKing::canDeclareWin<P>(state())) {
-    best_value = brinkmatePenalty(alt(P), std::max(1,16-curDepth())*256)
-      + eval.value();
+    best_value = brinkmatePenalty(alt(P), std::max(1,16-this->curDepth())*256)
+      + this->eval.value();
     record->setAbsoluteValue(Move::DeclareWin(), best_value,
 			     SearchTable::CheckmateSpecialDepth);
     return best_value;
@@ -775,20 +794,20 @@ all_moves_done:
 			     nodeCount() - node_count_at_beginning,
 			     best_value)) {
       assert(checkmate_move.isValid());
-      best_value= winByCheckmate(P);
-      recordWinByCheckmate(P, record, checkmate_move);
+      best_value= this->winByCheckmate(P);
+      this->recordWinByCheckmate(P, record, checkmate_move);
       return best_value;
     }
 #endif
   }
 register_table:
-  assert(best_value == minusInfty(P) || best_move.validMove());
+  assert(best_value == this->minusInfty(P) || best_move.validMove());
   assert(eval::isConsistentValue(best_value));
-  if (isWinValue(alt(P), best_value))
+  if (this->isWinValue(alt(P), best_value))
   {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
-    best_value = brinkmatePenalty(P, std::max(1,16-curDepth())*256) + eval.value();
+    best_value = brinkmatePenalty(P, std::max(1,16-this->curDepth())*256) + this->eval.value();
 
     // (この深さでは)上限==下限
     record->setAbsoluteValue(best_move, best_value, curLimit());
@@ -833,8 +852,9 @@ move_generation_failure:
   return best_value;
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 quiesce(Window w)
 {
 #ifdef EXPERIMENTAL_QUIESCE
@@ -844,15 +864,16 @@ quiesce(Window w)
 #endif
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 quiesceStable(Window w)
 {
   testStop();
   initPV();
   
   typedef QuiescenceSearch2<eval_t> qsearcher_t;
-  qsearcher_t qs(*this, *table);
+  qsearcher_t qs(*this, *this->table);
   Move last_move = lastMove();
   if (last_move.isInvalid())
     last_move = Move::PASS(alt(P));
@@ -861,9 +882,9 @@ quiesceStable(Window w)
 #ifdef CHECKMATE_COUNT
   size_t count = checkmateSearcher().totalNodeCount();
 #endif
-  const int result = qs.template search<P>(w.alpha(P), w.beta(P), eval, last_move, 4);
+  const int result = qs.template search<P>(w.alpha(P), w.beta(P), this->eval, last_move, 4);
   node_count += qs.nodeCount();
-  recorder.addQuiescenceCount(qs.nodeCount());
+  this->recorder.addQuiescenceCount(qs.nodeCount());
 #ifdef CHECKMATE_COUNT
   quiesce_checkmate += checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -872,8 +893,9 @@ quiesceStable(Window w)
   return result;
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 quiesceExp(Window w)
 {
   testStop();
@@ -888,13 +910,14 @@ quiesceExp(Window w)
     quiesceRoot<P>(w, qdepth, best_move, record->threatmate());
   
   const size_t qnode = nodeCount() - previous_node_count;
-  recorder.addQuiescenceCount(qnode);
+  this->recorder.addQuiescenceCount(qnode);
   record->qrecord.setLowerBound(qdepth, result, best_move);
   return result;
 }
 
+template <class EvalT>
 template <osl::Player P>
-struct osl::search::AlphaBeta2Tree::NextQMove
+struct osl::search::AlphaBeta2Tree<EvalT>::NextQMove
 {
   AlphaBeta2Tree *searcher;
   Window window;
@@ -912,8 +935,9 @@ struct osl::search::AlphaBeta2Tree::NextQMove
   }
 };
 
+template <class EvalT>
 template <osl::Player P>
-bool osl::search::AlphaBeta2Tree::
+bool osl::search::AlphaBeta2Tree<EvalT>::
 quiesceWithMove(Move move, Window& w, int depth_left, Move& best_move, int& best_value, 
 		const DualThreatmateState& threatmate)
 {
@@ -924,9 +948,9 @@ quiesceWithMove(Move move, Window& w, int depth_left, Move& best_move, int& best
   next_t helper(this, w, depth_left, &result, threatmate);
 
   const HashKey new_hash = currentHash().newHashWithMove(move);
-  const eval_t old_eval = eval;
+  const eval_t old_eval = this->eval;
   doUndoMoveOrPass<P,next_t>(new_hash, move, helper);
-  eval = old_eval;
+  this->eval = old_eval;
 
   if (eval::betterThan(P, result, best_value)) {
     best_value = result;
@@ -943,27 +967,28 @@ quiesceWithMove(Move move, Window& w, int depth_left, Move& best_move, int& best
   return false;
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threatmate)
 {
   assert(! EffectUtil::isKingInCheck(alt(P), state()));
 
   initPV();
-  // depth_node_count_quiesce[curDepth()]++;
+  // depth_node_count_quiesce[this->curDepth()]++;
   // ++node_count;
 
   SimpleHashRecord& record = *lastRecord();
   assert(record.is_king_in_check == EffectUtil::isKingInCheck(P, state()));
   assert(depth_left > 0);
   
-  int best_value = minusInfty(P);
+  int best_value = this->minusInfty(P);
   // stand pat 
   if (! record.is_king_in_check) {
     if (! threatmate.maybeThreatmate(P)) {
-      best_value = eval.value();
+      best_value = this->eval.value();
     } else {
-      const int value = eval.value() + threatmatePenalty(P);
+      const int value = this->eval.value() + this->threatmatePenalty(P);
       best_value = EvalTraits<P>::max(best_value, value);
     }
     best_move = Move::PASS(P);
@@ -976,7 +1001,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 
   Move prev_best = record.qrecord.bestMove();
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, eval, state(), 
+  generator.init(200, &record, this->eval, state(), 
 		 w.alpha(P) == w.beta(P),
 		 prev_best, true);
   int tried_moves = 0;
@@ -1009,8 +1034,8 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   if (record.is_king_in_check) {
     if (tried_moves == 0) {
       if (lastMove().isNormal() && lastMove().ptype() == PAWN && lastMove().isDrop())
-	return winByFoul(P);
-      return winByCheckmate(alt(P));
+	return this->winByFoul(P);
+      return this->winByCheckmate(alt(P));
     }
     goto finish;
   }  
@@ -1018,8 +1043,9 @@ finish:
   return best_value;
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 {
   if (EffectUtil::isKingInCheck(alt(P), state())) {
@@ -1027,7 +1053,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   }
 
   initPV();
-  depth_node_count_quiesce[curDepth()]++;
+  depth_node_count_quiesce[this->curDepth()]++;
   ++node_count;
 
   SimpleHashRecord record;
@@ -1036,7 +1062,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   DualThreatmateState threatmate;
   threatmate.update(P, &parent_threatmate, record.is_king_in_check);
 
-  int best_value = minusInfty(P);
+  int best_value = this->minusInfty(P);
   // TODO: 玉の回りのtakeback延長
   if (depth_left <= 0) {
     if (record.is_king_in_check) {
@@ -1050,34 +1076,34 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 	Move checkmate_move;
 	bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
 	if (win)
-	  return winByCheckmate(P);
+	  return this->winByCheckmate(P);
       }
-      return eval.value() + threatmatePenalty(P);
+      return this->eval.value() + this->threatmatePenalty(P);
     }
     else {
       if (threatmate.mayHaveCheckmate(alt(P)))
-	return eval.value() + threatmatePenalty(alt(P));
+	return this->eval.value() + this->threatmatePenalty(alt(P));
       if (ImmediateCheckmate::hasCheckmateMove<P>(state()))
-	return winByCheckmate(P);
+	return this->winByCheckmate(P);
       if (ImmediateCheckmate::hasCheckmateMove<PlayerTraits<P>::opponent>(state()))
-	return eval.value() + threatmatePenalty(P);
-      return eval.value();
+	return this->eval.value() + this->threatmatePenalty(P);
+      return this->eval.value();
     }
   }
 
   if (! record.is_king_in_check) {
     if (ImmediateCheckmate::hasCheckmateMove<P>(state())) {
-      return winByCheckmate(P);
+      return this->winByCheckmate(P);
     }
   }
   if (threatmate.mayHaveCheckmate(alt(P))) {
     Move checkmate_move;
     bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
     if (win)
-      return winByCheckmate(P);
+      return this->winByCheckmate(P);
   }
   MoveGenerator& generator = makeGenerator();
-  generator.init(200, &record, eval, state(), 
+  generator.init(200, &record, this->eval, state(), 
 		 w.alpha(P) == w.beta(P),
 		 Move(), true);
   int tried_moves = 0;
@@ -1085,9 +1111,9 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   // stand pat
   if (! record.is_king_in_check) {
     if (! threatmate.maybeThreatmate(P)) {
-      best_value = eval.value();
+      best_value = this->eval.value();
     } else {
-      const int value = eval.value() + threatmatePenalty(P);
+      const int value = this->eval.value() + this->threatmatePenalty(P);
       best_value = EvalTraits<P>::max(best_value, value);
     }
     best_move = Move::PASS(P);
@@ -1118,8 +1144,8 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   if (record.is_king_in_check) {
     if (tried_moves == 0) {
       if (lastMove().ptype() == PAWN && lastMove().isDrop()) 
-	return winByFoul(P);
-      return winByCheckmate(alt(P));
+	return this->winByFoul(P);
+      return this->winByCheckmate(alt(P));
     }
     goto finish;
   }  
@@ -1127,7 +1153,8 @@ finish:
   return best_value;
 }
 
-void osl::search::AlphaBeta2Tree::updateCheckmateCount()
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::updateCheckmateCount()
 {
 #ifdef OSL_SMP
   if (shared) {
@@ -1135,11 +1162,12 @@ void osl::search::AlphaBeta2Tree::updateCheckmateCount()
     return;
   }
 #endif
-  recorder.setCheckmateCount
+  this->recorder.setCheckmateCount
     (checkmateSearcher().totalNodeCount());
 }
 
-void osl::search::AlphaBeta2Tree::
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
 showPV(std::ostream& os, int result, Move m) const
 {
 #ifdef OSL_SMP
@@ -1155,7 +1183,7 @@ showPV(std::ostream& os, int result, Move m) const
   HashKey key = currentHash().newHashWithMove(m);
   table->getPV(key, moves, &quiesce_start);
   os << "! " << std::setfill(' ') << std::setw(5) 
-     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
+     << result*100/this->eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   for (size_t i=0; i<moves.size(); ++i) {
     if (i == quiesce_start)
       os << " | ";
@@ -1163,18 +1191,19 @@ showPV(std::ostream& os, int result, Move m) const
   }
   os << std::endl;
 #endif
-  if (root_ignore_moves)
-    os << "[" << root_ignore_moves->size() << "] ";
+  if (this->root_ignore_moves)
+    os << "[" << this->root_ignore_moves->size() << "] ";
   os << "  " << std::setfill(' ') << std::setw(5) 
-     << result*100/eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
+     << result*100/this->eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
   for (size_t i=0; i<pv[0].size(); ++i) {
     os << record::csa::show(pv[0][i]);
   }
   os << std::endl;
 }
 
+template <class EvalT>
 template <osl::Player P>
-struct osl::search::AlphaBeta2Tree::NextMove
+struct osl::search::AlphaBeta2Tree<EvalT>::NextMove
 {
   AlphaBeta2Tree *searcher;
   const MoveLogProb& moved;
@@ -1196,8 +1225,9 @@ struct osl::search::AlphaBeta2Tree::NextMove
   }
 };
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2Tree::
+int osl::search::AlphaBeta2Tree<EvalT>::
 alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 {
   assert(w.alpha(P) % 2);
@@ -1207,29 +1237,29 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   assert(P == state().getTurn());
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
-  if ((! timerAvailable()) && (! timer.isInvalid()) && (! timer.timeLeft()))
+  if ((! timerAvailable()) && (! this->timer.isInvalid()) && (! this->timer.timeLeft()))
     throw misc::NoMoreTime();
   // TODO: more efficient way to find foul
   if (! move.isPass()
       && (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	  ::isMember(state(), move))) {
-    return winByFoul(alt(P));
+    return this->winByFoul(alt(P));
   }
 
   const HashKey new_hash = currentHash().newHashWithMove(move);
   assert(P == move.player());
 
   if (move.isPass())
-    pass_count.inc(P);
+    this->pass_count.inc(P);
 
   // 千日手確認
-  if (! pass_count.loopByBothPass()) {
+  if (! this->pass_count.loopByBothPass()) {
     const Sennichite next_sennichite
       = repetition_counter.isAlmostSennichite(new_hash);
     if (next_sennichite.isDraw())
-      return drawValue();
+      return this->drawValue();
     if (next_sennichite.hasWinner())
-      return winByFoul(next_sennichite.winner());
+      return this->winByFoul(next_sennichite.winner());
     assert(next_sennichite.isNormal());
   }
 
@@ -1238,12 +1268,12 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
     const DominanceCheck::Result has_dominance
       = DominanceCheck::detect(repetition_counter.history(), new_hash);
     if (has_dominance == DominanceCheck::LOSE)
-      return winByLoop(alt(P));
+      return this->winByLoop(alt(P));
     if (has_dominance == DominanceCheck::WIN)
-      return winByLoop(P);
+      return this->winByLoop(P);
     // 連続王手駒捨て
     if (move.capturePtype() == PTYPE_EMPTY) {
-      const int sacrifice_count = countSacrificeCheck2(curDepth());
+      const int sacrifice_count = countSacrificeCheck2(this->curDepth());
       if (sacrifice_count == 2) {
 	// 3回目は指さない
 	const Position to = move.to();
@@ -1252,7 +1282,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 	if (offence <= deffense)
 	  offence += AdditionalEffect::count2(state(), to, P);
 	if (offence <= deffense) {
-	  return winByLoop(alt(P));
+	  return this->winByLoop(alt(P));
 	}
       }
     }
@@ -1262,20 +1292,21 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   int result;
   NextMove<P> helper(this, search_move, w, &result, in_pv);
 
-  recorder.addNodeCount();  
-  const eval_t old_eval = eval;
+  this->recorder.addNodeCount();  
+  const eval_t old_eval = this->eval;
   doUndoMoveOrPass<P,NextMove<P> >
     (new_hash, move, helper);
-  eval = old_eval;
+  this->eval = old_eval;
 
   if (move.isPass())
-    pass_count.dec(P);
+    this->pass_count.dec(P);
 
   return result;
 }
 
+template <class EvalT>
 template <osl::Player P>
-void osl::search::AlphaBeta2Tree::
+void osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 		 MoveLogProb& best_move, int& best_value)
 {
@@ -1300,11 +1331,11 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       best_move = m;
       best_value = result;
       makePV(m.getMove());
-      if (table->isVerbose()) {
+      if (this->table->isVerbose()) {
 	showPV(std::cerr, result, m.getMove());
       }
       if (eval::betterThan(P, result, window.beta(P))) {
-	assert(! isWinValue(alt(P), result));
+	assert(! this->isWinValue(alt(P), result));
 	break;
       }
     }
@@ -1313,39 +1344,42 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
 /* ------------------------------------------------------------------------- */
 
-osl::search::AlphaBeta2::
+template <class EvalT>
+osl::search::AlphaBeta2<EvalT>::
 AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
-  : AlphaBeta2Tree(s, c, t, r)
+  : AlphaBeta2Tree<EvalT>(s, c, t, r)
 {
   MoveGenerator::initOnce();
 }
 
-osl::search::AlphaBeta2::
+template <class EvalT>
+osl::search::AlphaBeta2<EvalT>::
 ~AlphaBeta2()
 {
 }
 
-osl::Move osl::search::AlphaBeta2::
+template <class EvalT>
+osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
 			   int initial_limit, int node_limit,
 			   const misc::RealTime& initial_stop_shedule)
 {
-  setStopSchedule(initial_stop_shedule);
+  this->setStopSchedule(initial_stop_shedule);
   initial_limit = std::min(initial_limit, limit);
   
-  const bool use_signal_timer = hasSchedule();
+  const bool use_signal_timer = this->hasSchedule();
   if (use_signal_timer)
   {
-    this->timer = stopSchedule();
-    setTimeOut(timer.getTimeLeftInSeconds());
+    this->timer = this->stopSchedule();
+    setTimeOut(this->timer.getTimeLeftInSeconds());
   }
   else
   {
     this->timer = misc::RealTime(6000);
   }
 
-  recorder.resetNodeCount();
+  this->recorder.resetNodeCount();
 
   double last_iteration_consumed = 0;
   double total_consumed = 0;
@@ -1363,13 +1397,13 @@ computeBestMoveIteratively(int limit, const int step,
 #endif
   try
   {
-    if (table->verboseLevel() > 1)
+    if (this->table->verboseLevel() > 1)
     {
       MoveVector moves;
-      move_generator::LegalMoves::generate(state(), moves);
+      move_generator::LegalMoves::generate(this->state(), moves);
       for (size_t i=0; i<moves.size(); ++i) {
-	HashKey key = currentHash().newHashWithMove(moves[i]);
-	const SimpleHashRecord *record = table->find(key);
+	HashKey key = this->currentHash().newHashWithMove(moves[i]);
+	const SimpleHashRecord *record = this->table->find(key);
 	if (! record || record->lowerLimit() < SearchTable::HistorySpecialDepth)
 	  continue;
 	std::cerr << "prebound value " << record::csa::show(moves[i])
@@ -1379,34 +1413,34 @@ computeBestMoveIteratively(int limit, const int step,
 
     MoveLogProb search_move;
     alphaBetaSearchRoot(search_move, 0);
-    if (table->verboseLevel() > 1)
+    if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
     while (limit_iterative < limit)
     {
-      this->timer = stopSchedule();
-      if (table->verboseLevel() > 1)
+      this->timer = this->stopSchedule();
+      if (this->table->verboseLevel() > 1)
 	std::cerr << "=> iteration " << limit_iterative 
-		  << " " << timer.getTimeLeftInDouble() << " left ("
+		  << " " << this->timer.getTimeLeftInDouble() << " left ("
 		  << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
-      recorder.startSearch(limit_iterative);
-      const int previous_node_count = nodeCount();
+      this->recorder.startSearch(limit_iterative);
+      const int previous_node_count = this->nodeCount();
       alphaBetaSearchRoot(search_move, limit_iterative);
 
       last_best_move = search_move.getMove();
-      last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
+      last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
       total_consumed += last_iteration_consumed;
 
-      updateCheckmateCount();
-      if (table->verboseLevel() > 1) {
+      this->updateCheckmateCount();
+      if (this->table->verboseLevel() > 1) {
 	std::cerr << "<= " 
 		  << record::csa::show(search_move.getMove());
-	std::cerr << std::setprecision(3) << "  mpn " << mpn.getAverage() 
-		  << " cut " << mpn_cut.getAverage()
-		  << " alpha " << alpha_update.getAverage()
-		  << " last " << last_alpha_update.getAverage()
-		  << " ext " << 100.0*ext.getAverage() << "%"
-		  << " ext_limit " << ext_limit.getAverage();
+	std::cerr << std::setprecision(3) << "  mpn " << this->mpn.getAverage() 
+		  << " cut " << this->mpn_cut.getAverage()
+		  << " alpha " << this->alpha_update.getAverage()
+		  << " last " << this->last_alpha_update.getAverage()
+		  << " ext " << 100.0*this->ext.getAverage() << "%"
+		  << " ext_limit " << this->ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
 	if (shared) {
@@ -1418,74 +1452,74 @@ computeBestMoveIteratively(int limit, const int step,
 	std::cerr << "\n";
       }
       bool time_over = false;
-      if (hasSchedule()) {
-	const double current_time_left = stopSchedule().getTimeLeftInDouble();
-	const double coef = nextIterationCoefficient();
+      if (this->hasSchedule()) {
+	const double current_time_left = this->stopSchedule().getTimeLeftInDouble();
+	const double coef = this->nextIterationCoefficient();
 	if (current_time_left 
 	    < last_iteration_consumed * coef)
 	  time_over = true;
 	if (! time_over) {
 	  SimpleHashRecord *record
-	    = table->find(currentHash());
+	    = this->table->find(this->currentHash());
 	  if (record) {
-	    record->addNodeCount(nodeCount() - previous_node_count);
+	    record->addNodeCount(this->nodeCount() - previous_node_count);
 	  }
 	}
       }
 #ifdef OSL_SMP
       const size_t main_checkmate_count
-	= shared ? shared->mainCheckmateCount() : checkmateSearcher().mainNodeCount();
+	= shared ? shared->mainCheckmateCount() : this->checkmateSearcher().mainNodeCount();
 #else
-      const size_t main_checkmate_count = checkmateSearcher().mainNodeCount();
+      const size_t main_checkmate_count = this->checkmateSearcher().mainNodeCount();
 #endif
       const bool checkmate_over = main_checkmate_count > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
-      bool node_limit_over = (recorder.nodeCount() *4 > node_limit)
+      bool node_limit_over = (this->recorder.nodeCount() *4 > node_limit)
 	|| checkmate_over;
-      recorder.finishSearch(search_move.getMove(), 
+      this->recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
-			    (time_over || node_limit_over) && table->verboseLevel());
+			    (time_over || node_limit_over) && this->table->verboseLevel());
       if (time_over || node_limit_over) {
-	if (table->isVerbose())
+	if (this->table->isVerbose())
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
 		    << (time_over ? "time" : (checkmate_over ? "checkmate count" : "node count")) << "\n";
 	goto finish;
       }
-      testStop();
+      this->testStop();
       limit_iterative += step;
     }
-    if (table->verboseLevel() > 1)
+    if (this->table->verboseLevel() > 1)
       std::cerr << "=> final iteration " << limit_iterative 
-		<< " " << timer.getTimeLeftInDouble() << " left ("
+		<< " " << this->timer.getTimeLeftInDouble() << " left ("
 		<< last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
     while (true) {
-      recorder.startSearch(limit);
+      this->recorder.startSearch(limit);
       try {
 	alphaBetaSearchRoot(search_move, limit);
       } catch (...) {
-	updateCheckmateCount();
-	last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
+	this->updateCheckmateCount();
+	last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
 	total_consumed += last_iteration_consumed;
-	recorder.finishSearch(search_move.getMove(), total_consumed,
-			      table->verboseLevel());
+	this->recorder.finishSearch(search_move.getMove(), total_consumed,
+			      this->table->verboseLevel());
 	throw;
       }
-      last_iteration_consumed = timer.getConsumedInDouble() - total_consumed;
+      last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
       total_consumed += last_iteration_consumed;
-      updateCheckmateCount();
-      recorder.finishSearch(search_move.getMove(), total_consumed,
-			    table->verboseLevel());
+      this->updateCheckmateCount();
+      this->recorder.finishSearch(search_move.getMove(), total_consumed,
+			    this->table->verboseLevel());
       last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
 	break;
-      testStop();
+      this->testStop();
 
       // ほっておくと投了
       if (limit >= 2000)
 	break;
 
       limit += 200;
-      if (table->isVerbose())
+      if (this->table->isVerbose())
 	std::cerr << "  extend limit to " << limit << " before resign\n";
     }
   }
@@ -1502,15 +1536,15 @@ computeBestMoveIteratively(int limit, const int step,
   }
 finish:
   if (use_signal_timer)
-    resetTimeOut();
-  if (table->verboseLevel() > 1) {
+    this->resetTimeOut();
+  if (this->table->verboseLevel() > 1) {
     std::cerr << "<= " << record::csa::show(last_best_move);
-    std::cerr << "  mpn " << mpn.getAverage()
-	      << " cut " << mpn_cut.getAverage()
-	      << " alpha " << alpha_update.getAverage()
-	      << " last " << last_alpha_update.getAverage()
-	      << " ext " << ext.getAverage()
-	      << " ext_limit " << ext_limit.getAverage();
+    std::cerr << "  mpn " << this->mpn.getAverage()
+	      << " cut " << this->mpn_cut.getAverage()
+	      << " alpha " << this->alpha_update.getAverage()
+	      << " last " << this->last_alpha_update.getAverage()
+	      << " ext " << this->ext.getAverage()
+	      << " ext_limit " << this->ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
     if (shared) {
@@ -1524,16 +1558,17 @@ finish:
   return last_best_move;
 }
 
+template <class EvalT>
 template <osl::Player P>
-int osl::search::AlphaBeta2::
+int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
-  assert(P == state().getTurn());
+  assert(P == this->state().getTurn());
   assert(window.alpha(P) % 2);
   assert(window.beta(P) % 2);
   setRoot(limit);
-  assert(curDepth() == 0);
-  node_type[curDepth()] = PvNode;
+  assert(this->curDepth() == 0);
+  this->node_type[this->curDepth()] = base_t::PvNode;
 
 #ifdef OSL_SMP
   if (shared)
@@ -1541,7 +1576,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #endif
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
-    = table->allocate(currentHash(), limit);
+    = this->table->allocate(this->currentHash(), limit);
   SimpleHashRecord *record = record_in_table;
   boost::scoped_ptr<SimpleHashRecord> record_if_not_allocated;
   if (! record)
@@ -1550,16 +1585,16 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     record = record_if_not_allocated.get();
   }
   assert(record);
-  setRootRecord(record);
-  assert(rootRecord() == record);
-  assert(hasLastRecord() && lastRecord() == record);
-  record->is_king_in_check = EffectUtil::isKingInCheck(P, state());
+  this->setRootRecord(record);
+  assert(this->rootRecord() == record);
+  assert(this->hasLastRecord() && this->lastRecord() == record);
+  record->is_king_in_check = EffectUtil::isKingInCheck(P, this->state());
 
   if (limit == 0) {
-    int result = quiesce<P>(fullWindow(P));
+    int result = this->template quiesce<P>(fullWindow(P));
     best_move = MoveLogProb(record->qrecord.bestMove(), 100);
-    if (root_ignore_moves
-	&& root_ignore_moves->isMember(best_move.getMove()))
+    if (this->root_ignore_moves
+	&& this->root_ignore_moves->isMember(best_move.getMove()))
       best_move = MoveLogProb();
     return result;
   }
@@ -1568,10 +1603,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     const MoveLogProb m = record_in_table->bestMove().moveLogProb();
     if (! m.getMove().isNormal())
       record_in_table->resetValue();
-    else if (record->hasGreaterLowerBound<P>(curLimit(), window.beta(P), 
+    else if (record->hasGreaterLowerBound<P>(this->curLimit(), window.beta(P), 
 					     table_value)) {
-      if (! root_ignore_moves 
-	  || ! root_ignore_moves->isMember(m.getMove())) {
+      if (! this->root_ignore_moves 
+	  || ! this->root_ignore_moves->isMember(m.getMove())) {
 	best_move = m;
 	return table_value;
       }
@@ -1580,26 +1615,26 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 
   // gather all moves
   MoveLogProbVector moves;
-  MoveGenerator& generator = makeGenerator();
+  MoveGenerator& generator = this->makeGenerator();
   const MoveLogProb last_best_move = record->bestMove().moveLogProb();
   {
     MoveLogProbVector raw_moves;
-    assert(curLimit() > 0);
-    generator.init(curLimit()+200, record, eval, state(), true, last_best_move.getMove());
+    assert(this->curLimit() > 0);
+    generator.init(this->curLimit()+200, record, this->eval, this->state(), true, last_best_move.getMove());
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
     generator.generateAll<P>(*this, raw_moves);
 
     // clean up losing moves
     for (size_t i=0; i<raw_moves.size(); ++i) {
-      const HashKey key = currentHash().newHashWithMove(raw_moves[i].getMove());
-      const SimpleHashRecord *record = table->find(key);
+      const HashKey key = this->currentHash().newHashWithMove(raw_moves[i].getMove());
+      const SimpleHashRecord *record = this->table->find(key);
       if (record) {
 	if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)
-	    && isWinValue(alt(P), record->lowerBound()))
+	    && this->isWinValue(alt(P), record->lowerBound()))
 	  continue;
       }
-      if (root_ignore_moves && root_ignore_moves->isMember(raw_moves[i].getMove()))
+      if (this->root_ignore_moves && this->root_ignore_moves->isMember(raw_moves[i].getMove()))
 	continue;
       raw_moves[i].setLogProbAtMost(limit);
       moves.push_back(raw_moves[i]);
@@ -1614,7 +1649,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifndef DONT_USE_CHECKMATE
   // 詰将棋を呼んでみる root では沢山呼んでも問題ない
   int checkmate_node = 0;
-  if (root_ignore_moves == 0) {
+  if (this->root_ignore_moves == 0) {
     int checkmate_max = 30000*std::max(limit - 300, 0)/100;
     if (limit >= 1000)
       checkmate_max = std::min(400000, 60000*(limit - 800)/100);
@@ -1626,18 +1661,18 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (checkmate_node > 0)
   {
     const bool my_king_in_check
-      = state().hasEffectBy(alt(P),state().getKingPosition(P));
+      = this->state().hasEffectBy(alt(P),this->state().getKingPosition(P));
     if (my_king_in_check)
     {
       // 相手から王手がかかっている
-      recorder.gotoCheckmateSearch(state(), checkmate_node);
-      const bool lose = isLosingState<P>(checkmate_node/8);
-      recorder.backFromCheckmateSearch();
+      this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
+      const bool lose = this->template isLosingState<P>(checkmate_node/8);
+      this->recorder.backFromCheckmateSearch();
       if (lose)
       {
 	best_move = MoveLogProb(Move::INVALID(),100);
-	recordLoseByCheckmate(P, record);
-	return winByCheckmate(alt(P));
+	this->recordLoseByCheckmate(P, record);
+	return this->winByCheckmate(alt(P));
       }
     }
     // 詰まされなければ，相手を詰ますことを考える 
@@ -1646,18 +1681,18 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifdef CHECKMATE_COUNT
       size_t count = checkmateSearcher().totalNodeCount();
 #endif
-      recorder.gotoCheckmateSearch(state(), checkmate_node);
-      const bool win = isWinningState<P>
+      this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
+      const bool win = this->template isWinningState<P>
 	(checkmate_node, checkmate_move, record->qrecord.attack_oracle);
-      recorder.backFromCheckmateSearch();
+      this->recorder.backFromCheckmateSearch();
 #ifdef CHECKMATE_COUNT
       root_checkmate += checkmateSearcher().totalNodeCount() - count;
 #endif
       if (win)
       {
 	best_move = MoveLogProb(checkmate_move,100);
-	recordWinByCheckmate(P, record, checkmate_move);
-	return winByCheckmate(P);
+	this->recordWinByCheckmate(P, record, checkmate_move);
+	return this->winByCheckmate(P);
       }
     }
     // 詰めろを考える
@@ -1668,19 +1703,19 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #ifdef CHECKMATE_COUNT
       size_t count = checkmateSearcher().totalNodeCount();
 #endif
-      recorder.gotoCheckmateSearch(state(), checkmate_node);
+      this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool threatmate 
-	= isThreatmateState<P>
+	= this->template isThreatmateState<P>
 	(checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
 #ifdef CHECKMATE_COUNT
       root_checkmate += checkmateSearcher().totalNodeCount() - count;
 #endif
-      recorder.backFromCheckmateSearch();
+      this->recorder.backFromCheckmateSearch();
       if (threatmate)
       {
 	if (record)
 	  record->threatmate().setThreatmate(P, threatmate_move);
-	if (table->verboseLevel() > 1)
+	if (this->table->verboseLevel() > 1)
 	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
     }
@@ -1695,27 +1730,27 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     size_t i=0;
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
-      const int result = alphaBetaSearch<P>(m, window, true);
+      const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
 	window.alpha(P) = result + EvalTraits<P>::delta;
 	best_move = m;
 	best_value = result;
-	makePV(m.getMove());
-	if (table->isVerbose()) {
-	  showPV(std::cerr, result, m.getMove());
+	this->makePV(m.getMove());
+	if (this->table->isVerbose()) {
+	  this->showPV(std::cerr, result, m.getMove());
 	}
 	if (eval::betterThan(P, result, window.beta(P))) {
-	  assert(! isWinValue(alt(P), result));
+	  assert(! this->isWinValue(alt(P), result));
 	}
       }
     }
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
-      examineMovesRoot<P>(moves, i, window, best_move, best_value);
+      this->template examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
   } catch (misc::NoMoreTime&) {
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
-      if (table->verboseLevel() > 1)
+      if (this->table->verboseLevel() > 1)
 	std::cerr << "! use better move than the last best move\n";
     }
     else {
@@ -1728,7 +1763,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
   
   assert(best_value % 2 == 0);
-  record->setLowerBound(P, curLimit(), SearchMove(best_move),
+  record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
 			best_value);
 #ifdef OSL_SMP
   if (shared)
@@ -1737,43 +1772,45 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   return best_value;
 }
 
-
-void osl::search::AlphaBeta2::setRoot(int limit)
+template <class EvalT>
+void osl::search::AlphaBeta2<EvalT>::setRoot(int limit)
 {
   SearchState2::setRoot(limit);
-  SimpleHashRecord *record = table->allocate(currentHash(), std::max(1000,limit));
+  SimpleHashRecord *record = this->table->allocate(this->currentHash(), std::max(1000,limit));
   assert(record);
-  setRootRecord(record);  
-  move_type[curDepth()] = INITIAL;
+  this->setRootRecord(record);  
+  this->move_type[this->curDepth()] = base_t::INITIAL;
 }
 
-void osl::search::AlphaBeta2::makeMove(Move move)
+template <class EvalT>
+void osl::search::AlphaBeta2<EvalT>::makeMove(Move move)
 {
-  assert(state().isValidMove(move));
+  assert(this->state().isValidMove(move));
   SearchState2::makeMove(move);
-  eval.update(state(), move);
+  this->eval.update(this->state(), move);
 
   SimpleHashRecord *record 
-    = table->allocate(currentHash(), curLimit());
+    = this->table->allocate(this->currentHash(), this->curLimit());
   assert(record);
-  move_type[curDepth()] = INITIAL;
-  record->is_king_in_check = EffectUtil::isKingInCheck(state().getTurn(), state());
-  setCurrentRecord(record);
+  this->move_type[this->curDepth()] = base_t::INITIAL;
+  record->is_king_in_check = EffectUtil::isKingInCheck(this->state().getTurn(), this->state());
+  this->setCurrentRecord(record);
 }
 
-bool osl::search::AlphaBeta2::
+template <class EvalT>
+bool osl::search::AlphaBeta2<EvalT>::
 isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 {
   return true;
 }
 
-
-void osl::search::AlphaBeta2::
+template <class EvalT>
+void osl::search::AlphaBeta2<EvalT>::
 showNodeDepth(std::ostream& os)
 {
   int max_depth=0;
-  for (int i=MaxDepth-1; i>=0; --i) {
-    if (depth_node_count[i] || depth_node_count_quiesce[i]) {
+  for (int i=base_t::MaxDepth-1; i>=0; --i) {
+    if (base_t::depth_node_count[i] || base_t::depth_node_count_quiesce[i]) {
       max_depth = i;
       break;
     }
@@ -1781,14 +1818,14 @@ showNodeDepth(std::ostream& os)
   int max_count=0;
   for (int i=0; i<=max_depth; i+=2) {
     max_count = std::max(max_count, 
-			 depth_node_count[i]+depth_node_count_quiesce[i]);
+			 base_t::depth_node_count[i]+base_t::depth_node_count_quiesce[i]);
   }
 
   int unit = std::max(max_count/79, 100);
   for (int i=0; i<=max_depth; i+=2) {
     os << std::setw(3) << i << " " 
-       << std::string(depth_node_count[i]/unit, '*')
-       << std::string(depth_node_count_quiesce[i]/unit, '+')
+       << std::string(base_t::depth_node_count[i]/unit, '*')
+       << std::string(base_t::depth_node_count_quiesce[i]/unit, '+')
        << std::endl;
   }
 #ifdef CHECKMATE_COUNT
@@ -1799,11 +1836,12 @@ showNodeDepth(std::ostream& os)
 #endif
 }
 
-void osl::search::AlphaBeta2::
+template <class EvalT>
+void osl::search::AlphaBeta2<EvalT>::
 clearNodeDepth()
 {
-  depth_node_count.fill(0);
-  depth_node_count_quiesce.fill(0);  
+  base_t::depth_node_count.fill(0);
+  base_t::depth_node_count_quiesce.fill(0);  
 }
 
 
@@ -1811,10 +1849,19 @@ namespace osl
 {
   namespace search
   {
+    template class AlphaBeta2<eval::ProgressEval>;
+    template class AlphaBeta2Tree<eval::ProgressEval>;
     template
-    void AlphaBeta2Tree::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
-    void AlphaBeta2Tree::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+
+    template class AlphaBeta2<eval::experimental::TestEval>;
+    template class AlphaBeta2Tree<eval::experimental::TestEval>;
+    template
+    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    template
+    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 

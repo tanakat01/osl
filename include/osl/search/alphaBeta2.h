@@ -12,11 +12,8 @@
 #include "osl/search/hasTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
-#ifdef USE_TEST_EVAL
-#  include "osl/eval/experimental/testEval.h"
-#else 
-#  include "osl/eval/progressEval.h"
-#endif
+#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/progressEval.h"
 #include "osl/misc/realTime.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"
@@ -25,12 +22,6 @@
 #include <boost/scoped_array.hpp>
 #include <boost/noncopyable.hpp>
 #include <iosfwd>
-
-#ifdef USE_TEST_EVAL
-#define EVAL_CLASS osl::eval::experimental::TestEval
-#else
-#define EVAL_CLASS osl::eval::ProgressEval
-#endif
 
 namespace osl
 {
@@ -43,12 +34,13 @@ namespace osl
     /**
      * AlphaBeta2Tree のデータメンバーでdefault copy constructor でcopy可能なもの。
      */
+    template <class EvalT>
     struct AlphaBeta2Common
     {
       static const int leaf_limit = 300;
 
       enum { MaxDepth = SearchState2Core::MaxDepth };
-      EVAL_CLASS eval;
+      EvalT eval;
       PassCounter pass_count;
       misc::RealTime timer;
       enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
@@ -66,16 +58,17 @@ namespace osl
       }
     };
 
-    class AlphaBeta2Parallel;
     /**
      * "tree" of AlphaBeta2, copied by split
      */
+    template <class EvalT>
     class AlphaBeta2Tree
-      : public SearchBase<EVAL_CLASS,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer, protected AlphaBeta2Common, boost::noncopyable
+      : public SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>,
+	public SearchState2, public HasTimer, protected AlphaBeta2Common<EvalT>, boost::noncopyable
     {
     public:
-      typedef EVAL_CLASS eval_t;
+      typedef EvalT eval_t;
+      typedef AlphaBeta2Common<EvalT> common_t;
       enum { MaxDepth = SearchState2Core::MaxDepth };
     protected:
       /** 静止探索も含めたノード数 */
@@ -85,11 +78,11 @@ namespace osl
       stat::Average ext, ext_limit;
       boost::shared_ptr<AlphaBeta2Parallel> shared;
     protected:
-      static CArray<int, MaxDepth> depth_node_count;
+      static CArray<int, SearchState2Core::MaxDepth> depth_node_count;
       AlphaBeta2Tree(const HashEffectState& s, checkmate_t& checker,
 		     SimpleHashTable *t, CountRecorder&);
       // share parallel data for split
-      AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel*);
+      AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *);
       ~AlphaBeta2Tree();
 
     private:
@@ -220,7 +213,7 @@ namespace osl
       static void dealloc(MoveGenerator *);
 #ifdef OSL_SMP
     public:
-      friend class AlphaBeta2Parallel;
+      friend class AlphaBeta2Parallel<EvalT>;
       struct NodeProperty;
       template <Player P> struct SearchJob;
       struct SearchJobData;
@@ -248,9 +241,14 @@ namespace osl
     /**
      * AlphaBeta の書き直し版
      */
+    template <class EvalT>
     class AlphaBeta2
-      : public AlphaBeta2Tree
+      : public AlphaBeta2Tree<EvalT>
     {
+    public:
+      typedef AlphaBeta2Tree<EvalT> base_t;
+      typedef typename base_t::checkmate_t checkmate_t;
+      typedef typename base_t::Window Window;
     public:
       AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
 		 SimpleHashTable *t, CountRecorder&);
@@ -267,11 +265,11 @@ namespace osl
 			      int limit);
       static const Window fullWindow(Player P)
       {
-	return Window(P, winThreshold(alt(P)), winThreshold(P));
+	return Window(P, base_t::winThreshold(alt(P)), base_t::winThreshold(P));
       }
       int alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       {
-	const Player P = state().getTurn();
+	const Player P = this->state().getTurn();
 	if (P == BLACK)
 	  return alphaBetaSearchRoot<BLACK>(window, best_move, limit);
 	else
@@ -279,7 +277,7 @@ namespace osl
       }
       int alphaBetaSearchRoot(MoveLogProb& best_move, int limit)
       {
-	Window full_window = fullWindow(state().getTurn());
+	Window full_window = this->fullWindow(this->state().getTurn());
 	return alphaBetaSearchRoot(full_window, best_move, limit);
       }
     
@@ -293,7 +291,7 @@ namespace osl
 				      const misc::RealTime& timer
 				      =misc::RealTime(60));
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
-      void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
+      void setRootIgnoreMoves(const MoveVector *rim) { this->root_ignore_moves = rim; }
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
@@ -303,7 +301,8 @@ namespace osl
     }; // class AlphaBeta2
 
   } // namespace search
-  using search::AlphaBeta2;
+  typedef search::AlphaBeta2<eval::ProgressEval> AlphaBeta2ProgressEval;
+  typedef search::AlphaBeta2<eval::experimental::TestEval> AlphaBeta2TestEval;
 } // namespace osl
 
 #endif /* _ALPHA_BETA2_H */

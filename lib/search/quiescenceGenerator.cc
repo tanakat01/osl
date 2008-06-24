@@ -78,7 +78,6 @@ namespace osl
     template void QuiescenceGenerator<WHITE, osl::eval::ProgressEval>::capture<BISHOP, false>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<WHITE, osl::eval::ProgressEval>::capture<ROOK, false>(const NumEffectState&, MoveVector&, Piece);
 
-#ifdef USE_TEST_EVAL
     template class QuiescenceGenerator<BLACK, osl::eval::experimental::TestEval>;
     template class QuiescenceGenerator<WHITE, osl::eval::experimental::TestEval>;
 
@@ -113,7 +112,6 @@ namespace osl
     template void QuiescenceGenerator<WHITE, osl::eval::experimental::TestEval>::capture<GOLD, false>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<WHITE, osl::eval::experimental::TestEval>::capture<BISHOP, false>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<WHITE, osl::eval::experimental::TestEval>::capture<ROOK, false>(const NumEffectState&, MoveVector&, Piece);
-#endif
   }
 }
 

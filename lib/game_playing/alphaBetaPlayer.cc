@@ -28,29 +28,29 @@ AlphaBeta2Player::clone() const
 const osl::game_playing::MoveWithComment osl::game_playing::
 AlphaBeta2Player::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2>(gs.state().getTurn()));
+  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
   if (seconds > 0)
     seconds = std::max(1, seconds-consumed);
   searcher.reset();
   try 
   {
-    searcher.reset(new AlphaBeta2(gs.state(), *checkmate_ptr, table_ptr.get(),
-				  *recorder_ptr));
+    searcher.reset(new AlphaBeta2ProgressEval(gs.state(), *checkmate_ptr, table_ptr.get(),
+					      *recorder_ptr));
   }
   catch (std::bad_alloc&)
   {
     std::cerr << "panic. allocation of AlphaBeta2 failed\n";
   }
-  return SearchPlayer::search<AlphaBeta2>(gs, seconds);
+  return SearchPlayer::search<AlphaBeta2ProgressEval>(gs, seconds);
 }
 
 bool osl::game_playing::
 AlphaBeta2Player::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, pawnValueOfTurn<AlphaBeta2>(gs.state().getTurn()));
-  AlphaBeta2 searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
-		      *recorder_ptr);  
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
+  AlphaBeta2ProgressEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
+				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
 
