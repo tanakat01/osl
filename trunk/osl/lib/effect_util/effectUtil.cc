@@ -38,14 +38,12 @@ namespace osl
 						  Position position,
 						  PtypeO ptypeo,
 						  PieceVector& out);
-#ifdef USE_TEST_EVAL
   template void
   EffectUtil::findThreat<osl::eval::experimental::TestEval>(
     const NumEffectState& state,
     Position position,
     PtypeO ptypeo,
     PieceVector& out);
-#endif
 
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 

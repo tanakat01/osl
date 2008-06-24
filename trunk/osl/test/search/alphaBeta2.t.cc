@@ -55,7 +55,7 @@ testProblems(const Problem *problems, int numProblems, int depth)
     HashEffectState state((CsaString(problems[i].state).getInitialState()));
     DualCheckmateSearcher<> checkmate;
     SimpleHashTable table(80000, -1);
-    AlphaBeta2 searcher(state, checkmate, &table, recorder);
+    AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
 
     const Move best_move = searcher.computeBestMoveIteratively(depth, 200);
     CPPUNIT_ASSERT(problems[i].acceptable(best_move));
@@ -92,7 +92,7 @@ void AlphaBeta2Test::testRootIgnore()
   DualCheckmateSearcher<> checkmate;
   SimpleHashTable table(1000000, -1);
   CountRecorder recorder;
-  AlphaBeta2 searcher(state, checkmate, &table, recorder);
+  AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
 
   const Move best_move(Position(1,6),Position(2,4),KNIGHT,PBISHOP,false,BLACK);
   {
@@ -146,7 +146,7 @@ void AlphaBeta2Test::testRootAllIgnore()
   DualCheckmateSearcher<> checkmate;
   SimpleHashTable table(1000000, -1);
   CountRecorder recorder;
-  AlphaBeta2 searcher(state, checkmate, &table, recorder);
+  AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
 
   MoveVector moves;
   LegalMoves::generate(state, moves);
