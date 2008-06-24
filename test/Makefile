@@ -107,7 +107,7 @@ NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
-	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
+	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o alphaBetaTestEvalPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
 	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \
