@@ -14,8 +14,8 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/neighboring8.h"
 
-template <osl::Player P, class EvalT> 
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P> 
+void osl::search::QuiescenceGenerator<P>::
 captureAll(const NumEffectState& state, MoveVector& moves)
 {
   capture<PAWN,  false>(state, moves, Piece::EMPTY());
@@ -27,8 +27,8 @@ captureAll(const NumEffectState& state, MoveVector& moves)
   capture<ROOK,  false>(state, moves, Piece::EMPTY());
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 captureAll(const NumEffectState& state,
 	   MoveVector& moves, Piece dont_capture)
 {
@@ -41,9 +41,9 @@ captureAll(const NumEffectState& state,
   capture<ROOK,  true>(state, moves, dont_capture);
 }
 
-template <osl::Player P, class EvalT> 
+template <osl::Player P> 
 template <osl::Ptype PTYPE, bool has_dont_capture> 
-void osl::search::QuiescenceGenerator<P, EvalT>::
+void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 {
   if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))
@@ -80,8 +80,8 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
   }
 }
 
-template <osl::Player P, class EvalT> inline
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P> inline
+void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceFirstSelection(const NumEffectState& state,
 			       PieceMask pins, const MoveVector& all_moves,
 			       MoveVector& moves,
@@ -144,8 +144,8 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
   }
 }
 
-template <osl::Player P, class EvalT> inline
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P> inline
+void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceSecondSelection(bool target_has_support,
 				const MoveVector& src,
 				MoveVector& out)
@@ -162,8 +162,8 @@ attackMajorPieceSecondSelection(bool target_has_support,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackMajorPieceZerothSelection(const NumEffectState& state,
 				const MoveVector& src,
 				Position target,
@@ -198,8 +198,8 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackMajorPiece(const NumEffectState& state, PieceMask pins,
 		 MoveVector& moves) 
 {
@@ -251,8 +251,8 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
   attackMajorPieceSecondSelection(true, drops_supported, moves);
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 escapeNormalPiece(const NumEffectState& state, 
 		  Piece escape, MoveVector& moves, bool add_support_only)
 {
@@ -378,8 +378,8 @@ escapeNormalPiece(const NumEffectState& state,
     moves.push_back(not_drop.begin(), not_drop.end());
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
   bool found_attacked_piece = false;
@@ -471,8 +471,9 @@ finish:
   return;
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+template <class EvalT>
+void osl::search::QuiescenceGenerator<P>::
 escapeFromLastMoveOtherThanPawn(const NumEffectState& state, Move last_move, 
 				MoveVector& moves)
 {
@@ -498,8 +499,8 @@ escapeFromLastMoveOtherThanPawn(const NumEffectState& state, Move last_move,
 			  <= eval::Ptype_Eval_Table.value(KNIGHT)));
 }
 
-template <osl::Player P, class EvalT>
-bool osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+bool osl::search::QuiescenceGenerator<P>::
 escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
 {
   assert(piece.isOnBoardByOwner<P>());
@@ -546,8 +547,8 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
   return false;
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, PieceMask pins, MoveVector& moves,
       bool no_liberty)
 {
@@ -558,8 +559,8 @@ check(const NumEffectState& state, PieceMask pins, MoveVector& moves,
 }
 
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 check(const NumEffectState& state, PieceMask pins, bool no_liberty, 
       const Position8& sendoffs, MoveVector& moves)
 {
@@ -655,8 +656,8 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
     moves.push_back(merginal_moves.begin(), merginal_moves.end());
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   using namespace move_action;
@@ -711,8 +712,8 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves) 
 {
   using namespace move_action;
@@ -815,8 +816,8 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 {
   using namespace move_action;
@@ -868,8 +869,8 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 utilizePromoted(const NumEffectState& state, Piece target,
 		MoveVector& moves)
 {
@@ -919,8 +920,8 @@ utilizePromoted(const NumEffectState& state, Piece target,
     moves.push_back(others.begin(), others.end());
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 breakThreatmate(const NumEffectState& state, 
 		Move threatmate, PieceMask pins, MoveVector& moves)
 {
@@ -1017,8 +1018,8 @@ breakThreatmate(const NumEffectState& state,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackGoldWithPawn(const NumEffectState& state, PieceMask pins, 
 		   MoveVector& moves) 
 {
@@ -1108,8 +1109,8 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackWithKnight(const NumEffectState& state, PieceMask pins, 
 		     Position attack_from, 
 		     bool has_knight, MoveVector& moves) 
@@ -1173,8 +1174,8 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
 		     MoveVector& moves) 
 {
@@ -1215,8 +1216,8 @@ attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 		     MoveVector& moves) 
 {
@@ -1317,8 +1318,8 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 kingWalk(const NumEffectState& state, MoveVector& moves)
 {
   const Piece my_king = state.getKingPiece<P>();
@@ -1333,8 +1334,8 @@ kingWalk(const NumEffectState& state, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 escapeKing(const NumEffectState& state, MoveVector& moves) 
 {
   MoveVector all_moves;
@@ -1371,8 +1372,8 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
-bool osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+bool osl::search::QuiescenceGenerator<P>::
 escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
 		     bool check_by_lance) 
 {
@@ -1424,8 +1425,8 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
   return has_safe_move;
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 advanceBishop(const NumEffectState& state, MoveVector& moves) 
 {
   for (int i = PtypeTraits<BISHOP>::indexMin;
@@ -1444,9 +1445,9 @@ advanceBishop(const NumEffectState& state, MoveVector& moves)
   }
 }
 
-template <osl::Player P, class EvalT>
+template <osl::Player P>
 template <osl::Direction DIR>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+void osl::search::QuiescenceGenerator<P>::
 advanceBishop(const NumEffectState& state, 
 	      const Position from, MoveVector& moves)
 {
@@ -1465,15 +1466,16 @@ advanceBishop(const NumEffectState& state,
   }
 }
       
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+template <class EvalT>
+void osl::search::QuiescenceGenerator<P>::
 escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& moves)
 {
   if (! last_move.isNormal())
     return;
   if (last_move.ptype() != PAWN)
   {
-    escapeFromLastMoveOtherThanPawn(state, last_move, moves);
+    escapeFromLastMoveOtherThanPawn<EvalT>(state, last_move, moves);
     return;
   }
   const Position attack_from = last_move.to();
@@ -1521,8 +1523,8 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
   }
 }
 
-template <osl::Player P, class EvalT>
-void osl::search::QuiescenceGenerator<P, EvalT>::
+template <osl::Player P>
+void osl::search::QuiescenceGenerator<P>::
 dropMajorPiece(const NumEffectState& state, MoveVector& moves) 
 {
   using namespace move_action;

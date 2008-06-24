@@ -10,11 +10,22 @@ namespace osl
 {
   namespace game_playing
   {
-    class AlphaBeta2Player : public SearchPlayer
+    class AlphaBeta2ProgressEvalPlayer : public SearchPlayer
     {
     public:
-      AlphaBeta2Player();
-      ~AlphaBeta2Player();
+      AlphaBeta2ProgressEvalPlayer();
+      ~AlphaBeta2ProgressEvalPlayer();
+      ComputerPlayer* clone() const;
+
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
+    };
+
+    class AlphaBeta2TestEvalPlayer : public SearchPlayer
+    {
+    public:
+      AlphaBeta2TestEvalPlayer();
+      ~AlphaBeta2TestEvalPlayer();
       ComputerPlayer* clone() const;
 
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
