@@ -340,7 +340,8 @@ int osl::eval::experimental::
 King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
 {
   int result = 0;
-  const Position king = state.getKingPosition<defense>();
+  const Piece king_piece = state.getKingPiece<defense>();
+  const Position king = king_piece.position();
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -350,11 +351,7 @@ King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
     for (int y = min_y; y <= max_y; ++y)
     {
       Position target(x, y);
-      if (target.isOnBoard() &&
-	  (!state.hasEffectBy<defense>(target) ||
-	   (std::abs(x - king.x()) <= 1 &&
-	    std::abs(y - king.y()) <= 1 &&
-	    state.countEffect(defense, target) == 1)))
+      if (! state.hasEffectNotBy(defense, king_piece, target))
       {
 	if (defense == BLACK)
 	  result += table[index(x - king.x(), y - king.y())];

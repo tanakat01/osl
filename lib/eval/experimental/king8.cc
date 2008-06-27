@@ -26,16 +26,14 @@ osl::eval::experimental::King8EffectEmptyPosition::effectState(
     Board_Table.nextPosition(defense,
 			     state.getKingPosition(defense),
 			     dir);
-  if (!target.isOnBoard() ||
-      !state.getPieceAt(target).isEmpty())
+  if (!state.getPieceAt(target).isEmpty())
     return NOT_EMPTY;
 
   const int attack_count = state.countEffect(alt(defense), target);
-  const int defense_count = state.countEffect(defense, target);
-
   if (attack_count == 0)
     return NO_EFFECT;
-  else if (defense_count == 1)
+  const int defense_count = state.countEffect(defense, target);
+  if (defense_count == 1)
     return MORE_EFFECT_KING_ONLY;
   else if (attack_count >= defense_count)
     return MORE_EFFECT;
@@ -93,16 +91,15 @@ osl::eval::experimental::King8EffectDefensePosition::effectState(
     Board_Table.nextPosition(defense,
 			     state.getKingPosition(defense),
 			     dir);
-  if (!target.isOnBoard() ||
-      !state.getPieceAt(target).isOnBoardByOwner(defense))
+  if (!state.getPieceAt(target).isOnBoardByOwner(defense))
     return NOT_EMPTY;
 
   const int attack_count = state.countEffect(alt(defense), target);
-  const int defense_count = state.countEffect(defense, target);
-
   if (attack_count == 0)
     return NO_EFFECT;
-  else if (defense_count == 1 && attack_count > defense_count)
+
+  const int defense_count = state.countEffect(defense, target);
+  if (defense_count == 1 && attack_count > defense_count)
     return MORE_EFFECT_KING_ONLY;
   else if (attack_count > defense_count)
     return MORE_EFFECT;
