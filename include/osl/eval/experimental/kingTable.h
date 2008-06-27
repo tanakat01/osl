@@ -6,6 +6,7 @@
 
 #include "osl/ptype.h"
 #include "osl/misc/carray.h"
+#include "osl/misc/carray3d.h"
 #include "osl/state/numEffectState.h"
 #include "osl/eval/experimental/weights.h"
 
@@ -68,6 +69,8 @@ namespace osl
       class King25EffectBoth
       {
       private:
+	static int index(int effect, int piece_count);
+      public:
 	static void countEffectAndPiecesBoth(
 	  const osl::state::NumEffectState &state,
 	  const osl::Player attack,
@@ -75,13 +78,57 @@ namespace osl
 	  int &attack_piece,
 	  int &defense_effect,
 	  int &defence_piece);
-	static int index(int effect, int piece_count);
-      public:
 	enum { DIM = 17 * 128 * 2};
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
 	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state,
+			int black_attack_effect, int black_attack_piece,
+			int white_attack_effect, int white_attack_piece,
+			int black_defense_effect, int black_defense_piece,
+			int white_defense_effect, int white_defense_piece);
+      };
+
+      class King25EffectY
+      {
+      public:
+	enum { DIM = 17 * 128 * 2 * 9};
+      private:
+	static int index(int king_y, int effect, int piece_count);
+	static CArray<int, DIM/2> attack_table;
+	static CArray<int, DIM/2> defense_table;
+      public:
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state,
+			int black_attack_effect, int black_attack_piece,
+			int white_attack_effect, int white_attack_piece,
+			int black_defense_effect, int black_defense_piece,
+			int white_defense_effect, int white_defense_piece);
+      };
+
+      template <bool Opening>
+      class King25EmptyPositionNoEffect
+      {
+      public:
+	enum { DIM = 3 * 5 };
+      private:
+	static CArray<int, 15> table;
+	template <Player defense>
+	static int evalOne(const NumEffectState &state);
+	static int index(int rel_x, int rel_y);
+      public:
+	static void setUp(const Weights &weigths);
 	static int eval(const NumEffectState &state);
+      };
+
+      class King25EmptyPositionNoEffectOpening
+	: public King25EmptyPositionNoEffect<true>
+      {
+      };
+
+      class King25EmptyPositionNoEffectEnding
+	: public King25EmptyPositionNoEffect<false>
+      {
       };
     }
   }

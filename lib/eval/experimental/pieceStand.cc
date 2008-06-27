@@ -3,8 +3,6 @@
 
 osl::misc::CArray<int, osl::PTYPE_SIZE>
 osl::eval::experimental::SimplePieceStand::table;
-osl::misc::CArray<int, osl::Piece::SIZE>
-osl::eval::experimental::PieceStand::table;
 
 void osl::eval::experimental::
 SimplePieceStand::setUp(const Weights &weights)
@@ -55,8 +53,13 @@ SimplePieceStand::evalWithUpdate(const NumEffectState &state,
 }
 
 
+template <bool Opening>
+osl::misc::CArray<int, osl::Piece::SIZE>
+osl::eval::experimental::PieceStand<Opening>::table;
+
+template <bool Opening>
 void osl::eval::experimental::
-PieceStand::setUp(const Weights &weights)
+PieceStand<Opening>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -65,9 +68,10 @@ PieceStand::setUp(const Weights &weights)
   }
 }
 
-int osl::eval::experimental::PieceStand::evalWithUpdate(
+template <bool Opening>
+int osl::eval::experimental::PieceStand<Opening>::evalWithUpdate(
   const osl::state::NumEffectState &state, osl::Move moved,
-  int last_value) const
+  int last_value)
 {
   osl::Ptype captured = moved.capturePtype();
   if (moved.isDrop())
@@ -89,8 +93,9 @@ int osl::eval::experimental::PieceStand::evalWithUpdate(
     return last_value;
 }
 
-int osl::eval::experimental::PieceStand::eval(
-  const osl::state::NumEffectState &state) const
+template <bool Opening>
+int osl::eval::experimental::PieceStand<Opening>::eval(
+  const osl::state::NumEffectState &state)
 {
   int result = 0;
   for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
@@ -110,4 +115,17 @@ int osl::eval::experimental::PieceStand::eval(
     }
   }
   return result;
+}
+
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template class PieceStand<true>;
+      template class PieceStand<false>;
+    }
+  }
 }

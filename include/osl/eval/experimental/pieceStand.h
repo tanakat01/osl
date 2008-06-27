@@ -26,6 +26,7 @@ namespace osl
 	int evalWithUpdate(const NumEffectState &state,
 			   Move moved, int last_value) const;
       };
+      template <bool Opening>
       class PieceStand
       {
 	static CArray<int, osl::Piece::SIZE> table;
@@ -33,9 +34,16 @@ namespace osl
 	enum { DIM = osl::Piece::SIZE };
 	PieceStand() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
-	int evalWithUpdate(const NumEffectState &state,
-			   Move moved, int last_value) const;
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_value);
+      };
+
+      class PieceStandOpening : public PieceStand<true>
+      {
+      };
+      class PieceStandEnding : public PieceStand<false>
+      {
       };
     }
   }

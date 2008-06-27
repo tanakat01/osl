@@ -1,13 +1,12 @@
 /* testEval.h
  */
 
-#ifndef EVAL_EXPERIMENTAL_TESTAVL_H
-#define EVAL_EXPERIMENTAL_TESTAVL_H
+#ifndef EVAL_EXPERIMENTAL_TESTEVAL_H
+#define EVAL_EXPERIMENTAL_TESTEVAL_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress32.h"
 #include "osl/progress/effect5x3.h"
-#include "osl/progress/effect5x3d.h"
 #include "osl/effect_util/pin.h"
 #include "osl/eval/experimental/weights.h"
 #include "osl/eval/experimental/pieceEval.h"
@@ -17,8 +16,6 @@
 #include "osl/eval/experimental/kingTable.h"
 #include "osl/eval/experimental/piecePair.h"
 #include "osl/eval/experimental/king8.h"
-
-// #undef USE_TEST_EVAL
 
 namespace osl
 {
@@ -33,10 +30,8 @@ namespace osl
 	static Weights piece_pair_weights;
 	static int progress_weight;
 	osl::progress::Effect5x3 progress;
-	osl::progress::Effect5x3d defense;
 	// Progress independent
 	PieceEval piece;
-	PieceStand stand;
 	PiecePair piece_pair;
 	RookMobility rook_mobility;
 	BishopMobility bishop_mobility;
@@ -53,7 +48,10 @@ namespace osl
 	int progress_independent_value,
 	  recalculated_value, king_table_opening_value,
 	  king_table_ending_value, piece_pair_value,
-	  recalculated_progress_value;
+	  piece_stand_opening_value, piece_stand_ending_value,
+	  recalculated_progress_value, king25_empty_opening_value,
+	  king25_empty_ending_value,
+	  pawn_opening, pawn_ending;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -72,8 +70,15 @@ namespace osl
 	int value() const
 	{
 	  return roundUp((progress_independent_value + recalculated_value + piece_pair_value) * 16 +
-			 king_table_opening_value * (16 - progress.progress16().value()) + 
-			 (king_table_ending_value + recalculated_progress_value) *
+			 (king_table_opening_value +
+			  piece_stand_opening_value +
+			  king25_empty_opening_value + pawn_opening)
+			 * (16 - progress.progress16().value()) + 
+			 (king_table_ending_value +
+			  recalculated_progress_value +
+			  piece_stand_ending_value +
+			  king25_empty_ending_value +
+			  pawn_ending) *
 			 progress.progress16().value());
 	}
 	int expect(const NumEffectState &state, Move move) const;
@@ -104,7 +109,7 @@ namespace osl
   }
 }
 
-#endif // EVAL_EXPERIMENTAL_TESTAVL_H
+#endif // EVAL_EXPERIMENTAL_TESTEVAL_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
