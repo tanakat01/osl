@@ -257,22 +257,120 @@ int osl::eval::experimental::King25EffectBoth::index(int effect, int piece_count
 }
 
 int osl::eval::experimental::King25EffectBoth::eval(
-  const osl::state::NumEffectState &state)
+  const NumEffectState &state,
+  int black_attack_effect, int black_attack_piece,
+  int white_attack_effect, int white_attack_piece,
+  int black_defense_effect, int black_defense_piece,
+  int white_defense_effect, int white_defense_piece)
 {
-  int black_attack_effect, black_attack_piece,
-    white_attack_effect, white_attack_piece;
-  int black_defense_effect, black_defense_piece,
-    white_defense_effect, white_defense_piece;
-  countEffectAndPiecesBoth(state, osl::BLACK,
-			   black_attack_effect, black_attack_piece,
-			   white_defense_effect, white_defense_piece);
-  countEffectAndPiecesBoth(state, osl::WHITE,
-			   white_attack_effect, white_attack_piece,
-			   black_defense_effect, black_defense_piece);
   return attack_table[index(black_attack_effect, black_attack_piece)] -
     attack_table[index(white_attack_effect, white_attack_piece)] +
     defense_table[index(black_defense_effect, black_defense_piece)] -
     defense_table[index(white_defense_effect, white_defense_piece)];
+}
+
+
+osl::misc::CArray<int, osl::eval::experimental::King25EffectY::DIM/2>
+osl::eval::experimental::King25EffectY::attack_table;
+osl::misc::CArray<int, osl::eval::experimental::King25EffectY::DIM/2>
+osl::eval::experimental::King25EffectY::defense_table;
+
+void osl::eval::experimental::
+King25EffectY::setUp(const Weights &weights)
+{
+  attack_table.fill(0);
+  defense_table.fill(0);
+  for (size_t i = 0; i < DIM/2; ++i)
+  {
+    attack_table[i] = weights.value(i);
+    defense_table[i] = weights.value(i+DIM/2);
+  }
+}
+
+int osl::eval::experimental::King25EffectY::index(int king_y,
+						  int effect, int piece_count)
+{
+  return effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+}
+
+int osl::eval::experimental::King25EffectY::eval(
+  const osl::state::NumEffectState &state,
+  int black_attack_effect, int black_attack_piece,
+  int white_attack_effect, int white_attack_piece,
+  int black_defense_effect, int black_defense_piece,
+  int white_defense_effect, int white_defense_piece)
+{
+  return attack_table[index(10 - state.getKingPosition<WHITE>().y(),
+			    black_attack_effect, black_attack_piece)] -
+    attack_table[index(state.getKingPosition<BLACK>().y(),
+		       white_attack_effect, white_attack_piece)] +
+    defense_table[index(state.getKingPosition<BLACK>().y(),
+			black_defense_effect, black_defense_piece)] -
+    defense_table[index(10 - state.getKingPosition<WHITE>().y(),
+			white_defense_effect, white_defense_piece)];
+}
+
+
+
+template <bool Opening>
+osl::misc::CArray<int, 15>
+osl::eval::experimental::King25EmptyPositionNoEffect<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+King25EmptyPositionNoEffect<Opening>::setUp(const Weights &weights)
+{
+  table.fill(0);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+King25EmptyPositionNoEffect<Opening>::index(int rel_x, int rel_y)
+{
+  return (rel_y + 2) * 3 + std::abs(rel_x);
+}
+
+template <bool Opening>
+template <osl::Player defense>
+int osl::eval::experimental::
+King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
+{
+  int result = 0;
+  const Position king = state.getKingPosition<defense>();
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+  for (int x = min_x; x <= max_x; ++x)
+  {
+    for (int y = min_y; y <= max_y; ++y)
+    {
+      Position target(x, y);
+      if (target.isOnBoard() &&
+	  (!state.hasEffectBy<defense>(target) ||
+	   (std::abs(x - king.x()) <= 1 &&
+	    std::abs(y - king.y()) <= 1 &&
+	    state.countEffect(defense, target) == 1)))
+      {
+	if (defense == BLACK)
+	  result += table[index(x - king.x(), y - king.y())];
+	else
+	  result -= table[index(king.x() - x, king.y() - y)];
+      }
+    }
+  }
+  return result;
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+King25EmptyPositionNoEffect<Opening>::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
 }
 
 
@@ -284,6 +382,8 @@ namespace osl
     {
       template class KingPieceRelative<0>;
       template class KingPieceRelative<1>;
+      template class King25EmptyPositionNoEffect<true>;
+      template class King25EmptyPositionNoEffect<false>;
     }
   }
 }
