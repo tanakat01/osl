@@ -68,7 +68,9 @@ void TestEvalTest::testSymmetry()
       TestEval eval_r(state_r);
       if (abs(eval.value() - -eval_r.value()) > 2)
       {
-	std::cerr << state << state_r << "\n";
+	std::cerr << state << state_r
+		  << m << std::endl
+		  << eval.value() << " " << eval_r.value() << std::endl;
       }
       CPPUNIT_ASSERT(abs(eval.value() - -eval_r.value()) <= 2);
 #if 0
