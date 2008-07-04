@@ -1,3 +1,3 @@
 osl-sources osl-eval-experimental
-        : [ glob *.t.cc ]
+        : [ glob *.cc ]
         ;
