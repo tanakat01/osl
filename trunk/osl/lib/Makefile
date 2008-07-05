@@ -108,7 +108,8 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o misc/nonBlockDelete.o \
-	misc/ncores.o enter_king/enterKing.o
+	misc/ncores.o misc/base64.o \
+	enter_king/enterKing.o
 BASIC_OBJS = $(STD_BASIC_OBJS) \
 	effect/signatureEffect.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
