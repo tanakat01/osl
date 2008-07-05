@@ -2,6 +2,9 @@ makefile.local
 release
 *.diff
 *.log
+*.o
+*.a
+.deps
 build
 dist
 dist-smp
