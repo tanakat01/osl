@@ -41,7 +41,6 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	misc/math.t.o misc/base64.t.o \
 	stl/vector.t.o \
 	eval/pieceEval.t.o eval/progressEval.t.o eval/see.t.o \
-	eval/experimental/testEval.t.o \
 	eval/minorPieceBonus.t.o \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
@@ -64,7 +63,8 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
 	$(patsubst %.o,mobility/%.o,$(MOBILITY_OBJS)) \
 	enter_king/enterKing.t.o 
-RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o kanjiMove.t.o
+RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o kanjiMove.t.o \
+	      compactBoard.t.o
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect_.t.o capture_.t.o \
   escapeMoves.t.o promote_.t.o kingWalk.t.o dropAroundKing8.t.o \
   openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o \
@@ -103,11 +103,11 @@ CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	oracleAdjust.t.o \
 	analyzer/proofTreeDepth.t.o 
-NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o \
+NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
-	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o alphaBetaTestEvalPlayer.t.o
+	gameState.t.o mtdfPlayer.t.o alphaBetaPlayer.t.o
 CATEGORY_OBJS = kingEscape.t.o check.t.o fWMoveGen.t.o \
 	standardMoveGenerator.t.o defense.t.o capture.t.o \
 	bigram.t.o pawn.t.o gold.t.o majorPiece.t.o knight.t.o \

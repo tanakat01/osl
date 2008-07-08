@@ -2,6 +2,7 @@
 #define _COMPACT_BOARD_H
 #include "osl/state/simpleState.h"
 #include "osl/stl/vector.h"
+#include <string>
 
 namespace osl
 {
@@ -46,13 +47,16 @@ namespace osl
     public:
       CompactBoard() {}
       explicit CompactBoard(const SimpleState& state);
-      SimpleState getState();
+      SimpleState getState() const;
       friend std::ostream& operator<<(std::ostream& os, const CompactBoard& c);
       friend std::istream& operator>>(std::istream& os, CompactBoard& c);
     private:
       osl::vector<OPiece> pieces;
       Player turn;
     };
+
+    std::string toBase64(const CompactBoard& c);
+    CompactBoard fromBase64(const std::string& str);
   }
 }
 

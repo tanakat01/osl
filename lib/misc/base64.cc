@@ -17,6 +17,7 @@ base64Encode(boost::dynamic_bitset<> src)
     }
   }
   assert(src.size()%6 == 0);
+  assert(src.size()/6 > 0);
 
   std::vector<char> dst(src.size()/6, 0);
   const boost::dynamic_bitset<> mask(src.size(), 63ul);
@@ -24,7 +25,7 @@ base64Encode(boost::dynamic_bitset<> src)
   {
     const unsigned long c = ((src >> i*6) & mask).to_ulong();
     assert (c <= 63);
-    if (/*0 <= c ||*/ c <= 25)   // A..Z
+    if (/*0 <= c &&*/ c <= 25)   // A..Z
       dst[dst.size()-1-i] = static_cast<char>(c+65);
     else if (26 <= c && c <= 51) // a..z 
       dst[dst.size()-1-i] = static_cast<char>(c+97-26);
@@ -69,6 +70,7 @@ base64Decode(std::string src)
   }
 
   const size_t dst_size = src.size()*6;
+  const size_t redundant = dst_size%8;
   boost::dynamic_bitset<> dst(dst_size, 0ul);
   for (std::string::const_iterator c=src.begin();
        c != src.end(); ++c)
@@ -93,7 +95,11 @@ base64Decode(std::string src)
     const boost::dynamic_bitset<> mask(dst_size, tmp);
     dst = (dst << 6) | mask;
   }
-
+  if (redundant > 0)
+  {
+    dst >>= redundant;
+    dst.resize(dst.size()-redundant);
+  }
   return dst;
 }
 // ;;; Local Variables:
