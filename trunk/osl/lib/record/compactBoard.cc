@@ -2,6 +2,9 @@
 #include <algorithm>
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
+#include "osl/misc/base64.h"
+#include <boost/dynamic_bitset.hpp>
+#include <sstream>
 
 namespace osl
 {
@@ -55,7 +58,7 @@ namespace osl
     }
 
     SimpleState
-    CompactBoard::getState()
+    CompactBoard::getState() const
     {
       assert(pieces.size() == 40);
 
@@ -94,6 +97,50 @@ namespace osl
       }
       c.turn = static_cast<Player>(readInt(is));
       return is;
+    }
+
+    std::string toBase64(const CompactBoard& c)
+    {
+      const static size_t ninteger = 41;
+      const static size_t integer_size = 32;
+      const static size_t size = ninteger*integer_size;
+
+      std::stringstream ss;
+      ss << c;
+
+      ss.clear();
+      ss.seekg(0, std::ios::beg);
+
+      boost::dynamic_bitset<> bits(size);
+
+      for (size_t i = 0; i < ninteger; ++i)
+      {
+        const int tmp = readInt(ss);
+        const boost::dynamic_bitset<> mask(size, static_cast<unsigned long>(tmp));
+        bits = (bits << integer_size) | mask;
+      }
+
+      return misc::base64Encode(bits);
+    }
+
+    CompactBoard fromBase64(const std::string& str)
+    {
+      const boost::dynamic_bitset<> bits = misc::base64Decode(str);
+      std::stringstream ss;
+      assert(bits.size()%32 == 0);
+      const boost::dynamic_bitset<> mask(bits.size(), 4294967295ul);
+      for (size_t i=0; i<bits.size()/32; ++i)
+      {
+        const unsigned long tmp = ((bits >> ((bits.size()/32-1-i)*32)) & mask).to_ulong();
+        writeInt(ss, static_cast<int>(tmp));
+      }
+      
+      ss.clear();
+      ss.seekg(0, std::ios::beg);
+
+      CompactBoard cb;
+      ss >> cb;
+      return cb;
     }
   }
 }
