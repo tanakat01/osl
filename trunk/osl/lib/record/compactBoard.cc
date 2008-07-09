@@ -46,6 +46,19 @@ namespace osl
       }
     };
 
+    int position2Bits(const Position& pos)
+    {
+      return pos.isPieceStand() ? 0 : pos.x() << 4 | pos.y(); // 8 bits
+    }
+
+    Position bits2Position(const int bit_position)
+    {
+      if ((bit_position & 0xff) == 0)
+        return Position::STAND();
+      else
+        return Position((bit_position >> 4) & 0xf, bit_position & 0xf);
+    }
+
     CompactBoard::CompactBoard(const SimpleState& state)
     {
       pieces.reserve(40);
