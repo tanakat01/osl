@@ -8,13 +8,18 @@ namespace osl
 {
   namespace record
   {
+    /// Converts a position to an integer (bits)
+    int position2Bits(const Position& pos);
+    /// Converts an integer (bits) to Position
+    Position bits2Position(const int bit_position);
+
     class OPiece
     {
     public:
       OPiece(Piece p)
       {
 	const Position pos = p.position();
-	const int bitPos = pos.isPieceStand() ? 0 : pos.x() << 4 | pos.y();
+	const int bitPos = position2Bits(pos);
 	value = (static_cast<int>(p.owner()) << 20 |
 		 static_cast<int>(p.ptype()) << 16 | bitPos);
       }
@@ -24,10 +29,7 @@ namespace osl
       }
       Position getPosition() const
       {
-	if ((value & 0xff) == 0)
-	  return Position::STAND();
-	else
-	  return Position((value >> 4) & 0xf, value & 0xf);
+        return bits2Position(value);
       }
       Ptype getPtype() const
       {
@@ -61,3 +63,8 @@ namespace osl
 }
 
 #endif // _COMPACT_BOARD_H
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
