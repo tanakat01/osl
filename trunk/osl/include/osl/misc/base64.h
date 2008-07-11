@@ -11,8 +11,6 @@ namespace osl
     // http://en.wikipedia.org/wiki/Base64
     // http://ja.wikipedia.org/wiki/Base64
     std::string base64Encode(boost::dynamic_bitset<> src);
-
-    boost::dynamic_bitset<> base64Decode(std::string src);
   } // namespace misc
 
 } // namespace CQ
