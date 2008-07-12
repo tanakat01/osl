@@ -1,4 +1,5 @@
 #include "osl/eval/experimental/pieceEval.h"
+#include "osl/eval/pieceEval.h"
 
 osl::misc::CArray<int, osl::PTYPEO_SIZE> osl::eval::experimental::PieceEval::table;
 
@@ -12,6 +13,8 @@ PieceEval::setUp(const Weights &weights)
     table[i - PTYPEO_MIN] = weights.value(i);
     table[i] = -weights.value(i);
   }
+  table[newPtypeO(BLACK,KING)-PTYPEO_MIN] = osl::eval::Ptype_Eval_Table.value(KING);
+  table[newPtypeO(WHITE,KING)-PTYPEO_MIN] = -osl::eval::Ptype_Eval_Table.value(KING);
 }
 
 int osl::eval::experimental::
