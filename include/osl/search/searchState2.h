@@ -79,12 +79,12 @@ namespace osl
     };
 #define search_assert(x) assert(((x) || (SearchState2Core::abort())))
 #define search_assert2(x, m) assert(((x) || (SearchState2Core::abort(m))))
-    class AlphaBeta2Parallel;
+    class AlphaBeta2ParallelCommon;
     /**
      */
     class SearchState2Core
     {
-      friend class AlphaBeta2Parallel;
+      friend class AlphaBeta2ParallelCommon;
     public:
       enum { MaxDepth = 64 };
       typedef DualCheckmateSearcher<> checkmate_t;

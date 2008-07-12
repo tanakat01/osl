@@ -12,10 +12,10 @@
 // #define OSL_BUSY_WAIT
 
 /* ------------------------------------------------------------------------- */
-struct osl::search::AlphaBeta2Parallel::LivingThreadLock
+struct osl::search::AlphaBeta2ParallelCommon::LivingThreadLock
 {
-  AlphaBeta2Parallel *shared;
-  LivingThreadLock(AlphaBeta2Parallel *s) : shared(s)
+  AlphaBeta2ParallelCommon *shared;
+  LivingThreadLock(AlphaBeta2ParallelCommon *s) : shared(s)
   {
     boost::mutex::scoped_lock lk(shared->living_threads_lock);
     shared->living_threads += 1;
@@ -30,12 +30,14 @@ struct osl::search::AlphaBeta2Parallel::LivingThreadLock
 };
 
 /* ------------------------------------------------------------------------- */
-osl::search::AlphaBeta2Parallel::
+template <class EvalT>
+osl::search::AlphaBeta2Parallel<EvalT>::
 Worker::Worker(int tid, AlphaBeta2Parallel *s) : shared(s), thread_id(tid)
 {
 }
 
-void osl::search::AlphaBeta2Parallel::
+template <class EvalT>
+void osl::search::AlphaBeta2Parallel<EvalT>::
 Worker::operator()()
 {
 #if DEBUG_SMP > 1
@@ -60,39 +62,29 @@ Worker::operator()()
 
 static osl::misc::AtomicCounter parallel_counter;
 
-osl::search::AlphaBeta2Parallel::
-AlphaBeta2Parallel(AlphaBeta2Tree *m) 
+osl::search::AlphaBeta2ParallelCommon::
+AlphaBeta2ParallelCommon() 
   : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
     living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(5),
-    split_min_limit(400), master(m), my_id(parallel_counter.valueAndinc()), started(false)
+    split_min_limit(400), my_id(parallel_counter.valueAndinc()), started(false)
 {
-#if DEBUG_SMP > 0
-  std::cerr << "=> AlphaBeta2Parallel " << max_threads << " threads ";
-# if DEBUG_SMP > 1
-  std::cerr << " id " << my_id;
-# endif
-  std::cerr << "\n";
-#endif
   job.fill(0);
   info[0].thread_id = 0;
   info[0].used = true;
   info[0].parent = -1;
-  tree.fill(0);
-  tree[0] = master;
   waiting.fill(0);
   
   threads.fill(0);
   checkmate.fill(0);
-  checkmate[0] = master->checkmate_searcher;
   for (int i=1; i<max_threads; ++i) {
     threads[i] = 0;
     checkmate[i] = 0;
   }
 }
 
-osl::search::AlphaBeta2Parallel::
-~AlphaBeta2Parallel() 
+osl::search::AlphaBeta2ParallelCommon::
+~AlphaBeta2ParallelCommon() 
 {
   waitAll();
   for (int i=1; i<max_threads; ++i) {
@@ -108,7 +100,73 @@ osl::search::AlphaBeta2Parallel::
 #endif
 }
 
-void osl::search::AlphaBeta2Parallel::
+void osl::search::
+AlphaBeta2ParallelCommon::waitAll() {
+#ifndef OSL_BUSY_WAIT
+  {
+  boost::mutex::scoped_lock lk(lock_smp);
+#endif      
+  quit = true;
+  started = false;
+#ifndef OSL_BUSY_WAIT
+  condition_smp.notify_all();
+  }
+#endif
+  boost::mutex::scoped_lock lk(living_threads_lock);
+  while (living_threads != (quit ? 0 : smp_idle)) {
+    living_threads_condition.wait(lk);
+  }
+  for (int i=1; i<max_threads; ++i) {
+    delete threads[i];
+    threads[i] = 0;
+  }  
+}
+
+bool osl::search::AlphaBeta2ParallelCommon::isDescendant(int elder, int younger)
+{
+#ifndef ONLY_HELP_DESCENDANT
+  return true;
+#else
+  ++descendant_test;
+  if (elder < 0)
+    return true;
+  while (younger >= 0) {
+    if (elder == younger)
+      return true;
+    younger = info[younger].parent;
+  } 
+  ++descendant_reject;
+  return false;
+#endif
+}
+
+/* ------------------------------------------------------------------------- */
+
+template <class EvalT>
+osl::search::AlphaBeta2Parallel<EvalT>::
+AlphaBeta2Parallel(AlphaBeta2Tree<EvalT> *m) 
+  : AlphaBeta2ParallelCommon(), master(m)
+{
+#if DEBUG_SMP > 0
+  std::cerr << "=> AlphaBeta2Parallel " << max_threads << " threads ";
+# if DEBUG_SMP > 1
+  std::cerr << " id " << my_id;
+# endif
+  std::cerr << "\n";
+#endif
+  tree.fill(0);
+  tree[0] = master;
+  checkmate[0] = checkmateSearcher(*master);
+}
+
+template <class EvalT>
+osl::search::AlphaBeta2Parallel<EvalT>::
+~AlphaBeta2Parallel() 
+{
+}
+
+template <class EvalT>
+void osl::search::AlphaBeta2Parallel<EvalT>::
 threadStart()
 {
   if (started)
@@ -135,7 +193,8 @@ threadStart()
   }
 }
 
-void osl::search::AlphaBeta2Parallel::
+template <class EvalT>
+void osl::search::AlphaBeta2Parallel<EvalT>::
 search(int tree_id)
 {
   TreeInfo *info = &this->info[tree_id];
@@ -146,8 +205,9 @@ search(int tree_id)
     tree[tree_id]->examineMovesOther(tree_id);
 }
 
+template <class EvalT>
 int osl::search::
-AlphaBeta2Parallel::treeId(AlphaBeta2Tree *t) 
+AlphaBeta2Parallel<EvalT>::treeId(AlphaBeta2Tree<EvalT> *t) 
 {
   if (t == master)
     return 0;
@@ -158,7 +218,8 @@ AlphaBeta2Parallel::treeId(AlphaBeta2Tree *t)
   abort();
 }
 
-void osl::search::AlphaBeta2Parallel::
+template <class EvalT>
+void osl::search::AlphaBeta2Parallel<EvalT>::
 threadWait(int thread_id, int waiting)
 {
 #if DEBUG_SMP > 2
@@ -270,26 +331,9 @@ threadWait(int thread_id, int waiting)
   }
 }
 
-bool osl::search::AlphaBeta2Parallel::isDescendant(int elder, int younger)
-{
-#ifndef ONLY_HELP_DESCENDANT
-  return true;
-#else
-  ++descendant_test;
-  if (elder < 0)
-    return true;
-  while (younger >= 0) {
-    if (elder == younger)
-      return true;
-    younger = info[younger].parent;
-  } 
-  ++descendant_reject;
-  return false;
-#endif
-}
-
-bool osl::search::AlphaBeta2Parallel::
-split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
+template <class EvalT>
+bool osl::search::AlphaBeta2Parallel<EvalT>::
+split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id)
 {
   TreeInfo *pinfo = &info[tree_id];
 #if DEBUG_SMP > 2
@@ -371,11 +415,12 @@ split(AlphaBeta2Tree *tree, int tree_id, int thread_id)
   return true;
 }
 
+template <class EvalT>
 void osl::search::
-AlphaBeta2Parallel::stopThread(int tree_id)
+AlphaBeta2Parallel<EvalT>::stopThread(int tree_id)
 {
   TreeInfo *info = &this->info[tree_id];
-  AlphaBeta2Tree *tree = this->tree[tree_id];
+  AlphaBeta2Tree<EvalT> *tree = this->tree[tree_id];
   LightMutex::scoped_lock lk(info->lock);
   tree->stop = true;
   for (int tid = 0; tid<max_threads; tid++)
@@ -383,11 +428,12 @@ AlphaBeta2Parallel::stopThread(int tree_id)
       stopThread(info->siblings[tid]);
 }
 
+template <class EvalT>
 void osl::search::
-AlphaBeta2Parallel::copyToParent(int parent, int child) 
+AlphaBeta2Parallel<EvalT>::copyToParent(int parent, int child) 
 {
   TreeInfo *c = &info[child];
-  AlphaBeta2Tree *cc = tree[child], *pp = tree[parent];
+  AlphaBeta2Tree<EvalT> *cc = tree[child], *pp = tree[parent];
   c->used = 0;    
   pp->node_count += cc->nodeCount();
   pp->mpn.merge(cc->mpn);
@@ -398,8 +444,9 @@ AlphaBeta2Parallel::copyToParent(int parent, int child)
   pp->ext_limit.merge(cc->ext_limit);
 }
 
+template <class EvalT>
 int osl::search::
-AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
+AlphaBeta2Parallel<EvalT>::copyToChild(int parent, int thread_id)
 {  
   static int warnings = 0;  
   int first = thread_id * MaxBlocksPerCpu + 1;  
@@ -431,7 +478,7 @@ AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
   try 
   {
     assert(tree[cid] == 0);
-    tree[cid] = new AlphaBeta2Tree(*tree[parent], this);
+    tree[cid] = new AlphaBeta2Tree<EvalT>(*tree[parent], this);
   }
   catch (std::bad_alloc&)
   {
@@ -445,30 +492,9 @@ AlphaBeta2Parallel::copyToChild(int parent, int thread_id)
   return cid;
 }
 
-void osl::search::
-AlphaBeta2Parallel::waitAll() {
-#ifndef OSL_BUSY_WAIT
-  {
-  boost::mutex::scoped_lock lk(lock_smp);
-#endif      
-  quit = true;
-  started = false;
-#ifndef OSL_BUSY_WAIT
-  condition_smp.notify_all();
-  }
-#endif
-  boost::mutex::scoped_lock lk(living_threads_lock);
-  while (living_threads != (quit ? 0 : smp_idle)) {
-    living_threads_condition.wait(lk);
-  }
-  for (int i=1; i<max_threads; ++i) {
-    delete threads[i];
-    threads[i] = 0;
-  }  
-}
-
+template <class EvalT>
 const std::pair<osl::MoveLogProb,size_t> osl::search::
-AlphaBeta2Parallel::nextMove(int tree_id)
+AlphaBeta2Parallel<EvalT>::nextMove(int tree_id)
 {
   int parent = info[tree_id].parent;
   TreeInfo *info = &this->info[parent];
@@ -484,7 +510,9 @@ AlphaBeta2Parallel::nextMove(int tree_id)
     return std::make_pair(MoveLogProb(), old_index);
   }
   else {
-    MoveLogProb m = (info->turn == BLACK) ? tree[parent]->nextMove<BLACK>() : tree[parent]->nextMove<WHITE>();
+    MoveLogProb m = (info->turn == BLACK) 
+      ? tree[parent]->template nextMove<BLACK>() 
+      : tree[parent]->template nextMove<WHITE>();
     if (m.validMove()) {
       assert(m.getMove().player() == info->turn);
       ++(info->move_index);
@@ -493,8 +521,9 @@ AlphaBeta2Parallel::nextMove(int tree_id)
   }
 }
 
+template <class EvalT>
 size_t osl::search::
-AlphaBeta2Parallel::checkmateCount() const
+AlphaBeta2Parallel<EvalT>::checkmateCount() const
 {
   size_t result = master->checkmateSearcher().totalNodeCount();
   for (int i=1; i<max_threads; ++i)
@@ -502,8 +531,9 @@ AlphaBeta2Parallel::checkmateCount() const
   return result;
 }
 
+template <class EvalT>
 size_t osl::search::
-AlphaBeta2Parallel::mainCheckmateCount() const
+AlphaBeta2Parallel<EvalT>::mainCheckmateCount() const
 {
   size_t result = master->checkmateSearcher().mainNodeCount();
   for (int i=1; i<max_threads; ++i)
@@ -513,9 +543,10 @@ AlphaBeta2Parallel::mainCheckmateCount() const
 
 /* ------------------------------------------------------------------------- */
 
+template <class EvalT>
 template <osl::Player P>
 void osl::search::
-AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
+AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
 {
   if (stop) {
     std::cerr << "root tree stop\n";
@@ -523,7 +554,7 @@ AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
   }
   
   Window w;
-  AlphaBeta2Parallel::TreeInfo *parent = shared->parent(tree_id);
+  AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   {
     LightMutex::scoped_lock lk(parent->lock);
     w = parent->window;
@@ -562,13 +593,14 @@ AlphaBeta2Tree::testMoveRoot(int tree_id, const MoveLogProb& m)
       shared->tree[shared->parentID(tree_id)]->pv[0] = pv[0];
     }
   }  
-  if (show_pv && table->isVerbose()) {
+  if (show_pv && this->table->isVerbose()) {
     showPV(std::cerr, result, m.getMove());
   }
 }
 
+template <class EvalT>
 template <osl::Player P>
-void osl::search::AlphaBeta2Tree::
+void osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
 		    MoveLogProb& best_move, int& best_value)
 {
@@ -580,7 +612,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     history().dump();
   }
 #endif
-  AlphaBeta2Parallel::TreeInfo *info = &shared->info[id];
+  AlphaBeta2ParallelCommon::TreeInfo *info = &shared->info[id];
   info->window = window;
   info->is_root = true;
   info->in_pv = false;
@@ -591,7 +623,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   info->best_move = best_move;
   if (! shared->split(this, id, info->thread_id)) {
     shared->cancelled_splits.inc();
-    throw SplitFailed();
+    throw AlphaBeta2ParallelCommon::SplitFailed();
   }
   testStop();
   LightMutex::scoped_lock lk(info->lock);
@@ -599,10 +631,11 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   best_move = info->best_move;
 }
 
-void osl::search::AlphaBeta2Tree::
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesRootPar(int tree_id)
 {
-  AlphaBeta2Parallel::TreeInfo *info = &shared->info[tree_id];
+  AlphaBeta2ParallelCommon::TreeInfo *info = &shared->info[tree_id];
   const Player my_turn = info->turn;
   for (MoveLogProb m = shared->nextMove(tree_id).first; 
        m.validMove() && ! stopping();
@@ -643,16 +676,17 @@ examineMovesRootPar(int tree_id)
   // cut or no more moves to search
 }
 
+template <class EvalT>
 template <osl::Player P>
 bool osl::search::
-AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
+AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
 			      bool in_pv)
 {
   if (stopping())
     return false;
 
   Window w;
-  AlphaBeta2Parallel::TreeInfo *parent = shared->parent(tree_id);
+  AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   {
     LightMutex::scoped_lock lk(parent->lock);
     w = parent->window;
@@ -702,8 +736,9 @@ AlphaBeta2Tree::testMoveOther(int tree_id, const MoveLogProb& m, size_t index,
   return false;
 }
 
+template <class EvalT>
 template <osl::Player P>
-bool osl::search::AlphaBeta2Tree::
+bool osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value, 
 		  int& tried_moves, int& alpha_update, int& last_alpha_update)
 {
@@ -719,7 +754,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     history().dump();
   }
 #endif
-  AlphaBeta2Parallel::TreeInfo *info = &shared->info[id];
+  AlphaBeta2ParallelCommon::TreeInfo *info = &shared->info[id];
   info->window = w;
   info->is_root = false;
   info->in_pv = (! w.null()) && (! best_move.validMove());
@@ -738,7 +773,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     }
 #endif
     shared->cancelled_splits.inc();
-    throw SplitFailed();
+    throw AlphaBeta2ParallelCommon::SplitFailed();
   }
   testStop();
   LightMutex::scoped_lock lk(info->lock);
@@ -757,11 +792,12 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   return EvalTraits<P>::betterThan(best_value, w.beta(P));
 }
 
-void osl::search::AlphaBeta2Tree::
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
 examineMovesOther(int tree_id)
 {
   bool cut = false;
-  AlphaBeta2Parallel::TreeInfo *parent = shared->parent(tree_id);
+  AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   for (std::pair<MoveLogProb,size_t> m = shared->nextMove(tree_id); m.first.validMove() && !stopping(); 
        m = shared->nextMove(tree_id)) {
     bool in_pv = parent->in_pv;
@@ -816,15 +852,28 @@ namespace osl
 {
   namespace search
   {
+    template class AlphaBeta2Parallel<eval::ProgressEval>;
+    template class AlphaBeta2Parallel<eval::experimental::TestEval>;
+
     template 
-    bool AlphaBeta2Tree::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
+    bool AlphaBeta2Tree<eval::ProgressEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
     template 
-    bool AlphaBeta2Tree::examineMovesOther<WHITE>(Window&, MoveLogProb&, int&, int&, int&, int&);
+    bool AlphaBeta2Tree<eval::ProgressEval>::examineMovesOther<WHITE>(Window&, MoveLogProb&, int&, int&, int&, int&);
 
     template
-    void AlphaBeta2Tree::examineMovesRootPar<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRootPar<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
-    void AlphaBeta2Tree::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+
+    template 
+    bool AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
+    template 
+    bool AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesOther<WHITE>(Window&, MoveLogProb&, int&, int&, int&, int&);
+
+    template
+    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRootPar<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    template
+    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 

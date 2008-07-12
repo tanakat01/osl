@@ -21,14 +21,14 @@ namespace osl
   namespace search
   {
     // block_id: -1 illegal, 0 not used (master tree), 1- parallel search
-    struct AlphaBeta2Parallel : boost::noncopyable
+    struct AlphaBeta2ParallelCommon : boost::noncopyable
     {
       struct TreeInfoCommon
       {
 	int thread_id;
 	volatile int nprocs;
 	MoveLogProb best_move;
-	AlphaBeta2::Window window;
+	AlphaBeta2Window window;
 	int value;
 	size_t nodes_searched;
 	bool is_root, in_pv;
@@ -57,21 +57,13 @@ namespace osl
 	  search_value = 0;  
 	}
       };
-      struct Worker
-      {
-	AlphaBeta2Parallel *shared;
-	int thread_id;
-	Worker(int tid, AlphaBeta2Parallel *shared);
-	void operator()();
-      };
       struct LivingThreadLock;
-
       typedef SearchState2::checkmate_t checkmate_t;
       static const int MaxBlocksPerCpu = 32;
       static const int MaxBlocks = OslConfig::MaxThreads*MaxBlocksPerCpu+1;
       CArray<volatile int, OslConfig::MaxThreads> job;
       CArray<checkmate_t*, OslConfig::MaxThreads> checkmate;
-      CArray<AlphaBeta2Tree*,MaxBlocks> tree;
+
       CArray<TreeInfo,MaxBlocks> info;
       /** job the thread waiting for, maybe obsolete */
       CArray<volatile int,OslConfig::MaxThreads> waiting;
@@ -90,38 +82,58 @@ namespace osl
 
       int max_threads, max_thread_group;
       int split_min_limit;
-      AlphaBeta2Tree *master;
+
       int my_id;
       AtomicCounter parallel_abort;
       AtomicCounter cancelled_splits;
       bool started;
 
-      explicit AlphaBeta2Parallel(AlphaBeta2Tree *master);
+      AlphaBeta2ParallelCommon();
+      ~AlphaBeta2ParallelCommon();
+      static checkmate_t*& checkmateSearcher(SearchState2& state) { return state.checkmate_searcher; }
+
+      void waitAll();
+      bool isDescendant(int elder, int younger);
+
+      struct SplitFailed {};
+    };
+    template <class EvalT>
+    struct AlphaBeta2Parallel : public AlphaBeta2ParallelCommon
+    {
+      struct Worker
+      {
+	AlphaBeta2Parallel *shared;
+	int thread_id;
+	Worker(int tid, AlphaBeta2Parallel *shared);
+	void operator()();
+      };
+
+      typedef AlphaBeta2Tree<EvalT> tree_t;
+      CArray<tree_t*,MaxBlocks> tree;
+      tree_t *master;
+
+      explicit AlphaBeta2Parallel(tree_t *master);
       ~AlphaBeta2Parallel();
       void threadStart();
 
       void testStop();
-      void waitAll();
 
       void search(int tree_id);
       void threadWait(int thread_id, int waiting);
       /** @return true if search finished after successful split, false if split failed */
-      bool split(AlphaBeta2Tree *tree, int tree_id, int thread_id);
+      bool split(tree_t *tree, int tree_id, int thread_id);
       void stopThread(int tree_id);
       void copyToParent(int parent, int child);
       /** @return 0 failed, block_id otherwise */
       int copyToChild(int parent, int thread_id);
 
-      int treeId(AlphaBeta2Tree *tree);
+      int treeId(tree_t *tree);
       int parentID(int tree_id) { return info[tree_id].parent; }
       TreeInfo* parent(int tree_id) { return &info[parentID(tree_id)]; }
       const std::pair<MoveLogProb,size_t> nextMove(int tree_id);
       size_t checkmateCount() const;
       size_t mainCheckmateCount() const;
-
-      bool isDescendant(int elder, int younger);
     };
-    struct SplitFailed {};
   }
 }
 
