@@ -31,6 +31,40 @@ namespace osl
     class SimpleHashTable;
     class MoveGenerator;
 
+    class AlphaBeta2Window
+    {
+      CArray<int,2> values;
+    public:
+      explicit AlphaBeta2Window(int a=0) { values.fill(a); }
+      AlphaBeta2Window(int a, int b) 
+      {
+	values[0] = a;
+	values[1] = b;
+      }
+      AlphaBeta2Window(Player P, int a=0, int b=0) 
+      {
+	alpha(P) = a;
+	beta(P) = b;
+      }
+      int& alpha(Player P) { 
+	return values[playerToIndex(P)]; 
+      }
+      int& beta(Player P) { 
+	return values[playerToIndex(alt(P))]; 
+      }
+
+      int alpha(Player P) const { 
+	return values[playerToIndex(P)]; 
+      }
+      int beta(Player P) const { 
+	return values[playerToIndex(alt(P))]; 
+      }
+      bool isConsistent() const { 
+	return eval::notLessThan(BLACK, beta(BLACK), alpha(BLACK));
+      }
+      bool null() const { return values[0] == values[1]; }
+    };
+
     /**
      * AlphaBeta2Tree のデータメンバーでdefault copy constructor でcopy可能なもの。
      */
@@ -58,6 +92,7 @@ namespace osl
       }
     };
 
+    template <class EvalT> class AlphaBeta2Parallel;
     /**
      * "tree" of AlphaBeta2, copied by split
      */
@@ -76,13 +111,13 @@ namespace osl
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
       stat::Average ext, ext_limit;
-      boost::shared_ptr<AlphaBeta2Parallel> shared;
+      boost::shared_ptr<AlphaBeta2Parallel<EvalT> > shared;
     protected:
       static CArray<int, SearchState2Core::MaxDepth> depth_node_count;
       AlphaBeta2Tree(const HashEffectState& s, checkmate_t& checker,
 		     SimpleHashTable *t, CountRecorder&);
       // share parallel data for split
-      AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *);
+      AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel<EvalT> *);
       ~AlphaBeta2Tree();
 
     private:
@@ -112,40 +147,7 @@ namespace osl
 	  throwStop();
       }
     public:
-      class Window
-      {
-	CArray<int,2> values;
-      public:
-	explicit Window(int a=0) { values.fill(a); }
-	Window(int a, int b) 
-	{
-	  values[0] = a;
-	  values[1] = b;
-	}
-	Window(Player P, int a=0, int b=0) 
-	{
-	  alpha(P) = a;
-	  beta(P) = b;
-	}
-	int& alpha(Player P) { 
-	  return values[playerToIndex(P)]; 
-	}
-	int& beta(Player P) { 
-	  return values[playerToIndex(alt(P))]; 
-	}
-
-	int alpha(Player P) const { 
-	  return values[playerToIndex(P)]; 
-	}
-	int beta(Player P) const { 
-	  return values[playerToIndex(alt(P))]; 
-	}
-	bool isConsistent() const { 
-	  return eval::notLessThan(BLACK, beta(BLACK), alpha(BLACK));
-	}
-	bool null() const { return values[0] == values[1]; }
-      };
-
+      typedef AlphaBeta2Window Window;
       size_t nodeCount() const { return node_count; }
       void showPV(std::ostream&, int, Move) const;
 

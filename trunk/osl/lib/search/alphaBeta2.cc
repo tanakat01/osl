@@ -54,7 +54,7 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
 #ifdef OSL_SMP
   try 
   {
-    shared.reset(new AlphaBeta2Parallel(this));
+    shared.reset(new AlphaBeta2Parallel<EvalT>(this));
   }
   catch (std::bad_alloc&)
   {
@@ -65,7 +65,7 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
 
 template <class EvalT>
 osl::search::AlphaBeta2Tree<EvalT>::
-AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel *)
+AlphaBeta2Tree(const AlphaBeta2Tree<EvalT>& src, AlphaBeta2Parallel<EvalT> *)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), HasTimer(src), AlphaBeta2Common<EvalT>(src), 
     node_count(0), shared(src.shared), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
@@ -724,7 +724,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 				 alpha_update, last_alpha_update)) {
 	  assert(best_move.validMove());
 	  assert(best_move.getMove().player() == P);
-	  if (move_type[this->curDepth()] >= ALL)
+	  if (this->move_type[this->curDepth()] >= common_t::ALL)
 	    setKillerMove(best_move.getMove());
 	  mpn_cut.add(tried_moves);    
 	  goto register_table;
@@ -732,7 +732,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	goto all_moves_done;
       }
     }
-    catch(SplitFailed&) {
+    catch(AlphaBeta2ParallelCommon::SplitFailed&) {
       already_split = false;
       // fall through
     }
@@ -1158,7 +1158,7 @@ void osl::search::AlphaBeta2Tree<EvalT>::updateCheckmateCount()
 {
 #ifdef OSL_SMP
   if (shared) {
-    recorder.setCheckmateCount(shared->checkmateCount());
+    this->recorder.setCheckmateCount(shared->checkmateCount());
     return;
   }
 #endif
@@ -1319,7 +1319,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       try {
 	examineMovesRootPar<P>(moves, i, window, best_move, best_value);
 	break;
-      } catch (SplitFailed&) {
+      } catch (AlphaBeta2ParallelCommon::SplitFailed&) {
       }
     }
 #endif
@@ -1388,10 +1388,10 @@ computeBestMoveIteratively(int limit, const int step,
 
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-  if (shared) {
-    shared->parallel_splits = 0;
-    shared->cancelled_splits.setValue(0);
-    shared->parallel_abort.setValue(0);
+  if (this->shared) {
+    this->shared->parallel_splits = 0;
+    this->shared->cancelled_splits.setValue(0);
+    this->shared->parallel_abort.setValue(0);
   }
 #  endif
 #endif
@@ -1443,9 +1443,9 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " ext_limit " << this->ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-	if (shared) {
-	  std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
-		    << " abort " << shared->parallel_abort.value();
+	if (this->shared) {
+	  std::cerr << " split " << this->shared->parallel_splits << " cancel " << this->shared->cancelled_splits.value() 
+		    << " abort " << this->shared->parallel_abort.value();
 	}
 #  endif
 #endif
@@ -1468,7 +1468,7 @@ computeBestMoveIteratively(int limit, const int step,
       }
 #ifdef OSL_SMP
       const size_t main_checkmate_count
-	= shared ? shared->mainCheckmateCount() : this->checkmateSearcher().mainNodeCount();
+	= this->shared ? this->shared->mainCheckmateCount() : this->checkmateSearcher().mainNodeCount();
 #else
       const size_t main_checkmate_count = this->checkmateSearcher().mainNodeCount();
 #endif
@@ -1547,9 +1547,9 @@ finish:
 	      << " ext_limit " << this->ext_limit.getAverage();
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
-    if (shared) {
-      std::cerr << " split " << shared->parallel_splits << " cancel " << shared->cancelled_splits.value() 
-		<< " abort " << shared->parallel_abort.value();
+    if (this->shared) {
+      std::cerr << " split " << this->shared->parallel_splits << " cancel " << this->shared->cancelled_splits.value() 
+		<< " abort " << this->shared->parallel_abort.value();
     }
 #  endif
 #endif
@@ -1571,8 +1571,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   this->node_type[this->curDepth()] = base_t::PvNode;
 
 #ifdef OSL_SMP
-  if (shared)
-    shared->threadStart();
+  if (this->shared)
+    this->shared->threadStart();
 #endif
   // まずテーブルを牽く
   SimpleHashRecord *record_in_table
@@ -1755,8 +1755,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     else {
 #ifdef OSL_SMP
-      if (shared)
-	shared->waitAll();
+      if (this->shared)
+	this->shared->waitAll();
 #endif      
       throw;
     }
@@ -1766,8 +1766,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
 			best_value);
 #ifdef OSL_SMP
-  if (shared)
-    shared->waitAll();
+  if (this->shared)
+    this->shared->waitAll();
 #endif      
   return best_value;
 }
