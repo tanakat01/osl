@@ -24,6 +24,19 @@ namespace osl
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
       void parse(const std::string& line, state::SimpleState&);
+
+      /** 
+       * URIやFile systemとして使えるように、文字をescape. 
+       * これはGPSによる拡張であり、standardではない.
+       * @str str自体が修正される
+       */
+      void escape(std::string& str);
+      /** 
+       * escapeされた文字を元に戻す.
+       * これはGPSによる拡張であり、standardではない.
+       * @str str自体が修正される
+       */
+      void unescape(std::string& str);
     }
   } // record
 } // osl

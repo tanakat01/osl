@@ -11,11 +11,13 @@ class UsiTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(UsiTest);
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testParseBoard);
+  CPPUNIT_TEST(testParseBoard2);
   CPPUNIT_TEST(testParse);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testMove();
   void testParseBoard();
+  void testParseBoard2();
   void testParse();
 };
 
@@ -45,6 +47,15 @@ void UsiTest::testParseBoard()
   SimpleState state2;
   usi::parseBoard(hirate, state2);
   CPPUNIT_ASSERT_EQUAL(state, state2);
+}
+
+void UsiTest::testParseBoard2()
+{
+  SimpleState state(HIRATE);
+  const std::string hirate = "8l/1l+R2P3/p2pBG1pp/kps1p4/Nn1P2G2/P1P1P2PP/1PS6/1KSG3+r1/LN2+p3L";
+
+  SimpleState state2;
+  CPPUNIT_ASSERT_NO_THROW(usi::parseBoard(hirate, state2));
 }
 
 void UsiTest::testParse()

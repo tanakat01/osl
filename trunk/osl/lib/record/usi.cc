@@ -4,6 +4,7 @@
 #include "osl/record/psn.h"
 #include "osl/state/simpleState.h"
 #include "osl/apply_move/applyMove.h"
+#include "boost/algorithm/string/replace.hpp"
 #include <iostream>
 #include <sstream>
 #include <cctype>
@@ -38,6 +39,16 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
       const PtypeO ptypeo = charToPtypeO(c);
       state.setPiece(getOwner(ptypeo), Position(x,y), getPtype(ptypeo));
       --x;
+    } else if (c == '+') {
+      assert(i+1<word.size());
+      const char next = word[i+1];
+      assert(isalpha(next));
+      const PtypeO ptypeo = charToPtypeO(next);
+      assert(canPromote(ptypeo));
+      const PtypeO promoted = promote(ptypeo);
+      state.setPiece(getOwner(promoted), Position(x,y), getPtype(promoted));
+      --x;
+      ++i;
     } else if (c == '/') {
       assert(x == 0);
       x = 9;
@@ -94,6 +105,22 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state)
     ApplyMoveOfTurn::doMove(state, m);
   }
 } 
+
+void osl::record::usi::
+escape(std::string& str)
+{
+  boost::algorithm::replace_all(str, "/", "_");
+  boost::algorithm::replace_all(str, "+", "@");
+  boost::algorithm::replace_all(str, " ", ".");
+}
+
+void osl::record::usi::
+unescape(std::string& str)
+{
+  boost::algorithm::replace_all(str, "_", "/");
+  boost::algorithm::replace_all(str, "@", "+");
+  boost::algorithm::replace_all(str, ".", " ");
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
