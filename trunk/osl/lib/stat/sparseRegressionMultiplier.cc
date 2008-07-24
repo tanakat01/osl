@@ -336,12 +336,20 @@ computeXtYDiag(const double *weight, const double *y, double *xty, double *diag_
     for (int ip=0; ip<non_zeros; ++ip) {
       const unsigned int p = indices[ip];
       const double vp = values[ip];
-#if 0
+#ifdef DEBUG_ALL
       if (p >= dim())
 	std::cerr << p << " >= " << dim() << "\n";
 #endif
       assert(p < dim());
+#ifdef DEBUG_ALL
+      double old = xty[p];
+#endif
       xty[p] += vp * y[instance_id] * weight[instance_id];
+#ifdef DEBUG_ALL
+      if (! std::isnan(old) && std::isnan(xty[p]))
+	std::cerr << " become nan " << old << " " << vp << " " << y[instance_id] << " " << weight[instance_id] << "\n";
+#endif
+      assert(! std::isnan(xty[p]));
       diag_inv[p] += vp*vp * weight[instance_id];
     }
   }
