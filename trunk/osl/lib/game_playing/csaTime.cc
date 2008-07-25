@@ -7,7 +7,8 @@ const std::string osl::game_playing::CsaTime::
 getStart() const
 {
   std::string result(128,'\0');
-  snprintf(&result[0], result.size(), "%ld", start.tv_sec);
+  int sec = start.tv_sec;
+  snprintf(&result[0], result.size(), "%d", sec);
   return result;
 }
 
@@ -18,7 +19,8 @@ game_playing::CsaTime::curruntTime()
   gettimeofday(&current, 0);
   
   std::string result(128,'\0');
-  snprintf(&result[0], result.size(), "%ld", current.tv_sec);
+  int sec = current.tv_sec;
+  snprintf(&result[0], result.size(), "%d", sec);
   return result;
 }
 
