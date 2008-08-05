@@ -81,6 +81,8 @@ namespace osl
       static bool ptt_uncle;
       static bool ptt_aunt;
 
+      static unsigned int dynamic_widening_width;
+
     private:
       /** Iterative widening ¤Î scheme */
       NtesukiRecord::IWScheme iwscheme;

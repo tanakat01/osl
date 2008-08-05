@@ -486,8 +486,12 @@ calcProofPiecesAnd(int pass_left)
 	return piece_stand<P>();
       }
     }
+    else if (!record_child->getValue<P>(pass_left).isCheckmateSuccess())
+    {
+      continue;
+    }
+
     PieceStand proof_pieces_child = record_child->getPDPieces<P>(pass_left);
-    
     proof_pieces = proof_pieces.max(proof_pieces_child);
   }
   
@@ -510,7 +514,7 @@ calcProofPiecesAnd(int pass_left)
   return proof_pieces;
 }
 
-template <osl::Player P>
+template <osl::Player A>
 void
 osl::ntesuki::NtesukiRecord::
 setProofPieces(int pass_left,
@@ -518,7 +522,7 @@ setProofPieces(int pass_left,
 	       const NtesukiMove& best_move,
 	       const PieceStand* ps)
 {
-  const Player O = PlayerTraits<P>::opponent;
+  const Player D = PlayerTraits<A>::opponent;
   PieceStand proof_pieces;
 
   if (ps)
@@ -531,24 +535,24 @@ setProofPieces(int pass_left,
   {
     const NtesukiRecord* record_pass = table->findWithMove(this, best_move);
     ntesuki_assert(record_pass);
-    proof_pieces = record_pass->getPDPieces<P>(pass_left - 1);
+    proof_pieces = record_pass->getPDPieces<A>(pass_left - 1);
   }
   else if (best_move.isValid())
   {
-    proof_pieces = calcProofPiecesOr<P>(pass_left, best_move);
+    proof_pieces = calcProofPiecesOr<A>(pass_left, best_move);
   }
   else
   {
     /* set_proof_tree_AND
      */
-    proof_pieces = calcProofPiecesAnd<P>(pass_left);
+    proof_pieces = calcProofPiecesAnd<A>(pass_left);
   }
-  ntesuki_assert(piece_stand<P>().template hasMoreThan<BLACK>(proof_pieces));
 
+  ntesuki_assert(piece_stand<A>().template hasMoreThan<BLACK>(proof_pieces));
   for (unsigned int j = pass_left; j < SIZE; j++)
   {
-    setPDPieces<P>(j, proof_pieces);
-    setPDPieces<O>(j, proof_pieces);//for attack back
+    setPDPieces<A>(j, proof_pieces);
+    setPDPieces<D>(j, proof_pieces);//for attack back
   }
 }
 
