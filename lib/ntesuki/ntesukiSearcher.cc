@@ -34,6 +34,9 @@ ptt_uncle = false;
 bool osl::ntesuki::NtesukiSearcher::
 ptt_aunt = false;
 
+unsigned int osl::ntesuki::NtesukiSearcher::
+dynamic_widening_width = 0;
+
 /* ===================
  * Constructor / Destructor
  */

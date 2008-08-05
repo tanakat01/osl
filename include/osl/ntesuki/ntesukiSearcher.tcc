@@ -14,6 +14,8 @@
 
 #include "osl/record/csaRecord.h"
 #include <climits>
+#include <list>
+#include <algorithm>
 
 using namespace osl;
 using namespace osl::ntesuki;
@@ -778,6 +780,22 @@ attackWithOrder(NtesukiRecord* record,
   }//for(;;)
 }
 
+/* dynamic widening */
+typedef std::pair<unsigned int, unsigned int> top_pdp_t;
+static bool sorter(const top_pdp_t& lhs,
+		   const top_pdp_t& rhs)
+{
+  if (lhs.first == rhs.first)
+  {
+    //return rhs.second > rhs.second;
+    return rhs.second < rhs.second;
+  }
+  else
+  {
+    return lhs.first > rhs.first;
+  }
+}
+
 template <Player T>
 osl::ntesuki::NtesukiMove * osl::ntesuki::NtesukiSearcher::
 selectMoveAttack(NtesukiRecord* record,
@@ -808,6 +826,9 @@ selectMoveAttack(NtesukiRecord* record,
   best_disproof = 0;
   second_proof = ProofDisproof::BigProofNumber;
   sum_disproof = 0;
+
+  /* dynamic Widening */
+  std::list<top_pdp_t> pdps;
 
   /* 手を選ぶ
    */
@@ -949,17 +970,11 @@ selectMoveAttack(NtesukiRecord* record,
       disproof += tsumero_cost;
     }
 
-    if (!record->useOld<A>(pass_left))
+    if (!record->useOld<A>(pass_left)
+	&& !(NtesukiRecord::max_for_split && record->is_split))
     {
-      if (NtesukiRecord::max_for_split && record->is_split)
-      {
-	sum_disproof = std::max(disproof, sum_disproof);
-      }
-      else
-      {
-	sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
-					 disproof, sum_disproof);
-      }
+      sum_disproof = addWithSaturation(ProofDisproof::DISPROOF_LIMIT,
+				       disproof, sum_disproof);
     }
     else
     {
@@ -977,6 +992,41 @@ selectMoveAttack(NtesukiRecord* record,
     else if (proof < second_proof)
     {
       second_proof = proof;
+    }
+
+    /* dynamic widening: 良い手の選定 */
+    if (dynamic_widening_width > 0)
+    {
+      if (pdps.size() < dynamic_widening_width)
+      {
+	pdps.push_back(top_pdp_t(proof, disproof));
+	//Sorter sorter;
+	pdps.sort(sorter);
+      }
+      else
+      {
+	if (pdps.back().first > proof)
+	{
+	  pdps.pop_back();
+	  pdps.push_back(top_pdp_t(proof, disproof));
+	}// back().proof == proof だった場合は？
+	pdps.sort(sorter);
+      }
+    }
+  }
+
+  /* dynamic widening: 良い手の集計 */
+  if ((dynamic_widening_width > 0 &&
+       dynamic_widening_width < moves.size())
+      &&
+      (!record->useOld<A>(pass_left)
+       && !(NtesukiRecord::max_for_split && record->is_split)))
+  {
+    sum_disproof = 0;
+    for (std::list<top_pdp_t>::const_iterator it = pdps.begin();
+	 it != pdps.end(); ++it)
+    {
+      sum_disproof += it->second;
     }
   }
 
@@ -1674,6 +1724,9 @@ selectMoveDefense(NtesukiRecord* record,
   second_disproof = ProofDisproof::BigProofNumber;
   best_proof = 0;
 
+  /* dynamic Widening */
+  std::list<top_pdp_t> pdps;
+
   /* 手を選ぶ
    */
   for (NtesukiMoveList::iterator move_it = moves.begin();
@@ -1816,7 +1869,6 @@ selectMoveDefense(NtesukiRecord* record,
     }/* has record */
 
     /* Proof Disproof の調整はここでする */
-
     if (record->useOld<A>(pass_left))
     {
       sum_proof = std::max(proof, sum_proof);
@@ -1842,7 +1894,38 @@ selectMoveDefense(NtesukiRecord* record,
     {
       second_disproof = disproof;
     }
+
+    /* dynamic widening: 良い手の選定 */
+    if (dynamic_widening_width > 0)
+    {
+      if (pdps.size() < dynamic_widening_width)
+      {
+	pdps.push_back(top_pdp_t(disproof, proof));
+	pdps.sort(sorter);
+      }
+      else
+      {
+	if (pdps.back().first > disproof)
+	{
+	  pdps.pop_back();
+	  pdps.push_back(top_pdp_t(disproof, proof));
+	}// back().disproof == disproof だった場合は？
+	pdps.sort(sorter);
+      }
+    }
   }/* foreach move */
+
+  /* dynamic widening: 良い手の集計 */
+  if (dynamic_widening_width > 0 &&
+       dynamic_widening_width < moves.size())
+  {
+    sum_proof = 0;
+    for (std::list<top_pdp_t>::const_iterator it = pdps.begin();
+	 it != pdps.end(); ++it)
+    {
+      sum_proof += it->second;
+    }
+  }
 
   /* 選んだ手を吟味する
    */
