@@ -1,4 +1,5 @@
 #include "osl/eval/experimental/testEval.h"
+#include "osl/eval/experimental/majorPiece.h"
 #include "osl/eval/experimental/minorPiece.h"
 #include "osl/oslConfig.h"
 
@@ -38,7 +39,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   PiecePair::sanitize(piece_pair_weights);
   PiecePair::compile(piece_pair_weights);
 
-  weights.resetDimension(RookMobility::DIM);
+  weights.resetDimension(RookMobilityOpening::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -46,9 +47,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  RookMobility::setUp(weights);
+  RookMobilityOpening::setUp(weights);
 
-  weights.resetDimension(BishopMobility::DIM);
+  weights.resetDimension(BishopMobilityOpening::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -56,9 +57,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  BishopMobility::setUp(weights);
+  BishopMobilityOpening::setUp(weights);
 
-  weights.resetDimension(LanceMobility::DIM);
+  weights.resetDimension(LanceMobilityOpening::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -66,7 +67,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  LanceMobility::setUp(weights);
+  LanceMobilityOpening::setUp(weights);
 
   weights.resetDimension(King25EffectBoth::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -128,6 +129,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   }
   PawnDropOpening::setUp(weights);
 
+
   weights.resetDimension(PieceStandEnding::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -158,7 +160,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   }
   Pin::setUp(weights);
 
-  weights.resetDimension(King8EffectEmptyPosition::DIM);
+  weights.resetDimension(King8EffectEmptyPositionEnding::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -166,9 +168,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  King8EffectEmptyPosition::setUp(weights);
+  King8EffectEmptyPositionEnding::setUp(weights);
 
-  weights.resetDimension(King8EffectDefensePosition::DIM);
+  weights.resetDimension(King8EffectDefensePositionEnding::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -176,7 +178,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
     weights.setValue(i, val);
     ++read_count;
   }
-  King8EffectDefensePosition::setUp(weights);
+  King8EffectDefensePositionEnding::setUp(weights);
 
   weights.resetDimension(King25EmptyPositionNoEffectEnding::DIM);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -233,9 +235,9 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_ending_value = PieceStandEnding::eval(state);
   piece_pair_value = piece_pair.eval(state, piece_pair_weights);
 
-  recalculated_value = rook_mobility.eval(state);
-  recalculated_value += bishop_mobility.eval(state);
-  recalculated_value += lance_mobility.eval(state);
+  recalculated_value = RookMobilityOpening::eval(state);
+  recalculated_value += BishopMobilityOpening::eval(state);
+  recalculated_value += LanceMobilityOpening::eval(state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -248,8 +250,7 @@ TestEval::TestEval(const NumEffectState &state)
   King25EffectBoth::countEffectAndPiecesBoth(state, osl::WHITE,
 					     white_attack_effect, white_attack_piece,
 					     black_defense_effect, black_defense_piece);
-  recalculated_progress_value = progressBonus();
-  recalculated_progress_value +=
+  recalculated_progress_value =
     King25EffectBoth::eval(state,
 			   black_attack_effect,
 			   black_attack_piece,
@@ -267,6 +268,7 @@ TestEval::TestEval(const NumEffectState &state)
 					  pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(state);
   recalculated_progress_value += king8_defense.eval(state);
+
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
 
@@ -287,7 +289,8 @@ TestEval::expect(const NumEffectState &state, Move move) const
   return roundUp((value + recalculated_value + 
 		  + piece_pair_value) * 16 +
 		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening) * (16 - progress.progress16().value()) +
+		  pawn_opening) *
+		 (16 - progress.progress16().value()) +
 		 (king_table_ending_value + recalculated_progress_value +
 		  piece_stand_ending_value + pawn_ending) *
 		 progress.progress16().value());
@@ -311,9 +314,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   piece_stand_ending_value =
     PieceStandEnding::evalWithUpdate(new_state, last_move,
 				     piece_stand_ending_value);
-  recalculated_value = rook_mobility.eval(new_state);
-  recalculated_value += bishop_mobility.eval(new_state);
-  recalculated_value += lance_mobility.eval(new_state);
+  recalculated_value = RookMobilityOpening::eval(new_state);
+  recalculated_value += BishopMobilityOpening::eval(new_state);
+  recalculated_value += LanceMobilityOpening::eval(new_state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -328,8 +331,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     new_state, osl::WHITE,
     white_attack_effect, white_attack_piece,
     black_defense_effect, black_defense_piece);
-  recalculated_progress_value = progressBonus();
-  recalculated_progress_value +=
+  recalculated_progress_value =
     King25EffectBoth::eval(new_state,
 			   black_attack_effect,
 			   black_attack_piece,

@@ -3,25 +3,33 @@
 #include "osl/mobility/bishopMobility.h"
 #include "osl/mobility/lanceMobility.h"
 
+template <bool Opening>
 osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility::rook_vertical_table;
+osl::eval::experimental::RookMobility<Opening>::rook_vertical_table;
+template <bool Opening>
 osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility::rook_horizontal_table;
+osl::eval::experimental::RookMobility<Opening>::rook_horizontal_table;
+template <bool Opening>
 osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility::prook_vertical_table;
+osl::eval::experimental::RookMobility<Opening>::prook_vertical_table;
+template <bool Opening>
 osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility::prook_horizontal_table;
+osl::eval::experimental::RookMobility<Opening>::prook_horizontal_table;
 
+template <bool Opening>
 osl::misc::CArray<int, 18>
-osl::eval::experimental::BishopMobility::bishop_table;
+osl::eval::experimental::BishopMobility<Opening>::bishop_table;
+template <bool Opening>
 osl::misc::CArray<int, 18>
-osl::eval::experimental::BishopMobility::pbishop_table;
+osl::eval::experimental::BishopMobility<Opening>::pbishop_table;
 
+template <bool Opening>
 osl::misc::CArray<int, 9>
-osl::eval::experimental::LanceMobility::lance_table;
+osl::eval::experimental::LanceMobility<Opening>::lance_table;
 
+template <bool Opening>
 void osl::eval::experimental::
-RookMobility::setUp(const Weights &weights)
+RookMobility<Opening>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < 9; ++i)
   {
@@ -41,8 +49,9 @@ RookMobility::setUp(const Weights &weights)
   }
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-RookMobility::eval(const NumEffectState &state) const
+RookMobility<Opening>::eval(const NumEffectState &state)
 {
   int value = 0;
   for (int i = PtypeTraits<ROOK>::indexMin;
@@ -91,8 +100,9 @@ RookMobility::eval(const NumEffectState &state) const
 
 
 
+template <bool Opening>
 void osl::eval::experimental::
-BishopMobility::setUp(const Weights &weights)
+BishopMobility<Opening>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < 18; ++i)
   {
@@ -104,8 +114,9 @@ BishopMobility::setUp(const Weights &weights)
   }
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-BishopMobility::eval(const NumEffectState &state) const
+BishopMobility<Opening>::eval(const NumEffectState &state)
 {
   int value = 0;
   for (int i = PtypeTraits<BISHOP>::indexMin;
@@ -145,8 +156,9 @@ BishopMobility::eval(const NumEffectState &state) const
 }
 
 
+template <bool Opening>
 void osl::eval::experimental::
-LanceMobility::setUp(const Weights &weights)
+LanceMobility<Opening>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < 9; ++i)
   {
@@ -154,8 +166,9 @@ LanceMobility::setUp(const Weights &weights)
   }
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-LanceMobility::eval(const NumEffectState &state) const
+LanceMobility<Opening>::eval(const NumEffectState &state)
 {
   int value = 0;
   for (int i = PtypeTraits<LANCE>::indexMin;
@@ -178,4 +191,20 @@ LanceMobility::eval(const NumEffectState &state) const
   }
 
   return value;
+}
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template class RookMobility<true>;
+      template class RookMobility<false>;
+      template class BishopMobility<true>;
+      template class BishopMobility<false>;
+      template class LanceMobility<true>;
+      template class LanceMobility<false>;
+    }
+  }
 }

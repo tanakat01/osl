@@ -1,0 +1,49 @@
+/* majorPiece.h
+ */
+
+#ifndef EVAL_EXPERIMENTAL_MAJORPIECE_H
+#define EVAL_EXPERIMENTAL_MAJORPIECE_H
+
+#include "osl/misc/carray.h"
+#include "osl/state/numEffectState.h"
+#include "osl/eval/experimental/weights.h"
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template <bool Opening, Ptype MajorBasic>
+      class MajorY
+      {
+      private:
+	static CArray<int, 18> table;
+	static int index(Piece piece);
+      public:
+	enum { DIM = 18 };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+      };
+
+      class RookYOpening : public MajorY<true, ROOK>
+      {
+      };
+      class RookYEnding : public MajorY<false, ROOK>
+      {
+      };
+      class BishopYOpening : public MajorY<true, BISHOP>
+      {
+      };
+      class BishopYEnding : public MajorY<false, BISHOP>
+      {
+      };
+    }
+  }
+}
+
+#endif // EVAL_EXPERIMENTAL_MAJORPIECE_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

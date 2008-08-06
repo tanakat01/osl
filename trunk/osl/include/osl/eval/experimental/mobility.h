@@ -15,6 +15,7 @@ namespace osl
   {
     namespace experimental
     {
+      template <bool Opening>
       class RookMobility
       {
 	static CArray<int, 9> rook_vertical_table;
@@ -25,8 +26,15 @@ namespace osl
 	enum { DIM = 36 };
 	RookMobility() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
+	static int eval(const NumEffectState &state);
       };
+      class RookMobilityOpening : public RookMobility<true>
+      {
+      };
+      class RookMobilityEnding : public RookMobility<false>
+      {
+      };
+      template <bool Opening>
       class BishopMobility
       {
 	static CArray<int, 18> bishop_table;
@@ -35,8 +43,15 @@ namespace osl
 	enum { DIM = 36 };
 	BishopMobility() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
+	static int eval(const NumEffectState &state);
       };
+      class BishopMobilityOpening : public BishopMobility<true>
+      {
+      };
+      class BishopMobilityEnding : public BishopMobility<false>
+      {
+      };
+      template <bool Opening>
       class LanceMobility
       {
 	static CArray<int, 9> lance_table;
@@ -44,7 +59,13 @@ namespace osl
 	enum { DIM = 9 };
 	LanceMobility() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
+	static int eval(const NumEffectState &state);
+      };
+      class LanceMobilityOpening : public LanceMobility<true>
+      {
+      };
+      class LanceMobilityEnding : public LanceMobility<false>
+      {
       };
     }
   }
