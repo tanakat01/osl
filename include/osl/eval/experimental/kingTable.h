@@ -130,6 +130,30 @@ namespace osl
 	: public King25EmptyPositionNoEffect<false>
       {
       };
+
+      template <bool Opening>
+      class King25EffectEach
+      {
+      public:
+	enum { DIM = 5 * 3 * 9 * 3 };
+      private:
+	static CArray<int, 5 * 3 * 9 * 3> table;
+	template <Player Defense>
+	static int index(const NumEffectState &state, Position king,
+			 Position target);
+	template <osl::Player Defense>
+	static int evalOne(const NumEffectState &state);
+      public:
+	static void setUp(const Weights &weigths);
+	static int eval(const NumEffectState &state);
+      };
+
+      class King25EffectEachOpening : public King25EffectEach<true>
+      {
+      };
+      class King25EffectEachEnding : public King25EffectEach<false>
+      {
+      };
     }
   }
 }

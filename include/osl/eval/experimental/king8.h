@@ -15,12 +15,13 @@ namespace osl
   {
     namespace experimental
     {
+      template <bool Opening>
       class King8EffectEmptyPosition
       {
       public:
 	enum { DIM = 32 };
       private:
-	static CArray<int, DIM> table;
+	static CArray<int, 32> table;
       public:
 	enum EffectState
 	{
@@ -40,16 +41,46 @@ namespace osl
 	int index(const Direction dir,
 		  EffectState state) const;
       };
-      class King8EffectDefensePosition : public King8EffectEmptyPosition
+
+      class King8EffectEmptyPositionOpening
+	: public King8EffectEmptyPosition<true>
       {
-	static CArray<int, DIM> table;
+      public:
+	King8EffectEmptyPositionOpening() : King8EffectEmptyPosition<true>() { }
+      };
+      class King8EffectEmptyPositionEnding
+	: public King8EffectEmptyPosition<false>
+      {
+      public:
+	King8EffectEmptyPositionEnding() : King8EffectEmptyPosition<false>() { }
+      };
+
+      template <bool Opening>
+      class King8EffectDefensePosition
+	: public King8EffectEmptyPosition<Opening>
+      {
+	static CArray<int, 32> table;
       public:
 	static void setUp(const Weights &weights);
-	King8EffectDefensePosition() : King8EffectEmptyPosition() { }
+	King8EffectDefensePosition() : King8EffectEmptyPosition<Opening>() { }
       protected:
-	virtual EffectState effectState(const NumEffectState &state,
-					const Player defense,
-					const Direction dir) const;
+	typename King8EffectEmptyPosition<Opening>::EffectState
+	effectState(const NumEffectState &state,
+				const Player defense,
+				const Direction dir) const;
+      };
+
+      class King8EffectDefensePositionOpening
+	: public King8EffectDefensePosition<true>
+      {
+      public:
+	King8EffectDefensePositionOpening() : King8EffectDefensePosition<true>() { }
+      };
+      class King8EffectDefensePositionEnding
+	: public King8EffectDefensePosition<false>
+      {
+      public:
+	King8EffectDefensePositionEnding() : King8EffectDefensePosition<false>() { }
       };
 
       class King8EffectAll

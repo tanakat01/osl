@@ -371,6 +371,82 @@ King25EmptyPositionNoEffect<Opening>::eval(const NumEffectState &state)
 }
 
 
+
+template <bool Opening>
+osl::misc::CArray<int, 5 * 3 * 9 * 3>
+osl::eval::experimental::King25EffectEach<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+King25EffectEach<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+template <osl::Player Defense>
+int osl::eval::experimental::King25EffectEach<Opening>::index(
+  const NumEffectState &state, Position king,
+  Position target)
+{
+  const Piece piece = state.getPieceAt(target);
+  // [0, 2]
+  const int rel_x = std::abs(king.x() - target.x());
+  // [-2, +2]
+  const int rel_y = (target.y() - king.y()) * (Defense == BLACK ? 1 : -1);
+  // [-4, 4]
+  const int absolute_diff = state.countEffect(Defense, target) -
+    state.countEffect(PlayerTraits<Defense>::opponent, target);
+  const int effect = std::max(-4, std::min(4, absolute_diff));
+  int piece_owner;
+  if (piece.isEmpty())
+    piece_owner = 0;
+  else if (piece.owner() == Defense)
+    piece_owner = 1;
+  else
+    piece_owner = 2;
+
+  int val = rel_y + 2 + rel_x * 5 + (effect + 4) * 5 * 3 +
+    piece_owner * 5 * 3 * 9;
+  return val;
+}
+
+template <bool Opening>
+template <osl::Player Defense>
+int osl::eval::experimental::King25EffectEach<Opening>::evalOne(
+  const NumEffectState &state)
+{
+  int result = 0;
+  const Position king = state.getKingPosition<Defense>();
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+  for (int x = min_x; x <= max_x; ++x)
+  {
+    for (int y = min_y; y <= max_y; ++y)
+    {
+      Position target(x, y);
+      result += table[index<Defense>(state, king, target)];
+    }
+  }
+  if (Defense == BLACK)
+    return result;
+  else
+    return -result;
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+King25EffectEach<Opening>::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+
 namespace osl
 {
   namespace eval
@@ -381,6 +457,8 @@ namespace osl
       template class KingPieceRelative<1>;
       template class King25EmptyPositionNoEffect<true>;
       template class King25EmptyPositionNoEffect<false>;
+      template class King25EffectEach<true>;
+      template class King25EffectEach<false>;
     }
   }
 }

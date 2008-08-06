@@ -1,13 +1,14 @@
 #include "osl/eval/experimental/king8.h"
 #include "osl/checkmate/king8Info.h"
 
-osl::misc::CArray<int, osl::eval::experimental::King8EffectEmptyPosition::DIM>
-osl::eval::experimental::King8EffectEmptyPosition::table;
-osl::misc::CArray<int, osl::eval::experimental::King8EffectDefensePosition::DIM>
-osl::eval::experimental::King8EffectDefensePosition::table;
+template <bool Opening>
+osl::misc::CArray<int, 32> osl::eval::experimental::King8EffectEmptyPosition<Opening>::table;
+template <bool Opening>
+osl::misc::CArray<int, 32> osl::eval::experimental::King8EffectDefensePosition<Opening>::table;
 
+template <bool Opening>
 void osl::eval::experimental::
-King8EffectEmptyPosition::setUp(const Weights &weights)
+King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -16,8 +17,9 @@ King8EffectEmptyPosition::setUp(const Weights &weights)
   }
 }
 
-osl::eval::experimental::King8EffectEmptyPosition::EffectState
-osl::eval::experimental::King8EffectEmptyPosition::effectState(
+template <bool Opening>
+typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::EffectState
+osl::eval::experimental::King8EffectEmptyPosition<Opening>::effectState(
   const NumEffectState &state,
   const Player defense,
   const Direction dir) const
@@ -41,15 +43,17 @@ osl::eval::experimental::King8EffectEmptyPosition::effectState(
     return LESS_EFFECT;
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-King8EffectEmptyPosition::index(const Direction dir,
+King8EffectEmptyPosition<Opening>::index(const Direction dir,
 				EffectState state) const
 {
   return dir * 4 + state;
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-King8EffectEmptyPosition::eval(const osl::state::NumEffectState &state) const
+King8EffectEmptyPosition<Opening>::eval(const osl::state::NumEffectState &state) const
 {
   int result = 0;
   for (int i = UL; i <= DR; ++i)
@@ -70,9 +74,9 @@ King8EffectEmptyPosition::eval(const osl::state::NumEffectState &state) const
   return result;
 }
 
-
+template <bool Opening>
 void osl::eval::experimental::
-King8EffectDefensePosition::setUp(const Weights &weights)
+King8EffectDefensePosition<Opening>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -81,8 +85,9 @@ King8EffectDefensePosition::setUp(const Weights &weights)
   }
 }
 
-osl::eval::experimental::King8EffectDefensePosition::EffectState
-osl::eval::experimental::King8EffectDefensePosition::effectState(
+template <bool Opening>
+typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::EffectState
+osl::eval::experimental::King8EffectDefensePosition<Opening>::effectState(
   const NumEffectState &state,
   const Player defense,
   const Direction dir) const
@@ -92,19 +97,19 @@ osl::eval::experimental::King8EffectDefensePosition::effectState(
 			     state.getKingPosition(defense),
 			     dir);
   if (!state.getPieceAt(target).isOnBoardByOwner(defense))
-    return NOT_EMPTY;
+    return King8EffectEmptyPosition<Opening>::NOT_EMPTY;
 
   const int attack_count = state.countEffect(alt(defense), target);
   if (attack_count == 0)
-    return NO_EFFECT;
+    return King8EffectEmptyPosition<Opening>::NO_EFFECT;
 
   const int defense_count = state.countEffect(defense, target);
   if (defense_count == 1 && attack_count > defense_count)
-    return MORE_EFFECT_KING_ONLY;
+    return King8EffectEmptyPosition<Opening>::MORE_EFFECT_KING_ONLY;
   else if (attack_count > defense_count)
-    return MORE_EFFECT;
+    return King8EffectEmptyPosition<Opening>::MORE_EFFECT;
   else
-    return LESS_EFFECT;
+    return King8EffectEmptyPosition<Opening>::LESS_EFFECT;
 }
 
 
@@ -321,4 +326,16 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
   return result;
 }
 
-
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template class King8EffectEmptyPosition<true>;
+      template class King8EffectEmptyPosition<false>;
+      template class King8EffectDefensePosition<true>;
+      template class King8EffectDefensePosition<false>;
+    }
+  }
+}

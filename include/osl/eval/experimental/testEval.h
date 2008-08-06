@@ -33,17 +33,14 @@ namespace osl
 	// Progress independent
 	PieceEval piece;
 	PiecePair piece_pair;
-	RookMobility rook_mobility;
-	BishopMobility bishop_mobility;
-	LanceMobility lance_mobility;
 	// Progress dependent
 	// opening
 	KingPieceRelativeOpening king_opening_table;
 	// endgame
 	KingPieceRelativeEnding king_ending_table;
 	Pin pin;
-	King8EffectEmptyPosition king8_empty;
-	King8EffectDefensePosition king8_defense;
+	King8EffectEmptyPositionEnding king8_empty;
+	King8EffectDefensePositionEnding king8_defense;
 	CArray<PieceMask, 2> pin_mask;
 	int progress_independent_value,
 	  recalculated_value, king_table_opening_value,
