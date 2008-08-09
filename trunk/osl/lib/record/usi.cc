@@ -93,8 +93,9 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state)
 	}
       }
     }
-    int move_number;
-    is >> move_number;		// ignore
+    int move_number; // will not be used
+    if (! (is >> move_number))
+      return;
     assert(is);
   }
   if (! (is >> word))

@@ -99,6 +99,11 @@ void UsiTest::testParse()
     SimpleState state2;
     usi::parse(stest, state2);
     CPPUNIT_ASSERT_EQUAL(state, state2);
+
+    const std::string stest3 = "sfen lnsgkgsnl/1r7/3pppppp/9/9/9/PPPPPPP2/1B5R1/LN1GKGSNL w S2Pb3p";
+    SimpleState state3;
+    usi::parse(stest3, state3);
+    CPPUNIT_ASSERT_EQUAL(state, state3);
   }
 }
 
