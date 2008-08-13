@@ -10,6 +10,25 @@ osl::eval::experimental::Weights
 osl::eval::experimental::TestEval::piece_pair_weights;
 int osl::eval::experimental::TestEval::progress_weight;
 
+namespace
+{
+  template <class Eval>
+  static int setUpOne(std::istream &is)
+  {
+    int read_count = 0;
+    osl::eval::experimental::Weights weights(Eval::DIM);
+    for (size_t i = 0; i < weights.dimension(); ++i)
+    {
+      int val;
+      is >> val;
+      weights.setValue(i, val);
+      ++read_count;
+    }
+    Eval::setUp(weights);
+    return read_count;
+  }
+}
+
 bool osl::eval::experimental::TestEval::setUp(const char *filename)
 {
   if (initialized_flag)
@@ -18,6 +37,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   std::ifstream is(filename);
   Weights weights(PTYPE_SIZE);
   int read_count = 0;
+
   for (int i = 0; i < PTYPE_SIZE; ++i)
   {
     int val;
@@ -39,166 +59,23 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   PiecePair::sanitize(piece_pair_weights);
   PiecePair::compile(piece_pair_weights);
 
-  weights.resetDimension(RookMobilityOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  RookMobilityOpening::setUp(weights);
+  read_count += setUpOne<RookMobilityOpening>(is);
+  read_count += setUpOne<BishopMobilityOpening>(is);
+  read_count += setUpOne<LanceMobilityOpening>(is);
+  read_count += setUpOne<King25EffectBoth>(is);
+  read_count += setUpOne<King25EffectY>(is);
+  read_count += setUpOne<PieceStandOpening>(is);
+  read_count += setUpOne<KingPieceRelativeOpening>(is);
+  read_count += setUpOne<King25EmptyPositionNoEffectOpening>(is);
+  read_count += setUpOne<PawnDropOpening>(is);
 
-  weights.resetDimension(BishopMobilityOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  BishopMobilityOpening::setUp(weights);
-
-  weights.resetDimension(LanceMobilityOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  LanceMobilityOpening::setUp(weights);
-
-  weights.resetDimension(King25EffectBoth::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King25EffectBoth::setUp(weights);
-
-  weights.resetDimension(King25EffectY::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King25EffectY::setUp(weights);
-
-  weights.resetDimension(PieceStandOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  PieceStandOpening::setUp(weights);
-
-  weights.resetDimension(KingPieceRelativeOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  KingPieceRelativeOpening::setUp(weights);
-
-  weights.resetDimension(King25EmptyPositionNoEffectOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King25EmptyPositionNoEffectOpening::setUp(weights);
-
-  weights.resetDimension(PawnDropOpening::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  PawnDropOpening::setUp(weights);
-
-
-  weights.resetDimension(PieceStandEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  PieceStandEnding::setUp(weights);
-
-  weights.resetDimension(KingPieceRelativeEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  KingPieceRelativeEnding::setUp(weights);
-
-  weights.resetDimension(Pin::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  Pin::setUp(weights);
-
-  weights.resetDimension(King8EffectEmptyPositionEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King8EffectEmptyPositionEnding::setUp(weights);
-
-  weights.resetDimension(King8EffectDefensePositionEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King8EffectDefensePositionEnding::setUp(weights);
-
-  weights.resetDimension(King25EmptyPositionNoEffectEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  King25EmptyPositionNoEffectEnding::setUp(weights);
-
-  weights.resetDimension(PawnDropEnding::DIM);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    weights.setValue(i, val);
-    ++read_count;
-  }
-  PawnDropEnding::setUp(weights);
+  read_count += setUpOne<PieceStandEnding>(is);
+  read_count += setUpOne<KingPieceRelativeEnding>(is);
+  read_count += setUpOne<Pin>(is);
+  read_count += setUpOne<King8EffectEmptyPositionEnding>(is);
+  read_count += setUpOne<King8EffectDefensePositionEnding>(is);
+  read_count += setUpOne<King25EmptyPositionNoEffectEnding>(is);
+  read_count += setUpOne<PawnDropEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
