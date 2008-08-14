@@ -68,6 +68,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingPieceRelativeOpening>(is);
   read_count += setUpOne<King25EmptyPositionNoEffectOpening>(is);
   read_count += setUpOne<PawnDropOpening>(is);
+  read_count += setUpOne<NoPawnOnStandOpening>(is);
+  read_count += setUpOne<RookYOpening>(is);
+  read_count += setUpOne<BishopYOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -76,6 +79,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King8EffectDefensePositionEnding>(is);
   read_count += setUpOne<King25EmptyPositionNoEffectEnding>(is);
   read_count += setUpOne<PawnDropEnding>(is);
+  read_count += setUpOne<NoPawnOnStandEnding>(is);
+  read_count += setUpOne<RookYEnding>(is);
+  read_count += setUpOne<BishopYEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -103,6 +109,12 @@ osl::eval::experimental::
 TestEval::TestEval(const NumEffectState &state)
   : progress(state)
 {
+  black_pawn_count = 0;
+  for (int i = PtypeTraits<PAWN>::indexMin;
+       i < PtypeTraits<PAWN>::indexLimit; ++i) {
+    if (state.getPieceOf(i).owner() == BLACK)
+      ++black_pawn_count;
+  }
   pin_mask[playerToIndex(WHITE)] =
     osl::effect_util::Pin::make(state, WHITE);
   pin_mask[playerToIndex(BLACK)] =
@@ -115,6 +127,10 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_value = RookMobilityOpening::eval(state);
   recalculated_value += BishopMobilityOpening::eval(state);
   recalculated_value += LanceMobilityOpening::eval(state);
+
+  recalculated_opening_value =
+    NoPawnOnStandOpening::eval(state, black_pawn_count) +
+    RookYOpening::eval(state) + BishopYOpening::eval(state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -145,6 +161,9 @@ TestEval::TestEval(const NumEffectState &state)
 					  pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(state);
   recalculated_progress_value += king8_defense.eval(state);
+  recalculated_progress_value +=
+    NoPawnOnStandOpening::eval(state, black_pawn_count) +
+    RookYOpening::eval(state) + BishopYOpening::eval(state);
 
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
@@ -166,7 +185,7 @@ TestEval::expect(const NumEffectState &state, Move move) const
   return roundUp((value + recalculated_value + 
 		  + piece_pair_value) * 16 +
 		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening) *
+		  pawn_opening + recalculated_opening_value) *
 		 (16 - progress.progress16().value()) +
 		 (king_table_ending_value + recalculated_progress_value +
 		  piece_stand_ending_value + pawn_ending) *
@@ -178,6 +197,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 {
   if (last_move.isPass())
     return;
+  Ptype captured = last_move.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    Ptype base = unpromote(captured);
+    if (base == PAWN)
+    {
+      if (last_move.player() == BLACK)
+	++black_pawn_count;
+      else
+	--black_pawn_count;
+    }
+  }
   progress.update(new_state, last_move);
   pin_mask[playerToIndex(WHITE)] =
     osl::effect_util::Pin::make(new_state, WHITE);
@@ -194,6 +225,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_value = RookMobilityOpening::eval(new_state);
   recalculated_value += BishopMobilityOpening::eval(new_state);
   recalculated_value += LanceMobilityOpening::eval(new_state);
+  recalculated_opening_value =
+    NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
+    RookYOpening::eval(new_state) + BishopYOpening::eval(new_state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -227,6 +261,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 					  pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value += king8_empty.eval(new_state);
   recalculated_progress_value += king8_defense.eval(new_state);
+  recalculated_progress_value +=
+    NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
+    RookYOpening::eval(new_state) + BishopYOpening::eval(new_state);
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
   king_table_opening_value =
