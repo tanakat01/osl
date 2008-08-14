@@ -47,8 +47,10 @@ namespace osl
 	  king_table_ending_value, piece_pair_value,
 	  piece_stand_opening_value, piece_stand_ending_value,
 	  recalculated_progress_value, king25_empty_opening_value,
+	  recalculated_opening_value,
 	  king25_empty_ending_value,
 	  pawn_opening, pawn_ending;
+	int black_pawn_count;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -69,7 +71,8 @@ namespace osl
 	  return roundUp((progress_independent_value + recalculated_value + piece_pair_value) * 16 +
 			 (king_table_opening_value +
 			  piece_stand_opening_value +
-			  king25_empty_opening_value + pawn_opening)
+			  king25_empty_opening_value + pawn_opening +
+			  recalculated_opening_value)
 			 * (16 - progress.progress16().value()) + 
 			 (king_table_ending_value +
 			  recalculated_progress_value +
