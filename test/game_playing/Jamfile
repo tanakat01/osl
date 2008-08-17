@@ -1,4 +1,6 @@
-run-tests [ glob *.t.cc ]
-         : $(TOP)/test/testOne.cc
-         ; 
+import path ;
 
+run-tests [ path.glob $(TOP)/test/game_playing : *.t.cc : alphaBetaTestEvalPlayer.t.cc ]
+         : $(TOP)/test/testOne.cc
+         :
+         ; 
