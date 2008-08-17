@@ -1,4 +1,7 @@
 #include "osl/oslConfig.h"
+#include <cppunit/TestResult.h>
+#include <cppunit/TestResultCollector.h>
+#include <cppunit/CompilerOutputter.h>
 #include <cppunit/ui/text/TestRunner.h>
 #include <cppunit/extensions/TestFactoryRegistry.h>
 #include <iostream>
@@ -31,14 +34,21 @@ int main(int argc, char **argv)
   osl::OslConfig::setVerbose(true);
   osl::OslConfig::showOslHome();
   
+  CppUnit::TestResult controller;
+  CppUnit::TestResultCollector result;
+  controller.addListener(&result);
+  
   CppUnit::TextUi::TestRunner runner;
 
   CppUnit::TestFactoryRegistry &registry 
     = CppUnit::TestFactoryRegistry::getRegistry();
   runner.addTest(registry.makeTest());
+  runner.setOutputter(CppUnit::CompilerOutputter::defaultOutputter( 
+                           &runner.result(),
+                           std::cout ) );
+  runner.run(controller);
 
-  runner.run();
-  return 0;
+  return result.wasSuccessful() ? 0 : 1;
 }
 // ;;; Local Variables:
 // ;;; mode:c++
