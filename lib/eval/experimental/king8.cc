@@ -6,6 +6,144 @@ osl::misc::CArray<int, 32> osl::eval::experimental::King8EffectEmptyPosition<Ope
 template <bool Opening>
 osl::misc::CArray<int, 32> osl::eval::experimental::King8EffectDefensePosition<Opening>::table;
 
+osl::misc::CArray<int, 32> osl::eval::experimental::King8Effect::empty_table;
+osl::misc::CArray<int, 32> osl::eval::experimental::King8Effect::defense_table;
+osl::misc::CArray<int, 288> osl::eval::experimental::King8Effect::empty_y_table;
+osl::misc::CArray<int, 288> osl::eval::experimental::King8Effect::defense_y_table;
+
+void osl::eval::experimental::
+King8Effect::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < empty_table.size(); ++i)
+  {
+    empty_table[i] = weights.value(i);
+  }
+  for (size_t i = 0; i < defense_table.size(); ++i)
+  {
+    defense_table[i] = weights.value(i + empty_table.size());
+  }
+  for (size_t i = 0; i < empty_y_table.size(); ++i)
+  {
+    empty_y_table[i] = weights.value(i + empty_table.size() +
+				     defense_table.size());
+  }
+  for (size_t i = 0; i < defense_y_table.size(); ++i)
+  {
+    defense_y_table[i] = weights.value(i + empty_table.size() +
+				       defense_table.size() +
+				       empty_y_table.size());
+  }
+}
+
+int osl::eval::experimental::King8Effect::eval(
+  const osl::state::NumEffectState &state)
+{
+  int result = 0;
+  const Piece black_king = state.getKingPiece<BLACK>();
+  const Piece white_king = state.getKingPiece<WHITE>();
+  for (int i = UL; i <= DR; ++i)
+  {
+    const Direction dir = static_cast<Direction>(i);
+    {
+      EffectState empty, defense;
+      effectState(state, BLACK, dir, empty, defense);
+      if (empty != NOT_EMPTY)
+      {
+	result -= empty_table[index(dir, empty)];
+	result -= empty_y_table[indexY(black_king, dir, empty)];
+      }
+      if (defense != NOT_EMPTY)
+      {
+	result -= defense_table[index(dir, defense)];
+	result -= defense_y_table[indexY(black_king, dir, defense)];
+      }
+    }
+    {
+      EffectState empty, defense;
+      effectState(state, WHITE, dir, empty, defense);
+      if (empty != NOT_EMPTY)
+      {
+	result += empty_table[index(dir, empty)];
+	result += empty_y_table[indexY(white_king, dir, empty)];
+      }
+      if (defense != NOT_EMPTY)
+      {
+	result += defense_table[index(dir, defense)];
+	result += defense_y_table[indexY(white_king, dir, defense)];
+      }
+    }
+  }
+  return result;
+}
+
+int osl::eval::experimental::
+King8Effect::index(const Direction dir,
+		   EffectState state)
+{
+  return (dir * 4 + state);
+}
+
+int osl::eval::experimental::
+King8Effect::indexY(Piece king,
+		    const Direction dir,
+		    EffectState state)
+{
+  const int y = ((king.owner() == BLACK) ?
+		 king.position().y() : 10 - king.position().y());
+  return (dir * 4 + state) * 9 + y - 1;
+}
+
+
+
+void osl::eval::experimental::
+King8Effect::effectState(const NumEffectState &state,
+			 const Player defenseP,
+			 const Direction dir,
+			 EffectState &empty,
+			 EffectState &defense)
+{
+  const Position target =
+    Board_Table.nextPosition(defenseP,
+			     state.getKingPosition(defenseP),
+			     dir);
+  if (!state.getPieceAt(target).isEmpty())
+  {
+    empty = defense = NOT_EMPTY;
+    return;
+  }
+  const int attack_count = state.countEffect(alt(defenseP), target);
+  const int defense_count = state.countEffect(defenseP, target);
+  if (attack_count == 0)
+  {
+    empty = NO_EFFECT;
+    defense = NO_EFFECT;
+  }
+  else if (defense_count == 1)
+  {
+    empty = MORE_EFFECT_KING_ONLY;
+  }
+  else if (attack_count >= defense_count)
+  {
+    empty = MORE_EFFECT;
+  }
+  else
+  {
+    empty = LESS_EFFECT;
+  }
+  if (defense_count == 1 && attack_count > defense_count)
+  {
+    defense = MORE_EFFECT_KING_ONLY;
+  }
+  else if (attack_count > defense_count)
+  {
+    defense = MORE_EFFECT;
+  }
+  else
+  {
+    defense = LESS_EFFECT;
+  }
+}
+
 template <bool Opening>
 void osl::eval::experimental::
 King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)

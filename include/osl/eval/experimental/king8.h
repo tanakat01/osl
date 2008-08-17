@@ -15,6 +15,37 @@ namespace osl
   {
     namespace experimental
     {
+      class King8Effect
+      {
+      public:
+	enum { DIM = 32 + 32 + 288 + 288 };
+	static void setUp(const Weights &weights);
+	static int eval(const osl::state::NumEffectState &state);
+      private:
+	enum EffectState
+	{
+	  NOT_EMPTY = -1,
+	  NO_EFFECT = 0,
+	  LESS_EFFECT,
+	  MORE_EFFECT,
+	  MORE_EFFECT_KING_ONLY
+	};
+	static CArray<int, 32> empty_table;
+	static CArray<int, 32> defense_table;
+	static CArray<int, 288> empty_y_table;
+	static CArray<int, 288> defense_y_table;
+	static int index(const Direction dir,
+			 EffectState state);
+	static int indexY(Piece king,
+			  const Direction dir,
+			  EffectState state);
+	static void effectState(const NumEffectState &state,
+				const Player defense,
+				const Direction dir,
+				EffectState &empty,
+				EffectState &defense);
+      };
+
       template <bool Opening>
       class King8EffectEmptyPosition
       {
