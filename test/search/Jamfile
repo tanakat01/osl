@@ -1,6 +1,6 @@
 build-project analyzer ;
 
-run-tests [ glob mt*.t.cc progressMt*.t.cc ]
+run-tests [ glob progressMtdfRpID.t.cc ]
         : $(TOP)/test/testOne.cc
           problems.cc mtdfdebug.cc
         : <include>.
