@@ -128,7 +128,7 @@ namespace osl
 
       for (size_t i = 0; i < ninteger; ++i)
       {
-        const int tmp = readInt(ss);
+        const unsigned int tmp = static_cast<unsigned int>(readInt(ss));
         const boost::dynamic_bitset<> mask(size, static_cast<unsigned long>(tmp));
         bits = (bits << integer_size) | mask;
       }
