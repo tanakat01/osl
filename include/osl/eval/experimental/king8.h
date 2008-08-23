@@ -43,7 +43,7 @@ namespace osl
 				const Player defense,
 				const Direction dir,
 				EffectState &empty,
-				EffectState &defense);
+				EffectState &/*defense*/);
       };
 
       template <bool Opening>
