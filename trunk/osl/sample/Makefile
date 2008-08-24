@@ -41,7 +41,7 @@ DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc
 CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
-RATING_SRCS = ratingstat.cc
+RATING_SRCS = ratingstat.cc probability.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc
 
