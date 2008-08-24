@@ -112,7 +112,6 @@ namespace osl
       explicit TacticalSet(bool allow_load_failure=false);
     };
   }
-  extern rating::StandardFeatureSet Standard_Feature_Set;
 }
 
 #endif /* _FEATURESET_H */
