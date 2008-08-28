@@ -66,20 +66,30 @@ namespace osl
 	}
 	static bool setUp(const char *filename);
 	static bool setUp();
+	int progressIndependentValue() const 
+	{
+	  return progress_independent_value + recalculated_value + piece_pair_value;
+	}
+	int openingValue() const 
+	{
+	  return (king_table_opening_value +
+		  piece_stand_opening_value +
+		  king25_empty_opening_value + pawn_opening +
+		  recalculated_opening_value);
+	}
+	int endgameValue() const 
+	{
+	  return (king_table_ending_value +
+		  recalculated_progress_value +
+		  piece_stand_ending_value +
+		  king25_empty_ending_value +
+		  pawn_ending);
+	}
 	int value() const
 	{
-	  return roundUp((progress_independent_value + recalculated_value + piece_pair_value) * 16 +
-			 (king_table_opening_value +
-			  piece_stand_opening_value +
-			  king25_empty_opening_value + pawn_opening +
-			  recalculated_opening_value)
-			 * (16 - progress.progress16().value()) + 
-			 (king_table_ending_value +
-			  recalculated_progress_value +
-			  piece_stand_ending_value +
-			  king25_empty_ending_value +
-			  pawn_ending) *
-			 progress.progress16().value());
+	  return roundUp(progressIndependentValue() * 16 +
+			 openingValue() * (16 - progress.progress16().value()) + 
+			 endgameValue() * progress.progress16().value());
 	}
 	int expect(const NumEffectState &state, Move move) const;
 	void update(const NumEffectState &new_state, Move last_move);
