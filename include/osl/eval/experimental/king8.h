@@ -149,6 +149,29 @@ namespace osl
 				EffectState &/*defense*/);
 	static int index(const Direction dir, EffectState state);
       };
+
+      template <bool Opening>
+      class KingXBlocked
+      {
+      public:
+	enum { DIM = 10 };
+	static void setUp(const Weights &weights);
+	static int eval(const osl::state::NumEffectState &state);
+	template <osl::Player P>
+	static int index(const NumEffectState &state, Position king, int diff);
+	template <osl::Player P>
+	static bool isBlocked(const NumEffectState &state,
+			      int diff);
+      private:
+	static CArray<int, 10> table;
+      };
+
+      class KingXBlockedOpening : public KingXBlocked<true>
+      {
+      };
+      class KingXBlockedEnding : public KingXBlocked<false>
+      {
+      };
     }
   }
 }
