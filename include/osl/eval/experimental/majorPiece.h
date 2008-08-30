@@ -38,6 +38,23 @@ namespace osl
       class BishopYEnding : public MajorY<false, BISHOP>
       {
       };
+
+      template <bool Opening>
+      class RookPawn
+      {
+      public:
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+      private:
+	static int weight;
+      };
+      class RookPawnOpening : public RookPawn<true>
+      {
+      };
+      class RookPawnEnding : public RookPawn<false>
+      {
+      };
     }
   }
 }

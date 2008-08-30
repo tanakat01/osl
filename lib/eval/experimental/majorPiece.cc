@@ -43,6 +43,38 @@ MajorY<Opening, MajorBasic>::eval(const NumEffectState &state)
   return value;
 }
 
+
+template <bool Opening>
+int osl::eval::experimental::RookPawn<Opening>::weight;
+
+template <bool Opening>
+void osl::eval::experimental::
+RookPawn<Opening>::setUp(const Weights &weights)
+{
+  weight = weights.value(0);
+}
+
+template <bool Opening>
+int osl::eval::experimental::RookPawn<Opening>::eval(const NumEffectState &state)
+{
+  int result = 0;
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit;
+       ++i)
+  {
+    const Piece piece = state.getPieceOf(i);
+    if (piece.isOnBoard() && !piece.position().canPromote(piece.owner()) &&
+	!state.isPawnMaskSet(piece.owner(), piece.position().x()))
+    {
+      if (piece.owner() == BLACK)
+	result += weight;
+      else
+	result -= weight;
+    }
+  }
+  return result;
+}
+
 namespace osl
 {
   namespace eval
@@ -53,6 +85,8 @@ namespace osl
       template class MajorY<false, ROOK>;
       template class MajorY<true, BISHOP>;
       template class MajorY<false, BISHOP>;
+      template class RookPawn<true>;
+      template class RookPawn<false>;
     }
   }
 }
