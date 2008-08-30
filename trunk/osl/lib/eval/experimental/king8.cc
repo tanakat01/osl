@@ -464,6 +464,86 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
   return result;
 }
 
+
+template <bool Opening>
+osl::misc::CArray<int, 10> osl::eval::experimental::KingXBlocked<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+KingXBlocked<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < table.size(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+template <osl::Player P>
+int osl::eval::experimental::KingXBlocked<Opening>::index(
+  const NumEffectState &state,
+  Position king, int diff)
+{
+  const int king_x = king.x();
+  if (P == BLACK)
+  {
+    const int target_x = (king_x > 5) ? 10 - king_x : king_x;
+    int x_diff = diff;
+    if (king_x >= 6)
+      x_diff = -x_diff;
+    return target_x - 1 + (x_diff == 1 ? 0 : 5);
+  }
+  else
+  {
+    const int target_x = (king_x > 5) ? 10 - king_x : king_x;
+    int x_diff = diff;
+    if (king_x >= 5)
+      x_diff = -x_diff;
+    return target_x - 1 + (x_diff == 1 ? 0 : 5);
+  }
+}
+
+template <bool Opening>
+template <osl::Player P>
+bool osl::eval::experimental::KingXBlocked<Opening>::isBlocked(
+  const NumEffectState &state,
+  int diff)
+{
+  const Position pos = state.getKingPosition<P>();
+  const int target_x = pos.x() + diff;
+  for (int y = pos.y() - 1; y <= pos.y() + 1; ++y)
+  {
+    Position p(target_x, y);
+    if (p.isOnBoard() && !state.getPieceAt(p).isOnBoardByOwner<P>() &&
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(p))
+
+    {
+      return false;
+    }
+  }
+  return true;
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+KingXBlocked<Opening>::eval(const osl::state::NumEffectState &state)
+{
+  int val = 0;
+  const Position black_king = state.getKingPosition<BLACK>();
+  const Position white_king = state.getKingPosition<WHITE>();
+  if (isBlocked<BLACK>(state, 1))
+    val += table[index<BLACK>(state, black_king, 1)];
+  if (isBlocked<BLACK>(state, -1))
+    val += table[index<BLACK>(state, black_king, -1)];
+  if (isBlocked<WHITE>(state, 1))
+    val -= table[index<WHITE>(state, white_king, 1)];
+  if (isBlocked<WHITE>(state, -1))
+    val -= table[index<WHITE>(state, white_king, -1)];
+  return val;
+}
+
+
+
 namespace osl
 {
   namespace eval
@@ -474,6 +554,8 @@ namespace osl
       template class King8EffectEmptyPosition<false>;
       template class King8EffectDefensePosition<true>;
       template class King8EffectDefensePosition<false>;
+      template class KingXBlocked<true>;
+      template class KingXBlocked<false>;
     }
   }
 }
