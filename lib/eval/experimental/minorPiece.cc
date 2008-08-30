@@ -335,6 +335,56 @@ int osl::eval::experimental::GoldRetreat<Opening>::eval(
   return result;
 }
 
+template <bool Opening>
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightAdvance<Opening>::table;
+
+template <bool Opening>
+bool osl::eval::experimental::
+KnightAdvance<Opening>::cantAdvance(const osl::state::NumEffectState &state,
+				    const osl::Piece knight)
+{
+  const Position uul = Board_Table.nextPosition(knight.owner(),
+						knight.position(),
+						UUL);
+  const Position uur = Board_Table.nextPosition(knight.owner(),
+						knight.position(),
+						UUR);
+  return ((!uul.isOnBoard() ||
+	   state.getPieceAt(uul).isOnBoardByOwner(knight.owner())) &&
+	  (!uur.isOnBoard() ||
+	   state.getPieceAt(uur).isOnBoardByOwner(knight.owner())));
+}
+
+template <bool Opening>
+void osl::eval::experimental::
+KnightAdvance<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i) {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+int osl::eval::experimental::KnightAdvance<Opening>::eval(
+  const NumEffectState &state)
+{
+  int result = 0;
+  for (int i = PtypeTraits<KNIGHT>::indexMin;
+       i < PtypeTraits<KNIGHT>::indexLimit; ++i)
+  {
+    const Piece knight = state.getPieceOf(i);
+    if (knight.isOnBoard() && !knight.isPromoted() &&
+	cantAdvance(state, knight))
+    {
+      if (knight.owner() == BLACK)
+	result += table[index(knight.owner(), knight.position())];
+      else
+	result -= table[index(knight.owner(), knight.position())];
+    }
+  }
+  return result;
+}
+
 
 namespace osl
 {
@@ -352,6 +402,8 @@ namespace osl
       template class SilverRetreat<false>;
       template class GoldRetreat<true>;
       template class GoldRetreat<false>;
+      template class KnightAdvance<true>;
+      template class KnightAdvance<false>;
     }
   }
 }
