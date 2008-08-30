@@ -133,6 +133,30 @@ namespace osl
       class GoldRetreatEnding : public GoldRetreat<false>
       {
       };
+
+      template <bool Opening>
+      class KnightAdvance
+      {
+      public:
+	enum { DIM = 9 };
+      private:
+	static CArray<int, 9> table;
+	static int index(Player P, Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
+	}
+	static bool cantAdvance(const NumEffectState &state,
+				const Piece knight);
+      public:
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+      };
+      class KnightAdvanceOpening : public KnightAdvance<true>
+      {
+      };
+      class KnightAdvanceEnding : public KnightAdvance<false>
+      {
+      };
     }
   }
 }
