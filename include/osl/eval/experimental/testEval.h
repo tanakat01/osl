@@ -16,6 +16,9 @@
 #include "osl/eval/experimental/kingTable.h"
 #include "osl/eval/experimental/piecePair.h"
 #include "osl/eval/experimental/king8.h"
+#include "osl/progress/experimental/testProgress.h"
+
+//#define USE_TEST_PROGRESS
 
 namespace osl
 {
@@ -23,13 +26,18 @@ namespace osl
   {
     namespace experimental
     {
+      using namespace osl::progress::experimental;
       class TestEval
       {
       private:
 	static bool initialized_flag;
 	static Weights piece_pair_weights;
 	static int progress_weight;
+#ifdef USE_TEST_PROGRESS
+	osl::progress::experimental::TestProgress progress;
+#else
 	osl::progress::Effect5x3 progress;
+#endif
 	// Progress independent
 	PieceEval piece;
 	PiecePair piece_pair;
@@ -87,9 +95,15 @@ namespace osl
 	}
 	int value() const
 	{
+#ifdef USE_TEST_PROGRESS
+	  return roundUp(progressIndependentValue() * TestProgress::maxProgress() +
+			 openingValue() * (TestProgress::maxProgress() - progress.progress()) + 
+			 endgameValue() * progress.progress());
+#else
 	  return roundUp(progressIndependentValue() * 16 +
 			 openingValue() * (16 - progress.progress16().value()) + 
 			 endgameValue() * progress.progress16().value());
+#endif
 	}
 	int expect(const NumEffectState &state, Move move) const;
 	void update(const NumEffectState &new_state, Move last_move);
@@ -106,14 +120,24 @@ namespace osl
       public:
 	static int infty()
 	{
+#ifdef USE_TEST_PROGRESS
+	  return 57984 * TestProgress::maxProgress();
+#else
 	  return 57984 * 16;
+#endif
 	}
 	static int captureValue(PtypeO ptypeO) {
 	  assert(isValidPtypeO(ptypeO));
 	  return roundUp((-PieceEval::value(ptypeO) +
-			  PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO))))) * 16);
+			  PieceEval::value(newPtypeO(alt(getOwner(ptypeO)), unpromote(getPtype(ptypeO))))) * seeScale());
 	}
-	static int seeScale() { return 16; }
+	static int seeScale() {
+#ifdef USE_TEST_PROGRESS
+	  return TestProgress::maxProgress();
+#else
+	  return 16;
+#endif
+	}
       };
     }
   }
