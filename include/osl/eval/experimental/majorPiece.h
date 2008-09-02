@@ -55,6 +55,24 @@ namespace osl
       class RookPawnEnding : public RookPawn<false>
       {
       };
+
+      template <bool Opening>
+      class AllMajor
+      {
+      public:
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights);
+	static int eval(int black_major_count);
+      private:
+	static int weight;
+      };
+
+      class AllMajorOpening : public AllMajor<true>
+      {
+      };
+      class AllMajorEnding : public AllMajor<false>
+      {
+      };
     }
   }
 }

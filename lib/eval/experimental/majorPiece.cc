@@ -75,6 +75,28 @@ int osl::eval::experimental::RookPawn<Opening>::eval(const NumEffectState &state
   return result;
 }
 
+
+template <bool Opening>
+int osl::eval::experimental::AllMajor<Opening>::weight;
+
+template <bool Opening>
+void osl::eval::experimental::
+AllMajor<Opening>::setUp(const Weights &weights)
+{
+  weight = weights.value(0);
+}
+
+template <bool Opening>
+int osl::eval::experimental::AllMajor<Opening>::eval(int black_major_count)
+{
+  if (black_major_count == 4)
+    return weight;
+  else if (black_major_count == 0)
+    return -weight;
+
+  return 0;
+}
+
 namespace osl
 {
   namespace eval
@@ -87,6 +109,8 @@ namespace osl
       template class MajorY<false, BISHOP>;
       template class RookPawn<true>;
       template class RookPawn<false>;
+      template class AllMajor<true>;
+      template class AllMajor<false>;
     }
   }
 }
