@@ -192,6 +192,16 @@ TestEval::expect(const NumEffectState &state, Move move) const
     return value();
   int value = piece.evalWithUpdate(state, move, progress_independent_value);
 
+#ifdef USE_TEST_PROGRESS
+  return roundUp((value + recalculated_value + 
+		  piece_pair_value) * TestProgress::maxProgress() +
+		 (king_table_opening_value + piece_stand_opening_value +
+		  pawn_opening + recalculated_opening_value) *
+		 (TestProgress::maxProgress() - progress.progress()) +
+		 (king_table_ending_value + recalculated_progress_value +
+		  piece_stand_ending_value + pawn_ending) *
+		 progress.progress());
+#else
   return roundUp((value + recalculated_value + 
 		  + piece_pair_value) * 16 +
 		 (king_table_opening_value + piece_stand_opening_value +
@@ -200,6 +210,7 @@ TestEval::expect(const NumEffectState &state, Move move) const
 		 (king_table_ending_value + recalculated_progress_value +
 		  piece_stand_ending_value + pawn_ending) *
 		 progress.progress16().value());
+#endif
 }
 
 void osl::eval::experimental::
