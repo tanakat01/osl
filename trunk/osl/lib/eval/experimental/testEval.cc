@@ -74,6 +74,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<GoldRetreatOpening>(is);
   read_count += setUpOne<SilverRetreatOpening>(is);
   read_count += setUpOne<KnightAdvanceOpening>(is);
+  read_count += setUpOne<AllMajorOpening>(is);
+  read_count += setUpOne<KingXBlockedOpening>(is);
+  read_count += setUpOne<RookPawnOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -88,6 +91,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<GoldRetreatEnding>(is);
   read_count += setUpOne<SilverRetreatEnding>(is);
   read_count += setUpOne<KnightAdvanceEnding>(is);
+  read_count += setUpOne<AllMajorEnding>(is);
+  read_count += setUpOne<KingXBlockedEnding>(is);
+  read_count += setUpOne<RookPawnEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -121,6 +127,20 @@ TestEval::TestEval(const NumEffectState &state)
     if (state.getPieceOf(i).owner() == BLACK)
       ++black_pawn_count;
   }
+  black_major_count = 0;
+  black_pawn_count = 0;
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == BLACK)
+      ++black_major_count;
+  }
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit; ++i)
+  {
+    if (state.getPieceOf(i).owner() == BLACK)
+      ++black_major_count;
+  }
   pin_mask[playerToIndex(WHITE)] =
     osl::effect_util::Pin::make(state, WHITE);
   pin_mask[playerToIndex(BLACK)] =
@@ -138,7 +158,8 @@ TestEval::TestEval(const NumEffectState &state)
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
     RookYOpening::eval(state) + BishopYOpening::eval(state) +
     GoldRetreatOpening::eval(state) + SilverRetreatOpening::eval(state) +
-    KnightAdvanceOpening::eval(state);
+    KnightAdvanceOpening::eval(state) + AllMajorOpening::eval(black_major_count) +
+    KingXBlockedOpening::eval(state) + RookPawnOpening::eval(state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -173,7 +194,8 @@ TestEval::TestEval(const NumEffectState &state)
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
     RookYEnding::eval(state) + BishopYEnding::eval(state) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
-    KnightAdvanceEnding::eval(state);
+    KnightAdvanceEnding::eval(state) + AllMajorEnding::eval(black_major_count) +
+    KingXBlockedEnding::eval(state) + RookPawnEnding::eval(state);
 
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
@@ -229,6 +251,13 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
       else
 	--black_pawn_count;
     }
+    if (isMajorBasic(base))
+    {
+      if (last_move.player() == BLACK)
+	++black_major_count;
+      else
+	--black_major_count;
+    }
   }
   progress.update(new_state, last_move);
   pin_mask[playerToIndex(WHITE)] =
@@ -249,9 +278,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
     RookYOpening::eval(new_state) + BishopYOpening::eval(new_state) +
-    GoldRetreatOpening::eval(new_state) +
-    SilverRetreatOpening::eval(new_state) +
-    KnightAdvanceOpening::eval(new_state);
+    GoldRetreatOpening::eval(new_state) + SilverRetreatOpening::eval(new_state) +
+    KnightAdvanceOpening::eval(new_state) + AllMajorOpening::eval(black_major_count) +
+    KingXBlockedOpening::eval(new_state) + RookPawnOpening::eval(new_state);
 
   int black_attack_effect, black_attack_piece,
     white_attack_effect, white_attack_piece;
@@ -289,7 +318,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     NoPawnOnStandEnding::eval(new_state, black_pawn_count) +
     RookYEnding::eval(new_state) + BishopYEnding::eval(new_state) +
     GoldRetreatEnding::eval(new_state) + SilverRetreatEnding::eval(new_state) +
-    KnightAdvanceEnding::eval(new_state);
+    KnightAdvanceEnding::eval(new_state) + AllMajorEnding::eval(black_major_count) +
+    KingXBlockedEnding::eval(new_state) + RookPawnEnding::eval(new_state);
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
   king_table_opening_value =

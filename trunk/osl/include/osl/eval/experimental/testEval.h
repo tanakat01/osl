@@ -59,6 +59,7 @@ namespace osl
 	  king25_empty_ending_value,
 	  pawn_opening, pawn_ending;
 	int black_pawn_count;
+	int black_major_count;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
