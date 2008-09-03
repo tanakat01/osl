@@ -24,7 +24,7 @@ namespace osl
 	static int progressOne(const NumEffectState &state);
       public:
 	TestProgress(const NumEffectState &state);
-	const int progress() const
+	int progress() const
 	{
 	  return
 	    std::max(std::min(progresses[0] + progresses[1] +
