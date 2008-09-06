@@ -156,31 +156,32 @@ King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::EffectState
-osl::eval::experimental::King8EffectEmptyPosition<Opening>::effectState(
-  const NumEffectState &state,
-  const Player defense,
-  const Direction dir) const
+struct osl::eval::experimental::King8EffectEmptyPosition<Opening>::
+    MakeEffectStateSimple
 {
-  const Position target =
-    Board_Table.nextPosition(defense,
-			     state.getKingPosition(defense),
-			     dir);
-  if (!state.getPieceAt(target).isEmpty())
-    return NOT_EMPTY;
-
-  const int attack_count = state.countEffect(alt(defense), target);
-  if (attack_count == 0)
-    return NO_EFFECT;
-  const int defense_count = state.countEffect(defense, target);
-  if (defense_count == 1)
-    return MORE_EFFECT_KING_ONLY;
-  else if (attack_count >= defense_count)
-    return MORE_EFFECT;
-  else
-    return LESS_EFFECT;
-}
-
+  EffectState operator()(const NumEffectState &state,
+			 const Player defense,
+			 const Direction dir) const
+  {
+    const Position target =
+      Board_Table.nextPosition(defense,
+			       state.getKingPosition(defense),
+			       dir);
+    if (!state.getPieceAt(target).isEmpty())
+      return NOT_EMPTY;
+	
+    const int attack_count = state.countEffect(alt(defense), target);
+    if (attack_count == 0)
+      return NO_EFFECT;
+    const int defense_count = state.countEffect(defense, target);
+    if (defense_count == 1)
+      return MORE_EFFECT_KING_ONLY;
+    else if (attack_count >= defense_count)
+      return MORE_EFFECT;
+    else
+      return LESS_EFFECT;
+  }
+};
 template <bool Opening>
 int osl::eval::experimental::
 King8EffectEmptyPosition<Opening>::index(const Direction dir,
@@ -190,19 +191,25 @@ King8EffectEmptyPosition<Opening>::index(const Direction dir,
 }
 
 template <bool Opening>
-int osl::eval::experimental::
-King8EffectEmptyPosition<Opening>::eval(const osl::state::NumEffectState &state) const
+template <class MakeEffectState>
+int
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+ osl::eval::experimental::
+King8EffectEmptyPosition<Opening>::evalCommon(const osl::state::NumEffectState &state) const
 {
+  MakeEffectState f;
   int result = 0;
   for (int i = UL; i <= DR; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
-    const EffectState black_effect_state = effectState(state, BLACK, dir);
+    const EffectState black_effect_state = f(state, BLACK, dir);
     if (black_effect_state != NOT_EMPTY)
     {
       result -= table[index(dir, black_effect_state)];
     }
-    const EffectState white_effect_state = effectState(state, WHITE, dir);
+    const EffectState white_effect_state = f(state, WHITE, dir);
     if (white_effect_state != NOT_EMPTY)
     {
       result += table[index(dir, white_effect_state)];
@@ -210,6 +217,15 @@ King8EffectEmptyPosition<Opening>::eval(const osl::state::NumEffectState &state)
   }
 
   return result;
+}
+
+int osl::eval::experimental::King8EffectEmptyPositionOpening::eval(const osl::state::NumEffectState &state) const
+{
+  return evalCommon<MakeEffectStateSimple>(state);
+}
+int osl::eval::experimental::King8EffectEmptyPositionEnding::eval(const osl::state::NumEffectState &state) const
+{
+  return evalCommon<MakeEffectStateSimple>(state);
 }
 
 template <bool Opening>
@@ -224,31 +240,34 @@ King8EffectDefensePosition<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::EffectState
-osl::eval::experimental::King8EffectDefensePosition<Opening>::effectState(
-  const NumEffectState &state,
-  const Player defense,
-  const Direction dir) const
+struct osl::eval::experimental::King8EffectDefensePosition<Opening>::
+    MakeEffectStateDefense
 {
-  const Position target =
-    Board_Table.nextPosition(defense,
-			     state.getKingPosition(defense),
-			     dir);
-  if (!state.getPieceAt(target).isOnBoardByOwner(defense))
-    return King8EffectEmptyPosition<Opening>::NOT_EMPTY;
+  typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::
+  EffectState operator()(const NumEffectState &state,
+			 const Player defense,
+			 const Direction dir) const
+  {
+    const Position target =
+      Board_Table.nextPosition(defense,
+			       state.getKingPosition(defense),
+			       dir);
+    if (!state.getPieceAt(target).isOnBoardByOwner(defense))
+      return King8EffectEmptyPosition<Opening>::NOT_EMPTY;
 
-  const int attack_count = state.countEffect(alt(defense), target);
-  if (attack_count == 0)
-    return King8EffectEmptyPosition<Opening>::NO_EFFECT;
+    const int attack_count = state.countEffect(alt(defense), target);
+    if (attack_count == 0)
+      return King8EffectEmptyPosition<Opening>::NO_EFFECT;
 
-  const int defense_count = state.countEffect(defense, target);
-  if (defense_count == 1 && attack_count > defense_count)
-    return King8EffectEmptyPosition<Opening>::MORE_EFFECT_KING_ONLY;
-  else if (attack_count > defense_count)
-    return King8EffectEmptyPosition<Opening>::MORE_EFFECT;
-  else
-    return King8EffectEmptyPosition<Opening>::LESS_EFFECT;
-}
+    const int defense_count = state.countEffect(defense, target);
+    if (defense_count == 1 && attack_count > defense_count)
+      return King8EffectEmptyPosition<Opening>::MORE_EFFECT_KING_ONLY;
+    else if (attack_count > defense_count)
+      return King8EffectEmptyPosition<Opening>::MORE_EFFECT;
+    else
+      return King8EffectEmptyPosition<Opening>::LESS_EFFECT;
+  }
+};
 
 
 osl::misc::CArray<int, osl::eval::experimental::King8EffectAll::ONE_DIM>
@@ -559,3 +578,7 @@ namespace osl
     }
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
