@@ -237,17 +237,21 @@ SilverRetreat<Opening>::canRetreat(const osl::state::NumEffectState &state,
   {
     Position dl = Board_Table.nextPosition(silver.owner(),
 					   silver.position(), DL);
-    Position dr = Board_Table.nextPosition(silver.owner(),
-					   silver.position(), DR);
-    if ((!dl.isOnBoard() ||
-	 state.getPieceAt(dl).isOnBoardByOwner(silver.owner()) ||
-	 state.hasEffectBy(alt(silver.owner()), dl)) &&
-	(!dr.isOnBoard() ||
-	 state.getPieceAt(dr).isOnBoardByOwner(silver.owner()) ||
-	 state.hasEffectBy(alt(silver.owner()), dr)))
+    Piece pdl = state.getPieceAt(dl);
+    if (pdl.isEdge() ||
+	pdl.isOnBoardByOwner(silver.owner()) ||
+	state.hasEffectBy(alt(silver.owner()), dl))
     {
-      return false;
-    }
+      Position dr = Board_Table.nextPosition(silver.owner(),
+					     silver.position(), DR);
+      Piece pdr = state.getPieceAt(dr);
+      if (pdr.isEdge() ||
+	  pdr.isOnBoardByOwner(silver.owner()) ||
+	  state.hasEffectBy(alt(silver.owner()), dr))
+      {
+	return false;
+      }
+    }    
   }
   return true;
 }
@@ -407,3 +411,7 @@ namespace osl
     }
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

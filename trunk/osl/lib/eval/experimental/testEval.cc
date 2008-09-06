@@ -165,11 +165,10 @@ TestEval::TestEval(const NumEffectState &state)
     white_attack_effect, white_attack_piece;
   int black_defense_effect, black_defense_piece,
     white_defense_effect, white_defense_piece;
-  King25EffectBoth::countEffectAndPiecesBoth(state,
-					     osl::BLACK,
+  King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state,
 					     black_attack_effect, black_attack_piece,
 					     white_defense_effect, white_defense_piece);
-  King25EffectBoth::countEffectAndPiecesBoth(state, osl::WHITE,
+  King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, 
 					     white_attack_effect, white_attack_piece,
 					     black_defense_effect, black_defense_piece);
   recalculated_progress_value =
@@ -286,13 +285,12 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     white_attack_effect, white_attack_piece;
   int black_defense_effect, black_defense_piece,
     white_defense_effect, white_defense_piece;
-  King25EffectBoth::countEffectAndPiecesBoth(
+  King25EffectBoth::countEffectAndPiecesBoth<BLACK>(
     new_state,
-    osl::BLACK,
     black_attack_effect, black_attack_piece,
     white_defense_effect, white_defense_piece);
-  King25EffectBoth::countEffectAndPiecesBoth(
-    new_state, osl::WHITE,
+  King25EffectBoth::countEffectAndPiecesBoth<WHITE>(
+    new_state, 
     white_attack_effect, white_attack_piece,
     black_defense_effect, black_defense_piece);
   recalculated_progress_value =

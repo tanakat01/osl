@@ -68,8 +68,10 @@ namespace osl
 	int evalCommon(const osl::state::NumEffectState &state) const;
       protected:
 	struct MakeEffectStateSimple;
-	int index(const Direction dir,
-		  EffectState state) const;
+	int index(const Direction dir, EffectState state) const
+	{
+	  return dir * 4 + state;
+	}
       };
 
       class King8EffectEmptyPositionOpening
