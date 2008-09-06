@@ -424,6 +424,131 @@ King25EffectEach<Opening>::eval(const NumEffectState &state)
 }
 
 
+template <bool Opening>
+osl::misc::CArray<int, 1125> osl::eval::experimental::King25EmptyAbs<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+King25EmptyAbs<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+template <osl::Player player>
+int osl::eval::experimental::King25EmptyAbs<Opening>::index(Position king,
+							    Position target)
+{
+  int x, target_x;
+  if ((player == BLACK && king.x() >= 6) ||
+      (player == WHITE && king.x() >= 5))
+  {
+    x = 10 - king.x();
+    target_x = 10 - target.x();
+  }
+  else
+  {
+    x = king.x();
+    target_x = target.x();
+  }
+  const int y = (player == BLACK ? king.y() : 10 - king.y());
+  const int target_y = (player == BLACK ? target.y() : 10 - target.y());
+
+  return target_y - y + 2 + (target_x - x + 2 ) * 5 + (y - 1) * 5 * 5
+    + (x - 1) * 5 * 5 * 9;
+}
+
+template <bool Opening>
+template <osl::Player Defense>
+int osl::eval::experimental::King25EmptyAbs<Opening>::evalOne(
+  const osl::state::NumEffectState &state)
+{
+  int result = 0;
+  const Position king = state.getKingPosition<Defense>();
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+  for (int x = min_x; x <= max_x; ++x)
+  {
+    for (int y = min_y; y <= max_y; ++y)
+    {
+      Position target(x, y);
+      if (target.isOnBoard() && state.getPieceAt(target).isEmpty())
+      {
+	result += table[index<Defense>(king, target)];
+      }
+    }
+  }
+  if (Defense == BLACK)
+    return result;
+  else
+    return -result;
+}
+
+template <bool Opening>
+int osl::eval::experimental::King25EmptyAbs<Opening>::eval(
+  const osl::state::NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+template <bool Opening>
+int osl::eval::experimental::King25EmptyAbs<Opening>::evalWithUpdate(
+  const osl::state::NumEffectState &state, osl::Move moved,
+  int last_value)
+{
+  if (moved.ptype() == osl::KING)
+  {
+    return eval(state);
+  }
+  const osl::Position self_king = state.getKingPosition(moved.player());
+  const osl::Position opp_king = state.getKingPosition(alt(moved.player()));
+  int result = last_value;
+
+  if (!moved.isDrop())
+  {
+    const Position from = moved.from();
+    if (std::abs(self_king.x() - moved.from().x()) <= 2 &&
+	std::abs(self_king.y() - moved.from().y()) <= 2)
+    {
+      result += table[index(self_king, moved.from(), moved.player())] *
+	(moved.player() == BLACK ? 1 : -1);
+    }
+
+    if (std::abs(opp_king.x() - moved.from().x()) <= 2 &&
+	std::abs(opp_king.y() - moved.from().y()) <= 2)
+    {
+      result -= table[index(opp_king, moved.from(), alt(moved.player()))] *
+	(moved.player() == BLACK ? 1 : -1);
+    }
+  }
+
+  Ptype captured = moved.capturePtype();
+  if (captured == PTYPE_EMPTY)
+  {
+    const Position to = moved.to();
+    if (std::abs(self_king.x() - moved.to().x()) <= 2 &&
+	std::abs(self_king.y() - moved.to().y()) <= 2)
+    {
+      result -= table[index(self_king, moved.to(), moved.player())] *
+	(moved.player() == BLACK ? 1 : -1);
+    }
+    if (std::abs(opp_king.x() - moved.to().x()) <= 2 &&
+	std::abs(opp_king.y() - moved.to().y()) <= 2)
+    {
+      result += table[index(opp_king, moved.to(), alt(moved.player()))] *
+	(moved.player() == BLACK ? 1 : -1);
+    }
+  }
+  return result;
+}
+
+
+
 namespace osl
 {
   namespace eval
@@ -436,6 +561,8 @@ namespace osl
       template class King25EmptyPositionNoEffect<false>;
       template class King25EffectEach<true>;
       template class King25EffectEach<false>;
+      template class King25EmptyAbs<true>;
+      template class King25EmptyAbs<false>;
 
       template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, int&, int&, int&, int&);
       template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, int&, int&, int&, int&);
