@@ -145,6 +145,40 @@ namespace osl
       };
 
       template <bool Opening>
+      class King25EmptyAbs
+      {
+      public:
+	enum { DIM = 5 * 5 * 5 * 9 };
+      private:
+	static CArray<int, 1125> table;
+	template <Player player>
+	static int index(Position king,
+			 Position target);
+	static int index(Position king,
+			 Position target, Player player) {
+	  if (player == BLACK)
+	    return index<BLACK>(king, target);
+	  else
+	    return index<WHITE>(king, target);
+	}
+	template <Player Defense>
+	static int evalOne(const osl::state::NumEffectState &state);
+      public:
+	static int evalWithUpdate(
+	  const NumEffectState &state, osl::Move moved,
+	  int last_value);
+	static void setUp(const Weights &weigths);
+	static int eval(const osl::state::NumEffectState &state);
+      };
+
+      class King25EmptyAbsOpening : public King25EmptyAbs<true>
+      {
+      };
+      class King25EmptyAbsEnding : public King25EmptyAbs<false>
+      {
+      };
+
+      template <bool Opening>
       class King25EffectEach
       {
       public:
