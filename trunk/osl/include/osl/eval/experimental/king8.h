@@ -64,11 +64,10 @@ namespace osl
 	};
 	static void setUp(const Weights &weights);
 	King8EffectEmptyPosition() { }
-	int eval(const osl::state::NumEffectState &state) const;
+	template <class MakeEffectState>
+	int evalCommon(const osl::state::NumEffectState &state) const;
       protected:
-	virtual EffectState effectState(const NumEffectState &state,
-					const Player defense,
-					const Direction dir) const;
+	struct MakeEffectStateSimple;
 	int index(const Direction dir,
 		  EffectState state) const;
       };
@@ -78,12 +77,14 @@ namespace osl
       {
       public:
 	King8EffectEmptyPositionOpening() : King8EffectEmptyPosition<true>() { }
+	int eval(const osl::state::NumEffectState &state) const;
       };
       class King8EffectEmptyPositionEnding
 	: public King8EffectEmptyPosition<false>
       {
       public:
 	King8EffectEmptyPositionEnding() : King8EffectEmptyPosition<false>() { }
+	int eval(const osl::state::NumEffectState &state) const;
       };
 
       template <bool Opening>
@@ -94,11 +95,12 @@ namespace osl
       public:
 	static void setUp(const Weights &weights);
 	King8EffectDefensePosition() : King8EffectEmptyPosition<Opening>() { }
+	int eval(const osl::state::NumEffectState &state) const
+	{
+	  return this->template evalCommon<MakeEffectStateDefense>(state);
+	}
       protected:
-	typename King8EffectEmptyPosition<Opening>::EffectState
-	effectState(const NumEffectState &state,
-				const Player defense,
-				const Direction dir) const;
+	struct MakeEffectStateDefense;
       };
 
       class King8EffectDefensePositionOpening
