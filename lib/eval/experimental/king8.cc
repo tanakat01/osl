@@ -182,13 +182,6 @@ struct osl::eval::experimental::King8EffectEmptyPosition<Opening>::
       return LESS_EFFECT;
   }
 };
-template <bool Opening>
-int osl::eval::experimental::
-King8EffectEmptyPosition<Opening>::index(const Direction dir,
-				EffectState state) const
-{
-  return dir * 4 + state;
-}
 
 template <bool Opening>
 template <class MakeEffectState>

@@ -25,10 +25,20 @@ namespace osl
 	int index(const NumEffectState &state,
 		  const PtypeO ptypeO,
 		  const Position position,
-		  bool same_king) const;
+		  bool same_king) const
+	{
+	  const Position king = state.getKingPosition(
+	    same_king ? getOwner(ptypeO) : alt(getOwner(ptypeO)));
+	  return std::abs(position.x() - king.x()) * 17 +
+	    (getOwner(ptypeO) == BLACK ? (king.y() - position.y()) :
+	     (position.y() - king.y())) + 8;
+	}
 	int index(const NumEffectState &state,
 		  const Piece piece,
-		  bool same_king) const;
+		  bool same_king) const
+	{
+	  return index(state, piece.ptypeO(), piece.position(), same_king);
+	}
       public:
 	enum { DIM = ((osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) *
 		      (17 * 9)) * 2};
@@ -71,9 +81,9 @@ namespace osl
       private:
 	static int index(int effect, int piece_count);
       public:
+	template <Player Attack>
 	static void countEffectAndPiecesBoth(
 	  const osl::state::NumEffectState &state,
-	  const osl::Player attack,
 	  int &attack_effect,
 	  int &attack_piece,
 	  int &defense_effect,
@@ -115,7 +125,10 @@ namespace osl
 	static CArray<int, 15> table;
 	template <Player defense>
 	static int evalOne(const NumEffectState &state);
-	static int index(int rel_x, int rel_y);
+	static int index(int rel_x, int rel_y)
+	{
+	  return (rel_y + 2) * 3 + std::abs(rel_x);
+	}
       public:
 	static void setUp(const Weights &weigths);
 	static int eval(const NumEffectState &state);

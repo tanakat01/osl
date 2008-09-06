@@ -29,29 +29,6 @@ KingPieceRelative<N>::setUp(const Weights &weights)
 
 template <int N>
 int osl::eval::experimental::
-KingPieceRelative<N>::index(const NumEffectState &state,
-			    const PtypeO ptypeO,
-			    const Position position,
-			    bool same_king) const
-{
-  const Position king = state.getKingPosition(
-    same_king ? getOwner(ptypeO) : alt(getOwner(ptypeO)));
-  return std::abs(position.x() - king.x()) * 17 +
-    (getOwner(ptypeO) == BLACK ? (king.y() - position.y()) :
-     (position.y() - king.y())) + 8;
-}
-
-template <int N>
-int osl::eval::experimental::
-KingPieceRelative<N>::index(const NumEffectState &state,
-			    const Piece piece,
-			    bool same_king) const
-{
-  return index(state, piece.ptypeO(), piece.position(), same_king);
-}
-
-template <int N>
-int osl::eval::experimental::
 KingPieceRelative<N>::eval(const NumEffectState &state) const
 {
   int value = 0;
@@ -216,15 +193,16 @@ King25EffectBoth::setUp(const Weights &weights)
   }
 }
 
-void osl::eval::experimental::King25EffectBoth::countEffectAndPiecesBoth(
+template <osl::Player Attack>
+void
+ osl::eval::experimental::King25EffectBoth::countEffectAndPiecesBoth(
   const osl::state::NumEffectState &state,
-  const osl::Player attack,
   int &attack_effect,
   int &attack_piece,
   int &defense_effect,
   int &defense_piece)
 {
-  const Position king = state.getKingPosition(alt(attack));
+  const Position king = state.getKingPosition(alt(Attack));
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -238,16 +216,16 @@ void osl::eval::experimental::King25EffectBoth::countEffectAndPiecesBoth(
     for (int x = min_x; x <= max_x; ++x)
     {
       const Position target(x, y);
-      attack_count += state.countEffect(attack, target);
-      defense_count += state.countEffect(alt(attack), target);
+      attack_count += state.countEffect(Attack, target);
+      defense_count += state.countEffect(alt(Attack), target);
       mask = mask | state.getEffect(target);
     }
   }
   attack_effect = std::min(255, attack_count);
   defense_effect = std::min(255, defense_count);
-  PieceMask attack_mask = mask & state.getOnBoardMask(attack);
+  PieceMask attack_mask = mask & state.getOnBoardMask(Attack);
   attack_piece = std::min(16,  attack_mask.countBit());
-  PieceMask defense_mask = mask & state.getOnBoardMask(alt(attack));
+  PieceMask defense_mask = mask & state.getOnBoardMask(alt(Attack));
   defense_piece = std::min(16,  defense_mask.countBit());
 }
 
@@ -328,15 +306,9 @@ King25EmptyPositionNoEffect<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-int osl::eval::experimental::
-King25EmptyPositionNoEffect<Opening>::index(int rel_x, int rel_y)
-{
-  return (rel_y + 2) * 3 + std::abs(rel_x);
-}
-
-template <bool Opening>
 template <osl::Player defense>
-int osl::eval::experimental::
+int
+ osl::eval::experimental::
 King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
 {
   int result = 0;
@@ -346,12 +318,17 @@ King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
   const int max_y = std::min(9, king.y() + 2);
+
+  PieceMask pieces=state.getOnBoardMask(defense);
+  pieces.reset(king_piece.number());
+
   for (int x = min_x; x <= max_x; ++x)
   {
     for (int y = min_y; y <= max_y; ++y)
     {
       Position target(x, y);
-      if (! state.hasEffectNotBy(defense, king_piece, target))
+      if (! /*state.hasEffectNotBy(defense, king_piece, target)*/
+	  (pieces & state.getEffect(target)).any())
       {
 	if (defense == BLACK)
 	  result += table[index(x - king.x(), y - king.y())];
@@ -459,6 +436,13 @@ namespace osl
       template class King25EmptyPositionNoEffect<false>;
       template class King25EffectEach<true>;
       template class King25EffectEach<false>;
+
+      template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, int&, int&, int&, int&);
+      template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, int&, int&, int&, int&);
     }
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
