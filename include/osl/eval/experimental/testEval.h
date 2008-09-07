@@ -84,16 +84,17 @@ namespace osl
 	{
 	  return (king_table_opening_value +
 		  piece_stand_opening_value +
-		  king25_empty_opening_value + pawn_opening +
+		  king25_empty_opening_value +
+		  pawn_opening +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
 	{
 	  return (king_table_ending_value +
-		  recalculated_progress_value +
 		  piece_stand_ending_value +
 		  king25_empty_ending_value +
-		  pawn_ending);
+		  pawn_ending +
+		  recalculated_progress_value);
 	}
 	int value() const
 	{
