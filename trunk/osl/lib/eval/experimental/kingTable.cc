@@ -327,9 +327,9 @@ King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
     for (int y = min_y; y <= max_y; ++y)
     {
       Position target(x, y);
-      if (! /*state.hasEffectNotBy(defense, king_piece, target)*/
-	  (pieces & state.getEffect(target)).any() &&
-	  state.getPieceAt(target).isEmpty())
+      if (state.getPieceAt(target).isEmpty()
+	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
+	  (pieces & state.getEffect(target)).any())
       {
 	if (defense == BLACK)
 	  result += table[index(x - king.x(), y - king.y())];

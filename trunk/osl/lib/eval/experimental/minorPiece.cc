@@ -347,16 +347,22 @@ bool osl::eval::experimental::
 KnightAdvance<Opening>::cantAdvance(const osl::state::NumEffectState &state,
 				    const osl::Piece knight)
 {
+  // knight が敵陣一段目にいないと仮定
+  // もしいる場合はPosition(1,1)のUURが駒台に衝突
   const Position uul = Board_Table.nextPosition(knight.owner(),
 						knight.position(),
 						UUL);
-  const Position uur = Board_Table.nextPosition(knight.owner(),
+  const Piece puul = state.getPieceAt(uul);
+  if (puul.isEdge() || puul.isOnBoardByOwner(knight.owner()))
+  {
+    const Position uur = Board_Table.nextPosition(knight.owner(),
 						knight.position(),
 						UUR);
-  return ((!uul.isOnBoard() ||
-	   state.getPieceAt(uul).isOnBoardByOwner(knight.owner())) &&
-	  (!uur.isOnBoard() ||
-	   state.getPieceAt(uur).isOnBoardByOwner(knight.owner())));
+    const Piece puur = state.getPieceAt(uur);
+    if (puur.isEdge() || puur.isOnBoardByOwner(knight.owner()))
+      return true;
+  }
+  return false;
 }
 
 template <bool Opening>

@@ -525,10 +525,10 @@ bool osl::eval::experimental::KingXBlocked<Opening>::isBlocked(
   const int target_x = pos.x() + diff;
   for (int y = pos.y() - 1; y <= pos.y() + 1; ++y)
   {
-    Position p(target_x, y);
-    if (p.isOnBoard() && !state.getPieceAt(p).isOnBoardByOwner<P>() &&
-	!state.hasEffectBy<PlayerTraits<P>::opponent>(p))
-
+    Position target(target_x, y);
+    Piece p(state.getPieceAt(target));
+    if ((!p.isEdge()) && ! p.isOnBoardByOwner<P>() &&
+	!state.hasEffectBy<PlayerTraits<P>::opponent>(target))
     {
       return false;
     }
