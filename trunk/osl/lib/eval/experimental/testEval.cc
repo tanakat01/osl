@@ -133,7 +133,6 @@ TestEval::TestEval(const NumEffectState &state)
       ++black_pawn_count;
   }
   black_major_count = 0;
-  black_pawn_count = 0;
   black_gold_count = 0;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit; ++i)
