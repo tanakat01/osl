@@ -2,8 +2,9 @@
 
 osl::misc::CArray<int, osl::PTYPE_SIZE>
 osl::eval::experimental::SimplePin::table;
+template <bool Opening>
 osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9>
-osl::eval::experimental::Pin::table;
+osl::eval::experimental::Pin<Opening>::table;
 
 void osl::eval::experimental::
 SimplePin::setUp(const Weights &weights)
@@ -34,16 +35,18 @@ SimplePin::eval(const NumEffectState &state,
 }
 
 
+template <bool Opening>
 int osl::eval::experimental::
-Pin::index(const Position king, const Piece piece) const
+Pin<Opening>::index(const Position king, const Piece piece)
 {
   return std::abs(piece.position().x() - king.x()) * 17 +
     (piece.owner() == BLACK ? (king.y() - piece.position().y()) :
      (piece.position().y() - king.y())) + 8;
 }
 
+template <bool Opening>
 void osl::eval::experimental::
-Pin::setUp(const Weights &weights)
+Pin<Opening>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (int i = PTYPE_PIECE_MIN; i <= PTYPE_MAX; ++i)
@@ -60,9 +63,10 @@ Pin::setUp(const Weights &weights)
   }
 }
 
+template <bool Opening>
 int osl::eval::experimental::
-Pin::eval(const NumEffectState &state,
-	  PieceMask black_mask, PieceMask white_mask) const
+Pin<Opening>::eval(const NumEffectState &state,
+	  PieceMask black_mask, PieceMask white_mask)
 {
   int value = 0;
   const Position black_king = state.getKingPosition<BLACK>();
@@ -79,3 +83,15 @@ Pin::eval(const NumEffectState &state,
   }
   return value;
 }
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      template class Pin<true>;
+      template class Pin<false>;
+    }
+  }
+}  

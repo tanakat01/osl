@@ -46,7 +46,8 @@ namespace osl
 	KingPieceRelativeOpening king_opening_table;
 	// endgame
 	KingPieceRelativeEnding king_ending_table;
-	Pin pin;
+	King8EffectEmptyPositionOpening king8_empty_opening;
+	King8EffectDefensePositionOpening king8_defense_opening;
 	King8EffectEmptyPositionEnding king8_empty;
 	King8EffectDefensePositionEnding king8_defense;
 	CArray<PieceMask, 2> pin_mask;
@@ -59,7 +60,7 @@ namespace osl
 	  king25_empty_ending_value,
 	  pawn_opening, pawn_ending;
 	int black_pawn_count;
-	int black_major_count;
+	int black_major_count, black_gold_count;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{

@@ -390,6 +390,28 @@ int osl::eval::experimental::KnightAdvance<Opening>::eval(
 }
 
 
+template <bool Opening>
+int osl::eval::experimental::AllGold<Opening>::weight;
+
+template <bool Opening>
+void osl::eval::experimental::
+AllGold<Opening>::setUp(const Weights &weights)
+{
+  weight = weights.value(0);
+}
+
+template <bool Opening>
+int osl::eval::experimental::AllGold<Opening>::eval(int black_major_count)
+{
+  if (black_major_count == 4)
+    return weight;
+  else if (black_major_count == 0)
+    return -weight;
+
+  return 0;
+}
+
+
 namespace osl
 {
   namespace eval
@@ -408,6 +430,8 @@ namespace osl
       template class GoldRetreat<false>;
       template class KnightAdvance<true>;
       template class KnightAdvance<false>;
+      template class AllGold<true>;
+      template class AllGold<false>;
     }
   }
 }

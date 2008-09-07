@@ -157,6 +157,23 @@ namespace osl
       class KnightAdvanceEnding : public KnightAdvance<false>
       {
       };
+      template <bool Opening>
+      class AllGold
+      {
+      public:
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights);
+	static int eval(int black_major_count);
+      private:
+	static int weight;
+      };
+
+      class AllGoldOpening : public AllGold<true>
+      {
+      };
+      class AllGoldEnding : public AllGold<false>
+      {
+      };
     }
   }
 }

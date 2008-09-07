@@ -24,17 +24,25 @@ namespace osl
 	int eval(const NumEffectState &state,
 		 PieceMask black_mask, PieceMask white_mask) const;
       };
+      template <bool Opening>
       class Pin
       {
-	int index(const Position king,
-		  const Piece piece) const;
+	static int index(const Position king,
+			 const Piece piece);
 	static CArray2d<int, PTYPE_SIZE, 17 * 9> table;
       public:
 	enum { DIM = (osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) * 17 * 9};
 	Pin() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state,
-		 PieceMask black_mask, PieceMask white_mask) const;
+	static int eval(const NumEffectState &state,
+			PieceMask black_mask, PieceMask white_mask);
+      };
+
+      class PinOpening : public Pin<true>
+      {
+      };
+      class PinEnding : public Pin<false>
+      {
       };
     }
   }
