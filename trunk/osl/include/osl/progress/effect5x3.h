@@ -25,19 +25,12 @@ namespace osl
      */
     struct Effect5x3
     {
-    private:
+    public:
       static void updateStand(int& old_stand, Move last_move);
       static int makeProgressAll(Player defense, const NumEffectState& state,
 				 Position king);
       static int makeProgressArea(Player attack, const NumEffectState& state,
 				  Position king);
-      template <Player Attack>
-      static int makeProgressAreaBonus(const NumEffectState& state,
-				       Position king);
-      template <Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
-      static int makeProgressAreaBonus(const NumEffectState& state, 
-				       Position king, Position center);
-      static int attackEffect3(const NumEffectState& state, Player attack, Position target);
     public:
       static int makeProgressStand(Player attack, const NumEffectState& state);
       /**
@@ -74,12 +67,8 @@ namespace osl
 	const int rank = progress / 8; // 調整中
 	return Progress16(std::min(rank, 15));
       }
-      template <Player Defense>
-      static PieceMask makeEffectMask(const NumEffectState& state);
-    private:
-      CArray<int,2> progresses, progress_bonuses, stand_progresses;
-      CArray<PieceMask, 2> effect_mask;
-      void updateProgressBonuses(const NumEffectState& state);
+    protected:
+      CArray<int,2> progresses, stand_progresses;
     public:
       explicit Effect5x3(const NumEffectState& state);
       void changeTurn() {}
@@ -92,19 +81,39 @@ namespace osl
       {
 	return progress16each(progress(p));
       }
+      // 必要なもの
+      Effect5x3 expect(const NumEffectState& state, Move move) const;
+      void update(const NumEffectState& new_state, Move last_move);
+    };
+    struct Effect5x3WithBonus : public Effect5x3
+    {
+      explicit Effect5x3WithBonus(const NumEffectState& state);
+      template <Player Attack>
+      static int makeProgressAreaBonus(const NumEffectState& state,
+				       Position king);
+      template <Player Attack, bool AlwaysPromotable, bool AlwaysNotPromotable>
+      static int makeProgressAreaBonus(const NumEffectState& state, 
+				       Position king, Position center);
       const Progress16 progress16bonus(Player p) const
       {
 	return progress16each(progress_bonuses[playerToIndex(p)] +
 			      stand_progresses[playerToIndex(p)]);
       }
+      void update(const NumEffectState& new_state, Move last_move);
+      Effect5x3WithBonus expect(const NumEffectState& state, Move move) const;
       // Public for testing
       int countEffectPieces(const NumEffectState &state, Player attack) const;
       // p is defense player
-      const PieceMask effect5x3Mask(Player p) const {
-	return effect_mask[playerToIndex(p)]; }
-      // 必要なもの
-      Effect5x3 expect(const NumEffectState& state, Move move) const;
-      void update(const NumEffectState& new_state, Move last_move);
+      const PieceMask effect5x3Mask(Player p) const { return effect_mask[playerToIndex(p)]; }
+    private:
+      void updateProgressBonuses(const NumEffectState& state);
+      static int attackEffect3(const NumEffectState& state, Player attack, Position target);
+      template <Player Defense>
+      static PieceMask makeEffectMask(const NumEffectState& state);
+      void updateStand(Player pl, Move m) { Effect5x3::updateStand(stand_progresses[playerToIndex(pl)], m); }
+
+      CArray<int,2> progress_bonuses;
+      CArray<PieceMask, 2> effect_mask;
     };
   } // namespace progress
 } // namespace osl

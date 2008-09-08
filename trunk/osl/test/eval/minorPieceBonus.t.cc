@@ -25,7 +25,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(MinorPieceBonusTest);
 
 struct MinorPieceWithProgress
 {
-  typedef progress::Effect5x3 progress_t;
+  typedef progress::Effect5x3WithBonus progress_t;
   progress_t current_progress;
   MinorPieceBonus minor_piece_bonus;
 
