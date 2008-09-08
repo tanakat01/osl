@@ -79,7 +79,10 @@ namespace osl
       class King25EffectBoth
       {
       private:
-	static int index(int effect, int piece_count);
+	static int index(int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count;
+	}
       public:
 	template <Player Attack>
 	static void countEffectAndPiecesBoth(
@@ -96,7 +99,13 @@ namespace osl
 			int black_attack_effect, int black_attack_piece,
 			int white_attack_effect, int white_attack_piece,
 			int black_defense_effect, int black_defense_piece,
-			int white_defense_effect, int white_defense_piece);
+			int white_defense_effect, int white_defense_piece)
+	{
+	  return attack_table[index(black_attack_effect, black_attack_piece)] -
+	    attack_table[index(white_attack_effect, white_attack_piece)] +
+	    defense_table[index(black_defense_effect, black_defense_piece)] -
+	    defense_table[index(white_defense_effect, white_defense_piece)];
+	}
       };
 
       class King25EffectY
@@ -104,7 +113,10 @@ namespace osl
       public:
 	enum { DIM = 17 * 128 * 2 * 9};
       private:
-	static int index(int king_y, int effect, int piece_count);
+	static int index(int king_y, int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+	}
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
       public:
@@ -113,7 +125,17 @@ namespace osl
 			int black_attack_effect, int black_attack_piece,
 			int white_attack_effect, int white_attack_piece,
 			int black_defense_effect, int black_defense_piece,
-			int white_defense_effect, int white_defense_piece);
+			int white_defense_effect, int white_defense_piece)
+	{
+	  return attack_table[index(10 - state.getKingPosition<WHITE>().y(),
+				    black_attack_effect, black_attack_piece)] -
+	    attack_table[index(state.getKingPosition<BLACK>().y(),
+			       white_attack_effect, white_attack_piece)] +
+	    defense_table[index(state.getKingPosition<BLACK>().y(),
+				black_defense_effect, black_defense_piece)] -
+	    defense_table[index(10 - state.getKingPosition<WHITE>().y(),
+				white_defense_effect, white_defense_piece)];
+	}
       };
 
       template <bool Opening>

@@ -28,7 +28,12 @@ namespace osl
       class Pin
       {
 	static int index(const Position king,
-			 const Piece piece);
+			 const Piece piece)
+	{
+	  return std::abs(piece.position().x() - king.x()) * 17 +
+	    (piece.owner() == BLACK ? (king.y() - piece.position().y()) :
+	     (piece.position().y() - king.y())) + 8;
+	}
 	static CArray2d<int, PTYPE_SIZE, 17 * 9> table;
       public:
 	enum { DIM = (osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) * 17 * 9};

@@ -69,31 +69,6 @@ PieceStand<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-int osl::eval::experimental::PieceStand<Opening>::evalWithUpdate(
-  const osl::state::NumEffectState &state, osl::Move moved,
-  int last_value)
-{
-  osl::Ptype captured = moved.capturePtype();
-  if (moved.isDrop())
-  {
-    const int count =
-      state.countPiecesOnStand(moved.player(), moved.ptype()) + 1;
-    const int value =
-      table[Ptype_Table.getIndexMin(moved.ptype()) + count - 1];
-    return last_value - (moved.player() == BLACK ? value : -value);
-  }
-  else if (captured != PTYPE_EMPTY)
-  {
-    Ptype ptype = unpromote(captured);
-    const int count = state.countPiecesOnStand(moved.player(), ptype);
-    const int value = table[(Ptype_Table.getIndexMin(ptype) + count - 1)];
-    return last_value + (moved.player() == BLACK ? value : -value);
-  }
-  else
-    return last_value;
-}
-
-template <bool Opening>
 int osl::eval::experimental::PieceStand<Opening>::eval(
   const osl::state::NumEffectState &state)
 {

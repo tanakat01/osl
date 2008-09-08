@@ -36,7 +36,27 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
 	static int evalWithUpdate(const NumEffectState &state,
-				  Move moved, int last_value);
+				  Move moved, int last_value)
+	{
+	  osl::Ptype captured = moved.capturePtype();
+	  if (moved.isDrop())
+	  {
+	    const int count =
+	      state.countPiecesOnStand(moved.player(), moved.ptype()) + 1;
+	    const int value =
+	      table[Ptype_Table.getIndexMin(moved.ptype()) + count - 1];
+	    return last_value - (moved.player() == BLACK ? value : -value);
+	  }
+	  else if (captured != PTYPE_EMPTY)
+	  {
+	    Ptype ptype = unpromote(captured);
+	    const int count = state.countPiecesOnStand(moved.player(), ptype);
+	    const int value = table[(Ptype_Table.getIndexMin(ptype) + count - 1)];
+	    return last_value + (moved.player() == BLACK ? value : -value);
+	  }
+	  else
+	    return last_value;
+	}
       };
 
       class PieceStandOpening : public PieceStand<true>

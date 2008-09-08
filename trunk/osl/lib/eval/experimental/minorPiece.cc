@@ -40,65 +40,6 @@ int osl::eval::experimental::PawnDrop<Opening>::eval(
   return result;
 }
 
-template <bool Opening>
-int osl::eval::experimental::PawnDrop<Opening>::evalWithUpdate(
-  const NumEffectState &state, Move moved,
-  int last_value)
-{
-  if (moved.ptype() == KING)
-  {
-    return eval(state);
-  }
-
-  int result = last_value;
-  const Position black_king = state.getKingPosition<BLACK>();
-  const Position white_king = state.getKingPosition<WHITE>();
-  if (moved.isDrop() && moved.ptype() == PAWN)
-  {
-    if (moved.player() == BLACK)
-    {
-      result -= attack_table[std::abs(moved.to().x() - black_king.x())];
-      result -= defense_table[std::abs(moved.to().x() - white_king.x())];
-    }
-    else
-    {
-      result += attack_table[std::abs(moved.to().x() - white_king.x())];
-      result += defense_table[std::abs(moved.to().x() - black_king.x())];
-    }
-  }
-
-  if (moved.isPromote() && moved.ptype() == PPAWN)
-  {
-    if (moved.player() == BLACK)
-    {
-      result += attack_table[std::abs(moved.to().x() - black_king.x())];
-      result += defense_table[std::abs(moved.to().x() - white_king.x())];
-    }
-    else
-    {
-      result -= attack_table[std::abs(moved.to().x() - white_king.x())];
-      result -= defense_table[std::abs(moved.to().x() - black_king.x())];
-    }
-  }
-
-  Ptype captured = moved.capturePtype();
-  if (captured == PAWN)
-  {
-    if (moved.player() == BLACK)
-    {
-      result -= attack_table[std::abs(moved.to().x() - white_king.x())];
-      result -= defense_table[std::abs(moved.to().x() - black_king.x())];
-    }
-    else
-    {
-      return eval(state);
-      result += attack_table[std::abs(moved.to().x() - black_king.x())];
-      result += defense_table[std::abs(moved.to().x() - white_king.x())];
-    }
-  }
-  return result;
-}
-
 
 
 template <bool Opening>
@@ -109,18 +50,6 @@ void osl::eval::experimental::
 NoPawnOnStand<Opening>::setUp(const Weights &weights)
 {
   weight = weights.value(0);
-}
-
-template <bool Opening>
-int osl::eval::experimental::NoPawnOnStand<Opening>::eval(
-  const NumEffectState &state, int black_pawn_count)
-{
-  if (black_pawn_count > 9 && !state.hasPieceOnStand<WHITE, PAWN>())
-    return -weight;
-  else if (black_pawn_count < 9 && !state.hasPieceOnStand<BLACK, PAWN>())
-    return weight;
-
-  return 0;
 }
 
 
@@ -225,6 +154,7 @@ template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::SilverRetreat<Opening>::table;
 
 template <bool Opening>
+inline
 bool osl::eval::experimental::
 SilverRetreat<Opening>::canRetreat(const osl::state::NumEffectState &state,
 				   const osl::Piece silver)
@@ -289,6 +219,7 @@ template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::GoldRetreat<Opening>::table;
 
 template <bool Opening>
+inline
 bool osl::eval::experimental::
 GoldRetreat<Opening>::canRetreat(const osl::state::NumEffectState &state,
 				 const osl::Piece gold)
@@ -343,6 +274,7 @@ template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::KnightAdvance<Opening>::table;
 
 template <bool Opening>
+inline
 bool osl::eval::experimental::
 KnightAdvance<Opening>::cantAdvance(const osl::state::NumEffectState &state,
 				    const osl::Piece knight)
@@ -406,18 +338,6 @@ AllGold<Opening>::setUp(const Weights &weights)
   weight = weights.value(0);
 }
 
-template <bool Opening>
-int osl::eval::experimental::AllGold<Opening>::eval(int black_major_count)
-{
-  if (black_major_count == 4)
-    return weight;
-  else if (black_major_count == 0)
-    return -weight;
-
-  return 0;
-}
-
-
 namespace osl
 {
   namespace eval

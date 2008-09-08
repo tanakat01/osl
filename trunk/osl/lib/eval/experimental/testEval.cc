@@ -1,6 +1,9 @@
 #include "osl/eval/experimental/testEval.h"
 #include "osl/eval/experimental/majorPiece.h"
 #include "osl/eval/experimental/minorPiece.h"
+#include "osl/eval/experimental/mobility.h"
+#include "osl/eval/experimental/pieceStand.h"
+#include "osl/eval/experimental/pin.h"
 #include "osl/oslConfig.h"
 
 #include <fstream>
@@ -253,7 +256,8 @@ TestEval::expect(const NumEffectState &state, Move move) const
 #endif
 }
 
-void osl::eval::experimental::
+void
+ osl::eval::experimental::
 TestEval::update(const NumEffectState &new_state, Move last_move)
 {
   if (last_move.isPass())

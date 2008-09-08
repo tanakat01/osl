@@ -19,11 +19,32 @@ namespace osl
       {
       private:
 	static CArray<int, 18> table;
-	static int index(Piece piece);
+	static int index(Piece piece)
+	{
+	  return ((piece.owner() == BLACK) ? (piece.position().y() - 1) :
+		  (9 - piece.position().y())) + (piece.isPromoted() ? 9 : 0);
+	}
       public:
 	enum { DIM = 18 };
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
+	static int eval(const NumEffectState &state)
+	{
+	  int value = 0;
+	  for (int i = PtypeTraits<MajorBasic>::indexMin;
+	       i < PtypeTraits<MajorBasic>::indexLimit;
+	       ++i)
+	  {
+	    const Piece piece = state.getPieceOf(i);
+	    if (piece.isOnBoard())
+	    {
+	      if (piece.owner() == BLACK)
+		value += table[index(piece)];
+	      else
+		value -= table[index(piece)];
+	    }
+	  }
+	  return value;
+	}
       };
 
       class RookYOpening : public MajorY<true, ROOK>
@@ -62,7 +83,15 @@ namespace osl
       public:
 	enum { DIM = 1 };
 	static void setUp(const Weights &weights);
-	static int eval(int black_major_count);
+	static int eval(int black_major_count)
+	{
+	  if (black_major_count == 4)
+	    return weight;
+	  else if (black_major_count == 0)
+	    return -weight;
+
+	  return 0;
+	}
       private:
 	static int weight;
       };
