@@ -56,7 +56,7 @@ namespace osl
     public:
       typedef OpeningEval opening_eval_t;
       typedef endgame::AttackDefense endgame_eval_t;
-      typedef progress::Effect5x3 progress_t;
+      typedef progress::Effect5x3WithBonus progress_t;
       typedef progress::Effect5x3d defense_t;
     private:
       opening_eval_t opening_eval;

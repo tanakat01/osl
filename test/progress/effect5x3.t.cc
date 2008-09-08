@@ -13,9 +13,9 @@
 
 #include <cppunit/TestCase.h>
 
-class ProgressEffect5x3Test : public CppUnit::TestFixture 
+class ProgressEffect5x3WithBonusTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(ProgressEffect5x3Test);
+  CPPUNIT_TEST_SUITE(ProgressEffect5x3WithBonusTest);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testMakeProgress);
   CPPUNIT_TEST(testSymmetry);
@@ -29,14 +29,14 @@ public:
   void testCountEffectPieces();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3Test);
+CPPUNIT_TEST_SUITE_REGISTRATION(ProgressEffect5x3WithBonusTest);
 
 using namespace osl;
 using namespace osl::progress;
 
-void ProgressEffect5x3Test::testConsistentUpdate()
+void ProgressEffect5x3WithBonusTest::testConsistentUpdate()
 {
-  consistencyTestUpdate<Effect5x3>();
+  consistencyTestUpdate<Effect5x3WithBonus>();
 }
 
 static int slowMakeProgressArea(Player attack, const NumEffectState& state,
@@ -66,7 +66,7 @@ static int slowMakeProgressArea(Player attack, const NumEffectState& state,
   return sum_effect / 2;
 }
 
-void ProgressEffect5x3Test::testMakeProgress()
+void ProgressEffect5x3WithBonusTest::testMakeProgress()
 {
   using namespace osl;
 
@@ -90,19 +90,19 @@ void ProgressEffect5x3Test::testMakeProgress()
       ApplyMoveOfTurn::doMove(state, m);
       const Position bk=state.getKingPosition(BLACK);
       const Position wk=state.getKingPosition(WHITE);
-      int w0=osl::progress::Effect5x3::makeProgress(WHITE,state);
+      int w0=osl::progress::Effect5x3WithBonus::makeProgress(WHITE,state);
       int w1=slowMakeProgressArea(BLACK,state,wk)+
-	osl::progress::Effect5x3::makeProgressStand(BLACK,state);
+	osl::progress::Effect5x3WithBonus::makeProgressStand(BLACK,state);
       CPPUNIT_ASSERT_EQUAL(w0,w1);
-      int b0=osl::progress::Effect5x3::makeProgress(BLACK,state);
+      int b0=osl::progress::Effect5x3WithBonus::makeProgress(BLACK,state);
       int b1=slowMakeProgressArea(WHITE,state,bk)+
-	osl::progress::Effect5x3::makeProgressStand(WHITE,state);
+	osl::progress::Effect5x3WithBonus::makeProgressStand(WHITE,state);
       CPPUNIT_ASSERT_EQUAL(b0,b1);
     }
   }
 }
 
-void ProgressEffect5x3Test::testSymmetry()
+void ProgressEffect5x3WithBonusTest::testSymmetry()
 {
   using namespace osl;
 
@@ -120,14 +120,14 @@ void ProgressEffect5x3Test::testSymmetry()
     const vector<osl::Move> moves=rec.getMoves();
 
     NumEffectState state(rec.getInitialState());
-    progress::Effect5x3 progress(state);
+    progress::Effect5x3WithBonus progress(state);
     for (unsigned int i=0; i<moves.size(); i++){
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
       progress.update(state, m);
 
       NumEffectState state_r(state.rotate180());
-      progress::Effect5x3 progress_r(state_r);
+      progress::Effect5x3WithBonus progress_r(state_r);
       CPPUNIT_ASSERT_EQUAL(progress.progress16(BLACK).value(), progress_r.progress16(WHITE).value());
       CPPUNIT_ASSERT_EQUAL(progress.progress16(WHITE).value(), progress_r.progress16(BLACK).value());
       if (progress.progress16bonus(BLACK).value() != progress_r.progress16bonus(WHITE).value()
@@ -145,7 +145,7 @@ void ProgressEffect5x3Test::testSymmetry()
   }
 }
 
-void ProgressEffect5x3Test::testCountEffectPieces()
+void ProgressEffect5x3WithBonusTest::testCountEffectPieces()
 {
   {
     NumEffectState state(CsaString(
@@ -159,7 +159,7 @@ void ProgressEffect5x3Test::testCountEffectPieces()
 			   "P8 * +KA *  *  *  *  * +HI * \n"
 			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			   "+\n").getInitialState());
-    Effect5x3 progress(state);
+    Effect5x3WithBonus progress(state);
     CPPUNIT_ASSERT_EQUAL(0, progress.countEffectPieces(state, BLACK));
     CPPUNIT_ASSERT_EQUAL(2, progress.countEffectPieces(state, WHITE));
   }
@@ -177,7 +177,7 @@ void ProgressEffect5x3Test::testCountEffectPieces()
 			   "P9+OU+KE+KI *  *  * -RY *  * \n"
 			   "P+00KE00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
-    Effect5x3 progress(state);
+    Effect5x3WithBonus progress(state);
     CPPUNIT_ASSERT_EQUAL(3, progress.countEffectPieces(state, BLACK));
     CPPUNIT_ASSERT_EQUAL(1, progress.countEffectPieces(state, WHITE));
   }
