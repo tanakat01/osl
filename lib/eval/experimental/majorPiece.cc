@@ -14,35 +14,6 @@ MajorY<Opening, MajorBasic>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening, osl::Ptype MajorBasic>
-int osl::eval::experimental::
-MajorY<Opening, MajorBasic>::index(Piece piece)
-{
-  return ((piece.owner() == BLACK) ? (piece.position().y() - 1) :
-	  (9 - piece.position().y())) + (piece.isPromoted() ? 9 : 0);
-}
-
-template <bool Opening, osl::Ptype MajorBasic>
-int osl::eval::experimental::
-MajorY<Opening, MajorBasic>::eval(const NumEffectState &state)
-{
-  int value = 0;
-  for (int i = PtypeTraits<MajorBasic>::indexMin;
-       i < PtypeTraits<MajorBasic>::indexLimit;
-       ++i)
-  {
-    const Piece piece = state.getPieceOf(i);
-    if (piece.isOnBoard())
-    {
-      if (piece.owner() == BLACK)
-	value += table[index(piece)];
-      else
-	value -= table[index(piece)];
-    }
-  }
-  return value;
-}
-
 
 template <bool Opening>
 int osl::eval::experimental::RookPawn<Opening>::weight;
@@ -84,17 +55,6 @@ void osl::eval::experimental::
 AllMajor<Opening>::setUp(const Weights &weights)
 {
   weight = weights.value(0);
-}
-
-template <bool Opening>
-int osl::eval::experimental::AllMajor<Opening>::eval(int black_major_count)
-{
-  if (black_major_count == 4)
-    return weight;
-  else if (black_major_count == 0)
-    return -weight;
-
-  return 0;
 }
 
 namespace osl

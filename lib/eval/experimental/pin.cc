@@ -36,15 +36,6 @@ SimplePin::eval(const NumEffectState &state,
 
 
 template <bool Opening>
-int osl::eval::experimental::
-Pin<Opening>::index(const Position king, const Piece piece)
-{
-  return std::abs(piece.position().x() - king.x()) * 17 +
-    (piece.owner() == BLACK ? (king.y() - piece.position().y()) :
-     (piece.position().y() - king.y())) + 8;
-}
-
-template <bool Opening>
 void osl::eval::experimental::
 Pin<Opening>::setUp(const Weights &weights)
 {

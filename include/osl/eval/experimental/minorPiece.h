@@ -26,7 +26,39 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
 	static int evalWithUpdate(const NumEffectState &state, Move moved,
-				  int last_value);
+				  int last_value)
+	{
+	  if (moved.ptype() == KING)
+	  {
+	    return eval(state);
+	  }
+
+	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
+	  const Player player = moved.player();
+	  const Position kings[2] = { king_bw[playerToIndex(player)], king_bw[playerToIndex(alt(player))] };
+	  int diff = 0;
+	  if (moved.oldPtype() == PAWN) 
+	  {
+	    if (moved.isDrop())
+	    {
+	      diff -= attack_table[std::abs(moved.to().x() - kings[0].x())];
+	      diff -= defense_table[std::abs(moved.to().x() - kings[1].x())];
+	    }
+	    if (moved.isPromote())
+	    {
+	      diff += attack_table[std::abs(moved.to().x() - kings[0].x())];
+	      diff += defense_table[std::abs(moved.to().x() - kings[1].x())];
+	    }
+	  }
+
+	  Ptype captured = moved.capturePtype();
+	  if (captured == PAWN)
+	  {
+	    diff -= attack_table[std::abs(moved.to().x() - kings[1].x())];
+	    diff -= defense_table[std::abs(moved.to().x() - kings[0].x())];
+	  }
+	  return diff*playerToMul(moved.player()) + last_value;
+	}
       };
 
       class PawnDropOpening : public PawnDrop<true>
@@ -45,7 +77,15 @@ namespace osl
 	static int weight;
       public:
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state, int black_pawn_count);
+	static int eval(const NumEffectState &state, int black_pawn_count)
+	{
+	  if (black_pawn_count > 9 && !state.hasPieceOnStand<WHITE, PAWN>())
+	    return -weight;
+	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<BLACK, PAWN>())
+	    return weight;
+
+	  return 0;
+	}
       };
 
       class NoPawnOnStandOpening : public NoPawnOnStand<true>
@@ -163,7 +203,15 @@ namespace osl
       public:
 	enum { DIM = 1 };
 	static void setUp(const Weights &weights);
-	static int eval(int black_major_count);
+	static int eval(int black_major_count)
+	{
+	  if (black_major_count == 4)
+	    return weight;
+	  else if (black_major_count == 0)
+	    return -weight;
+
+	  return 0;
+	}
       private:
 	static int weight;
       };
