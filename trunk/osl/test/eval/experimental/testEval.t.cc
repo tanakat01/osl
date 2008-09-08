@@ -16,12 +16,14 @@ class TestEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSymmetry);
   CPPUNIT_TEST(testBasic);
+  CPPUNIT_TEST(testKing25EmptyPositionNoEffect);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testInit();
   void testConsistentUpdate();
   void testSymmetry();
   void testBasic();
+  void testKing25EmptyPositionNoEffect();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(TestEvalTest);
@@ -103,6 +105,46 @@ void TestEvalTest::testBasic()
 			       "+\n").getInitialState());
   TestEval eval(state);
   CPPUNIT_ASSERT(eval.value() > 0);
+}
+
+void TestEvalTest::testKing25EmptyPositionNoEffect()
+{
+  TestEval::setUp();
+  
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  std::string file_name;
+  for (int i=0;i<(isShortTest ? 10 : 200) && (ifs >> file_name) ; i++)
+  {
+    if (file_name == "") 
+      break;
+    file_name = OslConfig::testCsaFile(file_name);
+
+    const Record rec=CsaFile(file_name).getRecord();
+    const vector<osl::Move> moves=rec.getMoves();
+
+    NumEffectState state(rec.getInitialState());
+    for (unsigned int i=0; i<moves.size(); i++) {
+      const Move m = moves[i];
+      ApplyMoveOfTurn::doMove(state, m);
+
+      {
+	std::pair<int,int> oe = King25EmptyPositionNoEffect::eval
+	  (state, King25EmptyPositionNoEffectOpening::weights(),
+	   King25EmptyPositionNoEffectEnding::weights());
+	CPPUNIT_ASSERT(oe.first == King25EmptyPositionNoEffectOpening::eval(state));
+	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
+      }
+      {
+	std::pair<int,int> oe = KingPieceRelative::eval
+	  (state, 
+	   KingPieceRelativeOpening::attack_table, KingPieceRelativeOpening::defense_table, 
+	   KingPieceRelativeEnding::attack_table, KingPieceRelativeEnding::defense_table);
+	CPPUNIT_ASSERT(oe.first == KingPieceRelativeOpening::eval(state));
+	CPPUNIT_ASSERT(oe.second == KingPieceRelativeEnding::eval(state));
+      }
+    }
+  }
 }
 
 /* ------------------------------------------------------------------------- */

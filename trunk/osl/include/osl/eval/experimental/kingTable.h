@@ -16,16 +16,13 @@ namespace osl
   {
     namespace experimental
     {
-      template <int N>
-      class KingPieceRelative
+      struct KingPieceRelative
       {
-      private:
-	static CArray2d<int, PTYPE_SIZE, 17 * 9> attack_table;
-	static CArray2d<int, PTYPE_SIZE, 17 * 9> defense_table;
-	int index(const NumEffectState &state,
-		  const PtypeO ptypeO,
-		  const Position position,
-		  bool same_king) const
+	typedef CArray2d<int, PTYPE_SIZE, 17 * 9> table_t;
+	static int index(const NumEffectState &state,
+			 const PtypeO ptypeO,
+			 const Position position,
+			 bool same_king)
 	{
 	  const Position king = state.getKingPosition(
 	    same_king ? getOwner(ptypeO) : alt(getOwner(ptypeO)));
@@ -33,32 +30,59 @@ namespace osl
 	    (getOwner(ptypeO) == BLACK ? (king.y() - position.y()) :
 	     (position.y() - king.y())) + 8;
 	}
-	int index(const NumEffectState &state,
-		  const Piece piece,
-		  bool same_king) const
+	static int index(const NumEffectState &state,
+			 const Piece piece,
+			 bool same_king)
 	{
 	  return index(state, piece.ptypeO(), piece.position(), same_king);
 	}
-      public:
 	enum { DIM = ((osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) *
 		      (17 * 9)) * 2};
 	enum { TABLE_DIM = DIM / 2};
-	KingPieceRelative() { };
-	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
-	int evalWithUpdate(const NumEffectState &state,
-			   Move moved, int last_value) const;
+	static void setUp(const Weights &weights, table_t& attack, table_t& defense);
+	static int eval(const NumEffectState &state, const table_t&, const table_t&);
+	static int evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_value,
+				  const table_t&, const table_t&);
+
+	static std::pair<int,int> eval(const NumEffectState &state, const table_t&, const table_t&,
+				       const table_t&, const table_t&);
+	static std::pair<int,int> evalWithUpdate(const NumEffectState &state, Move moved, 
+						 int last_value_o,
+						 const table_t&, const table_t&,
+						 int last_value_e,
+						 const table_t&, const table_t&);
       };
 
-      class KingPieceRelativeOpening : public KingPieceRelative<0>
+      struct KingPieceRelativeOpening : public KingPieceRelative
       {
-      public:
-	KingPieceRelativeOpening() : KingPieceRelative<0>() { }
+	static table_t attack_table, defense_table;
+	static int eval(const NumEffectState &state)
+	{
+	  return KingPieceRelative::eval(state, attack_table, defense_table);
+	}
+	static int evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_value)
+	{
+	  return KingPieceRelative::evalWithUpdate(state, moved, last_value,
+						   attack_table, defense_table);
+	}
+	static void setUp(const Weights &weights) { KingPieceRelative::setUp(weights, attack_table, defense_table); }
       };
-      class KingPieceRelativeEnding : public KingPieceRelative<1>
+      struct KingPieceRelativeEnding : public KingPieceRelative
       {
-      public:
-	KingPieceRelativeEnding() : KingPieceRelative<1>() { }
+	static table_t attack_table, defense_table;
+	static int eval(const NumEffectState &state)
+	{
+	  return KingPieceRelative::eval(state, attack_table, defense_table);
+	}
+	static int evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_value)
+	{
+	  return KingPieceRelative::evalWithUpdate(state, moved, last_value,
+						   attack_table, defense_table);
+	}
+	static void setUp(const Weights &weights) { KingPieceRelative::setUp(weights, attack_table, defense_table); }
       };
 
       class King25Effect
@@ -138,32 +162,39 @@ namespace osl
 	}
       };
 
-      template <bool Opening>
-      class King25EmptyPositionNoEffect
+      struct King25EmptyPositionNoEffect
       {
-      public:
 	enum { DIM = 3 * 5 };
-      private:
-	static CArray<int, 15> table;
 	template <Player defense>
-	static int evalOne(const NumEffectState &state);
+	static int evalOne(const NumEffectState &state, const CArray<int, 15>& table);
+	template <Player defense>
+	static std::pair<int,int> evalOne(const NumEffectState &state, const CArray<int, 15>& opening, const CArray<int, 15>& ending);
+	static std::pair<int,int> eval(const NumEffectState &state, const CArray<int, 15>& opening, const CArray<int, 15>& ending);
 	static int index(int rel_x, int rel_y)
 	{
 	  return (rel_y + 2) * 3 + std::abs(rel_x);
 	}
-      public:
-	static void setUp(const Weights &weigths);
-	static int eval(const NumEffectState &state);
+	static void setUpBase(const Weights &weigths, CArray<int, 15>& table);
       };
 
       class King25EmptyPositionNoEffectOpening
-	: public King25EmptyPositionNoEffect<true>
+	: public King25EmptyPositionNoEffect
       {
+	static CArray<int, 15> table;
+      public:
+	static void setUp(const Weights &weigths) { setUpBase(weigths, table); }
+	static int eval(const NumEffectState &state);
+	static const CArray<int, 15>& weights() { return table; }
       };
 
       class King25EmptyPositionNoEffectEnding
-	: public King25EmptyPositionNoEffect<false>
+	: public King25EmptyPositionNoEffect
       {
+	static CArray<int, 15> table;
+      public:
+	static void setUp(const Weights &weigths) { setUpBase(weigths, table); }
+	static int eval(const NumEffectState &state);
+	static const CArray<int, 15>& weights() { return table; }
       };
 
       template <bool Opening>

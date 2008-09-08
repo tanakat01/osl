@@ -1,13 +1,12 @@
 #include "osl/eval/experimental/kingTable.h"
 
-template <int N>
-osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative<N>::attack_table;
-template <int N>
-osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative<N>::defense_table;
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelativeOpening::attack_table;
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelativeOpening::defense_table;
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelativeEnding::attack_table;
+osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelativeEnding::defense_table;
 
-template <int N>
 void osl::eval::experimental::
-KingPieceRelative<N>::setUp(const Weights &weights)
+KingPieceRelative::setUp(const Weights &weights, table_t& attack_table, table_t& defense_table)
 {
   attack_table.fill(0);
   defense_table.fill(0);
@@ -27,9 +26,8 @@ KingPieceRelative<N>::setUp(const Weights &weights)
   }
 }
 
-template <int N>
 int osl::eval::experimental::
-KingPieceRelative<N>::eval(const NumEffectState &state) const
+KingPieceRelative::eval(const NumEffectState &state, const table_t& attack_table, const table_t& defense_table)
 {
   int value = 0;
   for (int i = 0; i < osl::Piece::SIZE; ++i)
@@ -54,17 +52,17 @@ KingPieceRelative<N>::eval(const NumEffectState &state) const
   return value;
 }
 
-template <int N>
 int osl::eval::experimental::
-KingPieceRelative<N>::evalWithUpdate(const NumEffectState &state,
-				     Move moved, int last_value) const
+KingPieceRelative::evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_value,
+				  const table_t& attack_table, const table_t& defense_table)
 {
   if (moved.isPass())
     return last_value;
 
   if (moved.ptype() == osl::KING)
   {
-    return eval(state);
+    return eval(state, attack_table, defense_table);
   }
 
   int value = last_value;
@@ -113,6 +111,115 @@ KingPieceRelative<N>::evalWithUpdate(const NumEffectState &state,
     {
       value -= attack_table[captured][attack_index];
       value -= defense_table[captured][defense_index];
+    }
+  }
+  return value;
+}
+
+std::pair<int,int> osl::eval::experimental::
+KingPieceRelative::eval(const NumEffectState &state, const table_t& attack_o, const table_t& defense_o,
+			const table_t& attack_e, const table_t& defense_e)
+{
+  std::pair<int,int> value(0,0);
+  for (int i = 0; i < osl::Piece::SIZE; ++i)
+  {
+    const osl::Piece piece = state.getPieceOf(i);
+    if (!piece.isOnBoard())
+      continue;
+    const Ptype ptype = piece.ptype();
+    const int attack_index = index(state, piece, false);
+    const int defense_index = index(state, piece, true);
+    if (piece.owner() == BLACK)
+    {
+      value.first += attack_o[ptype][attack_index];
+      value.first += defense_o[ptype][defense_index];
+      value.second += attack_e[ptype][attack_index];
+      value.second += defense_e[ptype][defense_index];
+    }
+    else
+    {
+      value.first -= attack_o[ptype][attack_index];
+      value.first -= defense_o[ptype][defense_index];
+      value.second -= attack_e[ptype][attack_index];
+      value.second -= defense_e[ptype][defense_index];
+    }
+  }
+  return value;
+}
+
+std::pair<int,int> osl::eval::experimental::
+KingPieceRelative::evalWithUpdate(const NumEffectState &state,
+				  Move moved, int last_o,
+				  const table_t& attack_o, const table_t& defense_o,
+				  int last_e,
+				  const table_t& attack_e, const table_t& defense_e)
+{
+  std::pair<int,int> value(last_o, last_e);
+  if (moved.isPass())
+    return value;
+
+  if (moved.ptype() == osl::KING)
+  {
+    return eval(state, attack_o, defense_o, attack_e, defense_e);
+  }
+
+  if (!moved.isDrop())
+  {
+    const PtypeO ptypeO = moved.oldPtypeO();
+    const int attack_index = index(state, ptypeO, moved.from(), false);
+    const int defense_index = index(state,ptypeO, moved.from(), true);
+    if (moved.player() == BLACK)
+    {
+      value.first -= attack_o[moved.oldPtype()][attack_index];
+      value.first -= defense_o[moved.oldPtype()][defense_index];
+      value.second -= attack_e[moved.oldPtype()][attack_index];
+      value.second -= defense_e[moved.oldPtype()][defense_index];
+    }
+    else
+    {
+      value.first += attack_o[moved.oldPtype()][attack_index];
+      value.first += defense_o[moved.oldPtype()][defense_index];
+      value.second += attack_e[moved.oldPtype()][attack_index];
+      value.second += defense_e[moved.oldPtype()][defense_index];
+    }
+  }
+  {
+    const int attack_index = index(state, moved.ptypeO(), moved.to(), false);
+    const int defense_index = index(state, moved.ptypeO(), moved.to(), true);
+    if (moved.player() == BLACK)
+    {
+      value.first += attack_o[moved.ptype()][attack_index];
+      value.first += defense_o[moved.ptype()][defense_index];
+      value.second += attack_e[moved.ptype()][attack_index];
+      value.second += defense_e[moved.ptype()][defense_index];
+    }
+    else
+    {
+      value.first -= attack_o[moved.ptype()][attack_index];
+      value.first -= defense_o[moved.ptype()][defense_index];
+      value.second -= attack_e[moved.ptype()][attack_index];
+      value.second -= defense_e[moved.ptype()][defense_index];
+    }
+  }
+  const Ptype captured = moved.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    const PtypeO ptypeO = moved.capturePtypeO();
+    const int attack_index = index(state, ptypeO, moved.to(), false);
+    const int defense_index = index(state,ptypeO, moved.to(), true);
+    if (moved.player() == BLACK)
+    {
+      value.first += attack_o[captured][attack_index];
+      value.first += defense_o[captured][defense_index];
+      value.second += attack_e[captured][attack_index];
+      value.second += defense_e[captured][defense_index];
+    }
+    else
+    {
+      value.first -= attack_o[captured][attack_index];
+      value.first -= defense_o[captured][defense_index];
+      value.second -= attack_e[captured][attack_index];
+      value.second -= defense_e[captured][defense_index];
     }
   }
   return value;
@@ -249,13 +356,8 @@ King25EffectY::setUp(const Weights &weights)
 
 
 
-template <bool Opening>
-osl::misc::CArray<int, 15>
-osl::eval::experimental::King25EmptyPositionNoEffect<Opening>::table;
-
-template <bool Opening>
 void osl::eval::experimental::
-King25EmptyPositionNoEffect<Opening>::setUp(const Weights &weights)
+King25EmptyPositionNoEffect::setUpBase(const Weights &weights, CArray<int, 15>& table)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -264,11 +366,9 @@ King25EmptyPositionNoEffect<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
 template <osl::Player defense>
-int
- osl::eval::experimental::
-King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
+int osl::eval::experimental::
+King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, const CArray<int, 15>& table)
 {
   int result = 0;
   const Piece king_piece = state.getKingPiece<defense>();
@@ -300,11 +400,72 @@ King25EmptyPositionNoEffect<Opening>::evalOne(const NumEffectState &state)
   return result;
 }
 
-template <bool Opening>
-int osl::eval::experimental::
-King25EmptyPositionNoEffect<Opening>::eval(const NumEffectState &state)
+template <osl::Player defense>
+std::pair<int,int> osl::eval::experimental::
+King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, 
+				     const CArray<int, 15>& opening, const CArray<int, 15>& ending)
 {
-  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  int result_o = 0, result_e = 0;
+  const Piece king_piece = state.getKingPiece<defense>();
+  const Position king = king_piece.position();
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+
+  PieceMask pieces=state.getOnBoardMask(defense);
+  pieces.reset(king_piece.number());
+
+  for (int x = min_x; x <= max_x; ++x)
+  {
+    for (int y = min_y; y <= max_y; ++y)
+    {
+      Position target(x, y);
+      if (state.getPieceAt(target).isEmpty()
+	  && ! /*state.hasEffectNotBy(defense, king_piece, target)*/
+	  (pieces & state.getEffect(target)).any())
+      {
+	if (defense == BLACK) 
+	{
+	  result_o += opening[index(x - king.x(), y - king.y())];
+	  result_e += ending[index(x - king.x(), y - king.y())];
+	}
+	else
+	{
+	  result_o -= opening[index(king.x() - x, king.y() - y)];
+	  result_e -= ending[index(king.x() - x, king.y() - y)];
+	}
+      }
+    }
+  }
+  return std::make_pair(result_o, result_e);
+}
+
+std::pair<int,int> osl::eval::experimental::
+King25EmptyPositionNoEffect::eval(const NumEffectState &state, 
+				  const CArray<int, 15>& opening, const CArray<int, 15>& ending)
+{
+  std::pair<int,int> b = evalOne<BLACK>(state, opening, ending);
+  std::pair<int,int> w = evalOne<WHITE>(state, opening, ending);
+  return std::make_pair(b.first+w.first, b.second+w.second);
+}
+
+
+osl::misc::CArray<int, 15>
+osl::eval::experimental::King25EmptyPositionNoEffectOpening::table;
+osl::misc::CArray<int, 15>
+osl::eval::experimental::King25EmptyPositionNoEffectEnding::table;
+
+int osl::eval::experimental::
+King25EmptyPositionNoEffectOpening::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state, table) + evalOne<WHITE>(state, table);
+}
+
+int osl::eval::experimental::
+King25EmptyPositionNoEffectEnding::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state, table) + evalOne<WHITE>(state, table);
 }
 
 
@@ -515,10 +676,6 @@ namespace osl
   {
     namespace experimental
     {
-      template class KingPieceRelative<0>;
-      template class KingPieceRelative<1>;
-      template class King25EmptyPositionNoEffect<true>;
-      template class King25EmptyPositionNoEffect<false>;
       template class King25EffectEach<true>;
       template class King25EffectEach<false>;
       template class King25EmptyAbs<true>;
