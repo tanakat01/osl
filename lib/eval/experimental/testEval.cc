@@ -221,8 +221,8 @@ TestEval::TestEval(const NumEffectState &state)
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
 
-  king_table_opening_value = king_opening_table.eval(state);
-  king_table_ending_value = king_ending_table.eval(state);
+  king_table_opening_value = KingPieceRelativeOpening::eval(state);
+  king_table_ending_value = KingPieceRelativeEnding::eval(state);
 
   pawn_opening = PawnDropOpening::eval(state);
   pawn_ending = PawnDropEnding::eval(state);
@@ -356,14 +356,34 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     KnightAdvanceEnding::eval(new_state) + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(new_state) + RookPawnEnding::eval(new_state) +
     AllGoldEnding::eval(black_gold_count);
-  king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
-  king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
-  king_table_opening_value =
-    king_opening_table.evalWithUpdate(new_state,
-				      last_move, king_table_opening_value);
-  king_table_ending_value =
-    king_ending_table.evalWithUpdate(new_state,
-				      last_move, king_table_ending_value);
+  {
+    // optimization memo: 
+    // king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
+    // king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
+    std::pair<int,int> oe 
+      = King25EmptyPositionNoEffect::eval(new_state,
+					  King25EmptyPositionNoEffectOpening::weights(),
+					  King25EmptyPositionNoEffectEnding::weights());
+    king25_empty_opening_value = oe.first;
+    king25_empty_ending_value = oe.second;
+  }
+  {
+    // optimization memo: 
+    //  king_table_opening_value =
+    //    king_opening_table.evalWithUpdate(new_state,
+    //				      last_move, king_table_opening_value);
+    //  king_table_ending_value =
+    //    king_ending_table.evalWithUpdate(new_state,
+    //				      last_move, king_table_ending_value);
+    std::pair<int,int> oe = KingPieceRelative::evalWithUpdate
+      (new_state, last_move,
+       king_table_opening_value,
+       KingPieceRelativeOpening::attack_table, KingPieceRelativeOpening::defense_table, 
+       king_table_ending_value,
+       KingPieceRelativeEnding::attack_table, KingPieceRelativeEnding::defense_table);
+    king_table_opening_value = oe.first;
+    king_table_ending_value = oe.second;
+  }
   piece_pair_value = piece_pair.evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
@@ -374,3 +394,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 					       last_move,
 					       pawn_ending);
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

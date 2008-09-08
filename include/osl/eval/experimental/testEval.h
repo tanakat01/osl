@@ -39,10 +39,6 @@ namespace osl
 	PieceEval piece;
 	PiecePair piece_pair;
 	// Progress dependent
-	// opening
-	KingPieceRelativeOpening king_opening_table;
-	// endgame
-	KingPieceRelativeEnding king_ending_table;
 	King8EffectEmptyPositionOpening king8_empty_opening;
 	King8EffectDefensePositionOpening king8_defense_opening;
 	King8EffectEmptyPositionEnding king8_empty;
