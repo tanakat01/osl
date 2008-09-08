@@ -39,6 +39,7 @@ namespace osl
 	}
 	const Progress16 progress16(Player p) const
 	{
+	  assert(maxProgress() > 0);
 	  return Progress16(15 *
 			    std::min(std::max(
 				       progresses[playerToIndex(alt(p))] +
