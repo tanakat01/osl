@@ -247,6 +247,38 @@ namespace osl
       class PtypeYEnding : public PtypeY<false>
       {
       };
+
+      template <bool Opening>
+      class PawnAndEmptyAndPiece
+      {
+      public:
+	enum { DIM = PTYPEO_SIZE };
+      private:
+	static CArray<int, PTYPEO_SIZE> table;
+	static int index(const NumEffectState &state,
+			 const Piece pawn,
+			 const Piece target)
+	{
+	  return index(state, pawn.ptypeO(), target);
+	}
+	static int index(const NumEffectState &state,
+			 const PtypeO pawn,
+			 const Piece target);
+	static int pawnBonus(const NumEffectState &state,
+			     const Player player,
+			     const Position pos);
+      public:
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state, Move moved,
+				  int last_value);
+      };
+      class PawnAndEmptyAndPieceOpening : public PawnAndEmptyAndPiece<true>
+      {
+      };
+      class PawnAndEmptyAndPieceEnding : public PawnAndEmptyAndPiece<false>
+      {
+      };
     }
   }
 }
