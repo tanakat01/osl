@@ -75,8 +75,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EmptyPositionNoEffectOpening>(is);
   read_count += setUpOne<PawnDropOpening>(is);
   read_count += setUpOne<NoPawnOnStandOpening>(is);
-  read_count += setUpOne<RookYOpening>(is);
-  read_count += setUpOne<BishopYOpening>(is);
   read_count += setUpOne<GoldRetreatOpening>(is);
   read_count += setUpOne<SilverRetreatOpening>(is);
   read_count += setUpOne<KnightAdvanceOpening>(is);
@@ -84,6 +82,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlockedOpening>(is);
   read_count += setUpOne<RookPawnOpening>(is);
   read_count += setUpOne<AllGoldOpening>(is);
+  read_count += setUpOne<PtypeYOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -93,8 +92,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EmptyPositionNoEffectEnding>(is);
   read_count += setUpOne<PawnDropEnding>(is);
   read_count += setUpOne<NoPawnOnStandEnding>(is);
-  read_count += setUpOne<RookYEnding>(is);
-  read_count += setUpOne<BishopYEnding>(is);
   read_count += setUpOne<GoldRetreatEnding>(is);
   read_count += setUpOne<SilverRetreatEnding>(is);
   read_count += setUpOne<KnightAdvanceEnding>(is);
@@ -102,6 +99,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlockedEnding>(is);
   read_count += setUpOne<RookPawnEnding>(is);
   read_count += setUpOne<AllGoldEnding>(is);
+  read_count += setUpOne<PtypeYEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -170,7 +168,6 @@ TestEval::TestEval(const NumEffectState &state)
 
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
-    RookYOpening::eval(state) + BishopYOpening::eval(state) +
     GoldRetreatOpening::eval(state) + SilverRetreatOpening::eval(state) +
     KnightAdvanceOpening::eval(state) + AllMajorOpening::eval(black_major_count) +
     KingXBlockedOpening::eval(state) + RookPawnOpening::eval(state) +
@@ -212,7 +209,6 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_progress_value += king8_defense.eval(state);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
-    RookYEnding::eval(state) + BishopYEnding::eval(state) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
     KnightAdvanceEnding::eval(state) + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(state) + RookPawnEnding::eval(state) +
@@ -226,6 +222,8 @@ TestEval::TestEval(const NumEffectState &state)
 
   pawn_opening = PawnDropOpening::eval(state);
   pawn_ending = PawnDropEnding::eval(state);
+  ptypey_opening = PtypeYOpening::eval(state);
+  ptypey_ending = PtypeYEnding::eval(state);
 }
 
 int osl::eval::experimental::
@@ -239,19 +237,19 @@ TestEval::expect(const NumEffectState &state, Move move) const
   return roundUp((value + recalculated_value + 
 		  piece_pair_value) * TestProgress::maxProgress() +
 		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening + recalculated_opening_value) *
+		  pawn_opening + ptypey_opening + recalculated_opening_value) *
 		 (TestProgress::maxProgress() - progress.progress()) +
 		 (king_table_ending_value + recalculated_progress_value +
-		  piece_stand_ending_value + pawn_ending) *
+		  piece_stand_ending_value + pawn_ending + ptypey_ending) *
 		 progress.progress());
 #else
   return roundUp((value + recalculated_value + 
 		  + piece_pair_value) * 16 +
 		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening + recalculated_opening_value) *
+		  pawn_opening + ptypey_opening + recalculated_opening_value) *
 		 (16 - progress.progress16().value()) +
 		 (king_table_ending_value + recalculated_progress_value +
-		  piece_stand_ending_value + pawn_ending) *
+		  piece_stand_ending_value + pawn_ending + ptypey_ending) *
 		 progress.progress16().value());
 #endif
 }
@@ -306,7 +304,6 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_value += LanceMobilityOpening::eval(new_state);
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
-    RookYOpening::eval(new_state) + BishopYOpening::eval(new_state) +
     GoldRetreatOpening::eval(new_state) + SilverRetreatOpening::eval(new_state) +
     KnightAdvanceOpening::eval(new_state) + AllMajorOpening::eval(black_major_count) +
     KingXBlockedOpening::eval(new_state) + RookPawnOpening::eval(new_state) +
@@ -351,7 +348,6 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_progress_value += king8_defense.eval(new_state);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(new_state, black_pawn_count) +
-    RookYEnding::eval(new_state) + BishopYEnding::eval(new_state) +
     GoldRetreatEnding::eval(new_state) + SilverRetreatEnding::eval(new_state) +
     KnightAdvanceEnding::eval(new_state) + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(new_state) + RookPawnEnding::eval(new_state) +
@@ -393,6 +389,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pawn_ending = PawnDropEnding::evalWithUpdate(new_state,
 					       last_move,
 					       pawn_ending);
+  ptypey_opening = PtypeYOpening::evalWithUpdate(new_state, last_move,
+						 ptypey_opening);
+  ptypey_ending = PtypeYEnding::evalWithUpdate(new_state, last_move,
+					       ptypey_ending);
 }
 // ;;; Local Variables:
 // ;;; mode:c++

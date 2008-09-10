@@ -222,6 +222,31 @@ namespace osl
       class AllGoldEnding : public AllGold<false>
       {
       };
+
+      template <bool Opening>
+      class PtypeY
+      {
+      public:
+	enum { DIM = PTYPE_SIZE * 9 };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state, Move moved,
+				  int last_value);
+      private:
+	static CArray<int, 144> table;
+	static int index(const Piece piece)
+	{
+	  return index(piece.owner(), piece.ptype(), piece.position());
+	}
+	static int index(const Player, const Ptype ptype, const Position pos);
+      };
+
+      class PtypeYOpening : public PtypeY<true>
+      {
+      };
+      class PtypeYEnding : public PtypeY<false>
+      {
+      };
     }
   }
 }
