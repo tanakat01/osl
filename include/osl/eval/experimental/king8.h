@@ -176,6 +176,27 @@ namespace osl
       class KingXBlockedEnding : public KingXBlocked<false>
       {
       };
+
+      template <bool Opening>
+      class AnagumaEmpty
+      {
+      public:
+	enum { DIM = 4 };
+	static void setUp(const Weights &weights);
+	static int eval(const osl::state::NumEffectState &state);
+	static int index(const NumEffectState &state, Position king,
+			 Position target);
+	template <osl::Player Defense>
+	static int evalOne(const NumEffectState &state);
+      private:
+	static CArray<int, 4> table;
+      };
+      class AnagumaEmptyOpening : public AnagumaEmpty<true>
+      {
+      };
+      class AnagumaEmptyEnding : public AnagumaEmpty<false>
+      {
+      };
     }
   }
 }

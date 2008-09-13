@@ -555,6 +555,59 @@ KingXBlocked<Opening>::eval(const osl::state::NumEffectState &state)
 }
 
 
+template <bool Opening>
+osl::misc::CArray<int, 4> osl::eval::experimental::AnagumaEmpty<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+AnagumaEmpty<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < table.size(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+int osl::eval::experimental::AnagumaEmpty<Opening>::index(
+  const NumEffectState &state, Position king, Position target)
+{
+  return std::abs(king.x() - target.x()) + std::abs(king.y() - target.y()) * 2;
+}
+
+template <bool Opening>
+template <osl::Player Defense>
+int osl::eval::experimental::AnagumaEmpty<Opening>::evalOne(const NumEffectState &state)
+{
+  int result = 0;
+  const Position king = state.getKingPosition<Defense>();
+  if ((king.x() == 1 || king.x() == 9) &&
+      ((Defense == BLACK && king.y() == 9) ||
+       (Defense == WHITE && king.y() == 1)))
+  {
+    const int x = (king.x() == 1 ? 2 : 8);
+    const int y = (Defense == BLACK ? 8 : 2);
+    if (state.getPieceAt(Position(king.x(), y)).isEmpty())
+      result +=
+	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(king.x(), y))];
+    if (state.getPieceAt(Position(x, y)).isEmpty())
+      result +=
+	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(x, y))];
+    if (state.getPieceAt(Position(x, king.y())).isEmpty())
+      result +=
+	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(x, king.y()))];
+  }
+  return result;
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+AnagumaEmpty<Opening>::eval(const osl::state::NumEffectState &state)
+{
+  return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+
 
 namespace osl
 {
@@ -568,6 +621,8 @@ namespace osl
       template class King8EffectDefensePosition<false>;
       template class KingXBlocked<true>;
       template class KingXBlocked<false>;
+      template class AnagumaEmpty<true>;
+      template class AnagumaEmpty<false>;
     }
   }
 }
