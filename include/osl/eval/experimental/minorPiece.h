@@ -249,6 +249,31 @@ namespace osl
       };
 
       template <bool Opening>
+      class PtypeX
+      {
+      public:
+	enum { DIM = PTYPE_SIZE * 5 };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state, Move moved,
+				  int last_value);
+      private:
+	static CArray<int, 80> table;
+	static int index(const Piece piece)
+	{
+	  return index(piece.owner(), piece.ptype(), piece.position());
+	}
+	static int index(const Player, const Ptype ptype, const Position pos);
+      };
+
+      class PtypeXOpening : public PtypeX<true>
+      {
+      };
+      class PtypeXEnding : public PtypeX<false>
+      {
+      };
+
+      template <bool Opening>
       class PawnAndEmptyAndPiece
       {
       public:

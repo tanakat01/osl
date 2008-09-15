@@ -338,6 +338,7 @@ AllGold<Opening>::setUp(const Weights &weights)
   weight = weights.value(0);
 }
 
+
 template <bool Opening>
 osl::misc::CArray<int, 144> osl::eval::experimental::PtypeY<Opening>::table;
 
@@ -381,6 +382,85 @@ int osl::eval::experimental::PtypeY<Opening>::eval(const NumEffectState &state)
 template <bool Opening>
 int osl::eval::experimental::
 PtypeY<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
+				int last_value)
+{
+  int result = last_value;
+
+  if (!moved.isDrop())
+  {
+    const int weight =
+      table[index(moved.player(), moved.oldPtype(), moved.from())];
+    if (moved.player() == BLACK)
+      result -= weight;
+    else
+      result += weight;
+  }
+  Ptype captured = moved.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    const int weight =
+      table[index(alt(moved.player()), captured, moved.to())];
+    if (moved.player() == BLACK)
+      result += weight;
+    else
+      result -= weight;
+  }
+  {
+    const int weight =
+      table[index(moved.player(), moved.ptype(), moved.to())];
+    if (moved.player() == BLACK)
+      result += weight;
+    else
+      result -= weight;
+  }
+
+  return result;
+}
+
+
+template <bool Opening>
+osl::misc::CArray<int, 80> osl::eval::experimental::PtypeX<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+PtypeX<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+int osl::eval::experimental::PtypeX<Opening>::index(const Player,
+						    const Ptype ptype,
+						    const Position pos)
+{
+  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
+  return ptype * 5 + x;
+}
+
+template <bool Opening>
+int osl::eval::experimental::PtypeX<Opening>::eval(const NumEffectState &state)
+{
+  int result = 0;
+  for (int i = 0; i < Piece::SIZE; ++i)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (!p.isOnBoard())
+      continue;
+    const int weight = table[index(p)];
+    if (p.owner() == BLACK)
+      result += weight;
+    else
+      result -= weight;
+  }
+  return result;
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+PtypeX<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
 				int last_value)
 {
   int result = last_value;
@@ -562,6 +642,8 @@ namespace osl
       template class KnightAdvance<false>;
       template class AllGold<true>;
       template class AllGold<false>;
+      template class PtypeX<true>;
+      template class PtypeX<false>;
       template class PtypeY<true>;
       template class PtypeY<false>;
       template class PawnAndEmptyAndPiece<true>;
