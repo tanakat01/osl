@@ -284,14 +284,20 @@ namespace osl
 			 const Piece pawn,
 			 const Piece target)
 	{
-	  return index(state, pawn.ptypeO(), target);
+	  return index(state, pawn.ptypeO(), target.ptypeO());
 	}
 	static int index(const NumEffectState &state,
 			 const PtypeO pawn,
-			 const Piece target);
-	static int pawnBonus(const NumEffectState &state,
-			     const Player player,
-			     const Position pos);
+			 const PtypeO target);
+	static int pawnBonusFrom(const NumEffectState &state,
+				 const Player player,
+				 const Move move);
+	static int pawnBonusCapture(const NumEffectState &state,
+				    const Player player,
+				    const Move move);
+	static int pawnBonusTo(const NumEffectState &state,
+			       const Player player,
+			       const Move move);
       public:
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
