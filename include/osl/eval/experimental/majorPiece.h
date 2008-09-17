@@ -102,6 +102,27 @@ namespace osl
       class AllMajorEnding : public AllMajor<false>
       {
       };
+
+      template <bool Opening>
+      class MajorGoldSilverAttacked
+      {
+      public:
+	enum { DIM = 32 };
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+	static int index(const NumEffectState &state, Piece piece);
+	template <Ptype PTYPE>
+	static int evalOne(const NumEffectState &state);
+      private:
+	static CArray<int, 32> table;
+      };
+
+      class MajorGoldSilverAttackedOpening : public MajorGoldSilverAttacked<true>
+      {
+      };
+      class MajorGoldSilverAttackedEnding : public MajorGoldSilverAttacked<false>
+      {
+      };
     }
   }
 }
