@@ -82,6 +82,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlockedOpening>(is);
   read_count += setUpOne<RookPawnOpening>(is);
   read_count += setUpOne<AllGoldOpening>(is);
+  read_count += setUpOne<PtypeXOpening>(is);
   read_count += setUpOne<PtypeYOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
@@ -99,6 +100,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlockedEnding>(is);
   read_count += setUpOne<RookPawnEnding>(is);
   read_count += setUpOne<AllGoldEnding>(is);
+  read_count += setUpOne<PtypeXEnding>(is);
   read_count += setUpOne<PtypeYEnding>(is);
 
   initialized_flag = is;
@@ -222,8 +224,14 @@ TestEval::TestEval(const NumEffectState &state)
 
   pawn_opening = PawnDropOpening::eval(state);
   pawn_ending = PawnDropEnding::eval(state);
+
+  ptypex_opening = PtypeXOpening::eval(state);
+  ptypex_ending = PtypeXEnding::eval(state);
+
   ptypey_opening = PtypeYOpening::eval(state);
   ptypey_ending = PtypeYEnding::eval(state);
+
+  pawn_empty_opening = pawn_empty_ending = 0;
 }
 
 int osl::eval::experimental::
@@ -234,23 +242,13 @@ TestEval::expect(const NumEffectState &state, Move move) const
   int value = piece.evalWithUpdate(state, move, progress_independent_value);
 
 #ifdef USE_TEST_PROGRESS
-  return roundUp((value + recalculated_value + 
-		  piece_pair_value) * TestProgress::maxProgress() +
-		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening + ptypey_opening + recalculated_opening_value) *
-		 (TestProgress::maxProgress() - progress.progress()) +
-		 (king_table_ending_value + recalculated_progress_value +
-		  piece_stand_ending_value + pawn_ending + ptypey_ending) *
-		 progress.progress());
+  return roundUp(value * TestProgress::maxProgress() +
+		 openingValue() * (TestProgress::maxProgress() - progress.progress()) + 
+		 endgameValue() * progress.progress());
 #else
-  return roundUp((value + recalculated_value + 
-		  + piece_pair_value) * 16 +
-		 (king_table_opening_value + piece_stand_opening_value +
-		  pawn_opening + ptypey_opening + recalculated_opening_value) *
-		 (16 - progress.progress16().value()) +
-		 (king_table_ending_value + recalculated_progress_value +
-		  piece_stand_ending_value + pawn_ending + ptypey_ending) *
-		 progress.progress16().value());
+  return roundUp(value * 16 +
+		 openingValue() * (16 - progress.progress16().value()) + 
+		 endgameValue() * progress.progress16().value());
 #endif
 }
 
@@ -389,6 +387,12 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pawn_ending = PawnDropEnding::evalWithUpdate(new_state,
 					       last_move,
 					       pawn_ending);
+
+  ptypex_opening = PtypeXOpening::evalWithUpdate(new_state, last_move,
+						 ptypex_opening);
+  ptypex_ending = PtypeXEnding::evalWithUpdate(new_state, last_move,
+					       ptypex_ending);
+
   ptypey_opening = PtypeYOpening::evalWithUpdate(new_state, last_move,
 						 ptypey_opening);
   ptypey_ending = PtypeYEnding::evalWithUpdate(new_state, last_move,
