@@ -51,7 +51,9 @@ namespace osl
 	  recalculated_progress_value, king25_empty_opening_value,
 	  recalculated_opening_value,
 	  king25_empty_ending_value,
-	  pawn_opening, pawn_ending, ptypey_opening, ptypey_ending;
+	  pawn_opening, pawn_ending, ptypex_opening, ptypex_ending,
+	  ptypey_opening, ptypey_ending,
+	  pawn_empty_opening, pawn_empty_ending;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	static const int ROUND_UP = 2;
@@ -79,7 +81,9 @@ namespace osl
 		  piece_stand_opening_value +
 		  king25_empty_opening_value +
 		  pawn_opening +
+		  ptypex_opening +
 		  ptypey_opening +
+		  pawn_empty_opening +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -88,7 +92,9 @@ namespace osl
 		  piece_stand_ending_value +
 		  king25_empty_ending_value +
 		  pawn_ending +
+		  ptypex_ending +
 		  ptypey_ending +
+		  pawn_empty_ending +
 		  recalculated_progress_value);
 	}
 	int value() const
