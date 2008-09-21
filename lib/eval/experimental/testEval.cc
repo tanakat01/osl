@@ -189,21 +189,21 @@ TestEval::TestEval(const NumEffectState &state)
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, 
 					     white_attack_effect, white_attack_piece,
 					     black_defense_effect, black_defense_piece);
-  recalculated_progress_value =
+  recalculated_value +=
     King25EffectBoth::eval(state,
 			   black_attack_effect,
 			   black_attack_piece,
 			   white_attack_effect, white_attack_piece,
 			   black_defense_effect, black_defense_piece,
 			   white_defense_effect, white_defense_piece);
-  recalculated_progress_value +=
+  recalculated_value +=
     King25EffectY::eval(state,
 			black_attack_effect,
 			black_attack_piece,
 			white_attack_effect, white_attack_piece,
 			black_defense_effect, black_defense_piece,
 			white_defense_effect, white_defense_piece);
-  recalculated_progress_value +=
+  recalculated_progress_value =
     PinEnding::eval(state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
@@ -324,21 +324,21 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     new_state, 
     white_attack_effect, white_attack_piece,
     black_defense_effect, black_defense_piece);
-  recalculated_progress_value =
+  recalculated_value +=
     King25EffectBoth::eval(new_state,
 			   black_attack_effect,
 			   black_attack_piece,
 			   white_attack_effect, white_attack_piece,
 			   black_defense_effect, black_defense_piece,
 			   white_defense_effect, white_defense_piece);
-  recalculated_progress_value +=
+  recalculated_value +=
     King25EffectY::eval(new_state,
 			black_attack_effect,
 			black_attack_piece,
 			white_attack_effect, white_attack_piece,
 			black_defense_effect, black_defense_piece,
 			white_defense_effect, white_defense_piece);
-  recalculated_progress_value +=
+  recalculated_progress_value =
     PinEnding::eval(new_state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
