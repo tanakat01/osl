@@ -8,10 +8,12 @@
 osl::progress::
 Effect5x3::Effect5x3(const NumEffectState& state)
 {
-  progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
-  progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
+  area_progresses[playerToIndex(BLACK)]=makeProgressArea(WHITE, state, state.getKingPosition(BLACK));
+  area_progresses[playerToIndex(WHITE)]=makeProgressArea(BLACK, state, state.getKingPosition(WHITE));
   stand_progresses[playerToIndex(WHITE)]=makeProgressStand(BLACK, state);
   stand_progresses[playerToIndex(BLACK)]=makeProgressStand(WHITE, state);
+  progresses[playerToIndex(BLACK)]=area_progresses[playerToIndex(BLACK)]+stand_progresses[playerToIndex(BLACK)];
+  progresses[playerToIndex(WHITE)]=area_progresses[playerToIndex(WHITE)]+stand_progresses[playerToIndex(WHITE)];
 }
 
 int osl::progress::
@@ -81,10 +83,18 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
 {
   const Player pl = last_move.player();
   updateStand(stand_progresses[playerToIndex(alt(pl))], last_move);
-  progresses[playerToIndex(WHITE)]=makeProgressArea(BLACK,new_state,new_state.getKingPosition<WHITE>());
-  progresses[playerToIndex(BLACK)]=makeProgressArea(WHITE,new_state,new_state.getKingPosition<BLACK>());
-  progresses[playerToIndex(BLACK)]+=stand_progresses[playerToIndex(BLACK)];
-  progresses[playerToIndex(WHITE)]+=stand_progresses[playerToIndex(WHITE)];
+
+  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
+  mb.set(last_move.to()); mb.set(last_move.from());
+  mw.set(last_move.to()); mw.set(last_move.from());
+  if (mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
+    area_progresses[playerToIndex(WHITE)]=makeProgressArea(BLACK,new_state, kw);
+  if (mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
+    area_progresses[playerToIndex(BLACK)]=makeProgressArea(WHITE,new_state, kb);
+
+  progresses[playerToIndex(BLACK)]=area_progresses[playerToIndex(BLACK)]+stand_progresses[playerToIndex(BLACK)];
+  progresses[playerToIndex(WHITE)]=area_progresses[playerToIndex(WHITE)]+stand_progresses[playerToIndex(WHITE)];
 }
 
 osl::progress::Effect5x3 osl::progress::

@@ -19,11 +19,10 @@ namespace osl
       {
 	static CArray<int, PTYPEO_SIZE> table;
       public:
-	PieceEval() { };
 	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
-	int evalWithUpdate(const NumEffectState &state,
-			   Move moved, int last_value) const
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state,
+			   Move moved, int last_value)
 	{
 	  int value = last_value;
 	  if (moved.isPass() || moved.isDrop())

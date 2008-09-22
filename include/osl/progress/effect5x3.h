@@ -68,7 +68,7 @@ namespace osl
 	return Progress16(std::min(rank, 15));
       }
     protected:
-      CArray<int,2> progresses, stand_progresses;
+      CArray<int,2> progresses, stand_progresses, area_progresses;
     public:
       explicit Effect5x3(const NumEffectState& state);
       void changeTurn() {}

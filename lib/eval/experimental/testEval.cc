@@ -1,9 +1,13 @@
 #include "osl/eval/experimental/testEval.h"
+#include "osl/eval/experimental/piecePair.h"
+#include "osl/eval/experimental/kingTable.h"
 #include "osl/eval/experimental/majorPiece.h"
 #include "osl/eval/experimental/minorPiece.h"
 #include "osl/eval/experimental/mobility.h"
 #include "osl/eval/experimental/pieceStand.h"
 #include "osl/eval/experimental/pin.h"
+#include "osl/eval/experimental/king8.h"
+#include "osl/effect_util/pin.h"
 #include "osl/oslConfig.h"
 
 #include <fstream>
@@ -159,10 +163,10 @@ TestEval::TestEval(const NumEffectState &state)
     osl::effect_util::Pin::make(state, WHITE);
   pin_mask[playerToIndex(BLACK)] =
     osl::effect_util::Pin::make(state, BLACK);
-  progress_independent_value = piece.eval(state);
+  progress_independent_value = PieceEval::eval(state);
   piece_stand_opening_value = PieceStandOpening::eval(state);
   piece_stand_ending_value = PieceStandEnding::eval(state);
-  piece_pair_value = piece_pair.eval(state, piece_pair_weights);
+  piece_pair_value = PiecePair::eval(state, piece_pair_weights);
 
   recalculated_value = RookMobilityOpening::eval(state);
   recalculated_value += BishopMobilityOpening::eval(state);
@@ -176,13 +180,11 @@ TestEval::TestEval(const NumEffectState &state)
     PinOpening::eval(state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
-    king8_empty_opening.eval(state) + king8_defense_opening.eval(state) +
     AllGoldOpening::eval(black_gold_count);
 
-  int black_attack_effect, black_attack_piece,
-    white_attack_effect, white_attack_piece;
-  int black_defense_effect, black_defense_piece,
-    white_defense_effect, white_defense_piece;
+  king8_empty_opening   = King8EffectEmptyPositionOpening::eval(state);
+  king8_defense_opening = King8EffectDefensePositionOpening::eval(state);
+
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state,
 					     black_attack_effect, black_attack_piece,
 					     white_defense_effect, white_defense_piece);
@@ -207,14 +209,15 @@ TestEval::TestEval(const NumEffectState &state)
     PinEnding::eval(state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
-  recalculated_progress_value += king8_empty.eval(state);
-  recalculated_progress_value += king8_defense.eval(state);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
     KnightAdvanceEnding::eval(state) + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(state) + RookPawnEnding::eval(state) +
     AllGoldEnding::eval(black_gold_count);
+
+  king8_empty_ending  = King8EffectEmptyPositionEnding::eval(state);
+  king8_defense_ending= King8EffectDefensePositionEnding::eval(state);
 
   king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
   king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
@@ -232,6 +235,7 @@ TestEval::TestEval(const NumEffectState &state)
   ptypey_ending = PtypeYEnding::eval(state);
 
   pawn_empty_opening = pawn_empty_ending = 0;
+  invalidateCache();
 }
 
 int osl::eval::experimental::
@@ -239,7 +243,7 @@ TestEval::expect(const NumEffectState &state, Move move) const
 {
   if (move.isPass())
     return value();
-  int value = piece.evalWithUpdate(state, move, progress_independent_value);
+  int value = PieceEval::evalWithUpdate(state, move, progress_independent_value);
 
 #ifdef USE_TEST_PROGRESS
   return roundUp(value * TestProgress::maxProgress() +
@@ -290,7 +294,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pin_mask[playerToIndex(BLACK)] =
     osl::effect_util::Pin::make(new_state, BLACK);
   progress_independent_value =
-    piece.evalWithUpdate(new_state, last_move, progress_independent_value);
+    PieceEval::evalWithUpdate(new_state, last_move, progress_independent_value);
   piece_stand_opening_value =
     PieceStandOpening::evalWithUpdate(new_state, last_move,
 				      piece_stand_opening_value);
@@ -308,22 +312,31 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     PinOpening::eval(new_state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
-    king8_empty_opening.eval(new_state) +
-    king8_defense_opening.eval(new_state) +
     AllGoldOpening::eval(black_gold_count);
+  
+  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  {
+    king8_empty_opening = King8EffectEmptyPositionOpening::evalWithUpdate(new_state, last_move, king8_empty_opening);
+    king8_defense_opening = King8EffectDefensePositionOpening::evalWithUpdate(new_state, last_move, king8_defense_opening);
 
-  int black_attack_effect, black_attack_piece,
-    white_attack_effect, white_attack_piece;
-  int black_defense_effect, black_defense_piece,
-    white_defense_effect, white_defense_piece;
-  King25EffectBoth::countEffectAndPiecesBoth<BLACK>(
-    new_state,
-    black_attack_effect, black_attack_piece,
-    white_defense_effect, white_defense_piece);
-  King25EffectBoth::countEffectAndPiecesBoth<WHITE>(
-    new_state, 
-    white_attack_effect, white_attack_piece,
-    black_defense_effect, black_defense_piece);
+    king8_empty_ending = King8EffectEmptyPositionEnding::evalWithUpdate(new_state, last_move, king8_empty_ending);
+    king8_defense_ending = King8EffectDefensePositionEnding::evalWithUpdate(new_state, last_move, king8_defense_ending);
+  }
+  {
+    const BoardMask mask = new_state.changedEffects();
+    const bool update_black = mask.anyInRange(Board_Mask_Table5x5.mask(kw)); // black attack to white
+    const bool update_white = mask.anyInRange(Board_Mask_Table5x5.mask(kb));
+    if (update_black) 
+      King25EffectBoth::countEffectAndPiecesBoth<BLACK>(
+	new_state,
+	black_attack_effect, black_attack_piece,
+	white_defense_effect, white_defense_piece);
+    if (update_white)
+      King25EffectBoth::countEffectAndPiecesBoth<WHITE>(
+	new_state, 
+	white_attack_effect, white_attack_piece,
+	black_defense_effect, black_defense_piece);
+  }
   recalculated_value +=
     King25EffectBoth::eval(new_state,
 			   black_attack_effect,
@@ -342,8 +355,6 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     PinEnding::eval(new_state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
-  recalculated_progress_value += king8_empty.eval(new_state);
-  recalculated_progress_value += king8_defense.eval(new_state);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(new_state, black_pawn_count) +
     GoldRetreatEnding::eval(new_state) + SilverRetreatEnding::eval(new_state) +
@@ -354,10 +365,12 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     // optimization memo: 
     // king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
     // king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
-    std::pair<int,int> oe 
-      = King25EmptyPositionNoEffect::eval(new_state,
-					  King25EmptyPositionNoEffectOpening::weights(),
-					  King25EmptyPositionNoEffectEnding::weights());
+    std::pair<CArray<int,2>, CArray<int,2> > oe 
+      = King25EmptyPositionNoEffect::evalWithUpdate(new_state, last_move,
+						    King25EmptyPositionNoEffectOpening::weights(),
+						    King25EmptyPositionNoEffectEnding::weights(),
+						    king25_empty_opening_value,
+						    king25_empty_ending_value);
     king25_empty_opening_value = oe.first;
     king25_empty_ending_value = oe.second;
   }
@@ -378,7 +391,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     king_table_opening_value = oe.first;
     king_table_ending_value = oe.second;
   }
-  piece_pair_value = piece_pair.evalWithUpdateCompiled(new_state,
+  piece_pair_value = PiecePair::evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
   pawn_opening = PawnDropOpening::evalWithUpdate(new_state,
@@ -397,6 +410,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 						 ptypey_opening);
   ptypey_ending = PtypeYEnding::evalWithUpdate(new_state, last_move,
 					       ptypey_ending);
+  invalidateCache();
 }
 // ;;; Local Variables:
 // ;;; mode:c++

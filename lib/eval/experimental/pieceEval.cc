@@ -18,7 +18,7 @@ PieceEval::setUp(const Weights &weights)
 }
 
 int osl::eval::experimental::
-PieceEval::eval(const NumEffectState &state) const
+PieceEval::eval(const NumEffectState &state)
 {
   int value = 0;
   for (int i = 0; i < Piece::SIZE; ++i)

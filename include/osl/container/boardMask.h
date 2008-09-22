@@ -34,9 +34,7 @@ namespace osl
 	}
 	return *this;
       }
-      void clear() { 
-	contents[0]=contents[1]=0; 
-      }
+      void clear() { contents[0]=contents[1]=0; }
       void invalidate() { contents[0] = static_cast<uint64_t>(-1); }
       bool isInvalid() const { return contents[0] == static_cast<uint64_t>(-1); }
       void set(unsigned int i) {
@@ -49,9 +47,19 @@ namespace osl
       bool test(unsigned int i) const {
 	int j=(i>>6);
 	return (contents[j]&(1ull<<(i&63)))!=0;
-	return false;
       }
       bool test(Position pos) const { return test(index(pos)); }
+      bool anyInRange(const BoardMask& mask) const
+      {
+	return (contents[0] & mask.contents[0]) 
+	  || (contents[1] & mask.contents[1]);
+      }
+      BoardMask& operator|=(const BoardMask& mask)
+      {
+	contents[0] |= mask.contents[0];
+	contents[1] |= mask.contents[1];
+	return *this;
+      }
       static int index(int x,int y){ return x*12+y+1; }
       static int index(Position pos) {
 	int v=pos.index();
@@ -72,8 +80,40 @@ namespace osl
       return l.contents[0] == r.contents[0]
 	&& l.contents[1] == r.contents[1];
     }
+    class BoardMaskTable5x5 
+    {
+      CArray<BoardMask, Position::SIZE> data;
+    public:
+      BoardMaskTable5x5();
+      /** p中心の5x5 の範囲のbitを立てたもの, centeringなし*/
+      const BoardMask& mask(Position p) const { return data[p.index()]; }
+    };
+    extern const BoardMaskTable5x5 Board_Mask_Table5x5;
+
+    class BoardMaskTable3x3 
+    {
+      CArray<BoardMask, Position::SIZE> data;
+    public:
+      BoardMaskTable3x3();
+      /** p中心の3x3 の範囲のbitを立てたもの, centeringなし*/
+      const BoardMask& mask(Position p) const { return data[p.index()]; }
+    };
+    extern const BoardMaskTable3x3 Board_Mask_Table3x3;
+
+    class BoardMaskTable5x3Center
+    {
+      CArray<BoardMask, Position::SIZE> data;
+    public:
+      BoardMaskTable5x3Center();
+      /** p中心の5x3 の範囲のbitを立てたもの, centering*/
+      const BoardMask& mask(Position p) const { return data[p.index()]; }
+    };
+    extern const BoardMaskTable5x3Center Board_Mask_Table5x3_Center;
   } // namespace container
   using container::BoardMask;
+  using container::Board_Mask_Table5x5;
+  using container::Board_Mask_Table5x3_Center;
+  using container::Board_Mask_Table3x3;
 } // namespace osl
 
 

@@ -353,15 +353,6 @@ PtypeY<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-int osl::eval::experimental::PtypeY<Opening>::index(const Player player,
-						    const Ptype ptype,
-						    const Position pos)
-{
-  const int y = (player == BLACK ? pos.y() : 10 - pos.y()) - 1;
-  return ptype * 9 + y;
-}
-
-template <bool Opening>
 int osl::eval::experimental::PtypeY<Opening>::eval(const NumEffectState &state)
 {
   int result = 0;
@@ -429,15 +420,6 @@ PtypeX<Opening>::setUp(const Weights &weights)
   {
     table[i] = weights.value(i);
   }
-}
-
-template <bool Opening>
-int osl::eval::experimental::PtypeX<Opening>::index(const Player,
-						    const Ptype ptype,
-						    const Position pos)
-{
-  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
-  return ptype * 5 + x;
 }
 
 template <bool Opening>

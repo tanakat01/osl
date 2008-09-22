@@ -284,6 +284,10 @@ namespace osl
 	assert(! effects.changedEffects(pl).isInvalid());
 	return effects.changedEffects(pl);
       }
+      const BoardMask changedEffects() const{
+	BoardMask ret = changedEffects(BLACK);
+	return ret |= changedEffects(WHITE);
+      }
       bool isConsistent(bool showError) const;
       // move methods
       void doSimpleMove(Position from, Position to, int promoteMask);

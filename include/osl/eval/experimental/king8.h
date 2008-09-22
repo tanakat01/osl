@@ -63,12 +63,14 @@ namespace osl
 	  MORE_EFFECT_KING_ONLY
 	};
 	static void setUp(const Weights &weights);
-	King8EffectEmptyPosition() { }
 	template <class MakeEffectState>
-	int evalCommon(const osl::state::NumEffectState &state) const;
+	static const CArray<int,2> evalCommon(const osl::state::NumEffectState &state);
+	template <class MakeEffectState>
+	static const CArray<int,2> evalWithUpdateCommon(const osl::state::NumEffectState &new_state, Move last_move, 
+							const CArray<int,2>& last_value);
       protected:
 	struct MakeEffectStateSimple;
-	int index(const Direction dir, EffectState state) const
+	static int index(const Direction dir, EffectState state)
 	{
 	  return dir * 4 + state;
 	}
@@ -78,15 +80,17 @@ namespace osl
 	: public King8EffectEmptyPosition<true>
       {
       public:
-	King8EffectEmptyPositionOpening() : King8EffectEmptyPosition<true>() { }
-	int eval(const osl::state::NumEffectState &state) const;
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state);
+	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+						  const CArray<int,2>& last_value);
       };
       class King8EffectEmptyPositionEnding
 	: public King8EffectEmptyPosition<false>
       {
       public:
-	King8EffectEmptyPositionEnding() : King8EffectEmptyPosition<false>() { }
-	int eval(const osl::state::NumEffectState &state) const;
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state);
+	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+						  const CArray<int,2>& last_value);
       };
 
       template <bool Opening>
@@ -96,26 +100,26 @@ namespace osl
 	static CArray<int, 32> table;
       public:
 	static void setUp(const Weights &weights);
-	King8EffectDefensePosition() : King8EffectEmptyPosition<Opening>() { }
-	int eval(const osl::state::NumEffectState &state) const
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state)
 	{
-	  return this->template evalCommon<MakeEffectStateDefense>(state);
+	  return King8EffectEmptyPosition<Opening>::template evalCommon<MakeEffectStateDefense>(state);
+	}
+	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+						  const CArray<int,2>& last_value)
+	{
+	  return King8EffectEmptyPosition<Opening>::template evalWithUpdateCommon<MakeEffectStateDefense>(new_state, last_move, last_value);
 	}
       protected:
 	struct MakeEffectStateDefense;
       };
 
-      class King8EffectDefensePositionOpening
+      struct King8EffectDefensePositionOpening
 	: public King8EffectDefensePosition<true>
       {
-      public:
-	King8EffectDefensePositionOpening() : King8EffectDefensePosition<true>() { }
       };
-      class King8EffectDefensePositionEnding
+      struct King8EffectDefensePositionEnding
 	: public King8EffectDefensePosition<false>
       {
-      public:
-	King8EffectDefensePositionEnding() : King8EffectDefensePosition<false>() { }
       };
 
       class King8EffectAll
