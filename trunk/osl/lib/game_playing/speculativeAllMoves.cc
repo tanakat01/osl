@@ -16,6 +16,7 @@
 #include "osl/sennichite.h"
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/misc/ctime.h"
 #include <boost/thread.hpp>
 #include <boost/thread/xtime.hpp>
 #include <exception>
@@ -212,12 +213,7 @@ SearchAllMoves::testMove(Move predicted_move)
 	    << record::csa::show(predicted_move) << " ";
   const time_t now = time(0);
   char ctime_buf[64];
-  std::cerr << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+  std::cerr << ctime_r(&now, ctime_buf);
   try
   {
     StatusLock lk(&status, &mutex, SEARCH2);
@@ -410,12 +406,7 @@ waitResult(Move last_move, int wait_for,
   {
     char ctime_buf[64];
     std::cerr << "wait for (" << wait_for << ") "
-	      << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&stop_time, ctime_buf);
-#endif
+	      << ctime_r(&stop_time, ctime_buf);
 
     while (true)
     {

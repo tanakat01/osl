@@ -7,6 +7,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/misc/ctime.h"
 #include <iostream>
 #include <ctime>
 #include <unistd.h>
@@ -106,22 +107,12 @@ selectBestMove(const GameState& state, int total_left, int byoyomi)
   if (result.move.isNormal()) {
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "returned " << record::csa::show(result.move) 
-	      << " " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
     selectBestMoveCleanUp(state);
     return result;
   }
-  std::cerr << "search again " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+  std::cerr << "search again " << ctime_r(&now, ctime_buf);
 
   const int consumed = (now - start_time);
   if (total_left)

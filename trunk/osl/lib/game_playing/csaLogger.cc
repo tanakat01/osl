@@ -6,6 +6,7 @@
 #include "osl/state/simpleState.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
+#include "osl/misc/ctime.h"
 #include <iostream>
 #include <sys/time.h>
 #include <time.h>
@@ -81,12 +82,7 @@ CsaLogger::writeCurrentDate()
 {
   char ctime_buf[64];
   const time_t t = time(0);
-  output << "'" << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&t, ctime_buf);	// ctime returns string with "\n"
-#endif
+  output << "'" << ctime_r(&t, ctime_buf);	// ctime returns string with "\n"
 }
 
 void osl::game_playing::

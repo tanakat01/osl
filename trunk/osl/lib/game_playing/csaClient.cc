@@ -9,6 +9,7 @@
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/sennichite.h"
+#include "osl/misc/ctime.h"
 
 #include <iostream>
 
@@ -33,12 +34,7 @@ CsaClient::readAndProcessCommand()
   if (! silent) {
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
-    std::cerr << 
-#ifdef __MINGW32__
-      "NIY: time\n"
-#else
-      ctime_r(&now, ctime_buf) 
-#endif
+    std::cerr << ctime_r(&now, ctime_buf) 
 	      << state->state() << std::endl;
   }
   CsaStopwatch timer;
@@ -46,13 +42,8 @@ CsaClient::readAndProcessCommand()
   if (! silent) {
     std::cerr << "\nCsaClient read " << line << " ";
     const time_t now = time(0);
-    std::cerr << 
-#ifdef __MINGW32__
-      "NIY: time\n"
-#else
-      ctime_r(&now, ctime_buf) 
-#endif
-      << std::endl;
+    std::cerr << ctime_r(&now, ctime_buf) 
+	      << std::endl;
   }
   const long op_think_time = timer.read();
   if (! is)

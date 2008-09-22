@@ -6,6 +6,7 @@
 #include "osl/search/timeControl.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/misc/realTime.h"
+#include "osl/misc/ctime.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
 #include <boost/thread.hpp>
@@ -83,12 +84,7 @@ public:
     char ctime_buf[64];
     std::cerr << "if " << record::csa::show(predicted_move) 
 	      << " then " << record::csa::show(next_move_for_thread->move)
-	      << " " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
     if (parent_is_verbose)
       player->recorder().reportCount(std::cerr);
@@ -100,12 +96,7 @@ private:
   {
     char ctime_buf[64];
     time_t now = time(0);
-    std::cerr << "thread creation failure " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+    std::cerr << "thread creation failure " << ctime_r(&now, ctime_buf);
     thread.reset();
     player.reset();
     predicted_move = Move::INVALID();
@@ -155,24 +146,14 @@ public:
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
       time_t now = time(0);
-      std::cerr << "need to call stopSearchNow " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+      std::cerr << "need to call stopSearchNow " << ctime_r(&now, ctime_buf);
 #endif
       waitRunning();
       if (! thread_finished)
       {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
 	time_t now = time(0);
-	std::cerr << "calling stopSearchNow " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+	std::cerr << "calling stopSearchNow " << ctime_r(&now, ctime_buf);
 #endif
 	const bool success
 	  = player->stopSearchNow();
@@ -204,12 +185,7 @@ run(Move prediction, const GameState& main_state,
     char ctime_buf[64];
     time_t now = time(0);
     std::cerr << "speculative search for " << record::csa::show(predicted_move) 
-	      << " " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+	      << " " << ctime_r(&now, ctime_buf);
 #endif
   }
   catch (boost::thread_resource_error&)
@@ -270,12 +246,7 @@ stopOtherThan(Move m)
     if (max_threads > 0)
     {
       time_t now = time(0);
-      std::cerr << "stop thread0 " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+      std::cerr << "stop thread0 " << ctime_r(&now, ctime_buf);
     }
 #endif
     speculative_thread0->stopSearchNow();
@@ -286,12 +257,7 @@ stopOtherThan(Move m)
     if (max_threads > 1)
     {
       time_t now = time(0);
-      std::cerr << "stop thread1 " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+      std::cerr << "stop thread1 " << ctime_r(&now, ctime_buf);
     }
 #endif
     speculative_thread1->stopSearchNow();
@@ -328,12 +294,7 @@ waitResult(Move last_move, const int wait_for,
     time_t now = time(0);
     char ctime_buf[64];
     std::cerr << "unexpected " << record::csa::show(last_move)
-	      << " " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+	      << " " << ctime_r(&now, ctime_buf);
 #endif    
     return result;
   }
@@ -342,18 +303,8 @@ waitResult(Move last_move, const int wait_for,
   match->changeTimer(misc::RealTime(wait_for));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
   char ctime_buf[64];
-  std::cerr << "match " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&start_time, ctime_buf);
-#endif
-  std::cerr << "wait for " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&stop_time, ctime_buf);
-#endif
+  std::cerr << "match " << ctime_r(&start_time, ctime_buf);
+  std::cerr << "wait for " << ctime_r(&stop_time, ctime_buf);
 #endif
   match->player->setVerbose(main_player.getConfig().verbose);
   while (true)
@@ -366,12 +317,7 @@ waitResult(Move last_move, const int wait_for,
     {
       match->stopSearchNow();
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
-      std::cerr << "stop search (match): " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+      std::cerr << "stop search (match): " << ctime_r(&now, ctime_buf);
 #endif
       break;
     }
