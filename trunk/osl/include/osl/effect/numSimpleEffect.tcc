@@ -38,8 +38,8 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
     int offset81;
     Position pos2=pos+offset0;
     if(UC){
-      int posIndex=Mask81::index(pos);
-      pos2Index=Mask81::index(pos2);
+      int posIndex=BoardMask::index(pos);
+      pos2Index=BoardMask::index(pos2);
       changed_effects[playerToIndex(p1.owner())].set(pos2Index);
       offset81=pos2Index-posIndex;
     }
