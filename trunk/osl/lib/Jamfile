@@ -29,6 +29,7 @@ osl-sources libosl
     [ path.glob $(TOP)/lib : move_classifier/*.cc ]
     [ path.glob $(TOP)/lib : move_generator/*.cc ]
     [ path.glob $(TOP)/lib : progress/*.cc ]
+    [ path.glob $(TOP)/lib : progress/experimental/*.cc ]
     [ path.glob $(TOP)/lib : record/*.cc ]
     [ path.glob $(TOP)/lib : record/opening/*.cc ]
     [ path.glob $(TOP)/lib : search/*.cc ]
