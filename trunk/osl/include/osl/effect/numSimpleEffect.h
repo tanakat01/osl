@@ -199,6 +199,10 @@ namespace osl
 	changed_effects[0].clear();
 	changed_effects[1].clear();
       }
+      void invalidateChangedEffects(){
+	changed_effects[0].invalidate();
+	changed_effects[1].invalidate();
+      }
     };
 
     template<class State>
@@ -277,6 +281,7 @@ namespace osl
 	return effects.getEffect(pos);
       }
       const BoardMask changedEffects(Player pl) const{
+	assert(! effects.changedEffects(pl).isInvalid());
 	return effects.changedEffects(pl);
       }
       bool isConsistent(bool showError) const;
@@ -811,6 +816,7 @@ namespace osl
 	s.setBoard(to,Piece::EMPTY());
 	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num);
+	s.effects.invalidateChangedEffects();
       }
     };
   
@@ -890,6 +896,7 @@ namespace osl
 	s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,ptypeO,to,num);
 	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
 	s.setPieceOf(num,oldPiece);
+	s.effects.invalidateChangedEffects();
       }
     };
   
@@ -976,6 +983,7 @@ namespace osl
 	s.effects.template doBlockAt<NumBitmapEffect::Sub,false>(s,from);
 	s.setBoard(to,target);
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num0);
+	s.effects.invalidateChangedEffects();
       }
     
     };
