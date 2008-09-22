@@ -25,6 +25,45 @@ namespace osl
     template<class State>
     std::ostream& operator<<(std::ostream&, const NumSimpleEffectTable<State>&);
 
+    // 11 x 12
+    struct Mask81
+    {
+      CArray<uint64_t,3> contents;
+      Mask81(){ clear(); }
+      void clear() { 
+	contents[0]=contents[1]=0; 
+      }
+      void set(unsigned int i){
+	int j=(i>>6);
+	contents[j]|=(1ull<<(i&63));
+      }
+      void set(Position pos){
+	set(index(pos));
+      }
+      bool test(unsigned int i){
+	int j=(i>>6);
+	return (contents[j]&(1ull<<(i&63)))!=0;
+	return false;
+      }
+      bool test(Position pos){
+	return test(index(pos));
+      }
+      static int index(int x,int y){
+	return x*12+y+1;
+      }
+      static int index(Position pos){
+	int v=pos.index();
+	return v-((v>>2)&0x3c);
+      }
+      template<Direction Dir,Player P>
+      static int getIndexOffset(){
+	int blackDx=DirectionTraitsGen<Dir>::blackDx;
+	int blackDy=DirectionTraitsGen<Dir>::blackDy;
+	int val=blackDx*12+blackDy;
+	if(P==BLACK) return val;
+	else return -val;
+      }
+    };
 
     struct NumSimpleEffectUtil
     {
@@ -66,6 +105,7 @@ namespace osl
     {
     protected:
       CArray<NumBitmapEffect, Position::SIZE> effects;
+      CArray<Mask81,2> changed_effects; // each player
     public:
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
@@ -76,12 +116,16 @@ namespace osl
        * @param pos - 駒の位置
        * @param num - 駒番号
        */
-      template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP>
+      template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
       void doEffectShort(Position pos,int num)
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
 	  {
 	    const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
+	    if(UC){
+	      int posIndex=Mask81::index(pos);
+	      changed_effects[playerToIndex(P)].set(posIndex+Mask81::getIndexOffset<Dir,P>());
+	    }
 	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	  }
       }
@@ -95,19 +139,27 @@ namespace osl
        * @param pos - 駒の位置
        * @param num - 駒番号
        */
-      template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP>
+      template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
       void doEffectLong(const State& state,Position pos,int num)
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0)
 	  {
 
-	    Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset();
+	    int posIndex;
+	    if(UC){
+	      posIndex=Mask81::index(pos);
+	    }
+	    const Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset();
 	    assert(!offset.zero());
 	    NumBitmapEffect effect=NumSimpleEffectUtil::makeLongEffect<P>(num);
 
 	    for (;;)
 	      {
 		pos=pos+offset;
+		if(UC){
+		  posIndex=posIndex+Mask81::getIndexOffset<Dir,BLACK>();
+		  changed_effects[playerToIndex(P)].set(posIndex);
+		}
 		effects[pos.index()].template opEqual<OP>(effect);
 		// effect内にemptyを含むようにしたら短くなる
 		if (! state.getPieceAt(pos).isEmpty()) break;
@@ -123,7 +175,7 @@ namespace osl
        * @param pos - 駒の位置
        * @param num - 駒番号
        */
-      template<Player P,Ptype T,NumBitmapEffect::Op OP>
+      template<Player P,Ptype T,NumBitmapEffect::Op OP,bool UC>
       void doEffectBy(const State& state,Position pos,int num);
       /**
        * ある種類の駒が持つ利きを更新する.
@@ -133,7 +185,7 @@ namespace osl
        * @param pos - 駒の位置
        * @param num - 駒番号
        */
-      template<NumBitmapEffect::Op OP>
+      template<NumBitmapEffect::Op OP,bool UC>
       void doEffect(const State& state,PtypeO ptypeo,Position pos,int num);
 
       /**
@@ -142,10 +194,10 @@ namespace osl
        * @param state - 盤面(動かした後)
        * @param p - 駒
        */
-      template<NumBitmapEffect::Op OP>
+      template<NumBitmapEffect::Op OP,bool UC>
       void doEffect(const State& state,Piece p)
       {
-	doEffect<OP>(state,p.ptypeO(),p.position(),p.number());
+	doEffect<OP,UC>(state,p.ptypeO(),p.position(),p.number());
       }
       /**
        * 盤面のデータを元に初期化する.
@@ -173,9 +225,19 @@ namespace osl
        * @param state - 局面の状態 posに駒を置く前でも後でもよい
        * @param pos - 変化する位置
        */
-      template<NumBitmapEffect::Op OP>
+      template<NumBitmapEffect::Op OP,bool UC>
       void doBlockAt(const State& state,Position pos);
       friend bool operator== <>(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2);
+      /*
+       *
+       */
+      Mask81 changedEffects(Player pl) const{
+	return changed_effects[playerToIndex(pl)];
+      }
+      void clearChangedEffects(){
+	changed_effects[0].clear();
+	changed_effects[1].clear();
+      }
     };
 
     template<class State>
@@ -252,6 +314,9 @@ namespace osl
       NumBitmapEffect getEffect(Position pos) const
       {
 	return effects.getEffect(pos);
+      }
+      Mask81 changedEffects(Player pl) const{
+	return effects.changedEffects(pl);
       }
       bool isConsistent(bool showError) const;
       // move methods
@@ -764,26 +829,27 @@ namespace osl
 	newPtypeO=newPiece.ptypeO();
 	// 自分自身の効きを外す
 	s.setPieceOf(num,newPiece);
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,oldPtypeO,from,num);
-	// 自分自身がブロックしていたpromoteの延長
+	s.effects.clearChangedEffects();
+	s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,oldPtypeO,from,num);
+	// 自分自身がブロックしていたpromote?の延長
 	// あるいは自分自身のブロック
 	s.setBoard(to,newPiece);
-	s.effects.template doBlockAt<NumBitmapEffect::Sub>(s,to);
+	s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to);
 	s.setBoard(from,Piece::EMPTY());
-	s.effects.template doBlockAt<NumBitmapEffect::Add>(s,from);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,newPtypeO,to,num);
+	s.effects.template doBlockAt<NumBitmapEffect::Add,true>(s,from);
+	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,newPtypeO,to,num);
       }
       static 
       void epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
 		    int num, PtypeO oldPtypeO, PtypeO newPtypeO)
       {
 	s.setPieceOf(num,oldPiece);
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,newPtypeO,to,num);
+	s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,newPtypeO,to,num);
 	s.setBoard(from,oldPiece);
-	s.effects.template doBlockAt<NumBitmapEffect::Sub>(s,from);
+	s.effects.template doBlockAt<NumBitmapEffect::Sub,false>(s,from);
 	s.setBoard(to,Piece::EMPTY());
-	s.effects.template doBlockAt<NumBitmapEffect::Add>(s,to);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,oldPtypeO,from,num);
+	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
+	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num);
       }
     };
   
@@ -845,9 +911,10 @@ namespace osl
 	newPiece+=to-Position::STAND();
 	ptypeO=newPiece.ptypeO();
 	s.setPieceOf(num,newPiece);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,ptypeO,to,num);
+	s.effects.clearChangedEffects();
+	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,ptypeO,to,num);
 	s.setBoard(to,newPiece);
-	s.effects.template doBlockAt<NumBitmapEffect::Sub>(s,to);
+	s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to);
 	s.standMask(P).xorMask(numIndex,numMask);
 	s.getOnBoardMask(P).xorMask(numIndex,numMask);
       }
@@ -859,8 +926,8 @@ namespace osl
 	s.standMask(P).xorMask(numIndex,numMask);
 	s.getOnBoardMask(P).xorMask(numIndex,numMask);
 	s.setBoard(to,Piece::EMPTY());
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,ptypeO,to,num);
-	s.effects.template doBlockAt<NumBitmapEffect::Add>(s,to);
+	s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,ptypeO,to,num);
+	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
 	s.setPieceOf(num,oldPiece);
       }
     };
@@ -924,12 +991,13 @@ namespace osl
 	oldPtypeO=oldPiece.ptypeO();
 	newPtypeO=newPiece.ptypeO();
 	capturePtypeO=target.ptypeO();
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,capturePtypeO,to,num1);
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,oldPtypeO,from,num0);
+	s.effects.clearChangedEffects();
+	s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,capturePtypeO,to,num1);
+	s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,oldPtypeO,from,num0);
 	s.setBoard(to,newPiece);
 	s.setBoard(from,Piece::EMPTY());
-	s.effects.template doBlockAt<NumBitmapEffect::Add>(s,from);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,newPtypeO,to,num0);
+	s.effects.template doBlockAt<NumBitmapEffect::Add,true>(s,from);
+	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,newPtypeO,to,num0);
       }
       static
       void epilogue(state_t& s, Position from, Position to, Piece target, 
@@ -941,12 +1009,12 @@ namespace osl
 	s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
 	s.setPieceOf(num0,oldPiece);
 	s.setPieceOf(num1,target);
-	s.effects.template doEffect<NumBitmapEffect::Sub>(s,newPtypeO,to,num0);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,capturePtypeO,to,num1);
+	s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,newPtypeO,to,num0);
+	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,capturePtypeO,to,num1);
 	s.setBoard(from,oldPiece);
-	s.effects.template doBlockAt<NumBitmapEffect::Sub>(s,from);
+	s.effects.template doBlockAt<NumBitmapEffect::Sub,false>(s,from);
 	s.setBoard(to,target);
-	s.effects.template doEffect<NumBitmapEffect::Add>(s,oldPtypeO,from,num0);
+	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num0);
       }
     
     };

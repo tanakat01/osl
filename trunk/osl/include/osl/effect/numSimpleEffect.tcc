@@ -14,7 +14,7 @@
  * @param pos - 変化する位置
  */
 template<class State>
-template<osl::effect::NumBitmapEffect::Op OP>
+template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void
 #ifdef __GNUC__
 __attribute__ ((used))
@@ -34,77 +34,89 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     assert(! offset0.zero());
     NumBitmapEffect effect=NumSimpleEffectUtil::makeLongEffect(p1.owner(),num);
+    int pos2Index;
+    int offset81;
     Position pos2=pos+offset0;
+    if(UC){
+      int posIndex=Mask81::index(pos);
+      pos2Index=Mask81::index(pos2);
+      changed_effects[playerToIndex(p1.owner())].set(pos2Index);
+      offset81=pos2Index-posIndex;
+    }
     effects[pos2.index()].template opEqual<OP>(effect);
     for(;;){
       if (! state.getPieceAt(pos2).isEmpty()) break;
       pos2+=offset0;
+      if(UC){
+	pos2Index+=offset81;
+	changed_effects[playerToIndex(p1.owner())].set(pos2Index);
+      }
       effects[pos2.index()].template opEqual<OP>(effect);
     }
   }
 }
 template<class State>
-template<osl::effect::NumBitmapEffect::Op OP>
+template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void  osl::effect::
 NumSimpleEffectTable<State>::doEffect(const State& state,PtypeO ptypeo,Position pos,int num)
 {
   switch(ptypeo){
-  case NEW_PTYPEO(WHITE,PAWN): doEffectBy<WHITE,PAWN,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,LANCE): doEffectBy<WHITE,LANCE,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,KNIGHT): doEffectBy<WHITE,KNIGHT,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,SILVER): doEffectBy<WHITE,SILVER,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PAWN): doEffectBy<WHITE,PAWN,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,LANCE): doEffectBy<WHITE,LANCE,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,KNIGHT): doEffectBy<WHITE,KNIGHT,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,SILVER): doEffectBy<WHITE,SILVER,OP,UC>(state,pos,num); break;
   case NEW_PTYPEO(WHITE,PPAWN):
   case NEW_PTYPEO(WHITE,PLANCE):
   case NEW_PTYPEO(WHITE,PKNIGHT):
   case NEW_PTYPEO(WHITE,PSILVER):
-  case NEW_PTYPEO(WHITE,GOLD): doEffectBy<WHITE,GOLD,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,BISHOP): doEffectBy<WHITE,BISHOP,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,PBISHOP): doEffectBy<WHITE,PBISHOP,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,ROOK): doEffectBy<WHITE,ROOK,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,PROOK): doEffectBy<WHITE,PROOK,OP>(state,pos,num); break;
-  case NEW_PTYPEO(WHITE,KING): doEffectBy<WHITE,KING,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PAWN): doEffectBy<BLACK,PAWN,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,LANCE): doEffectBy<BLACK,LANCE,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,KNIGHT): doEffectBy<BLACK,KNIGHT,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,SILVER): doEffectBy<BLACK,SILVER,OP>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,GOLD): doEffectBy<WHITE,GOLD,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,BISHOP): doEffectBy<WHITE,BISHOP,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PBISHOP): doEffectBy<WHITE,PBISHOP,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,ROOK): doEffectBy<WHITE,ROOK,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,PROOK): doEffectBy<WHITE,PROOK,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(WHITE,KING): doEffectBy<WHITE,KING,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PAWN): doEffectBy<BLACK,PAWN,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,LANCE): doEffectBy<BLACK,LANCE,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,KNIGHT): doEffectBy<BLACK,KNIGHT,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,SILVER): doEffectBy<BLACK,SILVER,OP,UC>(state,pos,num); break;
   case NEW_PTYPEO(BLACK,PPAWN):
   case NEW_PTYPEO(BLACK,PLANCE):
   case NEW_PTYPEO(BLACK,PKNIGHT):
   case NEW_PTYPEO(BLACK,PSILVER):
-  case NEW_PTYPEO(BLACK,GOLD): doEffectBy<BLACK,GOLD,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,BISHOP): doEffectBy<BLACK,BISHOP,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PBISHOP): doEffectBy<BLACK,PBISHOP,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,ROOK): doEffectBy<BLACK,ROOK,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,PROOK): doEffectBy<BLACK,PROOK,OP>(state,pos,num); break;
-  case NEW_PTYPEO(BLACK,KING): doEffectBy<BLACK,KING,OP>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,GOLD): doEffectBy<BLACK,GOLD,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,BISHOP): doEffectBy<BLACK,BISHOP,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PBISHOP): doEffectBy<BLACK,PBISHOP,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,ROOK): doEffectBy<BLACK,ROOK,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,PROOK): doEffectBy<BLACK,PROOK,OP,UC>(state,pos,num); break;
+  case NEW_PTYPEO(BLACK,KING): doEffectBy<BLACK,KING,OP,UC>(state,pos,num); break;
   default: assert(0);
   }
   return;
 }
 
 template<class State>
-template<osl::Player P, osl::Ptype T, osl::effect::NumBitmapEffect::Op OP>
+template<osl::Player P, osl::Ptype T, osl::effect::NumBitmapEffect::Op OP,bool UC>
 void  osl::effect::
 NumSimpleEffectTable<State>::doEffectBy(const State& state,Position pos,int num)
 {
-  doEffectShort<P,T,UL,OP>(pos,num);
-  doEffectShort<P,T,U,OP>(pos,num);
-  doEffectShort<P,T,UR,OP>(pos,num);
-  doEffectShort<P,T,L,OP>(pos,num);
-  doEffectShort<P,T,R,OP>(pos,num);
-  doEffectShort<P,T,DL,OP>(pos,num);
-  doEffectShort<P,T,D,OP>(pos,num);
-  doEffectShort<P,T,DR,OP>(pos,num);
-  doEffectShort<P,T,UUL,OP>(pos,num);
-  doEffectShort<P,T,UUR,OP>(pos,num);
-  doEffectLong<P,T,LONG_UL,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_U,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_UR,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_L,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_R,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_DL,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_D,OP>(state,pos,num);
-  doEffectLong<P,T,LONG_DR,OP>(state,pos,num);
+  doEffectShort<P,T,UL,OP,UC>(pos,num);
+  doEffectShort<P,T,U,OP,UC>(pos,num);
+  doEffectShort<P,T,UR,OP,UC>(pos,num);
+  doEffectShort<P,T,L,OP,UC>(pos,num);
+  doEffectShort<P,T,R,OP,UC>(pos,num);
+  doEffectShort<P,T,DL,OP,UC>(pos,num);
+  doEffectShort<P,T,D,OP,UC>(pos,num);
+  doEffectShort<P,T,DR,OP,UC>(pos,num);
+  doEffectShort<P,T,UUL,OP,UC>(pos,num);
+  doEffectShort<P,T,UUR,OP,UC>(pos,num);
+  doEffectLong<P,T,LONG_UL,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_U,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_UR,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_L,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_R,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_DL,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_D,OP,UC>(state,pos,num);
+  doEffectLong<P,T,LONG_DR,OP,UC>(state,pos,num);
 }
 
 template<class State>
@@ -115,7 +127,7 @@ NumSimpleEffectTable<State>::init(const State& state)
   for(int num=0;num<40;num++){
     if (state.isOnBoard(num)){
       Piece p=state.getPieceOf(num);
-      doEffect<NumBitmapEffect::Add>(state,p);
+      doEffect<NumBitmapEffect::Add,false>(state,p);
     }
   }
 }
