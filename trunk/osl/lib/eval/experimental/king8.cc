@@ -144,6 +144,72 @@ King8Effect::effectState(const NumEffectState &state,
   }
 }
 
+
+
+template <class MakeEffectState>
+const osl::CArray<int,2>
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+ osl::eval::experimental::
+King8EffectBase::evalCommon(const osl::state::NumEffectState &state, const table_t& table)
+{
+  MakeEffectState f;
+  CArray<int,2> result = {{0, 0}};
+  for (int i = UL; i <= DR; ++i)
+  {
+    const Direction dir = static_cast<Direction>(i);
+    const EffectState black_effect_state = f(state, BLACK, dir);
+    if (black_effect_state != NOT_EMPTY)
+    {
+      result[0] -= table[index(dir, black_effect_state)];
+    }
+    const EffectState white_effect_state = f(state, WHITE, dir);
+    if (white_effect_state != NOT_EMPTY)
+    {
+      result[1] += table[index(dir, white_effect_state)];
+    }
+  }
+
+  return result;
+}
+
+template <class MakeEffectState>
+const osl::CArray<int,2>
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+ osl::eval::experimental::
+King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_state, Move last_move, 
+				      const CArray<int,2>& last_value, const table_t& table)
+{
+  CArray<int,2> result = last_value;
+  MakeEffectState f;
+  BoardMask mask = new_state.changedEffects();
+  mask.set(last_move.to()); mask.set(last_move.from());
+  for (int z=0; z<2; ++z) 
+  {
+    const Player pl = indexToPlayer(z);
+    const Position king = new_state.getKingPosition(pl);
+    bool update = mask.anyInRange(Board_Mask_Table3x3.mask(king));
+    if (! update) 
+      continue;
+    result[z] = 0;
+    for (int i = UL; i <= DR; ++i)
+    {
+      const Direction dir = static_cast<Direction>(i);
+      const EffectState effect_state = f(new_state, pl, dir);
+      if (effect_state != NOT_EMPTY)
+      {
+	result[z] -= table[index(dir, effect_state)];
+      }
+    }
+    if (z == 1)
+      result[1] = -result[1];
+  }
+  return result;
+}
+
 template <bool Opening>
 void osl::eval::experimental::
 King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)
@@ -182,93 +248,6 @@ struct osl::eval::experimental::King8EffectEmptyPosition<Opening>::
       return LESS_EFFECT;
   }
 };
-
-template <bool Opening>
-template <class MakeEffectState>
-const osl::CArray<int,2>
-#ifdef __GNUC__
-__attribute__ ((used))
-#endif
- osl::eval::experimental::
-King8EffectEmptyPosition<Opening>::evalCommon(const osl::state::NumEffectState &state)
-{
-  MakeEffectState f;
-  CArray<int,2> result = {{0, 0}};
-  for (int i = UL; i <= DR; ++i)
-  {
-    const Direction dir = static_cast<Direction>(i);
-    const EffectState black_effect_state = f(state, BLACK, dir);
-    if (black_effect_state != NOT_EMPTY)
-    {
-      result[0] -= table[index(dir, black_effect_state)];
-    }
-    const EffectState white_effect_state = f(state, WHITE, dir);
-    if (white_effect_state != NOT_EMPTY)
-    {
-      result[1] += table[index(dir, white_effect_state)];
-    }
-  }
-
-  return result;
-}
-
-template <bool Opening>
-template <class MakeEffectState>
-const osl::CArray<int,2>
-#ifdef __GNUC__
-__attribute__ ((used))
-#endif
- osl::eval::experimental::
-King8EffectEmptyPosition<Opening>::evalWithUpdateCommon(const osl::state::NumEffectState &new_state, Move last_move, 
-							const CArray<int,2>& last_value)
-{
-  CArray<int,2> result = last_value;
-  MakeEffectState f;
-  BoardMask mask = new_state.changedEffects();
-  mask.set(last_move.to()); mask.set(last_move.from());
-  for (int z=0; z<2; ++z) 
-  {
-    const Player pl = indexToPlayer(z);
-    const Position king = new_state.getKingPosition(pl);
-    bool update = mask.anyInRange(Board_Mask_Table3x3.mask(king));
-    if (! update) 
-      continue;
-    result[z] = 0;
-    for (int i = UL; i <= DR; ++i)
-    {
-      const Direction dir = static_cast<Direction>(i);
-      const EffectState effect_state = f(new_state, pl, dir);
-      if (effect_state != NOT_EMPTY)
-      {
-	result[z] -= table[index(dir, effect_state)];
-      }
-    }
-    if (z == 1)
-      result[1] = -result[1];
-  }
-  return result;
-}
-
-const osl::CArray<int,2> osl::eval::experimental::King8EffectEmptyPositionOpening::eval(const osl::state::NumEffectState &state)
-{
-  return evalCommon<MakeEffectStateSimple>(state);
-}
-const osl::CArray<int,2> osl::eval::experimental::King8EffectEmptyPositionEnding::eval(const osl::state::NumEffectState &state)
-{
-  return evalCommon<MakeEffectStateSimple>(state);
-}
-const osl::CArray<int,2> osl::eval::experimental::
-King8EffectEmptyPositionOpening::evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
-						const CArray<int,2>& last_value)
-{
-  return evalWithUpdateCommon<MakeEffectStateSimple>(new_state, last_move, last_value);
-}
-const osl::CArray<int,2> osl::eval::experimental::
-King8EffectEmptyPositionEnding::evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
-					       const CArray<int,2>& last_value)
-{
-  return evalWithUpdateCommon<MakeEffectStateSimple>(new_state, last_move, last_value);
-}
 
 template <bool Opening>
 void osl::eval::experimental::
