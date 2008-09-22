@@ -3,6 +3,7 @@
 
 #include "osl/effect/numBitmapEffect.h"
 #include "osl/misc/carray.h"
+#include "osl/container/boardMask.h"
 #include "osl/apply_move/doUndoMoveLockForward.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/ptype.h"
@@ -24,46 +25,6 @@ namespace osl
     bool operator==(const NumSimpleEffectTable<State>&,const NumSimpleEffectTable<State>&);
     template<class State>
     std::ostream& operator<<(std::ostream&, const NumSimpleEffectTable<State>&);
-
-    // 11 x 12
-    struct Mask81
-    {
-      CArray<uint64_t,3> contents;
-      Mask81(){ clear(); }
-      void clear() { 
-	contents[0]=contents[1]=0; 
-      }
-      void set(unsigned int i){
-	int j=(i>>6);
-	contents[j]|=(1ull<<(i&63));
-      }
-      void set(Position pos){
-	set(index(pos));
-      }
-      bool test(unsigned int i){
-	int j=(i>>6);
-	return (contents[j]&(1ull<<(i&63)))!=0;
-	return false;
-      }
-      bool test(Position pos){
-	return test(index(pos));
-      }
-      static int index(int x,int y){
-	return x*12+y+1;
-      }
-      static int index(Position pos){
-	int v=pos.index();
-	return v-((v>>2)&0x3c);
-      }
-      template<Direction Dir,Player P>
-      static int getIndexOffset(){
-	int blackDx=DirectionTraitsGen<Dir>::blackDx;
-	int blackDy=DirectionTraitsGen<Dir>::blackDy;
-	int val=blackDx*12+blackDy;
-	if(P==BLACK) return val;
-	else return -val;
-      }
-    };
 
     struct NumSimpleEffectUtil
     {
@@ -105,7 +66,7 @@ namespace osl
     {
     protected:
       CArray<NumBitmapEffect, Position::SIZE> effects;
-      CArray<Mask81,2> changed_effects; // each player
+      CArray<BoardMask,2> changed_effects; // each player
     public:
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
@@ -123,8 +84,8 @@ namespace osl
 	  {
 	    const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
 	    if(UC){
-	      int posIndex=Mask81::index(pos);
-	      changed_effects[playerToIndex(P)].set(posIndex+Mask81::getIndexOffset<Dir,P>());
+	      int posIndex=BoardMask::index(pos);
+	      changed_effects[playerToIndex(P)].set(posIndex+BoardMask::getIndexOffset<Dir,P>());
 	    }
 	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	  }
@@ -147,7 +108,7 @@ namespace osl
 
 	    int posIndex;
 	    if(UC){
-	      posIndex=Mask81::index(pos);
+	      posIndex=BoardMask::index(pos);
 	    }
 	    const Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset();
 	    assert(!offset.zero());
@@ -157,7 +118,7 @@ namespace osl
 	      {
 		pos=pos+offset;
 		if(UC){
-		  posIndex=posIndex+Mask81::getIndexOffset<Dir,BLACK>();
+		  posIndex=posIndex+BoardMask::getIndexOffset<Dir,BLACK>();
 		  changed_effects[playerToIndex(P)].set(posIndex);
 		}
 		effects[pos.index()].template opEqual<OP>(effect);
@@ -231,7 +192,7 @@ namespace osl
       /*
        *
        */
-      Mask81 changedEffects(Player pl) const{
+      const BoardMask changedEffects(Player pl) const{
 	return changed_effects[playerToIndex(pl)];
       }
       void clearChangedEffects(){
@@ -315,7 +276,7 @@ namespace osl
       {
 	return effects.getEffect(pos);
       }
-      Mask81 changedEffects(Player pl) const{
+      const BoardMask changedEffects(Player pl) const{
 	return effects.changedEffects(pl);
       }
       bool isConsistent(bool showError) const;

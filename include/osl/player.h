@@ -17,6 +17,10 @@ namespace osl{
   inline int playerToIndex(Player player){
     return -static_cast<int>(player);
   }
+  inline Player indexToPlayer(int n) {
+    assert(n == 0 || n == 1);
+    return static_cast<Player>(-n);
+  }
   inline int playerToMul(Player player){
     int ret=1+(static_cast<int>(player)<<1);
     assert(ret==1 || ret== -1);

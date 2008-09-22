@@ -620,13 +620,6 @@ void EffectTest::testEffectPtype()
 }
 void EffectTest::testChangedEffect()
 {
-  using namespace osl::effect;
-  for(int x=1;x<=9;x++){
-    for(int y=1;y<=9;y++){
-      Position pos(x,y);
-      CPPUNIT_ASSERT_EQUAL(Mask81::index(x,y),Mask81::index(pos));
-    }
-  }
   extern bool isShortTest;
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -649,11 +642,12 @@ void EffectTest::testChangedEffect()
 	const NumEffectState& ne_state=state;
 	for(int x=1;x<=9;x++)
 	  for(int y=1;y<=9;y++){
-	    Position pos(x,y);
-	    before[x-1][y-1][playerToIndex(BLACK)]=
-	      ne_state.getEffect(pos)&ne_state.getOnBoardMask(BLACK);
-	    before[x-1][y-1][playerToIndex(WHITE)]=
-	      ne_state.getEffect(pos)&ne_state.getOnBoardMask(WHITE);
+	    const Position pos(x,y);
+	    for (int z=0; z<2; ++z) {
+	      const Player pl = indexToPlayer(z);
+	      before[x-1][y-1][z]=
+		ne_state.getEffect(pos)&ne_state.getOnBoardMask(pl);
+	    }
 	  }
       }
       ApplyMoveOfTurn::doMove(state,moves[i]);
@@ -662,70 +656,37 @@ void EffectTest::testChangedEffect()
 	const NumEffectState& ne_state=state;
 	for(int x=1;x<=9;x++)
 	  for(int y=1;y<=9;y++){
-	    Position pos(x,y);
-	    after[x-1][y-1][playerToIndex(BLACK)]=
-	      ne_state.getEffect(pos)&ne_state.getOnBoardMask(BLACK);
-	    after[x-1][y-1][playerToIndex(WHITE)]=
-	      ne_state.getEffect(pos)&ne_state.getOnBoardMask(WHITE);
+	    const Position pos(x,y);
+	    for (int z=0; z<2; ++z) {
+	      const Player pl = indexToPlayer(z);
+	      after[x-1][y-1][z]=
+		ne_state.getEffect(pos)&ne_state.getOnBoardMask(pl);
+	    }
 	  }
 	for(int x=1;x<=9;x++)
 	  for(int y=1;y<=9;y++){
-	    Position pos(x,y);
-	    if(ne_state.changedEffects(BLACK).test(pos)){
-	      PieceMask b=before[x-1][y-1][playerToIndex(BLACK)];
-	      PieceMask a=after[x-1][y-1][playerToIndex(BLACK)];
-	      Piece p=ne_state.getPieceAt(moves[i].to());
-	      if(b==a){
-		if(!a.test(p.number())){
-		  std::cerr << std::endl << state << ",move=" << moves[i] << ",x=" << x << ",y=" << y << std::endl;
-		  std::cerr << "changed[BLACK]=" << std::endl;
-		  for(int yy=1;yy<=9;yy++){
-		    for(int xx=9;xx>=1;xx--){
-		      Position pos1(xx,yy);
-		      std::cerr << ne_state.changedEffects(BLACK).test(pos1);
-		    }
-		    std::cerr << std::endl;
+	    const Position pos(x,y);
+	    for (int z=0; z<2; ++z) {
+	      const Player pl = indexToPlayer(z);
+	      PieceMask b=before[x-1][y-1][z];
+	      PieceMask a=after[x-1][y-1][z];
+	      if(ne_state.changedEffects(pl).test(pos)){
+		Piece p=ne_state.getPieceAt(moves[i].to());
+		if(b==a){
+		  if(!a.test(p.number())){
+		    std::cerr << std::endl << state << ",move=" << moves[i] << ",x=" << x << ",y=" << y << std::endl;
+		    std::cerr << "changed[" << pl << "]=" << std::endl << ne_state.changedEffects(pl);
 		  }
 		}
 	      }
-	    }
-	    else{
-	      if(before[x-1][y-1][playerToIndex(BLACK)]!=
-		 after[x-1][y-1][playerToIndex(BLACK)]){
-		std::cerr << state << ",move=" << moves[i] << ",x=" << x << ",y=" << y << std::endl;
-		std::cerr << "changed[BLACK]=" << std::endl;
-		for(int yy=1;yy<=9;yy++){
-		  for(int xx=9;xx>=1;xx--){
-		    Position pos1(xx,yy);
-		    std::cerr << ne_state.changedEffects(BLACK).test(pos1);
-		  }
-		  std::cerr << std::endl;
+	      else{
+		if(b!=a){
+		  std::cerr << state << ",move=" << moves[i] << ",x=" << x << ",y=" << y << std::endl;
+		  std::cerr << "before " << b << "\nafter " << a << "\n";
+		  std::cerr << "changed[ " << pl << "]=" << std::endl << ne_state.changedEffects(pl);
 		}
+		CPPUNIT_ASSERT_EQUAL(b, a);
 	      }
-	      CPPUNIT_ASSERT_EQUAL(before[x-1][y-1][playerToIndex(BLACK)],
-				   after[x-1][y-1][playerToIndex(BLACK)]);
-	    }
-	    if(ne_state.changedEffects(WHITE).test(pos)){
-	      PieceMask b=before[x-1][y-1][playerToIndex(WHITE)];
-	      PieceMask a=after[x-1][y-1][playerToIndex(WHITE)];
-	      Piece p=ne_state.getPieceAt(moves[i].to());
-	      if(b==a){
-		if(!a.test(p.number())){
-		  std::cerr << std::endl << state << ",move=" << moves[i] << ",x=" << x << ",y=" << y << std::endl;
-		  std::cerr << "changed[WHITE]=" << std::endl;
-		  for(int yy=1;yy<=9;yy++){
-		    for(int xx=9;xx>=1;xx--){
-		      Position pos1(xx,yy);
-		      std::cerr << ne_state.changedEffects(WHITE).test(pos1);
-		    }
-		    std::cerr << std::endl;
-		  }
-		}
-	      }
-	    }
-	    else{
-	      CPPUNIT_ASSERT_EQUAL(before[x-1][y-1][playerToIndex(WHITE)],
-				   after[x-1][y-1][playerToIndex(WHITE)]);
 	    }
 	  }
       }
