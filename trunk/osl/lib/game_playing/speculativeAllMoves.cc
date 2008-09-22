@@ -212,7 +212,12 @@ SearchAllMoves::testMove(Move predicted_move)
 	    << record::csa::show(predicted_move) << " ";
   const time_t now = time(0);
   char ctime_buf[64];
-  std::cerr << ctime_r(&now, ctime_buf);
+  std::cerr << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
   try
   {
     StatusLock lk(&status, &mutex, SEARCH2);
@@ -405,7 +410,12 @@ waitResult(Move last_move, int wait_for,
   {
     char ctime_buf[64];
     std::cerr << "wait for (" << wait_for << ") "
-	      << ctime_r(&stop_time, ctime_buf);
+	      << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&stop_time, ctime_buf);
+#endif
 
     while (true)
     {

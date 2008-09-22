@@ -8,7 +8,6 @@ build-project lib ;
 alias install : install-lib ;
 install install-lib
     : lib//libosl
-      lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93
     : <install-dependencies>on
       <install-type>LIB
       <variant>release,<smp>off:<location>dist/release/usr/lib

@@ -1,10 +1,5 @@
 import path ;
 
-import modules ;
-local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
-
-ECHO "BOOST_ROOT is $(BOOST_ROOT)" ; 
-
 # 2007.10.20
 # To work around a duplicate file name error, each directory should have
 # its own Jamfile

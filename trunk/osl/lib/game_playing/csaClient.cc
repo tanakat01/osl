@@ -33,7 +33,12 @@ CsaClient::readAndProcessCommand()
   if (! silent) {
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
-    std::cerr << ctime_r(&now, ctime_buf) 
+    std::cerr << 
+#ifdef __MINGW32__
+      "NIY: time\n"
+#else
+      ctime_r(&now, ctime_buf) 
+#endif
 	      << state->state() << std::endl;
   }
   CsaStopwatch timer;
@@ -41,7 +46,13 @@ CsaClient::readAndProcessCommand()
   if (! silent) {
     std::cerr << "\nCsaClient read " << line << " ";
     const time_t now = time(0);
-    std::cerr << ctime_r(&now, ctime_buf) << std::endl;
+    std::cerr << 
+#ifdef __MINGW32__
+      "NIY: time\n"
+#else
+      ctime_r(&now, ctime_buf) 
+#endif
+      << std::endl;
   }
   const long op_think_time = timer.read();
   if (! is)

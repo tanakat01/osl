@@ -39,7 +39,13 @@ WeightTracer::update(Move move)
 	      << " Move: " << record::csa::show(move) << " ";
     const time_t now = time(0);
     char ctime_buf[64];
-    std::cerr << ctime_r(&now, ctime_buf) << std::endl;
+    std::cerr << 
+#ifdef __MINGW32__
+      "NIY: time\n"
+#else
+      ctime_r(&now, ctime_buf) 
+#endif
+      << std::endl;
   }
 
   state_stack.push(state_index);

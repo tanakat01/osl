@@ -1,78 +1,90 @@
 import toolset : flags ;
 import feature : feature ;
-import modules ;
 import os ;
+import testing ;
 
 path-constant TOP : . ;
+path-constant BOOST_ROOT : [ os.environ BOOST_ROOT ] ;
 
 #feature smp : off on : composite propagated optional ;
 feature.compose <smp>on  : <define>OSL_SMP ;
 feature.compose <smp>off : ;
 
-# come from msvc.jam
-cpu-type-g5       = i586 pentium pentium-mmx ;
-cpu-type-g6       = i686 pentiumpro pentium2 pentium3 pentium3m pentium-m k6 k6-2 k6-3
-                    winchip-c6 winchip2 c3 c3-2 ;
-cpu-type-em64t    = prescott nocona ;
-cpu-type-amd64    = k8 opteron athlon64 athlon-fx ; 
-cpu-type-g7       = pentium4 pentium4m athlon athlon-tbird athlon-4 athlon-xp athlon-mp $(cpu-type-em64t) $(cpu-type-amd64) ;
-cpu-type-itanium  = itanium itanium1 merced ;
-cpu-type-itanium2 = itanium2 mckinley ;
-cpu-type-apple32  = power-common ec603e g3 g4 power power2 power3 power4 power5 powerpc ;
-cpu-type-apple64  = powerpc64 g5 ;
-
-# defined by GPSShogi
-smp-aware   = $(cpu-type-amd64) $(cpu-type-em64t) ;
 
 rule my-rule ( properties * )
 {
     local result ;
+    ECHO "$(properties)" ;
 
-    # +++++ Common among all platforms +++++
-    # for local cpu in $(smp-aware) {
-    #     if <instruction-set>$(cpu) in $(properties)
-    #     {
-    #         ECHO "+++ SMP +++" ;
-    #         result += <define>OSL_SMP ;
-    #     }
-    # }
+    # +++++ Common +++++
+  
+    #   +++ address-model
+    if <address-model>64 in $(properties)
+    {
+        ECHO "+++ <address-model>64 +++" ;
+        result += <define>__WORDSIZE=64 ;
+    } # 64 bits
+
+    if <address-model>32 in $(properties)
+    {
+        ECHO "+++ <address-model>32 +++" ;
+        result += <define>__WORDSIZE=32 ;
+    } # 32 bits
+
+    #   +++ DEBUG macro
+    if <optimization>off in $(properties)
+    {
+        if ! <define>NDEBUG in $(properties)
+        {
+            result += <define>DEBUG ;
+        }
+    }
+
+    if <optimization>speed in $(properties)
+    {
+        ECHO "+++ <optimization>speed +++" ;
+        if ! <define>DEBUG in $(properties)
+        {
+            result += <define>NDEBUG ;
+        }
+    }
+
+    #  +++ SMP
+    if <optimization>off in $(properties)
+    {
+        if ! <smp>on in $(properties)
+        {
+            ECHO "+++ SMP OFF +++" ; 
+            result += <smp>off ; 
+        }
+        else
+        {
+            ECHO "+++ SMP ON +++" ; 
+        }
+    }
+
+    if <optimization>speed in $(properties)
+    {
+        if ! <smp>off in $(properties)
+        {
+            ECHO "+++ SMP ON +++" ; 
+            result += <smp>on ; 
+        }
+        else
+        {
+            ECHO "+++ SMP OFF +++" ;
+        }
+    }
+
 
     # +++++ GCC on all platforms +++++
     if <toolset>gcc in $(properties) || <toolset>darwin in $(properties)
     {
-        # ECHO "$(properties)" ;
         result += <define>_REENTRANT <define>NEED_EXTRA_TEMPLATE_INSTANTIATION ;
         result += <cxxflags>"-pipe -fno-strict-aliasing" ;
 
-        if <optimization>off in $(properties)
-        {
-            if ! <smp>on in $(properties)
-            {
-                ECHO "+++ SMP OFF +++" ; 
-                result += <smp>off ; 
-            }
-            if ! <define>NDEBUG in $(properties)
-            {
-                result += <define>DEBUG ;
-            }
-        }
         if <optimization>speed in $(properties)
         {
-            ECHO "+++ <optimization>speed +++" ;
-            if ! <smp>off in $(properties)
-            {
-                ECHO "+++ SMP ON +++" ; 
-                result += <smp>on ; 
-            }
-            else
-            {
-                ECHO "+++ SMP OFF +++" ;
-            }
-
-            if ! <define>DEBUG in $(properties)
-            {
-                result += <define>NDEBUG ;
-            }
             result += <cxxflags>-fomit-frame-pointer ;
             result += <cxxflags>"-Wno-unused-parameter -Wno-missing-field-initializers" ;
             result += <cxxflags>"-Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 " ;
@@ -119,41 +131,44 @@ rule my-rule ( properties * )
             result += <linkflags>"-flat_namespace -undefined suppress" ;
             if <address-model>64 in $(properties)
             {
-                ECHO "+++ <address-model>64 +++" ;
-                result += <define>__WORDSIZE=64 ;
                 result += <library-path>/usr/local/lib64 ;
             } # 64 bits
-
-            if <address-model>32 in $(properties)
-            {
-                ECHO "+++ <address-model>32 +++" ;
-                result += <define>__WORDSIZE=32 ;
-            } # 32 bits
         } # MAXOSX with GCC (Darwin)
     } # MAXOSX
     return $(result) ;
 }   
 
-# does not work as expected
-local rule cpu-flags ( toolset variable : architecture : instruction-set + : values + : default ? )
+
+rule usage-requirements ( properties * )
 {
-    ECHO "~~~hoge~~~" ;
-    if $(default)
+    local result ;
+    if <target-os>windows in $(properties)
     {
-        flags $(toolset) $(variable)
-            <architecture>$(architecture)/<instruction-set>
-            : $(values) ;
-    } else {
-    ECHO "~~~toolset~~~" ;
-        flags $(toolset) $(variable)
-            <architecture>/<instruction-set>$(instruction-set)
-            <architecture>$(architecture)/<instruction-set>$(instruction-set)
-            : $(values) ;
+        result += <library>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
     }
+    else
+    {
+        result += <library>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>pthread ;
+        result += <library>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93 ;
+    }
+    return $(result) ;
 }
 
+rule require-requirements ( properties * )
+{
+    local result ;
+    if <target-os>windows in $(properties) 
+    {
+        result += <use>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
+    }
+    else
+    {
+        result += <use>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>pthread ;
+        result += <use>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93 ;
+    }
+    return $(result) ;
+}
 
-import testing ;
 
 rule run-tests ( sources * : extra-sources * : requirements * )
 {
@@ -169,26 +184,26 @@ rule run-tests ( sources * : extra-sources * : requirements * )
      }
 } 
 
+
 rule osl-sources ( name : sources * : requirements * )
 {
-  local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
   lib $(name) 
         : $(sources) 
         : $(requirements) 
           <include>$(TOP)/include
+          <include>$(BOOST_ROOT)
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
-          <use>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93
-          <use>$(BOOST_ROOT)/libs/thread/build//boost_thread
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+          <conditional>@require-requirements
         :
         : <include>$(TOP)/include
-          <library>$(TOP)/lib/third_party/tcmalloc-0.93//libosltcmalloc-0.93 
-          <library>$(BOOST_ROOT)/libs/thread/build//boost_thread
+          <include>$(BOOST_ROOT)
           <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
+          <conditional>@usage-requirements
         ;
 }
 
 project
-    : requirements <conditional>@my-rule <threading>multi
+    : requirements <conditional>@my-rule
     ;
 

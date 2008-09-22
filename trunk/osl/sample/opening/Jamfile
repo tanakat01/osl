@@ -1,8 +1,5 @@
 import path ;
 
-import modules ;
-local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
-
 exe convert
     : convert.cc openingBookConverter.cc
     : <include>.
