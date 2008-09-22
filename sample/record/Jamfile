@@ -1,6 +1,3 @@
-import modules ;
-local BOOST_ROOT = [ modules.peek : BOOST_ROOT ] ;
-
 exe all-states
     : all-states.cc
       $(BOOST_ROOT)/libs/program_options/build//boost_program_options

@@ -81,7 +81,12 @@ CsaLogger::writeCurrentDate()
 {
   char ctime_buf[64];
   const time_t t = time(0);
-  output << "'" << ctime_r(&t, ctime_buf);	// ctime returns string with "\n"
+  output << "'" << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&t, ctime_buf);	// ctime returns string with "\n"
+#endif
 }
 
 void osl::game_playing::

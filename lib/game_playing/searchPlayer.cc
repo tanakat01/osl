@@ -111,7 +111,12 @@ SearchPlayer::stopSearchNow()
     std::cerr << "SearchPlayer stop_flag is null ";
     const time_t now = time(0);
     char ctime_buf[64];
-    std::cerr << ctime_r(&now, ctime_buf);
+    std::cerr << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
     return false;
   }
   *stop_flag.notify = Alarm::TIMEOUT;
@@ -137,7 +142,15 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   time_t t = time(0);
   char ctime_buf[64];
   if (table_ptr.get() && table_ptr->verboseLevel() > 1)
-    std::cerr << "setUpTable " << ctime_r(&t, ctime_buf) << std::flush;
+  {
+    std::cerr << "setUpTable " << 
+#ifdef __MINGW32__
+      "NIY: time\n"
+#else
+      ctime_r(&t, ctime_buf)
+#endif
+      << std::flush;
+  }
   
   // release cherkmate_ptr first
   NonBlockDelete::reset(checkmate_ptr);
@@ -184,7 +197,13 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   if (table_ptr->verboseLevel() > 1)
   {
     t = time(0);
-    std::cerr << "setup done " << ctime_r(&t, ctime_buf) << std::flush;
+    std::cerr << "setup done " 
+#ifdef __MINGW32__
+      "NIY: time\n"
+#else
+      << ctime_r(&t, ctime_buf) 
+#endif
+      << std::flush;
   }
   return static_cast<int>(ceil(timer.getConsumedInDouble()));
 }

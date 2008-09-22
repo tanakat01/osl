@@ -25,13 +25,21 @@ Alarm::catchSignal(int
 #ifdef DEBUG
   const time_t now = time(0);
   char ctime_buf[64];
-  std::cerr << "\asignal alarm " << ctime_r(&now, ctime_buf);
+  std::cerr << "\asignal alarm " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
 }
 
 bool osl::misc::
 Alarm::set(int timeout, AlarmSwitch notify)
 {
+#ifdef __MINGW32__
+  return false;
+#else
   assert(notify.notify);
   assert(timeout > 0);
   if (timeout <= 0)
@@ -53,11 +61,13 @@ Alarm::set(int timeout, AlarmSwitch notify)
   alarm(timeout);
   *notify.notify = WATCHING;
   return true;
+#endif
 }
 
 void osl::misc::
 Alarm::reset(AlarmSwitch notify)
 {
+#ifndef __MINGW32__
   LightMutex::scoped_lock lk(alarm_mutex);
   if (Alarm::notify && notify.notify != Alarm::notify)
   {
@@ -67,6 +77,7 @@ Alarm::reset(AlarmSwitch notify)
   }
   Alarm::notify = 0;
   alarm(0);
+#endif
 }
 
 

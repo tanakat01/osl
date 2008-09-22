@@ -5,6 +5,14 @@
 #include "osl/misc/ncores.h"
 #include <bitset>
 #include <iostream>
+#ifdef __MINGW32__
+struct timespec
+  {
+    std::time_t tv_sec; /* Seconds.  */
+    long int tv_nsec;   /* Nanoseconds.  */
+  };
+#include <windows.h> // select
+#endif
 #include <time.h>
 
 #ifndef OSL_NCPUS
@@ -417,7 +425,14 @@ ParallelSearch::waitAll() {
       if (n<=1) 
 	break;
     }
+#ifdef __MINGW32__
+    struct timeval tv_delay;
+    tv_delay.tv_sec  = t.tv_sec;
+    tv_delay.tv_usec = t.tv_nsec / 1000;
+    select (0, NULL, NULL, NULL, &tv_delay);
+#else
     nanosleep(&t, 0);
+#endif 
   }
   stop_all=false;
   master_stop_flag = AlarmSwitch(0);

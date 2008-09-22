@@ -172,7 +172,12 @@ AlphaBeta2Tree<EvalT>::throwStop()
 #ifdef DEBUG
     const time_t now = time(0);
     char ctime_buf[64];
-    std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
+    std::cerr << "throwTimeOut " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
     resetTimeOut();
     throw misc::NoMoreTime();

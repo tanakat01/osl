@@ -3,6 +3,10 @@
 #ifndef MISC_ALARM_H
 #define MISC_ALARM_H
 
+#ifdef __MINGW32__
+#define	SIGALRM		14	/* Alarm clock (POSIX).  */
+#endif
+
 namespace osl
 {
   namespace misc

@@ -8,6 +8,7 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/fixedCapacityVector.h"
 #include <boost/thread/thread.hpp>
+#include <boost/thread/condition.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 

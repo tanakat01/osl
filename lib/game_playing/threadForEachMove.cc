@@ -13,6 +13,9 @@
 #include <iostream>
 #include <ctime>
 #include <unistd.h>
+#ifdef __MINGW32__
+#include <windows.h> // select
+#endif
 
 #define DEBUG_SPECULATIVE_EXECUTION
 #define EXTRA_DEBUG_SPECULATIVE_EXECUTION
@@ -80,7 +83,12 @@ public:
     char ctime_buf[64];
     std::cerr << "if " << record::csa::show(predicted_move) 
 	      << " then " << record::csa::show(next_move_for_thread->move)
-	      << " " << ctime_r(&now, ctime_buf);
+	      << " " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
     if (parent_is_verbose)
       player->recorder().reportCount(std::cerr);
@@ -92,7 +100,12 @@ private:
   {
     char ctime_buf[64];
     time_t now = time(0);
-    std::cerr << "thread creation failure " << ctime_r(&now, ctime_buf);
+    std::cerr << "thread creation failure " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
     thread.reset();
     player.reset();
     predicted_move = Move::INVALID();
@@ -114,11 +127,19 @@ public:
     while ((! thread_finished)
 	   && (! player->canStopSearch()))
     {
+#ifdef __MINGW32__
+      struct timeval tv_delay = {0, 20000};
+      while (select (0, NULL, NULL, NULL, &tv_delay) <= 0)
+      {
+        // tv_delay will be updated
+      }
+#else
       timespec rq = { 0, 20000000 }, rm;
       while (nanosleep(&rq, &rm) == -1) 
       {
 	rq = rm;
       }
+#endif
     }
   }
   void changeTimer(const misc::RealTime& timer)
@@ -134,14 +155,24 @@ public:
     {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
       time_t now = time(0);
-      std::cerr << "need to call stopSearchNow " << ctime_r(&now, ctime_buf);
+      std::cerr << "need to call stopSearchNow " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
       waitRunning();
       if (! thread_finished)
       {
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
 	time_t now = time(0);
-	std::cerr << "calling stopSearchNow " << ctime_r(&now, ctime_buf);
+	std::cerr << "calling stopSearchNow " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
 	const bool success
 	  = player->stopSearchNow();
@@ -173,7 +204,12 @@ run(Move prediction, const GameState& main_state,
     char ctime_buf[64];
     time_t now = time(0);
     std::cerr << "speculative search for " << record::csa::show(predicted_move) 
-	      << " " << ctime_r(&now, ctime_buf);
+	      << " " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
   }
   catch (boost::thread_resource_error&)
@@ -234,7 +270,12 @@ stopOtherThan(Move m)
     if (max_threads > 0)
     {
       time_t now = time(0);
-      std::cerr << "stop thread0 " << ctime_r(&now, ctime_buf);
+      std::cerr << "stop thread0 " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
     }
 #endif
     speculative_thread0->stopSearchNow();
@@ -245,7 +286,12 @@ stopOtherThan(Move m)
     if (max_threads > 1)
     {
       time_t now = time(0);
-      std::cerr << "stop thread1 " << ctime_r(&now, ctime_buf);
+      std::cerr << "stop thread1 " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
     }
 #endif
     speculative_thread1->stopSearchNow();
@@ -282,7 +328,12 @@ waitResult(Move last_move, const int wait_for,
     time_t now = time(0);
     char ctime_buf[64];
     std::cerr << "unexpected " << record::csa::show(last_move)
-	      << " " << ctime_r(&now, ctime_buf);
+	      << " " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif    
     return result;
   }
@@ -291,8 +342,18 @@ waitResult(Move last_move, const int wait_for,
   match->changeTimer(misc::RealTime(wait_for));
 #ifdef DEBUG_SPECULATIVE_EXECUTION
   char ctime_buf[64];
-  std::cerr << "match " << ctime_r(&start_time, ctime_buf);
-  std::cerr << "wait for " << ctime_r(&stop_time, ctime_buf);
+  std::cerr << "match " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&start_time, ctime_buf);
+#endif
+  std::cerr << "wait for " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&stop_time, ctime_buf);
+#endif
 #endif
   match->player->setVerbose(main_player.getConfig().verbose);
   while (true)
@@ -305,12 +366,22 @@ waitResult(Move last_move, const int wait_for,
     {
       match->stopSearchNow();
 #ifdef EXTRA_DEBUG_SPECULATIVE_EXECUTION
-      std::cerr << "stop search (match): " << ctime_r(&now, ctime_buf);
+      std::cerr << "stop search (match): " << 
+#ifdef __MINGW32__
+      "NIY: time\n";
+#else
+      ctime_r(&now, ctime_buf);
+#endif
 #endif
       break;
     }
+#ifdef __MINGW32__
+    struct timeval tv_delay = {1, 0};
+    select(0, NULL, NULL, NULL, &tv_delay);
+#else
     timespec rq = { 1, 0 }, rm;
     nanosleep(&rq, &rm);
+#endif
   }
   result = match->next_move;
   if (result.move.isNormal()) {
