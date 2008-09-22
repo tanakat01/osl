@@ -6,6 +6,7 @@
 #include "osl/record/csa.h"
 #include "osl/stl/vector.h"
 #include "osl/misc/random.h"
+#include "osl/misc/ctime.h"
 #include <iostream>
 #include <ctime>
 
@@ -39,13 +40,8 @@ WeightTracer::update(Move move)
 	      << " Move: " << record::csa::show(move) << " ";
     const time_t now = time(0);
     char ctime_buf[64];
-    std::cerr << 
-#ifdef __MINGW32__
-      "NIY: time\n"
-#else
-      ctime_r(&now, ctime_buf) 
-#endif
-      << std::endl;
+    std::cerr << ctime_r(&now, ctime_buf) 
+	      << std::endl;
   }
 
   state_stack.push(state_index);

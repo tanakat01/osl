@@ -5,6 +5,7 @@
 #include "osl/hash/hashKey.h"
 #include "osl/record/csa.h"
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/misc/ctime.h"
 #include <boost/scoped_ptr.hpp>
 #include <list>
 #include <iostream>
@@ -130,13 +131,7 @@ TableStack::migrate(SimpleHashTable& table) const
   {
     char ctime_buf[64];
     time_t t = time(0);
-    std::cerr << "consistency " << 
-#ifdef __MINGW32__
-      "NIY: time\n"
-#else
-      ctime_r(&t, ctime_buf) 
-#endif
-      << std::flush;
+    std::cerr << "consistency " << ctime_r(&t, ctime_buf) << std::flush;
   }
   assert(table.isConsistent());
 #endif

@@ -20,6 +20,7 @@
 #include "osl/move_generator/legalMoves.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/misc/nonBlockDelete.h"
+#include "osl/misc/ctime.h"
 #include "osl/enter_king/enterKing.h"
 #include <stdexcept>
 #include <iostream>
@@ -172,12 +173,7 @@ AlphaBeta2Tree<EvalT>::throwStop()
 #ifdef DEBUG
     const time_t now = time(0);
     char ctime_buf[64];
-    std::cerr << "throwTimeOut " << 
-#ifdef __MINGW32__
-      "NIY: time\n";
-#else
-      ctime_r(&now, ctime_buf);
-#endif
+    std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
 #endif
     resetTimeOut();
     throw misc::NoMoreTime();
