@@ -441,13 +441,38 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state,
   return std::make_pair(result_o, result_e);
 }
 
-std::pair<int,int> osl::eval::experimental::
+std::pair<osl::CArray<int,2>, osl::CArray<int,2> > osl::eval::experimental::
 King25EmptyPositionNoEffect::eval(const NumEffectState &state, 
 				  const CArray<int, 15>& opening, const CArray<int, 15>& ending)
 {
   std::pair<int,int> b = evalOne<BLACK>(state, opening, ending);
   std::pair<int,int> w = evalOne<WHITE>(state, opening, ending);
-  return std::make_pair(b.first+w.first, b.second+w.second);
+  CArray<int,2> result_o = {{ b.first, w.first }};
+  CArray<int,2> result_e = {{ b.second, w.second }};
+  return std::make_pair(result_o, result_e);
+}
+
+std::pair<osl::CArray<int,2>, osl::CArray<int,2> > osl::eval::experimental::
+King25EmptyPositionNoEffect::evalWithUpdate(const NumEffectState &state, Move last_move,
+					    const CArray<int, 15>& opening, const CArray<int, 15>& ending,
+					    const CArray<int, 2>& last_opening_value, 
+					    const CArray<int, 2>& last_ending_value)
+{
+  BoardMask mb = state.changedEffects(BLACK), mw = state.changedEffects(WHITE);
+  mb.set(Position(last_move.to())); mb.set(Position(last_move.from()));
+  mw.set(Position(last_move.to())); mw.set(Position(last_move.from()));
+  const Position kb = state.getKingPosition<BLACK>(), kw = state.getKingPosition<WHITE>();
+  const bool update_black = mb.anyInRange(Board_Mask_Table5x5.mask(kb));
+  const bool update_white = mw.anyInRange(Board_Mask_Table5x5.mask(kw));
+  std::pair<int,int> b = update_black 
+    ? evalOne<BLACK>(state, opening, ending)
+    : std::make_pair(last_opening_value[0], last_ending_value[0]);
+  std::pair<int,int> w = update_white
+    ? evalOne<WHITE>(state, opening, ending)
+    : std::make_pair(last_opening_value[1], last_ending_value[1]);
+  CArray<int,2> result_o = {{ b.first, w.first }};
+  CArray<int,2> result_e = {{ b.second, w.second }};
+  return std::make_pair(result_o, result_e);
 }
 
 
@@ -456,16 +481,18 @@ osl::eval::experimental::King25EmptyPositionNoEffectOpening::table;
 osl::misc::CArray<int, 15>
 osl::eval::experimental::King25EmptyPositionNoEffectEnding::table;
 
-int osl::eval::experimental::
+const osl::CArray<int,2> osl::eval::experimental::
 King25EmptyPositionNoEffectOpening::eval(const NumEffectState &state)
 {
-  return evalOne<BLACK>(state, table) + evalOne<WHITE>(state, table);
+  CArray<int, 2> result = {{ evalOne<BLACK>(state, table), evalOne<WHITE>(state, table) }};
+  return result;
 }
 
-int osl::eval::experimental::
+const osl::CArray<int,2> osl::eval::experimental::
 King25EmptyPositionNoEffectEnding::eval(const NumEffectState &state)
 {
-  return evalOne<BLACK>(state, table) + evalOne<WHITE>(state, table);
+  CArray<int, 2> result = {{ evalOne<BLACK>(state, table), evalOne<WHITE>(state, table) }};
+  return result;
 }
 
 

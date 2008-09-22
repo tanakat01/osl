@@ -29,6 +29,7 @@
 #include "osl/eval/endgame/defenseKing.h"
 #include "osl/eval/mobilityTable.h"
 
+#include "osl/container/boardMask.h"
 namespace osl
 {
   /** y 座標に対応した進行度の係数、最初は0 (使用しない)*/
@@ -125,6 +126,10 @@ namespace osl
   const effect_util::Neighboring8Direct::Table Neighboring8Direct::table;
   const effect_util::Neighboring8Effect::Table Neighboring8Effect::table;
   const effect_util::SendOffPosition::Table effect_util::SendOffPosition::table;
+
+  const container::BoardMaskTable5x5 container::Board_Mask_Table5x5;
+  const container::BoardMaskTable3x3 container::Board_Mask_Table3x3;
+  const container::BoardMaskTable5x3Center container::Board_Mask_Table5x3_Center;
 
   const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;
   const checkmate::ProofNumberTable checkmate::Proof_Number_Table;

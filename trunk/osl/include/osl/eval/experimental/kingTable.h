@@ -169,7 +169,12 @@ namespace osl
 	static int evalOne(const NumEffectState &state, const CArray<int, 15>& table);
 	template <Player defense>
 	static std::pair<int,int> evalOne(const NumEffectState &state, const CArray<int, 15>& opening, const CArray<int, 15>& ending);
-	static std::pair<int,int> eval(const NumEffectState &state, const CArray<int, 15>& opening, const CArray<int, 15>& ending);
+	static std::pair<CArray<int,2>, CArray<int,2> >
+	eval(const NumEffectState &state, const CArray<int, 15>& opening, const CArray<int, 15>& ending);
+	static std::pair<CArray<int,2>, CArray<int,2> >
+	evalWithUpdate(const NumEffectState &state, Move last_move,
+		       const CArray<int, 15>& opening, const CArray<int, 15>& ending,
+		       const CArray<int,2>& last_opening_value, const CArray<int,2>& last_ending_value);
 	static int index(int rel_x, int rel_y)
 	{
 	  return (rel_y + 2) * 3 + std::abs(rel_x);
@@ -183,7 +188,7 @@ namespace osl
 	static CArray<int, 15> table;
       public:
 	static void setUp(const Weights &weigths) { setUpBase(weigths, table); }
-	static int eval(const NumEffectState &state);
+	static const CArray<int,2> eval(const NumEffectState &state);
 	static const CArray<int, 15>& weights() { return table; }
       };
 
@@ -193,7 +198,7 @@ namespace osl
 	static CArray<int, 15> table;
       public:
 	static void setUp(const Weights &weigths) { setUpBase(weigths, table); }
-	static int eval(const NumEffectState &state);
+	static const CArray<int,2> eval(const NumEffectState &state);
 	static const CArray<int, 15>& weights() { return table; }
       };
 

@@ -1,6 +1,7 @@
 /* midgameEval.t.cc
  */
 #include "osl/eval/experimental/testEval.h"
+#include "osl/eval/experimental/kingTable.h"
 #include "osl/state/numEffectState.h"
 #include "../consistencyTest.h"
 
@@ -124,16 +125,32 @@ void TestEvalTest::testKing25EmptyPositionNoEffect()
     const vector<osl::Move> moves=rec.getMoves();
 
     NumEffectState state(rec.getInitialState());
+    CArray<int,2> last_opening, last_ending;
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
 
+      if (i == 0) 
       {
-	std::pair<int,int> oe = King25EmptyPositionNoEffect::eval
+	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptyPositionNoEffect::eval
 	  (state, King25EmptyPositionNoEffectOpening::weights(),
 	   King25EmptyPositionNoEffectEnding::weights());
 	CPPUNIT_ASSERT(oe.first == King25EmptyPositionNoEffectOpening::eval(state));
 	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
+	last_opening = oe.first;
+	last_ending = oe.second;
+      } 
+      else 
+      {
+	std::pair<CArray<int,2>, CArray<int,2> > oe = King25EmptyPositionNoEffect::evalWithUpdate
+	  (state, m, 
+	   King25EmptyPositionNoEffectOpening::weights(),
+	   King25EmptyPositionNoEffectEnding::weights(),
+	   last_opening, last_ending);
+	CPPUNIT_ASSERT(oe.first == King25EmptyPositionNoEffectOpening::eval(state));
+	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
+	last_opening = oe.first;
+	last_ending = oe.second;
       }
       {
 	std::pair<int,int> oe = KingPieceRelative::eval

@@ -238,7 +238,11 @@ namespace osl
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
 	}
-	static int index(const Player, const Ptype ptype, const Position pos);
+	static int index(const Player player, const Ptype ptype, const Position pos)
+	{
+	  const int y = (player == BLACK ? pos.y() : 10 - pos.y()) - 1;
+	  return ptype * 9 + y;
+	}
       };
 
       class PtypeYOpening : public PtypeY<true>
@@ -263,7 +267,11 @@ namespace osl
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
 	}
-	static int index(const Player, const Ptype ptype, const Position pos);
+	static int index(const Player, const Ptype ptype, const Position pos)
+	{
+	  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
+	  return ptype * 5 + x;
+	}
       };
 
       class PtypeXOpening : public PtypeX<true>
