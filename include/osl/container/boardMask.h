@@ -22,7 +22,7 @@ namespace osl
       /** the third one is only for edge */
       CArray<uint64_t,3> contents;
     public:
-      BoardMask() { clear(); }
+      BoardMask() { invalidate(); }
       BoardMask(const BoardMask& src) { 
 	contents[0] = src.contents[0]; 
 	contents[1] = src.contents[1]; 
@@ -37,6 +37,8 @@ namespace osl
       void clear() { 
 	contents[0]=contents[1]=0; 
       }
+      void invalidate() { contents[0] = static_cast<uint64_t>(-1); }
+      bool isInvalid() const { return contents[0] == static_cast<uint64_t>(-1); }
       void set(unsigned int i) {
 	int j=(i>>6);
 	contents[j]|=(1ull<<(i&63));
