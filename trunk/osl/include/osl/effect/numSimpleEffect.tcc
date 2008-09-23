@@ -22,6 +22,9 @@ __attribute__ ((used))
 osl::effect::
 NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
 {
+  if(UC){
+    orChangedMask(effects[pos.index()]);
+  }
   mask_t mask1 =((effects[pos.index()].getMask(1))
 		 & NumSimpleEffectUtil::longEffectMask());
   while (mask1.any()){
@@ -99,6 +102,12 @@ template<osl::Player P, osl::Ptype T, osl::effect::NumBitmapEffect::Op OP,bool U
 void  osl::effect::
 NumSimpleEffectTable<State>::doEffectBy(const State& state,Position pos,int num)
 {
+  if(UC){
+    if(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK)
+      orChangedMask(NumSimpleEffectUtil::makeLongEffect<P>(num));
+    else
+      orChangedMask(NumBitmapEffect::makeEffect<P>(num));
+  }
   doEffectShort<P,T,UL,OP,UC>(pos,num);
   doEffectShort<P,T,U,OP,UC>(pos,num);
   doEffectShort<P,T,UR,OP,UC>(pos,num);

@@ -67,6 +67,7 @@ namespace osl
     protected:
       CArray<NumBitmapEffect, Position::SIZE> effects;
       CArray<BoardMask,2> changed_effects; // each player
+      NumBitmapEffect changed_mask; 
     public:
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
@@ -195,13 +196,21 @@ namespace osl
       const BoardMask changedEffects(Player pl) const{
 	return changed_effects[playerToIndex(pl)];
       }
+      const NumBitmapEffect changedMask() const{
+	return changed_mask;
+      }
+      void orChangedMask(NumBitmapEffect const& effect) {
+	changed_mask |= effect;
+      }
       void clearChangedEffects(){
 	changed_effects[0].clear();
 	changed_effects[1].clear();
+	changed_mask.resetAll();
       }
       void invalidateChangedEffects(){
 	changed_effects[0].invalidate();
 	changed_effects[1].invalidate();
+	changed_mask.setAll();
       }
     };
 
@@ -287,6 +296,9 @@ namespace osl
       const BoardMask changedEffects() const{
 	BoardMask ret = changedEffects(BLACK);
 	return ret |= changedEffects(WHITE);
+      }
+      const NumBitmapEffect changedMask() const{
+	return effects.changedMask();
       }
       bool isConsistent(bool showError) const;
       // move methods
@@ -964,6 +976,7 @@ namespace osl
 	newPtypeO=newPiece.ptypeO();
 	capturePtypeO=target.ptypeO();
 	s.effects.clearChangedEffects();
+	s.effects.orChangedMask(s.getEffect(to));
 	s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,capturePtypeO,to,num1);
 	s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,oldPtypeO,from,num0);
 	s.setBoard(to,newPiece);
