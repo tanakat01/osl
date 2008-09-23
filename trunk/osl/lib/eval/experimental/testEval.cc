@@ -167,10 +167,10 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_opening_value = PieceStandOpening::eval(state);
   piece_stand_ending_value = PieceStandEnding::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
-
-  recalculated_value = RookMobilityOpening::eval(state);
-  recalculated_value += BishopMobilityOpening::eval(state);
-  recalculated_value += LanceMobilityOpening::eval(state);
+  rook_mobility = RookMobilityOpening::eval(state);
+  bishop_mobility = BishopMobilityOpening::eval(state);
+  lance_mobility = LanceMobilityOpening::eval(state);
+  recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
 
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
@@ -289,6 +289,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     }
   }
   progress.update(new_state, last_move);
+  
   pin_mask[playerToIndex(WHITE)] =
     osl::effect_util::Pin::make(new_state, WHITE);
   pin_mask[playerToIndex(BLACK)] =
@@ -301,9 +302,14 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   piece_stand_ending_value =
     PieceStandEnding::evalWithUpdate(new_state, last_move,
 				     piece_stand_ending_value);
-  recalculated_value = RookMobilityOpening::eval(new_state);
-  recalculated_value += BishopMobilityOpening::eval(new_state);
-  recalculated_value += LanceMobilityOpening::eval(new_state);
+  if (new_state.longEffectChanged<ROOK>())
+    rook_mobility = RookMobilityOpening::eval(new_state);
+  if (new_state.longEffectChanged<BISHOP>())
+    bishop_mobility = BishopMobilityOpening::eval(new_state);
+  if (new_state.longEffectChanged<LANCE>())
+    lance_mobility = LanceMobilityOpening::eval(new_state);
+  
+  recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
     GoldRetreatOpening::eval(new_state) + SilverRetreatOpening::eval(new_state) +
