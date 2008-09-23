@@ -45,7 +45,8 @@ namespace osl
 	  recalculated_opening_value,
 	  pawn_opening, pawn_ending, ptypex_opening, ptypex_ending,
 	  ptypey_opening, ptypey_ending,
-	  pawn_empty_opening, pawn_empty_ending;
+	  pawn_empty_opening, pawn_empty_ending,
+	  rook_mobility, bishop_mobility, lance_mobility;
 	CArray<int,2> king8_empty_opening, king8_defense_opening,
 	  king8_empty_ending, king8_defense_ending;
 	CArray<int,2> king25_empty_opening_value, king25_empty_ending_value;

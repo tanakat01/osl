@@ -674,7 +674,7 @@ void EffectTest::testChangedEffect()
 		for(int num=0;num<48;num++){
 		  if(b.test(num)!=a.test(num) || 
 		     (pos==moves[i].to() && moves[i].capturePtype()!=PTYPE_EMPTY && (b.test(num) || a.test(num)))){
-		    CPPUNIT_ASSERT(ne_state.changedMask().test(num));
+		    CPPUNIT_ASSERT(ne_state.changedPieces().test(num));
 		  }
 		}
 	      }
