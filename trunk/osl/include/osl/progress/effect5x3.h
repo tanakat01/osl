@@ -106,7 +106,7 @@ namespace osl
       // p is defense player
       const PieceMask effect5x3Mask(Player p) const { return effect_mask[playerToIndex(p)]; }
     private:
-      void updateProgressBonuses(const NumEffectState& state);
+      void updateProgressBonuses(const NumEffectState& state, bool black=true, bool white=true);
       static int attackEffect3(const NumEffectState& state, Player attack, Position target);
       template <Player Defense>
       static PieceMask makeEffectMask(const NumEffectState& state);

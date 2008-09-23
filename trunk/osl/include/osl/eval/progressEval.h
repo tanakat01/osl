@@ -71,6 +71,7 @@ namespace osl
       int progress_independent_bonus;
       int progress_dependent_bonus;
       int major_pieces;
+      CArray<int,2> attack_bonus; // index is king (i.e., defense)
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
 	  };
@@ -248,6 +249,10 @@ namespace osl
 				  defense_effect.progress16(BLACK),
 				  defense_effect.progress16(WHITE))
 	  / 16;
+      }
+      int attackBonusScale(int val, Player attack) const 
+      {
+	return val * current_progress.progress16(alt(attack)).value() / 16 * 4;
       }
     };
 
