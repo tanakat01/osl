@@ -406,11 +406,9 @@ PiecePair::sanitize(Weights& values)
 	  const Ptype ptype = static_cast<Ptype>(p);
 	  assert(isPiece(ptype));
 	  index_t idx = index(i, pos0, newPtypeO(BLACK, ptype), pos1, newPtypeO(WHITE, ptype));
-	  for (size_t j=0; j<idx.size(); ++j)
-	    values.setValue(abs(idx[j]), 0);
+	  values.setValue(abs(idx[0]), 0);
 	  idx = index(i, pos0, newPtypeO(WHITE, ptype), pos1, newPtypeO(BLACK, ptype));
-	  for (size_t j=0; j<idx.size(); ++j)
-	    values.setValue(abs(idx[j]), 0);
+	  values.setValue(abs(idx[0]), 0);
 	}
       }
     }
