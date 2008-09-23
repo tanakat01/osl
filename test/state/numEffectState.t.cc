@@ -670,6 +670,14 @@ void EffectTest::testChangedEffect()
 	      const Player pl = indexToPlayer(z);
 	      PieceMask b=before[x-1][y-1][z];
 	      PieceMask a=after[x-1][y-1][z];
+	      if(a!=b || (pos==moves[i].to() && moves[i].capturePtype()!=PTYPE_EMPTY)){
+		for(int num=0;num<48;num++){
+		  if(b.test(num)!=a.test(num) || 
+		     (pos==moves[i].to() && moves[i].capturePtype()!=PTYPE_EMPTY && (b.test(num) || a.test(num)))){
+		    CPPUNIT_ASSERT(ne_state.changedMask().test(num));
+		  }
+		}
+	      }
 	      if(ne_state.changedEffects(pl).test(pos)){
 		Piece p=ne_state.getPieceAt(moves[i].to());
 		if(b==a){

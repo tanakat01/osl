@@ -40,6 +40,11 @@ namespace osl
       mask &= o.mask;
       return *this;
     }
+    PieceMask64& operator|=(const PieceMask64& o)
+    {
+      mask |= o.mask;
+      return *this;
+    }
     PieceMask64& operator-=(const PieceMask64& o)
     {
       mask -= o.mask;
