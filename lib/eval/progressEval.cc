@@ -80,7 +80,10 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   progress_independent_bonus += calculateAttackRooks(state);
   progress_independent_bonus += calculateSilverPenalty(state);
   progress_independent_bonus += calculateGoldPenalty(state);
-  progress_dependent_bonus = calculateAttackBonus(state);
+  attack_bonus[playerToIndex(BLACK)] = calculateAttackBonusEach<WHITE>(state);
+  attack_bonus[playerToIndex(WHITE)] = calculateAttackBonusEach<BLACK>(state);
+  progress_dependent_bonus  = attackBonusScale(attack_bonus[playerToIndex(BLACK)], WHITE);
+  progress_dependent_bonus += attackBonusScale(attack_bonus[playerToIndex(WHITE)], BLACK);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
@@ -294,7 +297,21 @@ ProgressEvalGeneral<Opening>::update(
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_independent_bonus += calculateSilverPenalty(new_state);
   progress_independent_bonus += calculateGoldPenalty(new_state);
-  progress_dependent_bonus = calculateAttackBonus(new_state);
+  
+  {
+    bool capture_or_drop = last_move.isDrop() || last_move.capturePtype() != PTYPE_EMPTY;
+    const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+    BoardMask mask = new_state.changedEffects();
+    mask.set(last_move.from()); mask.set(last_move.to());
+    if ((capture_or_drop && new_state.getTurn() == BLACK)
+	|| mask.anyInRange(Board_Mask_Table3x3.mask(kb)))
+      attack_bonus[playerToIndex(BLACK)] = calculateAttackBonusEach<WHITE>(new_state);
+    if ((capture_or_drop && new_state.getTurn() == WHITE)
+	|| mask.anyInRange(Board_Mask_Table3x3.mask(kw)))
+      attack_bonus[playerToIndex(WHITE)] = calculateAttackBonusEach<BLACK>(new_state);
+  }
+  progress_dependent_bonus  = attackBonusScale(attack_bonus[playerToIndex(BLACK)], WHITE);
+  progress_dependent_bonus += attackBonusScale(attack_bonus[playerToIndex(WHITE)], BLACK);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
@@ -370,8 +387,8 @@ int osl::eval::
 ProgressEvalGeneral<Opening>::calculateAttackBonus(
   const NumEffectState& state) const
 {
-  return calculateAttackBonusEach<BLACK>(state) +
-    calculateAttackBonusEach<WHITE>(state);
+  return attackBonusScale(calculateAttackBonusEach<BLACK>(state), BLACK) +
+    attackBonusScale(calculateAttackBonusEach<WHITE>(state), WHITE);
 }
 
 template <class Opening>
@@ -437,7 +454,7 @@ ProgressEvalGeneral<Opening>::calculateAttackBonusEach(
   result += calculateAttackBonusOne<P, DL>(state);
   result += calculateAttackBonusOne<P, D>(state);
   result += calculateAttackBonusOne<P, DR>(state);
-  return result * current_progress.progress16(PlayerTraits<P>::opponent).value() / 16 * 4;
+  return result;
 }
 
 template <class Opening>
