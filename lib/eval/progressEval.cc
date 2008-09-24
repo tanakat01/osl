@@ -76,6 +76,9 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   initializeCheckPiece<WHITE, GOLD>(state);
   initializeCheckPiece<WHITE, SILVER>(state);
   initializeCheckPiece<WHITE, LANCE>(state);
+  rook_mobility = calculateMobilityBonusRook(state);
+  bishop_mobility = calculateMobilityBonusBishop(state);
+  lance_mobility = calculateMobilityBonusLance(state);
   progress_independent_bonus = calculateMobilityBonus(state);
   progress_independent_bonus += calculateAttackRooks(state);
   progress_independent_bonus += calculateSilverPenalty(state);
@@ -84,6 +87,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   attack_bonus[WHITE] = calculateAttackBonusEach<BLACK>(state);
   progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
   progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
+  makePin(state);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
@@ -128,8 +132,7 @@ ProgressEvalGeneral<Opening>::initializeCheckPieceDir(
 
 template <class Opening>
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateMobilityBonus(
-  const NumEffectState& state) const
+ProgressEvalGeneral<Opening>::calculateMobilityBonusRook(const NumEffectState& state)
 {
   using namespace osl::mobility;
   int val=0;
@@ -161,6 +164,15 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonus(
       }
     }
   }
+  return val;
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMobilityBonusBishop(const NumEffectState& state)
+{
+  using namespace osl::mobility;
+  int val=0;
   for(int i=PtypeTraits<BISHOP>::indexMin;
       i<PtypeTraits<BISHOP>::indexLimit;++i){
     Piece p=state.getPieceOf(i);
@@ -179,6 +191,15 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonus(
        val-=MobilityTable::bishop[c];
     }
   }
+  return val;
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMobilityBonusLance(const NumEffectState& state)
+{
+  using namespace osl::mobility;
+  int val=0;
   for(int i=PtypeTraits<LANCE>::indexMin;
       i<PtypeTraits<LANCE>::indexLimit;++i){
     Piece p=state.getPieceOf(i);
@@ -191,6 +212,16 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonus(
       val-=MobilityTable::lance[c];
     }
   }
+  return val;
+}
+
+template <class Opening> inline
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculateMobilityBonus(
+  const NumEffectState& state) const
+{
+  using namespace osl::mobility;
+  int val=rook_mobility + bishop_mobility + lance_mobility;
   return val*128/100 * 12;
 }
 
@@ -293,6 +324,14 @@ ProgressEvalGeneral<Opening>::update(
   current_progress.update(new_state, last_move);
   defense_effect.update(new_state, last_move);
   minor_piece_bonus.update(new_state, last_move);
+
+  if (new_state.longEffectChanged<ROOK>())
+    rook_mobility = calculateMobilityBonusRook(new_state);
+  if (new_state.longEffectChanged<BISHOP>())
+    bishop_mobility = calculateMobilityBonusBishop(new_state);
+  if (new_state.longEffectChanged<LANCE>())
+    lance_mobility = calculateMobilityBonusLance(new_state);
+
   progress_independent_bonus = calculateMobilityBonus(new_state);
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_independent_bonus += calculateSilverPenalty(new_state);
@@ -312,6 +351,7 @@ ProgressEvalGeneral<Opening>::update(
   }
   progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
   progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
+  updatePin(new_state, last_move);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
@@ -323,16 +363,49 @@ ProgressEvalGeneral<Opening>::update(
 }
 
 template <class Opening>
-int osl::eval::
-ProgressEvalGeneral<Opening>::calculatePinBonus(
-  const NumEffectState& state) const
+inline
+void osl::eval::
+ProgressEvalGeneral<Opening>::makePin(const NumEffectState& state)
 {
-  int bonus = 0;
   const Piece black_king = state.getKingPiece<BLACK>();
   const Piece white_king = state.getKingPiece<WHITE>();
   osl::container::PieceMask white_mask =
     pin_mask[WHITE] =
     osl::effect_util::Pin::make(state, WHITE);
+  osl::container::PieceMask black_mask =
+    pin_mask[BLACK] = 
+    osl::effect_util::Pin::make(state, BLACK);
+}
+
+template <class Opening>
+inline
+void osl::eval::
+ProgressEvalGeneral<Opening>::updatePin(const NumEffectState& new_state, Move last_move)
+{
+  const Position black_king = new_state.getKingPosition<BLACK>();
+  const Position white_king = new_state.getKingPosition<WHITE>();
+  if ((last_move.ptype() == KING && new_state.getTurn() == BLACK)
+      || ! Board_Table.getShortOffsetNotKnight(Offset32(white_king, last_move.to())).zero()
+      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(white_king, last_move.from())).zero()))
+    pin_mask[WHITE] =
+      osl::effect_util::Pin::make(new_state, WHITE);
+  if ((last_move.ptype() == KING && new_state.getTurn() == WHITE)
+      || ! Board_Table.getShortOffsetNotKnight(Offset32(black_king, last_move.to())).zero()
+      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(black_king, last_move.from())).zero()))
+    pin_mask[BLACK] = 
+      osl::effect_util::Pin::make(new_state, BLACK);
+}
+
+template <class Opening>
+int osl::eval::
+ProgressEvalGeneral<Opening>::calculatePinBonus(
+  const NumEffectState& state) const
+{
+  const Piece black_king = state.getKingPiece<BLACK>();
+  const Piece white_king = state.getKingPiece<WHITE>();
+  int bonus = 0;
+  PieceMask white_mask = pin_mask[WHITE];
+  PieceMask black_mask = pin_mask[BLACK];
   while (white_mask.any())
   {
     const Piece piece = state.getPieceOf(white_mask.takeOneBit());
@@ -341,9 +414,6 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
       piece) / 4;
   }
 
-  osl::container::PieceMask black_mask =
-    pin_mask[BLACK] = 
-    osl::effect_util::Pin::make(state, BLACK);
   while (black_mask.any())
   {
     const Piece piece = state.getPieceOf(black_mask.takeOneBit());

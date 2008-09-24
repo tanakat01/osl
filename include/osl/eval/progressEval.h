@@ -72,6 +72,7 @@ namespace osl
       int progress_dependent_bonus;
       int major_pieces;
       CArray<int,2> attack_bonus; // index is king (i.e., defense)
+      int rook_mobility, bishop_mobility, lance_mobility;
       enum{
 	INVALID=EvalTraits<BLACK>::MAX_VALUE+1,
 	  };
@@ -234,8 +235,13 @@ namespace osl
 
       // public for debugging purpose only
       // also updates pin_mask
+      void makePin(const NumEffectState& state);
+      void updatePin(const NumEffectState& new_state, Move last_move);
       int calculatePinBonus(const NumEffectState& state) const;
       int calculateMobilityBonus(const NumEffectState& state) const;
+      static int calculateMobilityBonusRook(const NumEffectState& state);
+      static int calculateMobilityBonusBishop(const NumEffectState& state);
+      static int calculateMobilityBonusLance(const NumEffectState& state);
       int calculateAttackRooks(const NumEffectState& state) const;
       int calculateAttackBonus(const NumEffectState& state) const;
       int calculateSilverPenalty(const NumEffectState& state) const;
