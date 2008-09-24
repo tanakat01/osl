@@ -26,9 +26,9 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
     setChangedPieces(effects[pos.index()]);
   }
   mask_t mask1 =((effects[pos.index()].getMask(1))
-		 & NumSimpleEffectUtil::longEffectMask());
+		 & NumBitmapEffect::longEffectMask());
   while (mask1.any()){
-    int num=mask1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+    int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
     assert(32<=num && num<=39);
     Piece p1=state.getPieceOf(num);
     //	Player pl1=p1.owner();
@@ -36,7 +36,7 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
     Position pos1=p1.position();
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     assert(! offset0.zero());
-    NumBitmapEffect effect=NumSimpleEffectUtil::makeLongEffect(p1.owner(),num);
+    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(p1.owner(),num);
     int pos2Index;
     int offset81;
     Position pos2=pos+offset0;
@@ -104,7 +104,7 @@ NumSimpleEffectTable<State>::doEffectBy(const State& state,Position pos,int num)
 {
   if(UC){
     if(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK)
-      setChangedPieces(NumSimpleEffectUtil::makeLongEffect<P>(num));
+      setChangedPieces(NumBitmapEffect::makeLongEffect<P>(num));
     else
       setChangedPieces(NumBitmapEffect::makeEffect<P>(num));
   }
