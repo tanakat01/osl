@@ -174,12 +174,14 @@ TestEval::TestEval(const NumEffectState &state)
 
   knight_advance[0] = KnightAdvanceOpening::eval(state);
   knight_advance[1] = KnightAdvanceEnding::eval(state);
+  kingx_blocked_opening = KingXBlockedOpening::eval(state);
   
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
     GoldRetreatOpening::eval(state) + SilverRetreatOpening::eval(state) +
     knight_advance[0] + AllMajorOpening::eval(black_major_count) +
-    KingXBlockedOpening::eval(state) + RookPawnOpening::eval(state) +
+    kingx_blocked_opening[0] + kingx_blocked_opening[1] + 
+    RookPawnOpening::eval(state) +
     PinOpening::eval(state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
@@ -212,11 +214,14 @@ TestEval::TestEval(const NumEffectState &state)
     PinEnding::eval(state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
+
+  kingx_blocked_ending = KingXBlockedEnding::eval(state);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
     knight_advance[1] + AllMajorEnding::eval(black_major_count) +
-    KingXBlockedEnding::eval(state) + RookPawnEnding::eval(state) +
+    kingx_blocked_ending[0] + kingx_blocked_ending[1] + 
+    RookPawnEnding::eval(state) +
     AllGoldEnding::eval(black_gold_count);
 
   king8_empty_ending  = King8EffectEmptyPositionEnding::eval(state);
@@ -292,11 +297,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     }
   }
   progress.update(new_state, last_move);
-  
-  pin_mask[playerToIndex(WHITE)] =
-    osl::effect_util::Pin::make(new_state, WHITE);
-  pin_mask[playerToIndex(BLACK)] =
-    osl::effect_util::Pin::make(new_state, BLACK);
+
+  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  if ((last_move.ptype() == KING && new_state.getTurn() == BLACK)
+      || ! Board_Table.getShortOffsetNotKnight(Offset32(kw, last_move.to())).zero()
+      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(kw, last_move.from())).zero()))
+    pin_mask[playerToIndex(WHITE)] =
+      osl::effect_util::Pin::make(new_state, WHITE);
+  if ((last_move.ptype() == KING && new_state.getTurn() == WHITE)
+      || ! Board_Table.getShortOffsetNotKnight(Offset32(kb, last_move.to())).zero()
+      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(kb, last_move.from())).zero()))
+    pin_mask[playerToIndex(BLACK)] =
+      osl::effect_util::Pin::make(new_state, BLACK);
   progress_independent_value =
     PieceEval::evalWithUpdate(new_state, last_move, progress_independent_value);
   piece_stand_opening_value =
@@ -316,25 +328,39 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     knight_advance[0] = KnightAdvanceOpening::eval(new_state);
     knight_advance[1] = KnightAdvanceEnding::eval(new_state);
   }
+  {
+    std::pair<CArray<int,2>,CArray<int,2> > oe
+      = KingXBlockedBoth::evalWithUpdate
+      (new_state, last_move, kingx_blocked_opening, kingx_blocked_ending);
+    kingx_blocked_opening = oe.first;
+    kingx_blocked_ending  = oe.second;
+  }
+  const CArray<int,2> silver_retreat = SilverRetreatBoth::eval(new_state);
+  const CArray<int,2> gold_retreat = GoldRetreatBoth::eval(new_state);
   
   recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
-    GoldRetreatOpening::eval(new_state) + SilverRetreatOpening::eval(new_state) +
+    gold_retreat[0] + silver_retreat[0] +
     knight_advance[0] + AllMajorOpening::eval(black_major_count) +
-    KingXBlockedOpening::eval(new_state) + RookPawnOpening::eval(new_state) +
+    kingx_blocked_opening[0] + kingx_blocked_opening[1] +
+    RookPawnOpening::eval(new_state) +
     PinOpening::eval(new_state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
     AllGoldOpening::eval(black_gold_count);
   
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   {
-    king8_empty_opening = King8EffectEmptyPositionOpening::evalWithUpdate(new_state, last_move, king8_empty_opening);
-    king8_defense_opening = King8EffectDefensePositionOpening::evalWithUpdate(new_state, last_move, king8_defense_opening);
-
-    king8_empty_ending = King8EffectEmptyPositionEnding::evalWithUpdate(new_state, last_move, king8_empty_ending);
-    king8_defense_ending = King8EffectDefensePositionEnding::evalWithUpdate(new_state, last_move, king8_defense_ending);
+    std::pair<CArray<int,2>,CArray<int,2> > oe
+      = King8EffectEmptyPositionBoth::evalWithUpdate(new_state, last_move, king8_empty_opening, king8_empty_ending);
+    king8_empty_opening = oe.first;
+    king8_empty_ending = oe.second;
+  }
+  {
+    std::pair<CArray<int,2>,CArray<int,2> > oe
+      = King8EffectDefensePositionBoth::evalWithUpdate(new_state, last_move, king8_defense_opening, king8_defense_ending);
+    king8_defense_opening = oe.first;
+    king8_defense_ending = oe.second;
   }
   {
     const BoardMask mask = new_state.changedEffects();
@@ -371,9 +397,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 		    pin_mask[playerToIndex(WHITE)]);
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(new_state, black_pawn_count) +
-    GoldRetreatEnding::eval(new_state) + SilverRetreatEnding::eval(new_state) +
+    gold_retreat[1] + silver_retreat[1] +
     knight_advance[1] + AllMajorEnding::eval(black_major_count) +
-    KingXBlockedEnding::eval(new_state) + RookPawnEnding::eval(new_state) +
+    kingx_blocked_ending[0] + kingx_blocked_ending[1] +
+    RookPawnEnding::eval(new_state) +
     AllGoldEnding::eval(black_gold_count);
   {
     // optimization memo: 
