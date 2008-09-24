@@ -153,10 +153,9 @@ PawnAdvance<Opening>::evalWithUpdate(const osl::state::NumEffectState &state,
 template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::SilverRetreat<Opening>::table;
 
-template <bool Opening>
 inline
 bool osl::eval::experimental::
-SilverRetreat<Opening>::canRetreat(const osl::state::NumEffectState &state,
+SilverRetreatBase::canRetreat(const osl::state::NumEffectState &state,
 				   const osl::Piece silver)
 {
   if (!silver.isOnBoard() || silver.isPromoted())
@@ -214,14 +213,40 @@ int osl::eval::experimental::SilverRetreat<Opening>::eval(
   }
   return result;
 }
+const osl::CArray<int,2> osl::eval::experimental::SilverRetreatBoth::
+eval(const NumEffectState &state)
+{
+  const table_t& table_o = SilverRetreat<true>::table;
+  const table_t& table_e = SilverRetreat<false>::table;
+  CArray<int,2> result = {{0,0}};
+  for (int i = PtypeTraits<SILVER>::indexMin;
+       i < PtypeTraits<SILVER>::indexLimit; ++i)
+  {
+    const Piece silver = state.getPieceOf(i);
+    if (!canRetreat(state, silver))
+    {
+      if (silver.owner() == BLACK) 
+      {
+	result[0] += table_o[index(silver.owner(), silver.position())];
+	result[1] += table_e[index(silver.owner(), silver.position())];
+      }
+      else 
+      {
+	result[0] -= table_o[index(silver.owner(), silver.position())];
+	result[1] -= table_e[index(silver.owner(), silver.position())];
+      }
+    }
+  }
+  return result;
+}
+
 
 template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::GoldRetreat<Opening>::table;
 
-template <bool Opening>
 inline
 bool osl::eval::experimental::
-GoldRetreat<Opening>::canRetreat(const osl::state::NumEffectState &state,
+GoldRetreatBase::canRetreat(const osl::state::NumEffectState &state,
 				 const osl::Piece gold)
 {
   if (!gold.isOnBoard())
@@ -269,6 +294,33 @@ int osl::eval::experimental::GoldRetreat<Opening>::eval(
   }
   return result;
 }
+
+const osl::CArray<int,2> osl::eval::experimental::GoldRetreatBoth::eval(const NumEffectState &state)
+{
+  const table_t& table_o = GoldRetreat<true>::table;
+  const table_t& table_e = GoldRetreat<false>::table;
+  CArray<int,2> result = {{0,0}};
+  for (int i = PtypeTraits<GOLD>::indexMin;
+       i < PtypeTraits<GOLD>::indexLimit; ++i)
+  {
+    const Piece gold = state.getPieceOf(i);
+    if (!canRetreat(state, gold))
+    {
+      if (gold.owner() == BLACK) 
+      {
+	result[0] += table_o[index(gold.owner(), gold.position())];
+	result[1] += table_e[index(gold.owner(), gold.position())];
+      }
+      else
+      {
+	result[0] -= table_o[index(gold.owner(), gold.position())];
+	result[1] -= table_e[index(gold.owner(), gold.position())];
+      }
+    }
+  }
+  return result;
+}
+
 
 template <bool Opening>
 osl::misc::CArray<int, 9> osl::eval::experimental::KnightAdvance<Opening>::table;

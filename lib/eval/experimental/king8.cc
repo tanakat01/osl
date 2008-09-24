@@ -146,6 +146,61 @@ King8Effect::effectState(const NumEffectState &state,
 
 
 
+struct osl::eval::experimental::King8EffectBase::
+    MakeEffectStateSimple
+{
+  EffectState operator()(const NumEffectState &state,
+			 const Player defense,
+			 const Direction dir) const
+  {
+    const Position target =
+      Board_Table.nextPosition(defense,
+			       state.getKingPosition(defense),
+			       dir);
+    if (!state.getPieceAt(target).isEmpty())
+      return NOT_EMPTY;
+	
+    const int attack_count = state.countEffect(alt(defense), target);
+    if (attack_count == 0)
+      return NO_EFFECT;
+    const int defense_count = state.countEffect(defense, target);
+    if (defense_count == 1)
+      return MORE_EFFECT_KING_ONLY;
+    else if (attack_count >= defense_count)
+      return MORE_EFFECT;
+    else
+      return LESS_EFFECT;
+  }
+};
+
+struct osl::eval::experimental::King8EffectBase::
+    MakeEffectStateDefense
+{
+  EffectState operator()(const NumEffectState &state,
+			 const Player defense,
+			 const Direction dir) const
+  {
+    const Position target =
+      Board_Table.nextPosition(defense,
+			       state.getKingPosition(defense),
+			       dir);
+    if (!state.getPieceAt(target).isOnBoardByOwner(defense))
+      return NOT_EMPTY;
+
+    const int attack_count = state.countEffect(alt(defense), target);
+    if (attack_count == 0)
+      return NO_EFFECT;
+
+    const int defense_count = state.countEffect(defense, target);
+    if (defense_count == 1 && attack_count > defense_count)
+      return MORE_EFFECT_KING_ONLY;
+    else if (attack_count > defense_count)
+      return MORE_EFFECT;
+    else
+      return LESS_EFFECT;
+  }
+};
+
 template <class MakeEffectState>
 const osl::CArray<int,2>
 #ifdef __GNUC__
@@ -210,6 +265,44 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
   return result;
 }
 
+template <class MakeEffectState>
+inline
+std::pair<osl::CArray<int,2>, osl::CArray<int,2> > osl::eval::experimental::
+King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_state, Move last_move, 
+				      const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e, 
+				      const table_t& table_o, const table_t& table_e)
+{
+  CArray<int,2> result_o = last_value_o, result_e = last_value_e;
+  MakeEffectState f;
+  BoardMask mask = new_state.changedEffects();
+  mask.set(last_move.to()); mask.set(last_move.from());
+  for (int z=0; z<2; ++z) 
+  {
+    const Player pl = indexToPlayer(z);
+    const Position king = new_state.getKingPosition(pl);
+    bool update = mask.anyInRange(Board_Mask_Table3x3.mask(king));
+    if (! update) 
+      continue;
+    result_o[z] = result_e[z] = 0;
+    for (int i = UL; i <= DR; ++i)
+    {
+      const Direction dir = static_cast<Direction>(i);
+      const EffectState effect_state = f(new_state, pl, dir);
+      if (effect_state != NOT_EMPTY)
+      {
+	result_o[z] -= table_o[index(dir, effect_state)];
+	result_e[z] -= table_e[index(dir, effect_state)];
+      }
+    }
+    if (z == 1) 
+    {
+      result_o[1] = -result_o[1];
+      result_e[1] = -result_e[1];
+    }
+  }
+  return std::make_pair(result_o, result_e);
+}
+
 template <bool Opening>
 void osl::eval::experimental::
 King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)
@@ -222,32 +315,31 @@ King8EffectEmptyPosition<Opening>::setUp(const Weights &weights)
 }
 
 template <bool Opening>
-struct osl::eval::experimental::King8EffectEmptyPosition<Opening>::
-    MakeEffectStateSimple
+const osl::CArray<int,2> osl::eval::experimental::
+King8EffectEmptyPosition<Opening>::eval(const osl::state::NumEffectState &state)
 {
-  EffectState operator()(const NumEffectState &state,
-			 const Player defense,
-			 const Direction dir) const
-  {
-    const Position target =
-      Board_Table.nextPosition(defense,
-			       state.getKingPosition(defense),
-			       dir);
-    if (!state.getPieceAt(target).isEmpty())
-      return NOT_EMPTY;
-	
-    const int attack_count = state.countEffect(alt(defense), target);
-    if (attack_count == 0)
-      return NO_EFFECT;
-    const int defense_count = state.countEffect(defense, target);
-    if (defense_count == 1)
-      return MORE_EFFECT_KING_ONLY;
-    else if (attack_count >= defense_count)
-      return MORE_EFFECT;
-    else
-      return LESS_EFFECT;
-  }
-};
+  return evalCommon<MakeEffectStateSimple>(state, table);
+}
+template <bool Opening>
+const osl::CArray<int,2> osl::eval::experimental::
+King8EffectEmptyPosition<Opening>::evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+					  const CArray<int,2>& last_value)
+{
+  return evalWithUpdateCommon<MakeEffectStateSimple>
+    (new_state, last_move, last_value, table);
+}
+
+std::pair<osl::CArray<int,2>, osl::CArray<int,2> >
+osl::eval::experimental::King8EffectEmptyPositionBoth::
+evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+	       const CArray<int,2>& last_value_opening,
+	       const CArray<int,2>& last_value_ending)
+{
+  return evalWithUpdateCommon<MakeEffectStateSimple>
+    (new_state, last_move, last_value_opening, last_value_ending, 
+     King8EffectEmptyPosition<true>::table, King8EffectEmptyPosition<false>::table);
+}	
+
 
 template <bool Opening>
 void osl::eval::experimental::
@@ -259,36 +351,33 @@ King8EffectDefensePosition<Opening>::setUp(const Weights &weights)
     table[i] = weights.value(i);
   }
 }
-
 template <bool Opening>
-struct osl::eval::experimental::King8EffectDefensePosition<Opening>::
-    MakeEffectStateDefense
+const osl::CArray<int,2> osl::eval::experimental::
+King8EffectDefensePosition<Opening>::eval(const osl::state::NumEffectState &state)
 {
-  typename osl::eval::experimental::King8EffectEmptyPosition<Opening>::
-  EffectState operator()(const NumEffectState &state,
-			 const Player defense,
-			 const Direction dir) const
-  {
-    const Position target =
-      Board_Table.nextPosition(defense,
-			       state.getKingPosition(defense),
-			       dir);
-    if (!state.getPieceAt(target).isOnBoardByOwner(defense))
-      return King8EffectEmptyPosition<Opening>::NOT_EMPTY;
+  return evalCommon<MakeEffectStateDefense>(state, table);
+}
+template <bool Opening>
+const osl::CArray<int,2> osl::eval::experimental::
+King8EffectDefensePosition<Opening>::evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+					  const CArray<int,2>& last_value)
+{
+  return evalWithUpdateCommon<MakeEffectStateDefense>
+    (new_state, last_move, last_value, table);
+}
 
-    const int attack_count = state.countEffect(alt(defense), target);
-    if (attack_count == 0)
-      return King8EffectEmptyPosition<Opening>::NO_EFFECT;
 
-    const int defense_count = state.countEffect(defense, target);
-    if (defense_count == 1 && attack_count > defense_count)
-      return King8EffectEmptyPosition<Opening>::MORE_EFFECT_KING_ONLY;
-    else if (attack_count > defense_count)
-      return King8EffectEmptyPosition<Opening>::MORE_EFFECT;
-    else
-      return King8EffectEmptyPosition<Opening>::LESS_EFFECT;
-  }
-};
+std::pair<osl::CArray<int,2>, osl::CArray<int,2> >
+osl::eval::experimental::King8EffectDefensePositionBoth::
+evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+	       const CArray<int,2>& last_value_opening,
+	       const CArray<int,2>& last_value_ending)
+{
+  return evalWithUpdateCommon<MakeEffectStateDefense>
+    (new_state, last_move, last_value_opening, last_value_ending, 
+     King8EffectDefensePosition<true>::table, King8EffectDefensePosition<false>::table);
+}	
+
 
 
 osl::misc::CArray<int, osl::eval::experimental::King8EffectAll::ONE_DIM>
@@ -505,22 +594,8 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 10> osl::eval::experimental::KingXBlocked<Opening>::table;
-
-template <bool Opening>
-void osl::eval::experimental::
-KingXBlocked<Opening>::setUp(const Weights &weights)
-{
-  for (size_t i = 0; i < table.size(); ++i)
-  {
-    table[i] = weights.value(i);
-  }
-}
-
-template <bool Opening>
 template <osl::Player P>
-int osl::eval::experimental::KingXBlocked<Opening>::index(
+int osl::eval::experimental::KingXBlockedBase::index(
   const NumEffectState &state,
   Position king, int diff)
 {
@@ -543,9 +618,8 @@ int osl::eval::experimental::KingXBlocked<Opening>::index(
   }
 }
 
-template <bool Opening>
 template <osl::Player P>
-bool osl::eval::experimental::KingXBlocked<Opening>::isBlocked(
+bool osl::eval::experimental::KingXBlockedBase::isBlocked(
   const NumEffectState &state,
   int diff)
 {
@@ -564,22 +638,86 @@ bool osl::eval::experimental::KingXBlocked<Opening>::isBlocked(
   return true;
 }
 
-template <bool Opening>
-int osl::eval::experimental::
-KingXBlocked<Opening>::eval(const osl::state::NumEffectState &state)
+const osl::CArray<int,2> osl::eval::experimental::
+KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& table)
 {
-  int val = 0;
+  CArray<int,2> val = {{0,0}};
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
+  const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
   if (isBlocked<BLACK>(state, 1))
-    val += table[index<BLACK>(state, black_king, 1)];
+    val[b] += table[index<BLACK>(state, black_king, 1)];
   if (isBlocked<BLACK>(state, -1))
-    val += table[index<BLACK>(state, black_king, -1)];
+    val[b] += table[index<BLACK>(state, black_king, -1)];
+
   if (isBlocked<WHITE>(state, 1))
-    val -= table[index<WHITE>(state, white_king, 1)];
+    val[w] -= table[index<WHITE>(state, white_king, 1)];
   if (isBlocked<WHITE>(state, -1))
-    val -= table[index<WHITE>(state, white_king, -1)];
+    val[w] -= table[index<WHITE>(state, white_king, -1)];
   return val;
+}
+inline
+std::pair<osl::CArray<int,2>,osl::CArray<int,2> > 
+osl::eval::experimental::
+KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move,
+				 const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e,
+				 const table_t& table_o, const table_t& table_e)
+{
+  CArray<int,2> val_o = last_value_o;
+  CArray<int,2> val_e = last_value_e;
+  const Position black_king = new_state.getKingPosition<BLACK>();
+  const Position white_king = new_state.getKingPosition<WHITE>();
+  BoardMask mask = new_state.changedEffects();
+  mask.set(last_move.from()); mask.set(last_move.to());
+  if (mask.anyInRange(Board_Mask_Table3x3.mask(black_king))) 
+  {
+    const int b = playerToIndex(BLACK);
+    val_o[b] = val_e[b]= 0;
+    if (isBlocked<BLACK>(new_state, 1)) {
+      val_o[b] += table_o[index<BLACK>(new_state, black_king, 1)];
+      val_e[b] += table_e[index<BLACK>(new_state, black_king, 1)];
+    }
+    if (isBlocked<BLACK>(new_state, -1)) {
+      val_o[b] += table_o[index<BLACK>(new_state, black_king, -1)];
+      val_e[b] += table_e[index<BLACK>(new_state, black_king, -1)];
+    }
+  }
+  if (mask.anyInRange(Board_Mask_Table3x3.mask(white_king)))
+  {
+    const int w = playerToIndex(WHITE);
+    val_o[w] = val_e[w]= 0;
+    if (isBlocked<WHITE>(new_state, 1)) {
+      val_o[w] -= table_o[index<WHITE>(new_state, white_king, 1)];
+      val_e[w] -= table_e[index<WHITE>(new_state, white_king, 1)];
+    }
+    if (isBlocked<WHITE>(new_state, -1)) {
+      val_o[w] -= table_o[index<WHITE>(new_state, white_king, -1)];
+      val_e[w] -= table_e[index<WHITE>(new_state, white_king, -1)];
+    }
+  }
+  return std::make_pair(val_o, val_e);
+}
+
+template <bool Opening>
+osl::misc::CArray<int, 10> osl::eval::experimental::KingXBlocked<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+KingXBlocked<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < table.size(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+std::pair<osl::CArray<int,2>,osl::CArray<int,2> > 
+osl::eval::experimental::
+KingXBlockedBoth::evalWithUpdate(const NumEffectState &new_state, Move last_move,
+				 const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e)
+{
+  return KingXBlockedBase::evalWithUpdate
+    (new_state, last_move, last_value_o, last_value_e, 
+     KingXBlocked<true>::table, KingXBlocked<false>::table);
 }
 
 

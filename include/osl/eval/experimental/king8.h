@@ -65,32 +65,41 @@ namespace osl
 	template <class MakeEffectState>
 	static const CArray<int,2> evalWithUpdateCommon(const osl::state::NumEffectState &new_state, Move last_move, 
 							const CArray<int,2>& last_value, const table_t&);
+
+	template <class MakeEffectState>
+	static std::pair<CArray<int,2>, CArray<int,2> >
+	evalWithUpdateCommon(const NumEffectState &new_state, Move last_move, 
+			     const CArray<int,2>& last_value_opening, const CArray<int,2>& last_value_ending, 
+			     const table_t&, const table_t&);
+
+	struct MakeEffectStateSimple;
+	struct MakeEffectStateDefense;
       protected:
 	static int index(const Direction dir, EffectState state)
 	{
 	  return dir * 4 + state;
 	}
       };
+      class King8EffectEmptyPositionBoth;
       template <bool Opening>
       class King8EffectEmptyPosition : public King8EffectBase
       {
+	friend class King8EffectEmptyPositionBoth;
 	static table_t table;
       public:
 	static void setUp(const Weights &weights);
-	static const CArray<int,2> eval(const osl::state::NumEffectState &state)
-	{
-	  return King8EffectEmptyPosition<Opening>::template evalCommon<MakeEffectStateSimple>(state, table);
-	}
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state);
 	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
-						  const CArray<int,2>& last_value)
-	{
-	  return King8EffectEmptyPosition<Opening>::template evalWithUpdateCommon<MakeEffectStateSimple>
-	    (new_state, last_move, last_value, table);
-	}
-      protected:
-	struct MakeEffectStateSimple;
+						  const CArray<int,2>& last_value);
       };
 
+      struct King8EffectEmptyPositionBoth : public King8EffectBase
+      {
+	static std::pair<CArray<int,2>, CArray<int,2> >
+	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+		       const CArray<int,2>& last_value_opening,
+		       const CArray<int,2>& last_value_ending);
+      };
       struct King8EffectEmptyPositionOpening
 	: public King8EffectEmptyPosition<true>
       {
@@ -100,25 +109,25 @@ namespace osl
       {
       };
 
+      class King8EffectDefensePositionBoth;
       template <bool Opening>
       class King8EffectDefensePosition
 	: public King8EffectBase
       {
+	friend class King8EffectDefensePositionBoth;
 	static CArray<int, 32> table;
       public:
 	static void setUp(const Weights &weights);
-	static const CArray<int,2> eval(const osl::state::NumEffectState &state)
-	{
-	  return King8EffectEmptyPosition<Opening>::template evalCommon<MakeEffectStateDefense>(state, table);
-	}
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state);
 	static const CArray<int,2> evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
-						  const CArray<int,2>& last_value)
-	{
-	  return King8EffectEmptyPosition<Opening>::template evalWithUpdateCommon<MakeEffectStateDefense>
-	    (new_state, last_move, last_value, table);
-	}
-      protected:
-	struct MakeEffectStateDefense;
+						  const CArray<int,2>& last_value);
+      };
+      struct King8EffectDefensePositionBoth : public King8EffectBase
+      {
+	static std::pair<CArray<int,2>, CArray<int,2> >
+	evalWithUpdate(const osl::state::NumEffectState &new_state, Move last_move, 
+		       const CArray<int,2>& last_value_opening,
+		       const CArray<int,2>& last_value_ending);
       };
 
       struct King8EffectDefensePositionOpening
@@ -166,20 +175,35 @@ namespace osl
 	static int index(const Direction dir, EffectState state);
       };
 
-      template <bool Opening>
-      class KingXBlocked
+      struct KingXBlockedBase
       {
-      public:
 	enum { DIM = 10 };
-	static void setUp(const Weights &weights);
-	static int eval(const osl::state::NumEffectState &state);
+	typedef CArray<int, 10> table_t;
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state, const table_t& table);
+	static std::pair<CArray<int,2>,CArray<int,2> > 
+	evalWithUpdate(const osl::state::NumEffectState &state, Move laste_move,
+		       const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e,
+		       const table_t&, const table_t&);
+
 	template <osl::Player P>
 	static int index(const NumEffectState &state, Position king, int diff);
 	template <osl::Player P>
 	static bool isBlocked(const NumEffectState &state,
 			      int diff);
+      };
+      class KingXBlockedBoth;
+      template <bool Opening>
+      class KingXBlocked : public KingXBlockedBase
+      {
+	friend class KingXBlockedBoth;
+      public:
+	static void setUp(const Weights &weights);
+	static const CArray<int,2> eval(const osl::state::NumEffectState &state)
+	{
+	  return KingXBlockedBase::eval(state, table);
+	}
       private:
-	static CArray<int, 10> table;
+	static table_t table;
       };
 
       class KingXBlockedOpening : public KingXBlocked<true>
@@ -187,6 +211,12 @@ namespace osl
       };
       class KingXBlockedEnding : public KingXBlocked<false>
       {
+      };
+      struct KingXBlockedBoth : public KingXBlockedBase
+      {
+	static std::pair<CArray<int,2>,CArray<int,2> > 
+	evalWithUpdate(const NumEffectState &new_state, Move last_move,
+		       const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e);
       };
 
       template <bool Opening>

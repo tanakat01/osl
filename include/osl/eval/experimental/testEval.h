@@ -48,7 +48,8 @@ namespace osl
 	  pawn_empty_opening, pawn_empty_ending,
 	  rook_mobility, bishop_mobility, lance_mobility;
 	CArray<int,2> king8_empty_opening, king8_defense_opening,
-	  king8_empty_ending, king8_defense_ending;
+	  king8_empty_ending, king8_defense_ending, 
+	  kingx_blocked_opening, kingx_blocked_ending;
 	CArray<int,2> king25_empty_opening_value, king25_empty_ending_value;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;

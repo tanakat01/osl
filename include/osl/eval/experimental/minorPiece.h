@@ -126,19 +126,25 @@ namespace osl
       {
       };
 
-      template <bool Opening>
-      class SilverRetreat
+      struct SilverRetreatBase
       {
-      public:
-	enum { DIM = 9 };
-      private:
-	static CArray<int, 9> table;
+	typedef CArray<int, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
 	static bool canRetreat(const NumEffectState &state,
 			       const Piece silver);
+      };
+      class SilverRetreatBoth;
+      template <bool Opening>
+      class SilverRetreat : public SilverRetreatBase
+      {
+      public:
+	enum { DIM = 9 };
+      private:
+	friend class SilverRetreatBoth;
+	static table_t table;
       public:
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
@@ -149,20 +155,28 @@ namespace osl
       class SilverRetreatEnding : public SilverRetreat<false>
       {
       };
-
-      template <bool Opening>
-      class GoldRetreat
+      struct SilverRetreatBoth : public SilverRetreatBase
       {
-      public:
+	static const CArray<int,2> eval(const NumEffectState &state);
+      };
+
+      struct GoldRetreatBase
+      {
 	enum { DIM = 9 };
-      private:
-	static CArray<int, 9> table;
+	typedef CArray<int, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
 	static bool canRetreat(const NumEffectState &state,
 			       const Piece gold);
+      };
+      class GoldRetreatBoth;
+      template <bool Opening>
+      class GoldRetreat : public GoldRetreatBase
+      {
+	friend class GoldRetreatBoth;
+	static table_t table;
       public:
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
@@ -172,6 +186,10 @@ namespace osl
       };
       class GoldRetreatEnding : public GoldRetreat<false>
       {
+      };
+      struct GoldRetreatBoth : public GoldRetreatBase
+      {
+	static const CArray<int,2> eval(const NumEffectState &state);
       };
 
       template <bool Opening>
