@@ -7,13 +7,22 @@ class CArrayTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE( CArrayTest );
   CPPUNIT_TEST(testCallConstructor);
+  CPPUNIT_TEST(testPlayerAccess);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCallConstructor();
+  void testPlayerAccess();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CArrayTest);
 extern bool isShortTest;
+
+void CArrayTest::testPlayerAccess()
+{
+  CArray<int, 2> array = {{ 100, 200 }};
+  CPPUNIT_ASSERT_EQUAL(100, array[BLACK]);
+  CPPUNIT_ASSERT_EQUAL(200, array[WHITE]);
+}
 
 namespace
 {

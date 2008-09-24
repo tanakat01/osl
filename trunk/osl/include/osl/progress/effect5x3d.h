@@ -61,11 +61,11 @@ namespace osl
     public:
       explicit Effect5x3d(const NumEffectState& state) 
       {
-	progresses[playerToIndex(BLACK)]=makeProgress(BLACK, state);
-	progresses[playerToIndex(WHITE)]=makeProgress(WHITE, state);
+	progresses[BLACK]=makeProgress(BLACK, state);
+	progresses[WHITE]=makeProgress(WHITE, state);
       }
       void changeTurn() {}
-      int progress(Player p) const { return progresses[playerToIndex(p)]; }
+      int progress(Player p) const { return progresses[p]; }
       const Progress16 progress16() const
       {
 	return progress16(progresses[0] + progresses[1]);

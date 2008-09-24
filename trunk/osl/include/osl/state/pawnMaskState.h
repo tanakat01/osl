@@ -71,17 +71,17 @@ namespace state
 
     bool isPawnMaskSet(Player player, int x) const
     {
-      return pawnMask[playerToIndex(player)].isSet(x);
+      return pawnMask[player].isSet(x);
     }
 
     template<Player P>
     bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
 
     void clearPawn(Player pl,Position pos){
-      pawnMask[playerToIndex(pl)].clear(pos);
+      pawnMask[pl].clear(pos);
     }
     void setPawn(Player pl,Position pos){
-      pawnMask[playerToIndex(pl)].set(pos);
+      pawnMask[pl].set(pos);
     }
 
     void setPiece(Player player,Position pos,Ptype ptype);

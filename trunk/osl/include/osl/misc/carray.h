@@ -2,6 +2,7 @@
  */
 #ifndef _CARRAY_H
 #define _CARRAY_H
+#include "osl/player.h"
 #include <cstddef>
 #include <cassert>
 #include <algorithm>
@@ -135,6 +136,28 @@ namespace osl
     bool operator==(const CArray& other) const
     {
       return std::equal(begin(), end(), other.begin());
+    }
+
+    T& operator[] (Player p) 
+    {
+#ifndef CONSERVATIVE_PLAYER_ACCESS
+      // equivalent to operator[](playerToIndex(p))
+      assert(1 < Capacity);
+      return *((T*)((char *)&elements[0] + 
+		    (p & ((char *)&elements[1]-(char *)&elements[0]))));
+#else
+      return operator[](playerToIndex(p));
+#endif
+    }
+    const T& operator[] (Player p) const
+    {
+#ifndef CONSERVATIVE_PLAYER_ACCESS
+      assert(1 < Capacity);
+      return *((T*)((char *)&elements[0] + 
+		    (p & ((char *)&elements[1]-(char *)&elements[0]))));
+#else
+      return operator[](playerToIndex(p));
+#endif
     }
   };
   } // namespace misc

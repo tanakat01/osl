@@ -43,7 +43,7 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
     if(UC){
       int posIndex=BoardMask::index(pos);
       pos2Index=BoardMask::index(pos2);
-      changed_effects[playerToIndex(p1.owner())].set(pos2Index);
+      changed_effects[p1.owner()].set(pos2Index);
       offset81=pos2Index-posIndex;
     }
     effects[pos2.index()].template opEqual<OP>(effect);
@@ -52,7 +52,7 @@ NumSimpleEffectTable<State>::doBlockAt(const State& state,Position pos)
       pos2+=offset0;
       if(UC){
 	pos2Index+=offset81;
-	changed_effects[playerToIndex(p1.owner())].set(pos2Index);
+	changed_effects[p1.owner()].set(pos2Index);
       }
       effects[pos2.index()].template opEqual<OP>(effect);
     }

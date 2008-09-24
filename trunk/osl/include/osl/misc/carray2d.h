@@ -2,6 +2,7 @@
  */
 #ifndef _CARRAY2D_H
 #define _CARRAY2D_H
+#include "osl/player.h"
 #include <algorithm>
 #include <cstddef>
 #include <cassert>
@@ -21,6 +22,10 @@ namespace osl
     {
       assert(j < Capacity2);
       return a[j];
+    }
+    T& operator[] (Player p) const
+    {
+      return operator[](playerToIndex(p));
     }
   };
 
@@ -75,6 +80,15 @@ namespace osl
     static size_t capacity2() { return Capacity2; }
     static size_t size1() { return Capacity1; }
     static size_t size2() { return Capacity2; }
+
+    const proxy_t operator[] (Player p) const
+    {
+      return operator[](playerToIndex(p));
+    }
+    const const_proxy_t operator[] (Player p)
+    {
+      return operator[](playerToIndex(p));
+    }
   };
   } // namespace osl
   using misc::CArray2d;

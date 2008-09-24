@@ -18,11 +18,11 @@ namespace osl
       void inc(Player moving)
       {
 	assert(playerToIndex(moving) >= 0);
-	++counter[playerToIndex(moving)];
+	++counter[moving];
       }
       void dec(Player moving)
       {
-	--counter[playerToIndex(moving)];
+	--counter[moving];
 	assert(playerToIndex(moving) >= 0);
       }
       bool loopByBothPass() const

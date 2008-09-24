@@ -54,7 +54,7 @@ namespace osl
 	    const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
 	    if(UC){
 	      int posIndex=BoardMask::index(pos);
-	      changed_effects[playerToIndex(P)].set(posIndex+BoardMask::getIndexOffset<Dir,P>());
+	      changed_effects[P].set(posIndex+BoardMask::getIndexOffset<Dir,P>());
 	    }
 	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	  }
@@ -88,7 +88,7 @@ namespace osl
 		pos=pos+offset;
 		if(UC){
 		  posIndex=posIndex+BoardMask::getIndexOffset<Dir,BLACK>();
-		  changed_effects[playerToIndex(P)].set(posIndex);
+		  changed_effects[P].set(posIndex);
 		}
 		effects[pos.index()].template opEqual<OP>(effect);
 		// effect内にemptyを含むようにしたら短くなる
@@ -162,7 +162,7 @@ namespace osl
        *
        */
       const BoardMask changedEffects(Player pl) const{
-	return changed_effects[playerToIndex(pl)];
+	return changed_effects[pl];
       }
       const NumBitmapEffect changedPieces() const {
 	return changed_effect_pieces;
@@ -218,11 +218,11 @@ namespace osl
       friend class apply_move::ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect>;
       friend class apply_move::ApplyDoUndoDropMove<WHITE,NumSimpleEffect>;
       PieceMask& getOnBoardMask(Player p) {
-	return onBoardMask[playerToIndex(p)];
+	return onBoardMask[p];
       }
     public:
       const PieceMask& getOnBoardMask(Player p) const {
-	return onBoardMask[playerToIndex(p)];
+	return onBoardMask[p];
       }
       bool isOnBoardNum(int num) const
       {

@@ -116,11 +116,11 @@ namespace osl
       }
     protected:
       PieceMask& standMask(Player p) {
-	return stand_mask[playerToIndex(p)];
+	return stand_mask[p];
       }
     public:
       const PieceMask& standMask(Player p) const {
-	return stand_mask[playerToIndex(p)];
+	return stand_mask[p];
       }
       const PieceMask& usedMask() const {return used_mask;}
       bool isOffBoard(int num) const{

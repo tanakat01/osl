@@ -30,7 +30,7 @@ namespace osl
       
       ComputerPlayer *player(Player turn) const
       {
-	return players[playerToIndex(turn)];
+	return players[turn];
       }
     public:
       struct EndGame {};
@@ -49,7 +49,7 @@ namespace osl
       void setComputerPlayer(Player turn, bool is_computer);
       bool isComputer(Player turn) const 
       {
-	return computers[playerToIndex(turn)] && player(turn); 
+	return computers[turn] && player(turn); 
       }
 
       /**

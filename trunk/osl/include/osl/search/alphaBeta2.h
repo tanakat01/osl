@@ -46,19 +46,11 @@ namespace osl
 	alpha(P) = a;
 	beta(P) = b;
       }
-      int& alpha(Player P) { 
-	return values[playerToIndex(P)]; 
-      }
-      int& beta(Player P) { 
-	return values[playerToIndex(alt(P))]; 
-      }
+      int& alpha(Player P) { return values[P]; }
+      int& beta(Player P) { return values[alt(P)]; }
 
-      int alpha(Player P) const { 
-	return values[playerToIndex(P)]; 
-      }
-      int beta(Player P) const { 
-	return values[playerToIndex(alt(P))]; 
-      }
+      int alpha(Player P) const { return values[P]; }
+      int beta(Player P) const { return values[alt(P)]; }
       bool isConsistent() const { 
 	return eval::notLessThan(BLACK, beta(BLACK), alpha(BLACK));
       }

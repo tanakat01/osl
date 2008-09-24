@@ -59,9 +59,9 @@ namespace osl
     {
       assert(first_move >= 0);
       const int duration = (order() - first_move) / 2;
-      if (continuous_check[playerToIndex(BLACK)].back() >= duration)
+      if (continuous_check[BLACK].back() >= duration)
 	return Sennichite::BLACK_LOSE();
-      if (continuous_check[playerToIndex(WHITE)].back() >= duration)
+      if (continuous_check[WHITE].back() >= duration)
 	return Sennichite::WHITE_LOSE();
       return Sennichite::DRAW();
     }    
@@ -92,8 +92,8 @@ namespace osl
      */
     int getFirstMove(const HashKey& key) const;
     int checkCount(Player attack) const { 
-      assert(! continuous_check[playerToIndex(attack)].empty());
-      return continuous_check[playerToIndex(attack)].back(); 
+      assert(! continuous_check[attack].empty());
+      return continuous_check[attack].back(); 
     }
     const HashKeyStack& history() const { return hash_history; }
     bool isConsistent() const;

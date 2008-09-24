@@ -220,7 +220,7 @@ namespace osl
       }
 
       const PieceMask pins(Player player) const { 
-	return pin_mask[playerToIndex(player)]; 
+	return pin_mask[player]; 
       }
       // for debug
       int minorPieceValue() const { 

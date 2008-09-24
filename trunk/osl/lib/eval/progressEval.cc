@@ -80,10 +80,10 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   progress_independent_bonus += calculateAttackRooks(state);
   progress_independent_bonus += calculateSilverPenalty(state);
   progress_independent_bonus += calculateGoldPenalty(state);
-  attack_bonus[playerToIndex(BLACK)] = calculateAttackBonusEach<WHITE>(state);
-  attack_bonus[playerToIndex(WHITE)] = calculateAttackBonusEach<BLACK>(state);
-  progress_dependent_bonus  = attackBonusScale(attack_bonus[playerToIndex(BLACK)], WHITE);
-  progress_dependent_bonus += attackBonusScale(attack_bonus[playerToIndex(WHITE)], BLACK);
+  attack_bonus[BLACK] = calculateAttackBonusEach<WHITE>(state);
+  attack_bonus[WHITE] = calculateAttackBonusEach<BLACK>(state);
+  progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
+  progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
@@ -305,13 +305,13 @@ ProgressEvalGeneral<Opening>::update(
     mask.set(last_move.from()); mask.set(last_move.to());
     if ((capture_or_drop && new_state.getTurn() == BLACK)
 	|| mask.anyInRange(Board_Mask_Table3x3.mask(kb)))
-      attack_bonus[playerToIndex(BLACK)] = calculateAttackBonusEach<WHITE>(new_state);
+      attack_bonus[BLACK] = calculateAttackBonusEach<WHITE>(new_state);
     if ((capture_or_drop && new_state.getTurn() == WHITE)
 	|| mask.anyInRange(Board_Mask_Table3x3.mask(kw)))
-      attack_bonus[playerToIndex(WHITE)] = calculateAttackBonusEach<BLACK>(new_state);
+      attack_bonus[WHITE] = calculateAttackBonusEach<BLACK>(new_state);
   }
-  progress_dependent_bonus  = attackBonusScale(attack_bonus[playerToIndex(BLACK)], WHITE);
-  progress_dependent_bonus += attackBonusScale(attack_bonus[playerToIndex(WHITE)], BLACK);
+  progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
+  progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
@@ -331,7 +331,7 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
   const Piece black_king = state.getKingPiece<BLACK>();
   const Piece white_king = state.getKingPiece<WHITE>();
   osl::container::PieceMask white_mask =
-    pin_mask[playerToIndex(WHITE)] =
+    pin_mask[WHITE] =
     osl::effect_util::Pin::make(state, WHITE);
   while (white_mask.any())
   {
@@ -342,7 +342,7 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
   }
 
   osl::container::PieceMask black_mask =
-    pin_mask[playerToIndex(BLACK)] = 
+    pin_mask[BLACK] = 
     osl::effect_util::Pin::make(state, BLACK);
   while (black_mask.any())
   {
