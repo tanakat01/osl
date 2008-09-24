@@ -57,10 +57,10 @@ namespace record
     return version;
   }
   void Record::setPlayer(Player player,const std::string& str){
-    playerNames[playerToIndex(player)]=str;
+    playerNames[player]=str;
   }
   const std::string& Record::getPlayer(Player player) const{
-    return playerNames[playerToIndex(player)];
+    return playerNames[player];
   }
   void Record::setInitialState(const SimpleState& state){
     initialState=state;

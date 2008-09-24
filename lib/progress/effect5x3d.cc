@@ -36,9 +36,9 @@ Effect5x3d::update(const NumEffectState& new_state, Move last_move)
   BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
 
   if (mb.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
-    progresses[playerToIndex(BLACK)]=makeProgress(BLACK,new_state,new_state.getKingPosition<BLACK>());
+    progresses[BLACK]=makeProgress(BLACK,new_state,new_state.getKingPosition<BLACK>());
   if (mw.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
-    progresses[playerToIndex(WHITE)]=makeProgress(WHITE,new_state,new_state.getKingPosition<WHITE>());
+    progresses[WHITE]=makeProgress(WHITE,new_state,new_state.getKingPosition<WHITE>());
 }
 
 /* ------------------------------------------------------------------------- */

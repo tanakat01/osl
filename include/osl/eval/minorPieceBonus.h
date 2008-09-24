@@ -29,10 +29,10 @@ namespace osl
     private:
       int pawnBonus(Progress16 progress16) const
       {
-	const int black_pawn = pawn_on_stand[playerToIndex(BLACK)];
-	const int white_pawn = pawn_on_stand[playerToIndex(WHITE)];
-	const int black_pawn_total = pawns[playerToIndex(BLACK)];
-	const int white_pawn_total =  pawns[playerToIndex(WHITE)];
+	const int black_pawn = pawn_on_stand[BLACK];
+	const int white_pawn = pawn_on_stand[WHITE];
+	const int black_pawn_total = pawns[BLACK];
+	const int white_pawn_total =  pawns[WHITE];
 	int result = 0;
 	if (black_pawn > 1)
 	{
@@ -66,8 +66,8 @@ namespace osl
       }
       int lanceBonus(Progress16 progress16) const
       {
-	const int black_lance = lance_on_stand[playerToIndex(BLACK)];
-	const int white_lance = lance_on_stand[playerToIndex(WHITE)];
+	const int black_lance = lance_on_stand[BLACK];
+	const int white_lance = lance_on_stand[WHITE];
 	int result = 0;
 	if (black_lance > 1)
 	{
@@ -89,8 +89,8 @@ namespace osl
       }
       int knightBonus(Progress16 progress16) const
       {
-	const int black_knight = knight_on_stand[playerToIndex(BLACK)];
-	const int white_knight = knight_on_stand[playerToIndex(WHITE)];
+	const int black_knight = knight_on_stand[BLACK];
+	const int white_knight = knight_on_stand[WHITE];
 	int result = 0;
 	if (black_knight > 1)
 	{
@@ -112,8 +112,8 @@ namespace osl
       }
       int goldBonus(Progress16 black, Progress16 white) const
       {
-	const int black_gold = golds[playerToIndex(BLACK)];
-	const int white_gold = golds[playerToIndex(WHITE)];
+	const int black_gold = golds[BLACK];
+	const int white_gold = golds[WHITE];
 	if (black_gold >= 3)
 	{
 	  return white.value() * PtypeEvalTraits<GOLD>::val
@@ -131,31 +131,31 @@ namespace osl
     public:
       MinorPieceBonus(const SimpleState& state) 
       {
-	pawn_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, PAWN);
-	pawn_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, PAWN);
-	lance_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, LANCE);
-	lance_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, LANCE);
-	knight_on_stand[playerToIndex(BLACK)] = state.countPiecesOnStand(BLACK, KNIGHT);
-	knight_on_stand[playerToIndex(WHITE)] = state.countPiecesOnStand(WHITE, KNIGHT);
-	pawns[playerToIndex(BLACK)] = 0;
-	pawns[playerToIndex(WHITE)] = 0;
-	golds[playerToIndex(BLACK)] = 0;
-	golds[playerToIndex(WHITE)] = 0;
+	pawn_on_stand[BLACK] = state.countPiecesOnStand(BLACK, PAWN);
+	pawn_on_stand[WHITE] = state.countPiecesOnStand(WHITE, PAWN);
+	lance_on_stand[BLACK] = state.countPiecesOnStand(BLACK, LANCE);
+	lance_on_stand[WHITE] = state.countPiecesOnStand(WHITE, LANCE);
+	knight_on_stand[BLACK] = state.countPiecesOnStand(BLACK, KNIGHT);
+	knight_on_stand[WHITE] = state.countPiecesOnStand(WHITE, KNIGHT);
+	pawns[BLACK] = 0;
+	pawns[WHITE] = 0;
+	golds[BLACK] = 0;
+	golds[WHITE] = 0;
 	for (int i = PtypeTraits<PAWN>::indexMin;
 	     i < PtypeTraits<PAWN>::indexLimit; i++)
 	{
 	  const Piece pawn = state.getPieceOf(i);
 	  if (pawn.owner() == BLACK)
-	    pawns[playerToIndex(BLACK)]++;
+	    pawns[BLACK]++;
 	  else
-	    pawns[playerToIndex(WHITE)]++;
+	    pawns[WHITE]++;
 	}
 
 	for (int i = PtypeTraits<GOLD>::indexMin;
 	     i < PtypeTraits<GOLD>::indexLimit; i++)
 	{
 	  const Piece gold = state.getPieceOf(i);
-	  golds[playerToIndex(gold.owner())]++;
+	  golds[gold.owner()]++;
 	}
       }
 
@@ -173,15 +173,15 @@ namespace osl
 	const Ptype ptype = last_move.ptype();
 	if (last_move.isDrop()) {
 	  if (ptype == PAWN) {
-	    pawn_on_stand[playerToIndex(player)]--;
-	    assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	    assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	    pawn_on_stand[player]--;
+	    assert(pawn_on_stand[BLACK] >= 0);
+	    assert(pawn_on_stand[WHITE] >= 0);
 	  }
 	  if (ptype == LANCE) {
-	    lance_on_stand[playerToIndex(player)]--;
+	    lance_on_stand[player]--;
 	  }
 	  if (ptype == KNIGHT) {
-	    knight_on_stand[playerToIndex(player)]--;
+	    knight_on_stand[player]--;
 	  }
 	  return;
 	}
@@ -189,23 +189,23 @@ namespace osl
 	if (captured != PTYPE_EMPTY) {
 	  switch (unpromote(captured)) {
 	  case PAWN:
-	    pawn_on_stand[playerToIndex(player)]++;
-	    pawns[playerToIndex(player)]++;
-	    pawns[playerToIndex(alt(player))]--;
-	    assert(pawns[playerToIndex(BLACK)] + pawns[playerToIndex(WHITE)] == 18);
-	    assert(pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	    assert(pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	    pawn_on_stand[player]++;
+	    pawns[player]++;
+	    pawns[alt(player)]--;
+	    assert(pawns[BLACK] + pawns[WHITE] == 18);
+	    assert(pawn_on_stand[BLACK] >= 0);
+	    assert(pawn_on_stand[WHITE] >= 0);
 	    break;
 	  case LANCE:
-	    lance_on_stand[playerToIndex(player)]++;
+	    lance_on_stand[player]++;
 	    break;
 	  case KNIGHT:
-	    knight_on_stand[playerToIndex(player)]++;
+	    knight_on_stand[player]++;
 	    break;
 	  case GOLD:
-	    golds[playerToIndex(player)]++;
-	    golds[playerToIndex(alt(player))]--;
-	    assert(golds[playerToIndex(BLACK)] + golds[playerToIndex(WHITE)] == 4);
+	    golds[player]++;
+	    golds[alt(player)]--;
+	    assert(golds[BLACK] + golds[WHITE] == 4);
 	    break;
 	  default:
 	    ;
@@ -221,38 +221,38 @@ namespace osl
 	if (move.isDrop()){
 	  const Ptype ptype = move.ptype();
 	  if (ptype == PAWN) {
-	    new_eval.pawn_on_stand[playerToIndex(state.getTurn())]--;
-	    assert(new_eval.pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	    assert(new_eval.pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	    new_eval.pawn_on_stand[state.getTurn()]--;
+	    assert(new_eval.pawn_on_stand[BLACK] >= 0);
+	    assert(new_eval.pawn_on_stand[WHITE] >= 0);
 	  }
 	  else if (ptype == LANCE) {
-	    new_eval.lance_on_stand[playerToIndex(state.getTurn())]--;
+	    new_eval.lance_on_stand[state.getTurn()]--;
 	  }
 	  else if (ptype == KNIGHT) {
-	    new_eval.knight_on_stand[playerToIndex(state.getTurn())]--;
+	    new_eval.knight_on_stand[state.getTurn()]--;
 	  }
 	  return new_eval.value(progress16, black, white);
 	}
 	Ptype ptype = move.capturePtype();
 	if (ptype != PTYPE_EMPTY) {
 	  if (unpromote(ptype) == PAWN) {
-	    new_eval.pawn_on_stand[playerToIndex(state.getTurn())]++;
-	    new_eval.pawns[playerToIndex(state.getTurn())]++;
-	    new_eval.pawns[playerToIndex(alt(state.getTurn()))]--;
-	    assert(new_eval.pawns[playerToIndex(BLACK)] + new_eval.pawns[playerToIndex(WHITE)] == 18);
-	    assert(new_eval.pawn_on_stand[playerToIndex(BLACK)] >= 0);
-	    assert(new_eval.pawn_on_stand[playerToIndex(WHITE)] >= 0);
+	    new_eval.pawn_on_stand[state.getTurn()]++;
+	    new_eval.pawns[state.getTurn()]++;
+	    new_eval.pawns[alt(state.getTurn())]--;
+	    assert(new_eval.pawns[BLACK] + new_eval.pawns[WHITE] == 18);
+	    assert(new_eval.pawn_on_stand[BLACK] >= 0);
+	    assert(new_eval.pawn_on_stand[WHITE] >= 0);
 	  }
 	  else if (unpromote(ptype) == LANCE) {
-	    new_eval.lance_on_stand[playerToIndex(state.getTurn())]++;
+	    new_eval.lance_on_stand[state.getTurn()]++;
 	  }
 	  else if (unpromote(ptype) == KNIGHT) {
-	    new_eval.knight_on_stand[playerToIndex(state.getTurn())]++;
+	    new_eval.knight_on_stand[state.getTurn()]++;
 	  }
 	  else if (unpromote(ptype) == GOLD) {
-	    new_eval.golds[playerToIndex(state.getTurn())]++;
-	    new_eval.golds[playerToIndex(alt(state.getTurn()))]--;
-	    assert(new_eval.golds[playerToIndex(BLACK)] + new_eval.golds[playerToIndex(WHITE)] == 4);
+	    new_eval.golds[state.getTurn()]++;
+	    new_eval.golds[alt(state.getTurn())]--;
+	    assert(new_eval.golds[BLACK] + new_eval.golds[WHITE] == 4);
 	  }
 	}
 	return new_eval.value(progress16, black, white);

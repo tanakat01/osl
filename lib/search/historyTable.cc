@@ -32,12 +32,12 @@ struct osl::search::HistoryTable::Table
   }
   double& count(Move move)
   {
-    return moves[playerToIndex(move.player())][fromIndex(move)]
+    return moves[move.player()][fromIndex(move)]
       [move.to().index()];
   }
   const double& count(Move move) const 
   {
-    return moves[playerToIndex(move.player())][fromIndex(move)]
+    return moves[move.player()][fromIndex(move)]
       [move.to().index()];
   }
 };

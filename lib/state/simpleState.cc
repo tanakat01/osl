@@ -130,8 +130,8 @@ void osl::SimpleState::init() {
       setBoard(Position(x,y),Piece::EMPTY());
     }
   //  promoteMask.clearAll();
-  stand_mask[playerToIndex(BLACK)].resetAll();
-  stand_mask[playerToIndex(WHITE)].resetAll();
+  stand_mask[BLACK].resetAll();
+  stand_mask[WHITE].resetAll();
   used_mask.resetAll();
 }
   
@@ -193,7 +193,7 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
       setPieceOf(num,p);
       setBoard(pos,p);
       if (pos.isPieceStand())
-	stand_mask[playerToIndex(player)].set(num);
+	stand_mask[player].set(num);
       else{
       }
       return;
@@ -208,7 +208,7 @@ void osl::SimpleState::setPieceAll(Player player) {
   for (int num=0;num<40;num++) {
     if (!used_mask.test(num)) {
       used_mask.set(num);
-      stand_mask[playerToIndex(player)].set(num);
+      stand_mask[player].set(num);
       Player pplayer = player;
       /* 片玉しかない問題のため */
       if (num==PtypeTraits<KING>::indexMin+playerToIndex(alt(player)))

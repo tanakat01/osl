@@ -15,10 +15,10 @@ GameManager::GameManager(ComputerPlayer *black, ComputerPlayer *white,
   : state(new GameState(SimpleState(HIRATE))), logger(l),
     byoyomi(0)
 {
-  players[playerToIndex(BLACK)] = black;
-  players[playerToIndex(WHITE)] = white;
-  computers[playerToIndex(BLACK)] = false;
-  computers[playerToIndex(WHITE)] = false;
+  players[BLACK] = black;
+  players[WHITE] = white;
+  computers[BLACK] = false;
+  computers[WHITE] = false;
 }
 
 osl::game_playing::
@@ -29,9 +29,9 @@ GameManager::~GameManager()
 void osl::game_playing::
 GameManager::setComputerPlayer(Player turn, bool is_computer)
 {
-  computers[playerToIndex(turn)] = is_computer;
-  if (players[playerToIndex(turn)])
-    players[playerToIndex(turn)]->allowSpeculativeSearch(is_computer);
+  computers[turn] = is_computer;
+  if (players[turn])
+    players[turn]->allowSpeculativeSearch(is_computer);
 }
 
 void osl::game_playing::

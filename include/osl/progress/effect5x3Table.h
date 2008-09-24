@@ -109,12 +109,12 @@ namespace osl
       unsigned int getAttackEffect(Player pl,Position pos,int x,int y) const
       {
 	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
-	return attackEffect[playerToIndex(pl)][pos.index()][x*3+y];
+	return attackEffect[pl][pos.index()][x*3+y];
       }
       unsigned int getDefenseEffect(Player pl,Position pos,int x,int y) const
       {
 	assert(pos.isOnBoard() && 0<=x && x<5 && 0<= y && y<3);
-	return defenseEffect[playerToIndex(pl)][pos.index()][x*3+y];
+	return defenseEffect[pl][pos.index()][x*3+y];
       }
     };
     extern const Effect5x3Table Effect5x3_Table;

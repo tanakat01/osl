@@ -82,11 +82,11 @@ push(const HashKey& new_key, bool is_check)
   const Player last_turn = alt(new_key.turn());
   if (is_check)
   {
-    continuous_check[playerToIndex(last_turn)].push_back(checkCount(last_turn)+1);
+    continuous_check[last_turn].push_back(checkCount(last_turn)+1);
   }
   else
   {
-    continuous_check[playerToIndex(last_turn)].push_back(0);
+    continuous_check[last_turn].push_back(0);
   }
 
   const Table::iterator p=table->find(new_key);
@@ -141,8 +141,8 @@ pop()
   hash_history.pop();
   
   const Player last_turn = alt(last_key.turn());
-  assert(! continuous_check[playerToIndex(last_turn)].empty());
-  continuous_check[playerToIndex(last_turn)].pop_back();
+  assert(! continuous_check[last_turn].empty());
+  continuous_check[last_turn].pop_back();
 
   const Table::iterator p=table->find(last_key);
   assert(p != table->end());
@@ -247,8 +247,8 @@ isConsistent() const
     history.pop();
   
     const Player last_turn = alt(last_key.turn());
-    assert(! continuous_check[playerToIndex(last_turn)].empty());
-    continuous_check[playerToIndex(last_turn)].pop_back();
+    assert(! continuous_check[last_turn].empty());
+    continuous_check[last_turn].pop_back();
 
     const Table::iterator p=table.find(last_key);
     if (p == table.end())

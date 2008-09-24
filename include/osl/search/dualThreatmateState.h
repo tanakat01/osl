@@ -15,7 +15,7 @@ namespace osl
       CArray<ThreatmateState,2> king_status;
       ThreatmateState& wstatus(Player king)
       {
-	return king_status[playerToIndex(king)];
+	return king_status[king];
       }
     public:
       explicit DualThreatmateState(ThreatmateState::Status b=ThreatmateState::UNKNOWN,
@@ -26,7 +26,7 @@ namespace osl
       }
       const ThreatmateState& status(Player king) const
       {
-	return king_status[playerToIndex(king)];
+	return king_status[king];
       }
       void setThreatmate(Player king, Move m) { 
 	wstatus(king).setThreatmate(m);

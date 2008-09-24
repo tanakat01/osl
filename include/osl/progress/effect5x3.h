@@ -72,7 +72,7 @@ namespace osl
     public:
       explicit Effect5x3(const NumEffectState& state);
       void changeTurn() {}
-      int progress(Player p) const { return progresses[playerToIndex(p)]; }
+      int progress(Player p) const { return progresses[p]; }
       const Progress16 progress16() const
       {
 	return progress16(progresses[0] + progresses[1]);
@@ -96,21 +96,21 @@ namespace osl
 				       Position king, Position center);
       const Progress16 progress16bonus(Player p) const
       {
-	return progress16each(progress_bonuses[playerToIndex(p)] +
-			      stand_progresses[playerToIndex(p)]);
+	return progress16each(progress_bonuses[p] +
+			      stand_progresses[p]);
       }
       void update(const NumEffectState& new_state, Move last_move);
       Effect5x3WithBonus expect(const NumEffectState& state, Move move) const;
       // Public for testing
       int countEffectPieces(const NumEffectState &state, Player attack) const;
       // p is defense player
-      const PieceMask effect5x3Mask(Player p) const { return effect_mask[playerToIndex(p)]; }
+      const PieceMask effect5x3Mask(Player p) const { return effect_mask[p]; }
     private:
       void updateProgressBonuses(const NumEffectState& state, bool black=true, bool white=true);
       static int attackEffect3(const NumEffectState& state, Player attack, Position target);
       template <Player Defense>
       static PieceMask makeEffectMask(const NumEffectState& state);
-      void updateStand(Player pl, Move m) { Effect5x3::updateStand(stand_progresses[playerToIndex(pl)], m); }
+      void updateStand(Player pl, Move m) { Effect5x3::updateStand(stand_progresses[pl], m); }
 
       CArray<int,2> progress_bonuses;
       CArray<PieceMask, 2> effect_mask;

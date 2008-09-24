@@ -33,7 +33,7 @@ void osl::PawnMaskState::initPawnMask(){
 	std::cerr << std::endl << *this << p << std::endl;
 	throw CsaIOError("2FU!");
       }
-      pawnMask[playerToIndex(player)].set(pos);
+      pawnMask[player].set(pos);
     }
   }
 }
@@ -77,7 +77,7 @@ void osl::PawnMaskState::setPiece(Player player,Position pos,Ptype ptype){
 	standMask(player).set(num);
       else{
 	if (ptype==PAWN)
-	  pawnMask[playerToIndex(player)].set(pos);
+	  pawnMask[player].set(pos);
 
       }
       return;
@@ -114,7 +114,7 @@ bool osl::PawnMaskState::isConsistent(bool showError) const
       if (isOnBoard(num)){
 	Piece p=getPieceOf(num);
 	if (!p.isPromotedNotKingGold()){
-	  pawnMask1[playerToIndex(p.owner())].set(p.position());
+	  pawnMask1[p.owner()].set(p.position());
 	}
       }
     }
