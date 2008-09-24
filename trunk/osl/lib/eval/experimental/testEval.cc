@@ -172,10 +172,13 @@ TestEval::TestEval(const NumEffectState &state)
   lance_mobility = LanceMobilityOpening::eval(state);
   recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
 
+  knight_advance[0] = KnightAdvanceOpening::eval(state);
+  knight_advance[1] = KnightAdvanceEnding::eval(state);
+  
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
     GoldRetreatOpening::eval(state) + SilverRetreatOpening::eval(state) +
-    KnightAdvanceOpening::eval(state) + AllMajorOpening::eval(black_major_count) +
+    knight_advance[0] + AllMajorOpening::eval(black_major_count) +
     KingXBlockedOpening::eval(state) + RookPawnOpening::eval(state) +
     PinOpening::eval(state,
 		     pin_mask[playerToIndex(BLACK)],
@@ -212,7 +215,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
-    KnightAdvanceEnding::eval(state) + AllMajorEnding::eval(black_major_count) +
+    knight_advance[1] + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(state) + RookPawnEnding::eval(state) +
     AllGoldEnding::eval(black_gold_count);
 
@@ -308,12 +311,17 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     bishop_mobility = BishopMobilityOpening::eval(new_state);
   if (new_state.longEffectChanged<LANCE>())
     lance_mobility = LanceMobilityOpening::eval(new_state);
+
+  if (new_state.shortEffectChanged<KNIGHT>()) {
+    knight_advance[0] = KnightAdvanceOpening::eval(new_state);
+    knight_advance[1] = KnightAdvanceEnding::eval(new_state);
+  }
   
   recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
     GoldRetreatOpening::eval(new_state) + SilverRetreatOpening::eval(new_state) +
-    KnightAdvanceOpening::eval(new_state) + AllMajorOpening::eval(black_major_count) +
+    knight_advance[0] + AllMajorOpening::eval(black_major_count) +
     KingXBlockedOpening::eval(new_state) + RookPawnOpening::eval(new_state) +
     PinOpening::eval(new_state,
 		     pin_mask[playerToIndex(BLACK)],
@@ -364,7 +372,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(new_state, black_pawn_count) +
     GoldRetreatEnding::eval(new_state) + SilverRetreatEnding::eval(new_state) +
-    KnightAdvanceEnding::eval(new_state) + AllMajorEnding::eval(black_major_count) +
+    knight_advance[1] + AllMajorEnding::eval(black_major_count) +
     KingXBlockedEnding::eval(new_state) + RookPawnEnding::eval(new_state) +
     AllGoldEnding::eval(black_gold_count);
   {

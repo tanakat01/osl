@@ -6,7 +6,6 @@
 #include "osl/container/boardMask.h"
 #include "osl/apply_move/doUndoMoveLockForward.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
-#include "osl/ptype.h"
 #include "osl/piece.h"
 
 #include <boost/static_assert.hpp>
@@ -26,38 +25,6 @@ namespace osl
     template<class State>
     std::ostream& operator<<(std::ostream&, const NumSimpleEffectTable<State>&);
 
-    struct NumSimpleEffectUtil
-    {
-      static const mask_t longEffectMask() {
-#if OSL_WORDSIZE == 64
-	return mask_t::makeDirect(0xff0000000000uLL);
-#elif OSL_WORDSIZE == 32
-	return mask_t::makeDirect(0xff00u);
-#endif  
-      }
-#if OSL_WORDSIZE == 64
-      static const int longToNumOffset=-8;
-#elif OSL_WORDSIZE == 32
-      static const int longToNumOffset=32-8;
-#endif
-      static const mask_t makeLongMask(int num)
-      {
-	return mask_t::makeDirect(0x101) << PieceMask::numToOffset(num);
-      }
-      template<Player P>
-      static NumBitmapEffect makeLongEffect(int num){
-	assert(32<=num && num<=39);
-	NumBitmapEffect effect=NumBitmapEffect::playerEffect<P>();
-	effect.orMask(1,makeLongMask(num));
-	return effect;
-      }
-      static NumBitmapEffect makeLongEffect(Player pl,int num){
-	assert(32<=num && num<=39);
-	NumBitmapEffect effect=NumBitmapEffect::playerEffect(pl);
-	effect.orMask(1,makeLongMask(num));
-	return effect;
-      }
-    };
     /**
      * 局面全体の利きデータ.
      */
@@ -114,7 +81,7 @@ namespace osl
 	    }
 	    const Offset offset=DirectionPlayerTraits<Dir,BLACK>::offset();
 	    assert(!offset.zero());
-	    NumBitmapEffect effect=NumSimpleEffectUtil::makeLongEffect<P>(num);
+	    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect<P>(num);
 
 	    for (;;)
 	      {
@@ -303,9 +270,11 @@ namespace osl
       }
       template <Ptype PTYPE> bool longEffectChanged() const 
       {
-	return (changedPieces().getMask(1)
-		& effect::NumSimpleEffectUtil::longEffectMask()
-		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask << 8)).any();
+	return changedPieces().template hasLong<PTYPE>();
+      }
+      template <Ptype PTYPE> bool shortEffectChanged() const 
+      {
+	return changedPieces().template hasShort<PTYPE>();
       }
       bool isConsistent(bool showError) const;
       // move methods
@@ -332,10 +301,10 @@ namespace osl
 		     : mask_t::makeDirect(0)));
 	mask1 <<= 8;
 	// 短い利きを排除
-	mask1&=getEffect(to).getMask(1)& NumSimpleEffectUtil::longEffectMask();
+	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	while (mask1.any())
 	  {
-	    int num=mask1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+	    int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	    Position from = getPieceOf(num).position();
 	    Direction dir=Board_Table.getLongDirection<BLACK>(Offset32(to,from));
 	    if (dir==DirectionPlayerTraits<Dir,P>::directionByBlack)
@@ -354,7 +323,7 @@ namespace osl
 	mask1 &= mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
 	mask1 <<= 8;
 	// 短い利きを排除
-	mask1&=getEffect(to).getMask(1)& NumSimpleEffectUtil::longEffectMask();
+	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	return mask1.any();
       }
       /** 

@@ -2,6 +2,7 @@
 #define _NUM_BITMAP_EFFECT_H
 
 #include "osl/player.h"
+#include "osl/ptypeTraits.h"
 #include "osl/container/pieceMask.h"
 #include "osl/misc/loki.h"
 
@@ -118,6 +119,49 @@ namespace osl
       template<Op OP>
       NumBitmapEffect& opEqual(NumBitmapEffect const& rhs){
 	return opEqual(rhs,misc::Int2Type<OP>());
+      }
+
+      static const mask_t longEffectMask() {
+#if OSL_WORDSIZE == 64
+	return mask_t::makeDirect(0xff0000000000uLL);
+#elif OSL_WORDSIZE == 32
+	return mask_t::makeDirect(0xff00u);
+#endif  
+      }
+#if OSL_WORDSIZE == 64
+      static const int longToNumOffset=-8;
+#elif OSL_WORDSIZE == 32
+      static const int longToNumOffset=32-8;
+#endif
+      static const mask_t makeLongMask(int num)
+      {
+	return mask_t::makeDirect(0x101) << PieceMask::numToOffset(num);
+      }
+      template<Player P>
+      static NumBitmapEffect makeLongEffect(int num){
+	assert(32<=num && num<=39);
+	NumBitmapEffect effect=NumBitmapEffect::playerEffect<P>();
+	effect.orMask(1,makeLongMask(num));
+	return effect;
+      }
+      static NumBitmapEffect makeLongEffect(Player pl,int num){
+	assert(32<=num && num<=39);
+	NumBitmapEffect effect=NumBitmapEffect::playerEffect(pl);
+	effect.orMask(1,makeLongMask(num));
+	return effect;
+      }
+
+      // utility methods
+      template <Ptype PTYPE> bool hasLong() const 
+      {
+	return (getMask(1)
+		& longEffectMask()
+		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask << 8)).any();
+      }
+      template <Ptype PTYPE> bool hasShort() const 
+      {
+	return (getMask(PtypeFuns<PTYPE>::indexNum)
+		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask)).any();
       }
     };
   } // namespace effect

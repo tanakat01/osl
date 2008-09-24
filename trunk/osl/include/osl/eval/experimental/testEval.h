@@ -56,6 +56,7 @@ namespace osl
 	  white_attack_effect, white_attack_piece;
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
+	CArray<int,2> knight_advance; // opening, ending
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{

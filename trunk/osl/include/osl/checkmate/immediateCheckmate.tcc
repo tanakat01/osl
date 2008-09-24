@@ -17,7 +17,6 @@ namespace osl
 {
   namespace checkmate
   {
-    using osl::effect::NumSimpleEffectUtil;
     namespace detail {
       using osl::misc::BitOp;
       template<Player P>
@@ -29,7 +28,7 @@ namespace osl
 	if((mask&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8)).none()){
 	  mask&=mask_t::makeDirect(PtypeFuns<ROOK>::indexMask<<8);
 	  while(mask.any()){
-	    int num=mask.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+	    int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	    Position from=state.getPieceOf(num).position();
 	    assert(from.isOnBoard());
 	    if(Board_Table.getLongDirection<P>(from,pos)==LONG_U)
@@ -64,7 +63,7 @@ namespace osl
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
 	mask&=mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask<<8);
 	while(mask.any()){
-	  int num=mask.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+	  int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	  Position from=state.getPieceOf(num).position();
 	  assert(from.isOnBoard());
 	  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(from,to));
@@ -160,7 +159,7 @@ namespace osl
 	  Position drop=target-Board_Table.getOffset<P>(d);
 	  if(blockingMask!=0){
 	    NumBitmapEffect effect=state.getEffect(drop);
-	    mask_t longEffect=effect.getMask(1)&NumSimpleEffectUtil::longEffectMask();
+	    mask_t longEffect=effect.getMask(1)&NumBitmapEffect::longEffectMask();
 	    longEffect&=(state.getOnBoardMask(P).getMask(1)<<8);
 	    if(longEffect.any()){
 	      do{
@@ -172,7 +171,7 @@ namespace osl
 		mask_t longEffect1=effect1.getMask(1)&longEffect;
 		if(!longEffect1.any()) continue;
 		//
-		int num=longEffect1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+		int num=longEffect1.takeOneBit()+NumBitmapEffect::longToNumOffset;
 		if(Board_Table.isBetween(drop,state.getPieceOf(num).position(),pos))
 		  goto tryNext;
 	      }while(blockingMask!=0);
@@ -302,7 +301,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
   if(mask.any()){
     int num=p.number();
     NumBitmapEffect effect2=state.getEffect(pos);
-    mask_t longEffect2=effect2.getMask(1)&NumSimpleEffectUtil::longEffectMask();
+    mask_t longEffect2=effect2.getMask(1)&NumBitmapEffect::longEffectMask();
     longEffect2&=(state.getOnBoardMask(P).getMask(1)<<8);
     do {
       Direction d1=static_cast<Direction>(mask.takeOneBit());
@@ -314,9 +313,9 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
       if(count==0) return false;
       // blockしている利きの除去
       mask_t longEffect1=effect1.getMask(1)&longEffect2;
-      longEffect1 &= ~NumSimpleEffectUtil::makeLongMask(num);
+      longEffect1 &= ~NumBitmapEffect::makeLongMask(num);
       while(longEffect1.any()){
-	int num1=longEffect1.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+	int num1=longEffect1.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	if(Board_Table.isBetween(pos,state.getPieceOf(num1).position(),pos1))
 	  count--;
 	if(count==0) return false;
@@ -343,10 +342,10 @@ hasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
   // 相手の利きが伸びてしまって移動後も利きがついてくる可能性
   {
     NumBitmapEffect effect=state.getEffect(from);
-    mask_t longEffect=effect.getMask(1)&NumSimpleEffectUtil::longEffectMask();
+    mask_t longEffect=effect.getMask(1)&NumBitmapEffect::longEffectMask();
     longEffect&=(state.getOnBoardMask(altP).getMask(1)<<8);
     while(longEffect.any()){
-      int num=longEffect.takeOneBit()+NumSimpleEffectUtil::longToNumOffset;
+      int num=longEffect.takeOneBit()+NumBitmapEffect::longToNumOffset;
       if(Board_Table.isBetween(from,state.getPieceOf(num).position(),pos))
 	return false;
     }
