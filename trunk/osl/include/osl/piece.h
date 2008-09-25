@@ -84,14 +84,18 @@ namespace osl
     bool isOnBoardByOwner() const { return isOnBoardByOwner(Int2Type<P>()); }
     /**
      * isOnBoardByOwner の通常関数のバージョン.
-     * 速いわけではないが，便宜のため．
      */
     bool isOnBoardByOwner(Player owner) const
     {
+#if 1
       if (owner == BLACK)
 	return isOnBoardByOwner<BLACK>();
       else
 	return isOnBoardByOwner<WHITE>();
+#else
+      int v=static_cast<int>(0x7ff80000&owner);
+      return static_cast<int>((static_cast<unsigned int>(piece)&0xfff000ff)-v)>v;
+#endif
     }
 
     /* PROMOTE不可なpieceに適用不可 */
@@ -145,10 +149,18 @@ namespace osl
       return isPromoted();
     }
 
-    bool isEmpty() const;
-    bool isEdge() const;
-    bool isPiece() const;
-    Player owner() const;
+    bool isEmpty() const { return *this == EMPTY(); }
+    bool isEdge() const { return *this == EDGE(); }
+    /** !isEmpty() && !isEdge() */
+    bool isPiece() const {
+      // return (piece&0x000f0000)>=0x00020000;
+      return !isEmpty() && !isEdge();
+    }
+    Player owner() const
+    {
+      assert(isPiece());
+      return static_cast<Player>(piece>>20);
+    }
 
   private:
     /**
@@ -218,16 +230,6 @@ namespace osl
   {
     return ! (l == r);
   }
-
-  inline bool Piece::isEmpty() const { return *this == EMPTY(); }
-  inline bool Piece::isEdge() const { return *this == EDGE(); }
-  inline bool Piece::isPiece() const { return !isEmpty() && !isEdge(); }
-  inline Player Piece::owner() const
-  {
-    assert(isPiece());
-    return static_cast<Player>(piece>>20);
-  }
-
 
   std::ostream& operator<<(std::ostream& os,const Piece piece);
 }

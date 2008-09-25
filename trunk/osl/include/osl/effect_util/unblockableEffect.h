@@ -34,9 +34,7 @@ namespace osl
 	  const Position to
 	    = Board_Table.nextPosition(player, from, dir);
 	  const Piece target = state.getPieceAt(to);
-	  if (! target.isPiece())
-	    continue;
-	  if (target.owner() == player)
+	  if(!target.isOnBoardByOwner(alt(player)))
 	    continue;
 	  if (state.hasEffectBy(alt(player), to))
 	  {

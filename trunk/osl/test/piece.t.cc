@@ -2,6 +2,7 @@
 #include "osl/pieceTable.h"
 #include "osl/container/pieceMask.h"
 #include "osl/misc/slowBsf.h"
+#include "osl/state/simpleState.h"
 
 #include <iomanip>
 #include <iostream>
@@ -17,6 +18,7 @@ class PieceTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testAddPosition);
   CPPUNIT_TEST(testIsEmpty);
   CPPUNIT_TEST(testIsEdge);
+  CPPUNIT_TEST(testIsPiece);
   CPPUNIT_TEST(testIsOnBoardBy);
   CPPUNIT_TEST(testPromote);
   CPPUNIT_TEST(testPieceMask);
@@ -28,6 +30,7 @@ class PieceTest : public CppUnit::TestFixture
   void testAddPosition();
   void testIsEmpty();
   void testIsEdge();
+  void testIsPiece();
   void testIsOnBoardBy();
   void testPromote();
   void testPieceMask();
@@ -76,6 +79,19 @@ void PieceTest::testIsEdge(){
   CPPUNIT_ASSERT(! Piece::EMPTY().isEdge());
   CPPUNIT_ASSERT(Piece::EDGE().isEdge());
 }
+void PieceTest::testIsPiece()
+{
+  SimpleState state(HIRATE);
+  for (int x=0; x<=10; ++x) {
+    for (int y=0; y<=10; ++y) {
+      const Piece p = state.getPieceAt(Position(x,y));
+      const bool is_piece = p.isPiece();
+      const bool is_piece_naive = (! p.isEdge()) && (! p.isEmpty());
+      CPPUNIT_ASSERT_EQUAL(is_piece_naive, is_piece);
+    }
+  }
+}
+
 void PieceTest::testIsOnBoardBy(){
   Piece p1=Piece(BLACK,PPAWN,0,Position(8,7));
   Piece p2=Piece(WHITE,KING,30,Position(6,4));
@@ -93,6 +109,38 @@ void PieceTest::testIsOnBoardBy(){
   CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner<WHITE>());
   CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<BLACK>());
   CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner<WHITE>());
+  CPPUNIT_ASSERT(p1.isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(!p1.isOnBoardByOwner(WHITE));
+  CPPUNIT_ASSERT(!p2.isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(p2.isOnBoardByOwner(WHITE));
+  CPPUNIT_ASSERT(!p3.isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(!p3.isOnBoardByOwner(WHITE));
+  CPPUNIT_ASSERT(!p4.isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(!p4.isOnBoardByOwner(WHITE));
+  CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(!Piece::EMPTY().isOnBoardByOwner(WHITE));
+  CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner(BLACK));
+  CPPUNIT_ASSERT(!Piece::EDGE().isOnBoardByOwner(WHITE));
+
+  SimpleState state(HIRATE);
+  for (int x=0; x<=10; ++x) {
+    for (int y=0; y<=10; ++y) {
+      const Piece p = state.getPieceAt(Position(x,y));
+      const bool is_onborad_by_owner[2] = {
+	p.isPiece() && p.owner() == BLACK,
+	p.isPiece() && p.owner() == WHITE,
+      };
+
+      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[0],
+			   p.isOnBoardByOwner(BLACK));
+      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[1],
+			   p.isOnBoardByOwner(WHITE));
+      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[0],
+			   p.isOnBoardByOwner<BLACK>());
+      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[1],
+			   p.isOnBoardByOwner<WHITE>());
+    }
+  }
 }
 void PieceTest::testPromote(){
   Piece p1=Piece(BLACK,PAWN,0,Position(8,7));

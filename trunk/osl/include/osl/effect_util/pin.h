@@ -24,15 +24,9 @@ namespace osl
       {
 	const Offset diff = Board_Table.getOffset(defense, DIR);
 	const Piece pin = state.nextPiece(target, diff);
-	if (! pin.isPiece())
-	  return;
-	if (pin.owner() != defense)
-	  return;
+	if(!pin.isOnBoardByOwner(defense)) return;
 	const Piece attack_piece = state.nextPiece(pin.position(), diff);
-	if (! attack_piece.isPiece())
-	  return;
-	if (attack_piece.owner() == defense)
-	  return;
+	if(!attack_piece.isOnBoardByOwner(alt(defense))) return;
 	if (Ptype_Table.getMoveMask(attack_piece.ptype())
 	    & DirectionTraits<DirectionTraits<DIR>::longDir>::mask)
 	  pins.set(pin.number());
