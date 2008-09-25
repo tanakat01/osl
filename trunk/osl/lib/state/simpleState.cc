@@ -191,10 +191,10 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
 	
       Piece p(player,ptype,num,pos);
       setPieceOf(num,p);
-      setBoard(pos,p);
       if (pos.isPieceStand())
 	stand_mask[player].set(num);
       else{
+	setBoard(pos,p);
       }
       return;
     }

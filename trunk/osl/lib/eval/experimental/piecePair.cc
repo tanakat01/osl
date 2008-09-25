@@ -468,8 +468,9 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
     for (size_t i=0; i<offsets.size(); ++i) {
       const Position target = from + offsets[i];
       const Piece p = state.getPieceAt(target);
-      if (! p.isPiece() || target.isPieceStand() || p.position() == to)
+      if (! p.isPiece() || p.position() == to)
 	continue;
+      assert(!target.isPieceStand());
       ret -= value(i, p, from, moved.oldPtypeO(), values);      
     }  
   }
@@ -480,8 +481,9 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
     for (size_t i=0; i<offsets.size(); ++i) {
       const Position target = to + offsets[i];
       const Piece p = state.getPieceAt(target);
-      if (! p.isPiece() || target.isPieceStand())
+      if (! p.isPiece())
 	continue;
+      assert(!target.isPieceStand());
       ret += value(i, p, to, moved.ptypeO(), values);      
     }  
     return ret;
@@ -491,8 +493,9 @@ PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_valu
   for (size_t i=0; i<offsets.size(); ++i) {
     const Position target = to + offsets[i];
     const Piece p = state.getPieceAt(target);
-    if (! p.isPiece() || target.isPieceStand())
+    if (! p.isPiece())
       continue;
+    assert(!target.isPieceStand());
     ret += value(i, p, to, moved.ptypeO(), values);      
     if (p.position() == to)
       continue;
@@ -529,8 +532,9 @@ PiecePair::evalWithUpdateCompiled(const NumEffectState& state, Move moved, int l
     for (size_t i=0; i<offsets.size(); ++i) {
       const Position target = from + offsets[i];
       const Piece p = state.getPieceAt(target);
-      if (! p.isPiece() || target.isPieceStand() || p.position() == to)
-	continue;
+      if (! p.isPiece()  || p.position() == to)
+        continue;
+      assert(!target.isPieceStand());
       ret -= valueCompiled(i, p, from, moved.oldPtypeO());      
     }  
   }
@@ -541,8 +545,9 @@ PiecePair::evalWithUpdateCompiled(const NumEffectState& state, Move moved, int l
     for (size_t i=0; i<offsets.size(); ++i) {
       const Position target = to + offsets[i];
       const Piece p = state.getPieceAt(target);
-      if (! p.isPiece() || target.isPieceStand())
+      if (! p.isPiece())
 	continue;
+      assert(!target.isPieceStand());
       ret += valueCompiled(i, p, to, moved.ptypeO());      
     }  
     return ret;
@@ -552,8 +557,9 @@ PiecePair::evalWithUpdateCompiled(const NumEffectState& state, Move moved, int l
   for (size_t i=0; i<offsets.size(); ++i) {
     const Position target = to + offsets[i];
     const Piece p = state.getPieceAt(target);
-    if (! p.isPiece() || target.isPieceStand())
+    if (! p.isPiece())
       continue;
+    assert(!target.isPieceStand());
     ret += valueCompiled(i, p, to, moved.ptypeO());      
     if (p.position() == to)
       continue;
@@ -576,8 +582,9 @@ PiecePair::pieceValueDouble(const NumEffectState& state, Piece p, const Weights&
   for (size_t i=0; i<offsets.size(); ++i) {
     const Position target = p.position() + offsets[i];
     const Piece q = state.getPieceAt(target);
-    if (! q.isPiece() || target.isPieceStand() || p == q)
+    if (! q.isPiece()|| p == q)
       continue;
+    assert(!target.isPieceStand()); 
     assert(p.isOnBoard() && q.isOnBoard());
     int v = value(i, q, p, values);
     ret += v;
