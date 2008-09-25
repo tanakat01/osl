@@ -23,12 +23,14 @@ class SimpleStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testEmulateHandPiece);
   CPPUNIT_TEST(testHasEffectFromTo);
   CPPUNIT_TEST(testRotate180);
+  CPPUNIT_TEST(testBoard0);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testEmulateCapture();
   void testEmulateHandPiece();
   void testHasEffectFromTo();
   void testRotate180();
+  void testBoard0();
 };
 
 
@@ -206,6 +208,13 @@ void SimpleStateTest::testRotate180()
 			 "-\n").getInitialState());
     CPPUNIT_ASSERT_EQUAL(state2, state.rotate180());
   }
+}
+
+void SimpleStateTest::testBoard0()
+{
+  SimpleState state(HIRATE);
+  CPPUNIT_ASSERT(state.getPieceAt(Position::STAND()).isEdge());
+  CPPUNIT_ASSERT(state.getPieceAt(Position::makeDirect(0)).isEdge());
 }
 
 // ;;; Local Variables:
