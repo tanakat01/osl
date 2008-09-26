@@ -20,21 +20,35 @@ namespace osl
       {
 	typedef CArray2d<int, PTYPE_SIZE, 17 * 9> table_t;
 	static int index(const NumEffectState &state,
-			 const PtypeO ptypeO,
+			 Player owner,
+			 const Position position,
+			 Position king)
+	{
+	  return std::abs(position.x() - king.x()) * 17 +
+	    (owner == BLACK ? (king.y() - position.y()) :
+	     (position.y() - king.y())) + 8;
+	}
+	static int index(const NumEffectState &state,
+			 Player owner,
 			 const Position position,
 			 bool same_king)
 	{
 	  const Position king = state.getKingPosition(
-	    same_king ? getOwner(ptypeO) : alt(getOwner(ptypeO)));
-	  return std::abs(position.x() - king.x()) * 17 +
-	    (getOwner(ptypeO) == BLACK ? (king.y() - position.y()) :
-	     (position.y() - king.y())) + 8;
+	    same_king ? owner : alt(owner));
+	  return index(state, owner, position, king);
+	}
+	static int index(const NumEffectState &state,
+			 PtypeO ptypeo,
+			 const Position position,
+			 bool same_king)
+	{
+	  return index(state, getOwner(ptypeo), position, same_king);
 	}
 	static int index(const NumEffectState &state,
 			 const Piece piece,
 			 bool same_king)
 	{
-	  return index(state, piece.ptypeO(), piece.position(), same_king);
+	  return index(state, piece.owner(), piece.position(), same_king);
 	}
 	enum { DIM = ((osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) *
 		      (17 * 9)) * 2};
@@ -48,6 +62,12 @@ namespace osl
 	static std::pair<int,int> eval(const NumEffectState &state, const table_t&, const table_t&,
 				       const table_t&, const table_t&);
 	static std::pair<int,int> evalWithUpdate(const NumEffectState &state, Move moved, 
+						 int last_value_o,
+						 const table_t&, const table_t&,
+						 int last_value_e,
+						 const table_t&, const table_t&);
+	template <Player P>
+	static std::pair<int,int> evalWithUpdateMain(const NumEffectState &state, Move moved, 
 						 int last_value_o,
 						 const table_t&, const table_t&,
 						 int last_value_e,

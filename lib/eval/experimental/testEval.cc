@@ -324,7 +324,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   if (new_state.longEffectChanged<LANCE>())
     lance_mobility = LanceMobilityOpening::eval(new_state);
 
-  if (new_state.shortEffectChanged<KNIGHT>()) {
+  if (new_state.anyEffectChanged<KNIGHT>()) {
     knight_advance[0] = KnightAdvanceOpening::eval(new_state);
     knight_advance[1] = KnightAdvanceEnding::eval(new_state);
   }

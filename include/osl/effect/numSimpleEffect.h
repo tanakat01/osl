@@ -272,9 +272,9 @@ namespace osl
       {
 	return changedPieces().template hasLong<PTYPE>();
       }
-      template <Ptype PTYPE> bool shortEffectChanged() const 
+      template <Ptype PTYPE> bool anyEffectChanged() const 
       {
-	return changedPieces().template hasShort<PTYPE>();
+	return changedPieces().template hasAny<PTYPE>();
       }
       bool isConsistent(bool showError) const;
       // move methods
