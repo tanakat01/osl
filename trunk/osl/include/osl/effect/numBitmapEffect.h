@@ -158,7 +158,7 @@ namespace osl
 		& longEffectMask()
 		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask << 8)).any();
       }
-      template <Ptype PTYPE> bool hasShort() const 
+      template <Ptype PTYPE> bool hasAny() const 
       {
 	return (getMask(PtypeFuns<PTYPE>::indexNum)
 		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask)).any();

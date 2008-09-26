@@ -121,16 +121,19 @@ KingPieceRelative::eval(const NumEffectState &state, const table_t& attack_o, co
 			const table_t& attack_e, const table_t& defense_e)
 {
   std::pair<int,int> value(0,0);
+  const Position kb = state.getKingPosition<BLACK>();
+  const Position kw = state.getKingPosition<WHITE>();
   for (int i = 0; i < osl::Piece::SIZE; ++i)
   {
     const osl::Piece piece = state.getPieceOf(i);
     if (!piece.isOnBoard())
       continue;
     const Ptype ptype = piece.ptype();
-    const int attack_index = index(state, piece, false);
-    const int defense_index = index(state, piece, true);
+    const Position position = piece.position();
     if (piece.owner() == BLACK)
     {
+      const int attack_index = index(state,  BLACK, position, kw);
+      const int defense_index = index(state, BLACK, position, kb);
       value.first += attack_o[ptype][attack_index];
       value.first += defense_o[ptype][defense_index];
       value.second += attack_e[ptype][attack_index];
@@ -138,6 +141,8 @@ KingPieceRelative::eval(const NumEffectState &state, const table_t& attack_o, co
     }
     else
     {
+      const int attack_index = index(state,  WHITE, position, kb);
+      const int defense_index = index(state, WHITE, position, kw);
       value.first -= attack_o[ptype][attack_index];
       value.first -= defense_o[ptype][defense_index];
       value.second -= attack_e[ptype][attack_index];
@@ -162,13 +167,30 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
   {
     return eval(state, attack_o, defense_o, attack_e, defense_e);
   }
-
+  if (moved.player() == BLACK)
+    return evalWithUpdateMain<BLACK>(state, moved, 
+				     last_o, attack_o, defense_o,
+				     last_e, attack_e, defense_e);
+  else
+    return evalWithUpdateMain<WHITE>(state, moved, 
+				     last_o, attack_o, defense_o,
+				     last_e, attack_e, defense_e);
+}
+template <osl::Player P>
+std::pair<int,int> osl::eval::experimental::
+KingPieceRelative::evalWithUpdateMain(const NumEffectState &state,
+				      Move moved, int last_o,
+				      const table_t& attack_o, const table_t& defense_o,
+				      int last_e,
+				      const table_t& attack_e, const table_t& defense_e)
+{
+  assert(P == moved.player());
+  std::pair<int,int> value(last_o, last_e);
   if (!moved.isDrop())
   {
-    const PtypeO ptypeO = moved.oldPtypeO();
-    const int attack_index = index(state, ptypeO, moved.from(), false);
-    const int defense_index = index(state,ptypeO, moved.from(), true);
-    if (moved.player() == BLACK)
+    const int attack_index = index(state, P, moved.from(), false);
+    const int defense_index = index(state,P, moved.from(), true);
+    if (P == BLACK)
     {
       value.first -= attack_o[moved.oldPtype()][attack_index];
       value.first -= defense_o[moved.oldPtype()][defense_index];
@@ -184,9 +206,9 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
     }
   }
   {
-    const int attack_index = index(state, moved.ptypeO(), moved.to(), false);
-    const int defense_index = index(state, moved.ptypeO(), moved.to(), true);
-    if (moved.player() == BLACK)
+    const int attack_index = index(state,  P, moved.to(), false);
+    const int defense_index = index(state, P, moved.to(), true);
+    if (P == BLACK)
     {
       value.first += attack_o[moved.ptype()][attack_index];
       value.first += defense_o[moved.ptype()][defense_index];
@@ -204,10 +226,9 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
   const Ptype captured = moved.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
-    const PtypeO ptypeO = moved.capturePtypeO();
-    const int attack_index = index(state, ptypeO, moved.to(), false);
-    const int defense_index = index(state,ptypeO, moved.to(), true);
-    if (moved.player() == BLACK)
+    const int attack_index = index(state, alt(P), moved.to(), false);
+    const int defense_index = index(state,alt(P), moved.to(), true);
+    if (P == BLACK)
     {
       value.first += attack_o[captured][attack_index];
       value.first += defense_o[captured][defense_index];
