@@ -9,7 +9,7 @@
 namespace osl
 {
   class Piece;
-  bool operator==(Piece l, Piece r);
+  inline bool operator==(Piece l, Piece r);
   /**
    * 駒.
    * 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる 
