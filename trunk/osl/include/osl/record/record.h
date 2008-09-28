@@ -34,7 +34,7 @@ namespace osl
       JISHOGI,
       TSUMI,
       FUZUMI,
-      ERROR,
+      ND_ERROR, // ERROR conflicts with ERROR macro on windows
       KACHI,
       HIKIWAKE,
     };

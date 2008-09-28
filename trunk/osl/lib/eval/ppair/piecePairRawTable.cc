@@ -4,6 +4,8 @@
 #include "osl/eval/ppair/piecePairEval.tcc"
 #include "osl/stl/vector.h"
 #include "osl/oslConfig.h"
+#include <boost/filesystem.hpp>
+#include <boost/filesystem/fstream.hpp>
 #include <boost/static_assert.hpp>
 #include <algorithm>
 #include <fstream>
@@ -65,9 +67,19 @@ bool osl::eval::ppair::
 PiecePairRawTable::
 loadFromBinaryFile(const char *filename) const
 {
+  namespace bf = boost::filesystem;
+  bf::path filename_path(filename);
+  bf::ifstream is(filename_path, std::ios_base::in | std::ios_base::binary);
+
   if (OslConfig::verbose())
-    std::cerr << "PiecePairRawTable loading  " << filename << "\n";
-  std::ifstream is(filename);
+    std::cerr << "PiecePairRawTable loading...  " << filename_path << "\n";
+
+  is.exceptions(std::ios_base::badbit | std::ios_base::failbit);
+#ifdef __MINGW32__
+  // Workaround a bug of MINGW.
+  osl::stl::vector<signed char> temp_buffer(82*PTYPEO_SIZE);
+  is.rdbuf()->pubsetbuf(reinterpret_cast<char*>(&*temp_buffer.begin()), temp_buffer.size());
+#endif
   osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
   is.read(reinterpret_cast<char*>(&*buffer.begin()), buffer.size());
   for(int i=0;i<82;i++){
@@ -75,20 +87,23 @@ loadFromBinaryFile(const char *filename) const
     for(int j=0;j<82;j++){
       Position pos1=PositionCompressor::melt(j);
       for(int k=0;k<PTYPEO_SIZE;k++)
-	for(int l=0;l<PTYPEO_SIZE;l++){
-	  int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));
-	  int index1=PiecePairIndex::indexOf(pos1,static_cast<PtypeO>(l+PTYPEO_MIN));
-	  int index=PiecePairIndex::indexOf(index0,index1);
-	  if(!pos0.isPieceStand() && !pos1.isPieceStand())
-	    values[index]=buffer[(i*32+k)*82*32+(j*32+l)];
-	  else
-	    values[index]=0;
-	}
+       for(int l=0;l<PTYPEO_SIZE;l++){
+         int index0=PiecePairIndex::indexOf(pos0,static_cast<PtypeO>(k+PTYPEO_MIN));
+         int index1=PiecePairIndex::indexOf(pos1,static_cast<PtypeO>(l+PTYPEO_MIN));
+         int index=PiecePairIndex::indexOf(index0,index1);
+         if(!pos0.isPieceStand() && !pos1.isPieceStand())
+           values[index]=buffer[(i*32+k)*82*32+(j*32+l)];
+         else
+           values[index]=0;
+       }
     }
   }
+
   if (! is)
     return false;
 
+  if (OslConfig::verbose())
+    std::cerr << "done.\n";
   return true;
 }
 
