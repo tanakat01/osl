@@ -1,7 +1,6 @@
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaString.h"
-#include "osl/category/categoryEnv.h"
 
 #include "osl/effect_util/neighboring25Direct.h"
 #include "osl/move_classifier/attackDefenceAroundKing.h"
@@ -10,7 +9,6 @@
 #include <cppunit/extensions/HelperMacros.h>
 
 using namespace osl;
-using namespace osl::category;
 
 class AttackDefenceAroundKingTest : public CppUnit::TestFixture 
 {

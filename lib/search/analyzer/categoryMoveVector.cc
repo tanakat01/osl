@@ -1,23 +1,23 @@
 /* categoryMoveVector.cc
  */
-#include "osl/category/analyzer/categoryMoveVector.h"
+#include "osl/search/analyzer/categoryMoveVector.h"
 
-osl::category::analyzer::
+osl::search::analyzer::
 CategoryMoves::CategoryMoves(const MoveLogProbVector& v, const std::string& n)
   : moves(v), category(n)
 {
 }
-osl::category::analyzer::
+osl::search::analyzer::
 CategoryMoves::~CategoryMoves()
 {
 }
 
-osl::category::analyzer::
+osl::search::analyzer::
 CategoryMoveVector::CategoryMoveVector()
 {
 }
 
-osl::category::analyzer::
+osl::search::analyzer::
 CategoryMoveVector::~CategoryMoveVector()
 {
 }

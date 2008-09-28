@@ -8,8 +8,6 @@
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/category/categoryListUtil.h"
-#include "osl/category/standardMoveGenerator.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/misc/realTime.h"
 #include "osl/record/csa.h"

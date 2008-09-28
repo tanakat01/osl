@@ -1,7 +1,6 @@
 /* checkMoveListProvider.cc
  */
 #include "osl/checkmate/checkMoveListProvider.h"
-#include "osl/search/parallelSearch.h"
 
 osl::checkmate::
 CheckMoveListProvider::CheckMoveListProvider()

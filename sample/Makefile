@@ -32,7 +32,7 @@ CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPT
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
 PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
-  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc category_perf.cc \
+  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc \
   progress_perf.cc rating-perf.cc see-perf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
 EVAL_SRCS = show-state.cc show-progresseval.cc
@@ -40,7 +40,6 @@ PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc
-CATEGORY_SRCS = generatorstat.cc make_move.cc generate.cc
 RATING_SRCS = ratingstat.cc probability.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc
@@ -56,7 +55,6 @@ SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc sort.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \
 	$(patsubst %.cc,opening/%.cc,$(OPENING_SRCS)) \
-	$(patsubst %.cc,category/%.cc,$(CATEGORY_SRCS)) \
 	$(patsubst %.cc,rating/%.cc,$(RATING_SRCS)) \
 	$(patsubst %.cc,performance/%.cc,$(PERFORMANCE_SRCS))
 

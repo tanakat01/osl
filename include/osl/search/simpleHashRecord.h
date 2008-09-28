@@ -9,7 +9,6 @@
 #include "osl/search/searchMove.h"
 #include "osl/checkmate/oracleAges.h"
 #include "osl/eval/evalTraits.h"
-#include "osl/category/categoryFlags.h"
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #endif
@@ -33,8 +32,6 @@ namespace osl
       SearchMoveSet move_cache;
       /** CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる */
       unsigned int search_nodes;
-      /** moves を作った時に使ったカテゴリ */
-      category::CategoryFlags used_categories;
       /** moves を更新したときのlimit */
       signed short limit_of_moves;
       SimpleHashRecordBase()
@@ -83,18 +80,6 @@ namespace osl
       }
       void setSumNodeCountOfChildren();
       size_t sumOfNodeCountOfChildren() const;
-      category::CategoryFlags& prepareGenerate(int new_limit, int margin)
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	if (limit_of_moves + margin < new_limit)
-	{
-	  used_categories.clear();
-	  limit_of_moves = new_limit;
-	}
-	return used_categories;
-      }
 
       /**
        * 値を書き込む. 詰将棋や千日手対策を想定．

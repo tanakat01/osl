@@ -13,14 +13,6 @@ BigramAttack::name(int x1, int y1, int x2, int y2, int king_index, bool same, bo
 
 }
 
-const std::string osl::rating::
-BigramAttackTable::name(int first)
-{
-  std::ostringstream os;
-  os << "BA(" << first << ")";
-  return os.str();
-}
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -1,6 +1,6 @@
 /* breakThreatmate.cc
  */
-#include "osl/category/breakThreatmate.h"
+#include "osl/search/breakThreatmate.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/move_generator/addEffect_.h"
 #include "osl/move_generator/capture_.h"
@@ -9,7 +9,7 @@
 #include "osl/boardTable.h"
 #include "osl/ptypeTable.h"
 
-void osl::category::
+void osl::search::
 BreakThreatmate::generateBreakDrop(int limit,
 				   const NumEffectState& state, Position to,
 				   int default_prob,
@@ -45,9 +45,9 @@ BreakThreatmate::generateBreakDrop(int limit,
 }
 
 // yoshiki's suggestion ¶ð¼è¤ê 50, ÉáÄÌ 100, ¶ð¼Î¤Æ 400 
-void osl::category::BreakThreatmate::
-generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
-	      MoveLogProbVector& out)
+void osl::search::BreakThreatmate::
+generate(int limit, const NumEffectState& state, Move threatmate_move,
+	 MoveLogProbVector& out)
 {
   assert(threatmate_move.isNormal());
   const Player Turn = state.getTurn();
@@ -156,7 +156,7 @@ generateBreak(int limit, const NumEffectState& state, Move threatmate_move,
   generateOpenRoad(limit, state, center + DirectionTraits<DR>::blackOffset(), out);
 }
 
-void osl::category::BreakThreatmate::
+void osl::search::BreakThreatmate::
 generateOpenRoad(int limit, const NumEffectState& state, 
 		 Position from, MoveLogProbVector& out)
 {

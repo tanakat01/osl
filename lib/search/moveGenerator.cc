@@ -4,8 +4,8 @@
 #include "osl/search/searchState2.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/sortCaptureMoves.h"
-#include "osl/category/breakThreatmate.h"
-#include "osl/category/analyzer/categoryMoveVector.h"
+#include "osl/search/breakThreatmate.h"
+#include "osl/search/analyzer/categoryMoveVector.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/promote_.h"
@@ -267,14 +267,17 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
   moves.sortByProbability();
 }
 
+
+
 template <osl::Player P>
 void osl::search::
 MoveGenerator::generateBreakThreatmate(const SearchState2& sstate)
 {
   const NumEffectState& state = sstate.state();
-  const category::CategoryEnv env(&state, limit, &sstate.history(), progress,
-				  record);
-  category::BreakThreatmate::generate(env, moves);
+  const Move threatmate_move = record->threatmate().threatmateMove(state.getTurn());
+  if (! threatmate_move.isNormal())
+    return;
+  BreakThreatmate::generate(limit, state, threatmate_move, moves);
   for (size_t i=0; i<moves.size(); ++i)
     marker.registerMove(state, moves[i].getMove());
 }
@@ -454,7 +457,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
 
 void osl::search::
 MoveGenerator::generateAll(Player P, const SearchState2& state, 
-			   category::analyzer::CategoryMoveVector& out)
+			   analyzer::CategoryMoveVector& out)
 {
   assert(moves.size() == 0);
 
@@ -462,7 +465,7 @@ MoveGenerator::generateAll(Player P, const SearchState2& state,
     if (! Generators[playerToIndex(P)][i])
       continue;
     (this->*Generators[playerToIndex(P)][i])(state);
-    out.push_front(category::analyzer::CategoryMoves(moves, GeneratorNames[i]));
+    out.push_front(analyzer::CategoryMoves(moves, GeneratorNames[i]));
     bool generated = moves.size();
     moves.clear();    
     if (i == KING_ESCAPE && generated)

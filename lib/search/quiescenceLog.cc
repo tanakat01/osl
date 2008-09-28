@@ -1,7 +1,6 @@
 /* quiescenceLog.cc
  */
 #include "osl/search/quiescenceLog.h"
-#include "osl/search/quiescenceSearch.h"
 #include "osl/search/quiescenceRecord.h"
 #include <boost/scoped_ptr.hpp>
 #include <fstream>

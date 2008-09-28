@@ -6,7 +6,6 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/pieceEval.h"
-#include "osl/category/standardMoveGenerator.h"
 #include <iostream>
 
 osl::game_playing::
