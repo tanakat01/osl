@@ -12,6 +12,7 @@ run-tests alphaBeta2.t.cc
         ;        
 
 run-tests bigramKillerMove.t.cc
+          breakThreatmate.t.cc
           dominanceCheck.t.cc
           dualThreatmateState.t.cc
           fixedEval.t.cc
@@ -22,7 +23,6 @@ run-tests bigramKillerMove.t.cc
           quiescenceRecord.t.cc
           quiescenceSearch.t.cc
           sacrificeCheck.t.cc
-          searchMoveSorter.t.cc
           searchMoveVector.t.cc
           searchRecorder.t.cc
           shouldPromoteCut.t.cc
