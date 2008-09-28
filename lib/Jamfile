@@ -10,8 +10,6 @@ osl-sources libosl
     [ path.glob $(TOP)/lib : apply_move/*.cc ]
     [ path.glob $(TOP)/lib : brinkmate/*.cc ]
     [ path.glob $(TOP)/lib : c/*.cc ]
-    [ path.glob $(TOP)/lib : category/*.cc ]
-    [ path.glob $(TOP)/lib : category/analyzer/*.cc ]
     [ path.glob $(TOP)/lib : checkmate/*.cc ]
     [ path.glob $(TOP)/lib : checkmate/analyzer/*.cc ]
     [ path.glob $(TOP)/lib : container/*.cc ]

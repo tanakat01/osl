@@ -2,9 +2,7 @@ project
     : requirements <source>$(TOP)/lib//libosl
     ;
 
-build-project category ;
 build-project debug ;
-build-project category ;
 build-project eval ;
 build-project opening ;
 build-project performance ;

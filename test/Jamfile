@@ -7,7 +7,6 @@ project
         : requirements <source>$(TOP)/test//cppunit
         ;
 
-build-project category ;
 build-project checkmate ;
 build-project container ;
 build-project effect ;
