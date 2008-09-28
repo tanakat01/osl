@@ -24,6 +24,12 @@
 #include <ctime>
 #include <cmath>
 
+#ifdef __MINGW32__
+#define OSL_DEV_NULL "nul"
+#else
+#define OSL_DEV_NULL "/dev/null"
+#endif
+
 osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
@@ -49,7 +55,7 @@ bool osl::game_playing::operator==(const SearchPlayer::Config& l,
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
-  : recorder_ptr(new SearchRecorder("/dev/null")),
+  : recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
@@ -61,7 +67,7 @@ SearchPlayer::SearchPlayer()
 osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : ComputerPlayer(copy), config(copy.config),
-    recorder_ptr(new SearchRecorder("/dev/null")),
+    recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),

@@ -5,7 +5,11 @@
 const char *osl::ctime_r(const time_t *timep, char *buf)
 {
 #ifdef __MINGW32__
-  return "Not Implemented Yet: ctime_r";
+  /* TODO
+   * This ctime() implementation is not good but it would be OK if you do
+   * not debug on MINGW. osl::ctime_r is used for debugging.
+   */
+  return ::ctime(timep);
 #else
   return ::ctime_r(timep, buf);
 #endif
