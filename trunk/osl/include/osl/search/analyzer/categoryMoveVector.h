@@ -2,14 +2,13 @@
 #ifndef CATEGORYMOVEVECTOR_H
 #define CATEGORYMOVEVECTOR_H
 
-#include "osl/category/categoryEnv.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/stl/slist.h"
 #include <string>
 
 namespace osl
 {
-  namespace category
+  namespace search
   {
     namespace analyzer
     {
@@ -29,7 +28,7 @@ namespace osl
 	~CategoryMoveVector();	
       };
     } // namespace analyzer
-  } // namespace category
+  } // namespace search
 } // namespace osl
 
 #endif /* CATEGORYMOVEVECTOR_H */

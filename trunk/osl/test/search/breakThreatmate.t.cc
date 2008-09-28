@@ -1,6 +1,6 @@
 /* breakThreatmate.t.cc
  */
-#include "osl/category/breakThreatmate.h"
+#include "osl/search/breakThreatmate.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/container/moveLogProbVector.h"
@@ -10,7 +10,7 @@
 
 namespace osl
 {
-  namespace category
+  namespace search
   {
     class BreakThreatmateTest : public CppUnit::TestFixture 
     {
@@ -25,9 +25,9 @@ namespace osl
   }
 }
 
-CPPUNIT_TEST_SUITE_REGISTRATION(osl::category::BreakThreatmateTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(osl::search::BreakThreatmateTest);
 
-void osl::category::BreakThreatmateTest::testDropValidity()
+void osl::search::BreakThreatmateTest::testDropValidity()
 {
   {
     NumEffectState state(CsaString(
@@ -44,14 +44,13 @@ void osl::category::BreakThreatmateTest::testDropValidity()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     MoveLogProbVector moves;
-    BreakThreatmate::generateBreak(500, state, Move(Position(8,1), ROOK, WHITE), 
-				   moves);
+    BreakThreatmate::generate(500, state, Move(Position(8,1), ROOK, WHITE), moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.size() == 3); // 73KE, 93KE, 82OU
   }
 }
 
-void osl::category::BreakThreatmateTest::testGenerate()
+void osl::search::BreakThreatmateTest::testGenerate()
 {
   {
     NumEffectState state(CsaString(
@@ -68,7 +67,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
 			   "P+00AL\n"
 			   "+\n").getInitialState());
     MoveLogProbVector moves;
-    BreakThreatmate::generateBreak(500, state, Move(Position(9,8), GOLD, WHITE), 
+    BreakThreatmate::generate(500, state, Move(Position(9,8), GOLD, WHITE), 
 				   moves);
     CPPUNIT_ASSERT(! moves.empty());    
   }
@@ -88,7 +87,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     MoveLogProbVector moves;
     const Move threatmate_move(Position(4,8), Position(7,8), PROOK, 
 			       GOLD, false, WHITE);
-    BreakThreatmate::generateBreak(500, state, threatmate_move, moves);
+    BreakThreatmate::generate(500, state, threatmate_move, moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(5,8), GOLD, BLACK),
 					      400))); 
@@ -109,7 +108,7 @@ void osl::category::BreakThreatmateTest::testGenerate()
     MoveLogProbVector moves;
     const Move threatmate_move(Position(7,5), Position(8,7), KNIGHT, 
 			       PAWN, false, WHITE);
-    BreakThreatmate::generateBreak(500, state, threatmate_move, moves);
+    BreakThreatmate::generate(500, state, threatmate_move, moves);
     CPPUNIT_ASSERT(! moves.empty());    
     CPPUNIT_ASSERT(moves.isMember(MoveLogProb(Move(Position(8,8),Position(7,9),
 						   BISHOP, PTYPE_EMPTY, false,

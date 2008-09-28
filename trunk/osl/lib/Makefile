@@ -48,7 +48,6 @@ LIB_BOARD_OBJS = \
 	$(EXCEPTIONAL_SEARCH_OBJS) \
 	$(BASIC_OBJS)
 LIB_SEARCH_OBJS = \
-	$(patsubst %.o,category/%.o,$(CATEGORY_OBJS)) \
 	$(patsubst %.o,rating/%.o,$(RATING_OBJS)) \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
@@ -64,7 +63,6 @@ LIB_STD_OBJS = \
 	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS))  \
 	$(EXCEPTIONAL_SEARCH_OBJS) \
 	$(STD_BASIC_OBJS) \
-	$(patsubst %.o,category/%.o,$(STD_CATEGORY_OBJS)) \
 	$(patsubst %.o,rating/%.o,$(STD_RATING_OBJS)) \
 	$(patsubst %.o,search/%.o,$(STD_SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(STD_CHECKMATE_OBJS)) \
@@ -134,20 +132,18 @@ RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	ki2.o 
 STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o searchMoveSet.o sortCaptureMoves.o \
-	simpleHashTable.o categoryFlags.o quiescenceGenerator.o timeControl.o \
+	simpleHashTable.o quiescenceGenerator.o timeControl.o \
 	threatmateState.o dualThreatmateState.o \
 	searchState2.o historyTable.o hasTimer.o \
+	breakThreatmate.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
-	alphaBeta2.o alphaBeta2Parallel.o checkmateSearcherHolder.o \
-	moveGenerator.o \
-	analyzer/recordSet_.o 
+	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
+	analyzer/recordSet_.o analyzer/categoryMoveVector.o
 SEARCH_OBJS = $(STD_SEARCH_OBJS) \
-	searchWindow.o quiescenceSearch.o quiescenceLog.o \
-	recordStack.o searchState.o mtdf.o nullWindowSearch.o \
+	quiescenceLog.o recordStack.o \
 	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o \
 	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
-	analyzer/dotWriter.o analyzer/logWriter.o \
-	parallelSearch.o searchMoveSorter.o 
+	analyzer/dotWriter.o analyzer/logWriter.o 
 STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
@@ -165,16 +161,6 @@ CHECKMATE_OBJS = $(STD_CHECKMATE_OBJS) \
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
 	ntesukiMoveGenerator.o
-STD_CATEGORY_OBJS = breakThreatmate.o \
-	analyzer/categoryMoveVector.o 
-CATEGORY_OBJS = $(STD_CATEGORY_OBJS) bigramPosition.o \
-	standardMoveGenerator.o fWMoveGen.o takeBack.o check.o \
-	capture.o escape.o promote.o addEffect.o ptypePosition.o \
-	mate.o defense.o probTable.o kingEscape.o gold.o\
-	pawn.o silver.o fullWidth.o ptypePtypeProbTable.o categoryUtil.o \
-	majorPiece.o moveEvaluation.o \
-	knight.o lance.o \
-	analyzer/probOfEachCategory.o analyzer/generateCategoryMoves.o
 STD_RATING_OBJS = feature.o group.o featureSet.o \
 	ratedMove.o ratedMoveVector.o ratingEnv.o \
 	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
@@ -197,8 +183,7 @@ STD_GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	tableStack.o speculativeSearchPlayer.o speculativeModel.o \
 	speculativeAllMoves.o moveWithComment.o
-GAME_PLAYING_OBJS = $(STD_GAME_PLAYING_OBJS) \
-	mtdfPlayer.o threadForEachMove.o 
+GAME_PLAYING_OBJS = $(STD_GAME_PLAYING_OBJS) 
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o

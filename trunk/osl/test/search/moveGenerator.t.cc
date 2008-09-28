@@ -3,7 +3,7 @@
 #include "osl/search/moveGenerator.h"
 #include "osl/search/searchState2.h"
 #include "osl/search/shouldPromoteCut.h"
-#include "osl/category/analyzer/categoryMoveVector.h"
+#include "osl/search/analyzer/categoryMoveVector.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -146,12 +146,12 @@ void MoveGeneratorTest::testAllMoves()
 	    continue;
 	  std::cerr << "\n" << state;
 	  std::cerr << "not legal " << *search_moves.find(diff[j]) << "\n";
-	  category::analyzer::CategoryMoveVector a;
+	  analyzer::CategoryMoveVector a;
 	  MoveGenerator g2;
 	  eval::ProgressEval eval(state);
 	  gen.init(400, &record, eval, state, true, Move());
 	  gen.generateAll(state.getTurn(), sstate, a);
-	  for (category::analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
+	  for (analyzer::CategoryMoveVector::const_iterator p=a.begin(); p!=a.end(); ++p) {
 	    std::cerr << p->category << "\n";
 	    std::cerr << p->moves << "\n";
 	  }

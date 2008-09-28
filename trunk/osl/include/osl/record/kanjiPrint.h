@@ -121,7 +121,10 @@ namespace osl
       {
         return getPiece(piece_index(ptypeo));
       }
-
+      const std::string& kanji(Ptype ptype) const
+      {
+        return getPiece(newPtypeO(BLACK, ptype));
+      }
     private:
       size_t piece_index(const PtypeO& ptypeo) const
       {

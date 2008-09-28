@@ -15,15 +15,12 @@
 
 namespace osl
 {
-  namespace category
+  namespace search
   {
     namespace analyzer
     {
       class CategoryMoveVector;
     }
-  }
-  namespace search
-  {
     class SearchState2;
     class MoveMarker
     {
@@ -119,7 +116,7 @@ namespace osl
 
       // construct直後に呼ぶこと
       void generateAll(Player P, const SearchState2& state, 
-		       category::analyzer::CategoryMoveVector&);
+		       analyzer::CategoryMoveVector&);
       template <Player P>
       void generateAll(const SearchState2&, MoveLogProbVector&);
       void generateAll(Player P, const SearchState2& state, MoveLogProbVector& out);

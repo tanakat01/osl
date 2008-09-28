@@ -1,10 +1,8 @@
 /* quiescenceSearch.t.cc
  */
 // #define QSEARCH_DEBUG
-// #include "osl/search/quiescenceSearch.tcc"
-#include "osl/search/quiescenceSearch.h"
-#include "osl/search/searchWindow.h"
-#include "osl/search/quiescenceWindow.h"
+#include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
@@ -82,7 +80,7 @@ const int Bishop = PtypeEvalTraits<BISHOP>::val;
 const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 typedef HashEffectState state_t;
-typedef QuiescenceSearch<PieceEval> qsearch_t;
+typedef QuiescenceSearch2<PieceEval> qsearch_t;
 DualCheckmateSearcher<> checkmate_searcher(0);
 
 void QuiescenceSearchTest::test050313()
@@ -116,7 +114,7 @@ void QuiescenceSearchTest::test050313()
 		    "P+00FU00FU00FU00FU00FU00FU\n"
 		    "P-00GI00GI00FU00FU\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -138,7 +136,7 @@ void QuiescenceSearchTest::test050313()
 		    "P+00GI00FU00FU00FU00FU00FU\n"
 		    "P-00KA00KI00KE00KE00KY00KY00FU\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -161,7 +159,7 @@ void QuiescenceSearchTest::test050313()
 		    "P+00GI00FU00FU00FU00FU00FU\n"
 		    "P-00KA00KI00KE00KY00KY00FU\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -187,7 +185,7 @@ void QuiescenceSearchTest::testLose2()
 		  "P9+OU *  *  *  *  *  *  *  * \n"
 		  "P+00AL\n"
 		  "+\n").getInitialState());
-  SearchStateCore sstate(state, checkmate_searcher);
+  SearchState2Core sstate(state, checkmate_searcher);
   SimpleHashTable table(1000,-6);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
@@ -208,7 +206,7 @@ void QuiescenceSearchTest::testLose()
 			 "P8 * +KA+KE * +KE *  * +KI * \n"
 			 "P9+KY+KI+GI * +OU * +GI * +KY\n"
 			 "+\n").getInitialState());
-  SearchStateCore sstate(state, checkmate_searcher);
+  SearchState2Core sstate(state, checkmate_searcher);
   SimpleHashTable table(0);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
@@ -231,7 +229,7 @@ void QuiescenceSearchTest::testForcedEscape()
 			 "P8 * +KA *  * +KE *  * +KI * \n"
 			 "P9+KY+KE+GI * +OU * +GI * +KY\n"
 			 "+\n").getInitialState());
-  SearchStateCore sstate(state, checkmate_searcher);
+  SearchState2Core sstate(state, checkmate_searcher);
   SimpleHashTable table(0);
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
@@ -253,7 +251,7 @@ void QuiescenceSearchTest::testKnightAttack()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -273,7 +271,7 @@ void QuiescenceSearchTest::testKnightAttack()
 		    "P9+KY+KE+GI+KI+OU+KI+GI * +KY\n"
 		    "P-00FU00FU\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -296,7 +294,7 @@ void QuiescenceSearchTest::testNoCapture()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -315,7 +313,7 @@ void QuiescenceSearchTest::testNoCapture()
       "P8 *  * +KI *  * +KA * +HI * \n"
       "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
       "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -339,7 +337,7 @@ void QuiescenceSearchTest::testCaptureBlack()
 			    "P8 * +KA *  *  *  *  * +HI * \n"
 			    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 			    "+\n").getInitialState());
-    SearchStateCore sstate(state1, checkmate_searcher);
+    SearchState2Core sstate(state1, checkmate_searcher);
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
     const int val1 = searcher1.search(BLACK, ev, Move(Position(8,6),ROOK,WHITE));
@@ -358,20 +356,12 @@ void QuiescenceSearchTest::testCaptureBlack()
 			    "P8 * +KA+GI *  *  * +FU *  * \n"
 			    "P9+KY+KE * +KI+OU * +KI+KE+KY\n"
 			    "+\n").getInitialState());
-    SearchStateCore sstate(state2, checkmate_searcher);
+    SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(BLACK, ev2, 
 				      Move(Position(8,6),ROOK,WHITE));
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + 脅威
-
-    NullWindow w(PtypeEvalTraits<BISHOP>::val*2-1);
-    const std::pair<int,int> alpha_beta
-      = QuiescenceWindow<NullWindow>::make(BLACK, w, ev2);
-    const int val2null = searcher2.search<BLACK>
-      (alpha_beta.first, alpha_beta.second, ev2, 
-       Move(Position(8,6),ROOK,WHITE));
-    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2null); //  + 脅威
   }
 }
 
@@ -390,7 +380,7 @@ void QuiescenceSearchTest::testCaptureWhite()
 			    "P8 * +KA *  *  *  * +HI+GI+KI\n"
 			    "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
 			    "-\n").getInitialState());
-    SearchStateCore sstate(state1, checkmate_searcher);
+    SearchState2Core sstate(state1, checkmate_searcher);
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
     const int val1 = searcher1.search(WHITE, ev, Move(Position(8,7),PAWN,BLACK));
@@ -412,7 +402,7 @@ void QuiescenceSearchTest::testCaptureWhite()
 			    "P8 *  * +GI * +OU * +FU *  * \n"
 			    "P9+KY+KE * +KI * +KI * +KE+KY\n"
 			    "-\n").getInitialState());
-    SearchStateCore sstate(state2, checkmate_searcher);
+    SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(WHITE, ev2, Move(Position(7,8),SILVER,BLACK));
@@ -437,7 +427,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P9+KY+KE+GI+KI+OU *  * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
-    SearchStateCore sstate(state0, checkmate_searcher);
+    SearchState2Core sstate(state0, checkmate_searcher);
     qsearch_t searcher0(sstate, table);
     PieceEval ev0(state0);
     const int val0 = searcher0.search(WHITE, ev0, Move(Position(3,2),SILVER,BLACK));
@@ -457,7 +447,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P9+KY+KE+GI * +OU+KI * +KE+KY\n"
 		     "P-00AL\n"
 		     "-\n").getInitialState());
-    SearchStateCore sstate(state1, checkmate_searcher);
+    SearchState2Core sstate(state1, checkmate_searcher);
     CPPUNIT_ASSERT_EQUAL(0, PieceEval(state1).value());
     qsearch_t searcher1(sstate, table);
     PieceEval ev(state1);
@@ -480,7 +470,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "+\n"
 		     ).getInitialState());
     // +2818OU -6354KI +2111RY で損なので後手は2手目でパス
-    SearchStateCore sstate(state2, checkmate_searcher);
+    SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev(state2);
     if (! isShortTest)
@@ -505,7 +495,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P-00FU00FU00FU00FU00FU00KE00GI\n"
 		     "+\n"
 		     ).getInitialState());
-    SearchStateCore sstate(state3, checkmate_searcher);
+    SearchState2Core sstate(state3, checkmate_searcher);
     qsearch_t searcher3(sstate, table);
     PieceEval ev(state3);
     if (! isShortTest)
@@ -536,7 +526,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(BLACK, ev, Move(Position(2,3),PAWN,WHITE));
@@ -555,7 +545,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "P8 * +KA *  *  *  *  *  *  * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
@@ -574,7 +564,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "P8 * +KA *  *  *  *  *  *  * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, Move(Position(7,6),PAWN,BLACK));
@@ -594,7 +584,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
 		    "P-00AL\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, Move(Position(8,2),GOLD,BLACK));
@@ -617,7 +607,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 		    "P-00FU\n"
 		    "P-00KI\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int val1 = searcher.search(WHITE, ev, 
@@ -637,7 +627,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   const SimpleState sstate(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<PieceEval> qsearch_t;
+  typedef QuiescenceSearch2<PieceEval> qsearch_t;
 
   PieceEval ev(sstate);
   GameState state(sstate);
@@ -660,8 +650,8 @@ static void testIsEvalValueConsistent(std::string const& fileName)
       HistoryToTable::adjustTable(state, table, black_win, 0, white_win);
       HistoryToTable::adjustTable(state, null_table, black_win, 0, white_win);
 
-      SearchStateCore sstate0(state0, checkmate_searcher);
-      SearchStateCore sstate1(state1, checkmate_searcher);
+      SearchState2Core sstate0(state0, checkmate_searcher);
+      SearchState2Core sstate1(state1, checkmate_searcher);
       qsearch_t qs_null(sstate0, null_table);
       qsearch_t qs(sstate1, table);
       const Move last_move = moves[i-1];
@@ -723,7 +713,7 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -743,7 +733,7 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -763,7 +753,7 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P8 * +KA *  *  *  *  *  * +HI\n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -783,7 +773,7 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P8 * +KA *  *  * +GI * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI * +KE+KY\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -806,7 +796,7 @@ void QuiescenceSearchTest::testTakeBack()
 		    "P-00FU00FU00FU00FU00FU00KE00GI00FU00KI\n"
 		    "+\n"
 		    ).getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -830,7 +820,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -849,7 +839,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P8 * +KA *  *  *  *  * +HI * \n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -868,7 +858,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P8 * +KA *  *  *  *  *  * +HI\n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -888,7 +878,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P8 * +KA *  *  *  *  *  * +HI\n"
 		    "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -908,7 +898,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P8 * +KA * +GI * +KI * +HI * \n"
 		    "P9+KY+KE * +KI+OU * +GI+KE+KY\n"
 		    "+\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -929,7 +919,7 @@ void QuiescenceSearchTest::testThreat()
       "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
       "+\n").getInitialState());
     SimpleHashTable table(0);
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<BLACK>(ev);
@@ -950,7 +940,7 @@ void QuiescenceSearchTest::testThreat()
 		    "P-00FU00FU00FU00FU00FU00KE00GI00FU\n"
 		    "+\n"
 		    ).getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(0);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -968,7 +958,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   int value_l, value_r;
   {
     // root ではない状態にするため、手番を変更しておいてからパス
-    SearchStateCore sstate(state_l, checkmate_searcher);
+    SearchState2Core sstate(state_l, checkmate_searcher);
     sstate.pushPass();
     qsearch_t searcher(sstate, table);
     sstate.pushPass();
@@ -979,7 +969,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   table.clear();
   {
     // root ではない状態にする
-    SearchStateCore sstate(state_r, checkmate_searcher);
+    SearchState2Core sstate(state_r, checkmate_searcher);
     sstate.pushPass();
     qsearch_t searcher(sstate, table);
     sstate.pushPass();
@@ -1149,7 +1139,7 @@ void QuiescenceSearchTest::testFocalPawn()
 		    "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
 		    "P-00FU\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
@@ -1171,7 +1161,7 @@ void QuiescenceSearchTest::testFocalPawn()
 		    "P9+KY+KE+GI+KI *  *  * +KE+KY\n"
 		    "P-00FU\n"
 		    "-\n").getInitialState());
-    SearchStateCore sstate(state, checkmate_searcher);
+    SearchState2Core sstate(state, checkmate_searcher);
     SimpleHashTable table(10000,-6);
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
