@@ -2,6 +2,8 @@
 #define _NUM_SIMPLE_EFFECT_TCC
 
 #include "osl/effect/numSimpleEffect.h"
+#include "osl/effect_util/pin.h"
+#include "osl/checkmate/king8Info.h"
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/pieceTable.h"
 #include "osl/record/csa.h"
@@ -200,12 +202,33 @@ NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st)
       getOnBoardMask(p.owner()).set(num);
     }
   }
+  valid_pin[BLACK] = valid_pin[WHITE] = false;
+  valid_king8info[BLACK] = valid_king8info[WHITE] = false;
 }
 
 template<class State>
 osl::effect::
 NumSimpleEffect<State>::~NumSimpleEffect() 
 {
+}
+
+template<class State>
+void osl::effect::
+NumSimpleEffect<State>::makePin(Player king) const
+{
+  pin_cache[king] = effect_util::Pin::make(*this, king);
+  valid_pin[king] = true;
+}
+
+template<class State>
+const osl::checkmate::King8Info osl::effect::
+NumSimpleEffect<State>::king8Info(Player king) const
+{
+  if (! valid_king8info[king]) {
+    king8info_cache[king] = King8Info::make(alt(king), *this).value;
+    valid_king8info[king] = true;
+  }
+  return King8Info(king8info_cache[king]);
 }
 
 template<class State>
@@ -298,6 +321,21 @@ bool osl::effect::NumSimpleEffect<State>::isConsistent(bool showError) const
 	}
     }
     return false;
+  }
+  for (int z=0; z<2; ++z) {
+    const Player p = indexToPlayer(z);
+    const PieceMask pin2 = effect_util::Pin::make(*this, p);
+    if (pin(p) != pin2) {
+      if (showError)
+	std::cerr << "pin for " << p << " differs " << pin(p) << " " << pin2 << "\n";
+      return false;
+    }
+    King8Info king8info2 = King8Info::make(alt(p), *this);
+    if (king8Info(p).value != king8info2.value) {
+      if (showError)
+	std::cerr << "king8info for " << p << " differs " << king8Info(p) << " " << king8info2 << "\n";
+      return false;
+    }      
   }
   return true;
 }

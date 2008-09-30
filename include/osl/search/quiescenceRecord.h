@@ -207,22 +207,22 @@ namespace osl
 	  return sendOffPosition<WHITE>(state);
       }
     private:
-      void makeKing8InfoInLock(const NumEffectState& state, PieceMask pins) const
+      void makeKing8InfoInLock(const NumEffectState& state) const
       {
 	if (! king8info_initialized)
 	{
-	  king8info = King8Info::makeWithPin(state.getTurn(), state, pins);
+	  king8info = state.king8Info(alt(state.getTurn()));
 	  king8info_initialized = true;
 	}
       }
     public:
       const King8Info& 
-      king8Info(const NumEffectState& state, const PieceMask& pin) const
+      king8Info(const NumEffectState& state, const PieceMask& /*pin*/) const
       {
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
-	makeKing8InfoInLock(state, pin);
+	makeKing8InfoInLock(state);
 	return king8info;
       }
 

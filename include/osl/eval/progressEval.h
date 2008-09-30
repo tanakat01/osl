@@ -235,8 +235,6 @@ namespace osl
 
       // public for debugging purpose only
       // also updates pin_mask
-      void makePin(const NumEffectState& state);
-      void updatePin(const NumEffectState& new_state, Move last_move);
       int calculatePinBonus(const NumEffectState& state) const;
       int calculateMobilityBonus(const NumEffectState& state) const;
       static int calculateMobilityBonusRook(const NumEffectState& state);

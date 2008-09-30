@@ -155,7 +155,7 @@ setUpAttackNode(CheckHashRecord *record)
   check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
   const bool in_check = EffectUtil::isKingInCheck(P, *state);
-  King8Info info = King8Info::make<P>(*state, op_king_position);
+  King8Info info = state->king8Info(alt(P));
 #if ((! defined CHECKMATE_A3) || (! defined CHECKMATE_D2))
   // fixed_searcher を使う場合は不要
   Move check_move;

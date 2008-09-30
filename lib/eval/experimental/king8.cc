@@ -486,8 +486,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 		     PieceMask black_mask, PieceMask white_mask)
 {
   int result = 0;
-  osl::checkmate::King8Info black_king =
-    osl::checkmate::King8Info::makeWithPin(WHITE, state, black_mask);
+  osl::checkmate::King8Info black_king = state.king8Info(BLACK);
   const int black_liberty = black_king.liberty();
   const bool black_u_blocked =
     (black_liberty & ((DirectionTraits<UL>::mask |
@@ -505,8 +504,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
     (black_liberty & ((DirectionTraits<UR>::mask |
 		       DirectionTraits<R>::mask |
 		       DirectionTraits<DR>::mask))) == 0;
-  osl::checkmate::King8Info white_king =
-    osl::checkmate::King8Info::makeWithPin(BLACK, state, white_mask);
+  osl::checkmate::King8Info white_king = state.king8Info(WHITE);
   const int white_liberty = white_king.liberty();
   const bool white_u_blocked =
     (white_liberty & ((DirectionTraits<UL>::mask |

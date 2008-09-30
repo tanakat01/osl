@@ -96,7 +96,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position target_king
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   assert(! state->hasEffectBy<P>(target_king));
-  const King8Info info = King8Info::make<P>(*state, target_king);
+  const King8Info info = state->king8Info(alt(P));
   if ((! EffectUtil::isKingInCheck(P, *state))
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, target_king,
 						 best_move))
