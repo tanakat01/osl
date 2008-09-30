@@ -34,8 +34,8 @@ RatingEnv::make(const NumEffectState& state)
 {
   progress::Effect5x3 progress(state);
   make(state, 
-       effect_util::Pin::make(state, state.getTurn()),
-       effect_util::Pin::make(state, alt(state.getTurn())),
+       state.pin(state.getTurn()),
+       state.pin(alt(state.getTurn())),
        progress.progress16());
 }
 

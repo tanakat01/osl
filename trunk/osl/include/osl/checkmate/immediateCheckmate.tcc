@@ -11,7 +11,6 @@
 #include "osl/pieceTable.h"
 #include "osl/misc/bitOp.h"
 #include "osl/misc/mask.h"
-#include <iostream>
 
 namespace osl
 {
@@ -425,7 +424,7 @@ hasCheckmateMove(NumEffectState const& state)
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
   assert(target.isOnBoard());
-  King8Info canMoveMask=King8Info::make<P>(state,target);
+  King8Info canMoveMask=state.king8Info(altP);
   return hasCheckmateMove<P>(state, canMoveMask);
 }
 
@@ -448,7 +447,7 @@ hasCheckmateMove(NumEffectState const& state,Move& bestMove)
 {
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
-  King8Info canMoveMask=King8Info::make<P>(state,target);
+  King8Info canMoveMask=state.king8Info(altP);
   return hasCheckmateMove<P>(state, canMoveMask, target, bestMove);
 }
 

@@ -87,7 +87,6 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   attack_bonus[WHITE] = calculateAttackBonusEach<BLACK>(state);
   progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
   progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
-  makePin(state);
   progress_dependent_bonus += calculatePinBonus(state);
   progress_independent_bonus += calculateKnightCheck(state);
   progress_independent_bonus += calculateRookRankBonus(state);
@@ -351,7 +350,6 @@ ProgressEvalGeneral<Opening>::update(
   }
   progress_dependent_bonus  = attackBonusScale(attack_bonus[BLACK], WHITE);
   progress_dependent_bonus += attackBonusScale(attack_bonus[WHITE], BLACK);
-  updatePin(new_state, last_move);
   progress_dependent_bonus += calculatePinBonus(new_state);
   progress_independent_bonus += calculateKnightCheck(new_state);
   progress_independent_bonus += calculateRookRankBonus(new_state);
@@ -363,40 +361,6 @@ ProgressEvalGeneral<Opening>::update(
 }
 
 template <class Opening>
-inline
-void osl::eval::
-ProgressEvalGeneral<Opening>::makePin(const NumEffectState& state)
-{
-  const Piece black_king = state.getKingPiece<BLACK>();
-  const Piece white_king = state.getKingPiece<WHITE>();
-  osl::container::PieceMask white_mask =
-    pin_mask[WHITE] =
-    osl::effect_util::Pin::make(state, WHITE);
-  osl::container::PieceMask black_mask =
-    pin_mask[BLACK] = 
-    osl::effect_util::Pin::make(state, BLACK);
-}
-
-template <class Opening>
-inline
-void osl::eval::
-ProgressEvalGeneral<Opening>::updatePin(const NumEffectState& new_state, Move last_move)
-{
-  const Position black_king = new_state.getKingPosition<BLACK>();
-  const Position white_king = new_state.getKingPosition<WHITE>();
-  if ((last_move.ptype() == KING && new_state.getTurn() == BLACK)
-      || ! Board_Table.getShortOffsetNotKnight(Offset32(white_king, last_move.to())).zero()
-      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(white_king, last_move.from())).zero()))
-    pin_mask[WHITE] =
-      osl::effect_util::Pin::make(new_state, WHITE);
-  if ((last_move.ptype() == KING && new_state.getTurn() == WHITE)
-      || ! Board_Table.getShortOffsetNotKnight(Offset32(black_king, last_move.to())).zero()
-      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(black_king, last_move.from())).zero()))
-    pin_mask[BLACK] = 
-      osl::effect_util::Pin::make(new_state, BLACK);
-}
-
-template <class Opening>
 int osl::eval::
 ProgressEvalGeneral<Opening>::calculatePinBonus(
   const NumEffectState& state) const
@@ -404,8 +368,8 @@ ProgressEvalGeneral<Opening>::calculatePinBonus(
   const Piece black_king = state.getKingPiece<BLACK>();
   const Piece white_king = state.getKingPiece<WHITE>();
   int bonus = 0;
-  PieceMask white_mask = pin_mask[WHITE];
-  PieceMask black_mask = pin_mask[BLACK];
+  PieceMask white_mask = pin_mask[WHITE] = state.pin(WHITE);
+  PieceMask black_mask = pin_mask[BLACK] = state.pin(BLACK);
   while (white_mask.any())
   {
     const Piece piece = state.getPieceOf(white_mask.takeOneBit());

@@ -16,6 +16,10 @@ namespace osl
   {
     class SimpleState;
   }
+  namespace checkmate
+  {
+    class King8Info;
+  }
   namespace effect
   {
     template<class State>
@@ -207,6 +211,10 @@ namespace osl
     private:
       NumSimpleEffectTable<typename State::simple_state_t> effects;
       CArray<PieceMask,2> onBoardMask;
+      mutable CArray<PieceMask,2> pin_cache;
+      mutable CArray<bool,2> valid_pin;
+      mutable CArray<unsigned int,2> king8info_cache;
+      mutable CArray<bool,2> valid_king8info;
 
       friend bool operator==<>(const NumSimpleEffect& st1,
 			       const NumSimpleEffect& st2);
@@ -276,6 +284,17 @@ namespace osl
       {
 	return changedPieces().template hasAny<PTYPE>();
       }
+      const PieceMask& pin(Player king) const
+      {
+	if (! valid_pin[king])
+	  makePin(king);
+	return pin_cache[king];
+      }
+      bool hasValidPin(Player king) const { return valid_pin[king]; }
+      const checkmate::King8Info king8Info(Player king) const;
+    private:
+      void makePin(Player king) const;
+    public:
       bool isConsistent(bool showError) const;
       // move methods
       void doSimpleMove(Position from, Position to, int promoteMask);
@@ -776,7 +795,7 @@ namespace osl
       static 
       void prologue(state_t& s, Position from, Position to, int promoteMask,
 		    Piece& oldPiece, int& num, 
-		    PtypeO& oldPtypeO, PtypeO& newPtypeO)
+		    PtypeO& oldPtypeO, PtypeO& new_ptypeo)
       {
 	oldPiece=s.getPieceAt(from);
 	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
@@ -784,7 +803,7 @@ namespace osl
 	num=oldPiece.number();
 
 	oldPtypeO=oldPiece.ptypeO();
-	newPtypeO=newPiece.ptypeO();
+	new_ptypeo=newPiece.ptypeO();
 	// 自分自身の効きを外す
 	s.setPieceOf(num,newPiece);
 	s.effects.clearChangedEffects();
@@ -795,7 +814,19 @@ namespace osl
 	s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to);
 	s.setBoard(from,Piece::EMPTY());
 	s.effects.template doBlockAt<NumBitmapEffect::Add,true>(s,from);
-	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,newPtypeO,to,num);
+	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,new_ptypeo,to,num);
+
+	const CArray<Position,2> kings = {{ 
+	    s.getKingPosition(P), s.getKingPosition(alt(P))
+	  }};
+	if (oldPtypeO == newPtypeO(P,KING)
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[0], to)).zero()
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[0], from)).zero())
+	  s.valid_pin[P] = false;
+	if (! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], to)).zero()
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], from)).zero())
+	  s.valid_pin[alt(P)] = false;
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
       static 
       void epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
@@ -809,6 +840,7 @@ namespace osl
 	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num);
 	s.effects.invalidateChangedEffects();
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
     };
   
@@ -822,6 +854,8 @@ namespace osl
       Piece oldPiece;
       int num;
       PtypeO oldPtypeO, newPtypeO;
+      CArray<PieceMask,2> pin_backup = s.pin_cache;
+      CArray<bool,2> valid_pin_backup = s.valid_pin;
       prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
 
       if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
@@ -840,6 +874,8 @@ namespace osl
 	}
 
       epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO);
+      s.pin_cache = pin_backup;
+      s.valid_pin = valid_pin_backup;
     }
 
     template<Player P,typename BaseState>
@@ -876,6 +912,14 @@ namespace osl
 	s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to);
 	s.standMask(P).xorMask(numIndex,numMask);
 	s.getOnBoardMask(P).xorMask(numIndex,numMask);
+	const CArray<Position,2> kings = {{ 
+	    s.getKingPosition(P), s.getKingPosition(alt(P))
+	  }};
+	if (! Board_Table.getShortOffsetNotKnight(Offset32(kings[0], to)).zero())
+	  s.valid_pin[P] = false;
+	if (! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], to)).zero())
+	  s.valid_pin[alt(P)] = false;
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
 
       static 
@@ -889,6 +933,7 @@ namespace osl
 	s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to);
 	s.setPieceOf(num,oldPiece);
 	s.effects.invalidateChangedEffects();
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
     };
   
@@ -902,6 +947,8 @@ namespace osl
       PtypeO ptypeO;
       int num, numIndex;
       mask_t numMask;
+      CArray<PieceMask,2> pin_backup = s.pin_cache;
+      CArray<bool,2> valid_pin_backup = s.valid_pin;
       prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
 
       if (ptype==PAWN)
@@ -919,7 +966,8 @@ namespace osl
 	  s.changeTurn();
 	}
       epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask);
-    
+      s.pin_cache = pin_backup;
+      s.valid_pin = valid_pin_backup;
     }
 
     template<Player P,typename BaseState>
@@ -933,7 +981,7 @@ namespace osl
       void prologue(state_t& s, Position from, Position to, Piece target, 
 		    int promoteMask,
 		    Piece& oldPiece, PtypeO& oldPtypeO, PtypeO& capturePtypeO, 
-		    PtypeO& newPtypeO, int& num0, int& num1, 
+		    PtypeO& new_ptypeo, int& num0, int& num1, 
 		    int& num1Index, mask_t& num1Mask)
       {
 	num1=target.number();
@@ -949,7 +997,7 @@ namespace osl
 	s.setPieceOf(num1,target.captured());
       
 	oldPtypeO=oldPiece.ptypeO();
-	newPtypeO=newPiece.ptypeO();
+	new_ptypeo=newPiece.ptypeO();
 	capturePtypeO=target.ptypeO();
 	s.effects.clearChangedEffects();
 	s.effects.setChangedPieces(s.getEffect(to));
@@ -958,7 +1006,19 @@ namespace osl
 	s.setBoard(to,newPiece);
 	s.setBoard(from,Piece::EMPTY());
 	s.effects.template doBlockAt<NumBitmapEffect::Add,true>(s,from);
-	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,newPtypeO,to,num0);
+	s.effects.template doEffect<NumBitmapEffect::Add,true>(s,new_ptypeo,to,num0);
+
+	const CArray<Position,2> kings = {{ 
+	    s.getKingPosition(P), s.getKingPosition(alt(P))
+	  }};
+	if (oldPtypeO == newPtypeO(P,KING)
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[0], to)).zero()
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[0], from)).zero())
+	  s.valid_pin[P] = false;
+	if (! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], to)).zero()
+	    || ! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], from)).zero())
+	  s.valid_pin[alt(P)] = false;
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
       static
       void epilogue(state_t& s, Position from, Position to, Piece target, 
@@ -977,6 +1037,7 @@ namespace osl
 	s.setBoard(to,target);
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num0);
 	s.effects.invalidateChangedEffects();
+	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
       }
     
     };
@@ -991,6 +1052,8 @@ namespace osl
       PtypeO oldPtypeO, capturePtypeO, newPtypeO;
       int num0, num1, num1Index;
       mask_t num1Mask;
+      CArray<PieceMask,2> pin_backup = s.pin_cache;
+      CArray<bool,2> valid_pin_backup = s.valid_pin;
       prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 	       capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
 
@@ -1025,6 +1088,8 @@ namespace osl
 
       epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
 	       num0, num1, num1Index,num1Mask);
+      s.pin_cache = pin_backup;
+      s.valid_pin = valid_pin_backup;
     }
 
     template <class BaseState>

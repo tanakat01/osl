@@ -159,10 +159,8 @@ TestEval::TestEval(const NumEffectState &state)
     if (state.getPieceOf(i).owner() == BLACK)
       ++black_gold_count;
   }
-  pin_mask[playerToIndex(WHITE)] =
-    osl::effect_util::Pin::make(state, WHITE);
-  pin_mask[playerToIndex(BLACK)] =
-    osl::effect_util::Pin::make(state, BLACK);
+  pin_mask[playerToIndex(WHITE)] = state.pin(WHITE);
+  pin_mask[playerToIndex(BLACK)] = state.pin(BLACK);
   progress_independent_value = PieceEval::eval(state);
   piece_stand_opening_value = PieceStandOpening::eval(state);
   piece_stand_ending_value = PieceStandEnding::eval(state);
@@ -299,16 +297,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   progress.update(new_state, last_move);
 
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
-  if ((last_move.ptype() == KING && new_state.getTurn() == BLACK)
-      || ! Board_Table.getShortOffsetNotKnight(Offset32(kw, last_move.to())).zero()
-      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(kw, last_move.from())).zero()))
-    pin_mask[playerToIndex(WHITE)] =
-      osl::effect_util::Pin::make(new_state, WHITE);
-  if ((last_move.ptype() == KING && new_state.getTurn() == WHITE)
-      || ! Board_Table.getShortOffsetNotKnight(Offset32(kb, last_move.to())).zero()
-      || (! last_move.isDrop() && ! Board_Table.getShortOffsetNotKnight(Offset32(kb, last_move.from())).zero()))
-    pin_mask[playerToIndex(BLACK)] =
-      osl::effect_util::Pin::make(new_state, BLACK);
+  pin_mask[playerToIndex(WHITE)] = new_state.pin(WHITE);
+  pin_mask[playerToIndex(BLACK)] = new_state.pin(BLACK);
   progress_independent_value =
     PieceEval::evalWithUpdate(new_state, last_move, progress_independent_value);
   piece_stand_opening_value =

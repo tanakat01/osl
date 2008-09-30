@@ -1,6 +1,7 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/effect_util/additionalOrShadow.h"
 #include "osl/effect_util/effectUtil.h"
+#include "osl/effect_util/effectUtil.tcc"
 
 template <int count_max>
 int osl::effect_util::

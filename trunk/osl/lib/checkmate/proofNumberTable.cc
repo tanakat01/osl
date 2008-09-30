@@ -218,7 +218,7 @@ ProofNumberTable::countLiberty(const NumEffectState& state, Move move) const
 {
   const Player attack = move.player();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state);
+  const King8Info info = state.king8Info(alt(attack));
   return countLiberty(state, info.libertyCount(), move, king, info);
 }
 
@@ -226,7 +226,7 @@ int osl::checkmate::
 ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
-  const King8Info info = King8Info::make(attack, state);
+  const King8Info info = state.king8Info(alt(attack));
   return libertyAfterAllDrop(state, attack, info);
 }
 
@@ -288,7 +288,7 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state);
+  const King8Info info = state.king8Info(alt(attack));
   return libertyAfterAllMove(state, attack, info, king);
 }
 
@@ -323,7 +323,7 @@ ProofNumberTable::attackEstimation(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = King8Info::make(attack, state);
+  const King8Info info = state.king8Info(alt(attack));
   return attackEstimation(state, attack, info, king);
 }
 

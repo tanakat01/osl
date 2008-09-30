@@ -1,6 +1,7 @@
 /* king8Info.cc
  */
 #include "osl/checkmate/king8Info.h"
+#include "osl/state/numEffectState.h"
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/effect_util/pin.h"
 #include <bitset>
@@ -27,24 +28,26 @@ namespace osl
  * @param pos - 盤面上の(Pの玉から長い利きの位置にあるとは限らない)
  * @param pinned - pinされているPの駒のmask
  */
-template<Player P>
-bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos,PieceMask pinned)
+template<Player P> inline
+bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, const PieceMask& pinned,
+  const PieceMask& on_board_defense)
 {
   assert(state.getKingPosition(P)==target);
   assert(pos.isOnBoard());
-  PieceMask pieceMask=state.getEffect(pos)&state.getOnBoardMask(P);
-  pieceMask.reset(KingTraits<P>::index);
+  PieceMask pieceMask = state.getEffect(pos)&on_board_defense;
   if(pieceMask.none()) return false;
   PieceMask pieceMask1=pieceMask&~pinned;
   if(pieceMask1.any()) return true;
-  PieceMask pieceMask2=pieceMask&pinned;
-  while(pieceMask2.any()){
-    int num=pieceMask2.takeOneBit();
+  pieceMask&=pinned;
+  while(pieceMask.any()){
+    int num=pieceMask.takeOneBit();
     Piece p=state.getPieceOf(num);
     assert(p.isOnBoardByOwner(P));
     Position pos1=p.position();
+    assert(Board_Table.getShortOffset(Offset32(pos,target))
+	   == pos-target);
     if(Board_Table.getShortOffset(Offset32(pos1,target))==
-       Board_Table.getShortOffset(Offset32(pos,target))) return true;
+       pos-target) return true;
   }
   return false;
 }
@@ -53,7 +56,8 @@ bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos,Pi
 
 template<osl::Player P,osl::Direction Dir>
 unsigned int osl::checkmate::
-King8Info::hasEffectMask(NumEffectState const& state,Position target,PieceMask pinned)
+King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
+			 PieceMask on_board_defense)
 {
   const Player altP=PlayerTraits<P>::opponent;
   Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
@@ -62,7 +66,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target,PieceMask p
     if(!state.hasEffectBy(P,pos)) // 自分の利きがない
       return 0x10100u<<static_cast<int>(Dir);
     else if(p.isEmpty() &&
-	    !hasEnoughEffect<altP>(state,target,pos,pinned)){ // 相手の利きが少ない
+	    !hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense)){ // 相手の利きが少ない
       // 香車の前の金のように，追加利きを入れないと弱い
       if(state.countEffect(P,pos)>=2 ||
 	 effect_util::AdditionalEffect::hasEffect(state,pos,P))
@@ -75,7 +79,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target,PieceMask p
     }
   }
   else if(!p.isEdge()){
-    if(hasEnoughEffect<altP>(state,target,pos,pinned)) return 0;
+    if(hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense)) return 0;
     if(state.countEffect(P,pos)>=2 ||
        effect_util::AdditionalEffect::hasEffect(state,pos,P))
       return 0x1000000u<<static_cast<int>(Dir);
@@ -90,16 +94,18 @@ const osl::checkmate::King8Info
 #ifdef __GNUC__
 __attribute__ ((noinline))
 #endif
-osl::checkmate::King8Info::make(NumEffectState const& state,Position target,PieceMask pinned)
+osl::checkmate::King8Info::make(NumEffectState const& state,Position target, PieceMask pinned)
 {
-  unsigned int canMoveMask=hasEffectMask<P,UR>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,R>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,DR>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,U>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,D>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,UL>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,L>(state,target,pinned);
-  canMoveMask|=hasEffectMask<P,DL>(state,target,pinned);
+  PieceMask on_board_defense=state.getOnBoardMask(alt(P));
+  on_board_defense.reset(KingTraits<PlayerTraits<P>::opponent>::index);
+  unsigned int canMoveMask=hasEffectMask<P,UR>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,R>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,DR>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,U>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,D>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,UL>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,L>(state,target,pinned,on_board_defense);
+  canMoveMask|=hasEffectMask<P,DL>(state,target,pinned,on_board_defense);
   return King8Info(canMoveMask);
 }
 
@@ -111,9 +117,7 @@ __attribute__ ((noinline))
 osl::checkmate::
 King8Info::make(NumEffectState const& state, Position target)
 {
-  const Player altP=PlayerTraits<P>::opponent;
-  PieceMask pins = effect_util::Pin::make(state,target,altP);
-  return make<P>(state,target,pins);
+  return make<P>(state,target,state.pin(alt(P)));
 }
 
 const osl::checkmate::King8Info osl::checkmate::
