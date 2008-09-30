@@ -289,7 +289,7 @@ namespace osl
 	y_table[y].amplify(plain_table_size+x_table_size);
     }
 
-    CArray3d<signed short, 12, PTYPEO_SIZE, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values は xに折込
+    CArray3d<int, PTYPEO_SIZE, 12, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values は xに折込
   }
 }
 
@@ -376,15 +376,15 @@ PiecePair::compile(const Weights& weights)
 	else if (plain_table[d][ip0][ip1] < 0)
 	  plain = -weights.value(-plain_table[d][ip0][ip1]);
 	for (int i=1; i<=9; ++i) {
-	  x_values[i][d][ip0][ip1] = plain;
+	  x_values[i][ip0][d][ip1] = plain;
 	  if (x_table[i][d][ip0][ip1] > 0)
-	    x_values[i][d][ip0][ip1] += weights.value(x_table[i][d][ip0][ip1]);
+	    x_values[i][ip0][d][ip1] += weights.value(x_table[i][d][ip0][ip1]);
 	  else if (x_table[i][d][ip0][ip1] < 0)
-	    x_values[i][d][ip0][ip1] += -weights.value(-x_table[i][d][ip0][ip1]);
+	    x_values[i][ip0][d][ip1] += -weights.value(-x_table[i][d][ip0][ip1]);
 	  if (y_table[i][d][ip0][ip1] > 0)
-	    y_values[i][d][ip0][ip1] = weights.value(y_table[i][d][ip0][ip1]);
+	    y_values[i][ip0][d][ip1] = weights.value(y_table[i][d][ip0][ip1]);
 	  else if (y_table[i][d][ip0][ip1] < 0)
-	    y_values[i][d][ip0][ip1] = -weights.value(-y_table[i][d][ip0][ip1]);
+	    y_values[i][ip0][d][ip1] = -weights.value(-y_table[i][d][ip0][ip1]);
 	}
       }
     }
@@ -516,8 +516,75 @@ PiecePair::valueCompiled(int offset_id, Position pos0, PtypeO p0, Position pos1,
   assert(! pos0.isPieceStand() && ! pos1.isPieceStand());
   assert(pos0 - pos1 == offsets[offset_id]);
 
-  return x_values[pos0.x()][offset_id][ptypeOIndex(p0)][ptypeOIndex(p1)]
-    + y_values[pos0.y()][offset_id][ptypeOIndex(p0)][ptypeOIndex(p1)];
+  return x_values[pos0.x()][ptypeOIndex(p0)][offset_id][ptypeOIndex(p1)]
+    + y_values[pos0.y()][ptypeOIndex(p0)][offset_id][ptypeOIndex(p1)];
+}
+
+template<int i,int o>
+inline int osl::eval::experimental::
+PiecePair::sum12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase,const int *ybase)
+{
+  const Piece p = *(base_ptr-o);
+  PtypeO p1=p.ptypeO();
+  return 
+    *(xbase+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
+    + *(ybase+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1);
+}
+inline int osl::eval::experimental::
+PiecePair::sum12(NumEffectState const& state,Position base,PtypeO ptypeO)
+{
+  const int *xbase= &x_values[base.x()][ptypeOIndex(ptypeO)][0][ptypeOIndex((PtypeO)0)];
+  const int *ybase= &y_values[base.y()][ptypeOIndex(ptypeO)][0][ptypeOIndex((PtypeO)0)];
+  const Piece* base_ptr= state.getPiecePtr(base);
+  return 
+    sum12One<4,18>(state,base_ptr,xbase,ybase)+
+    + sum12One<3,17>(state,base_ptr,xbase,ybase)
+    + sum12One<2,16>(state,base_ptr,xbase,ybase)
+    + sum12One<1,15>(state,base_ptr,xbase,ybase)
+    + sum12One<0,14>(state,base_ptr,xbase,ybase)
+    + sum12One<5,1>(state,base_ptr,xbase,ybase)
+    + sum12One<11,-1>(state,base_ptr,xbase,ybase)
+    + sum12One<6,-14>(state,base_ptr,xbase,ybase)
+    + sum12One<7,-15>(state,base_ptr,xbase,ybase)
+    + sum12One<8,-16>(state,base_ptr,xbase,ybase)
+    + sum12One<9,-17>(state,base_ptr,xbase,ybase)
+    + sum12One<10,-18>(state,base_ptr,xbase,ybase);
+}
+
+template<int i,int o>
+inline int osl::eval::experimental::
+PiecePair::adjust12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase1,const int *ybase1,const int *xbase2,const int *ybase2)
+{
+  const Piece p = *(base_ptr-o);
+  PtypeO p1=p.ptypeO();
+  return 
+    *(xbase1+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
+    + *(ybase1+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1)
+    - *(xbase2+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
+    - *(ybase2+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1);
+}
+
+inline int osl::eval::experimental::
+PiecePair::adjust12(NumEffectState const& state,Position base,PtypeO pos,PtypeO neg)
+{
+  const int *xbase1= &x_values[base.x()][ptypeOIndex(pos)][0][ptypeOIndex((PtypeO)0)];
+  const int *xbase2= &x_values[base.x()][ptypeOIndex(neg)][0][ptypeOIndex((PtypeO)0)];
+  const int *ybase1= &y_values[base.y()][ptypeOIndex(pos)][0][ptypeOIndex((PtypeO)0)];
+  const int *ybase2= &y_values[base.y()][ptypeOIndex(neg)][0][ptypeOIndex((PtypeO)0)];
+  const Piece* base_ptr= state.getPiecePtr(base);
+  return
+    adjust12One<4,18>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<3,17>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<2,16>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<1,15>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<0,14>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<5,1>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<11,-1>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<6,-14>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<7,-15>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<8,-16>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<9,-17>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<10,-18>(state,base_ptr,xbase1,ybase1,xbase2,ybase2);
 }
 
 int osl::eval::experimental::
@@ -528,49 +595,51 @@ PiecePair::evalWithUpdateCompiled(const NumEffectState& state, Move moved, int l
   const Position to = moved.to();  
 
   // adjust from
-  if (! from.isPieceStand()) {
-    for (size_t i=0; i<offsets.size(); ++i) {
-      const Position target = from + offsets[i];
-      const Piece p = state.getPieceAt(target);
-      if (! p.isPiece()  || p.position() == to)
-        continue;
-      assert(!target.isPieceStand());
-      ret -= valueCompiled(i, p, from, moved.oldPtypeO());      
-    }  
-  }
-  
-  // adjust to
-  if (moved.capturePtype() == PTYPE_EMPTY) 
-  {  
-    for (size_t i=0; i<offsets.size(); ++i) {
-      const Position target = to + offsets[i];
-      const Piece p = state.getPieceAt(target);
-      if (! p.isPiece())
-	continue;
-      assert(!target.isPieceStand());
-      ret += valueCompiled(i, p, to, moved.ptypeO());      
-    }  
+  if (from.isPieceStand()) {
+    ret+=sum12(state,to,moved.ptypeO());
     return ret;
   }
-
-  // adjust with capture
-  for (size_t i=0; i<offsets.size(); ++i) {
-    const Position target = to + offsets[i];
-    const Piece p = state.getPieceAt(target);
-    if (! p.isPiece())
-      continue;
-    assert(!target.isPieceStand());
-    ret += valueCompiled(i, p, to, moved.ptypeO());      
-    if (p.position() == to)
-      continue;
-    ret -= valueCompiled(i, p, to, moved.capturePtypeO());      
+  else{
+    ret-=sum12(state,from,moved.oldPtypeO());
+    // adjust to
+    if (moved.capturePtype() == PTYPE_EMPTY) {
+      ret+=sum12(state,to,moved.ptypeO());
+      const Offset diff = to-from;
+      int capture_i = offset_index[diff.index()];
+      if (capture_i >= 0){
+	PtypeO ptypeO=moved.ptypeO();
+	const int *xbase= &x_values[to.x()][ptypeOIndex(ptypeO)][0][ptypeOIndex((PtypeO)0)];
+	const int *ybase= &y_values[to.y()][ptypeOIndex(ptypeO)][0][ptypeOIndex((PtypeO)0)];
+	PtypeO p1=moved.oldPtypeO();
+	ret+=
+	  *(xbase+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*capture_i+p1)
+	  + *(ybase+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*capture_i+p1);
+      }
+      return ret;
+    }
+    else{
+      // adjust with capture
+      ret+=adjust12(state,to,moved.ptypeO(),moved.capturePtypeO());
+      const Offset diff = to-from;
+      int capture_i = offset_index[diff.index()];
+      if (capture_i >= 0){
+	Position base=to;
+	PtypeO ptypeO1=moved.ptypeO();
+	PtypeO ptypeO2=moved.capturePtypeO();
+	const int *xbase1= &x_values[base.x()][ptypeOIndex(ptypeO1)][0][ptypeOIndex((PtypeO)0)];
+	const int *xbase2= &x_values[base.x()][ptypeOIndex(ptypeO2)][0][ptypeOIndex((PtypeO)0)];
+	const int *ybase1= &y_values[base.y()][ptypeOIndex(ptypeO1)][0][ptypeOIndex((PtypeO)0)];
+	const int *ybase2= &y_values[base.y()][ptypeOIndex(ptypeO2)][0][ptypeOIndex((PtypeO)0)];
+	PtypeO p1=moved.oldPtypeO();
+	ret+=
+	  *(xbase1+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*capture_i+p1)
+	  + *(ybase1+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*capture_i+p1)
+	  - *(xbase2+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*capture_i+p1)
+	  - *(ybase2+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*capture_i+p1);
+      }
+      return ret;
+    }
   }
-  const Offset diff = to - from;
-  int capture_i = offset_index[diff.index()];
-  if (capture_i >= 0)
-    ret -= valueCompiled(capture_i, to, moved.capturePtypeO(), from, moved.oldPtypeO());
-
-  return ret;
 }
 
 int osl::eval::experimental::
