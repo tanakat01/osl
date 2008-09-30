@@ -158,6 +158,7 @@ namespace osl
        * ! isOnBoard(pos) の場合は PIECE_EDGE を返す
        */
       const Piece getPieceAt(Position pos) const { return board[pos.index()];}
+      const Piece* getPiecePtr(Position pos) const { return &board[pos.index()];}
       const Piece getPieceOnBoard(Position pos) const
       {
 	assert(pos.isOnBoard());
