@@ -520,15 +520,15 @@ PiecePair::valueCompiled(int offset_id, Position pos0, PtypeO p0, Position pos1,
     + y_values[pos0.y()][ptypeOIndex(p0)][offset_id][ptypeOIndex(p1)];
 }
 
-template<int i,int o>
+template <int Direction, int Offset>
 inline int osl::eval::experimental::
 PiecePair::sum12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase,const int *ybase)
 {
-  const Piece p = *(base_ptr-o);
+  const Piece p = *(base_ptr-Offset);
   PtypeO p1=p.ptypeO();
   return 
-    *(xbase+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
-    + *(ybase+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1);
+      *(xbase+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*Direction+p1)
+    + *(ybase+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*Direction+p1);
 }
 inline int osl::eval::experimental::
 PiecePair::sum12(NumEffectState const& state,Position base,PtypeO ptypeO)
@@ -551,17 +551,17 @@ PiecePair::sum12(NumEffectState const& state,Position base,PtypeO ptypeO)
     + sum12One<10,-18>(state,base_ptr,xbase,ybase);
 }
 
-template<int i,int o>
+template<int Direction, int Offset>
 inline int osl::eval::experimental::
 PiecePair::adjust12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase1,const int *ybase1,const int *xbase2,const int *ybase2)
 {
-  const Piece p = *(base_ptr-o);
+  const Piece p = *(base_ptr-Offset);
   PtypeO p1=p.ptypeO();
   return 
-    *(xbase1+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
-    + *(ybase1+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1)
-    - *(xbase2+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*i+p1)
-    - *(ybase2+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*i+p1);
+      *(xbase1+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*Direction+p1)
+    + *(ybase1+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*Direction+p1)
+    - *(xbase2+(&x_values[0][0][1][0]-&x_values[0][0][0][0])*Direction+p1)
+    - *(ybase2+(&y_values[0][0][1][0]-&y_values[0][0][0][0])*Direction+p1);
 }
 
 inline int osl::eval::experimental::
