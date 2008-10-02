@@ -654,6 +654,27 @@ KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& t
     val[w] -= table[index<WHITE>(state, white_king, -1)];
   return val;
 }
+
+const osl::CArray<int,2> osl::eval::experimental::
+KingXBlockedYBase::eval(const osl::state::NumEffectState &state,
+			const table_t& table)
+{
+  CArray<int,2> val = {{0,0}};
+  const Position black_king = state.getKingPosition<BLACK>();
+  const Position white_king = state.getKingPosition<WHITE>();
+  const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
+  if (KingXBlockedBase::isBlocked<BLACK>(state, 1))
+    val[b] += table[index<BLACK>(state, black_king, 1)];
+  if (KingXBlockedBase::isBlocked<BLACK>(state, -1))
+    val[b] += table[index<BLACK>(state, black_king, -1)];
+
+  if (KingXBlockedBase::isBlocked<WHITE>(state, 1))
+    val[w] -= table[index<WHITE>(state, white_king, 1)];
+  if (KingXBlockedBase::isBlocked<WHITE>(state, -1))
+    val[w] -= table[index<WHITE>(state, white_king, -1)];
+  return val;
+}
+
 inline
 std::pair<osl::CArray<int,2>,osl::CArray<int,2> > 
 osl::eval::experimental::
@@ -696,8 +717,91 @@ KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move
   return std::make_pair(val_o, val_e);
 }
 
+inline
+std::pair<osl::CArray<int,2>,osl::CArray<int,2> > 
+osl::eval::experimental::
+KingXBlockedYBase::evalWithUpdate(const NumEffectState &new_state,
+				  Move last_move,
+				  const CArray<int,2>& last_value_o,
+				  const CArray<int,2>& last_value_e,
+				  const KingXBlockedBase::table_t& table_o,
+				  const KingXBlockedBase::table_t& table_e,
+				  const table_t& ytable_o,
+				  const table_t& ytable_e)
+{
+  CArray<int,2> val_o = last_value_o;
+  CArray<int,2> val_e = last_value_e;
+  const Position black_king = new_state.getKingPosition<BLACK>();
+  const Position white_king = new_state.getKingPosition<WHITE>();
+  BoardMask mask = new_state.changedEffects();
+  mask.set(last_move.from()); mask.set(last_move.to());
+  if (mask.anyInRange(Board_Mask_Table3x3.mask(black_king))) 
+  {
+    const int b = playerToIndex(BLACK);
+    val_o[b] = val_e[b]= 0;
+    if (KingXBlockedBase::isBlocked<BLACK>(new_state, 1)) {
+      val_o[b] += table_o[KingXBlockedBase::index<BLACK>(new_state, black_king, 1)];
+      val_o[b] += ytable_o[index<BLACK>(new_state, black_king, 1)];
+      val_e[b] += table_e[KingXBlockedBase::index<BLACK>(new_state, black_king, 1)];
+      val_e[b] += ytable_e[index<BLACK>(new_state, black_king, 1)];
+    }
+    if (KingXBlockedBase::isBlocked<BLACK>(new_state, -1)) {
+      val_o[b] += table_o[KingXBlockedBase::index<BLACK>(new_state, black_king, -1)];
+      val_o[b] += ytable_o[index<BLACK>(new_state, black_king, -1)];
+      val_e[b] += table_e[KingXBlockedBase::index<BLACK>(new_state, black_king, -1)];
+      val_e[b] += ytable_e[index<BLACK>(new_state, black_king, -1)];
+    }
+  }
+  if (mask.anyInRange(Board_Mask_Table3x3.mask(white_king)))
+  {
+    const int w = playerToIndex(WHITE);
+    val_o[w] = val_e[w]= 0;
+    if (KingXBlockedBase::isBlocked<WHITE>(new_state, 1)) {
+      val_o[w] -= table_o[KingXBlockedBase::index<WHITE>(new_state, white_king, 1)];
+      val_o[w] -= ytable_o[index<WHITE>(new_state, white_king, 1)];
+      val_e[w] -= table_e[KingXBlockedBase::index<WHITE>(new_state, white_king, 1)];
+      val_e[w] -= ytable_e[index<WHITE>(new_state, white_king, 1)];
+    }
+    if (KingXBlockedBase::isBlocked<WHITE>(new_state, -1)) {
+      val_o[w] -= table_o[KingXBlockedBase::index<WHITE>(new_state, white_king, -1)];
+      val_o[w] -= ytable_o[index<WHITE>(new_state, white_king, -1)];
+      val_e[w] -= table_e[KingXBlockedBase::index<WHITE>(new_state, white_king, -1)];
+      val_e[w] -= ytable_e[index<WHITE>(new_state, white_king, -1)];
+    }
+  }
+  return std::make_pair(val_o, val_e);
+}
+
+template <osl::Player P>
+int osl::eval::experimental::KingXBlockedYBase::index(
+  const NumEffectState &state,
+  Position king, int diff)
+{
+  const int king_x = king.x();
+  if (P == BLACK)
+  {
+    const int king_y = king.y();
+    const int target_x = (king_x > 5) ? 10 - king_x : king_x;
+    int x_diff = diff;
+    if (king_x >= 6)
+      x_diff = -x_diff;
+    return (target_x - 1 + (x_diff == 1 ? 0 : 5)) * 9 + king_y - 1;
+  }
+  else
+  {
+    const int king_y = 10 - king.y();
+    const int target_x = (king_x > 5) ? 10 - king_x : king_x;
+    int x_diff = diff;
+    if (king_x >= 5)
+      x_diff = -x_diff;
+    return (target_x - 1 + (x_diff == 1 ? 0 : 5)) * 9 + king_y - 1;
+  }
+}
+
 template <bool Opening>
 osl::misc::CArray<int, 10> osl::eval::experimental::KingXBlocked<Opening>::table;
+template <bool Opening>
+osl::misc::CArray<int, 90> osl::eval::experimental::KingXBlockedY<Opening>::table;
 
 template <bool Opening>
 void osl::eval::experimental::
@@ -713,9 +817,20 @@ osl::eval::experimental::
 KingXBlockedBoth::evalWithUpdate(const NumEffectState &new_state, Move last_move,
 				 const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e)
 {
-  return KingXBlockedBase::evalWithUpdate
+  return KingXBlockedYBase::evalWithUpdate
     (new_state, last_move, last_value_o, last_value_e, 
-     KingXBlocked<true>::table, KingXBlocked<false>::table);
+     KingXBlocked<true>::table, KingXBlocked<false>::table,
+     KingXBlockedY<true>::table, KingXBlockedY<false>::table);
+}
+
+template <bool Opening>
+void osl::eval::experimental::
+KingXBlockedY<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < table.size(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
 }
 
 
@@ -785,6 +900,8 @@ namespace osl
       template class King8EffectDefensePosition<false>;
       template class KingXBlocked<true>;
       template class KingXBlocked<false>;
+      template class KingXBlockedY<true>;
+      template class KingXBlockedY<false>;
       template class AnagumaEmpty<true>;
       template class AnagumaEmpty<false>;
     }

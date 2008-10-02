@@ -179,17 +179,18 @@ namespace osl
       {
 	enum { DIM = 10 };
 	typedef CArray<int, 10> table_t;
-	static const CArray<int,2> eval(const osl::state::NumEffectState &state, const table_t& table);
-	static std::pair<CArray<int,2>,CArray<int,2> > 
-	evalWithUpdate(const osl::state::NumEffectState &state, Move laste_move,
-		       const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e,
-		       const table_t&, const table_t&);
-
+	static const CArray<int,2> eval(const NumEffectState &state,
+					const table_t& table);
 	template <osl::Player P>
 	static int index(const NumEffectState &state, Position king, int diff);
 	template <osl::Player P>
 	static bool isBlocked(const NumEffectState &state,
 			      int diff);
+	static std::pair<CArray<int,2>,CArray<int,2> > 
+	evalWithUpdate(const NumEffectState &new_state, Move last_move,
+		       const CArray<int,2>& last_value_o,
+		       const CArray<int,2>& last_value_e,
+		       const table_t& table_o, const table_t& table_e);
       };
       class KingXBlockedBoth;
       template <bool Opening>
@@ -212,11 +213,51 @@ namespace osl
       class KingXBlockedEnding : public KingXBlocked<false>
       {
       };
+
+      struct KingXBlockedYBase// : public KingXBlockedBase
+      {
+	enum { DIM = 90 };
+	typedef CArray<int, 90> table_t;
+	static const CArray<int,2> eval(const NumEffectState &state,
+					const table_t& table);
+	static std::pair<CArray<int,2>,CArray<int,2> > 
+	evalWithUpdate(const NumEffectState &state, Move laste_move,
+		       const CArray<int,2>& last_value_o,
+		       const CArray<int,2>& last_value_e,
+		       const KingXBlockedBase::table_t&,
+		       const KingXBlockedBase::table_t&,
+		       const table_t&, const table_t&);
+	template <osl::Player P>
+	static int index(const NumEffectState &state, Position king, int diff);
+      };
+
+      template <bool Opening>
+      class KingXBlockedY : public KingXBlockedYBase
+      {
+	friend class KingXBlockedBoth;
+      public:
+	static void setUp(const Weights &weights);
+	static const CArray<int,2> eval(const NumEffectState &state)
+	{
+	  return KingXBlockedYBase::eval(state, table);
+	}
+      private:
+	static table_t table;
+      };
+
+      class KingXBlockedYOpening : public KingXBlockedY<true>
+      {
+      };
+      class KingXBlockedYEnding : public KingXBlockedY<false>
+      {
+      };
+
       struct KingXBlockedBoth : public KingXBlockedBase
       {
 	static std::pair<CArray<int,2>,CArray<int,2> > 
 	evalWithUpdate(const NumEffectState &new_state, Move last_move,
-		       const CArray<int,2>& last_value_o, const CArray<int,2>& last_value_e);
+		       const CArray<int,2>& last_value_o,
+		       const CArray<int,2>& last_value_e);
       };
 
       template <bool Opening>

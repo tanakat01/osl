@@ -93,6 +93,30 @@ int osl::eval::experimental::PieceStand<Opening>::eval(
 }
 
 
+
+template <bool Opening>
+osl::misc::CArray<int, 21>
+osl::eval::experimental::NonPawnPieceStand<Opening>::table;
+
+template <bool Opening>
+void osl::eval::experimental::
+NonPawnPieceStand<Opening>::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    table[i] = weights.value(i);
+  }
+}
+
+template <bool Opening>
+int osl::eval::experimental::
+NonPawnPieceStand<Opening>::eval(int black_count, int white_count)
+{
+  return table[black_count] - table[white_count];
+}
+
+
+
 namespace osl
 {
   namespace eval
@@ -101,6 +125,8 @@ namespace osl
     {
       template class PieceStand<true>;
       template class PieceStand<false>;
+      template class NonPawnPieceStand<true>;
+      template class NonPawnPieceStand<false>;
     }
   }
 }
