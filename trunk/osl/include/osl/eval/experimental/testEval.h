@@ -53,6 +53,7 @@ namespace osl
 	CArray<int,2> king25_empty_opening_value, king25_empty_ending_value;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
+	CArray<int, 2> non_pawn_stand_count;
 	int black_attack_effect, black_attack_piece,
 	  white_attack_effect, white_attack_piece;
 	int black_defense_effect, black_defense_piece,

@@ -9,6 +9,7 @@
 #include "osl/eval/experimental/king8.h"
 #include "osl/effect_util/pin.h"
 #include "osl/oslConfig.h"
+#include "osl/pieceStand.h"
 
 #include <fstream>
 
@@ -84,10 +85,13 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KnightAdvanceOpening>(is);
   read_count += setUpOne<AllMajorOpening>(is);
   read_count += setUpOne<KingXBlockedOpening>(is);
+  read_count += setUpOne<KingXBlockedYOpening>(is);
   read_count += setUpOne<RookPawnOpening>(is);
   read_count += setUpOne<AllGoldOpening>(is);
   read_count += setUpOne<PtypeXOpening>(is);
   read_count += setUpOne<PtypeYOpening>(is);
+  read_count += setUpOne<AnagumaEmptyOpening>(is);
+  read_count += setUpOne<NonPawnPieceStandOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -102,10 +106,13 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KnightAdvanceEnding>(is);
   read_count += setUpOne<AllMajorEnding>(is);
   read_count += setUpOne<KingXBlockedEnding>(is);
+  read_count += setUpOne<KingXBlockedYEnding>(is);
   read_count += setUpOne<RookPawnEnding>(is);
   read_count += setUpOne<AllGoldEnding>(is);
   read_count += setUpOne<PtypeXEnding>(is);
   read_count += setUpOne<PtypeYEnding>(is);
+  read_count += setUpOne<AnagumaEmptyEnding>(is);
+  read_count += setUpOne<NonPawnPieceStandEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -159,6 +166,17 @@ TestEval::TestEval(const NumEffectState &state)
     if (state.getPieceOf(i).owner() == BLACK)
       ++black_gold_count;
   }
+  non_pawn_stand_count.fill(0);
+  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  {
+    const Ptype ptype = osl::PieceStand::order[i];
+    if (ptype == PAWN)
+      continue;
+    non_pawn_stand_count[PlayerTraits<BLACK>::index] +=
+      state.countPiecesOnStand(osl::BLACK, ptype);
+    non_pawn_stand_count[PlayerTraits<WHITE>::index] += 
+      state.countPiecesOnStand(osl::WHITE, ptype);
+  }
   pin_mask[playerToIndex(WHITE)] = state.pin(WHITE);
   pin_mask[playerToIndex(BLACK)] = state.pin(BLACK);
   progress_independent_value = PieceEval::eval(state);
@@ -173,6 +191,11 @@ TestEval::TestEval(const NumEffectState &state)
   knight_advance[0] = KnightAdvanceOpening::eval(state);
   knight_advance[1] = KnightAdvanceEnding::eval(state);
   kingx_blocked_opening = KingXBlockedOpening::eval(state);
+  {
+    CArray<int, 2> tmp = KingXBlockedYOpening::eval(state);
+    kingx_blocked_opening[0] += tmp[0];
+    kingx_blocked_opening[1] += tmp[1];
+  }
   
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
@@ -183,7 +206,8 @@ TestEval::TestEval(const NumEffectState &state)
     PinOpening::eval(state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
-    AllGoldOpening::eval(black_gold_count);
+    AllGoldOpening::eval(black_gold_count) + AnagumaEmptyOpening::eval(state) +
+    NonPawnPieceStandOpening::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
 
   king8_empty_opening   = King8EffectEmptyPositionOpening::eval(state);
   king8_defense_opening = King8EffectDefensePositionOpening::eval(state);
@@ -214,13 +238,19 @@ TestEval::TestEval(const NumEffectState &state)
 		    pin_mask[playerToIndex(WHITE)]);
 
   kingx_blocked_ending = KingXBlockedEnding::eval(state);
+  {
+    CArray<int, 2> tmp = KingXBlockedYEnding::eval(state);
+    kingx_blocked_ending[0] += tmp[0];
+    kingx_blocked_ending[1] += tmp[1];
+  }
   recalculated_progress_value +=
     NoPawnOnStandEnding::eval(state, black_pawn_count) +
     GoldRetreatEnding::eval(state) + SilverRetreatEnding::eval(state) +
     knight_advance[1] + AllMajorEnding::eval(black_major_count) +
     kingx_blocked_ending[0] + kingx_blocked_ending[1] + 
     RookPawnEnding::eval(state) +
-    AllGoldEnding::eval(black_gold_count);
+    AllGoldEnding::eval(black_gold_count) + AnagumaEmptyEnding::eval(state) +
+    NonPawnPieceStandEnding::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
 
   king8_empty_ending  = King8EffectEmptyPositionEnding::eval(state);
   king8_defense_ending= King8EffectDefensePositionEnding::eval(state);
@@ -240,7 +270,8 @@ TestEval::TestEval(const NumEffectState &state)
   ptypey_opening = PtypeYOpening::eval(state);
   ptypey_ending = PtypeYEnding::eval(state);
 
-  pawn_empty_opening = pawn_empty_ending = 0;
+  pawn_empty_opening = 0;
+  pawn_empty_ending = 0;
   invalidateCache();
 }
 
@@ -279,6 +310,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
       else
 	--black_pawn_count;
     }
+    else
+    {
+      ++non_pawn_stand_count[playerToIndex(last_move.player())];
+    }
     if (isMajorBasic(base))
     {
       if (last_move.player() == BLACK)
@@ -293,6 +328,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
       else
 	--black_gold_count;
     }
+  }
+  if (last_move.isDrop() && last_move.ptype() != PAWN)
+  {
+    --non_pawn_stand_count[playerToIndex(last_move.player())];
   }
   progress.update(new_state, last_move);
 
@@ -338,7 +377,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     PinOpening::eval(new_state,
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
-    AllGoldOpening::eval(black_gold_count);
+    AllGoldOpening::eval(black_gold_count) + AnagumaEmptyOpening::eval(new_state) + NonPawnPieceStandOpening::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
   
   {
     std::pair<CArray<int,2>,CArray<int,2> > oe
@@ -391,7 +430,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     knight_advance[1] + AllMajorEnding::eval(black_major_count) +
     kingx_blocked_ending[0] + kingx_blocked_ending[1] +
     RookPawnEnding::eval(new_state) +
-    AllGoldEnding::eval(black_gold_count);
+    AllGoldEnding::eval(black_gold_count) + AnagumaEmptyEnding::eval(new_state) +
+    NonPawnPieceStandEnding::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
   {
     // optimization memo: 
     // king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);

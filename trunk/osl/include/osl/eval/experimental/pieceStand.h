@@ -65,6 +65,24 @@ namespace osl
       class PieceStandEnding : public PieceStand<false>
       {
       };
+
+      template <bool Opening>
+      class NonPawnPieceStand
+      {
+	static CArray<int, 21> table;
+      public:
+	enum { DIM = 21 };
+	NonPawnPieceStand() { };
+	static void setUp(const Weights &weights);
+	static int eval(int black_count, int white_count);
+      };
+
+      class NonPawnPieceStandOpening : public NonPawnPieceStand<true>
+      {
+      };
+      class NonPawnPieceStandEnding : public NonPawnPieceStand<false>
+      {
+      };
     }
   }
 }
