@@ -795,8 +795,13 @@ namespace osl
       static 
       void prologue(state_t& s, Position from, Position to, int promoteMask,
 		    Piece& oldPiece, int& num, 
-		    PtypeO& oldPtypeO, PtypeO& new_ptypeo)
+		    PtypeO& oldPtypeO, PtypeO& new_ptypeo,
+		    CArray<PieceMask,2>& pin_backup,
+		    CArray<bool,2>& valid_pin_backup)
       {
+	pin_backup = s.pin_cache;
+	valid_pin_backup = s.valid_pin;
+
 	oldPiece=s.getPieceAt(from);
 	Piece newPiece=oldPiece.promoteWithMask(promoteMask);
 	newPiece+=(to-from);
@@ -830,7 +835,9 @@ namespace osl
       }
       static 
       void epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
-		    int num, PtypeO oldPtypeO, PtypeO newPtypeO)
+		    int num, PtypeO oldPtypeO, PtypeO newPtypeO,
+		    const CArray<PieceMask,2>& pin_backup,
+		    const CArray<bool,2>& valid_pin_backup)
       {
 	s.setPieceOf(num,oldPiece);
 	s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,newPtypeO,to,num);
@@ -841,6 +848,8 @@ namespace osl
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num);
 	s.effects.invalidateChangedEffects();
 	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
+	s.pin_cache = pin_backup;
+	s.valid_pin = valid_pin_backup;
       }
     };
   
@@ -854,9 +863,9 @@ namespace osl
       Piece oldPiece;
       int num;
       PtypeO oldPtypeO, newPtypeO;
-      CArray<PieceMask,2> pin_backup = s.pin_cache;
-      CArray<bool,2> valid_pin_backup = s.valid_pin;
-      prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO);
+      CArray<PieceMask,2> pin_backup;
+      CArray<bool,2> valid_pin_backup;
+      prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
 
       if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
 	{
@@ -873,9 +882,7 @@ namespace osl
 	  s.changeTurn();
 	}
 
-      epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO);
-      s.pin_cache = pin_backup;
-      s.valid_pin = valid_pin_backup;
+      epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
     }
 
     template<Player P,typename BaseState>
@@ -888,8 +895,13 @@ namespace osl
       static 
       void prologue(state_t& s, Position to, Ptype ptype,
 		    Piece& oldPiece, int& num, PtypeO& ptypeO, 
-		    int& numIndex, mask_t& numMask)
+		    int& numIndex, mask_t& numMask,
+		    CArray<PieceMask,2>& pin_backup,
+		    CArray<bool,2>& valid_pin_backup)
       {
+	pin_backup = s.pin_cache;
+	valid_pin_backup = s.valid_pin;
+
 #if OSL_WORDSIZE == 64
 	numIndex=0;
 #elif OSL_WORDSIZE == 32
@@ -924,7 +936,9 @@ namespace osl
 
       static 
       void epilogue(state_t& s, Position to, Piece oldPiece, 
-		    int num, PtypeO ptypeO, int numIndex, mask_t numMask)
+		    int num, PtypeO ptypeO, int numIndex, mask_t numMask,
+		    const CArray<PieceMask,2>& pin_backup,
+		    const CArray<bool,2>& valid_pin_backup)
       {
 	s.standMask(P).xorMask(numIndex,numMask);
 	s.getOnBoardMask(P).xorMask(numIndex,numMask);
@@ -934,6 +948,8 @@ namespace osl
 	s.setPieceOf(num,oldPiece);
 	s.effects.invalidateChangedEffects();
 	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
+	s.pin_cache = pin_backup;
+	s.valid_pin = valid_pin_backup;
       }
     };
   
@@ -947,9 +963,9 @@ namespace osl
       PtypeO ptypeO;
       int num, numIndex;
       mask_t numMask;
-      CArray<PieceMask,2> pin_backup = s.pin_cache;
-      CArray<bool,2> valid_pin_backup = s.valid_pin;
-      prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask);
+      CArray<PieceMask,2> pin_backup;
+      CArray<bool,2> valid_pin_backup;
+      prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup);
 
       if (ptype==PAWN)
 	{
@@ -965,9 +981,7 @@ namespace osl
 	  func(to);
 	  s.changeTurn();
 	}
-      epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask);
-      s.pin_cache = pin_backup;
-      s.valid_pin = valid_pin_backup;
+      epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup);
     }
 
     template<Player P,typename BaseState>
@@ -982,8 +996,13 @@ namespace osl
 		    int promoteMask,
 		    Piece& oldPiece, PtypeO& oldPtypeO, PtypeO& capturePtypeO, 
 		    PtypeO& new_ptypeo, int& num0, int& num1, 
-		    int& num1Index, mask_t& num1Mask)
+		    int& num1Index, mask_t& num1Mask,
+		    CArray<PieceMask,2>& pin_backup,
+		    CArray<bool,2>& valid_pin_backup)
       {
+	pin_backup = s.pin_cache;
+	valid_pin_backup = s.valid_pin;
+
 	num1=target.number();
 	num1Index=PieceMask::numToIndex(num1);
 	num1Mask=PieceMask::numToMask(num1);
@@ -1024,7 +1043,9 @@ namespace osl
       void epilogue(state_t& s, Position from, Position to, Piece target, 
 		    Piece oldPiece, PtypeO oldPtypeO, PtypeO capturePtypeO, 
 		    PtypeO newPtypeO, int num0, int num1, 
-		    int num1Index, mask_t num1Mask)
+		    int num1Index, mask_t num1Mask,
+		    const CArray<PieceMask,2>& pin_backup,
+		    const CArray<bool,2>& valid_pin_backup)
       {
 	s.standMask(P).xorMask(num1Index,num1Mask);
 	s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
@@ -1038,6 +1059,8 @@ namespace osl
 	s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num0);
 	s.effects.invalidateChangedEffects();
 	s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
+	s.pin_cache = pin_backup;
+	s.valid_pin = valid_pin_backup;
       }
     
     };
@@ -1052,10 +1075,10 @@ namespace osl
       PtypeO oldPtypeO, capturePtypeO, newPtypeO;
       int num0, num1, num1Index;
       mask_t num1Mask;
-      CArray<PieceMask,2> pin_backup = s.pin_cache;
-      CArray<bool,2> valid_pin_backup = s.valid_pin;
+      CArray<PieceMask,2> pin_backup;
+      CArray<bool,2> valid_pin_backup;
       prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-	       capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask);
+	       capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
 
       s.changeTurn();
       const Ptype capturePtype=target.ptype();
@@ -1087,9 +1110,7 @@ namespace osl
       s.changeTurn();
 
       epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
-	       num0, num1, num1Index,num1Mask);
-      s.pin_cache = pin_backup;
-      s.valid_pin = valid_pin_backup;
+	       num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
     }
 
     template <class BaseState>
