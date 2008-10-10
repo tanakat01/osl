@@ -1,4 +1,3 @@
-#define SIMPLE_STATE_ONLY
 /**
  * 以前，ゲーム情報学研究会で発表した例題を高速に実行できるかどうかのチェック
  * なお，以前は
@@ -6,16 +5,13 @@
  * という結果だった．
  */
 #include "osl/record/csaString.h"
-#include "osl/simpleState.h"
-#include "osl/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
+#include "osl/state/hashEffectState.h"
 
-#ifndef SIMPLE_STATE_ONLY
+#ifdef MORE_STATE
 #  include "osl/boardBitEffect.h"
 #  include "osl/signatureEffect.h"
-#  include "osl/numSimpleEffect.h"
-#  include "osl/numEffectState.h"
-#  include "osl/evalHashEffectState.h"
-#endif // SIMPLE_STAFF_ONLY
+#endif 
 
 #ifdef PPAIR_PERF
 #  include "osl/piecePairEval.h"
@@ -26,8 +22,8 @@
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_generator/allMoves.tcc"
 #include "osl/move_action/store.h"
-#include "osl/applyMove.h"
-#include "osl/perfmon.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/misc/perfmon.h"
 #include <iostream>
 #include <time.h>
 #include <sys/time.h>
@@ -156,16 +152,13 @@ int main(int argc,char **argv){
   bool directMode=false;
   bool effectMode=false;
   bool hashMode=false;
-  bool evalMode=false;
-  bool evalMoveMode=false;
-  bool simpleMode=false;
   bool boardBitMode=false;
   bool signatureMode=false;
   int level=3;
   extern char *optarg;
 
   char c;
-  while ((c = getopt(argc, argv, "l:dehpPEmsbS")) != EOF)
+  while ((c = getopt(argc, argv, "l:dehpPbS")) != EOF)
     {
       switch(c)
 	{
@@ -176,12 +169,6 @@ int main(int argc,char **argv){
 	case 'e':	effectMode=true;
 	  break;
 	case 'h':	hashMode=true;
-	  break;
-	case 'E':	evalMode=true;
-	  break;
-	case 'm':	evalMoveMode=true;
-	  break;
-	case 's':	simpleMode=true;
 	  break;
 	case 'b':	boardBitMode=true;
 	  break;
@@ -214,42 +201,8 @@ int main(int argc,char **argv){
   maxLevel=level;
   moveCount=0;
   dropCount=0;
-  clock_start();
-#ifndef SIMPLE_STATE_ONLY
-  if(evalMoveMode){
-    std::cerr << evalMode << std::endl;
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    EvalHashEffectState eState(hState);
-    
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
-      std::cerr << "is not implemented yet" << std::endl;
-#ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,EvalHashEffectState,true>(eState,0);
-#endif
-    }
-    else{
-      nextMoves<BLACK,EvalHashEffectState,true>(eState,0);
-    }
-  }
-  else if(evalMode){
-    std::cerr << "evalMode" << std::endl;
-    NumEffectState neState(state);
-    HashEffectState hState(neState);
-    EvalHashEffectState eState(hState);
-    
-    if(directMode){
-      std::cerr << "directMode" << std::endl;
-#ifdef ENABLE_DIRECT_MODE
-      nextMovesDirect<BLACK,EvalHashEffectState,false>(eState,0);
-#endif
-    }
-    else{
-      nextMoves<BLACK,EvalHashEffectState,false>(eState,0);
-    }
-  }
-  else if(hashMode){
+  misc::PerfMon timer;
+  if(hashMode){
     std::cerr << "hashMode" << std::endl;
     NumEffectState neState(state);
     HashEffectState hState(neState);
@@ -279,6 +232,7 @@ int main(int argc,char **argv){
     }
   }
   else
+#ifdef MORE_STATE
 #ifndef PPAIR_PERF
     if(signatureMode){
       std::cerr << "signatureMode" << std::endl;
@@ -315,7 +269,6 @@ int main(int argc,char **argv){
       }
       else
 #endif /* ifndef PPAIR_PERF */
-#endif /* ifndef SIMPLE_STATE_ONLY */
 	if(simpleMode){
 	  std::cerr << "simpleMode" << std::endl;
 	  SimpleState sState(state);
@@ -330,7 +283,9 @@ int main(int argc,char **argv){
 	    nextMoves<BLACK,SimpleState,false>(sState,0);
 	  }
 	}
-	else{
+	else
+#endif /* MORE_STATE */
+	{
 	  PawnMaskState pState(state);
 
 	  if(directMode){
@@ -344,7 +299,7 @@ int main(int argc,char **argv){
 	      nextMoves<BLACK,PawnMaskState,false>(pState,0);
 	    }
 	}
-  clock_stop("total", moveCount+1);
+  timer.stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
     ",dropCount=" << dropCount << std::endl;
 
