@@ -33,8 +33,8 @@ CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPT
 
 PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
   pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc \
-  progress_perf.cc rating-perf.cc see-perf.cc
-# commented out because their compilation take very long time: checkMovePerf.cc simpleMovePerf.cc fixedDepthSearchPerf.cc
+  progress_perf.cc rating-perf.cc see-perf.cc simpleMovePerf.cc
+# commented out because their compilation take very long time: checkMovePerf.cc  fixedDepthSearchPerf.cc
 EVAL_SRCS = show-state.cc show-progresseval.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
