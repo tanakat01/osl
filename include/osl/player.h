@@ -1,5 +1,6 @@
 #ifndef _PLAYER_H
 #define _PLAYER_H
+#include <boost/static_assert.hpp>
 #include <cassert>
 #include <iosfwd>
 namespace osl{
@@ -29,6 +30,13 @@ namespace osl{
   inline int playerToMask(Player player){
     return static_cast<int>(player);
   }
+
+  // These codes are intentionally DECLARED and NOT IMPLEMENTED.
+  // you will get link error here if you write code such as "value += v * piece.owner() == BLACK ? 1.0 : -1.0;"
+  int operator+(Player, int);	int operator+(int, Player);	
+  int operator-(Player, int);	int operator-(int, Player);	
+  int operator*(Player, int);	int operator*(int, Player);	
+  int operator/(Player, int);	int operator/(int, Player);	
   
   /**
    * cast等で作られたplayerが正しいかどうかを返す

@@ -13,6 +13,7 @@ class playerTest : public CppUnit::TestFixture {
  public:
   void testAlt();
   void testShow();
+  void testLinkError();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(playerTest);
@@ -28,6 +29,15 @@ void playerTest::testShow(){
     std::cout << BLACK << std::endl;
     std::cout << WHITE << std::endl;
   }
+}
+
+void playerTest::testLinkError()
+{
+#if 0
+  int a = BLACK + 1;
+  int b = 1 - WHITE;
+  int b = 3 * WHITE == BLACK ? 1 : -1;
+#endif
 }
 // ;;; Local Variables:
 // ;;; mode:c++
