@@ -5,7 +5,7 @@
 #include <iostream>
 #include <fstream>
 
-osl::misc::CArray<int, 5>
+osl::misc::CArray<int, 25>
 osl::progress::experimental::TestProgress::effect_weight;
 osl::misc::CArray<int, osl::Piece::SIZE>
 osl::progress::experimental::TestProgress::stand_weight;
@@ -20,7 +20,7 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
   std::ifstream is(filename);
   int read_count = 0;
 
-  osl::eval::experimental::Weights weights(5);
+  osl::eval::experimental::Weights weights(25);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     int val;
@@ -61,6 +61,16 @@ bool osl::progress::experimental::TestProgress::setUp()
 }
 
 template <osl::Player P>
+int osl::progress::experimental::TestProgress::index(
+  Position king, Position target)
+{
+  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
+  const int y_diff = (P == BLACK ? king.y() - target.y() :
+		      target.y() - king.y()) + 2; // [-2, 2] + 2
+  return x_diff * 5 + y_diff;
+}
+
+template <osl::Player P>
 int osl::progress::experimental::TestProgress::progressOne(
   const NumEffectState &state)
 {
@@ -77,7 +87,7 @@ int osl::progress::experimental::TestProgress::progressOne(
       const Position target(min_x+dx,min_y+dy);
       result +=
 	state.countEffect(PlayerTraits<P>::opponent, target) *
-	effect_weight[std::abs(target.x() - king.x())];
+	effect_weight[index<P>(king, target)];
     }
   }
   return result;
@@ -113,8 +123,13 @@ void osl::progress::experimental::TestProgress::update(
   const NumEffectState &new_state,
   Move last_move)
 {
-  progresses[PlayerTraits<BLACK>::index] = progressOne<BLACK>(new_state);
-  progresses[PlayerTraits<WHITE>::index] = progressOne<WHITE>(new_state);
+  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
+  BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
+  bool king_move = last_move.ptype() == KING;
+  if ((king_move && new_state.getTurn() == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
+    progresses[PlayerTraits<WHITE>::index] = progressOne<WHITE>(new_state);
+  if ((king_move && new_state.getTurn() == WHITE) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
+    progresses[PlayerTraits<BLACK>::index] = progressOne<BLACK>(new_state);
 
   Ptype captured = last_move.capturePtype();
   if (last_move.isDrop())

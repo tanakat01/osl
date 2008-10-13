@@ -1,6 +1,7 @@
 /* midgameEval.t.cc
  */
 #include "osl/eval/experimental/testEval.h"
+#include "osl/progress/experimental/testProgress.h"
 #include "osl/eval/experimental/kingTable.h"
 #include "osl/state/numEffectState.h"
 #include "../consistencyTest.h"
@@ -37,6 +38,7 @@ extern bool isShortTest;
 void TestEvalTest::testInit()
 {
   CPPUNIT_ASSERT(TestEval::setUp());
+  CPPUNIT_ASSERT(osl::progress::experimental::TestProgress::setUp());
 }
 
 void TestEvalTest::testConsistentUpdate()

@@ -16,12 +16,14 @@ namespace osl
       {
       private:
 	static bool initialized_flag;
-	static CArray<int, 5> effect_weight;
+	static CArray<int, 25> effect_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static int max_progress;
 	CArray<int, 2> progresses, stand_progresses;
 	template <Player P>
 	static int progressOne(const NumEffectState &state);
+	template <Player P>
+	static int index(Position king, Position target);
       public:
 	TestProgress(const NumEffectState &state);
 	int progress() const
