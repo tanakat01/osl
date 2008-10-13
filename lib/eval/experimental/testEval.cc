@@ -483,6 +483,108 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 					       ptypey_ending);
   invalidateCache();
 }
+
+osl::eval::experimental::TestEvalDebugInfo
+osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
+{
+  TestEvalDebugInfo debug_info;
+  debug_info.values[TestEvalDebugInfo::EVAL] = value();
+  debug_info.values[TestEvalDebugInfo::OPENING] = openingValue();
+  debug_info.values[TestEvalDebugInfo::ENDGAME] = endgameValue();
+  debug_info.values[TestEvalDebugInfo::PROGRESS_INDEPENDENT] = progressIndependentValue();
+  debug_info.values[TestEvalDebugInfo::PROGRESS] = progress16().value();
+  debug_info.values[TestEvalDebugInfo::PIECE] = progress_independent_value;
+  debug_info.values[TestEvalDebugInfo::ROOK_MOBILITY] = 
+    RookMobilityOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::BISHOP_MOBILITY] = 
+    BishopMobilityOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::LANCE_MOBILITY] = 
+    LanceMobilityOpening::eval(state);
+  int black_attack_effect, black_attack_piece, black_defense_effect, black_defense_piece,
+    white_attack_effect, white_attack_piece, white_defense_effect, white_defense_piece;
+  King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state,
+						    black_attack_effect, black_attack_piece,
+						    white_defense_effect, white_defense_piece);
+  King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, 
+						    white_attack_effect, white_attack_piece,
+						    black_defense_effect, black_defense_piece);
+  debug_info.values[TestEvalDebugInfo::KING25_EFFECT] =
+    King25EffectBoth::eval(state,
+			   black_attack_effect,
+			   black_attack_piece,
+			   white_attack_effect, white_attack_piece,
+			   black_defense_effect, black_defense_piece,
+			   white_defense_effect, white_defense_piece) +
+    King25EffectY::eval(state,
+			black_attack_effect,
+			black_attack_piece,
+			white_attack_effect, white_attack_piece,
+			black_defense_effect, black_defense_piece,
+			white_defense_effect, white_defense_piece);
+  debug_info.values[TestEvalDebugInfo::PIECE_PAIR] = piece_pair_value;
+  debug_info.values[TestEvalDebugInfo::KING_PIECE_OPENING] = king_table_opening_value;
+  debug_info.values[TestEvalDebugInfo::KING_PIECE_ENDING] = king_table_ending_value;
+  debug_info.values[TestEvalDebugInfo::PIECE_STAND_OPENING] = piece_stand_opening_value;
+  debug_info.values[TestEvalDebugInfo::PIECE_STAND_ENDING] = piece_stand_ending_value;
+  debug_info.values[TestEvalDebugInfo::KING25_EMPTY_OPENING] = king25_empty_opening_value[0] + king25_empty_opening_value[1];
+  debug_info.values[TestEvalDebugInfo::KING25_EMPTY_ENDING] = king25_empty_ending_value[0] + king25_empty_ending_value[1];
+  debug_info.values[TestEvalDebugInfo::PAWN_DROP_OPENING] = pawn_opening;
+  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_ending;
+  debug_info.values[TestEvalDebugInfo::PTYPE_X_OPENING] = ptypex_opening;
+  debug_info.values[TestEvalDebugInfo::PTYPE_X_ENDING] = ptypex_ending;
+  debug_info.values[TestEvalDebugInfo::PTYPE_Y_OPENING] = ptypey_opening;
+  debug_info.values[TestEvalDebugInfo::PTYPE_Y_ENDING] = ptypey_ending;
+  debug_info.values[TestEvalDebugInfo::KING8_EMPTY_OPENING] = king8_empty_opening[0] + king8_empty_opening[1];
+  debug_info.values[TestEvalDebugInfo::KING8_EMPTY_ENDING] = king8_empty_ending[0] + king8_empty_ending[1];
+  debug_info.values[TestEvalDebugInfo::KING8_DEFENSE_OPENING] = king8_defense_opening[0] + king8_defense_opening[1];
+  debug_info.values[TestEvalDebugInfo::KING8_DEFENSE_ENDING] = king8_defense_ending[0] + king8_defense_ending[1];
+  debug_info.values[TestEvalDebugInfo::NO_PAWN_OPENING] =
+    NoPawnOnStandOpening::eval(state, black_pawn_count);
+  debug_info.values[TestEvalDebugInfo::NO_PAWN_ENDING] =
+    NoPawnOnStandEnding::eval(state, black_pawn_count);
+  debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_OPENING] =
+    GoldRetreatOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_ENDING] =
+    GoldRetreatEnding::eval(state);
+  debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_OPENING] =
+    SilverRetreatOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_ENDING] =
+    SilverRetreatEnding::eval(state);
+  debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_OPENING] =
+    knight_advance[0];
+  debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_ENDING] =
+    knight_advance[1];
+  debug_info.values[TestEvalDebugInfo::KINGX_BLOCKED_OPENING] =
+    kingx_blocked_opening[0] + kingx_blocked_opening[1];
+  debug_info.values[TestEvalDebugInfo::KINGX_BLOCKED_ENDING] =
+    kingx_blocked_ending[0] + kingx_blocked_ending[1];
+  debug_info.values[TestEvalDebugInfo::ROOK_PAWN_OPENING] =
+    RookPawnOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::ROOK_PAWN_ENDING] =
+    RookPawnEnding::eval(state);
+  debug_info.values[TestEvalDebugInfo::PIN_OPENING] =
+    PinOpening::eval(state,
+		     pin_mask[playerToIndex(BLACK)],
+		     pin_mask[playerToIndex(WHITE)]);
+  debug_info.values[TestEvalDebugInfo::PIN_ENDING] =
+    PinEnding::eval(state,
+		     pin_mask[playerToIndex(BLACK)],
+		     pin_mask[playerToIndex(WHITE)]);
+  debug_info.values[TestEvalDebugInfo::ALL_GOLD_OPENING] =
+    AllGoldOpening::eval(black_gold_count);
+  debug_info.values[TestEvalDebugInfo::ALL_GOLD_ENDING] =
+    AllGoldEnding::eval(black_gold_count);
+  debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_OPENING] =
+    AnagumaEmptyOpening::eval(state);
+  debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_ENDING] =
+    AnagumaEmptyEnding::eval(state);
+  debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_OPENING] =
+    NonPawnPieceStandOpening::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
+  debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_ENDING] =
+    NonPawnPieceStandEnding::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
+  return debug_info;
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

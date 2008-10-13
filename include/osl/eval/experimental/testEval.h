@@ -21,6 +21,40 @@ namespace osl
     namespace experimental
     {
       using namespace osl::progress::experimental;
+
+      struct TestEvalDebugInfo
+      {
+	enum
+	{
+	  EVAL, OPENING, ENDGAME, PROGRESS_INDEPENDENT,
+	  PROGRESS,
+	  // progress independent
+	  PIECE, ROOK_MOBILITY, BISHOP_MOBILITY, LANCE_MOBILITY,
+	  PIECE_PAIR, KING25_EFFECT,
+	  // opening and ending
+	  KING_PIECE_OPENING, KING_PIECE_ENDING,
+	  PIECE_STAND_OPENING, PIECE_STAND_ENDING,
+	  KING25_EMPTY_OPENING, KING25_EMPTY_ENDING,
+	  PAWN_DROP_OPENING, PAWN_DROP_ENDING,
+	  PTYPE_X_OPENING, PTYPE_X_ENDING,
+	  PTYPE_Y_OPENING, PTYPE_Y_ENDING,
+	  KING8_EMPTY_OPENING, KING8_EMPTY_ENDING,
+	  KING8_DEFENSE_OPENING, KING8_DEFENSE_ENDING,
+	  NO_PAWN_OPENING, NO_PAWN_ENDING,
+	  GOLD_RETREAT_OPENING, GOLD_RETREAT_ENDING,
+	  SILVER_RETREAT_OPENING, SILVER_RETREAT_ENDING,
+	  KNIGHT_BLOCKED_OPENING, KNIGHT_BLOCKED_ENDING,
+	  KINGX_BLOCKED_OPENING, KINGX_BLOCKED_ENDING,
+	  ROOK_PAWN_OPENING, ROOK_PAWN_ENDING,
+	  PIN_OPENING, PIN_ENDING,
+	  ALL_GOLD_OPENING, ALL_GOLD_ENDING,
+	  ANAGUMA_EMPTY_OPENING, ANAGUMA_EMPTY_ENDING,
+	  STAND_EXCEPT_PAWN_OPENING, STAND_EXCEPT_PAWN_ENDING,
+	  FEATURE_LIMIT
+	};
+	CArray<int, FEATURE_LIMIT> values;
+      };
+
       class TestEval
       {
       private:
@@ -37,7 +71,7 @@ namespace osl
 	// Progress independent
 	// Progress dependent
 	CArray<PieceMask, 2> pin_mask;
-	int progress_independent_value,
+	int progress_independent_value, // should be renamed to piece
 	  recalculated_value, king_table_opening_value,
 	  king_table_ending_value, piece_pair_value,
 	  piece_stand_opening_value, piece_stand_ending_value,
@@ -154,6 +188,8 @@ namespace osl
 	  return 16;
 #endif
 	}
+
+	TestEvalDebugInfo debugInfo(const NumEffectState &state);
       };
     }
   }
