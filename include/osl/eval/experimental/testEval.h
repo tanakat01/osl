@@ -12,7 +12,7 @@
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/experimental/testProgress.h"
 
-//#define USE_TEST_PROGRESS
+#define USE_TEST_PROGRESS
 
 namespace osl
 {
