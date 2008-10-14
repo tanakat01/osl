@@ -39,6 +39,7 @@ void TestEvalTest::testInit()
 {
   CPPUNIT_ASSERT(TestEval::setUp());
   CPPUNIT_ASSERT(osl::progress::experimental::TestProgress::setUp());
+  CPPUNIT_ASSERT(TestEval::infty() < EvalTraits<BLACK>::MAX_VALUE - 10); 
 }
 
 void TestEvalTest::testConsistentUpdate()

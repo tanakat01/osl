@@ -16,7 +16,7 @@ namespace osl
     struct EvalTraits<BLACK>
     {
       static const int delta=1;
-      static const int MAX_VALUE = 10000000;
+      static const int MAX_VALUE = 200000000;
       // infty become specific to Evaluation class
       static int max(int v1,int v2){ return std::max(v1,v2); }
       static int min(int v1,int v2){ return std::min(v1,v2); }
