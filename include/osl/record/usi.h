@@ -4,6 +4,7 @@
 #define _USI_H
 
 #include "osl/move.h"
+#include "osl/container/moveVector.h"
 #include <string>
 
 namespace osl
@@ -24,6 +25,7 @@ namespace osl
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
       void parse(const std::string& line, state::SimpleState&);
+      void parse(const std::string& line, state::SimpleState& initial, MoveVector& moves);
 
       /** 
        * URIやFile systemとして使えるように、文字をescape. 
