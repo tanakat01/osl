@@ -12,6 +12,10 @@
 const std::string osl::record::usi::
 show(Move m)
 {
+  if (! m.isNormal())
+    return "resign";
+  if (m == Move::DeclareWin())
+    return "win";
   return psn::show(m);
 }
 
@@ -65,6 +69,16 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
 
 void osl::record::usi::parse(const std::string& line, SimpleState& state)
 {
+  MoveVector moves;
+  parse(line, state, moves);
+  for (size_t i=0; i<moves.size(); ++i) {
+    ApplyMoveOfTurn::doMove(state, moves[i]);
+  }
+}
+
+void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVector& moves)
+{
+  moves.clear();
   std::istringstream is(line);
   std::string word;
   is >> word;
@@ -101,9 +115,11 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state)
   if (! (is >> word))
     return;
   assert(word == "moves");
+  SimpleState state_copy = state;
   while (is >> word) {
-    Move m = strToMove(word, state);
-    ApplyMoveOfTurn::doMove(state, m);
+    Move m = strToMove(word, state_copy);
+    moves.push_back(m);
+    ApplyMoveOfTurn::doMove(state_copy, m);
   }
 } 
 
