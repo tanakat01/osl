@@ -12,6 +12,7 @@
 #include "osl/search/realizationProbability.h"
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/realizationProbability.h"
+#include "osl/search/usiReporter.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
@@ -36,6 +37,7 @@ static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
 #endif
 
 // #define EXPERIMENTAL_QUIESCE
+
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -1326,12 +1328,18 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #endif
 
     const MoveLogProb& m = moves[i];
+    if (OslConfig::usiMode())
+      UsiReporter::rootMove(m.getMove());
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
       best_move = m;
       best_value = result;
       makePV(m.getMove());
+      if (OslConfig::usiMode() && !this->root_ignore_moves)
+	UsiReporter::showPV(root_limit/200, this->recorder.nodeCount(), this->timer.getConsumedInDouble(),
+			    best_value*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
+			    m.getMove(), &*pv[0].begin(), &*pv[0].end());
       if (this->table->isVerbose()) {
 	showPV(std::cerr, result, m.getMove());
       }
@@ -1564,6 +1572,8 @@ template <osl::Player P>
 int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
+  if (OslConfig::usiMode())
+    UsiReporter::newDepth(limit/200);
   assert(P == this->state().getTurn());
   assert(window.alpha(P) % 2);
   assert(window.beta(P) % 2);
@@ -1731,6 +1741,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     size_t i=0;
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
+      if (OslConfig::usiMode())
+	UsiReporter::rootMove(m.getMove());
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
 	window.alpha(P) = result + EvalTraits<P>::delta;
@@ -1740,6 +1752,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	if (this->table->isVerbose()) {
 	  this->showPV(std::cerr, result, m.getMove());
 	}
+	if (OslConfig::usiMode() && !this->root_ignore_moves)
+	  UsiReporter::showPV(this->root_limit/200, this->recorder.nodeCount(), this->timer.getConsumedInDouble(),
+			      best_value*100/EvalT::captureValue(newPtypeO(alt(P),PAWN)), 
+			      m.getMove(), &*this->pv[0].begin(), &*this->pv[0].end());
 	if (eval::betterThan(P, result, window.beta(P))) {
 	  assert(! this->isWinValue(alt(P), result));
 	}

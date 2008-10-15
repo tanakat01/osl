@@ -32,6 +32,9 @@ namespace osl
     static void showOslHome();
     static void setNumCPUs(int ncpu);
     static int numCPUs();
+
+    static bool usiMode();
+    static void setUsiMode(bool enable=true);
   private:
     static const std::string makeHome();
     static const std::string makeTest();

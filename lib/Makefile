@@ -135,7 +135,7 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	simpleHashTable.o quiescenceGenerator.o timeControl.o \
 	threatmateState.o dualThreatmateState.o \
 	searchState2.o historyTable.o hasTimer.o \
-	breakThreatmate.o \
+	breakThreatmate.o usiReporter.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o
