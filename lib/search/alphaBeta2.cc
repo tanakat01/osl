@@ -1337,7 +1337,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       best_value = result;
       makePV(m.getMove());
       if (OslConfig::usiMode() && !this->root_ignore_moves)
-	UsiReporter::showPV(root_limit/200, this->recorder.nodeCount(), this->timer.getConsumedInDouble(),
+	UsiReporter::showPV(root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
 			    best_value*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
 			    m.getMove(), &*pv[0].begin(), &*pv[0].end());
       if (this->table->isVerbose()) {
@@ -1753,7 +1753,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  this->showPV(std::cerr, result, m.getMove());
 	}
 	if (OslConfig::usiMode() && !this->root_ignore_moves)
-	  UsiReporter::showPV(this->root_limit/200, this->recorder.nodeCount(), this->timer.getConsumedInDouble(),
+	  UsiReporter::showPV(this->root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
 			      best_value*100/EvalT::captureValue(newPtypeO(alt(P),PAWN)), 
 			      m.getMove(), &*this->pv[0].begin(), &*this->pv[0].end());
 	if (eval::betterThan(P, result, window.beta(P))) {
