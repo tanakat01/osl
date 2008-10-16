@@ -1329,7 +1329,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
     const MoveLogProb& m = moves[i];
     if (OslConfig::usiMode())
-      UsiReporter::rootMove(m.getMove());
+      UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->timer.getConsumedInDouble());
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
@@ -1742,7 +1742,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
       if (OslConfig::usiMode())
-	UsiReporter::rootMove(m.getMove());
+	UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->timer.getConsumedInDouble());
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
 	window.alpha(P) = result + EvalTraits<P>::delta;

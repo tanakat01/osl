@@ -4,6 +4,7 @@
 
 #include "osl/search/alphaBeta2Parallel.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/usiReporter.h"
 #include <iostream>
 #include <bitset>
 
@@ -595,6 +596,10 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
   }  
   if (show_pv && this->table->isVerbose()) {
     showPV(std::cerr, result, m.getMove());
+    if (OslConfig::usiMode() && !this->root_ignore_moves)
+      UsiReporter::showPV(root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
+			  result*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
+			  m.getMove(), &*pv[0].begin(), &*pv[0].end());
   }
 }
 
