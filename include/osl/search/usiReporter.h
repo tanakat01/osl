@@ -11,7 +11,7 @@ namespace osl
     {
       static void newDepth(int depth);
       static void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last);
-      static void rootMove(Move cur);
+      static void rootMove(Move cur, size_t node_count, double elapsed);
     };
   }
 }
