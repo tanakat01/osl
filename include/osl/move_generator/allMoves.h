@@ -35,6 +35,9 @@ namespace osl
       template<Player P,Ptype Type>
       static void generateMovesPtype(const State& state, Action& action);
 
+      template<Player P>
+      static void generateMovesOnBoard(const State& state, Action& action);
+
       /**
        * StateがpawnMaskを持たない時に
        * pawnMaskを作りながら手を生成する

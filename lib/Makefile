@@ -138,6 +138,7 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	breakThreatmate.o usiReporter.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
+	alphaBeta3.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o
 SEARCH_OBJS = $(STD_SEARCH_OBJS) \
 	quiescenceLog.o recordStack.o \

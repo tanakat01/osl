@@ -35,14 +35,10 @@ namespace osl
     }
 
 
-    /**
-     * すべての手を生成する
-     * StateがPawnMaskを持つ場合
-     */
     template<class State,class Action>
     template<Player P>
     void AllMoves<State, Action>::
-    generateMoves(const State& state, Action& action,Int2Type<true>)
+    generateMovesOnBoard(const State& state, Action& action)
     {
       generateMovesPtype<P,PAWN>(state,action);
       generateMovesPtype<P,LANCE>(state,action);
@@ -52,6 +48,18 @@ namespace osl
       generateMovesPtype<P,BISHOP>(state,action);
       generateMovesPtype<P,ROOK>(state,action);
       generateMovesPtype<P,KING>(state,action);
+    }
+    
+    /**
+     * すべての手を生成する
+     * StateがPawnMaskを持つ場合
+     */
+    template<class State,class Action>
+    template<Player P>
+    void AllMoves<State, Action>::
+    generateMoves(const State& state, Action& action,Int2Type<true>)
+    {
+      generateMovesOnBoard<P>(state, action);
       Drop<typename State::pawn_mask_state_t,Action>
 	::template generateMoves<P>(state,action);
     }

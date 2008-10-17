@@ -3,6 +3,7 @@
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/search/alphaBeta2.h"
+#include "osl/search/alphaBeta3.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/pieceEval.h"
@@ -97,6 +98,53 @@ AlphaBeta2TestEvalPlayer::isReasonableMove(const GameState& gs,
 {
   setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
   AlphaBeta2TestEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
+				  *recorder_ptr);  
+  return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
+}
+
+/* ------------------------------------------------------------------------- */
+
+osl::game_playing::
+AlphaBeta3TestEvalPlayer::AlphaBeta3TestEvalPlayer()
+{
+}
+
+osl::game_playing::
+AlphaBeta3TestEvalPlayer::~AlphaBeta3TestEvalPlayer()
+{
+}
+
+osl::game_playing::ComputerPlayer* osl::game_playing::
+AlphaBeta3TestEvalPlayer::clone() const 
+{
+  return cloneIt(*this);
+}
+
+const osl::game_playing::MoveWithComment osl::game_playing::
+AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+{
+  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
+  if (seconds > 0)
+    seconds = std::max(1, seconds-consumed);
+  searcher.reset();
+  try 
+  {
+    searcher.reset(new AlphaBeta3(gs.state(), *checkmate_ptr, table_ptr.get(),
+					  *recorder_ptr));
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of AlphaBeta3 failed\n";
+  }
+  return SearchPlayer::search<AlphaBeta3>(gs, seconds);
+}
+
+bool osl::game_playing::
+AlphaBeta3TestEvalPlayer::isReasonableMove(const GameState& gs,
+				   Move move, int pawn_sacrifice)
+{
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
+  AlphaBeta3 searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }

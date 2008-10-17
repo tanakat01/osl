@@ -1,0 +1,125 @@
+/* alphaBeta3.h
+ */
+#ifndef OSL_ALPHABETA3_H
+#define OSL_ALPHABETA3_H
+#include "osl/state/hashEffectState.h"
+#include "osl/search/hasTimer.h"
+#include "osl/search/fixedEval.h"
+#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/progressEval.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/container/moveVector.h"
+#include "osl/misc/realTime.h"
+#include "osl/misc/alarm.h"
+
+namespace osl
+{
+  namespace search
+  {
+    class CountRecorder;
+    class SimpleHashTable;
+    class AlphaBeta3 : public HasTimer, FixedEval
+    {
+    public:
+      // interface required for game_playing::SearchPlayer
+      typedef DualCheckmateSearcher<> checkmate_t;
+      typedef eval::experimental::TestEval eval_t;
+      // typedef eval::PieceEval eval_t;
+      // typedef eval::ProgressEval eval_t;
+      AlphaBeta3(const HashEffectState& s, checkmate_t& checker,
+		 SimpleHashTable *t, CountRecorder&);
+      ~AlphaBeta3();
+      Move computeBestMoveIteratively(int limit, int step, 
+				      int initial_limit=600,
+				      int node_limit=1600000,
+				      const misc::RealTime& timer=misc::RealTime(60));
+      bool isReasonableMove(Move move, int pawn_sacrifice=1);
+      void setRootIgnoreMoves(const MoveVector *rim);
+      void setHistory(const MoveStack& h);
+      const AlarmSwitch alarmSwitch();
+
+      static void showNodeDepth(std::ostream&);
+      static void clearNodeDepth();
+
+      // original staff
+      enum MoveCategory { Initial, KingEscape, Pass, TakeBack, Capture, Killer, CaptureAll, All };
+      enum { MaxDepth = 64 };
+      enum NodeType { PvNode = 0, CutNode = 1, AllNode = -1 };
+      class SearchInfo;
+      struct PVInfo
+      {
+	Move move;
+	int height;
+	bool in_check;
+      };
+      struct PVVector : public FixedCapacityVector<PVInfo,MaxDepth> 
+      {
+	void setPV(Move m, const SearchInfo&, const PVVector&);
+      };
+      struct SearchInfo
+      {
+	SearchInfo();
+	// input
+	// (modified: alpha, node_type, eval)
+	Move moved;
+	HashKey hash_key;
+	PathEncoding path;
+	int height, extended;
+	int alpha, beta;
+	NodeType node_type;
+	eval_t eval;		// before moved
+	// output
+	int search_value;
+	int moves_tried;
+	bool in_check;
+	PVVector pv;
+	// work area
+	MoveVector moves;
+	MoveCategory move_type;
+	unsigned int move_index;
+      };
+    private:
+      template <Player P> struct CallSearch;
+      template <Player P> struct CallQuiesce;
+      friend class CallSearch<BLACK>;
+      friend class CallSearch<WHITE>;
+      friend class CallQuiesce<BLACK>;
+      friend class CallQuiesce<WHITE>;
+      Move searchRoot(int limit);
+      template <Player P> int makeMoveAndSearch(Move, int consume);
+      template <Player P> void presearch();
+      template <Player P> void search();
+      template <Player P> Move nextMove();
+      template <Player P> void quiesceRoot();
+      template <Player P> int makeMoveAndQuiesce(Move);
+      template <Player P> void quiesce();
+    private:
+      volatile int stop_by_alarm;
+      NumEffectState state;
+      int depth;
+      misc::RealTime timer;
+      CountRecorder& recorder;
+      SimpleHashTable *table_common;
+    public: // public for test
+      template <Player P>
+      static void generateAllMoves(const NumEffectState& state, const SearchInfo&, SearchInfo&);
+      template <Player P>
+      static void generateCapture(const NumEffectState& state, SearchInfo&);
+      template <Player P>
+      static void generateCaptureAll(const NumEffectState& state, SearchInfo&);
+      template <Player P>      
+      static bool seePlusLight(const NumEffectState& state, Move m);
+    private:
+      bool reductionOk() const;
+      int evalValue() const;
+    };
+    
+  }
+  using search::AlphaBeta3;
+}
+
+#endif /* OSL_ALPHABETA3_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
