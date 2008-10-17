@@ -361,6 +361,7 @@ __attribute__ ((used))
 #endif
 osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
   assert(move.isValid());
+  assert(move.isNormal());
   assert(getTurn() == move.player());
   assert(isValidMoveByRule(move, true));
 
