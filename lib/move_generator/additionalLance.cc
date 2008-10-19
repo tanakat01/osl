@@ -8,7 +8,7 @@ template <osl::Player P>
 void osl::move_generator::AdditionalLance<P>::
 generate(const NumEffectState& state, Position pawn, MoveVector& out)
 {
-  assert((state.hasPieceOnStand<P,LANCE>()));
+  assert((state.hasPieceOnStand<LANCE>(P)));
   assert(state.getPieceOnBoard(pawn).ptype() == PAWN);
   Position back_position = pawn + DirectionPlayerTraits<D,P>::offset();
   Piece target = state.getPieceAt(back_position);
@@ -28,7 +28,7 @@ void osl::move_generator::AdditionalLance<P>::
 generateIfHasLance(const NumEffectState& state, Position pawn, 
 		   MoveVector& out)
 {
-  if (state.hasPieceOnStand<P,LANCE>())
+  if (state.hasPieceOnStand<LANCE>(P))
     generate(state, pawn, out);
 }
 namespace osl

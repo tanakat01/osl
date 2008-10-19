@@ -327,8 +327,8 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     return ProofDisproof::NoEscape();
   }
   const bool cut_candidate = (depth <= 1)
-    && (nonblock_moves - (state->hasPieceOnStand<P,GOLD>()
-			  || state->hasPieceOnStand<P,SILVER>()) > 4);
+    && (nonblock_moves - (state->hasPieceOnStand<GOLD>(P)
+			  || state->hasPieceOnStand<SILVER>(P)) > 4);
   if (cut_candidate)
     return ProofDisproof(nonblock_moves, 1);
 

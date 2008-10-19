@@ -228,7 +228,7 @@ namespace osl
 	if (! (move.isDrop() && move.ptype() == LANCE))
 	  return false;
 	return state.getPieceOnBoard(front).isEmpty()
-	  && state.hasPieceOnStand(alt(move.player()), PAWN)
+	  && state.hasPieceOnStand<PAWN>(alt(move.player()))
 	  && !state.isPawnMaskSet(alt(move.player()), front.x());
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const

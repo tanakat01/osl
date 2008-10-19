@@ -298,8 +298,8 @@ ProofNumberTable::disproofAfterAllCheck(const NumEffectState& state,
 					King8Info info) const
 {
   int num_checks = misc::BitOp::countBit(info.moveCandidate());
-  int drop_scale = state.hasPieceOnStand(attack, GOLD) 
-    + state.hasPieceOnStand(attack, SILVER);  
+  int drop_scale = state.hasPieceOnStand<GOLD>(attack) 
+    + state.hasPieceOnStand<SILVER>(attack);  
   if (drop_scale)
     num_checks += misc::BitOp::countBit(info.dropCandidate()) * drop_scale;
   return std::max(1, num_checks);

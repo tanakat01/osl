@@ -108,42 +108,40 @@ namespace osl
 {
   namespace checkmate
   {
-    template <class NumEffectState>
     Ptype getCheapestDrop(Player turn, const NumEffectState& state)
     {
-      if (state.hasPieceOnStand(turn, PAWN))
+      if (state.hasPieceOnStand<PAWN>(turn))
 	return PAWN;
-      if (state.hasPieceOnStand(turn, LANCE))
+      if (state.hasPieceOnStand<LANCE>(turn))
 	return LANCE;
-      if (state.hasPieceOnStand(turn, KNIGHT))
+      if (state.hasPieceOnStand<KNIGHT>(turn))
 	return KNIGHT;
-      if (state.hasPieceOnStand(turn, SILVER))
+      if (state.hasPieceOnStand<SILVER>(turn))
 	return SILVER;
-      if (state.hasPieceOnStand(turn, GOLD))
+      if (state.hasPieceOnStand<GOLD>(turn))
 	return GOLD;
-      if (state.hasPieceOnStand(turn, BISHOP))
+      if (state.hasPieceOnStand<BISHOP>(turn))
 	return BISHOP;
-      if (state.hasPieceOnStand(turn, ROOK))
+      if (state.hasPieceOnStand<ROOK>(turn))
 	return ROOK;
       return PTYPE_EMPTY;
     }
-    template <class NumEffectState>
     Ptype getSecondCheapestDrop(Player turn, const NumEffectState& state,
 				Ptype cheapest)
     {
       if (cheapest == PAWN)
       {
-	if (state.hasPieceOnStand(turn, LANCE))
+	if (state.hasPieceOnStand<LANCE>(turn))
 	  return LANCE;
-	if (state.hasPieceOnStand(turn, KNIGHT))
+	if (state.hasPieceOnStand<KNIGHT>(turn))
 	  return KNIGHT;
-	if (state.hasPieceOnStand(turn, SILVER))
+	if (state.hasPieceOnStand<SILVER>(turn))
 	  return SILVER;
-	if (state.hasPieceOnStand(turn, GOLD))
+	if (state.hasPieceOnStand<GOLD>(turn))
 	  return GOLD;
-	if (state.hasPieceOnStand(turn, BISHOP))
+	if (state.hasPieceOnStand<BISHOP>(turn))
 	  return BISHOP;
-	if (state.hasPieceOnStand(turn, ROOK))
+	if (state.hasPieceOnStand<ROOK>(turn))
 	  return ROOK;
       }
       return PTYPE_EMPTY;

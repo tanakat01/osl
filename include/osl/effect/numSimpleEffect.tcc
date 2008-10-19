@@ -362,12 +362,12 @@ __attribute__ ((used))
 osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
   assert(move.isValid());
   assert(move.isNormal());
-  assert(getTurn() == move.player());
+  assert(this->getTurn() == move.player());
   assert(isValidMoveByRule(move, true));
 
   const Position from=move.from();
   const Position to=move.to();
-  const Piece toPiece=getPieceAt(to);
+  const Piece toPiece=this->getPieceAt(to);
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
     
@@ -378,7 +378,7 @@ osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
       return false;
     }
     // そもそもその駒を持っているか?
-    if (! hasPieceOnStand(turn,ptype)) {
+    if (! this->hasPieceOnStand(turn,ptype)) {
       if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
       return false;
     }
@@ -389,7 +389,7 @@ osl::effect::NumSimpleEffect<State>::isAlmostValidMove(Move move) const{
     }
   }
   else{
-    const Piece from_piece = getPieceAt(from);
+    const Piece from_piece = this->getPieceAt(from);
     // fromにあるのがその駒か
     if (from_piece.isEmpty() || (from_piece.owner() != turn)){
       if (show_error) 

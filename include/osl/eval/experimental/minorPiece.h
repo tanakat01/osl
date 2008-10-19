@@ -79,9 +79,9 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state, int black_pawn_count)
 	{
-	  if (black_pawn_count > 9 && !state.hasPieceOnStand<WHITE, PAWN>())
+	  if (black_pawn_count > 9 && !state.hasPieceOnStand<PAWN>(WHITE))
 	    return -weight;
-	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<BLACK, PAWN>())
+	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<PAWN>(BLACK))
 	    return weight;
 
 	  return 0;

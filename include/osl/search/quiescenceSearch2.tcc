@@ -1143,7 +1143,7 @@ searchMain(QuiescenceRecord *record,
 	if (! state.state().template hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
 	    // これ以降は多分常にtrue
 	    && state.state().getPieceOnBoard(drop_again) == Piece::EMPTY()
-	    && state.state().template hasPieceOnStand<P,BISHOP>())
+	    && state.state().template hasPieceOnStand<BISHOP>(P))
 	  moves.push_back(Move(drop_again, BISHOP, P));
       }
 

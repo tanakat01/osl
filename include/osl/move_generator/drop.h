@@ -32,7 +32,7 @@ namespace osl
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop>
       static void generateDropMovesBishop(const State& state,Action& action,PawnMaskT pawnMask){
-	if(state.template hasPieceOnStand<P,ROOK>())
+	if(state.template hasPieceOnStand<ROOK>(P))
 	  generateDropMoves<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,hasBishop,true>(state,action,pawnMask);
 	else
 	  generateDropMoves<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,hasBishop,false>(state,action,pawnMask);
@@ -43,7 +43,7 @@ namespace osl
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver>
       static void generateDropMovesSilver(const State& state,Action& action,PawnMaskT pawnMask){
-	if(state.template hasPieceOnStand<P,GOLD>())
+	if(state.template hasPieceOnStand<GOLD>(P))
 	  generateDropMovesGold<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,true>(state,action,pawnMask);
 	else
 	  generateDropMovesGold<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,false>(state,action,pawnMask);
@@ -51,7 +51,7 @@ namespace osl
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight>
       static void generateDropMovesKnight(const State& state,Action& action,PawnMaskT pawnMask){
-	if(state.template hasPieceOnStand<P,SILVER>())
+	if(state.template hasPieceOnStand<SILVER>(P))
 	  generateDropMovesSilver<P,PawnMaskT,hasPawn,hasLance,hasKnight,true>(state,action,pawnMask);
 	else
 	  generateDropMovesSilver<P,PawnMaskT,hasPawn,hasLance,hasKnight,false>(state,action,pawnMask);
@@ -59,7 +59,7 @@ namespace osl
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance>
       static void generateDropMovesLance(const State& state,Action& action,PawnMaskT pawnMask){
-	if(state.template hasPieceOnStand<P,KNIGHT>())
+	if(state.template hasPieceOnStand<KNIGHT>(P))
 	  generateDropMovesKnight<P,PawnMaskT,hasPawn,hasLance,true>(state,action,pawnMask);
 	else
 	  generateDropMovesKnight<P,PawnMaskT,hasPawn,hasLance,false>(state,action,pawnMask);
@@ -67,7 +67,7 @@ namespace osl
 
       template<Player P,typename PawnMaskT,bool hasPawn>
       static void generateDropMovesPawn(const State& state,Action& action,PawnMaskT pawnMask){
-	if(state.template hasPieceOnStand<P,LANCE>())
+	if(state.template hasPieceOnStand<LANCE>(P))
 	  generateDropMovesLance<P,PawnMaskT,hasPawn,true>(state,action,pawnMask);
 	else
 	  generateDropMovesLance<P,PawnMaskT,hasPawn,false>(state,action,pawnMask);

@@ -17,30 +17,30 @@ BreakThreatmate::generateBreakDrop(int limit,
 {
   const Player Turn = state.getTurn();
   default_prob = std::max(default_prob, 150);
-  if (state.hasPieceOnStand(Turn, PAWN))
+  if (state.hasPieceOnStand<PAWN>(Turn))
   {
     if (! state.isPawnMaskSet(Turn, to.x())
 	&& Ptype_Table.canDropTo(Turn, PAWN, to)
 	&& limit >= default_prob-100)
       out.push_back(MoveLogProb(Move(to, PAWN, Turn), default_prob-100));
   }
-  if (state.hasPieceOnStand(Turn, LANCE)
+  if (state.hasPieceOnStand<LANCE>(Turn)
       && Ptype_Table.canDropTo(Turn, LANCE, to)
       && limit >= default_prob-50)
     out.push_back(MoveLogProb(Move(to, LANCE, Turn), default_prob-50));
   if (default_prob > limit)
     return;
 
-  if (state.hasPieceOnStand(Turn, KNIGHT)
+  if (state.hasPieceOnStand<KNIGHT>(Turn)
       && Ptype_Table.canDropTo(Turn, KNIGHT, to))
     out.push_back(MoveLogProb(Move(to, KNIGHT, Turn), default_prob));
-  if (state.hasPieceOnStand(Turn, SILVER))
+  if (state.hasPieceOnStand<SILVER>(Turn))
     out.push_back(MoveLogProb(Move(to, SILVER, Turn), default_prob));
-  if (state.hasPieceOnStand(Turn, GOLD))
+  if (state.hasPieceOnStand<GOLD>(Turn))
     out.push_back(MoveLogProb(Move(to, GOLD, Turn), default_prob));
-  if (state.hasPieceOnStand(Turn, BISHOP))
+  if (state.hasPieceOnStand<BISHOP>(Turn))
     out.push_back(MoveLogProb(Move(to, BISHOP, Turn), default_prob));
-  if (state.hasPieceOnStand(Turn, ROOK))
+  if (state.hasPieceOnStand<ROOK>(Turn))
     out.push_back(MoveLogProb(Move(to, ROOK, Turn), default_prob));
 }
 
