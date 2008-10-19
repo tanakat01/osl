@@ -420,7 +420,7 @@ namespace osl
 	action_t gkAction(state,target,action);
 	state.template forEachOnBoard<P,T,action_t>(gkAction);
 	/** drop move */
-	if (state.template hasPieceOnStand<P,T>()){
+	if (state.template hasPieceOnStand<T>(P)){
 	  generateShortDrop<P,T,Action>(state,target,action);
 	}
       }
@@ -444,7 +444,7 @@ namespace osl
 	action_t gkAction(state,target,action);
 	state.template forEachOnBoard<P,GOLD,action_t>(gkAction);
 	/** drop move */
-	if (state.template hasPieceOnStand<P,GOLD>()){
+	if (state.template hasPieceOnStand<GOLD>(P)){
 	  generateShortDrop<P,GOLD,Action>(state,target,action);
 	}
       }
@@ -456,10 +456,10 @@ namespace osl
     generateBigDrop(const NumEffectState& state,Action& action)
     {
       Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
-      if (state.template hasPieceOnStand<P,BISHOP>()){
+      if (state.template hasPieceOnStand<BISHOP>(P)){
 	generateLongDrop<P,BISHOP,Action>(state,target,action);
       }
-      if (state.template hasPieceOnStand<P,ROOK>()){
+      if (state.template hasPieceOnStand<ROOK>(P)){
 	generateLongDrop<P,ROOK,Action>(state,target,action);
       }
     }
@@ -472,7 +472,7 @@ namespace osl
       Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
       generateShort<P,PAWN,Action>(state,target,action);
       generateLong<P,LANCE,Action>(state,target,action);
-      if (state.template hasPieceOnStand<P,LANCE>()){
+      if (state.template hasPieceOnStand<LANCE>(P)){
 	generateLongDrop<P,LANCE,Action>(state,target,action);
       }
       generateShort<P,KNIGHT,Action>(state,target,action);

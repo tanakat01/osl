@@ -85,7 +85,7 @@ namespace osl
 
       template<Ptype Type>
       static void generateDrop(const State& state,Position to,Action& action){
-	if(state.template hasPieceOnStand<P,Type>()){
+	if(state.template hasPieceOnStand<Type>(P)){
 	  if((Type!=PAWN || !state.isPawnMaskSet(P,to.x())) &&
 	     PtypePlayerTraits<Type,P>::canDropTo(to)){
 	    action.dropMove(to,Type,P);

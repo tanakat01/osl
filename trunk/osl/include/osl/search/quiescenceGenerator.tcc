@@ -61,7 +61,7 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
       (generator);
   }
   if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
-      && state.hasPieceOnStand<P,LANCE>())
+      && state.hasPieceOnStand<LANCE>(P))
   {
     // 歩で駒を取る手がある場合は，追加利きをつける
 
@@ -353,7 +353,7 @@ escapeNormalPiece(const NumEffectState& state,
   }
   // 合わせ角
   if (state.hasEffectByPtype<BISHOP>(alt(P), escape_from)
-      && state.hasPieceOnStand<P,BISHOP>())
+      && state.hasPieceOnStand<BISHOP>(P))
   {
     const Piece bishop
       = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape_from);
@@ -695,7 +695,7 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	    moves.push_back(m);
 	  }
 	}
-	if (state.hasPieceOnStand<P,LANCE>())
+	if (state.hasPieceOnStand<LANCE>(P))
 	  move_generator::AdditionalLance<P>::generate(state, p->from(), moves);
 	// あとは桂馬くらい?
       }
@@ -1025,10 +1025,10 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 {
   using namespace move_action;
 
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  const bool has_lance = state.hasPieceOnStand<P, LANCE>();
-  const bool has_knight = state.hasPieceOnStand<P, KNIGHT>();
-  const bool has_silver = state.hasPieceOnStand<P, SILVER>();
+  const bool has_pawn   = state.hasPieceOnStand<PAWN>(P);
+  const bool has_lance  = state.hasPieceOnStand<LANCE>(P);
+  const bool has_knight = state.hasPieceOnStand<KNIGHT>(P);
+  const bool has_silver = state.hasPieceOnStand<SILVER>(P);
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
@@ -1081,7 +1081,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	}
       }
       const bool generate_long_lance = has_lance 
-	&& (! state.hasPieceOnStand<PlayerTraits<P>::opponent, PAWN>()
+	&& (! state.hasPieceOnStand<PAWN>(alt(P))
 	    || state.template isPawnMaskSet<PlayerTraits<P>::opponent>(head.x()));
       if (generate_long_lance) 
       {
@@ -1181,7 +1181,7 @@ attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
 {
   using namespace move_action;
 
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
+  const bool has_pawn = state.hasPieceOnStand<PAWN>(P);
   for (int i = PtypeTraits<KNIGHT>::indexMin;
        i < PtypeTraits<KNIGHT>::indexLimit; ++i)
   {
@@ -1223,10 +1223,10 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 {
   using namespace move_action;
 
-  const bool has_pawn = state.hasPieceOnStand<P, PAWN>();
-  const bool has_lance = state.hasPieceOnStand<P, LANCE>();
-  const bool has_knight = state.hasPieceOnStand<P, KNIGHT>();
-  const bool has_silver = state.hasPieceOnStand<P, SILVER>();
+  const bool has_pawn   = state.hasPieceOnStand<PAWN>(P);
+  const bool has_lance  = state.hasPieceOnStand<LANCE>(P);
+  const bool has_knight = state.hasPieceOnStand<KNIGHT>(P);
+  const bool has_silver = state.hasPieceOnStand<SILVER>(P);
   const Position opponent_king = state.getKingPosition(alt(P));
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)

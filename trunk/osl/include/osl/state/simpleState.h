@@ -168,8 +168,8 @@ namespace osl
       bool isOnBoard(int num) const {
 	return getPieceOf(num).isOnBoard();
       }
-      template<Player P,Ptype T>
-      bool hasPieceOnStand() const {
+      template<Ptype T>
+      bool hasPieceOnStand(Player P) const {
 	return (standMask(P).getMask(PtypeFuns<T>::indexNum) 
 		& mask_t::makeDirect(PtypeFuns<T>::indexMask)).any();
       }

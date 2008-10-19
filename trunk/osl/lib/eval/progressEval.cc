@@ -103,7 +103,7 @@ void osl::eval::
 ProgressEvalGeneral<Opening>::initializeCheckPiece(
   const NumEffectState &state)
 {
-  if (state.hasPieceOnStand<P, PTYPE>())
+  if (state.hasPieceOnStand<PTYPE>(P))
   {
     int count = state.countPiecesOnStand(P, PTYPE);
     initializeCheckPieceDir<P, PTYPE, UL, LONG_UL>(state, count);
@@ -590,10 +590,10 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
     if (! state.getPieceAt(ur).isEdge() && 
 	state.getPieceAt(ur).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ur) &&
-	(state.hasPieceOnStand<P, KNIGHT>() ||
+	(state.hasPieceOnStand<KNIGHT>(P) ||
 	 state.hasEffectByPtype<KNIGHT>(P, ur)))
     {
-      if (state.hasPieceOnStand<P, GOLD>())
+      if (state.hasPieceOnStand<GOLD>(P))
 	return bonus;
       else
 	return bonus / 2;
@@ -604,10 +604,10 @@ ProgressEvalGeneral<Opening>::calculateKnightCheckEach(
     if (! state.getPieceAt(ul).isEdge() &&
 	state.getPieceAt(ul).isEmpty() &&
 	!state.hasEffectBy<PlayerTraits<P>::opponent>(ul) &&
-	(state.hasPieceOnStand<P, KNIGHT>() ||
+	(state.hasPieceOnStand<KNIGHT>(P) ||
 	 state.hasEffectByPtype<KNIGHT>(P, ul)))
     {
-      if (state.hasPieceOnStand<P, GOLD>())
+      if (state.hasPieceOnStand<GOLD>(P))
 	return bonus;
       else
 	return bonus / 2;

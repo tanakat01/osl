@@ -126,7 +126,7 @@ namespace osl
       {
 	// 8近傍に移動できる時は桂馬の一手詰めはない
 	if((canMoveMask.value&0xff00)!=0) return false;
-	if(state.hasPieceOnStand<P,KNIGHT>()){
+	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  Position pos=target-DirectionPlayerTraits<UUR,P>::offset();
 	  if(hasKnightCheckmate<P,true,setBestMove>(state,target,pos,canMoveMask,bestMove))
 	    return true;

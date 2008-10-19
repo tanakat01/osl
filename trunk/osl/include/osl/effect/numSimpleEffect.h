@@ -730,19 +730,6 @@ namespace osl
 	return hasEffectBy<PlayerTraits<P>::opponent>
 	  (getPieceOf(KingTraits<P>::index).position(),attack_piece);
       }
-      Player getTurn() const{
-	return State::getTurn();
-      }
-      Piece getPieceAt(Position pos) const{
-	return State::getPieceAt(pos);
-      }
-      template<Player P,Ptype T>
-      bool hasPieceOnStand() const {
-	return State::template hasPieceOnStand<P,T>();
-      }
-      bool hasPieceOnStand(Player pl,Ptype ptype) const{
-	return State::hasPieceOnStand(pl,ptype);
-      }
       bool isValidMoveByRule(Move move,bool showError) const;
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．
