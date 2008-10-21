@@ -34,12 +34,10 @@ namespace osl
 	  // opening and ending
 	  KING_PIECE_OPENING, KING_PIECE_ENDING,
 	  PIECE_STAND_OPENING, PIECE_STAND_ENDING,
-	  KING25_EMPTY_OPENING, KING25_EMPTY_ENDING,
 	  PAWN_DROP_OPENING, PAWN_DROP_ENDING,
 	  PTYPE_X_OPENING, PTYPE_X_ENDING,
 	  PTYPE_Y_OPENING, PTYPE_Y_ENDING,
-	  KING8_EMPTY_OPENING, KING8_EMPTY_ENDING,
-	  KING8_DEFENSE_OPENING, KING8_DEFENSE_ENDING,
+	  KING25_EACH_OPENING, KING25_EACH_ENDING,
 	  NO_PAWN_OPENING, NO_PAWN_ENDING,
 	  GOLD_RETREAT_OPENING, GOLD_RETREAT_ENDING,
 	  SILVER_RETREAT_OPENING, SILVER_RETREAT_ENDING,
@@ -81,10 +79,9 @@ namespace osl
 	  ptypey_opening, ptypey_ending,
 	  pawn_empty_opening, pawn_empty_ending,
 	  rook_mobility, bishop_mobility, lance_mobility;
-	CArray<int,2> king8_empty_opening, king8_defense_opening,
-	  king8_empty_ending, king8_defense_ending, 
-	  kingx_blocked_opening, kingx_blocked_ending;
-	CArray<int,2> king25_empty_opening_value, king25_empty_ending_value;
+	CArray<int,2> king25_effect_opening, king25_effect_ending,
+	  kingx_blocked_opening, kingx_blocked_ending,
+	  king25_effect_each_opening, king25_effect_each_ending;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
@@ -116,26 +113,22 @@ namespace osl
 	{
 	  return (king_table_opening_value +
 		  piece_stand_opening_value +
-		  king25_empty_opening_value[0] + king25_empty_opening_value[1] +
+		  king25_effect_each_opening[0] + king25_effect_each_opening[1] +
 		  pawn_opening +
 		  ptypex_opening +
 		  ptypey_opening +
 		  pawn_empty_opening +
-		  king8_empty_opening[0] + king8_defense_opening[0] +
-		  king8_empty_opening[1] + king8_defense_opening[1] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
 	{
 	  return (king_table_ending_value +
 		  piece_stand_ending_value +
-		  king25_empty_ending_value[0] + king25_empty_ending_value[1] +
+		  king25_effect_each_ending[0] + king25_effect_each_ending[1] +
 		  pawn_ending +
 		  ptypex_ending +
 		  ptypey_ending +
 		  pawn_empty_ending +
-		  king8_empty_ending[0] + king8_defense_ending[0] +
-		  king8_empty_ending[1] + king8_defense_ending[1] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }

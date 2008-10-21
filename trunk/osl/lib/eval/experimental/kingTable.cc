@@ -519,7 +519,7 @@ King25EmptyPositionNoEffectEnding::eval(const NumEffectState &state)
 
 
 template <bool Opening>
-osl::misc::CArray<int, 5 * 3 * 9 * 3>
+osl::misc::CArray<int, 5 * 3 * 8 * 3>
 osl::eval::experimental::King25EffectEach<Opening>::table;
 
 template <bool Opening>
@@ -534,6 +534,22 @@ King25EffectEach<Opening>::setUp(const Weights &weights)
 
 template <bool Opening>
 template <osl::Player Defense>
+osl::eval::experimental::EffectState
+osl::eval::experimental::King25EffectEach<Opening>::effectState(
+  const NumEffectState &state,
+  Position target)
+{
+  if (!state.hasEffectBy(PlayerTraits<Defense>::opponent, target))
+  {
+    return static_cast<EffectState>(std::min(2, state.countEffect(Defense, target)));
+  }
+  const int diff = state.countEffect(Defense, target) -
+    state.countEffect(PlayerTraits<Defense>::opponent, target);
+  return static_cast<EffectState>(std::max(-2, std::min(2, diff)) + ATTACK_DIFF_0);
+}
+
+template <bool Opening>
+template <osl::Player Defense>
 int osl::eval::experimental::King25EffectEach<Opening>::index(
   const NumEffectState &state, Position king,
   Position target)
@@ -543,10 +559,6 @@ int osl::eval::experimental::King25EffectEach<Opening>::index(
   const int rel_x = std::abs(king.x() - target.x());
   // [-2, +2]
   const int rel_y = (target.y() - king.y()) * (Defense == BLACK ? 1 : -1);
-  // [-4, 4]
-  const int absolute_diff = state.countEffect(Defense, target) -
-    state.countEffect(PlayerTraits<Defense>::opponent, target);
-  const int effect = std::max(-4, std::min(4, absolute_diff));
   int piece_owner;
   if (piece.isEmpty())
     piece_owner = 0;
@@ -555,8 +567,9 @@ int osl::eval::experimental::King25EffectEach<Opening>::index(
   else
     piece_owner = 2;
 
-  int val = rel_y + 2 + rel_x * 5 + (effect + 4) * 5 * 3 +
-    piece_owner * 5 * 3 * 9;
+  int val = rel_y + 2 + rel_x * 5 +
+    effectState<Defense>(state, target) * 5 * 3 +
+    piece_owner * 5 * 3 * 8;
   return val;
 }
 
@@ -590,6 +603,126 @@ int osl::eval::experimental::
 King25EffectEach<Opening>::eval(const NumEffectState &state)
 {
   return evalOne<BLACK>(state) + evalOne<WHITE>(state);
+}
+
+osl::misc::CArray<int, 5 * 3 * 8 * 3>
+osl::eval::experimental::King25EffectEachBoth::opening_table;
+osl::misc::CArray<int, 5 * 3 * 8 * 3>
+osl::eval::experimental::King25EffectEachBoth::ending_table;
+
+void osl::eval::experimental::
+King25EffectEachBothOpening::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    King25EffectEachBoth::opening_table[i] = weights.value(i);
+  }
+}
+
+void osl::eval::experimental::
+King25EffectEachBothEnding::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    King25EffectEachBoth::ending_table[i] = weights.value(i);
+  }
+}
+
+template <osl::Player Defense>
+osl::eval::experimental::King25EffectEachBoth::EffectState
+osl::eval::experimental::King25EffectEachBoth::effectState(
+  const NumEffectState &state, Position target)
+{
+  if (!state.hasEffectBy(PlayerTraits<Defense>::opponent, target))
+  {
+    return static_cast<EffectState>(std::min(2, state.countEffect(Defense, target)));
+  }
+  const int diff = state.countEffect(Defense, target) -
+    state.countEffect(PlayerTraits<Defense>::opponent, target);
+  return static_cast<EffectState>(std::max(-2, std::min(2, diff)) + ATTACK_DIFF_0);
+}
+
+template <osl::Player Defense>
+int osl::eval::experimental::King25EffectEachBoth::index(
+  const NumEffectState &state, Position king,
+  Position target)
+{
+  const Piece piece = state.getPieceAt(target);
+  // [0, 2]
+  const int rel_x = std::abs(king.x() - target.x());
+  // [-2, +2]
+  const int rel_y = (target.y() - king.y()) * (Defense == BLACK ? 1 : -1);
+  int piece_owner;
+  if (piece.isEmpty())
+    piece_owner = 0;
+  else if (piece.owner() == Defense)
+    piece_owner = 1;
+  else
+    piece_owner = 2;
+
+  int val = rel_y + 2 + rel_x * 5 +
+    effectState<Defense>(state, target) * 5 * 3 +
+    piece_owner * 5 * 3 * 8;
+  return val;
+}
+
+template <osl::Player Defense>
+void osl::eval::experimental::King25EffectEachBoth::evalOne(
+  const NumEffectState &state, int &opening, int &ending)
+{
+  opening = ending = 0;
+  const Position king = state.getKingPosition<Defense>();
+  const int min_x = std::max(1, king.x() - 2);
+  const int max_x = std::min(9, king.x() + 2);
+  const int min_y = std::max(1, king.y() - 2);
+  const int max_y = std::min(9, king.y() + 2);
+  for (int x = min_x; x <= max_x; ++x)
+  {
+    for (int y = min_y; y <= max_y; ++y)
+    {
+      const Position target(x, y);
+      const int idx = index<Defense>(state, king, target);
+      opening += opening_table[idx];
+      ending += ending_table[idx];
+    }
+  }
+  if (Defense != BLACK)
+  {
+    opening = -opening;
+    ending = -ending;
+  }
+}
+
+void osl::eval::experimental::
+King25EffectEachBoth::eval(const NumEffectState &state,
+			   CArray<int, 2> &opening,
+			   CArray<int, 2> &ending)
+{
+  evalOne<BLACK>(state, opening[0], ending[0]);
+  evalOne<WHITE>(state, opening[1], ending[1]);
+}
+
+void
+osl::eval::experimental::King25EffectEachBoth::evalWithUpdate(
+  const NumEffectState &state, Move last_move,
+  CArray<int, 2> &opening, CArray<int, 2> &ending)
+{
+  BoardMask mb = state.changedEffects(BLACK), mw = state.changedEffects(WHITE);
+  mb.set(Position(last_move.to())); mb.set(Position(last_move.from()));
+  mw.set(Position(last_move.to())); mw.set(Position(last_move.from()));
+  const Position kb = state.getKingPosition<BLACK>(), kw = state.getKingPosition<WHITE>();
+  const bool update_black = mb.anyInRange(Board_Mask_Table5x5.mask(kb)) ||
+    mw.anyInRange(Board_Mask_Table5x5.mask(kb));
+  const bool update_white = mw.anyInRange(Board_Mask_Table5x5.mask(kw)) ||
+    mb.anyInRange(Board_Mask_Table5x5.mask(kw));
+  if (update_black)
+  {
+    evalOne<BLACK>(state, opening[0], ending[0]);
+  }
+  if (update_white)
+  {
+    evalOne<WHITE>(state, opening[1], ending[1]);
+  }
 }
 
 
@@ -714,6 +847,7 @@ int osl::eval::experimental::King25EmptyAbs<Opening>::evalWithUpdate(
     }
   }
   return result;
+
 }
 
 

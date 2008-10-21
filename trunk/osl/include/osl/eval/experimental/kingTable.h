@@ -256,13 +256,28 @@ namespace osl
       {
       };
 
+      enum EffectState
+      {
+	NO_ATTACK_DEFENSE_0,
+	NO_ATTACK_DEFENSE_1,
+	NO_ATTACK_DEFENSE_2,
+	ATTACK_DIFF_N2,
+	ATTACK_DIFF_N1,
+	ATTACK_DIFF_0,
+	ATTACK_DIFF_1,
+	ATTACK_DIFF_2,
+	STATE_MAX, // 8
+      };
       template <bool Opening>
       class King25EffectEach
       {
       public:
-	enum { DIM = 5 * 3 * 9 * 3 };
+	enum { DIM = 5 * 3 * STATE_MAX * 3 };
       private:
-	static CArray<int, 5 * 3 * 9 * 3> table;
+	static CArray<int, 5 * 3 * 8 * 3> table;
+	template <Player Defense>
+	static EffectState effectState(const NumEffectState &state,
+				       Position target);
 	template <Player Defense>
 	static int index(const NumEffectState &state, Position king,
 			 Position target);
@@ -278,6 +293,56 @@ namespace osl
       };
       class King25EffectEachEnding : public King25EffectEach<false>
       {
+      };
+
+      class King25EffectEachBothOpening
+      {
+      public:
+	enum { DIM = 5 * 3 * STATE_MAX * 3 };
+	static void setUp(const Weights &weigths);
+      };
+      class King25EffectEachBothEnding
+      {
+      public:
+	enum { DIM = 5 * 3 * STATE_MAX * 3 };
+	static void setUp(const Weights &weigths);
+      };
+
+      class King25EffectEachBoth
+      {
+	enum EffectState
+	{
+	  NO_ATTACK_DEFENSE_0,
+	  NO_ATTACK_DEFENSE_1,
+	  NO_ATTACK_DEFENSE_2,
+	  ATTACK_DIFF_N2,
+	  ATTACK_DIFF_N1,
+	  ATTACK_DIFF_0,
+	  ATTACK_DIFF_1,
+	  ATTACK_DIFF_2,
+	  STATE_MAX, // 8
+	};
+	friend class King25EffectEachBothOpening;
+	friend class King25EffectEachBothEnding;
+      private:
+	static CArray<int, 5 * 3 * 8 * 3> opening_table;
+	static CArray<int, 5 * 3 * 8 * 3> ending_table;
+	template <Player Defense>
+	static EffectState effectState(const NumEffectState &state,
+				       Position target);
+	template <Player Defense>
+	static int index(const NumEffectState &state, Position king,
+			 Position target);
+	template <osl::Player Defense>
+	static void evalOne(const NumEffectState &state,
+			    int &opening, int &ending);
+      public:
+	static void eval(const NumEffectState &state,
+			 CArray<int, 2> &opening,
+			 CArray<int, 2> &ending);
+	static void
+	evalWithUpdate(const NumEffectState &state, Move last_move,
+		       CArray<int, 2> &opening, CArray<int, 2> &ending);
       };
     }
   }
