@@ -533,24 +533,20 @@ PtypeX<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
 
 template <bool Opening>
 osl::misc::CArray<int, osl::PTYPEO_SIZE> osl::eval::experimental::PawnAndEmptyAndPiece<Opening>::table;
-
 template <bool Opening>
-int osl::eval::experimental::
-PawnAndEmptyAndPiece<Opening>::index(const NumEffectState &state,
-				     const PtypeO pawn,
-				     const PtypeO target)
-{
-  if (target == PTYPEO_EMPTY || getOwner(pawn) == BLACK)
-    return osl::ptypeOIndex(target);
-  return osl::ptypeOIndex(NEW_PTYPEO(alt(getOwner(target)), getPtype(target)));
-}
+osl::misc::CArray<int, osl::PTYPEO_SIZE*9> osl::eval::experimental::PawnAndEmptyAndPiece<Opening>::y_table;
 
 template <bool Opening>
 void osl::eval::experimental::
 PawnAndEmptyAndPiece<Opening>::setUp(const Weights &weights)
 {
-  for (size_t i = 0; i < weights.dimension(); ++i) {
+  for (size_t i = 0; i < DIM_BASE; ++i)
+  {
     table[i] = weights.value(i);
+  }
+  for (size_t i = 0; i < DIM_Y; ++i)
+  {
+    y_table[i] = weights.value(DIM_BASE + 1);
   }
 }
 
@@ -571,17 +567,17 @@ int osl::eval::experimental::PawnAndEmptyAndPiece<Opening>::eval(
 	  state.getPieceAt(Position(pawn.position().x(),
 				    pawn.position().y() - 1)).isEmpty())
       {
-	result += table[index(state, pawn,
-			      state.getPieceAt(Position(pawn.position().x(),
-							pawn.position().y() - 2)))];
+	result += value(state, pawn,
+			state.getPieceAt(Position(pawn.position().x(),
+						  pawn.position().y() - 2)));
       }
       else if (pawn.owner() == WHITE &&
 	       state.getPieceAt(Position(pawn.position().x(),
 					 pawn.position().y() + 1)).isEmpty())
       {
-	result -= table[index(state, pawn,
-			      state.getPieceAt(Position(pawn.position().x(),
-							pawn.position().y() + 2)))];
+	result -= value(state, pawn,
+			state.getPieceAt(Position(pawn.position().x(),
+						  pawn.position().y() + 2)));
       }
     }
   }
@@ -606,15 +602,16 @@ PawnAndEmptyAndPiece<Opening>::pawnBonusFrom(const NumEffectState &state,
       if (piece.isOnBoardByOwner(player) &&
 	  piece.ptype() == PAWN)
       {
-	int value = table[index(state, piece.ptypeO(),
-				NEW_PTYPEO(move.player(),
-					   move.oldPtype()))];
+	int weight = value(state, piece.owner(),
+			   NEW_PTYPEO(move.player(),
+				      move.oldPtype()),
+			   piece.position());
 	if (d != move.to())
-	  value -= table[index(state, piece.ptypeO(), PTYPEO_EMPTY)];
+	  weight -= value(state, piece, Piece::EMPTY());
 	if (piece.owner() == BLACK)
-	  return value;
+	  return weight;
 	else
-	  return -value;
+	  return -weight;
       }
     }
     else if (piece_d.isOnBoardByOwner(player) &&
@@ -624,15 +621,15 @@ PawnAndEmptyAndPiece<Opening>::pawnBonusFrom(const NumEffectState &state,
       const Piece piece = state.getPieceAt(up);
       if (move.to() != up &&!piece.isEdge())
       {
-	const int value = move.to() == up ?
-	  table[index(state, piece_d.ptypeO(),
-		      (move.capturePtype() == PTYPE_EMPTY ?
-		       PTYPEO_EMPTY : move.capturePtypeO()))] :
-	  table[index(state, piece_d, piece)];
+	const int weight = move.to() == up ?
+	  value(state, piece_d.owner(),
+		(move.capturePtype() == PTYPE_EMPTY ?
+		 PTYPEO_EMPTY : move.capturePtypeO()), piece_d.position()) :
+	  value(state, piece_d, piece);
 	if (piece_d.owner() == BLACK)
-	  return -value;
+	  return -weight;
 	else
-	  return value;
+	  return weight;
       }
     }
   }
@@ -655,13 +652,14 @@ PawnAndEmptyAndPiece<Opening>::pawnBonusCapture(const NumEffectState &state,
       if (piece.isOnBoardByOwner(player) &&
 	  piece.ptype() == PAWN)
       {
-	const int value = table[index(state, piece.ptypeO(),
-				      NEW_PTYPEO(alt(move.player()),
-						     move.capturePtype()))];
+	const int weight = value(state, piece.owner(),
+				NEW_PTYPEO(alt(move.player()),
+					   move.capturePtype()),
+				 piece.position());
 	if (piece.owner() == BLACK)
-	  return value;
+	  return weight;
 	else
-	  return -value;
+	  return -weight;
       }
     }
   }
@@ -685,16 +683,16 @@ PawnAndEmptyAndPiece<Opening>::pawnBonusTo(const NumEffectState &state,
       if (piece.isOnBoardByOwner(player) &&
 	  piece.ptype() == PAWN)
       {
-	int value = table[index(state, piece,
-				state.getPieceAt(move.to()))];
+	int weight = value(state, piece,
+			   state.getPieceAt(move.to()));
 	if (move.capturePtype() == PTYPE_EMPTY && move.from() != d)
 	{
-	  value -= table[index(state, piece.ptypeO(), PTYPEO_EMPTY)];
+	  weight -= value(state, piece, Piece::EMPTY());
 	}
 	if (piece.owner() == BLACK)
-	  return value;
+	  return weight;
 	else
-	  return -value;
+	  return -weight;
       }
     }
     else if (piece_d.isOnBoardByOwner(player) &&
@@ -704,11 +702,11 @@ PawnAndEmptyAndPiece<Opening>::pawnBonusTo(const NumEffectState &state,
       const Piece piece = state.getPieceAt(up);
       if (up != move.from() && !piece.isEdge())
       {
-	const int value = table[index(state, piece_d, piece)];
+	const int weight = value(state, piece_d, piece);
 	if (piece_d.owner() == BLACK)
-	  return -value;
+	  return -weight;
 	else
-	  return +value;
+	  return +weight;
       }
     }
   }
@@ -733,9 +731,9 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 	  Board_Table.nextPosition(moved.player(), moved.to(), U);
 	if (pos.isOnBoard())
 	{
-	  const int weight = table[index(state, NEW_PTYPEO(moved.player(),
-							   PAWN),
-					 state.getPieceAt(pos).ptypeO())];
+	  const int weight = value(state, moved.player(),
+				   state.getPieceAt(pos).ptypeO(),
+				   moved.to());
 	  if (moved.player() == BLACK)
 	    last_value -= weight;
 	  else
@@ -762,11 +760,11 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 	const Piece piece = state.getPieceAt(target);
 	if (!piece.isEdge())
 	{
-	  const int weight = table[index(state, NEW_PTYPEO(alt(moved.player()),
-							   PAWN),
-					 target == moved.from() ?
-					 moved.oldPtypeO() :
-					 piece.ptypeO())];
+	  const int weight = value(state, alt(moved.player()),
+				   target == moved.from() ?
+				   moved.oldPtypeO() :
+				   piece.ptypeO(),
+				   moved.to());
 	  if (moved.player() == BLACK)
 	    last_value += weight;
 	  else
@@ -792,9 +790,9 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 
       if (target.isOnBoard())
       {
-	const int weight = table[index(state, NEW_PTYPEO(moved.player(),
-							 PAWN),
-				       state.getPieceAt(target).ptypeO())];
+	const int weight = value(state, moved.player(),
+				 state.getPieceAt(target).ptypeO(),
+				 moved.to());
 	if (moved.player() == BLACK)
 	  last_value += weight;
 	else

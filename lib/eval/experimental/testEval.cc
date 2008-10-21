@@ -73,11 +73,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectBoth>(is);
   read_count += setUpOne<King25EffectY>(is);
   read_count += setUpOne<PieceStandOpening>(is);
-  read_count += setUpOne<KingPieceRelativeOpening>(is);
   read_count += setUpOne<PinOpening>(is);
-  read_count += setUpOne<King8EffectEmptyPositionOpening>(is);
-  read_count += setUpOne<King8EffectDefensePositionOpening>(is);
-  read_count += setUpOne<King25EmptyPositionNoEffectOpening>(is);
+  read_count += setUpOne<King25EffectEachBothOpening>(is);
   read_count += setUpOne<PawnDropOpening>(is);
   read_count += setUpOne<NoPawnOnStandOpening>(is);
   read_count += setUpOne<GoldRetreatOpening>(is);
@@ -94,11 +91,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NonPawnPieceStandOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
-  read_count += setUpOne<KingPieceRelativeEnding>(is);
   read_count += setUpOne<PinEnding>(is);
-  read_count += setUpOne<King8EffectEmptyPositionEnding>(is);
-  read_count += setUpOne<King8EffectDefensePositionEnding>(is);
-  read_count += setUpOne<King25EmptyPositionNoEffectEnding>(is);
+  read_count += setUpOne<King25EffectEachBothEnding>(is);
   read_count += setUpOne<PawnDropEnding>(is);
   read_count += setUpOne<NoPawnOnStandEnding>(is);
   read_count += setUpOne<GoldRetreatEnding>(is);
@@ -113,6 +107,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeYEnding>(is);
   read_count += setUpOne<AnagumaEmptyEnding>(is);
   read_count += setUpOne<NonPawnPieceStandEnding>(is);
+
+  read_count += setUpOne<KingPieceRelativeOpening>(is);
+  read_count += setUpOne<KingPieceRelativeEnding>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -209,8 +206,8 @@ TestEval::TestEval(const NumEffectState &state)
     AllGoldOpening::eval(black_gold_count) + AnagumaEmptyOpening::eval(state) +
     NonPawnPieceStandOpening::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
 
-  king8_empty_opening   = King8EffectEmptyPositionOpening::eval(state);
-  king8_defense_opening = King8EffectDefensePositionOpening::eval(state);
+  King25EffectEachBoth::eval(state, king25_effect_each_opening,
+			     king25_effect_each_ending);
 
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state,
 					     black_attack_effect, black_attack_piece,
@@ -251,12 +248,6 @@ TestEval::TestEval(const NumEffectState &state)
     RookPawnEnding::eval(state) +
     AllGoldEnding::eval(black_gold_count) + AnagumaEmptyEnding::eval(state) +
     NonPawnPieceStandEnding::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
-
-  king8_empty_ending  = King8EffectEmptyPositionEnding::eval(state);
-  king8_defense_ending= King8EffectDefensePositionEnding::eval(state);
-
-  king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(state);
-  king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(state);
 
   king_table_opening_value = KingPieceRelativeOpening::eval(state);
   king_table_ending_value = KingPieceRelativeEnding::eval(state);
@@ -378,19 +369,11 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 		     pin_mask[playerToIndex(BLACK)],
 		     pin_mask[playerToIndex(WHITE)]) +
     AllGoldOpening::eval(black_gold_count) + AnagumaEmptyOpening::eval(new_state) + NonPawnPieceStandOpening::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
+
+  King25EffectEachBoth::evalWithUpdate(new_state, last_move,
+				       king25_effect_each_opening,
+				       king25_effect_each_ending);
   
-  {
-    std::pair<CArray<int,2>,CArray<int,2> > oe
-      = King8EffectEmptyPositionBoth::evalWithUpdate(new_state, last_move, king8_empty_opening, king8_empty_ending);
-    king8_empty_opening = oe.first;
-    king8_empty_ending = oe.second;
-  }
-  {
-    std::pair<CArray<int,2>,CArray<int,2> > oe
-      = King8EffectDefensePositionBoth::evalWithUpdate(new_state, last_move, king8_defense_opening, king8_defense_ending);
-    king8_defense_opening = oe.first;
-    king8_defense_ending = oe.second;
-  }
   {
     const BoardMask mask = new_state.changedEffects();
     const bool update_black = mask.anyInRange(Board_Mask_Table5x5.mask(kw)); // black attack to white
@@ -432,19 +415,6 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     RookPawnEnding::eval(new_state) +
     AllGoldEnding::eval(black_gold_count) + AnagumaEmptyEnding::eval(new_state) +
     NonPawnPieceStandEnding::eval(non_pawn_stand_count[PlayerTraits<BLACK>::index], non_pawn_stand_count[PlayerTraits<WHITE>::index]);
-  {
-    // optimization memo: 
-    // king25_empty_opening_value = King25EmptyPositionNoEffectOpening::eval(new_state);
-    // king25_empty_ending_value = King25EmptyPositionNoEffectEnding::eval(new_state);
-    std::pair<CArray<int,2>, CArray<int,2> > oe 
-      = King25EmptyPositionNoEffect::evalWithUpdate(new_state, last_move,
-						    King25EmptyPositionNoEffectOpening::weights(),
-						    King25EmptyPositionNoEffectEnding::weights(),
-						    king25_empty_opening_value,
-						    king25_empty_ending_value);
-    king25_empty_opening_value = oe.first;
-    king25_empty_ending_value = oe.second;
-  }
   {
     // optimization memo: 
     //  king_table_opening_value =
@@ -526,18 +496,14 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
   debug_info.values[TestEvalDebugInfo::KING_PIECE_ENDING] = king_table_ending_value;
   debug_info.values[TestEvalDebugInfo::PIECE_STAND_OPENING] = piece_stand_opening_value;
   debug_info.values[TestEvalDebugInfo::PIECE_STAND_ENDING] = piece_stand_ending_value;
-  debug_info.values[TestEvalDebugInfo::KING25_EMPTY_OPENING] = king25_empty_opening_value[0] + king25_empty_opening_value[1];
-  debug_info.values[TestEvalDebugInfo::KING25_EMPTY_ENDING] = king25_empty_ending_value[0] + king25_empty_ending_value[1];
+  debug_info.values[TestEvalDebugInfo::KING25_EACH_OPENING] = king25_effect_each_opening[0] + king25_effect_each_opening[1];
+  debug_info.values[TestEvalDebugInfo::KING25_EACH_ENDING] = king25_effect_each_ending[0] + king25_effect_each_ending[1];
   debug_info.values[TestEvalDebugInfo::PAWN_DROP_OPENING] = pawn_opening;
   debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_ending;
   debug_info.values[TestEvalDebugInfo::PTYPE_X_OPENING] = ptypex_opening;
   debug_info.values[TestEvalDebugInfo::PTYPE_X_ENDING] = ptypex_ending;
   debug_info.values[TestEvalDebugInfo::PTYPE_Y_OPENING] = ptypey_opening;
   debug_info.values[TestEvalDebugInfo::PTYPE_Y_ENDING] = ptypey_ending;
-  debug_info.values[TestEvalDebugInfo::KING8_EMPTY_OPENING] = king8_empty_opening[0] + king8_empty_opening[1];
-  debug_info.values[TestEvalDebugInfo::KING8_EMPTY_ENDING] = king8_empty_ending[0] + king8_empty_ending[1];
-  debug_info.values[TestEvalDebugInfo::KING8_DEFENSE_OPENING] = king8_defense_opening[0] + king8_defense_opening[1];
-  debug_info.values[TestEvalDebugInfo::KING8_DEFENSE_ENDING] = king8_defense_ending[0] + king8_defense_ending[1];
   debug_info.values[TestEvalDebugInfo::NO_PAWN_OPENING] =
     NoPawnOnStandOpening::eval(state, black_pawn_count);
   debug_info.values[TestEvalDebugInfo::NO_PAWN_ENDING] =

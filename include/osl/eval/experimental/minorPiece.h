@@ -303,18 +303,58 @@ namespace osl
       class PawnAndEmptyAndPiece
       {
       public:
-	enum { DIM = PTYPEO_SIZE };
+	enum
+	{
+	  DIM_BASE = PTYPEO_SIZE,
+	  DIM_Y = PTYPEO_SIZE * 9,
+	  DIM = DIM_BASE + DIM_Y,
+	};
       private:
 	static CArray<int, PTYPEO_SIZE> table;
+	static CArray<int, PTYPEO_SIZE*9> y_table;
 	static int index(const NumEffectState &state,
 			 const Piece pawn,
 			 const Piece target)
 	{
-	  return index(state, pawn.ptypeO(), target.ptypeO());
+	  return index(state, pawn.owner(), target.ptypeO());
 	}
 	static int index(const NumEffectState &state,
-			 const PtypeO pawn,
-			 const PtypeO target);
+			 const Player owner,
+			 const PtypeO target)
+	{
+	  if (target == PTYPEO_EMPTY || owner == BLACK)
+	    return osl::ptypeOIndex(target);
+	  return osl::ptypeOIndex(NEW_PTYPEO(alt(getOwner(target)), getPtype(target)));
+	}
+	static int indexY(const NumEffectState &state,
+			  const Piece pawn,
+			  const Piece target)
+	{
+	  return indexY(state, pawn.owner(), target.ptypeO(), pawn.position());
+	}
+	static int indexY(const NumEffectState &state,
+			  const Player owner,
+			  const PtypeO target,
+			  const Position position)
+	{
+	  const int y = (owner == BLACK ? position.y() :
+			 10 - position.y());
+	  return index(state, owner, target) * 9 + y - 1;
+	}
+	static int value(const NumEffectState &state,
+			 const Piece pawn,
+			 const Piece target)
+	{
+	  return value(state, pawn.owner(), target.ptypeO(), pawn.position());
+	}
+	static int value(const NumEffectState &state,
+			 const Player player,
+			 const PtypeO target,
+			 const Position position)
+	{
+	  return table[index(state, player, target)] +
+	    y_table[indexY(state, player, target, position)];
+	}
 	static int pawnBonusFrom(const NumEffectState &state,
 				 const Player player,
 				 const Move move);
