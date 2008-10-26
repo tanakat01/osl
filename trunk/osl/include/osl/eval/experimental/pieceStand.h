@@ -83,6 +83,47 @@ namespace osl
       class NonPawnPieceStandEnding : public NonPawnPieceStand<false>
       {
       };
+
+      class NonPawnPieceStandCombination
+      {
+      public:
+	enum { ONE_DIM = 5625, DIM = ONE_DIM * 2};
+	NonPawnPieceStandCombination() { };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved, const CArray<int, 2> &last_value);
+      private:
+	static int index(int rook, int bishop, int gold, int silver,
+		  int knight, int lance)
+	{
+	  return lance +
+	    5 * (knight + 5 * (silver + 5 * (gold + 5 * (3 * bishop + rook))));
+	}
+	static CArray<int, 5625> opening_table, ending_table;
+      };
+
+      class NonPawnPieceStandTurn
+      {
+      public:
+	enum { ONE_DIM = 44, DIM = ONE_DIM * 2 };
+	NonPawnPieceStandTurn() { };
+	static void setUp(const Weights &weights);
+	// opening black turn, opening white turn,
+	// endgame black turn, endgame white turn,
+	static CArray<int, 4> eval(const NumEffectState &state);
+	static CArray<int, 4> evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved, const CArray<int, 4> &last_value);
+      private:
+	static CArray<int, 44> opening_table, ending_table;
+	static int index(Player player, Player turn, Ptype ptype, int count)
+	{
+	  return Ptype_Table.getIndexMin(ptype) - 18 + count +
+	    (turn == player ? 22 : 0);
+	}
+      };
     }
   }
 }
