@@ -1,8 +1,8 @@
 /* kingTable.h
  */
 
-#ifndef EVAL_EXPERIMENTAL_PIECEAVL_H
-#define EVAL_EXPERIMENTAL_PIECEAVL_H
+#ifndef EVAL_EXPERIMENTAL_KINGTABLE_H
+#define EVAL_EXPERIMENTAL_KINGTABLE_H
 
 #include "osl/ptype.h"
 #include "osl/misc/carray.h"
@@ -347,7 +347,7 @@ namespace osl
     }
   }
 }
-#endif // EVAL_EXPERIMENTAL_PIECEAVL_H
+#endif // EVAL_EXPERIMENTAL_KINGTABLE_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
