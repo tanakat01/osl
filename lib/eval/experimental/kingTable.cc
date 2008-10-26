@@ -349,8 +349,8 @@ void
       mask = mask | state.getEffect(target);
     }
   }
-  attack_effect = std::min(255, attack_count);
-  defense_effect = std::min(255, defense_count);
+  attack_effect = std::min(127, attack_count);
+  defense_effect = std::min(127, defense_count);
   PieceMask attack_mask = mask & state.getOnBoardMask(Attack);
   attack_piece = std::min(16,  attack_mask.countBit());
   PieceMask defense_mask = mask & state.getOnBoardMask(alt(Attack));
