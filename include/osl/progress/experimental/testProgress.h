@@ -31,22 +31,22 @@ namespace osl
 	  return
 	    std::max(std::min(progresses[0] + progresses[1] +
 			      stand_progresses[0] + stand_progresses[1],
-			      max_progress), 0);
+			      max_progress-1), 0);
 	}
 	static int maxProgress() { return max_progress; }
 	void update(const NumEffectState &new_state, Move last_move);
 	const Progress16 progress16() const
 	{
-	  return Progress16(15 * progress() / maxProgress());
+	  return Progress16(16 * progress() / maxProgress());
 	}
 	const Progress16 progress16(Player p) const
 	{
 	  assert(maxProgress() > 0);
-	  return Progress16(15 *
-			    std::min(std::max(
+	  return Progress16(16 *
+			    std::max(std::min(
 				       progresses[playerToIndex(alt(p))] +
 				       stand_progresses[playerToIndex(alt(p))],
-				       0), max_progress)
+				       max_progress - 1), 0)
 			    / maxProgress());
 	}
 	static bool initialized()

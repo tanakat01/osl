@@ -110,6 +110,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 
   read_count += setUpOne<KingPieceRelativeOpening>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
+  read_count += setUpOne<NonPawnPieceStandCombination>(is);
+  read_count += setUpOne<NonPawnPieceStandTurn>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -138,6 +140,7 @@ TestEval::TestEval(const NumEffectState &state)
   : progress(state)
 {
   black_pawn_count = 0;
+  turn = state.getTurn();
   for (int i = PtypeTraits<PAWN>::indexMin;
        i < PtypeTraits<PAWN>::indexLimit; ++i) {
     if (state.getPieceOf(i).owner() == BLACK)
@@ -263,6 +266,9 @@ TestEval::TestEval(const NumEffectState &state)
 
   pawn_empty_opening = 0;
   pawn_empty_ending = 0;
+
+  piece_stand_combination = NonPawnPieceStandCombination::eval(state);
+  piece_stand_turn = NonPawnPieceStandTurn::eval(state);
   invalidateCache();
 }
 
@@ -288,8 +294,12 @@ void
  osl::eval::experimental::
 TestEval::update(const NumEffectState &new_state, Move last_move)
 {
+  turn = alt(turn);
   if (last_move.isPass())
+  {
+    invalidateCache();
     return;
+  }
   Ptype captured = last_move.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
@@ -451,6 +461,12 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 						 ptypey_opening);
   ptypey_ending = PtypeYEnding::evalWithUpdate(new_state, last_move,
 					       ptypey_ending);
+  piece_stand_combination =
+    NonPawnPieceStandCombination::evalWithUpdate(new_state, last_move,
+						 piece_stand_combination);
+  piece_stand_turn = NonPawnPieceStandTurn::evalWithUpdate(new_state,
+							   last_move,
+							   piece_stand_turn);
   invalidateCache();
 }
 
