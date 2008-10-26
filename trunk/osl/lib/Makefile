@@ -95,7 +95,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/experimental/pin.o eval/experimental/pieceStand.o \
 	eval/experimental/mobility.o eval/experimental/kingTable.o \
 	eval/experimental/king8.o eval/experimental/minorPiece.o \
-	eval/experimental/majorPiece.o \
+	eval/experimental/majorPiece.o eval/experimental/progress.o \
 	state/pawnMaskState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
