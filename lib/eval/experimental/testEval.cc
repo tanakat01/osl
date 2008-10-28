@@ -7,6 +7,7 @@
 #include "osl/eval/experimental/pieceStand.h"
 #include "osl/eval/experimental/pin.h"
 #include "osl/eval/experimental/king8.h"
+#include "osl/eval/experimental/progress.h"
 #include "osl/effect_util/pin.h"
 #include "osl/oslConfig.h"
 #include "osl/pieceStand.h"
@@ -72,6 +73,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<LanceMobilityOpening>(is);
   read_count += setUpOne<King25EffectBoth>(is);
   read_count += setUpOne<King25EffectY>(is);
+  read_count += setUpOne<ProgressBonus>(is);
+
   read_count += setUpOne<PieceStandOpening>(is);
   read_count += setUpOne<PinOpening>(is);
   read_count += setUpOne<King25EffectEachBothOpening>(is);
@@ -187,6 +190,8 @@ TestEval::TestEval(const NumEffectState &state)
   bishop_mobility = BishopMobilityOpening::eval(state);
   lance_mobility = LanceMobilityOpening::eval(state);
   recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
+  recalculated_value += ProgressBonus::eval(progress.progress16(BLACK),
+					    progress.progress16(WHITE));
 
   knight_advance[0] = KnightAdvanceOpening::eval(state);
   knight_advance[1] = KnightAdvanceEnding::eval(state);
@@ -369,6 +374,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   const CArray<int,2> gold_retreat = GoldRetreatBoth::eval(new_state);
   
   recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
+  recalculated_value += ProgressBonus::eval(progress.progress16(BLACK),
+					    progress.progress16(WHITE));
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
     gold_retreat[0] + silver_retreat[0] +
