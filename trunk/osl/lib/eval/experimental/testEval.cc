@@ -115,6 +115,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingPieceRelativeEnding>(is);
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
+  read_count += setUpOne<King25EffectEachXY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)

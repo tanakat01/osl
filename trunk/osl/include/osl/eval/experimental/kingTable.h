@@ -324,15 +324,19 @@ namespace osl
 	};
 	friend class King25EffectEachBothOpening;
 	friend class King25EffectEachBothEnding;
+	friend class King25EffectEachXY;
       private:
 	static CArray<int, 5 * 3 * 8 * 3> opening_table;
 	static CArray<int, 5 * 3 * 8 * 3> ending_table;
+	static CArray<int, 3000> opening_x_table, ending_x_table;
+	static CArray<int, 3240> opening_y_table, ending_y_table;
 	template <Player Defense>
 	static EffectState effectState(const NumEffectState &state,
 				       Position target);
 	template <Player Defense>
-	static int index(const NumEffectState &state, Position king,
-			 Position target);
+	static void index(const NumEffectState &state, Position king,
+			  Position target,
+			  int &index, int &index_x, int &index_y);
 	template <osl::Player Defense>
 	static void evalOne(const NumEffectState &state,
 			    int &opening, int &ending);
@@ -343,6 +347,13 @@ namespace osl
 	static void
 	evalWithUpdate(const NumEffectState &state, Move last_move,
 		       CArray<int, 2> &opening, CArray<int, 2> &ending);
+      };
+
+      class King25EffectEachXY
+      {
+      public:
+	enum { X_DIM = 3000, Y_DIM = 3240, DIM = (X_DIM + Y_DIM) * 2};
+	static void setUp(const Weights &weigths);
       };
     }
   }
