@@ -196,10 +196,13 @@ NumSimpleEffect<State>::NumSimpleEffect(const SimpleState& st)
 {
   onBoardMask[0].resetAll();
   onBoardMask[1].resetAll();
+  promoted.resetAll();
   for(int num=0;num<40;num++){
     Piece p=State::getPieceOf(num);
     if (p.isOnBoard()){
       getOnBoardMask(p.owner()).set(num);
+      if (p.isPromoted())
+	promoted.set(num);
     }
   }
   valid_pin[BLACK] = valid_pin[WHITE] = false;
@@ -240,15 +243,18 @@ doSimpleMove(Position from, Position to, int promoteMask)
   PtypeO oldPtypeO, newPtypeO;
   CArray<PieceMask,2> pin_backup;
   CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
   if (State::getTurn()==BLACK){
     apply_move::ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<State> >
       ::prologue(*this, from, to, promoteMask, 
-		 oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+		 oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
   }
   else{
     apply_move::ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<State> >
       ::prologue(*this, from, to, promoteMask, 
-		 oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+		 oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
   }
   if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
     clearPawn(State::getTurn(),from);
@@ -263,15 +269,18 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
   mask_t num1Mask;
   CArray<PieceMask,2> pin_backup;
   CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
   if(State::getTurn()==BLACK){
     apply_move::ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<State> >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
   }
   else{
     apply_move::ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<State> >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
   }
   const Ptype capturePtype=target.ptype();
   if (capturePtype==PAWN)
@@ -342,6 +351,16 @@ bool osl::effect::NumSimpleEffect<State>::isConsistent(bool showError) const
 	std::cerr << "king8info for " << p << " differs " << king8Info(p) << " " << king8info2 << "\n";
       return false;
     }      
+  }
+  for (int i=0; i<Piece::SIZE; ++i) {
+    const Piece p = getPieceOf(i);
+    if (p.isOnBoard()) {
+      if (promoted.test(i) != p.isPromoted()) {
+	if (showError)
+	  std::cerr << "promoted differs " << p << " " << promoted << " " << promoted.test(i) << "\n";
+	return false;
+      }
+    }
   }
   return true;
 }
@@ -491,6 +510,7 @@ class osl::apply_move::DoUndoMoveLockSimple<osl::effect::NumSimpleEffect<BaseSta
   bool pawnPromotion;
   CArray<PieceMask,2> pin_backup; 
   CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
 public:
   DoUndoMoveLockSimple(state_t& s, 
 		       Position f, Position t, int promoteMask)
@@ -498,11 +518,13 @@ public:
   {
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<BaseState> >::
-	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     else{
       apply_move::ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<BaseState> >::
-	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     pawnPromotion = (promoteMask!=0) && (num < PtypeTraits<PAWN>::indexLimit);
     if (pawnPromotion)
@@ -514,11 +536,13 @@ public:
       state.setPawn(state.getTurn(),from);
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoSimpleMove<BLACK,NumSimpleEffect<BaseState> >::
-	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     else{
       apply_move::ApplyDoUndoSimpleMove<WHITE,NumSimpleEffect<BaseState> >::
-	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup);
+	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
   }
 
@@ -586,6 +610,7 @@ class osl::apply_move::DoUndoMoveLockCapture<osl::effect::NumSimpleEffect<BaseSt
   bool pawnPromotion, pawnCapture;
   CArray<PieceMask,2> pin_backup; 
   CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
 public:
   DoUndoMoveLockCapture(state_t& s, Position f, Position t, Piece tg,
 			int promoteMask)
@@ -594,12 +619,14 @@ public:
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<BaseState> >::
 	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     else{
       apply_move::ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<BaseState> >::
 	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
-		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     capturePtype=target.ptype();
     pawnCapture = (capturePtype==PAWN);
@@ -619,13 +646,15 @@ public:
       apply_move::ApplyDoUndoCaptureMove<BLACK,NumSimpleEffect<BaseState> >::
 	epilogue(state, from, to, target, oldPiece, 
 		 oldPtypeO, capturePtypeO, newPtypeO, 
-		 num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
     else{
       apply_move::ApplyDoUndoCaptureMove<WHITE,NumSimpleEffect<BaseState> >::
 	epilogue(state, from, to, target, oldPiece, 
 		 oldPtypeO, capturePtypeO, newPtypeO, 
-		 num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup);
+		 num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup);
     }
   }
 };

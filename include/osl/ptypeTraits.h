@@ -293,6 +293,7 @@ namespace osl
     static const mask_int_t indexMask=static_cast<mask_int_t>((-1<<(PtypeTraits<T>::indexMin&31))^((-1<<(((PtypeTraits<T>::indexLimit-1)&31)))<<1));
 #endif
     static const Ptype promotePtype=static_cast<Ptype>(static_cast<int>(T)-8);
+    static const Ptype basicType = T;
   };
   
   template<Ptype T>
@@ -301,6 +302,7 @@ namespace osl
     static const mask_int_t indexMask=static_cast<mask_int_t>(0);
     //    static const Ptype promotePtype=PTYPE_EMPTY;
     static const Ptype promotePtype=T;
+    static const Ptype basicType = PtypeTraits<T>::basicType;
   };
   
   template<Ptype T>
@@ -314,6 +316,7 @@ namespace osl
     static const bool hasLongMove=(PtypeTraits<T>::indexMin>=32);
     static const mask_int_t indexMask=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::indexMask;
     static const Ptype promotePtype=PtypeFunsSub<T,PtypeTraits<T>::canPromote>::promotePtype;
+    static const Ptype basicType=PtypeFunsSub<T,PtypeTraits<T>::isBasic>::basicType;
   };
 
   /**
