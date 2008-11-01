@@ -353,8 +353,7 @@ void EscapeMovesTest::testBlocking(){
 template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState state=rec.getInitialState();
-  test_state_t neState(state);
+  test_state_t neState(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for (unsigned int i=0;i<moves.size();i++){
     MoveVector allMoves;
@@ -387,7 +386,9 @@ static void testMoveFile(const std::string& fileName){
 	  // 逃げる手は全部生成する
 	  for (size_t i=0;i<allMoves.size();i++)
 	  {
+	    assert(neState.isConsistent(true));
 	    DoUndoMoveLock lock(neState, allMoves[i]);
+	    assert(neState.isConsistent(true));
 	    if (!neState.hasEffectBy(neState.getTurn(),
 				     neState.getPieceOf(num).position()))
 	    {
@@ -397,6 +398,7 @@ static void testMoveFile(const std::string& fileName){
 	  // 王手の場合は生成した手は全部逃げる手
 	  if(p.ptype()==KING){
 	    for (size_t i=0;i<escapeMoves.size();i++){
+	      assert(neState.isConsistent(true));
 	      DoUndoMoveLock lock(neState, escapeMoves[i]);
 	      CPPUNIT_ASSERT(!neState.
 			     hasEffectBy(neState.getTurn(),
@@ -406,10 +408,9 @@ static void testMoveFile(const std::string& fileName){
 	}
       }
     }
+    assert(neState.isConsistent(true));
     Move move=moves[i];
-    //    std::cerr << "Before : " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     ApplyMoveOfTurn::doMove(neState, move);
-    //    std::cerr << "After : " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     assert(neState.isConsistent(true) ||
 	   (std::cerr << move << std::endl << neState << std::endl,0)
 	   );

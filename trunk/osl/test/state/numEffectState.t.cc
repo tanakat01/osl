@@ -389,6 +389,35 @@ void EffectTest::testHasEffectByPtype()
     CPPUNIT_ASSERT(! state.hasEffectByPtype<BISHOP>(BLACK, Position(5,5)));
     CPPUNIT_ASSERT(! state.hasEffectByPtype<BISHOP>(WHITE, Position(5,5)));
   }
+  {
+    const NumEffectState state(CsaString(
+			   "P1-OU *  *  *  *  *  *  *  * \n"
+			   "P2 *  *  *  *  *  *  * +GI * \n"
+			   "P3 *  *  *  *  * +NK * +NG * \n"
+			   "P4 *  *  * +KE *  *  *  *  * \n"
+			   "P5 *  *  *  *  * +TO *  *  * \n"
+			   "P6 *  *  * +FU+FU *  *  *  * \n"
+			   "P7 * +NY *  *  * +UM *  *  * \n"
+			   "P8 *  *  *  *  * +KA+RY *  * \n"
+			   "P9 *  * +KY *  * +HI *  * +OU\n"
+			   "P-00KI00KI00KI00KI00GI00GI00KE00KE00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT(state.isConsistent(true));
+
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PAWN>(BLACK, Position(6,5)));
+    CPPUNIT_ASSERT(!state.hasEffectByPtypeStrict<PPAWN>(BLACK, Position(6,5)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PAWN>(BLACK, Position(5,5)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PPAWN>(BLACK, Position(5,5)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PPAWN>(BLACK, Position(4,6)));
+    CPPUNIT_ASSERT(!state.hasEffectByPtypeStrict<PAWN>(BLACK, Position(4,6)));
+
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<KNIGHT>(BLACK, Position(5,2)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PKNIGHT>(BLACK, Position(5,2)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<KNIGHT>(BLACK, Position(7,2)));
+    CPPUNIT_ASSERT(!state.hasEffectByPtypeStrict<PKNIGHT>(BLACK, Position(7,2)));
+    CPPUNIT_ASSERT(!state.hasEffectByPtypeStrict<KNIGHT>(BLACK, Position(4,2)));
+    CPPUNIT_ASSERT(state.hasEffectByPtypeStrict<PKNIGHT>(BLACK, Position(4,2)));
+  }
 }
 
 
