@@ -31,8 +31,8 @@ endif
 CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
-PERFORMANCE_SRCS = generatorPerf.cc checkHashPerf.cc isCheckPerf.cc \
-  pin_perf.cc mtdfPerf.cc uniqueStorePerf.cc \
+PERFORMANCE_SRCS = checkHashPerf.cc isCheckPerf.cc \
+  pin_perf.cc uniqueStorePerf.cc \
   progress_perf.cc rating-perf.cc see-perf.cc simpleMovePerf.cc
 # commented out because their compilation take very long time: checkMovePerf.cc  fixedDepthSearchPerf.cc
 EVAL_SRCS = show-state.cc show-progresseval.cc
@@ -50,7 +50,7 @@ BOARD_SRCS = random_play.cc legal_moves.cc \
 	$(patsubst %.cc,eval/%.cc,$(EVAL_SRCS)) \
 	$(patsubst %.cc,eval/ppair/%.cc,$(PPAIR_SRCS)) \
 	$(patsubst %.cc,record/%.cc,$(RECORD_SRCS)) 
-SEARCH_SRCS = 	checkstat.cc fixed-checkmate.cc sort.cc \
+SEARCH_SRCS = 	checkstat.cc dfpnstat.cc fixed-checkmate.cc sort.cc \
 	quiescence/quiescencestat.cc quiescence/range-vs-nodes.cc \
 	quiescence/quiescence2stat.cc \
 	$(patsubst %.cc,debug/%.cc,$(DEBUG_SRCS)) \

@@ -1,6 +1,6 @@
 /* quiescencestat.cc
  */
-#include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceSearch2.h"
 #include "osl/search/quiescenceLog.h"
 // #define QSEARCH_DEBUG
 // #include "osl/search/quiescenceSearch.tcc"

@@ -1,0 +1,619 @@
+/* dfpn.cc
+ */
+#include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/immediateCheckmate.h"
+#include "osl/checkmate/fixedDepthSearcher.h"
+#include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/checkmate/libertyEstimator.h"
+#include "osl/checkmate/pieceCost.h"
+#include "osl/move_generator/escape_.h"
+#include "osl/move_generator/addEffect_.h"
+#include "osl/move_action/store.h"
+#include "osl/move_action/safeFilter.h"
+#include "osl/move_action/checkFilter.h"
+#include "osl/move_classifier/check_.h"
+#include "osl/move_classifier/moveAdaptor.h"
+#include "osl/move_classifier/pawnDropCheckmate.h"
+#include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/container/moveVector.h"
+#include "osl/stl/hash_map.h"
+#include "osl/stl/slist.h"
+#include <iostream>
+
+/** root で打切る証明数の閾値 */
+#define ROOT_PROOF_TOL 65536ul*1024
+/** root で打切る反証数の閾値 */
+#define ROOT_DISPROOF_TOL 65536ul*1024
+#define CHECKMATE_D2
+/* ------------------------------------------------------------------------- */
+
+namespace osl
+{
+  namespace checkmate
+  {
+    struct SimpleTwinList : slist<PathEncoding>
+    {
+    };
+
+    struct DfpnPathRecord
+    {
+      bool visiting;
+      /** distance from root */
+      int distance;
+      SimpleTwinList twin_list;
+      DfpnPathRecord() : visiting(false), distance(Dfpn::MaxDepth)
+      {
+      }
+    };
+    struct DfpnVisitLock : boost::noncopyable
+    {
+      DfpnPathRecord *record;
+      DfpnVisitLock(DfpnPathRecord *r) : record(r)
+      {
+	assert(! record->visiting);
+	record->visiting = true;
+      }
+      ~DfpnVisitLock()
+      {
+	assert(record->visiting);
+	record->visiting = false;
+      }
+    };
+    class DfpnPathTable 
+    {
+      typedef hash_map<HashKey, DfpnPathRecord> table_t;
+      table_t table;
+    public:
+      DfpnPathRecord *allocate(const HashKey& key, int depth) 
+      {
+	DfpnPathRecord *record = &table[key];
+	if (record->distance == Dfpn::MaxDepth)
+	  record->distance = depth;
+	return record;
+      }
+      const DfpnPathRecord *probe(const HashKey& key) const
+      {
+	table_t::const_iterator p = table.find(key);
+	if (p == table.end()) 
+	  return 0;
+	return &p->second;
+      }
+    };
+
+    int attackProofCost(Player attacker, const NumEffectState& state, Move move)
+    {
+      int proof = 0;
+      if (move.capturePtype() == PTYPE_EMPTY)
+      {
+	const Position from=move.from(), to=move.to();
+	const int a = (state.countEffect(attacker,to) 
+		       + (from.isPieceStand() ? 1 : 0));
+	int d = state.countEffect(alt(attacker),to);
+	if (a <= d)
+	{
+	  const Ptype ptype = move.ptype();
+	  proof = PieceCost::attack_sacrifice_cost[ptype];
+	  if ((d >= 2) && (a == d))	// 追加利きとか利きがずれたりとか
+	    proof /= 2;
+	}
+      }
+      return proof;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+struct osl::checkmate::DfpnRecord
+{
+  ProofDisproof proof_disproof;
+  Move best_move;
+  unsigned int proof() const { return proof_disproof.proof(); }
+  unsigned int disproof() const { return proof_disproof.disproof(); }
+};
+
+struct osl::checkmate::Dfpn::NodeBase
+{
+  // input
+  HashKey hash_key;
+  PathEncoding path;
+  ProofDisproof threshold;
+  Move moved;
+  // work or output
+  DfpnRecord record;
+  DfpnPathRecord *path_record;
+};
+
+struct osl::checkmate::Dfpn::Node : NodeBase
+{
+  MoveVector moves;
+  FixedCapacityVector<int,Move::MaxUniqMoves> proof_cost; // only attack
+  FixedCapacityVector<DfpnRecord,Move::MaxUniqMoves> children;
+  FixedCapacityVector<const DfpnPathRecord*,Move::MaxUniqMoves> children_path;
+  void clear()
+  {
+    moves.clear();
+    proof_cost.clear();
+    children.clear();
+    children_path.clear();
+  }
+  void allocate(int n)
+  {
+    while (n--) {
+      proof_cost.push_back(0);
+      children.push_back(DfpnRecord());
+      children_path.push_back(0);
+    }
+  }
+  void setLoopDetecion()
+  {
+    record.proof_disproof = ProofDisproof(1,1);
+    path_record->twin_list.push_front(path);
+  }
+  const PathEncoding newPath(int c) const
+  {
+    PathEncoding n = path;
+    n.pushMove(moves[c]);
+    return n;
+  }
+  bool isLoop(int c) const
+  {
+    if (! children_path[c] || children[c].proof_disproof.isFinal())
+      return false;
+    if (children_path[c]->visiting)
+      return true;
+    const PathEncoding p = newPath(c);
+    const SimpleTwinList& tl = children_path[c]->twin_list;
+    return std::find(tl.begin(), tl.end(), p) != tl.end();
+  }
+};
+
+struct osl::checkmate::Dfpn::Tree
+{
+  Node node[MaxDepth];
+  NumEffectState state;
+  int depth;
+  Tree() : state(SimpleState(HIRATE))
+  {
+  }
+  bool inCheck(Player P) const
+  {
+    return state.hasEffectBy(alt(P), state.getKingPosition(P));
+  }
+  const Piece king(Player P) const { return state.getKingPiece(P); }
+};
+
+/* ------------------------------------------------------------------------- */
+
+struct osl::checkmate::DfpnTable::Table : public hash_map<HashKey, DfpnRecord> 
+{
+};
+
+osl::checkmate::
+DfpnTable::DfpnTable() 
+  : table(new Table), probe_success(0), probe_fail(0)
+{
+}
+osl::checkmate::
+DfpnTable::~DfpnTable()
+{
+}
+const osl::checkmate::DfpnRecord osl::checkmate::
+DfpnTable::probe(const HashKey& key) const
+{
+  Table::const_iterator p = table->find(key);
+  if (p != table->end()) {
+    ++probe_success;
+    return p->second;
+  }
+  ++probe_fail;
+  return DfpnRecord();
+}
+void osl::checkmate::
+DfpnTable::store(const HashKey& key, const DfpnRecord& value)
+{
+  assert(! value.proof_disproof.isLoopDetection());
+  (*table)[key] = value;
+}
+void osl::checkmate::
+DfpnTable::clear()
+{
+  table->clear();
+  probe_success = probe_fail = 0;
+}
+
+size_t osl::checkmate::
+DfpnTable::size() const
+{
+  return table->size();
+}
+
+/* ------------------------------------------------------------------------- */
+
+template <osl::Player P>
+struct osl::checkmate::Dfpn::CallAttack
+{
+  Dfpn *search;
+  CallAttack(Dfpn *s) : search(s)
+  {
+  }
+  void operator()(Position) const 
+  {
+    search->attack<P>();
+  }
+};
+
+template <osl::Player P>
+struct osl::checkmate::Dfpn::CallDefense
+{
+  Dfpn *search;
+  CallDefense(Dfpn *s) : search(s)
+  {
+  }
+  void operator()(Position) const 
+  {
+    search->defense<P>();
+  }
+};
+
+/* ------------------------------------------------------------------------- */
+
+
+osl::checkmate::Dfpn::Dfpn()
+  : table(0), tree(new Tree), path_table(new DfpnPathTable)
+{
+}
+
+osl::checkmate::Dfpn::~Dfpn()
+{
+}
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move)
+{
+  assert(table);
+  if (! table)
+    return ProofDisproof();
+  tree->state = state;
+  node_count = tree->depth = 0;
+  node_count_limit = limit;
+
+  Node& root = tree->node[0];
+  root.hash_key = key;
+  root.path = path;
+  root.clear();
+  root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
+
+  try {
+    if (state.getTurn() == BLACK)
+      attack<BLACK>();
+    else
+      attack<WHITE>();
+  }
+  catch (DepthLimitReached&) {
+    return ProofDisproof();
+  }
+  if (root.path_record
+      && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
+	  != root.path_record->twin_list.end()))
+    return ProofDisproof::LoopDetection();
+  best_move = root.record.best_move;
+  return root.record.proof_disproof;
+}
+
+const osl::checkmate::ProofDisproof
+osl::checkmate::
+Dfpn::hasEscapeMove(NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path, 
+		    size_t limit, Move last_move)
+{
+  assert(table);
+  if (! state.hasEffectBy(alt(state.getTurn()), state.getKingPosition(state.getTurn())))
+    return ProofDisproof::NoCheckmate();
+  if (! table)
+    return ProofDisproof();
+  tree->state = state;
+  node_count = tree->depth = 0;
+  node_count_limit = limit;
+
+  Node& root = tree->node[0];
+  root.hash_key = key;
+  root.path = path;
+  root.moved = last_move;
+  root.clear();
+  root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
+  
+  try {
+    if (state.getTurn() == BLACK)
+      defense<WHITE>();
+    else
+      defense<BLACK>();
+  }
+  catch (DepthLimitReached&) {
+    return ProofDisproof();
+  }
+  
+  return root.record.proof_disproof;
+}
+
+// P は攻撃側
+template <osl::Player P> 
+void osl::checkmate::
+Dfpn::attack()
+{
+  assert(! tree->inCheck(alt(P)));
+  Node& node = tree->node[tree->depth];
+  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
+  ++node_count;
+  DfpnRecord& record = node.record;
+  if (! tree->inCheck(P)
+      && ImmediateCheckmate::hasCheckmateMove<P>(tree->state, record.best_move)) {
+    record.proof_disproof = ProofDisproof::Checkmate();
+    return;
+  }
+  assert(tree->depth + 2 < MaxDepth);
+  if (tree->depth + 2 >= MaxDepth)
+    throw DepthLimitReached();
+  record = table->probe(node.hash_key);
+  if (record.proof_disproof.isFinal())
+    return;
+  // move generation
+  if (node.moves.empty())
+  {
+    if (tree->inCheck(P))
+    {
+      using namespace osl::move_classifier;
+      MoveVector escape;
+      move_action::Store store(escape);
+      move_generator::Escape<P,NumEffectState,move_action::Store>::
+	generateKingEscape(tree->state, Move(), store);
+      for (size_t i=0; i<escape.size(); ++i)
+      {
+	if (MoveAdaptor<Check<P> >::isMember(tree->state, escape[i]))
+	  node.moves.push_back(escape[i]);
+      }
+    }
+    else
+    {
+      move_action::Store store(node.moves);
+      typedef move_action::SafeFilter<P,NumEffectState,move_action::Store> safe_filter_t;
+      safe_filter_t safe_filter(tree->state,store);
+      move_generator::AddEffect<P,true>::generate
+	(tree->state,tree->king(alt(P)).position(),safe_filter);
+    }
+  }
+  if (node.moves.empty()) {
+    record.proof_disproof = ProofDisproof::NoCheckmate();
+    return;
+  }
+  // probe all
+  if (node.children.empty()) {
+    node.allocate(node.moves.size());
+    for (size_t i=0;i <node.moves.size(); ++i) {
+      const HashKey new_key = node.hash_key.newHashWithMove(node.moves[i]);
+      node.children[i] = table->probe(new_key);
+      if (node.children[i].proof_disproof == ProofDisproof()) {
+	unsigned int proof, disproof;
+	LibertyEstimator::attackH(P, tree->state, tree->state.king8Info(alt(P)), 
+				  node.moves[i], proof, disproof);
+	node.children[i].proof_disproof = ProofDisproof(proof, disproof);
+      }
+      if (node.children[i].proof_disproof == ProofDisproof::NoEscape()
+	  && node.moves[i].isDrop() && node.moves[i].ptype() == PAWN)
+	node.children[i].proof_disproof = ProofDisproof::PawnCheckmate();
+      if (node.children[i].proof_disproof.isCheckmateSuccess()) {
+	record.proof_disproof = node.children[i].proof_disproof;
+	record.best_move = node.moves[i];
+	table->store(node.hash_key, record);
+	return;
+      }      
+      node.children_path[i] = path_table->probe(new_key);
+      node.proof_cost[i] = attackProofCost(P, tree->state, node.moves[i]);
+    }
+  }
+  assert(node.children.size() == node.moves.size());
+  // main loop
+  for (int loop=0; true; ++loop) {
+    size_t min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX, sum_disproof = 0, next_i=node.children.size();
+    int max_children_depth = 0;
+    for (size_t i=0; i<node.children.size(); ++i) {
+      size_t proof = node.children[i].proof();
+      size_t disproof = node.children[i].disproof();
+      if (node.children_path[i]) {	
+	if (node.isLoop(i)) {
+	  node.children[i].proof_disproof = ProofDisproof::LoopDetection();
+	  assert(proof < ProofDisproof::LOOP_DETECTION_PROOF);
+	  proof = ProofDisproof::LOOP_DETECTION_PROOF;
+	  disproof = 0;
+	} 
+	else if (! node.children[i].proof_disproof.isFinal()) {
+	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+	}
+      }
+      else {
+	max_children_depth = node.path_record->distance+1;
+      }
+      if (proof < min_proof || (proof == min_proof && disproof < node.children[next_i].disproof())) {
+	min_proof2 = min_proof;
+	min_proof = proof;
+	next_i = i;
+      } else if (proof < min_proof2) {
+	min_proof2 = proof;
+      }
+      sum_disproof += disproof;
+    }
+    if (node.path_record->distance >= max_children_depth) {
+      node.path_record->distance = max_children_depth-1;
+    }
+    if (min_proof >= node.threshold.proof()
+	|| sum_disproof >= node.threshold.disproof()
+	|| next_i >= node.children.size()) {
+      record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
+      if (record.proof_disproof.isLoopDetection()) 
+	node.setLoopDetecion();
+      table->store(node.hash_key, record);
+      return;
+    }
+    Node& next = tree->node[tree->depth+1];
+    next.moved = node.moves[next_i];
+    const HashKey next_hash = node.hash_key.newHashWithMove(next.moved);
+    if (next.hash_key != next_hash) {
+      next.clear();
+      next.hash_key = next_hash;
+    }
+    next.path = node.path;
+    next.threshold = ProofDisproof(min_proof2 < node.threshold.proof()
+				   ? min_proof2+1 : node.threshold.proof(), 
+				   node.threshold.disproof()
+				   - (sum_disproof - node.children[next_i].disproof()));
+    CallDefense<P> helper(this);
+    tree->depth += 1;
+    ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
+    tree->depth -= 1;
+
+    node.children[next_i] = next.record;
+    node.children_path[next_i] = next.path_record;
+    if (next.record.proof_disproof == ProofDisproof::NoEscape()
+	&& next.moved.isDrop() && next.moved.ptype() == PAWN)
+      node.children[next_i].proof_disproof = ProofDisproof::PawnCheckmate();
+    if (node.children[next_i].proof_disproof.isCheckmateSuccess()) {
+      record.proof_disproof = next.record.proof_disproof;
+      record.best_move = next.moved;
+      table->store(node.hash_key, record);
+      return;
+    }      
+    if (node_count >= node_count_limit)
+      return;
+  }
+}
+
+template <osl::Player P> 
+void osl::checkmate::
+Dfpn::defense()
+{
+  Node& node = tree->node[tree->depth];
+  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
+  ++node_count;
+  DfpnRecord& record = node.record;
+  assert(tree->inCheck(alt(P)));
+
+  record = table->probe(node.hash_key);
+  if (record.proof_disproof.isFinal())
+    return;
+  // move generation
+  if (node.moves.empty())
+  {
+    move_action::Store store(node.moves);
+    move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
+      generateKingEscape(tree->state, Move(), store);
+    // TODO: 受け方の打歩詰め王手
+  }
+  if (node.moves.empty()) {
+    record.proof_disproof = ProofDisproof::NoEscape();
+    return;
+  }
+  // probe all
+  if (node.children.empty()) {
+    node.allocate(node.moves.size());
+    for (size_t i=0;i <node.moves.size(); ++i) {
+      const HashKey new_key = node.hash_key.newHashWithMove(node.moves[i]);
+      node.children[i] = table->probe(new_key);
+#ifdef CHECKMATE_D2
+      if (node.children[i].proof_disproof == ProofDisproof()) {
+	FixedDepthSearcher fixed_searcher(tree->state);
+	PieceStand proof_pieces;
+	Move check_move;
+	node.children[i].proof_disproof
+	  = fixed_searcher.hasEscapeByMove<P>(node.moves[i], 0, check_move, proof_pieces);
+      }
+#endif
+      if (node.children[i].proof_disproof.isCheckmateFail()) {
+	assert(! node.children[i].proof_disproof.isLoopDetection());
+	record.proof_disproof = node.children[i].proof_disproof;
+	record.best_move = node.moves[i];
+	table->store(node.hash_key, record);
+	return;
+      }      
+      node.children_path[i] = path_table->probe(new_key);
+    }
+  }
+  assert(node.children.size() == node.moves.size());
+  // main loop
+  for (int loop=0; true; ++loop) {
+    size_t min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX, sum_proof = 0, next_i=node.children.size();
+    int max_children_depth = 0;
+    for (size_t i=0; i<node.children.size(); ++i) {
+      size_t disproof = node.children[i].disproof();
+      size_t proof = node.children[i].proof();
+      if (node.children_path[i]) {
+	if (node.isLoop(i)) {
+	  node.setLoopDetecion();
+	  return;
+	}
+	if (! node.children[i].proof_disproof.isFinal()) {
+	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+	}
+      }
+      else {
+	max_children_depth = node.path_record->distance+1;
+      }
+      if (disproof < min_disproof || (disproof == min_disproof && proof < node.children[next_i].proof())) {
+	min_disproof2 = min_disproof;
+	min_disproof = disproof;
+	next_i = i;
+      } else if (disproof < min_disproof2) {
+	min_disproof2 = disproof;
+      }
+      sum_proof += proof;
+    }
+    if (node.path_record->distance >= max_children_depth) {
+      node.path_record->distance = max_children_depth-1;
+    }
+    if (min_disproof >= node.threshold.disproof()
+	|| sum_proof >= node.threshold.proof()
+	|| next_i >= node.children.size()) {
+      record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
+      if (record.proof_disproof.isLoopDetection())
+	node.setLoopDetecion();
+      table->store(node.hash_key, record);
+      return;
+    }
+    Node& next = tree->node[tree->depth+1];
+    next.moved = node.moves[next_i];
+    const HashKey next_hash = node.hash_key.newHashWithMove(next.moved);
+    if (next.hash_key != next_hash) {
+      next.clear();
+      next.hash_key = next_hash;
+    }
+    next.path = node.path;
+    next.threshold = ProofDisproof(node.threshold.proof()
+				   - (sum_proof - node.children[next_i].proof()),
+				   min_disproof2 < node.threshold.disproof()
+				   ? min_disproof2+1
+				   : node.threshold.disproof());
+    CallAttack<P> helper(this);
+    tree->depth += 1;
+    ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
+    tree->depth -= 1;
+
+    node.children[next_i] = next.record;
+    node.children_path[next_i] = next.path_record;
+    if (next.record.proof_disproof.isCheckmateFail()) {
+      // TODO: loop
+      record.proof_disproof = next.record.proof_disproof;
+      if (record.proof_disproof.isLoopDetection())
+	node.setLoopDetecion();
+      table->store(node.hash_key, record);
+      return;
+    }      
+    if (node_count >= node_count_limit)
+      return;
+  }
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
