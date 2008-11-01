@@ -18,7 +18,7 @@
  * extend2cm84     7586.770          78.229         30568.973         0.455
  * - 
  */
-#include "osl/search/quiescenceSearch.h"
+#include "osl/search/quiescenceSearch2.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/state/hashEffectState.h"

@@ -16,6 +16,7 @@ namespace osl
     class ProofDisproof
     {
       unsigned long long pdp;
+    public:
       enum {
 	PROOF_SHIFT = 32,
 	DISPROOF_MASK = 0xffffffffu,
@@ -30,6 +31,7 @@ namespace osl
 	LOOP_DETECTION_PROOF  = (PROOF_MAX - 3),
 	ATTACK_BACK_PROOF  = (PROOF_MAX - 4),
       };
+    private:
       static void testConsistency();
     public:
       enum {

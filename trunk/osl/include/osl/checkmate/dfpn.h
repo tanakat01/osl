@@ -1,0 +1,74 @@
+/* dfpn.h
+ */
+#ifndef _DFPN_H
+#define _DFPN_H
+#include "osl/checkmate/proofDisproof.h"
+#include "osl/state/numEffectState.h"
+#include "osl/hash/hashKey.h"
+#include "osl/pathEncoding.h"
+#include <boost/scoped_ptr.hpp>
+#include <boost/noncopyable.hpp>
+
+namespace osl
+{
+  namespace checkmate
+  {
+    class DfpnRecord;
+    struct DfpnTable
+    {
+      struct Table;
+      boost::scoped_ptr<Table> table;
+      mutable int probe_success, probe_fail;
+      DfpnTable();
+      ~DfpnTable();
+
+      const DfpnRecord probe(const HashKey& key) const;
+      size_t size() const;
+
+      void store(const HashKey& key, const DfpnRecord& value);
+      void clear();
+    };
+    class DfpnPathTable;
+    class Dfpn : boost::noncopyable
+    {
+    public:
+      enum { MaxDepth = 1024 };
+    private:
+      DfpnTable *table;
+      struct NodeBase;
+      struct Node;
+      struct Tree;
+      boost::scoped_ptr<Tree> tree;
+      boost::scoped_ptr<DfpnPathTable> path_table;
+      size_t node_count;
+      size_t node_count_limit;
+    public:
+      Dfpn();
+      ~Dfpn();
+      void setTable(DfpnTable *new_table) { table = new_table; }
+      
+      const ProofDisproof 
+      hasCheckmateMove(NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move);
+      const ProofDisproof
+      hasEscapeMove(NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path, 
+		    size_t limit, Move last_move);
+
+      size_t nodeCount() const { return node_count; }
+      const DfpnTable& currentTable() const { return *table; }
+      // private:
+      template <Player P> void attack();
+      template <Player P> void defense();
+      template <Player P> struct CallAttack;      
+      template <Player P> struct CallDefense;      
+      struct DepthLimitReached {};
+    };
+  }
+}
+
+#endif /* _DFPN_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

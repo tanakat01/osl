@@ -1,7 +1,7 @@
 #include "osl/record/opening/openingBook.h"
 #include "osl/record/csa.h"
-#include "osl/search/quiescenceSearch.h"
-#include "osl/search/quiescenceSearch.tcc"
+#include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/stl/vector.h"
 #include <iostream>
