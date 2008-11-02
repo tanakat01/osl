@@ -47,6 +47,53 @@ int osl::eval::experimental::RookPawn<Opening>::eval(const NumEffectState &state
 }
 
 
+osl::misc::CArray<int, 180> osl::eval::experimental::RookPawnY::opening_table;
+osl::misc::CArray<int, 180> osl::eval::experimental::RookPawnY::ending_table;
+
+void osl::eval::experimental::
+RookPawnY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+RookPawnY::eval(const NumEffectState &state,
+		const CArray2d<int, 2, 9> &pawns)
+{
+  CArray<int, 2> result;
+  result.fill(0);
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit;
+       ++i)
+  {
+    const Piece piece = state.getPieceOf(i);
+    if (piece.isOnBoard())
+    {
+      if (piece.owner() == BLACK)
+      {
+	result[0] +=
+	  opening_table[index(piece, pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1])];
+	result[1] +=
+	  ending_table[index(piece, pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1])];
+      }
+      else
+      {
+	int y = pawns[PlayerTraits<WHITE>::index][piece.position().x() - 1];
+	if (y != 0)
+	  y = 10 - y;
+	result[0] -= opening_table[index(piece, y)];
+	result[1] -= ending_table[index(piece, y)];
+      }
+    }
+  }
+  return result;
+}
+
+
 template <bool Opening>
 int osl::eval::experimental::AllMajor<Opening>::weight;
 

@@ -5,6 +5,7 @@
 #define EVAL_EXPERIMENTAL_MAJORPIECE_H
 
 #include "osl/misc/carray.h"
+#include "osl/misc/carray2d.h"
 #include "osl/state/numEffectState.h"
 #include "osl/eval/experimental/weights.h"
 
@@ -75,6 +76,24 @@ namespace osl
       };
       class RookPawnEnding : public RookPawn<false>
       {
+      };
+
+      class RookPawnY
+      {
+      public:
+	enum { ONE_DIM = 180, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state,
+				   const CArray2d<int, 2, 9> &pawns);
+      private:
+	static int index(const Piece rook, const int pawn_y)
+	{
+	  const int rook_y =
+	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
+	  return (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 90 : 0);
+	}
+	static CArray<int, 180> opening_table;
+	static CArray<int, 180> ending_table;
       };
 
       template <bool Opening>
