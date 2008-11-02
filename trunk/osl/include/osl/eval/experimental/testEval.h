@@ -90,8 +90,9 @@ namespace osl
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
 	CArray<int,2> knight_advance; // opening, ending
-	CArray<int, 2> piece_stand_combination;
+	CArray<int, 2> piece_stand_combination, rook_pawn;
 	CArray<int, 4> piece_stand_turn;
+	CArray2d<int, 2, 9> pawns;
 	Player turn;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
@@ -123,6 +124,7 @@ namespace osl
 		  pawn_empty_opening +
 		  piece_stand_combination[0] + 
 		  piece_stand_turn[playerToIndex(turn)] +
+		  rook_pawn[0] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -136,6 +138,7 @@ namespace osl
 		  pawn_empty_ending +
 		  piece_stand_combination[1] + 
 		  piece_stand_turn[playerToIndex(turn) + 2] +
+		  rook_pawn[1] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }
