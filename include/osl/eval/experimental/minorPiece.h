@@ -14,6 +14,117 @@ namespace osl
   {
     namespace experimental
     {
+      class PawnDropOpening
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
+      };
+      class PawnDropEnding
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
+      };
+
+      class PawnDropBoth
+      {
+	friend class PawnDropOpening;
+	friend class PawnDropEnding;
+      private:
+	static CArray<int, 9> attack_opening_table, attack_ending_table;
+	static CArray<int, 9> defense_opening_table, defense_ending_table;
+	static int indexY(const Piece king, int x)
+	{
+	  const int king_y = (king.owner() == BLACK ?
+			      king.position().y() : 10 - king.position().y());
+	  return std::abs(x - king.position().x()) * 9 + king_y - 1;
+	}
+	static int index(const Position king, int x)
+	{
+	  return std::abs(x - king.x());
+	}
+      public:
+	static CArray<int, 2> eval(const NumEffectState &state);
+ 	static CArray<int, 2> evalWithUpdate(const NumEffectState &state,
+ 					     Move moved,
+ 					     const CArray<int, 2> &last_value)
+	{
+	  if (moved.ptype() == KING)
+	  {
+	    return eval(state);
+	  }
+
+	  CArray<int, 2> result = last_value;
+	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
+	  const Player player = moved.player();
+	  const Position kings[2] = { king_bw[playerToIndex(player)], king_bw[playerToIndex(alt(player))] };
+	  if (moved.oldPtype() == PAWN) 
+	  {
+	    if (moved.isDrop())
+	    {
+	      const int attack_index = index(kings[1], moved.to().x());
+	      const int defense_index = index(kings[0], moved.to().x());
+	      if (moved.player() == BLACK)
+	      {
+		result[0] -= (attack_opening_table[attack_index] +
+			      defense_opening_table[defense_index]);
+		result[1] -= (attack_ending_table[attack_index] +
+			      defense_ending_table[defense_index]);
+	      }
+	      else
+	      {
+		result[0] += (attack_opening_table[attack_index] +
+			      defense_opening_table[defense_index]);
+		result[1] += (attack_ending_table[attack_index] +
+			      defense_ending_table[defense_index]);
+	      }
+	    }
+	    if (moved.isPromote())
+	    {
+	      const int attack_index = index(kings[1], moved.to().x());
+	      const int defense_index = index(kings[0], moved.to().x());
+	      if (moved.player() == BLACK)
+	      {
+		result[0] += (attack_opening_table[attack_index] +
+			      defense_opening_table[defense_index]);
+		result[1] += (attack_ending_table[attack_index] +
+			      defense_ending_table[defense_index]);
+	      }
+	      else
+	      {
+		result[0] -= (attack_opening_table[attack_index] +
+			      defense_opening_table[defense_index]);
+		result[1] -= (attack_ending_table[attack_index] +
+			      defense_ending_table[defense_index]);
+	      }
+	    }
+	  }
+
+	  Ptype captured = moved.capturePtype();
+	  if (captured == PAWN)
+	  {
+	    const int attack_index = index(kings[0], moved.to().x());
+	    const int defense_index = index(kings[1], moved.to().x());
+	    if (moved.player() == BLACK)
+	    {
+	      result[0] -= (attack_opening_table[attack_index] +
+			    defense_opening_table[defense_index]);
+	      result[1] -= (attack_ending_table[attack_index] +
+			    defense_ending_table[defense_index]);
+	    }
+	    else
+	    {
+	      result[0] += (attack_opening_table[attack_index] +
+			    defense_opening_table[defense_index]);
+	      result[1] += (attack_ending_table[attack_index] +
+			    defense_ending_table[defense_index]);
+	    }
+	  }
+	  return result;
+	}
+      };
+
       template <bool Opening>
       class PawnDrop
       {
@@ -59,13 +170,6 @@ namespace osl
 	  }
 	  return diff*playerToMul(moved.player()) + last_value;
 	}
-      };
-
-      class PawnDropOpening : public PawnDrop<true>
-      {
-      };
-      class PawnDropEnding : public PawnDrop<false>
-      {
       };
 
       template <bool Opening>
