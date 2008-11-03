@@ -23,6 +23,8 @@ namespace osl
       ~DfpnTable();
       template <Player Attack>
       const DfpnRecord probe(const HashKey& key, PieceStand white) const;
+      template <Player Attack>
+      const DfpnRecord findProofOracle(const HashKey& key, PieceStand white) const;
       size_t size() const;
 
       void store(const HashKey& key, const DfpnRecord& value);
@@ -57,12 +59,20 @@ namespace osl
 
       size_t nodeCount() const { return node_count; }
       const DfpnTable& currentTable() const { return *table; }
+
       // private:
       template <Player P> void attack();
       template <Player P> void defense();
       template <Player P> struct CallAttack;      
       template <Player P> struct CallDefense;      
       struct DepthLimitReached {};
+
+      struct ProofOracle;
+      template <Player P> void proofOracleAttack(const ProofOracle& oracle);
+      template <Player P> void proofOracleDefense(const ProofOracle& oracle);
+      template <Player P> struct CallProofOracleAttack;      
+      template <Player P> struct CallProofOracleDefense;      
+      template <Player P> void blockingSimulation();      
     };
   }
 }
