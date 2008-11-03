@@ -6,6 +6,7 @@
 #include "osl/checkmate/fixedDepthSearcher.tcc"
 #include "osl/checkmate/libertyEstimator.h"
 #include "osl/checkmate/pieceCost.h"
+#include "osl/checkmate/disproofPieces.h"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_generator/addEffect_.h"
 #include "osl/move_action/store.h"
@@ -24,8 +25,10 @@
 #define ROOT_PROOF_TOL 65536ul*1024
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul*1024
+#define DELAY_UPWARD
 #define CHECKMATE_D2
-static const int UpwardCount = 1, SacrificeBlockCount = 0;
+// #define H_BY_DOMINANCE
+static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 /* ------------------------------------------------------------------------- */
 
 namespace osl
@@ -113,10 +116,11 @@ namespace osl
       ProofDisproof proof_disproof;
       Move best_move;
       PieceStand proof_pieces;
-      bool proof_pieces_set;
+      enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
+      ProofPiecesType proof_pieces_set;
       size_t node_count;
 
-      DfpnRecordBase() : proof_pieces_set(false), node_count(0) {}
+      DfpnRecordBase() : proof_pieces_set(UNSET), node_count(0) {}
     };
   }
 }
@@ -135,9 +139,25 @@ struct osl::checkmate::DfpnRecord : public DfpnRecordBase
   unsigned int disproof() const { return proof_disproof.disproof(); }
   void setProofPieces(PieceStand a) 
   {
-    assert(! proof_pieces_set);
-    proof_pieces_set = true;
+    assert(proof_pieces_set == UNSET);
+    proof_pieces_set = PROOF;
     proof_pieces = a;
+  }
+  void setDisproofPieces(PieceStand a) 
+  {
+    assert(proof_pieces_set == UNSET);
+    proof_pieces_set = DISPROOF;
+    proof_pieces = a;
+  }
+  const PieceStand proofPieces() const 
+  {
+    assert(proof_pieces_set == PROOF);
+    return proof_pieces;
+  }
+  const PieceStand disproofPieces() const 
+  {
+    assert(proof_pieces_set == DISPROOF);
+    return proof_pieces;
   }
 };
 
@@ -206,30 +226,65 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   {
     DfpnRecord& child = children[best_i];
     assert(child.proof_disproof.isCheckmateSuccess());
-    assert(child.proof_pieces_set);
     record.proof_disproof = child.proof_disproof;
     record.best_move = moves[best_i];
     const PieceStand proof_pieces 
-      = ProofPieces::attack(child.proof_pieces, record.best_move,
+      = ProofPieces::attack(child.proofPieces(), record.best_move,
 			    record.stands[attack]);
     record.setProofPieces(proof_pieces);
+  }
+  void setNoCheckmateDefense(Player attack, int best_i)
+  {
+    DfpnRecord& child = children[best_i];
+    assert(child.proof_disproof.isCheckmateFail());
+    assert(! child.proof_disproof.isLoopDetection());
+    record.proof_disproof = child.proof_disproof;
+    record.best_move = moves[best_i];
+    const PieceStand disproof_pieces 
+      = DisproofPieces::defense(child.disproofPieces(), record.best_move,
+				record.stands[alt(attack)]);
+    record.setDisproofPieces(disproof_pieces);
   }
   void setCheckmateDefense(Player attack, const NumEffectState& state) 
   {
     assert(moves.size());
     assert(record.proof_disproof.isCheckmateSuccess());
-    assert(children[0].proof_pieces_set);
-    PieceStand result = children[0].proof_pieces;
+    PieceStand result = children[0].proofPieces();
     for (size_t i=1; i<moves.size(); ++i)
-    {
-      assert(children[i].proof_pieces_set);
-      result = result.max(children[i].proof_pieces);
-    }
+      result = result.max(children[i].proofPieces());
     const Player defender = alt(attack);
     if (! effect_util::UnblockableCheck::isMember(defender, state))
       ProofPiecesUtil::addMonopolizedPieces(state, attack, record.stands[attack],
 					    result);
     record.setProofPieces(result);
+  }
+  void setNoCheckmateAttack(Player attack, const NumEffectState& state) 
+  {
+    assert(moves.size());
+    assert(record.proof_disproof.isCheckmateFail());
+#if 0
+    bool ok = true;
+    for (size_t i=0; i<moves.size(); ++i) {
+      if (children[i].proof_pieces_set != DfpnRecord::DISPROOF) {
+	ok = false;
+	break;
+      }
+    }
+    if (! ok) {
+      std::cerr << state;
+      for (size_t i=0; i<moves.size(); ++i) {
+	std::cerr << moves[i] << " " << children[i].proof_pieces_set << " " << children[i].proof_disproof
+		  << children[i].node_count << "\n";
+      }
+    }
+#endif
+    PieceStand result;
+    for (size_t i=0; i<moves.size(); ++i)
+      if (children[i].proof_disproof != ProofDisproof::PawnCheckmate())
+	result = result.max(children[i].disproofPieces());
+    ProofPiecesUtil::addMonopolizedPieces(state, attack, record.stands[alt(attack)],
+					  result);
+    record.setDisproofPieces(result);
   }
 };
 
@@ -272,7 +327,8 @@ const osl::checkmate::DfpnRecord osl::checkmate::DfpnTable::
 List::probe(const HashKey& key, PieceStand white_stand) const
 {
   DfpnRecord result(key.blackStand(), white_stand);
-  PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
+  const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
+  const PieceStand defense_stand = (A == BLACK) ? white_stand : key.blackStand();
   unsigned int pl=1, pu=ProofDisproof::PROOF_MAX, dl=1, du=ProofDisproof::DISPROOF_MAX;		// ranges
   for (list_t::const_iterator p=begin(); p!=end(); ++p) {
     if (p->stands[BLACK] == key.blackStand()) {
@@ -281,12 +337,17 @@ List::probe(const HashKey& key, PieceStand white_stand) const
 	break;
     }
     if (p->proof_disproof.isCheckmateSuccess()) {
-      assert(p->proof_pieces_set);
-      if (attack_stand.isSuperiorOrEqualTo(p->proof_pieces)) {
+      if (attack_stand.isSuperiorOrEqualTo(p->proofPieces())) {
 	result.setFrom(*p);
 	break;
       }
-    }    
+    }
+    else if (p->proof_disproof.isCheckmateFail()) {
+      if (defense_stand.isSuperiorOrEqualTo(p->disproofPieces())) {
+	result.setFrom(*p);
+	break;
+      }
+    }
     else if (attack_stand.isSuperiorOrEqualTo(p->stands[A])) {
       assert(! p->proof_disproof.isCheckmateSuccess());
       pu = std::min(p->proof(), pu);
@@ -302,8 +363,12 @@ List::probe(const HashKey& key, PieceStand white_stand) const
     }
   }
   if (! result.proof_disproof.isFinal()) {
+#ifdef H_BY_DOMINANCE
     pl = std::min(pl, pu);
     dl = std::min(dl, du);
+#else
+    pl = dl = 1;
+#endif
     result.proof_disproof = ProofDisproof(std::max(pl, result.proof()),
 					  std::max(dl, result.disproof()));
   }
@@ -474,8 +539,9 @@ void osl::checkmate::
 Dfpn::attack()
 {
   assert(! tree->inCheck(alt(P)));
+  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
+  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
@@ -524,6 +590,8 @@ Dfpn::attack()
     }
   }
   if (node.moves.empty()) {
+    record.setDisproofPieces(DisproofPieces::leaf(tree->state, alt(P), 
+						  record.stands[alt(P)]));
     record.proof_disproof = ProofDisproof::NoCheckmate();
     return;
   }
@@ -557,7 +625,8 @@ Dfpn::attack()
   for (int loop=0; true; ++loop) {
     size_t min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX;
     size_t sum_disproof = 0, max_disproof = 0, next_i=node.children.size();
-    int max_children_depth = 0;
+    size_t max_drop_disproof_rook = 0, max_drop_disproof_bishop = 0, max_drop_disproof_lance = 0;
+    int max_children_depth = 0, upward_count = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
       size_t proof = node.children[i].proof();
       size_t disproof = node.children[i].disproof();
@@ -570,18 +639,38 @@ Dfpn::attack()
 	} 
 	else if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+#ifdef DELAY_UPWARD
 	  if (node.children_path[i]->distance <= node.path_record->distance) {
 	    max_disproof = std::max(max_disproof, disproof);
-	    disproof = UpwardCount;
+	    ++upward_count;
+	    disproof = UpwardWeight;
+	    // disproof = 0;
 	  }
-	}
+	  else
+#endif
+	    if (node.moves[i].isDrop())
+	    {
+	      const EffectContent e
+		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
+					Offset32(tree->king(alt(P)).position(), node.moves[i].to()));
+	      if (! e.hasUnblockableEffect()) {
+		size_t *target = &max_drop_disproof_lance;
+		if (node.moves[i].ptype() == ROOK)
+		  target = &max_drop_disproof_rook;
+		else if (node.moves[i].ptype() == BISHOP)
+		  target = &max_drop_disproof_bishop;
+		*target = std::max(*target, disproof);
+		disproof = LongDropCount;
+	      }
+	    }
+	} // ! isFinal
       }
       else {
 	max_children_depth = node.path_record->distance+1;
       }
       if (proof && disproof) 
 	proof += node.proof_cost[i];
-      if (proof < min_proof || (proof == min_proof && disproof < node.children[next_i].disproof())) {
+      if (proof < min_proof || (proof == min_proof && disproof && disproof < node.children[next_i].disproof())) {
 	min_proof2 = min_proof;
 	min_proof = proof;
 	next_i = i;
@@ -590,7 +679,16 @@ Dfpn::attack()
       }
       sum_disproof += disproof;
     }
-    sum_disproof = std::max(sum_disproof, max_disproof);
+    sum_disproof += max_drop_disproof_rook + max_drop_disproof_bishop + max_drop_disproof_lance;
+    if (LongDropCount) {
+      if (max_drop_disproof_rook)   sum_disproof -= LongDropCount;
+      if (max_drop_disproof_bishop) sum_disproof -= LongDropCount;
+      if (max_drop_disproof_lance)  sum_disproof -= LongDropCount;
+    }
+    if (upward_count) {
+      // sum_disproof += upward_count*UpwardWeight;
+      sum_disproof = std::max(sum_disproof, max_disproof);
+    }
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
     }
@@ -600,6 +698,8 @@ Dfpn::attack()
       record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
       if (record.proof_disproof.isLoopDetection()) 
 	node.setLoopDetecion();
+      else if (record.proof_disproof.isCheckmateFail())
+	node.setNoCheckmateAttack(P, tree->state);
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
@@ -646,8 +746,9 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::defense()
 {
+  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
+  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
   assert(tree->inCheck(alt(P)));
@@ -688,13 +789,13 @@ Dfpn::defense()
 	  node.children[i].best_move = check_move;
 	  node.children[i].setProofPieces(proof_pieces);
 	}
+	if (node.children[i].proof_disproof.isCheckmateFail())
+	  node.children[i].proof_disproof = ProofDisproof(1,1);
 	// ++node_count;
       }
 #endif
       if (node.children[i].proof_disproof.isCheckmateFail()) {
-	assert(! node.children[i].proof_disproof.isLoopDetection());
-	record.proof_disproof = node.children[i].proof_disproof;
-	record.best_move = node.moves[i];
+	node.setNoCheckmateDefense(P, i);
 	table->store(node.hash_key, record);
 	return;
       }      
@@ -706,7 +807,7 @@ Dfpn::defense()
   for (int loop=0; true; ++loop) {
     size_t min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX;
     size_t sum_proof = 0, max_proof = 0, max_drop_proof = 0, next_i=node.children.size();
-    int max_children_depth = 0;
+    int max_children_depth = 0, upward_count = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
       size_t disproof = node.children[i].disproof();
       size_t proof = node.children[i].proof();
@@ -717,11 +818,16 @@ Dfpn::defense()
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+#ifdef DELAY_UPWARD
 	  if (node.children_path[i]->distance <= node.path_record->distance) {
 	    max_proof = std::max(max_proof , proof);
-	    proof = UpwardCount;
-	  } 
-	  else if (node.moves[i].isDrop() && !tree->state.hasEffectBy(alt(P), node.moves[i].to())) {
+	    ++upward_count;
+	    proof = UpwardWeight;
+	    // proof = 0;
+	  }
+	  else
+#endif
+	    if (node.moves[i].isDrop() && !tree->state.hasEffectBy(alt(P), node.moves[i].to())) {
 	    max_drop_proof = std::max(max_drop_proof, proof);
 	    proof = SacrificeBlockCount;
 	  }
@@ -730,7 +836,8 @@ Dfpn::defense()
       else {
 	max_children_depth = node.path_record->distance+1;
       }
-      if (disproof < min_disproof || (disproof == min_disproof && proof < node.children[next_i].proof())) {
+      if (disproof < min_disproof
+	  || (disproof == min_disproof && proof && proof < node.children[next_i].proof())) {
 	min_disproof2 = min_disproof;
 	min_disproof = disproof;
 	next_i = i;
@@ -740,7 +847,12 @@ Dfpn::defense()
       sum_proof += proof;
     }
     sum_proof += max_drop_proof;
-    sum_proof = std::max(sum_proof, max_proof);
+    if (SacrificeBlockCount && max_drop_proof) 
+      sum_proof -= SacrificeBlockCount;
+    if (upward_count) {
+      // sum_proof += upward_count*UpwardWeight;
+      sum_proof = std::max(sum_proof, max_proof);
+    }
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
     }
@@ -778,10 +890,10 @@ Dfpn::defense()
     node.children[next_i] = next.record;
     node.children_path[next_i] = next.path_record;
     if (next.record.proof_disproof.isCheckmateFail()) {
-      // TODO: loop
-      record.proof_disproof = next.record.proof_disproof;
       if (record.proof_disproof.isLoopDetection())
 	node.setLoopDetecion();
+      else
+	node.setNoCheckmateDefense(P, next_i);
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
