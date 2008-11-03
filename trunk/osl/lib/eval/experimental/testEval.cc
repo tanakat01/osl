@@ -115,6 +115,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
   read_count += setUpOne<King25EffectEachXY>(is);
   read_count += setUpOne<RookPawnY>(is);
+  //read_count += setUpOne<KingPieceRelativeNoSupport>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -264,8 +265,7 @@ TestEval::TestEval(const NumEffectState &state)
   king_table_opening_value = KingPieceRelativeOpening::eval(state);
   king_table_ending_value = KingPieceRelativeEnding::eval(state);
 
-  pawn_opening = PawnDropOpening::eval(state);
-  pawn_ending = PawnDropEnding::eval(state);
+  pawn_drop = PawnDropBoth::eval(state);
 
   ptypex_opening = PtypeXOpening::eval(state);
   ptypex_ending = PtypeXEnding::eval(state);
@@ -467,12 +467,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   piece_pair_value = PiecePair::evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
-  pawn_opening = PawnDropOpening::evalWithUpdate(new_state,
-						 last_move,
-						 pawn_opening);
-  pawn_ending = PawnDropEnding::evalWithUpdate(new_state,
-					       last_move,
-					       pawn_ending);
+  pawn_drop = PawnDropBoth::evalWithUpdate(new_state,
+					   last_move, pawn_drop);
 
   ptypex_opening = PtypeXOpening::evalWithUpdate(new_state, last_move,
 						 ptypex_opening);
@@ -537,8 +533,8 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
   debug_info.values[TestEvalDebugInfo::PIECE_STAND_ENDING] = piece_stand_ending_value;
   debug_info.values[TestEvalDebugInfo::KING25_EACH_OPENING] = king25_effect_each_opening[0] + king25_effect_each_opening[1];
   debug_info.values[TestEvalDebugInfo::KING25_EACH_ENDING] = king25_effect_each_ending[0] + king25_effect_each_ending[1];
-  debug_info.values[TestEvalDebugInfo::PAWN_DROP_OPENING] = pawn_opening;
-  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_ending;
+  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[0];
+  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[1];
   debug_info.values[TestEvalDebugInfo::PTYPE_X_OPENING] = ptypex_opening;
   debug_info.values[TestEvalDebugInfo::PTYPE_X_ENDING] = ptypex_ending;
   debug_info.values[TestEvalDebugInfo::PTYPE_Y_OPENING] = ptypey_opening;

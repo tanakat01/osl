@@ -41,6 +41,60 @@ int osl::eval::experimental::PawnDrop<Opening>::eval(
 }
 
 
+osl::misc::CArray<int, 9>
+osl::eval::experimental::PawnDropBoth::attack_opening_table;
+osl::misc::CArray<int, 9>
+osl::eval::experimental::PawnDropBoth::attack_ending_table;
+osl::misc::CArray<int, 9>
+osl::eval::experimental::PawnDropBoth::defense_opening_table;
+osl::misc::CArray<int, 9>
+osl::eval::experimental::PawnDropBoth::defense_ending_table;
+
+void osl::eval::experimental::PawnDropOpening::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::defense_opening_table[i] = weights.value(i);
+    PawnDropBoth::attack_opening_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::PawnDropEnding::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::defense_ending_table[i] = weights.value(i);
+    PawnDropBoth::attack_ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
+  const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0,0}};
+  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
+			       state.getKingPosition<WHITE>()}};
+  for (int x = 1; x <= 9; ++x)
+  {
+    if (!state.isPawnMaskSet<BLACK>(x))
+    {
+      result[0] += (attack_opening_table[index(kings[WHITE], x)] +
+		    defense_opening_table[index(kings[BLACK], x)]);
+      result[1] += (attack_ending_table[index(kings[WHITE], x)] +
+		    defense_ending_table[index(kings[BLACK], x)]);
+    }
+    if (!state.isPawnMaskSet<WHITE>(x))
+    {
+      result[0] -= (attack_opening_table[index(kings[BLACK], x)] +
+		    defense_opening_table[index(kings[WHITE], x)]);
+      result[1] -= (attack_ending_table[index(kings[BLACK], x)] +
+		    defense_ending_table[index(kings[WHITE], x)]);
+    }
+  }
+  return result;
+}
+
+
 
 template <bool Opening>
 int osl::eval::experimental::NoPawnOnStand<Opening>::weight;
@@ -816,8 +870,6 @@ namespace osl
   {
     namespace experimental
     {
-      template class PawnDrop<true>;
-      template class PawnDrop<false>;
       template class NoPawnOnStand<true>;
       template class NoPawnOnStand<false>;
       template class PawnAdvance<true>;
