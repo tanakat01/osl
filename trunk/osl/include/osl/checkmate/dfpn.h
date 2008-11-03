@@ -17,18 +17,18 @@ namespace osl
     struct DfpnTable
     {
       struct Table;
+      struct List;
       boost::scoped_ptr<Table> table;
-      mutable int probe_success, probe_fail;
       DfpnTable();
       ~DfpnTable();
-
-      const DfpnRecord probe(const HashKey& key) const;
+      template <Player Attack>
+      const DfpnRecord probe(const HashKey& key, PieceStand white) const;
       size_t size() const;
 
       void store(const HashKey& key, const DfpnRecord& value);
       void clear();
     };
-    class DfpnPathTable;
+    struct DfpnPathTable;
     class Dfpn : boost::noncopyable
     {
     public:

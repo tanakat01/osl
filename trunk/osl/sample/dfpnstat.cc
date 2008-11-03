@@ -172,6 +172,9 @@ void search(const char *filename)
 		     searcher.nodeCount());
     PerfMon::message(total_cycles, "unique", table_used);
     std::cerr << "real " << real_seconds << " sec. nps " << searcher.nodeCount()/real_seconds << "\n";
+  } else {
+    std::cout << filename << "\t" << searcher.nodeCount() 
+	      << "\t" << table_used << "\t" << real_seconds << "\n" << std::flush;
   }
 }
 

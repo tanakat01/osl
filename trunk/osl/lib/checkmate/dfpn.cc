@@ -25,6 +25,7 @@
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul*1024
 #define CHECKMATE_D2
+static const int UpwardCount = 1, SacrificeBlockCount = 0;
 /* ------------------------------------------------------------------------- */
 
 namespace osl
@@ -103,12 +104,41 @@ namespace osl
 }
 
 /* ------------------------------------------------------------------------- */
-struct osl::checkmate::DfpnRecord
+namespace osl
 {
-  ProofDisproof proof_disproof;
-  Move best_move;
+  namespace checkmate
+  {
+    struct DfpnRecordBase
+    {
+      ProofDisproof proof_disproof;
+      Move best_move;
+      PieceStand proof_pieces;
+      bool proof_pieces_set;
+      size_t node_count;
+
+      DfpnRecordBase() : proof_pieces_set(false), node_count(0) {}
+    };
+  }
+}
+struct osl::checkmate::DfpnRecord : public DfpnRecordBase
+{
+  CArray<PieceStand,2> stands;
+
+  DfpnRecord() {}
+  DfpnRecord(PieceStand black, PieceStand white) { stands[BLACK] = black; stands[WHITE] = white; }
+
+  void setFrom(const DfpnRecordBase& src) 
+  {
+    static_cast<DfpnRecordBase*>(this)->operator=(src);
+  }
   unsigned int proof() const { return proof_disproof.proof(); }
   unsigned int disproof() const { return proof_disproof.disproof(); }
+  void setProofPieces(PieceStand a) 
+  {
+    assert(! proof_pieces_set);
+    proof_pieces_set = true;
+    proof_pieces = a;
+  }
 };
 
 struct osl::checkmate::Dfpn::NodeBase
@@ -118,6 +148,7 @@ struct osl::checkmate::Dfpn::NodeBase
   PathEncoding path;
   ProofDisproof threshold;
   Move moved;
+  PieceStand white_stand;
   // work or output
   DfpnRecord record;
   DfpnPathRecord *path_record;
@@ -129,6 +160,12 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   FixedCapacityVector<int,Move::MaxUniqMoves> proof_cost; // only attack
   FixedCapacityVector<DfpnRecord,Move::MaxUniqMoves> children;
   FixedCapacityVector<const DfpnPathRecord*,Move::MaxUniqMoves> children_path;
+
+  const PieceStand nextWhiteStand(Player P, Move move) const
+  {
+    assert(move.player() == P);
+    return (P == WHITE) ? white_stand.nextStand(P, move) : white_stand;
+  }
   void clear()
   {
     moves.clear();
@@ -165,6 +202,35 @@ struct osl::checkmate::Dfpn::Node : NodeBase
     const SimpleTwinList& tl = children_path[c]->twin_list;
     return std::find(tl.begin(), tl.end(), p) != tl.end();
   }
+  void setCheckmateAttack(Player attack, int best_i)
+  {
+    DfpnRecord& child = children[best_i];
+    assert(child.proof_disproof.isCheckmateSuccess());
+    assert(child.proof_pieces_set);
+    record.proof_disproof = child.proof_disproof;
+    record.best_move = moves[best_i];
+    const PieceStand proof_pieces 
+      = ProofPieces::attack(child.proof_pieces, record.best_move,
+			    record.stands[attack]);
+    record.setProofPieces(proof_pieces);
+  }
+  void setCheckmateDefense(Player attack, const NumEffectState& state) 
+  {
+    assert(moves.size());
+    assert(record.proof_disproof.isCheckmateSuccess());
+    assert(children[0].proof_pieces_set);
+    PieceStand result = children[0].proof_pieces;
+    for (size_t i=1; i<moves.size(); ++i)
+    {
+      assert(children[i].proof_pieces_set);
+      result = result.max(children[i].proof_pieces);
+    }
+    const Player defender = alt(attack);
+    if (! effect_util::UnblockableCheck::isMember(defender, state))
+      ProofPiecesUtil::addMonopolizedPieces(state, attack, record.stands[attack],
+					    result);
+    record.setProofPieces(result);
+  }
 };
 
 struct osl::checkmate::Dfpn::Tree
@@ -184,47 +250,110 @@ struct osl::checkmate::Dfpn::Tree
 
 /* ------------------------------------------------------------------------- */
 
-struct osl::checkmate::DfpnTable::Table : public hash_map<HashKey, DfpnRecord> 
+struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord> 
 {
+  typedef slist<DfpnRecord> list_t;
+  template <Player Attack>
+  const DfpnRecord probe(const HashKey& key, PieceStand white_stand) const;
+  bool store(const DfpnRecord& value) 
+  {
+    for (list_t::iterator p=begin(); p!=end(); ++p) {
+      if (p->stands[BLACK] == value.stands[BLACK]) {
+	*p = value;
+	return false;
+      }
+    }
+    push_front(value);
+    return true;
+  }
+};
+template <osl::Player A>
+const osl::checkmate::DfpnRecord osl::checkmate::DfpnTable::
+List::probe(const HashKey& key, PieceStand white_stand) const
+{
+  DfpnRecord result(key.blackStand(), white_stand);
+  PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
+  unsigned int pl=1, pu=ProofDisproof::PROOF_MAX, dl=1, du=ProofDisproof::DISPROOF_MAX;		// ranges
+  for (list_t::const_iterator p=begin(); p!=end(); ++p) {
+    if (p->stands[BLACK] == key.blackStand()) {
+      result = *p;
+      if (result.proof_disproof.isFinal())
+	break;
+    }
+    if (p->proof_disproof.isCheckmateSuccess()) {
+      assert(p->proof_pieces_set);
+      if (attack_stand.isSuperiorOrEqualTo(p->proof_pieces)) {
+	result.setFrom(*p);
+	break;
+      }
+    }    
+    else if (attack_stand.isSuperiorOrEqualTo(p->stands[A])) {
+      assert(! p->proof_disproof.isCheckmateSuccess());
+      pu = std::min(p->proof(), pu);
+      dl = std::max(p->disproof(), dl);
+    }
+    else if (p->stands[A].isSuperiorOrEqualTo(attack_stand)) {
+      if (p->proof_disproof.isCheckmateFail()) {
+	result.setFrom(*p);
+	break;
+      }
+      pl = std::max(p->proof(), pl);
+      du = std::min(p->disproof(), du);
+    }
+  }
+  if (! result.proof_disproof.isFinal()) {
+    pl = std::min(pl, pu);
+    dl = std::min(dl, du);
+    result.proof_disproof = ProofDisproof(std::max(pl, result.proof()),
+					  std::max(dl, result.disproof()));
+  }
+  return result;
+}
+
+struct osl::checkmate::DfpnTable::Table : public hash_map<SignatureKey, List> 
+{
+  size_t total_size;
+  Table() : total_size(0) {}
+  size_t totalSize() { return total_size; }
 };
 
 osl::checkmate::
 DfpnTable::DfpnTable() 
-  : table(new Table), probe_success(0), probe_fail(0)
+  : table(new Table)
 {
 }
 osl::checkmate::
 DfpnTable::~DfpnTable()
 {
 }
+template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
-DfpnTable::probe(const HashKey& key) const
+DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
-  Table::const_iterator p = table->find(key);
-  if (p != table->end()) {
-    ++probe_success;
-    return p->second;
-  }
-  ++probe_fail;
-  return DfpnRecord();
+  Table::const_iterator p = table->find(key.getSignatureKey());
+  if (p == table->end()) 
+    return DfpnRecord(key.blackStand(), white_stand);
+  return p->second.probe<Attack>(key, white_stand);
 }
+
 void osl::checkmate::
 DfpnTable::store(const HashKey& key, const DfpnRecord& value)
 {
+  assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
-  (*table)[key] = value;
+  List& l = (*table)[key.getSignatureKey()];
+  table->total_size += l.store(value);
 }
 void osl::checkmate::
 DfpnTable::clear()
 {
   table->clear();
-  probe_success = probe_fail = 0;
 }
 
 size_t osl::checkmate::
 DfpnTable::size() const
 {
-  return table->size();
+  return table->totalSize();
 }
 
 /* ------------------------------------------------------------------------- */
@@ -284,6 +413,7 @@ Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
   root.path = path;
   root.clear();
   root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
+  root.white_stand = PieceStand(WHITE, state);
 
   try {
     if (state.getTurn() == BLACK)
@@ -323,6 +453,7 @@ Dfpn::hasEscapeMove(NumEffectState& state,
   root.moved = last_move;
   root.clear();
   root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
+  root.white_stand = PieceStand(WHITE, state);
   
   try {
     if (state.getTurn() == BLACK)
@@ -345,17 +476,26 @@ Dfpn::attack()
   assert(! tree->inCheck(alt(P)));
   Node& node = tree->node[tree->depth];
   DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
-  ++node_count;
+  assert(node.white_stand == PieceStand(WHITE, tree->state));
+  const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
+#ifndef CHECKMATE_D2
   if (! tree->inCheck(P)
       && ImmediateCheckmate::hasCheckmateMove<P>(tree->state, record.best_move)) {
+    PieceStand proof_pieces;	// Note: ImmediateCheckmate が合駒が必要な王手を使わないことに依存
+    if (record.best_move.isDrop())
+      proof_pieces.add(record.best_move.ptype());
+    record.setProofPieces(proof_pieces);
     record.proof_disproof = ProofDisproof::Checkmate();
     return;
   }
+#endif
   assert(tree->depth + 2 < MaxDepth);
   if (tree->depth + 2 >= MaxDepth)
     throw DepthLimitReached();
-  record = table->probe(node.hash_key);
+  record = table->probe<P>(node.hash_key, node.white_stand);
+  assert(record.stands[BLACK] == node.hash_key.blackStand());
+  assert(record.stands[WHITE] == node.white_stand);
   if (record.proof_disproof.isFinal())
     return;
   // move generation
@@ -392,7 +532,7 @@ Dfpn::attack()
     node.allocate(node.moves.size());
     for (size_t i=0;i <node.moves.size(); ++i) {
       const HashKey new_key = node.hash_key.newHashWithMove(node.moves[i]);
-      node.children[i] = table->probe(new_key);
+      node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(P, node.moves[i]));
       if (node.children[i].proof_disproof == ProofDisproof()) {
 	unsigned int proof, disproof;
 	LibertyEstimator::attackH(P, tree->state, tree->state.king8Info(alt(P)), 
@@ -403,8 +543,8 @@ Dfpn::attack()
 	  && node.moves[i].isDrop() && node.moves[i].ptype() == PAWN)
 	node.children[i].proof_disproof = ProofDisproof::PawnCheckmate();
       if (node.children[i].proof_disproof.isCheckmateSuccess()) {
-	record.proof_disproof = node.children[i].proof_disproof;
-	record.best_move = node.moves[i];
+	record.node_count += node_count - node_count_org;
+	node.setCheckmateAttack(P,i);
 	table->store(node.hash_key, record);
 	return;
       }      
@@ -415,7 +555,8 @@ Dfpn::attack()
   assert(node.children.size() == node.moves.size());
   // main loop
   for (int loop=0; true; ++loop) {
-    size_t min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX, sum_disproof = 0, next_i=node.children.size();
+    size_t min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX;
+    size_t sum_disproof = 0, max_disproof = 0, next_i=node.children.size();
     int max_children_depth = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
       size_t proof = node.children[i].proof();
@@ -429,11 +570,17 @@ Dfpn::attack()
 	} 
 	else if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+	  if (node.children_path[i]->distance <= node.path_record->distance) {
+	    max_disproof = std::max(max_disproof, disproof);
+	    disproof = UpwardCount;
+	  }
 	}
       }
       else {
 	max_children_depth = node.path_record->distance+1;
       }
+      if (proof && disproof) 
+	proof += node.proof_cost[i];
       if (proof < min_proof || (proof == min_proof && disproof < node.children[next_i].disproof())) {
 	min_proof2 = min_proof;
 	min_proof = proof;
@@ -443,6 +590,7 @@ Dfpn::attack()
       }
       sum_disproof += disproof;
     }
+    sum_disproof = std::max(sum_disproof, max_disproof);
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
     }
@@ -452,19 +600,21 @@ Dfpn::attack()
       record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
       if (record.proof_disproof.isLoopDetection()) 
 	node.setLoopDetecion();
+      record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
     }
     Node& next = tree->node[tree->depth+1];
     next.moved = node.moves[next_i];
+    next.white_stand = node.nextWhiteStand(P, next.moved);
     const HashKey next_hash = node.hash_key.newHashWithMove(next.moved);
     if (next.hash_key != next_hash) {
       next.clear();
       next.hash_key = next_hash;
     }
     next.path = node.path;
-    next.threshold = ProofDisproof(min_proof2 < node.threshold.proof()
-				   ? min_proof2+1 : node.threshold.proof(), 
+    next.threshold = ProofDisproof((min_proof2 < node.threshold.proof()
+				    ? min_proof2+1 : node.threshold.proof()) - node.proof_cost[next_i], 
 				   node.threshold.disproof()
 				   - (sum_disproof - node.children[next_i].disproof()));
     CallDefense<P> helper(this);
@@ -478,13 +628,17 @@ Dfpn::attack()
 	&& next.moved.isDrop() && next.moved.ptype() == PAWN)
       node.children[next_i].proof_disproof = ProofDisproof::PawnCheckmate();
     if (node.children[next_i].proof_disproof.isCheckmateSuccess()) {
-      record.proof_disproof = next.record.proof_disproof;
-      record.best_move = next.moved;
+      node.setCheckmateAttack(P,next_i);
+      record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
     }      
-    if (node_count >= node_count_limit)
+    if (node_count >= node_count_limit) {
+      record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
+      record.node_count += node_count - node_count_org;
+      table->store(node.hash_key, record);
       return;
+    }
   }
 }
 
@@ -494,11 +648,14 @@ Dfpn::defense()
 {
   Node& node = tree->node[tree->depth];
   DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, tree->depth));
-  ++node_count;
+  const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
   assert(tree->inCheck(alt(P)));
+  assert(node.white_stand == PieceStand(WHITE, tree->state));
 
-  record = table->probe(node.hash_key);
+  record = table->probe<P>(node.hash_key, node.white_stand);
+  assert(record.stands[BLACK] == node.hash_key.blackStand());
+  assert(record.stands[WHITE] == node.white_stand);
   if (record.proof_disproof.isFinal())
     return;
   // move generation
@@ -510,6 +667,7 @@ Dfpn::defense()
     // TODO: 受け方の打歩詰め王手
   }
   if (node.moves.empty()) {
+    record.setProofPieces(ProofPieces::leaf(tree->state, P, record.stands[P]));
     record.proof_disproof = ProofDisproof::NoEscape();
     return;
   }
@@ -518,14 +676,19 @@ Dfpn::defense()
     node.allocate(node.moves.size());
     for (size_t i=0;i <node.moves.size(); ++i) {
       const HashKey new_key = node.hash_key.newHashWithMove(node.moves[i]);
-      node.children[i] = table->probe(new_key);
+      node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i]));
 #ifdef CHECKMATE_D2
-      if (node.children[i].proof_disproof == ProofDisproof()) {
+      if (node.children[i].node_count == 0) {
 	FixedDepthSearcher fixed_searcher(tree->state);
 	PieceStand proof_pieces;
 	Move check_move;
 	node.children[i].proof_disproof
 	  = fixed_searcher.hasEscapeByMove<P>(node.moves[i], 0, check_move, proof_pieces);
+	if (node.children[i].proof_disproof.isCheckmateSuccess()) {	  
+	  node.children[i].best_move = check_move;
+	  node.children[i].setProofPieces(proof_pieces);
+	}
+	// ++node_count;
       }
 #endif
       if (node.children[i].proof_disproof.isCheckmateFail()) {
@@ -541,7 +704,8 @@ Dfpn::defense()
   assert(node.children.size() == node.moves.size());
   // main loop
   for (int loop=0; true; ++loop) {
-    size_t min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX, sum_proof = 0, next_i=node.children.size();
+    size_t min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX;
+    size_t sum_proof = 0, max_proof = 0, max_drop_proof = 0, next_i=node.children.size();
     int max_children_depth = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
       size_t disproof = node.children[i].disproof();
@@ -553,6 +717,14 @@ Dfpn::defense()
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
+	  if (node.children_path[i]->distance <= node.path_record->distance) {
+	    max_proof = std::max(max_proof , proof);
+	    proof = UpwardCount;
+	  } 
+	  else if (node.moves[i].isDrop() && !tree->state.hasEffectBy(alt(P), node.moves[i].to())) {
+	    max_drop_proof = std::max(max_drop_proof, proof);
+	    proof = SacrificeBlockCount;
+	  }
 	}
       }
       else {
@@ -567,6 +739,8 @@ Dfpn::defense()
       }
       sum_proof += proof;
     }
+    sum_proof += max_drop_proof;
+    sum_proof = std::max(sum_proof, max_proof);
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
     }
@@ -576,11 +750,15 @@ Dfpn::defense()
       record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
       if (record.proof_disproof.isLoopDetection())
 	node.setLoopDetecion();
+      else if (record.proof_disproof.isCheckmateSuccess())
+	node.setCheckmateDefense(P, tree->state);
+      record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
     }
     Node& next = tree->node[tree->depth+1];
     next.moved = node.moves[next_i];
+    next.white_stand = node.nextWhiteStand(alt(P), next.moved);
     const HashKey next_hash = node.hash_key.newHashWithMove(next.moved);
     if (next.hash_key != next_hash) {
       next.clear();
@@ -604,11 +782,16 @@ Dfpn::defense()
       record.proof_disproof = next.record.proof_disproof;
       if (record.proof_disproof.isLoopDetection())
 	node.setLoopDetecion();
+      record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
       return;
     }      
-    if (node_count >= node_count_limit)
+    if (node_count >= node_count_limit) {
+      record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
+      record.node_count += node_count - node_count_org;
+      table->store(node.hash_key, record);
       return;
+    }
   }
 }
 
