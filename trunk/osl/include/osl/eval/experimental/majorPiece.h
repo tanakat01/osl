@@ -142,6 +142,96 @@ namespace osl
       class MajorGoldSilverAttackedEnding : public MajorGoldSilverAttacked<false>
       {
       };
+
+      class RookEffectBase
+      {
+	friend class RookEffectPiece;
+      public:
+	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
+	static CArray<int, 2> eval(const NumEffectState &state);
+      protected:
+	static void evalOne(const NumEffectState &state,
+			    const Piece rook,
+			    const Offset dir,
+			    CArray<int, 2> &result);
+	static int index(Player p, Position pos, Position king,
+			 bool horizontal, bool is_promoted)
+	{
+	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  return y_diff + 8 + x_diff * 17 + (horizontal ? 153 : 0) +
+	    (is_promoted ? 306 : 0);
+	}
+	static CArray<int, 612> opening_attack_table;
+	static CArray<int, 612> ending_attack_table;
+	static CArray<int, 612> opening_defense_table;
+	static CArray<int, 612> ending_defense_table;
+	static CArray<int, 32> piece_opening_table;
+	static CArray<int, 32> piece_ending_table;
+      };
+      class RookEffectOpening : public RookEffectBase
+      {
+      public:
+	static void setUp(const Weights &weights);
+      };
+      class RookEffectEnding : public RookEffectBase
+      {
+      public:
+	static void setUp(const Weights &weights);
+      };
+
+      class RookEffectPiece
+      {
+      public:
+	enum { DIM = 64 };
+	static void setUp(const Weights &weights);
+      };
+
+      class BishopEffectBase
+      {
+	friend class BishopEffectPiece;
+      public:
+	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
+	static CArray<int, 2> eval(const NumEffectState &state);
+      protected:
+	static void evalOne(const NumEffectState &state,
+			    const Piece bishop,
+			    const Direction dir,
+			    CArray<int, 2> &result);
+	static int index(Player p, Position pos, Position king,
+			 bool ur, bool promoted)
+	{
+	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  if (p == WHITE)
+	    ur = !ur;
+	  if (pos.x() > king.x() || (p == WHITE && pos.x() == king.x()))
+	    ur = !ur;
+	  return y_diff + 8 + x_diff * 17 + (ur ? 153 : 0) + (promoted ? 306 : 0);
+	}
+	static CArray<int, 612> opening_attack_table;
+	static CArray<int, 612> ending_attack_table;
+	static CArray<int, 612> opening_defense_table;
+	static CArray<int, 612> ending_defense_table;
+	static CArray<int, 32> piece_opening_table;
+	static CArray<int, 32> piece_ending_table;
+      };
+      class BishopEffectOpening : public BishopEffectBase
+      {
+      public:
+	static void setUp(const Weights &weights);
+      };
+      class BishopEffectEnding : public BishopEffectBase
+      {
+      public:
+	static void setUp(const Weights &weights);
+      };
+      class BishopEffectPiece
+      {
+      public:
+	enum { DIM = 64 };
+	static void setUp(const Weights &weights);
+      };
     }
   }
 }

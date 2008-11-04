@@ -152,6 +152,89 @@ namespace osl
 	}
       };
 
+      template <int N>
+      class King25EffectCount
+      {
+      private:
+	static int index(int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count;
+	}
+      public:
+	enum { DIM = 17 * 128};
+	static CArray<int, 17 * 128> table;
+	static void setUp(const Weights &weights)
+	{
+	  for (size_t i = 0; i < weights.dimension(); ++i)
+	  {
+	    table[i] = weights.value(i);
+	  }
+	}
+	static int eval(const NumEffectState &,
+			int black_effect, int black_piece,
+			int white_effect, int white_piece)
+	{
+	  return table[index(black_effect, black_piece)] -
+	    table[index(white_effect, white_piece)];
+	}
+      };
+
+      class King25EffectAttack : public King25EffectCount<0>
+      {
+      };
+      class King25EffectDefenseOpening : public King25EffectCount<1>
+      {
+      };
+      class King25EffectDefenseEnding : public King25EffectCount<2>
+      {
+      };
+
+      template <int N>
+      class King25EffectCountY
+      {
+      private:
+	static int index(int king_y, int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+	}
+      public:
+	enum { DIM = 17 * 128 * 9};
+	static CArray<int, 17 * 128 * 9> table;
+	static void setUp(const Weights &weights)
+	{
+	  for (size_t i = 0; i < weights.dimension(); ++i)
+	  {
+	    table[i] = weights.value(i);
+	  }
+	}
+	static int eval(const NumEffectState &state,
+			int black_effect, int black_piece,
+			int white_effect, int white_piece)
+	{
+	  // ugly hack.  0 is attack.  1 >= is defense
+	  if (N == 0)
+	    return table[index(10 - state.getKingPosition<WHITE>().y(),
+			       black_effect, black_piece)] -
+	      table[index(state.getKingPosition<BLACK>().y(),
+			  white_effect, white_piece)];
+	  else
+	    return table[index(state.getKingPosition<BLACK>().y(),
+			       black_effect, black_piece)] -
+	      table[index(10 - state.getKingPosition<WHITE>().y(),
+			  white_effect, white_piece)];
+	}
+      };
+
+      class King25EffectYAttack : public King25EffectCountY<0>
+      {
+      };
+      class King25EffectYDefenseOpening : public King25EffectCountY<1>
+      {
+      };
+      class King25EffectYDefenseEnding : public King25EffectCountY<2>
+      {
+      };
+
       class King25EffectY
       {
       public:
