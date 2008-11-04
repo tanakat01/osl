@@ -889,7 +889,12 @@ int osl::eval::experimental::King25EmptyAbs<Opening>::evalWithUpdate(
   return result;
 
 }
+
 
+template <int N>
+osl::misc::CArray<int, 17 * 128> osl::eval::experimental::King25EffectCount<N>::table;
+template <int N>
+osl::misc::CArray<int, 17 * 128 * 9> osl::eval::experimental::King25EffectCountY<N>::table;
 
 
 namespace osl
@@ -905,6 +910,14 @@ namespace osl
 
       template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, int&, int&, int&, int&);
       template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, int&, int&, int&, int&);
+
+      template class King25EffectCount<0>;
+      template class King25EffectCount<1>;
+      template class King25EffectCount<2>;
+
+      template class King25EffectCountY<0>;
+      template class King25EffectCountY<1>;
+      template class King25EffectCountY<2>;
     }
   }
 }

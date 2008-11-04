@@ -78,7 +78,8 @@ namespace osl
 	  ptypex_opening, ptypex_ending,
 	  ptypey_opening, ptypey_ending,
 	  pawn_empty_opening, pawn_empty_ending,
-	  rook_mobility, bishop_mobility, lance_mobility;
+ 	  rook_mobility_opening, bishop_mobility_opening, lance_mobility_opening,
+ 	  rook_mobility_ending, bishop_mobility_ending, lance_mobility_ending;
 	CArray<int,2> king25_effect_opening, king25_effect_ending,
 	  kingx_blocked_opening, kingx_blocked_ending,
 	  king25_effect_each_opening, king25_effect_each_ending;
@@ -89,7 +90,7 @@ namespace osl
 	  white_attack_effect, white_attack_piece;
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
-	CArray<int,2> knight_advance; // opening, ending
+	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
 	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop;
 	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
@@ -121,6 +122,11 @@ namespace osl
 		  ptypex_opening +
 		  ptypey_opening +
 		  pawn_empty_opening +
+ 		  rook_mobility_opening +
+ 		  bishop_mobility_opening +
+ 		  lance_mobility_opening +
+		  rook_effect[0] +
+		  bishop_effect[0] +
 		  piece_stand_combination[0] + 
 		  piece_stand_turn[playerToIndex(turn)] +
 		  rook_pawn[0] +
@@ -135,6 +141,11 @@ namespace osl
 		  ptypex_ending +
 		  ptypey_ending +
 		  pawn_empty_ending +
+ 		  rook_mobility_ending +
+ 		  bishop_mobility_ending +
+ 		  lance_mobility_ending +
+		  rook_effect[1] +
+		  bishop_effect[1] +
 		  piece_stand_combination[1] + 
 		  piece_stand_turn[playerToIndex(turn) + 2] +
 		  rook_pawn[1] +

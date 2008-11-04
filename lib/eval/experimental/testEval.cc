@@ -68,11 +68,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   PiecePair::sanitize(piece_pair_weights);
   PiecePair::compile(piece_pair_weights);
 
-  read_count += setUpOne<RookMobilityOpening>(is);
-  read_count += setUpOne<BishopMobilityOpening>(is);
-  read_count += setUpOne<LanceMobilityOpening>(is);
-  read_count += setUpOne<King25EffectBoth>(is);
-  read_count += setUpOne<King25EffectY>(is);
+  read_count += setUpOne<King25EffectAttack>(is);
+  read_count += setUpOne<King25EffectYAttack>(is);
   read_count += setUpOne<ProgressBonus>(is);
 
   read_count += setUpOne<PieceStandOpening>(is);
@@ -91,6 +88,13 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeYOpening>(is);
   read_count += setUpOne<AnagumaEmptyOpening>(is);
   read_count += setUpOne<NonPawnPieceStandOpening>(is);
+  read_count += setUpOne<King25EffectDefenseOpening>(is);
+  read_count += setUpOne<King25EffectYDefenseOpening>(is);
+  read_count += setUpOne<RookMobilityOpening>(is);
+  read_count += setUpOne<BishopMobilityOpening>(is);
+  read_count += setUpOne<LanceMobilityOpening>(is);
+  read_count += setUpOne<RookEffectOpening>(is);
+  read_count += setUpOne<BishopEffectOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<PinEnding>(is);
@@ -108,6 +112,13 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeYEnding>(is);
   read_count += setUpOne<AnagumaEmptyEnding>(is);
   read_count += setUpOne<NonPawnPieceStandEnding>(is);
+  read_count += setUpOne<King25EffectDefenseEnding>(is);
+  read_count += setUpOne<King25EffectYDefenseEnding>(is);
+  read_count += setUpOne<RookMobilityEnding>(is);
+  read_count += setUpOne<BishopMobilityEnding>(is);
+  read_count += setUpOne<LanceMobilityEnding>(is);
+  read_count += setUpOne<RookEffectEnding>(is);
+  read_count += setUpOne<BishopEffectEnding>(is);
 
   read_count += setUpOne<KingPieceRelativeOpening>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -115,7 +126,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
   read_count += setUpOne<King25EffectEachXY>(is);
   read_count += setUpOne<RookPawnY>(is);
-  //read_count += setUpOne<KingPieceRelativeNoSupport>(is);
+  read_count += setUpOne<RookEffectPiece>(is);
+  read_count += setUpOne<BishopEffectPiece>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -193,12 +205,14 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_opening_value = PieceStandOpening::eval(state);
   piece_stand_ending_value = PieceStandEnding::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
-  rook_mobility = RookMobilityOpening::eval(state);
-  bishop_mobility = BishopMobilityOpening::eval(state);
-  lance_mobility = LanceMobilityOpening::eval(state);
-  recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
-  recalculated_value += ProgressBonus::eval(progress.progress16(BLACK),
-					    progress.progress16(WHITE));
+  rook_mobility_opening = RookMobilityOpening::eval(state);
+  rook_mobility_ending = RookMobilityEnding::eval(state);
+  bishop_mobility_opening = BishopMobilityOpening::eval(state);
+  bishop_mobility_ending = BishopMobilityEnding::eval(state);
+  lance_mobility_opening = LanceMobilityOpening::eval(state);
+  lance_mobility_ending = LanceMobilityEnding::eval(state);
+  recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
+					   progress.progress16(WHITE));
 
   knight_advance[0] = KnightAdvanceOpening::eval(state);
   knight_advance[1] = KnightAdvanceEnding::eval(state);
@@ -208,6 +222,8 @@ TestEval::TestEval(const NumEffectState &state)
     kingx_blocked_opening[0] += tmp[0];
     kingx_blocked_opening[1] += tmp[1];
   }
+  rook_effect = RookEffectBase::eval(state);
+  bishop_effect = BishopEffectBase::eval(state);
   
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(state, black_pawn_count) +
@@ -224,26 +240,43 @@ TestEval::TestEval(const NumEffectState &state)
 			     king25_effect_each_ending);
 
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state,
-					     black_attack_effect, black_attack_piece,
-					     white_defense_effect, white_defense_piece);
+						    black_attack_effect, black_attack_piece,
+						    white_defense_effect, white_defense_piece);
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, 
-					     white_attack_effect, white_attack_piece,
-					     black_defense_effect, black_defense_piece);
+						    white_attack_effect, white_attack_piece,
+						    black_defense_effect, black_defense_piece);
   recalculated_value +=
-    King25EffectBoth::eval(state,
-			   black_attack_effect,
-			   black_attack_piece,
-			   white_attack_effect, white_attack_piece,
-			   black_defense_effect, black_defense_piece,
-			   white_defense_effect, white_defense_piece);
+    King25EffectAttack::eval(state,
+			     black_attack_effect,
+			     black_attack_piece,
+			     white_attack_effect, white_attack_piece);
   recalculated_value +=
-    King25EffectY::eval(state,
-			black_attack_effect,
-			black_attack_piece,
-			white_attack_effect, white_attack_piece,
-			black_defense_effect, black_defense_piece,
-			white_defense_effect, white_defense_piece);
+    King25EffectYAttack::eval(state,
+			      black_attack_effect,
+			      black_attack_piece,
+			      white_attack_effect, white_attack_piece);
+  recalculated_opening_value +=
+    King25EffectDefenseOpening::eval(state,
+				     black_defense_effect,
+				     black_defense_piece,
+				     white_defense_effect, white_defense_piece);
+  recalculated_opening_value +=
+    King25EffectYDefenseOpening::eval(state,
+				      black_defense_effect,
+				      black_defense_piece,
+				      white_defense_effect, white_defense_piece);
+
   recalculated_progress_value =
+    King25EffectDefenseEnding::eval(state,
+				    black_defense_effect,
+				    black_defense_piece,
+				    white_defense_effect, white_defense_piece);
+  recalculated_progress_value +=
+    King25EffectYDefenseEnding::eval(state,
+				     black_defense_effect,
+				     black_defense_piece,
+				     white_defense_effect, white_defense_piece);
+  recalculated_progress_value +=
     PinEnding::eval(state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
@@ -300,8 +333,7 @@ TestEval::expect(const NumEffectState &state, Move move) const
 #endif
 }
 
-void
- osl::eval::experimental::
+void osl::eval::experimental::
 TestEval::update(const NumEffectState &new_state, Move last_move)
 {
   turn = alt(turn);
@@ -370,11 +402,29 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     PieceStandEnding::evalWithUpdate(new_state, last_move,
 				     piece_stand_ending_value);
   if (new_state.longEffectChanged<ROOK>())
-    rook_mobility = RookMobilityOpening::eval(new_state);
+  {
+    rook_mobility_opening = RookMobilityOpening::eval(new_state);
+    rook_mobility_ending = RookMobilityEnding::eval(new_state);
+  }
+  if (new_state.longEffectChanged<ROOK>() ||
+      last_move.ptype() == KING)
+  {
+    rook_effect = RookEffectBase::eval(new_state);
+  }
   if (new_state.longEffectChanged<BISHOP>())
-    bishop_mobility = BishopMobilityOpening::eval(new_state);
+  {
+    bishop_mobility_opening = BishopMobilityOpening::eval(new_state);
+    bishop_mobility_ending = BishopMobilityEnding::eval(new_state);
+  }
+  if (new_state.longEffectChanged<BISHOP>() || last_move.ptype() == KING)
+  {
+    bishop_effect = BishopEffectBase::eval(new_state);
+  }
   if (new_state.longEffectChanged<LANCE>())
-    lance_mobility = LanceMobilityOpening::eval(new_state);
+  {
+    lance_mobility_opening = LanceMobilityOpening::eval(new_state);
+    lance_mobility_ending = LanceMobilityEnding::eval(new_state);
+  }
 
   if (new_state.anyEffectChanged<KNIGHT>()) {
     knight_advance[0] = KnightAdvanceOpening::eval(new_state);
@@ -390,8 +440,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   const CArray<int,2> silver_retreat = SilverRetreatBoth::eval(new_state);
   const CArray<int,2> gold_retreat = GoldRetreatBoth::eval(new_state);
   
-  recalculated_value = rook_mobility + bishop_mobility + lance_mobility;
-  recalculated_value += ProgressBonus::eval(progress.progress16(BLACK),
+  recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
 					    progress.progress16(WHITE));
   recalculated_opening_value =
     NoPawnOnStandOpening::eval(new_state, black_pawn_count) +
@@ -423,20 +472,37 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 	black_defense_effect, black_defense_piece);
   }
   recalculated_value +=
-    King25EffectBoth::eval(new_state,
-			   black_attack_effect,
-			   black_attack_piece,
-			   white_attack_effect, white_attack_piece,
-			   black_defense_effect, black_defense_piece,
-			   white_defense_effect, white_defense_piece);
+    King25EffectAttack::eval(new_state,
+			     black_attack_effect,
+			     black_attack_piece,
+			     white_attack_effect, white_attack_piece);
   recalculated_value +=
-    King25EffectY::eval(new_state,
-			black_attack_effect,
-			black_attack_piece,
-			white_attack_effect, white_attack_piece,
-			black_defense_effect, black_defense_piece,
-			white_defense_effect, white_defense_piece);
+    King25EffectYAttack::eval(new_state,
+			      black_attack_effect,
+			      black_attack_piece,
+			      white_attack_effect, white_attack_piece);
+  recalculated_opening_value +=
+    King25EffectDefenseOpening::eval(new_state,
+				     black_defense_effect,
+				     black_defense_piece,
+				     white_defense_effect, white_defense_piece);
+  recalculated_opening_value +=
+    King25EffectYDefenseOpening::eval(new_state,
+				      black_defense_effect,
+				      black_defense_piece,
+				      white_defense_effect, white_defense_piece);
+
   recalculated_progress_value =
+    King25EffectDefenseEnding::eval(new_state,
+				    black_defense_effect,
+				    black_defense_piece,
+				    white_defense_effect, white_defense_piece);
+  recalculated_progress_value +=
+    King25EffectYDefenseEnding::eval(new_state,
+				     black_defense_effect,
+				     black_defense_piece,
+				     white_defense_effect, white_defense_piece);
+  recalculated_progress_value +=
     PinEnding::eval(new_state,
 		    pin_mask[playerToIndex(BLACK)],
 		    pin_mask[playerToIndex(WHITE)]);
