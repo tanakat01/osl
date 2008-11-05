@@ -150,9 +150,12 @@ namespace osl
 	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
 	static CArray<int, 2> eval(const NumEffectState &state);
       protected:
+	template <Player Owner>
 	static void evalOne(const NumEffectState &state,
 			    const Piece rook,
 			    const Offset dir,
+			    Position alt_king, Position self_king,
+			    int dy,
 			    CArray<int, 2> &result);
 	static int index(Player p, Position pos, Position king,
 			 bool horizontal, bool is_promoted)
@@ -194,9 +197,11 @@ namespace osl
 	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
 	static CArray<int, 2> eval(const NumEffectState &state);
       protected:
+	template <Player Owner>
 	static void evalOne(const NumEffectState &state,
 			    const Piece bishop,
-			    const Direction dir,
+			    const Offset dir,
+			    Position alt_king, Position self_king, bool urdl,
 			    CArray<int, 2> &result);
 	static int index(Player p, Position pos, Position king,
 			 bool ur, bool promoted)
