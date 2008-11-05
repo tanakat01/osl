@@ -4,7 +4,7 @@
 #define GAMEPLAYING_SEARCHPLAYER_TCC
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/search/searchState2.h"
 #include "osl/eval/evalTraits.h"
 #ifdef MORE_BIGRAM
 #  include "osl/category/bigramPosition.h"
@@ -20,10 +20,10 @@
 #include <boost/scoped_ptr.hpp>
 
 struct osl::game_playing::SearchPlayer::CheckmateSearcher
-  : public osl::checkmate::DualCheckmateSearcher<>
+  : public osl::search::SearchState2::checkmate_t
 {
   explicit CheckmateSearcher(size_t node_limit) 
-    : DualCheckmateSearcher<>(node_limit)
+    : search::SearchState2::checkmate_t(node_limit)
   {
   }
 };

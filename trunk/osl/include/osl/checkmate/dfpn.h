@@ -19,6 +19,7 @@ namespace osl
       struct Table;
       struct List;
       boost::scoped_ptr<Table> table;
+      DfpnTable(Player attack);
       DfpnTable();
       ~DfpnTable();
       template <Player Attack>
@@ -26,7 +27,7 @@ namespace osl
       template <Player Attack>
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white) const;
       size_t size() const;
-
+      void setAttack(Player);
       void store(const HashKey& key, const DfpnRecord& value);
       void clear();
     };
@@ -35,6 +36,7 @@ namespace osl
     {
     public:
       enum { MaxDepth = 1024 };
+      typedef DfpnTable table_t;
     private:
       DfpnTable *table;
       struct NodeBase;
@@ -48,6 +50,7 @@ namespace osl
       Dfpn();
       ~Dfpn();
       void setTable(DfpnTable *new_table) { table = new_table; }
+      void setVisiting(const HashKey& key);
       
       const ProofDisproof 
       hasCheckmateMove(NumEffectState& state, const HashKey& key,
@@ -73,6 +76,8 @@ namespace osl
       template <Player P> struct CallProofOracleAttack;      
       template <Player P> struct CallProofOracleDefense;      
       template <Player P> void blockingSimulation();      
+      // debug
+      int distance(const HashKey&) const;
     };
   }
 }

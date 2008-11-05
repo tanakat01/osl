@@ -91,14 +91,16 @@ SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
 	oracleProverLight.t.o oracleProverLastMove.t.o proofPieces.t.o \
-	arrayCheckHashTable.t.o checkMoveGenerator.t.o \
+	checkMoveGenerator.t.o \
 	dominanceTable.t.o sameBoardList.t.o pawnCheckmateMoves.t.o \
-	checkmateSearcher.t.o checkmateSearcherArrayTable.t.o \
-	checkmateSearcherPlain.t.o checkmateSearcherDominanceTable.t.o \
+	checkmateSearcher.t.o \
+	checkmateSearcherDominanceTable.t.o \
+	dfpn.t.o dualDfpn.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
 	oracleAdjust.t.o \
 	analyzer/proofTreeDepth.t.o 
+# arrayCheckHashTable.t.o checkmateSearcherArrayTable.t.o checkmateSearcherPlain.t.o 
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \

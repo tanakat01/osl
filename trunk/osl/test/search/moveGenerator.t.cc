@@ -39,6 +39,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(MoveGeneratorTest);
 using namespace osl;
 using namespace osl::search;
 
+typedef SearchState2::checkmate_t checkmate_t;
+
 void MoveGeneratorTest::testCopy()
 {
   eval::ProgressEval::setUp();
@@ -51,7 +53,7 @@ void MoveGeneratorTest::testCopy()
   int count=100;
   if (isShortTest) 
     count=10;
-  DualCheckmateSearcher<> checkmate;
+  checkmate_t checkmate;
   std::string file_name;
   while((ifs >> file_name) && ++i<count)
   {
@@ -100,7 +102,7 @@ void MoveGeneratorTest::testAllMoves()
   int count=100;
   if (isShortTest) 
     count=10;
-  DualCheckmateSearcher<> checkmate;
+  checkmate_t checkmate;
   std::string file_name;
   while((ifs >> file_name) && ++i<count)
   {

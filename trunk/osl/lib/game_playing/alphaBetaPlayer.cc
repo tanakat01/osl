@@ -130,7 +130,7 @@ AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int 
   try 
   {
     searcher.reset(new AlphaBeta3(gs.state(), *checkmate_ptr, table_ptr.get(),
-					  *recorder_ptr));
+				  *recorder_ptr));
   }
   catch (std::bad_alloc&)
   {

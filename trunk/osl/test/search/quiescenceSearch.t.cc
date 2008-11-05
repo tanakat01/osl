@@ -81,7 +81,7 @@ const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 typedef HashEffectState state_t;
 typedef QuiescenceSearch2<PieceEval> qsearch_t;
-DualCheckmateSearcher<> checkmate_searcher(0);
+SearchState2::checkmate_t checkmate_searcher(0);
 
 void QuiescenceSearchTest::test050313()
 {
