@@ -314,7 +314,7 @@ struct osl::checkmate::Dfpn::Tree
     next.white_stand = node.nextWhiteStand(P, move);
     next.path = node.path;
     const HashKey next_hash = node.hash_key.newHashWithMove(move);
-    if (next.hash_key != next_hash) {
+    if (next.hash_key != next_hash || next.moves.size() <= 1 /* clear oracle move */) {
       next.clear();
       next.hash_key = next_hash;
     }
@@ -415,23 +415,37 @@ List::findProofOracle(const HashKey& key, PieceStand white_stand) const
 struct osl::checkmate::DfpnTable::Table : public hash_map<SignatureKey, List> 
 {
   size_t total_size;
-  Table() : total_size(0) {}
+  Player attack;
+  explicit Table(Player a=BLACK) : total_size(0), attack(a) {}
   size_t totalSize() { return total_size; }
 };
 
 osl::checkmate::
+DfpnTable::DfpnTable(Player attack) 
+  : table(new Table(attack))
+{
+}
+osl::checkmate::
 DfpnTable::DfpnTable() 
-  : table(new Table)
+  : table(new Table())
 {
 }
 osl::checkmate::
 DfpnTable::~DfpnTable()
 {
 }
+void osl::checkmate::
+DfpnTable::setAttack(Player a) 
+{
+  assert(size() == 0);
+  table->attack = a;
+}
+
 template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
+  assert(table->attack == Attack);
   Table::const_iterator p = table->find(key.getSignatureKey());
   if (p == table->end()) 
     return DfpnRecord(key.blackStand(), white_stand);
@@ -441,6 +455,7 @@ template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand) const
 {
+  assert(table->attack == Attack);
   Table::const_iterator p = table->find(key.getSignatureKey());
   if (p == table->end()) 
     return DfpnRecord(key.blackStand(), white_stand);
@@ -502,9 +517,14 @@ osl::checkmate::Dfpn::Dfpn()
   : table(0), tree(new Tree), path_table(new DfpnPathTable)
 {
 }
-
 osl::checkmate::Dfpn::~Dfpn()
 {
+}
+
+void osl::checkmate::Dfpn::setVisiting(const HashKey& key)
+{
+  DfpnPathRecord *record = path_table->allocate(key, 0);
+  record->visiting = true;
 }
 
 const osl::checkmate::ProofDisproof 
@@ -575,7 +595,9 @@ Dfpn::hasEscapeMove(NumEffectState& state,
   catch (DepthLimitReached&) {
     return ProofDisproof();
   }
-  
+  if (root.record.proof_disproof == ProofDisproof::NoEscape()
+      && last_move.isNormal() && last_move.isDrop() && last_move.ptype() == PAWN)
+    return ProofDisproof::PawnCheckmate();
   return root.record.proof_disproof;
 }
 
@@ -585,8 +607,8 @@ void osl::checkmate::
 Dfpn::attack()
 {
   assert(! tree->inCheck(alt(P)));
-  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
+  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
@@ -797,8 +819,8 @@ template <osl::Player P>
 void osl::checkmate::
 Dfpn::defense()
 {
-  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
+  const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
@@ -1077,7 +1099,6 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
     node.setCheckmateAttack(P,0);
     record.node_count += node_count - node_count_org;
     table->store(node.hash_key, record);
-    return;
   }      
 }
 
@@ -1203,6 +1224,16 @@ Dfpn::blockingSimulation()
 
     oracle_success.add(next.record.proof_disproof.isCheckmateSuccess());
   }
+}
+
+// debug
+int osl::checkmate::
+Dfpn::distance(const HashKey& key) const
+{
+  const DfpnPathRecord *record = path_table->probe(key);
+  if (record)
+    return record->distance;
+  return -1;
 }
 
 /* ------------------------------------------------------------------------- */

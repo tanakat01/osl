@@ -7,7 +7,12 @@
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
+// #define NEW_DFPN
+#ifdef NEW_DFPN
+#  include "osl/checkmate/dualDfpn.h"
+#else
+#  include "osl/checkmate/dualCheckmateSearcher.h"
+#endif
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
@@ -87,7 +92,11 @@ namespace osl
       friend class AlphaBeta2ParallelCommon;
     public:
       enum { MaxDepth = 64 };
+#ifdef NEW_DFPN
+      typedef DualDfpn checkmate_t;
+#else
       typedef DualCheckmateSearcher<> checkmate_t;
+#endif
     private:
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
@@ -314,9 +323,14 @@ namespace osl
 			  AttackOracleAges& age)
       {
 	search_assert(P == path().turn());
+#ifdef NEW_DFPN
+	const bool win = checkmate_searcher->isWinningState<P>
+	  (node_limit, current_state, currentHash(), path(), checkmate_move, lastMove());
+#else
 	const bool win = checkmate_searcher->isWinningState<P>
 	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
 	   lastMove());
+#endif
 	return win;
       }
       /** FixedDepthSearcher ¤ò¸Æ¤Ö */
@@ -340,10 +354,17 @@ namespace osl
 	threatmate_hash.changeTurn();
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
+#ifdef NEW_DFPN
+	const bool threatmate 
+	  = checkmate_searcher->template isWinningState<Opponent>
+	  (node_limit, current_state, 
+	   threatmate_hash, threatmate_path, threatmate_move);
+#else
 	const bool threatmate 
 	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
 	   threatmate_hash, threatmate_path, threatmate_move, age);
+#endif
 	current_state.changeTurn();
 	return threatmate;
       }

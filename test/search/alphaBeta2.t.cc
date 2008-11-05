@@ -39,6 +39,8 @@ CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBeta2Test);
 using namespace osl;
 using namespace osl::search;
 
+typedef SearchState2::checkmate_t checkmate_t;
+
 void AlphaBeta2Test::
 testProblems(const Problem *problems, int numProblems, int depth)
 {
@@ -53,7 +55,7 @@ testProblems(const Problem *problems, int numProblems, int depth)
   for (int i=0; i<numProblems; ++i)
   {
     HashEffectState state((CsaString(problems[i].state).getInitialState()));
-    DualCheckmateSearcher<> checkmate;
+    checkmate_t checkmate;
     SimpleHashTable table(80000, -1);
     AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
 
@@ -89,7 +91,7 @@ void AlphaBeta2Test::testRootIgnore()
 			 "P9+KY * +GI *  * +KI+GI *  * \n"
 			 "+\n").getInitialState());
   
-  DualCheckmateSearcher<> checkmate;
+  checkmate_t checkmate;
   SimpleHashTable table(1000000, -1);
   CountRecorder recorder;
   AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
@@ -143,7 +145,7 @@ void AlphaBeta2Test::testRootAllIgnore()
 			 "P9+KY * +GI *  * +KI+GI *  * \n"
 			 "+\n").getInitialState());
   
-  DualCheckmateSearcher<> checkmate;
+  checkmate_t checkmate;
   SimpleHashTable table(1000000, -1);
   CountRecorder recorder;
   AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);

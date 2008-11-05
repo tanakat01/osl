@@ -151,7 +151,7 @@ STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o 
 	checkHashRecord.o checkMoveGenerator.o visitedCounter.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
-	limitToCheckCount.o checkStack.o sameBoardList.o dfpn.o \
+	limitToCheckCount.o checkStack.o sameBoardList.o dfpn.o dualDfpn.o \
 	checkmateIfCapture.o immediateCheckmate.o checkMoveListProvider.o 
 CHECKMATE_OBJS = $(STD_CHECKMATE_OBJS) \
 	simpleCheckHashTable.o arrayCheckHashTable.o \

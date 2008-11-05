@@ -5,9 +5,10 @@
 #include "osl/state/hashEffectState.h"
 #include "osl/search/hasTimer.h"
 #include "osl/search/fixedEval.h"
+// temporal
+#include "osl/search/searchState2.h"
 #include "osl/eval/experimental/testEval.h"
 #include "osl/eval/progressEval.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/container/moveVector.h"
 #include "osl/misc/realTime.h"
 #include "osl/misc/alarm.h"
@@ -22,7 +23,7 @@ namespace osl
     {
     public:
       // interface required for game_playing::SearchPlayer
-      typedef DualCheckmateSearcher<> checkmate_t;
+      typedef SearchState2::checkmate_t checkmate_t;
       typedef eval::experimental::TestEval eval_t;
       // typedef eval::PieceEval eval_t;
       // typedef eval::ProgressEval eval_t;
