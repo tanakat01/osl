@@ -170,34 +170,39 @@ osl::misc::CArray<int, 612> osl::eval::experimental::RookEffectBase::ending_defe
 osl::misc::CArray<int, 32> osl::eval::experimental::RookEffectBase::piece_opening_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::RookEffectBase::piece_ending_table;
 
+template <osl::Player Owner>
+inline
 void osl::eval::experimental::RookEffectBase::evalOne(
   const NumEffectState &state,
   const Piece rook,
   const Offset dir,
+  Position alt_king, Position self_king,
+  int dy,
   CArray<int, 2> &result)
 {
-  const Position alt_king = state.getKingPosition(alt(rook.owner()));
-  const Position self_king = state.getKingPosition(rook.owner());
+  assert((dir.dy()==0) == (dy==0));
   Position pos = rook.position() + dir;
-  for (; state.getPieceAt(pos).isEmpty();
+  Piece p;
+  for (; (p=state.getPieceAt(pos)).isEmpty();
        pos += dir)
   {
-    const int attack_index = index(rook.owner(), alt_king, pos, dir.dy() == 0,
+    const int attack_index = index(Owner, alt_king, pos, dy == 0,
 			  rook.isPromoted());
     const int defense_index =
-      index(rook.owner(), self_king, pos, dir.dy() == 0, rook.isPromoted());
+      index(Owner, self_king, pos, dy == 0, rook.isPromoted());
     const int opening_weight = opening_attack_table[attack_index] +
       opening_defense_table[defense_index];
     const int ending_weight = ending_attack_table[attack_index] +
       ending_defense_table[defense_index];
-    result[0] += (rook.owner() == BLACK ? opening_weight : -opening_weight);
-    result[1] += (rook.owner() == BLACK ? ending_weight : -ending_weight);
+    result[0] += (Owner == BLACK ? opening_weight : -opening_weight);
+    result[1] += (Owner == BLACK ? ending_weight : -ending_weight);
   }
   int index;
-  if (pos.isOnBoard())
+  assert(p == state.getPieceAt(pos));
+  if (p.isPiece())
   {
-    PtypeO ptypeO = state.getPieceAt(pos).ptypeO();
-    if (rook.owner() == BLACK)
+    PtypeO ptypeO = p.ptypeO();
+    if (Owner == BLACK)
     {
       index = ptypeO - PTYPEO_MIN;
     }
@@ -210,7 +215,7 @@ void osl::eval::experimental::RookEffectBase::evalOne(
   {
     index = PTYPEO_EDGE - PTYPEO_MIN;
   }
-  if (rook.owner() == BLACK)
+  if (Owner == BLACK)
   {
     result[0] += piece_opening_table[index];
     result[1] += piece_ending_table[index];
@@ -225,22 +230,38 @@ void osl::eval::experimental::RookEffectBase::evalOne(
 osl::misc::CArray<int, 2> osl::eval::experimental::
 RookEffectBase::eval(const NumEffectState &state)
 {
+  const CArray<Position,2> kings = {{ 
+    state.getKingPosition(BLACK), 
+    state.getKingPosition(WHITE), 
+  }};
   CArray<int, 2> result;
   result.fill(0);
   for (int i = PtypeTraits<ROOK>::indexMin; i < PtypeTraits<ROOK>::indexLimit;
        ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard())
+    if (! p.isOnBoard()) continue;
+    if (p.owner() == BLACK)
     {
-      evalOne(state, p,
-	      Board_Table.getOffset(p.owner(), L), result);
-      evalOne(state, p,
-	      Board_Table.getOffset(p.owner(), R), result);
-      evalOne(state, p,
-	      Board_Table.getOffset(p.owner(), U), result);
-      evalOne(state, p,
-	      Board_Table.getOffset(p.owner(), D), result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<L,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], 0, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<R,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], 0, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<U,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], 1, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<D,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], 1, result);
+    }
+    else 
+    {
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<L,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], 0, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<R,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], 0, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<U,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], 1, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<D,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], 1, result);
     }
   }
   return result;
@@ -282,26 +303,26 @@ osl::misc::CArray<int, 612> osl::eval::experimental::BishopEffectBase::ending_de
 osl::misc::CArray<int, 32> osl::eval::experimental::BishopEffectBase::piece_opening_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::BishopEffectBase::piece_ending_table;
 
+template <osl::Player Owner>
+inline
 void osl::eval::experimental::BishopEffectBase::evalOne(
   const NumEffectState &state,
   const Piece bishop,
-  const Direction dir,
+  const Offset offset,
+  Position alt_king, Position self_king, bool urdl,
   CArray<int, 2> &result)
 {
-  const Position alt_king = state.getKingPosition(alt(bishop.owner()));
-  const Position self_king = state.getKingPosition(bishop.owner());
-  const Offset offset = Board_Table.getOffset(bishop.owner(), dir);
-
   Position pos = bishop.position() + offset;
+  Piece p;
   for (;
-       state.getPieceAt(pos).isEmpty();
+       (p=state.getPieceAt(pos)).isEmpty();
        pos += offset)
   {
-    const int attack_index = index(bishop.owner(), alt_king,
-				   pos, (dir == UR || dir == DL),
+    const int attack_index = index(Owner, alt_king,
+				   pos, urdl,
 				   bishop.isPromoted());
-    const int defense_index = index(bishop.owner(), self_king,
-				    pos, (dir == UR || dir == DL),
+    const int defense_index = index(Owner, self_king,
+				    pos, urdl,
 				    bishop.isPromoted());
     const int opening_weight =
       opening_attack_table[attack_index] +
@@ -309,14 +330,15 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
     const int ending_weight =
       ending_attack_table[attack_index] +
       ending_defense_table[defense_index];
-    result[0] += (bishop.owner() == BLACK ? opening_weight : -opening_weight);
-    result[1] += (bishop.owner() == BLACK ? ending_weight : -ending_weight);
+    result[0] += (Owner == BLACK ? opening_weight : -opening_weight);
+    result[1] += (Owner == BLACK ? ending_weight : -ending_weight);
   }
   int index;
-  if (pos.isOnBoard())
+  assert(p == state.getPieceAt(pos));
+  if (p.isPiece())
   {
-    PtypeO ptypeO = state.getPieceAt(pos).ptypeO();
-    if (bishop.owner() == BLACK)
+    PtypeO ptypeO = p.ptypeO();
+    if (Owner == BLACK)
     {
       index = ptypeO - PTYPEO_MIN;
     }
@@ -329,7 +351,7 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
   {
     index = PTYPEO_EDGE - PTYPEO_MIN;
   }
-  if (bishop.owner() == BLACK)
+  if (Owner == BLACK)
   {
     result[0] += piece_opening_table[index];
     result[1] += piece_ending_table[index];
@@ -344,18 +366,39 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
 osl::misc::CArray<int, 2> osl::eval::experimental::
 BishopEffectBase::eval(const NumEffectState &state)
 {
+  const CArray<Position,2> kings = {{ 
+    state.getKingPosition(BLACK), 
+    state.getKingPosition(WHITE), 
+  }};
+
   CArray<int, 2> result;
   result.fill(0);
   for (int i = PtypeTraits<BISHOP>::indexMin; i < PtypeTraits<BISHOP>::indexLimit;
        ++i)
   {
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard())
+    if (! p.isOnBoard()) continue;
+    if (p.owner() == BLACK)
     {
-      evalOne(state, p, UL, result);
-      evalOne(state, p, UR, result);
-      evalOne(state, p, DL, result);
-      evalOne(state, p, DR, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<UL,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], false, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<UR,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], true, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<DL,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], true, result);
+      evalOne<BLACK>(state, p, DirectionPlayerTraits<DR,BLACK>::offset(),
+		     kings[WHITE], kings[BLACK], false, result);
+    }
+    else
+    {
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<UL,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], false, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<UR,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], true, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<DL,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], true, result);
+      evalOne<WHITE>(state, p, DirectionPlayerTraits<DR,WHITE>::offset(),
+		     kings[BLACK], kings[WHITE], false, result);
     }
   }
   return result;
@@ -408,3 +451,8 @@ namespace osl
     }
   }
 }
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
