@@ -11,13 +11,14 @@ class osl::misc::NonBlockDelete::Queue
   typedef std::deque<boost::shared_ptr<void> > queue_t;
   queue_t data;
 public:
-  Queue() : finish(false)
+  Queue() : finish(false), thread(0)
   {
   }
   boost::condition condition;
   typedef boost::mutex Mutex;
   mutable Mutex mutex;
   volatile bool finish;
+  boost::thread *thread;
 
   size_t size() const
   {
@@ -95,13 +96,17 @@ osl::misc::
 NonBlockDelete::NonBlockDelete()
   : queue(new Queue())
 {
-  boost::thread(Runner(queue));
+  queue->thread = new boost::thread(Runner(queue));
 }
 
 osl::misc::
 NonBlockDelete::~NonBlockDelete()
 {
+  sleep(1);
   queue->finish = true;
+  queue->condition.notify_one();
+  queue->thread->join();
+  delete queue->thread;
 }
 
 int osl::misc::
