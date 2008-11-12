@@ -1186,7 +1186,7 @@ showPV(std::ostream& os, int result, Move m) const
   HashKey key = currentHash().newHashWithMove(m);
   table->getPV(key, moves, &quiesce_start);
   os << "! " << std::setfill(' ') << std::setw(5) 
-     << result*100/this->eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
+     << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN))) << " ";
   for (size_t i=0; i<moves.size(); ++i) {
     if (i == quiesce_start)
       os << " | ";
@@ -1197,7 +1197,7 @@ showPV(std::ostream& os, int result, Move m) const
   if (this->root_ignore_moves)
     os << "[" << this->root_ignore_moves->size() << "] ";
   os << "  " << std::setfill(' ') << std::setw(5) 
-     << result*100/this->eval.captureValue(newPtypeO(WHITE,PAWN))*2 << " ";
+     << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN))) << " ";
   for (size_t i=0; i<pv[0].size(); ++i) {
     os << record::csa::show(pv[0][i]);
   }
@@ -1754,7 +1754,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	}
 	if (OslConfig::usiMode() && !this->root_ignore_moves)
 	  UsiReporter::showPV(this->root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
-			      best_value*100/EvalT::captureValue(newPtypeO(alt(P),PAWN)), 
+			      static_cast<int>(best_value*200.0/EvalT::captureValue(newPtypeO(alt(P),PAWN))), 
 			      m.getMove(), &*this->pv[0].begin(), &*this->pv[0].end());
 	if (eval::betterThan(P, result, window.beta(P))) {
 	  assert(! this->isWinValue(alt(P), result));
