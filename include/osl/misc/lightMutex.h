@@ -13,6 +13,7 @@ namespace osl
       volatile int lock;
     public:
       class scoped_lock;
+      class unlockable_lock;
       LightMutex() :lock(0) {}
       bool tryLock(){
 	int dummy;
@@ -48,6 +49,29 @@ namespace osl
 	}
       }
       ~scoped_lock(){
+	m.unLock();
+      }
+    };
+    class LightMutex::unlockable_lock : boost::noncopyable {
+      LightMutex& m;
+      bool locked;
+    public:
+      unlockable_lock(LightMutex& m) :m(m), locked(true) {
+	while(!m.tryLock()){
+	  for(int i=0;i<2;i++){
+	    if(!m.waitLock(100)) break;
+	    if(m.tryLock()) return;
+	  }
+	  boost::thread::yield();
+	}
+      }
+      ~unlockable_lock(){
+	if (locked) 
+	  m.unLock();
+      }
+      void unlock()
+      {
+	locked = false;
 	m.unLock();
       }
     };

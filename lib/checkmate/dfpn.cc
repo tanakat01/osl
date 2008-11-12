@@ -86,6 +86,7 @@ namespace osl
 	  return 0;
 	return &p->second;
       }
+      void clear() { table.clear(); }
     };
 
     int attackProofCost(Player attacker, const NumEffectState& state, Move move)
@@ -314,7 +315,7 @@ struct osl::checkmate::Dfpn::Tree
     next.white_stand = node.nextWhiteStand(P, move);
     next.path = node.path;
     const HashKey next_hash = node.hash_key.newHashWithMove(move);
-    if (next.hash_key != next_hash || next.moves.size() <= 1 /* clear oracle move */) {
+    if (1 || next.hash_key != next_hash || next.moves.size() <= 1 /* clear oracle move */) {
       next.clear();
       next.hash_key = next_hash;
     }
@@ -325,6 +326,12 @@ struct osl::checkmate::Dfpn::Tree
 
 struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord> 
 {
+#ifdef OSL_SMP
+  mutable Mutex mutex;
+#endif
+  List() {}
+  List(const List& src) : slist<DfpnRecord>(src) {}
+
   typedef slist<DfpnRecord> list_t;
   template <Player Attack>
   const DfpnRecord probe(const HashKey& key, PieceStand white_stand) const;
@@ -414,20 +421,20 @@ List::findProofOracle(const HashKey& key, PieceStand white_stand) const
 
 struct osl::checkmate::DfpnTable::Table : public hash_map<SignatureKey, List> 
 {
-  size_t total_size;
   Player attack;
-  explicit Table(Player a=BLACK) : total_size(0), attack(a) {}
-  size_t totalSize() { return total_size; }
+  explicit Table(Player a=BLACK) : attack(a) {}
 };
 
 osl::checkmate::
 DfpnTable::DfpnTable(Player attack) 
-  : table(new Table(attack))
+  : table(new Table[DIVSIZE]), total_size(0)
 {
+  setAttack(attack);
 }
+
 osl::checkmate::
 DfpnTable::DfpnTable() 
-  : table(new Table())
+  : table(new Table[DIVSIZE]), total_size(0)
 {
 }
 osl::checkmate::
@@ -435,51 +442,92 @@ DfpnTable::~DfpnTable()
 {
 }
 void osl::checkmate::
+DfpnTable::showStats() const
+{
+  if (size()) {
+    std::cerr << "total " << total_size << "\n";
+    for (int i=0; i<DIVSIZE; ++i)
+      std::cerr << "DfpnTable " << i << " " << table[i].size() << "\n";
+  }
+}
+
+void osl::checkmate::
 DfpnTable::setAttack(Player a) 
 {
   assert(size() == 0);
-  table->attack = a;
+  for (int i=0; i<DIVSIZE; ++i)
+    table[i].attack = a;
 }
 
 template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
-  assert(table->attack == Attack);
-  Table::const_iterator p = table->find(key.getSignatureKey());
-  if (p == table->end()) 
+  int i=keyToIndex(key);
+#ifdef OSL_SMP
+  Mutex::unlockable_lock lk(mutex[i]);
+#endif
+  assert(table[i].attack == Attack);
+  Table::const_iterator p = table[i].find(key.getSignatureKey());
+  if (p == table[i].end()) 
     return DfpnRecord(key.blackStand(), white_stand);
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk2(p->second.mutex);
+  lk.unlock();
+#endif
   return p->second.probe<Attack>(key, white_stand);
 }
 template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand) const
 {
-  assert(table->attack == Attack);
-  Table::const_iterator p = table->find(key.getSignatureKey());
-  if (p == table->end()) 
+  int i=keyToIndex(key);
+#ifdef OSL_SMP
+  Mutex::unlockable_lock lk(mutex[i]);
+#endif
+  assert(table[i].attack == Attack);
+  Table::const_iterator p = table[i].find(key.getSignatureKey());
+  if (p == table[i].end()) 
     return DfpnRecord(key.blackStand(), white_stand);
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk2(p->second.mutex);
+  lk.unlock();
+#endif
   return p->second.findProofOracle<Attack>(key, white_stand);
 }
 
 void osl::checkmate::
 DfpnTable::store(const HashKey& key, const DfpnRecord& value)
 {
+  int i=keyToIndex(key);
+#ifdef OSL_SMP
+  Mutex::unlockable_lock lk(mutex[i]);
+#endif
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
-  List& l = (*table)[key.getSignatureKey()];
-  table->total_size += l.store(value);
+  List& l = table[i][key.getSignatureKey()];
+#ifdef OSL_SMP
+  Mutex::scoped_lock lk2(l.mutex);
+  lk.unlock();
+#endif
+  total_size += l.store(value);
 }
 void osl::checkmate::
 DfpnTable::clear()
 {
-  table->clear();
+  total_size = 0;
+  for (int i=0; i<DIVSIZE; ++i) {
+#ifdef OSL_SMP
+    Mutex::scoped_lock lk(mutex[i]);
+#endif
+    table[i].clear();
+  }
 }
 
 size_t osl::checkmate::
 DfpnTable::size() const
 {
-  return table->totalSize();
+  return total_size;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -535,6 +583,8 @@ Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
   assert(table);
   if (! table)
     return ProofDisproof();
+  path_table->clear();
+  
   tree->state = state;
   node_count = tree->depth = 0;
   node_count_limit = limit;
@@ -574,6 +624,7 @@ Dfpn::hasEscapeMove(NumEffectState& state,
     return ProofDisproof::NoCheckmate();
   if (! table)
     return ProofDisproof();
+  path_table->clear();
   tree->state = state;
   node_count = tree->depth = 0;
   node_count_limit = limit;
