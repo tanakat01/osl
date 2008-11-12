@@ -683,6 +683,8 @@ Dfpn::attack()
   assert(record.stands[WHITE] == node.white_stand);
   if (record.proof_disproof.isFinal())
     return;
+  if (tree->depth == 0 && node_count_limit <= 50 && record.node_count >= node_count_limit)
+    return;
   // move generation
   if (node.moves.empty())
   {
@@ -754,7 +756,7 @@ Dfpn::attack()
 #endif
   // main loop
   for (int loop=0; true; ++loop) {
-    size_t min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX;
+    unsigned int min_proof=ProofDisproof::PROOF_MAX, min_proof2=ProofDisproof::PROOF_MAX;
     size_t sum_disproof = 0, max_disproof = 0, next_i=node.children.size();
     size_t max_drop_disproof_rook = 0, max_drop_disproof_bishop = 0, max_drop_disproof_lance = 0;
     int max_children_depth = 0, upward_count = 0;
@@ -825,7 +827,8 @@ Dfpn::attack()
     }
     if (min_proof >= node.threshold.proof()
 	|| sum_disproof >= node.threshold.disproof()
-	|| next_i >= node.children.size()) {
+	|| next_i >= node.children.size()
+	|| node_count + min_proof >= node_count_limit) {
       record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
       if (record.proof_disproof.isLoopDetection()) 
 	node.setLoopDetecion();
@@ -857,7 +860,9 @@ Dfpn::attack()
       table->store(node.hash_key, record);
       return;
     }      
-    if (node_count >= node_count_limit) {
+    min_proof = std::min(min_proof2, node.children[next_i].proof());
+    if (min_proof < ProofDisproof::PROOF_LIMIT
+	&& node_count + min_proof >= node_count_limit) {
       record.proof_disproof = ProofDisproof(min_proof, sum_disproof);
       record.node_count += node_count - node_count_org;
       table->store(node.hash_key, record);
@@ -937,13 +942,13 @@ Dfpn::defense()
   }
   assert(node.children.size() == node.moves.size());
 #ifdef DISPROOF_AVERAGE
-  const size_t disproof_average = frontier_count ? sum_frontier_disproof/frontier_count : 
+  const size_t disproof_average = frontier_count ? sum_frontier_disproof/frontier_count : 1;
 #else
   const size_t disproof_average = 1;
 #endif
   // main loop
   for (int loop=0; true; ++loop) {
-    size_t min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX;
+    unsigned int min_disproof=ProofDisproof::DISPROOF_MAX, min_disproof2=ProofDisproof::DISPROOF_MAX;
     size_t sum_proof = 0, max_proof = 0, max_drop_proof = 0, next_i=node.children.size();
     int max_children_depth = 0, upward_count = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
@@ -996,7 +1001,8 @@ Dfpn::defense()
     }
     if (min_disproof >= node.threshold.disproof()
 	|| sum_proof >= node.threshold.proof()
-	|| next_i >= node.children.size()) {
+	|| next_i >= node.children.size()
+	|| node_count + sum_proof >= node_count_limit) {
       record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
       if (record.proof_disproof.isLoopDetection())
 	node.setLoopDetecion();
