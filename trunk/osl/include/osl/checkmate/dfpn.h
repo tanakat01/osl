@@ -6,19 +6,25 @@
 #include "osl/state/numEffectState.h"
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
+#include <boost/scoped_array.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
+#ifdef OSL_SMP
+#  include "osl/misc/lightMutex.h"
+#endif
 
 namespace osl
 {
   namespace checkmate
   {
     class DfpnRecord;
-    struct DfpnTable
+    class DfpnTable
     {
       struct Table;
       struct List;
-      boost::scoped_ptr<Table> table;
+      boost::scoped_array<Table> table;
+      size_t total_size;
+    public:
       DfpnTable(Player attack);
       DfpnTable();
       ~DfpnTable();
@@ -27,9 +33,25 @@ namespace osl
       template <Player Attack>
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white) const;
       size_t size() const;
+      void showStats() const;
+
       void setAttack(Player);
       void store(const HashKey& key, const DfpnRecord& value);
       void clear();
+      size_t totalSize() { return total_size; }
+    private:
+#ifdef OSL_SMP
+      static const int DIVSIZE=64;
+      typedef osl::misc::LightMutex Mutex;
+      mutable CArray<Mutex,DIVSIZE> mutex;
+#else
+      static const unsigned int DIVSIZE=1;
+#endif
+      static int keyToIndex(const HashKey& key)
+      {
+	unsigned long val=key.getSignature();
+	return (val>>24)%DIVSIZE;
+      }
     };
     struct DfpnPathTable;
     class Dfpn : boost::noncopyable

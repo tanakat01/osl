@@ -3,6 +3,8 @@
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
 #include "osl/repetitionCounter.h"
+#include <iostream>
+#define SHARE_TABLE
 
 struct osl::checkmate::DualDfpn::Shared
 {
@@ -14,11 +16,24 @@ struct osl::checkmate::DualDfpn::Shared
     table[BLACK].setAttack(BLACK);
     table[WHITE].setAttack(WHITE);
   }
+  ~Shared()
+  {
+    showStats();
+  }
+  void showStats()
+  {
+#ifdef DFPN_DEBUG
+    std::cerr << "shared " << main_node_count << "\n";
+    table[0].showStats();
+    table[1].showStats();
+#endif
+  }
 };
 
 struct osl::checkmate::DualDfpn::Local
 {
   CArray<Dfpn,2> dfpn;
+  CArray<DfpnTable,2> table;
   size_t local_node_count;
   Local() : local_node_count(0)
   {
@@ -31,16 +46,26 @@ osl::checkmate::
 DualDfpn::DualDfpn(size_t limit)
   : shared(new Shared), local(new Local)
 {
+#ifdef SHARE_TABLE
   local->dfpn[BLACK].setTable(&(shared->table[BLACK]));
   local->dfpn[WHITE].setTable(&(shared->table[WHITE]));
+#else
+  local->dfpn[BLACK].setTable(&(local->table[BLACK]));
+  local->dfpn[WHITE].setTable(&(local->table[WHITE]));
+#endif
 }
 
 osl::checkmate::
 DualDfpn::DualDfpn(const DualDfpn& src)
   : shared(src.shared), local(new Local)
 {
+#ifdef SHARE_TABLE
   local->dfpn[BLACK].setTable(&(shared->table[BLACK]));
   local->dfpn[WHITE].setTable(&(shared->table[WHITE]));
+#else
+  local->dfpn[BLACK].setTable(&(local->table[BLACK]));
+  local->dfpn[WHITE].setTable(&(local->table[WHITE]));
+#endif
 }
 
 osl::checkmate::
@@ -141,7 +166,8 @@ DualDfpn::distance(Player attack, const HashKey& key) const
 size_t osl::checkmate::
 DualDfpn::mainNodeCount() const
 {
-  return shared->main_node_count;
+  // return shared->main_node_count;
+  return shared->table[BLACK].totalSize() + shared->table[WHITE].totalSize();
 }
 
 size_t osl::checkmate::
