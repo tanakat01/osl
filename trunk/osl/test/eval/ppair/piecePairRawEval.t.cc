@@ -38,7 +38,7 @@ void PiecePairRawEvalTest::testLoad()
 
 void PiecePairRawEvalTest::testEval()
 {
-  PawnMaskState state(HIRATE);
+  NumEffectState state((SimpleState(HIRATE)));
   const int start_value = PiecePairRawEval(state).value();
   int value1, value12, value2;
   const Move m1 = Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
@@ -87,7 +87,7 @@ void PiecePairRawEvalTest::testEval()
     CPPUNIT_ASSERT(value3 < value2);
   }
 #if 0
-  PawnMaskState state=CsaString(
+  NumEffectState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

@@ -2,6 +2,7 @@
  */
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/checkmate/fixedDepthSearcher.tcc"
+#include "osl/state/numEffectState.tcc"
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::FixedDepthSearcher::

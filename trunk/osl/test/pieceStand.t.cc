@@ -1,6 +1,6 @@
 #include "osl/pieceStand.h"
 #include "osl/ptypeTable.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/random.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
@@ -280,7 +280,7 @@ void PieceStandTest::testNextPrev()
     const Record record=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=record.getMoves();
 
-    PawnMaskState state(record.getInitialState());
+    SimpleState state(record.getInitialState());
     PieceStand black(BLACK, state);
     PieceStand white(WHITE, state);
     

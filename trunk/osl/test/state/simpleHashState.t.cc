@@ -8,7 +8,7 @@
 #include "osl/apply_move/doUndoMoveLock.h"
 // SimpleHashState の DoUndoMoveLock 関係はinstantiate されていないので
 #include "osl/apply_move/doUndoMoveLock.tcc"
-#include "osl/state/pawnMaskState.tcc"
+#include "osl/state/simpleState.tcc"
 #include "osl/oslConfig.h"
 #include "osl/stl/hash_map.h"
 
@@ -203,7 +203,7 @@ void SimpleHashStateTest::testDoUndoMove(){
 
     CsaFile file(OslConfig::testCsaFile(fileName));
     Record rec=file.getRecord();
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     SimpleHashState hState(state);
 
     vector<osl::Move> moves=rec.getMoves();

@@ -2,7 +2,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/state/simpleState.tcc"
 #include "osl/oslConfig.h"
 
@@ -22,7 +22,7 @@ class pawnMaskStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testPieceConsistent );
   CPPUNIT_TEST_SUITE_END();
  private:
-  osl::PawnMaskState state;
+  osl::SimpleState state;
  public:
   void setUp();
   void testShow();
@@ -39,7 +39,7 @@ using namespace osl;
 extern bool isShortTest;
 
 void pawnMaskStateTest::setUp(){
-  state=PawnMaskState(CsaString(
+  state=SimpleState(CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -60,7 +60,7 @@ void pawnMaskStateTest::testShow(){
   if (! isShortTest)
   {
     std::cout << state;
-    PawnMaskState state1(HIRATE);
+    SimpleState state1(HIRATE);
     std::cout << state1;
   }
 }
@@ -101,7 +101,7 @@ void pawnMaskStateTest::testIsValid(){
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,9),Position(8,8),KING,PTYPE_EMPTY,false,BLACK),false)==false);
 #endif
 
-  const PawnMaskState s2(CsaString(
+  const SimpleState s2(CsaString(
 "P1-KY *  *  *  *  *  * -KE-KY\n"
 "P2 *  *  *  *  *  * -KI * -OU\n"
 "P3-FU *  *  *  *  * -GI-GI * \n"
@@ -139,7 +139,7 @@ struct CheckOnBoard{
 
 const Move b5364uma = Move(Position(5,3),Position(6,4),PBISHOP,PAWN,false,BLACK);
 void pawnMaskStateTest::testDoUndoMove(){
-  CheckOnBoard<PawnMaskState> checkOnBoard(state);
+  CheckOnBoard<SimpleState> checkOnBoard(state);
   ApplyMoveOfTurn::doUndoMove(state, b5364uma, checkOnBoard);
   CPPUNIT_ASSERT(state.isConsistent());
   CPPUNIT_ASSERT_EQUAL(25, checkOnBoard.ret);
@@ -163,17 +163,17 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
 
     fileName = OslConfig::testCsaFile(fileName);
     Record rec=CsaFile(fileName).getRecord();
-    PawnMaskState state(rec.getInitialState());
+    SimpleState state(rec.getInitialState());
     vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
     if (moves.begin()->player()==BLACK){
-      RecursiveDoUndoMove<BLACK,PawnMaskState>
+      RecursiveDoUndoMove<BLACK,SimpleState>
 	func(state, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<BLACK>::doUndoMove(state, *moves.begin(), func);
     }
     else{
-      RecursiveDoUndoMove<WHITE,PawnMaskState>
+      RecursiveDoUndoMove<WHITE,SimpleState>
 	func(state, &*moves.begin(), &*moves.end(), &depth);
       ApplyMove<WHITE>::doUndoMove(state, *moves.begin(), func);
     }
@@ -182,7 +182,7 @@ void pawnMaskStateTest::testDoUndoMoveFiles(){
 }
 
 
-void pieceNumConsistentBeforeCapture(PawnMaskState& state)
+void pieceNumConsistentBeforeCapture(SimpleState& state)
 {
   CPPUNIT_ASSERT(state.isConsistent());
   for (int i=0; i<Piece::SIZE; ++i)
@@ -200,9 +200,9 @@ void pieceNumConsistentBeforeCapture(PawnMaskState& state)
 void pawnMaskStateTest::testPieceConsistent()
 {
 #if 0
-  PawnMaskState s(HIRATE); // これでもよい?
+  SimpleState s(HIRATE); // これでもよい?
 #endif
-  PawnMaskState s(CsaString(
+  SimpleState s(CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -239,7 +239,7 @@ void pawnMaskStateTest::testPieceConsistent()
 
 void pawnMaskStateTest::testCaptureBug()
 {
-  PawnMaskState s(CsaString(
+  SimpleState s(CsaString(
     "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"

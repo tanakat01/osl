@@ -3,7 +3,7 @@
 #ifndef _SIMPLEHASHSTATE_H
 #define _SIMPLEHASHSTATE_H
 
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/simpleState.h"
 #include "osl/hash/hashState.h"
 #include "osl/hash/hashState.tcc"
 
@@ -11,7 +11,7 @@ namespace osl
 {
 namespace state
 {
-  typedef hash::HashState<PawnMaskState> SimpleHashState;
+  typedef hash::HashState<SimpleState> SimpleHashState;
 } // namespace state
   using state::SimpleHashState;
 } // namespace osl

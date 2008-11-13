@@ -1,6 +1,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaIOError.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/simpleState.h"
 #include "osl/apply_move/applyMove.h"
 #include <iostream>
 #include <fstream>
@@ -25,7 +25,7 @@ namespace osl
 	SearchInfo info;
 	is >> info.value;
 
-	PawnMaskState state(initial);
+	SimpleState state(initial);
 	std::string s;
 	while (is >> s)
 	{
@@ -193,6 +193,8 @@ InputStream::load(Record* rec)
       line.erase(line.size()-1);
     csaParseLine(rv, line);
   }
+  state.initPawnMask();
+  assert(state.isConsistent());
 }
 
 osl::record::csa::

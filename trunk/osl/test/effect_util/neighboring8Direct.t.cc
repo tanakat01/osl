@@ -2,7 +2,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>

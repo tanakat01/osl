@@ -68,7 +68,7 @@ void EndgameAttackDeffenseTest::testMax()
     const Record record=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=record.getMoves();
 
-    PawnMaskState state(record.getInitialState());
+    NumEffectState state(record.getInitialState());
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
