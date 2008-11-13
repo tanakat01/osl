@@ -45,7 +45,7 @@ namespace osl
       typedef osl::misc::LightMutex Mutex;
       mutable CArray<Mutex,DIVSIZE> mutex;
 #else
-      static const unsigned int DIVSIZE=1;
+      static const int DIVSIZE=1;
 #endif
       static int keyToIndex(const HashKey& key)
       {
