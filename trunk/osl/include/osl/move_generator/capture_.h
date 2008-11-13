@@ -3,9 +3,7 @@
 #ifndef _GENERATECAPTUREMOVES_H
 #define _GENERATECAPTUREMOVES_H
 
-#include "osl/position.h"
-#include "osl/player.h"
-#include "osl/piece.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
 // CaptureMoves<NumEffectState, StoreMoveAction> 以外の組み合わせで使うときは
 // generateCaptureMoves.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
@@ -25,15 +23,15 @@ namespace osl
       /**
        * @param target 取る駒の位置 (can be empty)
        */
-      template<class State,class Action>
-      static void generate(const State& state,Position target,
+      template<class Action>
+      static void generate(const NumEffectState& state,Position target,
 			   Action& action);
       /**
        * @param target 取る駒の位置 (can be empty)
        * @param piece  この駒以外で取る
        */
-      template<class State,class Action>
-      static void escapeByCapture(const State& state,Position target,
+      template<class Action>
+      static void escapeByCapture(const NumEffectState& state,Position target,
 				  Piece piece,Action& action);
     };
 
@@ -43,8 +41,8 @@ namespace osl
      */
     struct GenerateCapture
     {
-      template<class State,class Action>
-      static void generate(Player p, const State& state,Position target,
+      template<class Action>
+      static void generate(Player p, const NumEffectState& state,Position target,
 			   Action& action)
       {
 	if (p == BLACK)
@@ -52,8 +50,8 @@ namespace osl
 	else
 	  Capture<WHITE>::generate(state,target,action);
       }
-      template<class State,class Action>
-      static void escapeByCapture(Player p, const State& state,Position target,
+      template<class Action>
+      static void escapeByCapture(Player p, const NumEffectState& state,Position target,
 				  Piece piece,Action& action)
       {
 	if (p == BLACK)

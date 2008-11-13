@@ -22,8 +22,8 @@ namespace osl
     // escape
     template void GenerateCapture::escapeByCapture
     (Player,const NumEffectState&, Position, Piece, Store&);
-    typedef NotKingOpenFilter<BLACK,NumEffectState,Store> not_open_black_t;
-    typedef NotKingOpenFilter<WHITE,NumEffectState,Store> not_open_white_t;
+    typedef NotKingOpenFilter<BLACK,Store> not_open_black_t;
+    typedef NotKingOpenFilter<WHITE,Store> not_open_white_t;
     template void Capture<BLACK>::escapeByCapture
     (const NumEffectState&, Position, Piece, not_open_black_t&);
     template void Capture<WHITE>::escapeByCapture
@@ -31,11 +31,11 @@ namespace osl
 
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
     template void Capture<BLACK>::
-    escapeByCapture<NumEffectState, Store>(NumEffectState const&, Position, Piece, Store&);
+    escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
     template void Capture<WHITE>::
-    escapeByCapture<NumEffectState, Store>(NumEffectState const&, Position, Piece, Store&);
-    template void osl::move_generator::Capture<(osl::Player)0>::generate<osl::NumSimpleEffect<osl::PawnMaskState>, osl::move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
-    template void osl::move_generator::Capture<(osl::Player)-1>::generate<osl::NumSimpleEffect<osl::PawnMaskState>, osl::move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
+    escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
+    template void osl::move_generator::Capture<(osl::Player)0>::generate<move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
+    template void osl::move_generator::Capture<(osl::Player)-1>::generate<move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
 #endif
   } // namespace move_generator
 } // namespace osl

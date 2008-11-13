@@ -4,16 +4,12 @@
 #define _MOVE_CLASSIFIER_KING_OPEN_MOVE_H
 
 #include "osl/move_classifier/classifierTraits.h"
-#include "osl/position.h"
+#include "osl/state/numEffectState.h"
 #include "osl/player.h"
 #include "osl/ptype.h"
 
 namespace osl
 {
-  namespace state
-  {
-    class SimpleState;
-  }
   namespace move_classifier
   {
     /**
@@ -26,17 +22,17 @@ namespace osl
     template <Player P>
     struct KingOpenMove
     {
-      static bool isMember(const state::SimpleState& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to);
       /**
        * @param exceptFor ここからの利きは除外
        */
-      static bool isMember(const state::SimpleState& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to,
 			   Position exceptFor);
     private:
       template <bool hasException>
-      static bool isMember(const state::SimpleState& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to,
 			   Position exceptFor);
     };

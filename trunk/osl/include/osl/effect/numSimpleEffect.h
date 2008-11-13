@@ -763,6 +763,89 @@ namespace osl
       template <bool show_error>
       bool isAlmostValidMove(Move move) const;
       bool isAlmostValidMove(Move move,bool show_error=true) const;
+
+    private:
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Position, Action&, Int2Type<false>) const {}
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
+	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	action.template doAction<P>(this->getPieceAt(piecePosition),piecePosition+offset);
+      }
+
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceDir(Position piecePosition,Action & action) const {
+	forEachEffectOfPieceDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      }
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Position, Action&, Int2Type<false>) const {}
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<true>) const {
+	Piece piece=this->getPieceAt(piecePosition);
+	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	assert(offset.intValue() != 35);
+	Position pos=piecePosition+offset;
+	for (;this->getPieceAt(pos).isEmpty();pos+=offset)
+	  action.template doAction<P>(piece,pos);
+	action.template doAction<P>(piece,pos);
+      }
+
+      template<Player P,Ptype Type,class Action,Direction Dir>
+      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action) const {
+	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
+      }
+    public:
+      /**
+       * piecePositionにある駒によって利きを受けるすべてのposition
+       * (空白含む)について
+       * actionを実行する
+       *
+       * SimpleState より移植: ImmediateAddSupportがなければ消せる
+       */
+      template<Player P,Ptype Type,class Action>
+      void forEachEffectOfPiece(Position piecePosition,Action & action) const;
+      template<class Action>
+      void forEachEffectOfPiece(Piece piece,Action & action) const;
+
+      /**
+       * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
+       * を stateをupdateしないで確かめる.
+       * targetPositionは空白でも良い
+       * 盤上の駒を動かす事を検討しているときはに，
+       * 自分自身の陰に入って利かないと見なされることがある
+       */
+      bool hasEffectFromTo(PtypeO ptypeo,Position attacker,
+			   Position target) const
+      {
+	Offset32 offset32=Offset32(target,attacker);
+	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
+	if (! effect.hasEffect()) 
+	  return false;
+	if (effect.hasUnblockableEffect())
+	  return true;
+	assert(Board_Table.getShortOffset(offset32) == effect.offset());
+	return this->isEmptyBetween(attacker,target,effect.offset());
+      }
+      /**
+       * @param P(template) - 攻撃側
+       * @param pos - 対象のマス
+       * @param action - 実行するもの
+       */
+      template<Player P,class Action,bool checkDone,class PositionCheck>
+      void forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positionCheck) const;
+      /**
+       * 
+       */
+      template<Player P>
+      bool hasEffectByWithRemove(Position target,Position removed) const;
+    
+      bool hasEffectByWithRemove(Player player, Position target,Position removed) const{
+	if (player==BLACK)
+	  return hasEffectByWithRemove<BLACK>(target,removed);
+	else
+	  return hasEffectByWithRemove<WHITE>(target,removed);
+      }
+
     };
 
     template<class State>
@@ -1146,6 +1229,71 @@ namespace osl
   } // namespace apply_move
 
 } // namespace osl
+
+template <class State>
+template <class Action>
+void osl::NumSimpleEffect<State>::
+forEachEffectOfPiece(Piece piece,Action & action) const 
+{
+  Position piecePosition = piece.position();
+  switch (piece.ptypeO()) {
+  case NEW_PTYPEO(WHITE,PAWN): forEachEffectOfPiece<WHITE,PAWN,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,LANCE): forEachEffectOfPiece<WHITE,LANCE,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,KNIGHT): forEachEffectOfPiece<WHITE,KNIGHT,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,SILVER): forEachEffectOfPiece<WHITE,SILVER,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PPAWN): forEachEffectOfPiece<WHITE,PPAWN,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PLANCE): forEachEffectOfPiece<WHITE,PLANCE,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PKNIGHT): forEachEffectOfPiece<WHITE,PKNIGHT,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PSILVER): forEachEffectOfPiece<WHITE,PSILVER,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,GOLD): forEachEffectOfPiece<WHITE,GOLD,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,BISHOP): forEachEffectOfPiece<WHITE,BISHOP,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PBISHOP): forEachEffectOfPiece<WHITE,PBISHOP,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,ROOK): forEachEffectOfPiece<WHITE,ROOK,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,PROOK): forEachEffectOfPiece<WHITE,PROOK,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(WHITE,KING): forEachEffectOfPiece<WHITE,KING,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PAWN): forEachEffectOfPiece<BLACK,PAWN,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,LANCE): forEachEffectOfPiece<BLACK,LANCE,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,KNIGHT): forEachEffectOfPiece<BLACK,KNIGHT,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,SILVER): forEachEffectOfPiece<BLACK,SILVER,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PPAWN): forEachEffectOfPiece<BLACK,PPAWN,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PLANCE): forEachEffectOfPiece<BLACK,PLANCE,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PKNIGHT): forEachEffectOfPiece<BLACK,PKNIGHT,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PSILVER): forEachEffectOfPiece<BLACK,PSILVER,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,GOLD): forEachEffectOfPiece<BLACK,GOLD,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,BISHOP): forEachEffectOfPiece<BLACK,BISHOP,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PBISHOP): forEachEffectOfPiece<BLACK,PBISHOP,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,ROOK): forEachEffectOfPiece<BLACK,ROOK,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,PROOK): forEachEffectOfPiece<BLACK,PROOK,Action>(piecePosition,action); break;
+  case NEW_PTYPEO(BLACK,KING): forEachEffectOfPiece<BLACK,KING,Action>(piecePosition,action); break;
+  default: assert(0);
+  }
+}
+
+template<class State>
+template <osl::Player P, osl::Ptype Type, class Action>
+void osl::NumSimpleEffect<State>::
+forEachEffectOfPiece(Position piecePosition,Action & action) const 
+{
+  forEachEffectOfPieceDir<P,Type,Action,UL>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,U>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,UR>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,L>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,R>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,DL>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,D>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,DR>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,UUL>(piecePosition,action);
+  forEachEffectOfPieceDir<P,Type,Action,UUR>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UL>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_U>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_UR>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_L>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_R>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DL>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_D>(piecePosition,action);
+  forEachEffectOfPieceLongDir<P,Type,Action,LONG_DR>(piecePosition,action);
+}
+
 #endif // _NUM_SIMPLE_EFFECT_H
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -10,7 +10,7 @@ namespace osl
     struct KingWalk
     {
       template <class Action>
-      static void generate(const SimpleState& state, Action& action)
+      static void generate(const NumEffectState& state, Action& action)
       {
 	PieceOnBoardType<P, KING>::template
  	  generate<Action>(state, state.getKingPiece<P>(), action);

@@ -4,7 +4,7 @@
 #include "osl/move_action/concept.h"
 #include "osl/misc/loki.h"
 #include "osl/container/bitXmask.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
 
 namespace osl
@@ -25,7 +25,7 @@ namespace osl
       {
 	BOOST_STATIC_ASSERT(DirectionTraits<Dir>::isLong);
 	template <class Action>
-	static void generate(const SimpleState& state,
+	static void generate(const NumEffectState& state,
 			     Position pos, Action& action);
       };
     
@@ -37,7 +37,7 @@ namespace osl
       {
 	BOOST_STATIC_ASSERT(! DirectionTraits<Dir>::isLong);
 	template <class Action>
-	static void generate(const SimpleState& state,
+	static void generate(const NumEffectState& state,
 			     Position pos, Action& action)
 	{
 	  // BOOST_FUNCTION_REQUIRE(Action,osl::move_action,Concept);
@@ -72,21 +72,21 @@ namespace osl
       {
 	// BOOST_STATIC_ASSERT((PtypeTraits<MoveT>::moveMask & DirectionTraits<Dir>::mask));
 	template <class Action>
-	static void generate(const SimpleState& state,
+	static void generate(const NumEffectState& state,
 			     Position pos, Action& action,Int2Type<true>)
 	{
 	  PieceOnBoardLong<P,T,CanP,Dir>::generate(state,pos,action);
 	}
 
 	template <class Action>
-	static void generate(const SimpleState& state,
+	static void generate(const NumEffectState& state,
 			     Position pos, Action& action,Int2Type<false>)
 	{
 	  PieceOnBoardShort<P,T,CanP,Dir>::generate(state,pos,action);
 	}
 
 	template <class Action>
-	static void generate(const SimpleState& state,
+	static void generate(const NumEffectState& state,
 			     Position pos, Action& action)
 	{
 	  generate(state,pos,action,
@@ -100,7 +100,7 @@ namespace osl
     {
     private:
       template <class Action>
-      static void generate(const SimpleState& state,
+      static void generate(const NumEffectState& state,
 			   Position pos, Action& action,Int2Type<true>)
       {
 	bits::PieceOnBoardDirUnsafe<P,T,NoPromoteType,Dir>::
@@ -108,14 +108,14 @@ namespace osl
       }
 
       template <class Action>
-      static void generate(const SimpleState& state,Position pos, Action& action,Int2Type<false>)
+      static void generate(const NumEffectState& state,Position pos, Action& action,Int2Type<false>)
       {
 	bits::PieceOnBoardDirUnsafe<P,T,CanP,Dir>::
 	  generate(state,pos,action);
       }
 
       template <class Action>
-      static void generateIfValid(const SimpleState& state,
+      static void generateIfValid(const NumEffectState& state,
 				  Position pos, Action& action, Int2Type<true>)
       {
 	generate(state,pos,action,
@@ -123,13 +123,13 @@ namespace osl
 			   && !DirectionTraits<Dir>::canPromoteTo)>());
       }
       template <class Action>
-      static void generateIfValid(const SimpleState&,
+      static void generateIfValid(const NumEffectState&,
 				  Position, Action&, Int2Type<false>)
       {
       }
     public:
       template <class Action>
-      static void generate(const SimpleState& state,
+      static void generate(const NumEffectState& state,
 			   Position pos, Action& action)
       {
 	generateIfValid(state,pos,action,
@@ -145,7 +145,7 @@ namespace osl
     struct PieceOnBoardTypePromotion
     {
       template <class Action>
-      static void generate(const SimpleState& state,
+      static void generate(const NumEffectState& state,
 			   Position pos, Action& action);
     };
 
@@ -158,7 +158,7 @@ namespace osl
     {
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       template <class Action>
-      static void generate(const SimpleState& state,Piece p, Action& action,
+      static void generate(const NumEffectState& state,Piece p, Action& action,
 			   Int2Type<true>)
       {
 	const Position pos=p.position();
@@ -178,7 +178,7 @@ namespace osl
 	}
       }
       template <class Action>
-      static void generate(const SimpleState& state,Piece p, Action& action,
+      static void generate(const NumEffectState& state,Piece p, Action& action,
 			   Int2Type<false>)
       {
 	const Position pos=p.position();
@@ -187,7 +187,7 @@ namespace osl
       }
 
       template <class Action>
-      static void generate(const SimpleState& state,Piece p, Action& action)
+      static void generate(const NumEffectState& state,Piece p, Action& action)
       {
 	generate(state,p,action,Int2Type<PtypeTraits<T>::canPromote>());
       }
@@ -201,7 +201,7 @@ namespace osl
     {
       //BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       template <class Action>
-      static void generateMovesPawn(const SimpleState& state,Piece p, Action& action,BitXmask& pawnMask)
+      static void generateMovesPawn(const NumEffectState& state,Piece p, Action& action,BitXmask& pawnMask)
       {
 	Position pos=p.position();
 	if (p.isPromotedNotKingGold())
@@ -225,13 +225,13 @@ namespace osl
        * Generate moves without stating the Ptype as template param.
        */
       template <class Action>
-      static void generate(const SimpleState& state,Piece p, Action& action);
+      static void generate(const NumEffectState& state,Piece p, Action& action);
 
     };
 
     struct GeneratePieceOnBoard
     {
-      static void generate(Player turn, const SimpleState& state, Piece target,
+      static void generate(Player turn, const NumEffectState& state, Piece target,
 			   container::MoveVector&);
     };
   } // namespace move_generator

@@ -54,7 +54,7 @@ extern bool isShortTest;
 
 typedef CheckmateSearcher<DominanceTable> Searcher;
 
-typedef AllMoves<NumEffectState,Store> DoAll;
+typedef AllMoves<Store> DoAll;
 
 void ImmediateCheckmateTest::testPawnDropFoul()
 {

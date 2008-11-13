@@ -9,14 +9,21 @@
 #endif
 #include "osl/state/numEffectState.h"
 
+void osl::GenerateEscapeKing::generate(const NumEffectState& state, MoveVector& out)
+{
+  typedef move_action::Store store_t;
+  store_t store(out);
+  const Piece king =state.getKingPiece(state.getTurn());
+  move_generator::GenerateEscapeOfTurn::generate(state, king, store);
+}
+
 namespace osl
 {
   // explicit template instantiation
-  template void GenerateEscapeKing::generate(const NumEffectState&, MoveVector&);
   namespace move_generator
   {
-    template struct Escape<BLACK,NumEffectState, move_action::Store>;
-    template struct Escape<WHITE,NumEffectState, move_action::Store>;
+    template struct Escape<BLACK, move_action::Store>;
+    template struct Escape<WHITE, move_action::Store>;
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

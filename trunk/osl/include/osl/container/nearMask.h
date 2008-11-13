@@ -1,9 +1,8 @@
 #ifndef _NEARMASKE_H
 #define _NEARMASKE_H
+#include "osl/state/numEffectState.h"
 #include "osl/misc/bitOp.h"
 #include "osl/ptypeTraits.h"
-#include "osl/direction.h"
-#include "osl/piece.h"
 #include <iosfwd>
 
 namespace osl
@@ -37,8 +36,8 @@ namespace osl
      * @return 下位16ビット(中の10ビット)は空白または敵駒の時に1,それ以外で0
      * 上位16ビット(中の10ビット) は空白の時に1, それ以外で0
      */
-    template<typename State,Player P,Direction Dir>
-    static const NearMask make(State const& state,Position target) {
+    template<Player P,Direction Dir>
+    static const NearMask make(NumEffectState const& state,Position target) {
       /** 攻撃する側のマス */
       Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
       Piece p=state.getPieceAt(pos);
@@ -49,24 +48,24 @@ namespace osl
       }
       return NearMask(0);
     }
-    template<typename State,Player P>
-    static const NearMask make(State const& state,Position target) {
+    template<Player P>
+    static const NearMask make(NumEffectState const& state,Position target) {
       NearMask nearMask;
       /**
        * 10近傍の駒の状態をチェック
        * NOTE: Stateがsignature effectの時には特殊化した高速バージョンを
        * 作成すべし
        */
-      nearMask=NearMask::make<State,P,U>(state,target);
-      nearMask|=NearMask::make<State,P,UL>(state,target);
-      nearMask|=NearMask::make<State,P,UR>(state,target);
-      nearMask|=NearMask::make<State,P,L>(state,target);
-      nearMask|=NearMask::make<State,P,R>(state,target);
-      nearMask|=NearMask::make<State,P,DL>(state,target);
-      nearMask|=NearMask::make<State,P,D>(state,target);
-      nearMask|=NearMask::make<State,P,DR>(state,target);
-      nearMask|=NearMask::make<State,P,UUL>(state,target);
-      nearMask|=NearMask::make<State,P,UUR>(state,target);
+      nearMask=NearMask::make<P,U>(state,target);
+      nearMask|=NearMask::make<P,UL>(state,target);
+      nearMask|=NearMask::make<P,UR>(state,target);
+      nearMask|=NearMask::make<P,L>(state,target);
+      nearMask|=NearMask::make<P,R>(state,target);
+      nearMask|=NearMask::make<P,DL>(state,target);
+      nearMask|=NearMask::make<P,D>(state,target);
+      nearMask|=NearMask::make<P,DR>(state,target);
+      nearMask|=NearMask::make<P,UUL>(state,target);
+      nearMask|=NearMask::make<P,UUR>(state,target);
       return nearMask;
     }
 

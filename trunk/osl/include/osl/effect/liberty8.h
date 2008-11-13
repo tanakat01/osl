@@ -18,14 +18,14 @@ namespace osl
      * Liberty8で使われるHelper.
      * Pは defense側
      */
-    template<typename Liberty,typename State,Player P,Ptype T>
+    template<typename Liberty,Player P,Ptype T>
     class AddMaskAction{
       Liberty & liberty;
-      State const& state;
+      NumEffectState const& state;
       const Position target;
       const NearMask nearMask;
     public:
-      AddMaskAction(Liberty& l,State const& s,Position t,NearMask n) 
+      AddMaskAction(Liberty& l,NumEffectState const& s,Position t,NearMask n) 
 	: liberty(l), state(s), target(t), nearMask(n)
       {
       }
@@ -112,29 +112,27 @@ namespace osl
        */
       NearMask mask;
     
-      template<typename State,Ptype T>
-      void addMaskPtype(State const& state,Position target,NearMask nearMask){
-	typedef AddMaskAction<Liberty8<P>,State,P,T> action_t;
+      template<Ptype T>
+      void addMaskPtype(NumEffectState const& state,Position target,NearMask nearMask){
+	typedef AddMaskAction<Liberty8<P>,P,T> action_t;
 	action_t action(*this,state,target,nearMask);
 	state.template
 	  forEachOnBoard<PlayerTraits<P>::opponent,T,action_t>(action);
       }
 
-      template<typename State,typename U>
-      void addMask(State const& state,Position target,NearMask nearMask,U);
+      template<typename U>
+      void addMask(NumEffectState const& state,Position target,NearMask nearMask,U);
 
-      template<typename State>
-      void addMask(State const&, Position, NearMask, ptl::NullPtype){}
+      void addMask(NumEffectState const&, Position, NearMask, ptl::NullPtype){}
 
-      template<typename State,Ptype T,typename Tail>
-      void addMask(State const& state,Position target,NearMask nearMask,ptl::PtypeList<T,Tail>){
-	addMaskPtype<State,T>(state,target,nearMask);
+      template<Ptype T,typename Tail>
+      void addMask(NumEffectState const& state,Position target,NearMask nearMask,ptl::PtypeList<T,Tail>){
+	addMaskPtype<T>(state,target,nearMask);
 	addMask(state,target,nearMask,Tail());
       }
 
     public:
-      template<typename State>
-      Liberty8(State const& state,Position target);
+      Liberty8(NumEffectState const& state,Position target);
       void andMask(NearMask m){
 	mask&=m;
       }
@@ -158,11 +156,9 @@ namespace osl
 } // namespace osl
 
 template<osl::Player P>
-template<typename State>
 osl::effect::
-Liberty8<P>::Liberty8(State const& state, Position target)
+Liberty8<P>::Liberty8(NumEffectState const& state, Position target)
 {
-  BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
   /**
    * targetには必ず P 側の駒があるべき
    */
@@ -171,7 +167,7 @@ Liberty8<P>::Liberty8(State const& state, Position target)
    * 10近傍の駒の有無を記録
    * 本当は8近傍で良いのだが
    */
-  NearMask nearMask=NearMask::make<State,P>(state,target);
+  NearMask nearMask=NearMask::make<P>(state,target);
   /**
    * 下位8ビットのみで良い
    * TODO: これの型は NearMask とは別であるべき?

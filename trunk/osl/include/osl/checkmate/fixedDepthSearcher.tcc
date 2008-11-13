@@ -218,9 +218,9 @@ generateBlockingWhenLiberty0(Piece defense_king, Position attack_from,
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  NotKingOpenFilter<Defense,NumEffectState,Store> safe_filter(*state,store);
+  NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
   
-  Escape<Defense,NumEffectState,Store>::
+  Escape<Defense,Store>::
     generateBlockingKing(*state, defense_king, attack_from,store,safe_filter);
 
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
@@ -287,17 +287,17 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
     using namespace move_generator;
     using namespace move_action;
     if (attacker_piece.isEmpty()) {
-      Escape<Defense,NumEffectState,Store>::template
+      Escape<Defense,Store>::template
 	generateEscape<KING>(*state,target_king,store);
       nonblock_moves = moves.size();
     }
     else {
       const Position attack_from=attacker_piece.position();
-      NotKingOpenFilter<Defense,NumEffectState,Store> safe_filter(*state,store);
-      Escape<Defense,NumEffectState,Store>::
+      NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
+      Escape<Defense,Store>::
 	generateCaptureKing(*state, target_king, attack_from, safe_filter);
       const int num_captures = moves.size();
-      Escape<Defense,NumEffectState,Store>::template
+      Escape<Defense,Store>::template
 	generateEscape<KING>(*state, target_king, store);
       nonblock_moves = moves.size();
       blockable_check =
@@ -377,8 +377,8 @@ start_examine:
     using namespace move_generator;
     using namespace move_action;
     const Position attack_from=attacker_piece.position();
-    NotKingOpenFilter<Defense,NumEffectState,Store> safe_filter(*state,store);
-    Escape<Defense,NumEffectState,Store>::
+    NotKingOpenFilter<Defense,Store> safe_filter(*state,store);
+    Escape<Defense,Store>::
       generateBlockingKing(*state, target_king, attack_from,store,safe_filter);
     if ((int)moves.size() > nonblock_moves)
       goto start_examine;

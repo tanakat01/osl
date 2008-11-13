@@ -14,7 +14,7 @@ namespace osl
     template<class Action,Ptype Type,PromoteType CanP,Direction Dir>
     // inline
     void Open<P>::
-    generateMoveNotDir3(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<true>){
+    generateMoveNotDir3(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<true>){
       // 
       // DirによるPromote方向のチェックが必要
       typedef move_action::NoAddEffectFilter<Action> action_t;
@@ -30,14 +30,14 @@ namespace osl
     template <Player P>
     template<class Action,Ptype Type,Direction Dir>
     void Open<P>::
-    generateMoveNotDir(const SimpleState& state,Piece p,Action& action,Position to){
+    generateMoveNotDir(const NumEffectState& state,Piece p,Action& action,Position to){
       generateMoveNotDirSub<Action,Type,Dir>(state,p,action,to,Int2Type<PtypeTraits<Type>::canPromote>());
     }
 
     template <Player P> 
     template<class Action,Direction Dir>
     void Open<P>::
-    generateOpenAttack(const SimpleState& state,Piece p,Action& action,Position to){
+    generateOpenAttack(const NumEffectState& state,Piece p,Action& action,Position to){
       // 
       assert(p.owner()==P);
       switch(p.ptype()){
@@ -67,7 +67,7 @@ namespace osl
 template<osl::Player P>
 template<class Action>
 void osl::move_generator::Open<P>::
-generate(const SimpleState& state,Piece p,Action& action,Position to,Direction dir)
+generate(const NumEffectState& state,Piece p,Action& action,Position to,Direction dir)
 {
   switch(dir){
   case UL: generateOpenAttack<Action,UL>(state,p,action,to); break;

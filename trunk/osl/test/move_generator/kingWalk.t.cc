@@ -23,7 +23,7 @@ class KingWalkTest : public CppUnit::TestFixture
 public:
   void testKingWalkSimple0()
   {
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
       "P1 *  *  *  *  *  *  * -OU * \n"
       "P2 *  *  *  *  *  *  *  *  * \n"
       "P3 *  *  *  *  *  *  * +FU * \n"
@@ -39,7 +39,7 @@ public:
     {
       MoveVector moves;
       Store store(moves);
-      KingWalk<BLACK>::generate<>(state, store);
+      KingWalk<BLACK>::generate(state, store);
       CPPUNIT_ASSERT(8u == moves.size());
     }
 

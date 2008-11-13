@@ -624,7 +624,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   // QuiescenceLog::init("qsearch.log");
   
   Record rec=CsaFile(fileName).getRecord();
-  const SimpleState sstate(rec.getInitialState());
+  const NumEffectState sstate(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
   typedef QuiescenceSearch2<PieceEval> qsearch_t;
@@ -637,7 +637,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   const int white_win = search::FixedEval::winByLoop(WHITE);
   misc::RealTime timer(60);
   size_t node_count = 0;
-  for (unsigned int i=0;i<moves.size();i++)
+ for (unsigned int i=0;i<moves.size();i++)
   {
     if (i > 0)
     {

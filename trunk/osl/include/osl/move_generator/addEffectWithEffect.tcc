@@ -8,9 +8,9 @@ namespace osl
 {
   namespace move_generator
   {
-    template<class State,class Action> 
+    template<class Action> 
     template<Player P>
-    void AddEffectWithEffect<State,Action>::generateMoves(const State& state,Position pos,Action& action)
+    void AddEffectWithEffect<Action>::generateMoves(const NumEffectState& state,Position pos,Action& action)
     {
       generateEffectDir<P,U>(state,pos,action);
       generateEffectDir<P,UL>(state,pos,action);
@@ -30,9 +30,9 @@ namespace osl
      * Dir is one of {UL, U, UR, L, R, DL, D, DR}
      * may produce duplicate moves 
      */
-    template<class State,class Action> 
+    template<class Action> 
     template<Player P,Direction Dir>
-    void AddEffectWithEffect<State,Action>::generateEffectDir(const State& state,Position to,Action& action){
+    void AddEffectWithEffect<Action>::generateEffectDir(const NumEffectState& state,Position to,Action& action){
       BOOST_STATIC_ASSERT( (Dir != UUL && Dir!= UUR ));
       Position from=to-DirectionPlayerTraits<Dir,P>::offset();
       Piece p=state.getPieceAt(from);
@@ -86,9 +86,8 @@ namespace osl
 	  // open attack
 	  if (state.template hasEffectDir<DirectionTraits<Dir>::longDir,P>(from))
 	  {
-	    typedef typename State::simple_board_t simple_board_t;
 	    Open<P>::template
-	      generateOpenAttack<simple_board_t,Action,DirectionTraitsGen<Dir>::primDir>
+	      generateOpenAttack<Action,DirectionTraitsGen<Dir>::primDir>
 	      (state,from,p,action,to);
 	  }
 	}
@@ -112,9 +111,8 @@ namespace osl
 	assert(p.owner()==P);
 	if (state.template hasEffectDir<DirectionTraits<Dir>::longDir,P>(from))
 	{
-	  typedef typename State::simple_board_t simple_board_t;
 	  Open<P>::template 
-	    generateOpenAttack<simple_board_t,Action,DirectionTraitsGen<Dir>::primDir>
+	    generateOpenAttack<Action,DirectionTraitsGen<Dir>::primDir>
 	    (state,from,p,action,to);
 	}
       }

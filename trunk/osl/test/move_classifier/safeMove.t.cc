@@ -35,7 +35,7 @@ using namespace osl::move_classifier;
 
 void SafeMoveTest::testIsSafe(){
   {
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 "P2 *  *  *  *  * -GI-KI *  *\n"
 "P3 * -RY *  *  *  * -KI-FU-FU\n"
@@ -60,7 +60,7 @@ void SafeMoveTest::testIsSafe(){
     CPPUNIT_ASSERT(!(SafeMove<BLACK>::isMember(state,PAWN,Position(7,8),Position(7,7))));
   }
   {
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 "P2 * -HI *  *  *  *  * -KA * \n"
 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -76,7 +76,7 @@ void SafeMoveTest::testIsSafe(){
     CPPUNIT_ASSERT((SafeMove<WHITE>::isMember(state,PAWN,Position(4,3),Position(4,4))));
   }
   {
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
 "P1-KY-KE * -KI-OU * -GI+RY-KY\n"
 "P2 *  *  *  *  *  * -KI *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -110,7 +110,7 @@ static bool isSafeMove(State& state,Move move){
 template<class State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState sState=rec.getInitialState();
+  NumEffectState sState(rec.getInitialState());
   State state(sState);
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
@@ -120,7 +120,7 @@ static void testMoveFile(const std::string& fileName){
     // 敵から王手がかかっている時は扱わない
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
-    AllMoves<State,Store>::
+    AllMoves<Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];

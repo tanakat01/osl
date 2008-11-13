@@ -32,6 +32,8 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testForeachEffectNotBy);
   CPPUNIT_TEST(testForeachEffectOfPiece);
   CPPUNIT_TEST(testForSortedEffect);
+  CPPUNIT_TEST( testForEachEffectOfPiece );
+  CPPUNIT_TEST(testHasEffectFromTo);
   /*
    * hasEffect系
    */
@@ -57,7 +59,7 @@ class EffectTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::SimpleState state;
+  osl::NumEffectState state;
   state_t eState;
 public:
   EffectTest();
@@ -69,6 +71,8 @@ public:
   void testForeachEffectNotBy();
   void testForeachEffectOfPiece();
   void testForSortedEffect();
+  void testForEachEffectOfPiece();
+  void testHasEffectFromTo();
 
   void testHasEffectBy();
   void testHasEffectByWithRemove();
@@ -146,6 +150,105 @@ void EffectTest::testMove()
 {
 }
 
+struct StorePositionVector{
+  vector<Position> store;
+  template<Player P,Ptype Type>
+  void doActionPtype(Piece p,Position pos){
+    store.push_back(pos);
+  }
+  template<Player P>
+  void doAction(Piece /*p*/,Position pos){
+    store.push_back(pos);
+  }
+  bool isMember(Position pos) const{
+    return std::find(store.begin(),store.end(),pos)!=store.end();
+  }
+};
+
+void EffectTest::testHasEffectFromTo()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY * +UM *  *  *  * -KE-KY\n"
+			   "P2 *  *  *  *  *  *  * -OU * \n"
+			   "P3 *  *  *  *  * -HI * -FU-FU\n"
+			   "P4-FU * -FU * -FU-KI-FU-GI * \n"
+			   "P5 *  *  *  *  *  *  *  * +FU\n"
+			   "P6+FU+FU+FU+KI+FU * +FU *  * \n"
+			   "P7 * +KI * +FU *  * -UM *  * \n"
+			   "P8 * +OU * +GI *  * -NG *  * \n"
+			   "P9+KY+KE *  *  *  *  *  * -RY\n"
+			   "P+00KI00GI00KY00FU\n"
+			   "P-00KE00KE00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PBISHOP),
+					 Position(8,2),
+					 Position(3,7)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+			   "P2 *  *  *  *  * -GI-KI *  *\n"
+			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
+			   "P4 *  * +FU-FU *  *  *  *  *\n"
+			   "P5 *  * -KE * +FU *  * +FU *\n"
+			   "P6-KE *  * +FU+GI-FU *  * +FU\n"
+			   "P7 *  * -UM *  *  *  *  *  *\n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 * +OU * -GI *  *  *  * -NG\n"
+			   "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+			   "P-00KI00KY00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    // (8,3)の竜
+    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(8,9)));
+    CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(3,3)));
+    // (4,2)の銀
+    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(5,3)));
+    CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(3,2)));
+    // (8,2)の竜, 空白でも可能
+    CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,2),Position(7,1)));
+  }
+}
+
+void EffectTest::testForEachEffectOfPiece()
+{
+  NumEffectState state(CsaString(
+			 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+			 "P2 *  *  *  *  * -GI-KI *  *\n"
+			 "P3 * +RY *  * +UM * -KI-FU-FU\n"
+			 "P4 *  * +FU-FU *  *  *  *  *\n"
+			 "P5 *  * -KE * +FU *  * +FU *\n"
+			 "P6-KE *  * +FU+GI-FU *  * +FU\n"
+			 "P7 *  * -UM *  *  *  *  *  *\n"
+			 "P8 *  *  *  *  *  *  *  *  * \n"
+			 "P9 * +OU * -GI *  *  *  * -NG\n"
+			 "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+			 "P-00KI00KY00FU00FU\n"
+			 "P-00AL\n"
+			 "+\n").getInitialState());
+  {
+    // 53の馬
+    StorePositionVector store;
+    state.forEachEffectOfPiece<BLACK,PBISHOP,StorePositionVector>(Position(5,3),store);
+    CPPUNIT_ASSERT(store.isMember(Position(4,2)));
+    CPPUNIT_ASSERT(store.isMember(Position(2,6)));
+    // block
+    CPPUNIT_ASSERT(!store.isMember(Position(3,1)));
+    CPPUNIT_ASSERT(!store.isMember(Position(5,1)));
+  }
+  {
+    // 53の馬
+    StorePositionVector store;
+    Piece p=state.getPieceAt(Position(5,3));
+    state.forEachEffectOfPiece<StorePositionVector>(p,store);
+    CPPUNIT_ASSERT(store.isMember(Position(4,2)));
+    CPPUNIT_ASSERT(store.isMember(Position(2,6)));
+    // block
+    CPPUNIT_ASSERT(!store.isMember(Position(3,1)));
+    CPPUNIT_ASSERT(!store.isMember(Position(5,1)));
+  }
+}
 
 void EffectTest::testPieceHasEffectTo()
 {
@@ -165,6 +268,41 @@ void EffectTest::testPieceHasEffectTo()
     CPPUNIT_ASSERT(eState.hasEffectTo(p,Position(1,1)));
     CPPUNIT_ASSERT(!eState.hasEffectTo(p,Position(2,2)));
     CPPUNIT_ASSERT(!eState.hasEffectTo(p,Position(4,4)));
+  }
+
+  {
+    NumEffectState state(CsaString(
+			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+			   "P2 *  *  *  *  * -GI-KI *  *\n"
+			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
+			   "P4 *  * +FU-FU *  *  *  *  *\n"
+			   "P5 *  * -KE * +FU *  * +FU *\n"
+			   "P6-KE *  * +FU+GI-FU *  * +FU\n"
+			   "P7 *  * -UM *  *  *  *  *  *\n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 * +OU * -GI *  *  *  * -NG\n"
+			   "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+			   "P-00KI00KY00FU00FU\n"
+			   "P-00AL\n"
+			   "+\n").getInitialState());
+    
+    {
+      // (7,7)の馬
+      Piece p=state.getPieceAt(Position(7,7));
+      CPPUNIT_ASSERT(state.hasEffectTo(p,Position(9,5)));
+      CPPUNIT_ASSERT(state.hasEffectTo(p,Position(7,6)));
+      CPPUNIT_ASSERT(state.hasEffectTo(p,Position(6,6)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(5,5)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(7,5)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(7,7)));
+    }
+    {
+      Piece p=state.getPieceAt(Position(1,1));
+      CPPUNIT_ASSERT(state.hasEffectTo(p,Position(1,3)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(1,1)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(2,3)));
+      CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(1,4)));
+    }
   }
 }
 
@@ -213,7 +351,7 @@ void EffectTest::testForeachEffectNotBy()
 
 void EffectTest::testForeachEffectOfPiece()
 {
-  SimpleState state1(CsaString(
+  NumEffectState state1(CsaString(
 		       "P1+NY * +TO *  *  * -OU-KE-KY\n"
 		       "P2 *  *  *  *  * -GI-KI *  * \n"
 		       "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -263,7 +401,7 @@ void EffectTest::testHasEffectBy()
 void EffectTest::testHasEffectByWithRemove()
 {
   {
-    SimpleState state1(CsaString(
+    NumEffectState state1(CsaString(
 			 "P1-KY+RY *  *  *  *  *  * -KY\n"
 			 "P2 *  *  *  * +UM * +NK *  * \n"
 			 "P3-FU-OU-GI-FU-FU-FU *  * -FU\n"
@@ -286,7 +424,7 @@ void EffectTest::testHasEffectByWithRemove()
 			 "P-00KI\n"
 			 "-\n"
 			 ).getInitialState());
-    state_t::simple_state_t sState(state1);
+    NumEffectState sState(state1);
     // 8-4 には8-3を取り除くと先手の利きがある．
     CPPUNIT_ASSERT((sState.
 		    hasEffectByWithRemove<BLACK>(Position(8,4),Position(8,3))));
@@ -295,7 +433,7 @@ void EffectTest::testHasEffectByWithRemove()
 		    hasEffectByWithRemove<BLACK>(Position(8,9),Position(8,3))));
   }
   {
-    SimpleState state1(CsaString(
+    NumEffectState state1(CsaString(
 			 "P1-KY-KE+GI+KA *  * +RY * -KY\n"
 			 "P2 *  * -OU * -KI * +NK *  * \n"
 			 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -315,7 +453,7 @@ void EffectTest::testHasEffectByWithRemove()
 			 "P-00KI\n"
 			 "-\n"
 			 ).getInitialState());
-    state_t::simple_state_t sState(state1);
+    NumEffectState sState(state1);
     // 8-3 には7-2を取り除くと先手の利きがある．
     CPPUNIT_ASSERT((sState.
 		    hasEffectByWithRemove<BLACK>(Position(8,3),Position(7,2))));
@@ -425,7 +563,7 @@ void EffectTest::testHasEffectByPtype()
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState state=rec.getInitialState();
+  NumEffectState state=rec.getInitialState();
   state_t ne_state(state);
   const vector<osl::Move> moves=rec.getMoves();
 
@@ -504,7 +642,7 @@ bool kingCanBeCaptured(Player P, state_t& s)
 
 void EffectTest::testCountEffect2()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU * -FU-FU-FU-FU-FU-FU\n"
@@ -530,7 +668,7 @@ void EffectTest::testCountEffect2()
 
 void EffectTest::testCountEffect()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU * -FU-FU-FU-FU-FU-FU\n"
@@ -557,7 +695,7 @@ void EffectTest::testCountEffect()
 
 void EffectTest::testCountEffectPin()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1-KY * -KI * -KE *  *  * +RY\n"
     "P2 * -OU * -GI+GI *  *  *  * \n"
     "P3 * -GI * -KI *  *  *  *  * \n"
@@ -579,7 +717,7 @@ void EffectTest::testCountEffectPin()
 
 void EffectTest::testCountKingEffect()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1-KY-KE * -KI * -KI-GI-KE-KY\n"
     "P2 * -HI *  *  *  *  * -KA * \n"
     "P3-FU-FU * -FU-FU-FU-FU-FU-FU\n"
@@ -604,7 +742,7 @@ void EffectTest::testCountKingEffect()
 
 void EffectTest::testKingCanBeCaptured()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1+NY+TO *  *  *  * -OU-KE-KY\n"
     "P2 *  *  *  *  * -GI-KI *  *\n"
     "P3 * +RY *  * +UM * -KI-FU-FU\n"

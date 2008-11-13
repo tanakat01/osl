@@ -693,7 +693,7 @@ Dfpn::attack()
       using namespace osl::move_classifier;
       MoveVector escape;
       move_action::Store store(escape);
-      move_generator::Escape<P,NumEffectState,move_action::Store>::
+      move_generator::Escape<P,move_action::Store>::
 	generateKingEscape(tree->state, Move(), store);
       for (size_t i=0; i<escape.size(); ++i)
       {
@@ -704,7 +704,7 @@ Dfpn::attack()
     else
     {
       move_action::Store store(node.moves);
-      typedef move_action::SafeFilter<P,NumEffectState,move_action::Store> safe_filter_t;
+      typedef move_action::SafeFilter<P,move_action::Store> safe_filter_t;
       safe_filter_t safe_filter(tree->state,store);
       move_generator::AddEffect<P,true>::generate
 	(tree->state,tree->king(alt(P)).position(),safe_filter);
@@ -892,7 +892,7 @@ Dfpn::defense()
   if (node.moves.empty())
   {
     move_action::Store store(node.moves);
-    move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
+    move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store>::
       generateKingEscape(tree->state, Move(), store);
     // TODO: 受け方の打歩詰め王手
   }
@@ -1178,7 +1178,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   if (node.moves.empty())
   {
     move_action::Store store(node.moves);
-    move_generator::Escape<PlayerTraits<P>::opponent,NumEffectState,move_action::Store>::
+    move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store>::
       generateKingEscape(tree->state, Move(), store);
     // TODO: 受け方の打歩詰め王手
   }

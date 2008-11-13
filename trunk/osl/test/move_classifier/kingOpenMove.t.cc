@@ -38,7 +38,7 @@ using namespace osl::move_classifier;
 void KingOpenMoveTest::testIsKingOpenMove(){
   {
     // 王手がかかった状態での開き王手
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * +GI-KI *  *\n"
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
@@ -60,7 +60,7 @@ void KingOpenMoveTest::testIsKingOpenMove(){
   }
   {
     // 
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  *  * -KI *  *\n"
 "P3 * -FU *  *  * +GI-KI-FU-FU\n"
@@ -88,7 +88,7 @@ static bool isKingOpenMove(State& state,Move move){
 template<class State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState sState=rec.getInitialState();
+  NumEffectState sState(rec.getInitialState());
   State state(sState);
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
@@ -99,7 +99,7 @@ static void testMoveFile(const std::string& fileName){
     // 本当は扱った方が良いが
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
-    AllMoves<State,Store>::
+    AllMoves<Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];

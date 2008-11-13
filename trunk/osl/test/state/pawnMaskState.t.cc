@@ -15,9 +15,6 @@ class pawnMaskStateTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE( pawnMaskStateTest );
   CPPUNIT_TEST( testShow );
   CPPUNIT_TEST( testIsValid );
-  CPPUNIT_TEST( testHasEffectFromTo );
-  CPPUNIT_TEST( testForEachEffectOfPiece );
-  CPPUNIT_TEST( testPieceHasEffectTo );
   CPPUNIT_TEST( testDoUndoMove );
   CPPUNIT_TEST( testDoUndoMoveFiles );
   CPPUNIT_TEST( testPieceConsistent );
@@ -30,8 +27,6 @@ class pawnMaskStateTest : public CppUnit::TestFixture
   void setUp();
   void testShow();
   void testIsValid();
-  void testHasEffectFromTo();
-  void testForEachEffectOfPiece();
   void testPieceHasEffectTo();
   void testDoUndoMove();
   void testDoUndoMoveFiles();
@@ -123,72 +118,7 @@ void pawnMaskStateTest::testIsValid(){
   CPPUNIT_ASSERT(! s2.isValidMove(illegal,false));
 }
 
-void pawnMaskStateTest::testHasEffectFromTo(){
-  // (8,3)の竜
-  CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(8,9)));
-  CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(3,3)));
-  // (4,2)の銀
-  CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(5,3)));
-  CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(3,2)));
-  // (8,2)の竜, 空白でも可能
-  CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,2),Position(7,1)));
-}
-
 void pawnMaskStateTest::testPieceHasEffectTo(){
-  {
-    // (7,7)の馬
-    Piece p=state.getPieceAt(Position(7,7));
-    CPPUNIT_ASSERT(state.hasEffectTo(p,Position(9,5)));
-    CPPUNIT_ASSERT(state.hasEffectTo(p,Position(7,6)));
-    CPPUNIT_ASSERT(state.hasEffectTo(p,Position(6,6)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(5,5)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(7,5)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(7,7)));
-  }
-  {
-    Piece p=state.getPieceAt(Position(1,1));
-    CPPUNIT_ASSERT(state.hasEffectTo(p,Position(1,3)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(1,1)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(2,3)));
-    CPPUNIT_ASSERT(!state.hasEffectTo(p,Position(1,4)));
-  }
-}
-struct StorePositionVector{
-  vector<Position> store;
-  template<Player P,Ptype Type>
-  void doActionPtype(Piece p,Position pos){
-    store.push_back(pos);
-  }
-  template<Player P>
-  void doAction(Piece /*p*/,Position pos){
-    store.push_back(pos);
-  }
-  bool isMember(Position pos) const{
-    return std::find(store.begin(),store.end(),pos)!=store.end();
-  }
-};
-void pawnMaskStateTest::testForEachEffectOfPiece(){
-  {
-    // 53の馬
-    StorePositionVector store;
-    state.forEachEffectOfPiece<BLACK,PBISHOP,StorePositionVector>(Position(5,3),store);
-    CPPUNIT_ASSERT(store.isMember(Position(4,2)));
-    CPPUNIT_ASSERT(store.isMember(Position(2,6)));
-    // block
-    CPPUNIT_ASSERT(!store.isMember(Position(3,1)));
-    CPPUNIT_ASSERT(!store.isMember(Position(5,1)));
-  }
-  {
-    // 53の馬
-    StorePositionVector store;
-    Piece p=state.getPieceAt(Position(5,3));
-    state.forEachEffectOfPiece<StorePositionVector>(p,store);
-    CPPUNIT_ASSERT(store.isMember(Position(4,2)));
-    CPPUNIT_ASSERT(store.isMember(Position(2,6)));
-    // block
-    CPPUNIT_ASSERT(!store.isMember(Position(3,1)));
-    CPPUNIT_ASSERT(!store.isMember(Position(5,1)));
-  }
 }
 
 template<typename State>

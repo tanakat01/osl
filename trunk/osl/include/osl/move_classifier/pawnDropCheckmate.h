@@ -50,7 +50,7 @@ namespace osl
 	if (! state.hasEffectBy(P, to))
 	  return false;
 	// 玉以外の駒で取れない
-	if (EffectUtil::template safeCaptureNotByKing<Opponent,NumEffectState>
+	if (EffectUtil::template safeCaptureNotByKing<Opponent>
 	    (state, to, king)
 	    != Piece::EMPTY())
 	  return false;

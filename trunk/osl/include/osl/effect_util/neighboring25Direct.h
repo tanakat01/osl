@@ -4,6 +4,7 @@
 #define EFFECT_UTIL_NEIGHBORING25DIRECT_H
 
 #include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {
@@ -12,14 +13,14 @@ namespace osl
     class Neighboring25Direct
     {
     private:
-      static bool hasEffectFromTo(const SimpleState& state,
+      static bool hasEffectFromTo(const NumEffectState& state,
 				  PtypeO ptypeo, Position from, 
 				  Position target, Offset offset);
     public:
-      static bool hasEffectNaive (const SimpleState& state,
+      static bool hasEffectNaive (const NumEffectState& state,
 				  PtypeO ptypeo, Position from, 
 				  Position target);
-      static bool hasEffect(const SimpleState& state,
+      static bool hasEffect(const NumEffectState& state,
 			    PtypeO ptypeo, Position from, 
 			    Position target)
       {

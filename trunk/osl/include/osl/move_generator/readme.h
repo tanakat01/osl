@@ -22,12 +22,12 @@ namespace osl
    * 現在提供されているクラス
    *
    * カテゴリに属する手をすべて生成
-   *  - AllMoves<class State,class Action>
-   *  - Drop<class State,class Action>
-   *  - Promote<Player P,class State,class Action,bool noCapture=true>
+   *  - AllMoves<class Action>
+   *  - Drop<class Action>
+   *  - Promote<Player P,class Action,bool noCapture=true>
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMoves(const State& state, Action& action);
+   *   static void generateMoves(const NumEffectState& state, Action& action);
    *  に決めうちした方が良い?
    *
    * カテゴリ+位置の指定
@@ -38,11 +38,11 @@ namespace osl
    *  - AddEffect<Player P,bool isAttackToKing=false>
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMovesTarget(const State& state, Position const& target, Action& action);
+   *   static void generateMovesTarget(const NumEffectState& state, Position const& target, Action& action);
    *  に決めうちした方が良い?
    *
    * カテゴリ+駒の指定
-   *  - Escape<Player P,class State,class Action>
+   *  - Escape<Player P,class Action>
    *  - GenerateEscape<Player P>
    *  - GenerateEscapeOfTurn
    *  - PieceOnBoardDirUnsafe<Player P,Ptype T,PromoteType CanP,Direction Dir>
@@ -53,7 +53,7 @@ namespace osl
    *  - KingWalk<Player P>
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMovesPiece(const State& state, Piece const& piece, Action& action);
+   *   static void generateMovesPiece(const NumEffectState& state, Piece const& piece, Action& action);
    *  に決めうちした方が良い?
    *
    * カテゴリ+駒+位置の指定
@@ -61,7 +61,7 @@ namespace osl
    *  - GenerateOpen
    *  primary methodを
    *   template<Player P> 
-   *   static void generateMovesPieceTarget(const State& state, Piece const& piece, Position const& target,Action& action);
+   *   static void generateMovesPieceTarget(const NumEffectState& state, Piece const& piece, Position const& target,Action& action);
    *  に決めうちした方が良い?
    */
   namespace move_generator

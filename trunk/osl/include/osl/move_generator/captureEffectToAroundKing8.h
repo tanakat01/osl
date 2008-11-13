@@ -23,7 +23,7 @@ namespace osl
 			     Position p,
 			     Action& action)
       {
-	typedef move_action::CaptureFrom<P, NumEffectState, Action>
+	typedef move_action::CaptureFrom<P, Action>
 	  capture_action;
 	capture_action capture(state, action);
 	  

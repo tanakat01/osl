@@ -19,8 +19,7 @@ namespace osl
     template <Player P>
     struct SafeMove
     {
-      template <class State>
-      static bool isMember(const State& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
 	assert(! from.isPieceStand());

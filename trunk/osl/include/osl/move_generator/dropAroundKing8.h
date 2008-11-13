@@ -15,12 +15,12 @@ namespace osl
     {
 
       template <class Action>
-      static void generate(const SimpleState& state, Action& action)
+      static void generate(const NumEffectState& state, Action& action)
       {
-	typedef move_action::ToAroundKing8Filter<P, SimpleState, Action> action_t;
+	typedef move_action::ToAroundKing8Filter<P, Action> action_t;
 	//
 	action_t action_filtered(state, action);
-	Drop<SimpleState, action_t>::template generateMoves <P>(state, action_filtered);
+	Drop<action_t>::template generateMoves <P>(state, action_filtered);
       }
     };
   }

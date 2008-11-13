@@ -11,7 +11,6 @@ namespace osl
     /**
      * 複数の利きを持つかどうかをチェックする
      */
-    template<class State>
     struct CheckMultiple
     {
       Piece& piece;

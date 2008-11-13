@@ -39,11 +39,6 @@ namespace osl
       public:
 	bool operator()(Position) const{ return false; }
       };
-    public:
-      /** 継承したクラスから 先祖を取り出すために使用する */
-      typedef SimpleState simple_board_t;
-      typedef SimpleState simple_state_t;
-      typedef SimpleState effect_state_t;
     private:
       friend std::ostream& operator<<(std::ostream& os,const SimpleState& state);
       friend bool operator==(const SimpleState& st1,const SimpleState& st2);
@@ -127,7 +122,7 @@ namespace osl
 	return standMask(BLACK).test(num) 
 	  || standMask(WHITE).test(num);
       }
-    
+#if 1
       template<Player P>
       bool isPawnMaskSet(int x) const{
 	Position pos(x,(P==BLACK ? 2 : 1));
@@ -149,7 +144,7 @@ namespace osl
 		& p8.ptypeOMask(newPtypeO(P,PAWN)))==0;
       }
       bool isPawnMaskSet(Player player, int x) const;
-
+#endif
       void setPiece(Player player,Position pos,Ptype ptype);
       void setPieceAll(Player player);
 
@@ -287,96 +282,6 @@ namespace osl
 	assert(! offset.zero());
 	return isEmptyBetween(from,to,offset,noSpaceAtTo);
       }
-      /**
-       * attackerにptypeoの駒がいると仮定した場合にtargetに利きがあるかどうか
-       * を stateをupdateしないで確かめる.
-       * targetPositionは空白でも良い
-       * 盤上の駒を動かす事を検討しているときはに，
-       * 自分自身の陰に入って利かないと見なされることがある
-       */
-      bool hasEffectFromTo(PtypeO ptypeo,Position attacker,
-			   Position target) const
-      {
-	Offset32 offset32=Offset32(target,attacker);
-	EffectContent effect=Ptype_Table.getEffect(ptypeo,offset32);
-	if (! effect.hasEffect()) 
-	  return false;
-	if (effect.hasUnblockableEffect())
-	  return true;
-	assert(Board_Table.getShortOffset(offset32) == effect.offset());
-	return isEmptyBetween(attacker,target,effect.offset());
-      }
-      /**
-       * attackerPieceがtargetPositionに利きを持つかどうか.
-       * targetPositionは空白でも良い
-       * @param attackerPiece
-       * @param targetPosition
-       */
-      bool hasEffectTo(Piece attackerPiece,Position targetPosition) const{
-	assert(attackerPiece.isPiece() && targetPosition.isOnBoard());
-	return hasEffectFromTo(attackerPiece.ptypeO(),
-			       attackerPiece.position(),
-			       targetPosition);
-      }
-
-      /**
-       * 一手前の手が開き王手かどうかを判定する.
-       *
-       * 利きを持つState(e.g., NumEffectState)の場合は，
-       * 単にhasEffectByを使えば良い.
-       *
-       * 一つの駒による王手の場合はattckPieceにその駒を入れる
-       * 複数の駒による王手の場合はPiece::EMPTY()を入れる
-       * fromがoffboardの時は無条件でfalseを返す
-       * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
-       * @param setPiece(template) - attackPieceに値を入れるかどうか
-       * safeMove::isSafeMoveと共有できるところ多そう
-       */
-      template<Player P,bool setPieceP>
-      bool lastMoveIsOpenCheck(Position from,Position kingPosition,Piece &attackPiece) const{
-	if (from.isPieceStand()) 
-	  return false;
-	Offset offset=Board_Table.getShortOffset(Offset32(from,kingPosition));
-	if (offset.zero()
-	    || !isEmptyBetween(kingPosition,from,offset)) 
-	  return false;
-	Piece p;
-	Position pos;
-	for (pos=from+offset;(p=getPieceAt(pos)).isEmpty();pos+=offset)
-	  ;
-	if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>() 
-	    && Ptype_Table.getEffect(p.ptypeO(),pos,kingPosition).hasEffect())
-	  {
-	    if (setPieceP) attackPiece=p;
-	    return true;
-	  }
-	return false;
-      }
-
-      /**
-       * 一手前の手が王手かどうか.
-       * 一つの駒による王手の場合はattck_pieceにその駒を入れる
-       * 複数の駒による王手の場合はPiece::EMPTY()を入れる
-       * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
-       */
-      template<Player P>
-      bool lastMoveIsCheck(Move last_move, Piece& attack_piece) const{
-	assert(last_move.isNormal());
-	assert(last_move.player() == alt(P));
-	attack_piece = Piece::EMPTY();
-	const Position king_position = getPieceOf(KingTraits<P>::index).position();
-	const Position last_to   = last_move.to();
-	const Position last_from = last_move.from();
-	const Piece last_piece=getPieceAt(last_to);
-	if (hasEffectTo(last_piece, king_position)) {
-	  if (! lastMoveIsOpenCheck<P,false>(last_move.from(), king_position,
-					     attack_piece))
-	    attack_piece=last_piece;
-	  return true;
-	}
-	return lastMoveIsOpenCheck<P,true>(last_from,king_position,attack_piece);
-      }
-
       // 繰返し
       //
       /** T は isBasic でなくても動くが unpromote(T) の結果と同じ */ 
@@ -392,190 +297,6 @@ namespace osl
 	    }
 	  }
       }
-      /**
-       *
-       */
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position, Action&, Int2Type<false>) const {}
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position piecePosition,Action & action,Int2Type<true>) const {
-	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	action.template doAction<P>(getPieceAt(piecePosition),piecePosition+offset);
-      }
-
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceDir(Position piecePosition,Action & action) const {
-	forEachEffectOfPieceDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
-      }
-      /**
-       *
-       */
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position, Action&, Int2Type<false>) const {}
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action,Int2Type<true>) const {
-	Piece piece=getPieceAt(piecePosition);
-	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	assert(offset.intValue() != 35);
-	Position pos=piecePosition+offset;
-	for (;getPieceAt(pos).isEmpty();pos+=offset)
-	  action.template doAction<P>(piece,pos);
-	action.template doAction<P>(piece,pos);
-      }
-
-      template<Player P,Ptype Type,class Action,Direction Dir>
-      void forEachEffectOfPieceLongDir(Position piecePosition,Action & action) const {
-	forEachEffectOfPieceLongDir<P,Type,Action,Dir>(piecePosition,action,Int2Type<(PtypeTraits<Type>::moveMask & DirectionTraits<Dir>::mask)!=0>());
-      }
-      /**
-       * piecePositionにある駒によって利きを受けるすべてのposition
-       * (空白含む)について
-       * actionを実行する
-       */
-      template<Player P,Ptype Type,class Action>
-      void forEachEffectOfPiece(Position piecePosition,Action & action) const;
-      /**
-       * pieceによって利きを受けるすべてのposition(空白含むについて
-       * actionを実行する
-       */
-      template<class Action>
-      void forEachEffectOfPiece(Piece piece,Action & action) const;
-
-      /**
-       * @param P(template) - 攻撃側
-       * @param pos - 対象のマス
-       * @param action - 実行するもの
-       */
-      template<Player P,class Action,bool checkDone,class PositionCheck>
-      void forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positionCheck) const;
-    
-      template<Player P,class Action>
-      void forEachEffect(Position pos,Action & action) const {
-	forEachEffectWithCheck<P,Action,false,NotEmpty>(pos,action,NotEmpty());
-      }
-      /**
-       * @param P(template) - 攻撃側
-       * @param target - 利きをつける目標のマス
-       */
-      template<Player P>
-      const Piece hasEffectPiece(Position target) const;
-      /**
-       * @param pl - 攻撃側
-       * @param target - 利きをつける目標のマス
-       */
-      const Piece hasEffectPiece(Player pl,Position target) const;
-
-      template<Player P>
-      bool hasEffectBy(Position pos) const{
-	return hasEffectPiece<P>(pos) != Piece::EMPTY();
-      }
-      bool hasEffectBy(Player player,Position pos) const{
-	if (player==BLACK)
-	  return hasEffectBy<BLACK>(pos);
-	else
-	  return hasEffectBy<WHITE>(pos);
-      }
-      /**
-       * 
-       */
-      template<Player P>
-      bool hasEffectByWithRemove(Position target,Position removed) const;
-    
-      bool hasEffectByWithRemove(Player player, Position target,Position removed) const{
-	if (player==BLACK)
-	  return hasEffectByWithRemove<BLACK>(target,removed);
-	else
-	  return hasEffectByWithRemove<WHITE>(target,removed);
-      }
-
-
-      /**
-       * @param P(template) - 利きをつけている側のプレイヤ
-       * @param target - 利きをつけられた場所
-       * @param attackerPiece - multiple attackの場合はPiece::EMPTY()
-       *        そうでないなら利きをつけている駒を返す
-       */
-      template<Player P>
-      bool hasEffectBy(Position target,Piece& attackerPiece) const;
-
-      bool hasEffectBy(Player pl,Position target,Piece& attackerPiece) const{
-	if(pl==BLACK)
-	  return hasEffectBy<BLACK>(target,attackerPiece);
-	else
-	  return hasEffectBy<WHITE>(target,attackerPiece);
-      }
-
-      /**
-       * 遅くても良いところで呼ぶ
-       */
-      template<Player P>
-      bool hasMultipleEffectBy(Position target) const;
-      bool hasMultipleEffectBy(Player player,Position target) const;
-    
-      template<Player P,class Action>
-      void forEachEffectNotBy(Position pos,Piece p,Action & action) const {
-	typedef PieceFilter<Action> action_t;
-	action_t notByAction(action,p);
-	forEachEffect<P,action_t>(pos,notByAction);
-      }
-      /** 
-       * @param P(template) - 攻撃側
-       * @param piece - 攻撃側の駒, この駒は対象外とする
-       * @param target - 対象のマス
-       */
-      template<Player P>
-      bool hasEffectNotBy(Piece piece,Position target) const;
-
-      /** 
-       * @param player - 攻撃側
-       * @param piece - 攻撃側の駒
-       * @param target - 対象のマス
-       */
-      bool hasEffectNotBy(Player player,Piece piece,Position target) const {
-	if (player==BLACK)
-	  return hasEffectNotBy<BLACK>(piece,target);
-	else
-	  return hasEffectNotBy<WHITE>(piece,target);
-      }
-
-
-      template<Player P,class Action>
-      void forEachEffectPtypeDirection(Position pos,Action & action,Direction dir,Ptype ptype,Int2Type<false> canMove) const{}
-
-      template<Player P,class Action>
-      void forEachEffectPtypeDirection(Position pos,Action & action,Direction dir,Ptype ptype,Int2Type<true> canMove) const{
-	Position pos1=pos-Board_Table.template getOffset<P>(dir);
-	Piece p=getPieceAt(pos1);
-	PtypeO ptypeo=p.ptypeO();
-	if (Ptype_Table.getShortMoveMask(P,ptypeo,dir)!=0 && unpromote(getPtype(ptypeo))==ptype) {
-	  action.template doAction<P>(p,pos);
-	}
-      }
-
-      template<Player P,Ptype Type,Direction Dir,class Action>
-      void forEachEffectPtypeDirection(Position pos,Action & action) const{
-	BOOST_STATIC_ASSERT((PtypeTraits<Type>::isBasic));
-	forEachEffectPtypeDirection<P,Action>(pos,action,Dir,Type,Int2Type<PtypeDirectionTraits<Type,Dir>::canMove || PtypeDirectionTraits<PtypeFuns<Type>::promotePtype,Dir>::canMove>());
-      }
-
-      template<Player P,Ptype Type,class Action>
-      void forEachEffectPtype(Position pos,Action & action) const;
-      /**
-       * あるマスにあるDirectionでの長い利きがあるかどうか
-       */
-      template<Direction Dir,Player P>
-      bool hasEffectDir(Position to) const{
-	BOOST_STATIC_ASSERT((DirectionTraits<Dir>::isLong));
-	const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	Piece p;
-	for (Position pos=to-offset;(p=getPieceAt(pos)).isEmpty();pos-=offset)
-	  ;
-	if (p.isOnBoardByOwner<P>() 
-	    && (Ptype_Table.getMoveMask(p.ptype())&DirectionTraits<Dir>::mask)!=0)
-	  return true;
-	return false;
-      }
-
 
       /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
       bool dump() const;
@@ -600,9 +321,9 @@ namespace osl
   namespace apply_move
   {
     template<Player P>
-    struct ApplyDoUndoSimpleMove<P,SimpleState>
+    struct ApplyDoUndoSimpleMove<P,state::SimpleState>
     {
-      static void prologue(SimpleState& s, 
+      static void prologue(state::SimpleState& s, 
 			   Position from, Position to, int promoteMask,
 			   Piece& oldPiece, int& num)
       {
@@ -614,7 +335,7 @@ namespace osl
 	s.setBoard(to,newPiece);
 	s.setBoard(from,Piece::EMPTY());
       }
-      static void epilogue(SimpleState& s, Position from, Position to,
+      static void epilogue(state::SimpleState& s, Position from, Position to,
 			   Piece oldPiece, int num)
       {
 	// 自分自身の効きを外す
@@ -623,14 +344,14 @@ namespace osl
 	s.setBoard(to,Piece::EMPTY());
       }
       template <typename F>
-      static void doUndoSimpleMove(SimpleState& s, 
+      static void doUndoSimpleMove(state::SimpleState& s, 
 				   Position from, Position to, int promoteMask,F& func);
     };
   
     template<Player P>
     template <typename F>
-    void ApplyDoUndoSimpleMove<P,SimpleState>::
-    doUndoSimpleMove(SimpleState& s, 
+    void ApplyDoUndoSimpleMove<P,state::SimpleState>::
+    doUndoSimpleMove(state::SimpleState& s, 
 		     Position from, Position to, int promoteMask,F& func)
     {
       Piece oldPiece;
@@ -643,15 +364,15 @@ namespace osl
     }
 
     template<Player P>
-    struct ApplyDoUndoDropMove<P,SimpleState>
+    struct ApplyDoUndoDropMove<P,state::SimpleState>
     {
-      typedef SimpleState state_t;
+      typedef state::SimpleState state_t;
 
       /**
        * OSL_WORDSIZE == 64の時は，numIndex, numLowよりも
        * standMaskの方を保存した方が良い
        */
-      static void prologue(SimpleState& s, Ptype ptype, Position to,
+      static void prologue(state::SimpleState& s, Ptype ptype, Position to,
 			   Piece& oldPiece, int& num, int& numIndex, int& numLow)
       {
 #if OSL_WORDSIZE == 64
@@ -677,7 +398,7 @@ namespace osl
 	s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
       }
 
-      static void epilogue(SimpleState& s, Position to,
+      static void epilogue(state::SimpleState& s, Position to,
 			   Piece oldPiece, int num,
 			   int numIndex, int numLow)
       {
@@ -686,15 +407,15 @@ namespace osl
 	s.setPieceOf(num,oldPiece);
       }
       template <typename F>
-      static void doUndoDropMove(SimpleState& s, 
+      static void doUndoDropMove(state::SimpleState& s, 
 				 Position to, Ptype ptype,F& func);
     };
   
   
     template<Player P>
     template <typename F>
-    void ApplyDoUndoDropMove<P,SimpleState>::
-    doUndoDropMove(SimpleState& s, 
+    void ApplyDoUndoDropMove<P,state::SimpleState>::
+    doUndoDropMove(state::SimpleState& s, 
 		   Position to, Ptype ptype,F& func)
     {
       Piece oldPiece;
@@ -707,15 +428,15 @@ namespace osl
     }
 
     template<Player P>
-    struct ApplyDoUndoCaptureMove<P,SimpleState>
+    struct ApplyDoUndoCaptureMove<P,state::SimpleState>
     {
-      typedef SimpleState state_t;
+      typedef state::SimpleState state_t;
       template <typename F>
       static void doUndoCaptureMove(state_t& s,
 				    Position from,Position to, Piece p1, int promoteMask,F& func);
 
       static
-      void prologue(SimpleState& s, 
+      void prologue(state::SimpleState& s, 
 		    Position from, Position to, Piece target, int promoteMask,
 		    Ptype& capturePtype, Piece& oldPiece, int& num0, 
 		    int& num1, int& num1Index, mask_t& num1Mask)
@@ -737,7 +458,7 @@ namespace osl
       }
 
       static 
-      void epilogue(SimpleState& s, Position from, Position to, Piece target, 
+      void epilogue(state::SimpleState& s, Position from, Position to, Piece target, 
 		    Piece oldPiece, int num0, 
 		    int num1, int num1Index, mask_t num1Mask)
       {
@@ -752,7 +473,7 @@ namespace osl
   
     template<Player P>
     template <typename F>
-    void ApplyDoUndoCaptureMove<P,SimpleState>::
+    void ApplyDoUndoCaptureMove<P,state::SimpleState>::
     doUndoCaptureMove(state_t& s,
 		      Position from,Position to, Piece target, int promoteMask,F& func)
     {
@@ -770,9 +491,9 @@ namespace osl
       epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
     }
 
-    template<> class DoUndoMoveLockSimple<SimpleState>;
-    template<> class DoUndoMoveLockDrop<SimpleState>;
-    template<> class DoUndoMoveLockCapture<SimpleState>;
+    template<> class DoUndoMoveLockSimple<state::SimpleState>;
+    template<> class DoUndoMoveLockDrop<state::SimpleState>;
+    template<> class DoUndoMoveLockCapture<state::SimpleState>;
   } // namespace apply_move
 } // namespace osl
 

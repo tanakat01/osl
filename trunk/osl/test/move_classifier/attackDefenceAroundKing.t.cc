@@ -12,7 +12,7 @@ using namespace osl;
 
 class AttackDefenceAroundKingTest : public CppUnit::TestFixture 
 {
-  SimpleState state;
+  NumEffectState state;
   CPPUNIT_TEST_SUITE (AttackDefenceAroundKingTest);
   CPPUNIT_TEST (test25White);
   CPPUNIT_TEST (test25Black);
@@ -23,6 +23,9 @@ class AttackDefenceAroundKingTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE_END ();
   void setup ();
 public:
+  AttackDefenceAroundKingTest() : state((SimpleState(HIRATE)))
+  {
+  }
   void test25White ();
   void test25Black ();
   void testAttackBlackKing ();
@@ -45,7 +48,7 @@ AttackDefenceAroundKingTest::test25White ()
 "P3 * -FU *  *  *  * -KI-FU-FU\n"
 "P4 * +FU * -FU *  *  *  *  *\n"
 "P5 *  * -KE * +FU *  * +FU *\n"
-"P6+KE * +FU * +GI *  *  * +FU\n"
+"P6+KE * -FU * +GI *  *  * +FU\n"
 "P7 *  * -UM *  *  *  *  *  *\n"
 "P8 *  * +FU *  *  *  *  *  * \n"
 "P9+OU *  * -GI * -KA *  * -NG\n"

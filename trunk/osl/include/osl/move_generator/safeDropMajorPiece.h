@@ -1,8 +1,6 @@
 #ifndef _GENERATE_SAFE_DROP_MAJOR_PIECE_H
 #define _GENERATE_SAFE_DROP_MAJOR_PIECE_H
-#include "osl/player.h"
-#include "osl/ptype.h"
-#include "osl/position.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {
@@ -11,8 +9,8 @@ namespace osl
     template <Player P>
     struct SafeDropMajorPiece
     {
-      template <class State, class Action>
-      static void generate(const State& state, Action& action)
+      template <class Action>
+      static void generate(const NumEffectState& state, Action& action)
       {
 	const bool has_bishop = state.template hasPieceOnStand<BISHOP>(P);
 	const bool has_rook = state.template hasPieceOnStand<ROOK>(P);

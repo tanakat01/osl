@@ -10,7 +10,6 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
-// typedef osl::SimpleState test_state_t;
 typedef osl::NumEffectState test_state_t;
 
 #include <algorithm>
@@ -30,8 +29,11 @@ class EscapeMovesTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMoveMember);
   CPPUNIT_TEST_SUITE_END();
 private:
-  osl::SimpleState state;
+  osl::NumEffectState state;
 public:
+  EscapeMovesTest() : state((osl::SimpleState(osl::HIRATE)))
+  {
+  }
   void setUp();
   void testBug();
   void testValid();
@@ -48,7 +50,7 @@ using namespace osl::move_action;
 using namespace osl::move_generator;
 extern bool isShortTest;
 
-void assertSafe(const SimpleState& state, const MoveVector& moves)
+void assertSafe(const NumEffectState& state, const MoveVector& moves)
 {
   if (! isShortTest)
     std::cerr << moves;
@@ -62,7 +64,7 @@ void assertSafe(const SimpleState& state, const MoveVector& moves)
 
 void EscapeMovesTest::testBug()
 {
-  SimpleState state = CsaString(
+  NumEffectState state(CsaString(
     "P1-KY *  *  *  *  *  *  * +UM\n"
     "P2 * +KI *  * +HI *  *  * -KY\n"
     "P3 *  * -KE *  *  *  *  *  * \n"
@@ -74,7 +76,7 @@ void EscapeMovesTest::testBug()
     "P9+KY *  * -UM *  *  *  * +KY\n"
     "P+00FU00FU00FU00FU00FU00FU00FU00FU00KI\n"
     "P-00FU00FU00KE00GI00GI00KI\n"
-    "+\n").getInitialState();
+    "+\n").getInitialState());
   test_state_t eState(state);
   const Position kingPosition = Position(8,6);
   {
@@ -89,22 +91,22 @@ void EscapeMovesTest::testBug()
   MoveVector moves;
   Store store(moves);
 
-  typedef move_action::NotKingOpenFilter<BLACK,test_state_t,Store>
+  typedef move_action::NotKingOpenFilter<BLACK,Store>
     safe_action_t;
   safe_action_t safe(eState,store);
-  Escape<BLACK,test_state_t,Store>::
+  Escape<BLACK,Store>::
     generateCaptureKing(eState,state.getPieceAt(kingPosition),
 			Position(7,5), safe);
   assertSafe(eState, moves);
   moves.clear();
 
-  Escape<BLACK,test_state_t,Store>::
+  Escape<BLACK,Store>::
     generateEscape<KING>(eState,state.getPieceAt(kingPosition),store);
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
 
   moves.clear();
-  Escape<BLACK,test_state_t,Store>::
+  Escape<BLACK,Store>::
     generateKingEscape(eState, Move::INVALID(), store);
   assertSafe(eState, moves);
   CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
@@ -130,10 +132,9 @@ void EscapeMovesTest::setUp(){
 }
 
 
-template<typename State>
-static void testValid(SimpleState& state){
+static void testValid(NumEffectState& state){
   {
-    SimpleState state1=CsaString(
+    NumEffectState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI *  * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -156,7 +157,7 @@ static void testValid(SimpleState& state){
     test_state_t eState(state1);
     MoveVector moves;
     Store store(moves);
-    Escape<WHITE,test_state_t::effect_state_t,Store >::
+    Escape<WHITE,Store >::
       generateMoves(eState,eState.getPieceAt(Position(7,3)),eState.getPieceAt(Position(7,4)),store);
     {
       size_t origSize=moves.size();
@@ -167,7 +168,7 @@ static void testValid(SimpleState& state){
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(7,4),PAWN,ROOK,false,WHITE)));
   }
   {
-    SimpleState state1=CsaString(
+    NumEffectState state1=CsaString(
 "P1-KY+RY *  * -FU-OU * -KE-KY\n"
 "P2 *  *  *  * +GI-GI-KI *  * \n"
 "P3-FU * -FU-FU *  *  *  *  * \n"
@@ -189,7 +190,7 @@ static void testValid(SimpleState& state){
     test_state_t eState(state1);
     MoveVector moves;
     Store store(moves);
-    Escape<WHITE,test_state_t::effect_state_t,Store >::
+    Escape<WHITE,Store >::
       generateMoves(eState,eState.getPieceAt(Position(4,1)),eState.getPieceAt(Position(5,2)),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(5,2),KING,SILVER,false,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(3,1),KING,PTYPE_EMPTY,false,WHITE)));
@@ -201,7 +202,7 @@ static void testValid(SimpleState& state){
   MoveVector moves;
   Store store(moves);
 
-  Escape<BLACK,test_state_t::effect_state_t,Store >::
+  Escape<BLACK,Store >::
     generateMoves(eState,eState.getPieceAt(Position(8,9)),eState.getPieceAt(Position(8,3)),store);
     {
       size_t origSize=moves.size();
@@ -216,16 +217,15 @@ static void testValid(SimpleState& state){
 }
 
 void EscapeMovesTest::testValid(){
-  ::testValid<test_state_t>(state);
+  ::testValid(state);
 }
 
-template<typename State>
-static void testCapture(SimpleState& state){
+static void testCapture(NumEffectState& state){
 
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
-  Escape<BLACK,test_state_t::effect_state_t,Store >::
+  Escape<BLACK,Store >::
     generateMoves(eState,eState.getPieceAt(Position(8,9)),
 		  eState.getPieceAt(Position(8,3)),store);
     {
@@ -240,18 +240,17 @@ static void testCapture(SimpleState& state){
 }
 
 void EscapeMovesTest::testCapture(){
-  ::testCapture<test_state_t>(state);
+  ::testCapture(state);
 }
 
 /**
  * 当たりをつけられている駒を逃げる手を生成する
  */
-template<typename State>
-static void testEscape(SimpleState& state){
+static void testEscape(NumEffectState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
-  Escape<BLACK,test_state_t::effect_state_t,Store >::
+  Escape<BLACK,Store >::
     generateMoves(eState,eState.getPieceAt(Position(8,9)),
 		  eState.getPieceAt(Position(8,3)),store);
     {
@@ -272,16 +271,15 @@ static void testEscape(SimpleState& state){
 }
 
 void EscapeMovesTest::testEscape(){
-  ::testEscape<test_state_t>(state);
+  ::testEscape(state);
 }
 
 
-template<typename State>
-static void testBlocking(SimpleState& state){
+static void testBlocking(NumEffectState& state){
   test_state_t eState(state);
   MoveVector moves;
   Store store(moves);
-  Escape<BLACK,test_state_t::effect_state_t,Store >::
+  Escape<BLACK,Store >::
     generateMoves(eState,eState.getPieceAt(Position(8,9)),
 		  eState.getPieceAt(Position(8,3)),store);
     {
@@ -314,7 +312,7 @@ static void testBlocking(SimpleState& state){
   CPPUNIT_ASSERT(moves.isMember(Move(Position(8,7),GOLD,BLACK)));
   CPPUNIT_ASSERT(moves.isMember(Move(Position(8,8),GOLD,BLACK)));
   {
-  SimpleState state1=CsaString(
+  NumEffectState state1=CsaString(
 "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
 "P2 *  *  *  *  *  * -KI-KA * \n"
 "P3-FU * -FU-FU-FU-FU *  * -FU\n"
@@ -333,7 +331,7 @@ static void testBlocking(SimpleState& state){
 ).getInitialState();
   moves.clear();
   test_state_t eState1(state1);
-  Escape<WHITE,test_state_t::effect_state_t,Store >::
+  Escape<WHITE,Store >::
     generateMoves(eState1,eState1.getPieceAt(Position(3,2)),
 		  eState1.getPieceAt(Position(3,4)),store);
     {
@@ -347,10 +345,9 @@ static void testBlocking(SimpleState& state){
 }
 // 
 void EscapeMovesTest::testBlocking(){
-  ::testBlocking<test_state_t>(state);
+  ::testBlocking(state);
 }
 
-template<typename State>
 static void testMoveFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
   test_state_t neState(rec.getInitialState());
@@ -359,7 +356,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     //    std::cerr << "Before AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
-    AllMoves<NumEffectState,Store>::
+    AllMoves<Store>::
       generateMoves(neState.getTurn(),neState,store);
     //    std::cerr << "After AllGene: " << neState.pawnMask[0] << "," << neState.pawnMask[1] << std::endl;
     {
@@ -378,10 +375,10 @@ static void testMoveFile(const std::string& fileName){
 	  MoveVector escapeMoves;
 	  Store storeEscape(escapeMoves);
 	  if(neState.getTurn()==BLACK)
-	    Escape<BLACK,test_state_t::effect_state_t,Store >::
+	    Escape<BLACK,Store >::
 	      generateMoves(neState,p,p1,storeEscape);
 	  else
-	    Escape<WHITE,test_state_t::effect_state_t,Store >::
+	    Escape<WHITE,Store >::
 	      generateMoves(neState,p,p1,storeEscape);
 	  // 逃げる手は全部生成する
 	  for (size_t i=0;i<allMoves.size();i++)
@@ -429,7 +426,7 @@ void EscapeMovesTest::testMoveMember(){
   while((ifs >> fileName) && ++i<count){
     if (fileName == "") 
 	break;
-    testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
+    testMoveFile(OslConfig::testCsaFile(fileName));
   }
 }
 

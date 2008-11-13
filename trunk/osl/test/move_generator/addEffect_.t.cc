@@ -92,7 +92,7 @@ void AddEffectTest::testShort()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(6,2);
-  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<BLACK>(state,target);
   AddEffectShort<BLACK,PAWN>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size()==1);
 }
@@ -125,7 +125,7 @@ void AddEffectTest::testLong()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(6,2);
-  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<BLACK>(state,target);
   AddEffectLong<BLACK,ROOK>::generate(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 11);
   {
@@ -156,7 +156,7 @@ void AddEffectTest::testKing()
   move_action::Store store(moves);
   NumEffectState state(this->state);
   const Position target = Position(9,7);
-  NearMask nearMask=NearMask::make<SimpleState,BLACK>(state,target);
+  NearMask nearMask=NearMask::make<BLACK>(state,target);
   AddEffect<BLACK>::generateKing(state, target, store, nearMask);
   CPPUNIT_ASSERT(moves.size() == 2);
 }
@@ -554,7 +554,7 @@ static void testMoveFile(const std::string& fileName){
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);
-      AllMoves<NumEffectState,Store>::
+      AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){

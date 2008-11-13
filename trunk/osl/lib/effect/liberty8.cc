@@ -18,9 +18,6 @@ namespace effect
 
   template class Liberty8<BLACK>;
   template class Liberty8<WHITE>;
-  template Liberty8<BLACK>::Liberty8(SimpleState const&,Position);
-  template Liberty8<WHITE>::Liberty8(SimpleState const&,Position);
-
 } // namespace effect
 } // namespace osl
 // ;;; Local Variables:

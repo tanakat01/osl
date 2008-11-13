@@ -30,106 +30,105 @@ namespace osl
      * \li 相手玉の自由度が小さく，近傍に自分の利きがない時は高速に判定
      * \li 平均的にはAddEffectには速度では及ばない
      */
-    template<class State,class Action>
+    template<class Action>
     class AddEffectWithEffect
     {
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      BOOST_STATIC_ASSERT(sizeof(typename State::effect_state_t));
     public:
       /**
        * @param 最初のInt2Type : DirectionにTypeが利きを持つか
        * @param 次のInt2Type ; pawnかどうか
        */
       template<Player P>
-      static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<true>){
+      static void generateDropSub(const NumEffectState& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<true>){
       }
       template<Player P>
-      static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<false>){
+      static void generateDropSub(const NumEffectState& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<false>){
       }
       template<Player P>
-      static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<true>){
+      static void generateDropSub(const NumEffectState& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<true>){
 	if(!state.isPawnMaskSet(P,pos.x()) &&
 	   state.template hasPieceInStand<P,PAWN>())
 	  action.dropMove(pos,PAWN,P);
       }
       template<Player P>
-      static void generateDropSub(const State& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<false>){
+      static void generateDropSub(const NumEffectState& state,Position pos,Ptype ptype,Action& action,Int2Type<true>,Int2Type<false>){
 	if(state.hasPieceInStand(P,ptype))
 	  action.dropMove(pos,ptype,P);
       }
       template<Player P,Direction Dir,Ptype Type>
-      static void generateDrop(const State& state,Position pos,Action& action){
+      static void generateDrop(const NumEffectState& state,Position pos,Action& action){
 	generateDropSub<P>(state,pos,Type,action,Int2Type<PtypeDirectionTraits<Type,Dir>::canMove>(),Int2Type<Type==PAWN>());
       }
       // simple moves
       template<Player P,Ptype Type,MoveType mt>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<mt>);
+      static void generateSimpleMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<mt>);
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<CannotMove>){
+      static void generateSimpleMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<CannotMove>){
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<NoConstraint>){
+      static void generateSimpleMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<NoConstraint>){
 	SimpleMove<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimpleMove<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<OnlyPromoted>){
+      static void generateSimpleMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<OnlyPromoted>){
 	SimplePromote<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimplePromote<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateSimpleMovesToSub(const State& state,Position from,Action& action,Int2Type<OnlyBasic>){
+      static void generateSimpleMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<OnlyBasic>){
 	SimpleNoPromote<Action> ac(action);
 	state.template forEachEffectPtype<P,Type,SimpleNoPromote<Action>  >(from,ac);
       }
 
       template<Player P,Direction Dir,Ptype Type>
-      static void generateSimpleMovesTo(const State& state,Position from,Action& action);
+      static void generateSimpleMovesTo(const NumEffectState& state,Position from,Action& action);
 
       // capture moves
       template<Player P,Ptype Type,MoveType mt>
-      static void generateCaptureMovesToSub(const State& state,Position from,Action& action,Int2Type<mt>);
+      static void generateCaptureMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<mt>);
 
       template<Player P,Ptype Type>
-      static void generateCaptureMovesToSub(const State& state,Position from,Action& action,Int2Type<noMove>){
+      static void generateCaptureMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<noMove>){
       }
 
       template<Player P,Ptype Type>
-      static void generateCaptureMovesToSub(const State& state,Position from,Action& action,Int2Type<alwaysMove>){
-	AlwaysMove<State,Action> ac(state, action);
-	state.template forEachEffectPtype<P,Type,AlwaysMove<State,Action>  >(from,ac);
+      static void generateCaptureMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<alwaysMove>){
+	AlwaysMove<Action> ac(state, action);
+	state.template forEachEffectPtype<P,Type,AlwaysMove<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateCaptureMovesToSub(const State& state,Position from,Action& action,Int2Type<promoteMove>){
-	Promote<State,Action> ac(state, action);
-	state.template forEachEffectPtype<P,Type,Promote<State,Action>  >(from,ac);
+      static void generateCaptureMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<promoteMove>){
+	Promote<Action> ac(state, action);
+	state.template forEachEffectPtype<P,Type,Promote<Action>  >(from,ac);
       }
 
       template<Player P,Ptype Type>
-      static void generateCaptureMovesToSub(const State& state,Position from,Action& action,Int2Type<noPromoteMove>){
-	NoPromote<State,Action> ac(state, action);
-	state.template forEachEffectPtype<P,Type,NoPromote<State,Action>  >(from,ac);
+      static void generateCaptureMovesToSub(const NumEffectState& state,Position from,Action& action,Int2Type<noPromoteMove>){
+	NoPromote<Action> ac(state, action);
+	state.template forEachEffectPtype<P,Type,NoPromote<Action>  >(from,ac);
       }
 
 
       template<Player P,Direction Dir,Ptype Type>
-      static void generateCaptureMovesTo(const State& state,Position from,Action& action);
+      static void generateCaptureMovesTo(const NumEffectState& state,Position from,Action& action);
 
       /** including unpromoted knights*/
       template<Player P,Direction Dir>
-      static void generateEffectDir(const State& state,Position pos,Action& action);
+      static void generateEffectDir(const NumEffectState& state,Position pos,Action& action);
       /** unpomoted knights only 
        *  (1,1)に後手の桂馬の利きがあるかをチェックする際に，Position::STAND()のposition
        の升目をチェックします．この升目はPIECE_EDGEが書かれていることが想定さ
        れています．
       */
       template<Player P,Direction Dir>
-      static void generateEffectDirKnight(const State& state,Position pos,Action & action){
+      static void generateEffectDirKnight(const NumEffectState& state,Position pos,Action & action){
 	Position pos1=pos-DirectionPlayerTraits<Dir,P>::offset();
 	Piece p=state.getPieceAt(pos1);
 	if(p.isEmpty()){
@@ -141,13 +140,13 @@ namespace osl
 	  state.template forEachEffectPtype<P,KNIGHT,SimpleNoPromote<Action>  >(pos1,ac);
 	}
 	else if(canMoveOn<P>(p)){ 
-	  NoPromote<State,Action> ac(state, action);
-	  state.template forEachEffectPtype<P,KNIGHT,NoPromote<State,Action>  >(pos1,ac);
+	  NoPromote<Action> ac(state, action);
+	  state.template forEachEffectPtype<P,KNIGHT,NoPromote<Action>  >(pos1,ac);
 	}
       }
       template<Player P>
-      static void generateMoves(const State& state,Position pos,Action& action);
-      static void generateMoves(Player p, const State& state, Position pos, Action& action)
+      static void generateMoves(const NumEffectState& state,Position pos,Action& action);
+      static void generateMoves(Player p, const NumEffectState& state, Position pos, Action& action)
       {
 	if (p == BLACK)
 	  generateMoves<BLACK>(state, pos, action);
@@ -156,20 +155,20 @@ namespace osl
       }
     };				// AddEffectWithEffect
 
-    template<class State,class Action>
+    template<class Action>
     template<Player P,Direction Dir,Ptype Type>
     inline
-    void AddEffectWithEffect<State,Action>::generateSimpleMovesTo(const State& state,Position from,Action& action){
+    void AddEffectWithEffect<Action>::generateSimpleMovesTo(const NumEffectState& state,Position from,Action& action){
       // promote済みなら利くがpromoteなしでは利かない
       // 動ければ利く
       // promote済みなら利かないがpromoteすると利かない
       // どちらでも利かない
       generateSimpleMovesToSub<P,Type>(state,from,action,Int2Type<PtypeDirectionTraits<Type,Dir>::moveType >());
     }
-    template<class State,class Action>
+    template<class Action>
     template<Player P,Direction Dir,Ptype Type>
     inline
-    void AddEffectWithEffect<State,Action>::generateCaptureMovesTo(const State& state,Position from,Action& action){
+    void AddEffectWithEffect<Action>::generateCaptureMovesTo(const NumEffectState& state,Position from,Action& action){
       // promote済みなら利くがpromoteなしでは利かない
       // 動ければ利く
       // promote済みなら利かないがpromoteすると利かない

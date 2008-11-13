@@ -1,10 +1,10 @@
 #include "osl/move_classifier/kingOpenMove.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 
 template <osl::Player P>
 template <bool hasException>
 bool osl::move_classifier::KingOpenMove<P>::
-isMember(const SimpleState& state, Ptype, Position from, Position to,
+isMember(const NumEffectState& state, Ptype, Position from, Position to,
 	 Position exceptFor)
 {
   assert(! from.isPieceStand());
@@ -46,14 +46,14 @@ isMember(const SimpleState& state, Ptype, Position from, Position to,
 }
 template <osl::Player P>
 bool osl::move_classifier::KingOpenMove<P>::
-isMember(const SimpleState& state, Ptype ptype,Position from,Position to)
+isMember(const NumEffectState& state, Ptype ptype,Position from,Position to)
 {
   return isMember<false>(state, ptype, from, to, Position::STAND());
 }
 
 template <osl::Player P>
 bool osl::move_classifier::KingOpenMove<P>::
-isMember(const SimpleState& state, Ptype ptype,Position from,
+isMember(const NumEffectState& state, Ptype ptype,Position from,
 	 Position to, Position exceptFor)
 {
   return isMember<true>(state, ptype, from, to, exceptFor);

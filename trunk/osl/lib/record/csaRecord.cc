@@ -220,10 +220,10 @@ CsaFile::getRecord() const
   return rec;
 }
 
-const osl::SimpleState& osl::record::csa::
+const osl::NumEffectState osl::record::csa::
 CsaFile::getInitialState() const
 {
-  return rec.getInitialState();
+  return NumEffectState(rec.getInitialState());
 }
 
 /* ------------------------------------------------------------------------- */

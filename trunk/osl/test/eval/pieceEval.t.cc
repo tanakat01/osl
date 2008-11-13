@@ -50,7 +50,7 @@ const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 void PieceEvalTest::testSoma()
 {
-  const SimpleState state(CsaString(
+  const NumEffectState state(CsaString(
 			    "P1-KY-KE-GI-KI *  * -HI-KE * \n"
 			    "P2 * -HI *  * -KA-OU *  *  * \n"
 			    "P3-FU * -FU-FU-FU * -GI-FU-KY\n"
@@ -102,7 +102,7 @@ void PieceEvalTest::testSoma()
 
 void PieceEvalTest::testBug()
 {
-  const SimpleState state=CsaString(
+  const NumEffectState state=CsaString(
     "P1-KY-KE * -KI *  *  * -KE-KY\n"
     "P2 * -OU-GI * -KI * -HI *  * \n"
     "P3 * -FU *  * -FU-GI-KA * -FU\n"
@@ -115,7 +115,7 @@ void PieceEvalTest::testBug()
     "P-00FU00FU\n"
     "+\n").getInitialState();
   const PieceEval ev(state);
-  int ret=ev.computeDiffAfterMove<SimpleState,BLACK>
+  int ret=ev.computeDiffAfterMove<BLACK>
     (state, Move(Position(5,6),Position(5,5),PAWN,PTYPE_EMPTY,false,BLACK));
   CPPUNIT_ASSERT_EQUAL(0, ret);
 }
@@ -216,7 +216,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const PawnMaskState&)state, m);
+      PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(Pawn*2, rets);
 
   }
@@ -231,7 +231,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
     // ただ取りなので得するはず
     CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     const int rets = 
-      PieceEval::computeDiffAfterMoveForRP((const PawnMaskState&)state, m);
+      PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(Pawn*2, rets);
   }
 }

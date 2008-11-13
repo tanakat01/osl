@@ -683,7 +683,7 @@ osl::Move osl::search::AlphaBeta3::nextMove()
     node.move_index = 0;
     node.moves.clear();
     if (node.in_check) {
-      move_generator::Escape<P,NumEffectState,move_action::Store>::
+      move_generator::Escape<P,move_action::Store>::
 	generateMoves(state,state.getKingPiece<P>(),store);
       node.move_type = KingEscape; // fall through
     } // fall through
@@ -750,7 +750,7 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
 	|| (extended_futility_pruning_enabled && node.height < 200
 	    && EvalTraits<P>::betterThan(node.alpha, node.eval.value() + extended_futility_margin*EvalTraits<P>::delta))) {
       // generation considering futility pruning
-      move_generator::AllMoves<NumEffectState, move_action::Store>::generateMovesOnBoard<P>(state, store);
+      move_generator::AllMoves<move_action::Store>::generateMovesOnBoard<P>(state, store);
     }
   }
 #if 1
@@ -767,7 +767,7 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
     return;
   }
 #  endif
-  move_generator::AllMoves<NumEffectState, move_action::Store>::generateMoves<P>(state, store);
+  move_generator::AllMoves<move_action::Store>::generateMoves<P>(state, store);
   if (node.alpha != node.beta || node.height > 300)
     std::sort(node.moves.begin(), node.moves.end(), move_order::CaptureEstimation(state));
 #else
@@ -809,7 +809,7 @@ generateCapture(const NumEffectState& state, SearchInfo& node)
   }
   // promote
   all.clear();
-  move_generator::Promote<P,NumEffectState,move_action::Store>::
+  move_generator::Promote<P,move_action::Store>::
     generateMoves(state, store);
   for (size_t i=0; i<all.size(); ++i) {
     if (See::see(state, all[i]) > 0) {
@@ -861,7 +861,7 @@ generateCaptureAll(const NumEffectState& state, SearchInfo& node)
       move_generator::Capture<P>::generate(state, p.position(), store);
     }
   }
-  move_generator::Promote<P,NumEffectState,move_action::Store>::
+  move_generator::Promote<P,move_action::Store>::
     generateMoves(state, store);
   for (int j=PtypeTraits<PAWN>::indexMin; j<PtypeTraits<PAWN>::indexLimit; ++j) {
     const Piece p = state.getPieceOf(j);
@@ -889,7 +889,7 @@ quiesceRoot()
   int best_value = static_value;
   if (node.in_check) {
     node.moves.clear();
-    move_generator::Escape<P,NumEffectState,move_action::Store>::
+    move_generator::Escape<P,move_action::Store>::
       generateMoves(state,state.getKingPiece<P>(),store);
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     
@@ -990,7 +990,7 @@ quiesce()
 
   if (node.in_check) {
     node.moves.clear();
-    move_generator::Escape<P,NumEffectState,move_action::Store>::
+    move_generator::Escape<P,move_action::Store>::
       generateMoves(state,state.getKingPiece<P>(),store);
     best_value = threatmatePenalty(P)+depth*EvalTraits<P>::delta*2;
     

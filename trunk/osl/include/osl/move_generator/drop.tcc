@@ -6,33 +6,29 @@ namespace osl
 {
   namespace move_generator
   {
-    template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<BLACK>){
+    bool isPawnMaskSet(NumEffectState const& state,int x,BitXmask pawnMask,Int2Type<BLACK>){
       return pawnMask.isSet(x);
     }
-    template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,BitXmask pawnMask,Int2Type<WHITE>){
+    bool isPawnMaskSet(NumEffectState const& state,int x,BitXmask pawnMask,Int2Type<WHITE>){
       return pawnMask.isSet(x);
     }
 
-    template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<BLACK>){
-      return state.template isPawnMaskSet<BLACK>(x);
+    bool isPawnMaskSet(NumEffectState const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<BLACK>){
+      return state.isPawnMaskSet<BLACK>(x);
     }
-    template<class State>
     inline
-    bool isPawnMaskSet(State const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<WHITE>){
-      return state.template isPawnMaskSet<WHITE>(x);
+    bool isPawnMaskSet(NumEffectState const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<WHITE>){
+      return state.isPawnMaskSet<WHITE>(x);
     }
 
 
-    template<class State,class Action>
+    template<class Action>
     template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-    void Drop<State, Action>::
-    generateDropMoves(const State& state,Action& action,PawnMaskT pawnMask)
+    void Drop<Action>::
+    generateDropMoves(const NumEffectState& state,Action& action,PawnMaskT pawnMask)
     {
       if(hasPawn || hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook){
 	if(hasPawn){
@@ -62,10 +58,10 @@ namespace osl
     /**
      * 行どころの無い駒を打てない反則を，効率的に処理しようとしているようだ．
      */
-    template<class State,class Action>
+    template<class Action>
     template<Player P,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-    void Drop<State, Action>::
-    generateDropMovesX(const State& state,Action& action,int x)
+    void Drop<Action>::
+    generateDropMovesX(const NumEffectState& state,Action& action,int x)
     {
       assert(hasPawn || hasLance || hasKnight || hasSilver || hasGold || hasBishop || hasRook);
       if(P==BLACK){
@@ -181,10 +177,10 @@ namespace osl
   } // namespace move_generator
 } // namespace osl
 
-template<class State,class Action>
+template<class Action>
 template<osl::Player P>
-void osl::move_generator::Drop<State,Action>::
-generateMoves(const State& state,Action& action)
+void osl::move_generator::Drop<Action>::
+generateMoves(const NumEffectState& state,Action& action)
 {
   if(state.template hasPieceOnStand<PAWN>(P))
     generateDropMovesPawn<P,misc::EmptyType,true>(state,action,misc::EmptyType());
@@ -192,11 +188,11 @@ generateMoves(const State& state,Action& action)
     generateDropMovesPawn<P,misc::EmptyType,false>(state,action,misc::EmptyType());
 }
 
-template<class State,class Action>
+template<class Action>
 template<osl::Player P,typename PawnMaskT,
 	 bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold>
-void osl::move_generator::Drop<State,Action>::
-generateDropMovesGold(const State& state,Action& action,PawnMaskT pawnMask)
+void osl::move_generator::Drop<Action>::
+generateDropMovesGold(const NumEffectState& state,Action& action,PawnMaskT pawnMask)
 {
   if(state.template hasPieceOnStand<BISHOP>(P))
     generateDropMovesBishop<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,true>(state,action,pawnMask);
@@ -205,10 +201,10 @@ generateDropMovesGold(const State& state,Action& action,PawnMaskT pawnMask)
 }
 
 
-template<class State,class Action>
+template<class Action>
 template<osl::Player P>
-void osl::move_generator::Drop<State,Action>::
-generateMovesWithPawnMask(const State& state,Action& action,BitXmask pawnMask)
+void osl::move_generator::Drop<Action>::
+generateMovesWithPawnMask(const NumEffectState& state,Action& action,BitXmask pawnMask)
 {
   if(state.template hasPieceOnStand<PAWN>(P))
     generateDropMovesPawn<P,BitXmask,true>(state,action,pawnMask);

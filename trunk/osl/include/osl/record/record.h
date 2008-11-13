@@ -2,7 +2,7 @@
 #define _RECORD_H
 #include "osl/record/searchInfo.h"
 #include "osl/move.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
 #include <boost/ptr_container/ptr_vector.hpp>
 #include <iosfwd>
@@ -92,7 +92,7 @@ namespace osl
       void setPlayer(Player player,const std::string& str);
       const std::string& getPlayer(Player player) const;
       void setInitialState(const SimpleState& state);
-      SimpleState const& getInitialState() const;
+      const NumEffectState getInitialState() const;
       int addNodeRecord();
       int addMoveRecord(const MoveRecord& moveRecord);
       NodeRecord* nodeOf(int index);

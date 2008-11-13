@@ -2,7 +2,7 @@
 #define _GENERATE_OPEN_MOVES_H
 #include "osl/move_generator/pieceOnBoard.h"
 #include "osl/move_action/concept.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
 // Open<StoreMoveAction> 以外の組み合わせで使うときは
 // open.tcc もinclude すること (但しコンパイル時間がかかるので推奨しない)
@@ -20,27 +20,26 @@ namespace osl
     class Open
     {
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      // BOOST_STATIC_ASSERT(sizeof(typename State::simple_board_t));
 
       template<class Action,Ptype Type,PromoteType CanP,Direction Dir,bool B>
-      static void generateMoveNotDir3(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<B>);
+      static void generateMoveNotDir3(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<B>);
 
       template<class Action,Ptype Type,PromoteType CanP,Direction Dir>
-      static void generateMoveNotDir3(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<true>);
+      static void generateMoveNotDir3(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<true>);
 
       template<class Action,Ptype Type,PromoteType CanP,Direction Dir>
-      static void generateMoveNotDir3(const SimpleState&, Piece, Action&, Position, Int2Type<false>){
+      static void generateMoveNotDir3(const NumEffectState&, Piece, Action&, Position, Int2Type<false>){
 	// no call
       }
 
       template<class Action,Ptype Type,Direction Dir,PromoteType CanP,Direction MoveDir>
-      static void generateMoveNotDir2(const SimpleState& state,Piece p,Action& action,Position to){
+      static void generateMoveNotDir2(const NumEffectState& state,Piece p,Action& action,Position to){
 	generateMoveNotDir3<Action,Type,CanP,MoveDir>(state,p,action,to,
 						 Int2Type<Dir!=DirectionTraitsGen<MoveDir>::primDir && PtypeDirectionTraits<Type,MoveDir>::hasMove>());
       }
 
       template<class Action,Ptype Type,Direction Dir,PromoteType CanP>
-      static void generateMoveNotDir1(const SimpleState& state,Piece p,Action& action,Position to){
+      static void generateMoveNotDir1(const NumEffectState& state,Piece p,Action& action,Position to){
 	generateMoveNotDir2<Action,Type,Dir,CanP,UL>(state,p,action,to);
 	generateMoveNotDir2<Action,Type,Dir,CanP,U>(state,p,action,to);
 	generateMoveNotDir2<Action,Type,Dir,CanP,UR>(state,p,action,to);
@@ -62,7 +61,7 @@ namespace osl
       }
 
       template<class Action,Ptype Type,Direction Dir>
-      static void generateMoveNotDirSub(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<true>){
+      static void generateMoveNotDirSub(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<true>){
 	if (p.position().template canPromote<P>())
 	  generateMoveNotDir1<Action,Type,Dir,CanPromoteType>(state,p,action,to);
 	else{
@@ -72,13 +71,13 @@ namespace osl
       }
 
       template<class Action,Ptype Type,Direction Dir>
-      static void generateMoveNotDirSub(const SimpleState& state,Piece p,Action& action,Position to,Int2Type<false>){
+      static void generateMoveNotDirSub(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<false>){
 	generateMoveNotDir1<Action,Type,Dir,NoPromoteType>(state,p,action,to);
       }
 
     public:
       template<class Action,Ptype Type,Direction Dir>
-      static void generateMoveNotDir(const SimpleState& state,Piece p,Action& action,Position to);
+      static void generateMoveNotDir(const NumEffectState& state,Piece p,Action& action,Position to);
 
 
       /**
@@ -86,10 +85,10 @@ namespace osl
        * ただし，toに対する利きが生ずるものは除く
        */
       template<class Action,Direction Dir>
-      static void generateOpenAttack(const SimpleState& state,Piece p,Action& action,Position to);
+      static void generateOpenAttack(const NumEffectState& state,Piece p,Action& action,Position to);
 
       template<class Action>
-      static void generate(const SimpleState& state,Piece p,Action& action,Position to,Direction dir);
+      static void generate(const NumEffectState& state,Piece p,Action& action,Position to,Direction dir);
       
     };
 
@@ -97,7 +96,7 @@ namespace osl
     {
       template<class Action>
       static void 
-      generate(Player pl,const SimpleState& state,Piece p,
+      generate(Player pl,const NumEffectState& state,Piece p,
 	       Action& action,Position to,Direction dir)
       {
 	if (pl == BLACK)

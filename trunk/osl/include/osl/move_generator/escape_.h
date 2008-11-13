@@ -26,11 +26,11 @@ namespace osl
      * 王手に関しては以前は結果的に逃げていない手も生成していたが
      * 修正する予定
      */
-    template<Player P,class State,class Action>
+    template<Player P,class Action>
     class Escape
     {
       //      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      typedef move_action::NotKingOpenFilter<P,State,Action> safe_action_t;
+      typedef move_action::NotKingOpenFilter<P,Action> safe_action_t;
 //    private:
     public:
       /**
@@ -38,19 +38,19 @@ namespace osl
        * 逃げ出す駒で取る手は生成しない（2003/5/12）
        * @param target toru koma no pos
        */
-      static void generateCaptureKing(const State& state,Piece p,Position target,safe_action_t& action) {
+      static void generateCaptureKing(const NumEffectState& state,Piece p,Position target,safe_action_t& action) {
 	Capture<P>::escapeByCapture(state,target,p,action);
       }
-      static void generateCapture(const State& state,Piece p,Position target,Action& action) {
+      static void generateCapture(const NumEffectState& state,Piece p,Position target,Action& action) {
 	Capture<P>::escapeByCapture(state,target,p,action);
       }
       template<Ptype Type>
-      static void generateEscape(const State& state,Piece p,Action& action,Int2Type<Type>);
+      static void generateEscape(const NumEffectState& state,Piece p,Action& action,Int2Type<Type>);
       /**
        * @param p 逃げ出す駒
        */
       template<Ptype Type>
-      static void generateEscape(const State& state,Piece p,Action& action){
+      static void generateEscape(const NumEffectState& state,Piece p,Action& action){
 	/**
 	 * @param 王の場合だけ特別扱いできる
 	 */
@@ -77,14 +77,14 @@ namespace osl
 	else
 #endif
 	{
-	  typedef move_action::NoEffectFilter<P,State,Action> CheckAction;
+	  typedef move_action::NoEffectFilter<P,Action> CheckAction;
 	  CheckAction checkAction(state,action,p.position());
 	  PieceOnBoardType<P,Type>::generate(state,p,checkAction);
 	}
       }
 
       template<Ptype Type>
-      static void generateDrop(const State& state,Position to,Action& action){
+      static void generateDrop(const NumEffectState& state,Position to,Action& action){
 	if(state.template hasPieceOnStand<Type>(P)){
 	  if((Type!=PAWN || !state.isPawnMaskSet(P,to.x())) &&
 	     PtypePlayerTraits<Type,P>::canDropTo(to)){
@@ -93,24 +93,24 @@ namespace osl
 	}
       }
 
-      static void generateDropAll(const State& state,Position to,Action& action);
+      static void generateDropAll(const NumEffectState& state,Position to,Action& action);
       /**
        * 合駒 
        */
-      static void generateBlocking(const State& state,Piece p,Position from,Action& action);
-      static void generateBlockingKing(const State& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
+      static void generateBlocking(const NumEffectState& state,Piece p,Position from,Action& action);
+      static void generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
     public:
-      static void generateKingEscape(const State& state,Move last_move,Action& action);
+      static void generateKingEscape(const NumEffectState& state,Move last_move,Action& action);
 
       /** 
        * @param p 例えば king
        */
       template<Ptype Type>
-      static void generateMovesBy(const State& state,Piece p,Piece attackerPiece,Action& action);
+      static void generateMovesBy(const NumEffectState& state,Piece p,Piece attackerPiece,Action& action);
       template<Ptype Type>
-      static void generateMovesBy(const State& state,Piece p,Move last_move,Action& action);
+      static void generateMovesBy(const NumEffectState& state,Piece p,Move last_move,Action& action);
       template<Ptype Type>
-      static void generateMovesBy(const State& state,Piece p,Action& action);
+      static void generateMovesBy(const NumEffectState& state,Piece p,Action& action);
     
       /**
        * 逃げる手を生成
@@ -121,37 +121,37 @@ namespace osl
        * @param piece 逃げる駒
        * @param last_move - 前の手
        */
-      static /* inline */ void generateMoves(const State& state,Piece piece,Move last_move,Action& action);
+      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Move last_move,Action& action);
       /**
        */
-      static /* inline */ void generateMoves(const State& state,Piece piece,const Piece attackerPiece,Action& action);
+      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,const Piece attackerPiece,Action& action);
       /**
        * last_move以前からで利きを逃れる
        */
-      static /* inline */ void generateMoves(const State& state,Piece piece,Action& action);
+      static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Action& action);
     };
 
     template <Player P>
     struct GenerateEscape
     {
-      template <class State, class Action>
-      static void generate(const State& state, Piece piece, Action& a)
+      template <class Action>
+      static void generate(const NumEffectState& state, Piece piece, Action& a)
       {
-	Escape<P,State,Action>::generateMoves(state, piece, a);
+	Escape<P,Action>::generateMoves(state, piece, a);
       }
     };
     struct GenerateEscapeOfTurn
     {
-      template <class State, class Action>
-      static void generate(const State& state, Piece piece, Action& a)
+      template <class Action>
+      static void generate(const NumEffectState& state, Piece piece, Action& a)
       {
 	if (state.getTurn() == BLACK)
 	{
-	  Escape<BLACK,State,Action>::generateMoves(state, piece, a);
+	  Escape<BLACK,Action>::generateMoves(state, piece, a);
 	}
 	else
 	{
-	  Escape<WHITE,State,Action>::generateMoves(state, piece, a);
+	  Escape<WHITE,Action>::generateMoves(state, piece, a);
 	}
       }
     };
@@ -159,8 +159,7 @@ namespace osl
   } // namespace move_generator
   struct GenerateEscapeKing
   {
-    template <class State>
-    static void generate(const State& state, container::MoveVector& out);
+    static void generate(const NumEffectState& state, container::MoveVector& out);
   };
   using move_generator::GenerateEscape;
 } // namespace osl

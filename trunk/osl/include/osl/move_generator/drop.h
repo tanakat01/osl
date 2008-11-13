@@ -1,11 +1,7 @@
 #ifndef _GENERATE_DROP_MOVES_H
 #define _GENERATE_DROP_MOVES_H
 
-#include "osl/player.h"
-#include "osl/ptype.h"
-#include "osl/position.h"
-#include "osl/direction.h"
-#include "osl/piece.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
 #include "osl/container/bitXmask.h"
 #include <boost/static_assert.hpp>
@@ -17,21 +13,19 @@ namespace osl
     /**
      * 打つ手を生成
      */
-    template<class State,class Action>
+    template<class Action>
     class Drop
     {
-      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      BOOST_STATIC_ASSERT(sizeof(typename State::simple_board_t));
-    
+      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);    
     private:
       template<Player P,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-      static void generateDropMovesX(const State& state,Action& action,int x);
+      static void generateDropMovesX(const NumEffectState& state,Action& action,int x);
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>
-      static void generateDropMoves(const State& state,Action& action,PawnMaskT pawnMask);
+      static void generateDropMoves(const NumEffectState& state,Action& action,PawnMaskT pawnMask);
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop>
-      static void generateDropMovesBishop(const State& state,Action& action,PawnMaskT pawnMask){
+      static void generateDropMovesBishop(const NumEffectState& state,Action& action,PawnMaskT pawnMask){
 	if(state.template hasPieceOnStand<ROOK>(P))
 	  generateDropMoves<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,hasGold,hasBishop,true>(state,action,pawnMask);
 	else
@@ -39,10 +33,10 @@ namespace osl
       }
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold>
-      static void generateDropMovesGold(const State& state,Action& action,PawnMaskT pawnMask);
+      static void generateDropMovesGold(const NumEffectState& state,Action& action,PawnMaskT pawnMask);
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver>
-      static void generateDropMovesSilver(const State& state,Action& action,PawnMaskT pawnMask){
+      static void generateDropMovesSilver(const NumEffectState& state,Action& action,PawnMaskT pawnMask){
 	if(state.template hasPieceOnStand<GOLD>(P))
 	  generateDropMovesGold<P,PawnMaskT,hasPawn,hasLance,hasKnight,hasSilver,true>(state,action,pawnMask);
 	else
@@ -50,7 +44,7 @@ namespace osl
       }
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance,bool hasKnight>
-      static void generateDropMovesKnight(const State& state,Action& action,PawnMaskT pawnMask){
+      static void generateDropMovesKnight(const NumEffectState& state,Action& action,PawnMaskT pawnMask){
 	if(state.template hasPieceOnStand<SILVER>(P))
 	  generateDropMovesSilver<P,PawnMaskT,hasPawn,hasLance,hasKnight,true>(state,action,pawnMask);
 	else
@@ -58,7 +52,7 @@ namespace osl
       }
 
       template<Player P,typename PawnMaskT,bool hasPawn,bool hasLance>
-      static void generateDropMovesLance(const State& state,Action& action,PawnMaskT pawnMask){
+      static void generateDropMovesLance(const NumEffectState& state,Action& action,PawnMaskT pawnMask){
 	if(state.template hasPieceOnStand<KNIGHT>(P))
 	  generateDropMovesKnight<P,PawnMaskT,hasPawn,hasLance,true>(state,action,pawnMask);
 	else
@@ -66,7 +60,7 @@ namespace osl
       }
 
       template<Player P,typename PawnMaskT,bool hasPawn>
-      static void generateDropMovesPawn(const State& state,Action& action,PawnMaskT pawnMask){
+      static void generateDropMovesPawn(const NumEffectState& state,Action& action,PawnMaskT pawnMask){
 	if(state.template hasPieceOnStand<LANCE>(P))
 	  generateDropMovesLance<P,PawnMaskT,hasPawn,true>(state,action,pawnMask);
 	else
@@ -74,9 +68,9 @@ namespace osl
       }
     public:
       template<Player P>
-      static void generateMoves(const State& state,Action& action);
+      static void generateMoves(const NumEffectState& state,Action& action);
       template<Player P>
-      static void generateMovesWithPawnMask(const State& state,Action& action,BitXmask pawnMask);      
+      static void generateMovesWithPawnMask(const NumEffectState& state,Action& action,BitXmask pawnMask);      
     };
   } // namespace move_generator
 } // namespace osl
