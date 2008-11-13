@@ -1638,15 +1638,20 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 
     // clean up losing moves
     for (size_t i=0; i<raw_moves.size(); ++i) {
-      const HashKey key = this->currentHash().newHashWithMove(raw_moves[i].getMove());
+      const Move m = raw_moves[i].getMove();
+      const HashKey key = this->currentHash().newHashWithMove(m);
       const SimpleHashRecord *record = this->table->find(key);
       if (record) {
 	if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)
 	    && this->isWinValue(alt(P), record->lowerBound()))
 	  continue;
       }
-      if (this->root_ignore_moves && this->root_ignore_moves->isMember(raw_moves[i].getMove()))
+      if (this->root_ignore_moves && this->root_ignore_moves->isMember(m))
 	continue;
+      if (! m.isDrop() && m.ptype() != KING
+	  && move_classifier::KingOpenMove<P>::isMember(this->state(), m.ptype(), m.from(), m.to()))
+	continue;
+
       raw_moves[i].setLogProbAtMost(limit);
       moves.push_back(raw_moves[i]);
     }
