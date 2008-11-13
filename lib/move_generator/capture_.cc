@@ -34,8 +34,8 @@ namespace osl
     escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
     template void Capture<WHITE>::
     escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
-    template void osl::move_generator::Capture<(osl::Player)0>::generate<move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
-    template void osl::move_generator::Capture<(osl::Player)-1>::generate<move_action::Store>(osl::NumSimpleEffect<osl::PawnMaskState> const&, osl::Position, osl::move_action::Store&);
+    template void osl::move_generator::Capture<(osl::Player)0>::generate<move_action::Store>(NumEffectState const&, osl::Position, osl::move_action::Store&);
+    template void osl::move_generator::Capture<(osl::Player)-1>::generate<move_action::Store>(NumEffectState const&, osl::Position, osl::move_action::Store&);
 #endif
   } // namespace move_generator
 } // namespace osl

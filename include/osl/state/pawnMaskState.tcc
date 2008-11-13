@@ -1,3 +1,4 @@
+#if 0
 /* PawnMaskState.tcc
  */
 #ifndef _PAWN_MASK_STATE_TCC
@@ -61,3 +62,4 @@ namespace osl
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
+#endif

@@ -10,6 +10,7 @@
 #include "osl/ptypeTraits.h"
 #include "osl/piece.h"
 #include "osl/container/pieceMask.h"
+#include "osl/container/bitXmask.h"
 #include "osl/effectContent.h"
 #include "osl/move.h"
 #include "osl/player.h"
@@ -32,19 +33,12 @@ namespace osl
 
     class SimpleState
     {
-      /**
-       * 常に偽となる functor
-       */
-      class NotEmpty{
-      public:
-	bool operator()(Position) const{ return false; }
-      };
     private:
       friend std::ostream& operator<<(std::ostream& os,const SimpleState& state);
       friend bool operator==(const SimpleState& st1,const SimpleState& st2);
       typedef SimpleState state_t;
     public:
-      static const bool hasPawnMask=false;
+      static const bool hasPawnMask=true;
     protected:
       PieceMask used_mask;
       CArray<PieceMask,2> stand_mask;
@@ -53,8 +47,9 @@ namespace osl
        * 全てのpieceが登録されている
        */
       CArray<Piece,Piece::SIZE> pieces;
+      CArray<BitXmask,2> pawnMask;
 
-      /** 手番. 長期的には消すかもしれないが当分は必要 */
+      /** 手番 */
       Player turn;
 
       friend class osl::apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>;
@@ -76,6 +71,9 @@ namespace osl
       void init();
       /** ハンディに応じた初期状態に初期化 */
       void init(Handicap h);
+      // private:
+      void initPawnMask();
+    public:
       const Piece getPieceOf(int num) const{
 	return pieces[num];
       }
@@ -122,29 +120,24 @@ namespace osl
 	return standMask(BLACK).test(num) 
 	  || standMask(WHITE).test(num);
       }
-#if 1
-      template<Player P>
-      bool isPawnMaskSet(int x) const{
-	Position pos(x,(P==BLACK ? 2 : 1));
-	Piece p1=getPieceAt(pos);
-	Piece p2=getPieceAt(pos+DirectionTraits<D>::blackOffset());
-	Piece p3=getPieceAt(pos+DirectionTraits<D>::blackOffset()*2);
-	Piece p4=getPieceAt(pos+DirectionTraits<D>::blackOffset()*3);
-	Piece p5=getPieceAt(pos+DirectionTraits<D>::blackOffset()*4);
-	Piece p6=getPieceAt(pos+DirectionTraits<D>::blackOffset()*5);
-	Piece p7=getPieceAt(pos+DirectionTraits<D>::blackOffset()*6);
-	Piece p8=getPieceAt(pos+DirectionTraits<D>::blackOffset()*7);
-	return (p1.ptypeOMask(newPtypeO(P,PAWN))
-		& p2.ptypeOMask(newPtypeO(P,PAWN))
-		& p3.ptypeOMask(newPtypeO(P,PAWN))
-		& p4.ptypeOMask(newPtypeO(P,PAWN))
-		& p5.ptypeOMask(newPtypeO(P,PAWN))
-		& p6.ptypeOMask(newPtypeO(P,PAWN))
-		& p7.ptypeOMask(newPtypeO(P,PAWN))
-		& p8.ptypeOMask(newPtypeO(P,PAWN)))==0;
+      // protected:
+      /** (internal) */
+      void clearPawn(Player pl,Position pos){
+	pawnMask[pl].clear(pos);
       }
-      bool isPawnMaskSet(Player player, int x) const;
-#endif
+      /** (internal) */
+      void setPawn(Player pl,Position pos){
+	pawnMask[pl].set(pos);
+      }
+    public:      
+      bool isPawnMaskSet(Player player, int x) const
+      {
+	return pawnMask[player].isSet(x);
+      }
+
+      template<Player P>
+      bool isPawnMaskSet(int x)const {return isPawnMaskSet(P,x); }
+
       void setPiece(Player player,Position pos,Ptype ptype);
       void setPieceAll(Player player);
 
@@ -357,9 +350,19 @@ namespace osl
       Piece oldPiece;
       int num;
       prologue(s, from, to, promoteMask, oldPiece, num);
-      s.changeTurn();
-      func(to);
-      s.changeTurn();
+      if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
+      {
+	s.clearPawn(P,from);
+	s.changeTurn();
+	func(to);
+	s.changeTurn();
+	s.setPawn(P,from);
+      }
+      else{
+	s.changeTurn();
+	func(to);
+	s.changeTurn();
+      }
       epilogue(s, from, to, oldPiece, num);
     }
 
@@ -421,9 +424,21 @@ namespace osl
       Piece oldPiece;
       int num, numIndex, numLow;
       prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
-      s.changeTurn();
-      func(to);
-      s.changeTurn();
+
+      if (ptype==PAWN)
+      {
+	s.setPawn(P,to);
+	s.changeTurn();
+	func(to);
+	s.changeTurn();
+	s.clearPawn(P,to);
+      }
+      else
+      {
+	s.changeTurn();
+	func(to);
+	s.changeTurn();
+      }
       epilogue(s, to, oldPiece, num, numIndex, numLow);
     }
 
@@ -485,7 +500,26 @@ namespace osl
       prologue(s, from, to, target, promoteMask,
 	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
       s.changeTurn();
-      func(to);
+      if (capturePtype==PAWN){
+	s.clearPawn(PlayerTraits<P>::opponent,to);
+	if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
+	  s.clearPawn(P,from);
+	  func(to);
+	  s.setPawn(P,from);
+	}
+	else{
+	  func(to);
+	}
+	s.setPawn(PlayerTraits<P>::opponent,to);
+      }
+      else if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit){
+	s.clearPawn(P,from);
+	func(to);
+	s.setPawn(P,from);
+      }
+      else{
+	func(to);
+      }
       s.changeTurn();
 
       epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);

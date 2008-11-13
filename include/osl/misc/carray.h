@@ -8,6 +8,9 @@
 #include <algorithm>
 #include <iterator>
 #include <boost/type_traits.hpp>
+
+#define CONSERVATIVE_PLAYER_ACCESS
+
 namespace osl
 {
   namespace misc

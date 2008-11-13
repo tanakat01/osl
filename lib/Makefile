@@ -76,6 +76,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	effect/numBitmapEffect.o effect/boardBitMask.o \
 	effect/liberty8.o effect/liberty8Table.o effect/moveSignature.o \
+	effect/numSimpleEffect.o \
 	apply_move/doUndoMoveLock.o mobility/allMobility.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
@@ -96,7 +97,6 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/experimental/mobility.o eval/experimental/kingTable.o \
 	eval/experimental/king8.o eval/experimental/minorPiece.o \
 	eval/experimental/majorPiece.o eval/experimental/progress.o \
-	state/pawnMaskState.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \

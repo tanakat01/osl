@@ -4,7 +4,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/state/numEffectState.h"
-#include "osl/state/simpleState.tcc"
+#include "osl/effect/numSimpleEffect.tcc"
 
 #include "osl/container/pieceVector.h"
 #include "osl/effect_action/storePiece.h"

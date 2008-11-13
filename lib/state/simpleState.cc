@@ -3,10 +3,9 @@
 
 #include "osl/state/simpleState.h"
 #include "osl/state/simpleState.tcc"
-#include "osl/apply_move/doUndoMoveLock.h"
-#include "osl/apply_move/doUndoMoveLock.tcc"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
+#include "osl/record/csaIOError.h"
 #include "osl/pieceTable.h"
 #include "osl/pieceStand.h"
 #include <iostream>
@@ -18,6 +17,25 @@ osl::SimpleState::SimpleState() {
 
 osl::SimpleState::SimpleState(Handicap h) {
   init(h);
+}
+
+void osl::SimpleState::initPawnMask(){
+  pawnMask[0].clearAll();
+  pawnMask[1].clearAll();
+  for(int num=PtypeTraits<PAWN>::indexMin;
+      num< PtypeTraits<PAWN>::indexLimit; num++){
+    Piece p=getPieceOf(num);
+    Player player=p.owner();
+    Position pos=p.position();
+    if(!pos.isPieceStand() && !p.isPromotedNotKingGold()){
+      if (isPawnMaskSet(player,pos.x()))
+      {
+	throw CsaIOError("2FU!");
+      }
+      pawnMask[player].set(pos);
+    }
+  }
+  assert(isConsistent());
 }
 
 void osl::SimpleState::init() {
@@ -33,6 +51,8 @@ void osl::SimpleState::init() {
   stand_mask[BLACK].resetAll();
   stand_mask[WHITE].resetAll();
   used_mask.resetAll();
+  pawnMask[0].clearAll();
+  pawnMask[1].clearAll();
 }
   
 
@@ -76,6 +96,8 @@ void osl::SimpleState::init(Handicap h) {
   //
   setPiece(BLACK,Position(2,8),ROOK);
   setPiece(WHITE,Position(8,2),ROOK);
+
+  initPawnMask();
 }
   
 
@@ -95,6 +117,8 @@ void osl::SimpleState::setPiece(Player player,Position pos,Ptype ptype) {
 	stand_mask[player].set(num);
       else{
 	setBoard(pos,p);
+	if (ptype==PAWN)
+	  pawnMask[player].set(pos);
       }
       return;
     }
@@ -204,6 +228,31 @@ bool osl::SimpleState::isConsistent(bool show_error) const
 	if (show_error) std::cerr << p0 << " must be offboard" << std::endl;
 	return false;
       }
+    }
+  }
+  // pawnMask;
+  {
+    CArray<BitXmask,2> pawnMask1;
+    pawnMask1[0].clearAll();
+    pawnMask1[1].clearAll();
+    for (int num=PtypeTraits<PAWN>::indexMin;
+	 num<PtypeTraits<PAWN>::indexLimit;num++){
+      if (isOnBoard(num)){
+	Piece p=getPieceOf(num);
+	if (!p.isPromotedNotKingGold()){
+	  pawnMask1[playerToIndex(p.owner())].set(p.position());
+	}
+      }
+    }
+    if ((pawnMask[0]!=pawnMask1[0])
+	|| (pawnMask[1]!=pawnMask1[1]))
+    {
+      if (show_error) 
+	std::cerr << "pawnMask "
+		  << pawnMask[0] << "!=" << pawnMask1[0] 
+		  << " || " <<  pawnMask[1] << "!=" << pawnMask1[1]
+		  << std::endl;
+      return false;
     }
   }
   return true;
@@ -417,6 +466,8 @@ void osl::SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
     apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
       prologue(*this, from, to, promoteMask, oldPiece, num);
   }
+  if (promoteMask!=0 && num<PtypeTraits<PAWN>::indexLimit)
+    clearPawn(getTurn(), from);
 }
 
 void osl::SimpleState::doDropMove(Position to,Ptype ptype)
@@ -431,6 +482,8 @@ void osl::SimpleState::doDropMove(Position to,Ptype ptype)
     apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
       prologue(*this, ptype, to, oldPiece, num, numIndex, numLow);
   }
+  if (ptype==PAWN)
+    setPawn(getTurn(),to);
 }
 
 void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,int promoteMask)
@@ -451,6 +504,10 @@ void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,in
       prologue(*this, from, to, target, promoteMask,
 	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
   }
+  if (capturePtype==PAWN)
+    clearPawn(alt(getTurn()),to);
+  if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+    clearPawn(getTurn(),from);
 }
 
 /**
@@ -468,6 +525,7 @@ osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
       newState.setPiece(p.owner(),p.position(),p.ptype());
     }
   }
+  newState.initPawnMask();
   return newState;
 }
 
@@ -494,6 +552,7 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
     }
   }
   assert(done);
+  newState.initPawnMask();
   return newState;
 }
 
@@ -505,6 +564,7 @@ const osl::state::SimpleState osl::state::SimpleState::rotate180() const
     ret.setPiece(alt(p.owner()), p.position().rotate180Safe(), p.ptype());
   }
   ret.setTurn(alt(getTurn()));
+  ret.initPawnMask();
   return ret;
 }
 
@@ -516,18 +576,9 @@ const osl::state::SimpleState osl::state::SimpleState::flipHorizontal() const
     ret.setPiece(p.owner(), p.position().flipHorizontal(), p.ptype());
   }
   ret.setTurn(getTurn());
+  ret.initPawnMask();
   return ret;
 }
-
-bool osl::state::
-SimpleState::isPawnMaskSet(Player player, int x) const 
-{
-  if (player==BLACK)
-    return isPawnMaskSet<BLACK>(x);
-  else
-    return isPawnMaskSet<WHITE>(x);
-}
-
 
 bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
 {
@@ -535,6 +586,8 @@ bool osl::state::operator==(const SimpleState& st1,const SimpleState& st2)
   assert(st2.isConsistent(false));
   if (st1.turn!=st2.turn) 
     return false;
+  if (st1.pawnMask[0]!=st2.pawnMask[0]) return false;
+  if (st1.pawnMask[1]!=st2.pawnMask[1]) return false;
   for (int y=1;y<=9;y++)
     for (int x=9;x>0;x--) {
       Piece p1=st1.getPieceAt(Position(x,y));
@@ -588,142 +641,123 @@ std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
   return os;
 }
 
+osl::apply_move::
+DoUndoMoveLockSimple<osl::state::SimpleState>::
+DoUndoMoveLockSimple(SimpleState& s, 
+		     Position f, Position t, int promoteMask)
+  : state(s), from(f), to(t)
+{
+  if(s.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>::
+      prologue(state, from, to, promoteMask, oldPiece, num);
+  }
+  else{
+    apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
+      prologue(state, from, to, promoteMask, oldPiece, num);
+  }
+  clearPawn = (promoteMask!=0) && (num < PtypeTraits<PAWN>::indexLimit);
+  if (clearPawn)
+    s.clearPawn(s.getTurn(),from);
+}
+
+osl::apply_move::
+DoUndoMoveLockSimple<osl::state::SimpleState>::
+~DoUndoMoveLockSimple()
+{
+  if (clearPawn)
+    state.setPawn(state.getTurn(),from);
+  if(state.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>::
+      epilogue(state, from, to, oldPiece, num);
+  }
+  else{
+    apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
+      epilogue(state, from, to, oldPiece, num);
+  }
+}
+
+osl::apply_move::
+DoUndoMoveLockDrop<osl::state::SimpleState>::
+DoUndoMoveLockDrop(SimpleState& s, Position t, Ptype ptype)
+  : state(s), to(t)
+{
+  if(state.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
+      prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
+  }
+  else{
+    apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
+      prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
+  }
+  pawnDrop = (ptype==PAWN);
+  if (pawnDrop)
+    s.setPawn(state.getTurn(),to);
+}
+
+osl::apply_move::
+DoUndoMoveLockDrop<osl::state::SimpleState>::
+~DoUndoMoveLockDrop()
+{
+  if (pawnDrop)
+    state.clearPawn(state.getTurn(),to);
+  if(state.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
+      epilogue(state, to, oldPiece, num, numIndex, numLow);
+  }
+  else{
+    apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
+      epilogue(state, to, oldPiece, num, numIndex, numLow);
+  }
+}
+
+osl::apply_move::
+DoUndoMoveLockCapture<osl::state::SimpleState>::
+DoUndoMoveLockCapture(SimpleState& s, 
+		      Position f, Position t, Piece tg,
+		      int promoteMask)
+  : state(s), from(f), to(t), target(tg)
+{
+  if(state.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
+      prologue(s, from, to, target, promoteMask,
+	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
+  }
+  else{
+    apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
+      prologue(s, from, to, target, promoteMask,
+	       capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
+  }
+  pawnCapture = (capturePtype==PAWN);
+  if (pawnCapture)
+    s.clearPawn(alt(s.getTurn()),to);
+  pawnPromotion = (promoteMask!=0) && (num0<PtypeTraits<PAWN>::indexLimit);
+  if (pawnPromotion)
+    s.clearPawn(s.getTurn(),from);
+}
+osl::apply_move::
+DoUndoMoveLockCapture<osl::state::SimpleState>::
+~DoUndoMoveLockCapture()
+{
+  if (pawnPromotion)
+    state.setPawn(state.getTurn(), from);
+  if (pawnCapture)
+    state.setPawn(alt(state.getTurn()), to);
+  if(state.getTurn()==BLACK) {
+    apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
+      epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
+  }
+  else{
+    apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
+      epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
+  }
+}
+
 namespace osl
 {
   namespace apply_move
   {
-  template <>
-  class DoUndoMoveLockSimple<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position from, to;
-    Piece oldPiece;
-    int num;
-  public:
-    DoUndoMoveLockSimple(SimpleState& s, 
-			 Position f, Position t, int promoteMask);
-    ~DoUndoMoveLockSimple();
-  };
-
-  template <>
-  class DoUndoMoveLockDrop<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position to;
-    Piece oldPiece;
-    int num, numIndex, numLow;
-  public:
-    DoUndoMoveLockDrop(SimpleState& state, 
-		       Position to, Ptype ptype);
-    ~DoUndoMoveLockDrop();
-  };
-  
-  template <>
-  class DoUndoMoveLockCapture<SimpleState> : public DoUndoMoveLockCleanUp
-  {
-    SimpleState& state;
-    Position from, to;
-    Piece target;
-    Piece oldPiece;
-    int num0, num1;
-    int num1Index;
-    mask_t num1Mask;
-    Ptype capturePtype;
-  public:
-    DoUndoMoveLockCapture(SimpleState& state, 
-			  Position from, Position to, Piece target,
-			  int promoteMask);
-    ~DoUndoMoveLockCapture();
-  };
-
-
-  DoUndoMoveLockSimple<SimpleState>::
-  DoUndoMoveLockSimple(SimpleState& s, 
-		       Position f, Position t, int promoteMask)
-    : state(s), from(f), to(t)
-  {
-    if(s.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>::
-	prologue(state, from, to, promoteMask, oldPiece, num);
-    }
-    else{
-      apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
-	prologue(state, from, to, promoteMask, oldPiece, num);
-    }
-  }
-
-  DoUndoMoveLockSimple<SimpleState>::
-  ~DoUndoMoveLockSimple()
-  {
-    if(state.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>::
-	epilogue(state, from, to, oldPiece, num);
-    }
-    else{
-      apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>::
-	epilogue(state, from, to, oldPiece, num);
-    }
-  }
-
-  DoUndoMoveLockDrop<SimpleState>::
-  DoUndoMoveLockDrop(SimpleState& s, Position t, Ptype ptype)
-    : state(s), to(t)
-  {
-    if(state.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
-	prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
-    }
-    else{
-      apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
-	prologue(s, ptype, to, oldPiece, num, numIndex, numLow);
-    }
-  }
-
-  DoUndoMoveLockDrop<SimpleState>::
-  ~DoUndoMoveLockDrop()
-  {
-    if(state.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
-	epilogue(state, to, oldPiece, num, numIndex, numLow);
-    }
-    else{
-      apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
-	epilogue(state, to, oldPiece, num, numIndex, numLow);
-    }
-  }
-
-  DoUndoMoveLockCapture<SimpleState>::
-  DoUndoMoveLockCapture(SimpleState& s, 
-			Position f, Position t, Piece tg,
-			int promoteMask)
-    : state(s), from(f), to(t), target(tg)
-  {
-    if(state.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
-	prologue(s, from, to, target, promoteMask,
-		 capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-    }
-    else{
-      apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
-	prologue(s, from, to, target, promoteMask,
-		 capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
-    }
-  }
-  DoUndoMoveLockCapture<SimpleState>::
-  ~DoUndoMoveLockCapture()
-  {
-    if(state.getTurn()==BLACK) {
-      apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
-	epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
-    }
-    else{
-      apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
-	epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
-    }
-  }
-
   template DoUndoMoveLock::DoUndoMoveLock(SimpleState&, Move);
-} // namespace apply_move
+  } // namespace apply_move
 } // namespace osl
 
 

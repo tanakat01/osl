@@ -3,7 +3,7 @@
 
 #include "osl/progress/ptypeProgress.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/oslConfig.h"
 
@@ -43,7 +43,7 @@ void PtypeProgressTest::testConsistent()
     std::string full_filename = OslConfig::testCsaFile(filename);
 
     Record rec=CsaFile(full_filename).getRecord();
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
     PtypeProgress incremental(state);
     for (size_t i=0; i<moves.size(); ++i)

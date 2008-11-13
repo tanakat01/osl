@@ -2,7 +2,7 @@
  */
 #include "osl/state/hashEffectState.h"
 #include "osl/hash/hashState.tcc"
-#include "osl/effect/numSimpleEffect.tcc"
+#include "osl/state/numEffectState.tcc"
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/doUndoMoveLock.tcc"
 
