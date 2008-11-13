@@ -7,7 +7,7 @@
 #include "osl/eval/evalTraits.h"
 #include "osl/progress/progress32.h"
 #include "osl/progress/progress16.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
 #include <cassert>
 
@@ -68,7 +68,7 @@ namespace osl
     {
       int val;
     public:
-      explicit PieceEval(const SimpleState& state);
+      explicit PieceEval(const NumEffectState& state);
       explicit PieceEval(int v) : val(v) {}
       static bool initialized() { return true; }
       void changeTurn() {}
@@ -77,8 +77,7 @@ namespace osl
 	assert(isConsistentValueForNormalState<PieceEval>(val)); 
 	return val; 
       }
-      template <class State>
-      static int diffWithMove(const State&, Move move)
+      static int diffWithMove(const NumEffectState&, Move move)
       {
 	int ret = 0;
 	if (move.capturePtype() != PTYPE_EMPTY)
@@ -100,16 +99,15 @@ namespace osl
        * - 数値の価値は Player にとって．
        * - 王手などは気にしない
        */
-      template<class State,Player P>
-      static int computeDiffAfterMove(const State& state,Move move);
-      template<class State>
-      static int computeDiffAfterMove(const State& state,Move move)
+      template<Player P>
+      static int computeDiffAfterMove(const NumEffectState& state,Move move);
+      static int computeDiffAfterMove(const NumEffectState& state,Move move)
       {
 	assert(state.getTurn() == move.player());
 	if (state.getTurn() == BLACK)
-	  return computeDiffAfterMove<State,BLACK>(state,move);
+	  return computeDiffAfterMove<BLACK>(state,move);
 	else
-	  return computeDiffAfterMove<State,WHITE>(state,move);
+	  return computeDiffAfterMove<WHITE>(state,move);
       }
       /**
        * 実現確率探索用取り返し値
@@ -117,27 +115,25 @@ namespace osl
        * 現在の局面の評価値と move 後の局面の差分(Pが得する場合が正とな
        * るよう符号を補正)を返す．
        */
-      template<Player P,class State>
-      static int computeDiffAfterMoveForRP(const State& state,Move move)
+      template<Player P>
+      static int computeDiffAfterMoveForRP(const NumEffectState& state,Move move)
       {
 	assert(move.player()==P);
-	typedef typename State::effect_state_t effect_state_t;
-	const int diff = computeDiffAfterMove<effect_state_t,P>(state,move);
+	const int diff = computeDiffAfterMove<P>(state,move);
 	return (P==BLACK) ? diff : -diff;
       }
-      template<class State>
-      static int computeDiffAfterMoveForRP(const State& state, Move move)
+      static int computeDiffAfterMoveForRP(const NumEffectState& state, Move move)
       {
 	if (move.player()==BLACK)
-	  return computeDiffAfterMoveForRP<BLACK,State>(state,move);
+	  return computeDiffAfterMoveForRP<BLACK>(state,move);
 	else
-	  return computeDiffAfterMoveForRP<WHITE,State>(state,move);
+	  return computeDiffAfterMoveForRP<WHITE>(state,move);
       }
     private:
       void addVal(int d) { val+=d; }
     public:
       /** state でmoveを指した後の評価値を予測 */
-      int expect(const SimpleState& /*state*/, Move move) const
+      int expect(const NumEffectState& /*state*/, Move move) const
       {
 	if (move.isPass() || move.isDrop())
 	  return value();
@@ -167,7 +163,7 @@ namespace osl
 	return Ptype_Eval_Table.value(ptypeO);
       }
 
-      void update(const SimpleState& /*new_state*/, Move last_move)
+      void update(const NumEffectState& /*new_state*/, Move last_move)
       {
 	if (last_move.isPass() || last_move.isDrop())
 	  return;

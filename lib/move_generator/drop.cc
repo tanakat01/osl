@@ -8,9 +8,9 @@ namespace osl
   namespace move_generator
   {
     // explicit template instantiation
-    template struct Drop<PawnMaskState, move_action::Store>;
-    template void Drop<PawnMaskState, move_action::Store>::generateMoves<BLACK>(const PawnMaskState&,move_action::Store&);
-    template void Drop<PawnMaskState, move_action::Store>::generateMoves<WHITE>(const PawnMaskState&,move_action::Store&);
+    template struct Drop<move_action::Store>;
+    template void Drop<move_action::Store>::generateMoves<BLACK>(const NumEffectState&,move_action::Store&);
+    template void Drop<move_action::Store>::generateMoves<WHITE>(const NumEffectState&,move_action::Store&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

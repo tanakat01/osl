@@ -68,7 +68,7 @@ void MoveLogProbVectorTest::testSortByProbability()
 
   MoveVector moves;
   Store store(moves);
-  AllMoves<NumEffectState,Store>::generateMoves(BLACK, state, store);
+  AllMoves<Store>::generateMoves(BLACK, state, store);
 
   MoveLogProbVector v;
   MoveLogProbVector v2;

@@ -9,9 +9,9 @@ namespace osl
 {
   namespace move_generator
   {
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateDropAll(const State& state,Position to,Action& action)
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateDropAll(const NumEffectState& state,Position to,Action& action)
     {
       generateDrop<PAWN>(state,to,action);
       generateDrop<LANCE>(state,to,action);
@@ -22,9 +22,9 @@ namespace osl
       generateDrop<ROOK>(state,to,action);
     }
 
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateBlockingKing(const State& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,State,Action>& safe_action)
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,Action>& safe_action)
     {
       Position to=p.position();
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
@@ -32,7 +32,7 @@ namespace osl
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty()); 
 	// 駒を動かして
-	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,State,Action> > simple_action_t;
+	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,Action> > simple_action_t;
 	simple_action_t simpleAction(safe_action);
 	state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
 	// 駒を置いて
@@ -40,9 +40,9 @@ namespace osl
       }
     }
 
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateBlocking(const State& state,Piece p,Position from,Action &action)
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateBlocking(const NumEffectState& state,Piece p,Position from,Action &action)
     {
       Position to=p.position();
       assert(from.isOnBoard());
@@ -59,10 +59,10 @@ namespace osl
       }
     }
 
-    template<Player P,class State,class Action>
+    template<Player P,class Action>
     template<Ptype Type>
-    void Escape<P,State,Action>::
-    generateMovesBy(const State& state,Piece p,Piece const attackerPiece,Action& action)
+    void Escape<P,Action>::
+    generateMovesBy(const NumEffectState& state,Piece p,Piece const attackerPiece,Action& action)
     {
       if(attackerPiece==Piece::EMPTY()){
 	/** escape only */
@@ -70,7 +70,7 @@ namespace osl
       }
       else if(Type == KING){
 	Position attackFrom=attackerPiece.position();
-	move_action::NotKingOpenFilter<P,State,Action> safe_action(state,action);
+	move_action::NotKingOpenFilter<P,Action> safe_action(state,action);
 
 	generateCaptureKing( state, p, attackFrom, safe_action );
 	/** escape */
@@ -88,9 +88,9 @@ namespace osl
       }
     }
 
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateKingEscape(const State& state,Move last_move,Action& action){
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateKingEscape(const NumEffectState& state,Move last_move,Action& action){
       Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
       Piece attackerPiece;
 #ifndef NDEBUG
@@ -100,10 +100,10 @@ namespace osl
       assert(isAttacked); // 相手からの利きがないのに呼ぶな
       generateMovesBy<KING>(state,kingPiece,attackerPiece,action);
     }
-    template<Player P,class State,class Action>
+    template<Player P,class Action>
     template<Ptype Type>
-    void Escape<P,State,Action>::
-    generateMovesBy(const State& state,Piece p,Action& action)
+    void Escape<P,Action>::
+    generateMovesBy(const NumEffectState& state,Piece p,Action& action)
     {
       Position target=p.position();
       Piece attackerPiece;
@@ -113,9 +113,9 @@ namespace osl
       generateMovesBy<Type>(state,p,attackerPiece,action);
     }
 
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateMoves(const State& state,Piece piece,Piece attackerPiece,Action& action)
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateMoves(const NumEffectState& state,Piece piece,Piece attackerPiece,Action& action)
     {
       switch(piece.ptype()){
       case PAWN: generateMovesBy<PAWN>(state,piece,attackerPiece,action); break;
@@ -136,9 +136,9 @@ namespace osl
 	
       }
     }
-    template<Player P,class State,class Action>
-    void Escape<P,State,Action>::
-    generateMoves(const State& state,Piece piece,Action& action)
+    template<Player P,class Action>
+    void Escape<P,Action>::
+    generateMoves(const NumEffectState& state,Piece piece,Action& action)
     {
       assert(piece.owner() == P);
       Position target=piece.position();
@@ -148,14 +148,6 @@ namespace osl
     }
   } // namespace move_generator
 
-  template <class State>
-  void GenerateEscapeKing::generate(const State& state, MoveVector& out)
-  {
-    typedef move_action::Store store_t;
-    store_t store(out);
-    const Piece king =state.getKingPiece(state.getTurn());
-    move_generator::GenerateEscapeOfTurn::generate(state, king, store);
-  }
 } // namespace osl
 
 #endif // _GENERATE_ESCAPE_MOVES_TCC

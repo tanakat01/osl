@@ -144,7 +144,7 @@ defense(ProofOracleDefense<Attacker> oracle)
   {
     move_action::Store store(moves);
     const Piece king_piece=state->getKingPiece<Defense>();
-    move_generator::Escape<Defense,NumEffectState,move_action::Store>::
+    move_generator::Escape<Defense,move_action::Store>::
       generateMoves(*state,king_piece,store);
   }
   if (moves.empty())

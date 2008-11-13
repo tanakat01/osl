@@ -16,15 +16,15 @@ namespace osl
     /**
      * from に利きのある手を取る
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct CaptureFrom
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
 
     public:
-      CaptureFrom(const State& s, OrigAction & action)
+      CaptureFrom(const NumEffectState& s, OrigAction & action)
 	:
 	state(s), action(action)
       {

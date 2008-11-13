@@ -25,7 +25,7 @@ public:
 void OpenKingRoadTest::
 testSimple0()
 {
-  SimpleState state=CsaString(
+  NumEffectState state(CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  * -KI * \n"
     "P3 *  *  *  *  *  * +KI *  * \n"
@@ -37,18 +37,18 @@ testSimple0()
     "P9 *  *  * +KY *  *  *  *  * \n"
     "P+00KI\n"
     "P-00AL\n"
-    "-\n").getInitialState();
+    "-\n").getInitialState());
   {
     MoveVector moves;
     Store store(moves);
-    OpenKingRoad<BLACK>::generate<>(state, store);
+    OpenKingRoad<BLACK>::generate(state, store);
     CPPUNIT_ASSERT_EQUAL((size_t)11u, moves.size());
   }
 
   {
     MoveVector moves;
     Store store(moves);
-    OpenKingRoad<WHITE>::generate<>(state, store);
+    OpenKingRoad<WHITE>::generate(state, store);
     CPPUNIT_ASSERT_EQUAL((size_t)5u, moves.size());
   }
   

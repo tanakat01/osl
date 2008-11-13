@@ -14,15 +14,15 @@ namespace osl
     /**
      * 全ての指手を生成
      */
-    template<class State,class Action>
+    template<class Action>
     class AlwaysMove
     {
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     private:
-      const State& state;
+      const NumEffectState& state;
       Action& ac;
     public:
-      AlwaysMove(const State& s, Action & a) : state(s), ac(a) {}
+      AlwaysMove(const NumEffectState& s, Action & a) : state(s), ac(a) {}
       /**
        * Ptypeをtemplate引数にできる場合
        */

@@ -11,7 +11,6 @@ namespace osl
     /**
      * 利きを持つ駒を調べる
      */
-    template<class State>
     struct GetPiece
     {
       Piece& piece;

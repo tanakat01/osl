@@ -9,15 +9,15 @@ namespace osl
     /**
      * 成駒は動かない
      */
-    template<class State,class Action>
+    template<class Action>
     class NoPromote
     {
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     private:
-      const State& state;
+      const NumEffectState& state;
       Action& ac;
     public:
-      NoPromote(const State& s, Action & a) : state(s), ac(a){}
+      NoPromote(const NumEffectState& s, Action & a) : state(s), ac(a){}
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
 	if(!p1.isPromoted())

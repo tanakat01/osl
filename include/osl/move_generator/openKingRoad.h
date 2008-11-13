@@ -14,7 +14,7 @@ namespace osl
     {
       
       template <class Action>
-      static void generateDir(const SimpleState& state, Action& action, const Direction& dir)
+      static void generateDir(const NumEffectState& state, Action& action, const Direction& dir)
       {
 	Position pos = state.getKingPosition<P>()
 	  + Board_Table.getOffset<P>(dir);
@@ -28,7 +28,7 @@ namespace osl
       }
       
       template <class Action>
-      static void generate(const SimpleState& state, Action& action)
+      static void generate(const NumEffectState& state, Action& action)
       {
 	generateDir(state, action, UL);
 	generateDir(state, action, U);

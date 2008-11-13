@@ -90,7 +90,7 @@ void PiecePairPieceEvalTest::testValues()
     const Record rec=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=rec.getMoves();
 
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     PieceValues values;
 
     PiecePairPieceEval sum_eval(state);
@@ -129,7 +129,7 @@ void PiecePairPieceEvalTest::testSum()
     const Record rec=CsaFile(file_name).getRecord();
     const vector<osl::Move> moves=rec.getMoves();
 
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     PieceEval piece_eval(state);
     PiecePairRawEval raw_eval(state);
     PiecePairPieceEval sum_eval(state);

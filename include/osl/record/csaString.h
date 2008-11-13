@@ -1,7 +1,7 @@
 #ifndef _CSA_STRING_H
 #define _CSA_STRING_H
 
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
@@ -23,7 +23,7 @@ namespace osl
 	~CsaString();
     
 	Record const& getRecord() const;
-	SimpleState const& getInitialState() const;
+	const NumEffectState getInitialState() const;
       };
     } // namespace csa
   } // namespace record

@@ -9,7 +9,7 @@ namespace osl
     template<Player P,Ptype Type,PromoteType CanP,Direction Dir>
     template<class Action>
     void bits::PieceOnBoardLong<P,Type,CanP,Dir>::
-    generate(const SimpleState& state,Position pos, Action& action)
+    generate(const NumEffectState& state,Position pos, Action& action)
     {
       //BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -46,7 +46,7 @@ namespace osl
     template<Player P,Ptype T,Ptype MoveT,PromoteType CanP>
     template<class Action>
     void PieceOnBoardTypePromotion<P,T,MoveT,CanP>::
-    generate(const SimpleState& state,Position pos, 
+    generate(const NumEffectState& state,Position pos, 
 	     Action& action)
     {
       PieceOnBoardDir<P,T,MoveT,CanP,UL>::generate(state,pos,action);
@@ -72,7 +72,7 @@ namespace osl
     template <Player P>
     template <class Action>
     void PieceOnBoard<P>::
-    generate(const SimpleState& state,Piece p, Action& action)
+    generate(const NumEffectState& state,Piece p, Action& action)
     {
       if (p.ptype() == PPAWN)
       {

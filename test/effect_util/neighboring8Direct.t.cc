@@ -35,7 +35,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(Neighboring8DirectTest);
 
 void Neighboring8DirectTest::testBishop()
 {
-  const SimpleState state(CsaString(
+  const NumEffectState state(CsaString(
 			    "P1-KY+HI *  *  *  *  * -KE-KY\n"
 			    "P2 *  * +UM-FU *  *  *  *  * \n"
 			    "P3-KE-KI *  * +UM-GI-FU+FU-FU\n"
@@ -56,7 +56,7 @@ void Neighboring8DirectTest::testBishop()
 
 void Neighboring8DirectTest::testRook()
 {
-  const SimpleState state(CsaString("P1-KY-KE *  *  *  *  * -KE-KY\n"
+  const NumEffectState state(CsaString("P1-KY-KE *  *  *  *  * -KE-KY\n"
 				    "P2 *  *  *  *  *  * -KI * -OU\n"
 				    "P3 *  * -FU *  * -KI *  * -KA\n"
 				    "P4-FU-HI *  * -FU * -FU * -GI\n"
@@ -76,7 +76,7 @@ void Neighboring8DirectTest::testRook()
 void Neighboring8DirectTest::testLance()
 {
   {
-    const SimpleState state(CsaString(
+    const NumEffectState state(CsaString(
 			      "P1-KY-KE *  *  *  *  *  * -KY\n"
 			      "P2 *  *  *  *  *  * -KI *  * \n"
 			      "P3 *  * -FU *  * -KI *  * -OU\n"
@@ -93,7 +93,7 @@ void Neighboring8DirectTest::testLance()
 		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,3)));
   }
   {
-    const SimpleState state(CsaString(
+    const NumEffectState state(CsaString(
 			      "P1-KY-KE *  *  *  *  *  * -KY\n"
 			      "P2 *  *  *  *  *  * -KI *  * \n"
 			      "P3 *  * -FU *  * -KI *  * -OU\n"
@@ -110,7 +110,7 @@ void Neighboring8DirectTest::testLance()
 		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,6)));
   }
   {
-    const SimpleState state(CsaString(
+    const NumEffectState state(CsaString(
 			      "P1-KY-KE *  *  *  *  *  * -KY\n"
 			      "P2 *  *  *  *  *  * -KI * -OU\n"
 			      "P3 *  * -FU *  * -KI *  *  * \n"
@@ -127,7 +127,7 @@ void Neighboring8DirectTest::testLance()
 		   (state, newPtypeO(BLACK,LANCE), Position(1,5), Position(1,2)));
   }
   {
-    const SimpleState state(CsaString(
+    const NumEffectState state(CsaString(
 			      "P1-KY-KE *  *  *  *  *  * -KY\n"
 			      "P2 *  *  *  *  *  * -KI-OU * \n"
 			      "P3 *  * -FU *  * -KI *  *  * \n"
@@ -149,7 +149,7 @@ void Neighboring8DirectTest::testLance()
 void Neighboring8DirectTest::testFindNearest()
 {
   {
-    const SimpleState state(CsaString(
+    const NumEffectState state(CsaString(
 			      "P1-KY-KE-KI-GI * +HI-FU *  * \n"
 			      "P2 * -OU-GI * -FU *  *  *  * \n"
 			      "P3 *  * -FU-FU-KI *  *  * -FU\n"
@@ -173,7 +173,7 @@ void Neighboring8DirectTest::testFindNearest()
 
 void Neighboring8DirectTest::testTable() 
 {
-  const SimpleState state(HIRATE);
+  const NumEffectState state((SimpleState(HIRATE)));
   // gold
   // direct
   const Position white_king = Position(5,1);
@@ -245,7 +245,7 @@ void Neighboring8DirectTest::testEqual()
     std::string full_filename = OslConfig::testCsaFile(filename);
 
     Record rec=CsaFile(full_filename).getRecord();
-    PawnMaskState state(rec.getInitialState());
+    NumEffectState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
     for (size_t i=0; i<moves.size(); ++i)
     {

@@ -7,13 +7,13 @@
 namespace osl
 {
   // explicit template instantiation
-  template int PieceEval::computeDiffAfterMove<NumEffectState, BLACK>
+  template int PieceEval::computeDiffAfterMove<BLACK>
   (const NumEffectState&, Move);
-  template int PieceEval::computeDiffAfterMove<NumEffectState, WHITE>
+  template int PieceEval::computeDiffAfterMove<WHITE>
   (const NumEffectState&, Move);
 }
 
-osl::PieceEval::PieceEval(const SimpleState& state)
+osl::PieceEval::PieceEval(const NumEffectState& state)
 {
   int ret=0;
   for (int num=0;num<Piece::SIZE;num++) {

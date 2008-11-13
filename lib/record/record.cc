@@ -15,7 +15,6 @@ namespace osl
 {
 namespace record
 {
-
   IRecordStream::~IRecordStream(){}
   
   ORecordStream::~ORecordStream(){}
@@ -65,14 +64,14 @@ namespace record
   void Record::setInitialState(const SimpleState& state){
     initialState=state;
   }
-  SimpleState const& Record::getInitialState() const {
+  const NumEffectState Record::getInitialState() const {
     if (! initialState.isConsistent(true))
     {
       const char *msg = "Record: bad initial state";
       std::cerr << msg << "\n";
       throw CsaIOError(msg);
     }
-    return initialState;
+    return NumEffectState(initialState);
   }
   int Record::addNodeRecord(){
     nrs.push_back(NodeRecord());

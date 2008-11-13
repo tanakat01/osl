@@ -89,6 +89,8 @@ namespace state
 
     // check
     bool isConsistent(bool showError=true) const;
+
+
     // move methods
     void doSimpleMove(Position from, Position to, int promoteMask);
     void doDropMove(Position to,Ptype ptype);

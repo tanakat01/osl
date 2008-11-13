@@ -17,14 +17,14 @@ namespace osl
      * 自玉に王手がかかっていない状況から
      * 着手して自殺手になる手を除く
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct CheckFilter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
     public:
-      CheckFilter(const State& s, OrigAction & action) 
+      CheckFilter(const NumEffectState& s, OrigAction & action) 
 	: state(s), action(action) {
       }
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){

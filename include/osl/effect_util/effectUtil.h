@@ -10,10 +10,6 @@
 
 namespace osl
 {
-  namespace state
-  {
-    class SimpleState;
-  }
   namespace container
   {
     class PieceVector;
@@ -21,7 +17,6 @@ namespace osl
 
   namespace effect_util
   {
-    using state::SimpleState;
   /**
    * EffectState を活用するためのメソッド
    * NumSimpleEffect などの公開インターフェースで
@@ -35,8 +30,7 @@ namespace osl
      * @param P 探す対象の駒の所有者
      * @param effectTarget on board であること
      */
-    template <class EffectState>
-    static Piece cheapestPiece(Player P, const EffectState&, 
+    static Piece cheapestPiece(Player P, const NumEffectState&, 
 			       Position effectTarget);
     static Ptype cheapestPtype(Player P, const NumEffectState&, 
 			       Position effect_target);
@@ -47,16 +41,14 @@ namespace osl
      * @param P 探す対象の駒の所有者
      * @param effectTarget on board であること
      */
-    template <class EffectState>
-    static Piece promotablePiece(Player P, const EffectState&, 
+    static Piece promotablePiece(Player P, const NumEffectState&, 
 				 Position effectTarget);
 
 
     /** 
      * Player P の王に敵から利きがあるかどうかを調べる
      */
-    template <class EffectState>
-    static bool isKingInCheck(Player P, const EffectState& state)
+    static bool isKingInCheck(Player P, const NumEffectState& state)
     {
       const Position king_position=state.getKingPosition(P);
       // 詰将棋では自玉がないこともある．
@@ -68,8 +60,7 @@ namespace osl
      * Player P の王に利きのある敵の駒を調べる
      * @return 利きが無ければ Piece::EMPTY() を返す
      */
-    template <class EffectState>
-    static Piece kingAttackPiece(Player P, const EffectState& state)
+    static Piece kingAttackPiece(Player P, const NumEffectState& state)
     {
       const Position king_position = state.getKingPosition(P);
       // 詰将棋では自玉がないこともある．
@@ -80,8 +71,7 @@ namespace osl
     /** 
      * target にある利きを全て表示する
      */
-    template <class EffectState>
-    static void showEffect(const EffectState& state, Position target,
+    static void showEffect(const NumEffectState& state, Position target,
 			   std::ostream&);
 
     /**
@@ -89,28 +79,28 @@ namespace osl
      * 盤面が実際と違うと長い利きが不正確になる
      * @param InterestEmpty 空白のマスに興味があるか
      */
-    template <class State, class Function, bool InterestEmpty>
-    static void forEachEffectOfPtypeO(const State& state, Position, PtypeO,
+    template <class Function, bool InterestEmpty>
+    static void forEachEffectOfPtypeO(const NumEffectState& state, Position, PtypeO,
 				      Function& f);
-    template <Player P, class State, class Function, bool InterestEmpty>
-    static void forEachEffectOfPtypeO(const State& state, Position, Ptype,
+    template <Player P, class Function, bool InterestEmpty>
+    static void forEachEffectOfPtypeO(const NumEffectState& state, Position, Ptype,
 				      Function& f);
     /**
      * Move m を指した後の利き(open を除く)を全て列挙し Position を f に渡す.
      * 長い利きは自分が動く前の影に邪魔されて不正確に止まる
      * @param InterestEmpty 空白のマスに興味があるか
      */
-    template <class State, class Function, bool InterestEmpty>
-    static void forEachEffectOfMove(const State& state, Move m, Function& f);
-    template <class State, class Function>
-    static void forEachEffectPositionOfMove(const State& state, Move m, Function& f)
+    template <class Function, bool InterestEmpty>
+    static void forEachEffectOfMove(const NumEffectState& state, Move m, Function& f);
+    template <class Function>
+    static void forEachEffectPositionOfMove(const NumEffectState& state, Move m, Function& f)
     {
-      forEachEffectOfMove<State,Function,true>(state, m, f);
+      forEachEffectOfMove<Function,true>(state, m, f);
     }
-    template <class State, class Function>
-    static void forEachEffectPieceOfMove(const State& state, Move m, Function& f)
+    template <class Function>
+    static void forEachEffectPieceOfMove(const NumEffectState& state, Move m, Function& f)
     {
-      forEachEffectOfMove<State,Function,false>(state, m, f);
+      forEachEffectOfMove<Function,false>(state, m, f);
     }
     
     /**
@@ -119,7 +109,7 @@ namespace osl
      * 無ければ Piece::EMPTY() を返す．
      */
     static Piece mostValuableEffectOfMoveNotKing(Player target, 
-						 const SimpleState& state, Move m);
+						 const NumEffectState& state, Move m);
 
     /**
      * Move m を指した後の，Player target の駒への利き(open を除く)を
@@ -127,7 +117,7 @@ namespace osl
      * 無ければ Piece::EMPTY() を返す．
      */
     static void mostValuableEffectOfMoveNotKing(Player target, 
-						const SimpleState& state, 
+						const NumEffectState& state, 
 						Move m, CArray<Piece,2>& out);
 
     /**
@@ -136,18 +126,17 @@ namespace osl
      * @return 移動可能な駒があれば，安全な駒を一つ．なければ Piece::EMPTY()
      * @see osl::move_classifier::PawnDropCheckmate
      */
-    template <Player P, class EffectState>
-    static Piece safeCaptureNotByKing(const EffectState& state, Position target,
+    template <Player P>
+    static Piece safeCaptureNotByKing(const NumEffectState& state, Position target,
 				    Piece king);
-    template <class EffectState>
-    static Piece safeCaptureNotByKing(Player P, const EffectState& state, 
+    static Piece safeCaptureNotByKing(Player P, const NumEffectState& state, 
 				      Position target)
     {
       const Piece king = state.getKingPiece(P);
       if (P == BLACK)
-	return safeCaptureNotByKing<BLACK,EffectState>(state, target, king);
+	return safeCaptureNotByKing<BLACK>(state, target, king);
       else
-	return safeCaptureNotByKing<WHITE,EffectState>(state, target, king);
+	return safeCaptureNotByKing<WHITE>(state, target, king);
     }
 
     /**
@@ -155,8 +144,8 @@ namespace osl
      * @param P 探す対象の駒の所有者
      * @param pos に利きのある駒を探す
      */
-    template <class EffectState, class Action>
-    static void forEachEffect(Player P, const EffectState& state, Position pos, 
+    template <class Action>
+    static void forEachEffect(Player P, const NumEffectState& state, Position pos, 
 			      Action& a)
     {
       if (P == BLACK)
@@ -167,8 +156,7 @@ namespace osl
     /**
      * target に利きのあるPieceをoutに格納する
      */
-    template <class EffectState>
-    static void findEffect(Player P, const EffectState& state, Position target,
+    static void findEffect(Player P, const NumEffectState& state, Position target,
 			   container::PieceVector& out);
     /**
      * fromからmoveへのmoveがある場所へのOpen Attackになっているか.
@@ -179,7 +167,7 @@ namespace osl
      * @param to - 移動後の駒
      */
     template<Player P>
-    static bool isOpenAttackMove(const SimpleState& state, Position target, Position from, Position to);
+    static bool isOpenAttackMove(const NumEffectState& state, Position target, Position from, Position to);
     /**
      * あるmoveがある場所への利きを増やすかどうか.
      * @param P(template) - moveの主体であり，利きの主体であるプレイヤ.
@@ -190,7 +178,7 @@ namespace osl
      * その場合は元々利きがあった場合なので良しとする．
      */
     template<Player P>
-    static bool isAddEffectMove(const SimpleState& state, Position target,Move move);
+    static bool isAddEffectMove(const NumEffectState& state, Position target,Move move);
 
     /**
      * state の position に ptypeo があった場合を仮定して，脅威をoutに集める
@@ -203,7 +191,7 @@ namespace osl
     template <class EvalT>
     class FindThreat;
     template <int N> class SelectMostValuableN;
-    template <class EffectState> class SafeCapture;
+    class SafeCapture;
   };
 
   } // namespace effect_util

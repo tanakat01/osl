@@ -55,7 +55,7 @@ generateAllMovesTest::generateAllMovesTest()
 
 template<class State>
 static void myStateTest(State& state0){
-  typedef AllMoves<State,Store> DoAll;
+  typedef AllMoves<Store> DoAll;
 
   MoveVector moves;
   Store action(moves);
@@ -86,7 +86,7 @@ static void testMoveFile(const std::string& fileName){
   for(unsigned int i=0;i<moves.size();i++){
     MoveVector curMoves;
     Store action(curMoves);
-    AllMoves<NumEffectState,Store>::generateMoves(state.getTurn(),state,action);
+    AllMoves<Store>::generateMoves(state.getTurn(),state,action);
     curMoves.unique();
 #if 1
     // 動いた結果王が取られる手も生成してしまう．

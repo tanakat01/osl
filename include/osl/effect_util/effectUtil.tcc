@@ -9,40 +9,6 @@
 #include "osl/container/pieceVector.h"
 #include <boost/static_assert.hpp>
 
-template <class EffectState>
-osl::Piece osl::effect_util::EffectUtil::
-cheapestPiece(Player P, const EffectState& state, Position pos)
-{
-  assert(pos.isOnBoard());
-  effect_action::SelectCheapest selector;
-  forEachEffect(P, state, pos, selector);
-  return selector.result;
-}
-
-template <class EffectState>
-osl::Piece osl::effect_util::EffectUtil::
-promotablePiece(Player P, const EffectState& state, 
-		Position effectTarget)
-{
-  assert(effectTarget.isOnBoard());
-  effect_action::SelectPromotable selector;
-  forEachEffect(P, state, effectTarget, selector);
-  return selector.result;
-}
-
-template <class EffectState>
-void osl::effect_util::EffectUtil::showEffect(const EffectState& state, Position target,
-				 std::ostream& os)
-{
-  assert(target.isOnBoard());
-  PieceVector pieces;
-  findEffect(BLACK, state, target, pieces);
-  os << pieces;
-  pieces.clear();
-  findEffect(WHITE, state, target, pieces);
-  os << pieces;
-}
-
 namespace osl
 {
   namespace effect_util
@@ -94,9 +60,9 @@ namespace osl
   } // namespace effect_util
 } // namespace osl
 
-template <osl::Player P, class State, class Function, bool InterestEmpty>
+template <osl::Player P, class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
-forEachEffectOfPtypeO(const State& state, Position from, Ptype ptype,
+forEachEffectOfPtypeO(const NumEffectState& state, Position from, Ptype ptype,
 		      Function& f)
 {
   const int mask = Ptype_Table.getMoveMask(ptype);
@@ -120,35 +86,34 @@ forEachEffectOfPtypeO(const State& state, Position from, Ptype ptype,
   TestEffectOfMove<P,InterestEmpty,LONG_DR>::testLong(state, mask, from, f);
 }
 
-template <class State, class Function, bool InterestEmpty>
+template <class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
-forEachEffectOfPtypeO(const State& state, Position from, PtypeO ptypeo,
+forEachEffectOfPtypeO(const NumEffectState& state, Position from, PtypeO ptypeo,
 		      Function& f)
 {
   const Player P = getOwner(ptypeo);
   if (P == BLACK)
-    forEachEffectOfPtypeO<BLACK,State,Function,InterestEmpty>
+    forEachEffectOfPtypeO<BLACK,Function,InterestEmpty>
       (state, from, getPtype(ptypeo), f);
   else
-    forEachEffectOfPtypeO<WHITE,State,Function,InterestEmpty>
+    forEachEffectOfPtypeO<WHITE,Function,InterestEmpty>
       (state, from, getPtype(ptypeo), f);
 }
 
-template <class State, class Function, bool InterestEmpty>
+template <class Function, bool InterestEmpty>
 void osl::effect_util::EffectUtil::
-forEachEffectOfMove(const State& state, Move move, Function& f)
+forEachEffectOfMove(const NumEffectState& state, Move move, Function& f)
 {
   const PtypeO ptypeo = move.ptypeO();
   const Position from = move.to();
-  forEachEffectOfPtypeO<State,Function,InterestEmpty>(state, from, ptypeo, f);
+  forEachEffectOfPtypeO<Function,InterestEmpty>(state, from, ptypeo, f);
 }
 
-template <class EffectState>
 struct osl::effect_util::EffectUtil::SafeCapture
 {
-  const EffectState& state;
+  const NumEffectState& state;
   Piece safe_one;
-  SafeCapture(const EffectState& s) : state(s), safe_one(Piece::EMPTY())
+  SafeCapture(const NumEffectState& s) : state(s), safe_one(Piece::EMPTY())
   {
   }
   template <Player P>
@@ -161,32 +126,22 @@ struct osl::effect_util::EffectUtil::SafeCapture
   }
 };
 
-template <osl::Player P, class EffectState>
+template <osl::Player P>
 osl::Piece
-osl::effect_util::EffectUtil::safeCaptureNotByKing(const EffectState& state, Position target,
+osl::effect_util::EffectUtil::safeCaptureNotByKing(const NumEffectState& state, Position target,
 				      Piece king)
 {
   assert(king.owner() == P);
   assert(king.ptype() == KING);
-  SafeCapture<EffectState> safe_captures(state);
+  SafeCapture safe_captures(state);
   state.template forEachEffectNotBy<P>(target, king, safe_captures);
   
   return safe_captures.safe_one;
 }
 
-template <class EffectState>
-void
-osl::effect_util::EffectUtil::
-findEffect(Player P, const EffectState& state, Position target,
-	   PieceVector& out)
-{
-  effect_action::StorePiece store(&out);
-  forEachEffect(P, state, target, store);
-}
-
 template<osl::Player P>
 bool
-osl::effect_util::EffectUtil::isOpenAttackMove(const SimpleState& state, Position target,Position from, Position to)
+osl::effect_util::EffectUtil::isOpenAttackMove(const NumEffectState& state, Position target,Position from, Position to)
 {
   assert(P==state.getTurn());
   assert(!from.isPieceStand());
@@ -208,7 +163,7 @@ osl::effect_util::EffectUtil::isOpenAttackMove(const SimpleState& state, Positio
 
 template<osl::Player P>
 bool
-osl::effect_util::EffectUtil::isAddEffectMove(const SimpleState& state, Position target,Move move)
+osl::effect_util::EffectUtil::isAddEffectMove(const NumEffectState& state, Position target,Move move)
 {
   assert(P==state.getTurn());
   assert(P==move.player());

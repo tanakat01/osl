@@ -34,8 +34,7 @@ using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
 
-template <class State>
-bool isSuicide(State& state, Move move)
+bool isSuicide(NumEffectState& state, Move move)
 {
   const Player turn = move.player();
   DoUndoMoveLock lock(state, move);
@@ -62,7 +61,7 @@ bool isSafeMove(State& state, Move move)
 
 void SafeFilterTest::testSuicide()
 {
-  SimpleState state=CsaString(
+  NumEffectState state=CsaString(
     "P1 *  *  *  *  *  *  * -KE-OU\n"
     "P2 *  *  *  *  *  * -FU-FU-KY\n"
     "P3 *  *  *  *  *  *  * +KE * \n"
@@ -80,7 +79,7 @@ void SafeFilterTest::testSuicide()
   CPPUNIT_ASSERT(state.isValidMove(m23fu));
   CPPUNIT_ASSERT(! isSuicide(state, m23fu));
 
-  SimpleState state2=CsaString(
+  NumEffectState state2=CsaString(
     "P1 *  *  *  *  *  *  * -KE-OU\n"
     "P2 *  *  *  *  *  * -FU-FU-KY\n"
     "P3 *  *  *  *  *  *  * +KE * \n"
@@ -101,8 +100,7 @@ void SafeFilterTest::testSuicide()
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState sstate=rec.getInitialState();
-  NumEffectState state(sstate);
+  NumEffectState state=rec.getInitialState();
   const vector<osl::Move> moves=rec.getMoves();
   for(size_t i=0;i<moves.size();i++)
   {
@@ -115,15 +113,15 @@ static void testFile(const std::string& fileName)
     if (state.hasEffectBy(alt(player), kingPosition))
     {
       if (player == BLACK)
-	move_generator::Escape<BLACK,NumEffectState,Store>::
+	move_generator::Escape<BLACK,Store>::
 	  generateMoves(state, kingPiece, store);
       else
-	move_generator::Escape<WHITE,NumEffectState,Store>::
+	move_generator::Escape<WHITE,Store>::
 	  generateMoves(state, kingPiece, store);
     }
     else
     {
-      AllMoves<NumEffectState,Store>::
+      AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
     }
     

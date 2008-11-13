@@ -65,7 +65,7 @@ struct StorePosition
 
 void EffectUtilTest::testForEachEffectOfMove()
 {
-  const PawnMaskState state(CsaString(
+  const NumEffectState state(CsaString(
 			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			       "P2 * -HI *  *  *  *  * -KA * \n"
 			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -128,7 +128,7 @@ void EffectUtilTest::testMostValuableEffectOfMoveNotKing()
   "P-00KI00KY00FU\n"
   "P-00AL\n"
   "+\n";
-  const PawnMaskState state(CsaString(endGameState).getInitialState());
+  const NumEffectState state(CsaString(endGameState).getInitialState());
   const Move m64um = Move(Position(5,3), Position(5,4), 
 			     PBISHOP, PTYPE_EMPTY, false, BLACK);
   {
@@ -292,7 +292,7 @@ void EffectUtilTest::testIsOpenAttackMove()
       "P+00FU\n"
       "P-00HI00GI00FU00FU00FU00FU00FU00FU\n"
       "+\n";
-    const SimpleState state(CsaString(state_string).getInitialState());
+    const NumEffectState state(CsaString(state_string).getInitialState());
     CPPUNIT_ASSERT(EffectUtil::isOpenAttackMove<BLACK>(state,Position(2,1),Position(6,1),Position(7,2)));
     // direct attack
     CPPUNIT_ASSERT(!EffectUtil::isOpenAttackMove<BLACK>(state,Position(6,3),Position(6,1),Position(7,2)));

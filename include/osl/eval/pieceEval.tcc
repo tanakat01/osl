@@ -20,8 +20,7 @@ namespace osl
   template <Player P>
   struct SelectSafePieces
   {
-    template <class State>
-    static void select(const State& state, Position target,
+    static void select(const NumEffectState& state, Position target,
 		       const PtypeOPositionVector& src,
 		       PtypeOPositionVector& out)
     {
@@ -41,8 +40,7 @@ namespace osl
     /**
      * @param exceptFor ここからの利きは除外
      */
-    template <class State>
-    static void select(const State& state, Position target,
+    static void select(const NumEffectState& state, Position target,
 		       const PtypeOPositionVector& src,
 		       PtypeOPositionVector& out, Position except_for)
     {
@@ -64,8 +62,8 @@ namespace osl
   struct TakeBackValue
   {
     /** effectTo に利きのある駒を全て集める */
-    template <class State, Player P>
-    static void findEffectPieces(const State& state, Position effect_to,
+    template <Player P>
+    static void findEffectPieces(const NumEffectState& state, Position effect_to,
 				 PtypeOPositionVector& my_pieces, 
 				 PtypeOPositionVector& op_pieces)
     {
@@ -80,8 +78,8 @@ namespace osl
       }
     }
     /** move 後に move.to() に利きのある駒を全て集める */
-    template <class State, Player P>
-    static void findEffectPiecesAfterMove(const State& state, Move move, 
+    template <Player P>
+    static void findEffectPiecesAfterMove(const NumEffectState& state, Move move, 
 					  PtypeOPositionVector& my_pieces, 
 					  PtypeOPositionVector& op_pieces)
     {
@@ -206,9 +204,9 @@ namespace osl
 } // namespace eval
 } // namespace osl
 
-template<class State, osl::Player P>
+template<osl::Player P>
 int osl::PieceEval::
-computeDiffAfterMove(const State& state, Move move)
+computeDiffAfterMove(const NumEffectState& state, Move move)
 {
   assert(P == state.getTurn());
   assert(state.isAlmostValidMove(move));
@@ -226,14 +224,14 @@ computeDiffAfterMove(const State& state, Move move)
    */
   if (from.isPieceStand()) // drop moveは簡単
   {
-    TakeBackValue::findEffectPieces<State,P>(state, to, 
-					     my_pieces, op_pieces);
+    TakeBackValue::findEffectPieces<P>(state, to, 
+				       my_pieces, op_pieces);
   }
   else
   {
     val+=diffWithMove(state,move);
     TakeBackValue::
-      findEffectPiecesAfterMove<State,P>(state, move, my_pieces, op_pieces);
+      findEffectPiecesAfterMove<P>(state, move, my_pieces, op_pieces);
   }
 
   if (op_pieces.empty())

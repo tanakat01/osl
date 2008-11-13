@@ -252,7 +252,7 @@ MoveGenerator::generateKingEscape(const SearchState2& sstate)
 
   MoveVector src;
   Store store(src);
-  move_generator::Escape<P,NumEffectState,Store>::
+  move_generator::Escape<P,Store>::
     generateMoves(state,king,store);
 
   if (src.size() == 1) {
@@ -393,7 +393,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
   if (in_quiesce) {
     MoveVector src;
     move_action::Store store(src);
-    move_generator::Promote<P,NumEffectState,move_action::Store>::
+    move_generator::Promote<P,move_action::Store>::
       generateMoves(state, store);
     makeCapture<P>(state, PtypeTraits<PAWN>::indexMin, PtypeTraits<PAWN>::indexLimit, src);
     addCapture<P>(state, env, src);

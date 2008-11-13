@@ -3,6 +3,7 @@
 
 #include "osl/record/record.h"
 #include "osl/record/csa.h"
+#include "osl/state/numEffectState.h"
 #include <boost/shared_ptr.hpp>
 #include <string>
 #include <iosfwd>
@@ -37,7 +38,7 @@ namespace osl
 	~CsaFile();
 
 	Record const& getRecord() const;
-	SimpleState const& getInitialState() const;
+	const NumEffectState getInitialState() const;
       };
 
     } // namespace csa

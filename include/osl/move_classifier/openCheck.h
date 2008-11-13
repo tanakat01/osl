@@ -5,7 +5,7 @@
 
 #include "osl/move_classifier/classifierTraits.h"
 #include "osl/move_classifier/kingOpenMove.h"
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 
 namespace osl
 {
@@ -14,7 +14,7 @@ namespace osl
     template <Player P>
     struct OpenCheck
     {
-      static bool isMember(const SimpleState& state, 
+      static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
 	return KingOpenMove<PlayerTraits<P>::opponent>::isMember

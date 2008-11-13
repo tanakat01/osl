@@ -3,7 +3,7 @@
 #ifndef _NOADDEFFECTFILTER_H
 #define _NOADDEFFECTFILTER_H
 
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
 namespace osl
 {
@@ -16,11 +16,11 @@ namespace osl
     class NoAddEffectFilter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const SimpleState& state;
+      const NumEffectState& state;
       OrigAction & action;
       Position target;
     public:
-      NoAddEffectFilter(const SimpleState& s, OrigAction & action,Position target) : state(s), action(action),target(target) {}
+      NoAddEffectFilter(const NumEffectState& s, OrigAction & action,Position target) : state(s), action(action),target(target) {}
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	if(!state.hasEffectFromTo(newPtypeO(p,ptype),to,target))
 	  action.simpleMove(from,to,ptype,isPromote,p);

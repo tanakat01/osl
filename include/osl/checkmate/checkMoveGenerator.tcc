@@ -40,14 +40,14 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
 #if 0
       // 速いと思われるがコードサイズは1割増える
       move_action::Store store(moves);
-      typedef move_action::CheckFilter<P,NumEffectState,move_action::Store> check_filter_t;
+      typedef move_action::CheckFilter<P,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,store);
-      move_generator::Escape<P,NumEffectState,check_filter_t>::
+      move_generator::Escape<P,check_filter_t>::
 	generateKingEscape(state, last_move, checkFilter);
 #else
       MoveVector escape;
       move_action::Store store(escape);
-      move_generator::Escape<P,NumEffectState,move_action::Store>::
+      move_generator::Escape<P,move_action::Store>::
 	generateKingEscape(state, last_move, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
@@ -59,7 +59,7 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
     else
     {
       move_action::Store store(moves);
-      typedef move_action::SafeFilter<P,NumEffectState,move_action::Store> safe_filter_t;
+      typedef move_action::SafeFilter<P,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,store);
       move_generator::AddEffect<P,true>::generate
 	(state,targetKing,safeFilter);
@@ -162,7 +162,7 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
   MoveVector moves;
   {
     move_action::Store store(moves);
-    move_generator::Escape<Defense,NumEffectState,move_action::Store>::
+    move_generator::Escape<Defense,move_action::Store>::
       generateKingEscape(state, last_move, store);
   }
   assert(out.empty());

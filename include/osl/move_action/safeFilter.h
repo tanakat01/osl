@@ -2,9 +2,7 @@
  */
 #ifndef _MOVE_ACTION_SAFE_FILTER_H
 #define _MOVE_ACTION_SAFE_FILTER_H
-#include "osl/position.h"
-#include "osl/player.h"
-#include "osl/ptype.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
 #include "osl/move_classifier/safeMove.h"
 namespace osl
@@ -16,14 +14,14 @@ namespace osl
      * 自玉に王手がかかっていない状況から
      * 着手して自殺手になる手を除く
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct SafeFilter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
     public:
-      SafeFilter(const State& s, OrigAction & action) 
+      SafeFilter(const NumEffectState& s, OrigAction & action) 
 	: state(s), action(action) {
 	assert(state.template getKingPosition<P>().isPieceStand()
 	       || !state.template 

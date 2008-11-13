@@ -16,8 +16,8 @@ namespace osl{
     template void GenerateAddEffect<false>::generate
     (Player, const NumEffectState&, Position, store_t&);
 
-    typedef move_action::SafeFilter<BLACK,NumEffectState,store_t> safe_black_t;
-    typedef move_action::SafeFilter<WHITE,NumEffectState,store_t> safe_white_t;
+    typedef move_action::SafeFilter<BLACK,store_t> safe_black_t;
+    typedef move_action::SafeFilter<WHITE,store_t> safe_white_t;
 
     // forEachOnBoard があるので NumEffectState である意味がある
     template void AddEffect<BLACK,false>::generate(const NumEffectState&, Position,
@@ -29,8 +29,8 @@ namespace osl{
     template void AddEffect<WHITE, true>::generate(const NumEffectState&, Position, store_t&);
 
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
-    template void AddEffect<BLACK, true>::generate<NumEffectState, move_action::SafeFilter<BLACK, NumEffectState, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<BLACK, NumEffectState, move_action::Store>&);
-    template void AddEffect<WHITE, true>::generate<NumEffectState, move_action::SafeFilter<WHITE, NumEffectState, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<WHITE, NumEffectState, move_action::Store>&);
+    template void AddEffect<BLACK, true>::generate<move_action::SafeFilter<BLACK, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<BLACK, move_action::Store>&);
+    template void AddEffect<WHITE, true>::generate<move_action::SafeFilter<WHITE, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<WHITE, move_action::Store>&);
 #endif
 
   } // namespace move_generator

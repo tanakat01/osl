@@ -3,9 +3,8 @@
 #ifndef EFFECT_UTIL_NEIGHBORING8EFFECT_H
 #define EFFECT_UTIL_NEIGHBORING8EFFECT_H
 
-#include "osl/state/simpleState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/direction.h"
-	  #include <iostream>
 
 namespace osl
 {
@@ -31,7 +30,7 @@ namespace osl
 	void init(Player);
 
 	template <int maxCount>
-	bool hasAtMaxPieceBetween(const SimpleState& state,
+	bool hasAtMaxPieceBetween(const NumEffectState& state,
 				  Position from, Position target) const
 	{
 	  assert(from.isOnBoard());
@@ -52,7 +51,7 @@ namespace osl
       public:
 	Table();
 
-	bool hasEffect(const SimpleState& state,
+	bool hasEffect(const NumEffectState& state,
 		       PtypeO ptypeo, Position from, 
 		       Position target) const
 	{
@@ -76,18 +75,18 @@ namespace osl
       /**
        * ptypeo の駒がfromからtargetの8近傍に利きを持つか
        */
-      static bool hasEffect(const SimpleState& state,
+      static bool hasEffect(const NumEffectState& state,
 			    PtypeO ptypeo, Position from, 
 			    Position target)
       {
 	return table.hasEffect(state, ptypeo, from, target);
       }
     private:
-      static bool hasEffectFromTo(const SimpleState& state,
+      static bool hasEffectFromTo(const NumEffectState& state,
 				  PtypeO ptypeo, Position from, 
 				  Position target, Direction d);
     public:
-      static bool hasEffectNaive(const SimpleState& state,
+      static bool hasEffectNaive(const NumEffectState& state,
 				 PtypeO ptypeo, Position from, 
 				 Position target);
     };

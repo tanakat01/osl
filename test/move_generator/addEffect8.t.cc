@@ -866,7 +866,7 @@ static void testDropFile(const std::string& fileName){
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);
-      AllMoves<NumEffectState,Store>::
+      AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
@@ -934,7 +934,7 @@ static void testMoveFile(const std::string& fileName){
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);
-      AllMoves<NumEffectState,Store>::
+      AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
 	  // 次の1行はaddEffect.hのバグの範囲を突き止めるためのテスト
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;

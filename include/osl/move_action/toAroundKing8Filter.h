@@ -19,16 +19,16 @@ namespace osl
      * - includes the square where the King is, should rename to 9?
      * - if the king is on the edge, the area is centered.
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct ToAroundKing8Filter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
       Position position_king;
 
     public:
-      ToAroundKing8Filter(const State& s, OrigAction & action)
+      ToAroundKing8Filter(const NumEffectState& s, OrigAction & action)
 	:
 	state(s), action(action),
 	position_king(Centering3x3::adjustCenter(s.template getKingPosition<P>()))

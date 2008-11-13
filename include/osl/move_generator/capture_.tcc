@@ -14,21 +14,21 @@ namespace osl
     using namespace effect_action;
 
     template<Player P>
-    template<class State,class Action>
+    template<class Action>
     void Capture<P>::
-    generate(const State& state,Position target,Action& action)
+    generate(const NumEffectState& state,Position target,Action& action)
     {
-      AlwaysMove<State,Action> captureAction(state, action);
-      state.template forEachEffect<P,AlwaysMove<State,Action> >(target,captureAction);
+      AlwaysMove<Action> captureAction(state, action);
+      state.template forEachEffect<P,AlwaysMove<Action> >(target,captureAction);
     }
 
     template<Player P>
-    template<class State,class Action>
+    template<class Action>
     void Capture<P>::
-    escapeByCapture(const State& state,Position target,Piece piece,Action& action)
+    escapeByCapture(const NumEffectState& state,Position target,Piece piece,Action& action)
     {
-      AlwaysMove<State,Action> captureAction(state, action);
-      state.template forEachEffectNotBy<P,AlwaysMove<State,Action> >(target,piece,captureAction);
+      AlwaysMove<Action> captureAction(state, action);
+      state.template forEachEffectNotBy<P,AlwaysMove<Action> >(target,piece,captureAction);
     }
 
   } // namespace move_generator

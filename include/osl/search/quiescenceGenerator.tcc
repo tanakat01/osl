@@ -222,14 +222,14 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
       work.clear();
       if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
       {
-	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+	move_generator::GenerateAddEffect<false>::generate
 	  (P, state, target, store);
 	attackMajorPieceZerothSelection(state, work, target, moves, supported);	
       }
       else if (unstable_rook || (! state.hasEffectBy(P, target)))
       {
 	// ただで取れる時には利きをつけない
-	move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+	move_generator::GenerateAddEffect<false>::generate
 	  (P, state, target, store);
 	attackMajorPieceZerothSelection(state, work, target, moves, unsupported);
       }
@@ -316,7 +316,7 @@ escapeNormalPiece(const NumEffectState& state,
       || (state.countEffect(alt(P), escape_from) != 1))
     return;
   all_moves.clear();
-  move_generator::GenerateAddEffect<>::generate<NumEffectState>
+  move_generator::GenerateAddEffect<>::generate
     (P, state, escape_from, store);
   const size_t escape_moves = moves.size();
   MoveVector not_drop;
@@ -568,7 +568,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
   MoveVector all_moves;
   Store store(all_moves);
   const Position king_position = state.getKingPosition(alt(P));
-  move_generator::GenerateAddEffect<true>::generate<NumEffectState>
+  move_generator::GenerateAddEffect<true>::generate
     (P, state, king_position, store);
 
   MoveVector merginal_moves;
@@ -663,7 +663,7 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   using namespace move_action;
   MoveVector all_moves;
   Store store(all_moves);
-  move_generator::Promote<P,NumEffectState,Store>::generateMoves(state, store);
+  move_generator::Promote<P,Store>::generateMoves(state, store);
 
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {
@@ -931,7 +931,7 @@ breakThreatmate(const NumEffectState& state,
   const Position target = threatmate.to();
 
   // defense by add effect
-  move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+  move_generator::GenerateAddEffect<false>::generate
     (P, state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {

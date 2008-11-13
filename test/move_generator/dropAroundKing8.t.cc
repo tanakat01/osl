@@ -22,7 +22,7 @@ class DropAroundKing8Test : public CppUnit::TestFixture
 public:
   void testDropAroundKing8Simple0()
   {
-    SimpleState state=CsaString(
+    NumEffectState state=CsaString(
       "P1 *  *  *  *  *  *  * -OU * \n"
       "P2 *  *  *  *  *  *  *  *  * \n"
       "P3 *  *  *  *  *  *  * +FU * \n"
@@ -38,14 +38,14 @@ public:
     {
       MoveVector moves;
       Store store(moves);
-      DropAroundKing8<BLACK>::generate<>(state, store);
+      DropAroundKing8<BLACK>::generate(state, store);
       CPPUNIT_ASSERT_EQUAL((size_t)8u, moves.size());
     }
 
     {
       MoveVector moves;
       Store store(moves);
-      DropAroundKing8<WHITE>::generate<>(state, store);
+      DropAroundKing8<WHITE>::generate(state, store);
       CPPUNIT_ASSERT_EQUAL((size_t)7 * 7u, moves.size());
     }
   }

@@ -8,13 +8,13 @@ namespace osl
   namespace move_generator
   {
     // explicit template instantiation
-    template void PieceOnBoard<BLACK>  ::generate(const SimpleState&,Piece,move_action::Store&);
-    template void PieceOnBoard<WHITE>  ::generate(const SimpleState&,Piece,move_action::Store&);
+    template void PieceOnBoard<BLACK>::generate(const NumEffectState&,Piece,move_action::Store&);
+    template void PieceOnBoard<WHITE>::generate(const NumEffectState&,Piece,move_action::Store&);
   } // namespace move_generator
 } // namespace osl
 
 void osl::move_generator::GeneratePieceOnBoard::
-generate(Player turn, const SimpleState& state, Piece target, MoveVector& out)
+generate(Player turn, const NumEffectState& state, Piece target, MoveVector& out)
 {
   move_action::Store store(out);
   if (turn == BLACK)

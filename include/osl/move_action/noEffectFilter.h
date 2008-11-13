@@ -12,15 +12,15 @@ namespace osl
     /**
      * 利きのないところへ動くためのフィルタ
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     class NoEffectFilter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
       Position removed;
     public:
-      NoEffectFilter(const State& s, OrigAction & action,Position pos) : state(s), action(action),removed(pos) {}
+      NoEffectFilter(const NumEffectState& s, OrigAction & action,Position pos) : state(s), action(action),removed(pos) {}
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player /* p */){
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.simpleMove(from,to,ptype,isPromote,P);

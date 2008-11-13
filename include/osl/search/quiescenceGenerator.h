@@ -179,7 +179,7 @@ promote(const NumEffectState& state, MoveVector& moves)
   assert(moves.empty());
   using namespace move_action;
   Store store(moves);
-  move_generator::Promote<P,NumEffectState,Store>
+  move_generator::Promote<P,Store>
     ::template generateMovesPtype<PTYPE>(state, store);
   return;
 }

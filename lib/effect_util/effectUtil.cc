@@ -7,26 +7,56 @@
 #include "osl/eval/experimental/testEval.h"
 #include "osl/state/numEffectState.h"
 
+osl::Piece osl::effect_util::EffectUtil::
+cheapestPiece(Player P, const NumEffectState& state, Position pos)
+{
+  assert(pos.isOnBoard());
+  effect_action::SelectCheapest selector;
+  forEachEffect(P, state, pos, selector);
+  return selector.result;
+}
+
+osl::Piece osl::effect_util::EffectUtil::
+promotablePiece(Player P, const NumEffectState& state, 
+		Position effectTarget)
+{
+  assert(effectTarget.isOnBoard());
+  effect_action::SelectPromotable selector;
+  forEachEffect(P, state, effectTarget, selector);
+  return selector.result;
+}
+
+void osl::effect_util::EffectUtil::showEffect(const NumEffectState& state, Position target,
+				 std::ostream& os)
+{
+  assert(target.isOnBoard());
+  PieceVector pieces;
+  findEffect(BLACK, state, target, pieces);
+  os << pieces;
+  pieces.clear();
+  findEffect(WHITE, state, target, pieces);
+  os << pieces;
+}
+
+void
+osl::effect_util::EffectUtil::
+findEffect(Player P, const NumEffectState& state, Position target,
+	   PieceVector& out)
+{
+  effect_action::StorePiece store(&out);
+  forEachEffect(P, state, target, store);
+}
+
 namespace osl
 {
-  template Piece 
-  EffectUtil::cheapestPiece(Player, const NumEffectState&, Position);
-  template Piece 
-  EffectUtil::promotablePiece(Player, const NumEffectState&, Position);
-  template void
-  EffectUtil::showEffect(const NumEffectState&, Position, std::ostream&);
-  template Piece
-  EffectUtil::safeCaptureNotByKing(Player, const NumEffectState&, Position);
-  template void
-  EffectUtil::findEffect(Player, const NumEffectState&, Position, PieceVector&);
   template bool
-  EffectUtil::isOpenAttackMove<BLACK>(const SimpleState&, Position, Position, Position);
+  EffectUtil::isOpenAttackMove<BLACK>(const NumEffectState&, Position, Position, Position);
   template bool
-  EffectUtil::isOpenAttackMove<WHITE>(const SimpleState&, Position, Position, Position);
+  EffectUtil::isOpenAttackMove<WHITE>(const NumEffectState&, Position, Position, Position);
   template bool
-  EffectUtil::isAddEffectMove<BLACK>(const SimpleState&, Position, Move);
+  EffectUtil::isAddEffectMove<BLACK>(const NumEffectState&, Position, Move);
   template bool
-  EffectUtil::isAddEffectMove<WHITE>(const SimpleState&, Position, Move);
+  EffectUtil::isAddEffectMove<WHITE>(const NumEffectState&, Position, Move);
 
   template void
   EffectUtil::findThreat<PieceEval>(const NumEffectState& state,
@@ -47,20 +77,20 @@ namespace osl
 
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 
-  EffectUtil::safeCaptureNotByKing<BLACK, NumEffectState>(NumEffectState const&, Position, Piece);
+  EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Position, Piece);
   template Piece 
-  EffectUtil::safeCaptureNotByKing<WHITE, NumEffectState>(NumEffectState const&, Position, Piece);
+  EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Position, Piece);
 #endif
 }
 
 struct osl::effect_util::EffectUtil::SelectMostValuable
 {
-  const SimpleState& state;
+  const NumEffectState& state;
   Player target;
   Position move_from;
   Piece result;
   int result_value;
-  SelectMostValuable(const SimpleState& s, Player t, Position f) 
+  SelectMostValuable(const NumEffectState& s, Player t, Position f) 
     : state(s), target(t), move_from(f),
       result(Piece::EMPTY()), result_value(0)
   {
@@ -87,7 +117,7 @@ struct osl::effect_util::EffectUtil::SelectMostValuable
 };
 
 osl::Piece osl::EffectUtil::
-mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, Move m)
+mostValuableEffectOfMoveNotKing(Player target, const NumEffectState& state, Move m)
 {
   SelectMostValuable selector(state, target, m.from());
   forEachEffectPieceOfMove(state, m, selector);
@@ -97,12 +127,12 @@ mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, Move m)
 template <int N>
 struct osl::effect_util::EffectUtil::SelectMostValuableN
 {
-  const SimpleState& state;
+  const NumEffectState& state;
   Player target;
   Position move_from;
   CArray<Piece,N>& result;
   CArray<int,N> result_value;
-  SelectMostValuableN(const SimpleState& s, Player t, Position f,
+  SelectMostValuableN(const NumEffectState& s, Player t, Position f,
 		      CArray<Piece,N>& out)
     : state(s), target(t), move_from(f), result(out)
   {
@@ -142,7 +172,7 @@ struct osl::effect_util::EffectUtil::SelectMostValuableN
 };
 
 void osl::EffectUtil::
-mostValuableEffectOfMoveNotKing(Player target, const SimpleState& state, 
+mostValuableEffectOfMoveNotKing(Player target, const NumEffectState& state, 
 				Move m, CArray<Piece,2>& out)
 {
   SelectMostValuableN<2> selector(state, target, m.from(), out);
@@ -189,7 +219,7 @@ findThreat(const NumEffectState& state, Position position,
   const int attacker_value = abs(EvalT::captureValue(ptypeo));
   FindThreat<EvalT> f(state, alt(getOwner(ptypeo)), attacker_value, 
 		      supported, unsupported);
-  forEachEffectOfPtypeO<NumEffectState, FindThreat<EvalT>, false>
+  forEachEffectOfPtypeO<FindThreat<EvalT>, false>
     (state, position, ptypeo, f);
 
   unsupported.sortByPtype();

@@ -8,15 +8,15 @@ namespace osl
     /**
      * 成れる場合は成る手のみ生成
      */
-    template<class State,class Action>
+    template<class Action>
     class BetterToPromote
     {
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     private:
-      const State& state;
+      const NumEffectState& state;
       Action & ac;
     public:
-      BetterToPromote(const State& s, Action& a) 
+      BetterToPromote(const NumEffectState& s, Action& a) 
 	: state(s), ac(a)
       {
       }

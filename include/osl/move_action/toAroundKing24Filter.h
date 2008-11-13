@@ -16,16 +16,16 @@ namespace osl
     /**
      * 自玉の 24近傍への手
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct ToAroundKing24Filter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
       Position position_king;
 
     public:
-      ToAroundKing24Filter(const State& s, OrigAction & action)
+      ToAroundKing24Filter(const NumEffectState& s, OrigAction & action)
 	:
 	state(s), action(action), position_king(s.template getKingPosition<P>())
       {

@@ -29,8 +29,8 @@ namespace osl
        * @param action - 手がある時のcallback関数
        * @param nearMask - targetの10近傍のマスク
        */
-      template<class State,class Action>
-      static void generate(const State& state,Position target,Action& action,NearMask nearMask);
+      template<class Action>
+      static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
     };
     
     /**
@@ -43,8 +43,8 @@ namespace osl
       /**
        * 長い利きを持つもの
        */
-      template<class State,class Action>
-      static void generate(const State& state,Position target,Action& action,NearMask nearMask);
+      template<class Action>
+      static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
     };
     
 
@@ -69,15 +69,14 @@ namespace osl
     class AddEffect
     {
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
-      // BOOST_STATIC_ASSERT(sizeof(typename State::simple_board_t));
     public:
       /**
        * promoteとは関係ないやつ
        */
-      template<class State,class Action>
-      static void generateKing(const State& state,Position target,Action& action,NearMask nearMask);
-      template<class State,class Action>
-      static void generateGold(const State& state,Position target,Action& action,NearMask nearMask);
+      template<class Action>
+      static void generateKing(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
+      template<class Action>
+      static void generateGold(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
       /**
        * 対象とするマスに利きを付ける手を生成する
        * @param P(template) - 手番のプレイヤー
@@ -85,8 +84,8 @@ namespace osl
        * @param target - 利きをつけたいマス
        * @param action - 手が存在した時に呼び出すコールバック関数
        */
-      template<class State,class Action>
-      static void generate(const State& state,Position target,Action& action);
+      template<class Action>
+      static void generate(const NumEffectState& state,Position target,Action& action);
     };
 
     template<bool isAttackToKing=false>
@@ -97,8 +96,7 @@ namespace osl
        * 内部でSafeFilter をかける．
        * Note: Action がPlayerで型付けされていると，無駄があるのでStore限定に
        */
-      template<class State>
-      static void generate(Player player, const State& state, Position target, 
+      static void generate(Player player, const NumEffectState& state, Position target, 
 			   move_action::Store& store);
     };
   } // namespace move_generator

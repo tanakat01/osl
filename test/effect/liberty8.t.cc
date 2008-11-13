@@ -140,7 +140,7 @@ void liberty8Test::testLongEffectTable(){
 
 void liberty8Test::testBasic(){
   {
-    SimpleState state=CsaString(
+    NumEffectState state(CsaString(
 "P1-KY-KE *  *  *  *  *  *  * \n"
 "P2 *  *  *  *  *  * -KI-OU * \n"
 "P3 *  * -FU *  * -KI *  *  * \n"
@@ -158,7 +158,7 @@ void liberty8Test::testBasic(){
 "P-00GI\n"
 "P-00HI\n"
 "+\n"
-).getInitialState();
+).getInitialState());
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(NearMask::makeDirect(DirectionTraits<UR>::mask
 					| DirectionTraits<U>::mask
@@ -170,7 +170,7 @@ void liberty8Test::testBasic(){
 		   == liberty8Black.getMask());
   }
   {
-    SimpleState state=CsaString(
+    NumEffectState state(CsaString(
 "P1-KY-KE+GI+KA *  * +RY * -KY\n"
 "P2 *  * -OU * -KI * +NK *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -189,13 +189,13 @@ void liberty8Test::testBasic(){
 "P-00KI\n"
 "P-00KI\n"
 "-\n"
-).getInitialState();
+).getInitialState());
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<U>::mask));
   }
   {
-    SimpleState state=CsaString(
+    NumEffectState state(CsaString(
 "P1-KY-KE *  *  *  * +RY * -KY\n"
 "P2 *  *  * -OU-KI * +NK *  * \n"
 "P3-FU * -GI-FU-FU-FU *  * -FU\n"
@@ -216,14 +216,14 @@ void liberty8Test::testBasic(){
 "P-00KI\n"
 "P+00KA\n"
 "+\n"
-).getInitialState();
+).getInitialState());
     Liberty8<WHITE> liberty8White(state,state.getKingPosition<WHITE>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<L>::mask));
   }
   {
     // 竜が2方向に長い利きを持つ珍しい例
-    SimpleState state=CsaString(
+    NumEffectState state(CsaString(
 "P1+RY *  *  *  *  * -KA-KE-KY\n"
 "P2 *  *  *  * +TO * -KI * -OU\n"
 "P3 *  * -KE *  * -KI-GI-GI * \n"
@@ -238,15 +238,15 @@ void liberty8Test::testBasic(){
 "P+00KY\n"
 "P+00KA\n"
 "+\n"
-).getInitialState();
+).getInitialState());
     Liberty8<BLACK> liberty8White(state,state.getKingPosition<BLACK>());
     CPPUNIT_ASSERT(liberty8White.getMask()==
 		   NearMask::makeDirect(DirectionTraits<DR>::mask));
   }
 }
 
-template <typename State, typename State2, Player P>
-static void checkKingLiberty8(State const& state, const State2& state2)
+template <Player P>
+static void checkKingLiberty8(NumEffectState const& state, const NumEffectState& state2)
 {
   Position kingPosition=state.template getKingPosition<P>();
   Liberty8<P> liberty(state,kingPosition);
@@ -271,17 +271,16 @@ static void checkKingLiberty8(State const& state, const State2& state2)
 }
 
 
-template <typename State, typename State2>
 static void testFile(const std::string& fileName)
 {
   Record rec=CsaFile(fileName).getRecord();
-  SimpleState state=rec.getInitialState();
+  NumEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    State  state1(state);
-    State2 state2(state);
-    checkKingLiberty8<State,State2,BLACK>(state1, state2);
-    checkKingLiberty8<State,State2,WHITE>(state1, state2);
+    NumEffectState state1(state);
+    NumEffectState state2(state);
+    checkKingLiberty8<BLACK>(state1, state2);
+    checkKingLiberty8<WHITE>(state1, state2);
     Move move=moves[i];
     ApplyMoveOfTurn::doMove(state, move);
   }
@@ -301,7 +300,7 @@ void liberty8Test::testCsaFiles(){
 	break;
     if (! isShortTest)
       std::cerr << fileName << " ";
-    testFile<SimpleState, NumEffectState>(OslConfig::testCsaFile(fileName));
+    testFile(OslConfig::testCsaFile(fileName));
   }
 }
 /* ------------------------------------------------------------------------- */

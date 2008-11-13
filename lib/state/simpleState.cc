@@ -3,8 +3,6 @@
 
 #include "osl/state/simpleState.h"
 #include "osl/state/simpleState.tcc"
-#include "osl/effect_action/checkMultiple.h"
-#include "osl/effect_action/getPiece.h"
 #include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/doUndoMoveLock.tcc"
 #include "osl/apply_move/applyMove.h"
@@ -14,110 +12,12 @@
 #include <iostream>
 #include <stdexcept>
 
-namespace osl 
-{
-  template bool SimpleState:: 
-  hasEffectByWithRemove<BLACK>(Position, Position) const;
-  template bool SimpleState:: 
-  hasEffectByWithRemove<WHITE>(Position, Position) const;
-  template bool SimpleState:: 
-  hasEffectNotBy<BLACK>(Piece, Position) const;
-  template bool SimpleState:: 
-  hasEffectNotBy<WHITE>(Piece, Position) const;
-  template const Piece SimpleState::
-  hasEffectPiece<BLACK>(Position) const;
-  template const Piece SimpleState::
-  hasEffectPiece<WHITE>(Position) const;
-  /**
-   * あらかじめ登録したPositionと一致する場合はemptyと見なす functor
-   */
-  class PositionIsEmpty{
-    Position position;
-  public:
-    explicit PositionIsEmpty(Position position) : position(position) {}
-    bool operator()(Position pos) const{ return position==pos; }  
-  };
-  
-}
-
 osl::SimpleState::SimpleState() {
   init();
 }
 
 osl::SimpleState::SimpleState(Handicap h) {
   init(h);
-}
-
-const osl::Piece osl::SimpleState::hasEffectPiece(Player pl,Position target) const
-{
-  if (pl==BLACK) return hasEffectPiece<BLACK>(target);
-  else return hasEffectPiece<WHITE>(target);
-}
-template <osl::Player P>
-const osl::Piece osl::SimpleState::hasEffectPiece(Position target) const
-{
-  assert(target.isOnBoard());
-  Piece ret=Piece::EMPTY();
-  typedef effect_action::GetPiece<SimpleState> action_t;
-  action_t getPieceAction(ret);
-  forEachEffectWithCheck<P,action_t,true,NotEmpty>(target,getPieceAction,NotEmpty());
-  return ret;
-}
-
-template <osl::Player P>
-bool osl::SimpleState::hasMultipleEffectBy(Position target) const 
-{
-  Piece attackerPiece=Piece::EMPTY();
-  if (!hasEffectBy<P>(target,attackerPiece)) 
-    return false;
-  return attackerPiece==Piece::EMPTY();
-}
-bool osl::SimpleState::hasMultipleEffectBy(Player player,Position target) const 
-{
-  if(player==BLACK)
-    return hasMultipleEffectBy<BLACK>(target);
-  else
-    return hasMultipleEffectBy<WHITE>(target);
-}
-
-template <osl::Player P>
-bool osl::SimpleState::hasEffectBy(Position target,Piece& attackerPiece) const 
-{
-  attackerPiece=Piece::EMPTY();
-  typedef effect_action::CheckMultiple<SimpleState> action_t;
-  action_t checkMultipleAction(attackerPiece);
-  forEachEffectWithCheck<P,action_t,true,NotEmpty>(target,checkMultipleAction,NotEmpty());
-  switch(checkMultipleAction.count)
-  {
-  case 0: return false;
-  case 1: return true;
-  case 2: attackerPiece=Piece::EMPTY(); return true;
-  default: 
-    ;
-  }
-  assert(0);
-  return true;		// to prevent useless warning
-}
-
-template <osl::Player P>
-bool osl::SimpleState::
-hasEffectByWithRemove(Position target,Position removed) const
-{
-  Piece ret=Piece::EMPTY();
-  typedef effect_action::GetPiece<SimpleState> action_t;
-  action_t getPieceAction(ret);
-  forEachEffectWithCheck<P,action_t,true,PositionIsEmpty>(target,getPieceAction,PositionIsEmpty(removed));
-  return ret!=Piece::EMPTY();
-}
-
-template <osl::Player P>
-bool osl::SimpleState::hasEffectNotBy(Piece piece,Position target) const 
-{
-  Piece ret=Piece::EMPTY();
-  typedef effect_action::GetPiece<SimpleState> action_t;
-  action_t getPieceAction(ret);
-  forEachEffectNotBy<P,action_t>(target,piece,getPieceAction);
-  return ret!=Piece::EMPTY();
 }
 
 void osl::SimpleState::init() {

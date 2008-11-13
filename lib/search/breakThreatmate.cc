@@ -57,7 +57,7 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   assert(threatmate_move.isNormal());
   const Position target = threatmate_move.to();
 
-  move_generator::GenerateAddEffect<false>::generate<NumEffectState>
+  move_generator::GenerateAddEffect<false>::generate
     (Turn, state, target, store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
   {

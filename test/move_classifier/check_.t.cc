@@ -96,7 +96,7 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     Player turn=state.getTurn();
-    AllMoves<State,Store>::
+    AllMoves<Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];

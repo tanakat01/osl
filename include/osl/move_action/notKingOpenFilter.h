@@ -16,14 +16,14 @@ namespace osl
     /**
      * 相手の間接利きを止めている駒を動かさない
      */
-    template<Player P,class State,class OrigAction>
+    template<Player P,class OrigAction>
     struct NotKingOpenFilter
     {
       BOOST_CLASS_REQUIRE(OrigAction,osl::move_action,Concept);
-      const State& state;
+      const NumEffectState& state;
       OrigAction & action;
     public:
-      NotKingOpenFilter(const State& s, OrigAction & action) 
+      NotKingOpenFilter(const NumEffectState& s, OrigAction & action) 
 	: state(s), action(action) {
       }
       bool isNotKingOpenMove(Ptype ptype,Position from,Position to)

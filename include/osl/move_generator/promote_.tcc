@@ -12,8 +12,8 @@ namespace osl
     namespace promote{
       template<Player P,Ptype T,bool noCapture,Direction Dir>
       class AlwaysPromoteDir{
-	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, 
+	template <class Action>
+	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
 				    Int2Type<true> /*isLong*/, Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -30,8 +30,8 @@ namespace osl
 	  }
 	}
 	// short move
-	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, 
+	template <class Action>
+	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
 				    Int2Type<false> /*isLong*/,Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -44,15 +44,15 @@ namespace osl
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
-	template <class State,class Action>
-	static void generateIfValid(const State&, Piece, Action&, Int2Type<true>,Int2Type<false>){
+	template <class Action>
+	static void generateIfValid(const NumEffectState&, Piece, Action&, Int2Type<true>,Int2Type<false>){
 	}
-	template <class State,class Action>
-	static void generateIfValid(const State&, Piece, Action&, Int2Type<false>,Int2Type<false>){
+	template <class Action>
+	static void generateIfValid(const NumEffectState&, Piece, Action&, Int2Type<false>,Int2Type<false>){
 	}
       public:
-	template<class State,class Action>
-	static void generate(State const& state,Piece p,Action& action){
+	template<class Action>
+	static void generate(NumEffectState const& state,Piece p,Action& action){
 	  generateIfValid(state,p,action,
 			  Int2Type<DirectionTraits<Dir>::isLong>(),
 			  Int2Type<(PtypeTraits<T>::moveMask 
@@ -65,8 +65,8 @@ namespace osl
       template<Player P,Ptype T,bool noCapture>
       class AlwaysPromote{
       public:
-	template<class State,class Action>
-	static void generate(State const& state,Piece p,Action& action){
+	template<class Action>
+	static void generate(NumEffectState const& state,Piece p,Action& action){
 	  AlwaysPromoteDir<P,T,noCapture,UL>::generate(state,p,action);
 	  AlwaysPromoteDir<P,T,noCapture,U>::generate(state,p,action);
 	  AlwaysPromoteDir<P,T,noCapture,UR>::generate(state,p,action);
@@ -89,8 +89,8 @@ namespace osl
       };
       template<Player P,Ptype T,bool noCapture,Direction Dir>
       class MayPromoteDir{
-	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, 
+	template <class Action>
+	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
 				    Int2Type<true> /*isLong*/, Int2Type<true>){
 	  /**
 	   * 効率的な実装ではない
@@ -111,8 +111,8 @@ namespace osl
 	  }
 	}
 	// short move
-	template <class State,class Action>
-	static void generateIfValid(const State& state,Piece p, Action& action, Int2Type<false>,Int2Type<true>){
+	template <class Action>
+	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, Int2Type<false>,Int2Type<true>){
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
 	  Position toPos=pos+offset;
@@ -124,15 +124,15 @@ namespace osl
 	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
-	template <class State,class Action>
-	static void generateIfValid(const State&, Piece, Action&, Int2Type<true>,Int2Type<false>){
+	template <class Action>
+	static void generateIfValid(const NumEffectState&, Piece, Action&, Int2Type<true>,Int2Type<false>){
 	}
-	template <class State,class Action>
-	static void generateIfValid(const State&, Piece, Action&, Int2Type<false>,Int2Type<false>){
+	template <class Action>
+	static void generateIfValid(const NumEffectState&, Piece, Action&, Int2Type<false>,Int2Type<false>){
 	}
       public:
-	template<class State,class Action>
-	static void generate(State const& state,Piece p,Action& action){
+	template<class Action>
+	static void generate(NumEffectState const& state,Piece p,Action& action){
 	  generateIfValid(state,p,action,
 			  Int2Type<DirectionTraits<Dir>::isLong>(),
 			  Int2Type<(PtypeTraits<T>::moveMask 
@@ -145,8 +145,8 @@ namespace osl
       template<Player P,Ptype T,bool noCapture>
       class MayPromote{
       public:
-	template<class State,class Action>
-	static void generate(State const& state,Piece p,Action& action){
+	template<class Action>
+	static void generate(NumEffectState const& state,Piece p,Action& action){
 	  MayPromoteDir<P,T,noCapture,UL>::generate(state,p,action);
 	  MayPromoteDir<P,T,noCapture,U>::generate(state,p,action);
 	  MayPromoteDir<P,T,noCapture,UR>::generate(state,p,action);
@@ -158,12 +158,12 @@ namespace osl
 	}
       };
 
-      template<typename State,typename Action,Player P,Ptype T,bool noCapture>
+      template<typename Action,Player P,Ptype T,bool noCapture>
       struct EachOnBoard
       {
-	const State& state;
+	const NumEffectState& state;
 	Action& action;
-	EachOnBoard(const State& state,Action& action):state(state),action(action){}
+	EachOnBoard(const NumEffectState& state,Action& action):state(state),action(action){}
 	void operator()(Piece p){
 	  if (!p.isPromotedNotKingGold() && 
 	     PtypePlayerTraits<T,P>::mayPromote(p.position())){
@@ -178,19 +178,19 @@ namespace osl
       };
     }
 
-    template<Player P,class State,class Action,bool noCapture>
+    template<Player P,class Action,bool noCapture>
     template<Ptype T>
-    void Promote<P,State,Action,noCapture>::
-    generateMovesPtype(const State& state, Action& action){
-      typedef promote::EachOnBoard<State,Action,P,T,noCapture> each_t;
+    void Promote<P,Action,noCapture>::
+    generateMovesPtype(const NumEffectState& state, Action& action){
+      typedef promote::EachOnBoard<Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
       // forEachOnBoardMayPromoteが高速に排除できるはずだが
       state.template forEachOnBoard<P,T,each_t>(eachOnBoard);
     }
 
-    template<Player P,class State,class Action,bool noCapture>
-    void Promote<P,State,Action,noCapture>::
-    generateMoves(const State& state, Action& action){
+    template<Player P,class Action,bool noCapture>
+    void Promote<P,Action,noCapture>::
+    generateMoves(const NumEffectState& state, Action& action){
       // promoteの価値の高い順に生成してみる
       // PAWNは600-100=500
       generateMovesPtype<PAWN>(state,action);

@@ -2,7 +2,7 @@
 #define _KISEN_H
 
 #include "osl/record/record.h"
-#include "osl/position.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
 #include <string>
 #include <iosfwd>
@@ -14,19 +14,19 @@ namespace osl
     class KisenUtils{
     public:
       static Position convertPosition( int pos );
-      static Move convertMove( SimpleState const& state,int c0,int c1 );
+      static Move convertMove(state::SimpleState const& state,int c0,int c1 );
     };
 
     class IKisenStream : public IRecordStream{
     private:
       CArray<unsigned char, 512> cbuf;
-      SimpleState state;
+      state::SimpleState state;
       RecordVisitor rv;
     public:
       IKisenStream(char const readbuf[]) : state(HIRATE) {
 	std::copy(&readbuf[0],&readbuf[512],&cbuf[0]);
       }
-      SimpleState getState() const { return state;}
+      state::SimpleState getState() const { return state;}
       virtual void load(Record*);
       virtual ~IKisenStream(){};
     };
@@ -38,7 +38,7 @@ namespace osl
     private:
       std::ifstream ifs;
       size_t numberOfGames;
-      SimpleState const initialState;
+      state::SimpleState const initialState;
       const std::string fileName;
     public:
       static const size_t maxMoves=256;
@@ -46,7 +46,7 @@ namespace osl
       ~KisenFile();
 
       size_t size() const{ return numberOfGames; }
-      SimpleState const& getInitialState() const{ return initialState; }
+      const NumEffectState getInitialState() const{ return NumEffectState(initialState); }
       const vector<Move> getMoves(size_t index);
       const std::string& getFileName() const { return fileName; }
       std::string getIpxFileName() const;

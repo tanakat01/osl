@@ -23,10 +23,10 @@ CsaString::getRecord() const
   return *rec;
 }
 
-osl::SimpleState const& osl::record::csa::
+const osl::NumEffectState osl::record::csa::
 CsaString::getInitialState() const
 {
-  return rec->getInitialState();
+  return NumEffectState(rec->getInitialState());
 }
 
 

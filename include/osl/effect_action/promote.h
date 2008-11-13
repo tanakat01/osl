@@ -8,15 +8,15 @@ namespace osl
     /**
      * SimplePromote と違って， unknownMove を呼ぶ
      */
-    template<class State,class Action>
+    template<class Action>
     class Promote
     {
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     private:
-      const State& state;
+      const NumEffectState& state;
       Action & ac;
     public:
-      Promote(const State& s, Action& a) 
+      Promote(const NumEffectState& s, Action& a) 
 	: state(s), ac(a)
       {
       }

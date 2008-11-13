@@ -105,7 +105,7 @@ namespace osl
     public:
       static const size_t total_bits; 
       MiniBoard() {}
-      explicit MiniBoard(const SimpleState& state);
+      explicit MiniBoard(const state::SimpleState& state);
       SimpleState getState() const;
       boost::dynamic_bitset<> toBits() const;
       std::string toBase64() const;

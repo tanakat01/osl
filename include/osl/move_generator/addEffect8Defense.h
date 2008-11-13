@@ -23,7 +23,7 @@ namespace osl
 			     move_action::Store action)
       {
 	if (!p.isOnBoard()) return;
-	GenerateAddEffect<false>::generate<NumEffectState>(P, state, p, action);
+	GenerateAddEffect<false>::generate(P, state, p, action);
       }
 
       static void generate(const NumEffectState& state, move_action::Store& action)
