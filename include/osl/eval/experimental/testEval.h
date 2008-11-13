@@ -91,7 +91,8 @@ namespace osl
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
 	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
-	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop;
+	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
+	  piece_stand_y;
 	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
@@ -100,7 +101,6 @@ namespace osl
 	{
 	  return v & (~(ROUND_UP-1)); 
 	}
-	int progressBonus() const;
       public:
 	TestEval(const NumEffectState &state);
 	void changeTurn() { }
@@ -131,6 +131,7 @@ namespace osl
 		  piece_stand_turn[playerToIndex(turn)] +
 		  rook_pawn[0] +
 		  pawn_drop[0] +
+		  piece_stand_y[0] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -150,6 +151,7 @@ namespace osl
 		  piece_stand_turn[playerToIndex(turn) + 2] +
 		  rook_pawn[1] +
 		  pawn_drop[1] +
+		  piece_stand_y[1] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }

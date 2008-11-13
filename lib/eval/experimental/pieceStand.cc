@@ -254,6 +254,132 @@ NonPawnPieceStandTurn::evalWithUpdate(
 }
 
 
+osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_attack_table;
+osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_defense_table;;
+osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_attack_table;
+osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_defense_table;;
+
+void osl::eval::experimental::
+PieceStandY::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_y_attack_table[i] = weights.value(i);
+    opening_y_defense_table[i] = weights.value(i + ONE_DIM);
+    ending_y_attack_table[i] = weights.value(i + ONE_DIM * 2);
+    ending_y_defense_table[i] = weights.value(i + ONE_DIM * 3);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PieceStandY::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result;
+  result.fill(0);
+  const CArray<Position,2> kings = {{ 
+      state.getKingPosition(BLACK),
+      state.getKingPosition(WHITE),
+    }};
+  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
+  {
+    const Ptype ptype = osl::PieceStand::order[i];
+    const int black_count =
+      state.countPiecesOnStand(osl::BLACK, osl::PieceStand::order[i]);
+    const int white_count =
+      state.countPiecesOnStand(osl::WHITE, osl::PieceStand::order[i]);
+    if (black_count > white_count)
+    {
+      for (int j = white_count; j < black_count; ++j)
+      {
+	const int attack_index = index(ptype, BLACK, kings[WHITE], j);
+	const int defense_index = index(ptype, BLACK, kings[BLACK], j);
+	result[0] += opening_y_attack_table[attack_index] +
+	  opening_y_defense_table[defense_index];
+	result[1] += ending_y_attack_table[attack_index] +
+	  ending_y_defense_table[defense_index];
+      }
+    }
+    else if (black_count < white_count)
+    {
+      for (int j = black_count; j < white_count; ++j)
+      {
+	const int attack_index = index(ptype, WHITE, kings[BLACK], j);
+	const int defense_index = index(ptype, WHITE, kings[WHITE], j);
+	result[0] -= (opening_y_attack_table[attack_index] +
+		      opening_y_defense_table[defense_index]);
+	result[1] -= (ending_y_attack_table[attack_index] +
+		      ending_y_defense_table[defense_index]);
+      }
+    }
+  }
+  return result;
+}
+
+#include <iostream>
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PieceStandY::evalWithUpdate(
+  const NumEffectState &state,
+  Move moved, const CArray<int, 2> &last_value)
+{
+  if (moved.ptype() == KING)
+    return eval(state);
+
+  CArray<int, 2> result = last_value;
+  if (moved.isDrop())
+  {
+    const Ptype ptype = moved.ptype();
+    const int count =
+      state.countPiecesOnStand(moved.player(), ptype);
+    const int attack_index = index(ptype, moved.player(),
+				   state.getKingPosition(alt(moved.player())),
+				   count);
+    const int defense_index = index(ptype, moved.player(),
+				    state.getKingPosition(moved.player()),
+				    count); 
+    if (moved.player() == BLACK)
+    {
+      result[0] -= (opening_y_attack_table[attack_index] +
+		     opening_y_defense_table[defense_index]);
+      result[1] -= (ending_y_attack_table[attack_index] +
+		    ending_y_defense_table[defense_index]);
+    }
+    else
+    {
+      result[0] += (opening_y_attack_table[attack_index] +
+		     opening_y_defense_table[defense_index]);
+      result[1] += (ending_y_attack_table[attack_index] +
+		    ending_y_defense_table[defense_index]);
+    }
+  }
+  if (moved.capturePtype() != PTYPE_EMPTY)
+  {
+    Ptype ptype = unpromote(moved.capturePtype());
+    const int count = state.countPiecesOnStand(moved.player(), ptype) - 1;
+    const int attack_index = index(ptype, moved.player(),
+				   state.getKingPosition(alt(moved.player())),
+				   count);
+    const int defense_index = index(ptype, moved.player(),
+				    state.getKingPosition(moved.player()),
+				    count);
+    if (moved.player() == BLACK)
+    {
+      result[0] -= (opening_y_attack_table[attack_index] +
+		     opening_y_defense_table[defense_index]);
+      result[1] -= (ending_y_attack_table[attack_index] +
+		    ending_y_defense_table[defense_index]);
+    }
+    else
+    {
+      result[0] += (opening_y_attack_table[attack_index] +
+		     opening_y_defense_table[defense_index]);
+      result[1] += (ending_y_attack_table[attack_index] +
+		    ending_y_defense_table[defense_index]);
+    }
+  }
+  return eval(state);
+}
+
+
 
 namespace osl
 {

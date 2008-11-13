@@ -124,6 +124,27 @@ namespace osl
 	    (turn == player ? 22 : 0);
 	}
       };
+
+      class PieceStandY
+      {
+      private:
+	static CArray<int, 360> opening_y_attack_table;
+	static CArray<int, 360> opening_y_defense_table;
+	static CArray<int, 360> ending_y_attack_table;
+	static CArray<int, 360> ending_y_defense_table;
+	static int index(Ptype ptype, Player player, Position king, int count)
+	{
+	  const int king_y = (player == BLACK ? king.y() : 10 - king.y());
+	  return (king_y - 1) * 40 + Ptype_Table.getIndexMin(ptype) + count;
+	}
+      public:
+	enum { ONE_DIM = osl::Piece::SIZE * 9, DIM = ONE_DIM * 4 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(
+	  const NumEffectState &state, Move moved,
+	  const CArray<int, 2> &last_value);
+      };
     }
   }
 }

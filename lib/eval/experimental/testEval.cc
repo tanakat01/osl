@@ -128,6 +128,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookPawnY>(is);
   read_count += setUpOne<RookEffectPiece>(is);
   read_count += setUpOne<BishopEffectPiece>(is);
+  read_count += setUpOne<PieceStandY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -142,13 +143,6 @@ bool osl::eval::experimental::TestEval::setUp()
   std::string filename = OslConfig::home();
   filename += "/data/test-eval.txt";
   return setUp(filename.c_str());  
-}
-
-int osl::eval::experimental::
-TestEval::progressBonus() const
-{
-  return 0;
-  //return (progress.progress16bonus(osl::WHITE).value() * 2 - defense.progress16(osl::WHITE).value() - progress.progress16bonus(osl::BLACK).value() * 2 + defense.progress16(osl::BLACK).value()) / 2;
 }
 
 osl::eval::experimental::
@@ -312,6 +306,7 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_combination = NonPawnPieceStandCombination::eval(state);
   piece_stand_turn = NonPawnPieceStandTurn::eval(state);
   rook_pawn = RookPawnY::eval(state, pawns);
+  piece_stand_y = PieceStandY::eval(state);
   invalidateCache();
 }
 
@@ -552,6 +547,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 							   last_move,
 							   piece_stand_turn);
   rook_pawn = RookPawnY::eval(new_state, pawns);
+  piece_stand_y = PieceStandY::evalWithUpdate(new_state, last_move,
+					      piece_stand_y);
   invalidateCache();
 }
 
