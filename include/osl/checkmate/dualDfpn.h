@@ -18,6 +18,7 @@ namespace osl
     {
       struct Shared;
       struct Local;
+      struct OraclePool;
       boost::shared_ptr<Shared> shared;
       boost::scoped_ptr<Local> local;
     public:
