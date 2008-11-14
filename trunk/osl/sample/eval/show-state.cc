@@ -9,7 +9,7 @@
 #include "osl/eval/progressEval.h"
 #include "osl/container/pieceValues.h"
 #include "osl/record/csaRecord.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 #include <stdexcept>

@@ -3,7 +3,7 @@
 
 #include "osl/eval/ppair/piecePairRawEval.h"
 #include "osl/record/csaString.h"
-#include "osl/state/pawnMaskState.h"
+#include "osl/state/simpleState.h"
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
