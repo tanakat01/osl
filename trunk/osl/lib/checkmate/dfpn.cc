@@ -33,6 +33,7 @@
 // #define DISPROOF_AVERAGE
 // #define H_BY_DOMINANCE
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
+static const unsigned int min_record_node_count = 2; // 1 for all
 /* ------------------------------------------------------------------------- */
 
 namespace osl
@@ -53,16 +54,19 @@ namespace osl
       {
       }
     };
+    template <bool Enabled=true>
     struct DfpnVisitLock : boost::noncopyable
     {
       DfpnPathRecord *record;
       DfpnVisitLock(DfpnPathRecord *r) : record(r)
       {
+	if (! Enabled) return;
 	assert(! record->visiting);
 	record->visiting = true;
       }
       ~DfpnVisitLock()
       {
+	if (! Enabled) return;
 	assert(record->visiting);
 	record->visiting = false;
       }
@@ -123,9 +127,9 @@ namespace osl
       PieceStand proof_pieces;
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
       ProofPiecesType proof_pieces_set;
-      size_t node_count;
+      size_t node_count, tried_oracle;
 
-      DfpnRecordBase() : proof_pieces_set(UNSET), node_count(0) {}
+      DfpnRecordBase() : proof_pieces_set(UNSET), node_count(0), tried_oracle(0) {}
     };
   }
 }
@@ -580,6 +584,15 @@ osl::checkmate::
 Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move)
 {
+  PieceStand dummy;
+  return hasCheckmateMove(state, key, path, limit, best_move, dummy);
+}
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof_pieces)
+{
   assert(table);
   if (! table)
     return ProofDisproof();
@@ -610,8 +623,76 @@ Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
 	  != root.path_record->twin_list.end()))
     return ProofDisproof::LoopDetection();
   best_move = root.record.best_move;
+  if (root.record.proof_disproof.isCheckmateSuccess())
+    proof_pieces = root.record.proofPieces();
   return root.record.proof_disproof;
 }
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+Dfpn::tryProof(NumEffectState& state, const HashKey& key,
+	       const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move)
+{
+  return tryProofMain<true>(state, key, path, oracle, oracle_id, best_move);
+}
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+Dfpn::tryProofLight(NumEffectState& state, const HashKey& key,
+		    const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move)
+{
+  return tryProofMain<false>(state, key, path, oracle, oracle_id, best_move);
+}
+
+template <bool UseTable>
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+Dfpn::tryProofMain(NumEffectState& state, const HashKey& key,
+		   const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move)
+{
+  assert(table);
+  if (! table)
+    return ProofDisproof();
+  path_table->clear();
+  
+  tree->state = state;
+  node_count = tree->depth = 0;
+  node_count_limit = 1000000;	// large enough
+
+  Node& root = tree->node[0];
+  root.hash_key = key;
+  root.path = path;
+  root.clear();
+  root.threshold = ProofDisproof(ROOT_PROOF_TOL, ROOT_DISPROOF_TOL);
+  root.white_stand = PieceStand(WHITE, state);
+
+  root.record = (state.getTurn() == BLACK) 
+    ? table->probe<BLACK>(root.hash_key, root.white_stand)
+    : table->probe<WHITE>(root.hash_key, root.white_stand);
+  if (root.record.proof_disproof.isFinal() || root.record.tried_oracle > oracle_id) {
+    best_move = root.record.best_move;
+    return root.record.proof_disproof;
+  }
+
+  try {
+    if (state.getTurn() == BLACK)
+      proofOracleAttack<BLACK,UseTable>(oracle);
+    else
+      proofOracleAttack<WHITE,UseTable>(oracle);
+  }
+  catch (DepthLimitReached&) {
+    return ProofDisproof();
+  }
+  if (UseTable && root.path_record
+      && (std::find(root.path_record->twin_list.begin(), root.path_record->twin_list.end(), path)
+	  != root.path_record->twin_list.end()))
+    return ProofDisproof::LoopDetection();
+  best_move = root.record.best_move;
+  root.record.tried_oracle = oracle_id+1;
+  if (UseTable)
+    table->store(root.hash_key, root.record);
+  return root.record.proof_disproof;
+}
+
 
 const osl::checkmate::ProofDisproof
 osl::checkmate::
@@ -660,7 +741,7 @@ Dfpn::attack()
   assert(! tree->inCheck(alt(P)));
   Node& node = tree->node[tree->depth];
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
+  DfpnVisitLock<> lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
@@ -877,7 +958,7 @@ Dfpn::defense()
 {
   Node& node = tree->node[tree->depth];
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
+  DfpnVisitLock<> lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
   assert(tree->inCheck(alt(P)));
@@ -1009,7 +1090,8 @@ Dfpn::defense()
       else if (record.proof_disproof.isCheckmateSuccess())
 	node.setCheckmateDefense(P, tree->state);
       record.node_count += node_count - node_count_org;
-      table->store(node.hash_key, record);
+      if (record.proof_disproof.isFinal() || record.node_count >= min_record_node_count)
+	table->store(node.hash_key, record);
       return;
     }
     tree->newVisit(alt(P), node.moves[next_i]);
@@ -1037,7 +1119,8 @@ Dfpn::defense()
     if (node_count >= node_count_limit) {
       record.proof_disproof = ProofDisproof(sum_proof, min_disproof);
       record.node_count += node_count - node_count_org;
-      table->store(node.hash_key, record);
+      if (record.node_count >= min_record_node_count)
+	table->store(node.hash_key, record);
       return;
     }
     if (next.moved.isDrop() && next.record.proof_disproof.isCheckmateSuccess()) {
@@ -1047,37 +1130,7 @@ Dfpn::defense()
 }
 
 /* ------------------------------------------------------------------------- */
-struct osl::checkmate::Dfpn::ProofOracle
-{
-  HashKey key;
-  PieceStand white_stand;
-  ProofOracle(const HashKey& k, PieceStand w) : key(k), white_stand(w)
-  {
-  }
-  const ProofOracle newOracle(Player P, Move move) const
-  {
-    assert(P == move.player());
-    return ProofOracle(key.newHashWithMove(move),
-		       (P == WHITE) ? white_stand.nextStand(P, move) : white_stand);
-  }
-  bool traceable(Player P, Move move) const
-  {
-    assert(P == move.player());
-    if (! move.isDrop()) 
-      return true;
-    if (P == BLACK) {
-      if (key.blackStand().get(move.ptype()) == 0)
-	return false;
-    }
-    else {
-      if (white_stand.get(move.ptype()) == 0)
-	return false;
-    }
-    return true;
-  }
-};
-
-template <osl::Player P>
+template <osl::Player P, bool UseTable>
 struct osl::checkmate::Dfpn::CallProofOracleAttack
 {
   Dfpn *search;
@@ -1087,11 +1140,11 @@ struct osl::checkmate::Dfpn::CallProofOracleAttack
   }
   void operator()(Position) const 
   {
-    search->proofOracleAttack<P>(oracle);
+    search->proofOracleAttack<P,UseTable>(oracle);
   }
 };
 
-template <osl::Player P>
+template <osl::Player P, bool UseTable>
 struct osl::checkmate::Dfpn::CallProofOracleDefense
 {
   Dfpn *search;
@@ -1101,18 +1154,18 @@ struct osl::checkmate::Dfpn::CallProofOracleDefense
   }
   void operator()(Position) const 
   {
-    search->proofOracleDefense<P>(oracle);
+    search->proofOracleDefense<P,UseTable>(oracle);
   }
 };
 
-template <osl::Player P> 
+template <osl::Player P, bool UseTable> 
 void osl::checkmate::
 Dfpn::proofOracleAttack(const ProofOracle& key)
 {
   assert(! tree->inCheck(alt(P)));
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
+  DfpnVisitLock<UseTable> lk((node.path_record = (UseTable ? path_table->allocate(node.hash_key, my_distance) : 0)));
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
@@ -1135,15 +1188,20 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   node.moves.clear();
   node.moves.push_back(check_move);
   const HashKey new_key = node.hash_key.newHashWithMove(node.moves[0]);
-  node.children[0] = table->probe<P>(new_key, node.nextWhiteStand(P, node.moves[0]));
-  node.children_path[0] = path_table->probe(new_key);
-  if (node.isLoop(0))
-    return;
+  if (UseTable) {
+    node.children[0] = table->probe<P>(new_key, node.nextWhiteStand(P, node.moves[0]));
+    node.children_path[0] = path_table->probe(new_key);
+    if (node.isLoop(0))
+      return;
+  } else {
+    node.children[0] = DfpnRecord();
+    node.children_path[0] = 0;
+  }
 
   Node& next = tree->node[tree->depth+1];
   tree->newVisit(P, node.moves[0]);
 
-  CallProofOracleDefense<P> helper(this, key.newOracle(P, check_move));
+  CallProofOracleDefense<P,UseTable> helper(this, key.newOracle(P, check_move));
   tree->depth += 1;
   ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
   tree->depth -= 1;
@@ -1155,21 +1213,25 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   if (node.children[0].proof_disproof.isCheckmateSuccess()) {
     node.setCheckmateAttack(P,0);
     record.node_count += node_count - node_count_org;
-    table->store(node.hash_key, record);
+    if (UseTable)
+      table->store(node.hash_key, record);
   }      
 }
 
-template <osl::Player P> 
+template <osl::Player P, bool UseTable> 
 void osl::checkmate::
 Dfpn::proofOracleDefense(const ProofOracle& key)
 {
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : 0;
   Node& node = tree->node[tree->depth];
-  DfpnVisitLock lk(node.path_record = path_table->allocate(node.hash_key, my_distance));
+  DfpnVisitLock<UseTable> lk((node.path_record = (UseTable ? path_table->allocate(node.hash_key, my_distance) : 0)));
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
-  assert(tree->inCheck(alt(P)));
   assert(node.white_stand == PieceStand(WHITE, tree->state));
+  if (! tree->inCheck(alt(P))) {
+    record.proof_disproof = ProofDisproof::NoCheckmate();
+    return;
+  }
 
   record = table->probe<P>(node.hash_key, node.white_stand);
   if (record.proof_disproof.isFinal())
@@ -1196,7 +1258,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     node.allocate(node.moves.size());
     for (size_t i=0;i <node.moves.size(); ++i) {
       const HashKey new_key = node.hash_key.newHashWithMove(node.moves[i]);
-      node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i]));
+      node.children[i] = UseTable ? table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i])) : DfpnRecord();
 #ifdef CHECKMATE_D2
       if (node.children[i].node_count == 0) {
 	FixedDepthSearcher fixed_searcher(tree->state);
@@ -1217,26 +1279,29 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 #endif
       if (node.children[i].proof_disproof.isCheckmateFail()) {
 	node.setNoCheckmateDefense(P, i);
-	table->store(node.hash_key, record);
+	if (UseTable)
+	  table->store(node.hash_key, record);
 	return;
       }      
-      node.children_path[i] = path_table->probe(new_key);
+      node.children_path[i] = UseTable ? path_table->probe(new_key) : 0;
     }
   }
   assert(node.children.size() == node.moves.size());
-  for (size_t i=0; i<node.children.size(); ++i) {
-    if (node.isLoop(i)) {
-      node.setLoopDetecion();
-      return;
+  if (UseTable) {
+    for (size_t i=0; i<node.children.size(); ++i) {
+      if (node.isLoop(i)) {
+	node.setLoopDetecion();
+	return;
+      }
     }
   }
   for (size_t next_i=0; next_i<node.children.size(); ++next_i) {
-    Node& next = tree->node[tree->depth+1];
-    tree->newVisit(alt(P), node.moves[next_i]);
     if (! key.traceable(alt(P), node.moves[next_i]))
       continue;
+    Node& next = tree->node[tree->depth+1];
+    tree->newVisit(alt(P), node.moves[next_i]);
 
-    CallProofOracleAttack<P> helper(this, key.newOracle(alt(P), node.moves[next_i]));
+    CallProofOracleAttack<P,UseTable> helper(this, key.newOracle(alt(P), node.moves[next_i]));
     tree->depth += 1;
     ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
     tree->depth -= 1;
@@ -1249,7 +1314,8 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
       else
 	node.setNoCheckmateDefense(P, next_i);
       record.node_count += node_count - node_count_org;
-      table->store(node.hash_key, record);
+      if (UseTable)
+	table->store(node.hash_key, record);
       return;
     }      
   }
@@ -1270,7 +1336,7 @@ Dfpn::blockingSimulation()
     if (! oracle.traceable(alt(P), node.moves[i]))
       continue;
     tree->newVisit(alt(P), node.moves[i]);
-    CallProofOracleAttack<P> helper(this, oracle);
+    CallProofOracleAttack<P,true> helper(this, oracle);
 
     tree->depth += 1;
     ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[i], helper);

@@ -77,6 +77,9 @@ namespace osl
       const ProofDisproof 
       hasCheckmateMove(NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move);
+      const ProofDisproof 
+      hasCheckmateMove(NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof);
       const ProofDisproof
       hasEscapeMove(NumEffectState& state, 
 		    const HashKey& key, const PathEncoding& path, 
@@ -93,16 +96,59 @@ namespace osl
       struct DepthLimitReached {};
 
       struct ProofOracle;
-      template <Player P> void proofOracleAttack(const ProofOracle& oracle);
-      template <Player P> void proofOracleDefense(const ProofOracle& oracle);
-      template <Player P> struct CallProofOracleAttack;      
-      template <Player P> struct CallProofOracleDefense;      
+      template <Player P, bool UseTable> void proofOracleAttack(const ProofOracle& oracle);
+      template <Player P, bool UseTable> void proofOracleDefense(const ProofOracle& oracle);
+      template <Player P, bool UseTable> struct CallProofOracleAttack;      
+      template <Player P, bool UseTable> struct CallProofOracleDefense;      
       template <Player P> void blockingSimulation();      
+    private:
+      template <bool UseTable>
+      const ProofDisproof 
+      tryProofMain(NumEffectState& state, const HashKey& key,
+		   const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+    public:
+      const ProofDisproof 
+      tryProof(NumEffectState& state, const HashKey& key,
+	       const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+      const ProofDisproof 
+      tryProofLight(NumEffectState& state, const HashKey& key,
+		    const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+
       // debug
       int distance(const HashKey&) const;
     };
   }
 }
+
+struct osl::checkmate::Dfpn::ProofOracle
+{
+  HashKey key;
+  PieceStand white_stand;
+  ProofOracle(const HashKey& k, PieceStand w) : key(k), white_stand(w)
+  {
+  }
+  const ProofOracle newOracle(Player P, Move move) const
+  {
+    assert(P == move.player());
+    return ProofOracle(key.newHashWithMove(move),
+		       (P == WHITE) ? white_stand.nextStand(P, move) : white_stand);
+  }
+  bool traceable(Player P, Move move) const
+  {
+    assert(P == move.player());
+    if (! move.isDrop()) 
+      return true;
+    if (P == BLACK) {
+      if (key.blackStand().get(move.ptype()) == 0)
+	return false;
+    }
+    else {
+      if (white_stand.get(move.ptype()) == 0)
+	return false;
+    }
+    return true;
+  }
+};
 
 #endif /* _DFPN_H */
 // ;;; Local Variables:
