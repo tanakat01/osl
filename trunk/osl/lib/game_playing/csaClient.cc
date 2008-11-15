@@ -116,6 +116,8 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     }
     else
     {
+      if (state->isIllegal(best_move))
+	std::cerr << "error: prefer resign to illegal move " << best_move << " code " << state->isIllegal(best_move) << "\n";
       os << "%TORYO\n";
       logger->resign(state->state().getTurn());
     }
