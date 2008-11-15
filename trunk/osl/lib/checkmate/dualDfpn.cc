@@ -22,10 +22,11 @@ struct osl::checkmate::DualDfpn::OraclePool
     Dfpn::ProofOracle oracle;
     PieceStand proof_pieces;
     unsigned int id;
-    Element() : oracle(HashKey(), PieceStand()), id(-1)
+    bool in_check;
+    Element() : oracle(HashKey(), PieceStand()), id(-1), in_check(false)
     {
     }
-    Element(const Dfpn::ProofOracle& o, PieceStand p, size_t i) : oracle(o), proof_pieces(p), id(i)
+    Element(const Dfpn::ProofOracle& o, PieceStand p, size_t i, bool c) : oracle(o), proof_pieces(p), id(i), in_check(c)
     {
     }
   };
@@ -54,7 +55,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   {
     const Dfpn::ProofOracle oracle(key, PieceStand(WHITE, state));
     const std::pair<HashKey,HashKey> king = makeLargeKey(state);
-    const Element e(oracle, proof_pieces, table.size());
+    const Element e(oracle, proof_pieces, table.size(), state.inCheck());
 #ifdef OSL_SMP
     Mutex::scoped_lock lk(mutex);
 #endif
@@ -240,7 +241,8 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   const PieceStand attack_stand = (P==BLACK) ? key.blackStand() : PieceStand(WHITE, state);
   for (size_t i=0; i<l.size(); ++i)
   {
-    if (! attack_stand.isSuperiorOrEqualTo(l[i].proof_pieces))
+    if (! attack_stand.isSuperiorOrEqualTo(l[i].proof_pieces)
+	|| l[i].in_check != state.inCheck())
       continue;
     const ProofDisproof pdp = (node_limit > 20)
       ? dfpn.tryProof(state, key, path, l[i].oracle, l[i].id, best_move)

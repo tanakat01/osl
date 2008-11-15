@@ -1228,7 +1228,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   const size_t node_count_org = node_count++;
   DfpnRecord& record = node.record;
   assert(node.white_stand == PieceStand(WHITE, tree->state));
-  if (! tree->inCheck(alt(P))) {
+  if (! tree->inCheck(alt(P)) || tree->inCheck(P)) {
     record.proof_disproof = ProofDisproof::NoCheckmate();
     return;
   }
