@@ -542,6 +542,14 @@ namespace osl
 	  return false;
 #endif
       }
+
+      /** Pの玉が王手状態 */
+      bool inCheck(Player P) const 
+      {
+	return hasEffectBy(alt(P), getKingPosition(P));
+      }
+      /** 手番の玉が王手状態 */
+      bool inCheck() const { return inCheck(getTurn()); }
       /**
        * 一手前の手が王手かどうか
        * 一つの駒による王手の場合はattckPieceにその駒を入れる
