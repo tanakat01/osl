@@ -5,6 +5,7 @@
 #include "osl/search/alphaBeta2Parallel.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/usiReporter.h"
+#include "osl/misc/nonBlockDelete.h"
 #include <iostream>
 #include <bitset>
 
@@ -174,23 +175,37 @@ threadStart()
     return;
   started = true;
   quit = false;
-  for (int i=1; i<max_threads; ++i) {
-    try 
-    {
-      if (! checkmate[i])
-	checkmate[i] = new checkmate_t(master->checkmateSearcher());
-      threads[i] = new boost::thread(Worker(i, this));
-    } 
-    catch (std::bad_alloc&)
-    {
-      std::cerr << "error in start thread #" << i << "\n";
-      for (int j=i; j<max_threads; ++j) {
-	delete checkmate[j];
-	checkmate[j] = 0;
+  int i=1;
+  for (; i<max_threads; ++i) {
+    int j=0, max_retry=4;
+    for (; j<max_retry; ++j) {
+      try 
+      {
+	if (! checkmate[i])
+	  checkmate[i] = new checkmate_t(master->checkmateSearcher());
+	threads[i] = new boost::thread(Worker(i, this));
+	break;
+      } 
+      catch (std::exception& e)
+      {
+	std::cerr << e.what() << "\n";
       }
-      max_threads = i;
-      break;
+      std::cerr << "wait for thread " << i << " started\n";
+      if (j)
+	usleep(300000);
+      NonBlockDelete::deleteAll();
     }
+    if (j == max_retry)
+      break;
+  }
+  if (i < max_threads) 
+  {
+    std::cerr << "error in start thread #" << i << "\n";
+    for (int j=i; j<max_threads; ++j) {
+      delete checkmate[j];
+      checkmate[j] = 0;
+    }
+    max_threads = i;
   }
 }
 
