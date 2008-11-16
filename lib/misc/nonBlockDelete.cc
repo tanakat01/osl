@@ -6,18 +6,19 @@
 #include <deque>
 #include <iostream>
 
+static volatile bool finish = false;
+
 class osl::misc::NonBlockDelete::Queue
 {
   typedef std::deque<boost::shared_ptr<void> > queue_t;
   queue_t data;
 public:
-  Queue() : finish(false), thread(0)
+  Queue() : thread(0)
   {
   }
   boost::condition condition;
   typedef boost::mutex Mutex;
   mutable Mutex mutex;
-  volatile bool finish;
   boost::thread *thread;
 
   size_t size() const
@@ -71,7 +72,7 @@ struct osl::misc::NonBlockDelete::Runner
   }
   void operator()()
   {
-    while (! queue->finish)
+    while (! finish)
     {
       boost::shared_ptr<void> ptr;
       ptr = queue->pop_front();
@@ -102,8 +103,8 @@ NonBlockDelete::NonBlockDelete()
 osl::misc::
 NonBlockDelete::~NonBlockDelete()
 {
+  finish = true;
   sleep(1);
-  queue->finish = true;
   queue->condition.notify_one();
   queue->thread->join();
   delete queue->thread;
@@ -118,11 +119,19 @@ NonBlockDelete::waiting()
 
 void osl::misc::NonBlockDelete::resetAny(boost::shared_ptr<void>& ptr)
 {
+  if (finish) {
+    ptr.reset();
+    return;
+  }
   instance().push_back(ptr);
 }
 
 void osl::misc::NonBlockDelete::push_back(boost::shared_ptr<void>& ptr)
 {
+  if (finish) {
+    ptr.reset();
+    return;
+  }
   queue->push_back(ptr);
 }
 
