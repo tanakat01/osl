@@ -19,7 +19,7 @@ using namespace osl::misc;
 bool verbose=false;
 unsigned long long total_cycles=0;
 bool show_escape_filename = false;
-bool force_attack = false;
+bool force_attack = true;
 int num_checkmate=0, num_nocheckmate=0, num_escape=0, num_unkown=0;
 double total_nodes=0, total_tables=0;
 int limit = 100;
@@ -158,9 +158,9 @@ void search(const char *filename)
     std::cerr << "\nsolving " << filename << "\n";
   
   Dfpn searcher;
-  DfpnTable table;
-  searcher.setTable(&table);
   SimpleState state;
+  DfpnTable table(state.getTurn());
+  searcher.setTable(&table);
   readCsaState(is, state);
   testWinOrLose(filename, searcher, state, limit);
   const size_t table_used = searcher.currentTable().size();
