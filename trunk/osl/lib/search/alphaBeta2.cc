@@ -55,13 +55,18 @@ AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c,
     stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
 {
 #ifdef OSL_SMP
-  try 
-  {
-    shared.reset(new AlphaBeta2Parallel<EvalT>(this));
-  }
-  catch (std::bad_alloc&)
-  {
-    std::cerr << "panic. allocation of AlphaBeta2Parallel failed\n";
+  for (int i=0; i<4; ++i) {
+    try 
+    {
+      shared.reset(new AlphaBeta2Parallel<EvalT>(this));
+      break;
+    }
+    catch (std::bad_alloc&)
+    {
+      std::cerr << "panic " << i << " allocation of AlphaBeta2Parallel failed\n";
+      sleep(1);
+      NonBlockDelete::deleteAll();
+    }
   }
 #endif
 }
@@ -1374,6 +1379,11 @@ computeBestMoveIteratively(int limit, const int step,
 			   int initial_limit, int node_limit,
 			   const misc::RealTime& initial_stop_shedule)
 {
+  {
+    const time_t now = time(0);
+    char ctime_buf[64];
+    std::cerr << "AlphaBeta2 " << ctime_r(&now, ctime_buf);
+  }
   this->setStopSchedule(initial_stop_shedule);
   initial_limit = std::min(initial_limit, limit);
   
