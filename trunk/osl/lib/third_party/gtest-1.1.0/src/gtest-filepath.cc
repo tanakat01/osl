@@ -33,6 +33,7 @@
 #include <gtest/internal/gtest-port.h>
 
 #include <stdlib.h>
+#include <limits.h>
 
 #ifdef _WIN32_WCE
 #include <windows.h>
