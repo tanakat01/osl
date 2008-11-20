@@ -10,6 +10,7 @@
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
 #ifdef OSL_SMP
+#  include <boost/thread/mutex.hpp>
 #  include "osl/misc/lightMutex.h"
 #endif
 
@@ -42,7 +43,9 @@ namespace osl
     private:
 #ifdef OSL_SMP
       static const int DIVSIZE=64;
-      typedef osl::misc::LightMutex Mutex;
+      // typedef osl::misc::LightMutex Mutex;
+      typedef boost::mutex Mutex;
+      // TODO: boost::thread::shared_lock (available version >= 1.35) for multi read accessess
       mutable CArray<Mutex,DIVSIZE> mutex;
 #else
       static const int DIVSIZE=1;
