@@ -149,14 +149,16 @@ struct osl::checkmate::DualDfpn::Shared
   void showStats()
   {
 #ifdef DFPN_DEBUG
-    std::cerr << "shared " << main_node_count << " " << simulation_count << "\n";
-    for (size_t i=0; i<proof_by_oracle.size(); ++i)
-      std::cerr << proof_by_oracle[i].getAverage() 
-		<< " " << (int)(proof_by_oracle[i].getAverage()*proof_by_oracle[i].numElements()) << "\n";
-    std::cerr << "oracles " << pool[BLACK].table.size() << " " << pool[WHITE].table.size() << "\n";
-    std::cerr << "table " << table[0].totalSize() << " " << table[1].totalSize() << "\n";
-    table[0].showStats();
-    table[1].showStats();
+    if (main_node_count || simulation_count) {
+      std::cerr << "shared " << main_node_count << " " << simulation_count << "\n";
+      for (size_t i=0; i<proof_by_oracle.size(); ++i)
+	std::cerr << proof_by_oracle[i].getAverage() 
+		  << " " << (int)(proof_by_oracle[i].getAverage()*proof_by_oracle[i].numElements()) << "\n";
+      std::cerr << "oracles " << pool[BLACK].table.size() << " " << pool[WHITE].table.size() << "\n";
+      std::cerr << "table " << table[0].totalSize() << " " << table[1].totalSize() << "\n";
+      table[0].showStats();
+      table[1].showStats();
+    }
 #endif
   }
 };
