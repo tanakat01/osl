@@ -19,7 +19,6 @@
 #include <boost/thread/xtime.hpp>
 #include <exception>
 #include <iostream>
-#include <ctime>
 #include <unistd.h>
 
 osl::game_playing::SpeculativeAllMoves::
@@ -405,7 +404,7 @@ waitResult(Move last_move, int wait_for,
     char ctime_buf[64];
     std::cerr << "wait for (" << wait_for << ") "
 	      << ctime_r(&stop_time, ctime_buf);
-
+    int wait_count = 0;
     while (true)
     {
       if ((result = results->find(last_move)))
@@ -427,6 +426,10 @@ waitResult(Move last_move, int wait_for,
       boost::xtime_get(&xt, boost::TIME_UTC);
       xt.sec += 1;		// 1 sec
       searcher->condition.timed_wait(lk, xt);
+      if (stop_now && ++wait_count > 30) {
+	std::cerr << "error stop now failed for 30 times\n";
+	abort();
+      }
     }
   }
 found:
