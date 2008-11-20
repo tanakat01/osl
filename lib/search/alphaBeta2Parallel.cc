@@ -206,6 +206,10 @@ threadStart()
     }
     max_threads = i;
   }
+  boost::mutex::scoped_lock lk(living_threads_lock);
+  while (living_threads+1 != max_threads) {
+    living_threads_condition.wait(lk);
+  }
 }
 
 template <class EvalT>
