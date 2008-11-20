@@ -467,53 +467,41 @@ template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
-  int i=keyToIndex(key);
+  const int i=keyToIndex(key);
 #ifdef OSL_SMP
-  Mutex::unlockable_lock lk(mutex[i]);
+  Mutex::scoped_lock lk(mutex[i]);
 #endif
   assert(table[i].attack == Attack);
   Table::const_iterator p = table[i].find(key.getSignatureKey());
-  if (p == table[i].end()) 
+  if (p == table[i].end())
     return DfpnRecord(key.blackStand(), white_stand);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk2(p->second.mutex);
-  lk.unlock();
-#endif
   return p->second.probe<Attack>(key, white_stand);
 }
 template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand) const
 {
-  int i=keyToIndex(key);
+  const int i=keyToIndex(key);
 #ifdef OSL_SMP
-  Mutex::unlockable_lock lk(mutex[i]);
+  Mutex::scoped_lock lk(mutex[i]);
 #endif
   assert(table[i].attack == Attack);
   Table::const_iterator p = table[i].find(key.getSignatureKey());
   if (p == table[i].end()) 
     return DfpnRecord(key.blackStand(), white_stand);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk2(p->second.mutex);
-  lk.unlock();
-#endif
   return p->second.findProofOracle<Attack>(key, white_stand);
 }
 
 void osl::checkmate::
 DfpnTable::store(const HashKey& key, const DfpnRecord& value)
 {
-  int i=keyToIndex(key);
+  const int i=keyToIndex(key);
 #ifdef OSL_SMP
-  Mutex::unlockable_lock lk(mutex[i]);
+  Mutex::scoped_lock lk(mutex[i]);
 #endif
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
   List& l = table[i][key.getSignatureKey()];
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk2(l.mutex);
-  lk.unlock();
-#endif
   total_size += l.store(value);
 }
 void osl::checkmate::
