@@ -1379,6 +1379,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   int initial_limit, int node_limit,
 			   const misc::RealTime& initial_stop_shedule)
 {
+  if (this->table->isVerbose())
   {
     const time_t now = time(0);
     char ctime_buf[64];

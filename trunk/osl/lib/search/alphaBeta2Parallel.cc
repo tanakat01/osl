@@ -191,8 +191,7 @@ threadStart()
 	std::cerr << e.what() << "\n";
       }
       std::cerr << "wait for thread " << i << " started\n";
-      if (j)
-	usleep(300000);
+      usleep((j+1)*100000);
       NonBlockDelete::deleteAll();
     }
     if (j == max_retry)
