@@ -52,6 +52,7 @@ namespace osl
 	m.unLock();
       }
     };
+    /** requirement: thread local */
     class LightMutex::unlockable_lock : boost::noncopyable {
       LightMutex& m;
       bool locked;
@@ -66,13 +67,14 @@ namespace osl
 	}
       }
       ~unlockable_lock(){
-	if (locked) 
-	  m.unLock();
+	unlock();
       }
       void unlock()
       {
-	locked = false;
-	m.unLock();
+	if (locked) {
+	  locked = false;
+	  m.unLock();
+	}
       }
     };
   }
