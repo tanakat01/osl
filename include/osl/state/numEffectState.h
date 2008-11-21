@@ -4,6 +4,7 @@
 #define _NUM_EFFECT_STATE_H
 
 #include "osl/effect/numSimpleEffect.h"
+#include "osl/misc/fastCopier.h"
 
 namespace osl
 {
@@ -36,6 +37,7 @@ namespace osl
       friend class apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
       friend class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
+      friend class osl::misc::FastCopier;
       PieceMask& getOnBoardMask(Player p) {
 	return onBoardMask[p];
       }
@@ -65,7 +67,7 @@ namespace osl
 	}
       }
 
-      explicit NumEffectState(const state::SimpleState& st);
+      explicit NumEffectState(const state::SimpleState& st=SimpleState(HIRATE));
       ~NumEffectState();
       
       NumBitmapEffect getEffect(Position pos) const

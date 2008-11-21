@@ -19,6 +19,7 @@
 #include "osl/effect_action/pieceFilter.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/apply_move/doUndoMoveLockForward.h"
+#include "osl/misc/fastCopier.h"
 #include "osl/ptypeTable.h"
 
 #include <iosfwd>
@@ -42,11 +43,11 @@ namespace osl
     protected:
       PieceMask used_mask;
       CArray<PieceMask,2> stand_mask;
-      CArray<Piece,Position::SIZE> board;
+      CArray<Piece,Position::SIZE> board __attribute__((aligned(16)));
       /**
        * 全てのpieceが登録されている
        */
-      CArray<Piece,Piece::SIZE> pieces;
+      CArray<Piece,Piece::SIZE> pieces __attribute__((aligned(16)));
       CArray<BitXmask,2> pawnMask;
 
       /** 手番 */
@@ -61,6 +62,7 @@ namespace osl
       friend class osl::apply_move::DoUndoMoveLockSimple<SimpleState>;
       friend class osl::apply_move::DoUndoMoveLockCapture<SimpleState>;
       friend class osl::apply_move::DoUndoMoveLockDrop<SimpleState>;
+      friend class osl::misc::FastCopier;
     public:
       // 生成に関するもの
       explicit SimpleState();
