@@ -864,6 +864,289 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 }
 
 
+osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::opening_table;
+osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::ending_table;
+
+void osl::eval::experimental::
+PawnPtypeOPtypeO::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PawnPtypeOPtypeO::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  for (int i = PtypeTraits<PAWN>::indexMin;
+       i < PtypeTraits<PAWN>::indexLimit; ++i)
+  {
+    Piece pawn = state.getPieceOf(i);
+    if (pawn.isOnBoard() && !pawn.isPromoted())
+    {
+      const Position up = Board_Table.nextPosition(pawn.owner(),
+						   pawn.position(), U);
+      const Position up_up = Board_Table.nextPosition(pawn.owner(),
+						      up, U);
+      PtypeO up_p =
+	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
+      PtypeO up_up_p =
+	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
+      const int idx = index(pawn.owner(), up_p, up_up_p);
+      if (pawn.owner() == BLACK)
+      {
+	result[0] += opening_table[idx];
+	result[1] += ending_table[idx];
+      }
+      else
+      {
+	result[0] -= opening_table[idx];
+	result[1] -= ending_table[idx];
+      }
+    }
+  }
+  return result;
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
+				 const CArray2d<int, 2, 9> &pawns,
+				 const CArray<int, 2> &last_value)
+{
+  CArray<int, 2> result = last_value;
+  if (!moved.isDrop())
+  {
+    if (moved.oldPtype() == PAWN)
+    {
+      const Position up_up =
+	Board_Table.nextPosition(moved.player(), moved.to(), U);
+      const PtypeO up_up_p =
+	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
+      const int i = index(moved.player(), moved.capturePtypeOSafe(), up_up_p);
+      if (moved.player() == BLACK)
+      {
+	result[0] -= opening_table[i];
+	result[1] -= ending_table[i];
+      }
+      else
+      {
+	result[0] += opening_table[i];
+	result[1] += ending_table[i];
+      }
+    }
+    if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] != 0)
+    {
+      if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] ==
+	  moved.from().y() + 1)
+      {
+	const Position up_up =
+	  Board_Table.nextPosition(BLACK, moved.from(), U);
+	const PtypeO up_up_p =
+	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
+				state.getPieceAt(up_up).ptypeO()) :
+	   PTYPEO_EDGE);
+	const int i = index(BLACK, moved.oldPtypeO(), up_up_p);
+	result[0] -= opening_table[i];
+	result[1] -= ending_table[i];
+	if (up_up != moved.to())
+	{
+	  const int new_i = index(BLACK, PTYPEO_EMPTY, up_up_p);
+	  result[0] += opening_table[new_i];
+	  result[1] += ending_table[new_i];
+	}
+      }
+      if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] ==
+	  moved.from().y() + 2)
+      {
+	const Position up =
+	  Board_Table.nextPosition(BLACK, moved.from(), D);
+	const PtypeO up_p =
+	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
+			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
+	const int i = index(BLACK, up_p, moved.oldPtypeO());
+	result[0] -= opening_table[i];
+	result[1] -= ending_table[i];
+	if (moved.to() != up)
+	{
+	  const int new_i = index(BLACK, up_p, PTYPEO_EMPTY);
+	  result[0] += opening_table[new_i];
+	  result[1] += ending_table[new_i];
+	}
+      }
+    }
+    if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] != 0)
+    {
+      if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] ==
+	  moved.from().y() - 1)
+      {
+	const Position up_up =
+	  Board_Table.nextPosition(WHITE, moved.from(), U);
+	const PtypeO up_up_p =
+	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
+				state.getPieceAt(up_up).ptypeO()) :
+	   PTYPEO_EDGE);
+	const int i = index(WHITE, moved.oldPtypeO(), up_up_p);
+	result[0] += opening_table[i];
+	result[1] += ending_table[i];
+	if (moved.to() != up_up)
+	{
+	  const int new_i = index(WHITE, PTYPEO_EMPTY, up_up_p);
+	  result[0] -= opening_table[new_i];
+	  result[1] -= ending_table[new_i];
+	}
+      }
+      if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] ==
+	  moved.from().y() - 2)
+      {
+	const Position up =
+	  Board_Table.nextPosition(WHITE, moved.from(), D);
+	const PtypeO up_p =
+	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
+			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
+	const int i = index(WHITE, up_p, moved.oldPtypeO());
+	result[0] += opening_table[i];
+	result[1] += ending_table[i];
+	if (moved.to() != up)
+	{
+	  const int new_i = index(WHITE, up_p, PTYPEO_EMPTY);
+	  result[0] -= opening_table[new_i];
+	  result[1] -= ending_table[new_i];
+	}
+      }
+    }
+  }
+  Ptype captured = moved.capturePtype();
+  if (captured == PAWN)
+  {
+    const Position up =
+      Board_Table.nextPosition(moved.player(), moved.to(), D);
+    const Position up_up =
+      Board_Table.nextPosition(moved.player(), up, D);
+    const PtypeO up_p =
+      (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
+			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
+    const PtypeO up_up_p =
+      (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
+			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
+    const int i = index(alt(moved.player()), up_p, up_up_p);
+    if (moved.player() == BLACK)
+    {
+      result[0] += opening_table[i];
+      result[1] += ending_table[i];
+    }
+    else
+    {
+      result[0] -= opening_table[i];
+      result[1] -= ending_table[i];
+    }
+  }
+  if (moved.ptype() == PAWN)
+  {
+    const Position up =
+      Board_Table.nextPosition(moved.player(), moved.to(), U);
+    const Position up_up =
+      Board_Table.nextPosition(moved.player(), up, U);
+    const PtypeO up_p =
+      (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
+			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
+    const PtypeO up_up_p =
+      (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
+			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
+    const int i = index(moved.player(), up_p, up_up_p);
+    if (moved.player() == BLACK)
+    {
+      result[0] += opening_table[i];
+      result[1] += ending_table[i];
+    }
+    else
+    {
+      result[0] -= opening_table[i];
+      result[1] -= ending_table[i];
+    }
+  }
+  if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] != 0)
+  {
+    if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] ==
+	moved.to().y() + 1)
+    {
+      const Position up_up =
+	Board_Table.nextPosition(BLACK, moved.to(), U);
+      const PtypeO up_up_p =
+	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
+	 PTYPEO_EDGE);
+      const int i = index(BLACK, moved.ptypeO(), up_up_p);
+      result[0] += opening_table[i];
+      result[1] += ending_table[i];
+      if (moved.isDrop() || moved.from() != up_up)
+      {
+	const int old_i = index(BLACK, moved.capturePtypeOSafe(), up_up_p);
+	result[0] -= opening_table[old_i];
+	result[1] -= ending_table[old_i];
+      }
+    }
+    if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] ==
+	moved.to().y() + 2)
+    {
+      const Position up =
+	Board_Table.nextPosition(BLACK, moved.to(), D);
+      const PtypeO up_p =
+	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
+      const int i = index(BLACK, up_p, moved.ptypeO());
+      result[0] += opening_table[i];
+      result[1] += ending_table[i];
+      if (moved.isDrop() || up != moved.from())
+      {
+	const int old_i = index(BLACK, up_p, moved.capturePtypeOSafe());
+	result[0] -= opening_table[old_i];
+	result[1] -= ending_table[old_i];
+      }
+    }
+  }
+  if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] != 0)
+  {
+    if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] ==
+	moved.to().y() - 1)
+    {
+      const Position up_up =
+	Board_Table.nextPosition(WHITE, moved.to(), U);
+      const PtypeO up_up_p =
+	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
+	 PTYPEO_EDGE);
+      const int i = index(WHITE, moved.ptypeO(), up_up_p);
+      result[0] -= opening_table[i];
+      result[1] -= ending_table[i];
+      if (up_up != moved.from())
+      {
+	const int old_i = index(WHITE, moved.capturePtypeOSafe(), up_up_p);
+	result[0] += opening_table[old_i];
+	result[1] += ending_table[old_i];
+      }
+    }
+    if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] ==
+	moved.to().y() - 2)
+    {
+      const Position up =
+	Board_Table.nextPosition(WHITE, moved.to(), D);
+      const PtypeO up_p =
+	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
+      const int i = index(WHITE, up_p, moved.ptypeO());
+      result[0] -= opening_table[i];
+      result[1] -= ending_table[i];
+      if (moved.isDrop() || up != moved.from())
+      {
+	const int old_i = index(WHITE, up_p, moved.capturePtypeOSafe());
+	result[0] += opening_table[old_i];
+	result[1] += ending_table[old_i];
+      }
+    }
+  }
+  return result;
+}
+
+
 namespace osl
 {
   namespace eval
