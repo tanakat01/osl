@@ -480,6 +480,36 @@ namespace osl
       class PawnAndEmptyAndPieceEnding : public PawnAndEmptyAndPiece<false>
       {
       };
+
+      class PawnPtypeOPtypeO
+      {
+      public:
+	enum { ONE_DIM = 1024, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(const NumEffectState &state,
+					     Move moved,
+					     const CArray2d<int, 2, 9> &pawns,
+					     const CArray<int, 2> &last_value);
+      private:
+	static int index(Player P, PtypeO up, PtypeO up_up)
+	{
+	  if (P == WHITE)
+	  {
+	    if (isPiece(up))
+	    {
+	      up = newPtypeO(alt(getOwner(up)), getPtype(up));
+	    }
+	    if (isPiece(up_up))
+	    {
+	      up_up = newPtypeO(alt(getOwner(up_up)), getPtype(up_up));
+	    }
+	  }
+	  return (up - PTYPEO_MIN) * 32 + (up_up - PTYPEO_MIN);
+	}
+	static CArray<int, 1024> opening_table;
+	static CArray<int, 1024> ending_table;
+      };
     }
   }
 }
