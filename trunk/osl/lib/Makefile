@@ -109,7 +109,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	tables.o repetitionCounter.o oslConfig.o \
 	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
 	misc/alarm.o misc/nonBlockDelete.o \
-	misc/ncores.o misc/base64.o misc/ctime.o \
+	misc/ncores.o misc/base64.o misc/ctime.o misc/fastCopier.o\
 	enter_king/enterKing.o
 BASIC_OBJS = $(STD_BASIC_OBJS) \
 	effect/signatureEffect.o \
@@ -147,6 +147,7 @@ SEARCH_OBJS = $(STD_SEARCH_OBJS) \
 	analyzer/dotWriter.o analyzer/logWriter.o 
 STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
+	fixedDepthSearcher2.o\
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
 	checkHashRecord.o checkMoveGenerator.o visitedCounter.o \
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \

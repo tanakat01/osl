@@ -9,6 +9,7 @@
 #include "osl/apply_move/applyDoUndoXMove.h"
 #include "osl/piece.h"
 #include "osl/state/simpleState.h"
+#include "osl/misc/fastCopier.h"
 
 #include <boost/static_assert.hpp>
 
@@ -30,7 +31,7 @@ namespace osl
     class NumSimpleEffectTable
     {
     protected:
-      CArray<NumBitmapEffect, Position::SIZE> effects;
+      CArray<NumBitmapEffect, Position::SIZE> effects __attribute__((aligned(16)));
       CArray<BoardMask,2> changed_effects; // each player
       /** set of pieces whose effect changed by previous move */
       NumBitmapEffect changed_effect_pieces; 
@@ -178,6 +179,7 @@ namespace osl
 	changed_effects[1].invalidate();
 	changed_effect_pieces.setAll();
       }
+      friend class osl::misc::FastCopier;
     };
 
     inline bool operator!=(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2)
