@@ -79,7 +79,7 @@ namespace osl
 
       boost::mutex living_threads_lock;
       boost::condition living_threads_condition;
-      int living_threads;
+      volatile int living_threads;
 
       int max_threads, max_thread_group;
       int split_min_limit;
