@@ -17,13 +17,46 @@ namespace osl
       private:
 	static bool initialized_flag;
 	static CArray<int, 25> effect_weight;
+	static CArray<int, 225> effect_x_weight, effect_y_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static int max_progress;
 	CArray<int, 2> progresses, stand_progresses;
 	template <Player P>
 	static int progressOne(const NumEffectState &state);
 	template <Player P>
-	static int index(Position king, Position target);
+	static int index(Position king, Position target)
+	{
+	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  return x_diff * 5 + y_diff;
+	}
+	template <Player P>
+	static int indexX(Position king, Position target)
+	{
+	  int target_x = (king.x() > 5 ? 10 - king.x() : king.x()); // [1, 5]
+	  int x_diff = king.x() - target.x(); // [-4, 4]
+	  if (P == BLACK && king.x() >= 6)
+	  {
+	    x_diff = -x_diff;
+	  }
+	  else if (P == WHITE && king.x() >= 5)
+	  {
+	    x_diff = -x_diff;
+	  }
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  return ((x_diff + 4) * 5 + y_diff) * 5 + target_x - 1;
+	}
+	template <Player P>
+	static int indexY(Position king, Position target)
+	{
+	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()); // [1, 9]
+	  return (x_diff * 5 + y_diff) * 9 + king_y - 1;
+	}
       public:
 	TestProgress(const NumEffectState &state);
 	int progress() const
@@ -31,9 +64,9 @@ namespace osl
 	  return
 	    std::max(std::min(progresses[0] + progresses[1] +
 			      stand_progresses[0] + stand_progresses[1],
-			      max_progress-1), 0);
+			      max_progress-1), 0) / 4;
 	}
-	static int maxProgress() { return max_progress; }
+	static int maxProgress() { return max_progress / 4; }
 	void update(const NumEffectState &new_state, Move last_move);
 	const Progress16 progress16() const
 	{
@@ -43,11 +76,11 @@ namespace osl
 	{
 	  assert(maxProgress() > 0);
 	  return Progress16(16 *
-			    std::max(std::min(
-				       progresses[playerToIndex(alt(p))] +
+			    std::max(
+			      std::min(progresses[playerToIndex(alt(p))] +
 				       stand_progresses[playerToIndex(alt(p))],
-				       max_progress - 1), 0)
-			    / maxProgress());
+				       max_progress-1), 0)
+			    / 4 / maxProgress());
 	}
 	static bool initialized()
 	{

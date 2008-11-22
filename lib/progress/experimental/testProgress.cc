@@ -7,6 +7,10 @@
 
 osl::misc::CArray<int, 25>
 osl::progress::experimental::TestProgress::effect_weight;
+osl::misc::CArray<int, 225>
+osl::progress::experimental::TestProgress::effect_x_weight;
+osl::misc::CArray<int, 225>
+osl::progress::experimental::TestProgress::effect_y_weight;
 osl::misc::CArray<int, osl::Piece::SIZE>
 osl::progress::experimental::TestProgress::stand_weight;
 int osl::progress::experimental::TestProgress::max_progress;
@@ -28,7 +32,20 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     effect_weight[i] = val;
     ++read_count;
   }
-
+  for (size_t i = 0; i < 225; ++i)
+  {
+    int val;
+    is >> val;
+    effect_x_weight[i] = val;
+    ++read_count;
+  }
+  for (size_t i = 0; i < 225; ++i)
+  {
+    int val;
+    is >> val;
+    effect_y_weight[i] = val;
+    ++read_count;
+  }
   weights.resetDimension(Piece::SIZE);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -61,16 +78,6 @@ bool osl::progress::experimental::TestProgress::setUp()
 }
 
 template <osl::Player P>
-int osl::progress::experimental::TestProgress::index(
-  Position king, Position target)
-{
-  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
-  const int y_diff = (P == BLACK ? king.y() - target.y() :
-		      target.y() - king.y()) + 2; // [-2, 2] + 2
-  return x_diff * 5 + y_diff;
-}
-
-template <osl::Player P>
 int osl::progress::experimental::TestProgress::progressOne(
   const NumEffectState &state)
 {
@@ -87,7 +94,9 @@ int osl::progress::experimental::TestProgress::progressOne(
       const Position target(min_x+dx,min_y+dy);
       result +=
 	state.countEffect(PlayerTraits<P>::opponent, target) *
-	effect_weight[index<P>(king, target)];
+	(effect_weight[index<P>(king, target)] +
+	 effect_x_weight[indexX<P>(king, target)] +
+	 effect_y_weight[indexY<P>(king, target)]);
     }
   }
   return result;
