@@ -258,18 +258,76 @@ osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_atta
 osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_defense_table;;
 osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_attack_table;
 osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_defense_table;;
+osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::opening_y_attack_table_sum;
+osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::opening_y_defense_table_sum;
+osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::ending_y_attack_table_sum;
+osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::ending_y_defense_table_sum;
 
 void osl::eval::experimental::
 PieceStandY::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
-  {
-    opening_y_attack_table[i] = weights.value(i);
-    opening_y_defense_table[i] = weights.value(i + ONE_DIM);
-    ending_y_attack_table[i] = weights.value(i + ONE_DIM * 2);
-    ending_y_defense_table[i] = weights.value(i + ONE_DIM * 3);
+    {
+      opening_y_attack_table[i] = weights.value(i);
+      opening_y_defense_table[i] = weights.value(i + ONE_DIM);
+      ending_y_attack_table[i] = weights.value(i + ONE_DIM * 2);
+      ending_y_defense_table[i] = weights.value(i + ONE_DIM * 3);
+    }
+  for (int i=0;i<7;i++){
+    Ptype ptype=osl::PieceStand::order[i];
+    int ptypeSize=Ptype_Table.getIndexLimit(ptype)-Ptype_Table.getIndexMin(ptype);
+    for(int king_y=1;king_y<=9;king_y++){
+      int sum0=0,sum1=0,sum2=0,sum3=0;
+      for(int count=0;count<=ptypeSize;count++){
+	int oldIndex=(king_y - 1) * 40 + Ptype_Table.getIndexMin(ptype) + count;
+	int newIndex=(king_y - 1) * 7*19 + i*19 + count;
+	opening_y_attack_table_sum[newIndex]=sum0;
+	opening_y_defense_table_sum[newIndex]=sum1;
+	ending_y_attack_table_sum[newIndex]=sum2;
+	ending_y_defense_table_sum[newIndex]=sum3;
+	if(count==ptypeSize) break;
+	sum0+=opening_y_attack_table[oldIndex];
+	sum1+=opening_y_defense_table[oldIndex];
+	sum2+=ending_y_attack_table[oldIndex];
+	sum3+=ending_y_defense_table[oldIndex];
+      }
+    }
   }
 }
+
+inline void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectState const& state,osl::misc::CArray<int, 2> &result,int i, osl::Ptype ptype, osl::misc::CArray<osl::Position,2> const&kings){
+    const int black_count =
+      state.countPiecesOnStand(osl::BLACK, ptype);
+    const int white_count =
+      state.countPiecesOnStand(osl::WHITE, ptype);
+    if (black_count > white_count)
+      {
+	{
+	  const int attack_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::WHITE], black_count);
+	  const int attack_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::WHITE], white_count);
+	  const int defense_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::BLACK], black_count);
+	  const int defense_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::BLACK], white_count);
+	  result[0] += (opening_y_attack_table_sum[attack_index_1] - opening_y_attack_table_sum[attack_index_2] ) +
+	    (opening_y_defense_table_sum[defense_index_1] -opening_y_defense_table_sum[defense_index_2]);
+	  result[1] += (ending_y_attack_table_sum[attack_index_1] - ending_y_attack_table_sum[attack_index_2]) +
+	    (ending_y_defense_table_sum[defense_index_1] - ending_y_defense_table_sum[defense_index_2]);
+	}
+      }
+    else if (black_count < white_count)
+      {
+	{
+	  const int attack_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::BLACK], white_count);
+	  const int attack_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::BLACK], black_count);
+	  const int defense_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::WHITE], white_count);
+	  const int defense_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::WHITE], black_count);
+	  result[0] -= (opening_y_attack_table_sum[attack_index_1] - opening_y_attack_table_sum[attack_index_2] ) +
+	    (opening_y_defense_table_sum[defense_index_1] -opening_y_defense_table_sum[defense_index_2]);
+	  result[1] -= (ending_y_attack_table_sum[attack_index_1] - ending_y_attack_table_sum[attack_index_2]) +
+	    (ending_y_defense_table_sum[defense_index_1] - ending_y_defense_table_sum[defense_index_2]);
+	}
+      }
+}
+
 
 osl::misc::CArray<int, 2> osl::eval::experimental::
 PieceStandY::eval(const NumEffectState &state)
@@ -280,38 +338,13 @@ PieceStandY::eval(const NumEffectState &state)
       state.getKingPosition(BLACK),
       state.getKingPosition(WHITE),
     }};
-  for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
-  {
-    const Ptype ptype = osl::PieceStand::order[i];
-    const int black_count =
-      state.countPiecesOnStand(osl::BLACK, osl::PieceStand::order[i]);
-    const int white_count =
-      state.countPiecesOnStand(osl::WHITE, osl::PieceStand::order[i]);
-    if (black_count > white_count)
-    {
-      for (int j = white_count; j < black_count; ++j)
-      {
-	const int attack_index = index(ptype, BLACK, kings[WHITE], j);
-	const int defense_index = index(ptype, BLACK, kings[BLACK], j);
-	result[0] += opening_y_attack_table[attack_index] +
-	  opening_y_defense_table[defense_index];
-	result[1] += ending_y_attack_table[attack_index] +
-	  ending_y_defense_table[defense_index];
-      }
-    }
-    else if (black_count < white_count)
-    {
-      for (int j = black_count; j < white_count; ++j)
-      {
-	const int attack_index = index(ptype, WHITE, kings[BLACK], j);
-	const int defense_index = index(ptype, WHITE, kings[WHITE], j);
-	result[0] -= (opening_y_attack_table[attack_index] +
-		      opening_y_defense_table[defense_index]);
-	result[1] -= (ending_y_attack_table[attack_index] +
-		      ending_y_defense_table[defense_index]);
-      }
-    }
-  }
+  updateResult(state,result,0,ROOK,kings);
+  updateResult(state,result,1,BISHOP,kings);
+  updateResult(state,result,2,GOLD,kings);
+  updateResult(state,result,3,SILVER,kings);
+  updateResult(state,result,4,KNIGHT,kings);
+  updateResult(state,result,5,LANCE,kings);
+  updateResult(state,result,6,PAWN,kings);
   return result;
 }
 

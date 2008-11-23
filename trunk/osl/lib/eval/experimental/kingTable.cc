@@ -30,21 +30,26 @@ int osl::eval::experimental::
 KingPieceRelative::eval(const NumEffectState &state, const table_t& attack_table, const table_t& defense_table)
 {
   int value = 0;
+  const Position b_king = state.getKingPosition(BLACK);
+  const Position w_king = state.getKingPosition(WHITE);
   for (int i = 0; i < osl::Piece::SIZE; ++i)
   {
     const osl::Piece piece = state.getPieceOf(i);
     if (!piece.isOnBoard())
       continue;
     const Ptype ptype = piece.ptype();
-    const int attack_index = index(state, piece, false);
-    const int defense_index = index(state, piece, true);
+    const Position position = piece.position();
     if (piece.owner() == BLACK)
     {
+      const int attack_index = index(state, BLACK,position, w_king);
+      const int defense_index = index(state, BLACK,position, b_king);
       value += attack_table[ptype][attack_index];
       value += defense_table[ptype][defense_index];
     }
     else
     {
+      const int attack_index = index(state, WHITE,position, b_king);
+      const int defense_index = index(state, WHITE,position, w_king);
       value -= attack_table[ptype][attack_index];
       value -= defense_table[ptype][defense_index];
     }
@@ -617,6 +622,8 @@ osl::misc::CArray<int, 3240>
 osl::eval::experimental::King25EffectEachBoth::opening_y_table;
 osl::misc::CArray<int, 3240>
 osl::eval::experimental::King25EffectEachBoth::ending_y_table;
+osl::misc::CArray<int, 256>
+osl::eval::experimental::King25EffectEachBoth::effect_state_table;
 
 void osl::eval::experimental::
 King25EffectEachBothOpening::setUp(const Weights &weights)
@@ -638,69 +645,71 @@ King25EffectEachBothEnding::setUp(const Weights &weights)
 void osl::eval::experimental::
 King25EffectEachXY::setUp(const Weights &weights)
 {
-  for (size_t i = 0; i < X_DIM; ++i)
-  {
-    King25EffectEachBoth::opening_x_table[i] = weights.value(i);
-    King25EffectEachBoth::ending_x_table[i] = weights.value(i + X_DIM);
-  }
-  for (size_t i = 0; i < Y_DIM; ++i)
-  {
-    King25EffectEachBoth::opening_y_table[i] = weights.value(i + X_DIM * 2);
-    King25EffectEachBoth::ending_y_table[i] = weights.value(i + X_DIM * 2 + Y_DIM);
+  for(int rel_y_2=0;rel_y_2<5;rel_y_2++)
+    for(int x_diff_2=0;x_diff_2<5;x_diff_2++)
+      for(int es=0;es<8;es++)
+	for(int po=0;po<3;po++)
+	  for(int king_x_1=0;king_x_1<5;king_x_1++){
+	    int oldIndex=(rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*5+king_x_1;
+	    int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*king_x_1)));
+	    King25EffectEachBoth::opening_x_table[newIndex] = weights.value(oldIndex);
+	    King25EffectEachBoth::ending_x_table[newIndex] = weights.value(oldIndex + X_DIM);
+	  }
+  for(int rel_y_2=0;rel_y_2<5;rel_y_2++)
+    for(int rel_x=0;rel_x<3;rel_x++)
+      for(int es=0;es<8;es++)
+	for(int po=0;po<3;po++)
+	  for(int king_y_1=0;king_y_1<9;king_y_1++){
+	    int oldIndex=(rel_y_2+rel_x*5+es*5*3+po*5*3*8)*9+king_y_1;
+	    int newIndex=po+3*(es+8*(rel_y_2+5*(rel_x+3*king_y_1)));
+	    King25EffectEachBoth::opening_y_table[newIndex] = weights.value(oldIndex+ X_DIM * 2)+King25EffectEachBoth::opening_table[oldIndex/9];
+	    King25EffectEachBoth::ending_y_table[newIndex] = weights.value(oldIndex + X_DIM * 2 + Y_DIM)+King25EffectEachBoth::ending_table[oldIndex/9];
+	  }
+  for(int d_effect=0;d_effect<16;d_effect++){
+    for(int a_effect=0;a_effect<16;a_effect++){
+      if(a_effect==0){
+	King25EffectEachBoth::effect_state_table[a_effect*16+d_effect]=3*(std::min(2, d_effect));
+      }
+      else{
+	int diff=d_effect-a_effect;
+	King25EffectEachBoth::effect_state_table[a_effect*16+d_effect]=
+	  3*(std::max(-2, std::min(2, diff)) + ATTACK_DIFF_0);
+      }
+    }
   }
 }
 
 template <osl::Player Defense>
-osl::eval::experimental::King25EffectEachBoth::EffectState
-osl::eval::experimental::King25EffectEachBoth::effectState(
+int
+osl::eval::experimental::King25EffectEachBoth::effectStateIndex3(
   const NumEffectState &state, Position target)
 {
-  if (!state.hasEffectBy(PlayerTraits<Defense>::opponent, target))
-  {
-    return static_cast<EffectState>(std::min(2, state.countEffect(Defense, target)));
-  }
-  const int diff = state.countEffect(Defense, target) -
-    state.countEffect(PlayerTraits<Defense>::opponent, target);
-  return static_cast<EffectState>(std::max(-2, std::min(2, diff)) + ATTACK_DIFF_0);
+  NumBitmapEffect effect=state.getEffect(target);
+  const int d_effect=effect.countEffect(Defense);
+  const int a_effect=effect.countEffect(PlayerTraits<Defense>::opponent);
+  return effect_state_table[a_effect*16+d_effect];
 }
 
 template <osl::Player Defense>
 void osl::eval::experimental::King25EffectEachBoth::index(
   const NumEffectState &state, Position king,
-  Position target, int &index, int &index_x, int &index_y)
+  Position target, int &index_x, int &index_y, int rel_x, int rel_y, int king_x, int king_y, int x_diff)
 {
   const Piece piece = state.getPieceAt(target);
-  // [0, 2]
-  const int rel_x = std::abs(king.x() - target.x());
-  // [-2, +2]
-  const int rel_y = (target.y() - king.y()) * (Defense == BLACK ? 1 : -1);
-  // [-2, 2]
-  int x_diff = king.x() - target.x();
-  const int king_y = (Defense == BLACK ? king.y() : 10 - king.y());
-  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
-  if ((Defense == BLACK && king.x() >= 6) ||
-      (Defense == WHITE && king.x() >= 5))
-  {
-    x_diff = -x_diff;
-  }
+  // piece_owner: 0 - empty, 1 - defense, 2 - attack
   int piece_owner;
-  if (piece.isEmpty())
-    piece_owner = 0;
-  else if (piece.owner() == Defense)
-    piece_owner = 1;
-  else
-    piece_owner = 2;
+  PtypeO ptypeO=piece.ptypeO();
+  if(Defense==BLACK){
+    piece_owner=((ptypeO+14)>>4)|(((unsigned int)ptypeO>>30)&0x2);
+  }
+  else{
+    piece_owner=(((ptypeO+14)>>3)&0x2)|((unsigned int)ptypeO>>31);
+  }
 
-  EffectState effect_state = effectState<Defense>(state, target);
+  int effect_state_index = effectStateIndex3<Defense>(state, target);
 
-  index = rel_y + 2 + rel_x * 5 +
-    effect_state * 5 * 3 +
-    piece_owner * 5 * 3 * 8;
-  index_y = index * 9 + king_y - 1;
-  index_x = (rel_y + 2 +
-	     (x_diff + 2) * 5 +
-	     effect_state * 5 * 5 +
-	     piece_owner * 5 * 5 * 8) * 5 + king_x - 1;
+  index_y=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*(rel_x+3*(king_y-1))));
+  index_x=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*((x_diff+2)+5*(king_x-1))));
 }
 
 template <osl::Player Defense>
@@ -709,28 +718,56 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 {
   opening = ending = 0;
   const Position king = state.getKingPosition<Defense>();
-  const int min_x = std::max(1, king.x() - 2);
-  const int max_x = std::min(9, king.x() + 2);
-  const int min_y = std::max(1, king.y() - 2);
-  const int max_y = std::min(9, king.y() + 2);
-  for (int x = min_x; x <= max_x; ++x)
-  {
-    for (int y = min_y; y <= max_y; ++y)
-    {
-      const Position target(x, y);
-      int index_base, index_x, index_y;
-      index<Defense>(state, king, target, index_base, index_x, index_y);
-      opening += opening_table[index_base] + opening_x_table[index_x] +
-	opening_y_table[index_y];
-      ending += ending_table[index_base] + ending_x_table[index_x] +
-	ending_y_table[index_y];
-    }
+  const int min_dx = std::max(1, king.x() - 2)-king.x();
+  const int max_dx = std::min(9, king.x() + 2)-king.x();
+  const int min_dy = std::max(1, king.y() - 2)-king.y();
+  const int max_dy = std::min(9, king.y() + 2)-king.y();
+  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
+  const int king_y = (Defense == BLACK ? king.y() : 10 - king.y());
+  if ((Defense == BLACK && king.x() >= 6) ||
+      (Defense == WHITE && king.x() >= 5)){
+    for (int dx = min_dx; dx <= max_dx; ++dx)
+      {
+	// [0, 2]
+	const int rel_x = std::abs(dx);
+	// [-2, 2]
+	int x_diff = dx;
+	for (int dy = min_dy; dy <= max_dy; ++dy)
+	  {
+	    const Position target(king.x()+dx, king.y()+dy);
+	    // [-2, +2]
+	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
+	    int index_x, index_y;
+	    index<Defense>(state, king, target, index_x, index_y,rel_x, rel_y,king_x,king_y,x_diff);
+	    opening += opening_x_table[index_x] + opening_y_table[index_y];
+	    ending += ending_x_table[index_x] + ending_y_table[index_y];
+	  }
+      }
+  }
+  else {
+    for (int dx = min_dx; dx <= max_dx; ++dx)
+      {
+	// [0, 2]
+	const int rel_x = std::abs(dx);
+	// [-2, 2]
+	int x_diff = -dx;
+	for (int dy = min_dy; dy <= max_dy; ++dy)
+	  {
+	    const Position target(king.x()+dx, king.y()+dy);
+	    // [-2, +2]
+	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
+	    int index_x, index_y;
+	    index<Defense>(state, king, target, index_x, index_y,rel_x, rel_y,king_x,king_y,x_diff);
+	    opening += opening_x_table[index_x] + opening_y_table[index_y];
+	    ending += ending_x_table[index_x] + ending_y_table[index_y];
+	  }
+      }
   }
   if (Defense != BLACK)
-  {
-    opening = -opening;
-    ending = -ending;
-  }
+    {
+      opening = -opening;
+      ending = -ending;
+    }
 }
 
 void osl::eval::experimental::

@@ -413,13 +413,16 @@ namespace osl
 	static CArray<int, 5 * 3 * 8 * 3> ending_table;
 	static CArray<int, 3000> opening_x_table, ending_x_table;
 	static CArray<int, 3240> opening_y_table, ending_y_table;
+	static CArray<int, 256> effect_state_table;
 	template <Player Defense>
-	static EffectState effectState(const NumEffectState &state,
+	static int effectStateIndex3(const NumEffectState &state,
 				       Position target);
 	template <Player Defense>
 	static void index(const NumEffectState &state, Position king,
 			  Position target,
-			  int &index, int &index_x, int &index_y);
+			  int &index_x, int &index_y,
+			  int rel_x, int rel_y, int king_x, int king_y, int x_diff
+			  );
 	template <osl::Player Defense>
 	static void evalOne(const NumEffectState &state,
 			    int &opening, int &ending);

@@ -132,11 +132,21 @@ namespace osl
 	static CArray<int, 360> opening_y_defense_table;
 	static CArray<int, 360> ending_y_attack_table;
 	static CArray<int, 360> ending_y_defense_table;
+	static CArray<int, 9*7*19> opening_y_attack_table_sum;
+	static CArray<int, 9*7*19> opening_y_defense_table_sum;
+	static CArray<int, 9*7*19> ending_y_attack_table_sum;
+	static CArray<int, 9*7*19> ending_y_defense_table_sum;
 	static int index(Ptype ptype, Player player, Position king, int count)
 	{
 	  const int king_y = (player == BLACK ? king.y() : 10 - king.y());
 	  return (king_y - 1) * 40 + Ptype_Table.getIndexMin(ptype) + count;
 	}
+	static int index(int i, Player player, Position king, int count)
+	{
+	  const int king_y = (player == BLACK ? king.y() : 10 - king.y());
+	  return (king_y - 1) * 7*19 + i*19 + count;
+	}
+	static void updateResult(NumEffectState const& state, CArray<int, 2> &result,int i, Ptype ptype, CArray<Position,2> const&kings);
       public:
 	enum { ONE_DIM = osl::Piece::SIZE * 9, DIM = ONE_DIM * 4 };
 	static void setUp(const Weights &weights);
