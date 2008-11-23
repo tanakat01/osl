@@ -56,9 +56,7 @@ namespace osl
        */ 
       template<Player P,Ptype T,typename F>
       void forEachOnBoard(F& func) const {
-	mask_t onMask=getOnBoardMask(P).getMask(PtypeFuns<T>::indexNum) 
-	  & mask_t::makeDirect(PtypeFuns<T>::indexMask);
-    
+	mask_t onMask=getOnBoardMask(P).selectBit<T>() ;    
 	while (onMask.any())
 	{
 	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
@@ -73,6 +71,11 @@ namespace osl
       NumBitmapEffect getEffect(Position pos) const
       {
 	return effects.getEffect(pos);
+      }
+      template <Ptype PTYPE>
+      const mask_t effectBit(Player P, Position target) const 
+      {
+	return getEffect(target).selectBit<PTYPE>() & getOnBoardMask(P).getMask<PTYPE>();
       }
       const BoardMask changedEffects(Player pl) const{
 	assert(! effects.changedEffects(pl).isInvalid());
@@ -211,11 +214,7 @@ namespace osl
       template <Ptype PTYPE>
       bool hasEffectByPtype(Player attack, Position target) const
       {
-	mask_t mask=getEffect(target).getMask(PtypeFuns<PTYPE>::indexNum);
-	mask&=mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
-	const PieceMask& onBoardMask=getOnBoardMask(attack);
-	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
-	return mask.any();
+	return effectBit<PTYPE>(attack, target).any();
       }
       /**
        * target に ptype の利きがあるか? 成不成を区別
@@ -223,24 +222,18 @@ namespace osl
       template <Ptype PTYPE>
       bool hasEffectByPtypeStrict(Player attack, Position target) const
       {
-	mask_t mask=getEffect(target).getMask(PtypeFuns<PTYPE>::indexNum);
-	mask&=mask_t::makeDirect(PtypeFuns<PtypeFuns<PTYPE>::basicType>::indexMask);
-	const PieceMask& onBoardMask=getOnBoardMask(attack);
-	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
+	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (isPromoted(PTYPE)) 
-	  mask &= promoted.getMask(PtypeFuns<PTYPE>::indexNum);
+	  mask &= promoted.getMask<PTYPE>();
 	else
-	  mask &= ~(promoted.getMask(PtypeFuns<PTYPE>::indexNum));
+	  mask &= ~(promoted.getMask<PTYPE>());
 	return mask.any();
       }
       /** return a piece s.t. owner == attack, ptype == PTYPE, has effect on target.  return Piece::EMPTY() otherwise */
       template <Ptype PTYPE>
       const Piece effectPtype(Player attack, Position target) const
       {
-	mask_t mask=getEffect(target).getMask(PtypeFuns<PTYPE>::indexNum);
-	mask&=mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
-	const PieceMask& onBoardMask=getOnBoardMask(attack);
-	mask&=onBoardMask.getMask(PtypeFuns<PTYPE>::indexNum);
+	mask_t mask=effectBit<PTYPE>(attack, target);
 	if (mask.none())
 	  return Piece::EMPTY();
 	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
@@ -353,10 +346,7 @@ namespace osl
        */
       template<Player P,Ptype Type,class Action>
       void forEachEffectPtype(Position pos,Action & action) const {
-	mask_t mask=getEffect(pos).getMask(PtypeFuns<Type>::indexNum);
-	mask&=mask_t::makeDirect(PtypeFuns<Type>::indexMask);
-	const PieceMask& onBoardMask=getOnBoardMask(P);
-	mask&=onBoardMask.getMask(PtypeFuns<Type>::indexNum);
+	mask_t mask=effectBit<Type>(P, pos);
 	while (mask.any())
 	{
 	  int num=mask.takeOneBit()+(PtypeFuns<Type>::indexNum<<5);

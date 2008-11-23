@@ -277,21 +277,6 @@ namespace osl
 	assert(! offset.zero());
 	return isEmptyBetween(from,to,offset,noSpaceAtTo);
       }
-      // 繰返し
-      //
-      /** T は isBasic でなくても動くが unpromote(T) の結果と同じ */ 
-      template<Player P,Ptype T,typename F>
-      void forEachOnBoard(F & func) const {
-	const int first = PtypeTraits<T>::indexMin;
-	const int last  = PtypeTraits<T>::indexLimit;
-	for (int num=first; num<last; ++num)
-	  {
-	    Piece p=getPieceOf(num);
-	    if (p.isOnBoardByOwner<P>()) {
-	      func(p);
-	    }
-	  }
-      }
 
       /** dump: 自分を cerr に表示する。abort 前などにデバッグに使う */
       bool dump() const;
