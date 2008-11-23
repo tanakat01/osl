@@ -233,5 +233,6 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
   (*dst).pin_cache=(*src).pin_cache;
   (*dst).valid_pin=(*src).valid_pin;
   (*dst).king8info_cache=(*src).king8info_cache;
+  (*dst).valid_king8info=(*src).valid_king8info;
 }
 
