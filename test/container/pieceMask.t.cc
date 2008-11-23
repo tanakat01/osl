@@ -1,4 +1,5 @@
 #include "osl/container/pieceMask.h"
+#include "osl/piece.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
 
@@ -11,12 +12,16 @@ class PieceMaskTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testSetGet);
   CPPUNIT_TEST(testMultiple);
   CPPUNIT_TEST(testCount2);
+  CPPUNIT_TEST(testSelectBit);
+  CPPUNIT_TEST(testClearBit);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testIsEmpty();
   void testSetGet();
   void testMultiple();
   void testCount2();
+  void testSelectBit();
+  void testClearBit();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PieceMaskTest);
@@ -127,3 +132,40 @@ void PieceMaskTest::testMultiple()
     CPPUNIT_ASSERT(!piece_mask.hasMultipleBit());
   }
 }
+
+void PieceMaskTest::testSelectBit()
+{
+  PieceMask m;
+  for (int i=0; i<Piece::SIZE; ++i) {
+    m.set(i);
+  }
+
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<PAWN>(),   mask_t::makeDirect(PtypeFuns<PAWN>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<LANCE>(),  mask_t::makeDirect(PtypeFuns<LANCE>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<KNIGHT>(), mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<SILVER>(), mask_t::makeDirect(PtypeFuns<SILVER>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<GOLD>(),   mask_t::makeDirect(PtypeFuns<GOLD>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<BISHOP>(), mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask));
+  CPPUNIT_ASSERT_EQUAL(m.selectBit<ROOK>(),   mask_t::makeDirect(PtypeFuns<ROOK>::indexMask));
+}
+
+void PieceMaskTest::testClearBit()
+{
+  PieceMask m;
+  for (int i=0; i<Piece::SIZE; ++i) {
+    m.set(i);
+  }
+  m.clearBit<KNIGHT>();
+  CPPUNIT_ASSERT(m.selectBit<KNIGHT>().none());
+  CPPUNIT_ASSERT(~(m.selectBit<PAWN>()).none());
+  CPPUNIT_ASSERT(~(m.selectBit<LANCE>()).none());
+  CPPUNIT_ASSERT(~(m.selectBit<SILVER>()).none());
+  CPPUNIT_ASSERT(~(m.selectBit<GOLD>()).none());
+  CPPUNIT_ASSERT(~(m.selectBit<BISHOP>()).none());
+  CPPUNIT_ASSERT(~(m.selectBit<ROOK>()).none());
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
