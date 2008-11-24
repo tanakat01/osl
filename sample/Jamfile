@@ -15,8 +15,16 @@ exe checkstat
     : checkstat.cc
     ;
 
+exe dfpnstat
+    : dfpnstat.cc
+    ;
+
 exe fixed-checkmate
     : fixed-checkmate.cc
+    ;
+
+exe fixed-checkmate2
+    : fixed-checkmate2.cc
     ;
 
 exe legal_moves

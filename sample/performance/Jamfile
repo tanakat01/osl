@@ -1,21 +1,9 @@
-exe category_perf
-    : category_perf.cc
-    ;
-
 exe checkHashPerf
     : checkHashPerf.cc
     ;
 
-exe generatorPerf
-    : generatorPerf.cc
-    ;
-
 exe isCheckPerf
     : isCheckPerf.cc
-    ;
-
-exe mtdfPerf
-    : mtdfPerf.cc
     ;
 
 exe pin_perf
