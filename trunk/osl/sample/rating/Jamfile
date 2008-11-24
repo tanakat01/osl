@@ -3,5 +3,5 @@ exe ratingstat
     ;
 
 exe probability 
-    : sample/rating/probability.cc
+    : probability.cc
     ;
