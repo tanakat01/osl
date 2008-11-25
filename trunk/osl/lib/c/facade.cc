@@ -11,7 +11,7 @@
 #include <string>
 
 extern "C" 
-int checkmate_attack(const char *state_str, int limit, char *move)
+int checkmate_attack(const char *state_str, int& limit, char *move)
 {
   osl::DualCheckmateSearcher<> checkmate;
   osl::Move checkmate_move;
@@ -20,6 +20,7 @@ int checkmate_attack(const char *state_str, int limit, char *move)
   osl::PathEncoding pe(state.getTurn());
   const bool win = checkmate.isWinningState(limit, state, key, pe,
 					    checkmate_move);
+  limit = checkmate.totalNodeCount();
   if (win) {
     const std::string checkmate_move_str = 
       osl::record::csa::show(checkmate_move);
@@ -43,7 +44,7 @@ int checkmate_escape(const char *state_str, int limit)
 extern "C" 
 int search(const char *state_str, int seconds, int verbose, char *move)
 {
-  osl::game_playing::AlphaBeta2ProgressEvalPlayer player;
+  osl::game_playing::AlphaBeta2TestEvalPlayer player;
   player.setNextIterationCoefficient(1.7);
   player.setTableLimit(3000000, 0);
   player.setVerbose(verbose);

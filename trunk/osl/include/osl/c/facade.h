@@ -5,7 +5,7 @@
 
 extern "C" {
   // size of move must be at least 8
-  extern int checkmate_attack(const char *state, int limit, char *move);
+  extern int checkmate_attack(const char *state, int& limit, char *move);
   extern int checkmate_escape(const char *state, int limit);
   extern int search(const char *state, int seconds, int verbose, char *move);
 }
