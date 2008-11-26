@@ -169,6 +169,10 @@ osl::misc::CArray<int, 612> osl::eval::experimental::RookEffectBase::opening_def
 osl::misc::CArray<int, 612> osl::eval::experimental::RookEffectBase::ending_defense_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::RookEffectBase::piece_opening_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::RookEffectBase::piece_ending_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::RookEffectBase::piece_opening_attack_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::RookEffectBase::piece_ending_attack_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::RookEffectBase::piece_opening_defense_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::RookEffectBase::piece_ending_defense_table;
 
 template <osl::Player Owner>
 inline
@@ -183,6 +187,7 @@ void osl::eval::experimental::RookEffectBase::evalOne(
   assert((dir.dy()==0) == (dy==0));
   Position pos = rook.position() + dir;
   Piece p;
+  const bool horizontal = (dy == 0);
   for (; (p=state.getPieceAt(pos)).isEmpty();
        pos += dir)
   {
@@ -197,7 +202,7 @@ void osl::eval::experimental::RookEffectBase::evalOne(
     result[0] += (Owner == BLACK ? opening_weight : -opening_weight);
     result[1] += (Owner == BLACK ? ending_weight : -ending_weight);
   }
-  int index;
+  int index, index_attack, index_defense;
   assert(p == state.getPieceAt(pos));
   if (p.isPiece())
   {
@@ -210,20 +215,35 @@ void osl::eval::experimental::RookEffectBase::evalOne(
     {
       index = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO)) - PTYPEO_MIN;
     }
+    index_attack = indexPieceRelative<Owner>(pos, alt_king, ptypeO,
+					     horizontal, rook.isPromoted());
+    index_defense = indexPieceRelative<Owner>(pos, self_king, ptypeO,
+					      horizontal, rook.isPromoted());
   }
   else
   {
     index = PTYPEO_EDGE - PTYPEO_MIN;
+    index_defense = index_attack =
+      0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9 +
+      (horizontal ? 4896 : 0) + (rook.isPromoted() ? 9792 : 0) + 0;
   }
   if (Owner == BLACK)
   {
-    result[0] += piece_opening_table[index];
-    result[1] += piece_ending_table[index];
+    result[0] += piece_opening_table[index] +
+      piece_opening_attack_table[index_attack] +
+      piece_opening_defense_table[index_defense];
+    result[1] += piece_ending_table[index] +
+      piece_ending_attack_table[index_attack] +
+      piece_ending_defense_table[index_defense];
   }
   else
   {
-    result[0] -= piece_opening_table[index];
-    result[1] -= piece_ending_table[index];
+    result[0] -= (piece_opening_table[index] +
+		  piece_opening_attack_table[index_attack] +
+		  piece_opening_defense_table[index_defense]);
+    result[1] -= (piece_ending_table[index] +
+		  piece_ending_attack_table[index_attack] +
+		  piece_ending_defense_table[index_defense]);
   }
 }
 
@@ -294,6 +314,17 @@ void osl::eval::experimental::RookEffectPiece::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::
+RookEffectPieceKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    piece_opening_attack_table[i] = weights.value(i);
+    piece_opening_defense_table[i] = weights.value(i + ONE_DIM);
+    piece_ending_attack_table[i] = weights.value(i + ONE_DIM * 2);
+    piece_ending_defense_table[i] = weights.value(i + ONE_DIM * 3);
+  }
+}
 
 
 osl::misc::CArray<int, 612> osl::eval::experimental::BishopEffectBase::opening_attack_table;
@@ -302,6 +333,10 @@ osl::misc::CArray<int, 612> osl::eval::experimental::BishopEffectBase::opening_d
 osl::misc::CArray<int, 612> osl::eval::experimental::BishopEffectBase::ending_defense_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::BishopEffectBase::piece_opening_table;
 osl::misc::CArray<int, 32> osl::eval::experimental::BishopEffectBase::piece_ending_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::BishopEffectBase::piece_opening_attack_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::BishopEffectBase::piece_ending_attack_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::BishopEffectBase::piece_opening_defense_table;
+osl::misc::CArray<int, 19584> osl::eval::experimental::BishopEffectBase::piece_ending_defense_table;
 
 template <osl::Player Owner>
 inline
@@ -333,7 +368,7 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
     result[0] += (Owner == BLACK ? opening_weight : -opening_weight);
     result[1] += (Owner == BLACK ? ending_weight : -ending_weight);
   }
-  int index;
+  int index, index_attack, index_defense;
   assert(p == state.getPieceAt(pos));
   if (p.isPiece())
   {
@@ -346,20 +381,35 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
     {
       index = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO)) - PTYPEO_MIN;
     }
+    index_attack = indexPieceRelative<Owner>(pos, alt_king, ptypeO,
+					     urdl, bishop.isPromoted());
+    index_defense = indexPieceRelative<Owner>(pos, self_king, ptypeO,
+					      urdl, bishop.isPromoted());
   }
   else
   {
     index = PTYPEO_EDGE - PTYPEO_MIN;
+    index_defense = index_attack =
+      0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9 +
+      (urdl ? 4896 : 0) + (bishop.isPromoted() ? 9792 : 0) + 0;
   }
   if (Owner == BLACK)
   {
-    result[0] += piece_opening_table[index];
-    result[1] += piece_ending_table[index];
+    result[0] += piece_opening_table[index] +
+      piece_opening_attack_table[index_attack] +
+      piece_opening_defense_table[index_defense];
+    result[1] += piece_ending_table[index] +
+      piece_ending_attack_table[index_attack] +
+      piece_ending_defense_table[index_defense];
   }
   else
   {
-    result[0] -= piece_opening_table[index];
-    result[1] -= piece_ending_table[index];
+    result[0] -= (piece_opening_table[index] +
+		  piece_opening_attack_table[index_attack] +
+		  piece_opening_defense_table[index_defense]);
+    result[1] -= (piece_ending_table[index] +
+		  piece_ending_attack_table[index_attack] +
+		  piece_ending_defense_table[index_defense]);
   }
 }
 
@@ -428,6 +478,19 @@ void osl::eval::experimental::BishopEffectPiece::setUp(const Weights &weights)
   {
     BishopEffectBase::piece_opening_table[i] = weights.value(i);
     BishopEffectBase::piece_ending_table[i] = weights.value(i + 32);
+  }
+}
+
+
+void osl::eval::experimental::
+BishopEffectPieceKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    piece_opening_attack_table[i] = weights.value(i);
+    piece_opening_defense_table[i] = weights.value(i + ONE_DIM);
+    piece_ending_attack_table[i] = weights.value(i + ONE_DIM * 2);
+    piece_ending_defense_table[i] = weights.value(i + ONE_DIM * 3);
   }
 }
 
