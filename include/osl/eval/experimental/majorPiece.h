@@ -165,12 +165,30 @@ namespace osl
 	  return y_diff + 8 + x_diff * 17 + (horizontal ? 153 : 0) +
 	    (is_promoted ? 306 : 0);
 	}
+	template <Player P>
+	static int indexPieceRelative(Position pos, Position king,
+				      PtypeO ptypeO,
+				      bool horizontal, bool promoted)
+	{
+	  const int y_diff = (P == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  if (P == WHITE)
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	    (horizontal ? 4896 : 0) + (promoted ? 9792 : 0);
+	}
 	static CArray<int, 612> opening_attack_table;
 	static CArray<int, 612> ending_attack_table;
 	static CArray<int, 612> opening_defense_table;
 	static CArray<int, 612> ending_defense_table;
 	static CArray<int, 32> piece_opening_table;
 	static CArray<int, 32> piece_ending_table;
+	static CArray<int, 19584> piece_opening_attack_table;
+	static CArray<int, 19584> piece_opening_defense_table;
+	static CArray<int, 19584> piece_ending_attack_table;
+	static CArray<int, 19584> piece_ending_defense_table;
       };
       class RookEffectOpening : public RookEffectBase
       {
@@ -188,6 +206,12 @@ namespace osl
       public:
 	enum { DIM = 64 };
 	static void setUp(const Weights &weights);
+      };
+      class RookEffectPieceKingRelative : RookEffectBase
+      {
+      public:
+	enum { ONE_DIM = 19584, DIM = ONE_DIM * 4 };
+	static void setUp(const Weights & weights);
       };
 
       class BishopEffectBase
@@ -214,12 +238,35 @@ namespace osl
 	    ur = !ur;
 	  return y_diff + 8 + x_diff * 17 + (ur ? 153 : 0) + (promoted ? 306 : 0);
 	}
+	template <Player P>
+	static int indexPieceRelative(Position pos, Position king,
+				      PtypeO ptypeO,
+				      bool horizontal, bool promoted)
+	{
+	  const int y_diff = (P == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  if (P == WHITE)
+	    horizontal = !horizontal;
+	  if (pos.x() > king.x() || (P == WHITE && pos.x() == king.x()))
+	    horizontal = !horizontal;
+	  if (P == WHITE)
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	    (horizontal ? 4896 : 0) + (promoted ? 9792 : 0);
+	}
+
 	static CArray<int, 612> opening_attack_table;
 	static CArray<int, 612> ending_attack_table;
 	static CArray<int, 612> opening_defense_table;
 	static CArray<int, 612> ending_defense_table;
 	static CArray<int, 32> piece_opening_table;
 	static CArray<int, 32> piece_ending_table;
+	static CArray<int, 19584> piece_opening_attack_table;
+	static CArray<int, 19584> piece_opening_defense_table;
+	static CArray<int, 19584> piece_ending_attack_table;
+	static CArray<int, 19584> piece_ending_defense_table;
       };
       class BishopEffectOpening : public BishopEffectBase
       {
@@ -236,6 +283,13 @@ namespace osl
       public:
 	enum { DIM = 64 };
 	static void setUp(const Weights &weights);
+      };
+
+      class BishopEffectPieceKingRelative : BishopEffectBase
+      {
+      public:
+	enum { ONE_DIM = 19584, DIM = ONE_DIM * 4 };
+	static void setUp(const Weights & weights);
       };
     }
   }
