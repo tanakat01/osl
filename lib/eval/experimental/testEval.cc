@@ -131,6 +131,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PieceStandY>(is);
   read_count += setUpOne<RookEffectPieceKingRelative>(is);
   read_count += setUpOne<BishopEffectPieceKingRelative>(is);
+  read_count += setUpOne<RookPawnYX>(is);
 
   initialized_flag = is;
   if (!initialized_flag)

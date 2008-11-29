@@ -49,6 +49,27 @@ int osl::eval::experimental::RookPawn<Opening>::eval(const NumEffectState &state
 
 osl::misc::CArray<int, 180> osl::eval::experimental::RookPawnY::opening_table;
 osl::misc::CArray<int, 180> osl::eval::experimental::RookPawnY::ending_table;
+osl::misc::CArray<int, 1620> osl::eval::experimental::
+RookPawnY::opening_y_attack_table;
+osl::misc::CArray<int, 1620> osl::eval::experimental::
+RookPawnY::ending_y_attack_table;
+osl::misc::CArray<int, 1620> osl::eval::experimental::
+RookPawnY::opening_y_defense_table;
+osl::misc::CArray<int, 1620> osl::eval::experimental::
+RookPawnY::ending_y_defense_table;
+
+void osl::eval::experimental::
+RookPawnYX::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    RookPawnY::opening_y_attack_table[i] = weights.value(i);
+    RookPawnY::opening_y_defense_table[i] = weights.value(i + ONE_DIM);
+    RookPawnY::ending_y_attack_table[i] = weights.value(i + ONE_DIM * 2);
+    RookPawnY::ending_y_defense_table[i] = weights.value(i + ONE_DIM * 3);
+  }
+}
+
 
 void osl::eval::experimental::
 RookPawnY::setUp(const Weights &weights)
@@ -64,8 +85,11 @@ osl::misc::CArray<int, 2> osl::eval::experimental::
 RookPawnY::eval(const NumEffectState &state,
 		const CArray2d<int, 2, 9> &pawns)
 {
-  CArray<int, 2> result;
-  result.fill(0);
+  CArray<int, 2> result = {{0, 0}};
+  const CArray<Position,2> kings = {{
+    state.getKingPosition<BLACK>(),
+    state.getKingPosition<WHITE>(),
+  }};
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
        ++i)
@@ -75,18 +99,30 @@ RookPawnY::eval(const NumEffectState &state,
     {
       if (piece.owner() == BLACK)
       {
+	const int pawn_y =
+	  pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1];
 	result[0] +=
-	  opening_table[index(piece, pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1])];
+	  opening_table[index(piece, pawn_y)] +
+	  opening_y_attack_table[indexY(kings[WHITE], piece, pawn_y)] +
+	  opening_y_defense_table[indexY(kings[BLACK], piece, pawn_y)];
 	result[1] +=
-	  ending_table[index(piece, pawns[PlayerTraits<BLACK>::index][piece.position().x() - 1])];
+	  ending_table[index(piece, pawn_y)] +
+	  ending_y_attack_table[indexY(kings[WHITE], piece, pawn_y)] +
+	  ending_y_defense_table[indexY(kings[BLACK], piece, pawn_y)];
       }
       else
       {
 	int y = pawns[PlayerTraits<WHITE>::index][piece.position().x() - 1];
 	if (y != 0)
 	  y = 10 - y;
-	result[0] -= opening_table[index(piece, y)];
-	result[1] -= ending_table[index(piece, y)];
+	result[0] -=
+	  (opening_table[index(piece, y)] +
+	   opening_y_attack_table[indexY(kings[BLACK], piece, y)] +
+	   opening_y_defense_table[indexY(kings[WHITE], piece, y)]);
+	result[1] -=
+	  (ending_table[index(piece, y)] +
+	   ending_y_attack_table[indexY(kings[BLACK], piece, y)] +
+	   ending_y_defense_table[indexY(kings[WHITE], piece, y)]);
       }
     }
   }
