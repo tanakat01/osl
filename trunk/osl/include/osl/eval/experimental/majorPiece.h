@@ -80,6 +80,7 @@ namespace osl
 
       class RookPawnY
       {
+	friend class RookPawnYX;
       public:
 	enum { ONE_DIM = 180, DIM = ONE_DIM * 2 };
 	static void setUp(const Weights &weights);
@@ -92,8 +93,27 @@ namespace osl
 	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
 	  return (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 90 : 0);
 	}
+	static int indexY(const Position king,
+			  const Piece rook, int pawn_y)
+	{
+	  const int x_diff = std::abs(rook.position().x() - king.x());
+	  const int rook_y =
+	    (rook.owner() == BLACK ? rook.position().y() : 10 - rook.position().y());
+	  return x_diff * 10 * 9 + (rook_y - 1) * 10 + pawn_y + (rook.isPromoted() ? 810 : 0);
+	}
 	static CArray<int, 180> opening_table;
 	static CArray<int, 180> ending_table;
+	static CArray<int, 1620> opening_y_attack_table;
+	static CArray<int, 1620> ending_y_attack_table;
+	static CArray<int, 1620> opening_y_defense_table;
+	static CArray<int, 1620> ending_y_defense_table;
+      };
+
+      class RookPawnYX
+      {
+      public:
+	enum { ONE_DIM = 1620, DIM = ONE_DIM * 4 };
+	static void setUp(const Weights &weights);
       };
 
       template <bool Opening>
