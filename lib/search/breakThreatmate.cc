@@ -5,6 +5,7 @@
 #include "osl/move_generator/addEffect_.h"
 #include "osl/move_generator/capture_.h"
 #include "osl/move_generator/pieceOnBoard.h"
+#include "osl/move_generator/escape_.h"
 #include "osl/move_action/store.h"
 #include "osl/boardTable.h"
 #include "osl/ptypeTable.h"
@@ -42,6 +43,50 @@ BreakThreatmate::generateBreakDrop(int limit,
     out.push_back(MoveLogProb(Move(to, BISHOP, Turn), default_prob));
   if (state.hasPieceOnStand<ROOK>(Turn))
     out.push_back(MoveLogProb(Move(to, ROOK, Turn), default_prob));
+}
+
+void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Move threatmate_move,
+						 MoveVector& out)
+{
+  const Player Turn = alt(threatmate_move.player());
+  const Piece my_king = state.getKingPiece(Turn);
+  const Position target = threatmate_move.to();
+  out.clear();
+  move_action::Store store(out);
+  // block additional
+  if (! threatmate_move.isDrop()
+      && threatmate_move.oldPtype() != KNIGHT)
+  {
+    const Offset step = Board_Table.getShortOffsetNotKnight(Offset32(threatmate_move.from(), target));
+    Position p=threatmate_move.from()+step;
+    Piece piece=state.getPieceAt(p);
+    for (; piece.isEmpty(); p+=step, piece=state.getPieceAt(p))
+      ;
+    if (piece.isPiece() && piece.owner() == alt(Turn)
+	&& state.hasEffectByPiece(piece, threatmate_move.from())) {
+      if (Turn == BLACK)
+	move_generator::Escape<BLACK,move_action::Store,true>::generateBlocking
+	  (state, my_king, threatmate_move.from(), piece.position(), store);
+      else
+	move_generator::Escape<WHITE,move_action::Store,true>::generateBlocking
+	  (state, my_king, threatmate_move.from(), piece.position(), store);
+    }
+  }
+  // block long
+  {
+    mask_t attack = state.selectLong(target, alt(Turn));
+    while (attack.any()) {
+      BOOST_STATIC_ASSERT(PtypeFuns<LANCE>::indexNum == PtypeFuns<BISHOP>::indexNum);
+      BOOST_STATIC_ASSERT(PtypeFuns<LANCE>::indexNum == PtypeFuns<ROOK>::indexNum);
+      const int num = (attack.takeOneBit()+((PtypeFuns<LANCE>::indexNum)<<5));
+      if (Turn == BLACK)
+	move_generator::Escape<BLACK,move_action::Store,true>::generateBlocking
+	  (state, my_king, target, state.getPieceOf(num).position(), store);
+      else
+	move_generator::Escape<WHITE,move_action::Store,true>::generateBlocking
+	  (state, my_king, target, state.getPieceOf(num).position(), store);
+    }
+  }
 }
 
 // yoshiki's suggestion ¶ð¼è¤ê 50, ÉáÄÌ 100, ¶ð¼Î¤Æ 400 
@@ -154,6 +199,37 @@ generate(int limit, const NumEffectState& state, Move threatmate_move,
   generateOpenRoad(limit, state, center + DirectionTraits<D>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<DL>::blackOffset(), out);
   generateOpenRoad(limit, state, center + DirectionTraits<DR>::blackOffset(), out);
+
+  // block
+  findBlockLong(state, threatmate_move, all_moves);
+  if (! all_moves.empty()) 
+  {
+    Ptype cheapest = PTYPE_EMPTY;
+    if (state.hasPieceOnStand<PAWN>(Turn)) cheapest = PAWN;
+    else if (state.hasPieceOnStand<LANCE>(Turn)) cheapest = LANCE;
+    else if (state.hasPieceOnStand<KNIGHT>(Turn)) cheapest = KNIGHT;
+    int added = 0;
+    MoveVector reserved;
+    for (size_t i=0; i<all_moves.size(); ++i) {
+      const Move m = all_moves[i];
+      const int d = state.countEffect(Turn, m.to()) + m.isDrop();
+      const int a = state.countEffect(alt(Turn), m.to());
+      if (d == 1
+	  || (m.ptype() != cheapest && cheapest != PTYPE_EMPTY
+	      && Ptype_Table.canDropTo(Turn, cheapest, m.to())))
+	continue;
+      if (a >= d) {
+	reserved.push_back(m);
+	continue;
+      }
+      const int prob = 150+added*50;
+      if (prob > limit)
+	break;
+      out.push_back(MoveLogProb(m, prob));
+    }
+    if (added == 0 && !reserved.empty() && limit >= 250)
+      out.push_back(MoveLogProb(reserved[0], 250));
+  }
 }
 
 void osl::search::BreakThreatmate::

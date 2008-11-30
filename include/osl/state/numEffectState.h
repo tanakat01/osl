@@ -77,6 +77,21 @@ namespace osl
       {
 	return getEffect(target).selectBit<PTYPE>() & getOnBoardMask(P).getMask<PTYPE>();
       }
+      template <Ptype PTYPE> const mask_t selectLong(Position target) const 
+      {
+	return getEffect(target).selectLong<PTYPE>();
+      }
+      template <Ptype PTYPE> const mask_t selectLong(Position target, Player owner) const 
+      {
+	return (getEffect(target).selectLong<PTYPE>() >> 8)
+	  & getOnBoardMask(owner).getMask(1);
+      }
+      const mask_t selectLong(Position target, Player owner) const 
+      {
+	return (getEffect(target).selectLong() >> 8)
+	  & getOnBoardMask(owner).getMask(1);
+      }
+
       const BoardMask changedEffects(Player pl) const{
 	assert(! effects.changedEffects(pl).isInvalid());
 	return effects.changedEffects(pl);
@@ -418,7 +433,7 @@ namespace osl
       }
 
       /** 
-       * pos にある駒を取る move を生成して action の member を呼び出す
+       * pos に移動する move を生成して action の member を呼び出す
        * @param action たとえば AlwayMoveAction
        * @param piece  これ以外の駒を使う
        */
