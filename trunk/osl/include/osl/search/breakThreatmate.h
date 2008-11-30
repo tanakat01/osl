@@ -5,6 +5,7 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveLogProbVector.h"
+#include "osl/container/moveVector.h"
 namespace osl
 {
   namespace search
@@ -17,6 +18,8 @@ namespace osl
 				   MoveLogProbVector& out);
       static void generate(int limit, const NumEffectState&, Move threatmate_move,
 			   MoveLogProbVector& out);
+
+      static void findBlockLong(const NumEffectState& state, Move threatmate_move, MoveVector& out);
     };
   }
 }

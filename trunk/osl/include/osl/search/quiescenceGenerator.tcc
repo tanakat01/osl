@@ -4,6 +4,7 @@
 #define QUIESCENCEGENERATOR_TCC
 
 #include "osl/search/quiescenceGenerator.h"
+#include "osl/search/breakThreatmate.h"
 #include "osl/effect_util/unblockableEffect.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/effect_util/additionalEffect.h"
@@ -267,7 +268,7 @@ escapeNormalPiece(const NumEffectState& state,
   const Position escape_from = escape.position();
   if (! add_support_only)
   {
-    GenerateEscape<P>::generate(state, escape, store);
+    GenerateEscape<P>::generateCheap(state, escape, store);
     for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
 	 ++p)
     {
@@ -973,10 +974,45 @@ breakThreatmate(const NumEffectState& state,
   
   if (threatmate.isDrop())
   {
-    ;				// 場所を指定して、Drop を作る方法は?
+    // 場所を指定して、Drop を作る方法は?
+    if (state.hasPieceOnStand<PAWN>(P)
+	&& ! state.isPawnMaskSet(P, target.x())
+	&& PtypePlayerTraits<PAWN,P>::canDropTo(target))
+      moves.push_back(Move(target, PAWN, P));
+    else if (state.hasPieceOnStand<LANCE>(P)
+	     && PtypePlayerTraits<LANCE,P>::canDropTo(target))
+      moves.push_back(Move(target, LANCE, P));
+    else if (state.hasPieceOnStand<KNIGHT>(P)
+	     && PtypePlayerTraits<KNIGHT,P>::canDropTo(target))
+      moves.push_back(Move(target, KNIGHT, P));
+    else if (state.hasPieceOnStand<SILVER>(P))
+      moves.push_back(Move(target, SILVER, P));
+    else if (state.hasPieceOnStand<GOLD>(P))
+      moves.push_back(Move(target, GOLD, P));
   }
   // 長い利きのblock他
-
+  BreakThreatmate::findBlockLong(state, threatmate, all_moves);
+  if (! all_moves.empty()) 
+  {
+    Ptype cheapest = PTYPE_EMPTY;
+    if (state.hasPieceOnStand<PAWN>(P)) cheapest = PAWN;
+    else if (state.hasPieceOnStand<LANCE>(P)) cheapest = LANCE;
+    else if (state.hasPieceOnStand<KNIGHT>(P)) cheapest = KNIGHT;
+    for (size_t i=0; i<all_moves.size(); ++i) {
+      const Move m = all_moves[i];
+      const int d = state.countEffect(P, m.to()) + m.isDrop();
+      const int a = state.countEffect(alt(P), m.to());
+      if (a >= d && ! (d >= 2 && m.ptype() == PAWN))
+	continue;
+      if (m.ptype() != cheapest && cheapest != PTYPE_EMPTY && Ptype_Table.canDropTo(P, cheapest, m.to()))
+	continue;
+      moves.push_back(m);
+      break;
+    }
+    all_moves.clear();
+  }
+  
+  
   const Position king_position = state.getKingPosition(P);
   // make a space for king
   {
@@ -1340,7 +1376,7 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
 {
   MoveVector all_moves;
   move_action::Store store(all_moves);
-  GenerateEscape<P>::generate(state, state.template getKingPiece<P>(), store);
+  GenerateEscape<P>::generateCheap(state, state.template getKingPiece<P>(), store);
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {

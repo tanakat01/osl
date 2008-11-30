@@ -152,15 +152,22 @@ namespace osl
       }
 
       // utility methods
-      template <Ptype PTYPE> bool hasLong() const 
+      const mask_t selectLong() const 
       {
-	return (getMask(1)
-		& longEffectMask()
-		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask << 8)).any();
+	return (getMask(1) & longEffectMask());
       }
       bool hasLong() const 
       {
-	return (getMask(1) & longEffectMask()).any();
+	return selectLong().any();
+      }
+      template <Ptype PTYPE> const mask_t selectLong() const 
+      {
+	return selectLong()
+		& mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask << 8);
+      }
+      template <Ptype PTYPE> bool hasLong() const 
+      {
+	return selectLong<PTYPE>().any();
       }
       template <Ptype PTYPE> bool hasAny() const 
       {

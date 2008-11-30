@@ -16,16 +16,60 @@ namespace osl
     {
       CPPUNIT_TEST_SUITE(BreakThreatmateTest);
       CPPUNIT_TEST(testGenerate);
+      CPPUNIT_TEST(testBlock);
       CPPUNIT_TEST(testDropValidity);
       CPPUNIT_TEST_SUITE_END();
     public:
       void testGenerate();
+      void testBlock();
       void testDropValidity();
     };
   }
 }
 
 CPPUNIT_TEST_SUITE_REGISTRATION(osl::search::BreakThreatmateTest);
+
+void osl::search::BreakThreatmateTest::testBlock()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-OU-KE *  *  *  *  *  * +TO\n"
+			   "P2-KY * -KI+TO+KI * -FU *  * \n"
+			   "P3 * -FU *  *  * -FU-KE *  * \n"
+			   "P4-FU * +FU-UM * -RY *  *  * \n"
+			   "P5 *  *  * -FU * -GI *  *  * \n"
+			   "P6+FU * +KI * -KA-KY *  *  * \n"
+			   "P7 * +FU *  *  *  *  * -FU+FU\n"
+			   "P8+KY+GI-GI *  *  *  *  *  * \n"
+			   "P9+OU+KE * +KY * +FU *  *  * \n"
+			   "P+00HI00GI00KE00FU00FU00FU00FU00FU\n"
+			   "P-00KI\n"
+			   "+\n").getInitialState());
+    MoveLogProbVector moves;
+    BreakThreatmate::generate(500, state, Move(Position(7,8), Position(8,9), PSILVER, KNIGHT, true, WHITE), moves);
+    CPPUNIT_ASSERT(! moves.empty());    
+    CPPUNIT_ASSERT(moves.find(Move(Position(6,7), PAWN, BLACK)));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-HI *  *  *  *  *  * +TO\n"
+			   "P2 * -OU-FU *  * +RY *  *  * \n"
+			   "P3 *  *  *  *  * -KE *  *  * \n"
+			   "P4 *  * +KI * -GI * +KA-FU-FU\n"
+			   "P5-FU * +GI * -FU *  *  *  * \n"
+			   "P6 *  *  *  *  * -FU+FU-KY+FU\n"
+			   "P7+FU *  *  *  *  *  *  *  * \n"
+			   "P8+KY-FU *  *  * +KI+GI *  * \n"
+			   "P9 * -NG-KA * -TO * +OU+KE+KY\n"
+			   "P+00KE\n"
+			   "P-00KI00KI00KE00FU00FU00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    MoveLogProbVector moves;
+    BreakThreatmate::generate(500, state, Move(Position(2,8), GOLD, WHITE), moves);
+    CPPUNIT_ASSERT(! moves.empty());    
+    CPPUNIT_ASSERT(moves.find(Move(Position(2,7), KNIGHT, BLACK)));
+  }
+}
 
 void osl::search::BreakThreatmateTest::testDropValidity()
 {
