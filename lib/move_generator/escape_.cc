@@ -22,8 +22,10 @@ namespace osl
   // explicit template instantiation
   namespace move_generator
   {
-    template struct Escape<BLACK, move_action::Store>;
-    template struct Escape<WHITE, move_action::Store>;
+    template struct Escape<BLACK, move_action::Store,false>;
+    template struct Escape<WHITE, move_action::Store,false>;
+    template struct Escape<BLACK, move_action::Store,true>;
+    template struct Escape<WHITE, move_action::Store,true>;
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:
