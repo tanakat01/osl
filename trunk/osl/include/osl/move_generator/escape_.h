@@ -26,12 +26,11 @@ namespace osl
      * 王手に関しては以前は結果的に逃げていない手も生成していたが
      * 修正する予定
      */
-    template<Player P,class Action>
+    template<Player P,class Action,bool CheapOnly=false>
     class Escape
     {
       //      BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
       typedef move_action::NotKingOpenFilter<P,Action> safe_action_t;
-//    private:
     public:
       /**
        * 相手の駒を取ることによって利きを逃れる.
@@ -84,21 +83,26 @@ namespace osl
       }
 
       template<Ptype Type>
-      static void generateDrop(const NumEffectState& state,Position to,Action& action){
+      static bool generateDrop(const NumEffectState& state,Position to,Action& action){
 	if(state.template hasPieceOnStand<Type>(P)){
 	  if((Type!=PAWN || !state.isPawnMaskSet(P,to.x())) &&
 	     PtypePlayerTraits<Type,P>::canDropTo(to)){
 	    action.dropMove(to,Type,P);
+	    return true;
 	  }
 	}
+	return false;
       }
-
       static void generateDropAll(const NumEffectState& state,Position to,Action& action);
       /**
-       * 合駒 
+       * 合駒.
+       * fromからpへの利きを遮る
        */
       static void generateBlocking(const NumEffectState& state,Piece p,Position from,Action& action);
+      /** fromからtoへの利きを遮る.  pを使用しない */
+      static void generateBlocking(const NumEffectState& state,Piece p,Position to,Position from,Action& action);
       static void generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
+      static void blockByMoveOne(const NumEffectState& state, Position pos, Action &action);
     public:
       static void generateKingEscape(const NumEffectState& state,Move last_move,Action& action);
 
@@ -138,6 +142,11 @@ namespace osl
       static void generate(const NumEffectState& state, Piece piece, Action& a)
       {
 	Escape<P,Action>::generateMoves(state, piece, a);
+      }
+      template <class Action>
+      static void generateCheap(const NumEffectState& state, Piece piece, Action& a)
+      {
+	Escape<P,Action,true>::generateMoves(state, piece, a);
       }
     };
     struct GenerateEscapeOfTurn

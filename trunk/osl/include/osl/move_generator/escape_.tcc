@@ -9,21 +9,21 @@ namespace osl
 {
   namespace move_generator
   {
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateDropAll(const NumEffectState& state,Position to,Action& action)
     {
-      generateDrop<PAWN>(state,to,action);
-      generateDrop<LANCE>(state,to,action);
-      generateDrop<KNIGHT>(state,to,action);
-      generateDrop<SILVER>(state,to,action);
-      generateDrop<GOLD>(state,to,action);
-      generateDrop<BISHOP>(state,to,action);
-      generateDrop<ROOK>(state,to,action);
+      bool gen = generateDrop<PAWN>(state,to,action); if (CheapOnly && gen) return;
+      gen = generateDrop<LANCE>(state,to,action);     if (CheapOnly && gen) return;
+      gen = generateDrop<KNIGHT>(state,to,action);    if (CheapOnly && gen) return;
+      gen = generateDrop<SILVER>(state,to,action);    if (CheapOnly && gen) return;
+      gen = generateDrop<GOLD>(state,to,action);      if (CheapOnly && gen) return;
+      gen = generateDrop<BISHOP>(state,to,action);    if (CheapOnly && gen) return;
+      generateDrop<ROOK>(state,to,action);      
     }
 
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action &action,move_action::NotKingOpenFilter<P,Action>& safe_action)
     {
       Position to=p.position();
@@ -40,28 +40,85 @@ namespace osl
       }
     }
 
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateBlocking(const NumEffectState& state,Piece p,Position from,Action &action)
     {
       Position to=p.position();
+      generateBlocking(state, p, to, from, action);
+    }
+
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
+    blockByMoveOne(const NumEffectState& state, Position pos, Action &action)
+    {
+      const PieceMask pieces = state.getEffect(pos) & state.getOnBoardMask(P);
+      int offset = 0;
+      mask_t m = pieces.selectBit<PAWN>();
+      if (m.none()) { 
+	m = pieces.selectBit<LANCE>(); 
+	offset = PtypeFuns<LANCE>::indexNum*32; 
+      }
+      if (m.none()) { 
+	m = pieces.selectBit<KNIGHT>(); 
+	offset = PtypeFuns<KNIGHT>::indexNum*32; 
+      }
+      if (m.none()) { 
+	m = pieces.selectBit<SILVER>(); 
+	offset = PtypeFuns<SILVER>::indexNum*32; 
+      }
+      if (m.none()) { 
+	m = pieces.selectBit<GOLD>(); 
+	offset = PtypeFuns<GOLD>::indexNum*32; 
+      }
+      if (m.none()) { 
+	m = pieces.selectBit<BISHOP>(); 
+	offset = PtypeFuns<BISHOP>::indexNum*32; 
+      }
+      if (m.none()) { 
+	m = pieces.selectBit<ROOK>(); 
+	offset = PtypeFuns<ROOK>::indexNum*32; 
+      }
+      if (m.none()) 
+	return;
+      typedef effect_action::SimpleMove<Action> simple_action_t;
+      simple_action_t simpleAction(action);
+      const Piece p = state.getPieceOf(m.takeOneBit() + PtypeFuns<PAWN>::indexNum*32);
+      simpleAction.template doAction<P>(p, pos);
+    }
+    
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
+    generateBlocking(const NumEffectState& state,Piece p,Position to,Position from,Action &action)
+    {
       assert(from.isOnBoard());
       Offset offset=Board_Table.getShortOffset(Offset32(from,to));
       assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty());
-	// 駒を動かして
-	typedef effect_action::SimpleMove<Action> simple_action_t;
-	simple_action_t simpleAction(action);
-	state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
-	// 駒を置いて
-	generateDropAll(state,pos,action);
+	if (! CheapOnly) {
+	  // 駒を動かして
+	  typedef effect_action::SimpleMove<Action> simple_action_t;
+	  simple_action_t simpleAction(action);
+	  state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
+	  // 駒を置いて
+	  generateDropAll(state,pos,action);
+	}
+	else {
+	  // 駒を動かして
+	  const int e = state.countEffect(P, pos);
+	  if (e >= 2) 
+	    blockByMoveOne(state, pos, action);
+	  // 駒を置いて
+	  if (e)
+	    generateDropAll(state,pos,action);
+	}
       }
     }
 
-    template<Player P,class Action>
+    template<Player P,class Action,bool CheapOnly>
     template<Ptype Type>
-    void Escape<P,Action>::
+    void Escape<P,Action,CheapOnly>::
     generateMovesBy(const NumEffectState& state,Piece p,Piece const attackerPiece,Action& action)
     {
       if(attackerPiece==Piece::EMPTY()){
@@ -88,8 +145,8 @@ namespace osl
       }
     }
 
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateKingEscape(const NumEffectState& state,Move last_move,Action& action){
       Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
       Piece attackerPiece;
@@ -100,9 +157,9 @@ namespace osl
       assert(isAttacked); // 相手からの利きがないのに呼ぶな
       generateMovesBy<KING>(state,kingPiece,attackerPiece,action);
     }
-    template<Player P,class Action>
+    template<Player P,class Action,bool CheapOnly>
     template<Ptype Type>
-    void Escape<P,Action>::
+    void Escape<P,Action,CheapOnly>::
     generateMovesBy(const NumEffectState& state,Piece p,Action& action)
     {
       Position target=p.position();
@@ -113,8 +170,8 @@ namespace osl
       generateMovesBy<Type>(state,p,attackerPiece,action);
     }
 
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateMoves(const NumEffectState& state,Piece piece,Piece attackerPiece,Action& action)
     {
       switch(piece.ptype()){
@@ -136,8 +193,8 @@ namespace osl
 	
       }
     }
-    template<Player P,class Action>
-    void Escape<P,Action>::
+    template<Player P,class Action,bool CheapOnly>
+    void Escape<P,Action,CheapOnly>::
     generateMoves(const NumEffectState& state,Piece piece,Action& action)
     {
       assert(piece.owner() == P);
