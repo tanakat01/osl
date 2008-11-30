@@ -372,14 +372,21 @@ static void testMoveFile(const std::string& fileName){
 	  //
 	  Piece p1=neState.hasEffectPiece(alt(neState.getTurn()),pos);
 	  //
-	  MoveVector escapeMoves;
-	  Store storeEscape(escapeMoves);
-	  if(neState.getTurn()==BLACK)
+	  MoveVector escapeMoves, escape_cheap;
+	  Store storeEscape(escapeMoves), store_cheap(escape_cheap);
+	  if(neState.getTurn()==BLACK) {
 	    Escape<BLACK,Store >::
 	      generateMoves(neState,p,p1,storeEscape);
+	    Escape<BLACK,Store,true>::
+	      generateMoves(neState,p,p1,store_cheap);
+	  }
 	  else
+	  {
 	    Escape<WHITE,Store >::
 	      generateMoves(neState,p,p1,storeEscape);
+	    Escape<WHITE,Store,true>::
+	      generateMoves(neState,p,p1,store_cheap);
+	  }
 	  // 逃げる手は全部生成する
 	  for (size_t i=0;i<allMoves.size();i++)
 	  {

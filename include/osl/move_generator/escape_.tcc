@@ -83,7 +83,7 @@ namespace osl
 	return;
       typedef effect_action::SimpleMove<Action> simple_action_t;
       simple_action_t simpleAction(action);
-      const Piece p = state.getPieceOf(m.takeOneBit() + PtypeFuns<PAWN>::indexNum*32);
+      const Piece p = state.getPieceOf(m.takeOneBit() + offset);
       simpleAction.template doAction<P>(p, pos);
     }
     
