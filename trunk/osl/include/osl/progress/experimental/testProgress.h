@@ -19,10 +19,16 @@ namespace osl
 	static CArray<int, 25> effect_weight;
 	static CArray<int, 225> effect_x_weight, effect_y_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
+	static CArray<int, 1125> attack5x5_weight;
 	static int max_progress;
-	CArray<int, 2> progresses, stand_progresses;
+	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses;
+	CArray<int, 2> rook, bishop, gold, silver, promoted;
 	template <Player P>
 	static int progressOne(const NumEffectState &state);
+	template <Player P>
+	void updateAttack5x5Pieces(const NumEffectState &state);
+	template <Player P>
+	int attack5x5Value(const NumEffectState &state) const;
 	template <Player P>
 	static int index(Position king, Position target)
 	{
@@ -57,14 +63,23 @@ namespace osl
 	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()); // [1, 9]
 	  return (x_diff * 5 + y_diff) * 9 + king_y - 1;
 	}
+	static int index5x5(int rook, int bishop, int gold, int silver,
+			    int promoted)
+	{
+	  assert(0 <= promoted && promoted <= 4);
+	  return promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook)));
+    }
+
       public:
 	TestProgress(const NumEffectState &state);
 	int progress() const
 	{
 	  return
 	    std::max(std::min(progresses[0] + progresses[1] +
+			      attack5x5_progresses[0] +
+			      attack5x5_progresses[1] +
 			      stand_progresses[0] + stand_progresses[1],
-			      max_progress-1), 0) / 4;
+			      max_progress-4), 0) / 4;
 	}
 	static int maxProgress() { return max_progress / 4; }
 	void update(const NumEffectState &new_state, Move last_move);
@@ -75,12 +90,13 @@ namespace osl
 	const Progress16 progress16(Player p) const
 	{
 	  assert(maxProgress() > 0);
-	  return Progress16(16 *
-			    std::max(
-			      std::min(progresses[playerToIndex(alt(p))] +
-				       stand_progresses[playerToIndex(alt(p))],
-				       max_progress-1), 0)
-			    / 4 / maxProgress());
+	  return Progress16(
+	    16 * std::max(
+	      std::min(progresses[playerToIndex(alt(p))] +
+		       attack5x5_progresses[playerToIndex(alt(p))] +
+		       stand_progresses[playerToIndex(alt(p))],
+		       max_progress-4), 0)
+	    / 4 / maxProgress());
 	}
 	static bool initialized()
 	{

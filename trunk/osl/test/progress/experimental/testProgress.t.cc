@@ -57,6 +57,10 @@ void TestProgressTest::testConsistentUpdate()
       ApplyMoveOfTurn::doMove(state, m);
       progress.update(state, m);
       const TestProgress new_progress(state);
+      CPPUNIT_ASSERT_EQUAL(new_progress.progress16(BLACK).value(),
+			   progress.progress16(BLACK).value());
+      CPPUNIT_ASSERT_EQUAL(new_progress.progress16(WHITE).value(),
+			   progress.progress16(WHITE).value());
       CPPUNIT_ASSERT_EQUAL(new_progress.progress(), 
 			   progress.progress());
       CPPUNIT_ASSERT(new_progress.progress() <= progress.maxProgress());
