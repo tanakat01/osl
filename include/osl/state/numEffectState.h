@@ -79,12 +79,11 @@ namespace osl
       }
       template <Ptype PTYPE> const mask_t selectLong(Position target) const 
       {
-	return getEffect(target).selectLong<PTYPE>();
+	return getEffect(target).selectLong<PTYPE>() >> 8;
       }
       template <Ptype PTYPE> const mask_t selectLong(Position target, Player owner) const 
       {
-	return (getEffect(target).selectLong<PTYPE>() >> 8)
-	  & getOnBoardMask(owner).getMask(1);
+	return selectLong<PTYPE>(target) & getOnBoardMask(owner).getMask(1);
       }
       const mask_t selectLong(Position target, Player owner) const 
       {
