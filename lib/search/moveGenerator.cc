@@ -15,6 +15,7 @@
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/kingOpenMove.h"
+#include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/rating/featureSet.h"
 #include "osl/rating/ratingEnv.h"
@@ -435,9 +436,13 @@ MoveGenerator::generateAll(const SearchState2& sstate)
     if (ShouldPromoteCut::canIgnoreAndNotDrop<P>(m))
       continue;
     int limit = all[i].getLogProb();
-    if (all[i].getMove().capturePtype() != PTYPE_EMPTY
-	|| all[i].getMove().isPromote())
-      limit = std::min(limit, 400);
+    if (this->limit >= 400) {
+      using namespace move_classifier;
+      if (all[i].getMove().capturePtype() != PTYPE_EMPTY
+	  || all[i].getMove().isPromote()
+	  || (in_pv && MoveAdaptor<Check<P> >::isMember(state, all[i].getMove())))
+	limit = std::min(limit, 400);
+    }
     if (limit <= this->limit
 	&& marker.registerIfNew(state, m)) {
 #ifndef NDEBUG
