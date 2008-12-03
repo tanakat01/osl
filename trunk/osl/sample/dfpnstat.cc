@@ -19,15 +19,15 @@ using namespace osl::misc;
 bool verbose=false;
 unsigned long long total_cycles=0;
 bool show_escape_filename = false;
-bool force_attack = true;
+bool force_attack = false;
 int num_checkmate=0, num_nocheckmate=0, num_escape=0, num_unkown=0;
 double total_nodes=0, total_tables=0;
-int limit = 100;
+int limit = 100000;
 
 void search(const char *filename);
 void usage(const char *program_name)
 {
-  std::cerr << "usage: " << program_name << " [-v] [-l limit] csa-files\n";
+  std::cerr << "usage: " << program_name << " [-v] [-f] [-l limit] csa-files\n";
 }
 int main(int argc, char **argv)
 {
@@ -37,10 +37,12 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "l:vh")) != EOF)
+  while ((c = getopt(argc, argv, "fl:vh")) != EOF)
   {
     switch(c)
     {
+    case 'f':	force_attack = true;
+      break;
     case 'l':	limit = atoi(optarg);
       break;
     case 'v':	verbose = true;
@@ -97,7 +99,7 @@ void testWinOrLose(const char *filename,
   const PathEncoding path(state.getTurn());
   const Position my_king = state.getKingPosition(P);
   if ((! force_attack) 
-      && ! my_king.isPieceStand() && state.hasEffectBy(alt(P), my_king))
+      && ! my_king.isPieceStand() && state.inCheck(P))
   {
     // 相手から王手がかかっている
     RealTime timer(0);
@@ -159,9 +161,13 @@ void search(const char *filename)
   
   Dfpn searcher;
   SimpleState state;
-  DfpnTable table(state.getTurn());
-  searcher.setTable(&table);
   readCsaState(is, state);
+  NumEffectState nstate(state);
+  const bool attack = force_attack
+    || state.getKingPosition(state.getTurn()).isPieceStand()
+    || ! nstate.inCheck(state.getTurn());
+  DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
+  searcher.setTable(&table);
   testWinOrLose(filename, searcher, state, limit);
   const size_t table_used = searcher.currentTable().size();
   total_nodes += searcher.nodeCount();

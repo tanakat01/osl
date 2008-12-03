@@ -276,22 +276,6 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   {
     assert(moves.size());
     assert(record.proof_disproof.isCheckmateFail());
-#if 0
-    bool ok = true;
-    for (size_t i=0; i<moves.size(); ++i) {
-      if (children[i].proof_pieces_set != DfpnRecord::DISPROOF) {
-	ok = false;
-	break;
-      }
-    }
-    if (! ok) {
-      std::cerr << state;
-      for (size_t i=0; i<moves.size(); ++i) {
-	std::cerr << moves[i] << " " << children[i].proof_pieces_set << " " << children[i].proof_disproof
-		  << children[i].node_count << "\n";
-      }
-    }
-#endif
     PieceStand result;
     for (size_t i=0; i<moves.size(); ++i)
       if (children[i].proof_disproof != ProofDisproof::PawnCheckmate())
@@ -1009,7 +993,6 @@ Dfpn::defense()
   {
     move_action::Store store(node.moves);
     if (record.solved_in_reduced_moves) {
-      // std::cerr << "hello\n";
       move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
 	generateKingEscape(tree->state, Move(), store);
     }
@@ -1234,10 +1217,6 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
     return;
 
   DfpnRecord oracle = table->findProofOracle<P>(key.key, key.white_stand, node.moved);
-  if (tree->depth > 1000) {
-    std::cerr << tree->state;
-    table->showProofOracles<P>(key.key, key.white_stand, node.moved);
-  }
   if (! oracle.proof_disproof.isCheckmateSuccess() || ! oracle.best_move.isNormal())
     return;
   const Move check_move = OracleAdjust::attack(tree->state, oracle.best_move);

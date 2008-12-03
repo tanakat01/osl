@@ -27,10 +27,30 @@ namespace osl
 	      && Ptype_Table.hasLongMove(check_move.ptype())) {
 	    Piece p;
 	    switch (unpromote(check_move.ptype())) {
-	    case ROOK:   p = state.effectPtype<ROOK>(check_move.player(), check_move.to()); 
+	    case ROOK:
+	    {
+	      mask_t m = state.effectBit<ROOK>(check_move.player(), check_move.to());
+	      while (m.any()) {
+		const int num = m.takeOneBit()+PtypeFuns<ROOK>::indexNum*32;
+		p = state.getPieceOf(num);
+		if (Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), check_move.from()))
+		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.position())))
+		  break;
+	      }
 	      break;
-	    case BISHOP: p = state.effectPtype<BISHOP>(check_move.player(), check_move.to()); 
+	    }
+	    case BISHOP: 
+	    {
+	      mask_t m = state.effectBit<BISHOP>(check_move.player(), check_move.to());
+	      while (m.any()) {
+		const int num = m.takeOneBit()+PtypeFuns<BISHOP>::indexNum*32;
+		p = state.getPieceOf(num);
+		if (Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), check_move.from()))
+		    == Board_Table.getShortOffsetNotKnight(Offset32(check_move.to(), p.position())))
+		  break;
+	      }
 	      break;
+	    }
 	    case LANCE:  p = state.effectPtype<LANCE>(check_move.player(), check_move.to()); 
 	      break;
 	    default:
