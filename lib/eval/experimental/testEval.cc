@@ -95,6 +95,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<LanceMobilityOpening>(is);
   read_count += setUpOne<RookEffectOpening>(is);
   read_count += setUpOne<BishopEffectOpening>(is);
+  read_count += setUpOne<PawnAdvanceOpening>(is);
+  read_count += setUpOne<PawnDropYOpening>(is);
+  read_count += setUpOne<KnightCheckOpening>(is);
 
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<PinEnding>(is);
@@ -119,6 +122,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<LanceMobilityEnding>(is);
   read_count += setUpOne<RookEffectEnding>(is);
   read_count += setUpOne<BishopEffectEnding>(is);
+  read_count += setUpOne<PawnAdvanceEnding>(is);
+  read_count += setUpOne<PawnDropYEnding>(is);
+  read_count += setUpOne<KnightCheckEnding>(is);
 
   read_count += setUpOne<KingPieceRelativeOpening>(is);
   read_count += setUpOne<KingPieceRelativeEnding>(is);
@@ -132,6 +138,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookEffectPieceKingRelative>(is);
   read_count += setUpOne<BishopEffectPieceKingRelative>(is);
   read_count += setUpOne<RookPawnYX>(is);
+  read_count += setUpOne<PawnPtypeOPtypeO>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -310,6 +317,10 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_turn = NonPawnPieceStandTurn::eval(state);
   rook_pawn = RookPawnY::eval(state, pawns);
   piece_stand_y = PieceStandY::eval(state);
+  pawn_advance_opening = PawnAdvanceOpening::eval(state);
+  pawn_advance_ending = PawnAdvanceEnding::eval(state);
+  knight_check = KnightCheck::eval(state);
+  pawn_ptypeo = PawnPtypeOPtypeO::eval(state);
   invalidateCache();
 }
 
@@ -552,6 +563,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   rook_pawn = RookPawnY::eval(new_state, pawns);
   piece_stand_y = PieceStandY::evalWithUpdate(new_state, last_move,
 					      piece_stand_y);
+  pawn_advance_opening =
+    PawnAdvanceOpening::evalWithUpdate(new_state,
+				       last_move,
+				       pawn_advance_opening);
+  pawn_advance_ending =
+    PawnAdvanceEnding::evalWithUpdate(new_state,
+				      last_move,
+				      pawn_advance_ending);
+  knight_check = KnightCheck::eval(new_state);
+  pawn_ptypeo = PawnPtypeOPtypeO::evalWithUpdate(new_state, last_move,
+ 						 pawns,
+ 						 pawn_ptypeo);
   invalidateCache();
 }
 

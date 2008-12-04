@@ -78,7 +78,8 @@ namespace osl
 	  ptypex_opening, ptypex_ending,
 	  ptypey_opening, ptypey_ending,
 	  pawn_empty_opening, pawn_empty_ending,
- 	  rook_mobility_opening, bishop_mobility_opening, lance_mobility_opening,
+	  pawn_advance_opening, pawn_advance_ending,
+	  rook_mobility_opening, bishop_mobility_opening, lance_mobility_opening,
  	  rook_mobility_ending, bishop_mobility_ending, lance_mobility_ending;
 	CArray<int,2> king25_effect_opening, king25_effect_ending,
 	  kingx_blocked_opening, kingx_blocked_ending,
@@ -92,7 +93,7 @@ namespace osl
 	  white_defense_effect, white_defense_piece;
 	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
 	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
-	  piece_stand_y;
+	  knight_check, piece_stand_y, pawn_ptypeo;
 	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
@@ -132,6 +133,9 @@ namespace osl
 		  rook_pawn[0] +
 		  pawn_drop[0] +
 		  piece_stand_y[0] +
+		  knight_check[0] +
+		  pawn_advance_opening +
+		  pawn_ptypeo[0] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -152,6 +156,9 @@ namespace osl
 		  rook_pawn[1] +
 		  pawn_drop[1] +
 		  piece_stand_y[1] +
+		  pawn_advance_ending +
+		  knight_check[1] +
+		  pawn_ptypeo[1] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }
