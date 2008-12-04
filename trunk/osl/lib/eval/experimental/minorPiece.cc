@@ -49,6 +49,14 @@ osl::misc::CArray<int, 9>
 osl::eval::experimental::PawnDropBoth::defense_opening_table;
 osl::misc::CArray<int, 9>
 osl::eval::experimental::PawnDropBoth::defense_ending_table;
+osl::misc::CArray<int, 81>
+osl::eval::experimental::PawnDropBoth::attack_y_opening_table;
+osl::misc::CArray<int, 81>
+osl::eval::experimental::PawnDropBoth::attack_y_ending_table;
+osl::misc::CArray<int, 81>
+osl::eval::experimental::PawnDropBoth::defense_y_opening_table;
+osl::misc::CArray<int, 81>
+osl::eval::experimental::PawnDropBoth::defense_y_ending_table;
 
 void osl::eval::experimental::PawnDropOpening::setUp(const Weights &weights)
 {
@@ -68,27 +76,55 @@ void osl::eval::experimental::PawnDropEnding::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::PawnDropYOpening::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::attack_y_opening_table[i] = weights.value(i);
+    PawnDropBoth::defense_y_opening_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::PawnDropYEnding::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::attack_y_ending_table[i] = weights.value(i);
+    PawnDropBoth::defense_y_ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
 osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
   const NumEffectState &state)
 {
   CArray<int, 2> result = {{0,0}};
   CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
 			       state.getKingPosition<WHITE>()}};
+  CArray<Piece, 2> king_piece = {{state.getKingPiece<BLACK>(),
+				  state.getKingPiece<WHITE>()}};
   for (int x = 1; x <= 9; ++x)
   {
     if (!state.isPawnMaskSet<BLACK>(x))
     {
       result[0] += (attack_opening_table[index(kings[WHITE], x)] +
-		    defense_opening_table[index(kings[BLACK], x)]);
+		    defense_opening_table[index(kings[BLACK], x)] +
+		    attack_y_opening_table[indexY(king_piece[WHITE], x)] +
+		    defense_y_opening_table[indexY(king_piece[BLACK], x)]);
       result[1] += (attack_ending_table[index(kings[WHITE], x)] +
-		    defense_ending_table[index(kings[BLACK], x)]);
+		    defense_ending_table[index(kings[BLACK], x)] +
+		    attack_y_ending_table[indexY(king_piece[WHITE], x)] +
+		    defense_y_ending_table[indexY(king_piece[BLACK], x)]);
     }
     if (!state.isPawnMaskSet<WHITE>(x))
     {
       result[0] -= (attack_opening_table[index(kings[BLACK], x)] +
-		    defense_opening_table[index(kings[WHITE], x)]);
+		    defense_opening_table[index(kings[WHITE], x)] +
+		    attack_y_opening_table[indexY(king_piece[BLACK], x)] +
+		    defense_y_opening_table[indexY(king_piece[WHITE], x)]);
       result[1] -= (attack_ending_table[index(kings[BLACK], x)] +
-		    defense_ending_table[index(kings[WHITE], x)]);
+		    defense_ending_table[index(kings[WHITE], x)] +
+		    attack_y_ending_table[indexY(king_piece[BLACK], x)] +
+		    defense_y_ending_table[indexY(king_piece[WHITE], x)]);
     }
   }
   return result;
@@ -863,6 +899,35 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
   return last_value;
 }
 
+int osl::eval::experimental::KnightCheck::opening;
+int osl::eval::experimental::KnightCheck::ending;
+
+void osl::eval::experimental::KnightCheckOpening::setUp(const Weights &weights)
+{
+  KnightCheck::opening = weights.value(0);
+}
+
+void osl::eval::experimental::KnightCheckEnding::setUp(const Weights &weights)
+{
+  KnightCheck::ending = weights.value(0);
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+KnightCheck::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  if (canCheck<BLACK>(state))
+  {
+    result[0] += opening;
+    result[1] += ending;
+  }
+  if (canCheck<WHITE>(state))
+  {
+    result[0] -= opening;
+    result[1] -= ending;
+  }
+  return result;
+}
 
 osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::opening_table;
 osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::ending_table;
