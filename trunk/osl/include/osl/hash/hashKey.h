@@ -38,6 +38,7 @@ namespace osl
       static HashKey calcHash(const SimpleState& state);
 
       void dumpContents(std::ostream& os) const;
+      void dumpContentsCerr() const;
       static const HashKey readFromDump(const std::string&);
       static const HashKey readFromDump(std::istream&);
     };
