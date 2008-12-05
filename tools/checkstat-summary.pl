@@ -53,7 +53,7 @@ foreach my $problem (sort keys %$problems){
     print $problem, "\t";
     foreach my $config (@files) {
 	my $tuple = $tables->{$config}->{$problem};
-	print join(" ",@$tuple), "\t";
+	print join("\t",@$tuple), "\t";
     }
     print "\n";
 }

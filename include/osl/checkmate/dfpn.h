@@ -81,10 +81,12 @@ namespace osl
       
       const ProofDisproof 
       hasCheckmateMove(NumEffectState& state, const HashKey& key,
-		       const PathEncoding& path, size_t limit, Move& best_move);
+		       const PathEncoding& path, size_t limit, Move& best_move,
+		       Move last_move=Move::INVALID());
       const ProofDisproof 
       hasCheckmateMove(NumEffectState& state, const HashKey& key,
-		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof);
+		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof,
+		       Move last_move=Move::INVALID());
       const ProofDisproof
       hasEscapeMove(NumEffectState& state, 
 		    const HashKey& key, const PathEncoding& path, 
@@ -110,14 +112,17 @@ namespace osl
       template <bool UseTable>
       const ProofDisproof 
       tryProofMain(NumEffectState& state, const HashKey& key,
-		   const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+		   const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
+		   Move last_move);
     public:
       const ProofDisproof 
       tryProof(NumEffectState& state, const HashKey& key,
-	       const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+	       const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
+	       Move last_move=Move::INVALID());
       const ProofDisproof 
       tryProofLight(NumEffectState& state, const HashKey& key,
-		    const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move);
+		    const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
+		    Move last_move=Move::INVALID());
 
       // debug
       int distance(const HashKey&) const;
