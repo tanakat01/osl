@@ -33,6 +33,11 @@ void osl::hash::HashKey::dumpContents(std::ostream& os) const
   }
 }
 
+void osl::hash::HashKey::dumpContentsCerr() const
+{
+  dumpContents(std::cerr);
+}
+
 const osl::hash::HashKey osl::hash::HashKey::readFromDump(const std::string& str)
 {
   std::istringstream is(str);
