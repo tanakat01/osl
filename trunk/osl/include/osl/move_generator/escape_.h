@@ -45,6 +45,37 @@ namespace osl
       }
       template<Ptype Type>
       static void generateEscape(const NumEffectState& state,Piece p,Action& action,Int2Type<Type>);
+
+      
+      template <Direction DIR>
+      static void generateEscapeKing(const NumEffectState& state,Piece king,Position from,Action& action) {
+	const Position to = from + DirectionPlayerTraits<DIR,P>::offset();
+	const Piece p = state.getPieceAt(to);
+	if (! p.canMoveOn<P>() || state.hasEffectBy(alt(P), to)) return;
+
+	if (DIR == D) {
+	  if (state.selectLong<LANCE>(from, alt(P)).any()) return;
+	}
+	if (DIR == U || DIR == D || DIR == L || DIR == R) {
+	  mask_t m = state.selectLong<ROOK>(from, alt(P));
+	  if (m.any()) {
+	    const Piece rook = state.getPieceOf(m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32);
+	    if (Board_Table.getShortOffset(Offset32(from, rook.position()))
+		== DirectionPlayerTraits<DIR,P>::offset())
+	      return;
+	  }
+	}
+	if (DIR == UL || DIR == UR || DIR == DL || DIR == DR) {
+	  mask_t m = state.selectLong<BISHOP>(from, alt(P));
+	  if (m.any()) {
+	    const Piece bishop = state.getPieceOf(m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32);
+	    if (Board_Table.getShortOffset(Offset32(from, bishop.position()))
+		== DirectionPlayerTraits<DIR,P>::offset())
+	      return;
+	  }
+	}
+	action.unknownMove(from,to,p,KING,false,P);
+      }
       /**
        * @param p 逃げ出す駒
        */
@@ -57,21 +88,14 @@ namespace osl
 	if(Type==KING){
 	  assert(p.owner()==P && p.ptype()==KING);
 	  Position from=p.position();
-	  effect::Liberty8<P> libertyKing(state,from);
-	  NearMask nearMask=libertyKing.getMask();
-	  /*
-	   * 以下のルーチンは8個の条件文の方が速いかもしれない
-	   */
-	  while(nearMask.any()){
-	    const int i=nearMask.takeOneBit();
-	    assert(0<=i && i<=7);
-	    Direction dir=static_cast<Direction>(i);
-	    Offset offset=Board_Table.getOffset<P>(dir);
-	    // ここで得られるdirは, dirの動きをすればfromに届く点なので
-	    // -offsetする
-	    Position to=from-offset;
-	    action.unknownMove(from,to,state.getPieceAt(to),KING,false,P);
-	  }
+	  generateEscapeKing<DR>(state, p, from, action);
+	  generateEscapeKing<D>(state, p, from, action);
+	  generateEscapeKing<DL>(state, p, from, action);
+	  generateEscapeKing<R>(state, p, from, action);
+	  generateEscapeKing<L>(state, p, from, action);
+	  generateEscapeKing<UR>(state, p, from, action);
+	  generateEscapeKing<U>(state, p, from, action);
+	  generateEscapeKing<UL>(state, p, from, action);
 	}
 	else
 #endif

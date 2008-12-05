@@ -25,7 +25,7 @@ namespace osl
       {
 	/** 玉の自由度の予測値. 空王手の場合は 0 のことがある．*/
 	uint8_t liberty;
-	/** fale の場合は必ず空き王手 */
+	/** false の場合は必ず空き王手 */
 	bool has_effect;
 	explicit Liberty(uint8_t l=0, bool e=false) : liberty(l), has_effect(e)
 	{
