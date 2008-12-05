@@ -360,7 +360,7 @@ namespace osl
 	const bool threatmate 
 	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
-	   threatmate_hash, threatmate_path, threatmate_move);
+	   threatmate_hash, threatmate_path, threatmate_move, Move::PASS(P));
 #else
 	const bool threatmate 
 	  = checkmate_searcher->template isWinningState<Opponent>

@@ -148,8 +148,8 @@ struct osl::checkmate::DualDfpn::Shared
   }
   void showStats()
   {
-#ifdef DFPN_DEBUG
     if (main_node_count || simulation_count) {
+#ifdef DFPN_DEBUG
       std::cerr << "shared " << main_node_count << " " << simulation_count << "\n";
       for (size_t i=0; i<proof_by_oracle.size(); ++i)
 	std::cerr << proof_by_oracle[i].getAverage() 
@@ -158,8 +158,8 @@ struct osl::checkmate::DualDfpn::Shared
       std::cerr << "table " << table[0].totalSize() << " " << table[1].totalSize() << "\n";
       table[0].showStats();
       table[1].showStats();
-    }
 #endif
+    }
   }
 };
 
@@ -247,8 +247,8 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 	|| l[i].in_check != state.inCheck())
       continue;
     const ProofDisproof pdp = (node_limit > 20)
-      ? dfpn.tryProof(state, key, path, l[i].oracle, l[i].id, best_move)
-      : dfpn.tryProofLight(state, key, path, l[i].oracle, l[i].id, best_move);
+      ? dfpn.tryProof(state, key, path, l[i].oracle, l[i].id, best_move, last_move)
+      : dfpn.tryProofLight(state, key, path, l[i].oracle, l[i].id, best_move, last_move);
     const size_t count = dfpn.nodeCount();
     local->local_node_count += count;
     shared->simulation_count += count;
@@ -259,7 +259,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   }
   if (node_limit == 0 && l.size()) 
     return false;			// already seen table
-  const ProofDisproof table_pdp = dfpn.hasCheckmateMove(state, key, path, 0, best_move);
+  const ProofDisproof table_pdp = dfpn.hasCheckmateMove(state, key, path, 0, best_move, last_move);
   if (table_pdp.isCheckmateSuccess())
     return true;
   // local
@@ -268,7 +268,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
       local->table_small[P].clear();
     }
     Dfpn& dfpn_small = local->dfpn_small[P];
-    const ProofDisproof pdp = dfpn_small.hasCheckmateMove(state, key, path, node_limit, best_move);
+    const ProofDisproof pdp = dfpn_small.hasCheckmateMove(state, key, path, node_limit, best_move, last_move);
     const size_t count = dfpn_small.nodeCount();
     local->local_node_count += count;
     shared->main_node_count += count;
@@ -278,7 +278,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   }
   // main
   PieceStand proof_pieces;
-  const ProofDisproof pdp = dfpn.hasCheckmateMove(state, key, path, node_limit, best_move, proof_pieces);
+  const ProofDisproof pdp = dfpn.hasCheckmateMove(state, key, path, node_limit, best_move, proof_pieces, last_move);
   const size_t count = dfpn.nodeCount();
   local->local_node_count += count;
   shared->main_node_count += count;
