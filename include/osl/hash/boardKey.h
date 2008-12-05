@@ -25,6 +25,11 @@ namespace hash
     CArray<Integer,SIZE> elements;
   public:
     GeneralBoardKey();
+    GeneralBoardKey(const GeneralBoardKey& src)
+    {
+      for (size_t i=0; i<SIZE; ++i)
+	elements[i] = src[i];	// better than memmove
+    }
     typedef Integer int_t;
     size_t size() const{ 
       return SIZE; 
