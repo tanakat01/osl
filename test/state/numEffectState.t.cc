@@ -56,6 +56,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testEffectPtype);
 
   CPPUNIT_TEST(testChangedEffect);
+  CPPUNIT_TEST(testSelectLong);
 
   CPPUNIT_TEST_SUITE_END();
 private:
@@ -91,6 +92,7 @@ public:
 
   void testEffectPtype();
   void testChangedEffect();
+  void testSelectLong();
 };
 
 
@@ -867,6 +869,24 @@ void EffectTest::testChangedEffect()
       }
     }
   }
+}
+
+void EffectTest::testSelectLong()
+{
+  NumEffectState state(CsaString(
+			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			 "P2 * -HI *  *  *  *  * -KA * \n"
+			 "P3-FU-FU-FU-FU-FU-FU * -FU-FU\n"
+			 "P4 *  *  *  *  *  * -FU *  * \n"
+			 "P5 *  *  *  *  *  *  *  *  * \n"
+			 "P6 *  * +FU *  *  *  *  *  * \n"
+			 "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
+			 "P8 * +KA *  *  *  *  * +HI * \n"
+			 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			 "+\n").getInitialState());
+  CPPUNIT_ASSERT(state.selectLong<LANCE>(Position(9,2)).any());
+  CPPUNIT_ASSERT(state.selectLong<ROOK>(Position(9,2)).any());
+  CPPUNIT_ASSERT(state.selectLong(Position(9,2), WHITE).countBit()==2);
 }
 // ;;; Local Variables:
 // ;;; mode:c++
