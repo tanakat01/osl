@@ -80,6 +80,16 @@ void AdditionalEffectTest::testFile(const std::string& filename)
 	  kagekiki += AdditionalEffect::count(state, turn, pos);
       }
     }
+
+    for (int x=1; x<=9; x++) {
+      for (int y=1; y<=9; y++) {
+	const Position p(x,y);
+	CPPUNIT_ASSERT_EQUAL(AdditionalEffect::hasEffect(state, p, BLACK),
+			     AdditionalEffect::hasEffectStable(state, p, BLACK));
+	CPPUNIT_ASSERT_EQUAL(AdditionalEffect::hasEffect(state, p, WHITE),
+			     AdditionalEffect::hasEffectStable(state, p, WHITE));
+      }
+    }
     ApplyMoveOfTurn::doMove(state, moves[i]);
   }
 }
