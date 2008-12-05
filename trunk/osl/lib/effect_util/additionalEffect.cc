@@ -3,6 +3,32 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/effectUtil.tcc"
 
+bool osl::effect_util::
+AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
+			       Player attack)
+{
+  PieceMask direct = state.getEffect(target) & state.getOnBoardMask(attack);
+  while (direct.any()) {
+    const int num = direct.takeOneBit();
+    const Position p = state.getPieceOf(num).position();
+    const Offset o = Board_Table.getShortOffsetNotKnight(Offset32(target, p));
+    if (o.zero())
+      continue;
+    mask_t additional = state.selectLong(p, attack);
+    while (additional.any()) {
+#if OSL_WORDSIZE == 64
+      const int n = additional.takeOneBit();
+#elif OSL_WORDSIZE == 32
+      const int n = additional.takeOneBit() + 32;
+#endif
+      const Position p2 = state.getPieceOf(n).position();
+      if (Board_Table.getShortOffset(Offset32(p, p2)) == o)
+	return true;
+    }
+  }
+  return false;
+}
+
 template <int count_max>
 int osl::effect_util::
 AdditionalEffect::count(const NumEffectState& state, Position target, 
@@ -15,8 +41,8 @@ AdditionalEffect::count(const NumEffectState& state, Position target,
 }
 
 bool osl::effect_util::
-AdditionalEffect::hasEffect(const NumEffectState& state, Position target, 
-			    Player attack)
+AdditionalEffect::hasEffectStable(const NumEffectState& state, Position target, 
+				  Player attack)
 {
   return count<1>(state, target, attack);
 }

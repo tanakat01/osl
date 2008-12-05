@@ -29,6 +29,8 @@ namespace osl
        */
       static bool hasEffect(const NumEffectState&, Position target, 
 			    Player attack);
+      static bool hasEffectStable(const NumEffectState&, Position target, 
+				  Player attack);
       /**
        * target に attack の追加利きを二つまで数える.
        * 相手の影利きの駒以降は対象としない．
