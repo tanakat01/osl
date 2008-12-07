@@ -8,7 +8,7 @@ use strict;
 my $program = "gps_l";
 my $threshold = 10000;
 
-my ($total, $target, $brinkmate, $false_brinkmate)=0;
+my ($total, $target, $brinkmate, $false_brinkmate, $blunder)=0;
 
 sub analyze ($$) {
   my ($file,$sente) = @_;
@@ -17,7 +17,7 @@ sub analyze ($$) {
   ++$target;
   my @lines = grep { my $l=$_; ($l =~ /^[+-][0-9]/ || substr($l,0,3) eq "'**") } <CSA>;
   close CSA;
-  my ($almost_win, $move) = 0;
+  my ($almost_win, $move, $lasteval) = 0;
   for (my $i=0; $i<=$#lines; ++$i) {
     my $line = $lines[$i];
     ++$move
@@ -33,7 +33,12 @@ sub analyze ($$) {
       ++$false_brinkmate;
       print $file." ".$almost_win." ".$eval."\n";
       last;
+    } elsif ($lasteval && $eval && $eval +3000 < $lasteval && $eval > -$threshold && $lasteval > 0 && $lasteval < $threshold) {
+      ++$blunder;
+      print $file." ".$move." ".$eval." <= ".$lasteval."\n";
+      last;
     }
+    $lasteval = $eval;
   }
   ++$brinkmate if ($almost_win);
 }
@@ -65,4 +70,4 @@ foreach my $dir (@ARGV) {
   find($dir);
 }
 
-print STDERR "total $total, $program $target, brinkmate $brinkmate, false_brinkmate $false_brinkmate\n";
+print STDERR "total $total, $program $target, brinkmate $brinkmate, false_brinkmate $false_brinkmate, blunder $blunder\n";
