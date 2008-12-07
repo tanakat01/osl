@@ -15,6 +15,7 @@ namespace osl
     public:
       static Position convertPosition( int pos );
       static Move convertMove(state::SimpleState const& state,int c0,int c1 );
+      static int convertPosition(Position pos);
     };
 
     class IKisenStream : public IRecordStream{
@@ -98,6 +99,16 @@ namespace osl
       SimpleState const& getInitialState() const{ return initialState; }
       const vector<Move> getMoves(size_t index);
       void getMoves(size_t index, vector<Move>&, vector<int>&);
+    };
+
+    class OKisenStream : public ORecordStream {
+    public:
+      OKisenStream(std::ostream &ostream) : os(ostream) { }
+      void save(SimpleState state, const vector<Move> &moves);
+      virtual void save(Record *);
+      virtual ~OKisenStream() { }
+    private:
+      std::ostream &os;
     };
   } // namespace record
   using record::KisenFile;
