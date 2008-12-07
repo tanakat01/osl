@@ -141,6 +141,23 @@ King8Info::makeWithPin(Player attack, NumEffectState const& state,
     return make<WHITE>(state, king, pins);
 }
 
+osl::checkmate::EdgeTable::EdgeTable()
+{
+  edge_mask.fill(~0u);
+  for (int x=1; x<=9; ++x) {
+    for (int y=1; y<=9; ++y) {
+      Position king(x,y);
+      for (int d=DIRECTION_MIN; d<=DR; ++d) {
+	Position target = king+Board_Table.getOffset(BLACK, Direction(d));
+	if (target.x() <= 1 || target.x() >= 9 || target.y() <=1 || target.y() >=9)
+	  edge_mask[BLACK][king.index()] &= ~(0x100<<d);
+	target = king+Board_Table.getOffset(WHITE, Direction(d));
+	if (target.x() <= 1 || target.x() >= 9 || target.y() <=1 || target.y() >=9)
+	  edge_mask[WHITE][king.index()] &= ~(0x100<<d);
+      }
+    }
+  }
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

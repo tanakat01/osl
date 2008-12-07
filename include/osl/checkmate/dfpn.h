@@ -107,6 +107,7 @@ namespace osl
       template <Player P, bool UseTable> void proofOracleDefense(const ProofOracle& oracle);
       template <Player P, bool UseTable> struct CallProofOracleAttack;      
       template <Player P, bool UseTable> struct CallProofOracleDefense;      
+      /** 合駒が詰と判った直後に、同じような合駒を詰める */
       template <Player P> void blockingSimulation();      
     private:
       template <bool UseTable>

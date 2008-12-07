@@ -30,7 +30,7 @@
 #define DELAY_UPWARD
 #define CHECKMATE_D2
 #define PROOF_AVERAGE
-// #define DISPROOF_AVERAGE
+#define DISPROOF_AVERAGE
 // #define H_BY_DOMINANCE
 #define KAKINOKI_FALSE_BRANCH_SEARCH
 #define CHECKMATE_A3_GOLD
@@ -830,7 +830,9 @@ Dfpn::attack()
     return;
   if (tree->depth == 0
 #ifdef CHECKMATE_A3_GOLD
-      || (record.node_count == 0 && tree->state.hasPieceOnStand<GOLD>(P))
+      || (record.node_count == 0 && tree->state.hasPieceOnStand<GOLD>(P)
+	  && (tree->king(alt(P)).position().x() <= 3 || tree->king(alt(P)).position().x() >= 7
+	      || tree->king(alt(P)).position().positionForBlack<P>().y() <= 3))
 #endif
     )
   {
@@ -847,7 +849,7 @@ Dfpn::attack()
     }
   }
   // move generation
-  if (node.moves.empty())
+  assert(node.moves.empty());
   {
     if (tree->inCheck(P))
     {
@@ -881,14 +883,17 @@ Dfpn::attack()
 #ifdef PROOF_AVERAGE
   int frontier_count = 0, sum_frontier_proof = 0;
 #endif
-  if (node.children.empty()) {
+  assert(node.children.empty());
+  {
     node.allocate(node.moves.size());
-    for (size_t i=0;i <node.moves.size(); ++i) {
+    const King8Info info_modified 
+      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), tree->state.king8Info(alt(P)));
+    for (size_t i=0; i<node.moves.size(); ++i) {
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
       node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(P, node.moves[i]));
       if (node.children[i].node_count == 0) {
 	unsigned int proof, disproof;
-	LibertyEstimator::attackH(P, tree->state, tree->state.king8Info(alt(P)), 
+	LibertyEstimator::attackH(P, tree->state, info_modified, 
 				  node.moves[i], proof, disproof);
 	node.children[i].proof_disproof = ProofDisproof(proof, disproof);
 #ifdef PROOF_AVERAGE
@@ -910,6 +915,7 @@ Dfpn::attack()
       node.proof_cost[i] = attackProofCost(P, tree->state, node.moves[i]);
     }
   }
+
   assert(node.children.size() == node.moves.size());
 #ifdef PROOF_AVERAGE
   const size_t proof_average = frontier_count ? sum_frontier_proof/frontier_count : 1;
@@ -1381,7 +1387,7 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
       record.last_move = node.moved;
       table->store(node.hash_key, record);
     }
-  }      
+  }
 }
 
 template <osl::Player P, bool UseTable> 
@@ -1521,6 +1527,13 @@ Dfpn::blockingSimulation()
       break;
     if (node.children[i].proof_disproof.isFinal() || node.moves[i].to() != to)
       continue;
+#if 0
+    // floodgate-checkmate/009 には有効
+    const int a = tree->state.countEffect(P, to);
+    const int d = tree->state.countEffect(alt(P), to) + node.moves[i].isDrop();
+    if (a < d)
+      continue;
+#endif
     if (! oracle.traceable(alt(P), node.moves[i]))
       continue;
     tree->newVisit(alt(P), node.moves[i], node.hashes[i]);

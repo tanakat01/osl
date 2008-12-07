@@ -133,6 +133,7 @@ namespace osl
 
   const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;
   const checkmate::ProofNumberTable checkmate::Proof_Number_Table;
+  const checkmate::EdgeTable checkmate::Edge_Table;
 
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;

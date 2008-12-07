@@ -80,6 +80,21 @@ namespace osl
 					PieceMask on_board_defense);
     };
 
+    class EdgeTable
+    {
+      CArray2d<unsigned int, 2, Position::SIZE> edge_mask;
+    public:
+      EdgeTable();
+      /** liberty から盤の淵(xかyが1か9)を取り除く.  libertyCount()==0になっても詰みとは限らない */
+      const King8Info resetEdgeFromLiberty(Player king_player, Position king, King8Info info) const
+      {
+	King8Info ret = info;
+	ret.value &= edge_mask[king_player][king.index()];
+	return ret;
+      }
+    };
+    extern const EdgeTable Edge_Table;
+
     std::ostream& operator<<(std::ostream&, King8Info);
   } // namespace checkmate
   using checkmate::King8Info;
