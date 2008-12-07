@@ -13,8 +13,9 @@ namespace osl
     {
       Average ave;
       const char *name;
+      bool show_on_destructor;
     public:
-      Ratio(const char *n=0) : name(n)
+      Ratio(const char *n=0, bool show=false) : name(n), show_on_destructor(show)
       {
       }
       ~Ratio();

@@ -111,7 +111,9 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   }
   if (depth <= 0) 
   {
-    return Proof_Number_Table.attackEstimation(*state, P, info, target_king);
+    const King8Info info_modified 
+      = Edge_Table.resetEdgeFromLiberty(alt(P), target_king, info);
+    return Proof_Number_Table.attackEstimation(*state, P, info_modified, target_king);
   }
 
   ProofDisproof pdp;

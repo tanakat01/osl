@@ -5,14 +5,16 @@
 
 osl::stat::Ratio::~Ratio()
 {
+  if (show_on_destructor
 #ifdef SHOW_RATIO
-  if (name && ave.numElements())
+      || (name && ave.numElements())
+#endif
+    )
   {
     std::cerr << name << " " << ratio() 
 	      << " " << static_cast<int>(ave.numElements() * ratio())
 	      << " / " << ave.numElements() << "\n";
   }
-#endif
 }
 
 /* ------------------------------------------------------------------------- */
