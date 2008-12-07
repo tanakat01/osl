@@ -47,31 +47,33 @@ namespace osl
       static void generateEscape(const NumEffectState& state,Piece p,Action& action,Int2Type<Type>);
 
       
-      template <Direction DIR>
+      template <bool HasLongAttack, Direction DIR>
       static void generateEscapeKing(const NumEffectState& state,Piece king,Position from,Action& action) {
 	const Position to = from + DirectionPlayerTraits<DIR,P>::offset();
 	const Piece p = state.getPieceAt(to);
 	if (! p.canMoveOn<P>() || state.hasEffectBy(alt(P), to)) return;
 
-	if (DIR == D) {
-	  if (state.selectLong<LANCE>(from, alt(P)).any()) return;
-	}
-	if (DIR == U || DIR == D || DIR == L || DIR == R) {
-	  mask_t m = state.selectLong<ROOK>(from, alt(P));
-	  if (m.any()) {
-	    const Piece rook = state.getPieceOf(m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32);
-	    if (Board_Table.getShortOffset(Offset32(from, rook.position()))
-		== DirectionPlayerTraits<DIR,P>::offset())
-	      return;
+	if (HasLongAttack) {
+	  if (DIR == D) {
+	    if (state.selectLong<LANCE>(from, alt(P)).any()) return;
 	  }
-	}
-	if (DIR == UL || DIR == UR || DIR == DL || DIR == DR) {
-	  mask_t m = state.selectLong<BISHOP>(from, alt(P));
-	  if (m.any()) {
-	    const Piece bishop = state.getPieceOf(m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32);
-	    if (Board_Table.getShortOffset(Offset32(from, bishop.position()))
-		== DirectionPlayerTraits<DIR,P>::offset())
-	      return;
+	  if (DIR == U || DIR == D || DIR == L || DIR == R) {
+	    mask_t m = state.selectLong<ROOK>(from, alt(P));
+	    if (m.any()) {
+	      const Piece rook = state.getPieceOf(m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32);
+	      if (Board_Table.getShortOffset(Offset32(from, rook.position()))
+		  == DirectionPlayerTraits<DIR,P>::offset())
+		return;
+	    }
+	  }
+	  if (DIR == UL || DIR == UR || DIR == DL || DIR == DR) {
+	    mask_t m = state.selectLong<BISHOP>(from, alt(P));
+	    if (m.any()) {
+	      const Piece bishop = state.getPieceOf(m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32);
+	      if (Board_Table.getShortOffset(Offset32(from, bishop.position()))
+		  == DirectionPlayerTraits<DIR,P>::offset())
+		return;
+	    }
 	  }
 	}
 	action.unknownMove(from,to,p,KING,false,P);
@@ -84,21 +86,31 @@ namespace osl
 	/**
 	 * @param 王の場合だけ特別扱いできる
 	 */
-#if 1
 	if(Type==KING){
 	  assert(p.owner()==P && p.ptype()==KING);
 	  Position from=p.position();
-	  generateEscapeKing<DR>(state, p, from, action);
-	  generateEscapeKing<D>(state, p, from, action);
-	  generateEscapeKing<DL>(state, p, from, action);
-	  generateEscapeKing<R>(state, p, from, action);
-	  generateEscapeKing<L>(state, p, from, action);
-	  generateEscapeKing<UR>(state, p, from, action);
-	  generateEscapeKing<U>(state, p, from, action);
-	  generateEscapeKing<UL>(state, p, from, action);
+	  if (state.selectLong(from, alt(P)).any()) {
+	    generateEscapeKing<true,DR>(state, p, from, action);
+	    generateEscapeKing<true,D>(state, p, from, action);
+	    generateEscapeKing<true,DL>(state, p, from, action);
+	    generateEscapeKing<true,R>(state, p, from, action);
+	    generateEscapeKing<true,L>(state, p, from, action);
+	    generateEscapeKing<true,UR>(state, p, from, action);
+	    generateEscapeKing<true,U>(state, p, from, action);
+	    generateEscapeKing<true,UL>(state, p, from, action);
+	  }
+	  else {
+	    generateEscapeKing<false,DR>(state, p, from, action);
+	    generateEscapeKing<false,D>(state, p, from, action);
+	    generateEscapeKing<false,DL>(state, p, from, action);
+	    generateEscapeKing<false,R>(state, p, from, action);
+	    generateEscapeKing<false,L>(state, p, from, action);
+	    generateEscapeKing<false,UR>(state, p, from, action);
+	    generateEscapeKing<false,U>(state, p, from, action);
+	    generateEscapeKing<false,UL>(state, p, from, action);
+	  }
 	}
 	else
-#endif
 	{
 	  typedef move_action::NoEffectFilter<P,Action> CheckAction;
 	  CheckAction checkAction(state,action,p.position());
