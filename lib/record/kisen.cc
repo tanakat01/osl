@@ -14,6 +14,10 @@ namespace record
     int y=((pos-1)/9)+1, x=((pos-1)%9)+1;
     return Position(x,y);
   }
+  int KisenUtils::convertPosition(Position pos)
+  {
+    return ((pos.y() - 1) * 9 + 1) + pos.x() - 1;
+  }
 
   Move KisenUtils::convertMove(SimpleState const& state,int c0,int c1){
     Move move;
@@ -257,6 +261,61 @@ KisenFile::~KisenFile()
 osl::record::
 KisenIpxFile::~KisenIpxFile()
 {
+}
+
+void osl::record::
+OKisenStream::save(SimpleState state, const vector<Move> &moves)
+{
+  if (!(state == SimpleState(HIRATE)))
+  {
+    std::cerr << "Can not save non-HIRATE record" << std::endl;
+    return;
+  }
+  const int max_length = std::min(256, static_cast<int>(moves.size()));
+  for (int i = 0; i < max_length; ++i)
+  {
+    const Move move = moves[i];
+    if (!move.isDrop())
+    {
+      int from = KisenUtils::convertPosition(move.from());
+      int to = KisenUtils::convertPosition(move.to());
+      if (move.isPromote())
+      {
+	to += 100;
+      }
+      os << static_cast<char>(to) << static_cast<char>(from);
+    }
+    else
+    {
+      int to = KisenUtils::convertPosition(move.to());
+      int count = 1;
+      for (size_t i = 0; i < PieceStand::order.size(); ++i)
+      {
+	if (PieceStand::order[i] == move.ptype())
+	{
+	  break;
+	}
+	count += state.countPiecesOnStand(move.player(), PieceStand::order[i]);
+      }
+      count += 100;
+      os << static_cast<char>(to) << static_cast<char>(count);
+    }
+    ApplyMoveOfTurn::doMove(state, moves[i]);
+  }
+  for (int i = max_length; i < 256; ++i)
+  {
+    os << '\0' << '\0';
+  }
+}
+
+void osl::record::
+OKisenStream::save(Record *record)
+{
+  vector<Move> moves;
+  vector<int> time;
+  record->getMoves(moves, time);
+  SimpleState state = record->getInitialState();
+  save(state, moves);
 }
 
 // ;;; Local Variables:
