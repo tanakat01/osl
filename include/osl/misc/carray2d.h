@@ -81,11 +81,11 @@ namespace osl
     static size_t size1() { return Capacity1; }
     static size_t size2() { return Capacity2; }
 
-    const proxy_t operator[] (Player p) const
+    const proxy_t operator[] (Player p)
     {
       return operator[](playerToIndex(p));
     }
-    const const_proxy_t operator[] (Player p)
+    const const_proxy_t operator[] (Player p) const
     {
       return operator[](playerToIndex(p));
     }
