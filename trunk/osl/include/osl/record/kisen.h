@@ -110,6 +110,26 @@ namespace osl
     private:
       std::ostream &os;
     };
+
+    /**
+     * 「.ipx」という拡張子を持つ棋泉形式ファイル.
+     * 対局者に関する情報(「プレイヤー名」，「レーティング」)
+     * が分かっている．書かれるのは分かっている部分のみ。
+     * 勝敗情報は不完全。千日手や持将棋の情報が Record にないため。
+     */
+    class KisenIpxWriter
+    {
+    public:
+      KisenIpxWriter(std::ostream &ostream) : os(ostream) { }
+      void save(const Record &,
+		int black_rating, int white_rating,
+		const std::string &black_title,
+		const std::string &white_title);
+    private:
+      void writeString(const std::string &name, size_t length);
+      void writeRating(int rating);
+      std::ostream &os;
+    };
   } // namespace record
   using record::KisenFile;
   using record::KisenIpxFile;

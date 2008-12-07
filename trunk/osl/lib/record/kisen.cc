@@ -318,6 +318,76 @@ OKisenStream::save(Record *record)
   save(state, moves);
 }
 
+void osl::record::
+KisenIpxWriter::writeString(const std::string &name, size_t length)
+{
+  for (size_t i = 0; i < length; ++i)
+  {
+    if (i < name.length())
+    {
+      os << name[i];
+    }
+    else
+    {
+      os << '\0';
+    }
+  }
+}
+
+void osl::record::
+KisenIpxWriter::writeRating(int rating)
+{
+  int high = rating / 256;
+  int low = rating % 256;
+  os << static_cast<char>(low) << static_cast<char>(high);
+}
+
+void osl::record::
+KisenIpxWriter::save(const Record &record,
+		     int black_rating, int white_rating,
+		     const std::string &black_title,
+		     const std::string &white_title)
+{
+  // total 256 bytes
+  // Player name: 14 bytes each
+  writeString(record.getPlayer(BLACK), 14);
+  writeString(record.getPlayer(WHITE), 14);
+  writeString(black_title, 8);
+  writeString(white_title, 8);
+  for (int i = 44; i < 118; ++i)
+  {
+    os << '\0';
+  }
+  vector<Move> moves;
+  vector<int> time;
+  record.getMoves(moves, time);
+  // TODO: sennichite, jishogi
+  if (moves.size() <= 256)
+  {
+    if (moves.size() % 2 == 0)
+      os << static_cast<char>(KisenIpxFile::WHITE_WIN);
+    else
+      os << static_cast<char>(KisenIpxFile::BLACK_WIN);
+  }
+  else
+  {
+    if (moves.size() % 2 == 0)
+      os << static_cast<char>(KisenIpxFile::WHITE_WIN_256);
+    else
+      os << static_cast<char>(KisenIpxFile::BLACK_WIN_256);
+  }
+  for (int i = 119; i < 214; ++i)
+  {
+    os << '\0';
+  }
+  writeRating(black_rating);
+  writeRating(white_rating);
+  for (int i = 218; i < 256; ++i)
+  {
+    os << '\0';
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
