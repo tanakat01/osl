@@ -139,6 +139,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<BishopEffectPieceKingRelative>(is);
   read_count += setUpOne<RookPawnYX>(is);
   read_count += setUpOne<PawnPtypeOPtypeO>(is);
+  read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -313,7 +314,12 @@ TestEval::TestEval(const NumEffectState &state)
   pawn_empty_opening = 0;
   pawn_empty_ending = 0;
 
-  piece_stand_combination = NonPawnPieceStandCombination::eval(state);
+  can_check[PlayerTraits<BLACK>::index] =
+    CanCheckNonPawnPieceStandCombination::canCheck<BLACK>(state);
+  can_check[PlayerTraits<WHITE>::index] =
+    CanCheckNonPawnPieceStandCombination::canCheck<WHITE>(state);
+  piece_stand_combination = NonPawnPieceStandCombination::eval(state,
+							       can_check);
   piece_stand_turn = NonPawnPieceStandTurn::eval(state);
   rook_pawn = RookPawnY::eval(state, pawns);
   piece_stand_y = PieceStandY::eval(state);
@@ -554,9 +560,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 						 ptypey_opening);
   ptypey_ending = PtypeYEnding::evalWithUpdate(new_state, last_move,
 					       ptypey_ending);
+  CArray<bool, 2> can_check_new;
+  can_check_new[PlayerTraits<BLACK>::index] =
+    CanCheckNonPawnPieceStandCombination::canCheck<BLACK>(new_state);
+  can_check_new[PlayerTraits<WHITE>::index] =
+    CanCheckNonPawnPieceStandCombination::canCheck<WHITE>(new_state);
   piece_stand_combination =
-    NonPawnPieceStandCombination::evalWithUpdate(new_state, last_move,
-						 piece_stand_combination);
+    NonPawnPieceStandCombination::evalWithUpdate(new_state,
+						 last_move,
+						 piece_stand_combination,
+						 can_check,
+						 can_check_new);
+  can_check = can_check_new;
   piece_stand_turn = NonPawnPieceStandTurn::evalWithUpdate(new_state,
 							   last_move,
 							   piece_stand_turn);

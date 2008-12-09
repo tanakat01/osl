@@ -8,6 +8,8 @@
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
 #include "osl/eval/experimental/weights.h"
+#include "osl/checkmate/king8Info.h"
+#include "osl/eval/experimental/minorPiece.h"
 
 namespace osl
 {
@@ -86,14 +88,18 @@ namespace osl
 
       class NonPawnPieceStandCombination
       {
+	friend class CanCheckNonPawnPieceStandCombination;
       public:
 	enum { ONE_DIM = 5625, DIM = ONE_DIM * 2};
 	NonPawnPieceStandCombination() { };
 	static void setUp(const Weights &weights);
-	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> eval(const NumEffectState &state,
+				   const CArray<bool, 2> &can_check);
 	static CArray<int, 2> evalWithUpdate(
 	  const NumEffectState &state,
-	  Move moved, const CArray<int, 2> &last_value);
+	  Move moved, const CArray<int, 2> &last_value,
+	  const CArray<bool, 2> &could_check,
+	  const CArray<bool, 2> &can_check);
       private:
 	static int index(int rook, int bishop, int gold, int silver,
 		  int knight, int lance)
@@ -102,6 +108,7 @@ namespace osl
 	    5 * (knight + 5 * (silver + 5 * (gold + 5 * (3 * bishop + rook))));
 	}
 	static CArray<int, 5625> opening_table, ending_table;
+	static CArray<int, 5625> opening_check_table, ending_check_table;
       };
 
       class NonPawnPieceStandTurn
@@ -154,6 +161,21 @@ namespace osl
 	static CArray<int, 2> evalWithUpdate(
 	  const NumEffectState &state, Move moved,
 	  const CArray<int, 2> &last_value);
+      };
+
+      class CanCheckNonPawnPieceStandCombination
+      {
+      public:
+	enum { ONE_DIM = 5625, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
+	template <Player Defense>
+	static bool canCheck(const NumEffectState &state)
+	{
+	  const King8Info king = state.king8Info(Defense);
+	  return (king.dropCandidate() != 0 ||
+		  king.moveCandidate() != 0 ||
+		  KnightCheck::canCheck<Defense>(state));
+	}
       };
     }
   }

@@ -118,6 +118,8 @@ NonPawnPieceStand<Opening>::eval(int black_count, int white_count)
 
 osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::opening_table;
 osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::ending_table;
+osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::opening_check_table;
+osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::ending_check_table;
 
 void osl::eval::experimental::
 NonPawnPieceStandCombination::setUp(const Weights &weights)
@@ -129,9 +131,20 @@ NonPawnPieceStandCombination::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::
+CanCheckNonPawnPieceStandCombination::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    NonPawnPieceStandCombination::opening_check_table[i] = weights.value(i);
+    NonPawnPieceStandCombination::ending_check_table[i] =
+      weights.value(i + ONE_DIM);
+  }
+}
 
 osl::misc::CArray<int, 2> osl::eval::experimental::
-NonPawnPieceStandCombination::eval(const NumEffectState &state)
+NonPawnPieceStandCombination::eval(const NumEffectState &state,
+				   const CArray<bool, 2> &can_check)
 {
   const int black_index = index(state.countPiecesOnStand<ROOK>(BLACK),
 				state.countPiecesOnStand<BISHOP>(BLACK),
@@ -148,19 +161,33 @@ NonPawnPieceStandCombination::eval(const NumEffectState &state)
   CArray<int, 2> result;
   result[0] = opening_table[black_index] - opening_table[white_index];
   result[1] = ending_table[black_index] - ending_table[white_index];
+  if (can_check[PlayerTraits<WHITE>::index])
+  {
+    result[0] += opening_check_table[black_index];
+    result[1] += ending_check_table[black_index];
+  }
+  if (can_check[PlayerTraits<BLACK>::index])
+  {
+    result[0] -= opening_check_table[white_index];
+    result[1] -= ending_check_table[white_index];
+  }
   return result;
 }
 
 osl::misc::CArray<int, 2> osl::eval::experimental::
-NonPawnPieceStandCombination::evalWithUpdate(const NumEffectState &state,
-					     Move moved,
-					     const CArray<int, 2> &last_value)
+NonPawnPieceStandCombination::evalWithUpdate(
+  const NumEffectState &state,
+  Move moved,
+  const CArray<int, 2> &last_value,
+  const CArray<bool, 2> &could_check,
+  const CArray<bool, 2> &can_check)
 {
-  if (!moved.isDrop() && moved.capturePtype() == PTYPE_EMPTY)
+  if (!moved.isDrop() && moved.capturePtype() == PTYPE_EMPTY &&
+      could_check[0] == can_check[0] && could_check[1] == can_check[1])
   {
     return last_value;
   }
-  return eval(state);
+  return eval(state, can_check);
 }
 
 

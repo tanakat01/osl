@@ -537,7 +537,6 @@ namespace osl
       public:
 	enum { ONE_DIM = 1, DIM = 2};
 	static CArray<int, 2> eval(const NumEffectState &state);
-      private:
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
@@ -567,6 +566,7 @@ namespace osl
 	  }
 	  return false;
 	}
+      private:
 	static int opening, ending;
       };
       class KnightCheckOpening
