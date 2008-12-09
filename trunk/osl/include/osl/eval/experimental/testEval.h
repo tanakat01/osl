@@ -94,6 +94,7 @@ namespace osl
 	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
 	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
 	  knight_check, piece_stand_y, pawn_ptypeo;
+	CArray<bool, 2> can_check; // king is defense
 	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
