@@ -140,6 +140,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookPawnYX>(is);
   read_count += setUpOne<PawnPtypeOPtypeO>(is);
   read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
+  read_count += setUpOne<PromotedMinorPieces>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -327,6 +328,7 @@ TestEval::TestEval(const NumEffectState &state)
   pawn_advance_ending = PawnAdvanceEnding::eval(state);
   knight_check = KnightCheck::eval(state);
   pawn_ptypeo = PawnPtypeOPtypeO::eval(state);
+  promoted_minor_piece = PromotedMinorPieces::eval(state);
   invalidateCache();
 }
 
@@ -590,6 +592,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pawn_ptypeo = PawnPtypeOPtypeO::evalWithUpdate(new_state, last_move,
  						 pawns,
  						 pawn_ptypeo);
+  promoted_minor_piece =
+    PromotedMinorPieces::evalWithUpdate(new_state,
+					last_move,
+					promoted_minor_piece);
   invalidateCache();
 }
 

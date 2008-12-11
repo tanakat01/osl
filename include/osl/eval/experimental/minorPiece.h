@@ -611,6 +611,25 @@ namespace osl
 	static CArray<int, 1024> opening_table;
 	static CArray<int, 1024> ending_table;
       };
+
+      class PromotedMinorPieces
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved,
+	  const CArray<int, 2> &last_values);
+      private:
+	template <Player P>
+	static void evalOne(const NumEffectState &state,
+			    const PieceMask promoted,
+			    CArray<int, 2> &result);
+	static CArray<int, 9> opening_table;
+	static CArray<int, 9> ending_table;
+      };
     }
   }
 }
