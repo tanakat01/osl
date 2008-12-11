@@ -1212,6 +1212,133 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 }
 
 
+osl::misc::CArray<int, 9> osl::eval::experimental::PromotedMinorPieces::opening_table;
+osl::misc::CArray<int, 9> osl::eval::experimental::PromotedMinorPieces::ending_table;
+
+void osl::eval::experimental::
+PromotedMinorPieces::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+template <osl::Player P>
+void osl::eval::experimental::
+PromotedMinorPieces::evalOne(const NumEffectState &state,
+			     const PieceMask promoted,
+			     CArray<int, 2> &result)
+{
+  PieceMask attack = promoted & state.getOnBoardMask(P);
+  const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
+  int min_left = -10;
+  int min_right = 10;
+  while (attack.any())
+  {
+    const Piece p = state.getPieceOf(attack.takeOneBit());
+    const int x_diff = (P == BLACK ? p.position().x() - king.x() :
+			king.x() - p.position().x());
+    if (x_diff <= 0)
+    {
+      if (x_diff > min_left)
+      {
+	if (min_left != -10)
+	{
+	  if (P == BLACK)
+	  {
+	    result[0] += opening_table[-min_left];
+	    result[1] += ending_table[-min_left];
+	  }
+	  else
+	  {
+	    result[0] -= opening_table[-min_left];
+	    result[1] -= ending_table[-min_left];
+	  }
+	}
+	min_left = x_diff;
+      }
+      else
+      {
+	if (P == BLACK)
+	{
+	  result[0] += opening_table[-x_diff];
+	  result[1] += ending_table[-x_diff];
+	}
+	else
+	{
+	  result[0] -= opening_table[-x_diff];
+	  result[1] -= ending_table[-x_diff];
+	}
+      }
+    }
+    if (x_diff >= 0)
+    {
+      if (x_diff < min_right)
+      {
+	if (min_right != 10)
+	{
+	  if (P == BLACK)
+	  {
+	    result[0] += opening_table[min_right];
+	    result[1] += ending_table[min_right];
+	  }
+	  else
+	  {
+	    result[0] -= opening_table[min_right];
+	    result[1] -= ending_table[min_right];
+	  }
+	}
+	min_right = x_diff;
+      }
+      else if (x_diff != 0)
+      {
+	if (P == BLACK)
+	{
+	  result[0] += opening_table[x_diff];
+	  result[1] += ending_table[x_diff];
+	}
+	else
+	{
+	  result[0] -= opening_table[x_diff];
+	  result[1] -= ending_table[x_diff];
+	}
+      }
+    }
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PromotedMinorPieces::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  PieceMask promoted_pieces = state.promotedPieces();
+  promoted_pieces.clearBit<ROOK>();
+  promoted_pieces.clearBit<BISHOP>();
+  if (promoted_pieces.none())
+    return result;
+
+  evalOne<BLACK>(state, promoted_pieces, result);
+  evalOne<WHITE>(state, promoted_pieces, result);
+  return result;
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PromotedMinorPieces::evalWithUpdate(const NumEffectState &state,
+				    Move moved,
+				    const CArray<int, 2> &last_values)
+{
+  Ptype captured = moved.capturePtype();
+  if (!isPromoted(moved.ptype()) &&
+      moved.ptype() != KING &&
+      (captured == PTYPE_EMPTY || !isPromoted(captured)))
+    return last_values;
+
+  return eval(state);
+}
+
+
 namespace osl
 {
   namespace eval

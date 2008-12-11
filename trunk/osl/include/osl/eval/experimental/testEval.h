@@ -93,7 +93,7 @@ namespace osl
 	  white_defense_effect, white_defense_piece;
 	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
 	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
-	  knight_check, piece_stand_y, pawn_ptypeo;
+	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece;
 	CArray<bool, 2> can_check; // king is defense
 	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
@@ -137,6 +137,7 @@ namespace osl
 		  knight_check[0] +
 		  pawn_advance_opening +
 		  pawn_ptypeo[0] +
+		  promoted_minor_piece[0] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -160,6 +161,7 @@ namespace osl
 		  pawn_advance_ending +
 		  knight_check[1] +
 		  pawn_ptypeo[1] +
+		  promoted_minor_piece[1] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }
