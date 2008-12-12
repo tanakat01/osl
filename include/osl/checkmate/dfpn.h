@@ -42,6 +42,7 @@ namespace osl
       void store(const HashKey& key, const DfpnRecord& value);
       void clear();
       size_t totalSize() { return total_size; }
+      Player attack() const;
     private:
 #ifdef OSL_SMP
       static const int DIVSIZE=64;

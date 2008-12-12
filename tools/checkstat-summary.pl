@@ -26,8 +26,11 @@ sub parse ($) {
 	/^unique : take \d+ clocks, loop= (\d+)/
 	    || die "unknown syntax $_";
 	my $uniq = $1;
+	$_ = <FILE>;
+	/^real ([0-9.]+) sec./;
+	my $real = $1;
 	$problems->{$problem} = 1;
-	$result->{$problem} = [$cycles, $total, $uniq];
+	$result->{$problem} = [$cycles, $total, $uniq, $real];
     }
     close FILE;
     return $result;

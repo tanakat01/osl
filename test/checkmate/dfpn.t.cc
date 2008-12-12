@@ -147,12 +147,12 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisproof pdp
       =searcher.hasEscapeMove(state,state.getHash(),path,1500,lastMove);
-    CPPUNIT_ASSERT(pdp.isCheckmateFail());
     if (pdp != ProofDisproof::PawnCheckmate())
     {
       CPPUNIT_ASSERT_EQUAL(ProofDisproof::LoopDetection(),
 			   pdp);
     }
+    CPPUNIT_ASSERT(pdp.isCheckmateFail());
   }
   {
     SimpleState sstate=CsaString(
