@@ -665,6 +665,11 @@ namespace osl
       }
 
       void showEffect(std::ostream& os) const;
+
+      const PieceMask effectedMask(Player pl) const
+      {
+	return effects.effected_mask[pl];
+      }
     };
 
     template<Player P,class Action>
@@ -703,13 +708,15 @@ namespace osl
 		    PtypeO& oldPtypeO, PtypeO& new_ptypeo,
 		    CArray<PieceMask,2>& pin_backup,
 		    CArray<bool,2>& valid_pin_backup,
-		    PieceMask& promoted_backup);
+		    PieceMask& promoted_backup,
+		    CArray<PieceMask,2>& effected_mask_backup);
       static 
       void epilogue(state_t& s, Position from, Position to, Piece oldPiece, 
 		    int num, PtypeO oldPtypeO, PtypeO newPtypeO,
 		    const CArray<PieceMask,2>& pin_backup,
 		    const CArray<bool,2>& valid_pin_backup,
-		    const PieceMask& promoted_backup);
+		    const PieceMask& promoted_backup,
+		    const CArray<PieceMask,2>& effected_mask_backup);
     };
   
   
@@ -725,8 +732,9 @@ namespace osl
       CArray<PieceMask,2> pin_backup;
       CArray<bool,2> valid_pin_backup;
       PieceMask promoted_backup;
+      CArray<PieceMask,2> effected_mask_backup;
       prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
-	       pin_backup, valid_pin_backup, promoted_backup);
+	       pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
 
       if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
 	{
@@ -743,7 +751,7 @@ namespace osl
 	  s.changeTurn();
 	}
 
-      epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup, promoted_backup);
+      epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO, pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
     }
 
     template<Player P>
@@ -758,12 +766,14 @@ namespace osl
 		    Piece& oldPiece, int& num, PtypeO& ptypeO, 
 		    int& numIndex, mask_t& numMask,
 		    CArray<PieceMask,2>& pin_backup,
-		    CArray<bool,2>& valid_pin_backup);
+		    CArray<bool,2>& valid_pin_backup,
+		    CArray<PieceMask,2>& effected_mask_backup);
       static 
       void epilogue(state_t& s, Position to, Piece oldPiece, 
 		    int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 		    const CArray<PieceMask,2>& pin_backup,
-		    const CArray<bool,2>& valid_pin_backup);
+		    const CArray<bool,2>& valid_pin_backup,
+		    const CArray<PieceMask,2>& effected_mask_backup);
     };
   
     template<Player P>
@@ -778,7 +788,8 @@ namespace osl
       mask_t numMask;
       CArray<PieceMask,2> pin_backup;
       CArray<bool,2> valid_pin_backup;
-      prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup);
+      CArray<PieceMask,2> effected_mask_backup;
+      prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup,effected_mask_backup);
 
       if (ptype==PAWN)
 	{
@@ -794,7 +805,7 @@ namespace osl
 	  func(to);
 	  s.changeTurn();
 	}
-      epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup);
+      epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup,effected_mask_backup);
     }
 
     template<Player P>
@@ -812,7 +823,8 @@ namespace osl
 		    int& num1Index, mask_t& num1Mask,
 		    CArray<PieceMask,2>& pin_backup,
 		    CArray<bool,2>& valid_pin_backup,
-		    PieceMask& promoted_backup);
+		    PieceMask& promoted_backup,
+		    CArray<PieceMask,2>& effected_mask_backup);
       static
       void epilogue(state_t& s, Position from, Position to, Piece target, 
 		    Piece oldPiece, PtypeO oldPtypeO, PtypeO capturePtypeO, 
@@ -820,7 +832,8 @@ namespace osl
 		    int num1Index, mask_t num1Mask,
 		    const CArray<PieceMask,2>& pin_backup,
 		    const CArray<bool,2>& valid_pin_backup,
-		    const PieceMask& promoted_backup);    
+		    const PieceMask& promoted_backup,
+		    const CArray<PieceMask,2>& effected_mask_backup);
     };
   
     template<Player P>
@@ -836,9 +849,10 @@ namespace osl
       CArray<PieceMask,2> pin_backup;
       CArray<bool,2> valid_pin_backup;
       PieceMask promoted_backup;
+      CArray<PieceMask,2> effected_mask_backup;
       prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 	       capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-	       pin_backup, valid_pin_backup, promoted_backup);
+	       pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup);
 
       s.changeTurn();
       const Ptype capturePtype=target.ptype();
@@ -870,7 +884,7 @@ namespace osl
       s.changeTurn();
 
       epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
-	       num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup, promoted_backup);
+	       num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup);
     }
 
     class DoUndoMoveLockSimple<NumEffectState>;
@@ -949,10 +963,12 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
 	      PtypeO& oldPtypeO, PtypeO& new_ptypeo,
 	      CArray<PieceMask,2>& pin_backup,
 	      CArray<bool,2>& valid_pin_backup,
-	      PieceMask& promoted_backup)
+	      PieceMask& promoted_backup,
+	      CArray<PieceMask,2>& effected_mask_backup)
 {
   pin_backup = s.pin_cache;
   valid_pin_backup = s.valid_pin;
+  effected_mask_backup = s.effects.effected_mask;
 
   oldPiece=s.getPieceAt(from);
   Piece newPiece=oldPiece.promoteWithMask(promoteMask);
@@ -987,6 +1003,14 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
   promoted_backup = s.promoted;
   if (promoteMask)
     s.promoted.set(num);
+  if(s.hasEffectBy(BLACK,to))
+    s.effects.effected_mask[BLACK].set(num);
+  else
+    s.effects.effected_mask[BLACK].reset(num);
+  if(s.hasEffectBy(WHITE,to))
+    s.effects.effected_mask[WHITE].set(num);
+  else
+    s.effects.effected_mask[WHITE].reset(num);
 }
 
 template<osl::Player P>
@@ -995,7 +1019,8 @@ epilogue(state_t& s, Position from, Position to, Piece oldPiece,
 	      int num, PtypeO oldPtypeO, PtypeO newPtypeO,
 	      const CArray<PieceMask,2>& pin_backup,
 	      const CArray<bool,2>& valid_pin_backup,
-	      const PieceMask& promoted_backup)
+	      const PieceMask& promoted_backup,
+	      const CArray<PieceMask,2>& effected_mask_backup)
 {
   s.setPieceOf(num,oldPiece);
   s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,newPtypeO,to,num);
@@ -1009,6 +1034,7 @@ epilogue(state_t& s, Position from, Position to, Piece oldPiece,
   s.pin_cache = pin_backup;
   s.valid_pin = valid_pin_backup;
   s.promoted = promoted_backup;
+  s.effects.effected_mask = effected_mask_backup;
 }
 
 template<osl::Player P>
@@ -1017,10 +1043,12 @@ prologue(state_t& s, Position to, Ptype ptype,
 	      Piece& oldPiece, int& num, PtypeO& ptypeO, 
 	      int& numIndex, mask_t& numMask,
 	      CArray<PieceMask,2>& pin_backup,
-	      CArray<bool,2>& valid_pin_backup)
+	      CArray<bool,2>& valid_pin_backup,
+   	      CArray<PieceMask,2>& effected_mask_backup)
 {
   pin_backup = s.pin_cache;
   valid_pin_backup = s.valid_pin;
+  effected_mask_backup = s.effects.effected_mask;
 
 #if OSL_WORDSIZE == 64
   numIndex=0;
@@ -1052,6 +1080,14 @@ prologue(state_t& s, Position to, Ptype ptype,
   if (! Board_Table.getShortOffsetNotKnight(Offset32(kings[1], to)).zero())
     s.valid_pin[alt(P)] = false;
   s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
+  if(s.hasEffectBy(BLACK,to))
+    s.effects.effected_mask[BLACK].set(num);
+  else
+    s.effects.effected_mask[BLACK].reset(num);
+  if(s.hasEffectBy(WHITE,to))
+    s.effects.effected_mask[WHITE].set(num);
+  else
+    s.effects.effected_mask[WHITE].reset(num);
 }
 
 template<osl::Player P>
@@ -1059,7 +1095,8 @@ void osl::apply_move::ApplyDoUndoDropMove<P,osl::state::NumEffectState>::
 epilogue(state_t& s, Position to, Piece oldPiece, 
 	      int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 	      const CArray<PieceMask,2>& pin_backup,
-	      const CArray<bool,2>& valid_pin_backup)
+	      const CArray<bool,2>& valid_pin_backup,
+	      const CArray<PieceMask,2>& effected_mask_backup)
 {
   s.standMask(P).xorMask(numIndex,numMask);
   s.getOnBoardMask(P).xorMask(numIndex,numMask);
@@ -1071,6 +1108,7 @@ epilogue(state_t& s, Position to, Piece oldPiece,
   s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   s.pin_cache = pin_backup;
   s.valid_pin = valid_pin_backup;
+  s.effects.effected_mask = effected_mask_backup;
 }
 
 template<osl::Player P>
@@ -1082,10 +1120,12 @@ prologue(state_t& s, Position from, Position to, Piece target,
 	      int& num1Index, mask_t& num1Mask,
 	      CArray<PieceMask,2>& pin_backup,
 	      CArray<bool,2>& valid_pin_backup,
-	      PieceMask& promoted_backup)
+	      PieceMask& promoted_backup,
+   	      CArray<PieceMask,2>& effected_mask_backup)
 {
   pin_backup = s.pin_cache;
   valid_pin_backup = s.valid_pin;
+  effected_mask_backup = s.effects.effected_mask;
 
   num1=target.number();
   num1Index=PieceMask::numToIndex(num1);
@@ -1124,8 +1164,18 @@ prologue(state_t& s, Position from, Position to, Piece target,
   s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   promoted_backup = s.promoted;
   s.promoted.reset(num1);
+  s.effects.effected_mask[BLACK].reset(num1);
+  s.effects.effected_mask[WHITE].reset(num1);
   if (promoteMask)
     s.promoted.set(num0);
+  if(s.hasEffectBy(BLACK,to))
+    s.effects.effected_mask[BLACK].set(num0);
+  else
+    s.effects.effected_mask[BLACK].reset(num0);
+  if(s.hasEffectBy(WHITE,to))
+    s.effects.effected_mask[WHITE].set(num0);
+  else
+    s.effects.effected_mask[WHITE].reset(num0);
 }
 
 template<osl::Player P>
@@ -1136,7 +1186,8 @@ epilogue(state_t& s, Position from, Position to, Piece target,
 	      int num1Index, mask_t num1Mask,
 	      const CArray<PieceMask,2>& pin_backup,
 	      const CArray<bool,2>& valid_pin_backup,
-	      const PieceMask& promoted_backup)
+	      const PieceMask& promoted_backup,
+	      const CArray<PieceMask,2>& effected_mask_backup)
 {
   s.standMask(P).xorMask(num1Index,num1Mask);
   s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
@@ -1153,6 +1204,7 @@ epilogue(state_t& s, Position from, Position to, Piece target,
   s.pin_cache = pin_backup;
   s.valid_pin = valid_pin_backup;
   s.promoted = promoted_backup;
+  s.effects.effected_mask = effected_mask_backup;
 }
 
 #endif /* _NUM_EFFECT_STATE_H */
