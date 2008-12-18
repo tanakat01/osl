@@ -33,9 +33,6 @@ namespace osl
       template <Ptype PTYPE, bool has_dont_capture>
       static void capture(const NumEffectState&,
 			  MoveVector& moves, Piece dont_capture);
-      static void captureAll(const NumEffectState&, MoveVector& moves);
-      static void captureAll(const NumEffectState&,
-			     MoveVector& moves, Piece dont_capture);
       /**
        * P が敵の target を取る手を生成する．
        */
@@ -110,28 +107,6 @@ namespace osl
 				  MoveVector& moves);
       static void kingWalk(const NumEffectState& state, 
 			   MoveVector& moves);
-
-      struct CaptureGenerator
-      {
-	const NumEffectState *state;
-	MoveVector& out;
-	void operator()(Piece target_piece)
-	{
-	  QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
-	}
-      };
-      struct CaptureGeneratorWithCheck
-      {
-	const NumEffectState *state;
-	MoveVector& out;
-	Piece dont_capture;
-	void operator()(Piece target_piece)
-	{
-	  if (target_piece != dont_capture)
-	    QuiescenceGenerator<P>::capture(*state, target_piece.position(), out);
-	}
-      };
-
     private:
       static void attackMajorPieceSecondSelection(bool target_has_support,
 						  const MoveVector& src,
