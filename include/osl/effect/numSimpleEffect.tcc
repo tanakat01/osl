@@ -59,16 +59,16 @@ NumSimpleEffectTable::doEffectBy(const SimpleState& state,Position pos,int num)
     else
       setChangedPieces(NumBitmapEffect::makeEffect<P>(num));
   }
-  doEffectShort<P,T,UL,OP,UC>(pos,num);
-  doEffectShort<P,T,U,OP,UC>(pos,num);
-  doEffectShort<P,T,UR,OP,UC>(pos,num);
-  doEffectShort<P,T,L,OP,UC>(pos,num);
-  doEffectShort<P,T,R,OP,UC>(pos,num);
-  doEffectShort<P,T,DL,OP,UC>(pos,num);
-  doEffectShort<P,T,D,OP,UC>(pos,num);
-  doEffectShort<P,T,DR,OP,UC>(pos,num);
-  doEffectShort<P,T,UUL,OP,UC>(pos,num);
-  doEffectShort<P,T,UUR,OP,UC>(pos,num);
+  doEffectShort<P,T,UL,OP,UC>(state,pos,num);
+  doEffectShort<P,T,U,OP,UC>(state,pos,num);
+  doEffectShort<P,T,UR,OP,UC>(state,pos,num);
+  doEffectShort<P,T,L,OP,UC>(state,pos,num);
+  doEffectShort<P,T,R,OP,UC>(state,pos,num);
+  doEffectShort<P,T,DL,OP,UC>(state,pos,num);
+  doEffectShort<P,T,D,OP,UC>(state,pos,num);
+  doEffectShort<P,T,DR,OP,UC>(state,pos,num);
+  doEffectShort<P,T,UUL,OP,UC>(state,pos,num);
+  doEffectShort<P,T,UUR,OP,UC>(state,pos,num);
   doEffectLong<P,T,LONG_UL,OP,UC>(state,pos,num);
   doEffectLong<P,T,LONG_U,OP,UC>(state,pos,num);
   doEffectLong<P,T,LONG_UR,OP,UC>(state,pos,num);

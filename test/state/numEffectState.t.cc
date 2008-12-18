@@ -57,6 +57,7 @@ class EffectTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST(testChangedEffect);
   CPPUNIT_TEST(testSelectLong);
+  CPPUNIT_TEST(testEffected);
 
   CPPUNIT_TEST_SUITE_END();
 private:
@@ -93,6 +94,7 @@ public:
   void testEffectPtype();
   void testChangedEffect();
   void testSelectLong();
+  void testEffected(); 
 };
 
 
@@ -887,6 +889,104 @@ void EffectTest::testSelectLong()
   CPPUNIT_ASSERT(state.selectLong<LANCE>(Position(9,2)).any());
   CPPUNIT_ASSERT(state.selectLong<ROOK>(Position(9,2)).any());
   CPPUNIT_ASSERT(state.selectLong(Position(9,2), WHITE).countBit()==2);
+}
+
+static void testEffectedState(NumEffectState const& state,Move move)
+{
+  PieceMask b_mask=state.effectedMask(BLACK);
+  PieceMask w_mask=state.effectedMask(WHITE);
+  for(int num=0;num<40;num++){
+    Piece p=state.getPieceOf(num);
+    if(p.isOnBoard()){
+      Position pos=p.position();
+      if(b_mask.test(num)){
+	if(!state.hasEffectBy(BLACK,pos)){
+	  std::cerr << std::endl << state << std::endl;
+	  std::cerr << "b_mask=" << b_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
+	}
+	CPPUNIT_ASSERT(state.hasEffectBy(BLACK,pos));
+      }
+      else{
+	if(state.hasEffectBy(BLACK,pos)){
+	  std::cerr << std::endl << state << std::endl;
+	  std::cerr << "b_mask=" << b_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
+	}
+	CPPUNIT_ASSERT(!state.hasEffectBy(BLACK,pos));
+      }
+      if(w_mask.test(num)){
+	if(!state.hasEffectBy(WHITE,pos)){
+	  std::cerr << std::endl << state << std::endl;
+	  std::cerr << "w_mask=" << w_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
+	}
+	CPPUNIT_ASSERT(state.hasEffectBy(WHITE,pos));
+      }
+      else{
+	if(state.hasEffectBy(WHITE,pos)){
+	  std::cerr << std::endl << state << std::endl;
+	  std::cerr << "w_mask=" << w_mask << ",num=" << num << ",pos=" << pos << ",move=" << move << std::endl;
+	}
+	CPPUNIT_ASSERT(!state.hasEffectBy(WHITE,pos));
+      }
+    }
+  }
+}
+
+void EffectTest::testEffected()
+{
+  NumEffectState state=CsaString(
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2 *  *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  testEffectedState(state,Move::INVALID());
+  { // simple move
+    NumEffectState state1=state;
+    Move move(Position(8,3),Position(8,2),PROOK,PTYPE_EMPTY,false,BLACK);
+    ApplyMoveOfTurn::doMove(state1, move);
+    testEffectedState(state1,move);
+  }
+  { // drop move
+    NumEffectState state1=state;
+    Move move(Position(8,2),ROOK,BLACK);
+    ApplyMoveOfTurn::doMove(state1,move);
+    testEffectedState(state1,move);
+  }
+  { // capture move
+    NumEffectState state1=state;
+    Move move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK);
+    ApplyMoveOfTurn::doMove(state1, move);
+    testEffectedState(state1,move);
+  }
+  extern bool isShortTest;
+  std::ifstream ifs(OslConfig::testCsaFile("FILES"));
+  CPPUNIT_ASSERT(ifs);
+  int i=0;
+  int count=100;
+  if (isShortTest)
+    count=10;
+  std::string fileName;
+  while ((ifs >> fileName) && (++i<count)) {
+    if (fileName == "") 
+      break;
+    if (! isShortTest)
+      std::cerr << fileName << " ";
+    Record rec=CsaFile(OslConfig::testCsaFile(fileName)).getRecord();
+    NumEffectState state(rec.getInitialState());
+    const vector<osl::Move> moves=rec.getMoves();
+    for(size_t i=0;i<moves.size();i++){
+      ApplyMoveOfTurn::doMove(state,moves[i]);
+      testEffectedState(state,moves[i]);
+    }
+  }
 }
 // ;;; Local Variables:
 // ;;; mode:c++

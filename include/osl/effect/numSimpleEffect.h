@@ -36,6 +36,7 @@ namespace osl
       /** set of pieces whose effect changed by previous move */
       NumBitmapEffect changed_effect_pieces; 
     public:
+      CArray<PieceMask,2> effected_mask;
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
        * @param P(template) - ある位置にある駒の所有者
@@ -46,16 +47,27 @@ namespace osl
        * @param num - 駒番号
        */
       template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
-      void doEffectShort(Position pos,int num)
+      void doEffectShort(const SimpleState& state,Position pos,int num)
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<Dir>::mask)!=0)
 	  {
 	    const Position target = pos+DirectionPlayerTraits<Dir,P>::offset();
+	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	    if(UC){
 	      int posIndex=BoardMask::index(pos);
 	      changed_effects[P].set(posIndex+BoardMask::getIndexOffset<Dir,P>());
+	      Piece p;
+	      if((p=state.getPieceAt(target)).isPiece()){
+		if(OP==NumBitmapEffect::Add){
+		  effected_mask[P].set(p.number());
+		}
+		else{ // OP==Sub
+		  if((effects[target.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
+		    effected_mask[P].reset(p.number());
+		  }
+		}
+	      }
 	    }
-	    effects[target.index()].template opEqual<OP>(NumBitmapEffect::makeEffect<P>(num));
 	  }
       }
       /**
@@ -91,7 +103,22 @@ namespace osl
 		}
 		effects[pos.index()].template opEqual<OP>(effect);
 		// effect内にemptyを含むようにしたら短くなる
-		if (! state.getPieceAt(pos).isEmpty()) break;
+		Piece p;
+		if (! (p=state.getPieceAt(pos)).isEmpty()){
+		  if(UC){
+		    if(!p.isEdge()){
+		      if(OP==NumBitmapEffect::Add){
+			effected_mask[P].set(p.number());
+		      }
+		      else{ // OP==Sub
+			if((effects[pos.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
+			  effected_mask[P].reset(p.number());
+			}
+		      }
+		    }
+		  }
+		  break;
+		}
 	      }
 	  }
       }
@@ -166,6 +193,9 @@ namespace osl
       const NumBitmapEffect changedPieces() const {
 	return changed_effect_pieces;
       }
+      const PieceMask effectedMask(Player pl) const {
+	return effected_mask[playerToIndex(pl)];
+      }
       void setChangedPieces(NumBitmapEffect const& effect) {
 	changed_effect_pieces |= effect;
       }
@@ -211,12 +241,12 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
     int num=mask1.takeOneBit()+NumBitmapEffect::longToNumOffset;
     assert(32<=num && num<=39);
     Piece p1=state.getPieceOf(num);
-    //	Player pl1=p1.owner();
+    Player pl1=p1.owner();
     assert(p1.ptype()!=PPAWN);
     Position pos1=p1.position();
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     assert(! offset0.zero());
-    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(p1.owner(),num);
+    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
     int pos2Index;
     int offset81;
     Position pos2=pos+offset0;
@@ -228,7 +258,22 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
     }
     effects[pos2.index()].template opEqual<OP>(effect);
     for(;;){
-      if (! state.getPieceAt(pos2).isEmpty()) break;
+      Piece p;
+      if (! (p=state.getPieceAt(pos2)).isEmpty()){
+	if(UC){
+	  if(!p.isEdge()){
+	    if(OP==NumBitmapEffect::Add){
+	      effected_mask[pl1].set(p.number());
+	    }
+	    else{ // OP==Sub
+	      if((effects[pos2.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
+		effected_mask[pl1].reset(p.number());
+	      }
+	    }
+	  }
+	}
+	break;
+      }
       pos2+=offset0;
       if(UC){
 	pos2Index+=offset81;
