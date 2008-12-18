@@ -105,6 +105,34 @@ namespace osl
 	static void setUp(const Weights &weights) { KingPieceRelative::setUp(weights, attack_table, defense_table); }
       };
 
+      class KingPieceRelativeNoSupport
+      {
+      public:
+	enum { ONE_DIM = 4284, DIM = ONE_DIM * 2 };
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  const CArray<int, 2> &last_values);
+	static void setUp(const Weights &weights);
+      private:
+	static int index(const Player player, const Position king,
+			 const Ptype ptype, const Position pos)
+	{
+	  const int x = std::abs(pos.x() - king.x());
+	  const int y = (king.y() - pos.y()) *
+	    (player == osl::BLACK ? 1 : -1) + 8;
+	  return (ptype - osl::PTYPE_PIECE_MIN) * 17 * 9 + (x * 17 + y);
+	}
+	static int index(const Player player, const Position king,
+			 const Piece piece)
+	{
+	  return index(player, king, piece.ptype(), piece.position());
+	}
+	static CArray<int, ONE_DIM> opening_table, ending_table;
+      };
+
       class King25Effect
       {
       private:

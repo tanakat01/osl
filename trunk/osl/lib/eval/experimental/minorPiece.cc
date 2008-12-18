@@ -1339,6 +1339,344 @@ PromotedMinorPieces::evalWithUpdate(const NumEffectState &state,
 }
 
 
+osl::misc::CArray<int, 64> osl::eval::experimental::NonPawnAttacked::opening_table;
+osl::misc::CArray<int, 64> osl::eval::experimental::NonPawnAttacked::ending_table;
+
+void osl::eval::experimental::NonPawnAttacked::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 4> osl::eval::experimental::
+NonPawnAttacked::eval(const NumEffectState &state)
+{
+  CArray<int, 4> result = {{0, 0}};
+  PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
+  black_attacked.reset(state.getKingPiece<BLACK>().number());
+  black_attacked.clearBit<PAWN>();
+  PieceMask black_with_support = state.effectedMask(BLACK) & black_attacked;
+  PieceMask black_without_support = (~state.effectedMask(BLACK)) & black_attacked;
+  while (black_with_support.any())
+  {
+    const Piece piece = state.getPieceOf(black_with_support.takeOneBit());
+    const int index_black_turn = index(true, true, piece.ptype());
+    const int index_white_turn = index(false, true, piece.ptype());
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+  while (black_without_support.any())
+  {
+    const Piece piece = state.getPieceOf(black_without_support.takeOneBit());
+    const int index_black_turn = index(true, false, piece.ptype());
+    const int index_white_turn = index(false, false, piece.ptype());
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+
+  PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
+  white_attacked.reset(state.getKingPiece<WHITE>().number());
+  white_attacked.clearBit<PAWN>();
+  PieceMask white_with_support = state.effectedMask(WHITE) & white_attacked;
+  PieceMask white_without_support = (~state.effectedMask(WHITE)) & white_attacked;
+  while (white_with_support.any())
+  {
+    const Piece piece = state.getPieceOf(white_with_support.takeOneBit());
+    const int index_black_turn = index(false, true, piece.ptype());
+    const int index_white_turn = index(true, true, piece.ptype());
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+  }
+  while (white_without_support.any())
+  {
+    const Piece piece = state.getPieceOf(white_without_support.takeOneBit());
+    const int index_black_turn = index(false, false, piece.ptype());
+    const int index_white_turn = index(true, false, piece.ptype());
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+  }
+  return result;
+}
+
+osl::misc::CArray<int, 4> osl::eval::experimental::
+NonPawnAttacked::evalWithUpdate(
+  const NumEffectState &state,
+  Move moved,
+  const CArray<PieceMask, 2> &effected,
+  const CArray<int, 4> &last_value)
+{
+  CArray<PieceMask, 2> effected_mask = effected;
+  effected_mask[0].clearBit<PAWN>();
+  effected_mask[1].clearBit<PAWN>();
+  effected_mask[0].clearBit<KING>();
+  effected_mask[1].clearBit<KING>();
+  CArray<PieceMask, 2> new_mask = {{
+      state.effectedMask(BLACK),
+      state.effectedMask(WHITE)
+    }};
+  new_mask[0].clearBit<PAWN>();
+  new_mask[1].clearBit<PAWN>();
+  new_mask[0].clearBit<KING>();
+  new_mask[1].clearBit<KING>();
+  CArray<int, 4> result = last_value;
+  const Piece p = state.getPieceAt(moved.to());
+  if (!moved.isDrop())
+  {
+    if (effected_mask[alt(p.owner())].test(p.number()))
+    {
+      const bool has_support = effected_mask[p.owner()].test(p.number());
+      const int index_black_turn = index(BLACK == p.owner(),
+					 has_support, moved.oldPtype());
+      const int index_white_turn = index(WHITE == p.owner(),
+					 has_support, moved.oldPtype());
+      if (p.owner() == BLACK)
+      {
+	result[0] -= opening_table[index_black_turn];
+	result[1] -= opening_table[index_white_turn];
+	result[2] -= ending_table[index_black_turn];
+	result[3] -= ending_table[index_white_turn];
+      }
+      else
+      {
+	result[0] += opening_table[index_black_turn];
+	result[1] += opening_table[index_white_turn];
+	result[2] += ending_table[index_black_turn];
+	result[3] += ending_table[index_white_turn];
+      }
+    }
+  }
+  if (new_mask[alt(p.owner())].test(p.number()))
+  {
+    const bool has_support = new_mask[p.owner()].test(p.number());
+    const int index_black_turn = index(BLACK == p.owner(),
+				       has_support, p.ptype());
+    const int index_white_turn = index(WHITE == p.owner(),
+				       has_support, p.ptype());
+    if (p.owner() == BLACK)
+    {
+      result[0] += opening_table[index_black_turn];
+      result[1] += opening_table[index_white_turn];
+      result[2] += ending_table[index_black_turn];
+      result[3] += ending_table[index_white_turn];
+    }
+    else
+    {
+      result[0] -= opening_table[index_black_turn];
+      result[1] -= opening_table[index_white_turn];
+      result[2] -= ending_table[index_black_turn];
+      result[3] -= ending_table[index_white_turn];
+    }
+  }
+  const Ptype captured = moved.capturePtype();
+  if (captured != PTYPE_EMPTY && unpromote(captured) != PAWN)
+  {
+    PieceMask captured_mask =
+      effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
+      (~state.getOnBoardMask(WHITE));
+    
+    const bool has_support = effected_mask[alt(moved.player())].test(captured_mask.takeOneBit());
+    const int index_black_turn =
+      index(WHITE == moved.player(), has_support, captured);
+    const int index_white_turn =
+      index(BLACK == moved.player(), has_support, captured);
+    if (p.owner() == BLACK)
+    {
+      result[0] += opening_table[index_black_turn];
+      result[1] += opening_table[index_white_turn];
+      result[2] += ending_table[index_black_turn];
+      result[3] += ending_table[index_white_turn];
+    }
+    else
+    {
+      result[0] -= opening_table[index_black_turn];
+      result[1] -= opening_table[index_white_turn];
+      result[2] -= ending_table[index_black_turn];
+      result[3] -= ending_table[index_white_turn];
+    }
+  }
+
+  // old without, new with
+  PieceMask black_old = (~effected_mask[1]) & new_mask[1] & state.getOnBoardMask(BLACK);
+  black_old.reset(p.number());
+  while (black_old.any())
+  {
+    const Piece piece = state.getPieceOf(black_old.takeOneBit());
+    const bool has_support =
+      new_mask[PlayerTraits<BLACK>::index].test(piece.number());
+    const int index_black_turn =
+      index(true, has_support, piece.ptype());
+    const int index_white_turn =
+      index(false, has_support, piece.ptype());
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+  // old with, new without
+  PieceMask black_new = effected_mask[1] & (~new_mask[1]) & state.getOnBoardMask(BLACK);
+  black_new.reset(p.number());
+  while (black_new.any())
+  {
+    const Piece piece = state.getPieceOf(black_new.takeOneBit());
+    const bool has_support =
+      effected_mask[PlayerTraits<BLACK>::index].test(piece.number());
+    const int index_black_turn =
+      index(true, has_support, piece.ptype());
+    const int index_white_turn =
+      index(false, has_support, piece.ptype());
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+  }
+  // old with, new with, self with, self without
+  PieceMask black_self_old = effected_mask[1] & new_mask[1] &
+    effected_mask[0] & (~new_mask[0]) & state.getOnBoardMask(BLACK);
+  black_self_old.reset(p.number());
+  while (black_self_old.any())
+  {
+    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
+    const int index_black_turn =
+      index(true, false, piece.ptype());
+    const int index_white_turn =
+      index(false, false, piece.ptype());
+    const int index_black_turn_old =
+      index(true, true, piece.ptype());
+    const int index_white_turn_old =
+      index(false, true, piece.ptype());
+    result[0] -= opening_table[index_black_turn_old];
+    result[1] -= opening_table[index_white_turn_old];
+    result[2] -= ending_table[index_black_turn_old];
+    result[3] -= ending_table[index_white_turn_old];
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+  // old with, new with, self without, self with
+  PieceMask black_self_new = effected_mask[1] & new_mask[1] &
+    (~effected_mask[0]) & new_mask[0] & state.getOnBoardMask(BLACK);
+  black_self_new.reset(p.number());
+  while (black_self_new.any())
+  {
+    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
+    const int index_black_turn =
+      index(true, true, piece.ptype());
+    const int index_white_turn =
+      index(false, true, piece.ptype());
+    const int index_black_turn_old =
+      index(true, false, piece.ptype());
+    const int index_white_turn_old =
+      index(false, false, piece.ptype());
+    result[0] -= opening_table[index_black_turn_old];
+    result[1] -= opening_table[index_white_turn_old];
+    result[2] -= ending_table[index_black_turn_old];
+    result[3] -= ending_table[index_white_turn_old];
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+
+  // old without, new with
+  PieceMask white_old = (~effected_mask[0]) & new_mask[0] & state.getOnBoardMask(WHITE);
+  white_old.reset(p.number());
+  white_old.clearBit<KING>();
+  while (white_old.any())
+  {
+    const Piece piece = state.getPieceOf(white_old.takeOneBit());
+    const bool has_support =
+      new_mask[PlayerTraits<WHITE>::index].test(piece.number());
+    const int index_black_turn =
+      index(false, has_support, piece.ptype());
+    const int index_white_turn =
+      index(true, has_support, piece.ptype());
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+  }
+  // old with, new without
+  PieceMask white_new = effected_mask[0] & (~new_mask[0]) & state.getOnBoardMask(WHITE);
+  white_new.reset(p.number());
+  while (white_new.any())
+  {
+    const Piece piece = state.getPieceOf(white_new.takeOneBit());
+    const bool has_support =
+      effected_mask[PlayerTraits<WHITE>::index].test(piece.number());
+    const int index_black_turn =
+      index(false, has_support, piece.ptype());
+    const int index_white_turn =
+      index(true, has_support, piece.ptype());
+    result[0] += opening_table[index_black_turn];
+    result[1] += opening_table[index_white_turn];
+    result[2] += ending_table[index_black_turn];
+    result[3] += ending_table[index_white_turn];
+  }
+  // old with, new with, self with, self without
+  PieceMask white_self_old = effected_mask[0] & new_mask[0] &
+    effected_mask[1] & (~new_mask[1]) & state.getOnBoardMask(WHITE);
+  white_self_old.reset(p.number());
+  while (white_self_old.any())
+  {
+    const Piece piece = state.getPieceOf(white_self_old.takeOneBit());
+    const int index_black_turn =
+      index(false, false, piece.ptype());
+    const int index_white_turn =
+      index(true, false, piece.ptype());
+    const int index_black_turn_old =
+      index(false, true, piece.ptype());
+    const int index_white_turn_old =
+      index(true, true, piece.ptype());
+    result[0] += opening_table[index_black_turn_old];
+    result[1] += opening_table[index_white_turn_old];
+    result[2] += ending_table[index_black_turn_old];
+    result[3] += ending_table[index_white_turn_old];
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+  }
+  // old with, new with, self without, self with
+  PieceMask white_self_new = effected_mask[0] & new_mask[0] &
+    (~effected_mask[1]) & new_mask[1] & state.getOnBoardMask(WHITE);
+  white_self_new.reset(p.number());
+  while (white_self_new.any())
+  {
+    const Piece piece = state.getPieceOf(white_self_new.takeOneBit());
+    const int index_black_turn =
+      index(false, true, piece.ptype());
+    const int index_white_turn =
+      index(true, true, piece.ptype());
+    const int index_black_turn_old =
+      index(false, false, piece.ptype());
+    const int index_white_turn_old =
+      index(true, false, piece.ptype());
+    result[0] -= opening_table[index_black_turn];
+    result[1] -= opening_table[index_white_turn];
+    result[2] -= ending_table[index_black_turn];
+    result[3] -= ending_table[index_white_turn];
+    result[0] += opening_table[index_black_turn_old];
+    result[1] += opening_table[index_white_turn_old];
+    result[2] += ending_table[index_black_turn_old];
+    result[3] += ending_table[index_white_turn_old];
+  }
+
+  return result;
+}
+
+
 namespace osl
 {
   namespace eval
