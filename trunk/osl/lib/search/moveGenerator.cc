@@ -321,15 +321,18 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
 
 namespace osl
 {
-  template <Player P>
-  static void makeCapture(const NumEffectState& state, int first, int last,
-			  MoveVector& out)
+  template <Player P, Ptype PTYPE>
+  static void makeCapture(const NumEffectState& state, 
+				       MoveVector& out)
   {
     move_action::Store store(out);
-    for (int i = first; i < last; i++) {
-      const Piece p = state.getPieceOf(i);
-      if (p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
-	move_generator::Capture<P>::generate(state, p.position(), store);
+    mask_t pieces = state.getOnBoardMask(alt(P)).selectBit<PTYPE>() 
+      & state.effectedMask(P).getMask(PtypeFuns<PTYPE>::indexNum);
+    while (pieces.any())
+    {
+      const Piece p = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+      assert(p.isOnBoardByOwner<PlayerTraits<P>::opponent>());
+      move_generator::Capture<P>::generate(state, p.position(), store);
     }
   }
 }
@@ -378,11 +381,18 @@ MoveGenerator::generateCapture(const SearchState2& sstate)
 
   const NumEffectState& state = sstate.state();
   MoveVector src;
+#if 1
   // lance, bishop, rook
-  makeCapture<P>(state, PtypeTraits<LANCE>::indexMin, PtypeTraits<ROOK>::indexLimit,
-		 src);		
+  makeCapture<P,LANCE>(state, src);
+  makeCapture<P,BISHOP>(state, src);
+  makeCapture<P,ROOK>(state, src);
   // knight, silver, gold
-  makeCapture<P>(state, PtypeTraits<KNIGHT>::indexMin, PtypeTraits<GOLD>::indexLimit, src);
+  makeCapture<P,KNIGHT>(state, src);
+  makeCapture<P,SILVER>(state, src);
+  makeCapture<P,GOLD>(state, src);
+#else
+  makeCaptureOtherThanPawn<P>(state, src);
+#endif
   addCapture<P>(state, env, src);
 }
 
@@ -396,7 +406,7 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
     move_action::Store store(src);
     move_generator::Promote<P,move_action::Store>::
       generateMoves(state, store);
-    makeCapture<P>(state, PtypeTraits<PAWN>::indexMin, PtypeTraits<PAWN>::indexLimit, src);
+    makeCapture<P,PAWN>(state, src);
     addCapture<P>(state, env, src);
   }
 }

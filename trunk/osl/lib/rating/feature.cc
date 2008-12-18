@@ -100,8 +100,40 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
   if (last_to==move.to())
     return -1;		// TakeBack ¤Ï½ü¤¯
   bool result = false;
-  Test action(&result, state, move);
-  state.forEachEffectOfPiece(state.getPieceOnBoard(last_to), action);
+  const Piece last_piece = state.getPieceOnBoard(last_to);
+  // BoardMask state.changedEffects(alt(Turn))?
+  if (! Ptype_Table.hasLongMove(last_piece.ptype()))
+  {
+    Test action(&result, state, move);
+    state.forEachEffectOfPiece(last_piece, action);
+  }
+  else
+  {
+    const Player Turn = state.getTurn();
+    PieceMask pieces = state.getOnBoardMask(Turn) & state.effectedMask(alt(Turn));
+    mask_t m = pieces.getMask(0);
+    while (m.any()) {
+      const Piece p = state.getPieceOf(m.takeOneBit());
+      if (state.hasEffectByPiece(last_piece, p.position())
+	  && state.hasEffectFromTo(move.ptypeO(), move.to(), p.position())) {
+	result = true;
+	break;
+      }
+    }
+#if OSL_WORDSIZE == 32
+    if (! result) {
+      m = pieces.getMask(1);
+      while (m.any()) {
+	const Piece p = state.getPieceOf(m.takeOneBit()+32);
+	if (state.hasEffectByPiece(last_piece, p.position())
+	    && state.hasEffectFromTo(move.ptypeO(), move.to(), p.position())) {
+	  result = true;
+	  break;
+	}
+      }
+    }
+#endif
+  }
   if (! result)
     return -1;
   return (move.ptype() - PTYPE_PIECE_MIN) * (PTYPE_MAX+1 - PTYPE_PIECE_MIN)

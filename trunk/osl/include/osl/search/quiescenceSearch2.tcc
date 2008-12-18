@@ -239,14 +239,12 @@ generateAndExamineTakeBack2(MoveVector& moves,
 			    QuiescenceThreat& threat1,
 			    int beta1, int beta2, eval_t const& ev)
 {
-  const int first = PtypeTraits<PTYPE>::indexMin;
-  const int last  = PtypeTraits<PTYPE>::indexLimit;
-  for (int num=first; num<last; ++num)
+  mask_t pieces = state.state().effectedMask(P).selectBit<PTYPE>()
+    & state.state().getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
+  while (pieces.any())
   {
-    const Piece target = state.state().getPieceOf(num);
-    if (! target.isOnBoardByOwner<PlayerTraits<P>::opponent>()) 
-      continue;
-
+    const Piece target = state.state().getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
+    assert(target.isOnBoardByOwner<PlayerTraits<P>::opponent>());
     assert(moves.empty());
     QuiescenceGenerator<P>::capture(currentState(), target.position(), moves);
     SortCaptureMoves::sortByMovingPiece(moves);
