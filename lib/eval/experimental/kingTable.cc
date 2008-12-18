@@ -252,6 +252,225 @@ KingPieceRelative::evalWithUpdateMain(const NumEffectState &state,
 }
 
 
+osl::misc::CArray<int, osl::eval::experimental::KingPieceRelativeNoSupport::ONE_DIM> osl::eval::experimental::KingPieceRelativeNoSupport::opening_table;
+osl::misc::CArray<int, osl::eval::experimental::KingPieceRelativeNoSupport::ONE_DIM> osl::eval::experimental::KingPieceRelativeNoSupport::ending_table;
+
+void osl::eval::experimental::
+KingPieceRelativeNoSupport::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+KingPieceRelativeNoSupport::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  const CArray<Position, 2> kings = {{ 
+      state.getKingPosition(BLACK),
+      state.getKingPosition(WHITE),
+    }};
+  PieceMask black = (~state.effectedMask(BLACK)) & state.getOnBoardMask(BLACK);
+  black.reset(state.getKingPiece<BLACK>().number());
+  while (black.any())
+  {
+    const Piece piece = state.getPieceOf(black.takeOneBit());
+    const int index_attack = index(BLACK, kings[PlayerTraits<WHITE>::index],
+				   piece);
+    const int index_defense = index(BLACK, kings[PlayerTraits<BLACK>::index],
+				    piece) + ONE_DIM / 2;
+    const int opening = opening_table[index_attack] + opening_table[index_defense];
+    const int ending = ending_table[index_attack] + ending_table[index_defense];
+    result[0] += opening;
+    result[1] += ending;
+  }
+  PieceMask white = (~state.effectedMask(WHITE)) & state.getOnBoardMask(WHITE);
+  white.reset(state.getKingPiece<WHITE>().number());
+  while (white.any())
+  {
+    const Piece piece = state.getPieceOf(white.takeOneBit());
+    const int index_attack = index(WHITE, kings[PlayerTraits<BLACK>::index],
+				   piece);
+    const int index_defense = index(WHITE, kings[PlayerTraits<WHITE>::index],
+				    piece) + ONE_DIM / 2;
+    const int opening = opening_table[index_attack] + opening_table[index_defense];
+    const int ending = ending_table[index_attack] + ending_table[index_defense];
+    result[0] -= opening;
+    result[1] -= ending;
+  }
+  return result;
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+KingPieceRelativeNoSupport::evalWithUpdate(
+  const NumEffectState &state,
+  Move moved,
+  const CArray<PieceMask, 2> &effected_mask,
+  const CArray<int, 2> &last_values)
+{
+  if (moved.ptype() == KING)
+    return eval(state);
+
+  const CArray<PieceMask, 2> new_mask = {{
+      state.effectedMask(BLACK),
+      state.effectedMask(WHITE)
+    }};
+  const CArray<Position, 2> kings = {{ 
+      state.getKingPosition<BLACK>(),
+      state.getKingPosition<WHITE>(),
+    }};
+
+  CArray<int, 2> result = last_values;
+  const Piece p = state.getPieceAt(moved.to());
+  if (!moved.isDrop())
+  {
+    if (!effected_mask[p.owner()].test(p.number()))
+    {
+      const int index_attack =
+	index(p.owner(), kings[alt(p.owner())],
+	      moved.oldPtype(), moved.from());
+      const int index_defense =
+	index(p.owner(), kings[p.owner()], moved.oldPtype(),
+	      moved.from()) + ONE_DIM / 2;
+      if (p.owner() == BLACK)
+      {
+	result[0] -=
+	  (opening_table[index_attack] + opening_table[index_defense]);
+	result[1] -=
+	  (ending_table[index_attack] + ending_table[index_defense]);
+      }
+      else
+      {
+	result[0] +=
+	  (opening_table[index_attack] + opening_table[index_defense]);
+	result[1] +=
+	  (ending_table[index_attack] + ending_table[index_defense]);
+      }
+    }
+  }
+  const Ptype captured = moved.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    PieceMask captured_mask =
+      effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
+      (~state.getOnBoardMask(WHITE));
+    
+    if (!effected_mask[alt(moved.player())].test(captured_mask.takeOneBit()))
+    {
+      const int index_attack =
+	index(alt(p.owner()), kings[p.owner()],
+	      captured, moved.to());
+      const int index_defense =
+	index(alt(p.owner()), kings[alt(p.owner())], captured,
+	      moved.to()) + ONE_DIM / 2;
+      if (p.owner() == BLACK)
+      {
+	result[0] +=
+	  (opening_table[index_attack] + opening_table[index_defense]);
+	result[1] +=
+	  (ending_table[index_attack] + ending_table[index_defense]);
+      }
+      else
+      {
+	result[0] -=
+	  (opening_table[index_attack] + opening_table[index_defense]);
+	result[1] -=
+	  (ending_table[index_attack] + ending_table[index_defense]);
+      }
+    }
+  }
+  if (!new_mask[p.owner()].test(p.number()))
+  {
+    const int index_attack =
+      index(p.owner(), kings[alt(p.owner())],
+	    moved.ptype(), moved.to());
+    const int index_defense =
+      index(p.owner(), kings[p.owner()], moved.ptype(),
+	    moved.to()) + ONE_DIM / 2;
+    if (p.owner() == BLACK)
+    {
+      result[0] +=
+	(opening_table[index_attack] + opening_table[index_defense]);
+      result[1] +=
+	(ending_table[index_attack] + ending_table[index_defense]);
+    }
+    else
+    {
+      result[0] -=
+	(opening_table[index_attack] + opening_table[index_defense]);
+      result[1] -=
+	(ending_table[index_attack] + ending_table[index_defense]);
+    }
+  }
+  // old 0, new, 1
+  PieceMask black_old = (~effected_mask[0]) & new_mask[0] & state.getOnBoardMask(BLACK);
+  black_old.reset(p.number());
+  while (black_old.any())
+  {
+    const Piece piece = state.getPieceOf(black_old.takeOneBit());
+    const int index_attack =
+      index(BLACK, kings[PlayerTraits<WHITE>::index], piece);
+    const int index_defense =
+      index(BLACK, kings[PlayerTraits<BLACK>::index], piece) + ONE_DIM / 2;
+    result[0] -=
+      (opening_table[index_attack] + opening_table[index_defense]);
+    result[1] -=
+      (ending_table[index_attack] + ending_table[index_defense]);
+  }
+  // old 1, new 0
+  PieceMask black_new = effected_mask[0] & (~new_mask[0]) & state.getOnBoardMask(BLACK);
+  black_new.reset(p.number());
+  while (black_new.any())
+  {
+    const Piece piece = state.getPieceOf(black_new.takeOneBit());
+    const int index_attack =
+      index(BLACK, kings[PlayerTraits<WHITE>::index], piece);
+    const int index_defense =
+      index(BLACK, kings[PlayerTraits<BLACK>::index], piece) + ONE_DIM / 2;
+    result[0] +=
+      (opening_table[index_attack] + opening_table[index_defense]);
+    result[1] +=
+      (ending_table[index_attack] + ending_table[index_defense]);
+  }
+
+  // old 0, new, 1
+  PieceMask white_old = (~effected_mask[1]) & new_mask[1] & state.getOnBoardMask(WHITE);
+  white_old.reset(p.number());
+  while (white_old.any())
+  {
+    const Piece piece = state.getPieceOf(white_old.takeOneBit());
+    const int index_attack =
+      index(WHITE, kings[PlayerTraits<BLACK>::index], piece);
+    const int index_defense =
+      index(WHITE, kings[PlayerTraits<WHITE>::index], piece) + ONE_DIM / 2;
+    result[0] +=
+      (opening_table[index_attack] + opening_table[index_defense]);
+    result[1] +=
+      (ending_table[index_attack] + ending_table[index_defense]);
+  }
+  // old 1, new 0
+  PieceMask white_new = effected_mask[1] & (~new_mask[1]) & state.getOnBoardMask(WHITE);
+  white_new.reset(p.number());
+  while (white_new.any())
+  {
+    const Piece piece = state.getPieceOf(white_new.takeOneBit());
+    const int index_attack =
+      index(WHITE, kings[PlayerTraits<BLACK>::index], piece);
+    const int index_defense =
+      index(WHITE, kings[PlayerTraits<WHITE>::index], piece) + ONE_DIM / 2;
+    result[0] -=
+      (opening_table[index_attack] + opening_table[index_defense]);
+    result[1] -=
+      (ending_table[index_attack] + ending_table[index_defense]);
+  }
+
+  return result;
+}
+
+
 osl::misc::CArray<int, osl::eval::experimental::King25Effect::DIM>
 osl::eval::experimental::King25Effect::table;
 

@@ -141,6 +141,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnPtypeOPtypeO>(is);
   read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
   read_count += setUpOne<PromotedMinorPieces>(is);
+  read_count += setUpOne<KingPieceRelativeNoSupport>(is);
+  read_count += setUpOne<NonPawnAttacked>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -324,11 +326,19 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_turn = NonPawnPieceStandTurn::eval(state);
   rook_pawn = RookPawnY::eval(state, pawns);
   piece_stand_y = PieceStandY::eval(state);
+
   pawn_advance_opening = PawnAdvanceOpening::eval(state);
   pawn_advance_ending = PawnAdvanceEnding::eval(state);
   knight_check = KnightCheck::eval(state);
   pawn_ptypeo = PawnPtypeOPtypeO::eval(state);
+
   promoted_minor_piece = PromotedMinorPieces::eval(state);
+
+  effected_mask[PlayerTraits<BLACK>::index] = state.effectedMask(BLACK);
+  effected_mask[PlayerTraits<WHITE>::index] = state.effectedMask(WHITE);
+  nosupport = KingPieceRelativeNoSupport::eval(state);
+  non_pawn_attacked = NonPawnAttacked::eval(state);
+
   invalidateCache();
 }
 
@@ -592,10 +602,22 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pawn_ptypeo = PawnPtypeOPtypeO::evalWithUpdate(new_state, last_move,
  						 pawns,
  						 pawn_ptypeo);
+
   promoted_minor_piece =
     PromotedMinorPieces::evalWithUpdate(new_state,
 					last_move,
 					promoted_minor_piece);
+
+  nosupport = KingPieceRelativeNoSupport::evalWithUpdate(new_state, last_move,
+							 effected_mask,
+							 nosupport);
+  non_pawn_attacked = NonPawnAttacked::evalWithUpdate(new_state,
+						      last_move,
+						      effected_mask,
+						      non_pawn_attacked);
+  effected_mask[PlayerTraits<BLACK>::index] = new_state.effectedMask(BLACK);
+  effected_mask[PlayerTraits<WHITE>::index] = new_state.effectedMask(WHITE);
+
   invalidateCache();
 }
 

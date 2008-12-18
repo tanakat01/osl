@@ -93,11 +93,12 @@ namespace osl
 	  white_defense_effect, white_defense_piece;
 	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
 	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
-	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece;
+	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece, nosupport;
+	CArray<int, 4> piece_stand_turn, non_pawn_attacked;
 	CArray<bool, 2> can_check; // king is defense
-	CArray<int, 4> piece_stand_turn;
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
+	CArray<PieceMask, 2> effected_mask;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -138,6 +139,8 @@ namespace osl
 		  pawn_advance_opening +
 		  pawn_ptypeo[0] +
 		  promoted_minor_piece[0] +
+		  nosupport[0] +
+		  non_pawn_attacked[playerToIndex(turn)] +
 		  recalculated_opening_value);
 	}
 	int endgameValue() const 
@@ -162,6 +165,8 @@ namespace osl
 		  knight_check[1] +
 		  pawn_ptypeo[1] +
 		  promoted_minor_piece[1] +
+		  nosupport[1] +
+		  non_pawn_attacked[playerToIndex(turn) + 2] +
 		  recalculated_progress_value);
 	}
 	void invalidateCache() { cache=INVALID; }

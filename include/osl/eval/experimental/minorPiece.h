@@ -630,6 +630,29 @@ namespace osl
 	static CArray<int, 9> opening_table;
 	static CArray<int, 9> ending_table;
       };
+
+      class NonPawnAttacked
+      {
+      public:
+	enum { ONE_DIM = 64, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	// opening black turn, opening white turn,
+	// ending black turn, ending white turn
+	static CArray<int, 4> eval(const NumEffectState &state);
+	static CArray<int, 4> evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  const CArray<int, 4> &last_value);
+      private:
+	static int index(bool same_turn, bool has_support, Ptype ptype)
+	{
+	  return ptype + (same_turn ? 0 : PTYPE_SIZE) +
+	    (has_support ? 0 : PTYPE_SIZE * 2);
+	}
+	static CArray<int, 64> opening_table;
+	static CArray<int, 64> ending_table;
+      };
     }
   }
 }
