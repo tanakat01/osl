@@ -988,6 +988,7 @@ breakThreatmate(const NumEffectState& state,
 	continue;
       if (state.hasEffectBy(alt(P), p.position()))
 	continue;
+      move_generator::PieceOnBoard<P>::generate(state, p, store);
     }
     for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
     {
