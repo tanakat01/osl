@@ -2,13 +2,13 @@
 include makefile.conf
 ETAGS ?= etags
 
-all : lib/third_party/$(GTEST)/Makefile
+all : # lib/third_party/$(GTEST)/Makefile
 	$(MAKE) -C lib
 # ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
 # else
 #	$(MAKE) -C lib/third_party/$(TCMALLOC)
 # endif
-	$(MAKE) -C lib/third_party/$(GTEST)
+#	$(MAKE) -C lib/third_party/$(GTEST)
 	$(MAKE) -C test
 	$(MAKE) -C sample
 prof : 
@@ -34,5 +34,5 @@ tags:
 html:
 	cd doc; $(MAKE)
 
-lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
-	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
+#lib/third_party/$(GTEST)/Makefile: lib/third_party/$(GTEST)/configure
+#	cd lib/third_party/$(GTEST); env CXX=$(CXX) ./configure 
