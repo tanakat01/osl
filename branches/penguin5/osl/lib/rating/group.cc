@@ -49,11 +49,15 @@ bool osl::rating::Group::load(const std::string& directory, const range_t& range
 {  
   std::string filename = directory + "/" + group_name + ".txt";
   FILE *fp = fopen(filename.c_str(), "r");
-  if (! fp)
+  if (! fp){
+    fprintf(stderr,"Error in opening %s\n",filename.c_str());
     return false;
+  }
   for (int i=range.first; i<range.second; ++i) {
-    if (fscanf(fp, "%lf", &weights[i]) != 1)
+    if (fscanf(fp, "%lf", &weights[i]) != 1){
+      fprintf(stderr,"Error in reading %d th element %s\n",i,filename.c_str());
       return false;
+    }
   }
   fclose(fp);
   return true;

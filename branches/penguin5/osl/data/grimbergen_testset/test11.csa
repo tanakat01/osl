@@ -1,0 +1,26 @@
+'===   Shukan Shogi 779-6
+N+
+N-
+P1 *  *  *  *  *  *  *  * -KY
+P2 *  * +HI *  * -GI-KI *  * 
+P3-FU *  * -FU * -GI-KE+FU-OU
+P4 * -FU-FU * -FU-FU-FU *  * 
+P5 *  *  *  *  *  * +KI+KA-FU
+P6 * +FU * +UM+FU * +OU * +FU
+P7+FU *  *  *  * +KY+FU *  * 
+P8 *  *  *  * +KI+KE *  *  * 
+P9+KY *  *  *  * +GI * +KE+KY
+P+00KE
+P-00FU00FU00FU00FU
+P-00GI
+P-00KI
+P-00HI
++
++6657UM
+-3325KE
++3524KI
+-1312OU
++2413KI
+-1221OU
++2322TO
+%TORYO
