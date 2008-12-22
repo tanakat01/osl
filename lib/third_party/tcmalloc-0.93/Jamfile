@@ -3,6 +3,7 @@ lib libosltcmalloc-0.93
     : <include>.
       <include>$(TOP)/include
       <define>_THREAD_SAFE
+      <warnings-as-errors>off
     :
     : <include>.
     ;

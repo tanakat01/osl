@@ -76,7 +76,6 @@ rule my-rule ( properties * )
         }
     }
 
-
     # +++++ GCC on all platforms +++++
     if <toolset>gcc in $(properties) || <toolset>darwin in $(properties)
     {
@@ -85,9 +84,7 @@ rule my-rule ( properties * )
 
         if <optimization>speed in $(properties)
         {
-            result += <cxxflags>-fomit-frame-pointer ;
-            result += <cxxflags>"-Wno-unused-parameter -Wno-missing-field-initializers" ;
-            result += <cxxflags>"-Wwrite-strings -Wextra -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 " ;
+            result += <cxxflags>"-Wextra -Wno-deprecated -Wno-unused-parameter -Wno-missing-field-initializers -Wwrite-strings -Wstrict-aliasing=2 -Woverloaded-virtual -Wcast-align -Wwrite-strings -Wpointer-arith -fomit-frame-pointer -funroll-loops -funswitch-loops -fpeel-loops --param large-function-growth=48000 " ;
         }
 
         if <inlining>full in $(properties)
@@ -195,6 +192,7 @@ rule osl-sources ( name : sources * : requirements * )
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
           <conditional>@require-requirements
+          <variant>release:<warnings-as-errors>on
         :
         : <include>$(TOP)/include
           <include>$(BOOST_ROOT)
