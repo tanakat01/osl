@@ -2,7 +2,7 @@
 
 dir="${1:-../../../2chkifu}"
 
-for i in $dir/*.ki2
+for i in $dir/*.(ki2|KI2)
 do
   basename="$(basename $i)"
   echo $i

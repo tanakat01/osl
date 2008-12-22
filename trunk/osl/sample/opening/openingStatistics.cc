@@ -26,7 +26,6 @@
 #include <boost/shared_ptr.hpp>
 
 using namespace boost::lambda;
-using namespace osl::record::opening;
 
 osl::Player the_player = osl::BLACK;
 bool is_dump = false;
@@ -89,7 +88,7 @@ void doMain(const std::string& file_name)
                                   boost::shared_ptr<osl::record::Characters>(
                                             new osl::record::KIFCharacters())
                                   );
-  WeightedBook book(file_name.c_str());
+  osl::record::opening::WeightedBook book(file_name.c_str());
   bool states[book.getTotalState()];
   memset(states, 0, sizeof(bool) * book.getTotalState());
   boost::progress_display progress(book.getTotalState());
@@ -111,22 +110,22 @@ void doMain(const std::string& file_name)
     states[stateIndex] = true;
     ++progress;
 
-    const osl::state::SimpleState state = book.getBoard(stateIndex);
+    const osl::state::NumEffectState state(book.getBoard(stateIndex));
 
     // see if the state presents in the book
     if (state_to_compare && 
         state == *state_to_compare)
       ++state_count;
 
-    typedef std::vector<WMove> WMoveContainer;
+    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
     WMoveContainer moves = book.getMoves(stateIndex);
     if ( !moves.empty() &&
           ((the_player == osl::BLACK && depth % 2 == 1) ||
            (the_player == osl::WHITE && depth % 2 == 0)) )
     {
       std::sort(moves.begin(), moves.end(), 
-                bind(&osl::record::opening::WMove::getWeight, _1) >
-                bind(&osl::record::opening::WMove::getWeight, _2) );
+                bind(&osl::record::opening::WMove::getWeight, ::_1) >
+                bind(&osl::record::opening::WMove::getWeight, ::_2) );
       int min = 1;
       if (is_determinate) 
       {
@@ -175,7 +174,7 @@ void doMain(const std::string& file_name)
     }
 
     // recursively search the tree
-    for (std::vector<WMove>::const_iterator each = moves.begin();
+    for (std::vector<osl::record::opening::WMove>::const_iterator each = moves.begin();
          each != moves.end(); ++each)
     {
       const int nextIndex = each->getStateIndex();
