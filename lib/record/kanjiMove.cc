@@ -3,6 +3,7 @@
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/stl/copy_if.h"
+#include <boost/mem_fn.hpp>
 #include <boost/lambda/lambda.hpp>
 #include <boost/lambda/bind.hpp>
 #include <algorithm>
@@ -12,6 +13,212 @@ using namespace boost::lambda;
 
 const std::string osl::record::KanjiMove::BLACK_SIGN = "▲";
 const std::string osl::record::KanjiMove::WHITE_SIGN = "△";
+
+int moveFromX(const osl::Move& move)
+{
+  const osl::Position& p = move.from();
+  return p.x();
+}
+
+int moveFromY(const osl::Move& move)
+{
+  const osl::Position& p = move.from();
+  return p.y();
+}
+
+struct SortMoveFromX : 
+  public std::binary_function<osl::Move, osl::Move, bool>
+{
+  bool operator()(const osl::Move& a, const osl::Move& b) const
+  {
+    const osl::Position& a_p = a.from();
+    const osl::Position& b_p = b.from();
+    return a_p.x() < b_p.x();
+  }
+};
+
+struct SortMoveFromXDesc :
+  public std::binary_function<osl::Move, osl::Move, bool>
+{
+  bool operator()(const osl::Move& a, const osl::Move& b) const
+  {
+    const osl::Position& a_p = a.from();
+    const osl::Position& b_p = b.from();
+    return a_p.x() > b_p.x();
+  }
+};
+
+struct SortMoveFromY :
+  public std::binary_function<osl::Move, osl::Move, bool>
+{
+  bool operator()(const osl::Move& a, const osl::Move& b) const
+  {
+    const osl::Position& a_p = a.from();
+    const osl::Position& b_p = b.from();
+    return a_p.y() < b_p.y();
+  }
+};
+
+struct SortMoveFromYDesc :
+  public std::binary_function<osl::Move, osl::Move, bool>
+{
+  bool operator()(const osl::Move& a, const osl::Move& b) const
+  {
+    const osl::Position& a_p = a.from();
+    const osl::Position& b_p = b.from();
+    return a_p.y() > b_p.y();
+  }
+};
+
+struct RemoveMoveFromXOver :
+  public std::unary_function<osl::Move, bool>
+{
+  const int min_x;
+  RemoveMoveFromXOver(const int min_x)
+    : min_x(min_x)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.x() > min_x;
+  }
+};
+
+struct RemoveMoveFromXGTE :
+  public std::unary_function<osl::Move, bool>
+{
+  const int min_x;
+  RemoveMoveFromXGTE(const int min_x)
+    : min_x(min_x)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.x() >= min_x;
+  }
+};
+
+struct RemoveMoveFromYOver :
+  public std::unary_function<osl::Move, bool>
+{
+  const int min_y;
+  RemoveMoveFromYOver(const int min_y)
+    : min_y(min_y)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.y() > min_y;
+  }
+};
+
+struct RemoveMoveFromYGTE :
+  public std::unary_function<osl::Move, bool>
+{
+  const int min_y;
+  RemoveMoveFromYGTE(const int min_y)
+    : min_y(min_y)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.y() >= min_y;
+  }
+};
+
+struct RemoveMoveFromXUnder :
+  public std::unary_function<osl::Move, bool>
+{
+  const int max_x;
+  RemoveMoveFromXUnder(const int max_x)
+    : max_x(max_x)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.x() < max_x;
+  }
+};
+
+struct RemoveMoveFromXLTE :
+  public std::unary_function<osl::Move, bool>
+{
+  const int max_x;
+  RemoveMoveFromXLTE(const int max_x)
+    : max_x(max_x)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.x() <= max_x;
+  }
+};
+
+struct RemoveMoveFromYUnder :
+  public std::unary_function<osl::Move, bool>
+{
+  const int max_y;
+  RemoveMoveFromYUnder(const int max_y)
+    : max_y(max_y)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.y() < max_y;
+  }
+};
+
+struct RemoveMoveFromYLTE :
+  public std::unary_function<osl::Move, bool>
+{
+  const int max_y;
+  RemoveMoveFromYLTE(const int max_y)
+    : max_y(max_y)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.y() <= max_y;
+  }
+};
+
+struct RemoveMoveFromXEqual :
+  public std::unary_function<osl::Move, bool>
+{
+  const int x;
+  RemoveMoveFromXEqual(const int x)
+    : x(x)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.x() == x;
+  }
+};
+
+struct RemoveMoveFromYEqual :
+  public std::unary_function<osl::Move, bool>
+{
+  const int y;
+  RemoveMoveFromYEqual(const int y)
+    : y(y)
+  {}
+
+  bool operator()(const osl::Move& m) const
+  {
+    const osl::Position& p = m.from();
+    return p.y() == y;
+  }
+};
 
 osl::record::
 KanjiMove::KanjiMove()
@@ -48,7 +255,6 @@ KanjiMove::~KanjiMove()
 {
 }
 
-#if ! (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
 void osl::record::
 KanjiMove::selectCandidates(found_moves_t& found, 
                             std::string& str,
@@ -61,91 +267,61 @@ KanjiMove::selectCandidates(found_moves_t& found,
   if ( (str.substr(0,2) == "右" && player == osl::BLACK) ||
        (str.substr(0,2) == "左" && player == osl::WHITE) )
   {
-    found.sort(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) < 
-      bind(&osl::Position::x, bind(&osl::Move::from, _2)) );
+    found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
     const osl::Move min = found.front();
-    found.remove_if(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) > min.from().x()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromXOver(min.from().x()) ); // list really removes
   } 
   else if ( (str.substr(0,2) == "左" && player == osl::BLACK) || 
             (str.substr(0,2) == "右" && player == osl::WHITE) )
   {
-    found.sort(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) < 
-      bind(&osl::Position::x, bind(&osl::Move::from, _2)) );
+    found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
     const osl::Move max = found.back();
-    found.remove_if(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) < max.from().x()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromXUnder(max.from().x()) ); // list really removes
   }
   else if ( (str.substr(0,2) == "下" && player == osl::BLACK) || 
             (str.substr(0,2) == "上" && player == osl::WHITE) )
   {
-    found.sort(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) < 
-      bind(&osl::Position::y, bind(&osl::Move::from, _2)) );
+    found.sort( bind(moveFromY, _1) < bind(moveFromY, _2) );
     const osl::Move min = found.front();
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) > min.from().y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYOver(min.from().y()) ); // list really removes
   }
   else if ( (str.substr(0,2) == "上" && player == osl::BLACK) || 
             (str.substr(0,2) == "下" && player == osl::WHITE) )
   {
-    found.sort(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) > 
-      bind(&osl::Position::y, bind(&osl::Move::from, _2)) );
+    found.sort( bind(moveFromY, _1) > bind(moveFromY, _2) );
     const osl::Move max = found.front();
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) < max.from().y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYUnder(max.from().y()) ); // list really removes
   }
   else if (str.substr(0,2) == "寄")
   {
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) != to_pos.y()
-    ); // list really removes
+    found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y())) ); // list really removes
   }
   else if (str.substr(0,2) == "直" && player == osl::WHITE)
   {
-    found.remove_if(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) != to_pos.x() ||
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) + 1 != to_pos.y()
-    ); // list really removes
+    found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.x())) ); // or
+    found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y()-1)) ); // list really removes
   }
   else if (str.substr(0,2) == "直" && player == osl::BLACK)
 
   {
-    found.remove_if(
-      bind(&osl::Position::x, bind(&osl::Move::from, _1)) != to_pos.x() ||
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) - 1 != to_pos.y()
-    ); // list really removes
+    found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.x())) ); // or
+    found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y()+1)) ); // list really removes
   }
   else if (str.substr(0,2) == "引" && player == osl::BLACK)
   {
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) >= to_pos.y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYGTE(to_pos.y()) ); // list really removes
   }
   else if (str.substr(0,2) == "引" && player == osl::WHITE)
   {
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) <= to_pos.y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYLTE(to_pos.y()) ); // list really removes
   }   
   else if (str.substr(0,2) == "行" && player == osl::BLACK)
   {
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) <= to_pos.y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYLTE(to_pos.y()) ); // list really removes
   }
   else if (str.substr(0,2) == "行" && player == osl::WHITE)
   {
-    found.remove_if(
-      bind(&osl::Position::y, bind(&osl::Move::from, _1)) >= to_pos.y()
-    ); // list really removes
+    found.remove_if( RemoveMoveFromYGTE(to_pos.y()) ); // list really removes
   }
 
   str.erase(0,2);
@@ -219,12 +395,16 @@ KanjiMove::strToMove(const std::string& orig,
   osl::MoveVector moves;
   osl::LegalMoves::generate(state, moves);
   found_moves_t found;
-  std::back_insert_iterator<found_moves_t> bii(found);
-  osl::stl::copy_if(moves.begin(), moves.end(), bii,
-      bind(&osl::Move::oldPtype, _1) == ptype && 
-      bind(&osl::Move::to, _1) == to_pos &&
-      bind(&osl::Move::isPromote, _1) == is_promote
-  );
+  for (osl::MoveVector::const_iterator each = moves.begin();
+       each != moves.end(); ++each)
+  {
+    if (each->oldPtype()  == ptype  &&
+        each->to()        == to_pos &&
+        each->isPromote() == is_promote)
+    {
+      found.push_back(*each);
+    }
+  }
   if (verbose)
   {
     std::cerr << "\n" << orig << "\n" << state;
@@ -248,7 +428,7 @@ KanjiMove::strToMove(const std::string& orig,
   {
     found_moves_t::iterator it = 
       std::find_if(found.begin(), found.end(),
-        bind(&osl::Move::isDrop, _1) == true
+        bind(boost::mem_fn(&osl::Move::isDrop), _1)
       );
     str.erase(0,2);
     assert(str.empty());
@@ -258,7 +438,7 @@ KanjiMove::strToMove(const std::string& orig,
   else
   {
     found.remove_if(
-      bind(&osl::Move::isDrop, _1) == true
+      bind(boost::mem_fn(&osl::Move::isDrop), _1)
     ); // list really removes
     if (found.size() == 1)
       return found.front();
@@ -271,4 +451,3 @@ KanjiMove::strToMove(const std::string& orig,
   assert(found.size() == 1);
   return found.front();
 }
-#endif
