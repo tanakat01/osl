@@ -5,8 +5,6 @@
 
 #include "osl/apply_move/applyMove.h"
 
-#if ! (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
-
 class KanjiMoveTest : public CppUnit::TestFixture {
   CPPUNIT_TEST_SUITE(KanjiMoveTest);
   CPPUNIT_TEST(testMove);
@@ -63,10 +61,7 @@ void KanjiMoveTest::testMove()
   ApplyMoveOfTurn::doMove(state, last_move);
 }
 
-#endif
-
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
 // ;;; End:
-
