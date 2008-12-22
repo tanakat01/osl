@@ -1,9 +1,0 @@
-lib libosltcmalloc-0.93
-    : [ glob *.cc base/*.cc google/*.cc ]
-    : <include>.
-      <include>$(TOP)/include
-      <define>_THREAD_SAFE
-      <warnings-as-errors>off
-    :
-    : <include>.
-    ;
