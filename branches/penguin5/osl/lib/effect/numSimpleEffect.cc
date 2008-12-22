@@ -1,0 +1,51 @@
+/* numSimpleEffect.cc
+ */
+#include "osl/effect/numSimpleEffect.h"
+
+void osl::effect::
+NumSimpleEffectTable::init(const SimpleState& state)
+{
+  std::fill(effects.begin(), effects.end(),NumBitmapEffect());
+  for(int num=0;num<40;num++){
+    if (state.isOnBoard(num)){
+      Piece p=state.getPieceOf(num);
+      doEffect<NumBitmapEffect::Add,false>(state,p);
+    }
+  }
+}
+
+bool osl::effect::operator==(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2)
+{
+  for(int y=1;y<=9;y++)
+    for(int x=9;x>0;x--){
+      Position pos(x,y);
+      if (!(et1.getEffect(pos)==et2.getEffect(pos))) return false;
+    }
+  return true;
+}
+
+std::ostream& osl::effect::operator<<(std::ostream& os,const NumSimpleEffectTable& effectTable)
+{
+  os << "Effect" << std::endl;
+  for(int y=1;y<=9;y++){
+    for(int x=9;x>0;x--){
+      Position pos(x,y);
+      os << effectTable.getEffect(pos) << " ";
+    }
+    os << std::endl;
+  }
+  os << "Effect" << std::endl;
+  for(int y=1;y<=9;y++){
+    for(int x=9;x>0;x--){
+      Position pos(x,y);
+      os << effectTable.getEffect(pos) << " ";
+    }
+    os << std::endl;
+  }
+  return os;
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

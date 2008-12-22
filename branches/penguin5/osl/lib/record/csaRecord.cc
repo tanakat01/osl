@@ -1,0 +1,235 @@
+#include "osl/record/csaRecord.h"
+#include "osl/record/csaIOError.h"
+#include "osl/state/simpleState.h"
+#include "osl/apply_move/applyMove.h"
+#include <iostream>
+#include <fstream>
+#include <stdexcept>
+#include <cassert>
+#include <string>
+#include <sstream>
+
+/* ------------------------------------------------------------------------- */
+
+namespace osl
+{
+  namespace record
+  {
+    namespace
+    {
+      const SearchInfo makeInfo(const SimpleState& initial,
+				const std::string& line,
+				Move last_move)
+      {
+	std::istringstream is(line);
+	SearchInfo info;
+	is >> info.value;
+
+	SimpleState state(initial);
+	std::string s;
+	while (is >> s)
+	{
+	  if (s == csa::show(last_move)) // effective only if s is the first move in a comment
+	    continue;
+	  last_move = Move::INVALID();
+	  try
+	  {
+	    const Move move = (s == "%PASS" 
+			       ? Move::PASS(state.getTurn())
+			       : csa::strToMove(s, state));
+	    if (move.isPass() || state.isValidMove(move))
+	    {
+	      info.moves.push_back(move);
+	      ApplyMoveOfTurn::doMove(state, move);
+	    }
+	    continue;
+	  }
+	  catch(CsaIOError& e)
+	  {
+	    // fall through
+	  }
+	  std::cerr << "drop illegal move in comment " << s << std::endl;
+	  break;
+	}
+	return info;
+      }
+      void csaParseLine(boost::shared_ptr<RecordVisitor> rv,const std::string& s)
+      {
+	Record *rec=rv->getRecord();
+	SimpleState* state=rv->getState();
+	//  std::cerr << s << std::endl;
+	if (s.length()==0) 
+	  return;
+	switch(s.at(0)){
+ 	case '\'': /* コメント行 */
+	  if (s.substr(1,2) == "* ")
+	    rv->getLastMove()->setComment(s.substr(3));
+	  else if (s.substr(1,2) == "**") 
+	  {
+	    MoveRecord *mr = rv->getLastMove();
+	    rv->getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
+	  }
+	  return;
+	case '$': /* コメント行 */
+	  return;
+	case 'V': /* バージョン番号 */
+	  rec->setVersion(s.substr(1));
+	  return;
+	case 'N': /* 対局者名 */
+	  switch(s.at(1)){
+	  case '+':
+	  case '-':
+	    rec->setPlayer(csa::charToPlayer(s.at(1)),s.substr(2));
+	    break;
+	  default:
+	    std::cerr << "Illegal csa line " << s << std::endl;
+	    throw CsaIOError("illegal csa line "+s);
+	  }
+	  break;
+	case 'P': /* 開始盤面 */
+	  switch(s.at(1)){
+	  case 'I': /* 平手初期配置 */
+	    state->init(HIRATE);
+	    break;
+	  case '+': /* 先手の駒 */
+	  case '-':{ /* 後手の駒 */
+	    Player pl=csa::charToPlayer(s.at(1));
+	    for(unsigned int i=2;i<=s.length()-4;i+=4){
+	      Position pos=csa::strToPos(s.substr(i,2));
+	      if(s.substr(i+2,2) == "AL"){
+		state->setPieceAll(pl);
+	      }
+	      else{
+		Ptype ptype=csa::strToPtype(s.substr(i+2,2));
+		state->setPiece(pl,pos,ptype);
+	      }
+	    }
+	    break;
+	  }
+	  default:
+	    if(isdigit(s.at(1))){
+	      int y=s.at(1)-'0';
+	      for(unsigned int x=9,i=2;i<s.length();i+=3,x--){
+		if(s.at(i)==' ') continue;
+		Player pl=csa::charToPlayer(s.at(i));
+		Position pos(x,y);
+		Ptype ptype=csa::strToPtype(s.substr(i+1,2));
+		state->setPiece(pl,pos,ptype);
+	      }
+	    }
+	  }
+	  break;
+	case '+':
+	case '-':{
+	  Player pl=csa::charToPlayer(s.at(0));
+	  if(s.length()==1){
+	    state->setTurn(pl);
+	    rec->setInitialState(*state);
+	  }
+	  else{ // actual moves
+	    const Move m = csa::strToMove(s,*state);
+	    if (! state->isValidMove(m))
+	    {
+	      std::cerr << "Illegal move " << m << std::endl;
+	      throw CsaIOError("illegal move "+s);
+	    }
+	    rv->addMoveAndAdvance(m);
+	    return;
+	  }
+	  break;
+	}
+	case 'T':
+	  (rv->getLastMove())->setTime(atoi(s.c_str()+1));
+	  return;
+	case '%':
+	  return;
+	default:
+	  throw CsaIOError("unknown character in csaParseLine "+s);
+	}
+      }
+    } // anonymous namespace
+  } // namespace record
+} // namespace osl
+
+osl::record::csa::
+InputStream::InputStream(std::istream& is) 
+  : is(is), 
+    rv(boost::shared_ptr<record::RecordVisitor>(new record::RecordVisitor()))
+{
+  if (! is)
+  {
+    std::cerr << "InputStream::InputStream cannot read \n";
+    abort();
+  }
+}
+  
+osl::record::csa::
+InputStream::InputStream(std::istream& is, boost::shared_ptr<record::RecordVisitor> rv) 
+  : is(is), rv(rv)
+{
+  if (! is)
+  {
+    std::cerr << "InputStream::InputStream cannot read \n";
+    abort();
+  }
+}
+  
+osl::record::csa::
+InputStream::~InputStream(){}
+  
+void osl::record::csa::
+InputStream::load(Record* rec)
+{
+  //  rec->init();
+  state.init();
+  rv->setState(&state);
+  rv->setRecord(rec);
+  std::string line;
+  while (std::getline(is, line)) 
+  {
+    // quick hack for \r
+    if ((! line.empty())
+	&& (line[line.size()-1] == 13))
+      line.erase(line.size()-1);
+    csaParseLine(rv, line);
+  }
+  state.initPawnMask();
+  assert(state.isConsistent());
+}
+
+osl::record::csa::
+CsaFile::CsaFile(const std::string& fileName)
+{
+  std::ifstream ifs(fileName.c_str());
+  if (! ifs)
+  {
+    const std::string msg = "CsaFile::CsaFile file cannot read ";
+    std::cerr << msg << fileName << "\n";
+    throw CsaIOError(msg + fileName);
+  }
+  InputStream irs(ifs);
+  irs.load(&rec);
+}
+
+osl::record::csa::
+CsaFile::~CsaFile()
+{
+}
+
+const osl::record::Record& osl::record::csa::
+CsaFile::getRecord() const
+{
+  return rec;
+}
+
+const osl::NumEffectState osl::record::csa::
+CsaFile::getInitialState() const
+{
+  return NumEffectState(rec.getInitialState());
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
