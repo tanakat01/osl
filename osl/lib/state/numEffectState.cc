@@ -1,0 +1,344 @@
+/* numEffectState.cc
+ */
+#include "osl/state/numEffectState.h"
+#include "osl/state/numEffectState.tcc"
+#include "osl/effect/numSimpleEffect.tcc"
+#include "osl/apply_move/doUndoMoveLock.tcc"
+#include <iostream>
+
+bool osl::state::operator==(const NumEffectState& st1,
+			    const NumEffectState& st2)
+{
+  assert(st1.isConsistent(false));
+  assert(st2.isConsistent(false));
+  if (!(st1.effects == st2.effects)) 
+    return false;
+  if (!(st1.onBoardMask == st2.onBoardMask)) 
+    return false;
+  return (static_cast<const SimpleState&>(st1)
+	  == static_cast<const SimpleState&>(st2));
+}
+
+osl::state::
+NumEffectState::NumEffectState(const SimpleState& st) 
+  : SimpleState(st),effects(st)
+{
+  onBoardMask[0].resetAll();
+  onBoardMask[1].resetAll();
+  promoted.resetAll();
+  effects.effected_mask[0].resetAll();
+  effects.effected_mask[1].resetAll();
+  for(int num=0;num<40;num++){
+    Piece p=getPieceOf(num);
+    if (p.isOnBoard()){
+      getOnBoardMask(p.owner()).set(num);
+      if (p.isPromoted())
+	promoted.set(num);
+      for(int i=0;i<2;i++){
+	Player pl=indexToPlayer(i);
+	if(hasEffectBy(pl,p.position()))
+	  effects.effected_mask[i].set(num);
+      }
+    }
+  }
+  valid_pin[BLACK] = valid_pin[WHITE] = false;
+  valid_king8info[BLACK] = valid_king8info[WHITE] = false;
+}
+osl::state::
+NumEffectState::~NumEffectState() 
+{
+}
+
+void osl::state::
+NumEffectState::makePin(Player king) const
+{
+  pin_cache[king] = effect_util::Pin::make(*this, king);
+  valid_pin[king] = true;
+}
+const osl::checkmate::King8Info osl::state::
+NumEffectState::king8Info(Player king) const
+{
+  if (! valid_king8info[king]) {
+    king8info_cache[king] = King8Info::make(alt(king), *this).value;
+    valid_king8info[king] = true;
+  }
+  return King8Info(king8info_cache[king]);
+}
+void osl::state::NumEffectState::
+doSimpleMove(Position from, Position to, int promoteMask)
+{
+  Piece oldPiece;
+  int num;
+  PtypeO oldPtypeO, newPtypeO;
+  CArray<PieceMask,2> pin_backup;
+  CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
+  CArray<PieceMask,2> effected_mask_backup;
+  if (getTurn()==BLACK){
+    apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState >
+      ::prologue(*this, from, to, promoteMask, 
+		 oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+  }
+  else{
+    apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState >
+      ::prologue(*this, from, to, promoteMask, 
+		 oldPiece, num, oldPtypeO, newPtypeO, 
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+  }
+  if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
+    clearPawn(getTurn(),from);
+}
+void osl::state::NumEffectState::
+doCaptureMove(Position from, Position to, Piece target, int promoteMask)
+{
+  Piece oldPiece;
+  PtypeO oldPtypeO, capturePtypeO, newPtypeO;
+  int num0, num1, num1Index;
+  mask_t num1Mask;
+  CArray<PieceMask,2> pin_backup;
+  CArray<bool,2> valid_pin_backup;
+  PieceMask promoted_backup;
+  CArray<PieceMask,2> effected_mask_backup;
+  if(getTurn()==BLACK){
+    apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState >
+      ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+  }
+  else{
+    apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState >
+      ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
+		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+  }
+  const Ptype capturePtype=target.ptype();
+  if (capturePtype==PAWN)
+    clearPawn(alt(getTurn()),to);
+  if (promoteMask!=0 && num0<PtypeTraits<PAWN>::indexLimit)
+    clearPawn(getTurn(),from);
+}
+
+void osl::state::NumEffectState::
+doDropMove(Position to,Ptype ptype)
+{
+  Piece oldPiece;
+  PtypeO ptypeO;
+  int num, numIndex;
+  mask_t numMask;
+  CArray<PieceMask,2> pin_backup;
+  CArray<bool,2> valid_pin_backup;
+  CArray<PieceMask,2> effected_mask_backup;
+  if(getTurn()==BLACK){
+    apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState >
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+  }
+  else{
+    apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState >
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+  }
+  if (ptype==PAWN)
+    setPawn(getTurn(),to);
+}
+
+bool osl::state::NumEffectState::isConsistent(bool showError) const
+{
+  if (!SimpleState::isConsistent(showError)) 
+  {
+    if (showError)
+      std::cerr << "error before effect\n";
+    return false;
+  }
+  effect::NumSimpleEffectTable effects1(*this);
+  if (!(effects1==effects))
+  {
+    if (showError)
+    {
+      std::cerr << "Effect error 1" << std::endl;
+      std::cerr << *this;
+      for(int y=1;y<=9;y++)
+	for(int x=9;x>0;x--)
+	{
+	  Position pos(x,y);
+	  if (!(effects1.getEffect(pos)==effects.getEffect(pos)))
+	  {
+	    std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
+	  }
+	}
+    }
+    return false;
+  }
+  for (int z=0; z<2; ++z) {
+    const Player p = indexToPlayer(z);
+    const PieceMask pin2 = effect_util::Pin::make(*this, p);
+    if (pin(p) != pin2) {
+      if (showError)
+	std::cerr << "pin for " << p << " differs " << pin(p) << " " << pin2 << "\n";
+      return false;
+    }
+    King8Info king8info2 = King8Info::make(alt(p), *this);
+    if (king8Info(p).value != king8info2.value) {
+      if (showError)
+	std::cerr << "king8info for " << p << " differs " << king8Info(p) << " " << king8info2 << "\n";
+      return false;
+    }      
+  }
+  for (int i=0; i<Piece::SIZE; ++i) {
+    const Piece p = getPieceOf(i);
+    if (p.isOnBoard()) {
+      if (promoted.test(i) != p.isPromoted()) {
+	if (showError)
+	  std::cerr << "promoted differs " << p << " " << promoted << " " << promoted.test(i) << "\n";
+	return false;
+      }
+    }
+  }
+  return true;
+}
+
+template <bool show_error>
+bool
+#ifdef __GNUC__
+__attribute__ ((used))
+#endif
+osl::state::NumEffectState::isAlmostValidMove(Move move) const{
+  assert(move.isValid());
+  assert(move.isNormal());
+  assert(this->getTurn() == move.player());
+  assert(isValidMoveByRule(move, true));
+
+  const Position from=move.from();
+  const Position to=move.to();
+  const Piece toPiece=this->getPieceAt(to);
+  const Ptype ptype=move.ptype();
+  const Player turn = move.player();
+    
+  if (from.isPieceStand()){ // 打つ手
+    // ターゲットが空白か
+    if (! toPiece.isEmpty()) {
+      if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
+      return false;
+    }
+    // そもそもその駒を持っているか?
+    if (! this->hasPieceOnStand(turn,ptype)) {
+      if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
+      return false;
+    }
+    // 二歩のチェック
+    if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
+      if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
+      return false;
+    }
+  }
+  else{
+    const Piece from_piece = this->getPieceAt(from);
+    // fromにあるのがその駒か
+    if (from_piece.isEmpty() || (from_piece.owner() != turn)){
+      if (show_error) 
+	std::cerr << " No such piece0 : " << move << std::endl;
+      return false;
+    }
+    // promoteしている時にpromote可能か
+    if (move.isPromote()){
+      // fromにあるのがその駒か
+      if (from_piece.ptype() != unpromote(move.ptype()))
+	{
+	  if (show_error) 
+	    std::cerr << " No such piece1  : " << move << std::endl;
+	  return false;
+	}
+      if (from_piece.isPromotedNotKingGold()){
+	if (show_error) 
+	  std::cerr << " can't promote promoted piece : " << move << std::endl;
+	return false;
+      }
+    }
+    else{
+      // fromにあるのがその駒か
+      if (from_piece.ptype() != move.ptype()){
+	if (show_error) 
+	  std::cerr << " No such piece2  : " << move << std::endl;
+	return false;
+      }
+    }
+    // toにあるのが，相手の駒か空白か?
+    if (!toPiece.isEmpty() && toPiece.owner()==turn) {
+      if (show_error) std::cerr << " No move on  : " << move << std::endl;
+      return false;
+    }
+    if(!hasEffectByPiece(from_piece,to)){
+      if (show_error) {
+	std::cerr << " No such move2 : " << move << std::endl;
+      }
+      return false;
+    }
+    // capturePtypeが一致しているか?
+    if (toPiece.ptype()!=move.capturePtype()) {
+      if (show_error) std::cerr << " Not such capture : " << move 
+				<< std::endl << *this;
+      return false;
+    }
+  }
+
+  assert(isValidMoveByRule(move, true));
+  return true;
+}
+
+bool osl::state::NumEffectState::
+isAlmostValidMove(Move move,bool show_error) const{
+  if(show_error)
+    return isAlmostValidMove<true>(move);
+  else
+    return isAlmostValidMove<false>(move);
+}
+
+void osl::state::NumEffectState::showEffect(std::ostream& os) const
+{
+  os<< static_cast<SimpleState const&>(*this);
+  for(int y=1;y<=9;y++){
+    os << 'P' << y;  
+    for(int x=9;x>0;x--){
+      Position pos(x,y);
+      os << record::csa::show(getPieceAt(pos)) << getEffect(pos);
+    }
+    os << std::endl;
+  }
+  // 持ち駒の表示
+  for(int num=0;num<Piece::SIZE;num++){
+    if (standMask(BLACK).test(num)){
+      os << "P+00" << record::csa::show(Piece_Table.getPtypeOf(num))
+	 << std::endl;
+    }
+    else if (standMask(WHITE).test(num)){
+      os << "P-00" << record::csa::show(Piece_Table.getPtypeOf(num))
+	 << std::endl;
+    }
+  }
+}
+
+namespace osl
+{
+  // explicit template instantiation
+
+  template bool NumEffectState:: 
+  hasEffectByWithRemove<BLACK>(Position, Position) const;
+  template bool NumEffectState:: 
+  hasEffectByWithRemove<WHITE>(Position, Position) const;
+
+
+  template apply_move::
+  DoUndoMoveLock::DoUndoMoveLock(state::NumEffectState&,Move);
+
+  template class apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState>;
+  template class apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>;
+  template class apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState>;
+  template class apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>;
+  template class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
+  template class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

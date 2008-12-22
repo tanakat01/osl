@@ -1,0 +1,197 @@
+/* oslConfig.cc
+ */
+#include "osl/oslConfig.h"
+#include "osl/misc/ncores.h"
+#include <map>
+#include <boost/filesystem/operations.hpp>
+#include <iostream>
+#include <cstdlib>
+
+static bool verbose = false;
+#ifndef OSL_NCPUS
+static const int default_ncpus = osl::misc::ncores();
+#else
+static const int default_ncpus = OSL_NCPUS;
+#endif
+static int num_cpu = default_ncpus;
+static bool usi_mode = false;
+
+void osl::OslConfig::setNumCPUs(int ncpu)
+{
+  num_cpu = ncpu;
+}
+
+int osl::OslConfig::numCPUs()
+{
+  return num_cpu;
+}
+
+void osl::OslConfig::setVerbose(bool v)
+{
+  ::verbose = v;
+}
+
+bool osl::OslConfig::verbose()
+{
+  return ::verbose;
+}
+
+bool osl::OslConfig::usiMode()
+{
+  return usi_mode;
+}
+void osl::OslConfig::setUsiMode(bool enable)
+{
+  usi_mode = enable;
+}
+
+void osl::OslConfig::showOslHome(const std::string& home)
+{
+  std::cerr << "using " << home << " as OSL_HOME" << std::endl;
+}
+
+void osl::OslConfig::showOslHome()
+{
+  showOslHome(home());
+}
+
+bool osl::OslConfig::isGoodDir(const std::string& dir)
+{
+  return boost::filesystem::exists(dir)
+    && boost::filesystem::is_directory(dir);
+}
+
+void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
+{
+  if (isGoodDir(candidate))
+  {
+    dir = candidate;
+    return;
+  }
+  if (verbose())
+    std::cerr << "skipping " << candidate << std::endl;
+}
+
+const std::string osl::OslConfig::makeHome()
+{
+  std::string result;
+  if (const char *env = getenv("GPSSHOGI_HOME"))
+    trySetDir(result, env);
+  
+#if defined GPSSHOGI_HOME
+  if (result.empty())
+    trySetDir(result, GPSSHOGI_HOME);
+#endif
+
+  if (result.empty())
+    if (const char *env = getenv("OSL_HOME"))
+      trySetDir(result, env);
+
+  if (result.empty())
+    result = OSL_HOME;
+
+  if (verbose())
+    showOslHome(result);
+  return result;
+}
+
+const std::string& osl::OslConfig::home()
+{
+  static const std::string home_directory = makeHome();
+  return home_directory;
+}
+
+const char * osl::OslConfig::home_c_str()
+{
+  return home().c_str();
+}
+
+const std::string osl::OslConfig::makeTest()
+{
+  std::string result;
+  if (const char *env = getenv("OSL_TEST"))
+    trySetDir(result, env);
+
+  if (result.empty())
+    result = home() + "/data";	// 今はdata内に混在
+
+  std::cerr << "using " << result << " as OSL_TEST" << std::endl;
+  return result;
+}
+
+const std::string osl::OslConfig::test()
+{
+  static const std::string test_directory = makeTest();
+  return test_directory;
+}
+
+namespace 
+{
+  struct NameHolder : std::map<std::string,std::string>
+  {
+    std::string directory;
+
+    NameHolder(const std::string& d) : directory(d)
+    {
+      directory += "/";
+    }
+
+    iterator add(const std::string& key, const std::string& value)
+    {
+      return insert(std::make_pair(key, value)).first;
+    }
+    iterator addRelative(const std::string& key, const std::string& filename)
+    {
+      std::string value = directory + filename;
+      return add(key, value);
+    }
+    iterator addRelative(const std::string& filename)
+    {
+      return addRelative(filename, filename);
+    }
+  };
+}
+
+const char * osl::OslConfig::testFile(const std::string& filename)
+{
+  static NameHolder table(test());
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char * osl::OslConfig::testCsaFile(const std::string& filename)
+{
+  static NameHolder table(test()+"/kifdat");
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char *osl::OslConfig::openingBook(const std::string& filename)
+{
+  static NameHolder table(home()+"/data");
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    if (! filename.empty() && filename[0] == '/') {
+      // absolute path
+      p = table.add(filename, filename);
+    }
+    else {
+      // relative path
+      p = table.addRelative(filename, 
+			    (filename == "" ? "joseki.dat" : filename));
+    }
+  }
+  return p->second.c_str();
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
