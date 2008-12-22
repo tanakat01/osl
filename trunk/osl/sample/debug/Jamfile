@@ -1,3 +1,7 @@
+exe hash-dump
+    : hash-dump.cc
+    ;
+
 exe printMove
     : printMove.cc
     ;
