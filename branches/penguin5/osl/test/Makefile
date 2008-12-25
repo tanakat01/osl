@@ -43,15 +43,13 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
 	eval/endgame/attackDefense.t.o \
-	eval/experimental/midgameEval.t.o eval/experimental/piecePair.t.o \
-	eval/experimental/testEval.t.o \
 	state/simpleState.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
 	hash/boardKey.t.o hash/hashKey.t.o \
 	progress/ptypeProgress.t.o progress/effect5x3.t.o \
-	progress/effect5x3d.t.o progress/experimental/testProgress.t.o \
+	progress/effect5x3d.t.o  \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
@@ -65,8 +63,8 @@ RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o kanjiM
 	      compactBoard.t.o miniBoard.t.o
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect_.t.o capture_.t.o \
   escapeMoves.t.o promote_.t.o kingWalk.t.o dropAroundKing8.t.o \
-  openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o \
-	addEffect8.t.o attackToPinned.t.o addEffect8Defense.t.o
+  openKingRoad.t.o safeDropMajorPiece.t.o \
+	addEffect8.t.o attackToPinned.t.o 
 MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o \
 	blockLongEffect.t.o trapRook.t.o 

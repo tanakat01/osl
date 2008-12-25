@@ -1888,13 +1888,6 @@ namespace osl
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
-
-    template class AlphaBeta2<eval::experimental::TestEval>;
-    template class AlphaBeta2Tree<eval::experimental::TestEval>;
-    template
-    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
-    template
-    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 

@@ -88,19 +88,9 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
-	eval/experimental/weights.o \
-	eval/experimental/ptypeAttackedLong.o eval/experimental/fromEffect.o \
-	eval/experimental/ptypePosition.o eval/experimental/kingArea.o \
-	eval/experimental/midgameEval.o eval/experimental/piecePair.o \
-	eval/experimental/testEval.o eval/experimental/pieceEval.o \
-	eval/experimental/pin.o eval/experimental/pieceStand.o \
-	eval/experimental/mobility.o eval/experimental/kingTable.o \
-	eval/experimental/king8.o eval/experimental/minorPiece.o \
-	eval/experimental/majorPiece.o eval/experimental/progress.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
-	progress/experimental/testProgress.o \
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o sennichite.o \
@@ -138,7 +128,6 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	breakThreatmate.o usiReporter.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
-	alphaBeta3.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o
 SEARCH_OBJS = $(STD_SEARCH_OBJS) \
 	quiescenceLog.o recordStack.o \
