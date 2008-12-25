@@ -20,28 +20,6 @@ namespace osl
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
-
-    class AlphaBeta2TestEvalPlayer : public SearchPlayer
-    {
-    public:
-      AlphaBeta2TestEvalPlayer();
-      ~AlphaBeta2TestEvalPlayer();
-      ComputerPlayer* clone() const;
-
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
-      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
-    };
-
-    class AlphaBeta3TestEvalPlayer : public SearchPlayer
-    {
-    public:
-      AlphaBeta3TestEvalPlayer();
-      ~AlphaBeta3TestEvalPlayer();
-      ComputerPlayer* clone() const;
-
-      const MoveWithComment searchWithSecondsForThisMove(const GameState&, int seconds);
-      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
-    };
   } // namespace game_playing
 } // namespace osl
 

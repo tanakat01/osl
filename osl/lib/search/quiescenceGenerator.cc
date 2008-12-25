@@ -2,7 +2,6 @@
  */
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/search/quiescenceGenerator.tcc"
-#include "osl/eval/experimental/testEval.h"
 #include "osl/eval/progressEval.h"
 
 namespace osl
@@ -49,9 +48,6 @@ namespace osl
 
     template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
     template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
-
-    template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::experimental::TestEval>(const NumEffectState&, Move, MoveVector&);
-    template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::experimental::TestEval>(const NumEffectState&, Move, MoveVector&);
   }
 }
 

@@ -4,7 +4,6 @@
 #include "osl/effect_util/effectUtil.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/experimental/testEval.h"
 #include "osl/state/numEffectState.h"
 
 osl::Piece osl::effect_util::EffectUtil::
@@ -68,13 +67,6 @@ namespace osl
 						  Position position,
 						  PtypeO ptypeo,
 						  PieceVector& out);
-  template void
-  EffectUtil::findThreat<osl::eval::experimental::TestEval>(
-    const NumEffectState& state,
-    Position position,
-    PtypeO ptypeo,
-    PieceVector& out);
-
 #ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Position, Piece);
