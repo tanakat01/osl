@@ -471,6 +471,89 @@ KingPieceRelativeNoSupport::evalWithUpdate(
 }
 
 
+osl::misc::CArray<int, 2592> osl::eval::experimental::PtypeYY::opening_table;
+osl::misc::CArray<int, 2592> osl::eval::experimental::PtypeYY::ending_table;
+
+void osl::eval::experimental::PtypeYY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+PtypeYY::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  const CArray<Position,2> kings = {{ 
+      state.getKingPosition(BLACK),
+      state.getKingPosition(WHITE),
+    }};
+  for (int i = 0; i < Piece::SIZE; ++i)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (!p.isOnBoard())
+      continue;
+    const int black_index = index<BLACK>(p, kings[BLACK]);
+    const int white_index = index<WHITE>(p, kings[WHITE]);
+    result[0] += (opening_table[black_index] - opening_table[white_index]);
+    result[1] += (ending_table[black_index] - ending_table[white_index]);
+  }
+
+  return result;
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::PtypeYY::evalWithUpdate(
+  const NumEffectState& state,
+  Move moved,
+  const CArray<int, 2> &last_values)
+{
+  if (moved.ptype() == KING && moved.to().y() != moved.from().y())
+  {
+    return eval(state);
+  }
+  CArray<int, 2> result = last_values;
+  if (!moved.isDrop())
+  {
+    const int index_black = index<BLACK>(moved.oldPtypeO(), moved.from(),
+					 state.getKingPosition<BLACK>());
+    const int index_white = index<WHITE>(moved.oldPtypeO(), moved.from(),
+					 state.getKingPosition<WHITE>());
+    result[0] -= ((opening_table[index_black] - opening_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+    result[1] -= ((ending_table[index_black] - ending_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+  }
+  Ptype captured = moved.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    const PtypeO ptypeO = newPtypeO(alt(moved.player()), captured);
+    const int index_black = index<BLACK>(ptypeO, moved.to(),
+					 state.getKingPosition<BLACK>());
+    const int index_white = index<WHITE>(ptypeO, moved.to(),
+					 state.getKingPosition<WHITE>());
+    result[0] -= ((opening_table[index_black] - opening_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+    result[1] -= ((ending_table[index_black] - ending_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+  }
+
+  {
+    const int index_black = index<BLACK>(moved.ptypeO(), moved.to(),
+					 state.getKingPosition<BLACK>());
+    const int index_white = index<WHITE>(moved.ptypeO(), moved.to(),
+					 state.getKingPosition<WHITE>());
+    result[0] += ((opening_table[index_black] - opening_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+    result[1] += ((ending_table[index_black] - ending_table[index_white]) *
+		  (moved.player() == BLACK ? 1 : 1));
+  }
+  return result;
+}
+
+
 osl::misc::CArray<int, osl::eval::experimental::King25Effect::DIM>
 osl::eval::experimental::King25Effect::table;
 

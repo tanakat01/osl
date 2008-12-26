@@ -931,6 +931,8 @@ KnightCheck::eval(const NumEffectState &state)
 
 osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::opening_table;
 osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::ending_table;
+osl::misc::CArray<int, 9216> osl::eval::experimental::PawnPtypeOPtypeO::opening_y_table;
+osl::misc::CArray<int, 9216> osl::eval::experimental::PawnPtypeOPtypeO::ending_y_table;
 
 void osl::eval::experimental::
 PawnPtypeOPtypeO::setUp(const Weights &weights)
@@ -939,6 +941,16 @@ PawnPtypeOPtypeO::setUp(const Weights &weights)
   {
     opening_table[i] = weights.value(i);
     ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::
+PawnPtypeOPtypeOY::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    PawnPtypeOPtypeO::opening_y_table[i] = weights.value(i);
+    PawnPtypeOPtypeO::ending_y_table[i] = weights.value(i + ONE_DIM);
   }
 }
 
@@ -961,15 +973,17 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
       PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
       const int idx = index(pawn.owner(), up_p, up_up_p);
+      const int idx_y = indexY(pawn.owner(), up_p, up_up_p,
+			       pawn.position().y());
       if (pawn.owner() == BLACK)
       {
-	result[0] += opening_table[idx];
-	result[1] += ending_table[idx];
+	result[0] += opening_table[idx] + opening_y_table[idx_y];
+	result[1] += ending_table[idx] + ending_y_table[idx_y];
       }
       else
       {
-	result[0] -= opening_table[idx];
-	result[1] -= ending_table[idx];
+	result[0] -= (opening_table[idx] + opening_y_table[idx_y]);
+	result[1] -= (ending_table[idx] + ending_y_table[idx_y]);
       }
     }
   }
@@ -991,15 +1005,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
       const int i = index(moved.player(), moved.capturePtypeOSafe(), up_up_p);
+      const int i_y = indexY(moved.player(), moved.capturePtypeOSafe(),
+			     up_up_p, moved.from().y());
       if (moved.player() == BLACK)
       {
-	result[0] -= opening_table[i];
-	result[1] -= ending_table[i];
+	result[0] -= (opening_table[i] + opening_y_table[i_y]);
+	result[1] -= (ending_table[i] + ending_y_table[i_y]);
       }
       else
       {
-	result[0] += opening_table[i];
-	result[1] += ending_table[i];
+	result[0] += opening_table[i] + opening_y_table[i_y];
+	result[1] += ending_table[i] + ending_y_table[i_y];
       }
     }
     if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] != 0)
@@ -1014,13 +1030,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 				state.getPieceAt(up_up).ptypeO()) :
 	   PTYPEO_EDGE);
 	const int i = index(BLACK, moved.oldPtypeO(), up_up_p);
-	result[0] -= opening_table[i];
-	result[1] -= ending_table[i];
+	const int i_y = indexY(BLACK, moved.oldPtypeO(), up_up_p,
+			      moved.from().y() + 1);
+	result[0] -= (opening_table[i] + opening_y_table[i_y]);
+	result[1] -= (ending_table[i] + ending_y_table[i_y]);
 	if (up_up != moved.to())
 	{
 	  const int new_i = index(BLACK, PTYPEO_EMPTY, up_up_p);
-	  result[0] += opening_table[new_i];
-	  result[1] += ending_table[new_i];
+	  const int new_i_y = indexY(BLACK, PTYPEO_EMPTY, up_up_p,
+				     moved.from().y() + 1);
+	  result[0] += opening_table[new_i] + opening_y_table[new_i_y];
+	  result[1] += ending_table[new_i] + ending_y_table[new_i_y];
 	}
       }
       if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] ==
@@ -1032,13 +1052,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
 	const int i = index(BLACK, up_p, moved.oldPtypeO());
-	result[0] -= opening_table[i];
-	result[1] -= ending_table[i];
+	const int i_y = indexY(BLACK, up_p, moved.oldPtypeO(),
+			       moved.from().y() + 2);
+	result[0] -= (opening_table[i] + opening_y_table[i_y]);
+	result[1] -= (ending_table[i] + ending_y_table[i_y]);
 	if (moved.to() != up)
 	{
 	  const int new_i = index(BLACK, up_p, PTYPEO_EMPTY);
-	  result[0] += opening_table[new_i];
-	  result[1] += ending_table[new_i];
+	  const int new_i_y = indexY(BLACK, up_p, PTYPEO_EMPTY,
+				     moved.from().y() + 2);
+	  result[0] += opening_table[new_i] + opening_y_table[new_i_y];
+	  result[1] += ending_table[new_i] + ending_y_table[new_i_y];
 	}
       }
     }
@@ -1054,13 +1078,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 				state.getPieceAt(up_up).ptypeO()) :
 	   PTYPEO_EDGE);
 	const int i = index(WHITE, moved.oldPtypeO(), up_up_p);
-	result[0] += opening_table[i];
-	result[1] += ending_table[i];
+	const int i_y = indexY(WHITE, moved.oldPtypeO(), up_up_p,
+			       moved.from().y() - 1);
+	result[0] += opening_table[i] + opening_y_table[i_y];
+	result[1] += ending_table[i] + ending_y_table[i_y];
 	if (moved.to() != up_up)
 	{
 	  const int new_i = index(WHITE, PTYPEO_EMPTY, up_up_p);
-	  result[0] -= opening_table[new_i];
-	  result[1] -= ending_table[new_i];
+	  const int new_i_y = indexY(WHITE, PTYPEO_EMPTY, up_up_p,
+				     moved.from().y() - 1);
+	  result[0] -= (opening_table[new_i] + opening_y_table[new_i_y]);
+	  result[1] -= (ending_table[new_i] + ending_y_table[new_i_y]);
 	}
       }
       if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] ==
@@ -1072,13 +1100,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
 	const int i = index(WHITE, up_p, moved.oldPtypeO());
-	result[0] += opening_table[i];
-	result[1] += ending_table[i];
+	const int i_y = indexY(WHITE, up_p, moved.oldPtypeO(),
+			       moved.from().y() - 2);
+	result[0] += opening_table[i] + opening_y_table[i_y];
+	result[1] += ending_table[i] + ending_y_table[i_y];
 	if (moved.to() != up)
 	{
 	  const int new_i = index(WHITE, up_p, PTYPEO_EMPTY);
-	  result[0] -= opening_table[new_i];
-	  result[1] -= ending_table[new_i];
+	  const int new_i_y = indexY(WHITE, up_p, PTYPEO_EMPTY,
+				     moved.from().y() - 2);
+	  result[0] -= (opening_table[new_i] + opening_y_table[new_i_y]);
+	  result[1] -= (ending_table[new_i] + ending_y_table[new_i_y]);
 	}
       }
     }
@@ -1097,15 +1129,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
 			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
     const int i = index(alt(moved.player()), up_p, up_up_p);
+    const int i_y = indexY(alt(moved.player()), up_p, up_up_p,
+			   moved.to().y());
     if (moved.player() == BLACK)
     {
-      result[0] += opening_table[i];
-      result[1] += ending_table[i];
+      result[0] += opening_table[i] + opening_y_table[i_y];
+      result[1] += ending_table[i] + ending_y_table[i_y];
     }
     else
     {
-      result[0] -= opening_table[i];
-      result[1] -= ending_table[i];
+      result[0] -= (opening_table[i] + opening_y_table[i_y]);
+      result[1] -= (ending_table[i] + ending_y_table[i_y]);
     }
   }
   if (moved.ptype() == PAWN)
@@ -1121,15 +1155,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
 			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
     const int i = index(moved.player(), up_p, up_up_p);
+    const int i_y = indexY(moved.player(), up_p, up_up_p, moved.to().y());
     if (moved.player() == BLACK)
     {
-      result[0] += opening_table[i];
-      result[1] += ending_table[i];
+      result[0] += opening_table[i] + opening_y_table[i_y];
+      result[1] += ending_table[i] + ending_y_table[i_y];
     }
     else
     {
-      result[0] -= opening_table[i];
-      result[1] -= ending_table[i];
+      result[0] -= (opening_table[i] + opening_y_table[i_y]);
+      result[1] -= (ending_table[i] + ending_y_table[i_y]);
     }
   }
   if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] != 0)
@@ -1143,13 +1178,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
       const int i = index(BLACK, moved.ptypeO(), up_up_p);
-      result[0] += opening_table[i];
-      result[1] += ending_table[i];
+      const int i_y = indexY(BLACK, moved.ptypeO(), up_up_p,
+			     moved.to().y() + 1);
+      result[0] += opening_table[i] + opening_y_table[i_y];
+      result[1] += ending_table[i] + ending_y_table[i_y];
       if (moved.isDrop() || moved.from() != up_up)
       {
 	const int old_i = index(BLACK, moved.capturePtypeOSafe(), up_up_p);
-	result[0] -= opening_table[old_i];
-	result[1] -= ending_table[old_i];
+	const int old_i_y = indexY(BLACK, moved.capturePtypeOSafe(),
+				   up_up_p, moved.to().y() + 1);
+	result[0] -= (opening_table[old_i] + opening_y_table[old_i_y]);
+	result[1] -= (ending_table[old_i] + ending_y_table[old_i_y]);
       }
     }
     if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] ==
@@ -1160,13 +1199,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(BLACK, up_p, moved.ptypeO());
-      result[0] += opening_table[i];
-      result[1] += ending_table[i];
+      const int i_y = indexY(BLACK, up_p, moved.ptypeO(), moved.to().y() + 2);
+      result[0] += opening_table[i] + opening_y_table[i_y];
+      result[1] += ending_table[i] + ending_y_table[i_y];
       if (moved.isDrop() || up != moved.from())
       {
 	const int old_i = index(BLACK, up_p, moved.capturePtypeOSafe());
-	result[0] -= opening_table[old_i];
-	result[1] -= ending_table[old_i];
+	const int old_i_y = indexY(BLACK, up_p, moved.capturePtypeOSafe(),
+				   moved.to().y() + 2);
+	result[0] -= (opening_table[old_i] + opening_y_table[old_i_y]);
+	result[1] -= (ending_table[old_i] + ending_y_table[old_i_y]);
       }
     }
   }
@@ -1181,13 +1223,17 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
       const int i = index(WHITE, moved.ptypeO(), up_up_p);
-      result[0] -= opening_table[i];
-      result[1] -= ending_table[i];
+      const int i_y = indexY(WHITE, moved.ptypeO(), up_up_p,
+			     moved.to().y() - 1);
+      result[0] -= (opening_table[i] + opening_y_table[i_y]);
+      result[1] -= (ending_table[i] + ending_y_table[i_y]);
       if (up_up != moved.from())
       {
 	const int old_i = index(WHITE, moved.capturePtypeOSafe(), up_up_p);
-	result[0] += opening_table[old_i];
-	result[1] += ending_table[old_i];
+	const int old_i_y = indexY(WHITE, moved.capturePtypeOSafe(), up_up_p,
+				   moved.to().y() - 1);
+	result[0] += opening_table[old_i] + opening_y_table[old_i_y];
+	result[1] += ending_table[old_i] + ending_y_table[old_i_y];
       }
     }
     if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] ==
@@ -1198,13 +1244,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(WHITE, up_p, moved.ptypeO());
-      result[0] -= opening_table[i];
-      result[1] -= ending_table[i];
+      const int i_y = indexY(WHITE, up_p, moved.ptypeO(), moved.to().y() - 2);
+      result[0] -= (opening_table[i] + opening_y_table[i_y]);
+      result[1] -= (ending_table[i] + ending_y_table[i_y]);
       if (moved.isDrop() || up != moved.from())
       {
 	const int old_i = index(WHITE, up_p, moved.capturePtypeOSafe());
-	result[0] += opening_table[old_i];
-	result[1] += ending_table[old_i];
+	const int old_i_y = indexY(WHITE, up_p, moved.capturePtypeOSafe(),
+				   moved.to().y() - 2);
+	result[0] += opening_table[old_i] + opening_y_table[old_i_y];
+	result[1] += ending_table[old_i] + ending_y_table[old_i_y];
       }
     }
   }
