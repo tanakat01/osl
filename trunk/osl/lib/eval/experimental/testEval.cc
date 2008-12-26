@@ -143,6 +143,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PromotedMinorPieces>(is);
   read_count += setUpOne<KingPieceRelativeNoSupport>(is);
   read_count += setUpOne<NonPawnAttacked>(is);
+  read_count += setUpOne<PtypeYY>(is);
+  read_count += setUpOne<PawnPtypeOPtypeOY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -339,6 +341,7 @@ TestEval::TestEval(const NumEffectState &state)
   nosupport = KingPieceRelativeNoSupport::eval(state);
   non_pawn_attacked = NonPawnAttacked::eval(state);
 
+  ptype_yy = PtypeYY::eval(state);
   invalidateCache();
 }
 
@@ -618,6 +621,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   effected_mask[PlayerTraits<BLACK>::index] = new_state.effectedMask(BLACK);
   effected_mask[PlayerTraits<WHITE>::index] = new_state.effectedMask(WHITE);
 
+  ptype_yy = PtypeYY::evalWithUpdate(new_state, last_move, ptype_yy);
   invalidateCache();
 }
 

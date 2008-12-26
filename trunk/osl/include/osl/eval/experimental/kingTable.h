@@ -133,6 +133,37 @@ namespace osl
 	static CArray<int, ONE_DIM> opening_table, ending_table;
       };
 
+      struct PtypeYY
+      {
+	enum { ONE_DIM = 2592, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(
+	  const NumEffectState& state,
+	  Move moved,
+	  const CArray<int, 2> &last_values);
+	static CArray<int, 2592> opening_table;
+	static CArray<int, 2592> ending_table;
+      private:
+	template <Player KingPlayer>
+	static int index(const Piece p, const Position king)
+	{
+	  return index<KingPlayer>(p.ptypeO(), p.position(), king);
+	}
+
+	template <Player KingPlayer>
+	static int index(const PtypeO ptypeO, const Position position,
+		  const Position king)
+	{
+	  const int king_y = (KingPlayer == BLACK ? king.y() : 10 - king.y());
+	  const int piece_y = (KingPlayer == BLACK ? position.y() :
+			       10 - position.y());
+	  return (king_y - 1) * 9 * 32 + (piece_y - 1) * 32 +
+	    (KingPlayer == BLACK ? ptypeO :
+	     newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO))) - PTYPEO_MIN;
+	}
+      };
+
       class King25Effect
       {
       private:

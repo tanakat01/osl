@@ -584,6 +584,7 @@ namespace osl
 
       class PawnPtypeOPtypeO
       {
+	friend class PawnPtypeOPtypeOY;
       public:
 	enum { ONE_DIM = 1024, DIM = ONE_DIM * 2 };
 	static void setUp(const Weights &weights);
@@ -608,8 +609,15 @@ namespace osl
 	  }
 	  return (up - PTYPEO_MIN) * 32 + (up_up - PTYPEO_MIN);
 	}
+	static int indexY(Player P, PtypeO up, PtypeO up_up, int y)
+	{
+	  const int y_index = (P == BLACK ? y - 1 : 9 - y);
+	  return index(P, up, up_up) + 1024 * y_index;
+	}
 	static CArray<int, 1024> opening_table;
 	static CArray<int, 1024> ending_table;
+	static CArray<int, 9216> opening_y_table;
+	static CArray<int, 9216> ending_y_table;
       };
 
       class PromotedMinorPieces
@@ -652,6 +660,13 @@ namespace osl
 	}
 	static CArray<int, 64> opening_table;
 	static CArray<int, 64> ending_table;
+      };
+
+      class PawnPtypeOPtypeOY
+      {
+      public:
+	enum { ONE_DIM = 9216, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
       };
     }
   }
