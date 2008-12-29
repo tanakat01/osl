@@ -40,6 +40,14 @@ int osl::eval::experimental::PawnDrop<Opening>::eval(
   return result;
 }
 
+void osl::eval::experimental::PawnDropX::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::opening_x_table[i] = weights.value(i);
+    PawnDropBoth::ending_x_table[i] = weights.value(i+ONE_DIM);
+  }
+}
 
 osl::misc::CArray<int, 9>
 osl::eval::experimental::PawnDropBoth::attack_opening_table;
@@ -57,6 +65,10 @@ osl::misc::CArray<int, 81>
 osl::eval::experimental::PawnDropBoth::defense_y_opening_table;
 osl::misc::CArray<int, 81>
 osl::eval::experimental::PawnDropBoth::defense_y_ending_table;
+osl::misc::CArray<int, 90>
+osl::eval::experimental::PawnDropBoth::opening_x_table;
+osl::misc::CArray<int, 90>
+osl::eval::experimental::PawnDropBoth::ending_x_table;
 
 void osl::eval::experimental::PawnDropOpening::setUp(const Weights &weights)
 {
@@ -106,25 +118,41 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
   {
     if (!state.isPawnMaskSet<BLACK>(x))
     {
+      const int attack_index_x =
+	indexX<true>(king_piece[WHITE], x);
+      const int defense_index_x =
+	indexX<false>(king_piece[BLACK], x);
       result[0] += (attack_opening_table[index(kings[WHITE], x)] +
 		    defense_opening_table[index(kings[BLACK], x)] +
 		    attack_y_opening_table[indexY(king_piece[WHITE], x)] +
-		    defense_y_opening_table[indexY(king_piece[BLACK], x)]);
+		    defense_y_opening_table[indexY(king_piece[BLACK], x)] +
+		    opening_x_table[attack_index_x] +
+		    opening_x_table[defense_index_x]);
       result[1] += (attack_ending_table[index(kings[WHITE], x)] +
 		    defense_ending_table[index(kings[BLACK], x)] +
 		    attack_y_ending_table[indexY(king_piece[WHITE], x)] +
-		    defense_y_ending_table[indexY(king_piece[BLACK], x)]);
+		    defense_y_ending_table[indexY(king_piece[BLACK], x)] +
+		    ending_x_table[attack_index_x] +
+		    ending_x_table[defense_index_x]);
     }
     if (!state.isPawnMaskSet<WHITE>(x))
     {
+      const int attack_index_x =
+	indexX<true>(king_piece[BLACK], x);
+      const int defense_index_x =
+	indexX<false>(king_piece[WHITE], x);
       result[0] -= (attack_opening_table[index(kings[BLACK], x)] +
 		    defense_opening_table[index(kings[WHITE], x)] +
 		    attack_y_opening_table[indexY(king_piece[BLACK], x)] +
-		    defense_y_opening_table[indexY(king_piece[WHITE], x)]);
+		    defense_y_opening_table[indexY(king_piece[WHITE], x)] +
+		    opening_x_table[attack_index_x] +
+		    opening_x_table[defense_index_x]);
       result[1] -= (attack_ending_table[index(kings[BLACK], x)] +
 		    defense_ending_table[index(kings[WHITE], x)] +
 		    attack_y_ending_table[indexY(king_piece[BLACK], x)] +
-		    defense_y_ending_table[indexY(king_piece[WHITE], x)]);
+		    defense_y_ending_table[indexY(king_piece[WHITE], x)] +
+		    ending_x_table[attack_index_x] +
+		    ending_x_table[defense_index_x]);
     }
   }
   return result;
