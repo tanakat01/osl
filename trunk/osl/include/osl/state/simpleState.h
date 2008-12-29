@@ -30,6 +30,11 @@ namespace osl
   {
     class SimpleState;
     std::ostream& operator<<(std::ostream& os,const SimpleState& state);
+    /**
+     * 盤上の駒のみを比較する（持ち駒は見ない）.
+     * なお、駒番に非依存な局面比較をしたい場合は、osl::record::CompactBoardや
+     * osl::hash::HashKeyを用いる.
+     */
     bool operator==(const SimpleState& st1,const SimpleState& st2);
 
     class SimpleState
