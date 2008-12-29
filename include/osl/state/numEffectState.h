@@ -11,6 +11,11 @@ namespace osl
   namespace state
   {
     class NumEffectState;
+    /**
+     * 駒番に依存した局面（インスタンス）比較をする.
+     * なお、駒番に非依存な局面比較をしたい場合は、osl::record::CompactBoardや
+     * osl::hash::HashKeyを用いる.
+     */
     bool operator==(const NumEffectState& st1, const NumEffectState& st2);
 
     /**
