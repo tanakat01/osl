@@ -46,11 +46,13 @@ namespace osl
 	friend class PawnDropEnding;
 	friend class PawnDropYOpening;
 	friend class PawnDropYEnding;
+	friend class PawnDropX;
       private:
 	static CArray<int, 9> attack_opening_table, attack_ending_table;
 	static CArray<int, 9> defense_opening_table, defense_ending_table;
 	static CArray<int, 81> attack_y_opening_table, attack_y_ending_table;
 	static CArray<int, 81> defense_y_opening_table, defense_y_ending_table;
+	static CArray<int, 90> opening_x_table, ending_x_table;
 	static int indexY(const Piece king, int x)
 	{
 	  const int king_y = (king.owner() == BLACK ?
@@ -60,6 +62,15 @@ namespace osl
 	static int index(const Position king, int x)
 	{
 	  return std::abs(x - king.x());
+	}
+	template <bool Attack>
+	static int indexX(const Piece king, int x)
+	{
+	  const int king_x = king.position().x();
+	  const int target_x = (king_x > 5 ? 10 - king_x : king_x);
+	  if (king_x >= 6 || (king.owner() == WHITE && king_x == 5))
+	    x = 10 - x;
+	  return (x - 1) * 5 + target_x - 1 + (Attack ? 0 : 45);
 	}
       public:
 	static CArray<int, 2> eval(const NumEffectState &state);
@@ -86,27 +97,40 @@ namespace osl
 	      const int defense_index = index(kings[0], moved.to().x());
 	      const int attack_index_y = indexY(king_piece[1], moved.to().x());
 	      const int defense_index_y = indexY(king_piece[0], moved.to().x());
+	      const int attack_index_x =
+		indexX<true>(king_piece[1], moved.to().x());
+	      const int defense_index_x =
+		indexX<false>(king_piece[0], moved.to().x());
+
 	      if (moved.player() == BLACK)
 	      {
 		result[0] -= (attack_opening_table[attack_index] +
 			      defense_opening_table[defense_index] +
 			      attack_y_opening_table[attack_index_y] +
-			      defense_y_opening_table[defense_index_y]);
+			      defense_y_opening_table[defense_index_y] +
+			      opening_x_table[attack_index_x] +
+			      opening_x_table[defense_index_x]);
 		result[1] -= (attack_ending_table[attack_index] +
 			      defense_ending_table[defense_index] +
 			      attack_y_ending_table[attack_index_y] +
-			      defense_y_ending_table[defense_index_y]);
+			      defense_y_ending_table[defense_index_y] +
+			      ending_x_table[attack_index_x] +
+			      ending_x_table[defense_index_x]);
 	      }
 	      else
 	      {
 		result[0] += (attack_opening_table[attack_index] +
 			      defense_opening_table[defense_index] +
 			      attack_y_opening_table[attack_index_y] +
-			      defense_y_opening_table[defense_index_y]);
+			      defense_y_opening_table[defense_index_y] +
+			      opening_x_table[attack_index_x] +
+			      opening_x_table[defense_index_x]);
 		result[1] += (attack_ending_table[attack_index] +
 			      defense_ending_table[defense_index] +
 			      attack_y_ending_table[attack_index_y] +
-			      defense_y_ending_table[defense_index_y]);
+			      defense_y_ending_table[defense_index_y] +
+			      ending_x_table[attack_index_x] +
+			      ending_x_table[defense_index_x]);
 	      }
 	    }
 	    if (moved.isPromote())
@@ -115,27 +139,39 @@ namespace osl
 	      const int defense_index = index(kings[0], moved.to().x());
 	      const int attack_index_y = indexY(king_piece[1], moved.to().x());
 	      const int defense_index_y = indexY(king_piece[0], moved.to().x());
+	      const int attack_index_x =
+		indexX<true>(king_piece[1], moved.to().x());
+	      const int defense_index_x =
+		indexX<false>(king_piece[0], moved.to().x());
 	      if (moved.player() == BLACK)
 	      {
 		result[0] += (attack_opening_table[attack_index] +
 			      defense_opening_table[defense_index] +
 			      attack_y_opening_table[attack_index_y] +
-			      defense_y_opening_table[defense_index_y]);
+			      defense_y_opening_table[defense_index_y] +
+			      opening_x_table[attack_index_x] +
+			      opening_x_table[defense_index_x]);
 		result[1] += (attack_ending_table[attack_index] +
 			      defense_ending_table[defense_index] +
 			      attack_y_ending_table[attack_index_y] +
-			      defense_y_ending_table[defense_index_y]);
+			      defense_y_ending_table[defense_index_y] +
+			      ending_x_table[attack_index_x] +
+			      ending_x_table[defense_index_x]);
 	      }
 	      else
 	      {
 		result[0] -= (attack_opening_table[attack_index] +
 			      defense_opening_table[defense_index] +
 			      attack_y_opening_table[attack_index_y] +
-			      defense_y_opening_table[defense_index_y]);
+			      defense_y_opening_table[defense_index_y] +
+			      opening_x_table[attack_index_x] +
+			      opening_x_table[defense_index_x]);
 		result[1] -= (attack_ending_table[attack_index] +
 			      defense_ending_table[defense_index] +
 			      attack_y_ending_table[attack_index_y] +
-			      defense_y_ending_table[defense_index_y]);
+			      defense_y_ending_table[defense_index_y] +
+			      ending_x_table[attack_index_x] +
+			      ending_x_table[defense_index_x]);
 	      }
 	    }
 	  }
@@ -147,31 +183,50 @@ namespace osl
 	    const int defense_index = index(kings[1], moved.to().x());
 	    const int attack_index_y = indexY(king_piece[0], moved.to().x());
 	    const int defense_index_y = indexY(king_piece[1], moved.to().x());
+	    const int attack_index_x =
+	      indexX<true>(king_piece[0], moved.to().x());
+	    const int defense_index_x =
+	      indexX<false>(king_piece[1], moved.to().x());
 	    if (moved.player() == BLACK)
 	    {
 	      result[0] -= (attack_opening_table[attack_index] +
 			    defense_opening_table[defense_index] +
 			    attack_y_opening_table[attack_index_y] +
-			    defense_y_opening_table[defense_index_y]);
+			    defense_y_opening_table[defense_index_y] +
+			    opening_x_table[attack_index_x] +
+			    opening_x_table[defense_index_x]);
 	      result[1] -= (attack_ending_table[attack_index] +
 			    defense_ending_table[defense_index] +
 			    attack_y_ending_table[attack_index_y] +
-			    defense_y_ending_table[defense_index_y]);
+			    defense_y_ending_table[defense_index_y] +
+			    ending_x_table[attack_index_x] +
+			    ending_x_table[defense_index_x]);
 	    }
 	    else
 	    {
 	      result[0] += (attack_opening_table[attack_index] +
 			    defense_opening_table[defense_index] +
 			    attack_y_opening_table[attack_index_y] +
-			    defense_y_opening_table[defense_index_y]);
+			    defense_y_opening_table[defense_index_y] +
+			    opening_x_table[attack_index_x] +
+			    opening_x_table[defense_index_x]);
 	      result[1] += (attack_ending_table[attack_index] +
 			    defense_ending_table[defense_index] +
 			    attack_y_ending_table[attack_index_y] +
-			    defense_y_ending_table[defense_index_y]);
+			    defense_y_ending_table[defense_index_y] +
+			    ending_x_table[attack_index_x] +
+			    ending_x_table[defense_index_x]);
 	    }
 	  }
 	  return result;
 	}
+      };
+
+      class PawnDropX
+      {
+      public:
+	enum { ONE_DIM = 90, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
       };
 
       template <bool Opening>
