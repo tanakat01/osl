@@ -50,6 +50,14 @@ namespace osl
       CompactBoard() {}
       explicit CompactBoard(const SimpleState& state);
       SimpleState getState() const;
+      const osl::vector<OPiece>& getPieces() const {return pieces;};
+      Player getTurn() const {return turn;}
+      /**
+       * 局面を比較する. 
+       * 駒番には非依存で、将棋としての局面（手番や持ち駒を含む）を比較する. 
+       * そもそもCompactBoardは駒番を使わないが.
+       */
+      bool isEqual(const CompactBoard& rhs) const;
       friend std::ostream& operator<<(std::ostream& os, const CompactBoard& c);
       friend std::istream& operator>>(std::istream& os, CompactBoard& c);
     private:

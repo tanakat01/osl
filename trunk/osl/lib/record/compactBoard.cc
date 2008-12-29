@@ -88,6 +88,22 @@ namespace osl
       return state;
     }
 
+    bool
+    CompactBoard::isEqual(const CompactBoard& rhs) const
+    {
+      if (turn != rhs.getTurn())
+        return false;
+      const osl::vector<OPiece>& rhs_pieces = rhs.pieces;
+      if (pieces.size() != rhs_pieces.size())
+        return false;
+      for (unsigned int i=0; i < pieces.size(); ++i)
+      {
+        if (pieces[i] != rhs_pieces[i])
+          return false;
+      }
+      return true;
+    }
+
     std::ostream& operator<<(std::ostream& os, const CompactBoard& c)
     {
       assert(c.pieces.size() == 40);
