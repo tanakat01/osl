@@ -3,6 +3,7 @@
 #include "osl/move.h"
 #include "osl/stl/vector.h"
 #include "osl/state/simpleState.h"
+#include "osl/record/compactBoard.h"
 #include <fstream>
 
 namespace osl
@@ -169,10 +170,22 @@ namespace osl
 	vector<WMove> getMoves(int stateIndex);
 	int getWhiteWinCount(int stateIndex);
 	int getBlackWinCount(int stateIndex);
+        osl::record::CompactBoard getCompactBoard(int stateIndex);
 	SimpleState getBoard(int stateIndex);
 	int getTotalState() const { return nStates; }
 	int getStartState() const { return startState; }
 	void validate();
+        /** 
+         * As traversing the 'tree', return all state indices of the state's
+         * parents. 
+         * @return state indexes; empty if there is none.
+         */
+        std::vector<int> getParents(const int stateIndex);
+        /** 
+         * As traversing the 'tree', return a state index for the state.
+         * @return state index if any; otherwise -1.
+         */
+        int getStateIndex(const SimpleState& state);
       private:
 	void seek(int offset);
 	static const int HEADER_SIZE = 16;
