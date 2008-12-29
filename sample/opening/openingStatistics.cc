@@ -1,4 +1,5 @@
 #include "osl/record/opening/openingBook.h"
+#include "osl/record/compactBoard.h"
 #include "osl/record/csa.h"
 #include "osl/record/kanjiPrint.h"
 #include "osl/search/quiescenceSearch2.h"
@@ -26,6 +27,7 @@
 #include <boost/shared_ptr.hpp>
 
 using namespace boost::lambda;
+typedef std::vector<osl::record::opening::WMove> WMoveContainer;
 
 osl::Player the_player = osl::BLACK;
 bool is_dump = false;
@@ -80,6 +82,35 @@ void printUsage(std::ostream& out,
       << std::endl;
 }
 
+void showInfoOfState(osl::record::opening::WeightedBook& book, const int state_index)
+{
+  osl::record::KanjiPrint printer(std::cerr, 
+                                  boost::shared_ptr<osl::record::Characters>(
+                                            new osl::record::KIFCharacters())
+                                  );
+
+  std::cout << boost::format("state_index: %g\n") % state_index
+            << boost::format("black win:   %g\n") % book.getBlackWinCount(state_index)
+            << boost::format("white win:   %g\n") % book.getWhiteWinCount(state_index);
+
+  std::cout << "\nTarget state:\n";
+  printer.print(book.getBoard(state_index));
+  std::cout << "\n";
+
+  WMoveContainer moves = book.getMoves(state_index);
+  std::cout << boost::format("found %g moves\n") % moves.size();
+  std::sort(moves.begin(), moves.end(), 
+            bind(&osl::record::opening::WMove::getWeight, ::_1) >
+            bind(&osl::record::opening::WMove::getWeight, ::_2) );
+  for (WMoveContainer::const_iterator each = moves.begin();
+       each != moves.end(); ++each)
+  {
+    std::cout << boost::format("[%g] %g") % each->getWeight() % each->getMove();
+    const int next_index = each->getStateIndex();
+    std::cout << "\n";
+    printer.print(book.getBoard(next_index));
+  }
+}
 
 
 void doMain(const std::string& file_name)
@@ -89,13 +120,19 @@ void doMain(const std::string& file_name)
                                             new osl::record::KIFCharacters())
                                   );
   osl::record::opening::WeightedBook book(file_name.c_str());
-  bool states[book.getTotalState()];
+  bool states[book.getTotalState()]; // mark states that have been visited.
   memset(states, 0, sizeof(bool) * book.getTotalState());
   boost::progress_display progress(book.getTotalState());
+
+  int state_index_to_compare = -1;
+  if (state_to_compare)
+    state_index_to_compare = book.getStateIndex(*state_to_compare);
 
   typedef std::pair<int, int> state_depth_t;
   osl::stl::vector<state_depth_t> stateToVisit;
   stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
+  // depth-1手目からdepth手目のstate。depth手目はまだ指されていない（これか
+  // らdepth手目）
 
   typedef std::pair<int, int> eval_depth_t;
   std::deque<eval_depth_t> evals;
@@ -110,15 +147,16 @@ void doMain(const std::string& file_name)
     states[stateIndex] = true;
     ++progress;
 
-    const osl::state::NumEffectState state(book.getBoard(stateIndex));
 
     // see if the state presents in the book
     if (state_to_compare && 
-        state == *state_to_compare)
+        state_index_to_compare == stateIndex)
       ++state_count;
 
-    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
     WMoveContainer moves = book.getMoves(stateIndex);
+    
+    // 自分（the_player）の手番では、良い手のみ指す
+    // 相手はどんな手を指してくるか分からない
     if ( !moves.empty() &&
           ((the_player == osl::BLACK && depth % 2 == 1) ||
            (the_player == osl::WHITE && depth % 2 == 0)) )
@@ -141,6 +179,8 @@ void doMain(const std::string& file_name)
 	  }
 	}
       }
+      // Do not play 0-weighted moves.
+      if (min == 0) min = 1;
 
       WMoveContainer::iterator each = moves.begin();
       for (; each != moves.end(); ++each)
@@ -153,7 +193,9 @@ void doMain(const std::string& file_name)
 
     if (moves.empty() || depth > max_depth) // found leaves
     {
+      const osl::state::NumEffectState state(book.getBoard(stateIndex));
       const int value = qsearch(state, osl::Move::PASS(alt(state.getTurn())));
+
       if ( (the_player == osl::BLACK && value < -1 * error_threshold) ||
            (the_player == osl::WHITE && value > error_threshold) )
       {
@@ -214,6 +256,16 @@ void doMain(const std::string& file_name)
   {
     std::cout << "\nthe state hits: " << state_count << std::endl;
     printer.print(*state_to_compare);
+
+    const int stateIndex  = book.getStateIndex(*state_to_compare);
+    const std::vector<int> parents = book.getParents(stateIndex);
+    int i = 0;
+    for (std::vector<int>::const_iterator each = parents.begin();
+         each != parents.end(); ++each, ++i)
+    {
+      std::cout << boost::format("--- Parent: %g ---\n ") % i;
+      showInfoOfState(book, *each);
+    }
   }
 }
 
