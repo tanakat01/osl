@@ -144,13 +144,20 @@ WeightedBook::getMoves(int stateIndex)
   return moves;
 }
 
-osl::SimpleState osl::record::opening::
-WeightedBook::getBoard(int stateIndex)
+osl::record::CompactBoard osl::record::opening::
+WeightedBook::getCompactBoard(int stateIndex)
 {
   seek(HEADER_SIZE + STATE_SIZE * nStates + MOVE_SIZE * nMoves
        + BOARD_SIZE * stateIndex);
   CompactBoard board;
   ifs >> board;
+  return board;
+}
+
+osl::SimpleState osl::record::opening::
+WeightedBook::getBoard(int stateIndex)
+{
+  const CompactBoard board = getCompactBoard(stateIndex);
   return board.getState();
 }
 
@@ -213,6 +220,90 @@ WeightedBook::validate()
       }
     }
   }
+}
+
+int osl::record::opening::
+WeightedBook::getStateIndex(const SimpleState& state_to_look_for)
+{
+  int ret = -1;
+  const CompactBoard board_to_look_for(state_to_look_for);
+  
+  const CompactBoard start_state = getCompactBoard(getStartState());
+  if (start_state.isEqual(board_to_look_for))
+  {
+    ret = getStartState();
+    return ret;
+  }
+
+  bool states[getTotalState()]; // mark states that have been visited.
+  memset(states, 0, sizeof(bool) * getTotalState());
+  osl::stl::vector<int> stateToVisit;
+  stateToVisit.push_back(getStartState());
+
+  while (!stateToVisit.empty())
+  {
+    const int stateIndex = stateToVisit.back();
+    stateToVisit.pop_back();
+    states[stateIndex] = true;
+
+    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
+    const WMoveContainer moves = getMoves(stateIndex);
+    for (WMoveContainer::const_iterator each = moves.begin();
+         each != moves.end(); ++each)
+    {
+      const int nextIndex = each->getStateIndex();
+      if (! states[nextIndex])
+      {
+        const CompactBoard state = getCompactBoard(nextIndex);
+        if (state.isEqual(board_to_look_for))
+        {
+          ret = nextIndex;
+          return ret;
+        }
+
+	stateToVisit.push_back(nextIndex);
+      }
+    } // each wmove
+  } // while loop
+
+  return ret;
+}
+
+std::vector<int> osl::record::opening::
+WeightedBook::getParents(const int target_state_index)
+{
+  std::vector<int> ret;
+
+  if (getStartState() == target_state_index)
+    return ret;
+  
+  bool states[getTotalState()]; // mark states that have been visited.
+  memset(states, 0, sizeof(bool) * getTotalState());
+  osl::stl::vector<int> stateToVisit;
+  stateToVisit.push_back(getStartState());
+
+  while (!stateToVisit.empty())
+  {
+    const int stateIndex = stateToVisit.back();
+    stateToVisit.pop_back();
+    states[stateIndex] = true;
+
+    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
+    const WMoveContainer moves = getMoves(stateIndex);
+    for (WMoveContainer::const_iterator each = moves.begin();
+         each != moves.end(); ++each)
+    {
+      const int nextIndex = each->getStateIndex();
+
+      if (nextIndex == target_state_index)
+        ret.push_back(stateIndex);
+
+      if (! states[nextIndex])
+	stateToVisit.push_back(nextIndex);
+    } // each wmove
+  } // while loop
+
+  return ret;
 }
 
 // ;;; Local Variables:
