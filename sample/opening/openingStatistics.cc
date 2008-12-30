@@ -259,13 +259,21 @@ void doMain(const std::string& file_name)
 
     const int stateIndex  = book.getStateIndex(*state_to_compare);
     const std::vector<int> parents = book.getParents(stateIndex);
-    int i = 0;
-    for (std::vector<int>::const_iterator each = parents.begin();
-         each != parents.end(); ++each, ++i)
+    if (parents.empty())
     {
-      std::cout << boost::format("--- Parent: %g ---\n ") % i;
-      showInfoOfState(book, *each);
+      std::cout << "\nNo parent\n";
     }
+    else
+    {
+      int i = 0;
+      for (std::vector<int>::const_iterator each = parents.begin();
+           each != parents.end(); ++each, ++i)
+      {
+        std::cout << boost::format("\n--- Parent: %g ---\n ") % i;
+        showInfoOfState(book, *each);
+      }
+    }
+
   }
 }
 
