@@ -29,12 +29,17 @@ osl::PtypeO osl::record::usi::
 charToPtypeO(char c)
 {
   const Ptype ptype = psn::charToPtype(toupper(c));
+  if (ptype == PTYPE_EMPTY)
+    throw ParseError("Invalid piece character: " + c);
   const Player pl = isupper(c) ? BLACK : WHITE;
   return newPtypeO(pl, ptype);
 }
 
 void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
 {
+  if (word.empty())
+    throw ParseError(word);
+
   state.init();
   int x=9, y=1;
   for (size_t i=0; i<word.size(); ++i) {
@@ -44,26 +49,33 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
       state.setPiece(getOwner(ptypeo), Position(x,y), getPtype(ptypeo));
       --x;
     } else if (c == '+') {
-      assert(i+1<word.size());
+      if ( (i+1) >= word.size() )
+        throw ParseError(word);
       const char next = word[i+1];
-      assert(isalpha(next));
+      if (!isalpha(next))
+        throw ParseError(word);
       const PtypeO ptypeo = charToPtypeO(next);
-      assert(canPromote(ptypeo));
+      if (!canPromote(ptypeo))
+        throw ParseError(word);
       const PtypeO promoted = promote(ptypeo);
       state.setPiece(getOwner(promoted), Position(x,y), getPtype(promoted));
       --x;
       ++i;
     } else if (c == '/') {
-      assert(x == 0);
+      if (x != 0)
+        throw ParseError(word);
       x = 9;
       ++y;
     } else if (isdigit(c)) {
       const int n = c - '0';
+      if (n == 0)
+        throw ParseError(word);
       x -= n;
-      assert(x >= 0);
     } else {
-      std::cerr << "usi: unknown input " << c << "\n";
+      throw ParseError("usi: unknown input " + c);
     }
+    if (x < 0 || x > 9 || y < 0 || y > 9)
+      throw ParseError(word);
   }
 }
 
@@ -85,11 +97,13 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVe
   if (word == "startpos") 
     state.init(HIRATE);
   else {
-    assert(word == "sfen");
+    if (word != "sfen")
+        throw ParseError(word);
     is >> word;
     parseBoard(word, state);
     is >> word;
-    assert(word == "b" || word == "w");
+    if (word != "b" && word != "w")
+        throw ParseError(word);
     state.setTurn((word == "b") ? BLACK : WHITE);
     is >> word;
     if (word != "-") {
@@ -102,8 +116,11 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVe
 	  prefix = 1;
 	}
 	else {
-	  assert(isdigit(word[i]));
+	  if (!isdigit(word[i]))
+            throw ParseError(word);
 	  prefix = word[i] - '0';
+          if (prefix == 0)
+            throw ParseError(word);
 	}
       }
     }
@@ -114,7 +131,8 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVe
   }
   if (! (is >> word))
     return;
-  assert(word == "moves");
+  if (word != "moves")
+    throw ParseError(word);
   SimpleState state_copy = state;
   while (is >> word) {
     Move m = strToMove(word, state_copy);

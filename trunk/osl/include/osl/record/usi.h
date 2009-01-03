@@ -6,6 +6,7 @@
 #include "osl/move.h"
 #include "osl/container/moveVector.h"
 #include <string>
+#include <stdexcept>
 
 namespace osl
 {
@@ -21,7 +22,21 @@ namespace osl
       PtypeO charToPtypeO(char);
 
       const std::string show(Move);
-      /** 盤面を取得 */
+
+      class ParseError : public std::invalid_argument
+      {
+      public:
+        ParseError(const std::string& msg = "")
+          : invalid_argument(msg)
+        { }
+      };
+
+      /** 
+       * 盤面を取得する. 
+       * board文字列が不正なときは、ParseErrorがthrowされる. 
+       * @param board USIの文字列
+       * @param state boardの解析結果が出力される
+       */
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
       void parse(const std::string& line, state::SimpleState&);

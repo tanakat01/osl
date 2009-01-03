@@ -99,7 +99,6 @@ charToPtype(char c)
   case 'R': return ROOK;
   case 'K': return KING;
   default:
-    assert("unknown psn char"==0);
     return PTYPE_EMPTY;
   }
 }
