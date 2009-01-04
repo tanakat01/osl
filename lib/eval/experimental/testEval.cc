@@ -146,6 +146,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeYY>(is);
   read_count += setUpOne<PawnPtypeOPtypeOY>(is);
   read_count += setUpOne<PawnDropX>(is);
+  read_count += setUpOne<King3Pieces>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -337,12 +338,27 @@ TestEval::TestEval(const NumEffectState &state)
 
   promoted_minor_piece = PromotedMinorPieces::eval(state);
 
-  effected_mask[PlayerTraits<BLACK>::index] = state.effectedMask(BLACK);
-  effected_mask[PlayerTraits<WHITE>::index] = state.effectedMask(WHITE);
+  effected_mask[PlayerTraits<BLACK>::index] =
+    effected_mask_for_attacked[PlayerTraits<BLACK>::index] =
+    state.effectedMask(BLACK);
+  effected_mask[PlayerTraits<WHITE>::index] =
+    effected_mask_for_attacked[PlayerTraits<WHITE>::index] =
+    state.effectedMask(WHITE);
+  mask_t black_ppawn =
+    effected_mask_for_attacked[PlayerTraits<BLACK>::index].selectBit<PAWN>() &
+    state.promotedPieces().getMask<PAWN>();
+  mask_t white_ppawn =
+    effected_mask_for_attacked[PlayerTraits<WHITE>::index].selectBit<PAWN>() &
+    state.promotedPieces().getMask<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<BLACK>::index].clearBit<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<WHITE>::index].clearBit<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<BLACK>::index].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
+  effected_mask_for_attacked[PlayerTraits<WHITE>::index].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   nosupport = KingPieceRelativeNoSupport::eval(state);
   non_pawn_attacked = NonPawnAttacked::eval(state);
 
   ptype_yy = PtypeYY::eval(state);
+  king3pieces = King3Pieces::eval(state);
   invalidateCache();
 }
 
@@ -615,14 +631,30 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   nosupport = KingPieceRelativeNoSupport::evalWithUpdate(new_state, last_move,
 							 effected_mask,
 							 nosupport);
-  non_pawn_attacked = NonPawnAttacked::evalWithUpdate(new_state,
-						      last_move,
-						      effected_mask,
-						      non_pawn_attacked);
-  effected_mask[PlayerTraits<BLACK>::index] = new_state.effectedMask(BLACK);
-  effected_mask[PlayerTraits<WHITE>::index] = new_state.effectedMask(WHITE);
+  non_pawn_attacked =
+    NonPawnAttacked::evalWithUpdate(new_state,
+				    last_move,
+				    effected_mask_for_attacked,
+				    non_pawn_attacked);
+  effected_mask[PlayerTraits<BLACK>::index] =
+    effected_mask_for_attacked[PlayerTraits<BLACK>::index] =
+    new_state.effectedMask(BLACK);
+  effected_mask[PlayerTraits<WHITE>::index] =
+    effected_mask_for_attacked[PlayerTraits<WHITE>::index] =
+    new_state.effectedMask(WHITE);
+  mask_t black_ppawn =
+    effected_mask_for_attacked[PlayerTraits<BLACK>::index].selectBit<PAWN>() &
+    new_state.promotedPieces().getMask<PAWN>();
+  mask_t white_ppawn =
+    effected_mask_for_attacked[PlayerTraits<WHITE>::index].selectBit<PAWN>() &
+    new_state.promotedPieces().getMask<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<BLACK>::index].clearBit<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<WHITE>::index].clearBit<PAWN>();
+  effected_mask_for_attacked[PlayerTraits<BLACK>::index].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
+  effected_mask_for_attacked[PlayerTraits<WHITE>::index].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
 
   ptype_yy = PtypeYY::evalWithUpdate(new_state, last_move, ptype_yy);
+  king3pieces = King3Pieces::evalWithUpdate(new_state, last_move, king3pieces);
   invalidateCache();
 }
 
