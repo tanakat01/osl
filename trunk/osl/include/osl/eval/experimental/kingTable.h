@@ -500,6 +500,40 @@ namespace osl
 	enum { X_DIM = 3000, Y_DIM = 3240, DIM = (X_DIM + Y_DIM) * 2};
 	static void setUp(const Weights &weigths);
       };
+
+      class King3Pieces
+      {
+      public:
+	enum { ONE_DIM = 3072, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+	static CArray<int, 2> evalWithUpdate(const NumEffectState &state,
+					     Move last_move,
+					     const CArray<int, 2> &last_value);
+      private:
+	enum Direction
+	{
+	  HORIZONTAL = 0,
+	  VERTICAL,
+	  DIAGONAL,
+	};
+	template <Player King, Direction Dir>
+	static int index(PtypeO p1, PtypeO p2)
+	{
+	  if (King == WHITE)
+	  {
+	    if (isPiece(p1))
+	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	    if (isPiece(p2))
+	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	  }
+	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir;
+	}
+	template <Player King>
+	static void evalOne(const NumEffectState &state,
+			    CArray<int, 2> &result);
+	static CArray<int, 3072> opening_table, ending_table;
+      };
     }
   }
 }

@@ -1434,7 +1434,9 @@ NonPawnAttacked::eval(const NumEffectState &state)
   CArray<int, 4> result = {{0, 0}};
   PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
   black_attacked.reset(state.getKingPiece<BLACK>().number());
+  mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
   black_attacked.clearBit<PAWN>();
+  black_attacked.orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
   PieceMask black_with_support = state.effectedMask(BLACK) & black_attacked;
   PieceMask black_without_support = (~state.effectedMask(BLACK)) & black_attacked;
   while (black_with_support.any())
@@ -1460,7 +1462,9 @@ NonPawnAttacked::eval(const NumEffectState &state)
 
   PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
   white_attacked.reset(state.getKingPiece<WHITE>().number());
+  mask_t white_ppawn = state.promotedPieces().getMask<PAWN>() & white_attacked.selectBit<PAWN>();
   white_attacked.clearBit<PAWN>();
+  white_attacked.orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   PieceMask white_with_support = state.effectedMask(WHITE) & white_attacked;
   PieceMask white_without_support = (~state.effectedMask(WHITE)) & white_attacked;
   while (white_with_support.any())
@@ -1494,16 +1498,21 @@ NonPawnAttacked::evalWithUpdate(
   const CArray<int, 4> &last_value)
 {
   CArray<PieceMask, 2> effected_mask = effected;
-  effected_mask[0].clearBit<PAWN>();
-  effected_mask[1].clearBit<PAWN>();
   effected_mask[0].clearBit<KING>();
   effected_mask[1].clearBit<KING>();
   CArray<PieceMask, 2> new_mask = {{
       state.effectedMask(BLACK),
       state.effectedMask(WHITE)
     }};
+
+  mask_t black_ppawn =
+    new_mask[0].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+  mask_t white_ppawn =
+    new_mask[1].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
   new_mask[0].clearBit<PAWN>();
   new_mask[1].clearBit<PAWN>();
+  new_mask[0].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
+  new_mask[1].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   new_mask[0].clearBit<KING>();
   new_mask[1].clearBit<KING>();
   CArray<int, 4> result = last_value;
@@ -1556,7 +1565,7 @@ NonPawnAttacked::evalWithUpdate(
     }
   }
   const Ptype captured = moved.capturePtype();
-  if (captured != PTYPE_EMPTY && unpromote(captured) != PAWN)
+  if (captured != PTYPE_EMPTY && captured != PAWN)
   {
     PieceMask captured_mask =
       effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
