@@ -28,11 +28,8 @@ namespace osl{
     template void AddEffect<BLACK, true>::generate(const NumEffectState&, Position, store_t&);
     template void AddEffect<WHITE, true>::generate(const NumEffectState&, Position, store_t&);
 
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
     template void AddEffect<BLACK, true>::generate<move_action::SafeFilter<BLACK, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<BLACK, move_action::Store>&);
     template void AddEffect<WHITE, true>::generate<move_action::SafeFilter<WHITE, move_action::Store> >(NumEffectState const&, Position, move_action::SafeFilter<WHITE, move_action::Store>&);
-#endif
-
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

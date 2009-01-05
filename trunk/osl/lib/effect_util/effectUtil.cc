@@ -75,12 +75,10 @@ namespace osl
     PtypeO ptypeo,
     PieceVector& out);
 
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Position, Piece);
   template Piece 
   EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Position, Piece);
-#endif
 }
 
 struct osl::effect_util::EffectUtil::SelectMostValuable

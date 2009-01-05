@@ -10,7 +10,7 @@ namespace osl
     // explicit template instantiation
     template struct Promote<BLACK, move_action::Store,true>;
     template struct Promote<WHITE, move_action::Store,true>;
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+
     template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)10>(NumEffectState const&, osl::move_action::Store&);
     template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)11>(NumEffectState const&, osl::move_action::Store&);
     template void osl::move_generator::Promote<(osl::Player)0, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)12>(NumEffectState const&, osl::move_action::Store&);
@@ -24,7 +24,6 @@ namespace osl
     template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)13>(NumEffectState const&, osl::move_action::Store&);
     template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)14>(NumEffectState const&, osl::move_action::Store&);
     template void osl::move_generator::Promote<(osl::Player)-1, osl::move_action::Store, true>::generateMovesPtype<(osl::Ptype)15>(NumEffectState const&, osl::move_action::Store&);
-#endif
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

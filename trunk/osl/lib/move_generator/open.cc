@@ -20,10 +20,9 @@ namespace osl
   (const NumEffectState&, Piece,
    move_action::SafeFilter<WHITE,move_action::Store>&,
    Position,Direction);
-#ifdef NEED_EXTRA_TEMPLATE_INSTANTIATION
+
   template void move_generator::Open<BLACK>::generate<move_action::Store>(NumEffectState const&, Piece, move_action::Store&, Position, Direction);
   template void move_generator::Open<WHITE>::generate<move_action::Store>(NumEffectState const&, Piece, move_action::Store&, Position, Direction);
-#endif
 }
 
 // ;;; Local Variables:
