@@ -65,8 +65,13 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask 
   if(p.canMoveOn<altP>()){ // 自分の駒か空白
     if(!state.hasEffectBy(P,pos)) // 自分の利きがない
       return 0x10100u<<static_cast<int>(Dir);
-    else if(p.isEmpty() &&
-	    !hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense)){ // 相手の利きが少ない
+  }
+  else if(p.isEdge())
+    return 0u;
+  const bool has_enough_effect = hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense);
+  if(p.canMoveOn<altP>()){ // 自分の駒か空白
+    if(p.isEmpty() &&
+       !has_enough_effect){ // 相手の利きが少ない
       // 香車の前の金のように，追加利きを入れないと弱い
       if(state.countEffect(P,pos)>=2 ||
 	 effect_util::AdditionalEffect::hasEffect(state,pos,P))
@@ -78,8 +83,9 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask 
       return 0x10000u<<static_cast<int>(Dir);
     }
   }
-  else if(!p.isEdge()){
-    if(hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense)) return 0;
+  else {
+    assert(!p.isEdge());
+    if(has_enough_effect) return 0;
     if(state.countEffect(P,pos)>=2 ||
        effect_util::AdditionalEffect::hasEffect(state,pos,P))
       return 0x1000000u<<static_cast<int>(Dir);
