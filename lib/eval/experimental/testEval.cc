@@ -147,6 +147,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnPtypeOPtypeOY>(is);
   read_count += setUpOne<PawnDropX>(is);
   read_count += setUpOne<King3Pieces>(is);
+  read_count += setUpOne<King3PiecesXY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
