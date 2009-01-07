@@ -1231,6 +1231,10 @@ int osl::eval::experimental::King25EmptyAbs<Opening>::evalWithUpdate(
 
 osl::misc::CArray<int, 3072> osl::eval::experimental::King3Pieces::opening_table;
 osl::misc::CArray<int, 3072> osl::eval::experimental::King3Pieces::ending_table;
+osl::misc::CArray<int, 15360> osl::eval::experimental::King3Pieces::opening_x_table;
+osl::misc::CArray<int, 15360> osl::eval::experimental::King3Pieces::ending_x_table;
+osl::misc::CArray<int, 27648> osl::eval::experimental::King3Pieces::opening_y_table;
+osl::misc::CArray<int, 27648> osl::eval::experimental::King3Pieces::ending_y_table;
 
 void osl::eval::experimental::King3Pieces::setUp(const Weights &weights)
 {
@@ -1238,6 +1242,20 @@ void osl::eval::experimental::King3Pieces::setUp(const Weights &weights)
   {
     opening_table[i] = weights.value(i);
     ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::King3PiecesXY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < X_DIM; ++i)
+  {
+    King3Pieces::opening_x_table[i] = weights.value(i);
+    King3Pieces::ending_x_table[i] = weights.value(i + ONE_DIM);
+  }
+  for (int i = 0; i < Y_DIM; ++i)
+  {
+    King3Pieces::opening_y_table[i] = weights.value(i + X_DIM);
+    King3Pieces::ending_y_table[i] = weights.value(i + ONE_DIM + X_DIM);
   }
 }
 
@@ -1250,8 +1268,28 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
     index<King, VERTICAL>(
       state.getPieceAt(king + DirectionPlayerTraits<U, King>::offset()).ptypeO(),
       state.getPieceAt(king + DirectionPlayerTraits<D, King>::offset()).ptypeO());
+  const int vertical_index_x =
+    indexX<King, VERTICAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<U, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<D, King>::offset()).ptypeO());
+  const int vertical_index_y =
+    indexY<King, VERTICAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<U, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<D, King>::offset()).ptypeO());
   const int horizontal_index =
     index<King, HORIZONTAL>(
+      state.getPieceAt(king + DirectionPlayerTraits<L, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<R, King>::offset()).ptypeO());
+  const int horizontal_index_x =
+    indexX<King, HORIZONTAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<L, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<R, King>::offset()).ptypeO());
+  const int horizontal_index_y =
+    indexY<King, HORIZONTAL>(
+      king,
       state.getPieceAt(king + DirectionPlayerTraits<L, King>::offset()).ptypeO(),
       state.getPieceAt(king + DirectionPlayerTraits<R, King>::offset()).ptypeO());
   const int diagonal_index1 =
@@ -1262,12 +1300,40 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
     index<King, DIAGONAL>(
       state.getPieceAt(king + DirectionPlayerTraits<UR, King>::offset()).ptypeO(),
       state.getPieceAt(king + DirectionPlayerTraits<DL, King>::offset()).ptypeO());
+  const int diagonal_index1_x =
+    indexX<King, DIAGONAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<UL, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<DR, King>::offset()).ptypeO());
+  const int diagonal_index2_x=
+    indexX<King, DIAGONAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<UR, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<DL, King>::offset()).ptypeO());
+  const int diagonal_index1_y =
+    indexY<King, DIAGONAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<UL, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<DR, King>::offset()).ptypeO());
+  const int diagonal_index2_y =
+    indexY<King, DIAGONAL>(
+      king,
+      state.getPieceAt(king + DirectionPlayerTraits<UR, King>::offset()).ptypeO(),
+      state.getPieceAt(king + DirectionPlayerTraits<DL, King>::offset()).ptypeO());
   const int opening_value =
     opening_table[vertical_index] + opening_table[horizontal_index] +
-    opening_table[diagonal_index1] + opening_table[diagonal_index2];
+    opening_table[diagonal_index1] + opening_table[diagonal_index2] +
+    opening_x_table[vertical_index_x] + opening_x_table[horizontal_index_x] +
+    opening_x_table[diagonal_index1_x] + opening_x_table[diagonal_index2_x] +
+    opening_y_table[vertical_index_y] + opening_y_table[horizontal_index_y] +
+    opening_y_table[diagonal_index1_y] + opening_y_table[diagonal_index2_y];
   const int ending_value =
     ending_table[vertical_index] + ending_table[horizontal_index] +
-    ending_table[diagonal_index1] + ending_table[diagonal_index2];
+    ending_table[diagonal_index1] + ending_table[diagonal_index2] +
+    ending_x_table[vertical_index_x] + ending_x_table[horizontal_index_x] +
+    ending_x_table[diagonal_index1_x] + ending_x_table[diagonal_index2_x] +
+    ending_y_table[vertical_index_y] + ending_y_table[horizontal_index_y] +
+    ending_y_table[diagonal_index1_y] + ending_y_table[diagonal_index2_y];
   if (King == BLACK)
   {
     result[0] += opening_value;

@@ -503,6 +503,7 @@ namespace osl
 
       class King3Pieces
       {
+	friend class King3PiecesXY;
       public:
 	enum { ONE_DIM = 3072, DIM = ONE_DIM * 2 };
 	static void setUp(const Weights &weights);
@@ -529,10 +530,64 @@ namespace osl
 	  }
 	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir;
 	}
+	template <Player King, Direction Dir>
+	static int indexY(const Position king_position,
+			  PtypeO p1, PtypeO p2)
+	{
+	  if (King == WHITE)
+	  {
+	    if (isPiece(p1))
+	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	    if (isPiece(p2))
+	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	  }
+	  const int king_y = (King == BLACK ? king_position.y() :
+			      10 - king_position.y());
+	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir
+	    + (king_y - 1) * 32 * 32 * 3;
+	}
+	template <Player King, Direction Dir>
+	static int indexX(const Position king_position,
+			  PtypeO p1, PtypeO p2)
+	{
+	  if (King == WHITE)
+	  {
+	    if (isPiece(p1))
+	      p1 = newPtypeO(alt(getOwner(p1)), getPtype(p1));
+	    if (isPiece(p2))
+	      p2 = newPtypeO(alt(getOwner(p2)), getPtype(p2));
+	  }
+	  const int king_x = (king_position.x() > 5 ? 10 - king_position.x() :
+			      king_position.x());
+	  if (Dir == HORIZONTAL &&
+	      ((King == BLACK && king_position.x() >= 6) ||
+	       (King == WHITE && king_position.x() <= 4)))
+	  {
+	    PtypeO tmp = p1;
+	    p1 = p2; p2 = tmp;
+	  }
+	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir
+	    + (king_x - 1) * 32 * 32 * 3;
+	}
 	template <Player King>
 	static void evalOne(const NumEffectState &state,
 			    CArray<int, 2> &result);
 	static CArray<int, 3072> opening_table, ending_table;
+	static CArray<int, 15360> opening_x_table, ending_x_table;
+	static CArray<int, 27648> opening_y_table, ending_y_table;
+      };
+
+      class King3PiecesXY
+      {
+      public:
+	enum
+	{
+	  X_DIM = 32 * 32 * 3 * 5,
+	  Y_DIM = 32 * 32 * 3 * 9,
+	  ONE_DIM = X_DIM + Y_DIM,
+	  DIM = ONE_DIM * 2,
+	};
+	static void setUp(const Weights &weights);
       };
     }
   }
