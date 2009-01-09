@@ -467,11 +467,13 @@ namespace osl
 	friend class King25EffectEachBothOpening;
 	friend class King25EffectEachBothEnding;
 	friend class King25EffectEachXY;
+	friend class King25EffectEachKXY;
       private:
 	static CArray<int, 5 * 3 * 8 * 3> opening_table;
 	static CArray<int, 5 * 3 * 8 * 3> ending_table;
 	static CArray<int, 3000> opening_x_table, ending_x_table;
 	static CArray<int, 3240> opening_y_table, ending_y_table;
+	static CArray<int, 27000> opening_xy_table, ending_xy_table;
 	static CArray<int, 256> effect_state_table;
 	template <Player Defense>
 	static int effectStateIndex3(const NumEffectState &state,
@@ -479,7 +481,7 @@ namespace osl
 	template <Player Defense>
 	static void index(const NumEffectState &state, Position king,
 			  Position target,
-			  int &index_x, int &index_y,
+			  int &index_x, int &index_y, int &index_xy,
 			  int rel_x, int rel_y, int king_x, int king_y, int x_diff
 			  );
 	template <osl::Player Defense>
@@ -498,6 +500,13 @@ namespace osl
       {
       public:
 	enum { X_DIM = 3000, Y_DIM = 3240, DIM = (X_DIM + Y_DIM) * 2};
+	static void setUp(const Weights &weigths);
+      };
+
+      class King25EffectEachKXY
+      {
+      public:
+	enum { ONE_DIM = 27000, DIM = ONE_DIM * 2 };
 	static void setUp(const Weights &weigths);
       };
 
