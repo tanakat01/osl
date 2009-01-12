@@ -79,8 +79,8 @@ rule my-rule ( properties * )
     # +++++ GCC on all platforms +++++
     if <toolset>gcc in $(properties) || <toolset>darwin in $(properties)
     {
-        result += <define>_REENTRANT <define>NEED_EXTRA_TEMPLATE_INSTANTIATION ;
-        result += <cxxflags>"-pipe -fno-strict-aliasing" ;
+        result += <define>_REENTRANT ;
+        result += <cxxflags>"-pipe" ;
 
         if <optimization>speed in $(properties)
         {
