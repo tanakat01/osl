@@ -21,6 +21,9 @@ namespace osl
       vector(size_t s, const T& val) : base_t(s,val)
       {
       }
+      vector(const typename base_t::const_iterator it1, const typename base_t::const_iterator it2)
+        : base_t(it1, it2)
+      {}
       ~vector();
     };
     template <class T>
