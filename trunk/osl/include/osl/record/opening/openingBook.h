@@ -165,9 +165,11 @@ namespace osl
 	int startState;
 	std::ifstream ifs;
       public:
+        typedef vector<WMove> WMoveContainer;
+
 	WeightedBook(const char *filename);
 	~WeightedBook();
-	vector<WMove> getMoves(int stateIndex);
+	WMoveContainer getMoves(int stateIndex);
 	int getWhiteWinCount(int stateIndex);
 	int getBlackWinCount(int stateIndex);
         osl::record::CompactBoard getCompactBoard(int stateIndex);
@@ -182,10 +184,22 @@ namespace osl
          */
         std::vector<int> getParents(const int stateIndex);
         /** 
-         * As traversing the 'tree', return a state index for the state.
-         * @return state index if any; otherwise -1.
+         * As traversing the 'tree', find a state index of the state.
+         * Note that zero-weighted moves are visited.
+         *
+         * @param state to find
+         * @return a state index of the state; if it is not found, return -1.
          */
         int getStateIndex(const SimpleState& state);
+        /** 
+         * As traversing the 'tree', find a state index of the state reached
+         * by applying the moves from the initial state.
+         * Note that zero-weighted moves are visited.
+         *
+         * @param moves to apply
+         * @return state index; if it is not found, return -1.
+         */
+        int getStateIndex(const vector<Move>& moves);
       private:
 	void seek(int offset);
 	static const int HEADER_SIZE = 16;

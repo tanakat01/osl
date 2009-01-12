@@ -125,7 +125,7 @@ WeightedBook::seek(int offset)
   ifs.seekg(offset,std::ios::beg);
 }
 
-osl::vector<osl::record::opening::WMove> osl::record::opening::
+osl::record::opening::WeightedBook::WMoveContainer osl::record::opening::
 WeightedBook::getMoves(int stateIndex)
 {
   assert(stateIndex >= 0);
@@ -246,7 +246,6 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for)
     stateToVisit.pop_back();
     states[stateIndex] = true;
 
-    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
     const WMoveContainer moves = getMoves(stateIndex);
     for (WMoveContainer::const_iterator each = moves.begin();
          each != moves.end(); ++each)
@@ -269,6 +268,28 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for)
   return ret;
 }
 
+int osl::record::opening::
+WeightedBook::getStateIndex(const osl::vector<osl::Move>& moves)
+{
+  int state_index = getStartState();
+  osl::vector<osl::Move>::const_iterator each = moves.begin();
+  for (; each != moves.end(); ++each)
+  {
+    const WMoveContainer wmoves = getMoves(state_index);
+    WMoveContainer::const_iterator it = wmoves.begin();
+    for (; it != wmoves.end(); ++it)
+      if (it->getMove() == *each) break;
+    if (it != wmoves.end())
+    {
+      state_index = it->getStateIndex(); // next state to visit
+      continue;
+    }
+    return -1; // not found
+  }
+  return state_index;
+}
+
+
 std::vector<int> osl::record::opening::
 WeightedBook::getParents(const int target_state_index)
 {
@@ -288,7 +309,6 @@ WeightedBook::getParents(const int target_state_index)
     stateToVisit.pop_back();
     states[stateIndex] = true;
 
-    typedef std::vector<osl::record::opening::WMove> WMoveContainer;
     const WMoveContainer moves = getMoves(stateIndex);
     for (WMoveContainer::const_iterator each = moves.begin();
          each != moves.end(); ++each)
