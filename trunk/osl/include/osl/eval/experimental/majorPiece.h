@@ -311,6 +311,45 @@ namespace osl
 	enum { ONE_DIM = 19584, DIM = ONE_DIM * 4 };
 	static void setUp(const Weights & weights);
       };
+
+      class BishopHead
+      {
+	friend class BishopHeadKingRelative;
+      public:
+	enum { ONE_DIM = 32, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+      private:
+	static int index(Player player, PtypeO ptypeO)
+	{
+	  if (player == WHITE && isPiece(ptypeO))
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return ptypeOIndex(ptypeO);
+	}
+	static int indexK(Player player, PtypeO ptypeO, int x_diff, int y_diff)
+	{
+	  if (player == WHITE && isPiece(ptypeO))
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  if (player == WHITE)
+	  {
+	    y_diff = -y_diff;
+	  }
+	  return (ptypeOIndex(ptypeO) * 9 + x_diff) * 17 + y_diff + 8;
+	}
+	static CArray<int, 32> opening_table, ending_table;
+	static CArray<int, 4896> opening_king_table, ending_king_table;
+      };
+
+      class BishopHeadKingRelative
+      {
+      public:
+	enum { ONE_DIM = 4896, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+      };
     }
   }
 }
