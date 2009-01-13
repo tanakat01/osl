@@ -530,6 +530,68 @@ BishopEffectPieceKingRelative::setUp(const Weights &weights)
   }
 }
 
+osl::misc::CArray<int, 32> osl::eval::experimental::BishopHead::opening_table;
+osl::misc::CArray<int, 32> osl::eval::experimental::BishopHead::ending_table;
+osl::misc::CArray<int, 4896> osl::eval::experimental::BishopHead::opening_king_table;
+osl::misc::CArray<int, 4896> osl::eval::experimental::BishopHead::ending_king_table;
+
+
+void osl::eval::experimental::BishopHead::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::
+BishopHeadKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    BishopHead::opening_king_table[i] = weights.value(i);
+    BishopHead::ending_king_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+BishopHead::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit;
+       ++i)
+  {
+    const Piece p = state.getPieceOf(i);
+    if (p.isOnBoard() && !p.isPromoted())
+    {
+      const Position up = Board_Table.nextPosition(p.owner(), p.position(), U);
+      if (up.isOnBoard() && !state.hasEffectBy(p.owner(), up))
+      {
+	const Position king = state.getKingPosition(p.owner());
+	const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
+	const int idx = index(p.owner(), ptypeo);
+	const int index_k = indexK(p.owner(), ptypeo,
+				   std::abs(p.position().x() - king.x()),
+				   p.position().y() - king.y());
+	if (p.owner() == BLACK)
+	{
+	  result[0] += opening_table[idx] + opening_king_table[index_k];
+	  result[1] += ending_table[idx] + ending_king_table[index_k];
+	}
+	else
+	{
+	  result[0] -= (opening_table[idx] + opening_king_table[index_k]);
+	  result[1] -= (ending_table[idx] + ending_king_table[index_k]);
+	}
+      }
+    }
+  }
+  return result;
+}
+
+
 
 namespace osl
 {

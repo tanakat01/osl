@@ -149,6 +149,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King3Pieces>(is);
   read_count += setUpOne<King3PiecesXY>(is);
   read_count += setUpOne<King25EffectEachKXY>(is);
+  read_count += setUpOne<BishopHead>(is);
+  read_count += setUpOne<BishopHeadKingRelative>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -361,6 +363,7 @@ TestEval::TestEval(const NumEffectState &state)
 
   ptype_yy = PtypeYY::eval(state);
   king3pieces = King3Pieces::eval(state);
+  bishop_head = BishopHead::eval(state);
   invalidateCache();
 }
 
@@ -657,6 +660,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 
   ptype_yy = PtypeYY::evalWithUpdate(new_state, last_move, ptype_yy);
   king3pieces = King3Pieces::evalWithUpdate(new_state, last_move, king3pieces);
+  bishop_head = BishopHead::eval(new_state);
   invalidateCache();
 }
 
