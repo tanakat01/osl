@@ -151,6 +151,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectEachKXY>(is);
   read_count += setUpOne<BishopHead>(is);
   read_count += setUpOne<BishopHeadKingRelative>(is);
+  read_count += setUpOne<KnightCheckY>(is);
+  read_count += setUpOne<KnightHead>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -360,6 +362,7 @@ TestEval::TestEval(const NumEffectState &state)
   effected_mask_for_attacked[PlayerTraits<WHITE>::index].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   nosupport = KingPieceRelativeNoSupport::eval(state);
   non_pawn_attacked = NonPawnAttacked::eval(state);
+  knight_head = KnightHead::eval(state);
 
   ptype_yy = PtypeYY::eval(state);
   king3pieces = King3Pieces::eval(state);
@@ -661,6 +664,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   ptype_yy = PtypeYY::evalWithUpdate(new_state, last_move, ptype_yy);
   king3pieces = King3Pieces::evalWithUpdate(new_state, last_move, king3pieces);
   bishop_head = BishopHead::eval(new_state);
+  knight_head = KnightHead::eval(new_state);
   invalidateCache();
 }
 

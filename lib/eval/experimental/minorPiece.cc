@@ -929,6 +929,8 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 
 int osl::eval::experimental::KnightCheck::opening;
 int osl::eval::experimental::KnightCheck::ending;
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightCheck::opening_y_table;
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightCheck::ending_y_table;
 
 void osl::eval::experimental::KnightCheckOpening::setUp(const Weights &weights)
 {
@@ -940,19 +942,31 @@ void osl::eval::experimental::KnightCheckEnding::setUp(const Weights &weights)
   KnightCheck::ending = weights.value(0);
 }
 
+void osl::eval::experimental::
+KnightCheckY::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    KnightCheck::opening_y_table[i] = weights.value(i);
+    KnightCheck::ending_y_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
 osl::misc::CArray<int, 2> osl::eval::experimental::
 KnightCheck::eval(const NumEffectState &state)
 {
   CArray<int, 2> result = {{0, 0}};
   if (canCheck<BLACK>(state))
   {
-    result[0] += opening;
-    result[1] += ending;
+    const int index_y = indexY<BLACK>(state.getKingPosition<BLACK>().y());
+    result[0] += opening + opening_y_table[index_y];
+    result[1] += ending + ending_y_table[index_y];
   }
   if (canCheck<WHITE>(state))
   {
-    result[0] -= opening;
-    result[1] -= ending;
+    const int index_y = indexY<WHITE>(state.getKingPosition<WHITE>().y());
+    result[0] -= (opening + opening_y_table[index_y]);
+    result[1] -= (ending + ending_y_table[index_y]);
   }
   return result;
 }
@@ -1759,6 +1773,60 @@ NonPawnAttacked::evalWithUpdate(
     result[3] += ending_table[index_white_turn_old];
   }
 
+  return result;
+}
+
+
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightHead::opening_table;
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightHead::ending_table;
+
+void osl::eval::experimental::
+KnightHead::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    opening_table[i] = weights.value(i);
+    ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+KnightHead::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  for (int i = PtypeTraits<KNIGHT>::indexMin;
+       i < PtypeTraits<KNIGHT>::indexLimit;
+       ++i)
+  {
+    const Piece knight = state.getPieceOf(i);
+    if (knight.isOnBoard() && !knight.isPromoted())
+    {
+      const Position up = Board_Table.nextPosition(knight.owner(),
+						   knight.position(), U);
+      const Piece up_piece = state.getPieceAt(up);
+      if ((up_piece.isEmpty() && state.hasPieceOnStand<PAWN>(knight.owner()) &&
+	   !state.isPawnMaskSet(knight.owner(), knight.position().x()) &&
+	   state.countEffect(knight.owner(), up) >=
+	   state.countEffect(alt(knight.owner()), up)) ||
+	  (state.hasEffectByPtypeStrict<PAWN>(knight.owner(), up) &&
+	   (up_piece.isEmpty() || up_piece.owner() != knight.owner()) &&
+	   state.countEffect(knight.owner(), up) >
+	   state.countEffect(alt(knight.owner()), up)))
+      {
+	const int y = knight.position().y();
+	if (knight.owner() == BLACK)
+	{
+	  result[0] += opening_table[y - 1];
+	  result[1] += ending_table[y - 1];
+	}
+	else
+	{
+	  result[0] -= opening_table[9 - y];
+	  result[1] -= ending_table[9 - y];
+	}
+      }
+    }
+  }
   return result;
 }
 

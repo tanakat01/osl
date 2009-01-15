@@ -589,6 +589,7 @@ namespace osl
       {
 	friend class KnightCheckOpening;
 	friend class KnightCheckEnding;
+	friend class KnightCheckY;
       public:
 	enum { ONE_DIM = 1, DIM = 2};
 	static CArray<int, 2> eval(const NumEffectState &state);
@@ -622,7 +623,13 @@ namespace osl
 	  return false;
 	}
       private:
+	template <Player King>
+	static int indexY(int y) 
+	{
+	  return (King == BLACK ? y - 1 : 9 - y) ;
+	}
 	static int opening, ending;
+	static CArray<int, 9> opening_y_table, ending_y_table;
       };
       class KnightCheckOpening
       {
@@ -635,6 +642,23 @@ namespace osl
       public:
 	enum { DIM = 1 };
 	static void setUp(const Weights &weights);
+      };
+
+      class KnightCheckY
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+      };
+
+      class KnightHead
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+      private:
+	static CArray<int, 9> opening_table, ending_table;
       };
 
       class PawnPtypeOPtypeO
