@@ -234,6 +234,17 @@ namespace osl
 	static void setUp(const Weights & weights);
       };
 
+      class RookPromoteDefense : public RookEffectBase
+      {
+      public:
+	enum { ONE_DIM = 256, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+	static CArray<int, 2> eval(const NumEffectState &state);
+      private:
+	static CArray<int, 256> promote_defense_opening_table;
+	static CArray<int, 256> promote_defense_ending_table;
+      };
+
       class BishopEffectBase
       {
 	friend class BishopEffectPiece;
