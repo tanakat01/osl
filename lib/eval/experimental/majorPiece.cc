@@ -228,7 +228,7 @@ void osl::eval::experimental::RookEffectBase::evalOne(
        pos += dir)
   {
     const int attack_index = index(Owner, alt_king, pos, dy == 0,
-			  rook.isPromoted());
+				   rook.isPromoted());
     const int defense_index =
       index(Owner, self_king, pos, dy == 0, rook.isPromoted());
     const int opening_weight = opening_attack_table[attack_index] +
@@ -361,6 +361,70 @@ RookEffectPieceKingRelative::setUp(const Weights &weights)
     piece_ending_defense_table[i] = weights.value(i + ONE_DIM * 3);
   }
 }
+
+
+
+osl::misc::CArray<int, 256> osl::eval::experimental::RookPromoteDefense::promote_defense_opening_table;
+osl::misc::CArray<int, 256> osl::eval::experimental::RookPromoteDefense::promote_defense_ending_table;
+
+void osl::eval::experimental::RookPromoteDefense::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    promote_defense_opening_table[i] = weights.value(i);
+    promote_defense_ending_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+osl::misc::CArray<int, 2> osl::eval::experimental::
+RookPromoteDefense::eval(const NumEffectState &state)
+{
+  CArray<int, 2> result = {{0, 0}};
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit;
+       ++i)
+  {
+    const Piece rook = state.getPieceOf(i);
+    if (rook.isOnBoard() && !rook.isPromoted() &&
+	!rook.position().canPromote(rook.owner()))
+    {
+      for (Position pos = Board_Table.nextPosition(rook.owner(),
+						   rook.position(), U);
+	   pos.isOnBoard();
+	   pos = Board_Table.nextPosition(rook.owner(),
+					  pos, U))
+      {
+	const Piece attacked = state.getPieceAt(pos);
+	if (!attacked.isEmpty())
+	{
+	  if (attacked.owner() != rook.owner())
+	  {
+	    const NumBitmapEffect effect = state.getEffect(pos);
+	    if (effect.countEffect(attacked.owner()) == 1)
+	    {
+	      PieceMask mask = effect & state.getOnBoardMask(attacked.owner());
+	      const Piece effect_piece = state.getPieceOf(mask.takeOneBit());
+	      const int index = attacked.ptype() * 16 + effect_piece.ptype();
+	      if (rook.owner() == BLACK)
+	      {
+		result[0] += promote_defense_opening_table[index];
+		result[1] += promote_defense_ending_table[index];
+	      }
+	      else
+	      {
+		result[0] -= promote_defense_opening_table[index];
+		result[1] -= promote_defense_ending_table[index];
+	      }
+	    }
+	  }
+	  break;
+	}
+      }
+    }
+  }
+  return result;
+}
+
 
 
 osl::misc::CArray<int, 612> osl::eval::experimental::BishopEffectBase::opening_attack_table;
