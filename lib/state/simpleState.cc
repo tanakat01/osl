@@ -20,6 +20,13 @@ osl::SimpleState::SimpleState(Handicap h) {
 }
 
 void osl::SimpleState::initPawnMask(){
+  for (size_t i = 0; i < PieceStand::order.size(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    stand_count[BLACK][ptype - PTYPE_BASIC_MIN] = countPiecesOnStandBit(BLACK, ptype);
+    stand_count[WHITE][ptype - PTYPE_BASIC_MIN] = countPiecesOnStandBit(WHITE, ptype);
+  }
+
   pawnMask[0].clearAll();
   pawnMask[1].clearAll();
   for(int num=PtypeTraits<PAWN>::indexMin;
@@ -50,6 +57,8 @@ void osl::SimpleState::init() {
   //  promoteMask.clearAll();
   stand_mask[BLACK].resetAll();
   stand_mask[WHITE].resetAll();
+  stand_count[BLACK].fill(0);
+  stand_count[WHITE].fill(0);
   used_mask.resetAll();
   pawnMask[0].clearAll();
   pawnMask[1].clearAll();
@@ -228,6 +237,25 @@ bool osl::SimpleState::isConsistent(bool show_error) const
 	if (show_error) std::cerr << p0 << " must be offboard" << std::endl;
 	return false;
       }
+    }
+  }
+  // mask
+  for (size_t i = 0; i < PieceStand::order.size(); ++i)
+  {
+    const Ptype ptype = PieceStand::order[i];
+    if (countPiecesOnStand(BLACK, ptype) 
+	!= countPiecesOnStandBit(BLACK, ptype)) {
+      if (show_error) std::cerr << "count stand BLACK " << ptype << " inconsistent\n"
+				<< *this << countPiecesOnStand(BLACK, ptype)
+				<< " " << countPiecesOnStandBit(BLACK, ptype) << std::endl;
+      return false;
+    }
+    if (countPiecesOnStand(WHITE, ptype)
+	!= countPiecesOnStandBit(WHITE, ptype)) {
+      if (show_error) std::cerr << "count stand WHITE " << ptype << " inconsistent\n" 
+				<< *this << countPiecesOnStand(WHITE, ptype)
+				<< " " << countPiecesOnStandBit(WHITE, ptype) << std::endl;
+      return false;
     }
   }
   // pawnMask;
@@ -678,8 +706,8 @@ DoUndoMoveLockSimple<osl::state::SimpleState>::
 
 osl::apply_move::
 DoUndoMoveLockDrop<osl::state::SimpleState>::
-DoUndoMoveLockDrop(SimpleState& s, Position t, Ptype ptype)
-  : state(s), to(t)
+DoUndoMoveLockDrop(SimpleState& s, Position t, Ptype pt)
+  : state(s), to(t), ptype(pt)
 {
   if(state.getTurn()==BLACK) {
     apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
@@ -702,11 +730,11 @@ DoUndoMoveLockDrop<osl::state::SimpleState>::
     state.clearPawn(state.getTurn(),to);
   if(state.getTurn()==BLACK) {
     apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>::
-      epilogue(state, to, oldPiece, num, numIndex, numLow);
+      epilogue(state, ptype, to, oldPiece, num, numIndex, numLow);
   }
   else{
     apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>::
-      epilogue(state, to, oldPiece, num, numIndex, numLow);
+      epilogue(state, ptype, to, oldPiece, num, numIndex, numLow);
   }
 }
 
@@ -744,11 +772,11 @@ DoUndoMoveLockCapture<osl::state::SimpleState>::
     state.setPawn(alt(state.getTurn()), to);
   if(state.getTurn()==BLACK) {
     apply_move::ApplyDoUndoCaptureMove<BLACK,SimpleState>::
-      epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
+      epilogue(state, from, to, target, capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
   }
   else{
     apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>::
-      epilogue(state, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
+      epilogue(state, from, to, target, capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
   }
 }
 

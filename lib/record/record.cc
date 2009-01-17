@@ -63,12 +63,13 @@ namespace record
   }
   void Record::setInitialState(const SimpleState& state){
     initialState=state;
+    initialState.initPawnMask();
   }
   const NumEffectState Record::getInitialState() const {
     if (! initialState.isConsistent(true))
     {
       const char *msg = "Record: bad initial state";
-      std::cerr << msg << "\n";
+      std::cerr << msg << " " << __FILE__ << " " << __LINE__ << "\n";
       throw CsaIOError(msg);
     }
     return NumEffectState(initialState);

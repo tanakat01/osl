@@ -124,6 +124,7 @@ void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVe
 	}
       }
     }
+    state.initPawnMask();
     int move_number; // will not be used
     if (! (is >> move_number))
       return;

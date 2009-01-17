@@ -84,7 +84,7 @@ namespace osl
 	state.setPiece(p.getOwner(), p.getPosition(), p.getPtype());
       }
       state.setTurn(turn);
-
+      state.initPawnMask();
       return state;
     }
 

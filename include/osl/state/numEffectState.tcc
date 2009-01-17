@@ -179,6 +179,7 @@ class osl::apply_move::DoUndoMoveLockDrop<osl::state::NumEffectState>
   typedef NumEffectState state_t;
   state_t& state;
   Position to;
+  Ptype ptype;
   Piece oldPiece;
   PtypeO ptypeO;
   int num, numIndex;
@@ -188,8 +189,8 @@ class osl::apply_move::DoUndoMoveLockDrop<osl::state::NumEffectState>
   CArray<bool,2> valid_pin_backup;
   CArray<PieceMask,2> effected_mask_backup; 
 public:
-  DoUndoMoveLockDrop(state_t& s, Position t, Ptype ptype)
-    : state(s), to(t)
+  DoUndoMoveLockDrop(state_t& s, Position t, Ptype pt)
+    : state(s), to(t), ptype(pt)
   {
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>::
@@ -209,11 +210,11 @@ public:
       state.clearPawn(state.getTurn(),to);
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>::
-	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
     }
     else{
       apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>::
-	epilogue(state, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
     }
   }
 };
