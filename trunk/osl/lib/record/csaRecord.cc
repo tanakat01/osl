@@ -125,6 +125,7 @@ namespace osl
 	  if(s.length()==1){
 	    state->setTurn(pl);
 	    rec->setInitialState(*state);
+	    state->initPawnMask();
 	  }
 	  else{ // actual moves
 	    const Move m = csa::strToMove(s,*state);
@@ -193,7 +194,6 @@ InputStream::load(Record* rec)
       line.erase(line.size()-1);
     csaParseLine(rv, line);
   }
-  state.initPawnMask();
   assert(state.isConsistent());
 }
 

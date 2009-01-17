@@ -30,6 +30,7 @@ namespace osl
   {
     SimpleState& state;
     Position to;
+    Ptype ptype;
     Piece oldPiece;
     int num, numIndex, numLow;
     bool pawnDrop;

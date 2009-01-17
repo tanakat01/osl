@@ -46,17 +46,18 @@ namespace osl
     public:
       static const bool hasPawnMask=true;
     protected:
-      PieceMask used_mask;
-      CArray<PieceMask,2> stand_mask;
       CArray<Piece,Position::SIZE> board __attribute__((aligned(16)));
       /**
        * 全てのpieceが登録されている
        */
       CArray<Piece,Piece::SIZE> pieces __attribute__((aligned(16)));
+      CArray<PieceMask,2> stand_mask;
       CArray<BitXmask,2> pawnMask;
+      CArray<CArray<char,PTYPE_SIZE-PTYPE_BASIC_MIN>,2> stand_count;
 
       /** 手番 */
       Player turn;
+      PieceMask used_mask;
 
       friend class osl::apply_move::ApplyDoUndoSimpleMove<BLACK,SimpleState>;
       friend class osl::apply_move::ApplyDoUndoSimpleMove<WHITE,SimpleState>;
@@ -163,38 +164,31 @@ namespace osl
       bool isOnBoard(int num) const {
 	return getPieceOf(num).isOnBoard();
       }
-      template<Ptype T>
-      bool hasPieceOnStand(Player P) const {
-	return (standMask(P).getMask(PtypeFuns<T>::indexNum) 
-		& mask_t::makeDirect(PtypeFuns<T>::indexMask)).any();
-      }
-      bool hasPieceOnStand(Player player,Ptype ptype) const{
-#if OSL_WORDSIZE == 64
-	/** 
-	 * Ptype_Table.getIndex(ptype)をconstant 0を返すように変更したので
-	 * 場合分けは本来不要のはず
-	 */
-	return (standMask(player).getMask(0)
-		& Ptype_Table.getMaskLow(ptype)).any();
-#elif OSL_WORDSIZE == 32
-	return (standMask(player).getMask(Ptype_Table.getIndex(ptype))
-		& Ptype_Table.getMaskLow(ptype)).any();
-#endif
-      }
       /**
        * 持駒の枚数を数える
        */
       int countPiecesOnStand(Player pl,Ptype ptype) const {
+	assert(isBasic(ptype));
+	return stand_count[pl][ptype-PTYPE_BASIC_MIN];
+      }
+      /** 後方互換 */
+      template <Ptype Type>
+      int countPiecesOnStand(Player pl) const {
+	return countPiecesOnStand(pl, Type);
+      }
+      bool hasPieceOnStand(Player player,Ptype ptype) const{
+	return countPiecesOnStand(player, ptype);
+      }
+      template<Ptype T>
+      bool hasPieceOnStand(Player P) const {
+	return countPiecesOnStand(P, T);
+      }
+    private:
+      int countPiecesOnStandBit(Player pl,Ptype ptype) const {
 	return (standMask(pl).getMask(Ptype_Table.getIndex(ptype))
 		& Ptype_Table.getMaskLow(ptype)).countBit();
       }
-      /** */
-      template <Ptype Type>
-      int countPiecesOnStand(Player pl) const {
-	assert(isBasic(Type));
-	return (standMask(pl).getMask(PtypeFuns<Type>::indexNum)
-		& mask_t::makeDirect(PtypeFuns<Type>::indexMask)).countBit();
-      }
+    public:
       /**
        * diff方向にあるPiece を求める. 
        * @return 盤外ならPTYPE_EDGE
@@ -391,15 +385,17 @@ namespace osl
 	s.setPieceOf(num,p);
 	s.setBoard(to,p);
 	s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
+	s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
       }
 
-      static void epilogue(state::SimpleState& s, Position to,
+      static void epilogue(state::SimpleState& s, Ptype ptype, Position to,
 			   Piece oldPiece, int num,
 			   int numIndex, int numLow)
       {
 	s.standMask(P).xorMask(numIndex,PieceMask::numToMask(numLow));
 	s.setBoard(to,Piece::EMPTY());
 	s.setPieceOf(num,oldPiece);
+	s.stand_count[P][ptype-PTYPE_BASIC_MIN]++;
       }
       template <typename F>
       static void doUndoDropMove(state::SimpleState& s, 
@@ -431,7 +427,7 @@ namespace osl
 	func(to);
 	s.changeTurn();
       }
-      epilogue(s, to, oldPiece, num, numIndex, numLow);
+      epilogue(s, ptype, to, oldPiece, num, numIndex, numLow);
     }
 
     template<Player P>
@@ -462,11 +458,12 @@ namespace osl
 	s.setPieceOf(num1,target.captured());
 	s.setBoard(to,newPiece);
 	s.setBoard(from,Piece::EMPTY());
+	s.stand_count[P][unpromote(capturePtype)-PTYPE_BASIC_MIN]++;
       }
 
       static 
       void epilogue(state::SimpleState& s, Position from, Position to, Piece target, 
-		    Piece oldPiece, int num0, 
+		    Ptype capturePtype, Piece oldPiece, int num0, 
 		    int num1, int num1Index, mask_t num1Mask)
       {
 	s.standMask(P).xorMask(num1Index,num1Mask);
@@ -474,6 +471,7 @@ namespace osl
 	s.setPieceOf(num1,target);
 	s.setBoard(from,oldPiece);
 	s.setBoard(to,target);
+	s.stand_count[P][unpromote(capturePtype)-PTYPE_BASIC_MIN]--;
       }
     };
   
@@ -514,7 +512,7 @@ namespace osl
       }
       s.changeTurn();
 
-      epilogue(s, from, to, target, oldPiece, num0, num1, num1Index, num1Mask);
+      epilogue(s, from, to, target, capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
     }
 
     template<> class DoUndoMoveLockSimple<state::SimpleState>;

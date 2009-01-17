@@ -774,7 +774,7 @@ namespace osl
 		    CArray<bool,2>& valid_pin_backup,
 		    CArray<PieceMask,2>& effected_mask_backup);
       static 
-      void epilogue(state_t& s, Position to, Piece oldPiece, 
+      void epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece, 
 		    int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 		    const CArray<PieceMask,2>& pin_backup,
 		    const CArray<bool,2>& valid_pin_backup,
@@ -810,7 +810,7 @@ namespace osl
 	  func(to);
 	  s.changeTurn();
 	}
-      epilogue(s, to, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup,effected_mask_backup);
+      epilogue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup,effected_mask_backup);
     }
 
     template<Player P>
@@ -1076,6 +1076,7 @@ prologue(state_t& s, Position to, Ptype ptype,
   s.setBoard(to,newPiece);
   s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to);
   s.standMask(P).xorMask(numIndex,numMask);
+  s.stand_count[P][ptype-PTYPE_BASIC_MIN]--;
   s.getOnBoardMask(P).xorMask(numIndex,numMask);
   const CArray<Position,2> kings = {{ 
     s.getKingPosition(P), s.getKingPosition(alt(P))
@@ -1097,13 +1098,14 @@ prologue(state_t& s, Position to, Ptype ptype,
 
 template<osl::Player P>
 void osl::apply_move::ApplyDoUndoDropMove<P,osl::state::NumEffectState>::
-epilogue(state_t& s, Position to, Piece oldPiece, 
+epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece, 
 	      int num, PtypeO ptypeO, int numIndex, mask_t numMask,
 	      const CArray<PieceMask,2>& pin_backup,
 	      const CArray<bool,2>& valid_pin_backup,
 	      const CArray<PieceMask,2>& effected_mask_backup)
 {
   s.standMask(P).xorMask(numIndex,numMask);
+  s.stand_count[P][ptype-PTYPE_BASIC_MIN]++;
   s.getOnBoardMask(P).xorMask(numIndex,numMask);
   s.setBoard(to,Piece::EMPTY());
   s.effects.template doEffect<NumBitmapEffect::Sub,false>(s,ptypeO,to,num);
@@ -1147,6 +1149,7 @@ prologue(state_t& s, Position from, Position to, Piece target,
   oldPtypeO=oldPiece.ptypeO();
   new_ptypeo=newPiece.ptypeO();
   capturePtypeO=target.ptypeO();
+  s.stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]++;
   s.effects.clearChangedEffects();
   s.effects.setChangedPieces(s.getEffect(to));
   s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,capturePtypeO,to,num1);
@@ -1195,6 +1198,7 @@ epilogue(state_t& s, Position from, Position to, Piece target,
 	      const CArray<PieceMask,2>& effected_mask_backup)
 {
   s.standMask(P).xorMask(num1Index,num1Mask);
+  s.stand_count[P][unpromote(getPtype(capturePtypeO))-PTYPE_BASIC_MIN]--;
   s.getOnBoardMask(PlayerTraits<P>::opponent).xorMask(num1Index,num1Mask);
   s.setPieceOf(num0,oldPiece);
   s.setPieceOf(num1,target);
