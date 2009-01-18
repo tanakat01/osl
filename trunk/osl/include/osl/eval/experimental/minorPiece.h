@@ -47,12 +47,18 @@ namespace osl
 	friend class PawnDropYOpening;
 	friend class PawnDropYEnding;
 	friend class PawnDropX;
+	friend class PawnDropPawnStand;
+	friend class PawnDropPawnStandX;
+	friend class PawnDropPawnStandY;
       private:
 	static CArray<int, 9> attack_opening_table, attack_ending_table;
 	static CArray<int, 9> defense_opening_table, defense_ending_table;
 	static CArray<int, 81> attack_y_opening_table, attack_y_ending_table;
 	static CArray<int, 81> defense_y_opening_table, defense_y_ending_table;
 	static CArray<int, 90> opening_x_table, ending_x_table;
+	static CArray<int, 18> opening_stand_table, ending_stand_table;
+	static CArray<int, 90> opening_x_stand_table, ending_x_stand_table;
+	static CArray<int, 162> opening_y_stand_table, ending_y_stand_table;
 	static int indexY(const Piece king, int x)
 	{
 	  const int king_y = (king.owner() == BLACK ?
@@ -78,7 +84,13 @@ namespace osl
  					     Move moved,
  					     const CArray<int, 2> &last_value)
 	{
-	  if (moved.ptype() == KING)
+	  Ptype captured = moved.capturePtype();
+	  if (moved.ptype() == KING ||
+	      (moved.isDrop() && moved.ptype() == PAWN &&
+	       !state.hasPieceOnStand<PAWN>(moved.player())) ||
+	      (captured != PTYPE_EMPTY &&
+	       unpromote(captured) == PAWN &&
+	       state.countPiecesOnStand<PAWN>(moved.player()) == 1))
 	  {
 	    return eval(state);
 	  }
@@ -116,6 +128,21 @@ namespace osl
 			      defense_y_ending_table[defense_index_y] +
 			      ending_x_table[attack_index_x] +
 			      ending_x_table[defense_index_x]);
+		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		{
+		  result[0] -= (opening_stand_table[attack_index] +
+				opening_stand_table[defense_index + 9] +
+				opening_y_stand_table[attack_index_y] +
+				opening_y_stand_table[defense_index_y + 81] +
+				opening_x_stand_table[attack_index_x] +
+				opening_x_stand_table[defense_index_x]);
+		  result[1] -= (ending_stand_table[attack_index] +
+				ending_stand_table[defense_index + 9] +
+				ending_y_stand_table[attack_index_y] +
+				ending_y_stand_table[defense_index_y + 81] +
+				ending_x_stand_table[attack_index_x] +
+				ending_x_stand_table[defense_index_x]);
+		}
 	      }
 	      else
 	      {
@@ -131,6 +158,21 @@ namespace osl
 			      defense_y_ending_table[defense_index_y] +
 			      ending_x_table[attack_index_x] +
 			      ending_x_table[defense_index_x]);
+		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		{
+		  result[0] += (opening_stand_table[attack_index] +
+				opening_stand_table[defense_index + 9] +
+				opening_y_stand_table[attack_index_y] +
+				opening_y_stand_table[defense_index_y + 81] +
+				opening_x_stand_table[attack_index_x] +
+				opening_x_stand_table[defense_index_x]);
+		  result[1] += (ending_stand_table[attack_index] +
+				ending_stand_table[defense_index + 9] +
+				ending_y_stand_table[attack_index_y] +
+				ending_y_stand_table[defense_index_y + 81] +
+				ending_x_stand_table[attack_index_x] +
+				ending_x_stand_table[defense_index_x]);
+		}
 	      }
 	    }
 	    if (moved.isPromote())
@@ -157,6 +199,21 @@ namespace osl
 			      defense_y_ending_table[defense_index_y] +
 			      ending_x_table[attack_index_x] +
 			      ending_x_table[defense_index_x]);
+		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		{
+		  result[0] += (opening_stand_table[attack_index] +
+				opening_stand_table[defense_index + 9] +
+				opening_y_stand_table[attack_index_y] +
+				opening_y_stand_table[defense_index_y + 81] +
+				opening_x_stand_table[attack_index_x] +
+				opening_x_stand_table[defense_index_x]);
+		  result[1] += (ending_stand_table[attack_index] +
+				ending_stand_table[defense_index + 9] +
+				ending_y_stand_table[attack_index_y] +
+				ending_y_stand_table[defense_index_y + 81] +
+				ending_x_stand_table[attack_index_x] +
+				ending_x_stand_table[defense_index_x]);
+		}
 	      }
 	      else
 	      {
@@ -172,11 +229,25 @@ namespace osl
 			      defense_y_ending_table[defense_index_y] +
 			      ending_x_table[attack_index_x] +
 			      ending_x_table[defense_index_x]);
+		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		{
+		  result[0] -= (opening_stand_table[attack_index] +
+				opening_stand_table[defense_index + 9] +
+				opening_y_stand_table[attack_index_y] +
+				opening_y_stand_table[defense_index_y + 81] +
+				opening_x_stand_table[attack_index_x] +
+				opening_x_stand_table[defense_index_x]);
+		  result[1] -= (ending_stand_table[attack_index] +
+				ending_stand_table[defense_index + 9] +
+				ending_y_stand_table[attack_index_y] +
+				ending_y_stand_table[defense_index_y + 81] +
+				ending_x_stand_table[attack_index_x] +
+				ending_x_stand_table[defense_index_x]);
+		}
 	      }
 	    }
 	  }
 
-	  Ptype captured = moved.capturePtype();
 	  if (captured == PAWN)
 	  {
 	    const int attack_index = index(kings[0], moved.to().x());
@@ -201,6 +272,21 @@ namespace osl
 			    defense_y_ending_table[defense_index_y] +
 			    ending_x_table[attack_index_x] +
 			    ending_x_table[defense_index_x]);
+	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
+	      {
+		result[0] -= (opening_stand_table[attack_index] +
+			      opening_stand_table[defense_index + 9] +
+			      opening_y_stand_table[attack_index_y] +
+			      opening_y_stand_table[defense_index_y + 81] +
+			      opening_x_stand_table[attack_index_x] +
+			      opening_x_stand_table[defense_index_x]);
+		result[1] -= (ending_stand_table[attack_index] +
+			      ending_stand_table[defense_index + 9] +
+			      ending_y_stand_table[attack_index_y] +
+			      ending_y_stand_table[defense_index_y + 81] +
+			      ending_x_stand_table[attack_index_x] +
+			      ending_x_stand_table[defense_index_x]);
+	      }
 	    }
 	    else
 	    {
@@ -216,6 +302,21 @@ namespace osl
 			    defense_y_ending_table[defense_index_y] +
 			    ending_x_table[attack_index_x] +
 			    ending_x_table[defense_index_x]);
+	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
+	      {
+		result[0] += (opening_stand_table[attack_index] +
+			      opening_stand_table[defense_index + 9] +
+			      opening_y_stand_table[attack_index_y] +
+			      opening_y_stand_table[defense_index_y + 81] +
+			      opening_x_stand_table[attack_index_x] +
+			      opening_x_stand_table[defense_index_x]);
+		result[1] += (ending_stand_table[attack_index] +
+			      ending_stand_table[defense_index + 9] +
+			      ending_y_stand_table[attack_index_y] +
+			      ending_y_stand_table[defense_index_y + 81] +
+			      ending_x_stand_table[attack_index_x] +
+			      ending_x_stand_table[defense_index_x]);
+	      }
 	    }
 	  }
 	  return result;
@@ -274,6 +375,24 @@ namespace osl
 	  }
 	  return diff*playerToMul(moved.player()) + last_value;
 	}
+      };
+      class PawnDropPawnStand
+      {
+      public:
+	enum { ONE_DIM = 18, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+      };
+      class PawnDropPawnStandX
+      {
+      public:
+	enum { ONE_DIM = 90, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
+      };
+      class PawnDropPawnStandY
+      {
+      public:
+	enum { ONE_DIM = 162, DIM = ONE_DIM * 2 };
+	static void setUp(const Weights &weights);
       };
 
       template <bool Opening>

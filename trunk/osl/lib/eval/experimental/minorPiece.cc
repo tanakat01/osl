@@ -69,6 +69,18 @@ osl::misc::CArray<int, 90>
 osl::eval::experimental::PawnDropBoth::opening_x_table;
 osl::misc::CArray<int, 90>
 osl::eval::experimental::PawnDropBoth::ending_x_table;
+osl::misc::CArray<int, 18>
+osl::eval::experimental::PawnDropBoth::opening_stand_table;
+osl::misc::CArray<int, 18>
+osl::eval::experimental::PawnDropBoth::ending_stand_table;
+osl::misc::CArray<int, 90>
+osl::eval::experimental::PawnDropBoth::opening_x_stand_table;
+osl::misc::CArray<int, 90>
+osl::eval::experimental::PawnDropBoth::ending_x_stand_table;
+osl::misc::CArray<int, 162>
+osl::eval::experimental::PawnDropBoth::opening_y_stand_table;
+osl::misc::CArray<int, 162>
+osl::eval::experimental::PawnDropBoth::ending_y_stand_table;
 
 void osl::eval::experimental::PawnDropOpening::setUp(const Weights &weights)
 {
@@ -106,6 +118,32 @@ void osl::eval::experimental::PawnDropYEnding::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::PawnDropPawnStand::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::opening_stand_table[i] = weights.value(i);
+    PawnDropBoth::ending_stand_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
+void osl::eval::experimental::PawnDropPawnStandX::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::opening_x_stand_table[i] = weights.value(i);
+    PawnDropBoth::ending_x_stand_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+void osl::eval::experimental::PawnDropPawnStandY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    PawnDropBoth::opening_y_stand_table[i] = weights.value(i);
+    PawnDropBoth::ending_y_stand_table[i] = weights.value(i + ONE_DIM);
+  }
+}
+
 osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
   const NumEffectState &state)
 {
@@ -114,6 +152,8 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
 			       state.getKingPosition<WHITE>()}};
   CArray<Piece, 2> king_piece = {{state.getKingPiece<BLACK>(),
 				  state.getKingPiece<WHITE>()}};
+  CArray<bool, 2> has_pawn = {{state.hasPieceOnStand<PAWN>(BLACK),
+			       state.hasPieceOnStand<PAWN>(WHITE)}};
   for (int x = 1; x <= 9; ++x)
   {
     if (!state.isPawnMaskSet<BLACK>(x))
@@ -134,6 +174,21 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
 		    defense_y_ending_table[indexY(king_piece[BLACK], x)] +
 		    ending_x_table[attack_index_x] +
 		    ending_x_table[defense_index_x]);
+      if (has_pawn[BLACK])
+      {
+	result[0] += (opening_stand_table[index(kings[WHITE], x)] +
+		      opening_stand_table[index(kings[BLACK], x) + 9] +
+		      opening_x_stand_table[attack_index_x] +
+		      opening_x_stand_table[defense_index_x] +
+		      opening_y_stand_table[indexY(king_piece[WHITE], x)] +
+		      opening_y_stand_table[indexY(king_piece[BLACK], x) + 81]);
+	result[1] += (ending_stand_table[index(kings[WHITE], x)] +
+		      ending_stand_table[index(kings[BLACK], x) + 9] +
+		      ending_x_stand_table[attack_index_x] +
+		      ending_x_stand_table[defense_index_x] +
+		      ending_y_stand_table[indexY(king_piece[WHITE], x)] +
+		      ending_y_stand_table[indexY(king_piece[BLACK], x) + 81]);
+      }
     }
     if (!state.isPawnMaskSet<WHITE>(x))
     {
@@ -153,6 +208,21 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
 		    defense_y_ending_table[indexY(king_piece[WHITE], x)] +
 		    ending_x_table[attack_index_x] +
 		    ending_x_table[defense_index_x]);
+      if (has_pawn[WHITE])
+      {
+	result[0] -= (opening_stand_table[index(kings[BLACK], x)] +
+		      opening_stand_table[index(kings[WHITE], x) + 9] +
+		      opening_x_stand_table[attack_index_x] +
+		      opening_x_stand_table[defense_index_x] +
+		      opening_y_stand_table[indexY(king_piece[BLACK], x)] +
+		      opening_y_stand_table[indexY(king_piece[WHITE], x) + 81]);
+	result[1] -= (ending_stand_table[index(kings[BLACK], x)] +
+		      ending_stand_table[index(kings[WHITE], x) + 9] +
+		      ending_x_stand_table[attack_index_x] +
+		      ending_x_stand_table[defense_index_x] +
+		      ending_y_stand_table[indexY(king_piece[BLACK], x)] +
+		      ending_y_stand_table[indexY(king_piece[WHITE], x) + 81]);
+      }
     }
   }
   return result;
