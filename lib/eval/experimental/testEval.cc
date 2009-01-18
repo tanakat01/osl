@@ -154,6 +154,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KnightCheckY>(is);
   read_count += setUpOne<KnightHead>(is);
   read_count += setUpOne<RookPromoteDefense>(is);
+  read_count += setUpOne<PawnDropPawnStand>(is);
+  read_count += setUpOne<PawnDropPawnStandX>(is);
+  read_count += setUpOne<PawnDropPawnStandY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
