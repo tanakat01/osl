@@ -53,13 +53,13 @@ SimplePieceStand::evalWithUpdate(const NumEffectState &state,
 }
 
 
-template <bool Opening>
+template <int Stage>
 osl::misc::CArray<int, osl::Piece::SIZE>
-osl::eval::experimental::PieceStand<Opening>::table;
+osl::eval::experimental::PieceStand<Stage>::table;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-PieceStand<Opening>::setUp(const Weights &weights)
+PieceStand<Stage>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (size_t i = 0; i < weights.dimension(); ++i)
@@ -68,8 +68,8 @@ PieceStand<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::PieceStand<Opening>::eval(
+template <int Stage>
+int osl::eval::experimental::PieceStand<Stage>::eval(
   const osl::state::NumEffectState &state)
 {
   int result = 0;
@@ -94,13 +94,13 @@ int osl::eval::experimental::PieceStand<Opening>::eval(
 
 
 
-template <bool Opening>
+template <int Stage>
 osl::misc::CArray<int, 21>
-osl::eval::experimental::NonPawnPieceStand<Opening>::table;
+osl::eval::experimental::NonPawnPieceStand<Stage>::table;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-NonPawnPieceStand<Opening>::setUp(const Weights &weights)
+NonPawnPieceStand<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -108,26 +108,25 @@ NonPawnPieceStand<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
+template <int Stage>
 int osl::eval::experimental::
-NonPawnPieceStand<Opening>::eval(int black_count, int white_count)
+NonPawnPieceStand<Stage>::eval(int black_count, int white_count)
 {
   return table[black_count] - table[white_count];
 }
 
 
-osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::opening_table;
-osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::ending_table;
-osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::opening_check_table;
-osl::misc::CArray<int, 5625> osl::eval::experimental::NonPawnPieceStandCombination::ending_check_table;
+osl::misc::CArray<osl::misc::CArray<int, 5625>,3> osl::eval::experimental::NonPawnPieceStandCombination::table;
+osl::misc::CArray<osl::misc::CArray<int, 5625>,3> osl::eval::experimental::NonPawnPieceStandCombination::check_table;
 
 void osl::eval::experimental::
 NonPawnPieceStandCombination::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
@@ -136,13 +135,13 @@ CanCheckNonPawnPieceStandCombination::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    NonPawnPieceStandCombination::opening_check_table[i] = weights.value(i);
-    NonPawnPieceStandCombination::ending_check_table[i] =
-      weights.value(i + ONE_DIM);
+    NonPawnPieceStandCombination::check_table[0][i] = weights.value(i);
+    NonPawnPieceStandCombination::check_table[1][i] = weights.value(i + ONE_DIM);
+    NonPawnPieceStandCombination::check_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 NonPawnPieceStandCombination::eval(const NumEffectState &state,
 				   const CArray<bool, 2> &can_check)
 {
@@ -158,27 +157,42 @@ NonPawnPieceStandCombination::eval(const NumEffectState &state,
 				state.countPiecesOnStand<SILVER>(WHITE),
 				state.countPiecesOnStand<KNIGHT>(WHITE),
 				state.countPiecesOnStand<LANCE>(WHITE));
-  CArray<int, 2> result;
-  result[0] = opening_table[black_index] - opening_table[white_index];
-  result[1] = ending_table[black_index] - ending_table[white_index];
+  CArray<int, EvalStages> result; result.fill(0);
+  result[0] = table[0][black_index] - table[0][white_index];
+#ifdef ADD_MIDEVAL
+  result[1] = table[1][black_index] - table[1][white_index];
+  result[2] = table[2][black_index] - table[2][white_index];
+#else
+  result[1] = table[2][black_index] - table[2][white_index];
+#endif
   if (can_check[PlayerTraits<WHITE>::index])
   {
-    result[0] += opening_check_table[black_index];
-    result[1] += ending_check_table[black_index];
+    result[0] += check_table[0][black_index];
+#ifdef ADD_MIDEVAL
+    result[1] += check_table[1][black_index];
+    result[2] += check_table[2][black_index];
+#else
+    result[1] += check_table[2][black_index];
+#endif
   }
   if (can_check[PlayerTraits<BLACK>::index])
   {
-    result[0] -= opening_check_table[white_index];
-    result[1] -= ending_check_table[white_index];
+    result[0] -= check_table[0][white_index];
+#ifdef ADD_MIDEVAL
+    result[1] -= check_table[1][white_index];
+    result[2] -= check_table[2][white_index];
+#else
+    result[1] -= check_table[2][white_index];
+#endif
   }
   return result;
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 NonPawnPieceStandCombination::evalWithUpdate(
   const NumEffectState &state,
   Move moved,
-  const CArray<int, 2> &last_value,
+  const CArray<int, EvalStages> &last_value,
   const CArray<bool, 2> &could_check,
   const CArray<bool, 2> &can_check)
 {
@@ -191,24 +205,23 @@ NonPawnPieceStandCombination::evalWithUpdate(
 }
 
 
-osl::misc::CArray<int, 44> osl::eval::experimental::NonPawnPieceStandTurn::opening_table;
-osl::misc::CArray<int, 44> osl::eval::experimental::NonPawnPieceStandTurn::ending_table;
+osl::misc::CArray<osl::misc::CArray<int, 44>,osl::NStages> osl::eval::experimental::NonPawnPieceStandTurn::table;
 
 void osl::eval::experimental::
 NonPawnPieceStandTurn::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 4> osl::eval::experimental::
-NonPawnPieceStandTurn::eval(const NumEffectState &state)
+void osl::eval::experimental::
+NonPawnPieceStandTurn::eval(const NumEffectState &state, PairEvalStage& result)
 {
-  CArray<int, 4> result;
-  result.fill(0);
+  result = PairEvalStage();
   for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
   {
     const Ptype ptype = osl::PieceStand::order[i];
@@ -222,48 +235,56 @@ NonPawnPieceStandTurn::eval(const NumEffectState &state)
     {
       const int index_black = index(BLACK, BLACK, ptype, j);
       const int index_white = index(BLACK, WHITE, ptype, j);
-      result[0] += opening_table[index_black];
-      result[1] += opening_table[index_white];
-      result[2] += ending_table[index_black];
-      result[3] += ending_table[index_white];
+      result[0][BLACK] += table[0][index_black];
+      result[0][WHITE] += table[0][index_white];
+#ifdef ADD_MIDEVAL
+      result[1][BLACK] += table[1][index_black];
+      result[1][WHITE] += table[1][index_white];
+#endif
+      result[EndgameIndex][BLACK] += table[2][index_black];
+      result[EndgameIndex][WHITE] += table[2][index_white];
     }
     for (int j = 0; j < white_count; ++j)
     {
       const int index_black = index(WHITE, BLACK, ptype, j);
       const int index_white = index(WHITE, WHITE, ptype, j);
-      result[0] -= opening_table[index_black];
-      result[1] -= opening_table[index_white];
-      result[2] -= ending_table[index_black];
-      result[3] -= ending_table[index_white];
+      result[0][BLACK] -= table[0][index_black];
+      result[0][WHITE] -= table[0][index_white];
+#ifdef ADD_MIDEVAL
+      result[1][BLACK] -= table[1][index_black];
+      result[1][WHITE] -= table[1][index_white];
+#endif
+      result[EndgameIndex][BLACK] -= table[2][index_black];
+      result[EndgameIndex][WHITE] -= table[2][index_white];
     }
   }
-  return result;
 }
 
-osl::misc::CArray<int, 4> osl::eval::experimental::
-NonPawnPieceStandTurn::evalWithUpdate(
+void osl::eval::experimental::
+NonPawnPieceStandTurn::evalWithUpdateBang(
   const NumEffectState &state,
-  Move moved, const CArray<int, 4> &last_value)
+  Move moved, PairEvalStage &result)
 {
   if (!moved.isDrop() && moved.capturePtype() == PTYPE_EMPTY)
-    return last_value;
+    return;
 
-  CArray<int, 4> result = last_value;
   if (moved.isDrop())
   {
     const Ptype ptype = moved.ptype();
     if (ptype == PAWN)
-    {
-      return last_value;
-    }
+      return;
     const int count =
       state.countPiecesOnStand(moved.player(), moved.ptype());
     const int index_black = index(moved.player(), BLACK, moved.ptype(), count);
     const int index_white = index(moved.player(), WHITE, moved.ptype(), count);
-    result[0] -= opening_table[index_black] * (moved.player() == BLACK ? 1 : -1);
-    result[1] -= opening_table[index_white] * (moved.player() == BLACK ? 1 : -1);
-    result[2] -= ending_table[index_black] * (moved.player() == BLACK ? 1 : -1);
-    result[3] -= ending_table[index_white] * (moved.player() == BLACK ? 1 : -1);
+    result[0][BLACK] -= table[0][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[0][WHITE] -= table[0][index_white] * (moved.player() == BLACK ? 1 : -1);
+#ifdef ADD_MIDEVAL
+    result[1][BLACK] -= table[1][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[1][WHITE] -= table[1][index_white] * (moved.player() == BLACK ? 1 : -1);
+#endif
+    result[EndgameIndex][BLACK] -= table[2][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[EndgameIndex][WHITE] -= table[2][index_white] * (moved.player() == BLACK ? 1 : -1);
   }
   if (moved.capturePtype() != PTYPE_EMPTY &&
       unpromote(moved.capturePtype()) != PAWN)
@@ -272,94 +293,111 @@ NonPawnPieceStandTurn::evalWithUpdate(
     const int count = state.countPiecesOnStand(moved.player(), ptype) - 1;
     const int index_black = index(moved.player(), BLACK, ptype, count);
     const int index_white = index(moved.player(), WHITE, ptype, count);
-    result[0] += opening_table[index_black] * (moved.player() == BLACK ? 1 : -1);
-    result[1] += opening_table[index_white] * (moved.player() == BLACK ? 1 : -1);
-    result[2] += ending_table[index_black] * (moved.player() == BLACK ? 1 : -1);
-    result[3] += ending_table[index_white] * (moved.player() == BLACK ? 1 : -1);
+    result[0][BLACK] += table[0][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[0][WHITE] += table[0][index_white] * (moved.player() == BLACK ? 1 : -1);
+#ifdef ADD_MIDEVAL
+    result[1][BLACK] += table[1][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[1][WHITE] += table[1][index_white] * (moved.player() == BLACK ? 1 : -1);
+#endif
+    result[EndgameIndex][BLACK] += table[2][index_black] * (moved.player() == BLACK ? 1 : -1);
+    result[EndgameIndex][WHITE] += table[2][index_white] * (moved.player() == BLACK ? 1 : -1);
   }
-  return result;
 }
 
 
-osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_attack_table;
-osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::opening_y_defense_table;;
-osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_attack_table;
-osl::misc::CArray<int, 360> osl::eval::experimental::PieceStandY::ending_y_defense_table;;
-osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::opening_y_attack_table_sum;
-osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::opening_y_defense_table_sum;
-osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::ending_y_attack_table_sum;
-osl::misc::CArray<int, 9*7*19> osl::eval::experimental::PieceStandY::ending_y_defense_table_sum;
+osl::misc::CArray<osl::misc::CArray<int, 360>,osl::NStages> osl::eval::experimental::PieceStandY::y_attack_table;
+osl::misc::CArray<osl::misc::CArray<int, 360>,osl::NStages> osl::eval::experimental::PieceStandY::y_defense_table;;
+osl::misc::CArray<osl::misc::CArray<int, 9*7*19>,osl::NStages> osl::eval::experimental::PieceStandY::y_attack_table_sum;
+osl::misc::CArray<osl::misc::CArray<int, 9*7*19>,osl::NStages> osl::eval::experimental::PieceStandY::y_defense_table_sum;
 
 void osl::eval::experimental::
 PieceStandY::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
     {
-      opening_y_attack_table[i] = weights.value(i);
-      opening_y_defense_table[i] = weights.value(i + ONE_DIM);
-      ending_y_attack_table[i] = weights.value(i + ONE_DIM * 2);
-      ending_y_defense_table[i] = weights.value(i + ONE_DIM * 3);
+      y_attack_table[0][i] = weights.value(i);
+      y_defense_table[0][i] = weights.value(i + ONE_DIM);
+#ifdef ADD_MIDEVAL
+      y_attack_table[1][i] = weights.value(i + ONE_DIM * 2);
+      y_defense_table[1][i] = weights.value(i + ONE_DIM * 3);
+#endif
+      y_attack_table[2][i] = weights.value(i + ONE_DIM * 2 * EndgameIndex);
+      y_defense_table[2][i] = weights.value(i + ONE_DIM * 2 * EndgameIndex + ONE_DIM);
     }
   for (int i=0;i<7;i++){
     Ptype ptype=osl::PieceStand::order[i];
     int ptypeSize=Ptype_Table.getIndexLimit(ptype)-Ptype_Table.getIndexMin(ptype);
     for(int king_y=1;king_y<=9;king_y++){
-      int sum0=0,sum1=0,sum2=0,sum3=0;
+      CArray<int,NStages> attack_sum, defense_sum;
+      attack_sum.fill(0);
+      defense_sum.fill(0);
       for(int count=0;count<=ptypeSize;count++){
 	int oldIndex=(king_y - 1) * 40 + Ptype_Table.getIndexMin(ptype) + count;
 	int newIndex=(king_y - 1) * 7*19 + i*19 + count;
-	opening_y_attack_table_sum[newIndex]=sum0;
-	opening_y_defense_table_sum[newIndex]=sum1;
-	ending_y_attack_table_sum[newIndex]=sum2;
-	ending_y_defense_table_sum[newIndex]=sum3;
+	for (int i=0; i<NStages; ++i) {
+	  y_attack_table_sum[i][newIndex]=attack_sum[i];
+	  y_defense_table_sum[i][newIndex]=defense_sum[i];
+	}
 	if(count==ptypeSize) break;
-	sum0+=opening_y_attack_table[oldIndex];
-	sum1+=opening_y_defense_table[oldIndex];
-	sum2+=ending_y_attack_table[oldIndex];
-	sum3+=ending_y_defense_table[oldIndex];
+	for (int i=0; i<NStages; ++i) {
+	  attack_sum[i] += y_attack_table[i][oldIndex];
+	  defense_sum[i] += y_defense_table[i][oldIndex];
+	}
       }
     }
   }
 }
 
-inline void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectState const& state,osl::misc::CArray<int, 2> &result,int i, osl::Ptype ptype, osl::misc::CArray<osl::Position,2> const&kings){
-    const int black_count =
-      state.countPiecesOnStand(osl::BLACK, ptype);
-    const int white_count =
-      state.countPiecesOnStand(osl::WHITE, ptype);
-    if (black_count > white_count)
-      {
-	{
-	  const int attack_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::WHITE], black_count);
-	  const int attack_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::WHITE], white_count);
-	  const int defense_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::BLACK], black_count);
-	  const int defense_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::BLACK, kings[osl::BLACK], white_count);
-	  result[0] += (opening_y_attack_table_sum[attack_index_1] - opening_y_attack_table_sum[attack_index_2] ) +
-	    (opening_y_defense_table_sum[defense_index_1] -opening_y_defense_table_sum[defense_index_2]);
-	  result[1] += (ending_y_attack_table_sum[attack_index_1] - ending_y_attack_table_sum[attack_index_2]) +
-	    (ending_y_defense_table_sum[defense_index_1] - ending_y_defense_table_sum[defense_index_2]);
-	}
-      }
-    else if (black_count < white_count)
-      {
-	{
-	  const int attack_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::BLACK], white_count);
-	  const int attack_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::BLACK], black_count);
-	  const int defense_index_1 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::WHITE], white_count);
-	  const int defense_index_2 = osl::eval::experimental::PieceStandY::index(i, osl::WHITE, kings[osl::WHITE], black_count);
-	  result[0] -= (opening_y_attack_table_sum[attack_index_1] - opening_y_attack_table_sum[attack_index_2] ) +
-	    (opening_y_defense_table_sum[defense_index_1] -opening_y_defense_table_sum[defense_index_2]);
-	  result[1] -= (ending_y_attack_table_sum[attack_index_1] - ending_y_attack_table_sum[attack_index_2]) +
-	    (ending_y_defense_table_sum[defense_index_1] - ending_y_defense_table_sum[defense_index_2]);
-	}
-      }
+inline 
+void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectState const& state,osl::misc::CArray<int, EvalStages> &result,int i, osl::Ptype ptype, osl::misc::CArray<osl::Position,2> const&kings)
+{
+  const int black_count = state.countPiecesOnStand(BLACK, ptype);
+  const int white_count = state.countPiecesOnStand(WHITE, ptype);
+  if (black_count > white_count)
+  {
+    const int attack_index_1 = PieceStandY::index(i, BLACK, kings[WHITE], black_count);
+    const int attack_index_2 = PieceStandY::index(i, BLACK, kings[WHITE], white_count);
+    const int defense_index_1 = PieceStandY::index(i, BLACK, kings[BLACK], black_count);
+    const int defense_index_2 = PieceStandY::index(i, BLACK, kings[BLACK], white_count);
+    CArray<int,EvalStages> val = {{
+      y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
+      y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
+#ifdef ADD_MIDEVAL
+      y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
+      y_defense_table_sum[1][defense_index_1] - y_defense_table_sum[1][defense_index_2],
+#endif
+      y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
+      y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
+    }};
+    for (int i=0; i<EvalStages; ++i)
+      result[i] += val[i];
+  }
+  else if (black_count < white_count)
+  {
+    const int attack_index_1 = PieceStandY::index(i, WHITE, kings[BLACK], white_count);
+    const int attack_index_2 = PieceStandY::index(i, WHITE, kings[BLACK], black_count);
+    const int defense_index_1 = PieceStandY::index(i, WHITE, kings[WHITE], white_count);
+    const int defense_index_2 = PieceStandY::index(i, WHITE, kings[WHITE], black_count);
+    CArray<int,EvalStages> val = {{
+      y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
+      y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
+#ifdef ADD_MIDEVAL
+      y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
+      y_defense_table_sum[1][defense_index_1] - y_defense_table_sum[1][defense_index_2],
+#endif
+      y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
+      y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
+    }};
+    for (int i=0; i<EvalStages; ++i)
+      result[i] -= val[i];
+  }
 }
 
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PieceStandY::eval(const NumEffectState &state)
 {
-  CArray<int, 2> result;
+  CArray<int, EvalStages> result;
   result.fill(0);
   const CArray<Position,2> kings = {{ 
       state.getKingPosition(BLACK),
@@ -375,16 +413,15 @@ PieceStandY::eval(const NumEffectState &state)
   return result;
 }
 
-#include <iostream>
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PieceStandY::evalWithUpdate(
   const NumEffectState &state,
-  Move moved, const CArray<int, 2> &last_value)
+  Move moved, const CArray<int, EvalStages> &last_value)
 {
   if (moved.ptype() == KING)
     return eval(state);
 
-  CArray<int, 2> result = last_value;
+  CArray<int, EvalStages> result = last_value;
   if (moved.isDrop())
   {
     const Ptype ptype = moved.ptype();
@@ -396,19 +433,25 @@ PieceStandY::evalWithUpdate(
     const int defense_index = index(ptype, moved.player(),
 				    state.getKingPosition(moved.player()),
 				    count); 
+    CArray<int, EvalStages> val = {{
+      (y_attack_table[0][attack_index] +
+       y_defense_table[0][defense_index]),
+#ifdef ADD_MIDEVAL
+      (y_attack_table[1][attack_index] +
+       y_defense_table[1][defense_index]),
+#endif
+      (y_attack_table[2][attack_index] +
+       y_defense_table[2][defense_index])
+    }};    
     if (moved.player() == BLACK)
     {
-      result[0] -= (opening_y_attack_table[attack_index] +
-		     opening_y_defense_table[defense_index]);
-      result[1] -= (ending_y_attack_table[attack_index] +
-		    ending_y_defense_table[defense_index]);
+      for (int i=0; i<EvalStages; ++i)
+	result[i] -= val[i];
     }
     else
     {
-      result[0] += (opening_y_attack_table[attack_index] +
-		     opening_y_defense_table[defense_index]);
-      result[1] += (ending_y_attack_table[attack_index] +
-		    ending_y_defense_table[defense_index]);
+      for (int i=0; i<EvalStages; ++i)
+	result[i] += val[i];
     }
   }
   if (moved.capturePtype() != PTYPE_EMPTY)
@@ -421,24 +464,29 @@ PieceStandY::evalWithUpdate(
     const int defense_index = index(ptype, moved.player(),
 				    state.getKingPosition(moved.player()),
 				    count);
+    CArray<int, EvalStages> val = {{
+      (y_attack_table[0][attack_index] +
+       y_defense_table[0][defense_index]),
+#ifdef ADD_MIDEVAL
+      (y_attack_table[1][attack_index] +
+       y_defense_table[1][defense_index]),
+#endif
+      (y_attack_table[2][attack_index] +
+       y_defense_table[2][defense_index])
+    }};    
     if (moved.player() == BLACK)
     {
-      result[0] -= (opening_y_attack_table[attack_index] +
-		     opening_y_defense_table[defense_index]);
-      result[1] -= (ending_y_attack_table[attack_index] +
-		    ending_y_defense_table[defense_index]);
+      for (int i=0; i<EvalStages; ++i)
+	result[i] -= val[i];
     }
     else
     {
-      result[0] += (opening_y_attack_table[attack_index] +
-		     opening_y_defense_table[defense_index]);
-      result[1] += (ending_y_attack_table[attack_index] +
-		    ending_y_defense_table[defense_index]);
+      for (int i=0; i<EvalStages; ++i)
+	result[i] += val[i];
     }
   }
   return eval(state);
 }
-
 
 
 namespace osl
@@ -447,10 +495,16 @@ namespace osl
   {
     namespace experimental
     {
-      template class PieceStand<true>;
-      template class PieceStand<false>;
-      template class NonPawnPieceStand<true>;
-      template class NonPawnPieceStand<false>;
+      template class PieceStand<0>;
+      template class PieceStand<1>;
+      template class PieceStand<2>;
+      template class NonPawnPieceStand<0>;
+      template class NonPawnPieceStand<1>;
+      template class NonPawnPieceStand<2>;
     }
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

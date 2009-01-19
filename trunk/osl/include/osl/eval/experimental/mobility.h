@@ -4,10 +4,11 @@
 #ifndef EVAL_EXPERIMENTAL_MOBILITY_H
 #define EVAL_EXPERIMENTAL_MOBILITY_H
 
+#include "osl/eval/experimental/weights.h"
+#include "osl/eval/experimental/midgame.h"
 #include "osl/ptype.h"
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
-#include "osl/eval/experimental/weights.h"
 
 namespace osl
 {
@@ -15,56 +16,85 @@ namespace osl
   {
     namespace experimental
     {
-      template <bool Opening>
+      struct RookMobilityAll
+      {
+	template <int Sign>
+	static void adjust(bool promoted, int vertical, int horizontal, CArray<int,EvalStages>& value);
+	static void eval(const NumEffectState&, CArray<int,EvalStages>& out);
+      };
+      template <int Stage>
       class RookMobility
       {
 	static CArray<int, 9> rook_vertical_table;
 	static CArray<int, 9> rook_horizontal_table;
 	static CArray<int, 9> prook_vertical_table;
 	static CArray<int, 9> prook_horizontal_table;
+	friend class RookMobilityAll;
       public:
 	enum { DIM = 36 };
 	RookMobility() { };
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
       };
-      class RookMobilityOpening : public RookMobility<true>
+      class RookMobilityOpening : public RookMobility<0>
       {
       };
-      class RookMobilityEnding : public RookMobility<false>
+      class RookMobilityMidgame : public RookMobility<1>
       {
       };
-      template <bool Opening>
+      class RookMobilityEnding : public RookMobility<2>
+      {
+      };
+
+      struct BishopMobilityAll
+      {
+	template <int Sign>
+	static void adjust(bool promoted, int index, CArray<int,EvalStages>& value);
+	static void eval(const NumEffectState&, CArray<int,EvalStages>& out);
+      };
+      template <int Stage>
       class BishopMobility
       {
+	friend class BishopMobilityAll;
 	static CArray<int, 18> bishop_table;
 	static CArray<int, 18> pbishop_table;
       public:
 	enum { DIM = 36 };
 	BishopMobility() { };
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
       };
-      class BishopMobilityOpening : public BishopMobility<true>
+      class BishopMobilityOpening : public BishopMobility<0>
       {
       };
-      class BishopMobilityEnding : public BishopMobility<false>
+      class BishopMobilityMidgame : public BishopMobility<1>
       {
       };
-      template <bool Opening>
+      class BishopMobilityEnding : public BishopMobility<2>
+      {
+      };
+
+      struct LanceMobilityAll
+      {
+	template <int Sign>
+	static void adjust(int index, CArray<int,EvalStages>& value);
+	static void eval(const NumEffectState&, CArray<int,EvalStages>& out);
+      };
+      template <int Stage>
       class LanceMobility
       {
 	static CArray<int, 9> lance_table;
+	friend class LanceMobilityAll;
       public:
 	enum { DIM = 9 };
 	LanceMobility() { };
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
       };
-      class LanceMobilityOpening : public LanceMobility<true>
+      class LanceMobilityOpening : public LanceMobility<0>
       {
       };
-      class LanceMobilityEnding : public LanceMobility<false>
+      class LanceMobilityMidgame : public LanceMobility<1>
+      {
+      };
+      class LanceMobilityEnding : public LanceMobility<2>
       {
       };
     }

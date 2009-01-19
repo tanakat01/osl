@@ -4,10 +4,11 @@
 #ifndef EVAL_EXPERIMENTAL_KING8_H
 #define EVAL_EXPERIMENTAL_KING8_H
 
+#include "osl/eval/experimental/weights.h"
+#include "osl/eval/experimental/evalStagePair.h"
 #include "osl/ptype.h"
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
-#include "osl/eval/experimental/weights.h"
 
 namespace osl
 {
@@ -193,10 +194,11 @@ namespace osl
 		       const table_t& table_o, const table_t& table_e);
       };
       class KingXBlockedBoth;
-      template <bool Opening>
+      template <int Stage>
       class KingXBlocked : public KingXBlockedBase
       {
 	friend class KingXBlockedBoth;
+	friend class KingXBlockedYBase;
       public:
 	static void setUp(const Weights &weights);
 	static const CArray<int,2> eval(const osl::state::NumEffectState &state)
@@ -207,10 +209,13 @@ namespace osl
 	static table_t table;
       };
 
-      class KingXBlockedOpening : public KingXBlocked<true>
+      class KingXBlockedOpening : public KingXBlocked<0>
       {
       };
-      class KingXBlockedEnding : public KingXBlocked<false>
+      class KingXBlockedMidgame : public KingXBlocked<1>
+      {
+      };
+      class KingXBlockedEnding : public KingXBlocked<2>
       {
       };
 
@@ -220,21 +225,21 @@ namespace osl
 	typedef CArray<int, 90> table_t;
 	static const CArray<int,2> eval(const NumEffectState &state,
 					const table_t& table);
-	static std::pair<CArray<int,2>,CArray<int,2> > 
-	evalWithUpdate(const NumEffectState &state, Move laste_move,
-		       const CArray<int,2>& last_value_o,
-		       const CArray<int,2>& last_value_e,
-		       const KingXBlockedBase::table_t&,
-		       const KingXBlockedBase::table_t&,
-		       const table_t&, const table_t&);
+	static void
+	evalWithUpdateBang(const NumEffectState &state, Move laste_move,
+			   EvalStagePair &last_values_and_out);
 	template <osl::Player P>
 	static int index(const NumEffectState &state, Position king, int diff);
+      private:
+	template <int Sign>
+	static void adjust(int index, int index_y, CArray<int,EvalStages> &out);
       };
 
-      template <bool Opening>
+      template <int Stage>
       class KingXBlockedY : public KingXBlockedYBase
       {
 	friend class KingXBlockedBoth;
+	friend class KingXBlockedYBase;
       public:
 	static void setUp(const Weights &weights);
 	static const CArray<int,2> eval(const NumEffectState &state)
@@ -245,22 +250,24 @@ namespace osl
 	static table_t table;
       };
 
-      class KingXBlockedYOpening : public KingXBlockedY<true>
+      class KingXBlockedYOpening : public KingXBlockedY<0>
       {
       };
-      class KingXBlockedYEnding : public KingXBlockedY<false>
+      class KingXBlockedYMidgame : public KingXBlockedY<1>
+      {
+      };
+      class KingXBlockedYEnding : public KingXBlockedY<2>
       {
       };
 
       struct KingXBlockedBoth : public KingXBlockedBase
       {
-	static std::pair<CArray<int,2>,CArray<int,2> > 
-	evalWithUpdate(const NumEffectState &new_state, Move last_move,
-		       const CArray<int,2>& last_value_o,
-		       const CArray<int,2>& last_value_e);
+	static void
+	evalWithUpdateBang(const NumEffectState &new_state, Move last_move,
+			   EvalStagePair& last_values_and_out);
       };
 
-      template <bool Opening>
+      template <int Stage>
       class AnagumaEmpty
       {
       public:
@@ -274,10 +281,13 @@ namespace osl
       private:
 	static CArray<int, 4> table;
       };
-      class AnagumaEmptyOpening : public AnagumaEmpty<true>
+      class AnagumaEmptyOpening : public AnagumaEmpty<0>
       {
       };
-      class AnagumaEmptyEnding : public AnagumaEmpty<false>
+      class AnagumaEmptyMidgame : public AnagumaEmpty<1>
+      {
+      };
+      class AnagumaEmptyEnding : public AnagumaEmpty<2>
       {
       };
     }

@@ -28,6 +28,8 @@ namespace osl
 	template <Player P>
 	void updateAttack5x5Pieces(const NumEffectState &state);
 	template <Player P>
+	void updateAttack5x5Pieces(PieceMask, const NumEffectState&);
+	template <Player P>
 	int attack5x5Value(const NumEffectState &state) const;
 	template <Player P>
 	static int index(Position king, Position target)
@@ -83,6 +85,10 @@ namespace osl
 	}
 	static int maxProgress() { return max_progress / 4; }
 	void update(const NumEffectState &new_state, Move last_move);
+	void update(const NumEffectState &new_state, Move last_move, const CArray<PieceMask,2>& effect25);
+      private:
+	void updateMain(const NumEffectState &new_state, Move last_move);
+      public:
 	const Progress16 progress16() const
 	{
 	  return Progress16(16 * progress() / maxProgress());
