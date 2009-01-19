@@ -24,7 +24,7 @@ namespace osl
 	int eval(const NumEffectState &state,
 		 PieceMask black_mask, PieceMask white_mask) const;
       };
-      template <bool Opening>
+      template <int Stage>
       class Pin
       {
 	static int index(const Position king,
@@ -43,10 +43,13 @@ namespace osl
 			PieceMask black_mask, PieceMask white_mask);
       };
 
-      class PinOpening : public Pin<true>
+      class PinOpening : public Pin<0>
       {
       };
-      class PinEnding : public Pin<false>
+      class PinMidgame : public Pin<1>
+      {
+      };
+      class PinEnding : public Pin<2>
       {
       };
     }

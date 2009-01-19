@@ -6,6 +6,7 @@
 
 #include "osl/eval/experimental/weights.h"
 #include "osl/eval/experimental/pieceEval.h"
+#include "osl/eval/experimental/evalStagePair.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress32.h"
@@ -66,24 +67,17 @@ namespace osl
 #else
 	osl::progress::Effect5x3 progress;
 #endif
-	// Progress independent
-	// Progress dependent
 	CArray<PieceMask, 2> pin_mask;
+	CArray<PieceMask, 2> effect25; // index: owner of king
+	// flat
 	int progress_independent_value, // should be renamed to piece
-	  recalculated_value, king_table_opening_value,
-	  king_table_ending_value, piece_pair_value,
-	  piece_stand_opening_value, piece_stand_ending_value,
-	  recalculated_progress_value, 
-	  recalculated_opening_value,
-	  ptypex_opening, ptypex_ending,
-	  ptypey_opening, ptypey_ending,
-	  pawn_empty_opening, pawn_empty_ending,
-	  pawn_advance_opening, pawn_advance_ending,
-	  rook_mobility_opening, bishop_mobility_opening, lance_mobility_opening,
- 	  rook_mobility_ending, bishop_mobility_ending, lance_mobility_ending;
-	CArray<int,2> king25_effect_opening, king25_effect_ending,
-	  kingx_blocked_opening, kingx_blocked_ending,
-	  king25_effect_each_opening, king25_effect_each_ending;
+	  recalculated_value, piece_pair_value;
+	CArray<int,EvalStages> king_table_value, piece_stand_value,
+	  recalculated_stage_value, ptypex, ptypey,
+	  pawn_advance,
+	  rook_mobility, bishop_mobility, lance_mobility;
+	EvalStagePair kingx_blocked;
+	CArray<CArray<int,EvalStages>,2> king25_effect_each;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
@@ -91,12 +85,12 @@ namespace osl
 	  white_attack_effect, white_attack_piece;
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
-	CArray<int,2> knight_advance, rook_effect, bishop_effect; // opening, ending
-	CArray<int, 2> piece_stand_combination, rook_pawn, pawn_drop,
+	CArray<int, EvalStages> knight_advance, rook_effect, bishop_effect; // opening, ending
+	CArray<int, EvalStages> piece_stand_combination, rook_pawn, pawn_drop,
 	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece,
 	  nosupport, ptype_yy, king3pieces, bishop_head, knight_head,
 	  rook_promote_defense;
-	CArray<int, 4> piece_stand_turn, non_pawn_attacked;
+	PairEvalStage piece_stand_turn, non_pawn_attacked;
 	CArray<bool, 2> can_check; // king is defense
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
@@ -107,6 +101,12 @@ namespace osl
 	{
 	  return v & (~(ROUND_UP-1)); 
 	}
+	void recalculateOpening(const NumEffectState& state,
+				int black_pawn_count, int black_major_count);
+	void recalculateMidgame(const NumEffectState& state,
+				int black_pawn_count, int black_major_count);
+	void recalculateEndgame(const NumEffectState& state,
+				int black_pawn_count, int black_major_count);
       public:
 	TestEval(const NumEffectState &state);
 	void changeTurn() { }
@@ -120,77 +120,145 @@ namespace osl
 	{
 	  return progress_independent_value + recalculated_value + piece_pair_value;
 	}
+	void debug() const;
 	int openingValue() const 
 	{
-	  return (king_table_opening_value +
-		  piece_stand_opening_value +
-		  king25_effect_each_opening[0] + king25_effect_each_opening[1] +
-		  ptypex_opening +
-		  ptypey_opening +
-		  pawn_empty_opening +
- 		  rook_mobility_opening +
- 		  bishop_mobility_opening +
- 		  lance_mobility_opening +
+	  return (king_table_value[0] +
+		  piece_stand_value[0] +
+		  king25_effect_each[BLACK][0] + king25_effect_each[WHITE][0] +
+		  ptypex[0] +
+		  ptypey[0] +
+ 		  rook_mobility[0] +
+ 		  bishop_mobility[0] +
+ 		  lance_mobility[0] +
 		  rook_effect[0] +
 		  bishop_effect[0] +
 		  piece_stand_combination[0] + 
-		  piece_stand_turn[playerToIndex(turn)] +
+		  piece_stand_turn[0][turn] +
 		  rook_pawn[0] +
 		  pawn_drop[0] +
 		  piece_stand_y[0] +
 		  knight_check[0] +
-		  pawn_advance_opening +
+		  pawn_advance[0] +
 		  pawn_ptypeo[0] +
 		  promoted_minor_piece[0] +
 		  nosupport[0] +
-		  non_pawn_attacked[playerToIndex(turn)] +
+		  non_pawn_attacked[0][turn] +
 		  ptype_yy[0] +
 		  king3pieces[0] +
 		  bishop_head[0] +
 		  knight_head[0] +
 		  rook_promote_defense[0] +
-		  recalculated_opening_value);
+		  recalculated_stage_value[0]);
 	}
-	int endgameValue() const 
+#ifdef ADD_MIDEVAL
+	int midgameValue() const 
 	{
-	  return (king_table_ending_value +
-		  piece_stand_ending_value +
-		  king25_effect_each_ending[0] + king25_effect_each_ending[1] +
-		  ptypex_ending +
-		  ptypey_ending +
-		  pawn_empty_ending +
- 		  rook_mobility_ending +
- 		  bishop_mobility_ending +
- 		  lance_mobility_ending +
+	  return (king_table_value[1] +
+		  piece_stand_value[1] +
+		  king25_effect_each[BLACK][1] + king25_effect_each[WHITE][1] +
+		  ptypex[1] +
+		  ptypey[1] +
+ 		  rook_mobility[1] +
+ 		  bishop_mobility[1] +
+ 		  lance_mobility[1] +
 		  rook_effect[1] +
 		  bishop_effect[1] +
 		  piece_stand_combination[1] + 
-		  piece_stand_turn[playerToIndex(turn) + 2] +
+		  piece_stand_turn[1][turn] +
 		  rook_pawn[1] +
 		  pawn_drop[1] +
 		  piece_stand_y[1] +
-		  pawn_advance_ending +
 		  knight_check[1] +
+		  pawn_advance[1] +
 		  pawn_ptypeo[1] +
 		  promoted_minor_piece[1] +
 		  nosupport[1] +
-		  non_pawn_attacked[playerToIndex(turn) + 2] +
+		  non_pawn_attacked[1][turn] +
 		  ptype_yy[1] +
 		  king3pieces[1] +
 		  bishop_head[1] +
 		  knight_head[1] +
 		  rook_promote_defense[1] +
-		  recalculated_progress_value);
+		  recalculated_stage_value[1]);
+	}
+#endif
+	int endgameValue() const 
+	{
+	  return (king_table_value[EndgameIndex] +
+		  piece_stand_value[EndgameIndex] +
+		  king25_effect_each[BLACK][EndgameIndex] + king25_effect_each[WHITE][EndgameIndex] +
+		  ptypex[EndgameIndex] +
+		  ptypey[EndgameIndex] +
+ 		  rook_mobility[EndgameIndex] +
+ 		  bishop_mobility[EndgameIndex] +
+ 		  lance_mobility[EndgameIndex] +
+		  rook_effect[EndgameIndex] +
+		  bishop_effect[EndgameIndex] +
+		  piece_stand_combination[EndgameIndex] + 
+		  piece_stand_turn[EndgameIndex][turn] +
+		  rook_pawn[EndgameIndex] +
+		  pawn_drop[EndgameIndex] +
+		  piece_stand_y[EndgameIndex] +
+		  pawn_advance[EndgameIndex] +
+		  knight_check[EndgameIndex] +
+		  pawn_ptypeo[EndgameIndex] +
+		  promoted_minor_piece[EndgameIndex] +
+		  nosupport[EndgameIndex] +
+		  non_pawn_attacked[EndgameIndex][turn] +
+		  ptype_yy[EndgameIndex] +
+		  king3pieces[EndgameIndex] +
+		  bishop_head[EndgameIndex] +
+		  knight_head[EndgameIndex] +
+		  rook_promote_defense[EndgameIndex] +
+		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
+#ifdef ADD_MIDEVAL
+	int composeOpenMidEndgame() const
+	{
+	  const int progress_max = TestProgress::maxProgress(), c = progress_max/2;
+	  const int progress = this->progress.progress();
+	  int sum = progressIndependentValue() * progress_max;
+	  if (progress < c) 
+	  {
+	    sum += openingValue() * 2*(c - progress);
+	    sum += midgameValue() * 2*progress;
+	  }
+	  else 
+	  {
+	    sum += midgameValue() * 2*(progress_max - progress);
+	    sum += endgameValue() * 2*(progress - c);
+	  }
+	  return sum;
+	}
+#endif
+	bool needOpening() const { 
+#ifdef ADD_MIDEVAL
+	  return progress.progress() < TestProgress::maxProgress()/2; 
+#else
+	  return true;
+#endif
+	}
+	bool needEndgame() const {
+#ifdef ADD_MIDEVAL
+	  return progress.progress() > TestProgress::maxProgress()/2; 
+#else
+	  return true;
+#endif
+	}
 	int value() const
 	{
 	  if (cache==INVALID) 
 	  {
 #ifdef USE_TEST_PROGRESS
+#  ifdef ADD_MIDEVAL
+	    cache = roundUp(composeOpenMidEndgame());
+#  else
 	    cache = roundUp(progressIndependentValue() * TestProgress::maxProgress() +
 			 openingValue() * (TestProgress::maxProgress() - progress.progress()) + 
 			 endgameValue() * progress.progress());
+#  endif
 #else
 	    cache = roundUp(progressIndependentValue() * 16 +
 			 openingValue() * (16 - progress.progress16().value()) + 

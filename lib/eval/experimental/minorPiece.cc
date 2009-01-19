@@ -1,120 +1,49 @@
 #include "osl/eval/experimental/minorPiece.h"
 
-template <bool Opening>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDrop<Opening>::attack_table;
-template <bool Opening>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDrop<Opening>::defense_table;
-
-template <bool Opening>
-void osl::eval::experimental::PawnDrop<Opening>::setUp(const Weights &weights)
-{
-  for (size_t i = 0; i < ONE_DIM; ++i)
-  {
-    attack_table[i] = weights.value(i);
-    defense_table[i] = weights.value(i+ONE_DIM);
-  }
-}
-
-template <bool Opening>
-int osl::eval::experimental::PawnDrop<Opening>::eval(
-  const NumEffectState &state)
-{
-  int result = 0;
-  const Position black_king = state.getKingPosition<BLACK>();
-  const Position white_king = state.getKingPosition<WHITE>();
-  for (int x = 1; x <= 9; ++x)
-  {
-    if (!state.isPawnMaskSet<BLACK>(x))
-    {
-      result += attack_table[std::abs(x - black_king.x())];
-      result += defense_table[std::abs(x - white_king.x())];
-    }
-    if (!state.isPawnMaskSet<WHITE>(x))
-    {
-      result -= attack_table[std::abs(x - white_king.x())];
-      result -= defense_table[std::abs(x - black_king.x())];
-    }
-  }
-  return result;
-}
-
 void osl::eval::experimental::PawnDropX::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::opening_x_table[i] = weights.value(i);
-    PawnDropBoth::ending_x_table[i] = weights.value(i+ONE_DIM);
+    PawnDropBoth::x_table[0][i] = weights.value(i);
+    PawnDropBoth::x_table[1][i] = weights.value(i+ONE_DIM);
+    PawnDropBoth::x_table[2][i] = weights.value(i+ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDropBoth::attack_opening_table;
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDropBoth::attack_ending_table;
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDropBoth::defense_opening_table;
-osl::misc::CArray<int, 9>
-osl::eval::experimental::PawnDropBoth::defense_ending_table;
-osl::misc::CArray<int, 81>
-osl::eval::experimental::PawnDropBoth::attack_y_opening_table;
-osl::misc::CArray<int, 81>
-osl::eval::experimental::PawnDropBoth::attack_y_ending_table;
-osl::misc::CArray<int, 81>
-osl::eval::experimental::PawnDropBoth::defense_y_opening_table;
-osl::misc::CArray<int, 81>
-osl::eval::experimental::PawnDropBoth::defense_y_ending_table;
-osl::misc::CArray<int, 90>
-osl::eval::experimental::PawnDropBoth::opening_x_table;
-osl::misc::CArray<int, 90>
-osl::eval::experimental::PawnDropBoth::ending_x_table;
-osl::misc::CArray<int, 18>
-osl::eval::experimental::PawnDropBoth::opening_stand_table;
-osl::misc::CArray<int, 18>
-osl::eval::experimental::PawnDropBoth::ending_stand_table;
-osl::misc::CArray<int, 90>
-osl::eval::experimental::PawnDropBoth::opening_x_stand_table;
-osl::misc::CArray<int, 90>
-osl::eval::experimental::PawnDropBoth::ending_x_stand_table;
-osl::misc::CArray<int, 162>
-osl::eval::experimental::PawnDropBoth::opening_y_stand_table;
-osl::misc::CArray<int, 162>
-osl::eval::experimental::PawnDropBoth::ending_y_stand_table;
+osl::misc::CArray<osl::misc::CArray<int, 9>,3>
+osl::eval::experimental::PawnDropBoth::attack_table;
+osl::misc::CArray<osl::misc::CArray<int, 9>,3>
+osl::eval::experimental::PawnDropBoth::defense_table;
+osl::misc::CArray<osl::misc::CArray<int, 81>,3>
+osl::eval::experimental::PawnDropBoth::attack_y_table;
+osl::misc::CArray<osl::misc::CArray<int, 81>,3>
+osl::eval::experimental::PawnDropBoth::defense_y_table;
+osl::misc::CArray<osl::misc::CArray<int, 90>,3>
+osl::eval::experimental::PawnDropBoth::x_table;
+osl::misc::CArray<osl::misc::CArray<int, 18>,3>
+osl::eval::experimental::PawnDropBoth::stand_table;
+osl::misc::CArray<osl::misc::CArray<int, 90>,3>
+osl::eval::experimental::PawnDropBoth::x_stand_table;
+osl::misc::CArray<osl::misc::CArray<int, 162>,3>
+osl::eval::experimental::PawnDropBoth::y_stand_table;
 
-void osl::eval::experimental::PawnDropOpening::setUp(const Weights &weights)
+template <int Stage>
+void osl::eval::experimental::PawnDrop<Stage>::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::defense_opening_table[i] = weights.value(i);
-    PawnDropBoth::attack_opening_table[i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::defense_table[Stage][i] = weights.value(i);
+    PawnDropBoth::attack_table[Stage][i] = weights.value(i + ONE_DIM);
   }
 }
 
-void osl::eval::experimental::PawnDropEnding::setUp(const Weights &weights)
+template <int Stage>
+void osl::eval::experimental::PawnDropY<Stage>::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::defense_ending_table[i] = weights.value(i);
-    PawnDropBoth::attack_ending_table[i] = weights.value(i + ONE_DIM);
-  }
-}
-
-void osl::eval::experimental::PawnDropYOpening::setUp(const Weights &weights)
-{
-  for (int i = 0; i < ONE_DIM; ++i)
-  {
-    PawnDropBoth::attack_y_opening_table[i] = weights.value(i);
-    PawnDropBoth::defense_y_opening_table[i] = weights.value(i + ONE_DIM);
-  }
-}
-
-void osl::eval::experimental::PawnDropYEnding::setUp(const Weights &weights)
-{
-  for (int i = 0; i < ONE_DIM; ++i)
-  {
-    PawnDropBoth::attack_y_ending_table[i] = weights.value(i);
-    PawnDropBoth::defense_y_ending_table[i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::attack_y_table[Stage][i] = weights.value(i);
+    PawnDropBoth::defense_y_table[Stage][i] = weights.value(i + ONE_DIM);
   }
 }
 
@@ -122,8 +51,9 @@ void osl::eval::experimental::PawnDropPawnStand::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::opening_stand_table[i] = weights.value(i);
-    PawnDropBoth::ending_stand_table[i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::stand_table[0][i] = weights.value(i);
+    PawnDropBoth::stand_table[1][i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::stand_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
@@ -131,23 +61,25 @@ void osl::eval::experimental::PawnDropPawnStandX::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::opening_x_stand_table[i] = weights.value(i);
-    PawnDropBoth::ending_x_stand_table[i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::x_stand_table[0][i] = weights.value(i);
+    PawnDropBoth::x_stand_table[1][i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::x_stand_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 void osl::eval::experimental::PawnDropPawnStandY::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    PawnDropBoth::opening_y_stand_table[i] = weights.value(i);
-    PawnDropBoth::ending_y_stand_table[i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::y_stand_table[0][i] = weights.value(i);
+    PawnDropBoth::y_stand_table[1][i] = weights.value(i + ONE_DIM);
+    PawnDropBoth::y_stand_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::PawnDropBoth::eval(
   const NumEffectState &state)
 {
-  CArray<int, 2> result = {{0,0}};
+  CArray<int, EvalStages> result; result.fill(0);
   CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
 			       state.getKingPosition<WHITE>()}};
   CArray<Piece, 2> king_piece = {{state.getKingPiece<BLACK>(),
@@ -158,70 +90,74 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
   {
     if (!state.isPawnMaskSet<BLACK>(x))
     {
+      const int attack_index = index(kings[WHITE], x);
+      const int defense_index = index(kings[BLACK], x);
       const int attack_index_x =
 	indexX<true>(king_piece[WHITE], x);
       const int defense_index_x =
 	indexX<false>(king_piece[BLACK], x);
-      result[0] += (attack_opening_table[index(kings[WHITE], x)] +
-		    defense_opening_table[index(kings[BLACK], x)] +
-		    attack_y_opening_table[indexY(king_piece[WHITE], x)] +
-		    defense_y_opening_table[indexY(king_piece[BLACK], x)] +
-		    opening_x_table[attack_index_x] +
-		    opening_x_table[defense_index_x]);
-      result[1] += (attack_ending_table[index(kings[WHITE], x)] +
-		    defense_ending_table[index(kings[BLACK], x)] +
-		    attack_y_ending_table[indexY(king_piece[WHITE], x)] +
-		    defense_y_ending_table[indexY(king_piece[BLACK], x)] +
-		    ending_x_table[attack_index_x] +
-		    ending_x_table[defense_index_x]);
+      const int attack_index_y = indexY<WHITE>(king_piece[WHITE], x);
+      const int defense_index_y = indexY<BLACK>(king_piece[BLACK], x);
+      result[0] += value(0, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
+#ifdef ADD_MIDEVAL
+      result[1] += value(1, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
+#endif
+      result[EndgameIndex] += value(2, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
       if (has_pawn[BLACK])
       {
-	result[0] += (opening_stand_table[index(kings[WHITE], x)] +
-		      opening_stand_table[index(kings[BLACK], x) + 9] +
-		      opening_x_stand_table[attack_index_x] +
-		      opening_x_stand_table[defense_index_x] +
-		      opening_y_stand_table[indexY(king_piece[WHITE], x)] +
-		      opening_y_stand_table[indexY(king_piece[BLACK], x) + 81]);
-	result[1] += (ending_stand_table[index(kings[WHITE], x)] +
-		      ending_stand_table[index(kings[BLACK], x) + 9] +
-		      ending_x_stand_table[attack_index_x] +
-		      ending_x_stand_table[defense_index_x] +
-		      ending_y_stand_table[indexY(king_piece[WHITE], x)] +
-		      ending_y_stand_table[indexY(king_piece[BLACK], x) + 81]);
+	result[0] += standValue(0, attack_index, defense_index,
+				attack_index_y, defense_index_y,
+				attack_index_x, defense_index_x);
+#ifdef ADD_MIDEVAL
+	result[1] += standValue(1, attack_index, defense_index,
+				attack_index_y, defense_index_y,
+				attack_index_x, defense_index_x);
+#endif
+	result[EndgameIndex] += standValue(2, attack_index, defense_index,
+					   attack_index_y, defense_index_y,
+					   attack_index_x, defense_index_x);
       }
     }
     if (!state.isPawnMaskSet<WHITE>(x))
     {
+      const int attack_index = index(kings[BLACK], x);
+      const int defense_index = index(kings[WHITE], x);
       const int attack_index_x =
 	indexX<true>(king_piece[BLACK], x);
       const int defense_index_x =
 	indexX<false>(king_piece[WHITE], x);
-      result[0] -= (attack_opening_table[index(kings[BLACK], x)] +
-		    defense_opening_table[index(kings[WHITE], x)] +
-		    attack_y_opening_table[indexY(king_piece[BLACK], x)] +
-		    defense_y_opening_table[indexY(king_piece[WHITE], x)] +
-		    opening_x_table[attack_index_x] +
-		    opening_x_table[defense_index_x]);
-      result[1] -= (attack_ending_table[index(kings[BLACK], x)] +
-		    defense_ending_table[index(kings[WHITE], x)] +
-		    attack_y_ending_table[indexY(king_piece[BLACK], x)] +
-		    defense_y_ending_table[indexY(king_piece[WHITE], x)] +
-		    ending_x_table[attack_index_x] +
-		    ending_x_table[defense_index_x]);
+      const int attack_index_y = indexY<BLACK>(king_piece[BLACK], x);
+      const int defense_index_y = indexY<WHITE>(king_piece[WHITE], x);
+      result[0] -= value(0, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
+#ifdef ADD_MIDEVAL
+      result[1] -= value(1, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
+#endif
+      result[EndgameIndex] -= value(2, attack_index, defense_index,
+			 attack_index_y, defense_index_y,
+			 attack_index_x, defense_index_x);
       if (has_pawn[WHITE])
       {
-	result[0] -= (opening_stand_table[index(kings[BLACK], x)] +
-		      opening_stand_table[index(kings[WHITE], x) + 9] +
-		      opening_x_stand_table[attack_index_x] +
-		      opening_x_stand_table[defense_index_x] +
-		      opening_y_stand_table[indexY(king_piece[BLACK], x)] +
-		      opening_y_stand_table[indexY(king_piece[WHITE], x) + 81]);
-	result[1] -= (ending_stand_table[index(kings[BLACK], x)] +
-		      ending_stand_table[index(kings[WHITE], x) + 9] +
-		      ending_x_stand_table[attack_index_x] +
-		      ending_x_stand_table[defense_index_x] +
-		      ending_y_stand_table[indexY(king_piece[BLACK], x)] +
-		      ending_y_stand_table[indexY(king_piece[WHITE], x) + 81]);
+	result[0] -= standValue(0, attack_index, defense_index,
+				attack_index_y, defense_index_y,
+				attack_index_x, defense_index_x);
+#ifdef ADD_MIDEVAL
+	result[1] -= standValue(1, attack_index, defense_index,
+				attack_index_y, defense_index_y,
+				attack_index_x, defense_index_x);
+#endif
+	result[EndgameIndex] -= standValue(2, attack_index, defense_index,
+				attack_index_y, defense_index_y,
+				attack_index_x, defense_index_x);
       }
     }
   }
@@ -230,44 +166,31 @@ osl::misc::CArray<int, 2> osl::eval::experimental::PawnDropBoth::eval(
 
 
 
-template <bool Opening>
-int osl::eval::experimental::NoPawnOnStand<Opening>::weight;
+template <int Stage>
+int osl::eval::experimental::NoPawnOnStand<Stage>::weight;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-NoPawnOnStand<Opening>::setUp(const Weights &weights)
+NoPawnOnStand<Stage>::setUp(const Weights &weights)
 {
   weight = weights.value(0);
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 9> osl::eval::experimental::PawnAdvance<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 9> osl::eval::experimental::PawnAdvance<Stage>::table;
 
-template <bool Opening>
-bool osl::eval::experimental::
-PawnAdvance<Opening>::cantAdvance(const NumEffectState &state,
-				  const PtypeO ptypeO,
-				  const Position position)
-{
-  assert(getPtype(ptypeO) == PAWN);
-  return state.getPieceAt(Board_Table.nextPosition(getOwner(ptypeO),
-						   position,
-						   U)).isOnBoardByOwner(getOwner(ptypeO));
-}
-
-
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-PawnAdvance<Opening>::setUp(const Weights &weights)
+PawnAdvance<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
     table[i] = weights.value(i);
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::PawnAdvance<Opening>::eval(
+template <int Stage>
+int osl::eval::experimental::PawnAdvance<Stage>::eval(
   const NumEffectState &state)
 {
   int result = 0;
@@ -287,64 +210,82 @@ int osl::eval::experimental::PawnAdvance<Opening>::eval(
   return result;
 }
 
-template <bool Opening>
-int osl::eval::experimental::
-PawnAdvance<Opening>::evalWithUpdate(const osl::state::NumEffectState &state,
-				     osl::Move moved, int last_value)
+template <osl::Player P> inline
+void osl::eval::experimental::
+PawnAdvanceAll::adjust(int index, CArray<int,EvalStages>& values)
 {
+  const int Sign = (P == BLACK ? 1 : -1);
+  values[0] += PawnAdvance<0>::table[index] * Sign;
+#ifdef ADD_MIDEVAL
+  values[1] += PawnAdvance<1>::table[index] * Sign;
+#endif
+  values[EndgameIndex] += PawnAdvance<2>::table[index] * Sign;
+}
+
+template <osl::Player P>
+void osl::eval::experimental::
+PawnAdvanceAll::evalWithUpdateMain(const osl::state::NumEffectState &state,
+				   osl::Move moved, CArray<int,EvalStages>& values)
+{
+  assert(moved.player() == P);
   if (moved.ptype() == PAWN)
   {
     if (cantAdvance(state, moved.ptypeO(), moved.to()))
     {
-      return last_value + table[index(moved.player(), moved.to())] *
-	(moved.player() == BLACK ? 1 : -1);
+      adjust<P>(index(moved.player(), moved.to()), values);
+      return;
     }
   }
-  int result = last_value;
+  const Player Opponent = PlayerTraits<P>::opponent;
   Ptype captured = moved.capturePtype();
   if (captured == PAWN)
   {
     if (cantAdvance(state, moved.capturePtypeO(), moved.to()))
-      result += table[index(alt(moved.player()), moved.to())] *
-		      (moved.player() == BLACK ? 1 : -1);
+      adjust<P>(index(alt(moved.player()), moved.to()), values);
   }
   else if (captured != PTYPE_EMPTY)
   {
     const Piece piece = state.getPieceAt(
-      Board_Table.nextPosition(alt(moved.player()), moved.to(), D));
-    if (piece.isOnBoardByOwner(alt(moved.player())) &&
+      moved.to() + DirectionPlayerTraits<D, Opponent>::offset());
+    if (piece.isOnBoardByOwner<Opponent>() &&
 	piece.ptype() == PAWN)
-      result += table[index(piece.owner(), piece.position())] *
-	(moved.player() == BLACK ? 1 : -1);
+      adjust<P>(index(piece.owner(), piece.position()), values);
   }
   if (!moved.isDrop())
   {
     const Piece piece = state.getPieceAt(
-      Board_Table.nextPosition(moved.player(), moved.from(), D));
-    if (piece.isOnBoardByOwner(moved.player()) &&
+      moved.from() + DirectionPlayerTraits<D, P>::offset());
+    if (piece.isOnBoardByOwner<P>() &&
 	piece.ptype() == PAWN)
-      result -= table[index(piece.owner(), piece.position())] *
-	(moved.player() == BLACK ? 1 : -1);
+      adjust<Opponent>(index(piece.owner(), piece.position()), values);
   }
   {
     const Piece piece = state.getPieceAt(
-      Board_Table.nextPosition(moved.player(), moved.to(), D));
-    if (piece.isOnBoardByOwner(moved.player()) &&
+      moved.to()+DirectionPlayerTraits<D,P>::offset());
+    if (piece.isOnBoardByOwner<P>() &&
 	piece.ptype() == PAWN)
-      result += table[index(piece.owner(), piece.position())] *
-	(moved.player() == BLACK ? 1 : -1);
+      adjust<P>(index(piece.owner(), piece.position()), values);
   }
-  return result;
+}
+
+void osl::eval::experimental::
+PawnAdvanceAll::evalWithUpdateBang(const NumEffectState &state, Move moved,
+				   CArray<int,EvalStages>& last_value)
+{
+  if (moved.player() == BLACK)
+    evalWithUpdateMain<BLACK>(state, moved, last_value);
+  else
+    evalWithUpdateMain<WHITE>(state, moved, last_value);
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 9> osl::eval::experimental::SilverRetreat<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 9> osl::eval::experimental::SilverRetreat<Stage>::table;
 
 inline
 bool osl::eval::experimental::
 SilverRetreatBase::canRetreat(const osl::state::NumEffectState &state,
-				   const osl::Piece silver)
+			      const osl::Piece silver)
 {
   if (!silver.isOnBoard() || silver.isPromoted())
     return true;
@@ -373,17 +314,17 @@ SilverRetreatBase::canRetreat(const osl::state::NumEffectState &state,
   return true;
 }
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-SilverRetreat<Opening>::setUp(const Weights &weights)
+SilverRetreat<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
     table[i] = weights.value(i);
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::SilverRetreat<Opening>::eval(
+template <int Stage>
+int osl::eval::experimental::SilverRetreat<Stage>::eval(
   const NumEffectState &state)
 {
   int result = 0;
@@ -401,27 +342,37 @@ int osl::eval::experimental::SilverRetreat<Opening>::eval(
   }
   return result;
 }
-const osl::CArray<int,2> osl::eval::experimental::SilverRetreatBoth::
+const osl::CArray<int,osl::EvalStages> osl::eval::experimental::SilverRetreatBoth::
 eval(const NumEffectState &state)
 {
-  const table_t& table_o = SilverRetreat<true>::table;
-  const table_t& table_e = SilverRetreat<false>::table;
-  CArray<int,2> result = {{0,0}};
+  const table_t& table_o = SilverRetreat<0>::table;
+#ifdef ADD_MIDEVAL
+  const table_t& table_m = SilverRetreat<1>::table;
+#endif
+  const table_t& table_e = SilverRetreat<2>::table;
+  CArray<int,EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<SILVER>::indexMin;
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
     const Piece silver = state.getPieceOf(i);
     if (!canRetreat(state, silver))
     {
+      const int silver_index = index(silver.owner(), silver.position());
       if (silver.owner() == BLACK) 
       {
-	result[0] += table_o[index(silver.owner(), silver.position())];
-	result[1] += table_e[index(silver.owner(), silver.position())];
+	result[0] += table_o[silver_index];
+#ifdef ADD_MIDEVAL
+	result[1] += table_m[silver_index];
+#endif
+	result[EndgameIndex] += table_e[silver_index];
       }
       else 
       {
-	result[0] -= table_o[index(silver.owner(), silver.position())];
-	result[1] -= table_e[index(silver.owner(), silver.position())];
+	result[0] -= table_o[silver_index];
+#ifdef ADD_MIDEVAL
+	result[1] -= table_m[silver_index];
+#endif
+	result[EndgameIndex] -= table_e[silver_index];
       }
     }
   }
@@ -429,8 +380,8 @@ eval(const NumEffectState &state)
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 9> osl::eval::experimental::GoldRetreat<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 9> osl::eval::experimental::GoldRetreat<Stage>::table;
 
 inline
 bool osl::eval::experimental::
@@ -454,17 +405,17 @@ GoldRetreatBase::canRetreat(const osl::state::NumEffectState &state,
   return true;
 }
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-GoldRetreat<Opening>::setUp(const Weights &weights)
+GoldRetreat<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
     table[i] = weights.value(i);
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::GoldRetreat<Opening>::eval(
+template <int Stage>
+int osl::eval::experimental::GoldRetreat<Stage>::eval(
   const NumEffectState &state)
 {
   int result = 0;
@@ -483,26 +434,36 @@ int osl::eval::experimental::GoldRetreat<Opening>::eval(
   return result;
 }
 
-const osl::CArray<int,2> osl::eval::experimental::GoldRetreatBoth::eval(const NumEffectState &state)
+const osl::CArray<int,osl::EvalStages> osl::eval::experimental::GoldRetreatBoth::eval(const NumEffectState &state)
 {
-  const table_t& table_o = GoldRetreat<true>::table;
-  const table_t& table_e = GoldRetreat<false>::table;
-  CArray<int,2> result = {{0,0}};
+  const table_t& table_o = GoldRetreat<0>::table;
+#ifdef ADD_MIDEVAL
+  const table_t& table_m = GoldRetreat<1>::table;
+#endif
+  const table_t& table_e = GoldRetreat<2>::table;
+  CArray<int,EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<GOLD>::indexMin;
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece gold = state.getPieceOf(i);
     if (!canRetreat(state, gold))
     {
+      const int gold_index = index(gold.owner(), gold.position());
       if (gold.owner() == BLACK) 
       {
-	result[0] += table_o[index(gold.owner(), gold.position())];
-	result[1] += table_e[index(gold.owner(), gold.position())];
+	result[0] += table_o[gold_index];
+#ifdef ADD_MIDEVAL
+	result[1] += table_m[gold_index];
+#endif
+	result[EndgameIndex] += table_e[gold_index];
       }
       else
       {
-	result[0] -= table_o[index(gold.owner(), gold.position())];
-	result[1] -= table_e[index(gold.owner(), gold.position())];
+	result[0] -= table_o[gold_index];
+#ifdef ADD_MIDEVAL
+	result[1] -= table_m[gold_index];
+#endif
+	result[EndgameIndex] -= table_e[gold_index];
       }
     }
   }
@@ -510,14 +471,14 @@ const osl::CArray<int,2> osl::eval::experimental::GoldRetreatBoth::eval(const Nu
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 9> osl::eval::experimental::KnightAdvance<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 9> osl::eval::experimental::KnightAdvance<Stage>::table;
 
-template <bool Opening>
+template <int Stage>
 inline
 bool osl::eval::experimental::
-KnightAdvance<Opening>::cantAdvance(const osl::state::NumEffectState &state,
-				    const osl::Piece knight)
+KnightAdvance<Stage>::cantAdvance(const osl::state::NumEffectState &state,
+				  const osl::Piece knight)
 {
   // knight が敵陣一段目にいないと仮定
   // もしいる場合はPosition(1,1)のUURが駒台に衝突
@@ -537,17 +498,17 @@ KnightAdvance<Opening>::cantAdvance(const osl::state::NumEffectState &state,
   return false;
 }
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-KnightAdvance<Opening>::setUp(const Weights &weights)
+KnightAdvance<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
     table[i] = weights.value(i);
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::KnightAdvance<Opening>::eval(
+template <int Stage>
+int osl::eval::experimental::KnightAdvance<Stage>::eval(
   const NumEffectState &state)
 {
   int result = 0;
@@ -568,23 +529,23 @@ int osl::eval::experimental::KnightAdvance<Opening>::eval(
 }
 
 
-template <bool Opening>
-int osl::eval::experimental::AllGold<Opening>::weight;
+template <int Stage>
+int osl::eval::experimental::AllGold<Stage>::weight;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-AllGold<Opening>::setUp(const Weights &weights)
+AllGold<Stage>::setUp(const Weights &weights)
 {
   weight = weights.value(0);
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 144> osl::eval::experimental::PtypeY<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 144> osl::eval::experimental::PtypeY<Stage>::table;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-PtypeY<Opening>::setUp(const Weights &weights)
+PtypeY<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -592,8 +553,8 @@ PtypeY<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::PtypeY<Opening>::eval(const NumEffectState &state)
+template <int Stage>
+int osl::eval::experimental::PtypeY<Stage>::eval(const NumEffectState &state)
 {
   int result = 0;
   for (int i = 0; i < Piece::SIZE; ++i)
@@ -610,9 +571,9 @@ int osl::eval::experimental::PtypeY<Opening>::eval(const NumEffectState &state)
   return result;
 }
 
-template <bool Opening>
+template <int Stage>
 int osl::eval::experimental::
-PtypeY<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
+PtypeY<Stage>::evalWithUpdate(const NumEffectState &state, Move moved,
 				int last_value)
 {
   int result = last_value;
@@ -649,12 +610,12 @@ PtypeY<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
 }
 
 
-template <bool Opening>
-osl::misc::CArray<int, 80> osl::eval::experimental::PtypeX<Opening>::table;
+template <int Stage>
+osl::misc::CArray<int, 80> osl::eval::experimental::PtypeX<Stage>::table;
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-PtypeX<Opening>::setUp(const Weights &weights)
+PtypeX<Stage>::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -662,8 +623,8 @@ PtypeX<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
-int osl::eval::experimental::PtypeX<Opening>::eval(const NumEffectState &state)
+template <int Stage>
+int osl::eval::experimental::PtypeX<Stage>::eval(const NumEffectState &state)
 {
   int result = 0;
   for (int i = 0; i < Piece::SIZE; ++i)
@@ -680,9 +641,9 @@ int osl::eval::experimental::PtypeX<Opening>::eval(const NumEffectState &state)
   return result;
 }
 
-template <bool Opening>
+template <int Stage>
 int osl::eval::experimental::
-PtypeX<Opening>::evalWithUpdate(const NumEffectState &state, Move moved,
+PtypeX<Stage>::evalWithUpdate(const NumEffectState &state, Move moved,
 				int last_value)
 {
   int result = last_value;
@@ -997,19 +958,13 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
   return last_value;
 }
 
-int osl::eval::experimental::KnightCheck::opening;
-int osl::eval::experimental::KnightCheck::ending;
-osl::misc::CArray<int, 9> osl::eval::experimental::KnightCheck::opening_y_table;
-osl::misc::CArray<int, 9> osl::eval::experimental::KnightCheck::ending_y_table;
+osl::CArray<int,3> osl::eval::experimental::KnightCheck::weight;
+osl::misc::CArray<osl::misc::CArray<int, 9>,3> osl::eval::experimental::KnightCheck::y_table;
 
-void osl::eval::experimental::KnightCheckOpening::setUp(const Weights &weights)
+template <int Stage>
+void osl::eval::experimental::KnightCheckBase<Stage>::setUp(const Weights &weights)
 {
-  KnightCheck::opening = weights.value(0);
-}
-
-void osl::eval::experimental::KnightCheckEnding::setUp(const Weights &weights)
-{
-  KnightCheck::ending = weights.value(0);
+  KnightCheck::weight[Stage] = weights.value(0);
 }
 
 void osl::eval::experimental::
@@ -1017,42 +972,48 @@ KnightCheckY::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    KnightCheck::opening_y_table[i] = weights.value(i);
-    KnightCheck::ending_y_table[i] = weights.value(i + ONE_DIM);
+    KnightCheck::y_table[0][i] = weights.value(i);
+    KnightCheck::y_table[1][i] = weights.value(i + ONE_DIM);
+    KnightCheck::y_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 KnightCheck::eval(const NumEffectState &state)
 {
-  CArray<int, 2> result = {{0, 0}};
+  CArray<int, EvalStages> result; result.fill(0);
   if (canCheck<BLACK>(state))
   {
     const int index_y = indexY<BLACK>(state.getKingPosition<BLACK>().y());
-    result[0] += opening + opening_y_table[index_y];
-    result[1] += ending + ending_y_table[index_y];
+    result[0] += opening(index_y);
+#ifdef ADD_MIDEVAL
+    result[1] += midgame(index_y);
+#endif
+    result[EndgameIndex] += endgame(index_y);
   }
   if (canCheck<WHITE>(state))
   {
     const int index_y = indexY<WHITE>(state.getKingPosition<WHITE>().y());
-    result[0] -= (opening + opening_y_table[index_y]);
-    result[1] -= (ending + ending_y_table[index_y]);
+    result[0] -= opening(index_y);
+#ifdef ADD_MIDEVAL
+    result[1] -= midgame(index_y);
+#endif
+    result[EndgameIndex] -= endgame(index_y);
   }
   return result;
 }
 
-osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::opening_table;
-osl::misc::CArray<int, 1024> osl::eval::experimental::PawnPtypeOPtypeO::ending_table;
-osl::misc::CArray<int, 9216> osl::eval::experimental::PawnPtypeOPtypeO::opening_y_table;
-osl::misc::CArray<int, 9216> osl::eval::experimental::PawnPtypeOPtypeO::ending_y_table;
+osl::misc::CArray<osl::misc::CArray<int, 1024>,osl::NStages> osl::eval::experimental::PawnPtypeOPtypeO::table;
+osl::misc::CArray<osl::misc::CArray<int, 9216>,osl::NStages> osl::eval::experimental::PawnPtypeOPtypeO::y_table;
 
 void osl::eval::experimental::
 PawnPtypeOPtypeO::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
@@ -1061,15 +1022,16 @@ PawnPtypeOPtypeOY::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    PawnPtypeOPtypeO::opening_y_table[i] = weights.value(i);
-    PawnPtypeOPtypeO::ending_y_table[i] = weights.value(i + ONE_DIM);
+    PawnPtypeOPtypeO::y_table[0][i] = weights.value(i);
+    PawnPtypeOPtypeO::y_table[1][i] = weights.value(i + ONE_DIM);
+    PawnPtypeOPtypeO::y_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PawnPtypeOPtypeO::eval(const NumEffectState &state)
 {
-  CArray<int, 2> result = {{0, 0}};
+  CArray<int, EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<PAWN>::indexMin;
        i < PtypeTraits<PAWN>::indexLimit; ++i)
   {
@@ -1087,27 +1049,48 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
       const int idx = index(pawn.owner(), up_p, up_up_p);
       const int idx_y = indexY(pawn.owner(), up_p, up_up_p,
 			       pawn.position().y());
+      CArray<int, EvalStages> val = {{
+	table[0][idx] + y_table[0][idx_y],
+#ifdef ADD_MIDEVAL
+	table[1][idx] + y_table[1][idx_y],
+#endif
+	table[2][idx] + y_table[2][idx_y]
+      }};
       if (pawn.owner() == BLACK)
       {
-	result[0] += opening_table[idx] + opening_y_table[idx_y];
-	result[1] += ending_table[idx] + ending_y_table[idx_y];
+	for (int i=0; i<EvalStages; ++i)
+	  result[i] += val[i];
       }
       else
       {
-	result[0] -= (opening_table[idx] + opening_y_table[idx_y]);
-	result[1] -= (ending_table[idx] + ending_y_table[idx_y]);
+	for (int i=0; i<EvalStages; ++i)
+	  result[i] -= val[i];
       }
     }
   }
   return result;
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+template <int Sign>
+inline void osl::eval::experimental::
+PawnPtypeOPtypeO::adjust(int i, int i_y, CArray<int, EvalStages> &value)
+{
+  CArray<int,EvalStages> val = {{
+    (table[0][i] + y_table[0][i_y]),
+#ifdef ADD_MIDEVAL
+    (table[1][i] + y_table[1][i_y]),
+#endif
+    (table[2][i] + y_table[2][i_y]),
+  }};
+  for (int i=0; i<EvalStages; ++i)
+    value[i] += Sign*val[i];
+}
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 				 const CArray2d<int, 2, 9> &pawns,
-				 const CArray<int, 2> &last_value)
+				 const CArray<int, EvalStages> &last_value)
 {
-  CArray<int, 2> result = last_value;
+  CArray<int, EvalStages> result = last_value;
   if (!moved.isDrop())
   {
     if (moved.oldPtype() == PAWN)
@@ -1121,18 +1104,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 			     up_up_p, moved.from().y());
       if (moved.player() == BLACK)
       {
-	result[0] -= (opening_table[i] + opening_y_table[i_y]);
-	result[1] -= (ending_table[i] + ending_y_table[i_y]);
+	adjust<-1>(i, i_y, result);
       }
       else
       {
-	result[0] += opening_table[i] + opening_y_table[i_y];
-	result[1] += ending_table[i] + ending_y_table[i_y];
+	adjust<1>(i, i_y, result);
       }
     }
-    if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] != 0)
+    if (pawns[BLACK][moved.from().x() - 1] != 0)
     {
-      if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] ==
+      if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 1)
       {
 	const Position up_up =
@@ -1144,18 +1125,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	const int i = index(BLACK, moved.oldPtypeO(), up_up_p);
 	const int i_y = indexY(BLACK, moved.oldPtypeO(), up_up_p,
 			      moved.from().y() + 1);
-	result[0] -= (opening_table[i] + opening_y_table[i_y]);
-	result[1] -= (ending_table[i] + ending_y_table[i_y]);
+	adjust<-1>(i, i_y, result);
 	if (up_up != moved.to())
 	{
 	  const int new_i = index(BLACK, PTYPEO_EMPTY, up_up_p);
 	  const int new_i_y = indexY(BLACK, PTYPEO_EMPTY, up_up_p,
 				     moved.from().y() + 1);
-	  result[0] += opening_table[new_i] + opening_y_table[new_i_y];
-	  result[1] += ending_table[new_i] + ending_y_table[new_i_y];
+	  adjust<1>(new_i, new_i_y, result);
 	}
       }
-      if (pawns[PlayerTraits<BLACK>::index][moved.from().x() - 1] ==
+      if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 2)
       {
 	const Position up =
@@ -1166,21 +1145,19 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	const int i = index(BLACK, up_p, moved.oldPtypeO());
 	const int i_y = indexY(BLACK, up_p, moved.oldPtypeO(),
 			       moved.from().y() + 2);
-	result[0] -= (opening_table[i] + opening_y_table[i_y]);
-	result[1] -= (ending_table[i] + ending_y_table[i_y]);
+	adjust<-1>(i, i_y, result);
 	if (moved.to() != up)
 	{
 	  const int new_i = index(BLACK, up_p, PTYPEO_EMPTY);
 	  const int new_i_y = indexY(BLACK, up_p, PTYPEO_EMPTY,
 				     moved.from().y() + 2);
-	  result[0] += opening_table[new_i] + opening_y_table[new_i_y];
-	  result[1] += ending_table[new_i] + ending_y_table[new_i_y];
+	  adjust<1>(new_i, new_i_y, result);
 	}
       }
     }
-    if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] != 0)
+    if (pawns[WHITE][moved.from().x() - 1] != 0)
     {
-      if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] ==
+      if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 1)
       {
 	const Position up_up =
@@ -1192,18 +1169,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	const int i = index(WHITE, moved.oldPtypeO(), up_up_p);
 	const int i_y = indexY(WHITE, moved.oldPtypeO(), up_up_p,
 			       moved.from().y() - 1);
-	result[0] += opening_table[i] + opening_y_table[i_y];
-	result[1] += ending_table[i] + ending_y_table[i_y];
+	adjust<1>(i, i_y, result);
 	if (moved.to() != up_up)
 	{
 	  const int new_i = index(WHITE, PTYPEO_EMPTY, up_up_p);
 	  const int new_i_y = indexY(WHITE, PTYPEO_EMPTY, up_up_p,
 				     moved.from().y() - 1);
-	  result[0] -= (opening_table[new_i] + opening_y_table[new_i_y]);
-	  result[1] -= (ending_table[new_i] + ending_y_table[new_i_y]);
+	  adjust<-1>(new_i, new_i_y, result);
 	}
       }
-      if (pawns[PlayerTraits<WHITE>::index][moved.from().x() - 1] ==
+      if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 2)
       {
 	const Position up =
@@ -1214,15 +1189,13 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	const int i = index(WHITE, up_p, moved.oldPtypeO());
 	const int i_y = indexY(WHITE, up_p, moved.oldPtypeO(),
 			       moved.from().y() - 2);
-	result[0] += opening_table[i] + opening_y_table[i_y];
-	result[1] += ending_table[i] + ending_y_table[i_y];
+	adjust<1>(i, i_y, result);
 	if (moved.to() != up)
 	{
 	  const int new_i = index(WHITE, up_p, PTYPEO_EMPTY);
 	  const int new_i_y = indexY(WHITE, up_p, PTYPEO_EMPTY,
 				     moved.from().y() - 2);
-	  result[0] -= (opening_table[new_i] + opening_y_table[new_i_y]);
-	  result[1] -= (ending_table[new_i] + ending_y_table[new_i_y]);
+	  adjust<-1>(new_i, new_i_y, result);
 	}
       }
     }
@@ -1245,13 +1218,11 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 			   moved.to().y());
     if (moved.player() == BLACK)
     {
-      result[0] += opening_table[i] + opening_y_table[i_y];
-      result[1] += ending_table[i] + ending_y_table[i_y];
+      adjust<1>(i, i_y, result);
     }
     else
     {
-      result[0] -= (opening_table[i] + opening_y_table[i_y]);
-      result[1] -= (ending_table[i] + ending_y_table[i_y]);
+      adjust<-1>(i, i_y, result);
     }
   }
   if (moved.ptype() == PAWN)
@@ -1270,18 +1241,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     const int i_y = indexY(moved.player(), up_p, up_up_p, moved.to().y());
     if (moved.player() == BLACK)
     {
-      result[0] += opening_table[i] + opening_y_table[i_y];
-      result[1] += ending_table[i] + ending_y_table[i_y];
+      adjust<1>(i, i_y, result);
     }
     else
     {
-      result[0] -= (opening_table[i] + opening_y_table[i_y]);
-      result[1] -= (ending_table[i] + ending_y_table[i_y]);
+      adjust<-1>(i, i_y, result);
     }
   }
-  if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] != 0)
+  if (pawns[BLACK][moved.to().x() - 1] != 0)
   {
-    if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] ==
+    if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 1)
     {
       const Position up_up =
@@ -1292,18 +1261,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       const int i = index(BLACK, moved.ptypeO(), up_up_p);
       const int i_y = indexY(BLACK, moved.ptypeO(), up_up_p,
 			     moved.to().y() + 1);
-      result[0] += opening_table[i] + opening_y_table[i_y];
-      result[1] += ending_table[i] + ending_y_table[i_y];
+      adjust<1>(i, i_y, result);
       if (moved.isDrop() || moved.from() != up_up)
       {
 	const int old_i = index(BLACK, moved.capturePtypeOSafe(), up_up_p);
 	const int old_i_y = indexY(BLACK, moved.capturePtypeOSafe(),
 				   up_up_p, moved.to().y() + 1);
-	result[0] -= (opening_table[old_i] + opening_y_table[old_i_y]);
-	result[1] -= (ending_table[old_i] + ending_y_table[old_i_y]);
+	adjust<-1>(old_i, old_i_y, result);
       }
     }
-    if (pawns[PlayerTraits<BLACK>::index][moved.to().x() - 1] ==
+    if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 2)
     {
       const Position up =
@@ -1312,21 +1279,19 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(BLACK, up_p, moved.ptypeO());
       const int i_y = indexY(BLACK, up_p, moved.ptypeO(), moved.to().y() + 2);
-      result[0] += opening_table[i] + opening_y_table[i_y];
-      result[1] += ending_table[i] + ending_y_table[i_y];
+      adjust<1>(i, i_y, result);
       if (moved.isDrop() || up != moved.from())
       {
 	const int old_i = index(BLACK, up_p, moved.capturePtypeOSafe());
 	const int old_i_y = indexY(BLACK, up_p, moved.capturePtypeOSafe(),
 				   moved.to().y() + 2);
-	result[0] -= (opening_table[old_i] + opening_y_table[old_i_y]);
-	result[1] -= (ending_table[old_i] + ending_y_table[old_i_y]);
+	adjust<-1>(old_i, old_i_y, result);
       }
     }
   }
-  if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] != 0)
+  if (pawns[WHITE][moved.to().x() - 1] != 0)
   {
-    if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] ==
+    if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 1)
     {
       const Position up_up =
@@ -1337,18 +1302,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       const int i = index(WHITE, moved.ptypeO(), up_up_p);
       const int i_y = indexY(WHITE, moved.ptypeO(), up_up_p,
 			     moved.to().y() - 1);
-      result[0] -= (opening_table[i] + opening_y_table[i_y]);
-      result[1] -= (ending_table[i] + ending_y_table[i_y]);
+      adjust<-1>(i, i_y, result);
       if (up_up != moved.from())
       {
 	const int old_i = index(WHITE, moved.capturePtypeOSafe(), up_up_p);
 	const int old_i_y = indexY(WHITE, moved.capturePtypeOSafe(), up_up_p,
 				   moved.to().y() - 1);
-	result[0] += opening_table[old_i] + opening_y_table[old_i_y];
-	result[1] += ending_table[old_i] + ending_y_table[old_i_y];
+	adjust<1>(old_i, old_i_y, result);
       }
     }
-    if (pawns[PlayerTraits<WHITE>::index][moved.to().x() - 1] ==
+    if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 2)
     {
       const Position up =
@@ -1357,15 +1320,13 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(WHITE, up_p, moved.ptypeO());
       const int i_y = indexY(WHITE, up_p, moved.ptypeO(), moved.to().y() - 2);
-      result[0] -= (opening_table[i] + opening_y_table[i_y]);
-      result[1] -= (ending_table[i] + ending_y_table[i_y]);
+      adjust<-1>(i, i_y, result);
       if (moved.isDrop() || up != moved.from())
       {
 	const int old_i = index(WHITE, up_p, moved.capturePtypeOSafe());
 	const int old_i_y = indexY(WHITE, up_p, moved.capturePtypeOSafe(),
 				   moved.to().y() - 2);
-	result[0] += opening_table[old_i] + opening_y_table[old_i_y];
-	result[1] += ending_table[old_i] + ending_y_table[old_i_y];
+	adjust<1>(old_i, old_i_y, result);
       }
     }
   }
@@ -1373,24 +1334,38 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 }
 
 
-osl::misc::CArray<int, 9> osl::eval::experimental::PromotedMinorPieces::opening_table;
-osl::misc::CArray<int, 9> osl::eval::experimental::PromotedMinorPieces::ending_table;
+osl::misc::CArray<osl::misc::CArray<int, 9>,osl::NStages> osl::eval::experimental::PromotedMinorPieces::table;
 
 void osl::eval::experimental::
 PromotedMinorPieces::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
+template <int Sign>
+inline void osl::eval::experimental::
+PromotedMinorPieces::adjust(int index, CArray<int, EvalStages> &result)
+{
+  CArray<int,EvalStages> val = {{
+    table[0][index],
+#ifdef ADD_MIDEVAL
+    table[1][index],
+#endif
+    table[2][index]
+  }};
+  for (int i=0; i<EvalStages; ++i)
+    result[i] += Sign*val[i];
+}
 template <osl::Player P>
 void osl::eval::experimental::
 PromotedMinorPieces::evalOne(const NumEffectState &state,
 			     const PieceMask promoted,
-			     CArray<int, 2> &result)
+			     CArray<int, EvalStages> &result)
 {
   PieceMask attack = promoted & state.getOnBoardMask(P);
   const Position king = state.getKingPosition<PlayerTraits<P>::opponent>();
@@ -1408,30 +1383,18 @@ PromotedMinorPieces::evalOne(const NumEffectState &state,
 	if (min_left != -10)
 	{
 	  if (P == BLACK)
-	  {
-	    result[0] += opening_table[-min_left];
-	    result[1] += ending_table[-min_left];
-	  }
+	    adjust<1>(-min_left, result);
 	  else
-	  {
-	    result[0] -= opening_table[-min_left];
-	    result[1] -= ending_table[-min_left];
-	  }
+	    adjust<-1>(-min_left, result);
 	}
 	min_left = x_diff;
       }
       else
       {
 	if (P == BLACK)
-	{
-	  result[0] += opening_table[-x_diff];
-	  result[1] += ending_table[-x_diff];
-	}
+	  adjust<1>(-x_diff, result);
 	else
-	{
-	  result[0] -= opening_table[-x_diff];
-	  result[1] -= ending_table[-x_diff];
-	}
+	  adjust<-1>(-x_diff, result);
       }
     }
     if (x_diff >= 0)
@@ -1441,39 +1404,27 @@ PromotedMinorPieces::evalOne(const NumEffectState &state,
 	if (min_right != 10)
 	{
 	  if (P == BLACK)
-	  {
-	    result[0] += opening_table[min_right];
-	    result[1] += ending_table[min_right];
-	  }
+	    adjust<1>(min_right, result);
 	  else
-	  {
-	    result[0] -= opening_table[min_right];
-	    result[1] -= ending_table[min_right];
-	  }
+	    adjust<-1>(min_right, result);
 	}
 	min_right = x_diff;
       }
       else if (x_diff != 0)
       {
 	if (P == BLACK)
-	{
-	  result[0] += opening_table[x_diff];
-	  result[1] += ending_table[x_diff];
-	}
+	  adjust<1>(x_diff, result);
 	else
-	{
-	  result[0] -= opening_table[x_diff];
-	  result[1] -= ending_table[x_diff];
-	}
+	  adjust<-1>(x_diff, result);
       }
     }
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PromotedMinorPieces::eval(const NumEffectState &state)
 {
-  CArray<int, 2> result = {{0, 0}};
+  CArray<int, EvalStages> result; result.fill(0);
   PieceMask promoted_pieces = state.promotedPieces();
   promoted_pieces.clearBit<ROOK>();
   promoted_pieces.clearBit<BISHOP>();
@@ -1485,10 +1436,10 @@ PromotedMinorPieces::eval(const NumEffectState &state)
   return result;
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PromotedMinorPieces::evalWithUpdate(const NumEffectState &state,
 				    Move moved,
-				    const CArray<int, 2> &last_values)
+				    const CArray<int, EvalStages> &last_values)
 {
   Ptype captured = moved.capturePtype();
   if (!isPromoted(moved.ptype()) &&
@@ -1500,22 +1451,36 @@ PromotedMinorPieces::evalWithUpdate(const NumEffectState &state,
 }
 
 
-osl::misc::CArray<int, 64> osl::eval::experimental::NonPawnAttacked::opening_table;
-osl::misc::CArray<int, 64> osl::eval::experimental::NonPawnAttacked::ending_table;
+osl::misc::CArray<osl::misc::CArray<int, 64>,3> osl::eval::experimental::NonPawnAttacked::table;
 
 void osl::eval::experimental::NonPawnAttacked::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 4> osl::eval::experimental::
-NonPawnAttacked::eval(const NumEffectState &state)
+template <int Sign>
+void osl::eval::experimental::
+NonPawnAttacked::adjust(int black, int white, PairEvalStage &result)
 {
-  CArray<int, 4> result = {{0, 0}};
+  result[0][BLACK] += Sign * table[0][black];
+  result[0][WHITE] += Sign * table[0][white];
+#ifdef ADD_MIDEVAL
+  result[1][BLACK] += Sign * table[1][black];
+  result[1][WHITE] += Sign * table[1][white];  
+#endif
+  result[EndgameIndex][BLACK] += Sign * table[2][black];
+  result[EndgameIndex][WHITE] += Sign * table[2][white];  
+}
+
+void osl::eval::experimental::
+NonPawnAttacked::eval(const NumEffectState &state, PairEvalStage& result)
+{
+  result = PairEvalStage();
   PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
   black_attacked.reset(state.getKingPiece<BLACK>().number());
   mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
@@ -1528,20 +1493,14 @@ NonPawnAttacked::eval(const NumEffectState &state)
     const Piece piece = state.getPieceOf(black_with_support.takeOneBit());
     const int index_black_turn = index(true, true, piece.ptype());
     const int index_white_turn = index(false, true, piece.ptype());
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
   while (black_without_support.any())
   {
     const Piece piece = state.getPieceOf(black_without_support.takeOneBit());
     const int index_black_turn = index(true, false, piece.ptype());
     const int index_white_turn = index(false, false, piece.ptype());
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
 
   PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
@@ -1556,30 +1515,23 @@ NonPawnAttacked::eval(const NumEffectState &state)
     const Piece piece = state.getPieceOf(white_with_support.takeOneBit());
     const int index_black_turn = index(false, true, piece.ptype());
     const int index_white_turn = index(true, true, piece.ptype());
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
   while (white_without_support.any())
   {
     const Piece piece = state.getPieceOf(white_without_support.takeOneBit());
     const int index_black_turn = index(false, false, piece.ptype());
     const int index_white_turn = index(true, false, piece.ptype());
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
-  return result;
 }
 
-osl::misc::CArray<int, 4> osl::eval::experimental::
-NonPawnAttacked::evalWithUpdate(
+void osl::eval::experimental::
+NonPawnAttacked::evalWithUpdateBang(
   const NumEffectState &state,
   Move moved,
   const CArray<PieceMask, 2> &effected,
-  const CArray<int, 4> &last_value)
+  PairEvalStage &result)
 {
   CArray<PieceMask, 2> effected_mask = effected;
   effected_mask[0].clearBit<KING>();
@@ -1599,7 +1551,6 @@ NonPawnAttacked::evalWithUpdate(
   new_mask[1].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   new_mask[0].clearBit<KING>();
   new_mask[1].clearBit<KING>();
-  CArray<int, 4> result = last_value;
   const Piece p = state.getPieceAt(moved.to());
   if (!moved.isDrop())
   {
@@ -1611,19 +1562,9 @@ NonPawnAttacked::evalWithUpdate(
       const int index_white_turn = index(WHITE == p.owner(),
 					 has_support, moved.oldPtype());
       if (p.owner() == BLACK)
-      {
-	result[0] -= opening_table[index_black_turn];
-	result[1] -= opening_table[index_white_turn];
-	result[2] -= ending_table[index_black_turn];
-	result[3] -= ending_table[index_white_turn];
-      }
+	adjust<-1>(index_black_turn, index_white_turn, result);
       else
-      {
-	result[0] += opening_table[index_black_turn];
-	result[1] += opening_table[index_white_turn];
-	result[2] += ending_table[index_black_turn];
-	result[3] += ending_table[index_white_turn];
-      }
+	adjust<1>(index_black_turn, index_white_turn, result);
     }
   }
   if (new_mask[alt(p.owner())].test(p.number()))
@@ -1634,19 +1575,9 @@ NonPawnAttacked::evalWithUpdate(
     const int index_white_turn = index(WHITE == p.owner(),
 				       has_support, p.ptype());
     if (p.owner() == BLACK)
-    {
-      result[0] += opening_table[index_black_turn];
-      result[1] += opening_table[index_white_turn];
-      result[2] += ending_table[index_black_turn];
-      result[3] += ending_table[index_white_turn];
-    }
+      adjust<1>(index_black_turn, index_white_turn, result);
     else
-    {
-      result[0] -= opening_table[index_black_turn];
-      result[1] -= opening_table[index_white_turn];
-      result[2] -= ending_table[index_black_turn];
-      result[3] -= ending_table[index_white_turn];
-    }
+      adjust<-1>(index_black_turn, index_white_turn, result);
   }
   const Ptype captured = moved.capturePtype();
   if (captured != PTYPE_EMPTY && captured != PAWN)
@@ -1661,19 +1592,9 @@ NonPawnAttacked::evalWithUpdate(
     const int index_white_turn =
       index(BLACK == moved.player(), has_support, captured);
     if (p.owner() == BLACK)
-    {
-      result[0] += opening_table[index_black_turn];
-      result[1] += opening_table[index_white_turn];
-      result[2] += ending_table[index_black_turn];
-      result[3] += ending_table[index_white_turn];
-    }
+      adjust<1>(index_black_turn, index_white_turn, result);
     else
-    {
-      result[0] -= opening_table[index_black_turn];
-      result[1] -= opening_table[index_white_turn];
-      result[2] -= ending_table[index_black_turn];
-      result[3] -= ending_table[index_white_turn];
-    }
+      adjust<-1>(index_black_turn, index_white_turn, result);
   }
 
   // old without, new with
@@ -1683,15 +1604,12 @@ NonPawnAttacked::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(black_old.takeOneBit());
     const bool has_support =
-      new_mask[PlayerTraits<BLACK>::index].test(piece.number());
+      new_mask[BLACK].test(piece.number());
     const int index_black_turn =
       index(true, has_support, piece.ptype());
     const int index_white_turn =
       index(false, has_support, piece.ptype());
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
   // old with, new without
   PieceMask black_new = effected_mask[1] & (~new_mask[1]) & state.getOnBoardMask(BLACK);
@@ -1700,15 +1618,12 @@ NonPawnAttacked::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(black_new.takeOneBit());
     const bool has_support =
-      effected_mask[PlayerTraits<BLACK>::index].test(piece.number());
+      effected_mask[BLACK].test(piece.number());
     const int index_black_turn =
       index(true, has_support, piece.ptype());
     const int index_white_turn =
       index(false, has_support, piece.ptype());
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
   // old with, new with, self with, self without
   PieceMask black_self_old = effected_mask[1] & new_mask[1] &
@@ -1725,14 +1640,8 @@ NonPawnAttacked::evalWithUpdate(
       index(true, true, piece.ptype());
     const int index_white_turn_old =
       index(false, true, piece.ptype());
-    result[0] -= opening_table[index_black_turn_old];
-    result[1] -= opening_table[index_white_turn_old];
-    result[2] -= ending_table[index_black_turn_old];
-    result[3] -= ending_table[index_white_turn_old];
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<-1>(index_black_turn_old, index_white_turn_old, result);
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
   // old with, new with, self without, self with
   PieceMask black_self_new = effected_mask[1] & new_mask[1] &
@@ -1749,14 +1658,8 @@ NonPawnAttacked::evalWithUpdate(
       index(true, false, piece.ptype());
     const int index_white_turn_old =
       index(false, false, piece.ptype());
-    result[0] -= opening_table[index_black_turn_old];
-    result[1] -= opening_table[index_white_turn_old];
-    result[2] -= ending_table[index_black_turn_old];
-    result[3] -= ending_table[index_white_turn_old];
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<-1>(index_black_turn_old, index_white_turn_old, result);
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
 
   // old without, new with
@@ -1767,15 +1670,12 @@ NonPawnAttacked::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(white_old.takeOneBit());
     const bool has_support =
-      new_mask[PlayerTraits<WHITE>::index].test(piece.number());
+      new_mask[WHITE].test(piece.number());
     const int index_black_turn =
       index(false, has_support, piece.ptype());
     const int index_white_turn =
       index(true, has_support, piece.ptype());
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
   // old with, new without
   PieceMask white_new = effected_mask[0] & (~new_mask[0]) & state.getOnBoardMask(WHITE);
@@ -1784,15 +1684,12 @@ NonPawnAttacked::evalWithUpdate(
   {
     const Piece piece = state.getPieceOf(white_new.takeOneBit());
     const bool has_support =
-      effected_mask[PlayerTraits<WHITE>::index].test(piece.number());
+      effected_mask[WHITE].test(piece.number());
     const int index_black_turn =
       index(false, has_support, piece.ptype());
     const int index_white_turn =
       index(true, has_support, piece.ptype());
-    result[0] += opening_table[index_black_turn];
-    result[1] += opening_table[index_white_turn];
-    result[2] += ending_table[index_black_turn];
-    result[3] += ending_table[index_white_turn];
+    adjust<1>(index_black_turn, index_white_turn, result);
   }
   // old with, new with, self with, self without
   PieceMask white_self_old = effected_mask[0] & new_mask[0] &
@@ -1809,14 +1706,8 @@ NonPawnAttacked::evalWithUpdate(
       index(false, true, piece.ptype());
     const int index_white_turn_old =
       index(true, true, piece.ptype());
-    result[0] += opening_table[index_black_turn_old];
-    result[1] += opening_table[index_white_turn_old];
-    result[2] += ending_table[index_black_turn_old];
-    result[3] += ending_table[index_white_turn_old];
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
+    adjust<1>(index_black_turn_old, index_white_turn_old, result);
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
   // old with, new with, self without, self with
   PieceMask white_self_new = effected_mask[0] & new_mask[0] &
@@ -1833,37 +1724,29 @@ NonPawnAttacked::evalWithUpdate(
       index(false, false, piece.ptype());
     const int index_white_turn_old =
       index(true, false, piece.ptype());
-    result[0] -= opening_table[index_black_turn];
-    result[1] -= opening_table[index_white_turn];
-    result[2] -= ending_table[index_black_turn];
-    result[3] -= ending_table[index_white_turn];
-    result[0] += opening_table[index_black_turn_old];
-    result[1] += opening_table[index_white_turn_old];
-    result[2] += ending_table[index_black_turn_old];
-    result[3] += ending_table[index_white_turn_old];
+    adjust<1>(index_black_turn_old, index_white_turn_old, result);
+    adjust<-1>(index_black_turn, index_white_turn, result);
   }
-
-  return result;
 }
 
 
-osl::misc::CArray<int, 9> osl::eval::experimental::KnightHead::opening_table;
-osl::misc::CArray<int, 9> osl::eval::experimental::KnightHead::ending_table;
+osl::misc::CArray<osl::misc::CArray<int, 9>,3> osl::eval::experimental::KnightHead::table;
 
 void osl::eval::experimental::
 KnightHead::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    opening_table[i] = weights.value(i);
-    ending_table[i] = weights.value(i + ONE_DIM);
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
-osl::misc::CArray<int, 2> osl::eval::experimental::
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 KnightHead::eval(const NumEffectState &state)
 {
-  CArray<int, 2> result = {{0, 0}};
+  CArray<int, EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<KNIGHT>::indexMin;
        i < PtypeTraits<KNIGHT>::indexLimit;
        ++i)
@@ -1886,13 +1769,19 @@ KnightHead::eval(const NumEffectState &state)
 	const int y = knight.position().y();
 	if (knight.owner() == BLACK)
 	{
-	  result[0] += opening_table[y - 1];
-	  result[1] += ending_table[y - 1];
+	  result[0] += table[0][y - 1];
+#ifdef ADD_MIDEVAL
+	  result[1] += table[1][y - 1];
+#endif
+	  result[EndgameIndex] += table[2][y - 1];
 	}
 	else
 	{
-	  result[0] -= opening_table[9 - y];
-	  result[1] -= ending_table[9 - y];
+	  result[0] -= table[0][9 - y];
+#ifdef ADD_MIDEVAL
+	  result[1] -= table[1][9 - y];
+#endif
+	  result[EndgameIndex] -= table[2][9 - y];
 	}
       }
     }
@@ -1907,22 +1796,39 @@ namespace osl
   {
     namespace experimental
     {
-      template class NoPawnOnStand<true>;
-      template class NoPawnOnStand<false>;
-      template class PawnAdvance<true>;
-      template class PawnAdvance<false>;
-      template class SilverRetreat<true>;
-      template class SilverRetreat<false>;
-      template class GoldRetreat<true>;
-      template class GoldRetreat<false>;
-      template class KnightAdvance<true>;
-      template class KnightAdvance<false>;
-      template class AllGold<true>;
-      template class AllGold<false>;
-      template class PtypeX<true>;
-      template class PtypeX<false>;
-      template class PtypeY<true>;
-      template class PtypeY<false>;
+      template class PawnDrop<0>;
+      template class PawnDrop<1>;
+      template class PawnDrop<2>;
+      template class PawnDropY<0>;
+      template class PawnDropY<1>;
+      template class PawnDropY<2>;
+      template class NoPawnOnStand<0>;
+      template class NoPawnOnStand<1>;
+      template class NoPawnOnStand<2>;
+      template class PawnAdvance<0>;
+      template class PawnAdvance<1>;
+      template class PawnAdvance<2>;
+      template class SilverRetreat<0>;
+      template class SilverRetreat<1>;
+      template class SilverRetreat<2>;
+      template class GoldRetreat<0>;
+      template class GoldRetreat<1>;
+      template class GoldRetreat<2>;
+      template class KnightAdvance<0>;
+      template class KnightAdvance<1>;
+      template class KnightAdvance<2>;
+      template class KnightCheckBase<0>;
+      template class KnightCheckBase<1>;
+      template class KnightCheckBase<2>;
+      template class AllGold<0>;
+      template class AllGold<1>;
+      template class AllGold<2>;
+      template class PtypeX<0>;
+      template class PtypeX<1>;
+      template class PtypeX<2>;
+      template class PtypeY<0>;
+      template class PtypeY<1>;
+      template class PtypeY<2>;
       template class PawnAndEmptyAndPiece<true>;
       template class PawnAndEmptyAndPiece<false>;
     }

@@ -2,9 +2,9 @@
 
 osl::misc::CArray<int, osl::PTYPE_SIZE>
 osl::eval::experimental::SimplePin::table;
-template <bool Opening>
+template <int Stage>
 osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9>
-osl::eval::experimental::Pin<Opening>::table;
+osl::eval::experimental::Pin<Stage>::table;
 
 void osl::eval::experimental::
 SimplePin::setUp(const Weights &weights)
@@ -35,9 +35,9 @@ SimplePin::eval(const NumEffectState &state,
 }
 
 
-template <bool Opening>
+template <int Stage>
 void osl::eval::experimental::
-Pin<Opening>::setUp(const Weights &weights)
+Pin<Stage>::setUp(const Weights &weights)
 {
   table.fill(0);
   for (int i = PTYPE_PIECE_MIN; i <= PTYPE_MAX; ++i)
@@ -54,9 +54,9 @@ Pin<Opening>::setUp(const Weights &weights)
   }
 }
 
-template <bool Opening>
+template <int Stage>
 int osl::eval::experimental::
-Pin<Opening>::eval(const NumEffectState &state,
+Pin<Stage>::eval(const NumEffectState &state,
 	  PieceMask black_mask, PieceMask white_mask)
 {
   int value = 0;
@@ -81,8 +81,9 @@ namespace osl
   {
     namespace experimental
     {
-      template class Pin<true>;
-      template class Pin<false>;
+      template class Pin<0>;
+      template class Pin<1>;
+      template class Pin<2>;
     }
   }
 }  

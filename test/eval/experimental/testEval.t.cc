@@ -156,12 +156,9 @@ void TestEvalTest::testKing25EmptyPositionNoEffect()
 	last_ending = oe.second;
       }
       {
-	std::pair<int,int> oe = KingPieceRelative::eval
-	  (state, 
-	   KingPieceRelativeOpening::attack_table, KingPieceRelativeOpening::defense_table, 
-	   KingPieceRelativeEnding::attack_table, KingPieceRelativeEnding::defense_table);
-	CPPUNIT_ASSERT(oe.first == KingPieceRelativeOpening::eval(state));
-	CPPUNIT_ASSERT(oe.second == KingPieceRelativeEnding::eval(state));
+	CArray<int,EvalStages> oe = KingPieceRelative::eval(state);
+	CPPUNIT_ASSERT(oe[0] == KingPieceRelativeOpening::eval(state));
+	CPPUNIT_ASSERT(oe[EndgameIndex] == KingPieceRelativeEnding::eval(state));
       }
     }
   }
