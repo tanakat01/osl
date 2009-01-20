@@ -580,12 +580,12 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   // テーブルにある値を調べる
   if (record) {
     if (in_pv) {
-      if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)) {
+      if (record->hasLowerBound(SearchTable::HistorySpecialDepth)) {
 	int lower_bound = record->lowerBound();
 	if (this->isWinValue(P, lower_bound))
 	  return lower_bound;
       }
-      if (record->hasUpperBound(SearchTable::CheckmateSpecialDepth)) {
+      if (record->hasUpperBound(SearchTable::HistorySpecialDepth)) {
 	int upper_bound = record->upperBound();
 	if (this->isWinValue(alt(P), upper_bound))
 	  return upper_bound;
@@ -1653,7 +1653,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const HashKey key = this->currentHash().newHashWithMove(m);
       const SimpleHashRecord *record = this->table->find(key);
       if (record) {
-	if (record->hasLowerBound(SearchTable::CheckmateSpecialDepth)
+	if (record->hasLowerBound(SearchTable::HistorySpecialDepth)
 	    && this->isWinValue(alt(P), record->lowerBound()))
 	  continue;
       }
