@@ -101,11 +101,9 @@ osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::PawnDropBoth::e
       result[0] += value(0, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
       result[1] += value(1, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
-#endif
       result[EndgameIndex] += value(2, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
@@ -114,11 +112,9 @@ osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::PawnDropBoth::e
 	result[0] += standValue(0, attack_index, defense_index,
 				attack_index_y, defense_index_y,
 				attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 	result[1] += standValue(1, attack_index, defense_index,
 				attack_index_y, defense_index_y,
 				attack_index_x, defense_index_x);
-#endif
 	result[EndgameIndex] += standValue(2, attack_index, defense_index,
 					   attack_index_y, defense_index_y,
 					   attack_index_x, defense_index_x);
@@ -137,11 +133,9 @@ osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::PawnDropBoth::e
       result[0] -= value(0, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
       result[1] -= value(1, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
-#endif
       result[EndgameIndex] -= value(2, attack_index, defense_index,
 			 attack_index_y, defense_index_y,
 			 attack_index_x, defense_index_x);
@@ -150,11 +144,9 @@ osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::PawnDropBoth::e
 	result[0] -= standValue(0, attack_index, defense_index,
 				attack_index_y, defense_index_y,
 				attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 	result[1] -= standValue(1, attack_index, defense_index,
 				attack_index_y, defense_index_y,
 				attack_index_x, defense_index_x);
-#endif
 	result[EndgameIndex] -= standValue(2, attack_index, defense_index,
 				attack_index_y, defense_index_y,
 				attack_index_x, defense_index_x);
@@ -216,9 +208,7 @@ PawnAdvanceAll::adjust(int index, CArray<int,EvalStages>& values)
 {
   const int Sign = (P == BLACK ? 1 : -1);
   values[0] += PawnAdvance<0>::table[index] * Sign;
-#ifdef ADD_MIDEVAL
   values[1] += PawnAdvance<1>::table[index] * Sign;
-#endif
   values[EndgameIndex] += PawnAdvance<2>::table[index] * Sign;
 }
 
@@ -346,9 +336,7 @@ const osl::CArray<int,osl::EvalStages> osl::eval::experimental::SilverRetreatBot
 eval(const NumEffectState &state)
 {
   const table_t& table_o = SilverRetreat<0>::table;
-#ifdef ADD_MIDEVAL
   const table_t& table_m = SilverRetreat<1>::table;
-#endif
   const table_t& table_e = SilverRetreat<2>::table;
   CArray<int,EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<SILVER>::indexMin;
@@ -361,17 +349,13 @@ eval(const NumEffectState &state)
       if (silver.owner() == BLACK) 
       {
 	result[0] += table_o[silver_index];
-#ifdef ADD_MIDEVAL
 	result[1] += table_m[silver_index];
-#endif
 	result[EndgameIndex] += table_e[silver_index];
       }
       else 
       {
 	result[0] -= table_o[silver_index];
-#ifdef ADD_MIDEVAL
 	result[1] -= table_m[silver_index];
-#endif
 	result[EndgameIndex] -= table_e[silver_index];
       }
     }
@@ -437,9 +421,7 @@ int osl::eval::experimental::GoldRetreat<Stage>::eval(
 const osl::CArray<int,osl::EvalStages> osl::eval::experimental::GoldRetreatBoth::eval(const NumEffectState &state)
 {
   const table_t& table_o = GoldRetreat<0>::table;
-#ifdef ADD_MIDEVAL
   const table_t& table_m = GoldRetreat<1>::table;
-#endif
   const table_t& table_e = GoldRetreat<2>::table;
   CArray<int,EvalStages> result; result.fill(0);
   for (int i = PtypeTraits<GOLD>::indexMin;
@@ -452,17 +434,13 @@ const osl::CArray<int,osl::EvalStages> osl::eval::experimental::GoldRetreatBoth:
       if (gold.owner() == BLACK) 
       {
 	result[0] += table_o[gold_index];
-#ifdef ADD_MIDEVAL
 	result[1] += table_m[gold_index];
-#endif
 	result[EndgameIndex] += table_e[gold_index];
       }
       else
       {
 	result[0] -= table_o[gold_index];
-#ifdef ADD_MIDEVAL
 	result[1] -= table_m[gold_index];
-#endif
 	result[EndgameIndex] -= table_e[gold_index];
       }
     }
@@ -986,18 +964,14 @@ KnightCheck::eval(const NumEffectState &state)
   {
     const int index_y = indexY<BLACK>(state.getKingPosition<BLACK>().y());
     result[0] += opening(index_y);
-#ifdef ADD_MIDEVAL
     result[1] += midgame(index_y);
-#endif
     result[EndgameIndex] += endgame(index_y);
   }
   if (canCheck<WHITE>(state))
   {
     const int index_y = indexY<WHITE>(state.getKingPosition<WHITE>().y());
     result[0] -= opening(index_y);
-#ifdef ADD_MIDEVAL
     result[1] -= midgame(index_y);
-#endif
     result[EndgameIndex] -= endgame(index_y);
   }
   return result;
@@ -1051,9 +1025,7 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
 			       pawn.position().y());
       CArray<int, EvalStages> val = {{
 	table[0][idx] + y_table[0][idx_y],
-#ifdef ADD_MIDEVAL
 	table[1][idx] + y_table[1][idx_y],
-#endif
 	table[2][idx] + y_table[2][idx_y]
       }};
       if (pawn.owner() == BLACK)
@@ -1077,9 +1049,7 @@ PawnPtypeOPtypeO::adjust(int i, int i_y, CArray<int, EvalStages> &value)
 {
   CArray<int,EvalStages> val = {{
     (table[0][i] + y_table[0][i_y]),
-#ifdef ADD_MIDEVAL
     (table[1][i] + y_table[1][i_y]),
-#endif
     (table[2][i] + y_table[2][i_y]),
   }};
   for (int i=0; i<EvalStages; ++i)
@@ -1353,9 +1323,7 @@ PromotedMinorPieces::adjust(int index, CArray<int, EvalStages> &result)
 {
   CArray<int,EvalStages> val = {{
     table[0][index],
-#ifdef ADD_MIDEVAL
     table[1][index],
-#endif
     table[2][index]
   }};
   for (int i=0; i<EvalStages; ++i)
@@ -1469,10 +1437,8 @@ NonPawnAttacked::adjust(int black, int white, PairEvalStage &result)
 {
   result[0][BLACK] += Sign * table[0][black];
   result[0][WHITE] += Sign * table[0][white];
-#ifdef ADD_MIDEVAL
   result[1][BLACK] += Sign * table[1][black];
   result[1][WHITE] += Sign * table[1][white];  
-#endif
   result[EndgameIndex][BLACK] += Sign * table[2][black];
   result[EndgameIndex][WHITE] += Sign * table[2][white];  
 }
@@ -1770,17 +1736,13 @@ KnightHead::eval(const NumEffectState &state)
 	if (knight.owner() == BLACK)
 	{
 	  result[0] += table[0][y - 1];
-#ifdef ADD_MIDEVAL
 	  result[1] += table[1][y - 1];
-#endif
 	  result[EndgameIndex] += table[2][y - 1];
 	}
 	else
 	{
 	  result[0] -= table[0][9 - y];
-#ifdef ADD_MIDEVAL
 	  result[1] -= table[1][9 - y];
-#endif
 	  result[EndgameIndex] -= table[2][9 - y];
 	}
       }

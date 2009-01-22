@@ -57,10 +57,8 @@ RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, CArray<int,
   {
     value[0] += Sign*RookMobility<0>::prook_vertical_table[vertical];
     value[0] += Sign*RookMobility<0>::prook_horizontal_table[horizontal];
-#ifdef ADD_MIDEVAL
     value[1] += Sign*RookMobility<1>::prook_vertical_table[vertical];
     value[1] += Sign*RookMobility<1>::prook_horizontal_table[horizontal];
-#endif
     value[EndgameIndex] += Sign*RookMobility<2>::prook_vertical_table[vertical];
     value[EndgameIndex] += Sign*RookMobility<2>::prook_horizontal_table[horizontal];
   }
@@ -68,10 +66,8 @@ RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, CArray<int,
   {
     value[0] += Sign*RookMobility<0>::rook_vertical_table[vertical];
     value[0] += Sign*RookMobility<0>::rook_horizontal_table[horizontal];
-#ifdef ADD_MIDEVAL
     value[1] += Sign*RookMobility<1>::rook_vertical_table[vertical];
     value[1] += Sign*RookMobility<1>::rook_horizontal_table[horizontal];
-#endif
     value[EndgameIndex] += Sign*RookMobility<2>::rook_vertical_table[vertical];
     value[EndgameIndex] += Sign*RookMobility<2>::rook_horizontal_table[horizontal];
   }
@@ -131,17 +127,13 @@ BishopMobilityAll::adjust(bool promoted, int mobility, CArray<int,EvalStages>& v
   if (promoted)
   {
     value[0] += Sign*BishopMobility<0>::pbishop_table[mobility];
-#ifdef ADD_MIDEVAL
     value[1] += Sign*BishopMobility<1>::pbishop_table[mobility];
-#endif
     value[EndgameIndex] += Sign*BishopMobility<2>::pbishop_table[mobility];
   }
   else
   {
     value[0] += Sign*BishopMobility<0>::bishop_table[mobility];
-#ifdef ADD_MIDEVAL
     value[1] += Sign*BishopMobility<1>::bishop_table[mobility];
-#endif
     value[EndgameIndex] += Sign*BishopMobility<2>::bishop_table[mobility];
   }
 }
@@ -185,9 +177,7 @@ void osl::eval::experimental::
 LanceMobilityAll::adjust(int mobility, CArray<int,EvalStages>& value)
 {
   value[0] += Sign*LanceMobility<0>::lance_table[mobility];
-#ifdef ADD_MIDEVAL
   value[1] += Sign*LanceMobility<1>::lance_table[mobility];
-#endif
   value[EndgameIndex] += Sign*LanceMobility<2>::lance_table[mobility];
 }
 

@@ -153,7 +153,6 @@ namespace osl
 		  rook_promote_defense[0] +
 		  recalculated_stage_value[0]);
 	}
-#ifdef ADD_MIDEVAL
 	int midgameValue() const 
 	{
 	  return (king_table_value[1] +
@@ -184,7 +183,6 @@ namespace osl
 		  rook_promote_defense[1] +
 		  recalculated_stage_value[1]);
 	}
-#endif
 	int endgameValue() const 
 	{
 	  return (king_table_value[EndgameIndex] +
@@ -216,7 +214,6 @@ namespace osl
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
-#ifdef ADD_MIDEVAL
 	int composeOpenMidEndgame() const
 	{
 	  const int progress_max = TestProgress::maxProgress(), c = progress_max/2;
@@ -234,16 +231,15 @@ namespace osl
 	  }
 	  return sum;
 	}
-#endif
 	bool needOpening() const { 
-#if (defined ADD_MIDEVAL) && (! defined LEARN_TEST_PROGRESS)
+#if (! defined LEARN_TEST_PROGRESS)
 	  return progress.progress() < TestProgress::maxProgress()/2; 
 #else
 	  return true;
 #endif
 	}
 	bool needEndgame() const {
-#if (defined ADD_MIDEVAL) && (! defined LEARN_TEST_PROGRESS)
+#if (! defined LEARN_TEST_PROGRESS)
 	  return progress.progress() > TestProgress::maxProgress()/2; 
 #else
 	  return true;
@@ -254,13 +250,7 @@ namespace osl
 	  if (cache==INVALID) 
 	  {
 #ifdef USE_TEST_PROGRESS
-#  ifdef ADD_MIDEVAL
 	    cache = roundUp(composeOpenMidEndgame());
-#  else
-	    cache = roundUp(progressIndependentValue() * TestProgress::maxProgress() +
-			 openingValue() * (TestProgress::maxProgress() - progress.progress()) + 
-			 endgameValue() * progress.progress());
-#  endif
 #else
 	    cache = roundUp(progressIndependentValue() * 16 +
 			 openingValue() * (16 - progress.progress16().value()) + 

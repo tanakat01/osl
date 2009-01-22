@@ -724,10 +724,8 @@ KingXBlockedYBase::adjust(int index, int index_y, CArray<int,EvalStages> &out)
 {
   out[0] += Sign * KingXBlocked<0>::table[index];
   out[0] += Sign * KingXBlockedY<0>::table[index_y];
-#ifdef ADD_MIDEVAL
   out[1] += Sign * KingXBlocked<1>::table[index];
   out[1] += Sign * KingXBlockedY<1>::table[index_y];
-#endif
   out[EndgameIndex] += Sign * KingXBlocked<2>::table[index];
   out[EndgameIndex] += Sign * KingXBlockedY<2>::table[index_y];
 }
