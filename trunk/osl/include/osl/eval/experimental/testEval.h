@@ -14,6 +14,8 @@
 #include "osl/progress/experimental/testProgress.h"
 
 #define USE_TEST_PROGRESS
+// TestProgressの学習の時だけ定義
+// #define LEARN_TEST_PROGRESS
 
 namespace osl
 {
@@ -234,14 +236,14 @@ namespace osl
 	}
 #endif
 	bool needOpening() const { 
-#ifdef ADD_MIDEVAL
+#if (defined ADD_MIDEVAL) && (! defined LEARN_TEST_PROGRESS)
 	  return progress.progress() < TestProgress::maxProgress()/2; 
 #else
 	  return true;
 #endif
 	}
 	bool needEndgame() const {
-#ifdef ADD_MIDEVAL
+#if (defined ADD_MIDEVAL) && (! defined LEARN_TEST_PROGRESS)
 	  return progress.progress() > TestProgress::maxProgress()/2; 
 #else
 	  return true;
