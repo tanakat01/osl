@@ -127,16 +127,12 @@ KingPieceRelative::adjust(Ptype ptype, int index_attack, int index_defense, CArr
 {
   const CArray<const table_t*,EvalStages> attack = {{
     &KingPieceRelativeStage<0>::attack_table,
-#ifdef ADD_MIDEVAL
     &KingPieceRelativeStage<1>::attack_table,
-#endif
     &KingPieceRelativeStage<2>::attack_table,
   }};
   const CArray<const table_t*,EvalStages> defense = {{
     &KingPieceRelativeStage<0>::defense_table,
-#ifdef ADD_MIDEVAL
     &KingPieceRelativeStage<1>::defense_table,
-#endif
     &KingPieceRelativeStage<2>::defense_table,
   }};
   for (int i=0; i<EvalStages; ++i) {
@@ -248,9 +244,7 @@ KingPieceRelativeNoSupport::adjust(int attack, int defense, CArray<int, EvalStag
 {
   CArray<int,EvalStages> val = {{
     table[0][attack] + table[0][defense],
-#ifdef ADD_MIDEVAL
     table[1][attack] + table[1][defense],
-#endif
     table[2][attack] + table[2][defense],
   }};
   for (int i=0; i<EvalStages; ++i)
@@ -434,9 +428,7 @@ void osl::eval::experimental::
 PtypeYY::adjust(int black, int white, CArray<int, EvalStages> &out)
 {
   out[0] += Sign*(table[0][black] - table[0][white]);
-#ifdef ADD_MIDEVAL
   out[1] += Sign*(table[1][black] - table[1][white]);
-#endif
   out[EndgameIndex] += Sign*(table[2][black] - table[2][white]);
 }
 
@@ -907,9 +899,7 @@ King25EffectEachXY::setUp(const Weights &weights)
 	    int oldIndex=(rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*5+king_x_1;
 	    int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*king_x_1)));
 	    King25EffectEachBoth::x_table[0][newIndex] = weights.value(oldIndex);
-#ifdef ADD_MIDEVAL
 	    King25EffectEachBoth::x_table[1][newIndex] = weights.value(oldIndex + X_DIM);
-#endif
 	    King25EffectEachBoth::x_table[2][newIndex] = weights.value(oldIndex + X_DIM*EndgameIndex);
 	  }
   for(int rel_y_2=0;rel_y_2<5;rel_y_2++)
@@ -920,9 +910,7 @@ King25EffectEachXY::setUp(const Weights &weights)
 	    int oldIndex=(rel_y_2+rel_x*5+es*5*3+po*5*3*8)*9+king_y_1;
 	    int newIndex=po+3*(es+8*(rel_y_2+5*(rel_x+3*king_y_1)));
 	    King25EffectEachBoth::y_table[0][newIndex] = weights.value(oldIndex+ X_DIM * EvalStages)+King25EffectEachBoth::table[0][oldIndex/9];
-#ifdef ADD_MIDEVAL
 	    King25EffectEachBoth::y_table[1][newIndex] = weights.value(oldIndex+ X_DIM * EvalStages + Y_DIM)+King25EffectEachBoth::table[1][oldIndex/9];
-#endif
 	    King25EffectEachBoth::y_table[2][newIndex] = weights.value(oldIndex + X_DIM * EvalStages + Y_DIM*EndgameIndex)+King25EffectEachBoth::table[2][oldIndex/9];
 	  }
   for(int d_effect=0;d_effect<16;d_effect++){
@@ -951,9 +939,7 @@ King25EffectEachKXY::setUp(const Weights &weights)
 	      int oldIndex=((rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*9+king_y_1)*5 + king_x_1;
 	      int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*(king_x_1+5*king_y_1))));
 	      King25EffectEachBoth::xy_table[0][newIndex] = weights.value(oldIndex);
-#ifdef ADD_MIDEVAL
 	      King25EffectEachBoth::xy_table[1][newIndex] = weights.value(oldIndex + ONE_DIM);
-#endif
 	      King25EffectEachBoth::xy_table[2][newIndex] = weights.value(oldIndex + ONE_DIM*EndgameIndex);
 	  }
 }
@@ -1023,10 +1009,8 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 			   rel_x, rel_y,king_x,king_y,x_diff);
 	    out[0] += x_table[0][index_x] + y_table[0][index_y] +
 	      xy_table[0][index_xy];
-#ifdef ADD_MIDEVAL
 	    out[1] += x_table[1][index_x] + y_table[1][index_y] +
 	      xy_table[1][index_xy];
-#endif
 	    out[EndgameIndex] += x_table[2][index_x] + y_table[2][index_y] +
 	      xy_table[2][index_xy];
 	  }
@@ -1049,10 +1033,8 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 			   rel_x, rel_y,king_x,king_y,x_diff);
 	    out[0] += x_table[0][index_x] + y_table[0][index_y] +
 	      xy_table[0][index_xy];
-#ifdef ADD_MIDEVAL
 	    out[1] += x_table[1][index_x] + y_table[1][index_y] +
 	      xy_table[1][index_xy];
-#endif
 	    out[EndgameIndex] += x_table[2][index_x] + y_table[2][index_y] +
 	      xy_table[2][index_xy];
 	  }
@@ -1318,14 +1300,12 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
 				       diagonal_index1_x, diagonal_index2_x,
 				       vertical_index_y , horizontal_index_y,
 				       diagonal_index1_y, diagonal_index2_y);
-#ifdef ADD_MIDEVAL
   const int midgame_value = stageValue(1, vertical_index, horizontal_index,
 				       diagonal_index1, diagonal_index2,
 				       vertical_index_x,  horizontal_index_x,
 				       diagonal_index1_x, diagonal_index2_x,
 				       vertical_index_y , horizontal_index_y,
 				       diagonal_index1_y, diagonal_index2_y);
-#endif
   const int ending_value = stageValue(2, vertical_index, horizontal_index,
 				       diagonal_index1, diagonal_index2,
 				       vertical_index_x,  horizontal_index_x,
@@ -1335,17 +1315,13 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
   if (King == BLACK)
   {
     result[0] += opening_value;
-#ifdef ADD_MIDEVAL
     result[1] += midgame_value;
-#endif
     result[EndgameIndex] += ending_value;
   }
   else
   {
     result[0] -= opening_value;
-#ifdef ADD_MIDEVAL
     result[1] -= midgame_value;
-#endif
     result[EndgameIndex] -= ending_value;
   }
 }

@@ -155,20 +155,16 @@ namespace osl
 		const int defense_index_y = indexY<BLACK>(king_piece[0], moved.to().x());
 		result[0] -= value(0, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] -= value(1, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
 					      defense_index_y, attack_index_x, defense_index_x);
 		if (state.hasPieceOnStand<PAWN>(moved.player()))
 		{
 		  result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		  result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#endif
 		  result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
 						     defense_index_y, attack_index_x, defense_index_x);
 		}
@@ -179,20 +175,16 @@ namespace osl
 		const int defense_index_y = indexY<WHITE>(king_piece[0], moved.to().x());
 		result[0] += value(0, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] += value(1, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
 					      defense_index_y, attack_index_x, defense_index_x);
 		if (state.hasPieceOnStand<PAWN>(moved.player()))
 		{
 		  result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		  result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#endif
 		  result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
 						     defense_index_y, attack_index_x, defense_index_x);
 		}
@@ -212,20 +204,16 @@ namespace osl
 		const int defense_index_y = indexY<BLACK>(king_piece[0], moved.to().x());
 		result[0] += value(0, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] += value(1, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
 		if (state.hasPieceOnStand<PAWN>(moved.player()))
 		{
 		  result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		  result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#endif
 		  result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
 						     defense_index_y, attack_index_x, defense_index_x);
 		}
@@ -236,20 +224,16 @@ namespace osl
 		const int defense_index_y = indexY<WHITE>(king_piece[0], moved.to().x());
 		result[0] -= value(0, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] -= value(1, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
 		if (state.hasPieceOnStand<PAWN>(moved.player()))
 		{
 		  result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		  result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
 					  defense_index_y, attack_index_x, defense_index_x);
-#endif
 		  result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
 						     defense_index_y, attack_index_x, defense_index_x);
 		}
@@ -271,20 +255,16 @@ namespace osl
 	      const int defense_index_y = indexY<WHITE>(king_piece[1], moved.to().x());
 	      result[0] -= value(0, attack_index, defense_index, attack_index_y, 
 				 defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 	      result[1] -= value(1, attack_index, defense_index, attack_index_y, 
 				 defense_index_y, attack_index_x, defense_index_x);
-#endif
 	      result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
 					    defense_index_y, attack_index_x, defense_index_x);
 	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
 	      {
 		result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
 					defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
 					defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
 						   defense_index_y, attack_index_x, defense_index_x);
 	      }
@@ -295,20 +275,16 @@ namespace osl
 	      const int defense_index_y = indexY<BLACK>(king_piece[1], moved.to().x());
 	      result[0] += value(0, attack_index, defense_index, attack_index_y, 
 				 defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 	      result[1] += value(1, attack_index, defense_index, attack_index_y, 
 				 defense_index_y, attack_index_x, defense_index_x);
-#endif
 	      result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
 				   defense_index_y, attack_index_x, defense_index_x);
 	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
 	      {
 		result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
 					defense_index_y, attack_index_x, defense_index_x);
-#ifdef ADD_MIDEVAL
 		result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
 					defense_index_y, attack_index_x, defense_index_x);
-#endif
 		result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
 						   defense_index_y, attack_index_x, defense_index_x);
 	      }

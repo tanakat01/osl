@@ -101,7 +101,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnAdvanceOpening>(is);
   read_count += setUpOne<PawnDropYOpening>(is);
   read_count += setUpOne<KnightCheckOpening>(is);
-#ifdef ADD_MIDEVAL
+
   // midgame
   read_count += setUpOne<PieceStandMidgame>(is);
   read_count += setUpOne<PinMidgame>(is);
@@ -129,7 +129,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnAdvanceMidgame>(is);
   read_count += setUpOne<PawnDropYMidgame>(is);
   read_count += setUpOne<KnightCheckMidgame>(is);
-#endif
+
   // endgame
   read_count += setUpOne<PieceStandEnding>(is);
   read_count += setUpOne<PinEnding>(is);
@@ -160,9 +160,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 
   // both
   read_count += setUpOne<KingPieceRelativeOpening>(is);
-#ifdef ADD_MIDEVAL
   read_count += setUpOne<KingPieceRelativeMidgame>(is);
-#endif
   read_count += setUpOne<KingPieceRelativeEnding>(is);
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
@@ -205,11 +203,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 bool osl::eval::experimental::TestEval::setUp()
 {
   std::string filename = OslConfig::home();
-#ifdef ADD_MIDEVAL
-  filename += "/data/test-eval-mid.txt";
-#else
   filename += "/data/test-eval.txt";
-#endif
   return setUp(filename.c_str());  
 }
 
@@ -245,7 +239,6 @@ void osl::eval::experimental::
 TestEval::recalculateMidgame(const NumEffectState& state,
 			     int black_pawn_count, int black_major_count)
 {
-#ifdef ADD_MIDEVAL
   recalculated_stage_value[1] +=
     NoPawnOnStandMidgame::eval(state, black_pawn_count) +
     knight_advance[1] + AllMajorMidgame::eval(black_major_count) +
@@ -266,7 +259,6 @@ TestEval::recalculateMidgame(const NumEffectState& state,
 				     black_defense_effect,
 				     black_defense_piece,
 				     white_defense_effect, white_defense_piece);
-#endif
 }
 
 inline
@@ -349,9 +341,7 @@ TestEval::TestEval(const NumEffectState &state)
   pin_mask[BLACK] = state.pin(BLACK);
   progress_independent_value = PieceEval::eval(state);
   piece_stand_value[0] = PieceStandOpening::eval(state);
-#ifdef ADD_MIDEVAL
   piece_stand_value[1] = PieceStandMidgame::eval(state);
-#endif
   piece_stand_value[EndgameIndex] = PieceStandEnding::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
   RookMobilityAll::eval(state, rook_mobility);
@@ -361,9 +351,7 @@ TestEval::TestEval(const NumEffectState &state)
 					   progress.progress16(WHITE));
 
   knight_advance[0] = KnightAdvanceOpening::eval(state);
-#ifdef ADD_MIDEVAL
   knight_advance[1] = KnightAdvanceMidgame::eval(state);
-#endif
   knight_advance[EndgameIndex] = KnightAdvanceEnding::eval(state);
 
   rook_effect = RookEffectBase::eval(state);
@@ -396,7 +384,6 @@ TestEval::TestEval(const NumEffectState &state)
     kingx_blocked[BLACK][0] += tmp[BLACK];
     kingx_blocked[WHITE][0] += tmp[WHITE];
   }
-#ifdef ADD_MIDEVAL
   {
     CArray<int, 2> tmp = KingXBlockedMidgame::eval(state);
     kingx_blocked[BLACK][1] = tmp[BLACK];
@@ -405,7 +392,6 @@ TestEval::TestEval(const NumEffectState &state)
     kingx_blocked[BLACK][1] += tmp[BLACK];
     kingx_blocked[WHITE][1] += tmp[WHITE];
   }
-#endif
   {
     CArray<int, 2> tmp = KingXBlockedEnding::eval(state);
     kingx_blocked[BLACK][EndgameIndex] = tmp[BLACK];
@@ -425,23 +411,17 @@ TestEval::TestEval(const NumEffectState &state)
     recalculateEndgame(state, black_pawn_count, black_major_count);
 
   king_table_value[0] = KingPieceRelativeOpening::eval(state);
-#ifdef ADD_MIDEVAL
   king_table_value[1] = KingPieceRelativeMidgame::eval(state);
-#endif
   king_table_value[EndgameIndex] = KingPieceRelativeEnding::eval(state);
 
   pawn_drop = PawnDropBoth::eval(state);
 
   ptypex[0] = PtypeXOpening::eval(state);
-#ifdef ADD_MIDEVAL
   ptypex[1] = PtypeXMidgame::eval(state);
-#endif
   ptypex[EndgameIndex] = PtypeXEnding::eval(state);
 
   ptypey[0] = PtypeYOpening::eval(state);
-#ifdef ADD_MIDEVAL
   ptypey[1] = PtypeYMidgame::eval(state);
-#endif
   ptypey[EndgameIndex] = PtypeYEnding::eval(state);
 
   can_check[BLACK] =
@@ -455,9 +435,7 @@ TestEval::TestEval(const NumEffectState &state)
   piece_stand_y = PieceStandY::eval(state);
 
   pawn_advance[0] = PawnAdvanceOpening::eval(state);
-#ifdef ADD_MIDEVAL
   pawn_advance[1] = PawnAdvanceMidgame::eval(state);
-#endif
   pawn_advance[EndgameIndex] = PawnAdvanceEnding::eval(state);
   knight_check = KnightCheck::eval(state);
   pawn_ptypeo = PawnPtypeOPtypeO::eval(state);
@@ -589,11 +567,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   piece_stand_value[0] =
     PieceStandOpening::evalWithUpdate(new_state, last_move,
 				      piece_stand_value[0]);
-#ifdef ADD_MIDEVAL
   piece_stand_value[1] =
     PieceStandMidgame::evalWithUpdate(new_state, last_move,
 				      piece_stand_value[1]);
-#endif
   piece_stand_value[EndgameIndex] =
     PieceStandEnding::evalWithUpdate(new_state, last_move,
 				     piece_stand_value[EndgameIndex]);
@@ -621,9 +597,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 
   if (new_state.anyEffectChanged<KNIGHT>()) {
     knight_advance[0] = KnightAdvanceOpening::eval(new_state);
-#ifdef ADD_MIDEVAL
     knight_advance[1] = KnightAdvanceMidgame::eval(new_state);
-#endif
     knight_advance[EndgameIndex] = KnightAdvanceEnding::eval(new_state);
   }
   KingXBlockedBoth::evalWithUpdateBang(new_state, last_move, kingx_blocked);
@@ -673,19 +647,15 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 
   ptypex[0] = PtypeXOpening::evalWithUpdate(new_state, last_move,
 					    ptypex[0]);
-#ifdef ADD_MIDEVAL
   ptypex[1] = PtypeXMidgame::evalWithUpdate(new_state, last_move,
 					    ptypex[1]);
-#endif
   ptypex[EndgameIndex] = PtypeXEnding::evalWithUpdate(new_state, last_move,
 					       ptypex[EndgameIndex]);
 
   ptypey[0] = PtypeYOpening::evalWithUpdate(new_state, last_move,
 						 ptypey[0]);
-#ifdef ADD_MIDEVAL
   ptypey[1] = PtypeYMidgame::evalWithUpdate(new_state, last_move,
 						 ptypey[1]);
-#endif
   ptypey[EndgameIndex] = PtypeYEnding::evalWithUpdate(new_state, last_move,
 					       ptypey[EndgameIndex]);
   CArray<bool, 2> can_check_new;

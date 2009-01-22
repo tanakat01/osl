@@ -159,31 +159,19 @@ NonPawnPieceStandCombination::eval(const NumEffectState &state,
 				state.countPiecesOnStand<LANCE>(WHITE));
   CArray<int, EvalStages> result; result.fill(0);
   result[0] = table[0][black_index] - table[0][white_index];
-#ifdef ADD_MIDEVAL
   result[1] = table[1][black_index] - table[1][white_index];
   result[2] = table[2][black_index] - table[2][white_index];
-#else
-  result[1] = table[2][black_index] - table[2][white_index];
-#endif
   if (can_check[PlayerTraits<WHITE>::index])
   {
     result[0] += check_table[0][black_index];
-#ifdef ADD_MIDEVAL
     result[1] += check_table[1][black_index];
     result[2] += check_table[2][black_index];
-#else
-    result[1] += check_table[2][black_index];
-#endif
   }
   if (can_check[PlayerTraits<BLACK>::index])
   {
     result[0] -= check_table[0][white_index];
-#ifdef ADD_MIDEVAL
     result[1] -= check_table[1][white_index];
     result[2] -= check_table[2][white_index];
-#else
-    result[1] -= check_table[2][white_index];
-#endif
   }
   return result;
 }
@@ -237,10 +225,8 @@ NonPawnPieceStandTurn::eval(const NumEffectState &state, PairEvalStage& result)
       const int index_white = index(BLACK, WHITE, ptype, j);
       result[0][BLACK] += table[0][index_black];
       result[0][WHITE] += table[0][index_white];
-#ifdef ADD_MIDEVAL
       result[1][BLACK] += table[1][index_black];
       result[1][WHITE] += table[1][index_white];
-#endif
       result[EndgameIndex][BLACK] += table[2][index_black];
       result[EndgameIndex][WHITE] += table[2][index_white];
     }
@@ -250,10 +236,8 @@ NonPawnPieceStandTurn::eval(const NumEffectState &state, PairEvalStage& result)
       const int index_white = index(WHITE, WHITE, ptype, j);
       result[0][BLACK] -= table[0][index_black];
       result[0][WHITE] -= table[0][index_white];
-#ifdef ADD_MIDEVAL
       result[1][BLACK] -= table[1][index_black];
       result[1][WHITE] -= table[1][index_white];
-#endif
       result[EndgameIndex][BLACK] -= table[2][index_black];
       result[EndgameIndex][WHITE] -= table[2][index_white];
     }
@@ -279,10 +263,8 @@ NonPawnPieceStandTurn::evalWithUpdateBang(
     const int index_white = index(moved.player(), WHITE, moved.ptype(), count);
     result[0][BLACK] -= table[0][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[0][WHITE] -= table[0][index_white] * (moved.player() == BLACK ? 1 : -1);
-#ifdef ADD_MIDEVAL
     result[1][BLACK] -= table[1][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[1][WHITE] -= table[1][index_white] * (moved.player() == BLACK ? 1 : -1);
-#endif
     result[EndgameIndex][BLACK] -= table[2][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[EndgameIndex][WHITE] -= table[2][index_white] * (moved.player() == BLACK ? 1 : -1);
   }
@@ -295,10 +277,8 @@ NonPawnPieceStandTurn::evalWithUpdateBang(
     const int index_white = index(moved.player(), WHITE, ptype, count);
     result[0][BLACK] += table[0][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[0][WHITE] += table[0][index_white] * (moved.player() == BLACK ? 1 : -1);
-#ifdef ADD_MIDEVAL
     result[1][BLACK] += table[1][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[1][WHITE] += table[1][index_white] * (moved.player() == BLACK ? 1 : -1);
-#endif
     result[EndgameIndex][BLACK] += table[2][index_black] * (moved.player() == BLACK ? 1 : -1);
     result[EndgameIndex][WHITE] += table[2][index_white] * (moved.player() == BLACK ? 1 : -1);
   }
@@ -317,10 +297,8 @@ PieceStandY::setUp(const Weights &weights)
     {
       y_attack_table[0][i] = weights.value(i);
       y_defense_table[0][i] = weights.value(i + ONE_DIM);
-#ifdef ADD_MIDEVAL
       y_attack_table[1][i] = weights.value(i + ONE_DIM * 2);
       y_defense_table[1][i] = weights.value(i + ONE_DIM * 3);
-#endif
       y_attack_table[2][i] = weights.value(i + ONE_DIM * 2 * EndgameIndex);
       y_defense_table[2][i] = weights.value(i + ONE_DIM * 2 * EndgameIndex + ONE_DIM);
     }
@@ -362,10 +340,8 @@ void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectSta
     CArray<int,EvalStages> val = {{
       y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
       y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
-#ifdef ADD_MIDEVAL
       y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
       y_defense_table_sum[1][defense_index_1] - y_defense_table_sum[1][defense_index_2],
-#endif
       y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
       y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
     }};
@@ -381,10 +357,8 @@ void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectSta
     CArray<int,EvalStages> val = {{
       y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
       y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
-#ifdef ADD_MIDEVAL
       y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
       y_defense_table_sum[1][defense_index_1] - y_defense_table_sum[1][defense_index_2],
-#endif
       y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
       y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
     }};
@@ -436,10 +410,8 @@ PieceStandY::evalWithUpdate(
     CArray<int, EvalStages> val = {{
       (y_attack_table[0][attack_index] +
        y_defense_table[0][defense_index]),
-#ifdef ADD_MIDEVAL
       (y_attack_table[1][attack_index] +
        y_defense_table[1][defense_index]),
-#endif
       (y_attack_table[2][attack_index] +
        y_defense_table[2][defense_index])
     }};    
@@ -467,10 +439,8 @@ PieceStandY::evalWithUpdate(
     CArray<int, EvalStages> val = {{
       (y_attack_table[0][attack_index] +
        y_defense_table[0][defense_index]),
-#ifdef ADD_MIDEVAL
       (y_attack_table[1][attack_index] +
        y_defense_table[1][defense_index]),
-#endif
       (y_attack_table[2][attack_index] +
        y_defense_table[2][defense_index])
     }};    

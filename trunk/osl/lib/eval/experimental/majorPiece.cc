@@ -60,10 +60,8 @@ RookPawnYX::setUp(const Weights &weights)
   {
     RookPawnY::y_attack_table[0][i] = weights.value(i);
     RookPawnY::y_defense_table[0][i] = weights.value(i + ONE_DIM);
-#ifdef ADD_MIDEVAL
     RookPawnY::y_attack_table[1][i] = weights.value(i + ONE_DIM * 2);
     RookPawnY::y_defense_table[1][i] = weights.value(i + ONE_DIM * 3);
-#endif
     RookPawnY::y_attack_table[2][i] = weights.value(i + ONE_DIM * EndgameIndex * 2);
     RookPawnY::y_defense_table[2][i] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
   }
@@ -76,9 +74,7 @@ RookPawnY::setUp(const Weights &weights)
   for (int i = 0; i < ONE_DIM; ++i)
   {
     table[0][i] = weights.value(i);
-#ifdef ADD_MIDEVAL
     table[1][i] = weights.value(i + ONE_DIM);
-#endif
     table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
@@ -107,7 +103,6 @@ RookPawnY::eval(const NumEffectState &state,
 	  table[0][index(piece, pawn_y)] +
 	  y_attack_table[0][indexY(kings[WHITE], piece, pawn_y)] +
 	  y_defense_table[0][indexY(kings[BLACK], piece, pawn_y)];
-#ifdef ADD_MIDEVAL
 	result[1] +=
 	  table[1][index(piece, pawn_y)] +
 	  y_attack_table[1][indexY(kings[WHITE], piece, pawn_y)] +
@@ -116,12 +111,6 @@ RookPawnY::eval(const NumEffectState &state,
 	  table[2][index(piece, pawn_y)] +
 	  y_attack_table[2][indexY(kings[WHITE], piece, pawn_y)] +
 	  y_defense_table[2][indexY(kings[BLACK], piece, pawn_y)];
-#else
-	result[1] +=
-	  table[2][index(piece, pawn_y)] +
-	  y_attack_table[2][indexY(kings[WHITE], piece, pawn_y)] +
-	  y_defense_table[2][indexY(kings[BLACK], piece, pawn_y)];
-#endif
       }
       else
       {
@@ -132,7 +121,6 @@ RookPawnY::eval(const NumEffectState &state,
 	  (table[0][index(piece, y)] +
 	   y_attack_table[0][indexY(kings[BLACK], piece, y)] +
 	   y_defense_table[0][indexY(kings[WHITE], piece, y)]);
-#ifdef ADD_MIDEVAL
 	result[1] -=
 	  (table[1][index(piece, y)] +
 	   y_attack_table[1][indexY(kings[BLACK], piece, y)] +
@@ -141,12 +129,6 @@ RookPawnY::eval(const NumEffectState &state,
 	  (table[2][index(piece, y)] +
 	   y_attack_table[2][indexY(kings[BLACK], piece, y)] +
 	   y_defense_table[2][indexY(kings[WHITE], piece, y)]);
-#else
-	result[1] -=
-	  (table[2][index(piece, y)] +
-	   y_attack_table[2][indexY(kings[BLACK], piece, y)] +
-	   y_defense_table[2][indexY(kings[WHITE], piece, y)]);
-#endif
       }
     }
   }
@@ -252,9 +234,7 @@ void osl::eval::experimental::RookEffectBase::evalOne(
       index(Owner, self_king, pos, dy == 0, rook.isPromoted());
     CArray<int, EvalStages> val = {{
       attack_table[0][attack_index] + defense_table[0][defense_index],
-#ifdef ADD_MIDEVAL
       attack_table[1][attack_index] + defense_table[1][defense_index],
-#endif
       attack_table[2][attack_index] + defense_table[2][defense_index]
     }};
     for (int i=0; i<EvalStages; ++i)
@@ -288,10 +268,8 @@ void osl::eval::experimental::RookEffectBase::evalOne(
   CArray<int, EvalStages> val = {{
     piece_table[0][index] + piece_attack_table[0][index_attack] +
     piece_defense_table[0][index_defense],
-#ifdef ADD_MIDEVAL
     piece_table[1][index] + piece_attack_table[1][index_attack] +
     piece_defense_table[1][index_defense],
-#endif
     piece_table[2][index] + piece_attack_table[2][index_attack] +
     piece_defense_table[2][index_defense]
   }};
@@ -354,9 +332,7 @@ void osl::eval::experimental::RookEffectPiece::setUp(const Weights &weights)
   for (size_t i = 0; i < 32; ++i)
   {
     RookEffectBase::piece_table[0][i] = weights.value(i);
-#ifdef ADD_MIDEVAL
     RookEffectBase::piece_table[1][i] = weights.value(i + 32);
-#endif
     RookEffectBase::piece_table[2][i] = weights.value(i + 32*EndgameIndex);
   }
 }
@@ -368,10 +344,8 @@ RookEffectPieceKingRelative::setUp(const Weights &weights)
   {
     piece_attack_table[0][i] = weights.value(i);
     piece_defense_table[0][i] = weights.value(i + ONE_DIM);
-#ifdef ADD_MIDEVAL
     piece_attack_table[1][i] = weights.value(i + ONE_DIM*2);
     piece_defense_table[1][i] = weights.value(i + ONE_DIM*3);
-#endif
     piece_attack_table[2][i] = weights.value(i + ONE_DIM * EndgameIndex * 2);
     piece_defense_table[2][i] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
   }
@@ -386,9 +360,7 @@ void osl::eval::experimental::RookPromoteDefense::setUp(const Weights &weights)
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     promote_defense_table[0][i] = weights.value(i);
-#ifdef ADD_MIDEVAL
     promote_defense_table[1][i] = weights.value(i + ONE_DIM);
-#endif
     promote_defense_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
@@ -425,17 +397,13 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	      if (rook.owner() == BLACK)
 	      {
 		result[0] += promote_defense_table[0][index];
-#ifdef ADD_MIDEVAL
 		result[1] += promote_defense_table[1][index];
-#endif
 		result[EndgameIndex] += promote_defense_table[2][index];
 	      }
 	      else
 	      {
 		result[0] -= promote_defense_table[0][index];
-#ifdef ADD_MIDEVAL
 		result[1] -= promote_defense_table[1][index];
-#endif
 		result[EndgameIndex] -= promote_defense_table[2][index];
 	      }
 	    }
@@ -479,9 +447,7 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
 				    bishop.isPromoted());
     CArray<int, EvalStages> val = {{
       attack_table[0][attack_index] + defense_table[0][defense_index],
-#ifdef ADD_MIDEVAL
       attack_table[1][attack_index] + defense_table[1][defense_index],
-#endif
       attack_table[2][attack_index] + defense_table[2][defense_index]
     }};
     for (int i=0; i<EvalStages; ++i)
@@ -515,10 +481,8 @@ void osl::eval::experimental::BishopEffectBase::evalOne(
   CArray<int,EvalStages> val = {{
     piece_table[0][index] + piece_attack_table[0][index_attack] +
     piece_defense_table[0][index_defense],
-#ifdef ADD_MIDEVAL
     piece_table[1][index] + piece_attack_table[1][index_attack] +
     piece_defense_table[1][index_defense],
-#endif
     piece_table[2][index] + piece_attack_table[2][index_attack] +
     piece_defense_table[2][index_defense]
   }};
@@ -582,9 +546,7 @@ void osl::eval::experimental::BishopEffectPiece::setUp(const Weights &weights)
   for (size_t i = 0; i < 32; ++i)
   {
     BishopEffectBase::piece_table[0][i] = weights.value(i);
-#ifdef ADD_MIDEVAL
     BishopEffectBase::piece_table[1][i] = weights.value(i + 32);
-#endif
     BishopEffectBase::piece_table[2][i] = weights.value(i + 32*EndgameIndex);
   }
 }
@@ -651,9 +613,7 @@ BishopHead::eval(const NumEffectState &state)
 				   p.position().y() - king.y());
 	CArray<int, EvalStages> values = {{
 	  table[0][idx] + king_table[0][index_k],
-#ifdef ADD_MIDEVAL
 	  table[1][idx] + king_table[1][index_k],
-#endif
 	  table[2][idx] + king_table[2][index_k],
 	}};
 	if (p.owner() == BLACK)
