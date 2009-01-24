@@ -111,16 +111,15 @@ namespace osl
       eval_t& ev;
       int additional_depth;
       QSearch2NextMove(int& r, QSearch2 *s, int a, int b, eval_t& e, Move l,
-		      int additional)
+		       int additional)
 	: QSearch2HelperBase(r, a, b, l), 
 	  searcher(s), ev(e), additional_depth(additional)
       {
       }
       void operator()(Position)
       {
-	ev.update(searcher->currentState(), last_move);
 	result = (*searcher).template searchInternal<PlayerTraits<P>::opponent>
-	  (beta, alpha, ev, last_move, additional_depth);
+	  (beta, alpha, ev, last_move, additional_depth, QSearch2::BeforeUpdate);
       }
     };
     template <class QSearch2,Player P>
@@ -208,7 +207,7 @@ namespace osl
 template <class EvalT>
 template <osl::Player P> 
 int osl::search::QuiescenceSearch2<EvalT>::
-searchProbCut(int alpha, int beta, eval_t const& ev, Move last_move)
+searchProbCut(int alpha, int beta, eval_t& ev, Move last_move)
 {
   if (alpha != beta) {
     max_depth = QSearchTraits::MaxDepth/2;
@@ -574,8 +573,8 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 template <class EvalT>
 template <osl::Player P>
 int osl::search::QuiescenceSearch2<EvalT>::
-searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
-	       int additional_depth)
+searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
+	       int additional_depth, EvalUpdateState need_eval_update)
 {
 #ifdef STAT_WIDTH_VS_LIMIT
   if (depthFromRoot() == 0)
@@ -621,7 +620,7 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
   int result;
   if (! record) {
     result = searchMain<P,false>(0, alpha, beta, ev, last_move,
-				 additional_depth);
+				 additional_depth, need_eval_update);
     if (near_checkmate) {
       if ((EvalTraits<P>::betterThan(alpha, result)
 	   && parent->threatmate.maybeThreatmate(alt(P)))
@@ -643,7 +642,7 @@ searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
     record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
 			      is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
-				additional_depth);
+				additional_depth, need_eval_update);
     record->setVisited(false);
 #ifdef MAKE_PV_IN_QUIESCE2
     if ((alpha != beta) && EvalTraits<P>::betterThan(result, alpha)) 
@@ -736,8 +735,8 @@ template <class EvalT>
 template <osl::Player P, bool has_record>
 int osl::search::QuiescenceSearch2<EvalT>::
 searchMain(QuiescenceRecord *record, 
-	   int alpha, int beta, eval_t const& ev, Move last_move,
-	   int additional_depth)
+	   int alpha, int beta, eval_t& ev, Move last_move,
+	   int additional_depth, EvalUpdateState& need_eval_update)
 {
   const bool in_pv = (alpha != beta);
 #ifndef NDEBUG
@@ -748,7 +747,6 @@ searchMain(QuiescenceRecord *record,
   assert(beta % 2);
   assert((last_move == state.lastMove()) 
 	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
-
   state.depth_node_count_quiesce[state.curDepth()]++;
 
   const int node_count_before = node_count;
@@ -780,6 +778,10 @@ searchMain(QuiescenceRecord *record,
     // try simulation if record exists
     if (in_pv) {
       Move checkmate_move=Move::INVALID();
+      if (need_eval_update == BeforeUpdate) {
+	ev.update(state.state(), last_move);
+	need_eval_update = AfterUpdate;
+      }
       bool win = state.isWinningState<P>
 	(0, checkmate_move, record->attack_oracle);
       if (! win && record->threatmate.mayHaveCheckmate(alt(P))) {
@@ -813,6 +815,10 @@ searchMain(QuiescenceRecord *record,
 #ifndef NDEBUG
     ratio.add(false);
 #endif
+  }
+  if (need_eval_update == BeforeUpdate) {
+    ev.update(state.state(), last_move);
+    need_eval_update = AfterUpdate;
   }
   const bool is_king_in_check = EffectUtil::isKingInCheck(P, state.state());
   MoveVector moves;
@@ -881,6 +887,7 @@ searchMain(QuiescenceRecord *record,
     }
     return result;
   }
+  // assert(ev.value() == eval_t(state.state()).value()); // !!! SLOW !!!
 
   if (depth() <= 0 && has_record) {
     if (record->threatmate.maybeThreatmate(P))
