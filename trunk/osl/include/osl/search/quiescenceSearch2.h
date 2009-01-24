@@ -72,7 +72,7 @@ namespace osl
       {
       }
       template <Player P>
-      int search(eval_t const& ev, Move last_move,
+      int search(eval_t& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
@@ -82,7 +82,7 @@ namespace osl
 				 base_t::winThreshold(P), 
 				 ev, last_move);
       }
-      int search(Player P, eval_t const& ev, Move last_move,
+      int search(Player P, eval_t& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	if (P == BLACK)
@@ -91,7 +91,7 @@ namespace osl
 	  return search<WHITE>(ev, last_move, depth);
       }
       template <Player P>
-      int searchIteratively(eval_t const& ev, Move last_move,
+      int searchIteratively(eval_t& ev, Move last_move,
 			    int depth=QSearchTraits::MaxDepth)
       {
 	assert(last_move.player() == alt(P));
@@ -100,7 +100,7 @@ namespace osl
 				    base_t::winThreshold(P), 
 				    ev, last_move, depth);
       }
-      int searchIteratively(Player P, eval_t const& ev, Move last_move,
+      int searchIteratively(Player P, eval_t& ev, Move last_move,
 			    int depth=QSearchTraits::MaxDepth)
       {
 	if (P == BLACK)
@@ -110,7 +110,7 @@ namespace osl
       }
 
       template <Player P>
-      int searchIteratively(int alpha, int beta, eval_t const& ev, Move last_move,
+      int searchIteratively(int alpha, int beta, eval_t& ev, Move last_move,
 			    int depth)
       {
 	assert(depth >= 2);
@@ -123,21 +123,21 @@ namespace osl
 	return result;
       }
       template <Player P>
-      int search(int alpha, int beta, eval_t const& ev, Move last_move,
+      int search(int alpha, int beta, eval_t& ev, Move last_move,
 		 int depth=QSearchTraits::MaxDepth)
       {
 	max_depth = depth;
 	return searchInternal<P>(alpha, beta, ev, last_move);
       }
-      int search(Player P, int alpha, int beta, eval_t const& ev, Move last_move, int depth){
+      int search(Player P, int alpha, int beta, eval_t& ev, Move last_move, int depth){
 	if (P == BLACK)
 	  return search<BLACK>(alpha, beta, ev, last_move, depth);
 	else
 	  return search<WHITE>(alpha, beta, ev, last_move, depth);
       }
       template <Player P>
-      int searchProbCut(int alpha, int beta, eval_t const& ev, Move last_move);
-      int searchProbCut(Player P, int alpha, int beta, eval_t const& ev, Move last_move)
+      int searchProbCut(int alpha, int beta, eval_t& ev, Move last_move);
+      int searchProbCut(Player P, int alpha, int beta, eval_t& ev, Move last_move)
       {
 	if (P == BLACK)
 	  return searchProbCut<BLACK>(alpha, beta, ev, last_move);
@@ -145,14 +145,15 @@ namespace osl
 	  return searchProbCut<WHITE>(alpha, beta, ev, last_move);
       }
 
+      enum EvalUpdateState { AfterUpdate, BeforeUpdate };
       template <Player P>
-      int searchInternal(int alpha, int beta, eval_t const& ev, Move last_move,
-			 int additional_depth=0);
+      int searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
+			 int additional_depth=0, EvalUpdateState need_eval_update=AfterUpdate);
     private:
       template <Player P, bool has_record>
       int searchMain(QuiescenceRecord *record, 
-		     int alpha, int beta, eval_t const& ev, Move last_move,
-		     int additional_depth);
+		     int alpha, int beta, eval_t& ev, Move last_move,
+		     int additional_depth, EvalUpdateState& need_eval_update);
       template <bool has_record, class TYPE> inline
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
 			    const MoveVector& moves);
