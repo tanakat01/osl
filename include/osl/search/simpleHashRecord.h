@@ -93,7 +93,10 @@ namespace osl
 	lower_bound = value;
 	upper_limit = limit;
 	upper_bound = value;
-	this->best_move = SearchMove(MoveLogProb(best_move, value));
+	if (best_move.isNormal())
+	  this->best_move = SearchMove(MoveLogProb(best_move, 100));
+	else
+	  this->best_move = SearchMove();
       }
       void setBestMove(SearchMove m) 
       {
