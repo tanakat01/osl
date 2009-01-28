@@ -46,8 +46,8 @@
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 static const unsigned int min_record_node_count = 1;
-static const unsigned int InitialDominanceProofMax = 10;
-static const unsigned int InitialDominanceDisproofMax = 100;
+static const unsigned int InitialDominanceProofMax = 20;
+static const unsigned int InitialDominanceDisproofMax = 110;
 
 #ifndef NDEBUG
 static size_t timer = 0;
