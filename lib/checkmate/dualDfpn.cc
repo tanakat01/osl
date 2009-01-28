@@ -135,12 +135,14 @@ struct osl::checkmate::DualDfpn::Shared
   size_t main_node_count;
   size_t simulation_count;
   CArray<stat::Average,max_oracle_list_size> proof_by_oracle;
+  CArray<bool,2> blocking_verify;
   Shared() : main_node_count(0), simulation_count(0)
   {
     table[BLACK].setAttack(BLACK);
     table[WHITE].setAttack(WHITE);
     pool[BLACK].setAttack(BLACK);
     pool[WHITE].setAttack(WHITE);
+    blocking_verify.fill(true);
   }
   ~Shared()
   {
@@ -204,6 +206,8 @@ DualDfpn::DualDfpn(size_t limit)
 #endif
   local->dfpn_small[BLACK].setTable(&(local->table_small[BLACK]));
   local->dfpn_small[WHITE].setTable(&(local->table_small[WHITE]));
+
+  updateBlockingVerify();
 }
 
 osl::checkmate::
@@ -219,6 +223,17 @@ DualDfpn::DualDfpn(const DualDfpn& src)
 #endif
   local->dfpn_small[BLACK].setTable(&(local->table_small[BLACK]));
   local->dfpn_small[WHITE].setTable(&(local->table_small[WHITE]));
+
+  updateBlockingVerify();
+}
+
+void osl::checkmate::
+DualDfpn::updateBlockingVerify()
+{
+  local->dfpn[BLACK].setBlockingVerify(shared->blocking_verify[BLACK]);
+  local->dfpn[WHITE].setBlockingVerify(shared->blocking_verify[WHITE]);
+  local->dfpn_small[BLACK].setBlockingVerify(shared->blocking_verify[BLACK]);
+  local->dfpn_small[WHITE].setBlockingVerify(shared->blocking_verify[WHITE]);
 }
 
 osl::checkmate::
@@ -346,6 +361,15 @@ DualDfpn::writeRootHistory(const RepetitionCounter& counter,
     if (! moves.hasLastMove(i+1))
       break;
   }
+}
+
+void osl::checkmate::
+DualDfpn::setRootPlayer(Player root)
+{
+  shared->blocking_verify[root] = true;
+  shared->blocking_verify[alt(root)] = false;
+
+  updateBlockingVerify();
 }
 
 void osl::checkmate::

@@ -26,6 +26,7 @@ namespace osl
       DualDfpn(const DualDfpn& src);
       ~DualDfpn();
 
+      void setRootPlayer(Player);
       /**
        * @return ¡ÍºÍ∂Ã§¨µÕ§ﬂ
        */
@@ -52,6 +53,8 @@ namespace osl
       void writeRootHistory(const RepetitionCounter& counter,
 			    const MoveStack& moves,
 			    const SimpleState& state, Player attack);
+    private:
+      void updateBlockingVerify();
     };
   }
   using checkmate::DualDfpn;

@@ -96,10 +96,11 @@ namespace osl
       enum { MaxDepth = 64 };
 #ifdef NEW_DFPN
       typedef DualDfpn checkmate_t;
+    protected:
 #else
       typedef DualCheckmateSearcher<> checkmate_t;
-#endif
     private:
+#endif
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
 #ifdef OSL_SMP

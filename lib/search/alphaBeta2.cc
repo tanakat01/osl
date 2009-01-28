@@ -1591,7 +1591,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   setRoot(limit);
   assert(this->curDepth() == 0);
   this->node_type[this->curDepth()] = base_t::PvNode;
-
+#ifdef NEW_DFPN
+  this->checkmate_searcher->setRootPlayer(P);
+#endif
 #ifdef OSL_SMP
   if (this->shared)
     this->shared->threadStart();

@@ -4,6 +4,7 @@
 #define _DFPN_H
 #include "osl/checkmate/proofDisproof.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/moveVector.h"
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
 #include <boost/scoped_array.hpp>
@@ -30,6 +31,7 @@ namespace osl
       DfpnTable();
       ~DfpnTable();
       template <Player Attack>
+      const DfpnRecord probe(const HashKey& key, PieceStand white) const;
       const DfpnRecord probe(const HashKey& key, PieceStand white) const;
       template <Player Attack>
       const DfpnRecord findProofOracle(const HashKey& key, PieceStand white, Move last_move=Move()) const;
@@ -74,11 +76,13 @@ namespace osl
       boost::scoped_ptr<DfpnPathTable> path_table;
       size_t node_count;
       size_t node_count_limit;
+      bool blocking_verify;
     public:
       Dfpn();
       ~Dfpn();
       void setTable(DfpnTable *new_table) { table = new_table; }
       void setVisiting(const HashKey& key);
+      void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
       
       const ProofDisproof 
       hasCheckmateMove(NumEffectState& state, const HashKey& key,
@@ -110,7 +114,7 @@ namespace osl
       template <Player P, bool UseTable> struct CallProofOracleDefense;      
       /** 合駒が詰と判った直後に、同じような合駒を詰める */
       template <Player P> void blockingSimulation(int seed, const ProofOracle&);
-      template <Player P> void grandParentSimulation(int cur_move, int gp_move);
+      template <Player P> void grandParentSimulation(int cur_move, const Node& gparent, int gp_move);
     private:
       template <bool UseTable>
       const ProofDisproof 
@@ -129,6 +133,13 @@ namespace osl
 
       // debug
       int distance(const HashKey&) const;
+      template <Player P>
+      static void generateCheck(const NumEffectState&, MoveVector&);
+      template <Player P>
+      static void generateEscape(const NumEffectState&, bool need_full_width, 
+				 Position grand_parent_delay_last_to, MoveVector&);
+      /** test suitability of simulation of grand-parent relation */
+      bool grandParentSimulationSuitable() const;
     };
   }
 }
