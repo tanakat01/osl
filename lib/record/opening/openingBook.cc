@@ -189,11 +189,8 @@ WeightedBook::validate()
     assert(state == start);
   }
 
-  bool visited[nStates];
-  for (int i = 0; i < nStates; i++)
-  {
-    visited[i] = false;
-  }
+  vector<char> visited(nStates);
+  std::fill(visited.begin(), visited.end(), false);
 
   osl::vector<int> stateToCheck;
   stateToCheck.push_back(startState);

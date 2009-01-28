@@ -98,13 +98,13 @@ namespace osl
 #endif
     }
 
-    /* PROMOTE不可なpieceに適用不可 */
+    /* 成る.  PROMOTE不可なpieceに適用不可 */
     const Piece promote() const {
       assert(canPromote(ptype()));
       return Piece(piece-0x80000);
     }
 
-    /* PROMOTE不可なpieceに適用可  */
+    /* 成りを戻す.  PROMOTE不可なpieceに適用可  */
     const Piece unpromote() const {
       return Piece((int)piece|0x80000);
     }
@@ -206,8 +206,8 @@ namespace osl
       return ! position().isPieceStand();
     }
     /**
-     * pのgetPtypeOがptypeOと一致していたら0を
-     * 一致していなかった負の値を返す
+     * pのgetPtypeOがptypeOと一致していたら0を,
+     * 一致していなかったら負の値を返す
      */
     unsigned int ptypeOMask(PtypeO ptypeO) const {
       const int ret= -((piece&0x00ff0000)^

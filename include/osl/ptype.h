@@ -141,7 +141,7 @@ namespace osl
     return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
   }
   
-  /** promote不可のptypeを与えてはいけない．*/
+  /** pieceをpromoteさせる. promote不可のptypeを与えてはいけない．*/
   inline PtypeO promote(PtypeO ptypeO)
   {
     assert(canPromote(getPtype(ptypeO)));
@@ -150,9 +150,7 @@ namespace osl
     return ret;
   }
   
-  /** pieceをpromoteさせるためのもの
-   * promoteMaskは0x80000 か0
-   */
+  /** pieceを引数次第でpromoteさせる */
   inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask)
   {
     assert(promoteMask==0 || promoteMask==0x80000);
@@ -160,15 +158,14 @@ namespace osl
     return ret;
   }
   
-  /** promoteしていないptypeを与えてもよい */
+  /** pieceをunpromoteさせる.  promoteしていないptypeを与えてもよい */
   inline PtypeO unpromote(PtypeO ptypeO)
   {
     return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
   }
 
   /**
-   * pieceをpromoteさせるためのもの
-   * promoteMaskは0x80000 か0
+   * pieceを引数次第でunpromoteさせる
    */
   inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask)
   {
