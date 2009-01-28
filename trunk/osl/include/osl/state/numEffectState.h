@@ -892,9 +892,9 @@ namespace osl
 	       num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup);
     }
 
-    class DoUndoMoveLockSimple<NumEffectState>;
-    class DoUndoMoveLockDrop<NumEffectState>;
-    class DoUndoMoveLockCapture<NumEffectState>;
+    template<> class DoUndoMoveLockSimple<NumEffectState>;
+    template<> class DoUndoMoveLockDrop<NumEffectState>;
+    template<> class DoUndoMoveLockCapture<NumEffectState>;
 } // namespace state
   using state::NumEffectState;
 } // namespace osl
