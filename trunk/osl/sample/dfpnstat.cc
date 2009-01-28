@@ -23,6 +23,7 @@ bool force_attack = false;
 int num_checkmate=0, num_nocheckmate=0, num_escape=0, num_unkown=0;
 double total_nodes=0, total_tables=0;
 int limit = 100000;
+bool blocking_verify = true;
 
 void search(const char *filename);
 void usage(const char *program_name)
@@ -37,13 +38,15 @@ int main(int argc, char **argv)
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "fl:vh")) != EOF)
+  while ((c = getopt(argc, argv, "fl:Vvh")) != EOF)
   {
     switch(c)
     {
     case 'f':	force_attack = true;
       break;
     case 'l':	limit = atoi(optarg);
+      break;
+    case 'V':	blocking_verify = false;
       break;
     case 'v':	verbose = true;
       break;
@@ -160,6 +163,7 @@ void search(const char *filename)
     std::cerr << "\nsolving " << filename << "\n";
   
   Dfpn searcher;
+  searcher.setBlockingVerify(blocking_verify);
   SimpleState state;
   readCsaState(is, state);
   NumEffectState nstate(state);

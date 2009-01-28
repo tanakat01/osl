@@ -1,11 +1,17 @@
 #ifndef _PROOFTREEDEPTH_H
 #define _PROOFTREEDEPTH_H
+#include "osl/hash/hashKey.h"
 #include <boost/scoped_ptr.hpp>
 namespace osl
 {
+  namespace state
+  {
+    class NumEffectState;
+  }
   namespace checkmate
   {
     class CheckHashRecord;
+    class DfpnTable;
     namespace analyzer
     {
       /**
@@ -24,6 +30,19 @@ namespace osl
       private:
 	int orNode(const CheckHashRecord *record) const;
 	int andNode(const CheckHashRecord *record) const;
+      };
+
+      class ProofTreeDepthDfpn
+      {
+	class Table;
+	boost::scoped_ptr<Table> table;
+      public:
+	explicit ProofTreeDepthDfpn(const DfpnTable& table);
+	~ProofTreeDepthDfpn();
+	int depth(const HashKey& key, const state::NumEffectState& state, bool is_or_node) const;
+      private:
+	int orNode(const HashKey& key) const;
+	int andNode(const HashKey& key) const;
       };
     } // namespace analyzer
   } // namespace checkmate
