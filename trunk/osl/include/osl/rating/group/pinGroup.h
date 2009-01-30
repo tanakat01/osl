@@ -58,7 +58,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != KING || ! env.my_pin.any())
 	  return -1;

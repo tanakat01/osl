@@ -20,7 +20,7 @@ namespace osl
       struct KingPieceRelative
       {
 	typedef CArray2d<int, PTYPE_SIZE, 17 * 9> table_t;
-	static int index(const NumEffectState &state,
+	static int index(const NumEffectState &,
 			 Player owner,
 			 const Position position,
 			 Position king)
@@ -193,7 +193,7 @@ namespace osl
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
 	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state,
+	static int eval(const NumEffectState &,
 			int black_attack_effect, int black_attack_piece,
 			int white_attack_effect, int white_attack_piece,
 			int black_defense_effect, int black_defense_piece,
@@ -489,7 +489,7 @@ namespace osl
 	static int effectStateIndex3(const NumEffectState &state,
 				     Position target);
 	template <Player Defense>
-	static void index(const NumEffectState &state, Position king,
+	static void index(const NumEffectState &state, 
 			  Position target,
 			  int &index_x, int &index_y, int &index_xy,
 			  int rel_x, int rel_y, int king_x, int king_y, int x_diff

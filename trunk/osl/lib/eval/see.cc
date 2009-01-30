@@ -22,7 +22,7 @@ void osl::eval::See::
 FindEffectMore::store(Piece p)
 {
   direct->push_back(std::make_pair(p.ptypeO(), p.position()));
-  findAdditionalPieces(*state, p.owner(), target, p.ptypeO(), p.position(), *more);
+  findAdditionalPieces(*state, p.owner(), target, p.position(), *more);
 }
 
 template <osl::Player P>
@@ -57,7 +57,7 @@ See::findEffectPieces(const NumEffectState& state, Position effect_to,
   my_pieces_more.clear();
   // gather shadow efect
   for (size_t i=0; i<op_pieces.size(); ++i) {
-    findAdditionalPieces(state, P, effect_to, op_pieces[i].first, op_pieces[i].second, my_pieces_more);
+    findAdditionalPieces(state, P, effect_to, op_pieces[i].second, my_pieces_more);
   }
   my_pieces.push_back(my_pieces_more.begin(), my_pieces_more.end());
 }
@@ -91,7 +91,7 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
   }
 
   PtypeOPositionVector my_pieces_more;
-  findAdditionalPieces(state, move.player(), to, moved.ptypeO(), moved.position(), my_pieces_more);
+  findAdditionalPieces(state, move.player(), to, moved.position(), my_pieces_more);
 
   FindEffectMore action = { &my_pieces, &my_pieces_more, to, &state };
   state.forEachEffect<P,FindEffectMore>(to, action, ignore);
@@ -104,7 +104,7 @@ See::findEffectPiecesAfterMove(const NumEffectState& state, Move move,
   my_pieces_more.clear();
   // gather shadow efect
   for (size_t i=0; i<op_pieces.size(); ++i) {
-    findAdditionalPieces(state, P, to, op_pieces[i].first, op_pieces[i].second, my_pieces_more);
+    findAdditionalPieces(state, P, to, op_pieces[i].second, my_pieces_more);
   }
   my_pieces.push_back(my_pieces_more.begin(), my_pieces_more.end());
 }
@@ -197,7 +197,7 @@ int osl::eval::See::see(const NumEffectState& state, Move move,
 void osl::eval::
 See::findAdditionalPieces(const NumEffectState& state, Player attack, 
 			  Position target,
-			  PtypeO direct_attack, Position from,
+			  Position from,
 			  PtypeOPositionVector& out)
 {
   const Offset32 diff32 = Offset32(from, target);

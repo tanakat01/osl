@@ -19,7 +19,7 @@ namespace osl
 	enum { DIM = 9*5*PTYPE_SIZE };
 	
 	static int eval(const NumEffectState&, const Weights& values);
-	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
+	static int evalWithUpdate(const NumEffectState&, Move moved, int last_value, const Weights& values)
 	{
 	  const Player player = moved.player();
 	  int result = last_value;

@@ -522,7 +522,7 @@ PiecePair::valueCompiled(int offset_id, Position pos0, PtypeO p0, Position pos1,
 
 template <int Direction, int Offset>
 inline int osl::eval::experimental::
-PiecePair::sum12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase,const int *ybase)
+PiecePair::sum12One(const Piece *base_ptr,const int *xbase,const int *ybase)
 {
   const Piece p = *(base_ptr-Offset);
   PtypeO p1=p.ptypeO();
@@ -537,23 +537,23 @@ PiecePair::sum12(NumEffectState const& state,Position base,PtypeO ptypeO)
   const int *ybase= &y_values[base.y()][ptypeOIndex(ptypeO)][0][ptypeOIndex((PtypeO)0)];
   const Piece* base_ptr= state.getPiecePtr(base);
   return 
-    sum12One<4,18>(state,base_ptr,xbase,ybase)+
-    + sum12One<3,17>(state,base_ptr,xbase,ybase)
-    + sum12One<2,16>(state,base_ptr,xbase,ybase)
-    + sum12One<1,15>(state,base_ptr,xbase,ybase)
-    + sum12One<0,14>(state,base_ptr,xbase,ybase)
-    + sum12One<5,1>(state,base_ptr,xbase,ybase)
-    + sum12One<11,-1>(state,base_ptr,xbase,ybase)
-    + sum12One<6,-14>(state,base_ptr,xbase,ybase)
-    + sum12One<7,-15>(state,base_ptr,xbase,ybase)
-    + sum12One<8,-16>(state,base_ptr,xbase,ybase)
-    + sum12One<9,-17>(state,base_ptr,xbase,ybase)
-    + sum12One<10,-18>(state,base_ptr,xbase,ybase);
+    sum12One<4,18>(base_ptr,xbase,ybase)+
+    + sum12One<3,17>(base_ptr,xbase,ybase)
+    + sum12One<2,16>(base_ptr,xbase,ybase)
+    + sum12One<1,15>(base_ptr,xbase,ybase)
+    + sum12One<0,14>(base_ptr,xbase,ybase)
+    + sum12One<5,1>(base_ptr,xbase,ybase)
+    + sum12One<11,-1>(base_ptr,xbase,ybase)
+    + sum12One<6,-14>(base_ptr,xbase,ybase)
+    + sum12One<7,-15>(base_ptr,xbase,ybase)
+    + sum12One<8,-16>(base_ptr,xbase,ybase)
+    + sum12One<9,-17>(base_ptr,xbase,ybase)
+    + sum12One<10,-18>(base_ptr,xbase,ybase);
 }
 
 template<int Direction, int Offset>
 inline int osl::eval::experimental::
-PiecePair::adjust12One(NumEffectState const& state,const Piece *base_ptr,const int *xbase1,const int *ybase1,const int *xbase2,const int *ybase2)
+PiecePair::adjust12One(const Piece *base_ptr,const int *xbase1,const int *ybase1,const int *xbase2,const int *ybase2)
 {
   const Piece p = *(base_ptr-Offset);
   PtypeO p1=p.ptypeO();
@@ -573,18 +573,18 @@ PiecePair::adjust12(NumEffectState const& state,Position base,PtypeO pos,PtypeO 
   const int *ybase2= &y_values[base.y()][ptypeOIndex(neg)][0][ptypeOIndex((PtypeO)0)];
   const Piece* base_ptr= state.getPiecePtr(base);
   return
-    adjust12One<4,18>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<3,17>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<2,16>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<1,15>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<0,14>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<5,1>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<11,-1>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<6,-14>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<7,-15>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<8,-16>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<9,-17>(state,base_ptr,xbase1,ybase1,xbase2,ybase2)
-    + adjust12One<10,-18>(state,base_ptr,xbase1,ybase1,xbase2,ybase2);
+    adjust12One<4,18>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<3,17>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<2,16>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<1,15>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<0,14>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<5,1>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<11,-1>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<6,-14>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<7,-15>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<8,-16>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<9,-17>(base_ptr,xbase1,ybase1,xbase2,ybase2)
+    + adjust12One<10,-18>(base_ptr,xbase1,ybase1,xbase2,ybase2);
 }
 
 int osl::eval::experimental::

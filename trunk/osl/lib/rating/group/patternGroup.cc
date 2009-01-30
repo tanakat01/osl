@@ -160,7 +160,7 @@ osl::rating::PatternLongGroup2::PatternLongGroup2(int d)
   }
 }
 
-int osl::rating::PatternLongGroup2::findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+int osl::rating::PatternLongGroup2::findMatch(const NumEffectState& state, Move move, const RatingEnv& ) const
 {  
   const size_t unit = (PTYPE_MAX+1-PTYPE_PIECE_MIN)*2+1;
   const Ptype self = move.ptype();

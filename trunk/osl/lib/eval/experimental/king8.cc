@@ -483,7 +483,7 @@ King8EffectAll::index(const Direction dir, EffectState state)
 
 int osl::eval::experimental::
 King8EffectAll::eval(const osl::state::NumEffectState &state,
-		     PieceMask black_mask, PieceMask white_mask)
+		     PieceMask /*black_mask*/, PieceMask /*white_mask*/)
 {
   int result = 0;
   osl::checkmate::King8Info black_king = state.king8Info(BLACK);
@@ -594,7 +594,6 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 
 template <osl::Player P>
 int osl::eval::experimental::KingXBlockedBase::index(
-  const NumEffectState &state,
   Position king, int diff)
 {
   const int king_x = king.x();
@@ -644,14 +643,14 @@ KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& t
   const Position white_king = state.getKingPosition<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
   if (isBlocked<BLACK>(state, 1))
-    val[b] += table[index<BLACK>(state, black_king, 1)];
+    val[b] += table[index<BLACK>(black_king, 1)];
   if (isBlocked<BLACK>(state, -1))
-    val[b] += table[index<BLACK>(state, black_king, -1)];
+    val[b] += table[index<BLACK>(black_king, -1)];
 
   if (isBlocked<WHITE>(state, 1))
-    val[w] -= table[index<WHITE>(state, white_king, 1)];
+    val[w] -= table[index<WHITE>(white_king, 1)];
   if (isBlocked<WHITE>(state, -1))
-    val[w] -= table[index<WHITE>(state, white_king, -1)];
+    val[w] -= table[index<WHITE>(white_king, -1)];
   return val;
 }
 
@@ -664,14 +663,14 @@ KingXBlockedYBase::eval(const osl::state::NumEffectState &state,
   const Position white_king = state.getKingPosition<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
   if (KingXBlockedBase::isBlocked<BLACK>(state, 1))
-    val[b] += table[index<BLACK>(state, black_king, 1)];
+    val[b] += table[index<BLACK>(black_king, 1)];
   if (KingXBlockedBase::isBlocked<BLACK>(state, -1))
-    val[b] += table[index<BLACK>(state, black_king, -1)];
+    val[b] += table[index<BLACK>(black_king, -1)];
 
   if (KingXBlockedBase::isBlocked<WHITE>(state, 1))
-    val[w] -= table[index<WHITE>(state, white_king, 1)];
+    val[w] -= table[index<WHITE>(white_king, 1)];
   if (KingXBlockedBase::isBlocked<WHITE>(state, -1))
-    val[w] -= table[index<WHITE>(state, white_king, -1)];
+    val[w] -= table[index<WHITE>(white_king, -1)];
   return val;
 }
 
@@ -693,12 +692,12 @@ KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move
     const int b = playerToIndex(BLACK);
     val_o[b] = val_e[b]= 0;
     if (isBlocked<BLACK>(new_state, 1)) {
-      val_o[b] += table_o[index<BLACK>(new_state, black_king, 1)];
-      val_e[b] += table_e[index<BLACK>(new_state, black_king, 1)];
+      val_o[b] += table_o[index<BLACK>(black_king, 1)];
+      val_e[b] += table_e[index<BLACK>(black_king, 1)];
     }
     if (isBlocked<BLACK>(new_state, -1)) {
-      val_o[b] += table_o[index<BLACK>(new_state, black_king, -1)];
-      val_e[b] += table_e[index<BLACK>(new_state, black_king, -1)];
+      val_o[b] += table_o[index<BLACK>(black_king, -1)];
+      val_e[b] += table_e[index<BLACK>(black_king, -1)];
     }
   }
   if (mask.anyInRange(Board_Mask_Table3x3.mask(white_king)))
@@ -706,12 +705,12 @@ KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move
     const int w = playerToIndex(WHITE);
     val_o[w] = val_e[w]= 0;
     if (isBlocked<WHITE>(new_state, 1)) {
-      val_o[w] -= table_o[index<WHITE>(new_state, white_king, 1)];
-      val_e[w] -= table_e[index<WHITE>(new_state, white_king, 1)];
+      val_o[w] -= table_o[index<WHITE>(white_king, 1)];
+      val_e[w] -= table_e[index<WHITE>(white_king, 1)];
     }
     if (isBlocked<WHITE>(new_state, -1)) {
-      val_o[w] -= table_o[index<WHITE>(new_state, white_king, -1)];
-      val_e[w] -= table_e[index<WHITE>(new_state, white_king, -1)];
+      val_o[w] -= table_o[index<WHITE>(white_king, -1)];
+      val_e[w] -= table_e[index<WHITE>(white_king, -1)];
     }
   }
   return std::make_pair(val_o, val_e);
@@ -745,13 +744,13 @@ KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
   {
     values[BLACK].fill(0);
     if (KingXBlockedBase::isBlocked<BLACK>(new_state, 1)) {
-      adjust<1>(KingXBlockedBase::index<BLACK>(new_state, black_king, 1),
-		index<BLACK>(new_state, black_king, 1),
+      adjust<1>(KingXBlockedBase::index<BLACK>(black_king, 1),
+		index<BLACK>(black_king, 1),
 		values[BLACK]);
     }
     if (KingXBlockedBase::isBlocked<BLACK>(new_state, -1)) {
-      adjust<1>(KingXBlockedBase::index<BLACK>(new_state, black_king, -1),
-		index<BLACK>(new_state, black_king, -1),
+      adjust<1>(KingXBlockedBase::index<BLACK>(black_king, -1),
+		index<BLACK>(black_king, -1),
 		values[BLACK]);
     }
   }
@@ -759,13 +758,13 @@ KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
   {
     values[WHITE].fill(0);
     if (KingXBlockedBase::isBlocked<WHITE>(new_state, 1)) {
-      adjust<-1>(KingXBlockedBase::index<WHITE>(new_state, white_king, 1),
-		 index<WHITE>(new_state, white_king, 1),
+      adjust<-1>(KingXBlockedBase::index<WHITE>(white_king, 1),
+		 index<WHITE>(white_king, 1),
 		 values[WHITE]);
     }
     if (KingXBlockedBase::isBlocked<WHITE>(new_state, -1)) {
-      adjust<-1>(KingXBlockedBase::index<WHITE>(new_state, white_king, -1),
-		 index<WHITE>(new_state, white_king, -1),
+      adjust<-1>(KingXBlockedBase::index<WHITE>(white_king, -1),
+		 index<WHITE>(white_king, -1),
 		 values[WHITE]);
     }
   }
@@ -773,7 +772,6 @@ KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
 
 template <osl::Player P> inline
 int osl::eval::experimental::KingXBlockedYBase::index(
-  const NumEffectState &state,
   Position king, int diff)
 {
   const int king_x = king.x();
@@ -846,7 +844,7 @@ AnagumaEmpty<Stage>::setUp(const Weights &weights)
 
 template <int Stage>
 int osl::eval::experimental::AnagumaEmpty<Stage>::index(
-  const NumEffectState &state, Position king, Position target)
+  Position king, Position target)
 {
   return std::abs(king.x() - target.x()) + std::abs(king.y() - target.y()) * 2;
 }
@@ -865,13 +863,13 @@ int osl::eval::experimental::AnagumaEmpty<Stage>::evalOne(const NumEffectState &
     const int y = (Defense == BLACK ? 8 : 2);
     if (state.getPieceAt(Position(king.x(), y)).isEmpty())
       result +=
-	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(king.x(), y))];
+	PlayerTraits<Defense>::offsetMul * table[index(king, Position(king.x(), y))];
     if (state.getPieceAt(Position(x, y)).isEmpty())
       result +=
-	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(x, y))];
+	PlayerTraits<Defense>::offsetMul * table[index(king, Position(x, y))];
     if (state.getPieceAt(Position(x, king.y())).isEmpty())
       result +=
-	PlayerTraits<Defense>::offsetMul * table[index(state, king, Position(x, king.y()))];
+	PlayerTraits<Defense>::offsetMul * table[index(king, Position(x, king.y()))];
   }
   return result;
 }

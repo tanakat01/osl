@@ -79,7 +79,7 @@ namespace osl
       bool capture;
     public:
       SendOff(bool c) : Feature("SO"), capture(c) {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	return env.sendoffs.isMember(move.to()) && (move.capturePtype() !=PTYPE_EMPTY) == capture;
       }
@@ -245,7 +245,7 @@ namespace osl
       PawnAttack() : Feature("PA") 
       {
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	if (! (move.isDrop() && move.ptype() == PAWN))
 	  return false;

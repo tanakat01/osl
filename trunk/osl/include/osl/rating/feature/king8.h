@@ -112,7 +112,7 @@ namespace osl
 	  return true;
 	return blocking(state, king, move.to());
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
 	if (move.ptype() != self)
 	  return false;

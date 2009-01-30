@@ -50,7 +50,7 @@ namespace osl
       {
 	showAll(os, name_width, range, weights);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	const Position to = move.to();
 	if (! env.history.hasLastMove() || env.history.lastMove().to() != to)
@@ -105,7 +105,7 @@ namespace osl
       {
 	showAll(os, name_width, range, weights);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	if (! env.sendoffs.isMember(move.to()))
 	  return -1;
@@ -129,7 +129,7 @@ namespace osl
       {
 	showAll(os, name_width, range, weights);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& ) const
       {
 	const int index = Block::count(state, move.to(), state.getTurn())*4
 	  + Block::count(state, move.to(), alt(state.getTurn()));
@@ -150,7 +150,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv& ) const
       {
 	const int index = Open::index(state, move);
 	return index;
@@ -210,7 +210,7 @@ namespace osl
       {
 	showAll(os, name_width, range, weights);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState& state, Move move, const RatingEnv&) const
       {
 	const Position front = Board_Table.nextPosition(move.player(), move.to(), U);
 	if (! BadLance::basicMatch(state, move, front))

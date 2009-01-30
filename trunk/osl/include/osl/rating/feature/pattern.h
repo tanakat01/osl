@@ -107,7 +107,7 @@ namespace osl
       LongTarget2(Ptype t, bool s) : target(t), same(s)
       {
       }
-      bool match(const NumEffectState& state, Move move, Piece p) const
+      bool match(const NumEffectState&, Move move, Piece p) const
       {
 	if (p.ptype() != target)
 	  return false;
@@ -135,7 +135,7 @@ namespace osl
        * -- その手前がスタート地点 -> PTYPE_EDGE
        */
       static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction);
-      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Offset);
+      static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Offset);
       static const PiecePosition find(const NumEffectState& state, Move move, Direction direction);
       bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
       {

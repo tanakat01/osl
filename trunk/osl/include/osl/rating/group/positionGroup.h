@@ -54,7 +54,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState& , Move move, const RatingEnv& env) const
       {
 	const int progress8 = env.progress.value()/2;
 	int index = DropPtype::UNIT*(PositionX::makeX(move)-1);
@@ -72,7 +72,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	const int progress8 = env.progress.value()/2;
 	int index = DropPtype::UNIT*(PositionY::makeY(move)-1);

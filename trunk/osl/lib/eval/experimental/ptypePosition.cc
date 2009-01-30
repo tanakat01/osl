@@ -17,7 +17,7 @@ PtypePosition::eval(const NumEffectState& state, const Weights& values)
 }
 
 int osl::eval::experimental::
-PtypePosition::pieceValue(const NumEffectState& state, Piece p, const Weights& values)
+PtypePosition::pieceValue(const NumEffectState&, Piece p, const Weights& values)
 {
   if (! p.isOnBoard())
     return 0;

@@ -92,7 +92,7 @@ namespace osl
       {
 	showTopN(os, name_width, range, weights, 3);
       }
-      int findMatchWithoutProgress(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatchWithoutProgress(Move move, const RatingEnv& env) const
       {
 	if (! (move.isDrop() && env.history.hasLastMove(2)))
 	  return -1;
@@ -103,9 +103,9 @@ namespace osl
 	  return -1;
 	return move.ptype() - PTYPE_BASIC_MIN;
       }
-      int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
+      int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
-	const int index = findMatchWithoutProgress(state, move, env);
+	const int index = findMatchWithoutProgress(move, env);
 	if (index < 0)
 	  return index;	
 	const int progress8 = env.progress.value()/2;

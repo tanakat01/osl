@@ -140,7 +140,7 @@ namespace
 /* ------------------------------------------------------------------------- */
 
 osl::search::AlphaBeta3::
-AlphaBeta3(const HashEffectState& s, checkmate_t& checker,
+AlphaBeta3(const HashEffectState& s, checkmate_t& /*checker*/,
 	   SimpleHashTable *t, CountRecorder& r)
   : state(s), depth(0), timer(60), recorder(r), table_common(t)
 {
@@ -166,8 +166,8 @@ evalValue() const
 }
 
 osl::Move osl::search::AlphaBeta3::
-computeBestMoveIteratively(int limit, int step, int initial_limit, 
-			   int node_limit, const misc::RealTime& initial_stop_shedule)
+computeBestMoveIteratively(int limit, int /*step*/, int initial_limit, 
+			   int /*node_limit*/, const misc::RealTime& initial_stop_shedule)
 {
   mpn.clear();
   mpn_cut.clear();
@@ -240,17 +240,17 @@ computeBestMoveIteratively(int limit, int step, int initial_limit,
 }
 
 bool osl::search::AlphaBeta3::
-isReasonableMove(Move move, int pawn_sacrifice)
+isReasonableMove(Move /*move*/, int /*pawn_sacrifice*/)
 {
   return true;
 }
 
 void osl::search::AlphaBeta3::
-setRootIgnoreMoves(const MoveVector *rim)
+setRootIgnoreMoves(const MoveVector */*rim*/)
 {
 }
 void osl::search::AlphaBeta3::
-setHistory(const MoveStack& h)
+setHistory(const MoveStack& /*h*/)
 {
 }
 

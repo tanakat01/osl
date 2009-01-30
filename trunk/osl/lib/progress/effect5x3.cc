@@ -97,7 +97,7 @@ Effect5x3::update(const NumEffectState& new_state, Move last_move)
 }
 
 osl::progress::Effect5x3 osl::progress::
-Effect5x3::expect(const NumEffectState& state, Move move) const
+Effect5x3::expect(const NumEffectState&, Move move) const
 {
   Effect5x3 new_progress = *this;
   if (move.capturePtype() != PTYPE_EMPTY) {
@@ -331,7 +331,7 @@ Effect5x3WithBonus::update(const NumEffectState& new_state, Move last_move)
 }
 
 osl::progress::Effect5x3WithBonus osl::progress::
-Effect5x3WithBonus::expect(const NumEffectState& state, Move move) const
+Effect5x3WithBonus::expect(const NumEffectState&, Move move) const
 {
   Effect5x3WithBonus new_progress = *this;
   if (move.capturePtype() != PTYPE_EMPTY) {

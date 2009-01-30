@@ -79,7 +79,7 @@ ProgressEvalGeneral<Opening>::ProgressEvalGeneral(const NumEffectState& state)
   rook_mobility = calculateMobilityBonusRook(state);
   bishop_mobility = calculateMobilityBonusBishop(state);
   lance_mobility = calculateMobilityBonusLance(state);
-  progress_independent_bonus = calculateMobilityBonus(state);
+  progress_independent_bonus = calculateMobilityBonus();
   progress_independent_bonus += calculateAttackRooks(state);
   progress_independent_bonus += calculateSilverPenalty(state);
   progress_independent_bonus += calculateGoldPenalty(state);
@@ -121,7 +121,7 @@ template <class Opening>
 template<osl::Player P, osl::Ptype PTYPE, osl::Direction Dir, osl::Direction LongDir>
 void osl::eval::
 ProgressEvalGeneral<Opening>::initializeCheckPieceDir(
-  const NumEffectState &state,
+  const NumEffectState &,
   int count)
 {
   if (PtypeTraits<PTYPE>::moveMask & (DirectionTraits<Dir>::mask
@@ -216,8 +216,7 @@ ProgressEvalGeneral<Opening>::calculateMobilityBonusLance(const NumEffectState& 
 
 template <class Opening> inline
 int osl::eval::
-ProgressEvalGeneral<Opening>::calculateMobilityBonus(
-  const NumEffectState& state) const
+ProgressEvalGeneral<Opening>::calculateMobilityBonus() const
 {
   using namespace osl::mobility;
   int val=rook_mobility + bishop_mobility + lance_mobility;
@@ -331,7 +330,7 @@ ProgressEvalGeneral<Opening>::update(
   if (new_state.longEffectChanged<LANCE>())
     lance_mobility = calculateMobilityBonusLance(new_state);
 
-  progress_independent_bonus = calculateMobilityBonus(new_state);
+  progress_independent_bonus = calculateMobilityBonus();
   progress_independent_bonus += calculateAttackRooks(new_state);
   progress_independent_bonus += calculateSilverPenalty(new_state);
   progress_independent_bonus += calculateGoldPenalty(new_state);
@@ -810,7 +809,7 @@ ProgressEvalGeneral<Opening>::debugInfo(const NumEffectState& state) const
   debug_info.black_defense = defense_effect.progress16(BLACK).value();
   debug_info.white_defense = defense_effect.progress16(WHITE).value();
 
-  debug_info.mobility_bonus = calculateMobilityBonus(state);
+  debug_info.mobility_bonus = calculateMobilityBonus();
   debug_info.two_rook_bonus = calculateAttackRooks(state);
   debug_info.knight_check_bonus = calculateKnightCheck(state);
   debug_info.rook_rank_bonus = calculateRookRankBonus(state);

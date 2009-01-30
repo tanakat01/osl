@@ -228,7 +228,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   const Position target_position = target_king.position();
   assert(state->hasEffectBy<P>(target_position));
   Piece attacker_piece;
-  state->template lastMoveIsCheck<Defense>(last_move,attacker_piece);
+  state->template findCheckPiece<Defense>(attacker_piece);
   if (depth <= 0)
   {
     return defenseEstimation<P, SetPieces>
@@ -358,7 +358,7 @@ hasEscapeByMove(Move next_move, int depth, Move& check_move,
   ProofDisproof pdp;
   copyState(&states[depth-1],&states[depth]);
   ApplyMoveOfTurn::doMove(states[depth-1],next_move);
-  pdp=attackMayUnsafe<P,true,false>(depth-1, next_move, proof_pieces);
+  pdp=attackMayUnsafe<P,true,false>(depth-1, check_move, proof_pieces);
   return pdp;
 }
 

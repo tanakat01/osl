@@ -27,13 +27,13 @@ namespace osl
 					    const PieceMask& my_pin, const PieceMask& op_pin,
 					    PtypeOPositionVector& my_pieces, PtypeOPositionVector& op_pieces);
       static void findAdditionalPieces(const NumEffectState& state, Player attack, Position target,
-				       PtypeO direct_attack, Position direct_attack_from,
+				       Position direct_attack_from,
 				       PtypeOPositionVector& out);
       /**
-       * PtypeOPositionVector $B$r$b$H$K<h$jJV$7CM$r7W;;$9$k(B
-       * @param P alt(P) $B$+$i$N<h$jJV$7(B
-       * @param target $B$3$3$K4X$9$k<h$jJV$7(B
-       * @param ptypeo target $B$K$"$k$HA[Dj$5$l$k6p(B
+       * PtypeOPositionVector ¤ò¤â¤È¤Ë¼è¤êÊÖ¤·ÃÍ¤ò·×»»¤¹¤ë
+       * @param P alt(P) ¤«¤é¤Î¼è¤êÊÖ¤·
+       * @param target ¤³¤³¤Ë´Ø¤¹¤ë¼è¤êÊÖ¤·
+       * @param ptypeo target ¤Ë¤¢¤ë¤ÈÁÛÄê¤µ¤ì¤ë¶ð
        */
       template <Player P>
       static int computeValue(Position target, PtypeO ptypeO, 

@@ -54,7 +54,7 @@ void CheckMoveGeneratorTest::testBug()
     std::cerr << moves;
 
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves, last_move);
+  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves);
   if (! isShortTest)
     std::cerr << moves;
 }

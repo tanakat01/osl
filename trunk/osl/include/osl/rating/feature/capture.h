@@ -58,7 +58,7 @@ namespace osl
     {
     public:
       ContinueCapture() : Feature("Cont.C") {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	return env.history.hasLastMove(2) && env.history.lastMove(2).to() == move.from()
 	  && move.capturePtype() != PTYPE_EMPTY;
@@ -71,7 +71,7 @@ namespace osl
       Ptype ptype;
     public:
       DropCaptured(Ptype ptype);
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	return move.isDrop() && move.ptype() == ptype
 	  && env.history.hasLastMove(2) && env.history.lastMove(2).isNormal()
