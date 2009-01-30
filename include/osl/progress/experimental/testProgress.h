@@ -20,13 +20,18 @@ namespace osl
 	static CArray<int, 225> effect_x_weight, effect_y_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static CArray<int, 1125> attack5x5_weight;
+	static CArray<int, 75> effectstate_weight;
+	static CArray<int, 25> effect_defense_weight;
+	static CArray<int, 225> effect_per_effect;
 	static int max_progress;
-	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses;
+	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
+	  effect_progresses, defenses;
 	CArray<int, 2> rook, bishop, gold, silver, promoted;
 	template <Player P>
-	static int progressOne(const NumEffectState &state);
+	static void progressOne(const NumEffectState &state,
+				int &attack, int &defense);
 	template <Player P>
-	void updateAttack5x5Pieces(const NumEffectState &state);
+	void updateAttack5x5PiecesAndState(const NumEffectState &state);
 	template <Player P>
 	void updateAttack5x5Pieces(PieceMask, const NumEffectState&);
 	template <Player P>
@@ -70,7 +75,16 @@ namespace osl
 	{
 	  assert(0 <= promoted && promoted <= 4);
 	  return promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook)));
-    }
+	}
+	template <Player P>
+	static int indexPerEffect(Position king, Position target,
+				  int count)
+	{
+	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  return x_diff * 5 + y_diff + std::min(8, count) * 25;
+	}
 
       public:
 	TestProgress(const NumEffectState &state);
@@ -80,7 +94,9 @@ namespace osl
 	    std::max(std::min(progresses[0] + progresses[1] +
 			      attack5x5_progresses[0] +
 			      attack5x5_progresses[1] +
-			      stand_progresses[0] + stand_progresses[1],
+			      stand_progresses[0] + stand_progresses[1] +
+			      effect_progresses[0] + effect_progresses[1] +
+			      defenses[0] + defenses[1],
 			      max_progress-4), 0) / 4;
 	}
 	static int maxProgress() { return max_progress / 4; }
@@ -100,7 +116,9 @@ namespace osl
 	    16 * std::max(
 	      std::min(progresses[playerToIndex(alt(p))] +
 		       attack5x5_progresses[playerToIndex(alt(p))] +
-		       stand_progresses[playerToIndex(alt(p))],
+		       stand_progresses[playerToIndex(alt(p))] +
+		       effect_progresses[playerToIndex(alt(p))] +
+		       defenses[playerToIndex(alt(p))],
 		       max_progress-4), 0)
 	    / 4 / maxProgress());
 	}
