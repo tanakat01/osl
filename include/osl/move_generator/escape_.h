@@ -48,7 +48,7 @@ namespace osl
 
       
       template <bool HasLongAttack, Direction DIR>
-      static void generateEscapeKing(const NumEffectState& state,Piece king,Position from,Action& action) {
+      static void generateEscapeKing(const NumEffectState& state,Position from,Action& action) {
 	const Position to = from + DirectionPlayerTraits<DIR,P>::offset();
 	const Piece p = state.getPieceAt(to);
 	if (! p.canMoveOn<P>() || state.hasEffectBy(alt(P), to)) return;
@@ -90,24 +90,24 @@ namespace osl
 	  assert(p.owner()==P && p.ptype()==KING);
 	  Position from=p.position();
 	  if (state.selectLong(from, alt(P)).any()) {
-	    generateEscapeKing<true,DR>(state, p, from, action);
-	    generateEscapeKing<true,D>(state, p, from, action);
-	    generateEscapeKing<true,DL>(state, p, from, action);
-	    generateEscapeKing<true,R>(state, p, from, action);
-	    generateEscapeKing<true,L>(state, p, from, action);
-	    generateEscapeKing<true,UR>(state, p, from, action);
-	    generateEscapeKing<true,U>(state, p, from, action);
-	    generateEscapeKing<true,UL>(state, p, from, action);
+	    generateEscapeKing<true,DR>(state, from, action);
+	    generateEscapeKing<true,D>(state, from, action);
+	    generateEscapeKing<true,DL>(state, from, action);
+	    generateEscapeKing<true,R>(state, from, action);
+	    generateEscapeKing<true,L>(state, from, action);
+	    generateEscapeKing<true,UR>(state, from, action);
+	    generateEscapeKing<true,U>(state, from, action);
+	    generateEscapeKing<true,UL>(state, from, action);
 	  }
 	  else {
-	    generateEscapeKing<false,DR>(state, p, from, action);
-	    generateEscapeKing<false,D>(state, p, from, action);
-	    generateEscapeKing<false,DL>(state, p, from, action);
-	    generateEscapeKing<false,R>(state, p, from, action);
-	    generateEscapeKing<false,L>(state, p, from, action);
-	    generateEscapeKing<false,UR>(state, p, from, action);
-	    generateEscapeKing<false,U>(state, p, from, action);
-	    generateEscapeKing<false,UL>(state, p, from, action);
+	    generateEscapeKing<false,DR>(state, from, action);
+	    generateEscapeKing<false,D>(state, from, action);
+	    generateEscapeKing<false,DL>(state, from, action);
+	    generateEscapeKing<false,R>(state, from, action);
+	    generateEscapeKing<false,L>(state, from, action);
+	    generateEscapeKing<false,UR>(state, from, action);
+	    generateEscapeKing<false,U>(state, from, action);
+	    generateEscapeKing<false,UL>(state, from, action);
 	  }
 	}
 	else
@@ -140,7 +140,7 @@ namespace osl
       static void generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
       static void blockByMoveOne(const NumEffectState& state, Position pos, Action &action);
     public:
-      static void generateKingEscape(const NumEffectState& state,Move last_move,Action& action);
+      static void generateKingEscape(const NumEffectState& state,Action& action);
 
       /** 
        * @param p Œ„§®§– king

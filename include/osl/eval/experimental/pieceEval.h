@@ -21,7 +21,7 @@ namespace osl
       public:
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &state,
+	static int evalWithUpdate(const NumEffectState &,
 			   Move moved, int last_value)
 	{
 	  int value = last_value;

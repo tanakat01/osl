@@ -24,15 +24,13 @@
 template <osl::Player P>
 void osl::checkmate::CheckMoveGenerator<P>::
 generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
-	       CheckMoveList& out, Move last_move)
+	       CheckMoveList& out)
 {
   using namespace move_classifier;
   check_assert(out.empty());
   const Position targetKing
     = state.template getKingPosition<PlayerTraits<P>::opponent>();
-  Piece attackerPiece;
-  const bool counter_check = 
-    state.template lastMoveIsCheck<P>(last_move, attackerPiece);
+  const bool counter_check = state.inCheck(P);
   MoveVector moves;
   {
     if (counter_check)
@@ -48,7 +46,7 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
       MoveVector escape;
       move_action::Store store(escape);
       move_generator::Escape<P,move_action::Store>::
-	generateKingEscape(state, last_move, store);
+	generateKingEscape(state, store);
       for (size_t i=0; i<escape.size(); ++i)
       {
 	if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
@@ -152,7 +150,7 @@ namespace osl
 template <osl::Player P>
 unsigned int osl::checkmate::CheckMoveGenerator<P>::
 generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
-	       CheckMoveList& out, Move last_move)
+	       CheckMoveList& out)
 {
   using namespace move_classifier;
   const Player Defense = PlayerTraits<P>::opponent;
@@ -163,7 +161,7 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
   {
     move_action::Store store(moves);
     move_generator::Escape<Defense,move_action::Store>::
-      generateKingEscape(state, last_move, store);
+      generateKingEscape(state, store);
   }
   assert(out.empty());
   out.setSize(moves.size(), src);

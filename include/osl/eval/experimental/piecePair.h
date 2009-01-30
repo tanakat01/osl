@@ -27,10 +27,10 @@ namespace osl
 	
 	static int eval(const NumEffectState&, const Weights&);
 	template<int Direction, int Offset>
-	static int sum12One(NumEffectState const& state,const Piece *basePtr,const int *xbase, const int *ybase);
+	static int sum12One(const Piece *basePtr,const int *xbase, const int *ybase);
 	static int sum12(NumEffectState const& state,Position base,PtypeO ptypeO);
  	template<int Direction, int Offset>
-	static int adjust12One(NumEffectState const& state,const Piece *basePtr,const int *xbase1, const int *ybase1,const int *xbase2, const int *ybase2);
+	static int adjust12One(const Piece *basePtr,const int *xbase1, const int *ybase1,const int *xbase2, const int *ybase2);
 	static int adjust12(NumEffectState const& state,Position base,PtypeO pos,PtypeO neg);
 
 	static int evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values);

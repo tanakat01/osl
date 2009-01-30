@@ -194,7 +194,7 @@ struct osl::checkmate::DualDfpn::Local
 /* ------------------------------------------------------------------------- */
 
 osl::checkmate::
-DualDfpn::DualDfpn(size_t limit)
+DualDfpn::DualDfpn(size_t /*limit*/)
   : shared(new Shared), local(new Local)
 {
 #ifdef DFPN_SHARE_TABLE
@@ -347,7 +347,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 void osl::checkmate::
 DualDfpn::writeRootHistory(const RepetitionCounter& counter,
 			   const MoveStack& moves,
-			   const SimpleState& state, Player attack)
+			   const SimpleState& /*state*/, Player attack)
 {
   Dfpn& dfpn = local->dfpn[attack];
   for (int i=0; i<counter.checkCount(attack); ++i)
@@ -373,7 +373,7 @@ DualDfpn::setRootPlayer(Player root)
 }
 
 void osl::checkmate::
-DualDfpn::setVerbose(int level)
+DualDfpn::setVerbose(int /*level*/)
 {
 }
 

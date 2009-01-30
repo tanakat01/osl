@@ -20,7 +20,7 @@ namespace osl
 	  attack(a), self(s), target(t)
       {
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env, Piece p) const
+      bool match(const NumEffectState& state, Move move, const RatingEnv&, Piece p) const
       {
 	if (target != p.ptype())
 	  return false;
@@ -42,7 +42,7 @@ namespace osl
 	}
 	return false;
       }
-      static int index(const NumEffectState& state, Move move, const RatingEnv& env, bool attack, Piece p) 
+      static int index(const NumEffectState& state, Move move, const RatingEnv&, bool attack, Piece p) 
       {
 	if (! (state.hasEffectFromTo(move.ptypeO(), move.to(), p.position())
 	       && (move.isDrop()
@@ -76,7 +76,7 @@ namespace osl
       Ptype pinned;
     public:
       explicit EscapePin(Ptype p) : Feature(Ptype_Table.getCsaName(p)), pinned(p) {}
-      bool match(const NumEffectState& state, Move move, const RatingEnv& env) const
+      bool match(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	if (move.ptype() != KING)
 	  return false;

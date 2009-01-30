@@ -562,16 +562,17 @@ namespace osl
       /** 手番の玉が王手状態 */
       bool inCheck() const { return inCheck(getTurn()); }
       /**
-       * 一手前の手が王手かどうか
-       * 一つの駒による王手の場合はattckPieceにその駒を入れる
+       * 王手駒を探す
+       * @return 王手かどうか
+       * @param attack_piece
+       * 一つの駒による王手の場合はattck_pieceにその駒を入れる
        * 複数の駒による王手の場合はPiece::EMPTY()を入れる
-       * @param P(template) - 現在の手番(したがって, 前回のmoveはalt(P))
+       * @param P(template) 玉
        */
       template<Player P>
-      bool lastMoveIsCheck(Move /*last_move*/,  Piece& attack_piece) const
+      bool findCheckPiece(Piece& attack_piece) const
       {
-	return hasEffectBy<PlayerTraits<P>::opponent>
-	  (getPieceOf(KingTraits<P>::index).position(),attack_piece);
+	return hasEffectBy<PlayerTraits<P>::opponent>(getKingPosition(P),attack_piece);
       }
       /**
        * 合法手かどうかを簡単に検査する．局面に依存するチェックのみ．

@@ -30,7 +30,7 @@ Effect5x3d::makeProgress(Player defense, const NumEffectState& state,
 }
 
 void osl::progress::
-Effect5x3d::update(const NumEffectState& new_state, Move last_move)
+Effect5x3d::update(const NumEffectState& new_state, Move /*last_move*/)
 {
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);

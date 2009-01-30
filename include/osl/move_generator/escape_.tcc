@@ -147,13 +147,13 @@ namespace osl
 
     template<Player P,class Action,bool CheapOnly>
     void Escape<P,Action,CheapOnly>::
-    generateKingEscape(const NumEffectState& state,Move last_move,Action& action){
+    generateKingEscape(const NumEffectState& state,Action& action){
       Piece kingPiece=state.getPieceOf(KingTraits<P>::index);
       Piece attackerPiece;
 #ifndef NDEBUG
       const bool isAttacked=
 #endif
-	state.template lastMoveIsCheck<P>(last_move,attackerPiece);
+	state.template findCheckPiece<P>(attackerPiece);
       assert(isAttacked); // 相手からの利きがないのに呼ぶな
       generateMovesBy<KING>(state,kingPiece,attackerPiece,action);
     }

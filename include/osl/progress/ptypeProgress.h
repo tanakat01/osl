@@ -43,7 +43,7 @@ namespace osl
 	const PtypeProgress progress(state);
 	return progress.progress();
       }
-      void update(const SimpleState& new_state, Move last_move) 
+      void update(const SimpleState& , Move last_move) 
       {
 	const PtypeO ptypeo = last_move.ptypeO();
 	if (last_move.isDrop()) {

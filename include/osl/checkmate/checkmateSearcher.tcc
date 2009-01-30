@@ -513,8 +513,7 @@ setUpDefenseNode(CheckHashRecord *record)
 #endif
   const unsigned int simple_king_moves =
     CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
-					  record->moves, 
-					  record->parent->bestMove->move);
+					  record->moves);
   if (record->moves.empty()) { // 逃げる手がない
     assert(! record->proofDisproof().isFinal());
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));

@@ -47,8 +47,7 @@ namespace osl
        */
       static unsigned int generateEscape(const NumEffectState& state, 
 					 CheckMoveListProvider& src,
-					 CheckMoveList& out, 
-					 Move last_move=Move::INVALID());
+					 CheckMoveList& out);
       
       /** 
        * 攻撃側の move を生成し out に書き出す.
@@ -56,8 +55,7 @@ namespace osl
        */
       static void generateAttack(const NumEffectState& state, 
 				 CheckMoveListProvider& src,
-				 CheckMoveList& out,
-				 Move last_move=Move::INVALID());
+				 CheckMoveList& out);
     
     };
   } // namespace checkmate

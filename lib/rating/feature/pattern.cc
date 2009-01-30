@@ -37,7 +37,7 @@ PatternLong::PatternLong(Direction d, Ptype s, LongTarget t)
 }
 
 const osl::rating::PiecePosition osl::rating::
-PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Offset diff) 
+PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Offset diff) 
 {
   Position cur = start;
   assert(cur.isOnBoard());
@@ -59,7 +59,7 @@ const osl::rating::PiecePosition osl::rating::
 PatternLong::nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction) 
 {
   const Offset diff = Board_Table.getOffset(player, direction);
-  return nextPieceOrEnd(state, start, player, diff);
+  return nextPieceOrEnd(state, start, diff);
 }
 
 const osl::rating::PiecePosition osl::rating::
@@ -109,19 +109,19 @@ PatternBlock::find(const NumEffectState& state, Move move, Ptype ap)
     attack = state.effectPtype<LANCE>(alt(state.getTurn()), move.to());
     if (attack.ptype() == LANCE) 
       return PatternLong::nextPieceOrEnd
-	(state, move.to(), move.player(), 
+	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
   } else if (ap == BISHOP) {
     attack = state.effectPtype<BISHOP>(alt(state.getTurn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
-	(state, move.to(), move.player(), 
+	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
   } else if (ap == ROOK) {
     attack = state.effectPtype<ROOK>(alt(state.getTurn()), move.to());
     if (attack.isPiece()) 
       return PatternLong::nextPieceOrEnd
-	(state, move.to(), move.player(), 
+	(state, move.to(), 
 	 Board_Table.getShortOffset(Offset32(move.to(), attack.position())));
   }
   return std::make_pair(Piece::EDGE(), Position::STAND());

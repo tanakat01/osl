@@ -957,7 +957,7 @@ osl::eval::experimental::King25EffectEachBoth::effectStateIndex3(
 
 template <osl::Player Defense>
 void osl::eval::experimental::King25EffectEachBoth::index(
-  const NumEffectState &state, Position king,
+  const NumEffectState &state, 
   Position target, int &index_x, int &index_y, int &index_xy,
   int rel_x, int rel_y, int king_x, int king_y, int x_diff)
 {
@@ -1005,7 +1005,7 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
 	    int index_x, index_y, index_xy;
-	    index<Defense>(state, king, target, index_x, index_y, index_xy,
+	    index<Defense>(state, target, index_x, index_y, index_xy,
 			   rel_x, rel_y,king_x,king_y,x_diff);
 	    out[0] += x_table[0][index_x] + y_table[0][index_y] +
 	      xy_table[0][index_xy];
@@ -1029,7 +1029,7 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 	    // [-2, +2]
 	    const int rel_y = dy * (Defense == BLACK ? 1 : -1);
 	    int index_x, index_y, index_xy;
-	    index<Defense>(state, king, target, index_x, index_y, index_xy,
+	    index<Defense>(state, target, index_x, index_y, index_xy,
 			   rel_x, rel_y,king_x,king_y,x_diff);
 	    out[0] += x_table[0][index_x] + y_table[0][index_y] +
 	      xy_table[0][index_xy];

@@ -855,7 +855,7 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
     MoveVector escape;
     move_action::Store store(escape);
     move_generator::Escape<P,move_action::Store>::
-      generateKingEscape(state, Move(), store);
+      generateKingEscape(state, store);
     for (size_t i=0; i<escape.size(); ++i)
     {
       if (MoveAdaptor<Check<P> >::isMember(state, escape[i]))
@@ -1139,7 +1139,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     MoveVector all;
     move_action::Store store(all);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
-      generateKingEscape(state, Move(), store);
+      generateKingEscape(state, store);
     for (size_t i=0; i<all.size(); ++i) {
       if (all[i].to() == last_to) {
 	moves.push_back(all[i]);
@@ -1151,14 +1151,14 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
   {
     move_action::Store store(moves);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
-      generateKingEscape(state, Move(), store);
+      generateKingEscape(state, store);
   }
 
   if (need_full_width) {
     MoveVector others;
     move_action::Store store(others);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
-      generateKingEscape(state, Move(), store);
+      generateKingEscape(state, store);
     const int org_size = moves.size();
     for (size_t i=0; i<others.size(); ++i) {
       if (std::find(moves.begin(), moves.begin()+org_size, others[i]) == moves.end())

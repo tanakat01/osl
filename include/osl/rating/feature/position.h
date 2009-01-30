@@ -135,7 +135,7 @@ namespace osl
 	  mx = 10-mx;
 	return mx;
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      bool match(const NumEffectState& , Move move, const RatingEnv&) const
       {
 	if (! DropPtype::match(move))
 	  return false;
@@ -157,7 +157,7 @@ namespace osl
 	  my = 10 - my;
 	return my;
       }
-      bool match(const NumEffectState& state, Move move, const RatingEnv&) const
+      bool match(const NumEffectState&, Move move, const RatingEnv&) const
       {
 	if (! DropPtype::match(move))
 	  return false;

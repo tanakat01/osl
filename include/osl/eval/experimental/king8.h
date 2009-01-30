@@ -183,7 +183,7 @@ namespace osl
 	static const CArray<int,2> eval(const NumEffectState &state,
 					const table_t& table);
 	template <osl::Player P>
-	static int index(const NumEffectState &state, Position king, int diff);
+	static int index(Position king, int diff);
 	template <osl::Player P>
 	static bool isBlocked(const NumEffectState &state,
 			      int diff);
@@ -229,7 +229,7 @@ namespace osl
 	evalWithUpdateBang(const NumEffectState &state, Move laste_move,
 			   EvalStagePair &last_values_and_out);
 	template <osl::Player P>
-	static int index(const NumEffectState &state, Position king, int diff);
+	static int index(Position king, int diff);
       private:
 	template <int Sign>
 	static void adjust(int index, int index_y, CArray<int,EvalStages> &out);
@@ -274,8 +274,7 @@ namespace osl
 	enum { DIM = 4 };
 	static void setUp(const Weights &weights);
 	static int eval(const osl::state::NumEffectState &state);
-	static int index(const NumEffectState &state, Position king,
-			 Position target);
+	static int index(Position king, Position target);
 	template <osl::Player Defense>
 	static int evalOne(const NumEffectState &state);
       private:

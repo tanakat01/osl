@@ -7,15 +7,6 @@ namespace osl
   namespace move_generator
   {
     inline
-    bool isPawnMaskSet(NumEffectState const& state,int x,BitXmask pawnMask,Int2Type<BLACK>){
-      return pawnMask.isSet(x);
-    }
-    inline
-    bool isPawnMaskSet(NumEffectState const& state,int x,BitXmask pawnMask,Int2Type<WHITE>){
-      return pawnMask.isSet(x);
-    }
-
-    inline
     bool isPawnMaskSet(NumEffectState const& state,int x,misc::EmptyType /*pawnMask*/,Int2Type<BLACK>){
       return state.isPawnMaskSet<BLACK>(x);
     }

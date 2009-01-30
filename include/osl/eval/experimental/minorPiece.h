@@ -536,7 +536,7 @@ namespace osl
 	enum { DIM = PTYPE_SIZE * 9 };
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &state, Move moved,
+	static int evalWithUpdate(const NumEffectState &, Move moved,
 				  int last_value);
       private:
 	static CArray<int, 144> table;
@@ -568,7 +568,7 @@ namespace osl
 	enum { DIM = PTYPE_SIZE * 5 };
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &state, Move moved,
+	static int evalWithUpdate(const NumEffectState &, Move moved,
 				  int last_value);
       private:
 	static CArray<int, 80> table;
@@ -606,48 +606,42 @@ namespace osl
       private:
 	static CArray<int, PTYPEO_SIZE> table;
 	static CArray<int, PTYPEO_SIZE*9> y_table;
-	static int index(const NumEffectState &state,
-			 const Piece pawn,
+	static int index(const Piece pawn,
 			 const Piece target)
 	{
-	  return index(state, pawn.owner(), target.ptypeO());
+	  return index(pawn.owner(), target.ptypeO());
 	}
-	static int index(const NumEffectState &state,
-			 const Player owner,
+	static int index(const Player owner,
 			 const PtypeO target)
 	{
 	  if (target == PTYPEO_EMPTY || owner == BLACK)
 	    return osl::ptypeOIndex(target);
 	  return osl::ptypeOIndex(NEW_PTYPEO(alt(getOwner(target)), getPtype(target)));
 	}
-	static int indexY(const NumEffectState &state,
-			  const Piece pawn,
+	static int indexY(const Piece pawn,
 			  const Piece target)
 	{
-	  return indexY(state, pawn.owner(), target.ptypeO(), pawn.position());
+	  return indexY(pawn.owner(), target.ptypeO(), pawn.position());
 	}
-	static int indexY(const NumEffectState &state,
-			  const Player owner,
+	static int indexY(const Player owner,
 			  const PtypeO target,
 			  const Position position)
 	{
 	  const int y = (owner == BLACK ? position.y() :
 			 10 - position.y());
-	  return index(state, owner, target) * 9 + y - 1;
+	  return index(owner, target) * 9 + y - 1;
 	}
-	static int value(const NumEffectState &state,
-			 const Piece pawn,
+	static int value(const Piece pawn,
 			 const Piece target)
 	{
-	  return value(state, pawn.owner(), target.ptypeO(), pawn.position());
+	  return value(pawn.owner(), target.ptypeO(), pawn.position());
 	}
-	static int value(const NumEffectState &state,
-			 const Player player,
+	static int value(const Player player,
 			 const PtypeO target,
 			 const Position position)
 	{
-	  return table[index(state, player, target)] +
-	    y_table[indexY(state, player, target, position)];
+	  return table[index(player, target)] +
+	    y_table[indexY(player, target, position)];
 	}
 	static int pawnBonusFrom(const NumEffectState &state,
 				 const Player player,

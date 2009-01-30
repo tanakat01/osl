@@ -28,7 +28,7 @@ SimplePieceStand::eval(const NumEffectState &state) const
 }
 
 int osl::eval::experimental::
-SimplePieceStand::evalWithUpdate(const NumEffectState &state,
+SimplePieceStand::evalWithUpdate(const NumEffectState &,
 				 Move moved, int last_value) const
 {
   if (moved.isPass())
