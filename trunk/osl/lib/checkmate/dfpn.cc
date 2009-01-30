@@ -24,6 +24,7 @@
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
 #include <iostream>
+#include <bitset>
 
 #define GRAND_PARENT_SIMULATION
 #define GRAND_PARENT_DELAY
@@ -41,6 +42,9 @@
 #define KAKINOKI_FALSE_BRANCH_SEARCH
 #define CHECKMATE_A3_GOLD
 #define CEHCKMATE_A3_SIMULLATION
+
+// 何番目に生成された指手が解決済みかを記録。生成順序は駒番号に依存するので注意。
+// #define MEMORIZE_SOLVED_IN_BITSET
 
 // #define DFPN_STAT
 
@@ -301,7 +305,9 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   void setCheckmateChildInDefense(size_t i) 
   {
     assert(children[i].proof_disproof.isCheckmateSuccess());
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     record.solved |= (1ull<<i);
+#endif
     record.min_pdp = std::min(record.min_pdp, children[i].proof_disproof.disproof());
     record.proof_pieces_candidate
       = record.proof_pieces_candidate.max(children[i].proofPieces());
@@ -309,7 +315,9 @@ struct osl::checkmate::Dfpn::Node : NodeBase
   void setNoCheckmateChildInAttack(size_t i) 
   {
     assert(children[i].proof_disproof.isCheckmateFail());
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     record.solved |= (1ull<<i);
+#endif
     record.min_pdp = std::min(record.min_pdp, children[i].proof_disproof.proof());
     record.proof_pieces_candidate
       = record.proof_pieces_candidate.max(children[i].disproofPieces());
@@ -353,15 +361,21 @@ struct osl::checkmate::Dfpn::Tree
     Node &node = this->node[depth];
     node.setNoCheckmateDefense(attack, best_i);
   }
-  void dump(int lines)
+  void dump(int lines, int depth=0)
   {
 #ifndef NDEBUG
+    if (depth == 0)
+      depth = this->depth;
     for (int i=0; i<=depth; ++i) {
       std::cerr << node[i].moved << "\n";
     }
     Node &node = this->node[depth];
     std::cerr << "time " << node.visit_time << " (" << timer << ") here " << lines << "\n" << state;
     std::cerr << " false-branch? " << (bool)node.record.false_branch << "\n";
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+    std::cerr << " solved " << std::bitset<32>(node.record.solved) << "\n";
+#endif
+    std::cerr << " last_to " << node.record.last_to << "\n";
     for (size_t i=0; i<node.moves.size(); ++i) {
       std::cerr << node.moves[i]
 		<< " " << node.children[i].proof_disproof
@@ -870,6 +884,9 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
     move_generator::AddEffect<P,true>::generate
       (state,state.getKingPiece(alt(P)).position(),safe_filter);
   }
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+  std::sort(moves.begin(), moves.end());
+#endif
 }
 
 // P は攻撃側
@@ -959,8 +976,10 @@ Dfpn::attack()
     const King8Info info_modified 
       = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), tree->state.king8Info(alt(P)));
     for (size_t i=0; i<node.moves.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
 	continue;
+#endif
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
       node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(P, node.moves[i]));
       if (node.children[i].proof_disproof == ProofDisproof(1,1)) {
@@ -978,7 +997,9 @@ Dfpn::attack()
       if (node.children[i].proof_disproof == ProofDisproof::NoEscape()
 	  && node.moves[i].isDrop() && node.moves[i].ptype() == PAWN) {
 	node.children[i].proof_disproof = ProofDisproof::PawnCheckmate();
+#ifdef MEMORIZE_SOLVED_IN_BITSET
 	record.solved |= (1ull << i);
+#endif
 	record.min_pdp = std::min(record.min_pdp, (unsigned int)ProofDisproof::PAWN_CHECK_MATE_PROOF);
       }
       else if (node.children[i].proof_disproof.isCheckmateFail())
@@ -1008,8 +1029,10 @@ Dfpn::attack()
     size_t max_drop_disproof_rook = 0, max_drop_disproof_bishop = 0, max_drop_disproof_lance = 0;
     int max_children_depth = 0, upward_count = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
 	continue;
+#endif
       size_t proof = node.children[i].proof();
       size_t disproof = node.children[i].disproof();
       if (node.children_path[i]) {	
@@ -1088,7 +1111,9 @@ Dfpn::attack()
       table->store(node.hash_key, record);
       return;
     }
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
+#endif
     record.best_move = node.moves[next_i];
     tree->newVisit(P, node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
@@ -1134,12 +1159,19 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 {
   assert(moves.empty());
 #ifdef GRAND_PARENT_DELAY
-  if (last_to != Position() && state.hasEffectBy(alt(P), last_to)) 
+  const bool delay_node = last_to != Position() 
+      && state.hasEffectBy(alt(P), last_to)
+      && (state.hasEffectNotBy(alt(P), state.getKingPiece(alt(P)), last_to)
+	  || ! state.hasEffectBy(P, last_to));
+  if (delay_node)
   {
     MoveVector all;
     move_action::Store store(all);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+    std::sort(all.begin(), all.end());
+#endif
     for (size_t i=0; i<all.size(); ++i) {
       if (all[i].to() == last_to) {
 	moves.push_back(all[i]);
@@ -1152,6 +1184,9 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_action::Store store(moves);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+    std::sort(moves.begin(), moves.end());
+#endif
   }
 
   if (need_full_width) {
@@ -1159,13 +1194,15 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_action::Store store(others);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
       generateKingEscape(state, store);
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+    std::sort(others.begin(), others.end());
+#endif
     const int org_size = moves.size();
     for (size_t i=0; i<others.size(); ++i) {
-      if (std::find(moves.begin(), moves.begin()+org_size, others[i]) == moves.end())
+      if (std::find(moves.begin(), moves.begin()+org_size, others[i]) == moves.begin()+org_size)
 	moves.push_back(others[i]);
     }
   }
-
   // TODO: 受け方の打歩詰め王手
 }
 
@@ -1239,8 +1276,10 @@ Dfpn::defense()
   {
     node.allocate(node.moves.size());
     for (size_t i=0;i <node.moves.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
 	continue;
+#endif
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
       node.children[i] = table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i]));
       if (node.children[i].proof_disproof.isCheckmateSuccess()) {
@@ -1299,8 +1338,12 @@ Dfpn::defense()
 	const Node& gparent = tree->node[tree->depth-2];
 	size_t gi=std::find(gparent.moves.begin(), gparent.moves.end(), node.moves[i]) - gparent.moves.begin();
 	if (gi < gparent.moves.size() 
-	    && ((gparent.record.solved & (1ull<<gi)) 
-		|| gparent.children[gi].proof_disproof.isCheckmateSuccess())) {
+	    && (
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+	      (gparent.record.solved & (1ull<<gi))
+	      || 
+#endif
+	      gparent.children[gi].proof_disproof.isCheckmateSuccess())) {
 	  grandParentSimulation<P>(i, gparent, gi);
 	  if (node.children[i].proof_disproof.isCheckmateSuccess())
 	    node.setCheckmateChildInDefense(i);
@@ -1311,8 +1354,12 @@ Dfpn::defense()
     if (record.need_full_width==1) {
       record.need_full_width++;
       for (size_t i=0;i <node.moves.size(); ++i) {
-	if (((record.solved & (1ull<<i))
-	     || (i >= 64 && node.children[i].proof_disproof.isCheckmateSuccess()))
+	if ((
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+	      (record.solved & (1ull<<i))
+	      || 
+#endif
+	     (i >= 64 && node.children[i].proof_disproof.isCheckmateSuccess()))
 	    && node.moves[i].isDrop()) {
 	  blockingSimulation<P>(i, ProofOracle(node.hash_key.newHashWithMove(node.moves[i]), 
 					       node.nextWhiteStand(alt(P), node.moves[i])));
@@ -1336,8 +1383,10 @@ Dfpn::defense()
     bool false_branch_candidate = !record.false_branch;
 #endif
     for (size_t i=0; i<node.children.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
 	continue;
+#endif
       size_t disproof = node.children[i].disproof();
       size_t proof = node.children[i].proof();
       if (node.children_path[i]) {
@@ -1388,8 +1437,12 @@ Dfpn::defense()
       record.false_branch = true;
       HashKey goal;
       for (size_t i=0; i<node.children.size(); ++i) {
-	if ((record.solved & (1ull << i))
-	    || node.children[i].proof_disproof.isFinal())
+	if (
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+	  (record.solved & (1ull << i))
+	  || 
+#endif
+	  node.children[i].proof_disproof.isFinal())
 	  continue;
 	HashKey key = node.hashes[i];
 	key = key.newHashWithMove(node.children[i].best_move);
@@ -1438,7 +1491,9 @@ Dfpn::defense()
       }
       return;
     }
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
+#endif
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
     next.threshold = ProofDisproof(node.threshold.proof()
@@ -1650,8 +1705,10 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   {
     node.allocate(node.moves.size());
     for (size_t i=0;i <node.moves.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))
 	continue;
+#endif
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
       node.children[i] = UseTable ? table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i])) : DfpnRecord();
 #ifdef CHECKMATE_D2
@@ -1694,8 +1751,10 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   unsigned int sum_proof=0, min_disproof=record.min_pdp;
   int num_proof = 0;
   for (size_t next_i=0; next_i<node.children.size(); ++next_i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     if (record.solved & (1ull << next_i))
       continue;
+#endif
     if (node.children[next_i].proof_disproof.isCheckmateSuccess()) {
       min_disproof = std::min(min_disproof, node.children[next_i].disproof());
       continue;
@@ -1709,7 +1768,9 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     }
     assert(! node.isLoop(next_i));
     Node& next = tree->node[tree->depth+1];
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
+#endif
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
 
     CallProofOracleAttack<P,UseTable> helper(this, key.newOracle(alt(P), node.moves[next_i]));
@@ -1756,15 +1817,19 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
   const Move oracle_move = node.moves[oracle_i];
   const Position to = oracle_move.to();
   for (size_t i=0; i<node.moves.size(); ++i) {
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     if (node.record.solved & (1ull << i))
       continue;
+#endif
     if (node.isLoop(i))
       break;
     if (node.children[i].proof_disproof.isFinal() || node.moves[i].to() != to)
       continue;
     if (! oracle.traceable(alt(P), node.moves[i]))
       continue;
+#ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (node.record.solved & (1ull << i)));
+#endif
     tree->newVisit(alt(P), node.moves[i], node.hashes[i]);
     CallProofOracleAttack<P,true> helper(this, oracle);
 

@@ -222,7 +222,7 @@ void DualDfpnTest::testInfty()
   checker.setVerbose(!isShortTest);
   Move checkmate_move = Move::INVALID();
   const bool win = checker.isWinningState<WHITE>
-    (400, hState, hState.getHash(), path, checkmate_move);
+    (600, hState, hState.getHash(), path, checkmate_move);
   CPPUNIT_ASSERT(win);
 }
 
