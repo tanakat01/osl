@@ -558,7 +558,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 	white_attack_effect, white_attack_piece,
 	black_defense_effect, black_defense_piece);
   }
-  progress.update(new_state, last_move, effect25);
+  progress.update(new_state, last_move);
 
   pin_mask[WHITE] = new_state.pin(WHITE);
   pin_mask[BLACK] = new_state.pin(BLACK);

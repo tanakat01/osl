@@ -290,12 +290,11 @@ void osl::progress::experimental::TestProgress::update(
   Move last_move)
 {
   if (last_move.isPass())
-      return;
+    return;
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   const BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   const bool king_move = last_move.ptype() == KING;
   const Ptype captured = last_move.capturePtype();
-
 
   if ((king_move && new_state.getTurn() == BLACK) ||
       mb.anyInRange(Board_Mask_Table5x5.mask(kw)) ||
@@ -316,47 +315,6 @@ void osl::progress::experimental::TestProgress::update(
       mb.anyInRange(Board_Mask_Table5x5.mask(kb)))
   {
     updateAttack5x5PiecesAndState<BLACK>(new_state);
-    attack5x5_progresses[PlayerTraits<BLACK>::index] =
-      attack5x5Value<BLACK>(new_state);
-  }
-  else if (new_state.getTurn() == BLACK &&
-	   (last_move.isDrop() || captured != PTYPE_EMPTY))
-  {
-    attack5x5_progresses[PlayerTraits<BLACK>::index] =
-      attack5x5Value<BLACK>(new_state);
-  }
-  updateMain(new_state, last_move);
-}
-
-void osl::progress::experimental::TestProgress::update(
-  const NumEffectState &new_state,
-  Move last_move,
-  const CArray<PieceMask,2>& effect25)
-{
-  if (last_move.isPass())
-    return;
-  const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
-  const BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
-  const bool king_move = last_move.ptype() == KING;
-  const Ptype captured = last_move.capturePtype();
-
-  if ((king_move && new_state.getTurn() == BLACK) ||
-      mb.anyInRange(Board_Mask_Table5x5.mask(kw)))
-  {
-    updateAttack5x5Pieces<WHITE>(effect25[WHITE], new_state);
-    attack5x5_progresses[PlayerTraits<WHITE>::index] =
-      attack5x5Value<WHITE>(new_state);
-  }
-  else if (new_state.getTurn() == WHITE &&
-	   (last_move.isDrop() || captured != PTYPE_EMPTY))
-  {
-    attack5x5_progresses[PlayerTraits<WHITE>::index] =
-      attack5x5Value<WHITE>(new_state);
-  }
-  if ((king_move && new_state.getTurn() == WHITE) ||
-      mw.anyInRange(Board_Mask_Table5x5.mask(kb)))
-  {
-    updateAttack5x5Pieces<BLACK>(effect25[BLACK], new_state);
     attack5x5_progresses[PlayerTraits<BLACK>::index] =
       attack5x5Value<BLACK>(new_state);
   }
