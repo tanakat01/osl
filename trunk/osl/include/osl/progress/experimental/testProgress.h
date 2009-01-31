@@ -101,7 +101,6 @@ namespace osl
 	}
 	static int maxProgress() { return max_progress / 4; }
 	void update(const NumEffectState &new_state, Move last_move);
-	void update(const NumEffectState &new_state, Move last_move, const CArray<PieceMask,2>& effect25);
       private:
 	void updateMain(const NumEffectState &new_state, Move last_move);
       public:
