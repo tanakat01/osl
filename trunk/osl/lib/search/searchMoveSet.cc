@@ -51,12 +51,6 @@ SearchMoveSet::dump(std::ostream& os) const
     os << 'M' << i << "\t" << record::csa::show(p->getMove());
     os << " " << p->getLogProb();
     
-#ifndef NDEBUG
-    os << "\t" << p->record;
-#  if 0
-    os << " " << &*p;
-#  endif
-#endif
     if (p->record)
     {
       os << "\t";
