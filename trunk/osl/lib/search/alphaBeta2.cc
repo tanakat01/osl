@@ -451,6 +451,11 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
   } else if (record->threatmate().mayHaveCheckmate(alt(P))) {
     checkmate_limit = countCheckAfterThreatmate(alt(P),2)*320 + 100;
   }
+  if (curDepth() == 1 && hasLastRecord(1)) {
+    const SimpleHashRecord *parent = lastRecord(1); // root
+    if (parent->is_king_in_check || parent->threatmate().maybeThreatmate(alt(P)))
+      checkmate_limit = std::max(checkmate_limit, (int)parent->nodeCount()/2+parent->checkmateNodes());
+  }
   if (true /*record_memorize*/)
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
 
@@ -1694,7 +1699,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (my_king_in_check)
     {
       // 相手から王手がかかっている
-      this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
+      this->recorder.gotoCheckmateSearch(this->state(), checkmate_node/8);
       const bool lose = this->template isLosingState<P>(checkmate_node/8);
       this->recorder.backFromCheckmateSearch();
       if (lose)
