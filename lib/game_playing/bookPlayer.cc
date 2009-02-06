@@ -52,7 +52,7 @@ BookPlayer::bookAvailable() const
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
-BookPlayer::selectBestMove(const GameState& state, int seconds, int byoyomi)
+BookPlayer::selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 {
   if (bookAvailable())
   {
@@ -63,7 +63,7 @@ BookPlayer::selectBestMove(const GameState& state, int seconds, int byoyomi)
       return MoveWithComment(best_move);
     }
   }
-  return searcher->selectBestMove(state, seconds, byoyomi);
+  return searcher->selectBestMove(state, limit, elapsed, byoyomi);
 }
 
 void osl::game_playing::

@@ -30,7 +30,7 @@ namespace osl
 
       void pushMove(Move m);
       void popMove();
-      const MoveWithComment selectBestMove(const GameState&, int seconds,
+      const MoveWithComment selectBestMove(const GameState&, int seconds, int elapsed,
 					int byoyomi);
 
       void allowSpeculativeSearch(bool value);

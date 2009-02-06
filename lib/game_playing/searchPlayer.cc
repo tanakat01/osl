@@ -271,53 +271,67 @@ SearchPlayer::popMove()
 }
 
 int osl::game_playing::
-SearchPlayer::secondsForThisMove(const GameState& state, int total_seconds_left,
+SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int elapsed,
 				 int byoyomi)
 {
   if (byoyomi < 0)
     return -1; // 無限
 
-  if (total_seconds_left < byoyomi)
+  if (time_limit - elapsed < byoyomi)
     return byoyomi;
-
+  const int time_limit_org = time_limit;
+  const int moves = state.moveHistory().size();
   if (byoyomi == 0)
   {
     // 330手指せるようにする
     // http://www32.ocn.ne.jp/~yss/csa14rep.html
     // 90秒から1秒将棋に入るので240で良い (330-90)
-    total_seconds_left -= (240 - static_cast<int>(state.moveHistory().size()));
+    time_limit -= std::max(0, (240 - moves));
   }
+  const int time_left = time_limit - elapsed;
+  if (time_left <= 1)
+    return 1;
   const int seconds_for_this_move 
-    = ((total_seconds_left <= 1) 
-       ? 1
-       : search::TimeControl::secondsForThisMove(total_seconds_left));
+    = search::TimeControl::secondsForThisMove(time_left);
+  std::cerr << "  time control standard " << seconds_for_this_move << " for " << time_left << "\n";
 
   // Think more if book leads us to near endgame
   const progress::Effect5x3 progress(state.state());
-  if (total_seconds_left >= 600)
+  if (time_left >= 600*time_limit_org/1500)
   {
     if ((progress.progress16().value() >= 15)
 	&& ((progress.progress16(BLACK).value() >= 13)
-	    || (progress.progress16(WHITE).value() >= 13)))
+	    || (progress.progress16(WHITE).value() >= 13))) {
+      std::cerr << "  time control endgame ext\n";
       return seconds_for_this_move*2;
+    }
   }
-  // do not think too much in opening
-  if (progress.progress16().value() == 0 && byoyomi == 0)
-    return std::min(25, seconds_for_this_move);
+  if (byoyomi == 0) 
+  {
+    // do not think too much in opening
+    if (progress.progress16().value() == 0) {
+      std::cerr << "  time control progress0 limit " << 25*time_limit_org/1500 << "\n";
+      return std::min(std::max(1, 25*time_limit_org/1500), seconds_for_this_move);
+    }
+    if (progress.progress16().value() <= 3 && moves <= 40) {
+      std::cerr << "  time control progress4 limit " << 38*time_limit_org/1500 << "\n";
+      return std::min(std::max(1, 38*time_limit_org/1500), seconds_for_this_move);
+    }
+  }
   // others
   return std::max(byoyomi, seconds_for_this_move);
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
-SearchPlayer::selectBestMove(const GameState& state, int total_seconds_left,
+SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
 			     int byoyomi)
 {
   if (EnterKing::canDeclareWin(state.state()))
     return MoveWithComment(Move::DeclareWin());
   const int seconds_for_this_move
-    = secondsForThisMove(state, total_seconds_left, byoyomi);
+    = secondsForThisMove(state, limit, elapsed, byoyomi);
   if (byoyomi > 0 
-      && total_seconds_left < byoyomi 
+      && (limit - elapsed) < byoyomi 
       && config.next_iteration_coefficient > 1.0)
     setNextIterationCoefficient(1.0);
   return searchWithSecondsForThisMove(state, seconds_for_this_move);

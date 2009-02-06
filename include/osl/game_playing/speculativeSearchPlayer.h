@@ -36,8 +36,8 @@ namespace osl
       /** ThreadForEachMove のみに有効 */
       void setMaxThreads(int new_max_threads);
 
-      const MoveWithComment selectBestMove(const GameState&, int total_left, int byoyomi);
-      int standardSearchSeconds(const GameState&, int total_left, int byoyomi) const;
+      const MoveWithComment selectBestMove(const GameState&, int limit, int elapsed, int byoyomi);
+      int standardSearchSeconds(const GameState&, int limit, int elapsed, int byoyomi) const;
     private:
       void selectBestMoveCleanUp(const GameState& state);
     };
