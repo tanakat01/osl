@@ -23,6 +23,8 @@ namespace osl
       void pushMove(Player, int seconds);
       void popMove();
       int timeLeft(Player) const;
+      int timeElapsed(Player) const;
+      int timeLimit(Player) const;
     };
   } // namespace game_playing
 } // namespace osl

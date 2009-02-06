@@ -82,21 +82,23 @@ stopSearchNow()
 }
 
 int osl::game_playing::SpeculativeSearchPlayer::
-standardSearchSeconds(const GameState& state, int total_left, int byoyomi) const
+standardSearchSeconds(const GameState& state, int limit, int elapsed, int byoyomi) const
 {
   return 
-    std::max(1, main_player->secondsForThisMove(state, total_left, byoyomi)-1);
+    std::max(1, main_player->secondsForThisMove(state, limit, elapsed, byoyomi)-1);
 }
 
 const osl::game_playing::MoveWithComment
 osl::game_playing::SpeculativeSearchPlayer::
-selectBestMove(const GameState& state, int total_left, int byoyomi)
+selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 {
+  if (elapsed > limit)
+    elapsed = limit;
   const time_t start_time = time(0);
   MoveWithComment result = MoveWithComment(Move::INVALID());
   const Move last_move = state.moveHistory().lastMove();
 
-  const int wait_for = standardSearchSeconds(state, total_left, byoyomi);
+  const int wait_for = standardSearchSeconds(state, limit, elapsed, byoyomi);
   
   if (last_move.isNormal())
     result = speculative->waitResult(last_move, wait_for, *main_player,
@@ -115,12 +117,10 @@ selectBestMove(const GameState& state, int total_left, int byoyomi)
   std::cerr << "search again " << ctime_r(&now, ctime_buf);
 
   const int consumed = (now - start_time);
-  if (total_left)
-    total_left = std::max(1, total_left - consumed);
-  if (byoyomi)
-    byoyomi = std::max(1, byoyomi - consumed);
+  if (byoyomi && (limit <= elapsed+consumed))
+    byoyomi = std::max(1, byoyomi - (elapsed+consumed-limit));
 
-  result = main_player->selectBestMove(state, total_left, byoyomi);
+  result = main_player->selectBestMove(state, limit, std::min(limit-1, elapsed+consumed), byoyomi);
   selectBestMoveCleanUp(state);
   return result;
 }

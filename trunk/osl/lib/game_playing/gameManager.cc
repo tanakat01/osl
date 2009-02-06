@@ -82,10 +82,9 @@ const osl::game_playing::MoveWithComment osl::game_playing::
 GameManager::computeMove(int& consumed)
 {
   const Player turn = state->state().getTurn();
-  const int time_left = time_keeper.timeLeft(turn);
   CsaStopwatch timer;
   const MoveWithComment best_move
-    = player(turn)->selectBestMove(*state, time_left, byoyomi);
+    = player(turn)->selectBestMove(*state, time_keeper.timeLimit(turn), time_keeper.timeElapsed(turn), byoyomi);
   consumed = timer.read();
   return best_move;
 }

@@ -101,7 +101,7 @@ namespace osl
       /**
        * searchWithSecondsForThisMove を呼び出す
        */
-      const MoveWithComment selectBestMove(const GameState&, int, int);
+      const MoveWithComment selectBestMove(const GameState&, int, int, int);
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
@@ -126,7 +126,7 @@ namespace osl
       const Config& getConfig() const { return config; }
 
       static int secondsForThisMove(const GameState& state,
-				    int total_seconds_left, int byoyomi);
+				    int limit, int elapsed, int byoyomi);
 
       const HistoryTable& historyTable() const { return history_table; }
       void setStopSchedule(const misc::RealTime& new_timer);

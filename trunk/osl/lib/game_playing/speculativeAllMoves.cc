@@ -103,7 +103,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
       {
 	StatusLock lk(&status, &mutex, PREDICTION2);
 	player.setRootIgnoreMoves(&tried_moves);
-	result = player.selectBestMove(state, 1, 0);
+	result = player.selectBestMove(state, 0, 0, 1);
 	player.setRootIgnoreMoves(0);
       }
 #ifndef NDEBUG
@@ -216,7 +216,7 @@ SearchAllMoves::testMove(Move predicted_move)
     StatusLock lk(&status, &mutex, SEARCH2);
     result = (seconds > 0)
       ? player->searchWithSecondsForThisMove(*state, seconds)
-      : player->selectBestMove(*state, -1, -1); // infty
+      : player->selectBestMove(*state, 0, 0, 120); // infty
     if (! stop_flag)
       std::cerr << record::csa::show(result.move) << "\n";
   }
