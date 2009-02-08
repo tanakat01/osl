@@ -549,6 +549,32 @@ int osl::eval::experimental::King25Effect::eval(
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::King25Effect2::ONE_DIM>, osl::EvalStages>
+osl::eval::experimental::King25Effect2::table;
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::King25EffectY2::ONE_DIM>, osl::EvalStages>
+osl::eval::experimental::King25EffectY2::table;
+
+void osl::eval::experimental::King25Effect2::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::King25EffectY2::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+
 
 osl::misc::CArray<int, osl::eval::experimental::King25EffectBoth::DIM/2>
 osl::eval::experimental::King25EffectBoth::attack_table;

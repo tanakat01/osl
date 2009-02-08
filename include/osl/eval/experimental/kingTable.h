@@ -325,6 +325,75 @@ namespace osl
 	}
       };
 
+      class King25Effect2
+      {
+      public:
+	enum { ONE_DIM = 17 * 13 * 64, DIM = ONE_DIM * EvalStages };
+      private:
+	static int index(int effect, int piece_count,
+			 int stand_count)
+	{
+	  return (effect + 64 * piece_count) * 13 + stand_count;
+	}
+	static CArray<CArray<int, ONE_DIM>, 3> table;
+      public:
+	static void setUp(const Weights &weights);
+	static CArray<int, EvalStages> eval(
+	  const NumEffectState &state,
+	  int black_attack_effect, int black_attack_piece,
+	  int white_attack_effect, int white_attack_piece,
+	  int black_stand_count, int white_stand_count)
+	{
+	  const int black_index = index(black_attack_effect,
+					black_attack_piece,
+					black_stand_count);
+	  const int white_index = index(white_attack_effect,
+					white_attack_piece,
+					white_stand_count);
+	  CArray<int, EvalStages> result =
+	    {{
+		table[0][black_index] - table[0][white_index],
+		table[1][black_index] - table[1][white_index],
+		table[2][black_index] - table[2][white_index],
+	      }};
+	  return result;
+	}
+      };
+      class King25EffectY2
+      {
+      public:
+	enum { ONE_DIM = 17 * 13 * 64 * 9, DIM = ONE_DIM * EvalStages };
+      private:
+	static int index(int king_y, int effect, int piece_count,
+			 int stand_count)
+	{
+	  return ((effect + 64 * piece_count) * 13 + stand_count) * 9 +
+	    (king_y - 1);
+	}
+	static CArray<CArray<int, ONE_DIM>, EvalStages> table;
+      public:
+	static void setUp(const Weights &weights);
+	static CArray<int, EvalStages> eval(
+	  const NumEffectState &state,
+	  int black_attack_effect, int black_attack_piece,
+	  int white_attack_effect, int white_attack_piece,
+	  int black_stand_count, int white_stand_count)
+	{
+	  const int black_index = index(10 - state.getKingPosition<WHITE>().y(),
+					black_attack_effect, black_attack_piece,
+					black_stand_count);
+	  const int white_index = index(state.getKingPosition<BLACK>().y(),
+					white_attack_effect, white_attack_piece,
+					white_stand_count);
+	  CArray<int, EvalStages> result =
+	    {{
+		table[0][black_index] - table[0][white_index],
+		table[1][black_index] - table[1][white_index],
+		table[2][black_index] - table[2][white_index],
+	      }};
+	  return result;
+	}
+      };
       struct King25EmptyPositionNoEffect
       {
 	enum { DIM = 3 * 5 };
