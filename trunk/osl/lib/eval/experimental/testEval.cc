@@ -191,6 +191,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnDropPawnStand>(is);
   read_count += setUpOne<PawnDropPawnStandX>(is);
   read_count += setUpOne<PawnDropPawnStandY>(is);
+  read_count += setUpOne<King25Effect2>(is);
+  read_count += setUpOne<King25EffectY2>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -377,6 +379,37 @@ TestEval::TestEval(const NumEffectState &state)
 			      white_attack_effect, white_attack_piece);
 
   {
+    int black_attack_effect2 = std::min(black_attack_effect, 63);
+    int white_attack_effect2 = std::min(white_attack_effect, 63);
+    int black_stand_count = state.countPiecesOnStand<ROOK>(BLACK) +
+      state.countPiecesOnStand<BISHOP>(BLACK) +
+      state.countPiecesOnStand<GOLD>(BLACK) +
+      state.countPiecesOnStand<SILVER>(BLACK);
+    int white_stand_count = state.countPiecesOnStand<ROOK>(WHITE) +
+      state.countPiecesOnStand<BISHOP>(WHITE) +
+      state.countPiecesOnStand<GOLD>(WHITE) +
+      state.countPiecesOnStand<SILVER>(WHITE);
+    CArray<int, EvalStages> result = King25Effect2::eval(state,
+							black_attack_effect2,
+							black_attack_piece,
+							white_attack_effect2,
+							white_attack_piece,
+							black_stand_count,
+							white_stand_count);
+    CArray<int, EvalStages> result_y = King25EffectY2::eval(state,
+							    black_attack_effect2,
+							    black_attack_piece,
+							    white_attack_effect2,
+							    white_attack_piece,
+							    black_stand_count,
+							    white_stand_count);
+    for (int i = 0; i < EvalStages; ++i)
+    {
+      recalculated_stage_value[i] = result[i] + result_y[i];
+    }
+  }
+
+  {
     CArray<int, 2> tmp = KingXBlockedOpening::eval(state);
     kingx_blocked[BLACK][0] = tmp[BLACK];
     kingx_blocked[WHITE][0] = tmp[WHITE];
@@ -403,7 +436,7 @@ TestEval::TestEval(const NumEffectState &state)
   const CArray<int,EvalStages> silver_retreat = SilverRetreatBoth::eval(state);
   const CArray<int,EvalStages> gold_retreat = GoldRetreatBoth::eval(state);
   for (int i=0; i<EvalStages; ++i)
-    recalculated_stage_value[i] = silver_retreat[i]+gold_retreat[i];
+    recalculated_stage_value[i] += silver_retreat[i]+gold_retreat[i];
   if (needOpening())
     recalculateOpening(state, black_pawn_count, black_major_count);
   recalculateMidgame(state, black_pawn_count, black_major_count);
@@ -628,6 +661,36 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   if (needEndgame())
     recalculateEndgame(new_state, black_pawn_count, black_major_count);
 
+  {
+    int black_attack_effect2 = std::min(black_attack_effect, 63);
+    int white_attack_effect2 = std::min(white_attack_effect, 63);
+    int black_stand_count = new_state.countPiecesOnStand<ROOK>(BLACK) +
+      new_state.countPiecesOnStand<BISHOP>(BLACK) +
+      new_state.countPiecesOnStand<GOLD>(BLACK) +
+      new_state.countPiecesOnStand<SILVER>(BLACK);
+    int white_stand_count = new_state.countPiecesOnStand<ROOK>(WHITE) +
+      new_state.countPiecesOnStand<BISHOP>(WHITE) +
+      new_state.countPiecesOnStand<GOLD>(WHITE) +
+      new_state.countPiecesOnStand<SILVER>(WHITE);
+    CArray<int, EvalStages> result = King25Effect2::eval(new_state,
+							 black_attack_effect2,
+							 black_attack_piece,
+							 white_attack_effect2,
+							 white_attack_piece,
+							 black_stand_count,
+							 white_stand_count);
+    CArray<int, EvalStages> result_y = King25EffectY2::eval(new_state,
+							    black_attack_effect2,
+							    black_attack_piece,
+							    white_attack_effect2,
+							    white_attack_piece,
+							    black_stand_count,
+							    white_stand_count);
+    for (int i = 0; i < EvalStages; ++i)
+    {
+      recalculated_stage_value[i] += result[i] + result_y[i];
+    }
+  }
   {
     // optimization memo: 
     //  king_table_opening_value =
