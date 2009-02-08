@@ -23,6 +23,8 @@
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
+#include <boost/tuple/tuple.hpp>
+#include <boost/tuple/tuple_comparison.hpp>
 #include <iostream>
 #include <bitset>
 
@@ -44,13 +46,18 @@
 #define CEHCKMATE_A3_SIMULLATION
 
 // 何番目に生成された指手が解決済みかを記録。生成順序は駒番号に依存するので注意。
-// #define MEMORIZE_SOLVED_IN_BITSET
+#define MEMORIZE_SOLVED_IN_BITSET
 
 // #define DFPN_STAT
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 static const unsigned int min_record_node_count = 1;
+
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+static const unsigned int InitialDominanceProofMax = 25;
+#else
 static const unsigned int InitialDominanceProofMax = 20;
+#endif
 static const unsigned int InitialDominanceDisproofMax = 110;
 
 #ifndef NDEBUG
@@ -858,6 +865,58 @@ Dfpn::hasEscapeMove(NumEffectState& state,
   return root.record.proof_disproof;
 }
 
+namespace osl
+{
+  namespace 
+  {
+    typedef boost::tuple<int,int,int,int> tuple_t;
+    struct move_compare
+    {
+      const NumEffectState *state;
+      Player P;
+      move_compare(const NumEffectState& s) : state(&s), P(state->getTurn())
+      {
+      }
+      tuple_t convert(Move m) const
+      {
+	const int a = state->countEffect(P, m.to()) + m.isDrop();
+	const int d = state->countEffect(alt(P), m.to());
+	return boost::make_tuple(a > d, m.isPromote(), m.to().index(), m.from().index());
+      }
+      bool operator()(Move l, Move r) const
+      {
+	return convert(l) > convert(r);
+      }
+    };
+  }
+}
+
+void osl::checkmate::
+Dfpn::sortAlternative(const NumEffectState& state, MoveVector& moves)
+{
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+  std::sort(moves.begin(), moves.end(), move_compare(state));
+#endif
+}
+
+void osl::checkmate::
+Dfpn::sort(const NumEffectState& state, MoveVector& moves)
+{
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+  // std::sort(moves.begin(), moves.end());
+  int last_sorted = 0, cur = 0; 
+  Ptype last_ptype = PTYPE_EMPTY;
+  for (;(size_t)cur < moves.size(); ++cur) {
+    if (moves[cur].isDrop() || moves[cur].oldPtype() == last_ptype)
+      continue;
+    std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare(state));
+    last_sorted = cur;
+    last_ptype = moves[cur].oldPtype();
+  }
+  std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare(state));
+#endif
+}
+
 template <osl::Player P> 
 void osl::checkmate::
 Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
@@ -884,9 +943,7 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
     move_generator::AddEffect<P,true>::generate
       (state,state.getKingPiece(alt(P)).position(),safe_filter);
   }
-#ifdef MEMORIZE_SOLVED_IN_BITSET
-  std::sort(moves.begin(), moves.end());
-#endif
+  sort(state, moves);
 }
 
 // P は攻撃側
@@ -1169,14 +1226,14 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_action::Store store(all);
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
-#ifdef MEMORIZE_SOLVED_IN_BITSET
-    std::sort(all.begin(), all.end());
-#endif
     for (size_t i=0; i<all.size(); ++i) {
       if (all[i].to() == last_to) {
 	moves.push_back(all[i]);
       }
     }
+#ifdef MEMORIZE_SOLVED_IN_BITSET
+    sort(state, moves);
+#endif
   }
   else 
 #endif
@@ -1185,7 +1242,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    std::sort(moves.begin(), moves.end());
+    sort(state, moves);
 #endif
   }
 
@@ -1195,7 +1252,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
       generateKingEscape(state, store);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    std::sort(others.begin(), others.end());
+    sort(state, others);
 #endif
     const int org_size = moves.size();
     for (size_t i=0; i<others.size(); ++i) {
