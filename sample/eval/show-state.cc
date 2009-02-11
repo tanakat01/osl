@@ -102,7 +102,7 @@ void show(const char *filename, const std::string& eval_type)
 {
   CsaFile file(filename);
   const vector<osl::Move> moves = file.getRecord().getMoves();
-  PawnMaskState state(file.getInitialState());
+  NumEffectState state(file.getInitialState());
   for (unsigned int i=0; i<moves.size(); i++)
   {
     if (show_all_states)

@@ -19,6 +19,7 @@
  * - 
  */
 #include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/state/hashEffectState.h"
@@ -99,8 +100,8 @@ int main(int argc, char **argv)
   }
 }
 
-typedef DualCheckmateSearcher<> checkmate_t;
-typedef QuiescenceSearch<eval::ProgressEval> qsearch_t;
+typedef SearchState2Core::checkmate_t checkmate_t;
+typedef QuiescenceSearch2<eval::ProgressEval> qsearch_t;
 typedef qsearch_t::eval_t eval_t;
 
 class Searcher
@@ -108,9 +109,9 @@ class Searcher
 protected:
   stat::Average width, nodes, diff, accuracy;
   qsearch_t **searcher;
-  const eval_t& eval;
+  eval_t& eval;
 public:
-  Searcher(qsearch_t **q, const eval_t& e) : searcher(q), eval(e)
+  Searcher(qsearch_t **q, eval_t& e) : searcher(q), eval(e)
   {
   }
   virtual ~Searcher()
@@ -153,7 +154,7 @@ public:
 class NormalSearcher : public Searcher
 {
 public:
-  NormalSearcher(qsearch_t **q, const eval_t& e) : Searcher(q,e)
+  NormalSearcher(qsearch_t **q, eval_t& e) : Searcher(q,e)
   {
   }
   /**
@@ -176,7 +177,7 @@ public:
 class FullWidth : public NormalSearcher
 {
 public:
-  FullWidth(qsearch_t **q, const eval_t& e) : NormalSearcher(q, e)
+  FullWidth(qsearch_t **q, eval_t& e) : NormalSearcher(q, e)
   {
   }
   const std::string name() const { return "full width"; }
@@ -196,7 +197,7 @@ class FixedRange : public NormalSearcher
 protected:
   int divider;
 public:
-  FixedRange(qsearch_t **q, const eval_t& e, int d) : NormalSearcher(q,e), divider(d)
+  FixedRange(qsearch_t **q, eval_t& e, int d) : NormalSearcher(q,e), divider(d)
   {
   }
   virtual int center(int real_value) const=0;
@@ -228,7 +229,7 @@ class FixedCenter : public FixedRange
 protected:
   const int center_value;
 public:
-  FixedCenter(qsearch_t **q, const eval_t& e, int d, int c)
+  FixedCenter(qsearch_t **q, eval_t& e, int d, int c)
     : FixedRange(q, e, d), center_value(c)
   {
   }
@@ -244,7 +245,7 @@ public:
 class AccurateCenter : public FixedRange
 {
 public:
-  AccurateCenter(qsearch_t **q, const eval_t& e, int d)
+  AccurateCenter(qsearch_t **q, eval_t& e, int d)
     : FixedRange(q, e, d)
   {
   }
@@ -257,7 +258,7 @@ public:
 class RootCenter : public FixedRange
 {
 public:
-  RootCenter(qsearch_t **q, const eval_t& e, int d)
+  RootCenter(qsearch_t **q, eval_t& e, int d)
     : FixedRange(q, e, d)
   {
   }
@@ -274,7 +275,7 @@ class ExtendToCenter : public FixedCenter
 {
   const int extend_multiplier;
 public:
-  ExtendToCenter(qsearch_t **q, const eval_t& e, int range_d, int c,
+  ExtendToCenter(qsearch_t **q, eval_t& e, int range_d, int c,
 		   int extend_m) 
     : FixedCenter(q, e, range_d, c), extend_multiplier(extend_m)
   {
@@ -312,7 +313,7 @@ class ExtendToCenterModest : public FixedCenter
 {
   const int extend_multiplier;
 public:
-  ExtendToCenterModest(qsearch_t **q, const eval_t& e, int range_d, int c,
+  ExtendToCenterModest(qsearch_t **q, eval_t& e, int range_d, int c,
 		       int extend_m) 
     : FixedCenter(q, e, range_d, c), extend_multiplier(extend_m)
   {
@@ -351,7 +352,7 @@ class ExtendToOther : public FixedCenter
 {
   static const int extend_multiplier=2;
 public:
-  ExtendToOther(qsearch_t **q, const eval_t& e, int range_d, int c) 
+  ExtendToOther(qsearch_t **q, eval_t& e, int range_d, int c) 
     : FixedCenter(q, e, range_d, c)
   {
   }
@@ -444,7 +445,7 @@ public:
   }
   void search(size_t i, Move last_move)
   {
-    SearchStateCore core(state, checkmate);
+    SearchState2Core core(state, checkmate);
     qsearch_t searcher(core, table);
     qs = &searcher;
     const Player turn = state.getTurn();

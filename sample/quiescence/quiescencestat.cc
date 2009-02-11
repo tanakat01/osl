@@ -1,9 +1,8 @@
 /* quiescencestat.cc
  */
 #include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/quiescenceLog.h"
-// #define QSEARCH_DEBUG
-// #include "osl/search/quiescenceSearch.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/state/hashEffectState.h"
@@ -101,18 +100,18 @@ void qsearch(const char *filename)
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch<Eval> qsearch_t;
+  typedef QuiescenceSearch2<Eval> qsearch_t;
 
   SimpleHashTable table(1000000,depth,verbose);
   SimpleHashTable nulltable(0,0,false);
-  SearchStateCore::checkmate_t  checkmate_searcher;
+  SearchState2Core::checkmate_t  checkmate_searcher;
   Eval ev(state);
   size_t i=0;
   while (true)
   {
     if (i >= skip_first)
     {
-      SearchStateCore core(state, checkmate_searcher);
+      SearchState2Core core(state, checkmate_searcher);
       qsearch_t qs(core, table);
       qsearch_t qsnull(core, nulltable);
       const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(moves[0].player()));

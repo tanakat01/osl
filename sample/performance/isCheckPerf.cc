@@ -41,7 +41,7 @@ int main(int argc,char **argv)
 
   MoveVector moves;
   move_action::Store store(moves);
-  move_generator::AllMoves<NumEffectState,move_action::Store>::
+  move_generator::AllMoves<move_action::Store>::
     generateMoves(state.getTurn(),state,store);
 
   int count = 0;

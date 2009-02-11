@@ -2,15 +2,17 @@
 include makefile.conf
 ETAGS ?= etags
 
-all : lib/third_party/$(GTEST)/Makefile
+all : third-party
 	$(MAKE) -C lib
+	$(MAKE) -C test
+	$(MAKE) -C sample
+third-party: lib/third_party/$(GTEST)/Makefile
 ifeq ($(USE_GPL_POOL_ALLOCATOR),1)
 else
 	$(MAKE) -C lib/third_party/$(TCMALLOC)
 endif
 	$(MAKE) -C lib/third_party/$(GTEST)
-	$(MAKE) -C test
-	$(MAKE) -C sample
+
 prof : 
 	$(MAKE) PROFILE=true -C lib
 
