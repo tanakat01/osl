@@ -74,7 +74,7 @@ void nextMoves(State& state,int level){
   MoveVector moves;
   DoUndoHelper<State,PlayerTraits<P>::opponent,isMoveEval> helper(state, level+1);
   move_action::Store action(moves);
-  typedef move_generator::AllMoves<State,move_action::Store> generate_t;
+  typedef move_generator::AllMoves<move_action::Store> generate_t;
   generate_t::generateMoves(P,state,action);
   size_t size=moves.size();
   for(size_t i=0;i<size;i++){
@@ -286,18 +286,6 @@ int main(int argc,char **argv){
 	else
 #endif /* MORE_STATE */
 	{
-	  PawnMaskState pState(state);
-
-	  if(directMode){
-	    std::cerr << "directMode" << std::endl;
-#ifdef ENABLE_DIRECT_MODE
-	    nextMovesDirect<BLACK,PawnMaskState,false>(pState,0);
-#endif
-	  }
-	  else
-	    {
-	      nextMoves<BLACK,PawnMaskState,false>(pState,0);
-	    }
 	}
   timer.stop("total", moveCount+1);
   std::cerr << "maxLevel=" << maxLevel << ",moveCount=" << moveCount <<
