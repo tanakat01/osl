@@ -1697,6 +1697,7 @@ NonPawnAttacked::evalWithUpdateBang(
 
 
 osl::misc::CArray<osl::misc::CArray<int, 9>,3> osl::eval::experimental::KnightHead::table;
+osl::misc::CArray<osl::misc::CArray<int, 144>,3> osl::eval::experimental::KnightHead::opp_table;
 
 void osl::eval::experimental::
 KnightHead::setUp(const Weights &weights)
@@ -1706,6 +1707,17 @@ KnightHead::setUp(const Weights &weights)
     table[0][i] = weights.value(i);
     table[1][i] = weights.value(i + ONE_DIM);
     table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::
+KnightHeadOppPiecePawnOnStand::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    KnightHead::opp_table[0][i] = weights.value(i);
+    KnightHead::opp_table[1][i] = weights.value(i + ONE_DIM);
+    KnightHead::opp_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
@@ -1744,6 +1756,25 @@ KnightHead::eval(const NumEffectState &state)
 	  result[0] -= table[0][9 - y];
 	  result[1] -= table[1][9 - y];
 	  result[EndgameIndex] -= table[2][9 - y];
+	}
+      }
+      else if (up_piece.isPiece() && up_piece.owner() != knight.owner() &&
+	       state.hasPieceOnStand<PAWN>(up_piece.owner()))
+      {
+	const int y = (knight.owner() == BLACK ? knight.position().y() :
+		       10 - knight.position().y());
+	const int index = up_piece.ptype() * 9 + y - 1;
+	if (knight.owner() == BLACK)
+	{
+	  result[0] += opp_table[0][index];
+	  result[1] += opp_table[1][index];
+	  result[EndgameIndex] += opp_table[2][index];
+	}
+	else
+	{
+	  result[0] -= opp_table[0][index];
+	  result[1] -= opp_table[1][index];
+	  result[EndgameIndex] -= opp_table[2][index];
 	}
       }
     }

@@ -592,6 +592,83 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::KingXBothBlocked::ONE_DIM>,3>
+osl::eval::experimental::KingXBothBlocked::table;
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::KingXBothBlockedY::ONE_DIM>,3>
+osl::eval::experimental::KingXBothBlockedY::table;
+
+void osl::eval::experimental::
+KingXBothBlocked::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::
+KingXBothBlockedY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+template <int Sign>
+inline
+void osl::eval::experimental::
+KingXBothBlocked::adjust(int index, int index_y, CArray<int,EvalStages> &out)
+{
+  out[0] += Sign * KingXBothBlocked::table[0][index];
+  out[0] += Sign * KingXBothBlockedY::table[0][index_y];
+  out[1] += Sign * KingXBothBlocked::table[1][index];
+  out[1] += Sign * KingXBothBlockedY::table[1][index_y];
+  out[EndgameIndex] += Sign * KingXBothBlocked::table[EndgameIndex][index];
+  out[EndgameIndex] += Sign * KingXBothBlockedY::table[EndgameIndex][index_y];
+}
+
+osl::eval::experimental::EvalStagePair osl::eval::experimental::
+KingXBothBlocked::eval(const NumEffectState &state)
+{
+  EvalStagePair result;
+  result[BLACK].fill(0);
+  result[WHITE].fill(0);
+  King8Info black = state.king8Info(BLACK);
+  if ((black.liberty() & (DirectionTraits<UL>::mask |
+			  DirectionTraits<L>::mask |
+			  DirectionTraits<DL>::mask |
+			  DirectionTraits<UR>::mask |
+			  DirectionTraits<R>::mask |
+			  DirectionTraits<DR>::mask)) == 0)
+  {
+    const Position black_king = state.getKingPosition<BLACK>();
+    adjust<1>(index(black_king),
+	      indexY<BLACK>(black_king),
+	      result[BLACK]);
+  }
+
+  King8Info white = state.king8Info(WHITE);
+  if ((white.liberty() & (DirectionTraits<UL>::mask |
+			  DirectionTraits<L>::mask |
+			  DirectionTraits<DL>::mask |
+			  DirectionTraits<UR>::mask |
+			  DirectionTraits<R>::mask |
+			  DirectionTraits<DR>::mask)) == 0)
+  {
+    const Position white_king = state.getKingPosition<WHITE>();
+    adjust<-1>(index(white_king),
+	       indexY<WHITE>(white_king),
+	       result[WHITE]);
+  }
+
+  return result;
+}
+
 template <osl::Player P>
 int osl::eval::experimental::KingXBlockedBase::index(
   Position king, int diff)
@@ -662,14 +739,18 @@ KingXBlockedYBase::eval(const osl::state::NumEffectState &state,
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
-  if (KingXBlockedBase::isBlocked<BLACK>(state, 1))
+  const bool black_r_blocked = KingXBlockedBase::isBlocked<BLACK>(state, 1);
+  const bool black_l_blocked = KingXBlockedBase::isBlocked<BLACK>(state, -1);
+  if (black_r_blocked)
     val[b] += table[index<BLACK>(black_king, 1)];
-  if (KingXBlockedBase::isBlocked<BLACK>(state, -1))
+  if (black_l_blocked)
     val[b] += table[index<BLACK>(black_king, -1)];
 
-  if (KingXBlockedBase::isBlocked<WHITE>(state, 1))
+  const bool white_r_blocked = KingXBlockedBase::isBlocked<WHITE>(state, 1);
+  const bool white_l_blocked = KingXBlockedBase::isBlocked<WHITE>(state, -1);
+  if (white_r_blocked)
     val[w] -= table[index<WHITE>(white_king, 1)];
-  if (KingXBlockedBase::isBlocked<WHITE>(state, -1))
+  if (white_l_blocked)
     val[w] -= table[index<WHITE>(white_king, -1)];
   return val;
 }
@@ -729,6 +810,7 @@ KingXBlockedYBase::adjust(int index, int index_y, CArray<int,EvalStages> &out)
   out[EndgameIndex] += Sign * KingXBlockedY<2>::table[index_y];
 }
 
+
 inline
 void
 osl::eval::experimental::
@@ -743,29 +825,45 @@ KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
   if (mask.anyInRange(Board_Mask_Table3x3.mask(black_king))) 
   {
     values[BLACK].fill(0);
-    if (KingXBlockedBase::isBlocked<BLACK>(new_state, 1)) {
+    const bool black_r_blocked = KingXBlockedBase::isBlocked<BLACK>(new_state, 1);
+    const bool black_l_blocked = KingXBlockedBase::isBlocked<BLACK>(new_state, -1);
+    if (black_r_blocked) {
       adjust<1>(KingXBlockedBase::index<BLACK>(black_king, 1),
 		index<BLACK>(black_king, 1),
 		values[BLACK]);
     }
-    if (KingXBlockedBase::isBlocked<BLACK>(new_state, -1)) {
+    if (black_l_blocked) {
       adjust<1>(KingXBlockedBase::index<BLACK>(black_king, -1),
 		index<BLACK>(black_king, -1),
 		values[BLACK]);
+    }
+    if (black_r_blocked && black_l_blocked)
+    {
+      KingXBothBlocked::adjust<1>(KingXBothBlocked::index(black_king),
+				  KingXBothBlocked::indexY<BLACK>(black_king),
+				  values[BLACK]);
     }
   }
   if (mask.anyInRange(Board_Mask_Table3x3.mask(white_king)))
   {
     values[WHITE].fill(0);
-    if (KingXBlockedBase::isBlocked<WHITE>(new_state, 1)) {
+    const bool white_r_blocked = KingXBlockedBase::isBlocked<WHITE>(new_state, 1);
+    const bool white_l_blocked = KingXBlockedBase::isBlocked<WHITE>(new_state, -1);
+    if (white_r_blocked) {
       adjust<-1>(KingXBlockedBase::index<WHITE>(white_king, 1),
 		 index<WHITE>(white_king, 1),
 		 values[WHITE]);
     }
-    if (KingXBlockedBase::isBlocked<WHITE>(new_state, -1)) {
+    if (white_l_blocked) {
       adjust<-1>(KingXBlockedBase::index<WHITE>(white_king, -1),
 		 index<WHITE>(white_king, -1),
 		 values[WHITE]);
+    }
+    if (white_r_blocked && white_l_blocked)
+    {
+      KingXBothBlocked::adjust<-1>(KingXBothBlocked::index(white_king),
+				  KingXBothBlocked::indexY<WHITE>(white_king),
+				  values[WHITE]);
     }
   }
 }
