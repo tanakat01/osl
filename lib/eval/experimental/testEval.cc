@@ -193,6 +193,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnDropPawnStandY>(is);
   read_count += setUpOne<King25Effect2>(is);
   read_count += setUpOne<King25EffectY2>(is);
+  read_count += setUpOne<KnightHeadOppPiecePawnOnStand>(is);
+  read_count += setUpOne<KingXBothBlocked>(is);
+  read_count += setUpOne<KingXBothBlockedY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -378,6 +381,7 @@ TestEval::TestEval(const NumEffectState &state)
 			      black_attack_piece,
 			      white_attack_effect, white_attack_piece);
 
+  kingx_blocked = KingXBothBlocked::eval(state);
   {
     int black_attack_effect2 = std::min(black_attack_effect, 63);
     int white_attack_effect2 = std::min(white_attack_effect, 63);
@@ -411,24 +415,24 @@ TestEval::TestEval(const NumEffectState &state)
 
   {
     CArray<int, 2> tmp = KingXBlockedOpening::eval(state);
-    kingx_blocked[BLACK][0] = tmp[BLACK];
-    kingx_blocked[WHITE][0] = tmp[WHITE];
+    kingx_blocked[BLACK][0] += tmp[BLACK];
+    kingx_blocked[WHITE][0] += tmp[WHITE];
     tmp = KingXBlockedYOpening::eval(state);
     kingx_blocked[BLACK][0] += tmp[BLACK];
     kingx_blocked[WHITE][0] += tmp[WHITE];
   }
   {
     CArray<int, 2> tmp = KingXBlockedMidgame::eval(state);
-    kingx_blocked[BLACK][1] = tmp[BLACK];
-    kingx_blocked[WHITE][1] = tmp[WHITE];
+    kingx_blocked[BLACK][1] += tmp[BLACK];
+    kingx_blocked[WHITE][1] += tmp[WHITE];
     tmp = KingXBlockedYMidgame::eval(state);
     kingx_blocked[BLACK][1] += tmp[BLACK];
     kingx_blocked[WHITE][1] += tmp[WHITE];
   }
   {
     CArray<int, 2> tmp = KingXBlockedEnding::eval(state);
-    kingx_blocked[BLACK][EndgameIndex] = tmp[BLACK];
-    kingx_blocked[WHITE][EndgameIndex] = tmp[WHITE];
+    kingx_blocked[BLACK][EndgameIndex] += tmp[BLACK];
+    kingx_blocked[WHITE][EndgameIndex] += tmp[WHITE];
     tmp = KingXBlockedYEnding::eval(state);
     kingx_blocked[BLACK][EndgameIndex] += tmp[BLACK];
     kingx_blocked[WHITE][EndgameIndex] += tmp[WHITE];

@@ -331,13 +331,11 @@ void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectSta
 {
   const int black_count = state.countPiecesOnStand(BLACK, ptype);
   const int white_count = state.countPiecesOnStand(WHITE, ptype);
-  if (black_count > white_count)
-  {
-    const int attack_index_1 = PieceStandY::index(i, BLACK, kings[WHITE], black_count);
-    const int attack_index_2 = PieceStandY::index(i, BLACK, kings[WHITE], white_count);
-    const int defense_index_1 = PieceStandY::index(i, BLACK, kings[BLACK], black_count);
-    const int defense_index_2 = PieceStandY::index(i, BLACK, kings[BLACK], white_count);
-    CArray<int,EvalStages> val = {{
+  const int attack_index_1 = PieceStandY::index(i, BLACK, kings[WHITE], black_count);
+  const int attack_index_2 = PieceStandY::index(i, WHITE, kings[BLACK], white_count);
+  const int defense_index_1 = PieceStandY::index(i, BLACK, kings[BLACK], black_count);
+  const int defense_index_2 = PieceStandY::index(i, WHITE, kings[WHITE], white_count);
+  CArray<int,EvalStages> val = {{
       y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
       y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
       y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
@@ -345,28 +343,9 @@ void osl::eval::experimental::PieceStandY::updateResult(osl::state::NumEffectSta
       y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
       y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
     }};
-    for (int i=0; i<EvalStages; ++i)
-      result[i] += val[i];
-  }
-  else if (black_count < white_count)
-  {
-    const int attack_index_1 = PieceStandY::index(i, WHITE, kings[BLACK], white_count);
-    const int attack_index_2 = PieceStandY::index(i, WHITE, kings[BLACK], black_count);
-    const int defense_index_1 = PieceStandY::index(i, WHITE, kings[WHITE], white_count);
-    const int defense_index_2 = PieceStandY::index(i, WHITE, kings[WHITE], black_count);
-    CArray<int,EvalStages> val = {{
-      y_attack_table_sum[0][attack_index_1] - y_attack_table_sum[0][attack_index_2] +
-      y_defense_table_sum[0][defense_index_1] - y_defense_table_sum[0][defense_index_2],
-      y_attack_table_sum[1][attack_index_1] - y_attack_table_sum[1][attack_index_2] +
-      y_defense_table_sum[1][defense_index_1] - y_defense_table_sum[1][defense_index_2],
-      y_attack_table_sum[2][attack_index_1] - y_attack_table_sum[2][attack_index_2] +
-      y_defense_table_sum[2][defense_index_1] - y_defense_table_sum[2][defense_index_2]
-    }};
-    for (int i=0; i<EvalStages; ++i)
-      result[i] -= val[i];
-  }
+  for (int i=0; i<EvalStages; ++i)
+    result[i] += val[i];
 }
-
 
 osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
 PieceStandY::eval(const NumEffectState &state)

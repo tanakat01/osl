@@ -741,12 +741,22 @@ namespace osl
 
       class KnightHead
       {
+	friend class KnightHeadOppPiecePawnOnStand;
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages};
 	static void setUp(const Weights &weights);
 	static CArray<int, EvalStages> eval(const NumEffectState &state);
       private:
 	static CArray<CArray<int, 9>,NStages> table;
+	static CArray<CArray<int, 144>,NStages> opp_table;
+      };
+
+      class KnightHeadOppPiecePawnOnStand
+      {
+      public:
+	enum { ONE_DIM = 9 * 16, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+      private:
       };
 
       class PawnPtypeOPtypeO

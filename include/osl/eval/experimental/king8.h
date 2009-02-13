@@ -267,6 +267,42 @@ namespace osl
 			   EvalStagePair& last_values_and_out);
       };
 
+      class KingXBothBlocked
+      {
+	friend class KingXBlockedYBase;
+      public:
+	enum { ONE_DIM = 5, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static EvalStagePair eval(const NumEffectState &state);
+      private:
+	static CArray<CArray<int, ONE_DIM>,NStages> table;
+	static int index(const Position king)
+	{
+	  const int x = king.x();
+	  return (x > 5 ? 9 - x : x - 1);;
+	}
+	template <Player P>
+	static int indexY(const Position king)
+	{
+	  const int x = king.x();
+	  const int y = (P == BLACK ? king.y() : 10 - king.y());
+	  return (y - 1) * 5 + (x > 5 ? 9 - x : x - 1);
+	}
+	template <int Sign>
+	static void adjust(int index, int index_y, CArray<int,EvalStages> &out);
+      };
+
+      class KingXBothBlockedY
+      {
+	friend class KingXBlockedYBase;
+	friend class KingXBothBlocked;
+      public:
+	enum { ONE_DIM = 5 * 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      private:
+	static CArray<CArray<int, ONE_DIM>,NStages> table;
+      };
+
       template <int Stage>
       class AnagumaEmpty
       {
