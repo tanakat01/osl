@@ -179,6 +179,9 @@ SearchAllMoves::run()
     boost::thread::yield(); // test whether opponent's move has arrived
     if (stop_flag)
       return;
+    NonBlockDelete::deleteAll();
+    if (stop_flag)
+      return;
     Move prediction;
     {
       StatusLock lk(&status, &mutex, PREDICTION1);
