@@ -60,7 +60,7 @@ namespace osl
       };
       struct LivingThreadLock;
       typedef SearchState2::checkmate_t checkmate_t;
-      static const int MaxBlocksPerCpu = 32;
+      static const int MaxBlocksPerCpu = 16;
       static const int MaxBlocks = OslConfig::MaxThreads*MaxBlocksPerCpu+1;
       CArray<volatile int, OslConfig::MaxThreads> job;
       CArray<checkmate_t*, OslConfig::MaxThreads> checkmate;
