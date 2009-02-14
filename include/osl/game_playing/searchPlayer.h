@@ -126,7 +126,8 @@ namespace osl
       const Config& getConfig() const { return config; }
 
       static int secondsForThisMove(const GameState& state,
-				    int limit, int elapsed, int byoyomi);
+				    int limit, int elapsed, int byoyomi, int verboseness);
+      int secondsForThisMove(const GameState& state, int limit, int elapsed, int byoyomi) const;
 
       const HistoryTable& historyTable() const { return history_table; }
       void setStopSchedule(const misc::RealTime& new_timer);

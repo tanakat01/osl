@@ -72,6 +72,7 @@ namespace osl
       void add(Move prediction, const MoveWithComment& result);
       const MoveWithComment* find(Move prediction) const;
       void clear();
+      void show(std::ostream&) const;
     };
 
     /**

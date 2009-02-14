@@ -1384,7 +1384,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   int initial_limit, int node_limit,
 			   const misc::RealTime& initial_stop_shedule)
 {
-  if (this->table->isVerbose())
+  if (this->table->isVerbose() > 2)
   {
     const time_t now = time(0);
     char ctime_buf[64];
@@ -1457,10 +1457,10 @@ computeBestMoveIteratively(int limit, const int step,
       total_consumed += last_iteration_consumed;
 
       this->updateCheckmateCount();
-      if (this->table->verboseLevel() > 1) {
+      if (this->table->verboseLevel() > 2) {
 	std::cerr << "<= " 
 		  << record::csa::show(search_move.getMove());
-	std::cerr << std::setprecision(3) << "  mpn " << this->mpn.getAverage() 
+	std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage() 
 		  << " cut " << this->mpn_cut.getAverage()
 		  << " alpha " << this->alpha_update.getAverage()
 		  << " last " << this->last_alpha_update.getAverage()
@@ -1564,7 +1564,7 @@ finish:
     this->resetTimeOut();
   if (this->table->verboseLevel() > 1) {
     std::cerr << "<= " << record::csa::show(last_best_move);
-    std::cerr << "  mpn " << this->mpn.getAverage()
+    std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage()
 	      << " cut " << this->mpn_cut.getAverage()
 	      << " alpha " << this->alpha_update.getAverage()
 	      << " last " << this->last_alpha_update.getAverage()

@@ -4,6 +4,7 @@
 #define _GAMESTATE_H
 
 #include "osl/state/hashEffectState.h"
+#include "osl/stl/vector.h"
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 namespace osl
@@ -39,7 +40,7 @@ namespace osl
 
       enum MoveType { VALID, PAWN_DROP_FOUL, UNSAFE_KING, OTHER_INVALID };
       MoveType isIllegal(Move m) const;
-      const Sennichite pushMove(Move m);
+      const Sennichite pushMove(Move m, int eval=0);
       const Move popMove();
       bool canPopMove() const;
 
@@ -48,7 +49,7 @@ namespace osl
       const container::MoveStack& moveHistory() const;
       const hash::HashKeyStack& hashHistory() const;
       int moves() const;
-      int ply() const { return moves() / 2 + 1; }
+      int chessMoves() const { return moves() / 2 + 1; }
       const SimpleState& getInitialState() const;
 
       /**
@@ -57,6 +58,8 @@ namespace osl
        * pushMoveしない限りpopMoveはできない
        */
       const boost::shared_ptr<GameState> clone() const;
+
+      const vector<int>& evalStack() const;
     };
   } // namespace game_playing
 } // namespace osl

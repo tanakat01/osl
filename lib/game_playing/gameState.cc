@@ -19,6 +19,7 @@ struct osl::game_playing::GameState::State
   lock_stack_t move_stack;
   MoveStack move_history;
   const SimpleState initial_state;
+  vector<int> eval_stack;
   
   State(const SimpleState& initial_state) 
     : state(initial_state), counter(state), initial_state(initial_state)
@@ -28,7 +29,7 @@ struct osl::game_playing::GameState::State
   enum CopyType { FORK };	// 今はforkしかない
   State(CopyType, const State& src)
     : state(src.state), counter(src.counter), move_history(src.move_history),
-      initial_state(src.initial_state)
+      initial_state(src.initial_state), eval_stack(src.eval_stack)
   {
   }
 };
@@ -51,13 +52,14 @@ GameState::~GameState()
 }
 
 const osl::Sennichite osl::game_playing::
-GameState::pushMove(Move m)
+GameState::pushMove(Move m, int eval)
 {
   stack->move_history.push(m);
   const Sennichite result
     = stack->counter.isSennichite(stack->state, m);
   stack->counter.push(stack->state, m);
   stack->move_stack.push(stack->state, m);
+  stack->eval_stack.push_back(eval);
   return result;
 }
 
@@ -90,6 +92,7 @@ GameState::popMove()
   stack->move_history.pop();
   stack->counter.pop();
   stack->move_stack.pop();
+  stack->eval_stack.pop_back();
   return result;
 }
 
@@ -140,6 +143,12 @@ const osl::state::SimpleState& osl::game_playing::
 GameState::getInitialState() const
 {
   return stack->initial_state;
+}
+
+const osl::vector<int>& osl::game_playing::
+GameState::evalStack() const
+{
+  return stack->eval_stack;
 }
 
 /* ------------------------------------------------------------------------- */

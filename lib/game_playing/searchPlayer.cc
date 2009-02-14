@@ -143,7 +143,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   misc::RealTime timer(0);
   time_t t = time(0);
   char ctime_buf[64];
-  if (table_ptr.get() && table_ptr->verboseLevel() > 1)
+  if (table_ptr.get() && table_ptr->verboseLevel() > 2)
   {
     std::cerr << "setUpTable " << ctime_r(&t, ctime_buf)
 	      << std::flush;
@@ -191,7 +191,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());
 
-  if (table_ptr->verboseLevel() > 1)
+  if (table_ptr->verboseLevel() > 2)
   {
     t = time(0);
     std::cerr << "setup done " << ctime_r(&t, ctime_buf) 
@@ -272,7 +272,15 @@ SearchPlayer::popMove()
 
 int osl::game_playing::
 SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int elapsed,
-				 int byoyomi)
+				 int byoyomi) const
+{
+  return secondsForThisMove(state, time_limit, elapsed, byoyomi,
+			    table_ptr.get() ? table_ptr->verboseLevel() : 0);
+}
+
+int osl::game_playing::
+SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int elapsed,
+				 int byoyomi, int verboseness)
 {
   if (byoyomi < 0)
     return -1; // Ìµ¸Â
@@ -293,7 +301,6 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
     return 1;
   const int seconds_for_this_move 
     = search::TimeControl::secondsForThisMove(time_left);
-  std::cerr << "  time control standard " << seconds_for_this_move << " for " << time_left << "\n";
 
   // Think more if book leads us to near endgame
   const progress::Effect5x3 progress(state.state());
@@ -302,7 +309,8 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
     if ((progress.progress16().value() >= 15)
 	&& ((progress.progress16(BLACK).value() >= 13)
 	    || (progress.progress16(WHITE).value() >= 13))) {
-      std::cerr << "  time control endgame ext\n";
+      if (verboseness)
+	std::cerr << "  time control endgame ext\n";
       return seconds_for_this_move*2;
     }
   }
@@ -310,11 +318,13 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
   {
     // do not think too much in opening
     if (progress.progress16().value() == 0) {
-      std::cerr << "  time control progress0 limit " << 25*time_limit_org/1500 << "\n";
+      if (verboseness)
+	std::cerr << "  time control progress0 limit " << 25*time_limit_org/1500 << "\n";
       return std::min(std::max(1, 25*time_limit_org/1500), seconds_for_this_move);
     }
     if (progress.progress16().value() <= 3 && moves <= 40) {
-      std::cerr << "  time control progress4 limit " << 38*time_limit_org/1500 << "\n";
+      if (verboseness)
+	std::cerr << "  time control progress4 limit " << 38*time_limit_org/1500 << "\n";
       return std::min(std::max(1, 38*time_limit_org/1500), seconds_for_this_move);
     }
   }
