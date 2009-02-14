@@ -8,6 +8,7 @@
 #include "osl/game_playing/moveWithComment.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
+#include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
 #include "osl/misc/ctime.h"
 
@@ -35,7 +36,16 @@ CsaClient::readAndProcessCommand()
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
     std::cerr << ctime_r(&now, ctime_buf) 
-	      << state->state() << std::endl;
+	      << state->state();
+    const MoveStack& history = state->moveHistory();
+    const vector<int>& eval_history = state->evalStack();
+    for (int i=1; i<=8 && history.hasLastMove(i); ++i) {
+      std::cerr << "(" << history.size() - i + 1 << ")" << record::csa::show(history.lastMove(i));
+      if (i-1 < (int)eval_history.size() && eval_history[eval_history.size()-i])
+	std::cerr << "<" << eval_history[eval_history.size()-i] << ">";
+      std::cerr << " ";
+    }
+    std::cerr << std::endl << std::endl;
   }
   CsaStopwatch timer;
   std::getline(is, line);
@@ -83,6 +93,18 @@ CsaClient::readAndProcessCommand()
       os << "%SENNICHITE" << std::endl;
       logger->endByRepetition(result);
       throw EndGame();
+    }
+    if (! silent) {
+      std::cerr << state->state();
+      const MoveStack& history = state->moveHistory();
+      const vector<int>& eval_history = state->evalStack();
+      for (int i=1; i<=8 && history.hasLastMove(i); ++i) {
+	std::cerr << "(" << history.size() - i + 1 << ")" << record::csa::show(history.lastMove(i));
+	if (i-1 < (int)eval_history.size() && eval_history[eval_history.size()-i])
+	  std::cerr << "<" << eval_history[eval_history.size()-i] << "> ";
+	std::cerr << " ";
+      }
+      std::cerr << std::endl << std::endl;
     }
   }
   catch (record::csa::CsaIOError&)

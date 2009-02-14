@@ -96,7 +96,7 @@ GameManager::pushMove(const MoveWithComment& move, int seconds)
   time_keeper.pushMove(move.move.player(), seconds);
   logger->pushMove(move, seconds);
   logger->showTimeLeft(time_keeper);
-  const Sennichite result = state->pushMove(move.move);
+  const Sennichite result = state->pushMove(move.move, move.value);
   if (player(BLACK))
     player(BLACK)->pushMove(move.move);
   if (player(WHITE))

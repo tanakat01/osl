@@ -53,6 +53,17 @@ clear()
   Mutex::scoped_lock lk(mutex);
   data.clear();
 }
+void osl::game_playing::SpeculativeAllMoves::ResultVector::
+show(std::ostream& os) const
+{
+  Mutex::scoped_lock lk(mutex);
+  for (size_t i=0; i<data.size(); ++i) {
+    if (i)
+      std::cerr << ", ";
+    std::cerr << record::csa::show(data[i].first) << "=>" << record::csa::show(data[i].second.move);
+  }
+  std::cerr << std::endl;
+}
 
 /* ------------------------------------------------------------------------- */
 
@@ -103,8 +114,10 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
       {
 	StatusLock lk(&status, &mutex, PREDICTION2);
 	player.setRootIgnoreMoves(&tried_moves);
+	player.setVerbose(0);
 	result = player.selectBestMove(state, 0, 0, 1);
 	player.setRootIgnoreMoves(0);
+	player.setVerbose(1);
       }
 #ifndef NDEBUG
       if (result.move.isNormal()) {
@@ -193,6 +206,8 @@ SearchAllMoves::run()
       return;
     const MoveWithComment result = testMove(prediction);
     results.add(prediction, result);
+    if (! stop_flag)
+      results.show(std::cerr);
   }
 }
 
@@ -220,8 +235,6 @@ SearchAllMoves::testMove(Move predicted_move)
     result = (seconds > 0)
       ? player->searchWithSecondsForThisMove(*state, seconds)
       : player->selectBestMove(*state, 0, 0, 120); // infty
-    if (! stop_flag)
-      std::cerr << record::csa::show(result.move) << "\n";
   }
   catch (std::exception& e)
   {
@@ -252,7 +265,9 @@ SearchAllMoves::stopOtherThan(Move the_move)
     stopNow();
   else
   {
+#ifndef NDEBUG
     std::cerr << "match " << record::csa::show(the_move) << "\n";
+#endif
     assert(player);
     player->setNextIterationCoefficient(4);
     player->setVerbose(2);

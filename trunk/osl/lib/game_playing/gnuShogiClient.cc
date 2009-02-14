@@ -129,8 +129,8 @@ GnuShogiClient::processComputerMove(const MoveWithComment& selected,
     throw EndGame();
   }
 
-  const int ply = state->ply();
-  os << ply << ". ... " << record::psn::show(best_move)
+  const int chess_moves = state->chessMoves();
+  os << chess_moves << ". ... " << record::psn::show(best_move)
      << "  " << (time_keeper.timeLeft(turn) - my_think_time)*100
      << std::endl << std::flush;
 
