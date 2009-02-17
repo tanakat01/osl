@@ -109,7 +109,7 @@ GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o
 OPENING_OBJS = openingBook.t.o
 
-MISC_OBJS = misc/alarm.t.o
+MISC_OBJS = 
 
 # qualified objects
 Q_SEARCH_OBJS = $(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \

@@ -4,44 +4,112 @@
 #define _HASTIMER_H
 #include "osl/misc/realTime.h"
 #include "osl/misc/lightMutex.h"
+#include <boost/shared_ptr.hpp>
+
 namespace osl
 {
   namespace search
   {
-    class HasTimer 
+    struct TimeAssigned
     {
-      /** Ãµº÷½ªÎ»Í½Äê»þ¹ï */
-      misc::RealTime stop_schedule;
-      typedef LightMutex Mutex;
-      mutable Mutex mutex;
+      MilliSeconds::Interval standard, max;
+      TimeAssigned() 
+	: standard(MilliSeconds::Interval::infinity()),
+	  max(MilliSeconds::Interval::infinity())
+      {
+      }
+      explicit TimeAssigned(MilliSeconds::Interval assign) 
+	: standard(assign), max(assign)
+      {
+      }
+      TimeAssigned(MilliSeconds::Interval s, MilliSeconds::Interval m) 
+	: standard(s), max(m)
+      {
+      }
+    };
+    struct SearchTimerCommon
+    {
+      /** Ãµº÷³«»Ï»þ¹ï */
+      MilliSeconds start_time;
+      /** Ãµº÷Í½Äê»þ´Ö */
+      TimeAssigned assigned;
       /** »þ´Ö¤¬²¿ÇÜ»Ä¤Ã¤Æ¤¤¤¿¤é¼¡¤Îiteration ¤Ë¿Ê¤à¤« */
       volatile double next_iteration_coefficient;
+      volatile bool stop_all;
+      
+      // work area
+      MilliSeconds last_tested;
+      int next_node_count;
+      double nps;
+
+      SearchTimerCommon() 
+	: start_time(MilliSeconds::elapsed()), 
+	  next_iteration_coefficient(4.0), stop_all(0)
+      {
+      }
+    };
+    class SearchTimer
+    {
+      boost::shared_ptr<SearchTimerCommon> shared_timer;
+      typedef LightMutex Mutex;
+      mutable Mutex mutex;
     public:
-      HasTimer() : stop_schedule(-1), next_iteration_coefficient(4.0) {
-      }
-      HasTimer(const HasTimer& src) : stop_schedule(src.stopSchedule()) {
-      }
-      virtual ~HasTimer();
-      void setStopSchedule(const misc::RealTime& schedule) {
+      SearchTimer() : shared_timer(new SearchTimerCommon) {}
+      SearchTimer(const SearchTimer& src) : shared_timer(src.shared_timer) {}
+      virtual ~SearchTimer();
+      void setTimeAssign(const TimeAssigned& a) {
 	Mutex::scoped_lock lk(mutex);
-	stop_schedule = schedule;
+	shared_timer->assigned = a;
+      }
+      void setStartTime(MilliSeconds start) {
+	Mutex::scoped_lock lk(mutex);
+	shared_timer->start_time = start;
+	shared_timer->next_node_count = 0;
+	shared_timer->nps = 0.0;
+	shared_timer->last_tested = start;
+	shared_timer->stop_all = false;
       }
       bool hasSchedule() const {
 	Mutex::scoped_lock lk(mutex);
-	return ! stop_schedule.isInvalid();
+	return ! shared_timer->assigned.standard.isInfinity();
       }
-      const misc::RealTime stopSchedule() const {
+      const TimeAssigned& timeAssigned() const
+      {
 	Mutex::scoped_lock lk(mutex);
-	return stop_schedule;
+	return shared_timer->assigned;
       }
+      const MilliSeconds startTime() const {
+	Mutex::scoped_lock lk(mutex);
+	return shared_timer->start_time;
+      }
+      double elapsed(MilliSeconds now) const 
+      {
+	return (now - shared_timer->start_time).toSeconds();
+      }
+      double elapsed() const { return elapsed(MilliSeconds::elapsed()); }
+
       void setNextIterationCoefficient(double new_value) {
 	Mutex::scoped_lock lk(mutex);
-	next_iteration_coefficient = new_value;
+	shared_timer->next_iteration_coefficient = new_value;
       }
       double nextIterationCoefficient() const {
 	Mutex::scoped_lock lk(mutex);
-	return next_iteration_coefficient;
+	return shared_timer->next_iteration_coefficient;
       }
+
+      bool stopping() const { return shared_timer->stop_all; }
+      void stopNow() { shared_timer->stop_all = true; }
+      void throwIfNoMoreTime(int node_count)
+      {
+	// TODO: NPS
+	SearchTimerCommon& shared = *shared_timer;
+	if (! shared.stop_all)
+	  if (shared.next_node_count > node_count || ! hasSchedule())
+	    return;
+	testAndUpdateNextTimeTest(node_count);
+      }
+    private:
+      void testAndUpdateNextTimeTest(int node_count);
     };
   } // namespace search
 } // namespace osl

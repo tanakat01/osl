@@ -28,9 +28,9 @@ AlphaBeta2ProgressEvalPlayer::clone() const
 const osl::game_playing::MoveWithComment osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
-  if (seconds > 0)
-    seconds = std::max(1, seconds-consumed);
+  const MilliSeconds::Interval consumed
+    = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
+  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
   searcher.reset();
   try 
   {
@@ -41,7 +41,7 @@ AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, 
   {
     std::cerr << "panic. allocation of AlphaBeta2 failed\n";
   }
-  return SearchPlayer::search<AlphaBeta2ProgressEval>(gs, seconds);
+  return SearchPlayer::search<AlphaBeta2ProgressEval>(gs, msec);
 }
 
 bool osl::game_playing::
@@ -76,9 +76,8 @@ AlphaBeta2TestEvalPlayer::clone() const
 const osl::game_playing::MoveWithComment osl::game_playing::
 AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
-  if (seconds > 0)
-    seconds = std::max(1, seconds-consumed);
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
+  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
   searcher.reset();
   try 
   {
@@ -89,7 +88,7 @@ AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int 
   {
     std::cerr << "panic. allocation of AlphaBeta2 failed\n";
   }
-  return SearchPlayer::search<AlphaBeta2TestEval>(gs, seconds);
+  return SearchPlayer::search<AlphaBeta2TestEval>(gs, msec);
 }
 
 bool osl::game_playing::
@@ -123,9 +122,8 @@ AlphaBeta3TestEvalPlayer::clone() const
 const osl::game_playing::MoveWithComment osl::game_playing::
 AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
 {
-  const int consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
-  if (seconds > 0)
-    seconds = std::max(1, seconds-consumed);
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
+  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
   searcher.reset();
   try 
   {
@@ -136,7 +134,7 @@ AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int 
   {
     std::cerr << "panic. allocation of AlphaBeta3 failed\n";
   }
-  return SearchPlayer::search<AlphaBeta3>(gs, seconds);
+  return SearchPlayer::search<AlphaBeta3>(gs, msec);
 }
 
 bool osl::game_playing::

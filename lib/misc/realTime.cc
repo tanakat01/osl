@@ -1,12 +1,12 @@
 /* real_time.cc
  */
 #include "osl/misc/realTime.h"
-#include <sstream>
-const std::string osl::misc::RealTime::getEnd() const
+
+const osl::misc::MilliSeconds osl::misc::MilliSeconds::elapsed()
 {
-  std::ostringstream oss;
-  oss << end.tv_sec;
-  return oss.str();
+  timeval now;
+  gettimeofday(&now, 0);
+  return MilliSeconds((int64_t)now.tv_sec*1000 + now.tv_usec/1000);
 }
 
 /* ------------------------------------------------------------------------- */

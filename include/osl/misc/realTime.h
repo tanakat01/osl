@@ -1,10 +1,12 @@
 #ifndef _REAL_TIME_H
 #define _REAL_TIME_H
 
+#include "osl/misc/cstdint.h"
 #include <string>
 #include <sys/time.h>
 #include <stdexcept>
 #include <cassert>
+#include <limits>
 
 namespace osl
 {
@@ -17,84 +19,40 @@ namespace misc
     }
   };
 
-  class RealTime
+  class MilliSeconds
   {
-    timeval start, end;
+    int64_t msec;
   public:
-    /** 
-     * @param timeval 残り時間(秒)
-     */
-    explicit RealTime (long timeleft)
+    class Interval
     {
-      gettimeofday (&start, 0);
-      end = start;
-      end.tv_sec += timeleft;
-    }
-
-    explicit RealTime (timeval timeleft)
+      int64_t interval;
+    public:
+      explicit Interval(int64_t m=std::numeric_limits<int64_t>::max()) : interval(m) {}
+      int64_t value() const { return interval; }
+      double toSeconds() const { return interval/1000.0; }
+      static const Interval infinity() 
+      {
+	return Interval(std::numeric_limits<int64_t>::max());
+      }
+      bool isInfinity() const { return interval == std::numeric_limits<int64_t>::max(); }
+      const Interval operator+(Interval r) const { return Interval(interval + r.interval); }
+    };
+    explicit MilliSeconds(int64_t ms=0) : msec(ms) {}
+    int64_t value() const { return msec; }
+    const MilliSeconds operator+(int64_t diff) const { return MilliSeconds(value()+diff); }
+    const MilliSeconds operator-(int64_t diff) const { return MilliSeconds(value()-diff); }
+    const MilliSeconds operator+(Interval diff) const { return operator+(diff.value()); }
+    const MilliSeconds operator-(Interval diff) const { return operator-(diff.value()); }
+    const Interval operator-(MilliSeconds r) const
     {
-      gettimeofday (&start, 0);
-      end = start;
-      end.tv_sec += timeleft.tv_sec;
-      end.tv_usec += timeleft.tv_usec;
+      return Interval(value() - r.value());
     }
-
-    bool isInvalid() const {
-      return end.tv_sec - start.tv_sec < 0;
-    }
-
-    bool
-    timeLeft () const
-    {
-      return getTimeLeftInSeconds() > 0;
-    }
-
-    timeval getTimeLeft () const
-    {
-      timeval now;
-      gettimeofday (&now , 0);
-      return diff(end, now);
-    }
-    int getTimeLeftInSeconds () const
-    {
-      return getTimeLeft().tv_sec;
-    }
-    double getTimeLeftInDouble () const
-    {
-      return toDouble(getTimeLeft());
-    }
-    timeval getConsumed () const
-    {
-      timeval now;
-      gettimeofday (&now , 0);
-      return diff(now, start);
-    }
-    double getConsumedInDouble() const
-    {
-      return toDouble(getConsumed());
-    }
-
-    const std::string getEnd() const;
-
-    static timeval diff(timeval l, timeval r)
-    {
-      timeval ret;
-      ret.tv_sec = l.tv_sec - r.tv_sec;
-      ret.tv_usec = l.tv_usec - r.tv_usec;
-
-      if (ret.tv_usec < 0)
-	{
-	  --ret.tv_sec;
-	  ret.tv_usec += 1000000;
-	}
-
-      return ret;
-    }
-    static double toDouble(timeval t) {
-      return t.tv_sec + t.tv_usec/1000000.0;
-    }
+    static const MilliSeconds elapsed();
+    double elapsedSeconds() const { return (*this - elapsed()).toSeconds(); }
   };
+
 } // namespace misc
+  using misc::MilliSeconds;
 } // namespace osl
 
 

@@ -51,7 +51,7 @@ osl::search::
 SearchState2Core::SearchState2Core(const NumEffectState& s, checkmate_t& c)
   : current_state(s), checkmate_searcher(&c), 
     current_path(s.getTurn()), root_depth(0), 
-    stop(false)
+    stop_tree(false)
 {
   setState(s);			// initialize shared
   assert(hasLastRecord());

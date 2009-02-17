@@ -11,7 +11,6 @@
 #include "osl/eval/progressEval.h"
 #include "osl/container/moveVector.h"
 #include "osl/misc/realTime.h"
-#include "osl/misc/alarm.h"
 
 namespace osl
 {
@@ -19,7 +18,7 @@ namespace osl
   {
     class CountRecorder;
     class SimpleHashTable;
-    class AlphaBeta3 : public HasTimer, FixedEval
+    class AlphaBeta3 : public SearchTimer, FixedEval
     {
     public:
       // interface required for game_playing::SearchPlayer
@@ -33,11 +32,10 @@ namespace osl
       Move computeBestMoveIteratively(int limit, int step, 
 				      int initial_limit=600,
 				      int node_limit=1600000,
-				      const misc::RealTime& timer=misc::RealTime(60));
+				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)));
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim);
       void setHistory(const MoveStack& h);
-      const AlarmSwitch alarmSwitch();
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
@@ -98,7 +96,6 @@ namespace osl
       volatile int stop_by_alarm;
       NumEffectState state;
       int depth;
-      misc::RealTime timer;
       CountRecorder& recorder;
       SimpleHashTable *table_common;
     public: // public for test

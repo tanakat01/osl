@@ -68,7 +68,6 @@ namespace osl
       enum { MaxDepth = SearchState2Core::MaxDepth };
       EvalT eval;
       PassCounter pass_count;
-      misc::RealTime timer;
       enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
       /** 現在の深さでの作成状態, nextMove() で利用 */
       CArray<MoveType, MaxDepth> move_type;
@@ -79,7 +78,7 @@ namespace osl
       const MoveVector *root_ignore_moves; // acquaintance
       
       explicit AlphaBeta2Common(const NumEffectState& s) 
-	: eval(s), timer(60), blocking(0), root_ignore_moves(0)
+	: eval(s), blocking(0), root_ignore_moves(0)
       {
       }
     };
@@ -91,7 +90,7 @@ namespace osl
     template <class EvalT>
     class AlphaBeta2Tree
       : public SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>,
-	public SearchState2, public HasTimer, protected AlphaBeta2Common<EvalT>, boost::noncopyable
+	public SearchState2, public SearchTimer, protected AlphaBeta2Common<EvalT>, boost::noncopyable
     {
     public:
       typedef EvalT eval_t;
@@ -111,32 +110,18 @@ namespace osl
       // share parallel data for split
       AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel<EvalT> *);
       ~AlphaBeta2Tree();
-
-    private:
-      // timer 関係
-      /**
-       * 値によっては探索中止
-       */
-      volatile int stop_by_alarm;
-      bool has_stop_alarm;
-      volatile int& stopByAlarm();
-      const volatile int& stopByAlarm() const;
-    public:
-      const AlarmSwitch alarmSwitch() { return AlarmSwitch(&stopByAlarm()); }
-      void setTimeOut(int seconds);
-      void resetTimeOut();
-      bool timerAvailable() const { return stopByAlarm() == Alarm::WATCHING; }
     private:
       void throwStop();
     public:
       struct BetaCut {};
-      bool stopping() const 
-      {
-	return stop || stopByAlarm() == Alarm::TIMEOUT;
+      bool stopping() const
+      {	
+	return stop_tree || SearchTimer::stopping();
       }
       void testStop() { 
-	if (stopping())
-	  throwStop();
+	throwIfNoMoreTime(this->recorder.allNodeCount());
+	if (stop_tree)
+	  throw BetaCut();
       }
     public:
       typedef AlphaBeta2Window Window;
@@ -282,8 +267,7 @@ namespace osl
 				      const int step=100, 
 				      const int initialLimit=600,
 				      int nodeLimit=1600000,
-				      const misc::RealTime& timer
-				      =misc::RealTime(60));
+				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)));
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim) { this->root_ignore_moves = rim; }
 

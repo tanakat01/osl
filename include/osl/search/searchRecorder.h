@@ -42,7 +42,7 @@ namespace osl
       int nodeCount() const { return node_count; }
       int quiescenceCount() const { return quiescence_count; }
       int checkmateCount() const { return checkmate_count; }
-    
+      int allNodeCount() const { return node_count + quiescence_count + checkmate_count; }
       /** recordValue とセットで呼ぶ */
       void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
       /** recordValue とセットで呼ぶ */

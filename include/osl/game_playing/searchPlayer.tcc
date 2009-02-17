@@ -5,6 +5,7 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/search/searchState2.h"
+#include "osl/search/hasTimer.h"
 #include "osl/eval/evalTraits.h"
 #ifdef MORE_BIGRAM
 #  include "osl/category/bigramPosition.h"
@@ -75,7 +76,7 @@ SearchPlayer::pawnValueOfTurn(Player turn)
 
 template <class Searcher>
 const osl::game_playing::MoveWithComment osl::game_playing::
-SearchPlayer::search(const GameState& state, int seconds_for_this_move)
+SearchPlayer::search(const GameState& state, MilliSeconds::Interval msec)
 {
   Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
   searcher.setRootIgnoreMoves(root_ignore_moves);
@@ -104,9 +105,9 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
   searcher.setBigramKillerMove(*bigram_ptr);
 #endif
   int deepening_step_for_this_move = config.deepening_step;
-  if (seconds_for_this_move > 0)
+  if (! msec.isInfinity())
   {
-    if (seconds_for_this_move < 10)
+    if (msec.toSeconds() < 10.0)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
@@ -115,16 +116,16 @@ SearchPlayer::search(const GameState& state, int seconds_for_this_move)
   if (plan_stop)
     return best_move;
 
-  stop_flag = searcher.alarmSwitch();
+  searching = true;
   best_move.move 
     = searcher.computeBestMoveIteratively(config.limit, 
 					  deepening_step_for_this_move,
 					  config.initial_limit,
 					  config.node_limit,
-					  misc::RealTime(seconds_for_this_move));
-
+					  search::TimeAssigned(msec));
+  searching = false;
+  
   fillMoveComment(best_move, state, table(), pawnValue<Searcher>());
-  stop_flag = AlarmSwitch(0);
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();
 #endif

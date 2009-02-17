@@ -4,7 +4,7 @@
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/search/historyTable.h"
 #include "osl/search/hasTimer.h"
-#include "osl/misc/alarm.h"
+#include "osl/misc/realTime.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>
@@ -20,6 +20,7 @@ namespace osl
     class SearchRecorder;
     class SimpleHashTable;
     class BigramKillerMove;
+    class TimeAssigned;
   }
   namespace game_playing
   {
@@ -60,9 +61,9 @@ namespace osl
       boost::scoped_ptr<TableStack> table_stack_ptr;
       class KeyOfMove;
       boost::scoped_ptr<KeyOfMove> key_of_move;
-      AlarmSwitch stop_flag;
+      volatile bool searching;
       HistoryTable history_table;
-      boost::scoped_ptr<search::HasTimer> searcher;
+      boost::scoped_ptr<search::SearchTimer> searcher;
       /** 探索に入る前に止める */
       volatile bool plan_stop;
       const MoveVector *root_ignore_moves; // acquaintance
@@ -105,10 +106,10 @@ namespace osl
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
-      /** @return time consumed in seconds */
-      int setUpTable(const GameState&, int pawn_value);
+      /** @return time consumed in milliseconds */
+      const MilliSeconds::Interval setUpTable(const GameState&, int pawn_value);
       template <class Searcher>
-      const MoveWithComment search(const GameState&, int);
+      const MoveWithComment search(const GameState&, MilliSeconds::Interval);
       template <class Searcher>
       bool isReasonableMoveBySearch(Searcher&, Move move, int pawn_sacrifice);
       template <class Searcher>
@@ -130,7 +131,8 @@ namespace osl
       int secondsForThisMove(const GameState& state, int limit, int elapsed, int byoyomi) const;
 
       const HistoryTable& historyTable() const { return history_table; }
-      void setStopSchedule(const misc::RealTime& new_timer);
+      void setTimeAssign(const search::TimeAssigned& new_assign);
+      const MilliSeconds startTime() const;
     private:
       void fillMoveComment(MoveWithComment&, const GameState&, 
 			   const search::SimpleHashTable *, int pawn_value);
