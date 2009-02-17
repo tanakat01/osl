@@ -1,8 +1,8 @@
 /* hasTimer.h
  */
-#ifndef _HASTIMER_H
-#define _HASTIMER_H
-#include "osl/misc/realTime.h"
+#ifndef OSL_SEARCHTIMER_H
+#define OSL_SEARCHTIMER_H
+#include "osl/misc/milliSeconds.h"
 #include "osl/misc/lightMutex.h"
 #include <boost/shared_ptr.hpp>
 
@@ -115,7 +115,7 @@ namespace osl
 } // namespace osl
 
 
-#endif /* _HASTIMER_H */
+#endif /* OSL_SEARCHTIMER_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -9,7 +9,7 @@
 #include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/move_generator/legalMoves.h"
-#include "osl/misc/realTime.h"
+#include "osl/misc/milliSeconds.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"
 #include "osl/misc/lightMutex.h"

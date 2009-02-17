@@ -4,7 +4,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/sacrificeCheck.h"
 #include "osl/record/csa.h"
-#include "osl/misc/realTime.h"
+#include "osl/misc/milliSeconds.h"
 #include <iostream>
 
 /* ------------------------------------------------------------------------- */
