@@ -43,7 +43,7 @@ namespace osl
       double nps;
 
       SearchTimerCommon() 
-	: start_time(MilliSeconds::elapsed()), 
+	: start_time(MilliSeconds::now()), 
 	  next_iteration_coefficient(4.0), stop_all(0)
       {
       }
@@ -86,7 +86,7 @@ namespace osl
       {
 	return (now - shared_timer->start_time).toSeconds();
       }
-      double elapsed() const { return elapsed(MilliSeconds::elapsed()); }
+      double elapsed() const { return elapsed(MilliSeconds::now()); }
 
       void setNextIterationCoefficient(double new_value) {
 	Mutex::scoped_lock lk(mutex);

@@ -2,7 +2,7 @@
  */
 #include "osl/misc/milliSeconds.h"
 
-const osl::misc::MilliSeconds osl::misc::MilliSeconds::elapsed()
+const osl::misc::MilliSeconds osl::misc::MilliSeconds::now()
 {
   timeval now;
   gettimeofday(&now, 0);

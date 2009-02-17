@@ -170,7 +170,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
 			   int /*node_limit*/, 
 			   const TimeAssigned& assign)
 {
-  this->setStartTime(MilliSeconds::elapsed());
+  this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);
 
   mpn.clear();

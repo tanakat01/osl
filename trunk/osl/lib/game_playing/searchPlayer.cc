@@ -139,7 +139,7 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
 const osl::MilliSeconds::Interval osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
 {
-  const MilliSeconds started = MilliSeconds::elapsed();
+  const MilliSeconds started = MilliSeconds::now();
   time_t t = time(0);
   char ctime_buf[64];
   if (table_ptr.get() && table_ptr->verboseLevel() > 2)
@@ -196,7 +196,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     std::cerr << "setup done " << ctime_r(&t, ctime_buf) 
 	      << std::flush;
   }
-  return MilliSeconds::elapsed() - started;
+  return MilliSeconds::now() - started;
 }
 
 void osl::game_playing::
