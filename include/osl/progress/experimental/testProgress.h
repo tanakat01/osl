@@ -121,6 +121,28 @@ namespace osl
 		       max_progress-4), 0)
 	    / 4 / maxProgress());
 	}
+	// p == attack player, alt(p) == king owner
+	const Progress16 progressAttack(Player p) const
+	{
+	  assert(maxProgress() > 0);
+	  return Progress16(
+	    16 * std::max(
+	      std::min(progresses[alt(p)] +
+		       attack5x5_progresses[alt(p)] +
+		       stand_progresses[alt(p)] +
+		       effect_progresses[alt(p)],
+		       max_progress-4), 0)
+	    / 4 / maxProgress());
+	}
+	// p == king owner (defense player)
+	const Progress16 progressDefense(Player p) const
+	{
+	  assert(maxProgress() > 0);
+	  return Progress16(
+	    16 * std::max(
+	      std::min(defenses[alt(p)], max_progress-4), 0)
+	    / 4 / maxProgress());
+	}
 	static bool initialized()
 	{
 	  return initialized_flag;
