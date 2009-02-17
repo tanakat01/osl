@@ -9,7 +9,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/passCounter.h"
 #include "osl/search/killerMoveTable.h"
-#include "osl/search/hasTimer.h"
+#include "osl/search/searchTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/experimental/testEval.h"
