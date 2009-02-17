@@ -142,7 +142,7 @@ namespace
 osl::search::AlphaBeta3::
 AlphaBeta3(const HashEffectState& s, checkmate_t& /*checker*/,
 	   SimpleHashTable *t, CountRecorder& r)
-  : state(s), depth(0), timer(60), recorder(r), table_common(t)
+  : state(s), depth(0), recorder(r), table_common(t)
 {
   if (! tree) {
     rating::StandardFeatureSet::instance();    
@@ -160,15 +160,19 @@ evalValue() const
 {
   ++eval_count;
   if ((eval_count % (1<<18) == 0) || stop_by_alarm)
-    if (timer.getTimeLeftInDouble() < 0.3 || stop_by_alarm)
+    if (this->timeAssigned().standard.toSeconds() - this->elapsed() < 0.3 || stop_by_alarm)
       throw misc::NoMoreTime();
   return tree[depth].eval.value();
 }
 
 osl::Move osl::search::AlphaBeta3::
 computeBestMoveIteratively(int limit, int /*step*/, int initial_limit, 
-			   int /*node_limit*/, const misc::RealTime& initial_stop_shedule)
+			   int /*node_limit*/, 
+			   const TimeAssigned& assign)
 {
+  this->setStartTime(MilliSeconds::elapsed());
+  this->setTimeAssign(assign);
+
   mpn.clear();
   mpn_cut.clear();
   last_alpha_update.clear();
@@ -177,16 +181,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
   eval_count = 0;
   init_node_count();
   
-  this->setStopSchedule(initial_stop_shedule);
   initial_limit = std::min(initial_limit, limit);
-  if (this->hasSchedule())
-  {
-    this->timer = this->stopSchedule();
-  }
-  else
-  {
-    this->timer = misc::RealTime(6000);
-  }
 
   // todo: iteration
   Move best_move;
@@ -194,7 +189,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
 
   try {
     for (int i=0; i<=limit; i+=100) {
-      double new_consumed = this->timer.getConsumedInDouble(), diff = new_consumed - consumed;
+      double new_consumed = this->elapsed(), diff = new_consumed - consumed;
       consumed = new_consumed;
       if (table_common->verboseLevel() > 1)
 	std::cerr << i << " sec " << diff << " " << new_consumed 
@@ -203,7 +198,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
       best_move = searchRoot(i);
 
       if (hasSchedule()) {
-	const double current_time_left = timer.getTimeLeftInDouble();
+	const double current_time_left = this->timeAssigned().standard.toSeconds()-this->elapsed();
 	const double coef = nextIterationCoefficient();
 	if (current_time_left < new_consumed * coef) {
 	  if (table_common->verboseLevel() > 1)
@@ -217,7 +212,7 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
     if (table_common->verboseLevel() > 1)
       std::cerr << "timeover\n";
   }
-  double new_consumed = this->timer.getConsumedInDouble(), diff = new_consumed - consumed;
+  double new_consumed = this->elapsed(), diff = new_consumed - consumed;
   consumed = new_consumed;
   if (table_common->verboseLevel() > 1) {
     std::cerr << "finish" << " sec " << diff << " " << new_consumed 
@@ -252,12 +247,6 @@ setRootIgnoreMoves(const MoveVector */*rim*/)
 void osl::search::AlphaBeta3::
 setHistory(const MoveStack& /*h*/)
 {
-}
-
-const osl::AlarmSwitch osl::search::AlphaBeta3::
-alarmSwitch()
-{
-  return AlarmSwitch(&stop_by_alarm); // NOTE: shared->stop_by_alarm in smp
 }
 
 void osl::search::AlphaBeta3::

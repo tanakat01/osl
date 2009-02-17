@@ -240,12 +240,12 @@ void testWinOrLose(const char *curFilename,
       && ! my_king.isPieceStand() && state.hasEffectBy(alt(P), my_king))
   {
     // 相手から王手がかかっている
-    RealTime timer(0);
+    MilliSeconds timer = MilliSeconds::elapsed();
     misc::PerfMon clock;
     const bool lose
       = searcher.template isLosingState<P>(limit, state, state.getHash(), path);
     total_cycles += clock.stop();
-    real_seconds = timer.getConsumedInDouble();
+    real_seconds = timer.elapsedSeconds();
 
     const HashKey& key = state.getHash();
     const table_t& table = searcher.getTable(alt(P));
@@ -319,13 +319,13 @@ void testWinOrLose(const char *curFilename,
   else
   {
     Move checkmateMove;
-    RealTime timer(0);
+    MilliSeconds timer=MilliSeconds::elapsed();
     PerfMon clock;
     AttackOracleAges age;
     const bool win = searcher.
       template isWinningState<P>(limit, state, state.getHash(), path, checkmateMove, age);
     total_cycles += clock.stop();
-    real_seconds = timer.getConsumedInDouble();
+    real_seconds = timer.elapsedSeconds();
 #if 0
     std::cerr << " done\n";
 #endif

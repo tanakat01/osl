@@ -59,7 +59,7 @@ SearchPlayer::SearchPlayer()
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
     key_of_move(new KeyOfMove()),
-    stop_flag(0),
+    searching(0),
     plan_stop(false), root_ignore_moves(0)
 {
 }
@@ -71,7 +71,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
     key_of_move(new KeyOfMove()),
-    stop_flag(0), plan_stop(false),
+    searching(0), plan_stop(false),
     root_ignore_moves(0)
 {
   if (copy.table_stack_ptr)
@@ -106,22 +106,22 @@ SearchPlayer::swapTable(SearchPlayer& other)
 bool osl::game_playing::
 SearchPlayer::canStopSearch()
 {
-  return stop_flag.notify;
+  return searching;
 }
 
 bool osl::game_playing::
 SearchPlayer::stopSearchNow()
 {
   plan_stop = true;
-  if (! stop_flag.notify)
+  if (! searching)
   {
-    std::cerr << "SearchPlayer stop_flag is null ";
+    std::cerr << "SearchPlayer not searching ";
     const time_t now = time(0);
     char ctime_buf[64];
     std::cerr << ctime_r(&now, ctime_buf);
     return false;
   }
-  *stop_flag.notify = Alarm::TIMEOUT;
+  searcher->stopNow();
   return true;
 }
 
@@ -137,10 +137,10 @@ SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
   recorder_ptr.reset(new_recorder);
 }
 
-int osl::game_playing::
+const osl::MilliSeconds::Interval osl::game_playing::
 SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
 {
-  misc::RealTime timer(0);
+  const MilliSeconds started = MilliSeconds::elapsed();
   time_t t = time(0);
   char ctime_buf[64];
   if (table_ptr.get() && table_ptr->verboseLevel() > 2)
@@ -197,7 +197,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     std::cerr << "setup done " << ctime_r(&t, ctime_buf) 
 	      << std::flush;
   }
-  return static_cast<int>(ceil(timer.getConsumedInDouble()));
+  return MilliSeconds::elapsed() - started;
 }
 
 void osl::game_playing::
@@ -426,12 +426,21 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
 }
 
 void osl::game_playing::
-SearchPlayer::setStopSchedule(const misc::RealTime& new_timer)
+SearchPlayer::setTimeAssign(const search::TimeAssigned& new_assign)
 {
   if (searcher)
   {
-    searcher->setStopSchedule(new_timer);
+    searcher->setTimeAssign(new_assign);
   }
+}
+const osl::MilliSeconds osl::game_playing::
+SearchPlayer::startTime() const
+{
+  if (searcher)
+  {
+    return searcher->startTime();
+  }
+  return MilliSeconds();
 }
 
 #ifdef USE_NTESUKI

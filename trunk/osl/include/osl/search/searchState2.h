@@ -22,7 +22,6 @@
 #include "osl/repetitionCounter.h"
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMoveWithPath.h"
-#include "osl/misc/alarm.h"
 #include "osl/misc/fixedCapacityVector.h"
 
 #include <boost/shared_ptr.hpp>
@@ -122,7 +121,8 @@ namespace osl
       enum NodeType { PvNode = 0, AllNode = 1, CutNode = -1, };
       CArray<NodeType,MaxDepth> node_type;
     public:
-      volatile bool stop;
+      /** beta cut in parallel search */
+      volatile bool stop_tree;
       static CArray<int, MaxDepth> depth_node_count_quiesce;
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();

@@ -66,7 +66,7 @@ static osl::misc::AtomicCounter parallel_counter;
 
 osl::search::AlphaBeta2ParallelCommon::
 AlphaBeta2ParallelCommon() 
-  : smp_idle(0), quit(false), stop_by_alarm(Alarm::UNAVAILABLE),
+  : smp_idle(0), quit(false), 
     parallel_splits(0), max_split_depth(0), descendant_reject(0), descendant_test(0),
     living_threads(0), max_threads(OslConfig::numCPUs()), max_thread_group(5),
     split_min_limit(400), my_id(parallel_counter.valueAndinc()), started(false)
@@ -374,7 +374,7 @@ split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id)
       int tid=0;
       for (; tid<max_threads && job[tid]; ++tid)
 	;
-      if (tid == max_threads || tree->stop)
+      if (tid == max_threads || tree->stop_tree)
 	return false;
     }
   
@@ -441,7 +441,7 @@ AlphaBeta2Parallel<EvalT>::stopThread(int tree_id)
   TreeInfo *info = &this->info[tree_id];
   AlphaBeta2Tree<EvalT> *tree = this->tree[tree_id];
   LightMutex::scoped_lock lk(info->lock);
-  tree->stop = true;
+  tree->stop_tree = true;
   for (int tid = 0; tid<max_threads; tid++)
     if (info->siblings[tid])
       stopThread(info->siblings[tid]);
@@ -519,7 +519,7 @@ AlphaBeta2Parallel<EvalT>::nextMove(int tree_id)
   TreeInfo *info = &this->info[parent];
   LightMutex::scoped_lock lk(info->lock);
   const size_t old_index = info->move_index;
-  if (tree[parent]->stop)
+  if (tree[parent]->stop_tree)
     return std::make_pair(MoveLogProb(), old_index);
   if (info->is_root) {
     if (old_index < info->moves.size()) {
@@ -547,7 +547,8 @@ AlphaBeta2Parallel<EvalT>::checkmateCount() const
   size_t result = master->checkmateSearcher().totalNodeCount();
 #ifndef NEW_DFPN
   for (int i=1; i<max_threads; ++i)
-    result += checkmate[i]->totalNodeCount();
+    if (checkmate[i])
+      result += checkmate[i]->totalNodeCount();
 #endif
   return result;
 }
@@ -571,7 +572,7 @@ template <osl::Player P>
 void osl::search::
 AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
 {
-  if (stop) {
+  if (stop_tree) {
     std::cerr << "root tree stop\n";
     return;
   }
@@ -593,7 +594,7 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
       {
 	boost::mutex::scoped_lock lk_smp(shared->lock_smp);
 	LightMutex::scoped_lock lk(parent->lock);
-	if (! stop) {
+	if (! stop_tree) {
 #if DEBUG_SMP > 2
 	  std::cerr << "beta cut root " << tree_id << "\n";
 #endif
@@ -619,7 +620,7 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
   if (show_pv && this->table->isVerbose()) {
     showPV(std::cerr, result, m.getMove());
     if (OslConfig::usiMode() && !this->root_ignore_moves)
-      UsiReporter::showPV(root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
+      UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
 			  result*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
 			  m.getMove(), &*pv[0].begin(), &*pv[0].end());
   }
@@ -675,12 +676,12 @@ examineMovesRootPar(int tree_id)
     }
     catch (BetaCut& e) {
       std::cerr << "caught BetaCut at root " << info->thread_id << "\n";
-      assert(stop);
+      assert(stop_tree);
       break;
     }
     catch (misc::NoMoreTime&) {
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      stop_tree = true;
+      this->stopNow();
       break;
     }
     catch (std::exception& e) {
@@ -688,15 +689,15 @@ examineMovesRootPar(int tree_id)
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught " << e.what() << " at root " << info->thread_id << "\n";
 #endif
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      stop_tree = true;
+      this->stopNow();
       break;
     }
     catch (...) {
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught something at root " << info->thread_id << "\n";
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      stop_tree = true;
+      this->stopNow();
       break;
     }
   }
@@ -717,7 +718,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
   {
     LightMutex::scoped_lock lk(parent->lock);
     w = parent->window;
-    assert(w.isConsistent() || stop);
+    assert(w.isConsistent() || stop_tree);
   }
   if (stopping())
     return false;
@@ -734,7 +735,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       {
 	boost::mutex::scoped_lock lk_smp(shared->lock_smp);
 	LightMutex::scoped_lock lk(parent->lock);
-	if (! stop) {
+	if (! stop_tree) {
 #if DEBUG_SMP > 2
 	  std::cerr << "beta cut " << tree_id << "\n";
 #endif
@@ -752,7 +753,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       parent->search_value = result;
       parent->alpha_update++;
       parent->last_alpha_update = index;
-      assert(cut || shared->tree[shared->info[tree_id].parent]->stop
+      assert(cut || shared->tree[shared->info[tree_id].parent]->stop_tree
 	     || parent->window.isConsistent());
       AlphaBeta2Tree *pp = shared->tree[shared->parentID(tree_id)];
       pp->pv[pp->curDepth()] = pv[curDepth()];
@@ -843,16 +844,16 @@ examineMovesOther(int tree_id)
       }
     }
     catch (BetaCut&) {
-      assert(stop);
+      assert(stop_tree);
     }
     catch (TableFull&) {
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      stop_tree = true;
+      this->stopNow();
       break;
     }
     catch (misc::NoMoreTime&) {
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      stop_tree = true;
+      this->stopNow();
 #if DEBUG_SMP > 2
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught timeout in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
@@ -860,8 +861,8 @@ examineMovesOther(int tree_id)
       break;
     }
     catch (std::exception& e) {
-      stop = true;
-      shared->stop_by_alarm = Alarm::TIMEOUT;
+      this->stopNow();
+      stop_tree = true;
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught exception at " << tree_id << " " << e.what() << "\n";
       break;

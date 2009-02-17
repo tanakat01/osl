@@ -73,7 +73,6 @@ namespace osl
       boost::condition condition_smp;
       volatile int smp_idle;
       volatile bool quit;
-      volatile int stop_by_alarm;
       unsigned int parallel_splits;
       unsigned int max_split_depth, descendant_reject, descendant_test;
 

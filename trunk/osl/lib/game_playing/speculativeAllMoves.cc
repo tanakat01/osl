@@ -302,13 +302,23 @@ SearchAllMoves::waitRunning()
 }
 
 void osl::game_playing::SpeculativeAllMoves::
-SearchAllMoves::setStopSchedule(const misc::RealTime& timer)
+SearchAllMoves::setTimeAssign(const search::TimeAssigned& new_assign)
 {
   if (player && status != FINISHED)
   {
     waitRunning();
-    player->setStopSchedule(timer);
+    player->setTimeAssign(new_assign);
   }
+}
+const osl::MilliSeconds osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::startTime()
+{
+  if (player && status != FINISHED)
+  {
+    waitRunning();
+    return player->startTime();
+  }
+  return MilliSeconds();
 }
 
 const osl::Move osl::game_playing::SpeculativeAllMoves::
@@ -401,6 +411,7 @@ waitResult(Move last_move, int wait_for,
   has_byoyomi = (byoyomi > 0);
   
   const time_t start_time = time(0);
+  const MilliSeconds start_time_msec = MilliSeconds::elapsed();
   assert(last_move.isNormal());
   const MoveWithComment *result = 0;
   bool stop_now = false;
@@ -417,7 +428,11 @@ waitResult(Move last_move, int wait_for,
       goto found;
     return MoveWithComment(Move::INVALID());
   }
-  searcher->setStopSchedule(misc::RealTime(wait_for));
+  {
+    MilliSeconds::Interval wait_msec(wait_for*1000);
+    wait_msec = wait_msec + (start_time_msec - searcher->startTime());
+    searcher->setTimeAssign(search::TimeAssigned(wait_msec));
+  }
   {
     char ctime_buf[64];
     std::cerr << "wait for (" << wait_for << ") "

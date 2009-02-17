@@ -51,8 +51,7 @@ osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0),
-    stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
+    SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0)
 {
 #ifdef OSL_SMP
   for (int i=0; i<4; ++i) {
@@ -75,8 +74,8 @@ template <class EvalT>
 osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const AlphaBeta2Tree<EvalT>& src, AlphaBeta2Parallel<EvalT> *)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
-    SearchState2(src), HasTimer(src), AlphaBeta2Common<EvalT>(src), 
-    node_count(0), shared(src.shared), stop_by_alarm(Alarm::UNAVAILABLE), has_stop_alarm(false)
+    SearchState2(src), SearchTimer(src), AlphaBeta2Common<EvalT>(src), 
+    node_count(0), shared(src.shared)
 {
 }
 
@@ -123,70 +122,6 @@ osl::search::MoveGenerator& osl::search::AlphaBeta2Tree<EvalT>::makeGenerator()
   if (generators[cur_depth] == 0)
     generators[cur_depth] = alloc();
   return *generators[cur_depth];
-}
-
-template <class EvalT>
-volatile int& osl::search::
-AlphaBeta2Tree<EvalT>::stopByAlarm()
-{
-#ifdef OSL_SMP
-  if (shared)
-    return shared->stop_by_alarm;
-#endif
-  return stop_by_alarm;
-}
-
-template <class EvalT>
-const volatile int& osl::search::
-AlphaBeta2Tree<EvalT>::stopByAlarm() const
-{
-#ifdef OSL_SMP
-  if (shared)
-    return shared->stop_by_alarm;
-#endif
-  return stop_by_alarm;
-}
-
-template <class EvalT>
-void osl::search::
-AlphaBeta2Tree<EvalT>::setTimeOut(int seconds)
-{
-  if (seconds <= 0)
-  {
-    if (seconds < 0)
-      std::cerr << "warning: setTimeOut negative " << seconds << "\n";
-    seconds = 1;
-  }
-  has_stop_alarm = Alarm::set(seconds, AlarmSwitch(&stopByAlarm()));
-  if (! has_stop_alarm)
-  {
-    std::cerr << "warning: search without alarm\n";
-  }
-}
-
-template <class EvalT>
-void osl::search::
-AlphaBeta2Tree<EvalT>::resetTimeOut()
-{
-  if (has_stop_alarm)
-    Alarm::reset(AlarmSwitch(&stopByAlarm()));
-}
-
-template <class EvalT>
-void osl::search::
-AlphaBeta2Tree<EvalT>::throwStop()
-{
-  if (stopByAlarm() == Alarm::TIMEOUT) {
-#ifdef DEBUG
-    const time_t now = time(0);
-    char ctime_buf[64];
-    std::cerr << "throwTimeOut " << ctime_r(&now, ctime_buf);
-#endif
-    resetTimeOut();
-    throw misc::NoMoreTime();
-  }
-  assert(stop);
-  throw BetaCut();
 }
 
 /* ------------------------------------------------------------------------- */
@@ -362,6 +297,10 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
 #ifdef CHECKMATE_COUNT
     count_threatmate += checkmateSearcher().totalNodeCount() - count;
 #endif
+    if (threatmate_limit > 100) {
+      updateCheckmateCount();
+      testStop();
+    }
     this->recorder.backFromCheckmateSearch();
     if (!threatmate && threatmate_limit == 0
 	&& record->qrecord.threatmateNodesLeft(2)) {
@@ -428,6 +367,8 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
   this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
     (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
+  if (checkmate_limit > 100)
+    updateCheckmateCount();
   this->recorder.backFromCheckmateSearch();
 #ifdef CHECKMATE_COUNT
   checkmate_before += checkmateSearcher().totalNodeCount() - count;
@@ -465,6 +406,8 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
   this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
     (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
+  if (checkmate_limit > 100)
+    updateCheckmateCount();
   this->recorder.backFromCheckmateSearch();
 #ifdef CHECKMATE_COUNT
   checkmate_after += checkmateSearcher().totalNodeCount() - count;
@@ -638,6 +581,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     this->recorder.gotoCheckmateSearch(state(), additional_limit);
     const bool win = isWinningState<P>(additional_limit, checkmate_move, 
 				       record->qrecord.attack_oracle);
+    updateCheckmateCount();
     this->recorder.backFromCheckmateSearch();
     if (win) {      
       assert(checkmate_move.isValid());
@@ -1250,8 +1194,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   assert(P == state().getTurn());
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
-  if ((! timerAvailable()) && (! this->timer.isInvalid()) && (! this->timer.timeLeft()))
-    throw misc::NoMoreTime();
+  testStop();
   // TODO: more efficient way to find foul
   if (! move.isPass()
       && (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
@@ -1339,7 +1282,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
     const MoveLogProb& m = moves[i];
     if (OslConfig::usiMode())
-      UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->timer.getConsumedInDouble());
+      UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
@@ -1347,7 +1290,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       best_value = result;
       makePV(m.getMove());
       if (OslConfig::usiMode() && !this->root_ignore_moves)
-	UsiReporter::showPV(root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
+	UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
 			    best_value*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
 			    m.getMove(), &*pv[0].begin(), &*pv[0].end());
       if (this->table->isVerbose()) {
@@ -1382,28 +1325,18 @@ template <class EvalT>
 osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
 			   int initial_limit, int node_limit,
-			   const misc::RealTime& initial_stop_shedule)
+			   const TimeAssigned& assign)
 {
+  this->setStartTime(MilliSeconds::elapsed());
+  this->setTimeAssign(assign);
   if (this->table->isVerbose() > 2)
   {
     const time_t now = time(0);
     char ctime_buf[64];
     std::cerr << "AlphaBeta2 " << ctime_r(&now, ctime_buf);
   }
-  this->setStopSchedule(initial_stop_shedule);
   initial_limit = std::min(initial_limit, limit);
   
-  const bool use_signal_timer = this->hasSchedule();
-  if (use_signal_timer)
-  {
-    this->timer = this->stopSchedule();
-    setTimeOut(this->timer.getTimeLeftInSeconds());
-  }
-  else
-  {
-    this->timer = misc::RealTime(6000);
-  }
-
   this->recorder.resetNodeCount();
 
   double last_iteration_consumed = 0;
@@ -1443,17 +1376,27 @@ computeBestMoveIteratively(int limit, const int step,
 		<< record::csa::show(search_move.getMove()) << "\n";
     while (limit_iterative < limit)
     {
-      this->timer = this->stopSchedule();
       if (this->table->verboseLevel() > 1)
 	std::cerr << "=> iteration " << limit_iterative 
-		  << " " << this->timer.getTimeLeftInDouble() << " left ("
-		  << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
+		  << " used/assign/max " << this->elapsed()
+		  << "/" << this->timeAssigned().standard.toSeconds()
+		  << "/" << this->timeAssigned().max.toSeconds()
+		  << " (" << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
-      alphaBetaSearchRoot(search_move, limit_iterative);
+      try {
+	alphaBetaSearchRoot(search_move, limit_iterative);
+      } catch (...) {
+	last_iteration_consumed = this->elapsed() - total_consumed;
+	total_consumed += last_iteration_consumed;
+	this->updateCheckmateCount();
+	this->recorder.finishSearch(search_move.getMove(), total_consumed,
+			      this->table->verboseLevel());
+	throw;
+      }
 
       last_best_move = search_move.getMove();
-      last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
+      last_iteration_consumed = this->elapsed() - total_consumed;
       total_consumed += last_iteration_consumed;
 
       this->updateCheckmateCount();
@@ -1478,7 +1421,8 @@ computeBestMoveIteratively(int limit, const int step,
       }
       bool time_over = false;
       if (this->hasSchedule()) {
-	const double current_time_left = this->stopSchedule().getTimeLeftInDouble();
+	const double elapsed = this->elapsed();
+	const double current_time_left = this->timeAssigned().standard.toSeconds() - elapsed;
 	const double coef = this->nextIterationCoefficient();
 	if (current_time_left 
 	    < last_iteration_consumed * coef)
@@ -1514,21 +1458,23 @@ computeBestMoveIteratively(int limit, const int step,
     }
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> final iteration " << limit_iterative 
-		<< " " << this->timer.getTimeLeftInDouble() << " left ("
-		<< last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
+		<< " used/assign/max " << this->elapsed()
+		<< "/" << this->timeAssigned().standard.toSeconds()
+		<< "/" << this->timeAssigned().max.toSeconds()
+		<< " (" << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
     while (true) {
       this->recorder.startSearch(limit);
       try {
 	alphaBetaSearchRoot(search_move, limit);
       } catch (...) {
-	this->updateCheckmateCount();
-	last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
+	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
+	this->updateCheckmateCount();
 	this->recorder.finishSearch(search_move.getMove(), total_consumed,
 			      this->table->verboseLevel());
 	throw;
       }
-      last_iteration_consumed = this->timer.getConsumedInDouble() - total_consumed;
+      last_iteration_consumed = this->elapsed() - total_consumed;
       total_consumed += last_iteration_consumed;
       this->updateCheckmateCount();
       this->recorder.finishSearch(search_move.getMove(), total_consumed,
@@ -1560,8 +1506,6 @@ computeBestMoveIteratively(int limit, const int step,
 #endif
   }
 finish:
-  if (use_signal_timer)
-    this->resetTimeOut();
   if (this->table->verboseLevel() > 1) {
     std::cerr << "<= " << record::csa::show(last_best_move);
     std::cerr << std::setprecision(4) << "  mpn " << this->mpn.getAverage()
@@ -1702,6 +1646,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node/8);
       const bool lose = this->template isLosingState<P>(checkmate_node/8);
       this->recorder.backFromCheckmateSearch();
+      this->updateCheckmateCount();
       if (lose)
       {
 	best_move = MoveLogProb(Move::INVALID(),100);
@@ -1719,6 +1664,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const bool win = this->template isWinningState<P>
 	(checkmate_node, checkmate_move, record->qrecord.attack_oracle);
       this->recorder.backFromCheckmateSearch();
+      this->updateCheckmateCount();
 #ifdef CHECKMATE_COUNT
       root_checkmate += checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -1745,6 +1691,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       root_checkmate += checkmateSearcher().totalNodeCount() - count;
 #endif
       this->recorder.backFromCheckmateSearch();
+      this->updateCheckmateCount();
       if (threatmate)
       {
 	if (record)
@@ -1765,7 +1712,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
       if (OslConfig::usiMode())
-	UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->timer.getConsumedInDouble());
+	UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
 	window.alpha(P) = result + EvalTraits<P>::delta;
@@ -1776,7 +1723,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  this->showPV(std::cerr, result, m.getMove());
 	}
 	if (OslConfig::usiMode() && !this->root_ignore_moves)
-	  UsiReporter::showPV(this->root_limit/200, this->nodeCount(), this->timer.getConsumedInDouble(),
+	  UsiReporter::showPV(this->root_limit/200, this->nodeCount(), this->elapsed(),
 			      static_cast<int>(best_value*200.0/EvalT::captureValue(newPtypeO(alt(P),PAWN))), 
 			      m.getMove(), &*this->pv[0].begin(), &*this->pv[0].end());
 	if (eval::betterThan(P, result, window.beta(P))) {

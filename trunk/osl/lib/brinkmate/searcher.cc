@@ -8,7 +8,6 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/container/moveVector.h"
 #include "osl/record/csa.h"
-#include "osl/misc/alarm.h"
 #include "osl/centering3x3.h"
 #include "osl/neighboring8.h"
 #include "osl/boardTable.h"
@@ -344,7 +343,7 @@ Searcher::attack()
 {
   ++count;
   assert(state.turn() == table.attacker);
-  if (stop_flag && (*stop_flag == Alarm::TIMEOUT))
+  if (stop_flag && *stop_flag)
     throw TableFull();
   
   if (state.isWinningState(root_conf.checkmate_node))

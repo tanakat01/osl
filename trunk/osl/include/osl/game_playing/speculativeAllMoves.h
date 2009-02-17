@@ -7,6 +7,7 @@
 #include "osl/game_playing/speculativeModel.h"
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/fixedCapacityVector.h"
+#include "osl/misc/realTime.h"
 #include <boost/thread/thread.hpp>
 #include <boost/thread/condition.hpp>
 #include <boost/scoped_ptr.hpp>
@@ -17,6 +18,10 @@ namespace osl
   namespace misc
   {
     class RealTime;
+  }
+  namespace search
+  {
+    class TimeAssigned;
   }
   namespace game_playing
   {
@@ -115,7 +120,8 @@ namespace osl
       void waitRunning();
       bool isFinished() const { return status == FINISHED; }
 
-      void setStopSchedule(const misc::RealTime& timer);
+      void setTimeAssign(const search::TimeAssigned&);
+      const MilliSeconds startTime();
       const Move currentMove() const;
 
       SearchPlayer* currentPlayer() { return player.get(); }
