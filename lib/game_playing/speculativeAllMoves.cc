@@ -411,7 +411,7 @@ waitResult(Move last_move, int wait_for,
   has_byoyomi = (byoyomi > 0);
   
   const time_t start_time = time(0);
-  const MilliSeconds start_time_msec = MilliSeconds::elapsed();
+  const MilliSeconds start_time_msec = MilliSeconds::now();
   assert(last_move.isNormal());
   const MoveWithComment *result = 0;
   bool stop_now = false;

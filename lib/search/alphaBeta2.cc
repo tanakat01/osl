@@ -1327,7 +1327,7 @@ computeBestMoveIteratively(int limit, const int step,
 			   int initial_limit, int node_limit,
 			   const TimeAssigned& assign)
 {
-  this->setStartTime(MilliSeconds::elapsed());
+  this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);
   if (this->table->isVerbose() > 2)
   {

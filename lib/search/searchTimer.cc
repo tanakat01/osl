@@ -12,7 +12,7 @@ SearchTimer::testAndUpdateNextTimeTest(int node_count)
 {
   if (shared_timer->stop_all || elapsed() > shared_timer->assigned.standard.toSeconds())
     throw misc::NoMoreTime();
-  MilliSeconds now = MilliSeconds::elapsed();
+  MilliSeconds now = MilliSeconds::now();
   shared_timer->nps = node_count / (0.1+(now - shared_timer->start_time).toSeconds());
   shared_timer->next_node_count = node_count + shared_timer->nps * 0.25;
   shared_timer->last_tested = now;

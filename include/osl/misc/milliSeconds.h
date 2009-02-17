@@ -47,8 +47,8 @@ namespace misc
     {
       return Interval(value() - r.value());
     }
-    static const MilliSeconds elapsed();
-    double elapsedSeconds() const { return (*this - elapsed()).toSeconds(); }
+    static const MilliSeconds now();
+    double elapsedSeconds() const { return (now() - *this).toSeconds(); }
   };
 
 } // namespace misc
