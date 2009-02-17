@@ -240,7 +240,7 @@ void testWinOrLose(const char *curFilename,
       && ! my_king.isPieceStand() && state.hasEffectBy(alt(P), my_king))
   {
     // 相手から王手がかかっている
-    MilliSeconds timer = MilliSeconds::elapsed();
+    MilliSeconds timer = MilliSeconds::now();
     misc::PerfMon clock;
     const bool lose
       = searcher.template isLosingState<P>(limit, state, state.getHash(), path);
@@ -319,7 +319,7 @@ void testWinOrLose(const char *curFilename,
   else
   {
     Move checkmateMove;
-    MilliSeconds timer=MilliSeconds::elapsed();
+    MilliSeconds timer=MilliSeconds::now();
     PerfMon clock;
     AttackOracleAges age;
     const bool win = searcher.
