@@ -635,7 +635,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   SimpleHashTable null_table(400000,100,false);
   const int black_win = search::FixedEval::winByLoop(BLACK);
   const int white_win = search::FixedEval::winByLoop(WHITE);
-  MilliSeconds started = MilliSeconds::elapsed();
+  MilliSeconds started = MilliSeconds::now();
   size_t node_count = 0;
  for (unsigned int i=0;i<moves.size();i++)
   {
@@ -681,7 +681,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
   }
   if (! isShortTest)
   {
-    std::cerr << node_count << " " << (MilliSeconds::elapsed() - started).toSeconds() << "\n";
+    std::cerr << node_count << " " << (MilliSeconds::now() - started).toSeconds() << "\n";
   }
 }
 
