@@ -5,7 +5,6 @@
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/search/searchState2.h"
-#include "osl/search/hasTimer.h"
 #include "osl/eval/evalTraits.h"
 #ifdef MORE_BIGRAM
 #  include "osl/category/bigramPosition.h"

@@ -1,6 +1,6 @@
 /* hasTimer.cc
  */
-#include "osl/search/hasTimer.h"
+#include "osl/search/searchTimer.h"
 #include <iostream>
 
 osl::search::SearchTimer::~SearchTimer()

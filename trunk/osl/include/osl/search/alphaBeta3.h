@@ -3,7 +3,7 @@
 #ifndef OSL_ALPHABETA3_H
 #define OSL_ALPHABETA3_H
 #include "osl/state/hashEffectState.h"
-#include "osl/search/hasTimer.h"
+#include "osl/search/searchTimer.h"
 #include "osl/search/fixedEval.h"
 // temporal
 #include "osl/search/searchState2.h"
