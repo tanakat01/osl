@@ -19,7 +19,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/misc/perfmon.h"
-#include "osl/misc/realTime.h"
+#include "osl/misc/milliSeconds.h"
 
 #include <boost/scoped_ptr.hpp>
 #include <string>

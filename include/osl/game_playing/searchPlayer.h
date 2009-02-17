@@ -4,7 +4,7 @@
 #include "osl/game_playing/computerPlayer.h"
 #include "osl/search/historyTable.h"
 #include "osl/search/searchTimer.h"
-#include "osl/misc/realTime.h"
+#include "osl/misc/milliSeconds.h"
 #include "osl/container/moveVector.h"
 #include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>

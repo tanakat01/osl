@@ -107,7 +107,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	centering3x3.o centering5x3.o \
 	moveLogProb.o pieceStand.o pieceStandIO.o pathEncoding.o \
 	tables.o repetitionCounter.o oslConfig.o \
-	misc/mask.o misc/trace.o misc/realTime.o misc/random.o misc/perfmon.o \
+	misc/mask.o misc/trace.o misc/milliSeconds.o misc/random.o misc/perfmon.o \
 	misc/nonBlockDelete.o \
 	misc/ncores.o misc/base64.o misc/ctime.o misc/fastCopier.o\
 	enter_king/enterKing.o

@@ -1,5 +1,5 @@
-#ifndef _REAL_TIME_H
-#define _REAL_TIME_H
+#ifndef OSL_MILLISECONDS_H
+#define OSL_MILLISECONDS_H
 
 #include "osl/misc/cstdint.h"
 #include <string>
@@ -56,7 +56,7 @@ namespace misc
 } // namespace osl
 
 
-#endif //_REAL_TIME
+#endif // OSL_MILLISECONDS_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -7,7 +7,7 @@
 #include "osl/game_playing/speculativeModel.h"
 #include "osl/misc/lightMutex.h"
 #include "osl/misc/fixedCapacityVector.h"
-#include "osl/misc/realTime.h"
+#include "osl/misc/milliSeconds.h"
 #include <boost/thread/thread.hpp>
 #include <boost/thread/condition.hpp>
 #include <boost/scoped_ptr.hpp>

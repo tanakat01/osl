@@ -10,7 +10,6 @@
 #  include "osl/category/bigramPosition.h"
 #endif
 #include "osl/container/moveStack.h"
-#include "osl/misc/realTime.h"
 
 #ifdef USE_NTESUKI
 #  include "osl/ntesuki/ntesukiSearcher.h"
