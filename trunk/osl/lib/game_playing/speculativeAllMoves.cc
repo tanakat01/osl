@@ -232,9 +232,10 @@ SearchAllMoves::testMove(Move predicted_move)
   try
   {
     StatusLock lk(&status, &mutex, SEARCH2);
-    result = (seconds > 0)
-      ? player->searchWithSecondsForThisMove(*state, seconds)
-      : player->selectBestMove(*state, 0, 0, 120); // infty
+    if (seconds <= 0)
+      seconds = 120;
+    result = 
+      player->searchWithSecondsForThisMove(*state, search::TimeAssigned(MilliSeconds::Interval(seconds*1000)));
   }
   catch (std::exception& e)
   {

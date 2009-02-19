@@ -109,7 +109,7 @@ namespace osl
       /** @return time consumed in milliseconds */
       const MilliSeconds::Interval setUpTable(const GameState&, int pawn_value);
       template <class Searcher>
-      const MoveWithComment search(const GameState&, MilliSeconds::Interval);
+      const MoveWithComment search(const GameState&, const search::TimeAssigned&);
       template <class Searcher>
       bool isReasonableMoveBySearch(Searcher&, Move move, int pawn_sacrifice);
       template <class Searcher>
@@ -117,7 +117,7 @@ namespace osl
       template <class Searcher>
       static int pawnValueOfTurn(Player turn);
     public:
-      virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, int)=0;
+      virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
       void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
       /**
        * state で有力な手をいくつか選ぶ

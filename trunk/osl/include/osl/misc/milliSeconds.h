@@ -36,6 +36,7 @@ namespace misc
       }
       bool isInfinity() const { return interval == std::numeric_limits<int64_t>::max(); }
       const Interval operator+(Interval r) const { return Interval(interval + r.interval); }
+      const Interval operator-(Interval r) const { return Interval(interval - r.interval); }
     };
     explicit MilliSeconds(int64_t ms=0) : msec(ms) {}
     int64_t value() const { return msec; }

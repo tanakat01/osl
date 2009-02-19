@@ -343,7 +343,12 @@ SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
       && (limit - elapsed) < byoyomi 
       && config.next_iteration_coefficient > 1.0)
     setNextIterationCoefficient(1.0);
-  return searchWithSecondsForThisMove(state, seconds_for_this_move);
+  const int seconds_max = (byoyomi && (limit - elapsed) < byoyomi)
+    ? seconds_for_this_move
+    : std::min(seconds_for_this_move*5, std::max(seconds_for_this_move, (limit-elapsed)/2));
+  const search::TimeAssigned msec(MilliSeconds::Interval(seconds_for_this_move*1000),
+				  MilliSeconds::Interval(seconds_max*1000));
+  return searchWithSecondsForThisMove(state, msec);
 }
 
 void osl::game_playing::
