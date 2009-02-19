@@ -26,11 +26,11 @@ AlphaBeta2ProgressEvalPlayer::clone() const
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
-AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed
     = setUpTable(gs, pawnValueOfTurn<AlphaBeta2ProgressEval>(gs.state().getTurn()));
-  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
+  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
   searcher.reset();
   try 
   {
@@ -74,10 +74,10 @@ AlphaBeta2TestEvalPlayer::clone() const
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
-AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
-  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
+  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
   searcher.reset();
   try 
   {
@@ -120,10 +120,10 @@ AlphaBeta3TestEvalPlayer::clone() const
 }
 
 const osl::game_playing::MoveWithComment osl::game_playing::
-AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, int seconds)
+AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
-  const MilliSeconds::Interval msec(seconds*1000 - consumed.value());
+  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
   searcher.reset();
   try 
   {

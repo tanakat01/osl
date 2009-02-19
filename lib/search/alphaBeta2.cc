@@ -1124,6 +1124,42 @@ void osl::search::AlphaBeta2Tree<EvalT>::updateCheckmateCount()
 }
 
 template <class EvalT>
+int 
+osl::search::AlphaBeta2Tree<EvalT>::
+stableWidth(Player P) const
+{
+  return eval_t::captureValue(newPtypeO(alt(P),PAWN))*3/2+eval::delta(P);
+}
+
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
+updateRootPV(Player P, std::ostream& os, int result, Move m)
+{
+  const int width = stableWidth(P);
+  const bool new_stable = eval::betterThan(P, result, this->last_root_value-width);
+  const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
+  this->setStable(new_stable);
+  if (OslConfig::usiMode() && !this->root_ignore_moves)
+    UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
+			result*scale, 
+			m, &*pv[0].begin(), &*pv[0].end());
+  if (this->table->isVerbose()) {
+    showPV(std::cerr, result, m);
+  }
+}
+
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
+showFailLow(int result, Move m) const
+{
+  if (this->root_ignore_moves)
+    std::cerr << "[" << this->root_ignore_moves->size() << "] ";
+  std::cerr << " <" << std::setfill(' ') << std::setw(5) 
+	    << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN)))
+	    << " " << record::csa::show(m) << "\n";
+}
+
+template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 showPV(std::ostream& os, int result, Move m) const
 {
@@ -1289,13 +1325,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       best_move = m;
       best_value = result;
       makePV(m.getMove());
-      if (OslConfig::usiMode() && !this->root_ignore_moves)
-	UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
-			    best_value*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
-			    m.getMove(), &*pv[0].begin(), &*pv[0].end());
-      if (this->table->isVerbose()) {
-	showPV(std::cerr, result, m.getMove());
-      }
+      updateRootPV(P, std::cerr, result, m.getMove());
       if (eval::betterThan(P, result, window.beta(P))) {
 	assert(! this->isWinValue(alt(P), result));
 	break;
@@ -1370,7 +1400,7 @@ computeBestMoveIteratively(int limit, const int step,
     }
 
     MoveLogProb search_move;
-    alphaBetaSearchRoot(search_move, 0);
+    this->last_root_value = alphaBetaSearchRoot(search_move, 0);
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
@@ -1385,7 +1415,7 @@ computeBestMoveIteratively(int limit, const int step,
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
       try {
-	alphaBetaSearchRoot(search_move, limit_iterative);
+	this->last_root_value = alphaBetaSearchRoot(search_move, limit_iterative);
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1465,7 +1495,7 @@ computeBestMoveIteratively(int limit, const int step,
     while (true) {
       this->recorder.startSearch(limit);
       try {
-	alphaBetaSearchRoot(search_move, limit);
+	this->last_root_value = alphaBetaSearchRoot(search_move, limit);
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1709,6 +1739,32 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   try {
     // first move
     size_t i=0;
+    if (limit >= 1000)
+    {
+      // try asipration window if we have sufficient limit
+      const int root_alpha = this->last_root_value - this->stableWidth(P);
+      if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
+	const Window window_copy = window;
+	window.alpha(P) = root_alpha;
+	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
+	if (EvalTraits<P>::betterThan(result, root_alpha))
+	{
+	  window.alpha(P) = result + EvalTraits<P>::delta;
+	  best_move = moves[0];
+	  best_value = result;
+	  this->makePV(moves[0].getMove());
+	  this->updateRootPV(P, std::cerr, result, moves[0].getMove());
+	  ++i;
+	} 
+	else
+	{
+	  if (this->table->isVerbose())
+	    this->showFailLow(result, moves[0].getMove());
+	  this->setStable(false);
+	  window = window_copy;
+	}
+      }
+    }
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
       if (OslConfig::usiMode())
@@ -1719,18 +1775,13 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	best_move = m;
 	best_value = result;
 	this->makePV(m.getMove());
-	if (this->table->isVerbose()) {
-	  this->showPV(std::cerr, result, m.getMove());
-	}
-	if (OslConfig::usiMode() && !this->root_ignore_moves)
-	  UsiReporter::showPV(this->root_limit/200, this->nodeCount(), this->elapsed(),
-			      static_cast<int>(best_value*200.0/EvalT::captureValue(newPtypeO(alt(P),PAWN))), 
-			      m.getMove(), &*this->pv[0].begin(), &*this->pv[0].end());
+	this->updateRootPV(P, std::cerr, result, m.getMove());
 	if (eval::betterThan(P, result, window.beta(P))) {
 	  assert(! this->isWinValue(alt(P), result));
 	}
       }
     }
+    // other moves
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       this->template examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }

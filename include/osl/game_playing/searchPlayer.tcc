@@ -74,7 +74,7 @@ SearchPlayer::pawnValueOfTurn(Player turn)
 
 template <class Searcher>
 const osl::game_playing::MoveWithComment osl::game_playing::
-SearchPlayer::search(const GameState& state, MilliSeconds::Interval msec)
+SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 {
   Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
   searcher.setRootIgnoreMoves(root_ignore_moves);
@@ -103,9 +103,9 @@ SearchPlayer::search(const GameState& state, MilliSeconds::Interval msec)
   searcher.setBigramKillerMove(*bigram_ptr);
 #endif
   int deepening_step_for_this_move = config.deepening_step;
-  if (! msec.isInfinity())
+  if (! msec.standard.isInfinity())
   {
-    if (msec.toSeconds() < 10.0)
+    if (msec.standard.toSeconds() < 10.0)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
@@ -120,7 +120,7 @@ SearchPlayer::search(const GameState& state, MilliSeconds::Interval msec)
 					  deepening_step_for_this_move,
 					  config.initial_limit,
 					  config.node_limit,
-					  search::TimeAssigned(msec));
+					  msec);
   searching = false;
   
   fillMoveComment(best_move, state, table(), pawnValue<Searcher>());

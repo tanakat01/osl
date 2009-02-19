@@ -617,13 +617,8 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
       shared->tree[shared->parentID(tree_id)]->pv[0] = pv[0];
     }
   }  
-  if (show_pv && this->table->isVerbose()) {
-    showPV(std::cerr, result, m.getMove());
-    if (OslConfig::usiMode() && !this->root_ignore_moves)
-      UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
-			  result*100/eval_t::captureValue(newPtypeO(alt(P),PAWN)), 
-			  m.getMove(), &*pv[0].begin(), &*pv[0].end());
-  }
+  if (show_pv)
+    updateRootPV(P, std::cerr, result, m.getMove());
 }
 
 template <class EvalT>

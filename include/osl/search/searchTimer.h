@@ -41,10 +41,11 @@ namespace osl
       MilliSeconds last_tested;
       int next_node_count;
       double nps;
+      volatile bool stable;
 
       SearchTimerCommon() 
 	: start_time(MilliSeconds::now()), 
-	  next_iteration_coefficient(4.0), stop_all(0)
+	  next_iteration_coefficient(4.0), stop_all(0), stable(true)
       {
       }
     };
@@ -69,6 +70,8 @@ namespace osl
 	shared_timer->last_tested = start;
 	shared_timer->stop_all = false;
       }
+      void setStable(bool new_stable) { shared_timer->stable = new_stable; }
+      bool isStable() const { return shared_timer->stable; }
       bool hasSchedule() const {
 	Mutex::scoped_lock lk(mutex);
 	return ! shared_timer->assigned.standard.isInfinity();
