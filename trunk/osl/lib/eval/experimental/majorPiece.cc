@@ -633,6 +633,54 @@ BishopHead::eval(const NumEffectState &state)
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, 374544>,osl::NStages> osl::eval::experimental::KingRookBishop::table;
+
+void osl::eval::experimental::KingRookBishop::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
+KingRookBishop::eval(const NumEffectState &state)
+{
+  CArray<int, EvalStages> result; result.fill(0);
+  const CArray<Position,2> kings = {{
+      state.getKingPosition(BLACK),
+      state.getKingPosition(WHITE),
+    }};
+  for (int i = PtypeTraits<ROOK>::indexMin;
+       i < PtypeTraits<ROOK>::indexLimit;
+       ++i)
+  {
+    const Piece rook = state.getPieceOf(i);
+    if (!rook.isOnBoard())
+    {
+      continue;
+    }
+    for (int j = PtypeTraits<BISHOP>::indexMin;
+	 j < PtypeTraits<BISHOP>::indexLimit;
+	 ++j)
+    {
+      const Piece bishop = state.getPieceOf(j);
+      if (!bishop.isOnBoard())
+      {
+	continue;
+      }
+      for (int k = 0; k < EvalStages; ++k)
+      {
+	result[k] += table[k][index<BLACK>(kings[BLACK], rook, bishop)];
+	result[k] -= table[k][index<WHITE>(kings[WHITE], rook, bishop)];
+      }
+    }
+  }
+  return result;
+}
+
 
 namespace osl
 {

@@ -73,6 +73,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectAttack>(is);
   read_count += setUpOne<King25EffectYAttack>(is);
   read_count += setUpOne<ProgressBonus>(is);
+  read_count += setUpOne<ProgressAttackDefense>(is);
+  read_count += setUpOne<ProgressAttackDefenseAll>(is);
 
   // opening
   read_count += setUpOne<PieceStandOpening>(is);
@@ -196,6 +198,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KnightHeadOppPiecePawnOnStand>(is);
   read_count += setUpOne<KingXBothBlocked>(is);
   read_count += setUpOne<KingXBothBlockedY>(is);
+  read_count += setUpOne<KingRookBishop>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -354,6 +357,12 @@ TestEval::TestEval(const NumEffectState &state)
   LanceMobilityAll::eval(state, lance_mobility);
   recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
 					   progress.progress16(WHITE));
+  recalculated_value += ProgressAttackDefense::eval(
+    progress.progressAttack(BLACK), progress.progressDefense(WHITE),
+    progress.progressAttack(WHITE), progress.progressDefense(BLACK)) +
+    ProgressAttackDefenseAll::eval(
+      progress.progressAttack(BLACK), progress.progressDefense(WHITE),
+      progress.progressAttack(WHITE), progress.progressDefense(BLACK));
 
   knight_advance[0] = KnightAdvanceOpening::eval(state);
   knight_advance[1] = KnightAdvanceMidgame::eval(state);
@@ -407,9 +416,10 @@ TestEval::TestEval(const NumEffectState &state)
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
+    CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] = result[i] + result_y[i];
+      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i];
     }
   }
 
@@ -645,6 +655,12 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   
   recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
 					    progress.progress16(WHITE));
+  recalculated_value += ProgressAttackDefense::eval(
+    progress.progressAttack(BLACK), progress.progressDefense(WHITE),
+    progress.progressAttack(WHITE), progress.progressDefense(BLACK)) +
+    ProgressAttackDefenseAll::eval(
+      progress.progressAttack(BLACK), progress.progressDefense(WHITE),
+      progress.progressAttack(WHITE), progress.progressDefense(BLACK));
   King25EffectEachBoth::evalWithUpdate(new_state, last_move,
 				       king25_effect_each);
   
@@ -690,9 +706,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
+    CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(new_state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] += result[i] + result_y[i];
+      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i];
     }
   }
   {
