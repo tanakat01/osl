@@ -24,6 +24,39 @@ namespace osl
 	}
 	static CArray<int, 256> table;
       };
+      class ProgressAttackDefense
+      {
+      public:
+	enum { DIM = 256 };
+	static int eval(Progress16 black_attack, Progress16 white_defense,
+			Progress16 white_attack, Progress16 black_defense);
+	static void setUp(const Weights &weights);
+      private:
+	static int index(Progress16 attack, Progress16 defense)
+	{
+	  return attack.value() * 16 + defense.value();
+	}
+	static CArray<int, 256> table;
+      };
+
+      class ProgressAttackDefenseAll
+      {
+      public:
+	enum { DIM = 65536 };
+	static int eval(Progress16 black_attack,
+			Progress16 white_defense,
+			Progress16 white_attack, Progress16 black_defense);
+	static void setUp(const Weights &weights);
+      private:
+	static int index(Progress16 black_attack, Progress16 white_defense,
+			 Progress16 white_attack, Progress16 black_defense)
+	{
+	  return white_attack.value() +
+	    16 * (black_defense.value() +
+		  16 * (black_attack.value() * 16 + white_defense.value()));
+	}
+	static CArray<int, 65536> table;
+      };
     }
   }
 }
