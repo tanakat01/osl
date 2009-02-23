@@ -76,7 +76,7 @@ namespace osl
       uint64_t blocking;	// obsolete
       const MoveVector *root_ignore_moves; // acquaintance
       int last_root_value;
-      
+      Move last_root_move;
       explicit AlphaBeta2Common(const NumEffectState& s) 
 	: eval(s), blocking(0), root_ignore_moves(0), last_root_value(0)
       {
@@ -126,15 +126,16 @@ namespace osl
     public:
       typedef AlphaBeta2Window Window;
       size_t nodeCount() const { return node_count; }
-      void showPV(std::ostream&, int, Move) const;
-      void showFailLow(int result, Move m) const;
+      static int rootAlpha(Player P, int last_value);
+      static int stableThreshold(Player P, int last_value);
 
       template <Player P>
       const MoveLogProb nextMove();
     protected:
       void updateRootPV(Player P, std::ostream&, int, Move);
       bool isStable(Player P, int new_value) const;
-      int stableWidth(Player P) const;
+      void showPV(std::ostream&, int, Move, bool stable) const;
+      void showFailLow(int result, Move m) const;
 
       template <Player P> class NextMove;
       friend class NextMove<BLACK>;

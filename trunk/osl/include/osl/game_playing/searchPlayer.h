@@ -103,6 +103,8 @@ namespace osl
        * searchWithSecondsForThisMove を呼び出す
        */
       const MoveWithComment selectBestMove(const GameState&, int, int, int);
+      const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
+					    int byoyomi) const;
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;

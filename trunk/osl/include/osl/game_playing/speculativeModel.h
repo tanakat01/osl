@@ -4,6 +4,7 @@
 #define OSL_SPECULATIVEMODEL_H
 
 #include "osl/game_playing/computerPlayer.h"
+#include "osl/search/searchTimer.h"
 #include <boost/shared_ptr.hpp>
 
 namespace osl
@@ -29,7 +30,7 @@ namespace osl
       /**
        * @param byoyomi 対局条件を伝えるために利用
        */
-      virtual const MoveWithComment waitResult(Move last_move, int wait_for,
+      virtual const MoveWithComment waitResult(Move last_move, search::TimeAssigned,
 					       SearchPlayer& main_player,
 					       int byoyomi)=0;
 

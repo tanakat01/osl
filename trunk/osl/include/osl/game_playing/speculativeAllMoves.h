@@ -55,7 +55,7 @@ namespace osl
 	allowed = (new_max_threads > 0);
       }
 
-      const MoveWithComment waitResult(Move last_move, int wait_for,
+      const MoveWithComment waitResult(Move last_move, search::TimeAssigned wait_for,
 				       SearchPlayer& main_player, int byoyomi);
 
       void selectBestMoveCleanUp();
