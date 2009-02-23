@@ -331,24 +331,31 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
   return std::max(byoyomi, seconds_for_this_move);
 }
 
+
+const osl::search::TimeAssigned osl::game_playing::
+SearchPlayer::assignTime(const GameState& state, int limit, int elapsed,
+			 int byoyomi) const
+{
+  const int seconds_for_this_move
+    = secondsForThisMove(state, limit, elapsed, byoyomi);
+  const int seconds_max = (byoyomi && (limit - elapsed) < byoyomi)
+    ? seconds_for_this_move
+    : std::min(seconds_for_this_move*5, std::max(seconds_for_this_move, (limit-elapsed)/2));
+  return search::TimeAssigned(MilliSeconds::Interval(seconds_for_this_move*1000),
+			      MilliSeconds::Interval(seconds_max*1000));
+}
+
 const osl::game_playing::MoveWithComment osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
 			     int byoyomi)
 {
   if (EnterKing::canDeclareWin(state.state()))
     return MoveWithComment(Move::DeclareWin());
-  const int seconds_for_this_move
-    = secondsForThisMove(state, limit, elapsed, byoyomi);
   if (byoyomi > 0 
       && (limit - elapsed) < byoyomi 
       && config.next_iteration_coefficient > 1.0)
     setNextIterationCoefficient(1.0);
-  const int seconds_max = (byoyomi && (limit - elapsed) < byoyomi)
-    ? seconds_for_this_move
-    : std::min(seconds_for_this_move*5, std::max(seconds_for_this_move, (limit-elapsed)/2));
-  const search::TimeAssigned msec(MilliSeconds::Interval(seconds_for_this_move*1000),
-				  MilliSeconds::Interval(seconds_max*1000));
-  return searchWithSecondsForThisMove(state, msec);
+  return searchWithSecondsForThisMove(state, assignTime(state, limit, elapsed, byoyomi));
 }
 
 void osl::game_playing::

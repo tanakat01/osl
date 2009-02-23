@@ -81,11 +81,15 @@ stopSearchNow()
   return main_player->stopSearchNow();
 }
 
-int osl::game_playing::SpeculativeSearchPlayer::
+osl::search::TimeAssigned osl::game_playing::SpeculativeSearchPlayer::
 standardSearchSeconds(const GameState& state, int limit, int elapsed, int byoyomi) const
 {
-  return 
-    std::max(1, main_player->secondsForThisMove(state, limit, elapsed, byoyomi)-1);
+  search::TimeAssigned result = main_player->assignTime(state, limit, elapsed, byoyomi);
+  if (result.standard.value() > 2000) {
+    result.standard = result.standard - MilliSeconds::Interval(500);
+    result.max = result.max - MilliSeconds::Interval(500);
+  }
+  return result;
 }
 
 const osl::game_playing::MoveWithComment
@@ -98,7 +102,8 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
   MoveWithComment result = MoveWithComment(Move::INVALID());
   const Move last_move = state.moveHistory().lastMove();
 
-  const int wait_for = standardSearchSeconds(state, limit, elapsed, byoyomi);
+  const search::TimeAssigned wait_for
+    = standardSearchSeconds(state, limit, elapsed, byoyomi);
   
   if (last_move.isNormal())
     result = speculative->waitResult(last_move, wait_for, *main_player,

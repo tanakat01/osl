@@ -20,6 +20,7 @@
 #include <exception>
 #include <iostream>
 #include <unistd.h>
+#include <cmath>
 
 osl::game_playing::SpeculativeAllMoves::
 ResultVector::ResultVector()
@@ -234,8 +235,9 @@ SearchAllMoves::testMove(Move predicted_move)
     StatusLock lk(&status, &mutex, SEARCH2);
     if (seconds <= 0)
       seconds = 120;
+    const MilliSeconds::Interval msec(seconds*1000);
     result = 
-      player->searchWithSecondsForThisMove(*state, search::TimeAssigned(MilliSeconds::Interval(seconds*1000)));
+      player->searchWithSecondsForThisMove(*state, search::TimeAssigned(msec, msec*5));
   }
   catch (std::exception& e)
   {
@@ -402,13 +404,13 @@ stopAll()
 
 const osl::game_playing::MoveWithComment
 osl::game_playing::SpeculativeAllMoves::
-waitResult(Move last_move, int wait_for,
+waitResult(Move last_move, search::TimeAssigned wait_for,
 	   SearchPlayer& main_player, int byoyomi)
 {
   if (! allowed || ! searcher)
     return MoveWithComment(Move::INVALID());
 
-  last_search_seconds = wait_for;
+  last_search_seconds = (int)ceil(wait_for.standard.toSeconds());
   has_byoyomi = (byoyomi > 0);
   
   const time_t start_time = time(0);
@@ -419,9 +421,10 @@ waitResult(Move last_move, int wait_for,
   if (searcher->currentMove() != last_move)
   {
     stop_now = true;
-    wait_for = 0;
+    wait_for = search::TimeAssigned(MilliSeconds::Interval(0));
   }
-  const time_t stop_time = start_time + wait_for;
+  // const time_t standard_time = start_time + ceil(wait_for.standard.toSeconds());
+  const time_t stop_time = start_time + ceil(wait_for.max.toSeconds());
 
   if (searcher->isFinished())
   {
@@ -430,14 +433,17 @@ waitResult(Move last_move, int wait_for,
     return MoveWithComment(Move::INVALID());
   }
   {
-    MilliSeconds::Interval wait_msec(wait_for*1000);
-    wait_msec = wait_msec + (start_time_msec - searcher->startTime());
-    searcher->setTimeAssign(search::TimeAssigned(wait_msec));
+    char ctime_buf[64];
+    std::cerr << "wait for (" << wait_for.standard.toSeconds()
+	      << "/" << wait_for.max.toSeconds()
+	      << ") "
+	      << ctime_r(&stop_time, ctime_buf);
+    const MilliSeconds::Interval diff = (start_time_msec - searcher->startTime());
+    wait_for.standard = wait_for.standard + diff;
+    wait_for.max = wait_for.max + diff;
+    searcher->setTimeAssign(wait_for);
   }
   {
-    char ctime_buf[64];
-    std::cerr << "wait for (" << wait_for << ") "
-	      << ctime_r(&stop_time, ctime_buf);
     int wait_count = 0;
     while (true)
     {

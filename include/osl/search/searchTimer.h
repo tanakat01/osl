@@ -71,7 +71,7 @@ namespace osl
 	shared_timer->stop_all = false;
       }
       void setStable(bool new_stable) { shared_timer->stable = new_stable; }
-      bool isStable() const { return shared_timer->stable; }
+      bool isStableNow() const { return shared_timer->stable; }
       bool hasSchedule() const {
 	Mutex::scoped_lock lk(mutex);
 	return ! shared_timer->assigned.standard.isInfinity();
