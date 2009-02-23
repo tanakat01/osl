@@ -575,6 +575,31 @@ void osl::eval::experimental::King25EffectY2::setUp(const Weights &weights)
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::King25EffectSupported::ONE_DIM>, osl::EvalStages>
+osl::eval::experimental::King25EffectSupported::table;
+osl::misc::CArray<osl::misc::CArray<int, osl::eval::experimental::King25EffectSupportedY::ONE_DIM>, osl::EvalStages>
+osl::eval::experimental::King25EffectSupportedY::table;
+
+void osl::eval::experimental::King25EffectSupported::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::King25EffectSupportedY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
 
 osl::misc::CArray<int, osl::eval::experimental::King25EffectBoth::DIM/2>
 osl::eval::experimental::King25EffectBoth::attack_table;
@@ -598,10 +623,12 @@ void
  osl::eval::experimental::King25EffectBoth::countEffectAndPiecesBoth(
   const osl::state::NumEffectState &state,
   PieceMask& mask,
+  PieceMask& supported_mask,
   int &attack_effect,
   int &attack_piece,
   int &defense_effect,
-  int &defense_piece)
+  int &defense_piece,
+  int &attack_piece_supported)
 {
   const Position king = state.getKingPosition(alt(Attack));
   const int min_x = std::max(1, king.x() - 2);
@@ -627,6 +654,8 @@ void
   attack_piece = std::min(16,  attack_mask.countBit());
   PieceMask defense_mask = mask & state.getOnBoardMask(alt(Attack));
   defense_piece = std::min(16,  defense_mask.countBit());
+  supported_mask = attack_mask & state.effectedMask(Attack);
+  attack_piece_supported = std::min(16, supported_mask.countBit());
 }
 
 
@@ -1411,8 +1440,8 @@ namespace osl
       template class King25EmptyAbs<true>;
       template class King25EmptyAbs<false>;
 
-      template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, PieceMask&, int&, int&, int&, int&);
-      template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, PieceMask&, int&, int&, int&, int&);
+      template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&);
+      template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&);
 
       template class King25EffectCount<-1>;
       template class King25EffectCount<0>;

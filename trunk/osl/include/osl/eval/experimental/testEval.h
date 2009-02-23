@@ -71,6 +71,7 @@ namespace osl
 #endif
 	CArray<PieceMask, 2> pin_mask;
 	CArray<PieceMask, 2> effect25; // index: owner of king
+	CArray<PieceMask, 2> effect25_supported; // index: owner of king
 	// flat
 	int progress_independent_value, // should be renamed to piece
 	  recalculated_value, piece_pair_value;
@@ -84,7 +85,8 @@ namespace osl
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
 	int black_attack_effect, black_attack_piece,
-	  white_attack_effect, white_attack_piece;
+	  white_attack_effect, white_attack_piece,
+	  black_attack_supported_piece, white_attack_supported_piece;
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
 	CArray<int, EvalStages> knight_advance, rook_effect, bishop_effect; // opening, ending

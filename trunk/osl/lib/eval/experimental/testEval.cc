@@ -199,6 +199,10 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBothBlocked>(is);
   read_count += setUpOne<KingXBothBlockedY>(is);
   read_count += setUpOne<KingRookBishop>(is);
+  read_count += setUpOne<PromotedMinorPiecesY>(is);
+  read_count += setUpOne<King25EffectSupported>(is);
+  read_count += setUpOne<King25EffectSupportedY>(is);
+  read_count += setUpOne<NonPawnAttackedKingRelative>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -374,11 +378,15 @@ TestEval::TestEval(const NumEffectState &state)
   King25EffectEachBoth::eval(state, king25_effect_each);
 
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state, effect25[WHITE],
+						    effect25_supported[WHITE],
 						    black_attack_effect, black_attack_piece,
-						    white_defense_effect, white_defense_piece);
+						    white_defense_effect, white_defense_piece,
+						    black_attack_supported_piece);
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, effect25[BLACK],
+						    effect25_supported[BLACK],
 						    white_attack_effect, white_attack_piece,
-						    black_defense_effect, black_defense_piece);
+						    black_defense_effect, black_defense_piece,
+						    white_attack_supported_piece);
   recalculated_value +=
     King25EffectAttack::eval(state,
 			     black_attack_effect,
@@ -416,10 +424,22 @@ TestEval::TestEval(const NumEffectState &state)
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
+    CArray<int, EvalStages> result_supported =
+      King25EffectSupported::eval(black_attack_piece,
+				  white_attack_piece,
+				  black_attack_supported_piece,
+				  white_attack_supported_piece);
+    CArray<int, EvalStages> result_supported_y =
+      King25EffectSupportedY::eval(black_attack_piece,
+				   white_attack_piece,
+				   black_attack_supported_piece,
+				   white_attack_supported_piece,
+				   state.getKingPosition<BLACK>().y(),
+				   state.getKingPosition<WHITE>().y());
     CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i];
+      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i];
     }
   }
 
@@ -594,16 +614,26 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     const BoardMask mask = new_state.changedEffects();
     const bool update_black = mask.anyInRange(Board_Mask_Table5x5.mask(kw)); // black attack to white
     const bool update_white = mask.anyInRange(Board_Mask_Table5x5.mask(kb));
-    if (update_black) 
+    if (update_black ||
+	(effect25_supported[WHITE] & new_state.effectedMask(BLACK)) !=
+	effect25_supported[WHITE] ||
+	(~effect25_supported[WHITE] & effect25[WHITE] & ~new_state.effectedMask(BLACK)) !=
+	(~effect25_supported[WHITE] & effect25[WHITE]))
       King25EffectBoth::countEffectAndPiecesBoth<BLACK>(
-	new_state, effect25[WHITE], 
+	new_state, effect25[WHITE], effect25_supported[WHITE],
 	black_attack_effect, black_attack_piece,
-	white_defense_effect, white_defense_piece);
-    if (update_white)
+	white_defense_effect, white_defense_piece,
+	black_attack_supported_piece);
+    if (update_white ||
+	(effect25_supported[BLACK] & new_state.effectedMask(WHITE)) !=
+	effect25_supported[BLACK] ||
+	(~effect25_supported[BLACK] & effect25[BLACK] & ~new_state.effectedMask(WHITE)) !=
+	(~effect25_supported[BLACK] & effect25[BLACK]))
       King25EffectBoth::countEffectAndPiecesBoth<WHITE>(
-	new_state, effect25[BLACK], 
+	new_state, effect25[BLACK], effect25_supported[BLACK],
 	white_attack_effect, white_attack_piece,
-	black_defense_effect, black_defense_piece);
+	black_defense_effect, black_defense_piece,
+	white_attack_supported_piece);
   }
   progress.update(new_state, last_move);
 
@@ -706,10 +736,22 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
+    CArray<int, EvalStages> result_supported =
+      King25EffectSupported::eval(black_attack_piece,
+				  white_attack_piece,
+				  black_attack_supported_piece,
+				  white_attack_supported_piece);
+    CArray<int, EvalStages> result_supported_y =
+      King25EffectSupportedY::eval(black_attack_piece,
+				   white_attack_piece,
+				   black_attack_supported_piece,
+				   white_attack_supported_piece,
+				   new_state.getKingPosition<BLACK>().y(),
+				   new_state.getKingPosition<WHITE>().y());
     CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(new_state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i];
+      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i];
     }
   }
   {
@@ -822,11 +864,15 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
   int black_attack_effect, black_attack_piece, black_defense_effect, black_defense_piece,
     white_attack_effect, white_attack_piece, white_defense_effect, white_defense_piece;
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state, effect25[WHITE],
+						    effect25_supported[WHITE],
 						    black_attack_effect, black_attack_piece,
-						    white_defense_effect, white_defense_piece);
+						    white_defense_effect, white_defense_piece,
+						    black_attack_supported_piece);
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, effect25[BLACK],
+						    effect25_supported[BLACK],
 						    white_attack_effect, white_attack_piece,
-						    black_defense_effect, black_defense_piece);
+						    black_defense_effect, black_defense_piece,
+						    white_attack_supported_piece);
   debug_info.values[TestEvalDebugInfo::KING25_EFFECT] =
     King25EffectBoth::eval(state,
 			   black_attack_effect,
