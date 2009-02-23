@@ -799,6 +799,7 @@ namespace osl
 
       class PromotedMinorPieces
       {
+	friend class PromotedMinorPiecesY;
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -808,17 +809,25 @@ namespace osl
 	  Move moved,
 	  const CArray<int, EvalStages> &last_values);
 	template <int Sign>
-	static void adjust(int index, CArray<int, EvalStages> &result);
+	static void adjust(int index, int index_attack, int index_defense,
+			   CArray<int, EvalStages> &result);
       private:
 	template <Player P>
 	static void evalOne(const NumEffectState &state,
 			    const PieceMask promoted,
 			    CArray<int, EvalStages> &result);
+	template <bool attack, Player owner>
+	static int indexY(const Position king, int x_diff)
+	{
+	  const int y = (owner == BLACK ? king.y() : 10 - king.y());
+	  return x_diff + (y - 1) * 9 + (attack ? 0 : 81);
+	}
 	static CArray<CArray<int, 9>, NStages> table;
+	static CArray<CArray<int, 162>, NStages> y_table;
       };
-
       class NonPawnAttacked
       {
+	friend class NonPawnAttackedKingRelative;
       public:
 	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -829,14 +838,206 @@ namespace osl
 	  const CArray<PieceMask, 2> &effected_mask,
 	  PairEvalStage &last_value_and_out);
 	template <int Sign>
-	static void adjust(int black, int white, PairEvalStage &result);
+	static void adjust(int black, int white,
+			int black_turn_king_attack,
+			int black_turn_king_defense,
+			int white_turn_king_attack,
+			int white_turn_king_defense,
+			   PairEvalStage &result);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype)
 	{
 	  return ptype + (same_turn ? 0 : PTYPE_SIZE) +
 	    (has_support ? 0 : PTYPE_SIZE * 2);
 	}
+	template <bool Attack>
+	static int indexK(Position king, bool same_turn, bool has_support,
+			  Position position, Player owner, Ptype ptype)
+	{
+	  const int x_diff = std::abs(position.x() - king.x());
+	  const int y_diff = (owner == BLACK ?
+			      position.y() - king.y() :
+			      king.y() - position.y());
+	  return ((ptype + (same_turn ? 0 : PTYPE_SIZE) +
+		   (has_support ? 0 : PTYPE_SIZE * 2)) * 9 + x_diff) * 17 +
+	    y_diff + 8 + (Attack ? 0 : 9792);
+	}
+	template <bool Attack>
+	static int indexK(Position king, bool same_turn, bool has_support,
+			  Piece piece)
+	{
+	  return indexK<Attack>(king, same_turn, has_support,
+				piece.position(), piece.owner(),
+				piece.ptype());
+	}
+
+	template <Player Attacked>
+	static void updateEffectChanged(
+	  const NumEffectState &state,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  const CArray<PieceMask, 2> &new_mask,
+	  int moved_piece_number,
+	  PairEvalStage &result)
+	{
+	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
+					 state.getKingPosition<WHITE>() }};
+	  // old without, new with
+	  PieceMask black_old = (~effected_mask[PlayerTraits<Attacked>::opponent]) & new_mask[PlayerTraits<Attacked>::opponent] & state.getOnBoardMask(Attacked);
+	  black_old.reset(moved_piece_number);
+	  while (black_old.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_old.takeOneBit());
+	    const bool has_support =
+	      new_mask[Attacked].test(piece.number());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, has_support, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, has_support, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+
+	  // old with, new without
+	  PieceMask black_new = effected_mask[PlayerTraits<Attacked>::opponent] & (~new_mask[PlayerTraits<Attacked>::opponent]) & state.getOnBoardMask(Attacked);
+	  black_new.reset(moved_piece_number);
+	  while (black_new.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_new.takeOneBit());
+	    const bool has_support =
+	      effected_mask[PlayerTraits<Attacked>::index].test(piece.number());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, has_support, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, has_support, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	  // old with, new with, self with, self without
+	  PieceMask black_self_old = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	    effected_mask[Attacked] & (~new_mask[Attacked]) & state.getOnBoardMask(Attacked);
+	  black_self_old.reset(moved_piece_number);
+	  while (black_self_old.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, false, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, false, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
+	    const int index_black_turn_old =
+	      index(Attacked == BLACK, true, piece.ptype());
+	    const int index_white_turn_old =
+	      index(Attacked == WHITE, true, piece.ptype());
+	    const int index_king_black_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	    const int index_king_black_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn_old, index_white_turn_old,
+	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
+	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
+	      result);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	  // old with, new with, self without, self with
+	  PieceMask black_self_new = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	    (~effected_mask[Attacked]) & new_mask[Attacked] & state.getOnBoardMask(Attacked);
+	  black_self_new.reset(moved_piece_number);
+	  while (black_self_new.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, true, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, true, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
+	    const int index_black_turn_old =
+	      index(Attacked == BLACK, false, piece.ptype());
+	    const int index_white_turn_old =
+	      index(Attacked == WHITE, false, piece.ptype());
+	    const int index_king_black_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	    const int index_king_black_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
+
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn_old, index_white_turn_old,
+	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
+	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
+	      result);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	}
+	static CArray<int, 64> opening_table;
+	static CArray<int, 64> ending_table;
 	static CArray<CArray<int, 64>,NStages> table;
+	static CArray<CArray<int, 19584>,NStages> king_table;
+      };
+
+      class NonPawnAttackedKingRelative
+      {
+      public:
+	enum { ONE_DIM = 19584, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+      };
+
+      class PromotedMinorPiecesY
+      {
+      public:
+	enum { ONE_DIM = 162, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
 
       class PawnPtypeOPtypeOY

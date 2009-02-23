@@ -185,10 +185,12 @@ namespace osl
 	static void countEffectAndPiecesBoth(
 	  const osl::state::NumEffectState &state,
 	  PieceMask& effect25,
+	  PieceMask& effect_supported,
 	  int &attack_effect,
 	  int &attack_piece,
 	  int &defense_effect,
-	  int &defence_piece);
+	  int &defence_piece,
+	  int &attack_piece_supported);
 	enum { DIM = 17 * 128 * 2};
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
@@ -385,6 +387,69 @@ namespace osl
 	  const int white_index = index(state.getKingPosition<BLACK>().y(),
 					white_attack_effect, white_attack_piece,
 					white_stand_count);
+	  CArray<int, EvalStages> result =
+	    {{
+		table[0][black_index] - table[0][white_index],
+		table[1][black_index] - table[1][white_index],
+		table[2][black_index] - table[2][white_index],
+	      }};
+	  return result;
+	}
+      };
+      class King25EffectSupported
+      {
+      public:
+	enum { ONE_DIM = 17 * 17, DIM = ONE_DIM * EvalStages };
+      private:
+	static int index(int piece_count, int supported)
+	{
+	  return supported * 17 + piece_count;
+	}
+	static CArray<CArray<int, ONE_DIM>, 3> table;
+      public:
+	static void setUp(const Weights &weights);
+	static CArray<int, EvalStages> eval(
+	  int black_attack_piece,
+	  int white_attack_piece,
+	  int black_attack_supported_piece, int white_attack_supported_piece)
+	{
+	  const int black_index = index(black_attack_piece,
+					black_attack_supported_piece);
+	  const int white_index = index(white_attack_piece,
+					white_attack_supported_piece);
+	  CArray<int, EvalStages> result =
+	    {{
+		table[0][black_index] - table[0][white_index],
+		table[1][black_index] - table[1][white_index],
+		table[2][black_index] - table[2][white_index],
+	      }};
+	  return result;
+	}
+      };
+      class King25EffectSupportedY
+      {
+      public:
+	enum { ONE_DIM = 17 * 17 * 9, DIM = ONE_DIM * EvalStages };
+      private:
+	static int index(int piece_count, int supported, int y)
+	{
+	  return (supported * 17 + piece_count) * 9 + y - 1;
+	}
+	static CArray<CArray<int, ONE_DIM>, 3> table;
+      public:
+	static void setUp(const Weights &weights);
+	static CArray<int, EvalStages> eval(
+	  int black_attack_piece,
+	  int white_attack_piece,
+	  int black_attack_supported_piece, int white_attack_supported_piece,
+	  int black_king_y, int white_king_y)
+	{
+	  const int black_index = index(black_attack_piece,
+					black_attack_supported_piece,
+					10 - white_king_y);
+	  const int white_index = index(white_attack_piece,
+					white_attack_supported_piece,
+					black_king_y);
 	  CArray<int, EvalStages> result =
 	    {{
 		table[0][black_index] - table[0][white_index],
