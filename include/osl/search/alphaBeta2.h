@@ -75,10 +75,10 @@ namespace osl
       CArray<killer_t, MaxDepth> killers;
       uint64_t blocking;	// obsolete
       const MoveVector *root_ignore_moves; // acquaintance
-      int last_root_value;
+      vector<int> last_root_value;
       Move last_root_move;
       explicit AlphaBeta2Common(const NumEffectState& s) 
-	: eval(s), blocking(0), root_ignore_moves(0), last_root_value(0)
+	: eval(s), blocking(0), root_ignore_moves(0)
       {
       }
     };

@@ -1156,12 +1156,20 @@ template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 updateRootPV(Player P, std::ostream& os, int result, Move m)
 {
-  const int threshold = stableThreshold(P, this->last_root_value);
+  const int last_root_value = this->last_root_value.size() ? this->last_root_value.back() : 0;
+  const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
   if (new_stable && m != this->last_root_move
       && (See::see(state(), m) < -eval::Ptype_Eval_Table.value(KNIGHT)*2
 	  || eval::betterThan(P, result, eval_t::captureValue(newPtypeO(alt(P),KING))))) {
     new_stable = false;
+  }
+  if (new_stable && this->last_root_value.size() > 1) {
+    const int last_root_value2 = this->last_root_value[this->last_root_value.size()-2];
+    const int threshold2 = stableThreshold(P, last_root_value2);
+    if (eval::betterThan(P, threshold2, result)
+	&& eval::betterThan(P, last_root_value2, last_root_value))
+      new_stable = false;
   }
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
   this->setStable(new_stable);
@@ -1430,7 +1438,7 @@ computeBestMoveIteratively(int limit, const int step,
     }
 
     MoveLogProb search_move;
-    this->last_root_value = alphaBetaSearchRoot(search_move, 0);
+    this->last_root_value.push_back(alphaBetaSearchRoot(search_move, 0));
     this->last_root_move = search_move.getMove();
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
@@ -1443,7 +1451,7 @@ computeBestMoveIteratively(int limit, const int step,
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
       try {
-	this->last_root_value = alphaBetaSearchRoot(search_move, limit_iterative);
+	this->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
 	this->last_root_move = search_move.getMove();
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
@@ -1523,7 +1531,7 @@ computeBestMoveIteratively(int limit, const int step,
     while (true) {
       this->recorder.startSearch(limit);
       try {
-	this->last_root_value = alphaBetaSearchRoot(search_move, limit);
+	this->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
 	this->last_root_move = search_move.getMove();
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
@@ -1771,7 +1779,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (limit >= 1000)
     {
       // try asipration window if we have sufficient limit
-      const int root_alpha = this->rootAlpha(P, this->last_root_value);
+      const int root_alpha = this->rootAlpha(P, this->last_root_value.size() ? this->last_root_value.back() : 0);
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
@@ -1815,6 +1823,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->template examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
   } catch (misc::NoMoreTime&) {
+    assert(best_value % 2 == 0);
+    record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
+			  best_value);
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
       if (this->table->verboseLevel() > 1)
