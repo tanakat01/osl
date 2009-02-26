@@ -102,9 +102,9 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   MoveVector tried_moves;
   volatile Status& status;
   boost::mutex& mutex;
-  int index;
-  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent) 
-    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1)
+  int index, seconds;
+  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent, int sec) 
+    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1), seconds(sec)
   {
   }
   Move pickUpMove()
@@ -116,7 +116,8 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 	StatusLock lk(&status, &mutex, PREDICTION2);
 	player.setRootIgnoreMoves(&tried_moves);
 	player.setVerbose(0);
-	result = player.selectBestMove(state, 0, 0, 1);
+	const int sec = std::max(1, seconds/10);
+	result = player.selectBestMove(state, 0, 0, sec);
 	player.setRootIgnoreMoves(0);
 	player.setVerbose(1);
       }
@@ -171,7 +172,7 @@ SearchAllMoves::setUp(const GameState& main_state,
     player->setVerbose(1);
     player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 §Œ»æ ¨
     state = main_state.clone();
-    generator.reset(new Generator(*state, *player, *this));
+    generator.reset(new Generator(*state, *player, *this, standard_seconds));
     seconds = standard_seconds;
   }
   catch (std::exception& e)

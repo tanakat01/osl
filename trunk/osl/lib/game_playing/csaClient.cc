@@ -36,7 +36,10 @@ CsaClient::readAndProcessCommand()
     std::cerr << "\nCsaClient start waiting ";
     const time_t now = time(0);
     std::cerr << ctime_r(&now, ctime_buf) 
-	      << state->state();
+	      << state->state()
+	      << "TIME[" << time_keeper.timeElapsed(BLACK)
+	      << ":" << time_keeper.timeElapsed(WHITE)
+	      << "] ";
     const MoveStack& history = state->moveHistory();
     const vector<int>& eval_history = state->evalStack();
     for (int i=1; i<=8 && history.hasLastMove(i); ++i) {
@@ -95,7 +98,10 @@ CsaClient::readAndProcessCommand()
       throw EndGame();
     }
     if (! silent) {
-      std::cerr << state->state();
+      std::cerr << state->state()
+		<< "TIME[" << time_keeper.timeElapsed(BLACK)
+		<< ":" << time_keeper.timeElapsed(WHITE)
+		<< "] ";
       const MoveStack& history = state->moveHistory();
       const vector<int>& eval_history = state->evalStack();
       for (int i=1; i<=8 && history.hasLastMove(i); ++i) {

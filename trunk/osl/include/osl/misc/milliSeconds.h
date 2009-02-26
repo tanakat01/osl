@@ -52,7 +52,14 @@ namespace misc
     static const MilliSeconds now();
     double elapsedSeconds() const { return (now() - *this).toSeconds(); }
   };
-
+  inline const bool operator==(MilliSeconds l, MilliSeconds r)
+  {
+    return l.value() == r.value();
+  }
+  inline const bool operator==(MilliSeconds::Interval l, MilliSeconds::Interval r)
+  {
+    return l.value() == r.value();
+  }
 } // namespace misc
   using misc::MilliSeconds;
 } // namespace osl
