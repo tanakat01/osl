@@ -1823,6 +1823,206 @@ KnightHead::eval(const NumEffectState &state)
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, 1024>,3> osl::eval::experimental::NonPawnAttackedPtype::table;
+
+void osl::eval::experimental::
+NonPawnAttackedPtype::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::
+NonPawnAttackedPtype::eval(const NumEffectState &state,
+			   CArray<PieceMask, 40> &attacked_mask,
+			   PairEvalStage &result)
+{
+  result = PairEvalStage();
+  PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
+  black_attacked.reset(state.getKingPiece<BLACK>().number());
+  mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
+  black_attacked.clearBit<PAWN>();
+  black_attacked.orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
+  while (black_attacked.any())
+  {
+    const Piece piece = state.getPieceOf(black_attacked.takeOneBit());
+    const bool with_support = state.effectedMask(BLACK).test(piece.number());
+    PieceMask attacking =
+      state.getEffect(piece.position()) & state.getOnBoardMask(WHITE);
+    attacked_mask[piece.number()] = attacking;
+    
+    while (attacking.any())
+    {
+      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+      const int index_black_turn = index(true, with_support,
+					 piece.ptype(), attack.ptype());
+      const int index_white_turn = index(false, with_support,
+					 piece.ptype(), attack.ptype());
+      adjust<1>(index_black_turn, index_white_turn, result);
+    }
+  }
+  PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
+  white_attacked.reset(state.getKingPiece<WHITE>().number());
+  mask_t white_ppawn = state.promotedPieces().getMask<PAWN>() & white_attacked.selectBit<PAWN>();
+  white_attacked.clearBit<PAWN>();
+  white_attacked.orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
+  while (white_attacked.any())
+  {
+    const Piece piece = state.getPieceOf(white_attacked.takeOneBit());
+    const bool with_support = state.effectedMask(WHITE).test(piece.number());
+    PieceMask attacking =
+      state.getEffect(piece.position()) & state.getOnBoardMask(BLACK);
+    attacked_mask[piece.number()] = attacking;
+    while (attacking.any())
+    {
+      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+      const int index_black_turn = index(false, with_support,
+					 piece.ptype(), attack.ptype());
+      const int index_white_turn = index(true, with_support,
+					 piece.ptype(), attack.ptype());
+      adjust<-1>(index_black_turn, index_white_turn, result);
+    }
+  }
+}
+
+void osl::eval::experimental::
+NonPawnAttackedPtype::evalWithUpdateBang(
+  const NumEffectState &state,
+  Move moved,
+  const CArray<PieceMask, 2> &effected,
+  CArray<PieceMask, 40> &attacked_mask,
+  PairEvalStage &result)
+{
+  CArray<PieceMask, 2> effected_mask = effected;
+  effected_mask[0].clearBit<KING>();
+  effected_mask[1].clearBit<KING>();
+  CArray<PieceMask, 2> new_mask = {{
+      state.effectedMask(BLACK),
+      state.effectedMask(WHITE)
+    }};
+  mask_t black_ppawn =
+    new_mask[0].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+  mask_t white_ppawn =
+    new_mask[1].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+  new_mask[0].clearBit<PAWN>();
+  new_mask[1].clearBit<PAWN>();
+  new_mask[0].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
+  new_mask[1].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
+  new_mask[0].clearBit<KING>();
+  new_mask[1].clearBit<KING>();
+  const Piece p = state.getPieceAt(moved.to());
+  const Ptype captured = moved.capturePtype();
+  int captured_number = -1;
+  if (captured != PTYPE_EMPTY && captured != PAWN)
+  {
+    PieceMask captured_mask =
+      effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
+      (~state.getOnBoardMask(WHITE));
+    captured_number = captured_mask.takeOneBit();
+  }
+  if (!moved.isDrop() && moved.oldPtype() != PAWN)
+  {
+    if (effected_mask[alt(p.owner())].test(p.number()))
+    {
+      const bool has_support = effected_mask[p.owner()].test(p.number());
+      PieceMask attacking = attacked_mask[p.number()];
+      if (captured_number != -1)
+      {
+	if (attacking.test(captured_number))
+	{
+	  if (p.owner() == BLACK)
+	  {
+	    evalOnePiece<false>(p.owner(), moved.oldPtype(), captured,
+				has_support, result);
+	  }
+	  else
+	  {
+	    evalOnePiece<true>(p.owner(), moved.oldPtype(), captured,
+			       has_support, result);
+	  }
+	  attacking.reset(captured_number);
+	}
+      }
+      while (attacking.any())
+      {
+	const Piece attack = state.getPieceOf(attacking.takeOneBit());
+	if (p.owner() == BLACK)
+	{
+	  evalOnePiece<false>(p.owner(), moved.oldPtype(), attack.ptype(),
+			      has_support, result);
+	}
+	else
+	{
+	  evalOnePiece<true>(p.owner(), moved.oldPtype(), attack.ptype(),
+			      has_support, result);
+	}
+      }
+    }
+  }
+  if (new_mask[alt(p.owner())].test(p.number()))
+  {
+    const bool has_support = new_mask[p.owner()].test(p.number());
+    PieceMask attacking =
+      state.getEffect(moved.to()) & state.getOnBoardMask(alt(p.owner()));
+    attacked_mask[p.number()] = attacking;
+    while (attacking.any())
+    {
+      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+      if (p.owner() == BLACK)
+      {
+	evalOnePiece<true>(p.owner(), p.ptype(), attack.ptype(),
+			   has_support, result);
+      }
+      else
+      {
+	evalOnePiece<false>(p.owner(), p.ptype(), attack.ptype(),
+			    has_support, result);
+      }
+    }
+  }
+  if (captured_number != -1)
+  {
+    const bool has_support = effected_mask[alt(moved.player())].test(captured_number);
+    PieceMask attacking = attacked_mask[captured_number];
+    if (attacking.test(p.number()))
+    {
+      if (p.owner() == BLACK)
+      {
+	evalOnePiece<true>(alt(p.owner()), captured, moved.oldPtype(),
+			   has_support, result);
+      }
+      else
+      {
+	evalOnePiece<false>(alt(p.owner()), captured, moved.oldPtype(),
+			   has_support, result);
+      }
+      attacking.reset(p.number());
+    }
+    while (attacking.any())
+    {
+      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+      if (p.owner() == BLACK)
+      {
+	evalOnePiece<true>(alt(p.owner()), captured, attack.ptype(),
+			   has_support, result);
+      }
+      else
+      {
+	evalOnePiece<false>(alt(p.owner()), captured, attack.ptype(),
+			   has_support, result);
+      }
+    }
+  }
+  updateChanged<BLACK>(state, p, moved, captured_number,
+		       effected_mask, new_mask, attacked_mask, result);
+  updateChanged<WHITE>(state, p, moved, captured_number,
+		       effected_mask, new_mask, attacked_mask, result);
+}
+
 namespace osl
 {
   namespace eval

@@ -203,6 +203,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectSupported>(is);
   read_count += setUpOne<King25EffectSupportedY>(is);
   read_count += setUpOne<NonPawnAttackedKingRelative>(is);
+  read_count += setUpOne<NonPawnAttackedPtype>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -527,6 +528,7 @@ TestEval::TestEval(const NumEffectState &state)
   effected_mask_for_attacked[WHITE].orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
   nosupport = KingPieceRelativeNoSupport::eval(state);
   NonPawnAttacked::eval(state, non_pawn_attacked);
+  NonPawnAttackedPtype::eval(state, attacked_mask, non_pawn_attacked_ptype);
   knight_head = KnightHead::eval(state);
 
   ptype_yy = PtypeYY::eval(state);
@@ -823,6 +825,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 				      last_move,
 				      effected_mask_for_attacked,
 				      non_pawn_attacked);
+  NonPawnAttackedPtype::evalWithUpdateBang(
+    new_state, last_move, effected_mask_for_attacked,
+    attacked_mask, non_pawn_attacked_ptype);
   effected_mask[BLACK] =
     effected_mask_for_attacked[BLACK] =
     new_state.effectedMask(BLACK);
