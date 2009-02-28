@@ -28,6 +28,8 @@ NumEffectState::NumEffectState(const SimpleState& st)
   promoted.resetAll();
   effects.effected_mask[0].resetAll();
   effects.effected_mask[1].resetAll();
+  effects.effected_changed_mask[0].resetAll();
+  effects.effected_changed_mask[1].resetAll();
   for(int num=0;num<40;num++){
     Piece p=getPieceOf(num);
     if (p.isOnBoard()){
@@ -37,7 +39,10 @@ NumEffectState::NumEffectState(const SimpleState& st)
       for(int i=0;i<2;i++){
 	Player pl=indexToPlayer(i);
 	if(hasEffectBy(pl,p.position()))
+	{
 	  effects.effected_mask[i].set(num);
+	  effects.effected_changed_mask[i].set(num);
+	}
       }
     }
   }
@@ -74,17 +79,18 @@ doSimpleMove(Position from, Position to, int promoteMask)
   CArray<bool,2> valid_pin_backup;
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
+  CArray<PieceMask,2> effected_changed_mask_backup;
   if (getTurn()==BLACK){
     apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   else{
     apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
     clearPawn(getTurn(),from);
@@ -100,17 +106,18 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
   CArray<bool,2> valid_pin_backup;
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
+  CArray<PieceMask,2> effected_changed_mask_backup;
   if(getTurn()==BLACK){
     apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   else{
     apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   const Ptype capturePtype=target.ptype();
   if (capturePtype==PAWN)
@@ -129,13 +136,14 @@ doDropMove(Position to,Ptype ptype)
   CArray<PieceMask,2> pin_backup;
   CArray<bool,2> valid_pin_backup;
   CArray<PieceMask,2> effected_mask_backup;
+  CArray<PieceMask,2> effected_changed_mask_backup;
   if(getTurn()==BLACK){
     apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   else{
     apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
   }
   if (ptype==PAWN)
     setPawn(getTurn(),to);

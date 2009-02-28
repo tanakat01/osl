@@ -37,6 +37,7 @@ namespace osl
       NumBitmapEffect changed_effect_pieces; 
     public:
       CArray<PieceMask,2> effected_mask;
+      CArray<PieceMask,2> effected_changed_mask;
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
        * @param P(template) - ある位置にある駒の所有者
@@ -66,6 +67,7 @@ namespace osl
 		    effected_mask[P].reset(p.number());
 		  }
 		}
+		effected_changed_mask[P].set(p.number());
 	      }
 	    }
 	  }
@@ -115,6 +117,7 @@ namespace osl
 			  effected_mask[P].reset(p.number());
 			}
 		      }
+		      effected_changed_mask[P].set(p.number());
 		    }
 		  }
 		  break;
@@ -196,6 +199,9 @@ namespace osl
       const PieceMask effectedMask(Player pl) const {
 	return effected_mask[playerToIndex(pl)];
       }
+      const PieceMask effectedChanged(Player pl) const {
+	return effected_changed_mask[playerToIndex(pl)];
+      }
       void setChangedPieces(NumBitmapEffect const& effect) {
 	changed_effect_pieces |= effect;
       }
@@ -208,6 +214,10 @@ namespace osl
 	changed_effects[0].invalidate();
 	changed_effects[1].invalidate();
 	changed_effect_pieces.setAll();
+      }
+      void clearEffectedChanged(){
+	effected_changed_mask[0].resetAll();
+	effected_changed_mask[1].resetAll();
       }
       friend class osl::misc::FastCopier;
     };
@@ -270,6 +280,7 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
 		effected_mask[pl1].reset(p.number());
 	      }
 	    }
+	    effected_changed_mask[pl1].set(p.number());
 	  }
 	}
 	break;
