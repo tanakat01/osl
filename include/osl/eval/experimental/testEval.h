@@ -94,12 +94,14 @@ namespace osl
 	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece,
 	  nosupport, ptype_yy, king3pieces, bishop_head, knight_head,
 	  rook_promote_defense;
-	PairEvalStage piece_stand_turn, non_pawn_attacked;
+	PairEvalStage piece_stand_turn, non_pawn_attacked,
+	  non_pawn_attacked_ptype;
 	CArray<bool, 2> can_check; // king is defense
 	CArray2d<int, 2, 9> pawns;
 	Player turn;
 	CArray<PieceMask, 2> effected_mask;
 	CArray<PieceMask, 2> effected_mask_for_attacked;
+	CArray<PieceMask, 40> attacked_mask;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -148,6 +150,7 @@ namespace osl
 		  promoted_minor_piece[0] +
 		  nosupport[0] +
 		  non_pawn_attacked[0][turn] +
+		  non_pawn_attacked_ptype[0][turn] +
 		  ptype_yy[0] +
 		  king3pieces[0] +
 		  bishop_head[0] +
@@ -178,6 +181,7 @@ namespace osl
 		  promoted_minor_piece[1] +
 		  nosupport[1] +
 		  non_pawn_attacked[1][turn] +
+		  non_pawn_attacked_ptype[1][turn] +
 		  ptype_yy[1] +
 		  king3pieces[1] +
 		  bishop_head[1] +
@@ -208,6 +212,7 @@ namespace osl
 		  promoted_minor_piece[EndgameIndex] +
 		  nosupport[EndgameIndex] +
 		  non_pawn_attacked[EndgameIndex][turn] +
+		  non_pawn_attacked_ptype[EndgameIndex][turn] +
 		  ptype_yy[EndgameIndex] +
 		  king3pieces[EndgameIndex] +
 		  bishop_head[EndgameIndex] +
