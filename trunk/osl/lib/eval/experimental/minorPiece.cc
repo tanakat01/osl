@@ -2023,6 +2023,204 @@ NonPawnAttackedPtype::evalWithUpdateBang(
 		       effected_mask, new_mask, attacked_mask, result);
 }
 
+osl::misc::CArray<osl::misc::CArray<int, 160>,3>
+osl::eval::experimental::PtypeCount::table;
+
+void osl::eval::experimental::PtypeCount::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::PtypeCount::eval(
+  const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+  const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+  CArray<int, EvalStages> &out)
+{
+  out.fill(0);
+  for (int i = 0; i < 2; ++i)
+  {
+    for (int j = 0; j < PTYPE_SIZE; ++j)
+    {
+      if (ptype_count[i][j] != 0)
+      {
+	const Ptype ptype = static_cast<Ptype>(j);
+	const int index = indexCount(ptype, ptype_count[i][j]);
+	if (i == playerToIndex(BLACK))
+	{
+	  out[0] += table[0][index];
+	  out[1] += table[1][index];
+	  out[EndgameIndex] += table[EndgameIndex][index];
+	}
+	else
+	{
+	  out[0] -= table[0][index];
+	  out[1] -= table[1][index];
+	  out[EndgameIndex] -= table[EndgameIndex][index];
+	}
+      }
+      if (ptype_board_count[i][j] != 0)
+      {
+	const Ptype ptype = static_cast<Ptype>(j);
+	const int index = indexBoardCount(ptype, ptype_board_count[i][j]);
+	if (i == playerToIndex(BLACK))
+	{
+	  out[0] += table[0][index];
+	  out[1] += table[1][index];
+	  out[EndgameIndex] += table[EndgameIndex][index];
+	}
+	else
+	{
+	  out[0] -= table[0][index];
+	  out[1] -= table[1][index];
+	  out[EndgameIndex] -= table[EndgameIndex][index];
+	}
+      }
+    }
+  }
+}
+
+void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
+  Move last_move,
+  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+  CArray<int, EvalStages> &last_value_and_out)
+{
+  if (last_move.isDrop())
+  {
+    const int count = ptype_board_count[last_move.player()][last_move.ptype()];
+    if (count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexBoardCount(last_move.ptype(), count), last_value_and_out);
+      else
+	adjust<1>(indexBoardCount(last_move.ptype(), count), last_value_and_out);
+    }
+    if (last_move.player() == BLACK)
+      adjust<1>(indexBoardCount(last_move.ptype(), count + 1), last_value_and_out);
+    else
+      adjust<-1>(indexBoardCount(last_move.ptype(), count + 1), last_value_and_out);
+    ++ptype_board_count[last_move.player()][last_move.ptype()];
+  }
+  Ptype captured = last_move.capturePtype();
+  if (captured != PTYPE_EMPTY)
+  {
+    const int count = ptype_count[alt(last_move.player())][captured];
+    const int board_count = ptype_board_count[alt(last_move.player())][captured];
+    --ptype_count[alt(last_move.player())][captured];
+    --ptype_board_count[alt(last_move.player())][captured];
+    if (count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<1>(indexCount(captured, count), last_value_and_out);
+      else
+	adjust<-1>(indexCount(captured, count), last_value_and_out);
+    }
+    if (board_count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<1>(indexBoardCount(captured, board_count), last_value_and_out);
+      else
+	adjust<-1>(indexBoardCount(captured, board_count), last_value_and_out);
+    }
+    if (count > 1)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexCount(captured, count - 1), last_value_and_out);
+      else
+	adjust<1>(indexCount(captured, count - 1), last_value_and_out);
+    }
+    if (board_count > 1)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexBoardCount(captured, board_count - 1), last_value_and_out);
+      else
+	adjust<1>(indexBoardCount(captured, board_count - 1), last_value_and_out);
+    }
+    const Ptype base_captured = unpromote(captured);
+    const int c_count = ptype_count[last_move.player()][base_captured];
+    if (c_count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexCount(base_captured, c_count), last_value_and_out);
+      else
+	adjust<1>(indexCount(base_captured, c_count), last_value_and_out);
+    }
+    if (last_move.player() == BLACK)
+      adjust<1>(indexCount(base_captured, c_count + 1), last_value_and_out);
+    else
+      adjust<-1>(indexCount(base_captured, c_count + 1), last_value_and_out);
+    ++ptype_count[last_move.player()][base_captured];
+  }
+  if (last_move.isPromote())
+  {
+    const Ptype old_ptype = last_move.oldPtype();
+    const Ptype new_ptype = last_move.ptype();
+    const int base_count = ptype_count[last_move.player()][old_ptype];
+    const int base_board_count = ptype_board_count[last_move.player()][old_ptype];
+    const int count = ptype_count[last_move.player()][new_ptype];
+    const int board_count = ptype_board_count[last_move.player()][new_ptype];
+    --ptype_count[last_move.player()][old_ptype];
+    --ptype_board_count[last_move.player()][old_ptype];
+    ++ptype_count[last_move.player()][new_ptype];
+    ++ptype_board_count[last_move.player()][new_ptype];
+    if (base_count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexCount(old_ptype, base_count), last_value_and_out);
+      else
+	adjust<1>(indexCount(old_ptype, base_count), last_value_and_out);
+    }
+    if (base_count > 1)
+    {
+      if (last_move.player() == BLACK)
+	adjust<1>(indexCount(old_ptype, base_count - 1), last_value_and_out);
+      else
+	adjust<-1>(indexCount(old_ptype, base_count - 1), last_value_and_out);
+    }
+    if (base_board_count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexCount(old_ptype, base_board_count), last_value_and_out);
+      else
+	adjust<1>(indexCount(old_ptype, base_board_count), last_value_and_out);
+    }
+    if (base_board_count > 1)
+    {
+      if (last_move.player() == BLACK)
+	adjust<1>(indexCount(old_ptype, base_board_count - 1), last_value_and_out);
+      else
+	adjust<-1>(indexCount(old_ptype, base_board_count - 1), last_value_and_out);
+    }
+    if (count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexCount(new_ptype, count), last_value_and_out);
+      else
+	adjust<1>(indexCount(new_ptype, count), last_value_and_out);
+    }
+    if (last_move.player() == BLACK)
+      adjust<1>(indexCount(new_ptype, count + 1), last_value_and_out);
+    else
+      adjust<-1>(indexCount(new_ptype, count + 1), last_value_and_out);
+    if (board_count > 0)
+    {
+      if (last_move.player() == BLACK)
+	adjust<-1>(indexBoardCount(new_ptype, board_count), last_value_and_out);
+      else
+	adjust<1>(indexBoardCount(new_ptype, board_count), last_value_and_out);
+    }
+    if (last_move.player() == BLACK)
+      adjust<1>(indexBoardCount(new_ptype, board_count + 1), last_value_and_out);
+    else
+      adjust<-1>(indexBoardCount(new_ptype, board_count + 1), last_value_and_out);
+  }
+}
+
 namespace osl
 {
   namespace eval

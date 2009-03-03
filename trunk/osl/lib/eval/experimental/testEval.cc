@@ -204,6 +204,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectSupportedY>(is);
   read_count += setUpOne<NonPawnAttackedKingRelative>(is);
   read_count += setUpOne<NonPawnAttackedPtype>(is);
+  read_count += setUpOne<PtypeCount>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -338,6 +339,17 @@ TestEval::TestEval(const NumEffectState &state)
   {
     if (state.getPieceOf(i).owner() == BLACK)
       ++black_gold_count;
+  }
+  ptype_count.fill(0);
+  ptype_board_count.fill(0);
+  for (int i = 0; i < Piece::SIZE; ++i)
+  {
+    const Piece piece = state.getPieceOf(i);
+    if (piece.ptype() == KING)
+      continue;
+    ++ptype_count[piece.owner()][piece.ptype()];
+    if (piece.isOnBoard())
+      ++ptype_board_count[piece.owner()][piece.ptype()];
   }
   non_pawn_stand_count.fill(0);
   for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
@@ -535,6 +547,7 @@ TestEval::TestEval(const NumEffectState &state)
   king3pieces = King3Pieces::eval(state);
   bishop_head = BishopHead::eval(state);
   rook_promote_defense = RookPromoteDefense::eval(state);
+  PtypeCount::eval(ptype_count, ptype_board_count, ptype_count_value);
   invalidateCache();
 }
 
@@ -850,6 +863,8 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   bishop_head = BishopHead::eval(new_state);
   knight_head = KnightHead::eval(new_state);
   rook_promote_defense = RookPromoteDefense::eval(new_state);
+  PtypeCount::evalWithUpdateBang(last_move, ptype_count, ptype_board_count,
+				 ptype_count_value);
   invalidateCache();
 }
 

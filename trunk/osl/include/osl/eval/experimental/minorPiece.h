@@ -1291,6 +1291,40 @@ namespace osl
 
 	static CArray<CArray<int, 1024>, 3> table;
       };
+
+      class PtypeCount
+      {
+      public:
+	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static void eval(const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+			 CArray<int, EvalStages> &out);
+	static void evalWithUpdateBang(
+	  Move last_move,
+	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+	  CArray<int, EvalStages> &last_value_and_out);
+      private:
+	static int indexCount(Ptype ptype, int count)
+	{
+	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    count - 1;
+	}
+	static int indexBoardCount(Ptype ptype, int count)
+	{
+	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 + 80 +
+	    count - 1;
+	}
+	template <int Sign>
+	static void adjust(int index, CArray<int, EvalStages> &value)
+	{
+	  value[0] += table[0][index] * Sign;
+	  value[1] += table[1][index] * Sign;
+	  value[EndgameIndex] += table[EndgameIndex][index] * Sign;
+	}
+	static CArray<CArray<int, 160>,NStages> table;
+      };
     }
   }
 }
