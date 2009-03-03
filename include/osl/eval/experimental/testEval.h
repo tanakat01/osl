@@ -93,7 +93,7 @@ namespace osl
 	CArray<int, EvalStages> piece_stand_combination, rook_pawn, pawn_drop,
 	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece,
 	  nosupport, ptype_yy, king3pieces, bishop_head, knight_head,
-	  rook_promote_defense;
+	  rook_promote_defense, ptype_count_value;
 	PairEvalStage piece_stand_turn, non_pawn_attacked,
 	  non_pawn_attacked_ptype;
 	CArray<bool, 2> can_check; // king is defense
@@ -102,6 +102,7 @@ namespace osl
 	CArray<PieceMask, 2> effected_mask;
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
+	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -156,6 +157,7 @@ namespace osl
 		  bishop_head[0] +
 		  knight_head[0] +
 		  rook_promote_defense[0] +
+		  ptype_count_value[0] +
 		  recalculated_stage_value[0]);
 	}
 	int midgameValue() const 
@@ -187,6 +189,7 @@ namespace osl
 		  bishop_head[1] +
 		  knight_head[1] +
 		  rook_promote_defense[1] +
+		  ptype_count_value[1] +
 		  recalculated_stage_value[1]);
 	}
 	int endgameValue() const 
@@ -218,6 +221,7 @@ namespace osl
 		  bishop_head[EndgameIndex] +
 		  knight_head[EndgameIndex] +
 		  rook_promote_defense[EndgameIndex] +
+		  ptype_count_value[EndgameIndex] +
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
