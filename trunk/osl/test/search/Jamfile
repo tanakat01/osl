@@ -1,11 +1,5 @@
 build-project analyzer ;
 
-run-tests [ glob progressMtdfRpID.t.cc ]
-        : $(TOP)/test/testOne.cc
-          problems.cc mtdfdebug.cc
-        : <include>.
-        ; 
-
 run-tests alphaBeta2.t.cc 
         : $(TOP)/test/testOne.cc
           problems.cc

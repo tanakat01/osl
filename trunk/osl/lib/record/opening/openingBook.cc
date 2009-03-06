@@ -126,7 +126,7 @@ WeightedBook::seek(int offset)
 }
 
 osl::record::opening::WeightedBook::WMoveContainer osl::record::opening::
-WeightedBook::getMoves(int stateIndex)
+WeightedBook::getMoves(int stateIndex, const bool visit_zero)
 {
   assert(stateIndex >= 0);
   seek(HEADER_SIZE + STATE_SIZE * stateIndex);
@@ -139,6 +139,7 @@ WeightedBook::getMoves(int stateIndex)
   {
     WMove wm;
     ifs >> wm;
+    if (!visit_zero && wm.getWeight() == 0) continue;
     moves.push_back(wm);
   }
   return moves;
@@ -220,7 +221,9 @@ WeightedBook::validate()
 }
 
 int osl::record::opening::
-WeightedBook::getStateIndex(const SimpleState& state_to_look_for)
+WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
+                            const bool visit_zero, 
+                            const Player player)
 {
   int ret = -1;
   const CompactBoard board_to_look_for(state_to_look_for);
@@ -243,7 +246,17 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for)
     stateToVisit.pop_back();
     states[stateIndex] = true;
 
-    const WMoveContainer moves = getMoves(stateIndex);
+    WMoveContainer moves;
+    if (visit_zero)
+      moves = getMoves(stateIndex);
+    else
+    {
+      const CompactBoard stateIndexCB = getCompactBoard(stateIndex);
+      const Player turn = stateIndexCB.getTurn();
+      const bool zero_include = turn == player ? false : true;
+      moves = getMoves(stateIndex, zero_include);
+    }
+
     for (WMoveContainer::const_iterator each = moves.begin();
          each != moves.end(); ++each)
     {

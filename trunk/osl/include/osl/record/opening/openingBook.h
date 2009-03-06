@@ -169,7 +169,12 @@ namespace osl
 
 	WeightedBook(const char *filename);
 	~WeightedBook();
-	WMoveContainer getMoves(int stateIndex);
+        /**
+         * Return moves from the state of the stateIndex. If the zero_include is
+         * true, all of the moves are returned. Otherwise, the moves that
+         * have some weights (i.e. non-zero value) are returned.
+         */
+	WMoveContainer getMoves(int stateIndex, const bool zero_include = true);
 	int getWhiteWinCount(int stateIndex);
 	int getBlackWinCount(int stateIndex);
         osl::record::CompactBoard getCompactBoard(int stateIndex);
@@ -184,13 +189,19 @@ namespace osl
          */
         std::vector<int> getParents(const int stateIndex);
         /** 
-         * As traversing the 'tree', find a state index of the state.
-         * Note that zero-weighted moves are visited.
+         * As traversing the 'tree', find a state index of the state.  If
+         * the visit_zero is true zero-weighted moves are visited (in this
+         * case, player is ignored). Otherwise, the palyer's zero-weighted
+         * moves are not visited.
          *
          * @param state to find
+         * @param visit_zero
+         * @param player
          * @return a state index of the state; if it is not found, return -1.
          */
-        int getStateIndex(const SimpleState& state);
+        int getStateIndex(const SimpleState& state, 
+                          const bool visit_zero = true, 
+                          const Player player = BLACK);
         /** 
          * As traversing the 'tree', find a state index of the state reached
          * by applying the moves from the initial state.
