@@ -3,6 +3,7 @@
 #include "osl/record/compactBoard.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
+#include <boost/foreach.hpp>
 
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -12,12 +13,14 @@ class OpeningBookTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(OpeningBookTest);
   CPPUNIT_TEST(testOpen);
+  CPPUNIT_TEST(testGetMoves);
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testCompactBoard);
   CPPUNIT_TEST(testCompactBoardOrder);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOpen();
+  void testGetMoves();
   void testMove();
   void testCompactBoard();
   void testCompactBoardOrder();
@@ -28,6 +31,19 @@ CPPUNIT_TEST_SUITE_REGISTRATION(OpeningBookTest);
 void OpeningBookTest::testOpen()
 {
   osl::record::opening::WeightedBook book(osl::OslConfig::openingBook());
+}
+
+void OpeningBookTest::testGetMoves()
+{
+  osl::record::opening::WeightedBook book(osl::OslConfig::openingBook());
+  osl::vector<osl::record::opening::WMove> moves = book.getMoves(book.getStartState());
+  osl::vector<osl::record::opening::WMove> moves_nonzero = book.getMoves(book.getStartState(), false);
+  BOOST_FOREACH(const osl::record::opening::WMove& move, moves_nonzero)
+  {
+    CPPUNIT_ASSERT(move.getWeight() > 0);
+  }
+  // moves usually include a (or more) zero weighted move. 
+  CPPUNIT_ASSERT(moves_nonzero.size() < moves.size());
 }
 
 void OpeningBookTest::testMove()
