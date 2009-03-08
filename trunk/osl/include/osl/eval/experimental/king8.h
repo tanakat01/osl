@@ -303,6 +303,74 @@ namespace osl
 	static CArray<CArray<int, ONE_DIM>,NStages> table;
       };
 
+      class KingXBlocked3
+      {
+	friend class KingXBlocked3Y;
+      public:
+	enum { ONE_DIM = 80, DIM = ONE_DIM * EvalStages };
+	static CArray<int, EvalStages> eval(const NumEffectState &state);
+	static void setUp(const Weights &weights);
+      private:
+	template <int Sign>
+	static void adjust(int index, int index_y,
+			   CArray<int, EvalStages> &result)
+	{
+	  result[0] += Sign * (table[0][index] + y_table[0][index_y]);
+	  result[1] += Sign * (table[1][index] + y_table[1][index_y]);
+	  result[EndgameIndex] += Sign * (table[EndgameIndex][index] +
+					  y_table[EndgameIndex][index_y]);
+	}
+	template <Player P>
+	static int index(const Position king, bool is_l,
+		  bool u_blocked, bool opp_u_blocked, bool opp_blocked)
+	{
+	  int x = king.x();
+	  if (x >= 6)
+	  {
+	    x = 10 - x;
+	    if (P == BLACK)
+	    {
+	      is_l = !is_l;
+	    }
+	  }
+	  else if (P == WHITE && x <= 4)
+	  {
+	    is_l = !is_l;
+	  }
+	  return x - 1 + 5 * (is_l ? 1 : 0 + 2 * (u_blocked ? 1 : 0 + 2 * (opp_u_blocked ? 1  : 0 + 2 * (opp_blocked ? 1 : 0))));
+	}
+	template <Player P>
+	static int indexY(const Position king, bool is_l,
+			  bool u_blocked, bool opp_u_blocked,
+			  bool opp_blocked)
+	{
+	  int x = king.x();
+	  const int y = (P == BLACK ? king.y() : 10 - king.y());
+	  if (x >= 6)
+	  {
+	    x = 10 - x;
+	    if (P == BLACK)
+	    {
+	      is_l = !is_l;
+	    }
+	  }
+	  else if (P == WHITE && x <= 4)
+	  {
+	    is_l = !is_l;
+	  }
+	  return x - 1 + 5 * (y - 1 + 9 * (is_l ? 1 : 0 + 2 * (u_blocked ? 1 : 0 + 2 * (opp_u_blocked ? 1  : 0 + 2 * (opp_blocked ? 1 : 0)))));
+	}
+	static CArray<CArray<int, 80>, NStages> table;
+	static CArray<CArray<int, 720>, NStages> y_table;
+      };
+
+      class KingXBlocked3Y
+      {
+      public:
+	enum { ONE_DIM = 720, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
       template <int Stage>
       class AnagumaEmpty
       {

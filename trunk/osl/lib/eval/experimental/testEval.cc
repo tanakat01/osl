@@ -205,6 +205,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NonPawnAttackedKingRelative>(is);
   read_count += setUpOne<NonPawnAttackedPtype>(is);
   read_count += setUpOne<PtypeCount>(is);
+  read_count += setUpOne<KingXBlocked3>(is);
+  read_count += setUpOne<KingXBlocked3Y>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -449,10 +451,12 @@ TestEval::TestEval(const NumEffectState &state)
 				   white_attack_supported_piece,
 				   state.getKingPosition<BLACK>().y(),
 				   state.getKingPosition<WHITE>().y());
+    CArray<int, EvalStages> x_blocked3 = KingXBlocked3::eval(state);
+
     CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i];
+      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i] + x_blocked3[i];
     }
   }
 
@@ -764,9 +768,10 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 				   new_state.getKingPosition<BLACK>().y(),
 				   new_state.getKingPosition<WHITE>().y());
     CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(new_state);
+    CArray<int, EvalStages> x_blocked3 = KingXBlocked3::eval(new_state);
     for (int i = 0; i < EvalStages; ++i)
     {
-      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i];
+      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i] + x_blocked3[i];
     }
   }
   {

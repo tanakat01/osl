@@ -927,6 +927,108 @@ KingXBlockedY<Stage>::setUp(const Weights &weights)
 }
 
 
+osl::misc::CArray<osl::misc::CArray<int, 80>,osl::NStages> osl::eval::experimental::KingXBlocked3::table;
+osl::misc::CArray<osl::misc::CArray<int, 720>,osl::NStages> osl::eval::experimental::KingXBlocked3::y_table;
+
+void osl::eval::experimental::KingXBlocked3::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[0][i] = weights.value(i);
+    table[1][i] = weights.value(i + ONE_DIM);
+    table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::KingXBlocked3Y::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    KingXBlocked3::y_table[0][i] = weights.value(i);
+    KingXBlocked3::y_table[1][i] = weights.value(i + ONE_DIM);
+    KingXBlocked3::y_table[2][i] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+osl::misc::CArray<int, osl::EvalStages> osl::eval::experimental::
+KingXBlocked3::eval(const NumEffectState &state)
+{
+  CArray<int, EvalStages> result;
+  result.fill(0);
+  King8Info black = state.king8Info(BLACK);
+  if ((black.liberty() & (DirectionTraits<UL>::mask |
+			  DirectionTraits<L>::mask |
+			  DirectionTraits<DL>::mask)) == 0) 
+  {
+    adjust<1>(
+      index<BLACK>(state.getKingPosition<BLACK>(),
+		   true,
+		   (black.liberty() & DirectionTraits<U>::mask) == 0,
+		   (black.liberty() & DirectionTraits<UR>::mask) == 0,
+		   (black.liberty() & DirectionTraits<R>::mask) == 0),
+      indexY<BLACK>(state.getKingPosition<BLACK>(),
+		    true,
+		    (black.liberty() & DirectionTraits<U>::mask) == 0,
+		    (black.liberty() & DirectionTraits<UR>::mask) == 0,
+		    (black.liberty() & DirectionTraits<R>::mask) == 0),
+      result);
+  }
+  if ((black.liberty() & (DirectionTraits<UR>::mask |
+			  DirectionTraits<R>::mask |
+			  DirectionTraits<DR>::mask)) == 0)
+  {
+    adjust<1>(
+      index<BLACK>(state.getKingPosition<BLACK>(),
+		   false,
+		   (black.liberty() & DirectionTraits<U>::mask) == 0,
+		   (black.liberty() & DirectionTraits<UL>::mask) == 0,
+		   (black.liberty() & DirectionTraits<L>::mask) == 0),
+      indexY<BLACK>(state.getKingPosition<BLACK>(),
+		    false,
+		    (black.liberty() & DirectionTraits<U>::mask) == 0,
+		    (black.liberty() & DirectionTraits<UL>::mask) == 0,
+		    (black.liberty() & DirectionTraits<L>::mask) == 0),
+      result);
+  }
+  King8Info white = state.king8Info(WHITE);
+  if ((white.liberty() & (DirectionTraits<UL>::mask |
+			  DirectionTraits<L>::mask |
+			  DirectionTraits<DL>::mask)) == 0)
+  {
+    adjust<-1>(
+      index<WHITE>(state.getKingPosition<WHITE>(),
+		   true,
+		   (white.liberty() & DirectionTraits<U>::mask) == 0,
+		   (white.liberty() & DirectionTraits<UR>::mask) == 0,
+		   (white.liberty() & DirectionTraits<R>::mask) == 0),
+      indexY<WHITE>(state.getKingPosition<WHITE>(),
+		    true,
+		    (white.liberty() & DirectionTraits<U>::mask) == 0,
+		    (white.liberty() & DirectionTraits<UR>::mask) == 0,
+		    (white.liberty() & DirectionTraits<R>::mask) == 0),
+      result);
+  }
+  if ((white.liberty() & (DirectionTraits<UR>::mask |
+			  DirectionTraits<R>::mask |
+			  DirectionTraits<DR>::mask)) == 0)
+  {
+    adjust<-1>(
+      index<WHITE>(state.getKingPosition<WHITE>(),
+		   false,
+		   (white.liberty() & DirectionTraits<U>::mask) == 0,
+		   (white.liberty() & DirectionTraits<UL>::mask) == 0,
+		   (white.liberty() & DirectionTraits<L>::mask) == 0),
+      indexY<WHITE>(state.getKingPosition<WHITE>(),
+		    false,
+		    (white.liberty() & DirectionTraits<U>::mask) == 0,
+		    (white.liberty() & DirectionTraits<UL>::mask) == 0,
+		    (white.liberty() & DirectionTraits<L>::mask) == 0),
+      result);
+  }
+  return result;
+}
+
+
 template <int Stage>
 osl::misc::CArray<int, 4> osl::eval::experimental::AnagumaEmpty<Stage>::table;
 
