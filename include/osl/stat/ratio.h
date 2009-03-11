@@ -21,6 +21,8 @@ namespace osl
       ~Ratio();
       void add(bool success) { ave.add(success ? 1.0 : 0.0); }
       double ratio() const { return ave.getAverage(); }
+      void show() const;
+      void clear() { ave.clear(); }
     };
   } // namespace stat
 } // namespace osl

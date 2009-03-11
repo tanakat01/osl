@@ -12,6 +12,7 @@ namespace osl
   namespace search
   {
     class SimpleHashTable;
+    class HashRejections;
   }
   namespace game_playing
   {
@@ -33,6 +34,8 @@ namespace osl
       static void adjustTable(const GameState&, 
 			      search::SimpleHashTable& table,
 			      int black_win, int draw, int white_win);
+
+      static void adjustRejections(const GameState&, search::HashRejections& table);
     };
   } // namespace game_playing
 } // namespace osl

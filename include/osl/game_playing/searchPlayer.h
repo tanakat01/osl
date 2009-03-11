@@ -21,6 +21,7 @@ namespace osl
     class SimpleHashTable;
     class BigramKillerMove;
     class TimeAssigned;
+    class HashRejections;
   }
   namespace game_playing
   {
@@ -59,6 +60,7 @@ namespace osl
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       boost::scoped_ptr<TableStack> table_stack_ptr;
+      boost::scoped_ptr<search::HashRejections> rejections_ptr;
       class KeyOfMove;
       boost::scoped_ptr<KeyOfMove> key_of_move;
       volatile bool searching;

@@ -34,8 +34,10 @@ AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, 
   searcher.reset();
   try 
   {
-    searcher.reset(new AlphaBeta2ProgressEval(gs.state(), *checkmate_ptr, table_ptr.get(),
-					      *recorder_ptr));
+    AlphaBeta2ProgressEval *s = new AlphaBeta2ProgressEval(gs.state(), *checkmate_ptr, table_ptr.get(),
+							   *recorder_ptr);
+    s->setRejections(*rejections_ptr);
+    searcher.reset(s);
   }
   catch (std::bad_alloc&)
   {
@@ -81,8 +83,10 @@ AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, cons
   searcher.reset();
   try 
   {
-    searcher.reset(new AlphaBeta2TestEval(gs.state(), *checkmate_ptr, table_ptr.get(),
-					      *recorder_ptr));
+    AlphaBeta2TestEval *s = new AlphaBeta2TestEval(gs.state(), *checkmate_ptr, table_ptr.get(),
+						   *recorder_ptr);
+    s->setRejections(*rejections_ptr);
+    searcher.reset(s);
   }
   catch (std::bad_alloc&)
   {

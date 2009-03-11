@@ -2,11 +2,14 @@
  */
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/search/hashRejections.h"
 #include "osl/hash/hashKeyStack.h"
 #include "osl/repetitionCounter.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/container/moveStack.h"
+#include "osl/apply_move/applyMove.h"
+#include <iostream>
 
 const int osl::game_playing::HistoryToTable::LIMIT
 = osl::search::SearchTable::HistorySpecialDepth;
@@ -106,6 +109,24 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
       record->setAbsoluteValue(Move::INVALID(), value, LIMIT);
       record->qrecord.setHistoryValue(value);
     }
+  }
+}
+
+void osl::game_playing::
+HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections& table)
+{
+  NumEffectState state(gstate.getInitialState());
+  MoveStack history = gstate.moveHistory();
+  HashKey key = HashKey::calcHash(state);
+  for (int i=history.size(); i>0; --i) {
+    const Move m = history.lastMove(i);
+    if (! state.isValidMove(m)) {
+      std::cerr << "adjustRejections failed " << i << " " << m << "\n" << state;
+      return;
+    }
+    if (i <= 8)
+      table.addRejectionRoot(state, key, m);
+    ApplyMoveOfTurn::doMove(state, m);
   }
 }
 

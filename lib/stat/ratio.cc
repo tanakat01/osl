@@ -12,10 +12,15 @@ osl::stat::Ratio::~Ratio()
 #endif
 	))
   {
-    std::cerr << name << " " << 100.0*ratio() 
-	      << " " << static_cast<int>(ave.numElements() * ratio())
-	      << " / " << ave.numElements() << "\n";
+    show();
   }
+}
+
+void osl::stat::Ratio::show() const
+{
+  std::cerr << name << " " << 100.0*ratio() 
+	    << " " << static_cast<int>(ave.numElements() * ratio())
+	    << " / " << ave.numElements() << "\n";
 }
 
 /* ------------------------------------------------------------------------- */
