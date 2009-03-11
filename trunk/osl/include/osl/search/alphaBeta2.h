@@ -10,6 +10,7 @@
 #include "osl/search/passCounter.h"
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/searchTimer.h"
+#include "osl/search/hashRejections.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/experimental/testEval.h"
@@ -77,6 +78,8 @@ namespace osl
       const MoveVector *root_ignore_moves; // acquaintance
       vector<int> last_root_value;
       Move last_root_move;
+      HashRejections hash_rejections;
+      
       explicit AlphaBeta2Common(const NumEffectState& s) 
 	: eval(s), blocking(0), root_ignore_moves(0)
       {
@@ -279,6 +282,8 @@ namespace osl
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
+
+      void setRejections(const HashRejections&);
     public:
       void setRoot(int limit);
       void makeMove(Move);

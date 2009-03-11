@@ -12,6 +12,7 @@
 #include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/searchMoveList.h"
+#include "osl/search/hashRejections.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/enter_king/enterKing.h"
@@ -57,6 +58,7 @@ SearchPlayer::SearchPlayer()
   : recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(new TableStack()),
+    rejections_ptr(new search::HashRejections),
     key_of_move(new KeyOfMove()),
     searching(0),
     plan_stop(false), root_ignore_moves(0)
@@ -69,6 +71,7 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
     table_stack_ptr(),
+    rejections_ptr(new search::HashRejections),
     key_of_move(new KeyOfMove()),
     searching(0), plan_stop(false),
     root_ignore_moves(0)
@@ -176,6 +179,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
+  HistoryToTable::adjustRejections(gs, *rejections_ptr);
   try 
   {
     checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
@@ -415,6 +419,7 @@ SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
   if (! table)
     return;
   HashKey key = state.state().getHash();
+  move.root = key;
   const SimpleHashRecord *record = table->find(key);
   if (! record || ! record->hasLowerBound(0))
     return;

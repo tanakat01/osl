@@ -5,6 +5,7 @@
 
 #include "osl/move.h"
 #include "osl/stl/vector.h"
+#include "osl/hash/hashKey.h"
 namespace osl
 {
   namespace game_playing
@@ -14,6 +15,7 @@ namespace osl
       Move move;
       int value;
       vector<Move> moves;
+      HashKey root;
       explicit MoveWithComment(Move m=Move::INVALID(), int v=0)
 	: move(m), value(v)
       {
