@@ -1611,7 +1611,8 @@ finish:
 #endif
     std::cerr << "\n";
   }
-  rejection.show();
+  if (this->table->verboseLevel() > 1)
+    rejection.show();
   rejection.clear();
   
   return last_best_move;
@@ -1849,8 +1850,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
   } catch (misc::NoMoreTime&) {
     assert(best_value % 2 == 0);
-    record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
-			  best_value);
+    if (best_value != ValueNone)
+      record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
+			    best_value);
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
       if (this->table->verboseLevel() > 1)
@@ -1866,8 +1868,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
   
   assert(best_value % 2 == 0);
-  record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
-			best_value);
+  if (best_value != ValueNone)
+    record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
+			  best_value);
 #ifdef OSL_SMP
   if (this->shared)
     this->shared->waitAll();
