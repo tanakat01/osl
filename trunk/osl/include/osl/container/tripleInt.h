@@ -1,0 +1,132 @@
+/* tripleInt.h
+ */
+
+#ifndef EVAL_CONTAINER_TRIPLE_INT_H
+#define EVAL_CONTAINER_TRIPLE_INT_H
+#include "osl/misc/carray.h"
+#ifndef USE_SSE
+#define USE_SSE 1
+#endif
+namespace osl
+{
+  namespace container
+  {
+    typedef int v4si __attribute__ ((vector_size (16)));
+    typedef long long v2di __attribute__ ((vector_size (16)));
+    struct TripleInt
+    {
+      union XMM{
+	CArray<int,4> iv;
+	v4si v4;
+      } v __attribute__((aligned(16)));;
+      TripleInt(){
+	clear();
+      }
+      TripleInt(TripleInt const& si){
+#if USE_SSE
+	v.v4=si.v.v4;
+#else
+	for(int i=0;i<3;i++) v.iv[i]=si.v.iv[i];
+#endif
+      }
+      void clear()
+      {
+#if USE_SSE
+	v.v4=__builtin_ia32_pxor128(v.v4,v.v4);
+#else
+	for(int i=0;i<3;i++) v.iv[i]=0;
+#endif
+      }
+      int& operator[](int i) { 
+	return v.iv[i]; 
+      }
+      const int& operator[](int i) const { 
+	return v.iv[i]; 
+      }
+      TripleInt operator-() const{
+	TripleInt ret(*this);
+#if USE_SSE
+	ret.v.v4=__builtin_ia32_pxor128(ret.v.v4,ret.v.v4);
+	ret.v.v4=__builtin_ia32_psubd128(ret.v.v4,v.v4);
+#else
+	for(int i=0;i<3;i++) ret.v.iv[i]= -v.iv[i];
+#endif	  
+	return ret;
+      }
+      TripleInt& operator+=(TripleInt const& si){
+#if USE_SSE
+	v.v4=__builtin_ia32_paddd128(v.v4,si.v.v4);
+#else
+	for(int i=0;i<3;i++) v.iv[i]+=si.v.iv[i];
+#endif	  
+	return *this;
+      }
+      TripleInt& operator-=(TripleInt const& si){
+#if USE_SSE
+	v.v4=__builtin_ia32_psubd128(v.v4,si.v.v4);
+#else
+	for(int i=0;i<3;i++) v.iv[i]-=si.v.iv[i];
+#endif	  
+	return *this;
+      }
+    };
+    static inline TripleInt operator+(TripleInt const& si0,TripleInt const& si1)
+    {
+      TripleInt ret(si0);
+      ret+=si1;
+      return ret;
+    }
+    static inline TripleInt operator-(TripleInt const& si0,TripleInt const& si1)
+    {
+      TripleInt ret(si0);
+      ret-=si1;
+      return ret;
+    }
+    class TripleIntPair{
+      CArray<TripleInt,2> v;
+    public:
+      TripleIntPair() {}
+      const TripleInt& operator[](int i) const{
+	return v[i];
+      }
+      const TripleInt& operator[](Player pl) const{
+	return v[pl];
+      }
+      TripleInt& operator[](int i){
+	return v[i];
+      }
+      TripleInt& operator[](Player pl){
+	return v[pl];
+      }
+      TripleIntPair& operator+=(TripleIntPair const& a){
+	v[0]+=a.v[0];
+	v[1]+=a.v[1];
+	return *this;
+      }
+      TripleIntPair& operator-=(TripleIntPair const& a){
+	v[0]-=a.v[0];
+	v[1]-=a.v[1];
+	return *this;
+      }
+    };
+    static inline TripleIntPair operator+(TripleIntPair const& si0,TripleIntPair const& si1)
+    {
+      TripleIntPair ret(si0);
+      ret+=si1;
+      return ret;
+    }
+    static inline TripleIntPair operator-(TripleIntPair const& si0,TripleIntPair const& si1)
+    {
+      TripleIntPair ret(si0);
+      ret-=si1;
+      return ret;
+    }
+  }
+  using container::TripleInt;
+  using container::TripleIntPair;
+}
+#endif // EVAL_CONTAINER_TRIPLE_INT_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

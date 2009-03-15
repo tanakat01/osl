@@ -9,6 +9,7 @@
 #include "osl/eval/experimental/evalStagePair.h"
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/tripleInt.h"
 
 namespace osl
 {
@@ -16,60 +17,35 @@ namespace osl
   {
     namespace experimental
     {
-      template <int S>
       class PawnDrop
       {
       public:
-	static const int Stage = S;
 	enum { ONE_DIM = 9, DIM = ONE_DIM * 2};
-	static void setUp(const Weights &weights);
-      };
-      class PawnDropOpening : public PawnDrop<0>
-      {
-      };
-      class PawnDropMidgame : public PawnDrop<1>
-      {
-      };
-      class PawnDropEnding : public PawnDrop<2>
-      {
+	static void setUp(const Weights &weights,int stage);
       };
 
-      template <int Stage>
       class PawnDropY
       {
       public:
 	enum { ONE_DIM = 81, DIM = ONE_DIM * 2};
-	static void setUp(const Weights &weights);
-      };
-      class PawnDropYOpening : public PawnDropY<0>
-      {
-      };
-      class PawnDropYMidgame : public PawnDropY<1>
-      {
-      };
-      class PawnDropYEnding : public PawnDropY<2>
-      {
+	static void setUp(const Weights &weights,int stage);
       };
 
       class PawnDropBoth
       {
-	friend class PawnDrop<0>;
-	friend class PawnDrop<1>;
-	friend class PawnDrop<2>;
-	friend class PawnDropY<0>;
-	friend class PawnDropY<1>;
-	friend class PawnDropY<2>;
+	friend class PawnDrop;
+	friend class PawnDropY;
 	friend class PawnDropX;
 	friend class PawnDropPawnStand;
 	friend class PawnDropPawnStandX;
 	friend class PawnDropPawnStandY;
       private:
-	static CArray<CArray<int, 9>,NStages> attack_table, defense_table;
-	static CArray<CArray<int, 81>,NStages> attack_y_table, defense_y_table;
-	static CArray<CArray<int, 90>,NStages> x_table;
-	static CArray<CArray<int, 18>,NStages> stand_table;
-	static CArray<CArray<int, 90>,NStages> x_stand_table;
-	static CArray<CArray<int, 162>,NStages> y_stand_table;
+	static CArray<TripleInt, 9> attack_table, defense_table;
+	static CArray<TripleInt, 81> attack_y_table, defense_y_table;
+	static CArray<TripleInt, 90> x_table;
+	static CArray<TripleInt, 18> stand_table;
+	static CArray<TripleInt, 90> x_stand_table;
+	static CArray<TripleInt, 162> y_stand_table;
 	template <Player Owner>
 	static int indexY(const Piece king, int x)
 	{
@@ -92,52 +68,53 @@ namespace osl
 	  return (x - 1) * 5 + target_x - 1 + (Attack ? 0 : 45);
 	}
       public:
-	static int value(int stage,
+	static TripleInt value(
 			 int attack_index, int defense_index, 
 			 int attack_index_y, int defense_index_y,
 			 int attack_index_x, int defense_index_x)
 	{
-	  return (attack_table[stage][attack_index] +
-		  defense_table[stage][defense_index] +
-		  attack_y_table[stage][attack_index_y] +
-		  defense_y_table[stage][defense_index_y] +
-		  x_table[stage][attack_index_x] +
-		  x_table[stage][defense_index_x]);
+	  return (attack_table[attack_index] +
+		  defense_table[defense_index] +
+		  attack_y_table[attack_index_y] +
+		  defense_y_table[defense_index_y] +
+		  x_table[attack_index_x] +
+		  x_table[defense_index_x]);
 	}
-	static int standValue(int stage,
+	static TripleInt standValue(
 			      int attack_index, int defense_index, 
 			      int attack_index_y, int defense_index_y,
 			      int attack_index_x, int defense_index_x)
 	{
-	  return (stand_table[stage][attack_index] +
-		  stand_table[stage][defense_index + 9] +
-		  y_stand_table[stage][attack_index_y] +
-		  y_stand_table[stage][defense_index_y + 81] +
-		  x_stand_table[stage][attack_index_x] +
-		  x_stand_table[stage][defense_index_x]);
+	  return (stand_table[attack_index] +
+		  stand_table[defense_index + 9] +
+		  y_stand_table[attack_index_y] +
+		  y_stand_table[defense_index_y + 81] +
+		  x_stand_table[attack_index_x] +
+		  x_stand_table[defense_index_x]);
 	}
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
- 	static CArray<int, EvalStages> evalWithUpdate(const NumEffectState &state,
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+ 	static TripleInt evalWithUpdate(const NumEffectState &state,
  					     Move moved,
- 					     const CArray<int, EvalStages> &last_value)
+ 					     TripleInt &last_value)
 	{
+	  const Player altP=PlayerTraits<P>::opponent;
 	  Ptype captured = moved.capturePtype();
 	  if (moved.ptype() == KING ||
 	      (moved.isDrop() && moved.ptype() == PAWN &&
-	       !state.hasPieceOnStand<PAWN>(moved.player())) ||
+	       !state.hasPieceOnStand<PAWN>(P)) ||
 	      (captured != PTYPE_EMPTY &&
 	       unpromote(captured) == PAWN &&
-	       state.countPiecesOnStand<PAWN>(moved.player()) == 1))
+	       state.countPiecesOnStand<PAWN>(P) == 1))
 	  {
 	    return eval(state);
 	  }
 
-	  CArray<int, EvalStages> result = last_value;
+	  TripleInt result(last_value);
 	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
-	  const Player player = moved.player();
-	  const Position kings[2] = { king_bw[playerToIndex(player)], king_bw[playerToIndex(alt(player))] };
-	  const Piece king_piece[2] = { state.getKingPiece(player),
-					state.getKingPiece(alt(player)) };
+	  const Position kings[2] = { king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] };
+	  const Piece king_piece[2] = { state.getKingPiece(P),
+					state.getKingPiece(alt(P)) };
 	  if (moved.oldPtype() == PAWN) 
 	  {
 	    if (moved.isDrop())
@@ -149,44 +126,26 @@ namespace osl
 	      const int defense_index_x =
 		indexX<false>(king_piece[0], moved.to().x());
 
-	      if (player == BLACK)
+	      const int attack_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	      const int defense_index_y = indexY<P>(king_piece[0], moved.to().x());
+	      if (P == BLACK)
 	      {
-		const int attack_index_y = indexY<WHITE>(king_piece[1], moved.to().x());
-		const int defense_index_y = indexY<BLACK>(king_piece[0], moved.to().x());
-		result[0] -= value(0, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[1] -= value(1, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
-					      defense_index_y, attack_index_x, defense_index_x);
-		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		result -= value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
 		{
-		  result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
-						     defense_index_y, attack_index_x, defense_index_x);
+		  result -= standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
 		}
 	      }
 	      else
 	      {
-		const int attack_index_y = indexY<BLACK>(king_piece[1], moved.to().x());
-		const int defense_index_y = indexY<WHITE>(king_piece[0], moved.to().x());
-		result[0] += value(0, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[1] += value(1, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
-					      defense_index_y, attack_index_x, defense_index_x);
-		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		result += value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
 		{
-		  result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
-						     defense_index_y, attack_index_x, defense_index_x);
+		  result += standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
 		}
 	      }
 	    }
@@ -198,44 +157,26 @@ namespace osl
 		indexX<true>(king_piece[1], moved.to().x());
 	      const int defense_index_x =
 		indexX<false>(king_piece[0], moved.to().x());
-	      if (player == BLACK)
+	      const int attack_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	      const int defense_index_y = indexY<P>(king_piece[0], moved.to().x());
+	      if (P == BLACK)
 	      {
-		const int attack_index_y = indexY<WHITE>(king_piece[1], moved.to().x());
-		const int defense_index_y = indexY<BLACK>(king_piece[0], moved.to().x());
-		result[0] += value(0, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[1] += value(1, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		result += value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
 		{
-		  result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
-						     defense_index_y, attack_index_x, defense_index_x);
+		  result += standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
 		}
 	      }
 	      else
 	      {
-		const int attack_index_y = indexY<BLACK>(king_piece[1], moved.to().x());
-		const int defense_index_y = indexY<WHITE>(king_piece[0], moved.to().x());
-		result[0] -= value(0, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[1] -= value(1, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
-		if (state.hasPieceOnStand<PAWN>(moved.player()))
+		result -= value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
 		{
-		  result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
-					  defense_index_y, attack_index_x, defense_index_x);
-		  result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
-						     defense_index_y, attack_index_x, defense_index_x);
+		  result -= standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
 		}
 	      }
 	    }
@@ -249,44 +190,26 @@ namespace osl
 	      indexX<true>(king_piece[0], moved.to().x());
 	    const int defense_index_x =
 	      indexX<false>(king_piece[1], moved.to().x());
-	    if (player == BLACK)
+	    const int attack_index_y = indexY<P>(king_piece[0], moved.to().x());
+	    const int defense_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	    if (P == BLACK)
 	    {
-	      const int attack_index_y = indexY<BLACK>(king_piece[0], moved.to().x());
-	      const int defense_index_y = indexY<WHITE>(king_piece[1], moved.to().x());
-	      result[0] -= value(0, attack_index, defense_index, attack_index_y, 
-				 defense_index_y, attack_index_x, defense_index_x);
-	      result[1] -= value(1, attack_index, defense_index, attack_index_y, 
-				 defense_index_y, attack_index_x, defense_index_x);
-	      result[EndgameIndex] -= value(2, attack_index, defense_index, attack_index_y, 
-					    defense_index_y, attack_index_x, defense_index_x);
-	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
+	      result -= value(attack_index, defense_index, attack_index_y, 
+			      defense_index_y, attack_index_x, defense_index_x);
+	      if (state.hasPieceOnStand<PAWN>(alt(P)))
 	      {
-		result[0] -= standValue(0, attack_index, defense_index, attack_index_y, 
-					defense_index_y, attack_index_x, defense_index_x);
-		result[1] -= standValue(1, attack_index, defense_index, attack_index_y, 
-					defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] -= standValue(2, attack_index, defense_index, attack_index_y, 
-						   defense_index_y, attack_index_x, defense_index_x);
+		result -= standValue(attack_index, defense_index, attack_index_y, 
+				     defense_index_y, attack_index_x, defense_index_x);
 	      }
 	    }
 	    else
 	    {
-	      const int attack_index_y = indexY<WHITE>(king_piece[0], moved.to().x());
-	      const int defense_index_y = indexY<BLACK>(king_piece[1], moved.to().x());
-	      result[0] += value(0, attack_index, defense_index, attack_index_y, 
-				 defense_index_y, attack_index_x, defense_index_x);
-	      result[1] += value(1, attack_index, defense_index, attack_index_y, 
-				 defense_index_y, attack_index_x, defense_index_x);
-	      result[EndgameIndex] += value(2, attack_index, defense_index, attack_index_y, 
-				   defense_index_y, attack_index_x, defense_index_x);
+	      result += value(attack_index, defense_index, attack_index_y, 
+			      defense_index_y, attack_index_x, defense_index_x);
 	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
 	      {
-		result[0] += standValue(0, attack_index, defense_index, attack_index_y, 
-					defense_index_y, attack_index_x, defense_index_x);
-		result[1] += standValue(1, attack_index, defense_index, attack_index_y, 
-					defense_index_y, attack_index_x, defense_index_x);
-		result[EndgameIndex] += standValue(2, attack_index, defense_index, attack_index_y, 
-						   defense_index_y, attack_index_x, defense_index_x);
+		result += standValue(attack_index, defense_index, attack_index_y, 
+				     defense_index_y, attack_index_x, defense_index_x);
 	      }
 	    }
 	  }
@@ -320,34 +243,23 @@ namespace osl
 	static void setUp(const Weights &weights);
       };
 
-      template <int Stage>
       class NoPawnOnStand
       {
       public:
 	enum { DIM = 1 };
       private:
-	static int weight;
+	static TripleInt weight;
       public:
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state, int black_pawn_count)
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state, int black_pawn_count)
 	{
 	  if (black_pawn_count > 9 && !state.hasPieceOnStand<PAWN>(WHITE))
 	    return -weight;
 	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<PAWN>(BLACK))
 	    return weight;
 
-	  return 0;
+	  return TripleInt();
 	}
-      };
-
-      class NoPawnOnStandOpening : public NoPawnOnStand<0>
-      {
-      };
-      class NoPawnOnStandMidgame : public NoPawnOnStand<1>
-      {
-      };
-      class NoPawnOnStandEnding : public NoPawnOnStand<2>
-      {
       };
 
       struct PawnAdvanceUtil
@@ -372,39 +284,27 @@ namespace osl
       struct PawnAdvanceAll : public PawnAdvanceUtil
       {
 	template <osl::Player P> 
-	static void adjust(int index, CArray<int,EvalStages>& values);
-	template <Player P>
-	static void evalWithUpdateMain(const NumEffectState &state, Move moved,
-				       CArray<int,EvalStages>& last_value);
+	static void adjust(int index, TripleInt& values);
+	template<Player P>
 	static void evalWithUpdateBang(const NumEffectState &state, Move moved,
-				       CArray<int,EvalStages>& last_value);
+				       TripleInt& last_value);
       };
-      template <int Stage>
+
       class PawnAdvance : public PawnAdvanceUtil
       {
       public:
 	enum { DIM = 9 };
       private:
-	static CArray<int, 9> table;
+	static CArray<TripleInt, 9> table;
 	friend class PawnAdvanceAll;
       public:
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
-      };
-
-      class PawnAdvanceOpening : public PawnAdvance<0>
-      {
-      };
-      class PawnAdvanceMidgame : public PawnAdvance<1>
-      {
-      };
-      class PawnAdvanceEnding : public PawnAdvance<2>
-      {
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
       };
 
       struct SilverRetreatBase
       {
-	typedef CArray<int, 9> table_t;
+	typedef CArray<TripleInt, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -413,7 +313,6 @@ namespace osl
 			       const Piece silver);
       };
       class SilverRetreatBoth;
-      template <int Stage>
       class SilverRetreat : public SilverRetreatBase
       {
       public:
@@ -422,27 +321,19 @@ namespace osl
 	friend class SilverRetreatBoth;
 	static table_t table;
       public:
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
       };
-      class SilverRetreatOpening : public SilverRetreat<0>
-      {
-      };
-      class SilverRetreatMidgame : public SilverRetreat<1>
-      {
-      };
-      class SilverRetreatEnding : public SilverRetreat<2>
-      {
-      };
+
       struct SilverRetreatBoth : public SilverRetreatBase
       {
-	static const CArray<int,EvalStages> eval(const NumEffectState &state);
+	static const TripleInt eval(const NumEffectState &state);
       };
 
       struct GoldRetreatBase
       {
 	enum { DIM = 9 };
-	typedef CArray<int, 9> table_t;
+	typedef CArray<TripleInt, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -451,36 +342,26 @@ namespace osl
 			       const Piece gold);
       };
       class GoldRetreatBoth;
-      template <int Stage>
+
       class GoldRetreat : public GoldRetreatBase
       {
 	friend class GoldRetreatBoth;
 	static table_t table;
       public:
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
-      };
-      class GoldRetreatOpening : public GoldRetreat<0>
-      {
-      };
-      class GoldRetreatMidgame : public GoldRetreat<1>
-      {
-      };
-      class GoldRetreatEnding : public GoldRetreat<2>
-      {
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
       };
       struct GoldRetreatBoth : public GoldRetreatBase
       {
-	static const CArray<int,EvalStages> eval(const NumEffectState &state);
+	static const TripleInt eval(const NumEffectState &state);
       };
 
-      template <int Stage>
       class KnightAdvance
       {
       public:
 	enum { DIM = 9 };
       private:
-	static CArray<int, 9> table;
+	static CArray<TripleInt, 9> table;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -488,58 +369,39 @@ namespace osl
 	static bool cantAdvance(const NumEffectState &state,
 				const Piece knight);
       public:
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
       };
-      class KnightAdvanceOpening : public KnightAdvance<0>
-      {
-      };
-      class KnightAdvanceMidgame : public KnightAdvance<1>
-      {
-      };
-      class KnightAdvanceEnding : public KnightAdvance<2>
-      {
-      };
-      template <int Stage>
+
       class AllGold
       {
       public:
 	enum { DIM = 1 };
-	static void setUp(const Weights &weights);
-	static int eval(int black_major_count)
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(int black_major_count)
 	{
 	  if (black_major_count == 4)
 	    return weight;
 	  else if (black_major_count == 0)
 	    return -weight;
 
-	  return 0;
+	  return TripleInt();
 	}
       private:
-	static int weight;
+	static TripleInt weight;
       };
 
-      class AllGoldOpening : public AllGold<0>
-      {
-      };
-      class AllGoldMidgame : public AllGold<1>
-      {
-      };
-      class AllGoldEnding : public AllGold<2>
-      {
-      };
-
-      template <int Stage>
       class PtypeY
       {
       public:
 	enum { DIM = PTYPE_SIZE * 9 };
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &, Move moved,
-				  int last_value);
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(const NumEffectState &, Move moved,
+				  TripleInt const& last_value);
       private:
-	static CArray<int, 144> table;
+	static CArray<TripleInt, 144> table;
 	static int index(const Piece piece)
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
@@ -551,27 +413,17 @@ namespace osl
 	}
       };
 
-      class PtypeYOpening : public PtypeY<0>
-      {
-      };
-      class PtypeYMidgame : public PtypeY<1>
-      {
-      };
-      class PtypeYEnding : public PtypeY<2>
-      {
-      };
-
-      template <int Stage>
       class PtypeX
       {
       public:
 	enum { DIM = PTYPE_SIZE * 5 };
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &, Move moved,
-				  int last_value);
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(const NumEffectState &, Move moved,
+				  TripleInt const& last_value);
       private:
-	static CArray<int, 80> table;
+	static CArray<TripleInt, 80> table;
 	static int index(const Piece piece)
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
@@ -581,16 +433,6 @@ namespace osl
 	  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
 	  return ptype * 5 + x;
 	}
-      };
-
-      class PtypeXOpening : public PtypeX<0>
-      {
-      };
-      class PtypeXMidgame : public PtypeX<1>
-      {
-      };
-      class PtypeXEnding : public PtypeX<2>
-      {
       };
 
       template <bool Opening>
@@ -665,16 +507,13 @@ namespace osl
       {
       };
 
-      template <int Stage> class KnightCheckBase;
       class KnightCheck
       {
-	friend class KnightCheckBase<0>;
-	friend class KnightCheckBase<1>;
-	friend class KnightCheckBase<2>;
 	friend class KnightCheckY;
       public:
-	enum { ONE_DIM = 1, DIM = EvalStages};
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
@@ -704,32 +543,15 @@ namespace osl
 	  }
 	  return false;
 	}
-	static int opening(int index_y) { return weight[0] + y_table[0][index_y]; }
-	static int midgame(int index_y) { return weight[1] + y_table[1][index_y]; }
-	static int endgame(int index_y) { return weight[2] + y_table[2][index_y]; }
+	static TripleInt value(int index_y) { return weight + y_table[index_y]; }
       private:
-	static CArray<int,NStages> weight;
+	static TripleInt weight;
 	template <Player King>
 	static int indexY(int y) 
 	{
 	  return (King == BLACK ? y - 1 : 9 - y) ;
 	}
-	static CArray<CArray<int, 9>,NStages> y_table;
-      };
-      template <int Stage> class KnightCheckBase
-      {
-      public:
-	enum { DIM = 1 };
-	static void setUp(const Weights &weights);
-      };
-      class KnightCheckOpening : public KnightCheckBase<0>
-      {
-      };
-      class KnightCheckMidgame : public KnightCheckBase<1>
-      {
-      };
-      class KnightCheckEnding : public KnightCheckBase<2>
-      {
+	static CArray<TripleInt, 9> y_table;
       };
 
       class KnightCheckY
@@ -745,10 +567,10 @@ namespace osl
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages};
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
+	static TripleInt eval(const NumEffectState &state);
       private:
-	static CArray<CArray<int, 9>,NStages> table;
-	static CArray<CArray<int, 144>,NStages> opp_table;
+	static CArray<TripleInt, 9> table;
+	static CArray<TripleInt, 144> opp_table;
       };
 
       class KnightHeadOppPiecePawnOnStand
@@ -765,11 +587,12 @@ namespace osl
       public:
 	enum { ONE_DIM = 1024, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(const NumEffectState &state,
-					     Move moved,
-					     const CArray2d<int, 2, 9> &pawns,
-					     const CArray<int, EvalStages> &last_value);
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(const NumEffectState &state,
+					Move moved,
+					const CArray2d<int, 2, 9> &pawns,
+					const TripleInt &last_value);
       private:
 	static int index(Player P, PtypeO up, PtypeO up_up)
 	{
@@ -791,10 +614,8 @@ namespace osl
 	  const int y_index = (P == BLACK ? y - 1 : 9 - y);
 	  return index(P, up, up_up) + 1024 * y_index;
 	}
-	static CArray<CArray<int, 1024>, NStages> table;
-	static CArray<CArray<int, 9216>, NStages> y_table;
-	template <int Sign>
-	static void adjust(int i, int i_y, CArray<int, EvalStages> &value);
+	static CArray<TripleInt, 1024> table;
+	static CArray<TripleInt, 9216> y_table;
       };
 
       class PromotedMinorPieces
@@ -803,27 +624,27 @@ namespace osl
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(
+	static TripleInt eval(const NumEffectState &state);
+	static TripleInt evalWithUpdate(
 	  const NumEffectState &state,
 	  Move moved,
-	  const CArray<int, EvalStages> &last_values);
+	  const TripleInt &last_values);
 	template <int Sign>
 	static void adjust(int index, int index_attack, int index_defense,
-			   CArray<int, EvalStages> &result);
+			   TripleInt &result);
       private:
 	template <Player P>
 	static void evalOne(const NumEffectState &state,
 			    const PieceMask promoted,
-			    CArray<int, EvalStages> &result);
+			    TripleInt &result);
 	template <bool attack, Player owner>
 	static int indexY(const Position king, int x_diff)
 	{
 	  const int y = (owner == BLACK ? king.y() : 10 - king.y());
 	  return x_diff + (y - 1) * 9 + (attack ? 0 : 81);
 	}
-	static CArray<CArray<int, 9>, NStages> table;
-	static CArray<CArray<int, 162>, NStages> y_table;
+	static CArray<TripleInt, 9> table;
+	static CArray<TripleInt, 162> y_table;
       };
       class NonPawnAttacked
       {
@@ -831,19 +652,19 @@ namespace osl
       public:
 	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static void eval(const NumEffectState &state, PairEvalStage& out);
+	static void eval(const NumEffectState &state, TripleIntPair& out);
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
 	  const CArray<PieceMask, 2> &effected_mask,
-	  PairEvalStage &last_value_and_out);
+	  TripleIntPair &last_value_and_out);
 	template <int Sign>
 	static void adjust(int black, int white,
 			int black_turn_king_attack,
 			int black_turn_king_defense,
 			int white_turn_king_attack,
 			int white_turn_king_defense,
-			   PairEvalStage &result);
+			   TripleIntPair &result);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype)
 	{
@@ -877,7 +698,7 @@ namespace osl
 	  const CArray<PieceMask, 2> &effected_mask,
 	  const CArray<PieceMask, 2> &new_mask,
 	  int moved_piece_number,
-	  PairEvalStage &result)
+	  TripleIntPair &result)
 	{
 	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
 					 state.getKingPosition<WHITE>() }};
@@ -1022,8 +843,8 @@ namespace osl
 	}
 	static CArray<int, 64> opening_table;
 	static CArray<int, 64> ending_table;
-	static CArray<CArray<int, 64>,NStages> table;
-	static CArray<CArray<int, 19584>,NStages> king_table;
+	static CArray<TripleInt, 64> table;
+	static CArray<TripleInt, 19584> king_table;
       };
 
       class NonPawnAttackedKingRelative
@@ -1054,13 +875,13 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static void eval(const NumEffectState &state,
 			 CArray<PieceMask, 40> &attacked_mask,
-			 PairEvalStage& out);
+			 TripleIntPair& out);
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
 	  const CArray<PieceMask, 2> &effected_mask,
 	  CArray<PieceMask, 40> &attacked_mask,
-	  PairEvalStage &last_value_and_out);
+	  TripleIntPair &last_value_and_out);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype,
 			 Ptype attack_ptype)
@@ -1069,21 +890,23 @@ namespace osl
 		  (has_support ? 0 : PTYPE_SIZE * 2)) * 16 + attack_ptype;
 	}
 	template <int Sign>
-	static void adjust(int black, int white, PairEvalStage &result)
+	static void adjust(int black, int white, TripleIntPair &result)
 	{
-	  result[0][BLACK] += Sign * table[0][black];
-	  result[0][WHITE] += Sign * table[0][white];
-	  result[1][BLACK] += Sign * table[1][black];
-	  result[1][WHITE] += Sign * table[1][white];
-	  result[EndgameIndex][BLACK] += Sign * table[2][black];
-	  result[EndgameIndex][WHITE] += Sign * table[2][white];
+	  if(Sign>0){
+	    result[BLACK] += table[black];
+	    result[WHITE] += table[white];
+	  }
+	  else{
+	    result[BLACK] -= table[black];
+	    result[WHITE] -= table[white];
+	  }
 	}
 	template <bool Plus>
 	static void evalOnePiece(const Player player,
 				 const Ptype ptype,
 				 const Ptype attack_ptype,
 				 bool with_support,
-				 PairEvalStage &result)
+				 TripleIntPair &result)
 	{
 	  const int index_black_turn = index(BLACK == player, with_support,
 					     ptype, attack_ptype);
@@ -1102,7 +925,7 @@ namespace osl
 				  const CArray<PieceMask, 2> &effected_mask,
 				  const CArray<PieceMask, 2> &new_mask,
 				  CArray<PieceMask, 40> &attacked_mask,
-				  PairEvalStage &result)
+				  TripleIntPair &result)
 	{
 	  // old without, new with
 	  PieceMask old = (~effected_mask[PlayerTraits<P>::opponent]) & new_mask[PlayerTraits<P>::opponent] & state.getOnBoardMask(P);
@@ -1289,7 +1112,7 @@ namespace osl
 	  }
 	}
 
-	static CArray<CArray<int, 1024>, 3> table;
+	static CArray<TripleInt, 1024> table;
       };
 
       class PtypeCount
@@ -1299,12 +1122,12 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static void eval(const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-			 CArray<int, EvalStages> &out);
+			 TripleInt &out);
 	static void evalWithUpdateBang(
 	  Move last_move,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-	  CArray<int, EvalStages> &last_value_and_out);
+	  TripleInt &last_value_and_out);
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
@@ -1317,13 +1140,14 @@ namespace osl
 	    count - 1;
 	}
 	template <int Sign>
-	static void adjust(int index, CArray<int, EvalStages> &value)
+	static void adjust(int index, TripleInt &value)
 	{
-	  value[0] += table[0][index] * Sign;
-	  value[1] += table[1][index] * Sign;
-	  value[EndgameIndex] += table[EndgameIndex][index] * Sign;
+	  if(Sign>0)
+	    value += table[index];
+	  else
+	    value -= table[index];
 	}
-	static CArray<CArray<int, 160>,NStages> table;
+	static CArray<TripleInt, 160> table;
       };
     }
   }

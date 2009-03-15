@@ -10,6 +10,7 @@
 #include "osl/misc/carray.h"
 #include "osl/misc/carray3d.h"
 #include "osl/state/numEffectState.h"
+#include "osl/container/tripleInt.h"
 
 namespace osl
 {
@@ -19,7 +20,8 @@ namespace osl
     {
       struct KingPieceRelative
       {
-	typedef CArray2d<int, PTYPE_SIZE, 17 * 9> table_t;
+	typedef CArray2d<TripleInt, PTYPE_SIZE, 17 * 9> table_t;
+	static table_t attack_table, defense_table;
 	static int index(const NumEffectState &,
 			 Player owner,
 			 const Position position,
@@ -54,61 +56,27 @@ namespace osl
 	enum { DIM = ((osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) *
 		      (17 * 9)) * 2};
 	enum { TABLE_DIM = DIM / 2};
-	static void setUp(const Weights &weights, table_t& attack, table_t& defense);
-	static int eval(const NumEffectState &state, const table_t&, const table_t&);
-	static int evalWithUpdate(const NumEffectState &state,
-				  Move moved, int last_value,
-				  const table_t&, const table_t&);
+	static void setUp(const Weights &weights, int stage);
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(const NumEffectState &state, Move moved, 
+					const TripleInt& last_values);
 
-	template <int Sign> 
-	static void adjust(Ptype ptype, int index_attack, int index_defense, CArray<int,EvalStages>& value);
-	static CArray<int,EvalStages> eval(const NumEffectState &state);
-	static CArray<int,EvalStages> evalWithUpdate(const NumEffectState &state, Move moved, 
-						     const CArray<int, EvalStages>& last_values);
-	template <Player P>
-	static CArray<int,EvalStages> evalWithUpdateMain(const NumEffectState &state, Move moved, 
-							 const CArray<int, EvalStages>& last_values);
-      };
-
-      template <int Stage>
-      struct KingPieceRelativeStage : public KingPieceRelative
-      {
-	static table_t attack_table, defense_table;
-	static int eval(const NumEffectState &state)
-	{
-	  return KingPieceRelative::eval(state, attack_table, defense_table);
-	}
-	static int evalWithUpdate(const NumEffectState &state,
-				  Move moved, int last_value)
-	{
-	  return KingPieceRelative::evalWithUpdate(state, moved, last_value,
-						   attack_table, defense_table);
-	}
-	static void setUp(const Weights &weights) { KingPieceRelative::setUp(weights, attack_table, defense_table); }
-      };
-      struct KingPieceRelativeOpening : public KingPieceRelativeStage<0>
-      {
-      };
-      struct KingPieceRelativeMidgame : public KingPieceRelativeStage<1>
-      {
-      };
-      struct KingPieceRelativeEnding : public KingPieceRelativeStage<2>
-      {
       };
 
       class KingPieceRelativeNoSupport
       {
       public:
 	enum { ONE_DIM = 4284, DIM = ONE_DIM * EvalStages };
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(
+	static TripleInt eval(const NumEffectState &state);
+	static TripleInt evalWithUpdate(
 	  const NumEffectState &state,
 	  Move moved,
 	  const CArray<PieceMask, 2> &effected_mask,
-	  const CArray<int, EvalStages> &last_values);
+	  const TripleInt &last_values);
 	static void setUp(const Weights &weights);
 	template <int Sign>
-	static void adjust(int attack, int defense, CArray<int, EvalStages>& out);
+	static void adjust(int attack, int defense, TripleInt& out);
       private:
 	static int index(const Player player, const Position king,
 			 const Ptype ptype, const Position pos)
@@ -123,21 +91,21 @@ namespace osl
 	{
 	  return index(player, king, piece.ptype(), piece.position());
 	}
-	static CArray<CArray<int, ONE_DIM>,NStages> table;
+	static CArray<TripleInt, ONE_DIM> table;
       };
 
       struct PtypeYY
       {
 	enum { ONE_DIM = 2592, DIM = ONE_DIM * EvalStages};
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(
+	static TripleInt eval(const NumEffectState &state);
+	static TripleInt evalWithUpdate(
 	  const NumEffectState& state,
 	  Move moved,
-	  const CArray<int, EvalStages> &last_values);
-	static CArray<CArray<int, 2592>,NStages> table;
+	  const TripleInt &last_values);
+	static CArray<TripleInt, 2592> table;
 	template <int Sign>
-	static void adjust(int black, int white, CArray<int, EvalStages> &out);
+	static void adjust(int black, int white, TripleInt &out);
       private:
 	template <Player KingPlayer>
 	static int index(const Piece p, const Position king)
@@ -208,8 +176,7 @@ namespace osl
 	}
       };
 
-      template <int N>
-      class King25EffectCount
+      class King25EffectAttack 
       {
       private:
 	static int index(int effect, int piece_count)
@@ -235,21 +202,34 @@ namespace osl
 	}
       };
 
-      class King25EffectAttack : public King25EffectCount<-1>
+      class King25EffectDefense
       {
-      };
-      class King25EffectDefenseOpening : public King25EffectCount<0>
-      {
-      };
-      class King25EffectDefenseMidgame : public King25EffectCount<1>
-      {
-      };
-      class King25EffectDefenseEnding : public King25EffectCount<2>
-      {
+      private:
+	static int index(int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count;
+	}
+      public:
+	enum { DIM = 17 * 128};
+	static CArray<TripleInt, 17 * 128> table;
+	static void setUp(const Weights &weights,int stage)
+	{
+	  for (size_t i = 0; i < weights.dimension(); ++i)
+	  {
+	    table[i][stage] = weights.value(i);
+	  }
+	}
+	static TripleInt eval(const NumEffectState &,
+			int black_effect, int black_piece,
+			int white_effect, int white_piece)
+	{
+	  return table[index(black_effect, black_piece)] -
+	    table[index(white_effect, white_piece)];
+	}
       };
 
-      template <int N>
-      class King25EffectCountY
+
+      class King25EffectYAttack
       {
       private:
 	static int index(int king_y, int effect, int piece_count)
@@ -271,30 +251,39 @@ namespace osl
 			int white_effect, int white_piece)
 	{
 	  // ugly hack.  -1 is attack.  0 >= is defense
-	  if (N < 0)
 	    return table[index(10 - state.getKingPosition<WHITE>().y(),
 			       black_effect, black_piece)] -
 	      table[index(state.getKingPosition<BLACK>().y(),
 			  white_effect, white_piece)];
-	  else
-	    return table[index(state.getKingPosition<BLACK>().y(),
-			       black_effect, black_piece)] -
-	      table[index(10 - state.getKingPosition<WHITE>().y(),
-			  white_effect, white_piece)];
 	}
       };
 
-      class King25EffectYAttack : public King25EffectCountY<-1>
+      class King25EffectYDefense
       {
-      };
-      class King25EffectYDefenseOpening : public King25EffectCountY<0>
-      {
-      };
-      class King25EffectYDefenseMidgame : public King25EffectCountY<1>
-      {
-      };
-      class King25EffectYDefenseEnding : public King25EffectCountY<2>
-      {
+      private:
+	static int index(int king_y, int effect, int piece_count)
+	{
+	  return effect + 128 * piece_count + (king_y - 1) * 128 * 17;
+	}
+      public:
+	enum { DIM = 17 * 128 * 9};
+	static CArray<TripleInt, 17 * 128 * 9> table;
+	static void setUp(const Weights &weights,int stage)
+	{
+	  for (size_t i = 0; i < weights.dimension(); ++i)
+	  {
+	    table[i][stage] = weights.value(i);
+	  }
+	}
+	static TripleInt eval(const NumEffectState &state,
+			int black_effect, int black_piece,
+			int white_effect, int white_piece)
+	{
+	  return table[index(state.getKingPosition<BLACK>().y(),
+			     black_effect, black_piece)] -
+	    table[index(10 - state.getKingPosition<WHITE>().y(),
+			white_effect, white_piece)];
+	}
       };
 
       class King25EffectY
@@ -337,10 +326,10 @@ namespace osl
 	{
 	  return (effect + 64 * piece_count) * 13 + stand_count;
 	}
-	static CArray<CArray<int, ONE_DIM>, 3> table;
+	static CArray<TripleInt, ONE_DIM> table;
       public:
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(
+	static TripleInt eval(
 	  const NumEffectState &state,
 	  int black_attack_effect, int black_attack_piece,
 	  int white_attack_effect, int white_attack_piece,
@@ -352,13 +341,7 @@ namespace osl
 	  const int white_index = index(white_attack_effect,
 					white_attack_piece,
 					white_stand_count);
-	  CArray<int, EvalStages> result =
-	    {{
-		table[0][black_index] - table[0][white_index],
-		table[1][black_index] - table[1][white_index],
-		table[2][black_index] - table[2][white_index],
-	      }};
-	  return result;
+	  return table[black_index] - table[white_index];
 	}
       };
       class King25EffectY2
@@ -372,10 +355,10 @@ namespace osl
 	  return ((effect + 64 * piece_count) * 13 + stand_count) * 9 +
 	    (king_y - 1);
 	}
-	static CArray<CArray<int, ONE_DIM>, EvalStages> table;
+	static CArray<TripleInt, ONE_DIM> table;
       public:
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(
+	static TripleInt eval(
 	  const NumEffectState &state,
 	  int black_attack_effect, int black_attack_piece,
 	  int white_attack_effect, int white_attack_piece,
@@ -387,13 +370,7 @@ namespace osl
 	  const int white_index = index(state.getKingPosition<BLACK>().y(),
 					white_attack_effect, white_attack_piece,
 					white_stand_count);
-	  CArray<int, EvalStages> result =
-	    {{
-		table[0][black_index] - table[0][white_index],
-		table[1][black_index] - table[1][white_index],
-		table[2][black_index] - table[2][white_index],
-	      }};
-	  return result;
+	  return table[black_index] - table[white_index];
 	}
       };
       class King25EffectSupported
@@ -405,10 +382,10 @@ namespace osl
 	{
 	  return supported * 17 + piece_count;
 	}
-	static CArray<CArray<int, ONE_DIM>, 3> table;
+	static CArray<TripleInt, ONE_DIM> table;
       public:
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(
+	static TripleInt eval(
 	  int black_attack_piece,
 	  int white_attack_piece,
 	  int black_attack_supported_piece, int white_attack_supported_piece)
@@ -417,13 +394,7 @@ namespace osl
 					black_attack_supported_piece);
 	  const int white_index = index(white_attack_piece,
 					white_attack_supported_piece);
-	  CArray<int, EvalStages> result =
-	    {{
-		table[0][black_index] - table[0][white_index],
-		table[1][black_index] - table[1][white_index],
-		table[2][black_index] - table[2][white_index],
-	      }};
-	  return result;
+	  return table[black_index] - table[white_index];
 	}
       };
       class King25EffectSupportedY
@@ -435,10 +406,10 @@ namespace osl
 	{
 	  return (supported * 17 + piece_count) * 9 + y - 1;
 	}
-	static CArray<CArray<int, ONE_DIM>, 3> table;
+	static CArray<TripleInt, ONE_DIM> table;
       public:
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(
+	static TripleInt eval(
 	  int black_attack_piece,
 	  int white_attack_piece,
 	  int black_attack_supported_piece, int white_attack_supported_piece,
@@ -450,13 +421,7 @@ namespace osl
 	  const int white_index = index(white_attack_piece,
 					white_attack_supported_piece,
 					black_king_y);
-	  CArray<int, EvalStages> result =
-	    {{
-		table[0][black_index] - table[0][white_index],
-		table[1][black_index] - table[1][white_index],
-		table[2][black_index] - table[2][white_index],
-	      }};
-	  return result;
+	  return table[black_index] - table[white_index];
 	}
       };
       struct King25EmptyPositionNoEffect
@@ -614,10 +579,10 @@ namespace osl
 	friend class King25EffectEachXY;
 	friend class King25EffectEachKXY;
       private:
-	static CArray<CArray<int, 5 * 3 * 8 * 3>,NStages> table;
-	static CArray<CArray<int, 3000>,NStages> x_table;
-	static CArray<CArray<int, 3240>,NStages> y_table;
-	static CArray<CArray<int, 27000>,NStages> xy_table;
+	static CArray<TripleInt, 5 * 3 * 8 * 3> table;
+	static CArray<TripleInt, 3000> x_table;
+	static CArray<TripleInt, 3240> y_table;
+	static CArray<TripleInt, 27000> xy_table;
 	static CArray<int, 256> effect_state_table;
 	template <Player Defense>
 	static int effectStateIndex3(const NumEffectState &state,
@@ -630,13 +595,13 @@ namespace osl
 	  );
 	template <osl::Player Defense>
 	static void evalOne(const NumEffectState &state,
-			    CArray<int,EvalStages>& out);
+			    TripleInt& out);
       public:
 	static void eval(const NumEffectState &state,
-			 CArray<CArray<int, EvalStages>, 2> &out);
+			 TripleIntPair &out);
 	static void
 	evalWithUpdate(const NumEffectState &state, Move last_move,
-		       CArray<CArray<int, EvalStages>, 2> & values);
+		       TripleIntPair & values);
       };
 
       class King25EffectEachXY
@@ -659,10 +624,10 @@ namespace osl
       public:
 	enum { ONE_DIM = 3072, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(const NumEffectState &state,
-						      Move last_move,
-						      const CArray<int, EvalStages> &last_value);
+	static TripleInt eval(const NumEffectState &state);
+	static TripleInt evalWithUpdate(const NumEffectState &state,
+					Move last_move,
+					TripleInt &last_value);
       private:
 	enum Direction
 	{
@@ -721,27 +686,27 @@ namespace osl
 	  return ptypeOIndex(p1) * 32 + ptypeOIndex(p2) + 1024 * Dir
 	    + (king_x - 1) * 32 * 32 * 3;
 	}
-	static int stageValue(int s, int vertical_index, int horizontal_index,
-			      int diagonal_index1, int diagonal_index2,
-			      int vertical_index_x,  int horizontal_index_x,
-			      int diagonal_index1_x, int diagonal_index2_x,
-			      int vertical_index_y , int horizontal_index_y,
-			      int diagonal_index1_y, int diagonal_index2_y) 
+	static TripleInt value(int vertical_index, int horizontal_index,
+			       int diagonal_index1, int diagonal_index2,
+			       int vertical_index_x,  int horizontal_index_x,
+			       int diagonal_index1_x, int diagonal_index2_x,
+			       int vertical_index_y , int horizontal_index_y,
+			       int diagonal_index1_y, int diagonal_index2_y) 
 	{
-	  return table[s][vertical_index] + table[s][horizontal_index] +
-	    table[s][diagonal_index1] + table[s][diagonal_index2] +
-	    x_table[s][vertical_index_x] + x_table[s][horizontal_index_x] +
-	    x_table[s][diagonal_index1_x] + x_table[s][diagonal_index2_x] +
-	    y_table[s][vertical_index_y] + y_table[s][horizontal_index_y] +
-	    y_table[s][diagonal_index1_y] + y_table[s][diagonal_index2_y];
+	  return table[vertical_index] + table[horizontal_index] +
+	    table[diagonal_index1] + table[diagonal_index2] +
+	    x_table[vertical_index_x] + x_table[horizontal_index_x] +
+	    x_table[diagonal_index1_x] + x_table[diagonal_index2_x] +
+	    y_table[vertical_index_y] + y_table[horizontal_index_y] +
+	    y_table[diagonal_index1_y] + y_table[diagonal_index2_y];
 	}
 	
 	template <Player King>
 	static void evalOne(const NumEffectState &state,
-			    CArray<int, EvalStages> &result);
-	static CArray<CArray<int, 3072>,NStages> table;
-	static CArray<CArray<int, 15360>,NStages> x_table;
-	static CArray<CArray<int, 27648>,NStages> y_table;
+			    TripleInt &result);
+	static CArray<TripleInt, 3072> table;
+	static CArray<TripleInt, 15360> x_table;
+	static CArray<TripleInt, 27648> y_table;
       };
 
       class King3PiecesXY

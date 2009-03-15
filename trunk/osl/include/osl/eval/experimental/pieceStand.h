@@ -11,6 +11,7 @@
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
 #include "osl/checkmate/king8Info.h"
+#include "osl/container/tripleInt.h"
 
 namespace osl
 {
@@ -29,68 +30,56 @@ namespace osl
 	int evalWithUpdate(const NumEffectState &state,
 			   Move moved, int last_value) const;
       };
-      template <int Stage>
+
       class PieceStand
       {
-	static CArray<int, osl::Piece::SIZE> table;
+	static CArray<TripleInt, osl::Piece::SIZE> table;
       public:
 	enum { DIM = osl::Piece::SIZE };
 	PieceStand() { };
-	static void setUp(const Weights &weights);
-	static int eval(const NumEffectState &state);
-	static int evalWithUpdate(const NumEffectState &state,
-				  Move moved, int last_value)
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(const NumEffectState &state,
+				  Move moved, TripleInt last_value)
 	{
+	  assert(moved.player()==P);
 	  osl::Ptype captured = moved.capturePtype();
 	  if (moved.isDrop())
 	  {
 	    const int count =
-	      state.countPiecesOnStand(moved.player(), moved.ptype()) + 1;
-	    const int value =
+	      state.countPiecesOnStand(P, moved.ptype()) + 1;
+	    const TripleInt value =
 	      table[Ptype_Table.getIndexMin(moved.ptype()) + count - 1];
-	    return last_value - (moved.player() == BLACK ? value : -value);
+	    if(P==BLACK) 
+	    	    return last_value - value;
+	    else
+	    	    return last_value + value;
 	  }
 	  else if (captured != PTYPE_EMPTY)
 	  {
 	    Ptype ptype = unpromote(captured);
-	    const int count = state.countPiecesOnStand(moved.player(), ptype);
-	    const int value = table[(Ptype_Table.getIndexMin(ptype) + count - 1)];
-	    return last_value + (moved.player() == BLACK ? value : -value);
+	    const int count = state.countPiecesOnStand(P, ptype);
+	    const TripleInt value = table[(Ptype_Table.getIndexMin(ptype) + count - 1)];
+	    if(P==BLACK)
+	      return last_value + value;
+	    else
+	      return last_value - value;
 	  }
 	  else
 	    return last_value;
 	}
       };
 
-      class PieceStandOpening : public PieceStand<0>
-      {
-      };
-      class PieceStandMidgame : public PieceStand<1>
-      {
-      };
-      class PieceStandEnding : public PieceStand<2>
-      {
-      };
 
-      template <int Stage>
       class NonPawnPieceStand
       {
-	static CArray<int, 21> table;
+	static CArray<TripleInt, 21> table;
       public:
 	enum { DIM = 21 };
 	NonPawnPieceStand() { };
-	static void setUp(const Weights &weights);
-	static int eval(int black_count, int white_count);
-      };
-
-      class NonPawnPieceStandOpening : public NonPawnPieceStand<0>
-      {
-      };
-      class NonPawnPieceStandMidgame : public NonPawnPieceStand<1>
-      {
-      };
-      class NonPawnPieceStandEnding : public NonPawnPieceStand<2>
-      {
+	static void setUp(const Weights &weights,int stage);
+	static TripleInt eval(int black_count, int white_count);
       };
 
       class NonPawnPieceStandCombination
@@ -100,11 +89,11 @@ namespace osl
 	enum { ONE_DIM = 5625, DIM = ONE_DIM * EvalStages};
 	NonPawnPieceStandCombination() { };
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state,
+	static TripleInt eval(const NumEffectState &state,
 				   const CArray<bool, 2> &can_check);
-	static CArray<int, EvalStages> evalWithUpdate(
+	static TripleInt evalWithUpdate(
 	  const NumEffectState &state,
-	  Move moved, const CArray<int, EvalStages> &last_value,
+	  Move moved, const TripleInt &last_value,
 	  const CArray<bool, 2> &could_check,
 	  const CArray<bool, 2> &can_check);
       private:
@@ -114,8 +103,8 @@ namespace osl
 	  return lance +
 	    5 * (knight + 5 * (silver + 5 * (gold + 5 * (3 * bishop + rook))));
 	}
-	static CArray<CArray<int, 5625>, NStages> table;
-	static CArray<CArray<int, 5625>, NStages> check_table;
+	static CArray<TripleInt, 5625> table;
+	static CArray<TripleInt, 5625> check_table;
       };
 
       class NonPawnPieceStandTurn
@@ -124,12 +113,13 @@ namespace osl
 	enum { ONE_DIM = 44, DIM = ONE_DIM * EvalStages };
 	NonPawnPieceStandTurn() { };
 	static void setUp(const Weights &weights);
-	static void eval(const NumEffectState &state, PairEvalStage& out);
+	static void eval(const NumEffectState &state, TripleIntPair& out);
+	template<Player P>
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
-	  Move moved, PairEvalStage &last_value_and_out);
+	  Move moved, TripleIntPair &last_value_and_out);
       private:
-	static CArray<CArray<int, 44>, NStages> table;
+	static CArray<TripleInt, 44> table;
 	static int index(Player player, Player turn, Ptype ptype, int count)
 	{
 	  return Ptype_Table.getIndexMin(ptype) - 18 + count +
@@ -139,10 +129,10 @@ namespace osl
       class PieceStandY
       {
       private:
-	static CArray<CArray<int, 360>,NStages> y_attack_table;
-	static CArray<CArray<int, 360>,NStages> y_defense_table;
-	static CArray<CArray<int, 9*7*19>,NStages> y_attack_table_sum;
-	static CArray<CArray<int, 9*7*19>,NStages> y_defense_table_sum;
+	static CArray<TripleInt, 360> y_attack_table;
+	static CArray<TripleInt, 360> y_defense_table;
+	static CArray<TripleInt, 9*7*19> y_attack_table_sum;
+	static CArray<TripleInt, 9*7*19> y_defense_table_sum;
 	static int index(Ptype ptype, Player player, Position king, int count)
 	{
 	  const int king_y = (player == BLACK ? king.y() : 10 - king.y());
@@ -153,14 +143,15 @@ namespace osl
 	  const int king_y = (player == BLACK ? king.y() : 10 - king.y());
 	  return (king_y - 1) * 7*19 + i*19 + count;
 	}
-	static void updateResult(NumEffectState const& state, CArray<int, EvalStages> &result,int i, Ptype ptype, CArray<Position,2> const&kings);
+	static void updateResult(NumEffectState const& state, TripleInt &result,int i, Ptype ptype, CArray<Position,2> const&kings);
       public:
 	enum { ONE_DIM = osl::Piece::SIZE * 9, DIM = ONE_DIM * 2*EvalStages };
 	static void setUp(const Weights &weights);
-	static CArray<int, EvalStages> eval(const NumEffectState &state);
-	static CArray<int, EvalStages> evalWithUpdate(
+	static TripleInt eval(const NumEffectState &state);
+	template<Player P>
+	static TripleInt evalWithUpdate(
 	  const NumEffectState &state, Move moved,
-	  const CArray<int, EvalStages> &last_value);
+	  const TripleInt &last_value);
       };
 
       class CanCheckNonPawnPieceStandCombination

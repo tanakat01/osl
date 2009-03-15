@@ -74,9 +74,10 @@ void TestEvalTest::testSymmetry()
       TestEval eval_r(state_r);
       if (abs(eval.value() - -eval_r.value()) > 2)
       {
+	TestEval eval_l(state);
 	std::cerr << state << state_r
 		  << m << std::endl
-		  << eval.value() << " " << eval_r.value() << std::endl;
+		  << eval.value() << " " << eval_r.value() << " " << eval_l.value() <<std::endl;
       }
       CPPUNIT_ASSERT(abs(eval.value() - -eval_r.value()) <= 2);
 #if 0
@@ -154,11 +155,6 @@ void TestEvalTest::testKing25EmptyPositionNoEffect()
 	CPPUNIT_ASSERT(oe.second == King25EmptyPositionNoEffectEnding::eval(state));
 	last_opening = oe.first;
 	last_ending = oe.second;
-      }
-      {
-	CArray<int,EvalStages> oe = KingPieceRelative::eval(state);
-	CPPUNIT_ASSERT(oe[0] == KingPieceRelativeOpening::eval(state));
-	CPPUNIT_ASSERT(oe[EndgameIndex] == KingPieceRelativeEnding::eval(state));
       }
     }
   }
