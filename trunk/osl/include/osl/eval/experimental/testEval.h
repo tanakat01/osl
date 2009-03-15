@@ -15,8 +15,8 @@
 #include "osl/container/tripleInt.h"
 
 #define USE_TEST_PROGRESS
-// TestProgressの学習の時だけ定義
-// #define LEARN_TEST_PROGRESS
+// TestProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)
+#define LEARN_TEST_PROGRESS
 
 namespace osl
 {
@@ -107,12 +107,6 @@ namespace osl
 	{
 	  return v & (~(ROUND_UP-1)); 
 	}
-	void recalculateOpening(const NumEffectState& state,
-				int black_pawn_count, int black_major_count);
-	void recalculateMidgame(const NumEffectState& state,
-				int black_pawn_count, int black_major_count);
-	void recalculateEndgame(const NumEffectState& state,
-				int black_pawn_count, int black_major_count);
       public:
 	TestEval(const NumEffectState &state);
 	void changeTurn() { }
@@ -240,20 +234,6 @@ namespace osl
 	    sum += endgameValue() * 2*(progress - c);
 	  }
 	  return sum;
-	}
-	bool needOpening() const { 
-#if (! defined LEARN_TEST_PROGRESS)
-	  return progress.progress() < TestProgress::maxProgress()/2; 
-#else
-	  return true;
-#endif
-	}
-	bool needEndgame() const {
-#if (! defined LEARN_TEST_PROGRESS)
-	  return progress.progress() > TestProgress::maxProgress()/2; 
-#else
-	  return true;
-#endif
 	}
 	int value() const
 	{
