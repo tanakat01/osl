@@ -4,10 +4,10 @@
 #ifndef EVAL_CONTAINER_TRIPLE_INT_H
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
-#ifdef __x86_64
+#if (defined __x86_64) || (defined i386)
 #  define USE_SSE 1
 #else
-# warn "TripleInt without SSE"
+#  warning "TripleInt without SSE"
 #endif
 namespace osl
 {
