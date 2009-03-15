@@ -1117,13 +1117,16 @@ namespace osl
 
       class PtypeCount
       {
+	friend class PtypeCountXY;
       public:
 	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static void eval(const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+	static void eval(const NumEffectState &state,
+			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
 			 TripleInt &out);
 	static void evalWithUpdateBang(
+	  const NumEffectState &state,
 	  Move last_move,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
@@ -1139,6 +1142,30 @@ namespace osl
 	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 + 80 +
 	    count - 1;
 	}
+	static int indexCountX(Ptype ptype, int count, int x)
+	{
+	  return x - 1 + 5 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1);
+	}
+	static int indexCountY(Ptype ptype, int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1) + 800;
+	}
+	static int indexBoardCountX(Ptype ptype, int count, int x)
+	{
+	  return x - 1 + 5 *
+	  (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	   count - 1) + 400;
+	}
+	static int indexBoardCountY(Ptype ptype, int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1) + 720 + 800;
+	}
 	template <int Sign>
 	static void adjust(int index, TripleInt &value)
 	{
@@ -1147,7 +1174,23 @@ namespace osl
 	  else
 	    value -= table[index];
 	}
+	template <int Sign>
+	static void adjust_xy(int index_x, int index_y, TripleInt &value)
+	{
+	  if(Sign>0)
+	    value += (xy_table[index_x] + xy_table[index_y]);
+	  else
+	    value -= (xy_table[index_x] + xy_table[index_y]);
+	}
 	static CArray<TripleInt, 160> table;
+	static CArray<TripleInt, 2240> xy_table;
+      };
+
+      class PtypeCountXY
+      {
+      public:
+	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
     }
   }

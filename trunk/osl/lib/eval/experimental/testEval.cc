@@ -223,6 +223,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeCount>(is);
   read_count += setUpOne<KingXBlocked3>(is);
   read_count += setUpOne<KingXBlocked3Y>(is);
+  read_count += setUpOne<PtypeCountXY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -459,7 +460,7 @@ TestEval::TestEval(const NumEffectState &state)
   king3pieces = King3Pieces::eval(state);
   bishop_head = BishopHead::eval(state);
   rook_promote_defense = RookPromoteDefense::eval(state);
-  PtypeCount::eval(ptype_count, ptype_board_count, ptype_count_value);
+  PtypeCount::eval(state, ptype_count, ptype_board_count, ptype_count_value);
   invalidateCache();
 }
 
@@ -775,7 +776,8 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   bishop_head = BishopHead::eval(new_state);
   knight_head = KnightHead::eval(new_state);
   rook_promote_defense = RookPromoteDefense::eval(new_state);
-  PtypeCount::evalWithUpdateBang(last_move, ptype_count, ptype_board_count,
+  PtypeCount::evalWithUpdateBang(new_state,
+				 last_move, ptype_count, ptype_board_count,
 				 ptype_count_value);
   invalidateCache();
 }
