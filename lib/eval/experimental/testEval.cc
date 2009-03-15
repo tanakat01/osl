@@ -239,27 +239,6 @@ bool osl::eval::experimental::TestEval::setUp()
   return setUp(filename.c_str());  
 }
 
-inline
-void osl::eval::experimental::
-TestEval::recalculateOpening(const NumEffectState& state,
-			     int black_pawn_count, int black_major_count)
-{
-}
-
-inline
-void osl::eval::experimental::
-TestEval::recalculateMidgame(const NumEffectState& state,
-			     int black_pawn_count, int black_major_count)
-{
-}
-
-inline
-void osl::eval::experimental::
-TestEval::recalculateEndgame(const NumEffectState& state,
-			     int black_pawn_count, int black_major_count)
-{
-}
-
 osl::eval::experimental::
 TestEval::TestEval(const NumEffectState &state)
   : progress(state)
@@ -416,11 +395,6 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += silver_retreat + gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
   recalculated_stage_value += AllMajor::eval(black_major_count);
-  if (needOpening())
-    recalculateOpening(state, black_pawn_count, black_major_count);
-  recalculateMidgame(state, black_pawn_count, black_major_count);
-  if (needEndgame())
-    recalculateEndgame(state, black_pawn_count, black_major_count);
   recalculated_stage_value += 
     King25EffectDefense::eval(state,black_defense_effect,black_defense_piece,
 			      white_defense_effect, white_defense_piece);
@@ -661,11 +635,6 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 			      black_attack_piece,
 			      white_attack_effect, white_attack_piece);
 
-  if (needOpening())
-    recalculateOpening(new_state, black_pawn_count, black_major_count);
-  recalculateMidgame(new_state, black_pawn_count, black_major_count);
-  if (needEndgame())
-    recalculateEndgame(new_state, black_pawn_count, black_major_count);
   recalculated_stage_value += 
     King25EffectDefense::eval(new_state,black_defense_effect,black_defense_piece,
 			      white_defense_effect, white_defense_piece);
