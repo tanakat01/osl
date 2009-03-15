@@ -37,6 +37,22 @@ namespace
     Eval::setUp(weights);
     return read_count;
   }
+  template <class Eval>
+  static int setUpOne(std::istream &is,int stage)
+  {
+    int read_count = 0;
+    osl::eval::experimental::Weights weights(Eval::DIM);
+    // std::cerr << typeid(Eval).name() << " " << Eval::DIM << "\n";
+    for (size_t i = 0; i < weights.dimension(); ++i)
+    {
+      int val;
+      is >> val;
+      weights.setValue(i, val);
+      ++read_count;
+    }
+    Eval::setUp(weights,stage);
+    return read_count;
+  }
 }
 
 bool osl::eval::experimental::TestEval::setUp(const char *filename)
@@ -77,93 +93,93 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<ProgressAttackDefenseAll>(is);
 
   // opening
-  read_count += setUpOne<PieceStandOpening>(is);
-  read_count += setUpOne<PinOpening>(is);
+  read_count += setUpOne<PieceStand>(is,0);
+  read_count += setUpOne<Pin>(is,0);
   read_count += setUpOne<King25EffectEachBothOpening>(is);
-  read_count += setUpOne<PawnDropOpening>(is);
-  read_count += setUpOne<NoPawnOnStandOpening>(is);
-  read_count += setUpOne<GoldRetreatOpening>(is);
-  read_count += setUpOne<SilverRetreatOpening>(is);
-  read_count += setUpOne<KnightAdvanceOpening>(is);
-  read_count += setUpOne<AllMajorOpening>(is);
-  read_count += setUpOne<KingXBlockedOpening>(is);
-  read_count += setUpOne<KingXBlockedYOpening>(is);
-  read_count += setUpOne<AllGoldOpening>(is);
-  read_count += setUpOne<PtypeXOpening>(is);
-  read_count += setUpOne<PtypeYOpening>(is);
-  read_count += setUpOne<AnagumaEmptyOpening>(is);
-  read_count += setUpOne<NonPawnPieceStandOpening>(is);
-  read_count += setUpOne<King25EffectDefenseOpening>(is);
-  read_count += setUpOne<King25EffectYDefenseOpening>(is);
-  read_count += setUpOne<RookMobilityOpening>(is);
-  read_count += setUpOne<BishopMobilityOpening>(is);
-  read_count += setUpOne<LanceMobilityOpening>(is);
-  read_count += setUpOne<RookEffectOpening>(is);
-  read_count += setUpOne<BishopEffectOpening>(is);
-  read_count += setUpOne<PawnAdvanceOpening>(is);
-  read_count += setUpOne<PawnDropYOpening>(is);
-  read_count += setUpOne<KnightCheckOpening>(is);
+  read_count += setUpOne<PawnDrop>(is,0);
+  read_count += setUpOne<NoPawnOnStand>(is,0);
+  read_count += setUpOne<GoldRetreat>(is,0);
+  read_count += setUpOne<SilverRetreat>(is,0);
+  read_count += setUpOne<KnightAdvance>(is,0);
+  read_count += setUpOne<AllMajor>(is,0);
+  read_count += setUpOne<KingXBlocked>(is,0);
+  read_count += setUpOne<KingXBlockedY>(is,0);
+  read_count += setUpOne<AllGold>(is,0);
+  read_count += setUpOne<PtypeX>(is,0);
+  read_count += setUpOne<PtypeY>(is,0);
+  read_count += setUpOne<AnagumaEmpty>(is,0);
+  read_count += setUpOne<NonPawnPieceStand>(is,0);
+  read_count += setUpOne<King25EffectDefense>(is,0);
+  read_count += setUpOne<King25EffectYDefense>(is,0);
+  read_count += setUpOne<RookMobility>(is,0);
+  read_count += setUpOne<BishopMobility>(is,0);
+  read_count += setUpOne<LanceMobility>(is,0);
+  read_count += setUpOne<RookEffect>(is,0);
+  read_count += setUpOne<BishopEffect>(is,0);
+  read_count += setUpOne<PawnAdvance>(is,0);
+  read_count += setUpOne<PawnDropY>(is,0);
+  read_count += setUpOne<KnightCheck>(is,0);
 
   // midgame
-  read_count += setUpOne<PieceStandMidgame>(is);
-  read_count += setUpOne<PinMidgame>(is);
+  read_count += setUpOne<PieceStand>(is,1);
+  read_count += setUpOne<Pin>(is,1);
   read_count += setUpOne<King25EffectEachBothMidgame>(is);
-  read_count += setUpOne<PawnDropMidgame>(is);
-  read_count += setUpOne<NoPawnOnStandMidgame>(is);
-  read_count += setUpOne<GoldRetreatMidgame>(is);
-  read_count += setUpOne<SilverRetreatMidgame>(is);
-  read_count += setUpOne<KnightAdvanceMidgame>(is);
-  read_count += setUpOne<AllMajorMidgame>(is);
-  read_count += setUpOne<KingXBlockedMidgame>(is);
-  read_count += setUpOne<KingXBlockedYMidgame>(is);
-  read_count += setUpOne<AllGoldMidgame>(is);
-  read_count += setUpOne<PtypeXMidgame>(is);
-  read_count += setUpOne<PtypeYMidgame>(is);
-  read_count += setUpOne<AnagumaEmptyMidgame>(is);
-  read_count += setUpOne<NonPawnPieceStandMidgame>(is);
-  read_count += setUpOne<King25EffectDefenseMidgame>(is);
-  read_count += setUpOne<King25EffectYDefenseMidgame>(is);
-  read_count += setUpOne<RookMobilityMidgame>(is);
-  read_count += setUpOne<BishopMobilityMidgame>(is);
-  read_count += setUpOne<LanceMobilityMidgame>(is);
-  read_count += setUpOne<RookEffectMidgame>(is);
-  read_count += setUpOne<BishopEffectMidgame>(is);
-  read_count += setUpOne<PawnAdvanceMidgame>(is);
-  read_count += setUpOne<PawnDropYMidgame>(is);
-  read_count += setUpOne<KnightCheckMidgame>(is);
+  read_count += setUpOne<PawnDrop>(is,1);
+  read_count += setUpOne<NoPawnOnStand>(is,1);
+  read_count += setUpOne<GoldRetreat>(is,1);
+  read_count += setUpOne<SilverRetreat>(is,1);
+  read_count += setUpOne<KnightAdvance>(is,1);
+  read_count += setUpOne<AllMajor>(is,1);
+  read_count += setUpOne<KingXBlocked>(is,1);
+  read_count += setUpOne<KingXBlockedY>(is,1);
+  read_count += setUpOne<AllGold>(is,1);
+  read_count += setUpOne<PtypeX>(is,1);
+  read_count += setUpOne<PtypeY>(is,1);
+  read_count += setUpOne<AnagumaEmpty>(is,1);
+  read_count += setUpOne<NonPawnPieceStand>(is,1);
+  read_count += setUpOne<King25EffectDefense>(is,1);
+  read_count += setUpOne<King25EffectYDefense>(is,1);
+  read_count += setUpOne<RookMobility>(is,1);
+  read_count += setUpOne<BishopMobility>(is,1);
+  read_count += setUpOne<LanceMobility>(is,1);
+  read_count += setUpOne<RookEffect>(is,1);
+  read_count += setUpOne<BishopEffect>(is,1);
+  read_count += setUpOne<PawnAdvance>(is,1);
+  read_count += setUpOne<PawnDropY>(is,1);
+  read_count += setUpOne<KnightCheck>(is,1);
 
   // endgame
-  read_count += setUpOne<PieceStandEnding>(is);
-  read_count += setUpOne<PinEnding>(is);
+  read_count += setUpOne<PieceStand>(is,2);
+  read_count += setUpOne<Pin>(is,2);
   read_count += setUpOne<King25EffectEachBothEnding>(is);
-  read_count += setUpOne<PawnDropEnding>(is);
-  read_count += setUpOne<NoPawnOnStandEnding>(is);
-  read_count += setUpOne<GoldRetreatEnding>(is);
-  read_count += setUpOne<SilverRetreatEnding>(is);
-  read_count += setUpOne<KnightAdvanceEnding>(is);
-  read_count += setUpOne<AllMajorEnding>(is);
-  read_count += setUpOne<KingXBlockedEnding>(is);
-  read_count += setUpOne<KingXBlockedYEnding>(is);
-  read_count += setUpOne<AllGoldEnding>(is);
-  read_count += setUpOne<PtypeXEnding>(is);
-  read_count += setUpOne<PtypeYEnding>(is);
-  read_count += setUpOne<AnagumaEmptyEnding>(is);
-  read_count += setUpOne<NonPawnPieceStandEnding>(is);
-  read_count += setUpOne<King25EffectDefenseEnding>(is);
-  read_count += setUpOne<King25EffectYDefenseEnding>(is);
-  read_count += setUpOne<RookMobilityEnding>(is);
-  read_count += setUpOne<BishopMobilityEnding>(is);
-  read_count += setUpOne<LanceMobilityEnding>(is);
-  read_count += setUpOne<RookEffectEnding>(is);
-  read_count += setUpOne<BishopEffectEnding>(is);
-  read_count += setUpOne<PawnAdvanceEnding>(is);
-  read_count += setUpOne<PawnDropYEnding>(is);
-  read_count += setUpOne<KnightCheckEnding>(is);
+  read_count += setUpOne<PawnDrop>(is,2);
+  read_count += setUpOne<NoPawnOnStand>(is,2);
+  read_count += setUpOne<GoldRetreat>(is,2);
+  read_count += setUpOne<SilverRetreat>(is,2);
+  read_count += setUpOne<KnightAdvance>(is,2);
+  read_count += setUpOne<AllMajor>(is,2);
+  read_count += setUpOne<KingXBlocked>(is,2);
+  read_count += setUpOne<KingXBlockedY>(is,2);
+  read_count += setUpOne<AllGold>(is,2);
+  read_count += setUpOne<PtypeX>(is,2);
+  read_count += setUpOne<PtypeY>(is,2);
+  read_count += setUpOne<AnagumaEmpty>(is,2);
+  read_count += setUpOne<NonPawnPieceStand>(is,2);
+  read_count += setUpOne<King25EffectDefense>(is,2);
+  read_count += setUpOne<King25EffectYDefense>(is,2);
+  read_count += setUpOne<RookMobility>(is,2);
+  read_count += setUpOne<BishopMobility>(is,2);
+  read_count += setUpOne<LanceMobility>(is,2);
+  read_count += setUpOne<RookEffect>(is,2);
+  read_count += setUpOne<BishopEffect>(is,2);
+  read_count += setUpOne<PawnAdvance>(is,2);
+  read_count += setUpOne<PawnDropY>(is,2);
+  read_count += setUpOne<KnightCheck>(is,2);
 
   // both
-  read_count += setUpOne<KingPieceRelativeOpening>(is);
-  read_count += setUpOne<KingPieceRelativeMidgame>(is);
-  read_count += setUpOne<KingPieceRelativeEnding>(is);
+  read_count += setUpOne<KingPieceRelative>(is,0);
+  read_count += setUpOne<KingPieceRelative>(is,1);
+  read_count += setUpOne<KingPieceRelative>(is,2);
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
   read_count += setUpOne<King25EffectEachXY>(is);
@@ -228,26 +244,6 @@ void osl::eval::experimental::
 TestEval::recalculateOpening(const NumEffectState& state,
 			     int black_pawn_count, int black_major_count)
 {
-  recalculated_stage_value[0] +=
-    NoPawnOnStandOpening::eval(state, black_pawn_count) +
-    knight_advance[0] + AllMajorOpening::eval(black_major_count) +
-    kingx_blocked[BLACK][0] + kingx_blocked[WHITE][0] + 
-    PinOpening::eval(state,
-		     pin_mask[BLACK],
-		     pin_mask[WHITE]) +
-    AllGoldOpening::eval(black_gold_count) + AnagumaEmptyOpening::eval(state) +
-    NonPawnPieceStandOpening::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
-
-  recalculated_stage_value[0] +=
-    King25EffectDefenseOpening::eval(state,
-				     black_defense_effect,
-				     black_defense_piece,
-				     white_defense_effect, white_defense_piece);
-  recalculated_stage_value[0] +=
-    King25EffectYDefenseOpening::eval(state,
-				      black_defense_effect,
-				      black_defense_piece,
-				      white_defense_effect, white_defense_piece);
 }
 
 inline
@@ -255,26 +251,6 @@ void osl::eval::experimental::
 TestEval::recalculateMidgame(const NumEffectState& state,
 			     int black_pawn_count, int black_major_count)
 {
-  recalculated_stage_value[1] +=
-    NoPawnOnStandMidgame::eval(state, black_pawn_count) +
-    knight_advance[1] + AllMajorMidgame::eval(black_major_count) +
-    kingx_blocked[BLACK][1] + kingx_blocked[WHITE][1] + 
-    AllGoldMidgame::eval(black_gold_count) + AnagumaEmptyMidgame::eval(state) +
-    NonPawnPieceStandMidgame::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
-  recalculated_stage_value[1] +=
-    PinMidgame::eval(state,
-		    pin_mask[BLACK],
-		    pin_mask[WHITE]);
-  recalculated_stage_value[1] +=
-    King25EffectDefenseMidgame::eval(state,
-				    black_defense_effect,
-				    black_defense_piece,
-				    white_defense_effect, white_defense_piece);
-  recalculated_stage_value[1] +=
-    King25EffectYDefenseMidgame::eval(state,
-				     black_defense_effect,
-				     black_defense_piece,
-				     white_defense_effect, white_defense_piece);
 }
 
 inline
@@ -282,27 +258,6 @@ void osl::eval::experimental::
 TestEval::recalculateEndgame(const NumEffectState& state,
 			     int black_pawn_count, int black_major_count)
 {
-  recalculated_stage_value[EndgameIndex] +=
-    NoPawnOnStandEnding::eval(state, black_pawn_count) +
-    knight_advance[EndgameIndex] + AllMajorEnding::eval(black_major_count) +
-    kingx_blocked[BLACK][EndgameIndex] + kingx_blocked[WHITE][EndgameIndex] + 
-    AllGoldEnding::eval(black_gold_count) + AnagumaEmptyEnding::eval(state) +
-    NonPawnPieceStandEnding::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
-  recalculated_stage_value[EndgameIndex] +=
-    PinEnding::eval(state,
-		    pin_mask[BLACK],
-		    pin_mask[WHITE]);
-
-  recalculated_stage_value[EndgameIndex] +=
-    King25EffectDefenseEnding::eval(state,
-				    black_defense_effect,
-				    black_defense_piece,
-				    white_defense_effect, white_defense_piece);
-  recalculated_stage_value[EndgameIndex] +=
-    King25EffectYDefenseEnding::eval(state,
-				     black_defense_effect,
-				     black_defense_piece,
-				     white_defense_effect, white_defense_piece);
 }
 
 osl::eval::experimental::
@@ -367,9 +322,7 @@ TestEval::TestEval(const NumEffectState &state)
   pin_mask[WHITE] = state.pin(WHITE);
   pin_mask[BLACK] = state.pin(BLACK);
   progress_independent_value = PieceEval::eval(state);
-  piece_stand_value[0] = PieceStandOpening::eval(state);
-  piece_stand_value[1] = PieceStandMidgame::eval(state);
-  piece_stand_value[EndgameIndex] = PieceStandEnding::eval(state);
+  piece_stand_value = PieceStand::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
   RookMobilityAll::eval(state, rook_mobility);
   BishopMobilityAll::eval(state, bishop_mobility);
@@ -383,9 +336,7 @@ TestEval::TestEval(const NumEffectState &state)
       progress.progressAttack(BLACK), progress.progressDefense(WHITE),
       progress.progressAttack(WHITE), progress.progressDefense(BLACK));
 
-  knight_advance[0] = KnightAdvanceOpening::eval(state);
-  knight_advance[1] = KnightAdvanceMidgame::eval(state);
-  knight_advance[EndgameIndex] = KnightAdvanceEnding::eval(state);
+  knight_advance = KnightAdvance::eval(state);
 
   rook_effect = RookEffectBase::eval(state);
   bishop_effect = BishopEffectBase::eval(state);
@@ -425,88 +376,73 @@ TestEval::TestEval(const NumEffectState &state)
       state.countPiecesOnStand<BISHOP>(WHITE) +
       state.countPiecesOnStand<GOLD>(WHITE) +
       state.countPiecesOnStand<SILVER>(WHITE);
-    CArray<int, EvalStages> result = King25Effect2::eval(state,
+    TripleInt result = King25Effect2::eval(state,
 							black_attack_effect2,
 							black_attack_piece,
 							white_attack_effect2,
 							white_attack_piece,
 							black_stand_count,
 							white_stand_count);
-    CArray<int, EvalStages> result_y = King25EffectY2::eval(state,
-							    black_attack_effect2,
-							    black_attack_piece,
-							    white_attack_effect2,
-							    white_attack_piece,
-							    black_stand_count,
-							    white_stand_count);
-    CArray<int, EvalStages> result_supported =
+    TripleInt result_y = King25EffectY2::eval(state,
+					      black_attack_effect2,
+					      black_attack_piece,
+					      white_attack_effect2,
+					      white_attack_piece,
+					      black_stand_count,
+					      white_stand_count);
+    TripleInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
 				  black_attack_supported_piece,
 				  white_attack_supported_piece);
-    CArray<int, EvalStages> result_supported_y =
+    TripleInt result_supported_y =
       King25EffectSupportedY::eval(black_attack_piece,
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
 				   state.getKingPosition<BLACK>().y(),
 				   state.getKingPosition<WHITE>().y());
-    CArray<int, EvalStages> x_blocked3 = KingXBlocked3::eval(state);
 
-    CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(state);
-    for (int i = 0; i < EvalStages; ++i)
-    {
-      recalculated_stage_value[i] = result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i] + x_blocked3[i];
-    }
+    recalculated_stage_value = result;
+    recalculated_stage_value += result_y + result_supported + result_supported_y;
+    recalculated_stage_value+=KingRookBishop::eval(state);
+    recalculated_stage_value+=KingXBlocked3::eval(state);
   }
 
-  {
-    CArray<int, 2> tmp = KingXBlockedOpening::eval(state);
-    kingx_blocked[BLACK][0] += tmp[BLACK];
-    kingx_blocked[WHITE][0] += tmp[WHITE];
-    tmp = KingXBlockedYOpening::eval(state);
-    kingx_blocked[BLACK][0] += tmp[BLACK];
-    kingx_blocked[WHITE][0] += tmp[WHITE];
-  }
-  {
-    CArray<int, 2> tmp = KingXBlockedMidgame::eval(state);
-    kingx_blocked[BLACK][1] += tmp[BLACK];
-    kingx_blocked[WHITE][1] += tmp[WHITE];
-    tmp = KingXBlockedYMidgame::eval(state);
-    kingx_blocked[BLACK][1] += tmp[BLACK];
-    kingx_blocked[WHITE][1] += tmp[WHITE];
-  }
-  {
-    CArray<int, 2> tmp = KingXBlockedEnding::eval(state);
-    kingx_blocked[BLACK][EndgameIndex] += tmp[BLACK];
-    kingx_blocked[WHITE][EndgameIndex] += tmp[WHITE];
-    tmp = KingXBlockedYEnding::eval(state);
-    kingx_blocked[BLACK][EndgameIndex] += tmp[BLACK];
-    kingx_blocked[WHITE][EndgameIndex] += tmp[WHITE];
-  }
-  const CArray<int,EvalStages> silver_retreat = SilverRetreatBoth::eval(state);
-  const CArray<int,EvalStages> gold_retreat = GoldRetreatBoth::eval(state);
-  for (int i=0; i<EvalStages; ++i)
-    recalculated_stage_value[i] += silver_retreat[i]+gold_retreat[i];
+  kingx_blocked += KingXBlocked::eval(state)+KingXBlockedY::eval(state);
+  const TripleInt silver_retreat = SilverRetreatBoth::eval(state);
+  const TripleInt gold_retreat = GoldRetreatBoth::eval(state);
+  recalculated_stage_value += knight_advance;
+  recalculated_stage_value += silver_retreat + gold_retreat;
+  recalculated_stage_value += AllGold::eval(black_gold_count);
+  recalculated_stage_value += AllMajor::eval(black_major_count);
   if (needOpening())
     recalculateOpening(state, black_pawn_count, black_major_count);
   recalculateMidgame(state, black_pawn_count, black_major_count);
   if (needEndgame())
     recalculateEndgame(state, black_pawn_count, black_major_count);
+  recalculated_stage_value += 
+    King25EffectDefense::eval(state,black_defense_effect,black_defense_piece,
+			      white_defense_effect, white_defense_piece);
+  recalculated_stage_value += 
+    King25EffectYDefense::eval(state,
+			       black_defense_effect,
+			       black_defense_piece,
+			       white_defense_effect, white_defense_piece);
+  recalculated_stage_value += AnagumaEmpty::eval(state);
+  recalculated_stage_value += kingx_blocked[BLACK] + kingx_blocked[WHITE];
 
-  king_table_value[0] = KingPieceRelativeOpening::eval(state);
-  king_table_value[1] = KingPieceRelativeMidgame::eval(state);
-  king_table_value[EndgameIndex] = KingPieceRelativeEnding::eval(state);
+  recalculated_stage_value += NoPawnOnStand::eval(state, black_pawn_count);
+  recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
+  recalculated_stage_value += Pin::eval(state, pin_mask[BLACK], pin_mask[WHITE]);
+
+  king_table_value = KingPieceRelative::eval(state);
 
   pawn_drop = PawnDropBoth::eval(state);
 
-  ptypex[0] = PtypeXOpening::eval(state);
-  ptypex[1] = PtypeXMidgame::eval(state);
-  ptypex[EndgameIndex] = PtypeXEnding::eval(state);
+  ptypex = PtypeX::eval(state);
 
-  ptypey[0] = PtypeYOpening::eval(state);
-  ptypey[1] = PtypeYMidgame::eval(state);
-  ptypey[EndgameIndex] = PtypeYEnding::eval(state);
+  ptypey = PtypeY::eval(state);
 
   can_check[BLACK] =
     CanCheckNonPawnPieceStandCombination::canCheck<BLACK>(state);
@@ -518,9 +454,7 @@ TestEval::TestEval(const NumEffectState &state)
   rook_pawn = RookPawnY::eval(state, pawns);
   piece_stand_y = PieceStandY::eval(state);
 
-  pawn_advance[0] = PawnAdvanceOpening::eval(state);
-  pawn_advance[1] = PawnAdvanceMidgame::eval(state);
-  pawn_advance[EndgameIndex] = PawnAdvanceEnding::eval(state);
+  pawn_advance = PawnAdvance::eval(state);
   knight_check = KnightCheck::eval(state);
   pawn_ptypeo = PawnPtypeOPtypeO::eval(state);
 
@@ -582,6 +516,16 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     invalidateCache();
     return;
   }
+  if(last_move.player()==BLACK)
+    updateSub<BLACK>(new_state,last_move);
+  else
+    updateSub<WHITE>(new_state,last_move);
+}
+template<osl::Player P>
+void osl::eval::experimental::
+TestEval::updateSub(const NumEffectState &new_state, Move last_move)
+{
+  assert(last_move.player()==P);
   Ptype captured = last_move.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
@@ -660,15 +604,9 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   pin_mask[BLACK] = new_state.pin(BLACK);
   progress_independent_value =
     PieceEval::evalWithUpdate(new_state, last_move, progress_independent_value);
-  piece_stand_value[0] =
-    PieceStandOpening::evalWithUpdate(new_state, last_move,
-				      piece_stand_value[0]);
-  piece_stand_value[1] =
-    PieceStandMidgame::evalWithUpdate(new_state, last_move,
-				      piece_stand_value[1]);
-  piece_stand_value[EndgameIndex] =
-    PieceStandEnding::evalWithUpdate(new_state, last_move,
-				     piece_stand_value[EndgameIndex]);
+  piece_stand_value =
+    PieceStand::evalWithUpdate<P>(new_state, last_move,
+				      piece_stand_value);
   if (new_state.longEffectChanged<ROOK>())
   {
     RookMobilityAll::eval(new_state, rook_mobility);
@@ -692,15 +630,14 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   }
 
   if (new_state.anyEffectChanged<KNIGHT>()) {
-    knight_advance[0] = KnightAdvanceOpening::eval(new_state);
-    knight_advance[1] = KnightAdvanceMidgame::eval(new_state);
-    knight_advance[EndgameIndex] = KnightAdvanceEnding::eval(new_state);
+    knight_advance = KnightAdvance::eval(new_state);
   }
   KingXBlockedBoth::evalWithUpdateBang(new_state, last_move, kingx_blocked);
-  const CArray<int,EvalStages> silver_retreat = SilverRetreatBoth::eval(new_state);
-  const CArray<int,EvalStages> gold_retreat = GoldRetreatBoth::eval(new_state);
-  for (int i=0; i<EvalStages; ++i)
-    recalculated_stage_value[i] = silver_retreat[i]+gold_retreat[i];
+  const TripleInt silver_retreat = SilverRetreatBoth::eval(new_state);
+  const TripleInt gold_retreat = GoldRetreatBoth::eval(new_state);
+  recalculated_stage_value = silver_retreat+gold_retreat;
+  recalculated_stage_value += AllGold::eval(black_gold_count);
+  recalculated_stage_value += AllMajor::eval(black_major_count);
   
   recalculated_value = ProgressBonus::eval(progress.progress16(BLACK),
 					    progress.progress16(WHITE));
@@ -729,7 +666,21 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
   recalculateMidgame(new_state, black_pawn_count, black_major_count);
   if (needEndgame())
     recalculateEndgame(new_state, black_pawn_count, black_major_count);
-
+  recalculated_stage_value += 
+    King25EffectDefense::eval(new_state,black_defense_effect,black_defense_piece,
+			      white_defense_effect, white_defense_piece);
+  recalculated_stage_value += 
+    King25EffectYDefense::eval(new_state,
+			       black_defense_effect,
+			       black_defense_piece,
+			       white_defense_effect, white_defense_piece);
+  recalculated_stage_value += knight_advance;
+  recalculated_stage_value += AnagumaEmpty::eval(new_state);
+  recalculated_stage_value += kingx_blocked[BLACK] + kingx_blocked[WHITE];
+  recalculated_stage_value += NoPawnOnStand::eval(new_state, black_pawn_count);
+  recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
+  recalculated_stage_value += Pin::eval(new_state, pin_mask[BLACK], pin_mask[WHITE]);
+  
   {
     int black_attack_effect2 = std::min(black_attack_effect, 63);
     int white_attack_effect2 = std::min(white_attack_effect, 63);
@@ -741,38 +692,36 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
       new_state.countPiecesOnStand<BISHOP>(WHITE) +
       new_state.countPiecesOnStand<GOLD>(WHITE) +
       new_state.countPiecesOnStand<SILVER>(WHITE);
-    CArray<int, EvalStages> result = King25Effect2::eval(new_state,
+    TripleInt result = King25Effect2::eval(new_state,
 							 black_attack_effect2,
 							 black_attack_piece,
 							 white_attack_effect2,
 							 white_attack_piece,
 							 black_stand_count,
 							 white_stand_count);
-    CArray<int, EvalStages> result_y = King25EffectY2::eval(new_state,
+    TripleInt result_y = King25EffectY2::eval(new_state,
 							    black_attack_effect2,
 							    black_attack_piece,
 							    white_attack_effect2,
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
-    CArray<int, EvalStages> result_supported =
+    TripleInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
 				  black_attack_supported_piece,
 				  white_attack_supported_piece);
-    CArray<int, EvalStages> result_supported_y =
+    TripleInt result_supported_y =
       King25EffectSupportedY::eval(black_attack_piece,
 				   white_attack_piece,
 				   black_attack_supported_piece,
 				   white_attack_supported_piece,
 				   new_state.getKingPosition<BLACK>().y(),
 				   new_state.getKingPosition<WHITE>().y());
-    CArray<int, EvalStages> king_rook_bishop = KingRookBishop::eval(new_state);
-    CArray<int, EvalStages> x_blocked3 = KingXBlocked3::eval(new_state);
-    for (int i = 0; i < EvalStages; ++i)
-    {
-      recalculated_stage_value[i] += result[i] + result_y[i] + king_rook_bishop[i] + result_supported[i] + result_supported_y[i] + x_blocked3[i];
-    }
+    recalculated_stage_value += result;
+    recalculated_stage_value += result_y + result_supported + result_supported_y;
+    recalculated_stage_value += KingRookBishop::eval(new_state);
+    recalculated_stage_value += KingXBlocked3::eval(new_state);
   }
   {
     // optimization memo: 
@@ -782,28 +731,17 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
     //  king_table_ending_value =
     //    king_ending_table.evalWithUpdate(new_state,
     //				      last_move, king_table_ending_value);
-    king_table_value = KingPieceRelative::evalWithUpdate
+    king_table_value = KingPieceRelative::evalWithUpdate<P>
       (new_state, last_move, king_table_value);
   }
   piece_pair_value = PiecePair::evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
-  pawn_drop = PawnDropBoth::evalWithUpdate(new_state,
+  pawn_drop = PawnDropBoth::evalWithUpdate<P>(new_state,
 					   last_move, pawn_drop);
 
-  ptypex[0] = PtypeXOpening::evalWithUpdate(new_state, last_move,
-					    ptypex[0]);
-  ptypex[1] = PtypeXMidgame::evalWithUpdate(new_state, last_move,
-					    ptypex[1]);
-  ptypex[EndgameIndex] = PtypeXEnding::evalWithUpdate(new_state, last_move,
-					       ptypex[EndgameIndex]);
-
-  ptypey[0] = PtypeYOpening::evalWithUpdate(new_state, last_move,
-						 ptypey[0]);
-  ptypey[1] = PtypeYMidgame::evalWithUpdate(new_state, last_move,
-						 ptypey[1]);
-  ptypey[EndgameIndex] = PtypeYEnding::evalWithUpdate(new_state, last_move,
-					       ptypey[EndgameIndex]);
+  ptypex = PtypeX::evalWithUpdate<P>(new_state, last_move, ptypex);
+  ptypey = PtypeY::evalWithUpdate<P>(new_state, last_move, ptypey);
   CArray<bool, 2> can_check_new;
   can_check_new[BLACK] =
     CanCheckNonPawnPieceStandCombination::canCheck<BLACK>(new_state);
@@ -816,18 +754,18 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 						 can_check,
 						 can_check_new);
   can_check = can_check_new;
-  NonPawnPieceStandTurn::evalWithUpdateBang(new_state,
+  NonPawnPieceStandTurn::evalWithUpdateBang<P>(new_state,
 					    last_move,
 					    piece_stand_turn);
   rook_pawn = RookPawnY::eval(new_state, pawns);
-  piece_stand_y = PieceStandY::evalWithUpdate(new_state, last_move,
-					      piece_stand_y);
-  PawnAdvanceAll::evalWithUpdateBang(new_state,
-				     last_move,
-				     pawn_advance);
+  piece_stand_y = PieceStandY::evalWithUpdate<P>(new_state, last_move,
+						 piece_stand_y);
+  PawnAdvanceAll::evalWithUpdateBang<P>(new_state,
+					last_move,
+					pawn_advance);
 
   knight_check = KnightCheck::eval(new_state);
-  pawn_ptypeo = PawnPtypeOPtypeO::evalWithUpdate(new_state, last_move,
+  pawn_ptypeo = PawnPtypeOPtypeO::template evalWithUpdate<P>(new_state, last_move,
  						 pawns,
  						 pawn_ptypeo);
 
@@ -925,17 +863,17 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
   debug_info.values[TestEvalDebugInfo::PTYPE_Y_OPENING] = ptypey[0];
   debug_info.values[TestEvalDebugInfo::PTYPE_Y_ENDING] = ptypey[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::NO_PAWN_OPENING] =
-    NoPawnOnStandOpening::eval(state, black_pawn_count);
+    NoPawnOnStand::eval(state, black_pawn_count)[0];
   debug_info.values[TestEvalDebugInfo::NO_PAWN_ENDING] =
-    NoPawnOnStandEnding::eval(state, black_pawn_count);
+    NoPawnOnStand::eval(state, black_pawn_count)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_OPENING] =
-    GoldRetreatOpening::eval(state);
+    GoldRetreat::eval(state)[0];
   debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_ENDING] =
-    GoldRetreatEnding::eval(state);
+    GoldRetreat::eval(state)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_OPENING] =
-    SilverRetreatOpening::eval(state);
+    SilverRetreat::eval(state)[0];
   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_ENDING] =
-    SilverRetreatEnding::eval(state);
+    SilverRetreat::eval(state)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_OPENING] =
     knight_advance[0];
   debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_ENDING] =
@@ -945,25 +883,25 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
   debug_info.values[TestEvalDebugInfo::KINGX_BLOCKED_ENDING] =
     kingx_blocked[BLACK][EndgameIndex] + kingx_blocked[WHITE][EndgameIndex];
   debug_info.values[TestEvalDebugInfo::PIN_OPENING] =
-    PinOpening::eval(state,
-		     pin_mask[BLACK],
-		     pin_mask[WHITE]);
+    Pin::eval(state,
+	      pin_mask[BLACK],
+	      pin_mask[WHITE])[0];
   debug_info.values[TestEvalDebugInfo::PIN_ENDING] =
-    PinEnding::eval(state,
-		     pin_mask[BLACK],
-		     pin_mask[WHITE]);
+    Pin::eval(state,
+	      pin_mask[BLACK],
+	      pin_mask[WHITE])[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::ALL_GOLD_OPENING] =
-    AllGoldOpening::eval(black_gold_count);
+    AllGold::eval(black_gold_count)[0];
   debug_info.values[TestEvalDebugInfo::ALL_GOLD_ENDING] =
-    AllGoldEnding::eval(black_gold_count);
+    AllGold::eval(black_gold_count)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_OPENING] =
-    AnagumaEmptyOpening::eval(state);
+    AnagumaEmpty::eval(state)[0];
   debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_ENDING] =
-    AnagumaEmptyEnding::eval(state);
+    AnagumaEmpty::eval(state)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_OPENING] =
-    NonPawnPieceStandOpening::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
+    NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE])[0];
   debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_ENDING] =
-    NonPawnPieceStandEnding::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
+    NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE])[EndgameIndex];
   return debug_info;
 }
 
@@ -982,7 +920,7 @@ debug() const
   DEBUGPRINT(rook_effect[0]);
   DEBUGPRINT(bishop_effect[0]);
   DEBUGPRINT(piece_stand_combination[0]); 
-  DEBUGPRINT(piece_stand_turn[0][turn]);
+  DEBUGPRINT(piece_stand_turn[turn][0]);
   DEBUGPRINT(rook_pawn[0]);
   DEBUGPRINT(pawn_drop[0]);
   DEBUGPRINT(piece_stand_y[0]);
@@ -991,7 +929,7 @@ debug() const
   DEBUGPRINT(pawn_ptypeo[0]);
   DEBUGPRINT(promoted_minor_piece[0]);
   DEBUGPRINT(nosupport[0]);
-  DEBUGPRINT(non_pawn_attacked[0][turn]);
+  DEBUGPRINT(non_pawn_attacked[turn][0]);
   DEBUGPRINT(ptype_yy[0]);
   DEBUGPRINT(king3pieces[0]);
   DEBUGPRINT(recalculated_stage_value[0]);

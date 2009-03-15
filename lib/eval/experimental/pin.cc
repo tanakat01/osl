@@ -1,10 +1,11 @@
 #include "osl/eval/experimental/pin.h"
+using osl::container::TripleInt;
 
 osl::misc::CArray<int, osl::PTYPE_SIZE>
 osl::eval::experimental::SimplePin::table;
-template <int Stage>
-osl::misc::CArray2d<int, osl::PTYPE_SIZE, 17 * 9>
-osl::eval::experimental::Pin<Stage>::table;
+
+osl::misc::CArray2d<TripleInt, osl::PTYPE_SIZE, 17 * 9>
+osl::eval::experimental::Pin::table;
 
 void osl::eval::experimental::
 SimplePin::setUp(const Weights &weights)
@@ -35,11 +36,10 @@ SimplePin::eval(const NumEffectState &state,
 }
 
 
-template <int Stage>
+
 void osl::eval::experimental::
-Pin<Stage>::setUp(const Weights &weights)
+Pin::setUp(const Weights &weights,int stage)
 {
-  table.fill(0);
   for (int i = PTYPE_PIECE_MIN; i <= PTYPE_MAX; ++i)
   {
     for (int y = 0; y <= 16; ++y)
@@ -47,19 +47,18 @@ Pin<Stage>::setUp(const Weights &weights)
       for (int x = 0; x <= 8; ++x)
       {
 	const int distance = x * 17 + y;
-	table[i][distance] =
+	table[i][distance][stage] =
 	  weights.value((i - PTYPE_PIECE_MIN) * 17 * 9 + distance);
       }
     }
   }
 }
 
-template <int Stage>
-int osl::eval::experimental::
-Pin<Stage>::eval(const NumEffectState &state,
+TripleInt osl::eval::experimental::
+Pin::eval(const NumEffectState &state,
 	  PieceMask black_mask, PieceMask white_mask)
 {
-  int value = 0;
+  TripleInt value;
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
   while (black_mask.any())
@@ -75,15 +74,3 @@ Pin<Stage>::eval(const NumEffectState &state,
   return value;
 }
 
-namespace osl
-{
-  namespace eval
-  {
-    namespace experimental
-    {
-      template class Pin<0>;
-      template class Pin<1>;
-      template class Pin<2>;
-    }
-  }
-}  

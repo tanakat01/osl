@@ -12,6 +12,7 @@
 #include "osl/progress/progress32.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/progress/experimental/testProgress.h"
+#include "osl/container/tripleInt.h"
 
 #define USE_TEST_PROGRESS
 // TestProgressの学習の時だけ定義
@@ -75,12 +76,10 @@ namespace osl
 	// flat
 	int progress_independent_value, // should be renamed to piece
 	  recalculated_value, piece_pair_value;
-	CArray<int,EvalStages> king_table_value, piece_stand_value,
-	  recalculated_stage_value, ptypex, ptypey,
-	  pawn_advance,
-	  rook_mobility, bishop_mobility, lance_mobility;
-	EvalStagePair kingx_blocked;
-	CArray<CArray<int,EvalStages>,2> king25_effect_each;
+	TripleInt ptypey, ptypex, king_table_value;
+	TripleInt piece_stand_value, recalculated_stage_value, pawn_advance;
+	TripleInt rook_mobility, bishop_mobility, lance_mobility;
+	TripleIntPair kingx_blocked, king25_effect_each;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
@@ -89,12 +88,12 @@ namespace osl
 	  black_attack_supported_piece, white_attack_supported_piece;
 	int black_defense_effect, black_defense_piece,
 	  white_defense_effect, white_defense_piece;
-	CArray<int, EvalStages> knight_advance, rook_effect, bishop_effect; // opening, ending
-	CArray<int, EvalStages> piece_stand_combination, rook_pawn, pawn_drop,
-	  knight_check, piece_stand_y, pawn_ptypeo, promoted_minor_piece,
-	  nosupport, ptype_yy, king3pieces, bishop_head, knight_head,
-	  rook_promote_defense, ptype_count_value;
-	PairEvalStage piece_stand_turn, non_pawn_attacked,
+	TripleInt knight_advance, pawn_drop, promoted_minor_piece, rook_pawn,
+	  rook_effect, bishop_effect, bishop_head, nosupport, ptype_yy, king3pieces;
+	TripleInt rook_promote_defense;
+	TripleInt piece_stand_combination, piece_stand_y, knight_check,
+	  knight_head, pawn_ptypeo, ptype_count_value;
+	TripleIntPair piece_stand_turn, non_pawn_attacked,
 	  non_pawn_attacked_ptype;
 	CArray<bool, 2> can_check; // king is defense
 	CArray2d<int, 2, 9> pawns;
@@ -141,7 +140,7 @@ namespace osl
 		  rook_effect[0] +
 		  bishop_effect[0] +
 		  piece_stand_combination[0] + 
-		  piece_stand_turn[0][turn] +
+		  piece_stand_turn[turn][0] +
 		  rook_pawn[0] +
 		  pawn_drop[0] +
 		  piece_stand_y[0] +
@@ -150,8 +149,8 @@ namespace osl
 		  pawn_ptypeo[0] +
 		  promoted_minor_piece[0] +
 		  nosupport[0] +
-		  non_pawn_attacked[0][turn] +
-		  non_pawn_attacked_ptype[0][turn] +
+		  non_pawn_attacked[turn][0] +
+		  non_pawn_attacked_ptype[turn][0] +
 		  ptype_yy[0] +
 		  king3pieces[0] +
 		  bishop_head[0] +
@@ -173,7 +172,7 @@ namespace osl
 		  rook_effect[1] +
 		  bishop_effect[1] +
 		  piece_stand_combination[1] + 
-		  piece_stand_turn[1][turn] +
+		  piece_stand_turn[turn][1] +
 		  rook_pawn[1] +
 		  pawn_drop[1] +
 		  piece_stand_y[1] +
@@ -182,8 +181,8 @@ namespace osl
 		  pawn_ptypeo[1] +
 		  promoted_minor_piece[1] +
 		  nosupport[1] +
-		  non_pawn_attacked[1][turn] +
-		  non_pawn_attacked_ptype[1][turn] +
+		  non_pawn_attacked[turn][1] +
+		  non_pawn_attacked_ptype[turn][1] +
 		  ptype_yy[1] +
 		  king3pieces[1] +
 		  bishop_head[1] +
@@ -205,7 +204,7 @@ namespace osl
 		  rook_effect[EndgameIndex] +
 		  bishop_effect[EndgameIndex] +
 		  piece_stand_combination[EndgameIndex] + 
-		  piece_stand_turn[EndgameIndex][turn] +
+		  piece_stand_turn[turn][EndgameIndex] +
 		  rook_pawn[EndgameIndex] +
 		  pawn_drop[EndgameIndex] +
 		  piece_stand_y[EndgameIndex] +
@@ -214,8 +213,8 @@ namespace osl
 		  pawn_ptypeo[EndgameIndex] +
 		  promoted_minor_piece[EndgameIndex] +
 		  nosupport[EndgameIndex] +
-		  non_pawn_attacked[EndgameIndex][turn] +
-		  non_pawn_attacked_ptype[EndgameIndex][turn] +
+		  non_pawn_attacked[turn][EndgameIndex] +
+		  non_pawn_attacked_ptype[turn][EndgameIndex] +
 		  ptype_yy[EndgameIndex] +
 		  king3pieces[EndgameIndex] +
 		  bishop_head[EndgameIndex] +
@@ -271,6 +270,8 @@ namespace osl
 	  return cache;
 	}
 	int expect(const NumEffectState &state, Move move) const;
+	template<Player P>
+	void updateSub(const NumEffectState &new_state, Move last_move);
 	void update(const NumEffectState &new_state, Move last_move);
 	const Progress32 progress32() const
 	{ 

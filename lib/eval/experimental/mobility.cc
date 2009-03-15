@@ -3,80 +3,82 @@
 #include "osl/mobility/bishopMobility.h"
 #include "osl/mobility/lanceMobility.h"
 
-template <int Stage>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility<Stage>::rook_vertical_table;
-template <int Stage>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility<Stage>::rook_horizontal_table;
-template <int Stage>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility<Stage>::prook_vertical_table;
-template <int Stage>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::RookMobility<Stage>::prook_horizontal_table;
+using osl::container::TripleInt;
 
-template <int Stage>
-osl::misc::CArray<int, 18>
-osl::eval::experimental::BishopMobility<Stage>::bishop_table;
-template <int Stage>
-osl::misc::CArray<int, 18>
-osl::eval::experimental::BishopMobility<Stage>::pbishop_table;
+osl::misc::CArray<TripleInt, 9>
+osl::eval::experimental::RookMobility::rook_vertical_table;
 
-template <int Stage>
-osl::misc::CArray<int, 9>
-osl::eval::experimental::LanceMobility<Stage>::lance_table;
+osl::misc::CArray<TripleInt, 9>
+osl::eval::experimental::RookMobility::rook_horizontal_table;
 
-template <int Stage>
+osl::misc::CArray<TripleInt, 9>
+osl::eval::experimental::RookMobility::prook_vertical_table;
+
+osl::misc::CArray<TripleInt, 9>
+osl::eval::experimental::RookMobility::prook_horizontal_table;
+
+
+osl::misc::CArray<TripleInt, 18>
+osl::eval::experimental::BishopMobility::bishop_table;
+
+osl::misc::CArray<TripleInt, 18>
+osl::eval::experimental::BishopMobility::pbishop_table;
+
+
+osl::misc::CArray<TripleInt, 9>
+osl::eval::experimental::LanceMobility::lance_table;
+
+
 void osl::eval::experimental::
-RookMobility<Stage>::setUp(const Weights &weights)
+RookMobility::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_vertical_table[i] = weights.value(i);
+    rook_vertical_table[i][stage] = weights.value(i);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_horizontal_table[i] = weights.value(i + 9);
+    rook_horizontal_table[i][stage] = weights.value(i + 9);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    prook_vertical_table[i] = weights.value(i + 18);
+    prook_vertical_table[i][stage] = weights.value(i + 18);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    prook_horizontal_table[i] = weights.value(i + 27);
+    prook_horizontal_table[i][stage] = weights.value(i + 27);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, CArray<int,EvalStages>& value)
+RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, TripleInt& value)
 {
   if (promoted)
   {
-    value[0] += Sign*RookMobility<0>::prook_vertical_table[vertical];
-    value[0] += Sign*RookMobility<0>::prook_horizontal_table[horizontal];
-    value[1] += Sign*RookMobility<1>::prook_vertical_table[vertical];
-    value[1] += Sign*RookMobility<1>::prook_horizontal_table[horizontal];
-    value[EndgameIndex] += Sign*RookMobility<2>::prook_vertical_table[vertical];
-    value[EndgameIndex] += Sign*RookMobility<2>::prook_horizontal_table[horizontal];
+    if(Sign>0)
+      value+= RookMobility::prook_vertical_table[vertical]+
+	RookMobility::prook_horizontal_table[horizontal];
+    else{ // Sign<0
+      value-= RookMobility::prook_vertical_table[vertical]+
+	RookMobility::prook_horizontal_table[horizontal];
+    }
   }
   else
   {
-    value[0] += Sign*RookMobility<0>::rook_vertical_table[vertical];
-    value[0] += Sign*RookMobility<0>::rook_horizontal_table[horizontal];
-    value[1] += Sign*RookMobility<1>::rook_vertical_table[vertical];
-    value[1] += Sign*RookMobility<1>::rook_horizontal_table[horizontal];
-    value[EndgameIndex] += Sign*RookMobility<2>::rook_vertical_table[vertical];
-    value[EndgameIndex] += Sign*RookMobility<2>::rook_horizontal_table[horizontal];
+    if(Sign>0)
+      value+= RookMobility::rook_vertical_table[vertical]+
+	RookMobility::rook_horizontal_table[horizontal];
+    else
+      value-= RookMobility::rook_vertical_table[vertical]+
+	RookMobility::rook_horizontal_table[horizontal];
   }
 }
 
 void osl::eval::experimental::
-RookMobilityAll::eval(const NumEffectState& state, CArray<int,EvalStages>& out)
+RookMobilityAll::eval(const NumEffectState& state, TripleInt& out)
 {
-  out.fill(0);
+  out.clear();
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
        ++i)
@@ -106,41 +108,42 @@ RookMobilityAll::eval(const NumEffectState& state, CArray<int,EvalStages>& out)
 
 
 
-template <int Stage>
 void osl::eval::experimental::
-BishopMobility<Stage>::setUp(const Weights &weights)
+BishopMobility::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < 18; ++i)
   {
-    bishop_table[i] = weights.value(i);
+    bishop_table[i][stage] = weights.value(i);
   }
   for (size_t i = 0; i < 18; ++i)
   {
-    pbishop_table[i] = weights.value(i + 18);
+    pbishop_table[i][stage] = weights.value(i + 18);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-BishopMobilityAll::adjust(bool promoted, int mobility, CArray<int,EvalStages>& value)
+BishopMobilityAll::adjust(bool promoted, int mobility, TripleInt& value)
 {
   if (promoted)
   {
-    value[0] += Sign*BishopMobility<0>::pbishop_table[mobility];
-    value[1] += Sign*BishopMobility<1>::pbishop_table[mobility];
-    value[EndgameIndex] += Sign*BishopMobility<2>::pbishop_table[mobility];
+    if(Sign>0)
+      value += BishopMobility::pbishop_table[mobility];
+    else
+      value -= BishopMobility::pbishop_table[mobility];
   }
   else
   {
-    value[0] += Sign*BishopMobility<0>::bishop_table[mobility];
-    value[1] += Sign*BishopMobility<1>::bishop_table[mobility];
-    value[EndgameIndex] += Sign*BishopMobility<2>::bishop_table[mobility];
+    if(Sign>0)
+      value +=BishopMobility::bishop_table[mobility];
+    else
+      value -=BishopMobility::bishop_table[mobility];
   }
 }
 void osl::eval::experimental::
-BishopMobilityAll::eval(const NumEffectState& state, CArray<int,EvalStages>& out)
+BishopMobilityAll::eval(const NumEffectState& state, TripleInt& out)
 {
-  out.fill(0);
+  out.clear();
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit;
        ++i)
@@ -162,37 +165,38 @@ BishopMobilityAll::eval(const NumEffectState& state, CArray<int,EvalStages>& out
 }
 
 
-template <int Stage>
+
 void osl::eval::experimental::
-LanceMobility<Stage>::setUp(const Weights &weights)
+LanceMobility::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < 9; ++i)
   {
-    lance_table[i] = weights.value(i);
+    lance_table[i][stage] = weights.value(i);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-LanceMobilityAll::adjust(int mobility, CArray<int,EvalStages>& value)
+LanceMobilityAll::adjust(int mobility, TripleInt& value)
 {
-  value[0] += Sign*LanceMobility<0>::lance_table[mobility];
-  value[1] += Sign*LanceMobility<1>::lance_table[mobility];
-  value[EndgameIndex] += Sign*LanceMobility<2>::lance_table[mobility];
+  if(Sign>0)
+    value += LanceMobility::lance_table[mobility];
+  else
+    value -= LanceMobility::lance_table[mobility];
 }
 
 void osl::eval::experimental::
-LanceMobilityAll::eval(const NumEffectState &state, CArray<int,EvalStages>& out)
+LanceMobilityAll::eval(const NumEffectState &state, TripleInt& out)
 {
-  out.fill(0);
+  out.clear();
   for (int i = PtypeTraits<LANCE>::indexMin;
        i < PtypeTraits<LANCE>::indexLimit;
        ++i)
   {
     const Piece lance = state.getPieceOf(i);
-    if (! lance.isOnBoard() || lance.isPromoted())
+    if (!lance.isOnBoardNotPromoted())
       continue;
-    if (lance.owner() == BLACK)
+    if (lance.pieceIsBlack())
     {
       const int mobility = osl::mobility::LanceMobility::countAll(
 	BLACK, state, lance);
@@ -207,24 +211,6 @@ LanceMobilityAll::eval(const NumEffectState &state, CArray<int,EvalStages>& out)
   }
 }
 
-namespace osl
-{
-  namespace eval
-  {
-    namespace experimental
-    {
-      template class RookMobility<0>;
-      template class RookMobility<1>;
-      template class RookMobility<2>;
-      template class BishopMobility<0>;
-      template class BishopMobility<1>;
-      template class BishopMobility<2>;
-      template class LanceMobility<0>;
-      template class LanceMobility<1>;
-      template class LanceMobility<2>;
-    }
-  }
-}
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

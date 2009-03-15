@@ -144,6 +144,14 @@ namespace osl
      * promote可能な種類の駒がpromoteしているかどうかをチェックする
      * @param piece - チェックする駒(金, 王以外)
      */
+    /**
+     * promoteしていないOnBoardの駒であることのチェック
+     * Lance位しか使い道がない?
+     */
+    bool isOnBoardNotPromoted() const{
+      int mask=piece&((1<<19)|0xff);
+      return mask>(1<<19);
+    }
     bool isPromotedNotKingGold() const {
       assert(ptype()!=KING && ptype()!=GOLD);
       return isPromoted();
@@ -155,6 +163,13 @@ namespace osl
     bool isPiece() const {
       // return (piece&0x000f0000)>=0x00020000;
       return !isEmpty() && !isEdge();
+    }
+    /**
+     * pieceであることが分かっている時に，更にBlackかどうかをチェックする．
+     */
+    bool pieceIsBlack() const{
+      assert(isPiece());
+      return static_cast<int>(piece)>=0;
     }
     Player owner() const
     {
