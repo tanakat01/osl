@@ -4,8 +4,10 @@
 #ifndef EVAL_CONTAINER_TRIPLE_INT_H
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
-#ifndef USE_SSE
-#define USE_SSE 1
+#ifdef __x86_64
+#  define USE_SSE 1
+#else
+# warn "TripleInt without SSE"
 #endif
 namespace osl
 {
@@ -18,6 +20,7 @@ namespace osl
       union XMM{
 	CArray<int,4> iv;
 	v4si v4;
+	v2di v2;
       } v __attribute__((aligned(16)));;
       TripleInt(){
 	clear();
@@ -32,7 +35,7 @@ namespace osl
       void clear()
       {
 #if USE_SSE
-	v.v4=__builtin_ia32_pxor128(v.v4,v.v4);
+	v.v2=__builtin_ia32_pxor128(v.v2,v.v2);
 #else
 	for(int i=0;i<3;i++) v.iv[i]=0;
 #endif
@@ -44,9 +47,8 @@ namespace osl
 	return v.iv[i]; 
       }
       TripleInt operator-() const{
-	TripleInt ret(*this);
+	TripleInt ret;
 #if USE_SSE
-	ret.v.v4=__builtin_ia32_pxor128(ret.v.v4,ret.v.v4);
 	ret.v.v4=__builtin_ia32_psubd128(ret.v.v4,v.v4);
 #else
 	for(int i=0;i<3;i++) ret.v.iv[i]= -v.iv[i];
@@ -70,18 +72,26 @@ namespace osl
 	return *this;
       }
     };
-    static inline TripleInt operator+(TripleInt const& si0,TripleInt const& si1)
+    inline TripleInt operator+(TripleInt const& si0,TripleInt const& si1)
     {
       TripleInt ret(si0);
       ret+=si1;
       return ret;
     }
-    static inline TripleInt operator-(TripleInt const& si0,TripleInt const& si1)
+    inline TripleInt operator-(TripleInt const& si0,TripleInt const& si1)
     {
       TripleInt ret(si0);
       ret-=si1;
       return ret;
     }
+    inline bool operator==(TripleInt const& l,TripleInt const& r)
+    {
+      for(int i=0;i<3;i++) 
+	if (l[i] != r[i])
+	  return false;
+      return true;
+    }
+    
     class TripleIntPair{
       CArray<TripleInt,2> v;
     public:

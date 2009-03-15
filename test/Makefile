@@ -32,7 +32,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	container/pieceMask.t.o container/bitXmask.t.o \
 	container/linearMoveMap.t.o container/moveStack.t.o \
 	container/moveLogProbVector.t.o container/ptypeOPositionVector.t.o \
-	container/boardMask.t.o \
+	container/boardMask.t.o container/tripleInt.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
 	misc/math.t.o misc/base64.t.o \
