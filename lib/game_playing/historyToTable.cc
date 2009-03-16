@@ -126,6 +126,7 @@ HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections
     }
     if (i <= 8)
       table.addRejectionRoot(state, key, m);
+    key = key.newHashWithMove(m);
     ApplyMoveOfTurn::doMove(state, m);
   }
 }
