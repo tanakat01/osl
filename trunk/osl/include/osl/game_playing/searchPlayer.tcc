@@ -27,12 +27,6 @@ struct osl::game_playing::SearchPlayer::CheckmateSearcher
   }
 };
 
-struct osl::game_playing::SearchPlayer::KeyOfMove
-{
-  HashKey root;
-  Move best_move;
-};
-
 #ifdef USE_NTESUKI
 struct
 osl::game_playing::SearchPlayer::NtesukiThread
@@ -127,8 +121,6 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();
 #endif
-  key_of_move->root = state.state().getHash();
-  key_of_move->best_move = best_move.move;
 #ifdef USE_NTESUKI
   if (ntesuki_thread_finished)
   {

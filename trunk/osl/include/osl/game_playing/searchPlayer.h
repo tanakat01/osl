@@ -2,7 +2,6 @@
 #define GAME_PLAYING_SEARCHPLAYER_H
 
 #include "osl/game_playing/computerPlayer.h"
-#include "osl/search/historyTable.h"
 #include "osl/search/searchTimer.h"
 #include "osl/misc/milliSeconds.h"
 #include "osl/container/moveVector.h"
@@ -59,12 +58,8 @@ namespace osl
       boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
-      boost::scoped_ptr<TableStack> table_stack_ptr;
       boost::scoped_ptr<search::HashRejections> rejections_ptr;
-      class KeyOfMove;
-      boost::scoped_ptr<KeyOfMove> key_of_move;
       volatile bool searching;
-      HistoryTable history_table;
       boost::scoped_ptr<search::SearchTimer> searcher;
       /** 探索に入る前に止める */
       volatile bool plan_stop;
@@ -84,7 +79,6 @@ namespace osl
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);
 
-      void enableTableStack(bool enable=true);
       /** 所有権移転 */
       void resetRecorder(search::SearchRecorder *new_recorder);
 
@@ -134,7 +128,6 @@ namespace osl
 				    int limit, int elapsed, int byoyomi, int verboseness);
       int secondsForThisMove(const GameState& state, int limit, int elapsed, int byoyomi) const;
 
-      const HistoryTable& historyTable() const { return history_table; }
       void setTimeAssign(const search::TimeAssigned& new_assign);
       const MilliSeconds startTime() const;
     private:
