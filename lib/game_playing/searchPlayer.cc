@@ -4,7 +4,6 @@
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/game_playing/tableStack.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
@@ -57,9 +56,7 @@ osl::game_playing::
 SearchPlayer::SearchPlayer()
   : recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
-    table_stack_ptr(new TableStack()),
     rejections_ptr(new search::HashRejections),
-    key_of_move(new KeyOfMove()),
     searching(0),
     plan_stop(false), root_ignore_moves(0)
 {
@@ -70,33 +67,15 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : ComputerPlayer(copy), config(copy.config),
     recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
     bigram_ptr(new search::BigramKillerMove()),
-    table_stack_ptr(),
     rejections_ptr(new search::HashRejections),
-    key_of_move(new KeyOfMove()),
     searching(0), plan_stop(false),
     root_ignore_moves(0)
 {
-  if (copy.table_stack_ptr)
-    table_stack_ptr.reset(new TableStack(*copy.table_stack_ptr));
 }
 
 osl::game_playing::
 SearchPlayer::~SearchPlayer()
 {
-}
-
-void osl::game_playing::
-SearchPlayer::enableTableStack(bool enable)
-{
-  if (enable)
-  {
-    if (! table_stack_ptr)
-      table_stack_ptr.reset(new TableStack());
-  }
-  else
-  {
-    table_stack_ptr.reset();
-  }
 }
 
 void osl::game_playing::
@@ -167,7 +146,6 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     }
     catch (std::bad_alloc&)
     {
-      enableTableStack(false);
       NonBlockDelete::deleteAll();
       std::cerr << "\atable allocation failed, try agaian" << std::endl;
       table_ptr.reset(new SimpleHashTable(config.table_size, 
@@ -175,8 +153,6 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     }
   }
   table_ptr->setVerbose(config.verbose);
-  if (table_stack_ptr)
-    table_stack_ptr->migrate(*table_ptr);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
   HistoryToTable::adjustRejections(gs, *rejections_ptr);
@@ -186,7 +162,6 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   }
   catch (std::bad_alloc&)
   {
-    enableTableStack(false);
     NonBlockDelete::deleteAll();
     std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
     checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
@@ -245,32 +220,10 @@ SearchPlayer::setNextIterationCoefficient(double new_value)
 void osl::game_playing::
 SearchPlayer::pushMove(Move move)
 {
-  if (table_stack_ptr)
-  {
-    try
-    {
-      if (table_ptr.get() && (move == key_of_move->best_move))
-      {
-	table_stack_ptr->pushMove(move, key_of_move->root, *table_ptr);
-      }
-      else
-      {
-	table_stack_ptr->pushMove(move);
-      }
-    }
-    catch (std::bad_alloc&)
-    {
-      std::cerr << "disabled table stack because of bad_alloc\n";
-      enableTableStack(false);
-      NonBlockDelete::deleteAll();
-    }
-  }
 }
 void osl::game_playing::
 SearchPlayer::popMove()
 {
-  if (table_stack_ptr)
-    table_stack_ptr->popMove();
 }
 
 int osl::game_playing::

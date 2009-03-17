@@ -86,36 +86,6 @@ SimpleHashRecord::setSumNodeCountOfChildren()
   search_nodes = sumOfNodeCountOfChildren();
 }
 
-void osl::search::
-SimpleHashRecord::copyFrom(const SimpleHashRecord& src)
-{
-  *this = src;
-  // clear limitations
-  qrecord.checkmate_nodes = std::min(qrecord.checkmate_nodes, 1);
-  qrecord.threatmate_nodes = std::min(qrecord.threatmate_nodes, 1);
-  search_nodes = 0;
-  qrecord.attack_oracle = AttackOracleAges();
-  qrecord.threatmate_oracle = AttackOracleAges();
-
-  SearchMoveSet::range r(moves());
-  for (SearchMoveSet::iterator p=r.first; p!=r.last; ++p)
-  {
-    p->record = 0;
-  }
-}
-
-
-void osl::search::
-SimpleHashRecord::fixBestMove()
-{
-  if (bestMove().record)
-  {
-    SearchMove *stored_move = moves().find(bestMove().getMove());
-    best_move.record = stored_move->record;
-  }
-}
-
-
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

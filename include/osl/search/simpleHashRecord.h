@@ -285,11 +285,6 @@ namespace osl
 
       void dump(std::ostream&) const;
 
-      /** SimpleHashTable::migrate で利用 */
-      void copyFrom(const SimpleHashRecord&);
-      /** SimpleHashTable::migrate で利用 */
-      void fixBestMove();
-
       size_t nodeCount() const { return search_nodes; }
       double nodeRatio(Move) const;
       void dumpNodeCount(std::ostream& os, size_t) const;

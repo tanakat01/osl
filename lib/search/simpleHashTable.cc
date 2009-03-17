@@ -62,37 +62,6 @@ verboseLevel() const
   return verbose;
 }
 
-osl::search::SimpleHashRecord* osl::search::SimpleHashTable::
-migrate(const HashKey& root, int max_depth, int min_limit,
-	SimpleHashTable& out) const
-{
-  const SimpleHashRecord *original = find(root);
-  if (original == 0)
-    return 0;
-  const int target_limit
-    = std::max(original->lowerLimit(), original->upperLimit());
-  if (target_limit < min_limit)
-    return 0;
-  SimpleHashRecord *copy = out.find(root);
-  if (copy)			// already recorded
-    return copy;
-  copy = out.allocate(root, target_limit);
-  if (! copy)
-    return 0;
-  copy->copyFrom(*original);
-  if (max_depth > 0)
-  {
-    SearchMoveSet::const_range r(copy->moves());
-    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
-    {
-      const HashKey next = root.newHashWithMove(p->getMove());
-      p->record = migrate(next, max_depth - 1, min_limit, out);
-    }
-  }
-  copy->fixBestMove();
-  return copy;
-}
-
 bool osl::search::SimpleHashTable::
 isConsistent() const
 {

@@ -4,7 +4,6 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/killerMoveTable.h"
-#include "osl/search/historyTable.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/shouldPromoteCut.h"
@@ -119,7 +118,6 @@ namespace
   osl::stat::Histogram alpha_update_type(1,8);
   osl::search::BigramKillerMove bigram_killers;
   osl::search::KillerMoveTable killer_moves;
-  osl::search::HistoryTable history_table;
   int eval_count;
   int max_node_depth, total_node_count, depth_node_count[osl::search::AlphaBeta3::MaxDepth];
   void init_node_count()
@@ -759,16 +757,6 @@ generateAllMoves(const NumEffectState& state, const SearchInfo& parent, SearchIn
   move_generator::AllMoves<move_action::Store>::generateMoves<P>(state, store);
   if (node.alpha != node.beta || node.height > 300)
     std::sort(node.moves.begin(), node.moves.end(), move_order::CaptureEstimation(state));
-#else
-  MoveVector all;
-  move_action::Store all_store(all);
-  move_generator::AllMoves<NumEffectState, move_action::Store>::generateMoves<P>(state, all_store);
-  MoveLogProbVector history;
-  for (size_t i=0; i<all.size(); ++i)
-    history.push_back(MoveLogProb(all[i], See::see(state, all[i])+history_table.count(all[i])/1024));
-  history.sortByProbabilityReverse();
-  for (size_t i=0; i<history.size(); ++i)
-    node.moves.push_back(history[i].getMove());
 #endif
 }
 
