@@ -26,7 +26,7 @@ namespace osl
   {
     struct Config;
     bool operator==(const Config& l, const Config& r);
-    class TableStack;
+    class PVHistory;
     /**
      * MtdfPlayer と AlphaBetaPlayer の共通部分
      */
@@ -64,6 +64,7 @@ namespace osl
       /** 探索に入る前に止める */
       volatile bool plan_stop;
       const MoveVector *root_ignore_moves; // acquaintance
+      boost::scoped_ptr<PVHistory> pv_history;
     public:
       SearchPlayer();
       SearchPlayer(const SearchPlayer&);
@@ -101,6 +102,7 @@ namespace osl
       const MoveWithComment selectBestMove(const GameState&, int, int, int);
       const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
 					    int byoyomi) const;
+      void saveSearchResult(const GameState&, const MoveWithComment&);
     protected:
       template <class Searcher>
       ComputerPlayer* cloneIt(const Searcher&) const;
@@ -130,9 +132,6 @@ namespace osl
 
       void setTimeAssign(const search::TimeAssigned& new_assign);
       const MilliSeconds startTime() const;
-    private:
-      void fillMoveComment(MoveWithComment&, const GameState&, 
-			   const search::SimpleHashTable *, int pawn_value);
     };
 
   } // namespace game_playing

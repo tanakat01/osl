@@ -3,7 +3,7 @@
 #ifndef GAME_PLAYING_COMPUTERPLAYER_H
 #define GAME_PLAYING_COMPUTERPLAYER_H
 
-#include "osl/game_playing/moveWithComment.h"
+#include "osl/search/moveWithComment.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <boost/scoped_ptr.hpp>

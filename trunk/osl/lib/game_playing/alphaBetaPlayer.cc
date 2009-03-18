@@ -25,7 +25,7 @@ AlphaBeta2ProgressEvalPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed
@@ -75,7 +75,7 @@ AlphaBeta2TestEvalPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
@@ -123,7 +123,7 @@ AlphaBeta3TestEvalPlayer::clone() const
   return cloneIt(*this);
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));

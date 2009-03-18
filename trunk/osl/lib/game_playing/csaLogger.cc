@@ -2,7 +2,7 @@
  */
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/timeKeeper.h"
-#include "osl/game_playing/moveWithComment.h"
+#include "osl/search/moveWithComment.h"
 #include "osl/state/simpleState.h"
 #include "osl/record/csa.h"
 #include "osl/sennichite.h"

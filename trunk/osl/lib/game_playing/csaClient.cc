@@ -5,7 +5,7 @@
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
 #include "osl/game_playing/csaStopwatch.h"
-#include "osl/game_playing/moveWithComment.h"
+#include "osl/search/moveWithComment.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaIOError.h"
 #include "osl/container/moveStack.h"

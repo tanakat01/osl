@@ -39,7 +39,7 @@ void osl::game_playing::
 ResignPlayer::popMove()
 {
 }
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 ResignPlayer::selectBestMove(const GameState&, int, int, int)
 {
   return MoveWithComment(Move::INVALID());
@@ -60,14 +60,14 @@ void osl::game_playing::
 RandomPlayer::popMove()
 {
 }
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 RandomPlayer::selectBestMove(const GameState& state, int, int, int)
 {
   MoveVector moves;
   move_generator::LegalMoves::generate(state.state(), moves);
   if (moves.empty())
-    return game_playing::MoveWithComment(Move::INVALID());
-  return game_playing::MoveWithComment(moves[time_seeded_random() % moves.size()]);
+    return MoveWithComment(Move::INVALID());
+  return MoveWithComment(moves[time_seeded_random() % moves.size()]);
 }
 
 /* ------------------------------------------------------------------------- */

@@ -78,7 +78,7 @@ GameManager::load(const char *csa_filename, bool verbose)
   }
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 GameManager::computeMove(int& consumed)
 {
   const Player turn = state->state().getTurn();

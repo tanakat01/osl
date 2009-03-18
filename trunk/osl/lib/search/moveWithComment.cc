@@ -1,8 +1,8 @@
 /* moveWithComment.cc
  */
-#include "osl/game_playing/moveWithComment.h"
+#include "osl/search/moveWithComment.h"
 
-osl::game_playing::MoveWithComment::~MoveWithComment()
+osl::search::MoveWithComment::~MoveWithComment()
 {
 }
 

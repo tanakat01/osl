@@ -4,6 +4,7 @@
 #define GAMEPLAYING_SEARCHPLAYER_TCC
 #include "osl/game_playing/searchPlayer.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/game_playing/pvHistory.h"
 #include "osl/search/searchState2.h"
 #include "osl/eval/evalTraits.h"
 #ifdef MORE_BIGRAM
@@ -67,7 +68,7 @@ SearchPlayer::pawnValueOfTurn(Player turn)
 }
 
 template <class Searcher>
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 {
   Searcher& searcher = dynamic_cast<Searcher&>(*this->searcher);
@@ -105,6 +106,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
 
   MoveWithComment best_move;
+  best_move.root = state.state().getHash();
   if (plan_stop)
     return best_move;
 
@@ -114,10 +116,10 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
 					  deepening_step_for_this_move,
 					  config.initial_limit,
 					  config.node_limit,
-					  msec);
+					  msec,
+					  &best_move);
   searching = false;
   
-  fillMoveComment(best_move, state, table(), pawnValue<Searcher>());
 #ifdef GLOBAL_BIGRAMKILLERMOVE
   *bigram_ptr = searcher.bigramKillerMove();
 #endif
@@ -140,6 +142,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
     ntesuki_thread.join();
   }
 #endif
+  saveSearchResult(state, best_move);
   return best_move;
 }
 

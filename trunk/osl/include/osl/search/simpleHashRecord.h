@@ -98,17 +98,11 @@ namespace osl
 	else
 	  this->best_move = SearchMove();
       }
-      void setBestMove(SearchMove m) 
+      void setBestMove(Move m) 
       {
 	// 普通の更新はsetLowerBoundで。
-#ifdef OSL_SMP
-	if (best_move.validMove() && ! m.record)
-	  return;
-#else
-	assert(! best_move.validMove()
-	       || (best_move.getMove() == m.getMove() && m.record));
-#endif
-	best_move = m;
+	best_move = SearchMove(MoveLogProb(m, 100));
+	qrecord.best_move = m;
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
       {

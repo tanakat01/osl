@@ -10,12 +10,15 @@
 namespace osl
 {
   class Sennichite;
+  namespace search
+  {
+    class MoveWithComment;    
+  }
   namespace game_playing
   {
     class GameState;
     class CsaLogger;
     class ComputerPlayer;
-    class MoveWithComment;
     
     class GameManager
     {
@@ -55,10 +58,10 @@ namespace osl
       /**
        * @param consumed 消費時間を返す
        */
-      const MoveWithComment computeMove(int& consumed);
+      const search::MoveWithComment computeMove(int& consumed);
       int eval(Player turn, Move m);
     protected:
-      const Sennichite pushMove(const MoveWithComment&, int seconds);
+      const Sennichite pushMove(const search::MoveWithComment&, int seconds);
       void popMove();
     };
 

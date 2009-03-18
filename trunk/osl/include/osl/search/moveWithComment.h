@@ -8,7 +8,7 @@
 #include "osl/hash/hashKey.h"
 namespace osl
 {
-  namespace game_playing
+  namespace search
   {
     struct MoveWithComment
     {
@@ -22,7 +22,8 @@ namespace osl
       }
       ~MoveWithComment();
     };
-  } // namespace game_playing
+  } // namespace search
+  using search::MoveWithComment;
 } // namespace osl
 
 #endif /* _MOVEWITHCOMMENT_H */
