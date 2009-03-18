@@ -4,8 +4,8 @@
 template <osl::Player P>
 template <bool hasException>
 bool osl::move_classifier::KingOpenMove<P>::
-isMember(const NumEffectState& state, Ptype, Position from, Position to,
-	 Position exceptFor)
+isMemberMain(const NumEffectState& state, Ptype, Position from, Position to,
+	     Position exceptFor)
 {
   assert(! from.isPieceStand());
   Position king_position=state.template getKingPosition<P>();
@@ -44,25 +44,17 @@ isMember(const NumEffectState& state, Ptype, Position from, Position to,
     return false;
   return Ptype_Table.getEffect(p.ptypeO(),pos,king_position).hasEffect();
 }
-template <osl::Player P>
-bool osl::move_classifier::KingOpenMove<P>::
-isMember(const NumEffectState& state, Ptype ptype,Position from,Position to)
-{
-  return isMember<false>(state, ptype, from, to, Position::STAND());
-}
 
-template <osl::Player P>
-bool osl::move_classifier::KingOpenMove<P>::
-isMember(const NumEffectState& state, Ptype ptype,Position from,
-	 Position to, Position exceptFor)
-{
-  return isMember<true>(state, ptype, from, to, exceptFor);
-}
 namespace osl
 {
   // explicit template instantiation
   template struct move_classifier::KingOpenMove<BLACK>;
   template struct move_classifier::KingOpenMove<WHITE>;
+
+  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<true>(const NumEffectState&, Ptype,Position,Position,Position);
+  template bool move_classifier::KingOpenMove<BLACK>::isMemberMain<false>(const NumEffectState&, Ptype,Position,Position,Position);
+  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<true>(const NumEffectState&, Ptype,Position,Position,Position);
+  template bool move_classifier::KingOpenMove<WHITE>::isMemberMain<false>(const NumEffectState&, Ptype,Position,Position,Position);
 }
 
 // ;;; Local Variables:

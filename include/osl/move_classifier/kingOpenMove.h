@@ -23,18 +23,26 @@ namespace osl
     struct KingOpenMove
     {
       static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to);
+			   Ptype ptype,Position from,Position to)
+      {
+	if (! state.selectLong(from, alt(P)).any())
+	  return false;
+	return isMemberMain<false>(state, ptype, from, to, Position::STAND());
+      }
       /**
        * @param exceptFor ここからの利きは除外
        */
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to,
-			   Position exceptFor);
+			   Position exceptFor)
+      {
+	return isMemberMain<true>(state, ptype, from, to, exceptFor);
+      }
     private:
       template <bool hasException>
-      static bool isMember(const NumEffectState& state, 
-			   Ptype ptype,Position from,Position to,
-			   Position exceptFor);
+      static bool isMemberMain(const NumEffectState& state, 
+			       Ptype ptype,Position from,Position to,
+			       Position exceptFor);
     };
 
     template <Player P> struct ClassifierTraits<KingOpenMove<P> >
