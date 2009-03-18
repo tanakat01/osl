@@ -870,17 +870,18 @@ namespace osl
   namespace 
   {
     typedef boost::tuple<int,int,int,int> tuple_t;
+    template <Player Turn>
     struct move_compare
     {
       const NumEffectState *state;
-      Player P;
-      move_compare(const NumEffectState& s) : state(&s), P(state->getTurn())
+      move_compare(const NumEffectState& s) : state(&s)
       {
+	assert(Turn == state->getTurn());
       }
       tuple_t convert(Move m) const
       {
-	const int a = state->countEffect(P, m.to()) + m.isDrop();
-	const int d = state->countEffect(alt(P), m.to());
+	const int a = state->countEffect(Turn, m.to()) + m.isDrop();
+	const int d = state->countEffect(alt(Turn), m.to());
 	return boost::make_tuple(a > d, m.isPromote(), m.to().index(), m.from().index());
       }
       bool operator()(Move l, Move r) const
@@ -895,10 +896,14 @@ void osl::checkmate::
 Dfpn::sortAlternative(const NumEffectState& state, MoveVector& moves)
 {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-  std::sort(moves.begin(), moves.end(), move_compare(state));
+  if (state.getTurn() == BLACK)
+    std::sort(moves.begin(), moves.end(), move_compare<BLACK>(state));
+  else
+    std::sort(moves.begin(), moves.end(), move_compare<WHITE>(state));
 #endif
 }
 
+template <osl::Player Turn>
 void osl::checkmate::
 Dfpn::sort(const NumEffectState& state, MoveVector& moves)
 {
@@ -909,11 +914,11 @@ Dfpn::sort(const NumEffectState& state, MoveVector& moves)
   for (;(size_t)cur < moves.size(); ++cur) {
     if (moves[cur].isDrop() || moves[cur].oldPtype() == last_ptype)
       continue;
-    std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare(state));
+    std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare<Turn>(state));
     last_sorted = cur;
     last_ptype = moves[cur].oldPtype();
   }
-  std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare(state));
+  std::sort(moves.begin()+last_sorted, moves.begin()+cur, move_compare<Turn>(state));
 #endif
 }
 
@@ -943,7 +948,7 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
     move_generator::AddEffect<P,true>::generate
       (state,state.getKingPiece(alt(P)).position(),safe_filter);
   }
-  sort(state, moves);
+  sort<P>(state, moves);
 }
 
 // P ¤Ï¹¶·âÂ¦
@@ -1232,7 +1237,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
       }
     }
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort(state, moves);
+    sort<PlayerTraits<P>::opponent>(state, moves);
 #endif
   }
   else 
@@ -1242,7 +1247,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,true>::
       generateKingEscape(state, store);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort(state, moves);
+    sort<PlayerTraits<P>::opponent>(state, moves);
 #endif
   }
 
@@ -1252,7 +1257,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
     move_generator::Escape<PlayerTraits<P>::opponent,move_action::Store,false>::
       generateKingEscape(state, store);
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-    sort(state, others);
+    sort<PlayerTraits<P>::opponent>(state, others);
 #endif
     const int org_size = moves.size();
     for (size_t i=0; i<others.size(); ++i) {

@@ -140,6 +140,7 @@ namespace osl
 				 Position grand_parent_delay_last_to, MoveVector&);
       /** test suitability of simulation of grand-parent relation */
       bool grandParentSimulationSuitable() const;
+      template <Player Turn>
       static void sort(const NumEffectState&, MoveVector&);
       static void sortAlternative(const NumEffectState& state, MoveVector&);
     };
