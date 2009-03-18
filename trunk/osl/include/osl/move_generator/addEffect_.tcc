@@ -43,6 +43,7 @@ namespace osl
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectNoPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
       {
+	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
 	{
@@ -52,7 +53,7 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.isEmptyBetween(from,to))
+	  if (state.hasEffectTo(state.getPieceAt(from),to))
 	    action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
 	}
       }
@@ -60,6 +61,7 @@ namespace osl
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectCanPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
       {
+	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
 	NearMask target_mask_no_promote=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
@@ -70,7 +72,7 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.isEmptyBetween(from,to))
+	  if (state.hasEffectTo(state.getPieceAt(from),to))
 	  {
 	    if (to.canPromote<P>()||from.canPromote<P>())
 	      action.unknownMove(from,to,state.getPieceAt(to),PtypeFuns<T>::promotePtype,true,P);
@@ -103,6 +105,7 @@ namespace osl
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
       void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
       {
+	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
 	// static assert?
 	assert(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK);
 	/** longのofsetがある */
@@ -145,16 +148,13 @@ namespace osl
 	    }
 	    else{
 	      p=p1;
-	      Position pos2=pos1-o1;
-	      for(;(p1=state.getPieceAt(pos2)).isEmpty();pos2-=o1) ;
-	      if (pos2!=from) return;
+	      if (! state.hasEffectTo(state.getPieceAt(from), pos1))
+		return;
 	    }
 	  }
 	  else{
-	    Position pos2=pos1-o1;
-	    Piece p1;
-	    for(;(p1=state.getPieceAt(pos2)).isEmpty();pos2-=o1) ;
-	    if (pos2!=from) return;
+	    if (! state.hasEffectTo(state.getPieceAt(from), pos1))
+	      return;
 	  }
 	  if (p.isOnBoardByOwner<P>())
 	  { 
@@ -206,7 +206,7 @@ namespace osl
 		Piece p=state.getPieceAt(mid);
 		int count=0;
 		if (p.canMoveOn<P>() 
-		    && state.isEmptyBetween(from,mid)
+		    && state.hasEffectTo(state.getPieceAt(from),mid)
 		    && isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
 		{
 		  if (canPromote &&
