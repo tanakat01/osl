@@ -13,6 +13,7 @@
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/realizationProbability.h"
 #include "osl/search/usiReporter.h"
+#include "osl/search/moveWithComment.h"
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/checkmate/immediateCheckmate.h"
@@ -186,7 +187,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
       if (! record->bestMove().validMove()) {
 	Move quiesce_best = record->qrecord.bestMove();
 	if (quiesce_best.isNormal())
-	  record->setBestMove(SearchMove(MoveLogProb(quiesce_best, 100)));
+	  record->setBestMove(quiesce_best);
       }
     }
   }
@@ -1160,6 +1161,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   const int last_root_value = this->last_root_value.size() ? this->last_root_value.back() : 0;
   const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
+
   if (new_stable && m != this->last_root_move
       && (See::see(state(), m) < -eval::Ptype_Eval_Table.value(KNIGHT)*2
 	  || eval::betterThan(P, result, eval_t::captureValue(newPtypeO(alt(P),KING))))) {
@@ -1173,6 +1175,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
       new_stable = false;
   }
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
+  this->last_pv = pv[0];
   this->setStable(new_stable);
   if (OslConfig::usiMode() && !this->root_ignore_moves)
     UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
@@ -1204,21 +1207,6 @@ showPV(std::ostream& os, int result, Move m, bool stable) const
     lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
 #endif
   assert(m.isNormal()); // do not pass at root
-#ifdef SHOW_ALSO_OLD_PV
-  MoveVector moves;
-  size_t quiesce_start = (size_t)-1;
-  moves.push_back(m);
-  HashKey key = currentHash().newHashWithMove(m);
-  table->getPV(key, moves, &quiesce_start);
-  os << "! " << std::setfill(' ') << std::setw(5) 
-     << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN))) << " ";
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (i == quiesce_start)
-      os << " | ";
-    os << record::csa::show(moves[i]);
-  }
-  os << std::endl;
-#endif
   if (this->root_ignore_moves)
     os << "[" << this->root_ignore_moves->size() << "] ";
   os << (stable ? ' ' : '*');
@@ -1410,7 +1398,8 @@ template <class EvalT>
 osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
 			   int initial_limit, int node_limit,
-			   const TimeAssigned& assign)
+			   const TimeAssigned& assign,
+			   MoveWithComment *additional_info)
 {
   this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);
@@ -1431,6 +1420,7 @@ computeBestMoveIteratively(int limit, const int step,
   double total_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
+  this->last_pv.clear();
 
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
@@ -1614,7 +1604,21 @@ finish:
   if (this->table->verboseLevel() > 1)
     rejection.show();
   rejection.clear();
-  
+
+  if (additional_info && ! this->last_root_value.empty()) {
+    additional_info->move = last_best_move;
+    additional_info->moves.clear();
+    int value = this->last_root_value.back();
+    const SimpleHashRecord *record
+      = this->table->find(this->currentHash());
+    if (record && record->hasLowerBound(0))
+      value = record->lowerBound();
+    const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
+    additional_info->value = static_cast<int>(value * scale);
+    for (size_t i=1; i<this->last_pv.size(); ++i) {
+      additional_info->moves.push_back(this->last_pv[i]);
+    }
+  }
   return last_best_move;
 }
 
@@ -1855,8 +1859,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 			    best_value);
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
-      if (this->table->verboseLevel() > 1)
+      if (this->table->verboseLevel() > 1) {
 	std::cerr << "! use better move than the last best move\n";
+      }
     }
     else {
 #ifdef OSL_SMP

@@ -138,7 +138,7 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	breakThreatmate.o usiReporter.o \
 	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
-	alphaBeta3.o hashRejections.o \
+	alphaBeta3.o hashRejections.o moveWithComment.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o
 SEARCH_OBJS = $(STD_SEARCH_OBJS) \
 	quiescenceLog.o recordStack.o \
@@ -184,7 +184,7 @@ STD_GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	speculativeSearchPlayer.o speculativeModel.o \
-	speculativeAllMoves.o moveWithComment.o
+	speculativeAllMoves.o 
 GAME_PLAYING_OBJS = $(STD_GAME_PLAYING_OBJS) 
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o

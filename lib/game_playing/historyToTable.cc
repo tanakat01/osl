@@ -2,6 +2,7 @@
  */
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/game_playing/pvHistory.h"
 #include "osl/search/hashRejections.h"
 #include "osl/hash/hashKeyStack.h"
 #include "osl/repetitionCounter.h"
@@ -126,6 +127,36 @@ HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections
     }
     if (i <= 8)
       table.addRejectionRoot(state, key, m);
+    key = key.newHashWithMove(m);
+    ApplyMoveOfTurn::doMove(state, m);
+  }
+}
+
+void osl::game_playing::
+HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, search::SimpleHashTable& table)
+{
+  NumEffectState state(gstate.getInitialState());
+  MoveStack history = gstate.moveHistory();
+  HashKey key = HashKey::calcHash(state);
+  for (int i=history.size(); i>0; --i) {
+    const Move m = history.lastMove(i);
+    if (! state.isValidMove(m)) {
+      std::cerr << "setPV failed " << i << " " << m << "\n" << state;
+      return;
+    }
+    const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
+    if (pv.root == key) {
+      HashKey cur = key.newHashWithMove(pv.move);
+      std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
+      const vector<Move>& moves = pv.moves;
+      for (size_t i=0; i<moves.size(); ++i)  {
+	SimpleHashRecord *record = table.allocate(cur, 1000);
+	if (record)
+	  record->setBestMove(moves[i]);
+	cur = cur.newHashWithMove(moves[i]);
+      }
+    }
+
     key = key.newHashWithMove(m);
     ApplyMoveOfTurn::doMove(state, m);
   }

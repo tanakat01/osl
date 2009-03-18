@@ -92,7 +92,7 @@ standardSearchSeconds(const GameState& state, int limit, int elapsed, int byoyom
   return result;
 }
 
-const osl::game_playing::MoveWithComment
+const osl::search::MoveWithComment
 osl::game_playing::SpeculativeSearchPlayer::
 selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 {
@@ -117,6 +117,7 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 	      << " " << ctime_r(&now, ctime_buf);
 #endif
     selectBestMoveCleanUp(state);
+    main_player->saveSearchResult(state, result);
     return result;
   }
   std::cerr << "search again " << ctime_r(&now, ctime_buf);

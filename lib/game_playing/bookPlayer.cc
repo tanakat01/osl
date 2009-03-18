@@ -51,7 +51,7 @@ BookPlayer::bookAvailable() const
     && (book_limit < 0 || current_moves < book_limit);
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 BookPlayer::selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 {
   if (bookAvailable())

@@ -4,6 +4,7 @@
 #include "osl/game_playing/searchPlayer.tcc"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
+#include "osl/game_playing/pvHistory.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
@@ -58,7 +59,8 @@ SearchPlayer::SearchPlayer()
     bigram_ptr(new search::BigramKillerMove()),
     rejections_ptr(new search::HashRejections),
     searching(0),
-    plan_stop(false), root_ignore_moves(0)
+    plan_stop(false), root_ignore_moves(0),
+    pv_history(new PVHistory)
 {
 }
 
@@ -69,7 +71,8 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
     bigram_ptr(new search::BigramKillerMove()),
     rejections_ptr(new search::HashRejections),
     searching(0), plan_stop(false),
-    root_ignore_moves(0)
+    root_ignore_moves(0),
+    pv_history(new PVHistory(*copy.pv_history))
 {
 }
 
@@ -155,6 +158,7 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   table_ptr->setVerbose(config.verbose);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
+  HistoryToTable::setPV(*pv_history, gs, *table_ptr);
   HistoryToTable::adjustRejections(gs, *rejections_ptr);
   try 
   {
@@ -302,7 +306,7 @@ SearchPlayer::assignTime(const GameState& state, int limit, int elapsed,
 			      MilliSeconds::Interval(seconds_max*1000));
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::
+const osl::search::MoveWithComment osl::game_playing::
 SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
 			     int byoyomi)
 {
@@ -366,32 +370,9 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
 }
 
 void osl::game_playing::
-SearchPlayer::fillMoveComment(MoveWithComment& move, const GameState& state,
-			      const SimpleHashTable *table, int pawn_value)
+SearchPlayer::saveSearchResult(const GameState& state, const MoveWithComment& best_move)
 {
-  if (! table)
-    return;
-  HashKey key = state.state().getHash();
-  move.root = key;
-  const SimpleHashRecord *record = table->find(key);
-  if (! record || ! record->hasLowerBound(0))
-    return;
-  move.value = static_cast<int>(record->lowerBound() * 100.0 / pawn_value);
-  try
-  {
-    if (! move.move.isInvalid()) {
-      MoveVector pv;
-      table->getPV(key.newHashWithMove(move.move), pv);
-      for (size_t i=0; i<pv.size(); ++i) {
-	move.moves.push_back(pv[i]);
-      }
-    }
-  }
-  catch (std::bad_alloc&)
-  {
-    std::cerr << "stop fillMoveComment by bad_alloc" << std::cerr;
-    NonBlockDelete::deleteAll();
-  }
+  (*pv_history)[state.moveHistory().size() % pv_history->size()] = best_move;
 }
 
 void osl::game_playing::

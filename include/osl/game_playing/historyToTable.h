@@ -17,6 +17,7 @@ namespace osl
   namespace game_playing
   {
     class GameState;
+    class PVHistory;
     struct HistoryToTable
     {
       /** table に書き込む深さ */
@@ -34,6 +35,8 @@ namespace osl
       static void adjustTable(const GameState&, 
 			      search::SimpleHashTable& table,
 			      int black_win, int draw, int white_win);
+      static void setPV(const PVHistory&, const GameState&, 
+			search::SimpleHashTable& table);
 
       static void adjustRejections(const GameState&, search::HashRejections& table);
     };

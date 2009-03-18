@@ -38,7 +38,7 @@ add(Move prediction, const MoveWithComment& result)
   Mutex::scoped_lock lk(mutex);
   data.push_back(std::make_pair(prediction, result));
 }
-const osl::game_playing::MoveWithComment* osl::game_playing::SpeculativeAllMoves::ResultVector::
+const osl::search::MoveWithComment* osl::game_playing::SpeculativeAllMoves::ResultVector::
 find(Move prediction) const
 {
   Mutex::scoped_lock lk(mutex);
@@ -213,7 +213,7 @@ SearchAllMoves::run()
   }
 }
 
-const osl::game_playing::MoveWithComment osl::game_playing::SpeculativeAllMoves::
+const osl::search::MoveWithComment osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::testMove(Move predicted_move)
 {
   StatusLock lk(&status, &mutex, SEARCH1);
@@ -403,7 +403,7 @@ stopAll()
     searcher->stopNow();
 }
 
-const osl::game_playing::MoveWithComment
+const osl::search::MoveWithComment
 osl::game_playing::SpeculativeAllMoves::
 waitResult(Move last_move, search::TimeAssigned wait_for,
 	   SearchPlayer& main_player, int byoyomi)

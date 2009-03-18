@@ -24,7 +24,7 @@ namespace osl
       }
     private:
       void readAndProcessCommand();
-      void processComputerMove(const MoveWithComment&, int seconds);
+      void processComputerMove(const search::MoveWithComment&, int seconds);
     };
   } // namespace game_playing
 } // namespace osl

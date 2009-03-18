@@ -17,6 +17,7 @@ namespace osl
   {
     class CountRecorder;
     class SimpleHashTable;
+    class MoveWithComment;
     class AlphaBeta3 : public SearchTimer, FixedEval
     {
     public:
@@ -31,7 +32,8 @@ namespace osl
       Move computeBestMoveIteratively(int limit, int step, 
 				      int initial_limit=600,
 				      int node_limit=1600000,
-				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)));
+				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
+				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim);
       void setHistory(const MoveStack& h);

@@ -3,7 +3,7 @@
 #include "osl/game_playing/cuiClient.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/csaLogger.h"
-#include "osl/game_playing/moveWithComment.h"
+#include "osl/search/moveWithComment.h"
 
 osl::game_playing::
 CuiClient::CuiClient(ComputerPlayer *black, ComputerPlayer *white,

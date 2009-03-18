@@ -30,6 +30,7 @@ namespace osl
     class SimpleHashRecord;
     class SimpleHashTable;
     class MoveGenerator;
+    class MoveWithComment;
 
     class AlphaBeta2Window
     {
@@ -77,6 +78,7 @@ namespace osl
       const MoveVector *root_ignore_moves; // acquaintance
       vector<int> last_root_value;
       Move last_root_move;
+      SearchState2::PVVector last_pv;
       HashRejections hash_rejections;
       
       explicit AlphaBeta2Common(const NumEffectState& s) 
@@ -275,7 +277,8 @@ namespace osl
 				      const int step=100, 
 				      const int initialLimit=600,
 				      int nodeLimit=1600000,
-				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)));
+				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
+				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim) { this->root_ignore_moves = rim; }
 

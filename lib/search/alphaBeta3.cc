@@ -7,6 +7,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/shouldPromoteCut.h"
+#include "osl/search/moveWithComment.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/eval/see.h"
 #include "osl/rating/featureSet.h"
@@ -166,7 +167,8 @@ evalValue() const
 osl::Move osl::search::AlphaBeta3::
 computeBestMoveIteratively(int limit, int /*step*/, int initial_limit, 
 			   int /*node_limit*/, 
-			   const TimeAssigned& assign)
+			   const TimeAssigned& assign,
+			   MoveWithComment *additional_info)
 {
   this->setStartTime(MilliSeconds::now());
   this->setTimeAssign(assign);
