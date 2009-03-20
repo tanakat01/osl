@@ -46,7 +46,7 @@ namespace osl
 	const Position pos=p.position();
 	const int num=p.number();
 	const Position pos1=state.getMobilityTable()[DirectionPlayerTraits<U,P>::directionByBlack][num];
-	int count=Board_Table.spaceCounts(pos1,pos)+
+	int count=(P==BLACK ? pos.y()-pos1.y() : pos1.y()- pos.y())-1+
 	  (state.getPieceAt(pos1).canMoveOn<P>() ? 1 : 0);
 	return count;
       }

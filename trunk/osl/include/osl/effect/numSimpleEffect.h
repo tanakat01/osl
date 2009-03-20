@@ -101,10 +101,14 @@ namespace osl
 	    if(OP==NumBitmapEffect::Sub){
 	      Position endPosition=mobilityTable[longToShort(Dir)][num];
 	      pos+=offset;
+	      if(UC){
+		posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
+	      }
 	      while(pos!=endPosition){
 		effects[pos.index()].template opEqual<OP>(effect);
  		if(UC){
-		  changed_effects[P].set(pos);
+		  changed_effects[P].set(posIndex);
+		  posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
  		}
 		pos+=offset;
 	      }
@@ -113,7 +117,7 @@ namespace osl
 		mobilityTable.set(longToShort(Dir),num,Position::STAND());
 		if (!(p=state.getPieceAt(endPosition)).isEdge()){
 		  effects[pos.index()].template opEqual<OP>(effect);
-		  changed_effects[P].set(pos);
+		  changed_effects[P].set(posIndex);
 		  effected_changed_mask[P].set(p.number());
 		  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
 		    effected_mask[P].reset(p.number());
@@ -127,6 +131,10 @@ namespace osl
 	      for (;;)
 		{
 		  pos=pos+offset;
+		  if(UC){
+		    posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
+		    changed_effects[P].set(posIndex);
+		  }
 		  effects[pos.index()].template opEqual<OP>(effect);
 		  // effect内にemptyを含むようにしたら短くなる
 		  Piece p;
@@ -134,16 +142,13 @@ namespace osl
 		    if(UC){
 		      mobilityTable.set(longToShort(Dir),num,pos);
 		      if(!p.isEdge()){
-			changed_effects[P].set(pos);
+			changed_effects[P].set(posIndex);
  			effected_mask[P].set(p.number());
 			effected_changed_mask[P].set(p.number());
  		      }
  		    }
 		    break;
  		  }
-		  if(UC){
-		    changed_effects[P].set(pos);
-		  }
  		}
 	    }
  	  }
@@ -284,16 +289,23 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Piece p;
       Position pos2=pos+offset0;
+      int pos2Index, offset81;
+      if(UC){
+	int posIndex=BoardMask::index(pos);
+	pos2Index=BoardMask::index(pos2);
+	offset81=pos2Index-posIndex;
+      }
       for(;pos2!=endPosition;pos2+=offset0){
  	if(UC){
-	  changed_effects[p1.owner()].set(pos2);
+	  changed_effects[pl1].set(pos2Index);
+	  pos2Index+=offset81;
 	}
 	effects[pos2.index()].template opEqual<OP>(effect);
       }
       effects[pos2.index()].template opEqual<OP>(effect);
       if(UC){
 	if (! (p=state.getPieceAt(endPosition)).isEdge()){
-	  changed_effects[p1.owner()].set(pos2);
+	  changed_effects[pl1].set(pos2Index);
 	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
 	    effected_mask[pl1].reset(p.number());
 	  }
@@ -305,6 +317,12 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
     else{
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Position pos2=pos+offset0;
+      int pos2Index, offset81;
+      if(UC){
+	int posIndex=BoardMask::index(pos);
+	pos2Index=BoardMask::index(pos2);
+	offset81=pos2Index-posIndex;
+      }
       for(;;){
 	Piece p;
 	if (! (p=state.getPieceAt(pos2)).isEmpty()){
@@ -314,14 +332,15 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
 	    effects[pos2.index()].template opEqual<OP>(effect);
 	    if(UC){
  	      effected_mask[pl1].set(p.number());
-	      changed_effects[p1.owner()].set(pos2);
+	      changed_effects[pl1].set(pos2Index);
 	      effected_changed_mask[pl1].set(p.number());
  	    }
  	  }
 	  break;
  	}
 	if(UC){
-	  changed_effects[p1.owner()].set(pos2);
+	  changed_effects[pl1].set(pos2Index);
+	  pos2Index+=offset81;
 	}
 	effects[pos2.index()].template opEqual<OP>(effect);
 	pos2+=offset0;
