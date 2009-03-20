@@ -35,6 +35,7 @@ void osl::container::PieceVector::sortByPtype()
   std::sort(begin(),end(),PiecePtypeMoreThan());
 }
 
+#ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os,PieceVector const& pv)
 {
   os << "PieceVector";
@@ -43,6 +44,7 @@ std::ostream& osl::container::operator<<(std::ostream& os,PieceVector const& pv)
   }
   return os << std::endl;
 }
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

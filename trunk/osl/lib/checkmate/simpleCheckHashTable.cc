@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <iostream>
 
+#ifndef MINIMAL
 namespace osl
 {
   namespace checkmate
@@ -82,6 +83,7 @@ namespace osl
     }
   } // namespace checkmate
 } // namespace osl
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

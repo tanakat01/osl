@@ -39,6 +39,7 @@ SearchMoveSet::isValidAll() const
   return true;
 }
 
+#ifndef MINIMAL
 void osl::search::
 SearchMoveSet::dump(std::ostream& os) const
 {
@@ -68,7 +69,7 @@ SearchMoveSet::dump(std::ostream& os) const
     assert(p->getMove().isValidOrPass());
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

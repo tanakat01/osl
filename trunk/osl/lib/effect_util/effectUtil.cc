@@ -16,6 +16,7 @@ cheapestPiece(Player P, const NumEffectState& state, Position pos)
   return selector.result;
 }
 
+#ifndef MINIMAL
 osl::Piece osl::effect_util::EffectUtil::
 promotablePiece(Player P, const NumEffectState& state, 
 		Position effectTarget)
@@ -25,7 +26,6 @@ promotablePiece(Player P, const NumEffectState& state,
   forEachEffect(P, state, effectTarget, selector);
   return selector.result;
 }
-
 void osl::effect_util::EffectUtil::showEffect(const NumEffectState& state, Position target,
 				 std::ostream& os)
 {
@@ -37,7 +37,7 @@ void osl::effect_util::EffectUtil::showEffect(const NumEffectState& state, Posit
   findEffect(WHITE, state, target, pieces);
   os << pieces;
 }
-
+#endif
 void
 osl::effect_util::EffectUtil::
 findEffect(Player P, const NumEffectState& state, Position target,
@@ -49,6 +49,7 @@ findEffect(Player P, const NumEffectState& state, Position target,
 
 namespace osl
 {
+#ifndef MINIMAL
   template bool
   EffectUtil::isOpenAttackMove<BLACK>(const NumEffectState&, Position, Position, Position);
   template bool
@@ -68,19 +69,20 @@ namespace osl
 						  Position position,
 						  PtypeO ptypeo,
 						  PieceVector& out);
+#endif
   template void
   EffectUtil::findThreat<osl::eval::experimental::TestEval>(
     const NumEffectState& state,
     Position position,
     PtypeO ptypeo,
     PieceVector& out);
-
   template Piece 
   EffectUtil::safeCaptureNotByKing<BLACK>(NumEffectState const&, Position, Piece);
   template Piece 
   EffectUtil::safeCaptureNotByKing<WHITE>(NumEffectState const&, Position, Piece);
 }
 
+#ifndef MINIMAL
 struct osl::effect_util::EffectUtil::SelectMostValuable
 {
   const NumEffectState& state;
@@ -176,6 +178,7 @@ mostValuableEffectOfMoveNotKing(Player target, const NumEffectState& state,
   SelectMostValuableN<2> selector(state, target, m.from(), out);
   forEachEffectPieceOfMove(state, m, selector);
 }
+#endif
 
 template <class EvalT>
 struct osl::effect_util::EffectUtil::FindThreat
@@ -239,6 +242,7 @@ findThreat(const NumEffectState& state, Position position,
   out.push_back(s, supported.end());
 }
 
+#ifndef MINIMAL
 osl::Ptype osl::EffectUtil::
 cheapestPtype(Player P, const NumEffectState& state, Position effect_target)
 {
@@ -316,7 +320,7 @@ cheapestPtype(Player P, const NumEffectState& state, Position effect_target)
   return result;
 #endif
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

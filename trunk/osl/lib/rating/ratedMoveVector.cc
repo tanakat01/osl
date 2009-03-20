@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <iostream>
 
+#ifndef MINIMAL
 std::ostream& osl::rating::operator<<(std::ostream& os, RatedMoveVector const& mv)
 {
   os<< "RatedMoves" << std::endl;
@@ -12,6 +13,7 @@ std::ostream& osl::rating::operator<<(std::ostream& os, RatedMoveVector const& m
   }
   return os << std::endl;
 }
+#endif
 
 bool osl::rating::operator==(const RatedMoveVector& l, const RatedMoveVector& r)
 {

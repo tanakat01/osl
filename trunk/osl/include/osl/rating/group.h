@@ -45,11 +45,13 @@ namespace osl
 	push_back(new TakeBack());
 	push_back(new TakeBack2());
       }
+#ifndef MINIMAL
       void show(std::ostream& os, int name_width, const range_t& range, 
 		const vector<double>& weights) const
       {
 	showAll(os, name_width, range, weights);
       }
+#endif
       int findMatch(const NumEffectState&, Move move, const RatingEnv& env) const
       {
 	const Position to = move.to();

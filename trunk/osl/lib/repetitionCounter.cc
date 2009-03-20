@@ -221,6 +221,7 @@ getRepetitions(const HashKey& key) const
   return p->second;
 }
 
+#ifndef MINIMAL
 void osl::RepetitionCounter::
 printMatches(const HashKey& key) const
 {
@@ -283,6 +284,7 @@ bool osl::RepetitionCounter::maybeEqual(const RepetitionCounter& l, const Repeti
     return false;
   return l.hash_history == r.hash_history;
 }
+#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

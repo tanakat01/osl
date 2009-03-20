@@ -29,12 +29,13 @@ osl::PathEncodingTable::
 {
 }
 
+#ifndef MINIMAL
 std::ostream& osl::operator<<(std::ostream& os, const osl::PathEncoding& path)
 {
   os << std::hex << path.getPath() << std::dec << " " << path.getDepth();
   return os;
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

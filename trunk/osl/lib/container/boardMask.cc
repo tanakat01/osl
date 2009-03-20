@@ -4,6 +4,7 @@
 #include "osl/centering5x3.h"
 #include <iostream>
 
+#ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os, const BoardMask& mask)
 {
   for(int y=1; y<=9; ++y) {
@@ -15,6 +16,7 @@ std::ostream& osl::container::operator<<(std::ostream& os, const BoardMask& mask
   }
   return os;
 }
+#endif
 
 osl::container::
 BoardMaskTable5x5::BoardMaskTable5x5()

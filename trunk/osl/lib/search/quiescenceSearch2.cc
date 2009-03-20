@@ -8,11 +8,12 @@
 
 namespace osl
 {
+#ifndef MINIMAL
   template class search::QuiescenceSearch2<eval::ProgressEval>;
 
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<BLACK>(int, int, eval::ProgressEval&, Move);
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<WHITE>(int, int, eval::ProgressEval&, Move);
-
+#endif
   template class search::QuiescenceSearch2<eval::experimental::TestEval>;
 
   template int search::QuiescenceSearch2<eval::experimental::TestEval>::searchProbCut<BLACK>(int, int, eval::experimental::TestEval&, Move);

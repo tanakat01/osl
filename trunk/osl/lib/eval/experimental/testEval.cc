@@ -782,6 +782,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   invalidateCache();
 }
 
+#ifndef MINIMAL
 osl::eval::experimental::TestEvalDebugInfo
 osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
 {
@@ -905,7 +906,7 @@ debug() const
   DEBUGPRINT(king3pieces[0]);
   DEBUGPRINT(recalculated_stage_value[0]);
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

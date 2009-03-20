@@ -116,7 +116,9 @@ namespace osl
   // PtypeTable, BoardTable -> AddEffect8Table
   const move_generator::AddEffect8Table move_generator::Add_Effect8_Table;
 
+#ifndef MINIMAL
   const effect::MoveSignatureTable effect::Move_Signature_Table;
+#endif
   const PathEncodingTable Path_Encoding_Table;
 
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
@@ -134,17 +136,19 @@ namespace osl
   const checkmate::ImmediateCheckmateTable checkmate::Immediate_Checkmate_Table;
   const checkmate::ProofNumberTable checkmate::Proof_Number_Table;
   const checkmate::EdgeTable checkmate::Edge_Table;
-
+#ifndef MINIMAL
   const eval::ppair::PiecePairRawTable eval::ppair::PiecePairRawTable::Table;
   const eval::ppair::PiecePairPieceTable eval::ppair::PiecePairPieceTable::Table;
 
   const eval::endgame::AttackKing::Table eval::endgame::AttackKing::table;
   const eval::endgame::DefenseKing::Table eval::endgame::DefenseKing::table;
-
+#endif
   const progress::Effect5x3Table progress::Effect5x3_Table;
+#ifndef MINIMAL
   const CArray<int, 9> eval::MobilityTable::rookVertical = { {
       -61,-43,-22,-9,-2,9,12,17,17,
     } };
+
   const CArray<int, 9> eval::MobilityTable::rookHorizontal={{
       -72,-47,-18,4,10,28,21,27,27,
     }};
@@ -165,6 +169,7 @@ namespace osl
   const CArray<int, 9> eval::MobilityTable::lance={{
       -10,-7,2,6,18,25,27,24,24
     }};
+#endif
 }
 
 

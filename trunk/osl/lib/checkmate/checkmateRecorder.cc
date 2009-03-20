@@ -11,6 +11,8 @@
 #include <fstream>
 #include <signal.h>
 
+#ifndef MINIMAL
+
 /** この値は必要に応じて編集する */
 int osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth=1;
 int osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth=1;
@@ -224,6 +226,7 @@ checkAbort(const char *func, const char *file, int line, const char *exp)
   CheckmateRecorder::dumpStack();
 }
 
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

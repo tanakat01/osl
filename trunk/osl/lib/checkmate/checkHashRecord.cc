@@ -518,6 +518,7 @@ void osl::checkmate::CheckHashRecord::propagateNoCheckmateRecursive()
   }
 }
 
+#ifndef MINIMAL
 void osl::checkmate::CheckHashRecord::dump(int dump_depth) const
 {
   dump(std::cerr, dump_depth);
@@ -568,6 +569,7 @@ void osl::checkmate::CheckHashRecord::dump(std::ostream& os, int dump_depth) con
       bestMove->record->dump(os, dump_depth-1);
   }
 }
+#endif
 
 #ifdef USE_CHECKMATE_FIND_DAG_ORIGIN
 osl::CheckHashRecord*

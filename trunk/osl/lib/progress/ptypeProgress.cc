@@ -135,11 +135,12 @@ osl::progress::PtypeProgressTable::PtypeProgressTable()
 osl::progress::PtypeProgressTable::~PtypeProgressTable() {
 }
 
+#ifndef MINIMAL
 std::ostream& osl::progress::operator<<(std::ostream& os, PtypeProgress prog)
 {
   return os << "progress " << prog.progress();
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

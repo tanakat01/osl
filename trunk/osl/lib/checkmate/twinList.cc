@@ -11,6 +11,7 @@ TwinList::clear()
   size_cache = 0;
 }
 
+#ifndef MINIMAL
 void osl::checkmate::
 TwinList::dump(std::ostream& os) const
 {
@@ -28,7 +29,7 @@ TwinList::dump(std::ostream& os) const
     os << "\n";
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

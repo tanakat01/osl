@@ -134,10 +134,12 @@ namespace osl
   }
   using container::TripleInt;
   using container::TripleIntPair;
+#ifndef MINIMAL
   inline std::ostream& operator<<(std::ostream& os,TripleInt const& ti)
   {
     return os << "[" << ti[0] << "," << ti[1] << "," << ti[2] << "]";
   }
+#endif
 }
 #endif // EVAL_CONTAINER_TRIPLE_INT_H
 // ;;; Local Variables:

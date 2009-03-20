@@ -168,6 +168,7 @@ namespace effect
       }
     }
   }
+#ifndef MINIMAL
   std::ostream& operator<<(std::ostream& os,LongEffect8 const& longEffect){
     os << "LongEffect(" << longEffect.getOffset() << ",[";
     for (int i=0;i<3;i++){
@@ -176,6 +177,7 @@ namespace effect
     }
     return os << "])";
   }
+#endif
 } // namespace effect
 } // namespace osl
 // ;;; Local Variables:

@@ -3,6 +3,7 @@
 
 namespace osl
 {
+#ifndef MINIMAL
   std::ostream& container::operator<<(std::ostream& os,MoveVector const& mv)
   {
     os<< "MoveVector" << std::endl;
@@ -11,7 +12,7 @@ namespace osl
     }
     return os<<std::endl;
   }
-
+#endif
 }
 // ;;; Local Variables:
 // ;;; mode:c++

@@ -9,6 +9,7 @@ namespace osl
   BOOST_STATIC_ASSERT(sizeof(HashKey) >= sizeof(int)*6);
 } // namespace osl
 
+#ifndef MINIMAL
 std::ostream& osl::hash::operator<<(std::ostream& os,const osl::HashKey& h)
 {
   os << h.getPieceStand();
@@ -58,6 +59,7 @@ const osl::hash::HashKey osl::hash::HashKey::readFromDump(std::istream& is)
   }
   return key;
 }
+#endif
 
 osl::HashKey osl::HashKey::
 calcHash(const SimpleState& state)

@@ -117,7 +117,7 @@ namespace record
     }
     return moves;
   }
-
+#ifndef MINIMAL
   std::string KisenFile::getIpxFileName() const
   {
     namespace bf = boost::filesystem;
@@ -250,6 +250,7 @@ namespace record
       assert(state.isConsistent( true ) );
     }
   }
+#endif
 } // namespace record
 } // namespace osl
 
@@ -257,7 +258,7 @@ osl::record::
 KisenFile::~KisenFile()
 {
 }
-
+#ifndef MINIMAL
 osl::record::
 KisenIpxFile::~KisenIpxFile()
 {
@@ -387,7 +388,7 @@ KisenIpxWriter::save(const Record &record,
     os << '\0';
   }
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

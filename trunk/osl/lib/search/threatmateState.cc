@@ -12,6 +12,7 @@ osl::search::ThreatmateState::transition = {{
   /*MAY_HAVE_CHECKMATE*/ UNKNOWN, UNKNOWN,
 }};
 
+#ifndef MINIMAL
 std::ostream& osl::search::operator<<(std::ostream& os, ThreatmateState s)
 {
   switch (s.status())
@@ -28,7 +29,7 @@ std::ostream& osl::search::operator<<(std::ostream& os, ThreatmateState s)
     return os << "unkown";
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

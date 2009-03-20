@@ -37,6 +37,7 @@ RecordStack::clear()
   push(&root_record); 
 }
 
+#ifndef MINIMAL
 void osl::search::
 RecordStack::dump() const 
 {
@@ -47,7 +48,7 @@ RecordStack::dump() const
     std::cerr << std::endl;
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

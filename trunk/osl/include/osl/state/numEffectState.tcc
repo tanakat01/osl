@@ -292,7 +292,6 @@ public:
     }
   }
 };
-
 // 
 
 #endif /* OSL_NUM_EFFECT_STATE_TCC */

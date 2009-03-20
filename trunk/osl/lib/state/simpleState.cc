@@ -155,7 +155,6 @@ void osl::SimpleState::setPieceAll(Player player) {
 }
   
 // check
-
 bool osl::SimpleState::isConsistent(bool show_error) const
 {
   // board上の要素のconsistency
@@ -477,10 +476,12 @@ bool osl::SimpleState::isValidMove(Move move,bool show_error) const
   return isAlmostValidMove(move, show_error);
 }
   
+#ifndef MINIMAL
 bool osl::SimpleState::dump() const
 {
   return std::cerr << *this << "\n";
 }
+#endif
   
 void osl::SimpleState::doSimpleMove(Position from, Position to, int promoteMask)
 {
@@ -669,6 +670,7 @@ std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
   return os;
 }
 
+#ifndef MINIMAL
 osl::apply_move::
 DoUndoMoveLockSimple<osl::state::SimpleState>::
 DoUndoMoveLockSimple(SimpleState& s, 
@@ -788,7 +790,7 @@ namespace osl
   } // namespace apply_move
 } // namespace osl
 
-
+#endif
 
 
 // ;;; Local Variables:

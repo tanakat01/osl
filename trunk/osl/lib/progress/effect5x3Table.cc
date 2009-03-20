@@ -98,10 +98,12 @@ namespace osl
 	return ret;
       }
     }
+#ifndef MINIMAL
     std::ostream& operator<<(std::ostream& os,LongEffect const& longEffect){
       return os << "(" << longEffect.offset << "," << longEffect.minIndex 
 		<< "," << longEffect.maxIndex << ")";
     }
+#endif
   }
 }
 

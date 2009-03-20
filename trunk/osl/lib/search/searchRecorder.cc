@@ -72,6 +72,7 @@ CountRecorder::reportCount(std::ostream& os, double seconds) const
 
 /* ------------------------------------------------------------------------- */
 
+#ifndef MINIMAL
 static bool showAllValues = false;
 struct osl::search::SearchRecorder::Recorder
 {
@@ -133,19 +134,6 @@ SearchRecorder::setLogMargin(int margin)
 {
   recorder->log_margin = margin;
 }
-
-void osl::search::
-SearchRecorder::newCategory(const char *name, int limit) const
-{
-  if (recorder->notSoDeep(limit))
-  {
-    ++recorder->current_depth;
-    stream() << "(" << name << ")\n";
-    --recorder->current_depth;
-    recorder->flush();
-  }
-}
-
 
 void osl::search::
 SearchRecorder::tryMove(const MoveLogProb& m, int last_f, int limit) const
@@ -316,6 +304,7 @@ SearchRecorder::stream() const
 {
   return recorder->stream();
 }
+#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
