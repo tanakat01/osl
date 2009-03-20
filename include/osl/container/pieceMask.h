@@ -71,6 +71,7 @@ namespace osl
     /** unpromote(PTYPE) の駒のbit を*含む*mask_tを取り出す */
     template <Ptype PTYPE>
     const mask_t getMask() const { return getMask(PtypeFuns<PTYPE>::indexNum); }
+    
     /** unpromote(PTYPE) の駒のbit だけ取り出す */
     template <Ptype PTYPE>
     const mask_t selectBit() const 

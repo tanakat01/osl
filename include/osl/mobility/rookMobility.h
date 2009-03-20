@@ -3,6 +3,7 @@
 #ifndef MOBILITY_ROOK_MOBILITY_H
 #define MOBILITY_ROOK_MOBILITY_H
 #include "osl/mobility/countMobility.h"
+#include "osl/boardTable.h"
 
 namespace osl
 {
@@ -41,10 +42,14 @@ namespace osl
        */
       template<Player P>
       static int countVerticalAll(const NumEffectState& state,Piece p){
-	const Position pos=p.position();
-	return 
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<U,P>::offset())+
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<D,P>::offset());
+	const int num=p.number();
+	//	const Position pos=p.position();
+	const Position posU=state.getMobilityTable()[U][num];
+	const Position posD=state.getMobilityTable()[D][num];
+	int count=Board_Table.spaceCounts(posU,posD)-1+
+	  (state.getPieceAt(posU).canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posD).canMoveOn<P>() ? 1 : 0);
+	return count;
       }
       static int countVerticalAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)
@@ -95,10 +100,14 @@ namespace osl
        */
       template<Player P>
       static int countHorizontalAll(const NumEffectState& state,Piece p){
-	const Position pos=p.position();
-	return 
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<L,P>::offset())+
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<R,P>::offset());
+	const int num=p.number();
+	//	const Position pos=p.position();
+	const Position posR=state.getMobilityTable()[R][num];
+	const Position posL=state.getMobilityTable()[L][num];
+	int count=Board_Table.spaceCounts(posL,posR)-1+
+	  (state.getPieceAt(posR).canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posL).canMoveOn<P>() ? 1 : 0);
+	return count;
       }
       static int countHorizontalAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)

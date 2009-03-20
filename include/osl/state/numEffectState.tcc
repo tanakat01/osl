@@ -137,6 +137,7 @@ class osl::apply_move::DoUndoMoveLockSimple<osl::state::NumEffectState>
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup; 
   CArray<PieceMask,2> effected_changed_mask_backup; 
+  MobilityTable mobility_backup;
 public:
   DoUndoMoveLockSimple(state_t& s, 
 		       Position f, Position t, int promoteMask)
@@ -145,12 +146,12 @@ public:
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState>::
 	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup, effected_changed_mask_backup);
+		       pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>::
 	prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		       pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     pawnPromotion = (promoteMask!=0) && (num < PtypeTraits<PAWN>::indexLimit);
     if (pawnPromotion)
@@ -163,12 +164,12 @@ public:
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState>::
 	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>::
 	epilogue(state, from, to, oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
   }
 
@@ -190,17 +191,20 @@ class osl::apply_move::DoUndoMoveLockDrop<osl::state::NumEffectState>
   CArray<bool,2> valid_pin_backup;
   CArray<PieceMask,2> effected_mask_backup; 
   CArray<PieceMask,2> effected_changed_mask_backup; 
+  MobilityTable mobility_backup;
 public:
   DoUndoMoveLockDrop(state_t& s, Position t, Ptype pt)
     : state(s), to(t), ptype(pt)
   {
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>::
-	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
+	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
+		       pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>::
-	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
+	prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
+		       pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     pawnDrop = (ptype==PAWN);
     if (pawnDrop)
@@ -212,11 +216,11 @@ public:
       state.clearPawn(state.getTurn(),to);
     if(state.getTurn()==BLACK){
       apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>::
-	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
+	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>::
-	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup);
+	epilogue(state, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
   }
 };
@@ -240,6 +244,7 @@ class osl::apply_move::DoUndoMoveLockCapture<osl::state::NumEffectState>
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup; 
   CArray<PieceMask,2> effected_changed_mask_backup; 
+  MobilityTable mobility_backup;
 public:
   DoUndoMoveLockCapture(state_t& s, Position f, Position t, Piece tg,
 			int promoteMask)
@@ -249,13 +254,13 @@ public:
       apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState>::
 	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		       pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>::
 	prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		       pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     capturePtype=target.ptype();
     pawnCapture = (capturePtype==PAWN);
@@ -276,14 +281,14 @@ public:
 	epilogue(state, from, to, target, oldPiece, 
 		 oldPtypeO, capturePtypeO, newPtypeO, 
 		 num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
     else{
       apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>::
 	epilogue(state, from, to, target, oldPiece, 
 		 oldPtypeO, capturePtypeO, newPtypeO, 
 		 num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup);
+		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
   }
 };

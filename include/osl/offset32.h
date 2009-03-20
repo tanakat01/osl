@@ -16,8 +16,8 @@ namespace osl
   class Offset32
   {
     enum {
-      MIN = -(8*32+8),
-      MAX = (8*32+8),
+      MIN = -(10*32+10),
+      MAX = (10*32+10),
     };
   public:
     static const unsigned int SIZE=(Offset32::MAX-Offset32::MIN+1);
@@ -30,12 +30,12 @@ namespace osl
     Offset32(Position to, Position from)
       : offset32(to.indexForOffset32()-from.indexForOffset32())
     {
-      assert((to.x()-from.x() >= -8) && (to.x()-from.x() <= 8) 
-	     && (to.y()-from.y() >= -8) && (to.y()-from.y() <= 8));
+      assert((to.x()-from.x() >= -10) && (to.x()-from.x() <= 10) 
+	     && (to.y()-from.y() >= -10) && (to.y()-from.y() <= 10));
       assert(Offset32::MIN<=offset32 && offset32<=Offset32::MAX);
     }
     Offset32(int dx,int dy) : offset32(dx*32+dy) {
-      assert(-9<=dx && dx<=9 && -9<=dy && dy<=9);
+      assert(-10<=dx && dx<=10 && -10<=dy && dy<=10);
     }
     unsigned int index() const
     {
