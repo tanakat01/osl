@@ -118,6 +118,11 @@ namespace osl
     {
       return positionForBlack<WHITE>();
     }
+    const Position rotate180EdgeOK() const 
+    {
+      Position ret=makeDirect(Position(9,9).uintValue()+Position(1,1).uintValue()-uintValue());
+      return ret;
+    }
     const Position rotate180Safe() const 
     {
       if (isPieceStand())
