@@ -79,7 +79,7 @@ namespace osl
        * ある位置からある方向に長い利きがある時に，その方向の利きを更新する.
        * @param P(template) - ある位置にある駒の所有者
        * @param T(template) - ある位置にある駒の種類
-       * @param D(template) - 黒の立場から見た方向
+       * @param Dir(template) - 黒の立場から見た方向
        * @param OP(template) - 利きを足すか，減らすか
        * @param state - 盤面(動かした後)
        * @param pos - 駒の位置
@@ -99,33 +99,37 @@ namespace osl
 	    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect<P>(num);
 
 	    if(OP==NumBitmapEffect::Sub){
-	      Position endPosition=mobilityTable[longToShort(Dir)][num];
-	      pos+=offset;
+	      Position ePos=mobilityTable[longToShort(Dir)][num];
+	      const Direction SD=longToShort(Dir);
+	      int count=((SD==D || SD==DL || SD==DR) ? ePos.y()-pos.y() :
+			 ( (SD==U || SD==UL || SD==UR) ? pos.y()-ePos.y() :
+			   ( SD==L ? ePos.x()-pos.x() : pos.x()-ePos.x())));
+	      assert(0<=count && count<=9);
 	      if(UC){
-		posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
-	      }
-	      while(pos!=endPosition){
-		effects[pos.index()].template opEqual<OP>(effect);
- 		if(UC){
-		  changed_effects[P].set(posIndex);
+		for(int i=1;i<count;i++){
+		  pos+=offset;
 		  posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
- 		}
-		pos+=offset;
-	      }
-	      Piece p;
-	      if(UC){
-		mobilityTable.set(longToShort(Dir),num,Position::STAND());
-		if (!(p=state.getPieceAt(endPosition)).isEdge()){
 		  effects[pos.index()].template opEqual<OP>(effect);
 		  changed_effects[P].set(posIndex);
+		}
+		Piece p;
+		mobilityTable.set(longToShort(Dir),num,Position::STAND());
+		if (!(p=state.getPieceAt(ePos)).isEdge()){
+		  effects[ePos.index()].template opEqual<OP>(effect);
 		  effected_changed_mask[P].set(p.number());
-		  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
+		  posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
+		  changed_effects[P].set(posIndex);
+		  if((effects[ePos.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
 		    effected_mask[P].reset(p.number());
 		  }
 		}
 	      }
-	      else
- 		effects[pos.index()].template opEqual<OP>(effect);
+	      else{
+		for(int i=0;i<count;i++){
+		  pos+=offset;
+		  effects[pos.index()].template opEqual<OP>(effect);
+		}
+	      }
 	    }
 	    else{ // OP==Add
 	      for (;;)
