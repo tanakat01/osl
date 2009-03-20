@@ -39,12 +39,12 @@ namespace osl
 	  {
 	    const Piece piece = state.getPieceOf(i);
 	    if (piece.isOnBoard())
-	    {
-	      if (piece.owner() == BLACK)
-		value += table[index(piece)];
-	      else
-		value -= table[index(piece)];
-	    }
+	      {
+		if (piece.owner() == BLACK)
+		  value += table[index(piece)];
+	        else
+		  value -= table[index(piece)];
+	      }
 	  }
 	  return value;
 	}
@@ -161,40 +161,110 @@ namespace osl
 	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
 	static TripleInt eval(const NumEffectState &state);
       protected:
-	template <Player Owner>
-	static void evalOne(const NumEffectState &state,
-			    const Piece rook,
-			    const Offset dir,
-			    Position alt_king, Position self_king,
-			    int dy,
-			    TripleInt &result);
-	static int index(Player p, Position pos, Position king,
-			 bool horizontal, bool is_promoted)
+	template<Player P>
+	static TripleInt evalOne(const NumEffectState& state,
+				 Position rook,
+				 Position myKing,
+				 Position opKing,
+				 Position up,
+				 Position dp,
+				 Position rp,
+				 Position lp,
+				 bool isP);
+	/**
+	 * (abs_x_diff, y_diff) - 玉を原点とした時の空マスの相対位置
+	 * horizontal - 飛車の横利きがある場合
+	 * is_promoted - 竜の場合
+	 */
+	static int index(int abs_x_diff, int y_diff, bool horizontal, bool is_promoted)
 	{
-	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
-	  const int x_diff = std::abs(king.x() - pos.x());
-	  return y_diff + 8 + x_diff * 17 + (horizontal ? 153 : 0) +
+	  return y_diff + 8 + abs_x_diff * 17 + (horizontal ? 153 : 0) +
 	    (is_promoted ? 306 : 0);
 	}
-	template <Player P>
-	static int indexPieceRelative(Position pos, Position king,
-				      PtypeO ptypeO,
-				      bool horizontal, bool promoted)
-	{
-	  const int y_diff = (P == BLACK ? king.y() - pos.y() : pos.y() - king.y());
-	  const int x_diff = std::abs(king.x() - pos.x());
-	  if (P == WHITE)
-	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
-	  }
-	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	/**
+	 * 黒の飛車(竜)から利きのある駒
+	 * (abs_x_diff, y_diff) - 駒を基準にした玉の相対位置
+	 *                        abs_x_diffは絶対値
+	 * ptypeO - 駒のptypeO, 白からの場合は反転
+	 * horizontal - 飛車の横利きがある場合
+	 * is_promoted - 竜の場合
+	 */
+	static int index0(int abs_x_diff,int y_diff,
+			  PtypeO ptypeO,
+			  bool horizontal, bool promoted){
+	  return y_diff+8+abs_x_diff*17+(ptypeO - PTYPEO_MIN) * 17 * 9 +
 	    (horizontal ? 4896 : 0) + (promoted ? 9792 : 0);
+	}
+	/**
+	 * 黒の飛車(竜)からの利きのある駒のindex
+	 * {attack,defense}_{u,r,l,d} へのアクセスに使う
+	 * from - 駒の位置
+	 * king - 玉の位置
+	 * ptypeO - 駒の種類，白からの利きの場合は反転．
+	 *          (BLACK,PTYPE_EDGE)もあり得る
+	 * isP - 竜の場合
+	 */
+	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
+	{
+	  int y_diff=from.y()-king.y();
+	  int x_diff=from.x()-king.x();
+	  return index1(x_diff,y_diff,ptypeO,isP);
+	}
+	/**
+	 * 黒の飛車(竜)からの利きのある駒のindex
+	 * {attack,defense}_{u,r,l,d} へのアクセスに使う
+	 * (x_diff, y_diff) - 玉を基準に見た駒の相対位置
+	 * ptypeO - 駒の種類，白からの利きの場合は反転．
+	 *          (BLACK,PTYPE_EDGE)もあり得る
+	 * isP - 竜の場合
+	 */
+	static int index1(int x_diff,int y_diff,PtypeO ptypeO,bool isP){
+	  assert(-9 <= y_diff && y_diff <= 9);
+	  assert(-9 <= x_diff && x_diff <= 9);
+	  assert(getPtype((PtypeO)ptypeO)!=PTYPE_EMPTY);
+	  int index=(ptypeO-PTYPEO_MIN)+32*((y_diff+9)+19*(x_diff+9+19*(isP ? 1 : 0)));
+	  assert(0<=index && index<32*19*19*2);
+	  return index;
+	}
+	/**
+	 * 黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル
+	 * {attack,defense}_nospace へのアクセス
+	 * king - 玉の位置
+	 * from - 飛車(竜)の位置
+	 * isP - 竜の場合
+	 */
+        static int index2(Position king,Position from,bool isP)
+	{
+	  int y_diff=from.y()-king.y();
+	  int x_diff=from.x()-king.x();
+	  return index2(x_diff,y_diff,isP);
+	}
+	/**
+	 * 黒の飛車(竜)がある場所は空マスでないのでその分を補正するテーブル
+	 * {attack,defense}_nospace へのアクセス
+	 * (x_diff, y_diff)  - 玉を基準にしてみた飛車(竜)の相対位置
+	 * isP - 竜の場合
+	 */
+	static int index2(int x_diff,int y_diff,bool isP){
+	  assert(-9 <= y_diff && y_diff <= 9);
+	  assert(-9 <= x_diff && x_diff <= 9);
+	  int index=(y_diff+9)+19*(x_diff+9+19*(isP ? 1 : 0));
+	  assert(0<=index && index<19*19*2);
+	  return index;
 	}
 	static CArray<TripleInt, 612> attack_table;
 	static CArray<TripleInt, 612> defense_table;
 	static CArray<TripleInt, 32> piece_table;
-	static CArray<TripleInt, 19584> piece_attack_table;
-	static CArray<TripleInt, 19584> piece_defense_table;
+	static CArray<TripleInt, 23104> attack_u;
+	static CArray<TripleInt, 23104> attack_d;
+	static CArray<TripleInt, 23104> attack_l;
+	static CArray<TripleInt, 23104> attack_r;
+	static CArray<TripleInt, 23104> defense_u;
+	static CArray<TripleInt, 23104> defense_d;
+	static CArray<TripleInt, 23104> defense_l;
+	static CArray<TripleInt, 23104> defense_r;
+	static CArray<TripleInt, 722> attack_nospace;
+	static CArray<TripleInt, 722> defense_nospace;
       };
       class RookEffect : public RookEffectBase
       {
@@ -232,46 +302,99 @@ namespace osl
 	enum { ONE_DIM = 612, DIM = ONE_DIM * 2 };
 	static TripleInt eval(const NumEffectState &state);
       protected:
-	template <Player Owner>
-	static void evalOne(const NumEffectState &state,
-			    const Piece bishop,
-			    const Offset dir,
-			    Position alt_king, Position self_king, bool urdl,
-			    TripleInt &result);
-	static int index(Player p, Position pos, Position king,
-			 bool ur, bool promoted)
+	template<Player P>
+	static TripleInt evalOne(const NumEffectState& state,
+				 Position bishop,
+				 Position myKing,
+				 Position opKing,
+				 Position ulp,
+				 Position urp,
+				 Position dlp,
+				 Position drp,
+				 bool isP);
+	static int index(int x_diff, int y_diff, bool ur, bool promoted)
 	{
-	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
-	  const int x_diff = std::abs(king.x() - pos.x());
-	  if (p == WHITE)
+	  if (x_diff<0)
 	    ur = !ur;
-	  if (pos.x() > king.x() || (p == WHITE && pos.x() == king.x()))
-	    ur = !ur;
-	  return y_diff + 8 + x_diff * 17 + (ur ? 153 : 0) + (promoted ? 306 : 0);
+	  return y_diff + 8 + std::abs(x_diff) * 17 + (ur ? 153 : 0) + (promoted ? 306 : 0);
 	}
-	template <Player P>
-	static int indexPieceRelative(Position pos, Position king,
-				      PtypeO ptypeO,
-				      bool horizontal, bool promoted)
+	static int index0(int x_diff, int y_diff,PtypeO ptypeO,bool ur, bool promoted)
 	{
-	  const int y_diff = (P == BLACK ? king.y() - pos.y() : pos.y() - king.y());
-	  const int x_diff = std::abs(king.x() - pos.x());
-	  if (P == WHITE)
-	    horizontal = !horizontal;
-	  if (pos.x() > king.x() || (P == WHITE && pos.x() == king.x()))
-	    horizontal = !horizontal;
-	  if (P == WHITE)
-	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
-	  }
-	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
-	    (horizontal ? 4896 : 0) + (promoted ? 9792 : 0);
+	  if (x_diff>0)
+	    ur = !ur;
+	  return -y_diff + 8 + std::abs(x_diff) * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	    (ur ? 4896 : 0) + (promoted ? 9792 : 0);
+	}
+	/**
+	 * 黒の角(馬)からの利きのある駒のindex
+	 * {attack,defense}_{ul,ur,dl,dr} へのアクセスに使う
+	 * from - 駒の位置
+	 * king - 玉の位置
+	 * ptypeO - 駒の種類，白からの利きの場合は反転．
+	 *          (BLACK,PTYPE_EDGE)もあり得る
+	 * isP - 馬の場合
+	 */
+	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
+	{
+	  int y_diff=from.y()-king.y();
+	  int x_diff=from.x()-king.x();
+	  return index1(x_diff,y_diff,ptypeO,isP);
+	}
+	/**
+	 * 黒の角(馬)からの利きのある駒のindex
+	 * {attack,defense}_{ul,ur,dl,dr} へのアクセスに使う
+	 * (x_diff, y_diff) - 玉を基準に見た駒の相対位置
+	 * ptypeO - 駒の種類，白からの利きの場合は反転．
+	 *          (BLACK,PTYPE_EDGE)もあり得る
+	 * isP - 馬の場合
+	 */
+	static int index1(int x_diff,int y_diff,PtypeO ptypeO,bool isP){
+	  assert(-9 <= y_diff && y_diff <= 9);
+	  assert(-9 <= x_diff && x_diff <= 9);
+	  assert(getPtype((PtypeO)ptypeO)!=PTYPE_EMPTY);
+	  int index=(ptypeO-PTYPEO_MIN)+32*((y_diff+9)+19*(x_diff+9+19*(isP ? 1 : 0)));
+	  assert(0<=index && index<32*19*19*2);
+	  return index;
+	}
+	/**
+	 * 黒の角(馬)がある場所は空マスでないのでその分を補正するテーブル
+	 * {attack,defense}_nospace へのアクセス
+	 * king - 玉の位置
+	 * from - 角(馬)の位置
+	 * isP - 馬の場合
+	 */
+        static int index2(Position king,Position from,bool isP)
+	{
+	  int y_diff=from.y()-king.y();
+	  int x_diff=from.x()-king.x();
+	  return index2(x_diff,y_diff,isP);
+	}
+	/**
+	 * 黒の角(馬)がある場所は空マスでないのでその分を補正するテーブル
+	 * {attack,defense}_nospace へのアクセス
+	 * (x_diff, y_diff)  - 玉を基準にしてみた角(馬)の相対位置
+	 * isP - 馬の場合
+	 */
+	static int index2(int x_diff,int y_diff,bool isP){
+	  assert(-9 <= y_diff && y_diff <= 9);
+	  assert(-9 <= x_diff && x_diff <= 9);
+	  int index=(y_diff+9)+19*(x_diff+9+19*(isP ? 1 : 0));
+	  assert(0<=index && index<19*19*2);
+	  return index;
 	}
 	static CArray<TripleInt, 612> attack_table;
 	static CArray<TripleInt, 612> defense_table;
 	static CArray<TripleInt, 32> piece_table;
-	static CArray<TripleInt, 19584> piece_attack_table;
-	static CArray<TripleInt, 19584> piece_defense_table;
+	static CArray<TripleInt, 23104> attack_ur;
+	static CArray<TripleInt, 23104> attack_ul;
+	static CArray<TripleInt, 23104> attack_dr;
+	static CArray<TripleInt, 23104> attack_dl;
+	static CArray<TripleInt, 23104> defense_ur;
+	static CArray<TripleInt, 23104> defense_ul;
+	static CArray<TripleInt, 23104> defense_dr;
+	static CArray<TripleInt, 23104> defense_dl;
+	static CArray<TripleInt, 722> attack_nospace;
+	static CArray<TripleInt, 722> defense_nospace;
       };
       class BishopEffect : public BishopEffectBase
       {
@@ -303,21 +426,21 @@ namespace osl
 	static int index(Player player, PtypeO ptypeO)
 	{
 	  if (player == WHITE && isPiece(ptypeO))
-	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
-	  }
+	    {
+	      ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	    }
 	  return ptypeOIndex(ptypeO);
 	}
 	static int indexK(Player player, PtypeO ptypeO, int x_diff, int y_diff)
 	{
 	  if (player == WHITE && isPiece(ptypeO))
-	  {
-	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
-	  }
+	    {
+	      ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	    }
 	  if (player == WHITE)
-	  {
-	    y_diff = -y_diff;
-	  }
+	    {
+	      y_diff = -y_diff;
+	    }
 	  return (ptypeOIndex(ptypeO) * 9 + x_diff) * 17 + y_diff + 8;
 	}
 	static CArray<TripleInt, 32> table;

@@ -191,66 +191,63 @@ MajorGoldSilverAttacked<Opening>::eval(const NumEffectState &state)
 osl::misc::CArray<TripleInt, 612> osl::eval::experimental::RookEffectBase::attack_table;
 osl::misc::CArray<TripleInt, 612> osl::eval::experimental::RookEffectBase::defense_table;
 osl::misc::CArray<TripleInt, 32> osl::eval::experimental::RookEffectBase::piece_table;
-osl::misc::CArray<TripleInt, 19584> osl::eval::experimental::RookEffectBase::piece_attack_table;
-osl::misc::CArray<TripleInt, 19584> osl::eval::experimental::RookEffectBase::piece_defense_table;
 
-template <osl::Player Owner>
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_u;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_d;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_r;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_l;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_u;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_d;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_r;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_l;
+osl::misc::CArray<TripleInt, 722> osl::eval::experimental::RookEffectBase::attack_nospace;
+osl::misc::CArray<TripleInt, 722> osl::eval::experimental::RookEffectBase::defense_nospace;
+
+
+template<osl::Player P>
 inline
-void osl::eval::experimental::RookEffectBase::evalOne(
-  const NumEffectState &state,
-  const Piece rook,
-  const Offset dir,
-  Position alt_king, Position self_king,
-  int dy,
-  TripleInt &result)
+TripleInt osl::eval::experimental::RookEffectBase::evalOne(
+ const NumEffectState& state,
+ Position rook,
+ Position myKing,
+ Position opKing,
+ Position up,
+ Position dp,
+ Position rp,
+ Position lp,
+ bool isP)
 {
-  assert((dir.dy()==0) == (dy==0));
-  Position pos = rook.position() + dir;
-  Piece p;
-  const bool horizontal = (dy == 0);
-  for (; (p=state.getPieceAt(pos)).isEmpty();
-       pos += dir)
-  {
-    const int attack_index = index(Owner, alt_king, pos, dy == 0,
-				   rook.isPromoted());
-    const int defense_index =
-      index(Owner, self_king, pos, dy == 0, rook.isPromoted());
-    if(Owner==BLACK)
-      result+=attack_table[attack_index] + defense_table[defense_index];
-    else
-      result-=attack_table[attack_index] + defense_table[defense_index];
+  TripleInt result;
+  PtypeO uPtypeO=state.getPieceAt(up).ptypeO();
+  PtypeO dPtypeO=state.getPieceAt(dp).ptypeO();
+  PtypeO rPtypeO=state.getPieceAt(rp).ptypeO();
+  PtypeO lPtypeO=state.getPieceAt(lp).ptypeO();
+  if(P==WHITE){
+    uPtypeO=(PtypeO)(static_cast<int>(uPtypeO)^(~15));
+    dPtypeO=(PtypeO)(static_cast<int>(dPtypeO)^(~15));
+    rPtypeO=(PtypeO)(static_cast<int>(rPtypeO)^(~15));
+    lPtypeO=(PtypeO)(static_cast<int>(lPtypeO)^(~15));
+    up=up.rotate180EdgeOK();
+    dp=dp.rotate180EdgeOK();
+    rp=rp.rotate180EdgeOK();
+    lp=lp.rotate180EdgeOK();
+    rook=rook.rotate180();
+    myKing=myKing.rotate180();
+    opKing=opKing.rotate180();
   }
-  int index, index_attack, index_defense;
-  assert(p == state.getPieceAt(pos));
-  if (p.isPiece())
-  {
-    PtypeO ptypeO = p.ptypeO();
-    if (Owner == BLACK)
-    {
-      index = ptypeO - PTYPEO_MIN;
-    }
-    else
-    {
-      index = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO)) - PTYPEO_MIN;
-    }
-    index_attack = indexPieceRelative<Owner>(pos, alt_king, ptypeO,
-					     horizontal, rook.isPromoted());
-    index_defense = indexPieceRelative<Owner>(pos, self_king, ptypeO,
-					      horizontal, rook.isPromoted());
-  }
-  else
-  {
-    index = PTYPEO_EDGE - PTYPEO_MIN;
-    index_defense = index_attack =
-      0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9 +
-      (horizontal ? 4896 : 0) + (rook.isPromoted() ? 9792 : 0) + 0;
-  }
-  if(Owner==BLACK)
-    result+=piece_table[index] + piece_attack_table[index_attack] +
-      piece_defense_table[index_defense];
-  else
-    result-=piece_table[index] + piece_attack_table[index_attack] +
-      piece_defense_table[index_defense];
+  assert((myKing.y()-dp.y())<(myKing.y()-up.y()));
+  assert((myKing.x()-lp.x())<(myKing.x()-rp.x()));
+  result+=attack_u[index1(opKing,up,uPtypeO,isP)]+
+    attack_d[index1(opKing,dp,dPtypeO,isP)]+
+    attack_l[index1(opKing,lp,lPtypeO,isP)]+
+    attack_r[index1(opKing,rp,rPtypeO,isP)]+
+    defense_u[index1(myKing,up,uPtypeO,isP)]+
+    defense_d[index1(myKing,dp,dPtypeO,isP)]+
+    defense_l[index1(myKing,lp,lPtypeO,isP)]+
+    defense_r[index1(myKing,rp,rPtypeO,isP)]+
+    attack_nospace[index2(opKing,rook,isP)]+
+    defense_nospace[index2(myKing,rook,isP)];
+  return result;
 }
 
 TripleInt osl::eval::experimental::
@@ -266,27 +263,23 @@ RookEffectBase::eval(const NumEffectState &state)
   {
     const Piece p = state.getPieceOf(i);
     if (! p.isOnBoard()) continue;
-    if (p.owner() == BLACK)
-    {
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<L,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], 0, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<R,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], 0, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<U,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], 1, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<D,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], 1, result);
+    const Offset uo=DirectionPlayerTraits<U,BLACK>::offset();
+    const Offset d_o=DirectionPlayerTraits<D,BLACK>::offset();
+    const Offset lo=DirectionPlayerTraits<L,BLACK>::offset();
+    const Offset ro=DirectionPlayerTraits<R,BLACK>::offset();
+    const Position pos=p.position();
+    Position up,dp,lp,rp;
+    for(up=pos+uo;state.getPieceAt(up).isEmpty();up+=uo) ;
+    for(dp=pos+d_o;state.getPieceAt(dp).isEmpty();dp+=d_o) ;
+    for(lp=pos+lo;state.getPieceAt(lp).isEmpty();lp+=lo) ;
+    for(rp=pos+ro;state.getPieceAt(rp).isEmpty();rp+=ro) ;
+    const bool isP=p.isPromoted();
+    if(p.owner()==BLACK){
+      TripleInt result1=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
+      result+=result1;
     }
-    else 
-    {
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<L,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], 0, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<R,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], 0, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<U,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], 1, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<D,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], 1, result);
+    else{
+      result-=evalOne<WHITE>(state,pos,kings[1],kings[0],dp,up,lp,rp,isP);
     }
   }
   return result;
@@ -314,15 +307,77 @@ void osl::eval::experimental::RookEffectPiece::setUp(const Weights &weights)
 void osl::eval::experimental::
 RookEffectPieceKingRelative::setUp(const Weights &weights)
 {
+  CArray<TripleInt, 19584> piece_attack_table;
+  CArray<TripleInt, 19584> piece_defense_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
-  {
-    piece_attack_table[i][0] = weights.value(i);
-    piece_defense_table[i][0] = weights.value(i + ONE_DIM);
-    piece_attack_table[i][1] = weights.value(i + ONE_DIM*2);
-    piece_defense_table[i][1] = weights.value(i + ONE_DIM*3);
-    piece_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
-    piece_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
-  }
+    {
+      piece_attack_table[i][0] = weights.value(i);
+      piece_defense_table[i][0] = weights.value(i + ONE_DIM);
+      piece_attack_table[i][1] = weights.value(i + ONE_DIM*2);
+      piece_defense_table[i][1] = weights.value(i + ONE_DIM*3);
+      piece_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
+      piece_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
+    }
+  for(int isP=0;isP<2;isP++)
+    for(int y_diff=-9;y_diff<=9;y_diff++)
+      for(int x_diff= -9;x_diff<=9;x_diff++){
+	int i2=index2(x_diff,y_diff,isP);
+	if(abs(x_diff)<9 && abs(y_diff)<9){
+	  attack_nospace[i2]= 
+	    -(attack_table[index(abs(x_diff),y_diff,true,isP)]+
+	      attack_table[index(abs(x_diff),y_diff,false,isP)]);
+	  defense_nospace[i2]= 
+	    -(defense_table[index(abs(x_diff),y_diff,true,isP)]+
+	      defense_table[index(abs(x_diff),y_diff,false,isP)]);
+	}
+	for(int ptypeo= PTYPEO_MIN;ptypeo<=PTYPEO_MAX;ptypeo++){
+	  if(getPtype((PtypeO)ptypeo)==(int)PTYPE_EMPTY) continue;
+	  int i1=index1(x_diff,y_diff,(PtypeO)ptypeo,isP);
+	  int indexPieceH,indexPieceV;
+	  int table_ptypeo=ptypeo;
+	  if(getPtype((PtypeO)ptypeo)==PTYPE_EDGE) table_ptypeo=PTYPEO_EDGE;
+	  if(getPtype((PtypeO)ptypeo)==PTYPE_EDGE || abs(x_diff)==9 || abs(y_diff)==9){
+	    indexPieceH= 0+0+(PTYPEO_EDGE-PTYPEO_MIN)*17*9+4896+isP*9792;
+	    indexPieceV= 0+0+(PTYPEO_EDGE-PTYPEO_MIN)*17*9+ isP*9792;
+	  }
+	  else{
+	    indexPieceH= index0(abs(x_diff),-y_diff,(PtypeO)ptypeo,true,isP);
+	    indexPieceV= index0(abs(x_diff),-y_diff,(PtypeO)ptypeo,false,isP);
+	  }
+	  attack_u[i1]=piece_attack_table[indexPieceV]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_u[i1]=piece_defense_table[indexPieceV];
+	  attack_d[i1]=piece_attack_table[indexPieceV]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_d[i1]=piece_defense_table[indexPieceV];
+	  if(abs(x_diff)<=8){
+	    for(int y_diff_1=y_diff+1;y_diff_1<=8;y_diff_1++){
+	      int i=index(abs(x_diff),y_diff_1,false,isP);
+	      attack_u[i1]+=attack_table[i];
+	      defense_u[i1]+=defense_table[i];
+	    }
+	    for(int y_diff_1=std::max(-8,y_diff);y_diff_1<=8;y_diff_1++){
+	      int i=index(abs(x_diff),y_diff_1,false,isP);
+	      attack_d[i1]-=attack_table[i];
+	      defense_d[i1]-=defense_table[i];
+	    }
+	  }
+	  attack_l[i1]=piece_attack_table[indexPieceH]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_l[i1]=piece_defense_table[indexPieceH];
+	  attack_r[i1]=piece_attack_table[indexPieceH]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_r[i1]=piece_defense_table[indexPieceH];
+	  if(abs(y_diff)<=8){
+	    for(int x_diff_1=x_diff+1;x_diff_1<=8;x_diff_1++){
+	      int i=index(abs(x_diff_1),y_diff,true,isP);
+	      attack_r[i1]+=attack_table[i];
+	      defense_r[i1]+=defense_table[i];
+	    }
+	    for(int x_diff_1=std::max(-8,x_diff);x_diff_1<=8;x_diff_1++){
+	      int i=index(abs(x_diff_1),y_diff,true,isP);
+	      attack_l[i1]-=attack_table[i];
+	      defense_l[i1]-=defense_table[i];
+	    }
+	  }
+	}
+      }
 }
 
 
@@ -391,66 +446,60 @@ RookPromoteDefense::eval(const NumEffectState &state)
 osl::misc::CArray<TripleInt, 612> osl::eval::experimental::BishopEffectBase::attack_table;
 osl::misc::CArray<TripleInt, 612> osl::eval::experimental::BishopEffectBase::defense_table;
 osl::misc::CArray<TripleInt, 32> osl::eval::experimental::BishopEffectBase::piece_table;
-osl::misc::CArray<TripleInt, 19584> osl::eval::experimental::BishopEffectBase::piece_attack_table;
-osl::misc::CArray<TripleInt, 19584> osl::eval::experimental::BishopEffectBase::piece_defense_table;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ul;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ur;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dl;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dr;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ul;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ur;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dl;
+osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dr;
+osl::misc::CArray<TripleInt, 722> osl::eval::experimental::BishopEffectBase::attack_nospace;
+osl::misc::CArray<TripleInt, 722> osl::eval::experimental::BishopEffectBase::defense_nospace;
 
-template <osl::Player Owner>
+
+template<osl::Player P>
 inline
-void osl::eval::experimental::BishopEffectBase::evalOne(
-  const NumEffectState &state,
-  const Piece bishop,
-  const Offset offset,
-  Position alt_king, Position self_king, bool urdl,
-  TripleInt &result)
+TripleInt osl::eval::experimental::BishopEffectBase::evalOne(
+ const NumEffectState& state,
+ Position bishop,
+ Position myKing,
+ Position opKing,
+ Position ulp,
+ Position urp,
+ Position dlp,
+ Position drp,
+ bool isP)
 {
-  Position pos = bishop.position() + offset;
-  Piece p;
-  for (;
-       (p=state.getPieceAt(pos)).isEmpty();
-       pos += offset)
-  {
-    const int attack_index = index(Owner, alt_king,
-				   pos, urdl,
-				   bishop.isPromoted());
-    const int defense_index = index(Owner, self_king,
-				    pos, urdl,
-				    bishop.isPromoted());
-    if(Owner==BLACK)
-      result+=attack_table[attack_index] + defense_table[defense_index];
-    else
-      result-=attack_table[attack_index] + defense_table[defense_index];
+  TripleInt result;
+  PtypeO ulPtypeO=state.getPieceAt(ulp).ptypeO();
+  PtypeO urPtypeO=state.getPieceAt(urp).ptypeO();
+  PtypeO dlPtypeO=state.getPieceAt(dlp).ptypeO();
+  PtypeO drPtypeO=state.getPieceAt(drp).ptypeO();
+  if(P==WHITE){
+    ulPtypeO=(PtypeO)(static_cast<int>(ulPtypeO)^(~15));
+    urPtypeO=(PtypeO)(static_cast<int>(urPtypeO)^(~15));
+    dlPtypeO=(PtypeO)(static_cast<int>(dlPtypeO)^(~15));
+    drPtypeO=(PtypeO)(static_cast<int>(drPtypeO)^(~15));
+    ulp=ulp.rotate180EdgeOK();
+    urp=urp.rotate180EdgeOK();
+    dlp=dlp.rotate180EdgeOK();
+    drp=drp.rotate180EdgeOK();
+    bishop=bishop.rotate180();
+    myKing=myKing.rotate180();
+    opKing=opKing.rotate180();
   }
-  int index, index_attack, index_defense;
-  assert(p == state.getPieceAt(pos));
-  if (p.isPiece())
-  {
-    PtypeO ptypeO = p.ptypeO();
-    if (Owner == BLACK)
-    {
-      index = ptypeO - PTYPEO_MIN;
-    }
-    else
-    {
-      index = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO)) - PTYPEO_MIN;
-    }
-    index_attack = indexPieceRelative<Owner>(pos, alt_king, ptypeO,
-					     urdl, bishop.isPromoted());
-    index_defense = indexPieceRelative<Owner>(pos, self_king, ptypeO,
-					      urdl, bishop.isPromoted());
-  }
-  else
-  {
-    index = PTYPEO_EDGE - PTYPEO_MIN;
-    index_defense = index_attack =
-      0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9 +
-      (urdl ? 4896 : 0) + (bishop.isPromoted() ? 9792 : 0) + 0;
-  }
-  if(Owner==BLACK)
-    result+=piece_table[index] + piece_attack_table[index_attack] +
-      piece_defense_table[index_defense];
-  else
-    result-=piece_table[index] + piece_attack_table[index_attack] +
-      piece_defense_table[index_defense];
+  result+=attack_ul[index1(opKing,ulp,ulPtypeO,isP)]+
+    attack_ur[index1(opKing,urp,urPtypeO,isP)]+
+    attack_dl[index1(opKing,dlp,dlPtypeO,isP)]+
+    attack_dr[index1(opKing,drp,drPtypeO,isP)]+
+    defense_ul[index1(myKing,ulp,ulPtypeO,isP)]+
+    defense_ur[index1(myKing,urp,urPtypeO,isP)]+
+    defense_dl[index1(myKing,dlp,dlPtypeO,isP)]+
+    defense_dr[index1(myKing,drp,drPtypeO,isP)]+
+    attack_nospace[index2(opKing,bishop,isP)]+
+    defense_nospace[index2(myKing,bishop,isP)];
+  return result;
 }
 
 TripleInt osl::eval::experimental::
@@ -464,32 +513,29 @@ BishopEffectBase::eval(const NumEffectState &state)
   TripleInt result;
   for (int i = PtypeTraits<BISHOP>::indexMin; i < PtypeTraits<BISHOP>::indexLimit;
        ++i)
-  {
-    const Piece p = state.getPieceOf(i);
-    if (! p.isOnBoard()) continue;
-    if (p.owner() == BLACK)
     {
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<UL,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], false, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<UR,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], true, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<DL,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], true, result);
-      evalOne<BLACK>(state, p, DirectionPlayerTraits<DR,BLACK>::offset(),
-		     kings[WHITE], kings[BLACK], false, result);
+      const Piece p = state.getPieceOf(i);
+      if (! p.isOnBoard()) continue;
+      const Offset ulo=DirectionPlayerTraits<UL,BLACK>::offset();
+      const Offset uro=DirectionPlayerTraits<UR,BLACK>::offset();
+      const Offset dlo=DirectionPlayerTraits<DL,BLACK>::offset();
+      const Offset dro=DirectionPlayerTraits<DR,BLACK>::offset();
+      const Position pos=p.position();
+      Position ulp,urp,dlp,drp;
+      for(ulp=pos+ulo;state.getPieceAt(ulp).isEmpty();ulp+=ulo) ;
+      for(urp=pos+uro;state.getPieceAt(urp).isEmpty();urp+=uro) ;
+      for(dlp=pos+dlo;state.getPieceAt(dlp).isEmpty();dlp+=dlo) ;
+      for(drp=pos+dro;state.getPieceAt(drp).isEmpty();drp+=dro) ;
+      const bool isP=p.isPromoted();
+      if(p.owner()==BLACK){
+	TripleInt result1=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);
+	result+=result1;
+      }
+      else{
+	TripleInt result1=evalOne<WHITE>(state,pos,kings[1],kings[0],drp,dlp,urp,ulp,isP);
+	result-=result1;
+      }
     }
-    else
-    {
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<UL,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], false, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<UR,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], true, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<DL,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], true, result);
-      evalOne<WHITE>(state, p, DirectionPlayerTraits<DR,WHITE>::offset(),
-		     kings[BLACK], kings[WHITE], false, result);
-    }
-  }
   return result;
 }
 
@@ -516,6 +562,8 @@ void osl::eval::experimental::BishopEffectPiece::setUp(const Weights &weights)
 void osl::eval::experimental::
 BishopEffectPieceKingRelative::setUp(const Weights &weights)
 {
+  CArray<TripleInt, 19584> piece_attack_table;
+  CArray<TripleInt, 19584> piece_defense_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     piece_attack_table[i][0] = weights.value(i);
@@ -525,6 +573,82 @@ BishopEffectPieceKingRelative::setUp(const Weights &weights)
     piece_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
     piece_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
   }
+  for(int isP=0;isP<2;isP++)
+    for(int y_diff=-9;y_diff<=9;y_diff++)
+      for(int x_diff= -9;x_diff<=9;x_diff++){
+	int i2=index2(x_diff,y_diff,isP);
+	if(abs(x_diff)<9 && abs(y_diff)<9){
+	  attack_nospace[i2]= 
+	    -(attack_table[index(x_diff,y_diff,true,isP)]+
+	      attack_table[index(x_diff,y_diff,false,isP)]);
+	  defense_nospace[i2]= 
+	    -(defense_table[index(x_diff,y_diff,true,isP)]+
+	      defense_table[index(x_diff,y_diff,false,isP)]);
+	}
+	for(int ptypeo= PTYPEO_MIN;ptypeo<=PTYPEO_MAX;ptypeo++){
+	  if(getPtype((PtypeO)ptypeo)==(int)PTYPE_EMPTY) continue;
+	  int i1=index1(x_diff,y_diff,(PtypeO)ptypeo,isP);
+	  int indexPieceUR,indexPieceUL;
+	  int table_ptypeo=ptypeo;
+	  if(getPtype((PtypeO)ptypeo)==PTYPE_EDGE) table_ptypeo=PTYPEO_EDGE;
+	  if(getPtype((PtypeO)ptypeo)==PTYPE_EDGE || abs(x_diff)==9 || abs(y_diff)==9){
+	    indexPieceUR= 0+0+(PTYPEO_EDGE-PTYPEO_MIN)*17*9+4896+isP*9792;
+	    indexPieceUL= 0+0+(PTYPEO_EDGE-PTYPEO_MIN)*17*9+ isP*9792;
+	  }
+	  else{
+	    indexPieceUR= index0(x_diff,y_diff,(PtypeO)ptypeo,true,isP);
+	    indexPieceUL= index0(x_diff,y_diff,(PtypeO)ptypeo,false,isP);
+	  }
+	  attack_ul[i1]=piece_attack_table[indexPieceUL]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_ul[i1]=piece_defense_table[indexPieceUL];
+	  attack_dr[i1]=piece_attack_table[indexPieceUL]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_dr[i1]=piece_defense_table[indexPieceUL];
+	  {
+	    int y_diff_1=y_diff+1, x_diff_1=x_diff-1;
+	    for(;y_diff_1<=8 && x_diff_1>=-8;y_diff_1++,x_diff_1--){
+	      if(std::abs(x_diff_1)<=8 && std::abs(y_diff_1)<=8){
+		int i=index(x_diff_1,y_diff_1,false,isP);
+		attack_ul[i1]+=attack_table[i];
+		defense_ul[i1]+=defense_table[i];
+	      }
+	    }
+	  }
+	  {
+	    int y_diff_1=y_diff, x_diff_1=x_diff;
+	    for(;y_diff_1<=8 && x_diff_1>=-8;y_diff_1++,x_diff_1--){
+	      if(std::abs(x_diff_1)<=8 && std::abs(y_diff_1)<=8){
+		int i=index(x_diff_1,y_diff_1,false,isP);
+		attack_dr[i1]-=attack_table[i];
+		defense_dr[i1]-=defense_table[i];
+	      }
+	    }
+	  }
+	  attack_ur[i1]=piece_attack_table[indexPieceUR]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_ur[i1]=piece_defense_table[indexPieceUR];
+	  attack_dl[i1]=piece_attack_table[indexPieceUR]+piece_table[table_ptypeo-PTYPEO_MIN];
+	  defense_dl[i1]=piece_defense_table[indexPieceUR];
+	  {
+	    int y_diff_1=y_diff+1, x_diff_1=x_diff+1;
+	    for(;y_diff_1<=8 && x_diff_1<=8;y_diff_1++,x_diff_1++){
+	      if(std::abs(x_diff_1)<=8 && std::abs(y_diff_1)<=8){
+		int i=index(x_diff_1,y_diff_1,true,isP);
+		attack_ur[i1]+=attack_table[i];
+		defense_ur[i1]+=defense_table[i];
+	      }
+	    }
+	  }
+	  {
+	    int y_diff_1=y_diff, x_diff_1=x_diff;
+	    for(;y_diff_1<=8 && x_diff_1<=8;y_diff_1++,x_diff_1++){
+	      if(std::abs(x_diff_1)<=8 && std::abs(y_diff_1)<=8){
+		int i=index(x_diff_1,y_diff_1,true,isP);
+		attack_dl[i1]-=attack_table[i];
+		defense_dl[i1]-=defense_table[i];
+	      }
+	    }
+	  }
+	}
+      }
 }
 
 osl::misc::CArray<TripleInt, 32> osl::eval::experimental::BishopHead::table;
