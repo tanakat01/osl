@@ -263,24 +263,17 @@ RookEffectBase::eval(const NumEffectState &state)
   {
     const Piece p = state.getPieceOf(i);
     if (! p.isOnBoard()) continue;
-    const Offset uo=DirectionPlayerTraits<U,BLACK>::offset();
-    const Offset d_o=DirectionPlayerTraits<D,BLACK>::offset();
-    const Offset lo=DirectionPlayerTraits<L,BLACK>::offset();
-    const Offset ro=DirectionPlayerTraits<R,BLACK>::offset();
     const Position pos=p.position();
-    Position up,dp,lp,rp;
-    for(up=pos+uo;state.getPieceAt(up).isEmpty();up+=uo) ;
-    for(dp=pos+d_o;state.getPieceAt(dp).isEmpty();dp+=d_o) ;
-    for(lp=pos+lo;state.getPieceAt(lp).isEmpty();lp+=lo) ;
-    for(rp=pos+ro;state.getPieceAt(rp).isEmpty();rp+=ro) ;
+    int num=p.number();
+    Position up=state.getMobilityTable()[U][num];
+    Position dp=state.getMobilityTable()[D][num];
+    Position lp=state.getMobilityTable()[L][num];
+    Position rp=state.getMobilityTable()[R][num];
     const bool isP=p.isPromoted();
-    if(p.owner()==BLACK){
-      TripleInt result1=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
-      result+=result1;
-    }
-    else{
+    if(p.owner()==BLACK)
+      result+=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
+    else
       result-=evalOne<WHITE>(state,pos,kings[1],kings[0],dp,up,lp,rp,isP);
-    }
   }
   return result;
 }
@@ -516,25 +509,17 @@ BishopEffectBase::eval(const NumEffectState &state)
     {
       const Piece p = state.getPieceOf(i);
       if (! p.isOnBoard()) continue;
-      const Offset ulo=DirectionPlayerTraits<UL,BLACK>::offset();
-      const Offset uro=DirectionPlayerTraits<UR,BLACK>::offset();
-      const Offset dlo=DirectionPlayerTraits<DL,BLACK>::offset();
-      const Offset dro=DirectionPlayerTraits<DR,BLACK>::offset();
       const Position pos=p.position();
-      Position ulp,urp,dlp,drp;
-      for(ulp=pos+ulo;state.getPieceAt(ulp).isEmpty();ulp+=ulo) ;
-      for(urp=pos+uro;state.getPieceAt(urp).isEmpty();urp+=uro) ;
-      for(dlp=pos+dlo;state.getPieceAt(dlp).isEmpty();dlp+=dlo) ;
-      for(drp=pos+dro;state.getPieceAt(drp).isEmpty();drp+=dro) ;
+      const int num=p.number();
+      Position ulp=state.getMobilityTable()[UL][num];
+      Position urp=state.getMobilityTable()[UR][num];
+      Position dlp=state.getMobilityTable()[DL][num];
+      Position drp=state.getMobilityTable()[DR][num];
       const bool isP=p.isPromoted();
-      if(p.owner()==BLACK){
-	TripleInt result1=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);
-	result+=result1;
-      }
-      else{
-	TripleInt result1=evalOne<WHITE>(state,pos,kings[1],kings[0],drp,dlp,urp,ulp,isP);
-	result-=result1;
-      }
+      if(p.owner()==BLACK)
+	result+=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);
+      else
+	result-=evalOne<WHITE>(state,pos,kings[1],kings[0],drp,dlp,urp,ulp,isP);
     }
   return result;
 }

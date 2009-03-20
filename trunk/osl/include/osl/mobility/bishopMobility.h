@@ -46,12 +46,19 @@ namespace osl
 	assert(p.ptype()==BISHOP || p.ptype()==PBISHOP);
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
-	const Position pos=p.position();
-	return 
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<UL,P>::offset())+
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<UR,P>::offset())+
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<DL,P>::offset())+
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<DR,P>::offset());
+	const int num=p.number();
+	//	const Position pos=p.position();
+	const Position posUL=state.getMobilityTable()[UL][num];
+	const Position posUR=state.getMobilityTable()[UR][num];
+	const Position posDL=state.getMobilityTable()[DL][num];
+	const Position posDR=state.getMobilityTable()[DR][num];
+	int count=Board_Table.spaceCounts(posDR,posUL)+
+	  Board_Table.spaceCounts(posDL,posUR)-2+
+	  (state.getPieceAt(posUR).canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posDR).canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posUL).canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posDL).canMoveOn<P>() ? 1 : 0);
+	return count;
       }
       static int countAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)

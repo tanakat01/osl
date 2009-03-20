@@ -44,8 +44,11 @@ namespace osl
 	assert(p.isOnBoard());
 	assert(p.owner()==P);
 	const Position pos=p.position();
-	return 
-	  countMobilityAll(P,state,pos,DirectionPlayerTraits<U,P>::offset());
+	const int num=p.number();
+	const Position pos1=state.getMobilityTable()[DirectionPlayerTraits<U,P>::directionByBlack][num];
+	int count=Board_Table.spaceCounts(pos1,pos)+
+	  (state.getPieceAt(pos1).canMoveOn<P>() ? 1 : 0);
+	return count;
       }
       static int countAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)

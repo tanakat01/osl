@@ -10,6 +10,7 @@
 #include "osl/piece.h"
 #include "osl/state/simpleState.h"
 #include "osl/misc/fastCopier.h"
+#include "osl/mobility/mobilityTable.h"
 
 #include <boost/static_assert.hpp>
 
@@ -38,6 +39,8 @@ namespace osl
     public:
       CArray<PieceMask,2> effected_mask;
       CArray<PieceMask,2> effected_changed_mask;
+      /** mobility */
+      mobility::MobilityTable mobilityTable;
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
        * @param P(template) - ある位置にある駒の所有者
@@ -87,7 +90,6 @@ namespace osl
       {
 	if ((PtypeTraits<T>::moveMask & DirectionTraits<DirectionPlayerTraits<Dir,P>::directionByBlack>::mask)!=0)
 	  {
-
 	    int posIndex;
 	    if(UC){
 	      posIndex=BoardMask::index(pos);
@@ -96,34 +98,55 @@ namespace osl
 	    assert(!offset.zero());
 	    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect<P>(num);
 
-	    for (;;)
-	      {
-		pos=pos+offset;
-		if(UC){
-		  posIndex=posIndex+BoardMask::getIndexOffset<Dir,BLACK>();
-		  changed_effects[P].set(posIndex);
-		}
+	    if(OP==NumBitmapEffect::Sub){
+	      Position endPosition=mobilityTable[longToShort(Dir)][num];
+	      pos+=offset;
+	      while(pos!=endPosition){
 		effects[pos.index()].template opEqual<OP>(effect);
-		// effect内にemptyを含むようにしたら短くなる
-		Piece p;
-		if (! (p=state.getPieceAt(pos)).isEmpty()){
-		  if(UC){
-		    if(!p.isEdge()){
-		      if(OP==NumBitmapEffect::Add){
-			effected_mask[P].set(p.number());
-		      }
-		      else{ // OP==Sub
-			if((effects[pos.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
-			  effected_mask[P].reset(p.number());
-			}
-		      }
-		      effected_changed_mask[P].set(p.number());
-		    }
+ 		if(UC){
+		  changed_effects[P].set(pos);
+ 		}
+		pos+=offset;
+	      }
+	      Piece p;
+	      if(UC){
+		mobilityTable.set(longToShort(Dir),num,Position::STAND());
+		if (!(p=state.getPieceAt(endPosition)).isEdge()){
+		  effects[pos.index()].template opEqual<OP>(effect);
+		  changed_effects[P].set(pos);
+		  effected_changed_mask[P].set(p.number());
+		  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
+		    effected_mask[P].reset(p.number());
 		  }
-		  break;
 		}
 	      }
-	  }
+	      else
+ 		effects[pos.index()].template opEqual<OP>(effect);
+	    }
+	    else{ // OP==Add
+	      for (;;)
+		{
+		  pos=pos+offset;
+		  effects[pos.index()].template opEqual<OP>(effect);
+		  // effect内にemptyを含むようにしたら短くなる
+		  Piece p;
+		  if (! (p=state.getPieceAt(pos)).isEmpty()){
+		    if(UC){
+		      mobilityTable.set(longToShort(Dir),num,pos);
+		      if(!p.isEdge()){
+			changed_effects[P].set(pos);
+ 			effected_mask[P].set(p.number());
+			effected_changed_mask[P].set(p.number());
+ 		      }
+ 		    }
+		    break;
+ 		  }
+		  if(UC){
+		    changed_effects[P].set(pos);
+		  }
+ 		}
+	    }
+ 	  }
       }
       /**
        * ある種類の駒が持つ利きを更新する.
@@ -255,42 +278,54 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
     assert(p1.ptype()!=PPAWN);
     Position pos1=p1.position();
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
-    assert(! offset0.zero());
-    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
-    int pos2Index;
-    int offset81;
-    Position pos2=pos+offset0;
-    if(UC){
-      int posIndex=BoardMask::index(pos);
-      pos2Index=BoardMask::index(pos2);
-      changed_effects[p1.owner()].set(pos2Index);
-      offset81=pos2Index-posIndex;
-    }
-    effects[pos2.index()].template opEqual<OP>(effect);
-    for(;;){
+    Direction longD=Board_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
+    if(OP==NumBitmapEffect::Sub){
+      Position endPosition=mobilityTable[longToShort(longD)][num];
+      NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Piece p;
-      if (! (p=state.getPieceAt(pos2)).isEmpty()){
-	if(UC){
-	  if(!p.isEdge()){
-	    if(OP==NumBitmapEffect::Add){
-	      effected_mask[pl1].set(p.number());
-	    }
-	    else{ // OP==Sub
-	      if((effects[pos2.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
-		effected_mask[pl1].reset(p.number());
-	      }
-	    }
-	    effected_changed_mask[pl1].set(p.number());
-	  }
+      Position pos2=pos+offset0;
+      for(;pos2!=endPosition;pos2+=offset0){
+ 	if(UC){
+	  changed_effects[p1.owner()].set(pos2);
 	}
-	break;
-      }
-      pos2+=offset0;
-      if(UC){
-	pos2Index+=offset81;
-	changed_effects[p1.owner()].set(pos2Index);
+	effects[pos2.index()].template opEqual<OP>(effect);
       }
       effects[pos2.index()].template opEqual<OP>(effect);
+      if(UC){
+	if (! (p=state.getPieceAt(endPosition)).isEdge()){
+	  changed_effects[p1.owner()].set(pos2);
+	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
+	    effected_mask[pl1].reset(p.number());
+	  }
+	  effected_changed_mask[pl1].set(p.number());
+	}
+	mobilityTable.set(longToShort(longD),num,pos);
+      }
+    }
+    else{
+      NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
+      Position pos2=pos+offset0;
+      for(;;){
+	Piece p;
+	if (! (p=state.getPieceAt(pos2)).isEmpty()){
+	  if(UC)
+	    mobilityTable.set(longToShort(longD),num,pos2);
+ 	  if(!p.isEdge()){
+	    effects[pos2.index()].template opEqual<OP>(effect);
+	    if(UC){
+ 	      effected_mask[pl1].set(p.number());
+	      changed_effects[p1.owner()].set(pos2);
+	      effected_changed_mask[pl1].set(p.number());
+ 	    }
+ 	  }
+	  break;
+ 	}
+	if(UC){
+	  changed_effects[p1.owner()].set(pos2);
+	}
+	effects[pos2.index()].template opEqual<OP>(effect);
+	pos2+=offset0;
+      }
     }
   }
 }

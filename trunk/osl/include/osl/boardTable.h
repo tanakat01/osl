@@ -12,6 +12,7 @@ namespace osl
   class BoardTable
   {
     CArray<Direction,Offset32::SIZE> directions;
+    CArray<int,Offset32::SIZE> space_counts;
     CArray<Offset, Offset32::SIZE> short_offsets;
     CArray<Offset, Offset32::SIZE> short_offsets_not_knight;
   public:
@@ -75,6 +76,17 @@ namespace osl
     Direction getLongDirection(Position from, Position to) const
     {
       return getLongDirection<P>(Offset32(to,from));
+    }
+    /**
+     * fromとtoが長い利きを持つ位置にある時，間のマスの数を求める
+     * 一致している時は0
+     * となりも0
+     * 関係ない時は-1
+     */
+    int spaceCounts(Position from,Position to) const
+    {
+      Offset32 offset32(from,to);
+      return space_counts[offset32.index()];
     }
     /**
      * Longの利きの可能性のあるoffsetの場合は, 反復に使う offsetを

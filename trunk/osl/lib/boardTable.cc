@@ -5,13 +5,16 @@
 
 template <osl::Direction Dir>
 void osl::BoardTable::setDirections(){
-  Offset offset=Offset(DirectionTraits<Dir>::blackDx,
-		       DirectionTraits<Dir>::blackDy);
-  for(int i=1;i<=8;i++){
-    int dx=i*DirectionTraits<Dir>::blackDx;
-    int dy=i*DirectionTraits<Dir>::blackDy;
+  const int blackDx=DirectionTraits<Dir>::blackDx;
+  const int blackDy=DirectionTraits<Dir>::blackDy;
+  Offset offset=Offset(blackDx,blackDy);
+  space_counts[Offset32(0,0).index()]=0;
+  for(int i=1;i<=10;i++){
+    int dx=i*blackDx;
+    int dy=i*blackDy;
     Offset32 offset32=Offset32(dx,dy);
     directions[offset32.index()]=Dir;
+    space_counts[offset32.index()]=i-1;
     short_offsets[offset32.index()]=offset;
     short_offsets_not_knight[offset32.index()]=offset;
   }
@@ -29,6 +32,7 @@ void osl::BoardTable::setKnightDirections(){
 void osl::BoardTable::init(){
   directions.fill();
   short_offsets_not_knight.fill();
+  space_counts.fill(-1);
 
   setDirections<LONG_UL>();
   setDirections<LONG_U>();
