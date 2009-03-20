@@ -24,6 +24,7 @@ void osl::MoveStack::clear()
   data.push_back(Move::INVALID());
 }
 
+#ifndef MINIMAL
 void osl::MoveStack::dump(std::ostream& os, size_t last_n) const
 {
   const size_t start = (last_n == 0) ? 0 : size() - last_n;
@@ -43,7 +44,7 @@ void osl::MoveStack::dump(size_t last_n) const
 {
   dump(std::cerr, last_n);
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

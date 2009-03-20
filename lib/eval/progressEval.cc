@@ -7,7 +7,7 @@
 BOOST_STATIC_ASSERT((osl::eval::ProgressEval::ROUND_UP 
 		     & (osl::eval::ProgressEval::ROUND_UP-1))
 		    == 0);
-
+#ifndef MINIMAL
 template <class Opening>
 osl::CArray<int, osl::PTYPEO_SIZE> osl::eval::ProgressEvalGeneral<Opening>::capture_values;
 
@@ -838,7 +838,7 @@ namespace osl
     template class ProgressEvalGeneral<progress_eval_opening_t>;
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

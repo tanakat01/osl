@@ -43,13 +43,13 @@ namespace osl
     template void QuiescenceGenerator<WHITE>::capture<GOLD, false>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<WHITE>::capture<BISHOP, false>(const NumEffectState&, MoveVector&, Piece);
     template void QuiescenceGenerator<WHITE>::capture<ROOK, false>(const NumEffectState&, MoveVector&, Piece);
-
+#ifndef MINIMAL
     template void QuiescenceGenerator<BLACK>::escapeFromLastMove<PieceEval>(const NumEffectState&, Move, MoveVector&);
     template void QuiescenceGenerator<WHITE>::escapeFromLastMove<PieceEval>(const NumEffectState&, Move, MoveVector&);
 
     template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
     template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
-
+#endif
     template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::experimental::TestEval>(const NumEffectState&, Move, MoveVector&);
     template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::experimental::TestEval>(const NumEffectState&, Move, MoveVector&);
   }

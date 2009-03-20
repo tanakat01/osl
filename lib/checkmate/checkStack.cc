@@ -48,6 +48,7 @@ findCover(Player attacker, const HashKey& hash, const CheckHashRecord *record) c
   return end();
 }
 
+#ifndef MINIMAL
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckStack& s)
 {
@@ -101,7 +102,7 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
   }
   return os;
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

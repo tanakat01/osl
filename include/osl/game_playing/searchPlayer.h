@@ -16,7 +16,7 @@ namespace osl
   }
   namespace search
   {
-    class SearchRecorder;
+    class CountRecorder;
     class SimpleHashTable;
     class BigramKillerMove;
     class TimeAssigned;
@@ -56,7 +56,7 @@ namespace osl
       Config config;
       boost::scoped_ptr<search::SimpleHashTable> table_ptr;
       boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
-      boost::scoped_ptr<search::SearchRecorder> recorder_ptr;
+      boost::scoped_ptr<search::CountRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       boost::scoped_ptr<search::HashRejections> rejections_ptr;
       volatile bool searching;
@@ -81,7 +81,7 @@ namespace osl
       void setNextIterationCoefficient(double new_value);
 
       /** 所有権移転 */
-      void resetRecorder(search::SearchRecorder *new_recorder);
+      void resetRecorder(search::CountRecorder *new_recorder);
 
       void pushMove(Move m);
       void popMove();
@@ -92,7 +92,7 @@ namespace osl
       void swapTable(SearchPlayer& other);
 
       const search::SimpleHashTable* table() const { return table_ptr.get(); }
-      const search::SearchRecorder& recorder() const { return *recorder_ptr; }
+      const search::CountRecorder& recorder() const { return *recorder_ptr; }
 
       bool stopSearchNow();
       bool canStopSearch();	// 呼出を省略されないよう念の為 const でなくした

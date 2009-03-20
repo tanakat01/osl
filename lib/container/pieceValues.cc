@@ -25,6 +25,7 @@ PieceValues::sum() const
   return result;
 }
 
+#ifndef MINIMAL
 void osl::container::
 PieceValues::showValues(std::ostream& os, const SimpleState& state) const
 {
@@ -60,7 +61,7 @@ PieceValues::showValues(std::ostream& os, const SimpleState& state) const
   os << "\n";
   os << "total: " << sum() << "\n";
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

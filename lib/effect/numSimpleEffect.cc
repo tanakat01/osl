@@ -32,6 +32,7 @@ bool osl::effect::operator==(const NumSimpleEffectTable& et1,const NumSimpleEffe
   return true;
 }
 
+#ifndef MINIMAL
 std::ostream& osl::effect::operator<<(std::ostream& os,const NumSimpleEffectTable& effectTable)
 {
   os << "Effect" << std::endl;
@@ -52,7 +53,7 @@ std::ostream& osl::effect::operator<<(std::ostream& os,const NumSimpleEffectTabl
   }
   return os;
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

@@ -23,9 +23,11 @@ HashKeyStack::push(const HashKey& key)
 void osl::hash::
 HashKeyStack::dump() const
 {
+#ifndef MINIMAL
   for (vector_t::const_iterator p=data.begin(); p!=data.end(); ++p) {
     std::cerr << *p << std::endl;
   }
+#endif
 }
 
 bool osl::hash::operator==(const HashKeyStack& l, const HashKeyStack& r)

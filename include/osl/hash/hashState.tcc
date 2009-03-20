@@ -104,6 +104,7 @@ osl::apply_move::DoUndoMoveLockCapture<osl::hash::HashState<BaseState> >::
   state.hash = oldHash;
 }
 
+#ifndef MINIMAL
 template<class State>
 bool osl::hash::HashState<State>::isConsistent(bool showError) const
 {
@@ -139,6 +140,7 @@ void osl::hash::HashState<State>::print(std::ostream& os) const {
   os << hash << std::endl;
   os<<static_cast<State>(*this);
 }
+#endif
 
 template<class State>
 void osl::hash::HashState<State>::

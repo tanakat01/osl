@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iostream>
 
+#ifndef MINIMAL
 std::ostream& osl::search::operator<<(std::ostream& os,
 				      SearchMoveVector const& mv)
 {
@@ -17,7 +18,7 @@ std::ostream& osl::search::operator<<(std::ostream& os,
   }
   return os << std::endl;
 }
-
+#endif
 namespace osl
 {
   namespace search

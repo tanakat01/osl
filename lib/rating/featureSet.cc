@@ -654,6 +654,7 @@ FeatureSet::annotate(const NumEffectState& state,
   return ss.str();
 }
 
+#ifndef MINIMAL
 void osl::rating::
 FeatureSet::showGroup(std::ostream& os, size_t group_id) const
 {
@@ -683,7 +684,7 @@ FeatureSet::showStatistics(std::ostream& os) const
        << "\n";
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 
 osl::rating::

@@ -7,6 +7,7 @@
 #include <bitset>
 #include <iostream>
 
+#ifndef MINIMAL
 std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
 {
   typedef std::bitset<8> bs_t;
@@ -16,7 +17,7 @@ std::ostream& osl::checkmate::operator<<(std::ostream& os, King8Info info)
      << bs_t(info.dropCandidate());
   return os;
 }
-
+#endif
 namespace osl
 {
   namespace

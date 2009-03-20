@@ -5,6 +5,7 @@
 // 厳密な整列は特に必要ではない
 // #define RIGID_SORT_OF_MOVE
 
+#ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os,MoveLogProbVector const& mv)
 {
   os<< "LogProbVector" << std::endl;
@@ -14,7 +15,7 @@ std::ostream& osl::container::operator<<(std::ostream& os,MoveLogProbVector cons
   }
   return os << std::endl;
 }
-
+#endif
 bool osl::container::operator==(const MoveLogProbVector& l, const MoveLogProbVector& r)
 {
   return l.size() == r.size()

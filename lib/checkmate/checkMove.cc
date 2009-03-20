@@ -3,6 +3,7 @@
 #include "osl/checkmate/checkMove.h"
 #include <iostream>
 
+#ifndef MINIMAL
 namespace osl
 {
   using namespace checkmate;
@@ -31,7 +32,7 @@ std::ostream& osl::checkmate::operator<<(std::ostream& os, MoveFilter f)
   show_flags(os, ~f.getMask());
   return os;
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

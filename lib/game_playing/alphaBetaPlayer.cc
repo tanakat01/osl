@@ -9,6 +9,7 @@
 #include "osl/eval/pieceEval.h"
 #include <iostream>
 
+#ifndef MINIMAL
 osl::game_playing::
 AlphaBeta2ProgressEvalPlayer::AlphaBeta2ProgressEvalPlayer()
 {
@@ -55,7 +56,7 @@ AlphaBeta2ProgressEvalPlayer::isReasonableMove(const GameState& gs,
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
-
+#endif
 
 /* ------------------------------------------------------------------------- */
 

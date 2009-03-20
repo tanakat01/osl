@@ -51,8 +51,10 @@ namespace hash
     void doDropMove(Position to,Ptype ptype);
     void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
     HashKey const& getHash() const{ return hash;}
+#ifndef MINIMAL
     bool isConsistent(bool showError=true) const;
     void print(std::ostream&) const;
+#endif
   };
 
   template<class State> inline

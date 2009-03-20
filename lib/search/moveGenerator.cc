@@ -191,7 +191,11 @@ MoveGenerator::dump() const
 {
   std::cerr << "generator " << cur_state << " index " << cur_index 
 	    << " limit " << limit << " tried " << tried << "\n";
-  std::cerr << moves.size() << "\n" << moves;
+  std::cerr << moves.size() << "\n"
+#ifndef MINIMAL
+   << moves
+#endif
+    ;
 }
 
 template <osl::Player P>

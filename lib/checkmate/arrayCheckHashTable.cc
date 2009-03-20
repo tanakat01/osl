@@ -1,6 +1,7 @@
 #include "osl/checkmate/arrayCheckHashTable.h"
 #include <iostream>
 
+#ifndef MINIMAL
 osl::checkmate::ArrayCheckHashTable::ArrayCheckHashTable(Player a)
   : buckets(new ElementList[bucketSize]), numElements(0), attacker(a)
 {
@@ -48,7 +49,7 @@ void osl::checkmate::ArrayCheckHashTable::confirmNoVisitedRecords() const
 	      << visited << " visited nodes found\n";
   }
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

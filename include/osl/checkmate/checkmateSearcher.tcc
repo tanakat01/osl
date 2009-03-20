@@ -129,9 +129,11 @@ osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 ~CheckmateSearcher()
 {
   clearNodeCount();
+#ifndef MINIMAL
   if (verbose_destructor && total_node_count)
     CheckmateRecorder::stat("~CheckmateSearcher", attacker, table.size(), 
 			    total_node_count, total_node_limit);
+#endif
 }
 
 template <class Table,class HEstimator,class CostEstimator>

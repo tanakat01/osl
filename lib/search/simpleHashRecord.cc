@@ -6,6 +6,7 @@
 #include <iostream>
 #include <iomanip>
 
+#ifndef MINIMAL
 void osl::search::
 SimpleHashRecord::dump(std::ostream& os) const
 {
@@ -66,7 +67,7 @@ SimpleHashRecord::nodeRatio(Move move) const
     return 0.0;
   return recorded->record->nodeCount() / (double)search_nodes;
 }
-
+#endif
 size_t osl::search::
 SimpleHashRecord::sumOfNodeCountOfChildren() const
 {

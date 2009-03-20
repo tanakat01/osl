@@ -21,6 +21,7 @@ RecordStack2::clear()
   data.push_back(0);
 }
 
+#ifndef MINIMAL
 void osl::search::
 RecordStack2::dump() const 
 {
@@ -30,7 +31,7 @@ RecordStack2::dump() const
     std::cerr << std::endl;
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 
 osl::search::
@@ -117,6 +118,7 @@ bool osl::search::
 SearchState2Core::abort(Move best_move) const
 {
   std::cerr << state();
+#ifndef MINIMAL
   history().dump();
   const SimpleHashRecord *record = record_stack.lastRecord();
   std::cerr << "best move " << record::csa::show(best_move)
@@ -128,6 +130,7 @@ SearchState2Core::abort(Move best_move) const
   }
   record_stack.dump();
   repetition_counter.history().dump();
+#endif
   return false;
 }
 

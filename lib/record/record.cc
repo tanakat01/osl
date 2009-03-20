@@ -126,7 +126,7 @@ namespace record
     return os << "MoveRecord(" << // mr.getMove() << ',' <<
       mr.getNodeIndex()  << ')';
   }
-  
+#ifndef MINIMAL  
   std::ostream& operator<<(std::ostream& os,Record & r){
     os << "Record(";
     os << "version=" << r.getVersion()
@@ -159,7 +159,7 @@ namespace record
     os << state;
     return os << ')';
   }
-  
+#endif  
   
   const vector<Move> Record::getMoves() const {
     vector<Move> moves;

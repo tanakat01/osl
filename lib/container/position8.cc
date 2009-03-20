@@ -2,6 +2,7 @@
  */
 #include "osl/container/position8.h"
 
+#ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os, const Position8& v)
 {
   os << "Position8(";
@@ -9,7 +10,7 @@ std::ostream& osl::container::operator<<(std::ostream& os, const Position8& v)
     os << " " << v[i].x() << v[i].y();
   return os << ")";
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

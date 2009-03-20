@@ -5,6 +5,7 @@
 #include "osl/checkmate/checkHashRecord.h"
 #include <iostream>
 
+#ifndef MINIMAL
 std::ostream& osl::checkmate::
 operator<<(std::ostream& os, const CheckMoveList& l)
 {
@@ -14,7 +15,7 @@ operator<<(std::ostream& os, const CheckMoveList& l)
   }
   return os << "\n";
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 
 void osl::checkmate::
@@ -56,6 +57,7 @@ CheckMoveList::find(Move move)
   return 0;
 }
 
+#ifndef MINIMAL
 void osl::checkmate::
 CheckMoveList::dump(std::ostream& os) const
 {
@@ -76,7 +78,7 @@ CheckMoveList::dump(std::ostream& os) const
     os << "\n";
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

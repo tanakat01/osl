@@ -62,25 +62,30 @@ bool osl::rating::Group::load(const std::string& directory, const range_t& range
 void osl::rating::Group::show(std::ostream& os, int name_width, const range_t& range, 
 			      const vector<double>& weights) const
 {
+#ifndef MINIMAL
   for (size_t f=0; f<size(); ++f) {
     os << std::setw(name_width) 
        << (*this)[f].name() 
        << "  " << 400*log10(weights[f+range.first]) << "\n";
   }
+#endif
 }
 
 void osl::rating::Group::showAll(std::ostream& os, int name_width, const range_t& range, 
 				 const vector<double>& weights) const
 {
+#ifndef MINIMAL
   showMinMax(os, name_width, range, weights);
   for (size_t i=0; i<size(); ++i) {
     os << " " << (*this)[i].name() << " " << 400*log10(weights[i+range.first]);
   }
   os << "\n";
+#endif
 }
 void osl::rating::Group::showMinMax(std::ostream& os, int name_width, const range_t& range, 
 				    const vector<double>& weights) const 
 {
+#ifndef MINIMAL
   double min = 10000000000.0, max = -min;
   for (size_t i=0; i<size(); ++i) {
     min = std::min(min, 400*log10(weights[i+range.first]));
@@ -89,11 +94,13 @@ void osl::rating::Group::showMinMax(std::ostream& os, int name_width, const rang
   os << std::setw(name_width) 
      << group_name
      << "  [" << min << " -- " << max << "] ";
+#endif
 }
 
 void osl::rating::Group::showTopN(std::ostream& os, int name_width, const range_t& range, 
 				  const vector<double>& weights, int n) const
 {
+#ifndef MINIMAL
   if ((int)weights.size() <= n*2)
     return showAll(os, name_width, range, weights);
   showMinMax(os, name_width, range, weights);
@@ -120,6 +127,7 @@ void osl::rating::Group::showTopN(std::ostream& os, int name_width, const range_
     os << " " << (*this)[j-range.first].name() << " " << 400*log10(value);
   }  
   os << "\n";
+#endif
 }
 
 osl::rating::

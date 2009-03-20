@@ -7,6 +7,7 @@
 
 BOOST_STATIC_ASSERT(sizeof(osl::PieceMask) == 8);
 
+#ifndef MINIMAL
 std::ostream& osl::container::operator<<(std::ostream& os,const PieceMask& pieceMask){
 #if OSL_WORDSIZE == 64
   os << '(' << std::setbase(16) << std::setfill('0') 
@@ -20,7 +21,7 @@ std::ostream& osl::container::operator<<(std::ostream& os,const PieceMask& piece
   os << std::bitset<64>(pieceMask.getMask(0).value());
   return os;
 }
-
+#endif
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

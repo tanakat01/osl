@@ -57,11 +57,12 @@ int osl::Offset::dy() const
   return 0;
 }
 
+#ifndef MINIMAL
 std::ostream& osl::operator<<(std::ostream& os, Offset offset)
 {
   return os << "offset(" << offset.intValue() << ')';
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

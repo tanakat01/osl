@@ -12,6 +12,7 @@
 #include <iostream>
 #include <iomanip>
 
+#ifndef MINIMAL
 osl::rating::
 BradleyTerry::BradleyTerry(FeatureSet& f, const std::string& kisen_file, int kisen_start)
   : features(f), kisen_filename(kisen_file), kisen_start(kisen_start), num_cpus(1), num_records(200),
@@ -209,7 +210,7 @@ BradleyTerry::iterate()
     }
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

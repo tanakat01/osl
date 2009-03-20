@@ -154,6 +154,7 @@ doDropMove(Position to,Ptype ptype)
     setPawn(getTurn(),to);
 }
 
+#ifndef MINIMAL
 bool osl::state::NumEffectState::isConsistent(bool showError) const
 {
   if (!SimpleState::isConsistent(showError)) 
@@ -208,6 +209,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
   }
   return true;
 }
+#endif
 
 template <bool show_error>
 bool
@@ -305,6 +307,7 @@ isAlmostValidMove(Move move,bool show_error) const{
     return isAlmostValidMove<false>(move);
 }
 
+#ifndef MINIMAL
 void osl::state::NumEffectState::showEffect(std::ostream& os) const
 {
   os<< static_cast<SimpleState const&>(*this);
@@ -328,6 +331,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
     }
   }
 }
+#endif
 
 namespace osl
 {
@@ -338,7 +342,7 @@ namespace osl
   template bool NumEffectState:: 
   hasEffectByWithRemove<WHITE>(Position, Position) const;
 
-
+#ifndef MINIMAL
   template apply_move::
   DoUndoMoveLock::DoUndoMoveLock(state::NumEffectState&,Move);
 
@@ -348,6 +352,7 @@ namespace osl
   template class apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>;
   template class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
   template class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
+#endif
 }
 
 /* ------------------------------------------------------------------------- */

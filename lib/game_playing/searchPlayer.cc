@@ -24,12 +24,6 @@
 #include <ctime>
 #include <cmath>
 
-#ifdef __MINGW32__
-#define OSL_DEV_NULL "nul"
-#else
-#define OSL_DEV_NULL "/dev/null"
-#endif
-
 osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
@@ -55,7 +49,7 @@ bool osl::game_playing::operator==(const SearchPlayer::Config& l,
 
 osl::game_playing::
 SearchPlayer::SearchPlayer()
-  : recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
+  : recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
     rejections_ptr(new search::HashRejections),
     searching(0),
@@ -67,7 +61,7 @@ SearchPlayer::SearchPlayer()
 osl::game_playing::
 SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : ComputerPlayer(copy), config(copy.config),
-    recorder_ptr(new SearchRecorder(OSL_DEV_NULL)),
+    recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
     rejections_ptr(new search::HashRejections),
     searching(0), plan_stop(false),
@@ -116,7 +110,7 @@ SearchPlayer::setTotalCheckmateLimit(int limit)
 }
 
 void osl::game_playing::
-SearchPlayer::resetRecorder(search::SearchRecorder *new_recorder)
+SearchPlayer::resetRecorder(search::CountRecorder *new_recorder)
 {
   recorder_ptr.reset(new_recorder);
 }

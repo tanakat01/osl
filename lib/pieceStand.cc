@@ -61,6 +61,7 @@ bool osl::PieceStand::atMostOneKind() const
   return misc::BitOp::countBit(getFlags()) <= 1;
 }
 
+#ifndef MINIMAL
 bool osl::PieceStand::
 carryUnchangedAfterAdd(const PieceStand& original, const PieceStand& other) const
 {
@@ -89,7 +90,7 @@ std::ostream& osl::operator<<(std::ostream& os, osl::PieceStand stand)
   }
   return os << ")";
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

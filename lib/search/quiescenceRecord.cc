@@ -9,7 +9,7 @@
 
 BOOST_STATIC_ASSERT(osl::search::QuiescenceFlags::LAST_FLAG 
 		    < sizeof(osl::search::QuiescenceFlags)*8);
-
+#ifndef MINIMAL
 namespace osl
 {
   namespace search
@@ -125,7 +125,7 @@ QuiescenceRecord::toString(StaticValueType type)
   }
   return "!";			// should not occur
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
