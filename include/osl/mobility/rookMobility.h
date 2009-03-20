@@ -46,7 +46,7 @@ namespace osl
 	//	const Position pos=p.position();
 	const Position posU=state.getMobilityTable()[U][num];
 	const Position posD=state.getMobilityTable()[D][num];
-	int count=Board_Table.spaceCounts(posU,posD)-1+
+	int count=posD.y()-posU.y()-2+
 	  (state.getPieceAt(posU).canMoveOn<P>() ? 1 : 0)+
 	  (state.getPieceAt(posD).canMoveOn<P>() ? 1 : 0);
 	return count;
@@ -104,7 +104,7 @@ namespace osl
 	//	const Position pos=p.position();
 	const Position posR=state.getMobilityTable()[R][num];
 	const Position posL=state.getMobilityTable()[L][num];
-	int count=Board_Table.spaceCounts(posL,posR)-1+
+	int count=(posL.x()-posR.x()-2)+
 	  (state.getPieceAt(posR).canMoveOn<P>() ? 1 : 0)+
 	  (state.getPieceAt(posL).canMoveOn<P>() ? 1 : 0);
 	return count;
