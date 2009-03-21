@@ -39,16 +39,18 @@ namespace osl
        * 縦方向，利きに関係なく動けるマスの数
        */
       template<Player P>
-      static int countAll(const NumEffectState& state,Piece p){
-	assert(p.ptype()==LANCE);
-	assert(p.isOnBoard());
-	assert(p.owner()==P);
-	const Position pos=p.position();
-	const int num=p.number();
+      static int countAll(const NumEffectState& state,Position pos,int num){
 	const Position pos1=state.getMobilityTable()[DirectionPlayerTraits<U,P>::directionByBlack][num];
 	int count=(P==BLACK ? pos.y()-pos1.y() : pos1.y()- pos.y())-1+
 	  (state.getPieceAt(pos1).canMoveOn<P>() ? 1 : 0);
 	return count;
+      }
+      template<Player P>
+      static int countAll(const NumEffectState& state,Piece p){
+	assert(p.ptype()==LANCE);
+	assert(p.isOnBoard());
+	assert(p.owner()==P);
+	return countAll<P>(state,p.position(),p.number());
       }
       static int countAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)

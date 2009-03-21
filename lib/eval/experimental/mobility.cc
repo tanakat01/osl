@@ -5,24 +5,15 @@
 
 using osl::container::TripleInt;
 
-osl::misc::CArray<TripleInt, 9>
+osl::misc::CArray<TripleInt, 18>
 osl::eval::experimental::RookMobility::rook_vertical_table;
 
-osl::misc::CArray<TripleInt, 9>
+osl::misc::CArray<TripleInt, 18>
 osl::eval::experimental::RookMobility::rook_horizontal_table;
 
-osl::misc::CArray<TripleInt, 9>
-osl::eval::experimental::RookMobility::prook_vertical_table;
 
-osl::misc::CArray<TripleInt, 9>
-osl::eval::experimental::RookMobility::prook_horizontal_table;
-
-
-osl::misc::CArray<TripleInt, 18>
+osl::misc::CArray<TripleInt, 36>
 osl::eval::experimental::BishopMobility::bishop_table;
-
-osl::misc::CArray<TripleInt, 18>
-osl::eval::experimental::BishopMobility::pbishop_table;
 
 
 osl::misc::CArray<TripleInt, 9>
@@ -42,11 +33,11 @@ RookMobility::setUp(const Weights &weights,int stage)
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    prook_vertical_table[i][stage] = weights.value(i + 18);
+    rook_vertical_table[i+9][stage] = weights.value(i + 18);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    prook_horizontal_table[i][stage] = weights.value(i + 27);
+    rook_horizontal_table[i+9][stage] = weights.value(i + 27);
   }
 }
 
@@ -54,24 +45,14 @@ template <int Sign> inline
 void osl::eval::experimental::
 RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, TripleInt& value)
 {
-  if (promoted)
-  {
-    if(Sign>0)
-      value+= RookMobility::prook_vertical_table[vertical]+
-	RookMobility::prook_horizontal_table[horizontal];
-    else{ // Sign<0
-      value-= RookMobility::prook_vertical_table[vertical]+
-	RookMobility::prook_horizontal_table[horizontal];
-    }
-  }
-  else
-  {
-    if(Sign>0)
-      value+= RookMobility::rook_vertical_table[vertical]+
-	RookMobility::rook_horizontal_table[horizontal];
-    else
-      value-= RookMobility::rook_vertical_table[vertical]+
-	RookMobility::rook_horizontal_table[horizontal];
+  int offset=0;
+  if(promoted) offset=9;
+  if(Sign>0)
+    value+= RookMobility::rook_vertical_table[vertical+offset]+
+      RookMobility::rook_horizontal_table[horizontal+offset];
+  else{ // Sign<0
+    value-= RookMobility::rook_vertical_table[vertical+offset]+
+      RookMobility::rook_horizontal_table[horizontal+offset];
   }
 }
 
@@ -88,18 +69,16 @@ RookMobilityAll::eval(const NumEffectState& state, TripleInt& out)
       continue;
     if (rook.owner() == BLACK)
     {
-      const int vertical = osl::mobility::RookMobility::countVerticalAll(
-	BLACK, state, rook);
-      const int horizontal = osl::mobility::RookMobility::countHorizontalAll(
-	BLACK, state, rook);
+      const int vertical = osl::mobility::RookMobility::countVerticalAll<BLACK>(state,i);
+      const int horizontal = osl::mobility::RookMobility::countHorizontalAll<BLACK>(
+	state, i);
       adjust<1>(rook.isPromoted(), vertical, horizontal, out);
     }
     else
     {
-      const int vertical = osl::mobility::RookMobility::countVerticalAll(
-	WHITE, state, rook);
-      const int horizontal = osl::mobility::RookMobility::countHorizontalAll(
-	WHITE, state, rook);
+      const int vertical = osl::mobility::RookMobility::countVerticalAll<WHITE>(state,i);
+      const int horizontal = osl::mobility::RookMobility::countHorizontalAll<WHITE>(
+	state, i);
       adjust<-1>(rook.isPromoted(), vertical, horizontal, out);
     }
   }
@@ -117,7 +96,7 @@ BishopMobility::setUp(const Weights &weights,int stage)
   }
   for (size_t i = 0; i < 18; ++i)
   {
-    pbishop_table[i][stage] = weights.value(i + 18);
+   bishop_table[i+18][stage] = weights.value(i + 18);
   }
 }
 
@@ -125,20 +104,12 @@ template <int Sign> inline
 void osl::eval::experimental::
 BishopMobilityAll::adjust(bool promoted, int mobility, TripleInt& value)
 {
-  if (promoted)
-  {
-    if(Sign>0)
-      value += BishopMobility::pbishop_table[mobility];
+  int count=0;
+  if(promoted) count=18;
+  if(Sign>0)
+      value +=BishopMobility::bishop_table[mobility+count];
     else
-      value -= BishopMobility::pbishop_table[mobility];
-  }
-  else
-  {
-    if(Sign>0)
-      value +=BishopMobility::bishop_table[mobility];
-    else
-      value -=BishopMobility::bishop_table[mobility];
-  }
+      value -=BishopMobility::bishop_table[mobility+count];
 }
 void osl::eval::experimental::
 BishopMobilityAll::eval(const NumEffectState& state, TripleInt& out)
@@ -153,12 +124,12 @@ BishopMobilityAll::eval(const NumEffectState& state, TripleInt& out)
       continue;
     if (bishop.owner() == BLACK)
     {
-      const int mobility = mobility::BishopMobility::countAll(BLACK, state, bishop);
+      const int mobility = mobility::BishopMobility::countAll<BLACK>(state, i);
       adjust<1>(bishop.isPromoted(), mobility, out);
     }
     else
     {
-      const int mobility = mobility::BishopMobility::countAll(WHITE, state, bishop);
+      const int mobility = mobility::BishopMobility::countAll<WHITE>(state, i);
       adjust<-1>(bishop.isPromoted(), mobility, out);
     }
   }
@@ -198,14 +169,14 @@ LanceMobilityAll::eval(const NumEffectState &state, TripleInt& out)
       continue;
     if (lance.pieceIsBlack())
     {
-      const int mobility = osl::mobility::LanceMobility::countAll(
-	BLACK, state, lance);
+      const int mobility = osl::mobility::LanceMobility::countAll<BLACK>(
+	state, lance.position(),i);
       adjust<1>(mobility, out);
     }
     else
     {
-      const int mobility = osl::mobility::LanceMobility::countAll(
-	WHITE, state, lance);
+      const int mobility = osl::mobility::LanceMobility::countAll<WHITE>(
+	state, lance.position(),i);
       adjust<-1>(mobility, out);
     }
   }

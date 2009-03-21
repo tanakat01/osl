@@ -423,19 +423,11 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static TripleInt eval(const NumEffectState &state);
       private:
-	static int index(Player player, PtypeO ptypeO)
-	{
-	  if (player == WHITE && isPiece(ptypeO))
-	    {
-	      ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
-	    }
-	  return ptypeOIndex(ptypeO);
-	}
 	static int indexK(Player player, PtypeO ptypeO, int x_diff, int y_diff)
 	{
-	  if (player == WHITE && isPiece(ptypeO))
+	  if (player == WHITE)
 	    {
-	      ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	      ptypeO=(PtypeO)(static_cast<int>(ptypeO)^(~15));
 	    }
 	  if (player == WHITE)
 	    {

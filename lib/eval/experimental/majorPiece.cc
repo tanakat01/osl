@@ -264,11 +264,10 @@ RookEffectBase::eval(const NumEffectState &state)
     const Piece p = state.getPieceOf(i);
     if (! p.isOnBoard()) continue;
     const Position pos=p.position();
-    int num=p.number();
-    Position up=state.getMobilityTable()[U][num];
-    Position dp=state.getMobilityTable()[D][num];
-    Position lp=state.getMobilityTable()[L][num];
-    Position rp=state.getMobilityTable()[R][num];
+    Position up=state.getMobilityTable()[U][i];
+    Position dp=state.getMobilityTable()[D][i];
+    Position lp=state.getMobilityTable()[L][i];
+    Position rp=state.getMobilityTable()[R][i];
     const bool isP=p.isPromoted();
     if(p.owner()==BLACK)
       result+=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
@@ -393,40 +392,39 @@ RookPromoteDefense::eval(const NumEffectState &state)
   TripleInt result;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
-       ++i)
-  {
+       ++i){
     const Piece rook = state.getPieceOf(i);
-    if (rook.isOnBoard() && !rook.isPromoted() &&
-	!rook.position().canPromote(rook.owner()))
-    {
-      for (Position pos = Board_Table.nextPosition(rook.owner(),
-						   rook.position(), U);
-	   pos.isOnBoard();
-	   pos = Board_Table.nextPosition(rook.owner(),
-					  pos, U))
-      {
-	const Piece attacked = state.getPieceAt(pos);
-	if (!attacked.isEmpty())
-	{
-	  if (attacked.owner() != rook.owner())
-	  {
+    if(rook.isOnBoardNotPromoted()){
+      if(rook.owner()==BLACK){
+	Position rookPos=rook.position();
+	if(rookPos.y()>=4){
+	  Position pos=state.getMobilityTable()[U][i];
+	  const Piece attacked = state.getPieceAt(pos);
+	  if (attacked.canMoveOn<BLACK>()){
 	    const NumBitmapEffect effect = state.getEffect(pos);
-	    if (effect.countEffect(attacked.owner()) == 1)
-	    {
-	      PieceMask mask = effect & state.getOnBoardMask(attacked.owner());
+	    if (effect.countEffect(WHITE) == 1){
+	      PieceMask mask = effect & state.getOnBoardMask(WHITE);
 	      const Piece effect_piece = state.getPieceOf(mask.takeOneBit());
 	      const int index = attacked.ptype() * 16 + effect_piece.ptype();
-	      if (rook.owner() == BLACK)
-	      {
-		result += promote_defense_table[index];
-	      }
-	      else
-	      {
-		result -= promote_defense_table[index];
-	      }
+	      result += promote_defense_table[index];
 	    }
 	  }
-	  break;
+	}
+      }
+      else{
+	Position rookPos=rook.position();
+	if(rookPos.y()<=6){
+	  Position pos=state.getMobilityTable()[D][i];
+	  const Piece attacked = state.getPieceAt(pos);
+	  if (attacked.canMoveOn<WHITE>()){
+	    const NumBitmapEffect effect = state.getEffect(pos);
+	    if (effect.countEffect(BLACK) == 1){
+	      PieceMask mask = effect & state.getOnBoardMask(BLACK);
+	      const Piece effect_piece = state.getPieceOf(mask.takeOneBit());
+	      const int index = attacked.ptype() * 16 + effect_piece.ptype();
+	      result -= promote_defense_table[index];
+	    }
+	  }
 	}
       }
     }
@@ -510,11 +508,10 @@ BishopEffectBase::eval(const NumEffectState &state)
       const Piece p = state.getPieceOf(i);
       if (! p.isOnBoard()) continue;
       const Position pos=p.position();
-      const int num=p.number();
-      Position ulp=state.getMobilityTable()[UL][num];
-      Position urp=state.getMobilityTable()[UR][num];
-      Position dlp=state.getMobilityTable()[DL][num];
-      Position drp=state.getMobilityTable()[DR][num];
+      Position ulp=state.getMobilityTable()[UL][i];
+      Position urp=state.getMobilityTable()[UR][i];
+      Position dlp=state.getMobilityTable()[DL][i];
+      Position drp=state.getMobilityTable()[DR][i];
       const bool isP=p.isPromoted();
       if(p.owner()==BLACK)
 	result+=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);
@@ -659,6 +656,20 @@ BishopHeadKingRelative::setUp(const Weights &weights)
     BishopHead::king_table[i][1] = weights.value(i + ONE_DIM);
     BishopHead::king_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
   }
+  for(int x_diff=0;x_diff<=8;x_diff++)
+    for(int y_diff=-8;y_diff<=8;y_diff++){
+      for(int i=0;i<32;i++)
+	BishopHead::king_table[(i*9+x_diff)*17+y_diff+8]+=BishopHead::table[i];
+    }
+  const PtypeO PTYPEO_EMPTY_R=newPtypeO(WHITE,PTYPE_EMPTY);
+  const PtypeO PTYPEO_EDGE_R=newPtypeO(BLACK,PTYPE_EDGE);
+  for(int x_diff=0;x_diff<=8;x_diff++)
+    for(int y_diff=-8;y_diff<=8;y_diff++){
+      BishopHead::king_table[(ptypeOIndex(PTYPEO_EMPTY_R)*9+x_diff)*17+y_diff+8]=
+	BishopHead::king_table[(ptypeOIndex(PTYPEO_EMPTY)*9+x_diff)*17+y_diff+8];
+      BishopHead::king_table[(ptypeOIndex(PTYPEO_EDGE_R)*9+x_diff)*17+y_diff+8]=
+	BishopHead::king_table[(ptypeOIndex(PTYPEO_EDGE)*9+x_diff)*17+y_diff+8];
+    }
 }
 
 TripleInt osl::eval::experimental::
@@ -667,27 +678,32 @@ BishopHead::eval(const NumEffectState &state)
   TripleInt result;
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit;
-       ++i)
-  {
+       ++i){
     const Piece p = state.getPieceOf(i);
-    if (p.isOnBoard() && !p.isPromoted())
-    {
-      const Position up = Board_Table.nextPosition(p.owner(), p.position(), U);
-      if (up.isOnBoard() && !state.hasEffectBy(p.owner(), up))
-      {
-	const Position king = state.getKingPosition(p.owner());
-	const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
-	const int idx = index(p.owner(), ptypeo);
-	const int index_k = indexK(p.owner(), ptypeo,
-				   std::abs(p.position().x() - king.x()),
-				   p.position().y() - king.y());
-	if (p.owner() == BLACK)
-	{
-	  result += table[idx] + king_table[index_k];
+    if (p.isOnBoardNotPromoted()){
+      const Position pos=p.position();
+      if (p.owner() == BLACK){
+	if(pos.y()>=2){
+	  const Position up = pos+DirectionPlayerTraits<U,BLACK>::offset();
+	  if (!state.hasEffectBy(BLACK, up)){
+	    const Position king = state.getKingPosition(BLACK);
+	    const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
+	    const int index_k = indexK(BLACK, ptypeo,
+				       std::abs(pos.x() - king.x()),
+				       pos.y() - king.y());
+	    result += king_table[index_k];
+	  }
 	}
-	else
-	{
-	  result -= table[idx] + king_table[index_k];
+      }
+      else if(pos.y()<=8) {
+	const Position up = pos+DirectionPlayerTraits<U,WHITE>::offset();
+	if (!state.hasEffectBy(WHITE, up)){
+	  const Position king = state.getKingPosition(WHITE);
+	  const PtypeO ptypeo = state.getPieceAt(up).ptypeO();
+	  const int index_k = indexK(WHITE, ptypeo,
+				     std::abs(pos.x() - king.x()),
+				     pos.y() - king.y());
+	  result -= king_table[index_k];
 	}
       }
     }
