@@ -211,6 +211,82 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
 }
 #endif
 
+bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move moved, bool show_error) const
+{
+  // test changedEffects
+  const CArray<BoardMask,2> changed_squares
+    = {{ changedEffects(BLACK), changedEffects(WHITE) }};
+  const BoardMask changed_all = changed_squares[BLACK] | changed_squares[WHITE];
+  CArray<BoardMask, Piece::SIZE> each_effect, prev_effect;
+  for (int i=0; i<Piece::SIZE; ++i) {
+    each_effect[i].clear();
+    prev_effect[i].clear();
+  }
+  for (int x=1; x<=9; ++x) {
+    for (int y=1; y<=9; ++y) {
+      const Position sq(x, y);
+      for (int i=0; i<Piece::SIZE; ++i) {
+	if (getEffect(sq).test(i))
+	  each_effect[i].set(sq);
+	if (prev.getEffect(sq).test(i))
+	  prev_effect[i].set(sq);
+      }
+      if (! changed_all.test(sq))
+      {
+	if (getEffect(sq) != prev.getEffect(sq)) {
+	  if (show_error)
+	    std::cerr << "changedEffects unset\n" << *this << moved << sq << "\n";	  
+	  return false;
+	}
+      }
+      for (int i=0; i<2; ++i) 
+      {
+	const Player pl = indexToPlayer(i);
+	if (! changed_squares[pl].test(sq))
+	{
+	  if ((getEffect(sq) & getOnBoardMask(pl))
+	      != (prev.getEffect(sq) & prev.getOnBoardMask(pl))) {
+	    if (show_error)
+	      std::cerr << "changedEffects unset for " << pl << "\n" << *this << moved << sq << "\n";	  
+	    return false;
+	  }
+	}
+      }
+    }
+  }
+  // test changedPieces()
+  const NumBitmapEffect changed_effect_pieces = changedPieces(); 
+  for (int i=0; i<Piece::SIZE; ++i) {
+    if (each_effect[i] == prev_effect[i])
+      continue;
+    if (! changed_effect_pieces.test(i)) {
+      if (show_error)
+	std::cerr << "changedPieces() unset\n" << *this << moved << i 
+		  << " " << each_effect[i] << " != " <<  prev_effect[i] << "\n";
+      return false;
+    }
+  }
+  // test effectedChanged(Player pl)
+  for (int i=0; i<Piece::SIZE; ++i) 
+  {
+    for (int j=0; j<2; ++j) 
+    {
+      const Player pl = indexToPlayer(j);
+      if (prev.getPieceOf(i).position() == moved.to())
+	continue;		// captured
+      if (prev.effectedMask(pl).test(i) != effectedMask(pl).test(i)) {
+	if (! effectedChanged(pl).test(i)) {
+	  if (show_error)
+	    std::cerr << "effectedChanged(" << pl << ") unset\n" << *this << moved << i 
+		      << " " << prev.effectedChanged(pl) << " != " << prev.effectedChanged(WHITE) << "\n";
+	  return false;
+	}
+      }
+    }
+  }
+  return true;
+}
+
 template <bool show_error>
 bool
 #ifdef __GNUC__

@@ -21,6 +21,8 @@ namespace osl
 	static int eval(const NumEffectState&, const Weights& values);
 	static int evalWithUpdate(const NumEffectState&, Move moved, int last_value, const Weights& values)
 	{
+	  if (moved.isPass())
+	    return last_value;
 	  const Player player = moved.player();
 	  int result = last_value;
 	  if (!moved.isDrop())

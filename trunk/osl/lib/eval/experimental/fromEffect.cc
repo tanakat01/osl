@@ -130,6 +130,8 @@ FromEffect::evalWithUpdate(const NumEffectState& state, Move moved, int last_val
 {
   // std::cerr << state << moved << "\n";
   assert(player == moved.player());
+  if (moved.isPass())
+    return last_value;
   if (Ptype_Table.hasLongMove(moved.ptype()) || Ptype_Table.hasLongMove(moved.oldPtype()))
     return eval(state, values);
   NumBitmapEffect effect = state.getEffect(moved.to());

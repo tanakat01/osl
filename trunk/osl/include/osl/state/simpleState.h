@@ -214,6 +214,7 @@ namespace osl
       void changeTurn() {
 	osl::changeTurn(turn);
       }
+      void makeMovePass() { changeTurn(); }
 
       // check
       bool isConsistent(bool showError=true) const;
