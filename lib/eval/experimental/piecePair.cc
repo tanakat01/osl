@@ -459,6 +459,9 @@ PiecePair::eval(const NumEffectState& state, const Weights& values)
 int osl::eval::experimental::
 PiecePair::evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
 {
+  if (moved.isPass())
+    return last_value;
+  
   int ret = last_value;
   const Position from = moved.from();
   const Position to = moved.to();  

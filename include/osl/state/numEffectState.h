@@ -141,6 +141,8 @@ namespace osl
       void makePin(Player king) const;
     public:
       bool isConsistent(bool showError=true) const;
+      /** 局面更新に関する一貫性をテスト */
+      bool isConsistent(const NumEffectState& prev, Move moved, bool show_error=true) const;
       // move methods
       void doSimpleMove(Position from, Position to, int promoteMask);
       void doDropMove(Position to,Ptype ptype);
@@ -685,13 +687,23 @@ namespace osl
 
       void showEffect(std::ostream& os) const;
 
+      /** pl からの利きが(1つ以上)ある駒一覧 */
       const PieceMask effectedMask(Player pl) const
       {
 	return effects.effected_mask[pl];
       }
+      /** 前の指手でeffectedMask(pl)が変化したか.
+       * 取られた駒は現在の実装ではリストされないようだ.
+       */
       const PieceMask effectedChanged(Player pl) const
       {
 	return effects.effected_changed_mask[pl];
+      }
+      void makeMovePass()
+      {
+	changeTurn();
+	effects.clearChangedEffects();
+	effects.clearEffectedChanged();
       }
     };
 

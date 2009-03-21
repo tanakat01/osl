@@ -18,6 +18,7 @@ namespace osl
     void Capture<P>::
     generate(const NumEffectState& state,Position target,Action& action)
     {
+      assert(target.isOnBoard());
       AlwaysMove<Action> captureAction(state, action);
       state.template forEachEffect<P,AlwaysMove<Action> >(target,captureAction);
     }

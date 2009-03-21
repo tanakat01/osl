@@ -75,6 +75,12 @@ namespace osl
       }
       friend bool operator==(const BoardMask&, const BoardMask&);
     };
+    inline const BoardMask operator|(const BoardMask& l, const BoardMask& r)
+    {
+      BoardMask result = l;
+      result |= r;
+      return result;
+    }
     inline bool operator==(const BoardMask& l, const BoardMask& r)
     {
       return l.contents[0] == r.contents[0]

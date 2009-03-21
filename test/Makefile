@@ -37,6 +37,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
 	misc/math.t.o misc/base64.t.o \
 	stl/vector.t.o \
+	apply_move/doUndoMoveLock.t.o \
 	eval/pieceEval.t.o eval/progressEval.t.o eval/see.t.o \
 	eval/minorPieceBonus.t.o \
 	eval/ppair/piecePairIndex.t.o eval/ppair/piecePairRawEval.t.o \

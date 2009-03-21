@@ -34,6 +34,8 @@ KingArea::areaIdWhite(Position king, Position center, Position target)
 int osl::eval::experimental::
 KingArea::evalWithUpdate(const NumEffectState& state, Move moved, int last_value, const Weights& values)
 {
+  if (moved.isPass())
+    return last_value;
   if (moved.ptype() == KING)
     return eval(state, values);
   

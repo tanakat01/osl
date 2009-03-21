@@ -12,6 +12,10 @@ init(State& s, osl::Move move)
 {
   state = &s;
   assert(state->getTurn() == move.player());
+  if (move.isPass()) {
+    s.makeMovePass();
+    return;
+  }
   assert(move.isValid());
   const Position from=move.from();
   const Position to=move.to();

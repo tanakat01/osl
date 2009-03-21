@@ -114,26 +114,28 @@ namespace osl
       {
 	BOOST_STATIC_ASSERT(! boost::is_pointer<State>::value);
 	assert(state.getTurn() == move.player());
-	if (! move.isPass())
+	if (move.isPass()) {
+	  state.makeMovePass();
+	  return;
+	}
+
+	assert(state.isAlmostValidMove(move));
+	const Position from=move.from();
+	const Position to=move.to();
+	if (from.isPieceStand())
 	{
-	  assert(state.isAlmostValidMove(move));
-	  const Position from=move.from();
-	  const Position to=move.to();
-	  if (from.isPieceStand())
+	  state.doDropMove(to,move.ptype());
+	}
+	else
+	{
+	  const Piece captured = state.getPieceOnBoard(to);
+	  if (captured != Piece::EMPTY())
 	  {
-	    state.doDropMove(to,move.ptype());
+	    state.doCaptureMove(from,to,captured,move.promoteMask());
 	  }
 	  else
 	  {
-	    const Piece captured = state.getPieceOnBoard(to);
-	    if (captured != Piece::EMPTY())
-	    {
-	      state.doCaptureMove(from,to,captured,move.promoteMask());
-	    }
-	    else
-	    {
-	      state.doSimpleMove(from,to,move.promoteMask());
-	    }
+	    state.doSimpleMove(from,to,move.promoteMask());
 	  }
 	}
 	state.changeTurn();
