@@ -25,10 +25,8 @@ namespace osl
       };
       class RookMobility
       {
-	static CArray<TripleInt, 9> rook_vertical_table;
-	static CArray<TripleInt, 9> rook_horizontal_table;
-	static CArray<TripleInt, 9> prook_vertical_table;
-	static CArray<TripleInt, 9> prook_horizontal_table;
+	static CArray<TripleInt, 18> rook_vertical_table;
+	static CArray<TripleInt, 18> rook_horizontal_table;
 	friend class RookMobilityAll;
       public:
 	enum { DIM = 36 };
@@ -45,8 +43,7 @@ namespace osl
       class BishopMobility
       {
 	friend class BishopMobilityAll;
-	static CArray<TripleInt, 18> bishop_table;
-	static CArray<TripleInt, 18> pbishop_table;
+	static CArray<TripleInt, 36> bishop_table;
       public:
 	enum { DIM = 36 };
 	BishopMobility() { };

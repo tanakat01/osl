@@ -41,8 +41,7 @@ namespace osl
        * 縦方向，利きに関係なく動けるマスの数
        */
       template<Player P>
-      static int countVerticalAll(const NumEffectState& state,Piece p){
-	const int num=p.number();
+      static int countVerticalAll(const NumEffectState& state,int num){
 	//	const Position pos=p.position();
 	const Position posU=state.getMobilityTable()[U][num];
 	const Position posD=state.getMobilityTable()[D][num];
@@ -50,6 +49,10 @@ namespace osl
 	  (state.getPieceAt(posU).canMoveOn<P>() ? 1 : 0)+
 	  (state.getPieceAt(posD).canMoveOn<P>() ? 1 : 0);
 	return count;
+      }
+      template<Player P>
+      static int countVerticalAll(const NumEffectState& state,Piece p){
+	return countVerticalAll<P>(state,p.number());
       }
       static int countVerticalAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)
@@ -95,19 +98,23 @@ namespace osl
 	else
 	  countHorizontalBoth<WHITE>(state,p,countAll,countSafe);
       }
-      /**
-       * 横方向，利きに関係なく動けるマスの数
-       */
+
       template<Player P>
-      static int countHorizontalAll(const NumEffectState& state,Piece p){
-	const int num=p.number();
-	//	const Position pos=p.position();
+      static int countHorizontalAll(const NumEffectState& state,int num)
+      {
 	const Position posR=state.getMobilityTable()[R][num];
 	const Position posL=state.getMobilityTable()[L][num];
 	int count=(posL.x()-posR.x()-2)+
 	  (state.getPieceAt(posR).canMoveOn<P>() ? 1 : 0)+
 	  (state.getPieceAt(posL).canMoveOn<P>() ? 1 : 0);
 	return count;
+      }
+      /**
+       * 横方向，利きに関係なく動けるマスの数
+       */
+      template<Player P>
+      static int countHorizontalAll(const NumEffectState& state,Piece p){
+	return countHorizontalAll<P>(state,p.number());
       }
       static int countHorizontalAll(Player pl,const NumEffectState& state,Piece p){
 	if(pl==BLACK)
