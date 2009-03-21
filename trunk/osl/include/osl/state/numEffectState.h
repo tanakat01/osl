@@ -5,7 +5,6 @@
 
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/misc/fastCopier.h"
-using osl::mobility::MobilityTable;
 
 namespace osl
 {

@@ -474,6 +474,7 @@ MoveGenerator::generateAll(const SearchState2& sstate)
 #endif
 }
 
+#ifndef MINIMAL
 void osl::search::
 MoveGenerator::generateAll(Player P, const SearchState2& state, 
 			   analyzer::CategoryMoveVector& out)
@@ -492,6 +493,7 @@ MoveGenerator::generateAll(Player P, const SearchState2& state,
   }
   out.reverse();
 }
+#endif
 
 template <osl::Player P>
 void

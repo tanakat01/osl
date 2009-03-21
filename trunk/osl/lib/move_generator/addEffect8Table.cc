@@ -3,7 +3,9 @@
 
 namespace osl
 {
-namespace {
+  namespace move_generator
+  {
+namespace addeffect8{
   bool sameDirection(int dx0, int dy0, int dx1, int dy1)
   {
     return dx0*dy1==dx1*dy0;
@@ -31,10 +33,11 @@ namespace {
     return Ptype_Table.getEffect(newPtypeO(BLACK,ptype),Offset32(dx,dy)).hasEffect();
   }
 }
+  } // move_generator
 }
 
 void
-osl::move_generator::AddEffect8Table::initDropPosition()
+osl::move_generator::addeffect8::AddEffect8Table::initDropPosition()
 {
   for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
@@ -67,7 +70,7 @@ osl::move_generator::AddEffect8Table::initDropPosition()
 }
 
 void
-osl::move_generator::AddEffect8Table::initLongDropPosition()
+osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
 {
   for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
@@ -121,7 +124,7 @@ osl::move_generator::AddEffect8Table::initLongDropPosition()
 }
 
 void
-osl::move_generator::AddEffect8Table::initMoveOffset()
+osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
 {
   for(int i=PTYPE_PIECE_MIN;i<=PTYPE_MAX;i++){
     Ptype ptype=static_cast<Ptype>(i);
@@ -184,7 +187,7 @@ osl::move_generator::AddEffect8Table::initMoveOffset()
 		  }
 		}
 		if(canPromote(ptype) && 
-		   hasUnblockableEffect(promote(ptype),dx1-dx0,dy1-dy0) &&
+		   hasUnblockableEffect(osl::promote(ptype),dx1-dx0,dy1-dy0) &&
 		   !hasUnblockableEffect(ptype,dx1-dx,dy1-dy)
 		   ){
 		  promotedUnblockableEffect=true;
@@ -211,7 +214,7 @@ osl::move_generator::AddEffect8Table::initMoveOffset()
       }
   }
 }
-osl::move_generator::AddEffect8Table::AddEffect8Table()
+osl::move_generator::addeffect8::AddEffect8Table::AddEffect8Table()
 {
   initDropPosition();
   initLongDropPosition();

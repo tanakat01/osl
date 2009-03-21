@@ -60,9 +60,9 @@ namespace osl
 
     extern MMXTable MMX_Table;
 
-    inline unsigned char osl::mobility::MobilityContent::getMask(Position pos) const{
+    inline unsigned char MobilityContent::getMask(Position pos) const{
 #ifdef USE_MMX
-      v8qi mask=__builtin_ia32_pcmpeqb(MMX_Table[pos.index()],(v8qi)(v.v8));
+      v8qi mask=__builtin_ia32_pcmpeqb(MMX_Table[pos.index()].v8, v.v8);
       return __builtin_ia32_pmovmskb(mask);
 #else
       unsigned char ret=0;
@@ -72,7 +72,7 @@ namespace osl
       return ret;
 #endif
     }
-    inline unsigned long long osl::mobility::MobilityContent::getMask64(Position pos) const{
+    inline unsigned long long MobilityContent::getMask64(Position pos) const{
       unsigned long long x=MMX_Table[pos.index()].lv^v.lv;
       unsigned long long y=(x&0x7f7f7f7f7f7f7f7full)+0x7f7f7f7f7f7f7f7full;
       return ~(x|y|0x7f7f7f7f7f7f7f7full);
@@ -107,5 +107,10 @@ namespace osl
     std::ostream& operator<<(std::ostream& os,MobilityTable const& mt);
     bool operator==(const MobilityTable&,const MobilityTable&);
   }
+  using mobility::MobilityTable;
 }
 #endif /* _MOBILITY_TABLE_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

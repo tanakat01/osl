@@ -13,52 +13,59 @@ namespace osl
    * x*32+y同士の差を取る
    * ちょっとだけ溢れても良い
    */
-  class Offset32
+  template <int Width, int Width2>
+  class Offset32Base
   {
     enum {
-      MIN = -(10*32+10),
-      MAX = (10*32+10),
+      MIN = -(Width*32+Width),
+      MAX = (Width*32+Width),
     };
   public:
-    static const unsigned int SIZE=(Offset32::MAX-Offset32::MIN+1);
+    static const unsigned int SIZE=(MAX-MIN+1);
   private:
     int offset32;
-    explicit Offset32(int o) : offset32(o)
+    explicit Offset32Base(int o) : offset32(o)
     {
     }
   public:
-    Offset32(Position to, Position from)
+    Offset32Base(Position to, Position from)
       : offset32(to.indexForOffset32()-from.indexForOffset32())
     {
-      assert((to.x()-from.x() >= -10) && (to.x()-from.x() <= 10) 
-	     && (to.y()-from.y() >= -10) && (to.y()-from.y() <= 10));
-      assert(Offset32::MIN<=offset32 && offset32<=Offset32::MAX);
+      assert((to.x()-from.x() >= -Width) && (to.x()-from.x() <= Width) 
+	     && (to.y()-from.y() >= -Width) && (to.y()-from.y() <= Width));
+      assert(MIN<=offset32 && offset32<=MAX);
     }
-    Offset32(int dx,int dy) : offset32(dx*32+dy) {
-      assert(-10<=dx && dx<=10 && -10<=dy && dy<=10);
+    Offset32Base(int dx,int dy) : offset32(dx*32+dy) {
+      assert(-Width2<=dx && dx<=Width2 && -Width2<=dy && dy<=Width2);
     }
     unsigned int index() const
     {
-      return offset32 - Offset32::MIN;
+      return offset32 - MIN;
     }
-    bool isValid() const;
+    bool isValid() const
+    {
+      return MIN <=offset32 && offset32 <= MAX;
+    }
   private:
-    const Offset32 blackOffset32(Int2Type<BLACK>) const { return *this; }
-    const Offset32 blackOffset32(Int2Type<WHITE>) const { return Offset32(-offset32); }
+    const Offset32Base blackOffset32(Int2Type<BLACK>) const { return *this; }
+    const Offset32Base blackOffset32(Int2Type<WHITE>) const { return Offset32Base(-offset32); }
   public:
     /**
      * Player P からみた offset を黒番のものに変更する
      */
     template<Player P>
-    const Offset32 blackOffset32() const { return blackOffset32(Int2Type<P>()); }
+    const Offset32Base blackOffset32() const { return blackOffset32(Int2Type<P>()); }
 
-    const Offset32 operator-() const { return Offset32(-offset32); }
+    const Offset32Base operator-() const { return Offset32Base(-offset32); }
   private:
     // these functions are *intentionally* unimplemented for the moment.
     // don't forget the fact that x or y can be negative.
-    int dx(Offset32 offset32);
-    int dy(Offset32 offset32);
+    int dx(Offset32Base offset32);
+    int dy(Offset32Base offset32);
   };
+
+  typedef Offset32Base<8,9> Offset32;
+  typedef Offset32Base<10,10> Offset32Wide;
 } // namespace osl
 
 

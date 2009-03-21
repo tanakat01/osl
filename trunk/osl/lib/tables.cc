@@ -114,14 +114,16 @@ namespace osl
   // PtypeTable, BoardTable -> AddEffectTable
   const move_generator::AddEffectTable move_generator::Add_Effect_Table;
   // PtypeTable, BoardTable -> AddEffect8Table
-  const move_generator::AddEffect8Table move_generator::Add_Effect8_Table;
+  const move_generator::addeffect8::AddEffect8Table move_generator::Add_Effect8_Table;
 
 #ifndef MINIMAL
   const effect::MoveSignatureTable effect::Move_Signature_Table;
 #endif
   const PathEncodingTable Path_Encoding_Table;
 
+#ifndef MINIMAL
   const progress::PtypeProgressTable progress::Ptype_Progress_Table;
+#endif
 
   const Centering3x3::Table Centering3x3::table;
   const Centering5x3::Table Centering5x3::table;

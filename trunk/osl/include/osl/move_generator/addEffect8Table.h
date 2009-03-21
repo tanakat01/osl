@@ -13,6 +13,8 @@ namespace osl
 {
   namespace move_generator
   {
+    namespace addeffect8
+    {
     /**
      * 利きをつける手を生成するためのテーブル．
      * 
@@ -133,7 +135,8 @@ namespace osl
       void initLongDropPosition();
       void initMoveOffset();
     };
-    extern const AddEffect8Table Add_Effect8_Table;
+    }
+    extern const addeffect8::AddEffect8Table Add_Effect8_Table;
 
   } // namespace move_generator
 } // namespace osl

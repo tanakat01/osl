@@ -8,6 +8,7 @@
 #include <iostream>
 #include <stdexcept>
 
+#ifndef MINIMAL
 osl::record::opening::
 WinCountBook::WinCountBook(const char *filename)
   : ifs(filename)
@@ -84,6 +85,7 @@ std::ostream& osl::record::opening::operator<<(std::ostream& os, const WMove& w)
   osl::record::writeInt(os, w.getWeight());
   return os;
 }
+#endif
 
 std::istream& osl::record::opening::operator>>(std::istream& is, WMove& w)
 {
@@ -92,7 +94,6 @@ std::istream& osl::record::opening::operator>>(std::istream& is, WMove& w)
   w.weight = osl::record::readInt(is);
   return is;
 }
-
 
 osl::record::opening::
 WeightedBook::WeightedBook(const char *filename)
