@@ -1,9 +1,9 @@
-#include <iostream>
-#include <algorithm>
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
 #include "osl/misc/base64.h"
 #include <boost/dynamic_bitset.hpp>
+#include <iostream>
+#include <algorithm>
 #include <sstream>
 
 namespace osl
@@ -127,7 +127,7 @@ namespace osl
       c.turn = static_cast<Player>(readInt(is));
       return is;
     }
-
+#ifndef MINIMAL
     std::string toBase64(const CompactBoard& c)
     {
       const static size_t ninteger = 41;
@@ -171,6 +171,7 @@ namespace osl
       ss >> cb;
       return cb;
     }
+#endif
   }
 }
 

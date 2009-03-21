@@ -91,6 +91,7 @@ divSize() const
   return GeneralSimpleHashTable<SimpleHashRecord>::divSize();
 }
 
+#ifndef MINIMAL
 void osl::search::SimpleHashTable::
 getPV(const HashKey& root, MoveVector& out, size_t *quiesce_start) const
 {
@@ -128,7 +129,7 @@ getPV(const HashKey& root, MoveVector& out, size_t *quiesce_start) const
     dejavu.insert(record);
   }
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

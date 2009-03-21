@@ -9,16 +9,16 @@
 #endif
 #include <algorithm>
 
-#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
-typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
-		      std::tr1::hash<int> > hash_map_t;
-#else
-typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
-		      __gnu_cxx::hash<int> > hash_map_t;
-#endif
-
 struct osl::checkmate::OraclePoolLastMove::Table 
 {
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=3)
+  typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
+			std::tr1::hash<int> > hash_map_t;
+#else
+  typedef osl::hash_map<int,const osl::checkmate::CheckHashRecord*,
+			__gnu_cxx::hash<int> > hash_map_t;
+#endif
+
 #ifdef OSL_SMP
   typedef osl::misc::LightMutex Mutex;
   mutable Mutex mutex;

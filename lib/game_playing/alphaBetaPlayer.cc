@@ -108,6 +108,7 @@ AlphaBeta2TestEvalPlayer::isReasonableMove(const GameState& gs,
 
 /* ------------------------------------------------------------------------- */
 
+#ifndef MINIMAL
 osl::game_playing::
 AlphaBeta3TestEvalPlayer::AlphaBeta3TestEvalPlayer()
 {
@@ -151,7 +152,7 @@ AlphaBeta3TestEvalPlayer::isReasonableMove(const GameState& gs,
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
-
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++

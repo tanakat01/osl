@@ -8,16 +8,25 @@ void osl::BoardTable::setDirections(){
   const int blackDx=DirectionTraits<Dir>::blackDx;
   const int blackDy=DirectionTraits<Dir>::blackDy;
   Offset offset=Offset(blackDx,blackDy);
-  space_counts[Offset32(0,0).index()]=0;
-  for(int i=1;i<=10;i++){
+#ifndef MINIMAL
+  space_counts[Offset32Wide(0,0).index()]=0;
+#endif
+  for(int i=1;i<=8;i++){
     int dx=i*blackDx;
     int dy=i*blackDy;
-    Offset32 offset32=Offset32(dx,dy);
+    Offset32 offset32(dx,dy);
     directions[offset32.index()]=Dir;
-    space_counts[offset32.index()]=i-1;
     short_offsets[offset32.index()]=offset;
     short_offsets_not_knight[offset32.index()]=offset;
   }
+#ifndef MINIMAL
+  for(int i=1;i<=10;i++){
+    int dx=i*blackDx;
+    int dy=i*blackDy;
+    Offset32Wide offset32w(dx,dy);
+    space_counts[offset32w.index()]=i-1;
+  }
+#endif
 }
 template <osl::Direction Dir>
 void osl::BoardTable::setKnightDirections(){
@@ -32,8 +41,9 @@ void osl::BoardTable::setKnightDirections(){
 void osl::BoardTable::init(){
   directions.fill();
   short_offsets_not_knight.fill();
+#ifndef MINIMAL
   space_counts.fill(-1);
-
+#endif
   setDirections<LONG_UL>();
   setDirections<LONG_U>();
   setDirections<LONG_UR>();

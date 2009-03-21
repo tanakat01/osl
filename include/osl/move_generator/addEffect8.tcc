@@ -13,7 +13,7 @@ namespace osl
 {
   namespace move_generator
   {
-    namespace {
+    namespace addeffect8{
       /**
        * 短い利きを持つ駒のdropによる手生成.
        * @param P(template) - 手番のプレイヤー
@@ -142,7 +142,7 @@ namespace osl
 	  }
 	}
       }
-
+      
       /**
        * unblockableな動きでunblockableな利きをつける手生成.
        * @param P(template) - 攻撃側のプレイヤー
@@ -455,6 +455,7 @@ namespace osl
     void AddEffect8<P>::
     generateBigDrop(const NumEffectState& state,Action& action)
     {
+      using namespace addeffect8;
       Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
       if (state.template hasPieceOnStand<BISHOP>(P)){
 	generateLongDrop<P,BISHOP,Action>(state,target,action);
@@ -469,6 +470,7 @@ namespace osl
     void AddEffect8<P>::
     generateNotBigDrop(const NumEffectState& state,Action& action)
     {
+      using namespace addeffect8;
       Position target=state.getKingPosition<PlayerTraits<P>::opponent>();
       generateShort<P,PAWN,Action>(state,target,action);
       generateLong<P,LANCE,Action>(state,target,action);

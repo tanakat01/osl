@@ -1174,13 +1174,15 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
       new_stable = false;
   }
-  const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
   this->last_pv = pv[0];
   this->setStable(new_stable);
+#ifndef MINIMAL
+  const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
   if (OslConfig::usiMode() && !this->root_ignore_moves)
     UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
 			result*scale, 
 			m, &*pv[0].begin(), &*pv[0].end());
+#endif
   if (this->table->isVerbose()) {
     showPV(std::cerr, result, m, new_stable);
   }
@@ -1360,8 +1362,10 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #endif
 
     const MoveLogProb& m = moves[i];
+#ifndef MINIMAL
     if (OslConfig::usiMode())
       UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
+#endif
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
       window.alpha(P) = result + EvalTraits<P>::delta;
@@ -1627,8 +1631,10 @@ template <osl::Player P>
 int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
+#ifndef MINIMAL
   if (OslConfig::usiMode())
     UsiReporter::newDepth(limit/200);
+#endif
   assert(P == this->state().getTurn());
   assert(window.alpha(P) % 2);
   assert(window.beta(P) % 2);
@@ -1834,8 +1840,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
+#ifndef MINIMAL
       if (OslConfig::usiMode())
 	UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
+#endif
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {
 	window.alpha(P) = result + EvalTraits<P>::delta;

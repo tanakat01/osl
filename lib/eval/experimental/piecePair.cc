@@ -25,7 +25,11 @@ const osl::CArray<const osl::Offset, 12> osl::eval::experimental::PiecePair::off
 
 namespace osl
 {
-  namespace 
+  namespace eval
+  {
+    namespace experimental
+    {
+  namespace ppair
   {
     const int plain_table_size = 1338;
     const int x_table_size = 4901;
@@ -290,6 +294,9 @@ namespace osl
     }
 
     CArray3d<int, PTYPEO_SIZE, 12, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values ¤Ï x¤ËÀÞ¹þ
+  }
+      using namespace ppair;
+    }
   }
 }
 

@@ -36,7 +36,7 @@ CuiClient::run()
       {
 	readAndProcessCommand();
       }
-      int seconds;
+      int seconds=0;
       MoveWithComment best_move;
       if (! stop_by_outside)
       {
