@@ -15,6 +15,10 @@ osl::misc::CArray<int, osl::Piece::SIZE>
 osl::progress::experimental::TestProgress::stand_weight;
 osl::misc::CArray<int, 1125>
 osl::progress::experimental::TestProgress::attack5x5_weight;
+osl::misc::CArray<int, 5625>
+osl::progress::experimental::TestProgress::attack5x5_x_weight;
+osl::misc::CArray<int, 10125>
+osl::progress::experimental::TestProgress::attack5x5_y_weight;
 osl::misc::CArray<int, 75>
 osl::progress::experimental::TestProgress::effectstate_weight;
 osl::misc::CArray<int, 25>
@@ -92,6 +96,22 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     int val;
     is >> val;
     effect_per_effect[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(5625);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    attack5x5_x_weight[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(10125);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    attack5x5_y_weight[i] = val;
     ++read_count;
   }
   {
@@ -200,12 +220,29 @@ int osl::progress::experimental::TestProgress::attack5x5Value(
   const NumEffectState &state) const
 {
   const Player attack = PlayerTraits<P>::opponent;
-   return attack5x5_weight[index5x5(
-      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
-      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
-      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
-      silver[attack] + state.countPiecesOnStand<SILVER>(attack),
-      promoted[attack])];
+  int king_x = state.getKingPosition<P>().x();
+  if (king_x > 5)
+    king_x = 10 - king_x;
+  const int king_y = (P == BLACK ? state.getKingPosition<P>().y() :
+		      10 - state.getKingPosition<P>().y());
+  return (attack5x5_weight[index5x5(
+	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
+	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
+	      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
+	      silver[attack] + state.countPiecesOnStand<SILVER>(attack),
+	      promoted[attack])] +
+	  attack5x5_x_weight[index5x5x(
+	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
+	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
+	      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
+	      silver[attack] + state.countPiecesOnStand<SILVER>(attack),
+	      promoted[attack], king_x)] +
+	  attack5x5_y_weight[index5x5y(
+	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
+	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
+	      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
+	      silver[attack] + state.countPiecesOnStand<SILVER>(attack),
+	      promoted[attack], king_y)]);
 }
 
 osl::progress::experimental::TestProgress::TestProgress(
