@@ -20,6 +20,8 @@ namespace osl
 	static CArray<int, 225> effect_x_weight, effect_y_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static CArray<int, 1125> attack5x5_weight;
+	static CArray<int, 5625> attack5x5_x_weight;
+	static CArray<int, 10125> attack5x5_y_weight;
 	static CArray<int, 75> effectstate_weight;
 	static CArray<int, 25> effect_defense_weight;
 	static CArray<int, 225> effect_per_effect;
@@ -75,6 +77,20 @@ namespace osl
 	{
 	  assert(0 <= promoted && promoted <= 4);
 	  return promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook)));
+	}
+	static int index5x5x(int rook, int bishop, int gold, int silver,
+			     int promoted, int king_x)
+	{
+	  assert(0 <= promoted && promoted <= 4);
+	  return king_x - 1 +
+	    5 * (promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook))));
+	}
+	static int index5x5y(int rook, int bishop, int gold, int silver,
+			     int promoted, int king_y)
+	{
+	  assert(0 <= promoted && promoted <= 4);
+	  return king_y - 1 +
+	    9 * (promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook))));
 	}
 	template <Player P>
 	static int indexPerEffect(Position king, Position target,
