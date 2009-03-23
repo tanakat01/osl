@@ -114,13 +114,14 @@ namespace osl
 		}
 		Piece p;
 		mobilityTable.set(longToShort(Dir),num,Position::STAND());
-		if (!(p=state.getPieceAt(ePos)).isEdge()){
+		int num1=state.getPieceAt(ePos).number();
+		if (!Piece::isEdgeNum(num1)){
 		  effects[ePos.index()].template opEqual<OP>(effect);
-		  effected_changed_mask[P].set(p.number());
+		  effected_changed_mask[P].set(num1);
 		  posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
 		  changed_effects[P].set(posIndex);
 		  if((effects[ePos.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
-		    effected_mask[P].reset(p.number());
+		    effected_mask[P].reset(num1);
 		  }
 		}
 	      }
@@ -141,14 +142,14 @@ namespace osl
 		  }
 		  effects[pos.index()].template opEqual<OP>(effect);
 		  // effect内にemptyを含むようにしたら短くなる
-		  Piece p;
-		  if (! (p=state.getPieceAt(pos)).isEmpty()){
+		  int num1=state.getPieceAt(pos).number();
+		  if (!Piece::isEmptyNum(num1)){
 		    if(UC){
 		      mobilityTable.set(longToShort(Dir),num,pos);
-		      if(!p.isEdge()){
+		      if(!Piece::isEdgeNum(num1)){
 			changed_effects[P].set(posIndex);
- 			effected_mask[P].set(p.number());
-			effected_changed_mask[P].set(p.number());
+ 			effected_mask[P].set(num1);
+			effected_changed_mask[P].set(num1);
  		      }
  		    }
 		    break;
@@ -308,12 +309,13 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
       }
       effects[pos2.index()].template opEqual<OP>(effect);
       if(UC){
-	if (! (p=state.getPieceAt(endPosition)).isEdge()){
+	int num1=state.getPieceAt(endPosition).number();
+	if (!Piece::isEdgeNum(num1)){
 	  changed_effects[pl1].set(pos2Index);
 	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
-	    effected_mask[pl1].reset(p.number());
+	    effected_mask[pl1].reset(num1);
 	  }
-	  effected_changed_mask[pl1].set(p.number());
+	  effected_changed_mask[pl1].set(num1);
 	}
 	mobilityTable.set(longToShort(longD),num,pos);
       }
@@ -328,16 +330,18 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
 	offset81=pos2Index-posIndex;
       }
       for(;;){
-	Piece p;
-	if (! (p=state.getPieceAt(pos2)).isEmpty()){
+	int num1=state.getPieceAt(pos2).number();
+        if(!Piece::isEmptyNum(num1))
+	  {
 	  if(UC)
 	    mobilityTable.set(longToShort(longD),num,pos2);
- 	  if(!p.isEdge()){
+	    if(!Piece::isEdgeNum(num1))
+	    {
 	    effects[pos2.index()].template opEqual<OP>(effect);
 	    if(UC){
- 	      effected_mask[pl1].set(p.number());
 	      changed_effects[pl1].set(pos2Index);
-	      effected_changed_mask[pl1].set(p.number());
+ 	      effected_mask[pl1].set(num1);
+	      effected_changed_mask[pl1].set(num1);
  	    }
  	  }
 	  break;
