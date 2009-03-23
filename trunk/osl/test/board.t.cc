@@ -56,7 +56,8 @@ void BoardTest::testConversion(){
 }
 void BoardTest::testOnBoard(){
   CPPUNIT_ASSERT(Position::STAND().isOnBoard() ==false);
-  for(unsigned int i=0;i<Position::SIZE;i++){
+  for(unsigned int i=-(16*7);i<Position::SIZE+(16*7);i++)
+    {
     Position pos=Position::nth(i);
     if(1<=pos.x() && pos.x()<=9 && 1<=pos.y() && pos.y()<=9){
       CPPUNIT_ASSERT(pos.isOnBoard() == true);
@@ -69,6 +70,26 @@ void BoardTest::testOnBoard(){
   CPPUNIT_ASSERT(Position(10,5).isOnBoard() ==false);
   CPPUNIT_ASSERT(Position(4, 0).isOnBoard() ==false);
   CPPUNIT_ASSERT(Position(5,10).isOnBoard() ==false);
+  for(int x=0;x<=10;x++)
+    for(int y=0;y<=10;y++){
+      Position pos(x,y);
+      if(x==0 || x==10 || y==0 || y==10){
+	if(!pos.isEdge()){
+	  std::cerr << "position=" << pos << std::endl;
+	}
+	CPPUNIT_ASSERT(pos.isEdge());
+      }
+      else{
+	if(pos.isEdge()){
+	  std::cerr << "position=" << pos << std::endl;
+	}
+	CPPUNIT_ASSERT(!pos.isEdge());
+      }
+    }
+  CPPUNIT_ASSERT(Position(0, 4).isEdge());
+  CPPUNIT_ASSERT(Position(10,5).isEdge());
+  CPPUNIT_ASSERT(Position(4, 0).isEdge());
+  CPPUNIT_ASSERT(Position(5,10).isEdge());
 }
 
 void BoardTest::testPositionForBlack(){

@@ -27,7 +27,7 @@ namespace osl
 	  capture_action;
 	capture_action capture(state, action);
 	  
-	if (!p.isOnBoard()) return;
+	if (p.isEdge()) return;
 	assert(p.isOnBoard());
 
 	state.template forEachEffect<PlayerTraits<P>::opponent,

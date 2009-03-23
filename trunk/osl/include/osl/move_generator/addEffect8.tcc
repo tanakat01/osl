@@ -162,7 +162,8 @@ namespace osl
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(isPromote,T,o32,i);
 	  if(o.zero()) break;
 	  Position pos=target+o.blackOffset<P>();
-	  if(!pos.isOnBoard()) continue;
+	  if((T!=KNIGHT && pos.isEdge()) ||
+	     (T==KNIGHT && !pos.isOnBoard())) continue;
 	  if(isPromote &&
 	     !from.canPromote<P>() &&
 	     !pos.canPromote<P>()) continue;
@@ -294,7 +295,8 @@ namespace osl
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(true,T,o32,i);
 	  if(o.zero()) break;
 	  Position pos=target+o.blackOffset<P>();
-	  if(pos.isOnBoard() && state.getPieceAt(pos).template canMoveOn<P>() &&
+	  if(pos.isOnBoard() && 
+	     state.getPieceAt(pos).template canMoveOn<P>() &&
 	     (from.canPromote<P>() || pos.canPromote<P>()) &&
 	     state.hasEffectByPiece(attacker,pos)
 	     ){

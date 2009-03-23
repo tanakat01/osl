@@ -73,7 +73,7 @@ canEscape(const State& state, Position kingPosition,
   const Piece p = state.getPieceAt(target);
   if (p.isOnBoardByOwner<Opponent>())
     return false;		// 自分の駒がいたら移動不能
-  if (! target.isOnBoard())
+  if (target.isEdge())
     return false;
   Piece attacker;
   if (! state.template hasEffectBy<P>(target, attacker))

@@ -79,9 +79,16 @@ namespace osl
      * Positionの内部表現に依存する．
      */
     bool isOnBoard() const { 
-      unsigned int x=position-0x12;
-      x=(x&0x1ff)+(x&0x1f0);
-      return ((0x718-x)&0x610)==0x610;
+      return (0x88&(position-0x12)&
+	      ((unsigned int)((position&0x77)^0x12)+0x77))==0;
+    }
+    /**
+     * onBoardから8近傍のオフセットを足した点がedgeかどうかの判定
+     * そこそこ速くなった．
+     */
+    bool isEdge() const { 
+      assert(!isPieceStand() && 0<=x() && x()<=10 && 0<=y() && y()<=10);
+      return (0x88&(position-0x12)&((position&0x11)+0xf7))!=0;
     }
     bool isValid() const;
 

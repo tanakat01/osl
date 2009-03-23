@@ -18,7 +18,7 @@ namespace osl
       {
 	Position pos = state.getKingPosition<P>()
 	  + Board_Table.getOffset<P>(dir);
-	if (!pos.isOnBoard()) return;
+	if (pos.isEdge()) return;
 
 	Piece piece = state.getPieceOnBoard(pos);
 	if (piece != Piece::EMPTY() && piece.owner() == P)
