@@ -7,6 +7,9 @@ using namespace osl::effect;
 typedef long long v2di __attribute__ ((vector_size (16)));
 
 inline void osl::misc::FastCopier::copy(NumSimpleEffectTable *dst, const NumSimpleEffectTable *src){
+  dst->effected_mask = src->effected_mask;
+  dst->mobilityTable = src->mobilityTable;
+
 #if defined(i386) || defined(__x86_64)
   {  
     v2di e18=*((v2di*)&(*src).effects[18]);
@@ -226,6 +229,7 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
   (*dst).pieces=(*src).pieces;
 #endif
   (*dst).pawnMask=(*src).pawnMask;
+  dst->stand_count = src->stand_count;
   (*dst).turn=(*src).turn;
   copy(&((*dst).effects),&((*src).effects));
   (*dst).onBoardMask=(*src).onBoardMask;
