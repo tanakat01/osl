@@ -21,6 +21,7 @@ class PieceTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testIsPiece);
   CPPUNIT_TEST(testIsOnBoardBy);
   CPPUNIT_TEST(testPromote);
+  CPPUNIT_TEST(testCanMoveOn);
   CPPUNIT_TEST(testPieceMask);
   CPPUNIT_TEST_SUITE_END();
  public:
@@ -33,6 +34,7 @@ class PieceTest : public CppUnit::TestFixture
   void testIsPiece();
   void testIsOnBoardBy();
   void testPromote();
+  void testCanMoveOn();
   void testPieceMask();
 };
 
@@ -126,18 +128,24 @@ void PieceTest::testIsOnBoardBy(){
   for (int x=0; x<=10; ++x) {
     for (int y=0; y<=10; ++y) {
       const Piece p = state.getPieceAt(Position(x,y));
-      const bool is_onborad_by_owner[2] = {
+      const bool is_onboard_by_owner[2] = {
 	p.isPiece() && p.owner() == BLACK,
 	p.isPiece() && p.owner() == WHITE,
       };
 
-      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[0],
+      CPPUNIT_ASSERT_EQUAL(is_onboard_by_owner[0],
 			   p.isOnBoardByOwner(BLACK));
-      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[1],
+      if(is_onboard_by_owner[1] &&
+	 !p.isOnBoardByOwner(WHITE)){
+	std::cerr << p << ",p.intValue()=" << p.intValue() << std::endl;
+	Piece p1=Piece::EDGE();
+	std::cerr << p1 << ",p1.intValue()=" << p1.intValue() << std::endl;
+      }
+      CPPUNIT_ASSERT_EQUAL(is_onboard_by_owner[1],
 			   p.isOnBoardByOwner(WHITE));
-      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[0],
+      CPPUNIT_ASSERT_EQUAL(is_onboard_by_owner[0],
 			   p.isOnBoardByOwner<BLACK>());
-      CPPUNIT_ASSERT_EQUAL(is_onborad_by_owner[1],
+      CPPUNIT_ASSERT_EQUAL(is_onboard_by_owner[1],
 			   p.isOnBoardByOwner<WHITE>());
     }
   }
@@ -157,6 +165,37 @@ void PieceTest::testPromote(){
   Piece p7=p2.checkUnpromote(1);
   CPPUNIT_ASSERT(p1==p7);
 }
+
+void PieceTest::testCanMoveOn(){
+  for(int pi=0;pi<2;pi++){
+    for(int ptype=PTYPE_PIECE_MIN;ptype<=PTYPE_MAX;ptype++)
+      for(int x=1;x<=9;x++)
+	for(int y=1;y<=9;y++)
+	  for(int num=0;num<40;num++){
+	    Player pl=indexToPlayer(pi);
+	    Piece p(pl,(Ptype)ptype,num,Position(x,y));
+	    if(pl==BLACK){
+	      CPPUNIT_ASSERT(!p.canMoveOn<BLACK>());
+	      CPPUNIT_ASSERT(p.canMoveOn<WHITE>());
+	    }
+	    else{
+	      CPPUNIT_ASSERT(!p.canMoveOn<WHITE>());
+	      CPPUNIT_ASSERT(p.canMoveOn<BLACK>() ||
+			     (std::cerr << "p=" << p << std::endl,0)
+			     );
+	    }
+	  }
+  }
+  {
+    CPPUNIT_ASSERT(Piece::EMPTY().canMoveOn<BLACK>());
+    CPPUNIT_ASSERT(Piece::EMPTY().canMoveOn<WHITE>());
+  }
+  {
+    CPPUNIT_ASSERT(!Piece::EDGE().canMoveOn<BLACK>());
+    CPPUNIT_ASSERT(!Piece::EDGE().canMoveOn<WHITE>());
+  }
+}
+
 void PieceTest::testPieceMask(){
   PieceMask pm;
   // std::cerr << pm << std::endl;

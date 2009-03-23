@@ -10,6 +10,8 @@ namespace osl
 {
   class Piece;
   inline bool operator==(Piece l, Piece r);
+  const int EMPTY_NUM=0xff;
+  const int EDGE_NUM=0x40;
   /**
    * 駒.
    * 駒はptypeo(-15 - 15), 番号(0-39), ポジション(0-0xff)からなる 
@@ -26,8 +28,8 @@ namespace osl
     static const int SIZE=40;
     static const Piece makeDirect(int value) { return Piece(value); }
     int intValue() const { return piece; }
-    static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,0,Position::STAND()); }
-    static const Piece EDGE() { return Piece(WHITE,PTYPE_EDGE,0,Position::STAND()); }
+    static const Piece EMPTY()  { return Piece(BLACK,PTYPE_EMPTY,EMPTY_NUM,Position::STAND()); }
+    static const Piece EDGE() { return Piece(WHITE,PTYPE_EDGE,EDGE_NUM,Position::STAND()); }
     
     Piece(Player owner, Ptype ptype, int num, Position position)
       : piece((static_cast<int>(owner)<<20)
@@ -51,7 +53,7 @@ namespace osl
     }
 
     int number() const {
-      return (piece>>8)&0xff;
+      return ((piece&0xff00)>>8);
     }
 
     const Position position() const {
@@ -64,7 +66,7 @@ namespace osl
     }
 
     void setPosition(Position position) {
-      piece = (piece&0xfffffe00)+position.uintValue();
+      piece = (piece&0xffffff00)+position.uintValue();
     }
   private:
     bool isOnBoardByOwner(Int2Type<BLACK>) const {
@@ -87,15 +89,10 @@ namespace osl
      */
     bool isOnBoardByOwner(Player owner) const
     {
-#if 1
       if (owner == BLACK)
 	return isOnBoardByOwner<BLACK>();
       else
 	return isOnBoardByOwner<WHITE>();
-#else
-      int v=static_cast<int>(0x7ff80000&owner);
-      return static_cast<int>((static_cast<unsigned int>(piece)&0xfff000ff)-v)>v;
-#endif
     }
 
     /* 成る.  PROMOTE不可なpieceに適用不可 */
@@ -158,11 +155,24 @@ namespace osl
     }
 
     bool isEmpty() const { return *this == EMPTY(); }
+    static bool isEmptyNum(int num) {
+      return (num&0x80)!=0;
+    }
+    bool isEmptyNum() const {
+      return isEmptyNum(number());
+    }
     bool isEdge() const { return *this == EDGE(); }
-    /** !isEmpty() && !isEdge() */
+    static bool isEdgeNum(int num){
+       return (num&0x40)!=0;
+    }
+    bool isEdgeNum() const { 
+      return isEdgeNum(number());
+    }
+    static bool isPieceNum(int num){
+      return (num&0xc0)==0;
+    }
     bool isPiece() const {
-      // return (piece&0x000f0000)>=0x00020000;
-      return !isEmpty() && !isEdge();
+      return isPieceNum(number());
     }
     /**
      * pieceであることが分かっている時に，更にBlackかどうかをチェックする．
@@ -179,22 +189,22 @@ namespace osl
 
   private:
     /**
-     * PIECE_EMPTY 0x00000000
+     * PIECE_EMPTY 0x0000ff00
      * BLACK_PIECE 0x000Xxxxx X>=2
-     * PIECE_EDGE  0xfff00000
+     * PIECE_EDGE  0xfff14000
      * WHITE_PIECE 0xfffXxxxx X>=2
      * PlayerがBLACKの時は，
-     * PIECE_EMPTY 0x00000000
+     * PIECE_EMPTY 0x0000ff00
      * WHITE_PIECE 0xfffXxxxx X>=2
      * だけTRUEになるようにする
      */
     bool canMoveOn(Int2Type<BLACK>) const {
-      return (static_cast<unsigned int>(EDGE().piece)
-	      < (static_cast<unsigned int>(piece)-1));
+      return ((static_cast<unsigned int>(EDGE().piece)-static_cast<unsigned int>(EMPTY().piece))
+	      < (static_cast<unsigned int>(piece)-(1+static_cast<unsigned int>(EMPTY().piece))));
     }
     /**
      * PlayerがWHITEの時は，
-     * PIECE_EMPTY 0x00000000
+     * PIECE_EMPTY 0x0000ff00
      * BLACK_PIECE 0x000Xxxxx X>=2
      * だけTRUEになるようにする
      */
