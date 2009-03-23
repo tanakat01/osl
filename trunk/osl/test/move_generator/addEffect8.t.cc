@@ -29,6 +29,7 @@ class AddEffect8Test : public CppUnit::TestFixture
   CPPUNIT_TEST(testDropMember);
   CPPUNIT_TEST(testShort);
   CPPUNIT_TEST(testMoveMember);
+  CPPUNIT_TEST(testBug_r3527);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testIsAddEffect8();
@@ -39,6 +40,7 @@ public:
   void testLong();
   void testAdditional();
   void testMoveMember();
+  void testBug_r3527();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(AddEffect8Test);
@@ -982,3 +984,29 @@ void AddEffect8Test::testMoveMember(){
     testMoveFile(OslConfig::testCsaFile(fileName));
   }
 }
+
+void AddEffect8Test::testBug_r3527()
+{
+  NumEffectState state(CsaString(
+			 "P1 *  *  * +RY *  *  * -KE-KY\n"
+			 "P2 *  *  *  *  * +GI *  *  * \n"
+			 "P3-FU *  * +TO * -FU * -FU-OU\n"
+			 "P4 *  *  *  * -FU-KI-FU * -FU\n"
+			 "P5 * -FU *  *  *  *  *  *  * \n"
+			 "P6 *  *  *  * +FU+FU * +FU+FU\n"
+			 "P7+FU+FU * +KI *  * +FU * +KE\n"
+			 "P8+KY *  * +FU+GI+KA *  * +OU\n"
+			 "P9 * +KE-RY *  *  *  *  * -KA\n"
+			 "P+00KI00KI00GI00KE00KY00KY\n"
+			 "P-00GI00FU00FU\n"
+			 "-\n").getInitialState());
+  MoveVector moves;
+  Store store(moves);
+  move_generator::AddEffect8<WHITE>::generate(state, store); // assersion failure here with r3527
+  CPPUNIT_ASSERT(! moves.empty());
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
