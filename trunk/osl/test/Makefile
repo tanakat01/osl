@@ -35,7 +35,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	container/boardMask.t.o container/tripleInt.t.o \
 	misc/fixedCapacityVector.t.o misc/carray.t.o misc/carray2d.t.o \
 	misc/mask.t.o misc/nonBlockDelete.t.o misc/reorder.t.o \
-	misc/math.t.o misc/base64.t.o \
+	misc/math.t.o misc/base64.t.o misc/fastCopier.t.o \
 	stl/vector.t.o \
 	apply_move/doUndoMoveLock.t.o \
 	eval/pieceEval.t.o eval/progressEval.t.o eval/see.t.o \
