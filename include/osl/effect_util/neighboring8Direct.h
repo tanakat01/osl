@@ -41,7 +41,7 @@ namespace osl
 	    return false;
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
 	  const Position nearest = from+e.nearest;
-	  if (! nearest.isOnBoard())
+	  if (nearest.isEdge())
 	  {
 	    return false;
 	  }
@@ -59,7 +59,7 @@ namespace osl
 	    return Position::STAND();
 	  assert(Ptype_Table.hasLongMove(getPtype(ptypeo)));
 	  const Position nearest = from+e.nearest;
-	  if (nearest.isOnBoard() && state.isEmptyBetween(from, nearest, false))
+	  if (!nearest.isEdge() && state.isEmptyBetween(from, nearest, false))
 	    return nearest;
 	  return Position::STAND();
 	}
