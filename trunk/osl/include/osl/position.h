@@ -79,8 +79,8 @@ namespace osl
      * Positionの内部表現に依存する．
      */
     bool isOnBoard() const { 
-      return (0x88&(position-0x12)&
-	      ((unsigned int)((position&0x77)^0x12)+0x77))==0;
+      return (0xffffff88&(position-0x12)&
+	      ((unsigned int)((position&0x77)^0x12)+0xffffff77))==0;
     }
     /**
      * onBoardから8近傍のオフセットを足した点がedgeかどうかの判定

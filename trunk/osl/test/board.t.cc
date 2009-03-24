@@ -56,10 +56,10 @@ void BoardTest::testConversion(){
 }
 void BoardTest::testOnBoard(){
   CPPUNIT_ASSERT(Position::STAND().isOnBoard() ==false);
-  for(unsigned int i=-(16*7);i<Position::SIZE+(16*7);i++)
+  for(int i=-(16*16);i<Position::SIZE+(16*16);i++)
     {
-    Position pos=Position::nth(i);
-    if(1<=pos.x() && pos.x()<=9 && 1<=pos.y() && pos.y()<=9){
+    Position pos=Position::nth((unsigned int)i);
+    if(i>=0 && i<256 && 1<=pos.x() && pos.x()<=9 && 1<=pos.y() && pos.y()<=9){
       CPPUNIT_ASSERT(pos.isOnBoard() == true);
     }
     else{
