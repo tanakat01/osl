@@ -223,6 +223,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlocked3>(is);
   read_count += setUpOne<KingXBlocked3Y>(is);
   read_count += setUpOne<PtypeCountXY>(is);
+  read_count += setUpOne<PtypeCountXYAttack>(is);
 
   initialized_flag = is;
   if (!initialized_flag)

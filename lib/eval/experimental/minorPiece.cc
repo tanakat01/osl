@@ -1897,6 +1897,8 @@ osl::misc::CArray<TripleInt, 160>
 osl::eval::experimental::PtypeCount::table;
 osl::misc::CArray<TripleInt, 2240>
 osl::eval::experimental::PtypeCount::xy_table;
+osl::misc::CArray<TripleInt, 2240>
+osl::eval::experimental::PtypeCount::xy_attack_table;
 
 void osl::eval::experimental::PtypeCount::setUp(const Weights &weights)
 {
@@ -1915,6 +1917,16 @@ void osl::eval::experimental::PtypeCountXY::setUp(const Weights &weights)
     PtypeCount::xy_table[i][0] = weights.value(i);
     PtypeCount::xy_table[i][1] = weights.value(i + ONE_DIM);
     PtypeCount::xy_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+void osl::eval::experimental::PtypeCountXYAttack::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    PtypeCount::xy_attack_table[i][0] = weights.value(i);
+    PtypeCount::xy_attack_table[i][1] = weights.value(i + ONE_DIM);
+    PtypeCount::xy_attack_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
   }
 }
 
@@ -1943,15 +1955,23 @@ void osl::eval::experimental::PtypeCount::eval(
 	const int index = indexCount(ptype, ptype_count[i][j]);
 	const int index_x = indexCountX(ptype, ptype_count[i][j], kings_x[i]);
 	const int index_y = indexCountY(ptype, ptype_count[i][j], kings_y[i]);
+	const int index_x_attack =
+	  indexCountX(ptype, ptype_count[i][j], kings_x[(i + 1) & 1]);
+	const int index_y_attack =
+	  indexCountY(ptype, ptype_count[i][j], kings_y[(i + 1) & 1]);
 	if (i == playerToIndex(BLACK))
 	{
 	  out += table[index];
 	  out += xy_table[index_x] + xy_table[index_y];
+	  out += xy_attack_table[index_x_attack] +
+	    xy_attack_table[index_y_attack];
 	}
 	else
 	{
 	  out -= table[index];
 	  out -= (xy_table[index_x] + xy_table[index_y]);
+	  out -= (xy_attack_table[index_x_attack] +
+		  xy_attack_table[index_y_attack]);
 	}
       }
       if (ptype_board_count[i][j] != 0)
@@ -1962,15 +1982,23 @@ void osl::eval::experimental::PtypeCount::eval(
 	  indexBoardCountX(ptype, ptype_board_count[i][j], kings_x[i]);
 	const int index_y =
 	  indexBoardCountY(ptype, ptype_board_count[i][j], kings_y[i]);
+	const int index_x_attack =
+	  indexBoardCountX(ptype, ptype_board_count[i][j], kings_x[(i + 1) & 1]);
+	const int index_y_attack =
+	  indexBoardCountY(ptype, ptype_board_count[i][j], kings_y[(i + 1) & 1]);
 	if (i == playerToIndex(BLACK))
 	{
 	  out += table[index];
 	  out += xy_table[index_x] + xy_table[index_y];
+	  out += xy_attack_table[index_x_attack] +
+	    xy_attack_table[index_y_attack];
 	}
 	else
 	{
 	  out -= table[index];
 	  out -= (xy_table[index_x] + xy_table[index_y]);
+	  out -= (xy_attack_table[index_x_attack] +
+		  xy_attack_table[index_y_attack]);
 	}
       }
     }
@@ -2020,6 +2048,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(last_move.ptype(),
 				       count, kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(last_move.ptype(),
+					 count, kings_x[alt(last_move.player())]),
+			indexBoardCountY(last_move.ptype(),
+					 count, kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {
@@ -2029,6 +2062,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(last_move.ptype(),
 				      count, kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(last_move.ptype(),
+					count, kings_x[alt(last_move.player())]),
+		       indexBoardCountY(last_move.ptype(),
+					count, kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (last_move.player() == BLACK)
@@ -2039,6 +2077,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		   indexBoardCountY(last_move.ptype(),
 				    count + 1, kings_y[last_move.player()]),
 		   last_value_and_out);
+      adjust_xy_a<1>(indexBoardCountX(last_move.ptype(),
+				      count + 1, kings_x[alt(last_move.player())]),
+		     indexBoardCountY(last_move.ptype(),
+				      count + 1, kings_y[alt(last_move.player())]),
+		     last_value_and_out);
     }
     else
     {
@@ -2048,6 +2091,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		    indexBoardCountY(last_move.ptype(),
 				     count + 1, kings_y[last_move.player()]),
 		    last_value_and_out);
+      adjust_xy_a<-1>(indexBoardCountX(last_move.ptype(),
+				       count + 1, kings_x[alt(last_move.player())]),
+		      indexBoardCountY(last_move.ptype(),
+				       count + 1, kings_y[alt(last_move.player())]),
+		      last_value_and_out);
     }
     ++ptype_board_count[last_move.player()][last_move.ptype()];
   }
@@ -2068,6 +2116,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexCountY(captured, count,
 				 kings_y[alt(last_move.player())]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(captured, count,
+				   kings_x[last_move.player()]),
+		       indexCountY(captured, count,
+				   kings_y[last_move.player()]),
+		       last_value_and_out);
       }
       else
       {
@@ -2077,6 +2130,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(captured, count,
 				  kings_y[alt(last_move.player())]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(captured, count,
+				    kings_x[last_move.player()]),
+			indexCountY(captured, count,
+				    kings_y[last_move.player()]),
+			last_value_and_out);
       }
     }
     if (board_count > 0)
@@ -2089,6 +2147,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(captured, board_count,
 				      kings_y[alt(last_move.player())]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(captured, board_count,
+					kings_x[last_move.player()]),
+		       indexBoardCountY(captured, board_count,
+					kings_y[last_move.player()]),
+		       last_value_and_out);
       }
       else
       {
@@ -2098,6 +2161,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(captured, board_count,
 				       kings_y[alt(last_move.player())]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(captured, board_count,
+					 kings_x[last_move.player()]),
+			indexBoardCountY(captured, board_count,
+					 kings_y[last_move.player()]),
+			last_value_and_out);
       }
     }
     if (count > 1)
@@ -2110,6 +2178,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(captured, count - 1,
 				  kings_y[alt(last_move.player())]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(captured, count - 1,
+				    kings_x[last_move.player()]),
+			indexCountY(captured, count - 1,
+				    kings_y[last_move.player()]),
+			last_value_and_out);
       }
       else
       {
@@ -2119,6 +2192,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexCountY(captured, count - 1,
 				 kings_y[alt(last_move.player())]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(captured, count - 1,
+				   kings_x[last_move.player()]),
+		       indexCountY(captured, count - 1,
+				   kings_y[last_move.player()]),
+		       last_value_and_out);
       }
     }
     if (board_count > 1)
@@ -2131,6 +2209,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(captured, board_count - 1,
 				       kings_y[alt(last_move.player())]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(captured, board_count - 1,
+					 kings_x[last_move.player()]),
+			indexBoardCountY(captured, board_count - 1,
+					 kings_y[last_move.player()]),
+			last_value_and_out);
       }
       else
       {
@@ -2140,6 +2223,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(captured, board_count - 1,
 				      kings_y[alt(last_move.player())]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(captured, board_count - 1,
+					kings_x[last_move.player()]),
+		       indexBoardCountY(captured, board_count - 1,
+					kings_y[last_move.player()]),
+		       last_value_and_out);
       }
     }
     const Ptype base_captured = unpromote(captured);
@@ -2154,15 +2242,25 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(base_captured, c_count,
 				  kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(base_captured, c_count,
+				    kings_x[alt(last_move.player())]),
+			indexCountY(base_captured, c_count,
+				    kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {
 	adjust<1>(indexCount(base_captured, c_count), last_value_and_out);
 	adjust_xy<1>(indexCountX(base_captured, c_count,
-				  kings_x[last_move.player()]),
-		      indexCountY(base_captured, c_count,
-				  kings_y[last_move.player()]),
-		      last_value_and_out);
+				 kings_x[last_move.player()]),
+		     indexCountY(base_captured, c_count,
+				 kings_y[last_move.player()]),
+		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(base_captured, c_count,
+				   kings_x[alt(last_move.player())]),
+		       indexCountY(base_captured, c_count,
+				   kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (last_move.player() == BLACK)
@@ -2173,6 +2271,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		   indexCountY(base_captured, c_count + 1,
 			       kings_y[last_move.player()]),
 		   last_value_and_out);
+      adjust_xy_a<1>(indexCountX(base_captured, c_count + 1,
+				 kings_x[alt(last_move.player())]),
+		     indexCountY(base_captured, c_count + 1,
+				 kings_y[alt(last_move.player())]),
+		     last_value_and_out);
     }
     else
     {
@@ -2182,6 +2285,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		    indexCountY(base_captured, c_count + 1,
 				kings_y[last_move.player()]),
 		    last_value_and_out);
+      adjust_xy_a<-1>(indexCountX(base_captured, c_count + 1,
+				  kings_x[alt(last_move.player())]),
+		      indexCountY(base_captured, c_count + 1,
+				  kings_y[alt(last_move.player())]),
+		      last_value_and_out);
     }
     ++ptype_count[last_move.player()][base_captured];
   }
@@ -2207,6 +2315,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(old_ptype, base_count,
 				  kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(old_ptype, base_count,
+				    kings_x[alt(last_move.player())]),
+			indexCountY(old_ptype, base_count,
+				    kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {	
@@ -2216,6 +2329,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexCountY(old_ptype, base_count,
 				 kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(old_ptype, base_count,
+				   kings_x[alt(last_move.player())]),
+		       indexCountY(old_ptype, base_count,
+				   kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (base_count > 1)
@@ -2228,6 +2346,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexCountY(old_ptype, base_count - 1,
 				 kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(old_ptype, base_count - 1,
+				   kings_x[alt(last_move.player())]),
+		       indexCountY(old_ptype, base_count - 1,
+				   kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
       else
       {
@@ -2237,6 +2360,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(old_ptype, base_count - 1,
 				  kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(old_ptype, base_count - 1,
+				    kings_x[alt(last_move.player())]),
+			indexCountY(old_ptype, base_count - 1,
+				    kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
     }
     if (base_board_count > 0)
@@ -2249,6 +2377,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(old_ptype, base_board_count,
 				       kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(old_ptype, base_board_count,
+					 kings_x[alt(last_move.player())]),
+			indexBoardCountY(old_ptype, base_board_count,
+					 kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {
@@ -2258,6 +2391,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(old_ptype, base_board_count,
 				      kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(old_ptype, base_board_count,
+					kings_x[alt(last_move.player())]),
+		       indexBoardCountY(old_ptype, base_board_count,
+					kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (base_board_count > 1)
@@ -2270,6 +2408,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(old_ptype, base_board_count - 1,
 				      kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(old_ptype, base_board_count - 1,
+					kings_x[alt(last_move.player())]),
+		       indexBoardCountY(old_ptype, base_board_count - 1,
+					kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
       else
       {
@@ -2279,6 +2422,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(old_ptype, base_board_count - 1,
 				       kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(old_ptype, base_board_count - 1,
+					 kings_x[alt(last_move.player())]),
+			indexBoardCountY(old_ptype, base_board_count - 1,
+					 kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
     }
     if (count > 0)
@@ -2291,6 +2439,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexCountY(new_ptype, count,
 				  kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexCountX(new_ptype, count,
+				    kings_x[alt(last_move.player())]),
+			indexCountY(new_ptype, count,
+				    kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {
@@ -2300,6 +2453,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexCountY(new_ptype, count,
 				 kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexCountX(new_ptype, count,
+				   kings_x[alt(last_move.player())]),
+		       indexCountY(new_ptype, count,
+				   kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (last_move.player() == BLACK)
@@ -2310,6 +2468,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		   indexCountY(new_ptype, count + 1,
 			       kings_y[last_move.player()]),
 		   last_value_and_out);
+      adjust_xy_a<1>(indexCountX(new_ptype, count + 1,
+				 kings_x[alt(last_move.player())]),
+		     indexCountY(new_ptype, count + 1,
+				 kings_y[alt(last_move.player())]),
+		     last_value_and_out);
     }
     else
     {
@@ -2319,6 +2482,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		    indexCountY(new_ptype, count + 1,
 				kings_y[last_move.player()]),
 		    last_value_and_out);
+      adjust_xy_a<-1>(indexCountX(new_ptype, count + 1,
+				  kings_x[alt(last_move.player())]),
+		      indexCountY(new_ptype, count + 1,
+				  kings_y[alt(last_move.player())]),
+		      last_value_and_out);
     }
     if (board_count > 0)
     {
@@ -2330,6 +2498,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		      indexBoardCountY(new_ptype, board_count,
 				       kings_y[last_move.player()]),
 		      last_value_and_out);
+	adjust_xy_a<-1>(indexBoardCountX(new_ptype, board_count,
+					 kings_x[alt(last_move.player())]),
+			indexBoardCountY(new_ptype, board_count,
+					 kings_y[alt(last_move.player())]),
+			last_value_and_out);
       }
       else
       {
@@ -2339,6 +2512,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		     indexBoardCountY(new_ptype, board_count,
 				      kings_y[last_move.player()]),
 		     last_value_and_out);
+	adjust_xy_a<1>(indexBoardCountX(new_ptype, board_count,
+					kings_x[alt(last_move.player())]),
+		       indexBoardCountY(new_ptype, board_count,
+					kings_y[alt(last_move.player())]),
+		       last_value_and_out);
       }
     }
     if (last_move.player() == BLACK)
@@ -2349,6 +2527,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		   indexBoardCountY(new_ptype, board_count + 1,
 				    kings_y[last_move.player()]),
 		   last_value_and_out);
+      adjust_xy_a<1>(indexBoardCountX(new_ptype, board_count + 1,
+				      kings_x[alt(last_move.player())]),
+		     indexBoardCountY(new_ptype, board_count + 1,
+				      kings_y[alt(last_move.player())]),
+		     last_value_and_out);
     }
     else
     {
@@ -2358,6 +2541,11 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 		    indexBoardCountY(new_ptype, board_count + 1,
 				     kings_y[last_move.player()]),
 		    last_value_and_out);
+      adjust_xy_a<-1>(indexBoardCountX(new_ptype, board_count + 1,
+				       kings_x[alt(last_move.player())]),
+		      indexBoardCountY(new_ptype, board_count + 1,
+				       kings_y[alt(last_move.player())]),
+		      last_value_and_out);
     }
   }
 }
