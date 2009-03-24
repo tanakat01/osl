@@ -10,7 +10,7 @@ namespace osl
   /** osl の実行環境に関する指定 */
   struct OslConfig
   {
-    static const int MaxThreads=8;
+    static const int MaxThreads=16;
     /** compile時に指定されたディレクトリを返す. 実行時の指定は環境変数で */
     static const std::string& home();
     static const char * home_c_str();

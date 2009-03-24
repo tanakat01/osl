@@ -1,5 +1,7 @@
 #include "osl/misc/ncores.h"
+#include "osl/oslConfig.h"
 #include <cassert>
+#include <iostream>
 
 #if defined(__linux)
 #   include <unistd.h>
@@ -43,7 +45,9 @@ ncores() {
 #endif
 
   assert(cpuCount > 0);
-  return cpuCount;
+  if (cpuCount > OslConfig::MaxThreads)
+    std::cerr << "cpuCount " << cpuCount << " > " << "MaxThreads " << OslConfig::MaxThreads << "\n";
+  return std::min(cpuCount, OslConfig::MaxThreads);
 }
 
 /*

@@ -4,6 +4,7 @@
 #include "osl/misc/ncores.h"
 #include <map>
 #include <boost/filesystem/operations.hpp>
+#include <boost/static_assert.hpp>
 #include <iostream>
 #include <cstdlib>
 
@@ -11,6 +12,7 @@ static bool verbose = false;
 #ifndef OSL_NCPUS
 static const int default_ncpus = osl::misc::ncores();
 #else
+BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
 static const int default_ncpus = OSL_NCPUS;
 #endif
 static int num_cpu = default_ncpus;
@@ -18,6 +20,10 @@ static bool usi_mode = false;
 
 void osl::OslConfig::setNumCPUs(int ncpu)
 {
+  if (ncpu > MaxThreads) {
+    std::cerr << "ncpu " << ncpu << " > " << "MaxThreads " << MaxThreads << "\n";
+    ncpu = MaxThreads;
+  }
   num_cpu = ncpu;
 }
 
