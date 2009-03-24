@@ -49,6 +49,7 @@ namespace osl
 	double next_iteration_coefficient;
 	/** 千日手に対するボーナス/ペナルティの歩の相対値. -2なら1歩損しても避ける */
 	int draw_coef;
+	bool save_pv;
 	Config();
 	friend bool operator==(const Config& l, const Config& r);
       };
@@ -79,6 +80,7 @@ namespace osl
       void setVerbose(int verbose=1);
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);
+      void enableSavePV(bool enable=true) { config.save_pv = enable; }
 
       /** 所有権移転 */
       void resetRecorder(search::CountRecorder *new_recorder);
