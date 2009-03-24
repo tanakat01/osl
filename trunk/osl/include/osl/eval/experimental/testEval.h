@@ -63,7 +63,6 @@ namespace osl
 	enum { INVALID=EvalTraits<BLACK>::MAX_VALUE+1 };
 	static bool initialized_flag;
 	static Weights piece_pair_weights;
-	static int progress_weight;
 	mutable int cache;
 #ifdef USE_TEST_PROGRESS
 	osl::progress::experimental::TestProgress progress;
