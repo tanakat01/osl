@@ -17,7 +17,6 @@
 bool osl::eval::experimental::TestEval::initialized_flag = false;
 osl::eval::experimental::Weights
 osl::eval::experimental::TestEval::piece_pair_weights;
-int osl::eval::experimental::TestEval::progress_weight;
 
 namespace
 {
