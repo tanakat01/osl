@@ -29,7 +29,8 @@ Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
-    verbose(0), next_iteration_coefficient(4), draw_coef(-1)
+    verbose(0), next_iteration_coefficient(4), draw_coef(-1),
+    save_pv(true)
 {
 }
 
@@ -152,7 +153,8 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   table_ptr->setVerbose(config.verbose);
 
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
-  HistoryToTable::setPV(*pv_history, gs, *table_ptr);
+  if (config.save_pv)
+    HistoryToTable::setPV(*pv_history, gs, *table_ptr);
   HistoryToTable::adjustRejections(gs, *rejections_ptr);
   try 
   {

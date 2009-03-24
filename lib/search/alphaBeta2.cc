@@ -1161,6 +1161,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   const int last_root_value = this->last_root_value.size() ? this->last_root_value.back() : 0;
   const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
+  this->last_root_value_update = result;
 
   if (new_stable && m != this->last_root_move
       && (See::see(state(), m) < -eval::Ptype_Eval_Table.value(KNIGHT)*2
@@ -1612,13 +1613,8 @@ finish:
   if (additional_info && ! this->last_root_value.empty()) {
     additional_info->move = last_best_move;
     additional_info->moves.clear();
-    int value = this->last_root_value.back();
-    const SimpleHashRecord *record
-      = this->table->find(this->currentHash());
-    if (record && record->hasLowerBound(0))
-      value = record->lowerBound();
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
-    additional_info->value = static_cast<int>(value * scale);
+    additional_info->value = static_cast<int>(this->last_root_value_update * scale);
     for (size_t i=1; i<this->last_pv.size(); ++i) {
       additional_info->moves.push_back(this->last_pv[i]);
     }

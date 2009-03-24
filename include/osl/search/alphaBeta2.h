@@ -77,12 +77,13 @@ namespace osl
       CArray<killer_t, MaxDepth> killers;
       const MoveVector *root_ignore_moves; // acquaintance
       vector<int> last_root_value;
+      int last_root_value_update;
       Move last_root_move;
       SearchState2::PVVector last_pv;
       HashRejections hash_rejections;
       
       explicit AlphaBeta2Common(const NumEffectState& s) 
-	: eval(s), root_ignore_moves(0)
+	: eval(s), root_ignore_moves(0), last_root_value_update(0)
       {
       }
     };
