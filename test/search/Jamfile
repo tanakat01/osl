@@ -1,29 +1,7 @@
 build-project analyzer ;
 
-run-tests alphaBeta2.t.cc 
+run-tests [ glob *.t.cc : *mtdf* *Mtdf* ]
         : $(TOP)/test/testOne.cc
           problems.cc
         ;        
-
-run-tests bigramKillerMove.t.cc
-          breakThreatmate.t.cc
-          dominanceCheck.t.cc
-          dualThreatmateState.t.cc
-          fixedEval.t.cc
-          historyTable.t.cc
-          lRUMoves.t.cc
-          moveGenerator.t.cc
-          quiescenceGenerator.t.cc
-          quiescenceRecord.t.cc
-          quiescenceSearch.t.cc
-          sacrificeCheck.t.cc
-          searchMoveVector.t.cc
-          searchRecorder.t.cc
-          shouldPromoteCut.t.cc
-          simpleHashRecord.t.cc
-          simpleHashTable.t.cc
-          threatmateState.t.cc
-        : $(TOP)/test/testOne.cc
-        ;        
-
 
