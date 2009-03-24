@@ -11,7 +11,9 @@
 #include <cassert>
 #include <unistd.h>
 
+#ifndef MINIMAL
 const char *checkmateFileName = "currentCheck.csa";
+#endif
 
 /** 以下を define しないと 詰将棋の結果を全て記録する */
 #define SELECT_CHECKMATE_LOG
