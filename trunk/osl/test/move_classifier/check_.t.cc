@@ -5,8 +5,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
-#include "osl/state/numEffectState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/state/historyState.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
@@ -69,9 +68,10 @@ void CheckTest::testIsCheck(){
 }
 
 template<typename State> 
-static bool isCheckDoUndo(State& state,Move move)
+static bool isCheckDoUndo(const State& state_org,Move move)
 {
-  DoUndoMoveLock lock(state, move);
+  State state = state_org;
+  ApplyMoveOfTurn::doMove(state, move);
   return state.hasEffectBy(move.player(),state.getKingPosition(alt(move.player())));
 }
 

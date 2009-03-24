@@ -9,7 +9,7 @@ int main(int argc, char **argv)
 {
     std::string filename(argv[1]);
     NumEffectState state=CsaFile(filename).getInitialState();
-    HashKey key = HashKey::calcHash(state);
+    HashKey key(state);
     key.dumpContents(std::cerr);
     std::cerr << std::endl;
 }

@@ -6,7 +6,6 @@
 #include "osl/effect_action/checkMultiple.h"
 #include "osl/effect_action/getPiece.h"
 #include "osl/checkmate/king8Info.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/pieceTable.h"
 #include "osl/record/csa.h"
 #include <iostream>

@@ -18,7 +18,6 @@
 #include "osl/misc/carray.h"
 #include "osl/effect_action/pieceFilter.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
-#include "osl/apply_move/doUndoMoveLockForward.h"
 #include "osl/misc/fastCopier.h"
 #include "osl/ptypeTable.h"
 
@@ -65,9 +64,6 @@ namespace osl
       friend class osl::apply_move::ApplyDoUndoCaptureMove<WHITE,SimpleState>;
       friend class osl::apply_move::ApplyDoUndoDropMove<BLACK,SimpleState>;
       friend class osl::apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>;
-      friend class osl::apply_move::DoUndoMoveLockSimple<SimpleState>;
-      friend class osl::apply_move::DoUndoMoveLockCapture<SimpleState>;
-      friend class osl::apply_move::DoUndoMoveLockDrop<SimpleState>;
       friend class osl::misc::FastCopier;
     public:
       // 生成に関するもの
@@ -515,10 +511,6 @@ namespace osl
 
       epilogue(s, from, to, target, capturePtype, oldPiece, num0, num1, num1Index, num1Mask);
     }
-
-    template<> class DoUndoMoveLockSimple<state::SimpleState>;
-    template<> class DoUndoMoveLockDrop<state::SimpleState>;
-    template<> class DoUndoMoveLockCapture<state::SimpleState>;
   } // namespace apply_move
 } // namespace osl
 

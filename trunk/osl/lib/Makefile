@@ -99,6 +99,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/experimental/king8.o eval/experimental/minorPiece.o \
 	eval/experimental/majorPiece.o eval/experimental/progress.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
+	state/historyState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
 	progress/experimental/testProgress.o \

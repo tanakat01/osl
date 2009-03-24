@@ -528,7 +528,7 @@ bool osl::checkmate::OracleProver<Table>::
 proofWin(state_t& state, const PathEncoding& path,
 	 const CheckHashRecord *record, Move& best_move)
 {
-  const HashKey key = HashKey::calcHash(state);
+  const HashKey key(state);
   if (state.getTurn() == BLACK)
   {
     ProofOracleAttack<BLACK> oracle(record);
@@ -546,7 +546,7 @@ bool osl::checkmate::OracleProver<Table>::
 proofLose(state_t& state, const PathEncoding& path,
 	  const CheckHashRecord *record, Move last_move)
 {
-  const HashKey key = HashKey::calcHash(state);
+  const HashKey key(state);
   if (state.getTurn() == BLACK)
   {
     ProofOracleDefense<WHITE> oracle(record);

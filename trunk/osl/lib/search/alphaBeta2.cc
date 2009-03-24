@@ -52,7 +52,7 @@ osl::CArray<int, osl::search::SearchState2Core::MaxDepth> osl::search::AlphaBeta
 
 template <class EvalT>
 osl::search::AlphaBeta2Tree<EvalT>::
-AlphaBeta2Tree(const HashEffectState& s, checkmate_t& c, 
+AlphaBeta2Tree(const NumEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
     SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0)
@@ -1385,7 +1385,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
 template <class EvalT>
 osl::search::AlphaBeta2<EvalT>::
-AlphaBeta2(const HashEffectState& s, checkmate_t& c, 
+AlphaBeta2(const NumEffectState& s, checkmate_t& c, 
 	   SimpleHashTable *t, CountRecorder& r)
   : AlphaBeta2Tree<EvalT>(s, c, t, r)
 {

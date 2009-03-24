@@ -1,6 +1,6 @@
 // piecePairRawEval.t.cc
 #include "osl/eval/ppair/piecePairRawEval.h"
-#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/state/historyState.h"
 #include "../consistencyTest.h"
 
 #include <cppunit/TestCase.h>
@@ -38,7 +38,7 @@ void PiecePairRawEvalTest::testLoad()
 
 void PiecePairRawEvalTest::testEval()
 {
-  NumEffectState state((SimpleState(HIRATE)));
+  HistoryState state;
   const int start_value = PiecePairRawEval(state).value();
   int value1, value12, value2;
   const Move m1 = Move(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);

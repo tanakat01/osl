@@ -1,8 +1,7 @@
 /* doUndoMoveLock.t.cc
  */
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/state/numEffectState.h"
+#include "osl/state/historyState.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/oslConfig.h"
@@ -26,7 +25,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(DoUndoMoveLockTest);
 using namespace osl;
 void DoUndoMoveLockTest::testLock()
 {
-  NumEffectState state, state2;
+  HistoryState state, state2;
   {
     DoUndoMoveLock lk(state, Move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK));
     CPPUNIT_ASSERT(state.isConsistent());
@@ -42,9 +41,9 @@ void DoUndoMoveLockTest::testLock()
 static void testMove(const NumEffectState& state, Move move) 
 {
   {
-    NumEffectState state2=state;
+    HistoryState state2(state);
     DoUndoMoveLock lk(state2, move);
-    CPPUNIT_ASSERT(state2.isConsistent(state, move));
+    CPPUNIT_ASSERT(state2.state().isConsistent(state, move));
     CPPUNIT_ASSERT(state2.isConsistent());
   }
   {

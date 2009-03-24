@@ -3,7 +3,6 @@
 
 #include "osl/hash/hashKey.h"
 #include "osl/apply_move/applyDoUndoXMove.h"
-#include "osl/apply_move/doUndoMoveLockForward.h"
 #include "osl/ptype.h"
 #include "osl/piece.h"
 #include "osl/move.h"
@@ -27,15 +26,12 @@ namespace hash
     friend class apply_move::ApplyDoUndoSimpleMove<WHITE,HashState>;
     friend class apply_move::ApplyDoUndoCaptureMove<WHITE,HashState>;
     friend class apply_move::ApplyDoUndoDropMove<WHITE,HashState>;
-    friend class apply_move::DoUndoMoveLockSimple<HashState>;
-    friend class apply_move::DoUndoMoveLockCapture<HashState>;
-    friend class apply_move::DoUndoMoveLockDrop<HashState>;
   public:
     typedef HashKey HashType;
     typedef State base_t;
     
     explicit HashState(const SimpleState& state) 
-      : State(state), hash(HashKey::calcHash(state))
+      : State(state), hash(state)
     {
     }
     virtual ~HashState();
@@ -128,13 +124,6 @@ namespace hash
       s.hash = oldHash;
     }
   };
-
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockSimple<hash::HashState<BaseState> >;
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockDrop<hash::HashState<BaseState> >;
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockCapture<hash::HashState<BaseState> >;
 
   } // namespace hash
 } // namespace osl

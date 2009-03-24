@@ -5,7 +5,6 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 
 #include <cppunit/TestCase.h>

@@ -1,10 +1,11 @@
 /* brinkmateState.cc
  */
 #include "osl/brinkmate/brinkmateState.h"
+#include "osl/state/hashEffectState.h"
 
 osl::brinkmate::
 BrinkmateState::BrinkmateState()
-  : m_state(SimpleState(HIRATE)), checkmator(0)
+  : checkmator(0)
 {
   defense_check.push(0);
 }
@@ -15,9 +16,9 @@ BrinkmateState::~BrinkmateState()
 }
 
 void osl::brinkmate::
-BrinkmateState::init(const HashEffectState& s)
+BrinkmateState::init(const NumEffectState& s)
 {
-  m_state = s;
+  history.setRoot(s);
   path = PathEncoding(s.getTurn());
 }
 
@@ -30,7 +31,7 @@ BrinkmateState::init(checkmate_t& c)
 void osl::brinkmate::
 BrinkmateState::push(Move todo, bool is_defense_check)
 {
-  move_stack.push(m_state, todo);
+  history.makeMove(todo);
   moves.push(todo);
   path.pushMove(todo);
   defense_check.push(defense_check.top()+is_defense_check);
@@ -40,7 +41,7 @@ void osl::brinkmate::
 BrinkmateState::pop()
 {
   const Move last_move = moves.lastMove();
-  move_stack.pop();
+  history.unmakeMove();
   moves.pop();
   path.popMove(last_move);
   defense_check.pop();
@@ -53,7 +54,7 @@ BrinkmateState::isEffectiveDefense(Move move)
   const Player attacker = alt(move.player());
   const checkmate_t::table_t& table = checkmator->getTable(attacker);
   const CheckHashRecord *record 
-    = table.find(m_state.getHash().newHashWithMove(Move::PASS(alt(attacker))));
+    = table.find(HashKey(history.state()).newHashWithMove(Move::PASS(alt(attacker))));
 
   push(move, false);
   bool checkmate = false;
@@ -69,14 +70,16 @@ BrinkmateState::isEffectiveDefense(Move move)
       Move best_move;
       checkmate::ProofOracleAttack<BLACK> oracle(record);
       OracleProverLight<BLACK> prover;
-      checkmate = prover.proofWin(m_state, oracle, best_move);
+      NumEffectState tmp = state();
+      checkmate = prover.proofWin(tmp, oracle, best_move);
     }
     else
     {
       Move best_move;
       ProofOracleAttack<WHITE> oracle(record);
       OracleProverLight<WHITE> prover;
-      checkmate = prover.proofWin(m_state, oracle, best_move);
+      NumEffectState tmp = state();
+      checkmate = prover.proofWin(tmp, oracle, best_move);
     }
   }
 
@@ -98,25 +101,26 @@ BrinkmateState::testThreatmateState(int node)
   else if ((depth() / 2) == 1)
     node *= 2;
 
-  m_state.changeTurn();
+  history.makeMovePass();
 
-  const HashKey& threatmate_hash = m_state.getHash();
-  const PathEncoding threatmate_path(m_state.getTurn());
+  const HashKey threatmate_hash(state());
+  const PathEncoding threatmate_path(state().getTurn());
 
   AttackOracleAges age;
   Move threatmate_move;
+  HashEffectState hstate(state());
   const bool threatmate0
-    = checkmator->isWinningState(0, m_state, threatmate_hash, 
+    = checkmator->isWinningState(0, hstate, threatmate_hash, 
 				threatmate_path, threatmate_move, age);
   const bool threatmate 
     = (threatmate0 
-       || (checkmator->isWinningState(node, m_state, threatmate_hash, 
+       || (checkmator->isWinningState(node, hstate, threatmate_hash, 
 				     threatmate_path, threatmate_move, age)));
-  const checkmate_t::table_t& table = checkmator->getTable(m_state.getTurn());
-  const CheckHashRecord *record = table.find(m_state.getHash());
+  const checkmate_t::table_t& table = checkmator->getTable(state().getTurn());
+  const CheckHashRecord *record = table.find(HashKey(state()));
   assert(threatmate || record);
   
-  m_state.changeTurn();
+  history.unmakeMovePass();
 
   if (threatmate)
     return ProofDisproof::Checkmate();
@@ -131,19 +135,20 @@ BrinkmateState::testWinningState(int node)
   else if ((depth() / 2) == 1)
     node *= 2;
   
-  const HashKey& hash = m_state.getHash();
+  const HashKey hash(state());
   
   AttackOracleAges age;
   Move checkmate_move;
+  NumEffectState tmp = state();
   const bool checkmate0
-    = checkmator->isWinningState(0, m_state, hash, path, checkmate_move, age);
+    = checkmator->isWinningState(0, tmp, hash, path, checkmate_move, age);
   const bool checkmate 
     = (checkmate0 
-       || (checkmator->isWinningState(node, m_state, hash, 
+       || (checkmator->isWinningState(node, tmp, hash, 
 				     path, checkmate_move, age)));
 
-  const checkmate_t::table_t& table = checkmator->getTable(m_state.getTurn());
-  const CheckHashRecord *record = table.find(m_state.getHash());
+  const checkmate_t::table_t& table = checkmator->getTable(state().getTurn());
+  const CheckHashRecord *record = table.find(HashKey(state()));
   assert(checkmate || (node == 0) || record);
   if (checkmate)
     return ProofDisproof::Checkmate();

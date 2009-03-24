@@ -6,7 +6,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
@@ -391,10 +390,11 @@ static void testMoveFile(const std::string& fileName){
 	  for (size_t i=0;i<allMoves.size();i++)
 	  {
 	    assert(neState.isConsistent(true));
-	    DoUndoMoveLock lock(neState, allMoves[i]);
-	    assert(neState.isConsistent(true));
-	    if (!neState.hasEffectBy(neState.getTurn(),
-				     neState.getPieceOf(num).position()))
+	    NumEffectState next_state = neState;
+	    ApplyMoveOfTurn::doMove(next_state, allMoves[i]);
+	    assert(next_state.isConsistent(true));
+	    if (!next_state.hasEffectBy(next_state.getTurn(),
+					next_state.getPieceOf(num).position()))
 	    {
 	      CPPUNIT_ASSERT(escapeMoves.isMember(allMoves[i]));
 	    }
@@ -403,10 +403,11 @@ static void testMoveFile(const std::string& fileName){
 	  if(p.ptype()==KING){
 	    for (size_t i=0;i<escapeMoves.size();i++){
 	      assert(neState.isConsistent(true));
-	      DoUndoMoveLock lock(neState, escapeMoves[i]);
-	      CPPUNIT_ASSERT(!neState.
-			     hasEffectBy(neState.getTurn(),
-					 neState.getPieceOf(num).position()));
+	      NumEffectState next_state = neState;
+	      ApplyMoveOfTurn::doMove(next_state, escapeMoves[i]);
+	      CPPUNIT_ASSERT(!next_state.
+			     hasEffectBy(next_state.getTurn(),
+					 next_state.getPieceOf(num).position()));
 	    }
 	  }
 	}

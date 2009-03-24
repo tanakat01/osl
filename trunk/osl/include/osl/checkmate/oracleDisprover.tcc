@@ -679,7 +679,7 @@ bool osl::checkmate::OracleDisprover<Table>::
 proofNoCheckmate(NumEffectState& state, const PathEncoding& path,
 		 const CheckHashRecord *record, const PathEncoding& opath)
 {
-  const HashKey key = HashKey::calcHash(state);
+  const HashKey key(state);
   if (state.getTurn() == BLACK)
   {
     DisproofOracleAttack<BLACK> oracle(record, opath);
@@ -698,7 +698,7 @@ proofEscape(NumEffectState& state, const PathEncoding& path,
 	    CheckHashRecord *record, const PathEncoding& opath,
 	    Move& best_move, Move last_move)
 {
-  const HashKey key = HashKey::calcHash(state);
+  const HashKey key(state);
   if (state.getTurn() == BLACK)
   {
     DisproofOracleDefense<WHITE> oracle(record, opath);

@@ -6,7 +6,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/pieceVector.h"
 #include "osl/container/moveVector.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/additionalEffect.h"
@@ -645,17 +644,18 @@ static bool isCheckMove(NumEffectState& state,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
-  NumEffectState savedState(state);
-  DoUndoMoveLock lock(state, move);
+  NumEffectState next_state(state);
+  ApplyMoveOfTurn::doMove(next_state, move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
-  return state.hasEffectBy(pl,kingPosition);
+  return next_state.hasEffectBy(pl,kingPosition);
 }
 
 /**
  * 作られない可能性のあるmove
  * 作られる可能性もある．
  */
-static bool mayNotGeneratedMove(NumEffectState& state,Move move){
+static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
+  NumEffectState state = savedState;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   Ptype ptype=move.ptype();
@@ -673,8 +673,7 @@ static bool mayNotGeneratedMove(NumEffectState& state,Move move){
      ptype==LANCE &&
      ((pl==BLACK && move.to().y()==2) ||
       (pl==WHITE && move.to().y()==8))) return true;
-  NumEffectState savedState(state);
-  DoUndoMoveLock lock(state, move);
+  ApplyMoveOfTurn::doMove(state, move);
   // なるべく王手は生成したくないが，生成してしまうこともある．
   if(state.hasEffectBy(pl,kingPosition)) return true;
   for(int i=0;i<8;i++){
@@ -718,8 +717,9 @@ static bool mayNotGeneratedMove(NumEffectState& state,Move move){
  * @param state - move前の局面
  * @param move - チェックの対象の手
  */
-static bool isAddEffect8Move(NumEffectState& state,Move move){
+static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
+  NumEffectState state = state_org;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
@@ -727,7 +727,7 @@ static bool isAddEffect8Move(NumEffectState& state,Move move){
   // 飛車角は相手の利きのあるところにはdropしない
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
      state.hasEffectBy(alt(pl),move.to())) return false;
-  DoUndoMoveLock lock(state, move);
+  ApplyMoveOfTurn::doMove(state, move);
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
     Position pos=kingPosition+Board_Table.getOffsetForBlack(d);
@@ -828,13 +828,14 @@ void AddEffect8Test::testIsAddEffect8()
 }
 
 
-static bool isAddEffect8Drop(NumEffectState& state,Move move){
+static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   if(!move.isDrop()) return false;
+  NumEffectState state = state_org;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
-  DoUndoMoveLock lock(state, move);
+  ApplyMoveOfTurn::doMove(state, move);
   if(state.hasEffectBy(pl,kingPosition)) return false;
   // ただ捨ての飛車角
   if(!move.from().isOnBoard() && 

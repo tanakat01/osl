@@ -5,7 +5,7 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
-#include "osl/apply_move/doUndoMoveStack.h"
+#include "osl/state/historyState.h"
 #include "osl/hash/hashKeyStack.h"
 #include "osl/container/moveStack.h"
 #include "osl/repetitionCounter.h"
@@ -13,24 +13,15 @@
 
 struct osl::game_playing::GameState::State
 {
-  typedef DoUndoMoveStack<HashEffectState> lock_stack_t;
-  HashEffectState state;
+  HistoryState state;
   RepetitionCounter counter;
-  lock_stack_t move_stack;
   MoveStack move_history;
-  const SimpleState initial_state;
   vector<int> eval_stack;
   
   State(const SimpleState& initial_state) 
-    : state(initial_state), counter(state), initial_state(initial_state)
+    : state(initial_state), counter(state.state())
   {
     move_history.reserve(1024);
-  }
-  enum CopyType { FORK };	// 今はforkしかない
-  State(CopyType, const State& src)
-    : state(src.state), counter(src.counter), move_history(src.move_history),
-      initial_state(src.initial_state), eval_stack(src.eval_stack)
-  {
   }
 };
 
@@ -42,7 +33,7 @@ GameState::GameState(const SimpleState& initial_state)
 
 osl::game_playing::
 GameState::GameState(const State& src) 
-  : stack(new State(State::FORK, src))
+  : stack(new State(src))	// clone
 {
 }
 
@@ -56,9 +47,9 @@ GameState::pushMove(Move m, int eval)
 {
   stack->move_history.push(m);
   const Sennichite result
-    = stack->counter.isSennichite(stack->state, m);
-  stack->counter.push(stack->state, m);
-  stack->move_stack.push(stack->state, m);
+    = stack->counter.isSennichite(state(), m);
+  stack->counter.push(state(), m);
+  stack->state.makeMove(m);
   stack->eval_stack.push_back(eval);
   return result;
 }
@@ -73,10 +64,9 @@ GameState::isIllegal(Move m) const
   if (PawnDropCheckmate_t::isMember(state(), m))
     return PAWN_DROP_FOUL;
 
-  stack->move_stack.push(stack->state, m);
-  const bool unsafe_king
-    = EffectUtil::isKingInCheck(alt(state().getTurn()), state());
-  stack->move_stack.pop();
+  stack->state.makeMove(m);
+  const bool unsafe_king = state().inCheck(alt(state().getTurn()));
+  stack->state.unmakeMove();
   
   if (unsafe_king)
     return UNSAFE_KING;
@@ -91,15 +81,15 @@ GameState::popMove()
   assert(canPopMove());
   stack->move_history.pop();
   stack->counter.pop();
-  stack->move_stack.pop();
+  stack->state.unmakeMove();
   stack->eval_stack.pop_back();
   return result;
 }
 
-const osl::HashEffectState& osl::game_playing::
+const osl::NumEffectState& osl::game_playing::
 GameState::state() const
 {
-  return stack->state; 
+  return stack->state.state(); 
 }
 
 int osl::game_playing::
@@ -129,7 +119,7 @@ GameState::counter() const
 bool osl::game_playing::
 GameState::canPopMove() const
 {
-  return ! stack->move_stack.empty();
+  return ! stack->state.empty();
 }
 
 const boost::shared_ptr<osl::game_playing::GameState> osl::game_playing::
@@ -142,7 +132,7 @@ GameState::clone() const
 const osl::state::SimpleState& osl::game_playing::
 GameState::getInitialState() const
 {
-  return stack->initial_state;
+  return stack->state.initialState();
 }
 
 const osl::vector<int>& osl::game_playing::

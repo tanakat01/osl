@@ -3,7 +3,6 @@
 #include "osl/stl/vector.h"
 #include "osl/record/csaString.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -140,54 +139,6 @@ struct posToInt {
 };
 
 
-inline void myStateTest(SimpleState& state){
-  // std::cout << state << std::endl;
-  {
-    const Position pos0=csa::strToPos("55"),pos1=csa::strToPos("54");
-    const Move move=Move(pos0,pos1,
-			    PAWN,PTYPE_EMPTY,false,BLACK);
-    const SimpleState stateCopy(state);
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-    CPPUNIT_ASSERT_EQUAL(stateCopy, state);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-  }
-  {
-    const Position pos1=csa::strToPos("99");
-    const Move move=Move(pos1,PAWN,BLACK);
-    const SimpleState stateCopy(state);
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-    CPPUNIT_ASSERT_EQUAL(stateCopy, state);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-  }
-  {
-    const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
-    const Move move=Move(pos0,pos1,
-			    PBISHOP,SILVER,false,BLACK);
-    const SimpleState stateCopy(state);
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-    CPPUNIT_ASSERT_EQUAL(stateCopy, state);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state, move);
-    }
-  }
-}
-
 void CsaTest::testSpeed(){
   Record rec=CsaString(
 "P1+NY+TO *  *  *  * -OU-KE-KY\n"
@@ -211,44 +162,20 @@ void CsaTest::testSpeed(){
     const Move move=Move(pos0,pos1,
 			    PAWN,PTYPE_EMPTY,false,BLACK);
     const SimpleState stateCopy(state0);
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
     CPPUNIT_ASSERT_EQUAL(stateCopy, state0);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
   }
   {
     const Position pos1=csa::strToPos("99");
     const Move move=Move(pos1,PAWN,BLACK);
     const SimpleState stateCopy(state0);
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
     CPPUNIT_ASSERT_EQUAL(stateCopy, state0);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
   }
   {
     const Position pos0=csa::strToPos("53"),pos1=csa::strToPos("42");
     const Move move=Move(pos0,pos1,
 			     PBISHOP,SILVER,false,BLACK);
     const SimpleState stateCopy(state0);
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
     CPPUNIT_ASSERT_EQUAL(stateCopy, state0);
-
-    for (int i=0;i<10000;i++)
-    {
-      DoUndoMoveLock lock(state0, move);
-    }
   }
 }
 

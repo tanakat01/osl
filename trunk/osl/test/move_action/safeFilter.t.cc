@@ -9,7 +9,6 @@
 #include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/oslConfig.h"
 
 #include <cppunit/TestCase.h>
@@ -34,10 +33,11 @@ using namespace osl;
 using namespace osl::move_action;
 using namespace osl::move_generator;
 
-bool isSuicide(NumEffectState& state, Move move)
+bool isSuicide(const NumEffectState& state_org, Move move)
 {
   const Player turn = move.player();
-  DoUndoMoveLock lock(state, move);
+  NumEffectState state = state_org;
+  ApplyMoveOfTurn::doMove(state, move);
   const Position king = state.getKingPosition(turn);
   return state.hasEffectBy(alt(turn), king);
 }

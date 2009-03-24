@@ -7,7 +7,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/numEffectState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/oslConfig.h"
 
@@ -80,8 +79,9 @@ void KingOpenMoveTest::testIsKingOpenMove(){
   }
 }
 template<typename State> 
-static bool isKingOpenMove(State& state,Move move){
-  DoUndoMoveLock lock(state, move);
+static bool isKingOpenMove(const State& state_org,Move move){
+  State state = state_org;
+  ApplyMoveOfTurn::doMove(state, move);  
   return state.hasEffectBy(alt(move.player()),state.getKingPosition(move.player()));
 }
 

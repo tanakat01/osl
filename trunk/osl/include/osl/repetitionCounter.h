@@ -41,11 +41,11 @@ namespace osl
     /**
      * state の状態で move を(これから)指すことを記録
      */
-    void push(const HashEffectState& state, Move move);
+    void push(const NumEffectState& state, Move move);
     /**
      * 指した後の局面を記録
      */
-    void push(const HashEffectState& state);
+    void push(const NumEffectState& state);
     /**
      * 指した後の局面を記録
      */
@@ -53,7 +53,7 @@ namespace osl
     void pop();
     void clear();
     
-    const Sennichite isSennichite(const HashEffectState& state, Move move) const;
+    const Sennichite isSennichite(const NumEffectState& state, Move move) const;
   private:
     const Sennichite isAlmostSennichiteUnsafe(int first_move) const
     {

@@ -109,7 +109,7 @@ namespace osl
       boost::shared_ptr<AlphaBeta2Parallel<EvalT> > shared;
     protected:
       static CArray<int, SearchState2Core::MaxDepth> depth_node_count;
-      AlphaBeta2Tree(const HashEffectState& s, checkmate_t& checker,
+      AlphaBeta2Tree(const NumEffectState& s, checkmate_t& checker,
 		     SimpleHashTable *t, CountRecorder&);
       // share parallel data for split
       AlphaBeta2Tree(const AlphaBeta2Tree& src, AlphaBeta2Parallel<EvalT> *);
@@ -239,7 +239,7 @@ namespace osl
       typedef typename base_t::checkmate_t checkmate_t;
       typedef typename base_t::Window Window;
     public:
-      AlphaBeta2(const HashEffectState& s, checkmate_t& checker,
+      AlphaBeta2(const NumEffectState& s, checkmate_t& checker,
 		 SimpleHashTable *t, CountRecorder&);
       ~AlphaBeta2();
 

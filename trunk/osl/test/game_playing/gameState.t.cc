@@ -43,7 +43,7 @@ void GameStateTest::testCanPopMove()
   CPPUNIT_ASSERT_EQUAL(initialState, state.getInitialState());
   
   boost::shared_ptr<GameState> state_clone = state.clone();
-  CPPUNIT_ASSERT(! state_clone->canPopMove());
+  CPPUNIT_ASSERT(state_clone->canPopMove());
   const Move m84(Position(8,3),Position(8,4),PAWN,PTYPE_EMPTY,false,WHITE);
   state_clone->pushMove(m84);
   CPPUNIT_ASSERT(state_clone->canPopMove());

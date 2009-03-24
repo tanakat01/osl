@@ -3,14 +3,14 @@
 #include "osl/state/numEffectState.h"
 #include "osl/state/numEffectState.tcc"
 #include "osl/effect/numSimpleEffect.tcc"
-#include "osl/apply_move/doUndoMoveLock.tcc"
+
 #include <iostream>
 
 bool osl::state::operator==(const NumEffectState& st1,
 			    const NumEffectState& st2)
 {
-  assert(st1.isConsistent(false));
-  assert(st2.isConsistent(false));
+  assert(st1.isConsistent(true));
+  assert(st2.isConsistent(true));
   if (!(st1.effects == st2.effects)) 
     return false;
   if (!(st1.onBoardMask == st2.onBoardMask)) 
@@ -424,17 +424,6 @@ namespace osl
   template bool NumEffectState:: 
   hasEffectByWithRemove<WHITE>(Position, Position) const;
 
-#ifndef MINIMAL
-  template apply_move::
-  DoUndoMoveLock::DoUndoMoveLock(state::NumEffectState&,Move);
-
-  template class apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState>;
-  template class apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState>;
-  template class apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState>;
-  template class apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState>;
-  template class apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState>;
-  template class apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState>;
-#endif
 }
 
 /* ------------------------------------------------------------------------- */

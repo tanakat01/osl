@@ -2,107 +2,9 @@
 #define _HASH_TCC
 
 #include "osl/hash/hashState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/pieceTable.h"
 #include <iostream>
-
-namespace osl
-{
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockSimple<hash::HashState<BaseState> >
-    : public apply_move::DoUndoMoveLockCleanUp
-  {
-    typedef hash::HashState<BaseState> state_t;
-    state_t& state;
-    HashKey oldHash;
-    typedef apply_move::DoUndoMoveLockSimple<BaseState> baselock_t;
-    boost::scoped_ptr<baselock_t> baselock;
-  public:
-    DoUndoMoveLockSimple(state_t& s, 
-			 Position from, Position to, int promoteMask);
-    ~DoUndoMoveLockSimple();
-  };
-
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockDrop<hash::HashState<BaseState> >
-    : public apply_move::DoUndoMoveLockCleanUp
-  {
-    typedef hash::HashState<BaseState> state_t;
-    state_t& state;
-    HashKey oldHash;
-    typedef apply_move::DoUndoMoveLockDrop<BaseState> baselock_t;
-    boost::scoped_ptr<baselock_t> baselock;
-  public:
-    DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype);
-    ~DoUndoMoveLockDrop();
-  };
-  template <class BaseState>
-  class apply_move::DoUndoMoveLockCapture<hash::HashState<BaseState> >
-    : public apply_move::DoUndoMoveLockCleanUp
-  {
-    typedef hash::HashState<BaseState> state_t;
-    state_t& state;
-    HashKey oldHash;
-    typedef apply_move::DoUndoMoveLockCapture<BaseState> baselock_t;
-    boost::scoped_ptr<baselock_t> baselock;
-  public:
-    DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
-			  int promoteMask);
-    ~DoUndoMoveLockCapture();
-  };
-} // namespace osl
-
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockSimple<osl::hash::HashState<BaseState> >::
-DoUndoMoveLockSimple(state_t& s, Position from, Position to, int promoteMask)
-  : state(s), oldHash(s.hash)
-{
-  state.hash.doSimpleMove(s, from, to, promoteMask);
-  state.hash.changeTurn();
-  baselock.reset(new baselock_t(s, from, to, promoteMask));
-}
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockSimple<osl::hash::HashState<BaseState> >::
-~DoUndoMoveLockSimple()
-{
-  baselock.reset();
-  state.hash = oldHash;
-}
-
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockDrop<osl::hash::HashState<BaseState> >::
-DoUndoMoveLockDrop(state_t& s, Position to, Ptype ptype)
-  : state(s), oldHash(s.hash)
-{
-  state.hash.doDropMove(s, to, ptype);
-  state.hash.changeTurn();
-  baselock.reset(new baselock_t(s, to, ptype));
-}
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockDrop<osl::hash::HashState<BaseState> >::
-~DoUndoMoveLockDrop()
-{
-  baselock.reset();
-  state.hash = oldHash;
-}
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockCapture<osl::hash::HashState<BaseState> >::
-DoUndoMoveLockCapture(state_t& s, Position from, Position to, Piece target,
-		      int promoteMask)
-  : state(s), oldHash(s.hash)
-{
-  state.hash.doCaptureMove(s, from, to, target, promoteMask);
-  state.hash.changeTurn();
-  baselock.reset(new baselock_t(s, from, to, target, promoteMask));
-}
-template <class BaseState>
-osl::apply_move::DoUndoMoveLockCapture<osl::hash::HashState<BaseState> >::
-~DoUndoMoveLockCapture()
-{
-  baselock.reset();
-  state.hash = oldHash;
-}
 
 #ifndef MINIMAL
 template<class State>
@@ -114,7 +16,7 @@ bool osl::hash::HashState<State>::isConsistent(bool showError) const
       std::cerr << "error before hash" << std::endl;
     return false;
   }
-  if (hash != HashKey::calcHash(*this))
+  if (hash != HashKey(*this))
   {
     if(showError) 
       std::cerr << "hash mismatch" << std::endl;

@@ -67,7 +67,7 @@ RepetitionCounter(const NumEffectState& initial)
   : table(new Table()), hash_history(initial_capacity)
 {
   clear();
-  const HashKey key = HashKey::calcHash(initial);
+  const HashKey key(initial);
   push(key, initial);
 }
 
@@ -111,18 +111,18 @@ push(const HashKey& key, const NumEffectState& state)
 }
 
 void osl::RepetitionCounter::
-push(const HashEffectState& state)
+push(const NumEffectState& state)
 {
-  push(state.getHash(), state);
+  push(HashKey(state), state);
 }
 
 void osl::RepetitionCounter::
-push(const HashEffectState& state, Move move)
+push(const NumEffectState& state, Move move)
 {
   assert(move.isValidOrPass());
   assert(state.getTurn() == move.player());
   
-  HashKey key = state.getHash();
+  HashKey key(state);
   key = key.newHashWithMove(move);
 
   // 指した後の王手を検出
@@ -180,9 +180,9 @@ getFirstMove(const HashKey& key) const
 }
 
 const osl::Sennichite osl::RepetitionCounter::
-isSennichite(const HashEffectState& state, Move move) const
+isSennichite(const NumEffectState& state, Move move) const
 {
-  HashKey key = state.getHash();
+  HashKey key(state);
   key = key.newHashWithMove(move);
   const Table::const_iterator p=table->find(key);
   if (p == table->end())

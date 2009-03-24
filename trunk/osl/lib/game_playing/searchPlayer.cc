@@ -319,7 +319,7 @@ SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) cons
   if (!table_ptr)
     return;
 
-  const HashKey& key = game_state.state().getHash();
+  const HashKey key(game_state.state());
   const SimpleHashRecord *record = table_ptr->find(key);
   if (! record)
     return;
