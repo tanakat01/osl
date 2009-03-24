@@ -948,10 +948,6 @@ namespace osl
       epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
 	       num0, num1, num1Index,num1Mask, pin_backup, valid_pin_backup, promoted_backup,effected_mask_backup, effected_changed_mask_backup,mobility_backup);
     }
-
-    template<> class DoUndoMoveLockSimple<NumEffectState>;
-    template<> class DoUndoMoveLockDrop<NumEffectState>;
-    template<> class DoUndoMoveLockCapture<NumEffectState>;
 } // namespace state
   using state::NumEffectState;
 } // namespace osl

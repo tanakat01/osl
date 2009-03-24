@@ -26,7 +26,7 @@ namespace osl
       typedef eval::experimental::TestEval eval_t;
       // typedef eval::PieceEval eval_t;
       // typedef eval::ProgressEval eval_t;
-      AlphaBeta3(const HashEffectState& s, checkmate_t& checker,
+      AlphaBeta3(const NumEffectState& s, checkmate_t& checker,
 		 SimpleHashTable *t, CountRecorder&);
       ~AlphaBeta3();
       Move computeBestMoveIteratively(int limit, int step, 

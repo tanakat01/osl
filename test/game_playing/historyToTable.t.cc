@@ -68,7 +68,7 @@ void HistoryToTableTest::testBestMoveInWin()
   SimpleHashTable table;
   HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
   
-  const SimpleHashRecord *record = table.find(state.state().getHash());
+  const SimpleHashRecord *record = table.find(HashKey(state.state()));
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(record->hasLowerBound(limit));
   CPPUNIT_ASSERT(record->hasUpperBound(limit));
@@ -111,7 +111,7 @@ void HistoryToTableTest::testBestMoveInLose()
   SimpleHashTable table;
   HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
   
-  const SimpleHashRecord *record = table.find(state.state().getHash());
+  const SimpleHashRecord *record = table.find(HashKey(state.state()));
   CPPUNIT_ASSERT(record);
   CPPUNIT_ASSERT(record->hasLowerBound(limit));
   CPPUNIT_ASSERT(record->hasUpperBound(limit));
@@ -126,7 +126,7 @@ void HistoryToTableTest::testCurrentState()
   SimpleHashTable table;
   HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
 
-  const SimpleHashRecord *record = table.find(state.state().getHash());
+  const SimpleHashRecord *record = table.find(HashKey(state.state()));
   CPPUNIT_ASSERT_EQUAL((const SimpleHashRecord*)0, record);
 }
 
@@ -226,7 +226,7 @@ void HistoryToTableTest::testLose()
   SimpleHashTable table;
   HistoryToTable::adjustTable(state, table, BLACK_WIN, DRAW, WHITE_WIN);
 
-  HashKey key = state.state().getHash();
+  HashKey key = HashKey(state.state());
   key = key.newHashWithMove(Move(Position(3,5),Position(4,6), SILVER, PTYPE_EMPTY, false, WHITE));
   const SimpleHashRecord *record = table.find(key);
   CPPUNIT_ASSERT(record);

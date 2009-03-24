@@ -23,7 +23,7 @@ void HashRejectionsTest::testProbe()
 {
   HashRejections table;
   NumEffectState state;
-  HashKey key = HashKey::calcHash(state);
+  HashKey key(state);
   Move good_move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
   Move another_move(Position(1,9), Position(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
 
@@ -52,7 +52,7 @@ void HashRejectionsTest::testCopy()
 {
   HashRejections table;
   NumEffectState state;
-  HashKey key = HashKey::calcHash(state);
+  HashKey key(state);
   Move good_move(Position(7,7), Position(7,6), PAWN, PTYPE_EMPTY, false, BLACK);
   Move another_move(Position(1,9), Position(1,8), LANCE, PTYPE_EMPTY, false, BLACK);
   table.addRejectionRoot(state, key, good_move);

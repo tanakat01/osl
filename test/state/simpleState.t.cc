@@ -7,7 +7,6 @@
 
 #include "osl/container/pieceVector.h"
 #include "osl/effect_action/storePiece.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 
 #include <iomanip>
 #include <fstream>

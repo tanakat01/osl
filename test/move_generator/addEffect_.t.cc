@@ -9,7 +9,6 @@
 #include "osl/record/csaString.h"
 #include "osl/container/moveVector.h"
 #include "osl/state/simpleState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
@@ -507,11 +506,12 @@ static bool hasShadowEffect(State& state, PtypeO ptypeO,Position from, Position 
 }
 
 template<typename State> 
-static bool isAddEffectMove(State& state,Position pos,Move move){
+static bool isAddEffectMove(const State& state_org,Position pos,Move move){
   // 自分で動いて元のpositionに利きをつける手は含まない
   if(move.from()==pos) return false;
-  bool shadowFlag=hasShadowEffect(state,move.ptypeO(),move.from(),pos);
-  DoUndoMoveLock lock(state, move);
+  bool shadowFlag=hasShadowEffect(state_org,move.ptypeO(),move.from(),pos);
+  State state = state_org;
+  ApplyMoveOfTurn::doMove(state, move);
   bool flag=state.hasEffectBy(move.player(),pos);
   if(!flag && state.getPieceAt(pos).ptype()!=KING){ // additional or shadow
     // check direct

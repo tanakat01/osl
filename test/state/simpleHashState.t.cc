@@ -4,11 +4,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 
-#include "osl/state/simpleHashState.h"
-#include "osl/apply_move/doUndoMoveLock.h"
-// SimpleHashState の DoUndoMoveLock 関係はinstantiate されていないので
-#include "osl/apply_move/doUndoMoveLock.tcc"
-#include "osl/state/simpleState.tcc"
+#include "osl/state/hashEffectState.h"
 #include "osl/oslConfig.h"
 #include "osl/stl/hash_map.h"
 
@@ -46,7 +42,7 @@ using namespace osl::hash;
 
 void SimpleHashStateTest::testIsPlayerOfTurn()
 {
-  SimpleHashState state((SimpleState(HIRATE)));
+  HashEffectState state((SimpleState(HIRATE)));
   CPPUNIT_ASSERT_EQUAL(true, state.getHash().isPlayerOfTurn(BLACK));
   Move m76fu = Move(Position(7,7),Position(7,6),PAWN,
 		       PTYPE_EMPTY,false,BLACK);
@@ -56,7 +52,7 @@ void SimpleHashStateTest::testIsPlayerOfTurn()
 
 void SimpleHashStateTest::testNotEqual()
 {
-  SimpleHashState hState(CsaString(
+  HashEffectState hState(CsaString(
 "P1-KY *  * -KI-HI *  * -KE-KY\n"
 "P2 * -OU-GI *  *  * -KI *  * \n"
 "P3-FU-FU *  *  *  *  * -FU-FU\n"
@@ -76,7 +72,7 @@ void SimpleHashStateTest::testNotEqual()
 "P+00KA\n"
 "+\n").getInitialState());
   // 角を後手の持駒にする
-  SimpleHashState hState2(CsaString(
+  HashEffectState hState2(CsaString(
 "P1-KY *  * -KI-HI *  * -KE-KY\n"
 "P2 * -OU-GI *  *  * -KI *  * \n"
 "P3-FU-FU *  *  *  *  * -FU-FU\n"
@@ -101,32 +97,23 @@ void SimpleHashStateTest::testNotEqual()
 
 static void testDiffFile(const std::string& fileName){
   Record rec=CsaFile(fileName).getRecord();
-  SimpleHashState hState(rec.getInitialState());
+  HashEffectState hState(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
 
-  DoUndoMoveLockTest<SimpleHashState> lockTest(hState, moves);
+  DoUndoMoveLockTest<HashEffectState> lockTest(hState, moves);
   lockTest.run();
 
-  vector<DoUndoMoveLock*> locks(moves.size(), 0);
   for(unsigned int i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
 
     // isConsistent で十分な気がするが do/undo してもhash が変わらないことを強く確認してみる
     const HashKey before = hState.getHash();
-    {
-      DoUndoMoveLock lock(hState, move);
-    }
     CPPUNIT_ASSERT_EQUAL(before, hState.getHash());
     
-    locks[i] = new DoUndoMoveLock(hState, move); // doMove
+    ApplyMoveOfTurn::doMove(hState, move);
     CPPUNIT_ASSERT(hState.isConsistent());
     CPPUNIT_ASSERT_EQUAL(hState.getHash(), before.newHashWithMove(move));
-  }
-  for(int i=(int)(moves.size()-1);i>=0;i--)
-  {
-    delete locks[i]; // undoMove
-    CPPUNIT_ASSERT(hState.isConsistent());
   }
 }
 
@@ -144,14 +131,14 @@ void SimpleHashStateTest::testDiff(){
 
 /** 一試合分の局面をいれてもhash が衝突しない事を確かめるテスト */
 static void testHashUniqueness(const std::string& fileName){
-  typedef std::map<HashKey, SimpleHashState*> map_t;
+  typedef std::map<HashKey, SimpleState*> map_t;
   map_t stateMap;
   
   if (!isShortTest)
     std::cerr << fileName << "\n";
   
   Record rec=CsaFile(fileName).getRecord();
-  SimpleHashState hState(rec.getInitialState());
+  HashEffectState hState(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     Move move=moves[i];
@@ -160,7 +147,7 @@ static void testHashUniqueness(const std::string& fileName){
 
     const HashKey& key = hState.getHash();
     map_t::const_iterator pos = stateMap.find(key);
-    if ((pos != stateMap.end()) && (*pos->second != hState))
+    if ((pos != stateMap.end()) && (! (*pos->second == hState)))
     {
       std::cerr << "collsion detected " << key << "\n"
 		<< hState
@@ -169,7 +156,7 @@ static void testHashUniqueness(const std::string& fileName){
     else
     {
 	// memory leak だけど，100MBも行かないからとりあえずいいか
-	stateMap[key] = new SimpleHashState(hState);
+	stateMap[key] = new SimpleState(hState);
     }
   }
 }
@@ -204,12 +191,12 @@ void SimpleHashStateTest::testDoUndoMove(){
     CsaFile file(OslConfig::testCsaFile(fileName));
     Record rec=file.getRecord();
     NumEffectState state(rec.getInitialState());
-    SimpleHashState hState(state);
+    HashEffectState hState(state);
 
     vector<osl::Move> moves=rec.getMoves();
   
     size_t depth=0;
-    typedef SimpleHashState state_t;
+    typedef HashEffectState state_t;
     if (moves.begin()->player()==BLACK){
       RecursiveDoUndoMove<BLACK,state_t>
 	func(hState, &*moves.begin(), &*moves.end(), &depth);
@@ -225,7 +212,7 @@ void SimpleHashStateTest::testDoUndoMove(){
 }
 
 void SimpleHashStateTest::testMovePass(){
-  SimpleHashState state((SimpleState(HIRATE)));
+  HashEffectState state((SimpleState(HIRATE)));
 
   const Player turn = state.getTurn();
   const HashKey after_pass = state.getHash().newHashWithMove(Move::PASS(turn));

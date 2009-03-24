@@ -35,7 +35,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(HashKeyTest);
 void HashKeyTest::testDump()
 {
   SimpleState state(HIRATE);
-  HashKey key = HashKey::calcHash(state);
+  HashKey key(state);
   HashKey null_key;
   CPPUNIT_ASSERT(null_key != key);
   
@@ -58,7 +58,7 @@ void HashKeyTest::testFiles(){
     SimpleState state(rec.getInitialState());
     const vector<osl::Move> moves=rec.getMoves();
 
-    HashKey key(HashKey::calcHash(state));
+    HashKey key(state);
     for (size_t i=0;i<moves.size();i++)
     {
       const HashKey next = key.newHashWithMove(moves[i]);
@@ -66,7 +66,7 @@ void HashKeyTest::testFiles(){
       key = key.newHashWithMove(moves[i]);
       ApplyMoveOfTurn::doMove(state, moves[i]);
       
-      const HashKey batch(HashKey::calcHash(state));
+      const HashKey batch(state);
       CPPUNIT_ASSERT_EQUAL(batch, next);
       CPPUNIT_ASSERT_EQUAL(key, next);      
     }

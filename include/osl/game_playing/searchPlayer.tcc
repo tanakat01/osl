@@ -106,7 +106,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
 
   MoveWithComment best_move;
-  best_move.root = state.state().getHash();
+  best_move.root = HashKey(state.state());
   if (plan_stop)
     return best_move;
 

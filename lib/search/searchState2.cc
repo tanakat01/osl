@@ -78,7 +78,7 @@ SearchState2Core::setState(const NumEffectState& s)
     std::cerr << "panic. allocation of SearchState2Shared failed\n";
   }
   repetition_counter.clear();
-  const HashKey key = HashKey::calcHash(s);
+  const HashKey key(s);
   repetition_counter.push(key, s);
   move_history.clear();
   record_stack.clear();

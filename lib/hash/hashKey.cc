@@ -10,7 +10,7 @@ namespace osl
 } // namespace osl
 
 #ifndef MINIMAL
-std::ostream& osl::hash::operator<<(std::ostream& os,const osl::HashKey& h)
+std::ostream& osl::hash::operator<<(std::ostream& os,const osl::hash::HashKey& h)
 {
   os << h.getPieceStand();
   os << ':' 
@@ -61,19 +61,16 @@ const osl::hash::HashKey osl::hash::HashKey::readFromDump(std::istream& is)
 }
 #endif
 
-osl::HashKey osl::HashKey::
-calcHash(const SimpleState& state)
+osl::hash::HashKey::HashKey(const SimpleState& state)
 {
-  HashKey v;
   for(int num=0;num<40;num++){
     Piece p=state.getPieceOf(num);
-    Hash_Gen_Table.addHashKey(v,p.position(),p.ptypeO());
+    Hash_Gen_Table.addHashKey(*this, p.position(),p.ptypeO());
   }
-  v.setPlayer(state.getTurn());
-  return v;
+  setPlayer(state.getTurn());
 }
 
-const osl::HashKey osl::HashKey::
+const osl::hash::HashKey osl::hash::HashKey::
 newHashWithMove(Move move) const
 {
   HashKey ret(*this);

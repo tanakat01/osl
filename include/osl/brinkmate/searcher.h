@@ -36,9 +36,9 @@ namespace osl
       /** iterative deepening, widening 
        * @return move to brinkmate if exists, Move::INVALID() otherwise.
        */
-      const Move search(HashEffectState&, int max_depth);
+      const Move search(NumEffectState&, int max_depth);
       /** @throw TableFull */
-      BrinkmateResult search(HashEffectState&,
+      BrinkmateResult search(NumEffectState&,
 			     int depth, int tnode, int cnode,
 			     int dcm, int rnode);
 

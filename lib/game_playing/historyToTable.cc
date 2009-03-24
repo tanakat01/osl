@@ -83,7 +83,7 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
     const Move last_move = move_history.lastMove();
     move_history.pop();
 
-    if (key != state.state().getHash())	// keep current state clean
+    if (key != HashKey(state.state()))	// keep current state clean
       reverse_history.push(key);
 
     // set dominance
@@ -118,7 +118,7 @@ HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections
 {
   NumEffectState state(gstate.getInitialState());
   MoveStack history = gstate.moveHistory();
-  HashKey key = HashKey::calcHash(state);
+  HashKey key(state);
   for (int i=history.size(); i>0; --i) {
     const Move m = history.lastMove(i);
     if (! state.isValidMove(m)) {
@@ -137,7 +137,7 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
 {
   NumEffectState state(gstate.getInitialState());
   MoveStack history = gstate.moveHistory();
-  HashKey key = HashKey::calcHash(state);
+  HashKey key(state);
   for (int i=history.size(); i>0; --i) {
     const Move m = history.lastMove(i);
     if (! state.isValidMove(m)) {
@@ -147,7 +147,7 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
     const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
     if (pv.root == key) {
       HashKey cur = key.newHashWithMove(pv.move);
-      std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
+      // std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
       const vector<Move>& moves = pv.moves;
       for (size_t i=0; i<moves.size(); ++i)  {
 	SimpleHashRecord *record = table.allocate(cur, 1000);

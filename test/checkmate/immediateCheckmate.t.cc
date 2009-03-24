@@ -5,11 +5,10 @@
 #include "osl/checkmate/checkmateSearcher.tcc"
 #include "osl/checkmate/analyzer/checkTableAnalyzer.h"
 #include "osl/checkmate/simpleCheckHashTable.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/allMoves.h"
 #include "osl/move_action/store.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
@@ -621,7 +620,7 @@ int immediateDrop;
 int answerCount;
 int answerMoveCount;
 
-static bool noEscape(NumEffectState &state)
+static bool noEscape(const NumEffectState &state)
 {
   Player pl=state.getTurn();
   // 自殺手
@@ -632,20 +631,22 @@ static bool noEscape(NumEffectState &state)
   Store action(moves);
   DoAll::generateMoves(state.getTurn(),state,action);
   for(size_t i=0;i<moves.size();i++){
-    DoUndoMoveLock lock(state, moves[i]);
-    Player pl=state.getTurn();
+    NumEffectState next_state = state;
+    ApplyMoveOfTurn::doMove(next_state, moves[i]);
+    Player pl=next_state.getTurn();
     // 王手をのがれた
-    if(!state.hasEffectBy(pl,state.getKingPosition(alt(pl)))) return false;
+    if(!next_state.hasEffectBy(pl,next_state.getKingPosition(alt(pl)))) return false;
   }
   return true;
 }
 
 template<bool onlyDrop>
-static bool isImmediateCheck(NumEffectState& state,Move const& move)
+static bool isImmediateCheck(const NumEffectState& state_org,Move const& move)
 {
   if(onlyDrop && move.from().isOnBoard()) return false;
   if(!move.from().isOnBoard() && move.ptype()==PAWN) return false;
-  DoUndoMoveLock lock(state, move);
+  NumEffectState state = state_org;
+  ApplyMoveOfTurn::doMove(state, move);
   if(noEscape(state))
     return true;
   return false;
@@ -671,7 +672,7 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
 void ImmediateCheckmateTest::testDropShort()
 {
   {
-    SimpleState sstate=CsaString(
+    NumEffectState state(CsaString(
 				 "P1-KY-KE * +GI *  *  *  * -KY\n"
 				 "P2 *  * +RY *  *  *  *  *  * \n"
 				 "P3-OU-FU-FU * -KI *  *  *  * \n"
@@ -684,8 +685,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "P+00KI00KE00FU\n"
 				 "P-00KI00KE00KE00FU00FU00FU00FU00FU\n"
 				 "-\n"
-				 ).getInitialState();
-    NumEffectState state(sstate);
+			 ).getInitialState());
     // 
     Move bestMove;
     CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(3,6),GOLD,WHITE)));
@@ -1010,7 +1010,7 @@ Searcher wsearcher(WHITE,wtable,total_node_limit);
 void ImmediateCheckmateTest::testCheckmate()
 {
   {
-    HashEffectState hState
+    NumEffectState hState
       (CsaString(
 		 "P1 * +NY *  *  *  *  * -KE-KY\n"
 		 "P2 *  *  *  * -FU-KI-OU *  * \n"
@@ -1028,11 +1028,11 @@ void ImmediateCheckmateTest::testCheckmate()
   
     const PathEncoding path(WHITE);
     wtable.clear();
-    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,hState.getHash(),path,10000,bestMove);
+    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
   }
   {
-    HashEffectState hState
+    NumEffectState hState
       (CsaString(
 "P1+RY *  *  *  *  * -KI-KE-OU\n"
 "P2 * -FU+RY * +NG * -KI-GI-KY\n"
@@ -1052,20 +1052,21 @@ void ImmediateCheckmateTest::testCheckmate()
   
     const PathEncoding path(WHITE);
     wtable.clear();
-    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,hState.getHash(),path,10000,bestMove);
+    ProofDisproof pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
   }
   
 }
 
-static void level1(NumEffectState &state)
+static void level1(const NumEffectState &state_org)
 {
   state0Count++;
   MoveVector moves;
   Store action(moves);
-  DoAll::generateMoves(state.getTurn(),state,action);
+  DoAll::generateMoves(state_org.getTurn(),state_org,action);
   for(size_t i=0;i<moves.size();i++){
-    DoUndoMoveLock lock(state, moves[i]);
+    NumEffectState state = state_org;
+    ApplyMoveOfTurn::doMove(state, moves[i]);
     Player pl=state.getTurn();
     state1Count++;
     if(!state.hasEffectBy(pl,state.getKingPosition(alt(pl))) &&
@@ -1075,17 +1076,17 @@ static void level1(NumEffectState &state)
       Move bestMove1;
       if(hasImmediateCheck<false>(state,bestMove1)){
 	if((stateCount%100)==0){
-	  HashEffectState hState(state);
+	  NumEffectState hState(state);
 	  Move bestMove;
 	  ProofDisproof pdp;
 	  const PathEncoding path(pl);
 	  if(pl==BLACK){
 	    btable.clear();
-	    pdp=bsearcher.hasCheckmateMove(hState,hState.getHash(),path,10000,bestMove);
+	    pdp=bsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
 	  }
 	  else{
 	    wtable.clear();
-	    pdp=wsearcher.hasCheckmateMove(hState,hState.getHash(),path,10000,bestMove);
+	    pdp=wsearcher.hasCheckmateMove(hState,HashKey(hState),path,10000,bestMove);
 	  }
 	  CPPUNIT_ASSERT(pdp.isCheckmateSuccess());
 	}
@@ -1146,10 +1147,11 @@ static void testFile(std::string filename)
   Store action(moves);
   DoAll::generateMoves(state.getTurn(),state,action);
   for(size_t i=0;i<moves.size();i++){
-    DoUndoMoveLock lock(state, moves[i]);
-    Player pl=state.getTurn();
-    if(!state.hasEffectBy(pl,state.getKingPosition(alt(pl)))){
-      level1(state);
+    NumEffectState new_state = state;
+    ApplyMoveOfTurn::doMove(new_state, moves[i]);
+    Player pl=new_state.getTurn();
+    if(!new_state.hasEffectBy(pl,new_state.getKingPosition(alt(pl)))){
+      level1(new_state);
     }
   }
 }

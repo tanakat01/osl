@@ -44,7 +44,7 @@ namespace osl
       const Move popMove();
       bool canPopMove() const;
 
-      const HashEffectState& state() const;
+      const NumEffectState& state() const;
       const RepetitionCounter& counter() const;
       const container::MoveStack& moveHistory() const;
       const hash::HashKeyStack& hashHistory() const;

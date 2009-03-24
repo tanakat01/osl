@@ -16,7 +16,7 @@ int checkmate_attack(const char *state_str, int& limit, char *move)
   osl::DualCheckmateSearcher<> checkmate;
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
-  osl::HashKey key = osl::HashKey::calcHash(state);
+  osl::HashKey key(state);
   osl::PathEncoding pe(state.getTurn());
   const bool win = checkmate.isWinningState(limit, state, key, pe,
 					    checkmate_move);
@@ -35,7 +35,7 @@ int checkmate_escape(const char *state_str, int limit)
   osl::DualCheckmateSearcher<> checkmate;
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
-  osl::HashKey key = osl::HashKey::calcHash(state);
+  osl::HashKey key(state);
   osl::PathEncoding pe(state.getTurn());
   const bool escape = checkmate.isLosingState(limit, state, key, pe);
   return escape;
@@ -57,7 +57,7 @@ int search(const char *state_str, int seconds, int verbose, char *move)
   sprintf(move, "%s", best_move_str.c_str());
 
   const osl::SimpleHashTable *table = player.table();
-  const osl::HashKey& key = state.state().getHash();
+  const osl::HashKey key(state.state());
 
   const osl::SimpleHashRecord *record = table->find(key);
   int value = record ? record->lowerBound() : 0;

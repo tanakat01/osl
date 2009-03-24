@@ -131,8 +131,8 @@ void doMain(const std::string& file_name)
   typedef std::pair<int, int> state_depth_t;
   osl::stl::vector<state_depth_t> stateToVisit;
   stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
-  // depth-1Žè–Ú‚©‚çdepthŽè–Ú‚ÌstateBdepthŽè–Ú‚Í‚Ü‚¾Žw‚³‚ê‚Ä‚¢‚È‚¢i‚±‚ê‚©
-  // ‚çdepthŽè–Új
+  // depth-1¼êÌÜ¤«¤édepth¼êÌÜ¤Îstate¡£depth¼êÌÜ¤Ï¤Þ¤À»Ø¤µ¤ì¤Æ¤¤¤Ê¤¤¡Ê¤³¤ì¤«
+  // ¤édepth¼êÌÜ¡Ë
 
   typedef std::pair<int, int> eval_depth_t;
   std::deque<eval_depth_t> evals;
@@ -155,8 +155,8 @@ void doMain(const std::string& file_name)
 
     WMoveContainer moves = book.getMoves(stateIndex);
     
-    // Ž©•ªithe_playerj‚ÌŽè”Ô‚Å‚ÍA—Ç‚¢Žè‚Ì‚ÝŽw‚·
-    // ‘ŠŽè‚Í‚Ç‚ñ‚ÈŽè‚ðŽw‚µ‚Ä‚­‚é‚©•ª‚©‚ç‚È‚¢
+    // ¼«Ê¬¡Êthe_player¡Ë¤Î¼êÈÖ¤Ç¤Ï¡¢ÎÉ¤¤¼ê¤Î¤ß»Ø¤¹
+    // Áê¼ê¤Ï¤É¤ó¤Ê¼ê¤ò»Ø¤·¤Æ¤¯¤ë¤«Ê¬¤«¤é¤Ê¤¤
     if ( !moves.empty() &&
           ((the_player == osl::BLACK && depth % 2 == 1) ||
            (the_player == osl::WHITE && depth % 2 == 0)) )

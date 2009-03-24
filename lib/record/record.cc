@@ -1,6 +1,5 @@
 #include "osl/record/record.h"
 #include "osl/record/csaIOError.h"
-#include "osl/apply_move/doUndoMoveLock.h"
 #include "osl/apply_move/applyMove.h"
 #include <stack>
 #include <iostream>
@@ -133,9 +132,9 @@ namespace record
        << ",BLACK=" << r.getPlayer(BLACK)
        << ",WHITE=" << r.getPlayer(WHITE);
     os << ",initial=" << std:: endl << r.getInitialState() << std::endl;
-    SimpleState state=r.getInitialState();
+    SimpleState initial_state=r.getInitialState();
+    SimpleState state=initial_state;
     RecordVisitor visitor;
-    std::stack<DoUndoMoveLock*> moveStack;
     visitor.setState(&state);
     visitor.setRecord(&r);
     NodeRecord* node=visitor.getNode();
@@ -145,18 +144,11 @@ namespace record
       Move move=mr->getMove();
       os << move << "," << mr->getTime() << "," << mr->getComment() << std::endl;
       node=r.nodeOf(mr->getNodeIndex());
-      moveStack.push(new DoUndoMoveLock(state, move)); // doMove
+      ApplyMoveOfTurn::doMove(state, move);
       assert(state.isConsistent());
     }
     os << state;
-    while(!moveStack.empty())
-    {
-      DoUndoMoveLock *lock = moveStack.top();
-      moveStack.pop();
-      delete lock; // state.undoMove(move);
-      assert(state.isConsistent());
-    }
-    os << state;
+    os << initial_state;
     return os << ')';
   }
 #endif  

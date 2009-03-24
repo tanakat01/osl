@@ -28,6 +28,7 @@ namespace osl
     {
     public:
       HashKey() :HashKeyBase(){}
+      HashKey(const SimpleState&);
       const HashKey newHashWithMove(Move move) const;
 
       PtypeO doSimpleMove(const SimpleState& state,
@@ -35,7 +36,6 @@ namespace osl
       void doDropMove(const SimpleState&, Position to,Ptype ptype);
       void doCaptureMove(const SimpleState& state,
 			 Position from, Position to, Piece p1, int promote_mask);
-      static HashKey calcHash(const SimpleState& state);
 
       void dumpContents(std::ostream& os) const;
       void dumpContentsCerr() const;

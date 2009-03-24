@@ -3,7 +3,7 @@
 #ifndef _DOUNDOMOVELOCKTEST_H
 #define _DOUNDOMOVELOCKTEST_H
 
-#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/state/historyState.h"
 #include "osl/move.h"
 #include "osl/stl/vector.h"
 #include <cppunit/extensions/HelperMacros.h>
@@ -15,7 +15,7 @@ namespace osl
   struct DoUndoMoveLockTest
   {
     State& state;
-    State stateByLock;
+    HistoryState stateByLock;
     const vector<Move>& moves;
     size_t depth, limit;
     bool verbose;
@@ -56,12 +56,12 @@ namespace osl
 		      state << std::endl <<
 		      stateByLock << std::endl,0)
 		     );
-      CPPUNIT_ASSERT(stateByLock.isConsistent(true) ||
+      CPPUNIT_ASSERT(stateByLock.state().isConsistent(true) ||
 		     (std::cerr << "stateInconsistent " <<
 		      state << std::endl <<
 		      stateByLock << std::endl,0)
 		     );
-      CPPUNIT_ASSERT_EQUAL(state, stateByLock);
+      CPPUNIT_ASSERT_EQUAL((const NumEffectState&)state, stateByLock.state());
       if (depth >= limit)
 	return;
       {
@@ -75,12 +75,12 @@ namespace osl
 	  std::cerr << "<< " << depth << "\n";
       }
       CPPUNIT_ASSERT(state.isConsistent(true));
-      CPPUNIT_ASSERT(stateByLock.isConsistent(true) ||
+      CPPUNIT_ASSERT(stateByLock.state().isConsistent(true) ||
 		     (std::cerr << "stateInconsistent " <<
 		      state << std::endl <<
 		      stateByLock << std::endl,0)
 		     );
-      CPPUNIT_ASSERT_EQUAL(state, stateByLock);
+      CPPUNIT_ASSERT_EQUAL(static_cast<const NumEffectState&>(state), stateByLock.state());
     }
   };
 }

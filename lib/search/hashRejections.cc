@@ -56,7 +56,7 @@ HashRejections::addRejectionRoot(const NumEffectState& parent, const HashKey& ke
   MoveVector moves;
   LegalMoves::generate(parent, moves);
 
-  assert(HashKey::calcHash(parent) == key);
+  assert(HashKey(parent) == key);
   for (size_t i=0; i<moves.size(); ++i) {
     if (moves[i] == move)
       continue;

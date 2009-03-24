@@ -139,7 +139,7 @@ namespace
 /* ------------------------------------------------------------------------- */
 
 osl::search::AlphaBeta3::
-AlphaBeta3(const HashEffectState& s, checkmate_t& /*checker*/,
+AlphaBeta3(const NumEffectState& s, checkmate_t& /*checker*/,
 	   SimpleHashTable *t, CountRecorder& r)
   : state(s), depth(0), recorder(r), table_common(t)
 {
@@ -265,7 +265,7 @@ searchRoot(int limit)
   depth = 0;
   SearchInfo& root = tree[0];
   root.moved = Move::PASS(alt(state.getTurn()));
-  root.hash_key = HashKey::calcHash(state);
+  root.hash_key = HashKey(state);
   root.height = limit;
   root.path = PathEncoding(state.getTurn(), 0);
   root.eval = eval_t(state);

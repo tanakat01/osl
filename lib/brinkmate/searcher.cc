@@ -33,7 +33,7 @@ Searcher::~Searcher()
 }
 
 const osl::Move osl::brinkmate::
-Searcher::search(HashEffectState& state, int depth)
+Searcher::search(NumEffectState& state, int depth)
 {
   max_depth = depth;
   int t = 60; // 100;
@@ -114,18 +114,17 @@ Searcher::search(HashEffectState& state, int depth)
   catch(std::bad_alloc&)
   {
     std::cerr << "bad alloc in brinkmate\n";
-    this->state.setEmergency();
   }
   if (solution_depth < 0)
     return Move::INVALID();
 
-  const BrinkmateRecord *record = table.find(state.getHash());
+  const BrinkmateRecord *record = table.find(HashKey(state));
   assert(record);
   return record->best_move;
 }
 
 osl::brinkmate::BrinkmateResult osl::brinkmate::
-Searcher::search(HashEffectState& state,
+Searcher::search(NumEffectState& state,
 		 int depth, int tnode, int cnode,
 		 int dcm, int rnode)
 {
@@ -348,7 +347,7 @@ Searcher::attack()
   
   if (state.isWinningState(root_conf.checkmate_node))
   {
-    BrinkmateRecord *record = table.allocate(state.state().getHash());
+    BrinkmateRecord *record = table.allocate(HashKey(state.state()));
     record->result = CHECKMATE;
     record->conf.depth = max_threshold;
     record->conf.defense_checkmove_count = max_threshold;
@@ -358,7 +357,7 @@ Searcher::attack()
   const int depth_left = depthLeft();
   if (depth_left <= 0)
     return NOT_BRINKMATE;
-  BrinkmateRecord *record = table.allocate(state.state().getHash());
+  BrinkmateRecord *record = table.allocate(HashKey(state.state()));
   assert(record);
   record->visit_count++;
   if (record->is_visited)
@@ -529,7 +528,7 @@ Searcher::defense()
     return NOT_BRINKMATE;
   }
   
-  BrinkmateRecord *record = table.allocate(state.state().getHash());
+  BrinkmateRecord *record = table.allocate(HashKey(state.state()));
   assert(record);
   record->visit_count++;
   if (record->is_visited)
@@ -617,7 +616,7 @@ Searcher::disprovedByRecord(const BrinkmateRecord& record) const
 void osl::brinkmate::
 Searcher::showBestMoves() const
 {
-  HashKey key = state.state().getHash();
+  HashKey key = HashKey(state.state());
   const BrinkmateRecord *record = table.find(key);
   while (record && (! record->moves.empty()))
   {
