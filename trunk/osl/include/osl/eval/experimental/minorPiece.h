@@ -1118,6 +1118,7 @@ namespace osl
       class PtypeCount
       {
 	friend class PtypeCountXY;
+	friend class PtypeCountXYAttack;
       public:
 	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -1182,11 +1183,26 @@ namespace osl
 	  else
 	    value -= (xy_table[index_x] + xy_table[index_y]);
 	}
+	template <int Sign>
+	static void adjust_xy_a(int index_x, int index_y, TripleInt &value)
+	{
+	  if(Sign>0)
+	    value += (xy_attack_table[index_x] + xy_attack_table[index_y]);
+	  else
+	    value -= (xy_attack_table[index_x] + xy_attack_table[index_y]);
+	}
 	static CArray<TripleInt, 160> table;
 	static CArray<TripleInt, 2240> xy_table;
+	static CArray<TripleInt, 2240> xy_attack_table;
       };
 
       class PtypeCountXY
+      {
+      public:
+	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class PtypeCountXYAttack
       {
       public:
 	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
