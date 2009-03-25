@@ -8,6 +8,8 @@
 #include <iostream>
 #include <cstdlib>
 
+const int osl::OslConfig::MaxThreads; // define
+
 static bool verbose = false;
 #ifndef OSL_NCPUS
 static const int default_ncpus = osl::misc::ncores();
