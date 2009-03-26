@@ -244,6 +244,8 @@ osl::eval::experimental::
 TestEval::TestEval(const NumEffectState &state)
   : progress(state)
 {
+  assert(initialized_flag);
+  
   pawns.fill(0);
   black_pawn_count = 0;
   turn = state.getTurn();
