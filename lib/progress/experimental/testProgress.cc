@@ -248,6 +248,8 @@ int osl::progress::experimental::TestProgress::attack5x5Value(
 osl::progress::experimental::TestProgress::TestProgress(
   const NumEffectState &state)
 {
+  assert(initialized_flag);
+  
   progressOne<BLACK>(state,
 		     progresses[PlayerTraits<BLACK>::index],
 		     defenses[PlayerTraits<WHITE>::index]);
