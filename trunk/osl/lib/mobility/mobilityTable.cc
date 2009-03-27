@@ -4,17 +4,6 @@
 #include "osl/ptypeTable.h"
 #include "osl/boardTable.h"
 
-#if 0
-osl::mobility::MMXTable::MMXTable()
-{
-  for(int i=0;i<256;i++){
-    for(int j=0;j<8;j++) content[i].uc[j]=i;
-  }
-}
-
-osl::mobility::MMXTable osl::mobility::MMX_Table;
-#endif
-
 osl::mobility::MobilityTable::MobilityTable(osl::state::SimpleState const& state)
 {
   for(int num=32;num<=39;num++){
