@@ -25,11 +25,6 @@ namespace osl
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
-#if 0
-	if (! state.selectLong(from, alt(P)).any())
-	  return false;
-	return isMemberMain<false>(state, ptype, from, to, Position::STAND());
-#else
 	if (! state.selectLong(from, alt(P)).any())
 	  return false;
 	int num=state.getPieceAt(from).number();
@@ -39,7 +34,6 @@ namespace osl
 	Position king=state.getKingPosition<P>();
 	return Board_Table.getShortOffsetNotKnight(Offset32(king,to))
 	  != Board_Table.getShortOffsetNotKnight(Offset32(king,from));
-#endif
       }
       /**
        * @param exceptFor ここからの利きは除外
