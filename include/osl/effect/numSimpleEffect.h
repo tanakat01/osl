@@ -62,17 +62,17 @@ namespace osl
 	    if(UC){
 	      int posIndex=BoardMask::index(pos);
 	      changed_effects[P].set(posIndex+BoardMask::getIndexOffset<Dir,P>());
-	      Piece p;
-	      if((p=state.getPieceAt(target)).isPiece()){
+	      int num1;
+	      if(Piece::isPieceNum(num1=state.getPieceAt(target).number())){
 		if(OP==NumBitmapEffect::Add){
-		  effected_mask[P].set(p.number());
+		  effected_mask[P].set(num1);
 		}
 		else{ // OP==Sub
 		  if((effects[target.index()].getMask(1)&NumBitmapEffect::playerEffectMask(P)).none()){
-		    effected_mask[P].reset(p.number());
+		    effected_mask[P].reset(num1);
 		  }
 		}
-		effected_changed_mask[P].set(p.number());
+		effected_changed_mask[P].set(num1);
 	      }
 	    }
 	  }
