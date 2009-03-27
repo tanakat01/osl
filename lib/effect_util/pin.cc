@@ -2,6 +2,7 @@
  */
 #include "osl/effect_util/pin.h"
 
+#ifndef MINIMAL
 osl::PieceMask osl::effect_util::
 Pin::makeNaive(const SimpleState& state, Position target, 
 	       Player defense)
@@ -53,6 +54,7 @@ Pin::makeByPieceKing(const NumEffectState& state, Position target,
   findPtype<BISHOP>(state, target, attack, defense, result);
   return result;
 }
+#endif
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

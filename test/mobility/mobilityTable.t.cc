@@ -45,71 +45,38 @@ void MobilityTableTest::testCount()
     for(int num=32;num<=39;num++){
       if(state.getPieceOf(num).position()==Position(1,2)){
 	// 11 KY
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[U][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[L][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[R][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(1,3),mt[D][num]);
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(D,Position(1,3)));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(U,num));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(L,num));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(R,num));
+	CPPUNIT_ASSERT_EQUAL(Position(1,3),mt.get(D,num));
       }
       else if(state.getPieceOf(num).position()==Position(9,1)){
 	// 99 NY
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[U][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[L][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[R][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[D][num]);
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(U,num));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(L,num));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(R,num));
+	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(D,num));
       }
       else if(state.getPieceOf(num).position()==Position(5,3)){
 	// 53 го
-	CPPUNIT_ASSERT_EQUAL(Position(7,1),mt[UL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(4,2),mt[UR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(6,4),mt[DL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(1,7),mt[DR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[U][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[L][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[R][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[D][num]);
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(UR,Position(4,2)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(UL,Position(7,1)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(DL,Position(6,4)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(DR,Position(1,7)));
+	CPPUNIT_ASSERT_EQUAL(Position(7,1),mt.get(UL,num));
+	CPPUNIT_ASSERT_EQUAL(Position(4,2),mt.get(UR,num));
+	CPPUNIT_ASSERT_EQUAL(Position(6,4),mt.get(DL,num));
+	CPPUNIT_ASSERT_EQUAL(Position(1,7),mt.get(DR,num));
       }
       else if(state.getPieceOf(num).position()==Position(7,7)){
 	// 77 го
-	CPPUNIT_ASSERT_EQUAL(Position(9,5),mt[UL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(6,6),mt[UR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(9,9),mt[DL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(5,9),mt[DR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[U][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[L][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[R][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[D][num]);
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(UL,Position(9,5)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(UR,Position(6,6)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(DL,Position(9,9)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(DR,Position(5,9)));
+	CPPUNIT_ASSERT_EQUAL(Position(9,5),mt.get(UL,num));
+	CPPUNIT_ASSERT_EQUAL(Position(6,6),mt.get(UR,num));
+	CPPUNIT_ASSERT_EQUAL(Position(9,9),mt.get(DL,num));
+	CPPUNIT_ASSERT_EQUAL(Position(5,9),mt.get(DR,num));
       }
       else if(state.getPieceOf(num).position()==Position(8,3)){
 	// 83 н╣
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[UR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DL][num]);
-	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt[DR][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(8,1),mt[U][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(9,3),mt[L][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(5,3),mt[R][num]);
-	CPPUNIT_ASSERT_EQUAL(Position(8,9),mt[D][num]);
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(U,Position(8,1)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(L,Position(9,3)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(R,Position(5,3)));
-	CPPUNIT_ASSERT_EQUAL((unsigned char)(1<<(num-32)),mt.getMask(D,Position(8,9)));
+	CPPUNIT_ASSERT_EQUAL(Position(8,1),mt.get(U,num));
+	CPPUNIT_ASSERT_EQUAL(Position(9,3),mt.get(L,num));
+	CPPUNIT_ASSERT_EQUAL(Position(5,3),mt.get(R,num));
+	CPPUNIT_ASSERT_EQUAL(Position(8,9),mt.get(D,num));
       }
     }
   }

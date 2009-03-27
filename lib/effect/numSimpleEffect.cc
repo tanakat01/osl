@@ -28,6 +28,7 @@ bool osl::effect::operator==(const NumSimpleEffectTable& et1,const NumSimpleEffe
   if (! (et1.effected_mask == et2.effected_mask))
     return false;
   if(!(et1.mobilityTable==et2.mobilityTable)) return false;
+  if(!(et1.effectedNumTable==et2.effectedNumTable)) return false;
   // intentionally ignore history dependent members: changed_effects, changed_effect_pieces, effected_changed_mask
   return true;
 }

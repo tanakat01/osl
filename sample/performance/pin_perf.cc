@@ -66,6 +66,8 @@ void run(const char *filename)
 {
   unsigned long long total_cycles=0;
   unsigned long long total_cycles_naive=0;
+  unsigned long long total_cycles_step=0;
+  unsigned long long total_cycles_step1=0;
   unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
   NumEffectState state(rec.getInitialState());
@@ -84,6 +86,14 @@ void run(const char *filename)
       const PieceMask black_pins_naive = Pin::makeNaive(state, BLACK);
       const PieceMask white_pins_naive = Pin::makeNaive(state, WHITE);
       total_cycles_naive += clock.stop();
+      clock.restart();
+      const PieceMask black_pins_step = Pin::makeStep(state, state.getKingPosition<BLACK>(),BLACK);
+      const PieceMask white_pins_step = Pin::makeStep(state, state.getKingPosition<WHITE>(),WHITE);
+      total_cycles_step += clock.stop();
+      clock.restart();
+      const PieceMask black_pins_step1 = Pin::makeStep1(state, state.getKingPosition<BLACK>(),BLACK);
+      const PieceMask white_pins_step1 = Pin::makeStep1(state, state.getKingPosition<WHITE>(),WHITE);
+      total_cycles_step1 += clock.stop();
       ++positions;
     }
     if (i >= moves.size())
@@ -95,6 +105,10 @@ void run(const char *filename)
 	    << total_cycles/(double)positions << "\n";
   std::cerr << "n " << total_cycles_naive << " / " << positions << " = " 
 	    << total_cycles_naive/(double)positions << "\n";
+  std::cerr << "n " << total_cycles_step << " / " << positions << " = " 
+	    << total_cycles_step/(double)positions << "\n";
+  std::cerr << "n " << total_cycles_step1 << " / " << positions << " = " 
+	    << total_cycles_step1/(double)positions << "\n";
 }
 
 /* ------------------------------------------------------------------------- */

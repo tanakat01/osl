@@ -21,7 +21,7 @@ namespace osl
 	CArray<int,4> iv;
 	v4si v4;
 	v2di v2;
-      } v __attribute__((aligned(16)));;
+      } v __attribute__((aligned(16)));
       TripleInt(){
 	clear();
       }

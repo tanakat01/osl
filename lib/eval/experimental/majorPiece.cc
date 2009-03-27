@@ -264,10 +264,10 @@ RookEffectBase::eval(const NumEffectState &state)
     const Piece p = state.getPieceOf(i);
     if (! p.isOnBoard()) continue;
     const Position pos=p.position();
-    Position up=state.getMobilityTable()[U][i];
-    Position dp=state.getMobilityTable()[D][i];
-    Position lp=state.getMobilityTable()[L][i];
-    Position rp=state.getMobilityTable()[R][i];
+    Position up=state.getMobility(U,i);
+    Position dp=state.getMobility(D,i);
+    Position lp=state.getMobility(L,i);
+    Position rp=state.getMobility(R,i);
     const bool isP=p.isPromoted();
     if(p.owner()==BLACK)
       result+=evalOne<BLACK>(state,pos,kings[0],kings[1],up,dp,rp,lp,isP);
@@ -398,7 +398,7 @@ RookPromoteDefense::eval(const NumEffectState &state)
       if(rook.owner()==BLACK){
 	Position rookPos=rook.position();
 	if(rookPos.y()>=4){
-	  Position pos=state.getMobilityTable()[U][i];
+	  Position pos=state.getMobility(U,i);
 	  const Piece attacked = state.getPieceAt(pos);
 	  if (attacked.canMoveOn<BLACK>()){
 	    const NumBitmapEffect effect = state.getEffect(pos);
@@ -414,7 +414,7 @@ RookPromoteDefense::eval(const NumEffectState &state)
       else{
 	Position rookPos=rook.position();
 	if(rookPos.y()<=6){
-	  Position pos=state.getMobilityTable()[D][i];
+	  Position pos=state.getMobility(D,i);
 	  const Piece attacked = state.getPieceAt(pos);
 	  if (attacked.canMoveOn<WHITE>()){
 	    const NumBitmapEffect effect = state.getEffect(pos);
@@ -508,10 +508,10 @@ BishopEffectBase::eval(const NumEffectState &state)
       const Piece p = state.getPieceOf(i);
       if (! p.isOnBoard()) continue;
       const Position pos=p.position();
-      Position ulp=state.getMobilityTable()[UL][i];
-      Position urp=state.getMobilityTable()[UR][i];
-      Position dlp=state.getMobilityTable()[DL][i];
-      Position drp=state.getMobilityTable()[DR][i];
+      Position ulp=state.getMobility(UL,i);
+      Position urp=state.getMobility(UR,i);
+      Position dlp=state.getMobility(DL,i);
+      Position drp=state.getMobility(DR,i);
       const bool isP=p.isPromoted();
       if(p.owner()==BLACK)
 	result+=evalOne<BLACK>(state,pos,kings[0],kings[1],ulp,urp,dlp,drp,isP);

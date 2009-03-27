@@ -23,23 +23,15 @@ namespace osl
 	     p!=direct_pieces.end(); ++p)
 	{
 	  const Position from = p->position();
-	  const Offset32 diff32 = Offset32(from, target);
-	  const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
-	  if (step.zero())
-	    continue;
-	  // 利きが8方向の場合
-	  Piece candidate=state.nextPiece(from, step);
-	  for (; candidate.isPiece() && (candidate.owner() == attack); 
-	       candidate=state.nextPiece(candidate.position(), step))
-	  {
-
-	    const Offset32 diff_reverse = Offset32(target,candidate.position());
-	    const EffectContent effect 
-	      = Ptype_Table.getEffect(candidate.ptypeO(), diff_reverse);
-	    if (! effect.hasEffect())
+	  int num = p->number();
+	  const Direction long_d=Board_Table.getLongDirection<BLACK>(Offset32(target,from));
+	  if(!isLong(long_d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
+	  Direction d=longToShort(long_d);
+	  for(;;){
+	    num=state.getEffectedNumTable()[num][d];
+	    if(Piece::isEmptyNum(num) || state.getPieceOf(num).owner()!=attack)
 	      break;
-	    ++result;
-	    if (result >= count_max)
+	    if (++result >= count_max)
 	      return result;
 	  }
 	}
