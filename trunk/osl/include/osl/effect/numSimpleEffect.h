@@ -10,6 +10,7 @@
 #include "osl/state/simpleState.h"
 #include "osl/misc/fastCopier.h"
 #include "osl/mobility/mobilityTable.h"
+#include "osl/effect/effectedNumTable.h"
 
 #include <boost/static_assert.hpp>
 
@@ -40,6 +41,8 @@ namespace osl
       CArray<PieceMask,2> effected_changed_mask;
       /** mobility */
       mobility::MobilityTable mobilityTable;
+      /** effected num */
+      EffectedNumTable effectedNumTable;
       /**
        * ある位置からある方向に短い利きがある時に，その方向の利きを更新する.
        * @param P(template) - ある位置にある駒の所有者
@@ -97,9 +100,9 @@ namespace osl
 	    assert(!offset.zero());
 	    NumBitmapEffect effect=NumBitmapEffect::makeLongEffect<P>(num);
 
+	    const Direction SD=longToShort(Dir);
 	    if(OP==NumBitmapEffect::Sub){
-	      Position ePos=mobilityTable[longToShort(Dir)][num];
-	      const Direction SD=longToShort(Dir);
+	      Position ePos=mobilityTable.get(longToShort(Dir),num);
 	      int count=((SD==D || SD==DL || SD==DR) ? ePos.y()-pos.y() :
 			 ( (SD==U || SD==UL || SD==UR) ? pos.y()-ePos.y() :
 			   ( SD==L ? ePos.x()-pos.x() : pos.x()-ePos.x())));
@@ -115,6 +118,7 @@ namespace osl
 		mobilityTable.set(longToShort(Dir),num,Position::STAND());
 		int num1=state.getPieceAt(ePos).number();
 		if (!Piece::isEdgeNum(num1)){
+		  effectedNumTable[num1][SD]=EMPTY_NUM;
 		  effects[ePos.index()].template opEqual<OP>(effect);
 		  effected_changed_mask[P].set(num1);
 		  posIndex+=BoardMask::getIndexOffset<Dir,BLACK>();
@@ -129,6 +133,9 @@ namespace osl
 		  pos+=offset;
 		  effects[pos.index()].template opEqual<OP>(effect);
 		}
+		int num1=state.getPieceAt(ePos).number();
+		if (!Piece::isEdgeNum(num1))
+		  effectedNumTable[num1][SD]=EMPTY_NUM;
 	      }
 	    }
 	    else{ // OP==Add
@@ -146,11 +153,15 @@ namespace osl
 		    if(UC){
 		      mobilityTable.set(longToShort(Dir),num,pos);
 		      if(!Piece::isEdgeNum(num1)){
+			effectedNumTable[num1][SD]=num;
 			changed_effects[P].set(posIndex);
  			effected_mask[P].set(num1);
 			effected_changed_mask[P].set(num1);
  		      }
  		    }
+		    else if(!Piece::isEdgeNum(num1)){
+		      effectedNumTable[num1][SD]=num;
+		    }
 		    break;
  		  }
  		}
@@ -217,7 +228,7 @@ namespace osl
        * @param pos - 変化する位置
        */
       template<NumBitmapEffect::Op OP,bool UC>
-      void doBlockAt(const SimpleState& state,Position pos);
+      void doBlockAt(const SimpleState& state,Position pos,int piece_num);
       friend bool operator==(const NumSimpleEffectTable& et1,const NumSimpleEffectTable& et2);
       /*
        *
@@ -272,7 +283,7 @@ namespace osl
  */
 template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void osl::effect::
-NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
+NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_num)
 {
   if(UC){
     setChangedPieces(effects[pos.index()]);
@@ -289,7 +300,7 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
     Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
     Direction longD=Board_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
     if(OP==NumBitmapEffect::Sub){
-      Position endPosition=mobilityTable[longToShort(longD)][num];
+      Position endPosition=mobilityTable.get(longToShort(longD),num);
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Piece p;
       Position pos2=pos+offset0;
@@ -307,17 +318,21 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
 	effects[pos2.index()].template opEqual<OP>(effect);
       }
       effects[pos2.index()].template opEqual<OP>(effect);
-      if(UC){
-	int num1=state.getPieceAt(endPosition).number();
-	if (!Piece::isEdgeNum(num1)){
+      int num1=state.getPieceAt(endPosition).number();
+      if (!Piece::isEdgeNum(num1)){
+	effectedNumTable[num1][longToShort(longD)]=EMPTY_NUM;
+	if(UC){
 	  changed_effects[pl1].set(pos2Index);
 	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
 	    effected_mask[pl1].reset(num1);
 	  }
 	  effected_changed_mask[pl1].set(num1);
+	  mobilityTable.set(longToShort(longD),num,pos);
 	}
-	mobilityTable.set(longToShort(longD),num,pos);
       }
+      else 
+	mobilityTable.set(longToShort(longD),num,pos);
+      effectedNumTable[piece_num][longToShort(longD)]=num;
     }
     else{
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
@@ -330,19 +345,21 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos)
       }
       for(;;){
 	int num1=state.getPieceAt(pos2).number();
-        if(!Piece::isEmptyNum(num1))
-	  {
-	  if(UC)
+        if(!Piece::isEmptyNum(num1)){
+	  if(UC){
 	    mobilityTable.set(longToShort(longD),num,pos2);
-	    if(!Piece::isEdgeNum(num1))
-	    {
-	    effects[pos2.index()].template opEqual<OP>(effect);
-	    if(UC){
+	    if(!Piece::isEdgeNum(num1)){
+	      effectedNumTable[num1][longToShort(longD)]=num;
+	      effects[pos2.index()].template opEqual<OP>(effect);
 	      changed_effects[pl1].set(pos2Index);
- 	      effected_mask[pl1].set(num1);
+	      effected_mask[pl1].set(num1);
 	      effected_changed_mask[pl1].set(num1);
- 	    }
- 	  }
+	    }
+	  }
+	  else if(!Piece::isEdgeNum(num1)){
+	    effectedNumTable[num1][longToShort(longD)]=num;
+	    effects[pos2.index()].template opEqual<OP>(effect);
+	  }
 	  break;
  	}
 	if(UC){

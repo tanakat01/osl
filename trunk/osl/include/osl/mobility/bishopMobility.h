@@ -43,10 +43,10 @@ namespace osl
        */
       template<Player P>
       static int countAll(const NumEffectState& state,int num){
-	const Position posUL=state.getMobilityTable()[UL][num];
-	const Position posUR=state.getMobilityTable()[UR][num];
-	const Position posDL=state.getMobilityTable()[DL][num];
-	const Position posDR=state.getMobilityTable()[DR][num];
+	const Position posUL=state.getMobility(UL,num);
+	const Position posUR=state.getMobility(UR,num);
+	const Position posDL=state.getMobility(DL,num);
+	const Position posDR=state.getMobility(DR,num);
 	int count=posDR.y()-posUL.y()+
 	  posDL.y()-posUR.y()-4+
 	  (state.getPieceAt(posUR).canMoveOn<P>() ? 1 : 0)+

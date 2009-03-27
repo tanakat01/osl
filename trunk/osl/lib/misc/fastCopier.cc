@@ -12,6 +12,57 @@ inline void osl::misc::FastCopier::copy(NumSimpleEffectTable *dst, const NumSimp
 
 #if defined(i386) || defined(__x86_64)
   {  
+    v2di en0=*((v2di*)&(*src).effectedNumTable[0]);
+    v2di en2=*((v2di*)&(*src).effectedNumTable[2]);
+    v2di en4=*((v2di*)&(*src).effectedNumTable[4]);
+    v2di en6=*((v2di*)&(*src).effectedNumTable[6]);
+    v2di en8=*((v2di*)&(*src).effectedNumTable[8]);
+    v2di en10=*((v2di*)&(*src).effectedNumTable[10]);
+    v2di en12=*((v2di*)&(*src).effectedNumTable[12]);
+    v2di en14=*((v2di*)&(*src).effectedNumTable[14]);
+    v2di en16=*((v2di*)&(*src).effectedNumTable[16]);
+    v2di en18=*((v2di*)&(*src).effectedNumTable[18]);
+
+    *((v2di*)&(*dst).effectedNumTable[0])=en0;
+    *((v2di*)&(*dst).effectedNumTable[2])=en2;
+    *((v2di*)&(*dst).effectedNumTable[4])=en4;
+    *((v2di*)&(*dst).effectedNumTable[6])=en6;
+    *((v2di*)&(*dst).effectedNumTable[8])=en8;
+    *((v2di*)&(*dst).effectedNumTable[10])=en10;
+    *((v2di*)&(*dst).effectedNumTable[12])=en12;
+    *((v2di*)&(*dst).effectedNumTable[14])=en14;
+    *((v2di*)&(*dst).effectedNumTable[16])=en16;
+    *((v2di*)&(*dst).effectedNumTable[18])=en18;
+
+    v2di en20=*((v2di*)&(*src).effectedNumTable[20]);
+    v2di en22=*((v2di*)&(*src).effectedNumTable[22]);
+    v2di en24=*((v2di*)&(*src).effectedNumTable[24]);
+    v2di en26=*((v2di*)&(*src).effectedNumTable[26]);
+    v2di en28=*((v2di*)&(*src).effectedNumTable[28]);
+    v2di en30=*((v2di*)&(*src).effectedNumTable[30]);
+    v2di en32=*((v2di*)&(*src).effectedNumTable[32]);
+    v2di en34=*((v2di*)&(*src).effectedNumTable[34]);
+    v2di en36=*((v2di*)&(*src).effectedNumTable[36]);
+    v2di en38=*((v2di*)&(*src).effectedNumTable[38]);
+
+    *((v2di*)&(*dst).effectedNumTable[20])=en20;
+    *((v2di*)&(*dst).effectedNumTable[22])=en22;
+    *((v2di*)&(*dst).effectedNumTable[24])=en24;
+    *((v2di*)&(*dst).effectedNumTable[26])=en26;
+    *((v2di*)&(*dst).effectedNumTable[28])=en28;
+    *((v2di*)&(*dst).effectedNumTable[30])=en30;
+    *((v2di*)&(*dst).effectedNumTable[32])=en32;
+    *((v2di*)&(*dst).effectedNumTable[34])=en34;
+    *((v2di*)&(*dst).effectedNumTable[36])=en36;
+    *((v2di*)&(*dst).effectedNumTable[38])=en38;
+  }
+#else
+  for(int i=0;i<40;i++)
+    (*dst).effectedNumTable[i]=(*src).effectNumTable[i];
+#endif
+
+#if defined(i386) || defined(__x86_64)
+  {  
     v2di e18=*((v2di*)&(*src).effects[18]);
     v2di e20=*((v2di*)&(*src).effects[20]);
     v2di e22=*((v2di*)&(*src).effects[22]);
@@ -234,8 +285,8 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
   copy(&((*dst).effects),&((*src).effects));
   (*dst).onBoardMask=(*src).onBoardMask;
   (*dst).promoted=(*src).promoted;
-  (*dst).pin_cache=(*src).pin_cache;
-  (*dst).valid_pin=(*src).valid_pin;
+  (*dst).pin_or_open=(*src).pin_or_open;
+  (*dst).king_mobility=(*src).king_mobility;
   (*dst).king8info_cache=(*src).king8info_cache;
   (*dst).valid_king8info=(*src).valid_king8info;
 }

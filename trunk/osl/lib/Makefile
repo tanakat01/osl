@@ -77,6 +77,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	effect/numBitmapEffect.o effect/boardBitMask.o \
 	effect/liberty8.o effect/liberty8Table.o effect/moveSignature.o \
 	effect/numSimpleEffect.o \
+ 	effect/effectedNumTable.o \
 	mobility/allMobility.o mobility/mobilityTable.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \

@@ -103,7 +103,7 @@ namespace osl
 	return state.hasEffectTo(p,to);
       }
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
-      void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
+      void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action,int piece_num)
       {
 	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
 	// static assert?
@@ -126,35 +126,40 @@ namespace osl
 	  {
 	    generateMove<P,T,Action,false>(state,from,target,nearMask,action);
 	  }
-	  Offset o1=effect_content.offset().template blackOffset<P>();
-	  assert(!o1.zero());
+	  Direction longD=Board_Table.getLongDirection<BLACK>(from,target);
+	  Direction shortD=longToShort(longD);
 	  Piece p;
-	  Position pos1=target-o1;
-	  for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
-	  // 既に利きがある場合は動かさない．
-	  if (isAttackToKing)
-	  {
-	    assert(pos1!=from);
+	  Position pos1;
+	  if(isAttackToKing){
+	    pos1=state.getKingMobility(alt(P),shortD);
+	    if(state.getMobility(shortD,piece_num)!=pos1) return;
+	    p=state.getPieceAt(pos1);
 	  }
-	  else if (pos1==from) return;
-	  assert(!p.isEdge());
-	  if(!isAttackToKing && state.hasEffectTo(p,target)){
-	    Piece p1;
-	    Position pos3=pos1;
-	    for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
-	    if(pos1==from){
-	      if(p.isOnBoardByOwner<P>()) return;
-	      pos1=pos3;
+	  else{
+	    Offset o1=effect_content.offset().template blackOffset<P>();
+	    assert(!o1.zero());
+	    pos1=target-o1;
+	    for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
+	    if (pos1==from) return;
+	    assert(!p.isEdge());
+	    if(state.hasEffectTo(p,target)){
+	      Piece p1;
+	      Position pos3=pos1;
+	      for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
+	      if(pos1==from){
+		if(p.isOnBoardByOwner<P>()) return;
+		pos1=pos3;
+	      }
+	      else{
+		p=p1;
+		if (! state.hasEffectTo(state.getPieceAt(from), pos1))
+		  return;
+	      }
 	    }
 	    else{
-	      p=p1;
 	      if (! state.hasEffectTo(state.getPieceAt(from), pos1))
 		return;
 	    }
-	  }
-	  else{
-	    if (! state.hasEffectTo(state.getPieceAt(from), pos1))
-	      return;
 	  }
 	  if (p.isOnBoardByOwner<P>())
 	  { 
@@ -170,7 +175,8 @@ namespace osl
 	    if (canPromote &&          
 		(from.canPromote<P>()||pos1.canPromote<P>()) &&
 		/** LANCEの場合は直前以外は成ってはダメ */
-		(T!=LANCE || pos1==target-o1))
+		(T!=LANCE || 
+		 pos1==target-DirectionPlayerTraits<U,P>::offset()))
 	      action.unknownMove(from,pos1,p,PtypeFuns<T>::promotePtype,true,P);
 	    action.unknownMove(from,pos1,p,T,false,P);
 	  }
@@ -201,7 +207,7 @@ namespace osl
 		Offset offset=Add_Effect_Table.getOffsetLong<P>(T,from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
 		/** 中間地点が範囲外のこともある */
-		if (! mid.isOnBoardRegion()) 
+		if (! mid.isOnBoard()) 
 		  continue;
 		Piece p=state.getPieceAt(mid);
 		int count=0;
@@ -326,12 +332,12 @@ namespace osl
       public:
 	GoldKingAction(const NumEffectState& s,Position p,Action& a,NearMask n)
 	  :state(s),target(p),action(a),nearMask(n)
-	{}
+        {}
 	/**
 	 * forEachOnBoardから呼ばれる
 	 */
 	void operator()(Piece p)
-	{
+        {
 	  Position from=p.position();
 	  generateMove<P,T,Action,false>(state,from,target,nearMask,action);
 	}
@@ -355,7 +361,7 @@ namespace osl
 	 * forEachOnBoardから呼ばれる
 	 */
 	void operator()(Piece p)
-	{
+        {
 	  Position from=p.position();
 	  if (p.isPromotedNotKingGold())
 	  {
@@ -382,27 +388,28 @@ namespace osl
       public:
 	LongPieceAction(const NumEffectState& s,Position p,Action& a,NearMask n)
 	  :state(s),target(p),action(a),nearMask(n)
-	{}
+        {}
 	/**
 	 * forEachOnBoardから呼ばれる
 	 */
 	void operator()(Piece p)
 	{
 	  Position from=p.position();
+	  int num=p.number();
 	  if (p.isPromotedNotKingGold())
 	  {
 	    if (T==LANCE)
 	      generateMove<P,PtypeFuns<T>::promotePtype,Action,false>(state,from,target,nearMask,action);
 	    else
 	    {
-	      generateLongMove<P,PtypeFuns<T>::promotePtype,Action,false,isAttackToKing>(state,from,target,nearMask,action);
+	      generateLongMove<P,PtypeFuns<T>::promotePtype,Action,false,isAttackToKing>(state,from,target,nearMask,action,num);
 	    }
 	  }
-	  else
-	  {
-	    generateLongMove<P,T,Action,true,isAttackToKing>(state,from,target,nearMask,action);
-	  }  
-	}
+          else
+          {
+            generateLongMove<P,T,Action,true,isAttackToKing>(state,from,target,nearMask,action,num);
+          }  
+        }
       };
 
     } // namespace without_effect

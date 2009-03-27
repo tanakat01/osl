@@ -12,22 +12,10 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
   while (direct.any()) {
     const int num = direct.takeOneBit();
     const Position p = state.getPieceOf(num).position();
-    mask_t additional = state.selectLong(p, attack);
-    if (additional.none())
-      continue;
-    const Offset o = Board_Table.getShortOffsetNotKnight(Offset32(target, p));
-    if (o.zero())
-      continue;
-    do  {
-#if OSL_WORDSIZE == 64
-      const int n = additional.takeOneBit();
-#elif OSL_WORDSIZE == 32
-      const int n = additional.takeOneBit() + 32;
-#endif
-      const Position p2 = state.getPieceOf(n).position();
-      if (Board_Table.getShortOffset(Offset32(p, p2)) == o)
-	return true;
-    } while (additional.any());
+    const Direction d=Board_Table.getLongDirection<BLACK>(Offset32(target,p));
+    if(!isLong(d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
+    const int num1=state.getEffectedNumTable()[num][longToShort(d)];
+    if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
   }
   return false;
 }

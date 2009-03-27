@@ -195,12 +195,21 @@ public:
       if (black_pins != black_pins2)
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(black_pins, black_pins2);
+      const PieceMask black_pins3 = Pin::makeStep(state, state.getKingPosition<BLACK>(), BLACK);
+      if (black_pins != black_pins3)
+	std::cerr << state;
+      CPPUNIT_ASSERT_EQUAL(black_pins, black_pins3);
 
       const PieceMask white_pins = Pin::makeNaive(state, WHITE);
       const PieceMask white_pins2 = Pin::makeByPiece(state, WHITE);
       if (white_pins != white_pins2)
 	std::cerr << state;
       CPPUNIT_ASSERT_EQUAL(white_pins, white_pins2);
+
+      const PieceMask white_pins3 = Pin::makeStep(state, state.getKingPosition<WHITE>(), WHITE);
+      if (white_pins != white_pins3)
+	std::cerr << state;
+      CPPUNIT_ASSERT_EQUAL(white_pins, white_pins3);
 
       if (i >= moves.size())
 	break;

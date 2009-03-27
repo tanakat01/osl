@@ -17,6 +17,10 @@ bool osl::state::operator==(const NumEffectState& st1,
     return false;
   if (!(st1.promoted == st2.promoted)) 
     return false;
+  if (!(st1.pin_or_open == st2.pin_or_open)) 
+    return false;
+  if (!(st1.king_mobility == st2.king_mobility)) 
+    return false;
   return (static_cast<const SimpleState&>(st1)
 	  == static_cast<const SimpleState&>(st2));
 }
@@ -48,7 +52,8 @@ NumEffectState::NumEffectState(const SimpleState& st)
       }
     }
   }
-  valid_pin[BLACK] = valid_pin[WHITE] = false;
+  makePinOpen(BLACK);
+  makePinOpen(WHITE);
   valid_king8info[BLACK] = valid_king8info[WHITE] = false;
 }
 osl::state::
@@ -56,12 +61,6 @@ NumEffectState::~NumEffectState()
 {
 }
 
-void osl::state::
-NumEffectState::makePin(Player king) const
-{
-  pin_cache[king] = effect_util::Pin::make(*this, king);
-  valid_pin[king] = true;
-}
 const osl::checkmate::King8Info osl::state::
 NumEffectState::king8Info(Player king) const
 {
@@ -77,8 +76,8 @@ doSimpleMove(Position from, Position to, int promoteMask)
   Piece oldPiece;
   int num;
   PtypeO oldPtypeO, newPtypeO;
-  CArray<PieceMask,2> pin_backup;
-  CArray<bool,2> valid_pin_backup;
+  CArray<PieceMask,2> pin_or_open_backup;
+  KingMobility king_mobility_backup;
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
@@ -87,13 +86,15 @@ doSimpleMove(Position from, Position to, int promoteMask)
     apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 pin_or_open_backup, king_mobility_backup,
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 pin_or_open_backup, king_mobility_backup,
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
     clearPawn(getTurn(),from);
@@ -105,8 +106,8 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
   PtypeO oldPtypeO, capturePtypeO, newPtypeO;
   int num0, num1, num1Index;
   mask_t num1Mask;
-  CArray<PieceMask,2> pin_backup;
-  CArray<bool,2> valid_pin_backup;
+  CArray<PieceMask,2> pin_or_open_backup;
+  KingMobility king_mobility_backup;
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
@@ -115,13 +116,15 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
     apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 pin_or_open_backup, king_mobility_backup,
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
-		 pin_backup, valid_pin_backup, promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 pin_or_open_backup, king_mobility_backup,
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   const Ptype capturePtype=target.ptype();
   if (capturePtype==PAWN)
@@ -137,18 +140,22 @@ doDropMove(Position to,Ptype ptype)
   PtypeO ptypeO;
   int num, numIndex;
   mask_t numMask;
-  CArray<PieceMask,2> pin_backup;
-  CArray<bool,2> valid_pin_backup;
+  CArray<PieceMask,2> pin_or_open_backup;
+  KingMobility king_mobility_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
   mobility::MobilityTable mobilityTable;
   if(getTurn()==BLACK){
     apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
+		 pin_or_open_backup, king_mobility_backup,
+		 effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState >
-      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, pin_backup, valid_pin_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+      ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
+		 pin_or_open_backup, king_mobility_backup,
+		 effected_mask_backup, effected_changed_mask_backup,mobilityTable);
   }
   if (ptype==PAWN)
     setPawn(getTurn(),to);
@@ -179,6 +186,15 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
 	    std::cerr << pos << ",real=" << effects.getEffect(pos) << ",ideal=" << effects1.getEffect(pos) << std::endl;
 	  }
 	}
+      for(int num=0;num<=39;num++){
+	for(int i=0;i<8;i++){
+	  Direction d=static_cast<Direction>(i);
+	  if(effects.effectedNumTable[num][d]!=effects1.effectedNumTable[num][d]){
+	    std::cerr << "piece=" << getPieceOf(num) << ",num=" << num << ",d=" << d << ",v1=" << effects.effectedNumTable[num][d] << ",v2=" << effects1.effectedNumTable[num][d] << std::endl;
+	  }
+	}
+      }
+      std::cerr << effects.effectedNumTable << std::endl;
     }
     return false;
   }
@@ -193,7 +209,7 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
     King8Info king8info2 = King8Info::make(alt(p), *this);
     if (king8Info(p).value != king8info2.value) {
       if (showError)
-	std::cerr << "king8info for " << p << " differs " << king8Info(p) << " " << king8info2 << "\n";
+	std::cerr << "king8info for " << p << " differs \n" << king8Info(p) << "\n" << king8info2 << "\n";
       return false;
     }      
   }
@@ -414,6 +430,29 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
   }
 }
 #endif
+
+osl::container::PieceMask osl::state::NumEffectState::
+makePinOpen(osl::Position target,osl::Player defense)
+{
+  PieceMask pins;
+  if(target.isPieceStand()) return pins;
+  PieceMask mask=getOnBoardMask(alt(defense));
+  makePinOpenDir<UL>(target,pins,mask,defense);
+  makePinOpenDir<U>(target,pins,mask,defense);
+  makePinOpenDir<UR>(target,pins,mask,defense);
+  makePinOpenDir<L>(target,pins,mask,defense);
+  makePinOpenDir<R>(target,pins,mask,defense);
+  makePinOpenDir<DL>(target,pins,mask,defense);
+  makePinOpenDir<D>(target,pins,mask,defense);
+  makePinOpenDir<DR>(target,pins,mask,defense);
+  return pins;
+}
+
+void osl::state::NumEffectState::
+makePinOpen(osl::Player defense)
+{
+  pin_or_open[defense]=makePinOpen(getKingPosition(defense),defense);
+}
 
 namespace osl
 {
