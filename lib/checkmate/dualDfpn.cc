@@ -243,7 +243,7 @@ DualDfpn::~DualDfpn()
 
 template <osl::Player P>
 bool
-#if (defined __GNUC__) && (! defined MINIMAL)
+#if (defined __GNUC__) && (! defined GPSONE)
 __attribute__ ((noinline))
 #endif
  osl::checkmate::
@@ -316,7 +316,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 
 template <osl::Player P>
 bool
-#if (defined __GNUC__) && (! defined MINIMAL)
+#if (defined __GNUC__) && (! defined GPSONE)
 __attribute__ ((noinline))
 #endif
  osl::checkmate::
