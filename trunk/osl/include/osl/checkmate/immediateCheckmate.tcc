@@ -393,7 +393,7 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state, Position target,
 		 King8Info canMoveMask,Move& bestMove)
 {
-  assert(! EffectUtil::isKingInCheck(P, state));
+  assert(! state.inCheck());
   typedef misc::GeneralMask<unsigned int> mask_t;
   mask_t mask2=mask_t::makeDirect(canMoveMask.value>>24);
   while(mask2.any()){
@@ -433,7 +433,7 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMove(NumEffectState const& state, King8Info canMoveMask,
 		 Position target, Move& bestMove)
 {
-  assert(! EffectUtil::isKingInCheck(P, state));
+  assert(! state.inCheck());
   assert(target.isOnBoard());
 
   if(hasCheckmateMove<P,true>(state,target,canMoveMask,bestMove)) return true;

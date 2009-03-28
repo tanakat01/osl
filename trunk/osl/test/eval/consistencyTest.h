@@ -23,7 +23,7 @@ namespace osl
 {
   inline bool quiet_position(int progress_b, int progress_w, const NumEffectState& state, Move m) 
   {
-    if (EffectUtil::isKingInCheck(state.getTurn(), state)) 
+    if (state.inCheck() )
       return false;
 #if 0
     if (progress_b + progress_w < 13 && m.capturePtype() == PTYPE_EMPTY
@@ -88,7 +88,7 @@ void consistencyTestExpect(int threshold=0)
       const int value = eval.expect(state, m);
       const int progress_b = progress::Effect5x3(state).progress16(BLACK).value();
       const int progress_w = progress::Effect5x3(state).progress16(WHITE).value();
-      const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+      const bool in_check = state.inCheck();
       ApplyMoveOfTurn::doMove(state, m);
       eval.update(state, m);	// update with new state
       if (threshold == 0 

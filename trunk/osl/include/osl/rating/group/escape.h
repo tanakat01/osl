@@ -112,7 +112,7 @@ namespace osl
       }
       int findMatch(const NumEffectState& state, Move move, const RatingEnv& env) const
       {
-	if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	if (! state.inCheck())
 	  return -1;
 	const Ptype self = move.ptype();
 	const int index = self-PTYPE_PIECE_MIN;

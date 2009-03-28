@@ -156,7 +156,7 @@ setUpAttackNode(CheckHashRecord *record)
 #ifndef NDEBUG
   check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
-  const bool in_check = EffectUtil::isKingInCheck(P, *state);
+  const bool in_check = state->inCheck();
   King8Info info = state->king8Info(alt(P));
 #if ((! defined CHECKMATE_A3) || (! defined CHECKMATE_D2))
   // fixed_searcher を使う場合は不要

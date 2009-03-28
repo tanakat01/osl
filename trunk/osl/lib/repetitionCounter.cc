@@ -105,8 +105,7 @@ push(const HashKey& new_key, bool is_check)
 void osl::RepetitionCounter::
 push(const HashKey& key, const NumEffectState& state)
 {
-  const bool is_check
-    = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool is_check = state.inCheck();
   push(key, is_check);
 }
 

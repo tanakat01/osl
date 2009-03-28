@@ -204,7 +204,7 @@ FeatureSet::generateRating(const NumEffectState& state, const RatingEnv& env,
   in_pv_or_all = true;
 #endif
   MoveVector moves;
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   // generate legal moves except for pawn drop checkmate
   if (in_check)
     GenerateEscapeKing::generate(state, moves);
@@ -418,7 +418,7 @@ static const osl::CArray<int, 10> score_to_depth_kingescape = {{
 int osl::rating::
 FeatureSet::logProbTakeBack(const NumEffectState& state, const RatingEnv& env, Move move) const
 {
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   const int score = makeRate(state, in_check, env, move).rating();
   if (score >= 1000) {
     const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
@@ -430,7 +430,7 @@ int osl::rating::
 FeatureSet::logProbSeePlus(const NumEffectState& state, const RatingEnv& env,
 			   Move move) const
 {
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   const int score = makeRate(state, in_check, env, move).rating();
   if (score >= 1000) {
     const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
@@ -442,7 +442,7 @@ int osl::rating::
 FeatureSet::logProbKingEscape(const NumEffectState& state, const RatingEnv& env,
 			      Move move) const
 {
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   const int score = makeRate(state, in_check, env, move).rating();
   if (score >= 1000) {
     const int score_index = std::min((score - sc_start)/sc_width, sc_length-1);
@@ -632,7 +632,7 @@ const std::string osl::rating::
 FeatureSet::annotate(const NumEffectState& state, 
 		     const RatingEnv& env, Move move) const
 {
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   vector<std::pair<int, std::string> > values;
   for (size_t j=0; j<groups.size(); ++j) {
     if (in_check && ! effectiveInCheck(j))

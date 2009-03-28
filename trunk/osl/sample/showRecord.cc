@@ -29,7 +29,7 @@ void processKifu (osl::vector<Move> const& moves)
   std::cout << state << std::endl;
   for (size_t i=0; i<moves.size (); ++i)
     {
-      if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
+      if (state.inCheck(alt(state.getTurn())))
       {
 	// 自分の手番で相手の王が利きがある => 直前の手が非合法手
 	std::cerr << "e"; // state;

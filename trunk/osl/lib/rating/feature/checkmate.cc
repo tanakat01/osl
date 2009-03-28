@@ -9,8 +9,8 @@ struct osl::rating::Threatmate::Helper
   NumEffectState& state;
   void operator()(Position) 
   {
-    if (EffectUtil::isKingInCheck(state.getTurn(), state)
-	|| EffectUtil::isKingInCheck(alt(state.getTurn()), state)) {
+    if (state.inCheck(state.getTurn())
+	|| state.inCheck(alt(state.getTurn()))) {
       result = false;
       return;
     }

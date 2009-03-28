@@ -46,29 +46,6 @@ namespace osl
 
 
     /** 
-     * Player P の王に敵から利きがあるかどうかを調べる
-     */
-    static bool isKingInCheck(Player P, const NumEffectState& state)
-    {
-      const Position king_position=state.getKingPosition(P);
-      // 詰将棋では自玉がないこともある．
-      if (king_position.isPieceStand()) 
-	return false;
-      return state.hasEffectBy(alt(P), king_position);
-    }
-    /** 
-     * Player P の王に利きのある敵の駒を調べる
-     * @return 利きが無ければ Piece::EMPTY() を返す
-     */
-    static Piece kingAttackPiece(Player P, const NumEffectState& state)
-    {
-      const Position king_position = state.getKingPosition(P);
-      // 詰将棋では自玉がないこともある．
-      if (king_position.isPieceStand()) 
-	return Piece::EMPTY();
-      return state.hasEffectPiece(alt(P), king_position);
-    }
-    /** 
      * target にある利きを全て表示する
      */
     static void showEffect(const NumEffectState& state, Position target,

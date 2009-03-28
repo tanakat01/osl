@@ -335,7 +335,7 @@ namespace osl
     }
     void add(const NumEffectState& state, const RatedMoveVector& moves, Move selected)
     {
-      if (moves.empty() || EffectUtil::isKingInCheck(state.getTurn(), state))
+      if (moves.empty() || state.inCheck())
 	return;
       const int highest = moves[0].rating();
       const RatedMove *found = moves.find(selected);
@@ -536,7 +536,7 @@ size_t num_positions = 0;
 void test_position(const FeatureSet& f, Move next_move, Move last_move, const RatingEnv& env,
 		   const NumEffectState& state, const eval::ProgressEval& eval)
 {
-  const bool in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+  const bool in_check = state.inCheck();
   RatedMoveVector moves;
   f.generateRating(state, env, 2000, moves);
 
@@ -684,7 +684,7 @@ void test_record(const FeatureSet& f,
   env.make(state);
   eval::ProgressEval eval(state);
   for (size_t i=0; i<moves.size(); ++i) {
-    if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
+    if (state.inCheck(alt(state.getTurn())))
       break;			// illegal
 
     const Move move = moves[i];

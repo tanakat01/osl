@@ -54,7 +54,7 @@ proofWin(state_t& state, ProofOracleAttack<Attacker> oracle, Move& best_move)
   check_assert(state.getTurn() == Attacker);
   this->state = &state;
   fixed_searcher.setState(state);
-  if ((! EffectUtil::isKingInCheck(Attacker, state))
+  if ((! state.inCheck())
       && ImmediateCheckmate::hasCheckmateMove<Attacker>(state, best_move)) {
     assert(state.isValidMove(best_move));
     return true;
@@ -133,10 +133,10 @@ defense(ProofOracleDefense<Attacker> oracle)
   check_assert(oracle.isValid());
   const Player Defense = PlayerTraits<Attacker>::opponent;
 
-  const bool illegal = EffectUtil::isKingInCheck(Attacker, *state);
+  const bool illegal = state->inCheck(Attacker);
   if (illegal)
     return ProofDisproof::NoCheckmate();
-  const bool check = EffectUtil::isKingInCheck(Defense, *state);
+  const bool check = state->inCheck();
   if (! check)
     return ProofDisproof::NoCheckmate();
 

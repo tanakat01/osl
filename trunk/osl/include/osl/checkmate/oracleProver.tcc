@@ -234,7 +234,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   if (record->needMoveGeneration())
   {
     Move check_move;
-    if ((! EffectUtil::isKingInCheck(P, *state))
+    if ((! state->inCheck())
 	&& ImmediateCheckmate::hasCheckmateMove<P>(*state, check_move))
     {
       CheckMove best_move(check_move);
