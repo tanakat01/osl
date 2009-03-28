@@ -135,6 +135,7 @@ HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections
 void osl::game_playing::
 HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, search::SimpleHashTable& table)
 {
+  const Player Turn = gstate.state().getTurn();
   NumEffectState state(gstate.getInitialState());
   MoveStack history = gstate.moveHistory();
   HashKey key(state);
@@ -145,7 +146,8 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
       return;
     }
     const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
-    if (pv.root == key) {
+    if (pv.root == key && state.getTurn() == Turn) {
+      std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
       HashKey cur = key.newHashWithMove(pv.move);
       // std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
       const vector<Move>& moves = pv.moves;
