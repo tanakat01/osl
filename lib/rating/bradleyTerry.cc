@@ -131,7 +131,7 @@ BradleyTerry::accumulate(size_t g, size_t first, size_t last, valarray_t& wins, 
 	goto next;
       {
 	const Player turn = state.getTurn();
-	if (! EffectUtil::isKingInCheck(turn, state)
+	if (! state.inCheck()
 	    && ImmediateCheckmate::hasCheckmateMove(turn, state))
 	  break;
       }

@@ -865,7 +865,7 @@ static void testDropFile(const std::string& fileName){
   NumEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+    if (! state.inCheck())
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);
@@ -933,7 +933,7 @@ static void testMoveFile(const std::string& fileName){
   NumEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+    if (! state.inCheck())
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);

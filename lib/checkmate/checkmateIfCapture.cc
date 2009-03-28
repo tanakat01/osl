@@ -31,7 +31,7 @@ bool osl::checkmate::
 CheckmateIfCapture::cannotCapture(NumEffectState& state, 
 				  Position last_to, int depth)
 {
-  if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
+  if (state.inCheck(alt(state.getTurn())))
     return false;		// 前の手が自殺
 
   using namespace move_generator;

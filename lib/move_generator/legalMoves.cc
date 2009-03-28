@@ -12,7 +12,7 @@
 void osl::move_generator::
 LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
 {
-  if (EffectUtil::isKingInCheck(state.getTurn(), state))
+  if (state.inCheck())
   {
     // 王手がかかっている時は防ぐ手のみを生成
     GenerateEscapeKing::generate(state, moves);

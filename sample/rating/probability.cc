@@ -36,7 +36,7 @@ int main()
     env.make(state);
     progress::Effect5x3 progress(state);
     for (size_t i=0; i<moves.size(); ++i) {
-      if (EffectUtil::isKingInCheck(alt(state.getTurn()), state))
+      if (state.inCheck(alt(state.getTurn())))
 	break;			// illegal
 
       const Move move = moves[i];    

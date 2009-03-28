@@ -145,7 +145,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
   // Pが指した後でPの王に利きがある => 直前の手が非合法手
-  if (EffectUtil::isKingInCheck(P, state())) {
+  if (state().inCheck(P)) {
     return this->minusInfty(P);
   }
   this->eval.update(state(), moved.getMove());
@@ -166,7 +166,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     record = record_if_unavailable.get(); // memorize してはいけない
   }
   setCurrentRecord(record);
-  record->is_king_in_check = EffectUtil::isKingInCheck(Turn, state());
+  record->is_king_in_check = state().inCheck();
 #if 0
   // harmful now
   if (pass_count.loopByBothPass()) {
@@ -488,7 +488,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
     this->move_type[this->curDepth()] = common_t::PASS;
   }
   case common_t::PASS:
-    assert(record->is_king_in_check == EffectUtil::isKingInCheck(P, state()));
+    assert(record->is_king_in_check == state().inCheck());
     this->move_type[this->curDepth()] = common_t::ALL;
     if (tryPass(record, P)) {
       const int pass_consumption = (curLimit() >= 800) ? 300 : 200;
@@ -604,7 +604,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 #endif
   // 探索前に ThreatmateState を設定
   record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
-			      EffectUtil::isKingInCheck(P, state()));
+			      state().inCheck());
 
   MoveLogProb best_move;	// invalidated
   int best_value = this->minusInfty(P);
@@ -933,14 +933,14 @@ template <osl::Player P>
 int osl::search::AlphaBeta2Tree<EvalT>::
 quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threatmate)
 {
-  assert(! EffectUtil::isKingInCheck(alt(P), state()));
+  assert(! state().inCheck(alt(P)));
 
   initPV();
   // depth_node_count_quiesce[this->curDepth()]++;
   // ++node_count;
 
   SimpleHashRecord& record = *lastRecord();
-  assert(record.is_king_in_check == EffectUtil::isKingInCheck(P, state()));
+  assert(record.is_king_in_check == state().inCheck());
   assert(depth_left > 0);
   
   int best_value = this->minusInfty(P);
@@ -1009,7 +1009,7 @@ template <osl::Player P>
 int osl::search::AlphaBeta2Tree<EvalT>::
 quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
 {
-  if (EffectUtil::isKingInCheck(alt(P), state())) {
+  if (state().inCheck(alt(P))) {
     return this->minusInfty(alt(P));
   }
 
@@ -1018,7 +1018,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   ++node_count;
 
   SimpleHashRecord record;
-  record.is_king_in_check = EffectUtil::isKingInCheck(P, state());
+  record.is_king_in_check = state().inCheck();
 
   DualThreatmateState threatmate;
   threatmate.update(P, &parent_threatmate, record.is_king_in_check);
@@ -1658,7 +1658,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   this->setRootRecord(record);
   assert(this->rootRecord() == record);
   assert(this->hasLastRecord() && this->lastRecord() == record);
-  record->is_king_in_check = EffectUtil::isKingInCheck(P, this->state());
+  record->is_king_in_check = this->state().inCheck();
 
   if (limit == 0) {
     int result = this->template quiesce<P>(fullWindow(P));
@@ -1908,7 +1908,7 @@ void osl::search::AlphaBeta2<EvalT>::makeMove(Move move)
     = this->table->allocate(this->currentHash(), this->curLimit());
   assert(record);
   this->move_type[this->curDepth()] = base_t::INITIAL;
-  record->is_king_in_check = EffectUtil::isKingInCheck(this->state().getTurn(), this->state());
+  record->is_king_in_check = this->state().inCheck();
   this->setCurrentRecord(record);
 }
 

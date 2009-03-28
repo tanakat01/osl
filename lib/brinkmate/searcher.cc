@@ -143,7 +143,7 @@ Searcher::search(NumEffectState& state,
   root_conf.defense_checkmate_node = rnode;
 
   // test root threatmate by defender
-  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+  if (! state.inCheck())
   {
     const bool root_threatmate
       = this->state.isThreatmateState(root_conf.threatmate_node);
@@ -210,8 +210,7 @@ void osl::brinkmate::
 Searcher::setUpAttack(BrinkmateRecord *record)
 {
   const int depth_left = depthLeft();
-  const bool in_check
-    = EffectUtil::isKingInCheck(state.turn(), state.state());
+  const bool in_check = state.state().inCheck();
   if ((record->conf.threatmate_node < root_conf.threatmate_node)
       || (record->conf.checkmate_node < root_conf.checkmate_node)
       || (record->conf.defense_checkmove_count 
@@ -316,7 +315,7 @@ Searcher::attack(BrinkmateRecord *record, Move todo)
   const bool take_back 
     = state.lastMove().isNormal() && (last_move.to() == todo.to()) 
     && (! state.state().hasEffectBy(alt(todo.player()), todo.to()));
-  const bool in_check = EffectUtil::isKingInCheck(state.turn(), state.state());
+  const bool in_check = state.state().inCheck();
   state.push(todo, take_back || in_check);
   const BrinkmateResult result = defense();
   state.pop();
@@ -514,7 +513,7 @@ Searcher::defense()
   if (state.isWinningState(0))
     return INVERSE_CHECKMATE;
   const int depth_left = depthLeft();
-  const bool in_check = EffectUtil::isKingInCheck(state.turn(), state.state());
+  const bool in_check = state.state().inCheck();
 
   if (depth_left <= 0)
   {

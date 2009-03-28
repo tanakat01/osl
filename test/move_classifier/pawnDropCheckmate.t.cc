@@ -159,7 +159,7 @@ void PawnDropCheckmateTest::testFile(const std::string& filename)
   {
     ApplyMoveOfTurn::doMove(sstate, moves[i]);
     const Player turn = sstate.getTurn();
-    if (EffectUtil::isKingInCheck(turn, sstate))
+    if (sstate.inCheck())
       break;
 
     const Position target = sstate.getKingPosition(alt(turn));

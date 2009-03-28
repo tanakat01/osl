@@ -70,7 +70,7 @@ void MoveGeneratorTest::testCopy()
       const int limit = 600;
       // generate all
       SimpleHashRecord record;
-      record.is_king_in_check = EffectUtil::isKingInCheck(sstate.state().getTurn(), sstate.state());
+      record.is_king_in_check = sstate.state().inCheck();
       eval::ProgressEval eval(sstate.state());
 
       gen.init(limit, &record, eval, sstate.state(), true, Move());
@@ -120,7 +120,7 @@ void MoveGeneratorTest::testAllMoves()
       LegalMoves::generate(state, all_moves);
 
       SimpleHashRecord record;
-      record.is_king_in_check = EffectUtil::isKingInCheck(state.getTurn(), state);
+      record.is_king_in_check = state.inCheck();
       eval::ProgressEval eval(state);
       SearchState2 sstate(state, checkmate);
       gen.init(2000, &record, eval, state, true, Move());

@@ -139,7 +139,7 @@ void qsearch(const char *filename)
 	{
 	  std::cerr << state << "\n";
 	  std::cerr << ev.value() << " " ;
-	  if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+	  if (! state.inCheck())
 	    std::cerr  << ((state.getTurn() == BLACK)
 			   ? qs.template staticValueWithThreat<BLACK>(ev) 
 			   : qs.template staticValueWithThreat<WHITE>(ev)) << " ";

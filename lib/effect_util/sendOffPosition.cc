@@ -56,7 +56,7 @@ Table::Table()
 
 template <osl::Player Attack>
 void
-#ifdef __GNUC__
+#if (defined __GNUC__) && (! defined MINIMAL)
 __attribute__ ((used))
 #endif
   osl::effect_util::

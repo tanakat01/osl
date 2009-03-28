@@ -308,7 +308,7 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 
 template <bool show_error>
 bool
-#ifdef __GNUC__
+#if (defined __GNUC__) && (! defined MINIMAL)
 __attribute__ ((used))
 #endif
 osl::state::NumEffectState::isAlmostValidMove(Move move) const{

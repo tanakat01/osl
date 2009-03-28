@@ -173,7 +173,7 @@ namespace osl
       {
 	const Player Turn = PlayerTraits<P>::opponent;
 	assert(state->getTurn() == Turn);
-	if (EffectUtil::isKingInCheck(alt(Turn), *state))
+	if (state->inCheck(alt(Turn)))
 	{
 	  is_invalid = true;
 	  return;
@@ -596,7 +596,7 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
   assert(last_move.player() == alt(P));
   
   // 自殺手を手生成でフィルタすると遅くなるので動かしてからチェック
-  if (EffectUtil::isKingInCheck(alt(P), state.state()))
+  if (state.state().inCheck(alt(P)))
     return base_t::winByFoul(P);
 
   assert(state.hasLastRecord());
@@ -638,7 +638,7 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
     assert((! record->isVisited()) || state.abort(Move::INVALID()));
 #endif
     record->setVisited();
-    const bool is_king_in_check = EffectUtil::isKingInCheck(P, state.state());
+    const bool is_king_in_check = state.state().inCheck();
     record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
 			      is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
@@ -820,7 +820,7 @@ searchMain(QuiescenceRecord *record,
     ev.update(state.state(), last_move);
     need_eval_update = AfterUpdate;
   }
-  const bool is_king_in_check = EffectUtil::isKingInCheck(P, state.state());
+  const bool is_king_in_check = state.state().inCheck();
   MoveVector moves;
   if (is_king_in_check)
   {
@@ -1713,7 +1713,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   
   ++node_count;
   assert(EvalTraits<P>::notLessThan(beta, alpha));
-  if (EffectUtil::isKingInCheck(alt(P), state.state()))
+  if (state.state().inCheck(alt(P)))
     return base_t::winByFoul(P);
   if (last_move.isPass())
     return ev.value();
@@ -1721,7 +1721,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   const Position last_to = last_move.to();
   MoveVector moves;
   const Piece last_move_piece = state.state().getPieceOnBoard(last_to);
-  const Piece king_attack_piece = EffectUtil::kingAttackPiece(P, state.state());
+  const Piece king_attack_piece = state.state().hasEffectPiece(alt(P), state.state().getKingPosition(P));
   const bool check_by_lance = (king_attack_piece.ptype() == LANCE);
   int cur_val;
   if (king_attack_piece != Piece::EMPTY())
@@ -1770,7 +1770,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
 		      QuiescenceThreat& threat1, QuiescenceThreat& threat2)
 {
   assert(alpha % 2);
-  assert(! EffectUtil::isKingInCheck(P, state.state()));
+  assert(! state.state().inCheck());
   const int static_value = ev.value();
   if (EvalTraits<P>::notLessThan(alpha, static_value))
     return static_value;
@@ -1797,7 +1797,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
   const Move last_move = state.lastMove();
   state.pushPass();
 
-  assert(! EffectUtil::isKingInCheck(O, state.state()));
+  assert(! state.state().inCheck());
 
   assert(EvalTraits<O>::betterThan(o_beta1, threat1.value));
   assert(EvalTraits<O>::betterThan(o_beta2, threat1.value));

@@ -81,7 +81,7 @@ namespace osl
       }
       bool match(const NumEffectState& state, Move move, const RatingEnv&) const
       {
-	return EffectUtil::isKingInCheck(state.getTurn(), state)
+	return state.inCheck()
 	  && move.ptype() == ptype;
       }
       bool effectiveInCheck() const { return true; }

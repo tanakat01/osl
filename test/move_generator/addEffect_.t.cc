@@ -541,7 +541,7 @@ static bool isAddEffectMove(const State& state_org,Position pos,Move move){
     }
   }
   return flag
-    && (! EffectUtil::isKingInCheck(alt(state.getTurn()), state)); // 自殺
+    && (! state.inCheck(alt(state.getTurn()))); // 自殺
 }
 
 template<typename State>
@@ -550,7 +550,7 @@ static void testMoveFile(const std::string& fileName){
   State state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
-    if (! EffectUtil::isKingInCheck(state.getTurn(), state))
+    if (! state.inCheck())
     {				// 王手以外の状況でテスト
       MoveVector allMoves;
       Store store(allMoves);
