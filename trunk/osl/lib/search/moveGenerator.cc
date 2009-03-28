@@ -497,7 +497,7 @@ MoveGenerator::generateAll(Player P, const SearchState2& state,
 
 template <osl::Player P>
 void
-#if (defined __GNUC__) && (! defined MINIMAL)
+#if (defined __GNUC__) && (! defined GPSONE)
 __attribute__ ((used))
 #endif
   osl::search::
