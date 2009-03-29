@@ -60,16 +60,18 @@ namespace osl
 	  if (DIR == U || DIR == D || DIR == L || DIR == R) {
 	    mask_t m = state.selectLong<ROOK>(from, alt(P));
 	    if (m.any()) {
-	      Piece attack = state.longEffectOfDirection(P, KingTraits<P>::index, inverse(DIR));
-	      if (attack.number() == m.takeOneBit())
+	      const Piece rook = state.getPieceOf(m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32);
+	      if (Board_Table.getShortOffset(Offset32(from, rook.position()))
+		  == DirectionPlayerTraits<DIR,P>::offset())
 		return;
 	    }
 	  }
 	  if (DIR == UL || DIR == UR || DIR == DL || DIR == DR) {
 	    mask_t m = state.selectLong<BISHOP>(from, alt(P));
 	    if (m.any()) {
-	      Piece attack = state.longEffectOfDirection(P, KingTraits<P>::index, inverse(DIR));
-	      if (attack.number() == m.takeOneBit())
+	      const Piece bishop = state.getPieceOf(m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32);
+	      if (Board_Table.getShortOffset(Offset32(from, bishop.position()))
+		  == DirectionPlayerTraits<DIR,P>::offset())
 		return;
 	    }
 	  }
