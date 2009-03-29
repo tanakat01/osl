@@ -58,6 +58,8 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testSelectLong);
   CPPUNIT_TEST(testEffected);
 
+  CPPUNIT_TEST(testKingMobility);
+
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::NumEffectState state;
@@ -93,7 +95,8 @@ public:
   void testEffectPtype();
   void testChangedEffect();
   void testSelectLong();
-  void testEffected(); 
+  void testEffected();
+  void testKingMobility();
 };
 
 
@@ -986,6 +989,41 @@ void EffectTest::testEffected()
       testEffectedState(state,moves[i]);
     }
   }
+}
+
+void EffectTest::testKingMobility()
+{
+  NumEffectState state=CsaString(
+    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+    "P2 *  *  *  *  * -GI-KI *  *\n"
+    "P3 * +RY *  * +UM * -KI-FU-FU\n"
+    "P4 *  * +FU-FU *  *  *  *  *\n"
+    "P5 *  * -KE * +FU *  * +FU *\n"
+    "P6-KE *  * +FU+GI-FU *  * +FU\n"
+    "P7 *  * -UM *  *  *  *  *  *\n"
+    "P8 *  *  *  *  *  *  *  *  * \n"
+    "P9 * +OU * -GI *  *  *  * -NG\n"
+    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+    "P-00KI00KY00FU00FU\n"
+    "P-00AL\n"
+    "+\n").getInitialState();
+  CPPUNIT_ASSERT_EQUAL(Position(8, 10), state.getKingMobility(BLACK, U));
+  CPPUNIT_ASSERT_EQUAL(Position(8, 3), state.getKingMobility(BLACK, D));
+  CPPUNIT_ASSERT_EQUAL(Position(6, 9), state.getKingMobility(BLACK, L));
+  CPPUNIT_ASSERT_EQUAL(Position(10, 9), state.getKingMobility(BLACK, R));
+  CPPUNIT_ASSERT_EQUAL(Position(5, 6), state.getKingMobility(BLACK, DL));
+  CPPUNIT_ASSERT_EQUAL(Position(7, 10), state.getKingMobility(BLACK, UL));
+  CPPUNIT_ASSERT_EQUAL(Position(10, 7), state.getKingMobility(BLACK, DR));
+  CPPUNIT_ASSERT_EQUAL(Position(9, 10), state.getKingMobility(BLACK, UR));
+
+  CPPUNIT_ASSERT_EQUAL(Position(3, 2), state.getKingMobility(WHITE, U));
+  CPPUNIT_ASSERT_EQUAL(Position(3, 0), state.getKingMobility(WHITE, D));
+  CPPUNIT_ASSERT_EQUAL(Position(2, 1), state.getKingMobility(WHITE, L));
+  CPPUNIT_ASSERT_EQUAL(Position(8, 1), state.getKingMobility(WHITE, R));
+  CPPUNIT_ASSERT_EQUAL(Position(4, 2), state.getKingMobility(WHITE, UR));
+  CPPUNIT_ASSERT_EQUAL(Position(4, 0), state.getKingMobility(WHITE, DR));
+  CPPUNIT_ASSERT_EQUAL(Position(1, 3), state.getKingMobility(WHITE, UL));
+  CPPUNIT_ASSERT_EQUAL(Position(2, 0), state.getKingMobility(WHITE, DL));
 }
 // ;;; Local Variables:
 // ;;; mode:c++
