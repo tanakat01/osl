@@ -27,7 +27,7 @@ namespace osl
 	while(Piece::isEmptyNum(num=state.getPieceAt(pos).number()))
 	  pos-=offset;
 	if(Piece::isEdgeNum(num)) return;
-	int num1=state.getEffectedNumTable()[num][DIR];
+	int num1=state.longEffectNumTable()[num][DIR];
 	if(Piece::isPieceNum(num1) && onBoard.test(num1)){
 	  pins.set(num);
 	}
@@ -198,7 +198,7 @@ namespace osl
 	else{
 	  if(state.getPieceAt(pos).pieceIsBlack()) return;
 	}
-	int num1=state.getEffectedNumTable()[num][DIR];
+	int num1=state.longEffectNumTable()[num][DIR];
 	if(!Piece::isPieceNum(num1)) return;
 	if(Defense==BLACK){
 	  if(!state.getPieceOf(num1).pieceIsBlack())

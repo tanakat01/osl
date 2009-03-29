@@ -39,6 +39,11 @@ namespace osl
     return d>=LONG_UL;
   }
 
+  inline Direction inverse(Direction d){
+    assert(d <= DR);
+    return static_cast<Direction>(7 - d);
+  }
+
   bool isValid(Direction d);
   
   inline Direction longToShort(Direction d){
