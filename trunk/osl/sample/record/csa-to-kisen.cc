@@ -1,8 +1,11 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/state/numEffectState.h"
+#include "osl/record/ki2.h"
 #include "osl/record/kisen.h"
 #include "osl/record/csaRecord.h"
 
+#include <boost/algorithm/string/predicate.hpp>
+#include <boost/algorithm/string/trim.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
@@ -10,7 +13,7 @@
 #include <fstream>
 
 static void convert(const std::string &kisen_filename,
-		    const std::vector<std::string> &csa_files,
+		    const std::vector<std::string> &files,
 		    bool output_ipx)
 {
   std::ofstream ofs(kisen_filename.c_str());
@@ -27,10 +30,26 @@ static void convert(const std::string &kisen_filename,
     ipx_writer.reset(new osl::record::KisenIpxWriter(*ipx_ofs));
   }
 
-  for (size_t i = 0; i < csa_files.size(); ++i)
+  for (size_t i = 0; i < files.size(); ++i)
   {
-    osl::record::csa::CsaFile csa(csa_files[i]);
-    osl::record::Record record = csa.getRecord();
+    osl::record::Record record;
+    const std::string& filename = files[i];
+    if (boost::algorithm::iends_with(filename, ".csa"))
+    {
+      const osl::record::csa::CsaFile csa(filename);
+      record = csa.getRecord();
+    }
+    else if (boost::algorithm::iends_with(filename, ".ki2"))
+    {
+      const osl::Ki2File ki2(filename);
+      record = ki2.getRecord();
+    }
+    else
+    {
+      std::cerr << "Unknown file type: " << filename << "\n";
+      continue;
+    }
+
     ks.save(&record);
     if (output_ipx)
     {
@@ -67,8 +86,8 @@ int main(int argc, char **argv)
     boost::program_options::notify(vm);
     if (vm.count("help"))
     {
-      std::cerr << "Usage: " << argv[0] << " [options] csa-files"
-		<< std::endl;
+      std::cerr << "Usage: " << argv[0] << " [options] csa-files | ki2-files \n";
+      std::cerr << "       " << argv[0] << " [options]\n";
       std::cout << command_line_options << std::endl;
       return 0;
     }
@@ -77,14 +96,29 @@ int main(int argc, char **argv)
   {
     std::cerr << "error in parsing options" << std::endl
 	      << e.what() << std::endl;
-    std::cerr << "Usage: " << argv[0] << " [options] csa-files" << std::endl;
+    std::cerr << "Usage: " << argv[0] << " [options] csa-files | ki2-files\n";
+    std::cerr << "       " << argv[0] << " [options]\n";
     std::cerr << command_line_options << std::endl;
     return 1;
   }
 
-  const std::vector<std::string> csa_files =
-    vm["input-file"].as< std::vector<std::string> >();
-  convert(kisen_filename, csa_files, output_ipx);
+  std::vector<std::string> files;
+  if (vm.count("input-file"))
+  {
+    const std::vector<std::string> temp = vm["input-file"].as<std::vector<std::string> >();
+    files.insert(files.end(), temp.begin(), temp.end());
+  }
+  else
+  {
+    std::string line;
+    while(std::getline(std::cin , line))
+    {
+      boost::algorithm::trim(line);
+      files.push_back(line);
+    }
+  }
+
+  convert(kisen_filename, files, output_ipx);
 
   return 0;
 }
