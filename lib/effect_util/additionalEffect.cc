@@ -14,7 +14,7 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
     const Position p = state.getPieceOf(num).position();
     const Direction d=Board_Table.getLongDirection<BLACK>(Offset32(target,p));
     if(!isLong(d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
-    const int num1=state.getEffectedNumTable()[num][longToShort(d)];
+    const int num1=state.longEffectNumTable()[num][longToShort(d)];
     if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
   }
   return false;

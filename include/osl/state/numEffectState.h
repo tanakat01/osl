@@ -86,13 +86,48 @@ namespace osl
       {
 	effects.mobilityTable.set(d,num,pos);
       }
-      Position getKingMobility(Player p,Direction d) const
+      Position kingMobilityAbs(Player p, Direction d) const
       {
 	return Position::makeDirect(king_mobility[p][d]);
       }
-      const EffectedNumTable& getEffectedNumTable() const
+      /** 
+       * 玉がd方向にどこまで動けるかを返す
+       * @param p 注目する玉のプレイヤ
+       * @param d piece からみた向き
+       */
+      Position kingMobilityOfPlyaer(Player p, Direction d) const
+      {
+	if (p == BLACK)
+	  d = inverse(d);
+	return kingMobilityAbs(p, d);
+      }
+      const EffectedNumTable& longEffectNumTable() const
       {
 	return effects.effectedNumTable;
+      }
+      /** 
+       * pieceのd方向から長い利きがある場合にその駒を返す。
+       * @param d piece からみた向き
+       */
+      const Piece longEffectOfDirection(Player owner, Piece piece, Direction d) const
+      {
+	assert(piece.isPiece());
+	assert(piece.owner() == owner);
+	if (owner == BLACK)
+	  d = inverse(d);
+	const int num = effects.effectedNumTable[piece.number()][d];
+	if (num == EMPTY_NUM)
+	  return Piece::EMPTY();
+	return getPieceOf(num);
+      }
+      const Piece longEffectOfDirection(Piece piece, Direction d) const
+      {
+	assert(piece.isPiece());
+	return longEffectOfDirection(piece.owner(), piece, d);
+      }
+      const Piece longEffectOfDirection(Position square, Direction d) const
+      {
+	return longEffectOfDirection(getPieceOnBoard(square), d);
       }
       template <Ptype PTYPE>
       const mask_t effectBit(Player P, Position target) const 
@@ -154,7 +189,7 @@ namespace osl
 	  pos-=offset;
 	king_mobility[defense][DIR]=static_cast<unsigned char>(pos.uintValue());
 	if(Piece::isEdgeNum(num)) return;
-	int num1=getEffectedNumTable()[num][DIR];
+	int num1=longEffectNumTable()[num][DIR];
 	if(Piece::isPieceNum(num1) && onBoard.test(num1)){
 	  pins.set(num);
 	}
@@ -180,7 +215,7 @@ namespace osl
 	  pos-=offset;
 	king_mobility[defense][shortD]=static_cast<unsigned char>(pos.uintValue());
 	if(Piece::isEdgeNum(num)) return;
-	int num1=getEffectedNumTable()[num][shortD];
+	int num1=longEffectNumTable()[num][shortD];
 	if(Piece::isPieceNum(num1) && getOnBoardMask(alt(defense)).test(num1)){
 	  pin_or_open[defense].set(num);
 	}

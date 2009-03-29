@@ -131,7 +131,7 @@ namespace osl
 	  Piece p;
 	  Position pos1;
 	  if(isAttackToKing){
-	    pos1=state.getKingMobility(alt(P),shortD);
+	    pos1=state.kingMobilityAbs(alt(P),shortD);
 	    if(state.getMobility(shortD,piece_num)!=pos1) return;
 	    p=state.getPieceAt(pos1);
 	  }

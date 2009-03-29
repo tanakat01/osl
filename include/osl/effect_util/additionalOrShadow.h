@@ -28,7 +28,7 @@ namespace osl
 	  if(!isLong(long_d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
 	  Direction d=longToShort(long_d);
 	  for(;;){
-	    num=state.getEffectedNumTable()[num][d];
+	    num=state.longEffectNumTable()[num][d];
 	    if(Piece::isEmptyNum(num) || state.getPieceOf(num).owner()!=attack)
 	      break;
 	    if (++result >= count_max)
