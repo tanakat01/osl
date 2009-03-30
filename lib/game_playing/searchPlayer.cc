@@ -12,7 +12,6 @@
 #include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/searchMoveList.h"
-#include "osl/search/hashRejections.h"
 #include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/enter_king/enterKing.h"
@@ -52,7 +51,6 @@ osl::game_playing::
 SearchPlayer::SearchPlayer()
   : recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
-    rejections_ptr(new search::HashRejections),
     searching(0),
     plan_stop(false), root_ignore_moves(0),
     pv_history(new PVHistory)
@@ -64,7 +62,6 @@ SearchPlayer::SearchPlayer(const SearchPlayer& copy)
   : ComputerPlayer(copy), config(copy.config),
     recorder_ptr(new CountRecorder()),
     bigram_ptr(new search::BigramKillerMove()),
-    rejections_ptr(new search::HashRejections),
     searching(0), plan_stop(false),
     root_ignore_moves(0),
     pv_history(new PVHistory(*copy.pv_history))
@@ -155,7 +152,6 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
   HistoryToTable::adjustTable(gs, *table_ptr, black_win, config.draw_coef*pawn_value, white_win);
   if (config.save_pv)
     HistoryToTable::setPV(*pv_history, gs, *table_ptr);
-  HistoryToTable::adjustRejections(gs, *rejections_ptr);
   try 
   {
     checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
