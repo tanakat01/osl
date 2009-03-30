@@ -20,7 +20,6 @@ namespace osl
     class SimpleHashTable;
     class BigramKillerMove;
     class TimeAssigned;
-    class HashRejections;
   }
   namespace game_playing
   {
@@ -59,7 +58,6 @@ namespace osl
       boost::shared_ptr<CheckmateSearcher> checkmate_ptr;
       boost::scoped_ptr<search::CountRecorder> recorder_ptr;
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
-      boost::scoped_ptr<search::HashRejections> rejections_ptr;
       volatile bool searching;
       boost::scoped_ptr<search::SearchTimer> searcher;
       /** 探索に入る前に止める */

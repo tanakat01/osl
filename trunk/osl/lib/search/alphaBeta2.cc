@@ -1245,8 +1245,6 @@ struct osl::search::AlphaBeta2Tree<EvalT>::NextMove
   }
 };
 
-static osl::stat::Ratio rejection("rejection");
-
 template <class EvalT>
 template <osl::Player P>
 int osl::search::AlphaBeta2Tree<EvalT>::
@@ -1283,17 +1281,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
       return this->winByFoul(next_sennichite.winner());
     assert(next_sennichite.isNormal());
   }
-
-  if (! this->pass_count.loopByBothPass()
-      && this->hash_rejections.rejectionProbe(new_hash, currentHash())) {
-    rejection.add(1);
-#ifdef REJECTIONS_VERBOSE
-    std::cerr << move << " ";
-    history().dump();
-#endif
-    return this->winByLoop(alt(P));
-  }
-  rejection.add(0);
   
   if (! move.isPass()) {
     // Í¥±Û´Ø·¸³ÎÇ§
@@ -1319,11 +1306,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
       }
     }
   }
-
-  const int hash_rejection_limit = 500;
-  if (this->curLimit() >= hash_rejection_limit)
-    this->hash_rejections.addRejection(state(), currentHash(), move);
-
   // Ãµº÷
   int result;
   NextMove<P> helper(this, search_move, w, &result, in_pv);
@@ -1333,9 +1315,6 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   doUndoMoveOrPass<P,NextMove<P> >
     (new_hash, move, helper);
   this->eval = old_eval;
-
-  if (this->curLimit() >= hash_rejection_limit)
-    this->hash_rejections.clearRejection(state(), currentHash(), move);
   if (move.isPass())
     this->pass_count.dec(P);
 
@@ -1606,9 +1585,6 @@ finish:
 #endif
     std::cerr << "\n";
   }
-  if (this->table->verboseLevel() > 1)
-    rejection.show();
-  rejection.clear();
 
   if (additional_info && ! this->last_root_value.empty()) {
     additional_info->move = last_best_move;
@@ -1957,13 +1933,6 @@ clearNodeDepth()
 {
   base_t::depth_node_count.fill(0);
   base_t::depth_node_count_quiesce.fill(0);  
-}
-
-template <class EvalT>
-void osl::search::AlphaBeta2<EvalT>::
-setRejections(const HashRejections& rejections)
-{
-  this->hash_rejections = rejections;
 }
 
 namespace osl
