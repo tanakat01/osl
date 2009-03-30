@@ -1098,7 +1098,11 @@ void EffectTest::testLongEffectOfDirection()
       "P+00FU00FU00FU\n"
       "P-00KI00KI00GI00FU00FU\n"
       "-\n").getInitialState();
-    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,1)), state.longEffectOfDirection(Position(7,2), UR));
+    CPPUNIT_ASSERT(state.isConsistent());
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(7,2), UR));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,1)), state.longEffectOfDirection(Position(7,2), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(3,2), D));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(3,1)), state.longEffectOfDirection(Position(3,2), U));
   }
 }
 // ;;; Local Variables:
