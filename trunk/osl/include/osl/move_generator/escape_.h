@@ -23,8 +23,6 @@ namespace osl
     /**
      * 逃げる手を生成
      * 生成される手はunique
-     * 王手に関しては以前は結果的に逃げていない手も生成していたが
-     * 修正する予定
      */
     template<Player P,class Action,bool CheapOnly=false>
     class Escape
@@ -60,18 +58,18 @@ namespace osl
 	  if (DIR == U || DIR == D || DIR == L || DIR == R) {
 	    mask_t m = state.selectLong<ROOK>(from, alt(P));
 	    if (m.any()) {
-	      const Piece rook = state.getPieceOf(m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32);
-	      if (Board_Table.getShortOffset(Offset32(from, rook.position()))
-		  == DirectionPlayerTraits<DIR,P>::offset())
+	      const int number = m.takeOneBit() + PtypeFuns<ROOK>::indexNum*32;
+	      const Piece attack = state.longEffectOfDirection(P, KingTraits<P>::index, inverse(DIR));
+	      if (attack.number() == number)
 		return;
 	    }
 	  }
 	  if (DIR == UL || DIR == UR || DIR == DL || DIR == DR) {
 	    mask_t m = state.selectLong<BISHOP>(from, alt(P));
 	    if (m.any()) {
-	      const Piece bishop = state.getPieceOf(m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32);
-	      if (Board_Table.getShortOffset(Offset32(from, bishop.position()))
-		  == DirectionPlayerTraits<DIR,P>::offset())
+	      const int number = m.takeOneBit() + PtypeFuns<BISHOP>::indexNum*32;
+	      const Piece attack = state.longEffectOfDirection(P, KingTraits<P>::index, inverse(DIR));
+	      if (attack.number() == number)
 		return;
 	    }
 	  }
