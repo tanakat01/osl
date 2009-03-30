@@ -1048,40 +1048,58 @@ void EffectTest::testKingMobility()
 
 void EffectTest::testLongEffectOfDirection()
 {
-  NumEffectState state=CsaString(
-    "P1+NY+TO *  *  *  * -OU-KE-KY\n"
-    "P2 *  *  *  *  * -GI-KI *  *\n"
-    "P3 * +RY *  * +UM * -KI-FU-FU\n"
-    "P4 *  * +FU-FU *  *  *  *  *\n"
-    "P5 *  * -KE * +FU *  * +FU *\n"
-    "P6-KE *  * +FU+GI-FU *  * +FU\n"
-    "P7 *  * -UM *  *  *  *  *  *\n"
-    "P8 *  *  *  *  *  *  *  *  * \n"
-    "P9 * +OU * -GI *  *  *  * -NG\n"
-    "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
-    "P-00KI00KY00FU00FU\n"
-    "P-00AL\n"
-    "+\n").getInitialState();
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), UL));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), U));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), UR));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(8,3)), state.longEffectOfDirection(Position(5,3), L));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), R));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), DL));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), D));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), R));
+  {
+    NumEffectState state=CsaString(
+      "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+      "P2 *  *  *  *  * -GI-KI *  *\n"
+      "P3 * +RY *  * +UM * -KI-FU-FU\n"
+      "P4 *  * +FU-FU *  *  *  *  *\n"
+      "P5 *  * -KE * +FU *  * +FU *\n"
+      "P6-KE *  * +FU+GI-FU *  * +FU\n"
+      "P7 *  * -UM *  *  *  *  *  *\n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 * +OU * -GI *  *  *  * -NG\n"
+      "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "P-00KI00KY00FU00FU\n"
+      "P-00AL\n"
+      "+\n").getInitialState();
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), UL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), U));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), UR));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(8,3)), state.longEffectOfDirection(Position(5,3), L));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), D));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(5,3), R));
 
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), UL));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), U));
-  CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,3)), state.longEffectOfDirection(Position(4,2), UR));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), L));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), R));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), DL));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), D));
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), UL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), U));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,3)), state.longEffectOfDirection(Position(4,2), UR));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), L));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), R));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), DL));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), D));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(4,2), R));
 
-  // king?
-  CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(8,3), D));
+    // king?
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.longEffectOfDirection(Position(8,3), D));
+  }
+  {
+    NumEffectState state=CsaString(
+      "P1-KY-KE+GI+KA *  * +RY * -KY\n"
+      "P2 *  * -OU * -KI * +NK *  * \n"
+      "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+      "P4 *  * -FU *  *  *  *  *  * \n"
+      "P5 *  *  *  * +KA *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+      "P8 *  * -NK * +OU *  *  *  * \n"
+      "P9+KY+KE * -HI * +KI+GI * +KY\n"
+      "P+00FU00FU00FU\n"
+      "P-00KI00KI00GI00FU00FU\n"
+      "-\n").getInitialState();
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,1)), state.longEffectOfDirection(Position(7,2), UR));
+  }
 }
 // ;;; Local Variables:
 // ;;; mode:c++

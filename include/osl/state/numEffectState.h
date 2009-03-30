@@ -109,16 +109,21 @@ namespace osl
        * pieceのd方向から長い利きがある場合にその駒を返す。
        * @param d piece からみた向き
        */
+      const Piece longEffectOfDirection(Player owner, int piece, Direction d) const
+      {
+	assert(getPieceOf(piece).isOnBoardByOwner(owner));
+	if (owner == BLACK)
+	  d = inverse(d);
+	const int num = effects.effectedNumTable[piece][d];
+	if (num == EMPTY_NUM)
+	  return Piece::EMPTY();
+	return getPieceOf(num);
+      }
       const Piece longEffectOfDirection(Player owner, Piece piece, Direction d) const
       {
 	assert(piece.isPiece());
 	assert(piece.owner() == owner);
-	if (owner == BLACK)
-	  d = inverse(d);
-	const int num = effects.effectedNumTable[piece.number()][d];
-	if (num == EMPTY_NUM)
-	  return Piece::EMPTY();
-	return getPieceOf(num);
+	return longEffectOfDirection(owner, piece.number(), d);
       }
       const Piece longEffectOfDirection(Piece piece, Direction d) const
       {
