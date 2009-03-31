@@ -25,6 +25,8 @@ osl::misc::CArray<int, 25>
 osl::progress::experimental::TestProgress::effect_defense_weight;
 osl::misc::CArray<int, 225>
 osl::progress::experimental::TestProgress::effect_per_effect;
+osl::misc::CArray<int, 225>
+osl::progress::experimental::TestProgress::effect_per_effect_defense;
 int osl::progress::experimental::TestProgress::max_progress;
 bool osl::progress::experimental::TestProgress::initialized_flag;
 
@@ -114,6 +116,14 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     attack5x5_y_weight[i] = val;
     ++read_count;
   }
+  weights.resetDimension(225);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect_defense[i] = val;
+    ++read_count;
+  }
   {
     int val;
     is >> val;
@@ -153,14 +163,16 @@ void osl::progress::experimental::TestProgress::progressOne(
       const Position target(min_x+dx,min_y+dy);
       const int attack_count =
 	state.countEffect(PlayerTraits<P>::opponent, target);
+      const int defense_count =
+	state.countEffect(P, target);
       attack += attack_count *
 	(effect_weight[index<P>(king, target)] +
 	 effect_x_weight[indexX<P>(king, target)] +
 	 effect_y_weight[indexY<P>(king, target)]) +
 	effect_per_effect[indexPerEffect<P>(king, target, attack_count)];
       defense +=
-	state.countEffect(P, target) *
-	effect_defense_weight[index<P>(king, target)];
+	defense_count * effect_defense_weight[index<P>(king, target)] +
+	effect_per_effect_defense[indexPerEffect<P>(king, target, defense_count)];
     }
   }
 }
