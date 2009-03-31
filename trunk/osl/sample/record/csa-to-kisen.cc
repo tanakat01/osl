@@ -1,20 +1,30 @@
 #include "osl/apply_move/applyMove.h"
+#include "osl/container/moveVector.h"
+#include "osl/hash/hashKey.h"
 #include "osl/state/numEffectState.h"
 #include "osl/record/ki2.h"
 #include "osl/record/kisen.h"
 #include "osl/record/csaRecord.h"
+#include "osl/record/checkDuplicate.h"
 
 #include <boost/algorithm/string/predicate.hpp>
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/program_options.hpp>
 #include <boost/filesystem/convenience.hpp>
+#include <boost/foreach.hpp>
+#include <boost/format.hpp>
+#include <deque>
+#include <exception>
 #include <iostream>
 #include <fstream>
+#include <tr1/unordered_map>
+
 
 static void convert(const std::string &kisen_filename,
 		    const std::vector<std::string> &files,
-		    bool output_ipx)
+		    bool output_ipx,
+                    osl::record::CheckDuplicate& check_duplicates)
 {
   std::ofstream ofs(kisen_filename.c_str());
   osl::record::OKisenStream ks(ofs);
@@ -32,28 +42,42 @@ static void convert(const std::string &kisen_filename,
 
   for (size_t i = 0; i < files.size(); ++i)
   {
-    osl::record::Record record;
-    const std::string& filename = files[i];
-    if (boost::algorithm::iends_with(filename, ".csa"))
+    try
     {
-      const osl::record::csa::CsaFile csa(filename);
-      record = csa.getRecord();
-    }
-    else if (boost::algorithm::iends_with(filename, ".ki2"))
-    {
-      const osl::Ki2File ki2(filename);
-      record = ki2.getRecord();
-    }
-    else
-    {
-      std::cerr << "Unknown file type: " << filename << "\n";
-      continue;
-    }
+      osl::record::Record record;
+      const std::string& filename = files[i];
+      if (boost::algorithm::iends_with(filename, ".csa"))
+      {
+        const osl::record::csa::CsaFile csa(filename);
+        record = csa.getRecord();
+      }
+      else if (boost::algorithm::iends_with(filename, ".ki2"))
+      {
+        const osl::Ki2File ki2(filename);
+        record = ki2.getRecord();
+      }
+      else
+      {
+        std::cerr << "Unknown file type: " << filename << "\n";
+        continue;
+      }
 
-    ks.save(&record);
-    if (output_ipx)
+      // 重複チェック 
+        const osl::vector<osl::Move>& moves = record.getMoves();
+        if (check_duplicates.regist(moves))
+          continue;
+
+      ks.save(&record);
+      if (output_ipx)
+      {
+        ipx_writer->save(record, 0, 0, "", "");
+      }
+    }
+    catch(std::exception& e)
     {
-      ipx_writer->save(record, 0, 0, "", "");
+      std::cerr << "ERROR: reading " <<  files[i] << "; " << 
+        e.what() << std::endl;
+      continue;
     }
   }
 }
@@ -118,7 +142,11 @@ int main(int argc, char **argv)
     }
   }
 
-  convert(kisen_filename, files, output_ipx);
+  osl::record::CheckDuplicate check_duplicate;
+  convert(kisen_filename, files, output_ipx, check_duplicate);
+
+  std::locale::global(std::locale(""));
+  check_duplicate.print(std::cout);
 
   return 0;
 }
