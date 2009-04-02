@@ -32,6 +32,8 @@ osl::record::CheckDuplicate::DUPLICATE_RESULT osl::record::
 CheckDuplicate::regist(const osl::hash::HashKey& key, 
                        const osl::vector<osl::Move>& moves)
 {
+  ++regist_counter;
+
   keymap_t::iterator rs = keys.find(key);
   if (rs == keys.end())
   {
@@ -54,7 +56,6 @@ CheckDuplicate::regist(const osl::hash::HashKey& key,
     {
       // new moves
       ++duplicated_hash_counter;
-std::cout << moves.size() << std::endl;
       values.push_back(moves);
       return HASH_DUPLICATE;
     }
@@ -70,8 +71,11 @@ std::cout << moves.size() << std::endl;
 void osl::record::
 CheckDuplicate::print(std::ostream& out) const
 {
-  std::cout << boost::format("Unique %d, Duplicates Hash %d, Duplicated moves %d\n")
-               % keys.size() % duplicated_hash_counter % duplicated_moves_counter;
+  std::cout << boost::format("Trials %d, Unique %d, Duplicates Hash %d, Duplicated moves %d\n")
+               % regist_counter 
+               % keys.size() 
+               % duplicated_hash_counter 
+               % duplicated_moves_counter;
 }
 
 // ;;; Local Variables:

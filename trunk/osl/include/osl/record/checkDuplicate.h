@@ -30,6 +30,8 @@ namespace osl
                                       MyHashFcn> keymap_t;
       /** container of moves */
       keymap_t keys;
+      /** couter for registing (trials) */
+      size_t regist_counter;
       /** counter for hash matches with different moves */
       size_t duplicated_hash_counter;
       /** counter for exact matches of moves */
@@ -52,7 +54,9 @@ namespace osl
        * Constructor
        */
       CheckDuplicate()
-        : duplicated_hash_counter(0), duplicated_moves_counter(0)
+        : regist_counter(0),
+          duplicated_hash_counter(0), 
+          duplicated_moves_counter(0)
       {}
 
       /**
@@ -70,6 +74,12 @@ namespace osl
        * Output the result
        */
       void print(std::ostream& out) const;
+
+      /**
+       * Return a couter of registings (trials)
+       */
+      size_t getRegists() const
+      { return regist_counter; }
 
       /**
        * Return a counter of duplicated ending states. The moves may or may
