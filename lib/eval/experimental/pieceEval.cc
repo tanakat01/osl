@@ -10,7 +10,7 @@ PieceEval::setUp(const Weights &weights)
   // WHITE 0-15, BLACK 16-31
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
-    table[i - PTYPEO_MIN] = weights.value(i);
+    table[i - (size_t)PTYPEO_MIN] = weights.value(i);
     table[i] = -weights.value(i);
   }
   table[newPtypeO(BLACK,KING)-PTYPEO_MIN] = osl::eval::Ptype_Eval_Table.value(KING);
