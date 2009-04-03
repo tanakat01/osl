@@ -44,7 +44,7 @@ namespace osl
       public:
         Ki2File(const std::string& fileName, bool verbose=false);
         Record const& getRecord() const;
-        SimpleState const& getInitialState() const;
+        const NumEffectState getInitialState() const;
       };
     } // namespace ki2
   } // namespace record
