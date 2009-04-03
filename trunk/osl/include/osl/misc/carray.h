@@ -32,6 +32,9 @@ namespace osl
 
     T *ptr;
     CArrayIterator(T *p) : ptr(p) {}
+    CArrayIterator(const CArrayIterator<typename boost::remove_cv<T>::type>& src) : ptr(src.ptr)
+    {
+    }
     T& operator*() const { return *ptr; }
     T* operator->() const { return ptr; }
     CArrayIterator& operator+=(int diff)
@@ -53,10 +56,6 @@ namespace osl
       const CArrayIterator result = *this;
       operator--();
       return result;
-    }
-    operator CArrayIterator<const T>() const
-    {
-      return CArrayIterator<const T>(ptr);
     }
   private:
     operator bool();		// not implemented

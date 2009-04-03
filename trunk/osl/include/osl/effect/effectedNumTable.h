@@ -23,7 +23,7 @@ namespace osl
     public:
       EffectedNum() { clear(); }
       void clear(){
-	b8.lv= -1;
+	b8.lv= 0xffffffffffffffffull;
       }
       int operator[](Direction d) const{
 	assert(0<=d && d<=7);

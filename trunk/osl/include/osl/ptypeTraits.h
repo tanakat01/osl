@@ -50,6 +50,7 @@ namespace osl
     static const int indexLimit=30;
     static const int dropBlackFromY=1;
     static const int dropBlackToY=9;
+    static const Ptype basicType=GOLD;
     static const int moveMask=
     DirectionTraits<UL>::mask|DirectionTraits<U>::mask
     |DirectionTraits<UR>::mask|DirectionTraits<L>::mask
@@ -63,6 +64,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=true;
     static const Ptype moveType=PAWN;
+    static const Ptype basicType=PAWN;
     static const char *name() { return "PAWN";}
     static const char *csaName() { return "FU";}
     static const int indexMin=0;
@@ -95,6 +97,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=false;
     static const Ptype moveType=LANCE;
+    static const Ptype basicType=LANCE;
     static const char *name() { return "LANCE";}
     static const char *csaName() { return "KY";}
     static const int indexMin=32;
@@ -126,6 +129,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=false;
     static const Ptype moveType=KNIGHT;
+    static const Ptype basicType=KNIGHT;
     static const char *name() { return "KNIGHT";}
     static const char *csaName() { return "KE";}
     static const int indexMin=18;
@@ -157,6 +161,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=false;
     static const Ptype moveType=SILVER;
+    static const Ptype basicType=SILVER;
     static const char *name() { return "SILVER";}
     static const char *csaName() { return "GI";}
     static const int indexMin=22;
@@ -191,6 +196,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=true;
     static const Ptype moveType=BISHOP;
+    static const Ptype basicType=BISHOP;
     static const char *name() { return "BISHOP";}
     static const char *csaName() { return "KA";}
     static const int indexMin=36;
@@ -229,6 +235,7 @@ namespace osl
     static const bool canPromote=true;
     static const bool betterToPromote=true;
     static const Ptype moveType=ROOK;
+    static const Ptype basicType=ROOK;
     static const char *name() { return "ROOK";}
     static const char *csaName() { return "HI";}
     static const int indexMin=38;
@@ -268,6 +275,7 @@ namespace osl
     static const bool canPromote=false;
     static const bool betterToPromote=false;
     static const Ptype moveType=KING;
+    static const Ptype basicType=KING;
     static const char *name() { return "KING";}
     static const char *csaName() { return "OU";}
     static const int indexMin=30;

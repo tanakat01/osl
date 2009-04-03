@@ -4,6 +4,12 @@
 #ifndef EVAL_CONTAINER_TRIPLE_INT_H
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
+#ifdef __INTEL_COMPILER
+#  include <emmintrin.h>
+#  define __builtin_ia32_pxor128 _mm_xor_pd
+#  define __builtin_ia32_psubd128 _mm_sub_epi32
+#  define __builtin_ia32_paddd128 _mm_add_epi32
+#endif
 #if (defined __x86_64) || (defined i386)
 #  define USE_SSE 1
 #else
@@ -13,8 +19,13 @@ namespace osl
 {
   namespace container
   {
+#ifdef __INTEL_COMPILER
+    typedef __m128i v4si;
+    typedef __m128d v2di;
+#else
     typedef int v4si __attribute__ ((vector_size (16)));
     typedef long long v2di __attribute__ ((vector_size (16)));
+#endif
     struct TripleInt
     {
       union XMM{
