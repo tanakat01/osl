@@ -37,8 +37,6 @@ namespace osl
 			      int black_win, int draw, int white_win);
       static void setPV(const PVHistory&, const GameState&, 
 			search::SimpleHashTable& table);
-
-      static void adjustRejections(const GameState&, search::HashRejections& table);
     };
   } // namespace game_playing
 } // namespace osl

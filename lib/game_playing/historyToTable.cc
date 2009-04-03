@@ -114,25 +114,6 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
 }
 
 void osl::game_playing::
-HistoryToTable::adjustRejections(const GameState& gstate, search::HashRejections& table)
-{
-  NumEffectState state(gstate.getInitialState());
-  MoveStack history = gstate.moveHistory();
-  HashKey key(state);
-  for (int i=history.size(); i>0; --i) {
-    const Move m = history.lastMove(i);
-    if (! state.isValidMove(m)) {
-      std::cerr << "adjustRejections failed " << i << " " << m << "\n" << state;
-      return;
-    }
-    if (i <= 8)
-      table.addRejectionRoot(state, key, m);
-    key = key.newHashWithMove(m);
-    ApplyMoveOfTurn::doMove(state, m);
-  }
-}
-
-void osl::game_playing::
 HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, search::SimpleHashTable& table)
 {
   const Player Turn = gstate.state().getTurn();
