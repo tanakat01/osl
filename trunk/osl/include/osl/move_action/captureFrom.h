@@ -33,7 +33,7 @@ namespace osl
       template <Player PP>
       void doAction (Piece const& p, Position const& /*to*/)
       {
-	move_generator::Capture<PlayerTraits<PP>::opponent>::template
+	move_generator::Capture<PlayerTraits<PP>::opponent>::
 	  generate(state, p.position(), action);
       
       }
@@ -42,7 +42,7 @@ namespace osl
 		      bool isPromote,Player p)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::template
+	move_generator::Capture<PlayerTraits<P>::opponent >::
 	  generate(state, from, action);
       
       }
@@ -50,7 +50,7 @@ namespace osl
 		       bool isPromote,Player p)
       {
 	assert(p == P);
-	move_generator::Capture<PlayerTraits<P>::opponent >::template
+	move_generator::Capture<PlayerTraits<P>::opponent >::
 	  generate(state, from, action);
       }
       /**

@@ -23,7 +23,7 @@ struct osl::checkmate::DualDfpn::OraclePool
     PieceStand proof_pieces;
     unsigned int id;
     bool in_check;
-    Element() : oracle(HashKey(), PieceStand()), id(-1), in_check(false)
+    Element() : oracle(HashKey(), PieceStand()), id((unsigned int)-1), in_check(false)
     {
     }
     Element(const Dfpn::ProofOracle& o, PieceStand p, size_t i, bool c) : oracle(o), proof_pieces(p), id(i), in_check(c)

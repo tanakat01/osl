@@ -22,7 +22,7 @@ namespace osl
       boost::shared_ptr<Shared> shared;
       boost::scoped_ptr<Local> local;
     public:
-      explicit DualDfpn(size_t limit=-1);
+      explicit DualDfpn(size_t limit=(size_t)-1);
       DualDfpn(const DualDfpn& src);
       ~DualDfpn();
 

@@ -5,7 +5,9 @@
 #include "osl/stl/vector.h"
 #include "osl/oslConfig.h"
 #include <boost/filesystem.hpp>
-#include <boost/filesystem/fstream.hpp>
+#ifdef __MINGW32__
+#  include <boost/filesystem/fstream.hpp>
+#endif
 #include <boost/static_assert.hpp>
 #include <algorithm>
 #include <fstream>
@@ -67,18 +69,20 @@ bool osl::eval::ppair::
 PiecePairRawTable::
 loadFromBinaryFile(const char *filename) const
 {
+  if (OslConfig::verbose())
+    std::cerr << "PiecePairRawTable loading...  " << filename << "\n";
+
+#ifdef __MINGW32__
   namespace bf = boost::filesystem;
   bf::path filename_path(filename);
   bf::ifstream is(filename_path, std::ios_base::in | std::ios_base::binary);
 
-  if (OslConfig::verbose())
-    std::cerr << "PiecePairRawTable loading...  " << filename_path << "\n";
-
   is.exceptions(std::ios_base::badbit | std::ios_base::failbit);
-#ifdef __MINGW32__
   // Workaround a bug of MINGW.
   osl::stl::vector<signed char> temp_buffer(82*PTYPEO_SIZE);
   is.rdbuf()->pubsetbuf(reinterpret_cast<char*>(&*temp_buffer.begin()), temp_buffer.size());
+#else
+  std::ifstream is(filename);
 #endif
   osl::stl::vector<signed char> buffer(82*PTYPEO_SIZE*82*PTYPEO_SIZE);
   is.read(reinterpret_cast<char*>(&*buffer.begin()), buffer.size());
