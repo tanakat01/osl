@@ -5,9 +5,9 @@
 #include "osl/ptype.h"
 #include "osl/hash/hashKey.h"
 #include "osl/stl/vector.h"
+#include "osl/stl/hash_map.h"
 
 #include <deque>
-#include <tr1/unordered_map>
 
 namespace osl
 {
@@ -18,16 +18,8 @@ namespace osl
      */
     class CheckDuplicate
     {
-      struct MyHashFcn : public std::unary_function<osl::hash::HashKey, size_t> {
-        size_t operator()(const osl::hash::HashKey& hashKey) const {
-          return hashKey.getSignature();
-        }
-      };
-
       typedef std::deque<osl::vector<osl::Move> > moves_t;
-      typedef std::tr1::unordered_map<osl::hash::HashKey, 
-                                      moves_t,
-                                      MyHashFcn> keymap_t;
+      typedef hash_map<osl::hash::HashKey, moves_t> keymap_t;
       /** container of moves */
       keymap_t keys;
       /** couter for registing (trials) */
