@@ -142,7 +142,7 @@ Ki2File::getRecord() const
   return rec;
 }
 
-const osl::SimpleState& osl::record::ki2::
+const osl::NumEffectState osl::record::ki2::
 Ki2File::getInitialState() const
 {
   return rec.getInitialState();
