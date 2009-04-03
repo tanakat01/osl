@@ -116,7 +116,9 @@ namespace osl
       RecordStack2 record_stack;
       RepetitionCounter repetition_counter;
       boost::shared_ptr<SearchState2Shared> shared;
+    public:
       typedef FixedCapacityVector<Move,MaxDepth> PVVector;
+    protected:
       CArray<PVVector,MaxDepth> pv;
       enum NodeType { PvNode = 0, AllNode = 1, CutNode = -1, };
       CArray<NodeType,MaxDepth> node_type;

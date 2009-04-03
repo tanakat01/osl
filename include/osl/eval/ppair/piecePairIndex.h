@@ -68,7 +68,7 @@ namespace osl
 	/** µ’ —¥π */
 	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
 	{
-	  ptypeo = static_cast<PtypeO>((index / maxPositionIndex)+PTYPEO_MIN);
+	  ptypeo = static_cast<PtypeO>(static_cast<int>(index / maxPositionIndex)+PTYPEO_MIN);
 	  pos    = PositionCompressor::melt(index % maxPositionIndex);
 	}
 

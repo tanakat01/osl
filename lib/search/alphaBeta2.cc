@@ -449,7 +449,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
 			   node_type[this->curDepth()] != CutNode,
 			   best_move_in_table.getMove());
     if (best_move_in_table.validMove() && 
-	validTableMove(state(), best_move_in_table, curLimit())) {
+	this->validTableMove(state(), best_move_in_table, curLimit())) {
       return best_move_in_table;
     }
   }
@@ -741,7 +741,7 @@ all_moves_done:
   // 宣言勝
   if (((this->curDepth() % 2) == 0)
       && EnterKing::canDeclareWin<P>(state())) {
-    best_value = brinkmatePenalty(alt(P), std::max(1,16-this->curDepth())*256)
+    best_value = this->brinkmatePenalty(alt(P), std::max(1,16-this->curDepth())*256)
       + this->eval.value();
     record->setAbsoluteValue(Move::DeclareWin(), best_value,
 			     SearchTable::CheckmateSpecialDepth);
@@ -768,7 +768,7 @@ register_table:
   {
     // TODO: 直前の着手が(やけくそ)王手の連続だった場合
     // 必死ではなくて詰扱いの方が良い可能性はある
-    best_value = brinkmatePenalty(P, std::max(1,16-this->curDepth())*256) + this->eval.value();
+    best_value = this->brinkmatePenalty(P, std::max(1,16-this->curDepth())*256) + this->eval.value();
 
     // (この深さでは)上限==下限
     record->setAbsoluteValue(best_move, best_value, curLimit());
@@ -800,13 +800,13 @@ move_generation_failure:
       if (EvalTraits<P>::betterThan(w.beta(P), best_value)) {
 	record->setAbsoluteValue(MoveLogProb(), best_value, curLimit());
       } else {
-	recordLowerBound(P, record, curLimit(), SearchMove(), best_value);
+	this->recordLowerBound(P, record, curLimit(), SearchMove(), best_value);
       }
     }
     else 
     {
       assert(EvalTraits<P>::betterThan(w.beta(P), best_value));
-      recordUpperBound(P, record, curLimit(), SearchMove(), best_value);
+      this->recordUpperBound(P, record, curLimit(), SearchMove(), best_value);
     }
   }
   assert(eval::isConsistentValue(best_value));
@@ -1223,8 +1223,9 @@ showPV(std::ostream& os, int result, Move m, bool stable) const
 
 template <class EvalT>
 template <osl::Player P>
-struct osl::search::AlphaBeta2Tree<EvalT>::NextMove
+class osl::search::AlphaBeta2Tree<EvalT>::NextMove
 {
+public:
   AlphaBeta2Tree *searcher;
   const MoveLogProb& moved;
   Window window;

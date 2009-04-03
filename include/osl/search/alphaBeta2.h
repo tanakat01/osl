@@ -139,14 +139,14 @@ namespace osl
       bool isStable(Player P, int new_value) const;
       void showPV(std::ostream&, int, Move, bool stable) const;
       void showFailLow(int result, Move m) const;
-
-      template <Player P> class NextMove;
+    public:
+      template <Player P> struct NextMove;
       friend class NextMove<BLACK>;
       friend class NextMove<WHITE>;
       template <Player P> class NextQMove;
       friend class NextQMove<BLACK>;
       friend class NextQMove<WHITE>;
-
+    protected:
       /**
        * alphaBetaSearch (move)
        * - makeMove(move)
@@ -274,7 +274,7 @@ namespace osl
        */
       Move computeBestMoveIteratively(int limit,
 				      const int step=100, 
-				      const int initialLimit=600,
+				      int initialLimit=600,
 				      int nodeLimit=1600000,
 				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
 				      MoveWithComment *additional_info=0);
