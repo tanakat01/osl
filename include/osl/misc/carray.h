@@ -76,27 +76,27 @@ namespace osl
   inline int operator-(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr - r.ptr;
-  };
+  }
   template <class T, class T2>
   inline bool operator==(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr == r.ptr;
-  };
+  }
   template <class T, class T2>
   inline bool operator!=(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr != r.ptr;
-  };
+  }
   template <class T, class T2>
   inline bool operator<(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr < r.ptr;
-  };
+  }
   template <class T, class T2>
   inline bool operator>(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
     return l.ptr > r.ptr;
-  };
+  }
 
   /**
    * boost::array のまね。operator[] に assert をいれたかったので。
