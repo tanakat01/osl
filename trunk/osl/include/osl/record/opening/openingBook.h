@@ -129,12 +129,26 @@ namespace osl
 	friend std::istream& operator>>(std::istream& is, WMove& w);
       };
 
-      struct WMoveSort
+      /**
+       * WMoveのWeightによるsort
+       */
+      struct WMoveSort : public std::binary_function<WMove, WMove, bool>
       {
 	bool operator()(const WMove& l, const WMove& r) const 
 	{
 	  return l.getWeight() > r.getWeight();
 	}
+      };
+
+      /**
+       * WMoveのMoveによるsort
+       */
+      struct WMoveMoveSort : public std::binary_function<WMove, WMove, bool>
+      {
+        bool operator()(const WMove& l, const WMove& r) const 
+        {
+          return l.getMove().intValue() < r.getMove().intValue();
+        }
       };
 
       /**
