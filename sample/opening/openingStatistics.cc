@@ -215,6 +215,9 @@ void doMain(const std::string& file_name)
       continue;
     }
 
+    // 結果の再現性を高めるため、visitの順番を決める
+    std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveMoveSort());
+
     // recursively search the tree
     for (std::vector<osl::record::opening::WMove>::const_iterator each = moves.begin();
          each != moves.end(); ++each)
