@@ -99,9 +99,7 @@ void showInfoOfState(osl::record::opening::WeightedBook& book, const int state_i
 
   WMoveContainer moves = book.getMoves(state_index);
   std::cout << boost::format("found %g moves\n") % moves.size();
-  std::sort(moves.begin(), moves.end(), 
-            bind(&osl::record::opening::WMove::getWeight, ::_1) >
-            bind(&osl::record::opening::WMove::getWeight, ::_2) );
+  std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveSort());
   for (WMoveContainer::const_iterator each = moves.begin();
        each != moves.end(); ++each)
   {
@@ -161,9 +159,7 @@ void doMain(const std::string& file_name)
           ((the_player == osl::BLACK && depth % 2 == 1) ||
            (the_player == osl::WHITE && depth % 2 == 0)) )
     {
-      std::sort(moves.begin(), moves.end(), 
-                bind(&osl::record::opening::WMove::getWeight, ::_1) >
-                bind(&osl::record::opening::WMove::getWeight, ::_2) );
+      std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveSort());
       int min = 1;
       if (is_determinate) 
       {
