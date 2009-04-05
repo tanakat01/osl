@@ -1292,6 +1292,102 @@ osl::misc::CArray<int, 17 * 128 * 9> osl::eval::experimental::King25EffectYAttac
 osl::misc::CArray<TripleInt, 17 * 128 * 9> osl::eval::experimental::King25EffectYDefense::table;
 
 
+osl::misc::CArray<TripleInt, 3240> osl::eval::experimental::KingMobility::table;
+
+void osl::eval::experimental::KingMobility::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[i][0] = weights.value(i);
+    table[i][1] = weights.value(i + ONE_DIM);
+    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+template <osl::Player P>
+osl::TripleInt osl::eval::experimental::
+KingMobility::evalOne(const NumEffectState &state)
+{
+  TripleInt result;
+  const Position king = state.getKingPosition<P>();
+  if (P == BLACK)
+  {
+    result += table[index<BLACK, UL>(king, state.kingMobilityAbs(P, UL), 0)];
+    result += table[index<BLACK, U>(king, state.kingMobilityAbs(P, U), 1)];
+    result += table[index<BLACK, UR>(king, state.kingMobilityAbs(P, UR), 2)];
+    result += table[index<BLACK, L>(king, state.kingMobilityAbs(P, L), 3)];
+    result += table[index<BLACK, R>(king, state.kingMobilityAbs(P, R), 4)];
+    result += table[index<BLACK, DL>(king, state.kingMobilityAbs(P, DL), 5)];
+    result += table[index<BLACK, D>(king, state.kingMobilityAbs(P, D), 6)];
+    result += table[index<BLACK, DR>(king, state.kingMobilityAbs(P, DR), 7)];
+  }
+  else
+  {
+    result -= table[index<WHITE, UL>(king, state.kingMobilityAbs(P, UL), 7)];
+    result -= table[index<WHITE, U>(king, state.kingMobilityAbs(P, U), 6)];
+    result -= table[index<WHITE, UR>(king, state.kingMobilityAbs(P, UR), 5)];
+    result -= table[index<WHITE, L>(king, state.kingMobilityAbs(P, L), 4)];
+    result -= table[index<WHITE, R>(king, state.kingMobilityAbs(P, R), 3)];
+    result -= table[index<WHITE, DL>(king, state.kingMobilityAbs(P, DL), 2)];
+    result -= table[index<WHITE, D>(king, state.kingMobilityAbs(P, D), 1)];
+    result -= table[index<WHITE, DR>(king, state.kingMobilityAbs(P, DR), 0)];
+  }
+  return result;
+}  
+
+osl::TripleInt osl::eval::experimental::
+KingMobility::eval(const NumEffectState &state)
+{
+  TripleInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  return result;
+}  
+
+
+osl::misc::CArray<TripleInt, 2925> osl::eval::experimental::KingMobilitySum::table;
+
+void osl::eval::experimental::KingMobilitySum::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    table[i][0] = weights.value(i);
+    table[i][1] = weights.value(i + ONE_DIM);
+    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+template <osl::Player P>
+osl::TripleInt osl::eval::experimental::
+KingMobilitySum::evalOne(const NumEffectState &state)
+{
+  TripleInt result;
+  const Position king = state.getKingPosition<P>();
+  int sum = 0;
+  for (int i = UL; i <= DR; ++i)
+  {
+    const Direction dir = static_cast<Direction>(i);
+    const Position end = state.kingMobilityAbs(P, dir);
+    sum += ((dir == L || dir == R) ? std::abs(king.x() - end.x()) :
+	    std::abs(king.y() - end.y()));
+  }
+  result += table[index<P>(king, sum)];
+  if (P == BLACK)
+  {
+    return result;
+  }
+  else
+  {
+    return -result;
+  }
+}  
+
+osl::TripleInt osl::eval::experimental::
+KingMobilitySum::eval(const NumEffectState &state)
+{
+  TripleInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  return result;
+}  
+
+
 namespace osl
 {
   namespace eval

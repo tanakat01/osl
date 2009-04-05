@@ -2549,6 +2549,73 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
     }
   }
 }
+
+void osl::eval::experimental::
+LanceEffectPieceKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    table[i][0] = weights.value(i);
+    table[i][1] = weights.value(i + ONE_DIM);
+    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+osl::misc::CArray<TripleInt, 9792>
+osl::eval::experimental::LanceEffectPieceKingRelative::table;
+
+TripleInt osl::eval::experimental::
+LanceEffectPieceKingRelative::eval(const NumEffectState &state)
+{
+  TripleInt result;
+  for (int i = PtypeTraits<LANCE>::indexMin;
+       i < PtypeTraits<LANCE>::indexLimit;
+       ++i)
+  {
+    const Piece lance = state.getPieceOf(i);
+    if (lance.isOnBoard() && !lance.isPromoted())
+    {
+      const Position self_king = state.getKingPosition(lance.owner());
+      const Position opp_king = state.getKingPosition(alt(lance.owner()));
+      Position p = state.getMobility(lance.owner() == BLACK ? U : D,
+				     lance.number());
+      if (!p.isOnBoard())
+      {
+	const int index1 = 0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9;
+	const int index2 = 0 + 0 + (PTYPEO_EDGE - PTYPEO_MIN) * 17 * 9 + 4896;
+	if (lance.owner() == BLACK)
+	{
+	  result += table[index1];
+	  result += table[index2];
+	}
+	else
+	{
+	  result -= table[index1];
+	  result -= table[index2];
+	}
+      }
+      else
+      {
+	const int index1 = index(lance.owner(), p, opp_king,
+				 state.getPieceAt(p).ptypeO(), true);
+	const int index2 = index(lance.owner(), p, self_king,
+				 state.getPieceAt(p).ptypeO(), false);
+	if (lance.owner() == BLACK)
+	{
+	  result += table[index1];
+	  result += table[index2];
+	}
+	else
+	{
+	  result -= table[index1];
+	  result -= table[index2];
+	}
+      }
+    }
+  }
+  return result;
+}
+
 
 namespace osl
 {

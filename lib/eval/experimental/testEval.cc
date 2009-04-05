@@ -224,6 +224,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingXBlocked3Y>(is);
   read_count += setUpOne<PtypeCountXY>(is);
   read_count += setUpOne<PtypeCountXYAttack>(is);
+  read_count += setUpOne<LanceEffectPieceKingRelative>(is);
+  read_count += setUpOne<KingMobility>(is);
+  read_count += setUpOne<KingMobilitySum>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -412,6 +415,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += NoPawnOnStand::eval(state, black_pawn_count);
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
   recalculated_stage_value += Pin::eval(state, pin_mask[BLACK], pin_mask[WHITE]);
+  recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -463,6 +467,7 @@ TestEval::TestEval(const NumEffectState &state)
   bishop_head = BishopHead::eval(state);
   rook_promote_defense = RookPromoteDefense::eval(state);
   PtypeCount::eval(state, ptype_count, ptype_board_count, ptype_count_value);
+  lance_effect_piece = LanceEffectPieceKingRelative::eval(state);
   invalidateCache();
 }
 
@@ -601,9 +606,10 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   {
     bishop_effect = BishopEffectBase::eval(new_state);
   }
-  if (new_state.longEffectChanged<LANCE>())
+  if (new_state.longEffectChanged<LANCE>() || last_move.ptype() == KING)
   {
     LanceMobilityAll::eval(new_state, lance_mobility);
+    lance_effect_piece = LanceEffectPieceKingRelative::eval(new_state);
   }
 
   if (new_state.anyEffectChanged<KNIGHT>()) {
@@ -652,6 +658,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += NoPawnOnStand::eval(new_state, black_pawn_count);
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
   recalculated_stage_value += Pin::eval(new_state, pin_mask[BLACK], pin_mask[WHITE]);
+  recalculated_stage_value += KingMobility::eval(new_state) + KingMobilitySum::eval(new_state);
   
   {
     int black_attack_effect2 = std::min(black_attack_effect, 63);

@@ -1208,6 +1208,28 @@ namespace osl
 	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
+
+      class LanceEffectPieceKingRelative
+      {
+      public:
+	enum { ONE_DIM = 9792, DIM = ONE_DIM * 3 };
+	static void setUp(const Weights &weights);
+	static TripleInt eval(const NumEffectState &state);
+      private:
+	static int index(Player p, Position pos, Position king,
+			 PtypeO ptypeO, bool attack)
+	{
+	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  if (p == WHITE)
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	    (attack ? 0 : 4896);
+	}
+	static CArray<TripleInt, 9792> table;
+      };
     }
   }
 }
