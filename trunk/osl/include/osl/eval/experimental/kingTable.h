@@ -721,6 +721,47 @@ namespace osl
 	};
 	static void setUp(const Weights &weights);
       };
+
+      class KingMobility
+      {
+      public:
+	enum { ONE_DIM = 3240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static TripleInt eval(const NumEffectState &state);
+      private:
+	template <Player P>
+	static TripleInt evalOne(const NumEffectState &state);
+	template<Player P, Direction Dir>
+	static int index(Position king, Position end, int dir)
+	{
+	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
+	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
+	  const int mobility = ((Dir == L || Dir == R) ?
+				std::abs(end.x() - king.x()) :
+				std::abs(end.y() - king.y())) - 1;
+	  return king_x + 5 * (king_y + 9 * (dir + 8 * mobility));
+	}
+	static CArray<TripleInt, 3240> table;
+      };
+
+      class KingMobilitySum
+      {
+      public:
+	enum { ONE_DIM = 2925, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static TripleInt eval(const NumEffectState &state);
+      private:
+	template <Player P>
+	static TripleInt evalOne(const NumEffectState &state);
+	template<Player P>
+	static int index(Position king, int mobility)
+	{
+	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
+	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
+	  return king_x + 5 * (king_y + 9 * mobility);
+	}
+	static CArray<TripleInt, 2925> table;
+      };
     }
   }
 }
