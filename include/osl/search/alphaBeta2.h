@@ -137,8 +137,9 @@ namespace osl
     protected:
       void updateRootPV(Player P, std::ostream&, int, Move);
       bool isStable(Player P, int new_value) const;
-      void showPV(std::ostream&, int, Move, bool stable) const;
       void showFailLow(int result, Move m) const;
+    private:
+      void showPV(std::ostream&, int, Move, bool stable) const;
     public:
       template <Player P> struct NextMove;
       friend class NextMove<BLACK>;
