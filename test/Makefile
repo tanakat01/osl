@@ -104,7 +104,7 @@ NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
-	gameState.t.o alphaBetaPlayer.t.o
+	gameState.t.o alphaBetaPlayer.t.o alphaBetaTestEvalPlayer.t.o
 RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o
 OPENING_OBJS = openingBook.t.o
 
