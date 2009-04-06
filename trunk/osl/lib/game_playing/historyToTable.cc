@@ -10,6 +10,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMove.h"
+#include "osl/record/csa.h"
 #include <iostream>
 
 const int osl::game_playing::HistoryToTable::LIMIT
@@ -122,20 +123,41 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
   HashKey key(state);
   for (int i=history.size(); i>0; --i) {
     const Move m = history.lastMove(i);
-    if (! state.isValidMove(m)) {
+    if (! m.isNormal() || ! state.isValidMove(m)) {
       std::cerr << "setPV failed " << i << " " << m << "\n" << state;
       return;
     }
     const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
     if (pv.root == key && state.getTurn() == Turn) {
-      std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
+      if (pv.moves.empty()) 
+	continue;
+      if (table.isVerbose()) {
+	std::cerr << "setPV " << record::csa::show(m) << " ";
+	for (size_t i=0; i<pv.moves.size(); ++i)
+	  std::cerr << record::csa::show(pv.moves[i]);
+	std::cerr << "\n";
+      }
+      if (! pv.move.isNormal() || ! state.isValidMove(pv.move)) {
+	std::cerr << "setPV failed (corrupt pv) " << pv.move << "\n";
+	continue;
+      }
+      NumEffectState state_copy = state;
+      ApplyMoveOfTurn::doMove(state_copy, pv.move);
       HashKey cur = key.newHashWithMove(pv.move);
-      // std::cerr << "setPV " << m << " " << (pv.moves.empty() ? Move() : pv.moves[0]) << "\n";
       const vector<Move>& moves = pv.moves;
       for (size_t i=0; i<moves.size(); ++i)  {
 	SimpleHashRecord *record = table.allocate(cur, 1000);
-	if (record)
-	  record->setBestMove(moves[i]);
+	if (record) {
+	  if (moves[i] == Move::PASS(state_copy.getTurn()) // pass is allowed here
+	      || state_copy.isValidMove(moves[i])) {
+	    record->setBestMove(moves[i]);
+	  }
+	  else {
+	    std::cerr << "setPV failed (corrupt pv) " << i << " " << moves[i] << "\n";
+	    break;
+	  }
+	}
+	ApplyMoveOfTurn::doMove(state_copy, moves[i]);
 	cur = cur.newHashWithMove(moves[i]);
       }
     }
