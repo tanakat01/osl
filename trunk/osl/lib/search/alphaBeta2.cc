@@ -1158,6 +1158,12 @@ template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 updateRootPV(Player P, std::ostream& os, int result, Move m)
 {
+#ifdef OSL_SMP
+  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+  if (shared)
+    lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
+#endif
+  this->makePV(m);
   const int last_root_value = this->last_root_value.size() ? this->last_root_value.back() : 0;
   const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
@@ -1204,11 +1210,6 @@ template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
 showPV(std::ostream& os, int result, Move m, bool stable) const
 {
-#ifdef OSL_SMP
-  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
-  if (shared)
-    lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
-#endif
   assert(m.isNormal()); // do not pass at root
   if (this->root_ignore_moves)
     os << "[" << this->root_ignore_moves->size() << "] ";
@@ -1352,7 +1353,6 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
       window.alpha(P) = result + EvalTraits<P>::delta;
       best_move = m;
       best_value = result;
-      makePV(m.getMove());
       updateRootPV(P, std::cerr, result, m.getMove());
       if (eval::betterThan(P, result, window.beta(P))) {
 	assert(! this->isWinValue(alt(P), result));
@@ -1798,7 +1798,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  window.alpha(P) = result + EvalTraits<P>::delta;
 	  best_move = moves[0];
 	  best_value = result;
-	  this->makePV(moves[0].getMove());
 	  this->updateRootPV(P, std::cerr, result, moves[0].getMove());
 	  ++i;
 	} 
@@ -1822,7 +1821,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	window.alpha(P) = result + EvalTraits<P>::delta;
 	best_move = m;
 	best_value = result;
-	this->makePV(m.getMove());
 	this->updateRootPV(P, std::cerr, result, m.getMove());
 	if (eval::betterThan(P, result, window.beta(P))) {
 	  assert(! this->isWinValue(alt(P), result));
