@@ -1629,15 +1629,16 @@ Dfpn::proofOracleAttack(const ProofOracle& key)
   assert(! tree->inCheck(alt(P)));
   const int my_distance = (UseTable && tree->depth) ? (tree->node[tree->depth-1].path_record->distance+1) : 0;
   Node& node = tree->node[tree->depth];
+  DfpnRecord& record = node.record;
   LoopToDominance loop;
   DfpnVisitLock<UseTable> lk((node.path_record = (UseTable ? path_table->allocate<P>(node.hash_key, my_distance, loop) : 0)));
   if (UseTable && loop == BadAttackLoop) {
+    record = DfpnRecord();
     node.setLoopDetection();
     return;
   }
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   const size_t node_count_org = node_count++;
-  DfpnRecord& record = node.record;
 
   assert(tree->depth + 2 < MaxDepth);
   if (tree->depth + 2 >= MaxDepth)
@@ -1728,17 +1729,20 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
   Node& node = tree->node[tree->depth];
   LoopToDominance loop;
   DfpnVisitLock<UseTable> lk((node.path_record = (UseTable ? path_table->allocate<P>(node.hash_key, my_distance, loop) : 0)));
+  DfpnRecord& record = node.record;
   if (UseTable && loop == BadAttackLoop) {
+    record = DfpnRecord();
     node.setLoopDetection();
     return;
   }
   if (! UseTable && tree->depth >= 4 && tree->node[tree->depth-4].hash_key == node.hash_key) {
+    record = DfpnRecord();
     return;
   }
   const size_t node_count_org = node_count++;
-  DfpnRecord& record = node.record;
   assert(node.white_stand == PieceStand(WHITE, tree->state));
   if (! tree->inCheck(alt(P)) || tree->inCheck(P)) {
+    record = DfpnRecord();
     record.proof_disproof = ProofDisproof::NoCheckmate();
     return;
   }
