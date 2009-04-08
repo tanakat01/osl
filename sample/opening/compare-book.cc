@@ -29,7 +29,7 @@
 typedef std::vector<osl::record::opening::WMove> WMoveContainer;
 
 osl::Player the_player = osl::BLACK;
-bool is_dump = false;
+std::string dump_mode = "none";
 int is_determinate = 0;	   // test only top n moves.  0 for all
 int max_depth, non_determinate_depth;
 double ratio;		   // use moves[n+1] when the weight[n+1] >= ratio*weight[n]
@@ -69,7 +69,8 @@ void store(osl::record::opening::WeightedBook& book, table_t& table)
   // らdepth手目）
 
   typedef std::pair<int, int> eval_depth_t;
-  long finishing_games = 0, leaves = 0;
+  long leaves = 0;
+  int depth_found = 0;
   while (!stateToVisit.empty())
   {
     const state_depth_t state_depth = stateToVisit.back();
@@ -79,6 +80,7 @@ void store(osl::record::opening::WeightedBook& book, table_t& table)
     states[stateIndex] = true;
     ++progress;
 
+    depth_found = std::max(depth_found, depth);
     WMoveContainer moves = book.getMoves(stateIndex);
     
     // 自分（the_player）の手番では、良い手のみ指す
@@ -144,10 +146,29 @@ void store(osl::record::opening::WeightedBook& book, table_t& table)
   std::cout << std::endl;
   std::cout << boost::format("Player: %s\n") % the_player;
   std::cout << 
-    boost::format("#states: %d (+ %d finishing games over %d points; max %d)\n") 
+    boost::format("#leaves: %d, max_depth %d\n") 
                   % leaves 
-                  % finishing_games 
-                  % max_depth;
+                  % depth_found;
+}
+
+void show_moves(const char *name, osl::record::opening::WeightedBook& book, int node)
+{
+  WMoveContainer moves = book.getMoves(node);  
+  std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveWeightMoveSort());
+
+  if (! moves.empty() && moves[0].getWeight()) {
+    std::cout << name;
+    for (size_t i=0; i<moves.size(); ++i) {
+      if (moves[i].getWeight() == 0)
+	break;
+      const int next_state_index = moves[i].getStateIndex();
+      const int black_win        = book.getBlackWinCount(next_state_index);
+      const int white_win        = book.getWhiteWinCount(next_state_index);
+      std::cout << "  " << osl::record::csa::show(moves[i].getMove())
+		<< "(" << moves[i].getWeight() << "," << black_win << "," << white_win << ")";
+    }
+    std::cout << "\n";
+  }
 }
 
 void dump(osl::record::opening::WeightedBook& book_a, int node_a, 
@@ -159,32 +180,19 @@ void dump(osl::record::opening::WeightedBook& book_a, int node_a,
 				    new osl::record::KIFCharacters())
     );
   printer.print(state);
-  WMoveContainer moves_a = book_a.getMoves(node_a);
-  WMoveContainer moves_b = book_b.getMoves(node_b);
-  
-  std::sort(moves_a.begin(), moves_a.end(), osl::record::opening::WMoveWeightMoveSort());
-  std::sort(moves_b.begin(), moves_b.end(), osl::record::opening::WMoveWeightMoveSort());
+  show_moves("a", book_a, node_a);
+  show_moves("b", book_b, node_b);
+}
 
-  if (! moves_a.empty() && moves_a[0].getWeight()) {
-    std::cout << "a";
-    for (size_t i=0; i<moves_a.size(); ++i) {
-      if (moves_a[i].getWeight() == 0)
-	break;
-      std::cout << "  " << osl::record::csa::show(moves_a[i].getMove())
-		<< " " << moves_a[i].getWeight();
-    }
-    std::cout << "\n";
-  }
-  if (! moves_b.empty() && moves_b[0].getWeight()) {
-    std::cout << "b";
-    for (size_t i=0; i<moves_b.size(); ++i) {
-      if (moves_b[i].getWeight() == 0)
-	break;
-      std::cout << "  " << osl::record::csa::show(moves_b[i].getMove())
-		<< " " << moves_b[i].getWeight();
-    }
-    std::cout << "\n";
-  }
+void dump(const char *name, osl::record::opening::WeightedBook& book, int node)
+{
+  const osl::state::NumEffectState state(book.getBoard(node));
+  osl::record::KanjiPrint printer(std::cout, 
+				  boost::shared_ptr<osl::record::Characters>(
+				    new osl::record::KIFCharacters())
+    );
+  printer.print(state);
+  show_moves(name, book, node);
 }
 
 bool is_same_node(osl::record::opening::WeightedBook& book_a, int node_a, 
@@ -218,21 +226,24 @@ void compare(osl::record::opening::WeightedBook& book_a, const table_t& table_a,
     table_t::const_iterator q=table_b.find(p->first);
     if (q == table_b.end()) {
       ++only_a;
+      if (dump_mode == "a")
+	dump("a", book_a, p->second);	
       continue;
     }
     if (is_same_node(book_a, p->second, book_b, q->second))
       ++same;
     else {
       ++diff;
-      if (is_dump) {
+      if (dump_mode == "common")
 	dump(book_a, p->second, book_b, q->second);	
-      }
     }
   }
   for (table_t::const_iterator p=table_b.begin(); p!=table_b.end(); ++p) {
     table_t::const_iterator q=table_a.find(p->first);
     if (q == table_a.end()) {
       ++only_b;
+      if (dump_mode == "b")
+	dump("b", book_b, p->second);	
       continue;
     }
   }
@@ -253,8 +264,9 @@ int main(int argc, char **argv)
      "default black.")
     ("input-file,f", bp::value<std::vector<std::string> >(),
      "a joseki file to validate.")
-    ("dump", bp::value<bool>(&is_dump)->default_value(false),
-     "dump positions where two books have different moves' states")
+    ("dump", bp::value<std::string>(&dump_mode)->default_value(dump_mode),
+     "common: dump positions where two books have different moves\n"
+     "(a|b): dump positions registered to only book_[ab]\n")
     ("determinate", bp::value<int>(&is_determinate)->default_value(0),
      "only search the top n moves.  (0 for all,  1 for determinate).")
     ("non-determinate-depth", bp::value<int>(&non_determinate_depth)->default_value(100),
@@ -275,7 +287,8 @@ int main(int argc, char **argv)
 	argc, argv).options(command_line_options).positional(p).run(), vm);
     bp::notify(vm);
     filenames = vm["input-file"].as<std::vector<std::string> >();
-    if (vm.count("help") || filenames.size() != 2)
+    if (vm.count("help") || filenames.size() != 2 
+	|| (dump_mode != "none" && dump_mode != "a" && dump_mode != "b" && dump_mode != "common"))
     {
       printUsage(std::cout, argv, command_line_options);
       return 0;
