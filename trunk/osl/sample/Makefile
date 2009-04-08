@@ -39,7 +39,8 @@ EVAL_SRCS = show-state.cc show-progresseval.cc
 PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc 
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc hash-dump.cc
-OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc
+OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc \
+	compare-book.cc
 RATING_SRCS = ratingstat.cc probability.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc
