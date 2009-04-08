@@ -1,0 +1,316 @@
+// compare-book.cc
+#include "osl/record/opening/openingBook.h"
+#include "osl/record/compactBoard.h"
+#include "osl/record/csa.h"
+#include "osl/record/kanjiPrint.h"
+#include "osl/search/quiescenceSearch2.h"
+#include "osl/search/quiescenceSearch2.tcc"
+#include "osl/search/simpleHashTable.h"
+#include "osl/eval/pieceEval.h"
+#include "osl/stl/vector.h"
+#include "osl/stl/hash_map.h"
+#include "osl/misc/math.h"
+#include "osl/search/fixedEval.h"
+#include <boost/shared_ptr.hpp>
+#include <boost/program_options.hpp>
+#include <boost/progress.hpp>
+#include <boost/format.hpp>
+#include <iostream>
+#include <deque>
+#include <vector>
+
+#include "osl/move.h"
+#include "osl/record/csaRecord.h"
+#include "osl/record/record.h"
+#include "osl/state/numEffectState.h"
+#include "osl/apply_move/applyMove.h"
+#include <boost/shared_ptr.hpp>
+
+typedef std::vector<osl::record::opening::WMove> WMoveContainer;
+
+osl::Player the_player = osl::BLACK;
+bool is_dump = false;
+int is_determinate = 0;	   // test only top n moves.  0 for all
+int max_depth, non_determinate_depth;
+double ratio;		   // use moves[n+1] when the weight[n+1] >= ratio*weight[n]
+
+size_t state_count = 0;
+
+void showStatistics(const std::deque<int>& src)
+{
+  double sum, mean, var, dev, skew, kurt;
+  osl::misc::computeStats(src.begin(), src.end(), sum, mean, var, dev, skew, kurt);
+
+  std::cout << boost::format(" total: %g\n")  % src.size()
+            << boost::format(" mean:  %g\n") % mean
+            << boost::format(" dev:   %g\n")  % dev;
+}
+
+void printUsage(std::ostream& out, 
+                char **argv,
+                const boost::program_options::options_description& command_line_options)
+{
+  out << "Usage: " << argv[0] << " [options] <book-a.dat> <book-b.dat>\n"
+      << command_line_options 
+      << std::endl;
+}
+
+typedef osl::hash_map<osl::HashKey,int> table_t;
+void store(osl::record::opening::WeightedBook& book, table_t& table)
+{
+  WMoveContainer moves = book.getMoves(book.getStartState());
+  osl::vector<char> states(book.getTotalState()); // mark states that have been visited.
+  boost::progress_display progress(book.getTotalState());
+
+  typedef std::pair<int, int> state_depth_t;
+  osl::stl::vector<state_depth_t> stateToVisit;
+  stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
+  // depth-1手目からdepth手目のstate。depth手目はまだ指されていない（これか
+  // らdepth手目）
+
+  typedef std::pair<int, int> eval_depth_t;
+  long finishing_games = 0, leaves = 0;
+  while (!stateToVisit.empty())
+  {
+    const state_depth_t state_depth = stateToVisit.back();
+    const int stateIndex = state_depth.first;
+    const int depth      = state_depth.second;
+    stateToVisit.pop_back();
+    states[stateIndex] = true;
+    ++progress;
+
+    WMoveContainer moves = book.getMoves(stateIndex);
+    
+    // 自分（the_player）の手番では、良い手のみ指す
+    // 相手はどんな手を指してくるか分からない
+    if ( !moves.empty() &&
+          ((the_player == osl::BLACK && depth % 2 == 1) ||
+           (the_player == osl::WHITE && depth % 2 == 0)) )
+    {
+      std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveSort());
+      int min = 1;
+      if (is_determinate) 
+      {
+	min = moves.at(0).getWeight();
+	if (depth <= non_determinate_depth) 
+	{
+	  for (int i=1; i<=std::min(is_determinate, (int)moves.size()-1); ++i) 
+	  {
+	    const int weight = moves.at(i).getWeight();
+	    if ((double)weight < (double)moves.at(i-1).getWeight()*ratio)
+	      break;
+	    min = weight;
+	  }
+	}
+      }
+      // Do not play 0-weighted moves.
+      if (min == 0) min = 1;
+
+      WMoveContainer::iterator each = moves.begin();
+      for (; each != moves.end(); ++each)
+      {
+        if (each->getWeight() < min)
+          break;
+      }
+      moves.erase(each, moves.end());
+    }
+
+    if (moves.empty() || depth > max_depth) // found leaves
+    {
+      ++leaves;
+      continue;
+    }
+
+    if (moves[0].getWeight()) {
+      const osl::state::NumEffectState state(book.getBoard(stateIndex));
+      const osl::HashKey key(state);
+      table[key] = stateIndex;
+    }
+
+    // 結果の再現性を高めるため、visitの順番を決める
+    std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveMoveSort());
+
+    // recursively search the tree
+    for (std::vector<osl::record::opening::WMove>::const_iterator each = moves.begin();
+         each != moves.end(); ++each)
+    {
+      const int nextIndex = each->getStateIndex();
+      if (! states[nextIndex])
+	stateToVisit.push_back(state_depth_t(nextIndex, depth+1));
+    } // each wmove
+  } // while loop
+
+  // Show the result
+  std::cout << std::endl;
+  std::cout << boost::format("Player: %s\n") % the_player;
+  std::cout << 
+    boost::format("#states: %d (+ %d finishing games over %d points; max %d)\n") 
+                  % leaves 
+                  % finishing_games 
+                  % max_depth;
+}
+
+void dump(osl::record::opening::WeightedBook& book_a, int node_a, 
+	  osl::record::opening::WeightedBook& book_b, int node_b)
+{
+  const osl::state::NumEffectState state(book_a.getBoard(node_a));
+  osl::record::KanjiPrint printer(std::cout, 
+				  boost::shared_ptr<osl::record::Characters>(
+				    new osl::record::KIFCharacters())
+    );
+  printer.print(state);
+  WMoveContainer moves_a = book_a.getMoves(node_a);
+  WMoveContainer moves_b = book_b.getMoves(node_b);
+  
+  std::sort(moves_a.begin(), moves_a.end(), osl::record::opening::WMoveWeightMoveSort());
+  std::sort(moves_b.begin(), moves_b.end(), osl::record::opening::WMoveWeightMoveSort());
+
+  if (! moves_a.empty() && moves_a[0].getWeight()) {
+    std::cout << "a";
+    for (size_t i=0; i<moves_a.size(); ++i) {
+      if (moves_a[i].getWeight() == 0)
+	break;
+      std::cout << "  " << osl::record::csa::show(moves_a[i].getMove())
+		<< " " << moves_a[i].getWeight();
+    }
+    std::cout << "\n";
+  }
+  if (! moves_b.empty() && moves_b[0].getWeight()) {
+    std::cout << "b";
+    for (size_t i=0; i<moves_b.size(); ++i) {
+      if (moves_b[i].getWeight() == 0)
+	break;
+      std::cout << "  " << osl::record::csa::show(moves_b[i].getMove())
+		<< " " << moves_b[i].getWeight();
+    }
+    std::cout << "\n";
+  }
+}
+
+bool is_same_node(osl::record::opening::WeightedBook& book_a, int node_a, 
+		  osl::record::opening::WeightedBook& book_b, int node_b)
+{
+  WMoveContainer moves_a = book_a.getMoves(node_a);
+  WMoveContainer moves_b = book_b.getMoves(node_b);
+  
+  std::sort(moves_a.begin(), moves_a.end(), osl::record::opening::WMoveWeightMoveSort());
+  std::sort(moves_b.begin(), moves_b.end(), osl::record::opening::WMoveWeightMoveSort());
+
+  size_t i=0;
+  for (; i<std::min(moves_a.size(), moves_b.size()); ++i) {
+    if (moves_a[i].getWeight() == 0)
+      return moves_b[i].getWeight() == 0;
+    if (moves_b[i].getWeight() == 0)
+      return false;
+    if (moves_a[i].getMove() != moves_b[i].getMove())
+      return false;
+  }
+  if (i == moves_a.size())
+    return i == moves_b.size() || moves_b[i].getWeight() == 0;
+  return moves_a[i].getWeight() == 0;
+}
+
+void compare(osl::record::opening::WeightedBook& book_a, const table_t& table_a,
+	     osl::record::opening::WeightedBook& book_b, const table_t& table_b)
+{
+  long only_a = 0, only_b = 0, same = 0, diff = 0;
+  for (table_t::const_iterator p=table_a.begin(); p!=table_a.end(); ++p) {
+    table_t::const_iterator q=table_b.find(p->first);
+    if (q == table_b.end()) {
+      ++only_a;
+      continue;
+    }
+    if (is_same_node(book_a, p->second, book_b, q->second))
+      ++same;
+    else {
+      ++diff;
+      if (is_dump) {
+	dump(book_a, p->second, book_b, q->second);	
+      }
+    }
+  }
+  for (table_t::const_iterator p=table_b.begin(); p!=table_b.end(); ++p) {
+    table_t::const_iterator q=table_a.find(p->first);
+    if (q == table_a.end()) {
+      ++only_b;
+      continue;
+    }
+  }
+  std::cout << "same " << same << " diff " << diff
+	    << " only-in-a " << only_a << " only-in-b " << only_b << std::endl;
+}
+
+int main(int argc, char **argv)
+{
+  std::string player_str;
+
+  namespace bp = boost::program_options;
+  bp::variables_map vm;
+  bp::options_description command_line_options;
+  command_line_options.add_options()
+    ("player,p", bp::value<std::string>(&player_str)->default_value("black"),
+     "specify a player, black or white, in whose point of view the book is validated. "
+     "default black.")
+    ("input-file,f", bp::value<std::vector<std::string> >(),
+     "a joseki file to validate.")
+    ("dump", bp::value<bool>(&is_dump)->default_value(false),
+     "dump positions where two books have different moves' states")
+    ("determinate", bp::value<int>(&is_determinate)->default_value(0),
+     "only search the top n moves.  (0 for all,  1 for determinate).")
+    ("non-determinate-depth", bp::value<int>(&non_determinate_depth)->default_value(100),
+     "use the best move where the depth is greater than this value")
+    ("max-depth", bp::value<int>(&max_depth)->default_value(100),
+     "do not go beyond this depth from the root")
+    ("ratio", bp::value<double>(&ratio)->default_value(0.0),
+     "skip move[i] (i >= n), if weight[n] < weight[n-1]*ratio")
+    ("help,h", "show this help message.");
+  bp::positional_options_description p;
+  p.add("input-file", -1);
+
+  std::vector<std::string> filenames;
+  try
+  {
+    bp::store(
+      bp::command_line_parser(
+	argc, argv).options(command_line_options).positional(p).run(), vm);
+    bp::notify(vm);
+    filenames = vm["input-file"].as<std::vector<std::string> >();
+    if (vm.count("help") || filenames.size() != 2)
+    {
+      printUsage(std::cout, argv, command_line_options);
+      return 0;
+    }
+  }
+  catch (std::exception &e)
+  {
+    std::cerr << "error in parsing options\n"
+	      << e.what() << std::endl;
+    printUsage(std::cerr, argv, command_line_options);
+    return 1;
+  }
+
+  if (player_str == "black")
+    the_player = osl::BLACK;
+  else if (player_str == "white")
+    the_player = osl::WHITE;
+  else
+  {
+    printUsage(std::cerr, argv, command_line_options);
+    return 1;
+  }
+
+  osl::record::opening::WeightedBook book_a(filenames[0].c_str());
+  osl::record::opening::WeightedBook book_b(filenames[1].c_str());
+  osl::CArray<table_t,2> tables;
+  std::cout << boost::format("Book: %s\n") % filenames[0];
+  store(book_a, tables[0]);
+  std::cout << boost::format("Book: %s\n") % filenames[1];
+  store(book_b, tables[1]);
+
+  compare(book_a, tables[0], book_b, tables[1]);
+  return 0;
+}
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

@@ -128,6 +128,11 @@ namespace osl
 	friend std::ostream& operator<<(std::ostream& os, const WMove& w);
 	friend std::istream& operator>>(std::istream& is, WMove& w);
       };
+      inline bool operator==(const WMove& l, const WMove& r) 
+      {
+	return l.getMove() == r.getMove() && l.getStateIndex() == r.getStateIndex()
+	  && l.getWeight() == r.getWeight();
+      }
 
       /**
        * WMoveのWeightによるsort
@@ -147,6 +152,19 @@ namespace osl
       {
         bool operator()(const WMove& l, const WMove& r) const 
         {
+          return l.getMove().intValue() < r.getMove().intValue();
+        }
+      };
+
+      /**
+       * WMoveのWeightとMoveによるsort
+       */
+      struct WMoveWeightMoveSort : public std::binary_function<WMove, WMove, bool>
+      {
+        bool operator()(const WMove& l, const WMove& r) const 
+        {
+	  if (l.getWeight() != r.getWeight())
+	    return l.getWeight() > r.getWeight();
           return l.getMove().intValue() < r.getMove().intValue();
         }
       };
