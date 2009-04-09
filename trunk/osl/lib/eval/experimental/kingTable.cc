@@ -247,8 +247,10 @@ KingPieceRelativeNoSupport::evalWithUpdate(
     else
       adjust<-1>(index_attack, index_defense, result);
   }
+  PieceMask onboard_black = state.getOnBoardMask(BLACK);
+  onboard_black.reset(state.getKingPiece<BLACK>().number());  
   // old 0, new, 1
-  PieceMask black_old = (~effected_mask[0]) & new_mask[0] & state.getOnBoardMask(BLACK);
+  PieceMask black_old = (~effected_mask[0]) & new_mask[0] & onboard_black;
   black_old.reset(p.number());
   while (black_old.any())
   {
@@ -260,7 +262,7 @@ KingPieceRelativeNoSupport::evalWithUpdate(
     adjust<-1>(index_attack, index_defense, result);
   }
   // old 1, new 0
-  PieceMask black_new = effected_mask[0] & (~new_mask[0]) & state.getOnBoardMask(BLACK);
+  PieceMask black_new = effected_mask[0] & (~new_mask[0]) & onboard_black;
   black_new.reset(p.number());
   while (black_new.any())
   {
@@ -273,7 +275,9 @@ KingPieceRelativeNoSupport::evalWithUpdate(
   }
 
   // old 0, new, 1
-  PieceMask white_old = (~effected_mask[1]) & new_mask[1] & state.getOnBoardMask(WHITE);
+  PieceMask onboard_white = state.getOnBoardMask(WHITE);
+  onboard_white.reset(state.getKingPiece<WHITE>().number());  
+  PieceMask white_old = (~effected_mask[1]) & new_mask[1] & onboard_white;
   white_old.reset(p.number());
   while (white_old.any())
   {
@@ -285,7 +289,7 @@ KingPieceRelativeNoSupport::evalWithUpdate(
     adjust<1>(index_attack, index_defense, result);
   }
   // old 1, new 0
-  PieceMask white_new = effected_mask[1] & (~new_mask[1]) & state.getOnBoardMask(WHITE);
+  PieceMask white_new = effected_mask[1] & (~new_mask[1]) & onboard_white;
   white_new.reset(p.number());
   while (white_new.any())
   {
