@@ -44,12 +44,14 @@ void TestEvalTest::testInit()
 
 void TestEvalTest::testConsistentUpdate()
 {
+  TestEval::setRandom();
   consistencyTestUpdate<TestEval>();
 }
 
 void TestEvalTest::testSymmetry()
 {
   using namespace osl;
+  TestEval::setRandom();
 
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);

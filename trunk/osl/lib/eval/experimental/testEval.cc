@@ -20,6 +20,28 @@ osl::eval::experimental::TestEval::piece_pair_weights;
 
 namespace
 {
+#ifndef MINIMAL
+  template <class Eval>
+  static void setRandomOne()
+  {
+    osl::eval::experimental::Weights weights(Eval::DIM);
+    for (size_t i = 0; i < weights.dimension(); ++i)
+    {
+      weights.setValue(i, (random() % 1024)-512);
+    }
+    Eval::setUp(weights);
+  }
+  template <class Eval>
+  static void setRandomOne(int stage)
+  {
+    osl::eval::experimental::Weights weights(Eval::DIM);
+    for (size_t i = 0; i < weights.dimension(); ++i)
+    {
+      weights.setValue(i, (random() % 1024)-512);
+    }
+    Eval::setUp(weights, stage);
+  }
+#endif
   template <class Eval>
   static int setUpOne(std::istream &is)
   {
@@ -915,7 +937,156 @@ debug() const
   DEBUGPRINT(king3pieces[0]);
   DEBUGPRINT(recalculated_stage_value[0]);
 }
+
+void osl::eval::experimental::TestEval::
+setRandom()
+{
+  setRandomOne<King25EffectAttack>();
+  setRandomOne<King25EffectYAttack>();
+  setRandomOne<ProgressBonus>();
+  setRandomOne<ProgressAttackDefense>();
+  setRandomOne<ProgressAttackDefenseAll>();
+
+  // opening
+  setRandomOne<PieceStand>(0);
+  setRandomOne<Pin>(0);
+  setRandomOne<King25EffectEachBothOpening>();
+  setRandomOne<PawnDrop>(0);
+  setRandomOne<NoPawnOnStand>(0);
+  setRandomOne<GoldRetreat>(0);
+  setRandomOne<SilverRetreat>(0);
+  setRandomOne<KnightAdvance>(0);
+  setRandomOne<AllMajor>(0);
+  setRandomOne<KingXBlocked>(0);
+  setRandomOne<KingXBlockedY>(0);
+  setRandomOne<AllGold>(0);
+  setRandomOne<PtypeX>(0);
+  setRandomOne<PtypeY>(0);
+  setRandomOne<AnagumaEmpty>(0);
+  setRandomOne<NonPawnPieceStand>(0);
+  setRandomOne<King25EffectDefense>(0);
+  setRandomOne<King25EffectYDefense>(0);
+  setRandomOne<RookMobility>(0);
+  setRandomOne<BishopMobility>(0);
+  setRandomOne<LanceMobility>(0);
+  setRandomOne<RookEffect>(0);
+  setRandomOne<BishopEffect>(0);
+  setRandomOne<PawnAdvance>(0);
+  setRandomOne<PawnDropY>(0);
+  setRandomOne<KnightCheck>(0);
+
+  // midgame
+  setRandomOne<PieceStand>(1);
+  setRandomOne<Pin>(1);
+  setRandomOne<King25EffectEachBothMidgame>();
+  setRandomOne<PawnDrop>(1);
+  setRandomOne<NoPawnOnStand>(1);
+  setRandomOne<GoldRetreat>(1);
+  setRandomOne<SilverRetreat>(1);
+  setRandomOne<KnightAdvance>(1);
+  setRandomOne<AllMajor>(1);
+  setRandomOne<KingXBlocked>(1);
+  setRandomOne<KingXBlockedY>(1);
+  setRandomOne<AllGold>(1);
+  setRandomOne<PtypeX>(1);
+  setRandomOne<PtypeY>(1);
+  setRandomOne<AnagumaEmpty>(1);
+  setRandomOne<NonPawnPieceStand>(1);
+  setRandomOne<King25EffectDefense>(1);
+  setRandomOne<King25EffectYDefense>(1);
+  setRandomOne<RookMobility>(1);
+  setRandomOne<BishopMobility>(1);
+  setRandomOne<LanceMobility>(1);
+  setRandomOne<RookEffect>(1);
+  setRandomOne<BishopEffect>(1);
+  setRandomOne<PawnAdvance>(1);
+  setRandomOne<PawnDropY>(1);
+  setRandomOne<KnightCheck>(1);
+
+  // endgame
+  setRandomOne<PieceStand>(2);
+  setRandomOne<Pin>(2);
+  setRandomOne<King25EffectEachBothEnding>();
+  setRandomOne<PawnDrop>(2);
+  setRandomOne<NoPawnOnStand>(2);
+  setRandomOne<GoldRetreat>(2);
+  setRandomOne<SilverRetreat>(2);
+  setRandomOne<KnightAdvance>(2);
+  setRandomOne<AllMajor>(2);
+  setRandomOne<KingXBlocked>(2);
+  setRandomOne<KingXBlockedY>(2);
+  setRandomOne<AllGold>(2);
+  setRandomOne<PtypeX>(2);
+  setRandomOne<PtypeY>(2);
+  setRandomOne<AnagumaEmpty>(2);
+  setRandomOne<NonPawnPieceStand>(2);
+  setRandomOne<King25EffectDefense>(2);
+  setRandomOne<King25EffectYDefense>(2);
+  setRandomOne<RookMobility>(2);
+  setRandomOne<BishopMobility>(2);
+  setRandomOne<LanceMobility>(2);
+  setRandomOne<RookEffect>(2);
+  setRandomOne<BishopEffect>(2);
+  setRandomOne<PawnAdvance>(2);
+  setRandomOne<PawnDropY>(2);
+  setRandomOne<KnightCheck>(2);
+
+  // both
+  setRandomOne<KingPieceRelative>(0);
+  setRandomOne<KingPieceRelative>(1);
+  setRandomOne<KingPieceRelative>(2);
+  setRandomOne<NonPawnPieceStandCombination>();
+  setRandomOne<NonPawnPieceStandTurn>();
+  setRandomOne<King25EffectEachXY>();
+  setRandomOne<RookPawnY>();
+  setRandomOne<RookEffectPiece>();
+  setRandomOne<BishopEffectPiece>();
+  setRandomOne<PieceStandY>();
+  setRandomOne<RookEffectPieceKingRelative>();
+  setRandomOne<BishopEffectPieceKingRelative>();
+  setRandomOne<RookPawnYX>();
+  setRandomOne<PawnPtypeOPtypeO>();
+  setRandomOne<CanCheckNonPawnPieceStandCombination>();
+  setRandomOne<PromotedMinorPieces>();
+  setRandomOne<KingPieceRelativeNoSupport>();
+  setRandomOne<NonPawnAttacked>();
+  setRandomOne<PtypeYY>();
+  setRandomOne<PawnPtypeOPtypeOY>();
+  setRandomOne<PawnDropX>();
+  setRandomOne<King3Pieces>();
+  setRandomOne<King3PiecesXY>();
+  setRandomOne<King25EffectEachKXY>();
+  setRandomOne<BishopHead>();
+  setRandomOne<BishopHeadKingRelative>();
+  setRandomOne<KnightCheckY>();
+  setRandomOne<KnightHead>();
+  setRandomOne<RookPromoteDefense>();
+  setRandomOne<PawnDropPawnStand>();
+  setRandomOne<PawnDropPawnStandX>();
+  setRandomOne<PawnDropPawnStandY>();
+  setRandomOne<King25Effect2>();
+  setRandomOne<King25EffectY2>();
+  setRandomOne<KnightHeadOppPiecePawnOnStand>();
+  setRandomOne<KingXBothBlocked>();
+  setRandomOne<KingXBothBlockedY>();
+  setRandomOne<KingRookBishop>();
+  setRandomOne<PromotedMinorPiecesY>();
+  setRandomOne<King25EffectSupported>();
+  setRandomOne<King25EffectSupportedY>();
+  setRandomOne<NonPawnAttackedKingRelative>();
+  setRandomOne<NonPawnAttackedPtype>();
+  setRandomOne<PtypeCount>();
+  setRandomOne<KingXBlocked3>();
+  setRandomOne<KingXBlocked3Y>();
+  setRandomOne<PtypeCountXY>();
+  setRandomOne<PtypeCountXYAttack>();
+  setRandomOne<LanceEffectPieceKingRelative>();
+  setRandomOne<KingMobility>();
+  setRandomOne<KingMobilitySum>();
+
+}
 #endif
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
