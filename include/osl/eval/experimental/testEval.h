@@ -288,6 +288,7 @@ namespace osl
 	}
 
 	TestEvalDebugInfo debugInfo(const NumEffectState &state);
+	static void setRandom();
       };
     }
   }
