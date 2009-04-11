@@ -18,12 +18,14 @@ class TestEvalTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testBasic);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSymmetry);
+  CPPUNIT_TEST(testIcc);
   CPPUNIT_TEST(testKing25EmptyPositionNoEffect);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testInit();
   void testConsistentUpdate();
   void testSymmetry();
+  void testIcc();
   void testBasic();
   void testKing25EmptyPositionNoEffect();
 };
@@ -94,6 +96,39 @@ void TestEvalTest::testSymmetry()
 #endif
     }
   }
+}
+
+void TestEvalTest::testIcc()
+{
+  TestEval::setRandom();
+  const NumEffectState state(CsaString(
+			       "P1-KY-KE * -KI *  * -GI+RY-KY\n"
+			       "P2 *  *  * -OU *  * +NK *  * \n"
+			       "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+			       "P4 *  * -FU *  *  *  *  *  * \n"
+			       "P5 *  *  *  * +KA *  *  *  * \n"
+			       "P6 * -KE *  *  *  *  *  *  * \n"
+			       "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			       "P8 *  * -TO+KI *  *  *  *  * \n"
+			       "P9+KY+KE *  * +OU+KI+GI * +KY\n"
+			       "P+00KA00KI00FU00FU\n"
+			       "P-00HI00GI00FU00FU\n"
+			       "+\n").getInitialState());
+  const NumEffectState state_r(CsaString(
+				 "P1-KY * -GI-KI-OU *  * -KE-KY\n"
+				 "P2 *  *  *  *  * -KI+TO *  * \n"
+				 "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
+				 "P4 *  *  *  *  *  *  * +KE * \n"
+				 "P5 *  *  *  * -KA *  *  *  * \n"
+				 "P6 *  *  *  *  *  * +FU *  * \n"
+				 "P7+FU *  * +FU+FU+FU+GI * +FU\n"
+				 "P8 *  * -NK *  * +OU *  *  * \n"
+				 "P9+KY-RY+GI *  * +KI * +KE+KY\n"
+				 "P+00HI00GI00FU00FU\n"
+				 "P-00KA00KI00FU00FU\n"
+				 "-\n").getInitialState());
+  TestEval eval(state), eval_r(state_r);
+  CPPUNIT_ASSERT_EQUAL(eval.value(), -eval_r.value());
 }
 
 void TestEvalTest::testBasic()

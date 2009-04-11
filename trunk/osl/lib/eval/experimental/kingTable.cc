@@ -917,12 +917,20 @@ void osl::eval::experimental::King25EffectEachBoth::index(
   int piece_owner;
   PtypeO ptypeO=piece.ptypeO();
   if(Defense==BLACK){
+#ifdef __INTEL_COMPILER
+    piece_owner = (unsigned int)ptypeO>>30;
+    piece_owner &= 0x2;
+    if (piece_owner == 3)
+      --piece_owner;
+    piece_owner |= (ptypeO+14)>>4;
+#else
     piece_owner=((ptypeO+14)>>4)|(((unsigned int)ptypeO>>30)&0x2);
+#endif
   }
   else{
     piece_owner=(((ptypeO+14)>>3)&0x2)|((unsigned int)ptypeO>>31);
   }
-
+  assert(piece_owner >= 0 && piece_owner < 3);
   int effect_state_index = effectStateIndex3<Defense>(state, target);
 
   index_y=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*(rel_x+3*(king_y-1))));
