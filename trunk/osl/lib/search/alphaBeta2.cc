@@ -1695,7 +1695,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
   }
 
-  if (moves.size() == 1) {
+  if (moves.size() == 1 
+      || (moves.size() == 2 && moves[0].getMove() == moves[1].getMove()))
+  {
     best_move = moves[0];
     return (window.alpha(P)+window.beta(P))/2;	// XXX
   }
