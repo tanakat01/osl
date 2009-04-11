@@ -15,9 +15,9 @@ class TestEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(TestEvalTest);
   CPPUNIT_TEST(testInit);
+  CPPUNIT_TEST(testBasic);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSymmetry);
-  CPPUNIT_TEST(testBasic);
   CPPUNIT_TEST(testKing25EmptyPositionNoEffect);
   CPPUNIT_TEST_SUITE_END();
 public:
