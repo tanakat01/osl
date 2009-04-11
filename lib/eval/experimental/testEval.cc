@@ -943,9 +943,9 @@ setRandom()
 {
   setRandomOne<King25EffectAttack>();
   setRandomOne<King25EffectYAttack>();
-  setRandomOne<ProgressBonus>();
+  // setRandomOne<ProgressBonus>(); // not suitable for random test
   setRandomOne<ProgressAttackDefense>();
-  setRandomOne<ProgressAttackDefenseAll>();
+  // setRandomOne<ProgressAttackDefenseAll>(); // not suitable for random test
 
   // opening
   setRandomOne<PieceStand>(0);
