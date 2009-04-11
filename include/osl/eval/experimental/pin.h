@@ -8,7 +8,7 @@
 #include "osl/misc/carray.h"
 #include "osl/state/numEffectState.h"
 #include "osl/eval/experimental/weights.h"
-#include "osl/container/tripleInt.h"
+#include "osl/eval/experimental/midgame.h"
 
 namespace osl
 {
@@ -35,12 +35,12 @@ namespace osl
 	    (piece.owner() == BLACK ? (king.y() - piece.position().y()) :
 	     (piece.position().y() - king.y())) + 8;
 	}
-	static CArray2d<TripleInt, PTYPE_SIZE, 17 * 9> table;
+	static CArray2d<MultiInt, PTYPE_SIZE, 17 * 9> table;
       public:
 	enum { DIM = (osl::PTYPE_MAX - osl::PTYPE_PIECE_MIN + 1) * 17 * 9};
 	Pin() { };
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state,
+	static MultiInt eval(const NumEffectState &state,
 			      PieceMask black_mask, PieceMask white_mask);
       };
 

@@ -1,7 +1,7 @@
 #include "osl/eval/experimental/king8.h"
 #include "osl/checkmate/king8Info.h"
-using osl::container::TripleInt;
-using osl::container::TripleIntPair;
+using osl::MultiInt;
+using osl::MultiIntPair;
 
 template <bool Opening>
 osl::misc::CArray<int, 32> osl::eval::experimental::King8EffectEmptyPosition<Opening>::table;
@@ -594,9 +594,9 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 }
 
 
-osl::misc::CArray<TripleInt, osl::eval::experimental::KingXBothBlocked::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::KingXBothBlocked::ONE_DIM>
 osl::eval::experimental::KingXBothBlocked::table;
-osl::misc::CArray<TripleInt, osl::eval::experimental::KingXBothBlockedY::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::KingXBothBlockedY::ONE_DIM>
 osl::eval::experimental::KingXBothBlockedY::table;
 
 void osl::eval::experimental::
@@ -604,9 +604,8 @@ KingXBothBlocked::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -615,16 +614,15 @@ KingXBothBlockedY::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <int Sign>
 inline
 void osl::eval::experimental::
-KingXBothBlocked::adjust(int index, int index_y, TripleInt &out)
+KingXBothBlocked::adjust(int index, int index_y, MultiInt &out)
 {
   if(Sign>0)
     out += KingXBothBlocked::table[index] +KingXBothBlockedY::table[index_y];
@@ -632,10 +630,10 @@ KingXBothBlocked::adjust(int index, int index_y, TripleInt &out)
     out -= KingXBothBlocked::table[index] +KingXBothBlockedY::table[index_y];
 }
 
-TripleIntPair osl::eval::experimental::
+MultiIntPair osl::eval::experimental::
 KingXBothBlocked::eval(const NumEffectState &state)
 {
-  TripleIntPair result;
+  MultiIntPair result;
   King8Info black = state.king8Info(BLACK);
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
@@ -710,10 +708,10 @@ bool osl::eval::experimental::KingXBlockedBase::isBlocked(
   return true;
 }
 
-const TripleIntPair osl::eval::experimental::
+const MultiIntPair osl::eval::experimental::
 KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& table)
 {
-  TripleIntPair val;
+  MultiIntPair val;
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
@@ -729,11 +727,11 @@ KingXBlockedBase::eval(const osl::state::NumEffectState &state, const table_t& t
   return val;
 }
 
-const TripleIntPair osl::eval::experimental::
+const MultiIntPair osl::eval::experimental::
 KingXBlockedYBase::eval(const osl::state::NumEffectState &state,
 			const table_t& table)
 {
-  TripleIntPair val;
+  MultiIntPair val;
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
   const int b = playerToIndex(BLACK), w = playerToIndex(WHITE);
@@ -800,7 +798,7 @@ KingXBlockedBase::evalWithUpdate(const NumEffectState &new_state, Move last_move
 template <int Sign>
 inline
 void osl::eval::experimental::
-KingXBlockedYBase::adjust(int index, int index_y, TripleInt &out)
+KingXBlockedYBase::adjust(int index, int index_y, MultiInt &out)
 {
   if(Sign>0)
     out += KingXBlocked::table[index]+ KingXBlockedY::table[index_y];
@@ -813,7 +811,7 @@ void
 osl::eval::experimental::
 KingXBlockedYBase::evalWithUpdateBang(const NumEffectState &new_state,
 				      Move last_move,
-				      TripleIntPair& values)
+				      MultiIntPair& values)
 {
   const Position black_king = new_state.getKingPosition<BLACK>();
   const Position white_king = new_state.getKingPosition<WHITE>();
@@ -890,8 +888,8 @@ int osl::eval::experimental::KingXBlockedYBase::index(
   }
 }
 
-osl::misc::CArray<TripleInt, 10> osl::eval::experimental::KingXBlocked::table;
-osl::misc::CArray<TripleInt, 90> osl::eval::experimental::KingXBlockedY::table;
+osl::misc::CArray<MultiInt, 10> osl::eval::experimental::KingXBlocked::table;
+osl::misc::CArray<MultiInt, 90> osl::eval::experimental::KingXBlockedY::table;
 
 void osl::eval::experimental::
 KingXBlocked::setUp(const Weights &weights,int stage)
@@ -904,7 +902,7 @@ KingXBlocked::setUp(const Weights &weights,int stage)
 void
 osl::eval::experimental::
 KingXBlockedBoth::evalWithUpdateBang(const NumEffectState &new_state, Move last_move,
-				     TripleIntPair& last_values)
+				     MultiIntPair& last_values)
 {
   KingXBlockedYBase::evalWithUpdateBang
     (new_state, last_move, last_values);
@@ -920,16 +918,15 @@ KingXBlockedY::setUp(const Weights &weights,int stage)
 }
 
 
-osl::misc::CArray<TripleInt, 80> osl::eval::experimental::KingXBlocked3::table;
-osl::misc::CArray<TripleInt, 720> osl::eval::experimental::KingXBlocked3::y_table;
+osl::misc::CArray<MultiInt, 80> osl::eval::experimental::KingXBlocked3::table;
+osl::misc::CArray<MultiInt, 720> osl::eval::experimental::KingXBlocked3::y_table;
 
 void osl::eval::experimental::KingXBlocked3::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -937,16 +934,15 @@ void osl::eval::experimental::KingXBlocked3Y::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    KingXBlocked3::y_table[i][0] = weights.value(i);
-    KingXBlocked3::y_table[i][1] = weights.value(i + ONE_DIM);
-    KingXBlocked3::y_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      KingXBlocked3::y_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingXBlocked3::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   King8Info black = state.king8Info(BLACK);
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
@@ -1022,7 +1018,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 
 
 
-osl::misc::CArray<TripleInt, 4> osl::eval::experimental::AnagumaEmpty::table;
+osl::misc::CArray<MultiInt, 4> osl::eval::experimental::AnagumaEmpty::table;
 
 
 void osl::eval::experimental::
@@ -1042,9 +1038,9 @@ int osl::eval::experimental::AnagumaEmpty::index(
 }
 
 template <osl::Player Defense>
-TripleInt osl::eval::experimental::AnagumaEmpty::evalOne(const NumEffectState &state)
+MultiInt osl::eval::experimental::AnagumaEmpty::evalOne(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const Position king = state.getKingPosition<Defense>();
   if ((king.x() == 1 || king.x() == 9) &&
       ((Defense == BLACK && king.y() == 9) ||
@@ -1071,7 +1067,7 @@ TripleInt osl::eval::experimental::AnagumaEmpty::evalOne(const NumEffectState &s
   return result;
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 AnagumaEmpty::eval(const osl::state::NumEffectState &state)
 {
   return evalOne<BLACK>(state) + evalOne<WHITE>(state);

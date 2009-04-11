@@ -4,6 +4,12 @@
 #ifndef EVAL_CONTAINER_QUAD_INT_H
 #define EVAL_CONTAINER_QUAD_INT_H
 #include "osl/misc/carray.h"
+#ifdef __INTEL_COMPILER
+#  include <emmintrin.h>
+#  define __builtin_ia32_pxor128 _mm_xor_pd
+#  define __builtin_ia32_psubd128 _mm_sub_epi32
+#  define __builtin_ia32_paddd128 _mm_add_epi32
+#endif
 #if (defined __x86_64) || (defined i386)
 #  define USE_SSE 1
 #else
@@ -14,8 +20,13 @@ namespace osl
   namespace container
   {
 #ifdef USE_SSE
+#  ifdef __INTEL_COMPILER
+    typedef __m128i v4si;
+    typedef __m128d v2di;
+#  else
     typedef int v4si __attribute__ ((vector_size (16)));
     typedef long long v2di __attribute__ ((vector_size (16)));
+#  endif
 #endif
     struct QuadInt
     {
@@ -81,6 +92,7 @@ namespace osl
 #endif	  
 	return *this;
       }
+      static size_t size() { return 4; }
     };
     inline QuadInt operator+(QuadInt const& si0,QuadInt const& si1)
     {
@@ -104,8 +116,51 @@ namespace osl
 	return (l.v.llv[0] < r.v.llv[0]);
       return l.v.llv[1] < r.v.llv[1];
     }    
+
+    class QuadIntPair
+    {
+      CArray<QuadInt,2> v;
+    public:
+      QuadIntPair() {}
+      const QuadInt& operator[](int i) const{
+	return v[i];
+      }
+      const QuadInt& operator[](Player pl) const{
+	return v[pl];
+      }
+      QuadInt& operator[](int i){
+	return v[i];
+      }
+      QuadInt& operator[](Player pl){
+	return v[pl];
+      }
+      QuadIntPair& operator+=(QuadIntPair const& a){
+	v[0]+=a.v[0];
+	v[1]+=a.v[1];
+	return *this;
+      }
+      QuadIntPair& operator-=(QuadIntPair const& a){
+	v[0]-=a.v[0];
+	v[1]-=a.v[1];
+	return *this;
+      }
+    };
+    inline QuadIntPair operator+(QuadIntPair const& si0,QuadIntPair const& si1)
+    {
+      QuadIntPair ret(si0);
+      ret+=si1;
+      return ret;
+    }
+    inline QuadIntPair operator-(QuadIntPair const& si0,QuadIntPair const& si1)
+    {
+      QuadIntPair ret(si0);
+      ret-=si1;
+      return ret;
+    }
   }
+  
   using container::QuadInt;
+  using container::QuadIntPair;
 }
 #endif // EVAL_CONTAINER_QUAD_INT_H
 // ;;; Local Variables:

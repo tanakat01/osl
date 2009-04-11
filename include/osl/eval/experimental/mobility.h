@@ -20,13 +20,13 @@ namespace osl
       struct RookMobilityAll
       {
 	template<int Sign>
-	static void adjust(bool promoted, int vertical, int horizontal, TripleInt& value);
-	static void eval(const NumEffectState&, TripleInt& out);
+	static void adjust(bool promoted, int vertical, int horizontal, MultiInt& value);
+	static void eval(const NumEffectState&, MultiInt& out);
       };
       class RookMobility
       {
-	static CArray<TripleInt, 18> rook_vertical_table;
-	static CArray<TripleInt, 18> rook_horizontal_table;
+	static CArray<MultiInt, 18> rook_vertical_table;
+	static CArray<MultiInt, 18> rook_horizontal_table;
 	friend class RookMobilityAll;
       public:
 	enum { DIM = 36 };
@@ -37,13 +37,13 @@ namespace osl
       struct BishopMobilityAll
       {
 	template<int Sign>
-	static void adjust(bool promoted, int index, TripleInt& value);
-	static void eval(const NumEffectState&, TripleInt& out);
+	static void adjust(bool promoted, int index, MultiInt& value);
+	static void eval(const NumEffectState&, MultiInt& out);
       };
       class BishopMobility
       {
 	friend class BishopMobilityAll;
-	static CArray<TripleInt, 36> bishop_table;
+	static CArray<MultiInt, 36> bishop_table;
       public:
 	enum { DIM = 36 };
 	BishopMobility() { };
@@ -53,12 +53,12 @@ namespace osl
       struct LanceMobilityAll
       {
 	template<int Sign>
-	static void adjust(int index, TripleInt& value);
-	static void eval(const NumEffectState&, TripleInt& out);
+	static void adjust(int index, MultiInt& value);
+	static void eval(const NumEffectState&, MultiInt& out);
       };
       class LanceMobility
       {
-	static CArray<TripleInt, 9> lance_table;
+	static CArray<MultiInt, 9> lance_table;
 	friend class LanceMobilityAll;
       public:
 	enum { DIM = 9 };

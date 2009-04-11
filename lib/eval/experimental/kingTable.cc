@@ -1,8 +1,8 @@
 #include "osl/eval/experimental/kingTable.h"
-using osl::container::TripleInt;
+using osl::MultiInt;
 
-osl::misc::CArray2d<TripleInt, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::attack_table;
-osl::misc::CArray2d<TripleInt, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::defense_table;
+osl::misc::CArray2d<MultiInt, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::attack_table;
+osl::misc::CArray2d<MultiInt, osl::PTYPE_SIZE, 17 * 9> osl::eval::experimental::KingPieceRelative::defense_table;
 
 void osl::eval::experimental::
 KingPieceRelative::setUp(const Weights &weights, int stage)
@@ -23,10 +23,10 @@ KingPieceRelative::setUp(const Weights &weights, int stage)
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingPieceRelative::eval(const NumEffectState &state)
 {
-  TripleInt value;
+  MultiInt value;
   const Position b_king = state.getKingPosition(BLACK);
   const Position w_king = state.getKingPosition(WHITE);
   for (int i = 0; i < osl::Piece::SIZE; ++i)
@@ -55,9 +55,9 @@ KingPieceRelative::eval(const NumEffectState &state)
 }
 
 template<osl::Player P>
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingPieceRelative::evalWithUpdate(const NumEffectState &state,
-				  Move moved, TripleInt const& last_value)
+				  Move moved, MultiInt const& last_value)
 {
   if (moved.isPass())
     return last_value;
@@ -67,7 +67,7 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
     return eval(state);
   }
 
-  TripleInt value(last_value);
+  MultiInt value(last_value);
   if (!moved.isDrop())
   {
     const PtypeO ptypeO = moved.oldPtypeO();
@@ -119,7 +119,7 @@ KingPieceRelative::evalWithUpdate(const NumEffectState &state,
 }
 
 
-osl::misc::CArray<TripleInt, osl::eval::experimental::KingPieceRelativeNoSupport::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::KingPieceRelativeNoSupport::ONE_DIM>
 osl::eval::experimental::KingPieceRelativeNoSupport::table;
 
 void osl::eval::experimental::
@@ -127,15 +127,14 @@ KingPieceRelativeNoSupport::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-KingPieceRelativeNoSupport::adjust(int attack, int defense, TripleInt& out)
+KingPieceRelativeNoSupport::adjust(int attack, int defense, MultiInt& out)
 {
   if(Sign>0)
     out += table[attack] + table[defense];
@@ -143,10 +142,10 @@ KingPieceRelativeNoSupport::adjust(int attack, int defense, TripleInt& out)
     out -= table[attack] + table[defense];
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingPieceRelativeNoSupport::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const CArray<Position, 2> kings = {{ 
       state.getKingPosition(BLACK),
       state.getKingPosition(WHITE),
@@ -176,12 +175,12 @@ KingPieceRelativeNoSupport::eval(const NumEffectState &state)
   return result;
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingPieceRelativeNoSupport::evalWithUpdate(
   const NumEffectState &state,
   Move moved,
   const CArray<PieceMask, 2> &effected_mask,
-  const TripleInt &last_values)
+  const MultiInt &last_values)
 {
   if (moved.ptype() == KING)
     return eval(state);
@@ -195,7 +194,7 @@ KingPieceRelativeNoSupport::evalWithUpdate(
       state.getKingPosition<WHITE>(),
     }};
 
-  TripleInt result(last_values);
+  MultiInt result(last_values);
   const Piece p = state.getPieceAt(moved.to());
   if (!moved.isDrop())
   {
@@ -305,22 +304,21 @@ KingPieceRelativeNoSupport::evalWithUpdate(
 }
 
 
-osl::misc::CArray<TripleInt, 2592> osl::eval::experimental::PtypeYY::table;
+osl::misc::CArray<MultiInt, 2592> osl::eval::experimental::PtypeYY::table;
 
 void osl::eval::experimental::PtypeYY::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <int Sign>
 inline
 void osl::eval::experimental::
-PtypeYY::adjust(int black, int white, TripleInt &out)
+PtypeYY::adjust(int black, int white, MultiInt &out)
 {
   if(Sign>0)
     out += table[black] - table[white];
@@ -328,10 +326,10 @@ PtypeYY::adjust(int black, int white, TripleInt &out)
     out -= table[black] - table[white];
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 PtypeYY::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const CArray<Position,2> kings = {{ 
       state.getKingPosition(BLACK),
       state.getKingPosition(WHITE),
@@ -349,16 +347,16 @@ PtypeYY::eval(const NumEffectState &state)
   return result;
 }
 
-TripleInt osl::eval::experimental::PtypeYY::evalWithUpdate(
+MultiInt osl::eval::experimental::PtypeYY::evalWithUpdate(
   const NumEffectState& state,
   Move moved,
-  const TripleInt &last_values)
+  const MultiInt &last_values)
 {
   if (moved.ptype() == KING && moved.to().y() != moved.from().y())
   {
     return eval(state);
   }
-  TripleInt result(last_values);
+  MultiInt result(last_values);
   if (!moved.isDrop())
   {
     const int index_black = index<BLACK>(moved.oldPtypeO(), moved.from(),
@@ -445,18 +443,17 @@ int osl::eval::experimental::King25Effect::eval(
 }
 
 
-osl::misc::CArray<TripleInt, osl::eval::experimental::King25Effect2::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::King25Effect2::ONE_DIM>
 osl::eval::experimental::King25Effect2::table;
-osl::misc::CArray<TripleInt, osl::eval::experimental::King25EffectY2::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::King25EffectY2::ONE_DIM>
 osl::eval::experimental::King25EffectY2::table;
 
 void osl::eval::experimental::King25Effect2::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -464,25 +461,23 @@ void osl::eval::experimental::King25EffectY2::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 
-osl::misc::CArray<TripleInt, osl::eval::experimental::King25EffectSupported::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::King25EffectSupported::ONE_DIM>
 osl::eval::experimental::King25EffectSupported::table;
-osl::misc::CArray<TripleInt, osl::eval::experimental::King25EffectSupportedY::ONE_DIM>
+osl::misc::CArray<MultiInt, osl::eval::experimental::King25EffectSupportedY::ONE_DIM>
 osl::eval::experimental::King25EffectSupportedY::table;
 
 void osl::eval::experimental::King25EffectSupported::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -490,9 +485,8 @@ void osl::eval::experimental::King25EffectSupportedY::setUp(const Weights &weigh
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -802,13 +796,13 @@ King25EffectEach<Stage>::eval(const NumEffectState &state)
   return evalOne<BLACK>(state) + evalOne<WHITE>(state);
 }
 
-osl::misc::CArray<TripleInt, 5 * 3 * 8 * 3>
+osl::misc::CArray<MultiInt, 5 * 3 * 8 * 3>
 osl::eval::experimental::King25EffectEachBoth::table;
-osl::misc::CArray<TripleInt, 3000>
+osl::misc::CArray<MultiInt, 3000>
 osl::eval::experimental::King25EffectEachBoth::x_table;
-osl::misc::CArray<TripleInt, 3240>
+osl::misc::CArray<MultiInt, 3240>
 osl::eval::experimental::King25EffectEachBoth::y_table;
-osl::misc::CArray<TripleInt, 27000>
+osl::misc::CArray<MultiInt, 27000>
 osl::eval::experimental::King25EffectEachBoth::xy_table;
 osl::misc::CArray<int, 256>
 osl::eval::experimental::King25EffectEachBoth::effect_state_table;
@@ -832,11 +826,20 @@ King25EffectEachBothMidgame::setUp(const Weights &weights)
 }
 
 void osl::eval::experimental::
-King25EffectEachBothEnding::setUp(const Weights &weights)
+King25EffectEachBothMidgame2::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
     King25EffectEachBoth::table[i][2] = weights.value(i);
+  }
+}
+
+void osl::eval::experimental::
+King25EffectEachBothEnding::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    King25EffectEachBoth::table[i][EndgameIndex] = weights.value(i);
   }
 }
 void osl::eval::experimental::
@@ -849,9 +852,8 @@ King25EffectEachXY::setUp(const Weights &weights)
 	  for(int king_x_1=0;king_x_1<5;king_x_1++){
 	    int oldIndex=(rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*5+king_x_1;
 	    int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*king_x_1)));
-	    King25EffectEachBoth::x_table[newIndex][0] = weights.value(oldIndex);
-	    King25EffectEachBoth::x_table[newIndex][1] = weights.value(oldIndex + X_DIM);
-	    King25EffectEachBoth::x_table[newIndex][2] = weights.value(oldIndex + X_DIM*EndgameIndex);
+	    for (int s=0; s<NStages; ++s)
+	      King25EffectEachBoth::x_table[newIndex][s] = weights.value(oldIndex + X_DIM*s);
 	  }
   for(int rel_y_2=0;rel_y_2<5;rel_y_2++)
     for(int rel_x=0;rel_x<3;rel_x++)
@@ -860,9 +862,8 @@ King25EffectEachXY::setUp(const Weights &weights)
 	  for(int king_y_1=0;king_y_1<9;king_y_1++){
 	    int oldIndex=(rel_y_2+rel_x*5+es*5*3+po*5*3*8)*9+king_y_1;
 	    int newIndex=po+3*(es+8*(rel_y_2+5*(rel_x+3*king_y_1)));
-	    King25EffectEachBoth::y_table[newIndex][0] = weights.value(oldIndex+ X_DIM * EvalStages)+King25EffectEachBoth::table[oldIndex/9][0];
-	    King25EffectEachBoth::y_table[newIndex][1] = weights.value(oldIndex+ X_DIM * EvalStages + Y_DIM)+King25EffectEachBoth::table[oldIndex/9][1];
-	    King25EffectEachBoth::y_table[newIndex][2] = weights.value(oldIndex + X_DIM * EvalStages + Y_DIM*EndgameIndex)+King25EffectEachBoth::table[oldIndex/9][2];
+	    for (int s=0; s<NStages; ++s)
+	      King25EffectEachBoth::y_table[newIndex][s] = weights.value(oldIndex+ X_DIM * EvalStages + Y_DIM*s)+King25EffectEachBoth::table[oldIndex/9][s];
 	  }
   for(int d_effect=0;d_effect<16;d_effect++){
     for(int a_effect=0;a_effect<16;a_effect++){
@@ -889,9 +890,8 @@ King25EffectEachKXY::setUp(const Weights &weights)
 	    for (int king_y_1=0;king_y_1<9;king_y_1++) {
 	      int oldIndex=((rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*9+king_y_1)*5 + king_x_1;
 	      int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*(king_x_1+5*king_y_1))));
-	      King25EffectEachBoth::xy_table[newIndex][0] = weights.value(oldIndex);
-	      King25EffectEachBoth::xy_table[newIndex][1] = weights.value(oldIndex + ONE_DIM);
-	      King25EffectEachBoth::xy_table[newIndex][2] = weights.value(oldIndex + ONE_DIM*EndgameIndex);
+	      for (int s=0; s<NStages; ++s)
+		King25EffectEachBoth::xy_table[newIndex][s] = weights.value(oldIndex + ONE_DIM*s);
 	  }
 }
 
@@ -940,7 +940,7 @@ void osl::eval::experimental::King25EffectEachBoth::index(
 
 template <osl::Player Defense>
 void osl::eval::experimental::King25EffectEachBoth::evalOne(
-  const NumEffectState &state, TripleInt &out)
+  const NumEffectState &state, MultiInt &out)
 {
   out.clear();
   const Position king = state.getKingPosition<Defense>();
@@ -999,7 +999,7 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 
 void osl::eval::experimental::
 King25EffectEachBoth::eval(const NumEffectState &state,
-			   TripleIntPair &out)
+			   MultiIntPair &out)
 {
   evalOne<BLACK>(state, out[BLACK]);
   evalOne<WHITE>(state, out[WHITE]);
@@ -1008,7 +1008,7 @@ King25EffectEachBoth::eval(const NumEffectState &state,
 void
 osl::eval::experimental::King25EffectEachBoth::evalWithUpdate(
   const NumEffectState &state, Move last_move,
-  TripleIntPair &values)
+  MultiIntPair &values)
 {
   BoardMask mb = state.changedEffects(BLACK), mw = state.changedEffects(WHITE);
   mb.set(Position(last_move.to())); mb.set(Position(last_move.from()));
@@ -1153,17 +1153,16 @@ int osl::eval::experimental::King25EmptyAbs<Opening>::evalWithUpdate(
 
 }
 
-osl::CArray<TripleInt, 3072> osl::eval::experimental::King3Pieces::table;
-osl::CArray<TripleInt, 15360> osl::eval::experimental::King3Pieces::x_table;
-osl::CArray<TripleInt, 27648> osl::eval::experimental::King3Pieces::y_table;
+osl::CArray<MultiInt, 3072> osl::eval::experimental::King3Pieces::table;
+osl::CArray<MultiInt, 15360> osl::eval::experimental::King3Pieces::x_table;
+osl::CArray<MultiInt, 27648> osl::eval::experimental::King3Pieces::y_table;
 
 void osl::eval::experimental::King3Pieces::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -1171,21 +1170,19 @@ void osl::eval::experimental::King3PiecesXY::setUp(const Weights &weights)
 {
   for (int i = 0; i < X_DIM; ++i)
   {
-    King3Pieces::x_table[i][0] = weights.value(i);
-    King3Pieces::x_table[i][1] = weights.value(i + ONE_DIM);
-    King3Pieces::x_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      King3Pieces::x_table[i][s] = weights.value(i + ONE_DIM*s);
   }
   for (int i = 0; i < Y_DIM; ++i)
   {
-    King3Pieces::y_table[i][0] = weights.value(i + X_DIM);
-    King3Pieces::y_table[i][1] = weights.value(i + ONE_DIM + X_DIM);
-    King3Pieces::y_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex + X_DIM);
+    for (int s=0; s<NStages; ++s)
+      King3Pieces::y_table[i][s] = weights.value(i + ONE_DIM*s + X_DIM);
   }
 }
 
 template <osl::Player King>
 void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
-						   TripleInt &result)
+						   MultiInt &result)
 {
   const Position king = state.getKingPosition<King>();
   const int vertical_index =
@@ -1244,7 +1241,7 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
       king,
       state.getPieceAt(king + DirectionPlayerTraits<UR, King>::offset()).ptypeO(),
       state.getPieceAt(king + DirectionPlayerTraits<DL, King>::offset()).ptypeO());
-  const TripleInt v = value(vertical_index, horizontal_index,
+  const MultiInt v = value(vertical_index, horizontal_index,
 			    diagonal_index1, diagonal_index2,
 			    vertical_index_x,  horizontal_index_x,
 			    diagonal_index1_x, diagonal_index2_x,
@@ -1260,20 +1257,20 @@ void osl::eval::experimental::King3Pieces::evalOne(const NumEffectState &state,
   }
 }
 
-TripleInt
+MultiInt
 osl::eval::experimental::King3Pieces::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   evalOne<BLACK>(state, result);
   evalOne<WHITE>(state, result);
   return result;
 }
 
-TripleInt
+MultiInt
 osl::eval::experimental::King3Pieces::evalWithUpdate(
   const NumEffectState &state,
   Move last_move,
-  TripleInt &last_value)
+  MultiInt &last_value)
 {
   const CArray<Position,2> kings = {{ 
       state.getKingPosition(BLACK),
@@ -1298,29 +1295,28 @@ osl::eval::experimental::King3Pieces::evalWithUpdate(
 
 
 osl::misc::CArray<int, 17 * 128> osl::eval::experimental::King25EffectAttack::table;
-osl::misc::CArray<TripleInt, 17 * 128> osl::eval::experimental::King25EffectDefense::table;
+osl::misc::CArray<MultiInt, 17 * 128> osl::eval::experimental::King25EffectDefense::table;
 
 osl::misc::CArray<int, 17 * 128 * 9> osl::eval::experimental::King25EffectYAttack::table;
-osl::misc::CArray<TripleInt, 17 * 128 * 9> osl::eval::experimental::King25EffectYDefense::table;
+osl::misc::CArray<MultiInt, 17 * 128 * 9> osl::eval::experimental::King25EffectYDefense::table;
 
 
-osl::misc::CArray<TripleInt, 3240> osl::eval::experimental::KingMobility::table;
+osl::misc::CArray<MultiInt, 3240> osl::eval::experimental::KingMobility::table;
 
 void osl::eval::experimental::KingMobility::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <osl::Player P>
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 KingMobility::evalOne(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const Position king = state.getKingPosition<P>();
   if (P == BLACK)
   {
@@ -1347,31 +1343,30 @@ KingMobility::evalOne(const NumEffectState &state)
   return result;
 }  
 
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 KingMobility::eval(const NumEffectState &state)
 {
-  TripleInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  MultiInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
   return result;
 }  
 
 
-osl::misc::CArray<TripleInt, 2925> osl::eval::experimental::KingMobilitySum::table;
+osl::misc::CArray<MultiInt, 2925> osl::eval::experimental::KingMobilitySum::table;
 
 void osl::eval::experimental::KingMobilitySum::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <osl::Player P>
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 KingMobilitySum::evalOne(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const Position king = state.getKingPosition<P>();
   int sum = 0;
   for (int i = UL; i <= DR; ++i)
@@ -1392,10 +1387,10 @@ KingMobilitySum::evalOne(const NumEffectState &state)
   }
 }  
 
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 KingMobilitySum::eval(const NumEffectState &state)
 {
-  TripleInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
+  MultiInt result = evalOne<BLACK>(state) + evalOne<WHITE>(state);
   return result;
 }  
 
@@ -1406,12 +1401,12 @@ namespace osl
   {
     namespace experimental
     {
-      template TripleInt KingPieceRelative::
+      template MultiInt KingPieceRelative::
       evalWithUpdate<BLACK>(const NumEffectState &state,
-			    Move moved, TripleInt const& last_value);
-      template TripleInt KingPieceRelative::
+			    Move moved, MultiInt const& last_value);
+      template MultiInt KingPieceRelative::
       evalWithUpdate<WHITE>(const NumEffectState &state,
-			    Move moved, TripleInt const& last_value);
+			    Move moved, MultiInt const& last_value);
 
       template class King25EffectEach<0>;
       template class King25EffectEach<1>;

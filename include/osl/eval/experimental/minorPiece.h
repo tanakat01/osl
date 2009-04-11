@@ -40,12 +40,12 @@ namespace osl
 	friend class PawnDropPawnStandX;
 	friend class PawnDropPawnStandY;
       private:
-	static CArray<TripleInt, 9> attack_table, defense_table;
-	static CArray<TripleInt, 81> attack_y_table, defense_y_table;
-	static CArray<TripleInt, 90> x_table;
-	static CArray<TripleInt, 18> stand_table;
-	static CArray<TripleInt, 90> x_stand_table;
-	static CArray<TripleInt, 162> y_stand_table;
+	static CArray<MultiInt, 9> attack_table, defense_table;
+	static CArray<MultiInt, 81> attack_y_table, defense_y_table;
+	static CArray<MultiInt, 90> x_table;
+	static CArray<MultiInt, 18> stand_table;
+	static CArray<MultiInt, 90> x_stand_table;
+	static CArray<MultiInt, 162> y_stand_table;
 	template <Player Owner>
 	static int indexY(const Piece king, int x)
 	{
@@ -68,7 +68,7 @@ namespace osl
 	  return (x - 1) * 5 + target_x - 1 + (Attack ? 0 : 45);
 	}
       public:
-	static TripleInt value(
+	static MultiInt value(
 			 int attack_index, int defense_index, 
 			 int attack_index_y, int defense_index_y,
 			 int attack_index_x, int defense_index_x)
@@ -80,7 +80,7 @@ namespace osl
 		  x_table[attack_index_x] +
 		  x_table[defense_index_x]);
 	}
-	static TripleInt standValue(
+	static MultiInt standValue(
 			      int attack_index, int defense_index, 
 			      int attack_index_y, int defense_index_y,
 			      int attack_index_x, int defense_index_x)
@@ -92,11 +92,11 @@ namespace osl
 		  x_stand_table[attack_index_x] +
 		  x_stand_table[defense_index_x]);
 	}
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
- 	static TripleInt evalWithUpdate(const NumEffectState &state,
+ 	static MultiInt evalWithUpdate(const NumEffectState &state,
  					     Move moved,
- 					     TripleInt &last_value)
+ 					     MultiInt &last_value)
 	{
 	  const Player altP=PlayerTraits<P>::opponent;
 	  Ptype captured = moved.capturePtype();
@@ -110,7 +110,7 @@ namespace osl
 	    return eval(state);
 	  }
 
-	  TripleInt result(last_value);
+	  MultiInt result(last_value);
 	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
 	  const Position kings[2] = { king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] };
 	  const Piece king_piece[2] = { state.getKingPiece(P),
@@ -248,17 +248,17 @@ namespace osl
       public:
 	enum { DIM = 1 };
       private:
-	static TripleInt weight;
+	static MultiInt weight;
       public:
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state, int black_pawn_count)
+	static MultiInt eval(const NumEffectState &state, int black_pawn_count)
 	{
 	  if (black_pawn_count > 9 && !state.hasPieceOnStand<PAWN>(WHITE))
 	    return -weight;
 	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<PAWN>(BLACK))
 	    return weight;
 
-	  return TripleInt();
+	  return MultiInt();
 	}
       };
 
@@ -284,10 +284,10 @@ namespace osl
       struct PawnAdvanceAll : public PawnAdvanceUtil
       {
 	template <osl::Player P> 
-	static void adjust(int index, TripleInt& values);
+	static void adjust(int index, MultiInt& values);
 	template<Player P>
 	static void evalWithUpdateBang(const NumEffectState &state, Move moved,
-				       TripleInt& last_value);
+				       MultiInt& last_value);
       };
 
       class PawnAdvance : public PawnAdvanceUtil
@@ -295,16 +295,16 @@ namespace osl
       public:
 	enum { DIM = 9 };
       private:
-	static CArray<TripleInt, 9> table;
+	static CArray<MultiInt, 9> table;
 	friend class PawnAdvanceAll;
       public:
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       };
 
       struct SilverRetreatBase
       {
-	typedef CArray<TripleInt, 9> table_t;
+	typedef CArray<MultiInt, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -322,18 +322,18 @@ namespace osl
 	static table_t table;
       public:
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       };
 
       struct SilverRetreatBoth : public SilverRetreatBase
       {
-	static const TripleInt eval(const NumEffectState &state);
+	static const MultiInt eval(const NumEffectState &state);
       };
 
       struct GoldRetreatBase
       {
 	enum { DIM = 9 };
-	typedef CArray<TripleInt, 9> table_t;
+	typedef CArray<MultiInt, 9> table_t;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -349,11 +349,11 @@ namespace osl
 	static table_t table;
       public:
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       };
       struct GoldRetreatBoth : public GoldRetreatBase
       {
-	static const TripleInt eval(const NumEffectState &state);
+	static const MultiInt eval(const NumEffectState &state);
       };
 
       class KnightAdvance
@@ -361,7 +361,7 @@ namespace osl
       public:
 	enum { DIM = 9 };
       private:
-	static CArray<TripleInt, 9> table;
+	static CArray<MultiInt, 9> table;
 	static int index(Player P, Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
@@ -370,7 +370,7 @@ namespace osl
 				const Piece knight);
       public:
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       };
 
       class AllGold
@@ -378,17 +378,17 @@ namespace osl
       public:
 	enum { DIM = 1 };
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(int black_major_count)
+	static MultiInt eval(int black_major_count)
 	{
 	  if (black_major_count == 4)
 	    return weight;
 	  else if (black_major_count == 0)
 	    return -weight;
 
-	  return TripleInt();
+	  return MultiInt();
 	}
       private:
-	static TripleInt weight;
+	static MultiInt weight;
       };
 
       class PtypeY
@@ -396,12 +396,12 @@ namespace osl
       public:
 	enum { DIM = PTYPE_SIZE * 9 };
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
-	static TripleInt evalWithUpdate(const NumEffectState &, Move moved,
-				  TripleInt const& last_value);
+	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
+				  MultiInt const& last_value);
       private:
-	static CArray<TripleInt, 144> table;
+	static CArray<MultiInt, 144> table;
 	static int index(const Piece piece)
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
@@ -418,12 +418,12 @@ namespace osl
       public:
 	enum { DIM = PTYPE_SIZE * 5 };
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
-	static TripleInt evalWithUpdate(const NumEffectState &, Move moved,
-				  TripleInt const& last_value);
+	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
+				  MultiInt const& last_value);
       private:
-	static CArray<TripleInt, 80> table;
+	static CArray<MultiInt, 80> table;
 	static int index(const Piece piece)
 	{
 	  return index(piece.owner(), piece.ptype(), piece.position());
@@ -513,7 +513,7 @@ namespace osl
       public:
 	enum { DIM = 1 };
 	static void setUp(const Weights &weights,int stage);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
 	template <Player Defense>
 	static bool canCheck(const NumEffectState &state)
 	{
@@ -543,15 +543,15 @@ namespace osl
 	  }
 	  return false;
 	}
-	static TripleInt value(int index_y) { return weight + y_table[index_y]; }
+	static MultiInt value(int index_y) { return weight + y_table[index_y]; }
       private:
-	static TripleInt weight;
+	static MultiInt weight;
 	template <Player King>
 	static int indexY(int y) 
 	{
 	  return (King == BLACK ? y - 1 : 9 - y) ;
 	}
-	static CArray<TripleInt, 9> y_table;
+	static CArray<MultiInt, 9> y_table;
       };
 
       class KnightCheckY
@@ -567,10 +567,10 @@ namespace osl
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages};
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       private:
-	static CArray<TripleInt, 9> table;
-	static CArray<TripleInt, 144> opp_table;
+	static CArray<MultiInt, 9> table;
+	static CArray<MultiInt, 144> opp_table;
       };
 
       class KnightHeadOppPiecePawnOnStand
@@ -587,12 +587,12 @@ namespace osl
       public:
 	enum { ONE_DIM = 1024, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
-	static TripleInt evalWithUpdate(const NumEffectState &state,
+	static MultiInt evalWithUpdate(const NumEffectState &state,
 					Move moved,
 					const CArray2d<int, 2, 9> &pawns,
-					const TripleInt &last_value);
+					const MultiInt &last_value);
       private:
 	static int index(Player P, PtypeO up, PtypeO up_up)
 	{
@@ -614,8 +614,8 @@ namespace osl
 	  const int y_index = (P == BLACK ? y - 1 : 9 - y);
 	  return index(P, up, up_up) + 1024 * y_index;
 	}
-	static CArray<TripleInt, 1024> table;
-	static CArray<TripleInt, 9216> y_table;
+	static CArray<MultiInt, 1024> table;
+	static CArray<MultiInt, 9216> y_table;
       };
 
       class PromotedMinorPieces
@@ -624,27 +624,27 @@ namespace osl
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const NumEffectState &state);
-	static TripleInt evalWithUpdate(
+	static MultiInt eval(const NumEffectState &state);
+	static MultiInt evalWithUpdate(
 	  const NumEffectState &state,
 	  Move moved,
-	  const TripleInt &last_values);
+	  const MultiInt &last_values);
 	template <int Sign>
 	static void adjust(int index, int index_attack, int index_defense,
-			   TripleInt &result);
+			   MultiInt &result);
       private:
 	template <Player P>
 	static void evalOne(const NumEffectState &state,
 			    const PieceMask promoted,
-			    TripleInt &result);
+			    MultiInt &result);
 	template <bool attack, Player owner>
 	static int indexY(const Position king, int x_diff)
 	{
 	  const int y = (owner == BLACK ? king.y() : 10 - king.y());
 	  return x_diff + (y - 1) * 9 + (attack ? 0 : 81);
 	}
-	static CArray<TripleInt, 9> table;
-	static CArray<TripleInt, 162> y_table;
+	static CArray<MultiInt, 9> table;
+	static CArray<MultiInt, 162> y_table;
       };
       class NonPawnAttacked
       {
@@ -652,19 +652,19 @@ namespace osl
       public:
 	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static void eval(const NumEffectState &state, TripleIntPair& out);
+	static void eval(const NumEffectState &state, MultiIntPair& out);
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
 	  const CArray<PieceMask, 2> &effected_mask,
-	  TripleIntPair &last_value_and_out);
+	  MultiIntPair &last_value_and_out);
 	template <int Sign>
 	static void adjust(int black, int white,
 			int black_turn_king_attack,
 			int black_turn_king_defense,
 			int white_turn_king_attack,
 			int white_turn_king_defense,
-			   TripleIntPair &result);
+			   MultiIntPair &result);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype)
 	{
@@ -698,7 +698,7 @@ namespace osl
 	  const CArray<PieceMask, 2> &effected_mask,
 	  const CArray<PieceMask, 2> &new_mask,
 	  int moved_piece_number,
-	  TripleIntPair &result)
+	  MultiIntPair &result)
 	{
 	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
 					 state.getKingPosition<WHITE>() }};
@@ -843,8 +843,8 @@ namespace osl
 	}
 	static CArray<int, 64> opening_table;
 	static CArray<int, 64> ending_table;
-	static CArray<TripleInt, 64> table;
-	static CArray<TripleInt, 19584> king_table;
+	static CArray<MultiInt, 64> table;
+	static CArray<MultiInt, 19584> king_table;
       };
 
       class NonPawnAttackedKingRelative
@@ -875,13 +875,13 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static void eval(const NumEffectState &state,
 			 CArray<PieceMask, 40> &attacked_mask,
-			 TripleIntPair& out);
+			 MultiIntPair& out);
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
 	  const CArray<PieceMask, 2> &effected_mask,
 	  CArray<PieceMask, 40> &attacked_mask,
-	  TripleIntPair &last_value_and_out);
+	  MultiIntPair &last_value_and_out);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype,
 			 Ptype attack_ptype)
@@ -890,7 +890,7 @@ namespace osl
 		  (has_support ? 0 : PTYPE_SIZE * 2)) * 16 + attack_ptype;
 	}
 	template <int Sign>
-	static void adjust(int black, int white, TripleIntPair &result)
+	static void adjust(int black, int white, MultiIntPair &result)
 	{
 	  if(Sign>0){
 	    result[BLACK] += table[black];
@@ -906,7 +906,7 @@ namespace osl
 				 const Ptype ptype,
 				 const Ptype attack_ptype,
 				 bool with_support,
-				 TripleIntPair &result)
+				 MultiIntPair &result)
 	{
 	  const int index_black_turn = index(BLACK == player, with_support,
 					     ptype, attack_ptype);
@@ -925,7 +925,7 @@ namespace osl
 				  const CArray<PieceMask, 2> &effected_mask,
 				  const CArray<PieceMask, 2> &new_mask,
 				  CArray<PieceMask, 40> &attacked_mask,
-				  TripleIntPair &result)
+				  MultiIntPair &result)
 	{
 	  // old without, new with
 	  PieceMask old = (~effected_mask[PlayerTraits<P>::opponent]) & new_mask[PlayerTraits<P>::opponent] & state.getOnBoardMask(P);
@@ -1112,7 +1112,7 @@ namespace osl
 	  }
 	}
 
-	static CArray<TripleInt, 1024> table;
+	static CArray<MultiInt, 1024> table;
       };
 
       class PtypeCount
@@ -1125,13 +1125,13 @@ namespace osl
 	static void eval(const NumEffectState &state,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-			 TripleInt &out);
+			 MultiInt &out);
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move last_move,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-	  TripleInt &last_value_and_out);
+	  MultiInt &last_value_and_out);
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
@@ -1168,7 +1168,7 @@ namespace osl
 	     count - 1) + 720 + 800;
 	}
 	template <int Sign>
-	static void adjust(int index, TripleInt &value)
+	static void adjust(int index, MultiInt &value)
 	{
 	  if(Sign>0)
 	    value += table[index];
@@ -1176,7 +1176,7 @@ namespace osl
 	    value -= table[index];
 	}
 	template <int Sign>
-	static void adjust_xy(int index_x, int index_y, TripleInt &value)
+	static void adjust_xy(int index_x, int index_y, MultiInt &value)
 	{
 	  if(Sign>0)
 	    value += (xy_table[index_x] + xy_table[index_y]);
@@ -1184,16 +1184,16 @@ namespace osl
 	    value -= (xy_table[index_x] + xy_table[index_y]);
 	}
 	template <int Sign>
-	static void adjust_xy_a(int index_x, int index_y, TripleInt &value)
+	static void adjust_xy_a(int index_x, int index_y, MultiInt &value)
 	{
 	  if(Sign>0)
 	    value += (xy_attack_table[index_x] + xy_attack_table[index_y]);
 	  else
 	    value -= (xy_attack_table[index_x] + xy_attack_table[index_y]);
 	}
-	static CArray<TripleInt, 160> table;
-	static CArray<TripleInt, 2240> xy_table;
-	static CArray<TripleInt, 2240> xy_attack_table;
+	static CArray<MultiInt, 160> table;
+	static CArray<MultiInt, 2240> xy_table;
+	static CArray<MultiInt, 2240> xy_attack_table;
       };
 
       class PtypeCountXY
@@ -1212,9 +1212,9 @@ namespace osl
       class LanceEffectPieceKingRelative
       {
       public:
-	enum { ONE_DIM = 9792, DIM = ONE_DIM * 3 };
+	enum { ONE_DIM = 9792, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const NumEffectState &state);
+	static MultiInt eval(const NumEffectState &state);
       private:
 	static int index(Player p, Position pos, Position king,
 			 PtypeO ptypeO, bool attack)
@@ -1228,7 +1228,7 @@ namespace osl
 	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
 	    (attack ? 0 : 4896);
 	}
-	static CArray<TripleInt, 9792> table;
+	static CArray<MultiInt, 9792> table;
       };
     }
   }
