@@ -1,10 +1,10 @@
 #include "osl/eval/experimental/pin.h"
-using osl::container::TripleInt;
+using osl::MultiInt;
 
 osl::misc::CArray<int, osl::PTYPE_SIZE>
 osl::eval::experimental::SimplePin::table;
 
-osl::misc::CArray2d<TripleInt, osl::PTYPE_SIZE, 17 * 9>
+osl::misc::CArray2d<MultiInt, osl::PTYPE_SIZE, 17 * 9>
 osl::eval::experimental::Pin::table;
 
 void osl::eval::experimental::
@@ -54,11 +54,11 @@ Pin::setUp(const Weights &weights,int stage)
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 Pin::eval(const NumEffectState &state,
 	  PieceMask black_mask, PieceMask white_mask)
 {
-  TripleInt value;
+  MultiInt value;
   const Position black_king = state.getKingPosition<BLACK>();
   const Position white_king = state.getKingPosition<WHITE>();
   while (black_mask.any())

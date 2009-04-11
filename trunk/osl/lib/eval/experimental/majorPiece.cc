@@ -1,5 +1,5 @@
 #include "osl/eval/experimental/majorPiece.h"
-using osl::container::TripleInt;
+using osl::MultiInt;
 
 template <bool Opening, osl::Ptype MajorBasic>
 osl::misc::CArray<int, 18>
@@ -48,10 +48,10 @@ int osl::eval::experimental::RookPawn<Opening>::eval(const NumEffectState &state
 }
 
 
-osl::misc::CArray<TripleInt, 180> osl::eval::experimental::RookPawnY::table;
-osl::misc::CArray<TripleInt, 1620> osl::eval::experimental::
+osl::misc::CArray<MultiInt, 180> osl::eval::experimental::RookPawnY::table;
+osl::misc::CArray<MultiInt, 1620> osl::eval::experimental::
 RookPawnY::y_attack_table;
-osl::misc::CArray<TripleInt, 1620> osl::eval::experimental::
+osl::misc::CArray<MultiInt, 1620> osl::eval::experimental::
 RookPawnY::y_defense_table;
 
 void osl::eval::experimental::
@@ -59,12 +59,11 @@ RookPawnYX::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    RookPawnY::y_attack_table[i][0] = weights.value(i);
-    RookPawnY::y_defense_table[i][0] = weights.value(i + ONE_DIM);
-    RookPawnY::y_attack_table[i][1] = weights.value(i + ONE_DIM * 2);
-    RookPawnY::y_defense_table[i][1] = weights.value(i + ONE_DIM * 3);
-    RookPawnY::y_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
-    RookPawnY::y_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
+    for (int s=0; s<NStages; ++s) 
+    {  
+      RookPawnY::y_attack_table[i][s] = weights.value(i + ONE_DIM * 2 * s);
+      RookPawnY::y_defense_table[i][s] = weights.value(i + ONE_DIM * 2 * s + ONE_DIM);
+    }
   }
 }
 
@@ -74,17 +73,16 @@ RookPawnY::setUp(const Weights &weights)
 {
   for (int i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 RookPawnY::eval(const NumEffectState &state,
 		const CArray2d<int, 2, 9> &pawns)
 {
-  TripleInt result;
+  MultiInt result;
   const CArray<Position,2> kings = {{
     state.getKingPosition<BLACK>(),
     state.getKingPosition<WHITE>(),
@@ -121,7 +119,7 @@ RookPawnY::eval(const NumEffectState &state,
 }
 
 
-TripleInt osl::eval::experimental::AllMajor::weight;
+MultiInt osl::eval::experimental::AllMajor::weight;
 
 void osl::eval::experimental::
 AllMajor::setUp(const Weights &weights,int stage)
@@ -188,25 +186,25 @@ MajorGoldSilverAttacked<Opening>::eval(const NumEffectState &state)
   return result;
 }
 
-osl::misc::CArray<TripleInt, 612> osl::eval::experimental::RookEffectBase::attack_table;
-osl::misc::CArray<TripleInt, 612> osl::eval::experimental::RookEffectBase::defense_table;
-osl::misc::CArray<TripleInt, 32> osl::eval::experimental::RookEffectBase::piece_table;
+osl::misc::CArray<MultiInt, 612> osl::eval::experimental::RookEffectBase::attack_table;
+osl::misc::CArray<MultiInt, 612> osl::eval::experimental::RookEffectBase::defense_table;
+osl::misc::CArray<MultiInt, 32> osl::eval::experimental::RookEffectBase::piece_table;
 
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_u;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_d;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_r;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::attack_l;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_u;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_d;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_r;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::RookEffectBase::defense_l;
-osl::misc::CArray<TripleInt, 722> osl::eval::experimental::RookEffectBase::attack_nospace;
-osl::misc::CArray<TripleInt, 722> osl::eval::experimental::RookEffectBase::defense_nospace;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::attack_u;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::attack_d;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::attack_r;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::attack_l;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::defense_u;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::defense_d;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::defense_r;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::RookEffectBase::defense_l;
+osl::misc::CArray<MultiInt, 722> osl::eval::experimental::RookEffectBase::attack_nospace;
+osl::misc::CArray<MultiInt, 722> osl::eval::experimental::RookEffectBase::defense_nospace;
 
 
 template<osl::Player P>
 inline
-TripleInt osl::eval::experimental::RookEffectBase::evalOne(
+MultiInt osl::eval::experimental::RookEffectBase::evalOne(
  const NumEffectState& state,
  Position rook,
  Position myKing,
@@ -217,7 +215,7 @@ TripleInt osl::eval::experimental::RookEffectBase::evalOne(
  Position lp,
  bool isP)
 {
-  TripleInt result;
+  MultiInt result;
   PtypeO uPtypeO=state.getPieceAt(up).ptypeO();
   PtypeO dPtypeO=state.getPieceAt(dp).ptypeO();
   PtypeO rPtypeO=state.getPieceAt(rp).ptypeO();
@@ -250,14 +248,14 @@ TripleInt osl::eval::experimental::RookEffectBase::evalOne(
   return result;
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 RookEffectBase::eval(const NumEffectState &state)
 {
   const CArray<Position,2> kings = {{ 
     state.getKingPosition(BLACK), 
     state.getKingPosition(WHITE), 
   }};
-  TripleInt result;
+  MultiInt result;
   for (int i = PtypeTraits<ROOK>::indexMin; i < PtypeTraits<ROOK>::indexLimit;
        ++i)
   {
@@ -290,26 +288,24 @@ void osl::eval::experimental::RookEffectPiece::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < 32; ++i)
   {
-    RookEffectBase::piece_table[i][0] = weights.value(i);
-    RookEffectBase::piece_table[i][1] = weights.value(i + 32);
-    RookEffectBase::piece_table[i][2] = weights.value(i + 32*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      RookEffectBase::piece_table[i][s] = weights.value(i + 32*s);
   }
 }
 
 void osl::eval::experimental::
 RookEffectPieceKingRelative::setUp(const Weights &weights)
 {
-  CArray<TripleInt, 19584> piece_attack_table;
-  CArray<TripleInt, 19584> piece_defense_table;
+  CArray<MultiInt, 19584> piece_attack_table;
+  CArray<MultiInt, 19584> piece_defense_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
     {
-      piece_attack_table[i][0] = weights.value(i);
-      piece_defense_table[i][0] = weights.value(i + ONE_DIM);
-      piece_attack_table[i][1] = weights.value(i + ONE_DIM*2);
-      piece_defense_table[i][1] = weights.value(i + ONE_DIM*3);
-      piece_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
-      piece_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
+      piece_attack_table[i][s] = weights.value(i + ONE_DIM*2*s);
+      piece_defense_table[i][s] = weights.value(i + ONE_DIM*2*s + ONE_DIM);
     }
+  }
   for(int isP=0;isP<2;isP++)
     for(int y_diff=-9;y_diff<=9;y_diff++)
       for(int x_diff= -9;x_diff<=9;x_diff++){
@@ -374,22 +370,21 @@ RookEffectPieceKingRelative::setUp(const Weights &weights)
 
 
 
-osl::misc::CArray<TripleInt, 256> osl::eval::experimental::RookPromoteDefense::promote_defense_table;
+osl::misc::CArray<MultiInt, 256> osl::eval::experimental::RookPromoteDefense::promote_defense_table;
 
 void osl::eval::experimental::RookPromoteDefense::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    promote_defense_table[i][0] = weights.value(i);
-    promote_defense_table[i][1] = weights.value(i + ONE_DIM);
-    promote_defense_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      promote_defense_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 RookPromoteDefense::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
        ++i){
@@ -434,24 +429,24 @@ RookPromoteDefense::eval(const NumEffectState &state)
 
 
 
-osl::misc::CArray<TripleInt, 612> osl::eval::experimental::BishopEffectBase::attack_table;
-osl::misc::CArray<TripleInt, 612> osl::eval::experimental::BishopEffectBase::defense_table;
-osl::misc::CArray<TripleInt, 32> osl::eval::experimental::BishopEffectBase::piece_table;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ul;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ur;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dl;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dr;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ul;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ur;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dl;
-osl::misc::CArray<TripleInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dr;
-osl::misc::CArray<TripleInt, 722> osl::eval::experimental::BishopEffectBase::attack_nospace;
-osl::misc::CArray<TripleInt, 722> osl::eval::experimental::BishopEffectBase::defense_nospace;
+osl::misc::CArray<MultiInt, 612> osl::eval::experimental::BishopEffectBase::attack_table;
+osl::misc::CArray<MultiInt, 612> osl::eval::experimental::BishopEffectBase::defense_table;
+osl::misc::CArray<MultiInt, 32> osl::eval::experimental::BishopEffectBase::piece_table;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ul;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::attack_ur;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dl;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::attack_dr;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ul;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::defense_ur;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dl;
+osl::misc::CArray<MultiInt, 23104> osl::eval::experimental::BishopEffectBase::defense_dr;
+osl::misc::CArray<MultiInt, 722> osl::eval::experimental::BishopEffectBase::attack_nospace;
+osl::misc::CArray<MultiInt, 722> osl::eval::experimental::BishopEffectBase::defense_nospace;
 
 
 template<osl::Player P>
 inline
-TripleInt osl::eval::experimental::BishopEffectBase::evalOne(
+MultiInt osl::eval::experimental::BishopEffectBase::evalOne(
  const NumEffectState& state,
  Position bishop,
  Position myKing,
@@ -462,7 +457,7 @@ TripleInt osl::eval::experimental::BishopEffectBase::evalOne(
  Position drp,
  bool isP)
 {
-  TripleInt result;
+  MultiInt result;
   PtypeO ulPtypeO=state.getPieceAt(ulp).ptypeO();
   PtypeO urPtypeO=state.getPieceAt(urp).ptypeO();
   PtypeO dlPtypeO=state.getPieceAt(dlp).ptypeO();
@@ -493,7 +488,7 @@ TripleInt osl::eval::experimental::BishopEffectBase::evalOne(
   return result;
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 BishopEffectBase::eval(const NumEffectState &state)
 {
   const CArray<Position,2> kings = {{ 
@@ -501,7 +496,7 @@ BishopEffectBase::eval(const NumEffectState &state)
     state.getKingPosition(WHITE), 
   }};
 
-  TripleInt result;
+  MultiInt result;
   for (int i = PtypeTraits<BISHOP>::indexMin; i < PtypeTraits<BISHOP>::indexLimit;
        ++i)
     {
@@ -534,9 +529,8 @@ void osl::eval::experimental::BishopEffectPiece::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < 32; ++i)
   {
-    BishopEffectBase::piece_table[i][0] = weights.value(i);
-    BishopEffectBase::piece_table[i][1] = weights.value(i + 32);
-    BishopEffectBase::piece_table[i][2] = weights.value(i + 32*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      BishopEffectBase::piece_table[i][s] = weights.value(i + 32*s);
   }
 }
 
@@ -544,16 +538,15 @@ void osl::eval::experimental::BishopEffectPiece::setUp(const Weights &weights)
 void osl::eval::experimental::
 BishopEffectPieceKingRelative::setUp(const Weights &weights)
 {
-  CArray<TripleInt, 19584> piece_attack_table;
-  CArray<TripleInt, 19584> piece_defense_table;
+  CArray<MultiInt, 19584> piece_attack_table;
+  CArray<MultiInt, 19584> piece_defense_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    piece_attack_table[i][0] = weights.value(i);
-    piece_defense_table[i][0] = weights.value(i + ONE_DIM);
-    piece_attack_table[i][1] = weights.value(i + ONE_DIM * 2);
-    piece_defense_table[i][1] = weights.value(i + ONE_DIM * 3);
-    piece_attack_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2);
-    piece_defense_table[i][2] = weights.value(i + ONE_DIM * EndgameIndex * 2 + ONE_DIM);
+    for (int s=0; s<NStages; ++s) 
+    {
+      piece_attack_table[i][s] = weights.value(i + ONE_DIM * 2 * s);
+      piece_defense_table[i][s] = weights.value(i + ONE_DIM * 2 * s + ONE_DIM);
+    }
   }
   for(int isP=0;isP<2;isP++)
     for(int y_diff=-9;y_diff<=9;y_diff++)
@@ -633,17 +626,16 @@ BishopEffectPieceKingRelative::setUp(const Weights &weights)
       }
 }
 
-osl::misc::CArray<TripleInt, 32> osl::eval::experimental::BishopHead::table;
-osl::misc::CArray<TripleInt, 4896> osl::eval::experimental::BishopHead::king_table;
+osl::misc::CArray<MultiInt, 32> osl::eval::experimental::BishopHead::table;
+osl::misc::CArray<MultiInt, 4896> osl::eval::experimental::BishopHead::king_table;
 
 
 void osl::eval::experimental::BishopHead::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -652,9 +644,8 @@ BishopHeadKingRelative::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    BishopHead::king_table[i][0] = weights.value(i);
-    BishopHead::king_table[i][1] = weights.value(i + ONE_DIM);
-    BishopHead::king_table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      BishopHead::king_table[i][s] = weights.value(i + ONE_DIM*s);
   }
   for(int x_diff=0;x_diff<=8;x_diff++)
     for(int y_diff=-8;y_diff<=8;y_diff++){
@@ -672,10 +663,10 @@ BishopHeadKingRelative::setUp(const Weights &weights)
     }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 BishopHead::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   for (int i = PtypeTraits<BISHOP>::indexMin;
        i < PtypeTraits<BISHOP>::indexLimit;
        ++i){
@@ -712,22 +703,21 @@ BishopHead::eval(const NumEffectState &state)
 }
 
 
-osl::misc::CArray<TripleInt, 374544> osl::eval::experimental::KingRookBishop::table;
+osl::misc::CArray<MultiInt, 374544> osl::eval::experimental::KingRookBishop::table;
 
 void osl::eval::experimental::KingRookBishop::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
-TripleInt osl::eval::experimental::
+MultiInt osl::eval::experimental::
 KingRookBishop::eval(const NumEffectState &state)
 {
-  TripleInt result;
+  MultiInt result;
   const CArray<Position,2> kings = {{
       state.getKingPosition(BLACK),
       state.getKingPosition(WHITE),

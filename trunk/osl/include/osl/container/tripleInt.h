@@ -82,6 +82,7 @@ namespace osl
 #endif	  
 	return *this;
       }
+      static size_t size() { return 3; }
     };
     inline TripleInt operator+(TripleInt const& si0,TripleInt const& si1)
     {
@@ -130,13 +131,13 @@ namespace osl
 	return *this;
       }
     };
-    static inline TripleIntPair operator+(TripleIntPair const& si0,TripleIntPair const& si1)
+    inline TripleIntPair operator+(TripleIntPair const& si0,TripleIntPair const& si1)
     {
       TripleIntPair ret(si0);
       ret+=si1;
       return ret;
     }
-    static inline TripleIntPair operator-(TripleIntPair const& si0,TripleIntPair const& si1)
+    inline TripleIntPair operator-(TripleIntPair const& si0,TripleIntPair const& si1)
     {
       TripleIntPair ret(si0);
       ret-=si1;

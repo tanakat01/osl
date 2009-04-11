@@ -169,10 +169,11 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnDropY>(is,1);
   read_count += setUpOne<KnightCheck>(is,1);
 
-  // endgame
+#ifdef EVAL_QUAD
+  // midgame2
   read_count += setUpOne<PieceStand>(is,2);
   read_count += setUpOne<Pin>(is,2);
-  read_count += setUpOne<King25EffectEachBothEnding>(is);
+  read_count += setUpOne<King25EffectEachBothMidgame2>(is);
   read_count += setUpOne<PawnDrop>(is,2);
   read_count += setUpOne<NoPawnOnStand>(is,2);
   read_count += setUpOne<GoldRetreat>(is,2);
@@ -196,11 +197,43 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PawnAdvance>(is,2);
   read_count += setUpOne<PawnDropY>(is,2);
   read_count += setUpOne<KnightCheck>(is,2);
+#endif
+
+  // endgame
+  read_count += setUpOne<PieceStand>(is,EndgameIndex);
+  read_count += setUpOne<Pin>(is,EndgameIndex);
+  read_count += setUpOne<King25EffectEachBothEnding>(is);
+  read_count += setUpOne<PawnDrop>(is,EndgameIndex);
+  read_count += setUpOne<NoPawnOnStand>(is,EndgameIndex);
+  read_count += setUpOne<GoldRetreat>(is,EndgameIndex);
+  read_count += setUpOne<SilverRetreat>(is,EndgameIndex);
+  read_count += setUpOne<KnightAdvance>(is,EndgameIndex);
+  read_count += setUpOne<AllMajor>(is,EndgameIndex);
+  read_count += setUpOne<KingXBlocked>(is,EndgameIndex);
+  read_count += setUpOne<KingXBlockedY>(is,EndgameIndex);
+  read_count += setUpOne<AllGold>(is,EndgameIndex);
+  read_count += setUpOne<PtypeX>(is,EndgameIndex);
+  read_count += setUpOne<PtypeY>(is,EndgameIndex);
+  read_count += setUpOne<AnagumaEmpty>(is,EndgameIndex);
+  read_count += setUpOne<NonPawnPieceStand>(is,EndgameIndex);
+  read_count += setUpOne<King25EffectDefense>(is,EndgameIndex);
+  read_count += setUpOne<King25EffectYDefense>(is,EndgameIndex);
+  read_count += setUpOne<RookMobility>(is,EndgameIndex);
+  read_count += setUpOne<BishopMobility>(is,EndgameIndex);
+  read_count += setUpOne<LanceMobility>(is,EndgameIndex);
+  read_count += setUpOne<RookEffect>(is,EndgameIndex);
+  read_count += setUpOne<BishopEffect>(is,EndgameIndex);
+  read_count += setUpOne<PawnAdvance>(is,EndgameIndex);
+  read_count += setUpOne<PawnDropY>(is,EndgameIndex);
+  read_count += setUpOne<KnightCheck>(is,EndgameIndex);
 
   // both
   read_count += setUpOne<KingPieceRelative>(is,0);
   read_count += setUpOne<KingPieceRelative>(is,1);
+#ifdef EVAL_QUAD
   read_count += setUpOne<KingPieceRelative>(is,2);
+#endif
+  read_count += setUpOne<KingPieceRelative>(is,EndgameIndex);
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
   read_count += setUpOne<King25EffectEachXY>(is);
@@ -261,7 +294,11 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 bool osl::eval::experimental::TestEval::setUp()
 {
   std::string filename = OslConfig::home();
+#ifdef EVAL_QUAD
+  filename += "/data/test-eval-quad.txt";
+#else
   filename += "/data/test-eval.txt";
+#endif
   return setUp(filename.c_str());  
 }
 
@@ -383,26 +420,26 @@ TestEval::TestEval(const NumEffectState &state)
       state.countPiecesOnStand<BISHOP>(WHITE) +
       state.countPiecesOnStand<GOLD>(WHITE) +
       state.countPiecesOnStand<SILVER>(WHITE);
-    TripleInt result = King25Effect2::eval(state,
+    MultiInt result = King25Effect2::eval(state,
 							black_attack_effect2,
 							black_attack_piece,
 							white_attack_effect2,
 							white_attack_piece,
 							black_stand_count,
 							white_stand_count);
-    TripleInt result_y = King25EffectY2::eval(state,
+    MultiInt result_y = King25EffectY2::eval(state,
 					      black_attack_effect2,
 					      black_attack_piece,
 					      white_attack_effect2,
 					      white_attack_piece,
 					      black_stand_count,
 					      white_stand_count);
-    TripleInt result_supported =
+    MultiInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
 				  black_attack_supported_piece,
 				  white_attack_supported_piece);
-    TripleInt result_supported_y =
+    MultiInt result_supported_y =
       King25EffectSupportedY::eval(black_attack_piece,
 				   white_attack_piece,
 				   black_attack_supported_piece,
@@ -417,8 +454,8 @@ TestEval::TestEval(const NumEffectState &state)
   }
 
   kingx_blocked += KingXBlocked::eval(state)+KingXBlockedY::eval(state);
-  const TripleInt silver_retreat = SilverRetreatBoth::eval(state);
-  const TripleInt gold_retreat = GoldRetreatBoth::eval(state);
+  const MultiInt silver_retreat = SilverRetreatBoth::eval(state);
+  const MultiInt gold_retreat = GoldRetreatBoth::eval(state);
   recalculated_stage_value += knight_advance;
   recalculated_stage_value += silver_retreat + gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
@@ -638,8 +675,8 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
     knight_advance = KnightAdvance::eval(new_state);
   }
   KingXBlockedBoth::evalWithUpdateBang(new_state, last_move, kingx_blocked);
-  const TripleInt silver_retreat = SilverRetreatBoth::eval(new_state);
-  const TripleInt gold_retreat = GoldRetreatBoth::eval(new_state);
+  const MultiInt silver_retreat = SilverRetreatBoth::eval(new_state);
+  const MultiInt gold_retreat = GoldRetreatBoth::eval(new_state);
   recalculated_stage_value = silver_retreat+gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
   recalculated_stage_value += AllMajor::eval(black_major_count);
@@ -693,26 +730,26 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
       new_state.countPiecesOnStand<BISHOP>(WHITE) +
       new_state.countPiecesOnStand<GOLD>(WHITE) +
       new_state.countPiecesOnStand<SILVER>(WHITE);
-    TripleInt result = King25Effect2::eval(new_state,
+    MultiInt result = King25Effect2::eval(new_state,
 							 black_attack_effect2,
 							 black_attack_piece,
 							 white_attack_effect2,
 							 white_attack_piece,
 							 black_stand_count,
 							 white_stand_count);
-    TripleInt result_y = King25EffectY2::eval(new_state,
+    MultiInt result_y = King25EffectY2::eval(new_state,
 							    black_attack_effect2,
 							    black_attack_piece,
 							    white_attack_effect2,
 							    white_attack_piece,
 							    black_stand_count,
 							    white_stand_count);
-    TripleInt result_supported =
+    MultiInt result_supported =
       King25EffectSupported::eval(black_attack_piece,
 				  white_attack_piece,
 				  black_attack_supported_piece,
 				  white_attack_supported_piece);
-    TripleInt result_supported_y =
+    MultiInt result_supported_y =
       King25EffectSupportedY::eval(black_attack_piece,
 				   white_attack_piece,
 				   black_attack_supported_piece,
@@ -1003,7 +1040,8 @@ setRandom()
   setRandomOne<PawnDropY>(1);
   setRandomOne<KnightCheck>(1);
 
-  // endgame
+#ifdef EVAL_QUAD
+  // midgame2
   setRandomOne<PieceStand>(2);
   setRandomOne<Pin>(2);
   setRandomOne<King25EffectEachBothEnding>();
@@ -1030,11 +1068,42 @@ setRandom()
   setRandomOne<PawnAdvance>(2);
   setRandomOne<PawnDropY>(2);
   setRandomOne<KnightCheck>(2);
+#endif
+  // endgame
+  setRandomOne<PieceStand>(EndgameIndex);
+  setRandomOne<Pin>(EndgameIndex);
+  setRandomOne<King25EffectEachBothMidgame>();
+  setRandomOne<PawnDrop>(EndgameIndex);
+  setRandomOne<NoPawnOnStand>(EndgameIndex);
+  setRandomOne<GoldRetreat>(EndgameIndex);
+  setRandomOne<SilverRetreat>(EndgameIndex);
+  setRandomOne<KnightAdvance>(EndgameIndex);
+  setRandomOne<AllMajor>(EndgameIndex);
+  setRandomOne<KingXBlocked>(EndgameIndex);
+  setRandomOne<KingXBlockedY>(EndgameIndex);
+  setRandomOne<AllGold>(EndgameIndex);
+  setRandomOne<PtypeX>(EndgameIndex);
+  setRandomOne<PtypeY>(EndgameIndex);
+  setRandomOne<AnagumaEmpty>(EndgameIndex);
+  setRandomOne<NonPawnPieceStand>(EndgameIndex);
+  setRandomOne<King25EffectDefense>(EndgameIndex);
+  setRandomOne<King25EffectYDefense>(EndgameIndex);
+  setRandomOne<RookMobility>(EndgameIndex);
+  setRandomOne<BishopMobility>(EndgameIndex);
+  setRandomOne<LanceMobility>(EndgameIndex);
+  setRandomOne<RookEffect>(EndgameIndex);
+  setRandomOne<BishopEffect>(EndgameIndex);
+  setRandomOne<PawnAdvance>(EndgameIndex);
+  setRandomOne<PawnDropY>(EndgameIndex);
+  setRandomOne<KnightCheck>(EndgameIndex);
 
   // both
   setRandomOne<KingPieceRelative>(0);
   setRandomOne<KingPieceRelative>(1);
+#ifdef EVAL_QUAD
   setRandomOne<KingPieceRelative>(2);
+#endif
+  setRandomOne<KingPieceRelative>(EndgameIndex);
   setRandomOne<NonPawnPieceStandCombination>();
   setRandomOne<NonPawnPieceStandTurn>();
   setRandomOne<King25EffectEachXY>();

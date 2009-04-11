@@ -3,20 +3,20 @@
 #include "osl/mobility/bishopMobility.h"
 #include "osl/mobility/lanceMobility.h"
 
-using osl::container::TripleInt;
+using osl::MultiInt;
 
-osl::misc::CArray<TripleInt, 18>
+osl::misc::CArray<MultiInt, 18>
 osl::eval::experimental::RookMobility::rook_vertical_table;
 
-osl::misc::CArray<TripleInt, 18>
+osl::misc::CArray<MultiInt, 18>
 osl::eval::experimental::RookMobility::rook_horizontal_table;
 
 
-osl::misc::CArray<TripleInt, 36>
+osl::misc::CArray<MultiInt, 36>
 osl::eval::experimental::BishopMobility::bishop_table;
 
 
-osl::misc::CArray<TripleInt, 9>
+osl::misc::CArray<MultiInt, 9>
 osl::eval::experimental::LanceMobility::lance_table;
 
 
@@ -43,7 +43,7 @@ RookMobility::setUp(const Weights &weights,int stage)
 
 template <int Sign> inline
 void osl::eval::experimental::
-RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, TripleInt& value)
+RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, MultiInt& value)
 {
   int offset=0;
   if(promoted) offset=9;
@@ -57,7 +57,7 @@ RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, TripleInt& 
 }
 
 void osl::eval::experimental::
-RookMobilityAll::eval(const NumEffectState& state, TripleInt& out)
+RookMobilityAll::eval(const NumEffectState& state, MultiInt& out)
 {
   out.clear();
   for (int i = PtypeTraits<ROOK>::indexMin;
@@ -102,7 +102,7 @@ BishopMobility::setUp(const Weights &weights,int stage)
 
 template <int Sign> inline
 void osl::eval::experimental::
-BishopMobilityAll::adjust(bool promoted, int mobility, TripleInt& value)
+BishopMobilityAll::adjust(bool promoted, int mobility, MultiInt& value)
 {
   int count=0;
   if(promoted) count=18;
@@ -112,7 +112,7 @@ BishopMobilityAll::adjust(bool promoted, int mobility, TripleInt& value)
       value -=BishopMobility::bishop_table[mobility+count];
 }
 void osl::eval::experimental::
-BishopMobilityAll::eval(const NumEffectState& state, TripleInt& out)
+BishopMobilityAll::eval(const NumEffectState& state, MultiInt& out)
 {
   out.clear();
   for (int i = PtypeTraits<BISHOP>::indexMin;
@@ -148,7 +148,7 @@ LanceMobility::setUp(const Weights &weights,int stage)
 
 template <int Sign> inline
 void osl::eval::experimental::
-LanceMobilityAll::adjust(int mobility, TripleInt& value)
+LanceMobilityAll::adjust(int mobility, MultiInt& value)
 {
   if(Sign>0)
     value += LanceMobility::lance_table[mobility];
@@ -157,7 +157,7 @@ LanceMobilityAll::adjust(int mobility, TripleInt& value)
 }
 
 void osl::eval::experimental::
-LanceMobilityAll::eval(const NumEffectState &state, TripleInt& out)
+LanceMobilityAll::eval(const NumEffectState &state, MultiInt& out)
 {
   out.clear();
   for (int i = PtypeTraits<LANCE>::indexMin;
