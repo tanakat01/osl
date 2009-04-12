@@ -275,22 +275,26 @@ namespace osl
 	{
 	  const int progress_max = TestProgress::maxProgress();
 	  const int progress = this->progress.progress();
-	  const int c0 = progress_max/3, c1 = c0*2, w2 = progress_max - c1;
-	  int sum = progressIndependentValue() * c0 * w2;
+	  const int c0 = progress_max/3, c1 = c0*2;
+#ifndef NDEBUG
+	  const int w2 = progress_max - c1;
+#endif
+	  assert(c0 == w2);
+	  int sum = progressIndependentValue() * c0;
 	  if (progress < c0) 
 	  {
-	    sum += openingValue() * w2 * (c0 - progress);
-	    sum += midgameValue() * w2 * progress;
+	    sum += openingValue() * (c0 - progress);
+	    sum += midgameValue() * progress;
 	  }
 	  else if (progress < c1) 
 	  {
-	    sum += midgameValue()  * w2 * (c1 - progress);
-	    sum += midgame2Value() * w2 * (progress-c0);
+	    sum += midgameValue()  * (c1 - progress);
+	    sum += midgame2Value() * (progress-c0);
 	  }
 	  else 
 	  {
-	    sum += midgame2Value() * c0 * (progress_max - progress);
-	    sum += endgameValue()  * c0 * (progress - c1);
+	    sum += midgame2Value() * (progress_max - progress);
+	    sum += endgameValue()  * (progress - c1);
 	  }
 	  return sum;
 	}
@@ -335,7 +339,12 @@ namespace osl
 	static int infty()
 	{
 #ifdef USE_TEST_PROGRESS
+#  ifdef EVAL_QUAD
+	  assert(TestProgress::maxProgress() % 3 == 0);
+	  return 57984 * (TestProgress::maxProgress()/3);
+#  else
 	  return 57984 * TestProgress::maxProgress();
+#  endif
 #else
 	  return 57984 * 16;
 #endif
@@ -347,7 +356,12 @@ namespace osl
 	}
 	static int seeScale() {
 #ifdef USE_TEST_PROGRESS
+#  ifdef EVAL_QUAD
+	  assert(TestProgress::maxProgress() % 3 == 0);
+	  return (TestProgress::maxProgress()/3);
+#  else
 	  return TestProgress::maxProgress();
+#  endif
 #else
 	  return 16;
 #endif
