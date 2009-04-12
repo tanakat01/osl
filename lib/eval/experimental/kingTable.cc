@@ -918,10 +918,8 @@ void osl::eval::experimental::King25EffectEachBoth::index(
   PtypeO ptypeO=piece.ptypeO();
   if(Defense==BLACK){
 #ifdef __INTEL_COMPILER
-    piece_owner = (unsigned int)ptypeO>>30;
+    piece_owner = (unsigned int)((int)(ptypeO)>>30);
     piece_owner &= 0x2;
-    if (piece_owner == 3)
-      --piece_owner;
     piece_owner |= (ptypeO+14)>>4;
 #else
     piece_owner=((ptypeO+14)>>4)|(((unsigned int)ptypeO>>30)&0x2);
