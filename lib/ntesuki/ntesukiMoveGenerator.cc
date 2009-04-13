@@ -112,7 +112,7 @@ namespace osl
     generate_all_moves(const NumEffectState& state,
 		       MoveVector& moves)
     {
-      if (EffectUtil::isKingInCheck(T, state))
+      if (state.inCheck(T))
       {
 	// 王手がかかっている時は防ぐ手のみを生成
 	GenerateEscapeKing::generate(state, moves);
@@ -150,7 +150,7 @@ namespace osl
 
       const Position targetKing
 	= state.getKingPosition<O>();
-      if (EffectUtil::isKingInCheck(T, state))
+      if (state.inCheck(T))
       {
 	/* 自玉に王手がかかっている場合は，全合法手を生成 */
 	MoveVector move_candidates;
@@ -164,7 +164,7 @@ namespace osl
 	/* 詰み探索の場合には，王手のみ生成 */
 	MoveVector move_candidates;
 	move_action::Store store(move_candidates);
-	move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
+	move_action::SafeFilter<T, move_action::Store>
 	  store_safe(state, store);
 	move_generator::AddEffect<T, true>::generate(state,
 						     targetKing,
@@ -259,7 +259,7 @@ namespace osl
 	    {
 	      MoveVector king_blocks;
 	      move_action::Store store2(king_blocks);
-	      move_action::SafeFilter<T, state::NumEffectState, move_action::Store>
+	      move_action::SafeFilter<T, move_action::Store>
 		store_safe(state, store2);
 	      move_generator::AddEffect<T, false>::generate(state, pos, store_safe);
 	      for (size_t i = 0; i < king_blocks.size(); ++i)
@@ -289,7 +289,7 @@ namespace osl
 
       setOrder<T>(state, moves);
 
-      if (!EffectUtil::isKingInCheck(T, state))
+      if (!state.inCheck(T))
       {
 	moves.push_front(NtesukiMove(Move::PASS(T)));
 	moves.front().setOrder(0);

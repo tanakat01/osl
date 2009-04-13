@@ -123,7 +123,7 @@ attack(const NtesukiRecord* record_orig,
   Move check_move;
   FixedDepthSearcher fixed_searcher(state);
 
-  if (!EffectUtil::isKingInCheck(P, state) &&
+  if (!state.inCheck(P) &&
       fixed_searcher.hasCheckmateMove<P>(NtesukiRecord::fixed_search_depth,
 					 check_move).isCheckmateSuccess())
   {
@@ -203,14 +203,14 @@ defense(const NtesukiRecord* record_orig,
   }
 
   /* 攻撃側に王手がかかっていないか調べる */
-  if (EffectUtil::isKingInCheck(attacker, state))
+  if (state.inCheck(attacker))
   {
     return false;
   }
 
   /* 現在王手になっているかどうか */
   if ((pass_left == 0) &&
-      !EffectUtil::isKingInCheck(P, state))
+      !state.inCheck(P))
   {
     return false;
   }

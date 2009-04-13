@@ -192,7 +192,7 @@ public:
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "P+00FU\n"
     "+\n").getInitialState();;
-    key_P = HashKey::calcHash(sstate);
+    key_P = HashKey(sstate);
     PieceStand ps_P_W(0, 0, 0, 0, 0, 0, 0, 0);
     PieceStand ps_Q_W(1, 0, 0, 0, 0, 0, 0, 0);
 
@@ -244,7 +244,7 @@ public:
     "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
     "P-00FU\n"
     "+\n").getInitialState();;
-    key_P = HashKey::calcHash(sstate);
+    key_P = HashKey(sstate);
     PieceStand ps_P_W(1, 0, 0, 0, 0, 0, 0, 0);
     PieceStand ps_Q_W(0, 0, 0, 0, 0, 0, 0, 0);
 

@@ -102,7 +102,7 @@ attackForDisproof(NtesukiRecord* record,
   ntesuki_assert(record->getBestMove<attacker>(pass_left).isInvalid());
   ntesuki_assert(record_orig);
 
-  const bool invalid_defense = EffectUtil::isKingInCheck(PlayerTraits<P>::opponent, state);
+  const bool invalid_defense = state.inCheck(PlayerTraits<P>::opponent);
   if (invalid_defense)
   {
     result = ProofDisproof::Checkmate();
@@ -258,7 +258,7 @@ defenseForDisproof(NtesukiRecord* record,
   ++node_count;
   ntesuki_assert(P == state.getTurn());
 
-  ntesuki_assert(EffectUtil::isKingInCheck(P, state) || (pass_left > 0));
+  ntesuki_assert(state.inCheck(P) || (pass_left > 0));
 
   ntesuki_assert(record);
   ntesuki_assert(record->getBestMove<attacker>(pass_left).isInvalid());
@@ -280,7 +280,7 @@ defenseForDisproof(NtesukiRecord* record,
 
 #ifndef NDEBUG
   /* 攻撃側に王手がかかっていないか調べる */
-  ntesuki_assert(!EffectUtil::isKingInCheck(attacker, state));
+  ntesuki_assert(!state.inCheck(attacker));
 #endif
 
   /* 以前の bestMove を実行

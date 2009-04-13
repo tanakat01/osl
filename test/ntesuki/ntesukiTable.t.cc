@@ -133,7 +133,7 @@ void NtesukiTableTest::testErase()
 void generate_valid_moves(const NumEffectState& state,
 			  MoveVector& moves)
 {
-  if (EffectUtil::isKingInCheck(state.getTurn(), state))
+  if (state.inCheck(state.getTurn()))
   {
     GenerateEscapeKing::generate(state, moves);
     return;

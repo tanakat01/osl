@@ -56,8 +56,8 @@ static void compare_simulation(SimpleState& sstate_orig,
   OracleProverLight simulator(state, mg.get(), path,
 			      searcher.getTable());
 
-  NtesukiRecord *record = searcher.getTable().allocateRoot(HashKey::calcHash(state), PieceStand(), 0);
-  NtesukiRecord *record_orig = searcher.getTable().allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0);
+  NtesukiRecord *record = searcher.getTable().allocateRoot(HashKey(state), PieceStand(), 0);
+  NtesukiRecord *record_orig = searcher.getTable().allocateRoot(HashKey(state_orig), PieceStand(), 0);
   const NtesukiMove& m = record_orig->getBestMove<BLACK>(ntesuki_num);
   if (m.isImmediateCheckmate()) return;
 
@@ -217,9 +217,9 @@ test1Tesuki0()
 				searcher.getTable());
   
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
@@ -244,9 +244,9 @@ test1Tesuki0()
 				searcher.getTable());
   
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
@@ -301,9 +301,9 @@ test1Tesuki1()
 				searcher.getTable());
   
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
@@ -328,9 +328,9 @@ test1Tesuki1()
 				searcher.getTable());
   
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
@@ -355,9 +355,9 @@ test1Tesuki1()
 				searcher.getTable());
     
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
@@ -382,9 +382,9 @@ test1Tesuki1()
 				searcher.getTable());
     
     bool result = simulator.startFromAttack<BLACK>(searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state), PieceStand(), 0),
+						   allocateRoot(HashKey(state), PieceStand(), 0),
 						   searcher.getTable().
-						   allocateRoot(HashKey::calcHash(state_orig), PieceStand(), 0),
+						   allocateRoot(HashKey(state_orig), PieceStand(), 0),
 						   ntesuki_num);
     CPPUNIT_ASSERT_EQUAL(true, result);
   }
