@@ -26,6 +26,7 @@ namespace osl
 	static CArray<int, 25> effect_defense_weight;
 	static CArray<int, 225> effect_per_effect;
 	static CArray<int, 225> effect_per_effect_defense;
+	static CArray<int, 2025> effect_per_effect_y;
 	static int max_progress;
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;
@@ -103,6 +104,16 @@ namespace osl
 	  return x_diff * 5 + y_diff + std::min(8, count) * 25;
 	}
 
+	template <Player P>
+	static int indexPerEffectY(Position king, Position target,
+				   int count)
+	{
+	  const int king_y = (P == BLACK ? king.y() : 10 - king.y());
+	  const int x_diff = std::abs(king.x() - target.x()); // [0, 4]
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  return king_y - 1 + 9 * (x_diff * 5 + y_diff + std::min(8, count) * 25);
+	}
       public:
 	TestProgress(const NumEffectState &state);
 	int progress() const

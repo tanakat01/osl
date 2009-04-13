@@ -27,6 +27,8 @@ osl::misc::CArray<int, 225>
 osl::progress::experimental::TestProgress::effect_per_effect;
 osl::misc::CArray<int, 225>
 osl::progress::experimental::TestProgress::effect_per_effect_defense;
+osl::misc::CArray<int, 2025>
+osl::progress::experimental::TestProgress::effect_per_effect_y;
 int osl::progress::experimental::TestProgress::max_progress;
 bool osl::progress::experimental::TestProgress::initialized_flag;
 
@@ -124,6 +126,15 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     effect_per_effect_defense[i] = val;
     ++read_count;
   }
+
+  weights.resetDimension(2025);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect_y[i] = val;
+    ++read_count;
+  }
   {
     int val;
     is >> val;
@@ -169,7 +180,8 @@ void osl::progress::experimental::TestProgress::progressOne(
 	(effect_weight[index<P>(king, target)] +
 	 effect_x_weight[indexX<P>(king, target)] +
 	 effect_y_weight[indexY<P>(king, target)]) +
-	effect_per_effect[indexPerEffect<P>(king, target, attack_count)];
+	effect_per_effect[indexPerEffect<P>(king, target, attack_count)] +
+	effect_per_effect_y[indexPerEffectY<P>(king, target, attack_count)] ;
       defense +=
 	defense_count * effect_defense_weight[index<P>(king, target)] +
 	effect_per_effect_defense[indexPerEffect<P>(king, target, defense_count)];
