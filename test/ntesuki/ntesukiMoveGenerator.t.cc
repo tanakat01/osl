@@ -1,4 +1,5 @@
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
+#include "osl/state/numEffectState.tcc"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 
