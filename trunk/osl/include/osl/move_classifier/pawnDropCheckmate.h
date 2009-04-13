@@ -44,7 +44,7 @@ namespace osl
 	const Position king_position = king.position();
 	// DirectionPlayerTraits?
 	// 玉頭
-	if (king_position != (to + Board_Table.template getOffset<P>(U)))
+        if (king_position != (to + DirectionPlayerTraits<U,P>::offset()))
 	  return false;
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))
