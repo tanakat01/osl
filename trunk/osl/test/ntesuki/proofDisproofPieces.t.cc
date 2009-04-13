@@ -84,7 +84,7 @@ void ProofDisproofPieces::test_proof0tesuki0()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(),  0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -117,7 +117,7 @@ void ProofDisproofPieces::test_proof1tesuki0()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -149,7 +149,7 @@ void ProofDisproofPieces::test_proof1tesuki1()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -186,7 +186,7 @@ void ProofDisproofPieces::test_proof1tesuki2()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -243,7 +243,7 @@ void ProofDisproofPieces::test_proof0tesuki1()
     const int ntesuki_num = searcher.searchSlow(osl::WHITE, READ_LIMIT);
     CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
     
-    HashKey key = HashKey::calcHash(state);
+    HashKey key (state);
     NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
     PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -283,7 +283,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -312,7 +312,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -342,7 +342,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -372,7 +372,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -403,7 +403,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -436,7 +436,7 @@ void ProofDisproofPieces::test_proof0tesuki2()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -490,7 +490,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -531,7 +531,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -571,7 +571,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -612,7 +612,7 @@ void ProofDisproofPieces::test_proofKatagyoku0()
     searcher.searchSlow(nState.getTurn());
 
   CPPUNIT_ASSERT_EQUAL(1, ntesuki_num);
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(ntesuki_num);
 
@@ -644,7 +644,7 @@ void ProofDisproofPieces::test_disproof0tesuki0()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(),  0);
   PieceStand ans = record->getPDPieces<BLACK>(0);
 
@@ -676,7 +676,7 @@ void ProofDisproofPieces::test_disproof0tesuki1()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(),  0);
   PieceStand ans = record->getPDPieces<BLACK>(0);
 
@@ -714,7 +714,7 @@ void ProofDisproofPieces::test_disproof1tesuki0()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(1);
 
@@ -752,7 +752,7 @@ void ProofDisproofPieces::test_disproof1tesuki1()
   const int ntesuki_num = searcher.searchSlow(BLACK, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(1);
 
@@ -791,7 +791,7 @@ void ProofDisproofPieces::test_disproof1tesuki1_1()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(1);
 
@@ -830,7 +830,7 @@ void ProofDisproofPieces::test_disproof1tesuki1_2()
   const int ntesuki_num = searcher.searchSlow(nState.getTurn(), READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<BLACK>(1);
 
@@ -874,7 +874,7 @@ void ProofDisproofPieces::test_pdp_pieces0()
   const int ntesuki_num = searcher.searchSlow(WHITE, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(0, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<WHITE>(0);
 
@@ -906,7 +906,7 @@ void ProofDisproofPieces::test_pdp_pieces0()
   const int ntesuki_num = searcher.searchSlow(WHITE, READ_LIMIT);
   CPPUNIT_ASSERT_EQUAL(-1, ntesuki_num);
 
-  HashKey key = HashKey::calcHash(state);
+  HashKey key (state);
   NtesukiRecord *record = searcher.getTable().allocateRoot(key, PieceStand(), 0);
   PieceStand ans = record->getPDPieces<WHITE>(0);
 

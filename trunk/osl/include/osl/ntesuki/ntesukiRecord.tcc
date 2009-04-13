@@ -147,9 +147,9 @@ setUpNode()
 #ifndef NDEBUG
   const Player O = PlayerTraits<T>::opponent;
 #endif
-  const bool under_attack = EffectUtil::isKingInCheck(T, *state);
+  const bool under_attack = state->inCheck(T);
 
-  ntesuki_assert(!EffectUtil::isKingInCheck(O, *state));
+  ntesuki_assert(!state->inCheck(O));
 
   if (already_set_up)
   {

@@ -161,7 +161,7 @@ attackForProof(NtesukiRecord* record,
   ntesuki_assert(record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess());
   ntesuki_assert(record_orig->getBestMove<A>(pass_left).isValid());
 
-  ntesuki_assert(!EffectUtil::isKingInCheck(O, state));
+  ntesuki_assert(!state.inCheck(O));
 
   if (record->isVisited())
   {
@@ -320,7 +320,7 @@ defenseForProof(NtesukiRecord* record,
     return;
   }
 
-  if (EffectUtil::isKingInCheck(O, state))
+  if (state.inCheck(O))
   {
     //the previous move was a drop move that did not resolve a check
     result = ProofDisproof::NoCheckmate();
@@ -352,7 +352,7 @@ defenseForProof(NtesukiRecord* record,
   NtesukiRecord::VisitLock visitLock(record);
 
   /* 攻撃側に王手がかかっていないか調べる */
-  const bool invalidAttack = EffectUtil::isKingInCheck(PlayerTraits<P>::opponent, state);
+  const bool invalidAttack = state.inCheck(PlayerTraits<P>::opponent);
   if (invalidAttack)
   {
     result = ProofDisproof::AttackBack();

@@ -2,11 +2,34 @@
  */
 #include "osl/ntesuki/ntesukiTable.h"
 #include "osl/ntesuki/ntesukiMoveGenerator.h"
-#include "osl/apply_move/doUndoMoveLock.h"
+#include "osl/apply_move/applyMoveWithPath.h"
 #include <iterator>
 
 using namespace osl;
 using namespace osl::ntesuki;
+
+template<class Search, class F> class
+DoUndoMoveHelper
+{
+  Search* searcher;
+  F& func;
+  NumEffectState& state;
+  NtesukiRecord *child;
+public:
+  DoUndoMoveHelper(Search* searcher,
+		   F& func,
+		   NumEffectState& state,
+		   NtesukiRecord *child)
+    : searcher(searcher), state(state), child(child)
+  {
+  }
+	
+  void operator()(Position last_to)
+  {
+    (*searcher).template forEachRecordFrom<F>(func, state, child);
+  }
+};
+
 
 template <class F>
 void
@@ -51,17 +74,8 @@ forEachRecordFrom(F& func,
     {
       if (func.withChildMove(m, child))
       {
-	if (m.isPass())
-	{
-	  state.changeTurn();
-	  forEachRecordFrom<F>(func, state, child);
-	  state.changeTurn();
-	}
-	else
-	{
-	  DoUndoMoveLock lock(state, m.getMove());
-	  forEachRecordFrom<F>(func, state, child);
-	}
+	DoUndoMoveHelper<Table, F> helper(func, state, child);
+	ApplyMoveOfTurn::doUndoMove(state, m.getMove(), helper);
       }
     }
     else

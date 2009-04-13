@@ -402,7 +402,7 @@ attack(NtesukiRecord* record,
 #endif
 
   ntesuki_assert(T == state.getTurn());
-  ntesuki_assert(!EffectUtil::isKingInCheck(D, state));
+  ntesuki_assert(!state.inCheck(D));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
   ntesuki_assert(record->getValueOr<A>(pass_left, path, iwscheme).proof()
@@ -536,12 +536,12 @@ attackWithOrder(NtesukiRecord* record,
   const Player D = PlayerTraits<T>::opponent;
 #endif
   ntesuki_assert(T == state.getTurn());
-  ntesuki_assert(!EffectUtil::isKingInCheck(D, state));
+  ntesuki_assert(!state.inCheck(D));
   ntesuki_assert(proof_limit < ProofDisproof::PROOF_LIMIT);
   ntesuki_assert(disproof_limit < ProofDisproof::DISPROOF_LIMIT);
 
   RETURN_ON_STOP;
-  const bool under_attack = EffectUtil::isKingInCheck(T, state);
+  const bool under_attack = state.inCheck(T);
 
   ntesuki_assert (record->getValueWithPath<A>(pass_left, path).proof()
 		  < proof_limit);
@@ -1233,8 +1233,8 @@ defense(NtesukiRecord* record,
 					 iwscheme, psscheme).disproof()
 		  < disproof_limit);
   
-  ntesuki_assert(EffectUtil::isKingInCheck(T, state) || (pass_left > 0));
-  ntesuki_assert(!EffectUtil::isKingInCheck(A, state));
+  ntesuki_assert(state.inCheck(T) || (pass_left > 0));
+  ntesuki_assert(!state.inCheck(A));
 
   ++node_count;
   RETURN_ON_STOP (record->getValueAnd<A>(pass_left, path,
@@ -1327,7 +1327,7 @@ defenseWithPlayer(NtesukiRecord* record,
 		  const Move last_move)
 {
   const Player A = PlayerTraits<T>::opponent;
-  const bool under_attack = EffectUtil::isKingInCheck(T, state);
+  const bool under_attack = state.inCheck(T);
 
   /* 受け手の生成
    */
@@ -1684,7 +1684,7 @@ selectMoveDefense(NtesukiRecord* record,
 		  const Move last_move)
 {
   const Player A = PlayerTraits<T>::opponent;
-  const bool under_attack = EffectUtil::isKingInCheck(T, state);
+  const bool under_attack = state.inCheck(T);
 
   bool read_interpose = record->readInterpose(pass_left);
   /* GCによって情報がかわっている可能性が
@@ -2225,7 +2225,8 @@ search()
 {
   NtesukiRecord::pass_count = 0;
   const Player D = PlayerTraits<A>::opponent;
-  const HashKey key = HashKey::calcHash(state);  
+  //const HashKey key = HashKey::calcHash(state);  
+  const HashKey key(state);  
 
   NtesukiRecord *record = table.allocateRoot(key, PieceStand(WHITE, state),
 					     0, &state);
@@ -2244,7 +2245,7 @@ search()
   {
     const Player T = D;
     if (0 == (max_pass - 1) &&
-	!EffectUtil::isKingInCheck(D, state))
+	!state.inCheck(D))
     {
       if (verbose) std::cerr << "No Check" << std::endl;
       return NtesukiNotFound;
