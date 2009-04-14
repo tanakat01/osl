@@ -10,6 +10,7 @@
 #include "osl/search/simpleHashRecord.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/sortCaptureMoves.h"
+#include "osl/search/moveStackRejections.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/hash/hashCollision.h"
 #include "osl/apply_move/applyMove.h"
@@ -345,6 +346,9 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
     assert((move_type == KING_ESCAPE) || (move_type == UNKNOWN)
 	   || (! ShouldPromoteCut::canIgnoreAndNotDrop<P>(move)));
 
+    if(MoveStackRejections::probe<P>(state.state(),state.history(),state.curDepth(),move,alpha,state.repetitionCounter().checkCount(alt(P)))){
+	continue;
+    }
 #ifdef QSEARCH_DEBUG
     QuiescenceLog::pushMove(depth(), move, record);
 #endif
