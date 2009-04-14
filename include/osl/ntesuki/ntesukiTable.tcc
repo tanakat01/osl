@@ -20,7 +20,7 @@ public:
 		   F& func,
 		   NumEffectState& state,
 		   NtesukiRecord *child)
-    : searcher(searcher), state(state), child(child)
+    : searcher(searcher), func(func), state(state), child(child)
   {
   }
 	
@@ -74,7 +74,7 @@ forEachRecordFrom(F& func,
     {
       if (func.withChildMove(m, child))
       {
-	DoUndoMoveHelper<Table, F> helper(func, state, child);
+	DoUndoMoveHelper<Table, F> helper(this, func, state, child);
 	ApplyMoveOfTurn::doUndoMove(state, m.getMove(), helper);
       }
     }
