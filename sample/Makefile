@@ -28,7 +28,7 @@ CXXOPTFLAGS += -fomit-frame-pointer
 endif
 endif
 
-CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(OTHERFLAGS) $(CXXOPTFLAGS) \
+CXXFLAGS =  -DOSL_HOME=\"$(shell dirname `pwd`)\" $(PROF) $(WARNING_FLAGS) $(OTHERFLAGS) $(CXXOPTFLAGS) \
 	$(GCH_INCLUDES) $(INCLUDES) $(ADDITIONALFLAGS)
 
 PERFORMANCE_SRCS = checkHashPerf.cc isCheckPerf.cc \
