@@ -27,6 +27,7 @@
 #include "osl/misc/ctime.h"
 #include "osl/stat/ratio.h"
 #include "osl/enter_king/enterKing.h"
+#include "osl/search/moveStackRejections.h"
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -1261,10 +1262,13 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
 
   testStop();
   // TODO: more efficient way to find foul
-  if (! move.isPass()
-      && (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
-	  ::isMember(state(), move))) {
-    return this->winByFoul(alt(P));
+  if (! move.isPass() ){
+    if(MoveStackRejections::probe<P>(state(),history(),curDepth(),move,w.alpha(P),repetitionCounter().checkCount(alt(P)))){
+      return this->winByLoop(alt(P));
+    }
+    if (move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
+	::isMember(state(), move))
+      return this->winByFoul(alt(P));
   }
 
   const HashKey new_hash = currentHash().newHashWithMove(move);

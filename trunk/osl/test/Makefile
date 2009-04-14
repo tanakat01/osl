@@ -81,6 +81,7 @@ SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o \
 	moveGenerator.t.o alphaBeta2.t.o \
 	breakThreatmate.t.o hashRejections.t.o \
+	moveStackRejections.t.o \
 	threatmateState.t.o dualThreatmateState.t.o lRUMoves.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \

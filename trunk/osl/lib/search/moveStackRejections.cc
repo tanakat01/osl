@@ -1,0 +1,441 @@
+/* moveStackRejections.cc
+ */
+#include "osl/search/moveStackRejections.h"
+#include "osl/ptypeTable.h"
+#include "osl/boardTable.h"
+#include "osl/misc/fixedCapacityVector.h"
+#include "osl/misc/carray.h"
+#include "osl/eval/evalTraits.h"
+#ifndef MINIMAL
+#include <iostream>
+#endif
+
+
+std::ostream& osl::search::operator<<(std::ostream& os,osl::search::OnBoardElement const& mp)
+{
+  return os << "[" << mp.pos() << "," << mp.ptypeO() <<  "]";
+}
+
+std::ostream& osl::search::operator<<(std::ostream& os,osl::search::StandElements const& mp)
+{
+  os << "[";
+  for(int ptypeIndex=8;ptypeIndex<=15;ptypeIndex++)
+    os << (int)mp.v.c8[ptypeIndex-osl::PTYPE_BASIC_MIN] << ",";
+  return os << "]";
+}
+void osl::search::StateElements::
+addMyBoard(osl::Position pos,osl::PtypeO ptypeO)
+{
+  short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
+  for(size_t i=0;i<myOnboardMinus.size();++i){
+    if(myOnboardMinus[i].posPtypeO==posPtypeO){
+      myOnboardMinus[i]=myOnboardMinus[myOnboardMinus.size()-1];
+      myOnboardMinus.pop_back();
+      return;
+    }
+  }
+  myOnboardPlus.push_back(OnBoardElement(pos,ptypeO));
+}
+void osl::search::StateElements::
+subMyBoard(osl::Position pos,osl::PtypeO ptypeO)
+{
+  short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
+  for(size_t i=0;i<myOnboardPlus.size();++i){
+    if(myOnboardPlus[i].posPtypeO==posPtypeO){
+      myOnboardPlus[i]=myOnboardPlus[myOnboardPlus.size()-1];
+      myOnboardPlus.pop_back();
+      return;
+    }
+  }
+  myOnboardMinus.push_back(OnBoardElement(pos,ptypeO));
+}
+void osl::search::StateElements::
+addOpBoard(osl::Position pos,osl::PtypeO ptypeO)
+{
+  short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
+  for(size_t i=0;i<opOnboardMinus.size();++i){
+    if(opOnboardMinus[i].posPtypeO==posPtypeO){
+      opOnboardMinus[i]=opOnboardMinus[opOnboardMinus.size()-1];
+      opOnboardMinus.pop_back();
+      return;
+    }
+  }
+  opOnboardPlus.push_back(OnBoardElement(pos,ptypeO));
+}
+void osl::search::StateElements::
+subOpBoard(osl::Position pos,osl::PtypeO ptypeO)
+{
+  short posPtypeO=OnBoardElement::makePosPtypeO(pos,ptypeO);
+  for(size_t i=0;i<opOnboardPlus.size();++i){
+    if(opOnboardPlus[i].posPtypeO==posPtypeO){
+      opOnboardPlus[i]=opOnboardPlus[opOnboardPlus.size()-1];
+      opOnboardPlus.pop_back();
+      return;
+    }
+  }
+  opOnboardMinus.push_back(OnBoardElement(pos,ptypeO));
+}
+void osl::search::StateElements::addStand(osl::Ptype ptype)
+{
+  stand.add(ptype);
+}
+void osl::search::StateElements::subStand(osl::Ptype ptype)
+{
+  stand.sub(ptype);
+}
+void osl::search::StateElements::addMyMove(osl::Move move)
+{
+  if(move.isDrop()){
+    addMyBoard(move.to(),move.ptypeO());
+    addStand(move.ptype());
+  }
+  else{
+    Ptype capturePtype=move.capturePtype();
+    if(capturePtype!=PTYPE_EMPTY){
+      subOpBoard(move.to(),move.capturePtypeO());
+      subStand(unpromote(getPtype(move.capturePtypeO()))); // 相手にとって
+      addMyBoard(move.to(),move.ptypeO());
+      subMyBoard(move.from(),move.oldPtypeO());
+    }
+    else{
+      addMyBoard(move.to(),move.ptypeO());
+      subMyBoard(move.from(),move.oldPtypeO());
+    }
+  }
+}
+void osl::search::StateElements::addOpMove(osl::Move move)
+{
+  if(move.isDrop()){
+    addOpBoard(move.to(),move.ptypeO());
+    subStand(move.ptype());
+  }
+  else{
+    Ptype capturePtype=move.capturePtype();
+    if(capturePtype!=PTYPE_EMPTY){
+      subMyBoard(move.to(),move.capturePtypeO());
+      addStand(unpromote(getPtype(move.capturePtypeO()))); // 相手にとって
+      addOpBoard(move.to(),move.ptypeO());
+      subOpBoard(move.from(),move.oldPtypeO());
+    }
+    else{
+      addOpBoard(move.to(),move.ptypeO());
+      subOpBoard(move.from(),move.oldPtypeO());
+    }
+  }
+}
+
+template<osl::Player P>
+bool osl::search::StateElements::
+validSimpleMove(osl::state::NumEffectState const& state,
+		osl::search::OnBoardElement const& fromElement,
+		osl::search::OnBoardElement const& toElement) const
+{
+  Position from=fromElement.pos(), to=toElement.pos();
+  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
+
+  if(fromPtypeO!=toPtypeO &&
+     (fromPtypeO!=unpromote(toPtypeO) ||
+      (!from.canPromote<P>() && !to.canPromote<P>())))
+    return false;
+  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
+  if(!effect.hasEffect()) return false;
+  if(effect.hasUnblockableEffect()) return true;
+  Offset o=effect.offset();
+  return state.isEmptyBetween(from,to,o,false);
+}
+
+/**
+ * こちらはstateにlastMoveをapplyした後に可能かどうかのチェックをおこなう．
+ */
+template<osl::Player P>
+bool osl::search::StateElements::
+validSimpleMove(osl::state::NumEffectState const& state,
+		osl::search::OnBoardElement const& fromElement,
+		osl::search::OnBoardElement const& toElement,Move lastMove) const
+{
+  Position from=fromElement.pos(), to=toElement.pos();
+  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
+
+  if(fromPtypeO!=toPtypeO &&
+     (fromPtypeO!=unpromote(toPtypeO) ||
+      (!from.canPromote<P>() && !to.canPromote<P>())))
+    return false;
+  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
+  if(!effect.hasEffect()) return false;
+  if(effect.hasUnblockableEffect()) return true;
+  Offset o=effect.offset();
+  Position moveTo=lastMove.to(),moveFrom=lastMove.from();
+  Position pos=from+o;
+  for (;; pos+=o) {
+    if(pos==to) return true;
+    if(pos==moveTo) return false;
+    if(!state.getPieceAt(pos).isEmpty()){
+      if(pos==moveFrom){
+	for (pos+=o;; pos+=o) {
+	  if(pos==to) return true;
+	  if(pos==moveTo) return false;
+	  if(!state.getPieceAt(pos).isEmpty()){
+	    break;
+	  }
+	}
+      }
+      break;
+    }
+  }
+  return false;
+}
+
+template<osl::Player P>
+bool osl::search::StateElements::
+validCaptureMove(osl::state::NumEffectState const& state,
+		 osl::search::OnBoardElement const& fromElement,
+		 osl::search::OnBoardElement const& toElement,
+		 osl::search::OnBoardElement const& captureElement) const
+{
+  Position to=toElement.pos();
+  if(to!=captureElement.pos()) return false;
+  Position from=fromElement.pos();
+  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
+
+  if(fromPtypeO!=toPtypeO ||
+     (fromPtypeO!=unpromote(toPtypeO) &&
+      !from.canPromote<P>() && !to.canPromote<P>()))
+    return false;
+  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
+  if(!effect.hasEffect()) return false;
+  if(effect.hasUnblockableEffect()) return true;
+  Offset o=effect.offset();
+  return state.isEmptyBetween(from,to,o,false);
+}
+template<osl::Player P>
+bool osl::search::StateElements::
+validCaptureMove(osl::state::NumEffectState const& state,
+		 osl::search::OnBoardElement const& fromElement,
+		 osl::search::OnBoardElement const& toElement,
+		 osl::search::OnBoardElement const& captureElement,
+		 osl::Move lastMove) const
+{
+  Position to=toElement.pos();
+  if(to!=captureElement.pos()) return false;
+  Position from=fromElement.pos();
+  PtypeO fromPtypeO=fromElement.ptypeO(), toPtypeO=toElement.ptypeO();
+
+  if(fromPtypeO!=toPtypeO ||
+     (fromPtypeO!=unpromote(toPtypeO) &&
+      !from.canPromote<P>() && !to.canPromote<P>()))
+    return false;
+  EffectContent effect=Ptype_Table.getEffect(fromPtypeO,from,to);
+  if(!effect.hasEffect()) return false;
+  if(effect.hasUnblockableEffect()) return true;
+  Offset o=effect.offset();
+  Position moveTo=lastMove.to(),moveFrom=lastMove.from();
+  Position pos=from+o;
+  for (;; pos+=o) {
+    if(pos==to) return true;
+    if(pos==moveTo) return false;
+    if(!state.getPieceAt(pos).isEmpty()){
+      if(pos==moveFrom){
+	for (pos+=o;; pos+=o) {
+	  if(pos==to) return true;
+	  if(pos==moveTo) return false;
+	  if(!state.getPieceAt(pos).isEmpty()){
+	    break;
+	  }
+	}
+      }
+      break;
+    }
+  }
+  return false;
+}
+/**
+ * rejectable patterns
+ * 0 - sennichite (or piece losing loop)
+ * myPlus 1 myMinus 1 - my simple move
+ * myPlus 1 myMinus 1 opMinus 1 - my capture move
+ * myPlus 1 - my drop move
+ * opPlus 1 opMinus 1 - op simple move
+ * opPlus 1 opMinus 1 myPlus 1 - op capture move
+ * opMinus 1 - op drop move
+ */
+template<osl::Player P>
+bool osl::search::StateElements::canReject(osl::state::NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove) const
+{
+  const Player altP=PlayerTraits<P>::opponent;
+  switch(myOnboardPlus.size()){
+  case 0:
+    switch(opOnboardPlus.size()){
+    case 1: // myPlus=0, opPlus=1
+      if(opOnboardMinus.size()==1 && myOnboardMinus.size()==0){
+	// op simple move
+	return validSimpleMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],lastMove)
+	  && stand.gegtZero(notRejectSennichite);
+      }
+      return false;
+    case 0:  // myPlus=0, opPlus=0
+      if(opOnboardMinus.size()==1){
+	if(myOnboardMinus.size()==0 && opOnboardMinus.size()==0){
+	  StandElements localStand(stand);
+	// op drop move
+	  Ptype ptype=getPtype(opOnboardMinus[0].ptypeO());
+	  localStand.sub(ptype);
+	  return localStand.gegtZero(notRejectSennichite);
+	}
+      }
+      else{ // pass moves (including piece loosing cases)
+	if(opOnboardMinus.size()==0 && myOnboardMinus.size()==0){
+	  return stand.gegtZero(notRootMove);
+	}
+      }
+      return false;
+    default: return false;
+    }
+  case 1:  // myPlus=1
+    switch(myOnboardMinus.size()){
+    case 1:  // myPlus=1, myMinus=1
+      switch(opOnboardMinus.size()){
+      case 1:   // myPlus=1, myMinus=1, opMinus=1
+	if(opOnboardPlus.size()==0){ // my capture move
+	  if(validCaptureMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],opOnboardMinus[0])){
+	    StandElements localStand(stand);
+	    Ptype capturePtype=unpromote(getPtype(opOnboardMinus[0].ptypeO()));
+	    // altPに関して減りすぎた分を増やす?
+	    // 相手に取って減っているはずなので，それをキャンセルする
+	    localStand.add(capturePtype);
+	    return localStand.geZero();
+	  }
+	}
+	return false;
+      case 0:   // myPlus=1, myMinus=1, opMinus=0
+	if(opOnboardPlus.size()==0){ // my simple move
+	  return validSimpleMove<P>(state,myOnboardMinus[0],myOnboardPlus[0]) &&
+	    stand.geZero();
+	}
+	return false;
+      }
+    case 0:    // myPlus=1, myMinus=0
+      if(opOnboardPlus.size()==1){
+	if(opOnboardMinus.size()==1){
+	  if(validCaptureMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],myOnboardPlus[0])){
+	    StandElements localStand(stand);
+	    Ptype capturePtype=unpromote(getPtype(myOnboardPlus[0].ptypeO()));
+	    // 次のmoveを実行すると相手に取っては増える．
+	    localStand.add(capturePtype);
+	    return localStand.gegtZero(notRejectSennichite);
+	  }
+	}
+	else return false;
+      }
+      else if(opOnboardPlus.size()==0 && opOnboardMinus.size()==0 ){
+	// my drop move
+	return stand.geZero();
+      }
+    }
+  default: return false;
+  }
+}
+
+std::ostream& osl::search::operator<<(std::ostream& os,osl::search::StateElements const& mps)
+{
+  {
+    os << "[ MyOnboardPlus(";
+    for(size_t i=0;i<mps.myOnboardPlus.size();i++)
+      os << mps.myOnboardPlus[i] << ",\n";
+    os << "),";
+  }
+  {
+    os << "[ MyOnboardMinus(";
+    for(size_t i=0;i<mps.myOnboardMinus.size();i++)
+      os << mps.myOnboardMinus[i] << ",\n";
+    os << "),";
+  }
+  {
+    os << "[ OpOnboardPlus(";
+    for(size_t i=0;i<mps.opOnboardPlus.size();i++)
+      os << mps.opOnboardPlus[i] << ",\n";
+    os << "),";
+  }
+  {
+    os << "[ OpOnboardMinus(";
+    for(size_t i=0;i<mps.opOnboardMinus.size();i++)
+      os << mps.opOnboardMinus[i] << ",\n";
+    os << "),";
+  }
+  return os << "Stand(" << mps.stand << ") ]\n" << std::endl;
+}
+
+#ifndef MINIMAL
+struct ProbeCounter{
+  osl::misc::CArray<long long int,1024> check,hit;
+  ProbeCounter(){}
+  void incCheck(int d){ check[d]++; }
+  void incHit(int d){ hit[d]++; }
+  ~ProbeCounter(){
+    for(int i=0;i<1024;i++){
+      if(check[i]!=0){
+	std::cerr << i << " : " << hit[i] << "/" << check[i] << std::endl;
+      }
+    }
+  }
+};
+ProbeCounter probeCounter;
+#endif
+
+template<osl::Player P>
+bool osl::search::MoveStackRejections::
+probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& history,int curDepth,osl::Move const& m,int alpha,int checkCountOfAltP)
+{
+  StateElements elements;
+  elements.addMyMove(m);
+  assert(m.player()==P);
+  bool existNormal=false;
+  for(int i=1;i<curDepth;i+=2){
+    Move m1=history.lastMove(i);
+    if(m1.isNormal()){
+      assert(m1.player()==alt(P));
+      elements.addOpMove(m1);
+      existNormal=true;
+    }
+    if(elements.isLoop()) return false;
+    Move m2=history.lastMove(i+1);
+    if(m2.isNormal()){
+      assert(m2.player()==P);
+      elements.addMyMove(m2);
+      existNormal=true;
+    }
+#ifndef MINIMAL
+    probeCounter.incCheck(i);
+#endif
+    // i==1 -- checkCount=1
+    // i==3 -- checkCount=2
+    bool notRejectSennichite=osl::eval::betterThan(P,0,alpha) || (i<=checkCountOfAltP*2-1);
+    bool notRootMove=(i != curDepth-1);
+    if(
+       existNormal && 
+       elements.canReject<P>(state,notRejectSennichite,notRootMove,m)
+       ){
+#ifndef MINIMAL
+      probeCounter.incHit(i);
+#endif
+      return true;
+    }
+  }
+  return false;
+}
+namespace osl
+{
+  namespace search
+  {
+    template bool MoveStackRejections::probe<BLACK>(
+						    osl::state::NumEffectState const& state,osl::container::MoveStack const& history,int curDepth,osl::Move const& m,int alpha, int checkCountOfAltP);
+    template bool MoveStackRejections::probe<WHITE>(
+						    osl::state::NumEffectState const& state,osl::container::MoveStack const& history,int curDepth,osl::Move const& m,int alpha,int checkCountOfAltP);
+  }
+}
+
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
+
