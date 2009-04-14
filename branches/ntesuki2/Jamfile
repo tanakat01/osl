@@ -1,0 +1,37 @@
+project
+    : build-dir build
+    : requirements <qt3support>on
+    ;
+
+build-project lib ;
+
+alias install : install-lib ;
+install install-lib
+    : lib//libosl
+    : <install-dependencies>on
+      <install-type>LIB
+      <variant>release,<smp>off:<location>dist/release/usr/lib
+      <variant>release,<smp>on:<location>dist-smp/release/usr/lib
+      <variant>debug,<smp>off:<location>dist/debug/usr/lib
+      <variant>debug,<smp>on:<location>dist-smp/debug/usr/lib
+    ;
+
+explicit binary-dist binary-dist-smp ;
+install binary-dist
+    : sample//checkstat
+    : <install-type>EXE
+      <location>dist/release/usr/bin
+    : <variant>release 
+      <link>static
+      <smp>off
+    ;
+    
+install binary-dist-smp
+    : sample//checkstat
+    : <install-type>EXE
+      <location>dist-smp/release/usr/bin
+    : <variant>release 
+      <link>static
+      <smp>on
+    ;
+

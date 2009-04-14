@@ -1,0 +1,1241 @@
+/* testEval.h
+ */
+
+#ifndef EVAL_EXPERIMENTAL_MINORPIECE_H
+#define EVAL_EXPERIMENTAL_MINORPIECE_H
+
+#include "osl/eval/experimental/midgame.h"
+#include "osl/eval/experimental/weights.h"
+#include "osl/eval/experimental/evalStagePair.h"
+#include "osl/misc/carray.h"
+#include "osl/state/numEffectState.h"
+#include "osl/container/tripleInt.h"
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      class PawnDrop
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights,int stage);
+      };
+
+      class PawnDropY
+      {
+      public:
+	enum { ONE_DIM = 81, DIM = ONE_DIM * 2};
+	static void setUp(const Weights &weights,int stage);
+      };
+
+      class PawnDropBoth
+      {
+	friend class PawnDrop;
+	friend class PawnDropY;
+	friend class PawnDropX;
+	friend class PawnDropPawnStand;
+	friend class PawnDropPawnStandX;
+	friend class PawnDropPawnStandY;
+      private:
+	static CArray<MultiInt, 9> attack_table, defense_table;
+	static CArray<MultiInt, 81> attack_y_table, defense_y_table;
+	static CArray<MultiInt, 90> x_table;
+	static CArray<MultiInt, 18> stand_table;
+	static CArray<MultiInt, 90> x_stand_table;
+	static CArray<MultiInt, 162> y_stand_table;
+	template <Player Owner>
+	static int indexY(const Piece king, int x)
+	{
+	  assert(Owner == king.owner());
+	  const int king_y = (Owner == BLACK ?
+			      king.position().y() : 10 - king.position().y());
+	  return std::abs(x - king.position().x()) * 9 + king_y - 1;
+	}
+	static int index(const Position king, int x)
+	{
+	  return std::abs(x - king.x());
+	}
+	template <bool Attack>
+	static int indexX(const Piece king, int x)
+	{
+	  const int king_x = king.position().x();
+	  const int target_x = (king_x > 5 ? 10 - king_x : king_x);
+	  if (king_x >= 6 || (king.owner() == WHITE && king_x == 5))
+	    x = 10 - x;
+	  return (x - 1) * 5 + target_x - 1 + (Attack ? 0 : 45);
+	}
+      public:
+	static MultiInt value(
+			 int attack_index, int defense_index, 
+			 int attack_index_y, int defense_index_y,
+			 int attack_index_x, int defense_index_x)
+	{
+	  return (attack_table[attack_index] +
+		  defense_table[defense_index] +
+		  attack_y_table[attack_index_y] +
+		  defense_y_table[defense_index_y] +
+		  x_table[attack_index_x] +
+		  x_table[defense_index_x]);
+	}
+	static MultiInt standValue(
+			      int attack_index, int defense_index, 
+			      int attack_index_y, int defense_index_y,
+			      int attack_index_x, int defense_index_x)
+	{
+	  return (stand_table[attack_index] +
+		  stand_table[defense_index + 9] +
+		  y_stand_table[attack_index_y] +
+		  y_stand_table[defense_index_y + 81] +
+		  x_stand_table[attack_index_x] +
+		  x_stand_table[defense_index_x]);
+	}
+	static MultiInt eval(const NumEffectState &state);
+	template<Player P>
+ 	static MultiInt evalWithUpdate(const NumEffectState &state,
+ 					     Move moved,
+ 					     MultiInt &last_value)
+	{
+	  const Player altP=PlayerTraits<P>::opponent;
+	  Ptype captured = moved.capturePtype();
+	  if (moved.ptype() == KING ||
+	      (moved.isDrop() && moved.ptype() == PAWN &&
+	       !state.hasPieceOnStand<PAWN>(P)) ||
+	      (captured != PTYPE_EMPTY &&
+	       unpromote(captured) == PAWN &&
+	       state.countPiecesOnStand<PAWN>(P) == 1))
+	  {
+	    return eval(state);
+	  }
+
+	  MultiInt result(last_value);
+	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
+	  const Position kings[2] = { king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] };
+	  const Piece king_piece[2] = { state.getKingPiece(P),
+					state.getKingPiece(alt(P)) };
+	  if (moved.oldPtype() == PAWN) 
+	  {
+	    if (moved.isDrop())
+	    {
+	      const int attack_index = index(kings[1], moved.to().x());
+	      const int defense_index = index(kings[0], moved.to().x());
+	      const int attack_index_x =
+		indexX<true>(king_piece[1], moved.to().x());
+	      const int defense_index_x =
+		indexX<false>(king_piece[0], moved.to().x());
+
+	      const int attack_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	      const int defense_index_y = indexY<P>(king_piece[0], moved.to().x());
+	      if (P == BLACK)
+	      {
+		result -= value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
+		{
+		  result -= standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
+		}
+	      }
+	      else
+	      {
+		result += value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
+		{
+		  result += standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
+		}
+	      }
+	    }
+	    if (moved.isPromote())
+	    {
+	      const int attack_index = index(kings[1], moved.to().x());
+	      const int defense_index = index(kings[0], moved.to().x());
+	      const int attack_index_x =
+		indexX<true>(king_piece[1], moved.to().x());
+	      const int defense_index_x =
+		indexX<false>(king_piece[0], moved.to().x());
+	      const int attack_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	      const int defense_index_y = indexY<P>(king_piece[0], moved.to().x());
+	      if (P == BLACK)
+	      {
+		result += value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
+		{
+		  result += standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
+		}
+	      }
+	      else
+	      {
+		result -= value(attack_index, defense_index, attack_index_y, 
+				defense_index_y, attack_index_x, defense_index_x);
+		if (state.hasPieceOnStand<PAWN>(P))
+		{
+		  result -= standValue(attack_index, defense_index, attack_index_y, 
+				       defense_index_y, attack_index_x, defense_index_x);
+		}
+	      }
+	    }
+	  }
+
+	  if (captured == PAWN)
+	  {
+	    const int attack_index = index(kings[0], moved.to().x());
+	    const int defense_index = index(kings[1], moved.to().x());
+	    const int attack_index_x =
+	      indexX<true>(king_piece[0], moved.to().x());
+	    const int defense_index_x =
+	      indexX<false>(king_piece[1], moved.to().x());
+	    const int attack_index_y = indexY<P>(king_piece[0], moved.to().x());
+	    const int defense_index_y = indexY<altP>(king_piece[1], moved.to().x());
+	    if (P == BLACK)
+	    {
+	      result -= value(attack_index, defense_index, attack_index_y, 
+			      defense_index_y, attack_index_x, defense_index_x);
+	      if (state.hasPieceOnStand<PAWN>(alt(P)))
+	      {
+		result -= standValue(attack_index, defense_index, attack_index_y, 
+				     defense_index_y, attack_index_x, defense_index_x);
+	      }
+	    }
+	    else
+	    {
+	      result += value(attack_index, defense_index, attack_index_y, 
+			      defense_index_y, attack_index_x, defense_index_x);
+	      if (state.hasPieceOnStand<PAWN>(alt(moved.player())))
+	      {
+		result += standValue(attack_index, defense_index, attack_index_y, 
+				     defense_index_y, attack_index_x, defense_index_x);
+	      }
+	    }
+	  }
+	  return result;
+	}
+      };
+
+      class PawnDropX
+      {
+      public:
+	enum { ONE_DIM = 90, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PawnDropPawnStand
+      {
+      public:
+	enum { ONE_DIM = 18, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class PawnDropPawnStandX
+      {
+      public:
+	enum { ONE_DIM = 90, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class PawnDropPawnStandY
+      {
+      public:
+	enum { ONE_DIM = 162, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class NoPawnOnStand
+      {
+      public:
+	enum { DIM = 1 };
+      private:
+	static MultiInt weight;
+      public:
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state, int black_pawn_count)
+	{
+	  if (black_pawn_count > 9 && !state.hasPieceOnStand<PAWN>(WHITE))
+	    return -weight;
+	  else if (black_pawn_count < 9 && !state.hasPieceOnStand<PAWN>(BLACK))
+	    return weight;
+
+	  return MultiInt();
+	}
+      };
+
+      struct PawnAdvanceUtil
+      {
+	static int index(Player P, Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
+	}
+	static bool cantAdvance(const NumEffectState &state, const Piece pawn)
+	{
+	  return cantAdvance(state, pawn.ptypeO(), pawn.position());
+	}
+	static bool cantAdvance(const NumEffectState &state,
+				const PtypeO ptypeO, const Position position)
+	{
+	  assert(getPtype(ptypeO) == PAWN);
+	  return state.getPieceAt(Board_Table.nextPosition(getOwner(ptypeO),
+							   position,
+							   U)).isOnBoardByOwner(getOwner(ptypeO));
+	}
+      };
+      struct PawnAdvanceAll : public PawnAdvanceUtil
+      {
+	template <osl::Player P> 
+	static void adjust(int index, MultiInt& values);
+	template<Player P>
+	static void evalWithUpdateBang(const NumEffectState &state, Move moved,
+				       MultiInt& last_value);
+      };
+
+      class PawnAdvance : public PawnAdvanceUtil
+      {
+      public:
+	enum { DIM = 9 };
+      private:
+	static CArray<MultiInt, 9> table;
+	friend class PawnAdvanceAll;
+      public:
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+      };
+
+      struct SilverRetreatBase
+      {
+	typedef CArray<MultiInt, 9> table_t;
+	static int index(Player P, Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
+	}
+	static bool canRetreat(const NumEffectState &state,
+			       const Piece silver);
+      };
+      class SilverRetreatBoth;
+      class SilverRetreat : public SilverRetreatBase
+      {
+      public:
+	enum { DIM = 9 };
+      private:
+	friend class SilverRetreatBoth;
+	static table_t table;
+      public:
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+      };
+
+      struct SilverRetreatBoth : public SilverRetreatBase
+      {
+	static const MultiInt eval(const NumEffectState &state);
+      };
+
+      struct GoldRetreatBase
+      {
+	enum { DIM = 9 };
+	typedef CArray<MultiInt, 9> table_t;
+	static int index(Player P, Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
+	}
+	static bool canRetreat(const NumEffectState &state,
+			       const Piece gold);
+      };
+      class GoldRetreatBoth;
+
+      class GoldRetreat : public GoldRetreatBase
+      {
+	friend class GoldRetreatBoth;
+	static table_t table;
+      public:
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+      };
+      struct GoldRetreatBoth : public GoldRetreatBase
+      {
+	static const MultiInt eval(const NumEffectState &state);
+      };
+
+      class KnightAdvance
+      {
+      public:
+	enum { DIM = 9 };
+      private:
+	static CArray<MultiInt, 9> table;
+	static int index(Player P, Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
+	}
+	static bool cantAdvance(const NumEffectState &state,
+				const Piece knight);
+      public:
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+      };
+
+      class AllGold
+      {
+      public:
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(int black_major_count)
+	{
+	  if (black_major_count == 4)
+	    return weight;
+	  else if (black_major_count == 0)
+	    return -weight;
+
+	  return MultiInt();
+	}
+      private:
+	static MultiInt weight;
+      };
+
+      class PtypeY
+      {
+      public:
+	enum { DIM = PTYPE_SIZE * 9 };
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+	template<Player P>
+	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
+				  MultiInt const& last_value);
+      private:
+	static CArray<MultiInt, 144> table;
+	static int index(const Piece piece)
+	{
+	  return index(piece.owner(), piece.ptype(), piece.position());
+	}
+	static int index(const Player player, const Ptype ptype, const Position pos)
+	{
+	  const int y = (player == BLACK ? pos.y() : 10 - pos.y()) - 1;
+	  return ptype * 9 + y;
+	}
+      };
+
+      class PtypeX
+      {
+      public:
+	enum { DIM = PTYPE_SIZE * 5 };
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+	template<Player P>
+	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
+				  MultiInt const& last_value);
+      private:
+	static CArray<MultiInt, 80> table;
+	static int index(const Piece piece)
+	{
+	  return index(piece.owner(), piece.ptype(), piece.position());
+	}
+	static int index(const Player, const Ptype ptype, const Position pos)
+	{
+	  const int x = (pos.x() > 5 ? 10 - pos.x() : pos.x()) - 1;
+	  return ptype * 5 + x;
+	}
+      };
+
+      template <bool Opening>
+      class PawnAndEmptyAndPiece
+      {
+      public:
+	enum
+	{
+	  DIM_BASE = PTYPEO_SIZE,
+	  DIM_Y = PTYPEO_SIZE * 9,
+	  DIM = DIM_BASE + DIM_Y,
+	};
+      private:
+	static CArray<int, PTYPEO_SIZE> table;
+	static CArray<int, PTYPEO_SIZE*9> y_table;
+	static int index(const Piece pawn,
+			 const Piece target)
+	{
+	  return index(pawn.owner(), target.ptypeO());
+	}
+	static int index(const Player owner,
+			 const PtypeO target)
+	{
+	  if (target == PTYPEO_EMPTY || owner == BLACK)
+	    return osl::ptypeOIndex(target);
+	  return osl::ptypeOIndex(NEW_PTYPEO(alt(getOwner(target)), getPtype(target)));
+	}
+	static int indexY(const Piece pawn,
+			  const Piece target)
+	{
+	  return indexY(pawn.owner(), target.ptypeO(), pawn.position());
+	}
+	static int indexY(const Player owner,
+			  const PtypeO target,
+			  const Position position)
+	{
+	  const int y = (owner == BLACK ? position.y() :
+			 10 - position.y());
+	  return index(owner, target) * 9 + y - 1;
+	}
+	static int value(const Piece pawn,
+			 const Piece target)
+	{
+	  return value(pawn.owner(), target.ptypeO(), pawn.position());
+	}
+	static int value(const Player player,
+			 const PtypeO target,
+			 const Position position)
+	{
+	  return table[index(player, target)] +
+	    y_table[indexY(player, target, position)];
+	}
+	static int pawnBonusFrom(const NumEffectState &state,
+				 const Player player,
+				 const Move move);
+	static int pawnBonusCapture(const NumEffectState &state,
+				    const Player player,
+				    const Move move);
+	static int pawnBonusTo(const NumEffectState &state,
+			       const Player player,
+			       const Move move);
+      public:
+	static void setUp(const Weights &weights);
+	static int eval(const NumEffectState &state);
+	static int evalWithUpdate(const NumEffectState &state, Move moved,
+				  int last_value);
+      };
+      class PawnAndEmptyAndPieceOpening : public PawnAndEmptyAndPiece<true>
+      {
+      };
+      class PawnAndEmptyAndPieceEnding : public PawnAndEmptyAndPiece<false>
+      {
+      };
+
+      class KnightCheck
+      {
+	friend class KnightCheckY;
+      public:
+	enum { DIM = 1 };
+	static void setUp(const Weights &weights,int stage);
+	static MultiInt eval(const NumEffectState &state);
+	template <Player Defense>
+	static bool canCheck(const NumEffectState &state)
+	{
+	  const Position king = state.getKingPosition<Defense>();
+	  const Player offense = PlayerTraits<Defense>::opponent;
+	  const Position ul =
+	    king + DirectionPlayerTraits<UUL, Defense>::offset();
+	  const Position ur =
+	    king + DirectionPlayerTraits<UUR, Defense>::offset();
+	  if (ul.isOnBoard())
+	  {
+	    const Piece p = state.getPieceAt(ul);
+	    if (!state.hasEffectBy<Defense>(ul) &&
+		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
+		 (!p.isOnBoardByOwner<offense>() &&
+		  state.hasEffectByPtypeStrict<KNIGHT>(offense, ul))))
+	      return true;
+	  }
+	  if (ur.isOnBoard())
+	  {
+	    const Piece p = state.getPieceAt(ur);
+	    if (!state.hasEffectBy<Defense>(ur) &&
+		((p.isEmpty() && state.hasPieceOnStand<KNIGHT>(offense)) ||
+		 (!p.isOnBoardByOwner<offense>() &&
+		  state.hasEffectByPtypeStrict<KNIGHT>(offense, ur))))
+	      return true;
+	  }
+	  return false;
+	}
+	static MultiInt value(int index_y) { return weight + y_table[index_y]; }
+      private:
+	static MultiInt weight;
+	template <Player King>
+	static int indexY(int y) 
+	{
+	  return (King == BLACK ? y - 1 : 9 - y) ;
+	}
+	static CArray<MultiInt, 9> y_table;
+      };
+
+      class KnightCheckY
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class KnightHead
+      {
+	friend class KnightHeadOppPiecePawnOnStand;
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, 9> table;
+	static CArray<MultiInt, 144> opp_table;
+      };
+
+      class KnightHeadOppPiecePawnOnStand
+      {
+      public:
+	enum { ONE_DIM = 9 * 16, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+      private:
+      };
+
+      class PawnPtypeOPtypeO
+      {
+	friend class PawnPtypeOPtypeOY;
+      public:
+	enum { ONE_DIM = 1024, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+	template<Player P>
+	static MultiInt evalWithUpdate(const NumEffectState &state,
+					Move moved,
+					const CArray2d<int, 2, 9> &pawns,
+					const MultiInt &last_value);
+      private:
+	static int index(Player P, PtypeO up, PtypeO up_up)
+	{
+	  if (P == WHITE)
+	  {
+	    if (isPiece(up))
+	    {
+	      up = newPtypeO(alt(getOwner(up)), getPtype(up));
+	    }
+	    if (isPiece(up_up))
+	    {
+	      up_up = newPtypeO(alt(getOwner(up_up)), getPtype(up_up));
+	    }
+	  }
+	  return (up - PTYPEO_MIN) * 32 + (up_up - PTYPEO_MIN);
+	}
+	static int indexY(Player P, PtypeO up, PtypeO up_up, int y)
+	{
+	  const int y_index = (P == BLACK ? y - 1 : 9 - y);
+	  return index(P, up, up_up) + 1024 * y_index;
+	}
+	static CArray<MultiInt, 1024> table;
+	static CArray<MultiInt, 9216> y_table;
+      };
+
+      class PromotedMinorPieces
+      {
+	friend class PromotedMinorPiecesY;
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+	static MultiInt evalWithUpdate(
+	  const NumEffectState &state,
+	  Move moved,
+	  const MultiInt &last_values);
+	template <int Sign>
+	static void adjust(int index, int index_attack, int index_defense,
+			   MultiInt &result);
+      private:
+	template <Player P>
+	static void evalOne(const NumEffectState &state,
+			    const PieceMask promoted,
+			    MultiInt &result);
+	template <bool attack, Player owner>
+	static int indexY(const Position king, int x_diff)
+	{
+	  const int y = (owner == BLACK ? king.y() : 10 - king.y());
+	  return x_diff + (y - 1) * 9 + (attack ? 0 : 81);
+	}
+	static CArray<MultiInt, 9> table;
+	static CArray<MultiInt, 162> y_table;
+      };
+      class NonPawnAttacked
+      {
+	friend class NonPawnAttackedKingRelative;
+      public:
+	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static void eval(const NumEffectState &state, MultiIntPair& out);
+	static void evalWithUpdateBang(
+	  const NumEffectState &state,
+	  Move moved,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  MultiIntPair &last_value_and_out);
+	template <int Sign>
+	static void adjust(int black, int white,
+			int black_turn_king_attack,
+			int black_turn_king_defense,
+			int white_turn_king_attack,
+			int white_turn_king_defense,
+			   MultiIntPair &result);
+      private:
+	static int index(bool same_turn, bool has_support, Ptype ptype)
+	{
+	  return ptype + (same_turn ? 0 : PTYPE_SIZE) +
+	    (has_support ? 0 : PTYPE_SIZE * 2);
+	}
+	template <bool Attack>
+	static int indexK(Position king, bool same_turn, bool has_support,
+			  Position position, Player owner, Ptype ptype)
+	{
+	  const int x_diff = std::abs(position.x() - king.x());
+	  const int y_diff = (owner == BLACK ?
+			      position.y() - king.y() :
+			      king.y() - position.y());
+	  return ((ptype + (same_turn ? 0 : PTYPE_SIZE) +
+		   (has_support ? 0 : PTYPE_SIZE * 2)) * 9 + x_diff) * 17 +
+	    y_diff + 8 + (Attack ? 0 : 9792);
+	}
+	template <bool Attack>
+	static int indexK(Position king, bool same_turn, bool has_support,
+			  Piece piece)
+	{
+	  return indexK<Attack>(king, same_turn, has_support,
+				piece.position(), piece.owner(),
+				piece.ptype());
+	}
+
+	template <Player Attacked>
+	static void updateEffectChanged(
+	  const NumEffectState &state,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  const CArray<PieceMask, 2> &new_mask,
+	  int moved_piece_number,
+	  MultiIntPair &result)
+	{
+	  CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
+					 state.getKingPosition<WHITE>() }};
+	  // old without, new with
+	  PieceMask black_old = (~effected_mask[PlayerTraits<Attacked>::opponent]) & new_mask[PlayerTraits<Attacked>::opponent] & state.getOnBoardMask(Attacked);
+	  black_old.reset(moved_piece_number);
+	  while (black_old.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_old.takeOneBit());
+	    const bool has_support =
+	      new_mask[Attacked].test(piece.number());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, has_support, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, has_support, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+
+	  // old with, new without
+	  PieceMask black_new = effected_mask[PlayerTraits<Attacked>::opponent] & (~new_mask[PlayerTraits<Attacked>::opponent]) & state.getOnBoardMask(Attacked);
+	  black_new.reset(moved_piece_number);
+	  while (black_new.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_new.takeOneBit());
+	    const bool has_support =
+	      effected_mask[PlayerTraits<Attacked>::index].test(piece.number());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, has_support, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, has_support, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, has_support, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, has_support, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, has_support, piece);
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	  // old with, new with, self with, self without
+	  PieceMask black_self_old = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	    effected_mask[Attacked] & (~new_mask[Attacked]) & state.getOnBoardMask(Attacked);
+	  black_self_old.reset(moved_piece_number);
+	  while (black_self_old.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_self_old.takeOneBit());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, false, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, false, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
+	    const int index_black_turn_old =
+	      index(Attacked == BLACK, true, piece.ptype());
+	    const int index_white_turn_old =
+	      index(Attacked == WHITE, true, piece.ptype());
+	    const int index_king_black_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	    const int index_king_black_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn_old, index_white_turn_old,
+	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
+	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
+	      result);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	  // old with, new with, self without, self with
+	  PieceMask black_self_new = effected_mask[PlayerTraits<Attacked>::opponent] & new_mask[PlayerTraits<Attacked>::opponent] &
+	    (~effected_mask[Attacked]) & new_mask[Attacked] & state.getOnBoardMask(Attacked);
+	  black_self_new.reset(moved_piece_number);
+	  while (black_self_new.any())
+	  {
+	    const Piece piece = state.getPieceOf(black_self_new.takeOneBit());
+	    const int index_black_turn =
+	      index(Attacked == BLACK, true, piece.ptype());
+	    const int index_white_turn =
+	      index(Attacked == WHITE, true, piece.ptype());
+	    const int index_king_black_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_attack =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, true, piece);
+	    const int index_king_black_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, true, piece);
+	    const int index_king_white_turn_defense =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, true, piece);
+	    const int index_black_turn_old =
+	      index(Attacked == BLACK, false, piece.ptype());
+	    const int index_white_turn_old =
+	      index(Attacked == WHITE, false, piece.ptype());
+	    const int index_king_black_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_attack_old =
+	      indexK<true>(kings[PlayerTraits<Attacked>::opponent], Attacked == WHITE, false, piece);
+	    const int index_king_black_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == BLACK, false, piece);
+	    const int index_king_white_turn_defense_old =
+	      indexK<false>(kings[Attacked], Attacked == WHITE, false, piece);
+
+	    adjust<Attacked == BLACK ? -1 : 1>(
+	      index_black_turn_old, index_white_turn_old,
+	      index_king_black_turn_attack_old, index_king_black_turn_defense_old,
+	      index_king_white_turn_attack_old, index_king_white_turn_defense_old,
+	      result);
+	    adjust<Attacked == BLACK ? 1 : -1>(
+	      index_black_turn, index_white_turn,
+	      index_king_black_turn_attack, index_king_black_turn_defense,
+	      index_king_white_turn_attack, index_king_white_turn_defense,
+	      result);
+	  }
+	}
+	static CArray<int, 64> opening_table;
+	static CArray<int, 64> ending_table;
+	static CArray<MultiInt, 64> table;
+	static CArray<MultiInt, 19584> king_table;
+      };
+
+      class NonPawnAttackedKingRelative
+      {
+      public:
+	enum { ONE_DIM = 19584, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+      };
+
+      class PromotedMinorPiecesY
+      {
+      public:
+	enum { ONE_DIM = 162, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PawnPtypeOPtypeOY
+      {
+      public:
+	enum { ONE_DIM = 9216, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class NonPawnAttackedPtype
+      {
+      public:
+	enum { ONE_DIM = 1024, DIM = ONE_DIM * EvalStages};
+	static void setUp(const Weights &weights);
+	static void eval(const NumEffectState &state,
+			 CArray<PieceMask, 40> &attacked_mask,
+			 MultiIntPair& out);
+	static void evalWithUpdateBang(
+	  const NumEffectState &state,
+	  Move moved,
+	  const CArray<PieceMask, 2> &effected_mask,
+	  CArray<PieceMask, 40> &attacked_mask,
+	  MultiIntPair &last_value_and_out);
+      private:
+	static int index(bool same_turn, bool has_support, Ptype ptype,
+			 Ptype attack_ptype)
+	{
+	  return (ptype + (same_turn ? 0 : PTYPE_SIZE) +
+		  (has_support ? 0 : PTYPE_SIZE * 2)) * 16 + attack_ptype;
+	}
+	template <int Sign>
+	static void adjust(int black, int white, MultiIntPair &result)
+	{
+	  if(Sign>0){
+	    result[BLACK] += table[black];
+	    result[WHITE] += table[white];
+	  }
+	  else{
+	    result[BLACK] -= table[black];
+	    result[WHITE] -= table[white];
+	  }
+	}
+	template <bool Plus>
+	static void evalOnePiece(const Player player,
+				 const Ptype ptype,
+				 const Ptype attack_ptype,
+				 bool with_support,
+				 MultiIntPair &result)
+	{
+	  const int index_black_turn = index(BLACK == player, with_support,
+					     ptype, attack_ptype);
+	  const int index_white_turn = index(WHITE == player, with_support,
+					     ptype, attack_ptype);
+	  if (Plus)
+	    adjust<1>(index_black_turn, index_white_turn, result);
+	  else
+	    adjust<-1>(index_black_turn, index_white_turn, result);
+	}
+	template <Player P>
+	static void updateChanged(const NumEffectState &state,
+				  const Piece p,
+				  Move moved,
+				  int captured_number,
+				  const CArray<PieceMask, 2> &effected_mask,
+				  const CArray<PieceMask, 2> &new_mask,
+				  CArray<PieceMask, 40> &attacked_mask,
+				  MultiIntPair &result)
+	{
+	  // old without, new with
+	  PieceMask old = (~effected_mask[PlayerTraits<P>::opponent]) & new_mask[PlayerTraits<P>::opponent] & state.getOnBoardMask(P);
+	  old.reset(p.number());
+	  while (old.any())
+	  {
+	    const Piece piece = state.getPieceOf(old.takeOneBit());
+	    const bool has_support =
+	      new_mask[PlayerTraits<P>::index].test(piece.number());
+	    PieceMask attacking =
+	      state.getEffect(piece.position()) &
+	      state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    attacked_mask[piece.number()] = attacking;
+	    while (attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
+				       has_support, result);
+	    }
+	  }
+	  // old with, new without
+	  PieceMask new_without = effected_mask[PlayerTraits<P>::opponent] & (~new_mask[PlayerTraits<P>::opponent]) & state.getOnBoardMask(P);
+	  new_without.reset(p.number());
+	  while (new_without.any())
+	  {
+	    const Piece piece = state.getPieceOf(new_without.takeOneBit());
+	    const bool has_support =
+	      effected_mask[PlayerTraits<P>::index].test(piece.number());
+	    PieceMask attacking = attacked_mask[piece.number()];
+	    if (moved.isPromote() && attacking.test(p.number()))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
+				       has_support, result);
+	      attacking.reset(p.number());
+	    }
+	    if (captured_number != -1 && attacking.test(captured_number))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.capturePtype(),
+				       has_support, result);
+	      attacking.reset(captured_number);
+	    }
+	    while (attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(attacking.takeOneBit());
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
+				       has_support, result);
+	    }
+	  }
+	  // old with, new with, self with, self without
+	  PieceMask self_old = effected_mask[PlayerTraits<P>::opponent] &
+	    new_mask[PlayerTraits<P>::opponent] &
+	    effected_mask[P] & (~new_mask[P]) & state.getOnBoardMask(P);
+	  self_old.reset(p.number());
+	  while (self_old.any())
+	  {
+	    const Piece piece = state.getPieceOf(self_old.takeOneBit());
+	    PieceMask old_attacking = attacked_mask[piece.number()];
+	    if (moved.isPromote() && old_attacking.test(p.number()))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
+				       true, result);
+	      old_attacking.reset(p.number());
+	    }
+	    if (captured_number != -1 && old_attacking.test(captured_number))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.capturePtype(),
+				       true, result);
+	      old_attacking.reset(captured_number);
+	    }
+	    while (old_attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(old_attacking.takeOneBit());
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
+				       true, result);
+	    }
+	    PieceMask new_attacking = state.getEffect(piece.position())
+	      & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    attacked_mask[piece.number()] = new_attacking;
+	    while (new_attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(new_attacking.takeOneBit());
+	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
+				       false, result);
+	    }
+	  }
+	  // old with, new with, self without, self with
+	  PieceMask self_new_with = effected_mask[PlayerTraits<P>::opponent] &
+	    new_mask[PlayerTraits<P>::opponent] &
+	    (~effected_mask[P]) & new_mask[P] & state.getOnBoardMask(P);
+	  self_new_with.reset(p.number());
+	  while (self_new_with.any())
+	  {
+	    const Piece piece = state.getPieceOf(self_new_with.takeOneBit());
+	    PieceMask old_attacking = attacked_mask[piece.number()];
+	    if (moved.isPromote() && old_attacking.test(p.number()))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.oldPtype(),
+				       false, result);
+	      old_attacking.reset(p.number());
+	    }
+	    if (captured_number != -1 && old_attacking.test(captured_number))
+	    {
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), moved.capturePtype(),
+				       false, result);
+	      old_attacking.reset(captured_number);
+	    }
+	    while (old_attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(old_attacking.takeOneBit());
+	      evalOnePiece<P != BLACK>(P, piece.ptype(), attack.ptype(),
+				       false, result);
+	    }
+	    PieceMask new_attacking = state.getEffect(piece.position())
+	      & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    attacked_mask[piece.number()] = new_attacking;
+	    while (new_attacking.any())
+	    {
+	      const Piece attack = state.getPieceOf(new_attacking.takeOneBit());
+	      evalOnePiece<P == BLACK>(P, piece.ptype(), attack.ptype(),
+				       true, result);
+	    }
+	  }
+	  // old with, new with, support unchanged, attack changed
+	  PieceMask effected = effected_mask[P];
+	  effected ^= new_mask[P];
+	  effected = ~effected;
+	  PieceMask attack_changed = effected_mask[PlayerTraits<P>::opponent] &
+	    new_mask[PlayerTraits<P>::opponent] &
+	    effected & state.getOnBoardMask(P) &
+	    state.effectedChanged(PlayerTraits<P>::opponent);
+	  attack_changed.reset(p.number());
+	  while (attack_changed.any())
+	  {
+	    const Piece attacked = state.getPieceOf(attack_changed.takeOneBit());
+	    PieceMask attack_old_mask = attacked_mask[attacked.number()];
+	    PieceMask attack_new_mask = state.getEffect(attacked.position()) & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	    if (captured_number != -1 &&
+		attack_old_mask.test(captured_number))
+	    {
+	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
+				       moved.capturePtype(),
+				       new_mask[P].test(attacked.number()),
+				       result);
+	      attack_old_mask.reset(captured_number);
+	    }
+	    if (moved.isPromote() &&
+		attack_old_mask.test(p.number()))
+	    {
+	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
+				       moved.oldPtype(),
+			       new_mask[P].test(attacked.number()),
+				       result);
+	      attack_old_mask.reset(p.number());
+	    }
+	    if (moved.isPromote() &&
+		attack_new_mask.test(p.number()))
+	    {
+	      evalOnePiece<P == BLACK>(P, attacked.ptype(),
+				       moved.ptype(),
+				       new_mask[P].test(attacked.number()),
+				       result);
+	      attack_new_mask.reset(p.number());
+	    }
+	    PieceMask gone = attack_old_mask & (~attack_new_mask);
+	    while (gone.any())
+	    {
+	      const Piece attacking = state.getPieceOf(gone.takeOneBit());
+	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
+				       attacking.ptype(),
+				       effected_mask[P].test(attacked.number()),
+				       result);
+	    }
+	    PieceMask added = (~attack_old_mask) & attack_new_mask;
+	    while (added.any())
+	    {
+	      const Piece attacking = state.getPieceOf(added.takeOneBit());
+	      evalOnePiece<P == BLACK>(P, attacked.ptype(),
+				       attacking.ptype(),
+				       new_mask[P].test(attacked.number()),
+				       result);
+	    }
+
+	    attacked_mask[attacked.number()] = state.getEffect(attacked.position()) & state.getOnBoardMask(PlayerTraits<P>::opponent);
+	  }
+	}
+
+	static CArray<MultiInt, 1024> table;
+      };
+
+      class PtypeCount
+      {
+	friend class PtypeCountXY;
+	friend class PtypeCountXYAttack;
+      public:
+	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static void eval(const NumEffectState &state,
+			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+			 MultiInt &out);
+	static void evalWithUpdateBang(
+	  const NumEffectState &state,
+	  Move last_move,
+	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+	  MultiInt &last_value_and_out);
+      private:
+	static int indexCount(Ptype ptype, int count)
+	{
+	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    count - 1;
+	}
+	static int indexBoardCount(Ptype ptype, int count)
+	{
+	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 + 80 +
+	    count - 1;
+	}
+	static int indexCountX(Ptype ptype, int count, int x)
+	{
+	  return x - 1 + 5 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1);
+	}
+	static int indexCountY(Ptype ptype, int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1) + 800;
+	}
+	static int indexBoardCountX(Ptype ptype, int count, int x)
+	{
+	  return x - 1 + 5 *
+	  (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	   count - 1) + 400;
+	}
+	static int indexBoardCountY(Ptype ptype, int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	     count - 1) + 720 + 800;
+	}
+	template <int Sign>
+	static void adjust(int index, MultiInt &value)
+	{
+	  if(Sign>0)
+	    value += table[index];
+	  else
+	    value -= table[index];
+	}
+	template <int Sign>
+	static void adjust_xy(int index_x, int index_y, MultiInt &value)
+	{
+	  if(Sign>0)
+	    value += (xy_table[index_x] + xy_table[index_y]);
+	  else
+	    value -= (xy_table[index_x] + xy_table[index_y]);
+	}
+	template <int Sign>
+	static void adjust_xy_a(int index_x, int index_y, MultiInt &value)
+	{
+	  if(Sign>0)
+	    value += (xy_attack_table[index_x] + xy_attack_table[index_y]);
+	  else
+	    value -= (xy_attack_table[index_x] + xy_attack_table[index_y]);
+	}
+	static CArray<MultiInt, 160> table;
+	static CArray<MultiInt, 2240> xy_table;
+	static CArray<MultiInt, 2240> xy_attack_table;
+      };
+
+      class PtypeCountXY
+      {
+      public:
+	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class PtypeCountXYAttack
+      {
+      public:
+	enum { ONE_DIM = 2240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class LanceEffectPieceKingRelative
+      {
+      public:
+	enum { ONE_DIM = 9792, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static int index(Player p, Position pos, Position king,
+			 PtypeO ptypeO, bool attack)
+	{
+	  const int y_diff = (p == BLACK ? king.y() - pos.y() : pos.y() - king.y());
+	  const int x_diff = std::abs(king.x() - pos.x());
+	  if (p == WHITE)
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return y_diff + 8 + x_diff * 17 + (ptypeO - PTYPEO_MIN) * 17 * 9 +
+	    (attack ? 0 : 4896);
+	}
+	static CArray<MultiInt, 9792> table;
+      };
+    }
+  }
+}
+
+#endif // EVAL_EXPERIMENTAL_MINORPIECE_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

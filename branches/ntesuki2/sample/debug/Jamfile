@@ -1,0 +1,28 @@
+exe hash-dump
+    : hash-dump.cc
+    ;
+
+exe printMove
+    : printMove.cc
+    ;
+
+exe printNcores
+    : printNcores.cc
+    ;
+
+exe printPdp
+    : printPdp.cc
+    ;
+
+exe printPiece
+    : printPiece.cc
+    ;
+
+exe printPosition
+    : printPosition.cc
+    ;
+
+exe printPtypeO
+    : printPtypeO.cc
+    ;
+
