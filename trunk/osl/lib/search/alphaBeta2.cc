@@ -56,7 +56,7 @@ osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const NumEffectState& s, checkmate_t& c, 
 	       SimpleHashTable *t, CountRecorder& r)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(r, t), 
-    SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0)
+    SearchState2(s, c), AlphaBeta2Common<EvalT>(s), node_count(0), shared_root(new AlphaBeta2SharedRoot)
 {
 #ifdef OSL_SMP
   for (int i=0; i<4; ++i) {
@@ -80,7 +80,7 @@ osl::search::AlphaBeta2Tree<EvalT>::
 AlphaBeta2Tree(const AlphaBeta2Tree<EvalT>& src, AlphaBeta2Parallel<EvalT> *)
   : SearchBase<EvalT,SimpleHashTable,CountRecorder,RealizationProbability>(src), 
     SearchState2(src), SearchTimer(src), AlphaBeta2Common<EvalT>(src), 
-    node_count(0), shared(src.shared)
+    node_count(0), shared(src.shared), shared_root(src.shared_root)
 {
 }
 
@@ -1165,24 +1165,24 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
     lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
 #endif
   this->makePV(m);
-  const int last_root_value = this->last_root_value.size() ? this->last_root_value.back() : 0;
+  const int last_root_value = shared_root->last_root_value.size() ? shared_root->last_root_value.back() : 0;
   const int threshold = stableThreshold(P, last_root_value);
   bool new_stable = eval::betterThan(P, result, threshold);
-  this->last_root_value_update = result;
+  shared_root->last_root_value_update = result;
 
-  if (new_stable && m != this->last_root_move
+  if (new_stable && m != shared_root->last_root_move
       && (See::see(state(), m) < -eval::Ptype_Eval_Table.value(KNIGHT)*2
 	  || eval::betterThan(P, result, eval_t::captureValue(newPtypeO(alt(P),KING))))) {
     new_stable = false;
   }
-  if (new_stable && this->last_root_value.size() > 1) {
-    const int last_root_value2 = this->last_root_value[this->last_root_value.size()-2];
+  if (new_stable && shared_root->last_root_value.size() > 1) {
+    const int last_root_value2 = shared_root->last_root_value[shared_root->last_root_value.size()-2];
     const int threshold2 = stableThreshold(P, last_root_value2);
     if (eval::betterThan(P, threshold2, result)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
       new_stable = false;
   }
-  this->last_pv = pv[0];
+  this->shared_root->last_pv = pv[0];
   this->setStable(new_stable);
 #ifndef MINIMAL
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
@@ -1409,7 +1409,7 @@ computeBestMoveIteratively(int limit, const int step,
   double total_consumed = 0;
   int limit_iterative = initial_limit;
   Move last_best_move = Move::INVALID();
-  this->last_pv.clear();
+  this->shared_root->last_pv.clear();
 
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
@@ -1437,8 +1437,8 @@ computeBestMoveIteratively(int limit, const int step,
     }
 
     MoveLogProb search_move;
-    this->last_root_value.push_back(alphaBetaSearchRoot(search_move, 0));
-    this->last_root_move = search_move.getMove();
+    this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, 0));
+    this->shared_root->last_root_move = search_move.getMove();
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
@@ -1450,8 +1450,8 @@ computeBestMoveIteratively(int limit, const int step,
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
       try {
-	this->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
-	this->last_root_move = search_move.getMove();
+	this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
+	this->shared_root->last_root_move = search_move.getMove();
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1530,8 +1530,8 @@ computeBestMoveIteratively(int limit, const int step,
     while (true) {
       this->recorder.startSearch(limit);
       try {
-	this->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
-	this->last_root_move = search_move.getMove();
+	this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
+	this->shared_root->last_root_move = search_move.getMove();
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1591,13 +1591,14 @@ finish:
     std::cerr << "\n";
   }
 
-  if (additional_info && ! this->last_root_value.empty()) {
+  if (additional_info && ! this->shared_root->last_root_value.empty()) {
+    assert(last_best_move == this->shared_root->last_root_move);
     additional_info->move = last_best_move;
     additional_info->moves.clear();
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
-    additional_info->value = static_cast<int>(this->last_root_value_update * scale);
-    for (size_t i=1; i<this->last_pv.size(); ++i) {
-      additional_info->moves.push_back(this->last_pv[i]);
+    additional_info->value = static_cast<int>(this->shared_root->last_root_value_update * scale);
+    for (size_t i=1; i<this->shared_root->last_pv.size(); ++i) {
+      additional_info->moves.push_back(this->shared_root->last_pv[i]);
     }
   }
   return last_best_move;
@@ -1794,7 +1795,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (limit >= 1000)
     {
       // try asipration window if we have sufficient limit
-      const int root_alpha = this->rootAlpha(P, this->last_root_value.size() ? this->last_root_value.back() : 0);
+      const int root_alpha = this->rootAlpha(P, this->shared_root->last_root_value.size() ? this->shared_root->last_root_value.back() : 0);
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
