@@ -48,10 +48,11 @@ namespace osl
     private:
 #ifdef OSL_SMP
       static const int DIVSIZE=64;
-      // typedef osl::misc::LightMutex Mutex;
-      typedef boost::mutex Mutex;
+      typedef osl::misc::LightMutex Mutex;
+      // typedef boost::mutex Mutex;
       // TODO: boost::thread::shared_lock (available version >= 1.35) for multi read accessess
       mutable CArray<Mutex,DIVSIZE> mutex;
+      LightMutex root_mutex;
 #else
       static const int DIVSIZE=1;
 #endif

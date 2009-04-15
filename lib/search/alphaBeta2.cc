@@ -525,8 +525,9 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
   const int node_count_at_beginning = nodeCount();
+#ifndef OSL_USE_RACE_DETECTOR
   depth_node_count[this->curDepth()]++;
-
+#endif
   this->move_type[this->curDepth()] = common_t::INITIAL;
   const bool in_pv = this->in_pv[this->curDepth()] = ! w.null();
 
@@ -678,20 +679,29 @@ searchAllMoves(SimpleHashRecord *record, Window w)
 	  // || (curLimit() >= 400 && this->curDepth() < 2)
 	  || (first_move_node >= 30000));
     try {
-      if (prefer_split && shared->smp_idle > last_smp_idle) {
-	last_smp_idle = shared->smp_idle;
-	assert(! already_split);
-	already_split = true;
-	if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
-				 alpha_update, last_alpha_update)) {
-	  assert(best_move.validMove());
-	  assert(best_move.getMove().player() == P);
-	  if (this->move_type[this->curDepth()] >= common_t::ALL)
-	    setKillerMove(best_move.getMove());
-	  mpn_cut.add(tried_moves);    
-	  goto register_table;
+      if (prefer_split) {
+	int cur_smp_idle; 
+	{
+# ifdef OSL_USE_RACE_DETECTOR
+	  boost::mutex::scoped_lock lk(shared->lock_smp);
+#endif
+	  cur_smp_idle = shared->smp_idle;
 	}
-	goto all_moves_done;
+	if (cur_smp_idle > last_smp_idle) {
+	  last_smp_idle = cur_smp_idle;
+	  assert(! already_split);
+	  already_split = true;
+	  if (examineMovesOther<P>(w, best_move, best_value, tried_moves,
+				   alpha_update, last_alpha_update)) {
+	    assert(best_move.validMove());
+	    assert(best_move.getMove().player() == P);
+	    if (this->move_type[this->curDepth()] >= common_t::ALL)
+	      setKillerMove(best_move.getMove());
+	    mpn_cut.add(tried_moves);    
+	    goto register_table;
+	  }
+	  goto all_moves_done;
+	}
       }
     }
     catch(AlphaBeta2ParallelCommon::SplitFailed&) {
@@ -1338,11 +1348,20 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 
 #if (defined OSL_SMP) && (! defined OSL_SMP_NO_SPLIT_ROOT)
     if (shared && i > 8
-	&& moves.size() > i+1 && shared->smp_idle) {
-      try {
-	examineMovesRootPar<P>(moves, i, window, best_move, best_value);
-	break;
-      } catch (AlphaBeta2ParallelCommon::SplitFailed&) {
+	&& moves.size() > i+1) {
+      int smp_idle;
+      {
+#  ifdef OSL_USE_RACE_DETECTOR
+	boost::mutex::scoped_lock lk(shared->lock_smp);
+#  endif
+	smp_idle = shared->smp_idle;
+      }
+      if (smp_idle) {
+	try {
+	  examineMovesRootPar<P>(moves, i, window, best_move, best_value);
+	  break;
+	} catch (AlphaBeta2ParallelCommon::SplitFailed&) {
+	}
       }
     }
 #endif

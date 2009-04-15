@@ -76,6 +76,9 @@ namespace osl
       }
       void addNodeCount(size_t diff)
       {
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif
 	search_nodes += diff;
       }
       void setSumNodeCountOfChildren();

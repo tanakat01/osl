@@ -136,6 +136,9 @@ struct osl::checkmate::DualDfpn::Shared
   size_t simulation_count;
   CArray<stat::Average,max_oracle_list_size> proof_by_oracle;
   CArray<bool,2> blocking_verify;
+#ifdef OSL_SMP
+  LightMutex mutex;
+#endif
   Shared() : main_node_count(0), simulation_count(0)
   {
     table[BLACK].setAttack(BLACK);
@@ -162,6 +165,13 @@ struct osl::checkmate::DualDfpn::Shared
       table[1].showStats();
 #endif
     }
+  }
+  void addMainNodeCount(int add)
+  {
+#ifdef OSL_SMP
+    LightMutex::scoped_lock lk(mutex);
+#endif
+    main_node_count += add;
   }
 };
 
@@ -286,7 +296,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
     const ProofDisproof pdp = dfpn_small.hasCheckmateMove(state, key, path, node_limit, best_move, last_move);
     const size_t count = dfpn_small.nodeCount();
     local->local_node_count += count;
-    shared->main_node_count += count;
+    shared->addMainNodeCount(count);
     if (! pdp.isCheckmateSuccess())
       return false;
     // fall through if checkmate success (TODO: efficient proof tree migration)
@@ -296,7 +306,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   const ProofDisproof pdp = dfpn.hasCheckmateMove(state, key, path, node_limit, best_move, proof_pieces, last_move);
   const size_t count = dfpn.nodeCount();
   local->local_node_count += count;
-  shared->main_node_count += count;
+  shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())
     shared->pool[P].addProof(state, key, proof_pieces);
 
@@ -329,7 +339,7 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
   const ProofDisproof pdp = dfpn.hasEscapeMove(state, key, path, node_limit, last_move);
   const size_t count = dfpn.nodeCount();
   local->local_node_count += count;
-  shared->main_node_count += count;
+  shared->addMainNodeCount(count);
   return pdp.isCheckmateSuccess();
 }
 
@@ -393,6 +403,9 @@ DualDfpn::mainNodeCount() const
 size_t osl::checkmate::
 DualDfpn::totalNodeCount() const
 {
+#ifdef OSL_USE_RACE_DETECTOR
+  LightMutex::scoped_lock lk(shared->mutex);
+#endif
   return shared->main_node_count + shared->simulation_count;
 }
 

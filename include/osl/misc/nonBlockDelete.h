@@ -5,6 +5,7 @@
 
 #include <boost/shared_ptr.hpp>
 #include <boost/utility.hpp>
+
 namespace osl
 {
   namespace misc
@@ -26,10 +27,14 @@ namespace osl
       template <class T>
       static void reset(boost::shared_ptr<T>& ptr)
       {
+#ifndef DISABLE_NON_BLOCK_DELETE
 	boost::shared_ptr<void> holder;
 	holder = ptr;
+#endif
 	ptr.reset();
+#ifndef DISABLE_NON_BLOCK_DELETE
 	resetAny(holder);
+#endif
       }
       static void resetAny(boost::shared_ptr<void>&);
 

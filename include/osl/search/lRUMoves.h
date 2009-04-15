@@ -54,6 +54,9 @@ namespace osl
       }
       const Move operator[](size_t i) const
       {
+#ifdef OSL_USE_RACE_DETECTOR
+	Mutex::scoped_lock lk(mutex);
+#endif
 	return moves[i];
       }
       static size_t size() { return moves_t::size(); }

@@ -3,12 +3,17 @@
 #ifndef OSL_LIGHT_MUTEX_H
 #define OSL_LIGHT_MUTEX_H
 
+#include "osl/oslConfig.h"
 #include <boost/thread.hpp>
 #include <boost/utility.hpp>
+
 namespace osl
 {
   namespace misc
   {
+#ifdef OSL_USE_RACE_DETECTOR
+    typedef boost::mutex LightMutex;
+#else
     class LightMutex : boost::noncopyable {
       volatile int lock;
     public:
@@ -77,6 +82,7 @@ namespace osl
 	}
       }
     };
+#endif
   }
   using misc::LightMutex;
 }
