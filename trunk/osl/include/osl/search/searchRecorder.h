@@ -5,6 +5,7 @@
 
 #include "osl/player.h"
 #include "osl/move.h"
+#include "osl/misc/lightMutex.h"
 #include <boost/scoped_ptr.hpp>
 #include <iosfwd>
 namespace osl
@@ -28,21 +29,64 @@ namespace osl
       int node_count;
       int quiescence_count;
       int checkmate_count;
+#ifdef OSL_SMP
+      mutable LightMutex mutex;
+#endif
     public:
       CountRecorder();
       virtual ~CountRecorder();
 
       /** 探索の途中終了で使えるように必ず数える */
-      void addNodeCount(int count=1) { node_count += count; }
-      void addQuiescenceCount(int count=1) { quiescence_count += count; }
-      void addCheckmateCount(int count=1) { checkmate_count += count; }
-      void setCheckmateCount(int count=1) { checkmate_count = count; }
+      void addNodeCount(int count=1) { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	node_count += count; 
+      }
+      void addQuiescenceCount(int count=1) { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	quiescence_count += count; 
+      }
+      void addCheckmateCount(int count=1) { 
+#ifdef OSL_SMP
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	checkmate_count += count; 
+      }
+      void setCheckmateCount(int count=1) { 
+#ifdef OSL_SMP
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	checkmate_count = count; 
+      }
 
       void resetNodeCount();
-      int nodeCount() const { return node_count; }
-      int quiescenceCount() const { return quiescence_count; }
-      int checkmateCount() const { return checkmate_count; }
-      int allNodeCount() const { return node_count + quiescence_count + checkmate_count; }
+      int nodeCount() const { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	return node_count; 
+      }
+      int quiescenceCount() const { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	return quiescence_count; 
+      }
+      int checkmateCount() const { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	return checkmate_count; 
+      }
+      int allNodeCount() const { 
+#if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
+	LightMutex::scoped_lock lk(mutex);
+#endif
+	return node_count + quiescence_count + checkmate_count; 
+      }
       /** recordValue とセットで呼ぶ */
       void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
       /** recordValue とセットで呼ぶ */

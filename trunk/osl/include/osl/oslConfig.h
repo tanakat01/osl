@@ -5,6 +5,9 @@
 
 #include <string>
 
+// for helgrind or drd
+// #define OSL_USE_RACE_DETECTOR
+
 namespace osl
 {
   /** osl の実行環境に関する指定 */

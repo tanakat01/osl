@@ -31,8 +31,9 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 
   // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
   // usually 256 is too large.
+#ifdef USE_GPL_POOL_ALLOCATOR
   BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
-
+#endif
   Table(unsigned int c) 
     : capacity(c), num_cache_hit(0), num_record_after_full(0)
   {
@@ -66,8 +67,9 @@ private:
     typename table_t::iterator pos = tables[i].find(key);
     if (pos == tables[i].end())
       return 0;
-
+#ifndef OSL_USE_RACE_DETECTOR
     ++num_cache_hit;
+#endif
     return &pos->second;
   }
   static int keyToIndex(const HashKey& key)
@@ -95,8 +97,10 @@ public:
     if (current_size < capacity/DIVSIZE)
     {
       Record *record = &tables[i].operator[](key);
+#ifndef OSL_USE_RACE_DETECTOR
       if (current_size == tables[i].size())
 	++num_cache_hit;
+#endif
       return record;
     }
     // サイズを増やさないように探す

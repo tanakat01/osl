@@ -743,7 +743,7 @@ searchMain(QuiescenceRecord *record,
 	   int additional_depth, EvalUpdateState& need_eval_update)
 {
   const bool in_pv = (alpha != beta);
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   static stat::Ratio ratio("QSearch2: cut");
 #endif
   assert((! has_record) || record);
@@ -751,8 +751,9 @@ searchMain(QuiescenceRecord *record,
   assert(beta % 2);
   assert((last_move == state.lastMove()) 
 	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
+#ifndef OSL_USE_RACE_DETECTOR
   state.depth_node_count_quiesce[state.curDepth()]++;
-
+#endif
   const int node_count_before = node_count;
   const Position last_to = last_move.to();
   int cur_val = base_t::winByCheckmate(alt(P));
@@ -769,7 +770,7 @@ searchMain(QuiescenceRecord *record,
 	  alpha  = record->lowerBound() + EvalTraits<P>::delta;
 	  if (EvalTraits<P>::betterThan(record->lowerBound(), beta))
 	  {
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
 	    ratio.add(true);
 #endif
 	    return record->lowerBound();
@@ -809,14 +810,14 @@ searchMain(QuiescenceRecord *record,
 	beta = record->upperBound() - EvalTraits<P>::delta;
 	if (EvalTraits<P>::betterThan(alpha, record->upperBound()))
 	{
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
 	  ratio.add(true);
 #endif
 	  return record->upperBound();
 	}
       }
     }
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
     ratio.add(false);
 #endif
   }

@@ -622,7 +622,13 @@ DfpnTable::store(const HashKey& key, const DfpnRecord& value)
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
   List& l = table[i][key.getSignatureKey()];
-  total_size += l.store(value);
+  if (l.store(value)) {
+#ifdef OSL_USE_RACE_DETECTOR
+    LightMutex::scoped_lock lk(root_mutex);
+    // __sync_fetch_and_add() ?
+#endif
+    total_size += 1;
+  }
 }
 void osl::checkmate::
 DfpnTable::clear()
@@ -958,7 +964,7 @@ Dfpn::attack()
 {
   assert(! tree->inCheck(alt(P)));
   Node& node = tree->node[tree->depth];
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   node.visit_time = ++timer;
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
@@ -1293,7 +1299,7 @@ void osl::checkmate::
 Dfpn::defense()
 {
   Node& node = tree->node[tree->depth];
-#ifndef NDEBUG
+#if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   node.visit_time = ++timer;
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
