@@ -1,5 +1,6 @@
 #include "osl/progress/experimental/testProgress.h"
 #include "osl/eval/experimental/weights.h"
+#include "osl/eval/experimental/midgame.h"
 #include "osl/pieceStand.h"
 #include "osl/oslConfig.h"
 #include <iostream>
@@ -140,6 +141,10 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     is >> val;
     max_progress = val;
     ++read_count;
+#ifdef EVAL_QUAD
+    while (((max_progress/4) % 3) && max_progress > 0)
+      --max_progress;
+#endif
   }
 
   initialized_flag = is;
