@@ -1741,9 +1741,12 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
     node.setLoopDetection();
     return;
   }
-  if (! UseTable && tree->depth >= 4 && tree->node[tree->depth-4].hash_key == node.hash_key) {
-    record = DfpnRecord();
-    return;
+  if (! UseTable && tree->depth >= 4) {
+    if (tree->node[tree->depth-4].hash_key == node.hash_key
+	|| (tree->depth >= 6 && tree->node[tree->depth-6].hash_key == node.hash_key)) {
+      record = DfpnRecord();
+      return;
+    }
   }
   const size_t node_count_org = node_count++;
   assert(node.white_stand == PieceStand(WHITE, tree->state));
