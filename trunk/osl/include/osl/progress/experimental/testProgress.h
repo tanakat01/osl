@@ -16,17 +16,13 @@ namespace osl
       {
       private:
 	static bool initialized_flag;
-	static CArray<int, 25> effect_weight;
-	static CArray<int, 225> effect_x_weight, effect_y_weight;
 	static CArray<int, Piece::SIZE> stand_weight;
 	static CArray<int, 1125> attack5x5_weight;
 	static CArray<int, 5625> attack5x5_x_weight;
 	static CArray<int, 10125> attack5x5_y_weight;
 	static CArray<int, 75> effectstate_weight;
-	static CArray<int, 25> effect_defense_weight;
-	static CArray<int, 225> effect_per_effect;
-	static CArray<int, 225> effect_per_effect_defense;
-	static CArray<int, 2025> effect_per_effect_y;
+	static CArray<int, 81*15*10> attack_relative;
+	static CArray<int, 81*15*10> defense_relative;
 	static int max_progress;
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;

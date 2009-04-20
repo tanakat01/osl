@@ -6,12 +6,10 @@
 #include <iostream>
 #include <fstream>
 
-osl::misc::CArray<int, 25>
-osl::progress::experimental::TestProgress::effect_weight;
-osl::misc::CArray<int, 225>
-osl::progress::experimental::TestProgress::effect_x_weight;
-osl::misc::CArray<int, 225>
-osl::progress::experimental::TestProgress::effect_y_weight;
+osl::misc::CArray<int, 81*15*10>
+osl::progress::experimental::TestProgress::attack_relative;
+osl::misc::CArray<int, 81*15*10>
+osl::progress::experimental::TestProgress::defense_relative;
 osl::misc::CArray<int, osl::Piece::SIZE>
 osl::progress::experimental::TestProgress::stand_weight;
 osl::misc::CArray<int, 1125>
@@ -22,14 +20,6 @@ osl::misc::CArray<int, 10125>
 osl::progress::experimental::TestProgress::attack5x5_y_weight;
 osl::misc::CArray<int, 75>
 osl::progress::experimental::TestProgress::effectstate_weight;
-osl::misc::CArray<int, 25>
-osl::progress::experimental::TestProgress::effect_defense_weight;
-osl::misc::CArray<int, 225>
-osl::progress::experimental::TestProgress::effect_per_effect;
-osl::misc::CArray<int, 225>
-osl::progress::experimental::TestProgress::effect_per_effect_defense;
-osl::misc::CArray<int, 2025>
-osl::progress::experimental::TestProgress::effect_per_effect_y;
 int osl::progress::experimental::TestProgress::max_progress;
 bool osl::progress::experimental::TestProgress::initialized_flag;
 
@@ -38,6 +28,12 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
   if (initialized_flag)
     return true;
 
+  static CArray<int, 25> effect_weight;
+  static CArray<int, 225> effect_x_weight, effect_y_weight;
+  static CArray<int, 25> effect_defense_weight;
+  static CArray<int, 225> effect_per_effect;
+  static CArray<int, 225> effect_per_effect_defense;
+  static CArray<int, 2025> effect_per_effect_y;
   std::ifstream is(filename);
   int read_count = 0;
 
@@ -146,6 +142,39 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
       --max_progress;
 #endif
   }
+  for(int king_x=1;king_x<=9;king_x++){
+    for(int king_y=1;king_y<=9;king_y++){
+      Position king(king_x,king_y);
+      int king_index=(king_x-1)*9+king_y-1;
+      const Position center = Centering5x3::adjustCenter(king);
+      const int min_x = center.x() - 2;
+      const int min_y = center.y() - 1;
+      int i=0;
+      for (int dx=0; dx<5; ++dx)
+      {
+	for (int dy=0; dy<3; ++dy,++i)
+	{
+	  const Position target(min_x+dx,min_y+dy);
+	  int index0=king_index*15+i;
+	  int index_a=index0*10;
+	  int index_d=index0*10;
+	  attack_relative[index_a]=
+	    effect_weight[index<BLACK>(king, target)] +
+	    effect_x_weight[indexX<BLACK>(king, target)] +
+	    effect_y_weight[indexY<BLACK>(king, target)];
+	  defense_relative[index_d]=
+	    effect_defense_weight[index<BLACK>(king, target)];
+	  for(int count=0;count<=8;count++){
+	    attack_relative[index_a+count+1]=
+	      effect_per_effect[indexPerEffect<BLACK>(king, target, count)] +
+	      effect_per_effect_y[indexPerEffectY<BLACK>(king, target, count)];
+	    defense_relative[index_d+count+1]=
+	      effect_per_effect_defense[indexPerEffect<BLACK>(king, target, count)];
+	  }
+	}
+      }
+    }
+  }
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -172,6 +201,12 @@ void osl::progress::experimental::TestProgress::progressOne(
   const int min_y = center.y() - 1;
 
   attack = defense = 0;
+  Position kingRel=king;
+  if(P==WHITE){
+    kingRel=kingRel.rotate180();
+  }
+  int index0=((kingRel.x()-1)*9+kingRel.y()-1)*15;
+  int index_a=index0*10 + (P==WHITE ? 10*14 : 0);
   for (int dx=0; dx<5; ++dx)
   {
     for (int dy=0; dy<3; ++dy)
@@ -181,15 +216,17 @@ void osl::progress::experimental::TestProgress::progressOne(
 	state.countEffect(PlayerTraits<P>::opponent, target);
       const int defense_count =
 	state.countEffect(P, target);
-      attack += attack_count *
-	(effect_weight[index<P>(king, target)] +
-	 effect_x_weight[indexX<P>(king, target)] +
-	 effect_y_weight[indexY<P>(king, target)]) +
-	effect_per_effect[indexPerEffect<P>(king, target, attack_count)] +
-	effect_per_effect_y[indexPerEffectY<P>(king, target, attack_count)] ;
+      attack += attack_count *attack_relative[index_a]+
+	attack_relative[index_a+std::min(attack_count,8)+1];
       defense +=
-	defense_count * effect_defense_weight[index<P>(king, target)] +
-	effect_per_effect_defense[indexPerEffect<P>(king, target, defense_count)];
+	defense_count * defense_relative[index_a]+
+	defense_relative[index_a+std::min(defense_count,8)+1];
+      if(P==BLACK){
+	index_a+=10;
+      }
+      else{
+	index_a-=10;
+      }
     }
   }
 }
