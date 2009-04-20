@@ -282,6 +282,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<LanceEffectPieceKingRelative>(is);
   read_count += setUpOne<KingMobility>(is);
   read_count += setUpOne<KingMobilitySum>(is);
+  read_count += setUpOne<PtypeYPawnY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -527,6 +528,7 @@ TestEval::TestEval(const NumEffectState &state)
   rook_promote_defense = RookPromoteDefense::eval(state);
   PtypeCount::eval(state, ptype_count, ptype_board_count, ptype_count_value);
   lance_effect_piece = LanceEffectPieceKingRelative::eval(state);
+  ptype_y_pawn_y = PtypeYPawnY::eval(state, pawns);
   invalidateCache();
 }
 
@@ -847,6 +849,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   PtypeCount::evalWithUpdateBang(new_state,
 				 last_move, ptype_count, ptype_board_count,
 				 ptype_count_value);
+  PtypeYPawnY::evalWithUpdateBang(new_state, last_move,pawns, ptype_y_pawn_y);
   invalidateCache();
 }
 

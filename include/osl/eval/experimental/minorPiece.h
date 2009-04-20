@@ -1230,6 +1230,30 @@ namespace osl
 	}
 	static CArray<MultiInt, 9792> table;
       };
+
+      class PtypeYPawnY
+      {
+      public:
+	enum { ONE_DIM = 1440, DIM = ONE_DIM * EvalStages };
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray2d<int, 2, 9> &pawns);
+	static void evalWithUpdateBang(const NumEffectState &state,
+				       Move moved,
+				       const CArray2d<int, 2, 9> &pawns,
+				       MultiInt& last_value);
+	static void setUp(const Weights &weights);
+      private:
+	static int index(Player player, Ptype ptype, int y, int pawn_y)
+	{
+	  if (player == WHITE)
+	  {
+	    y = 10 - y;
+	    pawn_y = (10 - pawn_y) % 10;
+	  }
+	  return pawn_y + 10 * (y - 1 + 9 * ptype);
+	}
+	static CArray<MultiInt, 1440> table;
+      };
     }
   }
 }

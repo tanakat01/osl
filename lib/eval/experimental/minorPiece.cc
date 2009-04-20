@@ -2598,6 +2598,173 @@ LanceEffectPieceKingRelative::eval(const NumEffectState &state)
   return result;
 }
 
+osl::misc::CArray<MultiInt, 1440>
+osl::eval::experimental::PtypeYPawnY::table;
+
+void osl::eval::experimental::PtypeYPawnY::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s = 0; s < NStages; ++s)
+    {
+      table[i][s] = weights.value(i + ONE_DIM*s);
+    }
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+PtypeYPawnY::eval(const NumEffectState &state,
+		  const CArray2d<int, 2, 9> &pawns)
+{
+  MultiInt result;
+  for (int i = 0; i < Piece::SIZE; ++i)
+  {
+    const Piece piece = state.getPieceOf(i);
+    // only skip pawn, not ppawns
+    if (piece.ptype() == PAWN)
+      continue;
+    if (!piece.isOnBoard())
+      continue;
+
+    const int idx = index(piece.owner(), piece.ptype(), piece.position().y(),
+			  pawns[piece.owner()][piece.position().x() - 1]);
+    if (piece.owner() == BLACK)
+    {
+      result += table[idx];
+    }
+    else
+    {
+      result -= table[idx];
+    }
+  }
+
+  return result;
+}
+
+void osl::eval::experimental::
+PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
+				Move moved,
+				const CArray2d<int, 2, 9> &pawns,
+				MultiInt& last_value)
+{
+  Ptype captured = moved.capturePtype();
+
+  if (moved.oldPtype() == PAWN)
+  {
+    const int x = moved.to().x();
+    const int old_pawn_y = (moved.isDrop() ? 0 : moved.from().y());
+    const int new_pawn_y = pawns[moved.player()][moved.to().x() - 1];
+    for (int y = 1; y <= 9; ++y)
+    {
+      const Piece p = state.getPieceAt(Position(x, y));
+      if (y == moved.to().y())
+      {
+	if (p.ptype() == PPAWN)
+	{
+	  const int idx_new = index(moved.player(), p.ptype(), y, new_pawn_y);
+	  if (moved.player() == BLACK)
+	  {
+	    last_value += table[idx_new];
+	  }
+	  else
+	  {
+	    last_value -= table[idx_new];
+	  }   
+	}
+      }
+      else if (!p.isEmpty() && p.owner() == moved.player())
+      {
+	const int idx_old = index(moved.player(), p.ptype(), y, old_pawn_y);
+	const int idx_new = index(moved.player(), p.ptype(), y, new_pawn_y);
+	if (moved.player() == BLACK)
+	{
+	  last_value -= table[idx_old];
+	  last_value += table[idx_new];
+	}
+	else
+	{
+	  last_value += table[idx_old];
+	  last_value -= table[idx_new];
+	}   
+      }
+    }
+  }
+  else
+  {
+    if (!moved.isDrop())
+    {
+      const int pawn_y = pawns[moved.player()][moved.from().x() - 1];
+      const int idx = index(moved.player(), moved.oldPtype(), moved.from().y(),
+			    pawn_y);
+      if (moved.player() == BLACK)
+      {
+	last_value -= table[idx];
+      }
+      else
+      {
+	last_value += table[idx];
+      }
+    }
+    {
+      const int pawn_y = pawns[moved.player()][moved.to().x() - 1];
+      const int idx = index(moved.player(), moved.ptype(), moved.to().y(),
+			    pawn_y);
+      if (moved.player() == BLACK)
+      {
+	last_value += table[idx];
+      }
+      else
+      {
+	last_value -= table[idx];
+      }
+    }
+  }
+
+  if (captured != PTYPE_EMPTY)
+  {
+    if (captured == PAWN)
+    {
+      const int old_pawn_y = moved.to().y();
+      const int new_pawn_y = 0;
+      const int x = moved.to().x();
+      for (int y = 1; y <= 9; ++y)
+      {
+	const Piece p = state.getPieceAt(Position(x, y));
+	if (!p.isEmpty() && p.owner() == alt(moved.player()))
+	{
+	  const int idx_old = index(alt(moved.player()), p.ptype(), y,
+				    old_pawn_y);
+	  const int idx_new = index(alt(moved.player()), p.ptype(), y,
+				    new_pawn_y);
+	  if (moved.player() == BLACK)
+	  {
+	    last_value += table[idx_old];
+	    last_value -= table[idx_new];
+	  }
+	  else
+	  {
+	    last_value -= table[idx_old];
+	    last_value += table[idx_new];
+	  }   
+	}
+      }
+    }
+    else
+    {
+      const int pawn_y = pawns[alt(moved.player())][moved.to().x() - 1];
+      const int idx = index(alt(moved.player()), captured, moved.to().y(),
+			    pawn_y);
+      if (moved.player() == BLACK)
+      {
+	last_value += table[idx];
+      }
+      else
+      {
+	last_value -= table[idx];
+      }
+    }
+  }
+}
 
 namespace osl
 {

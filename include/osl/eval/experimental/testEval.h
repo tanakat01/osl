@@ -91,7 +91,8 @@ namespace osl
 	  rook_effect, bishop_effect, bishop_head, nosupport, ptype_yy, king3pieces;
 	MultiInt rook_promote_defense;
 	MultiInt piece_stand_combination, piece_stand_y, knight_check,
-	  knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece;
+	  knight_head, pawn_ptypeo, ptype_count_value, lance_effect_piece,
+	  ptype_y_pawn_y;
 	MultiIntPair piece_stand_turn, non_pawn_attacked,
 	  non_pawn_attacked_ptype;
 	CArray<bool, 2> can_check; // king is defense
@@ -151,6 +152,7 @@ namespace osl
 		  rook_promote_defense[0] +
 		  ptype_count_value[0] +
 		  lance_effect_piece[0] +
+		  ptype_y_pawn_y[0] +
 		  recalculated_stage_value[0]);
 	}
 	int midgameValue() const 
@@ -184,6 +186,7 @@ namespace osl
 		  rook_promote_defense[1] +
 		  ptype_count_value[1] +
 		  lance_effect_piece[1] +
+		  ptype_y_pawn_y[1] +
 		  recalculated_stage_value[1]);
 	}
 	int midgame2Value() const 
@@ -217,6 +220,7 @@ namespace osl
 		  rook_promote_defense[2] +
 		  ptype_count_value[2] +
 		  lance_effect_piece[2] +
+		  ptype_y_pawn_y[2] +
 		  recalculated_stage_value[2]);
 	}
 	int endgameValue() const 
@@ -250,6 +254,7 @@ namespace osl
 		  rook_promote_defense[EndgameIndex] +
 		  ptype_count_value[EndgameIndex] +
 		  lance_effect_piece[EndgameIndex] +
+		  ptype_y_pawn_y[EndgameIndex] +
 		  recalculated_stage_value[EndgameIndex]);
 	}
 	void invalidateCache() { cache=INVALID; }
