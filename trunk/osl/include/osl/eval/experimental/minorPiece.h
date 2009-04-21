@@ -841,8 +841,6 @@ namespace osl
 	      result);
 	  }
 	}
-	static CArray<int, 64> opening_table;
-	static CArray<int, 64> ending_table;
 	static CArray<MultiInt, 64> table;
 	static CArray<MultiInt, 19584> king_table;
       };
