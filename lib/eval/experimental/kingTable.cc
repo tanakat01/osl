@@ -1303,11 +1303,21 @@ osl::misc::CArray<MultiInt, 3240> osl::eval::experimental::KingMobility::table;
 
 void osl::eval::experimental::KingMobility::setUp(const Weights &weights)
 {
+  static CArray<MultiInt, 3240> old_table;
   for (int i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      table[i][s] = weights.value(i + ONE_DIM*s);
+      old_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int king_x=0;king_x<5;king_x++)
+    for(int king_y=0;king_y<9;king_y++)
+      for(int dir=0;dir<8;dir++)
+	for(int mobility=0;mobility<9;mobility++){
+	  int oldIndex=king_x + 5 * (king_y + 9 * (dir + 8 * mobility));
+	  int newIndex=mobility+9*(dir+8*(king_y+9*king_x));
+	  for (int s=0; s<NStages; ++s)
+	    table[newIndex][s]=old_table[oldIndex][s];
+	}
 }
 
 template <osl::Player P>
@@ -1316,27 +1326,33 @@ KingMobility::evalOne(const NumEffectState &state)
 {
   MultiInt result;
   const Position king = state.getKingPosition<P>();
+  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
+  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
+  int indexBase=9*8*(king_y+9*king_x);
   if (P == BLACK)
   {
-    result += table[index<BLACK, UL>(king, state.kingMobilityAbs(P, UL), 0)];
-    result += table[index<BLACK, U>(king, state.kingMobilityAbs(P, U), 1)];
-    result += table[index<BLACK, UR>(king, state.kingMobilityAbs(P, UR), 2)];
-    result += table[index<BLACK, L>(king, state.kingMobilityAbs(P, L), 3)];
-    result += table[index<BLACK, R>(king, state.kingMobilityAbs(P, R), 4)];
-    result += table[index<BLACK, DL>(king, state.kingMobilityAbs(P, DL), 5)];
-    result += table[index<BLACK, D>(king, state.kingMobilityAbs(P, D), 6)];
-    result += table[index<BLACK, DR>(king, state.kingMobilityAbs(P, DR), 7)];
+    result = 
+      table[indexBase+0*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+      table[indexBase+1*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+      table[indexBase+2*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+      table[indexBase+3*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+      table[indexBase+4*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+      table[indexBase+5*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+      table[indexBase+6*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+      table[indexBase+7*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))];
   }
   else
   {
-    result -= table[index<WHITE, UL>(king, state.kingMobilityAbs(P, UL), 7)];
-    result -= table[index<WHITE, U>(king, state.kingMobilityAbs(P, U), 6)];
-    result -= table[index<WHITE, UR>(king, state.kingMobilityAbs(P, UR), 5)];
-    result -= table[index<WHITE, L>(king, state.kingMobilityAbs(P, L), 4)];
-    result -= table[index<WHITE, R>(king, state.kingMobilityAbs(P, R), 3)];
-    result -= table[index<WHITE, DL>(king, state.kingMobilityAbs(P, DL), 2)];
-    result -= table[index<WHITE, D>(king, state.kingMobilityAbs(P, D), 1)];
-    result -= table[index<WHITE, DR>(king, state.kingMobilityAbs(P, DR), 0)];
+    result = -(
+      table[indexBase+7*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+      table[indexBase+6*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+      table[indexBase+5*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+      table[indexBase+4*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+      table[indexBase+3*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+      table[indexBase+2*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+      table[indexBase+1*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+      table[indexBase+0*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))]
+      );
   }
   return result;
 }  
@@ -1349,15 +1365,24 @@ KingMobility::eval(const NumEffectState &state)
 }  
 
 
-osl::misc::CArray<MultiInt, 2925> osl::eval::experimental::KingMobilitySum::table;
+osl::misc::CArray<MultiInt, 45*33> osl::eval::experimental::KingMobilitySum::table;
 
 void osl::eval::experimental::KingMobilitySum::setUp(const Weights &weights)
 {
+  CArray<MultiInt, 2925> old_table;
   for (int i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      table[i][s] = weights.value(i + ONE_DIM*s);
+      old_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int king_x=0;king_x<5;king_x++)
+    for(int king_y=0;king_y<9;king_y++)
+      for(int mobility=0;mobility<=32;mobility++){
+	int oldIndex=king_x+5*(king_y+9*(mobility+8));
+	int newIndex=mobility+33*(king_y+9*king_x);
+	for (int s=0; s<NStages; ++s)
+	  table[newIndex]=old_table[oldIndex];
+      }
 }
 
 template <osl::Player P>
@@ -1366,15 +1391,14 @@ KingMobilitySum::evalOne(const NumEffectState &state)
 {
   MultiInt result;
   const Position king = state.getKingPosition<P>();
-  int sum = 0;
-  for (int i = UL; i <= DR; ++i)
-  {
-    const Direction dir = static_cast<Direction>(i);
-    const Position end = state.kingMobilityAbs(P, dir);
-    sum += ((dir == L || dir == R) ? std::abs(king.x() - end.x()) :
-	    std::abs(king.y() - end.y()));
-  }
-  result += table[index<P>(king, sum)];
+  int sum=state.kingMobilityAbs(P, UL).y()+state.kingMobilityAbs(P, U).y()+
+    state.kingMobilityAbs(P, UR).y()+state.kingMobilityAbs(P, R).x()-
+    state.kingMobilityAbs(P, DL).y()-state.kingMobilityAbs(P, D).y()-
+    state.kingMobilityAbs(P, DR).y()-state.kingMobilityAbs(P, L).x();
+  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
+  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
+  int mobility=sum-8;
+  result = table[mobility+33*(king_y+9*king_x)];
   if (P == BLACK)
   {
     return result;
