@@ -883,16 +883,20 @@ void osl::eval::experimental::
 King25EffectEachKXY::setUp(const Weights &weights)
 {
   for(int rel_y_2=0;rel_y_2<5;rel_y_2++)
-    for(int x_diff_2=0;x_diff_2<5;x_diff_2++)
+    for(int x_diff_2=0;x_diff_2<5;x_diff_2++){
+      int rel_x=std::abs(x_diff_2-2);
       for(int es=0;es<8;es++)
 	for(int po=0;po<3;po++)
 	  for(int king_x_1=0;king_x_1<5;king_x_1++)
 	    for (int king_y_1=0;king_y_1<9;king_y_1++) {
 	      int oldIndex=((rel_y_2+x_diff_2*5+es*5*5+po*5*5*8)*9+king_y_1)*5 + king_x_1;
+	      int newIndexX=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*king_x_1)));
+	      int newIndexY=po+3*(es+8*(rel_y_2+5*(rel_x+3*king_y_1)));
 	      int newIndex=po+3*(es+8*(rel_y_2+5*(x_diff_2+5*(king_x_1+5*king_y_1))));
 	      for (int s=0; s<NStages; ++s)
-		King25EffectEachBoth::xy_table[newIndex][s] = weights.value(oldIndex + ONE_DIM*s);
+		King25EffectEachBoth::xy_table[newIndex][s] = weights.value(oldIndex + ONE_DIM*s)+King25EffectEachBoth::x_table[newIndexX][s]+King25EffectEachBoth::y_table[newIndexY][s];
 	  }
+    }
 }
 
 template <osl::Player Defense>
@@ -931,8 +935,6 @@ void osl::eval::experimental::King25EffectEachBoth::index(
   assert(piece_owner >= 0 && piece_owner < 3);
   int effect_state_index = effectStateIndex3<Defense>(state, target);
 
-  index_y=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*(rel_x+3*(king_y-1))));
-  index_x=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*((x_diff+2)+5*(king_x-1))));
   index_xy=piece_owner+effect_state_index+3*(8*((rel_y+2)+5*((x_diff+2)+5*(king_x-1+5*(king_y-1)))));
 }
 
@@ -964,8 +966,7 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 	    int index_x, index_y, index_xy;
 	    index<Defense>(state, target, index_x, index_y, index_xy,
 			   rel_x, rel_y,king_x,king_y,x_diff);
-	    out += x_table[index_x] + y_table[index_y] +
-	      xy_table[index_xy];
+	    out += xy_table[index_xy];
 	  }
       }
   }
@@ -984,8 +985,7 @@ void osl::eval::experimental::King25EffectEachBoth::evalOne(
 	    int index_x, index_y, index_xy;
 	    index<Defense>(state, target, index_x, index_y, index_xy,
 			   rel_x, rel_y,king_x,king_y,x_diff);
-	    out += x_table[index_x] + y_table[index_y] +
-	      xy_table[index_xy];
+	    out +=  xy_table[index_xy];
 	  }
       }
   }
