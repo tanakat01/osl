@@ -22,6 +22,11 @@ exe csa-to-kisen
       $(BOOST_ROOT)/libs/program_options/build//boost_program_options
     ;
 
+exe count-win-loss
+    : count-win-loss.cc
+      $(BOOST_ROOT)/libs/program_options/build//boost_program_options
+    ;
+
 exe kisen-to-csa
     : kisen-to-csa.cc
     ;
