@@ -4,6 +4,7 @@
 #define GAME_PLAYING_WEIGHTTRACER_H
 
 #include "osl/game_playing/openingBookTracer.h"
+#include "osl/record/opening/openingBook.h"
 #include "osl/stl/stack.h"
 
 namespace osl
@@ -30,6 +31,7 @@ namespace osl
       Player turn;
       bool verbose;
       osl::stack<int> state_stack;
+      const osl::Move selectMoveAtRandom(const std::vector<osl::record::opening::WMove>& moves) const;
     public:
       explicit WeightTracer(WeightedBook&, bool verbose=false);
       WeightTracer(const WeightTracer&);
@@ -45,15 +47,17 @@ namespace osl
 
     class DeterminateWeightTracer : public WeightTracer
     {
+      /**< select a move from topn moves */
+      const int topn;
     public:
-      explicit DeterminateWeightTracer(WeightedBook& book, bool verbose=false)
-        : WeightTracer(book, verbose) {} 
+      explicit DeterminateWeightTracer(WeightedBook& book, bool verbose=false, const int topn=1)
+        : WeightTracer(book, verbose), topn(topn) {} 
       DeterminateWeightTracer(const DeterminateWeightTracer& copy)
-        : WeightTracer(copy) {}
+        : WeightTracer(copy), topn(copy.getTopn()) {}
       OpeningBookTracer* clone() const;
 
       const Move selectMove() const;
-      
+      int getTopn() const {return topn;}
     };
 
   } // namespace game_playing
