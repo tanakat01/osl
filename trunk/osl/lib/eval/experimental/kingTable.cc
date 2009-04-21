@@ -151,7 +151,7 @@ KingPieceRelativeNoSupport::eval(const NumEffectState &state)
       state.getKingPosition(WHITE),
     }};
   PieceMask black = (~state.effectedMask(BLACK)) & state.getOnBoardMask(BLACK);
-  black.reset(state.getKingPiece<BLACK>().number());
+  black.reset(KingTraits<BLACK>::index);
   while (black.any())
   {
     const Piece piece = state.getPieceOf(black.takeOneBit());
@@ -162,7 +162,7 @@ KingPieceRelativeNoSupport::eval(const NumEffectState &state)
     adjust<1>(index_attack, index_defense, result);
   }
   PieceMask white = (~state.effectedMask(WHITE)) & state.getOnBoardMask(WHITE);
-  white.reset(state.getKingPiece<WHITE>().number());
+  white.reset(KingTraits<WHITE>::index);
   while (white.any())
   {
     const Piece piece = state.getPieceOf(white.takeOneBit());
@@ -247,7 +247,7 @@ KingPieceRelativeNoSupport::evalWithUpdate(
       adjust<-1>(index_attack, index_defense, result);
   }
   PieceMask onboard_black = state.getOnBoardMask(BLACK);
-  onboard_black.reset(state.getKingPiece<BLACK>().number());  
+  onboard_black.reset(KingTraits<BLACK>::index);
   // old 0, new, 1
   PieceMask black_old = (~effected_mask[0]) & new_mask[0] & onboard_black;
   black_old.reset(p.number());
@@ -275,7 +275,7 @@ KingPieceRelativeNoSupport::evalWithUpdate(
 
   // old 0, new, 1
   PieceMask onboard_white = state.getOnBoardMask(WHITE);
-  onboard_white.reset(state.getKingPiece<WHITE>().number());  
+  onboard_white.reset(KingTraits<WHITE>::index);
   PieceMask white_old = (~effected_mask[1]) & new_mask[1] & onboard_white;
   white_old.reset(p.number());
   while (white_old.any())
@@ -591,7 +591,7 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state, const CArray<i
   const int max_y = std::min(9, king.y() + 2);
 
   PieceMask pieces=state.getOnBoardMask(defense);
-  pieces.reset(king_piece.number());
+  pieces.reset(KingTraits<defense>::index);
 
   for (int x = min_x; x <= max_x; ++x)
   {
@@ -626,7 +626,7 @@ King25EmptyPositionNoEffect::evalOne(const NumEffectState &state,
   const int max_y = std::min(9, king.y() + 2);
 
   PieceMask pieces=state.getOnBoardMask(defense);
-  pieces.reset(king_piece.number());
+  pieces.reset(KingTraits<defense>::index);
 
   for (int x = min_x; x <= max_x; ++x)
   {

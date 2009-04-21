@@ -1387,7 +1387,7 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
   CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
 				state.getKingPosition<WHITE>()}};
   PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
-  black_attacked.reset(state.getKingPiece<BLACK>().number());
+  black_attacked.reset(KingTraits<BLACK>::index);
   mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
   black_attacked.clearBit<PAWN>();
   black_attacked.orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
@@ -1431,7 +1431,7 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
   }
 
   PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
-  white_attacked.reset(state.getKingPiece<WHITE>().number());
+  white_attacked.reset(KingTraits<WHITE>::index);
   mask_t white_ppawn = state.promotedPieces().getMask<PAWN>() & white_attacked.selectBit<PAWN>();
   white_attacked.clearBit<PAWN>();
   white_attacked.orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
@@ -1711,7 +1711,7 @@ NonPawnAttackedPtype::eval(const NumEffectState &state,
 {
   result = MultiIntPair();
   PieceMask black_attacked = state.effectedMask(WHITE) & state.getOnBoardMask(BLACK);
-  black_attacked.reset(state.getKingPiece<BLACK>().number());
+  black_attacked.reset(KingTraits<BLACK>::index);
   mask_t black_ppawn = state.promotedPieces().getMask<PAWN>() & black_attacked.selectBit<PAWN>();
   black_attacked.clearBit<PAWN>();
   black_attacked.orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
@@ -1734,7 +1734,7 @@ NonPawnAttackedPtype::eval(const NumEffectState &state,
     }
   }
   PieceMask white_attacked = state.effectedMask(BLACK) & state.getOnBoardMask(WHITE);
-  white_attacked.reset(state.getKingPiece<WHITE>().number());
+  white_attacked.reset(KingTraits<WHITE>::index);
   mask_t white_ppawn = state.promotedPieces().getMask<PAWN>() & white_attacked.selectBit<PAWN>();
   white_attacked.clearBit<PAWN>();
   white_attacked.orMask(PtypeFuns<PAWN>::indexNum, white_ppawn);
