@@ -298,9 +298,9 @@ namespace osl
 			   MultiInt &result)
 	{
 	  if(Sign>0)
-	    result += table[index] + y_table[index_y];
+	    result += y_table[index_y];
 	  else
-	    result -= table[index] + y_table[index_y];
+	    result -= y_table[index_y];
 	}
 	template <Player P>
 	static int index(const Position king, bool is_l,

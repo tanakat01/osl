@@ -676,7 +676,7 @@ int osl::eval::experimental::KingXBlockedBase::index(
     int x_diff = diff;
     if (king_x >= 6)
       x_diff = -x_diff;
-    return target_x - 1 + (x_diff == 1 ? 0 : 5);
+    return target_x - 1 + ((x_diff == 1) ? 0 : 5);
   }
   else
   {
@@ -684,7 +684,7 @@ int osl::eval::experimental::KingXBlockedBase::index(
     int x_diff = diff;
     if (king_x >= 5)
       x_diff = -x_diff;
-    return target_x - 1 + (x_diff == 1 ? 0 : 5);
+    return target_x - 1 + ((x_diff == 1) ? 0 : 5);
   }
 }
 
@@ -875,7 +875,7 @@ int osl::eval::experimental::KingXBlockedYBase::index(
     int x_diff = diff;
     if (king_x >= 6)
       x_diff = -x_diff;
-    return (target_x - 1 + (x_diff == 1 ? 0 : 5)) * 9 + king_y - 1;
+    return (target_x - 1 + ((x_diff == 1) ? 0 : 5)) * 9 + king_y - 1;
   }
   else
   {
@@ -884,7 +884,7 @@ int osl::eval::experimental::KingXBlockedYBase::index(
     int x_diff = diff;
     if (king_x >= 5)
       x_diff = -x_diff;
-    return (target_x - 1 + (x_diff == 1 ? 0 : 5)) * 9 + king_y - 1;
+    return (target_x - 1 + ((x_diff == 1) ? 0 : 5)) * 9 + king_y - 1;
   }
 }
 
@@ -937,6 +937,16 @@ void osl::eval::experimental::KingXBlocked3Y::setUp(const Weights &weights)
     for (int s=0; s<NStages; ++s)
       KingXBlocked3::y_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int x=1;x<=5;x++)
+    for(int y=1;y<=9;y++)
+      for(int is_l=0;is_l<2;is_l++)
+	for(int u_blocked=0;u_blocked<2;u_blocked++)
+	  for(int opp_u_blocked=0;opp_u_blocked<2;opp_u_blocked++)
+	    for(int opp_blocked=0;opp_blocked<2;opp_blocked++){
+	      int indexY=x - 1 + 5 * (y - 1 + 9 * ((is_l ? 1 : 0) + 2 * ((u_blocked ? 1 : 0) + 2 * ((opp_u_blocked ? 1  : 0) + 2 * (opp_blocked ? 1 : 0)))));
+	      int index0=x - 1 + 5 * ((is_l ? 1 : 0) + 2 * ((u_blocked ? 1 : 0) + 2 * ((opp_u_blocked ? 1  : 0) + 2 * (opp_blocked ? 1 : 0))));
+	      KingXBlocked3::y_table[indexY]+=KingXBlocked3::table[index0];
+	    }
 }
 
 MultiInt osl::eval::experimental::
