@@ -738,15 +738,13 @@ namespace osl
       private:
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state);
-	template<Player P, Direction Dir>
-	static int index(Position king, Position end, int dir)
+	template<Direction Dir>
+	static int mobilityDir(Position king,Position target)
 	{
-	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
-	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
-	  const int mobility = ((Dir == L || Dir == R) ?
-				std::abs(end.x() - king.x()) :
-				std::abs(end.y() - king.y())) - 1;
-	  return king_x + 5 * (king_y + 9 * (dir + 8 * mobility));
+	  if(Dir==L) return king.x()-target.x()-1;
+	  else if(Dir==R) return target.x()-king.x()-1;
+	  else if(Dir==UL || Dir==U || Dir==UR) return target.y()-king.y()-1;
+	  else return king.y()-target.y()-1;
 	}
 	static CArray<MultiInt, 3240> table;
       };
@@ -760,14 +758,7 @@ namespace osl
       private:
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state);
-	template<Player P>
-	static int index(Position king, int mobility)
-	{
-	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x()) - 1;
-	  const int king_y = (P == BLACK ? king.y() : 10 - king.y()) - 1;
-	  return king_x + 5 * (king_y + 9 * mobility);
-	}
-	static CArray<MultiInt, 2925> table;
+	static CArray<MultiInt, 45*33> table;
       };
     }
   }
