@@ -1343,6 +1343,18 @@ void osl::eval::experimental::NonPawnAttackedKingRelative::setUp(
     for (int s=0; s<NStages; ++s)
       NonPawnAttacked::king_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int x_diff=0;x_diff<9;x_diff++)
+    for(int y_diff= -8;y_diff<=8;y_diff++)
+      for(int has_support=0;has_support<2;has_support++)
+	for(int same_turn=0;same_turn<2;same_turn++)
+	  for(int ptype=0;ptype<PTYPE_SIZE;ptype++){
+	    int index=((ptype + (same_turn ? 0 : PTYPE_SIZE) +
+			(has_support ? 0 : PTYPE_SIZE*2))* 9 + x_diff) * 17 +
+	      y_diff + 8;
+	    int index0=ptype + (same_turn ? 0 : PTYPE_SIZE) +
+	      (has_support ? 0 : PTYPE_SIZE * 2);
+	    NonPawnAttacked::king_table[index] += NonPawnAttacked::table[index0];
+	  }
 }
 
 template <int Sign>
@@ -1355,15 +1367,15 @@ NonPawnAttacked::adjust(int black, int white,
 			MultiIntPair &result)
 {
   if(Sign>0){
-    result[BLACK] += table[black] + king_table[black_turn_king_attack] +
+    result[BLACK] += king_table[black_turn_king_attack] +
       king_table[black_turn_king_defense];
-    result[WHITE] += table[white] + king_table[white_turn_king_attack] +
+    result[WHITE] += king_table[white_turn_king_attack] +
       king_table[white_turn_king_defense];
   }
   else{
-    result[BLACK] -= table[black] + king_table[black_turn_king_attack] +
+    result[BLACK] -= king_table[black_turn_king_attack] +
       king_table[black_turn_king_defense];
-    result[WHITE] -= table[white] + king_table[white_turn_king_attack] +
+    result[WHITE] -= king_table[white_turn_king_attack] +
       king_table[white_turn_king_defense];
   }
 }
