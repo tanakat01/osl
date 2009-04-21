@@ -7,6 +7,7 @@
 #include "osl/stl/vector.h"
 #include "osl/misc/random.h"
 #include "osl/misc/ctime.h"
+#include <boost/utility.hpp>
 #include <iostream>
 #include <ctime>
 
@@ -85,18 +86,61 @@ WeightTracer::isOutOfBook() const
 }
 
 const osl::Move osl::game_playing::
+WeightTracer::selectMoveAtRandom(const std::vector<osl::record::opening::WMove>& moves) const
+{
+  int max_weight_index = 0;
+  int max_weight = 0;
+  int sum = 0;
+  for (size_t i=0; i<moves.size(); ++i) {
+    sum += moves[i].getWeight();
+    if (max_weight < moves[i].getWeight()) {
+      max_weight = moves[i].getWeight();
+      max_weight_index = i;
+    }
+  }
+
+  const int random_value = time_seeded_random() % sum;
+  if (verbose)
+    std::cerr << "random number: " << random_value << std::endl;
+
+  int maxIndex = -1;
+  int weight = 0;
+  for (size_t index = 0; index < moves.size(); index++)
+  {
+    weight += moves[index].getWeight();
+    if (random_value <= weight)
+    {
+      maxIndex = index;
+      break;
+    }
+  }
+
+  if (maxIndex >= 0) {
+    if (verbose) {
+      const int weight = moves[maxIndex].getWeight();
+      std::cerr << "book " 
+		<< 100.0*weight/sum << '%';
+      if (weight != max_weight)
+	std::cerr << " (c.f. " << 100.0*max_weight/sum
+		  << " " << record::csa::show(moves[max_weight_index].getMove())
+		  << ")";
+      std::cerr << std::endl;
+    }
+    return moves[maxIndex].getMove();
+  }
+  return Move::INVALID();
+}
+
+const osl::Move osl::game_playing::
 WeightTracer::selectMove() const
 {
-  int maxIndex = -1;
-  vector<record::opening::WMove> raw_moves = book.getMoves(state_index);
+  const vector<record::opening::WMove> raw_moves = book.getMoves(state_index);
   vector<record::opening::WMove> moves;
 
-  int max_weight_index = 0;
   int max_weight = 0;
   for (size_t i=0; i<raw_moves.size(); ++i) {
     if (max_weight < raw_moves[i].getWeight()) {
       max_weight = raw_moves[i].getWeight();
-      max_weight_index = i;
     }
   }
   int sum = 0;
@@ -111,36 +155,7 @@ WeightTracer::selectMove() const
   if (sum == 0)
     return Move::INVALID();
   
-  int random_value = time_seeded_random() % sum;
-  int weight = 0;
-
-  if (verbose)
-    std::cerr << "random number: " << random_value << std::endl;
-
-  for (size_t index = 0; index < moves.size(); index++)
-  {
-    weight += moves[index].getWeight();
-    if (random_value <= weight)
-    {
-      maxIndex = index;
-      break;
-    }
-  }
-
-  if (maxIndex >= 0) {
-    if (verbose) {
-      int weight = moves[maxIndex].getWeight();
-      std::cerr << "book " 
-		<< 100.0*weight/sum << '%';
-      if (weight != max_weight)
-	std::cerr << " (c.f. " << 100.0*max_weight/sum
-		  << " " << record::csa::show(raw_moves[max_weight_index].getMove())
-		  << ")";
-      std::cerr  << std::endl;
-    }
-    return moves[maxIndex].getMove();
-  }
-  return Move::INVALID();
+  return selectMoveAtRandom(moves);
 }
 
 
@@ -153,35 +168,37 @@ DeterminateWeightTracer::clone() const
 const osl::Move osl::game_playing::
 DeterminateWeightTracer::selectMove() const
 {
-  const vector<record::opening::WMove> moves = book.getMoves(state_index);
+  vector<record::opening::WMove> moves = book.getMoves(state_index);
+  const int original_size = moves.size();
+  std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveSort());
 
-  int max_weight_index = 0;
-  int max_weight = 0;
-  for (size_t i=0; i<moves.size(); ++i) {
-    if (max_weight < moves[i].getWeight()) {
-      max_weight = moves[i].getWeight();
-      max_weight_index = i;
-    }
+  /*
+   * Select top_n moves. 
+   *   - WMoves with the same weight are included in the result. 
+   *   The size of the result vector might be greater than topn.
+   *   - Zero-weighed WMoves are exluded. The size of the result vector
+   *   might be less than topn.
+   */
+  int top = topn;
+  vector<record::opening::WMove>::iterator it = moves.begin();
+  for (/*none*/; it != moves.end() && top > 0; ++it) {
+    if (it->getWeight() == 0)
+      break;
+
+    if (it->getWeight() != boost::next(it)->getWeight())
+      top -= 1;
   }
-
-  if (max_weight == 0)
-    return Move::INVALID();
+  moves.erase(it, moves.end());
 
   if (verbose) {
-    int sum = 0;
-    for (size_t i=0; i<moves.size(); ++i)
-      sum += moves[i].getWeight();
-    if (sum > 0) {
-      int weight = moves[max_weight_index].getWeight();
-      std::cerr << "book " 
-        	<< 100.0*weight/sum << '%' << std::endl;
-    }
-    else {
-      assert(false);
-    }
+    std::cerr << "book: there remain " << moves.size() << " candidates of " 
+      << original_size << " moves\n";
   }
 
-  return moves[max_weight_index].getMove();
+  if (moves.empty())
+    return Move::INVALID();
+
+  return selectMoveAtRandom(moves);
 }
 
 /* ------------------------------------------------------------------------- */
