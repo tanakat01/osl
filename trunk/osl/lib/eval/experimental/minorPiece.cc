@@ -2777,6 +2777,47 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
     }
   }
 }
+
+
+osl::misc::CArray<osl::TripleInt, 1215>
+osl::eval::experimental::GoldAndSilverNearKing::table;
+
+void osl::eval::experimental::
+GoldAndSilverNearKing::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    table[i][0] = weights.value(i);
+    table[i][1] = weights.value(i + ONE_DIM);
+    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
+template <osl::Player P>
+osl::TripleInt osl::eval::experimental::
+GoldAndSilverNearKing::evalOne(const NumEffectState &state,
+			       const CArray2d<int, 2, 3> &gs_count)
+{
+  TripleInt result;
+  int total = 0;
+  for (size_t i = 0; i < gs_count.size2(); ++i)
+  {
+    total += gs_count[P][i];
+    if (total != 0)
+    {
+      result += table[index<P>(state.getKingPosition<P>(), i, total)];
+    }
+  }
+  return P == BLACK ? result : -result;
+}
+
+osl::TripleInt osl::eval::experimental::
+GoldAndSilverNearKing::eval(const NumEffectState &state,
+			    const CArray2d<int, 2, 3> &gs_count)
+{
+  return evalOne<BLACK>(state, gs_count) + evalOne<WHITE>(state, gs_count);
+}
+
 
 namespace osl
 {

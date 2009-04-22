@@ -1252,6 +1252,27 @@ namespace osl
 	}
 	static CArray<MultiInt, 1440> table;
       };
+
+      class GoldAndSilverNearKing
+      {
+      public:
+	enum { ONE_DIM = 1215, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static TripleInt eval(const NumEffectState &state,
+			      const CArray2d<int, 2, 3> &gs_count);
+      private:
+	template <Player Defense>
+	static int index(const Position king, int distance0, int count)
+	{
+	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
+	  int king_y = (Defense == WHITE ? 10 - king.y() : king.y());
+	  return king_x + 5 * (king_y + 9 * (distance0 + 3 * count));
+	}
+	template <Player P>
+	static TripleInt evalOne(const NumEffectState &state,
+				 const CArray2d<int, 2, 3> &gs_count);
+	static CArray<TripleInt, 1215> table;
+      };
     }
   }
 }

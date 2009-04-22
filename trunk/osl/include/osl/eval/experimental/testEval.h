@@ -82,6 +82,7 @@ namespace osl
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
+	CArray2d<int, 2, 3> gs_near_king_count;
 	int black_attack_effect, black_attack_piece,
 	  white_attack_effect, white_attack_piece,
 	  black_attack_supported_piece, white_attack_supported_piece;
@@ -106,6 +107,44 @@ namespace osl
 	static int roundUp(int v)
 	{
 	  return v & (~(ROUND_UP-1)); 
+	}
+	void updateGoldSilverNearKing(const NumEffectState &state)
+	{
+	  const CArray<Position,2> kings = {{ 
+	      state.getKingPosition(BLACK),
+	      state.getKingPosition(WHITE),
+	    }};
+	  gs_near_king_count.fill(0);
+	  for (int i = PtypeTraits<GOLD>::indexMin;
+	       i < PtypeTraits<GOLD>::indexLimit; ++i)
+	  {
+	    const Piece p = state.getPieceOf(i);
+	    if (p.isOnBoard())
+	    {
+	      const Position pos = p.position();
+	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
+	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
+	      if (y_diff <= 2 && x_diff <= 3)
+	      {
+		++gs_near_king_count[p.owner()][std::max(x_diff, y_diff) - 1];
+	      }
+	    }
+	  }
+	  for (int i = PtypeTraits<SILVER>::indexMin;
+	       i < PtypeTraits<SILVER>::indexLimit; ++i)
+	  {
+	    const Piece p = state.getPieceOf(i);
+	    if (p.isOnBoard())
+	    {
+	      const Position pos = p.position();
+	      const int y_diff = std::abs(pos.y() - kings[p.owner()].y());
+	      const int x_diff = std::abs(pos.x() - kings[p.owner()].x());
+	      if (y_diff <= 2 && x_diff <= 3)
+	      {
+		++gs_near_king_count[p.owner()][std::max(x_diff, y_diff) - 1];
+	      }
+	    }
+	  }
 	}
       public:
 	TestEval(const NumEffectState &state);

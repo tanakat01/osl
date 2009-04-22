@@ -283,6 +283,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingMobility>(is);
   read_count += setUpOne<KingMobilitySum>(is);
   read_count += setUpOne<PtypeYPawnY>(is);
+  read_count += setUpOne<GoldAndSilverNearKing>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -342,6 +343,8 @@ TestEval::TestEval(const NumEffectState &state)
     if (state.getPieceOf(i).owner() == BLACK)
       ++black_gold_count;
   }
+  updateGoldSilverNearKing(state);
+
   ptype_count.fill(0);
   ptype_board_count.fill(0);
   for (int i = 0; i < Piece::SIZE; ++i)
@@ -476,6 +479,8 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
   recalculated_stage_value += Pin::eval(state, pin_mask[BLACK], pin_mask[WHITE]);
   recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
+  recalculated_stage_value += GoldAndSilverNearKing::eval(state,
+							  gs_near_king_count);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -569,6 +574,10 @@ void osl::eval::experimental::
 TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 {
   assert(last_move.player()==P);
+  const Position opp_king =
+    new_state.getKingPosition<PlayerTraits<P>::opponent>();
+  const Position self_king =
+    new_state.getKingPosition<P>();
   Ptype captured = last_move.capturePtype();
   if (captured != PTYPE_EMPTY)
   {
@@ -601,6 +610,42 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 	++black_gold_count;
       else
 	--black_gold_count;
+    }
+    if (base == GOLD || base == SILVER)
+    {
+      const int y_diff = std::abs(last_move.to().y() - opp_king.y());
+      const int x_diff = std::abs(last_move.to().x() - opp_king.x());
+      if (y_diff <= 2 && x_diff <= 3)
+      {
+	--gs_near_king_count[PlayerTraits<P>::opponent][std::max(x_diff, y_diff) - 1];
+      }
+    }
+  }
+  {
+    const Ptype base_ptype = unpromote(last_move.ptype());
+    if (base_ptype == GOLD || base_ptype == SILVER)
+    {
+      if (!last_move.isDrop())
+      {
+	const int y_diff = std::abs(last_move.from().y() - self_king.y());
+	const int x_diff = std::abs(last_move.from().x() - self_king.x());
+	if (y_diff <= 2 && x_diff <= 3)
+	{
+	  --gs_near_king_count[P][std::max(x_diff, y_diff) - 1];
+	}
+      }
+      {
+	const int y_diff = std::abs(last_move.to().y() - self_king.y());
+	const int x_diff = std::abs(last_move.to().x() - self_king.x());
+	if (y_diff <= 2 && x_diff <= 3)
+	{
+	  ++gs_near_king_count[P][std::max(x_diff, y_diff) - 1];
+	}
+      }
+    }
+    if (base_ptype == KING)
+    {
+      updateGoldSilverNearKing(new_state);
     }
   }
   if (last_move.isDrop() && last_move.ptype() != PAWN)
@@ -720,6 +765,8 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
   recalculated_stage_value += Pin::eval(new_state, pin_mask[BLACK], pin_mask[WHITE]);
   recalculated_stage_value += KingMobility::eval(new_state) + KingMobilitySum::eval(new_state);
+  recalculated_stage_value += GoldAndSilverNearKing::eval(new_state,
+							  gs_near_king_count);
   
   {
     int black_attack_effect2 = std::min(black_attack_effect, 63);
