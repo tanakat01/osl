@@ -8,6 +8,11 @@
 #include <algorithm>
 #include <cstddef>
 #include <cassert>
+
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=4)
+#  pragma GCC diagnostic ignored "-Wstrict-aliasing"
+#endif
+
 namespace osl
 {
   namespace misc
