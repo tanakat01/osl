@@ -9,6 +9,7 @@
 #include "osl/record/csaString.h"
 #include "osl/record/csa.h"
 #include <string>
+#include <cstdio>
 
 extern "C" 
 int checkmate_attack(const char *state_str, int& limit, char *move)

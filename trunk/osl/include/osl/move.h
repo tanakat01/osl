@@ -1,5 +1,5 @@
-#ifndef _MOVE_H
-#define _MOVE_H
+#ifndef OSL_MOVE_H
+#define OSL_MOVE_H
 #include "osl/player.h"
 #include "osl/ptype.h"
 #include "osl/position.h"
@@ -213,7 +213,7 @@ namespace osl
 
   std::ostream& operator<<(std::ostream& os, Move move);
 }
-#endif /* _MOVE_H */
+#endif /* OSL_MOVE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
