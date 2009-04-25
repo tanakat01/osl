@@ -1273,6 +1273,38 @@ namespace osl
 				 const CArray2d<int, 2, 3> &gs_count);
 	static CArray<TripleInt, 1215> table;
       };
+
+      class PtypeCombination
+      {
+      public:
+	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static TripleInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
+      private:
+	template <Player P>
+	static TripleInt evalOne(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
+	{
+	  int index = 0;
+	  index |= ((ptypes[P][PAWN] ? 1 : 0) << 12);
+	  index |= ((ptypes[P][PPAWN] ? 1 : 0) << 6);
+	  index |= ((ptypes[P][LANCE] ? 1 : 0) << 11);
+	  index |= ((ptypes[P][PLANCE] ? 1 : 0) << 5);
+	  index |= ((ptypes[P][KNIGHT] ? 1 : 0) << 10);
+	  index |= ((ptypes[P][PKNIGHT] ? 1 : 0) << 4);
+	  index |= ((ptypes[P][SILVER] ? 1 : 0) << 9);
+	  index |= ((ptypes[P][PSILVER] ? 1 : 0) << 3);
+	  index |= ((ptypes[P][BISHOP] ? 1 : 0) << 8);
+	  index |= ((ptypes[P][PBISHOP] ? 1 : 0) << 2);
+	  index |= ((ptypes[P][ROOK] ? 1 : 0) << 7);
+	  index |= ((ptypes[P][PROOK] ? 1 : 0) << 1);
+	  index |= (ptypes[P][GOLD] ? 1 : 0);
+	  if (P == BLACK)
+	    return table[index];
+	  else
+	    return -table[index];
+	}
+	static CArray<TripleInt, 8192> table;
+      };
     }
   }
 }
