@@ -1,6 +1,5 @@
 /* quadInt.h
  */
-
 #ifndef EVAL_CONTAINER_QUAD_INT_H
 #define EVAL_CONTAINER_QUAD_INT_H
 #include "osl/misc/carray.h"
@@ -15,6 +14,11 @@
 #else
 #  warning "QuadInt without SSE"
 #endif
+
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=4)
+#  pragma GCC diagnostic warning "-Wuninitialized"
+#endif
+
 namespace osl
 {
   namespace container
