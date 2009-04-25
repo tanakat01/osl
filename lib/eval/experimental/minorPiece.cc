@@ -2819,6 +2819,28 @@ GoldAndSilverNearKing::eval(const NumEffectState &state,
 }
 
 
+osl::misc::CArray<osl::TripleInt, 8192>
+osl::eval::experimental::PtypeCombination::table;
+
+void osl::eval::experimental::
+PtypeCombination::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s = 0; s < NStages; ++s)
+    {
+      table[i][s] = weights.value(i + ONE_DIM*s);
+    }
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+PtypeCombination::eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
+{
+  return evalOne<BLACK>(ptypes) + evalOne<WHITE>(ptypes);
+}
+
+
 namespace osl
 {
   namespace eval

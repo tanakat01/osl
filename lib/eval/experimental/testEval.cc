@@ -284,6 +284,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingMobilitySum>(is);
   read_count += setUpOne<PtypeYPawnY>(is);
   read_count += setUpOne<GoldAndSilverNearKing>(is);
+  read_count += setUpOne<PtypeCombination>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -481,6 +482,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(state,
 							  gs_near_king_count);
+  recalculated_stage_value += PtypeCombination::eval(ptype_count);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -897,6 +899,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 				 last_move, ptype_count, ptype_board_count,
 				 ptype_count_value);
   PtypeYPawnY::evalWithUpdateBang(new_state, last_move,pawns, ptype_y_pawn_y);
+  recalculated_stage_value += PtypeCombination::eval(ptype_count);
   invalidateCache();
 }
 
