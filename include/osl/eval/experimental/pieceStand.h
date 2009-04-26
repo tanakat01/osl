@@ -168,6 +168,15 @@ namespace osl
 		  KnightCheck::canCheck<Defense>(state));
 	}
       };
+      class PieceStandCombinationBoth
+      {
+      public:
+	enum { ONE_DIM = 16384, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static CArray<MultiInt, 16384> table;
+      };
     }
   }
 }

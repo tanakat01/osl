@@ -381,6 +381,50 @@ PieceStandY::evalWithUpdate(
   return result;
 }
 
+osl::misc::CArray<osl::MultiInt, 16384> osl::eval::experimental::PieceStandCombinationBoth::table;
+
+void osl::eval::experimental::
+PieceStandCombinationBoth::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    int low = (i & 0b1111111);
+    int high = (i >> 7);
+    if (low == high)
+      continue;
+    for (int s = 0; s < NStages; ++s)
+    {
+      table[i][s] = weights.value(i + ONE_DIM*s);
+      if (high > low)
+      {
+	table[(low << 7) | high][s] = -table[i][s];
+      }
+    }
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+PieceStandCombinationBoth::eval(const NumEffectState &state)
+{
+  int black_index = 0;
+  int white_index = 0;
+  black_index |= ((state.hasPieceOnStand<ROOK>(BLACK) ? 1 : 0) << 6);
+  black_index |= ((state.hasPieceOnStand<BISHOP>(BLACK) ? 1 : 0) << 5);
+  black_index |= ((state.hasPieceOnStand<GOLD>(BLACK) ? 1 : 0) << 4);
+  black_index |= ((state.hasPieceOnStand<SILVER>(BLACK) ? 1 : 0) << 3);
+  black_index |= ((state.hasPieceOnStand<KNIGHT>(BLACK) ? 1 : 0) << 2);
+  black_index |= ((state.hasPieceOnStand<LANCE>(BLACK) ? 1 : 0) << 1);
+  black_index |= ((state.hasPieceOnStand<PAWN>(BLACK) ? 1 : 0) << 0);
+  white_index |= ((state.hasPieceOnStand<ROOK>(WHITE) ? 1 : 0) << 6);
+  white_index |= ((state.hasPieceOnStand<BISHOP>(WHITE) ? 1 : 0) << 5);
+  white_index |= ((state.hasPieceOnStand<GOLD>(WHITE) ? 1 : 0) << 4);
+  white_index |= ((state.hasPieceOnStand<SILVER>(WHITE) ? 1 : 0) << 3);
+  white_index |= ((state.hasPieceOnStand<KNIGHT>(WHITE) ? 1 : 0) << 2);
+  white_index |= ((state.hasPieceOnStand<LANCE>(WHITE) ? 1 : 0) << 1);
+  white_index |= ((state.hasPieceOnStand<PAWN>(WHITE) ? 1 : 0) << 0);
+  return table[(black_index << 7) | white_index];
+}
+
 
 namespace osl
 {

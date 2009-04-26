@@ -285,6 +285,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PtypeYPawnY>(is);
   read_count += setUpOne<GoldAndSilverNearKing>(is);
   read_count += setUpOne<PtypeCombination>(is);
+  read_count += setUpOne<PieceStandCombinationBoth>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -483,6 +484,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += GoldAndSilverNearKing::eval(state,
 							  gs_near_king_count);
   recalculated_stage_value += PtypeCombination::eval(ptype_count);
+  recalculated_stage_value += PieceStandCombinationBoth::eval(state);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -769,6 +771,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += KingMobility::eval(new_state) + KingMobilitySum::eval(new_state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(new_state,
 							  gs_near_king_count);
+  recalculated_stage_value += PieceStandCombinationBoth::eval(new_state);
   
   {
     int black_attack_effect2 = std::min(black_attack_effect, 63);
