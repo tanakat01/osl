@@ -5,7 +5,9 @@
 #include "osl/boardTable.h"
 #include "osl/misc/fixedCapacityVector.h"
 #include "osl/misc/carray.h"
+#include "osl/misc/lightMutex.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/oslConfig.h"
 #ifndef MINIMAL
 #include <iostream>
 #endif
@@ -366,10 +368,23 @@ std::ostream& osl::search::operator<<(std::ostream& os,osl::search::StateElement
 
 #ifndef MINIMAL
 struct ProbeCounter{
+#ifdef OSL_USE_RACE_DETECTOR
+  osl::LightMutex mutex;
+#endif
   osl::misc::CArray<long long int,1024> check,hit;
   ProbeCounter(){}
-  void incCheck(int d){ check[d]++; }
-  void incHit(int d){ hit[d]++; }
+  void incCheck(int d){ 
+#ifdef OSL_USE_RACE_DETECTOR
+    osl::LightMutex::scoped_lock lk(mutex);
+#endif
+    check[d]++; 
+  }
+  void incHit(int d){ 
+#ifdef OSL_USE_RACE_DETECTOR
+    osl::LightMutex::scoped_lock lk(mutex);
+#endif
+    hit[d]++; 
+  }
   ~ProbeCounter(){
     for(int i=0;i<1024;i++){
       if(check[i]!=0){

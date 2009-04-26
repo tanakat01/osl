@@ -285,6 +285,21 @@ namespace osl
       size_t nodeCount() const { return search_nodes; }
       double nodeRatio(Move) const;
       void dumpNodeCount(std::ostream& os, size_t) const;
+
+      bool inCheck() const
+      {
+#ifdef OSL_USE_RACE_DETECTOR
+	Mutex::scoped_lock lk(mutex);
+#endif
+	return is_king_in_check;
+      }
+      void setInCheck(bool new_value)
+      {
+#ifdef OSL_USE_RACE_DETECTOR
+	Mutex::scoped_lock lk(mutex);
+#endif
+	is_king_in_check = new_value;
+      }
     };
   } // namespace search
 
