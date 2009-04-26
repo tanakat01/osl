@@ -587,7 +587,6 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
   assert(P == m.getMove().player());
   const int result = alphaBetaSearch<P>(m, w, false);
 
-  bool show_pv = false;
   if (eval::betterThan(P, result, parent->search_value)) {
     makePV(m.getMove());
     if (eval::betterThan(P, result, w.beta(P))) {
@@ -612,13 +611,11 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;
-      show_pv = true;
+      updateRootPV(P, std::cerr, result, m.getMove());
       assert(parent->window.isConsistent());
       shared->tree[shared->parentID(tree_id)]->pv[0] = pv[0];
     }
   }  
-  if (show_pv)
-    updateRootPV(P, std::cerr, result, m.getMove());
 }
 
 template <class EvalT>
@@ -648,7 +645,6 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     shared->cancelled_splits.inc();
     throw AlphaBeta2ParallelCommon::SplitFailed();
   }
-  testStop();
   LightMutex::scoped_lock lk(info->lock);
   best_value = info->search_value;
   best_move = info->best_move;
@@ -798,7 +794,6 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     shared->cancelled_splits.inc();
     throw AlphaBeta2ParallelCommon::SplitFailed();
   }
-  testStop();
   LightMutex::scoped_lock lk(info->lock);
   best_value = info->search_value;
   best_move = info->best_move;

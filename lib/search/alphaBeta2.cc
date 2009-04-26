@@ -1753,6 +1753,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       {
 	best_move = MoveLogProb(Move::INVALID(),100);
 	this->recordLoseByCheckmate(P, record);
+	this->shared_root->last_pv.clear();
+	this->shared_root->last_root_move = Move();
+	this->shared_root->last_root_value_update = this->winByCheckmate(alt(P));
 	return this->winByCheckmate(alt(P));
       }
     }
@@ -1774,6 +1777,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       {
 	best_move = MoveLogProb(checkmate_move,100);
 	this->recordWinByCheckmate(P, record, checkmate_move);
+	this->shared_root->last_pv.clear();
+	this->shared_root->last_root_move = checkmate_move;
+	this->shared_root->last_root_value_update = this->winByCheckmate(P);
 	return this->winByCheckmate(P);
       }
     }
@@ -1857,6 +1863,12 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (! eval::betterThan(P, window.alpha(P), window.beta(P))) {
       this->template examineMovesRoot<P>(moves, i, window, best_move, best_value);
     }
+    if (best_move.getMove().isNormal()) {
+      if (best_value != ValueNone) {
+	assert(! this->shared_root->last_pv.empty());
+	assert(best_move.getMove() == this->shared_root->last_pv[0]);
+      }
+    }
   } catch (misc::NoMoreTime&) {
     assert(best_value % 2 == 0);
     if (best_value != ValueNone)
@@ -1866,6 +1878,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	&& best_move.getMove() != last_best_move.getMove()) {
       if (this->table->verboseLevel() > 1) {
 	std::cerr << "! use better move than the last best move\n";
+	if (best_value != ValueNone) {
+	  assert(! this->shared_root->last_pv.empty());
+	  assert(best_move.getMove() == this->shared_root->last_pv[0]);
+	}
       }
     }
     else {
