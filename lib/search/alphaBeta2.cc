@@ -167,7 +167,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
     record = record_if_unavailable.get(); // memorize してはいけない
   }
   setCurrentRecord(record);
-  record->is_king_in_check = state().inCheck();
+  record->setInCheck(state().inCheck());
 #if 0
   // harmful now
   if (pass_count.loopByBothPass()) {
@@ -217,7 +217,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
 		 || record->threatmate().mayHaveCheckmate(P)))
       consumption_here = 100;
     else if (consumption > 150
-	     && ((parent && parent->is_king_in_check)
+	     && ((parent && parent->inCheck())
 		 || state().hasEffectBy(P, state().getKingPosition(alt(P)))))
       consumption_here = 150;
     if (consumption_here <= consumption) {
@@ -261,7 +261,7 @@ template <osl::Player P>
 void osl::search::AlphaBeta2Tree<EvalT>::
 testThreatmate(SimpleHashRecord *record, bool in_pv)
 {
-  if ((! record->is_king_in_check)
+  if ((! record->inCheck())
       && (! (record && record->threatmate().isThreatmate(P)))
       && tryThreatmate())
   {
@@ -399,7 +399,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
   }
   if (curDepth() == 1 && hasLastRecord(1)) {
     const SimpleHashRecord *parent = lastRecord(1); // root
-    if (parent->is_king_in_check || parent->threatmate().maybeThreatmate(alt(P)))
+    if (parent->inCheck() || parent->threatmate().maybeThreatmate(alt(P)))
       checkmate_limit = std::max(checkmate_limit, (int)parent->nodeCount()/2+parent->checkmateNodes());
   }
   if (true /*record_memorize*/)
@@ -425,7 +425,7 @@ template <class EvalT>
 bool osl::search::
 AlphaBeta2Tree<EvalT>::tryPass(SimpleHashRecord *record, Player P) const
 {
-  return ! record->is_king_in_check
+  return ! record->inCheck()
     && ! record->threatmate().maybeThreatmate(P);
 }
 
@@ -464,7 +464,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
     // fall through
     this->move_type[this->curDepth()] = common_t::KILLER;
     this->killers[this->curDepth()].clear();
-    if ((! record->is_king_in_check)
+    if ((! record->inCheck())
 	&& ! record->threatmate().maybeThreatmate(P)
 	&& (curLimit() >= 300)) {
       MoveVector killer_moves;	// TODO: 効率化
@@ -489,7 +489,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
     this->move_type[this->curDepth()] = common_t::PASS;
   }
   case common_t::PASS:
-    assert(record->is_king_in_check == state().inCheck());
+    assert(record->inCheck() == state().inCheck());
     this->move_type[this->curDepth()] = common_t::ALL;
     if (tryPass(record, P)) {
       const int pass_consumption = (curLimit() >= 800) ? 300 : 200;
@@ -568,7 +568,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
     }
 
     Move checkmate_move=Move::INVALID();
-    if ((!record->is_king_in_check)
+    if ((!record->inCheck())
 	&& record->qrecord.checkmateNodesLeft(1)
 	&& isWinningStateShort<P>(2, checkmate_move))
     {
@@ -951,12 +951,12 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   // ++node_count;
 
   SimpleHashRecord& record = *lastRecord();
-  assert(record.is_king_in_check == state().inCheck());
+  assert(record.inCheck() == state().inCheck());
   assert(depth_left > 0);
   
   int best_value = this->minusInfty(P);
   // stand pat 
-  if (! record.is_king_in_check) {
+  if (! record.inCheck()) {
     if (! threatmate.maybeThreatmate(P)) {
       best_value = this->eval.value();
     } else {
@@ -1003,7 +1003,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
   } 
 
   // pawn drop foul?
-  if (record.is_king_in_check) {
+  if (record.inCheck()) {
     if (tried_moves == 0) {
       if (lastMove().isNormal() && lastMove().ptype() == PAWN && lastMove().isDrop())
 	return this->winByFoul(P);
@@ -1029,15 +1029,15 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   ++node_count;
 
   SimpleHashRecord record;
-  record.is_king_in_check = state().inCheck();
+  record.inCheck() = state().inCheck();
 
   DualThreatmateState threatmate;
-  threatmate.update(P, &parent_threatmate, record.is_king_in_check);
+  threatmate.update(P, &parent_threatmate, record.inCheck());
 
   int best_value = this->minusInfty(P);
   // TODO: 玉の回りのtakeback延長
   if (depth_left <= 0) {
-    if (record.is_king_in_check) {
+    if (record.inCheck()) {
       if (lastMove().capturePtype() != PTYPE_EMPTY)
 	depth_left +=2;
       else
@@ -1063,7 +1063,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
     }
   }
 
-  if (! record.is_king_in_check) {
+  if (! record.inCheck()) {
     if (ImmediateCheckmate::hasCheckmateMove<P>(state())) {
       return this->winByCheckmate(P);
     }
@@ -1081,7 +1081,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   int tried_moves = 0;
   Move best_move;
   // stand pat
-  if (! record.is_king_in_check) {
+  if (! record.inCheck()) {
     if (! threatmate.maybeThreatmate(P)) {
       best_value = this->eval.value();
     } else {
@@ -1113,7 +1113,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   } 
 
   // pawn drop foul?
-  if (record.is_king_in_check) {
+  if (record.inCheck()) {
     if (tried_moves == 0) {
       if (lastMove().ptype() == PAWN && lastMove().isDrop()) 
 	return this->winByFoul(P);
@@ -1659,7 +1659,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   this->setRootRecord(record);
   assert(this->rootRecord() == record);
   assert(this->hasLastRecord() && this->lastRecord() == record);
-  record->is_king_in_check = this->state().inCheck();
+  record->setInCheck(this->state().inCheck());
 
   if (limit == 0) {
     int result = this->template quiesce<P>(fullWindow(P));
@@ -1925,7 +1925,7 @@ void osl::search::AlphaBeta2<EvalT>::makeMove(Move move)
     = this->table->allocate(this->currentHash(), this->curLimit());
   assert(record);
   this->move_type[this->curDepth()] = base_t::INITIAL;
-  record->is_king_in_check = this->state().inCheck();
+  record->setInCheck(this->state().inCheck());
   this->setCurrentRecord(record);
 }
 

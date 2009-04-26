@@ -719,7 +719,14 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
     return false;
 
   bool cut = false;
-  if (eval::betterThan(P, result, parent->search_value)) {
+  int parent_search_value;
+  {
+#ifdef OSL_USE_RACE_DETECTOR
+    LightMutex::scoped_lock lk(parent->lock);
+#endif
+    parent_search_value = parent->search_value;
+  }
+  if (eval::betterThan(P, result, parent_search_value)) {
     makePV(m.getMove());
     if (eval::betterThan(P, result, w.beta(P))) {
       cut = true;
