@@ -125,43 +125,48 @@ HistoryToTable::setPV(const PVHistory& pv_history, const GameState& gstate, sear
     const Move m = history.lastMove(i);
     if (! m.isNormal() || ! state.isValidMove(m)) {
       std::cerr << "setPV failed " << i << " " << m << "\n" << state;
+#ifndef NDEBUG
+      for (int j=history.size(); j>0; --j)
+	std::cerr << history.lastMove(j) << " ";
+      std::cerr << std::endl;
+#endif
       return;
     }
     const MoveWithComment& pv = pv_history[(history.size()-i) % pv_history.size()];
-    if (pv.root == key && state.getTurn() == Turn) {
-      if (pv.moves.empty()) 
-	continue;
+    if (pv.root == key && state.getTurn() == Turn && !pv.moves.empty()) {
       if (table.isVerbose()) {
 	std::cerr << "setPV " << record::csa::show(m) << " ";
 	for (size_t i=0; i<pv.moves.size(); ++i)
 	  std::cerr << record::csa::show(pv.moves[i]);
 	std::cerr << "\n";
       }
-      if (! pv.move.isNormal() || ! state.isValidMove(pv.move)) {
+      if (! pv.move.isNormal() || ! state.isValidMove(pv.move)) 
+      {
 	std::cerr << "setPV failed (corrupt pv) " << pv.move << "\n";
-	continue;
       }
-      NumEffectState state_copy = state;
-      ApplyMoveOfTurn::doMove(state_copy, pv.move);
-      HashKey cur = key.newHashWithMove(pv.move);
-      const vector<Move>& moves = pv.moves;
-      for (size_t i=0; i<moves.size(); ++i)  {
-	SimpleHashRecord *record = table.allocate(cur, 1000);
-	if (record) {
-	  if (moves[i] == Move::PASS(state_copy.getTurn()) // pass is allowed here
-	      || state_copy.isValidMove(moves[i])) {
-	    record->setBestMove(moves[i]);
+      else
+      {
+	NumEffectState state_copy = state;
+	ApplyMoveOfTurn::doMove(state_copy, pv.move);
+	HashKey cur = key.newHashWithMove(pv.move);
+	const vector<Move>& moves = pv.moves;
+	for (size_t i=0; i<moves.size(); ++i)  {
+	  SimpleHashRecord *record = table.allocate(cur, 1000);
+	  if (record) {
+	    if (moves[i] == Move::PASS(state_copy.getTurn()) // pass is allowed here
+		|| state_copy.isValidMove(moves[i])) {
+	      record->setBestMove(moves[i]);
+	    }
+	    else {
+	      std::cerr << "setPV failed (corrupt pv) " << i << " " << moves[i] << "\n";
+	      break;
+	    }
 	  }
-	  else {
-	    std::cerr << "setPV failed (corrupt pv) " << i << " " << moves[i] << "\n";
-	    break;
-	  }
+	  ApplyMoveOfTurn::doMove(state_copy, moves[i]);
+	  cur = cur.newHashWithMove(moves[i]);
 	}
-	ApplyMoveOfTurn::doMove(state_copy, moves[i]);
-	cur = cur.newHashWithMove(moves[i]);
       }
     }
-
     key = key.newHashWithMove(m);
     ApplyMoveOfTurn::doMove(state, m);
   }
