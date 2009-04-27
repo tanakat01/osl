@@ -2779,7 +2779,7 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 }
 
 
-osl::misc::CArray<osl::TripleInt, 1215>
+osl::misc::CArray<osl::MultiInt, 1215>
 osl::eval::experimental::GoldAndSilverNearKing::table;
 
 void osl::eval::experimental::
@@ -2787,18 +2787,17 @@ GoldAndSilverNearKing::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    table[i][0] = weights.value(i);
-    table[i][1] = weights.value(i + ONE_DIM);
-    table[i][2] = weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <osl::Player P>
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 GoldAndSilverNearKing::evalOne(const NumEffectState &state,
 			       const CArray2d<int, 2, 3> &gs_count)
 {
-  TripleInt result;
+  MultiInt result;
   int total = 0;
   for (size_t i = 0; i < gs_count.size2(); ++i)
   {
@@ -2811,7 +2810,7 @@ GoldAndSilverNearKing::evalOne(const NumEffectState &state,
   return P == BLACK ? result : -result;
 }
 
-osl::TripleInt osl::eval::experimental::
+osl::MultiInt osl::eval::experimental::
 GoldAndSilverNearKing::eval(const NumEffectState &state,
 			    const CArray2d<int, 2, 3> &gs_count)
 {
@@ -2819,7 +2818,7 @@ GoldAndSilverNearKing::eval(const NumEffectState &state,
 }
 
 
-osl::misc::CArray<osl::TripleInt, 8192>
+osl::misc::CArray<osl::MultiInt, 8192>
 osl::eval::experimental::PtypeCombination::table;
 
 void osl::eval::experimental::
