@@ -1258,7 +1258,7 @@ namespace osl
       public:
 	enum { ONE_DIM = 1215, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const NumEffectState &state,
+	static MultiInt eval(const NumEffectState &state,
 			      const CArray2d<int, 2, 3> &gs_count);
       private:
 	template <Player Defense>
@@ -1269,9 +1269,9 @@ namespace osl
 	  return king_x + 5 * (king_y + 9 * (distance0 + 3 * count));
 	}
 	template <Player P>
-	static TripleInt evalOne(const NumEffectState &state,
+	static MultiInt evalOne(const NumEffectState &state,
 				 const CArray2d<int, 2, 3> &gs_count);
-	static CArray<TripleInt, 1215> table;
+	static CArray<MultiInt, 1215> table;
       };
 
       class PtypeCombination
@@ -1279,10 +1279,10 @@ namespace osl
       public:
 	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static TripleInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
+	static MultiInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
       private:
 	template <Player P>
-	static TripleInt evalOne(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
+	static MultiInt evalOne(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
 	{
 	  int index = 0;
 	  index |= ((ptypes[P][PAWN] ? 1 : 0) << 12);
@@ -1303,7 +1303,7 @@ namespace osl
 	  else
 	    return -table[index];
 	}
-	static CArray<TripleInt, 8192> table;
+	static CArray<MultiInt, 8192> table;
       };
     }
   }
