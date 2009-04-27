@@ -1610,7 +1610,7 @@ finish:
     std::cerr << "\n";
   }
 
-  if (additional_info && ! this->shared_root->last_root_value.empty()) {
+  if (additional_info && this->shared_root->last_root_value.size() > 1) { // last_root_value[0] is for quiesce
     assert(last_best_move == this->shared_root->last_root_move);
     additional_info->move = last_best_move;
     additional_info->moves.clear();
