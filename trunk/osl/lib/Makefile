@@ -32,7 +32,7 @@ OTHERFLAGS += -pipe $(CPUOPTION)
 CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 	$(WARNING_FLAGS) $(PROF) $(GCH_INCLUDES) $(INCLUDES)
 
-all : update-headers
+all : update-headers clean-objects
 	$(MAKE) $(LIBOSL_BOARD)
 	$(MAKE) $(LIBOSL_SEARCH)
 	$(MAKE) $(LIBOSL_STD)
@@ -231,3 +231,6 @@ update-headers: $(patsubst %,.gch/%.gch,$(HEADERS))
 else
 update-headers: 
 endif
+
+clean-objects:
+	rm oslConfig.o
