@@ -388,7 +388,7 @@ PieceStandCombinationBoth::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    int low = (i & 0b1111111);
+    int low = (i & 0x7F);
     int high = (i >> 7);
     if (low == high)
       continue;
