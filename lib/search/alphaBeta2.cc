@@ -1535,9 +1535,12 @@ computeBestMoveIteratively(int limit, const int step,
 			    total_consumed,
 			    (time_over || node_limit_over) && this->table->verboseLevel());
       if (time_over || node_limit_over) {
-	if (this->table->isVerbose())
+	if (this->table->isVerbose()) {
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
 		    << (time_over ? "time" : (checkmate_over ? "checkmate count" : "node count")) << "\n";
+	  if (checkmate_over)
+	    std::cerr << "checkmate cout " << main_checkmate_count << " > " << CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT << "\n";
+	}
 	goto finish;
       }
       this->testStop();
