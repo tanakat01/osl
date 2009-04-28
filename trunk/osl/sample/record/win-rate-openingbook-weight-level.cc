@@ -197,7 +197,7 @@ void increment(const vector<Move>& moves,
   unsigned int depth = 1;
 
   BOOST_FOREACH(const Move& move, moves) {
-    osl::record::opening::WMoveContainer wmoves =
+    osl::record::opening::WeightedBook::WMoveContainer wmoves =
       book.getMoves(stateIndex, (player == turn ? false : true));
     std::sort(wmoves.begin(), wmoves.end(), 
               osl::record::opening::WMoveSort());
@@ -205,7 +205,7 @@ void increment(const vector<Move>& moves,
     /*
      * It ends if a move that is not included in the book is played.
      */
-    osl::record::opening::WMoveContainer::iterator found =
+    osl::record::opening::WeightedBook::WMoveContainer::iterator found =
       wmoves.begin();
     for (/*none*/; found != wmoves.end(); ++found) {
       if (found->getMove() == move) 

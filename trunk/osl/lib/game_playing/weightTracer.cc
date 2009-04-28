@@ -134,12 +134,23 @@ WeightTracer::selectMoveAtRandom(const std::vector<osl::record::opening::WMove>&
 const osl::Move osl::game_playing::
 WeightTracer::selectMove() const
 {
-  record::opening::WMoveContainer moves = book.getMoves(state_index);
-  const int max_weight = record::opening::getMaxWeight(moves);
+  const vector<record::opening::WMove> raw_moves = book.getMoves(state_index);
+  vector<record::opening::WMove> moves;
 
+  int max_weight = 0;
+  for (size_t i=0; i<raw_moves.size(); ++i) {
+    if (max_weight < raw_moves[i].getWeight()) {
+      max_weight = raw_moves[i].getWeight();
+    }
+  }
+  int sum = 0;
   const int coef = (state_index == start_index) ? 16 : 10;
-  record::opening::deleteLessWeightedMoves(moves, max_weight/coef);
-  const int sum = record::opening::getSumOfWeights(moves);
+  for (size_t i=0; i<raw_moves.size(); ++i) {
+    if (raw_moves[i].getWeight()*coef < max_weight)
+      continue;
+    moves.push_back(raw_moves[i]);
+    sum += raw_moves[i].getWeight();
+  }
 
   if (sum == 0)
     return Move::INVALID();

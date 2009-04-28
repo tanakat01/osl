@@ -169,8 +169,6 @@ namespace osl
         }
       };
 
-      typedef vector<WMove> WMoveContainer;
-
       /**
        * StateとWMoveを保持する.
        * Stateはvector<WMove>を保持する
@@ -199,6 +197,8 @@ namespace osl
 	int startState;
 	std::ifstream ifs;
       public:
+        typedef vector<WMove> WMoveContainer;
+
 	WeightedBook(const char *filename);
 	~WeightedBook();
         /**
@@ -250,25 +250,6 @@ namespace osl
 	static const int MOVE_SIZE = 12;
 	static const int BOARD_SIZE = 41 * 4;
       };
-
-      /**
-       * Return the max weight value of the moves.
-       * @param a vector of WMoves
-       */
-      int getMaxWeight(const WMoveContainer& moves);
-
-      /**
-       * Return a sum of weights of the moves.
-       * @param a vector of WMoves
-       */
-      int getSumOfWeights(const WMoveContainer& moves);
-
-      /**
-       * Remove wmoves from the moves, weights of which are less than the criteria value.
-       * @param a vector of WMoves
-       * @param criteria a weight value
-       */
-      void deleteLessWeightedMoves(WMoveContainer& moves, const int criteria);
     }
   } // namespace record
 } // namespace osl

@@ -9,8 +9,6 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <iostream>
 
-using namespace osl;
-
 class OpeningBookTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(OpeningBookTest);
@@ -19,9 +17,6 @@ class OpeningBookTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testCompactBoard);
   CPPUNIT_TEST(testCompactBoardOrder);
-  CPPUNIT_TEST(testGetMaxWeight);
-  CPPUNIT_TEST(testSumOfWeights);
-  CPPUNIT_TEST(testDeleteLessWeightedMoves);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testOpen();
@@ -29,9 +24,6 @@ public:
   void testMove();
   void testCompactBoard();
   void testCompactBoardOrder();
-  void testGetMaxWeight();
-  void testSumOfWeights();
-  void testDeleteLessWeightedMoves();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(OpeningBookTest);
@@ -188,81 +180,6 @@ void OpeningBookTest::testCompactBoardOrder()
     }
   }
 }
-
-void OpeningBookTest::testGetMaxWeight()
-{
-  record::opening::WMoveContainer wmoves;
-  CPPUNIT_ASSERT_EQUAL(0, record::opening::getMaxWeight(wmoves));
-
-  const Move m76fu(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm76fu(m76fu, 1, 200);
-  wmoves.push_back(wm76fu);
-  CPPUNIT_ASSERT_EQUAL(200, record::opening::getMaxWeight(wmoves));
-
-  const Move m26fu(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm26fu(m26fu, 2, 100);
-  wmoves.push_back(wm26fu);
-  CPPUNIT_ASSERT_EQUAL(200, record::opening::getMaxWeight(wmoves));
-
-  const Move m36fu(Position(3,7),Position(3,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm36fu(m36fu, 3, 300);
-  wmoves.push_back(wm36fu);
-  CPPUNIT_ASSERT_EQUAL(300, record::opening::getMaxWeight(wmoves));
-}
-
-void OpeningBookTest::testSumOfWeights()
-{
-  record::opening::WMoveContainer wmoves;
-  CPPUNIT_ASSERT_EQUAL(0, record::opening::getMaxWeight(wmoves));
-
-  const Move m76fu(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm76fu(m76fu, 1, 200);
-  wmoves.push_back(wm76fu);
-  CPPUNIT_ASSERT_EQUAL(200, record::opening::getSumOfWeights(wmoves));
-
-  const Move m26fu(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm26fu(m26fu, 2, 100);
-  wmoves.push_back(wm26fu);
-  CPPUNIT_ASSERT_EQUAL(300, record::opening::getSumOfWeights(wmoves));
-
-  const Move m36fu(Position(3,7),Position(3,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const record::opening::WMove wm36fu(m36fu, 3, 300);
-  wmoves.push_back(wm36fu);
-  CPPUNIT_ASSERT_EQUAL(600, record::opening::getSumOfWeights(wmoves));
-}
-
-void OpeningBookTest::testDeleteLessWeightedMoves()
-{
-  const Move m76fu(Position(7,7),Position(7,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const Move m26fu(Position(2,7),Position(2,6),PAWN,PTYPE_EMPTY,false,BLACK);
-  const Move m36fu(Position(3,7),Position(3,6),PAWN,PTYPE_EMPTY,false,BLACK);
-
-  const record::opening::WMove wm76fu(m76fu, 1, 300);
-  const record::opening::WMove wm26fu(m26fu, 2, 200);
-  const record::opening::WMove wm36fu(m36fu, 3, 100);
-
-  // test 0
-  record::opening::WMoveContainer wmoves0;
-  record::opening::deleteLessWeightedMoves(wmoves0, 100);
-  CPPUNIT_ASSERT_EQUAL((size_t)0u, wmoves0.size());
-
-  // test many
-  record::opening::WMoveContainer wmoves2;
-  wmoves2.push_back(wm76fu);
-  wmoves2.push_back(wm26fu);
-  record::opening::deleteLessWeightedMoves(wmoves2, 100);
-  CPPUNIT_ASSERT_EQUAL((size_t)2u, wmoves2.size());
-  record::opening::deleteLessWeightedMoves(wmoves2, 200);
-  CPPUNIT_ASSERT_EQUAL((size_t)2u, wmoves2.size());
-  record::opening::deleteLessWeightedMoves(wmoves2, 201);
-  CPPUNIT_ASSERT_EQUAL((size_t)1u, wmoves2.size());
-  const record::opening::WMove wm1 = wmoves2.back();
-  CPPUNIT_ASSERT_EQUAL(m76fu, wm1.getMove());
-  record::opening::deleteLessWeightedMoves(wmoves2, 500);
-  CPPUNIT_ASSERT_EQUAL((size_t)0u, wmoves2.size());
-
-}
-
 // ;;; local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
