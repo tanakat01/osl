@@ -32,12 +32,8 @@ namespace osl
       bool verbose;
       osl::stack<int> state_stack;
       const osl::Move selectMoveAtRandom(const std::vector<osl::record::opening::WMove>& moves) const;
-      const int weight_coef_for_the_initial_move;
-      const int weight_coef;
     public:
-      explicit WeightTracer(WeightedBook&, bool verbose=false, 
-                            const int weight_coef_for_the_initial_move = 16,
-                            const int weight_coef = 10);
+      explicit WeightTracer(WeightedBook&, bool verbose=false);
       WeightTracer(const WeightTracer&);
       OpeningBookTracer* clone() const;
 
@@ -54,12 +50,8 @@ namespace osl
       /**< select a move from topn moves */
       const int topn;
     public:
-      explicit DeterminateWeightTracer(WeightedBook& book, bool verbose=false, const int topn=1,
-                                       const int weight_coef_for_the_initial_move = 16,
-                                       const int weight_coef = 10)
-        : WeightTracer(book, verbose, weight_coef_for_the_initial_move, weight_coef), 
-          topn(topn)
-      {} 
+      explicit DeterminateWeightTracer(WeightedBook& book, bool verbose=false, const int topn=1)
+        : WeightTracer(book, verbose), topn(topn) {} 
       DeterminateWeightTracer(const DeterminateWeightTracer& copy)
         : WeightTracer(copy), topn(copy.getTopn()) {}
       OpeningBookTracer* clone() const;
