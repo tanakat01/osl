@@ -8,7 +8,8 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/oslConfig.h"
-#ifndef MINIMAL
+
+#ifdef SHOW_PROBE_COUNTER
 #include <iostream>
 #endif
 
@@ -366,7 +367,7 @@ std::ostream& osl::search::operator<<(std::ostream& os,osl::search::StateElement
   return os << "Stand(" << mps.stand << ") ]\n" << std::endl;
 }
 
-#ifndef MINIMAL
+#ifdef SHOW_PROBE_COUNTER
 struct ProbeCounter{
 #ifdef OSL_USE_RACE_DETECTOR
   osl::LightMutex mutex;
@@ -418,7 +419,7 @@ probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& h
       elements.addMyMove(m2);
       existNormal=true;
     }
-#ifndef MINIMAL
+#ifdef SHOW_PROBE_COUNTER
     probeCounter.incCheck(i);
 #endif
     // i==1 -- checkCount=1
@@ -429,7 +430,7 @@ probe(osl::state::NumEffectState const& state,osl::container::MoveStack const& h
        existNormal && 
        elements.canReject<P>(state,notRejectSennichite,notRootMove,m)
        ){
-#ifndef MINIMAL
+#ifdef SHOW_PROBE_COUNTER
       probeCounter.incHit(i);
 #endif
       return true;
