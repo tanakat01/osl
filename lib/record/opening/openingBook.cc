@@ -2,7 +2,6 @@
 #include "osl/record/record.h"
 #include "osl/record/compactBoard.h"
 #include "osl/apply_move/applyMove.h"
-#include <boost/foreach.hpp>
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_int.hpp>
 #include <algorithm>
@@ -127,7 +126,7 @@ WeightedBook::seek(int offset)
   ifs.seekg(offset,std::ios::beg);
 }
 
-osl::record::opening::WMoveContainer osl::record::opening::
+osl::record::opening::WeightedBook::WMoveContainer osl::record::opening::
 WeightedBook::getMoves(int stateIndex, const bool visit_zero)
 {
   assert(stateIndex >= 0);
@@ -336,51 +335,6 @@ WeightedBook::getParents(const int target_state_index)
   } // while loop
 
   return ret;
-}
-
-// ==============================================
-// Utility functions
-// ==============================================
-
-int osl::record::opening::getMaxWeight(const osl::record::opening::WMoveContainer& moves)
-{
-  int max_weight = 0;
-  BOOST_FOREACH(const osl::record::opening::WMove& wmove, moves) {
-    if (max_weight < wmove.getWeight()) {
-      max_weight = wmove.getWeight();
-    }
-  }
-  return max_weight;
-}
-
-int osl::record::opening::getSumOfWeights(const osl::record::opening::WMoveContainer& moves)
-{
-  int sum = 0;
-  BOOST_FOREACH(const osl::record::opening::WMove& wmove, moves) {
-    sum += wmove.getWeight();
-  }
-  return sum;
-}
-
-struct WeightLessThan
-{
-  int criteria;
-
-  explicit WeightLessThan(const int criteria)
-    : criteria(criteria)
-  {}
-
-  bool operator()(const osl::record::opening::WMove& wmove) const
-  {
-    return (wmove.getWeight() < criteria ? true : false);
-  }
-};
-
-void osl::record::opening::deleteLessWeightedMoves(WMoveContainer& wmoves,
-                                                   const int criteria)
-{
-  wmoves.erase(std::remove_if(wmoves.begin(), wmoves.end(), WeightLessThan(criteria)), 
-               wmoves.end());
 }
 
 // ;;; Local Variables:
