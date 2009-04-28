@@ -12,13 +12,9 @@
 #include <ctime>
 
 osl::game_playing::
-WeightTracer::WeightTracer(WeightedBook& b, bool v,
-                           const int weight_coef_for_the_initial_move,
-                           const int weight_coef)
+WeightTracer::WeightTracer(WeightedBook& b, bool v)
   : book(b), state_index(b.getStartState()), start_index(b.getStartState()),
-    turn(BLACK), verbose(v),
-    weight_coef_for_the_initial_move(weight_coef_for_the_initial_move),
-    weight_coef(weight_coef)
+    turn(BLACK), verbose(v)
 {
 }
 
@@ -27,9 +23,7 @@ WeightTracer::WeightTracer(const WeightTracer& copy)
   : OpeningBookTracer(copy),
     book(copy.book), state_index(copy.state_index), 
     start_index(copy.start_index), turn(copy.turn), 
-    verbose(copy.verbose), state_stack(copy.state_stack),
-    weight_coef_for_the_initial_move(copy.weight_coef_for_the_initial_move),
-    weight_coef(copy.weight_coef)
+    verbose(copy.verbose), state_stack(copy.state_stack)
 {
 }
 
@@ -94,9 +88,6 @@ WeightTracer::isOutOfBook() const
 const osl::Move osl::game_playing::
 WeightTracer::selectMoveAtRandom(const std::vector<osl::record::opening::WMove>& moves) const
 {
-  if (verbose)
-    std::cerr << "book " << moves.size() << " candidates\n" << std::endl;
-
   int max_weight_index = 0;
   int max_weight = 0;
   int sum = 0;
@@ -146,13 +137,7 @@ WeightTracer::selectMove() const
   record::opening::WMoveContainer moves = book.getMoves(state_index);
   const int max_weight = record::opening::getMaxWeight(moves);
 
-  int coef = ((state_index == start_index) ? 
-                    weight_coef_for_the_initial_move : weight_coef);
-  assert(coef > 0);
-  if (coef <= 0) {
-    std::cerr << "ERROR: invalid coef: " << coef << "\n";
-    coef = 10;
-  }
+  const int coef = (state_index == start_index) ? 16 : 10;
   record::opening::deleteLessWeightedMoves(moves, max_weight/coef);
   const int sum = record::opening::getSumOfWeights(moves);
 
