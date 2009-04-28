@@ -73,7 +73,7 @@ int main(int argc, char **argv)
   if (vm.count("input-file"))
   {
     const std::vector<std::string> temp = vm["input-file"].as<std::vector<std::string> >();
-    files.insert(files.end(), tmep.begin(), temp.end());
+    files.insert(files.end(), temp.begin(), temp.end());
   }
   else
   {
