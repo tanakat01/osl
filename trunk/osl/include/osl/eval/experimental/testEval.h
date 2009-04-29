@@ -72,6 +72,7 @@ namespace osl
 	CArray<PieceMask, 2> pin_mask;
 	CArray<PieceMask, 2> effect25; // index: owner of king
 	CArray<PieceMask, 2> effect25_supported; // index: owner of king
+	CArray<int, 5>  black_vertical, white_vertical;
 	// flat
 	int progress_independent_value, // should be renamed to piece
 	  recalculated_value, piece_pair_value;

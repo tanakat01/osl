@@ -518,9 +518,12 @@ void
   int &attack_piece,
   int &defense_effect,
   int &defense_piece,
-  int &attack_piece_supported)
+  int &attack_piece_supported,
+  CArray<int, 5> &verticals)
 {
-  const Position king = state.getKingPosition(alt(Attack));
+  verticals.fill((1 << 5) - 1);
+  const Player Defense = PlayerTraits<Attack>::opponent;
+  const Position king = state.getKingPosition(Defense);
   const int min_x = std::max(1, king.x() - 2);
   const int max_x = std::min(9, king.x() + 2);
   const int min_y = std::max(1, king.y() - 2);
@@ -530,12 +533,18 @@ void
   int defense_count = 0;
   for (int y = min_y; y <= max_y; ++y)
   {
+    const int y_diff = y - king.y();
     for (int x = min_x; x <= max_x; ++x)
     {
       const Position target(x, y);
-      attack_count += state.countEffect(Attack, target);
+      const int count = state.countEffect(Attack, target);
+      attack_count += count;
       defense_count += state.countEffect(alt(Attack), target);
       mask |= state.getEffect(target);
+      const int x_diff = king.x() - x;
+      verticals[(Defense == BLACK ? 2 - x_diff : 2 + x_diff)] &=
+	(~((count != 0 ? 0 : 1) << (Defense == BLACK ? y_diff + 2 :
+				    -y_diff + 2)));
     }
   }
   attack_effect = std::min(127, attack_count);
@@ -1417,6 +1426,71 @@ KingMobilitySum::eval(const NumEffectState &state)
 }  
 
 
+osl::misc::CArray<MultiInt, 8192>
+osl::eval::experimental::King25BothSide::table;
+osl::misc::CArray<MultiInt, 40960>
+osl::eval::experimental::King25BothSide::x_table;
+osl::misc::CArray<MultiInt, 73728>
+osl::eval::experimental::King25BothSide::y_table;
+
+void osl::eval::experimental::King25BothSide::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::King25BothSideX::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      King25BothSide::x_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::King25BothSideY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      King25BothSide::y_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+King25BothSide::eval(const NumEffectState &state,
+		     const CArray<int, 5> &black,
+		     const CArray<int, 5> &white)
+{
+  const CArray<Position,2> kings = {{ 
+      state.getKingPosition<BLACK>(),
+      state.getKingPosition<WHITE>(),
+    }};
+  MultiInt result;
+  for (int i = 0; i <= 2; i++)
+  {
+    for (int j = 2; j <= 4; j++)
+    {
+      if (i == 2 && j ==2)
+	continue;
+      const int second = i == 2 ? j - 1 : j;
+      const int index_black = index(black[i], black[j], i * 3 + second - 2);
+      const int index_white = index(white[i], white[j], i * 3 + second - 2);
+      result += (table[index_black] +
+		 x_table[indexX<BLACK>(kings[BLACK], black[i], black[j], i, j)] +
+		 y_table[indexY<BLACK>(kings[BLACK], black[i], black[j], i * 3 + second - 2)] -
+		 table[index_white] -
+		 x_table[indexX<WHITE>(kings[WHITE], white[i], white[j], i, j)] -
+		 y_table[indexY<WHITE>(kings[WHITE], white[i], white[j], i * 3 + second - 2)]);
+    }
+  }
+  return result;
+}
+
+
 namespace osl
 {
   namespace eval
@@ -1436,8 +1510,8 @@ namespace osl
       template class King25EmptyAbs<true>;
       template class King25EmptyAbs<false>;
 
-      template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&);
-      template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&);
+      template void King25EffectBoth::countEffectAndPiecesBoth<BLACK>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&, CArray<int, 5>&);
+      template void King25EffectBoth::countEffectAndPiecesBoth<WHITE>(const NumEffectState&, PieceMask&, PieceMask&, int&, int&, int&, int&, int&, CArray<int, 5>&);
     }
   }
 }
