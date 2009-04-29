@@ -10,6 +10,9 @@
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #endif
+#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
+#  include "osl/stat/ratio.h"
+#endif
 #include <iostream>
 #define DFPN_SHARE_TABLE
 
@@ -274,11 +277,13 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   Dfpn& dfpn = local->dfpn[P];
   const OraclePool::List l = shared->pool[P].probe(state);
   const PieceStand attack_stand = (P==BLACK) ? key.blackStand() : PieceStand(WHITE, state);
+  int num_tried = 0;
   for (size_t i=0; i<l.size(); ++i)
   {
     if (! attack_stand.isSuperiorOrEqualTo(l[i].proof_pieces)
 	|| l[i].in_check != state.inCheck())
       continue;
+    ++num_tried;
     const ProofDisproof pdp = (node_limit > 20)
       ? dfpn.tryProof(state, key, path, l[i].oracle, l[i].id, best_move, last_move)
       : dfpn.tryProofLight(state, key, path, l[i].oracle, l[i].id, best_move, last_move);
@@ -294,11 +299,15 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
     if (pdp.isFinal())
       return pdp.isCheckmateSuccess();
   }
-  if (node_limit == 0 && l.size()) 
-    return false;			// already seen table
+  if (node_limit == 0 && num_tried) 
+    return false;			// already tested table
   const ProofDisproof table_pdp = dfpn.hasCheckmateMove(state, key, path, 0, best_move, last_move);
   if (table_pdp.isCheckmateSuccess())
     return true;
+#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
+  static stat::Ratio migration_success("migration_success", true);
+  bool need_migration = false;
+#endif
   // local
   if (node_limit < 80) {
     if (local->table_small[P].totalSize() >= local_table_growth_limit) {
@@ -312,6 +321,9 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
     if (! pdp.isCheckmateSuccess())
       return false;
     // fall through if checkmate success (TODO: efficient proof tree migration)
+#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
+    need_migration = true;
+#endif
   }
   // main
   PieceStand proof_pieces;
@@ -321,7 +333,10 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   shared->addMainNodeCount(count);
   if (pdp.isCheckmateSuccess())
     shared->pool[P].addProof(state, key, proof_pieces);
-
+#ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
+  if (need_migration)
+    migration_success.add(pdp.isCheckmateSuccess());
+#endif
   return pdp.isCheckmateSuccess();
 }
 
