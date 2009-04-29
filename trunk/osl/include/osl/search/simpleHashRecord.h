@@ -103,6 +103,7 @@ namespace osl
       }
       void setBestMove(Move m) 
       {
+	assert(! m.isInvalid());
 	// 普通の更新はsetLowerBoundで。
 	best_move = SearchMove(MoveLogProb(m, 100));
 	qrecord.best_move = m;
