@@ -1133,36 +1133,36 @@ namespace osl
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
-	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	  return Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
 	    count - 1;
 	}
 	static int indexBoardCount(Ptype ptype, int count)
 	{
-	  return unpromote(ptype) + isPromoted(ptype) ? 40 : 0 + 80 +
+	  return Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 + 80 +
 	    count - 1;
 	}
 	static int indexCountX(Ptype ptype, int count, int x)
 	{
 	  return x - 1 + 5 *
-	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
 	     count - 1);
 	}
 	static int indexCountY(Ptype ptype, int count, int y)
 	{
 	  return y - 1 + 9 *
-	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
 	     count - 1) + 800;
 	}
 	static int indexBoardCountX(Ptype ptype, int count, int x)
 	{
 	  return x - 1 + 5 *
-	  (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
 	   count - 1) + 400;
 	}
 	static int indexBoardCountY(Ptype ptype, int count, int y)
 	{
 	  return y - 1 + 9 *
-	    (unpromote(ptype) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
 	     count - 1) + 720 + 800;
 	}
 	template <int Sign>

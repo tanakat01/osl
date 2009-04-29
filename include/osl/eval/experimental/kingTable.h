@@ -158,7 +158,8 @@ namespace osl
 	  int &attack_piece,
 	  int &defense_effect,
 	  int &defence_piece,
-	  int &attack_piece_supported);
+	  int &attack_piece_supported,
+	  CArray<int, 5> &effect_vertical);
 	enum { DIM = 17 * 128 * 2};
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
@@ -759,6 +760,71 @@ namespace osl
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state);
 	static CArray<MultiInt, 45*33> table;
+      };
+
+      class King25BothSide
+      {
+	friend class King25BothSideX;
+	friend class King25BothSideY;
+      public:
+	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray<int, 5> &black,
+			     const CArray<int, 5> &white);
+      private:
+	static int index(int effect1, int effect2, int i)
+	{
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return effect1 + 32 * (effect2 + 32 * i);
+	}
+	template <Player P>
+	static int indexX(Position king, int effect1, int effect2,
+			  int i, int j)
+	{
+	  const int king_x = (king.x() >= 6 ? 10 - king.x() : king.x());
+	  if ((P == BLACK && king.x() > 5) ||
+	      (P == WHITE && king.x() < 5))
+	  {
+	    const int tmp = effect1;
+	    effect1 = effect2;
+	    effect2 = tmp;
+	    const int tmp2 = i;
+	    i = 4 - j;
+	    j = 4 - tmp2;
+	  }
+	  if (i == 2)
+	    --j;
+	  const int combination = (i * 3 + j - 2);
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return king_x - 1 + 5 * (effect1 + 32 *
+				   (effect2 + 32 * combination));
+	}
+	template <Player P>
+	static int indexY(Position king, int effect1, int effect2, int i)
+	{
+	  const int king_y = (P == BLACK ? king.y() : 10 - king.y());
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return king_y - 1 + 9 *(effect1 + 32 * (effect2 + 32 * i));
+	}
+	static CArray<MultiInt, 8192> table;
+	static CArray<MultiInt, 40960> x_table;
+	static CArray<MultiInt, 73728> y_table;
+      };
+      class King25BothSideX
+      {
+      public:
+	enum { ONE_DIM = 40960, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class King25BothSideY
+      {
+      public:
+	enum { ONE_DIM = 73728, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
     }
   }
