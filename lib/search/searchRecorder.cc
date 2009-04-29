@@ -36,7 +36,7 @@ void osl::search::
 CountRecorder::recordInvalidMoveInTable(const SimpleState& state,
 					const MoveLogProb& move, int limit) const
 {
-  std::cerr << "?? invalid move in table " << move.getMove() 
+  std::cerr << "?? invalid move in table " << move.getMove() << " " << move.getLogProb()
 	    << " limit " << limit << "\n"
 	    << state;
 }

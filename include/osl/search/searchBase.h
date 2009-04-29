@@ -57,8 +57,8 @@ namespace osl
       {
 	if ((limit < move.getLogProb()) || (! move.validMove()))
 	  return false;
-	if (move.getMove().isPass())
-	  return false;		// TODO: この条件分岐は取れそうな気がする
+	if (! move.getMove().isNormal())
+	  return false;
 	const bool valid
 	  = ((move.getMove().player() == state.getTurn())
 	     && state.isAlmostValidMove<false>(move.getMove()));
