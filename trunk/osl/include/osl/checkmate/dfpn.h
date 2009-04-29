@@ -47,7 +47,7 @@ namespace osl
       Player attack() const;
     private:
 #ifdef OSL_SMP
-      static const int DIVSIZE=64;
+      static const int DIVSIZE=256;
       typedef osl::misc::LightMutex Mutex;
       // typedef boost::mutex Mutex;
       // TODO: boost::thread::shared_lock (available version >= 1.35) for multi read accessess

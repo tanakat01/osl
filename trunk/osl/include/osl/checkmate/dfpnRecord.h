@@ -13,22 +13,22 @@ namespace osl
     struct DfpnRecordBase
     {
       ProofDisproof proof_disproof;
+      uint64_t solved;		// 手番に否定的に結果が判明したリスト loop は除く
       Move best_move;
       PieceStand proof_pieces;
-      enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
-      ProofPiecesType proof_pieces_set;
-      size_t node_count, tried_oracle;
-      char need_full_width, false_branch;
+      unsigned int node_count, tried_oracle;
       Move last_move;		// 簡易: 無限ループ回避
-      uint64_t solved;		// 手番に否定的に結果が判明したリスト loop は除く
       /** solved のmax */
       PieceStand proof_pieces_candidate;
       unsigned int min_pdp;	// solved のmin
       Position last_to;
+      enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
+      ProofPiecesType proof_pieces_set;
+      char need_full_width, false_branch;
 
       DfpnRecordBase() 
-	: proof_pieces_set(UNSET), node_count(0), tried_oracle(0), 
-	  need_full_width(false), false_branch(false), solved(0), min_pdp(ProofDisproof::PROOF_MAX)
+	: solved(0), node_count(0), tried_oracle(0), min_pdp(ProofDisproof::PROOF_MAX),
+	  proof_pieces_set(UNSET), need_full_width(false), false_branch(false)
       {
       }
     };
