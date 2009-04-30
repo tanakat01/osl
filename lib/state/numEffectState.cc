@@ -253,8 +253,10 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
       if (! changed_all.test(sq))
       {
 	if (getEffect(sq) != prev.getEffect(sq)) {
+#ifndef MINIMAL
 	  if (show_error)
 	    std::cerr << "changedEffects unset\n" << *this << moved << sq << "\n";	  
+#endif
 	  return false;
 	}
       }
@@ -265,8 +267,10 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 	{
 	  if ((getEffect(sq) & getOnBoardMask(pl))
 	      != (prev.getEffect(sq) & prev.getOnBoardMask(pl))) {
+#ifndef MINIMAL
 	    if (show_error)
-	      std::cerr << "changedEffects unset for " << pl << "\n" << *this << moved << sq << "\n";	  
+	      std::cerr << "changedEffects unset for " << pl << "\n" << *this << moved << sq << "\n";
+#endif
 	    return false;
 	  }
 	}
@@ -279,9 +283,11 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
     if (each_effect[i] == prev_effect[i])
       continue;
     if (! changed_effect_pieces.test(i)) {
+#ifndef MINIMAL
       if (show_error)
 	std::cerr << "changedPieces() unset\n" << *this << moved << i 
 		  << " " << each_effect[i] << " != " <<  prev_effect[i] << "\n";
+#endif
       return false;
     }
   }
@@ -295,9 +301,11 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 	continue;		// captured
       if (prev.effectedMask(pl).test(i) != effectedMask(pl).test(i)) {
 	if (! effectedChanged(pl).test(i)) {
+#ifndef MINIMAL
 	  if (show_error)
 	    std::cerr << "effectedChanged(" << pl << ") unset\n" << *this << moved << i 
 		      << " " << prev.effectedChanged(pl) << " != " << prev.effectedChanged(WHITE) << "\n";
+#endif
 	  return false;
 	}
       }
