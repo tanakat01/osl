@@ -352,7 +352,7 @@ threadWait(int thread_id, int waiting)
 
 template <class EvalT>
 bool osl::search::AlphaBeta2Parallel<EvalT>::
-split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id)
+split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id, int max_split)
 {
   TreeInfo *pinfo = &info[tree_id];
 #if DEBUG_SMP > 2
@@ -392,8 +392,12 @@ split(AlphaBeta2Tree<EvalT> *tree, int tree_id, int thread_id)
       info[child_id].parent = tree_id;
       pinfo->nprocs++;
     }
+    if (max_split <= 0)
+      max_split = std::max(max_threads/2, max_thread_group);
+    else
+      max_split = std::min(max_split, std::max(max_threads/2, max_thread_group));
     for (int tid = 0;
-	 tid < max_threads && nblocks < max_thread_group;
+	 tid < max_threads && nblocks < max_split;
 	 ++tid) {    
       assert(pinfo->siblings[tid] == 0 || tid == thread_id);
       if (job[tid] || tid == thread_id) 	// he is working
@@ -641,7 +645,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
   info->move_index = start;
   info->turn = P;
   info->best_move = best_move;
-  if (! shared->split(this, id, info->thread_id)) {
+  if (! shared->split(this, id, info->thread_id, -1)) {
     shared->cancelled_splits.inc();
     throw AlphaBeta2ParallelCommon::SplitFailed();
   }
@@ -790,7 +794,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
   info->best_move = best_move;
   info->alpha_update = alpha_update;
   info->last_alpha_update = last_alpha_update;
-  if (! shared->split(this, id, info->thread_id)) {
+  if (! shared->split(this, id, info->thread_id, shared->max_thread_group)) {
 #if DEBUG_SMP > 2
     boost::mutex::scoped_lock lk(shared->lock_io);
     std::cerr << "failed split " << id << " turn " << P << "\n";
