@@ -745,7 +745,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       shared->parallel_abort.inc();
     }
     LightMutex::scoped_lock lk(parent->lock);
-    if (! stopping() && eval::betterThan(P, result, parent->search_value)) {
+    if (/*! stopping() &&*/ eval::betterThan(P, result, parent->search_value)) {
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;

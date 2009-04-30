@@ -82,6 +82,8 @@ AlphaBeta2Tree(const AlphaBeta2Tree<EvalT>& src, AlphaBeta2Parallel<EvalT> *)
     SearchState2(src), SearchTimer(src), AlphaBeta2Common<EvalT>(src), 
     node_count(0), shared(src.shared), shared_root(src.shared_root)
 {
+  for (size_t i=0; i<pv.size(); ++i)
+    pv[i].clear();
 }
 
 template <class EvalT>
@@ -802,6 +804,7 @@ register_table:
   }
   return best_value;
 move_generation_failure:
+  pv[this->curDepth()].clear();
   // 手を生成できなかった
   // limit が 200 未満だった場合と，以上だったが move generator が limit 以下の手を生成できなかった場合ここに来る
   best_value = quiesce<P>(w);
@@ -1231,6 +1234,17 @@ showPV(std::ostream& os, int result, Move m, bool stable) const
     os << record::csa::show(pv[0][i]);
   }
   os << std::endl;
+
+#ifdef DEBUG_PV
+  NumEffectState s = state();
+  for (size_t i=0; i<pv[0].size(); ++i) {
+    if (! pv[0][i].isPass() && ! s.isValidMove(pv[0][i])) {
+      std::cerr << "root pv error " << pv[0][i] << " " << i << "\n";
+      break;
+    }
+    ApplyMoveOfTurn::doMove(s, pv[0][i]);
+  }
+#endif
 }
 
 template <class EvalT>
