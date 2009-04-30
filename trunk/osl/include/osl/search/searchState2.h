@@ -414,7 +414,7 @@ namespace osl
 	const int depth = curDepth();
 	pv[depth].clear();
       }
-      static void makePV(PVVector& parent, Move m, PVVector& pv);
+      void makePV(PVVector& parent, Move m, PVVector& pv) const;
       /** turn の側が連続王手で詰ろを逃れている回数 */
       int countCheckAfterThreatmate(Player turn, int depth=1) const
       {

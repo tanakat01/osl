@@ -134,11 +134,26 @@ SearchState2Core::abort(Move best_move) const
   return false;
 }
 
-void osl::search::SearchState2Core::makePV(PVVector& parent, Move m, PVVector& pv)
+void osl::search::SearchState2Core::makePV(PVVector& parent, Move m, PVVector& pv) const
 {
   parent.clear();
   parent.push_back(m);
   parent.push_back(pv.begin(), pv.end());
+#ifdef DEBUG_PV
+  NumEffectState s = state();
+  for (size_t i=0; i<parent.size(); ++i) {
+    if (! parent[i].isPass() && ! s.isValidMove(parent[i])) {
+      std::cerr << "best move error " << parent[i] << " " << i << "\n";
+      std::cerr << state();
+      for (size_t j=0; j<parent.size(); ++j)
+	std::cerr << parent[j] << " ";
+      std::cerr << "\n";
+      ::abort();
+      break;
+    }
+    ApplyMoveOfTurn::doMove(s, parent[i]);
+  }
+#endif
 }
 
 /* ------------------------------------------------------------------------- */
