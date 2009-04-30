@@ -121,7 +121,7 @@ namespace osl
       void search(int tree_id);
       void threadWait(int thread_id, int waiting);
       /** @return true if search finished after successful split, false if split failed */
-      bool split(tree_t *tree, int tree_id, int thread_id);
+      bool split(tree_t *tree, int tree_id, int thread_id, int max_split);
       void stopThread(int tree_id);
       void copyToParent(int parent, int child);
       /** @return 0 failed, block_id otherwise */
