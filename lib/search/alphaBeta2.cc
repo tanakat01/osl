@@ -1285,6 +1285,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
   testStop();
+  pv[curDepth()+1].clear();
   // TODO: more efficient way to find foul
   if (! move.isPass() ){
     if(MoveStackRejections::probe<P>(state(),history(),curDepth(),move,w.alpha(P),repetitionCounter().checkCount(alt(P)))){
