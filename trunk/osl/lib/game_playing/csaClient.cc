@@ -146,8 +146,8 @@ CsaClient::processComputerMove(const MoveWithComment& selected,
     {
       if (best_move.isNormal())
 	std::cerr << "error: prefer resign to illegal move " << best_move << " code " << state->isIllegal(best_move) << "\n";
-      os << "%TORYO\n";
-      logger->resign(state->state().getTurn());
+      logger->writeComment("error: prefer abort to play illegal move");
+      abort();
     }
     throw EndGame();
   }
