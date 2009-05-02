@@ -354,6 +354,7 @@ TestEval::TestEval(const NumEffectState &state)
   updateGoldSilverNearKing(state);
 
   ptype_count.fill(0);
+  ptypeo_mask=0u;
   ptype_board_count.fill(0);
   for (int i = 0; i < Piece::SIZE; ++i)
   {
@@ -361,6 +362,7 @@ TestEval::TestEval(const NumEffectState &state)
     if (piece.ptype() == KING)
       continue;
     ++ptype_count[piece.owner()][piece.ptype()];
+    ptypeo_mask |= 1<<(piece.ptypeO()-PTYPEO_MIN);
     if (piece.isOnBoard())
       ++ptype_board_count[piece.owner()][piece.ptype()];
   }
@@ -462,7 +464,9 @@ TestEval::TestEval(const NumEffectState &state)
 
     recalculated_stage_value = result;
     recalculated_stage_value += result_y + result_supported + result_supported_y;
-    recalculated_stage_value+=KingRookBishop::eval(state);
+    king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(state);
+    king_rook_bishop[WHITE]=KingRookBishop::evalOne<WHITE>(state);
+    recalculated_stage_value+=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
     recalculated_stage_value+=KingXBlocked3::eval(state);
   }
 
@@ -490,11 +494,11 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(state,
 							  gs_near_king_count);
-  recalculated_stage_value += PtypeCombination::eval(ptype_count);
+  recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
   recalculated_stage_value += PieceStandCombinationBoth::eval(state);
-  recalculated_stage_value += King25BothSide::eval(state,
-						   black_vertical,
-						   white_vertical);
+  king25_both_side[BLACK]=King25BothSide::evalOne<BLACK>(state,black_vertical);
+  king25_both_side[WHITE]=King25BothSide::evalOne<WHITE>(state,white_vertical);
+  recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -556,7 +560,11 @@ TestEval::expect(const NumEffectState &state, Move move) const
 {
   if (move.isPass())
     return value();
-  int value = PieceEval::evalWithUpdate(state, move, progress_independent_value);
+  int value;
+  if(move.player()==BLACK)
+    value = PieceEval::evalWithUpdate<BLACK>(state, move, progress_independent_value);
+  else
+    value = PieceEval::evalWithUpdate<WHITE>(state, move, progress_independent_value);
 
 #ifdef USE_TEST_PROGRESS
   return roundUp(value * TestProgress::maxProgress() +
@@ -598,29 +606,29 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
     Ptype base = unpromote(captured);
     if (base == PAWN)
     {
-      if (last_move.player() == BLACK)
+      if (P == BLACK)
 	++black_pawn_count;
       else
 	--black_pawn_count;
     }
     else
     {
-      ++non_pawn_stand_count[last_move.player()];
+      ++non_pawn_stand_count[P];
     }
     if (captured == PAWN)
     {
-      pawns[alt(last_move.player())][last_move.to().x() - 1] = 0;
+      pawns[alt(P)][last_move.to().x() - 1] = 0;
     }
     if (isMajorBasic(base))
     {
-      if (last_move.player() == BLACK)
+      if (P == BLACK)
 	++black_major_count;
       else
 	--black_major_count;
     }
     if (base == GOLD)
     {
-      if (last_move.player() == BLACK)
+      if (P == BLACK)
 	++black_gold_count;
       else
 	--black_gold_count;
@@ -664,15 +672,15 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   }
   if (last_move.isDrop() && last_move.ptype() != PAWN)
   {
-    --non_pawn_stand_count[last_move.player()];
+    --non_pawn_stand_count[P];
   }
   if (last_move.ptype() == PPAWN && last_move.isPromote())
   {
-    pawns[last_move.player()][last_move.from().x() - 1] = 0;
+    pawns[P][last_move.from().x() - 1] = 0;
   }
   if (last_move.ptype() == PAWN)
   {
-    pawns[last_move.player()][last_move.to().x() - 1] = last_move.to().y();
+    pawns[P][last_move.to().x() - 1] = last_move.to().y();
   }
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   {
@@ -683,46 +691,55 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 	(effect25_supported[WHITE] & new_state.effectedMask(BLACK)) !=
 	effect25_supported[WHITE] ||
 	(~effect25_supported[WHITE] & effect25[WHITE] & ~new_state.effectedMask(BLACK)) !=
-	(~effect25_supported[WHITE] & effect25[WHITE]))
+	(~effect25_supported[WHITE] & effect25[WHITE])){
       King25EffectBoth::countEffectAndPiecesBoth<BLACK>(
 	new_state, effect25[WHITE], effect25_supported[WHITE],
 	black_attack_effect, black_attack_piece,
 	white_defense_effect, white_defense_piece,
 	black_attack_supported_piece, white_vertical);
+      king25_both_side[WHITE]=King25BothSide::evalOne<WHITE>(new_state,white_vertical);
+    }
     if (update_white ||
 	(effect25_supported[BLACK] & new_state.effectedMask(WHITE)) !=
 	effect25_supported[BLACK] ||
 	(~effect25_supported[BLACK] & effect25[BLACK] & ~new_state.effectedMask(WHITE)) !=
-	(~effect25_supported[BLACK] & effect25[BLACK]))
+	(~effect25_supported[BLACK] & effect25[BLACK])){
       King25EffectBoth::countEffectAndPiecesBoth<WHITE>(
 	new_state, effect25[BLACK], effect25_supported[BLACK],
 	white_attack_effect, white_attack_piece,
 	black_defense_effect, black_defense_piece,
 	white_attack_supported_piece, black_vertical);
+      king25_both_side[BLACK]=King25BothSide::evalOne<BLACK>(new_state,black_vertical);
+    }
   }
+#ifdef USE_TEST_PROGRESS
+  progress.updateSub<P>(new_state, last_move);
+#else
   progress.update(new_state, last_move);
+#endif
 
   pin_mask[WHITE] = new_state.pin(WHITE);
   pin_mask[BLACK] = new_state.pin(BLACK);
   progress_independent_value =
-    PieceEval::evalWithUpdate(new_state, last_move, progress_independent_value);
+    PieceEval::evalWithUpdate<P>(new_state, last_move, progress_independent_value);
   piece_stand_value =
     PieceStand::evalWithUpdate<P>(new_state, last_move,
 				      piece_stand_value);
   if (new_state.longEffectChanged<ROOK>())
   {
     RookMobilityAll::eval(new_state, rook_mobility);
+    rook_effect = RookEffectBase::eval(new_state);
   }
-  if (new_state.longEffectChanged<ROOK>() ||
-      last_move.ptype() == KING)
+  else if( last_move.ptype() == KING)
   {
     rook_effect = RookEffectBase::eval(new_state);
   }
   if (new_state.longEffectChanged<BISHOP>())
   {
     BishopMobilityAll::eval(new_state, bishop_mobility);
+    bishop_effect = BishopEffectBase::eval(new_state);
   }
-  if (new_state.longEffectChanged<BISHOP>() || last_move.ptype() == KING)
+  else if (last_move.ptype() == KING)
   {
     bishop_effect = BishopEffectBase::eval(new_state);
   }
@@ -822,11 +839,17 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 				   new_state.getKingPosition<WHITE>().y());
     recalculated_stage_value += result;
     recalculated_stage_value += result_y + result_supported + result_supported_y;
-    recalculated_stage_value += KingRookBishop::eval(new_state);
+    if(isMajorNonPieceOK(last_move.ptype()) || 
+       isMajorNonPieceOK(last_move.capturePtype())){ // rook or bishop
+      king_rook_bishop[BLACK]=KingRookBishop::evalOne<BLACK>(new_state);
+      king_rook_bishop[WHITE]=KingRookBishop::evalOne<WHITE>(new_state);
+    }
+    else if(last_move.ptype() == KING){
+      king_rook_bishop[P]=KingRookBishop::evalOne<P>(new_state);
+    }
+    recalculated_stage_value+=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
     recalculated_stage_value += KingXBlocked3::eval(new_state);
-    recalculated_stage_value += King25BothSide::eval(new_state,
-						     black_vertical,
-						     white_vertical);
+  recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
   }
   {
     // optimization memo: 
@@ -882,11 +905,11 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   nosupport = KingPieceRelativeNoSupport::evalWithUpdate(new_state, last_move,
 							 effected_mask,
 							 nosupport);
-  NonPawnAttacked::evalWithUpdateBang(new_state,
+  NonPawnAttacked::evalWithUpdateBang<P>(new_state,
 				      last_move,
 				      effected_mask_for_attacked,
 				      non_pawn_attacked);
-  NonPawnAttackedPtype::evalWithUpdateBang(
+  NonPawnAttackedPtype::evalWithUpdateBang<P>(
     new_state, last_move, effected_mask_for_attacked,
     attacked_mask, non_pawn_attacked_ptype);
   effected_mask[BLACK] =
@@ -911,11 +934,11 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   bishop_head = BishopHead::eval(new_state);
   knight_head = KnightHead::eval(new_state);
   rook_promote_defense = RookPromoteDefense::eval(new_state);
-  PtypeCount::evalWithUpdateBang(new_state,
+  PtypeCount::evalWithUpdateBang<P>(new_state,
 				 last_move, ptype_count, ptype_board_count,
-				 ptype_count_value);
-  PtypeYPawnY::evalWithUpdateBang(new_state, last_move,pawns, ptype_y_pawn_y);
-  recalculated_stage_value += PtypeCombination::eval(ptype_count);
+				 ptype_count_value,ptypeo_mask);
+  PtypeYPawnY::evalWithUpdateBang<P>(new_state, last_move,pawns, ptype_y_pawn_y);
+  recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
   invalidateCache();
 }
 

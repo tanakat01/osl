@@ -229,30 +229,26 @@ PawnAdvanceAll::evalWithUpdateBang(const osl::state::NumEffectState &state,
 
 osl::misc::CArray<osl::MultiInt, 9> osl::eval::experimental::SilverRetreat::table;
 
+template<osl::Player P>
 inline
 bool osl::eval::experimental::
 SilverRetreatBase::canRetreat(const osl::state::NumEffectState &state,
 			      const osl::Piece silver)
 {
-  if (!silver.isOnBoard() || silver.isPromoted())
-    return true;
-
-  if ((silver.owner() == BLACK && silver.position().y() != 9) ||
-      (silver.owner() == WHITE && silver.position().y() != 1))
+  assert(silver.isOnBoard() && !silver.isPromoted());
+  assert(silver.owner()==P);
+  if ((P == BLACK && silver.position().y() != 9) ||
+      (P == WHITE && silver.position().y() != 1))
   {
-    Position dl = Board_Table.nextPosition(silver.owner(),
-					   silver.position(), DL);
+    Position dl = silver.position()+DirectionPlayerTraits<DL,P>::offset();
     Piece pdl = state.getPieceAt(dl);
-    if (pdl.isEdge() ||
-	pdl.isOnBoardByOwner(silver.owner()) ||
-	state.hasEffectBy(alt(silver.owner()), dl))
+    if (!pdl.canMoveOn<P>() ||
+	state.hasEffectBy(alt(P), dl))
     {
-      Position dr = Board_Table.nextPosition(silver.owner(),
-					     silver.position(), DR);
+    Position dr = silver.position()+DirectionPlayerTraits<DR,P>::offset();
       Piece pdr = state.getPieceAt(dr);
-      if (pdr.isEdge() ||
-	  pdr.isOnBoardByOwner(silver.owner()) ||
-	  state.hasEffectBy(alt(silver.owner()), dr))
+      if (!pdr.canMoveOn<P>() ||
+	  state.hasEffectBy(alt(P), dr))
       {
 	return false;
       }
@@ -277,12 +273,14 @@ osl::MultiInt osl::eval::experimental::SilverRetreat::eval(
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
     const Piece silver = state.getPieceOf(i);
-    if (!canRetreat(state, silver))
-    {
-      if (silver.owner() == BLACK)
-	result += table[index(silver.owner(), silver.position())];
-      else
-	result -= table[index(silver.owner(), silver.position())];
+    if(!silver.isOnBoard() || silver.isPromoted()) continue;
+    if(silver.owner()==BLACK){
+      if(!canRetreat<BLACK>(state,silver))
+	result += table[index(BLACK, silver.position())];
+    }
+    else{
+      if(!canRetreat<WHITE>(state,silver))
+	result += table[index(WHITE, silver.position())];
     }
   }
   return result;
@@ -295,15 +293,16 @@ eval(const NumEffectState &state)
        i < PtypeTraits<SILVER>::indexLimit; ++i)
   {
     const Piece silver = state.getPieceOf(i);
-    if (!canRetreat(state, silver))
-    {
-      const int silver_index = index(silver.owner(), silver.position());
-      if (silver.owner() == BLACK) 
-      {
+    if(!silver.isOnBoard() || silver.isPromoted()) continue;
+    if(silver.owner()==BLACK){
+      if(!canRetreat<BLACK>(state,silver)){
+	const int silver_index = index(BLACK, silver.position());
 	result += SilverRetreat::table[silver_index];
       }
-      else 
-      {
+    }
+    else{
+      if(!canRetreat<WHITE>(state,silver)){
+	const int silver_index = index(WHITE, silver.position());
 	result -= SilverRetreat::table[silver_index];
       }
     }
@@ -314,21 +313,21 @@ eval(const NumEffectState &state)
 
 osl::misc::CArray<osl::MultiInt, 9> osl::eval::experimental::GoldRetreat::table;
 
+template<osl::Player P>
 inline
 bool osl::eval::experimental::
 GoldRetreatBase::canRetreat(const osl::state::NumEffectState &state,
 				 const osl::Piece gold)
 {
-  if (!gold.isOnBoard())
-    return true;
+  assert(gold.isOnBoard());
+  assert(P==gold.owner());
 
-  if ((gold.owner() == BLACK && gold.position().y() != 9) ||
-      (gold.owner() == WHITE && gold.position().y() != 1))
+  if ((P == BLACK && gold.position().y() != 9) ||
+      (P == WHITE && gold.position().y() != 1))
   {
-    Position d = Board_Table.nextPosition(gold.owner(),
-					  gold.position(), D);
-    if ((state.getPieceAt(d).isOnBoardByOwner(gold.owner()) ||
-	 state.hasEffectBy(alt(gold.owner()), d)))
+    Position d = gold.position()+DirectionPlayerTraits<D,P>::offset();
+    if ((state.getPieceAt(d).isOnBoardByOwner(P) ||
+	 state.hasEffectBy(alt(P), d)))
     {
       return false;
     }
@@ -352,13 +351,13 @@ osl::MultiInt osl::eval::experimental::GoldRetreat::eval(
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece gold = state.getPieceOf(i);
-    if (!canRetreat(state, gold))
-    {
-      if (gold.owner() == BLACK)
+    if(!gold.isOnBoard()) continue;
+    if (gold.owner() == BLACK){
+      if(!canRetreat<BLACK>(state,gold))
 	result += table[index(BLACK, gold.position())];
-      else
-	result -= table[index(WHITE, gold.position())];
     }
+    else if(!canRetreat<WHITE>(state,gold))
+      result -= table[index(WHITE, gold.position())];
   }
   return result;
 }
@@ -370,17 +369,13 @@ const osl::MultiInt osl::eval::experimental::GoldRetreatBoth::eval(const NumEffe
        i < PtypeTraits<GOLD>::indexLimit; ++i)
   {
     const Piece gold = state.getPieceOf(i);
-    if (!canRetreat(state, gold))
-    {
-      if (gold.owner() == BLACK) 
-      {
-	result += GoldRetreat::table[index(BLACK,gold.position())];
-      }
-      else
-      {
-	result -= GoldRetreat::table[index(WHITE,gold.position())];
-      }
+    if(!gold.isOnBoard()) continue;
+    if (gold.owner() == BLACK){
+      if(!canRetreat<BLACK>(state,gold))
+	result += GoldRetreat::table[index(BLACK, gold.position())];
     }
+    else if(!canRetreat<WHITE>(state,gold))
+      result -= GoldRetreat::table[index(WHITE, gold.position())];
   }
   return result;
 }
@@ -389,6 +384,7 @@ const osl::MultiInt osl::eval::experimental::GoldRetreatBoth::eval(const NumEffe
 
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::KnightAdvance::table;
 
+template<osl::Player P>
 inline
 bool osl::eval::experimental::
 KnightAdvance::cantAdvance(const osl::state::NumEffectState &state,
@@ -396,17 +392,14 @@ KnightAdvance::cantAdvance(const osl::state::NumEffectState &state,
 {
   // knight が敵陣一段目にいないと仮定
   // もしいる場合はPosition(1,1)のUURが駒台に衝突
-  const Position uul = Board_Table.nextPosition(knight.owner(),
-						knight.position(),
-						UUL);
+  assert(P==knight.owner());
+  Position uul = knight.position()+DirectionPlayerTraits<UUL,P>::offset();
   const Piece puul = state.getPieceAt(uul);
-  if (puul.isEdge() || puul.isOnBoardByOwner(knight.owner()))
+  if (!puul.canMoveOn<P>())
   {
-    const Position uur = Board_Table.nextPosition(knight.owner(),
-						knight.position(),
-						UUR);
+    Position uur = knight.position()+DirectionPlayerTraits<UUR,P>::offset();
     const Piece puur = state.getPieceAt(uur);
-    if (puur.isEdge() || puur.isOnBoardByOwner(knight.owner()))
+    if (!puur.canMoveOn<P>())
       return true;
   }
   return false;
@@ -428,13 +421,13 @@ MultiInt osl::eval::experimental::KnightAdvance::eval(
        i < PtypeTraits<KNIGHT>::indexLimit; ++i)
   {
     const Piece knight = state.getPieceOf(i);
-    if (knight.isOnBoard() && !knight.isPromoted() &&
-	cantAdvance(state, knight))
-    {
-      if (knight.owner() == BLACK)
+    if (!knight.isOnBoard() || knight.isPromoted()) continue;
+    if (knight.owner() == BLACK){
+      if(cantAdvance<BLACK>(state,knight))
 	result += table[index(BLACK, knight.position())];
-      else
-	result -= table[index(WHITE, knight.position())];
+    }
+    else if(cantAdvance<WHITE>(state,knight)){
+      result -= table[index(WHITE, knight.position())];
     }
   }
   return result;
@@ -571,6 +564,7 @@ PtypeX::evalWithUpdate(const NumEffectState &, Move moved,
 
 
 
+#ifndef MINIMAL
 template <bool Opening>
 osl::misc::CArray<int, osl::PTYPEO_SIZE> osl::eval::experimental::PawnAndEmptyAndPiece<Opening>::table;
 template <bool Opening>
@@ -848,7 +842,7 @@ PawnAndEmptyAndPiece<Opening>::evalWithUpdate(
 
   return last_value;
 }
-
+#endif
 
 MultiInt osl::eval::experimental::KnightCheck::weight;
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::KnightCheck::y_table;
@@ -944,19 +938,19 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 				 const CArray2d<int, 2, 9> &pawns,
 				 const MultiInt &last_value)
 {
+  assert(moved.player()==P);
   MultiInt result(last_value);
   if (!moved.isDrop())
   {
     if (moved.oldPtype() == PAWN)
     {
-      const Position up_up =
-	Board_Table.nextPosition(moved.player(), moved.to(), U);
+      const Position up_up = moved.to() + DirectionPlayerTraits<U,P>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() : PTYPEO_EDGE);
-      const int i = index(moved.player(), moved.capturePtypeOSafe(), up_up_p);
-      const int i_y = indexY(moved.player(), moved.capturePtypeOSafe(),
+      const int i = index(P, moved.capturePtypeOSafe(), up_up_p);
+      const int i_y = indexY(P, moved.capturePtypeOSafe(),
 			     up_up_p, moved.from().y());
-      if (moved.player() == BLACK)
+      if (P == BLACK)
 	result -= table[i]+y_table[i_y];
       else
 	result += table[i]+y_table[i_y];
@@ -966,8 +960,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 1)
       {
-	const Position up_up =
-	  Board_Table.nextPosition(BLACK, moved.from(), U);
+	const Position up_up = moved.from() + DirectionPlayerTraits<U,BLACK>::offset();
 	const PtypeO up_up_p =
 	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
 				state.getPieceAt(up_up).ptypeO()) :
@@ -987,8 +980,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[BLACK][moved.from().x() - 1] ==
 	  moved.from().y() + 2)
       {
-	const Position up =
-	  Board_Table.nextPosition(BLACK, moved.from(), D);
+	const Position up = moved.from() + DirectionPlayerTraits<D,BLACK>::offset();
 	const PtypeO up_p =
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -1010,8 +1002,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 1)
       {
-	const Position up_up =
-	  Board_Table.nextPosition(WHITE, moved.from(), U);
+	const Position up_up = moved.from() + DirectionPlayerTraits<U,WHITE>::offset(); 	
 	const PtypeO up_up_p =
 	  (up_up.isOnBoard() ? (up_up == moved.to() ? moved.capturePtypeOSafe() :
 				state.getPieceAt(up_up).ptypeO()) :
@@ -1031,8 +1022,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
       if (pawns[WHITE][moved.from().x() - 1] ==
 	  moved.from().y() - 2)
       {
-	const Position up =
-	  Board_Table.nextPosition(WHITE, moved.from(), D);
+	const Position up = moved.from() + DirectionPlayerTraits<D,WHITE>::offset(); 	
 	const PtypeO up_p =
 	  (up.isOnBoard() ? (up == moved.to() ? moved.capturePtypeOSafe() :
 			     state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
@@ -1053,18 +1043,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   Ptype captured = moved.capturePtype();
   if (captured == PAWN)
   {
-    const Position up =
-      Board_Table.nextPosition(moved.player(), moved.to(), D);
-    const Position up_up =
-      Board_Table.nextPosition(moved.player(), up, D);
+    const Position up = moved.to() + DirectionPlayerTraits<D,P>::offset(); 	
+    const Position up_up = up + DirectionPlayerTraits<D,P>::offset(); 	
     const PtypeO up_p =
       (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
 			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
     const PtypeO up_up_p =
       (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
 			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
-    const int i = index(alt(moved.player()), up_p, up_up_p);
-    const int i_y = indexY(alt(moved.player()), up_p, up_up_p,
+    const int i = index(alt(P), up_p, up_up_p);
+    const int i_y = indexY(alt(P), up_p, up_up_p,
 			   moved.to().y());
     if (P == BLACK)
     {
@@ -1077,18 +1065,16 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   }
   if (moved.ptype() == PAWN)
   {
-    const Position up =
-      Board_Table.nextPosition(moved.player(), moved.to(), U);
-    const Position up_up =
-      Board_Table.nextPosition(moved.player(), up, U);
+    const Position up = moved.to() + DirectionPlayerTraits<U,P>::offset();
+    const Position up_up = up + DirectionPlayerTraits<U,P>::offset();
     const PtypeO up_p =
       (up.isOnBoard() ? (up == moved.from() ? moved.oldPtypeO() :
 			 state.getPieceAt(up).ptypeO()) : PTYPEO_EDGE);
     const PtypeO up_up_p =
       (up_up.isOnBoard() ? (up_up == moved.from() ? moved.oldPtypeO() :
 			    state.getPieceAt(up_up).ptypeO()) : PTYPEO_EDGE);
-    const int i = index(moved.player(), up_p, up_up_p);
-    const int i_y = indexY(moved.player(), up_p, up_up_p, moved.to().y());
+    const int i = index(P, up_p, up_up_p);
+    const int i_y = indexY(P, up_p, up_up_p, moved.to().y());
     if (P == BLACK)
     {
       result += table[i]+y_table[i_y];
@@ -1103,8 +1089,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 1)
     {
-      const Position up_up =
-	Board_Table.nextPosition(BLACK, moved.to(), U);
+      const Position up_up = moved.to() + DirectionPlayerTraits<U,BLACK>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
@@ -1123,8 +1108,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[BLACK][moved.to().x() - 1] ==
 	moved.to().y() + 2)
     {
-      const Position up =
-	Board_Table.nextPosition(BLACK, moved.to(), D);
+      const Position up = moved.to() + DirectionPlayerTraits<D,BLACK>::offset();
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(BLACK, up_p, moved.ptypeO());
@@ -1144,8 +1128,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 1)
     {
-      const Position up_up =
-	Board_Table.nextPosition(WHITE, moved.to(), U);
+      const Position up_up = moved.to() + DirectionPlayerTraits<U,WHITE>::offset();
       const PtypeO up_up_p =
 	(up_up.isOnBoard() ? state.getPieceAt(up_up).ptypeO() :
 	 PTYPEO_EDGE);
@@ -1164,8 +1147,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
     if (pawns[WHITE][moved.to().x() - 1] ==
 	moved.to().y() - 2)
     {
-      const Position up =
-	Board_Table.nextPosition(WHITE, moved.to(), D);
+      const Position up = moved.to() + DirectionPlayerTraits<D,WHITE>::offset();
       const PtypeO up_p =
 	(up.isOnBoard() ? state.getPieceAt(up).ptypeO() : PTYPEO_EDGE);
       const int i = index(WHITE, up_p, moved.ptypeO());
@@ -1182,6 +1164,7 @@ PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
   }
   return result;
 }
+
 
 
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::PromotedMinorPieces::table;
@@ -1475,6 +1458,7 @@ NonPawnAttacked::eval(const NumEffectState &state, MultiIntPair& result)
   }
 }
 
+template<osl::Player P>
 void osl::eval::experimental::
 NonPawnAttacked::evalWithUpdateBang(
   const NumEffectState &state,
@@ -1509,28 +1493,29 @@ NonPawnAttacked::evalWithUpdateBang(
   CArray<Position, 2> kings = {{ state.getKingPosition<BLACK>(),
 				 state.getKingPosition<WHITE>() }};
   const Piece p = state.getPieceAt(moved.to());
+  assert(p.owner()==P);
   if (!moved.isDrop())
   {
-    if (effected_mask[alt(p.owner())].test(p.number()))
+    if (effected_mask[alt(P)].test(p.number()))
     {
-      const bool has_support = effected_mask[p.owner()].test(p.number());
-      const int index_black_turn = index(BLACK == p.owner(),
+      const bool has_support = effected_mask[P].test(p.number());
+      const int index_black_turn = index(BLACK == P,
 					 has_support, moved.oldPtype());
-      const int index_white_turn = index(WHITE == p.owner(),
+      const int index_white_turn = index(WHITE == P,
 					 has_support, moved.oldPtype());
       const int index_king_black_turn_attack =
-	indexK<true>(kings[alt(p.owner())], BLACK == p.owner(),
-		     has_support, moved.from(), p.owner(), moved.oldPtype());
+	indexK<true>(kings[alt(P)], BLACK == P,
+		     has_support, moved.from(), P, moved.oldPtype());
       const int index_king_white_turn_attack =
-	indexK<true>(kings[alt(p.owner())], WHITE == p.owner(),
-		     has_support, moved.from(), p.owner(), moved.oldPtype());
+	indexK<true>(kings[alt(P)], WHITE == P,
+		     has_support, moved.from(), P, moved.oldPtype());
       const int index_king_black_turn_defense =
-	indexK<false>(kings[p.owner()], BLACK == p.owner(),
-		      has_support, moved.from(), p.owner(), moved.oldPtype());
+	indexK<false>(kings[P], BLACK == P,
+		      has_support, moved.from(), P, moved.oldPtype());
       const int index_king_white_turn_defense =
-	indexK<false>(kings[p.owner()], WHITE == p.owner(),
-		      has_support, moved.from(), p.owner(), moved.oldPtype());
-      if (p.owner() == BLACK)
+	indexK<false>(kings[P], WHITE == P,
+		      has_support, moved.from(), P, moved.oldPtype());
+      if (P == BLACK)
 	adjust<-1>(index_black_turn, index_white_turn,
 		   index_king_black_turn_attack, index_king_black_turn_defense,
 		   index_king_white_turn_attack, index_king_white_turn_defense,
@@ -1542,26 +1527,26 @@ NonPawnAttacked::evalWithUpdateBang(
 		  result);
     }
   }
-  if (new_mask[alt(p.owner())].test(p.number()))
+  if (new_mask[alt(P)].test(p.number()))
   {
-    const bool has_support = new_mask[p.owner()].test(p.number());
-    const int index_black_turn = index(BLACK == p.owner(),
+    const bool has_support = new_mask[P].test(p.number());
+    const int index_black_turn = index(BLACK == P,
 				       has_support, p.ptype());
-    const int index_white_turn = index(WHITE == p.owner(),
+    const int index_white_turn = index(WHITE == P,
 				       has_support, p.ptype());
     const int index_king_black_turn_attack =
-      indexK<true>(kings[alt(p.owner())], BLACK == p.owner(),
+      indexK<true>(kings[alt(P)], BLACK == P,
 		   has_support, p);
     const int index_king_white_turn_attack =
-      indexK<true>(kings[alt(p.owner())], WHITE == p.owner(),
+      indexK<true>(kings[alt(P)], WHITE == P,
 		   has_support, p);
     const int index_king_black_turn_defense =
-      indexK<false>(kings[p.owner()], BLACK == p.owner(),
+      indexK<false>(kings[P], BLACK == P,
 		    has_support, p);
     const int index_king_white_turn_defense =
-      indexK<false>(kings[p.owner()], WHITE == p.owner(),
+      indexK<false>(kings[P], WHITE == P,
 		    has_support, p);
-    if (p.owner() == BLACK)
+    if (P == BLACK)
       adjust<1>(index_black_turn, index_white_turn,
 		index_king_black_turn_attack, index_king_black_turn_defense,
 		index_king_white_turn_attack, index_king_white_turn_defense,
@@ -1576,27 +1561,27 @@ NonPawnAttacked::evalWithUpdateBang(
   if (captured != PTYPE_EMPTY && captured != PAWN)
   {
     PieceMask captured_mask =
-      effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
+      effected_mask[P] & (~state.getOnBoardMask(BLACK)) &
       (~state.getOnBoardMask(WHITE));
     
-    const bool has_support = effected_mask[alt(moved.player())].test(captured_mask.takeOneBit());
+    const bool has_support = effected_mask[alt(P)].test(captured_mask.takeOneBit());
     const int index_black_turn =
-      index(WHITE == moved.player(), has_support, captured);
+      index(WHITE == P, has_support, captured);
     const int index_white_turn =
-      index(BLACK == moved.player(), has_support, captured);
+      index(BLACK == P, has_support, captured);
     const int index_king_black_turn_attack =
-      indexK<true>(kings[moved.player()], WHITE == moved.player(),
-		   has_support, moved.to(), alt(moved.player()), captured);
+      indexK<true>(kings[P], WHITE == P,
+		   has_support, moved.to(), alt(P), captured);
     const int index_king_white_turn_attack =
-      indexK<true>(kings[moved.player()], BLACK == moved.player(),
-		   has_support, moved.to(), alt(moved.player()), captured);
+      indexK<true>(kings[P], BLACK == P,
+		   has_support, moved.to(), alt(P), captured);
     const int index_king_black_turn_defense =
-      indexK<false>(kings[alt(moved.player())], WHITE == moved.player(),
-		    has_support, moved.to(), alt(moved.player()), captured);
+      indexK<false>(kings[alt(P)], WHITE == P,
+		    has_support, moved.to(), alt(P), captured);
     const int index_king_white_turn_defense =
-      indexK<false>(kings[alt(moved.player())], BLACK == moved.player(),
-		    has_support, moved.to(), alt(moved.player()), captured);
-    if (p.owner() == BLACK)
+      indexK<false>(kings[alt(P)], BLACK == P,
+		    has_support, moved.to(), alt(P), captured);
+    if (P == BLACK)
       adjust<1>(index_black_turn, index_white_turn,
 		index_king_black_turn_attack, index_king_black_turn_defense,
 		index_king_white_turn_attack, index_king_white_turn_defense,
@@ -1757,6 +1742,7 @@ NonPawnAttackedPtype::eval(const NumEffectState &state,
   }
 }
 
+template<osl::Player P>
 void osl::eval::experimental::
 NonPawnAttackedPtype::evalWithUpdateBang(
   const NumEffectState &state,
@@ -1783,33 +1769,35 @@ NonPawnAttackedPtype::evalWithUpdateBang(
   new_mask[0].clearBit<KING>();
   new_mask[1].clearBit<KING>();
   const Piece p = state.getPieceAt(moved.to());
+  assert(p.owner()==P);
+  assert(moved.player()==P);
   const Ptype captured = moved.capturePtype();
   int captured_number = -1;
   if (captured != PTYPE_EMPTY && captured != PAWN)
   {
     PieceMask captured_mask =
-      effected_mask[moved.player()] & (~state.getOnBoardMask(BLACK)) &
+      effected_mask[P] & (~state.getOnBoardMask(BLACK)) &
       (~state.getOnBoardMask(WHITE));
     captured_number = captured_mask.takeOneBit();
   }
   if (!moved.isDrop() && moved.oldPtype() != PAWN)
   {
-    if (effected_mask[alt(p.owner())].test(p.number()))
+    if (effected_mask[alt(P)].test(p.number()))
     {
-      const bool has_support = effected_mask[p.owner()].test(p.number());
+      const bool has_support = effected_mask[P].test(p.number());
       PieceMask attacking = attacked_mask[p.number()];
       if (captured_number != -1)
       {
 	if (attacking.test(captured_number))
 	{
-	  if (p.owner() == BLACK)
+	  if (P == BLACK)
 	  {
-	    evalOnePiece<false>(p.owner(), moved.oldPtype(), captured,
+	    evalOnePiece<false>(P, moved.oldPtype(), captured,
 				has_support, result);
 	  }
 	  else
 	  {
-	    evalOnePiece<true>(p.owner(), moved.oldPtype(), captured,
+	    evalOnePiece<true>(P, moved.oldPtype(), captured,
 			       has_support, result);
 	  }
 	  attacking.reset(captured_number);
@@ -1818,54 +1806,54 @@ NonPawnAttackedPtype::evalWithUpdateBang(
       while (attacking.any())
       {
 	const Piece attack = state.getPieceOf(attacking.takeOneBit());
-	if (p.owner() == BLACK)
+	if (P == BLACK)
 	{
-	  evalOnePiece<false>(p.owner(), moved.oldPtype(), attack.ptype(),
+	  evalOnePiece<false>(P, moved.oldPtype(), attack.ptype(),
 			      has_support, result);
 	}
 	else
 	{
-	  evalOnePiece<true>(p.owner(), moved.oldPtype(), attack.ptype(),
+	  evalOnePiece<true>(P, moved.oldPtype(), attack.ptype(),
 			      has_support, result);
 	}
       }
     }
   }
-  if (new_mask[alt(p.owner())].test(p.number()))
+  if (new_mask[alt(P)].test(p.number()))
   {
-    const bool has_support = new_mask[p.owner()].test(p.number());
+    const bool has_support = new_mask[P].test(p.number());
     PieceMask attacking =
-      state.getEffect(moved.to()) & state.getOnBoardMask(alt(p.owner()));
+      state.getEffect(moved.to()) & state.getOnBoardMask(alt(P));
     attacked_mask[p.number()] = attacking;
     while (attacking.any())
     {
       const Piece attack = state.getPieceOf(attacking.takeOneBit());
-      if (p.owner() == BLACK)
+      if (P == BLACK)
       {
-	evalOnePiece<true>(p.owner(), p.ptype(), attack.ptype(),
+	evalOnePiece<true>(P, p.ptype(), attack.ptype(),
 			   has_support, result);
       }
       else
       {
-	evalOnePiece<false>(p.owner(), p.ptype(), attack.ptype(),
+	evalOnePiece<false>(P, p.ptype(), attack.ptype(),
 			    has_support, result);
       }
     }
   }
   if (captured_number != -1)
   {
-    const bool has_support = effected_mask[alt(moved.player())].test(captured_number);
+    const bool has_support = effected_mask[alt(P)].test(captured_number);
     PieceMask attacking = attacked_mask[captured_number];
     if (attacking.test(p.number()))
     {
-      if (p.owner() == BLACK)
+      if (P == BLACK)
       {
-	evalOnePiece<true>(alt(p.owner()), captured, moved.oldPtype(),
+	evalOnePiece<true>(alt(P), captured, moved.oldPtype(),
 			   has_support, result);
       }
       else
       {
-	evalOnePiece<false>(alt(p.owner()), captured, moved.oldPtype(),
+	evalOnePiece<false>(alt(P), captured, moved.oldPtype(),
 			   has_support, result);
       }
       attacking.reset(p.number());
@@ -1873,14 +1861,14 @@ NonPawnAttackedPtype::evalWithUpdateBang(
     while (attacking.any())
     {
       const Piece attack = state.getPieceOf(attacking.takeOneBit());
-      if (p.owner() == BLACK)
+      if (P == BLACK)
       {
-	evalOnePiece<true>(alt(p.owner()), captured, attack.ptype(),
+	evalOnePiece<true>(alt(P), captured, attack.ptype(),
 			   has_support, result);
       }
       else
       {
-	evalOnePiece<false>(alt(p.owner()), captured, attack.ptype(),
+	evalOnePiece<false>(alt(P), captured, attack.ptype(),
 			   has_support, result);
       }
     }
@@ -1897,7 +1885,10 @@ osl::misc::CArray<MultiInt, 2240>
 osl::eval::experimental::PtypeCount::xy_table;
 osl::misc::CArray<MultiInt, 2240>
 osl::eval::experimental::PtypeCount::xy_attack_table;
-
+osl::misc::CArray<MultiInt, 2240>
+osl::eval::experimental::PtypeCount::xy_table_diff;
+osl::misc::CArray<MultiInt, 2240>
+osl::eval::experimental::PtypeCount::xy_attack_table_diff;
 void osl::eval::experimental::PtypeCount::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
@@ -1914,6 +1905,39 @@ void osl::eval::experimental::PtypeCountXY::setUp(const Weights &weights)
     for (int s=0; s<NStages; ++s)
       PtypeCount::xy_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
+    Ptype ptype=static_cast<Ptype>(i);
+    int indexMin=Ptype_Table.getIndexMin(ptype);
+    int size=Ptype_Table.getIndexLimit(ptype)-indexMin;
+    for(int x=0;x<5;x++){
+      for(int j=0;j<size;j++){
+	for(int k=0;k<160;k+=40){
+	  PtypeCount::xy_table[(indexMin+j+k)*5+x]+=PtypeCount::table[indexMin+j+k];
+	}
+      }
+    }
+  }
+  for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
+    Ptype ptype=static_cast<Ptype>(i);
+    int indexMin=Ptype_Table.getIndexMin(ptype);
+    int size=Ptype_Table.getIndexLimit(ptype)-indexMin;
+    for(int x=0;x<5;x++){
+      for(int k=0;k<160;k+=40)
+	PtypeCount::xy_table_diff[(indexMin+k)*5+x]=PtypeCount::xy_table[(indexMin+k)*5+x];
+      for(int j=1;j<size;j++){
+	for(int k=0;k<160;k+=40)
+	  PtypeCount::xy_table_diff[(indexMin+k+j)*5+x]=PtypeCount::xy_table[(indexMin+k+j)*5+x]-PtypeCount::xy_table[(indexMin+k+j-1)*5+x];
+      }
+    }
+    for(int y=0;y<9;y++){
+      for(int k=0;k<160;k+=40)
+	PtypeCount::xy_table_diff[800+(indexMin+k)*9+y]=PtypeCount::xy_table[800+(indexMin+k)*9+y];
+      for(int j=1;j<size;j++){
+	for(int k=0;k<160;k+=40)
+	  PtypeCount::xy_table_diff[800+(indexMin+k+j)*9+y]=PtypeCount::xy_table[800+(indexMin+k+j)*9+y]-PtypeCount::xy_table[800+(indexMin+k+j-1)*9+y];
+      }
+    }
+  }
 }
 
 void osl::eval::experimental::PtypeCountXYAttack::setUp(const Weights &weights)
@@ -1923,6 +1947,84 @@ void osl::eval::experimental::PtypeCountXYAttack::setUp(const Weights &weights)
     for (int s=0; s<NStages; ++s)
       PtypeCount::xy_attack_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int i=PTYPE_BASIC_MIN;i<=PTYPE_MAX;i++){
+    Ptype ptype=static_cast<Ptype>(i);
+    int indexMin=Ptype_Table.getIndexMin(ptype);
+    int size=Ptype_Table.getIndexLimit(ptype)-indexMin;
+    for(int x=0;x<5;x++){
+      for(int k=0;k<160;k+=40)
+	PtypeCount::xy_attack_table_diff[(indexMin+k)*5+x]=PtypeCount::xy_attack_table[(indexMin+k)*5+x];
+      for(int j=1;j<size;j++){
+	for(int k=0;k<160;k+=40)
+	  PtypeCount::xy_attack_table_diff[(indexMin+k+j)*5+x]=PtypeCount::xy_attack_table[(indexMin+k+j)*5+x]-PtypeCount::xy_attack_table[(indexMin+k+j-1)*5+x];
+      }
+    }
+    for(int y=0;y<9;y++){
+      for(int k=0;k<160;k+=40)
+	PtypeCount::xy_attack_table_diff[800+(indexMin+k)*9+y]=PtypeCount::xy_attack_table[800+(indexMin+k)*9+y];
+      for(int j=1;j<size;j++){
+	for(int k=0;k<160;k+=40)
+	  PtypeCount::xy_attack_table_diff[800+(indexMin+k+j)*9+y]=PtypeCount::xy_attack_table[800+(indexMin+k+j)*9+y]-PtypeCount::xy_attack_table[800+(indexMin+k+j-1)*9+y];
+      }
+    }
+  }
+}
+
+template<osl::Player P,osl::Ptype T>
+MultiInt osl::eval::experimental::PtypeCount::
+evalPlayerPtype(const osl::CArray2d<int, 2, osl::PTYPE_SIZE> &ptype_count,
+		const osl::CArray2d<int, 2, osl::PTYPE_SIZE> &ptype_board_count,
+		const osl::CArray<int,2> &kings_x,
+		const osl::CArray<int,2> &kings_y)
+{
+  MultiInt out;
+  int i=PlayerTraits<P>::index;
+  int j=static_cast<int>(T);
+  if (ptype_count[i][j] != 0)
+  {
+    const int index_x = indexCountX<T>(ptype_count[i][j], kings_x[i]);
+    const int index_y = indexCountY<T>(ptype_count[i][j], kings_y[i]);
+    const int index_x_attack =
+      indexCountX<T>(ptype_count[i][j], kings_x[1-i]);
+    const int index_y_attack =
+      indexCountY<T>(ptype_count[i][j], kings_y[1-i]);
+    if (P == BLACK)
+    {
+      out += xy_table[index_x] + xy_table[index_y];
+      out += xy_attack_table[index_x_attack] +
+	xy_attack_table[index_y_attack];
+    }
+    else
+    {
+      out -= (xy_table[index_x] + xy_table[index_y]);
+      out -= (xy_attack_table[index_x_attack] +
+	      xy_attack_table[index_y_attack]);
+    }
+    if (ptype_board_count[i][j] != 0)
+    {
+      const int index_x =
+	indexBoardCountX<T>(ptype_board_count[i][j], kings_x[i]);
+      const int index_y =
+	indexBoardCountY<T>(ptype_board_count[i][j], kings_y[i]);
+      const int index_x_attack =
+	indexBoardCountX<T>(ptype_board_count[i][j], kings_x[(i + 1) & 1]);
+      const int index_y_attack =
+	indexBoardCountY<T>(ptype_board_count[i][j], kings_y[(i + 1) & 1]);
+      if (P == BLACK)
+      {
+	out += xy_table[index_x] + xy_table[index_y];
+	out += xy_attack_table[index_x_attack] +
+	  xy_attack_table[index_y_attack];
+      }
+      else
+      {
+	out -= (xy_table[index_x] + xy_table[index_y]);
+	out -= (xy_attack_table[index_x_attack] +
+		xy_attack_table[index_y_attack]);
+      }
+    }
+  }
+  return out;
 }
 
 void osl::eval::experimental::PtypeCount::eval(
@@ -1940,73 +2042,46 @@ void osl::eval::experimental::PtypeCount::eval(
     kings_x[0] = 10 - kings_x[0];
   if (kings_x[1] > 5)
     kings_x[1] = 10 - kings_x[1];
-  for (int i = 0; i < 2; ++i)
-  {
-    for (int j = 0; j < PTYPE_SIZE; ++j)
-    {
-      if (ptype_count[i][j] != 0)
-      {
-	const Ptype ptype = static_cast<Ptype>(j);
-	const int index = indexCount(ptype, ptype_count[i][j]);
-	const int index_x = indexCountX(ptype, ptype_count[i][j], kings_x[i]);
-	const int index_y = indexCountY(ptype, ptype_count[i][j], kings_y[i]);
-	const int index_x_attack =
-	  indexCountX(ptype, ptype_count[i][j], kings_x[(i + 1) & 1]);
-	const int index_y_attack =
-	  indexCountY(ptype, ptype_count[i][j], kings_y[(i + 1) & 1]);
-	if (i == playerToIndex(BLACK))
-	{
-	  out += table[index];
-	  out += xy_table[index_x] + xy_table[index_y];
-	  out += xy_attack_table[index_x_attack] +
-	    xy_attack_table[index_y_attack];
-	}
-	else
-	{
-	  out -= table[index];
-	  out -= (xy_table[index_x] + xy_table[index_y]);
-	  out -= (xy_attack_table[index_x_attack] +
-		  xy_attack_table[index_y_attack]);
-	}
-      }
-      if (ptype_board_count[i][j] != 0)
-      {
-	const Ptype ptype = static_cast<Ptype>(j);
-	const int index = indexBoardCount(ptype, ptype_board_count[i][j]);
-	const int index_x =
-	  indexBoardCountX(ptype, ptype_board_count[i][j], kings_x[i]);
-	const int index_y =
-	  indexBoardCountY(ptype, ptype_board_count[i][j], kings_y[i]);
-	const int index_x_attack =
-	  indexBoardCountX(ptype, ptype_board_count[i][j], kings_x[(i + 1) & 1]);
-	const int index_y_attack =
-	  indexBoardCountY(ptype, ptype_board_count[i][j], kings_y[(i + 1) & 1]);
-	if (i == playerToIndex(BLACK))
-	{
-	  out += table[index];
-	  out += xy_table[index_x] + xy_table[index_y];
-	  out += xy_attack_table[index_x_attack] +
-	    xy_attack_table[index_y_attack];
-	}
-	else
-	{
-	  out -= table[index];
-	  out -= (xy_table[index_x] + xy_table[index_y]);
-	  out -= (xy_attack_table[index_x_attack] +
-		  xy_attack_table[index_y_attack]);
-	}
-      }
-    }
-  }
+  out = 
+    evalPlayerPtype<BLACK,PPAWN>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PLANCE>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PKNIGHT>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PSILVER>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PBISHOP>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PROOK>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,GOLD>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,PAWN>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,LANCE>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,KNIGHT>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,SILVER>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,BISHOP>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<BLACK,ROOK>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PPAWN>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PLANCE>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PKNIGHT>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PSILVER>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PBISHOP>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PROOK>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,GOLD>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,PAWN>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,LANCE>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,KNIGHT>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,SILVER>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,BISHOP>(ptype_count,ptype_board_count,kings_x,kings_y)+
+    evalPlayerPtype<WHITE,ROOK>(ptype_count,ptype_board_count,kings_x,kings_y);
 }
 
+template<osl::Player P>
 void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
   const NumEffectState &state,
   Move last_move,
   CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
   CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-  MultiInt &last_value_and_out)
+  MultiInt &last_value_and_out,
+  unsigned int &ptypeo_mask)
 {
+  assert(last_move.player()==P);
+  const Player altP=PlayerTraits<P>::opponent;
   CArray<int, 2> kings_x = {{ state.getKingPosition<BLACK>().x(),
 			      state.getKingPosition<WHITE>().x() }};
   CArray<int, 2> kings_y = {{ state.getKingPosition<BLACK>().y(),
@@ -2018,531 +2093,61 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
 
   if (last_move.ptype() == KING)
   {
-    const Ptype captured = last_move.capturePtype();
-    if (captured != PTYPE_EMPTY)
+    const Ptype capturedPtype = last_move.capturePtype();
+    if (capturedPtype != PTYPE_EMPTY)
     {
-      --ptype_count[alt(last_move.player())][captured];
-      --ptype_board_count[alt(last_move.player())][captured];
-      const Ptype base_captured = unpromote(captured);
-      ++ptype_count[last_move.player()][base_captured];
+      const PtypeO capturedPtypeO = last_move.capturePtypeO();
+      if(--ptype_count[altP][capturedPtype]==0)
+	ptypeo_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
+      --ptype_board_count[altP][capturedPtype];
+      const Ptype base_captured = unpromote(capturedPtype);
+      ++ptype_count[P][base_captured];
+      ptypeo_mask |= (1<<(captured(capturedPtypeO)-PTYPEO_MIN));
     }
     eval(state, ptype_count, ptype_board_count, last_value_and_out);
     return;
   }
-
+  
+  MultiInt sum;
   if (last_move.isDrop())
   {
-    const int count = ptype_board_count[last_move.player()][last_move.ptype()];
-    if (count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexBoardCount(last_move.ptype(), count), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(last_move.ptype(),
-				       count, kings_x[last_move.player()]),
-		      indexBoardCountY(last_move.ptype(),
-				       count, kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(last_move.ptype(),
-					 count, kings_x[alt(last_move.player())]),
-			indexBoardCountY(last_move.ptype(),
-					 count, kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexBoardCount(last_move.ptype(), count), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(last_move.ptype(),
-				      count, kings_x[last_move.player()]),
-		     indexBoardCountY(last_move.ptype(),
-				      count, kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(last_move.ptype(),
-					count, kings_x[alt(last_move.player())]),
-		       indexBoardCountY(last_move.ptype(),
-					count, kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (last_move.player() == BLACK)
-    {
-      adjust<1>(indexBoardCount(last_move.ptype(), count + 1), last_value_and_out);
-      adjust_xy<1>(indexBoardCountX(last_move.ptype(),
-				    count + 1, kings_x[last_move.player()]),
-		   indexBoardCountY(last_move.ptype(),
-				    count + 1, kings_y[last_move.player()]),
-		   last_value_and_out);
-      adjust_xy_a<1>(indexBoardCountX(last_move.ptype(),
-				      count + 1, kings_x[alt(last_move.player())]),
-		     indexBoardCountY(last_move.ptype(),
-				      count + 1, kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-    }
-    else
-    {
-      adjust<-1>(indexBoardCount(last_move.ptype(), count + 1), last_value_and_out);
-      adjust_xy<-1>(indexBoardCountX(last_move.ptype(),
-				     count + 1, kings_x[last_move.player()]),
-		    indexBoardCountY(last_move.ptype(),
-				     count + 1, kings_y[last_move.player()]),
-		    last_value_and_out);
-      adjust_xy_a<-1>(indexBoardCountX(last_move.ptype(),
-				       count + 1, kings_x[alt(last_move.player())]),
-		      indexBoardCountY(last_move.ptype(),
-				       count + 1, kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-    }
-    ++ptype_board_count[last_move.player()][last_move.ptype()];
+    const int count = ++ptype_board_count[P][last_move.ptype()];
+    sum = valueBoardAll(last_move.ptype(),count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP]);
   }
-  Ptype captured = last_move.capturePtype();
-  if (captured != PTYPE_EMPTY)
-  {
-    const int count = ptype_count[alt(last_move.player())][captured];
-    const int board_count = ptype_board_count[alt(last_move.player())][captured];
-    --ptype_count[alt(last_move.player())][captured];
-    --ptype_board_count[alt(last_move.player())][captured];
-    if (count > 0)
+  else{
+    Ptype capturedPtype = last_move.capturePtype();
+    if (capturedPtype != PTYPE_EMPTY)
     {
-      if (last_move.player() == BLACK)
-      {
-	adjust<1>(indexCount(captured, count), last_value_and_out);
-	adjust_xy<1>(indexCountX(captured, count,
-				 kings_x[alt(last_move.player())]),
-		     indexCountY(captured, count,
-				 kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(captured, count,
-				   kings_x[last_move.player()]),
-		       indexCountY(captured, count,
-				   kings_y[last_move.player()]),
-		       last_value_and_out);
-      }
-      else
-      {
-	adjust<-1>(indexCount(captured, count), last_value_and_out);
-	adjust_xy<-1>(indexCountX(captured, count,
-				  kings_x[alt(last_move.player())]),
-		      indexCountY(captured, count,
-				  kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(captured, count,
-				    kings_x[last_move.player()]),
-			indexCountY(captured, count,
-				    kings_y[last_move.player()]),
-			last_value_and_out);
-      }
+      const int count = --ptype_count[altP][capturedPtype];
+      if(count==0)
+	ptypeo_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
+      const int board_count = --ptype_board_count[altP][capturedPtype];
+      const Ptype base_captured = unpromote(capturedPtype);
+      const int c_count = ++ptype_count[P][base_captured];
+      ptypeo_mask |= 1<<(captured(last_move.capturePtypeO())-PTYPEO_MIN);
+      sum=valueAll(capturedPtype,count+1,kings_x[altP],kings_y[altP],kings_x[P],kings_y[P])+
+	valueBoardAll(capturedPtype,board_count+1,kings_x[altP],kings_y[altP],kings_x[P],kings_y[P])+
+	valueAll(base_captured,c_count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP]);
     }
-    if (board_count > 0)
+    if (last_move.isPromote())
     {
-      if (last_move.player() == BLACK)
-      {
-	adjust<1>(indexBoardCount(captured, board_count), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(captured, board_count,
-				      kings_x[alt(last_move.player())]),
-		     indexBoardCountY(captured, board_count,
-				      kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(captured, board_count,
-					kings_x[last_move.player()]),
-		       indexBoardCountY(captured, board_count,
-					kings_y[last_move.player()]),
-		       last_value_and_out);
-      }
-      else
-      {
-	adjust<-1>(indexBoardCount(captured, board_count), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(captured, board_count,
-				       kings_x[alt(last_move.player())]),
-		      indexBoardCountY(captured, board_count,
-				       kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(captured, board_count,
-					 kings_x[last_move.player()]),
-			indexBoardCountY(captured, board_count,
-					 kings_y[last_move.player()]),
-			last_value_and_out);
-      }
-    }
-    if (count > 1)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexCount(captured, count - 1), last_value_and_out);
-	adjust_xy<-1>(indexCountX(captured, count - 1,
-				  kings_x[alt(last_move.player())]),
-		      indexCountY(captured, count - 1,
-				  kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(captured, count - 1,
-				    kings_x[last_move.player()]),
-			indexCountY(captured, count - 1,
-				    kings_y[last_move.player()]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexCount(captured, count - 1), last_value_and_out);
-	adjust_xy<1>(indexCountX(captured, count - 1,
-				 kings_x[alt(last_move.player())]),
-		     indexCountY(captured, count - 1,
-				 kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(captured, count - 1,
-				   kings_x[last_move.player()]),
-		       indexCountY(captured, count - 1,
-				   kings_y[last_move.player()]),
-		       last_value_and_out);
-      }
-    }
-    if (board_count > 1)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexBoardCount(captured, board_count - 1), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(captured, board_count - 1,
-				       kings_x[alt(last_move.player())]),
-		      indexBoardCountY(captured, board_count - 1,
-				       kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(captured, board_count - 1,
-					 kings_x[last_move.player()]),
-			indexBoardCountY(captured, board_count - 1,
-					 kings_y[last_move.player()]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexBoardCount(captured, board_count - 1), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(captured, board_count - 1,
-				      kings_x[alt(last_move.player())]),
-		     indexBoardCountY(captured, board_count - 1,
-				      kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(captured, board_count - 1,
-					kings_x[last_move.player()]),
-		       indexBoardCountY(captured, board_count - 1,
-					kings_y[last_move.player()]),
-		       last_value_and_out);
-      }
-    }
-    const Ptype base_captured = unpromote(captured);
-    const int c_count = ptype_count[last_move.player()][base_captured];
-    if (c_count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexCount(base_captured, c_count), last_value_and_out);
-	adjust_xy<-1>(indexCountX(base_captured, c_count,
-				  kings_x[last_move.player()]),
-		      indexCountY(base_captured, c_count,
-				  kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(base_captured, c_count,
-				    kings_x[alt(last_move.player())]),
-			indexCountY(base_captured, c_count,
-				    kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexCount(base_captured, c_count), last_value_and_out);
-	adjust_xy<1>(indexCountX(base_captured, c_count,
-				 kings_x[last_move.player()]),
-		     indexCountY(base_captured, c_count,
-				 kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(base_captured, c_count,
-				   kings_x[alt(last_move.player())]),
-		       indexCountY(base_captured, c_count,
-				   kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (last_move.player() == BLACK)
-    {
-      adjust<1>(indexCount(base_captured, c_count + 1), last_value_and_out);
-      adjust_xy<1>(indexCountX(base_captured, c_count + 1,
-			       kings_x[last_move.player()]),
-		   indexCountY(base_captured, c_count + 1,
-			       kings_y[last_move.player()]),
-		   last_value_and_out);
-      adjust_xy_a<1>(indexCountX(base_captured, c_count + 1,
-				 kings_x[alt(last_move.player())]),
-		     indexCountY(base_captured, c_count + 1,
-				 kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-    }
-    else
-    {
-      adjust<-1>(indexCount(base_captured, c_count + 1), last_value_and_out);
-      adjust_xy<-1>(indexCountX(base_captured, c_count + 1,
-				kings_x[last_move.player()]),
-		    indexCountY(base_captured, c_count + 1,
-				kings_y[last_move.player()]),
-		    last_value_and_out);
-      adjust_xy_a<-1>(indexCountX(base_captured, c_count + 1,
-				  kings_x[alt(last_move.player())]),
-		      indexCountY(base_captured, c_count + 1,
-				  kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-    }
-    ++ptype_count[last_move.player()][base_captured];
-  }
-  if (last_move.isPromote())
-  {
-    const Ptype old_ptype = last_move.oldPtype();
-    const Ptype new_ptype = last_move.ptype();
-    const int base_count = ptype_count[last_move.player()][old_ptype];
-    const int base_board_count = ptype_board_count[last_move.player()][old_ptype];
-    const int count = ptype_count[last_move.player()][new_ptype];
-    const int board_count = ptype_board_count[last_move.player()][new_ptype];
-    --ptype_count[last_move.player()][old_ptype];
-    --ptype_board_count[last_move.player()][old_ptype];
-    ++ptype_count[last_move.player()][new_ptype];
-    ++ptype_board_count[last_move.player()][new_ptype];
-    if (base_count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexCount(old_ptype, base_count), last_value_and_out);
-	adjust_xy<-1>(indexCountX(old_ptype, base_count,
-				  kings_x[last_move.player()]),
-		      indexCountY(old_ptype, base_count,
-				  kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(old_ptype, base_count,
-				    kings_x[alt(last_move.player())]),
-			indexCountY(old_ptype, base_count,
-				    kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {	
-	adjust<1>(indexCount(old_ptype, base_count), last_value_and_out);
-	adjust_xy<1>(indexCountX(old_ptype, base_count,
-				 kings_x[last_move.player()]),
-		     indexCountY(old_ptype, base_count,
-				 kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(old_ptype, base_count,
-				   kings_x[alt(last_move.player())]),
-		       indexCountY(old_ptype, base_count,
-				   kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (base_count > 1)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<1>(indexCount(old_ptype, base_count - 1), last_value_and_out);
-	adjust_xy<1>(indexCountX(old_ptype, base_count - 1,
-				 kings_x[last_move.player()]),
-		     indexCountY(old_ptype, base_count - 1,
-				 kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(old_ptype, base_count - 1,
-				   kings_x[alt(last_move.player())]),
-		       indexCountY(old_ptype, base_count - 1,
-				   kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-      else
-      {
-	adjust<-1>(indexCount(old_ptype, base_count - 1), last_value_and_out);
-	adjust_xy<-1>(indexCountX(old_ptype, base_count - 1,
-				  kings_x[last_move.player()]),
-		      indexCountY(old_ptype, base_count - 1,
-				  kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(old_ptype, base_count - 1,
-				    kings_x[alt(last_move.player())]),
-			indexCountY(old_ptype, base_count - 1,
-				    kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-    }
-    if (base_board_count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexBoardCount(old_ptype, base_board_count), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(old_ptype, base_board_count,
-				       kings_x[last_move.player()]),
-		      indexBoardCountY(old_ptype, base_board_count,
-				       kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(old_ptype, base_board_count,
-					 kings_x[alt(last_move.player())]),
-			indexBoardCountY(old_ptype, base_board_count,
-					 kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexBoardCount(old_ptype, base_board_count), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(old_ptype, base_board_count,
-				      kings_x[last_move.player()]),
-		     indexBoardCountY(old_ptype, base_board_count,
-				      kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(old_ptype, base_board_count,
-					kings_x[alt(last_move.player())]),
-		       indexBoardCountY(old_ptype, base_board_count,
-					kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (base_board_count > 1)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<1>(indexBoardCount(old_ptype, base_board_count - 1), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(old_ptype, base_board_count - 1,
-				      kings_x[last_move.player()]),
-		     indexBoardCountY(old_ptype, base_board_count - 1,
-				      kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(old_ptype, base_board_count - 1,
-					kings_x[alt(last_move.player())]),
-		       indexBoardCountY(old_ptype, base_board_count - 1,
-					kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-      else
-      {
-	adjust<-1>(indexBoardCount(old_ptype, base_board_count - 1), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(old_ptype, base_board_count - 1,
-				       kings_x[last_move.player()]),
-		      indexBoardCountY(old_ptype, base_board_count - 1,
-				       kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(old_ptype, base_board_count - 1,
-					 kings_x[alt(last_move.player())]),
-			indexBoardCountY(old_ptype, base_board_count - 1,
-					 kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-    }
-    if (count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexCount(new_ptype, count), last_value_and_out);
-	adjust_xy<-1>(indexCountX(new_ptype, count,
-				  kings_x[last_move.player()]),
-		      indexCountY(new_ptype, count,
-				  kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexCountX(new_ptype, count,
-				    kings_x[alt(last_move.player())]),
-			indexCountY(new_ptype, count,
-				    kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexCount(new_ptype, count), last_value_and_out);
-	adjust_xy<1>(indexCountX(new_ptype, count,
-				 kings_x[last_move.player()]),
-		     indexCountY(new_ptype, count,
-				 kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexCountX(new_ptype, count,
-				   kings_x[alt(last_move.player())]),
-		       indexCountY(new_ptype, count,
-				   kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (last_move.player() == BLACK)
-    {
-      adjust<1>(indexCount(new_ptype, count + 1), last_value_and_out);
-      adjust_xy<1>(indexCountX(new_ptype, count + 1,
-			       kings_x[last_move.player()]),
-		   indexCountY(new_ptype, count + 1,
-			       kings_y[last_move.player()]),
-		   last_value_and_out);
-      adjust_xy_a<1>(indexCountX(new_ptype, count + 1,
-				 kings_x[alt(last_move.player())]),
-		     indexCountY(new_ptype, count + 1,
-				 kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-    }
-    else
-    {
-      adjust<-1>(indexCount(new_ptype, count + 1), last_value_and_out);
-      adjust_xy<-1>(indexCountX(new_ptype, count + 1,
-				kings_x[last_move.player()]),
-		    indexCountY(new_ptype, count + 1,
-				kings_y[last_move.player()]),
-		    last_value_and_out);
-      adjust_xy_a<-1>(indexCountX(new_ptype, count + 1,
-				  kings_x[alt(last_move.player())]),
-		      indexCountY(new_ptype, count + 1,
-				  kings_y[alt(last_move.player())]),
-		      last_value_and_out);
-    }
-    if (board_count > 0)
-    {
-      if (last_move.player() == BLACK)
-      {
-	adjust<-1>(indexBoardCount(new_ptype, board_count), last_value_and_out);
-	adjust_xy<-1>(indexBoardCountX(new_ptype, board_count,
-				       kings_x[last_move.player()]),
-		      indexBoardCountY(new_ptype, board_count,
-				       kings_y[last_move.player()]),
-		      last_value_and_out);
-	adjust_xy_a<-1>(indexBoardCountX(new_ptype, board_count,
-					 kings_x[alt(last_move.player())]),
-			indexBoardCountY(new_ptype, board_count,
-					 kings_y[alt(last_move.player())]),
-			last_value_and_out);
-      }
-      else
-      {
-	adjust<1>(indexBoardCount(new_ptype, board_count), last_value_and_out);
-	adjust_xy<1>(indexBoardCountX(new_ptype, board_count,
-				      kings_x[last_move.player()]),
-		     indexBoardCountY(new_ptype, board_count,
-				      kings_y[last_move.player()]),
-		     last_value_and_out);
-	adjust_xy_a<1>(indexBoardCountX(new_ptype, board_count,
-					kings_x[alt(last_move.player())]),
-		       indexBoardCountY(new_ptype, board_count,
-					kings_y[alt(last_move.player())]),
-		       last_value_and_out);
-      }
-    }
-    if (last_move.player() == BLACK)
-    {
-      adjust<1>(indexBoardCount(new_ptype, board_count + 1), last_value_and_out);
-      adjust_xy<1>(indexBoardCountX(new_ptype, board_count + 1,
-				    kings_x[last_move.player()]),
-		   indexBoardCountY(new_ptype, board_count + 1,
-				    kings_y[last_move.player()]),
-		   last_value_and_out);
-      adjust_xy_a<1>(indexBoardCountX(new_ptype, board_count + 1,
-				      kings_x[alt(last_move.player())]),
-		     indexBoardCountY(new_ptype, board_count + 1,
-				      kings_y[alt(last_move.player())]),
-		     last_value_and_out);
-    }
-    else
-    {
-      adjust<-1>(indexBoardCount(new_ptype, board_count + 1), last_value_and_out);
-      adjust_xy<-1>(indexBoardCountX(new_ptype, board_count + 1,
-				     kings_x[last_move.player()]),
-		    indexBoardCountY(new_ptype, board_count + 1,
-				     kings_y[last_move.player()]),
-		    last_value_and_out);
-      adjust_xy_a<-1>(indexBoardCountX(new_ptype, board_count + 1,
-				       kings_x[alt(last_move.player())]),
-		      indexBoardCountY(new_ptype, board_count + 1,
-				       kings_y[alt(last_move.player())]),
-		      last_value_and_out);
+      const Ptype old_ptype = last_move.oldPtype();
+      const Ptype new_ptype = last_move.ptype();
+      const int base_count = --ptype_count[P][old_ptype];
+      const int base_board_count = --ptype_board_count[P][old_ptype];
+      const int count = ++ptype_count[P][new_ptype];
+      const int board_count = ++ptype_board_count[P][new_ptype];
+      if(base_count==0)
+	ptypeo_mask &= ~(1<<(last_move.oldPtypeO()-PTYPEO_MIN));
+      ptypeo_mask |= (1<<(last_move.ptypeO()-PTYPEO_MIN));
+      sum+=valueAll(new_ptype,count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])+
+	valueBoardAll(new_ptype,board_count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])-
+	valueAll(old_ptype,base_count+1,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])-
+	valueBoardAll(old_ptype,base_board_count+1,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP]);
     }
   }
+  if(P==BLACK) last_value_and_out+= sum;
+  else last_value_and_out-= sum;
 }
 
 void osl::eval::experimental::
@@ -2653,6 +2258,7 @@ PtypeYPawnY::eval(const NumEffectState &state,
   return result;
 }
 
+template<osl::Player P>
 void osl::eval::experimental::
 PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 				Move moved,
@@ -2660,12 +2266,13 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 				MultiInt& last_value)
 {
   Ptype captured = moved.capturePtype();
+  assert(P==moved.player());
 
   if (moved.oldPtype() == PAWN)
   {
     const int x = moved.to().x();
     const int old_pawn_y = (moved.isDrop() ? 0 : moved.from().y());
-    const int new_pawn_y = pawns[moved.player()][moved.to().x() - 1];
+    const int new_pawn_y = pawns[P][moved.to().x() - 1];
     for (int y = 1; y <= 9; ++y)
     {
       const Piece p = state.getPieceAt(Position(x, y));
@@ -2673,8 +2280,8 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
       {
 	if (p.ptype() == PPAWN)
 	{
-	  const int idx_new = index(moved.player(), p.ptype(), y, new_pawn_y);
-	  if (moved.player() == BLACK)
+	  const int idx_new = index(P, p.ptype(), y, new_pawn_y);
+	  if (P == BLACK)
 	  {
 	    last_value += table[idx_new];
 	  }
@@ -2684,11 +2291,11 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 	  }   
 	}
       }
-      else if (!p.isEmpty() && p.owner() == moved.player())
+      else if (!p.isEmpty() && p.owner() == P)
       {
-	const int idx_old = index(moved.player(), p.ptype(), y, old_pawn_y);
-	const int idx_new = index(moved.player(), p.ptype(), y, new_pawn_y);
-	if (moved.player() == BLACK)
+	const int idx_old = index(P, p.ptype(), y, old_pawn_y);
+	const int idx_new = index(P, p.ptype(), y, new_pawn_y);
+	if (P == BLACK)
 	{
 	  last_value -= table[idx_old];
 	  last_value += table[idx_new];
@@ -2705,10 +2312,10 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
   {
     if (!moved.isDrop())
     {
-      const int pawn_y = pawns[moved.player()][moved.from().x() - 1];
-      const int idx = index(moved.player(), moved.oldPtype(), moved.from().y(),
+      const int pawn_y = pawns[P][moved.from().x() - 1];
+      const int idx = index(P, moved.oldPtype(), moved.from().y(),
 			    pawn_y);
-      if (moved.player() == BLACK)
+      if (P == BLACK)
       {
 	last_value -= table[idx];
       }
@@ -2718,10 +2325,10 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
       }
     }
     {
-      const int pawn_y = pawns[moved.player()][moved.to().x() - 1];
-      const int idx = index(moved.player(), moved.ptype(), moved.to().y(),
+      const int pawn_y = pawns[P][moved.to().x() - 1];
+      const int idx = index(P, moved.ptype(), moved.to().y(),
 			    pawn_y);
-      if (moved.player() == BLACK)
+      if (P == BLACK)
       {
 	last_value += table[idx];
       }
@@ -2742,13 +2349,13 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
       for (int y = 1; y <= 9; ++y)
       {
 	const Piece p = state.getPieceAt(Position(x, y));
-	if (!p.isEmpty() && p.owner() == alt(moved.player()))
+	if (!p.isEmpty() && p.owner() == alt(P))
 	{
-	  const int idx_old = index(alt(moved.player()), p.ptype(), y,
+	  const int idx_old = index(alt(P), p.ptype(), y,
 				    old_pawn_y);
-	  const int idx_new = index(alt(moved.player()), p.ptype(), y,
+	  const int idx_new = index(alt(P), p.ptype(), y,
 				    new_pawn_y);
-	  if (moved.player() == BLACK)
+	  if (P == BLACK)
 	  {
 	    last_value += table[idx_old];
 	    last_value -= table[idx_new];
@@ -2763,10 +2370,10 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
     }
     else
     {
-      const int pawn_y = pawns[alt(moved.player())][moved.to().x() - 1];
-      const int idx = index(alt(moved.player()), captured, moved.to().y(),
+      const int pawn_y = pawns[alt(P)][moved.to().x() - 1];
+      const int idx = index(alt(P), captured, moved.to().y(),
 			    pawn_y);
-      if (moved.player() == BLACK)
+      if (P == BLACK)
       {
 	last_value += table[idx];
       }
@@ -2778,7 +2385,6 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
   }
 }
 
-
 osl::misc::CArray<osl::MultiInt, 1215>
 osl::eval::experimental::GoldAndSilverNearKing::table;
 osl::misc::CArray<osl::TripleInt, 9720>
@@ -2787,11 +2393,23 @@ osl::eval::experimental::GoldAndSilverNearKing::combination_table;
 void osl::eval::experimental::
 GoldAndSilverNearKing::setUp(const Weights &weights)
 {
+  CArray<MultiInt, 1215> orig_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      table[i][s] = weights.value(i + ONE_DIM*s);
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
   }
+  for(int king_x=1;king_x<=5;king_x++)
+    for(int king_y=1;king_y<=9;king_y++)
+      for(int distance0=0;distance0<=2;distance0++)
+	for(int count=0;count<=8;count++){
+	  int index=king_x + 5 * (king_y + 9 * (distance0 + 3 * count));
+	  if(index>=1215)
+	  index=king_x  + 5 * (king_y + 9 * (distance0 + 3 * (count-1)));
+	  assert(index<1215);
+	  table[king_x - 1 + 5 * (king_y - 1+ 9 * (distance0 + 3 * count))]=
+	    orig_table[index];
+	}
 }
 
 void osl::eval::experimental::
@@ -2844,19 +2462,39 @@ osl::eval::experimental::PtypeCombination::table;
 void osl::eval::experimental::
 PtypeCombination::setUp(const Weights &weights)
 {
+  static CArray<MultiInt, 8192> orig_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     for (int s = 0; s < NStages; ++s)
     {
-      table[i][s] = weights.value(i + ONE_DIM*s);
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
     }
+  }
+  for(int i=0;i<8192;i++){
+    int pawn=(i>>12)&1;
+    int ppawn=(i>>6)&1;
+    int lance=(i>>11)&1;
+    int plance=(i>>5)&1;
+    int knight=(i>>10)&1;
+    int pknight=(i>>4)&1;
+    int silver=(i>>9)&1;
+    int psilver=(i>>3)&1;
+    int bishop=(i>>8)&1;
+    int pbishop=(i>>2)&1;
+    int rook=(i>>7)&1;
+    int prook=(i>>1)&1;
+    int gold=(i>>0)&1;
+    int newIndex=ppawn|(plance<<1)|(pknight<<2)|(psilver<<3)|(pbishop<<4)|
+      (prook<<5)|(gold<<6)|(pawn<<7)|(lance<<8)|(knight<<9)|(silver<<10)|
+      (bishop<<11)|(rook<<12);
+    table[newIndex]=orig_table[i];
   }
 }
 
 osl::MultiInt osl::eval::experimental::
-PtypeCombination::eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
+PtypeCombination::eval(unsigned int ptypeo_mask)
 {
-  return evalOne<BLACK>(ptypes) + evalOne<WHITE>(ptypes);
+  return evalOne<BLACK>(ptypeo_mask) + evalOne<WHITE>(ptypeo_mask);
 }
 
 
@@ -2883,8 +2521,56 @@ namespace osl
       template MultiInt PawnPtypeOPtypeO::
       evalWithUpdate<WHITE>(const NumEffectState &, Move, const CArray2d<int, 2, 9> &, MultiInt const&);
 
+      template void osl::eval::experimental::NonPawnAttacked::
+      evalWithUpdateBang<BLACK>(const NumEffectState &state,
+				Move moved,
+				const CArray<PieceMask, 2> &effected,
+				MultiIntPair &result);
+      template void osl::eval::experimental::NonPawnAttacked::
+      evalWithUpdateBang<WHITE>(const NumEffectState &state,
+				Move moved,
+				const CArray<PieceMask, 2> &effected,
+				MultiIntPair &result);
+      template void osl::eval::experimental::NonPawnAttackedPtype::
+      evalWithUpdateBang<BLACK>(
+	const NumEffectState &state,
+	Move moved,
+	const CArray<PieceMask, 2> &effected,
+	CArray<PieceMask, 40> &attacked_mask,
+	MultiIntPair &result);
+      template void osl::eval::experimental::NonPawnAttackedPtype::
+      evalWithUpdateBang<WHITE>(
+	const NumEffectState &state,
+	Move moved,
+	const CArray<PieceMask, 2> &effected,
+	CArray<PieceMask, 40> &attacked_mask,
+	MultiIntPair &result);
+      template void osl::eval::experimental::PtypeYPawnY::
+      evalWithUpdateBang<BLACK>(const NumEffectState &state,
+				Move moved,
+				const CArray2d<int, 2, 9> &pawns,
+				MultiInt& last_value);
+      template void osl::eval::experimental::PtypeYPawnY::
+      evalWithUpdateBang<WHITE>(const NumEffectState &state,
+				Move moved,
+				const CArray2d<int, 2, 9> &pawns,
+				MultiInt& last_value);
+      template void PtypeCount::
+      evalWithUpdateBang<BLACK>(const NumEffectState &state,Move last_move,
+				CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+				CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+				MultiInt &last_value_and_out,
+				unsigned int &ptypeo_mask);
+      template void PtypeCount::
+      evalWithUpdateBang<WHITE>(const NumEffectState &state,Move last_move,
+				CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+				CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+				MultiInt &last_value_and_out,
+				unsigned int &ptypeo_mask);
+#ifndef MINIMAL
       template class PawnAndEmptyAndPiece<true>;
       template class PawnAndEmptyAndPiece<false>;
+#endif
     }
   }
 }

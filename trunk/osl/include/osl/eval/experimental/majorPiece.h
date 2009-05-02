@@ -450,6 +450,8 @@ namespace osl
       public:
 	enum { ONE_DIM = 374544, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
+	template<Player King>
+	static MultiInt evalOne(const NumEffectState &state);
 	static MultiInt eval(const NumEffectState &state);
       private:
 	static CArray<MultiInt, 374544> table;

@@ -714,14 +714,12 @@ void osl::eval::experimental::KingRookBishop::setUp(const Weights &weights)
   }
 }
 
+template<osl::Player P>
 MultiInt osl::eval::experimental::
-KingRookBishop::eval(const NumEffectState &state)
+KingRookBishop::evalOne(const NumEffectState &state)
 {
+  const Position king=state.getKingPosition(P);
   MultiInt result;
-  const CArray<Position,2> kings = {{
-      state.getKingPosition(BLACK),
-      state.getKingPosition(WHITE),
-    }};
   for (int i = PtypeTraits<ROOK>::indexMin;
        i < PtypeTraits<ROOK>::indexLimit;
        ++i)
@@ -740,11 +738,16 @@ KingRookBishop::eval(const NumEffectState &state)
       {
 	continue;
       }
-      result += table[index<BLACK>(kings[BLACK], rook, bishop)];
-      result -= table[index<WHITE>(kings[WHITE], rook, bishop)];
+      result += table[index<P>(king, rook, bishop)];
     }
   }
   return result;
+}
+
+MultiInt osl::eval::experimental::
+KingRookBishop::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state)-evalOne<WHITE>(state);
 }
 
 
@@ -761,6 +764,8 @@ namespace osl
       template class RookPawn<true>;
       template class RookPawn<false>;
       template class MajorGoldSilverAttacked<false>;
+      template MultiInt KingRookBishop::evalOne<BLACK>(const NumEffectState &state);
+      template MultiInt KingRookBishop::evalOne<WHITE>(const NumEffectState &state);
     }
   }
 }

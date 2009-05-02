@@ -124,8 +124,16 @@ namespace osl
 			      max_progress-4), 0) / 4;
 	}
 	static int maxProgress() { return max_progress / 4; }
-	void update(const NumEffectState &new_state, Move last_move);
+	template<Player P>
+	void updateSub(const NumEffectState &new_state, Move last_move);
+	void update(const NumEffectState &new_state, Move last_move){
+	  if(new_state.getTurn()==BLACK)
+	    updateSub<WHITE>(new_state,last_move);
+	  else
+	    updateSub<BLACK>(new_state,last_move);
+	}
       private:
+	template<Player P>
 	void updateMain(const NumEffectState &new_state, Move last_move);
       public:
 	const Progress16 progress16() const
