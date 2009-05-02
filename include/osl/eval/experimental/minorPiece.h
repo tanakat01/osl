@@ -1133,36 +1133,42 @@ namespace osl
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
-	  return Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
+	  return Ptype_Table.getIndexMin(unpromote(ptype)) +
+	    (isPromoted(ptype) ? 40 : 0) +
 	    count - 1;
 	}
 	static int indexBoardCount(Ptype ptype, int count)
 	{
-	  return Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 + 80 +
+	  return Ptype_Table.getIndexMin(unpromote(ptype)) +
+	    (isPromoted(ptype) ? 40 : 0) + 80 +
 	    count - 1;
 	}
 	static int indexCountX(Ptype ptype, int count, int x)
 	{
 	  return x - 1 + 5 *
-	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) +
+	     (isPromoted(ptype) ? 40 : 0) +
 	     count - 1);
 	}
 	static int indexCountY(Ptype ptype, int count, int y)
 	{
 	  return y - 1 + 9 *
-	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) +
+	     (isPromoted(ptype) ? 40 : 0) +
 	     count - 1) + 800;
 	}
 	static int indexBoardCountX(Ptype ptype, int count, int x)
 	{
 	  return x - 1 + 5 *
-	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
-	   count - 1) + 400;
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) +
+	     (isPromoted(ptype) ? 40 : 0) +
+	     count - 1) + 400;
 	}
 	static int indexBoardCountY(Ptype ptype, int count, int y)
 	{
 	  return y - 1 + 9 *
-	    (Ptype_Table.getIndexMin(unpromote(ptype)) + isPromoted(ptype) ? 40 : 0 +
+	    (Ptype_Table.getIndexMin(unpromote(ptype)) +
+	     (isPromoted(ptype) ? 40 : 0) +
 	     count - 1) + 720 + 800;
 	}
 	template <int Sign>
@@ -1255,6 +1261,7 @@ namespace osl
 
       class GoldAndSilverNearKing
       {
+	friend class GoldAndSilverNearKingCombination;
       public:
 	enum { ONE_DIM = 1215, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -1271,7 +1278,25 @@ namespace osl
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
 				 const CArray2d<int, 2, 3> &gs_count);
+	template <Player Defense>
+	static int indexCombination(const Position king, int count0,
+			     int count1, int count2)
+	{
+	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
+	  int king_y = (Defense == WHITE ? 10 - king.y() : king.y());
+	  return king_x + 5 * (king_y + 9 * (count0 + 6 *
+					     (count1 + 6 * count2)));
+	}
 	static CArray<MultiInt, 1215> table;
+	static CArray<TripleInt, 9720> combination_table;
+      };
+
+      class GoldAndSilverNearKingCombination
+      {
+      public:
+	enum { ONE_DIM = 9720, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      private:
       };
 
       class PtypeCombination

@@ -1309,6 +1309,8 @@ osl::misc::CArray<MultiInt, 17 * 128 * 9> osl::eval::experimental::King25EffectY
 
 
 osl::misc::CArray<MultiInt, 3240> osl::eval::experimental::KingMobility::table;
+osl::misc::CArray<MultiInt, 3240> osl::eval::experimental::KingMobility::rook_table;
+osl::misc::CArray<MultiInt, 3240> osl::eval::experimental::KingMobility::bishop_table;
 
 void osl::eval::experimental::KingMobility::setUp(const Weights &weights)
 {
@@ -1326,6 +1328,46 @@ void osl::eval::experimental::KingMobility::setUp(const Weights &weights)
 	  int newIndex=mobility+9*(dir+8*(king_y+9*king_x));
 	  for (int s=0; s<NStages; ++s)
 	    table[newIndex][s]=old_table[oldIndex][s];
+	}
+}
+
+void osl::eval::experimental::
+KingMobilityWithRook::setUp(const Weights &weights)
+{
+  static CArray<MultiInt, 3240> old_table;
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      old_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+  for(int king_x=0;king_x<5;king_x++)
+    for(int king_y=0;king_y<9;king_y++)
+      for(int dir=0;dir<8;dir++)
+	for(int mobility=0;mobility<9;mobility++){
+	  int oldIndex=king_x + 5 * (king_y + 9 * (dir + 8 * mobility));
+	  int newIndex=mobility+9*(dir+8*(king_y+9*king_x));
+	  for (int s=0; s<NStages; ++s)
+	    KingMobility::rook_table[newIndex][s]=old_table[oldIndex][s];
+	}
+}
+
+void osl::eval::experimental::
+KingMobilityWithBishop::setUp(const Weights &weights)
+{
+  static CArray<MultiInt, 3240> old_table;
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      old_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+  for(int king_x=0;king_x<5;king_x++)
+    for(int king_y=0;king_y<9;king_y++)
+      for(int dir=0;dir<8;dir++)
+	for(int mobility=0;mobility<9;mobility++){
+	  int oldIndex=king_x + 5 * (king_y + 9 * (dir + 8 * mobility));
+	  int newIndex=mobility+9*(dir+8*(king_y+9*king_x));
+	  for (int s=0; s<NStages; ++s)
+	    KingMobility::bishop_table[newIndex][s]=old_table[oldIndex][s];
 	}
 }
 
@@ -1349,6 +1391,30 @@ KingMobility::evalOne(const NumEffectState &state)
       table[indexBase+5*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
       table[indexBase+6*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
       table[indexBase+7*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))];
+    if (state.hasPieceOnStand<ROOK>(PlayerTraits<P>::opponent))
+    {
+      result +=
+	rook_table[indexBase+0*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+	rook_table[indexBase+1*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+	rook_table[indexBase+2*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+	rook_table[indexBase+3*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+	rook_table[indexBase+4*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+	rook_table[indexBase+5*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+	rook_table[indexBase+6*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+	rook_table[indexBase+7*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))];
+    }
+    if (state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent))
+    {
+      result +=
+	bishop_table[indexBase+0*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+	bishop_table[indexBase+1*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+	bishop_table[indexBase+2*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+	bishop_table[indexBase+3*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+	bishop_table[indexBase+4*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+	bishop_table[indexBase+5*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+	bishop_table[indexBase+6*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+	bishop_table[indexBase+7*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))];
+    }
   }
   else
   {
@@ -1362,6 +1428,32 @@ KingMobility::evalOne(const NumEffectState &state)
       table[indexBase+1*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
       table[indexBase+0*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))]
       );
+    if (state.hasPieceOnStand<ROOK>(PlayerTraits<P>::opponent))
+    {
+      result -= (
+	rook_table[indexBase+7*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+	rook_table[indexBase+6*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+	rook_table[indexBase+5*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+	rook_table[indexBase+4*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+	rook_table[indexBase+3*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+	rook_table[indexBase+2*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+	rook_table[indexBase+1*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+	rook_table[indexBase+0*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))]
+	);
+    }
+    if (state.hasPieceOnStand<BISHOP>(PlayerTraits<P>::opponent))
+    {
+      result -= (
+	bishop_table[indexBase+7*9+mobilityDir<UL>(king,state.kingMobilityAbs(P, UL))]+
+	bishop_table[indexBase+6*9+mobilityDir<U>(king,state.kingMobilityAbs(P, U))]+
+	bishop_table[indexBase+5*9+mobilityDir<UR>(king,state.kingMobilityAbs(P, UR))]+
+	bishop_table[indexBase+4*9+mobilityDir<L>(king,state.kingMobilityAbs(P, L))]+
+	bishop_table[indexBase+3*9+mobilityDir<R>(king,state.kingMobilityAbs(P, R))]+
+	bishop_table[indexBase+2*9+mobilityDir<DL>(king,state.kingMobilityAbs(P, DL))]+
+	bishop_table[indexBase+1*9+mobilityDir<D>(king,state.kingMobilityAbs(P, D))]+
+	bishop_table[indexBase+0*9+mobilityDir<DR>(king,state.kingMobilityAbs(P, DR))]
+	);
+    }
   }
   return result;
 }  

@@ -732,6 +732,8 @@ namespace osl
 
       class KingMobility
       {
+	friend class KingMobilityWithRook;
+	friend class KingMobilityWithBishop;
       public:
 	enum { ONE_DIM = 3240, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -748,6 +750,21 @@ namespace osl
 	  else return king.y()-target.y()-1;
 	}
 	static CArray<MultiInt, 3240> table;
+	static CArray<MultiInt, 3240> rook_table;
+	static CArray<MultiInt, 3240> bishop_table;
+      };
+
+      class KingMobilityWithRook
+      {
+      public:
+	enum { ONE_DIM = 3240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class KingMobilityWithBishop
+      {
+      public:
+	enum { ONE_DIM = 3240, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
 
       class KingMobilitySum
