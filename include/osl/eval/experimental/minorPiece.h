@@ -309,6 +309,7 @@ namespace osl
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
+	template<Player P>
 	static bool canRetreat(const NumEffectState &state,
 			       const Piece silver);
       };
@@ -338,6 +339,7 @@ namespace osl
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
+	template<Player P>
 	static bool canRetreat(const NumEffectState &state,
 			       const Piece gold);
       };
@@ -366,6 +368,7 @@ namespace osl
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
+	template<Player P>
 	static bool cantAdvance(const NumEffectState &state,
 				const Piece knight);
       public:
@@ -435,6 +438,7 @@ namespace osl
 	}
       };
 
+#ifndef MINIMAL
       template <bool Opening>
       class PawnAndEmptyAndPiece
       {
@@ -506,7 +510,7 @@ namespace osl
       class PawnAndEmptyAndPieceEnding : public PawnAndEmptyAndPiece<false>
       {
       };
-
+#endif
       class KnightCheck
       {
 	friend class KnightCheckY;
@@ -653,6 +657,7 @@ namespace osl
 	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
 	static void eval(const NumEffectState &state, MultiIntPair& out);
+	template<Player P>
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
@@ -874,6 +879,7 @@ namespace osl
 	static void eval(const NumEffectState &state,
 			 CArray<PieceMask, 40> &attacked_mask,
 			 MultiIntPair& out);
+	template<Player P>
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move moved,
@@ -1120,16 +1126,22 @@ namespace osl
       public:
 	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
+	template<osl::Player P,osl::Ptype T>
+	static MultiInt evalPlayerPtype(const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
+					const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
+					const osl::CArray<int,2> &kings_x,
+					const osl::CArray<int,2> &kings_y);
 	static void eval(const NumEffectState &state,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 			 const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
 			 MultiInt &out);
+	template<Player P>
 	static void evalWithUpdateBang(
 	  const NumEffectState &state,
 	  Move last_move,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-	  MultiInt &last_value_and_out);
+	  MultiInt &last_value_and_out,unsigned int &ptypeo_mask);
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
@@ -1171,33 +1183,69 @@ namespace osl
 	     (isPromoted(ptype) ? 40 : 0) +
 	     count - 1) + 720 + 800;
 	}
-	template <int Sign>
-	static void adjust(int index, MultiInt &value)
+	template<Ptype T>
+	static int indexCount(int count)
 	{
-	  if(Sign>0)
-	    value += table[index];
-	  else
-	    value -= table[index];
+	  return  PtypeTraits<T>::indexMin+ (isPromoted(T) ? 40 : 0)  +
+	    count - 1;
 	}
-	template <int Sign>
-	static void adjust_xy(int index_x, int index_y, MultiInt &value)
+	template<Ptype T>
+	static int indexBoardCount(int count)
 	{
-	  if(Sign>0)
-	    value += (xy_table[index_x] + xy_table[index_y]);
-	  else
-	    value -= (xy_table[index_x] + xy_table[index_y]);
+	  return PtypeTraits<T>::indexMin+(isPromoted(T) ? 40 : 0)+ 80 +
+	    count - 1;
 	}
-	template <int Sign>
-	static void adjust_xy_a(int index_x, int index_y, MultiInt &value)
+	template<Ptype T>
+	static int indexCountX(int count, int x)
 	{
-	  if(Sign>0)
-	    value += (xy_attack_table[index_x] + xy_attack_table[index_y]);
-	  else
-	    value -= (xy_attack_table[index_x] + xy_attack_table[index_y]);
+	  return x - 1 + 5 *
+	    (PtypeTraits<T>::indexMin+(isPromoted(T) ? 40 : 0) +
+	     count - 1);
+	}
+	template<Ptype T>
+	static int indexCountY(int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (PtypeTraits<T>::indexMin+(isPromoted(T) ? 40 : 0) +
+	     count - 1) + 800;
+	}
+	template<Ptype T>
+	static int indexBoardCountX(int count, int x)
+	{
+	  return x - 1 + 5 *
+	    (PtypeTraits<T>::indexMin+(isPromoted(T) ? 40 : 0) +
+	   count - 1) + 400;
+	}
+	template<Ptype T>
+	static int indexBoardCountY(int count, int y)
+	{
+	  return y - 1 + 9 *
+	    (PtypeTraits<T>::indexMin+(isPromoted(T) ? 40 : 0) +
+	     count - 1) + 720 + 800;
+	}
+	static MultiInt valueAll(Ptype ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)
+	{
+	  assert(count>0);
+	  return 
+	    xy_table_diff[indexCountX(ptype, count, my_king_x)]+
+	    xy_table_diff[indexCountY(ptype, count, my_king_y)]+
+	    xy_attack_table_diff[indexCountX(ptype,count, op_king_x)]+
+	    xy_attack_table_diff[indexCountY(ptype, count, op_king_y)];
+	}
+	static MultiInt valueBoardAll(Ptype ptype, int count, int my_king_x, int my_king_y, int op_king_x, int op_king_y)
+	{
+	  assert(count>0);
+	  return 
+	    xy_table_diff[indexBoardCountX(ptype, count, my_king_x)]+
+	    xy_table_diff[indexBoardCountY(ptype, count, my_king_y)]+
+	    xy_attack_table_diff[indexBoardCountX(ptype,count, op_king_x)]+
+	    xy_attack_table_diff[indexBoardCountY(ptype, count, op_king_y)];
 	}
 	static CArray<MultiInt, 160> table;
 	static CArray<MultiInt, 2240> xy_table;
 	static CArray<MultiInt, 2240> xy_attack_table;
+	static CArray<MultiInt, 2240> xy_table_diff;
+	static CArray<MultiInt, 2240> xy_attack_table_diff;
       };
 
       class PtypeCountXY
@@ -1241,6 +1289,7 @@ namespace osl
 	enum { ONE_DIM = 1440, DIM = ONE_DIM * EvalStages };
 	static MultiInt eval(const NumEffectState &state,
 			     const CArray2d<int, 2, 9> &pawns);
+	template<Player P>
 	static void evalWithUpdateBang(const NumEffectState &state,
 				       Move moved,
 				       const CArray2d<int, 2, 9> &pawns,
@@ -1273,7 +1322,7 @@ namespace osl
 	{
 	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
 	  int king_y = (Defense == WHITE ? 10 - king.y() : king.y());
-	  return king_x + 5 * (king_y + 9 * (distance0 + 3 * count));
+	  return king_x - 1 + 5 * (king_y - 1+ 9 * (distance0 + 3 * count));
 	}
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
@@ -1284,8 +1333,8 @@ namespace osl
 	{
 	  int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
 	  int king_y = (Defense == WHITE ? 10 - king.y() : king.y());
-	  return king_x + 5 * (king_y + 9 * (count0 + 6 *
-					     (count1 + 6 * count2)));
+	  return king_x + 5 * (king_y + 9 * (std::min(5,count0) + 6 *
+					     (std::min(5,count1) + 6 * std::min(5,count2))));
 	}
 	static CArray<MultiInt, 1215> table;
 	static CArray<TripleInt, 9720> combination_table;
@@ -1304,25 +1353,14 @@ namespace osl
       public:
 	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static MultiInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
+	static MultiInt eval(unsigned int ptypeo_mask);
       private:
 	template <Player P>
-	static MultiInt evalOne(const CArray2d<int, 2, PTYPE_SIZE> &ptypes)
+	static MultiInt evalOne(unsigned int ptypeo_mask)
 	{
 	  int index = 0;
-	  index |= ((ptypes[P][PAWN] ? 1 : 0) << 12);
-	  index |= ((ptypes[P][PPAWN] ? 1 : 0) << 6);
-	  index |= ((ptypes[P][LANCE] ? 1 : 0) << 11);
-	  index |= ((ptypes[P][PLANCE] ? 1 : 0) << 5);
-	  index |= ((ptypes[P][KNIGHT] ? 1 : 0) << 10);
-	  index |= ((ptypes[P][PKNIGHT] ? 1 : 0) << 4);
-	  index |= ((ptypes[P][SILVER] ? 1 : 0) << 9);
-	  index |= ((ptypes[P][PSILVER] ? 1 : 0) << 3);
-	  index |= ((ptypes[P][BISHOP] ? 1 : 0) << 8);
-	  index |= ((ptypes[P][PBISHOP] ? 1 : 0) << 2);
-	  index |= ((ptypes[P][ROOK] ? 1 : 0) << 7);
-	  index |= ((ptypes[P][PROOK] ? 1 : 0) << 1);
-	  index |= (ptypes[P][GOLD] ? 1 : 0);
+	  if (P==BLACK) index=((ptypeo_mask>>19)&0x1fc0)|((ptypeo_mask>>18)&0x3f);
+	  else index=((ptypeo_mask>>3)&0x1fc0)|((ptypeo_mask>>2)&0x3f);
 	  if (P == BLACK)
 	    return table[index];
 	  else

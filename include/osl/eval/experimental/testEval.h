@@ -80,6 +80,7 @@ namespace osl
 	MultiInt piece_stand_value, recalculated_stage_value, pawn_advance;
 	MultiInt rook_mobility, bishop_mobility, lance_mobility;
 	MultiIntPair kingx_blocked, king25_effect_each;
+	MultiIntPair king25_both_side,king_rook_bishop;
 	int black_pawn_count;
 	int black_major_count, black_gold_count;
 	CArray<int, 2> non_pawn_stand_count;
@@ -104,6 +105,7 @@ namespace osl
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
 	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
+	unsigned int ptypeo_mask;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{

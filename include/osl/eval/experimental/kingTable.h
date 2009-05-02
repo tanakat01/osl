@@ -752,6 +752,7 @@ namespace osl
 	static CArray<MultiInt, 3240> table;
 	static CArray<MultiInt, 3240> rook_table;
 	static CArray<MultiInt, 3240> bishop_table;
+	static CArray<MultiInt, 3240> rook_bishop_table;
       };
 
       class KingMobilityWithRook
@@ -786,6 +787,9 @@ namespace osl
       public:
 	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
+	template<Player P>
+	static MultiInt evalOne(const NumEffectState &state,
+				const CArray<int, 5> &effects);
 	static MultiInt eval(const NumEffectState &state,
 			     const CArray<int, 5> &black,
 			     const CArray<int, 5> &white);
@@ -819,12 +823,19 @@ namespace osl
 	  return king_x - 1 + 5 * (effect1 + 32 *
 				   (effect2 + 32 * combination));
 	}
+	static int indexX(int king_x,int effect1,int effect2, int i){
+	  return king_x - 1 + 5 * (effect1 + 32 *
+				   (effect2 + 32 * i));
+	}
 	template <Player P>
 	static int indexY(Position king, int effect1, int effect2, int i)
 	{
 	  const int king_y = (P == BLACK ? king.y() : 10 - king.y());
 	  assert(0 <= effect1 && effect1 < 32);
 	  assert(0 <= effect2 && effect2 < 32);
+	  return king_y - 1 + 9 *(effect1 + 32 * (effect2 + 32 * i));
+	}
+	static int indexY(int king_y,int effect1,int effect2, int i){
 	  return king_y - 1 + 9 *(effect1 + 32 * (effect2 + 32 * i));
 	}
 	static CArray<MultiInt, 8192> table;

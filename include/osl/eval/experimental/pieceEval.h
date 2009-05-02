@@ -21,9 +21,11 @@ namespace osl
       public:
 	static void setUp(const Weights &weights);
 	static int eval(const NumEffectState &state);
+	template<Player P>
 	static int evalWithUpdate(const NumEffectState &,
 			   Move moved, int last_value)
 	{
+	  assert(moved.player()==P);
 	  int value = last_value;
 	  if (moved.isPass() || moved.isDrop())
 	    return last_value;
@@ -35,8 +37,8 @@ namespace osl
 	  Ptype captured = moved.capturePtype();
 	  if (captured != PTYPE_EMPTY)
 	  {
-	    value -= table[newPtypeO(alt(moved.player()), captured) - PTYPEO_MIN];
-	    value += table[newPtypeO(moved.player(), unpromote(captured)) - PTYPEO_MIN];
+	    value -= table[newPtypeO(alt(P), captured) - PTYPEO_MIN];
+	    value += table[newPtypeO(P, unpromote(captured)) - PTYPEO_MIN];
 	  }
 	  return value;
 	}

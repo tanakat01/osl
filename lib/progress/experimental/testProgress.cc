@@ -175,6 +175,17 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
       }
     }
   }
+  for(int king_x=1;king_x<=5;king_x++)
+    for(int promoted=0;promoted<=4;promoted++)
+      for(int silver=0;silver<=4;silver++)
+	for(int gold=0;gold<=4;gold++)
+	  for(int bishop=0;bishop<=2;bishop++)
+	    for(int rook=0;rook<=2;rook++){
+	      int index0=promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook)));
+	      int index1=king_x - 1 + 5 * (promoted + 5 * (silver + 5 * (gold + 5 * (bishop + 3 * rook))));
+	      attack5x5_x_weight[index1]+=attack5x5_weight[index0];
+	    }
+	      
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -291,13 +302,7 @@ int osl::progress::experimental::TestProgress::attack5x5Value(
     king_x = 10 - king_x;
   const int king_y = (P == BLACK ? state.getKingPosition<P>().y() :
 		      10 - state.getKingPosition<P>().y());
-  return (attack5x5_weight[index5x5(
-	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
-	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
-	      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
-	      silver[attack] + state.countPiecesOnStand<SILVER>(attack),
-	      promoted[attack])] +
-	  attack5x5_x_weight[index5x5x(
+  return (attack5x5_x_weight[index5x5x(
 	      rook[attack] + state.countPiecesOnStand<ROOK>(attack),
 	      bishop[attack] + state.countPiecesOnStand<BISHOP>(attack),
 	      gold[attack] + state.countPiecesOnStand<GOLD>(attack),
@@ -349,21 +354,25 @@ osl::progress::experimental::TestProgress::TestProgress(
   }
 }
 
+template<osl::Player P>
 inline
 void osl::progress::experimental::TestProgress::updateMain(
   const NumEffectState &new_state,
   Move last_move)
 {
+  const Player altP=PlayerTraits<P>::opponent;
+  assert(new_state.getTurn()==altP);
+  assert(last_move.player()==P);
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   const BoardMask mb = new_state.changedEffects(BLACK), mw = new_state.changedEffects(WHITE);
   const bool king_move = last_move.ptype() == KING;
-  if ((king_move && new_state.getTurn() == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
+  if ((king_move && altP == BLACK) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kw)) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kw)))
   {
     progressOne<WHITE>(new_state,
 		       progresses[PlayerTraits<WHITE>::index],
 		       defenses[PlayerTraits<BLACK>::index]);
   }
-  if ((king_move && new_state.getTurn() == WHITE) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
+  if ((king_move && altP == WHITE) || mw.anyInRange(Board_Mask_Table5x3_Center.mask(kb)) || mb.anyInRange(Board_Mask_Table5x3_Center.mask(kb)))
   {
     progressOne<BLACK>(new_state,
 		       progresses[PlayerTraits<BLACK>::index],
@@ -375,25 +384,28 @@ void osl::progress::experimental::TestProgress::updateMain(
   if (last_move.isDrop())
   {
     const int count =
-      new_state.countPiecesOnStand(last_move.player(), last_move.ptype()) + 1;
+      new_state.countPiecesOnStand(P, last_move.ptype()) + 1;
     const int value =
       stand_weight[Ptype_Table.getIndexMin(last_move.ptype()) + count - 1];
-    stand_progresses[alt(last_move.player())] -= value;
+    stand_progresses[altP] -= value;
   }
   else if (captured != PTYPE_EMPTY)
   {
     Ptype ptype = unpromote(captured);
-    const int count = new_state.countPiecesOnStand(last_move.player(), ptype);
+    const int count = new_state.countPiecesOnStand(P, ptype);
     const int value =
       stand_weight[(Ptype_Table.getIndexMin(ptype) + count - 1)];
-    stand_progresses[alt(last_move.player())] += value;
+    stand_progresses[altP] += value;
   }
 }
 
-void osl::progress::experimental::TestProgress::update(
+template<osl::Player P>
+void osl::progress::experimental::TestProgress::updateSub(
   const NumEffectState &new_state,
   Move last_move)
 {
+  const Player altP=PlayerTraits<P>::opponent;
+  assert(new_state.getTurn()==altP);
   if (last_move.isPass())
     return;
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
@@ -401,7 +413,7 @@ void osl::progress::experimental::TestProgress::update(
   const bool king_move = last_move.ptype() == KING;
   const Ptype captured = last_move.capturePtype();
 
-  if ((king_move && new_state.getTurn() == BLACK) ||
+  if ((king_move && altP == BLACK) ||
       mb.anyInRange(Board_Mask_Table5x5.mask(kw)) ||
       mw.anyInRange(Board_Mask_Table5x5.mask(kw)))
   {
@@ -409,13 +421,12 @@ void osl::progress::experimental::TestProgress::update(
     attack5x5_progresses[PlayerTraits<WHITE>::index] =
       attack5x5Value<WHITE>(new_state);
   }
-  else if (new_state.getTurn() == WHITE &&
-	   (last_move.isDrop() || captured != PTYPE_EMPTY))
+  else if (altP == WHITE &&(last_move.isDrop() || captured != PTYPE_EMPTY))
   {
     attack5x5_progresses[PlayerTraits<WHITE>::index] =
       attack5x5Value<WHITE>(new_state);
   }
-  if ((king_move && new_state.getTurn() == WHITE) ||
+  if ((king_move && altP == WHITE) ||
       mw.anyInRange(Board_Mask_Table5x5.mask(kb)) ||
       mb.anyInRange(Board_Mask_Table5x5.mask(kb)))
   {
@@ -423,13 +434,24 @@ void osl::progress::experimental::TestProgress::update(
     attack5x5_progresses[PlayerTraits<BLACK>::index] =
       attack5x5Value<BLACK>(new_state);
   }
-  else if (new_state.getTurn() == BLACK &&
-	   (last_move.isDrop() || captured != PTYPE_EMPTY))
+  else if (altP == BLACK && (last_move.isDrop() || captured != PTYPE_EMPTY))
   {
     attack5x5_progresses[PlayerTraits<BLACK>::index] =
       attack5x5Value<BLACK>(new_state);
   }
-  updateMain(new_state, last_move);
+  updateMain<P>(new_state, last_move);
+}
+
+namespace osl
+{
+  namespace progress
+  {
+    namespace experimental
+    {
+      template void osl::progress::experimental::TestProgress::updateSub<osl::BLACK>(const NumEffectState &new_state,Move last_move);
+      template void osl::progress::experimental::TestProgress::updateSub<osl::WHITE>(const NumEffectState &new_state,Move last_move);
+    }
+  }
 }
 
 // ;;; Local Variables:

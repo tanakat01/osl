@@ -133,20 +133,38 @@ void TestEvalTest::testIcc()
 
 void TestEvalTest::testBasic()
 {
-  const NumEffectState state(CsaString(
-			       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
-			       "P2 *  *  *  *  *  *  * -KA * \n"
-			       "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
-			       "P4 *  *  *  *  *  *  *  *  * \n"
-			       "P5 *  *  *  *  *  *  *  *  * \n"
-			       "P6 *  *  *  *  *  *  *  *  * \n"
-			       "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
-			       "P8 * +KA *  *  *  *  * +HI * \n"
-			       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
-			       "P+00HI\n"
-			       "+\n").getInitialState());
-  TestEval eval(state);
-  CPPUNIT_ASSERT(eval.value() > 0);
+  {
+    const NumEffectState state(CsaString(
+				 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				 "P2 *  *  *  *  *  *  * -KA * \n"
+				 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 *  *  *  *  *  *  *  *  * \n"
+				 "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				 "P8 * +KA *  *  *  *  * +HI * \n"
+				 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				 "P+00HI\n"
+				 "+\n").getInitialState());
+    TestEval eval(state);
+    CPPUNIT_ASSERT(eval.value() > 0);
+  }
+  {
+    const NumEffectState state(CsaString(
+				 "P1-KY-KE *  * -OU *  * -KE-KY\n"
+				 "P2 *  *  *  *  *  *  * -KA * \n"
+				 "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				 "P4 *  *  *  *  *  *  *  *  * \n"
+				 "P5 *  *  *  *  *  *  *  *  * \n"
+				 "P6 * +GI *  *  *  *  * +GI * \n"
+				 "P7+FU+KI+FU+FU+FU+FU+FU+KI+FU\n"
+				 "P8 * +GI+KA * +OU * +HI+KI * \n"
+				 "P9+KY+KI+KE *  *  * +KE+GI+KY\n"
+				 "P+00HI00FU00FU\n"
+				 "+\n").getInitialState());
+    TestEval eval(state);
+    CPPUNIT_ASSERT(eval.value() > 0);
+  }
 }
 
 void TestEvalTest::testKing25EmptyPositionNoEffect()

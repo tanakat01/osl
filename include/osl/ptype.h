@@ -113,6 +113,10 @@ namespace osl
     assert(isPiece(ptype));
     return isMajorBasic(unpromote(ptype));
   }
+  inline bool isMajorNonPieceOK(Ptype ptype)
+  {
+    return (static_cast<int>(ptype)|8)>=14;
+  }
   
   /**
    * Player + Ptype [-15, 15] 
