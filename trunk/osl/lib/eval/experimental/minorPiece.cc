@@ -2781,6 +2781,8 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 
 osl::misc::CArray<osl::MultiInt, 1215>
 osl::eval::experimental::GoldAndSilverNearKing::table;
+osl::misc::CArray<osl::TripleInt, 9720>
+osl::eval::experimental::GoldAndSilverNearKing::combination_table;
 
 void osl::eval::experimental::
 GoldAndSilverNearKing::setUp(const Weights &weights)
@@ -2792,6 +2794,20 @@ GoldAndSilverNearKing::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::
+GoldAndSilverNearKingCombination::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    GoldAndSilverNearKing::combination_table[i][0] =
+      weights.value(i);
+    GoldAndSilverNearKing::combination_table[i][1] =
+      weights.value(i + ONE_DIM);
+    GoldAndSilverNearKing::combination_table[i][2] =
+      weights.value(i + ONE_DIM*EndgameIndex);
+  }
+}
+
 template <osl::Player P>
 osl::MultiInt osl::eval::experimental::
 GoldAndSilverNearKing::evalOne(const NumEffectState &state,
@@ -2799,14 +2815,18 @@ GoldAndSilverNearKing::evalOne(const NumEffectState &state,
 {
   MultiInt result;
   int total = 0;
+  const Position king = state.getKingPosition<P>();
   for (size_t i = 0; i < gs_count.size2(); ++i)
   {
     total += gs_count[P][i];
     if (total != 0)
     {
-      result += table[index<P>(state.getKingPosition<P>(), i, total)];
+      result += table[index<P>(king, i, total)];
     }
   }
+  result += combination_table[
+    indexCombination<P>(king, gs_count[P][0],
+			gs_count[P][1], gs_count[P][2])];
   return P == BLACK ? result : -result;
 }
 

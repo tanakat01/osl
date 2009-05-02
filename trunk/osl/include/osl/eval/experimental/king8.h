@@ -319,7 +319,7 @@ namespace osl
 	  {
 	    is_l = !is_l;
 	  }
-	  return x - 1 + 5 * (is_l ? 1 : 0 + 2 * (u_blocked ? 1 : 0 + 2 * (opp_u_blocked ? 1  : 0 + 2 * (opp_blocked ? 1 : 0))));
+	  return x - 1 + 5 * ((is_l ? 1 : 0) + 2 * ((u_blocked ? 1 : 0) + 2 * ((opp_u_blocked ? 1  : 0) +2 * (opp_blocked ? 1 : 0))));
 	}
 	template <Player P>
 	static int indexY(const Position king, bool is_l,
@@ -340,7 +340,7 @@ namespace osl
 	  {
 	    is_l = !is_l;
 	  }
-	  return x - 1 + 5 * (y - 1 + 9 * (is_l ? 1 : 0 + 2 * (u_blocked ? 1 : 0 + 2 * (opp_u_blocked ? 1  : 0 + 2 * (opp_blocked ? 1 : 0)))));
+	  return x - 1 + 5 * (y - 1 + 9 * ((is_l ? 1 : 0) + 2 * ((u_blocked ? 1 : 0) + 2 * ((opp_u_blocked ? 1 : 0) + 2 * (opp_blocked ? 1 : 0)))));
 	}
 	static CArray<MultiInt, 80> table;
 	static CArray<MultiInt, 720> y_table;

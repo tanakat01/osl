@@ -289,6 +289,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25BothSide>(is);
   read_count += setUpOne<King25BothSideX>(is);
   read_count += setUpOne<King25BothSideY>(is);
+  read_count += setUpOne<GoldAndSilverNearKingCombination>(is);
+  read_count += setUpOne<KingMobilityWithRook>(is);
+  read_count += setUpOne<KingMobilityWithBishop>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
