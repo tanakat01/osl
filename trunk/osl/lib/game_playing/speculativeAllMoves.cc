@@ -160,6 +160,12 @@ SearchAllMoves::~SearchAllMoves()
 {
 }
 
+const osl::HashKey osl::game_playing::SpeculativeAllMoves::
+SearchAllMoves::searchState() const
+{
+  return HashKey(state->state()); 
+}
+
 void osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::setUp(const GameState& main_state,
 		      const SearchPlayer& main_player,
@@ -359,6 +365,11 @@ SpeculativeAllMoves::~SpeculativeAllMoves()
 {
   stopAll();
   selectBestMoveCleanUp();
+}
+
+const osl::HashKey osl::game_playing::SpeculativeAllMoves::searchState() const
+{
+  return searcher ? searcher->searchState() : HashKey();
 }
 
 void osl::game_playing::SpeculativeAllMoves::

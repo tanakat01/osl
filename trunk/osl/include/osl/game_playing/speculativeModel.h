@@ -26,6 +26,7 @@ namespace osl
 				    const SearchPlayer& main_player)=0;
       virtual void stopOtherThan(Move)=0;
       virtual void stopAll()=0;
+      virtual const HashKey searchState() const=0;
 
       /**
        * @param byoyomi 対局条件を伝えるために利用
