@@ -102,8 +102,15 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
   MoveWithComment result = MoveWithComment(Move::INVALID());
   const Move last_move = state.moveHistory().lastMove();
 
-  const search::TimeAssigned wait_for
-    = standardSearchSeconds(state, limit, elapsed, byoyomi);
+  const HashKey search_key(speculative->searchState());
+  const HashKey now_key(state.state());
+  const bool consistent = (search_key == now_key);
+  if (! consistent)
+    std::cerr << "note: the current position differs from the one which previous prediction search ran on\n";
+
+  const search::TimeAssigned wait_for = consistent 
+    ? standardSearchSeconds(state, limit, elapsed, byoyomi)
+    : search::TimeAssigned(MilliSeconds::Interval(0));
   
   if (last_move.isNormal())
     result = speculative->waitResult(last_move, wait_for, *main_player,
@@ -111,7 +118,7 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
 
   const time_t now = time(0);
   char ctime_buf[64];
-  if (result.move.isNormal()) {
+  if (result.move.isNormal() && consistent) {
 #ifdef DEBUG_SPECULATIVE_EXECUTION
     std::cerr << "returned " << record::csa::show(result.move) 
 	      << " " << ctime_r(&now, ctime_buf);

@@ -60,6 +60,7 @@ namespace osl
 
       void selectBestMoveCleanUp();
       void clearResource();
+      const HashKey searchState() const;
     private:
       class Runner;
     };
@@ -125,6 +126,7 @@ namespace osl
       const Move currentMove() const;
 
       SearchPlayer* currentPlayer() { return player.get(); }
+      const HashKey searchState() const;
     private:
       const MoveWithComment testMove(Move);
       class StatusLock;
