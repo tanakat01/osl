@@ -4,6 +4,7 @@
 #include "osl/game_playing/speculativeAllMoves.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/searchPlayer.h"
+#include "osl/hash/hashKeyStack.h"
 #include "osl/container/moveStack.h"
 #include "osl/sennichite.h"
 #include "osl/misc/nonBlockDelete.h"
@@ -103,7 +104,7 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
   const Move last_move = state.moveHistory().lastMove();
 
   const HashKey search_key(speculative->searchState());
-  const HashKey now_key(state.state());
+  const HashKey now_key(last_move.isNormal() ? state.hashHistory().top(1) : HashKey());
   const bool consistent = (search_key == now_key);
 
   const search::TimeAssigned wait_for = consistent 

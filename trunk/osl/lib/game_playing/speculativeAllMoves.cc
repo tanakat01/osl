@@ -3,6 +3,7 @@
 #include "osl/game_playing/speculativeAllMoves.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/searchPlayer.h"
+#include "osl/game_playing/gameState.h"
 #include "osl/search/timeControl.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/shouldPromoteCut.h"
@@ -158,12 +159,6 @@ SearchAllMoves::SearchAllMoves(ResultVector& r)
 osl::game_playing::SpeculativeAllMoves::
 SearchAllMoves::~SearchAllMoves()
 {
-}
-
-const osl::HashKey osl::game_playing::SpeculativeAllMoves::
-SearchAllMoves::searchState() const
-{
-  return HashKey(state->state()); 
 }
 
 void osl::game_playing::SpeculativeAllMoves::
@@ -367,11 +362,6 @@ SpeculativeAllMoves::~SpeculativeAllMoves()
   selectBestMoveCleanUp();
 }
 
-const osl::HashKey osl::game_playing::SpeculativeAllMoves::searchState() const
-{
-  return searcher ? searcher->searchState() : HashKey();
-}
-
 void osl::game_playing::SpeculativeAllMoves::
 startSpeculative(const boost::shared_ptr<GameState> state,
 		 const SearchPlayer& main_player)
@@ -381,6 +371,7 @@ startSpeculative(const boost::shared_ptr<GameState> state,
   
   try
   {
+    search_state = HashKey(state->state());
     results->clear();
     searcher.reset(new SearchAllMoves(*results));
     searcher->setUp(*state, main_player, last_search_seconds, has_byoyomi);

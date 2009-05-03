@@ -41,6 +41,7 @@ namespace osl
       int last_search_seconds;
       bool has_byoyomi;
       bool allowed;
+      HashKey search_state;
     public:
       SpeculativeAllMoves();
       ~SpeculativeAllMoves();
@@ -60,7 +61,7 @@ namespace osl
 
       void selectBestMoveCleanUp();
       void clearResource();
-      const HashKey searchState() const;
+      const HashKey searchState() const { return search_state; }
     private:
       class Runner;
     };
@@ -126,7 +127,6 @@ namespace osl
       const Move currentMove() const;
 
       SearchPlayer* currentPlayer() { return player.get(); }
-      const HashKey searchState() const;
     private:
       const MoveWithComment testMove(Move);
       class StatusLock;
