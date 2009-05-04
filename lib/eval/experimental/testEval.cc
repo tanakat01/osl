@@ -292,6 +292,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<GoldAndSilverNearKingCombination>(is);
   read_count += setUpOne<KingMobilityWithRook>(is);
   read_count += setUpOne<KingMobilityWithBishop>(is);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingSelf>(is);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingOpp>(is);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -552,6 +555,7 @@ TestEval::TestEval(const NumEffectState &state)
   PtypeCount::eval(state, ptype_count, ptype_board_count, ptype_count_value);
   lance_effect_piece = LanceEffectPieceKingRelative::eval(state);
   ptype_y_pawn_y = PtypeYPawnY::eval(state, pawns);
+  bishop_and_king = NumPiecesBetweenBishopAndKing::eval(state);
   invalidateCache();
 }
 
@@ -939,6 +943,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 				 ptype_count_value,ptypeo_mask);
   PtypeYPawnY::evalWithUpdateBang<P>(new_state, last_move,pawns, ptype_y_pawn_y);
   recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
+  bishop_and_king = NumPiecesBetweenBishopAndKing::eval(new_state);
   invalidateCache();
 }
 
