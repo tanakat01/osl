@@ -751,6 +751,130 @@ KingRookBishop::eval(const NumEffectState &state)
 }
 
 
+osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::self_table;
+osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::opp_table;
+osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::all_table;
+
+void osl::eval::experimental::
+NumPiecesBetweenBishopAndKingSelf::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      NumPiecesBetweenBishopAndKing::self_table[i][s] =
+	weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::
+NumPiecesBetweenBishopAndKingOpp::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      NumPiecesBetweenBishopAndKing::opp_table[i][s] =
+	weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::
+NumPiecesBetweenBishopAndKingAll::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      NumPiecesBetweenBishopAndKing::all_table[i][s] =
+	weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+NumPiecesBetweenBishopAndKing::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  for (int i = PtypeTraits<BISHOP>::indexMin;
+       i < PtypeTraits<BISHOP>::indexLimit;
+       ++i)
+  {
+    const Piece bishop = state.getPieceOf(i);
+    if (!bishop.isOnBoard())
+    {
+      continue;
+    }
+    int self, opp, all;
+    countBetween(state,
+		 state.getKingPosition(alt(bishop.owner())),
+		 bishop, self, opp, all);
+    if (bishop.owner() == BLACK)
+    {
+      result += (self_table[self] + opp_table[opp] + all_table[all]);
+    }
+    else
+    {
+      result -= (self_table[self] + opp_table[opp] + all_table[all]);
+    }
+  }
+  return result;
+}
+
+void osl::eval::experimental::
+NumPiecesBetweenBishopAndKing::countBetween(
+  const NumEffectState &state, Position king, Piece bishop,
+  int &self_count, int &opp_count, int &total_count)
+{
+  assert(bishop.isOnBoard());
+  if ((king.x() + king.y() != bishop.position().x() + bishop.position().y()) &&
+	(king.x() - king.y() != bishop.position().x() - bishop.position().y()))
+  {
+    self_count = opp_count = total_count = 8;
+    return;
+  }
+  Direction dir;
+  assert(king.x() != bishop.position().x());
+  assert(king.y() != bishop.position().y());
+  if (king.x() < bishop.position().x())
+  {
+    if (king.y() < bishop.position().y())
+    {
+	dir = UR;
+    }
+    else
+    {
+	dir = DR;
+    }
+  }
+  else
+  {
+    if (king.y() < bishop.position().y())
+    {
+	dir = UL;
+    }
+    else
+    {
+	dir = DL;
+    }
+  }
+  const Player player = bishop.owner();
+  const Direction move_dir = (player == BLACK ? dir : inverse(dir));
+  self_count = opp_count = total_count = 0;
+  for (Position pos = state.getMobility(dir, bishop.number());
+	 pos != king; pos = Board_Table.nextPosition(player, pos, move_dir))
+  {
+    assert(pos.isOnBoard());
+    const Piece piece = state.getPieceAt(pos);
+    if (!piece.isEmpty())
+    {
+      ++total_count;
+      if (piece.owner() == player)
+	++self_count;
+      else
+	++opp_count;
+    }
+  }
+}
+
+
+
 namespace osl
 {
   namespace eval

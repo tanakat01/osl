@@ -465,6 +465,41 @@ namespace osl
 	  return bishop_y + 8 + 17 * (bishop_x + 9 * (rook_y + 8 + 17 * (rook_x + 9 * ((bishop.owner() == King ? 1 : 0) + 2 * ((rook.owner() == King ? 1 : 0) + 2 * (2 * (bishop.isPromoted() ? 1 : 0) + (rook.isPromoted() ? 1 : 0)))))));
 	}
       };
+
+      class NumPiecesBetweenBishopAndKing
+      {
+	friend class NumPiecesBetweenBishopAndKingSelf;
+	friend class NumPiecesBetweenBishopAndKingOpp;
+	friend class NumPiecesBetweenBishopAndKingAll;
+      public:
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static void countBetween(const NumEffectState &state,
+				 Position king, Piece bishop,
+				 int &self_count, int &opp_count,
+				 int &total_count);
+	static CArray<MultiInt, 9> self_table;
+	static CArray<MultiInt, 9> opp_table;
+	static CArray<MultiInt, 9> all_table;
+      };
+      class NumPiecesBetweenBishopAndKingSelf
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class NumPiecesBetweenBishopAndKingOpp
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class NumPiecesBetweenBishopAndKingAll
+      {
+      public:
+	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
     }
   }
 }
