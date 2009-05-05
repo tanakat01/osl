@@ -1,0 +1,173 @@
+/* quadInt.h
+ */
+#ifndef EVAL_CONTAINER_QUAD_INT_H
+#define EVAL_CONTAINER_QUAD_INT_H
+#include "osl/misc/carray.h"
+#ifdef __INTEL_COMPILER
+#  include <emmintrin.h>
+#  define __builtin_ia32_pxor128 _mm_xor_pd
+#  define __builtin_ia32_psubd128 _mm_sub_epi32
+#  define __builtin_ia32_paddd128 _mm_add_epi32
+#endif
+#if (defined __x86_64) || (defined i386)
+#  define USE_SSE 1
+#else
+#  warning "QuadInt without SSE"
+#endif
+
+#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=4)
+#  pragma GCC diagnostic warning "-Wuninitialized"
+#endif
+
+namespace osl
+{
+  namespace container
+  {
+#ifdef USE_SSE
+#  ifdef __INTEL_COMPILER
+    typedef __m128i v4si;
+    typedef __m128d v2di;
+#  else
+    typedef int v4si __attribute__ ((vector_size (16)));
+    typedef long long v2di __attribute__ ((vector_size (16)));
+#  endif
+#endif
+    struct QuadInt
+    {
+      union XMM{
+	CArray<int,4> iv;
+	CArray<long long,2> llv;
+#ifdef USE_SSE
+	v4si v4;
+	v2di v2;
+#endif
+      } v
+#ifdef USE_SSE
+      __attribute__((aligned(16)))
+#endif
+	;
+      QuadInt(){
+	clear();
+      }
+      QuadInt(QuadInt const& si){
+#if USE_SSE
+	v.v4=si.v.v4;
+#else
+	v.llv = si.v.llv;
+#endif
+      }
+      QuadInt& operator=(QuadInt const& si) 
+      {
+#if USE_SSE
+	v.v4=si.v.v4;
+#else
+	v.llv = si.v.llv;
+#endif
+	return *this;
+      }
+      void clear()
+      {
+	v.llv[0] = v.llv[1] = 0;
+      }
+      int& operator[](int i) { 
+	return v.iv[i]; 
+      }
+      const int& operator[](int i) const { 
+	return v.iv[i]; 
+      }
+      QuadInt operator-() const{
+	QuadInt ret;
+	ret -= *this;
+	return ret;
+      }
+      QuadInt& operator+=(QuadInt const& si){
+#if USE_SSE
+	v.v4=__builtin_ia32_paddd128(v.v4,si.v.v4);
+#else
+	for(int i=0;i<4;i++) v.iv[i]+=si.v.iv[i];
+#endif	  
+	return *this;
+      }
+      QuadInt& operator-=(QuadInt const& si){
+#if USE_SSE
+	v.v4=__builtin_ia32_psubd128(v.v4,si.v.v4);
+#else
+	for(int i=0;i<4;i++) v.iv[i]-=si.v.iv[i];
+#endif	  
+	return *this;
+      }
+      static size_t size() { return 4; }
+    };
+    inline QuadInt operator+(QuadInt const& si0,QuadInt const& si1)
+    {
+      QuadInt ret(si0);
+      ret+=si1;
+      return ret;
+    }
+    inline QuadInt operator-(QuadInt const& si0,QuadInt const& si1)
+    {
+      QuadInt ret(si0);
+      ret-=si1;
+      return ret;
+    }
+    inline bool operator==(QuadInt const& l,QuadInt const& r)
+    {
+      return l.v.llv[0] == r.v.llv[0] && l.v.llv[1] == r.v.llv[1];
+    }
+    inline bool operator<(QuadInt const& l,QuadInt const& r)
+    {
+      if (l.v.llv[0] != r.v.llv[0])
+	return (l.v.llv[0] < r.v.llv[0]);
+      return l.v.llv[1] < r.v.llv[1];
+    }    
+
+    class QuadIntPair
+    {
+      CArray<QuadInt,2> v;
+    public:
+      QuadIntPair() {}
+      const QuadInt& operator[](int i) const{
+	return v[i];
+      }
+      const QuadInt& operator[](Player pl) const{
+	return v[pl];
+      }
+      QuadInt& operator[](int i){
+	return v[i];
+      }
+      QuadInt& operator[](Player pl){
+	return v[pl];
+      }
+      QuadIntPair& operator+=(QuadIntPair const& a){
+	v[0]+=a.v[0];
+	v[1]+=a.v[1];
+	return *this;
+      }
+      QuadIntPair& operator-=(QuadIntPair const& a){
+	v[0]-=a.v[0];
+	v[1]-=a.v[1];
+	return *this;
+      }
+    };
+    inline QuadIntPair operator+(QuadIntPair const& si0,QuadIntPair const& si1)
+    {
+      QuadIntPair ret(si0);
+      ret+=si1;
+      return ret;
+    }
+    inline QuadIntPair operator-(QuadIntPair const& si0,QuadIntPair const& si1)
+    {
+      QuadIntPair ret(si0);
+      ret-=si1;
+      return ret;
+    }
+  }
+  
+  using container::QuadInt;
+  using container::QuadIntPair;
+}
+#endif // EVAL_CONTAINER_QUAD_INT_H
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

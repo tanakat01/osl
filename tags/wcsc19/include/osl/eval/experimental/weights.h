@@ -1,0 +1,43 @@
+/* weights.h
+ */
+#ifndef OSL_EVAL_WEIGHTS_H
+#define OSL_EVAL_WEIGHTS_H
+#include <valarray>
+#include <cassert>
+
+namespace osl
+{
+  namespace eval
+  {
+    namespace experimental
+    {
+      struct Weights
+      {
+      protected:
+	std::valarray<signed short> values;
+	size_t dim;
+      public:
+	explicit Weights(size_t dim=0);
+	virtual ~Weights();
+
+	void resetDimension(size_t new_dim);
+	int value(size_t index) const { assert(index < dim); return values[index]; }
+	void setRandom();
+	size_t dimension() const { return dim; }
+
+	void setValue(size_t index, int value) 
+	{
+	  assert(index < dim);
+	  values[index] = value;
+	  assert(values[index] == value);
+	}
+      };
+    }
+  }
+}
+
+#endif /* OSL_EVAL_WEIGHTS_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
