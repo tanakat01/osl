@@ -8,8 +8,8 @@ namespace osl
   namespace misc
   {
   /**
-   * non-0 �λ��˸Ƥ֤٤�.
-   * ��Ϥ�ɤ��ͤ��Ƥ��٤�
+   * non-0 の時に呼ぶべし.
+   * やはりどう考えても遅い
    */
   inline int slowbsf(unsigned int mask){
     assert(mask);

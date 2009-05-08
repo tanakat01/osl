@@ -18,7 +18,7 @@ namespace osl
     class Color;
     std::ostream& operator<<(std::ostream& os, const Color& c);
     /**
-     * ¥«¥é¡¼¥³¡¼¥É¤òÊİ»ı¤¹¤ë¥¯¥é¥¹¡£
+     * ã‚«ãƒ©ãƒ¼ã‚³ãƒ¼ãƒ‰ã‚’ä¿æŒã™ã‚‹ã‚¯ãƒ©ã‚¹ã€‚
      */
     class Color
     {
@@ -45,11 +45,11 @@ namespace osl
       }
 
       /**
-       * Ê¸»úÎó¤ËÂĞ±ş¤¹¤ëColor object¤òÊÖ¤¹
+       * æ–‡å­—åˆ—ã«å¯¾å¿œã™ã‚‹Color objectã‚’è¿”ã™
        */
       static const Color colorFor(const std::string& str);
 
-      /** ¿§»ØÄê¤·¤Ê¤¤¡Ê¥Ç¥Õ¥©¥ë¥È¤Î¤Ş¤Ş¡Ë¤³¤È¤ò¼¨¤¹ÆÃÊÌ¤Ê¥ª¥Ö¥¸¥§¥¯¥È */
+      /** è‰²æŒ‡å®šã—ãªã„ï¼ˆãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã®ã¾ã¾ï¼‰ã“ã¨ã‚’ç¤ºã™ç‰¹åˆ¥ãªã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆ */
       static const Color NONE;
       static const Color Black;      
       static const Color Red;        
@@ -73,7 +73,7 @@ namespace osl
 
 
     /**
-     * shell¤ÎÊ¸»ú½ĞÎÏ¤Ë¤Æ¡¢¿§¤òÊÑ¤¨¤ë¡£
+     * shellã®æ–‡å­—å‡ºåŠ›ã«ã¦ã€è‰²ã‚’å¤‰ãˆã‚‹ã€‚
      */
     class ChangeShellColor
     {
@@ -90,7 +90,7 @@ namespace osl
     };
 
     /**
-     * ¶ğ¤ÎÊ¸»ú¤ò´ÉÍı¤¹¤ëAbstract class¡£
+     * é§’ã®æ–‡å­—ã‚’ç®¡ç†ã™ã‚‹Abstract classã€‚
      */
     class Characters
     {
@@ -99,14 +99,14 @@ namespace osl
 
       virtual ~Characters();
 
-      /** ÃÊ¿ô¤ÎÊ¸»ú¤òÊÖ¤¹ */
+      /** æ®µæ•°ã®æ–‡å­—ã‚’è¿”ã™ */
       virtual const std::string& getDan(const size_t index) const = 0; 
-      /** ¶Ú¤ÎÊ¸»ú¤òÊÖ¤¹¡£¶ğ¤ÎÊ¸»úÉı¤Ë¹ç¤ï¤»¤ëÉ¬Í×¤¬¤¢¤ë¡£ */
+      /** ç­‹ã®æ–‡å­—ã‚’è¿”ã™ã€‚é§’ã®æ–‡å­—å¹…ã«åˆã‚ã›ã‚‹å¿…è¦ãŒã‚ã‚‹ã€‚ */
       virtual const std::string& getSuji(const size_t index) const = 0; 
-      /** È×ÌÌ¾å¤Î¶ğ¤òÊÖ¤¹ */
+      /** ç›¤é¢ä¸Šã®é§’ã‚’è¿”ã™ */
       virtual const std::string& getPiece(const size_t index) const = 0; 
 
-      /** »ı¤Á¶ğ¤Î´Á»úÊ¸»ú¤òÊÖ¤¹¡£1Ê¸»ú¤ò´üÂÔ¤¹¤ë */
+      /** æŒã¡é§’ã®æ¼¢å­—æ–‡å­—ã‚’è¿”ã™ã€‚1æ–‡å­—ã‚’æœŸå¾…ã™ã‚‹ */
       const std::string& getStand(const size_t index) const 
       {
         return stand[index];
@@ -137,14 +137,14 @@ namespace osl
       }
     };
 
-    /** »ı¤Á¶ğÍÑ¡ÊÉ¸½àÊ¸»ú¡Ë  */
+    /** æŒã¡é§’ç”¨ï¼ˆæ¨™æº–æ–‡å­—ï¼‰  */
     struct StandardCharacters : public Characters
     {
-      /** ÃÊ¿ô¤ÎÊ¸»ú */
+      /** æ®µæ•°ã®æ–‡å­— */
       static const osl::misc::CArray<std::string,10> dan;
-      /** ¶Ú¤ÎÊ¸»ú¡£¶ğ¤ÎÊ¸»úÉı¤Ë¹ç¤ï¤»¤ëÉ¬Í×¤¬¤¢¤ë¡£ */
+      /** ç­‹ã®æ–‡å­—ã€‚é§’ã®æ–‡å­—å¹…ã«åˆã‚ã›ã‚‹å¿…è¦ãŒã‚ã‚‹ã€‚ */
       static const osl::misc::CArray<std::string,10> suji;
-      /** È×ÌÌ¾å¤Î¶ğ¤Î´Á»úÊ¸»ú */
+      /** ç›¤é¢ä¸Šã®é§’ã®æ¼¢å­—æ–‡å­— */
       static const osl::misc::CArray<std::string,32> pieces;
 
       const std::string& getDan(const size_t index) const {return dan[index];} 
@@ -152,7 +152,7 @@ namespace osl
       const std::string& getPiece(const size_t index) const {return pieces[index];} 
     };
 
-    /** ¥í¥·¥¢Ê¸»ú¡Ê·ã»Ø¥Õ¥©¥ó¥ÈÍÑ¡Ë*/
+    /** ãƒ­ã‚·ã‚¢æ–‡å­—ï¼ˆæ¿€æŒ‡ãƒ•ã‚©ãƒ³ãƒˆç”¨ï¼‰*/
     struct RussianCharacters : public Characters
     {
       static const osl::misc::CArray<std::string,10> dan;
@@ -164,7 +164,7 @@ namespace osl
       const std::string& getPiece(const size_t index) const {return pieces[index];} 
     };
 
-    /** ³ÁÌÚ·Á¼°¡ÊKIF¡Ë¡£Æ¬¤Ëv */
+    /** æŸ¿æœ¨å½¢å¼ï¼ˆKIFï¼‰ã€‚é ­ã«v */
     struct KIFCharacters : public Characters
     {
       static const osl::misc::CArray<std::string,10> dan;
@@ -177,7 +177,7 @@ namespace osl
     };
 
     /**
-     * ¶ÉÌÌ¤ò´Á»ú¤Ç¥«¥é¡¼¤ÇÉ½¼¨¤¹¤ë.
+     * å±€é¢ã‚’æ¼¢å­—ã§ã‚«ãƒ©ãƒ¼ã§è¡¨ç¤ºã™ã‚‹.
      */
     class KanjiPrint
     {
@@ -198,7 +198,7 @@ namespace osl
       ~KanjiPrint() {}
     
       /**
-       * ½ĞÎÏ
+       * å‡ºåŠ›
        * @param state a state to show. 
        * @param last_move a color last_move is available unless it is null. 
        */

@@ -17,14 +17,14 @@ namespace osl
       static bool isMember(const State& state, Ptype ptype, Position to)
       {
 	/**
-	 * ºÇ½é¤«¤é²¦¼ê¤È¤¤¤¦¤³¤È¤Ï¤Ê¤¤¡¥
+	 * æœ€åˆã‹ã‚‰ç‹æ‰‹ã¨ã„ã†ã“ã¨ã¯ãªã„ï¼
 	 */
 	assert(!state.template hasEffectBy<P>(state.template getKingPosition<PlayerTraits<P>::opponent>()));
 	/**
-	 * state¤òÆ°¤«¤·¤Æ¤¤¤Ê¤¤¤Î¤Ç¡¤from¤Ë¤¢¤ë¶ğ¤¬to¤«¤é¤ÎÍø¤­¤ò
-	 * block¤¹¤ë¤³¤È¤Ï
-	 * ¤¢¤ë¤¬¡¤block¤µ¤ì¤¿Íø¤­¤¬²¦¼ê¤À¤Ã¤¿¤È¤¹¤ë¤È¡¤Æ°¤«¤¹Á°¤«¤é²¦¼ê
-	 * ¤À¤Ã¤¿¤È¤·¤ÆÌ·½â¤¹¤ë¤Î¤ÇOK
+	 * stateã‚’å‹•ã‹ã—ã¦ã„ãªã„ã®ã§ï¼Œfromã«ã‚ã‚‹é§’ãŒtoã‹ã‚‰ã®åˆ©ãã‚’
+	 * blockã™ã‚‹ã“ã¨ã¯
+	 * ã‚ã‚‹ãŒï¼Œblockã•ã‚ŒãŸåˆ©ããŒç‹æ‰‹ã ã£ãŸã¨ã™ã‚‹ã¨ï¼Œå‹•ã‹ã™å‰ã‹ã‚‰ç‹æ‰‹
+	 * ã ã£ãŸã¨ã—ã¦çŸ›ç›¾ã™ã‚‹ã®ã§OK
 	 */
 	return state.hasEffectFromTo(newPtypeO(P,ptype),to,
 				     state.template getKingPosition<PlayerTraits<P>::opponent>());

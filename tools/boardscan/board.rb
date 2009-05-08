@@ -106,7 +106,7 @@ def southeast(pnm, x, y)
 end
 
 def detect_kin(pnm)
-  #±¦¾å ¤«¤é º¸²¼ ¤Î¼ĞÀş¤òÃµ¤¹
+  #å³ä¸Š ã‹ã‚‰ å·¦ä¸‹ ã®æ–œç·šã‚’æ¢ã™
   line1 = 
     line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		5, pnm.height / 4,
@@ -147,7 +147,7 @@ end
 
 def detect_kyo(pnm)
   puts "DETECTING KY" if DEBUG_DETECT
-  #±¦¾å ¤«¤é º¸²¼ ¤Î¼ĞÀş¤òÃµ¤¹
+  #å³ä¸Š ã‹ã‚‰ å·¦ä¸‹ ã®æ–œç·šã‚’æ¢ã™
   line1 =  line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		       5, pnm.height / 2,
 		       lambda {|start_point, point|
@@ -188,7 +188,7 @@ end
 
 def detect_gyoku(pnm)
   lines = Array.new
-  # º¸ 1/4 ¤Î½ÄÎÎ°è¤«¤é¤Î²£ËÀ»°¤Ä
+  # å·¦ 1/4 ã®ç¸¦é ˜åŸŸã‹ã‚‰ã®æ¨ªæ£’ä¸‰ã¤
   5.upto(pnm.height - 5 - 1) {|j|
     5.upto(pnm.width / 4) {|i|
       if (is_black(pnm, i, j)) then
@@ -229,7 +229,7 @@ end
 
 def detect_fu(pnm)
   puts "DETECTING FU" if DEBUG_DETECT
-  # ¿¿Ãæ¤Î½ÄËÀ¤È±¦²¼¤«¤éº¸²¼¤Ø¤Î¤Ï¤é¤¤
+  # çœŸä¸­ã®ç¸¦æ£’ã¨å³ä¸‹ã‹ã‚‰å·¦ä¸‹ã¸ã®ã¯ã‚‰ã„
   line1 =  line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		 5, pnm.height / 4,
 		 lambda {|start_point, point| point.y > pnm.height * 5 / 8 },
@@ -246,7 +246,7 @@ def detect_fu(pnm)
   return false unless line2
   puts "line2 found" if DEBUG_DETECT
 
-  # ±¦¾å¤Î²£ËÀ
+  # å³ä¸Šã®æ¨ªæ£’
   line3 = line_exist?(pnm, pnm.width / 2, pnm.width - 5,
 		      5, pnm.height / 3,
 		      lambda {|start_point, point|
@@ -263,7 +263,7 @@ def detect_fu(pnm)
 end
 
 def detect_kei(pnm)
-  # ½ÄËÀÆóËÜ
+  # ç¸¦æ£’äºŒæœ¬
   line1 = line_exist?(pnm, 5, pnm.width / 3,
 		      5, pnm.height / 4,
 		      lambda {|start_point, point| point.y > pnm.height * 3 / 4 },
@@ -277,7 +277,7 @@ def detect_kei(pnm)
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
 					       lambda{|p| Point.new(p.x, p.y + 1)},
 					       lambda{|p| Point.new(p.x + 1, p.y + 1)})})
-  # ¸ş¤­
+  # å‘ã
   if !line2 then
     line2 = line_exist?(pnm, pnm.width / 2, pnm.width - 5,
 		      5, pnm.height / 4,
@@ -336,7 +336,7 @@ end
 
 def detect_hisha(pnm)
   puts "DETECTING HI" if DEBUG_DETECT
-  # º¸Â¦¤Î¤Ï¤é¤¤
+  # å·¦å´ã®ã¯ã‚‰ã„
   line1 = line_exist?(pnm, 5, pnm.width / 2,
 		      pnm.height / 4, pnm.height / 2,
 		      lambda {|start_point, point|
@@ -345,7 +345,7 @@ def detect_hisha(pnm)
 		      lambda {|pnm, x, y| move(pnm, Point.new(x,y),
 					       lambda{|p| Point.new(p.x - 1, p.y + 1)},
 	    				       lambda{|p| Point.new(p.x, p.y + 1)})})
-  # Í¥Àè¤¹¤ë·¹¤­¤òÊÑ¤¨¤Æ¤â¤¦°ì²ó
+  # å„ªå…ˆã™ã‚‹å‚¾ãã‚’å¤‰ãˆã¦ã‚‚ã†ä¸€å›
   if !line1 then
     line1 = line_exist?(pnm, 5, pnm.width / 2,
 			pnm.height / 4, pnm.height / 2,
@@ -360,7 +360,7 @@ def detect_hisha(pnm)
   return false unless line1
   puts "line1 found" if DEBUG_DETECT
 
-  #¿¿Ãæ¤Î½ÄËÀ
+  #çœŸä¸­ã®ç¸¦æ£’
   line2 = line_exist?(pnm, pnm.width * 2 / 5, pnm.width * 3 / 5,
 		      5, pnm.height / 3,
 		      lambda {|start_point, point|

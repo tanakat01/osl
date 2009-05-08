@@ -9,15 +9,15 @@ namespace osl
   {
     struct Configuration
     {
-      /** n¼êÉ¬»à¤Ş¤ÇÃµ¤¹ */
+      /** næ‰‹å¿…æ­»ã¾ã§æ¢ã™ */
       int depth;
-      /** µÍ¤á¤í¤ÎÁªÊÌ¤Ë»È¤¦¥Î¡¼¥É¿ô: ¾¯¤Ê¤¤¤È false negative¤Ë¤Ê¤ë */
+      /** è©°ã‚ã‚ã®é¸åˆ¥ã«ä½¿ã†ãƒãƒ¼ãƒ‰æ•°: å°‘ãªã„ã¨ false negativeã«ãªã‚‹ */
       int threatmate_node;
-      /** Â¨µÍ¤Ë»È¤¦¥Î¡¼¥É¿ô: ¾¯¤Ê¤¤¤È false negative¤Ë¤Ê¤ë */
+      /** å³è©°ã«ä½¿ã†ãƒãƒ¼ãƒ‰æ•°: å°‘ãªã„ã¨ false negativeã«ãªã‚‹ */
       int checkmate_node;
-      /** ¼õ¤±Â¦¤«¤é¤Î²¦¼ê¤òÆÉ¤à¿ô: ¾¯¤Ê¤¤¤È false positive ¤Ë¤Ê¤ë */
+      /** å—ã‘å´ã‹ã‚‰ã®ç‹æ‰‹ã‚’èª­ã‚€æ•°: å°‘ãªã„ã¨ false positive ã«ãªã‚‹ */
       int defense_checkmove_count;
-      /** ¼õ¤±Â¦¤«¤é¤ÎÂ¨µÍ¤òÆÉ¤à¥Î¡¼¥É¿ô: ¾¯¤Ê¤¤¤È false positive ¤Ë¤Ê¤ë */
+      /** å—ã‘å´ã‹ã‚‰ã®å³è©°ã‚’èª­ã‚€ãƒãƒ¼ãƒ‰æ•°: å°‘ãªã„ã¨ false positive ã«ãªã‚‹ */
       int defense_checkmate_node;
 
       Configuration() : depth(0), threatmate_node(0), checkmate_node(0),

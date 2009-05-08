@@ -58,7 +58,7 @@ namespace osl
     };
 
     /**
-     * AlphaBeta2Tree ¤Î¥Ç¡¼¥¿¥á¥ó¥Ğ¡¼¤Çdefault copy constructor ¤Çcopy²ÄÇ½¤Ê¤â¤Î¡£
+     * AlphaBeta2Tree ã®ãƒ‡ãƒ¼ã‚¿ãƒ¡ãƒ³ãƒãƒ¼ã§default copy constructor ã§copyå¯èƒ½ãªã‚‚ã®ã€‚
      */
     template <class EvalT>
     struct AlphaBeta2Common
@@ -69,7 +69,7 @@ namespace osl
       EvalT eval;
       PassCounter pass_count;
       enum MoveType { INITIAL, HASH=INITIAL, TACTICAL, KILLER, PASS, ALL, FINISH };
-      /** ¸½ºß¤Î¿¼¤µ¤Ç¤ÎºîÀ®¾õÂÖ, nextMove() ¤ÇÍøÍÑ */
+      /** ç¾åœ¨ã®æ·±ã•ã§ã®ä½œæˆçŠ¶æ…‹, nextMove() ã§åˆ©ç”¨ */
       CArray<MoveType, MaxDepth> move_type;
       CArray<bool, MaxDepth> in_pv;
       typedef FixedCapacityVector<Move,4> killer_t;
@@ -106,7 +106,7 @@ namespace osl
       typedef AlphaBeta2Common<EvalT> common_t;
       enum { MaxDepth = SearchState2Core::MaxDepth };
     protected:
-      /** ÀÅ»ßÃµº÷¤â´Ş¤á¤¿¥Î¡¼¥É¿ô */
+      /** é™æ­¢æ¢ç´¢ã‚‚å«ã‚ãŸãƒãƒ¼ãƒ‰æ•° */
       size_t node_count;
       FixedCapacityVector<MoveGenerator*, MaxDepth> generators;
       stat::Average mpn, mpn_cut, alpha_update, last_alpha_update;
@@ -179,20 +179,20 @@ namespace osl
       int searchAllMoves(Move m, int limit_consumption, 
 			 SimpleHashRecord*, Window w);
 
-      /** ½é¤á¤ÎÊı¤ÇµÍ¤ß¤òÆÉ¤à */
+      /** åˆã‚ã®æ–¹ã§è©°ã¿ã‚’èª­ã‚€ */
       template <Player P>
       bool tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move);
-      /** Éé¤±¤½¤¦¤Ê»ş¤Ë¤µ¤é¤ËµÍ¤ß¤òÆÉ¤à */
+      /** è² ã‘ãã†ãªæ™‚ã«ã•ã‚‰ã«è©°ã¿ã‚’èª­ã‚€ */
       template <Player P>
       bool tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 			     int node_count,
 			     int best_value);
 
-      /** µÍ¤á¤í¤ÎÍ­Ìµ¤ò³ÎÇ§ */
+      /** è©°ã‚ã‚ã®æœ‰ç„¡ã‚’ç¢ºèª */
       template <Player P>
       void testThreatmate(SimpleHashRecord *record, bool in_pv);
 
-      /** alphaÃÍ¤¬µá¤Ş¤Ã¤¿¸å¤ÇÂ¾¤Î¼ê¤òÄ´¤Ù¤ë */
+      /** alphaå€¤ãŒæ±‚ã¾ã£ãŸå¾Œã§ä»–ã®æ‰‹ã‚’èª¿ã¹ã‚‹ */
       template <Player P>
       void examineMovesRoot(const MoveLogProbVector&, size_t, Window,
 			    MoveLogProb&, int&);
@@ -235,7 +235,7 @@ namespace osl
     };
 
     /**
-     * AlphaBeta ¤Î½ñ¤­Ä¾¤·ÈÇ
+     * AlphaBeta ã®æ›¸ãç›´ã—ç‰ˆ
      */
     template <class EvalT>
     class AlphaBeta2

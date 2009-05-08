@@ -13,11 +13,11 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * P¤Î²¦¤òopen check¤Ë¤¹¤ë¼ê¤Ç¤Ê¤¤¤³¤È¤ò¥Á¥§¥Ã¥¯.
-     * - P==move player¤Î»ş¤Ï¼«»¦¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯¤Ë»È¤¦.
-     *      ²¦¤¬Æ°¤¯¾ì¹ç¤Ë¤Ï¸Æ¤Ù¤Ê¤¤
-     * - P!=move player¤Î»ş¤ÏÄÌ¾ï¤Îopen check¤«¤É¤¦¤«¤Ë»È¤¦.
-     * - DropMove¤Î»ş¤Ë¤Ï¸Æ¤Ù¤Ê¤¤
+     * Pã®ç‹ã‚’open checkã«ã™ã‚‹æ‰‹ã§ãªã„ã“ã¨ã‚’ãƒã‚§ãƒƒã‚¯.
+     * - P==move playerã®æ™‚ã¯è‡ªæ®ºæ‰‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã«ä½¿ã†.
+     *      ç‹ãŒå‹•ãå ´åˆã«ã¯å‘¼ã¹ãªã„
+     * - P!=move playerã®æ™‚ã¯é€šå¸¸ã®open checkã‹ã©ã†ã‹ã«ä½¿ã†.
+     * - DropMoveã®æ™‚ã«ã¯å‘¼ã¹ãªã„
      */
     template <Player P>
     struct KingOpenMove
@@ -30,13 +30,13 @@ namespace osl
 	int num=state.getPieceAt(from).number();
 	assert(Piece::isPieceNum(num));
 	if(!state.pinOrOpen(P).test(num)) return false;
-	// from to king¤¬°ìÄ¾Àş¤ËÊÂ¤Ù¤Ğ false
+	// from to kingãŒä¸€ç›´ç·šã«ä¸¦ã¹ã° false
 	Position king=state.getKingPosition<P>();
 	return Board_Table.getShortOffsetNotKnight(Offset32(king,to))
 	  != Board_Table.getShortOffsetNotKnight(Offset32(king,from));
       }
       /**
-       * @param exceptFor ¤³¤³¤«¤é¤ÎÍø¤­¤Ï½ü³°
+       * @param exceptFor ã“ã“ã‹ã‚‰ã®åˆ©ãã¯é™¤å¤–
        */
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to,

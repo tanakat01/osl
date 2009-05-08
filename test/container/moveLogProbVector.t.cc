@@ -80,7 +80,7 @@ void MoveLogProbVectorTest::testSortByProbability()
   CPPUNIT_ASSERT(v.size() > 100);
   CPPUNIT_ASSERT_EQUAL(v.size(), v2.size());
 
-  // ╓╢╓а╓Ц╓╢╓а╓Ц╓╥╓ф╓Б╩ь╪Й╓╛╬ц╓╗╓©╓Й╓╥╓й╓╓╓Ё╓х╓нЁнг╖
+  // Ц│■Ц│║Ц┌┐Ц│■Ц│║Ц┌┐Ц│≈Ц│╕Ц┌┌Ф▄┤Ф┴▀Ц│▄Ф╤┬Ц│┬Ц│÷Ц┌┼Ц│≈Ц│╙Ц│└Ц│⌠Ц│╗Ц│╝Г╒╨Х╙█
   CPPUNIT_ASSERT(sameElements(v, v2));
   v.sortByProbability();
   assert(isSorted(v));

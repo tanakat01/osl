@@ -55,8 +55,8 @@ void store(osl::record::opening::WeightedBook& book, table_t& table, osl::vector
   typedef std::pair<int, int> state_depth_t;
   std::deque<state_depth_t> stateToVisit;
   stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
-  // depth-1¼êÌÜ¤«¤édepth¼êÌÜ¤Îstate¡£depth¼êÌÜ¤Ï¤Ş¤À»Ø¤µ¤ì¤Æ¤¤¤Ê¤¤¡Ê¤³¤ì¤«
-  // ¤édepth¼êÌÜ¡Ë
+  // depth-1æ‰‹ç›®ã‹ã‚‰depthæ‰‹ç›®ã®stateã€‚depthæ‰‹ç›®ã¯ã¾ã æŒ‡ã•ã‚Œã¦ã„ãªã„ï¼ˆã“ã‚Œã‹
+  // ã‚‰depthæ‰‹ç›®ï¼‰
 
   typedef std::pair<int, int> eval_depth_t;
   long leaves = 0;
@@ -73,8 +73,8 @@ void store(osl::record::opening::WeightedBook& book, table_t& table, osl::vector
     depth_found = std::max(depth_found, depth);
     WMoveContainer moves = book.getMoves(stateIndex);
     
-    // ¼«Ê¬¡Êthe_player¡Ë¤Î¼êÈÖ¤Ç¤Ï¡¢ÎÉ¤¤¼ê¤Î¤ß»Ø¤¹
-    // Áê¼ê¤Ï¤É¤ó¤Ê¼ê¤ò»Ø¤·¤Æ¤¯¤ë¤«Ê¬¤«¤é¤Ê¤¤
+    // è‡ªåˆ†ï¼ˆthe_playerï¼‰ã®æ‰‹ç•ªã§ã¯ã€è‰¯ã„æ‰‹ã®ã¿æŒ‡ã™
+    // ç›¸æ‰‹ã¯ã©ã‚“ãªæ‰‹ã‚’æŒ‡ã—ã¦ãã‚‹ã‹åˆ†ã‹ã‚‰ãªã„
     std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveWeightMoveSort());
     if ( !moves.empty() &&
           ((the_player == osl::BLACK && depth % 2 == 1) ||

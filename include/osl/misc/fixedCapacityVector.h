@@ -90,7 +90,7 @@ namespace osl
       std::_Destroy(&elements().elements[index]); // work around for range over in &elements[index]
       --index; 
     }
-    // ³ºÅö¤¹¤ëÉôÊ¬¤Îdestructor¤ò¸Æ¤Ö
+    // è©²å½“ã™ã‚‹éƒ¨åˆ†ã®destructorã‚’å‘¼ã¶
     void clear() { 
       std::_Destroy(begin(),end());
       index = 0; 
@@ -103,7 +103,7 @@ namespace osl
       index -= (end() - new_end);
     }
 
-    /** ½ÅÊ£¤¹¤ëÍ×ÁÇ¤ò¼è¤ê½ü¤¯ */
+    /** é‡è¤‡ã™ã‚‹è¦ç´ ã‚’å–ã‚Šé™¤ã */
     void unique()
     {
       std::sort(begin(),end());

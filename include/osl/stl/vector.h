@@ -10,8 +10,8 @@ namespace osl
 {
   namespace stl
   {
-    // 2008-04-23 vector �� scalable_allocator��ư���ʤ��褦�ˤߤ���
-    // gpl_pool_allocator��Ȥ���̣��ۤȤ�ɤʤ��Τǡ�ɸ���allocator��Ȥ�
+    // 2008-04-23 vector は scalable_allocatorで動かないようにみえる
+    // gpl_pool_allocatorを使う意味もほとんどないので、標準のallocatorを使う
     template <class T>
     struct vector : public std::vector<T>
     {

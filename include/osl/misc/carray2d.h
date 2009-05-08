@@ -30,17 +30,17 @@ namespace osl
   };
 
   /**
-   * CArray ¤Î2¼¡¸µÈÇ
+   * CArray ã®2æ¬¡å…ƒç‰ˆ
    *
-   * [][] ¤Ç¥¢¥¯¥»¥¹¤¹¤ë¤ÈÉáÄÌ¤Î2¼¡¸µÇÛÎó¤È¤ÏÀ¸À®¤µ¤ì¤ë¥³¡¼¥É¤¬¤Á¤ç¤Ã¤È°ã¤¦
+   * [][] ã§ã‚¢ã‚¯ã‚»ã‚¹ã™ã‚‹ã¨æ™®é€šã®2æ¬¡å…ƒé…åˆ—ã¨ã¯ç”Ÿæˆã•ã‚Œã‚‹ã‚³ãƒ¼ãƒ‰ãŒã¡ã‚‡ã£ã¨é•ã†
    * (see junk/multi_array.cc)
-   * operator()(i,j) ¤Ê¤é¤â¤Á¤í¤óÁ´¤¯Æ±¤¸
+   * operator()(i,j) ãªã‚‰ã‚‚ã¡ã‚ã‚“å…¨ãåŒã˜
    */
   template <typename T, size_t Capacity1, size_t Capacity2>
   class CArray2d
   {
   public:
-    /** {} ¤Ë¤è¤ë½é´ü²½¤òµö¤¹¤¿¤á¤Ë public ¤Ë¤·¤Æ¤ª¤¯ */
+    /** {} ã«ã‚ˆã‚‹åˆæœŸåŒ–ã‚’è¨±ã™ãŸã‚ã« public ã«ã—ã¦ãŠã */
     T elements[Capacity1][Capacity2];
   public:
     typedef CArray2d<T,Capacity1,Capacity2> array_t;

@@ -7,7 +7,7 @@
 #include <fstream>
 
 /**
- * mtdfstat, alphabetastat �Ѥε�Ͽ
+ * mtdfstat, alphabetastat 用の記録
  */
 namespace osl
 {

@@ -12,7 +12,7 @@ namespace osl
       unsigned int index;
       int value;
       /**
-       * ¥á¥ó¥ĞÊÑ¿ô¤Ï½é´ü²½¤µ¤ì¤Ê¤¤¤Î¤ÇÃí°Õ
+       * ãƒ¡ãƒ³ãƒå¤‰æ•°ã¯åˆæœŸåŒ–ã•ã‚Œãªã„ã®ã§æ³¨æ„
        */
       SparseElement()
       {

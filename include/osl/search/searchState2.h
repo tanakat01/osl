@@ -32,8 +32,8 @@ namespace osl
   namespace search
   {
     /**
-     * SimpleHashRecord* ¤Îstack. 
-     * ÀèÆ¬Í×ÁÇ¤Ïroot¤ò°ÕÌ£¤¹¤ë¡£
+     * SimpleHashRecord* ã®stack. 
+     * å…ˆé ­è¦ç´ ã¯rootã‚’æ„å‘³ã™ã‚‹ã€‚
      */
     class RecordStack2
     {
@@ -73,7 +73,7 @@ namespace osl
 
     class Worker;
     /**
-     * ÊÂÎóÃµº÷¤ò¤¹¤ë¾ì¹ç¤Ë¶¦Í­¤µ¤ì¤ë¤â¤Î
+     * ä¸¦åˆ—æ¢ç´¢ã‚’ã™ã‚‹å ´åˆã«å…±æœ‰ã•ã‚Œã‚‹ã‚‚ã®
      */
     struct SearchState2Shared : boost::noncopyable
     {
@@ -131,10 +131,10 @@ namespace osl
       int curDepth() const { return history().size() - root_depth; }
 
       /**
-       * state ¤Î¥³¥Ô¡¼¤ò¹Ô¤¦.
+       * state ã®ã‚³ãƒ”ãƒ¼ã‚’è¡Œã†.
        *
-       * this->state ¤ÏÃµº÷½ªÎ»¸å¤âÊİÂ¸¤µ¤ì¤ë¤¬¡¤Ãµº÷Ãæ¤Ë exception ¤¬µ¯¤³¤ë¤È
-       * ÇË²õ¤µ¤ì¤Æ¤¤¤ë
+       * this->state ã¯æ¢ç´¢çµ‚äº†å¾Œã‚‚ä¿å­˜ã•ã‚Œã‚‹ãŒï¼Œæ¢ç´¢ä¸­ã« exception ãŒèµ·ã“ã‚‹ã¨
+       * ç ´å£Šã•ã‚Œã¦ã„ã‚‹
        */
       virtual void setState(const NumEffectState& s);
       void setHistory(const MoveStack& h);
@@ -213,7 +213,7 @@ namespace osl
       }
     private:
       /**
-       * ApplyMove¤ÎÁ°¤Ë¹Ô¤¦¤³¤È
+       * ApplyMoveã®å‰ã«è¡Œã†ã“ã¨
        */
       void pushBeforeApply(Move move)
       {
@@ -251,14 +251,14 @@ namespace osl
       };
       friend class Updator;
       /**
-       * pushBeforeApply ¤Î¸å¡¤ApplyMove¤ÎÃæ¡¤Function¤ò¸Æ¤ÖÁ°¤Ë¸Æ¤Ğ¤ì¤ë
+       * pushBeforeApply ã®å¾Œï¼ŒApplyMoveã®ä¸­ï¼ŒFunctionã‚’å‘¼ã¶å‰ã«å‘¼ã°ã‚Œã‚‹
        */
       void updateRepetitionCounterAfterMove(const HashKey& new_hash)
       {
 	repetition_counter.push(new_hash, current_state);
       }
       /**
-       * ApplyMove¤Î¸å¤Ë¹Ô¤¦¤³¤È
+       * ApplyMoveã®å¾Œã«è¡Œã†ã“ã¨
        */
       void popAfterApply()
       {
@@ -268,7 +268,7 @@ namespace osl
       }
     public:
       /**
-       * ¤Ş¤È¤â¤ÊdoUndo
+       * ã¾ã¨ã‚‚ãªdoUndo
        */
       template <Player P, class Function>
       void doUndoMoveOrPass(const HashKey& new_hash,
@@ -303,7 +303,7 @@ namespace osl
       }
 
       /**
-       * ·ÚÎÌ²½ÈÇ doUndo ÀéÆü¼ê¾ğÊó¤ä, hash ¤ò¹¹¿·¤·¤Ê¤¤
+       * è»½é‡åŒ–ç‰ˆ doUndo åƒæ—¥æ‰‹æƒ…å ±ã‚„, hash ã‚’æ›´æ–°ã—ãªã„
        */
       template <Player P, class Function>
       void doUndoMoveLight(Move move, Function& f)
@@ -338,7 +338,7 @@ namespace osl
 #endif
 	return win;
       }
-      /** FixedDepthSearcher ¤ò¸Æ¤Ö */
+      /** FixedDepthSearcher ã‚’å‘¼ã¶ */
       template <Player P>
       bool isWinningStateShort(int depth, Move& checkmate_move)
       {
@@ -347,7 +347,7 @@ namespace osl
 	return pdp.isCheckmateSuccess();
       }
       /**
-       * P ¤Î¼êÈÖ¤ÇP¤Î¶Ì¤ËµÍ¤á¤í¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤«¤É¤¦¤«
+       * P ã®æ‰‹ç•ªã§Pã®ç‰ã«è©°ã‚ã‚ãŒã‹ã‹ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹
        */
       template <Player P>
       bool isThreatmateState(int node_limit, Move& threatmate_move, 
@@ -415,7 +415,7 @@ namespace osl
 	pv[depth].clear();
       }
       void makePV(PVVector& parent, Move m, PVVector& pv) const;
-      /** turn ¤ÎÂ¦¤¬Ï¢Â³²¦¼ê¤ÇµÍ¤í¤òÆ¨¤ì¤Æ¤¤¤ë²ó¿ô */
+      /** turn ã®å´ãŒé€£ç¶šç‹æ‰‹ã§è©°ã‚ã‚’é€ƒã‚Œã¦ã„ã‚‹å›æ•° */
       int countCheckAfterThreatmate(Player turn, int depth=1) const
       {
 	assert(((depth % 2) && state().getTurn() == turn)
@@ -455,12 +455,12 @@ namespace osl
 #define search_assert(x) assert((x) || SearchState2Core::abort())
 #define search_assert2(x, m) assert((x) || SearchState2Core::abort(m))
     /**
-     * SearchFramework ¤Î¤¦¤Á¡¤template parameter ¤ò´Ş¤Ş¤Ê¤¤ÉôÊ¬.
+     * SearchFramework ã®ã†ã¡ï¼Œtemplate parameter ã‚’å«ã¾ãªã„éƒ¨åˆ†.
      */
     class SearchState2 : public SearchState2Core
     {
     public:
-      /** ºÆÃµº÷¤ä¡¤»Ø¼êÀ¸À®¤Ç¤è¤ê³ÎÎ¨¤Î¹â¤¤¼ê¤¬¤¢¤Ã¤¿¤È¤­¤ËÌµ»ë¤¹¤ëÈÏ°Ï */
+      /** å†æ¢ç´¢ã‚„ï¼ŒæŒ‡æ‰‹ç”Ÿæˆã§ã‚ˆã‚Šç¢ºç‡ã®é«˜ã„æ‰‹ãŒã‚ã£ãŸã¨ãã«ç„¡è¦–ã™ã‚‹ç¯„å›² */
       static const int ReSearchLimitMargin = 80;
     protected:
       int root_limit;
@@ -483,7 +483,7 @@ namespace osl
 
     protected:
       /**
-       * root ¤Ç limit¤òïçÃÍ¤ËÃµº÷¤ò»Ï¤á¤ë¤³¤È¤òÀßÄê
+       * root ã§ limitã‚’é–¾å€¤ã«æ¢ç´¢ã‚’å§‹ã‚ã‚‹ã“ã¨ã‚’è¨­å®š
        */
       void setRoot(int limit)
       {
@@ -493,11 +493,11 @@ namespace osl
       void addLimit(int limit) { cur_limit += limit; search_assert(cur_limit >= 0); }
       void subLimit(int limit) { cur_limit -= limit; search_assert(cur_limit >= 0); }
 
-      /** ²¦¼ê¤Î¼Î¤Æ¶ğ¤ÎÏ¢Â³¤ò2¥ë¡¼¥×¤Ş¤Ç¿ô¤¨¤ë 
-       * @param history_max ¤³¤ì°Ê¾å¤òµÕ¾å¤é¤Ê¤¤
+      /** ç‹æ‰‹ã®æ¨ã¦é§’ã®é€£ç¶šã‚’2ãƒ«ãƒ¼ãƒ—ã¾ã§æ•°ãˆã‚‹ 
+       * @param history_max ã“ã‚Œä»¥ä¸Šã‚’é€†ä¸Šã‚‰ãªã„
        */
       int countSacrificeCheck2(int history_max) const;
-      /** debug ÍÑÅÓ */
+      /** debug ç”¨é€” */
       void checkPointSearchAllMoves();
     };
   } // namespace search

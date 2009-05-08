@@ -68,7 +68,7 @@ namespace osl
 
 	static void init();
 	static void sanitize(Weights& values);
-	/** values ¤òÅ¸³«¤·¤Æ¥¯¥é¥¹Á´ÂÎ¤Ç»È¤¦ */
+	/** values ã‚’å±•é–‹ã—ã¦ã‚¯ãƒ©ã‚¹å…¨ä½“ã§ä½¿ã† */
 	static void compile(const Weights& values);
 	static int valueCompiled(int offset_id, Piece p, Position p1, PtypeO o1)
 	{
@@ -76,7 +76,7 @@ namespace osl
 	}
 	static int valueCompiled(int offset_id, Position p0, PtypeO o0, Position p1, PtypeO o1);
 
-	// ÆâÉôÍÑ
+	// å†…éƒ¨ç”¨
 	struct IndexTable : public CArray3d<signed short, 12, PTYPEO_SIZE, PTYPEO_SIZE>
 	{
 	  IndexTable();

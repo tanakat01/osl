@@ -5,22 +5,22 @@
 namespace osl
 {
   /**
-   * nearMaskLong, nearMaskPBISHOP, nearMaskPROOK¤âÄêµÁ¤¹¤Ù¤·
+   * nearMaskLong, nearMaskPBISHOP, nearMaskPROOKã‚‚å®šç¾©ã™ã¹ã—
    */
   static const NearMask nearMaskOf(Ptype ptype,int dx, int dy,bool isPromote){
     unsigned int mask=0;
     /**
-     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Ş¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+     * è‡ªåˆ†ãŒå‹•ã„ã¦å…ƒã®ãƒã‚¹ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„
      */
     if (dx==0 && dy==0)
       return NearMask::makeDirect(mask);
     for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
-      /* ¤Ş¤º¤Ï¤½¤ÎÊı¸ş¤«¤éÍø¤­¤¬¤¢¤ë¤«? */
+      /* ã¾ãšã¯ãã®æ–¹å‘ã‹ã‚‰åˆ©ããŒã‚ã‚‹ã‹? */
       Direction dir=static_cast<Direction>(i);
-      /** long¤ÎÍø¤­¤â²Ä¤Ë¤¹¤ë¤Î¤Ï¤ä¤á¤¿ */
+      /** longã®åˆ©ãã‚‚å¯ã«ã™ã‚‹ã®ã¯ã‚„ã‚ãŸ */
       if ((Ptype_Table.getMoveMask(isPromote ? promote(ptype) : ptype)&
 	  dirToMask(dir))==0) continue;
-      /* ¼¡¤Ë¤½¤³¤Ë°ÜÆ°¤Ç¤­¤ë¤« */
+      /* æ¬¡ã«ãã“ã«ç§»å‹•ã§ãã‚‹ã‹ */
       /* offsetForBlack = target - piece */
       /* Direction_Table.offsetForBlack = target - middle */
       /* offset = middle-piece */
@@ -32,11 +32,11 @@ namespace osl
 	=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),offset32);
       if (effect.hasEffect()){
 	/** 
-	 * °ìÄ¾Àş¤ÎÍø¤­¤Î´Ö¤¬ block ¤µ¤ì¤Æ¤¤¤ë¤â¤Î¤Ï½ü¤¯ 
-	 * ¤½¤Î¾ì¹ç¤ÏÊÌ¤Î¥ë¡¼¥Á¥ó¤Ç½èÍı¤¹¤ë
+	 * ä¸€ç›´ç·šã®åˆ©ãã®é–“ãŒ block ã•ã‚Œã¦ã„ã‚‹ã‚‚ã®ã¯é™¤ã 
+	 * ãã®å ´åˆã¯åˆ¥ã®ãƒ«ãƒ¼ãƒãƒ³ã§å‡¦ç†ã™ã‚‹
 	 */
 	Direction dir1=Board_Table.getLongDirection<BLACK>(offset32);
-	/** dir1¤¬short¤«¡¤¤Ş¤¿¤Ïdir¤ÈÊı¸ş¤Î°ã¤¦long */
+	/** dir1ãŒshortã‹ï¼Œã¾ãŸã¯dirã¨æ–¹å‘ã®é•ã†long */
 	if ((Ptype_Table.getMoveMask(ptype) &(1<<dir1))==0 ||
 	   longToShort(dir1)!=dir){
 	  mask |= dirToMask(dir);
@@ -48,17 +48,17 @@ namespace osl
 namespace move_generator
 {
   /**
-   * offsetForBlack¤Ï pos - from
+   * offsetForBlackã¯ pos - from
    */
   void AddEffectTable::setNearMaskLong(Ptype ptype,int offsetX, int offsetY){
     /**
-     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Ş¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+     * è‡ªåˆ†ãŒå‹•ã„ã¦å…ƒã®ãƒã‚¹ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„
      */
     if (offsetX==0 && offsetY==0)
       return;
     Offset32 offset32ForBlack(offsetX,offsetY);
     /**
-     * ´û¤ËÃ»¤¤Íø¤­¤¬¤¢¤ë»ş¤Ï¼ê¤òÀ¸À®¤·¤Ê¤¤¡¥
+     * æ—¢ã«çŸ­ã„åˆ©ããŒã‚ã‚‹æ™‚ã¯æ‰‹ã‚’ç”Ÿæˆã—ãªã„ï¼
      */
     const EffectContent
       effect=Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
@@ -66,11 +66,11 @@ namespace move_generator
     if (effect.hasUnblockableEffect()) return;
     unsigned int maskLong=0,maskPBISHOP=0,maskPROOK=0;
     for (int i=0;i<=SHORT_DIRECTION_MAX;i++){
-      /* ¤Ş¤º¤Ï¤½¤ÎÊı¸ş¤«¤éÍø¤­¤¬¤¢¤ë¤«? */
+      /* ã¾ãšã¯ãã®æ–¹å‘ã‹ã‚‰åˆ©ããŒã‚ã‚‹ã‹? */
       Direction dir=static_cast<Direction>(i);
       Direction longDir=shortToLong(dir);
       if ((Ptype_Table.getMoveMask(ptype)&dirToMask(longDir))==0) continue;
-      /* ¼¡¤Ë¤½¤³¤Ë°ÜÆ°¤Ç¤­¤ë¤« */
+      /* æ¬¡ã«ãã“ã«ç§»å‹•ã§ãã‚‹ã‹ */
       int offsetX1=Board_Table.getDxForBlack(dir);
       int offsetY1=Board_Table.getDyForBlack(dir);
       for (size_t j=1;j<=8;j++){
@@ -82,7 +82,7 @@ namespace move_generator
 	Offset offset3=Board_Table.getShortOffset(Offset32(x,y));
 	if (offset3.zero()) continue;
 	Direction dir1=Board_Table.getLongDirection<BLACK>(Offset32(x,y));
-	/** offset3¤¬non-null¤Ç¤â·ËÇÏ¤Îoffset¤Î¤³¤È¤¬¤¢¤ë */
+	/** offset3ãŒnon-nullã§ã‚‚æ¡‚é¦¬ã®offsetã®ã“ã¨ãŒã‚ã‚‹ */
 	if (dir1==longDir || 
 	   longDir==Board_Table.getLongDirection<BLACK>(Offset32(-x,-y)))
 	  goto retry;

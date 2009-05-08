@@ -38,7 +38,7 @@ namespace osl
 	    }
 	  }
 	}
-	else{ // pawn�ʤ�
+	else{ // pawnなし
 	  for(int x=9;x>0;x--){
 	    generateDropMovesX<P,false,hasLance,hasKnight,hasSilver,hasGold,hasBishop,hasRook>(state,action,x);
 	  }
@@ -47,7 +47,7 @@ namespace osl
     }
 
     /**
-     * �Ԥɤ�����̵������ǤƤʤ�ȿ§�򡤸�ΨŪ�˽������褦�Ȥ��Ƥ���褦����
+     * 行どころの無い駒を打てない反則を，効率的に処理しようとしているようだ．
      */
     template<class Action>
     template<Player P,bool hasPawn,bool hasLance,bool hasKnight,bool hasSilver,bool hasGold,bool hasBishop,bool hasRook>

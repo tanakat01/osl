@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * Åý·×´Ø·¸
+   * çµ±è¨ˆé–¢ä¿‚
    */
   namespace stat
   {

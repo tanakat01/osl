@@ -20,17 +20,17 @@ namespace osl
     class PVHistory;
     struct HistoryToTable
     {
-      /** table ¤Ë½ñ¤­¹ş¤à¿¼¤µ */
+      /** table ã«æ›¸ãè¾¼ã‚€æ·±ã• */
       static const int LIMIT;
       /**
-       * key ¤Î¶ÉÌÌ¤Î»ı¶ğ¤ÎÁı¸º¤µ¤»¤¿¶ÉÌÌ¤òµ­Ï¿
+       * key ã®å±€é¢ã®æŒé§’ã®å¢—æ¸›ã•ã›ãŸå±€é¢ã‚’è¨˜éŒ²
        */
       static void adjustDominance(const hash::HashKey& key, 
 				  search::SimpleHashTable& table,
 				  int black_win, int white_win,
 				  const Move& good_move);
       /**
-       * table ¤ËÀéÆü¼ê¾ğÊó¡¤¿åÊ¿ÀşÂĞºö¾ğÊó¤òµ­Ï¿
+       * table ã«åƒæ—¥æ‰‹æƒ…å ±ï¼Œæ°´å¹³ç·šå¯¾ç­–æƒ…å ±ã‚’è¨˜éŒ²
        */
       static void adjustTable(const GameState&, 
 			      search::SimpleHashTable& table,

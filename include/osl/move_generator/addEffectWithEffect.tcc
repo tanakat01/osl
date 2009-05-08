@@ -37,14 +37,14 @@ namespace osl
       Position from=to-DirectionPlayerTraits<Dir,P>::offset();
       Piece p=state.getPieceAt(from);
       if(p.isEmpty()){
-	// short¤ÇÃÖ¤¯¼ê¤òÀ¸À®¤¹¤ë
+	// shortã§ç½®ãæ‰‹ã‚’ç”Ÿæˆã™ã‚‹
 	generateDrop<P,Dir,PAWN>(state,from,action);
 	generateDrop<P,Dir,SILVER>(state,from,action);
 	generateDrop<P,Dir,GOLD>(state,from,action);
 	generateDrop<P,Dir,LANCE>(state,from,action);
 	generateDrop<P,Dir,BISHOP>(state,from,action);
 	generateDrop<P,Dir,ROOK>(state,from,action);
-	// Æ°¤¯¼ê¤òÀ¸À®¤¹¤ë
+	// å‹•ãæ‰‹ã‚’ç”Ÿæˆã™ã‚‹
 	generateSimpleMovesTo<P,Dir,PAWN>(state,from,action);
 	generateSimpleMovesTo<P,Dir,KNIGHT>(state,from,action);
 	generateSimpleMovesTo<P,Dir,SILVER>(state,from,action);
@@ -53,17 +53,17 @@ namespace osl
 	generateSimpleMovesTo<P,Dir,LANCE>(state,from,action);
 	generateSimpleMovesTo<P,Dir,BISHOP>(state,from,action);
 	generateSimpleMovesTo<P,Dir,ROOK>	(state,from,action);
-	// BISHOP¤¬¤Ê¤±¤ì¤Ğ¼Ğ¤áÊı¸ş¤Ï¤¤¤é¤Ê¤¤
-	// BISHOP¤¬¼ê»ı¤Á¤«È×ÌÌ¤Ë¤¢¤ë¤«¤Ç¤â¶èÊÌ¤Ç¤­¤ë
+	// BISHOPãŒãªã‘ã‚Œã°æ–œã‚æ–¹å‘ã¯ã„ã‚‰ãªã„
+	// BISHOPãŒæ‰‹æŒã¡ã‹ç›¤é¢ã«ã‚ã‚‹ã‹ã§ã‚‚åŒºåˆ¥ã§ãã‚‹
 	from-=DirectionPlayerTraits<Dir,P>::offset();
 	p=state.getPieceAt(from);
 	while(p.isEmpty()){
-	  // long¶ğ¤òÃÖ¤¯¼ê¤òÀ¸À®¤¹¤ë
+	  // longé§’ã‚’ç½®ãæ‰‹ã‚’ç”Ÿæˆã™ã‚‹
 	  generateDrop<P,Dir,LANCE>(state,from,action);
 	  generateDrop<P,Dir,BISHOP>(state,from,action);
 	  generateDrop<P,Dir,ROOK>(state,from,action);
-	  // long¶ğ¤Îshort direction
-	  // long¤Ë¤¹¤ë
+	  // longé§’ã®short direction
+	  // longã«ã™ã‚‹
 	  generateSimpleMovesTo<P,DirectionTraits<Dir>::longDir,BISHOP>
 	    (state,from,action);
 	  generateSimpleMovesTo<P,DirectionTraits<Dir>::longDir,ROOK>
@@ -72,8 +72,8 @@ namespace osl
 	  p=state.getPieceAt(from);
 	}
 	if(canMoveOn<P>(p)){
-	  // Æ°¤¯¼ê¤¬¤¢¤ë¤«¤É¤¦¤«
-	  // Æ°¤¤¤Æ¤«¤ÄÍø¤¯¼ê¤¬¤¢¤ë¤«¤É¤¦¤«
+	  // å‹•ãæ‰‹ãŒã‚ã‚‹ã‹ã©ã†ã‹
+	  // å‹•ã„ã¦ã‹ã¤åˆ©ãæ‰‹ãŒã‚ã‚‹ã‹ã©ã†ã‹
 	  generateCaptureMovesTo<P,DirectionTraits<Dir>::longDir,LANCE>
 	    (state,from,action);
 	  generateCaptureMovesTo<P,DirectionTraits<Dir>::longDir,BISHOP>
@@ -94,8 +94,8 @@ namespace osl
       }
       else if(canMoveOn<P>(p)){ 
 	assert(p.owner()==alt(P));
-	// Æ°¤¯¼ê¤¬¤¢¤ë¤«¤É¤¦¤«
-	// Æ°¤¤¤Æ¤«¤ÄÍø¤¯¼ê¤¬¤¢¤ë¤«¤É¤¦¤«
+	// å‹•ãæ‰‹ãŒã‚ã‚‹ã‹ã©ã†ã‹
+	// å‹•ã„ã¦ã‹ã¤åˆ©ãæ‰‹ãŒã‚ã‚‹ã‹ã©ã†ã‹
 	generateCaptureMovesTo<P,Dir,PAWN>(state,from,action);
 	generateCaptureMovesTo<P,Dir,KNIGHT>(state,from,action);
 	generateCaptureMovesTo<P,Dir,SILVER>(state,from,action);

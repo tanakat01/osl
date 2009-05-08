@@ -31,7 +31,7 @@ struct osl::checkmate::OraclePoolLastMove::Table
   {
   }
   /**
-   * from §» old ptype §¿§±∏´§Î
+   * from „Å® old ptype „Å†„ÅëË¶ã„Çã
    */
   int makeKey(Position king_position, Move last_move) const
   {

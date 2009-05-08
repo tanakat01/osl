@@ -12,8 +12,8 @@ namespace osl
   namespace search
   {
     /**
-     * Move¤òÊ¬²ò¤·¤¿º¹Ê¬Í×ÁÇ¤Î¤¦¤Á¤ÎÈ×ÌÌ¾å¤Î¶ğ¤Ë´Ø¤·¤ÆÊİ»ı¤¹¤ë¥Ç¡¼¥¿
-     * pos, ptypeO¤òshort¤ËÆş¤ì¤ë¡¥
+     * Moveã‚’åˆ†è§£ã—ãŸå·®åˆ†è¦ç´ ã®ã†ã¡ã®ç›¤é¢ä¸Šã®é§’ã«é–¢ã—ã¦ä¿æŒã™ã‚‹ãƒ‡ãƒ¼ã‚¿
+     * pos, ptypeOã‚’shortã«å…¥ã‚Œã‚‹ï¼
      */
     struct OnBoardElement {
       short posPtypeO;
@@ -33,8 +33,8 @@ namespace osl
       }
     };
     /**
-     * Move¤òÊ¬²ò¤·¤¿º¹Ê¬Í×ÁÇ¤Î¤¦¤Á»ı¶ğ¤ÎÁı¸º¤Î¤ß¤ò´ÉÍı¤¹¤ë¡¥
-     * Áê¼ê¤Î»ı¤Á¶ğ¤¬Áı¤¨¤¿¤«¡¤Â»ÆÀ¤Ê¤·¤«¤ò¹âÂ®¤ËÈ½Äê¤Ç¤­¤ë¡¥
+     * Moveã‚’åˆ†è§£ã—ãŸå·®åˆ†è¦ç´ ã®ã†ã¡æŒé§’ã®å¢—æ¸›ã®ã¿ã‚’ç®¡ç†ã™ã‚‹ï¼
+     * ç›¸æ‰‹ã®æŒã¡é§’ãŒå¢—ãˆãŸã‹ï¼Œæå¾—ãªã—ã‹ã‚’é«˜é€Ÿã«åˆ¤å®šã§ãã‚‹ï¼
      */
     struct StandElements {
       union {
@@ -43,14 +43,14 @@ namespace osl
       } v;
       StandElements() { v.l8=0x8080808080808080ull; }
       /**
-       * altP¤Ë¤È¤Ã¤ÆÁı¤¨¤ë
+       * altPã«ã¨ã£ã¦å¢—ãˆã‚‹
        */
       void add(Ptype ptype){
 	assert(ptype>=PTYPE_BASIC_MIN);
 	v.c8[ptype-PTYPE_BASIC_MIN]++;
       }
       /**
-       * altP¤Ë¤È¤Ã¤Æ¸º¤ë
+       * altPã«ã¨ã£ã¦æ¸›ã‚‹
        */
       void sub(Ptype ptype){
 	assert(ptype>=PTYPE_BASIC_MIN);
@@ -71,11 +71,11 @@ namespace osl
       }
     };
     /**
-     * Ê£¿ô¤Îmove¤Ë¤è¤ëº¹Ê¬¤òÊ¬²ò¤·¤¿¤â¤Î
-     * °ì²ó¤Îmove¤ÇOnBoarPlus¤Ï¼êÈÖ¤Î¶ğ¤Î¤ß
-     *             OnBoardMinus¤Ï¼êÈÖ¤ÈÁê¼ê¤Î¶ğ¤¬¤¢¤ê¤¦¤ë
-     * OnBoardPlus¤Ï ºÇÂç¿¼¤µ/2
-     * OnBoardMinus¤Ï ºÇÂç¿¼¤µÊ¬ÍÑ°Õ¤¹¤ë¡¥
+     * è¤‡æ•°ã®moveã«ã‚ˆã‚‹å·®åˆ†ã‚’åˆ†è§£ã—ãŸã‚‚ã®
+     * ä¸€å›ã®moveã§OnBoarPlusã¯æ‰‹ç•ªã®é§’ã®ã¿
+     *             OnBoardMinusã¯æ‰‹ç•ªã¨ç›¸æ‰‹ã®é§’ãŒã‚ã‚Šã†ã‚‹
+     * OnBoardPlusã¯ æœ€å¤§æ·±ã•/2
+     * OnBoardMinusã¯ æœ€å¤§æ·±ã•åˆ†ç”¨æ„ã™ã‚‹ï¼
      */
     struct StateElements {
       FixedCapacityVector<OnBoardElement,32> myOnboardPlus;
@@ -89,13 +89,13 @@ namespace osl
       void clear() {
       }
       /**
-       * Áê¼ê¤¬¶ğ¤ò¼è¤êptype¤Î»ı¶ğ¤¬Áı¤¨¤¿¡¥
-       * ¼«Ê¬¤¬ptype¤Î»ı¶ğ¤ò»È¤Ã¤¿
+       * ç›¸æ‰‹ãŒé§’ã‚’å–ã‚Šptypeã®æŒé§’ãŒå¢—ãˆãŸï¼
+       * è‡ªåˆ†ãŒptypeã®æŒé§’ã‚’ä½¿ã£ãŸ
        */
       void addStand(Ptype ptype);
       /**
-       * Áê¼ê¤¬type¤Î»ı¶ğ¤ò»È¤Ã¤¿
-       * ¼«Ê¬¤¬¶ğ¤ò¼è¤êptype¤Î»ı¶ğ¤¬Áı¤¨¤¿¡¥
+       * ç›¸æ‰‹ãŒtypeã®æŒé§’ã‚’ä½¿ã£ãŸ
+       * è‡ªåˆ†ãŒé§’ã‚’å–ã‚Šptypeã®æŒé§’ãŒå¢—ãˆãŸï¼
        */
       void subStand(Ptype ptype);
       /**
@@ -106,57 +106,57 @@ namespace osl
       void addOpBoard(Position pos,PtypeO ptypeO);
       void subOpBoard(Position pos,PtypeO ptypeO);
       /**
-       * ¼«Ê¬¤Îmove¤Ë½¾¤Ã¤Æ¹¹¿·¡¡
+       * è‡ªåˆ†ã®moveã«å¾“ã£ã¦æ›´æ–°ã€€
        */
       void addMyMove(Move move);
       /**
-       * Áê¼ê¤Îmove¤Ë½¾¤Ã¤Æ¹¹¿·
+       * ç›¸æ‰‹ã®moveã«å¾“ã£ã¦æ›´æ–°
        */
       void addOpMove(Move move);
       /**
-       * È×ÌÌ¤¬Áı¸º¤Ê¤·
+       * ç›¤é¢ãŒå¢—æ¸›ãªã—
        */
       bool isLoop() const{
 	return myOnboardPlus.size()==0 && opOnboardPlus.size()==0 &&
 	  myOnboardMinus.size()==0 && opOnboardMinus.size()==0;
       }
       /**
-       * P¤Ë¤è¤ëSimpleMove¤¬²ÄÇ½
+       * Pã«ã‚ˆã‚‹SimpleMoveãŒå¯èƒ½
        */
       template<Player P>
       bool validSimpleMove(NumEffectState const& state,OnBoardElement const& fromElement,OnBoardElement const& toElement) const;
       /**
-       * state¤ËlastMove¤ò»Ü¤·¤¿¸å¤ÎÈ×ÌÌ¤Ç¡¡
-       * P¤Ë¤è¤ëSimpleMove¤¬²ÄÇ½
+       * stateã«lastMoveã‚’æ–½ã—ãŸå¾Œã®ç›¤é¢ã§ã€€
+       * Pã«ã‚ˆã‚‹SimpleMoveãŒå¯èƒ½
        */
       template<Player P>
       bool validSimpleMove(NumEffectState const& state,OnBoardElement const& fromElement,OnBoardElement const& toElement,Move lastMove) const;
       /**
-       * P¤Ë¤è¤ëcaptureMove¤¬²ÄÇ½
+       * Pã«ã‚ˆã‚‹captureMoveãŒå¯èƒ½
        */
       template<Player P>
       bool validCaptureMove(NumEffectState const& state, OnBoardElement const& fromElement,OnBoardElement const& toElement,OnBoardElement const& captureElement) const;
       /**
-       * state¤ËlastMove¤ò»Ü¤·¤¿¸å¤ÎÈ×ÌÌ¤Ç¡¡
-       * P¤Ë¤è¤ëCaptureMove¤¬²ÄÇ½
+       * stateã«lastMoveã‚’æ–½ã—ãŸå¾Œã®ç›¤é¢ã§ã€€
+       * Pã«ã‚ˆã‚‹CaptureMoveãŒå¯èƒ½
        */
       template<Player P>
       bool validCaptureMove(NumEffectState const& state, OnBoardElement const& fromElement,OnBoardElement const& toElement,OnBoardElement const& captureElement,Move lastMove) const;
       /**
-       * P¤¬¤¢¤ëmove¤ò¤¹¤ëÁ°¤Î2n¼êÁ°¤«¤émove¸å¤Ø¤Îº¹Ê¬¤«¤éreject¤¹¤ë¤«¤É¤¦¤«·è¤á¤ë¡¥
-       * player¤Ë¼è¤Ã¤ÆÍ­Íø¤Ê»ı¤Á¶ğÅÏ¤·¤¬¤¢¤ë -> false
-       * player¤Ë¼è¤Ã¤ÆÉÔÍø¤Ê»ı¤Á¶ğÅÏ¤·¤¬¤¢¤ë
-       *   º¹Ê¬¤¬¤Ê¤¤¾ì¹ç -> °ì¼ê¥Ñ¥¹+¶ğÂ» -> true
-       *   º¹Ê¬¤¬¼«Ê¬°ì¼êÊ¬¤Î»ş -> ¤½¤Î¼ê¤¬2n¼êÁ°¤Ë²ÄÇ½¤Ê¤étrue
-       *   º¹Ê¬¤¬Áê¼ê°ì¼êÊ¬¤Î»ş -> move¸å¤ËÁê¼ê¤¬²ÄÇ½¤Ê¤étrue
-       * »ı¤Á¶ğÅÏ¤·¤¬¤Ê¤¤
-       *   º¹Ê¬¤¬¤Ê¤¤¾ì¹ç -> °ì¼ê¥Ñ¥¹
-       *    notRootMove¤Î»ş¤Ï true (root°Ê³°¤Ç¤Ï¤½¤³¤ÇPASS¤Ç¤­¤ë)
-       *    ¤½¤¦¤Ç¤Ê¤¤¤È¤­¤Ï false
-       *   º¹Ê¬¤¬¼«Ê¬°ì¼êÊ¬¤Î»ş -> ¤½¤Î¼ê¤¬2n¼êÁ°¤Ë²ÄÇ½¤Ê¤étrue
-       *   º¹Ê¬¤¬Áê¼ê°ì¼êÊ¬¤Î»ş -> move¸å¤ËÁê¼ê¤¬²ÄÇ½¤Ç
-       *    notRejectSennichite¤Î»ş¤Ï false (ÀéÆü¼ê¤ÎÊı¤¬¤Ş¤·¤Ê²ÄÇ½À­¤¬¤¢¤ë)
-       *    ¤½¤¦¤Ç¤Ê¤¤¤È¤­¤Ï true (Í­Íø¤À¤Ã¤¿¤éÁê¼ê¤ËÀéÆü¼ê¤Î¥Á¥ã¥ó¥¹¤òÂÑ¤¨¤Ê¤¤)
+       * PãŒã‚ã‚‹moveã‚’ã™ã‚‹å‰ã®2næ‰‹å‰ã‹ã‚‰moveå¾Œã¸ã®å·®åˆ†ã‹ã‚‰rejectã™ã‚‹ã‹ã©ã†ã‹æ±ºã‚ã‚‹ï¼
+       * playerã«å–ã£ã¦æœ‰åˆ©ãªæŒã¡é§’æ¸¡ã—ãŒã‚ã‚‹ -> false
+       * playerã«å–ã£ã¦ä¸åˆ©ãªæŒã¡é§’æ¸¡ã—ãŒã‚ã‚‹
+       *   å·®åˆ†ãŒãªã„å ´åˆ -> ä¸€æ‰‹ãƒ‘ã‚¹+é§’æ -> true
+       *   å·®åˆ†ãŒè‡ªåˆ†ä¸€æ‰‹åˆ†ã®æ™‚ -> ãã®æ‰‹ãŒ2næ‰‹å‰ã«å¯èƒ½ãªã‚‰true
+       *   å·®åˆ†ãŒç›¸æ‰‹ä¸€æ‰‹åˆ†ã®æ™‚ -> moveå¾Œã«ç›¸æ‰‹ãŒå¯èƒ½ãªã‚‰true
+       * æŒã¡é§’æ¸¡ã—ãŒãªã„
+       *   å·®åˆ†ãŒãªã„å ´åˆ -> ä¸€æ‰‹ãƒ‘ã‚¹
+       *    notRootMoveã®æ™‚ã¯ true (rootä»¥å¤–ã§ã¯ãã“ã§PASSã§ãã‚‹)
+       *    ãã†ã§ãªã„ã¨ãã¯ false
+       *   å·®åˆ†ãŒè‡ªåˆ†ä¸€æ‰‹åˆ†ã®æ™‚ -> ãã®æ‰‹ãŒ2næ‰‹å‰ã«å¯èƒ½ãªã‚‰true
+       *   å·®åˆ†ãŒç›¸æ‰‹ä¸€æ‰‹åˆ†ã®æ™‚ -> moveå¾Œã«ç›¸æ‰‹ãŒå¯èƒ½ã§
+       *    notRejectSennichiteã®æ™‚ã¯ false (åƒæ—¥æ‰‹ã®æ–¹ãŒã¾ã—ãªå¯èƒ½æ€§ãŒã‚ã‚‹)
+       *    ãã†ã§ãªã„ã¨ãã¯ true (æœ‰åˆ©ã ã£ãŸã‚‰ç›¸æ‰‹ã«åƒæ—¥æ‰‹ã®ãƒãƒ£ãƒ³ã‚¹ã‚’è€ãˆãªã„)
        */
       template<Player P>
       bool canReject(NumEffectState const& state,bool notRejectSennichite,bool notRootMove,Move lastMove) const;
@@ -168,13 +168,13 @@ namespace osl
     {
     public:
       /**
-       * P - ¼êÈÖ(m¤Îplayer)¤ÎÎ©¾ì¤ÇÈ½ÊÌ
-       * state - m ¤ò¼Â¹Ô¤¹¤ëÁ°¤Î¾õÂÖ
-       * history - m¤ò´Ş¤Ş¤Ê¤¤²áµî¤Îµ­Ï¿¡¥
-       * curDepth - Ãµº÷³«»Ï¤«¤é¤Î¿¼¤µ
-       * m - ¥Á¥§¥Ã¥¯¤¹¤ë¼ê
-       * alpha - window¤ÎP¤Ë¼è¤Ã¤Æ¤Î²¼¸Â
-       * checkCountOfAltP - Áê¼ê¤¬Ï¢Â³²¦¼ê¤Î»ş¤Ë¤¤¤¯¤ÄÂ³¤¤¤¿¤«
+       * P - æ‰‹ç•ª(mã®player)ã®ç«‹å ´ã§åˆ¤åˆ¥
+       * state - m ã‚’å®Ÿè¡Œã™ã‚‹å‰ã®çŠ¶æ…‹
+       * history - mã‚’å«ã¾ãªã„éå»ã®è¨˜éŒ²ï¼
+       * curDepth - æ¢ç´¢é–‹å§‹ã‹ã‚‰ã®æ·±ã•
+       * m - ãƒã‚§ãƒƒã‚¯ã™ã‚‹æ‰‹
+       * alpha - windowã®Pã«å–ã£ã¦ã®ä¸‹é™
+       * checkCountOfAltP - ç›¸æ‰‹ãŒé€£ç¶šç‹æ‰‹ã®æ™‚ã«ã„ãã¤ç¶šã„ãŸã‹
        */
       template<Player P>
       static bool probe(NumEffectState const& state,MoveStack const& history,int curDepth,Move const& m,int alpha, int checkCountOfAltP);

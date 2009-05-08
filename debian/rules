@@ -16,31 +16,31 @@ export
 # Exclude assertions
 RELEASE = true
 
-# gdb debug Ãæ°Ê³°¤Ï¤ª¤¹¤¹¤á (test¤Î¼Â¹Ô¤¬Â®¤¤)
+# gdb debug ä¸­ä»¥å¤–ã¯ãŠã™ã™ã‚ (testã®å®Ÿè¡ŒãŒé€Ÿã„)
 CXXOPTFLAGS += -O
 
-# tcmalloc ¤ò»È¤ï¤Ê¤¤¾ì¹ç¤Ï1
+# tcmalloc ã‚’ä½¿ã‚ãªã„å ´åˆã¯1
 USE_GPL_POOL_ALLOCATOR = 0
 
-# µÍ¾­´ı¥Ç¥Ğ¥Ã¥° single thread only
+# è©°å°†æ£‹ãƒ‡ãƒãƒƒã‚° single thread only
 #CXXOPTFLAGS += -DCHECKMATE_DEBUG
 
-# opteron (64bit linux) ÍÑ
+# opteron (64bit linux) ç”¨
 #CXXOPTFLAGS += -O2 
 #CPUOPTION = -march=k8 
 #CXX_HOME = /usr/local
 #LDFLAGS += -L/usr/local/lib64 -Wl,-rpath,/usr/local/lib64
 
-# gcc ¤òÊÌ¤Î¥Ç¥£¥ì¥¯¥È¥ê¤Ë¥¤¥ó¥¹¥È¡¼¥ë¤·¤¿¾ì¹ç
+# gcc ã‚’åˆ¥ã®ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã—ãŸå ´åˆ
 GXX = g++-3.4
 CXX = g++-3.4
 CXX_HOME = /usr/include/c++/3.4
 # WARN_INLINE= # for g++-4.0
 
-# ¥Ş¥·¥ó¼¡Âè
+# ãƒã‚·ãƒ³æ¬¡ç¬¬
 CPUOPTION = -march=pentium3
 
-# icc ÍÑ
+# icc ç”¨
 #LDFLAGS +=  -L/opt/intel/compiler70/ia32/lib
 INCLUDES += -I /usr/local/include
 

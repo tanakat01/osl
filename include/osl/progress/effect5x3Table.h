@@ -17,10 +17,10 @@ namespace osl
   namespace progress
   {
     /**
-     * 5x3ÎÎ°è¤Ø¤ÎÄ¹¤¤Íø¤­¤Î»Ï¤Ş¤ê¤È½ª¤ï¤ê¡¥
-     * offset - Íø¤­¤ÎÊı¸ş¤¬0¤Î»ş¤ÏÍø¤­¤¬Ìµ¤¤¤³¤È¤ò¼¨¤¹
-     * minIndex - Íø¤­¤¬ÎÎ°è¤ËÆş¤ëindex
-     * maxIndex - Íø¤­¤¬ÎÎ°è¤«¤é½Ğ¤ë¼êÁ°¤Îindex
+     * 5x3é ˜åŸŸã¸ã®é•·ã„åˆ©ãã®å§‹ã¾ã‚Šã¨çµ‚ã‚ã‚Šï¼
+     * offset - åˆ©ãã®æ–¹å‘ãŒ0ã®æ™‚ã¯åˆ©ããŒç„¡ã„ã“ã¨ã‚’ç¤ºã™
+     * minIndex - åˆ©ããŒé ˜åŸŸã«å…¥ã‚‹index
+     * maxIndex - åˆ©ããŒé ˜åŸŸã‹ã‚‰å‡ºã‚‹æ‰‹å‰ã®index
      */
     struct LongEffect
     {
@@ -29,12 +29,12 @@ namespace osl
       unsigned short maxIndex;
     };
     /**
-     * Ä¹¤¤Íø¤­¤ÎÊı¸ş¤Ï¹â¡¹4¤Ê¤Î¤Ç¡¤Ä¹¤µ4¤ÎCArray¤ÇÉ½¸½¡¥
+     * é•·ã„åˆ©ãã®æ–¹å‘ã¯é«˜ã€…4ãªã®ã§ï¼Œé•·ã•4ã®CArrayã§è¡¨ç¾ï¼
      */
     typedef CArray<LongEffect,4> LongEffect4;
 
     /**
-     * Effect5x3¤Îº¹Ê¬·×»»¤Ç»È¤¦¥Æ¡¼¥Ö¥ë.
+     * Effect5x3ã®å·®åˆ†è¨ˆç®—ã§ä½¿ã†ãƒ†ãƒ¼ãƒ–ãƒ«.
      */
     class Effect5x3Table
     {
@@ -64,42 +64,42 @@ namespace osl
     public:
       Effect5x3Table();
       /**
-       * »ı¶ğ¤ÎPtype¤´¤È¤Î´óÍ¿¤òÉ½¤¹¥Æ¡¼¥Ö¥ë¤Î»²¾È.
-       * °Ê²¼¤Î½Å¤ß¤Ç·×»»
+       * æŒé§’ã®Ptypeã”ã¨ã®å¯„ä¸ã‚’è¡¨ã™ãƒ†ãƒ¼ãƒ–ãƒ«ã®å‚ç…§.
+       * ä»¥ä¸‹ã®é‡ã¿ã§è¨ˆç®—
        * PAWN 1
        * LANCE 4
        * KNIGHT,SILVER,GOLD 8
        * BISHOP,ROOK 12
-       * @param ptype - »ı¶ğ¤Îptype
+       * @param ptype - æŒé§’ã®ptype
        */
       unsigned int piecesOnStand(Ptype ptype) const
       {
 	return onStand[ptype];
       }
       /**
-       * 5x3ÎÎ°è¤Ø¤ÎÃ»¤¤Íø¤­¤Î¿ô¤Î·×»».
-       * ¤¿¤À¤·8ÇÜ¤·¤¿¤â¤Î¤òÊÖ¤¹
-       * @param ptypeO - Íø¤­¤ò¤Ä¤±¤è¤¦¤È¤¹¤ë¶ğ¤ÎptypeO
-       * @param o32 - (to - from)¤ÎOffset32ÈÇ
+       * 5x3é ˜åŸŸã¸ã®çŸ­ã„åˆ©ãã®æ•°ã®è¨ˆç®—.
+       * ãŸã ã—8å€ã—ãŸã‚‚ã®ã‚’è¿”ã™
+       * @param ptypeO - åˆ©ãã‚’ã¤ã‘ã‚ˆã†ã¨ã™ã‚‹é§’ã®ptypeO
+       * @param o32 - (to - from)ã®Offset32ç‰ˆ
        */
       unsigned int countShortEffect(PtypeO ptypeO,Offset32 offset32) const
       {
 	return shortEffect[ptypeO-PTYPEO_MIN][offset32.index()];
       }
       /**
-       * 5x3ÎÎ°è¤Ø¤ÎPtypeO¤ò¸ÂÄê¤·¤¿Ä¹¤¤Íø¤­¤Î·×»».
-       * ¤¿¤À¤·8ÇÜ¤·¤¿¤â¤Î¤òÊÖ¤¹
-       * @param ptypeO - Íø¤­¤ò¤Ä¤±¤è¤¦¤È¤¹¤ë¶ğ¤ÎptypeO
-       * @param o32 - (to - from)¤ÎOffset32ÈÇ
+       * 5x3é ˜åŸŸã¸ã®PtypeOã‚’é™å®šã—ãŸé•·ã„åˆ©ãã®è¨ˆç®—.
+       * ãŸã ã—8å€ã—ãŸã‚‚ã®ã‚’è¿”ã™
+       * @param ptypeO - åˆ©ãã‚’ã¤ã‘ã‚ˆã†ã¨ã™ã‚‹é§’ã®ptypeO
+       * @param o32 - (to - from)ã®Offset32ç‰ˆ
        */
       LongEffect4 const& getLongEffect(PtypeO ptypeO,Offset32 offset32) const
       {
 	return longEffect[ptypeO-PTYPEO_MIN][offset32.index()];
       }
       /**
-       * 5x3ÎÎ°è¤Ø¤Îdirection¤ò¸ÂÄê¤·¤¿Ä¹¤¤Íø¤­¤Î·×»».
-       * @param d - Ä¹¤¤Íø¤­¤ÎÊı¸ş
-       * @param o32 - (to - from)¤ÎOffset32ÈÇ
+       * 5x3é ˜åŸŸã¸ã®directionã‚’é™å®šã—ãŸé•·ã„åˆ©ãã®è¨ˆç®—.
+       * @param d - é•·ã„åˆ©ãã®æ–¹å‘
+       * @param o32 - (to - from)ã®Offset32ç‰ˆ
        */
       LongEffect const& getBlockEffect(Direction d,Offset32 offset32) const
       {

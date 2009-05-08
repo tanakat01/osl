@@ -13,16 +13,16 @@ namespace osl
   struct MoveLogProbSet : public LinearMoveMap<MoveLogProb>
   {
     /** 
-     * Ì¤ÅÐÏ¿¤À¤Ã¤¿¤ê¡¤¼Â¸½³ÎÎ¨¤¬¤è¤ê¹â¤«¤Ã¤¿¤éÅÐÏ¿¤¹¤ë
-     * @return ÅÐÏ¿¤·¤¿¤«¤É¤¦¤«
+     * æœªç™»éŒ²ã ã£ãŸã‚Šï¼Œå®Ÿç¾ç¢ºçŽ‡ãŒã‚ˆã‚Šé«˜ã‹ã£ãŸã‚‰ç™»éŒ²ã™ã‚‹
+     * @return ç™»éŒ²ã—ãŸã‹ã©ã†ã‹
      */
     bool assignIfBetter(const MoveLogProb& move, int margin=0)
     {
       MoveLogProb *recordedMove = find(move.getMove());
       if (recordedMove)
       {
-	// ´û¤Ë¤è¤ê¹â¤¤³ÎÎ¨¤Î¼ê¤¬Æþ¤Ã¤Æ¤¤¤¿¤éÅÐÏ¿¤·¤Ê¤¤
-	// Äã¤¤³ÎÎ¨¤Î¼ê¤Ï¾å½ñ¤­¤¹¤ë
+	// æ—¢ã«ã‚ˆã‚Šé«˜ã„ç¢ºçŽ‡ã®æ‰‹ãŒå…¥ã£ã¦ã„ãŸã‚‰ç™»éŒ²ã—ãªã„
+	// ä½Žã„ç¢ºçŽ‡ã®æ‰‹ã¯ä¸Šæ›¸ãã™ã‚‹
 	if (recordedMove->getLogProb() <= move.getLogProb() + margin)
 	  return false;
 	*recordedMove = move;

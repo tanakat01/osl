@@ -12,37 +12,37 @@ namespace osl
   namespace move_action
   {
     /**
-     * interface µ­½ÒÍÑ
+     * interface è¨˜è¿°ç”¨
      */
     class MoveAction 
     {
     public:
-      /** ¥³¥Ş¤ò¤È¤é¤Ê¤¤Move */
+      /** ã‚³ãƒã‚’ã¨ã‚‰ãªã„Move */
       void simpleMove(Position from,Position to,Ptype ptype, 
 			     bool isPromote,Player p);
 
-      /** ¥³¥Ş¤ò¼è¤ë¤«¤â¤·¤ì¤Ê¤¤ Move */
+      /** ã‚³ãƒã‚’å–ã‚‹ã‹ã‚‚ã—ã‚Œãªã„ Move */
       void unknownMove(Position from,Position to,Piece captured,
 			      Ptype ptype,bool isPromote,Player p);
-      /** ¥³¥Ş¤òÂÇ¤ÄMove */
+      /** ã‚³ãƒã‚’æ‰“ã¤Move */
       void dropMove(Position to,Ptype ptype,Player p);
     };
 
     /**
-     * MoveAction ¤ÎÀ©Ìó.
+     * MoveAction ã®åˆ¶ç´„.
      * http://www.boost.org/libs/concept_check/concept_check.htm
      */
     template <class T>
     struct Concept
     {
-      /** À©Ìó */
+      /** åˆ¶ç´„ */
       void constraints() 
       {
 	// MoveAction must have the following three methods
 
-	// »î¹Ôºø¸íÃæ
-	// ¸Æ½Ğ¤¹¤ÈinlineÅ¸³«¤Ê¤É¤Ç¥³¥ó¥Ñ¥¤¥ë»ş´Ö¤¬Áı¤¨¤ë¤Î¤Ç
-	// ¥¢¥É¥ì¥¹¤ò¤È¤ë¤À¤±¤Ë¤·¤Æ¤ß¤ë
+	// è©¦è¡ŒéŒ¯èª¤ä¸­
+	// å‘¼å‡ºã™ã¨inlineå±•é–‹ãªã©ã§ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ™‚é–“ãŒå¢—ãˆã‚‹ã®ã§
+	// ã‚¢ãƒ‰ãƒ¬ã‚¹ã‚’ã¨ã‚‹ã ã‘ã«ã—ã¦ã¿ã‚‹
 	simple  = &T::simpleMove;
 	unknown = &T::unknownMove;
 	drop    = &T::dropMove;

@@ -10,7 +10,7 @@ namespace osl
   namespace stat
   {
     /**
-     * ¥Ò¥¹¥È¥°¥é¥à
+     * ãƒ’ã‚¹ãƒˆã‚°ãƒ©ãƒ 
      */
     class Histogram
     {
@@ -41,9 +41,9 @@ namespace osl
       size_t width() const { return width_; }
       int start() const { return start_; }
 
-      /** ·ë²Ì¤ò¹ç»»¤¹¤ë length ¤ä width ¤¬°Û¤Ê¤Ã¤Æ¤¤¤¿¤é²¿¤â¤·¤Ê¤¤*/
+      /** çµæœã‚’åˆç®—ã™ã‚‹ length ã‚„ width ãŒç•°ãªã£ã¦ã„ãŸã‚‰ä½•ã‚‚ã—ãªã„*/
       void merge(const Histogram&);
-      /** \frac{*this}{numerator} ¤òÉ½¼¨ length ¤ä width ¤¬°Û¤Ê¤Ã¤Æ¤¤¤¿¤é²¿¤â¤·¤Ê¤¤*/
+      /** \frac{*this}{numerator} ã‚’è¡¨ç¤º length ã‚„ width ãŒç•°ãªã£ã¦ã„ãŸã‚‰ä½•ã‚‚ã—ãªã„*/
       void showRatio(std::ostream& os, const Histogram& numerator) const;
     };
   } // namespace stat

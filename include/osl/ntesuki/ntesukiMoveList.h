@@ -19,10 +19,10 @@ namespace osl
 {
   namespace ntesuki
   {
-    // TODO: ¼«ºî¤¹¤Ù¤­
+    // TODO: è‡ªä½œã™ã¹ã
     typedef slist<NtesukiMove> NtesukiMoveListBase;
     /** 
-     * ntesuki Ãµº÷¤Ç»È¤¦»Ø¼ê¤Î¥ê¥¹¥È
+     * ntesuki æ¢ç´¢ã§ä½¿ã†æŒ‡æ‰‹ã®ãƒªã‚¹ãƒˆ
      */
     class NtesukiMoveList : public NtesukiMoveListBase
     {
@@ -32,13 +32,13 @@ namespace osl
 		      const osl::MoveVector& mv);
 
       /**
-       * ½ÅÊ£¤ò¤·¤Ê¤¤¤è¤¦¤Ë¼ê¤òÄÉ²Ã¤¹¤ë¥á¥½¥Ã¥É.
-       * @c move ¤¬¤¢¤ë¤«¤É¤¦¤«ÁÜ¤·¡¤¤¢¤Ã¤¿¾ì¹ç¤Ë¤Ï
-       * ´û¤Ë¤¢¤ë move ¤Ø¤Î»²¾È¤òÊÖ¤¹.
-       * ¤Ê¤«¤Ã¤¿¾ì¹ç¤Ë¤Ï @c move ¤ÈÆ±¤¸ osl::Move ¤ò»ı¤Ä¤è¤¦¤Ê
-       * NtesukiMove ¤òÄÉ²Ã¤¹¤ë.
-       * ¾¡ÇÔ¤Ë´Ø·¸¤¹¤ë flags ¤ä record Åù¤Î¾ğÊó¤ÏÊİ»ı¤·¤Ê¤¤¤Î¤ÇÃí°Õ.
-       * ÄÌ¾ï¤ÎÄÉ²Ã¤Î¾ì¹ç¤Ë¤Ï push_front ¤òÍÑ¤¤¤ë¤³¤È.
+       * é‡è¤‡ã‚’ã—ãªã„ã‚ˆã†ã«æ‰‹ã‚’è¿½åŠ ã™ã‚‹ãƒ¡ã‚½ãƒƒãƒ‰.
+       * @c move ãŒã‚ã‚‹ã‹ã©ã†ã‹æœã—ï¼Œã‚ã£ãŸå ´åˆã«ã¯
+       * æ—¢ã«ã‚ã‚‹ move ã¸ã®å‚ç…§ã‚’è¿”ã™.
+       * ãªã‹ã£ãŸå ´åˆã«ã¯ @c move ã¨åŒã˜ osl::Move ã‚’æŒã¤ã‚ˆã†ãª
+       * NtesukiMove ã‚’è¿½åŠ ã™ã‚‹.
+       * å‹æ•—ã«é–¢ä¿‚ã™ã‚‹ flags ã‚„ record ç­‰ã®æƒ…å ±ã¯ä¿æŒã—ãªã„ã®ã§æ³¨æ„.
+       * é€šå¸¸ã®è¿½åŠ ã®å ´åˆã«ã¯ push_front ã‚’ç”¨ã„ã‚‹ã“ã¨.
        */
       NtesukiMove* add(const NtesukiMove& move);
       const NtesukiMove& find(const NtesukiMove& move) const;

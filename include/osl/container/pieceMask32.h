@@ -87,8 +87,8 @@ namespace osl
       return true;
     }
     /**
-     * bit ¤Î¿ô¤ò2¤Ş¤Ç¿ô¤¨¤ë
-     * @return 0,1,2 (2¤Î¾ì¹ç¤Ï2°Ê¾å)
+     * bit ã®æ•°ã‚’2ã¾ã§æ•°ãˆã‚‹
+     * @return 0,1,2 (2ã®å ´åˆã¯2ä»¥ä¸Š)
      */
     int countBit2() const 
     {

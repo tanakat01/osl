@@ -14,7 +14,7 @@ namespace osl
   namespace search
   {
     /**
-     * Áê¼ê¤Î»Ø¼ê¤Ë´ğ¤Å¤¯killer move
+     * ç›¸æ‰‹ã®æŒ‡æ‰‹ã«åŸºã¥ãkiller move
      */
     class BigramKillerMove
     {
@@ -29,7 +29,7 @@ namespace osl
 	if (value.isPass())
 	  return;
 	if (key.to() == value.to())
-	  return;		// takeback ¤ÏÆÉ¤ß¤½¤¦
+	  return;		// takeback ã¯èª­ã¿ãã†
 	assert(value.isValid());
 	assert(key.player() != value.player());
 	killer_moves[key.to().index()][ptypeOIndex(key.ptypeO())].setMove(value);

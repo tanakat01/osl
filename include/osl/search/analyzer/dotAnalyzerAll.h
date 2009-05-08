@@ -14,8 +14,8 @@ namespace osl
     namespace analyzer
     {
       /**
-       * Ãµº÷¸å¤Î¥Æ¡¼¥Ö¥ë¤ÎÊ¬ÀÏ.
-       * limit °ÊÆâ¤ÎÁ´¤Æ¤Î¼ê¤ò½ĞÎÏ
+       * æ¢ç´¢å¾Œã®ãƒ†ãƒ¼ãƒ–ãƒ«ã®åˆ†æ.
+       * limit ä»¥å†…ã®å…¨ã¦ã®æ‰‹ã‚’å‡ºåŠ›
        */
       class DotAnalyzerAll : public DotAnalyzer
       {
@@ -27,13 +27,13 @@ namespace osl
 	void analyzeQuiescence(const HashKey& root);
       private:
 	/**
-	 * ÄÌ¾ïÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
+	 * é€šå¸¸æ¢ç´¢ã®ãƒãƒ¼ãƒ‰ã‚’è¨ªå•
 	 */
 	void visit(const HashKey&, int limit,
 		   const SimpleHashRecord *from, 
 		   const MoveLogProb& move);
 	/**
-	 * ÀÅ»ßÃµº÷¤Î¥Î¡¼¥É¤òË¬Ìä
+	 * é™æ­¢æ¢ç´¢ã®ãƒãƒ¼ãƒ‰ã‚’è¨ªå•
 	 */
 	void visitQuiescence(const HashKey&, int moveId,
 			     const SimpleHashRecord *from, 

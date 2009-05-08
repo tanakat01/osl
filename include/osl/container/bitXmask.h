@@ -12,7 +12,7 @@ namespace osl
   namespace container
   {
     /**
-     * XºÂÉ¸¤Îbitset
+     * Xåº§æ¨™ã®bitset
      */
   class BitXmask
   {

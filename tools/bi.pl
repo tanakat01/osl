@@ -1,5 +1,5 @@
 #!/usr/bin/perl -w
-# ���ʬ�ۤγ�Ψ�׻�
+# 二項分布の確率計算
 use strict;
 use Getopt::Std;
 my %options=();

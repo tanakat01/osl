@@ -13,7 +13,7 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
     const int num = direct.takeOneBit();
     const Position p = state.getPieceOf(num).position();
     const Direction d=Board_Table.getLongDirection<BLACK>(Offset32(target,p));
-    if(!isLong(d)) continue; // unpromoted Knight¤ò½ü¤¤¤Æ¤ª¤¯¤Î¤È¤É¤Á¤é¤¬ÆÀ¤«?
+    if(!isLong(d)) continue; // unpromoted Knightã‚’é™¤ã„ã¦ãŠãã®ã¨ã©ã¡ã‚‰ãŒå¾—ã‹?
     const int num1=state.longEffectNumTable()[num][longToShort(d)];
     if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
   }
@@ -58,7 +58,7 @@ AdditionalEffect::find(const NumEffectState& state, Position target,
     const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
     if (step.zero())
       continue;
-    // Íø¤­¤¬8Êı¸ş¤Î¾ì¹ç
+    // åˆ©ããŒ8æ–¹å‘ã®å ´åˆ
     Piece candidate=state.nextPiece(from, step);
     if (! candidate.isPiece())
       continue;

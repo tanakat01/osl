@@ -41,16 +41,16 @@ namespace osl
   struct ApplyDoUndoDropMove;
 
     /**
-     * ¥Ş¥¹¤´¤È¤ÎÍø¤­(MoveSignature)¤âÊİ»ı¤¹¤ëState.
-     * State¤Î¹¹¿·¤Îºİ¤Ë¾¯¤·¥³¥¹¥È¤ÏÁı¤¨¤ë¤¬¡¤¹âÂ®²½¤¬´üÂÔ¤Ç¤­¤ë
-     * ÆÃ¤Ë1¥Ş¥¹1byte¤ÇÉ½¸½¤Ç¤­¤ë¤¿¤áÊ£¿ô¤Î¥Ş¥¹¤ò°ìÅÙ¤ËÁàºî¤¹¤ë¤³¤È¤¬²ÄÇ½
-     * ¸½ºß¤Ï»È¤ï¤ì¤Æ¤¤¤Ê¤¤
+     * ãƒã‚¹ã”ã¨ã®åˆ©ã(MoveSignature)ã‚‚ä¿æŒã™ã‚‹State.
+     * Stateã®æ›´æ–°ã®éš›ã«å°‘ã—ã‚³ã‚¹ãƒˆã¯å¢—ãˆã‚‹ãŒï¼Œé«˜é€ŸåŒ–ãŒæœŸå¾…ã§ãã‚‹
+     * ç‰¹ã«1ãƒã‚¹1byteã§è¡¨ç¾ã§ãã‚‹ãŸã‚è¤‡æ•°ã®ãƒã‚¹ã‚’ä¸€åº¦ã«æ“ä½œã™ã‚‹ã“ã¨ãŒå¯èƒ½
+     * ç¾åœ¨ã¯ä½¿ã‚ã‚Œã¦ã„ãªã„
      */
   template<class State>
   class SignatureEffect: public State{
   public:
     SignatureTable signatureTable;
-    /** ·Ñ¾µ¤·¤¿¥¯¥é¥¹¤«¤é effect ¤ò¼ÂÁõ¤·¤¿ÀèÁÄ¤ò¼è¤ê½Ğ¤¹¤¿¤á¤Ë»ÈÍÑ¤¹¤ë */
+    /** ç¶™æ‰¿ã—ãŸã‚¯ãƒ©ã‚¹ã‹ã‚‰ effect ã‚’å®Ÿè£…ã—ãŸå…ˆç¥–ã‚’å–ã‚Šå‡ºã™ãŸã‚ã«ä½¿ç”¨ã™ã‚‹ */
     typedef SignatureEffect<State> effect_state_t;
   public:
     template<typename OrigState>
@@ -70,7 +70,7 @@ namespace osl
     template <typename F>
     static void doUndoSimpleMove(state_t& s, 
 				 Position from, Position to, int promoteMask,F& func){
-      /* signature¤Îset */
+      /* signatureã®set */
       Piece oldPiece=s.getPieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignature=s.getSignature(from);
@@ -79,7 +79,7 @@ namespace osl
 
       ApplyDoUndoSimpleMove<P,BaseState>::doUndoSimpleMove(s,from,to,promoteMask,func);
 
-      /* signature¤Î½ñ¤­Ìá¤· */
+      /* signatureã®æ›¸ãæˆ»ã— */
       s.setSignature(from,oldSignature);
       s.setSignature(to,signature_EMPTY);
     }
@@ -92,12 +92,12 @@ namespace osl
     template <typename F>
     static void doUndoDropMove(state_t& s, 
 			       Position to, Ptype ptype,F& func){
-      /* signature¤Îset */
+      /* signatureã®set */
       PtypeO ptypeO=newPtypeO(P,ptype);
       s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
 
       ApplyDoUndoDropMove<P,BaseState>::doUndoDropMove(s,to,ptype,func);
-      /* signature¤Îundo */
+      /* signatureã®undo */
       s.setSignature(to,signature_EMPTY);
 
     }
@@ -110,16 +110,16 @@ namespace osl
     template <typename F>
     static void doUndoCaptureMove(state_t& s,
 				  Position from,Position to, Piece p1, int promoteMask,F& func){
-      /* signature¤Îset */
+      /* signatureã®set */
       Piece oldPiece=s.getPieceAt(from);
       PtypeO ptypeO=oldPiece.promoteWithMask(promoteMask).ptypeO();
       MoveSignature oldSignatureFrom=s.getSignature(from);
       s.setSignature(from,signature_EMPTY);
       MoveSignature oldSignatureTo=s.getSignature(to);
       s.setSignature(to,Move_Signature_Table.getSignature(ptypeO));
-      /* base class¤Î¸Æ¤Ó½Ğ¤· */
+      /* base classã®å‘¼ã³å‡ºã— */
       ApplyDoUndoCaptureMove<P,BaseState>::doUndoCaptureMove(s,from,to,p1,promoteMask,func);
-      /* signature¤Î½ñ¤­Ìá¤· */
+      /* signatureã®æ›¸ãæˆ»ã— */
       s.setSignature(from,oldSignatureFrom);
       s.setSignature(to,oldSignatureTo);
     }

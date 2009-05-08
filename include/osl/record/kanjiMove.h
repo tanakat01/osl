@@ -21,7 +21,7 @@ namespace osl
   namespace record
   {
     /**
-     * Parse kanji records such as "£·Ï»Êâ", the style of which is 
+     * Parse kanji records such as "ï¼—å…­æ­©", the style of which is 
      * generally used to write Shogi records in Japanese.
      */
     class KanjiMove

@@ -8,7 +8,7 @@
 #include <cstdlib>
 #include <unistd.h>
 
-// Æó¤Ä¤Î¥Æ¡¼¥Ö¥ë¤Îº¹¤òÉ½¼¨
+// äºŒã¤ã®ãƒ†ãƒ¼ãƒ–ãƒ«ã®å·®ã‚’è¡¨ç¤º
 
 using namespace osl;
 using namespace osl::eval;

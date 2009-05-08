@@ -11,7 +11,7 @@ class ProgressEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(ProgressEvalTest);
   CPPUNIT_TEST(testLoad);
-  // �ʹߤ� testLoad �θ�˥ƥ��Ȥ��뤳��
+  // 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testBeginning);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testConsistentExpect);

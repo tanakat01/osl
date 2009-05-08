@@ -107,8 +107,8 @@ DominanceTable::confirmNoVisitedRecords() const
   }
   if (visited != countVisited())
   {
-    // rev. 1705 °Ê¹ß¡¤²¦¼ê¤ÎÏ¢Â³¤Î´ıÉè¤òÅÏ¤·¤¿¾ì¹ç¤Ï
-    // µÍ¾­´ı¤Î³°¤«¤éisVisited¤ò½ñ¤­¹ş¤ó¤À¶ÉÌÌ¤¬»Ä¤Ã¤Æ¤¤¤ë¡¥
+    // rev. 1705 ä»¥é™ï¼Œç‹æ‰‹ã®é€£ç¶šã®æ£‹è­œã‚’æ¸¡ã—ãŸå ´åˆã¯
+    // è©°å°†æ£‹ã®å¤–ã‹ã‚‰isVisitedã‚’æ›¸ãè¾¼ã‚“ã å±€é¢ãŒæ®‹ã£ã¦ã„ã‚‹ï¼
     std::cerr << "DominanceTable::confirmNoVisitedRecords " 
 	      << visited << " visited nodes found\n";
   }

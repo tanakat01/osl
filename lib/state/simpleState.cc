@@ -71,7 +71,7 @@ void osl::SimpleState::init(Handicap h) {
     std::cerr << "unsupported handicap\n";
     throw std::runtime_error("unsupported handicap");
   }
-  // Êâ
+  // æ­©
   for (int x=9;x>0;x--) {
     setPiece(BLACK,Position(x,7),PAWN);
     setPiece(WHITE,Position(x,3),PAWN);
@@ -143,7 +143,7 @@ void osl::SimpleState::setPieceAll(Player player) {
       used_mask.set(num);
       stand_mask[player].set(num);
       Player pplayer = player;
-      /* ÊÒ¶Ì¤·¤«¤Ê¤¤ÌäÂê¤Î¤¿¤á */
+      /* ç‰‡ç‰ã—ã‹ãªã„å•é¡Œã®ãŸã‚ */
       if (num==PtypeTraits<KING>::indexMin+playerToIndex(alt(player)))
       {
 	pplayer=alt(player);
@@ -157,7 +157,7 @@ void osl::SimpleState::setPieceAll(Player player) {
 // check
 bool osl::SimpleState::isConsistent(bool show_error) const
 {
-  // board¾å¤ÎÍ×ÁÇ¤Îconsistency
+  // boardä¸Šã®è¦ç´ ã®consistency
   for (int y=1;y<=9;y++)
   {
     for (int x=9;x>=1;x--)
@@ -187,7 +187,7 @@ bool osl::SimpleState::isConsistent(bool show_error) const
       }
     }
   }
-  // pieces¤Îconsistency
+  // piecesã®consistency
   for (int num0=0; num0<Piece::SIZE; num0++)
   {
     if (isOnBoard(num0))
@@ -311,19 +311,19 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
     
-  if (from.isPieceStand()) // ÂÇ¤Ä¼ê
+  if (from.isPieceStand()) // æ‰“ã¤æ‰‹
   {      
-    // ¥¿¡¼¥²¥Ã¥È¤¬¶õÇò¤«
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒç©ºç™½ã‹
     if (! toPiece.isEmpty()) {
       if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
       return false;
     }
-    // ¤½¤â¤½¤â¤½¤Î¶ğ¤ò»ı¤Ã¤Æ¤¤¤ë¤«?
+    // ãã‚‚ãã‚‚ãã®é§’ã‚’æŒã£ã¦ã„ã‚‹ã‹?
     if (! hasPieceOnStand(turn,ptype)) {
       if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
       return false;
     }
-    // ÆóÊâ¤Î¥Á¥§¥Ã¥¯
+    // äºŒæ­©ã®ãƒã‚§ãƒƒã‚¯
     if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
       if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
       return false;
@@ -332,7 +332,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
   else
   {
     const Piece from_piece = getPieceAt(from);
-    // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+    // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
     if (from_piece.isEmpty() 
 	|| (from_piece.owner() != turn))
     {
@@ -340,10 +340,10 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 	std::cerr << " No such piece0 : " << move << std::endl;
       return false;
     }
-    // promote¤·¤Æ¤¤¤ë»ş¤Ëpromote²ÄÇ½¤«
+    // promoteã—ã¦ã„ã‚‹æ™‚ã«promoteå¯èƒ½ã‹
     if (move.isPromote())
     {
-      // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+      // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
       if (from_piece.ptype() != unpromote(move.ptype()))
       {
 	if (show_error) 
@@ -359,7 +359,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
     }
     else
     {
-      // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+      // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
       if (from_piece.ptype() != move.ptype())
       {
 	if (show_error) 
@@ -367,12 +367,12 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 	return false;
       }
     }
-    // to¤Ë¤¢¤ë¤Î¤¬¡¤Áê¼ê¤Î¶ğ¤«¶õÇò¤«?
+    // toã«ã‚ã‚‹ã®ãŒï¼Œç›¸æ‰‹ã®é§’ã‹ç©ºç™½ã‹?
     if (!toPiece.isEmpty() && toPiece.owner()==turn) {
       if (show_error) std::cerr << " No move on  : " << move << std::endl;
       return false;
     }
-    // ¤½¤Î offset¤ÎÆ°¤­¤¬ptype¤Ë´Ø¤·¤Ævalid¤«?
+    // ãã® offsetã®å‹•ããŒptypeã«é–¢ã—ã¦validã‹?
     EffectContent effect=Ptype_Table.getEffect(from_piece.ptypeO(),from,to);
     if (!effect.hasUnblockableEffect())
     {
@@ -383,7 +383,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 	}
 	return false;
       }
-      // Î¥¤ì¤¿Æ°¤­¤Î»ş¤Ë´Ö¤¬Á´Éô¶õ¤¤¤Æ¤¤¤ë¤«?
+      // é›¢ã‚ŒãŸå‹•ãã®æ™‚ã«é–“ãŒå…¨éƒ¨ç©ºã„ã¦ã„ã‚‹ã‹?
       for (Position p=from+o;p!=to;p+=o) {
 	if (! getPieceAt(p).isEmpty()) {
 	  if (show_error) 
@@ -392,7 +392,7 @@ bool osl::SimpleState::isAlmostValidMove(Move move) const
 	}
       }
     }
-    // capturePtype¤¬°ìÃ×¤·¤Æ¤¤¤ë¤«?
+    // capturePtypeãŒä¸€è‡´ã—ã¦ã„ã‚‹ã‹?
     if (toPiece.ptype()!=move.capturePtype()) {
       if (show_error) std::cerr << " Not such capture : " << move 
 				<< std::endl << *this;
@@ -412,9 +412,9 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
     
-  if (from.isPieceStand()) // ÂÇ¤Ä¼ê
+  if (from.isPieceStand()) // æ‰“ã¤æ‰‹
   { 
-    // Æ°¤±¤Ê¤¤¾ì½ê¤Ç¤Ï¤Ê¤¤¤«?
+    // å‹•ã‘ãªã„å ´æ‰€ã§ã¯ãªã„ã‹?
     if (! Ptype_Table.canDropTo(turn,ptype,to))
     {
       if (show_error) std::cerr << " can't drop to : " << move << std::endl;
@@ -426,7 +426,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
     const PtypeO old_ptypeo = move.oldPtypeO();
     const EffectContent effect
       = Ptype_Table.getEffect(old_ptypeo, Offset32(to,from));
-    // ¤½¤Î offset¤ÎÆ°¤­¤¬ptype¤Ë´Ø¤·¤Ævalid¤«?
+    // ãã® offsetã®å‹•ããŒptypeã«é–¢ã—ã¦validã‹?
     if (!effect.hasUnblockableEffect())
     {
       const Offset o = effect.offset();
@@ -437,7 +437,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
 	return false;
       }
     }
-    // promote¤·¤Æ¤¤¤ë»ş¤Ëpromote²ÄÇ½¤«
+    // promoteã—ã¦ã„ã‚‹æ™‚ã«promoteå¯èƒ½ã‹
     if (move.isPromote())
     {
       if (! (canPromote(unpromote(move.ptype()))
@@ -449,7 +449,7 @@ bool osl::SimpleState::isValidMoveByRule(Move move,bool show_error) const
 	return false;
       }
     }
-    // promote¤·¤Æ¤¤¤Ê¤¤»ş¤Ë¶¯À©promote¤Ç¤Ê¤¤¤«?
+    // promoteã—ã¦ã„ãªã„æ™‚ã«å¼·åˆ¶promoteã§ãªã„ã‹?
     if ((! isPromoted(ptype)
 	 && ! Ptype_Table.canDropTo(turn,getPtype(old_ptypeo),to)) 
 	&& !move.isPromote()) 
@@ -540,7 +540,7 @@ void osl::SimpleState::doCaptureMove(Position from, Position to, Piece target,in
 }
 
 /**
- * from ¤ÇÉ½¸½¤µ¤ì¤¿Piece¤ònew_owner¤Î»ı¶ğ¤Ë¤·¤¿¶ÉÌÌ¤òºî¤ë.
+ * from ã§è¡¨ç¾ã•ã‚ŒãŸPieceã‚’new_ownerã®æŒé§’ã«ã—ãŸå±€é¢ã‚’ä½œã‚‹.
  */
 const osl::SimpleState 
 osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
@@ -559,7 +559,7 @@ osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
 }
 
 /**
- * from ¤«¤éto ¤Ë ptype¤Î»ı¶ğ¤ò°ìËçÅÏ¤·¤¿¶ÉÌÌ¤òºî¤ë.
+ * from ã‹ã‚‰to ã« ptypeã®æŒé§’ã‚’ä¸€æšæ¸¡ã—ãŸå±€é¢ã‚’ä½œã‚‹.
  */
 const osl::SimpleState 
 osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
@@ -660,7 +660,7 @@ std::ostream& osl::state::operator<<(std::ostream& os,const SimpleState& state)
     }
     os << std::endl;
   }
-  // »ı¤Á¶ğ¤ÎÉ½¼¨
+  // æŒã¡é§’ã®è¡¨ç¤º
   const PieceStand black_stand(BLACK, state);
   const PieceStand white_stand(WHITE, state);
   showStand(os, BLACK, black_stand);

@@ -7,25 +7,25 @@
  * @mainpage
  * Open Shogi Library
  * 
- * ½é¤á¤Æ¤ÎÊı¤Ï¡¤°Ê²¼¤Î¤¢¤¿¤ê¤«¤é¤É¤¦¤¾:
- * - random_play.cc ¥é¥ó¥À¥à¥×¥ì¥¤¥ä
- * - <a href="namespaces.html">¥Í¡¼¥à¥¹¥Ú¡¼¥¹°ìÍ÷</a>
+ * åˆã‚ã¦ã®æ–¹ã¯ï¼Œä»¥ä¸‹ã®ã‚ãŸã‚Šã‹ã‚‰ã©ã†ã:
+ * - random_play.cc ãƒ©ãƒ³ãƒ€ãƒ ãƒ—ãƒ¬ã‚¤ãƒ¤
+ * - <a href="namespaces.html">ãƒãƒ¼ãƒ ã‚¹ãƒšãƒ¼ã‚¹ä¸€è¦§</a>
  *
- * ¾­´ıÍÑ¸ì¤«¤é¤Îº÷°ú:
- * - ¶ğ osl::Piece
- * - ¶ğ¤Î¼ïÎà osl::Ptype
- * - »Ø¼ê osl::Move
- * - Àè¼ê/¸å¼ê osl::Player
- * - Êı¸ş osl::Direction
- * - ¶ÉÌÌ osl::state::SimpleState
+ * å°†æ£‹ç”¨èªã‹ã‚‰ã®ç´¢å¼•:
+ * - é§’ osl::Piece
+ * - é§’ã®ç¨®é¡ osl::Ptype
+ * - æŒ‡æ‰‹ osl::Move
+ * - å…ˆæ‰‹/å¾Œæ‰‹ osl::Player
+ * - æ–¹å‘ osl::Direction
+ * - å±€é¢ osl::state::SimpleState
  * 
- * ¸ø¼°¥Ú¡¼¥¸¤ËÌá¤ë http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/
+ * å…¬å¼ãƒšãƒ¼ã‚¸ã«æˆ»ã‚‹ http://gps.tanaka.ecc.u-tokyo.ac.jp/osl/
  */
 
 /**
- * osl °ìÈÌ
+ * osl ä¸€èˆ¬
  * 
- * ¾­´ıÈ×¤ä´ğËÜÅª¤Ê¥Ç¡¼¥¿·¿¤Ê¤É¡¥
+ * å°†æ£‹ç›¤ã‚„åŸºæœ¬çš„ãªãƒ‡ãƒ¼ã‚¿å‹ãªã©ï¼
  */
 namespace osl
 {

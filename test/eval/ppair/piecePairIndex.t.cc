@@ -138,7 +138,7 @@ void PiecePairIndexTest::testUniqIndex()
   }
 }
 
-/** ËÜÅö¤Ïmember ÊÑ¿ô¤Ë¤¹¤ë¤Ù¤­¤À¤¬¼êÈ´¤­*/
+/** æœ¬å½“ã¯member å¤‰æ•°ã«ã™ã‚‹ã¹ãã ãŒæ‰‹æŠœã*/
 static set_t dejavu;
 void testPieces(Piece p1, Piece p2)
 {
@@ -242,7 +242,7 @@ void PiecePairIndexTest::testIndex()
     } // x
   } // y
 
-  // »ı¶ğÆ±»Î¤ÏºÇ¸å¤Ë
+  // æŒé§’åŒå£«ã¯æœ€å¾Œã«
   for (int ptype2=KING; ptype2<=PTYPE_MAX; ++ptype2)
   {
     const Piece p2 = Piece(BLACK, static_cast<Ptype>(ptype2), 0/*?*/, Position::STAND());

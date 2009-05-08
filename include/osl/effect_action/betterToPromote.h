@@ -6,7 +6,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * À®¤ì¤ë¾ì¹ç¤ÏÀ®¤ë¼ê¤Î¤ßÀ¸À®
+     * æˆã‚Œã‚‹å ´åˆã¯æˆã‚‹æ‰‹ã®ã¿ç”Ÿæˆ
      */
     template<class Action>
     class BetterToPromote

@@ -14,7 +14,7 @@ namespace osl
   {
     class SearchPlayer;
     /**
-     * ���μ��ͽ¬1�ĤˤĤ�1thread
+     * 相手の手の予測1つにつき1thread
      */
     class ThreadForEachMove : public SpeculativeModel
     {

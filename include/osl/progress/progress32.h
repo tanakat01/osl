@@ -9,7 +9,7 @@ namespace osl
   namespace progress
   {
     /**
-     * 0-31 ¤Î¿Ê¹ÔÅÙ¤òÉ½¸½
+     * 0-31 ã®é€²è¡Œåº¦ã‚’è¡¨ç¾
      */
     class Progress32
     {

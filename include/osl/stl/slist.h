@@ -11,7 +11,7 @@ namespace osl
   namespace stl
   {
     /**
-     * pool_allocator §Úª»§¶ slist §Œ•È•√•—
+     * pool_allocator „Çí‰Ωø„ÅÜ slist „ÅÆ„É©„ÉÉ„Éë
      */
     template <class T>
     struct slist : __gnu_cxx::slist<T,pool_allocator<T> >

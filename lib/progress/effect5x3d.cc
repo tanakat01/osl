@@ -13,7 +13,7 @@ Effect5x3d::makeProgress(Player defense, const NumEffectState& state,
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
-  // Íø¤­
+  // åˆ©ã
   int sum_effect = 0;
 
    for (int dx=0; dx<5; ++dx)

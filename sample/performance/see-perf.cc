@@ -18,7 +18,7 @@ using namespace osl;
 
 /**
  * @file 
- * see�ղä�®�٤�¬��
+ * see付加の速度を測る
  */
 
 void usage(const char *prog)

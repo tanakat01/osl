@@ -25,7 +25,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   CArray<Mutex,DIVSIZE> mutex;
 #endif
 
-  /** icc ¤Îhash_map ¤¬capacity ¤ò»ý¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿µ¤¤¬¤¹¤ë¤Î¤Ç¼«Ê¬¤Ç»ý¤Ä */
+  /** icc ã®hash_map ãŒcapacity ã‚’æŒã£ã¦ã„ãªã‹ã£ãŸæ°—ãŒã™ã‚‹ã®ã§è‡ªåˆ†ã§æŒã¤ */
   const unsigned int capacity;
   int num_cache_hit, num_record_after_full;
 
@@ -103,14 +103,14 @@ public:
 #endif
       return record;
     }
-    // ¥µ¥¤¥º¤òÁý¤ä¤µ¤Ê¤¤¤è¤¦¤ËÃµ¤¹
+    // ã‚µã‚¤ã‚ºã‚’å¢—ã‚„ã•ãªã„ã‚ˆã†ã«æŽ¢ã™
     Record *result = findInLock(key,i);
     if ((result == 0) && capacity)
     {
 #ifdef OSL_SMP
       if (capacity > 10000)
 	std::cerr << "table full " << size() << " " << capacity << "\n";
-      // SMP´Ä¶­¤Ç¤ÏÁ´¤Æ¤Îthread¤ËÅê¤²¤ëÉ¬Í×¤¬¤¢¤ë
+      // SMPç’°å¢ƒã§ã¯å…¨ã¦ã®threadã«æŠ•ã’ã‚‹å¿…è¦ãŒã‚ã‚‹
       ++num_record_after_full;
       throw TableFull();
 #else

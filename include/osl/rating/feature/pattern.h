@@ -128,11 +128,11 @@ namespace osl
     public:
       PatternLong(Direction d, Ptype s, LongTarget t);
       /**
-       * directionÊý¸þ¤Ë¶õÇò¤ò¿Ê¤ß¡¢¶ð¤òÃµ¤¹
-       * - ¶ð¤òÈ¯¸« -> ¤½¤Î¶ð
-       * - È×¤Î³°
-       * -- ¤½¤Î¼êÁ°¤¬¶õÇò -> ¤½¤Î¶õÇò
-       * -- ¤½¤Î¼êÁ°¤¬¥¹¥¿¡¼¥ÈÃÏÅÀ -> PTYPE_EDGE
+       * directionæ–¹å‘ã«ç©ºç™½ã‚’é€²ã¿ã€é§’ã‚’æŽ¢ã™
+       * - é§’ã‚’ç™ºè¦‹ -> ãã®é§’
+       * - ç›¤ã®å¤–
+       * -- ãã®æ‰‹å‰ãŒç©ºç™½ -> ãã®ç©ºç™½
+       * -- ãã®æ‰‹å‰ãŒã‚¹ã‚¿ãƒ¼ãƒˆåœ°ç‚¹ -> PTYPE_EDGE
        */
       static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Player player, Direction direction);
       static const PiecePosition nextPieceOrEnd(const SimpleState& state, Position start, Offset);

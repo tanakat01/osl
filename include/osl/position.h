@@ -9,11 +9,11 @@
 namespace osl 
 {
   /**
-   * ºÂÉ¸.
-   *        È×ÌÌ¤Î¥¤¥ó¥Ç¥Ã¥¯¥¹
-   * X, Y¤â1-9¤ÎÈÏ°Ï¤ÇÉ½¤¹ 
-   * X¤Ï±¦¤«¤é¿ô¤¨¤ë¡¥Y¤Ï¾å¤«¤é¿ô¤¨¤ë
-   * ¤Ê¤ª¶ğÂæ¤Ï0
+   * åº§æ¨™.
+   *        ç›¤é¢ã®ã‚¤ãƒ³ãƒ‡ãƒƒã‚¯ã‚¹
+   * X, Yã‚‚1-9ã®ç¯„å›²ã§è¡¨ã™ 
+   * Xã¯å³ã‹ã‚‰æ•°ãˆã‚‹ï¼Yã¯ä¸Šã‹ã‚‰æ•°ãˆã‚‹
+   * ãªãŠé§’å°ã¯0
    * <pre>
    * (A0)  ......................... (00)
    * (A1)  ......................... (01)
@@ -60,11 +60,11 @@ namespace osl
     }
     static const Position nth(unsigned int i) { return Position(i+MIN); }
     /**
-     * ¾­´ı¤È¤·¤Æ¤ÎXºÂÉ¸¤òÊÖ¤¹. Position¤ÎÆâÉôÉ½¸½¤Ë°ÍÂ¸¤·¤Ê¤¤¡¥
+     * å°†æ£‹ã¨ã—ã¦ã®Xåº§æ¨™ã‚’è¿”ã™. Positionã®å†…éƒ¨è¡¨ç¾ã«ä¾å­˜ã—ãªã„ï¼
      */
     int x() const { return position >> 4; }
     /**
-     * ¾­´ı¤È¤·¤Æ¤ÎYºÂÉ¸¤òÊÖ¤¹. Position¤ÎÆâÉôÉ½¸½¤Ë°ÍÂ¸¤·¤Ê¤¤¡¥
+     * å°†æ£‹ã¨ã—ã¦ã®Yåº§æ¨™ã‚’è¿”ã™. Positionã®å†…éƒ¨è¡¨ç¾ã«ä¾å­˜ã—ãªã„ï¼
      */
     int y() const { return (position&0xf)-1; }
     unsigned int index() const { return position - MIN; }
@@ -74,17 +74,17 @@ namespace osl
     bool isPieceStand() const { return position == PIECE_STAND; }
     bool isOnBoardSlow() const;
     /**
-     * È×ÌÌ¾å¤òÉ½¤¹¤«¤É¤¦¤«¤ÎÈ½Äê¡¥
+     * ç›¤é¢ä¸Šã‚’è¡¨ã™ã‹ã©ã†ã‹ã®åˆ¤å®šï¼
      * 1<=x() && x()<=9 && 1<=y() && y()<=9
-     * Position¤ÎÆâÉôÉ½¸½¤Ë°ÍÂ¸¤¹¤ë¡¥
+     * Positionã®å†…éƒ¨è¡¨ç¾ã«ä¾å­˜ã™ã‚‹ï¼
      */
     bool isOnBoard() const { 
       return (0xffffff88&(position-0x12)&
 	      ((unsigned int)((position&0x77)^0x12)+0xffffff77))==0;
     }
     /**
-     * onBoard¤«¤é8¶áËµ¤Î¥ª¥Õ¥»¥Ã¥È¤òÂ­¤·¤¿ÅÀ¤¬edge¤«¤É¤¦¤«¤ÎÈ½Äê
-     * ¤½¤³¤½¤³Â®¤¯¤Ê¤Ã¤¿¡¥
+     * onBoardã‹ã‚‰8è¿‘å‚ã®ã‚ªãƒ•ã‚»ãƒƒãƒˆã‚’è¶³ã—ãŸç‚¹ãŒedgeã‹ã©ã†ã‹ã®åˆ¤å®š
+     * ãã“ãã“é€Ÿããªã£ãŸï¼
      */
     bool isEdge() const { 
       assert(!isPieceStand() && 0<=x() && x()<=10 && 0<=y() && y()<=10);
@@ -107,8 +107,8 @@ namespace osl
       return ret;
     }
     /** 
-     * ¸å¼ê¤Î¾ì¹ç¤ÏÈ×ÌÌ¤ò°ú¤Ã¤¯¤êÊÖ¤¹.
-     * PIECE_STAND¤Î¾ì¹ç¤Ï°·¤¨¤Ê¤¤¡¥
+     * å¾Œæ‰‹ã®å ´åˆã¯ç›¤é¢ã‚’å¼•ã£ãã‚Šè¿”ã™.
+     * PIECE_STANDã®å ´åˆã¯æ‰±ãˆãªã„ï¼
      */
     template<Player P>
     const Position positionForBlack() const{
@@ -147,7 +147,7 @@ namespace osl
     static const Position onBoardMin(){ return Position(1,1); }
   
     /**
-     * pos¤¬ONBOARD_MIN¤ÈONBOARD_MAX¤Î´Ö¤Ë¤¢¤ë
+     * posãŒONBOARD_MINã¨ONBOARD_MAXã®é–“ã«ã‚ã‚‹
      */
     bool isOnBoardRegion() const {
       return static_cast<unsigned int>(index()-onBoardMin().index()) 

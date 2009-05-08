@@ -11,7 +11,7 @@ namespace osl
   namespace move_order
   {
     /**
-     * �¤��𤫤�Ȥ�
+     * 安い駒から使う
      */
     struct CheapPtype
     {

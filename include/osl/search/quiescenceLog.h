@@ -12,8 +12,8 @@ namespace osl
   {
     class QuiescenceRecord;
     /**
-     * ���礤õ���ε�Ͽ��Ȥ�.
-     * init ���ʤ��¤국Ͽ�ϻĤ�ʤ�
+     * 取り合い探索の記録をとる.
+     * init しない限り記録は残らない
      */
     struct QuiescenceLog
     {

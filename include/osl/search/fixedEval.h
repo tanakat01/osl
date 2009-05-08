@@ -25,68 +25,68 @@ namespace osl
       int drawValue() const { return draw_value; }
 
       /**
-       * Áê¼ê¤Î²¦¼êÀéÆü¼ê¡¤ÂÇÊâµÍ.
-       * ¹ÍÎ¸ÂĞ¾İ³°¤Î¼ê¤ÏµÍ¤è¤êÉ¾²Á¤ò²¼¤²¤ë¡¥
+       * ç›¸æ‰‹ã®ç‹æ‰‹åƒæ—¥æ‰‹ï¼Œæ‰“æ­©è©°.
+       * è€ƒæ…®å¯¾è±¡å¤–ã®æ‰‹ã¯è©°ã‚ˆã‚Šè©•ä¾¡ã‚’ä¸‹ã’ã‚‹ï¼
        */
       static int winByFoul(Player P) 
       {
 	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE);
       }
       /**
-       * ¶ğÆÀ¤¹¤ë¥ë¡¼¥×.
-       * ¹ÍÎ¸ÂĞ¾İ³°¤Î¼ê¤ÏµÍ¤è¤êÉ¾²Á¤ò²¼¤²¤ë¡¥
+       * é§’å¾—ã™ã‚‹ãƒ«ãƒ¼ãƒ—.
+       * è€ƒæ…®å¯¾è±¡å¤–ã®æ‰‹ã¯è©°ã‚ˆã‚Šè©•ä¾¡ã‚’ä¸‹ã’ã‚‹ï¼
        */
       static int winByLoop(Player P) 
       {
 	return winByFoul(P);
       }
       /**
-       * µÍ¤Ë¤è¤ë¾¡
+       * è©°ã«ã‚ˆã‚‹å‹
        */
       static int winByCheckmate(Player P)
       {
 	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE-2);
       }
       /**
-       * Ãµº÷window¤Î²¼¸Â (Éé¤±¤Ç¤â¹¹¿·¤µ¤ì¤ëÃÍ)
+       * æ¢ç´¢windowã®ä¸‹é™ (è² ã‘ã§ã‚‚æ›´æ–°ã•ã‚Œã‚‹å€¤)
        */
       static int minusInfty(Player P)
       {
 	return winByCheckmate(alt(P));
       }
       /**
-       * ¤³¤ÎÃÍ¤ò±Û¤¨¤ì¤Ğ¾¡. (´ñ¿ô). loop¾¡¤â´Ş¤á¤ë
+       * ã“ã®å€¤ã‚’è¶Šãˆã‚Œã°å‹. (å¥‡æ•°). loopå‹ã‚‚å«ã‚ã‚‹
        */
       static int winThreshold(Player P) 
       {
 	return eval::convert(P, EvalTraits<BLACK>::MAX_VALUE-3);
       }
       /**
-       * Ãµº÷¤·¤Æ°ÕÌ£¤¬¤¢¤ëÈÏ°Ï (¶ö¿ô)
+       * æ¢ç´¢ã—ã¦æ„å‘³ãŒã‚ã‚‹ç¯„å›² (å¶æ•°)
        */
       static int windowMax(Player P) 
       {
 	return winByCheckmate(P);
       }
       /**
-       * É¬»à(¤Ë¸«¤¨¤ë)¶ÉÌÌ¤ÎÉ¾²ÁÃÍ
-       * P¤¬Éé¤±¤½¤¦
-       * @param limit ¼õ¤òÀ¸À®¤·¤¿ïçÃÍ Âç¤­¤¤Êı¤¬¿®Íê¤Ç¤­¤ëÉ¬»à
+       * å¿…æ­»(ã«è¦‹ãˆã‚‹)å±€é¢ã®è©•ä¾¡å€¤
+       * PãŒè² ã‘ãã†
+       * @param limit å—ã‚’ç”Ÿæˆã—ãŸé–¾å€¤ å¤§ãã„æ–¹ãŒä¿¡é ¼ã§ãã‚‹å¿…æ­»
        */
       static int brinkmatePenalty(Player P, int limit)
       {
 	return (winByFoul(alt(P))*3/4+eval::convert(alt(P), limit*16)) & (~1);
       }
       /**
-       * ËöÃ¼¤ÇµÍ¤á¤í¤¬¤«¤«¤Ã¤Æ¤¤¤ë¾ì¹ç¤Î¥Ú¥Ê¥ë¥Æ¥£.
-       * P ¤ËµÍ¤á¤í¤¬¤«¤«¤Ã¤Æ¤¤¤ë¾ì¹ç¤Ë threatmatePenalty(P)¤òÂ­¤¹
+       * æœ«ç«¯ã§è©°ã‚ã‚ãŒã‹ã‹ã£ã¦ã„ã‚‹å ´åˆã®ãƒšãƒŠãƒ«ãƒ†ã‚£.
+       * P ã«è©°ã‚ã‚ãŒã‹ã‹ã£ã¦ã„ã‚‹å ´åˆã« threatmatePenalty(P)ã‚’è¶³ã™
        */
       static int threatmatePenalty(Player P)
       {
 	return winByFoul(alt(P))/2;
       }
       /**
-       * ¾¡¤«¤É¤¦¤«. loop¾¡¤â´Ş¤á¤ë
+       * å‹ã‹ã©ã†ã‹. loopå‹ã‚‚å«ã‚ã‚‹
        */
       static int isWinValue(Player P, int val) 
       {

@@ -13,22 +13,22 @@ namespace osl
   {
     class NumEffectState;
     /**
-     * ¶ğÈÖ¤Ë°ÍÂ¸¤·¤¿¶ÉÌÌ¡Ê¥¤¥ó¥¹¥¿¥ó¥¹¡ËÈæ³Ó¤ò¤¹¤ë.
-     * ¤Ê¤ª¡¢¶ğÈÖ¤ËÈó°ÍÂ¸¤Ê¶ÉÌÌÈæ³Ó¤ò¤·¤¿¤¤¾ì¹ç¤Ï¡¢osl::record::CompactBoard¤ä
-     * osl::hash::HashKey¤òÍÑ¤¤¤ë.
+     * é§’ç•ªã«ä¾å­˜ã—ãŸå±€é¢ï¼ˆã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ï¼‰æ¯”è¼ƒã‚’ã™ã‚‹.
+     * ãªãŠã€é§’ç•ªã«éä¾å­˜ãªå±€é¢æ¯”è¼ƒã‚’ã—ãŸã„å ´åˆã¯ã€osl::record::CompactBoardã‚„
+     * osl::hash::HashKeyã‚’ç”¨ã„ã‚‹.
      */
     bool operator==(const NumEffectState& st1, const NumEffectState& st2);
 
     /**
-     * Íø¤­¤ò»ı¤Ä¶ÉÌÌ
-     * - effects (NumSimpleEffectTable) Íø¤­
-     * - onBoardMask (PieceMask) È×¾å¤Ë¤¢¤ë¶ğ
+     * åˆ©ãã‚’æŒã¤å±€é¢
+     * - effects (NumSimpleEffectTable) åˆ©ã
+     * - onBoardMask (PieceMask) ç›¤ä¸Šã«ã‚ã‚‹é§’
      */
     class NumEffectState : public SimpleState
     {
       effect::NumSimpleEffectTable effects;
       CArray<PieceMask,2> onBoardMask;
-      /** À®¶ğ°ìÍ÷ */
+      /** æˆé§’ä¸€è¦§ */
       PieceMask promoted;
       CArray<PieceMask,2> pin_or_open;
       KingMobility king_mobility;
@@ -57,8 +57,8 @@ namespace osl
 	  getOnBoardMask(WHITE).test(num);
       }
 
-      /** T ¤Ï isBasic ¤Ç¤Ê¤¯¤Æ¤âÆ°¤¯¤¬ unpromote(T) ¤Î·ë²Ì¤ÈÆ±¤¸.
-       * 64bitÈÇ¤âÌäÂê¤Ê¤¤¤Ï¤º
+      /** T ã¯ isBasic ã§ãªãã¦ã‚‚å‹•ããŒ unpromote(T) ã®çµæœã¨åŒã˜.
+       * 64bitç‰ˆã‚‚å•é¡Œãªã„ã¯ãš
        */ 
       template<Player P,Ptype T,typename F>
       void forEachOnBoard(F& func) const {
@@ -91,9 +91,9 @@ namespace osl
 	return Position::makeDirect(king_mobility[p][d]);
       }
       /** 
-       * ¶Ì¤¬dÊı¸ş¤Ë¤É¤³¤Ş¤ÇÆ°¤±¤ë¤«¤òÊÖ¤¹
-       * @param p ÃíÌÜ¤¹¤ë¶Ì¤Î¥×¥ì¥¤¥ä
-       * @param d piece ¤«¤é¤ß¤¿¸ş¤­
+       * ç‰ãŒdæ–¹å‘ã«ã©ã“ã¾ã§å‹•ã‘ã‚‹ã‹ã‚’è¿”ã™
+       * @param p æ³¨ç›®ã™ã‚‹ç‰ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
+       * @param d piece ã‹ã‚‰ã¿ãŸå‘ã
        */
       Position kingMobilityOfPlyaer(Player p, Direction d) const
       {
@@ -106,8 +106,8 @@ namespace osl
 	return effects.effectedNumTable;
       }
       /** 
-       * piece¤ÎdÊı¸ş¤«¤éÄ¹¤¤Íø¤­¤¬¤¢¤ë¾ì¹ç¤Ë¤½¤Î¶ğ¤òÊÖ¤¹¡£
-       * @param d piece ¤«¤é¤ß¤¿¸ş¤­
+       * pieceã®dæ–¹å‘ã‹ã‚‰é•·ã„åˆ©ããŒã‚ã‚‹å ´åˆã«ãã®é§’ã‚’è¿”ã™ã€‚
+       * @param d piece ã‹ã‚‰ã¿ãŸå‘ã
        */
       const Piece longEffectOfDirection(Player owner, int piece, Direction d) const
       {
@@ -230,15 +230,15 @@ namespace osl
       void makePinOpen(Player defense);
     public:
       bool isConsistent(bool showError=true) const;
-      /** ¶ÉÌÌ¹¹¿·¤Ë´Ø¤¹¤ë°ì´ÓÀ­¤ò¥Æ¥¹¥È */
+      /** å±€é¢æ›´æ–°ã«é–¢ã™ã‚‹ä¸€è²«æ€§ã‚’ãƒ†ã‚¹ãƒˆ */
       bool isConsistent(const NumEffectState& prev, Move moved, bool show_error=true) const;
       // move methods
       void doSimpleMove(Position from, Position to, int promoteMask);
       void doDropMove(Position to,Ptype ptype);
       void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
       /**
-       * ¤¢¤ë¥Ş¥¹¤Ë¤¢¤ëDirection¤Ç¤ÎÄ¹¤¤Íø¤­¤¬¤¢¤ë¤«¤É¤¦¤«.
-       * 64bitÈÇÂĞ±şºÑ¤ß
+       * ã‚ã‚‹ãƒã‚¹ã«ã‚ã‚‹Directionã§ã®é•·ã„åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹.
+       * 64bitç‰ˆå¯¾å¿œæ¸ˆã¿
        */
       template<Direction Dir,Player P>
       bool hasEffectDir(Position to) const {
@@ -255,7 +255,7 @@ namespace osl
 		     ? mask_t::makeDirect(PtypeFuns<ROOK>::indexMask)
 		     : mask_t::makeDirect(0)));
 	mask1 <<= 8;
-	// Ã»¤¤Íø¤­¤òÇÓ½ü
+	// çŸ­ã„åˆ©ãã‚’æ’é™¤
 	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	while (mask1.any())
 	{
@@ -268,7 +268,7 @@ namespace osl
 	return false;
       }
       /**
-       * ¤¢¤ë¥Ş¥¹¤ËPTYPE¤ÎÄ¹¤¤Íø¤­¤¬¤¢¤ë¤«¤É¤¦¤«.
+       * ã‚ã‚‹ãƒã‚¹ã«PTYPEã®é•·ã„åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹.
        */
       template <Ptype PTYPE>
       bool hasEffectLong(Player P, Position to) const {
@@ -277,14 +277,14 @@ namespace osl
 	mask_t mask1=onBoardMask.getMask(1);
 	mask1 &= mask_t::makeDirect(PtypeFuns<PTYPE>::indexMask);
 	mask1 <<= 8;
-	// Ã»¤¤Íø¤­¤òÇÓ½ü
+	// çŸ­ã„åˆ©ãã‚’æ’é™¤
 	mask1&=getEffect(to).getMask(1)& NumBitmapEffect::longEffectMask();
 	return mask1.any();
       }
       /** 
-       * ÂĞ¾İ¤È¤¹¤ë¥Ş¥¹¤Ë¤¢¤ë¥×¥ì¥¤¥ä¡¼¤ÎÍø¤­¤¬¤¢¤ë¤«¤É¤¦¤«.
-       * @param player ¹¶·âÂ¦
-       * @param target ÂĞ¾İ¤Î¥Ş¥¹
+       * å¯¾è±¡ã¨ã™ã‚‹ãƒã‚¹ã«ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹.
+       * @param player æ”»æ’ƒå´
+       * @param target å¯¾è±¡ã®ãƒã‚¹
        */
       bool hasEffectBy(Player player,Position target) const {
 	assert(target.isOnBoard());
@@ -295,11 +295,11 @@ namespace osl
 
 
       /** 
-       * ÂĞ¾İ¤È¤¹¤ë¥Ş¥¹¤Ë¤¢¤ë¥×¥ì¥¤¥ä¡¼¤Î(¤¿¤À¤·¤¢¤ë¶ğ°Ê³°)Íø¤­¤¬¤¢¤ë¤«¤É¤¦¤«.
-       * »ØÄê¤·¤¿¶ğ¤ÎÍø¤­¤¬¤¢¤ë¤³¤È¤¬Á°Äó.
-       * @param player ¹¶·âÂ¦
-       * @param piece ¹¶·âÂ¦¤Î¶ğ
-       * @param target ÂĞ¾İ¤Î¥Ş¥¹
+       * å¯¾è±¡ã¨ã™ã‚‹ãƒã‚¹ã«ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®(ãŸã ã—ã‚ã‚‹é§’ä»¥å¤–)åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹.
+       * æŒ‡å®šã—ãŸé§’ã®åˆ©ããŒã‚ã‚‹ã“ã¨ãŒå‰æ.
+       * @param player æ”»æ’ƒå´
+       * @param piece æ”»æ’ƒå´ã®é§’
+       * @param target å¯¾è±¡ã®ãƒã‚¹
        */
       bool hasEffectNotBy(Player player,Piece piece,Position target) const {
 	assert(piece.owner()==player);
@@ -309,10 +309,10 @@ namespace osl
 	return (onBoardMask&getEffect(target)).any();
       }
       /** 
-       * Æó¤Ä°Ê¾å¤Î¶ğ¤«¤éÍø¤­¤¬¤¢¤ë.
-       * ¤½¤â¤½¤âÍø¤­¤¬¤Ê¤¤¾ì¹ç¤â¸Æ¤Ğ¤ì¤ë
-       * @param player ¹¶·âÂ¦
-       * @param target ÂĞ¾İ¤Î¥Ş¥¹
+       * äºŒã¤ä»¥ä¸Šã®é§’ã‹ã‚‰åˆ©ããŒã‚ã‚‹.
+       * ãã‚‚ãã‚‚åˆ©ããŒãªã„å ´åˆã‚‚å‘¼ã°ã‚Œã‚‹
+       * @param player æ”»æ’ƒå´
+       * @param target å¯¾è±¡ã®ãƒã‚¹
        */
       bool hasMultipleEffectBy(Player player,Position target) const 
       {
@@ -322,8 +322,8 @@ namespace osl
       }
 
       /** 
-       * ¶ğattack ¤¬ target ¤ËÍø¤­¤ò»ı¤Ä¤«
-       * @param target ÂĞ¾İ¤Î¥Ş¥¹
+       * é§’attack ãŒ target ã«åˆ©ãã‚’æŒã¤ã‹
+       * @param target å¯¾è±¡ã®ãƒã‚¹
        */
       bool hasEffectByPiece(Piece attack, Position target) const 
       {
@@ -332,7 +332,7 @@ namespace osl
       }
 
       /**
-       * target ¤Ë ptype ¤ÎÍø¤­¤¬¤¢¤ë¤«? À®ÉÔÀ®¤ò¶èÊÌ¤·¤Ê¤¤
+       * target ã« ptype ã®åˆ©ããŒã‚ã‚‹ã‹? æˆä¸æˆã‚’åŒºåˆ¥ã—ãªã„
        */
       template <Ptype PTYPE>
       bool hasEffectByPtype(Player attack, Position target) const
@@ -340,7 +340,7 @@ namespace osl
 	return effectBit<PTYPE>(attack, target).any();
       }
       /**
-       * target ¤Ë ptype ¤ÎÍø¤­¤¬¤¢¤ë¤«? À®ÉÔÀ®¤ò¶èÊÌ
+       * target ã« ptype ã®åˆ©ããŒã‚ã‚‹ã‹? æˆä¸æˆã‚’åŒºåˆ¥
        */
       template <Ptype PTYPE>
       bool hasEffectByPtypeStrict(Player attack, Position target) const
@@ -363,8 +363,8 @@ namespace osl
       }
 
       /**
-       * Íø¤­¤Î¿ô¤ò2¤Ş¤Ç¿ô¤¨¤ë
-       * @return 0,1,2 (2¤Î¾ì¹ç¤Ï2°Ê¾å)
+       * åˆ©ãã®æ•°ã‚’2ã¾ã§æ•°ãˆã‚‹
+       * @return 0,1,2 (2ã®å ´åˆã¯2ä»¥ä¸Š)
        */
       int countEffect2(Player player,Position target) const 
       {
@@ -372,8 +372,8 @@ namespace osl
 	return std::min(2,countEffect(player,target));
       }
       /**
-       * Íø¤­¤Î¿ô¤ò¿ô¤¨¤ë. 
-       * target¤¬È×¤ò¤Ï¤ß½Ğ¤·¤Æ¤Ï¤¤¤±¤Ê¤¤
+       * åˆ©ãã®æ•°ã‚’æ•°ãˆã‚‹. 
+       * targetãŒç›¤ã‚’ã¯ã¿å‡ºã—ã¦ã¯ã„ã‘ãªã„
        */
       int countEffect(Player player,Position target) const 
       {
@@ -381,9 +381,9 @@ namespace osl
 	return getEffect(target).countEffect(player);
       }
       /**
-       * Íø¤­¤Î¿ô¤ò¿ô¤¨¤ë. 
-       * target¤¬È×¤ò¤Ï¤ß½Ğ¤·¤Æ¤Ï¤¤¤±¤Ê¤¤
-       * @param pins ¤³¤Î¶ğ¤ÎÍø¤­¤Ï¿ô¤¨¤Ê¤¤
+       * åˆ©ãã®æ•°ã‚’æ•°ãˆã‚‹. 
+       * targetãŒç›¤ã‚’ã¯ã¿å‡ºã—ã¦ã¯ã„ã‘ãªã„
+       * @param pins ã“ã®é§’ã®åˆ©ãã¯æ•°ãˆãªã„
        */
       int countEffect(Player player,Position target, PieceMask pins) const 
       {
@@ -402,8 +402,8 @@ namespace osl
       }
     public:
       /**
-       * ¶Ì¤ÎÍø¤­¤ÎÍ­Ìµ¤È¤½¤ì°Ê³°¤Î¶ğ¤ÎÍø¤­¤ò2¤Ş¤Ç¿ô¤¨¤ë
-       * @return 0 ¤Ê¤Ë¤âÍø¤­¤Ê¤·, 1 ¶Ì¤ÎÍø¤­¤Î¤ß, 2 ¤½¤ì°Ê³°¤ÎÍø¤­¤¬1¤Ä°Ê¾å¤¢¤ê
+       * ç‰ã®åˆ©ãã®æœ‰ç„¡ã¨ãã‚Œä»¥å¤–ã®é§’ã®åˆ©ãã‚’2ã¾ã§æ•°ãˆã‚‹
+       * @return 0 ãªã«ã‚‚åˆ©ããªã—, 1 ç‰ã®åˆ©ãã®ã¿, 2 ãã‚Œä»¥å¤–ã®åˆ©ããŒ1ã¤ä»¥ä¸Šã‚ã‚Š
        */
       int countKingEffect(Player P, Position target) const 
       {
@@ -420,10 +420,10 @@ namespace osl
 	return countKingEffect(P, pieces & getEffect(target));
       }
       /**
-       * Íø¤­¤¬¤¢¤ë»ş¤Ë1¤Ä¤À¤±piece¤òÊÖ¤¹¡¥
-       * ¤Ê¤¤»ş¤ÏPiece::EMPTY()¤òÊÖ¤¹
-       * @param P(template) ¹¶·âÂ¦
-       * @param p ¥¿¡¼¥²¥Ã¥È¤Î°ÌÃÖ
+       * åˆ©ããŒã‚ã‚‹æ™‚ã«1ã¤ã ã‘pieceã‚’è¿”ã™ï¼
+       * ãªã„æ™‚ã¯Piece::EMPTY()ã‚’è¿”ã™
+       * @param P(template) æ”»æ’ƒå´
+       * @param p ã‚¿ãƒ¼ã‚²ãƒƒãƒˆã®ä½ç½®
        */
       template<Player P> 
       Piece hasEffectPiece(Position p) const
@@ -464,8 +464,8 @@ namespace osl
 	else return hasEffectPiece<WHITE>(pos);
       }
       /**
-       * @param P ¹¶·âÂ¦
-       * @param Type ¹¶·â¶ğ
+       * @param P æ”»æ’ƒå´
+       * @param Type æ”»æ’ƒé§’
        */
       template<Player P,Ptype Type,class Action>
       void forEachEffectPtype(Position pos,Action & action) const {
@@ -478,8 +478,8 @@ namespace osl
       }
 
       /** 
-       * pos ¤Ë¤¢¤ë¶ğ¤ò¼è¤ë move ¤òÀ¸À®¤·¤Æ action ¤Î member ¤ò¸Æ¤Ó½Ğ¤¹.
-       * @param action ¤¿¤È¤¨¤Ğ AlwaysMoveAction
+       * pos ã«ã‚ã‚‹é§’ã‚’å–ã‚‹ move ã‚’ç”Ÿæˆã—ã¦ action ã® member ã‚’å‘¼ã³å‡ºã™.
+       * @param action ãŸã¨ãˆã° AlwaysMoveAction
        */
       template<Player P,class Action>
       void forEachEffect(Position pos,Action & action) const
@@ -508,9 +508,9 @@ namespace osl
 #endif
       }
       /** 
-       * pos ¤Ë¤¢¤ë¶ğ¤ò¼è¤ë move ¤òÀ¸À®¤·¤Æ action ¤Î member ¤ò¸Æ¤Ó½Ğ¤¹.
-       * @param pin Ìµ»ë¤¹¤ë¶ğ
-       * @param action ¤¿¤È¤¨¤Ğ AlwaysMoveAction
+       * pos ã«ã‚ã‚‹é§’ã‚’å–ã‚‹ move ã‚’ç”Ÿæˆã—ã¦ action ã® member ã‚’å‘¼ã³å‡ºã™.
+       * @param pin ç„¡è¦–ã™ã‚‹é§’
+       * @param action ãŸã¨ãˆã° AlwaysMoveAction
        */
       template<Player P,class Action>
       void forEachEffect(Position pos,Action & action,const PieceMask& pin) const
@@ -541,9 +541,9 @@ namespace osl
       }
 
       /** 
-       * pos ¤Ë°ÜÆ°¤¹¤ë move ¤òÀ¸À®¤·¤Æ action ¤Î member ¤ò¸Æ¤Ó½Ğ¤¹
-       * @param action ¤¿¤È¤¨¤Ğ AlwayMoveAction
-       * @param piece  ¤³¤ì°Ê³°¤Î¶ğ¤ò»È¤¦
+       * pos ã«ç§»å‹•ã™ã‚‹ move ã‚’ç”Ÿæˆã—ã¦ action ã® member ã‚’å‘¼ã³å‡ºã™
+       * @param action ãŸã¨ãˆã° AlwayMoveAction
+       * @param piece  ã“ã‚Œä»¥å¤–ã®é§’ã‚’ä½¿ã†
        */
       template<Player P,class Action>
       void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
@@ -574,16 +574,16 @@ namespace osl
 #endif
       }    
 
-      /** Â®ÅÙ½Å»ë¤Ç¤Ï¤Ê¤¯¡¤¼ÂÁõ»ş´Ö½Å»ë 
-       * pos ¤Ë¤¢¤ë¶ğ¤ò¼è¤ë move ¤òÀ¸À®¤·¤Æ action ¤Î member ¤ò¸Æ¤Ó½Ğ¤¹
-       * @param action ¤¿¤È¤¨¤Ğ AlwayMoveAction
+      /** é€Ÿåº¦é‡è¦–ã§ã¯ãªãï¼Œå®Ÿè£…æ™‚é–“é‡è¦– 
+       * pos ã«ã‚ã‚‹é§’ã‚’å–ã‚‹ move ã‚’ç”Ÿæˆã—ã¦ action ã® member ã‚’å‘¼ã³å‡ºã™
+       * @param action ãŸã¨ãˆã° AlwayMoveAction
        */
       template<Player P,class Action>
       void forSortedEffect(Position pos,Action & action) const ;
       /**
-       * attackerPiece¤¬targetPosition¤ËÍø¤­¤ò»ı¤Ä¤«¤É¤¦¤«.
-       * targetPosition¤Ï¶õÇò¤Ç¤âÎÉ¤¤
-       * @param attackerPiece ¹¶·â¶ğ
+       * attackerPieceãŒtargetPositionã«åˆ©ãã‚’æŒã¤ã‹ã©ã†ã‹.
+       * targetPositionã¯ç©ºç™½ã§ã‚‚è‰¯ã„
+       * @param attackerPiece æ”»æ’ƒé§’
        * @param targetPosition
        */
       bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
@@ -593,9 +593,9 @@ namespace osl
       }
 
       /** 
-       * ÂĞ¾İ¤È¤¹¤ë¥Ş¥¹¤Ë¤¢¤ë¥×¥ì¥¤¥ä¡¼¤ÎÍø¤­¤¬¤¢¤ë¤«¤É¤¦¤«.
-       * @param player ¹¶·âÂ¦
-       * @param target ÂĞ¾İ¤Î¥Ş¥¹
+       * å¯¾è±¡ã¨ã™ã‚‹ãƒã‚¹ã«ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹.
+       * @param player æ”»æ’ƒå´
+       * @param target å¯¾è±¡ã®ãƒã‚¹
        */
       template<Player P>
       bool hasEffectBy(Position target) const {
@@ -613,10 +613,10 @@ namespace osl
 	  return hasEffectBy<WHITE>(target, attackerPiece);
       }
       /**
-       * @param P(template) - Íø¤­¤ò¤Ä¤±¤Æ¤¤¤ëÂ¦¤Î¥×¥ì¥¤¥ä
-       * @param target - Íø¤­¤ò¤Ä¤±¤é¤ì¤¿¾ì½ê
-       * @param attackerPiece - multiple attack¤Î¾ì¹ç¤ÏPiece::EMPTY()
-       *        ¤½¤¦¤Ç¤Ê¤¤¤Ê¤éÍø¤­¤ò¤Ä¤±¤Æ¤¤¤ë¶ğ¤òÊÖ¤¹
+       * @param P(template) - åˆ©ãã‚’ã¤ã‘ã¦ã„ã‚‹å´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
+       * @param target - åˆ©ãã‚’ã¤ã‘ã‚‰ã‚ŒãŸå ´æ‰€
+       * @param attackerPiece - multiple attackã®å ´åˆã¯Piece::EMPTY()
+       *        ãã†ã§ãªã„ãªã‚‰åˆ©ãã‚’ã¤ã‘ã¦ã„ã‚‹é§’ã‚’è¿”ã™
        */
       template<Player P>
       bool hasEffectBy(Position target,Piece& attackerPiece) const {
@@ -627,7 +627,7 @@ namespace osl
 	if (mask.none()) return false;
 	/**
 	 * mask|=0x8000000000000000ll;
-	 * if((mask&(mask-1))!=0x8000000000000000ll) ¤Ê¤é1¤Ä¤ÎifÊ¸¤ÇºÑ¤à
+	 * if((mask&(mask-1))!=0x8000000000000000ll) ãªã‚‰1ã¤ã®ifæ–‡ã§æ¸ˆã‚€
 	 */
 	if (mask.hasMultipleBit())
 	  return true;
@@ -658,20 +658,20 @@ namespace osl
 #endif
       }
 
-      /** P¤Î¶Ì¤¬²¦¼ê¾õÂÖ */
+      /** Pã®ç‰ãŒç‹æ‰‹çŠ¶æ…‹ */
       bool inCheck(Player P) const 
       {
 	return hasEffectBy(alt(P), getKingPosition(P));
       }
-      /** ¼êÈÖ¤Î¶Ì¤¬²¦¼ê¾õÂÖ */
+      /** æ‰‹ç•ªã®ç‰ãŒç‹æ‰‹çŠ¶æ…‹ */
       bool inCheck() const { return inCheck(getTurn()); }
       /**
-       * ²¦¼ê¶ğ¤òÃµ¤¹
-       * @return ²¦¼ê¤«¤É¤¦¤«
+       * ç‹æ‰‹é§’ã‚’æ¢ã™
+       * @return ç‹æ‰‹ã‹ã©ã†ã‹
        * @param attack_piece
-       * °ì¤Ä¤Î¶ğ¤Ë¤è¤ë²¦¼ê¤Î¾ì¹ç¤Ïattck_piece¤Ë¤½¤Î¶ğ¤òÆş¤ì¤ë
-       * Ê£¿ô¤Î¶ğ¤Ë¤è¤ë²¦¼ê¤Î¾ì¹ç¤ÏPiece::EMPTY()¤òÆş¤ì¤ë
-       * @param P(template) ¶Ì
+       * ä¸€ã¤ã®é§’ã«ã‚ˆã‚‹ç‹æ‰‹ã®å ´åˆã¯attck_pieceã«ãã®é§’ã‚’å…¥ã‚Œã‚‹
+       * è¤‡æ•°ã®é§’ã«ã‚ˆã‚‹ç‹æ‰‹ã®å ´åˆã¯Piece::EMPTY()ã‚’å…¥ã‚Œã‚‹
+       * @param P(template) ç‰
        */
       template<Player P>
       bool findCheckPiece(Piece& attack_piece) const
@@ -679,14 +679,14 @@ namespace osl
 	return hasEffectBy<PlayerTraits<P>::opponent>(getKingPosition(P),attack_piece);
       }
       /**
-       * ¹çË¡¼ê¤«¤É¤¦¤«¤ò´ÊÃ±¤Ë¸¡ºº¤¹¤ë¡¥¶ÉÌÌ¤Ë°ÍÂ¸¤¹¤ë¥Á¥§¥Ã¥¯¤Î¤ß¡¥
-       * ¥ë¡¼¥ë¾å»Ø¤»¤Ê¤¤¼ê¤Ç¤¢¤ë²ÄÇ½À­¤¬¤¢¤ë¾ì¹ç¤Ï¡¤isValidMove ¤òÍÑ¤¤¤ë¡¥
+       * åˆæ³•æ‰‹ã‹ã©ã†ã‹ã‚’ç°¡å˜ã«æ¤œæŸ»ã™ã‚‹ï¼å±€é¢ã«ä¾å­˜ã™ã‚‹ãƒã‚§ãƒƒã‚¯ã®ã¿ï¼
+       * ãƒ«ãƒ¼ãƒ«ä¸ŠæŒ‡ã›ãªã„æ‰‹ã§ã‚ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹å ´åˆã¯ï¼ŒisValidMove ã‚’ç”¨ã„ã‚‹ï¼
        *
-       * P¤òtemplate°ú¿ô¤Ë¤Ç¤­¤ë¤È¾¯¤·¤ÏÂ®¤¯¤Ê¤ê¤½¤¦
-       * ¶ÉÌÌ¤Ë°ÍÂ¸¤¹¤ë¸¡ºº¤Ç¤â¡¤¶Ì¤ÎÁÇÈ´¤­¤ä²¦¼ê¤òËÉ¤¤¤Ç¤¤¤ë¤«¡¤
-       * ÀéÆü¼ê¡¤ÂÇÊâµÍ¤«¤É¤¦¤«¤Ï¸¡ºº¤·¤Ê¤¤¡¥
-       * @param showError(template) - false¤òÊÖ¤¹»ş¤Ë¤Ï²¿¤«É½¼¨¤¹¤ë.
-       * @param move - ¼ê
+       * Pã‚’templateå¼•æ•°ã«ã§ãã‚‹ã¨å°‘ã—ã¯é€Ÿããªã‚Šãã†
+       * å±€é¢ã«ä¾å­˜ã™ã‚‹æ¤œæŸ»ã§ã‚‚ï¼Œç‰ã®ç´ æŠœãã‚„ç‹æ‰‹ã‚’é˜²ã„ã§ã„ã‚‹ã‹ï¼Œ
+       * åƒæ—¥æ‰‹ï¼Œæ‰“æ­©è©°ã‹ã©ã†ã‹ã¯æ¤œæŸ»ã—ãªã„ï¼
+       * @param showError(template) - falseã‚’è¿”ã™æ™‚ã«ã¯ä½•ã‹è¡¨ç¤ºã™ã‚‹.
+       * @param move - æ‰‹
        */
       template <bool show_error>
       bool isAlmostValidMove(Move move) const;
@@ -724,11 +724,11 @@ namespace osl
       }
     public:
       /**
-       * piecePosition¤Ë¤¢¤ë¶ğ¤Ë¤è¤Ã¤ÆÍø¤­¤ò¼õ¤±¤ë¤¹¤Ù¤Æ¤Îposition
-       * (¶õÇò´Ş¤à)¤Ë¤Ä¤¤¤Æ
-       * action¤ò¼Â¹Ô¤¹¤ë
+       * piecePositionã«ã‚ã‚‹é§’ã«ã‚ˆã£ã¦åˆ©ãã‚’å—ã‘ã‚‹ã™ã¹ã¦ã®position
+       * (ç©ºç™½å«ã‚€)ã«ã¤ã„ã¦
+       * actionã‚’å®Ÿè¡Œã™ã‚‹
        *
-       * SimpleState ¤è¤ê°Ü¿¢: ImmediateAddSupport¤¬¤Ê¤±¤ì¤Ğ¾Ã¤»¤ë
+       * SimpleState ã‚ˆã‚Šç§»æ¤: ImmediateAddSupportãŒãªã‘ã‚Œã°æ¶ˆã›ã‚‹
        */
       template<Player P,Ptype Type,class Action>
       void forEachEffectOfPiece(Position piecePosition,Action & action) const;
@@ -736,11 +736,11 @@ namespace osl
       void forEachEffectOfPiece(Piece piece,Action & action) const;
 
       /**
-       * attacker¤Ëptypeo¤Î¶ğ¤¬¤¤¤ë¤È²¾Äê¤·¤¿¾ì¹ç¤Ëtarget¤ËÍø¤­¤¬¤¢¤ë¤«¤É¤¦¤«
-       * ¤ò state¤òupdate¤·¤Ê¤¤¤Ç³Î¤«¤á¤ë.
-       * targetPosition¤Ï¶õÇò¤Ç¤âÎÉ¤¤
-       * È×¾å¤Î¶ğ¤òÆ°¤«¤¹»ö¤ò¸¡Æ¤¤·¤Æ¤¤¤ë¤È¤­¤Ï¤Ë¡¤
-       * ¼«Ê¬¼«¿È¤Î±¢¤ËÆş¤Ã¤ÆÍø¤«¤Ê¤¤¤È¸«¤Ê¤µ¤ì¤ë¤³¤È¤¬¤¢¤ë
+       * attackerã«ptypeoã®é§’ãŒã„ã‚‹ã¨ä»®å®šã—ãŸå ´åˆã«targetã«åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹
+       * ã‚’ stateã‚’updateã—ãªã„ã§ç¢ºã‹ã‚ã‚‹.
+       * targetPositionã¯ç©ºç™½ã§ã‚‚è‰¯ã„
+       * ç›¤ä¸Šã®é§’ã‚’å‹•ã‹ã™äº‹ã‚’æ¤œè¨ã—ã¦ã„ã‚‹ã¨ãã¯ã«ï¼Œ
+       * è‡ªåˆ†è‡ªèº«ã®é™°ã«å…¥ã£ã¦åˆ©ã‹ãªã„ã¨è¦‹ãªã•ã‚Œã‚‹ã“ã¨ãŒã‚ã‚‹
        */
       bool hasEffectFromTo(PtypeO ptypeo,Position attacker,
 			   Position target) const
@@ -755,9 +755,9 @@ namespace osl
 	return this->isEmptyBetween(attacker,target,effect.offset());
       }
       /**
-       * @param P(template) - ¹¶·âÂ¦
-       * @param pos - ÂĞ¾İ¤Î¥Ş¥¹
-       * @param action - ¼Â¹Ô¤¹¤ë¤â¤Î
+       * @param P(template) - æ”»æ’ƒå´
+       * @param pos - å¯¾è±¡ã®ãƒã‚¹
+       * @param action - å®Ÿè¡Œã™ã‚‹ã‚‚ã®
        */
       template<Player P,class Action,bool checkDone,class PositionCheck>
       void forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positionCheck) const;
@@ -776,13 +776,13 @@ namespace osl
 
       void showEffect(std::ostream& os) const;
 
-      /** pl ¤«¤é¤ÎÍø¤­¤¬(1¤Ä°Ê¾å)¤¢¤ë¶ğ°ìÍ÷ */
+      /** pl ã‹ã‚‰ã®åˆ©ããŒ(1ã¤ä»¥ä¸Š)ã‚ã‚‹é§’ä¸€è¦§ */
       const PieceMask effectedMask(Player pl) const
       {
 	return effects.effected_mask[pl];
       }
-      /** Á°¤Î»Ø¼ê¤ÇeffectedMask(pl)¤¬ÊÑ²½¤·¤¿¤«.
-       * ¼è¤é¤ì¤¿¶ğ¤Ï¸½ºß¤Î¼ÂÁõ¤Ç¤Ï¥ê¥¹¥È¤µ¤ì¤Ê¤¤¤è¤¦¤À.
+      /** å‰ã®æŒ‡æ‰‹ã§effectedMask(pl)ãŒå¤‰åŒ–ã—ãŸã‹.
+       * å–ã‚‰ã‚ŒãŸé§’ã¯ç¾åœ¨ã®å®Ÿè£…ã§ã¯ãƒªã‚¹ãƒˆã•ã‚Œãªã„ã‚ˆã†ã .
        */
       const PieceMask effectedChanged(Player pl) const
       {
@@ -1141,13 +1141,13 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
 
   oldPtypeO=oldPiece.ptypeO();
   new_ptypeo=newPiece.ptypeO();
-  // ¼«Ê¬¼«¿È¤Î¸ú¤­¤ò³°¤¹
+  // è‡ªåˆ†è‡ªèº«ã®åŠ¹ãã‚’å¤–ã™
   s.setPieceOf(num,newPiece);
   s.effects.clearChangedEffects();
   s.effects.clearEffectedChanged();
   s.effects.template doEffect<NumBitmapEffect::Sub,true>(s,oldPtypeO,from,num);
-  // ¼«Ê¬¼«¿È¤¬¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿promote?¤Î±äÄ¹
-  // ¤¢¤ë¤¤¤Ï¼«Ê¬¼«¿È¤Î¥Ö¥í¥Ã¥¯
+  // è‡ªåˆ†è‡ªèº«ãŒãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸpromote?ã®å»¶é•·
+  // ã‚ã‚‹ã„ã¯è‡ªåˆ†è‡ªèº«ã®ãƒ–ãƒ­ãƒƒã‚¯
   s.effects.effectedNumTable[num].clear();
   s.setBoard(to,newPiece);
   s.effects.template doBlockAt<NumBitmapEffect::Sub,true>(s,to,num);

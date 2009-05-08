@@ -10,7 +10,7 @@ namespace osl
   {
     struct Reorder
     {
-      /** first ¤«¤é last ¤ò indices ¤Ë½ñ¤«¤ì¤Æ½çÈÖ¤ÇÊÂ¤ÙÊÑ¤¨¤ë */
+      /** first ã‹ã‚‰ last ã‚’ indices ã«æ›¸ã‹ã‚Œã¦é †ç•ªã§ä¸¦ã¹å¤‰ãˆã‚‹ */
       template <class RandomIterator, class OrderArray>
       static void reorder(RandomIterator first, RandomIterator last,
 			  const OrderArray& indices)

@@ -9,12 +9,12 @@ namespace osl
   namespace mobility
   {
     /**
-     * P : ¶ğp¤Î»ı¤Á¼ç
-     * All : countAll¤òµá¤á¤ë¤«¤É¤¦¤«?
-     * Safe : countAll¤òµá¤á¤ë¤«¤É¤¦¤«?
-     * countAll : Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Ş¥¹
-     * countSafe : Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Ş¥¹
-     * Î¾Êı¤òµá¤á¤ë
+     * P : é§’pã®æŒã¡ä¸»
+     * All : countAllã‚’æ±‚ã‚ã‚‹ã‹ã©ã†ã‹?
+     * Safe : countAllã‚’æ±‚ã‚ã‚‹ã‹ã©ã†ã‹?
+     * countAll : åˆ©ãã«é–¢ä¿‚ãªãå‹•ã‘ã‚‹ãƒã‚¹
+     * countSafe : ç›¸æ‰‹ã®åˆ©ããŒãªã„å‹•ã‘ã‚‹ãƒã‚¹
+     * ä¸¡æ–¹ã‚’æ±‚ã‚ã‚‹
      */
     template<Player P,bool All,bool Safe>
     inline void countMobilityBoth(const NumEffectState& state,Position pos,Offset o,int& countAll,int& countSafe){
@@ -39,7 +39,7 @@ namespace osl
 	countMobilityBoth<WHITE,true,true>(state,pos,o,countAll,countSafe);
     }
     /**
-     * Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Ş¥¹¤Î¿ô
+     * åˆ©ãã«é–¢ä¿‚ãªãå‹•ã‘ã‚‹ãƒã‚¹ã®æ•°
      */
     inline int countMobilityAll(Player pl,const NumEffectState& state,Position pos,Offset o)
     {
@@ -51,7 +51,7 @@ namespace osl
       return ret;
     }
     /**
-     * Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Ş¥¹¤òµá¤á¤ë
+     * ç›¸æ‰‹ã®åˆ©ããŒãªã„å‹•ã‘ã‚‹ãƒã‚¹ã‚’æ±‚ã‚ã‚‹
      */
     inline int countMobilitySafe(Player pl,const NumEffectState& state,Position pos,Offset o)
     {

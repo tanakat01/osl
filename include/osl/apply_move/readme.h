@@ -6,15 +6,15 @@
 namespace osl
 {
   /**
-   * state���Ф��ơ��ؼ��ؤ�����(doMove)���ؤ��Ʋ������������ᤷ����(doUndo)
-   * ���뤿��λųݤ���
+   * stateに対して，指手を指したり(doMove)，指して何かしたあと戻したり(doUndo)
+   * するための仕掛け．
    *
-   * ®�ٽŻ�:
+   * 速度重視:
    * - ApplyMove
-   * �������ֽŻ�:
+   * 実装時間重視:
    * - ApplyMoveOfTurn
    * - DoUndoMoveLock
-   * �ʤ�.
+   * など.
    */
   namespace apply_move
   {

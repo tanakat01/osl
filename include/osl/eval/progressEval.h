@@ -48,7 +48,7 @@ namespace osl
     };
 
     /**
-     * ½øÈ×¤È½ªÈ×¤ÎÆâÊ¬¤ò»È¤¦É¾²Á´Ø¿ô.
+     * åºç›¤ã¨çµ‚ç›¤ã®å†…åˆ†ã‚’ä½¿ã†è©•ä¾¡é–¢æ•°.
      */
     template <class OpeningEval>
     class ProgressEvalGeneral
@@ -103,9 +103,9 @@ namespace osl
 	return opening_eval_t::setUp();
       }
 
-      /** roundup ¤Ï 2^n ¤Ç¤¢¤ë¤³¤È */
+      /** roundup ã¯ 2^n ã§ã‚ã‚‹ã“ã¨ */
       static const int ROUND_UP = 64;
-      /** ´í¸±ÅÙ¥Ú¥Ê¥ë¥Æ¥£¤Î16ÇÜ */
+      /** å±é™ºåº¦ãƒšãƒŠãƒ«ãƒ†ã‚£ã®16å€ */
       static int attackDefenseBonusT16(Progress16 black, Progress16 white,
 				       Progress16 black_defense,
 				       Progress16 white_defense) 
@@ -204,7 +204,7 @@ namespace osl
       static int infty()
       {
 	assert(endgame_eval_t::infty() <= opening_eval_t::infty());
-	// ½øÈ×¤ò»ÈÍÑ
+	// åºç›¤ã‚’ä½¿ç”¨
 	return composeValue(opening_eval_t::infty(), 0, Progress16(0),
 			    Progress16(0), Progress16(0), Progress16(0),
 			    Progress16(0), 0, 0, 0);

@@ -22,7 +22,7 @@ namespace osl
     {
       /**
        * max(AttackKing, DefenseKing).
-       * ¤¦¤Ş¤¯Æ°¤¯¤è¤¦¤Ê¤éÅı¹ç¤·¤¿É½¤òºî¤ë
+       * ã†ã¾ãå‹•ãã‚ˆã†ãªã‚‰çµ±åˆã—ãŸè¡¨ã‚’ä½œã‚‹
        */
       class AttackDefense
       {
@@ -58,7 +58,7 @@ namespace osl
       public:
 	static int infty()
 	{
-	  return PieceEval::infty()*2; // 2ÇÜÌ¤Ëş¤Î¥Ü¡¼¥Ê¥¹
+	  return PieceEval::infty()*2; // 2å€æœªæº€ã®ãƒœãƒ¼ãƒŠã‚¹
 	}
 
 	static int valueOf(Piece black_king, Piece white_king,

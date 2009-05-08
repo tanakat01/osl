@@ -96,7 +96,7 @@ void osl::search::StateElements::addMyMove(osl::Move move)
     Ptype capturePtype=move.capturePtype();
     if(capturePtype!=PTYPE_EMPTY){
       subOpBoard(move.to(),move.capturePtypeO());
-      subStand(unpromote(getPtype(move.capturePtypeO()))); // Áê¼ê¤Ë¤È¤Ã¤Æ
+      subStand(unpromote(getPtype(move.capturePtypeO()))); // ç›¸æ‰‹ã«ã¨ã£ã¦
       addMyBoard(move.to(),move.ptypeO());
       subMyBoard(move.from(),move.oldPtypeO());
     }
@@ -116,7 +116,7 @@ void osl::search::StateElements::addOpMove(osl::Move move)
     Ptype capturePtype=move.capturePtype();
     if(capturePtype!=PTYPE_EMPTY){
       subMyBoard(move.to(),move.capturePtypeO());
-      addStand(unpromote(getPtype(move.capturePtypeO()))); // Áê¼ê¤Ë¤È¤Ã¤Æ
+      addStand(unpromote(getPtype(move.capturePtypeO()))); // ç›¸æ‰‹ã«ã¨ã£ã¦
       addOpBoard(move.to(),move.ptypeO());
       subOpBoard(move.from(),move.oldPtypeO());
     }
@@ -148,7 +148,7 @@ validSimpleMove(osl::state::NumEffectState const& state,
 }
 
 /**
- * ¤³¤Á¤é¤Ïstate¤ËlastMove¤òapply¤·¤¿¸å¤Ë²ÄÇ½¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯¤ò¤ª¤³¤Ê¤¦¡¥
+ * ã“ã¡ã‚‰ã¯stateã«lastMoveã‚’applyã—ãŸå¾Œã«å¯èƒ½ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã‚’ãŠã“ãªã†ï¼
  */
 template<osl::Player P>
 bool osl::search::StateElements::
@@ -302,8 +302,8 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	  if(validCaptureMove<P>(state,myOnboardMinus[0],myOnboardPlus[0],opOnboardMinus[0])){
 	    StandElements localStand(stand);
 	    Ptype capturePtype=unpromote(getPtype(opOnboardMinus[0].ptypeO()));
-	    // altP¤Ë´Ø¤·¤Æ¸º¤ê¤¹¤®¤¿Ê¬¤òÁı¤ä¤¹?
-	    // Áê¼ê¤Ë¼è¤Ã¤Æ¸º¤Ã¤Æ¤¤¤ë¤Ï¤º¤Ê¤Î¤Ç¡¤¤½¤ì¤ò¥­¥ã¥ó¥»¥ë¤¹¤ë
+	    // altPã«é–¢ã—ã¦æ¸›ã‚Šã™ããŸåˆ†ã‚’å¢—ã‚„ã™?
+	    // ç›¸æ‰‹ã«å–ã£ã¦æ¸›ã£ã¦ã„ã‚‹ã¯ãšãªã®ã§ï¼Œãã‚Œã‚’ã‚­ãƒ£ãƒ³ã‚»ãƒ«ã™ã‚‹
 	    localStand.add(capturePtype);
 	    return localStand.geZero();
 	  }
@@ -322,7 +322,7 @@ bool osl::search::StateElements::canReject(osl::state::NumEffectState const& sta
 	  if(validCaptureMove<altP>(state,opOnboardPlus[0],opOnboardMinus[0],myOnboardPlus[0])){
 	    StandElements localStand(stand);
 	    Ptype capturePtype=unpromote(getPtype(myOnboardPlus[0].ptypeO()));
-	    // ¼¡¤Îmove¤ò¼Â¹Ô¤¹¤ë¤ÈÁê¼ê¤Ë¼è¤Ã¤Æ¤ÏÁı¤¨¤ë¡¥
+	    // æ¬¡ã®moveã‚’å®Ÿè¡Œã™ã‚‹ã¨ç›¸æ‰‹ã«å–ã£ã¦ã¯å¢—ãˆã‚‹ï¼
 	    localStand.add(capturePtype);
 	    return localStand.gegtZero(notRejectSennichite);
 	  }

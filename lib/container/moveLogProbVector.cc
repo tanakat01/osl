@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <iostream>
 
-// ��̩��������ä�ɬ�פǤϤʤ�
+// 厳密な整列は特に必要ではない
 // #define RIGID_SORT_OF_MOVE
 
 #ifndef MINIMAL

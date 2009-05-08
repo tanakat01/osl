@@ -19,7 +19,7 @@ namespace osl
   namespace game_playing
   {
     /**
-     * WeightedBook¤ÎÄÉÀ×
+     * WeightedBookã®è¿½è·¡
      */
     class WeightTracer : public OpeningBookTracer
     {

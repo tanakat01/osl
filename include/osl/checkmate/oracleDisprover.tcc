@@ -13,14 +13,14 @@
 #include "osl/apply_move/applyMoveWithPath.h"
 #include <iostream>
 
-// ÉÔÊÑ¾ò·ï: (! record->needMoveGeneration()) ¤Î»ş¤Ï¼êÀ¸À®¤¬½ªÎ»¤·¤Æ¤¤¤ë¤³¤È
+// ä¸å¤‰æ¡ä»¶: (! record->needMoveGeneration()) ã®æ™‚ã¯æ‰‹ç”ŸæˆãŒçµ‚äº†ã—ã¦ã„ã‚‹ã“ã¨
 namespace osl
 {
   namespace checkmate
   {
     /**
-     * OracleDisprover::defense ¤ò¸Æ¤Öhelper
-     * @param P ¹¶·âÂ¦
+     * OracleDisprover::defense ã‚’å‘¼ã¶helper
+     * @param P æ”»æ’ƒå´
      */
     template <Player P, class Disprover>
     struct OracleDisproverDefense
@@ -42,8 +42,8 @@ namespace osl
     };
 
     /**
-     * OracleDisprover::attack ¤ò¸Æ¤Öhelper
-     * @param P ¹¶·âÂ¦
+     * OracleDisprover::attack ã‚’å‘¼ã¶helper
+     * @param P æ”»æ’ƒå´
      */
     template <Player P, class Disprover>
     struct OracleDisproverAttack
@@ -187,7 +187,7 @@ attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
 #ifndef NDEBUG
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  // Æ¨¤²¤ë¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿¾ì¹ç
+  // é€ƒã’ã‚‹æ‰‹ã«ãªã£ã¦ã„ãªã‹ã£ãŸå ´åˆ
   check_assert(! state->hasEffectBy(P,targetKingPosition));
 #endif
 
@@ -223,7 +223,7 @@ attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
   ProofDisproof bestResultInSolved = record->bestResultInSolved;
 examine_moves:
   int disproved = 0;
-  unsigned int sum_disproof = 0;	// ¾ÚÌÀ¼ºÇÔ¤¬¤¢¤Ã¤¿¤«¤É¤¦¤«¤Ë¤â»È¤¦
+  unsigned int sum_disproof = 0;	// è¨¼æ˜å¤±æ•—ãŒã‚ã£ãŸã‹ã©ã†ã‹ã«ã‚‚ä½¿ã†
   unsigned int min_proof = ProofDisproof::PROOF_LIMIT;
 
   HashKey new_key;
@@ -233,7 +233,7 @@ examine_moves:
        p!=record->moves.end(); ++p)
   {
     check_assert(p->move.player() == P);
-    if (! record->filter.isTarget(p->flags)) // ÉÔÀ®¤Ê¤É
+    if (! record->filter.isTarget(p->flags)) // ä¸æˆãªã©
       continue;
     new_key = key.newHashWithMove(p->move);
     new_path = PathEncoding(path, p->move);
@@ -431,7 +431,7 @@ confirmNoEscape(CheckHashRecord *record)
     check_assert(record->isConsistent());
     return;
   }
-  // safe move ¤Ê¤é¤³¤³¤Î½èÍı¤ÏÉÔÍ×
+  // safe move ãªã‚‰ã“ã“ã®å‡¦ç†ã¯ä¸è¦
 }
 
 template <class Table>
@@ -454,8 +454,8 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
   const Position attack_king_position=(*state).template getKingPosition<P>();
   const Position defense_king_position=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
   check_assert(attack_king_position.isPieceStand()
-	       || ! state->hasEffectBy(alt(P),attack_king_position)); // ²¦¼ê¤ò¤«¤±¤¿¤é¼«¶Ì¤¬¼è¤é¤ì¤ë
-  check_assert(state->hasEffectBy(P,defense_king_position)); // ²¦¼ê¤Ë¤Ê¤Ã¤Æ¤Ê¤¤
+	       || ! state->hasEffectBy(alt(P),attack_king_position)); // ç‹æ‰‹ã‚’ã‹ã‘ãŸã‚‰è‡ªç‰ãŒå–ã‚‰ã‚Œã‚‹
+  check_assert(state->hasEffectBy(P,defense_king_position)); // ç‹æ‰‹ã«ãªã£ã¦ãªã„
 #endif
   if (oracle.guide->proofDisproof() == ProofDisproof::NoEscape())
   {
@@ -487,7 +487,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
   
   if (oracle.best_move.isInvalid())
   {
-    // TODO: ¤³¤ÎÊ¬´ô¤Ï»öÁ°¤Ë¤È¤ì¤½¤¦¤Êµ¤¤¬¤¹¤ë
+    // TODO: ã“ã®åˆ†å²ã¯äº‹å‰ã«ã¨ã‚Œãã†ãªæ°—ãŒã™ã‚‹
     CheckmateRecorder::setLeaveReason("empty defense oracle");
     return;
   }
@@ -528,7 +528,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
   HashKey new_key = key.newHashWithMove(escape_move);
   PathEncoding new_path(path, escape_move);
   
-  if (! record->hasBestMove()) // ¹çË¡¤Ê¼õ¼ê¤Ç¤Ê¤«¤Ã¤¿¾ì¹ç¤Ê¤É
+  if (! record->hasBestMove()) // åˆæ³•ãªå—æ‰‹ã§ãªã‹ã£ãŸå ´åˆãªã©
     goto failure_end;
   check_assert(record->hasBestMove()
 	       && (record->getBestMove()->move == escape_move));
@@ -643,7 +643,7 @@ defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle)
     if (! pdp.isFinal())
     {
       best_move_proof = pdp.proof();
-      best_move_disproof = pdp.disproof(); // ËÜÅö¤ÏÁ´¤Æ¤Îmin¤À¤¬¡¤ÂåÍÑ
+      best_move_disproof = pdp.disproof(); // æœ¬å½“ã¯å…¨ã¦ã®minã ãŒï¼Œä»£ç”¨
     }
   }
   record->bestMove = 0;

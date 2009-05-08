@@ -15,7 +15,7 @@
 #include "osl/container/tripleInt.h"
 
 #define USE_TEST_PROGRESS
-// TestProgress¤¬³Ø½¬²ÄÇ½¤Ê¾ì¹ç¤ËÄêµÁ (¸½ºß¤ÏoslÂ¦¤ËÊÑ¹¹¤Ï¤Ê¤¤¤Î¤Ç¾ï¤ËÄêµÁ)
+// TestProgressãŒå­¦ç¿’å¯èƒ½ãªå ´åˆã«å®šç¾© (ç¾åœ¨ã¯oslå´ã«å¤‰æ›´ã¯ãªã„ã®ã§å¸¸ã«å®šç¾©)
 #define LEARN_TEST_PROGRESS
 
 namespace osl

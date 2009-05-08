@@ -14,18 +14,18 @@ template <osl::Player Turn>
 bool
 osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
 {
-  //¼êÈÖ, »ı»ş´Ö¤Ï¾ÊÎ¬
+  //æ‰‹ç•ª, æŒæ™‚é–“ã¯çœç•¥
   assert(Turn == state.getTurn());
   const Position myKingPosition
     = state.getKingPosition(Turn);
 
-  //²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¤«
+  //ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„ã‹
   if ( state.hasEffectBy(alt(Turn), myKingPosition) )
     return false;
 
-  //¼«¶Ì¤¬Å¨¿Ø¤Ë¤¤¤ë¤«
-  //Àè¼ê¤Ê¤é1~3
-  //¸å¼ê¤Ê¤é7~9
+  //è‡ªç‰ãŒæ•µé™£ã«ã„ã‚‹ã‹
+  //å…ˆæ‰‹ãªã‚‰1~3
+  //å¾Œæ‰‹ãªã‚‰7~9
   const int y = myKingPosition.y();
   const int enemyCampMin = (Turn==BLACK) ? 1 : 7;
   const int enemyCampMax = enemyCampMin + 2;
@@ -33,11 +33,11 @@ osl::enter_king::EnterKing::canDeclareWin(const NumEffectState& state)
   if( (y < enemyCampMin) || (y > enemyCampMax) )
     return false;
 
-  // Å¨¿Ø¤Ë¼«Ê¬¤Î¶ğ¤¬10Ëç°Ê¾å (¼«¶Ì¤ò½ü¤¤¤Æ) ¤¢¤ë¤«
-  // ¶ğ¤ÎÅÀ¿ô¤ò´ªÄê¤¹¤ë.  (ÂĞ¾İ: Å¨¿Ø¤Î¶ğ + »ı¶ğ)
-  // Âç¶ğ¤ò5ÅÀ¤È¤·¤Æ, Àè¼ê¤Ï28ÅÀ, ¸å¼ê¤Ê¤é27ÅÀÉ¬Í×
+  // æ•µé™£ã«è‡ªåˆ†ã®é§’ãŒ10æšä»¥ä¸Š (è‡ªç‰ã‚’é™¤ã„ã¦) ã‚ã‚‹ã‹
+  // é§’ã®ç‚¹æ•°ã‚’å‹˜å®šã™ã‚‹.  (å¯¾è±¡: æ•µé™£ã®é§’ + æŒé§’)
+  // å¤§é§’ã‚’5ç‚¹ã¨ã—ã¦, å…ˆæ‰‹ã¯28ç‚¹, å¾Œæ‰‹ãªã‚‰27ç‚¹å¿…è¦
   int countPiece = 0;
-  int onEnemyCamp = -1; // ¼«¶Ì¤ÎÊ¬¤òÍ½¤á°ú¤¤¤Æ¤ª¤¯
+  int onEnemyCamp = -1; // è‡ªç‰ã®åˆ†ã‚’äºˆã‚å¼•ã„ã¦ãŠã
 
   for (int i = enemyCampMin; i <= enemyCampMax; i++)
     for (int j=1; j<=9; j++){

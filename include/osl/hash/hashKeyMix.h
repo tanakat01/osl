@@ -9,9 +9,9 @@ namespace osl
 namespace hash
 {
   /**
-   * 2¤Ä¤ÎhashKey(¤¿¤È¤¨¤ĞHashKey32¤ÈHashKey64)¤òÊİ»ı¤·¤Æ¡¤
-   * ¾ï¤ËÆ±¤¸·ë²Ì(ÊÒÊı¤Ç°ìÃ×¤·¤ÆÊÒÊı¤Ç°ìÃ×¤·¤Ê¤¤¤³¤È¤¬¤Ê¤¤)¤Ç¤¢¤ë¤³¤È¤ò
-   * assert¤Ç³ÎÇ§¤·¤Ê¤¬¤éÆ°¤¯HashKey
+   * 2ã¤ã®hashKey(ãŸã¨ãˆã°HashKey32ã¨HashKey64)ã‚’ä¿æŒã—ã¦ï¼Œ
+   * å¸¸ã«åŒã˜çµæœ(ç‰‡æ–¹ã§ä¸€è‡´ã—ã¦ç‰‡æ–¹ã§ä¸€è‡´ã—ãªã„ã“ã¨ãŒãªã„)ã§ã‚ã‚‹ã“ã¨ã‚’
+   * assertã§ç¢ºèªã—ãªãŒã‚‰å‹•ãHashKey
    */
   template<typename hash1_t,typename hash2_t>
   class HashKeyMix{
@@ -85,7 +85,7 @@ namespace hash
       return ret;
     }
     /**
-     * ¤³¤³¤Î½ç½ø¤ÏsetÅù¤ËÆş¤ì¤ë¤¿¤á¤À¤±¤Ë»È¤¦¤Î¤Ç¡¤´°Á´¤Ë°ìÃ×¤¹¤ëÉ¬Í×¤Ï¤Ê¤¤
+     * ã“ã“ã®é †åºã¯setç­‰ã«å…¥ã‚Œã‚‹ãŸã‚ã ã‘ã«ä½¿ã†ã®ã§ï¼Œå®Œå…¨ã«ä¸€è‡´ã™ã‚‹å¿…è¦ã¯ãªã„
      */
     friend bool operator<(HashKeyMix const& l, HashKeyMix const& r){
       bool ret=(l.getHash1()<r.getHash1());

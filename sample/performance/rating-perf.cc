@@ -19,7 +19,7 @@ using namespace osl::rating;
 
 /**
  * @file 
- * rating�ղä�®�٤�¬��
+ * rating付加の速度を測る
  */
 
 void usage(const char *prog)

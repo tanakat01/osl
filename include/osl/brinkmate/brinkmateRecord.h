@@ -14,10 +14,10 @@ namespace osl
       /** sentinel */
       WORST_DEFENSE,
       CHECKMATE,
-      /** └╡д╖д╡д╧е╤ещесб╝е┐░═┬╕ */
+      /** цнгуБЧуБХуБпуГСуГйуГбуГ╝уВ┐ф╛ЭхнШ */
       BRINKMATE,
       UNKNOWN,
-      /** └╡д╖д╡д╧е╤ещесб╝е┐░═┬╕ */
+      /** цнгуБЧуБХуБпуГСуГйуГбуГ╝уВ┐ф╛ЭхнШ */
       NOT_BRINKMATE,
       LOOP_DETECTION,
       INVERSE_CHECKMATE,

@@ -26,7 +26,7 @@ namespace osl
   namespace game_playing
   {
     /**
-     * State ¤ÈÀéÆü¼ê¾õÂÖ¤Ê¤É¤ò°ì¸µ´ÉÍı
+     * State ã¨åƒæ—¥æ‰‹çŠ¶æ…‹ãªã©ã‚’ä¸€å…ƒç®¡ç†
      */
     class GameState
     {
@@ -53,9 +53,9 @@ namespace osl
       const SimpleState& getInitialState() const;
 
       /**
-       * GameState ¤Î¥³¥Ô¡¼¤òºî¤ë¡¥
-       * ¸½ºß¤Î¶ÉÌÌ¤ò½é´ü¶ÉÌÌ¤È¤·¤Æ°·¤¦¤¿¤á¡¤
-       * pushMove¤·¤Ê¤¤¸Â¤êpopMove¤Ï¤Ç¤­¤Ê¤¤
+       * GameState ã®ã‚³ãƒ”ãƒ¼ã‚’ä½œã‚‹ï¼
+       * ç¾åœ¨ã®å±€é¢ã‚’åˆæœŸå±€é¢ã¨ã—ã¦æ‰±ã†ãŸã‚ï¼Œ
+       * pushMoveã—ãªã„é™ã‚ŠpopMoveã¯ã§ããªã„
        */
       const boost::shared_ptr<GameState> clone() const;
 

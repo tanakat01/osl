@@ -171,7 +171,7 @@ SearchAllMoves::setUp(const GameState& main_state,
   {
     player.reset(dynamic_cast<SearchPlayer*>(main_player.clone()));
     player->setVerbose(1);
-    player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 ¤ÎÈ¾Ê¬
+    player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 ã®åŠåˆ†
     state = main_state.clone();
     generator.reset(new Generator(*state, *player, *this, standard_seconds));
     seconds = standard_seconds;
@@ -243,7 +243,7 @@ SearchAllMoves::testMove(Move predicted_move)
   }
   catch (std::exception& e)
   {
-    // TODO table full ¤Ïclear?
+    // TODO table full ã¯clear?
     std::cerr << "error in speculative thread " << e.what() << "\n";
     stop_flag = true;
     NonBlockDelete::deleteAll();

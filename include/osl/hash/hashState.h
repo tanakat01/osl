@@ -16,7 +16,7 @@ namespace hash
   class HashState : public State
   {
   public:
-    /** ·Ñ¾µ¤·¤¿¥¯¥é¥¹¤«¤é hash ¤ò¼ÂÁõ¤·¤¿ÀèÁÄ¤ò¼è¤ê½Ğ¤¹¤¿¤á¤Ë»ÈÍÑ¤¹¤ë */
+    /** ç¶™æ‰¿ã—ãŸã‚¯ãƒ©ã‚¹ã‹ã‚‰ hash ã‚’å®Ÿè£…ã—ãŸå…ˆç¥–ã‚’å–ã‚Šå‡ºã™ãŸã‚ã«ä½¿ç”¨ã™ã‚‹ */
     typedef HashState hash_state_t;
   private:
     HashKey hash;
@@ -58,7 +58,7 @@ namespace hash
   {
     if (s1.getHash() != s2.getHash())
       return false;
-    // assert¤òÆş¤ì¤¿¤¤¤¬
+    // assertã‚’å…¥ã‚ŒãŸã„ãŒ
     return true;
   }
 
@@ -72,7 +72,7 @@ namespace hash
   namespace apply_move
   {
   /**
-   * default ÈÇ¤ËÈæ¤Ù¤Æ hash ¤ÎºÆ·×»»¤ò¥µ¥Ü¤Ã¤Æ¤¤¤ë 
+   * default ç‰ˆã«æ¯”ã¹ã¦ hash ã®å†è¨ˆç®—ã‚’ã‚µãƒœã£ã¦ã„ã‚‹ 
    */
   template <Player P,typename Base>
   struct ApplyDoUndoSimpleMove<P,hash::HashState<Base> >

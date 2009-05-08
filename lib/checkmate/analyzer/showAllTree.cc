@@ -88,7 +88,7 @@ ShowAllTree::show(const CheckHashRecord *record,
   if (/*writer.getDepth()*/
     record->distance < maxDepth)
   {
-    // ËöÃ¼¥Î¡¼¥É¤ò¤Þ¤È¤á¤ÆÉ½¼¨
+    // æœ«ç«¯ãƒŽãƒ¼ãƒ‰ã‚’ã¾ã¨ã‚ã¦è¡¨ç¤º
     if (showTerminalMoves)
     {
       MoveVector moves;
@@ -100,7 +100,7 @@ ShowAllTree::show(const CheckHashRecord *record,
       }
       writer.showMoves(moves);
     }
-    // Å¸³«¤·¤¿¥Î¡¼¥É¤ò proof number ½ç¤ËÉ½¼¨ (ËÜÅö¤Ï¹¶Êý¼õÊý¤ò¹ÍÎ¸)
+    // å±•é–‹ã—ãŸãƒŽãƒ¼ãƒ‰ã‚’ proof number é †ã«è¡¨ç¤º (æœ¬å½“ã¯æ”»æ–¹å—æ–¹ã‚’è€ƒæ…®)
     CheckMoveMap m;
     for (CheckMoveList::const_iterator p=record->moves.begin(); 
 	 p!=record->moves.end(); ++p)

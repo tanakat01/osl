@@ -26,9 +26,9 @@ namespace osl
     {
       MoveLogProbVectorBase::push_back(first, last);
     }
-    /** ³ÎÎ¨¤¬¹â¤¤½ç¤Ësort */
+    /** ç¢ºç‡ãŒé«˜ã„é †ã«sort */
     void sortByProbability();
-    /** ³ÎÎ¨¤¬Äã¤¤½ç¤Ësort */
+    /** ç¢ºç‡ãŒä½ã„é †ã«sort */
     void sortByProbabilityReverse();
     const MoveLogProb* find(Move) const;
   };

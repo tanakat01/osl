@@ -124,7 +124,7 @@ push(const NumEffectState& state, Move move)
   HashKey key(state);
   key = key.newHashWithMove(move);
 
-  // »Ø¤·¤¿¸å¤Î²¦¼ê¤ò¸¡½Ğ
+  // æŒ‡ã—ãŸå¾Œã®ç‹æ‰‹ã‚’æ¤œå‡º
   using namespace move_classifier;
   const bool is_check 
     = (!move.isPass()) && PlayerMoveAdaptor<Check>::isMember(state, move);
@@ -187,7 +187,7 @@ isSennichite(const NumEffectState& state, Move move) const
   if (p == table->end())
     return Sennichite::NORMAL();
 
-  // ¸½ºß3¤À¤È¼¡¤Ç4
+  // ç¾åœ¨3ã ã¨æ¬¡ã§4
   if (p->second.size() < 3)
     return Sennichite::NORMAL();
   return isAlmostSennichite(key);

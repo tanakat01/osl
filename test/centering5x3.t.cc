@@ -67,7 +67,7 @@ void Centering5x3Test::testXY()
 			     center);
 	CPPUNIT_ASSERT(inSafeRegion5x3(center));
 	CPPUNIT_ASSERT((! inSafeRegion5x3(target))
-		       || (target == center)); // °ÜÆ°¤ÎÉ¬Í×¤¬¤Ê¤¤¤â¤Î¤Ï¤½¤Î¤Ş¤Ş
+		       || (target == center)); // ç§»å‹•ã®å¿…è¦ãŒãªã„ã‚‚ã®ã¯ãã®ã¾ã¾
       }
       else
       {

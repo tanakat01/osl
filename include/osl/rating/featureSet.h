@@ -31,17 +31,17 @@ namespace osl
     class SendOffGroup;
     class FeatureSet : boost::noncopyable
     {
-      // range ¤Ï Group¤Î¥á¥ó¥Ğ¡¼¤Ë¤·¤¿Êı¤¬åºÎï¤Êµ¤¤â
+      // range ã¯ Groupã®ãƒ¡ãƒ³ãƒãƒ¼ã«ã—ãŸæ–¹ãŒç¶ºéº—ãªæ°—ã‚‚
       boost::ptr_vector<Group> groups;
       vector<char> effective_in_check;
       vector<Feature*> features;	// acquaintance
       vector<range_t> ranges;
       vector<double> weights;
       vector<int> weightslog10;
-      /** makeRate¤ÇÆÃÊÌ°·¤¤¤Îgroup */
+      /** makeRateã§ç‰¹åˆ¥æ‰±ã„ã®group */
       int capture_group, checkmate_if_capture_group, sendoff_group;
       vector<char> normal_groups;
-      /** Åı·×Â¬ÄêÍÑ */
+      /** çµ±è¨ˆæ¸¬å®šç”¨ */
       mutable vector<CArray<stat::Average,8> > frequency;
       mutable vector<CArray<stat::Variance,8> > variance_match;
       mutable vector<stat::Variance> variance_all;
@@ -99,13 +99,13 @@ namespace osl
       static const StandardFeatureSet& instance();
     };
 
-    /** ¶ğÆÀ¤Î¤ß*/
+    /** é§’å¾—ã®ã¿*/
     class CaptureSet : public FeatureSet
     {
     public:
       explicit CaptureSet(bool allow_load_failure=false);
     };
-    /** ¶ğÆÀ¤Î¤ß*/
+    /** é§’å¾—ã®ã¿*/
     class TacticalSet : public FeatureSet
     {
     public:

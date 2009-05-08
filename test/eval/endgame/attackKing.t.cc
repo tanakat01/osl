@@ -78,7 +78,7 @@ void EndgameAttackKingTest::testPawnLance()
 
   const Position p58(5,8);
   const Position p52(5,2);
-  // 1¤Ä¤·¤«Æ°¤±¤Ê¤¤¹á¤ÏÊâ¤ÈÆ±¤¸ÅÀ¿ô
+  // 1ã¤ã—ã‹å‹•ã‘ãªã„é¦™ã¯æ­©ã¨åŒã˜ç‚¹æ•°
   CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
 					   p58),
 		       AttackKing::valueOf(black_king, newPtypeO(WHITE,LANCE), 
@@ -92,7 +92,7 @@ void EndgameAttackKingTest::testPawnLance()
   CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(BLACK,PAWN), p58)
 		<= AttackKing::valueOf(black_king, newPtypeO(BLACK,LANCE), p58));
 
-  // ¸å¼ê¶Ì¤Ç¤âÆ±¤¸
+  // å¾Œæ‰‹ç‰ã§ã‚‚åŒã˜
   CPPUNIT_ASSERT_EQUAL(AttackKing::valueOf(white_king, newPtypeO(WHITE,PAWN), 
 					   p58),
 		       AttackKing::valueOf(white_king, newPtypeO(WHITE,LANCE), 
@@ -117,7 +117,7 @@ void EndgameAttackKingTest::testGold()
   const Position p52(5,2);
   const Position p58(5,8);
   const Position p59(5,9);
-  // 1ÃÊÌÜ¸ºÅÀ
+  // 1æ®µç›®æ¸›ç‚¹
   CPPUNIT_ASSERT(AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p58)
 		 < AttackKing::valueOf(black_king, newPtypeO(WHITE,GOLD), p59));
   CPPUNIT_ASSERT(AttackKing::valueOf(white_king, newPtypeO(BLACK,GOLD), p52)
@@ -133,7 +133,7 @@ void EndgameAttackKingTest::testDirection(Ptype ptype)
   const Position up(4,4);
   const Position down(4,6);
 
-  // ¾å¤«¤éÍŞ¤¨¤ëÊı¤¬ÅÀ¿ô¤¬¹â¤¤
+  // ä¸Šã‹ã‚‰æŠ‘ãˆã‚‹æ–¹ãŒç‚¹æ•°ãŒé«˜ã„
   const int white_attack_front
     = AttackKing::valueOf(black_king, newPtypeO(WHITE,ptype), up);
   const int white_attack_back
@@ -147,7 +147,7 @@ void EndgameAttackKingTest::testDirection(Ptype ptype)
   CPPUNIT_ASSERT(betterThan(WHITE, white_attack_front, white_attack_back));
   CPPUNIT_ASSERT(betterThan(BLACK, black_attack_front, black_attack_back));
 
-  // ÂĞ¾ÎÀ­
+  // å¯¾ç§°æ€§
   CPPUNIT_ASSERT_EQUAL(black_attack_front, -white_attack_front);
   CPPUNIT_ASSERT_EQUAL(black_attack_back,  -white_attack_back);
 }
@@ -176,7 +176,7 @@ void EndgameAttackKingTest::testShow()
   const Position king_position(5,5);
   const Piece black_king = Piece::makeKing(BLACK, king_position);
   const Piece white_king = Piece::makeKing(WHITE, king_position);
-  // debug ÍÑ
+  // debug ç”¨
   for (int y=1; y<=9; ++y) 
   {
     for (int x=1; x<=9; ++x) 

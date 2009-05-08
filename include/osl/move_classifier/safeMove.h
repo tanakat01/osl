@@ -13,8 +13,8 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * ���������֤ζ̤˲��꤬�����äƤ��ʤ����֤Ǽ�����Ǥʤ����Ȥ�����å�.
-     * DropMove�λ��ˤϸƤ٤ʤ�
+     * 元々，手番の玉に王手がかかっていない状態で自殺手でないことをチェック.
+     * DropMoveの時には呼べない
      */
     template <Player P>
     struct SafeMove
@@ -25,8 +25,8 @@ namespace osl
 	assert(! from.isPieceStand());
 	assert(state.getPieceOnBoard(from).owner() == P);
 	/**
-	 * �������꤬�����äƤ��ʤ��Ȳ��ꤷ�Ƥ���Τǡ���ʬ��
-	 * �����������hasEffectBy��ƤФʤ��Ƥ��ɤ�
+	 * 元々王手がかかっていないと仮定しているので，自分を
+	 * 取り除いた上でhasEffectByを呼ばなくても良い
 	 */
 	if (ptype==KING)
 	  return ! state.template hasEffectBy<PlayerTraits<P>::opponent>(to);

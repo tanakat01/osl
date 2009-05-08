@@ -17,7 +17,7 @@ extern bool isShortTest;
 class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(CheckmateFixedDepthSearcherTest);
-  // ¤³¤³¤Ë(¥Æ¥¹¥È¤Î¤¿¤á¤Î)¥á¥½¥Ã¥É¤òÎóµó¤¹¤ë¡¥
+  // ã“ã“ã«(ãƒ†ã‚¹ãƒˆã®ãŸã‚ã®)ãƒ¡ã‚½ãƒƒãƒ‰ã‚’åˆ—æŒ™ã™ã‚‹ï¼
   CPPUNIT_TEST(testZero);
   CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testThree);
@@ -303,7 +303,7 @@ void CheckmateFixedDepthSearcherTest::testProofPieces()
 void CheckmateFixedDepthSearcherTest::testSuicide()
 {
   {
-    // Æ¨¤²¤ë¤Ä¤â¤ê¤¬Æ¨¤²¤Æ¤¤¤Ê¤¤¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+    // é€ƒã’ã‚‹ã¤ã‚‚ã‚ŠãŒé€ƒã’ã¦ã„ãªã„æ‰‹ã¯ç”Ÿæˆã—ãªã„
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  * +KI+KI-OU\n"
 			   "P2 *  *  *  *  *  *  * -KI * \n"
@@ -323,7 +323,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
   {
-    // Æ¨¤²¤ë¤Ä¤â¤ê¤¬Æ¨¤²¤Æ¤¤¤Ê¤¤¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+    // é€ƒã’ã‚‹ã¤ã‚‚ã‚ŠãŒé€ƒã’ã¦ã„ãªã„æ‰‹ã¯ç”Ÿæˆã—ãªã„
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  * +KI+HI-OU * \n"
 			   "P2 *  *  *  *  *  * -FU-FU-FU\n"
@@ -343,7 +343,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::NoEscape(),pdp);
   }
   {
-    // open¤Ê¼«»¦¼ê
+    // openãªè‡ªæ®ºæ‰‹
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  *  * -OU-KA\n"
 			   "P2 *  *  *  *  *  *  *  *  * \n"
@@ -364,7 +364,7 @@ void CheckmateFixedDepthSearcherTest::testSuicide()
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess() && !pdp.isCheckmateFail());
   }
   {
-    // ²¦¤¬Æ°¤¯¼«»¦¼ê
+    // ç‹ãŒå‹•ãè‡ªæ®ºæ‰‹
     NumEffectState state(CsaString(
 			   "P1 *  *  * -KY * -KY * -OU * \n"
 			   "P2 *  *  *  *  *  *  *  *  * \n"
@@ -402,7 +402,7 @@ void CheckmateFixedDepthSearcherTest::testCheckInCheck()
 			   "P+00KI00KI00GI00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
 			   "P-00KI00KI00KE00KE00KE00KE\n"
 			   "-\n").getInitialState());
-    // 98¶â¤Î°ì¼êµÍ¤Ç¤Ï¤¢¤ë¤±¤É
+    // 98é‡‘ã®ä¸€æ‰‹è©°ã§ã¯ã‚ã‚‹ã‘ã©
     FixedDepthSearcher searcher(state);
     Move best_move;
     ProofDisproof pdp=searcher.hasCheckmateMove<WHITE>(0, best_move);

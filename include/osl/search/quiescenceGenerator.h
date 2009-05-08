@@ -21,20 +21,20 @@ namespace osl
   namespace search
   {
     /**
-     * QuiescenceSearch ¤Ç»È¤¦»Ø¼êÀ¸À®
+     * QuiescenceSearch ã§ä½¿ã†æŒ‡æ‰‹ç”Ÿæˆ
      */
     template <Player P>
     struct QuiescenceGenerator
     {
       /**
-       * P ¤¬Å¨¤Î PTYPE ¤ò¼è¤ë¼ê¤òÀ¸À®¤¹¤ë¡¥
-       * @param dont_capture ¤³¤ì¤ò¼è¤ë¼ê¤Ï½ü¤¯
+       * P ãŒæ•µã® PTYPE ã‚’å–ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹ï¼
+       * @param dont_capture ã“ã‚Œã‚’å–ã‚‹æ‰‹ã¯é™¤ã
        */
       template <Ptype PTYPE, bool has_dont_capture>
       static void capture(const NumEffectState&,
 			  MoveVector& moves, Piece dont_capture);
       /**
-       * P ¤¬Å¨¤Î target ¤ò¼è¤ë¼ê¤òÀ¸À®¤¹¤ë¡¥
+       * P ãŒæ•µã® target ã‚’å–ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹ï¼
        */
       static void capture(const NumEffectState&,
 			  Position target, MoveVector& moves);
@@ -57,13 +57,13 @@ namespace osl
 				   MoveVector& moves); 
       static void escapeAll(const NumEffectState& state, MoveVector& moves); 
       /**
-       * @param escape KING°Ê³°¤Î¶ğ
+       * @param escape KINGä»¥å¤–ã®é§’
        */
       static void escapeNormalPiece(const NumEffectState& state, 
 				    Piece escape, MoveVector& moves,
 				    bool add_support_only=false); 
       /**
-       * Ä¾Á°¤Ë»Ø¼ê¤«¤éÆ¨¤²¤ë
+       * ç›´å‰ã«æŒ‡æ‰‹ã‹ã‚‰é€ƒã’ã‚‹
        */
       template <class EvalT>
       static void escapeFromLastMove(const NumEffectState& state, 
@@ -72,7 +72,7 @@ namespace osl
       static void escapeFromLastMoveOtherThanPawn(const NumEffectState& state, 
 				     Move last_move, MoveVector& moves); 
       /**
-       * @return Íø¤­¤Î¤Ê¤¤¾ì½ê¤Ë°ÜÆ°²ÄÇ½
+       * @return åˆ©ãã®ãªã„å ´æ‰€ã«ç§»å‹•å¯èƒ½
        */
       static bool escapeByMoveOnly(const NumEffectState& state, 
 				   Piece piece, MoveVector& moves); 
@@ -86,7 +86,7 @@ namespace osl
       static void attackKnightWithPawn(const NumEffectState& state,
 				       PieceMask pins, MoveVector& moves); 
       /**
-       * ³Ñ¤¬Á°¤Ë¿Ê¤à. ÇÁ¤¤¤ÆÀ®¤ò¼õ¤±¤Ë¤¯¤¤ÆÉ¤ßÈ´¤±¤òËÉ¤°
+       * è§’ãŒå‰ã«é€²ã‚€. è¦—ã„ã¦æˆã‚’å—ã‘ã«ãã„èª­ã¿æŠœã‘ã‚’é˜²ã
        */
       static void advanceBishop(const NumEffectState& state, 
 				MoveVector& moves); 

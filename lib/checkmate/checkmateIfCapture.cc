@@ -32,7 +32,7 @@ CheckmateIfCapture::cannotCapture(NumEffectState& state,
 				  Position last_to, int depth)
 {
   if (state.inCheck(alt(state.getTurn())))
-    return false;		// Á°¤Î¼ê¤¬¼«»¦
+    return false;		// å‰ã®æ‰‹ãŒè‡ªæ®º
 
   using namespace move_generator;
   using namespace move_action;

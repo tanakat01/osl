@@ -69,7 +69,7 @@ namespace osl
 	  std::cerr << ">> " << depth << " " << moves[depth] << "\n";
 	DoUndoMoveLock lock(stateByLock, moves[depth]);
 	Helper helper(this);
-	ApplyMoveOfTurn::doUndoMove(state, moves[depth], helper); // ¤³¤³¤Çdepth Áý¤¨¤ë
+	ApplyMoveOfTurn::doUndoMove(state, moves[depth], helper); // ã“ã“ã§depth å¢—ãˆã‚‹
 	--depth;
 	if (verbose)
 	  std::cerr << "<< " << depth << "\n";

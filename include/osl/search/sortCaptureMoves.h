@@ -14,16 +14,16 @@ namespace osl
   namespace search
   {
     /**
-     * °Â¤¤¶ğ¤Î½ç¤Ësort ¤¹¤ë.
+     * å®‰ã„é§’ã®é †ã«sort ã™ã‚‹.
      */
     struct SortCaptureMoves
     {
-      /** ¼è¤êÊÖ¤·¤ò¹ÍÎ¸¤¹¤ë¡¥*/
+      /** å–ã‚Šè¿”ã—ã‚’è€ƒæ…®ã™ã‚‹ï¼*/
       static void sortByTakeBack(const NumEffectState& state, 
 				 container::MoveVector& moves);
-      /** ¼è¤ë¶ğ¤Ï¹Í¤¨¤Ê¤¤¡¥*/
+      /** å–ã‚‹é§’ã¯è€ƒãˆãªã„ï¼*/
       static void sortByMovingPiece(container::MoveVector& moves);
-      /** ¼è¤ë¶ğ¤Ï¹Í¤¨¤Ê¤¤¡¥from ¤¬°ìÃ×¤¹¤ë»Ø¼êÍ¥Àè */
+      /** å–ã‚‹é§’ã¯è€ƒãˆãªã„ï¼from ãŒä¸€è‡´ã™ã‚‹æŒ‡æ‰‹å„ªå…ˆ */
       static void sortBySpecifiedPiece(container::MoveVector& moves, 
 				       Position from);
     };

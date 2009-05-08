@@ -32,9 +32,9 @@
 #define GRAND_PARENT_DELAY
 
 #define INITIAL_DOMINANCE
-/** root ¤ÇÂÇÀÚ¤ë¾ÚÌÀ¿ô¤ÎïçÃÍ */
+/** root ã§æ‰“åˆ‡ã‚‹è¨¼æ˜æ•°ã®é–¾å€¤ */
 #define ROOT_PROOF_TOL 65536ul*1024
-/** root ¤ÇÂÇÀÚ¤ëÈ¿¾Ú¿ô¤ÎïçÃÍ */
+/** root ã§æ‰“åˆ‡ã‚‹åè¨¼æ•°ã®é–¾å€¤ */
 #define ROOT_DISPROOF_TOL 65536ul*1024
 #define DELAY_UPWARD
 #define CHECKMATE_D2
@@ -45,7 +45,7 @@
 #define CHECKMATE_A3_GOLD
 #define CEHCKMATE_A3_SIMULLATION
 
-// ²¿ÈÖÌÜ¤ËÀ¸À®¤µ¤ì¤¿»Ø¼ê¤¬²ò·èºÑ¤ß¤«¤òµ­Ï¿¡£À¸À®½ç½ø¤Ï¶ğÈÖ¹æ¤Ë°ÍÂ¸¤¹¤ë¤Î¤ÇÃí°Õ¡£
+// ä½•ç•ªç›®ã«ç”Ÿæˆã•ã‚ŒãŸæŒ‡æ‰‹ãŒè§£æ±ºæ¸ˆã¿ã‹ã‚’è¨˜éŒ²ã€‚ç”Ÿæˆé †åºã¯é§’ç•ªå·ã«ä¾å­˜ã™ã‚‹ã®ã§æ³¨æ„ã€‚
 #define MEMORIZE_SOLVED_IN_BITSET
 
 // #define DFPN_STAT
@@ -190,7 +190,7 @@ namespace osl
 	{
 	  const Ptype ptype = move.ptype();
 	  proof = PieceCost::attack_sacrifice_cost[ptype];
-	  if ((d >= 2) && (a == d))	// ÄÉ²ÃÍø¤­¤È¤«Íø¤­¤¬¤º¤ì¤¿¤ê¤È¤«
+	  if ((d >= 2) && (a == d))	// è¿½åŠ åˆ©ãã¨ã‹åˆ©ããŒãšã‚ŒãŸã‚Šã¨ã‹
 	    proof /= 2;
 	}
       }
@@ -957,7 +957,7 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
   sort<P>(state, moves);
 }
 
-// P ¤Ï¹¶·âÂ¦
+// P ã¯æ”»æ’ƒå´
 template <osl::Player P> 
 void osl::checkmate::
 Dfpn::attack()
@@ -981,7 +981,7 @@ Dfpn::attack()
 #ifndef CHECKMATE_D2
   if (! tree->inCheck(P)
       && ImmediateCheckmate::hasCheckmateMove<P>(tree->state, record.best_move)) {
-    PieceStand proof_pieces;	// Note: ImmediateCheckmate ¤¬¹ç¶ğ¤¬É¬Í×¤Ê²¦¼ê¤ò»È¤ï¤Ê¤¤¤³¤È¤Ë°ÍÂ¸
+    PieceStand proof_pieces;	// Note: ImmediateCheckmate ãŒåˆé§’ãŒå¿…è¦ãªç‹æ‰‹ã‚’ä½¿ã‚ãªã„ã“ã¨ã«ä¾å­˜
     if (record.best_move.isDrop())
       proof_pieces.add(record.best_move.ptype());
     record.setProofPieces(proof_pieces);
@@ -1271,7 +1271,7 @@ Dfpn::generateEscape(const NumEffectState& state, bool need_full_width,
 	moves.push_back(others[i]);
     }
   }
-  // TODO: ¼õ¤±Êı¤ÎÂÇÊâµÍ¤á²¦¼ê
+  // TODO: å—ã‘æ–¹ã®æ‰“æ­©è©°ã‚ç‹æ‰‹
 }
 
 bool osl::checkmate::

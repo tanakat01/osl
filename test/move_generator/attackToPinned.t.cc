@@ -50,19 +50,19 @@ void AttackToPinnedTest::testSimple()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAttackToPinned::generate(BLACK,eState,store);
-    //  ‚§Úπ∂§·§ÎºÍ§‚¿∏¿Æ§π§Î
+    // Ê≠©„ÇíÊîª„ÇÅ„ÇãÊâã„ÇÇÁîüÊàê„Åô„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),PAWN,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,2),GOLD,BLACK)));
-    // ∂‚§Úπ∂§·§Î
+    // Èáë„ÇíÊîª„ÇÅ„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),GOLD,BLACK)));
-    // Õ¯§≠§Ú§’§µ§§§«§§§Î
+    // Âà©„Åç„Çí„Åµ„Åï„ÅÑ„Åß„ÅÑ„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),PAWN,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),GOLD,BLACK)));
-    // ∂‰§Úπ∂§·§Î
+    // ÈäÄ„ÇíÊîª„ÇÅ„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),PAWN,BLACK)));
-    // ∂‚§Úπ∂§·§Î
+    // Èáë„ÇíÊîª„ÇÅ„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),PAWN,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,4),Position(7,3),PBISHOP,PTYPE_EMPTY,false,BLACK)));
   }

@@ -5,9 +5,9 @@
 namespace osl
 {
   /**
-   * exceptPiece�ʳ��ξ���action��ƤӽФ�
+   * exceptPiece以外の場合にactionを呼び出す
    *
-   * ��ʬ���Ȥ�ư���ƹ礤�𤹤�Τ��ɤ�
+   * 自分自身が動いて合い駒するのを防ぐ
    */
   template<class Action>
   class PieceFilter

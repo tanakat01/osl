@@ -16,17 +16,17 @@ namespace osl
     void Open<P>::
     generateMoveNotDir3(const NumEffectState& state,Piece p,Action& action,Position to,Int2Type<true>){
       // 
-      // Dir¤Ë¤è¤ëPromoteÊı¸ş¤Î¥Á¥§¥Ã¥¯¤¬É¬Í×
+      // Dirã«ã‚ˆã‚‹Promoteæ–¹å‘ã®ãƒã‚§ãƒƒã‚¯ãŒå¿…è¦
       typedef move_action::NoAddEffectFilter<Action> action_t;
       action_t newAction(state,action,to);
       
-      // to¤òº£¤Ï¼Î¤Æ¤Æ¤¤¤ë
+      // toã‚’ä»Šã¯æ¨ã¦ã¦ã„ã‚‹
       bits::PieceOnBoardDirUnsafe<P,Type,CanP,Dir>::
 	generate(state,p.position(),newAction);
     }
 
 
-    /** Ãæ¿È¤¬Âç¤­¤¤¤Î¤Ç Èóinline¤Ë */
+    /** ä¸­èº«ãŒå¤§ãã„ã®ã§ éinlineã« */
     template <Player P>
     template<class Action,Ptype Type,Direction Dir>
     void Open<P>::

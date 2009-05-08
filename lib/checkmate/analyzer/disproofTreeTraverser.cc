@@ -46,7 +46,7 @@ DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
   }
   if (! record->twins.empty())
   {
-    // stack Ãæ¤ËÍ¥±Û´Ø·¸¤¬¤¢¤ë¶ÉÌÌ¤¬¤¢¤ì¤Ğ¡¤ÉÔµÍ
+    // stack ä¸­ã«å„ªè¶Šé–¢ä¿‚ãŒã‚ã‚‹å±€é¢ãŒã‚ã‚Œã°ï¼Œä¸è©°
     const Player attacker = alt(path.turn());
     if (analyzerStack.findCover(attacker, key, record) != analyzerStack.end())
     {
@@ -63,7 +63,7 @@ DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
       && (! record->proofDisproof().isPawnDropFoul(last_move)))
     throw CorruptCheckTable(record, "! isCheckmateFail in disproof");
 
-  // »Ø¼ê¤¬¤Ê¤¤»ş¤Ï¿®ÍÑ
+  // æŒ‡æ‰‹ãŒãªã„æ™‚ã¯ä¿¡ç”¨
   if (record->moves.empty())
   {
     leaves.insert(record);
@@ -71,7 +71,7 @@ DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
   }
 
   const CheckMoveList& l = record->moves;
-  // ¤³¤³¤ÏOrNode ¤Ê¤Î¤Ç¤É¤ì¤«°ì¤Ä¤òÁª¤Ö
+  // ã“ã“ã¯OrNode ãªã®ã§ã©ã‚Œã‹ä¸€ã¤ã‚’é¸ã¶
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     if (! p->record)
@@ -96,9 +96,9 @@ DisproofTreeTraverser::orNode(Move last_move, const CheckHashRecord *record,
     }
   }
 
-  // È¿¾Ú¤ËÉ¬Í×¤Ê»Ø¼ê¤ò¸«¤Ä¤±¤é¤ì¤Ê¤«¤Ã¤¿
+  // åè¨¼ã«å¿…è¦ãªæŒ‡æ‰‹ã‚’è¦‹ã¤ã‘ã‚‰ã‚Œãªã‹ã£ãŸ
   if (isPartialStack && (loopFound || loopToStackFound))
-    return; // È¿¾Ú¤·¤¿»ş¤Ë¤Ï p->record->isVisited ¤À¤Ã¤¿¤È»×¤ï¤ì¤ë
+    return; // åè¨¼ã—ãŸæ™‚ã«ã¯ p->record->isVisited ã ã£ãŸã¨æ€ã‚ã‚Œã‚‹
   std::cerr << "corrupt (dis)proof tree\n";
   throw CorruptCheckTable(record, "best move not found in disproof or-node");
 }
@@ -157,12 +157,12 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   {
     if ((record->proofDisproof() != ProofDisproof::PawnCheckmate())
 	&& p->flags.isSet(MoveFlags::NoPromote))
-      continue; // NoPromote ¤Ï»î¤¹É¬Í×¤¬¤Ê¤¤
+      continue; // NoPromote ã¯è©¦ã™å¿…è¦ãŒãªã„
 
     if (! p->record)
     {
       if (nowLoopDetection && isPartialStack)
-	continue;		// ¤³¤³¤Ç visited ¤À¤Ã¤¿¤Ï¤º
+	continue;		// ã“ã“ã§ visited ã ã£ãŸã¯ãš
     }
 
     if (analyzerStack.findLoop(p->record) != analyzerStack.end())
@@ -172,17 +172,17 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     if (p->record->proofDisproof().isPawnDropFoul(p->move))
       continue;
 
-    // ´ğËÜÅª¤Ë Solved ¥Ş¡¼¥¯¤¬¤Ä¤¤¤Æ¤¤¤ë¤Ï¤º
+    // åŸºæœ¬çš„ã« Solved ãƒãƒ¼ã‚¯ãŒã¤ã„ã¦ã„ã‚‹ã¯ãš
     if ((! p->flags.isSet(MoveFlags::Solved))
 	&& record->proofDisproof().isCheckmateFail()
 	&& (! loopToStack))
     {
       if (isPartialStack)
-	continue;		// ËÜÍè¤ÏloopToStack ¤À¤Ã¤¿²ÄÇ½À­¤¢¤ê
+	continue;		// æœ¬æ¥ã¯loopToStack ã ã£ãŸå¯èƒ½æ€§ã‚ã‚Š
 #ifdef CHECK_ABSORB_LOOP
       if (isCheckmateFail(p->record->proofDisproof()))
       {
-	// CHECK_ABSORB_LOOP ´Ø·¸¤Ç Solved ¤ò¤Ä¤±Ëº¤ì¤ë¤³¤È¤¬¤¢¤ë¤é¤·¤¤
+	// CHECK_ABSORB_LOOP é–¢ä¿‚ã§ Solved ã‚’ã¤ã‘å¿˜ã‚Œã‚‹ã“ã¨ãŒã‚ã‚‹ã‚‰ã—ã„
       }
       else
 #endif
@@ -200,7 +200,7 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     }
 
     const TwinEntry *loopInNextMove = p->findLoop(path, table);
-    // isCheckmateFail ¤À¤Ã¤¿¤é»Ò¶¡¤â¤½¤¦¤¢¤ë¤Ù¤­
+    // isCheckmateFail ã ã£ãŸã‚‰å­ä¾›ã‚‚ãã†ã‚ã‚‹ã¹ã
     if (p->record->proofDisproof().isCheckmateFail())
     {
       if ((! p->record->proofDisproof().isCheckmateFail())
@@ -221,18 +221,18 @@ DisproofTreeTraverser::andNode(Move, const CheckHashRecord *record,
     }
     else
     {
-      // ¥ë¡¼¥×¤Ë¤è¤ëÈ¿¾Ú
+      // ãƒ«ãƒ¼ãƒ—ã«ã‚ˆã‚‹åè¨¼
       if ((! loopInNextMove)
 	  && (! p->record->proofDisproof().isCheckmateFail())
 	  && (! loopToStack))
       {
-	// loop detection ¤Ï isPartialStack ¤Î»ş¤Ï³ÎÇ§¤Ç¤­¤Ê¤¯¤Æ¤â¤·¤ç¤¦¤¬¤Ê¤¤
+	// loop detection ã¯ isPartialStack ã®æ™‚ã¯ç¢ºèªã§ããªãã¦ã‚‚ã—ã‚‡ã†ãŒãªã„
 	if (isPartialStack)
-	  continue; // È¿¾Ú¤·¤¿»ş¤Ë¤Ï p->record->isVisited ¤À¤Ã¤¿¤È»×¤ï¤ì¤ë
+	  continue; // åè¨¼ã—ãŸæ™‚ã«ã¯ p->record->isVisited ã ã£ãŸã¨æ€ã‚ã‚Œã‚‹
 	std::cerr << "not confirmed in loop " << p->move << "\n";
 	record->dump();
 	if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate(p->move))
-	  continue;		// GHI + NoPromote ¤È¿®¤¸¤ë
+	  continue;		// GHI + NoPromote ã¨ä¿¡ã˜ã‚‹
 	if (p->record)
 	  p->record->dump();
 	writer.showMove(record, *p);

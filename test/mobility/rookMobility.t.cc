@@ -43,7 +43,7 @@ void RookMobilityTest::testVertical()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 83 Èô¼Ö 
+    // 83 é£›è»Š 
     Piece p=state.getPieceAt(Position(8,3));
     CPPUNIT_ASSERT_EQUAL(6,RookMobility::countVerticalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countVerticalSafe(BLACK,state,p));
@@ -70,7 +70,7 @@ void RookMobilityTest::testVertical()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 81 Èô¼Ö 
+    // 81 é£›è»Š 
     Piece p=state.getPieceAt(Position(8,1));
     CPPUNIT_ASSERT_EQUAL(1,RookMobility::countVerticalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(1,RookMobility::countVerticalSafe(BLACK,state,p));
@@ -101,7 +101,7 @@ void RookMobilityTest::testHorizontal()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 83 Èô¼Ö 
+    // 83 é£›è»Š 
     Piece p=state.getPieceAt(Position(8,3));
     CPPUNIT_ASSERT_EQUAL(3,RookMobility::countHorizontalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(2,RookMobility::countHorizontalSafe(BLACK,state,p));
@@ -128,7 +128,7 @@ void RookMobilityTest::testHorizontal()
 		"+\n"
 		).getInitialState();
     NumEffectState state(sState);
-    // 92 Èô¼Ö 
+    // 92 é£›è»Š 
     Piece p=state.getPieceAt(Position(9,2));
     CPPUNIT_ASSERT_EQUAL(5,RookMobility::countHorizontalAll(BLACK,state,p));
     CPPUNIT_ASSERT_EQUAL(4,RookMobility::countHorizontalSafe(BLACK,state,p));

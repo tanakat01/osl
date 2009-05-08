@@ -11,7 +11,7 @@ namespace osl
     struct NullWindowToQWindow
     {
       /**
-       * Êâ1ËçÊ¬¤ÎÉı¤ÎÁë¤òºî¤ë
+       * æ­©1æšåˆ†ã®å¹…ã®çª“ã‚’ä½œã‚‹
        */
       static const std::pair<int,int>
       halfPawn(int current, int pawn_value2)
@@ -20,7 +20,7 @@ namespace osl
 			      current + pawn_value2/4);
       }
       /**
-       * root ¤«¤é±ó¤¤¾ì¹ç¤Ëroot¤Ë´ó¤»¤ë
+       * root ã‹ã‚‰é ã„å ´åˆã«rootã«å¯„ã›ã‚‹
        */
       static const std::pair<int,int>
       extendToCenter(Player turn, int current, 

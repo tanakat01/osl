@@ -13,10 +13,10 @@
 
 #ifndef MINIMAL
 
-/** ¤³¤ÎÃÍ¤ÏÉ¬Í×¤Ë±ş¤¸¤ÆÊÔ½¸¤¹¤ë */
+/** ã“ã®å€¤ã¯å¿…è¦ã«å¿œã˜ã¦ç·¨é›†ã™ã‚‹ */
 int osl::checkmate::CheckmateRecorder::DepthTracer::maxVerboseLogDepth=1;
 int osl::checkmate::CheckmateRecorder::DepthTracer::maxLogDepth=1;
-/** depth ¤Î½é´üÃÍ¤Ï 0 ¤Ë¸ÇÄê */
+/** depth ã®åˆæœŸå€¤ã¯ 0 ã«å›ºå®š */
 int osl::checkmate::CheckmateRecorder::DepthTracer::depth=0;
 osl::checkmate::CheckMove *osl::checkmate::CheckmateRecorder::nextMove;
 const char * osl::checkmate::CheckmateRecorder::leaveReason=0;
@@ -172,7 +172,7 @@ CheckmateRecorder::enter(int depth, const char *name,
 	     << " " << record->proofDisproof()
 	     << " #moves " << record->moves.size();
 #if 0
-    // TODO: ÆâÌõ¤ÎÉ½¼¨
+    // TODO: å†…è¨³ã®è¡¨ç¤º
     if (! record->interposeMoves.empty())
       stream() << " i " << record->interposeMoves.size();
     if (! record->noPromoteMoves.empty())

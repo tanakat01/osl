@@ -147,7 +147,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   assert(P == moved.getMove().player());
   assert(eval::notLessThan(P, w.beta(P), w.alpha(P)));
 
-  // P¤¬»Ø¤·¤¿¸å¤ÇP¤Î²¦¤ËÍø¤­¤¬¤¢¤ë => Ä¾Á°¤Î¼ê¤¬Èó¹çË¡¼ê
+  // PãŒæŒ‡ã—ãŸå¾Œã§Pã®ç‹ã«åˆ©ããŒã‚ã‚‹ => ç›´å‰ã®æ‰‹ãŒéåˆæ³•æ‰‹
   if (state().inCheck(P)) {
     return this->minusInfty(P);
   }
@@ -158,15 +158,15 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   pv[this->curDepth()].clear();
 
   int result;
-  // ¶ÉÌÌÉ½¤¬ÍøÍÑÉÔ²ÄÇ½¤Î¾ì¹ç¤Ë¤³¤Î´Ø¿ô¤È»ÒÂ¹¤ÇÍøÍÑ¤¹¤ërecord
-  // TODO: class ¤Ë max_depth ¤À¤±»ı¤¿¤»¤ë¤Ù¤­
+  // å±€é¢è¡¨ãŒåˆ©ç”¨ä¸å¯èƒ½ã®å ´åˆã«ã“ã®é–¢æ•°ã¨å­å­«ã§åˆ©ç”¨ã™ã‚‹record
+  // TODO: class ã« max_depth ã ã‘æŒãŸã›ã‚‹ã¹ã
   boost::scoped_ptr<SimpleHashRecord> record_if_unavailable;
   SimpleHashRecord *record 
     = this->table->allocate(currentHash(), curLimit());
   const bool has_table_record = record;
   if (! record) {
     record_if_unavailable.reset(new SimpleHashRecord());
-    record = record_if_unavailable.get(); // memorize ¤·¤Æ¤Ï¤¤¤±¤Ê¤¤
+    record = record_if_unavailable.get(); // memorize ã—ã¦ã¯ã„ã‘ãªã„
   }
   setCurrentRecord(record);
   record->setInCheck(state().inCheck());
@@ -179,7 +179,7 @@ alphaBetaSearchAfterMove(const MoveLogProb& moved, Window w,
   ++node_count;
   int consumption = moved.getLogProb();
   
-  // hash ¤Î¼ê¤¬¤Ê¤¤¾ì¹ç¤Îiid
+  // hash ã®æ‰‹ãŒãªã„å ´åˆã®iid
   if (in_pv 
       && (! record->bestMove().getMove().isNormal())) {
     assert(node_type[this->curDepth()] == PvNode);
@@ -357,7 +357,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
   }
   if (curLimit() >= this->table->minimumRecordLimit())
   {
-    // µÍ¾­´ı¤Ï¤¢¤ëÄøÅÙ¿¼¤µ¤¬Áı¤¨¤¿¤È¤­¤À¤±¸Æ¤Ö
+    // è©°å°†æ£‹ã¯ã‚ã‚‹ç¨‹åº¦æ·±ã•ãŒå¢—ãˆãŸã¨ãã ã‘å‘¼ã¶
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
     if (checkmate_limit <= 0)
       return false;
@@ -367,7 +367,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
     checkmate_limit /= 2;		// for safety against multiple calls
   }
   
-  // Áê¼ê¤òµÍ¤Ş¤¹¤³¤È¤ò¹Í¤¨¤ë 
+  // ç›¸æ‰‹ã‚’è©°ã¾ã™ã“ã¨ã‚’è€ƒãˆã‚‹ 
 #ifdef CHECKMATE_COUNT
   size_t count = checkmateSearcher().totalNodeCount();
 #endif
@@ -392,7 +392,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
   int checkmate_limit = 1;
   if (record->threatmate().maybeThreatmate(P)) {
     if (EvalTraits<P>::betterThan(this->eval.captureValue(newPtypeO(P,KING)), best_value))
-      checkmate_limit = node_count / 2; // ¤³¤Î¶ÉÌÌ¤ÏÉ¬»à or µÍ¾­´ı°Ê³°¤Îalt(P)¤Î¾¡
+      checkmate_limit = node_count / 2; // ã“ã®å±€é¢ã¯å¿…æ­» or è©°å°†æ£‹ä»¥å¤–ã®alt(P)ã®å‹
     else 
       checkmate_limit = node_count / 8;
     checkmate_limit += 100;
@@ -457,7 +457,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
     }
   }
   // fall through
-  // TODO: ÂÇÊâµÍ¤á¤Ï¤³¤³¤Ç¥Á¥§¥Ã¥¯¤¹¤ë¤ÈÁá¤½¤¦
+  // TODO: æ‰“æ­©è©°ã‚ã¯ã“ã“ã§ãƒã‚§ãƒƒã‚¯ã™ã‚‹ã¨æ—©ãã†
   case common_t::TACTICAL:
   {
     MoveLogProb m = generator.nextTacticalMove<P>(*this);
@@ -469,7 +469,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
     if ((! record->inCheck())
 	&& ! record->threatmate().maybeThreatmate(P)
 	&& (curLimit() >= 300)) {
-      MoveVector killer_moves;	// TODO: ¸úÎ¨²½
+      MoveVector killer_moves;	// TODO: åŠ¹ç‡åŒ–
       getKillerMoves(killer_moves);
       for (MoveVector::const_iterator p=killer_moves.begin(); 
 	   p!=killer_moves.end(); ++p) {
@@ -497,7 +497,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
       const int pass_consumption = (curLimit() >= 800) ? 300 : 200;
       return MoveLogProb(Move::PASS(P), pass_consumption);
     }
-    // TODO: pass ¤Î¸å¤ÎºÇÁ±¼ê
+    // TODO: pass ã®å¾Œã®æœ€å–„æ‰‹
     // fall through
   case common_t::ALL:
   {
@@ -533,7 +533,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   this->move_type[this->curDepth()] = common_t::INITIAL;
   const bool in_pv = this->in_pv[this->curDepth()] = ! w.null();
 
-  // ¥Æ¡¼¥Ö¥ë¤Ë¤¢¤ëÃÍ¤òÄ´¤Ù¤ë
+  // ãƒ†ãƒ¼ãƒ–ãƒ«ã«ã‚ã‚‹å€¤ã‚’èª¿ã¹ã‚‹
   if (record) {
     if (in_pv) {
       if (record->hasLowerBound(SearchTable::HistorySpecialDepth)) {
@@ -603,10 +603,10 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   const int initial_alpha = w.alpha(P);
 
 #ifndef DONT_USE_CHECKMATE
-  // µÍ¤á¤í¤ò¹Í¤¨¤ë
+  // è©°ã‚ã‚ã‚’è€ƒãˆã‚‹
   testThreatmate<P>(record, in_pv);
 #endif
-  // Ãµº÷Á°¤Ë ThreatmateState ¤òÀßÄê
+  // æ¢ç´¢å‰ã« ThreatmateState ã‚’è¨­å®š
   record->threatmate().update(P, (parent ? &(parent->threatmate()) : 0), 
 			      state().inCheck());
 
@@ -751,7 +751,7 @@ all_moves_done:
     this->alpha_update.add(alpha_update);
     this->last_alpha_update.add(last_alpha_update);
   }
-  // Àë¸À¾¡
+  // å®£è¨€å‹
   if (((this->curDepth() % 2) == 0)
       && EnterKing::canDeclareWin<P>(state())) {
     best_value = this->brinkmatePenalty(alt(P), std::max(1,16-this->curDepth())*256)
@@ -761,7 +761,7 @@ all_moves_done:
     return best_value;
   }
   if (record) {
-    // ¤â¤¦°ìÅÙ¡¤Áê¼ê¤òµÍ¤Ş¤¹¤³¤È¤ò¹Í¤¨¤ë
+    // ã‚‚ã†ä¸€åº¦ï¼Œç›¸æ‰‹ã‚’è©°ã¾ã™ã“ã¨ã‚’è€ƒãˆã‚‹
 #ifndef DONT_USE_CHECKMATE
     Move checkmate_move=Move::INVALID();
     if (tryCheckmateAgain<P>(record, checkmate_move, 
@@ -779,11 +779,11 @@ register_table:
   assert(eval::isConsistentValue(best_value));
   if (this->isWinValue(alt(P), best_value))
   {
-    // TODO: Ä¾Á°¤ÎÃå¼ê¤¬(¤ä¤±¤¯¤½)²¦¼ê¤ÎÏ¢Â³¤À¤Ã¤¿¾ì¹ç
-    // É¬»à¤Ç¤Ï¤Ê¤¯¤ÆµÍ°·¤¤¤ÎÊı¤¬ÎÉ¤¤²ÄÇ½À­¤Ï¤¢¤ë
+    // TODO: ç›´å‰ã®ç€æ‰‹ãŒ(ã‚„ã‘ãã)ç‹æ‰‹ã®é€£ç¶šã ã£ãŸå ´åˆ
+    // å¿…æ­»ã§ã¯ãªãã¦è©°æ‰±ã„ã®æ–¹ãŒè‰¯ã„å¯èƒ½æ€§ã¯ã‚ã‚‹
     best_value = this->brinkmatePenalty(P, std::max(1,16-this->curDepth())*256) + this->eval.value();
 
-    // (¤³¤Î¿¼¤µ¤Ç¤Ï)¾å¸Â==²¼¸Â
+    // (ã“ã®æ·±ã•ã§ã¯)ä¸Šé™==ä¸‹é™
     record->setAbsoluteValue(best_move, best_value, curLimit());
     return best_value;
   }
@@ -805,8 +805,8 @@ register_table:
   return best_value;
 move_generation_failure:
   pv[this->curDepth()].clear();
-  // ¼ê¤òÀ¸À®¤Ç¤­¤Ê¤«¤Ã¤¿
-  // limit ¤¬ 200 Ì¤Ëş¤À¤Ã¤¿¾ì¹ç¤È¡¤°Ê¾å¤À¤Ã¤¿¤¬ move generator ¤¬ limit °Ê²¼¤Î¼ê¤òÀ¸À®¤Ç¤­¤Ê¤«¤Ã¤¿¾ì¹ç¤³¤³¤ËÍè¤ë
+  // æ‰‹ã‚’ç”Ÿæˆã§ããªã‹ã£ãŸ
+  // limit ãŒ 200 æœªæº€ã ã£ãŸå ´åˆã¨ï¼Œä»¥ä¸Šã ã£ãŸãŒ move generator ãŒ limit ä»¥ä¸‹ã®æ‰‹ã‚’ç”Ÿæˆã§ããªã‹ã£ãŸå ´åˆã“ã“ã«æ¥ã‚‹
   best_value = quiesce<P>(w);
   if (record)
   {
@@ -980,7 +980,7 @@ quiesceRoot(Window w, int depth_left, Move& best_move, DualThreatmateState threa
 		 w.alpha(P) == w.beta(P),
 		 prev_best, true);
   int tried_moves = 0;
-  // previous ºÇÁ±¼ê¤ò»î¤¹
+  // previous æœ€å–„æ‰‹ã‚’è©¦ã™
   if (prev_best.isNormal()) {
     ++tried_moves;
     if (quiesceWithMove<P>(prev_best, w, depth_left-1, best_move, best_value,
@@ -1038,7 +1038,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   threatmate.update(P, &parent_threatmate, record.inCheck());
 
   int best_value = this->minusInfty(P);
-  // TODO: ¶Ì¤Î²ó¤ê¤Îtakeback±äÄ¹
+  // TODO: ç‰ã®å›ã‚Šã®takebackå»¶é•·
   if (depth_left <= 0) {
     if (record.inCheck()) {
       if (lastMove().capturePtype() != PTYPE_EMPTY)
@@ -1302,7 +1302,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   if (move.isPass())
     this->pass_count.inc(P);
 
-  // ÀéÆü¼ê³ÎÇ§
+  // åƒæ—¥æ‰‹ç¢ºèª
   if (! this->pass_count.loopByBothPass()) {
     const Sennichite next_sennichite
       = repetition_counter.isAlmostSennichite(new_hash);
@@ -1314,18 +1314,18 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
   }
   
   if (! move.isPass()) {
-    // Í¥±Û´Ø·¸³ÎÇ§
+    // å„ªè¶Šé–¢ä¿‚ç¢ºèª
     const DominanceCheck::Result has_dominance
       = DominanceCheck::detect(repetition_counter.history(), new_hash);
     if (has_dominance == DominanceCheck::LOSE)
       return this->winByLoop(alt(P));
     if (has_dominance == DominanceCheck::WIN)
       return this->winByLoop(P);
-    // Ï¢Â³²¦¼ê¶ğ¼Î¤Æ
+    // é€£ç¶šç‹æ‰‹é§’æ¨ã¦
     if (move.capturePtype() == PTYPE_EMPTY) {
       const int sacrifice_count = countSacrificeCheck2(this->curDepth());
       if (sacrifice_count == 2) {
-	// 3²óÌÜ¤Ï»Ø¤µ¤Ê¤¤
+	// 3å›ç›®ã¯æŒ‡ã•ãªã„
 	const Position to = move.to();
 	int offence = state().countEffect(P, to) + (move.isDrop() ? 1 : 0);
 	const int deffense = state().hasEffectBy(alt(P), to); // max1
@@ -1337,7 +1337,7 @@ alphaBetaSearch(const MoveLogProb& search_move, Window w, bool in_pv)
       }
     }
   }
-  // Ãµº÷
+  // æ¢ç´¢
   int result;
   NextMove<P> helper(this, search_move, w, &result, in_pv);
 
@@ -1588,7 +1588,7 @@ computeBestMoveIteratively(int limit, const int step,
 	break;
       this->testStop();
 
-      // ¤Û¤Ã¤Æ¤ª¤¯¤ÈÅêÎ»
+      // ã»ã£ã¦ãŠãã¨æŠ•äº†
       if (limit >= 2000)
 	break;
 
@@ -1663,7 +1663,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   if (this->shared)
     this->shared->threadStart();
 #endif
-  // ¤Ş¤º¥Æ¡¼¥Ö¥ë¤ò¸£¤¯
+  // ã¾ãšãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ç‰½ã
   SimpleHashRecord *record_in_table
     = this->table->allocate(this->currentHash(), limit);
   SimpleHashRecord *record = record_in_table;
@@ -1745,7 +1745,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
 
 #ifndef DONT_USE_CHECKMATE
-  // µÍ¾­´ı¤ò¸Æ¤ó¤Ç¤ß¤ë root ¤Ç¤ÏÂô»³¸Æ¤ó¤Ç¤âÌäÂê¤Ê¤¤
+  // è©°å°†æ£‹ã‚’å‘¼ã‚“ã§ã¿ã‚‹ root ã§ã¯æ²¢å±±å‘¼ã‚“ã§ã‚‚å•é¡Œãªã„
   int checkmate_node = 0;
   if (this->root_ignore_moves == 0) {
     int checkmate_max = 30000*std::max(limit - 300, 0)/100;
@@ -1762,7 +1762,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       = this->state().hasEffectBy(alt(P),this->state().getKingPosition(P));
     if (my_king_in_check)
     {
-      // Áê¼ê¤«¤é²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë
+      // ç›¸æ‰‹ã‹ã‚‰ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node/8);
       const bool lose = this->template isLosingState<P>(checkmate_node/8);
       this->recorder.backFromCheckmateSearch();
@@ -1777,7 +1777,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	return this->winByCheckmate(alt(P));
       }
     }
-    // µÍ¤Ş¤µ¤ì¤Ê¤±¤ì¤Ğ¡¤Áê¼ê¤òµÍ¤Ş¤¹¤³¤È¤ò¹Í¤¨¤ë 
+    // è©°ã¾ã•ã‚Œãªã‘ã‚Œã°ï¼Œç›¸æ‰‹ã‚’è©°ã¾ã™ã“ã¨ã‚’è€ƒãˆã‚‹ 
     {
       Move checkmate_move;
 #ifdef CHECKMATE_COUNT
@@ -1801,7 +1801,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	return this->winByCheckmate(P);
       }
     }
-    // µÍ¤á¤í¤ò¹Í¤¨¤ë
+    // è©°ã‚ã‚ã‚’è€ƒãˆã‚‹
     if ((! my_king_in_check)
 	&& (! (record->threatmate().isThreatmate(P))))
     {

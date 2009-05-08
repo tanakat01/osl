@@ -28,7 +28,7 @@ namespace osl
     CArray<int, PTYPE_SIZE> indexLimits;
 
     CArray2d<int, 2, PTYPE_SIZE> canDropLimit;
-    // ¤³¤ì¤é¤Î2¼¡¸µÇÛÎó¤Ï2^n¤Ë¤½¤í¤¨¤Æ¤ª¤¤¤¿Êı¤¬Â®¤¤¡¥
+    // ã“ã‚Œã‚‰ã®2æ¬¡å…ƒé…åˆ—ã¯2^nã«ãã‚ãˆã¦ãŠã„ãŸæ–¹ãŒé€Ÿã„ï¼
     CArray2d<EffectContent,PTYPEO_SIZE,Offset32::SIZE> effectTable;
     CArray2d<EffectContent,PTYPEO_SIZE,Offset32::SIZE> effectTableNotLongU;
     CArray2d<unsigned int, 2, SHORT_DIRECTION_SIZE> shortMoveMask;
@@ -62,7 +62,7 @@ namespace osl
     }
 #endif
     /**
-     * ÃÙ¤¯¤ÆÎÉ¤¤?
+     * é…ãã¦è‰¯ã„?
      */
     bool hasLongMove(Ptype ptype) const
     {
@@ -127,10 +127,10 @@ namespace osl
 	return KingTraits<WHITE>::index;
     }
     /** 
-     * from¤Ë¤¤¤ëptypeo¤¬to¤ËÍø¤­¤ò»ı¤Ä¤«?
-     * @param ptypeo - ¶ğ¤Î¼ïÎà
-     * @param from - ¶ğ¤Î°ÌÃÖ
-     * @param to - Íø¤­¤ò¥Á¥§¥Ã¥¯¤¹¤ë¥Ş¥¹¤Î°ÌÃÖ
+     * fromã«ã„ã‚‹ptypeoãŒtoã«åˆ©ãã‚’æŒã¤ã‹?
+     * @param ptypeo - é§’ã®ç¨®é¡
+     * @param from - é§’ã®ä½ç½®
+     * @param to - åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹ãƒã‚¹ã®ä½ç½®
      */
     const EffectContent getEffect(PtypeO ptypeo,Position from, Position to) const
     {
@@ -151,7 +151,7 @@ namespace osl
       return effectTable[i1][i2];
     }
   public:
-    /** ptypeo ¤¬¡¤¼«Ê¬¤«¤é offset ¤Î¤È¤³¤í¤Ë¸ú¤­¤ò»ı¤Ä¤«? U½ü¤¯ */
+    /** ptypeo ãŒï¼Œè‡ªåˆ†ã‹ã‚‰ offset ã®ã¨ã“ã‚ã«åŠ¹ãã‚’æŒã¤ã‹? Ué™¤ã */
     const EffectContent
     getEffectNotLongU(PtypeO ptypeo, Position from, Position to) const
     {

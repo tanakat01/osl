@@ -10,7 +10,7 @@ namespace osl
   namespace move_action
   {
     /**
-     * »Ø¼ê¤ò MoveVector ¤ËÊİ´É
+     * æŒ‡æ‰‹ã‚’ MoveVector ã«ä¿ç®¡
      */
     struct Store
     {
@@ -18,20 +18,20 @@ namespace osl
       Store(MoveVector& v) : moves(&v)
       {
       }
-      /** ¥³¥Ş¤ò¤È¤é¤Ê¤¤Move */
+      /** ã‚³ãƒã‚’ã¨ã‚‰ãªã„Move */
       void simpleMove(Position from,Position to,Ptype ptype, bool isPromote,Player p){
 	Move move=Move(from,to,ptype,PTYPE_EMPTY,isPromote,p);
 	assert(move.isValid());
 	moves->push_back(move);
       }
       /** 
-       *	¥³¥Ş¤ò¼è¤ë¤«¤â¤·¤ì¤Ê¤¤Move 
-       * @param from - ¶ğ¤Î°ÜÆ°¸µ
-       * @param to - ¶ğ¤Î°ÜÆ°Àè
-       * @param p1 - °ÜÆ°Àè¤Î¥Ş¥¹¤Î¶ğ
-       * @param ptype - °ÜÆ°¸å¤Î¶ğ¤Îptype
-       * @param isPromote - À®¤ê¤«?
-       * @param p - ¥×¥ì¥¤¥ä¡¼
+       *	ã‚³ãƒã‚’å–ã‚‹ã‹ã‚‚ã—ã‚Œãªã„Move 
+       * @param from - é§’ã®ç§»å‹•å…ƒ
+       * @param to - é§’ã®ç§»å‹•å…ˆ
+       * @param p1 - ç§»å‹•å…ˆã®ãƒã‚¹ã®é§’
+       * @param ptype - ç§»å‹•å¾Œã®é§’ã®ptype
+       * @param isPromote - æˆã‚Šã‹?
+       * @param p - ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
        */
       void unknownMove(Position from,Position to,Piece p1,Ptype ptype,bool isPromote,Player p)
       {
@@ -39,7 +39,7 @@ namespace osl
 	assert(move.isValid());
 	moves->push_back(move);
       }
-      /** ¥³¥Ş¤òÂÇ¤ÄMove */
+      /** ã‚³ãƒã‚’æ‰“ã¤Move */
       void dropMove(Position to,Ptype ptype,Player p)
       {
 	Move move=Move(to,ptype,p);

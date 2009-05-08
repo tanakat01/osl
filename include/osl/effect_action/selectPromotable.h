@@ -9,7 +9,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * À®¤ì¤ë¶ğ¤òÃµ¤¹
+     * æˆã‚Œã‚‹é§’ã‚’æ¢ã™
      */
     struct SelectPromotable
     {

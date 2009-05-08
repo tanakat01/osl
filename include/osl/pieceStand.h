@@ -13,10 +13,10 @@ namespace osl
     class SimpleState;
   }
   /**
-   * ÊÒÊı¤Î¼êÈÖ¤Î»ı¶ğ¤ÎËç¿ô¤òµ­Ï¿¤¹¤ë¥¯¥é¥¹.
-   * - bit field ¤ò»È¤¦¤Ù¤­¤«ÌÂ¤¦
-   * - °ì±ş king ¤ò»ı¶ğ¤Ë¤·¤ÆÎÉ¤¤¤³¤È¤Ë¤·¤Æ¤ª¤¯
-   * ¥ì¥¤¥¢¥¦¥È Ä¹¤µ:index
+   * ç‰‡æ–¹ã®æ‰‹ç•ªã®æŒé§’ã®æšæ•°ã‚’è¨˜éŒ²ã™ã‚‹ã‚¯ãƒ©ã‚¹.
+   * - bit field ã‚’ä½¿ã†ã¹ãã‹è¿·ã†
+   * - ä¸€å¿œ king ã‚’æŒé§’ã«ã—ã¦è‰¯ã„ã“ã¨ã«ã—ã¦ãŠã
+   * ãƒ¬ã‚¤ã‚¢ã‚¦ãƒˆ é•·ã•:index
    * -  reserved : 1;31
    * -  carry    : 1;
    * -  KING     : 2;28
@@ -35,12 +35,12 @@ namespace osl
    * -  carry    : 1; 
    * -  ROOK     : 2; 0
    *
-   * == ¤ò·Ú¤¯¤¹¤ë¤¿¤á¤Ë carry off ¤Î¾õÂÖ¤ò´ğËÜ¤È¤¹¤ë
+   * == ã‚’è»½ãã™ã‚‹ãŸã‚ã« carry off ã®çŠ¶æ…‹ã‚’åŸºæœ¬ã¨ã™ã‚‹
    */
   class PieceStand
   {
   public:
-    /** »ı¶ğ¤ÎÉ½¼¨¤ÇÎÉ¤¯»È¤ï¤ì¤ë½çÈÖ. KING¤äÀ®¶ğ¤Ï -1 */
+    /** æŒé§’ã®è¡¨ç¤ºã§è‰¯ãä½¿ã‚ã‚Œã‚‹é †ç•ª. KINGã‚„æˆé§’ã¯ -1 */
     static const CArray<Ptype,7> order;
     static const unsigned int carryMask = 0x48822224;
   private:
@@ -73,7 +73,7 @@ namespace osl
       assert(isBasic(type));
       assert(num == (num & mask[type]));
       flags += (num << (shift[type]));
-      assert(testCarries() == 0);	// overflow ¸¡½Ğ
+      assert(testCarries() == 0);	// overflow æ¤œå‡º
     }    
     void sub(Ptype type, unsigned int num=1)
     {
@@ -84,13 +84,13 @@ namespace osl
     }
 
     /**
-     * ²Ã»»²ÄÇ½¤Ê¤é²Ã¤¨¤ë.
-     * Â®ÅÙ¤¬É¬Í×¤Ê¤È¤³¤í¤Ç¤Ï»È¤Ã¤Æ¤Ê¤¤¤Î¤Ç .cc ¤Ë°ÜÆ°¡¥
+     * åŠ ç®—å¯èƒ½ãªã‚‰åŠ ãˆã‚‹.
+     * é€Ÿåº¦ãŒå¿…è¦ãªã¨ã“ã‚ã§ã¯ä½¿ã£ã¦ãªã„ã®ã§ .cc ã«ç§»å‹•ï¼
      */
     void tryAdd(Ptype type);
     bool canAdd(Ptype type) const;
     /**
-     * 1Ëç°Ê¾å»ı¤Ã¤Æ¤¤¤ì¤Ğ¸º¤é¤¹
+     * 1æšä»¥ä¸ŠæŒã£ã¦ã„ã‚Œã°æ¸›ã‚‰ã™
      */
     void trySub(Ptype type)
     {
@@ -99,14 +99,14 @@ namespace osl
     }
 
     /**
-     * °ì¼ïÎà¤Î¶ğ¤·¤«¤Ê¤¤
+     * ä¸€ç¨®é¡ã®é§’ã—ã‹ãªã„
      */
     bool atMostOneKind() const;
 
     /**
-     * pieceStandÆ±»Î¤Î²Ã»»¡¤¸º»».
-     * Â­¤·¤ÆÎÉ¤¤¤Î¤Ï¡¤carry ¤¬Î©¤Ã¤Æ¤¤¤Ê¤¤piecestand¤Ç
-     * ¤«¤Ä¡¤´Ş¤Ş¤ì¤ë¶ğ¤¬¹â¡¹1¤Ä
+     * pieceStandåŒå£«ã®åŠ ç®—ï¼Œæ¸›ç®—.
+     * è¶³ã—ã¦è‰¯ã„ã®ã¯ï¼Œcarry ãŒç«‹ã£ã¦ã„ãªã„piecestandã§
+     * ã‹ã¤ï¼Œå«ã¾ã‚Œã‚‹é§’ãŒé«˜ã€…1ã¤
      */
     void addAtmostOnePiece(PieceStand const& ps){
 #ifndef NDEBUG
@@ -147,8 +147,8 @@ namespace osl
       return result;
     }
     /**
-     * this ¤È other ¤¬ BLACK ¤Î»ı¶ğ¤È¹Í¤¨¤¿»ş¤Ë¡¤
-     * this ¤ÎÊı¤¬Æ±¤¸¤«Âô»³»ı¤Ã¤Æ¤¤¤ì¤Ğ¿¿.
+     * this ã¨ other ãŒ BLACK ã®æŒé§’ã¨è€ƒãˆãŸæ™‚ã«ï¼Œ
+     * this ã®æ–¹ãŒåŒã˜ã‹æ²¢å±±æŒã£ã¦ã„ã‚Œã°çœŸ.
      */
     template <Player P>
     bool hasMoreThan(PieceStand other) const
@@ -166,40 +166,40 @@ namespace osl
 	return hasMoreThan<WHITE>(other);
     }
     unsigned int getFlags() const { return flags; }
-    /** ¤É¤ì¤«¤Î¶ğ¤ò°ìËç¤Ç¤â»ı¤Ã¤Æ¤¤¤ë */
+    /** ã©ã‚Œã‹ã®é§’ã‚’ä¸€æšã§ã‚‚æŒã£ã¦ã„ã‚‹ */
     bool any() const { return flags; }
     /**
-     * ¼ïÎàËè¤Ë this ¤È other ¤Î»ı¶ğ¤ÎÂ¿¤¤Êı¤ò¼è¤ë
+     * ç¨®é¡æ¯ã« this ã¨ other ã®æŒé§’ã®å¤šã„æ–¹ã‚’å–ã‚‹
      */
     const PieceStand max(PieceStand other) const
     {
-      // other°Ê¾å¤Î¿ô»ı¤Ã¤Æ¤¤¤ëptype¤ËÂĞ±ş¤¹¤ëcarry¤¬1¤Ë¤Ê¤ë¡¥
+      // otherä»¥ä¸Šã®æ•°æŒã£ã¦ã„ã‚‹ptypeã«å¯¾å¿œã™ã‚‹carryãŒ1ã«ãªã‚‹ï¼
       const unsigned int mask0 = ((flags|carryMask)-other.flags) & carryMask;
-      // ROOK BISHOP KINGÍÑ¤ÎMASK¤òºî¤ë
+      // ROOK BISHOP KINGç”¨ã®MASKã‚’ä½œã‚‹
       unsigned int my_mask = mask0-((mask0&0x40000024)>>2);
-      // GOLD SILVER KNIGHT LANCEÍÑ¤ÎMASK¤òºî¤ë
+      // GOLD SILVER KNIGHT LANCEç”¨ã®MASKã‚’ä½œã‚‹
       my_mask -= (mask0&0x08022200)>>3;
-      // PAWNÍÑ¤ÎMASK¤Î¤ß»Ä¤¹
+      // PAWNç”¨ã®MASKã®ã¿æ®‹ã™
       my_mask -= (mask0&0x00800000)>>5;
-      // my_mask ¤¬1¤Îptype¤Î¿ô¤Ï¼«Ê¬¤«¤é¡¤0¤Îptype¤Ïother¤Î¤È¤³¤í¤ÎÃÍ¤ò
+      // my_mask ãŒ1ã®ptypeã®æ•°ã¯è‡ªåˆ†ã‹ã‚‰ï¼Œ0ã®ptypeã¯otherã®ã¨ã“ã‚ã®å€¤ã‚’
       return PieceStand((flags&my_mask)|(other.flags&~my_mask));
     }     
     /**
-     * ¼ïÎàËè¤Ë this ¤È other ¤Î»ı¶ğ¤ÎÂ¿¤¤Êı¤ò¼è¤ë (max ¤Îalternative)
+     * ç¨®é¡æ¯ã« this ã¨ other ã®æŒé§’ã®å¤šã„æ–¹ã‚’å–ã‚‹ (max ã®alternative)
      */
     const PieceStand max2(PieceStand other) const
     {
-      // other°Ê¾å¤Î¿ô»ı¤Ã¤Æ¤¤¤ëptype¤ËÂĞ±ş¤¹¤ëcarry¤¬1¤Ë¤Ê¤ë¡¥
+      // otherä»¥ä¸Šã®æ•°æŒã£ã¦ã„ã‚‹ptypeã«å¯¾å¿œã™ã‚‹carryãŒ1ã«ãªã‚‹ï¼
       const unsigned int diff0=((flags|carryMask)-other.flags);
       const unsigned int mask0=diff0&carryMask;
 
-      // ROOK BISHOP KING GOLD SILVER KNIGHT LANCEÍÑ¤ÎMASK¤òºî¤ë
+      // ROOK BISHOP KING GOLD SILVER KNIGHT LANCEç”¨ã®MASKã‚’ä½œã‚‹
       const unsigned int mask02=(mask0&0x40000024u)+(mask0&0x48022224u);
       unsigned int my_mask=mask0-(mask02>>3);
 
-      // PAWNÍÑ¤ÎMASK¤Î¤ß»Ä¤¹
+      // PAWNç”¨ã®MASKã®ã¿æ®‹ã™
       my_mask -= (mask0&0x00800000)>>5;
-      // my_mask ¤¬1¤Îptype¤Î¿ô¤Ï¼«Ê¬¤«¤é¡¤0¤Îptype¤Ïother¤Î¤È¤³¤í¤ÎÃÍ¤ò
+      // my_mask ãŒ1ã®ptypeã®æ•°ã¯è‡ªåˆ†ã‹ã‚‰ï¼Œ0ã®ptypeã¯otherã®ã¨ã“ã‚ã®å€¤ã‚’
       return PieceStand((other.flags+(diff0&my_mask))&~carryMask);
     }     
 

@@ -12,7 +12,7 @@ namespace osl
     struct Offset8 : public FixedCapacityVector<Offset,8>
     {
     };
-    /** Á÷¤ê¶â¤Î¤è¤¦¤Ê¶Ì¤Ç¼è¤ë¤ÈÍø¤­¤¬¤Ï¤º¤ì¤ë¶ğ¤¬È¯À¸¤¹¤ë¥Ş¥¹¤òÄ´ºº */
+    /** é€ã‚Šé‡‘ã®ã‚ˆã†ãªç‰ã§å–ã‚‹ã¨åˆ©ããŒã¯ãšã‚Œã‚‹é§’ãŒç™ºç”Ÿã™ã‚‹ãƒã‚¹ã‚’èª¿æŸ» */
     struct SendOffPosition
     {
       template <Player Attack>

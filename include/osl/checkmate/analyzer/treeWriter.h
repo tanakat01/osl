@@ -24,7 +24,7 @@ namespace osl
     {
       class RecordSet;
       /**
-       * CheckTableAnalyzer ¤ÇÃµº÷ÌÚ¤ò½ĞÎÏ
+       * CheckTableAnalyzer ã§æ¢ç´¢æœ¨ã‚’å‡ºåŠ›
        */
       class TreeWriter
       {
@@ -38,12 +38,12 @@ namespace osl
 	int getDepth() const { return depth; }
 	virtual void showRecord(const CheckHashRecord */*record*/) {}
 	/**
-	 * move ¤ò¤¿¤É¤ëÁ°¤Ë¸Æ¤Ğ¤ì¤ë
+	 * move ã‚’ãŸã©ã‚‹å‰ã«å‘¼ã°ã‚Œã‚‹
 	 */
 	virtual void showMove(const CheckHashRecord */*from*/,
 			      const CheckMove& /*move*/) {}
 	/**
-	 * move ¤«¤éµ¢¤Ã¤¿»ş¤Ë¸Æ¤Ğ¤ì¤ë
+	 * move ã‹ã‚‰å¸°ã£ãŸæ™‚ã«å‘¼ã°ã‚Œã‚‹
 	 */
 	virtual void showMoveAfter(const CheckHashRecord * /*from*/,
 				   const CheckMove& /*move*/) {}
@@ -52,15 +52,15 @@ namespace osl
       };
 
       /**
-       * dot (www.graphviz.org) ÍÑ.
-       * log ¤Î½ĞÎÏ¤Ë¤Ï¤à¤«¤Ê¤¤¤È»×¤ï¤ì¤ë¡¥
+       * dot (www.graphviz.org) ç”¨.
+       * log ã®å‡ºåŠ›ã«ã¯ã‚€ã‹ãªã„ã¨æ€ã‚ã‚Œã‚‹ï¼
        */
       class DotWriter : public TreeWriter
       {
 	std::ostream& os;
 	boost::scoped_ptr<RecordSet> visited;
 	/**
-	 * ¾®¤µ¤¤¾ÚÌÀ¿ô/È¿¾Ú¿ô¤Î¥Î¡¼¥É¤òÌµ»ë
+	 * å°ã•ã„è¨¼æ˜æ•°/åè¨¼æ•°ã®ãƒãƒ¼ãƒ‰ã‚’ç„¡è¦–
 	 */
 	size_t minimumPdp;
       public:
@@ -75,7 +75,7 @@ namespace osl
     
 
       /**
-       * Emacs ¤Î outline-mode ÍÑ
+       * Emacs ã® outline-mode ç”¨
        */
       class OutlineWriter : public TreeWriter
       {

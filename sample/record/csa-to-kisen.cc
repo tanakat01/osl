@@ -62,7 +62,7 @@ static void convert(const std::string &kisen_filename,
         continue;
       }
 
-      // ½ÅÊ£¥Á¥§¥Ã¥¯ 
+      // é‡è¤‡ãƒã‚§ãƒƒã‚¯ 
         const osl::vector<osl::Move>& moves = record.getMoves();
         if (check_duplicates.regist(moves))
           continue;

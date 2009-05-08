@@ -11,16 +11,16 @@ namespace
   using namespace osl;
   using namespace osl::checkmate;
   /**
-   * @return 0 ¤Ï²¦¼ê¤Ç¤Ê¤¤¾ì¹ç¡¥¤½¤ì°Ê³°¤ÏÆ¨¤²Êı¤Î¸«ÀÑ
+   * @return 0 ã¯ç‹æ‰‹ã§ãªã„å ´åˆï¼ãã‚Œä»¥å¤–ã¯é€ƒã’æ–¹ã®è¦‹ç©
    */
   const osl::checkmate::ProofNumberTable::Liberty
   effectiveCheckShort(Ptype ptype,Direction dir,unsigned int mask)
   {
     assert(isShort(dir));
-    // ²¦¤Ï8¶áËµ¤Ë°ÜÆ°¤Ç¤­¤Ê¤¤
+    // ç‹ã¯8è¿‘å‚ã«ç§»å‹•ã§ããªã„
     if (ptype==KING) 
       return ProofNumberTable::Liberty(0,false);
-    // ptype¤¬dirÊı¸ş¤ËÍø¤­¤ò»ı¤¿¤Ê¤¤¾ì¹ç¤â¶õ²¦¼ê¤Î¾ì¹ç¤¬¤¢¤ë¤Î¤ÇºîÀ®
+    // ptypeãŒdiræ–¹å‘ã«åˆ©ãã‚’æŒãŸãªã„å ´åˆã‚‚ç©ºç‹æ‰‹ã®å ´åˆãŒã‚ã‚‹ã®ã§ä½œæˆ
     const bool has_effect 
       = (Ptype_Table.getMoveMask(ptype)
 	 & (dirToMask(dir) | dirToMask(shortToLong(dir))));
@@ -44,11 +44,11 @@ namespace
   effectiveCheckLong(Ptype ptype,Direction dir,unsigned int mask)
   {
     assert(isLong(dir));
-    // ptype¤¬dirÊı¸ş¤ËÍø¤­¤ò»ı¤¿¤Ê¤¯¤Æ¤â2¥Ş¥¹Î¥¤ì¤¿¶õ²¦¼ê¤Ç8¶áËµ¤Ë
-    // Íø¤­¤¬Áı¤¨¤ë¾ì¹ç¤¬¤¢¤ë¤Î¤ÇºîÀ®
+    // ptypeãŒdiræ–¹å‘ã«åˆ©ãã‚’æŒãŸãªãã¦ã‚‚2ãƒã‚¹é›¢ã‚ŒãŸç©ºç‹æ‰‹ã§8è¿‘å‚ã«
+    // åˆ©ããŒå¢—ãˆã‚‹å ´åˆãŒã‚ã‚‹ã®ã§ä½œæˆ
     const bool has_effect 
       = (Ptype_Table.getMoveMask(ptype) & dirToMask(dir));
-    int dx=Board_Table.getDxForBlack(dir)*2; // 1¥Ş¥¹±ó¤¯¤«¤é
+    int dx=Board_Table.getDxForBlack(dir)*2; // 1ãƒã‚¹é ãã‹ã‚‰
     int dy=Board_Table.getDyForBlack(dir)*2;
     int count = 0;
     for (int l=0;l<8;l++) {
@@ -106,13 +106,13 @@ ProofNumberTable::ProofNumberTable()
       if (ptype == KING)
 	continue;
       for (int j=0;j<8;j++) {
-	// Í­¸ú²¦¼ê¤Ç¤Ê¤¤
+	// æœ‰åŠ¹ç‹æ‰‹ã§ãªã„
 	if ((i&(0x1<<j))==0) 
 	  continue;
 	if ((i&(0x100<<j))!=0)
 	  continue;
 	const Direction dir=static_cast<Direction>(j);
-	// ptype¤¬dirÊı¸ş¤ËÍø¤­¤ò»ı¤Ä¤«
+	// ptypeãŒdiræ–¹å‘ã«åˆ©ãã‚’æŒã¤ã‹
 	const bool has_effect 
 	  = (Ptype_Table.getMoveMask(ptype)
 	     & (dirToMask(dir) | dirToMask(shortToLong(dir))));
@@ -240,12 +240,12 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
     for (int i = PtypeTraits<BISHOP>::indexMin;
 	 i < PtypeTraits<ROOK>::indexLimit; i++)
     {
-      // move mask¤ò¸«¤Æ8¥Ş¥¹Ä´¤Ù¤ëÊı¤¬ÎÉ¤¤¤«?
+      // move maskã‚’è¦‹ã¦8ãƒã‚¹èª¿ã¹ã‚‹æ–¹ãŒè‰¯ã„ã‹?
       const Piece p = state.getPieceOf(i);
       assert(isMajor(p.ptype()));
       if (! p.isOnBoardByOwner(attack))
 	continue;
-      if (king.positionForBlack(attack).y() > 3 // 1ÃÊ¤ª¤Ş¤±
+      if (king.positionForBlack(attack).y() > 3 // 1æ®µãŠã¾ã‘
 	  && ! isPromoted(p.ptype()))
       {
 	if (! p.position().canPromote(attack))
@@ -254,7 +254,7 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
       if (Neighboring8Direct::hasEffect(state, p.ptypeO(), p.position(),
 					king))
       {
-	// ËÜÅö¤Ï¤½¤³¤Ëbit¤¬Î©¤Ã¤Æ¤¤¤ë¤«¤òÈ½Äê¤·¤¿¤¤¡¥
+	// æœ¬å½“ã¯ãã“ã«bitãŒç«‹ã£ã¦ã„ã‚‹ã‹ã‚’åˆ¤å®šã—ãŸã„ï¼
 	has_pmajor = true;
 	break;
       }

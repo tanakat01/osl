@@ -58,7 +58,7 @@ namespace effect
 	  for(int x2=1;x2<=9;x2++){
 	    Position to(x2,y2);
 	    /**
-	     * Íø¤­¤¬¤¢¤Ã¤¿¤éÂÐ±þ¤¹¤ë¥Ó¥Ã¥È¤òÎ©¤Æ¤ë
+	     * åˆ©ããŒã‚ã£ãŸã‚‰å¯¾å¿œã™ã‚‹ãƒ“ãƒƒãƒˆã‚’ç«‹ã¦ã‚‹
 	     */
 	    setBetweenMask(lanceBetweenMask[from.index()][to.index()],from,to,LANCE);
 	    setBetweenMask(bishopBetweenMask[from.index()][to.index()],from,to,BISHOP);

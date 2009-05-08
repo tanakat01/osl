@@ -94,7 +94,7 @@ showNode(Player turn, const SimpleHashRecord *record,
 #endif
 }
 
-// TODO: Áª¼ê¸¢¸å¤Ë showNode ¤È¶¦ÄÌÉôÊ¬¤ò¤Ş¤È¤á¤ë
+// TODO: é¸æ‰‹æ¨©å¾Œã« showNode ã¨å…±é€šéƒ¨åˆ†ã‚’ã¾ã¨ã‚ã‚‹
 void osl::search::analyzer::DotWriter::
 showNodeQuiescence(Player turn, const SimpleHashRecord *record,
 		   int limit, NodeType type) const

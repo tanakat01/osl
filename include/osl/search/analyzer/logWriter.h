@@ -15,9 +15,9 @@ namespace osl
     namespace analyzer
     {
       /**
-       * Ãµº÷¥í¥° log ¤ò½ñ¤­½Ğ¤¹Ãê¾İ¥¯¥é¥¹.
+       * æ¢ç´¢ãƒ­ã‚° log ã‚’æ›¸ãå‡ºã™æŠ½è±¡ã‚¯ãƒ©ã‚¹.
        * @see DotWriter
-       * @see OutlineWriter (Ì¤ÄêµÁ)
+       * @see OutlineWriter (æœªå®šç¾©)
        */
       class LogWriter
       {
@@ -26,7 +26,7 @@ namespace osl
 	LogWriter();
 	virtual ~LogWriter();
 	/**
-	 * @param important ¥æ¡¼¥¶¤¬»ØÄê¤·¤¿ÆÉ¶Ú¤ò»ØÄê¤¹¤ë¾ì¹ç true
+	 * @param important ãƒ¦ãƒ¼ã‚¶ãŒæŒ‡å®šã—ãŸèª­ç­‹ã‚’æŒ‡å®šã™ã‚‹å ´åˆ true
 	 */
 	virtual void showNode(Player turn, const SimpleHashRecord *record, 
 			      int limit, NodeType type) const = 0;

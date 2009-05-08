@@ -44,9 +44,9 @@ namespace osl
 	return base_t::find(key);
       }
       /** 
-       * Ì¤ÅÐÏ¿¤À¤Ã¤¿¤ê¡¤¼Â¸½³ÎÎ¨¤¬¤è¤ê¹â¤«¤Ã¤¿¤éÅÐÏ¿¤¹¤ë
-       * @return ÅÐÏ¿¤·¤¿¤«¤É¤¦¤«. 
-       * ¤³¤³¤ÇÊÖ¤¹pointer¤Ï¤¹¤°¤Ëdangling ¤Ë¤Ê¤ë¤³¤È¤ËÃí°Õ(¿Æ¥¯¥é¥¹¤¬vector¤ò»È¤¦¤¿¤á)
+       * æœªç™»éŒ²ã ã£ãŸã‚Šï¼Œå®Ÿç¾ç¢ºçŽ‡ãŒã‚ˆã‚Šé«˜ã‹ã£ãŸã‚‰ç™»éŒ²ã™ã‚‹
+       * @return ç™»éŒ²ã—ãŸã‹ã©ã†ã‹. 
+       * ã“ã“ã§è¿”ã™pointerã¯ã™ãã«dangling ã«ãªã‚‹ã“ã¨ã«æ³¨æ„(è¦ªã‚¯ãƒ©ã‚¹ãŒvectorã‚’ä½¿ã†ãŸã‚)
        */
       SearchMove *assignIfBetter(const MoveLogProb& move, int margin=0)
       {
@@ -56,8 +56,8 @@ namespace osl
 	SearchMove *recorded_move = base_t::find(move.getMove());
 	if (recorded_move)
 	{
-	  // ´û¤Ë¤è¤ê¹â¤¤³ÎÎ¨¤Î¼ê¤¬Æþ¤Ã¤Æ¤¤¤¿¤éÅÐÏ¿¤·¤Ê¤¤
-	  // Äã¤¤³ÎÎ¨¤Î¼ê¤Ï¾å½ñ¤­¤¹¤ë
+	  // æ—¢ã«ã‚ˆã‚Šé«˜ã„ç¢ºçŽ‡ã®æ‰‹ãŒå…¥ã£ã¦ã„ãŸã‚‰ç™»éŒ²ã—ãªã„
+	  // ä½Žã„ç¢ºçŽ‡ã®æ‰‹ã¯ä¸Šæ›¸ãã™ã‚‹
 	  if (recorded_move->moveLogProb().getLogProb() 
 	      <= (move.getLogProb() + margin))
 	    return 0;

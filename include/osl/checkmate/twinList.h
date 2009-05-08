@@ -43,7 +43,7 @@ namespace osl
 	}
 	return 0;
       }
-      /** @param move ¼õÊı¤Î¾ì¹ç¤Îloop¤ËÆ³¤¯¼ê */
+      /** @param move å—æ–¹ã®å ´åˆã®loopã«å°ãæ‰‹ */
       void addLoopDetection(const PathEncoding& path, const CheckMove& move,
 			    const CheckHashRecord *loopTo)
       {

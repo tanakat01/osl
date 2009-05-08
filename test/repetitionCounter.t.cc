@@ -326,7 +326,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
 	}
 	else
 	{
-	  std::cerr << "²¦¼ê¤¬¤é¤ß¤Î4²óÌÜ\n";
+	  std::cerr << "çŽ‹æ‰‹ãŒã‚‰ã¿ã®4å›žç›®\n";
 	  counter.printMatches(key);
 	}
 	CPPUNIT_ASSERT(! sennichite.isNormal());

@@ -12,7 +12,7 @@ class PiecePairRawEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PiecePairRawEvalTest);
   CPPUNIT_TEST(testLoad);
-  // testEval �ʹߤ� testLoad �θ�˥ƥ��Ȥ��뤳��
+  // testEval 以降は testLoad の後にテストすること
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testEval);

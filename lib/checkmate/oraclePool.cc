@@ -66,7 +66,7 @@ namespace osl
 	return state.isAlmostValidMove<false>(move);
       }
     };
-    // TODO: list ¤ÎÊı¤¬¥á¥â¥ê¤Ï»È¤¦¤¬Â®¤¤¤Ï¤º
+    // TODO: list ã®æ–¹ãŒãƒ¡ãƒ¢ãƒªã¯ä½¿ã†ãŒé€Ÿã„ã¯ãš
     typedef vector<OracleInfo> vector_t;
     typedef hash_map<HashKey,vector_t> hash_map_t;
 
@@ -76,8 +76,8 @@ namespace osl
 } // namespace osl
 
 /** 
- * ¤È¤ê¤¢¤¨¤º8¶áËµ¤ÇÈ½Äê¤·¤Æ¤ß¤ë.
- * »ı¶ğ¤ä25¶áËµ¤Ê¤É¤¬Â¾¤Î¸õÊä
+ * ã¨ã‚Šã‚ãˆãš8è¿‘å‚ã§åˆ¤å®šã—ã¦ã¿ã‚‹.
+ * æŒé§’ã‚„25è¿‘å‚ãªã©ãŒä»–ã®å€™è£œ
  */
 struct osl::checkmate::OraclePool::Table 
 {
@@ -106,7 +106,7 @@ struct osl::checkmate::OraclePool::Table
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
     const Offset offset = Board_Table.getOffsetForBlack(DIR);
-    target += offset;	// 8 ¶áËµÁ´¤Æ»î¤¹¤Ê¤é¼êÈÖ¤Ë¤è¤ëÉä¹çÊÑ´¹¤ÏÉÔÍ×
+    target += offset;	// 8 è¿‘å‚å…¨ã¦è©¦ã™ãªã‚‰æ‰‹ç•ªã«ã‚ˆã‚‹ç¬¦åˆå¤‰æ›ã¯ä¸è¦
     const Piece piece = state.getPieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
@@ -258,7 +258,7 @@ OraclePool::addDisproofOracle(const NumEffectState& state,
 {
   assert(oracle->proofDisproof().isCheckmateFail()
 	 || (! oracle->twins.empty()));
-  if (oracle->hasDisproofPieces()) // TODO: loop ¤Ç¤â»ı¤¿¤»¤ë¤È¸úÎ¨¸ş¾å
+  if (oracle->hasDisproofPieces()) // TODO: loop ã§ã‚‚æŒãŸã›ã‚‹ã¨åŠ¹ç‡å‘ä¸Š
     disproof_oracles->addOracle(state, oracle, node_count);
 }
   

@@ -15,8 +15,8 @@
 namespace osl
 {
   /**
-   * ÀéÆü¼ê¤Î¸¡½Ğ.
-   * Ï¢Â³²¦¼ê¤ÎÀéÆü¼ê(Æ±°ì¶ÉÌÌ¤ÎºÇ½é¤È4²óÌÜ¤Î´Ö¤Î°ìÊı¤Î»Ø¤·¼ê¤¬²¦¼ê¤Î¤ß¤À¤Ã¤¿¾ì¹ç)¤Ï¡¢Ï¢Â³²¦¼ê¤ò¤«¤±¤Æ¤¤¤¿¤Û¤¦¤¬Éé¤±¡£
+   * åƒæ—¥æ‰‹ã®æ¤œå‡º.
+   * é€£ç¶šç‹æ‰‹ã®åƒæ—¥æ‰‹(åŒä¸€å±€é¢ã®æœ€åˆã¨4å›ç›®ã®é–“ã®ä¸€æ–¹ã®æŒ‡ã—æ‰‹ãŒç‹æ‰‹ã®ã¿ã ã£ãŸå ´åˆ)ã¯ã€é€£ç¶šç‹æ‰‹ã‚’ã‹ã‘ã¦ã„ãŸã»ã†ãŒè² ã‘ã€‚
    * http://www.computer-shogi.org/wcsc14/youryou.html
    */
   class RepetitionCounter
@@ -39,15 +39,15 @@ namespace osl
     void push(const HashKey& new_key, bool is_check);
   public:    
     /**
-     * state ¤Î¾õÂÖ¤Ç move ¤ò(¤³¤ì¤«¤é)»Ø¤¹¤³¤È¤òµ­Ï¿
+     * state ã®çŠ¶æ…‹ã§ move ã‚’(ã“ã‚Œã‹ã‚‰)æŒ‡ã™ã“ã¨ã‚’è¨˜éŒ²
      */
     void push(const NumEffectState& state, Move move);
     /**
-     * »Ø¤·¤¿¸å¤Î¶ÉÌÌ¤òµ­Ï¿
+     * æŒ‡ã—ãŸå¾Œã®å±€é¢ã‚’è¨˜éŒ²
      */
     void push(const NumEffectState& state);
     /**
-     * »Ø¤·¤¿¸å¤Î¶ÉÌÌ¤òµ­Ï¿
+     * æŒ‡ã—ãŸå¾Œã®å±€é¢ã‚’è¨˜éŒ²
      */
     void push(const HashKey& key, const NumEffectState& state);
     void pop();
@@ -67,7 +67,7 @@ namespace osl
     }    
   public:
     /**
-     * ¤³¤Î¤Ş¤ŞÆ±·Á¤ò·«¤êÊÖ¤·¤¿¤é¤É¤Î·ë²Ì¤Ë¤Ê¤ë¤«¤òÊÖ¤¹
+     * ã“ã®ã¾ã¾åŒå½¢ã‚’ç¹°ã‚Šè¿”ã—ãŸã‚‰ã©ã®çµæœã«ãªã‚‹ã‹ã‚’è¿”ã™
      */
     const Sennichite isAlmostSennichite(const HashKey& key) const
     {
@@ -82,13 +82,13 @@ namespace osl
     const list_t getRepetitions(const HashKey&) const;
     void printMatches(const HashKey& key) const;
     /**
-     * key ¤Î¼ê¤òºÇ¸å¤ËÅĞÏ¿¤·¤¿»Ø¼êÈÖ¹æ.
-     * @return ½é¤á¤Æ¤Î¶ÉÌÌ¤Ç¤Ï-1 
+     * key ã®æ‰‹ã‚’æœ€å¾Œã«ç™»éŒ²ã—ãŸæŒ‡æ‰‹ç•ªå·.
+     * @return åˆã‚ã¦ã®å±€é¢ã§ã¯-1 
      */
     int getLastMove(const HashKey& key) const;
     /**
-     * key ¤Î¼ê¤òºÇ½é¤ËÅĞÏ¿¤·¤¿»Ø¼êÈÖ¹æ.
-     * @return ½é¤á¤Æ¤Î¶ÉÌÌ¤Ç¤Ï-1 
+     * key ã®æ‰‹ã‚’æœ€åˆã«ç™»éŒ²ã—ãŸæŒ‡æ‰‹ç•ªå·.
+     * @return åˆã‚ã¦ã®å±€é¢ã§ã¯-1 
      */
     int getFirstMove(const HashKey& key) const;
     int checkCount(Player attack) const { 

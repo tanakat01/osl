@@ -23,8 +23,8 @@ namespace osl
     namespace ppair
     {
       /**
-       * PiecePairEval ¤Î¡¤template parameter¤Ë°ÍÂ¸¤·¤Ê¤¤ÉôÊ¬¤Î
-       * ¶¦ÄÌ¤Î¼ÂÁõ.
+       * PiecePairEval ã®ï¼Œtemplate parameterã«ä¾å­˜ã—ãªã„éƒ¨åˆ†ã®
+       * å…±é€šã®å®Ÿè£….
        */
       class PiecePairEvalBase
       {
@@ -37,7 +37,7 @@ namespace osl
 	{
 	}
       public:
-	/** roundup ¤Ï 2^n ¤Ç¤¢¤ë¤³¤È */
+	/** roundup ã¯ 2^n ã§ã‚ã‚‹ã“ã¨ */
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{
@@ -47,7 +47,7 @@ namespace osl
 	int rawValue() const { return val; }
 	static int infty()
 	{
-	  // ProgressEval ¤ÇÂ­¤·¤Æ¤âoverflow¤·¤Ê¤¤ÃÍ¤Ë¤¹¤ë
+	  // ProgressEval ã§è¶³ã—ã¦ã‚‚overflowã—ãªã„å€¤ã«ã™ã‚‹
 	  // PieceEval::infty() + 100*40*39/2
 	  return 150000;
 	}
@@ -62,15 +62,15 @@ namespace osl
       class PiecePairEvalTableBase : public PiecePairEvalBase
       {
       protected:
-	// É¬¤º·Ñ¾µ¤·¤Æ»È¤¦
+	// å¿…ãšç¶™æ‰¿ã—ã¦ä½¿ã†
 	explicit PiecePairEvalTableBase(const SimpleState& state);
 	~PiecePairEvalTableBase() {}
       public:
 	/**
-	 * ¶ğ¤¬ old_index ¤«¤é new_index ¤ËÆ°¤¤¤¿¤È¤­¤ÎÃÍ¤Îº¹Ê¬
-	 * @param state Æ°¤¯Á°¤Î¶ÉÌÌ
-	 * @param old_index ¶ğ+°ÜÆ°¸µ
-	 * @param new_index ¶ğ+°ÜÆ°Àè
+	 * é§’ãŒ old_index ã‹ã‚‰ new_index ã«å‹•ã„ãŸã¨ãã®å€¤ã®å·®åˆ†
+	 * @param state å‹•ãå‰ã®å±€é¢
+	 * @param old_index é§’+ç§»å‹•å…ƒ
+	 * @param new_index é§’+ç§»å‹•å…ˆ
 	 */
 	static int adjustPairs(const SimpleState& state,
 			       unsigned int new_index);    
@@ -107,7 +107,7 @@ namespace osl
 	  return adjustPairs(state, old_index, indexVictim, 
 			     new_index);
 	}
-	/** ¤³¤Î»ş state ¤Ï move ¤·¤¿¸å
+	/** ã“ã®æ™‚ state ã¯ move ã—ãŸå¾Œ
 	 */
 	static int adjustPairsAfterMove(const SimpleState& state,
 					unsigned int new_index);    
@@ -130,9 +130,9 @@ namespace osl
 	  return adjustPairsAfterMove(new_state, old_index, index_victim, new_index);
 	}
 	/**
-	 * ´Ø·¸¤ÎÃÍ¤òPiece Ëè¤Î²ÁÃÍ¤ËÊÑ´¹¤¹¤ë.
-	 * - ¶ğA¤Î²ÁÃÍ¤Ï r(A,A) + \sum_B(r(A+B)/2)
-	 * - Ã¢¤·¡¤A,B¤Î¤É¤Á¤é¤«(¤Î¤ß)¶Ì¤Î»ş¤Ë¤Ï¡¤¶Ì¤Ç¤Ê¤¤Êı¤Ë´Ø·¸¤ÎÅÀ¿ô¤ò½¸¤á¤ë
+	 * é–¢ä¿‚ã®å€¤ã‚’Piece æ¯ã®ä¾¡å€¤ã«å¤‰æ›ã™ã‚‹.
+	 * - é§’Aã®ä¾¡å€¤ã¯ r(A,A) + \sum_B(r(A+B)/2)
+	 * - ä½†ã—ï¼ŒA,Bã®ã©ã¡ã‚‰ã‹(ã®ã¿)ç‰ã®æ™‚ã«ã¯ï¼Œç‰ã§ãªã„æ–¹ã«é–¢ä¿‚ã®ç‚¹æ•°ã‚’é›†ã‚ã‚‹
 	 */
 	static void setValues(const SimpleState&, container::PieceValues&);
 
@@ -145,24 +145,24 @@ namespace osl
       };
 
       /**
-       * ¶ğ¤Î¥Ú¥¢¤ÎÅı·×¾ğÊó¤ò¸µ¤Ë¤·¤¿É¾²Á´Ø¿ô¤Î¶¦ÄÌÉôÊ¬.
-       * - É¬¤º¶ö¿ô
-       * - Àè¼êÍ­Íø +, ¸å¼êÍ­Íø -
-       * @param Table PiecePairTable ¤Î¤É¤ì¤«¤Îinstatiation¤òÁÛÄê
+       * é§’ã®ãƒšã‚¢ã®çµ±è¨ˆæƒ…å ±ã‚’å…ƒã«ã—ãŸè©•ä¾¡é–¢æ•°ã®å…±é€šéƒ¨åˆ†.
+       * - å¿…ãšå¶æ•°
+       * - å…ˆæ‰‹æœ‰åˆ© +, å¾Œæ‰‹æœ‰åˆ© -
+       * @param Table PiecePairTable ã®ã©ã‚Œã‹ã®instatiationã‚’æƒ³å®š
        */
       template <class Eval,class Table>
       class PiecePairEval : public PiecePairEvalTableBase<Table>
       {
       protected:
-	// É¬¤º·Ñ¾µ¤·¤Æ»È¤¦
+	// å¿…ãšç¶™æ‰¿ã—ã¦ä½¿ã†
 	explicit PiecePairEval(const SimpleState& state);
       public:
 	typedef PiecePairEvalTableBase<Table> base_t;
 	void changeTurn() {}
-	/** ¤³¤Î»ş state ¤Ï move ¤¹¤ëÁ°
+	/** ã“ã®æ™‚ state ã¯ move ã™ã‚‹å‰
 	 */
 	int expect(const SimpleState& state, Move m) const;
-	/** ¤³¤Î»ş state ¤Ï move ¤·¤¿¸å
+	/** ã“ã®æ™‚ state ã¯ move ã—ãŸå¾Œ
 	 */
 	void update(const SimpleState& new_state, Move last_move)
 	{
@@ -171,7 +171,7 @@ namespace osl
 	  
 	static int diffWithMove(const SimpleState& state, Move move)
 	{
-	  // TRICK: Eval::diffXXX ¤È¤¹¤ë¤³¤È¤Çsubclass¤Ë¤è¤ëoverride¤ò²ÄÇ½¤Ë¤¹¤ë
+	  // TRICK: Eval::diffXXX ã¨ã™ã‚‹ã“ã¨ã§subclassã«ã‚ˆã‚‹overrideã‚’å¯èƒ½ã«ã™ã‚‹
 	  const Position from=move.from();
 	  const Position to=move.to();
 	  if (from.isPieceStand())

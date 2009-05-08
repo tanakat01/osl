@@ -9,8 +9,8 @@ using namespace osl::checkmate;
 namespace osl{
   namespace ntesuki{
     /**
-     * n ¼ê¤¹¤­¤òÃµº÷¤·¤¿·ë²Ì¤òÊİÂ¸¤·¤Æ¤ª¤¯¤¿¤á¤Î·¿.
-     * ¸½ºß¤Ç¤Ï checkmate ¤Î ProofDisProof
+     * n æ‰‹ã™ãã‚’æ¢ç´¢ã—ãŸçµæœã‚’ä¿å­˜ã—ã¦ãŠããŸã‚ã®å‹.
+     * ç¾åœ¨ã§ã¯ checkmate ã® ProofDisProof
      */
     typedef ProofDisproof NtesukiResult;
   }

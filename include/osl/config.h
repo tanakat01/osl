@@ -10,14 +10,14 @@
 
 /**
  * @def OSL_WORDSIZE_64_IN_32
- * 32bit ´Ä¶­¤Ç 64bit ÊÑ¿ô¤ò»È¤¦
+ * 32bit ç’°å¢ƒã§ 64bit å¤‰æ•°ã‚’ä½¿ã†
  */
 // #define OSL_WORDSIZE_64_IN_32
 
 BOOST_STATIC_ASSERT(__WORDSIZE);
 /**
  * @def OSL_WORDSIZE
- * ÆâÉô¥Ç¡¼¥¿¤Ë64bit¤ÎÀ°¿ô¤ò»È¤¦¤«32bit¤ÎÀ°¿ô¤ò»È¤¦¤«¤òÀ©¸æ
+ * å†…éƒ¨ãƒ‡ãƒ¼ã‚¿ã«64bitã®æ•´æ•°ã‚’ä½¿ã†ã‹32bitã®æ•´æ•°ã‚’ä½¿ã†ã‹ã‚’åˆ¶å¾¡
  */
 #if ((__WORDSIZE == 64) || (defined (OSL_WORDSIZE_64_IN_32)))
 #  define OSL_WORDSIZE 64

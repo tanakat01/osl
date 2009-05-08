@@ -68,7 +68,7 @@ void ProofPiecesTest::testLeaf()
     CPPUNIT_ASSERT_EQUAL(PieceStand(), proof_pieces);
   }
   {
-    // ¹ç¶ğ²ÄÇ½¤Ê¾õ¶·¤ÎÆÈÀê
+    // åˆé§’å¯èƒ½ãªçŠ¶æ³ã®ç‹¬å 
     HashEffectState state(CsaString(
 			    "P1 *  *  *  *  * +HI * -OU * \n"
 			    "P2 *  *  *  *  *  *  *  *  * \n"

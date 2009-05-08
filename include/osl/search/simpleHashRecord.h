@@ -19,7 +19,7 @@ namespace osl
   namespace search
   {
     /**
-     * SimpleHashRecord ¤Î¥Ç¡¼¥¿¤Î¤¦¤Álock, public ¤Ê¥Ç¡¼¥¿°Ê³°
+     * SimpleHashRecord ã®ãƒ‡ãƒ¼ã‚¿ã®ã†ã¡lock, public ãªãƒ‡ãƒ¼ã‚¿ä»¥å¤–
      */
     struct SimpleHashRecordBase
     {
@@ -28,11 +28,11 @@ namespace osl
       int upper_bound;
       int lower_bound;
       SearchMove best_move;
-      /** º£¤Ş¤Ç¤ËÀ¸À®¤·¤¿¼ê */
+      /** ä»Šã¾ã§ã«ç”Ÿæˆã—ãŸæ‰‹ */
       SearchMoveSet move_cache;
-      /** CAVEAT: 32bit ¤Ç¤Ï 100Ëü¶ÉÌÌ/ÉÃ¤Ç1»ş´Ö¤Á¤ç¤Ã¤È¹Í¤¨¤ë¤È°î¤ì¤ë */
+      /** CAVEAT: 32bit ã§ã¯ 100ä¸‡å±€é¢/ç§’ã§1æ™‚é–“ã¡ã‚‡ã£ã¨è€ƒãˆã‚‹ã¨æº¢ã‚Œã‚‹ */
       unsigned int search_nodes;
-      /** moves ¤ò¹¹¿·¤·¤¿¤È¤­¤Îlimit */
+      /** moves ã‚’æ›´æ–°ã—ãŸã¨ãã®limit */
       signed short limit_of_moves;
       SimpleHashRecordBase()
 	: upper_limit(-1), lower_limit(-1), search_nodes(0), limit_of_moves(-1)
@@ -40,7 +40,7 @@ namespace osl
       }
     };
     /**
-     * SimpleHashTable ¤ÎÃæ¤Ëµ­Ï¿¤¹¤ë¥¨¥ó¥È¥ê
+     * SimpleHashTable ã®ä¸­ã«è¨˜éŒ²ã™ã‚‹ã‚¨ãƒ³ãƒˆãƒª
      */
     class SimpleHashRecord : private SimpleHashRecordBase
     {
@@ -49,7 +49,7 @@ namespace osl
       mutable Mutex mutex;
 #endif
     public:
-      /** ¼è¤ê¹ç¤¤¤Ç»È¤¦¥Ç¡¼¥¿ */
+      /** å–ã‚Šåˆã„ã§ä½¿ã†ãƒ‡ãƒ¼ã‚¿ */
       QuiescenceRecord qrecord;
       bool is_king_in_check;
 
@@ -85,7 +85,7 @@ namespace osl
       size_t sumOfNodeCountOfChildren() const;
 
       /**
-       * ÃÍ¤ò½ñ¤­¹ş¤à. µÍ¾­´ı¤äÀéÆü¼êÂĞºö¤òÁÛÄê¡¥
+       * å€¤ã‚’æ›¸ãè¾¼ã‚€. è©°å°†æ£‹ã‚„åƒæ—¥æ‰‹å¯¾ç­–ã‚’æƒ³å®šï¼
        */
       void setAbsoluteValue(Move best_move, int value, int limit)
       {
@@ -104,7 +104,7 @@ namespace osl
       void setBestMove(Move m) 
       {
 	assert(! m.isInvalid());
-	// ÉáÄÌ¤Î¹¹¿·¤ÏsetLowerBound¤Ç¡£
+	// æ™®é€šã®æ›´æ–°ã¯setLowerBoundã§ã€‚
 	best_move = SearchMove(MoveLogProb(m, 100));
 	qrecord.best_move = m;
       }
@@ -121,9 +121,9 @@ namespace osl
       }
 
       /**
-       * lowerBound ¤ÎÀßÄê.
-       * - ¿¼¤µÍ¥Àè
-       * - Æ±¤¸¿¼¤µ¤Ê¤éÎÉ¤¤ÃÍÍ¥Àè
+       * lowerBound ã®è¨­å®š.
+       * - æ·±ã•å„ªå…ˆ
+       * - åŒã˜æ·±ã•ãªã‚‰è‰¯ã„å€¤å„ªå…ˆ
        */
       void setLowerBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
@@ -149,9 +149,9 @@ namespace osl
       }
 
       /**
-       * upperBound ¤ÎÀßÄê.
-       * - ¿¼¤µÍ¥Àè
-       * - Æ±¤¸¿¼¤µ¤Ê¤é°­¤¤ÃÍÍ¥Àè
+       * upperBound ã®è¨­å®š.
+       * - æ·±ã•å„ªå…ˆ
+       * - åŒã˜æ·±ã•ãªã‚‰æ‚ªã„å€¤å„ªå…ˆ
        */
       void setUpperBound(Player P, int limit, const SearchMove& best_move, 
 			 int value)
@@ -166,7 +166,7 @@ namespace osl
 	if (best_move.validMove()
 	    && (! this->best_move.moveLogProb().validMove()))
 	{
-	  // best move ¤Ïupper bound¤Ç¤Ï´ğËÜÅª¤Ë¤Ï¹¹¿·¤·¤Ê¤¤
+	  // best move ã¯upper boundã§ã¯åŸºæœ¬çš„ã«ã¯æ›´æ–°ã—ãªã„
 	  this->best_move= best_move;
 	}
 	upper_bound = value;
@@ -176,9 +176,9 @@ namespace osl
       }
     private:
       /**
-       * ¾å¸Â¤È²¼¸Â¤ËÌ·½â¤¬¤¢¤Ã¤¿¤éÄ´À°¤¹¤ë.
-       * Æ±¤¸¿¼¤µ¤À¤Ã¤¿¤é¸å¤«¤éÍè¤¿Êı¤òÍ¥Àè¤·¤Ê¤¤¤È¡¤ºÆ¡¹Ãµº÷¤Î·ë²Ì¤òµ­Ï¿¤Ç¤­¤Ê¤¤
-       * @param PreferLowerBound Æ±¤¸¿¼¤µ¤À¤Ã¤¿¤é lower bound ¤òÍ¥Àè¤¹¤ë
+       * ä¸Šé™ã¨ä¸‹é™ã«çŸ›ç›¾ãŒã‚ã£ãŸã‚‰èª¿æ•´ã™ã‚‹.
+       * åŒã˜æ·±ã•ã ã£ãŸã‚‰å¾Œã‹ã‚‰æ¥ãŸæ–¹ã‚’å„ªå…ˆã—ãªã„ã¨ï¼Œå†ã€…æ¢ç´¢ã®çµæœã‚’è¨˜éŒ²ã§ããªã„
+       * @param PreferLowerBound åŒã˜æ·±ã•ã ã£ãŸã‚‰ lower bound ã‚’å„ªå…ˆã™ã‚‹
        */
       template <bool PreferLowerBound>
       void makeConsistent(Player P)
@@ -199,15 +199,15 @@ namespace osl
 	}
       }
     public:
-      /** upperBound ¤òµ­Ï¿¤·¤¿¤È¤­¤Îlimit */
+      /** upperBound ã‚’è¨˜éŒ²ã—ãŸã¨ãã®limit */
       int upperLimit() const { return upper_limit; }
-      /** ¼êÈÖ¤Î¥×¥ì¥¤¥ä¤«¤é¤ß¤¿É¾²ÁÃÍ¤Î¾å¸Â */
+      /** æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ã‹ã‚‰ã¿ãŸè©•ä¾¡å€¤ã®ä¸Šé™ */
       int upperBound() const { return upper_bound; }
-      /** lowerBound ¤òµ­Ï¿¤·¤¿¤È¤­¤Îlimit */
+      /** lowerBound ã‚’è¨˜éŒ²ã—ãŸã¨ãã®limit */
       int lowerLimit() const { return lower_limit; }
-      /** ¼êÈÖ¤Î¥×¥ì¥¤¥ä¤«¤é¤ß¤¿É¾²ÁÃÍ¤Î²¼¸Â */
+      /** æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ã‹ã‚‰ã¿ãŸè©•ä¾¡å€¤ã®ä¸‹é™ */
       int lowerBound() const { return lower_bound; }
-      /** º£¤Ş¤Ç¤ËµÍ¾­´ı¤ÇÃµ¤·¤¿¥Î¡¼¥É¿ô */
+      /** ä»Šã¾ã§ã«è©°å°†æ£‹ã§æ¢ã—ãŸãƒãƒ¼ãƒ‰æ•° */
       int checkmateNodes() const { return qrecord.checkmate_nodes; }
       int threatmateNodes() const { return qrecord.threatmate_nodes; }
       const SearchMove bestMove() const { 
@@ -251,7 +251,7 @@ namespace osl
 	lower_limit = -1;
 	upper_limit = -1;
       }
-      /** high fail ¤¹¤ë¤« */
+      /** high fail ã™ã‚‹ã‹ */
       template <Player P>
       bool hasGreaterLowerBound(int limit, int threshold, int& val) const
       {
@@ -264,7 +264,7 @@ namespace osl
 	val = lowerBound();
 	return true;
       }
-      /** low fail ¤¹¤ë¤« */
+      /** low fail ã™ã‚‹ã‹ */
       template <Player P>
       bool hasLesserUpperBound(int limit, int threshold, int& val) const
       {

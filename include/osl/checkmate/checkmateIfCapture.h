@@ -13,18 +13,18 @@ namespace osl
     struct CheckmateIfCapture
     {
       /**
-       * move ¤ò»Ø¤·¤¿¸å¡¤alt(move.player())¤¬¼è¤ë¤ÈµÍ¤ß¤«¤É¤¦¤«.
-       * - alt(move.player()) ¤«¤éÍø¤­¤¬¤Ê¤¤¾ì¹ç¤Ïfalse
-       * - ¼è¤ë»Ø¼ê¤¬Á´¤Æ¼è¤ë¤ÈµÍ¤Î¾ì¹ç¤Ï true
-       * @param depth 0 ¤Ê¤é ImmediateCheckmate ¤Î¤ß¡¤2¤Ê¤é3¼êµÍ¡¥
+       * move ã‚’æŒ‡ã—ãŸå¾Œï¼Œalt(move.player())ãŒå–ã‚‹ã¨è©°ã¿ã‹ã©ã†ã‹.
+       * - alt(move.player()) ã‹ã‚‰åˆ©ããŒãªã„å ´åˆã¯false
+       * - å–ã‚‹æŒ‡æ‰‹ãŒå…¨ã¦å–ã‚‹ã¨è©°ã®å ´åˆã¯ true
+       * @param depth 0 ãªã‚‰ ImmediateCheckmate ã®ã¿ï¼Œ2ãªã‚‰3æ‰‹è©°ï¼
        */
       static bool effectiveAttack(NumEffectState& state, Move move, int depth);
 
       /**
-       * ¼êÈÖ¤ÎÂ¦¤¬Position ¤Î¶ğ¤ò¼è¤Ã¤Æ¤âµÍ¤ß¤¬¤Ê¤¤¤«¡¥
-       * - target ¤ËÍø¤­¤¬¤Ê¤¤¾ì¹ç¤Ïfalse
-       * - ¼è¤ë»Ø¼ê¤¬Á´¤Æ¼è¤ë¤ÈµÍ¤Î¾ì¹ç¤Ï true
-       * @param depth 0 ¤Ê¤é ImmediateCheckmate ¤Î¤ß¡¤2¤Ê¤é3¼êµÍ¡¥
+       * æ‰‹ç•ªã®å´ãŒPosition ã®é§’ã‚’å–ã£ã¦ã‚‚è©°ã¿ãŒãªã„ã‹ï¼
+       * - target ã«åˆ©ããŒãªã„å ´åˆã¯false
+       * - å–ã‚‹æŒ‡æ‰‹ãŒå…¨ã¦å–ã‚‹ã¨è©°ã®å ´åˆã¯ true
+       * @param depth 0 ãªã‚‰ ImmediateCheckmate ã®ã¿ï¼Œ2ãªã‚‰3æ‰‹è©°ï¼
        */
       static bool cannotCapture(NumEffectState& state, Position target, int depth);
 

@@ -25,8 +25,8 @@ namespace osl
     class NtesukiTable;
 
     /**
-     * ¤¢¤ë¶ÉÌÌ¤Ë¤Ä¤¤¤Æ¡¤¤½¤Î¶ÉÌÌ¤ò n¼ê¤¹¤­¤ÇÃµº÷¤·¤¿¾ì¹ç¤Î
-     * ·ë²Ì¤òÊİ»ı¤·¤Æ¤ª¤¯¥¯¥é¥¹.
+     * ã‚ã‚‹å±€é¢ã«ã¤ã„ã¦ï¼Œãã®å±€é¢ã‚’ næ‰‹ã™ãã§æ¢ç´¢ã—ãŸå ´åˆã®
+     * çµæœã‚’ä¿æŒã—ã¦ãŠãã‚¯ãƒ©ã‚¹.
      */
 
     class NtesukiRecord
@@ -35,7 +35,7 @@ namespace osl
       typedef slist<NtesukiRecord> RecordList;
       typedef slist<NtesukiRecord*> RecordPList;
       /**
-       * ³ÆÇÛÎó¤Î¥µ¥¤¥º. SIZE - 1 ¼ê¤¹¤­¤Ş¤ÇÄ´¤Ù¤é¤ì¤ë.
+       * å„é…åˆ—ã®ã‚µã‚¤ã‚º. SIZE - 1 æ‰‹ã™ãã¾ã§èª¿ã¹ã‚‰ã‚Œã‚‹.
        */
       static const unsigned int SIZE = 2;
       enum IWScheme { no_iw = 0,
@@ -51,7 +51,7 @@ namespace osl
 		      normal_is = 3 };
 
       /**
-       * Ãµº÷´Ø·¸¤Î¿§¡¹¤Ê¾ğÊó.
+       * æ¢ç´¢é–¢ä¿‚ã®è‰²ã€…ãªæƒ…å ±.
        */
       static unsigned int fixed_search_depth;
       static unsigned int inversion_cost;
@@ -66,32 +66,32 @@ namespace osl
       static NtesukiMoveGenerator *mg;
       static NtesukiTable *table;
 
-      /* DAG´Ø·¸¤ÎÅı·×¾ğÊó */
-      static unsigned int split_count /** Ê¬Î®ÅÀ¤¬¤¤¤¯¤Ä¤¢¤ë¤«. */,
-	confluence_count /** ¹çÎ®ÅÀ¤¬¤¤¤¯¤Ä¤¢¤ë¤«. */;
+      /* DAGé–¢ä¿‚ã®çµ±è¨ˆæƒ…å ± */
+      static unsigned int split_count /** åˆ†æµç‚¹ãŒã„ãã¤ã‚ã‚‹ã‹. */,
+	confluence_count /** åˆæµç‚¹ãŒã„ãã¤ã‚ã‚‹ã‹. */;
 
       /* Visit Lock */
       class VisitLock;
       class UnVisitLock;
 
-      /** ³Æ¥×¥ì¥¤¥ä¤Î»ı¶ğ */
+      /** å„ãƒ—ãƒ¬ã‚¤ãƒ¤ã®æŒé§’ */
       PieceStand black_stand, white_stand;
 
-      /** root ¤«¤é¤ÎºÇÃ» path ¤Îµ÷Î¥ */
+      /** root ã‹ã‚‰ã®æœ€çŸ­ path ã®è·é›¢ */
       unsigned short distance;
 
-      /** ¶ÉÌÌ¤Î HashKey */
+      /** å±€é¢ã® HashKey */
       HashKey key;
 
-      /** È×ÌÌ¡¦¼êÈÖ¤¬Æ±¤¸¤Ç¡¤»ı¶ğ¤À¤±°ã¤¦¶ÉÌÌ¤Î¥ê¥¹¥È */
+      /** ç›¤é¢ãƒ»æ‰‹ç•ªãŒåŒã˜ã§ï¼ŒæŒé§’ã ã‘é•ã†å±€é¢ã®ãƒªã‚¹ãƒˆ */
       RecordList *same_board_list;
 
-      /** ¿Æ¶ÉÌÌ¤Î¥ê¥¹¥È */
+      /** è¦ªå±€é¢ã®ãƒªã‚¹ãƒˆ */
       RecordPList parents;
-      int rev_refcount;/* »Ò¤«¤é¿Æ¤Ø¤Î reference ¤Î count */
+      int rev_refcount;/* å­ã‹ã‚‰è¦ªã¸ã® reference ã® count */
 
       /**
-       * ¥³¥ó¥¹¥È¥é¥¯¥¿.
+       * ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿.
        */
       NtesukiRecord(signed short distance,
 		    const HashKey& key,
@@ -101,21 +101,21 @@ namespace osl
       {
       }
 
-      /** ¼êÈÖ */
+      /** æ‰‹ç•ª */
       Player turn() const
       {
 	return key.turn();
       }
 
-      /** simulation ¤Ë¤è¤Ã¤ÆÃÍ¤¬·è¤Ş¤Ã¤¿¤« */
+      /** simulation ã«ã‚ˆã£ã¦å€¤ãŒæ±ºã¾ã£ãŸã‹ */
       bool isBySimulation() const
       {
 	return by_simulation;
       }
 
       /**
-       * ¤³¤Î¶ÉÌÌ¤Ç¤Î¥×¥ì¥¤¥ä¤Î»ı¶ğ.
-       * - @const P ¥×¥ì¥¤¥ä
+       * ã“ã®å±€é¢ã§ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ã®æŒé§’.
+       * - @const P ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template<Player P> const PieceStand&
       getPieceStand() const
@@ -137,8 +137,8 @@ namespace osl
       }
 
       /**
-       * ¾ÚÌÀ¶ğ¤ò·×»»¤¹¤ë.
-       * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
+       * è¨¼æ˜é§’ã‚’è¨ˆç®—ã™ã‚‹.
+       * - @const A æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template <Player A>
       PieceStand
@@ -150,8 +150,8 @@ namespace osl
       calcProofPiecesAnd(int pass_left);
       
       /**
-       * ¾ÚÌÀ¶ğ¤òÀßÄê¤¹¤ë.
-       * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
+       * è¨¼æ˜é§’ã‚’è¨­å®šã™ã‚‹.
+       * - @const A æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template <Player A>
       void
@@ -160,8 +160,8 @@ namespace osl
 		     const NtesukiMove& m,
 		     const PieceStand* ps);
       /**
-       * È¿¾Ú¶ğ¤òÀßÄê¤¹¤ë.
-       * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
+       * åè¨¼é§’ã‚’è¨­å®šã™ã‚‹.
+       * - @const A æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template <osl::Player A>
       void
@@ -170,8 +170,8 @@ namespace osl
 			const NtesukiMove& m,
 			const PieceStand* ps);
       /**
-       * Ãµº÷¤Î·ë²Ì¤ò³ÊÇ¼¤¹¤ë
-       * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
+       * æ¢ç´¢ã®çµæœã‚’æ ¼ç´ã™ã‚‹
+       * - @const A æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template <Player A> void
       setResult(int i,
@@ -180,8 +180,8 @@ namespace osl
 		bool bs,
 		const PieceStand* ps = NULL);
 
-      /** ¤³¤Î¥Î¡¼¥É¤Î NtesukiResult ¤ÎÃÍ¤òÄ´¤Ù¤ë
-       * - @const A ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä
+      /** ã“ã®ãƒãƒ¼ãƒ‰ã® NtesukiResult ã®å€¤ã‚’èª¿ã¹ã‚‹
+       * - @const A æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤
        */
       template <Player A> const NtesukiResult getValue(int i) const;
       template <Player A> const NtesukiResult getValueWithPath(int i,
@@ -196,9 +196,9 @@ namespace osl
       const NtesukiResult getValueOfTurn(int i) const;
       const NtesukiResult valueBeforeFinal() const;
 
-      /* ¾¡¤Á¤«Ä´¤Ù¤ë.
-       * ¾¡¤Á¤À¤Ã¤¿¤é pass_left ¤ò¡¤
-       * ¤½¤ì°Ê³°¤À¤Ã¤¿¤é SIZE ¤òÊÖ¤¹.
+      /* å‹ã¡ã‹èª¿ã¹ã‚‹.
+       * å‹ã¡ã ã£ãŸã‚‰ pass_left ã‚’ï¼Œ
+       * ãã‚Œä»¥å¤–ã ã£ãŸã‚‰ SIZE ã‚’è¿”ã™.
        */
       int isWin(const Player attacker) const
       {
@@ -215,13 +215,13 @@ namespace osl
       
 
       /**
-       * ÅĞÏ¿¤µ¤ì¤Æ¤ëºÇÁ±¼ê¤òÊÖ¤¹.
+       * ç™»éŒ²ã•ã‚Œã¦ã‚‹æœ€å–„æ‰‹ã‚’è¿”ã™.
        */
       template <Player A> const NtesukiMove& getBestMove(int i) const;
       const NtesukiMove& getBestMoveSlow(Player attacker, int i) const;
 
       /**
-       * Loop ¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤«¥Á¥§¥Ã¥¯.
+       * Loop ã«ãªã£ã¦ã„ã‚‹ã‹ãƒã‚§ãƒƒã‚¯.
        */
       bool isVisited() const { return visited; }
       bool isFinal() {return final; }
@@ -239,32 +239,32 @@ namespace osl
       }
 
       /**
-       * Fixed Depth Searcher ¤Ë¤è¤Ã¤ÆÃÍ¤¬ÀßÄê¤µ¤ì¤¿¤«.
+       * Fixed Depth Searcher ã«ã‚ˆã£ã¦å€¤ãŒè¨­å®šã•ã‚ŒãŸã‹.
        */
       template <Player A> bool isByFixed() const;
       bool isByFixedSlow(Player attacker) const;
       
       /**
-       * ¤³¤Î¥Î¡¼¥É¤¬ n¼ê¤¹¤­¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤«.
+       * ã“ã®ãƒãƒ¼ãƒ‰ãŒ næ‰‹ã™ãã«ãªã£ã¦ã„ã‚‹ã‹.
        */
       template <Player A> bool isNtesuki(int pass_left) const;
       template <Player A> void setNtesuki(int pass_left);
 
       /**
-       * ¤³¤Î¥Î¡¼¥É¤Ç¿Æ¤«¤éÍè¤¿ oracle ¤ò»î¤·¤¿¤«
+       * ã“ã®ãƒãƒ¼ãƒ‰ã§è¦ªã‹ã‚‰æ¥ãŸ oracle ã‚’è©¦ã—ãŸã‹
        */
       template <Player A> bool hasTriedPropagatedOracle(int pass_left) const;
       template <Player A> void triedPropagatedOracle(int pass_left);
 
       /**
-       * ¾ÚÌÀ¶ğ¤òÆÀ¤ë
+       * è¨¼æ˜é§’ã‚’å¾—ã‚‹
        */
       template <Player A> PieceStand getPDPieces(int pass_left) const;
       PieceStand getPDPiecesSlow(Player attacker, int pass_left) const;
       template <Player A> void setPDPieces(int pass_left, const PieceStand p);
 
       /**
-       * ÌµÂÌ¹ç¤¤¤òÆÉ¤à¤Ù¤­¤«.
+       * ç„¡é§„åˆã„ã‚’èª­ã‚€ã¹ãã‹.
        */
       bool readInterpose(int pass_left) const
       {
@@ -277,7 +277,7 @@ namespace osl
       }
 
       /**
-       * defense ¤Îºİ¤Ë²¦¼ê¤òÆÉ¤à¤Ù¤­¤«.
+       * defense ã®éš›ã«ç‹æ‰‹ã‚’èª­ã‚€ã¹ãã‹.
        */
       bool readCheckDefense(int pass_left) const
       {
@@ -290,7 +290,7 @@ namespace osl
       }
 
       /**
-       * attack ¤Îºİ¤Ë¡¤¥Ò¥å¡¼¥ê¥¹¥Æ¥£¥Ã¥¯¤ËÈ½ÊÌ¤µ¤ì¤¿¹¶·â¼ê°Ê³°¤âÆÉ¤à¤«.
+       * attack ã®éš›ã«ï¼Œãƒ’ãƒ¥ãƒ¼ãƒªã‚¹ãƒ†ã‚£ãƒƒã‚¯ã«åˆ¤åˆ¥ã•ã‚ŒãŸæ”»æ’ƒæ‰‹ä»¥å¤–ã‚‚èª­ã‚€ã‹.
        */
       bool readNonAttack(int pass_left) const
       {
@@ -303,7 +303,7 @@ namespace osl
       }
 
       /**
-       * old child ¤òÆÉ¤à¤Ù¤­¤«.
+       * old child ã‚’èª­ã‚€ã¹ãã‹.
        */
       template <Player A> bool
       useOld(int pass_left) const;
@@ -313,7 +313,7 @@ namespace osl
 		 bool value);
       
       /**
-       * ¤³¤Î path ¤Ç loop ¤Ë¤Ê¤ë¤«¡¥
+       * ã“ã® path ã§ loop ã«ãªã‚‹ã‹ï¼
        */
       template <Player A> bool
       isLoopWithPath(int pass_left,
@@ -330,26 +330,26 @@ namespace osl
       }
 
       /**
-       * Fixed Depth Searcher ¤ò¸Æ¤ÖÅù.
+       * Fixed Depth Searcher ã‚’å‘¼ã¶ç­‰.
        */
       template <Player P> bool
       setUpNode();
 
-      /* ²¦¼ê¤Î¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¶ÉÌÌ. */
+      /* ç‹æ‰‹ã®ã‹ã‹ã£ã¦ã„ãªã„å±€é¢. */
       template <Player P> void
       setUpAttackNode();
 
-      /* ²¦¼ê¤Î¤«¤«¤Ã¤Æ¤¤¤ë¶ÉÌÌ. */
+      /* ç‹æ‰‹ã®ã‹ã‹ã£ã¦ã„ã‚‹å±€é¢. */
       template <Player P> void
       setUpDefenseNode();
 
-      /* »Ò¥Î¡¼¥É¤«¤é¤Î¾ğÊó¤ò»È¤Ã¤Æ¸½ºß¤Î¾ğÊó¤ò¹¹¿·¤¹¤ë. */
+      /* å­ãƒãƒ¼ãƒ‰ã‹ã‚‰ã®æƒ…å ±ã‚’ä½¿ã£ã¦ç¾åœ¨ã®æƒ…å ±ã‚’æ›´æ–°ã™ã‚‹. */
       void
       updateWithChild(NtesukiRecord* child,
 		      int pass_left);
       
       /**
-       * ¼ê¤ÎÀ¸À®.
+       * æ‰‹ã®ç”Ÿæˆ.
        */
       template <Player P> void
       generateMoves(NtesukiMoveList& moves,
@@ -362,7 +362,7 @@ namespace osl
 	return key == record.key;
       }
 
-      /* GC ´Ø·¸ */
+      /* GC é–¢ä¿‚ */
       unsigned int getChildCount() const
       {
 	return child_count;
@@ -383,7 +383,7 @@ namespace osl
 	return written_count;
       }
 
-      /* DAG ÂĞºö´Ø·¸ */
+      /* DAG å¯¾ç­–é–¢ä¿‚ */
     private:
       bool isNewParent(const NtesukiRecord* p) const
       {
@@ -409,7 +409,7 @@ namespace osl
 	{
 	  return;
 	}
-	/* ºÇ½é¤Î°ì¤Ä¤Î¿Æ¤À¤±¸«¤ë */
+	/* æœ€åˆã®ä¸€ã¤ã®è¦ªã ã‘è¦‹ã‚‹ */
 	RecordPList::iterator lp = parents.begin();
 	if (std::find(lvisited.begin(), lvisited.end(), *lp)
 	    != lvisited.end())
@@ -434,7 +434,7 @@ namespace osl
 #endif
       }
 
-      /* find_split °ì¤Ä¤Ç¤ä¤í¤¦¤È¤¹¤ë¤È¡¤ O(n^2) ¤ÇºÑ¤à¤È¤³¤í¤â O(2^n) ¤«¤«¤ë¤Î¤ÇÃí°Õ */
+      /* find_split ä¸€ã¤ã§ã‚„ã‚ã†ã¨ã™ã‚‹ã¨ï¼Œ O(n^2) ã§æ¸ˆã‚€ã¨ã“ã‚ã‚‚ O(2^n) ã‹ã‹ã‚‹ã®ã§æ³¨æ„ */
       bool find_split_right(NtesukiRecord *rhs,
 			    RecordPList& lvisited,
 			    RecordPList& rvisited)
@@ -454,7 +454,7 @@ namespace osl
 	{
 	  return false;
 	}
-	/* ºÇ½é¤Î°ì¤Ä¤Î¿Æ¤À¤±¸«¤ë */
+	/* æœ€åˆã®ä¸€ã¤ã®è¦ªã ã‘è¦‹ã‚‹ */
 	RecordPList::iterator rp = rhs->parents.begin();
 	if (std::find(rvisited.begin(), rvisited.end(), *rp)
 	    != rvisited.end())
@@ -494,7 +494,7 @@ namespace osl
       {
 	if (parents.empty())
 	{
-	  /* allocate ¤µ¤ì¤¿¤Ğ¤«¤ê¤Ê¤é¡¤ parent ¤ò add ¤·¤Æ½ªÎ» */
+	  /* allocate ã•ã‚ŒãŸã°ã‹ã‚Šãªã‚‰ï¼Œ parent ã‚’ add ã—ã¦çµ‚äº† */
 	  addNewParent(p);
 	}
 	else if (isNewParent(p))
@@ -502,7 +502,7 @@ namespace osl
 	  ++confluence_count;
 	  if (max_for_split)
 	  {
-	    /* DAG ¤ÎÊ¬Î®ÀÜÅÀ(¡©)¤òÃµ¤¹
+	    /* DAG ã®åˆ†æµæ¥ç‚¹(ï¼Ÿ)ã‚’æ¢ã™
 	     */
 	    RecordPList lvisited, rvisited;
 	    lvisited.push_front(this);
@@ -524,11 +524,11 @@ namespace osl
       values_t values_black, values_white;
       moves_t best_move_black, best_move_white;
       pdpieces_t pd_pieces_black, pd_pieces_white;
-      /** Æ±°ì¤Î¶ÉÌÌ¤Ç¡¤Loop ¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤â¤Î¤Î Path */
+      /** åŒä¸€ã®å±€é¢ã§ï¼ŒLoop ã«ãªã£ã¦ã„ã‚‹ã‚‚ã®ã® Path */
       pell_t loop_path_list_black, loop_path_list_white;
       mutable unsigned int child_count, read_count, written_count;
 
-      NtesukiResult value_before_final;/** setResult ¤Ç final ¤ÊÃÍ¤òÀßÄê¤µ¤ì¤ëÄ¾Á°¤Î result  */
+      NtesukiResult value_before_final;/** setResult ã§ final ãªå€¤ã‚’è¨­å®šã•ã‚Œã‚‹ç›´å‰ã® result  */
 
       bool visited;
       bool by_simulation;
@@ -537,21 +537,21 @@ namespace osl
       bool final;
 
     public:
-      bool is_split; /** DAG ¤ÎÊ¬Î®ÅÀ */
+      bool is_split; /** DAG ã®åˆ†æµç‚¹ */
       bool do_oracle_attack;
-      /* ANDÀáÅÀ¤Ë¤Ä¤¤¤Æ¡¤¿ÆÀáÅÀ¤¬ pass_left = 0 ¤Ç disproof
-       * ¤µ¤ì¤¿¾ì¹ç¡¤¤³¤ÎÀáÅÀ¤«¤é¥Ñ¥¹¤ÇÅşÃ£¤Ç¤­¤ëÀáÅÀ¤Ë¤Ä¤¤¤Æ¡¤
-       * simulation ¤ò¤¹¤ë.
+      /* ANDç¯€ç‚¹ã«ã¤ã„ã¦ï¼Œè¦ªç¯€ç‚¹ãŒ pass_left = 0 ã§ disproof
+       * ã•ã‚ŒãŸå ´åˆï¼Œã“ã®ç¯€ç‚¹ã‹ã‚‰ãƒ‘ã‚¹ã§åˆ°é”ã§ãã‚‹ç¯€ç‚¹ã«ã¤ã„ã¦ï¼Œ
+       * simulation ã‚’ã™ã‚‹.
        */
       bool do_oracle_aunt;
 
-      /* OR ÀáÅÀ¤Ç¡¤rzone ¤ò»ÈÍÑ¤·¤¿¼êÀ¸À®¤ò¤¹¤ë */
+      /* OR ç¯€ç‚¹ã§ï¼Œrzone ã‚’ä½¿ç”¨ã—ãŸæ‰‹ç”Ÿæˆã‚’ã™ã‚‹ */
       bool rzone_move_generation;
 
     private:
-      flags_t read_interpose;/* ¼õ¤±Êı¤Ç¤Î¤ß»È¤ï¤ì¤ë */
-      flags_t read_check_defense;/* ¼õ¤±Êı¤Ç¤Î¤ß»È¤ï¤ì¤ë */
-      flags_t read_non_attack;/* ¹¶¤áÊı¤Ç¤Î¤ß»È¤ï¤ì¤ë */
+      flags_t read_interpose;/* å—ã‘æ–¹ã§ã®ã¿ä½¿ã‚ã‚Œã‚‹ */
+      flags_t read_check_defense;/* å—ã‘æ–¹ã§ã®ã¿ä½¿ã‚ã‚Œã‚‹ */
+      flags_t read_non_attack;/* æ”»ã‚æ–¹ã§ã®ã¿ä½¿ã‚ã‚Œã‚‹ */
       flags_t is_ntesuki_black, is_ntesuki_white;
       flags_t propagated_oracle_black, propagated_oracle_white;
       flags_t use_old_black, use_old_white;
@@ -719,7 +719,7 @@ namespace osl
 	       const PieceStand* ps);
 
       /**
-       * Dominace ¤ÎÅÁÇÅÍÑ.
+       * Dominace ã®ä¼æ’­ç”¨.
        */
       void lookup_same_board_list();
 

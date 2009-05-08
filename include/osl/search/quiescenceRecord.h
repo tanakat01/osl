@@ -23,11 +23,11 @@ namespace osl
     struct QSearchTraits
     {
       enum { 
-	/** ÄÌ¾ïÃµº÷¤ÎºÇÂç */
+	/** é€šå¸¸æ¢ç´¢ã®æœ€å¤§ */
 	MaxDepth = 8,
-	/** Â¨µÍ¤Î¿¼¤µ */
+	/** å³è©°ã®æ·±ã• */
 	CheckmateSpecialDepth = 127,
-	/** ¶ğÂ»¥ë¡¼¥×¤Î¿¼¤µ */
+	/** é§’æãƒ«ãƒ¼ãƒ—ã®æ·±ã• */
 	HistorySpecialDepth = 126,
       };
       enum { FirstThreat = 6, SecondThreat = 2 };
@@ -42,8 +42,8 @@ namespace osl
       unsigned int data;
       enum Flags { 
 	/** 
-	 * ¼è¤ë»Ø¼ê¤È½Å¤Ê¤é¤Ê¤¤¤è¤¦¤Ë¡¤¼è¤ë°Ê³°¤Î»Ø¼ê¤Ï¼è¤ì¤ëPTYPE¤È
-	 * ½Å¤Ê¤é¤Ê¤¤¤è¤¦¤ËÀßÄê¤¹¤ëÉ¬Í×¤¬¤¢¤ë
+	 * å–ã‚‹æŒ‡æ‰‹ã¨é‡ãªã‚‰ãªã„ã‚ˆã†ã«ï¼Œå–ã‚‹ä»¥å¤–ã®æŒ‡æ‰‹ã¯å–ã‚Œã‚‹PTYPEã¨
+	 * é‡ãªã‚‰ãªã„ã‚ˆã†ã«è¨­å®šã™ã‚‹å¿…è¦ãŒã‚ã‚‹
 	 */
 	KING_ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
 	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
@@ -89,7 +89,7 @@ namespace osl
     };
 
     /**
-     * QuiescenceSearch ¤Ç¥Ñ¥¹¤·¤¿¾ì¹ç¤ÎÁê¼ê¤ÎÍ­ÎÏ¤Ê»Ø¼ê
+     * QuiescenceSearch ã§ãƒ‘ã‚¹ã—ãŸå ´åˆã®ç›¸æ‰‹ã®æœ‰åŠ›ãªæŒ‡æ‰‹
      */
     struct QuiescenceThreat
     {
@@ -102,7 +102,7 @@ namespace osl
     };    
 
     /**
-     * QuiescenceRecord ¤Î¥Ç¡¼¥¿¤Î¤¦¤Álock, public ¤Ê¥Ç¡¼¥¿°Ê³°
+     * QuiescenceRecord ã®ãƒ‡ãƒ¼ã‚¿ã®ã†ã¡lock, public ãªãƒ‡ãƒ¼ã‚¿ä»¥å¤–
      */
     struct QuiescenceRecordBase
     {
@@ -111,21 +111,21 @@ namespace osl
       QuiescenceFlags flags;
       Move best_move;
       int static_value;
-      /** static_value ¤Ø¤Î¶¼°Ò */
+      /** static_value ã¸ã®è„…å¨ */
       QuiescenceThreat threat1, threat2;
       int checkmate_nodes;
       int threatmate_nodes;
       mutable Position8 sendoffs;
       mutable King8Info king8info;
-      /** upper_bound, lower_bound, static_value ¤òÃµº÷¤·¤¿¿¼¤µ */
+      /** upper_bound, lower_bound, static_value ã‚’æ¢ç´¢ã—ãŸæ·±ã• */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
       mutable bool sendoffs_initialized, king8info_initialized;
       bool visited;
     public:
       /**
-       * »È¤¨¤Ê¤¤¿¼¤µ.
-       * CAVEAT: -1 ¤À¤È²¦¼ê±äÄ¹¤Ç depth ¤¬-1¤Ë¤Ê¤Ã¤¿»ş¤Ë¤Ï¤Ş¤ë
+       * ä½¿ãˆãªã„æ·±ã•.
+       * CAVEAT: -1 ã ã¨ç‹æ‰‹å»¶é•·ã§ depth ãŒ-1ã«ãªã£ãŸæ™‚ã«ã¯ã¾ã‚‹
        */
       enum { InitialDepth = -128, };
       enum StaticValueType { UNKNOWN, UPPER_BOUND, EXACT };
@@ -143,7 +143,7 @@ namespace osl
     };
     
     /**
-     * QuiescenceSearch ¤ÇÉ½¤ËÊİÂ¸¤¹¤ë¥Ç¡¼¥¿
+     * QuiescenceSearch ã§è¡¨ã«ä¿å­˜ã™ã‚‹ãƒ‡ãƒ¼ã‚¿
      */
     class QuiescenceRecord : public QuiescenceRecordBase
     {
@@ -156,7 +156,7 @@ namespace osl
 #endif
     public:
       DualThreatmateState threatmate;
-      /**  oracle ¤ò»î¤·¤¿¿ô */
+      /**  oracle ã‚’è©¦ã—ãŸæ•° */
       AttackOracleAges attack_oracle, threatmate_oracle;
       QuiescenceRecord()
       {
@@ -227,8 +227,8 @@ namespace osl
       }
 
       /**
-       * @param max ¤³¤Îrecord¤Ç»È¤Ã¤ÆÎÉ¤¤¥Î¡¼¥É¿ô
-       * @return µÍ¾­´ı¤Ë»È¤¨¤ë¥Î¡¼¥É¿ô¤òÊÖ¤¹
+       * @param max ã“ã®recordã§ä½¿ã£ã¦è‰¯ã„ãƒãƒ¼ãƒ‰æ•°
+       * @return è©°å°†æ£‹ã«ä½¿ãˆã‚‹ãƒãƒ¼ãƒ‰æ•°ã‚’è¿”ã™
        */
       int checkmateNodesLeft(int max)
       {
@@ -244,8 +244,8 @@ namespace osl
 	return 0;
       }
       /**
-       * @param max ¤³¤Îrecord¤Ç»È¤Ã¤ÆÎÉ¤¤¥Î¡¼¥É¿ô
-       * @return µÍ¤á¤í³ÎÇ§¤ÎµÍ¾­´ı¤Ë»È¤¨¤ë¥Î¡¼¥É¿ô¤òÊÖ¤¹
+       * @param max ã“ã®recordã§ä½¿ã£ã¦è‰¯ã„ãƒãƒ¼ãƒ‰æ•°
+       * @return è©°ã‚ã‚ç¢ºèªã®è©°å°†æ£‹ã«ä½¿ãˆã‚‹ãƒãƒ¼ãƒ‰æ•°ã‚’è¿”ã™
        */
       int threatmateNodesLeft(int max)
       {
@@ -260,7 +260,7 @@ namespace osl
 	}
 	return 0;
       }
-      /** º£¤Ş¤Ç¤ËµÍ¾­´ı¤ÇÃµ¤·¤¿¥Î¡¼¥É¿ô */
+      /** ä»Šã¾ã§ã«è©°å°†æ£‹ã§æ¢ã—ãŸãƒãƒ¼ãƒ‰æ•° */
       int checkmateNodes() const { return checkmate_nodes; }
       int threatmateNodes() const { return threatmate_nodes; }
 

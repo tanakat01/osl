@@ -117,8 +117,8 @@ BASIC_OBJS = $(STD_BASIC_OBJS) \
 	effect/signatureEffect.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
 	misc/sjis2euc.o 
-# LIB_SEARCH_OBJS ¤ÎÊı¤¬Áê±ş¤·¤¤¤¬tables.cc¤Î´Ø·¸¤Ç LIB_BOARD_OBJS ¤Ë
-# Æş¤ì¤ëÉ¬Í×¤¬¤¢¤ë¤â¤Î
+# LIB_SEARCH_OBJS ã®æ–¹ãŒç›¸å¿œã—ã„ãŒtables.ccã®é–¢ä¿‚ã§ LIB_BOARD_OBJS ã«
+# å…¥ã‚Œã‚‹å¿…è¦ãŒã‚ã‚‹ã‚‚ã®
 EXCEPTIONAL_SEARCH_OBJS = \
 	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
 	checkmate/king8Info.o 
@@ -216,11 +216,11 @@ libosl_%.a:
 	$(ARC) $@ $(patsubst %,.objs/%,$(subst /,-,$^))
 	-$(RANLIB) $@
 
-### º£¤Ş¤Ç¤¢¤Ã¤¿¥Õ¥¡¥¤¥ë¤¬¾Ã¤¨¤¿»ş¤ËÉ¬Í× (¥Õ¥¡¥¤¥ëÌ¾¤ÎÊÑ¹¹¤Ê¤É)
+### ä»Šã¾ã§ã‚ã£ãŸãƒ•ã‚¡ã‚¤ãƒ«ãŒæ¶ˆãˆãŸæ™‚ã«å¿…è¦ (ãƒ•ã‚¡ã‚¤ãƒ«åã®å¤‰æ›´ãªã©)
 light-clean:
 	-rm -rf .deps .objs .gch 
 	-rm -f *.a
-### ¥Ğ¥¤¥Ê¥ê¸ß´¹À­¤¬¤Ê¤¯¤Ê¤Ã¤¿»ş¤ËÉ¬Í× (gcc ¤Î¥Ğ¡¼¥¸¥ç¥ó¥¢¥Ã¥×¤Ê¤É)
+### ãƒã‚¤ãƒŠãƒªäº’æ›æ€§ãŒãªããªã£ãŸæ™‚ã«å¿…è¦ (gcc ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³ã‚¢ãƒƒãƒ—ãªã©)
 clean: light-clean
 	-rm $(OBJS)
 distclean: clean 

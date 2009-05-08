@@ -13,7 +13,7 @@ namespace osl
   {
     class SearchPlayer;
     /**
-     * Áê¼ê¤Î¼ê¤ÎÍ½Â¬1¤Ä¤Ë¤Ä¤­1thread
+     * ç›¸æ‰‹ã®æ‰‹ã®äºˆæ¸¬1ã¤ã«ã¤ã1thread
      */
     class SpeculativeModel
     {
@@ -29,7 +29,7 @@ namespace osl
       virtual const HashKey searchState() const=0;
 
       /**
-       * @param byoyomi ÂĞ¶É¾ò·ï¤òÅÁ¤¨¤ë¤¿¤á¤ËÍøÍÑ
+       * @param byoyomi å¯¾å±€æ¡ä»¶ã‚’ä¼ãˆã‚‹ãŸã‚ã«åˆ©ç”¨
        */
       virtual const MoveWithComment waitResult(Move last_move, search::TimeAssigned,
 					       SearchPlayer& main_player,

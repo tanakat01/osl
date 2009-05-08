@@ -11,8 +11,8 @@ namespace osl
     struct PawnCheckmateMoves
     {
       /**
-       * �ؼ������ͤλ��ʳ��ϻ�ʤ����ɤ�
-       * TODO: Ũ��2���ܤι������Ͱʳ�������٤�
+       * 指手は打歩詰の時以外は試さなくて良い
+       * TODO: 敵陣2段目の香も打歩詰以外は成るべき
        */
       template <Player P>
       static bool effectiveOnlyIfPawnCheckmate(Ptype ptype, 
@@ -39,8 +39,8 @@ namespace osl
 	  && ((ptype == PPAWN) || (ptype == PROOK) || (ptype == PBISHOP));
       }
       /**
-       * m �������ˤ����ؼ������ͤλ��ʳ��ϻ�ʤ����ɤ�.
-       * m �������ˤ����ؼ꤬����Ȥϸ¤�ʤ�
+       * m を不成にした指手は打歩詰の時以外は試さなくて良い.
+       * m を不成にした指手が王手とは限らない
        */
       static bool hasParingNoPromote(Move m)
       {

@@ -10,7 +10,7 @@ namespace osl
   namespace hash
   {
     /**
-     * ¥Ï¥Ã¥·¥å¤Î¾×ÆÍ¤ò¸¡½Ğ¤·¤¿»ş¤Ë throw ¤¹¤ë¤¿¤á¤Ë»È¤¦.
+     * ãƒãƒƒã‚·ãƒ¥ã®è¡çªã‚’æ¤œå‡ºã—ãŸæ™‚ã« throw ã™ã‚‹ãŸã‚ã«ä½¿ã†.
      */
     struct HashCollision : std::runtime_error
     {

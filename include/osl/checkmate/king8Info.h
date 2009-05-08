@@ -11,14 +11,14 @@ namespace osl
   namespace checkmate
   {
     /**
-     * Å¨¶Ì¤Î8¶áËµ¤Î¾õÂÖ¤òÉ½¤¹.
-     * Dir¤ÏÁê¼ê¤Î¶Ì¤ËÂĞ¤·¤ÆDirÊı¸ş¤Ç²¦¼ê¤ò¤«¤±¤ë°ÌÃÖ
-     * 0-7 : Å¨¶Ì°Ê³°¤ÎÍø¤­¤¬¤Ê¤¯¡¤¼«Ê¬¤ÎÍø¤­¤¬¤¢¤ë¶õÇò
-     *       (¶ğ¤òÂÇ¤Ä¸õÊä¤È¤Ê¤ê¤¦¤ëÅÀ)
-     * 8-15 : Å¨¶Ì¤¬Dir¤Ë°ÜÆ°²ÄÇ½
-     * 16-23 : ¶õÇò¤«Ì£Êı¤Î¶ğ(Íø¤­¼¡Âè¤Ç¤Ï°ÜÆ°²ÄÇ½¤Ë¤Ê¤ë)
-     * 24-31 : Å¨¶Ì°Ê³°¤ÎÍø¤­¤¬¤Ê¤¯¡¤¼«Ê¬¤ÎÍø¤­¤¬2¤Ä°Ê¾å¤¢¤ë¶õÇò¡¤Å¨¶ğ
-     *       (¶ğ¤òÆ°¤«¤¹¸õÊä¤È¤Ê¤ê¤¦¤ëÅÀ)
+     * æ•µç‰ã®8è¿‘å‚ã®çŠ¶æ…‹ã‚’è¡¨ã™.
+     * Dirã¯ç›¸æ‰‹ã®ç‰ã«å¯¾ã—ã¦Diræ–¹å‘ã§ç‹æ‰‹ã‚’ã‹ã‘ã‚‹ä½ç½®
+     * 0-7 : æ•µç‰ä»¥å¤–ã®åˆ©ããŒãªãï¼Œè‡ªåˆ†ã®åˆ©ããŒã‚ã‚‹ç©ºç™½
+     *       (é§’ã‚’æ‰“ã¤å€™è£œã¨ãªã‚Šã†ã‚‹ç‚¹)
+     * 8-15 : æ•µç‰ãŒDirã«ç§»å‹•å¯èƒ½
+     * 16-23 : ç©ºç™½ã‹å‘³æ–¹ã®é§’(åˆ©ãæ¬¡ç¬¬ã§ã¯ç§»å‹•å¯èƒ½ã«ãªã‚‹)
+     * 24-31 : æ•µç‰ä»¥å¤–ã®åˆ©ããŒãªãï¼Œè‡ªåˆ†ã®åˆ©ããŒ2ã¤ä»¥ä¸Šã‚ã‚‹ç©ºç™½ï¼Œæ•µé§’
+     *       (é§’ã‚’å‹•ã‹ã™å€™è£œã¨ãªã‚Šã†ã‚‹ç‚¹)
      */
     struct King8Info
     {
@@ -32,18 +32,18 @@ namespace osl
       template<Player P>
       static const King8Info make(NumEffectState const& state,Position king);
 
-      /** alt(attack) ¤Îking ¤Ë¤Ä¤¤¤Æ·×»» */
+      /** alt(attack) ã®king ã«ã¤ã„ã¦è¨ˆç®— */
       static const King8Info make(Player attack, NumEffectState const& state);
-      /** alt(attack) ¤Îking ¤Ë¤Ä¤¤¤Æ·×»». pin¤¬´û¤Ëµá¤Ş¤Ã¤Æ¤¤¤ë */
+      /** alt(attack) ã®king ã«ã¤ã„ã¦è¨ˆç®—. pinãŒæ—¢ã«æ±‚ã¾ã£ã¦ã„ã‚‹ */
       static const King8Info makeWithPin(Player attack, NumEffectState const& state,
 					 const PieceMask& pinned);
 
-      /** 0-7 bit ÌÜ¤òÊÖ¤¹ */
+      /** 0-7 bit ç›®ã‚’è¿”ã™ */
       unsigned int dropCandidate() const
       {
 	return value&0xff;
       }
-      /** 8-15 bit ÌÜ¤ò 0-7bit¤Ëshift¤·¤ÆÊÖ¤¹ */
+      /** 8-15 bit ç›®ã‚’ 0-7bitã«shiftã—ã¦è¿”ã™ */
       unsigned int liberty() const
       {
 	return (value>>8)&0xff;
@@ -57,23 +57,23 @@ namespace osl
       {
 	return value&0xffff;
       }
-      /** 16-23 bit ÌÜ¤ò 0-7bit¤Ëshift¤·¤ÆÊÖ¤¹ */
+      /** 16-23 bit ç›®ã‚’ 0-7bitã«shiftã—ã¦è¿”ã™ */
       unsigned int libertyCandidate() const
       {
 	return (value>>16)&0xff;
       }
-      /** 24-31 bit ÌÜ¤ò 0-7bit¤Ëshift¤·¤ÆÊÖ¤¹ */
+      /** 24-31 bit ç›®ã‚’ 0-7bitã«shiftã—ã¦è¿”ã™ */
       unsigned int moveCandidate() const
       {
 	return (value>>24)&0xff;
       }
     private:
       /**
-       * alt(P)¤Î¶Ì¤ËDir¤ÎÊı¸ş¤ÇÇ÷¤ëcanMoveMask¤ò·×»»¤¹¤ë.
-       * @param P(template) - ¹¶·âÂ¦¤Îplayer
-       * @param Dir(template) - Å¨¶Ì¤ËÇ÷¤ëÊı¸ş(short¤Î8Êı¸ş)
-       * @param state - ½é´ü¾õÂÖ
-       * @param target - alt(P)¤Î¶Ì¤¬¤¢¤ëpotision
+       * alt(P)ã®ç‰ã«Dirã®æ–¹å‘ã§è¿«ã‚‹canMoveMaskã‚’è¨ˆç®—ã™ã‚‹.
+       * @param P(template) - æ”»æ’ƒå´ã®player
+       * @param Dir(template) - æ•µç‰ã«è¿«ã‚‹æ–¹å‘(shortã®8æ–¹å‘)
+       * @param state - åˆæœŸçŠ¶æ…‹
+       * @param target - alt(P)ã®ç‰ãŒã‚ã‚‹potision
        */
       template<Player P,Direction Dir>
       static unsigned int hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
@@ -85,7 +85,7 @@ namespace osl
       CArray2d<unsigned int, 2, Position::SIZE> edge_mask;
     public:
       EdgeTable();
-      /** liberty ¤«¤éÈ×¤ÎÊ¥(x¤«y¤¬1¤«9)¤ò¼è¤ê½ü¤¯.  libertyCount()==0¤Ë¤Ê¤Ã¤Æ¤âµÍ¤ß¤È¤Ï¸Â¤é¤Ê¤¤ */
+      /** liberty ã‹ã‚‰ç›¤ã®æ·µ(xã‹yãŒ1ã‹9)ã‚’å–ã‚Šé™¤ã.  libertyCount()==0ã«ãªã£ã¦ã‚‚è©°ã¿ã¨ã¯é™ã‚‰ãªã„ */
       const King8Info resetEdgeFromLiberty(Player king_player, Position king, King8Info info) const
       {
 	King8Info ret = info;

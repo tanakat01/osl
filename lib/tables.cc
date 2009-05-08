@@ -32,7 +32,7 @@
 #include "osl/container/boardMask.h"
 namespace osl
 {
-  /** y ºÂÉ¸¤ËÂĞ±ş¤·¤¿¿Ê¹ÔÅÙ¤Î·¸¿ô¡¢ºÇ½é¤Ï0 (»ÈÍÑ¤·¤Ê¤¤)*/
+  /** y åº§æ¨™ã«å¯¾å¿œã—ãŸé€²è¡Œåº¦ã®ä¿‚æ•°ã€æœ€åˆã¯0 (ä½¿ç”¨ã—ãªã„)*/
   const osl::CArray<int,10> osl::progress::PtypeProgressTable::yVals =
   {{   
     0,4,4,4,3,2,1,0,0,0

@@ -72,31 +72,31 @@ namespace osl
 	~Table();
 
 	/**
-	 * @c key ¤ËÂĞ±ş¤¹¤ë Record ¤ò Table ¤«¤éÃµ¤¹.
-	 * ¤â¤·ÅĞÏ¿¤µ¤ì¤Æ¤¤¤Ê¤«¤Ã¤¿¤é¿·¤¿¤ËÅĞÏ¿¤¹¤ë.
-	 * @param key ¶ÉÌÌ¤Î HashÃÍ
-	 * @return ÂĞ±ş¤¹¤ë NtesukiRecord ¤Ø¤Î¥İ¥¤¥ó¥¿.
-	 *         (³°Éô¤«¤é delete Åù¤·¤Æ¤Ï¤Ê¤é¤Ê¤¤)
+	 * @c key ã«å¯¾å¿œã™ã‚‹ Record ã‚’ Table ã‹ã‚‰æ¢ã™.
+	 * ã‚‚ã—ç™»éŒ²ã•ã‚Œã¦ã„ãªã‹ã£ãŸã‚‰æ–°ãŸã«ç™»éŒ²ã™ã‚‹.
+	 * @param key å±€é¢ã® Hashå€¤
+	 * @return å¯¾å¿œã™ã‚‹ NtesukiRecord ã¸ã®ãƒã‚¤ãƒ³ã‚¿.
+	 *         (å¤–éƒ¨ã‹ã‚‰ delete ç­‰ã—ã¦ã¯ãªã‚‰ãªã„)
 	 */
 	NtesukiRecord *allocate(const HashKey& key,
 				const PieceStand& white_stand,
 				signed short distance);
 
 	/**
-	 * É½¤òÃµ¤¹¡¥¿·¤¿¤ËÅĞÏ¿¤¹¤ë»ö¤Ï¤Ê¤¤
-	 * @return Â¸ºß¤·¤Ê¤±¤ì¤Ğ0
-	 *   ¤½¤¦¤Ç¤Ê¤±¤ì¤ĞÆâÉô¤Ç³ÎÊİ¤·¤¿¾ì½ê¤Ø¤Î¥İ¥¤¥ó¥¿
-	 *   (´Ö°ã¤Ã¤Æ¤â delete ¤·¤Ê¤¤¤³¤È)
+	 * è¡¨ã‚’æ¢ã™ï¼æ–°ãŸã«ç™»éŒ²ã™ã‚‹äº‹ã¯ãªã„
+	 * @return å­˜åœ¨ã—ãªã‘ã‚Œã°0
+	 *   ãã†ã§ãªã‘ã‚Œã°å†…éƒ¨ã§ç¢ºä¿ã—ãŸå ´æ‰€ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+	 *   (é–“é•ã£ã¦ã‚‚ delete ã—ãªã„ã“ã¨)
 	 */
 	NtesukiRecord *find(const HashKey& key);
 
 	/**
-	 * É½¤ËÅĞÏ¿¤µ¤ì¤¿Í×ÁÇ¤òºï½ü¤¹¤ë.
+	 * è¡¨ã«ç™»éŒ²ã•ã‚ŒãŸè¦ç´ ã‚’å‰Šé™¤ã™ã‚‹.
 	 */
 	void erase(const HashKey key);
 
 	/**
-	 * ¥Æ¡¼¥Ö¥ë¤ËÅĞÏ¿¤µ¤ì¤¿³Æ record ¤ò F ¤Ç½èÍı¤¹¤ë.
+	 * ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²ã•ã‚ŒãŸå„ record ã‚’ F ã§å‡¦ç†ã™ã‚‹.
 	 */
 	template <class F> void forEachRecord(F& f);
 	template <class F> void forEachRecordFrom(F&,
@@ -131,7 +131,7 @@ namespace osl
       std::vector<int> depths;
 
       /**
-       * @param capacity É½¤ËÊİ»ı¤¹¤ëºÇÂç¶ÉÌÌ
+       * @param capacity è¡¨ã«ä¿æŒã™ã‚‹æœ€å¤§å±€é¢
        */
       NtesukiTable(unsigned int capacity,
 		   unsigned int default_gc_size=0,
@@ -153,9 +153,9 @@ namespace osl
       }
 
       /**
-       * ¥Æ¡¼¥Ö¥ë¤ò¤Ò¤¯. ¤â¤·Í×ÁÇ¤¬¸«¤Ä¤«¤é¤Ê¤«¤Ã¤¿¾ì¹ç¡¤
-       * ¥Æ¡¼¥Ö¥ë¤ÎÂç¤­¤µ¤òÁı¤ä¤·¤ÆÎÉ¤¤¤Î¤Ê¤é¡¤
-       * ¿·¤·¤¤Í×ÁÇ¤ò allocate ¤¹¤ë.
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ã²ã. ã‚‚ã—è¦ç´ ãŒè¦‹ã¤ã‹ã‚‰ãªã‹ã£ãŸå ´åˆï¼Œ
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã®å¤§ãã•ã‚’å¢—ã‚„ã—ã¦è‰¯ã„ã®ãªã‚‰ï¼Œ
+       * æ–°ã—ã„è¦ç´ ã‚’ allocate ã™ã‚‹.
        */
       NtesukiRecord *allocateRoot(const HashKey& key,
 				  const PieceStand& white_stand,
@@ -173,7 +173,7 @@ namespace osl
       NtesukiRecord *allocateWithMove(NtesukiRecord* record,
 				      const NtesukiMove& move)
       {
-	/* Ëè²ó white stand ¤ò·×»»¤·¤Æ¤¤¤ë¤Î¤ÏÌµÂÌ */
+	/* æ¯å› white stand ã‚’è¨ˆç®—ã—ã¦ã„ã‚‹ã®ã¯ç„¡é§„ */
 	PieceStand white_stand = record->white_stand;
 	const Move m = move.getMove();
 	if (!move.isPass() && m.player())
@@ -199,7 +199,7 @@ namespace osl
       }
 
       /**
-       * ¥Æ¡¼¥Ö¥ë¤ÎÂç¤­¤µ¤òÊÑ²½¤µ¤»¤º¤Ë find ¤¹¤ë.
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã®å¤§ãã•ã‚’å¤‰åŒ–ã•ã›ãšã« find ã™ã‚‹.
        */
       NtesukiRecord *find(const HashKey& key)
       {
@@ -212,7 +212,7 @@ namespace osl
       }
 
       /**
-       * É½¤ËÅĞÏ¿¤µ¤ì¤¿Í×ÁÇ¤òºï½ü¤¹¤ë.
+       * è¡¨ã«ç™»éŒ²ã•ã‚ŒãŸè¦ç´ ã‚’å‰Šé™¤ã™ã‚‹.
        */
       void erase(const HashKey key)
       {
@@ -220,7 +220,7 @@ namespace osl
       }
 
       /**
-       * É½¤òÀ°Íı¤¹¤ë.
+       * è¡¨ã‚’æ•´ç†ã™ã‚‹.
        */
       void collectGarbage(unsigned int gc_size)
       {
@@ -228,16 +228,16 @@ namespace osl
       }
 
       /**
-       * Í¿¤¨¤é¤ì¤¿ @param move ¤Ë³ÊÇ¼¤µ¤ì¤Æ¤¤¤ë¼ê¤òÊÖ¤½¤¦¤È¤¹¤ë.
-       * ¤Ê¤«¤Ã¤¿¤é¥Æ¡¼¥Ö¥ë¤«¤é°ú¤¯.
+       * ä¸ãˆã‚‰ã‚ŒãŸ @param move ã«æ ¼ç´ã•ã‚Œã¦ã„ã‚‹æ‰‹ã‚’è¿”ãã†ã¨ã™ã‚‹.
+       * ãªã‹ã£ãŸã‚‰ãƒ†ãƒ¼ãƒ–ãƒ«ã‹ã‚‰å¼•ã.
        */
       NtesukiRecord *findWithMove(NtesukiRecord *record,
 				  const NtesukiMove& move)
       {
-	/* ¥Æ¡¼¥Ö¥ë¤òÄ´¤Ù¡¤¤¢¤Ã¤¿¤é move ¤ËÅĞÏ¿¤·¤Æ¤ª¤¯
+	/* ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’èª¿ã¹ï¼Œã‚ã£ãŸã‚‰ move ã«ç™»éŒ²ã—ã¦ãŠã
 	 *
-	 * (´Ø·¸¤Ê¤¤¤È¤³¤í¤«¤é»ı¤Ã¤Æ¤­¤¿ move ¤À¤È
-	 *  record ¤Ë¤Ê¤¤ piece ¤ò drop ¤¹¤ë²ÄÇ½À­¤¬)
+	 * (é–¢ä¿‚ãªã„ã¨ã“ã‚ã‹ã‚‰æŒã£ã¦ããŸ move ã ã¨
+	 *  record ã«ãªã„ piece ã‚’ drop ã™ã‚‹å¯èƒ½æ€§ãŒ)
 	 */
 	if (move.isNormal() && move.isDrop())
 	{
@@ -260,10 +260,10 @@ namespace osl
       NtesukiRecord *findWithMoveConst(const NtesukiRecord *record,
 				       const NtesukiMove& move)
       {
-	/* ¥Æ¡¼¥Ö¥ë¤òÄ´¤Ù¡¤¤¢¤Ã¤¿¤é move ¤ËÅĞÏ¿¤·¤Æ¤ª¤¯
+	/* ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’èª¿ã¹ï¼Œã‚ã£ãŸã‚‰ move ã«ç™»éŒ²ã—ã¦ãŠã
 	 *
-	 * (´Ø·¸¤Ê¤¤¤È¤³¤í¤«¤é»ı¤Ã¤Æ¤­¤¿ move ¤À¤È
-	 *  record ¤Ë¤Ê¤¤ piece ¤ò drop ¤¹¤ë²ÄÇ½À­¤¬)
+	 * (é–¢ä¿‚ãªã„ã¨ã“ã‚ã‹ã‚‰æŒã£ã¦ããŸ move ã ã¨
+	 *  record ã«ãªã„ piece ã‚’ drop ã™ã‚‹å¯èƒ½æ€§ãŒ)
 	 */
 	if (move.isNormal() && move.isDrop())
 	{
@@ -279,7 +279,7 @@ namespace osl
       }
 
       /**
-       * ¥Æ¡¼¥Ö¥ë¤ËÅĞÏ¿¤µ¤ì¤¿³Æ record ¤ò F ¤Ç½èÍı¤¹¤ë.
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²ã•ã‚ŒãŸå„ record ã‚’ F ã§å‡¦ç†ã™ã‚‹.
        */
       template <class F> void forEachRecord(F& f)
       {
@@ -287,7 +287,7 @@ namespace osl
       }
 
       /**
-       * ¥Æ¡¼¥Ö¥ë¤ò root node ¤«¤é½çÈÖ¤ËÄ´¤Ù¤ë.
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ root node ã‹ã‚‰é †ç•ªã«èª¿ã¹ã‚‹.
        */
       template <class F> void forEachRecordFromRoot(F& f)
       {
@@ -295,7 +295,7 @@ namespace osl
       }
 
       /**
-       * ¥Æ¡¼¥Ö¥ë¤ËÅĞÏ¿¤µ¤ì¤¿ record ¤Î¿ô.
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²ã•ã‚ŒãŸ record ã®æ•°.
        */
       unsigned int size() const
       {

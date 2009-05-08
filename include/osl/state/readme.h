@@ -6,11 +6,11 @@
 namespace osl
 {
   /**
-   * ¶ÉÌÌ.
-   * - state::SimpleState ´ğËÜ¤Î¶ÉÌÌ
-   * - state::PawnMaskState ÆóÊâ¾ğÊó¤òÊİ»ı¤¹¤ë¶ÉÌÌ
-   * - state::NumEffectState Ä¾ÀÜÍø¤­¤òÊİ»ı¤¹¤ë¶ÉÌÌ
-   * - state::HashEffectState ¥Ï¥Ã¥·¥åÃÍ¤ÈÄ¾ÀÜÍø¤­¤òÊİ»ı¤¹¤ë¶ÉÌÌ
+   * å±€é¢.
+   * - state::SimpleState åŸºæœ¬ã®å±€é¢
+   * - state::PawnMaskState äºŒæ­©æƒ…å ±ã‚’ä¿æŒã™ã‚‹å±€é¢
+   * - state::NumEffectState ç›´æ¥åˆ©ãã‚’ä¿æŒã™ã‚‹å±€é¢
+   * - state::HashEffectState ãƒãƒƒã‚·ãƒ¥å€¤ã¨ç›´æ¥åˆ©ãã‚’ä¿æŒã™ã‚‹å±€é¢
    */
   namespace state
   {
