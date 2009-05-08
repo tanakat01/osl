@@ -23,7 +23,7 @@ public:
     const Move bmove(Position(5,2),GOLD,BLACK);
     const Move wmove(Position(5,8),GOLD,WHITE);
 
-    t.setThreatmate(BLACK, bmove); // Àè¼êÈÖ¡¢Àè¼ê¶Ì¤ËµÍ¤á¤í
+    t.setThreatmate(BLACK, bmove); // å…ˆæ‰‹ç•ªã€å…ˆæ‰‹ç‰ã«è©°ã‚ã‚
     CPPUNIT_ASSERT(t.isThreatmate(BLACK));
     CPPUNIT_ASSERT(! t.isThreatmate(WHITE));
 
@@ -32,15 +32,15 @@ public:
     CPPUNIT_ASSERT(mc.mayHaveCheckmate(BLACK));
     CPPUNIT_ASSERT(mc.status(WHITE).isUnknown());
 
-    mc.setThreatmate(WHITE, wmove); // ¤µ¤Ã¤­¤ÎÀè¼ê¤Î»Ø¤·¤Æ¤ÏµÍ¤á¤í¤À¤Ã¤¿
+    mc.setThreatmate(WHITE, wmove); // ã•ã£ãã®å…ˆæ‰‹ã®æŒ‡ã—ã¦ã¯è©°ã‚ã‚ã ã£ãŸ
     CPPUNIT_ASSERT(mc.mayHaveCheckmate(BLACK));
     CPPUNIT_ASSERT(mc.isThreatmate(WHITE));
     
     DualThreatmateState ct;
-    ct.update(WHITE, &mc, true);	// ¸å¼ê¤¬²¦¼ê
+    ct.update(WHITE, &mc, true);	// å¾Œæ‰‹ãŒç‹æ‰‹
 
     DualThreatmateState cte;
-    cte.update(BLACK, &ct, false);	// Àè¼ê¤¬Æ¨¤²¤ë
+    cte.update(BLACK, &ct, false);	// å…ˆæ‰‹ãŒé€ƒã’ã‚‹
 
     CPPUNIT_ASSERT(cte.status(BLACK).isUnknown());
     CPPUNIT_ASSERT(cte.maybeThreatmate(WHITE));

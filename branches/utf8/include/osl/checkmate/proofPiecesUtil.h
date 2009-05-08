@@ -12,13 +12,13 @@ namespace osl
   {
     class CheckMoveList;
     /**
-     * ProofPieces ¤È DisproofPieces ¤Ë¶¦ÄÌ¤Î´Ø¿ô
+     * ProofPieces ã¨ DisproofPieces ã«å…±é€šã®é–¢æ•°
      */
     struct ProofPiecesUtil
     {
       /**
-       * alt(player) ¤¬»ı¤Ã¤Æ¤¤¤Ê¤¤¼ïÎà¤Î»ı¶ğ¤ò player¤¬»ı¤Ã¤Æ¤¤¤¿¤é
-       * out ¤ËÆÈÀêÊ¬¤ò²Ã»»¤¹¤ë¡¥
+       * alt(player) ãŒæŒã£ã¦ã„ãªã„ç¨®é¡ã®æŒé§’ã‚’ playerãŒæŒã£ã¦ã„ãŸã‚‰
+       * out ã«ç‹¬å åˆ†ã‚’åŠ ç®—ã™ã‚‹ï¼
        */
       static 
       void addMonopolizedPieces(const SimpleState& state, Player player,

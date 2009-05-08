@@ -38,8 +38,8 @@ namespace osl
     public:
       struct EndGame {};
       /**
-       * @param black, white 0 ¤Î¾ì¹ç¡¤¤½¤Î¼êÈÖ¤ò¥³¥ó¥Ô¥å¡¼¥¿¤Ë¤Ç¤­¤Ê¤¤
-       * @param logger ½êÍ­¸¢°ÜÅ¾¡¥new ¤·¤¿¤â¤Î¤òÅÏ¤¹
+       * @param black, white 0 ã®å ´åˆï¼Œãã®æ‰‹ç•ªã‚’ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã«ã§ããªã„
+       * @param logger æ‰€æœ‰æ¨©ç§»è»¢ï¼new ã—ãŸã‚‚ã®ã‚’æ¸¡ã™
        */
       GameManager(ComputerPlayer *black, ComputerPlayer *white, CsaLogger *logger);
       virtual ~GameManager();
@@ -56,7 +56,7 @@ namespace osl
       }
 
       /**
-       * @param consumed ¾ÃÈñ»ş´Ö¤òÊÖ¤¹
+       * @param consumed æ¶ˆè²»æ™‚é–“ã‚’è¿”ã™
        */
       const search::MoveWithComment computeMove(int& consumed);
       int eval(Player turn, Move m);

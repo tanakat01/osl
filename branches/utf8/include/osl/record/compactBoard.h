@@ -53,9 +53,9 @@ namespace osl
       const osl::vector<OPiece>& getPieces() const {return pieces;};
       Player getTurn() const {return turn;}
       /**
-       * ¶ÉÌÌ¤òÈæ³Ó¤¹¤ë. 
-       * ¶ğÈÖ¤Ë¤ÏÈó°ÍÂ¸¤Ç¡¢¾­´ı¤È¤·¤Æ¤Î¶ÉÌÌ¡Ê¼êÈÖ¤ä»ı¤Á¶ğ¤ò´Ş¤à¡Ë¤òÈæ³Ó¤¹¤ë. 
-       * ¤½¤â¤½¤âCompactBoard¤Ï¶ğÈÖ¤ò»È¤ï¤Ê¤¤¤¬.
+       * å±€é¢ã‚’æ¯”è¼ƒã™ã‚‹. 
+       * é§’ç•ªã«ã¯éä¾å­˜ã§ã€å°†æ£‹ã¨ã—ã¦ã®å±€é¢ï¼ˆæ‰‹ç•ªã‚„æŒã¡é§’ã‚’å«ã‚€ï¼‰ã‚’æ¯”è¼ƒã™ã‚‹. 
+       * ãã‚‚ãã‚‚CompactBoardã¯é§’ç•ªã‚’ä½¿ã‚ãªã„ãŒ.
        */
       bool isEqual(const CompactBoard& rhs) const;
       friend std::ostream& operator<<(std::ostream& os, const CompactBoard& c);

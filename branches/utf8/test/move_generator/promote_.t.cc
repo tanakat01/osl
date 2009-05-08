@@ -70,20 +70,20 @@ void generatePromoteTest::testMove()
     MoveVector moves;
     Store store(moves);
     Promote<BLACK,Store,true>::generateMoves(eState,store);
-    // ∂‰
+    // ÈäÄ
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture§π§ÎºÍ§œ¿∏¿Æ§∑§ §§
+    // capture„Åô„ÇãÊâã„ÅØÁîüÊàê„Åó„Å™„ÅÑ
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    //  ‚
+    // Ê≠©
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,5),Position(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // »Ùº÷
+    // È£õËªä
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
@@ -92,7 +92,7 @@ void generatePromoteTest::testMove()
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture move§œ¿∏¿Æ§∑§ §§°•
+    // capture move„ÅØÁîüÊàê„Åó„Å™„ÅÑÔºé
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT((size_t)9==moves.size()  ||
@@ -120,20 +120,20 @@ void generatePromoteTest::testMove()
     MoveVector moves;
     Store store(moves);
     Promote<BLACK,Store,false>::generateMoves(eState,store);
-    // ∂‰
+    // ÈäÄ
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(8,4),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,2),PSILVER,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture§π§ÎºÍ§‚¿∏¿Æ§π§Î
+    // capture„Åô„ÇãÊâã„ÇÇÁîüÊàê„Åô„Çã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,3),Position(6,4),PSILVER,PAWN,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    //  ‚
+    // Ê≠©
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),Position(4,3),PPAWN,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,5),Position(2,4),PTYPE_EMPTY,PAWN,false,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // »Ùº÷
+    // È£õËªä
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(5,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(7,1),PROOK,PTYPE_EMPTY,true,BLACK)) ||
@@ -142,7 +142,7 @@ void generatePromoteTest::testMove()
 		 (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,3),PROOK,PTYPE_EMPTY,true,BLACK)) ||
 		 (std::cerr << eState << moves << std::endl,0));
-    // capture move§‚¿∏¿Æ§π§Î°•
+    // capture move„ÇÇÁîüÊàê„Åô„ÇãÔºé
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,1),Position(6,4),PROOK,PAWN,true,BLACK)) ||
 		   (std::cerr << eState << moves << std::endl,0));
     CPPUNIT_ASSERT_EQUAL((size_t)12,moves.size());
@@ -171,7 +171,7 @@ static void testFile(const std::string& fileName)
       else
 	Promote<WHITE,Store,true>::generateMoves(eState,storePromote);
       {
-	// unique§ move
+	// unique„Å™move
 	size_t origSize=promoteMoves.size();
 	promoteMoves.unique();
 	CPPUNIT_ASSERT(promoteMoves.size()==origSize);
@@ -199,7 +199,7 @@ static void testFile(const std::string& fileName)
       else
 	Promote<WHITE,Store,false>::generateMoves(eState,storePromote);
       {
-	// unique§ move
+	// unique„Å™move
 	size_t origSize=promoteMoves.size();
 	promoteMoves.unique();
 	CPPUNIT_ASSERT(promoteMoves.size()==origSize);

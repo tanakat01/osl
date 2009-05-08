@@ -27,7 +27,7 @@ namespace osl
     std::ostream& operator<<(std::ostream&, const NumSimpleEffectTable&);
 
     /**
-     * ¶ÉÌÌÁ´ÂÎ¤ÎÍø¤­¥Ç¡¼¥¿.
+     * å±€é¢å…¨ä½“ã®åˆ©ããƒ‡ãƒ¼ã‚¿.
      */
     class NumSimpleEffectTable
     {
@@ -44,13 +44,13 @@ namespace osl
       /** effected num */
       EffectedNumTable effectedNumTable;
       /**
-       * ¤¢¤ë°ÌÃÖ¤«¤é¤¢¤ëÊı¸ş¤ËÃ»¤¤Íø¤­¤¬¤¢¤ë»ş¤Ë¡¤¤½¤ÎÊı¸ş¤ÎÍø¤­¤ò¹¹¿·¤¹¤ë.
-       * @param P(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î½êÍ­¼Ô
-       * @param T(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î¼ïÎà
-       * @param D(template) - ¶ğ¤Î½êÍ­¼Ô¤ÎÎ©¾ì¤«¤é¸«¤¿Êı¸ş
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param pos - ¶ğ¤Î°ÌÃÖ
-       * @param num - ¶ğÈÖ¹æ
+       * ã‚ã‚‹ä½ç½®ã‹ã‚‰ã‚ã‚‹æ–¹å‘ã«çŸ­ã„åˆ©ããŒã‚ã‚‹æ™‚ã«ï¼Œãã®æ–¹å‘ã®åˆ©ãã‚’æ›´æ–°ã™ã‚‹.
+       * @param P(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®æ‰€æœ‰è€…
+       * @param T(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®ç¨®é¡
+       * @param D(template) - é§’ã®æ‰€æœ‰è€…ã®ç«‹å ´ã‹ã‚‰è¦‹ãŸæ–¹å‘
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param pos - é§’ã®ä½ç½®
+       * @param num - é§’ç•ªå·
        */
       template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
       void doEffectShort(const SimpleState& state,Position pos,int num)
@@ -78,14 +78,14 @@ namespace osl
 	  }
       }
       /**
-       * ¤¢¤ë°ÌÃÖ¤«¤é¤¢¤ëÊı¸ş¤ËÄ¹¤¤Íø¤­¤¬¤¢¤ë»ş¤Ë¡¤¤½¤ÎÊı¸ş¤ÎÍø¤­¤ò¹¹¿·¤¹¤ë.
-       * @param P(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î½êÍ­¼Ô
-       * @param T(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î¼ïÎà
-       * @param Dir(template) - ¹õ¤ÎÎ©¾ì¤«¤é¸«¤¿Êı¸ş
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param state - È×ÌÌ(Æ°¤«¤·¤¿¸å)
-       * @param pos - ¶ğ¤Î°ÌÃÖ
-       * @param num - ¶ğÈÖ¹æ
+       * ã‚ã‚‹ä½ç½®ã‹ã‚‰ã‚ã‚‹æ–¹å‘ã«é•·ã„åˆ©ããŒã‚ã‚‹æ™‚ã«ï¼Œãã®æ–¹å‘ã®åˆ©ãã‚’æ›´æ–°ã™ã‚‹.
+       * @param P(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®æ‰€æœ‰è€…
+       * @param T(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®ç¨®é¡
+       * @param Dir(template) - é»’ã®ç«‹å ´ã‹ã‚‰è¦‹ãŸæ–¹å‘
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param state - ç›¤é¢(å‹•ã‹ã—ãŸå¾Œ)
+       * @param pos - é§’ã®ä½ç½®
+       * @param num - é§’ç•ªå·
        */
       template<Player P,Ptype T,Direction Dir,NumBitmapEffect::Op OP,bool UC>
       void doEffectLong(const SimpleState& state,Position pos,int num)
@@ -147,7 +147,7 @@ namespace osl
 		    changed_effects[P].set(posIndex);
 		  }
 		  effects[pos.index()].template opEqual<OP>(effect);
-		  // effectÆâ¤Ëempty¤ò´Ş¤à¤è¤¦¤Ë¤·¤¿¤éÃ»¤¯¤Ê¤ë
+		  // effectå†…ã«emptyã‚’å«ã‚€ã‚ˆã†ã«ã—ãŸã‚‰çŸ­ããªã‚‹
 		  int num1=state.getPieceAt(pos).number();
 		  if (!Piece::isEmptyNum(num1)){
 		    if(UC){
@@ -169,32 +169,32 @@ namespace osl
  	  }
       }
       /**
-       * ¤¢¤ë¼ïÎà¤Î¶ğ¤¬»ı¤ÄÍø¤­¤ò¹¹¿·¤¹¤ë.
-       * @param P(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î½êÍ­¼Ô
-       * @param T(template) - ¤¢¤ë°ÌÃÖ¤Ë¤¢¤ë¶ğ¤Î¼ïÎà
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param state - È×ÌÌ(Æ°¤«¤·¤¿¸å)
-       * @param pos - ¶ğ¤Î°ÌÃÖ
-       * @param num - ¶ğÈÖ¹æ
+       * ã‚ã‚‹ç¨®é¡ã®é§’ãŒæŒã¤åˆ©ãã‚’æ›´æ–°ã™ã‚‹.
+       * @param P(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®æ‰€æœ‰è€…
+       * @param T(template) - ã‚ã‚‹ä½ç½®ã«ã‚ã‚‹é§’ã®ç¨®é¡
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param state - ç›¤é¢(å‹•ã‹ã—ãŸå¾Œ)
+       * @param pos - é§’ã®ä½ç½®
+       * @param num - é§’ç•ªå·
        */
       template<Player P,Ptype T,NumBitmapEffect::Op OP,bool UC>
       void doEffectBy(const SimpleState& state,Position pos,int num);
       /**
-       * ¤¢¤ë¼ïÎà¤Î¶ğ¤¬»ı¤ÄÍø¤­¤ò¹¹¿·¤¹¤ë.
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param state - È×ÌÌ(Æ°¤«¤·¤¿¸å)
-       * @param ptypeo - ¶ğ¤Î¼ïÎà
-       * @param pos - ¶ğ¤Î°ÌÃÖ
-       * @param num - ¶ğÈÖ¹æ
+       * ã‚ã‚‹ç¨®é¡ã®é§’ãŒæŒã¤åˆ©ãã‚’æ›´æ–°ã™ã‚‹.
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param state - ç›¤é¢(å‹•ã‹ã—ãŸå¾Œ)
+       * @param ptypeo - é§’ã®ç¨®é¡
+       * @param pos - é§’ã®ä½ç½®
+       * @param num - é§’ç•ªå·
        */
       template<NumBitmapEffect::Op OP,bool UC>
       void doEffect(const SimpleState& state,PtypeO ptypeo,Position pos,int num);
 
       /**
-       * ¤¢¤ë¶ğ¤¬»ı¤ÄÍø¤­¤ò¹¹¿·¤¹¤ë.
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param state - È×ÌÌ(Æ°¤«¤·¤¿¸å)
-       * @param p - ¶ğ
+       * ã‚ã‚‹é§’ãŒæŒã¤åˆ©ãã‚’æ›´æ–°ã™ã‚‹.
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param state - ç›¤é¢(å‹•ã‹ã—ãŸå¾Œ)
+       * @param p - é§’
        */
       template<NumBitmapEffect::Op OP,bool UC>
       void doEffect(const SimpleState& state,Piece p)
@@ -202,30 +202,30 @@ namespace osl
 	doEffect<OP,UC>(state,p.ptypeO(),p.position(),p.number());
       }
       /**
-       * È×ÌÌ¤Î¥Ç¡¼¥¿¤ò¸µ¤Ë½é´ü²½¤¹¤ë.
-       * @param state - È×ÌÌ
+       * ç›¤é¢ã®ãƒ‡ãƒ¼ã‚¿ã‚’å…ƒã«åˆæœŸåŒ–ã™ã‚‹.
+       * @param state - ç›¤é¢
        */
       void init(const SimpleState& state);
       /**
-       * ¥³¥ó¥¹¥È¥é¥¯¥¿.
+       * ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿.
        */
       NumSimpleEffectTable(const SimpleState& state)
       {
 	init(state);
       }
       /**
-       * ¤¢¤ë°ÌÃÖ¤ÎÍø¤­¥Ç¡¼¥¿¤ò¼è¤ê½Ğ¤¹.
-       * @param pos - °ÌÃÖ
+       * ã‚ã‚‹ä½ç½®ã®åˆ©ããƒ‡ãƒ¼ã‚¿ã‚’å–ã‚Šå‡ºã™.
+       * @param pos - ä½ç½®
        */
       const NumBitmapEffect getEffect(Position pos) const
       {
 	return effects[pos.index()];
       }
       /**
-       * pos¤Ë¶ğ¤òÀßÃÖ/ºï½ü¤·¤ÆÄ¹¤¤Íø¤­¤ò¥Ö¥í¥Ã¥¯/±äÄ¹¤¹¤ëºİ¤ÎÍø¤­¥Ç¡¼¥¿¤Î¹¹¿·.
-       * @param OP(template) - Íø¤­¤òÂ­¤¹¤«¡¤¸º¤é¤¹¤«
-       * @param state - ¶ÉÌÌ¤Î¾õÂÖ pos¤Ë¶ğ¤òÃÖ¤¯Á°¤Ç¤â¸å¤Ç¤â¤è¤¤
-       * @param pos - ÊÑ²½¤¹¤ë°ÌÃÖ
+       * posã«é§’ã‚’è¨­ç½®/å‰Šé™¤ã—ã¦é•·ã„åˆ©ãã‚’ãƒ–ãƒ­ãƒƒã‚¯/å»¶é•·ã™ã‚‹éš›ã®åˆ©ããƒ‡ãƒ¼ã‚¿ã®æ›´æ–°.
+       * @param OP(template) - åˆ©ãã‚’è¶³ã™ã‹ï¼Œæ¸›ã‚‰ã™ã‹
+       * @param state - å±€é¢ã®çŠ¶æ…‹ posã«é§’ã‚’ç½®ãå‰ã§ã‚‚å¾Œã§ã‚‚ã‚ˆã„
+       * @param pos - å¤‰åŒ–ã™ã‚‹ä½ç½®
        */
       template<NumBitmapEffect::Op OP,bool UC>
       void doBlockAt(const SimpleState& state,Position pos,int piece_num);
@@ -276,10 +276,10 @@ namespace osl
 } // namespace osl
 
 /**
- * pos¤Ë¶ğ¤òÀßÃÖ/ºï½ü¤·¤ÆÄ¹¤¤Íø¤­¤ò¥Ö¥í¥Ã¥¯/±äÄ¹¤¹¤ëºİ¤ÎÍø¤­¥Ç¡¼¥¿¤Î¹¹¿·.
- * xor¤Ê¤Î¤Çpos¤Ë¸µ¡¹¶ğ¤¬¤¢¤Ã¤Æ¡¤¼è¤ê½ü¤¯»ş¤Ë¤â¸Æ¤Ó½Ğ¤»¤ë¡¥
- * @param state - ¶ÉÌÌ¤Î¾õÂÖ pos¤Ë¶ğ¤òÃÖ¤¯Á°¤Ç¤â¸å¤Ç¤â¤è¤¤
- * @param pos - ÊÑ²½¤¹¤ë°ÌÃÖ
+ * posã«é§’ã‚’è¨­ç½®/å‰Šé™¤ã—ã¦é•·ã„åˆ©ãã‚’ãƒ–ãƒ­ãƒƒã‚¯/å»¶é•·ã™ã‚‹éš›ã®åˆ©ããƒ‡ãƒ¼ã‚¿ã®æ›´æ–°.
+ * xorãªã®ã§posã«å…ƒã€…é§’ãŒã‚ã£ã¦ï¼Œå–ã‚Šé™¤ãæ™‚ã«ã‚‚å‘¼ã³å‡ºã›ã‚‹ï¼
+ * @param state - å±€é¢ã®çŠ¶æ…‹ posã«é§’ã‚’ç½®ãå‰ã§ã‚‚å¾Œã§ã‚‚ã‚ˆã„
+ * @param pos - å¤‰åŒ–ã™ã‚‹ä½ç½®
  */
 template<osl::effect::NumBitmapEffect::Op OP,bool UC>
 void osl::effect::

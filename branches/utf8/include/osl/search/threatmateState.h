@@ -19,7 +19,7 @@ namespace osl
       char current_status;
     };
     /**
-     * µÍ¤á¤í¤ò¹ÍÎ¸¤·¤¿µÍ¾­´ýÃµº÷¤Î¤¿¤á¤Î¾õÂÖ´ÉÍý.
+     * è©°ã‚ã‚ã‚’è€ƒæ…®ã—ãŸè©°å°†æ£‹æŽ¢ç´¢ã®ãŸã‚ã®çŠ¶æ…‹ç®¡ç†.
      * http://www31.ocn.ne.jp/~kfend/inside_kfend/ptc.html#c3
      *
      * - (MAYBE_)THREATMATE --(check)--> CHECK_AFTER_THREATMATE 

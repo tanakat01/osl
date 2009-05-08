@@ -21,7 +21,7 @@
 #include <boost/shared_ptr.hpp>
 #include <cassert>
 
-/** ORACLE ¤òºÇ½é¤Ë»î¤¹ */
+/** ORACLE ã‚’æœ€åˆã«è©¦ã™ */
 #define USE_ORACLE
 
 namespace osl
@@ -51,9 +51,9 @@ namespace osl
     };
 
     /**
-     * Î¾Êı¤Î Player ¤ÎµÍ¤ß¤ò°·¤¨¤ëµÍ¾­´ı.
-     * CAVEAT: ¥³¥Ô¡¼¤·¤¿¾ì¹ç¤Ï¡¢Á´¤Æ¤Îobject¤Î¼÷Ì¿¤òÂ·¤¨¤ëÉ¬Í×¤¬¤¢¤ë.
-     * ¶¦Í­¤µ¤ì¤ë SharedOracles ¤¬¥Æ¡¼¥Ö¥ëÆâÉô¤Ø¤Î¥İ¥¤¥ó¥¿¤ò´Ş¤à¤¿¤á.
+     * ä¸¡æ–¹ã® Player ã®è©°ã¿ã‚’æ‰±ãˆã‚‹è©°å°†æ£‹.
+     * CAVEAT: ã‚³ãƒ”ãƒ¼ã—ãŸå ´åˆã¯ã€å…¨ã¦ã®objectã®å¯¿å‘½ã‚’æƒãˆã‚‹å¿…è¦ãŒã‚ã‚‹.
+     * å…±æœ‰ã•ã‚Œã‚‹ SharedOracles ãŒãƒ†ãƒ¼ãƒ–ãƒ«å†…éƒ¨ã¸ã®ãƒã‚¤ãƒ³ã‚¿ã‚’å«ã‚€ãŸã‚.
      */
     template <class Table=CheckHashTable, class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
     class DualCheckmateSearcher
@@ -77,7 +77,7 @@ namespace osl
 	boost::shared_ptr<SharedOracles> shared;
 
 	CheckmatorWithOracle(Player attacker, size_t total_nodelimit);
-	/** shared ¤òshare¤¹¤ë°Ê³°¤Ï¿·µ¬¤Ëºî¤ë */
+	/** shared ã‚’shareã™ã‚‹ä»¥å¤–ã¯æ–°è¦ã«ä½œã‚‹ */
 	CheckmatorWithOracle(const CheckmatorWithOracle& src);
 	~CheckmatorWithOracle();
       };
@@ -102,9 +102,9 @@ namespace osl
       unsigned int proof_by_search, unknown_by_search, disproof_by_search;
     public:
       /**
-       * @param total_node_count ¤³¤Îinstance·ĞÍ³¤ÇÆÉ¤àºÇÂç¤Î¥Î¡¼¥É¿ô.
-       * isWinningState ¤Ê¤É¤ÇÅ¬ÀÚ¤Ê node_limit ¤òÍ¿¤¨¤Æ¤¤¤ì¤ĞÄÌ¾ï¤Ï
-       * Èó¾ï¤ËÂç¤­¤ÊÃÍ¤ÇÎÉ¤¤.
+       * @param total_node_count ã“ã®instanceçµŒç”±ã§èª­ã‚€æœ€å¤§ã®ãƒãƒ¼ãƒ‰æ•°.
+       * isWinningState ãªã©ã§é©åˆ‡ãª node_limit ã‚’ä¸ãˆã¦ã„ã‚Œã°é€šå¸¸ã¯
+       * éå¸¸ã«å¤§ããªå€¤ã§è‰¯ã„.
        */
       explicit DualCheckmateSearcher(size_t total_node_limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
       
@@ -124,7 +124,7 @@ namespace osl
 				     const DisproofOracleAttack<P>& oracle);
     public:
       /**
-       * @return µÍ¤«¤É¤¦¤«
+       * @return è©°ã‹ã©ã†ã‹
        */
       template <Player P>
       bool isWinningStateByOracle(NumEffectState& state, 
@@ -132,8 +132,8 @@ namespace osl
 				  Move& best_move, unsigned short& oracle_age,
 				  int node_limit=0);
       /**
-       * @param oracle_age Æ±¤¸oracle¤ò2ÅÙ»î¤µ¤Ê¤¤¤¿¤á¤ÎÛÙ
-       * @return ÉÔµÍ¤«¤É¤¦¤«
+       * @param oracle_age åŒã˜oracleã‚’2åº¦è©¦ã•ãªã„ãŸã‚ã®æ 
+       * @return ä¸è©°ã‹ã©ã†ã‹
        */
       template <Player P>
       bool isNotWinningStateByOracle(NumEffectState& state, 
@@ -148,8 +148,8 @@ namespace osl
 	return isNotWinningStateByOracle(state, key, path, oracle);
       }
       /**
-       * @param oracle_age Æ±¤¸oracle¤ò2ÅÙ»î¤µ¤Ê¤¤¤¿¤á¤ÎÛÙ
-       * @return µÍ¤«¤É¤¦¤«
+       * @param oracle_age åŒã˜oracleã‚’2åº¦è©¦ã•ãªã„ãŸã‚ã®æ 
+       * @return è©°ã‹ã©ã†ã‹
        */
       template <Player P>
       bool isWinningStateByOracleLastMove(NumEffectState& state, 
@@ -170,8 +170,8 @@ namespace osl
 	    (state, key, path, best_move, last_move, age);
       }
       /**
-       * @return Áê¼ê¶Ì¤¬µÍ¤ß
-       * @param oracle_age ÆşÎÏ:´û¤Ë»î¤·¤¿oracle¤Î¿ô¡¤½ĞÎÏ:return¤Ş¤Ç¤Ë»î¤·¤¿oracle¤Î¿ô. (oracle¤Ï½ç¤Ë¤Ê¤é¤ó¤Ç¤¤¤ë¤Î¤ÇÁı¤¨¤¿¤â¤Î¤À¤±»î¤¹)
+       * @return ç›¸æ‰‹ç‰ãŒè©°ã¿
+       * @param oracle_age å…¥åŠ›:æ—¢ã«è©¦ã—ãŸoracleã®æ•°ï¼Œå‡ºåŠ›:returnã¾ã§ã«è©¦ã—ãŸoracleã®æ•°. (oracleã¯é †ã«ãªã‚‰ã‚“ã§ã„ã‚‹ã®ã§å¢—ãˆãŸã‚‚ã®ã ã‘è©¦ã™)
        */
       template <Player P>
       bool isWinningState(int node_limit, NumEffectState& state, 
@@ -191,10 +191,10 @@ namespace osl
 			      dummy_age, last_move);
       }
       /**
-       * @return ¼«¶Ì¤¬µÍ¤ß
-       * ¾ò·ï: ¼«¶Ì¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤³¤È
-       * @param P ¼êÈÖ 
-       * @param oracle_age ÆşÎÏ:´û¤Ë»î¤·¤¿oracle¤Î¿ô¡¤½ĞÎÏ:return¤Ş¤Ç¤Ë»î¤·¤¿oracle¤Î¿ô. (oracle¤Ï½ç¤Ë¤Ê¤é¤ó¤Ç¤¤¤ë¤Î¤ÇÁı¤¨¤¿¤â¤Î¤À¤±»î¤¹)
+       * @return è‡ªç‰ãŒè©°ã¿
+       * æ¡ä»¶: è‡ªç‰ã«ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã“ã¨
+       * @param P æ‰‹ç•ª 
+       * @param oracle_age å…¥åŠ›:æ—¢ã«è©¦ã—ãŸoracleã®æ•°ï¼Œå‡ºåŠ›:returnã¾ã§ã«è©¦ã—ãŸoracleã®æ•°. (oracleã¯é †ã«ãªã‚‰ã‚“ã§ã„ã‚‹ã®ã§å¢—ãˆãŸã‚‚ã®ã ã‘è©¦ã™)
        */
       template <Player P>
       bool isLosingState(int node_limit, NumEffectState& state, 

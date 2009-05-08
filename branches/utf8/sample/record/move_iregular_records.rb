@@ -14,11 +14,11 @@ Dir.glob(File.join(dir, "*.ki2")) do |path|
   sjis = open(path, "r") {|f| f.read}
   euc = NKF.nkf("-Se", sjis)
 
-  if /^¼ê¹ç³ä¡§/ =~ euc
+  if /^æ‰‹åˆå‰²ï¼š/ =~ euc
     to_path = File.join(File.dirname(path), "KOMAOCHI", File.basename(path))
     puts "mv #{path} #{to_path}"
     FileUtils.mv(path, to_path) 
-  elsif /È¿Â§¾¡¤Á/ =~ euc
+  elsif /åå‰‡å‹ã¡/ =~ euc
     to_path = File.join(File.dirname(path), "ILLEGAL", File.basename(path))
     puts "mv #{path} #{to_path}"
     FileUtils.mv(path, to_path) 

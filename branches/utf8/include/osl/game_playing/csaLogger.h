@@ -21,7 +21,7 @@ namespace osl
   {
     class TimeKeeper;
     /**
-     * ´ıÉè¤Îµ­Ï¿
+     * æ£‹è­œã®è¨˜éŒ²
      */
     class CsaLogger
     {

@@ -7,7 +7,7 @@
 
 const osl::Problem osl::problems1[] = 
 {
-  {				// ��ˡ��̵��
+  {				// 合法手無し
     "P1 *  *  *  *  *  * -KI-KE-OU\n"
     "P2 *  *  *  *  *  * -KE-KA-KY\n"
     "P3 *  *  *  *  *  * -FU+KE-FU\n"
@@ -34,7 +34,7 @@ const osl::Problem osl::problems1[] =
     "P-00FU\n"
     "P+00AL\n"
     "-\n",
-    { "-0097FU", }		// -0098FU�������
+    { "-0097FU", }		// -0098FUは打歩詰
   },
   {
     "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
@@ -112,8 +112,8 @@ const osl::Problem osl::problems3[] =
   },
 #if 0
   {
-    // ̵�̤ʲ���򤫤����˷��ɤ���λ����
-    // 3���ɤߤ�ɬ��
+    // 無駄な王手をかけずに潔良く投了する
+    // 3手読みが必要
     "P1 *  *  *  *  *  * -KI-KE-OU\n"
     "P2 *  *  *  *  *  * -KI-GI-KY\n"
     "P3 *  *  *  *  *  * -FU * -FU\n"

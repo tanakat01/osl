@@ -23,7 +23,7 @@ void BigramKillerMoveTest::testAdust()
   BigramKillerMove bigrams;
   const Move m68b(Position(2,8),Position(6,8),ROOK,PTYPE_EMPTY,false,BLACK);
   const Move m26w(Position(2,3),Position(2,6),ROOK,GOLD,false,WHITE);
-  // Àè¼ê¤ÎÈô¼Ö¤¬Æ°¤¤¤¿¤é¡¤¸å¼ê¤¬26¤Î¶â¤ò¼è¤ë
+  // å…ˆæ‰‹ã®é£›è»ŠãŒå‹•ã„ãŸã‚‰ï¼Œå¾Œæ‰‹ãŒ26ã®é‡‘ã‚’å–ã‚‹
   bigrams.setMove(m68b, m26w);
   CPPUNIT_ASSERT_EQUAL(m26w, bigrams[m68b][0]);
 
@@ -46,7 +46,7 @@ void BigramKillerMoveTest::testAdust()
 
   moves.clear();
   
-  // ¸å¼ê¤ÎÈô¼Ö¤ËÊâ¤òÃ¡¤¤¤Æ¤âkiller move ¤¬ÂĞ±ş
+  // å¾Œæ‰‹ã®é£›è»Šã«æ­©ã‚’å©ã„ã¦ã‚‚killer move ãŒå¯¾å¿œ
   NumEffectState state2(CsaString(
 			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			 "P2 *  *  *  *  *  *  * -KA * \n"
@@ -66,7 +66,7 @@ void BigramKillerMoveTest::testAdust()
 
   moves.clear();
   
-  // ¸å¼ê¤ÎÈô¼Ö¤¬ÊÕ¤Ê¤È¤³¤í¤Ë¤¤¤ì¤ĞÌµ»ë
+  // å¾Œæ‰‹ã®é£›è»ŠãŒè¾ºãªã¨ã“ã‚ã«ã„ã‚Œã°ç„¡è¦–
   NumEffectState state3(CsaString(
 			 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			 "P2 *  *  *  *  *  *  * -KA * \n"

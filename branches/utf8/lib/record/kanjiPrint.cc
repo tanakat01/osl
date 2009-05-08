@@ -74,56 +74,56 @@ osl::record::Characters::~Characters()
 
 const osl::misc::CArray<std::string,32> osl::record::Characters::stand = 
   {{// WHITE
-    "¡¦", "+E",
-    "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô", 
+    "ãƒ»", "+E",
+    "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›", 
     // BLACK
-    "¡¦", "+E",
-    "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô" 
+    "ãƒ»", "+E",
+    "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›" 
   }};
 
-const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::dan = {{"", "°ì", "Æó", "»°", "»Í", "¸Ş", "Ï»", "¼·", "È¬", "¶å"}};
-const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::suji = {{"", "£±", "£²", "£³", "£´", "£µ", "£¶", "£·", "£¸", "£¹"}};
+const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::dan = {{"", "ä¸€", "äºŒ", "ä¸‰", "å››", "äº”", "å…­", "ä¸ƒ", "å…«", "ä¹"}};
+const osl::misc::CArray<std::string,10> osl::record::StandardCharacters::suji = {{"", "ï¼‘", "ï¼’", "ï¼“", "ï¼”", "ï¼•", "ï¼–", "ï¼—", "ï¼˜", "ï¼™"}};
 const osl::misc::CArray<std::string,32> osl::record::StandardCharacters::pieces = 
   {{// WHITE
-    "¡¦", "+E",
-    "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô", 
+    "ãƒ»", "+E",
+    "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›", 
     // BLACK
-    "¡¦", "+E",
-    "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô" 
+    "ãƒ»", "+E",
+    "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›" 
   }};
 
 const osl::misc::CArray<std::string,10> osl::record::RussianCharacters::dan = osl::record::StandardCharacters::dan;
 const osl::misc::CArray<std::string,10> osl::record::RussianCharacters::suji = osl::record::StandardCharacters::suji;
 const osl::misc::CArray<std::string,32> osl::record::RussianCharacters::pieces = 
   {{ // WHITE
-    "¡¦", "+E",
-    // "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    // "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô", 
-    "§¯", "§­"/*"§½"*/, "§«"/*"§»"*/, "§©" /*"§¹"*/, "§¥", "§£", "§¡",
-    "§§", "§®", "§¬", "§ª", "§¨", "§¤", "§¢", 
+    "ãƒ»", "+E",
+    // "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    // "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›", 
+    "Ğ", "Ğ›"/*"Ğ«"*/, "Ğ™"/*"Ğ©"*/, "Ğ—" /*"Ğ§"*/, "Ğ”", "Ğ’", "Ğ",
+    "Ğ", "Ğœ", "Ğš", "Ğ˜", "Ğ–", "Ğ“", "Ğ‘", 
     // BLACK
-    "¡¦", "+E",
-    "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", 
-    "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô"
+    "ãƒ»", "+E",
+    "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", 
+    "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›"
   }};
 
 const osl::misc::CArray<std::string,10> osl::record::KIFCharacters::dan = osl::record::StandardCharacters::dan;
 const osl::misc::CArray<std::string,10> osl::record::KIFCharacters::suji = 
-  {{"", " £±", " £²", " £³", " £´", " £µ", " £¶", " £·", " £¸", " £¹"}};
+  {{"", " ï¼‘", " ï¼’", " ï¼“", " ï¼”", " ï¼•", " ï¼–", " ï¼—", " ï¼˜", " ï¼™"}};
 const osl::misc::CArray<std::string,32> osl::record::KIFCharacters::pieces = 
   {{// WHITE
-    " ¡¦", "+E",
-    // "¤È", "°É", "·½", "Á´", "ÇÏ", "Î¶", "¶Ì", "¶â", "Êâ", "¹á", "·Ë", "¶ä", "³Ñ", "Èô", 
-    "v¤È", "v°É", "v·½", "vÁ´", "vÇÏ", "vÎ¶", "v¶Ì", 
-    "v¶â", "vÊâ", "v¹á", "v·Ë", "v¶ä", "v³Ñ", "vÈô", 
+    " ãƒ»", "+E",
+    // "ã¨", "æ", "åœ­", "å…¨", "é¦¬", "é¾", "ç‰", "é‡‘", "æ­©", "é¦™", "æ¡‚", "éŠ€", "è§’", "é£›", 
+    "vã¨", "væ", "våœ­", "vå…¨", "vé¦¬", "vé¾", "vç‰", 
+    "vé‡‘", "væ­©", "vé¦™", "væ¡‚", "véŠ€", "vè§’", "vé£›", 
     // BLACK
-    " ¡¦", "+E",
-    " ¤È", " °É", " ·½", " Á´", " ÇÏ", " Î¶", " ¶Ì", 
-    " ¶â", " Êâ", " ¹á", " ·Ë", " ¶ä", " ³Ñ", " Èô" 
+    " ãƒ»", "+E",
+    " ã¨", " æ", " åœ­", " å…¨", " é¦¬", " é¾", " ç‰", 
+    " é‡‘", " æ­©", " é¦™", " æ¡‚", " éŠ€", " è§’", " é£›" 
   }};
 
 
@@ -137,7 +137,7 @@ void osl::record::ChangeShellColor::
 escColSet() const
 {
    if (!color.isValid()) return;
-   os << "\033[" << color << "m"; //Ê¸»ú¤ÎÂ°À­¤ò¥»¥Ã¥È¤¹¤ë
+   os << "\033[" << color << "m"; //æ–‡å­—ã®å±æ€§ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 }
 
 void osl::record::ChangeShellColor::
@@ -151,7 +151,7 @@ void osl::record::KanjiPrint::
 print(const osl::state::SimpleState& state, 
       const osl::Move *last_move) const
 {
-  os << "¸å¼ê»ı¶ğ ";
+  os << "å¾Œæ‰‹æŒé§’ ";
   for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];
@@ -216,8 +216,8 @@ print(const osl::state::SimpleState& state,
   }
   os << "+" << std::endl;
 
-  // »ı¤Á¶ğ¤ÎÉ½¼¨
-  os << "Àè¼ê»ı¶ğ ";
+  // æŒã¡é§’ã®è¡¨ç¤º
+  os << "å…ˆæ‰‹æŒé§’ ";
   for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {
     const Ptype ptype = PieceStand::order[i];

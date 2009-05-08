@@ -19,7 +19,7 @@ void usage(const char *prog)
   using namespace std;
   cerr << "Usage: " << prog << " [-N atmost-N-games] [-k kisenFileName] csa-filenames "
        << endl;
-  // kisen¥Õ¥¡¥¤¥ë ¤È csa¥Õ¥¡¥¤¥ë ¤òºÆÀ¸
+  // kisenãƒ•ã‚¡ã‚¤ãƒ« ã¨ csaãƒ•ã‚¡ã‚¤ãƒ« ã‚’å†ç”Ÿ
   exit(1);
 }
 
@@ -31,7 +31,7 @@ void processKifu (osl::vector<Move> const& moves)
     {
       if (state.inCheck(alt(state.getTurn())))
       {
-	// ¼«Ê¬¤Î¼êÈÖ¤ÇÁê¼ê¤Î²¦¤¬Íø¤­¤¬¤¢¤ë => Ä¾Á°¤Î¼ê¤¬Èó¹çË¡¼ê
+	// è‡ªåˆ†ã®æ‰‹ç•ªã§ç›¸æ‰‹ã®ç‹ãŒåˆ©ããŒã‚ã‚‹ => ç›´å‰ã®æ‰‹ãŒéåˆæ³•æ‰‹
 	std::cerr << "e"; // state;
 	break;
       }
@@ -76,7 +76,7 @@ int main(int argc, char **argv)
       nice(20);
       size_t record_processed = 0;
       
-      //ºÇ½é¤Ï Kisen¥Õ¥¡¥¤¥ë¤ò½èÍı
+      //æœ€åˆã¯ Kisenãƒ•ã‚¡ã‚¤ãƒ«ã‚’å‡¦ç†
       if (kisenFilename)
 	{
 	  KisenFile kisenFile(kisenFilename);
@@ -90,7 +90,7 @@ int main(int argc, char **argv)
 	    }
 	}
 
-      //¼¡¤Ë CSA¥Õ¥¡¥¤¥ë¤ò½èÍı
+      //æ¬¡ã« CSAãƒ•ã‚¡ã‚¤ãƒ«ã‚’å‡¦ç†
       for (int i=0; i<argc; ++i)
 	{
 	  if (++record_processed > num_records)

@@ -6,7 +6,7 @@
 #include "osl/move.h"
 
 /**
- * mtdfstat, alphabetastat �Ѥε�Ͽ�οƥ��饹
+ * mtdfstat, alphabetastat 用の記録の親クラス
  * 
  */
 namespace osl

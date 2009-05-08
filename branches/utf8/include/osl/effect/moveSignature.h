@@ -10,10 +10,10 @@ namespace osl
   namespace effect
   {
   /**
-   * ¥Ş¥¹¤ÎÍø¤­¤òÉ½¤¹·¿(SignatureEffect¤Ç»È¤¦Í½Äê).
-   * Æ°¤±¤ëÊı¸ş¤ò¼¨¤¹8¥Ó¥Ã¥È¤Î¾ğÊó
+   * ãƒã‚¹ã®åˆ©ãã‚’è¡¨ã™å‹(SignatureEffectã§ä½¿ã†äºˆå®š).
+   * å‹•ã‘ã‚‹æ–¹å‘ã‚’ç¤ºã™8ãƒ“ãƒƒãƒˆã®æƒ…å ±
    */
-  // enum¤Ë¤¹¤ë¤Èsizeof(MoveSignature)¤¬1¤Ë¤Ê¤é¤Ê¤¤²ÄÇ½À­¤¬¤¢¤ë¤Î¤Ç
+  // enumã«ã™ã‚‹ã¨sizeof(MoveSignature)ãŒ1ã«ãªã‚‰ãªã„å¯èƒ½æ€§ãŒã‚ã‚‹ã®ã§
   typedef unsigned char MoveSignature;
   const int MS_PLAYER=(1<<7);
   const int MS_LONG_U=(1<<5);
@@ -49,7 +49,7 @@ namespace osl
   const MoveSignature signature_EDGE=getPlayerMask<WHITE>();
 
     /**
-     * PtypeO¤«¤éMoveSignature¤òµá¤á¤ë¥Æ¡¼¥Ö¥ë.
+     * PtypeOã‹ã‚‰MoveSignatureã‚’æ±‚ã‚ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«.
      */
   class MoveSignatureTable{
     CArray<MoveSignature,PTYPEO_SIZE> signatures;

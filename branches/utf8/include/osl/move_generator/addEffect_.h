@@ -13,7 +13,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * AddEffect ¤ÎÉôÉÊ Â­¤ÎÃ»¤¤¶ğ¤Î¥±¡¼¥¹.
+     * AddEffect ã®éƒ¨å“ è¶³ã®çŸ­ã„é§’ã®ã‚±ãƒ¼ã‚¹.
      */
     template<Player P,Ptype T,bool isAttackToKing=false>
     struct AddEffectShort
@@ -21,27 +21,27 @@ namespace osl
       BOOST_STATIC_ASSERT((PtypeTraits<T>::isBasic));
       BOOST_STATIC_ASSERT((PtypeTraits<T>::canPromote));
       /**
-       * Â­¤ÎÃ»¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®
-       * @param P(template) - ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - Ptype T ¤ª¤è¤Ópromote¤·¤¿¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®
-       * @param state - È×ÌÌ
-       * @param target - Íø¤­¤ò¤Ä¤±¤é¤ì¤ë¥Ş¥¹
-       * @param action - ¼ê¤¬¤¢¤ë»ş¤Îcallback´Ø¿ô
-       * @param nearMask - target¤Î10¶áËµ¤Î¥Ş¥¹¥¯
+       * è¶³ã®çŸ­ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆ
+       * @param P(template) - æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - Ptype T ãŠã‚ˆã³promoteã—ãŸé§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆ
+       * @param state - ç›¤é¢
+       * @param target - åˆ©ãã‚’ã¤ã‘ã‚‰ã‚Œã‚‹ãƒã‚¹
+       * @param action - æ‰‹ãŒã‚ã‚‹æ™‚ã®callbacké–¢æ•°
+       * @param nearMask - targetã®10è¿‘å‚ã®ãƒã‚¹ã‚¯
        */
       template<class Action>
       static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
     };
     
     /**
-     * AddEffect ¤ÎÉôÉÊ Â­¤ÎÄ¹¤¤¶ğ¤Î¥±¡¼¥¹.
+     * AddEffect ã®éƒ¨å“ è¶³ã®é•·ã„é§’ã®ã‚±ãƒ¼ã‚¹.
      */
     template<Player P,Ptype T,bool isAttackToKing=false>
     struct AddEffectLong
     {
       BOOST_STATIC_ASSERT((PtypeTraits<T>::isBasic));
       /**
-       * Ä¹¤¤Íø¤­¤ò»ı¤Ä¤â¤Î
+       * é•·ã„åˆ©ãã‚’æŒã¤ã‚‚ã®
        */
       template<class Action>
       static void generate(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
@@ -49,21 +49,21 @@ namespace osl
     
 
     /**
-     * Íø¤­¤¬¤Ê¤¤state¤Ç»È¤¨¤ëAddEffect.
-     * isAttackToKing¤¬true¤Î¾ì¹ç¤ÏKING¤Ë¤è¤ë²¦¼ê¤Ï¼«»¦¼ê¤Ê¤Î¤ÇÀ¸À®¤·¤Ê¤¤
-     * ¼«Ê¬¤Î¼ê¤¬¼«»¦¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯¤ò¤¹¤ë¤«¡©
-     * isAttackToKing ¤¬false¤Î»ş¤Ï¡¤±ÆÍø¤­¡¤ÄÉ²ÃÍø¤­¤âÀ¸À®¤¹¤ë
-     * °·¤¦±ÆÍø¤­¡¤ÄÉ²ÃÍø¤­¤Ï´Ö¤Ë¶ğ¤¬1¸Ä¤Ş¤Ç
-     * isAttackToKing¤¬false¤Î»ş¤Ï¡¤±ÆÍø¤­¡¤ÄÉ²ÃÍø¤­¤«¤Äopen attack¤ò½ÅÊ£À¸À®¤·¤Æ¤·¤Ş¤¦¤³¤È¤¬¤¢¤ë¡¥
-     * ¥¢¥ë¥´¥ê¥º¥à:
-     * \li ºÇ½é¤ËÍø¤­¤ò¤Ä¤±¤¿¤¤¥Ş¥¹¤Î10¶áËµ(8¶áËµ+·ËÇÏ)¤Î¾õÂÖ(¶õÇò¡¤Å¨¶ğ)¤òÄ´¤Ù¤ë
-     * \li 40¸Ä¤¹¤Ù¤Æ¤Î¶ğ¤Ë´Ø¤·¤Æ¡¤È×¾å¤Î¼«Ê¬¤Î¶ğ¤Î¾ì¹ç¤Ï
-     *   Íø¤­¤ò¤Ä¤±¤¿¤¤¥Ş¥¹¤È¤Î°ÌÃÖ¤Îº¹Ê¬(Offset32)¤ò·×»»¤·¡¤¥Æ¡¼¥Ö¥ë¤ò»²¾È¤¹¤ë
-     * \li ¥Ş¥¹¤Î10¶áËµ¤Î¾õÂÖ¤ÈÈæ³Ó¤¹¤ë¤³¤È¤Ë¤è¤ê¡¤¤½¤Î¶ğ¤ò»È¤Ã¤¿Íø¤­¤òÉÕ¤±¤ë¼ê
-     *   ¤¬¹Ê¤é¤ì¤ë
-     * ÆÃÄ§:
-     * \li Ê¿¶ÑÅª¤Ë¤ÏÍø¤­¤Î¤¢¤ëstate¤Ç»È¤Ã¤Æ¤âAddEffectWithEffect¤è¤êÂ®¤¤
-     * \li Áê¼ê¶Ì¤Î¼«Í³ÅÙ¤¬¤Û¤È¤ó¤É¤Ê¤¤¾ì¹ç¤Ê¤É¤ÏAddEffectWithEffect¤ÎÊı¤¬Â®¤¤¤³¤È¤â¤¢¤ë¡¥
+     * åˆ©ããŒãªã„stateã§ä½¿ãˆã‚‹AddEffect.
+     * isAttackToKingãŒtrueã®å ´åˆã¯KINGã«ã‚ˆã‚‹ç‹æ‰‹ã¯è‡ªæ®ºæ‰‹ãªã®ã§ç”Ÿæˆã—ãªã„
+     * è‡ªåˆ†ã®æ‰‹ãŒè‡ªæ®ºæ‰‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã‚’ã™ã‚‹ã‹ï¼Ÿ
+     * isAttackToKing ãŒfalseã®æ™‚ã¯ï¼Œå½±åˆ©ãï¼Œè¿½åŠ åˆ©ãã‚‚ç”Ÿæˆã™ã‚‹
+     * æ‰±ã†å½±åˆ©ãï¼Œè¿½åŠ åˆ©ãã¯é–“ã«é§’ãŒ1å€‹ã¾ã§
+     * isAttackToKingãŒfalseã®æ™‚ã¯ï¼Œå½±åˆ©ãï¼Œè¿½åŠ åˆ©ãã‹ã¤open attackã‚’é‡è¤‡ç”Ÿæˆã—ã¦ã—ã¾ã†ã“ã¨ãŒã‚ã‚‹ï¼
+     * ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ :
+     * \li æœ€åˆã«åˆ©ãã‚’ã¤ã‘ãŸã„ãƒã‚¹ã®10è¿‘å‚(8è¿‘å‚+æ¡‚é¦¬)ã®çŠ¶æ…‹(ç©ºç™½ï¼Œæ•µé§’)ã‚’èª¿ã¹ã‚‹
+     * \li 40å€‹ã™ã¹ã¦ã®é§’ã«é–¢ã—ã¦ï¼Œç›¤ä¸Šã®è‡ªåˆ†ã®é§’ã®å ´åˆã¯
+     *   åˆ©ãã‚’ã¤ã‘ãŸã„ãƒã‚¹ã¨ã®ä½ç½®ã®å·®åˆ†(Offset32)ã‚’è¨ˆç®—ã—ï¼Œãƒ†ãƒ¼ãƒ–ãƒ«ã‚’å‚ç…§ã™ã‚‹
+     * \li ãƒã‚¹ã®10è¿‘å‚ã®çŠ¶æ…‹ã¨æ¯”è¼ƒã™ã‚‹ã“ã¨ã«ã‚ˆã‚Šï¼Œãã®é§’ã‚’ä½¿ã£ãŸåˆ©ãã‚’ä»˜ã‘ã‚‹æ‰‹
+     *   ãŒçµã‚‰ã‚Œã‚‹
+     * ç‰¹å¾´:
+     * \li å¹³å‡çš„ã«ã¯åˆ©ãã®ã‚ã‚‹stateã§ä½¿ã£ã¦ã‚‚AddEffectWithEffectã‚ˆã‚Šé€Ÿã„
+     * \li ç›¸æ‰‹ç‰ã®è‡ªç”±åº¦ãŒã»ã¨ã‚“ã©ãªã„å ´åˆãªã©ã¯AddEffectWithEffectã®æ–¹ãŒé€Ÿã„ã“ã¨ã‚‚ã‚ã‚‹ï¼
      */
     template<Player P,bool isAttackToKing=false>
     class AddEffect
@@ -71,18 +71,18 @@ namespace osl
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
-       * promote¤È¤Ï´Ø·¸¤Ê¤¤¤ä¤Ä
+       * promoteã¨ã¯é–¢ä¿‚ãªã„ã‚„ã¤
        */
       template<class Action>
       static void generateKing(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
       template<class Action>
       static void generateGold(const NumEffectState& state,Position target,Action& action,NearMask nearMask);
       /**
-       * ÂĞ¾İ¤È¤¹¤ë¥Ş¥¹¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤òÀ¸À®¤¹¤ë
-       * @param P(template) - ¼êÈÖ¤Î¥×¥ì¥¤¥ä¡¼
-       * @param state - ÂĞ¾İ¤È¤¹¤ë¶ÉÌÌ
-       * @param target - Íø¤­¤ò¤Ä¤±¤¿¤¤¥Ş¥¹
-       * @param action - ¼ê¤¬Â¸ºß¤·¤¿»ş¤Ë¸Æ¤Ó½Ğ¤¹¥³¡¼¥ë¥Ğ¥Ã¥¯´Ø¿ô
+       * å¯¾è±¡ã¨ã™ã‚‹ãƒã‚¹ã«åˆ©ãã‚’ä»˜ã‘ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+       * @param P(template) - æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param state - å¯¾è±¡ã¨ã™ã‚‹å±€é¢
+       * @param target - åˆ©ãã‚’ã¤ã‘ãŸã„ãƒã‚¹
+       * @param action - æ‰‹ãŒå­˜åœ¨ã—ãŸæ™‚ã«å‘¼ã³å‡ºã™ã‚³ãƒ¼ãƒ«ãƒãƒƒã‚¯é–¢æ•°
        */
       template<class Action>
       static void generate(const NumEffectState& state,Position target,Action& action);
@@ -92,9 +92,9 @@ namespace osl
     struct GenerateAddEffect
     {
       /**
-       * ÂĞ¾İ¤È¤¹¤ë¥Ş¥¹¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤òÀ¸À®¤¹¤ë.
-       * ÆâÉô¤ÇSafeFilter ¤ò¤«¤±¤ë¡¥
-       * Note: Action ¤¬Player¤Ç·¿ÉÕ¤±¤µ¤ì¤Æ¤¤¤ë¤È¡¤ÌµÂÌ¤¬¤¢¤ë¤Î¤ÇStore¸ÂÄê¤Ë
+       * å¯¾è±¡ã¨ã™ã‚‹ãƒã‚¹ã«åˆ©ãã‚’ä»˜ã‘ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹.
+       * å†…éƒ¨ã§SafeFilter ã‚’ã‹ã‘ã‚‹ï¼
+       * Note: Action ãŒPlayerã§å‹ä»˜ã‘ã•ã‚Œã¦ã„ã‚‹ã¨ï¼Œç„¡é§„ãŒã‚ã‚‹ã®ã§Storeé™å®šã«
        */
       static void generate(Player player, const NumEffectState& state, Position target, 
 			   move_action::Store& store);

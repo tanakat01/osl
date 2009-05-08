@@ -10,7 +10,7 @@ namespace osl
   namespace move_action
   {
     /**
-     * Íø¤­¤Î¤Ê¤¤¤È¤³¤í¤ØÆ°¤¯¤¿¤á¤Î¥Õ¥£¥ë¥¿
+     * åˆ©ãã®ãªã„ã¨ã“ã‚ã¸å‹•ããŸã‚ã®ãƒ•ã‚£ãƒ«ã‚¿
      */
     template<Player P,class OrigAction>
     class NoEffectFilter
@@ -31,7 +31,7 @@ namespace osl
 	}
       }
       void dropMove(Position to,Ptype ptype,Player /* p */){
-	/** ¤³¤³¤Ï¸Æ¤Ğ¤ì¤Ê¤¤¤Ï¤º */
+	/** ã“ã“ã¯å‘¼ã°ã‚Œãªã„ã¯ãš */
 	if(!state.template hasEffectByWithRemove<PlayerTraits<P>::opponent>(to,removed))
 	  action.dropMove(to,ptype,P);
       }

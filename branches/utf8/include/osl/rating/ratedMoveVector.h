@@ -17,7 +17,7 @@ namespace osl
     {
       typedef RatedMoveVectorBase base_t;
     public:
-      /** rating¤¬¹â¤¤½ç¤Ësort */
+      /** ratingãŒé«˜ã„é †ã«sort */
       void sort();
       const RatedMove* find(Move) const;
     };

@@ -14,13 +14,13 @@ namespace osl
     namespace analyzer
     {
       /**
-       * õ����Υơ��֥��ʬ��.
-       * limit ����μ��root ���ͤ����Τ�ɬ�פʼ���������
+       * 探索後のテーブルの分析.
+       * limit 以内の手でroot の値を決めるのに必要な手だけを出力
        *
-       * root �Ρ���: ������Ȥ���¾��ʬ����
-       * - ������β� lower limit ������Ϥ��ʤΤǡ����ξ�����
-       * - ����¾�β� upper limit ������Ϥ��ʤΤǡ����ξ�����
-       * (����֤ʤ� lower �� upper ����)
+       * root ノード: 最善手とその他で分ける
+       * - 最善手の下 lower limit があるはずなので，その証明木
+       * - その他の下 upper limit があるはずなので，その証明木
+       * (後手番なら lower と upper が逆)
        */
       class DotAnalyzerProof : public DotAnalyzer
       {
@@ -32,8 +32,8 @@ namespace osl
 	void analyzeQuiescence(const HashKey& root);
       private:
 	/**
-	 * ���/���¤� bound �ʾ�Ǥ�������ڤ�����.
-	 * ���/���¤Ͽ��ͤȤ��ƤΤ�Τǡ����֤��θ������ΤǤϤʤ��Τ�����.
+	 * 上限/下限が bound 以上である証明木を描く.
+	 * 上限/下限は数値としてのもので，手番を考慮したものではないので注意.
 	 */
 	void absoluteBound(unsigned int depth, bool is_lower, int bound, 
 			   Player turn, int limit,

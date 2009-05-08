@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * µÍ¾­´ý´Ø·¸
+   * è©°å°†æ£‹é–¢ä¿‚
    */
   namespace checkmate
   {

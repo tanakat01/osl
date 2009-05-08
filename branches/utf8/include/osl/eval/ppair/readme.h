@@ -8,10 +8,10 @@ namespace osl
   namespace eval
   {
     /**
-     * ¶ğ¤Î´Ø·¸¤ÎÉ¾²Á´Ø¿ô.
-     * - ppair::PiecePairRawEval ´Ø·¸¤Î¤ß
-     * - ppair::PiecePairPieceEval PiecePairRawEval + PieceEval ¤ÎÅÀ¿ô¤ò²Ã¤¨¤¿¤â¤Î
-     * - ppair::EndGameEval PiecePairPieceEval¤Ë½ªÈ×¤ÎÊäÀµ¤ò¤·¤¿¤â¤Î
+     * é§’ã®é–¢ä¿‚ã®è©•ä¾¡é–¢æ•°.
+     * - ppair::PiecePairRawEval é–¢ä¿‚ã®ã¿
+     * - ppair::PiecePairPieceEval PiecePairRawEval + PieceEval ã®ç‚¹æ•°ã‚’åŠ ãˆãŸã‚‚ã®
+     * - ppair::EndGameEval PiecePairPieceEvalã«çµ‚ç›¤ã®è£œæ­£ã‚’ã—ãŸã‚‚ã®
      */
     namespace ppair
     {

@@ -15,7 +15,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * Á´¤Æ¤Î¼ê¤òÀ¸À®
+     * å…¨ã¦ã®æ‰‹ã‚’ç”Ÿæˆ
      *
      * @param Action move_action
      */
@@ -31,9 +31,9 @@ namespace osl
       static void generateMovesOnBoard(const NumEffectState& state, Action& action);
 
       /**
-       * State¤¬pawnMask¤ò»ı¤¿¤Ê¤¤»ş¤Ë
-       * pawnMask¤òºî¤ê¤Ê¤¬¤é¼ê¤òÀ¸À®¤¹¤ë
-       * pawn¸ÂÄê
+       * StateãŒpawnMaskã‚’æŒãŸãªã„æ™‚ã«
+       * pawnMaskã‚’ä½œã‚ŠãªãŒã‚‰æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+       * pawné™å®š
        */
       template<Player P>
       static void generateMovesPawn(const NumEffectState& state, Action& action,BitXmask& pawnMask);

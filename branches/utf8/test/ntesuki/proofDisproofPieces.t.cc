@@ -198,8 +198,8 @@ void ProofDisproofPieces::test_proof1tesuki2()
 
 void ProofDisproofPieces::test_proof0tesuki1()
 {
-/* ����ȤäƤ�����ϡ������⤬����¿���ȡ��̤�(����ᤤ)����
-   ���Ĥ����ǽ�������뤿�ᡤ�ѹ�����ɬ�פ����롥
+/* 当初使っていた例は，後手に歩が一枚多いと，別の(より早い)手順を
+   見つける可能性があるため，変更する必要がある．
     CsaString csa_str(
     "P1-KY *  * +TO-KI-OU *  *  * \n"
     "P2 *  * +RY-GI *  * -KI *  * \n"
@@ -585,7 +585,7 @@ void ProofDisproofPieces::test_proof1tesuki3()
   }
 }
 
-/* ��������ɬ��Τ��������ϸ��Ҥ��
+/* 勝浦修「必至のかけ方」創元社より
  */
 void ProofDisproofPieces::test_proofKatagyoku0()
 {

@@ -12,7 +12,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * promtoe²ÄÇ½¤ÊT¤Î»ş
+     * promtoeå¯èƒ½ãªTã®æ™‚
      */
     template<typename Action,Player P,Ptype T>
     struct EachOnBoard
@@ -51,8 +51,8 @@ namespace osl
     }
     
     /**
-     * ¤¹¤Ù¤Æ¤Î¼ê¤òÀ¸À®¤¹¤ë
-     * State¤¬PawnMask¤ò»ı¤Ä¾ì¹ç
+     * ã™ã¹ã¦ã®æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+     * StateãŒPawnMaskã‚’æŒã¤å ´åˆ
      */
     template<class Action>
     template<Player P>
@@ -64,7 +64,7 @@ namespace osl
     }
 
     /**
-     * promtoe²ÄÇ½¤ÊT¤Î»ş
+     * promtoeå¯èƒ½ãªTã®æ™‚
      */
     template<typename Action,Player P>
     struct EachOnBoardWithPawnMask{
@@ -87,8 +87,8 @@ namespace osl
     }
 
     /**
-     * ¤¹¤Ù¤Æ¤Î¼ê¤òÀ¸À®¤¹¤ë
-     * State¤¬PawnMask¤ò»ı¤¿¤Ê¤¢¤¤¾ì¹ç
+     * ã™ã¹ã¦ã®æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+     * StateãŒPawnMaskã‚’æŒãŸãªã‚ã„å ´åˆ
      */
     template<class Action>
     template<Player P>
@@ -96,7 +96,7 @@ namespace osl
     generateMoves(const NumEffectState& state, Action& action,Int2Type<false>)
     {
       /**
-       * pawn¤ò»ı¤Ã¤Æ¤¤¤Ê¤¤»ş¤ÏpawnMask¤Ïµ¤¤Ë¤·¤Ê¤¯¤Æ¤âÎÉ¤¤
+       * pawnã‚’æŒã£ã¦ã„ãªã„æ™‚ã¯pawnMaskã¯æ°—ã«ã—ãªãã¦ã‚‚è‰¯ã„
        */
       BitXmask pawnMask;;
       if(state.template hasPieceInStand<P,PAWN>()){
@@ -116,8 +116,8 @@ namespace osl
     }
 
     /**
-     * ¤¹¤Ù¤Æ¤Î¼ê¤òÀ¸À®¤¹¤ë
-     * State¤¬pawnMask¤ò»ı¤Ä¤«¤É¤¦¤«¤Ç dispatch¤¹¤ë
+     * ã™ã¹ã¦ã®æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+     * StateãŒpawnMaskã‚’æŒã¤ã‹ã©ã†ã‹ã§ dispatchã™ã‚‹
      */
     template<class Action>
     template<Player P>

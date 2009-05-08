@@ -9,7 +9,7 @@ namespace osl
   struct PieceStandIO
   {
     /**
-     * »ı¶ğ¤Î¿ô¤ò¶õÇò¶èÀÚ¤Ç½ĞÎÏ¤¹¤ë. ¿ôÃÍ½èÍıÍÑÅÓ
+     * æŒé§’ã®æ•°ã‚’ç©ºç™½åŒºåˆ‡ã§å‡ºåŠ›ã™ã‚‹. æ•°å€¤å‡¦ç†ç”¨é€”
      */
     static std::ostream& writeNumbers(std::ostream&, const PieceStand& stand);
     static std::istream& readNumbers(std::istream&, PieceStand& stand);

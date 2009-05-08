@@ -23,11 +23,11 @@ namespace osl
   namespace
   {
 /**
- * P¤Î¶Ì¤äpin¤µ¤ì¤Æ¤¤¤ë¶ğ°Ê³°¤«¤é¤ÎÍø¤­¤¬¤¢¤ë.
- * @param state - È×ÌÌ(alt(P)¤Î¼êÈÖ¤È¤Ï¸Â¤é¤Ê¤¤)
- * @param target - P¤Î¶Ì¤Î°ÌÃÖ
- * @param pos - È×ÌÌ¾å¤Î(P¤Î¶Ì¤«¤éÄ¹¤¤Íø¤­¤Î°ÌÃÖ¤Ë¤¢¤ë¤È¤Ï¸Â¤é¤Ê¤¤)
- * @param pinned - pin¤µ¤ì¤Æ¤¤¤ëP¤Î¶ğ¤Îmask
+ * Pã®ç‰ã‚„pinã•ã‚Œã¦ã„ã‚‹é§’ä»¥å¤–ã‹ã‚‰ã®åˆ©ããŒã‚ã‚‹.
+ * @param state - ç›¤é¢(alt(P)ã®æ‰‹ç•ªã¨ã¯é™ã‚‰ãªã„)
+ * @param target - Pã®ç‰ã®ä½ç½®
+ * @param pos - ç›¤é¢ä¸Šã®(Pã®ç‰ã‹ã‚‰é•·ã„åˆ©ãã®ä½ç½®ã«ã‚ã‚‹ã¨ã¯é™ã‚‰ãªã„)
+ * @param pinned - pinã•ã‚Œã¦ã„ã‚‹Pã®é§’ã®mask
  */
 template<Player P> inline
 bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, const PieceMask& pinned,
@@ -63,17 +63,17 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask 
   const Player altP=PlayerTraits<P>::opponent;
   Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
   Piece p=state.getPieceAt(pos);
-  if(p.canMoveOn<altP>()){ // ¼«Ê¬¤Î¶ğ¤«¶õÇò
-    if(!state.hasEffectBy(P,pos)) // ¼«Ê¬¤ÎÍø¤­¤¬¤Ê¤¤
+  if(p.canMoveOn<altP>()){ // è‡ªåˆ†ã®é§’ã‹ç©ºç™½
+    if(!state.hasEffectBy(P,pos)) // è‡ªåˆ†ã®åˆ©ããŒãªã„
       return 0x10100u<<static_cast<int>(Dir);
   }
   else if(p.isEdge())
     return 0u;
   const bool has_enough_effect = hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense);
-  if(p.canMoveOn<altP>()){ // ¼«Ê¬¤Î¶ğ¤«¶õÇò
+  if(p.canMoveOn<altP>()){ // è‡ªåˆ†ã®é§’ã‹ç©ºç™½
     if(p.isEmpty() &&
-       !has_enough_effect){ // Áê¼ê¤ÎÍø¤­¤¬¾¯¤Ê¤¤
-      // ¹á¼Ö¤ÎÁ°¤Î¶â¤Î¤è¤¦¤Ë¡¤ÄÉ²ÃÍø¤­¤òÆş¤ì¤Ê¤¤¤È¼å¤¤
+       !has_enough_effect){ // ç›¸æ‰‹ã®åˆ©ããŒå°‘ãªã„
+      // é¦™è»Šã®å‰ã®é‡‘ã®ã‚ˆã†ã«ï¼Œè¿½åŠ åˆ©ãã‚’å…¥ã‚Œãªã„ã¨å¼±ã„
       if(state.countEffect(P,pos)>=2 ||
 	 effect_util::AdditionalEffect::hasEffect(state,pos,P))
 	return 0x1010001u<<static_cast<int>(Dir);

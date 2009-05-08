@@ -10,7 +10,7 @@ namespace osl
   namespace eval
   {
     /**
-     * 删擦の光い界に事べる孺秤
+     * 瑭曚尽銇珮銇勯爢銇甫銇广倠姣旇純
      */
     template <Player P> struct EvalCompareLarger
     {
@@ -21,7 +21,7 @@ namespace osl
     };
 
     /**
-     * 删擦の光い界に事べる孺秤
+     * 瑭曚尽銇珮銇勯爢銇甫銇广倠姣旇純
      */
     struct EvalCompareLargerNT
     {

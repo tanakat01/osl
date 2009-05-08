@@ -21,8 +21,8 @@ namespace osl
     {
       class LogWriter;
       /**
-       * Ãµº÷¸å¤Î¥Æ¡¼¥Ö¥ë¤ÎÊ¬ÀÏ.
-       * dot (www.graphviz.org) ÍÑ.
+       * æ¢ç´¢å¾Œã®ãƒ†ãƒ¼ãƒ–ãƒ«ã®åˆ†æ.
+       * dot (www.graphviz.org) ç”¨.
        */
       class DotAnalyzer
       {
@@ -37,18 +37,18 @@ namespace osl
 	virtual ~DotAnalyzer();
 
 	/**
-	 * root ¤«¤é limit ¤Ş¤Ç¤Î¼ê¤ò¥°¥é¥Õ²½
+	 * root ã‹ã‚‰ limit ã¾ã§ã®æ‰‹ã‚’ã‚°ãƒ©ãƒ•åŒ–
 	 */
 	virtual void analyze(const HashKey& root, int limit) = 0;
 	virtual void analyzeQuiescence(const HashKey& root) = 0;
 	/**
-	 * ÆÉ¤à¤Ù¤­¼ê¤Î¼şÊÕ¤òÉ½¼¨
+	 * èª­ã‚€ã¹ãæ‰‹ã®å‘¨è¾ºã‚’è¡¨ç¤º
 	 */
 	void analyzeSequence(const HashKey& root, int limit,
 			     const Move *first, const Move *last);
       protected:
 	/**
-	 * writer ¤òº¹¤·ÂØ¤¨¤ë. ½êÍ­¸¢¤Ï°ÜÅ¾¤¹¤ë
+	 * writer ã‚’å·®ã—æ›¿ãˆã‚‹. æ‰€æœ‰æ¨©ã¯ç§»è»¢ã™ã‚‹
 	 */
 	void resetWriter(LogWriter *);
       };

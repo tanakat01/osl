@@ -30,10 +30,10 @@ namespace osl
 				       Position direct_attack_from,
 				       PtypeOPositionVector& out);
       /**
-       * PtypeOPositionVector ¤ò¤â¤È¤Ë¼è¤êÊÖ¤·ÃÍ¤ò·×»»¤¹¤ë
-       * @param P alt(P) ¤«¤é¤Î¼è¤êÊÖ¤·
-       * @param target ¤³¤³¤Ë´Ø¤¹¤ë¼è¤êÊÖ¤·
-       * @param ptypeo target ¤Ë¤¢¤ë¤ÈÁÛÄê¤µ¤ì¤ë¶ğ
+       * PtypeOPositionVector ã‚’ã‚‚ã¨ã«å–ã‚Šè¿”ã—å€¤ã‚’è¨ˆç®—ã™ã‚‹
+       * @param P alt(P) ã‹ã‚‰ã®å–ã‚Šè¿”ã—
+       * @param target ã“ã“ã«é–¢ã™ã‚‹å–ã‚Šè¿”ã—
+       * @param ptypeo target ã«ã‚ã‚‹ã¨æƒ³å®šã•ã‚Œã‚‹é§’
        */
       template <Player P>
       static int computeValue(Position target, PtypeO ptypeO, 

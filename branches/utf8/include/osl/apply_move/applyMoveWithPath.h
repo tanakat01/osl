@@ -13,7 +13,7 @@ namespace osl
     struct ApplyMoveWithPath
     {
       /**
-       * doUndoMove §Œ PathEncoding §Ú•·•Û•∆• •Û•π§π§Î•–°º•∏•Á•Û
+       * doUndoMove „ÅÆ PathEncoding „Çí„É°„É≥„ÉÜ„Éä„É≥„Çπ„Åô„Çã„Éê„Éº„Ç∏„Éß„É≥
        */
       template <class State, class Function>
       static 

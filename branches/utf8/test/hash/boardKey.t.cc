@@ -10,7 +10,7 @@ using namespace osl::hash;
 class BoardKeyTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(BoardKeyTest);
-  // ¤³¤³¤Ë(¥Æ¥¹¥È¤Î¤¿¤á¤Î)¥á¥½¥Ã¥É¤òÎóµó¤¹¤ë¡¥
+  // ã“ã“ã«(ãƒ†ã‚¹ãƒˆã®ãŸã‚ã®)ãƒ¡ã‚½ãƒƒãƒ‰ã‚’åˆ—æŒ™ã™ã‚‹ï¼
   CPPUNIT_TEST(testAccess);
   CPPUNIT_TEST(testSize);
   CPPUNIT_TEST(testEqual);
@@ -161,18 +161,18 @@ static void testRandomBoard(){
   T key1;
   key1.setRandom();
   /**
-   * ³ÎÎ¨Åª¤Ë10000²óÄøÅÙ¤Ç¾×ÆÍ¤¬µ¯¤­¤Æ¤·¤Ş¤¦¤Î¤Ïº¤¤ë¡¥ 
+   * ç¢ºç‡çš„ã«10000å›ç¨‹åº¦ã§è¡çªãŒèµ·ãã¦ã—ã¾ã†ã®ã¯å›°ã‚‹ï¼ 
    */
   for(int i=0;i<10000;i++){
     T key2(key1);
     key2.setRandom();
     CPPUNIT_ASSERT(key1!=key2);
     /**
-     * 0¥ï¡¼¥ÉÌÜ¤ÎºÇ²¼°Ì¥Ó¥Ã¥È¤Ï0¤È¤¹¤ë
+     * 0ãƒ¯ãƒ¼ãƒ‰ç›®ã®æœ€ä¸‹ä½ãƒ“ãƒƒãƒˆã¯0ã¨ã™ã‚‹
      */
     CPPUNIT_ASSERT_EQUAL(static_cast<int_t>(0),(key2[0]&static_cast<int_t>(1)));
   }
-  /** ¤¹¤Ù¤Æ¤Îbit¤¬100²óÊÑ¤ï¤é¤Ê¤¤¤³¤È¤Ï¤Ê¤¤ */
+  /** ã™ã¹ã¦ã®bitãŒ100å›å¤‰ã‚ã‚‰ãªã„ã“ã¨ã¯ãªã„ */
   for(size_t j=0;j<key1.size();j++){
     T key2(key1);
     int_t v=static_cast<int_t>(0);
@@ -193,14 +193,14 @@ static void testRandomSignature(){
   T key1;
   key1.setRandom();
   /**
-   * ³ÎÎ¨Åª¤Ë10000²óÄøÅÙ¤Ç¾×ÆÍ¤¬µ¯¤­¤Æ¤·¤Ş¤¦¤Î¤Ïº¤¤ë¡¥ 
+   * ç¢ºç‡çš„ã«10000å›ç¨‹åº¦ã§è¡çªãŒèµ·ãã¦ã—ã¾ã†ã®ã¯å›°ã‚‹ï¼ 
    */
   for(int i=0;i<10000;i++){
     T key2(key1);
     key2.setRandom();
     CPPUNIT_ASSERT(key1.getSignature()!=key2.getSignature());
   }
-  /** ¤¹¤Ù¤Æ¤Îbit¤¬100²óÊÑ¤ï¤é¤Ê¤¤¤³¤È¤Ï¤Ê¤¤ */
+  /** ã™ã¹ã¦ã®bitãŒ100å›å¤‰ã‚ã‚‰ãªã„ã“ã¨ã¯ãªã„ */
   T key2(key1);
   unsigned int v=0u;
   for(int i=0;i<100;i++){
@@ -283,7 +283,7 @@ static void testAddSub(){
       key2.setRandom();
       key3+=key2;
       /**
-       * ¤¿¤Ş¤¿¤ŞsetRandom¤Î·ë²Ì¤¬0¤Ç¤Ê¤±¤ì¤ĞÀ®Î©
+       * ãŸã¾ãŸã¾setRandomã®çµæœãŒ0ã§ãªã‘ã‚Œã°æˆç«‹
        */
       CPPUNIT_ASSERT(key1!=key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(BLACK));
@@ -299,7 +299,7 @@ static void testAddSub(){
       key2.setRandom();
       key3+=key2;
       /**
-       * ¤¿¤Ş¤¿¤ŞsetRandom¤Î·ë²Ì¤¬0¤Ç¤Ê¤±¤ì¤ĞÀ®Î©
+       * ãŸã¾ãŸã¾setRandomã®çµæœãŒ0ã§ãªã‘ã‚Œã°æˆç«‹
        */
       CPPUNIT_ASSERT(key1!=key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(WHITE));
@@ -316,7 +316,7 @@ static void testAddSub(){
       key2.setPlayer(BLACK);
       key3+=key2;
       /**
-       * ¤¿¤Ş¤¿¤ŞsetRandom¤Î·ë²Ì¤¬0¤Ç¤Ê¤±¤ì¤ĞÀ®Î©
+       * ãŸã¾ãŸã¾setRandomã®çµæœãŒ0ã§ãªã‘ã‚Œã°æˆç«‹
        */
       CPPUNIT_ASSERT(key1!=key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(BLACK));
@@ -333,7 +333,7 @@ static void testAddSub(){
       key2.setPlayer(BLACK);
       key3+=key2;
       /**
-       * ¤¿¤Ş¤¿¤ŞsetRandom¤Î·ë²Ì¤¬0¤Ç¤Ê¤±¤ì¤ĞÀ®Î©
+       * ãŸã¾ãŸã¾setRandomã®çµæœãŒ0ã§ãªã‘ã‚Œã°æˆç«‹
        */
       CPPUNIT_ASSERT(key1!=key3);
       CPPUNIT_ASSERT(key3.isPlayerOfTurn(WHITE));

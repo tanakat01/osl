@@ -10,11 +10,11 @@ namespace osl
 namespace effect
 {
   /**
-   * ¹õ¤Î¹¶¤áÊı¤Î¶ğptype ¤«¤é dx, dy¤Î°ÌÃÖ¤ËdirectMove¤¬¤¢¤ë¤«¡©
+   * é»’ã®æ”»ã‚æ–¹ã®é§’ptype ã‹ã‚‰ dx, dyã®ä½ç½®ã«directMoveãŒã‚ã‚‹ã‹ï¼Ÿ
    */
   static bool hasShortMove(Ptype ptype,int dx, int dy,int dx0, int dy0){
     if (dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
-    // 1¥Ş¥¹Î¥¤ì¤¿¤È¤³¤í¤Ë¤âÍø¤­¤ò»ı¤Á¤¦¤ë¤«?
+    // 1ãƒã‚¹é›¢ã‚ŒãŸã¨ã“ã‚ã«ã‚‚åˆ©ãã‚’æŒã¡ã†ã‚‹ã‹?
     const Offset32 long_offset = Offset32(dx,dy);
     const EffectContent effect
       =Ptype_Table.getEffect(newPtypeO(BLACK,ptype),
@@ -24,7 +24,7 @@ namespace effect
       assert(! offset.zero());
       int dx1=dx+offset.dx();
       int dy1=dy+offset.dy();
-      // short¤Ë¤·¤ÆÎÉ¤¤
+      // shortã«ã—ã¦è‰¯ã„
       if (abs(dx0-dx1)>1 || abs(dy0-dy1)>1) return true;
       //
       if (dx1<-8 || 8<dx1 || dy1<-8 || 8<dy1) return true;
@@ -41,9 +41,9 @@ namespace effect
     return false;
   }
   /**
-   * ¹õ¤Î¹¶¤áÊı¤Î¶ğptype ¤«¤é dx, dy¤Î°ÌÃÖ¤ËInDirectMove¤¬¤¢¤ë¤«¡©
-   * ¤¿¤À¤·¡¤ÎÙ¤Ç¿­¤Ğ¤·¤¿Àè¤¬8¶áËµÆâ¤ËÌµ¤¤¾ì¹ç¤Ï shortMove¤Ë¤¹¤ë
-   * ¤Ş¤¿¡¤ÌÜÅª¤Î¤Á¤ç¤¦¤ÉÂĞ¾Î¤Î»ş¤âshortMove¤Ë¤¹¤ë
+   * é»’ã®æ”»ã‚æ–¹ã®é§’ptype ã‹ã‚‰ dx, dyã®ä½ç½®ã«InDirectMoveãŒã‚ã‚‹ã‹ï¼Ÿ
+   * ãŸã ã—ï¼Œéš£ã§ä¼¸ã°ã—ãŸå…ˆãŒ8è¿‘å‚å†…ã«ç„¡ã„å ´åˆã¯ shortMoveã«ã™ã‚‹
+   * ã¾ãŸï¼Œç›®çš„ã®ã¡ã‚‡ã†ã©å¯¾ç§°ã®æ™‚ã‚‚shortMoveã«ã™ã‚‹
    */
   static bool hasLongMove(Ptype ptype,int dx, int dy,int dx0,int dy0){
     if (dx<-8 || 8<dx || dy<-8 || 8<dy) return false;
@@ -53,14 +53,14 @@ namespace effect
     return effect.hasEffect();
   }
   /**
-   * ¹õ¤Î¹¶¤áÊı¤Î¶ğptype ¤«¤é dx, dy¤Î°ÌÃÖ¤Ë¤¤¤ëÇò¶Ì¤Î
-   * ¶áÎÙ Dir(Çò¶Ì¤ËÇò¤ÎÌÜ¤«¤é¸«¤ÆDir¤ÎÆ°¤­ÅşÃ£²ÄÇ½¤Ê¥Ş¥¹) ¤Ë
-   * Íø¤­¤ò»ı¤Ä¾ì¹ç¤Ï dirToMask(Dir)¤¬0, ¤½¤¦¤Ç¤Ê¤¤¾ì¹ç¤Ï1
+   * é»’ã®æ”»ã‚æ–¹ã®é§’ptype ã‹ã‚‰ dx, dyã®ä½ç½®ã«ã„ã‚‹ç™½ç‰ã®
+   * è¿‘éš£ Dir(ç™½ç‰ã«ç™½ã®ç›®ã‹ã‚‰è¦‹ã¦Dirã®å‹•ãåˆ°é”å¯èƒ½ãªãƒã‚¹) ã«
+   * åˆ©ãã‚’æŒã¤å ´åˆã¯ dirToMask(Dir)ãŒ0, ãã†ã§ãªã„å ´åˆã¯1
    */
   static unsigned char shortMaskOf(Ptype ptype,int dx,int dy){
     unsigned int mask=0xff;
     /**
-     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Ş¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+     * è‡ªåˆ†ãŒå‹•ã„ã¦å…ƒã®ãƒã‚¹ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„
      */
     if (dx==0 && dy==0)
       return mask;
@@ -74,9 +74,9 @@ namespace effect
     return mask;
   }
   /**
-   * -dx, -dy¤ÎÆ°¤­¤¬¹õ¤Ë¼è¤Ã¤Æ, dir ¤Ç¤¢¤ë¤È¤­¤Ë
-   * 1<<dir¤òÊÖ¤¹
-   * dx, dy¤Ï 8¶áËµ¤ÎÆ°¤­¤Î¤ßµö¤¹
+   * -dx, -dyã®å‹•ããŒé»’ã«å–ã£ã¦, dir ã§ã‚ã‚‹ã¨ãã«
+   * 1<<dirã‚’è¿”ã™
+   * dx, dyã¯ 8è¿‘å‚ã®å‹•ãã®ã¿è¨±ã™
    */
   static unsigned int directionOf(int dx, int dy){
     Direction dir=Board_Table.getLongDirection<BLACK>(Offset32(-dx,-dy));
@@ -84,15 +84,15 @@ namespace effect
     return 1<<(longToShort(dir));
   }
   /**
-   * ¹õ¤Î¹¶¤áÊı¤Î¶ğptype ¤«¤é dx, dy¤Î°ÌÃÖ¤Ë¤¤¤ëÇò¶Ì¤Î
-   * ¶áÎÙ Dir(Çò¶Ì¤ËÇò¤ÎÌÜ¤«¤é¸«¤ÆDir¤ÎÆ°¤­ÅşÃ£²ÄÇ½¤Ê¥Ş¥¹) ¤Ë
-   * Íø¤­¤ò»ı¤Ä¾ì¹ç¤Ï dirToMask(Dir)¤¬0, ¤½¤¦¤Ç¤Ê¤¤¾ì¹ç¤Ï1
+   * é»’ã®æ”»ã‚æ–¹ã®é§’ptype ã‹ã‚‰ dx, dyã®ä½ç½®ã«ã„ã‚‹ç™½ç‰ã®
+   * è¿‘éš£ Dir(ç™½ç‰ã«ç™½ã®ç›®ã‹ã‚‰è¦‹ã¦Dirã®å‹•ãåˆ°é”å¯èƒ½ãªãƒã‚¹) ã«
+   * åˆ©ãã‚’æŒã¤å ´åˆã¯ dirToMask(Dir)ãŒ0, ãã†ã§ãªã„å ´åˆã¯1
    */
   LongEffect8 Liberty8Table::longEffectOf(Ptype ptype,int dx,int dy){
     assert(Ptype_Table.hasLongMove(ptype));
     LongEffect8 ret;
     /**
-     * ¼«Ê¬¤¬Æ°¤¤¤Æ¸µ¤Î¥Ş¥¹¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+     * è‡ªåˆ†ãŒå‹•ã„ã¦å…ƒã®ãƒã‚¹ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„
      */
     if (dx==0 && dy==0)
       return ret;
@@ -122,7 +122,7 @@ namespace effect
       int dx2=dx+dx1;
       int dy2=dy+dy1;
       if (hasLongMove(ptype,dx2,dy2,dx,dy)){
-	// ¥Ş¥ó¥Ï¥Ã¥¿¥óµ÷Î¥
+	// ãƒãƒ³ãƒãƒƒã‚¿ãƒ³è·é›¢
 	int len=abs(dx2)+abs(dy2);
 	Offset offset=Offset(dx1,dy1);
 	unsigned char mask=(1<<i);
@@ -153,7 +153,7 @@ namespace effect
     for (int i=PTYPE_MAX;i>=PTYPE_PIECE_MIN;i--){
       Ptype ptype=static_cast<Ptype>(i);
       /** 
-       * ¤Ş¤º¤Ï¥¯¥ê¥¢()
+       * ã¾ãšã¯ã‚¯ãƒªã‚¢()
        */
       shortMask[i].fill();
       for (int dx= -8;dx<=8;dx++){

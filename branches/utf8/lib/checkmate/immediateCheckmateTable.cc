@@ -8,9 +8,9 @@ namespace
   using namespace osl;
   bool canCheckmate(Ptype ptype,Direction dir,unsigned int mask)
   {
-    // ²¦¤Ïdrop¤Ç¤­¤Ê¤¤, ÂÇ¤ÁÊâµÍ¤á
+    // ç‹ã¯dropã§ããªã„, æ‰“ã¡æ­©è©°ã‚
     if(ptype==KING || ptype==PAWN) return false;
-    // ptype¤¬dirÊı¸ş¤ËÍø¤­¤ò»ı¤¿¤Ê¤¤ == ²¦¼ê¤ò¤«¤±¤é¤ì¤Ê¤¤
+    // ptypeãŒdiræ–¹å‘ã«åˆ©ãã‚’æŒãŸãªã„ == ç‹æ‰‹ã‚’ã‹ã‘ã‚‰ã‚Œãªã„
     if(!(Ptype_Table.getMoveMask(ptype)&
 	 (dirToMask(dir) | dirToMask(shortToLong(dir))))) return false;
     int dx=Board_Table.getDxForBlack(dir);
@@ -30,13 +30,13 @@ namespace
 
 osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
 {
-  // ptypeDropMask¤Î½é´ü²½
+  // ptypeDropMaskã®åˆæœŸåŒ–
   for(int i=0;i<0x100;i++){
     for(int k=PTYPE_BASIC_MIN;k<=PTYPE_MAX;k++){
       unsigned char mask=0;
       Ptype ptype=static_cast<Ptype>(k);
       for(int j=0;j<8;j++){
-	// ¶Ì¤ÎÆ¨¤²Æ»¤¬¤¢¤ë
+	// ç‰ã®é€ƒã’é“ãŒã‚ã‚‹
 	if((i&(0x1<<j))!=0)continue;
 	Direction dir=static_cast<Direction>(j);
 	if(canCheckmate(ptype,dir,i))
@@ -45,15 +45,15 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
       ptypeDropMasks(i,ptype)=mask;
     }
   }
-  // dropMask¤Î½é´ü²½
+  // dropMaskã®åˆæœŸåŒ–
   for(int i=0;i<0x10000;i++){
     PieceMask mask;
     for(int k=PTYPE_BASIC_MIN;k<=PTYPE_MAX;k++){
       Ptype ptype=static_cast<Ptype>(k);
       for(int j=0;j<8;j++){
-	// ¶õÇò¤Ç¤Ê¤¤
+	// ç©ºç™½ã§ãªã„
 	if((i&(0x1<<j))==0) continue;
-	// ¶Ì¤ÎÆ¨¤²Æ»¤¬¤¢¤ë
+	// ç‰ã®é€ƒã’é“ãŒã‚ã‚‹
 	if((i&(0x100<<j))!=0)continue;
 	Direction dir=static_cast<Direction>(j);
 	if(canCheckmate(ptype,dir,(i>>8)&0xff)){
@@ -67,7 +67,7 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
     }
     dropMasks[i]=mask;
   }
-  // blockingMask¤Î½é´ü²½
+  // blockingMaskã®åˆæœŸåŒ–
   for(int k=PTYPE_BASIC_MIN;k<=PTYPE_MAX;k++){
     Ptype ptype=static_cast<Ptype>(k);
     for(int j=0;j<8;j++){
@@ -94,14 +94,14 @@ osl::checkmate::ImmediateCheckmateTable::ImmediateCheckmateTable()
       blockingMasks(ptype,dir)=mask;
     }
   }
-  // effectMask¤Î½é´ü²½
+  // effectMaskã®åˆæœŸåŒ–
   for(int k=PTYPE_PIECE_MIN;k<=PTYPE_MAX;k++){
     Ptype ptype=static_cast<Ptype>(k);
     for(int j=0;j<8;j++){
       unsigned int mask=0x1ff;
       Direction dir=static_cast<Direction>(j);
       if(Ptype_Table.getMoveMask(ptype)&
-	 (dirToMask(dir) | dirToMask(shortToLong(dir)))){ // ²¦¼ê¤ò¤«¤±¤é¤ì¤ë
+	 (dirToMask(dir) | dirToMask(shortToLong(dir)))){ // ç‹æ‰‹ã‚’ã‹ã‘ã‚‰ã‚Œã‚‹
 	mask=0;
 	int dx=Board_Table.getDxForBlack(dir);
 	int dy=Board_Table.getDyForBlack(dir);

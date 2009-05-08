@@ -121,7 +121,7 @@ show(Ptype ptype, std::string& buf, size_t offset)
 const std::string osl::record::csa::
 show(Move move)
 {
-  // NOTE: copy ¥³¥Ô¡¼¤òÊÖ¤¹¤Î¤Ç dangling pointer ¤Ç¤Ï¤Ê¤¤
+  // NOTE: copy ã‚³ãƒ”ãƒ¼ã‚’è¿”ã™ã®ã§ dangling pointer ã§ã¯ãªã„
   std::string buf("+7776FU");
   return show(move, buf);
 }

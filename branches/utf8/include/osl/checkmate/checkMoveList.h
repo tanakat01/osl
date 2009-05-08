@@ -51,7 +51,7 @@ namespace osl
       bool empty() const { return last == first; }
     };
     /** 
-     * µÍ¾­´ı¤Ç»È¤¦»Ø¼ê
+     * è©°å°†æ£‹ã§ä½¿ã†æŒ‡æ‰‹
      */
     class CheckMoveList : public CheckMoveListBase
     {

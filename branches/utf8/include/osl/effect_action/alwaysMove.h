@@ -12,7 +12,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * Á´¤Æ¤Î»Ø¼ê¤òÀ¸À®
+     * å…¨ã¦ã®æŒ‡æ‰‹ã‚’ç”Ÿæˆ
      */
     template<class Action>
     class AlwaysMove
@@ -24,7 +24,7 @@ namespace osl
     public:
       AlwaysMove(const NumEffectState& s, Action & a) : state(s), ac(a) {}
       /**
-       * Ptype¤òtemplate°ú¿ô¤Ë¤Ç¤­¤ë¾ì¹ç
+       * Ptypeã‚’templateå¼•æ•°ã«ã§ãã‚‹å ´åˆ
        */
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
@@ -41,7 +41,7 @@ namespace osl
 	}
       }
       /**
-       * Ptype¤òtemplate°ú¿ô¤Ë¤Ç¤­¤Ê¤¤¾ì¹ç
+       * Ptypeã‚’templateå¼•æ•°ã«ã§ããªã„å ´åˆ
        */
       template<Player P>
       void doAction(Piece p1,Position to)

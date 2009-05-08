@@ -21,8 +21,8 @@ namespace osl
 	base_t::push_back(move);
       }
       /**
-       * ÅÀ¿ô¤ÎÎÉ¤¤½ç¤Ësort 
-       * @param default Á°²ó¤ÎÅÀ¿ô¤¬µ­Ï¿¤µ¤ì¤Æ¤¤¤Ê¤¤¼ê¤ÎÃÍ
+       * ç‚¹æ•°ã®è‰¯ã„é †ã«sort 
+       * @param default å‰å›ã®ç‚¹æ•°ãŒè¨˜éŒ²ã•ã‚Œã¦ã„ãªã„æ‰‹ã®å€¤
        */
       template <Player P>
       void sortByValue(int default_value);
@@ -33,9 +33,9 @@ namespace osl
       template <Player P>
       void sortByValueMP(int default_value);
 
-      /** ³ÎÎ¨¤¬¹â¤¤½ç¤Ësort */
+      /** ç¢ºç‡ãŒé«˜ã„é †ã«sort */
       void sortByProbability();
-      /** ³ÎÎ¨¤¬Äã¤¤½ç¤Ësort */
+      /** ç¢ºç‡ãŒä½ã„é †ã«sort */
       void sortByProbabilityReverse();
     };
     std::ostream& operator<<(std::ostream& os,const SearchMoveVector& mv);

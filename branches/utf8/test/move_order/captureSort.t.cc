@@ -39,7 +39,7 @@ bool CaptureSortTest::isSorted(const MoveVector& moves)
   MoveVector::const_iterator p=moves.begin();
   for (;(p!=moves.end()) && (p->capturePtype() != PTYPE_EMPTY); ++p)
     ;
-  // °ìÅÙ ¼è¤é¤Ê¤¤¼ê¤¬É½¤ì¤¿¤é¡¤¤â¤¦¼è¤ë¼ê¤Ï¤Ê¤¤
+  // ä¸€åº¦ å–ã‚‰ãªã„æ‰‹ãŒè¡¨ã‚ŒãŸã‚‰ï¼Œã‚‚ã†å–ã‚‹æ‰‹ã¯ãªã„
   for (; p!=moves.end(); ++p)
   {
     if (p->capturePtype() != PTYPE_EMPTY)

@@ -66,7 +66,7 @@ int main(int argc, char **argv)
 
   nice(20);
       
-  //¼¡¤Ë CSA¥Õ¥¡¥¤¥ë¤ò½èÍı
+  //æ¬¡ã« CSAãƒ•ã‚¡ã‚¤ãƒ«ã‚’å‡¦ç†
   for (int i=0; i<argc; ++i)
   {
     CsaFile file(argv [i]);

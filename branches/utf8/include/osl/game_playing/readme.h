@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * �жɤ�ɬ�פʽ���. ���ִ����ʤɡ�
+   * 対局に必要な諸々. 時間管理など．
    */
   namespace game_playing
   {

@@ -19,12 +19,12 @@ namespace osl
   namespace checkmate
   {
     /**
-     * ¿¼¤µ¸ÇÄê¤Ç¡¤¤½¤Î¿¼¤µ¤Ş¤Ç depth first search¤ÇÆÉ¤àµÍ¾­´ı.
-     * ¿¼¤µ0¤ÇµÍ¤ß¾õÂÖ¤«¤É¤¦¤«(¹¶¤á¼ê¤Î¼êÈÖ¤Î¾ì¹ç)¡¤²¦¼ê¤ò¤«¤±¤ë¼ê¤¬¤Ê¤¤¤«¤òÈ½Äê²ÄÇ½
-     * ¿¼¤µ1¤ÇÄÌ¾ï¤Î°ì¼êµÍ¤ß¤òÈ½Äê(¹¶¤á¼ê¤Î¼êÈÖ¤Î¾ì¹ç)
-     * »È¤¦¤Î¤Ï¿¼¤µ3°Ì¤Ş¤Ç?
-     * ¹¶·âÂ¦¤Î¼«»¦¼ê¤Ïmove generation¤Ï¤·¤Æ¤·¤Ş¤¦(safeFilter¤Ï¤«¤±¤Ê¤¤¡Ë¡¥°ì¼êÀè¤Ç¥Á¥§¥Ã¥¯
-     * NumEffectStateÀìÍÑ
+     * æ·±ã•å›ºå®šã§ï¼Œãã®æ·±ã•ã¾ã§ depth first searchã§èª­ã‚€è©°å°†æ£‹.
+     * æ·±ã•0ã§è©°ã¿çŠ¶æ…‹ã‹ã©ã†ã‹(æ”»ã‚æ‰‹ã®æ‰‹ç•ªã®å ´åˆ)ï¼Œç‹æ‰‹ã‚’ã‹ã‘ã‚‹æ‰‹ãŒãªã„ã‹ã‚’åˆ¤å®šå¯èƒ½
+     * æ·±ã•1ã§é€šå¸¸ã®ä¸€æ‰‹è©°ã¿ã‚’åˆ¤å®š(æ”»ã‚æ‰‹ã®æ‰‹ç•ªã®å ´åˆ)
+     * ä½¿ã†ã®ã¯æ·±ã•3ä½ã¾ã§?
+     * æ”»æ’ƒå´ã®è‡ªæ®ºæ‰‹ã¯move generationã¯ã—ã¦ã—ã¾ã†(safeFilterã¯ã‹ã‘ãªã„ï¼‰ï¼ä¸€æ‰‹å…ˆã§ãƒã‚§ãƒƒã‚¯
+     * NumEffectStateå°‚ç”¨
      */
     class FixedDepthSearcher2
     {
@@ -59,7 +59,7 @@ namespace osl
 	return count; 
       }
     public:
-      // private: Note: helper ¤ÎÅÔ¹ç
+      // private: Note: helper ã®éƒ½åˆ
       template <Player P, bool SetPieces, bool HasGuide>
       const ProofDisproof attack(int depth, Move& best_move, PieceStand& proof_pieces);
       template <Player P, bool SetPieces, bool HasGuide>
@@ -69,7 +69,7 @@ namespace osl
 				  PieceStand& proof_pieces);
     private:
       /**
-       * move ¤òºî¤é¤º¤Ë ProofDisproof ¤ÎÍ½Â¬¤ò·×»»¤¹¤ë
+       * move ã‚’ä½œã‚‰ãšã« ProofDisproof ã®äºˆæ¸¬ã‚’è¨ˆç®—ã™ã‚‹
        */
       template <Player P, bool SetPieces>
       const ProofDisproof defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
@@ -77,8 +77,8 @@ namespace osl
 					    Position target_position) const;
     public:      
       /**
-       * state¤¬P¤«¤éµÍ¤à¶ÉÌÌ¤«¤òÊÖ¤¹.
-       * state¤Î¼êÈÖ¤ÏP¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
+       * stateãŒPã‹ã‚‰è©°ã‚€å±€é¢ã‹ã‚’è¿”ã™.
+       * stateã®æ‰‹ç•ªã¯Pã¨ä¸€è‡´ã—ã¦ã„ã‚‹ã¨ã„ã†å‰æ
        */
       template <Player P>
       const ProofDisproof hasCheckmateMove(int depth, Move& best_move,
@@ -88,8 +88,8 @@ namespace osl
 	return attack<P,true,false>(depth, best_move, proof_pieces);
       }
       /**
-       * guide ¤òºÇ½é¤Ë»î¤¹¡¥
-       * guide.isNormal() ¤Ç¤¢¤ëÉ¬Í×¤Ï¤¢¤ë¤¬¡¤¤½¤Î¶ÉÌÌ¤Çvalid ¤Ç¤Ê¤¯¤Æ¤âÎÉ¤¤
+       * guide ã‚’æœ€åˆã«è©¦ã™ï¼
+       * guide.isNormal() ã§ã‚ã‚‹å¿…è¦ã¯ã‚ã‚‹ãŒï¼Œãã®å±€é¢ã§valid ã§ãªãã¦ã‚‚è‰¯ã„
        */
       template <Player P>
       const ProofDisproof hasCheckmateWithGuide(int depth, Move& guide,
@@ -109,11 +109,11 @@ namespace osl
       }
       
       /**
-       * state¤¬P¤Ë¤è¤Ã¤ÆµÍ¤ó¤Ç¤¤¤ë¶ÉÌÌ¤«¤òÊÖ¤¹.
-       * ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤»ş¤Ë¤Ï¸Æ¤Ğ¤Ê¤¤
-       * state¤Î¼êÈÖ¤Ïalt(P)¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
-       * state¤ÏP¤Ë¤è¤Ã¤Æ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
-       * @param last_move ÂÇ¤ÁÊâµÍ¤á¤ÎÈ½Äê¤ËÉ¬Í×
+       * stateãŒPã«ã‚ˆã£ã¦è©°ã‚“ã§ã„ã‚‹å±€é¢ã‹ã‚’è¿”ã™.
+       * ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„æ™‚ã«ã¯å‘¼ã°ãªã„
+       * stateã®æ‰‹ç•ªã¯alt(P)ã¨ä¸€è‡´ã—ã¦ã„ã‚‹ã¨ã„ã†å‰æ
+       * stateã¯Pã«ã‚ˆã£ã¦ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã¨ã„ã†å‰æ
+       * @param last_move æ‰“ã¡æ­©è©°ã‚ã®åˆ¤å®šã«å¿…è¦
        */
       template <Player P>
       const ProofDisproof hasEscapeMove(Move last_move,int depth,
@@ -128,9 +128,9 @@ namespace osl
 	return defense<P,false>(last_move, depth, proof_pieces);
       }
       /**
-       * next_move ¤ò»Ø¤·¤ÆÆ¨¤²¤é¤ì¤ë¤«¤É¤¦¤«¤òÄ´¤Ù¤ë
-       * @param check_move µÍ¤Î¾ì¹ç¤Î¹¶·âÂ¦¤Î»Ø¼ê
-       * @param depth next_move ¤ò»Ø¤·¤¿¸å¤«¤é¥«¥¦¥ó¥È
+       * next_move ã‚’æŒ‡ã—ã¦é€ƒã’ã‚‰ã‚Œã‚‹ã‹ã©ã†ã‹ã‚’èª¿ã¹ã‚‹
+       * @param check_move è©°ã®å ´åˆã®æ”»æ’ƒå´ã®æŒ‡æ‰‹
+       * @param depth next_move ã‚’æŒ‡ã—ãŸå¾Œã‹ã‚‰ã‚«ã‚¦ãƒ³ãƒˆ
        */
       template <Player P>
       const ProofDisproof hasEscapeByMove(Move next_move, int depth,
@@ -151,7 +151,7 @@ namespace osl
       const ProofDisproof hasEscapeByMoveOfTurn(Move next_move, int depth);
 
       /**
-       * ÌµÂÌ¹ç¤ò¤Ê¤ë¤Ù¤¯À¸À®¤·¤Ê¤¤¡¤¹ç¶ğÀ¸À®
+       * ç„¡é§„åˆã‚’ãªã‚‹ã¹ãç”Ÿæˆã—ãªã„ï¼Œåˆé§’ç”Ÿæˆ
        */
       template <Player Defense>
       void generateBlockingWhenLiberty0(int depth,Piece defense_king, Position attack_from,

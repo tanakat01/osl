@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * ´ýÉè´Ø·¸
+   * æ£‹è­œé–¢ä¿‚
    */
   namespace record
   {

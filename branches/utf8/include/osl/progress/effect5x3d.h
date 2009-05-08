@@ -13,20 +13,20 @@ namespace osl
   namespace progress
   {
     /**
-     * ¶Ì¤Î¼ş°Ï5x3¤ÎÎÎ°è¤ÎÍø¤­¤Î¿ô¤é·×»»¤·¤¿¼«¶Ì¤Î¤Ş¤ï¤ê¤ÎÍø¤­¤Î¿ô¡£
-     * 5x3ÎÎ°è¤ÏÈ×ÌÌÆâ¤Ë¤Ê¤ë¤è¤¦¤ËÊäÀµ¤¹¤ë¡¥
-     * ¹õ¤ÈÇò¤ÎÎ¾Êı¤Î¿Ê¹ÔÅÙ¤ò»ı¤Ä¡¥
-     * Effect5x3 ¤È¤Î°ã¤¤»ı¶ğ¤Î½Å¤ß¤Ê¤·
+     * ç‰ã®å‘¨å›²5x3ã®é ˜åŸŸã®åˆ©ãã®æ•°ã‚‰è¨ˆç®—ã—ãŸè‡ªç‰ã®ã¾ã‚ã‚Šã®åˆ©ãã®æ•°ã€‚
+     * 5x3é ˜åŸŸã¯ç›¤é¢å†…ã«ãªã‚‹ã‚ˆã†ã«è£œæ­£ã™ã‚‹ï¼
+     * é»’ã¨ç™½ã®ä¸¡æ–¹ã®é€²è¡Œåº¦ã‚’æŒã¤ï¼
+     * Effect5x3 ã¨ã®é•ã„æŒé§’ã®é‡ã¿ãªã—
      */
     struct Effect5x3d
     {
       /**
-       * ²¦¤Î°ÌÃÖ¤ò»ØÄê¤·¤¿progress¤Î·×»».
-       * @param defense - ¤³¤Á¤é¤Î¶Ì¤ËÃíÌÜ¤·¤¿progress
-       * @param state - È×ÌÌ
-       * @param king - ¶Ì¤Î°ÌÃÖ¤¬¤³¤³¤Ë¤¢¤ë¤È¤¹¤ë¡¥
-       * °ìÈÌ¤Ë¤Ï¡¤È×ÌÌ¤«¤é¶Ì¤Î°ÌÃÖ¤ÏÆÃÄê¤Ç¤­¤ë¤¬¡¤º¹Ê¬·×»»¤ÎÅÓÃæ¤Ç¤Ï
-       * °ìÃ×¤·¤Ê¤¤¤È¤·¤Æ¸Æ¤Ó½Ğ¤¹¤³¤È¤¬¤¢¤ë¡¥
+       * ç‹ã®ä½ç½®ã‚’æŒ‡å®šã—ãŸprogressã®è¨ˆç®—.
+       * @param defense - ã“ã¡ã‚‰ã®ç‰ã«æ³¨ç›®ã—ãŸprogress
+       * @param state - ç›¤é¢
+       * @param king - ç‰ã®ä½ç½®ãŒã“ã“ã«ã‚ã‚‹ã¨ã™ã‚‹ï¼
+       * ä¸€èˆ¬ã«ã¯ï¼Œç›¤é¢ã‹ã‚‰ç‰ã®ä½ç½®ã¯ç‰¹å®šã§ãã‚‹ãŒï¼Œå·®åˆ†è¨ˆç®—ã®é€”ä¸­ã§ã¯
+       * ä¸€è‡´ã—ãªã„ã¨ã—ã¦å‘¼ã³å‡ºã™ã“ã¨ãŒã‚ã‚‹ï¼
        */
       static int makeProgress(Player defense, const NumEffectState& state,
 			      Position king);
@@ -38,22 +38,22 @@ namespace osl
 	return makeProgress(BLACK, state) + makeProgress(WHITE, state);
       }
       /**
-       * 0-15 ¤ÎÃÍ¤òÊÖ¤¹
+       * 0-15 ã®å€¤ã‚’è¿”ã™
        */
       static const Progress16 progress16(int progress)
       {
 	assert(progress >= 0);
-	const int rank = progress / 8 - 16; // Å¬Åö
+	const int rank = progress / 8 - 16; // é©å½“
 	return Progress16(std::max(std::min(rank, 15), 0));
       }
       /**
-       * 0-15 ¤ÎÃÍ¤òÊÖ¤¹.
-       * ¥×¥ì¥¤¥ä¸Ä¿ÍËè
+       * 0-15 ã®å€¤ã‚’è¿”ã™.
+       * ãƒ—ãƒ¬ã‚¤ãƒ¤å€‹äººæ¯
        */
       static const Progress16 progress16each(int progress)
       {
 	assert(progress >= 0);
-	const int rank = progress / 8 - 8; // Ä´À°Ãæ
+	const int rank = progress / 8 - 8; // èª¿æ•´ä¸­
 	return Progress16(std::max(std::min(rank, 15), 0));
       }
     private:
@@ -74,7 +74,7 @@ namespace osl
       {
 	return progress16each(progress(p));
       }
-      // É¬Í×¤Ê¤â¤Î
+      // å¿…è¦ãªã‚‚ã®
       void update(const NumEffectState& new_state, Move last_move);
     };
   } // namespace progress

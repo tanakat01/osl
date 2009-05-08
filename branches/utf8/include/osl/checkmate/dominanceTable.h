@@ -20,8 +20,8 @@ namespace osl
   {
     class CheckHashRecord;
     /**
-     * µÍ¾­´ıÍÑ¤Î¥Æ¡¼¥Ö¥ë.
-     * ArrayCheckHashTable ¤Î´Ê°×ÈÇ
+     * è©°å°†æ£‹ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«.
+     * ArrayCheckHashTable ã®ç°¡æ˜“ç‰ˆ
      */
     class DominanceTable : public TwinTableHolder, public VisitedCounter
     {

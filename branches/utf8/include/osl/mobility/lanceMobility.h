@@ -9,17 +9,17 @@ namespace osl
   namespace mobility
   {
     /**
-     * È×¾å¤Î¹á¼Ö¤ÎÆ°¤±¤ë¥Ş¥¹
+     * ç›¤ä¸Šã®é¦™è»Šã®å‹•ã‘ã‚‹ãƒã‚¹
      */
     struct LanceMobility
     {
     public:
       /**
-       * ½ÄÊı¸ş¡¤
-       * P : ¶ğp¤Î»ı¤Á¼ç
-       * countAll : Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Ş¥¹
-       * countSafe : Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Ş¥¹
-       * Î¾Êı¤òµá¤á¤ë
+       * ç¸¦æ–¹å‘ï¼Œ
+       * P : é§’pã®æŒã¡ä¸»
+       * countAll : åˆ©ãã«é–¢ä¿‚ãªãå‹•ã‘ã‚‹ãƒã‚¹
+       * countSafe : ç›¸æ‰‹ã®åˆ©ããŒãªã„å‹•ã‘ã‚‹ãƒã‚¹
+       * ä¸¡æ–¹ã‚’æ±‚ã‚ã‚‹
        */
       template<Player P>
       static void countBoth(const NumEffectState& state,Piece p,int& countAll,int& countSafe){
@@ -36,7 +36,7 @@ namespace osl
 	  countBoth<WHITE>(state,p,countAll,countSafe);
       }
       /**
-       * ½ÄÊı¸ş¡¤Íø¤­¤Ë´Ø·¸¤Ê¤¯Æ°¤±¤ë¥Ş¥¹¤Î¿ô
+       * ç¸¦æ–¹å‘ï¼Œåˆ©ãã«é–¢ä¿‚ãªãå‹•ã‘ã‚‹ãƒã‚¹ã®æ•°
        */
       template<Player P>
       static int countAll(const NumEffectState& state,Position pos,int num){
@@ -59,7 +59,7 @@ namespace osl
 	  return countAll<WHITE>(state,p);
       }
       /**
-       * ½ÄÊı¸ş¡¤Áê¼ê¤ÎÍø¤­¤¬¤Ê¤¤Æ°¤±¤ë¥Ş¥¹¤òµá¤á¤ë
+       * ç¸¦æ–¹å‘ï¼Œç›¸æ‰‹ã®åˆ©ããŒãªã„å‹•ã‘ã‚‹ãƒã‚¹ã‚’æ±‚ã‚ã‚‹
        */
       template<Player P>
       static int countSafe(const NumEffectState& state,Piece p){

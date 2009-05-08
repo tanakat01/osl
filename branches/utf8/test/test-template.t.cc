@@ -9,7 +9,7 @@ namespace osl
 class TemplateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(TemplateTest);
-  // ¤³¤³¤Ë(¥Æ¥¹¥È¤Î¤¿¤á¤Î)¥á¥½¥Ã¥É¤òÎóµó¤¹¤ë¡¥
+  // ã“ã“ã«(ãƒ†ã‚¹ãƒˆã®ãŸã‚ã®)ãƒ¡ã‚½ãƒƒãƒ‰ã‚’åˆ—æŒ™ã™ã‚‹ï¼
   // CPPUNIT_TEST(testXXX);
   CPPUNIT_TEST_SUITE_END();
 public:

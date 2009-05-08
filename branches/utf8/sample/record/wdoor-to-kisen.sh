@@ -1,20 +1,20 @@
 #!/bin/sh
 #
-# .csa files‚©‚ç.kifƒtƒ@ƒCƒ‹‚ðì‚é
-# ‚½‚Æ‚¦‚ÎAFloodgate‚Ì‘Îí‚ÅAgps_l vs bonanza‚Ì‚·‚×‚Ä‚ÌŠû•ˆ‚ð.kif‚É•ÏŠ·‚·‚é
+# .csa filesã‹ã‚‰.kifãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½œã‚‹
+# ãŸã¨ãˆã°ã€Floodgateã®å¯¾æˆ¦ã§ã€gps_l vs bonanzaã®ã™ã¹ã¦ã®æ£‹è­œã‚’.kifã«å¤‰æ›ã™ã‚‹
 #
 
-# o—Íƒtƒ@ƒCƒ‹–¼
+# å‡ºåŠ›ãƒ•ã‚¡ã‚¤ãƒ«å
 filename=gps_l_vs_bona
 
 #
-# ~/cprojects/gpsshogi/wdoor-kifu‚ÉFloodgate‚Ì‚·‚×‚Ä‚ÌŠû•ˆ‚ª‚ ‚é‚Æ‚µ‚ÄA
-# gps_l vs bonana‚ÌŠû•ˆ‚ð‘‚«o‚·
+# ~/cprojects/gpsshogi/wdoor-kifuã«Floodgateã®ã™ã¹ã¦ã®æ£‹è­œãŒã‚ã‚‹ã¨ã—ã¦ã€
+# gps_l vs bonanaã®æ£‹è­œã‚’æ›¸ãå‡ºã™
 #
 # ruby1.8 ~/rubyprojects/shogi-server/utils/csa-filter.rb --players gps_l,bonanza ~/cprojects/gpsshogi/wdoor-kifu > $filename.files
 
 #
-# ‚»‚ÌŠû•ˆƒŠƒXƒg‚ð‚à‚Æ‚ÉA.kif‚ðì¬
+# ãã®æ£‹è­œãƒªã‚¹ãƒˆã‚’ã‚‚ã¨ã«ã€.kifã‚’ä½œæˆ
 #
 bjam release csa-to-kisen && \
 cat $filename.files | ../../build/sample/record/gcc-4.3.3/release/address-model-64/architecture-x86/instruction-set-athlon64/qt3support-on/smp-on/csa-to-kisen -o $filename.kif 2>&1 | tee wdoor-to-kisen.log

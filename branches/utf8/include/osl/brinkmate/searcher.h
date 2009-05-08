@@ -61,9 +61,9 @@ namespace osl
       static bool threatmateCandidate(const BrinkmateState&, Move,
 				      Position centered_king);
     private:
-      /** @return cut §«§≠§Î */
+      /** @return cut „Åß„Åç„Çã */
       bool attack(BrinkmateRecord *, Move);
-      /** @return cut §«§≠§Î */
+      /** @return cut „Åß„Åç„Çã */
       bool defense(BrinkmateRecord *, Move);
       void setUpAttack(BrinkmateRecord *record);
       void setUpDefense(BrinkmateRecord *record);

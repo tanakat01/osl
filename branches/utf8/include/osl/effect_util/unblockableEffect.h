@@ -15,8 +15,8 @@ namespace osl
     struct UnblockableEffect
     {
       /**
-       * from ¤Ë¤¢¤ëptypeo¤«¤éunblockable¤ÊÍø¤­¤ÇÆÏ¤¯Å¨¤Î¶ğ¤ò
-       * ¤ª¤¤¤·¤¤½ç¤Ëout¤Ë³ÊÇ¼
+       * from ã«ã‚ã‚‹ptypeoã‹ã‚‰unblockableãªåˆ©ãã§å±Šãæ•µã®é§’ã‚’
+       * ãŠã„ã—ã„é †ã«outã«æ ¼ç´
        */
       static int find(const NumEffectState& state,
 		       PtypeO ptypeo, Position from, 

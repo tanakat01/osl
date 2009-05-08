@@ -11,11 +11,11 @@ namespace osl
     namespace analyzer
     {
       /**
-       * disproof tree ¤ò¸¡¾Ú
+       * disproof tree ã‚’æ¤œè¨¼
        */
       class DisproofTreeTraverser : public TreeTraverser
       {
-	/** root ¤«¤é¸Æ¤ó¤Ç¤¤¤Ê¤¤¾ì¹ç¡¤isVisited¤ÎÈ½Äê¤¬¤Ç¤­¤Ê¤¤¤³¤È¤¬¤¢¤ë*/
+	/** root ã‹ã‚‰å‘¼ã‚“ã§ã„ãªã„å ´åˆï¼ŒisVisitedã®åˆ¤å®šãŒã§ããªã„ã“ã¨ãŒã‚ã‚‹*/
 	bool isPartialStack;
       public:
 	DisproofTreeTraverser(TreeWriter&, const TwinTable&,

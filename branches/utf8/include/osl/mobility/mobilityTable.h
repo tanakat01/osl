@@ -17,11 +17,11 @@ namespace osl
       CArray<unsigned char,4> uc;
     }  __attribute__((aligned(4)));
     /**
-     * ¶ðËè¤Ë»ØÄê¤ÎÊý¸þ¤ÎÍø¤­¤ò»ý¤ÄºÇ¸å¤ÎPosition
-     * ¼«Ê¬¤Î¶ð¤Ø¤ÎÍø¤­¤â´Þ¤à
-     * EDGE¤Þ¤Ç¤¤¤¯
-     * Êý¸þ¤Ï¡Ö¹õ¡×¤«¤é¸«¤¿Êý¸þ¤Ë¸ÇÄê
-     * ¤½¤â¤½¤â¤½¤Á¤é¤ËÍø¤­¤¬¤Ê¤¤¾ì¹ç¤ÏSTAND¤Ë¤¢¤ë¾ì¹ç¤Ï0
+     * é§’æ¯Žã«æŒ‡å®šã®æ–¹å‘ã®åˆ©ãã‚’æŒã¤æœ€å¾Œã®Position
+     * è‡ªåˆ†ã®é§’ã¸ã®åˆ©ãã‚‚å«ã‚€
+     * EDGEã¾ã§ã„ã
+     * æ–¹å‘ã¯ã€Œé»’ã€ã‹ã‚‰è¦‹ãŸæ–¹å‘ã«å›ºå®š
+     * ãã‚‚ãã‚‚ãã¡ã‚‰ã«åˆ©ããŒãªã„å ´åˆã¯STANDã«ã‚ã‚‹å ´åˆã¯0
      */
     class MobilityContent
     {
@@ -43,7 +43,7 @@ namespace osl
     std::ostream& operator<<(std::ostream& os,MobilityContent const& mc);
 
     /**
-     * ¶ðÈÖ¹æ¤«¤éMobilityContent¤òÆÀ¤ë
+     * é§’ç•ªå·ã‹ã‚‰MobilityContentã‚’å¾—ã‚‹
      */
     class MobilityTable
     {

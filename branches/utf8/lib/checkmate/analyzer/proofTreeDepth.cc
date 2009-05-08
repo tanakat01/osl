@@ -8,8 +8,8 @@
 #include "osl/stl/pointerHash.h"
 
 /**
- * ¿¼¤µ¤òµ­²±¤¹¤ë¥Æ¡¼¥Ö¥ë.
- * -1 ¤ÏÃµº÷Ãæ
+ * æ·±ã•ã‚’è¨˜æ†¶ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«.
+ * -1 ã¯æ¢ç´¢ä¸­
  */
 struct osl::checkmate::analyzer::ProofTreeDepth::Table
   : public osl::hash_map<const CheckHashRecord*, int>
@@ -74,10 +74,10 @@ ProofTreeDepth::orNode(const CheckHashRecord *record) const
     }
   }
   if (! l.empty())
-    return -1;			// ¥ë¡¼¥×ÌÂ¤¤¤³¤ß
+    return -1;			// ãƒ«ãƒ¼ãƒ—è¿·ã„ã“ã¿
 
   (*table)[record] = 0;
-  return 0;	// or node ¤Ç»Ø¼ê¤¬¤Ê¤¯¤ÆµÍ => Æ¨¤²¤Æ¤Ê¤¤
+  return 0;	// or node ã§æŒ‡æ‰‹ãŒãªãã¦è©° => é€ƒã’ã¦ãªã„
 }
 
 int osl::checkmate::analyzer::
@@ -90,7 +90,7 @@ ProofTreeDepth::andNode(const CheckHashRecord *record) const
     return p->second;
   (*table)[record] = -1;
 
-  int result = 0;	// and node ¤Ç»Ø¼ê¤¬¤Ê¤¯¤ÆµÍ => Æ¨¤²¤é¤ì¤Ê¤¤
+  int result = 0;	// and node ã§æŒ‡æ‰‹ãŒãªãã¦è©° => é€ƒã’ã‚‰ã‚Œãªã„
 
   const CheckMoveList& l = record->finalByDominance()
     ? record->finalByDominance()->moves
@@ -112,8 +112,8 @@ ProofTreeDepth::andNode(const CheckHashRecord *record) const
 /* ------------------------------------------------------------------------- */
 
 /**
- * ¿¼¤µ¤òµ­²±¤¹¤ë¥Æ¡¼¥Ö¥ë.
- * -1 ¤ÏÃµº÷Ãæ
+ * æ·±ã•ã‚’è¨˜æ†¶ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«.
+ * -1 ã¯æ¢ç´¢ä¸­
  */
 struct osl::checkmate::analyzer::ProofTreeDepthDfpn::Table
   : public osl::hash_map<HashKey, int>
@@ -183,10 +183,10 @@ ProofTreeDepthDfpn::orNode(const HashKey& key) const
     }
   }
   if (! moves.empty())
-    return -1;			// ¥ë¡¼¥×ÌÂ¤¤¤³¤ß
+    return -1;			// ãƒ«ãƒ¼ãƒ—è¿·ã„ã“ã¿
 
   (*table)[key] = 0;
-  return 0;	// or node ¤Ç»Ø¼ê¤¬¤Ê¤¯¤ÆµÍ => Æ¨¤²¤Æ¤Ê¤¤
+  return 0;	// or node ã§æŒ‡æ‰‹ãŒãªãã¦è©° => é€ƒã’ã¦ãªã„
 }
 
 int osl::checkmate::analyzer::
@@ -199,7 +199,7 @@ ProofTreeDepthDfpn::andNode(const HashKey& key) const
     return p->second;
   (*table)[key] = -1;
 
-  int result = 0;	// and node ¤Ç»Ø¼ê¤¬¤Ê¤¯¤ÆµÍ => Æ¨¤²¤é¤ì¤Ê¤¤
+  int result = 0;	// and node ã§æŒ‡æ‰‹ãŒãªãã¦è©° => é€ƒã’ã‚‰ã‚Œãªã„
   MoveVector moves;
   if (table->state.getTurn() == BLACK)
     Dfpn::generateEscape<BLACK>(table->state, true, Position(), moves);

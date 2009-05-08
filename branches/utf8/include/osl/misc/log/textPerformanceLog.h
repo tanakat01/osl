@@ -6,7 +6,7 @@
 #include "osl/misc/log/performanceLog.h"
 
 /**
- * mtdfstat, alphabetastat �Ѥε�Ͽ�� (text)
+ * mtdfstat, alphabetastat 用の記録用 (text)
  * 
  */
 namespace osl

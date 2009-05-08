@@ -23,9 +23,9 @@ namespace osl
     public:
       struct Liberty
       {
-	/** ¶Ì¤Î¼«Í³ÅÙ¤ÎÍ½Â¬ÃÍ. ¶õ²¦¼ê¤Î¾ì¹ç¤Ï 0 ¤Î¤³¤È¤¬¤¢¤ë¡¥*/
+	/** ç‰ã®è‡ªç”±åº¦ã®äºˆæ¸¬å€¤. ç©ºç‹æ‰‹ã®å ´åˆã¯ 0 ã®ã“ã¨ãŒã‚ã‚‹ï¼*/
 	uint8_t liberty;
-	/** false ¤Î¾ì¹ç¤ÏÉ¬¤º¶õ¤­²¦¼ê */
+	/** false ã®å ´åˆã¯å¿…ãšç©ºãç‹æ‰‹ */
 	bool has_effect;
 	explicit Liberty(uint8_t l=0, bool e=false) : liberty(l), has_effect(e)
 	{
@@ -34,20 +34,20 @@ namespace osl
     private:
       struct Table
       {
-	/** °ì¤Ä¤Î²¦¼ê -> Liberty:
-	 * long ¤Êdirection ¤Ï1¥Ş¥¹¤¢¤±¤¿²¦¼ê¤ò°ÕÌ£¤¹¤ë */
+	/** ä¸€ã¤ã®ç‹æ‰‹ -> Liberty:
+	 * long ãªdirection ã¯1ãƒã‚¹ã‚ã‘ãŸç‹æ‰‹ã‚’æ„å‘³ã™ã‚‹ */
 	CArray2d<CArray<Liberty,DIRECTION_SIZE>,0x100u,PTYPE_SIZE> liberties;
-	/** Á´¤Æ¤ÎÍ­¸údrop -> ºÇ¾®liberty.
-	 * liberty 8bit + Í­¸údrop 8bit + ºÇ¾®ÃÍ -> piece mask
+	/** å…¨ã¦ã®æœ‰åŠ¹drop -> æœ€å°liberty.
+	 * liberty 8bit + æœ‰åŠ¹drop 8bit + æœ€å°å€¤ -> piece mask
 	 */
 	CArray2d<PieceMask,0x10000u,8> drop_liberty;
-	/** Î¶¤äÇÏ¤Ç²¦¼ê¤ò¤«¤±¤é¤ì¤ë»ş¤Îliberty: [liberty][move_mask] */
+	/** é¾ã‚„é¦¬ã§ç‹æ‰‹ã‚’ã‹ã‘ã‚‰ã‚Œã‚‹æ™‚ã®liberty: [liberty][move_mask] */
 	CArray2d<uint8_t,0x100u,0x100u> pmajor_liberty;
-	/** ²¦¤¬1,2ÃÊÌÜ¤Ë¤¤¤ë»ş¤Î°ÜÆ°²¦¼ê¤Ë¤è¤ëliberty: [liberty][move_mask].
-	 * ¤½¤ì°Ê³°¤ÇU¤Ë¶âÎà¤¬°ÜÆ°¤Ç¤­¤ë¾ì¹ç¤â¤³¤ì¤ÇÎÉ¤¤¤«¡¥
+	/** ç‹ãŒ1,2æ®µç›®ã«ã„ã‚‹æ™‚ã®ç§»å‹•ç‹æ‰‹ã«ã‚ˆã‚‹liberty: [liberty][move_mask].
+	 * ãã‚Œä»¥å¤–ã§Uã«é‡‘é¡ãŒç§»å‹•ã§ãã‚‹å ´åˆã‚‚ã“ã‚Œã§è‰¯ã„ã‹ï¼
 	 */
 	CArray2d<uint8_t,0x100u,0x100u> promote_liberty;
-	/** ¤½¤ì°Ê³°¤Î°ÜÆ°liberty: [liberty][move_mask] */
+	/** ãã‚Œä»¥å¤–ã®ç§»å‹•liberty: [liberty][move_mask] */
 	CArray2d<uint8_t,0x100u,0x100u> other_move_liberty;
 
 	Table();
@@ -57,7 +57,7 @@ namespace osl
       ProofNumberTable();
 
       /**
-       * dir Êı¸ş¤«¤é¤Î²¦¼ê¤ò¤«¤±¤¿»ş¤Îliberty¤ÎÍ½ÁÛ
+       * dir æ–¹å‘ã‹ã‚‰ã®ç‹æ‰‹ã‚’ã‹ã‘ãŸæ™‚ã®libertyã®äºˆæƒ³
        */
       const Liberty countLiberty(Ptype ptype, Direction d, unsigned int liberty_mask) const
       {
@@ -66,10 +66,10 @@ namespace osl
 	return (table->liberties)[liberty_mask][ptype][d];
       }
       /**
-       * 8¶áËµ¤Ø¤Îdrop¤Ş¤¿¤Ï¼è¤ì¤Ê¤¤°ÜÆ°¸å¤Îliberty¤ÎÍ½Â¬ÃÍ¤òÊÖ¤¹.
-       * ¶Ì¤Ï¼è¤êÊÖ¤»¤ë»ş¤Ç¤â¼è¤êÊÖ¤µ¤Ê¤¤ÃÍ¡¥
-       * ·ËÇÏ¤ÏÉ½¤ò¤Ò¤¯É¬Í×¤¬¤Ê¤¤¤Î¤Ç¸Æ¤Ó½Ğ¤·Â¦¤Ç½èÍı¤¹¤ë¡¥
-       * @return ¶õ²¦¼ê¤Î¾ì¹ç¤Ï 0 ¤Î¤³¤È¤¬¤¢¤ë¡¥
+       * 8è¿‘å‚ã¸ã®dropã¾ãŸã¯å–ã‚Œãªã„ç§»å‹•å¾Œã®libertyã®äºˆæ¸¬å€¤ã‚’è¿”ã™.
+       * ç‰ã¯å–ã‚Šè¿”ã›ã‚‹æ™‚ã§ã‚‚å–ã‚Šè¿”ã•ãªã„å€¤ï¼
+       * æ¡‚é¦¬ã¯è¡¨ã‚’ã²ãå¿…è¦ãŒãªã„ã®ã§å‘¼ã³å‡ºã—å´ã§å‡¦ç†ã™ã‚‹ï¼
+       * @return ç©ºç‹æ‰‹ã®å ´åˆã¯ 0 ã®ã“ã¨ãŒã‚ã‚‹ï¼
        */
       const Liberty countLibertyShortNotKnight(Player player, Position to, Ptype ptype, 
 					       Position king, King8Info info) const
@@ -92,7 +92,7 @@ namespace osl
 	const Offset offset = Board_Table.getShortOffsetNotKnight(offset32);
 	if (offset.zero())
 	  return Liberty(0, false);
-	if (to + offset + offset != king) // 2¥Ş¥¹°Ê¾å±ó¤¯
+	if (to + offset + offset != king) // 2ãƒã‚¹ä»¥ä¸Šé ã
 	{
 	  if (isMajor(ptype))
 	    ptype = unpromote(ptype);
@@ -107,7 +107,7 @@ namespace osl
 	return countLiberty(ptype, d, liberty_mask);
       }
       /**
-       * move ¤Ï²¦¼ê¤Ç¤¢¤ëÉ¬Í×¤¬¤¢¤ë
+       * move ã¯ç‹æ‰‹ã§ã‚ã‚‹å¿…è¦ãŒã‚ã‚‹
        */
       int countLiberty(const NumEffectState& state, int liberty_count,
 		       Move move, Position king, King8Info info) const
@@ -128,9 +128,9 @@ namespace osl
 	  return std::max(liberty_count-1,1);
 	if (! neighboring && liberty.has_effect)
 	{
-	  // TODO: µÍ¾­´ı¤È¶¨Ä´¤Ç¤­¤ë¤Ê¤é liberty.liberty <=
-	  // liberty_count ¤òÊİ¤Ä¤è¤¦¤ËÄ´À°¤·¤¿¤¤¡¤¤¬¡¥
-	  ++liberty.liberty;	// ¹ç¶ğ¤ÎÊ¬¡¤¤â¤·Î¾²¦¼ê¤Î¾ì¹ç¤ÏËÜÍè¤ÏÉÔÍ×
+	  // TODO: è©°å°†æ£‹ã¨å”èª¿ã§ãã‚‹ãªã‚‰ liberty.liberty <=
+	  // liberty_count ã‚’ä¿ã¤ã‚ˆã†ã«èª¿æ•´ã—ãŸã„ï¼ŒãŒï¼
+	  ++liberty.liberty;	// åˆé§’ã®åˆ†ï¼Œã‚‚ã—ä¸¡ç‹æ‰‹ã®å ´åˆã¯æœ¬æ¥ã¯ä¸è¦
 	}
 	  
 	liberty.liberty += state.countEffect(defense, to);
@@ -144,7 +144,7 @@ namespace osl
 	  assert(liberty.liberty);
 	  return liberty.liberty;
 	}
-	// °ÜÆ°: ¶ä¤Î¤¿¤À¤¹¤Æ¤Ê¤É¤ÏËÜÅö¤ÏÍø¤­¤ò¤Ï¤º¤·¤¿¤¤
+	// ç§»å‹•: éŠ€ã®ãŸã ã™ã¦ãªã©ã¯æœ¬å½“ã¯åˆ©ãã‚’ã¯ãšã—ãŸã„
 	if (neighboring)
 	{
 	  if (state.countEffect(attack, to) >= 2
@@ -154,10 +154,10 @@ namespace osl
 	assert(liberty.liberty);
 	return liberty.liberty;
       }
-      /** ¥Æ¥¹¥ÈÍÑ */
+      /** ãƒ†ã‚¹ãƒˆç”¨ */
       int countLiberty(const NumEffectState& state, Move move) const;
 
-      /** drop ¤Î¤ß */
+      /** drop ã®ã¿ */
       int libertyAfterAllDrop(const NumEffectState& state) const;
       int libertyAfterAllDrop(const NumEffectState& state, Player attack,
 			      King8Info info) const
@@ -176,15 +176,15 @@ namespace osl
 	}
 	return result;	
       }
-      /** °ÜÆ° ¤Î¤ß */
+      /** ç§»å‹• ã®ã¿ */
       int libertyAfterAllMove(const NumEffectState& state) const;
       int libertyAfterAllMove(const NumEffectState& state, Player attack,
 			      King8Info info, Position king) const;
-      /** Á´¤Æ */
+      /** å…¨ã¦ */
       int libertyAfterAllCheck(const NumEffectState& state) const;
 
       int disproofAfterAllCheck(const NumEffectState&, Player, King8Info) const;
-      /** Á´¤Æ */
+      /** å…¨ã¦ */
       const ProofDisproof attackEstimation(const NumEffectState& state) const;
       const ProofDisproof attackEstimation(const NumEffectState& state,
 					   Player attack,

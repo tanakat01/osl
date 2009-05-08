@@ -13,8 +13,8 @@ namespace osl
   namespace checkmate
   {
     /**
-     * Simulation¤Ë¤è¤ëÉÔµÍ¤Î³ÎÇ§.
-     * ¼õÊı¤ÏÎà»÷¶ÉÌÌ¤ÇÉÔµÍ¤È¤Ê¤ë¼ê¤Î¤ß¤ò»î¤¹¡¥
+     * Simulationã«ã‚ˆã‚‹ä¸è©°ã®ç¢ºèª.
+     * å—æ–¹ã¯é¡ä¼¼å±€é¢ã§ä¸è©°ã¨ãªã‚‹æ‰‹ã®ã¿ã‚’è©¦ã™ï¼
      */
     template <class Table>
     class OracleDisprover
@@ -34,18 +34,18 @@ namespace osl
       {
       }
       /** 
-       * oracle ¤Ë´ğ¤Å¤­Æ¨¤²¤é¤ì¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë.
-       * ¼êÈÖ¤Ï¹¶Êı
+       * oracle ã«åŸºã¥ãé€ƒã’ã‚‰ã‚Œã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹.
+       * æ‰‹ç•ªã¯æ”»æ–¹
        */
       template <Player Attacker>
       bool proofNoCheckmate(state_t& state, 
 			    const HashKey& key, const PathEncoding& path,
 			    const DisproofOracleAttack<Attacker>& oracle);
       /** 
-       * oracle ¤Ë´ğ¤Å¤­µÍ¤ó¤Ç¤¤¤Ê¤¤¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë.
-       * ¼êÈÖ¤Ï¼õÊı
-       * @param bestMove ÉÔµÍ¤Î¾ì¹ç¤ËÆ¨¤ì¤ë¼ê¤Ç¾å½ñ¤­¤¹¤ë
-       * @param state ¤Ë alt(Attacker) ¤ËÂĞ¤·¤Æ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤³¤È
+       * oracle ã«åŸºã¥ãè©°ã‚“ã§ã„ãªã„ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹.
+       * æ‰‹ç•ªã¯å—æ–¹
+       * @param bestMove ä¸è©°ã®å ´åˆã«é€ƒã‚Œã‚‹æ‰‹ã§ä¸Šæ›¸ãã™ã‚‹
+       * @param state ã« alt(Attacker) ã«å¯¾ã—ã¦ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã“ã¨
        */
       template <Player Attacker>
       bool proofEscape(state_t& state, 
@@ -61,7 +61,7 @@ namespace osl
       template <Player P>
       void defense(CheckHashRecord *record, const DisproofOracleDefense<P>& oracle);
 
-      // ¥Æ¥¹¥È·óÍÑtemplate instantiation ÍÑ
+      // ãƒ†ã‚¹ãƒˆå…¼ç”¨template instantiation ç”¨
       bool proofNoCheckmate(state_t& state,  const PathEncoding& path,
 			    const CheckHashRecord *oracle, const PathEncoding&);
       bool proofEscape(state_t& state, const PathEncoding& path,

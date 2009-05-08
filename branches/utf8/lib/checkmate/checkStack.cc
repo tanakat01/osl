@@ -76,7 +76,7 @@ operator<<(std::ostream& os, const CheckStackEntry& e)
       // << " " << e.record->proofDisproof()
        << " m " << e.record->moves.size();
 #if 0
-    // TODO: ÆâÌõ
+    // TODO: å†…è¨³
     << " s " << e.record->solvedMoves.size()
     << " u " << e.record->upwardMoves.size();
     if (e.record->interposeMoves.size())

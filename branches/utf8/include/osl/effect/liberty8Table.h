@@ -13,15 +13,15 @@ namespace osl
   namespace effect
   {
   /**
-   * 8��˵�Τɤ���Ĺ����������Ĥ�.
-   * ����3��˵����������Ĳ�ǽ�������뤬���������˺Ǥ�ᤤ��˵�ؤ�
-   * ���ե��åȤ��֤�
+   * 8近傍のどこに長い利きを持つか.
+   * 最大3近傍に利きを持つ可能性があるが，攻め方に最も近い近傍への
+   * オフセットも返す
    */
   struct LongEffect8
   {
     friend std::ostream& operator<<(std::ostream& os,LongEffect8 const& longEffect); 
     /**
-     * ���������ľ�ʼ���������®���褦����
+     * こちらの素直な実装の方が速いようだ。
      */
     char smallOffset;
     CArray<unsigned char,3> mask;
@@ -43,10 +43,10 @@ namespace osl
     }
   };
     /**
-     * Liberty8�����뤿��˻Ȥ��ơ��֥�.
-     * û�������˴ؤ��Ƥϡ�ptype�Ⱥ�ɸ�κ��ǥơ��֥������������롥
-     * Ĺ��������getLongEffect�����뤬��
-     * ���֤˴ؤ��ƤϤ���˲ä���getLongEffect2��Ȥ�.
+     * Liberty8を得るために使うテーブル.
+     * 短い利きに関しては，ptypeと座標の差でテーブルを引けば得られる．
+     * 長い利きはgetLongEffectで得るが，
+     * 飛車に関してはそれに加えてgetLongEffect2も使う.
      */
   class Liberty8Table{
     CArray<CArray<unsigned char,Offset32::SIZE>,PTYPE_SIZE> shortMask;
@@ -56,11 +56,11 @@ namespace osl
   public:
     Liberty8Table();
     /**
-     * P¦��ptype��from�ˤ����to�ˤ��� P��ȿ��¦�ζ�μ���
-     * �ˤɤ�����û������(Ĺ���������٤������򿭤Ф���8��˵���
-     * ���Ф���������)����Ĥ����֤�
-     * direct�Ǥʤ��Ƥ�,target�ζ�򶴤��ȿ��¦�ʤ�OK�Ȥ���
-     * ����������Ȥ�����0�Ǥ����Ǥʤ��Ȥ�����1�Ȥ���
+     * P側のptypeのfromにある駒がtoにある Pの反対側の駒の周囲
+     * にどういう短い利き(長い利きの隣で利きを伸ばすと8近傍内に
+     * 伸ばせる場合を除く)を持つかを返す
+     * directでなくても,targetの駒を挟んだ反対側ならOKとする
+     * 利きがあるところは0でそうでないところは1とする
      */
      template<Player P>
     NearMask getShortMask(Ptype ptype,Position from, Position to) const{
@@ -69,9 +69,9 @@ namespace osl
       return NearMask::makeDirect(shortMask[ptype][offset32.index()]);
     }
     /**
-     * P¦��ptype��from�ˤ����to�ˤ��� P��ȿ��¦�ζ�μ���
-     * �ˤɤ�����Ĺ������(Ĺ���������٤������򿭤Ф���8��˵���
-     * ���Ф������ޤ�)����Ĥ����֤�
+     * P側のptypeのfromにある駒がtoにある Pの反対側の駒の周囲
+     * にどういう長い利き(長い利きの隣で利きを伸ばすと8近傍内に
+     * 伸ばせる場合を含む)を持つかを返す
      */
     template<Player P>
     LongEffect8 getLongEffect(Ptype ptype,Position from, Position to) const{
@@ -81,8 +81,8 @@ namespace osl
       return longEffect[ptype][offset32.index()];
     }
     /**
-     * ����, ζ�����μФ�ΰ��֤ˤ���, ξ������Ĺ����������ľ���
-     * �ơ��֥�
+     * 飛車, 龍が王の斜めの位置にいて, 両方向に長い利きを持つ場合の
+     * テーブル
      */
     template<Player P>
     LongEffect8 getLongEffect2(Position from, Position to) const{

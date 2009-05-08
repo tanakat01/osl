@@ -6,8 +6,8 @@
 #define OFFSET_INDEX(dx,dy) ((dx*BOARD_HEIGHT + dy) - OFFSET_MIN)
 
 /** 
- * Offset������̤� dx�ϵ�ޤ�ʤ��Τ�,
- * �����Ǥ����Ϥ�12��˵�ΤߤȤ���
+ * Offsetから一般に dxは求まらないので,
+ * ここでの入力は12近傍のみとする
  */
 int osl::Offset::dx() const
 {
@@ -33,8 +33,8 @@ int osl::Offset::dx() const
 }
 
 /** 
- * Offset������̤� dy�ϵ�ޤ�ʤ��Τ�,
- * �����Ǥ����Ϥ�12��˵�ΤߤȤ���
+ * Offsetから一般に dyは求まらないので,
+ * ここでの入力は12近傍のみとする
  */
 int osl::Offset::dy() const
 {

@@ -4,17 +4,17 @@
 #include "osl/move_action/concept.h"
 #include "osl/state/numEffectState.h"
 #include <boost/static_assert.hpp>
-// Open<StoreMoveAction> °Ê³°¤ÎÁÈ¤ß¹ç¤ï¤»¤Ç»È¤¦¤È¤­¤Ï
-// open.tcc ¤âinclude ¤¹¤ë¤³¤È (Ã¢¤·¥³¥ó¥Ñ¥¤¥ë»ş´Ö¤¬¤«¤«¤ë¤Î¤Ç¿ä¾©¤·¤Ê¤¤)
+// Open<StoreMoveAction> ä»¥å¤–ã®çµ„ã¿åˆã‚ã›ã§ä½¿ã†ã¨ãã¯
+// open.tcc ã‚‚include ã™ã‚‹ã“ã¨ (ä½†ã—ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ™‚é–“ãŒã‹ã‹ã‚‹ã®ã§æ¨å¥¨ã—ãªã„)
 
 namespace osl
 {
   namespace move_generator
   {
     /**
-     * Ä¹¤¤Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¶ğ¤òÆ°¤«¤·¤Æ, Íø¤­¤ò¿­¤Ğ¤¹.
+     * é•·ã„åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹é§’ã‚’å‹•ã‹ã—ã¦, åˆ©ãã‚’ä¼¸ã°ã™.
      * 
-     * ¤¿¤À¤·¡¤¶ğ¤òÆ°¤«¤·¤¿·ë²Ì, Position to¤ËÍø¤¯¤è¤¦¤Ê¤â¤Î¤Ï¼è¤ê½ü¤¯
+     * ãŸã ã—ï¼Œé§’ã‚’å‹•ã‹ã—ãŸçµæœ, Position toã«åˆ©ãã‚ˆã†ãªã‚‚ã®ã¯å–ã‚Šé™¤ã
      */
     template<Player P>
     class Open
@@ -65,7 +65,7 @@ namespace osl
 	if (p.position().template canPromote<P>())
 	  generateMoveNotDir1<Action,Type,Dir,CanPromoteType>(state,p,action,to);
 	else{
-	  // Direction¤Ë¤è¤Ã¤Æ¤ÏcheckÉÔÍ×
+	  // Directionã«ã‚ˆã£ã¦ã¯checkä¸è¦
 	  generateMoveNotDir1<Action,Type,Dir,CheckPromoteType>(state,p,action,to);
 	}
       }
@@ -81,8 +81,8 @@ namespace osl
 
 
       /**
-       * from¤Ë¤¢¤ëp¤¬DirÊı¸ş°Ê³°¤ËÆ°¤¯¤ÈÍø¤­¤¬±ä¤Ó¤ë
-       * ¤¿¤À¤·¡¤to¤ËÂĞ¤¹¤ëÍø¤­¤¬À¸¤º¤ë¤â¤Î¤Ï½ü¤¯
+       * fromã«ã‚ã‚‹pãŒDiræ–¹å‘ä»¥å¤–ã«å‹•ãã¨åˆ©ããŒå»¶ã³ã‚‹
+       * ãŸã ã—ï¼Œtoã«å¯¾ã™ã‚‹åˆ©ããŒç”Ÿãšã‚‹ã‚‚ã®ã¯é™¤ã
        */
       template<class Action,Direction Dir>
       static void generateOpenAttack(const NumEffectState& state,Piece p,Action& action,Position to);

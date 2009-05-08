@@ -40,7 +40,7 @@ void LanceMobilityTest::testCount()
 		"-\n").getInitialState();
     NumEffectState state(sState);
     {
-      // 11 ¹á¼Ö
+      // 11 é¦™è»Š
       Piece p=state.getPieceAt(Position(1,1));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(WHITE,state,p));
@@ -50,7 +50,7 @@ void LanceMobilityTest::testCount()
       CPPUNIT_ASSERT_EQUAL(1,countSafe);
     }
     {
-      // 91 ¹á¼Ö
+      // 91 é¦™è»Š
       Piece p=state.getPieceAt(Position(9,1));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(WHITE,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(WHITE,state,p));
@@ -60,7 +60,7 @@ void LanceMobilityTest::testCount()
       CPPUNIT_ASSERT_EQUAL(1,countSafe);
     }
     {
-      // 19 ¹á¼Ö
+      // 19 é¦™è»Š
       Piece p=state.getPieceAt(Position(1,9));
       CPPUNIT_ASSERT_EQUAL(2,LanceMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(1,LanceMobility::countSafe(BLACK,state,p));
@@ -70,7 +70,7 @@ void LanceMobilityTest::testCount()
       CPPUNIT_ASSERT_EQUAL(1,countSafe);
     }
     {
-      // 99 ¹á¼Ö
+      // 99 é¦™è»Š
       Piece p=state.getPieceAt(Position(9,9));
       CPPUNIT_ASSERT_EQUAL(0,LanceMobility::countAll(BLACK,state,p));
       CPPUNIT_ASSERT_EQUAL(0,LanceMobility::countSafe(BLACK,state,p));

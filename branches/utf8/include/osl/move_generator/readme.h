@@ -6,42 +6,42 @@
 namespace osl
 {
   /**
-   * Äã¥ì¥Ù¥ë¤Î»Ø¼êÀ¸À®
+   * ä½ãƒ¬ãƒ™ãƒ«ã®æŒ‡æ‰‹ç”Ÿæˆ
    * 
-   * ¤³¤Î¥Ç¥£¥ì¥¯¥È¥ê¤Ë¤ÏÄã¥ì¥Ù¥ë¤Î»Ø¼êÀ¸À®¥³¡¼¥É¤¬´Ş¤Ş¤ì¤Æ¤¤¤ë¡¥
+   * ã“ã®ãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã«ã¯ä½ãƒ¬ãƒ™ãƒ«ã®æŒ‡æ‰‹ç”Ÿæˆã‚³ãƒ¼ãƒ‰ãŒå«ã¾ã‚Œã¦ã„ã‚‹ï¼
    *
-   * Ãí°Õ: »Ø¼ê¤Î¹çË¡À­¤Ë¤Ä¤¤¤Æ
-   * - isValid(Move), state.isValidMove ¤Ê¼ê¤òºî¤ë
-   * - »Ø¤·¤¿¸å¤Ç¶Ì¤ÎÁÇÈ´¤­¤¬¤¢¤ë¶ÉÌÌ¤òÀ¸¤¸¤ë»Ø¼ê¤âÀ¸À®¤µ¤ì¤ë
-   *  (¾åµ­¤Î´Ø¿ô¤Ç¤ÏÁÇÈ´¤­¤ÏÈ½ÄêÉÔÇ½)
+   * æ³¨æ„: æŒ‡æ‰‹ã®åˆæ³•æ€§ã«ã¤ã„ã¦
+   * - isValid(Move), state.isValidMove ãªæ‰‹ã‚’ä½œã‚‹
+   * - æŒ‡ã—ãŸå¾Œã§ç‰ã®ç´ æŠœããŒã‚ã‚‹å±€é¢ã‚’ç”Ÿã˜ã‚‹æŒ‡æ‰‹ã‚‚ç”Ÿæˆã•ã‚Œã‚‹
+   *  (ä¸Šè¨˜ã®é–¢æ•°ã§ã¯ç´ æŠœãã¯åˆ¤å®šä¸èƒ½)
    *
-   * ÁÇÈ´¤­ÂĞºö
-   * - ¶ÉÌÌ¤òÆ°¤«¤·¤¿¸å¤Ç hasEffectBy ¤Ê¤É¤Ç³ÎÇ§¤¹¤ë
-   * - SafeFilter¤ò¤«¤±¤Æ¼ê¤òÀ¸À®¤¹¤ë (CheckMoveGenerator ¤Ç¤Ï¤½¤¦¤·¤Æ¤¤¤ë)
+   * ç´ æŠœãå¯¾ç­–
+   * - å±€é¢ã‚’å‹•ã‹ã—ãŸå¾Œã§ hasEffectBy ãªã©ã§ç¢ºèªã™ã‚‹
+   * - SafeFilterã‚’ã‹ã‘ã¦æ‰‹ã‚’ç”Ÿæˆã™ã‚‹ (CheckMoveGenerator ã§ã¯ãã†ã—ã¦ã„ã‚‹)
    *
-   * ¸½ºßÄó¶¡¤µ¤ì¤Æ¤¤¤ë¥¯¥é¥¹
+   * ç¾åœ¨æä¾›ã•ã‚Œã¦ã„ã‚‹ã‚¯ãƒ©ã‚¹
    *
-   * ¥«¥Æ¥´¥ê¤ËÂ°¤¹¤ë¼ê¤ò¤¹¤Ù¤ÆÀ¸À®
+   * ã‚«ãƒ†ã‚´ãƒªã«å±ã™ã‚‹æ‰‹ã‚’ã™ã¹ã¦ç”Ÿæˆ
    *  - AllMoves<class Action>
    *  - Drop<class Action>
    *  - Promote<Player P,class Action,bool noCapture=true>
-   *  primary method¤ò
+   *  primary methodã‚’
    *   template<Player P> 
    *   static void generateMoves(const NumEffectState& state, Action& action);
-   *  ¤Ë·è¤á¤¦¤Á¤·¤¿Êı¤¬ÎÉ¤¤?
+   *  ã«æ±ºã‚ã†ã¡ã—ãŸæ–¹ãŒè‰¯ã„?
    *
-   * ¥«¥Æ¥´¥ê+°ÌÃÖ¤Î»ØÄê
+   * ã‚«ãƒ†ã‚´ãƒª+ä½ç½®ã®æŒ‡å®š
    *  - Capture<Player P>
    *  - GenerateCapture
    *  - AddEffectShort<Player P,Ptype T,bool isAttackToKing=false>
    *  - AddEffectLong<Player P,Ptype T,bool isAttackToKing=false>
    *  - AddEffect<Player P,bool isAttackToKing=false>
-   *  primary method¤ò
+   *  primary methodã‚’
    *   template<Player P> 
    *   static void generateMovesTarget(const NumEffectState& state, Position const& target, Action& action);
-   *  ¤Ë·è¤á¤¦¤Á¤·¤¿Êı¤¬ÎÉ¤¤?
+   *  ã«æ±ºã‚ã†ã¡ã—ãŸæ–¹ãŒè‰¯ã„?
    *
-   * ¥«¥Æ¥´¥ê+¶ğ¤Î»ØÄê
+   * ã‚«ãƒ†ã‚´ãƒª+é§’ã®æŒ‡å®š
    *  - Escape<Player P,class Action>
    *  - GenerateEscape<Player P>
    *  - GenerateEscapeOfTurn
@@ -51,18 +51,18 @@ namespace osl
    *  - PieceOnBoardType<Player P, Ptype T>
    *  - PieceOnBoard<Player P>
    *  - KingWalk<Player P>
-   *  primary method¤ò
+   *  primary methodã‚’
    *   template<Player P> 
    *   static void generateMovesPiece(const NumEffectState& state, Piece const& piece, Action& action);
-   *  ¤Ë·è¤á¤¦¤Á¤·¤¿Êı¤¬ÎÉ¤¤?
+   *  ã«æ±ºã‚ã†ã¡ã—ãŸæ–¹ãŒè‰¯ã„?
    *
-   * ¥«¥Æ¥´¥ê+¶ğ+°ÌÃÖ¤Î»ØÄê
+   * ã‚«ãƒ†ã‚´ãƒª+é§’+ä½ç½®ã®æŒ‡å®š
    *  - Open<Player P>
    *  - GenerateOpen
-   *  primary method¤ò
+   *  primary methodã‚’
    *   template<Player P> 
    *   static void generateMovesPieceTarget(const NumEffectState& state, Piece const& piece, Position const& target,Action& action);
-   *  ¤Ë·è¤á¤¦¤Á¤·¤¿Êı¤¬ÎÉ¤¤?
+   *  ã«æ±ºã‚ã†ã¡ã—ãŸæ–¹ãŒè‰¯ã„?
    */
   namespace move_generator
   {

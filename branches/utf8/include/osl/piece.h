@@ -13,10 +13,10 @@ namespace osl
   const int EMPTY_NUM=0xff;
   const int EDGE_NUM=0x40;
   /**
-   * ¶ğ.
-   * ¶ğ¤Ïptypeo(-15 - 15), ÈÖ¹æ(0-39), ¥İ¥¸¥·¥ç¥ó(0-0xff)¤«¤é¤Ê¤ë 
-   * ¾å°Ì16 bit¤Çptypeo, 8bit¤ÇÈÖ¹æ, 8bit¤Ç¥İ¥¸¥·¥ç¥ó¤È¤·¤Æ¤ß¤ë?
-   * ¤É¤Á¤é¤Ë¤·¤í 16 bit¤Ç¤Ï¼ı¤Ş¤é¤Ê¤¤
+   * é§’.
+   * é§’ã¯ptypeo(-15 - 15), ç•ªå·(0-39), ãƒã‚¸ã‚·ãƒ§ãƒ³(0-0xff)ã‹ã‚‰ãªã‚‹ 
+   * ä¸Šä½16 bitã§ptypeo, 8bitã§ç•ªå·, 8bitã§ãƒã‚¸ã‚·ãƒ§ãƒ³ã¨ã—ã¦ã¿ã‚‹?
+   * ã©ã¡ã‚‰ã«ã—ã‚ 16 bitã§ã¯åã¾ã‚‰ãªã„
    */
   class Piece
   {
@@ -41,7 +41,7 @@ namespace osl
     {
     }
     /**
-     * ¶Ì¤òºî¤ë
+     * ç‰ã‚’ä½œã‚‹
      */
     static const Piece makeKing(Player owner, Position position);
 
@@ -77,15 +77,15 @@ namespace osl
     }
   public:
     /**
-     * piece ¤¬¥×¥ì¥¤¥ä¡¼P¤Î»ı¤ÁÊª¤Ç¤«¤Ä¥Ü¡¼¥É¾å¤Ë¤¢¤ë¶ğ¤Î¾ì¹ç¤Ï true.
-     * Å¨¤Î¶ğ¤À¤Ã¤¿¤ê¡¤¶ğÂæ¤Î¶ğ¤À¤Ã¤¿¤ê¡¤Piece::EMPTY(), PIECE_EDGE¤Î¾ì¹ç¤Ï false
-     * @param P(template) - ¥×¥ì¥¤¥ä¡¼
+     * piece ãŒãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼Pã®æŒã¡ç‰©ã§ã‹ã¤ãƒœãƒ¼ãƒ‰ä¸Šã«ã‚ã‚‹é§’ã®å ´åˆã¯ true.
+     * æ•µã®é§’ã ã£ãŸã‚Šï¼Œé§’å°ã®é§’ã ã£ãŸã‚Šï¼ŒPiece::EMPTY(), PIECE_EDGEã®å ´åˆã¯ false
+     * @param P(template) - ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
      * @param piece - 
      */
     template<Player P>
     bool isOnBoardByOwner() const { return isOnBoardByOwner(Int2Type<P>()); }
     /**
-     * isOnBoardByOwner ¤ÎÄÌ¾ï´Ø¿ô¤Î¥Ğ¡¼¥¸¥ç¥ó.
+     * isOnBoardByOwner ã®é€šå¸¸é–¢æ•°ã®ãƒãƒ¼ã‚¸ãƒ§ãƒ³.
      */
     bool isOnBoardByOwner(Player owner) const
     {
@@ -95,24 +95,24 @@ namespace osl
 	return isOnBoardByOwner<WHITE>();
     }
 
-    /* À®¤ë.  PROMOTEÉÔ²Ä¤Êpiece¤ËÅ¬ÍÑÉÔ²Ä */
+    /* æˆã‚‹.  PROMOTEä¸å¯ãªpieceã«é©ç”¨ä¸å¯ */
     const Piece promote() const {
       assert(canPromote(ptype()));
       return Piece(piece-0x80000);
     }
 
-    /* À®¤ê¤òÌá¤¹.  PROMOTEÉÔ²Ä¤Êpiece¤ËÅ¬ÍÑ²Ä  */
+    /* æˆã‚Šã‚’æˆ»ã™.  PROMOTEä¸å¯ãªpieceã«é©ç”¨å¯  */
     const Piece unpromote() const {
       return Piece((int)piece|0x80000);
     }
 
     /**
-     * ¼è¤é¤ì¤¿piece¤òºîÀ®. unpromote¤·¤Æ¡¤Position¤Ï0¤Ë
-     * Áê¼ê¤Î»ı¤Á¤â¤Î¤Ë¤¹¤ë
+     * å–ã‚‰ã‚ŒãŸpieceã‚’ä½œæˆ. unpromoteã—ã¦ï¼ŒPositionã¯0ã«
+     * ç›¸æ‰‹ã®æŒã¡ã‚‚ã®ã«ã™ã‚‹
      */
     const Piece captured() const {
       // return (Piece)((((int)piece|0x80000)&0xffffff00)^0xfff00000);
-      // ¤òoptimize¤¹¤ë
+      // ã‚’optimizeã™ã‚‹
       return Piece((piece&0xfff7ff00)^0xfff80000);
     }
 
@@ -133,17 +133,17 @@ namespace osl
     }
 
     /**
-     * promote¤·¤¿¶ğ¤«¤É¤¦¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ë
+     * promoteã—ãŸé§’ã‹ã©ã†ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
      */
     bool isPromoted() const { return (piece&(1<<19))==0; }
 
     /**
-     * promote²ÄÇ½¤Ê¼ïÎà¤Î¶ğ¤¬promote¤·¤Æ¤¤¤ë¤«¤É¤¦¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ë
-     * @param piece - ¥Á¥§¥Ã¥¯¤¹¤ë¶ğ(¶â, ²¦°Ê³°)
+     * promoteå¯èƒ½ãªç¨®é¡ã®é§’ãŒpromoteã—ã¦ã„ã‚‹ã‹ã©ã†ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
+     * @param piece - ãƒã‚§ãƒƒã‚¯ã™ã‚‹é§’(é‡‘, ç‹ä»¥å¤–)
      */
     /**
-     * promote¤·¤Æ¤¤¤Ê¤¤OnBoard¤Î¶ğ¤Ç¤¢¤ë¤³¤È¤Î¥Á¥§¥Ã¥¯
-     * Lance°Ì¤·¤«»È¤¤Æ»¤¬¤Ê¤¤?
+     * promoteã—ã¦ã„ãªã„OnBoardã®é§’ã§ã‚ã‚‹ã“ã¨ã®ãƒã‚§ãƒƒã‚¯
+     * Lanceä½ã—ã‹ä½¿ã„é“ãŒãªã„?
      */
     bool isOnBoardNotPromoted() const{
       int mask=piece&((1<<19)|0xff);
@@ -175,7 +175,7 @@ namespace osl
       return isPieceNum(number());
     }
     /**
-     * piece¤Ç¤¢¤ë¤³¤È¤¬Ê¬¤«¤Ã¤Æ¤¤¤ë»ş¤Ë¡¤¹¹¤ËBlack¤«¤É¤¦¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ë¡¥
+     * pieceã§ã‚ã‚‹ã“ã¨ãŒåˆ†ã‹ã£ã¦ã„ã‚‹æ™‚ã«ï¼Œæ›´ã«Blackã‹ã©ã†ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹ï¼
      */
     bool pieceIsBlack() const{
       assert(isPiece());
@@ -193,28 +193,28 @@ namespace osl
      * BLACK_PIECE 0x000Xxxxx X>=2
      * PIECE_EDGE  0xfff14000
      * WHITE_PIECE 0xfffXxxxx X>=2
-     * Player¤¬BLACK¤Î»ş¤Ï¡¤
+     * PlayerãŒBLACKã®æ™‚ã¯ï¼Œ
      * PIECE_EMPTY 0x0000ff00
      * WHITE_PIECE 0xfffXxxxx X>=2
-     * ¤À¤±TRUE¤Ë¤Ê¤ë¤è¤¦¤Ë¤¹¤ë
+     * ã ã‘TRUEã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹
      */
     bool canMoveOn(Int2Type<BLACK>) const {
       return ((static_cast<unsigned int>(EDGE().piece)-static_cast<unsigned int>(EMPTY().piece))
 	      < (static_cast<unsigned int>(piece)-(1+static_cast<unsigned int>(EMPTY().piece))));
     }
     /**
-     * Player¤¬WHITE¤Î»ş¤Ï¡¤
+     * PlayerãŒWHITEã®æ™‚ã¯ï¼Œ
      * PIECE_EMPTY 0x0000ff00
      * BLACK_PIECE 0x000Xxxxx X>=2
-     * ¤À¤±TRUE¤Ë¤Ê¤ë¤è¤¦¤Ë¤¹¤ë
+     * ã ã‘TRUEã«ãªã‚‹ã‚ˆã†ã«ã™ã‚‹
      */
     bool canMoveOn(Int2Type<WHITE>) const {
       return EMPTY().piece <= piece;
     }
   public:
-    /** Player P¤Î¶ğ¤¬¡¤this¤Î¾å¤Ë°ÜÆ°¤Ç¤­¤ë¤«?
-     * @return this¤¬Áê¼ê¤Î¶ğ¤«EMPTY¤Ê¤étrue
-     * @param P ¼êÈÖ
+    /** Player Pã®é§’ãŒï¼Œthisã®ä¸Šã«ç§»å‹•ã§ãã‚‹ã‹?
+     * @return thisãŒç›¸æ‰‹ã®é§’ã‹EMPTYãªã‚‰true
+     * @param P æ‰‹ç•ª
      */
     template<Player P>
     bool canMoveOn() const { return canMoveOn(Int2Type<P>()); }
@@ -231,8 +231,8 @@ namespace osl
       return ! position().isPieceStand();
     }
     /**
-     * p¤ÎgetPtypeO¤¬ptypeO¤È°ìÃ×¤·¤Æ¤¤¤¿¤é0¤ò,
-     * °ìÃ×¤·¤Æ¤¤¤Ê¤«¤Ã¤¿¤éÉé¤ÎÃÍ¤òÊÖ¤¹
+     * pã®getPtypeOãŒptypeOã¨ä¸€è‡´ã—ã¦ã„ãŸã‚‰0ã‚’,
+     * ä¸€è‡´ã—ã¦ã„ãªã‹ã£ãŸã‚‰è² ã®å€¤ã‚’è¿”ã™
      */
     unsigned int ptypeOMask(PtypeO ptypeO) const {
       const int ret= -((piece&0x00ff0000)^

@@ -85,10 +85,10 @@ namespace osl
       const Piece p0=state.getPieceAt(from);
       const Piece newPiece=p0.promoteWithMask(promote_mask);
       const Player p=state.getTurn();
-      // ¼è¤Ã¤¿¶ğ
+      // å–ã£ãŸé§’
       Hash_Gen_Table.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
       Hash_Gen_Table.addHashKey(*this,Position::STAND(),newPtypeO(p,unpromote(capturePtype)));
-      // °ÜÆ°¤·¤¿¶ğ
+      // ç§»å‹•ã—ãŸé§’
       Hash_Gen_Table.subHashKey(*this,from,p0.ptypeO());
       Hash_Gen_Table.addHashKey(*this,to,newPiece.ptypeO());
     }

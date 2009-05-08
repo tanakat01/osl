@@ -32,18 +32,18 @@
 #define CHECKMATE_D2
 // #define CHECKMATE_A3
 
-/** ¾ÚÌÀ¤Î¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤òÍ­¸ú¤Ë */
+/** è¨¼æ˜ã®ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æœ‰åŠ¹ã« */
 #define PROOF_SIMULATION
-/** È¿¾Ú¤Î¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤òÍ­¸ú¤Ë */
+/** åè¨¼ã®ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æœ‰åŠ¹ã« */
 #define DISPROOF_SIMULATION
-/** twin ¥Î¡¼¥É¤òÍøÍÑ¤·¤¿È¿¾Ú¤Î¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤òÍ­¸ú¤Ë */
+/** twin ãƒãƒ¼ãƒ‰ã‚’åˆ©ç”¨ã—ãŸåè¨¼ã®ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’æœ‰åŠ¹ã« */
 #define DISPROOF_TWIN_SIMULATION
 
-/** root ¤ÇÌ¤Å¸³«¤Î¤Ş¤Ş¤À¤Ã¤¿¤éÂÇÀÚ¤ëïçÃÍ */
+/** root ã§æœªå±•é–‹ã®ã¾ã¾ã ã£ãŸã‚‰æ‰“åˆ‡ã‚‹é–¾å€¤ */
 #define ROOT_NOEXPAND_TOL 100u
-/** root ¤ÇÂÇÀÚ¤ë¾ÚÌÀ¿ô¤ÎïçÃÍ */
+/** root ã§æ‰“åˆ‡ã‚‹è¨¼æ˜æ•°ã®é–¾å€¤ */
 #define ROOT_PROOF_TOL 65536ul*1024
-/** root ¤ÇÂÇÀÚ¤ëÈ¿¾Ú¿ô¤ÎïçÃÍ */
+/** root ã§æ‰“åˆ‡ã‚‹åè¨¼æ•°ã®é–¾å€¤ */
 #define ROOT_DISPROOF_TOL 65536ul*1024
 
 namespace osl
@@ -150,16 +150,16 @@ template<osl::Player P>
 bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpAttackNode(CheckHashRecord *record)
 {
-  check_assert(record->needMoveGeneration()); // ½é¤á¤ÆË¬¤ì¤ë¶ÉÌÌ    
+  check_assert(record->needMoveGeneration()); // åˆã‚ã¦è¨ªã‚Œã‚‹å±€é¢    
   const Position op_king_position
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
 #ifndef NDEBUG
-  check_assert(! state->hasEffectBy(P,op_king_position)); // Æ¨¤²¤ë¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿
+  check_assert(! state->hasEffectBy(P,op_king_position)); // é€ƒã’ã‚‹æ‰‹ã«ãªã£ã¦ã„ãªã‹ã£ãŸ
 #endif  
   const bool in_check = state->inCheck();
   King8Info info = state->king8Info(alt(P));
 #if ((! defined CHECKMATE_A3) || (! defined CHECKMATE_D2))
-  // fixed_searcher ¤ò»È¤¦¾ì¹ç¤ÏÉÔÍ×
+  // fixed_searcher ã‚’ä½¿ã†å ´åˆã¯ä¸è¦
   Move check_move;
   if (in_check)
     record->updateBestResultInSolvedAttack(ProofDisproof::PawnCheckmate());
@@ -171,7 +171,7 @@ setUpAttackNode(CheckHashRecord *record)
     best_move.flags.set(MoveFlags::ImmediateCheckmate);
     record->moves.setOne(best_move, table.listProvider());
     record->bestMove = &*(record->moves.begin());
-    PieceStand proof_pieces;	// Note: ImmediateCheckmate ¤¬¹ç¶ğ¤¬É¬Í×¤Ê²¦¼ê¤ò»È¤ï¤Ê¤¤¤³¤È¤Ë°ÍÂ¸
+    PieceStand proof_pieces;	// Note: ImmediateCheckmate ãŒåˆé§’ãŒå¿…è¦ãªç‹æ‰‹ã‚’ä½¿ã‚ãªã„ã“ã¨ã«ä¾å­˜
     if (check_move.isDrop())
       proof_pieces.add(check_move.ptype());
     record->setProofPieces(proof_pieces);
@@ -193,14 +193,14 @@ setUpAttackNode(CheckHashRecord *record)
       check_assert(p->h_proof && p->h_disproof);
     }
   }
-  if (record->moves.empty())		// ²¦¼ê¤ò¤«¤±¤ë¼ê¤¬¤Ê¤¤
+  if (record->moves.empty())		// ç‹æ‰‹ã‚’ã‹ã‘ã‚‹æ‰‹ãŒãªã„
   {
     record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						   record->stand(alt(P))));
     record->propagateNoCheckmate<P>(in_check 
 				    ? ProofDisproof::PawnCheckmate()
 				    : ProofDisproof::NoCheckmate());
-    return true; // ÉÔµÍ¤ß
+    return true; // ä¸è©°ã¿
   }
   return false;
 }
@@ -240,7 +240,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
       return;
     }
   }
-  if (record->needMoveGeneration()) // ½é¤á¤ÆË¬¤ì¤ë¶ÉÌÌ
+  if (record->needMoveGeneration()) // åˆã‚ã¦è¨ªã‚Œã‚‹å±€é¢
   {
     {
       Move check_move;
@@ -262,7 +262,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	}
 	else if (pdp.isCheckmateFail())
 	{
-	  // ËÜÅö¤Ï¤³¤³¤Ç return ¤·¤¿¤¤¤¬È¿¾Ú¶ğ¤¬¤Ê¤¤
+	  // æœ¬å½“ã¯ã“ã“ã§ return ã—ãŸã„ãŒåè¨¼é§’ãŒãªã„
 	}
 	else
 	{
@@ -384,7 +384,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
       record->propagateCheckmate<P>(ProofDisproof::Checkmate());
       CheckmateRecorder::setLeaveReason("checkmate found");
       check_assert(record->isConsistent());
-      return; // µÍ¤ß
+      return; // è©°ã¿
     }
 
     if (child_best_proof_number>=proof_limit 
@@ -444,13 +444,13 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	record->setProofPiecesAttack(P);
 	record->propagateCheckmate<P>(ProofDisproof::Checkmate()); // Checkmate instead of NoEscape
 	CheckmateRecorder::setLeaveReason("checkmate found after move");
-	return; // µÍ¤ß
+	return; // è©°ã¿
       }
-      // ÂÇÊâµÍ¤á
+      // æ‰“æ­©è©°ã‚
       record->addToSolvedInAttack(*best_move, ProofDisproof::PawnCheckmate());
       record->filter.addTarget(MoveFlags::NoPromote);
     }
-    else if (pdp.disproof() == 0) // ÉÔµÍ
+    else if (pdp.disproof() == 0) // ä¸è©°
     {
       check_assert(! pdp.isLoopDetection());
       record->addToSolvedInAttack(*best_move, pdp);
@@ -483,7 +483,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 	{
 	  if (! p->record)
 	  {
-	    p->flags.unset(MoveFlags::NoPromote); // °ì¤Ä¤À¤±¸õÊä¤Ë²Ã¤¨¤ë
+	    p->flags.unset(MoveFlags::NoPromote); // ä¸€ã¤ã ã‘å€™è£œã«åŠ ãˆã‚‹
 	    const HashKey new_key = key.newHashWithMove(try_nopromote);
 	    const PathEncoding new_path(path, try_nopromote);
 	    CheckTableUtil::allocate
@@ -506,22 +506,22 @@ template<osl::Player P>
 bool osl::checkmate::CheckmateSearcher<Table,HEstimator,CostEstimator>::
 setUpDefenseNode(CheckHashRecord *record)
 {
-  check_assert(record->needMoveGeneration()); // ½é¤á¤ÆË¬¤ì¤ë¶ÉÌÌ
+  check_assert(record->needMoveGeneration()); // åˆã‚ã¦è¨ªã‚Œã‚‹å±€é¢
 #ifdef CHECKMATE_DEBUG
   const Position op_king_position=(*state).template getKingPosition<P>();
-  // ²¦¼ê¤ò¤«¤±¤¿¤é¼«¶Ì¤¬¼è¤é¤ì¤ë¾õÂÖ
+  // ç‹æ‰‹ã‚’ã‹ã‘ãŸã‚‰è‡ªç‰ãŒå–ã‚‰ã‚Œã‚‹çŠ¶æ…‹
   check_assert(op_king_position.isPieceStand()
 	       || ! state->hasEffectBy(alt(P),op_king_position));
 #endif
   const unsigned int simple_king_moves =
     CheckMoveGenerator<P>::generateEscape(*state, table.listProvider(),
 					  record->moves);
-  if (record->moves.empty()) { // Æ¨¤²¤ë¼ê¤¬¤Ê¤¤
+  if (record->moves.empty()) { // é€ƒã’ã‚‹æ‰‹ãŒãªã„
     assert(! record->proofDisproof().isFinal());
     record->setProofPieces(ProofPieces::leaf(*state, P, record->stand(P)));
     record->propagateCheckmate<P>(ProofDisproof::NoEscape());
     check_assert(record->isConsistent());
-    return true; // °ì¼ê¤Ğ¤Ã¤¿¤ê
+    return true; // ä¸€æ‰‹ã°ã£ãŸã‚Š
   }
   if (simple_king_moves == 2)
     record->false_branch_candidate = true;
@@ -804,7 +804,7 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
       record->twins.clear();
       record->propagateNoCheckmate<P>(best_move->record->proofDisproof());
       CheckmateRecorder::setLeaveReason("no checkmate after move");
-      return; // ÉÔµÍ
+      return; // ä¸è©°
     }
 #ifdef PROOF_SIMULATION
     if ((best_move->record->proof()==0)
@@ -876,7 +876,7 @@ hasCheckmateMove(state_t& s, const HashKey& root_key,
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasCheckmateMove start", table.size(),
 			     continuousNoExpandLoop);
-  // bug 96 ¤Çpathencoding¤ò»È¤Ã¤¿ÂĞºö¤Ë¤¹¤ì¤Ğ¡¤assert¤ËÌá¤»¤ë
+  // bug 96 ã§pathencodingã‚’ä½¿ã£ãŸå¯¾ç­–ã«ã™ã‚Œã°ï¼Œassertã«æˆ»ã›ã‚‹
   if (record->isVisited)
     return ProofDisproof::LoopDetection();
   for (;;)
@@ -962,7 +962,7 @@ hasEscapeMove(state_t& s, const HashKey& root_key, const PathEncoding& root_path
   size_t continuousNoExpandLoop = 0;
   CheckmateRecorder::rootLog("hasEscapeMove start", table.size(),
 			     continuousNoExpandLoop);
-  // bug 96 ¤Çpathencoding¤ò»È¤Ã¤¿ÂĞºö¤Ë¤¹¤ì¤Ğ¡¤assert¤ËÌá¤»¤ë
+  // bug 96 ã§pathencodingã‚’ä½¿ã£ãŸå¯¾ç­–ã«ã™ã‚Œã°ï¼Œassertã«æˆ»ã›ã‚‹
   if (record->isVisited)
     return ProofDisproof::LoopDetection();
   for (;;)

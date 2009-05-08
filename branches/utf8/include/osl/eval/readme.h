@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * É¾²Á´Ø¿ô
+   * è©•ä¾¡é–¢æ•°
    */
   namespace eval
   {

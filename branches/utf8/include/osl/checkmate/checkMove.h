@@ -19,18 +19,18 @@ namespace osl
       unsigned char flags;
     public:
       enum Constant {
-	/** ���֤�*����Ū*�ʷ�̤�Ƚ�������ؼ� */
+	/** 手番に*否定的*な結果が判明した指手 */
 	Solved=1,
-	/** ��ʳ�����礤�ꥹ��. ����¦�ǵͤ����ä��������Ȥ��� */
+	/** 歩以外の中合いリスト. 守備側で詰があった時だけ使う， */
 	BlockingBySacrifice=2,
-	/** �����Ѥ������λؼ�. ����¦������ͤ����ä��Ȥ������Ȥ�. */
+	/** 歩飛角の不成の指手. 攻撃側で打歩詰があったときだけ使う. */
 	NoPromote=4,
-	/** �ζ�ι��� �ǽ���ɤޤʤ� */
+	/** 捨駒の攻撃 最初は読まない */
 	SacrificeAttack=8,
-	/** �����������Ҷ��ؤΥ��.
-	 * �롼�פʤɤΤ�ȡ�¾�λؼ꤬���Ƶ�/�Եͤλ��������� */
+	/** 深さの浅い子供へのリンク.
+	 * ループなどのもと．他の指手が全て詰/不詰の時だけ使用 */
 	Upward=16,
-	/** ���μ�ǰ���. �������record������Ȥϸ¤�ʤ� */
+	/** この手で一手詰. この先にrecordがあるとは限らない */
 	ImmediateCheckmate=32,
       };
       MoveFlags() : flags(0) {}
@@ -80,11 +80,11 @@ namespace osl
     std::ostream& operator<<(std::ostream& os, MoveFlags);
     std::ostream& operator<<(std::ostream& os, MoveFilter);
     /** 
-     * �;����ǻȤ��ؼ�
+     * 詰将棋で使う指手
      */
     struct CheckMoveCore
     {
-      /** move ��ؤ������record */
+      /** move を指した後のrecord */
       CheckHashRecord *record;	// 8 byte
       Move move;		// 4 byte
       explicit CheckMoveCore(Move m=Move::INVALID(), CheckHashRecord *r=0) 
@@ -93,14 +93,14 @@ namespace osl
       }
     };
     /** 
-     * �;����ǻȤ��ؼ�
+     * 詰将棋で使う指手
      */
     struct CheckMove : public CheckMoveCore
     {
       MoveFlags flags;		// 1 byte
       /** cost */
       signed char cost_proof, cost_disproof; // 2 byte
-      /** H. record == 0 �λ������Ȥ� */
+      /** H. record == 0 の時だけ使う */
       unsigned short h_proof, h_disproof;	// 4 byte
       explicit CheckMove(Move m=Move::INVALID(), CheckHashRecord *r=0) 
 	: CheckMoveCore(m, r),
@@ -118,9 +118,9 @@ namespace osl
 	assert(disproof < ProofDisproof::DISPROOF_LIMIT);
       }
       /**
-       * path �θ�� this ��ؤ������ LoopDetection ���ɤ���
-       * CheckHashRecord.h �����
-       * @return ���Ĥ���ʤ����0
+       * path の後に this を指した後に LoopDetection かどうか
+       * CheckHashRecord.h で定義
+       * @return 見つからなければ0
        */
       inline const TwinEntry* findLoop(const PathEncoding& path,
 				       const TwinTable& table) const;

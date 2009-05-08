@@ -1,19 +1,19 @@
 #!/bin/sh
 #
-# .csa files‚©‚ç.kifƒtƒ@ƒCƒ‹‚ğì‚é
-# ‚½‚Æ‚¦‚ÎA2chkif‚ÌŠû•ˆ‚ğ.kif‚É•ÏŠ·‚·‚é
+# .csa filesã‹ã‚‰.kifãƒ•ã‚¡ã‚¤ãƒ«ã‚’ä½œã‚‹
+# ãŸã¨ãˆã°ã€2chkifã®æ£‹è­œã‚’.kifã«å¤‰æ›ã™ã‚‹
 #
 
-# o—Íƒtƒ@ƒCƒ‹–¼
+# å‡ºåŠ›ãƒ•ã‚¡ã‚¤ãƒ«å
 filename=2chkif.kif
 
 #
-# ‚±‚±‚ÉiƒGƒ‰[ƒ`ƒFƒbƒNÏ‚İ‚Ìj.ki2 files‚ª‚ ‚é‚Æ‚·‚é
+# ã“ã“ã«ï¼ˆã‚¨ãƒ©ãƒ¼ãƒã‚§ãƒƒã‚¯æ¸ˆã¿ã®ï¼‰.ki2 filesãŒã‚ã‚‹ã¨ã™ã‚‹
 #
 indir=/dev/shm/2chkifu
 
 #
-# .kif‚ğì¬
+# .kifã‚’ä½œæˆ
 #
 bjam release csa-to-kisen && \
 find "$indir" -maxdepth 1 -name "*.ki2" \

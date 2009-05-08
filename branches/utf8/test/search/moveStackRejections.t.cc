@@ -22,7 +22,7 @@ CPPUNIT_TEST_SUITE_REGISTRATION(MoveStackRejectionsTest);
 void MoveStackRejectionsTest::testProbe()
 {
   {
-    // ¶ğÂ»¥ë¡¼¥×¤Î¸¢Íø¤òÁê¼ê¤ËÍ¿¤¨¤ë¤è¤¦¤Ë¸«¤¨¤ë¤¬¡¤¼Â¤Ï¤½¤Î¼ê¤¬Â¸ºß¤·¤Ê¤¤
+    // é§’æãƒ«ãƒ¼ãƒ—ã®æ¨©åˆ©ã‚’ç›¸æ‰‹ã«ä¸ãˆã‚‹ã‚ˆã†ã«è¦‹ãˆã‚‹ãŒï¼Œå®Ÿã¯ãã®æ‰‹ãŒå­˜åœ¨ã—ãªã„
     NumEffectState state(CsaString(
 				   "P1-GI-KE *  * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -62,7 +62,7 @@ void MoveStackRejectionsTest::testProbe()
       history.push(m);
     }
     {
-      // PROOK¤Ï6,6¤ËÌá¤ì¤Ê¤¤
+      // PROOKã¯6,6ã«æˆ»ã‚Œãªã„
       Move m(Position(7,5),Position(6,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((!MoveStackRejections::probe<WHITE>(state,history,4,m,1,0)));
       ApplyMoveOfTurn::doMove(state, m);    
@@ -70,7 +70,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // ¶ğÂ»¥ë¡¼¥×¤Î¸¢Íø¤òÁê¼ê¤ËÍ¿¤¨¤ë¤è¤¦¤Ë¸«¤¨¡¤¤½¤Î»şÅÀ¤Ç¤Ï¤Ç¤­¤½¤¦¤Ë¤Ê¤¤¤¬¡¤¼Â¤Ï¤½¤Î¼ê¤¬Â¸ºß¤¹¤ë¡¡
+    // é§’æãƒ«ãƒ¼ãƒ—ã®æ¨©åˆ©ã‚’ç›¸æ‰‹ã«ä¸ãˆã‚‹ã‚ˆã†ã«è¦‹ãˆï¼Œãã®æ™‚ç‚¹ã§ã¯ã§ããã†ã«ãªã„ãŒï¼Œå®Ÿã¯ãã®æ‰‹ãŒå­˜åœ¨ã™ã‚‹ã€€
     NumEffectState state(CsaString(
 				   "P1-GI-KE *  * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -110,7 +110,7 @@ void MoveStackRejectionsTest::testProbe()
       history.push(m);
     }
     {
-      // PROOK¤Ï6,6¤ËÌá¤ì¤ë
+      // PROOKã¯6,6ã«æˆ»ã‚Œã‚‹
       Move m(Position(6,5),Position(7,5),GOLD,PTYPE_EMPTY,false,WHITE);
       CPPUNIT_ASSERT((MoveStackRejections::probe<WHITE>(state,history,4,m,1,0)));
       ApplyMoveOfTurn::doMove(state, m);    
@@ -118,7 +118,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // ¶ğÂ»¤ò¤·¤Æ¡¤¥ë¡¼¥×¤¹¤ë¸¢Íø¤òÁê¼ê¤ËÍ¿¤¨¤ë
+    // é§’æã‚’ã—ã¦ï¼Œãƒ«ãƒ¼ãƒ—ã™ã‚‹æ¨©åˆ©ã‚’ç›¸æ‰‹ã«ä¸ãˆã‚‹
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -150,7 +150,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // Áê¼ê¤Î¥Ñ¥¹¸å¤Ë¸µ¤«¤é¤¤¤±¤ë½ê¤Ë¹Ô¤¯
+    // ç›¸æ‰‹ã®ãƒ‘ã‚¹å¾Œã«å…ƒã‹ã‚‰ã„ã‘ã‚‹æ‰€ã«è¡Œã
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -182,7 +182,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // Å¨Ì£Êı±ıÉüÃæ¤Ë¡¤¸µ¤«¤é¤¤¤±¤ë¤È¤³¤í¤Ë°ì¼ê¤Ï¤µ¤à
+    // æ•µå‘³æ–¹å¾€å¾©ä¸­ã«ï¼Œå…ƒã‹ã‚‰ã„ã‘ã‚‹ã¨ã“ã‚ã«ä¸€æ‰‹ã¯ã•ã‚€
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -227,7 +227,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // Êâ¤ò¸ò´¹¤·¤Æ¸µ¤«¤é¤¤¤±¤ë¤È¤³¤í¤Ë¤¤¤¯
+    // æ­©ã‚’äº¤æ›ã—ã¦å…ƒã‹ã‚‰ã„ã‘ã‚‹ã¨ã“ã‚ã«ã„ã
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -273,7 +273,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // ¸µ¡¹°ì¼ê¤Ç¤¤¤±¤Ê¤¤¤È¤³¤í¤Ë¹Ô¤¯¤Î¤Ï²Ä
+    // å…ƒã€…ä¸€æ‰‹ã§ã„ã‘ãªã„ã¨ã“ã‚ã«è¡Œãã®ã¯å¯
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -319,7 +319,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // ³Ñ¸ò´¹¤ÇÇÉ¼ê¤À¤¬¸µ¡¹¤¤¤±¤ë¤È¤³¤í
+    // è§’äº¤æ›ã§æ´¾æ‰‹ã ãŒå…ƒã€…ã„ã‘ã‚‹ã¨ã“ã‚
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"
@@ -433,7 +433,7 @@ void MoveStackRejectionsTest::testProbe()
     }
   }
   {
-    // °ì¼ê¥Ñ¥¹¤âreject¤¹¤ë? -> ¤·¤Ê¤¤
+    // ä¸€æ‰‹ãƒ‘ã‚¹ã‚‚rejectã™ã‚‹? -> ã—ãªã„
     NumEffectState state(CsaString(
 				   "P1-GI-KE-KI * -KE-TO-TO-TO-OU\n"
 				   "P2 *  *  * -GI *  *  * -TO-KI\n"

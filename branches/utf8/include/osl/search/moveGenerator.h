@@ -101,7 +101,7 @@ namespace osl
 	return MoveLogProb();
       }
 
-      /** killer move �ʤ� */
+      /** killer move など */
       void registerMove(const NumEffectState& state, Move m)
       {
 	++tried;
@@ -114,7 +114,7 @@ namespace osl
       const PieceMask& myPins() const { return env.my_pin; }
       void dump() const;
 
-      // constructľ��˸Ƥ֤���
+      // construct直後に呼ぶこと
       void generateAll(Player P, const SearchState2& state, 
 		       analyzer::CategoryMoveVector&);
       template <Player P>

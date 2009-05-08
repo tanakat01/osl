@@ -14,7 +14,7 @@ namespace osl
     namespace endgame
     {
       /**
-       * ¶Ì¤Î°ÌÃÖ*¹¶·â¶ğ¤Î°ÌÃÖ*ptype
+       * ç‰ã®ä½ç½®*æ”»æ’ƒé§’ã®ä½ç½®*ptype
        */
       class AttackKing
       {

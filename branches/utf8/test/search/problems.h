@@ -15,11 +15,11 @@ namespace osl
     bool acceptable(Move) const;
   };
 
-  // 1¼ê¤Ç²ò¤±¤ë¤È»×¤ï¤ì¤ëÌäÂê
+  // 1æ‰‹ã§è§£ã‘ã‚‹ã¨æ€ã‚ã‚Œã‚‹å•é¡Œ
   extern const Problem problems1[];
   extern const int numProblems1;
 
-  // 3¼ê¤Ç²ò¤±¤ë¤È»×¤ï¤ì¤ëÌäÂê ...
+  // 3æ‰‹ã§è§£ã‘ã‚‹ã¨æ€ã‚ã‚Œã‚‹å•é¡Œ ...
   extern const Problem problems3[];
   extern const int numProblems3;
 }

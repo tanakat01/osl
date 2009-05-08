@@ -122,7 +122,7 @@ attackForDisproof(NtesukiRecord* record,
     }
   }
 
-  /* n §¨æØ§ §§§»§≠§Œ∑Î≤Ã§Ú≥ŒƒÍ */
+  /* n „ÅåÂ∞ë„Å™„ÅÑ„Å®„Åç„ÅÆÁµêÊûú„ÇíÁ¢∫ÂÆö */
   if (pass_left > 0)
   {
     result = record->getValueWithPath<attacker>(pass_left - 1, path);
@@ -139,12 +139,12 @@ attackForDisproof(NtesukiRecord* record,
     ntesuki_assert(result.isCheckmateFail());
   }
 
-  /* π∂§·ºÍ§Œ¿∏¿Æ
+  /* Êîª„ÇÅÊâã„ÅÆÁîüÊàê
    */
   NtesukiMoveList moves;
   record->generateMoves<P>(moves, pass_left, false);
 
-  /* π∂§·§ÎºÍ§Œº¬π‘
+  /* Êîª„ÇÅ„ÇãÊâã„ÅÆÂÆüË°å
    */
   bool has_loop = false;
   bool disproof_failed = false;
@@ -279,11 +279,11 @@ defenseForDisproof(NtesukiRecord* record,
   }
 
 #ifndef NDEBUG
-  /* π∂∑‚¬¶§À≤¶ºÍ§¨§´§´§√§∆§§§ §§§´ƒ¥§Ÿ§Î */
+  /* ÊîªÊíÉÂÅ¥„Å´ÁéãÊâã„Åå„Åã„Åã„Å£„Å¶„ÅÑ„Å™„ÅÑ„ÅãË™ø„Åπ„Çã */
   ntesuki_assert(!state.inCheck(attacker));
 #endif
 
-  /* ∞ ¡∞§Œ bestMove §Úº¬π‘
+  /* ‰ª•Ââç„ÅÆ bestMove „ÇíÂÆüË°å
    */
   const NtesukiMove best_move =
     record_orig->getBestMove<attacker>(pass_left);
@@ -297,7 +297,7 @@ defenseForDisproof(NtesukiRecord* record,
   if (!record_child_orig ||
       !record_child_orig->getValue<attacker>(pass_left).isCheckmateFail())
   {
-    /* fixed depth searcher ≈˘§«§Œ disproof */
+    /* fixed depth searcher Á≠â„Åß„ÅÆ disproof */
     result = ProofDisproof::Checkmate();
     RETURN;
   }

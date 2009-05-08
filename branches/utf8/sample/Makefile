@@ -68,9 +68,9 @@ CC = $(CXX)
 
 all: $(BOARD_PROGRAMS) $(SEARCH_PROGRAMS)
 
-# CC, LDFLAGS, LOADLIBES ¤òÄêµÁ¤·¤Æ¤ª¤¯¤È
-# %.o ¤«¤é % ¤ò¾¡¼ê¤Ëºî¤Ã¤Æ¤¯¤ì¤ë¤Î¤Ç
-# ÆÃÊÌ¤Ê¤â¤Î°Ê³°¤Ï½ñ¤¯É¬Í×¤¬¤Ê¤¤
+# CC, LDFLAGS, LOADLIBES ã‚’å®šç¾©ã—ã¦ãŠãã¨
+# %.o ã‹ã‚‰ % ã‚’å‹æ‰‹ã«ä½œã£ã¦ãã‚Œã‚‹ã®ã§
+# ç‰¹åˆ¥ãªã‚‚ã®ä»¥å¤–ã¯æ›¸ãå¿…è¦ãŒãªã„
 opening/convert: opening/convert.o opening/openingBookConverter.o
 opening/openingBookConverter.o: opening/openingBookConverter.cc opening/openingBookConverter.h
 

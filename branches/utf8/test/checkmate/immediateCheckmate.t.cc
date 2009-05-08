@@ -102,7 +102,7 @@ void ImmediateCheckmateTest::testPawnDropFoul()
 }
 
 /**
- * Â­¤ÎÃ»¤¤Íø¤­¤Îmove¤Çcheckmate¤ò¤«¤±¤ë
+ * è¶³ã®çŸ­ã„åˆ©ãã®moveã§checkmateã‚’ã‹ã‘ã‚‹
  */
 void ImmediateCheckmateTest::testMoveShort()
 {
@@ -166,7 +166,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // +0052KI¤ÏÉáÄÌ¤Îpinned
+    // +0052KIã¯æ™®é€šã®pinned
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
     CPPUNIT_ASSERT(bestMove == Move(Position(5,2),GOLD,BLACK));
   }
@@ -187,7 +187,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // +7162RY¤Ïpinned attack¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤¤
+    // +7162RYã¯pinned attackã«ãªã£ã¦ã„ãªã„
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
   {
@@ -207,7 +207,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // +0021KI¤Ïpinned attack¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤¤
+    // +0021KIã¯pinned attackã«ãªã£ã¦ã„ãªã„
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
   {
@@ -269,7 +269,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // +6663RY¤Ï¼«»¦¼ê
+    // +6663RYã¯è‡ªæ®ºæ‰‹
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
   {
@@ -289,7 +289,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // -7968UM¤Ï88¤ÎÍø¤­¤ò¾Ã¤¹
+    // -7968UMã¯88ã®åˆ©ãã‚’æ¶ˆã™
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
   {
@@ -309,7 +309,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // -3728RY¤Ï26¤ÎÍø¤­¤ò¾Ã¤¹
+    // -3728RYã¯26ã®åˆ©ãã‚’æ¶ˆã™
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
   {
@@ -331,7 +331,7 @@ void ImmediateCheckmateTest::testMoveShort()
     Move bestMove;
     // 
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
-    // open move¤Ç¤âµÍ¤ß¤À¤¬¡¤¸«¤Ä¤±¤é¤ì¤ë¤Î¤Ï´ó¤ë¼ê
+    // open moveã§ã‚‚è©°ã¿ã ãŒï¼Œè¦‹ã¤ã‘ã‚‰ã‚Œã‚‹ã®ã¯å¯„ã‚‹æ‰‹
     CPPUNIT_ASSERT(bestMove == Move(Position(3,9),Position(2,9),GOLD,PTYPE_EMPTY,false,WHITE));
   }
   {
@@ -352,7 +352,7 @@ void ImmediateCheckmateTest::testMoveShort()
     NumEffectState state(sstate);
     Move bestMove;
     CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
-    // +7766OU ¤Ê¤É¤È¤¤¤¦²¦¼ê¤ò¤·¤Æ¤Ï¤¤¤±¤Ê¤¤
+    // +7766OU ãªã©ã¨ã„ã†ç‹æ‰‹ã‚’ã—ã¦ã¯ã„ã‘ãªã„
     CPPUNIT_ASSERT(bestMove != Move(Position(7,7),Position(6,6),KING,PAWN,false,BLACK));
   }
   {
@@ -371,7 +371,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 "+\n"
 				 ).getInitialState(); 
     NumEffectState state(sstate);
-    // +2614KE¤Ï²¦¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤¤
+    // +2614KEã¯ç‹æ‰‹ã«ãªã£ã¦ã„ãªã„
     Move bestMove;
     // 
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
@@ -392,7 +392,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 "+\n"
 				 ).getInitialState(); 
     NumEffectState state(sstate);
-    // +4121RY ¤Ï22¤Ë¶ğ¤¬Ìµ¤¯¤Æ23¤ËÍø¤­¤¬ÄÌ¤Ã¤Æ¤¤¤ì¤ĞµÍ¤ß
+    // +4121RY ã¯22ã«é§’ãŒç„¡ãã¦23ã«åˆ©ããŒé€šã£ã¦ã„ã‚Œã°è©°ã¿
     Move bestMove;
     // 
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
@@ -413,7 +413,7 @@ void ImmediateCheckmateTest::testMoveShort()
 				 "+\n"
 				 ).getInitialState(); 
     NumEffectState state(sstate);
-    // +1314NG ¤Ç¸µ¡¹14¤ËÍø¤­¤¬¤Ê¤«¤Ã¤¿¤Î¤Ç¡¤°ÜÆ°¸å¤âÍø¤­¤¬¤Ê¤¤¤â¤Î¤È»×¤Ã¤Æ¤·¤Ş¤Ã¤Æ¤¤¤ë¡¥
+    // +1314NG ã§å…ƒã€…14ã«åˆ©ããŒãªã‹ã£ãŸã®ã§ï¼Œç§»å‹•å¾Œã‚‚åˆ©ããŒãªã„ã‚‚ã®ã¨æ€ã£ã¦ã—ã¾ã£ã¦ã„ã‚‹ï¼
     Move bestMove;
     // 
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
@@ -437,7 +437,7 @@ void ImmediateCheckmateTest::testMoveShort()
     NumEffectState state(sstate);
     // 
     Move bestMove;
-    // +7548KA ¤Ç47¤ÎÍø¤­¤òBLOCK¤¹¤ë¤³¤È¤òËº¤ì¤Æ¤¤¤ë¤ÈµÍ¤ß¤À¤È»×¤Ã¤Æ¤·¤Ş¤¦¡¥
+    // +7548KA ã§47ã®åˆ©ãã‚’BLOCKã™ã‚‹ã“ã¨ã‚’å¿˜ã‚Œã¦ã„ã‚‹ã¨è©°ã¿ã ã¨æ€ã£ã¦ã—ã¾ã†ï¼
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
 
@@ -522,12 +522,12 @@ void ImmediateCheckmateTest::testMoveShort()
     NumEffectState state(sstate);
     // 
     Move bestMove;
-    // -2837UM ¤Ç39¤ÎÍø¤­¤¬¾Ã¤¨¤ë¤³¤È¤òËº¤ì¤Æ¤¤¤ë¤ÈµÍ¤ß¤À¤È»×¤Ã¤Æ¤·¤Ş¤¦¡¥
+    // -2837UM ã§39ã®åˆ©ããŒæ¶ˆãˆã‚‹ã“ã¨ã‚’å¿˜ã‚Œã¦ã„ã‚‹ã¨è©°ã¿ã ã¨æ€ã£ã¦ã—ã¾ã†ï¼
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
 }
 /**
- * ËÜÅö¤Ï°ì¼êµÍ¤ß¤Ê¤Î¤Ë¤Ş¤À°·¤¨¤Ê¤¤¥Ñ¥¿¡¼¥ó
+ * æœ¬å½“ã¯ä¸€æ‰‹è©°ã¿ãªã®ã«ã¾ã æ‰±ãˆãªã„ãƒ‘ã‚¿ãƒ¼ãƒ³
  */
 void ImmediateCheckmateTest::testChallenge()
 {
@@ -568,7 +568,7 @@ void ImmediateCheckmateTest::testChallenge()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // +2939RY¤Ï¹ç¶ğ¤Ê¤·
+    // +2939RYã¯åˆé§’ãªã—
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
   }
   {
@@ -588,7 +588,7 @@ void ImmediateCheckmateTest::testChallenge()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // 05647NG¤Ïopen attack
+    // 05647NGã¯open attack
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
   {
@@ -608,7 +608,7 @@ void ImmediateCheckmateTest::testChallenge()
 				 ).getInitialState(); 
     NumEffectState state(sstate);
     Move bestMove;
-    // -6978GI¤Ïpinned¤À¤¬½é´ü¾õÂÖ¤Ç¤Ïdetect¤Ç¤­¤Ê¤¤
+    // -6978GIã¯pinnedã ãŒåˆæœŸçŠ¶æ…‹ã§ã¯detectã§ããªã„
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state,bestMove));
   }
 }
@@ -623,9 +623,9 @@ int answerMoveCount;
 static bool noEscape(const NumEffectState &state)
 {
   Player pl=state.getTurn();
-  // ¼«»¦¼ê
+  // è‡ªæ®ºæ‰‹
   if(state.hasEffectBy(pl,state.getKingPosition(alt(pl)))) return false;
-  // not ²¦¼ê
+  // not ç‹æ‰‹
   if(!state.hasEffectBy(alt(pl),state.getKingPosition(pl))) return false;
   MoveVector moves;
   Store action(moves);
@@ -634,7 +634,7 @@ static bool noEscape(const NumEffectState &state)
     NumEffectState next_state = state;
     ApplyMoveOfTurn::doMove(next_state, moves[i]);
     Player pl=next_state.getTurn();
-    // ²¦¼ê¤ò¤Î¤¬¤ì¤¿
+    // ç‹æ‰‹ã‚’ã®ãŒã‚ŒãŸ
     if(!next_state.hasEffectBy(pl,next_state.getKingPosition(alt(pl)))) return false;
   }
   return true;
@@ -667,7 +667,7 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
   return false;
 }
 /**
- * ÂÇ¤Ã¤¿¶ğ¤¬Â­¤ÎÃ»¤¤Íø¤­¤Çcheckmate¤ò¤«¤±¤ë
+ * æ‰“ã£ãŸé§’ãŒè¶³ã®çŸ­ã„åˆ©ãã§checkmateã‚’ã‹ã‘ã‚‹
  */
 void ImmediateCheckmateTest::testDropShort()
 {
@@ -770,7 +770,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "+\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 74KE¤Ï³Ñ¤ò¤Õ¤µ¤°
+    // 74KEã¯è§’ã‚’ãµã•ã
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
   }
   {
@@ -852,7 +852,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "-\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 27¶â¤Ï46¤Ø¤ÎÇÏ¤ÎÍø¤­¤ò¤Õ¤µ¤°
+    // 27é‡‘ã¯46ã¸ã®é¦¬ã®åˆ©ãã‚’ãµã•ã
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state));
   }
 
@@ -872,7 +872,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "-\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 67·Ë¤Ï68,69¤Ø¤ÎÎ¶¤ÎÍø¤­¤ò¤Õ¤µ¤°
+    // 67æ¡‚ã¯68,69ã¸ã®é¾ã®åˆ©ãã‚’ãµã•ã
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<WHITE>(state));
   }
   {
@@ -977,7 +977,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "+\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // 65KY¤ÏÎ¥¤ì¤¿¤È¤³¤í¤«¤é¤Îdrop¤Ê¤Î¤Ç¤Ş¤ÀÂÇ¤Æ¤Ê¤¤¡¥
+    // 65KYã¯é›¢ã‚ŒãŸã¨ã“ã‚ã‹ã‚‰ã®dropãªã®ã§ã¾ã æ‰“ã¦ãªã„ï¼
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
   }
   {
@@ -996,7 +996,7 @@ void ImmediateCheckmateTest::testDropShort()
 				 "+\n"
 				 ).getInitialState();
     NumEffectState state(sstate);
-    // +0071HI¤ÏÎ¥¤ì¤¿¤È¤³¤í¤«¤é¤Îdrop¤Ê¤Î¤ÇÂÇ¤Æ¤Ê¤¤¡¥
+    // +0071HIã¯é›¢ã‚ŒãŸã¨ã“ã‚ã‹ã‚‰ã®dropãªã®ã§æ‰“ã¦ãªã„ï¼
     CPPUNIT_ASSERT(!ImmediateCheckmate::hasCheckmateMove<BLACK>(state));
   }
 }
@@ -1142,7 +1142,7 @@ static void testFile(std::string filename)
   SimpleState sstate=rec.getInitialState();
 
   NumEffectState state(sstate);
-  // 2¼ê¿Ê¤á¤¿¤È¤³¤í¤Ç¡¤¥Á¥§¥Ã¥¯¤¹¤ë
+  // 2æ‰‹é€²ã‚ãŸã¨ã“ã‚ã§ï¼Œãƒã‚§ãƒƒã‚¯ã™ã‚‹
   MoveVector moves;
   Store action(moves);
   DoAll::generateMoves(state.getTurn(),state,action);

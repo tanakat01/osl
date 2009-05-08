@@ -13,7 +13,7 @@
 using namespace osl;
 
 /**
- * @file ¥é¥ó¥À¥à¥×¥ì¥¤¥ä
+ * @file ãƒ©ãƒ³ãƒ€ãƒ ãƒ—ãƒ¬ã‚¤ãƒ¤
  */
 
 void showState(const NumEffectState& state)
@@ -26,7 +26,7 @@ void showState(const NumEffectState& state)
 }
 
 /**
- * ¥é¥ó¥À¥à¤ËÁª¤Ö
+ * ãƒ©ãƒ³ãƒ€ãƒ ã«é¸ã¶
  */
 Move selectMove(const NumEffectState& state, const MoveVector& moves)
 {
@@ -39,7 +39,7 @@ Move selectMove(const NumEffectState& state, const MoveVector& moves)
 }
 
 /**
- * »Ø¤·¤¿¸å¡¤²¦¤¬¼è¤é¤ì¤¿¤éÉé¤±
+ * æŒ‡ã—ãŸå¾Œï¼Œç‹ãŒå–ã‚‰ã‚ŒãŸã‚‰è² ã‘
  */
 bool isMated(const NumEffectState& state)
 { 
@@ -54,7 +54,7 @@ int main()
   std::string line;
   while (true)
   {
-    // ¼«Ê¬¤Î¼ê¤ò»Ø¤¹
+    // è‡ªåˆ†ã®æ‰‹ã‚’æŒ‡ã™
     MoveVector moves;
     LegalMoves::generate(state, moves);
     if (moves.empty())
@@ -76,7 +76,7 @@ int main()
       break;
     }
 
-    // Áê¼ê¤Î»Ø¼ê¤òÆÉ¤ß¤³¤à
+    // ç›¸æ‰‹ã®æŒ‡æ‰‹ã‚’èª­ã¿ã“ã‚€
     if (! std::getline(std::cin, line))
       break;
 

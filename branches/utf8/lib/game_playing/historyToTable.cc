@@ -46,8 +46,8 @@ HistoryToTable::adjustDominance(const HashKey& key,
     {
       // black win dominance
       // TODO:
-      // - ²Ã¤¨¤ë»ı¶ğ¤¬¤¢¤ë¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯¤ÏËÜÅö¤ÏÈ×ÌÌ¤ò¸«¤ëÉ¬Í×¤¬¤¢¤ë
-      // - good_move ¤¬valid ¤Ç¤¢¤ë¤³¤È¤Î assert ¤òÆş¤ì¤ë
+      // - åŠ ãˆã‚‹æŒé§’ãŒã‚ã‚‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯ã¯æœ¬å½“ã¯ç›¤é¢ã‚’è¦‹ã‚‹å¿…è¦ãŒã‚ã‚‹
+      // - good_move ãŒvalid ã§ã‚ã‚‹ã“ã¨ã® assert ã‚’å…¥ã‚Œã‚‹
       PieceStand new_stand = black_stand;
       new_stand.add(ptype);
       HashKey new_key = key;
@@ -68,8 +68,8 @@ HistoryToTable::adjustTable(const GameState& state, SimpleHashTable& table,
 			    int black_win, int draw, int white_win)
 {
   const RepetitionCounter& counter = state.counter();
-  // Í¥±Û´Ø·¸¤è¤êÀéÆü¼ê¤¬Í¥Àè
-  // ÀéÆü¼ê¤Ï¿·¤·¤¤¶ÉÌÌÍ¥Àè
+  // å„ªè¶Šé–¢ä¿‚ã‚ˆã‚Šåƒæ—¥æ‰‹ãŒå„ªå…ˆ
+  // åƒæ—¥æ‰‹ã¯æ–°ã—ã„å±€é¢å„ªå…ˆ
   HashKeyStack history = state.hashHistory(); // copy
   MoveStack move_history = state.moveHistory();
   move_history.push(Move::INVALID());

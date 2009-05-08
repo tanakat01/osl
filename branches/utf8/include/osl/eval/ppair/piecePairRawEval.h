@@ -18,21 +18,21 @@ namespace osl
 	PiecePairRawTable();
 	~PiecePairRawTable();
 	/**
-	 * ░ь┼┘д└д▒╞╔д▀╣■др
+	 * ф╕Ах║жуБауБСшкнуБ┐ш╛╝уВА
 	 * @return successful load
 	 */
 	bool setUp(const char *filename) const;
 	/**
-	 * е╨еде╩еъе╒ебедеыдлдщ╞╔д▀╣■др.
-	 * r2246░╩╣▀д╟д╧е╒ебедеыедесб╝е╕д╚есетеъедесб╝е╕д╚д╧бдPiecePairIndex
-	 * дм░уджд╬д╟бд╩╤┤╣дм╔м═╫.
+	 * уГРуВдуГКуГкуГХуВбуВдуГлуБЛуВЙшкнуБ┐ш╛╝уВА.
+	 * r2246ф╗ещЩНуБзуБпуГХуВбуВдуГлуВдуГбуГ╝уВ╕уБиуГбуГвуГкуВдуГбуГ╝уВ╕уБиуБпя╝МPiecePairIndex
+	 * уБМщБХуБЖуБоуБзя╝МхдЙцПЫуБМх┐ЕшжБ.
 	 * @return successful load
 	 */
 	bool loadFromBinaryFile(const char *filename) const;
 	/**
-	 * е╨еде╩еъе╒ебедеыд╦╜ёдн╜╨д╣.
-	 * r2246░╩╣▀д╟д╧е╒ебедеыедесб╝е╕д╚есетеъедесб╝е╕д╚д╧бдPiecePairIndex
-	 * дм░уджд╬д╟бд╩╤┤╣дм╔м═╫.
+	 * уГРуВдуГКуГкуГХуВбуВдуГлуБлцЫ╕уБНхЗ║уБЩ.
+	 * r2246ф╗ещЩНуБзуБпуГХуВбуВдуГлуВдуГбуГ╝уВ╕уБиуГбуГвуГкуВдуГбуГ╝уВ╕уБиуБпя╝МPiecePairIndex
+	 * уБМщБХуБЖуБоуБзя╝МхдЙцПЫуБМх┐ЕшжБ.
 	 * @return successful load
 	 */
 	void writeInBinaryFile(const char *filename) const;
@@ -42,7 +42,7 @@ namespace osl
       };
 
       /**
-       * ┤╪╖╕д╬▓┴├═д╧[-127,127]┼└д╬╔╛▓┴┤╪┐Ї.
+       * щЦвф┐ВуБоф╛бхАдуБп[-127,127]чВ╣уБошйХф╛бщЦвцХ░.
        */
       class PiecePairRawEval : public PiecePairEval<PiecePairRawEval,PiecePairRawTable>
       {

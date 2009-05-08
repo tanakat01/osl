@@ -5,15 +5,15 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/move_action/concept.h"
-// CaptureMoves<NumEffectState, StoreMoveAction> °Ê³°¤ÎÁÈ¤ß¹ç¤ï¤»¤Ç»È¤¦¤È¤­¤Ï
-// generateCaptureMoves.tcc ¤âinclude ¤¹¤ë¤³¤È (Ã¢¤·¥³¥ó¥Ñ¥¤¥ë»ş´Ö¤¬¤«¤«¤ë¤Î¤Ç¿ä¾©¤·¤Ê¤¤)
+// CaptureMoves<NumEffectState, StoreMoveAction> ä»¥å¤–ã®çµ„ã¿åˆã‚ã›ã§ä½¿ã†ã¨ãã¯
+// generateCaptureMoves.tcc ã‚‚include ã™ã‚‹ã“ã¨ (ä½†ã—ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ™‚é–“ãŒã‹ã‹ã‚‹ã®ã§æ¨å¥¨ã—ãªã„)
 
 namespace osl
 {
   namespace move_generator
   {
     /**
-     * ¶ğ¤ò¼è¤ë¼ê¤òÀ¸À®
+     * é§’ã‚’å–ã‚‹æ‰‹ã‚’ç”Ÿæˆ
      */
     template<Player P>
     class Capture
@@ -21,14 +21,14 @@ namespace osl
       // BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
-       * @param target ¼è¤ë¶ğ¤Î°ÌÃÖ (can be empty)
+       * @param target å–ã‚‹é§’ã®ä½ç½® (can be empty)
        */
       template<class Action>
       static void generate(const NumEffectState& state,Position target,
 			   Action& action);
       /**
-       * @param target ¼è¤ë¶ğ¤Î°ÌÃÖ (can be empty)
-       * @param piece  ¤³¤Î¶ğ°Ê³°¤Ç¼è¤ë
+       * @param target å–ã‚‹é§’ã®ä½ç½® (can be empty)
+       * @param piece  ã“ã®é§’ä»¥å¤–ã§å–ã‚‹
        */
       template<class Action>
       static void escapeByCapture(const NumEffectState& state,Position target,
@@ -36,8 +36,8 @@ namespace osl
     };
 
     /**
-     * Capture ¤Î Player ¤ÇÆÃ¼ì²½¤Ç¤­¤Ê¤¤¥Ğ¡¼¥¸¥ç¥ó¡¥
-     * Player ¤ÇÆÃ¼ì²½¤·¤¿ Action ¤Çinstantiate ¤¹¤ë¤ÈÌµÂÌ¤Ê¤Î¤ÇÃí°Õ¡¥
+     * Capture ã® Player ã§ç‰¹æ®ŠåŒ–ã§ããªã„ãƒãƒ¼ã‚¸ãƒ§ãƒ³ï¼
+     * Player ã§ç‰¹æ®ŠåŒ–ã—ãŸ Action ã§instantiate ã™ã‚‹ã¨ç„¡é§„ãªã®ã§æ³¨æ„ï¼
      */
     struct GenerateCapture
     {

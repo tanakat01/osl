@@ -44,7 +44,7 @@ ProofNumberTableTest::testCountLiberty()
     CPPUNIT_ASSERT_EQUAL((uint8_t)3, table.countLiberty(GOLD, U, liberty).liberty);
     CPPUNIT_ASSERT_EQUAL((uint8_t)2, table.countLiberty(PROOK, U, liberty).liberty);
     CPPUNIT_ASSERT_EQUAL((uint8_t)5, table.countLiberty(GOLD, D, liberty).liberty);
-    // ≤¶ºÍ§«§œ§ §§	
+    // ÁéãÊâã„Åß„ÅØ„Å™„ÅÑ	
     CPPUNIT_ASSERT_EQUAL((uint8_t)7, table.countLiberty(PAWN, D, liberty).liberty);
   }
   {
@@ -100,7 +100,7 @@ ProofNumberTableTest::testCountLiberty()
     const Move m42ng(Position(4,3),Position(4,2),PSILVER,PTYPE_EMPTY,true,BLACK);
     const Move m42gi(Position(4,3),Position(4,2),SILVER,PTYPE_EMPTY,false,BLACK);
 
-    CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42gi)); // À‹≈ˆ§œ3
+    CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42gi)); // Êú¨ÂΩì„ÅØ3
     CPPUNIT_ASSERT_EQUAL(2, table.countLiberty(state, m42ng));
 
     const Move m68ng(Position(6,7),Position(6,8),PSILVER,PTYPE_EMPTY,true,WHITE);
@@ -122,7 +122,7 @@ ProofNumberTableTest::testCountLiberty()
     CPPUNIT_ASSERT_EQUAL(3, table.countLiberty(state, m57um));
   }
   {
-    // ∂ı§≠≤¶ºÍ
+    // Á©∫„ÅçÁéãÊâã
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  *  *  *  * \n"
 			   "P2 *  *  *  * -OU *  * +GI+HI\n"
@@ -142,7 +142,7 @@ ProofNumberTableTest::testCountLiberty()
     CPPUNIT_ASSERT_EQUAL(7, table.countLiberty(state, m13gi));
   }
   {
-    // ∂ı§≠≤¶ºÍ 2•ﬁ•πŒ•§Ï
+    // Á©∫„ÅçÁéãÊâã 2„Éû„ÇπÈõ¢„Çå
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  *  *  *  * \n"
 			   "P2 *  *  *  * -OU * +KA * +HI\n"
@@ -159,10 +159,10 @@ ProofNumberTableTest::testCountLiberty()
     const Move m65um(Position(3,2),Position(6,5),PBISHOP,PTYPE_EMPTY,true,BLACK);
 
     CPPUNIT_ASSERT_EQUAL(4, table.countLiberty(state, m54um));
-    CPPUNIT_ASSERT_EQUAL(5, table.countLiberty(state, m65um)); // XXX:∫£§Œliberty-1
+    CPPUNIT_ASSERT_EQUAL(5, table.countLiberty(state, m65um)); // XXX:‰ªä„ÅÆliberty-1
   }
   {
-    // ∂ı§≠≤¶ºÍ 2•ﬁ•πŒ•§Ï Ãµ¥ÿ∑∏
+    // Á©∫„ÅçÁéãÊâã 2„Éû„ÇπÈõ¢„Çå ÁÑ°Èñ¢‰øÇ
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  *  *  *  * \n"
 			   "P2 *  *  *  * -OU *  *  *  * \n"
@@ -182,7 +182,7 @@ ProofNumberTableTest::testCountLiberty()
     CPPUNIT_ASSERT_EQUAL(6, table.countLiberty(state, m32ny));
   }
   {
-    // ƒ…≤√Õ¯§≠
+    // ËøΩÂä†Âà©„Åç
     NumEffectState state(CsaString(
 			   "P1 *  *  *  *  *  *  *  *  * \n"
 			   "P2 *  *  *  * -OU *  *  *  * \n"

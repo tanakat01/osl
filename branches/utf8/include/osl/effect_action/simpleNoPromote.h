@@ -7,7 +7,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * ¶ğ¤ò¼è¤é¤Ê¤¤¤³¤È¤¬Á°Äó
+     * é§’ã‚’å–ã‚‰ãªã„ã“ã¨ãŒå‰æ
      */
     template<class Action>
     class SimpleNoPromote

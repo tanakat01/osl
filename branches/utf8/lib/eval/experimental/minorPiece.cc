@@ -390,8 +390,8 @@ bool osl::eval::experimental::
 KnightAdvance::cantAdvance(const osl::state::NumEffectState &state,
 				  const osl::Piece knight)
 {
-  // knight ¤¬Å¨¿Ø°ìÃÊÌÜ¤Ë¤¤¤Ê¤¤¤È²¾Äê
-  // ¤â¤·¤¤¤ë¾ì¹ç¤ÏPosition(1,1)¤ÎUUR¤¬¶ğÂæ¤Ë¾×ÆÍ
+  // knight ãŒæ•µé™£ä¸€æ®µç›®ã«ã„ãªã„ã¨ä»®å®š
+  // ã‚‚ã—ã„ã‚‹å ´åˆã¯Position(1,1)ã®UURãŒé§’å°ã«è¡çª
   assert(P==knight.owner());
   Position uul = knight.position()+DirectionPlayerTraits<UUL,P>::offset();
   const Piece puul = state.getPieceAt(uul);

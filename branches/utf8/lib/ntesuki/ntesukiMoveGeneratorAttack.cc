@@ -25,7 +25,7 @@
 #include <iostream>
 
 /*
- * n ¼ê¤¹¤­Ãµº÷¤ÇÍÑ¤¤¤ë move generator.
+ * n æ‰‹ã™ãæ¢ç´¢ã§ç”¨ã„ã‚‹ move generator.
  */
 
 namespace osl
@@ -54,8 +54,8 @@ namespace osl
 				   & bigPieceMask);
       return pieceMask.any();
 #elif OSL_WORDSIZE == 32
-      // TODO: Â¿Ê¬¤³¤Î¥³¡¼¥É¤Ç64bit ´Ä¶­¤È¶¦ÄÌ¤Ë¤Ç¤­¤ë¤È»×¤¦¤ó¤À¤±¤É
-      // ÄùÀÚ¤Ş¤Ç¤Ï¤½¤Î¤Ş¤Ş¤Ë
+      // TODO: å¤šåˆ†ã“ã®ã‚³ãƒ¼ãƒ‰ã§64bit ç’°å¢ƒã¨å…±é€šã«ã§ãã‚‹ã¨æ€ã†ã‚“ã ã‘ã©
+      // ç· åˆ‡ã¾ã§ã¯ãã®ã¾ã¾ã«
       PieceMask bigPieceMask;
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin);
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
@@ -221,10 +221,10 @@ namespace osl
 	const Move m = all_moves[i];
 	
 	/*
-	 * ¼¡¤Î¼ê¤òÀ¸À®¤¹¤ë
-	 *  - ²¦¤ËÇ÷¤ë²ÄÇ½À­¤Î¤¢¤ë¼ê(25¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê)
-	 *  - ³ÑÆ»¡¦Èô¼ÖÆ»¤ò¶õ¤±¤ë¼ê (CHECK)
-	 *  - ¼è¤ë¼ê
+	 * æ¬¡ã®æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+	 *  - ç‹ã«è¿«ã‚‹å¯èƒ½æ€§ã®ã‚ã‚‹æ‰‹(25è¿‘å‚ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹)
+	 *  - è§’é“ãƒ»é£›è»Šé“ã‚’ç©ºã‘ã‚‹æ‰‹ (CHECK)
+	 *  - å–ã‚‹æ‰‹
 	 */
 	const Position from = m.from();
 

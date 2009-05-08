@@ -15,7 +15,7 @@ namespace osl
     {
     private:
       /**
-       * ¶ğ¤«¤é8¶áËµ¤ò¥µ¡¼¥Á¤·¤Æ¤¤¤Ã¤Æ¡¤¤½¤ÎÊı¸ş¤ÎÍø¤­¤¬¤¢¤ë¤«?
+       * é§’ã‹ã‚‰8è¿‘å‚ã‚’ã‚µãƒ¼ãƒã—ã¦ã„ã£ã¦ï¼Œãã®æ–¹å‘ã®åˆ©ããŒã‚ã‚‹ã‹?
        */
       template <Player Defense,Direction DIR>
       static void findDirectionStep(const NumEffectState& state, Position target,
@@ -63,8 +63,8 @@ namespace osl
       }
     };
     /**
-     * ÁÇÈ´¤­¤¬¤¢¤ë¤¿¤áÆ°¤±¤Ê¤¤¶ğ¤òµá¤á¤ë.
-     * TODO: º¹Ê¬·×»»¤Ç¹âÂ®¤Ë¹¹¿·¤¹¤ë
+     * ç´ æŠœããŒã‚ã‚‹ãŸã‚å‹•ã‘ãªã„é§’ã‚’æ±‚ã‚ã‚‹.
+     * TODO: å·®åˆ†è¨ˆç®—ã§é«˜é€Ÿã«æ›´æ–°ã™ã‚‹
      */
     class Pin
     {
@@ -83,9 +83,9 @@ namespace osl
 	  pins.set(pin.number());
       }
       /**
-       * target¤Ë¤Ïdefense¤ÎKING¤¬¤¢¤ë¤È¤¤¤¦Á°Äó
-       * P¤Ïdefense
-       * target¤Ëdefense¤Îlance¤¬¤¢¤ë¤ÈÆ¯¤«¤Ê¤¤¡¥
+       * targetã«ã¯defenseã®KINGãŒã‚ã‚‹ã¨ã„ã†å‰æ
+       * Pã¯defense
+       * targetã«defenseã®lanceãŒã‚ã‚‹ã¨åƒã‹ãªã„ï¼
        */
       template<Player P>
       static void findLance(const NumEffectState& state, Position target,
@@ -107,7 +107,7 @@ namespace osl
       }
     public:
       /**
-       * 8Êı¸ş·×»»¤¹¤ëÊıË¡
+       * 8æ–¹å‘è¨ˆç®—ã™ã‚‹æ–¹æ³•
        * @see make, makeByPiece
        */
       static PieceMask makeNaive(const SimpleState& state, Position target, 
@@ -152,11 +152,11 @@ namespace osl
 	    const Offset32 diff(attack_position, target);
 	    const EffectContent effect 
 	      = Ptype_Table.getEffect(attack_ptypeo, diff);
-	    if (!effect.hasBlockableEffect()) // Íø¤­¤Ï¤¢¤ë¤«
+	    if (!effect.hasBlockableEffect()) // åˆ©ãã¯ã‚ã‚‹ã‹
 	      continue;
 	    const Offset offset = effect.offset();
 #if 0
-	    if (offset.zero())	// ÎÙ¤Ë¤¤¤ë¾ì¹ç: pin ¤Ï¤Ê¤¤
+	    if (offset.zero())	// éš£ã«ã„ã‚‹å ´åˆ: pin ã¯ãªã„
 	      continue;
 #endif
 	    findOffset(state, attack_piece, target, defense, 
@@ -166,21 +166,21 @@ namespace osl
       }
     public:
       /**
-       * Èô¼Ö³Ñ¤Ï¶ğ¤Î°ÌÃÖ¤«¤éÈ½ÃÇ¤¹¤ë·×»»ÊıË¡.
+       * é£›è»Šè§’ã¯é§’ã®ä½ç½®ã‹ã‚‰åˆ¤æ–­ã™ã‚‹è¨ˆç®—æ–¹æ³•.
        * @see make, makeNaive
        */
       static PieceMask makeByPiece(const NumEffectState& state, Position target, 
 				   Player defense);
 
       /**
-       * Èô¼Ö³Ñ¤Ï¶ğ¤Î°ÌÃÖ¤«¤éÈ½ÃÇ, KING¤ËÆÃ²½
+       * é£›è»Šè§’ã¯é§’ã®ä½ç½®ã‹ã‚‰åˆ¤æ–­, KINGã«ç‰¹åŒ–
        * @see make, makeNaive
        */
       static PieceMask makeByPieceKing(const NumEffectState& state, Position target, 
 				       Player defense);
 
       /**
-       * ¶ğ¤«¤é8¶áËµ¤ò¥µ¡¼¥Á¤·¤Æ¤¤¤Ã¤Æ¡¤¤½¤ÎÊı¸ş¤ÎÍø¤­¤¬¤¢¤ë¤«?
+       * é§’ã‹ã‚‰8è¿‘å‚ã‚’ã‚µãƒ¼ãƒã—ã¦ã„ã£ã¦ï¼Œãã®æ–¹å‘ã®åˆ©ããŒã‚ã‚‹ã‹?
        */
       template <Player Defense,Direction DIR>
       static void findDirectionStep(const NumEffectState& state, Position target,
@@ -249,9 +249,9 @@ namespace osl
 	  return makeStep1<WHITE>(state,target);
       }
       /**
-       * pin ¤µ¤ì¤Æ¤¤¤ë¶ğ¤ò·×»»¤¹¤ë
-       * @param target ¼é¤ë¥Ş¥¹
-       * @param defense pin ¤µ¤ì¤Æ¤¤¤ë¶ğ¤Î½êÍ­¼Ô
+       * pin ã•ã‚Œã¦ã„ã‚‹é§’ã‚’è¨ˆç®—ã™ã‚‹
+       * @param target å®ˆã‚‹ãƒã‚¹
+       * @param defense pin ã•ã‚Œã¦ã„ã‚‹é§’ã®æ‰€æœ‰è€…
        * @see makeByPiece, makeNaive
        */
       static PieceMask make(const NumEffectState& state, Position target, 
@@ -260,7 +260,7 @@ namespace osl
 	return makeByPiece(state, target, defense);
       }
       /**
-       * defense ¤Î²¦¤ò¼é¤ë¤¿¤á¤Ë pin ¤µ¤ì¤Æ¤¤¤ë¶ğ¤ò·×»»¤¹¤ë
+       * defense ã®ç‹ã‚’å®ˆã‚‹ãŸã‚ã« pin ã•ã‚Œã¦ã„ã‚‹é§’ã‚’è¨ˆç®—ã™ã‚‹
        */
       static PieceMask make(const NumEffectState& state, Player defense)
       {
@@ -275,7 +275,7 @@ namespace osl
 	return makeByPieceKing(state, state.getKingPosition(defense), defense);
       }
       /**
-       * defense ¤Î²¦¤Ë¤Ä¤¤¤Æ pin ¤µ¤ì¤Æ¤¤¤ë¶ğ¤ò·×»»¤¹¤ë
+       * defense ã®ç‹ã«ã¤ã„ã¦ pin ã•ã‚Œã¦ã„ã‚‹é§’ã‚’è¨ˆç®—ã™ã‚‹
        */
       static int count(const NumEffectState& state, Player defense)
       {

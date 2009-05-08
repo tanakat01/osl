@@ -66,7 +66,7 @@ Table::init(const Player player)
 		continue;
 	      const Offset32 offset32 = Offset32(target_x, target_y);
 	      Entry& e = table[ptypeOIndex(ptypeo)][offset32.index()];
-	      // ¶á¤¤¤È¤³¤íÍ¥Àè
+	      // è¿‘ã„ã¨ã“ã‚å„ªå…ˆ
 	      if (e.nearest.zero())
 	      {		
 		e.nearest = Offset(long_x, long_y);
@@ -83,7 +83,7 @@ bool osl::effect_util::Neighboring8Direct::
 hasEffectFromTo(const NumEffectState& state, PtypeO ptypeo, Position from, 
 		Position target, Direction d)
 {
-  target += Board_Table.getOffsetForBlack(d); // 8 ¶áËµÁ´¤Æ»î¤¹¤Ê¤é¼êÈÖ¤Ë¤è¤ëÉä¹çÊÑ´¹¤ÏÉÔÍ×
+  target += Board_Table.getOffsetForBlack(d); // 8 è¿‘å‚å…¨ã¦è©¦ã™ãªã‚‰æ‰‹ç•ªã«ã‚ˆã‚‹ç¬¦åˆå¤‰æ›ã¯ä¸è¦
   return target.isOnBoard()
     && state.hasEffectFromTo(ptypeo, from, target);
 }
@@ -95,7 +95,7 @@ hasEffectNaive(const NumEffectState& state, PtypeO ptypeo, Position from,
   const Ptype ptype = getPtype(ptypeo);
   if (! Ptype_Table.hasLongMove(ptype))
   {
-    if (abs(from.y() - target.y()) > 3)	// knight ¤À¤±3
+    if (abs(from.y() - target.y()) > 3)	// knight ã ã‘3
       return false;
     if (abs(from.x() - target.x()) > 2)
       return false;
@@ -106,7 +106,7 @@ hasEffectNaive(const NumEffectState& state, PtypeO ptypeo, Position from,
       return false;
   }
 
-  // naive ¤Ê¼ÂÁõ
+  // naive ãªå®Ÿè£…
   return hasEffectFromTo(state, ptypeo, from, target, UL)
     || hasEffectFromTo(state, ptypeo, from, target, U)
     || hasEffectFromTo(state, ptypeo, from, target, UR)

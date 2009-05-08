@@ -19,7 +19,7 @@ namespace osl
   {
     namespace analyzer
     {
-      const int INVALID_VALUE = -1; // FIXME: ¸¡½ĞÍÑ ¤È¤ê¤¢¤¨¤º´ñ¿ô
+      const int INVALID_VALUE = -1; // FIXME: æ¤œå‡ºç”¨ ã¨ã‚Šã‚ãˆãšå¥‡æ•°
       struct MoveEntry 
       {
 	Move best_move;
@@ -124,7 +124,7 @@ TopLevelAnalyzer::showMoves()
       }
       else
       {
-	// ¼è¤ê¹ç¤¤
+	// å–ã‚Šåˆã„
 	os << "*";
       }
     }
@@ -142,7 +142,7 @@ TopLevelAnalyzer::examineAll(const SimpleHashRecord *record)
     for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
     {
       const SearchMove& cur_move = *p;
-      /** É½¤ËÅĞÏ¿¤µ¤ì¤Æ¤¤¤¿¤«¤É¤¦¤«¤ÎÈ½Äê¤Ë»È¤Ã¤Æ¤¤¤ë */
+      /** è¡¨ã«ç™»éŒ²ã•ã‚Œã¦ã„ãŸã‹ã©ã†ã‹ã®åˆ¤å®šã«ä½¿ã£ã¦ã„ã‚‹ */
       int value=INVALID_VALUE;
       const SimpleHashRecord *next_record = cur_move.record;
       if (cur_move.getMove() == record->bestMove().getMove())
@@ -152,7 +152,7 @@ TopLevelAnalyzer::examineAll(const SimpleHashRecord *record)
       }
       else
       {
-	// P ¤ÎÃå¼ê¸å¤Ê¤Î¤Ç Lower_bound ¤¬ P ¤Ë¤È¤Ã¤Æ¤Î Upper_bound
+	// P ã®ç€æ‰‹å¾Œãªã®ã§ Lower_bound ãŒ P ã«ã¨ã£ã¦ã® Upper_bound
 	if (next_record && next_record->hasLowerBound(1))
 	  value = next_record->lowerBound();
       }
@@ -225,7 +225,7 @@ TableAnalyzer::makeBestMoveList(const SimpleHashRecord *record, SearchMoveList& 
     if ((! best_move.validMove())
 	|| (dejavu.find(record) != dejavu.end()))
       break;
-    moves.push_front(best_move); // ¼«¶ÌµÍ¤Î¾ğÊó¤Ï MOVE_INVALID ¤À¤¬µ­Ï¿¤¹¤ë
+    moves.push_front(best_move); // è‡ªç‰è©°ã®æƒ…å ±ã¯ MOVE_INVALID ã ãŒè¨˜éŒ²ã™ã‚‹
     if (best_move.getMove().isPass())
       break;
     dejavu.insert(record);

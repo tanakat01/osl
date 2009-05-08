@@ -10,13 +10,13 @@ namespace osl
     namespace endgame
     {
       /**
-       * @param Eval AttackKing ¤ä DefenseKing
+       * @param Eval AttackKing ã‚„ DefenseKing
        */
       template <class Eval>
       struct KingPieceValues
       {
 	/**
-	 * ¶ÉÌÌ¤Î¶ğ¤ÎÃÍ¤òµá¤á¤ë
+	 * å±€é¢ã®é§’ã®å€¤ã‚’æ±‚ã‚ã‚‹
 	 */
 	static void setValues(const SimpleState&, PieceValues&);
       };
@@ -29,7 +29,7 @@ void osl::eval::endgame::
 KingPieceValues<Eval>::setValues(const SimpleState& state, PieceValues& values)
 {
   values.fill(0);
-  // Â®ÅÙ¤ÏÌµ»ë
+  // é€Ÿåº¦ã¯ç„¡è¦–
   const Piece king_black = state.getKingPiece(BLACK);
   const Piece king_white = state.getKingPiece(WHITE);
   

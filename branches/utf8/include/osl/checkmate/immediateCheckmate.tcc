@@ -22,7 +22,7 @@ namespace osl
       bool blockingVerticalAttack(NumEffectState const& state,Position pos)
       {
 	NumBitmapEffect effect=state.getEffect(pos);
-	mask_t mask=effect.getMask(1);  // long¤Ï¾ï¤Ë1
+	mask_t mask=effect.getMask(1);  // longã¯å¸¸ã«1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
 	if((mask&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8)).none()){
 	  mask&=mask_t::makeDirect(PtypeFuns<ROOK>::indexMask<<8);
@@ -41,7 +41,7 @@ namespace osl
 	const Player altP=PlayerTraits<P>::opponent;
 	for(int i=0;i<3;i++,pos+=offset){
 	  Piece p=state.getPieceAt(pos);
-	  if(p.canMoveOn<altP>()){ // ¼«Ê¬¤Î¶ğ¤«¶õÇò
+	  if(p.canMoveOn<altP>()){ // è‡ªåˆ†ã®é§’ã‹ç©ºç™½
 	    if(state.countEffect(P,pos)==1) return true;
 	    if(!p.isEmpty()) return true;
 	  }
@@ -54,11 +54,11 @@ namespace osl
 				  King8Info canMoveMask)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	// U¤ËÁê¼ê¤Î¶ğ¤¬¤¢¤ë or ¼«Ê¬¤ÎÍø¤­¤¬2¤Ä°Ê¾å
+	// Uã«ç›¸æ‰‹ã®é§’ãŒã‚ã‚‹ or è‡ªåˆ†ã®åˆ©ããŒ2ã¤ä»¥ä¸Š
 	Position to=target-DirectionPlayerTraits<U,P>::offset();
 	if((canMoveMask.value&(0x10000<<U))==0) return false;
 	NumBitmapEffect effect=state.getEffect(to);
-	mask_t mask=effect.getMask(1);  // long¤Ï¾ï¤Ë1
+	mask_t mask=effect.getMask(1);  // longã¯å¸¸ã«1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
 	mask&=mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask<<8);
 	while(mask.any()){
@@ -68,10 +68,10 @@ namespace osl
 	  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(from,to));
 	  if(to+offset != pos) continue;
 	  if(state.countEffect(P,to)==1) return true;
-	  // U¤¬space¤À¤ÈÍí¤ó¤Ç¤¯¤ë
+	  // UãŒspaceã ã¨çµ¡ã‚“ã§ãã‚‹
 	  if(!state.getPieceAt(to).isEmpty()) continue;
 	  Position pos1=to-offset;
-	  // BISHOP¤ÎÍø¤­°ì¤Ä¤Ç»ß¤á¤Æ¤¤¤¿
+	  // BISHOPã®åˆ©ãä¸€ã¤ã§æ­¢ã‚ã¦ã„ãŸ
 	  Piece p=state.getPieceAt(pos1);
 	  if(p.canMoveOn<altP>() &&
 	     state.countEffect(P,pos1)==1){
@@ -102,7 +102,7 @@ namespace osl
 	    int num=mask.takeOneBit()+(PtypeFuns<KNIGHT>::indexNum<<5);
 	    Piece p1=state.getPieceOf(num);
 	    if(p1.isPromoted()) continue;
-	    // ¼«»¦¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
+	    // è‡ªæ®ºæ‰‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
 	    Position from=p1.position();
 	    if(move_classifier::KingOpenMove<P>::isMember(state,KNIGHT,from,pos)) continue;
 	    if(setBestMove){
@@ -119,12 +119,12 @@ namespace osl
 	return false;
       }
       // KNIGHT
-      // KNIGHT¤Îdrop¤ÏÍø¤­¤ò¼×¤ë¤³¤È¤Ï¤Ê¤¤
+      // KNIGHTã®dropã¯åˆ©ãã‚’é®ã‚‹ã“ã¨ã¯ãªã„
       template<Player P,bool setBestMove>
       bool hasCheckmateMoveKnight(NumEffectState const& state, Position target, 
 				  King8Info canMoveMask,Move& bestMove)
       {
-	// 8¶áËµ¤Ë°ÜÆ°¤Ç¤­¤ë»ş¤Ï·ËÇÏ¤Î°ì¼êµÍ¤á¤Ï¤Ê¤¤
+	// 8è¿‘å‚ã«ç§»å‹•ã§ãã‚‹æ™‚ã¯æ¡‚é¦¬ã®ä¸€æ‰‹è©°ã‚ã¯ãªã„
 	if((canMoveMask.value&0xff00)!=0) return false;
 	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  Position pos=target-DirectionPlayerTraits<UUR,P>::offset();
@@ -148,7 +148,7 @@ namespace osl
       {
 	unsigned int dropMask=(canMoveMask.value&0xff)
 	  &Immediate_Checkmate_Table.ptypeDropMask(ptype,canMoveMask);
-	// dropMask¤¬0¤Ê¤é¤³¤³¤ËÍè¤Ê¤¤
+	// dropMaskãŒ0ãªã‚‰ã“ã“ã«æ¥ãªã„
 	assert(dropMask!=0);
 	while(dropMask!=0){
 	  int i=BitOp::takeOneBit(dropMask);
@@ -176,7 +176,7 @@ namespace osl
 	      }while(blockingMask!=0);
 	    }
 	  }
-	  // blockingMask¤ÎÅÀ¤¬¤¹¤Ù¤ÆOK¤Ê¤éOK
+	  // blockingMaskã®ç‚¹ãŒã™ã¹ã¦OKãªã‚‰OK
 	  if(setBestMove)
 	    bestMove=Move(drop,ptype,P);
 	  return true;
@@ -205,7 +205,7 @@ hasCheckmateDrop(NumEffectState const& state, Position target,
   for(int i=0;i<size;i++){
     mask_t mask=pieceMask.getMask(i);
     while(mask.any()){
-      // ËÜÅö¤Ï¥¯¥ê¥¢¤Î¼ê´Ö¤ò¾Ê¤¯¤¿¤á¤Ëbsf¤À¤±¤Î¥¤¥ó¥¿¥Õ¥§¡¼¥¹¤¬Íß¤·¤¤
+      // æœ¬å½“ã¯ã‚¯ãƒªã‚¢ã®æ‰‹é–“ã‚’çœããŸã‚ã«bsfã ã‘ã®ã‚¤ãƒ³ã‚¿ãƒ•ã‚§ãƒ¼ã‚¹ãŒæ¬²ã—ã„
       int num=i*OSL_WORDSIZE+mask.takeOneBit();
       Ptype ptype=Piece_Table.getPtypeOf(num);
       // 
@@ -223,7 +223,7 @@ bool osl::checkmate::ImmediateCheckmate::
 slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
 			     King8Info canMoveMask,Direction d,Position pos,Piece p,Ptype ptype,Move& bestMove){
   const Player altP=PlayerTraits<P>::opponent;
-  // ptype¤¬PROOK¤Î»ş¤Ï¡¤¹¹¤Ê¤ë¥Á¥§¥Ã¥¯¤¬É¬Í×
+  // ptypeãŒPROOKã®æ™‚ã¯ï¼Œæ›´ãªã‚‹ãƒã‚§ãƒƒã‚¯ãŒå¿…è¦
   if(ptype==PROOK){
     int dx=target.x()-pos.x();
     int dy=target.y()-pos.y();
@@ -238,7 +238,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
 	    //  * (C) *
 	    // +RY (C) -> (A)
 	    // -?? - (B)
-	    // (D) - Îµ°Ê³°¤ÎÍø¤­¤Ê¤· 
+	    // (D) - ç«œä»¥å¤–ã®åˆ©ããªã— 
 	    Position pos2=pos+Offset(2*dx,0);
 	    if(state.getPieceAt(pos2).template canMoveOn<altP>()){
 	      NumBitmapEffect effect2=state.getEffect(pos2);
@@ -253,7 +253,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
 	    // (A)(B) *
 	    //  * (C) *
 	    // +RY (C) -> (A)
-	    // -?? - (B)Îµ¤Çpin¤µ¤ì¤Æ¤¤¤ë¤¬¼Â¤ÏA¤Ø¤ÎÍø¤­»ı¤Ä
+	    // -?? - (B)ç«œã§pinã•ã‚Œã¦ã„ã‚‹ãŒå®Ÿã¯Aã¸ã®åˆ©ãæŒã¤
 	    if(p.position()==target-Offset(0,2*dy) &&
 	       state.hasEffectByPiece(p1,pos))
 	      return false;
@@ -278,7 +278,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
 	      // (C)(B)-OU
 	      //  * (A) *
 	      // +RY (C) -> (A)
-	      // -?? - (B)Îµ¤Çpin¤µ¤ì¤Æ¤¤¤ë¤¬¼Â¤ÏA¤Ø¤ÎÍø¤­»ı¤Ä
+	      // -?? - (B)ç«œã§pinã•ã‚Œã¦ã„ã‚‹ãŒå®Ÿã¯Aã¸ã®åˆ©ãæŒã¤
 	      if(p.position()==target-Offset(2*dx,0) &&
 		 state.hasEffectByPiece(p1,pos))
 		return false;
@@ -288,14 +288,14 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
       }
     }
   }
-  // ¸µ¡¹2¤Ä¤ÎÍø¤­¤¬¤¢¤Ã¤¿¥Ş¥¹¤¬¡¤
-  // block & ¼«Ê¬¤ÎÍø¤­¤Î½üµî¤ÇÍø¤­¤¬¤Ê¤¯¤Ê¤ë¤³¤È¤Ï¤¢¤ë¤«?
-  // -> ¤¢¤ë¡¥
+  // å…ƒã€…2ã¤ã®åˆ©ããŒã‚ã£ãŸãƒã‚¹ãŒï¼Œ
+  // block & è‡ªåˆ†ã®åˆ©ãã®é™¤å»ã§åˆ©ããŒãªããªã‚‹ã“ã¨ã¯ã‚ã‚‹ã‹?
+  // -> ã‚ã‚‹ï¼
   // +KA *  *
   //  *  A +KI
   //  * -OU B
   //  *  *  *
-  // ¤Ç¶â¤¬A¤Ë°ÜÆ°¤·¤Æ²¦¼ê¤ò¤«¤±¤ë¤È¡¤B¤ÎÍø¤­¤¬2¤«¤é0¤Ë¤Ê¤ë¡¥
+  // ã§é‡‘ãŒAã«ç§»å‹•ã—ã¦ç‹æ‰‹ã‚’ã‹ã‘ã‚‹ã¨ï¼ŒBã®åˆ©ããŒ2ã‹ã‚‰0ã«ãªã‚‹ï¼
   mask_t mask=mask_t::makeDirect((canMoveMask.value>>16)&Immediate_Checkmate_Table.noEffectMask(ptype,d));
   if(mask.any()){
     int num=p.number();
@@ -307,10 +307,10 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
       Position pos1=target-Board_Table.getOffset<P>(d1);
       NumBitmapEffect effect1=state.getEffect(pos1);
       int count=effect1.countEffect(P);
-      // ¼«Ê¬¤ÎÍø¤­¤Î½üµî
+      // è‡ªåˆ†ã®åˆ©ãã®é™¤å»
       if(effect1.test(num)) count--;
       if(count==0) return false;
-      // block¤·¤Æ¤¤¤ëÍø¤­¤Î½üµî
+      // blockã—ã¦ã„ã‚‹åˆ©ãã®é™¤å»
       mask_t longEffect1=effect1.getMask(1)&longEffect2;
       longEffect1 &= ~NumBitmapEffect::makeLongMask(num);
       while(longEffect1.any()){
@@ -321,7 +321,7 @@ slowHasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
       }
     } while (mask.any());
   }
-  // ¼«»¦¼ê¤Ç¤Ê¤¤¤³¤È¤Î¥Á¥§¥Ã¥¯¤òÆş¤ì¤ë
+  // è‡ªæ®ºæ‰‹ã§ãªã„ã“ã¨ã®ãƒã‚§ãƒƒã‚¯ã‚’å…¥ã‚Œã‚‹
   if(move_classifier::KingOpenMove<P>::isMember(state,ptype,p.position(),pos)) return false;
   if(setBestMove){
     bestMove=Move(p.position(),pos,ptype,
@@ -338,7 +338,7 @@ hasCheckmateMoveDirPiece(NumEffectState const& state, Position target,
   const Player altP=PlayerTraits<P>::opponent;
   Position from=p.position();
   Ptype ptype=p.ptype();
-  // Áê¼ê¤ÎÍø¤­¤¬¿­¤Ó¤Æ¤·¤Ş¤Ã¤Æ°ÜÆ°¸å¤âÍø¤­¤¬¤Ä¤¤¤Æ¤¯¤ë²ÄÇ½À­
+  // ç›¸æ‰‹ã®åˆ©ããŒä¼¸ã³ã¦ã—ã¾ã£ã¦ç§»å‹•å¾Œã‚‚åˆ©ããŒã¤ã„ã¦ãã‚‹å¯èƒ½æ€§
   {
     NumBitmapEffect effect=state.getEffect(from);
     mask_t longEffect=effect.getMask(1)&NumBitmapEffect::longEffectMask();
@@ -375,7 +375,7 @@ hasCheckmateMoveDir(NumEffectState const& state, Position target,
   assert(pos.isOnBoard());
   assert(state.countEffect(P,pos)>=2 ||
 	 effect_util::AdditionalEffect::hasEffect(state,pos,P));
-  // ¶Ì¤Ç²¦¼ê¤ò¤«¤±¤Ê¤¤
+  // ç‰ã§ç‹æ‰‹ã‚’ã‹ã‘ãªã„
   pieceMask.reset(KingTraits<P>::index);
   for(int i=0;i<=PieceMask::numToIndex(40);i++){
     mask_t mask=pieceMask.getMask(i);
@@ -410,7 +410,7 @@ hasCheckmateMove(NumEffectState const& state, King8Info canMoveMask)
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
   assert(target.isOnBoard());
-  // Áê¼ê¤«¤é¤Î²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤
+  // ç›¸æ‰‹ã‹ã‚‰ã®ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„
   Move dummy;
   if(hasCheckmateMove<P,false>(state,target,canMoveMask,dummy)) return true;
   if(detail::hasCheckmateMoveKnight<P,false>(state,target,canMoveMask,dummy)) return true;

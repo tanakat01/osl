@@ -18,11 +18,11 @@ namespace osl
   {
     class CheckHashRecord;
     /**
-     * µÍ¾­´ıÍÑ¤Î¥Æ¡¼¥Ö¥ë
-     * SimpleCheckHashTable ¤ÎÃÖ´¹
+     * è©°å°†æ£‹ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«
+     * SimpleCheckHashTable ã®ç½®æ›
      *
-     * - bucket ¤ÎÀèÆ¬¤ËÍ×ÁÇ¤ò°ì¤ÄÇÛÃÖ¤·¤Æ¤¤¤ë¤È¤³¤í¤¬ÉáÄÌ¤Îchain hash ¤È°ã¤¦
-     * - Îà»÷¶ÉÌÌ¤òÍøÍÑ¤¹¤ë¤¿¤á¤Ë¡¢¤Ş¤ºÈ×¾å¤Î¶ğ¤ÇÊ¬Îà¤·¡¢¼¡¤Ë»ı¶ğ¤ÇÊ¬Îà¤¹¤ë
+     * - bucket ã®å…ˆé ­ã«è¦ç´ ã‚’ä¸€ã¤é…ç½®ã—ã¦ã„ã‚‹ã¨ã“ã‚ãŒæ™®é€šã®chain hash ã¨é•ã†
+     * - é¡ä¼¼å±€é¢ã‚’åˆ©ç”¨ã™ã‚‹ãŸã‚ã«ã€ã¾ãšç›¤ä¸Šã®é§’ã§åˆ†é¡ã—ã€æ¬¡ã«æŒé§’ã§åˆ†é¡ã™ã‚‹
      */
     class ArrayCheckHashTable : public TwinTableHolder, public VisitedCounter
     {
@@ -35,7 +35,7 @@ namespace osl
 	  board_key = key.getSignatureKey().getBoardKey();
 	}
 	bool unused() const { return colleagues.empty(); }
-	/** value(1)¤ÏÈæ³ÓºÑ¤Ç¤¢¤ë¤³¤È¤¬Á°Äó */
+	/** value(1)ã¯æ¯”è¼ƒæ¸ˆã§ã‚ã‚‹ã“ã¨ãŒå‰æ */
 	bool equalKey(const HashKey& key) const
 	{
 	  return board_key == key.getSignatureKey().getBoardKey();

@@ -50,7 +50,7 @@ static int slowMakeProgressArea(Player attack, const NumEffectState& state,
   const int max_y = center.y() + 1;
 
 
-  // Íø¤­
+  // åˆ©ã
   int sum_effect = 0;
 
   for (int x=min_x; x<=max_x; ++x)

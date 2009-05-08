@@ -21,7 +21,7 @@ namespace osl
     namespace endgame
     {
       /**
-       * ¶Ì¤ÈÂ¾¤Î¶ğ¤Î´Ø·¸¤òÊİ»ı
+       * ç‰ã¨ä»–ã®é§’ã®é–¢ä¿‚ã‚’ä¿æŒ
        */
       class KingPieceTable
       {

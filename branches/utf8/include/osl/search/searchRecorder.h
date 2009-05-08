@@ -20,9 +20,9 @@ namespace osl
     /**
      * recorder of MTDF/AlphaBeta
      *
-     * destructor ¤Ïvirtual¤Ë¤¹¤ë¤³¤È¤Ç´ÉÍı¤òÍÆ°×¤Ë¤¹¤ë¡¥
-     * method ¤Ïvirtual¤Ë*¤·¤Ê¤¤*¤³¤È¤Ç¡¤¥­¥ã¥¹¥È¤·¤¿¤é¾å°Ì¥¯¥é¥¹¤È¤·¤Æ
-     * ¿¶¤ëÉñ¤¦¤è¤¦¤Ë¤¹¤ë¡¥
+     * destructor ã¯virtualã«ã™ã‚‹ã“ã¨ã§ç®¡ç†ã‚’å®¹æ˜“ã«ã™ã‚‹ï¼
+     * method ã¯virtualã«*ã—ãªã„*ã“ã¨ã§ï¼Œã‚­ãƒ£ã‚¹ãƒˆã—ãŸã‚‰ä¸Šä½ã‚¯ãƒ©ã‚¹ã¨ã—ã¦
+     * æŒ¯ã‚‹èˆã†ã‚ˆã†ã«ã™ã‚‹ï¼
      */
     class CountRecorder
     {
@@ -36,7 +36,7 @@ namespace osl
       CountRecorder();
       virtual ~CountRecorder();
 
-      /** Ãµº÷¤ÎÅÓÃæ½ªÎ»¤Ç»È¤¨¤ë¤è¤¦¤ËÉ¬¤º¿ô¤¨¤ë */
+      /** æ¢ç´¢ã®é€”ä¸­çµ‚äº†ã§ä½¿ãˆã‚‹ã‚ˆã†ã«å¿…ãšæ•°ãˆã‚‹ */
       void addNodeCount(int count=1) { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	LightMutex::scoped_lock lk(mutex);
@@ -87,16 +87,16 @@ namespace osl
 #endif
 	return node_count + quiescence_count + checkmate_count; 
       }
-      /** recordValue ¤È¥»¥Ã¥È¤Ç¸Æ¤Ö */
+      /** recordValue ã¨ã‚»ãƒƒãƒˆã§å‘¼ã¶ */
       void tryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/) const {}
-      /** recordValue ¤È¥»¥Ã¥È¤Ç¸Æ¤Ö */
+      /** recordValue ã¨ã‚»ãƒƒãƒˆã§å‘¼ã¶ */
       void retryMove(const MoveLogProb& /*m*/, int /*last_f*/, int /*limit*/,
 		     int /*retryCount*/) const {}
-      /** tryMove ¤È¥»¥Ã¥È¤Ç¸Æ¤Ö */
+      /** tryMove ã¨ã‚»ãƒƒãƒˆã§å‘¼ã¶ */
       void recordValue(const MoveLogProb&, int /*val*/, bool /*better_move*/,
 		       int /*limit*/) const {}
 
-      /** ¼ç¤Ë¿ô¤Îµ­Ï¿ÍÑ */
+      /** ä¸»ã«æ•°ã®è¨˜éŒ²ç”¨ */
       void recordTopLevelLowFail(const MoveLogProb& /* best */, int /*last_f*/) const {}
       void recordTopLevelHighFail(const MoveLogProb& /*best */, int /*last_f*/) const {}
 
@@ -108,7 +108,7 @@ namespace osl
     
 
       void startSearch(int /*limit*/) const {}
-      /** ¤³¤ì¤ÏÃÙ¤¯¤Æ¤âµ¤¤Ë¤·¤Ê¤¤ */
+      /** ã“ã‚Œã¯é…ãã¦ã‚‚æ°—ã«ã—ãªã„ */
       virtual void finishSearch(Move best, double seconds_consumed,
 				bool verbose) const;
 
@@ -116,7 +116,7 @@ namespace osl
 				    const MoveLogProb&, int limit) const;
       void newCategory(const char */*name*/, int /*limit*/) const {}
 
-      /** µÍ¾­´ıÌµ¸Â¥ë¡¼¥×È¯¸«ÍÑ */
+      /** è©°å°†æ£‹ç„¡é™ãƒ«ãƒ¼ãƒ—ç™ºè¦‹ç”¨ */
       void gotoCheckmateSearch(const state::SimpleState&, int) const {}
       void backFromCheckmateSearch() const {}
 
@@ -133,7 +133,7 @@ namespace osl
       explicit SearchRecorder(const char *filename="mtdf.log");
       ~SearchRecorder();
 
-      /** ¤É¤ÎÄøÅÙ¿¼¤¯µ­Ï¿¤ò¼è¤ë¤«»Ø¼¨ */
+      /** ã©ã®ç¨‹åº¦æ·±ãè¨˜éŒ²ã‚’å–ã‚‹ã‹æŒ‡ç¤º */
       void setLogMargin(int margin=500);
 
       void tryMove(const MoveLogProb& m, int last_f, int limit) const;
@@ -159,7 +159,7 @@ namespace osl
       void gotoCheckmateSearch(const state::SimpleState&, int nodeLimit) const;
       void backFromCheckmateSearch() const;
 
-      /** ¥í¥°¤Ë¥á¥Ã¥»¡¼¥¸¤òº®¤¼¤¿¤¤¤È¤­¤Ë»È¤¦ */
+      /** ãƒ­ã‚°ã«ãƒ¡ãƒƒã‚»ãƒ¼ã‚¸ã‚’æ··ãœãŸã„ã¨ãã«ä½¿ã† */
       std::ostream& stream() const;
     };
   } // namespace search

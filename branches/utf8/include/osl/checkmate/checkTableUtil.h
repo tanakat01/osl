@@ -33,7 +33,7 @@ namespace osl
       }
 
       /**
-       * white_stand ¤òºî¤Ã¤Æ¤«¤érecord¤ò³ÎÊİ¤¹¤ë
+       * white_stand ã‚’ä½œã£ã¦ã‹ã‚‰recordã‚’ç¢ºä¿ã™ã‚‹
        */
       template <class Table>
       static
@@ -48,8 +48,8 @@ namespace osl
       }
 
       /**
-       * keyBefore ¤È pathBefore ¤Ë nextMove ¤ò»Ø¤·¤¿¸å¤Î¤â¤Î¤Ë¤·¤Æ¤«¤é
-       * record ¤ò³ÎÊİ¤¹¤ë
+       * keyBefore ã¨ pathBefore ã« nextMove ã‚’æŒ‡ã—ãŸå¾Œã®ã‚‚ã®ã«ã—ã¦ã‹ã‚‰
+       * record ã‚’ç¢ºä¿ã™ã‚‹
        */
       template <class Table>
       static
@@ -66,7 +66,7 @@ namespace osl
 			white_stand,
 			PathEncoding(path_before, next_move), parent);
       }
-      /** defense node ¤Ç move ¤ò»Ø¤¹¤È check_move ¤Çfixed_searher ¤ÇµÍ¤ß¤Èµ­Ï¿ */
+      /** defense node ã§ move ã‚’æŒ‡ã™ã¨ check_move ã§fixed_searher ã§è©°ã¿ã¨è¨˜éŒ² */
       template <Player P, class Table>
       static void registerImmediateCheckmateInDefense
       (const HashKey& key, const PathEncoding& path,

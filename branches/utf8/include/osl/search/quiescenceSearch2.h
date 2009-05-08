@@ -24,17 +24,17 @@ namespace osl
     class SimpleHashTable;
 
     /**
-     * ¼è¤ê¹ç¤¤Ãµº÷ (ÀÅ»ßÃµº÷).
+     * å–ã‚Šåˆã„æ¢ç´¢ (é™æ­¢æ¢ç´¢).
      *
-     * - »î¤¹¤Î¤Ï¼è¤ë¼ê¤ÈÀ®¤ë¼ê¤Î¤ß
-     * - KFENDÎ® http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html
-     * - ¹âÂ®²½¤Î¤¿¤áËöÃ¼¤Î¼è¤êÊÖ¤·¤Ï¡¤°ìÄ¾Àş¤ËÆÉ¤à
-     * - ¹ç¶ğ¤¬ÌµÂÌ¤«¤É¤¦¤«¤ò¹ÍÎ¸¤¹¤ë
-     * - ¡ÖÆ¨¤ì¤ë¤³¤È¤¬¤Ç¤­¤Ê¤¤¶¼°Ò¡×¤Ï¤Ş¤À¼ÂÁõ¤·¤Æ¤¤¤Ê¤¤
-     * - ËöÃ¼¤ÎÀ®¤ë¼ê¤Ï¡¤Èô¼Ö¤È³Ñ¤À¤±¤Ç¡¤¼è¤êÊÖ¤µ¤ì¤Ê¤¤¾ì¹ç¤À¤±
+     * - è©¦ã™ã®ã¯å–ã‚‹æ‰‹ã¨æˆã‚‹æ‰‹ã®ã¿
+     * - KFENDæµ http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html
+     * - é«˜é€ŸåŒ–ã®ãŸã‚æœ«ç«¯ã®å–ã‚Šè¿”ã—ã¯ï¼Œä¸€ç›´ç·šã«èª­ã‚€
+     * - åˆé§’ãŒç„¡é§„ã‹ã©ã†ã‹ã‚’è€ƒæ…®ã™ã‚‹
+     * - ã€Œé€ƒã‚Œã‚‹ã“ã¨ãŒã§ããªã„è„…å¨ã€ã¯ã¾ã å®Ÿè£…ã—ã¦ã„ãªã„
+     * - æœ«ç«¯ã®æˆã‚‹æ‰‹ã¯ï¼Œé£›è»Šã¨è§’ã ã‘ã§ï¼Œå–ã‚Šè¿”ã•ã‚Œãªã„å ´åˆã ã‘
      *
      * TODO:
-     * - ¾­Íè¤Ï¡¤Æ¨¤²¤ë¼ê¡¤Í­¸ú²¦¼ê¤â¸õÊä?
+     * - å°†æ¥ã¯ï¼Œé€ƒã’ã‚‹æ‰‹ï¼Œæœ‰åŠ¹ç‹æ‰‹ã‚‚å€™è£œ?
      *
      */
     template <class EvalT>
@@ -46,15 +46,15 @@ namespace osl
       int root_depth;
       int max_depth;
       /**
-       * Ãµº÷¥Î¡¼¥É¿ô
+       * æ¢ç´¢ãƒãƒ¼ãƒ‰æ•°
        */
       int node_count;
-      /** root¤«¤é¤Î¿¼¤µ */
+      /** rootã‹ã‚‰ã®æ·±ã• */
       int depthFromRoot() const 
       {
 	return state.path().getDepth() - root_depth;
       }
-      /** »Ä¤ê¿¼¤µ */
+      /** æ®‹ã‚Šæ·±ã• */
       int depth() const 
       {
 	return max_depth - depthFromRoot();
@@ -158,8 +158,8 @@ namespace osl
       void recordGeneration(QuiescenceRecord *record, TYPE type, 
 			    const MoveVector& moves);
       /**
-       * PTYPE ¤ò¼è¤ë¼ê¤òÀ¸À®¤·¤Æ examineMoves ¤ò¸Æ¤Ö
-       * @return cut ¤Ç¤­¤ë¤«
+       * PTYPE ã‚’å–ã‚‹æ‰‹ã‚’ç”Ÿæˆã—ã¦ examineMoves ã‚’å‘¼ã¶
+       * @return cut ã§ãã‚‹ã‹
        */
       template <Player P, Ptype PTYPE, bool has_record>
       bool examineCapture(QuiescenceRecord *record,
@@ -173,9 +173,9 @@ namespace osl
       int currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece);
     public:
       /**
-       * @return cut ¤Ç¤­¤ë¤«
-       * @param dont_capture TakeBack ¤Ç»î¤·¤¿¼ê¤ò¸å¤«¤é½ÅÊ£¤·¤Æ»î¤µ¤Ê¤¤¤¿¤á¤Ë»È¤¦.
-       *   template parameter ¤Î has_dont_capture ¤¬true ¤Î»ş¤À¤±¸«¤ë
+       * @return cut ã§ãã‚‹ã‹
+       * @param dont_capture TakeBack ã§è©¦ã—ãŸæ‰‹ã‚’å¾Œã‹ã‚‰é‡è¤‡ã—ã¦è©¦ã•ãªã„ãŸã‚ã«ä½¿ã†.
+       *   template parameter ã® has_dont_capture ãŒtrue ã®æ™‚ã ã‘è¦‹ã‚‹
        */
       template <Player P, bool has_record, bool has_dont_capture, MoveType move_type>
       bool examineMoves(QuiescenceRecord *record, int& curVal, 
@@ -184,10 +184,10 @@ namespace osl
 			int additional_depth,
 			Position dont_capture=Position::STAND());
       /**
-       * Ã±½ã¤Ê¼è¤êÊÖ¤·¤ÎÃµº÷.
-       * PieceEval::computeDiffAfterMoveForRP ¤È°Û¤Ê¤ê¡¤È×ÌÌ¤òÆ°¤«¤¹¡¥
-       * ²¦¼ê¤òÀµ³Î¤ËÈ½Äê¤·¡¤Íø¤­¤â¿­¤Ó¤ë
-       * @param attack_piece last_move ¤¬²¦¼ê²óÈò¤Î»ş¤Ë²¦¼ê¤ò¤«¤±¤Æ¤¤¤¿¶ğ
+       * å˜ç´”ãªå–ã‚Šè¿”ã—ã®æ¢ç´¢.
+       * PieceEval::computeDiffAfterMoveForRP ã¨ç•°ãªã‚Šï¼Œç›¤é¢ã‚’å‹•ã‹ã™ï¼
+       * ç‹æ‰‹ã‚’æ­£ç¢ºã«åˆ¤å®šã—ï¼Œåˆ©ãã‚‚ä¼¸ã³ã‚‹
+       * @param attack_piece last_move ãŒç‹æ‰‹å›é¿ã®æ™‚ã«ç‹æ‰‹ã‚’ã‹ã‘ã¦ã„ãŸé§’
        */
       template <Player P>
       int takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move);
@@ -196,19 +196,19 @@ namespace osl
 			   int& cur_val, int& alpha, int beta, eval_t const& ev);
 
       /**
-       * ËöÃ¼¤Î¼è¤êÊÖ¤·ÍÑ. Æó¤Äthreat¤òµá¤á¤ë
-       * @param threat1 ºÇÂç¤Î¶¼°Ò
-       * @param threat2 2ÈÖÌÜ¤Î¶¼°Ò
-       * @param calm_move_only Áê¼ê¤ÎÍø¤­¤¬¤¢¤ë¥Ş¥¹¤Ë¤Ï¤¤¤«¤Ê¤¤
-       * @param king_attack_piece P ¤Ë²¦¼ê¤ò¤«¤±¤Æ¤¤¤ë¶ğ(¤Î¤¦¤Á¤Î°ì¤Ä)
+       * æœ«ç«¯ã®å–ã‚Šè¿”ã—ç”¨. äºŒã¤threatã‚’æ±‚ã‚ã‚‹
+       * @param threat1 æœ€å¤§ã®è„…å¨
+       * @param threat2 2ç•ªç›®ã®è„…å¨
+       * @param calm_move_only ç›¸æ‰‹ã®åˆ©ããŒã‚ã‚‹ãƒã‚¹ã«ã¯ã„ã‹ãªã„
+       * @param king_attack_piece P ã«ç‹æ‰‹ã‚’ã‹ã‘ã¦ã„ã‚‹é§’(ã®ã†ã¡ã®ä¸€ã¤)
        */
       template <Player P, bool calm_move_only, bool first_nolmal_move_only>
       bool examineTakeBack2(const MoveVector& moves,
 			    QuiescenceThreat& threat2, 
 			    QuiescenceThreat& threat1,
 			    int beta, int beta2, eval_t const& ev);
-      /** ËöÃ¼¤Î¼è¤êÊÖ¤·ÍÑ.
-       * ³Æ¼è¤ì¤ë¶ğËè¤Ë»Ø¼ê¤òÀ¸À®¤·¤Æ examineTakeBack2 ¤ò¸Æ¤Ö
+      /** æœ«ç«¯ã®å–ã‚Šè¿”ã—ç”¨.
+       * å„å–ã‚Œã‚‹é§’æ¯ã«æŒ‡æ‰‹ã‚’ç”Ÿæˆã—ã¦ examineTakeBack2 ã‚’å‘¼ã¶
        */
       template <Player P, Ptype PTYPE>
       bool generateAndExamineTakeBack2(MoveVector& moves, 
@@ -217,7 +217,7 @@ namespace osl
 				       int beta1, int beta2, eval_t const& ev);
 
       /**
-       * last_move ¤¬Æ¨¤²¤ë¼ê¤Ç¡¢Æ¨¤²¤¿Àè¤Î¼è¤êÊÖ¤·¡¢¤Ş¤¿¤ÏÄÉ·â¤Î²ÁÃÍ¤òÈ½Äê
+       * last_move ãŒé€ƒã’ã‚‹æ‰‹ã§ã€é€ƒã’ãŸå…ˆã®å–ã‚Šè¿”ã—ã€ã¾ãŸã¯è¿½æ’ƒã®ä¾¡å€¤ã‚’åˆ¤å®š
        */
       template <Player P>
       int takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move);

@@ -33,7 +33,7 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
-  // Íø¤­
+  // åˆ©ã
   int sum_effect = 0;
 
   for (int dx=0; dx<5; ++dx)
@@ -51,7 +51,7 @@ Effect5x3::makeProgressArea(Player attack, const NumEffectState& state,
 int osl::progress::
 Effect5x3::makeProgressStand(Player attack, const NumEffectState& state)
 {  
-  // »ı¶ğ
+  // æŒé§’
   int sum_pieces = 0;
   sum_pieces += state.countPiecesOnStand<PAWN>(attack)*Effect5x3Table::StandPAWN;
   sum_pieces += state.countPiecesOnStand<LANCE>(attack)*Effect5x3Table::StandLANCE;
@@ -204,7 +204,7 @@ Effect5x3WithBonus::makeProgressAreaBonus(const NumEffectState& state, Position 
   const int min_x = center.x() - 2;
   const int min_y = center.y() - 1;
 
-  // Íø¤­
+  // åˆ©ã
   int sum_effect = 0;
 
   for (int dy = 0; dy < 3; ++dy)

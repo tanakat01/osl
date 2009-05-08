@@ -13,13 +13,13 @@ namespace osl
     namespace without_effect
     {
       /**
-       * @param P(template) - ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ¹¶·âÂ¦¤Î¶ğ¤Î¼ïÎà
-       * @param state - ¶ÉÌÌ
-       * @param from - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¶ğ¤Î°ÌÃÖ
-       * @param target - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¥Ş¥¹
-       * ¤¹¤Ç¤Ë¹¶·â¤·¤è¤¦¤È¤¹¤ë¥Ş¥¹¤ËÍø¤­¤¬¤¢¤ë¾ì¹ç¤Ï²¿¤â¤·¤Ê¤¤?
-       * ÅöÁ³¤Ê¤¬¤é¡¤¼«Ê¬¤ÇÆ°¤¤¤Æ¤â¤È¤Î°ÌÃÖ¤ËÍø¤­¤ò¤Ä¤±¤ë¤Ê¤É¤Ï¹Í¤¨¤Ê¤¤
+       * @param P(template) - æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - æ”»æ’ƒå´ã®é§’ã®ç¨®é¡
+       * @param state - å±€é¢
+       * @param from - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹é§’ã®ä½ç½®
+       * @param target - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹ãƒã‚¹
+       * ã™ã§ã«æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹ãƒã‚¹ã«åˆ©ããŒã‚ã‚‹å ´åˆã¯ä½•ã‚‚ã—ãªã„?
+       * å½“ç„¶ãªãŒã‚‰ï¼Œè‡ªåˆ†ã§å‹•ã„ã¦ã‚‚ã¨ã®ä½ç½®ã«åˆ©ãã‚’ã¤ã‘ã‚‹ãªã©ã¯è€ƒãˆãªã„
        */
       template <Player P,Ptype T,class Action,bool isPromote>
       void generateMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
@@ -51,7 +51,7 @@ namespace osl
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
-	   * ´Ö¤¬¤¹¤Ù¤Æ¶õÇò
+	   * é–“ãŒã™ã¹ã¦ç©ºç™½
 	   */
 	  if (state.hasEffectTo(state.getPieceAt(from),to))
 	    action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
@@ -70,7 +70,7 @@ namespace osl
 	  Direction dir=static_cast<Direction>(n);
 	  Position to=target-Board_Table.template getOffset<P>(dir);
 	  /** 
-	   * ´Ö¤¬¤¹¤Ù¤Æ¶õÇò
+	   * é–“ãŒã™ã¹ã¦ç©ºç™½
 	   */
 	  if (state.hasEffectTo(state.getPieceAt(from),to))
 	  {
@@ -108,7 +108,7 @@ namespace osl
 	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
 	// static assert?
 	assert(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK);
-	/** long¤Îofset¤¬¤¢¤ë */
+	/** longã®ofsetãŒã‚ã‚‹ */
 	const EffectContent effect_content=
 	  Ptype_Table.getEffect(newPtypeO(BLACK,unpromote(T)),Offset32(target,from).blackOffset32<P>());
 	if (isAttackToKing)
@@ -120,7 +120,7 @@ namespace osl
 	if (effect_content.hasEffect())
 	{
 	  /** 
-	   * Æ±¤¸line¤Ç¤â²ÄÇ½À­¤Ï¤¢¤ë
+	   * åŒã˜lineã§ã‚‚å¯èƒ½æ€§ã¯ã‚ã‚‹
 	   */
 	  if (T==PROOK)
 	  {
@@ -174,7 +174,7 @@ namespace osl
 	    /** capture attack */
 	    if (canPromote &&          
 		(from.canPromote<P>()||pos1.canPromote<P>()) &&
-		/** LANCE¤Î¾ì¹ç¤ÏÄ¾Á°°Ê³°¤ÏÀ®¤Ã¤Æ¤Ï¥À¥á */
+		/** LANCEã®å ´åˆã¯ç›´å‰ä»¥å¤–ã¯æˆã£ã¦ã¯ãƒ€ãƒ¡ */
 		(T!=LANCE || 
 		 pos1==target-DirectionPlayerTraits<U,P>::offset()))
 	      action.unknownMove(from,pos1,p,PtypeFuns<T>::promotePtype,true,P);
@@ -184,8 +184,8 @@ namespace osl
 	else
 	{
 	  /**
-	   * Æ±¤¸line¤Ç¤Ê¤¤¾ì¹ç
-	   * 8¶áËµ¤Ë°ÜÆ°¤·¤Æ¤Î²¦¼ê
+	   * åŒã˜lineã§ãªã„å ´åˆ
+	   * 8è¿‘å‚ã«ç§»å‹•ã—ã¦ã®ç‹æ‰‹
 	   */
 	  if (!PtypeTraits<T>::isBasic)
 	  {
@@ -197,7 +197,7 @@ namespace osl
 	  }
 	  if (T!=LANCE)
 	  {
-	    /** °ìÊı¸ş1position */
+	    /** ä¸€æ–¹å‘1position */
 	    {
 	      NearMask target_mask=Add_Effect_Table.getNearMaskLong<P>(T,from,target);
 	      if(isAttackToKing) target_mask&=nearMask;
@@ -206,7 +206,7 @@ namespace osl
 		const int n = target_mask.takeOneBit();
 		Offset offset=Add_Effect_Table.getOffsetLong<P>(T,from,target,n&15);
 		Position mid=target+offset.blackOffset<P>();
-		/** Ãæ´ÖÃÏÅÀ¤¬ÈÏ°Ï³°¤Î¤³¤È¤â¤¢¤ë */
+		/** ä¸­é–“åœ°ç‚¹ãŒç¯„å›²å¤–ã®ã“ã¨ã‚‚ã‚ã‚‹ */
 		if (! mid.isOnBoard()) 
 		  continue;
 		Piece p=state.getPieceAt(mid);
@@ -222,7 +222,7 @@ namespace osl
 		}
 	      }
 	    }
-	    /** °ìÊı¸ş2position */
+	    /** ä¸€æ–¹å‘2position */
 	    if (T==PBISHOP)
 	    {
 	      NearMask target_mask=Add_Effect_Table.getNearMaskPBISHOP<P>(from,target);
@@ -253,7 +253,7 @@ namespace osl
 		}
 	      }
 	    }
-	    /** °ìÊı¸ş3position */
+	    /** ä¸€æ–¹å‘3position */
 	    if (T==PROOK)
 	    {
 	      NearMask target_mask=Add_Effect_Table.getNearMaskPROOK<P>(from,target);
@@ -313,14 +313,14 @@ namespace osl
 	      action.dropMove(pos1,T,P);
 	    
 	  }
-	  /** ÆóÊâ¤Î¶Ø»ß */
+	  /** äºŒæ­©ã®ç¦æ­¢ */
 	  else if (T!=PAWN || !state.template isPawnMaskSet<P>(to.x()))
 	    action.dropMove(to,T,P);
 	} 
       }
 
       /**
-       * promoteÉÔ²ÄÇ½¤ÊÂ­¤ÎÃ»¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * promoteä¸å¯èƒ½ãªè¶³ã®çŸ­ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,Ptype T,class Action>
       class GoldKingAction
@@ -334,7 +334,7 @@ namespace osl
 	  :state(s),target(p),action(a),nearMask(n)
         {}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
         {
@@ -344,7 +344,7 @@ namespace osl
       };
   
       /**
-       * promote²ÄÇ½¤ÊÂ­¤ÎÃ»¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * promoteå¯èƒ½ãªè¶³ã®çŸ­ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,Ptype T,class Action>
       class ShortPieceAction
@@ -358,7 +358,7 @@ namespace osl
 	  :state(s),target(p),action(a),nearMask(n)
 	{}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
         {
@@ -376,7 +376,7 @@ namespace osl
       };
 
       /**
-       * Â­¤ÎÄ¹¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * è¶³ã®é•·ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,Ptype T,class Action,bool isAttackToKing>
       class LongPieceAction
@@ -390,7 +390,7 @@ namespace osl
 	  :state(s),target(p),action(a),nearMask(n)
         {}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
 	{
@@ -479,7 +479,7 @@ void osl::move_generator::AddEffect<P,isAttackToKing>::
 generate(const NumEffectState& state,Position target,Action& action)
 {
   NearMask nearMask=NearMask::make<P>(state,target);
-  /* ³Æ¼ïÎà¤Ë¤è¤ëmove */
+  /* å„ç¨®é¡ã«ã‚ˆã‚‹move */
   AddEffectShort<P,PAWN,isAttackToKing>::generate(state,target,action,nearMask);
   AddEffectLong<P,LANCE,isAttackToKing>::generate(state,target,action,nearMask);
   AddEffectShort<P,KNIGHT,isAttackToKing>::generate(state,target,action,nearMask);

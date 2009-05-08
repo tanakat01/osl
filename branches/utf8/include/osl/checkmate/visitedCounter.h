@@ -8,7 +8,7 @@ namespace osl
   namespace checkmate
   {
     /**
-     * ³°Éô¤«¤évisited¤ò½ñ¤­¹ş¤ó¤À¿ô¤òµ­Ï¿¤·¤Æ¤ª¤¯¡¥
+     * å¤–éƒ¨ã‹ã‚‰visitedã‚’æ›¸ãè¾¼ã‚“ã æ•°ã‚’è¨˜éŒ²ã—ã¦ãŠãï¼
      * @see CheckHistoryToTable
      */
     class VisitedCounter

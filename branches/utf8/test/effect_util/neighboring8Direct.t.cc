@@ -223,7 +223,7 @@ void Neighboring8DirectTest::testTable()
   CPPUNIT_ASSERT(Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,ROOK), Position(1,4), Position(1,7)));
 
-  // nearest¤¬¤Ï¤ß¤À¤¹
+  // nearestãŒã¯ã¿ã ã™
   CPPUNIT_ASSERT(!Neighboring8Direct::hasEffect
 		 (state, newPtypeO(BLACK,BISHOP), Position(8,8), black_king));
 }
@@ -259,7 +259,7 @@ void Neighboring8DirectTest::testEqual()
 	= Neighboring8Direct::hasEffect(state, ptypeo, from, to);
       if (stable != current)
       {
-	// °ÊÁ°¤Î¼ÂÁõ¤Ï to ¤À¤±¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ò½ü¤¤¤Æ¤¤¤¿¡¥Îã·ê·§¤Î¶ä¤Î¼é¤ê
+	// ä»¥å‰ã®å®Ÿè£…ã¯ to ã ã‘ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚’é™¤ã„ã¦ã„ãŸï¼ä¾‹ç©´ç†Šã®éŠ€ã®å®ˆã‚Š
 	if (! state.hasEffectFromTo(ptypeo, from, to))
 	{
 	  std::cerr << state << moves[i] << "\n";

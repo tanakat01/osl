@@ -49,13 +49,13 @@ void SafeMoveTest::testIsSafe(){
 "P-00AL\n"
 "+\n"
 ).getInitialState();
-    // ²¦¤¬Æ°¤¯¤¬°ÂÁ´
+    // ç‹ãŒå‹•ããŒå®‰å…¨
     CPPUNIT_ASSERT((SafeMove<BLACK>::isMember(state,KING,Position(8,9),Position(7,9))));
-    // ²¦¤¬Æ°¤¤¤Æ´í¸±
+    // ç‹ãŒå‹•ã„ã¦å±é™º
     CPPUNIT_ASSERT((!SafeMove<BLACK>::isMember(state,KING,Position(8,9),Position(8,8))));
-    // Î¶¤òblock¤·¤Æ¤¤¤ëÊâ¤¬Æ°¤¯¤¬Áê¼ê¤ÎÎ¶¤ò¼è¤ë¤Î¤Ç°ÂÁ´
+    // é¾ã‚’blockã—ã¦ã„ã‚‹æ­©ãŒå‹•ããŒç›¸æ‰‹ã®é¾ã‚’å–ã‚‹ã®ã§å®‰å…¨
     CPPUNIT_ASSERT((SafeMove<BLACK>::isMember(state,PAWN,Position(8,4),Position(8,3))));
-    // ³Ñ¤òblock¤·¤Æ¤¤¤ëÊâ¤¬Æ°¤¤¤Æ´í¸±
+    // è§’ã‚’blockã—ã¦ã„ã‚‹æ­©ãŒå‹•ã„ã¦å±é™º
     CPPUNIT_ASSERT(!(SafeMove<BLACK>::isMember(state,PAWN,Position(7,8),Position(7,7))));
   }
   {
@@ -71,7 +71,7 @@ void SafeMoveTest::testIsSafe(){
 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 "-\n"
 ).getInitialState();
-    // °ÂÁ´
+    // å®‰å…¨
     CPPUNIT_ASSERT((SafeMove<WHITE>::isMember(state,PAWN,Position(4,3),Position(4,4))));
   }
   {
@@ -96,7 +96,7 @@ void SafeMoveTest::testIsSafe(){
 "P-00HI\n"
 "-\n"
 ).getInitialState();
-    // °ÂÁ´¤Ç¤Ï¤Ê¤¤
+    // å®‰å…¨ã§ã¯ãªã„
     CPPUNIT_ASSERT(!(SafeMove<WHITE>::isMember(state,SILVER,Position(3,1),Position(2,2))));
   }
 }
@@ -117,14 +117,14 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     Player turn=state.getTurn();
-    // Å¨¤«¤é²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë»ş¤Ï°·¤ï¤Ê¤¤
+    // æ•µã‹ã‚‰ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹æ™‚ã¯æ‰±ã‚ãªã„
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
     AllMoves<Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
-      // dropmove¤Ï°·¤ï¤Ê¤¤
+      // dropmoveã¯æ‰±ã‚ãªã„
       if (move.isDrop()) continue;
       if(turn==BLACK)
 	CPPUNIT_ASSERT(isSafeMove(state,move) ==

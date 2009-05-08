@@ -84,7 +84,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
     const Offset offset = DirectionTraits<DIR>::blackOffset();
-    target += offset;	// 8 ¶áËµÁ´¤Æ»î¤¹¤Ê¤é¼êÈÖ¤Ë¤è¤ëÉä¹çÊÑ´¹¤ÏÉÔÍ×
+    target += offset;	// 8 è¿‘å‚å…¨ã¦è©¦ã™ãªã‚‰æ‰‹ç•ªã«ã‚ˆã‚‹ç¬¦åˆå¤‰æ›ã¯ä¸è¦
     const Piece piece = state.getPieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }

@@ -108,7 +108,7 @@ public:
   }
   void testNeighbor()
   {
-    // ¶ğ¤¬ÎÙ¤Ë¤¢¤ë¾ì¹ç¤Î¥Æ¥¹¥È
+    // é§’ãŒéš£ã«ã‚ã‚‹å ´åˆã®ãƒ†ã‚¹ãƒˆ
     {
       NumEffectState state(CsaString(	
 			  "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -270,7 +270,7 @@ void PinTest::testCount()
     CPPUNIT_ASSERT_EQUAL(2, Pin::count(state, BLACK));
   }
   {
-    // target ¤Ï¶Ì¤Ç¤Ê¤¯¤Æ¤âÎÉ¤¤
+    // target ã¯ç‰ã§ãªãã¦ã‚‚è‰¯ã„
     NumEffectState state(CsaString(	
 			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
 			   "P2 *  *  *  *  *  *  * -KA * \n"

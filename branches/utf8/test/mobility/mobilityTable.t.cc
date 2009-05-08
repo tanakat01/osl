@@ -58,21 +58,21 @@ void MobilityTableTest::testCount()
 	CPPUNIT_ASSERT_EQUAL(Position::STAND(),mt.get(D,num));
       }
       else if(state.getPieceOf(num).position()==Position(5,3)){
-	// 53 ÇÏ
+	// 53 é¦¬
 	CPPUNIT_ASSERT_EQUAL(Position(7,1),mt.get(UL,num));
 	CPPUNIT_ASSERT_EQUAL(Position(4,2),mt.get(UR,num));
 	CPPUNIT_ASSERT_EQUAL(Position(6,4),mt.get(DL,num));
 	CPPUNIT_ASSERT_EQUAL(Position(1,7),mt.get(DR,num));
       }
       else if(state.getPieceOf(num).position()==Position(7,7)){
-	// 77 ÇÏ
+	// 77 é¦¬
 	CPPUNIT_ASSERT_EQUAL(Position(9,5),mt.get(UL,num));
 	CPPUNIT_ASSERT_EQUAL(Position(6,6),mt.get(UR,num));
 	CPPUNIT_ASSERT_EQUAL(Position(9,9),mt.get(DL,num));
 	CPPUNIT_ASSERT_EQUAL(Position(5,9),mt.get(DR,num));
       }
       else if(state.getPieceOf(num).position()==Position(8,3)){
-	// 83 Îµ
+	// 83 ç«œ
 	CPPUNIT_ASSERT_EQUAL(Position(8,1),mt.get(U,num));
 	CPPUNIT_ASSERT_EQUAL(Position(9,3),mt.get(L,num));
 	CPPUNIT_ASSERT_EQUAL(Position(5,3),mt.get(R,num));

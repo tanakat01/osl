@@ -47,7 +47,7 @@ BigramKillerMove::getMove(const NumEffectState& state, Move last_move,
       const Player player = state.getTurn();
       const PieceMask pieces 
 	= state.getOnBoardMask(player) & state.getEffect(to);
-      // to ¤ËÆ±¤¸ptype ¤ÎÍø¤­¤¬¤¢¤ì¤Ğ½¦¤¦
+      // to ã«åŒã˜ptype ã®åˆ©ããŒã‚ã‚Œã°æ‹¾ã†
       for (int i=Ptype_Table.getIndexMin(unpromote(ptype)); 
 	   i<Ptype_Table.getIndexLimit(unpromote(ptype)); ++i)
       {

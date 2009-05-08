@@ -12,8 +12,8 @@
 #include "osl/move_action/concept.h"
 #include <boost/static_assert.hpp>
 
-// AddEffectWithEffect<NumEffectState, StoreMoveAction> °Ê³°¤ÎÁÈ¤ß¹ç¤ï¤»¤Ç»È¤¦¤È¤­¤Ï
-// generateAddEffectWithEffectMoves.tcc ¤âinclude ¤¹¤ë¤³¤È (Ã¢¤·¥³¥ó¥Ñ¥¤¥ë»ş´Ö¤¬¤«¤«¤ë¤Î¤Ç¿ä¾©¤·¤Ê¤¤)
+// AddEffectWithEffect<NumEffectState, StoreMoveAction> ä»¥å¤–ã®çµ„ã¿åˆã‚ã›ã§ä½¿ã†ã¨ãã¯
+// generateAddEffectWithEffectMoves.tcc ã‚‚include ã™ã‚‹ã“ã¨ (ä½†ã—ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ™‚é–“ãŒã‹ã‹ã‚‹ã®ã§æ¨å¥¨ã—ãªã„)
 
 namespace osl
 {
@@ -21,14 +21,14 @@ namespace osl
   {
     using namespace effect_action;
     /**
-     * Íø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À® Íø¤­¤ò»ı¤Ästate¤Ç¤·¤«»È¤¨¤Ê¤¤.
-     * AddEffect¤è¤ê¤âÃÙ¤¤¤Î¤Çº£¤È¤Ê¤Ã¤Æ¤Ï°ÕÌ£¤Ï¤Ê¤¤¡¥
-     * ¥¢¥ë¥´¥ê¥º¥à:
-     * \li Íø¤­¤ò¤Ä¤±¤¿¤¤¥Ş¥¹¤«¤é8¶áËµÊı¸ş(Ä¹¤¤Íø¤­¤â)¡¤·ËÇÏ¶áËµ¤Î¼«Ê¬¤ÎÍø¤­¤ò¥Á¥§¥Ã¥¯
-     * \li ¼«Ê¬¤ÎÍø¤­¤¬¤¢¤Ã¤¿»ş¤Ë¡¤¤½¤³¤Ë°ÜÆ°¤·¤¿¤éÌäÂê¤Î¥Ş¥¹¤ËÍø¤­¤ò¤Ä¤±¤é¤ì¤ë¶ğ¤Î¼ïÎà¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ë
-     * ÆÃÄ§:
-     * \li Áê¼ê¶Ì¤Î¼«Í³ÅÙ¤¬¾®¤µ¤¯¡¤¶áËµ¤Ë¼«Ê¬¤ÎÍø¤­¤¬¤Ê¤¤»ş¤Ï¹âÂ®¤ËÈ½Äê
-     * \li Ê¿¶ÑÅª¤Ë¤ÏAddEffect¤Ë¤ÏÂ®ÅÙ¤Ç¤ÏµÚ¤Ğ¤Ê¤¤
+     * åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚’ç”Ÿæˆ åˆ©ãã‚’æŒã¤stateã§ã—ã‹ä½¿ãˆãªã„.
+     * AddEffectã‚ˆã‚Šã‚‚é…ã„ã®ã§ä»Šã¨ãªã£ã¦ã¯æ„å‘³ã¯ãªã„ï¼
+     * ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ :
+     * \li åˆ©ãã‚’ã¤ã‘ãŸã„ãƒã‚¹ã‹ã‚‰8è¿‘å‚æ–¹å‘(é•·ã„åˆ©ãã‚‚)ï¼Œæ¡‚é¦¬è¿‘å‚ã®è‡ªåˆ†ã®åˆ©ãã‚’ãƒã‚§ãƒƒã‚¯
+     * \li è‡ªåˆ†ã®åˆ©ããŒã‚ã£ãŸæ™‚ã«ï¼Œãã“ã«ç§»å‹•ã—ãŸã‚‰å•é¡Œã®ãƒã‚¹ã«åˆ©ãã‚’ã¤ã‘ã‚‰ã‚Œã‚‹é§’ã®ç¨®é¡ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹
+     * ç‰¹å¾´:
+     * \li ç›¸æ‰‹ç‰ã®è‡ªç”±åº¦ãŒå°ã•ãï¼Œè¿‘å‚ã«è‡ªåˆ†ã®åˆ©ããŒãªã„æ™‚ã¯é«˜é€Ÿã«åˆ¤å®š
+     * \li å¹³å‡çš„ã«ã¯AddEffectã«ã¯é€Ÿåº¦ã§ã¯åŠã°ãªã„
      */
     template<class Action>
     class AddEffectWithEffect
@@ -36,8 +36,8 @@ namespace osl
       BOOST_CLASS_REQUIRE(Action,osl::move_action,Concept);
     public:
       /**
-       * @param ºÇ½é¤ÎInt2Type : Direction¤ËType¤¬Íø¤­¤ò»ı¤Ä¤«
-       * @param ¼¡¤ÎInt2Type ; pawn¤«¤É¤¦¤«
+       * @param æœ€åˆã®Int2Type : Directionã«TypeãŒåˆ©ãã‚’æŒã¤ã‹
+       * @param æ¬¡ã®Int2Type ; pawnã‹ã©ã†ã‹
        */
       template<Player P>
       static void generateDropSub(const NumEffectState& state,Position pos,Ptype ptype,Action& action,Int2Type<false>,Int2Type<true>){
@@ -123,19 +123,19 @@ namespace osl
       template<Player P,Direction Dir>
       static void generateEffectDir(const NumEffectState& state,Position pos,Action& action);
       /** unpomoted knights only 
-       *  (1,1)¤Ë¸å¼ê¤Î·ËÇÏ¤ÎÍø¤­¤¬¤¢¤ë¤«¤ò¥Á¥§¥Ã¥¯¤¹¤ëºİ¤Ë¡¤Position::STAND()¤Îposition
-       ¤Î¾£ÌÜ¤ò¥Á¥§¥Ã¥¯¤·¤Ş¤¹¡¥¤³¤Î¾£ÌÜ¤ÏPIECE_EDGE¤¬½ñ¤«¤ì¤Æ¤¤¤ë¤³¤È¤¬ÁÛÄê¤µ
-       ¤ì¤Æ¤¤¤Ş¤¹¡¥
+       *  (1,1)ã«å¾Œæ‰‹ã®æ¡‚é¦¬ã®åˆ©ããŒã‚ã‚‹ã‹ã‚’ãƒã‚§ãƒƒã‚¯ã™ã‚‹éš›ã«ï¼ŒPosition::STAND()ã®position
+       ã®å‡ç›®ã‚’ãƒã‚§ãƒƒã‚¯ã—ã¾ã™ï¼ã“ã®å‡ç›®ã¯PIECE_EDGEãŒæ›¸ã‹ã‚Œã¦ã„ã‚‹ã“ã¨ãŒæƒ³å®šã•
+       ã‚Œã¦ã„ã¾ã™ï¼
       */
       template<Player P,Direction Dir>
       static void generateEffectDirKnight(const NumEffectState& state,Position pos,Action & action){
 	Position pos1=pos-DirectionPlayerTraits<Dir,P>::offset();
 	Piece p=state.getPieceAt(pos1);
 	if(p.isEmpty()){
-	  // short¤ÇÃÖ¤¯¼ê¤òÀ¸À®¤¹¤ë
+	  // shortã§ç½®ãæ‰‹ã‚’ç”Ÿæˆã™ã‚‹
 	  generateDrop<P,Dir,KNIGHT>(state,pos1,action);
-	  // Knight¤ÎÍø¤­¤¬¤¢¤ë¤«¤É¤¦¤«
-	  // ¤«¤Äpromote¤·¤Æ¤¤¤Ê¤¤¤«¤É¤¦¤«
+	  // Knightã®åˆ©ããŒã‚ã‚‹ã‹ã©ã†ã‹
+	  // ã‹ã¤promoteã—ã¦ã„ãªã„ã‹ã©ã†ã‹
 	  SimpleNoPromote<Action> ac(action);
 	  state.template forEachEffectPtype<P,KNIGHT,SimpleNoPromote<Action>  >(pos1,ac);
 	}
@@ -159,20 +159,20 @@ namespace osl
     template<Player P,Direction Dir,Ptype Type>
     inline
     void AddEffectWithEffect<Action>::generateSimpleMovesTo(const NumEffectState& state,Position from,Action& action){
-      // promoteºÑ¤ß¤Ê¤éÍø¤¯¤¬promote¤Ê¤·¤Ç¤ÏÍø¤«¤Ê¤¤
-      // Æ°¤±¤ì¤ĞÍø¤¯
-      // promoteºÑ¤ß¤Ê¤éÍø¤«¤Ê¤¤¤¬promote¤¹¤ë¤ÈÍø¤«¤Ê¤¤
-      // ¤É¤Á¤é¤Ç¤âÍø¤«¤Ê¤¤
+      // promoteæ¸ˆã¿ãªã‚‰åˆ©ããŒpromoteãªã—ã§ã¯åˆ©ã‹ãªã„
+      // å‹•ã‘ã‚Œã°åˆ©ã
+      // promoteæ¸ˆã¿ãªã‚‰åˆ©ã‹ãªã„ãŒpromoteã™ã‚‹ã¨åˆ©ã‹ãªã„
+      // ã©ã¡ã‚‰ã§ã‚‚åˆ©ã‹ãªã„
       generateSimpleMovesToSub<P,Type>(state,from,action,Int2Type<PtypeDirectionTraits<Type,Dir>::moveType >());
     }
     template<class Action>
     template<Player P,Direction Dir,Ptype Type>
     inline
     void AddEffectWithEffect<Action>::generateCaptureMovesTo(const NumEffectState& state,Position from,Action& action){
-      // promoteºÑ¤ß¤Ê¤éÍø¤¯¤¬promote¤Ê¤·¤Ç¤ÏÍø¤«¤Ê¤¤
-      // Æ°¤±¤ì¤ĞÍø¤¯
-      // promoteºÑ¤ß¤Ê¤éÍø¤«¤Ê¤¤¤¬promote¤¹¤ë¤ÈÍø¤«¤Ê¤¤
-      // ¤É¤Á¤é¤Ç¤âÍø¤«¤Ê¤¤
+      // promoteæ¸ˆã¿ãªã‚‰åˆ©ããŒpromoteãªã—ã§ã¯åˆ©ã‹ãªã„
+      // å‹•ã‘ã‚Œã°åˆ©ã
+      // promoteæ¸ˆã¿ãªã‚‰åˆ©ã‹ãªã„ãŒpromoteã™ã‚‹ã¨åˆ©ã‹ãªã„
+      // ã©ã¡ã‚‰ã§ã‚‚åˆ©ã‹ãªã„
       generateCaptureMovesToSub<P,Type>
 	(state,from,action,
 	 Int2Type<PtypeDirectionTraits<Type,Dir>::moveType >());

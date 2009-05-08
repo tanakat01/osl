@@ -25,23 +25,23 @@ namespace osl
 
         if (line.empty() || line.at(0) == '*')
           return OK;
-        else if (line.size() > 6 && line.substr(0,6) == "Àè¼ê¡§")
+        else if (line.size() > 6 && line.substr(0,6) == "å…ˆæ‰‹ï¼š")
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(7));
           record->setPlayer(osl::BLACK, player_name);
           return OK;
         }
-        else if (line.size() > 6 && line.substr(0,6) == "¸å¼ê¡§")
+        else if (line.size() > 6 && line.substr(0,6) == "å¾Œæ‰‹ï¼š")
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(7));
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
-        else if (line.size() > 8 && line.substr(0,8) == "¼ê¹ç³ä¡§")
+        else if (line.size() > 8 && line.substr(0,8) == "æ‰‹åˆå‰²ï¼š")
           return KOMAOCHI;
-        else if (line.substr(0,2) != "¢¥" && line.substr(0,2) != "¢¤")
+        else if (line.substr(0,2) != "â–²" && line.substr(0,2) != "â–³")
           return OK;
     
         std::string move_str;
@@ -54,8 +54,8 @@ namespace osl
             continue;
           }
 
-          if ( (line.substr(i,2) == "¢¥" || 
-                line.substr(i,2) == "¢¤" ||
+          if ( (line.substr(i,2) == "â–²" || 
+                line.substr(i,2) == "â–³" ||
                 i+1 >= line.size())
                && !move_str.empty())
           {

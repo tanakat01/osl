@@ -17,7 +17,7 @@ DisproofPieces::attack(const CheckMoveList& moves, const SimpleState& state,
     {
       if (! p->record->proofDisproof().isCheckmateFail())
       {
-	// ÂÇÊâµÍ¤Î¾ì¹ç
+	// æ‰“æ­©è©°ã®å ´åˆ
 	assert((p->record->proofDisproof() == ProofDisproof::NoEscape())
 	       || p->flags.isSet(MoveFlags::NoPromote));
 	continue;

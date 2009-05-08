@@ -19,7 +19,7 @@ namespace osl{
     typedef move_action::SafeFilter<BLACK,store_t> safe_black_t;
     typedef move_action::SafeFilter<WHITE,store_t> safe_white_t;
 
-    // forEachOnBoard §¨§¢§Î§Œ§« NumEffectState §«§¢§Î∞’Ã£§¨§¢§Î
+    // forEachOnBoard „Åå„ÅÇ„Çã„ÅÆ„Åß NumEffectState „Åß„ÅÇ„ÇãÊÑèÂë≥„Åå„ÅÇ„Çã
     template void AddEffect<BLACK,false>::generate(const NumEffectState&, Position,
 						   store_t&);
     template void AddEffect<WHITE,false>::generate(const NumEffectState&, Position, 

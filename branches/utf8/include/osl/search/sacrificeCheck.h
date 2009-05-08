@@ -20,7 +20,7 @@ namespace osl
 	int i=1;
 	while (history.hasLastMove(i+1) && (i+1 <= history_max))
 	{
-	  // ²¦¼ê²óÈò¤Ç¶ðÆÀ
+	  // çŽ‹æ‰‹å›žé¿ã§é§’å¾—
 	  assert(record_stack.hasLastRecord(i));
 	  const SimpleHashRecord *last_record = record_stack.lastRecord(i);
 	  if ((! last_record) || (! last_record->is_king_in_check))
@@ -30,7 +30,7 @@ namespace osl
 	    break;
 	  if (static_cast<int>(record_stack.size()) <= i)
 	    break;
-	  // ¤¿¤À¤Ç¼è¤é¤ì¤¿²¦¼ê
+	  // ãŸã ã§å–ã‚‰ã‚ŒãŸçŽ‹æ‰‹
 	  const Move last_last_move = history.lastMove(i+1);
 	  if ((last_last_move.to() != last_move.to())
 	      || (last_last_move.capturePtype() != PTYPE_EMPTY)

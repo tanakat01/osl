@@ -13,16 +13,16 @@ namespace osl
     class CheckHashRecord;
     class CheckMove;
     /**
-     * @param P ¹¶·âÂ¦
+     * @param P æ”»æ’ƒå´
      */
     template <Player P>
     struct DefenseSimulation
     {
       /** 
-       * oracle ¤ÇÈ¿¾Ú¤µ¤ì¤¿»ş¤Ë¡¤drop ¤Ç oracle.move.ptype() ¤¬Æ±¤¸·»Äï¤¬
-       * È¿¾Ú¤Ç¤­¤ë¤«¤É¤¦¤«¤ò¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤¹¤ë¡¥
-       * @param key  state ¤Îkey
-       * @param path state ¤Îpath
+       * oracle ã§åè¨¼ã•ã‚ŒãŸæ™‚ã«ï¼Œdrop ã§ oracle.move.ptype() ãŒåŒã˜å…„å¼ŸãŒ
+       * åè¨¼ã§ãã‚‹ã‹ã©ã†ã‹ã‚’ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹ï¼
+       * @param key  state ã®key
+       * @param path state ã®path
        */
       template <class Table>
       static void disproofDropSibling(NumEffectState& state, 
@@ -32,11 +32,11 @@ namespace osl
 				      const CheckMove& oracle,
 				      size_t& node_count);
       /**
-       * NoPromote ÍÑ:
-       * target ¤ò»Ø¤·¤¿¸å¡¤guide ¤ÈÆ±ÍÍ¤ËÈ¿¾Ú¤Ç¤­¤ë¤«¤É¤¦¤«¤ò³Î¤«¤á¤ë
-       * @param state target ¤ò»Ø¤¹Á°
-       * @param new_key target ¤ò»Ø¤·¤¿¸å
-       * @param new_path target ¤ò»Ø¤·¤¿¸å
+       * NoPromote ç”¨:
+       * target ã‚’æŒ‡ã—ãŸå¾Œï¼Œguide ã¨åŒæ§˜ã«åè¨¼ã§ãã‚‹ã‹ã©ã†ã‹ã‚’ç¢ºã‹ã‚ã‚‹
+       * @param state target ã‚’æŒ‡ã™å‰
+       * @param new_key target ã‚’æŒ‡ã—ãŸå¾Œ
+       * @param new_path target ã‚’æŒ‡ã—ãŸå¾Œ
        */
       template <class Table>
       static bool disproofNoPromote(NumEffectState& state, 
@@ -47,7 +47,7 @@ namespace osl
 				    const CheckMove& guide, size_t& node_count);
     private:
       /**
-       * target ¤ò»Ø¤·¤¿¸å¡¤guide ¤ÈÆ±ÍÍ¤ËÈ¿¾Ú¤Ç¤­¤ë¤«¤É¤¦¤«¤ò³Î¤«¤á¤ë
+       * target ã‚’æŒ‡ã—ãŸå¾Œï¼Œguide ã¨åŒæ§˜ã«åè¨¼ã§ãã‚‹ã‹ã©ã†ã‹ã‚’ç¢ºã‹ã‚ã‚‹
        */
       template <class Table>
       static bool disproof(NumEffectState& state, 

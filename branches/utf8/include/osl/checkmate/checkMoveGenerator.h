@@ -8,23 +8,23 @@
 
 /**
  * @def DELAY_INTERPOSE
- * ÄêµÁ¤¹¤ë¤ÈÉ¬Í×¤Ë¤Ê¤ë¤Ş¤ÇÃæ¹ç¤¤¤ò¹ÍÎ¸¤·¤Ê¤¤.
- * (CheckmateSearcher ¤È CheckMoveGenerator ¤ÎÎ¾Êı¤Î¶¨Ä´¤¬É¬Í×)
+ * å®šç¾©ã™ã‚‹ã¨å¿…è¦ã«ãªã‚‹ã¾ã§ä¸­åˆã„ã‚’è€ƒæ…®ã—ãªã„.
+ * (CheckmateSearcher ã¨ CheckMoveGenerator ã®ä¸¡æ–¹ã®å”èª¿ãŒå¿…è¦)
  */
 #define DELAY_INTERPOSE
 /** 
  * @def PAWN_CHECKMATE_SENSITIVE
- * ÂÇÊâµÍ¤ÈÉáÄÌ¤ÎÉÔµÍ¤ò¶èÊÌ¤¹¤ë¤È¤­¤ËÄêµÁ.
- * ÄêµÁ¤·¤Ê¤¤¤È PawnCheckmate ¤òÊÖ¤¹¤Ù¤­¤È¤³¤í¤Ç NoCheckmate ¤¬µ¢¤ë¤³¤È¤¬¤¢¤ë
- * ÄêµÁ¤¹¤ë¤È¡¤ÂÇÊâµÍ¤Ë¤Ê¤ë¤Ş¤Ç¡¤Èô³ÑÊâ¤¬À®¤é¤Ê¤¤¼ê¤ÏÆÉ¤Ş¤Ê¤¤ºÇÅ¬²½¤ò¹Ô¤¦
- * (CheckmateSearcher ¤È CheckMoveGenerator ¤ÎÎ¾Êı¤Î¶¨Ä´¤¬É¬Í×)
+ * æ‰“æ­©è©°ã¨æ™®é€šã®ä¸è©°ã‚’åŒºåˆ¥ã™ã‚‹ã¨ãã«å®šç¾©.
+ * å®šç¾©ã—ãªã„ã¨ PawnCheckmate ã‚’è¿”ã™ã¹ãã¨ã“ã‚ã§ NoCheckmate ãŒå¸°ã‚‹ã“ã¨ãŒã‚ã‚‹
+ * å®šç¾©ã™ã‚‹ã¨ï¼Œæ‰“æ­©è©°ã«ãªã‚‹ã¾ã§ï¼Œé£›è§’æ­©ãŒæˆã‚‰ãªã„æ‰‹ã¯èª­ã¾ãªã„æœ€é©åŒ–ã‚’è¡Œã†
+ * (CheckmateSearcher ã¨ CheckMoveGenerator ã®ä¸¡æ–¹ã®å”èª¿ãŒå¿…è¦)
  */
 #define PAWN_CHECKMATE_SENSITIVE
 
 // /**
 //  * @def DELAY_SACRIFICE
-//  * ¼Î¶ğ¤ò¸å²ó¤·.
-//  * Ä´À°É¬Í×
+//  * æ¨é§’ã‚’å¾Œå›ã—.
+//  * èª¿æ•´å¿…è¦
 //  */
 // #define DELAY_SACRIFICE
 
@@ -35,23 +35,23 @@ namespace osl
     class CheckMoveList;
     class CheckMoveListProvider;
     /** 
-     * CheckmateSearcher ¤È OracleProver ¤Ç¶¦ÄÌ¤Ë»È¤¦ move generator
-     * @param P ¹¶·âÂ¦
+     * CheckmateSearcher ã¨ OracleProver ã§å…±é€šã«ä½¿ã† move generator
+     * @param P æ”»æ’ƒå´
      */
     template <Player P>
     struct CheckMoveGenerator
     {
       /** 
-       * ËÉ¸æÂ¦¤Î move ¤òÀ¸À®¤· out ¤Ë½ñ¤­½Ğ¤¹ 
-       * @return ¶ğ¤ò¼è¤é¤Ê¤¤²¦¤Î°ÜÆ°
+       * é˜²å¾¡å´ã® move ã‚’ç”Ÿæˆã— out ã«æ›¸ãå‡ºã™ 
+       * @return é§’ã‚’å–ã‚‰ãªã„ç‹ã®ç§»å‹•
        */
       static unsigned int generateEscape(const NumEffectState& state, 
 					 CheckMoveListProvider& src,
 					 CheckMoveList& out);
       
       /** 
-       * ¹¶·âÂ¦¤Î move ¤òÀ¸À®¤· out ¤Ë½ñ¤­½Ğ¤¹.
-       * last_move ¤¬¤Ê¤¤¤È¡¤²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¾õ¶·¤Ç°ÂÁ´¤Ç¤Ê¤¤¼ê¤òºî¤ë¤³¤È¤¬¤¢¤ë
+       * æ”»æ’ƒå´ã® move ã‚’ç”Ÿæˆã— out ã«æ›¸ãå‡ºã™.
+       * last_move ãŒãªã„ã¨ï¼Œç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹çŠ¶æ³ã§å®‰å…¨ã§ãªã„æ‰‹ã‚’ä½œã‚‹ã“ã¨ãŒã‚ã‚‹
        */
       static void generateAttack(const NumEffectState& state, 
 				 CheckMoveListProvider& src,

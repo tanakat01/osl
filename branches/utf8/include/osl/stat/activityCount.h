@@ -27,7 +27,7 @@ namespace osl
       }
       void show(const char *filename) const;
       /**
-       * threshold °Ê²¼¤Î¥¨¥ó¥È¥ê¤Ï0¤Ë¤¹¤ë
+       * threshold ä»¥ä¸‹ã®ã‚¨ãƒ³ãƒˆãƒªã¯0ã«ã™ã‚‹
        */
       void setBinary(int threshold);
       void loadBinary(const char *filename, int threshold);

@@ -9,7 +9,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * °ìÈÖ°Â¤¤¶ğ¤òÃµ¤¹
+     * ä¸€ç•ªå®‰ã„é§’ã‚’æ¢ã™
      */
     struct SelectCheapest
     {

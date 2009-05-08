@@ -14,10 +14,10 @@ namespace osl
 #endif
 
     /**
-     * set �ˤ��줿�ǡ����ΰ������ѹ����뤿��� mutable wrapper.
-     * set ��Ʊ������ path �����Ǹ���Τ�path �����ѹ����ʤ����
-     * ���������ݤ����.
-     * TODO: �ܼ�Ū�ˤ� hash_map ��¤���饹����٤�
+     * set にいれたデータの一部を変更するための mutable wrapper.
+     * set の同一性を path だけで見るのでpath さえ変更しなければ
+     * 整合性は保たれる.
+     * TODO: 本質的には hash_map 改造クラスを作るべき
      */
     struct TwinAgeMutable
     {

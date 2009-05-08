@@ -11,17 +11,17 @@ namespace osl
   {
 
     /**
-     * ¶ğ¤ÎÂ»ÆÀ¤Ë´ğ¤Å¤¤¤¿cost¤Î¿äÄê
+     * é§’ã®æå¾—ã«åŸºã¥ã„ãŸcostã®æ¨å®š
      */
     struct PieceCost
     {
       static const CArray<signed char, PTYPE_SIZE> attack_sacrifice_cost;
       
-      /** ¹¶·âÂ¦¤Î move ¤ËÂĞ¤¹¤ë cost ¤ò·×»»¤¹¤ë */
+      /** æ”»æ’ƒå´ã® move ã«å¯¾ã™ã‚‹ cost ã‚’è¨ˆç®—ã™ã‚‹ */
       template <class State>
       static void setAttackCost(Player attacker, const State&, 
 				CheckMove& move);
-      /** ËÉ¸æÂ¦¤Î move ¤ËÂĞ¤¹¤ë cost ¤ò·×»»¤¹¤ë */
+      /** é˜²å¾¡å´ã® move ã«å¯¾ã™ã‚‹ cost ã‚’è¨ˆç®—ã™ã‚‹ */
       template <class State>
       static void setDefenseCost(Player, const State&, CheckMove&)
       {
@@ -38,8 +38,8 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
   const Position to=move.move.to();
   const Ptype capturePtype = move.move.capturePtype();
   const Player defender = alt(attacker);
-  // ¶ğ¼è¤ê°Ê³°¤Ç¡¤¤¿¤À¤Ç¤È¤é¤ì¤ë¶ğ¤Ï¸å²ó¤·
-  // ¤ª¤½¤é¤¯ÊâÆ¬·Ë¤äÁ÷¤ê¶â¤Ê¤ÉÎÉ¤¯¤Ç¤ë¼ê¶Ú¤ò¥»¥Ã¥È¤Ë¤¹¤ë¤È¤Ê¤ªÎÉ¤¤
+  // é§’å–ã‚Šä»¥å¤–ã§ï¼ŒãŸã ã§ã¨ã‚‰ã‚Œã‚‹é§’ã¯å¾Œå›ã—
+  // ãŠãã‚‰ãæ­©é ­æ¡‚ã‚„é€ã‚Šé‡‘ãªã©è‰¯ãã§ã‚‹æ‰‹ç­‹ã‚’ã‚»ãƒƒãƒˆã«ã™ã‚‹ã¨ãªãŠè‰¯ã„
   if (capturePtype == PTYPE_EMPTY)
   {
     const int a = (state.countEffect(attacker,to) 
@@ -49,7 +49,7 @@ setAttackCost(Player attacker, const State& state, CheckMove& move)
     {
       const Ptype ptype = move.move.ptype();
       move.cost_proof = attack_sacrifice_cost[ptype] /* *8 */;
-      if ((d >= 2) && (a == d))	// ÄÉ²ÃÍø¤­¤È¤«Íø¤­¤¬¤º¤ì¤¿¤ê¤È¤«
+      if ((d >= 2) && (a == d))	// è¿½åŠ åˆ©ãã¨ã‹åˆ©ããŒãšã‚ŒãŸã‚Šã¨ã‹
 	move.cost_proof /= 2;
     }
   }

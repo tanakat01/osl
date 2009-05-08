@@ -20,13 +20,13 @@ namespace osl
     {
       class RecordSet;
       /**
-       * Ãµº÷¥í¥° dot (www.graphviz.org) ÍÑ¤ò½ñ¤­½Ğ¤¹.
+       * æ¢ç´¢ãƒ­ã‚° dot (www.graphviz.org) ç”¨ã‚’æ›¸ãå‡ºã™.
        */
       class DotWriter : public LogWriter
       {
 	/**
-	 * ´û¤Ë½ñ¤¤¤¿¥Î¡¼¥É¤òÊİÂ¸.
-	 * CAVEAT: from, ¤È to ¤òÎ¾Êı½ñ¤¯¤È from -> to ¤Î¥¨¥Ã¥¸¤â½ñ¤«¤Ê¤¤
+	 * æ—¢ã«æ›¸ã„ãŸãƒãƒ¼ãƒ‰ã‚’ä¿å­˜.
+	 * CAVEAT: from, ã¨ to ã‚’ä¸¡æ–¹æ›¸ãã¨ from -> to ã®ã‚¨ãƒƒã‚¸ã‚‚æ›¸ã‹ãªã„
 	 */
 	boost::scoped_ptr<RecordSet> written;
 	std::ostream& os;

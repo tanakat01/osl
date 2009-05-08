@@ -169,7 +169,7 @@ attackForProof(NtesukiRecord* record,
     RETURN;
   }
 
-  /* ¿¼¤µ¸ÇÄê checkmate searcher ¤ò¸Æ¤Ó½Ğ¤¹ */
+  /* æ·±ã•å›ºå®š checkmate searcher ã‚’å‘¼ã³å‡ºã™ */
   if (record->setUpNode<P>())
   {
     const NtesukiResult result_cur = record->getValueWithPath<A>(pass_left, path);
@@ -186,7 +186,7 @@ attackForProof(NtesukiRecord* record,
     }
   }
 
-  /* Simulation ¸µ¤¬ immediate checkmate ¤Ê¤é¤³¤ÎÀè¤Ï simulate ¤Ç¤­¤Ê¤¤ */
+  /* Simulation å…ƒãŒ immediate checkmate ãªã‚‰ã“ã®å…ˆã¯ simulate ã§ããªã„ */
   const NtesukiMove best_move_orig = record_orig->getBestMove<A>(pass_left);
   if (best_move_orig.isImmediateCheckmate())
   {
@@ -195,7 +195,7 @@ attackForProof(NtesukiRecord* record,
   }
 
   NtesukiRecord::VisitLock visitLock(record);
-  /* n ¤¬¾¯¤Ê¤¤¤È¤­¤Î·ë²Ì¤ò»²¾È */
+  /* n ãŒå°‘ãªã„ã¨ãã®çµæœã‚’å‚ç…§ */
   if ((pass_left > 0) && 
       record_orig->getValueWithPath<A>(pass_left - 1, path)
       .isCheckmateSuccess())
@@ -219,7 +219,7 @@ attackForProof(NtesukiRecord* record,
 
   const Move move = adjustMove<P>(best_move_orig.getMove());
 
-  /* invalid move ¤È¤Ê¤Ã¤Æ¤·¤Ş¤Ã¤¿ */
+  /* invalid move ã¨ãªã£ã¦ã—ã¾ã£ãŸ */
   if (!move.isValid() ||
       !isSafeMove<P>(move, pass_left))
   {
@@ -240,7 +240,7 @@ attackForProof(NtesukiRecord* record,
     RETURN;
   }
 
-  /* °ÊÁ°¤Î bestMove ¤ò¼Â¹Ô
+  /* ä»¥å‰ã® bestMove ã‚’å®Ÿè¡Œ
    */
   NtesukiRecord *record_child = table.allocateWithMove(record, move);
   if (record_child == 0)
@@ -327,7 +327,7 @@ defenseForProof(NtesukiRecord* record,
     return;
   }
 
-  /* ¿¼¤µ¸ÇÄê checkmate searcher ¤ò¸Æ¤Ó½Ğ¤¹ */
+  /* æ·±ã•å›ºå®š checkmate searcher ã‚’å‘¼ã³å‡ºã™ */
   if (record->setUpNode<P>())
   {
     result = record->getValueWithPath<A>(pass_left, path);
@@ -337,7 +337,7 @@ defenseForProof(NtesukiRecord* record,
     }
   }
 
-  /* ¸µ¤Î¥·¥Ê¥ê¥ª¤¬´Ö°ã¤Ã¤Æ¤¤¤ë */
+  /* å…ƒã®ã‚·ãƒŠãƒªã‚ªãŒé–“é•ã£ã¦ã„ã‚‹ */
   if (!record_orig->getValueWithPath<A>(pass_left, path).isCheckmateSuccess())
   {
     result = ProofDisproof::NoCheckmate();
@@ -351,7 +351,7 @@ defenseForProof(NtesukiRecord* record,
   }
   NtesukiRecord::VisitLock visitLock(record);
 
-  /* ¹¶·âÂ¦¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¤«Ä´¤Ù¤ë */
+  /* æ”»æ’ƒå´ã«ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„ã‹èª¿ã¹ã‚‹ */
   const bool invalidAttack = state.inCheck(PlayerTraits<P>::opponent);
   if (invalidAttack)
   {
@@ -359,7 +359,7 @@ defenseForProof(NtesukiRecord* record,
     RETURN;
   }
 
-  /* n ¤¬¾¯¤Ê¤¤¤È¤­¤Î·ë²Ì¤ò»²¾È */
+  /* n ãŒå°‘ãªã„ã¨ãã®çµæœã‚’å‚ç…§ */
   if (pass_left > 0 &&
       record_orig->getValueWithPath<A>(pass_left - 1, path)
       .isCheckmateSuccess())
@@ -380,12 +380,12 @@ defenseForProof(NtesukiRecord* record,
   }
 
   /*
-   * ¼õ¤±¤ë¼ê¤Î¼Â¹Ô
+   * å—ã‘ã‚‹æ‰‹ã®å®Ÿè¡Œ
    */
   /*
-   * ¼é¤êÂ¦¤Î¼ê¤òÀ¸À®¤¹¤ë
-   *  - ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤«Ä´¤Ù¤ë(²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤¿¾ì¹ç¤Ë¤ÏÆ¨¤²¤ë¼ê¤òÀ¸À®¤¹¤ë)
-   *  - ¤½¤¦¤Ç¤Ê¤¤¤Ê¤é¡¤ÄÌ¾ï¤Î¼êÀ¸À®¤ò¹Ô¤¦
+   * å®ˆã‚Šå´ã®æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
+   *  - ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã‹èª¿ã¹ã‚‹(ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãŸå ´åˆã«ã¯é€ƒã’ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹)
+   *  - ãã†ã§ãªã„ãªã‚‰ï¼Œé€šå¸¸ã®æ‰‹ç”Ÿæˆã‚’è¡Œã†
    */
   NtesukiMoveList moves;
   record->generateMoves<P>(moves, 0, true);
@@ -409,12 +409,12 @@ defenseForProof(NtesukiRecord* record,
     NtesukiMove& move = *move_it;
     if (move.isCheckmateSuccess<A>(pass_left)) continue;
 
-    /* µÕ²¦¼ê¤ÏÆÉ¤ó¤Ç¤¤¤Ê¤¤²ÄÇ½À­¤¬¤¢¤ë */
+    /* é€†ç‹æ‰‹ã¯èª­ã‚“ã§ã„ãªã„å¯èƒ½æ€§ãŒã‚ã‚‹ */
     if (isscheme != NtesukiRecord::normal_is &&
 	isscheme != NtesukiRecord::delay_is &&
 	move.isCheck() && pass_left > 0) continue;
 
-    /* ¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¸µ¤Î»Ò¤òÃµ¤¹ */
+    /* ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³å…ƒã®å­ã‚’æ¢ã™ */
     const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig, move);
     if (!record_child_orig ||
 	!record_child_orig->getValue<A>(pass_left).isCheckmateSuccess())

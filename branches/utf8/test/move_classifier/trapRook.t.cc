@@ -45,7 +45,7 @@ void TrapRookTest::testFindInRecord()
       if (PlayerMoveAdaptor<TrapRook>::isMember(state, moves[i]))
       {
 #if 0
-	// testLong ¤Î¼ÙËâ
+	// testLong ã®é‚ªé­”
 	std::cerr << state << moves[i] << "\n";
 #endif
       }

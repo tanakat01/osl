@@ -1,5 +1,5 @@
 /**
- * µÍ¾­´ı¤Î»Ø¼êÀ¸À®¤ÎÂ®¤µ¤ò¸«¤ë
+ * è©°å°†æ£‹ã®æŒ‡æ‰‹ç”Ÿæˆã®é€Ÿã•ã‚’è¦‹ã‚‹
  */
 #include "osl/record/csaString.h"
 
@@ -74,8 +74,8 @@ void nextMoves(State& state,int level,Move lastMove)
     const Position opKingPosition
       =state.template getKingPosition<PlayerTraits<P>::opponent>();
 #if 1
-    if (state.hasEffectBy(P,opKingPosition)) // Æ¨¤²¤ë¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤¤
-      return; // µÍ
+    if (state.hasEffectBy(P,opKingPosition)) // é€ƒã’ã‚‹æ‰‹ã«ãªã£ã¦ã„ãªã„
+      return; // è©°
 #else
     assert(!state.hasEffectBy(P,opKingPosition));
 #endif

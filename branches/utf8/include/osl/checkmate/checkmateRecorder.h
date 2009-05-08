@@ -24,9 +24,9 @@ namespace osl
     using state::SimpleState;
     using hash::HashKey;
     /**
-     * µÍ¾­´ı¤Îµ­Ï¿¤ò¼è¤ë¥¯¥é¥¹.
-     * ¸½ºß¤ÏÁ´¤Æ¥¯¥é¥¹¥á¥½¥Ã¥É¡¥ÊÂÎó²½¤Îºİ¤Ï¡¤ CheckmateSearcher* ¤«¤é
-     * CheckmateRecorder ¤òÁª¤Ö¤·¤«¤±¤¬É¬Í×?
+     * è©°å°†æ£‹ã®è¨˜éŒ²ã‚’å–ã‚‹ã‚¯ãƒ©ã‚¹.
+     * ç¾åœ¨ã¯å…¨ã¦ã‚¯ãƒ©ã‚¹ãƒ¡ã‚½ãƒƒãƒ‰ï¼ä¸¦åˆ—åŒ–ã®éš›ã¯ï¼Œ CheckmateSearcher* ã‹ã‚‰
+     * CheckmateRecorder ã‚’é¸ã¶ã—ã‹ã‘ãŒå¿…è¦?
      */
     class CheckmateRecorder
     {
@@ -46,7 +46,7 @@ namespace osl
 
       static void stat(const char *msg, Player P, unsigned int tableSize,
 		       unsigned int totalNodeCount, unsigned int totalNodeLimit);
-      /** root ¤Ç¤Î¾ğÊó¤òµ­Ï¿ */
+      /** root ã§ã®æƒ…å ±ã‚’è¨˜éŒ² */
       static void rootLog(
 #ifdef CHECKMATE_DEBUG
 	const char *msg, unsigned int tableSize,
@@ -62,12 +62,12 @@ namespace osl
       }
       static void writeRootLog(const char *msg, unsigned int tableSize,
 			       unsigned int continuousNoExpandLoop);
-      /** attack/defense ¤ËÆş¤ë»şµ­Ï¿ */
+      /** attack/defense ã«å…¥ã‚‹æ™‚è¨˜éŒ² */
       static void enter(int depth, const char *name, 
 			CheckHashRecord *record, const HashKey& key,
 			const PathEncoding& path,
 			unsigned int proofLimit, unsigned int disproofLimit);
-      /** attack/defense ¤«¤éµ¢¤ë»şµ­Ï¿ */
+      /** attack/defense ã‹ã‚‰å¸°ã‚‹æ™‚è¨˜éŒ² */
       static void leave(int depth, const char *name, 
 			const CheckHashRecord *record);
       static void setNextMove(CheckMove *

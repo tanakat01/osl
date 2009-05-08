@@ -27,7 +27,7 @@ namespace osl
     bool operator==(const Config& l, const Config& r);
     class PVHistory;
     /**
-     * MtdfPlayer ¤È AlphaBetaPlayer ¤Î¶¦ÄÌÉôÊ¬
+     * MtdfPlayer ã¨ AlphaBetaPlayer ã®å…±é€šéƒ¨åˆ†
      */
     class SearchPlayer : public ComputerPlayer
     {
@@ -44,9 +44,9 @@ namespace osl
 	int deepening_step;
 	size_t total_checkmate_limit;
 	int verbose;
-	/** SearchBase::next_iteration_coefficient ¤ËÀßÄê¤¹¤ë¤â¤Î */
+	/** SearchBase::next_iteration_coefficient ã«è¨­å®šã™ã‚‹ã‚‚ã® */
 	double next_iteration_coefficient;
-	/** ÀéÆü¼ê¤ËÂĞ¤¹¤ë¥Ü¡¼¥Ê¥¹/¥Ú¥Ê¥ë¥Æ¥£¤ÎÊâ¤ÎÁêÂĞÃÍ. -2¤Ê¤é1ÊâÂ»¤·¤Æ¤âÈò¤±¤ë */
+	/** åƒæ—¥æ‰‹ã«å¯¾ã™ã‚‹ãƒœãƒ¼ãƒŠã‚¹/ãƒšãƒŠãƒ«ãƒ†ã‚£ã®æ­©ã®ç›¸å¯¾å€¤. -2ãªã‚‰1æ­©æã—ã¦ã‚‚é¿ã‘ã‚‹ */
 	int draw_coef;
 	bool save_pv;
 	Config();
@@ -60,7 +60,7 @@ namespace osl
       boost::scoped_ptr<search::BigramKillerMove> bigram_ptr;
       volatile bool searching;
       boost::scoped_ptr<search::SearchTimer> searcher;
-      /** Ãµº÷¤ËÆş¤ëÁ°¤Ë»ß¤á¤ë */
+      /** æ¢ç´¢ã«å…¥ã‚‹å‰ã«æ­¢ã‚ã‚‹ */
       volatile bool plan_stop;
       const MoveVector *root_ignore_moves; // acquaintance
       boost::scoped_ptr<PVHistory> pv_history;
@@ -69,7 +69,7 @@ namespace osl
       SearchPlayer(const SearchPlayer&);
       ~SearchPlayer();
 
-      /** µÍ¾­´ıÃµº÷¹ç·×¤Î¾å¸Â */
+      /** è©°å°†æ£‹æ¢ç´¢åˆè¨ˆã®ä¸Šé™ */
       void setTotalCheckmateLimit(int limit);
 
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
@@ -80,14 +80,14 @@ namespace osl
       void setNextIterationCoefficient(double new_value);
       void enableSavePV(bool enable=true) { config.save_pv = enable; }
 
-      /** ½êÍ­¸¢°ÜÅ¾ */
+      /** æ‰€æœ‰æ¨©ç§»è»¢ */
       void resetRecorder(search::CountRecorder *new_recorder);
 
       void pushMove(Move m);
       void popMove();
 
       /**
-       * other ¤Î¶ÉÌÌÉ½¤È¼è¤êÂØ¤¨¤ë
+       * other ã®å±€é¢è¡¨ã¨å–ã‚Šæ›¿ãˆã‚‹
        */
       void swapTable(SearchPlayer& other);
 
@@ -95,9 +95,9 @@ namespace osl
       const search::CountRecorder& recorder() const { return *recorder_ptr; }
 
       bool stopSearchNow();
-      bool canStopSearch();	// ¸Æ½Ğ¤ò¾ÊÎ¬¤µ¤ì¤Ê¤¤¤è¤¦Ç°¤Î°Ù const ¤Ç¤Ê¤¯¤·¤¿
+      bool canStopSearch();	// å‘¼å‡ºã‚’çœç•¥ã•ã‚Œãªã„ã‚ˆã†å¿µã®ç‚º const ã§ãªãã—ãŸ
       /**
-       * searchWithSecondsForThisMove ¤ò¸Æ¤Ó½Ğ¤¹
+       * searchWithSecondsForThisMove ã‚’å‘¼ã³å‡ºã™
        */
       const MoveWithComment selectBestMove(const GameState&, int, int, int);
       const search::TimeAssigned assignTime(const GameState& state, int limit, int elapsed,
@@ -120,7 +120,7 @@ namespace osl
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
       void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
       /**
-       * state ¤ÇÍ­ÎÏ¤Ê¼ê¤ò¤¤¤¯¤Ä¤«Áª¤Ö
+       * state ã§æœ‰åŠ›ãªæ‰‹ã‚’ã„ãã¤ã‹é¸ã¶
        */
       void pickUpBestMoves(const GameState& state, MoveVector&) const;
 

@@ -16,8 +16,8 @@ namespace osl
   namespace checkmate
   {
     /**
-     * Æ±¤¸È×ÌÌ(»ı¶ğ¤Ï°Û¤Ê¤Ã¤Æ¤è¤¤)¤Ë´Ø¤¹¤ë CheckHashRecord ¤Î¥ê¥¹¥È.
-     * ArrayCheckHashTable ¤ä DominanceTable ¤¬»È¤¦¡¥
+     * åŒã˜ç›¤é¢(æŒé§’ã¯ç•°ãªã£ã¦ã‚ˆã„)ã«é–¢ã™ã‚‹ CheckHashRecord ã®ãƒªã‚¹ãƒˆ.
+     * ArrayCheckHashTable ã‚„ DominanceTable ãŒä½¿ã†ï¼
      */
     class SameBoardList 
     {
@@ -77,8 +77,8 @@ namespace osl
 				    const PathEncoding& path,
 				    size_t& counter);
       /**
-       * È×ÌÌ¤¬Æ±¤¸¤Ç¹¶Êı¤Î»ı¶ğ¤¬Â¿¤¯isVisited¤Ê CheckHashRecord ¤¬¤¢¤ì¤Ğ
-       * ÊÖ¤¹¡¥
+       * ç›¤é¢ãŒåŒã˜ã§æ”»æ–¹ã®æŒé§’ãŒå¤šãisVisitedãª CheckHashRecord ãŒã‚ã‚Œã°
+       * è¿”ã™ï¼
        */
       template <Player Attacker>
       const CheckHashRecord *
@@ -90,7 +90,7 @@ namespace osl
 	    continue;
 	  if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
 	  {
-	    if (p->isVisited)	// ¤ï¤¶¤ï¤¶»ı¶ğ¤ò¾¯¤Ê¤¯¤·¤¿
+	    if (p->isVisited)	// ã‚ã–ã‚ã–æŒé§’ã‚’å°‘ãªãã—ãŸ
 	    {
 	      return &*p;
 	    }
@@ -100,7 +100,7 @@ namespace osl
       }
 
       /**
-       * @param isAttack ¼êÈÖ¤¬¹¶Êı¤«¼õÊı¤«
+       * @param isAttack æ‰‹ç•ªãŒæ”»æ–¹ã‹å—æ–¹ã‹
        */
       template <bool isAttack>
       void updateSlow(Player attacker, 

@@ -13,7 +13,7 @@ namespace osl
     class NonBlockDelete : boost::noncopyable
     {
     public:
-      /** ÊÌ¥¹¥ì¥Ã¥É¤Ë¾Ãµî¤ò°ÍÍê¤¹¤ë */
+      /** åˆ¥ã‚¹ãƒ¬ãƒƒãƒ‰ã«æ¶ˆå»ã‚’ä¾é ¼ã™ã‚‹ */
       template <class T>
       static void planDelete(T *ptr)
       {
@@ -39,8 +39,8 @@ namespace osl
       static void resetAny(boost::shared_ptr<void>&);
 
       /**
-       * ¶õ¤Ë¤Ê¤ë¤Ş¤ÇÂÔ¤Ä¤Ş¤¿¤Ï¼«Ê¬¤Ç¾Ãµî¤¹¤ë 
-       * @return ¼«ÎÏ¤Ç¾Ã¤·¤¿¿ô
+       * ç©ºã«ãªã‚‹ã¾ã§å¾…ã¤ã¾ãŸã¯è‡ªåˆ†ã§æ¶ˆå»ã™ã‚‹ 
+       * @return è‡ªåŠ›ã§æ¶ˆã—ãŸæ•°
        */
       static void deleteAll();
       static int waiting();

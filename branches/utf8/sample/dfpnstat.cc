@@ -81,7 +81,7 @@ int main(int argc, char **argv)
 }
 
 /**
- * CSA ·Á¼°¤Î¥Õ¥¡¥¤¥ë¤«¤é stream ¤«¤é1¶ÉÌÌ(¤À¤±¤ò)ÆÉ¤à
+ * CSA å½¢å¼ã®ãƒ•ã‚¡ã‚¤ãƒ«ã‹ã‚‰ stream ã‹ã‚‰1å±€é¢(ã ã‘ã‚’)èª­ã‚€
  */
 void readCsaState(std::istream& is, SimpleState& state)
 {
@@ -104,7 +104,7 @@ void testWinOrLose(const char *filename,
   if ((! force_attack) 
       && ! my_king.isPieceStand() && state.inCheck(P))
   {
-    // Áê¼ê¤«¤é²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë
+    // ç›¸æ‰‹ã‹ã‚‰ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹
     MilliSeconds timer = MilliSeconds::now();
     misc::PerfMon clock;
     ProofDisproof pdp = searcher.hasEscapeMove(state, state.getHash(), path, limit, Move::PASS(alt(P)));
