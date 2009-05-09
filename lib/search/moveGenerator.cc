@@ -14,7 +14,7 @@
 #include "osl/move_generator/attackToPinned.h"
 #include "osl/move_action/store.h"
 #include "osl/move_classifier/check_.h"
-#include "osl/move_classifier/kingOpenMove.h"
+#include "osl/move_classifier/safeMove.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/rating/featureSet.h"
@@ -503,13 +503,16 @@ __attribute__ ((used))
   osl::search::
 MoveGenerator::generateAll(const SearchState2& state, MoveLogProbVector& out) 
 {
+  using namespace move_classifier;
   for (MoveLogProb m = nextTacticalMove<P>(state);
        m.validMove(); m = nextTacticalMove<P>(state)) {
-    out.push_back(m);
+    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
+      out.push_back(m);
   }
   for (MoveLogProb m = nextMove<P>(state); m.validMove(); 
        m = nextMove<P>(state)) {
-    out.push_back(m);
+    if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
+      out.push_back(m);
   }
 }
 

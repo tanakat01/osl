@@ -99,6 +99,22 @@ void SafeMoveTest::testIsSafe(){
     // 安全ではない
     CPPUNIT_ASSERT(!(SafeMove<WHITE>::isMember(state,SILVER,Position(3,1),Position(2,2))));
   }
+  {
+    NumEffectState state=CsaString(
+      "P1 *  *  *  *  *  *  *  * -KY\n"
+      "P2 *  *  * +TO * -GI *  * -GI\n"
+      "P3-OU+FU *  *  * -KI *  * -FU\n"
+      "P4 *  *  * -GI-FU * -FU-FU * \n"
+      "P5 * -HI *  *  *  *  *  *  * \n"
+      "P6 *  * +OU+FU+FU * +FU *  * \n"
+      "P7+FU *  *  * +KI *  *  * +FU\n"
+      "P8 * -NY * -NK *  *  *  *  * \n"
+      "P9+KY *  *  *  *  *  * +KE+KY\n"
+      "P+00FU00FU\n"
+      "P-00HI00KA00KA00KI00KI00GI00KE00KE00FU00FU00FU00FU00FU\n"
+      "+\n").getInitialState();
+    CPPUNIT_ASSERT(!(SafeMove<BLACK>::isMember(state,KING,Position(7,6),Position(8,6))));    
+  }
 }
 template<typename State> 
 static bool isSafeMove(const State& state_org,Move move){
@@ -153,3 +169,7 @@ void SafeMoveTest::testFile(){
     testMoveFile<test_state_t>(OslConfig::testCsaFile(fileName));
   }
 }
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
