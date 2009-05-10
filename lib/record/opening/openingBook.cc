@@ -11,7 +11,7 @@
 #ifndef MINIMAL
 osl::record::opening::
 WinCountBook::WinCountBook(const char *filename)
-  : ifs(filename)
+  : ifs(filename, std::ios_base::binary)
 {
   if (! ifs)
   {
@@ -97,7 +97,7 @@ std::istream& osl::record::opening::operator>>(std::istream& is, WMove& w)
 
 osl::record::opening::
 WeightedBook::WeightedBook(const char *filename)
-  : ifs(filename)
+  : ifs(filename, std::ios_base::binary)
 {
   if (! ifs)
   {
