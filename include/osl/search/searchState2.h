@@ -23,6 +23,7 @@
 #include "osl/container/moveStack.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/misc/fixedCapacityVector.h"
+#include "osl/misc/align16New.h"
 
 #include <boost/shared_ptr.hpp>
 #include <boost/utility.hpp>
@@ -458,6 +459,9 @@ namespace osl
      * SearchFramework のうち，template parameter を含まない部分.
      */
     class SearchState2 : public SearchState2Core
+#if OSL_WORDSIZE == 32
+		       , public misc::Align16New
+#endif
     {
     public:
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */

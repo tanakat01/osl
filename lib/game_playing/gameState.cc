@@ -8,10 +8,14 @@
 #include "osl/state/historyState.h"
 #include "osl/hash/hashKeyStack.h"
 #include "osl/container/moveStack.h"
+#include "osl/misc/align16New.h"
 #include "osl/repetitionCounter.h"
 #include "osl/sennichite.h"
 
 struct osl::game_playing::GameState::State
+#if OSL_WORDSIZE == 32
+  : public osl::misc::Align16New
+#endif
 {
   HistoryState state;
   RepetitionCounter counter;
