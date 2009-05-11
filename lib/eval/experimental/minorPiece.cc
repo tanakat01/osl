@@ -2078,7 +2078,8 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
   CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
   CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
   MultiInt &last_value_and_out,
-  unsigned int &ptypeo_mask)
+  unsigned int &ptypeo_mask,
+  unsigned int &ptypeo_board_mask)
 {
   assert(last_move.player()==P);
   const Player altP=PlayerTraits<P>::opponent;
@@ -2098,8 +2099,13 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
     {
       const PtypeO capturedPtypeO = last_move.capturePtypeO();
       if(--ptype_count[altP][capturedPtype]==0)
+      {
 	ptypeo_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
-      --ptype_board_count[altP][capturedPtype];
+      }
+      if (--ptype_board_count[altP][capturedPtype] == 0)
+      {
+	ptypeo_board_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
+      }
       const Ptype base_captured = unpromote(capturedPtype);
       ++ptype_count[P][base_captured];
       ptypeo_mask |= (1<<(captured(capturedPtypeO)-PTYPEO_MIN));
@@ -2113,6 +2119,7 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
   {
     const int count = ++ptype_board_count[P][last_move.ptype()];
     sum = valueBoardAll(last_move.ptype(),count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP]);
+    ptypeo_board_mask |= 1<<(last_move.ptypeO()-PTYPEO_MIN);
   }
   else{
     Ptype capturedPtype = last_move.capturePtype();
@@ -2120,8 +2127,14 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
     {
       const int count = --ptype_count[altP][capturedPtype];
       if(count==0)
+      {
 	ptypeo_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
+      }
       const int board_count = --ptype_board_count[altP][capturedPtype];
+      if (board_count == 0)
+      {
+	ptypeo_board_mask &= ~(1<<(last_move.capturePtypeO()-PTYPEO_MIN));
+      }
       const Ptype base_captured = unpromote(capturedPtype);
       const int c_count = ++ptype_count[P][base_captured];
       ptypeo_mask |= 1<<(captured(last_move.capturePtypeO())-PTYPEO_MIN);
@@ -2138,8 +2151,15 @@ void osl::eval::experimental::PtypeCount::evalWithUpdateBang(
       const int count = ++ptype_count[P][new_ptype];
       const int board_count = ++ptype_board_count[P][new_ptype];
       if(base_count==0)
+      {
 	ptypeo_mask &= ~(1<<(last_move.oldPtypeO()-PTYPEO_MIN));
+      }
+      if (base_board_count == 0)
+      {
+	ptypeo_board_mask &= ~(1<<(last_move.oldPtypeO()-PTYPEO_MIN));
+      }
       ptypeo_mask |= (1<<(last_move.ptypeO()-PTYPEO_MIN));
+      ptypeo_board_mask |= (1<<(last_move.ptypeO()-PTYPEO_MIN));
       sum+=valueAll(new_ptype,count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])+
 	valueBoardAll(new_ptype,board_count,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])-
 	valueAll(old_ptype,base_count+1,kings_x[P],kings_y[P],kings_x[altP],kings_y[altP])-
@@ -2458,6 +2478,12 @@ GoldAndSilverNearKing::eval(const NumEffectState &state,
 
 osl::misc::CArray<osl::MultiInt, 8192>
 osl::eval::experimental::PtypeCombination::table;
+osl::misc::CArray<osl::MultiInt, 73728>
+osl::eval::experimental::PtypeCombination::y_table;
+osl::misc::CArray<osl::MultiInt, 8192>
+osl::eval::experimental::PtypeCombination::on_board_table;
+osl::misc::CArray<osl::MultiInt, 73728>
+osl::eval::experimental::PtypeCombination::on_board_y_table;
 
 void osl::eval::experimental::
 PtypeCombination::setUp(const Weights &weights)
@@ -2491,10 +2517,115 @@ PtypeCombination::setUp(const Weights &weights)
   }
 }
 
-osl::MultiInt osl::eval::experimental::
-PtypeCombination::eval(unsigned int ptypeo_mask)
+void osl::eval::experimental::
+PtypeCombinationY::setUp(const Weights &weights)
 {
-  return evalOne<BLACK>(ptypeo_mask) + evalOne<WHITE>(ptypeo_mask);
+  static CArray<MultiInt, 73728> orig_table;
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s = 0; s < NStages; ++s)
+    {
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+    }
+  }
+  for (int y = 0; y < 9; ++y)
+  {
+    for(int i=0;i<8192;i++){
+      int pawn=(i>>12)&1;
+      int ppawn=(i>>6)&1;
+      int lance=(i>>11)&1;
+      int plance=(i>>5)&1;
+      int knight=(i>>10)&1;
+      int pknight=(i>>4)&1;
+      int silver=(i>>9)&1;
+      int psilver=(i>>3)&1;
+      int bishop=(i>>8)&1;
+      int pbishop=(i>>2)&1;
+      int rook=(i>>7)&1;
+      int prook=(i>>1)&1;
+      int gold=(i>>0)&1;
+      int newIndex=y*(1<<13)+(ppawn|(plance<<1)|(pknight<<2)|(psilver<<3)|(pbishop<<4)|
+			      (prook<<5)|(gold<<6)|(pawn<<7)|(lance<<8)|(knight<<9)|(silver<<10)|
+			      (bishop<<11)|(rook<<12));
+      PtypeCombination::y_table[newIndex]=orig_table[y*(1<<13)+i];
+    }
+  }
+}
+
+void osl::eval::experimental::
+PtypeCombinationOnBoard::setUp(const Weights &weights)
+{
+  static CArray<MultiInt, 8192> orig_table;
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s = 0; s < NStages; ++s)
+    {
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+    }
+  }
+  for(int i=0;i<8192;i++){
+    int pawn=(i>>12)&1;
+    int ppawn=(i>>6)&1;
+    int lance=(i>>11)&1;
+    int plance=(i>>5)&1;
+    int knight=(i>>10)&1;
+    int pknight=(i>>4)&1;
+    int silver=(i>>9)&1;
+    int psilver=(i>>3)&1;
+    int bishop=(i>>8)&1;
+    int pbishop=(i>>2)&1;
+    int rook=(i>>7)&1;
+    int prook=(i>>1)&1;
+    int gold=(i>>0)&1;
+    int newIndex=ppawn|(plance<<1)|(pknight<<2)|(psilver<<3)|(pbishop<<4)|
+      (prook<<5)|(gold<<6)|(pawn<<7)|(lance<<8)|(knight<<9)|(silver<<10)|
+      (bishop<<11)|(rook<<12);
+    PtypeCombination::on_board_table[newIndex]=orig_table[i];
+  }
+}
+
+void osl::eval::experimental::
+PtypeCombinationOnBoardY::setUp(const Weights &weights)
+{
+  static CArray<MultiInt, 73728> orig_table;
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s = 0; s < NStages; ++s)
+    {
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+    }
+  }
+  for (int y = 0; y < 9; ++y)
+  {
+    for(int i=0;i<8192;i++){
+      int pawn=(i>>12)&1;
+      int ppawn=(i>>6)&1;
+      int lance=(i>>11)&1;
+      int plance=(i>>5)&1;
+      int knight=(i>>10)&1;
+      int pknight=(i>>4)&1;
+      int silver=(i>>9)&1;
+      int psilver=(i>>3)&1;
+      int bishop=(i>>8)&1;
+      int pbishop=(i>>2)&1;
+      int rook=(i>>7)&1;
+      int prook=(i>>1)&1;
+      int gold=(i>>0)&1;
+      int newIndex=y*(1<<13)+(ppawn|(plance<<1)|(pknight<<2)|(psilver<<3)|(pbishop<<4)|
+			      (prook<<5)|(gold<<6)|(pawn<<7)|(lance<<8)|(knight<<9)|(silver<<10)|
+			      (bishop<<11)|(rook<<12));
+      PtypeCombination::on_board_y_table[newIndex]=orig_table[y*(1<<13)+i];
+    }
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+PtypeCombination::eval(const NumEffectState &state,
+		       unsigned int ptypeo_mask,
+		       unsigned int ptypeo_board_mask)
+{
+  return evalOne<BLACK>(state, ptypeo_mask, ptypeo_board_mask) +
+    evalOne<WHITE>(state, ptypeo_mask, ptypeo_board_mask);
 }
 
 
@@ -2560,13 +2691,15 @@ namespace osl
 				CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 				CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
 				MultiInt &last_value_and_out,
-				unsigned int &ptypeo_mask);
+				unsigned int &ptypeo_mask,
+				unsigned &ptypeo_board_mask);
       template void PtypeCount::
       evalWithUpdateBang<WHITE>(const NumEffectState &state,Move last_move,
 				CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 				CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
 				MultiInt &last_value_and_out,
-				unsigned int &ptypeo_mask);
+				unsigned int &ptypeo_mask,
+				unsigned int & ptypeo_board_mask);
 #ifndef MINIMAL
       template class PawnAndEmptyAndPiece<true>;
       template class PawnAndEmptyAndPiece<false>;
