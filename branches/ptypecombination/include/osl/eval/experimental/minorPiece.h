@@ -69,9 +69,9 @@ namespace osl
 	}
       public:
 	static MultiInt value(
-			 int attack_index, int defense_index, 
-			 int attack_index_y, int defense_index_y,
-			 int attack_index_x, int defense_index_x)
+	  int attack_index, int defense_index, 
+	  int attack_index_y, int defense_index_y,
+	  int attack_index_x, int defense_index_x)
 	{
 	  return (attack_table[attack_index] +
 		  defense_table[defense_index] +
@@ -81,9 +81,9 @@ namespace osl
 		  x_table[defense_index_x]);
 	}
 	static MultiInt standValue(
-			      int attack_index, int defense_index, 
-			      int attack_index_y, int defense_index_y,
-			      int attack_index_x, int defense_index_x)
+	  int attack_index, int defense_index, 
+	  int attack_index_y, int defense_index_y,
+	  int attack_index_x, int defense_index_x)
 	{
 	  return (stand_table[attack_index] +
 		  stand_table[defense_index + 9] +
@@ -95,8 +95,8 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
  	static MultiInt evalWithUpdate(const NumEffectState &state,
- 					     Move moved,
- 					     MultiInt &last_value)
+				       Move moved,
+				       MultiInt &last_value)
 	{
 	  const Player altP=PlayerTraits<P>::opponent;
 	  Ptype captured = moved.capturePtype();
@@ -402,7 +402,7 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
 	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
-				  MultiInt const& last_value);
+				       MultiInt const& last_value);
       private:
 	static CArray<MultiInt, 144> table;
 	static int index(const Piece piece)
@@ -424,7 +424,7 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
 	static MultiInt evalWithUpdate(const NumEffectState &, Move moved,
-				  MultiInt const& last_value);
+				       MultiInt const& last_value);
       private:
 	static CArray<MultiInt, 80> table;
 	static int index(const Piece piece)
@@ -594,9 +594,9 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
 	template<Player P>
 	static MultiInt evalWithUpdate(const NumEffectState &state,
-					Move moved,
-					const CArray2d<int, 2, 9> &pawns,
-					const MultiInt &last_value);
+				       Move moved,
+				       const CArray2d<int, 2, 9> &pawns,
+				       const MultiInt &last_value);
       private:
 	static int index(Player P, PtypeO up, PtypeO up_up)
 	{
@@ -665,10 +665,10 @@ namespace osl
 	  MultiIntPair &last_value_and_out);
 	template <int Sign>
 	static void adjust(int black, int white,
-			int black_turn_king_attack,
-			int black_turn_king_defense,
-			int white_turn_king_attack,
-			int white_turn_king_defense,
+			   int black_turn_king_attack,
+			   int black_turn_king_defense,
+			   int white_turn_king_attack,
+			   int white_turn_king_defense,
 			   MultiIntPair &result);
       private:
 	static int index(bool same_turn, bool has_support, Ptype ptype)
@@ -1080,7 +1080,7 @@ namespace osl
 	    {
 	      evalOnePiece<P != BLACK>(P, attacked.ptype(),
 				       moved.oldPtype(),
-			       new_mask[P].test(attacked.number()),
+				       new_mask[P].test(attacked.number()),
 				       result);
 	      attack_old_mask.reset(p.number());
 	    }
@@ -1141,7 +1141,9 @@ namespace osl
 	  Move last_move,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
 	  CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,
-	  MultiInt &last_value_and_out,unsigned int &ptypeo_mask);
+	  MultiInt &last_value_and_out,
+	  unsigned int &ptypeo_mask,
+	  unsigned int &ptypeo_baord_mask);
       private:
 	static int indexCount(Ptype ptype, int count)
 	{
@@ -1315,7 +1317,7 @@ namespace osl
 	enum { ONE_DIM = 1215, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
 	static MultiInt eval(const NumEffectState &state,
-			      const CArray2d<int, 2, 3> &gs_count);
+			     const CArray2d<int, 2, 3> &gs_count);
       private:
 	template <Player Defense>
 	static int index(const Position king, int distance0, int count)
@@ -1326,7 +1328,7 @@ namespace osl
 	}
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
-				 const CArray2d<int, 2, 3> &gs_count);
+				const CArray2d<int, 2, 3> &gs_count);
 	template <Player Defense>
 	static int indexCombination(const Position king, int count0,
 			     int count1, int count2)
@@ -1350,23 +1352,71 @@ namespace osl
 
       class PtypeCombination
       {
+	friend class PtypeCombinationY;
+	friend class PtypeCombinationOnBoard;
+	friend class PtypeCombinationOnBoardY;
       public:
 	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
-	static MultiInt eval(unsigned int ptypeo_mask);
+	static MultiInt eval(const NumEffectState &state,
+			     unsigned int ptypeo_mask,
+			     unsigned int ptypeo_board_mask);
       private:
 	template <Player P>
-	static MultiInt evalOne(unsigned int ptypeo_mask)
+	static int ptypeIndex(unsigned int ptypeo_mask)
 	{
 	  int index = 0;
 	  if (P==BLACK) index=((ptypeo_mask>>19)&0x1fc0)|((ptypeo_mask>>18)&0x3f);
 	  else index=((ptypeo_mask>>3)&0x1fc0)|((ptypeo_mask>>2)&0x3f);
+	  return index;
+	}
+	template <Player P>
+	static MultiInt evalOne(const NumEffectState &state,
+				const unsigned int ptypes,
+				const unsigned int on_board)
+	{
+	  const int index = ptypeIndex<P>(ptypes);
+	  const int index_y =
+	    (P == BLACK ? state.getKingPosition<P>().y() - 1 : 9 - state.getKingPosition<P>().y()) * (1 << 13) + index;
+
+	  const int on_board_index = ptypeIndex<P>(on_board);
+	  const int on_board_index_y =
+	    (P == BLACK ? state.getKingPosition<P>().y() - 1 : 9 - state.getKingPosition<P>().y()) * (1 << 13) + on_board_index;
 	  if (P == BLACK)
-	    return table[index];
+	    return table[index] + y_table[index_y] +
+	      on_board_table[on_board_index] +
+	      on_board_y_table[on_board_index_y];
 	  else
-	    return -table[index];
+	    return -(table[index] + y_table[index_y] +
+		     on_board_table[on_board_index] +
+		     on_board_y_table[on_board_index_y]);
 	}
 	static CArray<MultiInt, 8192> table;
+	static CArray<MultiInt, 73728> y_table;
+	static CArray<MultiInt, 8192> on_board_table;
+	static CArray<MultiInt, 73728> on_board_y_table;
+      };
+      class PtypeCombinationY
+      {
+      public:
+	enum { ONE_DIM = 8192 * 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
+      };
+      class PtypeCombinationOnBoard
+      {
+      public:
+	enum { ONE_DIM = 8192, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
+      };
+      class PtypeCombinationOnBoardY
+      {
+      public:
+	enum { ONE_DIM = 8192 * 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const CArray2d<int, 2, PTYPE_SIZE> &ptypes);
       };
     }
   }

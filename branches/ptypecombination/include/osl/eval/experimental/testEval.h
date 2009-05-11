@@ -105,7 +105,7 @@ namespace osl
 	CArray<PieceMask, 2> effected_mask_for_attacked;
 	CArray<PieceMask, 40> attacked_mask;
 	CArray2d<int, 2, PTYPE_SIZE> ptype_count, ptype_board_count;
-	unsigned int ptypeo_mask;
+	unsigned int ptypeo_mask, ptypeo_board_mask;
 	static const int ROUND_UP = 2;
 	static int roundUp(int v)
 	{

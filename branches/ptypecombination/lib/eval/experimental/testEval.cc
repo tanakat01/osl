@@ -295,6 +295,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NumPiecesBetweenBishopAndKingSelf>(is);
   read_count += setUpOne<NumPiecesBetweenBishopAndKingOpp>(is);
   read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(is);
+  read_count += setUpOne<PtypeCombinationY>(is);
+  read_count += setUpOne<PtypeCombinationOnBoard>(is);
+  read_count += setUpOne<PtypeCombinationOnBoardY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -358,6 +361,7 @@ TestEval::TestEval(const NumEffectState &state)
 
   ptype_count.fill(0);
   ptypeo_mask=0u;
+  ptypeo_board_mask=0u;
   ptype_board_count.fill(0);
   for (int i = 0; i < Piece::SIZE; ++i)
   {
@@ -367,7 +371,10 @@ TestEval::TestEval(const NumEffectState &state)
     ++ptype_count[piece.owner()][piece.ptype()];
     ptypeo_mask |= 1<<(piece.ptypeO()-PTYPEO_MIN);
     if (piece.isOnBoard())
+    {
       ++ptype_board_count[piece.owner()][piece.ptype()];
+      ptypeo_board_mask |= 1<<(piece.ptypeO()-PTYPEO_MIN);
+    }
   }
   non_pawn_stand_count.fill(0);
   for (size_t i = 0; i < osl::PieceStand::order.size(); ++i)
@@ -497,7 +504,9 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(state,
 							  gs_near_king_count);
-  recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
+  recalculated_stage_value += PtypeCombination::eval(state,
+						     ptypeo_mask,
+						     ptypeo_board_mask);
   recalculated_stage_value += PieceStandCombinationBoth::eval(state);
   king25_both_side[BLACK]=King25BothSide::evalOne<BLACK>(state,black_vertical);
   king25_both_side[WHITE]=King25BothSide::evalOne<WHITE>(state,white_vertical);
@@ -939,10 +948,12 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   knight_head = KnightHead::eval(new_state);
   rook_promote_defense = RookPromoteDefense::eval(new_state);
   PtypeCount::evalWithUpdateBang<P>(new_state,
-				 last_move, ptype_count, ptype_board_count,
-				 ptype_count_value,ptypeo_mask);
+				    last_move, ptype_count, ptype_board_count,
+				    ptype_count_value,
+				    ptypeo_mask, ptypeo_board_mask);
   PtypeYPawnY::evalWithUpdateBang<P>(new_state, last_move,pawns, ptype_y_pawn_y);
-  recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
+  recalculated_stage_value += PtypeCombination::eval(new_state, ptypeo_mask,
+						     ptypeo_board_mask);
   bishop_and_king = NumPiecesBetweenBishopAndKing::eval(new_state);
   invalidateCache();
 }
