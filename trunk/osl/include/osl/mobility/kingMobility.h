@@ -6,21 +6,27 @@
 #include "osl/misc/carray.h"
 #include "osl/player.h"
 
+#ifndef OSL_NO_SSE
 #ifndef USE_SSE
 #define USE_SSE 1
 #define USE_SSE41 0
+#endif
 #endif
 
 namespace osl
 {
   namespace mobility
   {
+#if USE_SSE
     typedef long long v2di __attribute__ ((vector_size (16)));
+#endif
     class KingMobility{
       union b128{
 	CArray<CArray<unsigned char,8>,2> uc16;
 	unsigned long long ul[2];
+#if USE_SSE
 	v2di v2;
+#endif
       } v __attribute__((aligned(16)));
     public:
       KingMobility() {
@@ -32,7 +38,11 @@ namespace osl
 	return v.uc16[p];
       }
       KingMobility& operator=(KingMobility const& km){
+#if USE_SSE
 	v.v2=km.v.v2;
+#else
+	v.uc16=km.v.uc16;
+#endif
 	return *this;
       }
       bool operator==(KingMobility const& km) const{
@@ -47,7 +57,7 @@ namespace osl
   using mobility::KingMobility;
 }
 #endif /* _KING_MOBILITY_H */
-  // ;;; Local Variables:
-  // ;;; mode:c++
-  // ;;; c-basic-offset:2
-  // ;;; End:
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
