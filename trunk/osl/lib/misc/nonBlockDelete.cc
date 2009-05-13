@@ -104,7 +104,11 @@ osl::misc::
 NonBlockDelete::~NonBlockDelete()
 {
   finish = true;
-  sleep(1);
+#ifdef _WIN32
+  boost::this_thread::sleep(boost::posix_time::seconds(1));
+#else
+  sleep(1); // sec
+#endif
   queue->condition.notify_one();
   queue->thread->join();
   delete queue->thread;
