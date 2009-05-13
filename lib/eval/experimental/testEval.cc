@@ -9,6 +9,7 @@
 #include "osl/eval/experimental/king8.h"
 #include "osl/eval/experimental/progress.h"
 #include "osl/effect_util/pin.h"
+#include "osl/misc/random.h"
 #include "osl/oslConfig.h"
 #include "osl/pieceStand.h"
 
@@ -27,7 +28,7 @@ namespace
     osl::eval::experimental::Weights weights(Eval::DIM);
     for (size_t i = 0; i < weights.dimension(); ++i)
     {
-      weights.setValue(i, (random() % 1024)-512);
+      weights.setValue(i, (osl::misc::random() % 1024)-512);
     }
     Eval::setUp(weights);
   }
@@ -37,7 +38,7 @@ namespace
     osl::eval::experimental::Weights weights(Eval::DIM);
     for (size_t i = 0; i < weights.dimension(); ++i)
     {
-      weights.setValue(i, (random() % 1024)-512);
+      weights.setValue(i, (osl::misc::random() % 1024)-512);
     }
     Eval::setUp(weights, stage);
   }
