@@ -12,6 +12,8 @@
 #   include <sys/types.h>
 #   include <sys/sysctl.h>
 #   include <unistd.h>
+#elif defined(_WIN32)
+#   include <windows.h>
 #endif
 
 int osl::misc::
@@ -28,20 +30,26 @@ ncores() {
   if(kr == KERN_SUCCESS) {
     cpuCount = hostinfo.avail_cpus;
   }
-#endif
-
-#if 0
-#if defined(__WIN32) || defined(__WIN64)
+#elif defined( __FreeBSD__)
+  cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
+#elif defined(_WIN32)
   {
-    SYSTEM_INFO    si;
-    GetSystemInfo(&si);
+    typedef void (WINAPI *PGNSI)(LPSYSTEM_INFO);
+    SYSTEM_INFO si;
+    PGNSI pGNSI = NULL;
+#   ifndef __MINGW32__
+    pGNSI = (PGNSI)GetProcAddress(GetModuleHandle(TEXT("kernel32.dll")),  
+                                  "GetNativeSystemInfo"); // The system frees it.
+#   endif
+    if(NULL != pGNSI){
+        pGNSI(&si);
+    }else{
+        GetSystemInfo(&si);
+    }
     cpuCount = si.dwNumberOfProcessors;
   }
-#endif
-#endif
-
-#ifdef __FreeBSD__
-  cpuCount = sysconf(_SC_NPROCESSORS_ONLN);
+#else
+  std::cerr << "Unknown #cores. Use the default value: " << cpuCount << "\n";
 #endif
 
   assert(cpuCount > 0);
