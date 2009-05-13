@@ -4,6 +4,7 @@ project
 
 build-project debug ;
 build-project eval ;
+build-project misc ;
 build-project opening ;
 build-project performance ;
 build-project progress ;
