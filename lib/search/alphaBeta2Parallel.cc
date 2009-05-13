@@ -191,7 +191,12 @@ threadStart()
 	std::cerr << e.what() << "\n";
       }
       std::cerr << "wait for thread " << i << " started\n";
-      usleep((j+1)*100000);
+      const int microseconds = (j+1)*100000;
+#ifdef _WIN32
+      boost::this_thread::sleep(boost::posix_time::microseconds(microseconds);
+#else
+      usleep(microseconds);
+#endif
       NonBlockDelete::deleteAll();
     }
     if (j == max_retry)
