@@ -7,9 +7,9 @@
 #include "osl/player.h"
 
 #ifndef OSL_NO_SSE
-#ifndef USE_SSE
-#define USE_SSE 1
-#define USE_SSE41 0
+#ifndef OSL_USE_SSE
+#define OSL_USE_SSE 1
+#define OSL_USE_SSE41 0
 #endif
 #endif
 
@@ -17,14 +17,14 @@ namespace osl
 {
   namespace mobility
   {
-#if USE_SSE
+#if OSL_USE_SSE
     typedef long long v2di __attribute__ ((vector_size (16)));
 #endif
     class KingMobility{
       union b128{
 	CArray<CArray<unsigned char,8>,2> uc16;
 	unsigned long long ul[2];
-#if USE_SSE
+#if OSL_USE_SSE
 	v2di v2;
 #endif
       } v __attribute__((aligned(16)));
@@ -38,7 +38,7 @@ namespace osl
 	return v.uc16[p];
       }
       KingMobility& operator=(KingMobility const& km){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v2=km.v.v2;
 #else
 	v.uc16=km.v.uc16;
@@ -46,7 +46,7 @@ namespace osl
 	return *this;
       }
       bool operator==(KingMobility const& km) const{
-#if USE_SSE41
+#if OSL_USE_SSE41
 	return __builtin_ia32_ptestz128(v.v2,km.v.v2);
 #else
 	return ((v.ul[0]^km.v.ul[0])|(v.ul[1]^km.v.ul[1]))==0;

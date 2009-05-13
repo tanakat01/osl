@@ -11,8 +11,8 @@
 #endif
 #ifndef OSL_NO_SSE
 #if (defined __x86_64) || (defined i386)
-#  ifndef USE_SSE
-#    define USE_SSE 1
+#  ifndef OSL_USE_SSE
+#    define OSL_USE_SSE 1
 #  endif
 #else
 #  warning "TripleInt without SSE"
@@ -45,7 +45,7 @@ namespace osl
 	clear();
       }
       TripleInt(TripleInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=si.v.v4;
 #else
 	for(int i=0;i<3;i++) v.iv[i]=si.v.iv[i];
@@ -53,7 +53,7 @@ namespace osl
       }
       void clear()
       {
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v2=__builtin_ia32_pxor128(v.v2,v.v2);
 #else
 	for(int i=0;i<3;i++) v.iv[i]=0;
@@ -67,7 +67,7 @@ namespace osl
       }
       TripleInt operator-() const{
 	TripleInt ret;
-#if USE_SSE
+#if OSL_USE_SSE
 	ret.v.v4=__builtin_ia32_psubd128(ret.v.v4,v.v4);
 #else
 	for(int i=0;i<3;i++) ret.v.iv[i]= -v.iv[i];
@@ -75,7 +75,7 @@ namespace osl
 	return ret;
       }
       TripleInt& operator+=(TripleInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=__builtin_ia32_paddd128(v.v4,si.v.v4);
 #else
 	for(int i=0;i<3;i++) v.iv[i]+=si.v.iv[i];
@@ -83,7 +83,7 @@ namespace osl
 	return *this;
       }
       TripleInt& operator-=(TripleInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=__builtin_ia32_psubd128(v.v4,si.v.v4);
 #else
 	for(int i=0;i<3;i++) v.iv[i]-=si.v.iv[i];

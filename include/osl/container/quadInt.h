@@ -11,7 +11,9 @@
 #endif
 #ifndef OSL_NO_SSE
 #if (defined __x86_64) || (defined i386)
-#  define USE_SSE 1
+#  ifndef OSL_USE_SSE
+#  define OSL_USE_SSE 1
+#  endif
 #else
 #  warning "QuadInt without SSE"
 #endif
@@ -25,7 +27,7 @@ namespace osl
 {
   namespace container
   {
-#ifdef USE_SSE
+#ifdef OSL_USE_SSE
 #  ifdef __INTEL_COMPILER
     typedef __m128i v4si;
     typedef __m128d v2di;
@@ -39,12 +41,12 @@ namespace osl
       union XMM{
 	CArray<int,4> iv;
 	CArray<long long,2> llv;
-#ifdef USE_SSE
+#ifdef OSL_USE_SSE
 	v4si v4;
 	v2di v2;
 #endif
       } v
-#ifdef USE_SSE
+#ifdef OSL_USE_SSE
       __attribute__((aligned(16)))
 #endif
 	;
@@ -52,7 +54,7 @@ namespace osl
 	clear();
       }
       QuadInt(QuadInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=si.v.v4;
 #else
 	v.llv = si.v.llv;
@@ -60,7 +62,7 @@ namespace osl
       }
       QuadInt& operator=(QuadInt const& si) 
       {
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=si.v.v4;
 #else
 	v.llv = si.v.llv;
@@ -83,7 +85,7 @@ namespace osl
 	return ret;
       }
       QuadInt& operator+=(QuadInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=__builtin_ia32_paddd128(v.v4,si.v.v4);
 #else
 	for(int i=0;i<4;i++) v.iv[i]+=si.v.iv[i];
@@ -91,7 +93,7 @@ namespace osl
 	return *this;
       }
       QuadInt& operator-=(QuadInt const& si){
-#if USE_SSE
+#if OSL_USE_SSE
 	v.v4=__builtin_ia32_psubd128(v.v4,si.v.v4);
 #else
 	for(int i=0;i<4;i++) v.iv[i]-=si.v.iv[i];
