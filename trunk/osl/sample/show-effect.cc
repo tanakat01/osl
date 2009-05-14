@@ -4,7 +4,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/record/csa.h"
 #include <iostream>
-
+#include <cstdio>
 using namespace osl;
 Position target(5,8);
 
