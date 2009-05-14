@@ -90,9 +90,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
 	eval/experimental/weights.o \
-	eval/experimental/ptypeAttackedLong.o eval/experimental/fromEffect.o \
-	eval/experimental/ptypePosition.o eval/experimental/kingArea.o \
-	eval/experimental/midgameEval.o eval/experimental/piecePair.o \
+	eval/experimental/piecePair.o \
 	eval/experimental/testEval.o eval/experimental/pieceEval.o \
 	eval/experimental/pin.o eval/experimental/pieceStand.o \
 	eval/experimental/mobility.o eval/experimental/kingTable.o \
