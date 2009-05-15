@@ -854,6 +854,32 @@ namespace osl
 	enum { ONE_DIM = 73728, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
+
+      class King25Effect3
+      {
+      public:
+	enum { ONE_DIM = 2400, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray<PieceMask, 2> &king25_mask);
+      private:
+	static int index(int piece_count, bool with_knight,
+			 int stand_count, bool with_knight_on_stand,
+			 int attacked_count)
+	{
+	  assert(piece_count >= 0 && piece_count <= 9);
+	  assert(stand_count >= 0 && stand_count <= 9);
+	  assert(attacked_count >= 0 && attacked_count <= 5);
+	  return (piece_count + 10 *
+		  ((with_knight ? 1 : 0) + 2 *
+		   (stand_count + 10 * ((with_knight_on_stand ? 1 : 0) +
+					2 * attacked_count))));
+	}
+	template <osl::Player Attack>
+	static MultiInt evalOne(const NumEffectState &state,
+				PieceMask king25);
+	static CArray<MultiInt, 2400> table;
+      };
     }
   }
 }

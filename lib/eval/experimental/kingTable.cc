@@ -1670,6 +1670,72 @@ King25BothSide::eval(const NumEffectState &state,
   return evalOne<BLACK>(state,black)-evalOne<WHITE>(state,white);
 }
 
+osl::misc::CArray<MultiInt, 2400>
+osl::eval::experimental::King25Effect3::table;
+
+void osl::eval::experimental::King25Effect3::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+template <osl::Player Attack>
+osl::MultiInt osl::eval::experimental::
+King25Effect3::evalOne(const NumEffectState &state,
+		       PieceMask king25)
+{
+  king25 = king25 & state.getOnBoardMask(Attack);
+  const PieceMask promoted_mask = (king25 & state.promotedPieces());
+  const bool with_knight =
+    (king25 & ~state.promotedPieces()).selectBit<KNIGHT>().any();
+  king25.clearBit<KNIGHT>();
+  king25.clearBit<LANCE>();
+  king25.clearBit<PAWN>();
+  king25 = king25 | promoted_mask;
+  const int piece_count = std::min(9, king25.countBit());
+  const int stand_count = std::min(9,
+				   state.countPiecesOnStand<ROOK>(Attack) +
+				   state.countPiecesOnStand<BISHOP>(Attack) +
+				   state.countPiecesOnStand<GOLD>(Attack) +
+				   state.countPiecesOnStand<SILVER>(Attack));
+  const bool stand_with_knight = state.hasPieceOnStand<KNIGHT>(Attack);
+  const Player Defense = PlayerTraits<Attack>::opponent;
+  PieceMask attacked =
+    state.effectedMask(Attack) & state.getOnBoardMask(Defense);
+  attacked.clearBit<KNIGHT>();
+  attacked.clearBit<LANCE>();
+  attacked.clearBit<PAWN>();
+  PieceMask attacking;
+  while (attacked.any())
+  {
+    const Piece piece = state.getPieceOf(attacked.takeOneBit());
+    attacking = attacking | state.getEffect(piece.position());
+  }
+  attacking = (attacking & state.getOnBoardMask(Attack) & ~king25);
+  const int attacked_count = std::min(5, attacking.countBit());
+  if (Attack == BLACK)
+  {
+    return table[index(piece_count, with_knight,
+		       stand_count, stand_with_knight, attacked_count)];
+  }
+  else
+  {
+    return -table[index(piece_count, with_knight,
+			stand_count, stand_with_knight, attacked_count)];
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+King25Effect3::eval(const NumEffectState &state,
+		    const CArray<PieceMask, 2> &king25_mask)
+{
+  return evalOne<BLACK>(state, king25_mask[WHITE]) +
+    evalOne<WHITE>(state, king25_mask[BLACK]);
+}
+
 
 namespace osl
 {
