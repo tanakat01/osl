@@ -386,13 +386,14 @@ DualDfpn::writeRootHistory(const RepetitionCounter& counter,
 			   const MoveStack& moves,
 			   const SimpleState& /*state*/, Player attack)
 {
+  // TODO: 局面表をクリアしてしまうと忘れられる => DualDfpn 内で記憶するした方が良い
   Dfpn& dfpn = local->dfpn[attack];
   for (int i=0; i<counter.checkCount(attack); ++i)
   {
     const HashKey& key = counter.history().top(i);
     if (key != counter.history().top(0)) // ignore current state
     {
-      dfpn.setVisiting(key);
+      dfpn.setIllegal(key);
     }
     assert(moves.hasLastMove(i+1)); // oops, different index
     if (! moves.hasLastMove(i+1))
