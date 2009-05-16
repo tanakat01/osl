@@ -82,7 +82,7 @@ namespace osl
       Dfpn();
       ~Dfpn();
       void setTable(DfpnTable *new_table) { table = new_table; }
-      void setVisiting(const HashKey& key);
+      void setIllegal(const HashKey& key);
       void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
       
       const ProofDisproof 
