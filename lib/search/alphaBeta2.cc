@@ -1384,7 +1384,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
     const MoveLogProb& m = moves[i];
 #ifndef MINIMAL
     if (OslConfig::usiMode())
-      UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
+      UsiReporter::rootMove(m.getMove());
 #endif
     const int result = alphaBetaSearch<P>(m, window, false);
     if (eval::betterThan(P, result, best_value)) {
@@ -1599,7 +1599,8 @@ computeBestMoveIteratively(int limit, const int step,
   }
   catch (std::exception& e)
   {
-    std::cerr << "std exception " << e.what() << "\n";
+    if (! OslConfig::usiMode())
+      std::cerr << "std exception " << e.what() << "\n";
   }
   catch (...)
   {
@@ -1864,7 +1865,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const MoveLogProb& m = moves[i];
 #ifndef MINIMAL
       if (OslConfig::usiMode())
-	UsiReporter::rootMove(m.getMove(), this->nodeCount(), this->elapsed());
+	UsiReporter::rootMove(m.getMove());
 #endif
       const int result = this->template alphaBetaSearch<P>(m, window, true);
       if (eval::betterThan(P, result, best_value)) {

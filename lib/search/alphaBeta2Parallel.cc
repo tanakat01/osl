@@ -668,6 +668,12 @@ examineMovesRootPar(int tree_id)
   for (MoveLogProb m = shared->nextMove(tree_id).first; 
        m.validMove() && ! stopping();
        m = shared->nextMove(tree_id).first) {
+#ifndef MINIMAL
+    if (OslConfig::usiMode()) {
+      boost::mutex::scoped_lock lk(shared->lock_io);      
+      UsiReporter::rootMove(m.getMove());
+    }
+#endif
     try {
       if (my_turn == BLACK)
 	testMoveRoot<BLACK>(tree_id, m);
