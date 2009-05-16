@@ -60,6 +60,10 @@ GameManager::load(const char *csa_filename, bool verbose)
   state.reset(new GameState(csa_file.getInitialState()));
   logger->init(csa_file.getRecord().getPlayer(BLACK).c_str(), 
 	       csa_file.getRecord().getPlayer(WHITE).c_str(), state->state());
+  if (player(BLACK))
+    player(BLACK)->setInitialState(state->state());
+  if (player(WHITE))
+    player(WHITE)->setInitialState(state->state());
   vector<Move> moves;
   vector<int> times;
   csa_file.getRecord().getMoves(moves, times);

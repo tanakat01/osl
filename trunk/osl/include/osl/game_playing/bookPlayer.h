@@ -19,6 +19,7 @@ namespace osl
       boost::scoped_ptr<ComputerPlayer> searcher;
       int book_limit;
       int current_moves;
+      bool valid_initial_position;
     public:
       /** 所有権移転: new したものを渡すこと */
       BookPlayer(OpeningBookTracer*, ComputerPlayer*);
@@ -28,6 +29,7 @@ namespace osl
       /** 何手まで定跡を使うかを設定. -1 なら無限大 */
       void setBookLimit(int new_limit);
 
+      void setInitialState(const NumEffectState&);
       void pushMove(Move m);
       void popMove();
       const MoveWithComment selectBestMove(const GameState&, int seconds, int elapsed,

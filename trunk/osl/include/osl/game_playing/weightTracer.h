@@ -29,7 +29,6 @@ namespace osl
       WeightedBook& book;
       int state_index, start_index;
       Player turn;
-      bool verbose;
       osl::stack<int> state_stack;
       const osl::Move selectMoveAtRandom(const std::vector<osl::record::opening::WMove>& moves) const;
       const int weight_coef_for_the_initial_move;

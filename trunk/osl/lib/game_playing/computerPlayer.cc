@@ -24,6 +24,11 @@ ComputerPlayer::allowSpeculativeSearch(bool value)
   speculative_search_allowed = value;
 }
 
+void osl::game_playing::
+ComputerPlayer::setInitialState(const NumEffectState&)
+{
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::

@@ -16,10 +16,11 @@ WeightTracer::WeightTracer(WeightedBook& b, bool v,
                            const int weight_coef_for_the_initial_move,
                            const int weight_coef)
   : book(b), state_index(b.getStartState()), start_index(b.getStartState()),
-    turn(BLACK), verbose(v),
+    turn(BLACK), 
     weight_coef_for_the_initial_move(weight_coef_for_the_initial_move),
     weight_coef(weight_coef)
 {
+  verbose = v;
 }
 
 osl::game_playing::
@@ -27,7 +28,7 @@ WeightTracer::WeightTracer(const WeightTracer& copy)
   : OpeningBookTracer(copy),
     book(copy.book), state_index(copy.state_index), 
     start_index(copy.start_index), turn(copy.turn), 
-    verbose(copy.verbose), state_stack(copy.state_stack),
+    state_stack(copy.state_stack),
     weight_coef_for_the_initial_move(copy.weight_coef_for_the_initial_move),
     weight_coef(copy.weight_coef)
 {

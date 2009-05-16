@@ -4,6 +4,7 @@
 #define GAME_PLAYING_COMPUTERPLAYER_H
 
 #include "osl/search/moveWithComment.h"
+#include "osl/state/numEffectState.h"
 #include "osl/move.h"
 #include "osl/misc/carray.h"
 #include <boost/scoped_ptr.hpp>
@@ -35,6 +36,7 @@ namespace osl
       virtual const MoveWithComment selectBestMove(const GameState&, int seconds, int elapsed,
 						int byoyomi)=0;
 
+      virtual void setInitialState(const NumEffectState&);
       /**
        * 相手時間の探索を許可する (GameManager が操作)
        */
