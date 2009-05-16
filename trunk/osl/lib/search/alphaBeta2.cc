@@ -1799,6 +1799,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	this->shared_root->last_pv.clear();
 	this->shared_root->last_root_move = checkmate_move;
 	this->shared_root->last_root_value_update = this->winByCheckmate(P);
+	this->pv[1].clear();
+	this->updateRootPV(P, std::cerr, this->winByCheckmate(P), checkmate_move);
 	return this->winByCheckmate(P);
       }
     }
