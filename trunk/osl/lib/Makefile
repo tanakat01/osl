@@ -231,4 +231,4 @@ update-headers:
 endif
 
 clean-objects:
-	-rm oslConfig.o
+	if [ -f oslConfig.o ]; then rm oslConfig.o; fi
