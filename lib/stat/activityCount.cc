@@ -50,7 +50,12 @@ ActivityCount::loadBinary(const char *filename, int threshold)
   for (unsigned int i=0; i<length; ++i)
   {
     int occur;
-    fscanf(fp, "%d", &occur);
+    int ret
+#ifdef __GNUC__
+      __attribute__ ((unused))
+#endif
+      = fscanf(fp, "%d", &occur);
+    assert(ret == 1);
     counts[i] = (occur >= threshold) ? 1 : 0;
   }
   fclose(fp);
