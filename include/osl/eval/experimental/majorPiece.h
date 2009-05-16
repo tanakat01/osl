@@ -471,6 +471,7 @@ namespace osl
 	friend class NumPiecesBetweenBishopAndKingSelf;
 	friend class NumPiecesBetweenBishopAndKingOpp;
 	friend class NumPiecesBetweenBishopAndKingAll;
+	friend class NumPiecesBetweenBishopAndKingCombination;
       public:
 	static MultiInt eval(const NumEffectState &state);
       private:
@@ -481,6 +482,7 @@ namespace osl
 	static CArray<MultiInt, 9> self_table;
 	static CArray<MultiInt, 9> opp_table;
 	static CArray<MultiInt, 9> all_table;
+	static CArray<MultiInt, 81> combination_table;
       };
       class NumPiecesBetweenBishopAndKingSelf
       {
@@ -498,6 +500,12 @@ namespace osl
       {
       public:
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class NumPiecesBetweenBishopAndKingCombination
+      {
+      public:
+	enum { ONE_DIM = 81, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
     }

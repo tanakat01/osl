@@ -754,6 +754,7 @@ KingRookBishop::eval(const NumEffectState &state)
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::self_table;
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::opp_table;
 osl::misc::CArray<MultiInt, 9> osl::eval::experimental::NumPiecesBetweenBishopAndKing::all_table;
+osl::misc::CArray<MultiInt, 81> osl::eval::experimental::NumPiecesBetweenBishopAndKing::combination_table;
 
 void osl::eval::experimental::
 NumPiecesBetweenBishopAndKingSelf::setUp(const Weights &weights)
@@ -788,6 +789,17 @@ NumPiecesBetweenBishopAndKingAll::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::experimental::
+NumPiecesBetweenBishopAndKingCombination::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      NumPiecesBetweenBishopAndKing::combination_table[i][s] =
+	weights.value(i + ONE_DIM*s);
+  }
+}
+
 osl::MultiInt osl::eval::experimental::
 NumPiecesBetweenBishopAndKing::eval(const NumEffectState &state)
 {
@@ -807,11 +819,13 @@ NumPiecesBetweenBishopAndKing::eval(const NumEffectState &state)
 		 bishop, self, opp, all);
     if (bishop.owner() == BLACK)
     {
-      result += (self_table[self] + opp_table[opp] + all_table[all]);
+      result += (self_table[self] + opp_table[opp] + all_table[all] +
+		 combination_table[self + 9 * opp]);
     }
     else
     {
-      result -= (self_table[self] + opp_table[opp] + all_table[all]);
+      result -= (self_table[self] + opp_table[opp] + all_table[all] +
+		 combination_table[self + 9 * opp]);
     }
   }
   return result;

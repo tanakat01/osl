@@ -297,6 +297,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NumPiecesBetweenBishopAndKingOpp>(is);
   read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(is);
   read_count += setUpOne<King25Effect3>(is);
+  read_count += setUpOne<NumPiecesBetweenBishopAndKingCombination>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
