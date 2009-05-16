@@ -3,12 +3,14 @@
 #include "osl/game_playing/bookPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/game_playing/openingBookTracer.h"
+#include "osl/record/compactBoard.h"
 #include "osl/container/moveStack.h"
+#include <iostream>
 
 osl::game_playing::
 BookPlayer::
 BookPlayer(OpeningBookTracer *b, ComputerPlayer *s)
-  : book(b), searcher(s), book_limit(-1), current_moves(0)
+  : book(b), searcher(s), book_limit(-1), current_moves(0), valid_initial_position(true)
 {
 }
 
@@ -30,24 +32,36 @@ BookPlayer::setBookLimit(int new_limit)
 }
 
 void osl::game_playing::
+BookPlayer::setInitialState(const NumEffectState& state)
+{
+  SimpleState usual(HIRATE);
+  valid_initial_position = (record::CompactBoard(state).isEqual(record::CompactBoard(usual)));
+  if (book->isVerbose() && !valid_initial_position)
+    std::cerr << "book: end" << "\n";
+}
+
+void osl::game_playing::
 BookPlayer::pushMove(Move m)
 {
   ++current_moves;
-  book->update(m);
+  if (valid_initial_position)
+    book->update(m);
   searcher->pushMove(m);
 }
 void osl::game_playing::
 BookPlayer::popMove()
 {
   --current_moves;
-  book->popMove();
+  if (valid_initial_position)
+    book->popMove();
   searcher->popMove();
 }
 
 bool osl::game_playing::
 BookPlayer::bookAvailable() const
 {
-  return (! book->isOutOfBook())
+  return valid_initial_position 
+    && (! book->isOutOfBook())
     && (book_limit < 0 || current_moves < book_limit);
 }
 

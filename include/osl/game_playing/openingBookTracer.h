@@ -14,7 +14,10 @@ namespace osl
      */
     class OpeningBookTracer
     {
+    protected:
+      bool verbose;
     public:
+      OpeningBookTracer() : verbose(false) {}
       virtual ~OpeningBookTracer();
       /** new したものを返す */
       virtual OpeningBookTracer* clone() const = 0;
@@ -30,6 +33,7 @@ namespace osl
        * 一手前の状態に戻す
        */
       virtual void popMove()=0;
+      bool isVerbose() const { return verbose; }
     };
 
     /**
