@@ -26,11 +26,16 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
   os << "\n";
 }
 void osl::search::
-UsiReporter::rootMove(Move cur, size_t node_count, double elapsed)
+UsiReporter::rootMove(Move cur)
 {
   std::ostream& os = std::cout;
   os << "info currmove " << record::usi::show(cur) << "\n";
-  if (elapsed > 1.0)
+}
+
+void osl::search::
+UsiReporter::timeInfo(size_t node_count, double elapsed)
+{
+  std::ostream& os = std::cout;
     os << "info time " << static_cast<int>(elapsed*1000)
        << " nodes " << node_count << " nps " << node_count/elapsed << "\n";
   os << std::flush;
