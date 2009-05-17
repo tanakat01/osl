@@ -59,6 +59,39 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     effect_y_weight[i] = val;
     ++read_count;
   }
+  weights.resetDimension(25);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_defense_weight[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(225);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(225);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect_defense[i] = val;
+    ++read_count;
+  }
+
+  weights.resetDimension(2025);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect_y[i] = val;
+    ++read_count;
+  }
   weights.resetDimension(Piece::SIZE);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -83,22 +116,6 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     effectstate_weight[i] = val;
     ++read_count;
   }
-  weights.resetDimension(25);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    effect_defense_weight[i] = val;
-    ++read_count;
-  }
-  weights.resetDimension(225);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    effect_per_effect[i] = val;
-    ++read_count;
-  }
   weights.resetDimension(5625);
   for (size_t i = 0; i < weights.dimension(); ++i)
   {
@@ -113,23 +130,6 @@ bool osl::progress::experimental::TestProgress::setUp(const char *filename)
     int val;
     is >> val;
     attack5x5_y_weight[i] = val;
-    ++read_count;
-  }
-  weights.resetDimension(225);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    effect_per_effect_defense[i] = val;
-    ++read_count;
-  }
-
-  weights.resetDimension(2025);
-  for (size_t i = 0; i < weights.dimension(); ++i)
-  {
-    int val;
-    is >> val;
-    effect_per_effect_y[i] = val;
     ++read_count;
   }
   {
