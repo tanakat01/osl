@@ -1,6 +1,8 @@
 #ifndef _LOKI_H
 #define _LOKI_H
 
+#include "osl/player.h"
+
 namespace osl
 {
   namespace misc
@@ -15,9 +17,15 @@ namespace osl
     struct Type2Type{
     }; 
 
+    template<Player P>
+    struct Player2Type{
+      enum { value=P };
+    }; 
+
     struct EmptyType{};
   } // namespace misc
   using misc::Int2Type;
+  using misc::Player2Type;
 } // namespace osl
 #endif
 // ;;; Local Variables:
