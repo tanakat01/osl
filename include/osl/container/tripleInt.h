@@ -3,6 +3,7 @@
 #ifndef EVAL_CONTAINER_TRIPLE_INT_H
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
+#include "osl/misc/align16New.h"
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
 #  define __builtin_ia32_pxor128 _mm_xor_pd
@@ -34,7 +35,7 @@ namespace osl
     typedef int v4si __attribute__ ((vector_size (16)));
     typedef long long v2di __attribute__ ((vector_size (16)));
 #endif
-    struct TripleInt
+    struct TripleInt : public misc::Align16New
     {
       union XMM{
 	CArray<int,4> iv;
@@ -88,6 +89,10 @@ namespace osl
 #else
 	for(int i=0;i<3;i++) v.iv[i]-=si.v.iv[i];
 #endif	  
+	return *this;
+      }
+      TripleInt& operator*=(int scale){
+	for(int i=0;i<3;i++) v.iv[i]*=scale;
 	return *this;
       }
       static size_t size() { return 3; }
