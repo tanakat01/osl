@@ -2,6 +2,9 @@
  */
 #ifndef OSL_EVAL_WEIGHTS_H
 #define OSL_EVAL_WEIGHTS_H
+
+#include "osl/eval/experimental/midgame.h"
+#include "osl/stl/vector.h"
 #include <valarray>
 #include <cassert>
 
@@ -30,6 +33,26 @@ namespace osl
 	  assert(index < dim);
 	  values[index] = value;
 	  assert(values[index] == value);
+	}
+      };
+
+      class MultiWeights
+      {
+      protected:
+	std::vector<MultiInt> values;
+	size_t one_dim;
+      public:
+	explicit MultiWeights(size_t one_dim=0);
+	virtual ~MultiWeights();
+
+	void resetDimension(size_t one_dim);
+	const MultiInt& value(size_t index) const { assert(index < one_dim); return values[index]; }
+	void setRandom();
+	size_t oneDimension() const { return one_dim; }
+	void setValue(size_t index, MultiInt value) 
+	{
+	  assert(index < one_dim);
+	  values[index] = value;
 	}
       };
     }

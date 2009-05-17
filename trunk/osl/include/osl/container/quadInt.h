@@ -3,6 +3,7 @@
 #ifndef EVAL_CONTAINER_QUAD_INT_H
 #define EVAL_CONTAINER_QUAD_INT_H
 #include "osl/misc/carray.h"
+#include "osl/misc/align16New.h"
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
 #  define __builtin_ia32_pxor128 _mm_xor_pd
@@ -36,7 +37,7 @@ namespace osl
     typedef long long v2di __attribute__ ((vector_size (16)));
 #  endif
 #endif
-    struct QuadInt
+    struct QuadInt : public misc::Align16New
     {
       union XMM{
 	CArray<int,4> iv;
