@@ -297,6 +297,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NumPiecesBetweenBishopAndKingOpp>(is);
   read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(is);
   read_count += setUpOne<King25Effect3>(is);
+  read_count += setUpOne<SilverHeadPawnKingRelative>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -476,7 +477,7 @@ TestEval::TestEval(const NumEffectState &state)
   }
 
   kingx_blocked += KingXBlocked::eval(state)+KingXBlockedY::eval(state);
-  const MultiInt silver_retreat = SilverRetreatBoth::eval(state);
+  const MultiInt silver_retreat = SilverFeatures::eval(state);
   const MultiInt gold_retreat = GoldRetreatBoth::eval(state);
   recalculated_stage_value += knight_advance;
   recalculated_stage_value += silver_retreat + gold_retreat;
@@ -760,9 +761,9 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
     knight_advance = KnightAdvance::eval(new_state);
   }
   KingXBlockedBoth::evalWithUpdateBang(new_state, last_move, kingx_blocked);
-  const MultiInt silver_retreat = SilverRetreatBoth::eval(new_state);
+  const MultiInt silver_features = SilverFeatures::eval(new_state);
   const MultiInt gold_retreat = GoldRetreatBoth::eval(new_state);
-  recalculated_stage_value = silver_retreat+gold_retreat;
+  recalculated_stage_value = silver_features+gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
   recalculated_stage_value += AllMajor::eval(black_major_count);
   
@@ -1014,10 +1015,10 @@ osl::eval::experimental::TestEval::debugInfo(const NumEffectState &state)
     GoldRetreat::eval(state)[0];
   debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_ENDING] =
     GoldRetreat::eval(state)[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_OPENING] =
-    SilverRetreat::eval(state)[0];
-  debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_ENDING] =
-    SilverRetreat::eval(state)[EndgameIndex];
+//   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_OPENING] =
+//     SilverRetreat::eval(state)[0];
+//   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_ENDING] =
+//     SilverRetreat::eval(state)[EndgameIndex];
   debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_OPENING] =
     knight_advance[0];
   debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_ENDING] =

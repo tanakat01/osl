@@ -227,13 +227,47 @@ PawnAdvanceAll::evalWithUpdateBang(const osl::state::NumEffectState &state,
 
 
 
-osl::misc::CArray<osl::MultiInt, 9> osl::eval::experimental::SilverRetreat::table;
+osl::misc::CArray<osl::MultiInt, 153>
+osl::eval::experimental::SilverFeatures::head_table;
+osl::misc::CArray<osl::MultiInt, 9>
+osl::eval::experimental::SilverFeatures::retreat_table;
+
+void osl::eval::experimental::
+SilverHeadPawnKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      head_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+SilverFeatures::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
+				state.getKingPosition<WHITE>()}};
+  for (int i = PtypeTraits<SILVER>::indexMin;
+       i < PtypeTraits<SILVER>::indexLimit; ++i)
+  {
+    const Piece silver = state.getPieceOf(i);
+    if (!silver.isOnBoard() || silver.isPromoted()) continue;
+    if (silver.owner()==BLACK){
+      result += evalOne<BLACK>(state, silver, kings);
+    }
+    else{
+      result -= evalOne<WHITE>(state, silver, kings);
+    }
+  }
+  return result;
+}
 
 template<osl::Player P>
 inline
 bool osl::eval::experimental::
-SilverRetreatBase::canRetreat(const osl::state::NumEffectState &state,
-			      const osl::Piece silver)
+SilverFeatures::canRetreat(const osl::state::NumEffectState &state,
+			   const osl::Piece silver)
 {
   assert(silver.isOnBoard() && !silver.isPromoted());
   assert(silver.owner()==P);
@@ -261,53 +295,8 @@ void osl::eval::experimental::
 SilverRetreat::setUp(const Weights &weights, int stage)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
-    table[i][stage] = weights.value(i);
+    retreat_table[i][stage] = weights.value(i);
   }
-}
-
-osl::MultiInt osl::eval::experimental::SilverRetreat::eval(
-  const NumEffectState &state)
-{
-  MultiInt result;
-  for (int i = PtypeTraits<SILVER>::indexMin;
-       i < PtypeTraits<SILVER>::indexLimit; ++i)
-  {
-    const Piece silver = state.getPieceOf(i);
-    if(!silver.isOnBoard() || silver.isPromoted()) continue;
-    if(silver.owner()==BLACK){
-      if(!canRetreat<BLACK>(state,silver))
-	result += table[index(BLACK, silver.position())];
-    }
-    else{
-      if(!canRetreat<WHITE>(state,silver))
-	result += table[index(WHITE, silver.position())];
-    }
-  }
-  return result;
-}
-const osl::MultiInt osl::eval::experimental::SilverRetreatBoth::
-eval(const NumEffectState &state)
-{
-  MultiInt result;
-  for (int i = PtypeTraits<SILVER>::indexMin;
-       i < PtypeTraits<SILVER>::indexLimit; ++i)
-  {
-    const Piece silver = state.getPieceOf(i);
-    if(!silver.isOnBoard() || silver.isPromoted()) continue;
-    if(silver.owner()==BLACK){
-      if(!canRetreat<BLACK>(state,silver)){
-	const int silver_index = index(BLACK, silver.position());
-	result += SilverRetreat::table[silver_index];
-      }
-    }
-    else{
-      if(!canRetreat<WHITE>(state,silver)){
-	const int silver_index = index(WHITE, silver.position());
-	result -= SilverRetreat::table[silver_index];
-      }
-    }
-  }
-  return result;
 }
 
 
@@ -2393,23 +2382,11 @@ osl::eval::experimental::GoldAndSilverNearKing::combination_table;
 void osl::eval::experimental::
 GoldAndSilverNearKing::setUp(const Weights &weights)
 {
-  CArray<MultiInt, 1215> orig_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+      table[i][s] = weights.value(i + ONE_DIM*s);
   }
-  for(int king_x=1;king_x<=5;king_x++)
-    for(int king_y=1;king_y<=9;king_y++)
-      for(int distance0=0;distance0<=2;distance0++)
-	for(int count=0;count<=8;count++){
-	  int index=king_x + 5 * (king_y + 9 * (distance0 + 3 * count));
-	  if(index>=1215)
-	  index=king_x  + 5 * (king_y + 9 * (distance0 + 3 * (count-1)));
-	  assert(index<1215);
-	  table[king_x - 1 + 5 * (king_y - 1+ 9 * (distance0 + 3 * count))]=
-	    orig_table[index];
-	}
 }
 
 void osl::eval::experimental::
