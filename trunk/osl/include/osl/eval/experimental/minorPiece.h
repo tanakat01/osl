@@ -302,33 +302,64 @@ namespace osl
 	static MultiInt eval(const NumEffectState &state);
       };
 
-      struct SilverRetreatBase
+      class SilverFeatures
       {
-	typedef CArray<MultiInt, 9> table_t;
-	static int index(Player P, Position pos)
+      public:
+	static MultiInt eval(const NumEffectState &state);
+      protected:
+	template <Player P>
+	static int indexRetreat(Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
 	template<Player P>
 	static bool canRetreat(const NumEffectState &state,
 			       const Piece silver);
+	template <Player P>
+	static MultiInt evalOne(const NumEffectState &state,
+				const Piece silver,
+				const CArray<Position, 2> &kings)
+	{
+	  MultiInt result;
+	  if (!canRetreat<P>(state,silver))
+	  {
+	    result += retreat_table[indexRetreat<P>(silver.position())];
+	  }
+	  const Position up =
+	    silver.position() + DirectionPlayerTraits<U, P>::offset();
+	  if (up.isOnBoard())
+	  {
+	    const Piece up_piece = state.getPieceAt(up);
+	    if (up_piece.isEmpty() &&
+		(state.hasEffectByPtype<PAWN>(PlayerTraits<P>::opponent, up) ||
+		 !state.isPawnMaskSet<PlayerTraits<P>::opponent>(silver.position().x())))
+	    {
+	      const int x_diff =
+		std::abs(kings[P].x() - silver.position().x());
+	      const int y_diff = (P == BLACK ?
+				  silver.position().y() - kings[P].y() :
+				  kings[P].y() - silver.position().y());
+	      result += head_table[x_diff + 9 * (y_diff + 8)];
+	    }
+	  }
+	  return result;
+	}
+	static CArray<MultiInt, 153> head_table;
+	static CArray<MultiInt, 9> retreat_table;
       };
-      class SilverRetreatBoth;
-      class SilverRetreat : public SilverRetreatBase
+
+      class SilverHeadPawnKingRelative : public SilverFeatures
+      {
+      public:
+	enum { ONE_DIM = 153, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class SilverRetreat : public SilverFeatures
       {
       public:
 	enum { DIM = 9 };
-      private:
-	friend class SilverRetreatBoth;
-	static table_t table;
-      public:
 	static void setUp(const Weights &weights,int stage);
-	static MultiInt eval(const NumEffectState &state);
-      };
-
-      struct SilverRetreatBoth : public SilverRetreatBase
-      {
-	static const MultiInt eval(const NumEffectState &state);
       };
 
       struct GoldRetreatBase
