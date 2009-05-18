@@ -11,6 +11,9 @@
 using namespace osl;
 
 class AttackDefenceAroundKingTest : public CppUnit::TestFixture 
+#if OSL_WORDSIZE == 32
+		      , public osl::misc::Align16New
+#endif
 {
   NumEffectState state;
   CPPUNIT_TEST_SUITE (AttackDefenceAroundKingTest);

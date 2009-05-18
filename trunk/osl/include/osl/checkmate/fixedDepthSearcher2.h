@@ -8,6 +8,7 @@
 #include "osl/pieceStand.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/fastCopier.h"
+#include "osl/misc/align16New.h"
 
 namespace osl
 {
@@ -27,6 +28,9 @@ namespace osl
      * NumEffectState¿ÏÕ—
      */
     class FixedDepthSearcher2
+#if OSL_WORDSIZE == 32
+      : public misc::Align16New
+#endif
     {
       static void copyState(NumEffectState *dest,NumEffectState * src){
 	osl::misc::FastCopier::copy(dest,src);
