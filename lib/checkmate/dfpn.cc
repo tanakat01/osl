@@ -23,6 +23,7 @@
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
+#include "osl/misc/align16New.h"
 #include <boost/tuple/tuple.hpp>
 #include <boost/tuple/tuple_comparison.hpp>
 #include <iostream>
@@ -332,6 +333,9 @@ struct osl::checkmate::Dfpn::Node : NodeBase
 };
 
 struct osl::checkmate::Dfpn::Tree
+#if OSL_WORDSIZE == 32
+  : public misc::Align16New
+#endif
 {
   Node node[MaxDepth];
   NumEffectState state;
