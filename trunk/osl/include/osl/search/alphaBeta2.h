@@ -62,6 +62,9 @@ namespace osl
      */
     template <class EvalT>
     struct AlphaBeta2Common
+#if OSL_WORDSIZE == 32
+      : public misc::Align16New
+#endif
     {
       static const int leaf_limit = 300;
 
