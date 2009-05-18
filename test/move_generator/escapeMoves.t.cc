@@ -18,6 +18,9 @@ typedef osl::NumEffectState test_state_t;
 #include <cppunit/extensions/HelperMacros.h>
 
 class EscapeMovesTest : public CppUnit::TestFixture 
+#if OSL_WORDSIZE == 32
+		      , public osl::misc::Align16New
+#endif
 {
   CPPUNIT_TEST_SUITE( EscapeMovesTest );
   CPPUNIT_TEST(testBug);

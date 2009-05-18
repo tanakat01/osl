@@ -4,6 +4,7 @@
 #include "osl/move.h"
 #include "osl/state/numEffectState.h"
 #include "osl/misc/carray.h"
+#include "osl/misc/align16New.h"
 #include <boost/ptr_container/ptr_vector.hpp>
 #include <iosfwd>
 
@@ -77,13 +78,17 @@ namespace osl
       void addMoveRecord(int moveIndex);
     };
   
-    class Record{
+    class Record
+#if OSL_WORDSIZE == 32
+      : public misc::Align16New
+#endif
+    {
     private:
+      SimpleState initialState;
       std::string version;
       CArray<std::string,2> playerNames;
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
-      SimpleState initialState;
     public:
       Record();
       void init();
