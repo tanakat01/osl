@@ -43,9 +43,11 @@ namespace osl
 	v2di v2;
       } v __attribute__((aligned(16)));
       TripleInt(){
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 	clear();
       }
       TripleInt(TripleInt const& si){
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 #if OSL_USE_SSE
 	v.v4=si.v.v4;
 #else
