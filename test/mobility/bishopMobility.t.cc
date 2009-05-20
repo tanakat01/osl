@@ -11,9 +11,11 @@ class BishopMobilityTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(BishopMobilityTest);
   CPPUNIT_TEST(testCount);
+  CPPUNIT_TEST(testCountDir);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testCount();
+  void testCountDir();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(BishopMobilityTest);
@@ -60,6 +62,45 @@ void BishopMobilityTest::testCount()
       BishopMobility::countBoth(WHITE,state,p,countAll,countSafe);
       CPPUNIT_ASSERT_EQUAL(7,countAll);
       CPPUNIT_ASSERT_EQUAL(4,countSafe);
+    }
+  }
+}
+
+void BishopMobilityTest::testCountDir()
+{
+  {
+    SimpleState sState=
+      CsaString(
+		"P1+NY+TO *  *  *  * -OU-KE-KY\n"
+		"P2 *  *  *  *  * -GI-KI *  *\n"
+		"P3 * +RY *  * +UM * -KI-FU-FU\n"
+		"P4 *  * +FU-FU *  *  *  *  *\n"
+		"P5 *  * -KE * +FU *  * +FU *\n"
+		"P6+KE *  * +FU+GI-FU *  * +FU\n"
+		"P7 *  * -UM *  *  *  *  *  *\n"
+		"P8 *  *  *  *  *  *  *  *  * \n"
+		"P9 * +OU * -GI *  *  *  * -NG\n"
+		"P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+		"P-00KI00KY00FU00FU\n"
+		"P-00AL\n"
+		"+\n"
+		).getInitialState();
+    NumEffectState state(sState);
+    {
+      // 53 го
+      Piece p=state.getPieceAt(Position(5,3));
+      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UL>(BLACK,state,p));
+      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<UR>(BLACK,state,p));
+      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<DL>(BLACK,state,p));
+      CPPUNIT_ASSERT_EQUAL(4, BishopMobility::countAllDir<DR>(BLACK,state,p));
+    }
+    {
+      // 77 го
+      Piece p=state.getPieceAt(Position(7,7));
+      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UL>(WHITE,state,p));
+      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UR>(WHITE,state,p));
+      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<DL>(WHITE,state,p));
+      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<DR>(WHITE,state,p));
     }
   }
 }

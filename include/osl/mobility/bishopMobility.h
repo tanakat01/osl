@@ -68,6 +68,26 @@ namespace osl
 	else
 	  return countAll<WHITE>(state,p);
       }
+
+      template<Player P, Direction Dir>
+      static int countAllDir(const NumEffectState& state,Piece p){
+	assert(p.ptype()==BISHOP || p.ptype()==PBISHOP);
+	assert(p.isOnBoard());
+	assert(p.owner()==P);
+	assert(Dir == UL || Dir == UR || Dir == DL || Dir == DR);
+	Direction dir = (P == BLACK ? Dir : inverse(Dir));
+	const Position pos = state.getMobility(dir, p.number());
+	int count = std::abs(pos.y() - p.position().y())
+	  - 1 + (state.getPieceAt(pos).canMoveOn<P>() ? 1 : 0);
+	return count;
+      }
+      template <Direction dir>
+      static int countAllDir(Player pl,const NumEffectState& state,Piece p){
+	if(pl==BLACK)
+	  return countAllDir<BLACK, dir>(state,p);
+	else
+	  return countAllDir<WHITE, dir>(state,p);
+      }
       /**
        * 斜め方向，相手の利きがない動けるマスを求める
        */
