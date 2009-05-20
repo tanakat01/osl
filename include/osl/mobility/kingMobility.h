@@ -5,6 +5,7 @@
 
 #include "osl/misc/carray.h"
 #include "osl/player.h"
+#include <cassert>
 
 #ifndef OSL_NO_SSE
 #ifndef OSL_USE_SSE
@@ -30,6 +31,7 @@ namespace osl
       } v __attribute__((aligned(16)));
     public:
       KingMobility() {
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
       }
       const CArray<unsigned char,8>& operator[](Player p) const{
 	return v.uc16[p];
