@@ -1,0 +1,25 @@
+/* usiReporter.h
+ */
+#ifndef _USIREPORTER_H
+#define _USIREPORTER_H
+#include "osl/move.h"
+namespace osl
+{
+  namespace search
+  {
+    struct UsiReporter
+    {
+      static void newDepth(int depth);
+      static void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last);
+      static void rootMove(Move cur);
+      static void timeInfo(size_t node_count, double elapsed);
+    };
+  }
+}
+
+
+#endif /* _USIREPORTER_H */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
