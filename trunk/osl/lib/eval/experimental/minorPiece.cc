@@ -2376,7 +2376,7 @@ PtypeYPawnY::evalWithUpdateBang(const NumEffectState &state,
 
 osl::misc::CArray<osl::MultiInt, 1215>
 osl::eval::experimental::GoldAndSilverNearKing::table;
-osl::misc::CArray<osl::TripleInt, 9720>
+osl::misc::CArray<osl::MultiInt, 9720>
 osl::eval::experimental::GoldAndSilverNearKing::combination_table;
 
 void osl::eval::experimental::
@@ -2394,12 +2394,9 @@ GoldAndSilverNearKingCombination::setUp(const Weights &weights)
 {
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
-    GoldAndSilverNearKing::combination_table[i][0] =
-      weights.value(i);
-    GoldAndSilverNearKing::combination_table[i][1] =
-      weights.value(i + ONE_DIM);
-    GoldAndSilverNearKing::combination_table[i][2] =
-      weights.value(i + ONE_DIM*EndgameIndex);
+    for (int s=0; s<NStages; ++s)
+      GoldAndSilverNearKing::combination_table[i][s] =
+	weights.value(i + ONE_DIM*s);
   }
 }
 

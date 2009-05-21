@@ -1368,7 +1368,7 @@ namespace osl
 					     (std::min(5,count1) + 6 * std::min(5,count2))));
 	}
 	static CArray<MultiInt, 1215> table;
-	static CArray<TripleInt, 9720> combination_table;
+	static CArray<MultiInt, 9720> combination_table;
       };
 
       class GoldAndSilverNearKingCombination
