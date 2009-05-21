@@ -300,12 +300,49 @@ SilverRetreat::setUp(const Weights &weights, int stage)
 }
 
 
-osl::misc::CArray<osl::MultiInt, 9> osl::eval::experimental::GoldRetreat::table;
+osl::misc::CArray<osl::MultiInt, 153>
+osl::eval::experimental::GoldFeatures::knight_table;
+osl::misc::CArray<osl::MultiInt, 9>
+osl::eval::experimental::GoldFeatures::retreat_table;
+
+void osl::eval::experimental::
+GoldKnightKingRelative::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      knight_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+GoldFeatures::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  CArray<Position, 2> kings = {{state.getKingPosition<BLACK>(),
+				state.getKingPosition<WHITE>()}};
+  for (int i = PtypeTraits<GOLD>::indexMin;
+       i < PtypeTraits<GOLD>::indexLimit; ++i)
+  {
+    const Piece gold = state.getPieceOf(i);
+    if (!gold.isOnBoard())
+      continue;
+    if (gold.owner() == BLACK)
+    {
+      result += evalOne<BLACK>(state, gold, kings);
+    }
+    else
+    {
+      result -= evalOne<WHITE>(state, gold, kings);
+    }
+  }
+  return result;
+}
 
 template<osl::Player P>
 inline
 bool osl::eval::experimental::
-GoldRetreatBase::canRetreat(const osl::state::NumEffectState &state,
+GoldFeatures::canRetreat(const osl::state::NumEffectState &state,
 				 const osl::Piece gold)
 {
   assert(gold.isOnBoard());
@@ -328,45 +365,8 @@ void osl::eval::experimental::
 GoldRetreat::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < weights.dimension(); ++i) {
-    table[i][stage] = weights.value(i);
+    retreat_table[i][stage] = weights.value(i);
   }
-}
-
-osl::MultiInt osl::eval::experimental::GoldRetreat::eval(
-  const NumEffectState &state)
-{
-  MultiInt result;
-  for (int i = PtypeTraits<GOLD>::indexMin;
-       i < PtypeTraits<GOLD>::indexLimit; ++i)
-  {
-    const Piece gold = state.getPieceOf(i);
-    if(!gold.isOnBoard()) continue;
-    if (gold.owner() == BLACK){
-      if(!canRetreat<BLACK>(state,gold))
-	result += table[index(BLACK, gold.position())];
-    }
-    else if(!canRetreat<WHITE>(state,gold))
-      result -= table[index(WHITE, gold.position())];
-  }
-  return result;
-}
-
-const osl::MultiInt osl::eval::experimental::GoldRetreatBoth::eval(const NumEffectState &state)
-{
-  MultiInt result;
-  for (int i = PtypeTraits<GOLD>::indexMin;
-       i < PtypeTraits<GOLD>::indexLimit; ++i)
-  {
-    const Piece gold = state.getPieceOf(i);
-    if(!gold.isOnBoard()) continue;
-    if (gold.owner() == BLACK){
-      if(!canRetreat<BLACK>(state,gold))
-	result += GoldRetreat::table[index(BLACK, gold.position())];
-    }
-    else if(!canRetreat<WHITE>(state,gold))
-      result -= GoldRetreat::table[index(WHITE, gold.position())];
-  }
-  return result;
 }
 
 
