@@ -362,31 +362,63 @@ namespace osl
 	static void setUp(const Weights &weights,int stage);
       };
 
-      struct GoldRetreatBase
+      class GoldFeatures
       {
-	enum { DIM = 9 };
-	typedef CArray<MultiInt, 9> table_t;
-	static int index(Player P, Position pos)
+      public:
+	static MultiInt eval(const NumEffectState &state);
+      protected:
+	template <Player P>
+	static int indexRetreat(Position pos)
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
 	template<Player P>
 	static bool canRetreat(const NumEffectState &state,
-			       const Piece gold);
+			       const Piece silver);
+	template <Player P>
+	static MultiInt evalOne(const NumEffectState &state,
+				const Piece gold,
+				const CArray<Position, 2> &kings)
+	{
+	  MultiInt result;
+	  if (!canRetreat<P>(state, gold))
+	  {
+	    result += retreat_table[indexRetreat<P>(gold.position())];
+	  }
+	  const Position uur =
+	    Board_Table.nextPosition(gold.owner(), gold.position(), UUR);
+	  const Position uul =
+	    Board_Table.nextPosition(gold.owner(), gold.position(), UUL);
+	  if ((uul.isOnBoard() && state.getPieceAt(uul).isEmpty() &&
+	       !state.hasEffectBy(gold.owner(), uul)) ||
+	      (uur.isOnBoard() && state.getPieceAt(uur).isEmpty() &&
+	       !state.hasEffectBy(gold.owner(), uur)))
+	  {
+	    const Position king = state.getKingPosition(gold.owner());
+	    const int x_diff = std::abs(king.x() - gold.position().x());
+	    const int y_diff = (gold.owner() == BLACK ?
+				gold.position().y() - king.y() :
+				king.y() - gold.position().y());
+	    result += knight_table[x_diff + 9 * (y_diff + 8)];
+	  }
+	  return result;
+	}
+	static CArray<MultiInt, 153> knight_table;
+	static CArray<MultiInt, 9> retreat_table;
       };
-      class GoldRetreatBoth;
 
-      class GoldRetreat : public GoldRetreatBase
+      class GoldKnightKingRelative : public GoldFeatures
       {
-	friend class GoldRetreatBoth;
-	static table_t table;
       public:
-	static void setUp(const Weights &weights,int stage);
-	static MultiInt eval(const NumEffectState &state);
+	enum { ONE_DIM = 153, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
-      struct GoldRetreatBoth : public GoldRetreatBase
+
+      class GoldRetreat : public GoldFeatures
       {
-	static const MultiInt eval(const NumEffectState &state);
+      public:
+	enum { DIM = 9 };
+	static void setUp(const Weights &weights,int stage);
       };
 
       class KnightAdvance
