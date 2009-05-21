@@ -1075,8 +1075,16 @@ debug() const
   DEBUGPRINT(promoted_minor_piece[0]);
   DEBUGPRINT(nosupport[0]);
   DEBUGPRINT(non_pawn_attacked[turn][0]);
+  DEBUGPRINT(non_pawn_attacked_ptype[turn][0]);
   DEBUGPRINT(ptype_yy[0]);
   DEBUGPRINT(king3pieces[0]);
+  DEBUGPRINT(bishop_head[0]);
+  DEBUGPRINT(knight_head[0]);
+  DEBUGPRINT(rook_promote_defense[0]);
+  DEBUGPRINT(ptype_count_value[0]);
+  DEBUGPRINT(lance_effect_piece[0]);
+  DEBUGPRINT(ptype_y_pawn_y[0]);
+  DEBUGPRINT(bishop_and_king[0]);
   DEBUGPRINT(recalculated_stage_value[0]);
 }
 
