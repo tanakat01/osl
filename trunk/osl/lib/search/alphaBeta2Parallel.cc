@@ -8,6 +8,9 @@
 #include "osl/misc/nonBlockDelete.h"
 #include <iostream>
 #include <bitset>
+#ifdef _WIN32
+# include <malloc.h>
+#endif
 
 #define DEBUG_SMP 0
 #define ONLY_HELP_DESCENDANT
@@ -39,9 +42,10 @@ Worker::Worker(int tid, AlphaBeta2Parallel *s) : shared(s), thread_id(tid)
 }
 
 template <class EvalT>
-void osl::search::AlphaBeta2Parallel<EvalT>::
-Worker::operator()()
+static void alphabeta2_callee(int thread_id, osl::search::AlphaBeta2Parallel<EvalT> *shared)
 {
+  using namespace osl;
+  using namespace osl::search;
 #if DEBUG_SMP > 1
   {
     boost::mutex::scoped_lock lk(shared->lock_io);
@@ -49,7 +53,7 @@ Worker::operator()()
   }
 #endif
   try {
-    LivingThreadLock lk(shared);
+    AlphaBeta2ParallelCommon::LivingThreadLock lk(shared);
     shared->threadWait(thread_id, -1);
   }
   catch (std::exception& e) {
@@ -58,6 +62,38 @@ Worker::operator()()
   catch (...) {
     std::cerr << "warning caught unknown exception in thread root\n";
   }
+}
+
+// http://kikyou.info/diary/?200610
+template <class EvalT>
+__attribute__((noinline)) void call_cushion(int thread_id, osl::search::AlphaBeta2Parallel<EvalT> *shared)
+{
+  return alphabeta2_callee(thread_id, shared);
+  
+}
+
+template <class EvalT>
+__attribute__((noinline)) void call_align(int thread_id, osl::search::AlphaBeta2Parallel<EvalT> *shared)
+{  
+#ifdef _WIN32
+  // alloca を呼び出すと、コンパイラは -fomit-frame-pointer を指定されていても
+  // フレームポインタを作らざるを得なくなる
+  alloca(1);
+  
+  // スタックをalign
+  asm __volatile__ ("andl $-16, %%esp" :: : "%esp" );
+  
+  // call_cushion を呼ぶ (この場にcalleeがインライン展開されるとたぶん困る)
+#endif
+  return call_cushion(thread_id, shared);
+  
+}
+
+template <class EvalT>
+void osl::search::AlphaBeta2Parallel<EvalT>::
+Worker::operator()()
+{
+  call_align(thread_id, shared);
 }
 
 /* ------------------------------------------------------------------------- */
