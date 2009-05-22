@@ -298,6 +298,7 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<NumPiecesBetweenBishopAndKingAll>(is);
   read_count += setUpOne<King25Effect3>(is);
   read_count += setUpOne<SilverHeadPawnKingRelative>(is);
+  read_count += setUpOne<GoldKnightKingRelative>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -478,7 +479,7 @@ TestEval::TestEval(const NumEffectState &state)
 
   kingx_blocked += KingXBlocked::eval(state)+KingXBlockedY::eval(state);
   const MultiInt silver_retreat = SilverFeatures::eval(state);
-  const MultiInt gold_retreat = GoldRetreatBoth::eval(state);
+  const MultiInt gold_retreat = GoldFeatures::eval(state);
   recalculated_stage_value += knight_advance;
   recalculated_stage_value += silver_retreat + gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
@@ -762,7 +763,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   }
   KingXBlockedBoth::evalWithUpdateBang(new_state, last_move, kingx_blocked);
   const MultiInt silver_features = SilverFeatures::eval(new_state);
-  const MultiInt gold_retreat = GoldRetreatBoth::eval(new_state);
+  const MultiInt gold_retreat = GoldFeatures::eval(new_state);
   recalculated_stage_value = silver_features+gold_retreat;
   recalculated_stage_value += AllGold::eval(black_gold_count);
   recalculated_stage_value += AllMajor::eval(black_major_count);
