@@ -193,7 +193,7 @@ threadStart()
       std::cerr << "wait for thread " << i << " started\n";
       const int microseconds = (j+1)*100000;
 #ifdef _WIN32
-      boost::this_thread::sleep(boost::posix_time::microseconds(microseconds);
+      boost::this_thread::sleep(boost::posix_time::microseconds(microseconds));
 #else
       usleep(microseconds);
 #endif

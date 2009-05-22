@@ -6,6 +6,7 @@
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/mobility/kingMobility.h"
 #include "osl/misc/fastCopier.h"
+#include "osl/misc/align16New.h"
 
 namespace osl
 {
@@ -25,6 +26,9 @@ namespace osl
      * - onBoardMask (PieceMask) È×¾å¤Ë¤¢¤ë¶ð
      */
     class NumEffectState : public SimpleState
+#if OSL_WORDSIZE == 32
+			 , public misc::Align16New
+#endif
     {
       effect::NumSimpleEffectTable effects;
       CArray<PieceMask,2> onBoardMask;

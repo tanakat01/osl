@@ -211,6 +211,7 @@ namespace osl
        */
       NumSimpleEffectTable(const SimpleState& state)
       {
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 	init(state);
       }
       /**

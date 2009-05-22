@@ -90,6 +90,9 @@ namespace osl
     /**
      */
     class SearchState2Core
+#if OSL_WORDSIZE == 32
+      : public misc::Align16New
+#endif
     {
       friend class AlphaBeta2ParallelCommon;
     public:
@@ -459,9 +462,6 @@ namespace osl
      * SearchFramework のうち，template parameter を含まない部分.
      */
     class SearchState2 : public SearchState2Core
-#if OSL_WORDSIZE == 32
-		       , public misc::Align16New
-#endif
     {
     public:
       /** 再探索や，指手生成でより確率の高い手があったときに無視する範囲 */

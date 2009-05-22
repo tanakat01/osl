@@ -2,6 +2,8 @@
  */
 #ifndef EVAL_CONTAINER_QUAD_INT_H
 #define EVAL_CONTAINER_QUAD_INT_H
+
+#include "osl/config.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
 #ifdef __INTEL_COMPILER

@@ -9,6 +9,9 @@ namespace osl
   namespace state
   {
     class HistoryState
+#if OSL_WORDSIZE == 32
+      : public misc::Align16New
+#endif
     {
       NumEffectState initial_state;
       mutable NumEffectState current;
