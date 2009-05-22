@@ -1,3 +1,0 @@
-exe showCores
-    : showCores.cc
-    ;
