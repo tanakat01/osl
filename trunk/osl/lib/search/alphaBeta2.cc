@@ -68,7 +68,11 @@ AlphaBeta2Tree(const NumEffectState& s, checkmate_t& c,
     catch (std::bad_alloc&)
     {
       std::cerr << "panic " << i << " allocation of AlphaBeta2Parallel failed\n";
+#ifdef _WIN32
+      boost::this_thread::sleep(boost::posix_time::seconds(1));
+#else
       sleep(1);
+#endif
       NonBlockDelete::deleteAll();
     }
   }

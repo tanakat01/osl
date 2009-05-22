@@ -133,6 +133,11 @@ rule my-rule ( properties * )
             } # 64 bits
         } # MAXOSX with GCC (Darwin)
     } # MAXOSX
+
+    if <target-os>windows in $(properties)
+    {
+      result += <define>USE_GPL_POOL_ALLOCATOR=1 ;
+    } # for windows
     return $(result) ;
 }   
 
@@ -140,9 +145,11 @@ rule my-rule ( properties * )
 rule usage-requirements ( properties * )
 {
     local result ;
+    result += <threading>multi ;
     if <target-os>windows in $(properties)
     {
         result += <library>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
+        result += <include>$(TOP)/../gpsshogi/include ;
     }
     else
     {
@@ -155,9 +162,11 @@ rule usage-requirements ( properties * )
 rule require-requirements ( properties * )
 {
     local result ;
+    result += <threading>multi ;
     if <target-os>windows in $(properties) 
     {
         result += <use>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
+        result += <include>$(TOP)/../gpsshogi/include ;
     }
     else
     {
@@ -193,14 +202,14 @@ rule osl-sources ( name : sources * : requirements * )
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
           <conditional>@require-requirements
-          <variant>release:<warnings-as-errors>on
-        :
+        : 
         : <include>$(TOP)/include
           <include>$(BOOST_ROOT)
           <library>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
           <conditional>@usage-requirements
         ;
 }
+#          <variant>release:<warnings-as-errors>on
 
 project
     : requirements <conditional>@my-rule

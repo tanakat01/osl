@@ -4,7 +4,7 @@
 #include <stdint.h>
 #include <boost/static_assert.hpp>
 
-#if ((defined __FreeBSD__) || (defined __CYGWIN32__))
+#if ((defined __FreeBSD__) || (defined __CYGWIN32__) || (defined _WIN32))
 #  define __WORDSIZE 32
 #endif
 
@@ -24,5 +24,7 @@ BOOST_STATIC_ASSERT(__WORDSIZE);
 #else
 #  define OSL_WORDSIZE 32
 #endif
+
+// #define OSL_NO_SSE 1
 
 #endif /* _OSL_CONFIG_H */
