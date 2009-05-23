@@ -27,6 +27,7 @@
 #include <iostream>
 #include <time.h>
 #include <sys/time.h>
+#include <cstdio>
 
 using namespace osl;
 

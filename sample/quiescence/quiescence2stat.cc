@@ -11,6 +11,7 @@
 
 #include <iostream>
 #include <fstream>
+#include <cstdio>
 
 using namespace osl;
 using namespace osl::search;

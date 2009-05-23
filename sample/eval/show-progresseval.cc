@@ -1,7 +1,6 @@
 /* show-progresseval.cc
  */
 #include "osl/eval/progressEval.h"
-#include "osl/eval/experimental/midgameEval.h"
 #include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
@@ -10,6 +9,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
+#include <cstdio>
 #include <unistd.h>
 
 using namespace osl;
@@ -67,15 +67,11 @@ void show(const NumEffectState& state)
   const eval::ProgressEval eval(state);
   const PieceEval piece(state);
   const eval::PiecePairPieceEval ppair(state);
-  const eval::experimental::MidgameEval mid(state);
 
   if (verbose)
-    std::cout << "progress piece ppair midgame neighbor ppos kingarea endgame safety pieceadjust total\n";
+    std::cout << "progress piece ppair endgame safety pieceadjust total\n";
   std::cout << progress.progress16().value()
-	    << " " << piece.value() << " " << ppair.value() << " " << mid.value()
-	    << " " << mid.elementValue(0)
-	    << " " << mid.elementValue(1)
-	    << " " << mid.elementValue(2)
+	    << " " << piece.value() << " " << ppair.value()
 	    << " " << eval.endgameValue()
 	    << " " << eval.attackDefenseBonus() << " " << eval.minorPieceValue()
 	    << " " << eval.value() << "\n";

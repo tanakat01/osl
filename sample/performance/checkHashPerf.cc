@@ -7,6 +7,8 @@
 #include "osl/misc/perfmon.h"
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
+#include <cstdlib>
+#include <cstdio>
 
 #define CHECK_HASH_TABLE CheckHashTable
 

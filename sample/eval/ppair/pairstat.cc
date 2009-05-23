@@ -7,6 +7,7 @@
 #include <iostream>
 #include <iomanip>
 #include <cstdlib>
+#include <cstdio>
 #include <unistd.h>
 
 using namespace osl;
