@@ -8,6 +8,7 @@
 #include "osl/record/csaString.h"
 #include "osl/misc/perfmon.h"
 #include <iostream>
+#include <cstdio>
 using namespace osl;
 
 int main(int argc,char **argv)

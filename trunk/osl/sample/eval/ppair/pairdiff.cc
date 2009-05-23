@@ -6,6 +6,7 @@
 #include <boost/scoped_ptr.hpp>
 #include <iostream>
 #include <cstdlib>
+#include <cstdio>
 #include <unistd.h>
 
 // 二つのテーブルの差を表示
