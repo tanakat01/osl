@@ -103,6 +103,19 @@ namespace osl
 #endif	  
 	return *this;
       }
+      QuadInt& operator*=(int scale){
+#if OSL_USE_SSE41
+	XMM val;
+	unsigned long long scalescale=(unsigned long long )((unsigned int)scale);
+	scalescale|=scalescale<<32ull;
+	val.v2=__builtin_ia32_vec_set_v2di(val.v2,(long long)scalescale,0);
+	val.v2=__builtin_ia32_vec_set_v2di(val.v2,(long long)scalescale,1);
+	v.v4=__builtin_ia32_pmulld128(v.v4,val.v4);
+#else
+	for(int i=0;i<4;i++) v.iv[i]*=scale;
+#endif
+	return *this;
+      }
       static size_t size() { return 4; }
     };
     inline QuadInt operator+(QuadInt const& si0,QuadInt const& si1)
@@ -115,6 +128,12 @@ namespace osl
     {
       QuadInt ret(si0);
       ret-=si1;
+      return ret;
+    }
+    inline QuadInt operator*(QuadInt const& si0,int scale)
+    {
+      QuadInt ret(si0);
+      ret*=scale;
       return ret;
     }
     inline bool operator==(QuadInt const& l,QuadInt const& r)

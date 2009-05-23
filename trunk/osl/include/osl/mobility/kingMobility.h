@@ -10,7 +10,6 @@
 #ifndef OSL_NO_SSE
 #ifndef OSL_USE_SSE
 #define OSL_USE_SSE 1
-#define OSL_USE_SSE41 0
 #endif
 #endif
 
@@ -48,7 +47,7 @@ namespace osl
 	return *this;
       }
       bool operator==(KingMobility const& km) const{
-#if OSL_USE_SSE41
+#if 0 && OSL_USE_SSE41
 	return __builtin_ia32_ptestz128(v.v2,km.v.v2);
 #else
 	return ((v.ul[0]^km.v.ul[0])|(v.ul[1]^km.v.ul[1]))==0;

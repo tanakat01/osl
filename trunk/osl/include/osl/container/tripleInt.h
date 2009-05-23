@@ -4,6 +4,8 @@
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
+#include <iosfwd>
+
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
 #  define __builtin_ia32_pxor128 _mm_xor_pd
@@ -94,7 +96,16 @@ namespace osl
 	return *this;
       }
       TripleInt& operator*=(int scale){
+#if OSL_USE_SSE41
+	XMM val;
+	unsigned long long scalescale=(unsigned long long )((unsigned int)scale);
+	scalescale|=scalescale<<32ull;
+	val.v2=__builtin_ia32_vec_set_v2di(val.v2,(long long)scalescale,0);
+	val.v2=__builtin_ia32_vec_set_v2di(val.v2,(long long)scalescale,1);
+	v.v4=__builtin_ia32_pmulld128(v.v4,val.v4);
+#else
 	for(int i=0;i<3;i++) v.iv[i]*=scale;
+#endif
 	return *this;
       }
       static size_t size() { return 3; }
@@ -109,6 +120,12 @@ namespace osl
     {
       TripleInt ret(si0);
       ret-=si1;
+      return ret;
+    }
+    inline TripleInt operator*(TripleInt const& si0,int scale)
+    {
+      TripleInt ret(si0);
+      ret*=scale;
       return ret;
     }
     inline bool operator==(TripleInt const& l,TripleInt const& r)
@@ -158,15 +175,10 @@ namespace osl
       ret-=si1;
       return ret;
     }
+    std::ostream& operator<<(std::ostream& os,TripleInt const& ti);
   }
   using container::TripleInt;
   using container::TripleIntPair;
-#ifndef MINIMAL
-  inline std::ostream& operator<<(std::ostream& os,TripleInt const& ti)
-  {
-    return os << "[" << ti[0] << "," << ti[1] << "," << ti[2] << "]";
-  }
-#endif
 }
 #endif // EVAL_CONTAINER_TRIPLE_INT_H
 // ;;; Local Variables:
