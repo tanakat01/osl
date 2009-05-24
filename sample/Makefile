@@ -40,11 +40,12 @@ PPAIR_SRCS = pairdiff.cc pairedit.cc pairstat.cc
 DEBUG_SRCS = printPdp.cc printPosition.cc printMove.cc printPiece.cc \
 	printPtypeO.cc printNcores.cc hash-dump.cc
 OPENING_SRCS = convert.cc showOpening.cc opening-validator.cc openingStatistics.cc \
-	compare-book.cc
+	compare-book.cc show-moves.cc
 RATING_SRCS = ratingstat.cc probability.cc
 RECORD_SRCS = check-kisen.cc show-ipx.cc all-states.cc bad-moves.cc \
               show-ki2.cc show-ipx-result.cc csa-to-kisen.cc kisen-to-csa.cc \
-	      count-win-loss.cc win-rate-openingbook-weight-level.cc
+	      count-win-loss.cc win-rate-openingbook-weight-level.cc \
+              all-states2.cc
 MISC_SRCS = showCores.cc
 
 BOARD_SRCS = random_play.cc legal_moves.cc \
