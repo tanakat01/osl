@@ -44,7 +44,10 @@ Worker::Worker(int tid, AlphaBeta2Parallel *s) : shared(s), thread_id(tid)
 template <class EvalT>
 void
 #ifdef __GNUC__
-__attribute__((noinline)) __attribute__((force_align_arg_pointer)) 
+#  ifdef _WIN32
+__attribute__((noinline))
+__attribute__((force_align_arg_pointer)) 
+#  endif
 #endif
 osl::search::AlphaBeta2Parallel<EvalT>::Worker::operator()()
 {
