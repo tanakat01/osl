@@ -17,21 +17,67 @@ namespace osl
   {
     namespace experimental
     {
-      struct RookMobilityAll
+      class RookMobilityAll
       {
+	friend class RookMobility;
+	friend class RookMobilityX;
+	friend class RookMobilityY;
+	friend class RookMobilitySum;
+      public:
 	template<int Sign>
-	static void adjust(bool promoted, int vertical, int horizontal, MultiInt& value);
+	static void adjust(bool promoted,
+			   int vertical, int horizontal,
+			   Position pos, 
+			   MultiInt& value);
 	static void eval(const NumEffectState&, MultiInt& out);
-      };
-      class RookMobility
-      {
+      private:
+	static int indexX(Position rook, bool promoted,
+			  int count, bool vertical)
+	{
+	  const int x = (rook.x() > 5 ?
+			 10 - rook.x() : rook.x());
+	  return x - 1 + 5 * ((promoted ? 1 : 0) +
+			      2 * (vertical ? 1 : 0));
+	}
+	template <int Sign>
+	static int indexY(Position rook, bool promoted,
+			  int count, bool vertical)
+	{
+	  const int y = (Sign > 0 ? rook.y() : 10 - rook.y());
+	  return y - 1 + 9 * ((promoted ? 1 : 0) +
+			      2 * (vertical ? 1 : 0));
+	}
 	static CArray<MultiInt, 18> rook_vertical_table;
 	static CArray<MultiInt, 18> rook_horizontal_table;
-	friend class RookMobilityAll;
+	static CArray<MultiInt, 34> sum_table;
+	static CArray<MultiInt, 324> x_table;
+	static CArray<MultiInt, 324> y_table;
+      };
+
+      class RookMobility
+      {
       public:
 	enum { DIM = 36 };
-	RookMobility() { };
 	static void setUp(const Weights &weights,int stage);
+      };
+
+      class RookMobilitySum
+      {
+      public:
+	enum { ONE_DIM = 34, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class RookMobilityX
+      {
+      public:
+	enum { ONE_DIM = 180, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class RookMobilityY
+      {
+      public:
+	enum { ONE_DIM = 324, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
 
       struct BishopMobilityAll

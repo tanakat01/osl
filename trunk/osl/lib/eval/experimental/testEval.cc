@@ -299,6 +299,9 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25Effect3>(is);
   read_count += setUpOne<SilverHeadPawnKingRelative>(is);
   read_count += setUpOne<GoldKnightKingRelative>(is);
+  read_count += setUpOne<RookMobilitySum>(is);
+  read_count += setUpOne<RookMobilityX>(is);
+  read_count += setUpOne<RookMobilityY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)

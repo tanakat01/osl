@@ -6,53 +6,97 @@
 using osl::MultiInt;
 
 osl::misc::CArray<MultiInt, 18>
-osl::eval::experimental::RookMobility::rook_vertical_table;
-
+osl::eval::experimental::RookMobilityAll::rook_vertical_table;
 osl::misc::CArray<MultiInt, 18>
-osl::eval::experimental::RookMobility::rook_horizontal_table;
-
+osl::eval::experimental::RookMobilityAll::rook_horizontal_table;
+osl::misc::CArray<MultiInt, 34>
+osl::eval::experimental::RookMobilityAll::sum_table;
+osl::misc::CArray<MultiInt, 324>
+osl::eval::experimental::RookMobilityAll::x_table;
+osl::misc::CArray<MultiInt, 324>
+osl::eval::experimental::RookMobilityAll::y_table;
 
 osl::misc::CArray<MultiInt, 36>
 osl::eval::experimental::BishopMobility::bishop_table;
-
-
 osl::misc::CArray<MultiInt, 9>
 osl::eval::experimental::LanceMobility::lance_table;
-
 
 void osl::eval::experimental::
 RookMobility::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_vertical_table[i][stage] = weights.value(i);
+    RookMobilityAll::rook_vertical_table[i][stage] = weights.value(i);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_horizontal_table[i][stage] = weights.value(i + 9);
+    RookMobilityAll::rook_horizontal_table[i][stage] = weights.value(i + 9);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_vertical_table[i+9][stage] = weights.value(i + 18);
+    RookMobilityAll::rook_vertical_table[i+9][stage] = weights.value(i + 18);
   }
   for (size_t i = 0; i < 9; ++i)
   {
-    rook_horizontal_table[i+9][stage] = weights.value(i + 27);
+    RookMobilityAll::rook_horizontal_table[i+9][stage] = weights.value(i + 27);
+  }
+}
+
+void osl::eval::experimental::
+RookMobilitySum::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookMobilityAll::sum_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::
+RookMobilityX::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookMobilityAll::x_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::
+RookMobilityY::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookMobilityAll::y_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-RookMobilityAll::adjust(bool promoted, int vertical, int horizontal, MultiInt& value)
+RookMobilityAll::adjust(bool promoted, int vertical, int horizontal,
+			Position position, MultiInt& value)
 {
   int offset=0;
   if(promoted) offset=9;
   if(Sign>0)
-    value+= RookMobility::rook_vertical_table[vertical+offset]+
-      RookMobility::rook_horizontal_table[horizontal+offset];
+  {
+    value+= (rook_vertical_table[vertical+offset]+
+	     rook_horizontal_table[horizontal+offset] +
+	     sum_table[vertical+horizontal+(promoted ? 17 : 0)] +
+	     x_table[indexX(position, promoted, vertical, true)] +
+	     x_table[indexX(position, promoted, horizontal, false)] +
+	     y_table[indexY<Sign>(position, promoted, vertical, true)] +
+	     y_table[indexY<Sign>(position, promoted, horizontal, false)]);
+  }
   else{ // Sign<0
-    value-= RookMobility::rook_vertical_table[vertical+offset]+
-      RookMobility::rook_horizontal_table[horizontal+offset];
+    value-= (rook_vertical_table[vertical+offset]+
+	     rook_horizontal_table[horizontal+offset] +
+	     sum_table[vertical+horizontal+(promoted ? 17 : 0)] +
+	     x_table[indexX(position, promoted, vertical, true)] +
+	     x_table[indexX(position, promoted, horizontal, false)] +
+	     y_table[indexY<Sign>(position, promoted, vertical, true)] +
+	     y_table[indexY<Sign>(position, promoted, horizontal, false)]);
   }
 }
 
@@ -72,14 +116,14 @@ RookMobilityAll::eval(const NumEffectState& state, MultiInt& out)
       const int vertical = osl::mobility::RookMobility::countVerticalAll<BLACK>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<BLACK>(
 	state, i);
-      adjust<1>(rook.isPromoted(), vertical, horizontal, out);
+      adjust<1>(rook.isPromoted(), vertical, horizontal, rook.position(), out);
     }
     else
     {
       const int vertical = osl::mobility::RookMobility::countVerticalAll<WHITE>(state,i);
       const int horizontal = osl::mobility::RookMobility::countHorizontalAll<WHITE>(
 	state, i);
-      adjust<-1>(rook.isPromoted(), vertical, horizontal, out);
+      adjust<-1>(rook.isPromoted(), vertical, horizontal, rook.position(), out);
     }
   }
 }
