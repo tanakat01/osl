@@ -342,7 +342,14 @@ struct osl::game_playing::SpeculativeAllMoves::Runner
   Runner(SpeculativeAllMoves *p) : parent(p)
   {
   }
-  void operator()()
+  void
+#ifdef __GNUC__
+#  ifdef _WIN32
+__attribute__((noinline))
+__attribute__((force_align_arg_pointer)) 
+#  endif
+#endif
+  operator()()
   {
     parent->searcher->run();
   }
