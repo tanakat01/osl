@@ -4,6 +4,7 @@
 
 #include <boost/program_options.hpp>
 #include <boost/format.hpp>
+#include <boost/scoped_ptr.hpp>
 #include "osl/record/kisen.h"
 #include "osl/record/csa.h"
 #include "osl/record/csaRecord.h"
@@ -20,15 +21,78 @@ struct hash
   }
 };
 
+class StatePredicate
+{
+public:
+  StatePredicate(const std::vector<std::string> &filenames) { }
+  virtual ~StatePredicate() { }
+  virtual bool match (const osl::state::NumEffectState &state) const
+  {
+    return false;
+  }
+  virtual bool isLoaded() const { return false; }
+};
+
+class CsaPredicate : public StatePredicate
+{
+public:
+  CsaPredicate(const std::vector<std::string> &filenames)
+    : StatePredicate(filenames)
+  {
+    for (size_t i = 0; i < filenames.size(); ++i)
+    {
+      osl::record::csa::CsaFile file(filenames[i]);
+      states.insert(file.getInitialState());
+    }
+  }
+  ~CsaPredicate() { }
+  bool match (const osl::state::NumEffectState &state) const
+  {
+    return states.find(state) != states.end();
+  }
+  bool isLoaded() const
+  {
+    return !states.empty();
+  }
+private:
+  osl::stl::hash_set<osl::state::SimpleState, hash> states;
+};
+
+class PieceStandPredicate : public StatePredicate
+{
+private:
+  bool match(const osl::state::NumEffectState &state, osl::Player player) const
+  {
+    return state.countPiecesOnStand<osl::ROOK>(player) == 1 &&
+      state.countPiecesOnStand<osl::BISHOP>(player) == 1 &&
+      state.countPiecesOnStand<osl::GOLD>(player) == 0 &&
+      state.countPiecesOnStand<osl::SILVER>(player) == 1 &&
+      state.countPiecesOnStand<osl::KNIGHT>(player) == 3 &&
+      state.countPiecesOnStand<osl::LANCE>(player) == 3;
+  }
+public:
+  PieceStandPredicate(const std::vector<std::string> &filenames)
+    : StatePredicate(filenames) { }
+  bool match (const osl::state::NumEffectState &state) const
+  {
+    return match(state, osl::BLACK) || match(state, osl::WHITE);
+  }
+  bool isLoaded() const { return true; }
+};
+
 int main(int argc, char **argv)
 {
-  std::string kisen_filename;
+  std::string kisen_filename, predicate_name;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("kisen",
      boost::program_options::value<std::string>(&kisen_filename)->
      default_value(""),
      "Kisen filename to search")
+    ("predicate",
+     boost::program_options::value<std::string>(&predicate_name)->
+     default_value("csa"),
+     "Predicate to use.  Valid options are csa and stand")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in kisen format")
     ("help", "Show help message");
@@ -59,18 +123,29 @@ int main(int argc, char **argv)
     return 1;
   }
 
-  const std::vector<std::string> files =
-    vm["input-file"].as< std::vector<std::string> >();
+  std::vector<std::string> files;
 
-  osl::stl::hash_set<osl::state::SimpleState, hash> states;
-  for (size_t i = 0; i < files.size(); ++i)
+  if (vm.count("input-file"))
+    files = vm["input-file"].as< std::vector<std::string> >();
+
+  boost::scoped_ptr<StatePredicate> predicate;
+  if (predicate_name == "csa")
   {
-    osl::record::csa::CsaFile file(files[i]);
-    states.insert(file.getInitialState());
+    predicate.reset(new CsaPredicate(files));
   }
-  if (states.empty())
+  else if (predicate_name == "stand")
   {
-    std::cerr << "No input found" << std::endl;
+    predicate.reset(new PieceStandPredicate(files));
+  }
+  else
+  {
+    std::cerr << "Unknown predicate "  << predicate_name;
+    return 1;
+  }
+
+  if (!predicate->isLoaded())
+  {
+    std::cerr << "No target" << std::endl;
   }
   osl::record::KisenFile kisen(kisen_filename);
   for (size_t i = 0; i < kisen.size(); i++)
@@ -86,7 +161,7 @@ int main(int argc, char **argv)
 	break;
       }
       osl::apply_move::ApplyMoveOfTurn::doMove(state, moves[j]);
-      if (states.find(state) != states.end())
+      if (predicate->match(state))
       {
 	std::cout << i << " " << j << std::endl << state;
       }
