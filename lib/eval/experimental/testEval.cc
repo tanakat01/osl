@@ -116,7 +116,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 
   // opening
   read_count += setUpOne<PieceStand>(is,0);
-  read_count += setUpOne<Pin>(is,0);
   read_count += setUpOne<King25EffectEachBothOpening>(is);
   read_count += setUpOne<PawnDrop>(is,0);
   read_count += setUpOne<NoPawnOnStand>(is,0);
@@ -144,7 +143,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 
   // midgame
   read_count += setUpOne<PieceStand>(is,1);
-  read_count += setUpOne<Pin>(is,1);
   read_count += setUpOne<King25EffectEachBothMidgame>(is);
   read_count += setUpOne<PawnDrop>(is,1);
   read_count += setUpOne<NoPawnOnStand>(is,1);
@@ -173,7 +171,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 #ifdef EVAL_QUAD
   // midgame2
   read_count += setUpOne<PieceStand>(is,2);
-  read_count += setUpOne<Pin>(is,2);
   read_count += setUpOne<King25EffectEachBothMidgame2>(is);
   read_count += setUpOne<PawnDrop>(is,2);
   read_count += setUpOne<NoPawnOnStand>(is,2);
@@ -202,7 +199,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
 
   // endgame
   read_count += setUpOne<PieceStand>(is,EndgameIndex);
-  read_count += setUpOne<Pin>(is,EndgameIndex);
   read_count += setUpOne<King25EffectEachBothEnding>(is);
   read_count += setUpOne<PawnDrop>(is,EndgameIndex);
   read_count += setUpOne<NoPawnOnStand>(is,EndgameIndex);
@@ -302,6 +298,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookMobilitySum>(is);
   read_count += setUpOne<RookMobilityX>(is);
   read_count += setUpOne<RookMobilityY>(is);
+  read_count += setUpOne<PinPtype>(is);
+  read_count += setUpOne<PinPtypeDistance>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -500,7 +498,7 @@ TestEval::TestEval(const NumEffectState &state)
 
   recalculated_stage_value += NoPawnOnStand::eval(state, black_pawn_count);
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
-  recalculated_stage_value += Pin::eval(state, pin_mask[BLACK], pin_mask[WHITE]);
+  recalculated_stage_value += PinPtypeAll::eval(state);
   recalculated_stage_value += KingMobility::eval(state) + KingMobilitySum::eval(state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(state,
 							  gs_near_king_count);
@@ -806,7 +804,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += kingx_blocked[BLACK] + kingx_blocked[WHITE];
   recalculated_stage_value += NoPawnOnStand::eval(new_state, black_pawn_count);
   recalculated_stage_value += NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE]);
-  recalculated_stage_value += Pin::eval(new_state, pin_mask[BLACK], pin_mask[WHITE]);
+  recalculated_stage_value += PinPtypeAll::eval(new_state);
   recalculated_stage_value += KingMobility::eval(new_state) + KingMobilitySum::eval(new_state);
   recalculated_stage_value += GoldAndSilverNearKing::eval(new_state,
 							  gs_near_king_count);

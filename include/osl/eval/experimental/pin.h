@@ -44,6 +44,31 @@ namespace osl
 			      PieceMask black_mask, PieceMask white_mask);
       };
 
+      class PinPtypeAll
+      {
+      public:
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	template <Player Defense>
+	static MultiInt evalOne(const NumEffectState &state);
+      protected:
+	static CArray<MultiInt, 80> table;
+	static CArray<MultiInt, 560> distance_table;
+      };
+
+      class PinPtype : public PinPtypeAll
+      {
+      public:
+	enum { ONE_DIM = 80, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PinPtypeDistance : public PinPtypeAll
+      {
+      public:
+	enum { ONE_DIM = 560, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
     }
   }
 }
