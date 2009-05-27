@@ -74,3 +74,92 @@ Pin::eval(const NumEffectState &state,
   return value;
 }
 
+osl::misc::CArray<MultiInt, 80>
+osl::eval::experimental::PinPtypeAll::table;
+osl::misc::CArray<MultiInt, 560>
+osl::eval::experimental::PinPtypeAll::distance_table;
+
+void osl::eval::experimental::
+PinPtype::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::experimental::
+PinPtypeDistance::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      distance_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+template <osl::Player Defense>
+osl::MultiInt osl::eval::experimental::
+PinPtypeAll::evalOne(const NumEffectState &state)
+{
+  MultiInt result;
+  const Position king = state.getKingPosition<Defense>();
+  osl::container::PieceMask pin_mask = state.pin(Defense);
+  while (pin_mask.any())
+  {
+    const Piece piece = state.getPieceOf(pin_mask.takeOneBit());
+    if (!state.hasEffectBy<Defense>(piece.position()))
+      continue;
+    if (king.y() == piece.position().y()) // rook h
+    {
+      result +=
+	(distance_table[(piece.ptype() + PTYPE_SIZE * 1) * 7 +
+			std::abs(king.x() - piece.position().x()) - 1] +
+	 table[(piece.ptype() + PTYPE_SIZE * 1)]);
+    }
+    else if (king.x() == piece.position().x())
+    {
+      if (state.hasEffectByPtypeStrict<LANCE>(PlayerTraits<Defense>::opponent,
+					      piece.position())) // lance
+      {
+	result +=
+	  (distance_table[(piece.ptype() + PTYPE_SIZE * 4) * 7 +
+			  std::abs(king.y() - piece.position().y()) - 1] +
+	   table[piece.ptype() + PTYPE_SIZE * 4]);
+      }
+      else // rook v
+      {
+	result +=
+	  (distance_table[(piece.ptype() + PTYPE_SIZE * 0) * 7 +
+			  std::abs(king.y() - piece.position().y()) - 1] +
+	   table[piece.ptype() + PTYPE_SIZE * 0]);
+      }
+    }
+    else // bishop
+    {
+      if ((Defense == BLACK && piece.position().y() < king.y()) ||
+	  (Defense == WHITE && piece.position().y() > king.y())) // u
+      {
+	result +=
+	  (distance_table[(piece.ptype() + PTYPE_SIZE * 2) * 7 +
+			  std::abs(king.x() - piece.position().x()) - 1] +
+	   table[piece.ptype() + PTYPE_SIZE * 2]);
+      }
+      else
+      {
+	result +=
+	  (distance_table[(piece.ptype() + PTYPE_SIZE * 3) * 7 +
+			  std::abs(king.x() - piece.position().x()) - 1] +
+	   table[piece.ptype() + PTYPE_SIZE * 3]);
+      }
+    }
+  }
+  return result;
+}
+
+osl::MultiInt osl::eval::experimental::
+PinPtypeAll::eval(const NumEffectState &state)
+{
+  return evalOne<BLACK>(state) - evalOne<WHITE>(state);
+}
