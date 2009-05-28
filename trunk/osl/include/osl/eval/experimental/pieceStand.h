@@ -19,18 +19,6 @@ namespace osl
   {
     namespace experimental
     {
-      class SimplePieceStand
-      {
-	static CArray<int, PTYPE_SIZE> table;
-      public:
-	enum { DIM = 7 };
-	SimplePieceStand() { };
-	static void setUp(const Weights &weights);
-	int eval(const NumEffectState &state) const;
-	int evalWithUpdate(const NumEffectState &state,
-			   Move moved, int last_value) const;
-      };
-
       class PieceStand
       {
 	static CArray<MultiInt, osl::Piece::SIZE> table;
@@ -70,7 +58,6 @@ namespace osl
 	    return last_value;
 	}
       };
-
 
       class NonPawnPieceStand
       {
