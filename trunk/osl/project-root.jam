@@ -202,6 +202,8 @@ rule osl-sources ( name : sources * : requirements * )
           <define>OSL_HOME=\"\\\"/usr/local/share/osl/\\\"\"
           <use>$(BOOST_ROOT)/libs/filesystem/build//boost_filesystem
           <conditional>@require-requirements
+          # Set off (or comment out) for mingw
+          <variant>release:<warnings-as-errors>on
         : 
         : <include>$(TOP)/include
           <include>$(BOOST_ROOT)
@@ -209,7 +211,6 @@ rule osl-sources ( name : sources * : requirements * )
           <conditional>@usage-requirements
         ;
 }
-#          <variant>release:<warnings-as-errors>on
 
 project
     : requirements <conditional>@my-rule
