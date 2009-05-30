@@ -1,4 +1,5 @@
 #include "osl/record/ki2.h"
+#include "osl/record/kanjiCode.h"
 #include "osl/record/ki2IOError.h"
 #include "osl/misc/sjis2euc.h"
 #include <boost/algorithm/string/trim.hpp>
@@ -25,23 +26,23 @@ namespace osl
 
         if (line.empty() || line.at(0) == '*')
           return OK;
-        else if (line.size() > 6 && line.substr(0,6) == "先手：")
+        else if (line.size() > 6 && line.substr(0,6) == (K_BLACK+K_COLON))
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(7));
           record->setPlayer(osl::BLACK, player_name);
           return OK;
         }
-        else if (line.size() > 6 && line.substr(0,6) == "後手：")
+        else if (line.size() > 6 && line.substr(0,6) == (K_WHITE+K_COLON))
         {
           Record *record = rv.getRecord();
           const std::string player_name(line.substr(7));
           record->setPlayer(osl::WHITE, player_name);
           return OK;
         }
-        else if (line.size() > 8 && line.substr(0,8) == "手合割：")
+        else if (line.size() > 8 && line.substr(0,8) == (K_TEAIWARI+K_COLON))
           return KOMAOCHI;
-        else if (line.substr(0,2) != "▲" && line.substr(0,2) != "△")
+        else if (line.substr(0,2) != K_BLACK_SIGN && line.substr(0,2) != K_WHITE_SIGN)
           return OK;
     
         std::string move_str;
@@ -54,8 +55,8 @@ namespace osl
             continue;
           }
 
-          if ( (line.substr(i,2) == "▲" || 
-                line.substr(i,2) == "△" ||
+          if ( (line.substr(i,2) == K_BLACK_SIGN || 
+                line.substr(i,2) == K_WHITE_SIGN ||
                 i+1 >= line.size())
                && !move_str.empty())
           {
@@ -147,3 +148,8 @@ Ki2File::getInitialState() const
 {
   return rec.getInitialState();
 }
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:

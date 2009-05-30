@@ -1,4 +1,5 @@
 #include "osl/record/kanjiMove.h"
+#include "osl/record/kanjiCode.h"
 #include "osl/record/kanjiPrint.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
@@ -10,9 +11,6 @@
 #include <iterator>
 #include <iostream>
 using namespace boost::lambda;
-
-const std::string osl::record::KanjiMove::BLACK_SIGN = "¢¥";
-const std::string osl::record::KanjiMove::WHITE_SIGN = "¢¤";
 
 int moveFromX(const osl::Move& move)
 {
@@ -233,21 +231,21 @@ KanjiMove::KanjiMove()
       str2position[str] = osl::Position(x,y);
     }
   }
-  str2piece["Êâ"] = osl::PAWN;
-  str2piece["¤È"] = osl::PPAWN;
-  str2piece["¹á"] = osl::LANCE;
-  str2piece["À®¹á"] = osl::PLANCE;
-  str2piece["·Ë"] = osl::KNIGHT;
-  str2piece["À®·Ë"] = osl::PKNIGHT;
-  str2piece["¶ä"] = osl::SILVER;
-  str2piece["À®¶ä"] = osl::PSILVER;
-  str2piece["¶â"] = osl::GOLD;
-  str2piece["³Ñ"] = osl::BISHOP;
-  str2piece["ÇÏ"] = osl::PBISHOP;
-  str2piece["Èô"] = osl::ROOK;
-  str2piece["Î¶"] = osl::PROOK;
-  str2piece["Îµ"] = osl::PROOK;
-  str2piece["¶Ì"] = osl::KING;
+  str2piece[K_PAWN]      = osl::PAWN;
+  str2piece[K_PPAWN]     = osl::PPAWN;
+  str2piece[K_LANCE]     = osl::LANCE;
+  str2piece[K_PLANCE_D]  = osl::PLANCE;
+  str2piece[K_KNIGHT]    = osl::KNIGHT;
+  str2piece[K_PKNIGHT_D] = osl::PKNIGHT;
+  str2piece[K_SILVER]    = osl::SILVER;
+  str2piece[K_PSILVER_D] = osl::PSILVER;
+  str2piece[K_GOLD]      = osl::GOLD;
+  str2piece[K_BISHOP]    = osl::BISHOP;
+  str2piece[K_PBISHOP]   = osl::PBISHOP;
+  str2piece[K_ROOK]      = osl::ROOK;
+  str2piece[K_PROOK]     = osl::PROOK;
+  str2piece[K_PROOK2]    = osl::PROOK;
+  str2piece[K_KING]      = osl::KING;
 }
 
 osl::record::
@@ -264,62 +262,62 @@ KanjiMove::selectCandidates(found_moves_t& found,
   assert(!str.empty());
   assert(found.size() >= 2);
 
-  if ( (str.substr(0,2) == "±¦" && player == osl::BLACK) ||
-       (str.substr(0,2) == "º¸" && player == osl::WHITE) )
+  if ( (str.substr(0,2) == K_MIGI && player == osl::BLACK) ||
+       (str.substr(0,2) == K_HIDARI && player == osl::WHITE) )
   {
     found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
     const osl::Move min = found.front();
     found.remove_if( RemoveMoveFromXOver(min.from().x()) ); // list really removes
   } 
-  else if ( (str.substr(0,2) == "º¸" && player == osl::BLACK) || 
-            (str.substr(0,2) == "±¦" && player == osl::WHITE) )
+  else if ( (str.substr(0,2) == K_HIDARI && player == osl::BLACK) || 
+            (str.substr(0,2) == K_MIGI   && player == osl::WHITE) )
   {
     found.sort( bind(moveFromX, _1) < bind(moveFromX, _2) );
     const osl::Move max = found.back();
     found.remove_if( RemoveMoveFromXUnder(max.from().x()) ); // list really removes
   }
-  else if ( (str.substr(0,2) == "²¼" && player == osl::BLACK) || 
-            (str.substr(0,2) == "¾å" && player == osl::WHITE) )
+  else if ( (str.substr(0,2) == K_SHITA && player == osl::BLACK) || 
+            (str.substr(0,2) == K_UE    && player == osl::WHITE) )
   {
     found.sort( bind(moveFromY, _1) < bind(moveFromY, _2) );
     const osl::Move min = found.front();
     found.remove_if( RemoveMoveFromYOver(min.from().y()) ); // list really removes
   }
-  else if ( (str.substr(0,2) == "¾å" && player == osl::BLACK) || 
-            (str.substr(0,2) == "²¼" && player == osl::WHITE) )
+  else if ( (str.substr(0,2) == K_UE    && player == osl::BLACK) || 
+            (str.substr(0,2) == K_SHITA && player == osl::WHITE) )
   {
     found.sort( bind(moveFromY, _1) > bind(moveFromY, _2) );
     const osl::Move max = found.front();
     found.remove_if( RemoveMoveFromYUnder(max.from().y()) ); // list really removes
   }
-  else if (str.substr(0,2) == "´ó")
+  else if (str.substr(0,2) == K_YORU)
   {
     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y())) ); // list really removes
   }
-  else if (str.substr(0,2) == "Ä¾" && player == osl::WHITE)
+  else if (str.substr(0,2) == K_SUGU && player == osl::WHITE)
   {
     found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.x())) ); // or
     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y()-1)) ); // list really removes
   }
-  else if (str.substr(0,2) == "Ä¾" && player == osl::BLACK)
+  else if (str.substr(0,2) == K_SUGU && player == osl::BLACK)
 
   {
     found.remove_if( std::not1(RemoveMoveFromXEqual(to_pos.x())) ); // or
     found.remove_if( std::not1(RemoveMoveFromYEqual(to_pos.y()+1)) ); // list really removes
   }
-  else if (str.substr(0,2) == "°ú" && player == osl::BLACK)
+  else if (str.substr(0,2) == K_HIKU && player == osl::BLACK)
   {
     found.remove_if( RemoveMoveFromYGTE(to_pos.y()) ); // list really removes
   }
-  else if (str.substr(0,2) == "°ú" && player == osl::WHITE)
+  else if (str.substr(0,2) == K_HIKU && player == osl::WHITE)
   {
     found.remove_if( RemoveMoveFromYLTE(to_pos.y()) ); // list really removes
   }   
-  else if (str.substr(0,2) == "¹Ô" && player == osl::BLACK)
+  else if (str.substr(0,2) == K_YUKU && player == osl::BLACK)
   {
     found.remove_if( RemoveMoveFromYLTE(to_pos.y()) ); // list really removes
   }
-  else if (str.substr(0,2) == "¹Ô" && player == osl::WHITE)
+  else if (str.substr(0,2) == K_YUKU && player == osl::WHITE)
   {
     found.remove_if( RemoveMoveFromYGTE(to_pos.y()) ); // list really removes
   }
@@ -345,16 +343,16 @@ KanjiMove::strToMove(const std::string& orig,
 {
   std::string str(orig);
   assert(orig.size() >= 4*2);
-  const osl::Player player = str.substr(0,2) == BLACK_SIGN ? osl::BLACK : osl::WHITE;
+  const osl::Player player = str.substr(0,2) == K_BLACK_SIGN ? osl::BLACK : osl::WHITE;
   assert(player == state.getTurn());
   str.erase(0,2);
 
   osl::Position to_pos;
-  if (str.substr(0,2) == "Æ±")
+  if (str.substr(0,2) == K_ONAZI)
   {
     to_pos = last_move.to();
     str.erase(0,2);
-    if (str.substr(0,2) == "¡¡")
+    if (str.substr(0,2) == K_SPACE)
       str.erase(0,2);
   }
   else
@@ -364,7 +362,7 @@ KanjiMove::strToMove(const std::string& orig,
   }
 
   osl::Ptype ptype;
-  if (str.substr(0,2) == "À®") // PLANCE, PKIGHT, PSILVER
+  if (str.substr(0,2) == K_NARU) // PLANCE, PKIGHT, PSILVER
   {
     ptype = str2piece[str.substr(0,4)];
     str.erase(0,4);
@@ -377,16 +375,16 @@ KanjiMove::strToMove(const std::string& orig,
 
   // promote or not
   bool is_promote = false;
-  if (str.size() >= 4 && str.substr(0,4) == "ÉÔÀ®")
+  if (str.size() >= 4 && str.substr(0,4) == K_FUNARI)
     str.erase(0,4);
-  else if (str.size() >= 4 && str.substr(str.size()-4,4) == "ÉÔÀ®")
+  else if (str.size() >= 4 && str.substr(str.size()-4,4) == K_FUNARI)
     str.erase(str.size()-4,4);
-  else if (str.size() >= 2 && str.substr(0,2) == "À®")
+  else if (str.size() >= 2 && str.substr(0,2) == K_NARU)
   {
     is_promote = true;
     str.erase(0,2);
   }
-  else if (str.size() >= 2 && str.substr(str.size()-2,2) == "À®")
+  else if (str.size() >= 2 && str.substr(str.size()-2,2) == K_NARU)
   {
     is_promote = true;
     str.erase(str.size()-2,2);
@@ -424,7 +422,7 @@ KanjiMove::strToMove(const std::string& orig,
   assert(found.size() >= 2);
 
   // drop
-  if (str.substr(0,2) == "ÂÇ")
+  if (str.substr(0,2) == K_UTSU)
   {
     found_moves_t::iterator it = 
       std::find_if(found.begin(), found.end(),
@@ -451,3 +449,8 @@ KanjiMove::strToMove(const std::string& orig,
   assert(found.size() == 1);
   return found.front();
 }
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
