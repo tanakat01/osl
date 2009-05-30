@@ -12,6 +12,7 @@ namespace osl
     public:
     };
     std::ostream& operator<<(std::ostream& os,MoveVector const& mv);
+    bool operator<(const MoveVector& l, const MoveVector& r);
   } // namespace container
   using container::MoveVector;
 } // namespace osl
