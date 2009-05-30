@@ -8,7 +8,7 @@
 
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
-#  define __builtin_ia32_pxor128 _mm_xor_pd
+#  define __builtin_ia32_pxor128 _mm_xor_si128
 #  define __builtin_ia32_psubd128 _mm_sub_epi32
 #  define __builtin_ia32_paddd128 _mm_add_epi32
 #endif
@@ -54,6 +54,14 @@ namespace osl
 	v.v4=si.v.v4;
 #else
 	for(int i=0;i<3;i++) v.iv[i]=si.v.iv[i];
+#endif
+      }
+      TripleInt(int a, int b, int c){
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
+#if OSL_USE_SSE
+	v.v4 = (v4si){a, b, c, 0};	
+#else
+	v.iv = (CArray<int,4>){a, b, c, 0};
 #endif
       }
       void clear()
@@ -106,6 +114,20 @@ namespace osl
 #else
 	for(int i=0;i<3;i++) v.iv[i]*=scale;
 #endif
+	return *this;
+      }
+      TripleInt& operator/=(int div)
+      {
+	for(int i=0;i<3;i++) v.iv[i] /= div;
+	return *this;
+      }
+      TripleInt& operator>>=(int shift)
+      {
+#if OSL_USE_SSE
+	v.v4= __builtin_ia32_psradi128 (v.v4, shift);
+#else
+	for(int i=0;i<3;i++) v.iv[i] >>= shift;
+#endif	  
 	return *this;
       }
       static size_t size() { return 3; }

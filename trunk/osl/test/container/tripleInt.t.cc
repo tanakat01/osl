@@ -9,10 +9,14 @@ class TripleIntTest : public CppUnit::TestFixture
   CPPUNIT_TEST_SUITE(TripleIntTest);
   CPPUNIT_TEST(testAdd);
   CPPUNIT_TEST(testMul);
+  CPPUNIT_TEST(testShift);
+  CPPUNIT_TEST(testSet);
   CPPUNIT_TEST_SUITE_END();
  public:
   void testAdd();
   void testMul();
+  void testShift();
+  void testSet();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(TripleIntTest);
@@ -72,6 +76,39 @@ void TripleIntTest::testMul(){
   CPPUNIT_ASSERT_EQUAL(b0[0], 0);
   CPPUNIT_ASSERT_EQUAL(b0[1], 0);
   CPPUNIT_ASSERT_EQUAL(b0[2], 0);
+}
+
+void TripleIntTest::testSet()
+{
+  TripleInt a(1, 2, 3);
+  CPPUNIT_ASSERT_EQUAL(a[0], 1);
+  CPPUNIT_ASSERT_EQUAL(a[1], 2);
+  CPPUNIT_ASSERT_EQUAL(a[2], 3);
+  CPPUNIT_ASSERT_EQUAL(a[3], 0);
+}
+
+void TripleIntTest::testShift()
+{
+  TripleInt a(1, 2, 3);
+  a >>= 1;
+  CPPUNIT_ASSERT_EQUAL(a[0], 0);
+  CPPUNIT_ASSERT_EQUAL(a[1], 1);
+  CPPUNIT_ASSERT_EQUAL(a[2], 1);
+  CPPUNIT_ASSERT_EQUAL(a[3], 0);
+
+  TripleInt b(11, 12, 13);
+  b >>= 1;
+  CPPUNIT_ASSERT_EQUAL(b[0], 5);
+  CPPUNIT_ASSERT_EQUAL(b[1], 6);
+  CPPUNIT_ASSERT_EQUAL(b[2], 6);
+  CPPUNIT_ASSERT_EQUAL(b[3], 0);
+
+  TripleInt c(-11, -12, -13);
+  c >>= 1;
+  CPPUNIT_ASSERT_EQUAL(c[0], (-11 >> 1));
+  CPPUNIT_ASSERT_EQUAL(c[1], (-12 >> 1));
+  CPPUNIT_ASSERT_EQUAL(c[2], (-13 >> 1));
+  CPPUNIT_ASSERT_EQUAL(c[3], 0);
 }
 
 // ;;; Local Variables:
