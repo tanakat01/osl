@@ -4,6 +4,8 @@
 
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/ki2.h"
+#include "osl/record/checkDuplicate.h"
+
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/foreach.hpp>
 #include <boost/program_options.hpp>
@@ -15,6 +17,11 @@
 #include <vector>
 #include <algorithm>
 
+// ----------------------------------------------
+// Global variables
+// ----------------------------------------------
+osl::record::CheckDuplicate check_duplicate;
+
 using namespace boost::lambda;
 
 void process( const std::string& file_name)
@@ -22,6 +29,12 @@ void process( const std::string& file_name)
   const osl::Ki2File ki2(file_name);
   const osl::Record& record = ki2.getRecord();
   const osl::stl::vector<osl::Move>& moves = record.getMoves();
+
+  if (check_duplicate.regist(moves)) {
+    std::cerr << "Found a duplicated play: " << file_name << "\n";
+    return;
+  }
+
   osl::SimpleState state((osl::HIRATE));
   BOOST_FOREACH(const osl::Move& move, moves)
   {
@@ -85,7 +98,10 @@ int main(int argc, char **argv)
     } 
   }
 
+  // main
   std::for_each(files.begin(), files.end(), bind(&process, _1));
+
+  check_duplicate.print(std::cout);
 
   return 0;
 }
