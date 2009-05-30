@@ -43,8 +43,6 @@ namespace osl
                             std::string& str, 
                             const Position& to_pos,
                             const Player& player) const;
-      const static std::string BLACK_SIGN;
-      const static std::string WHITE_SIGN;
       mutable osl::hash_map<const std::string, Position, boost::hash<const std::string> > str2position;
       mutable osl::stl::hash_map<const std::string, osl::Ptype, boost::hash<const std::string> > str2piece;
       bool verbose;
