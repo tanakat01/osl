@@ -1,22 +1,9 @@
 #!/bin/sh
-#
-# .csa files‚©‚ç.kifƒtƒ@ƒCƒ‹‚ðì‚é
-# ‚½‚Æ‚¦‚ÎAFloodgate‚Ì‘Îí‚ÅAgps_l vs bonanza‚Ì‚·‚×‚Ä‚ÌŠû•ˆ‚ð.kif‚É•ÏŠ·‚·‚é
-#
-
-# o—Íƒtƒ@ƒCƒ‹–¼
-filename=gps_l_vs_bona
 
 #
-# ~/cprojects/gpsshogi/wdoor-kifu‚ÉFloodgate‚Ì‚·‚×‚Ä‚ÌŠû•ˆ‚ª‚ ‚é‚Æ‚µ‚ÄA
-# gps_l vs bonana‚ÌŠû•ˆ‚ð‘‚«o‚·
+# ¤½¤Î´ýÉè¥ê¥¹¥È¤ò¤â¤È¤Ë¡¢.kif¤òºîÀ®
 #
-# ruby1.8 ~/rubyprojects/shogi-server/utils/csa-filter.rb --players gps_l,bonanza ~/cprojects/gpsshogi/wdoor-kifu > $filename.files
-
-#
-# ‚»‚ÌŠû•ˆƒŠƒXƒg‚ð‚à‚Æ‚ÉA.kif‚ðì¬
-#
-bjam release csa-to-kisen && \
-cat $filename.files | ../../build/sample/record/gcc-4.3.3/release/address-model-64/architecture-x86/instruction-set-athlon64/qt3support-on/smp-on/csa-to-kisen -o $filename.kif 2>&1 | tee wdoor-to-kisen.log
+bjam release smp=off csa-to-kisen && \
+cat $filename.files | ../../build/sample/record/gcc-4.3.3/release/address-model-64/architecture-x86/instruction-set-athlon64/qt3support-on/smp-off/csa-to-kisen -o $filename.kif 2>&1 | tee wdoor-to-kisen.log
 
 exit 0
