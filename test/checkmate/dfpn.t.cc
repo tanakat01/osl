@@ -235,6 +235,28 @@ void CheckmateSearcherTestDfpn::testNoCheck()
       = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(result.isCheckmateFail());
   }
+  {
+    state_t state(CsaString(
+			   "P1 *  *  * -FU *  *  *  *  *\n"
+			   "P2-OU+FU *  *  *  *  *  *  *\n"
+			   "P3 * +KE+OU *  *  *  *  *  *\n"
+			   "P4 *  *  *  *  *  *  *  *  *\n"
+			   "P5 *  *  *  *  *  *  *  *  *\n"
+			   "P6-FU *  *  *  *  *  *  *  *\n"
+			   "P7 *  * +GI *  *  *  *  *  *\n"
+			   "P8 *  *  *  *  *  *  *  *  *\n"
+			   "P9 *  *  *  *  *  *  *  *  *\n"
+			   "P+00KY\n"
+			   "P-00HI00HI00KA00KA00KI00KI00KI00KI00GI00GI00GI00KE00KE00KE00KY00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
+			   "+\n").getInitialState());
+    const PathEncoding path(BLACK);
+    table_t table(BLACK);
+    Dfpn searcher; searcher.setTable(&table);
+    Move checkMove=Move::INVALID();
+    const ProofDisproof result
+      = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+    CPPUNIT_ASSERT(result.isCheckmateFail());
+  }
 }
 
 void CheckmateSearcherTestDfpn::testLimit()
