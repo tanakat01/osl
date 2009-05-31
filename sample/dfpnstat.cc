@@ -5,12 +5,18 @@
 #include "osl/misc/perfmon.h"
 #include "osl/misc/milliSeconds.h"
 
+#include "osl/move_generator/legalMoves.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/checkmate/dfpnRecord.h"
+
 #include <boost/scoped_ptr.hpp>
 #include <string>
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
+
+#include <bitset>
 
 using namespace osl;
 using namespace osl::checkmate;
@@ -24,6 +30,7 @@ int num_checkmate=0, num_nocheckmate=0, num_escape=0, num_unkown=0;
 double total_nodes=0, total_tables=0;
 int limit = 100000;
 bool blocking_verify = true;
+bool debug = false;
 
 void search(const char *filename);
 void usage(const char *program_name)
@@ -93,6 +100,41 @@ void readCsaState(std::istream& is, SimpleState& state)
 
 double real_seconds = 0.0;
 
+void analyzeCheckmate(Dfpn& searcher, const NumEffectState& state, Move checkmate_move)
+{
+  NumEffectState new_state = state;
+  std::cerr << state << " " << checkmate_move << "\n";
+  ApplyMoveOfTurn::doMove(new_state, checkmate_move);
+  HashKey key(new_state);
+  const DfpnTable& table = searcher.currentTable();
+  DfpnRecordBase record = table.probe(key, PieceStand(WHITE, new_state));
+  std::cerr << record.proof_disproof << " " << std::bitset<64>(record.solved) << "\n";
+
+  MoveVector moves;
+  LegalMoves::generate(new_state, moves);
+  for (size_t i=0; i<moves.size(); ++i) {
+    NumEffectState tmp = new_state;
+    ApplyMoveOfTurn::doMove(tmp, moves[i]);
+    DfpnRecordBase record = table.probe(key.newHashWithMove(moves[i]), PieceStand(WHITE, tmp));
+    std::cerr << moves[i] << " " << record.proof_disproof << " " << record.best_move << "\n";
+  }
+
+  {
+    MoveVector moves;
+    if (state.getTurn() == BLACK)
+      Dfpn::generateEscape<BLACK>(new_state, false, Position(), moves);
+    else
+      Dfpn::generateEscape<WHITE>(new_state, false, Position(), moves);
+    std::cerr << "Escape " << moves;
+    moves.clear();
+    if (state.getTurn() == BLACK)
+      Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
+    else
+      Dfpn::generateEscape<BLACK>(new_state, true, Position(), moves);
+    std::cerr << "Escape full " << moves;
+  }
+}
+
 void testWinOrLose(const char *filename,
 		   Dfpn& searcher,
 		   const SimpleState& sstate, int limit)
@@ -142,6 +184,8 @@ void testWinOrLose(const char *filename,
     ++num_checkmate;
     if (verbose)
       std::cerr << checkmate_move << "\n";
+    if (debug)
+      analyzeCheckmate(searcher, state, checkmate_move);
   }
   else {
     if (pdp.isFinal()

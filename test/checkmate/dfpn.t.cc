@@ -254,7 +254,9 @@ void CheckmateSearcherTestDfpn::testNoCheck()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     const ProofDisproof result
-      = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+      = searcher.hasCheckmateMove(state,state.getHash(),path,8000,checkMove);
+    if (! result.isCheckmateFail())
+      std::cerr << result << " " << checkMove << "\n";
     CPPUNIT_ASSERT(result.isCheckmateFail());
   }
 }
