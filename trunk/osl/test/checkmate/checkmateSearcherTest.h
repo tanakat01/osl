@@ -296,7 +296,7 @@ void CheckmateSearcherTest<Searcher>::testNoCheck()
     searcher.setVerbose(!isShortTest);
     Move checkMove=Move::INVALID();
     const ProofDisproof result
-      = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+      = searcher.hasCheckmateMove(state,state.getHash(),path,8000,checkMove);
     if (! result.isCheckmateFail())
       std::cerr << "false checkmate " << typeid(*this).name() << " " << checkMove << "\n";
     CPPUNIT_ASSERT(result.isCheckmateFail());

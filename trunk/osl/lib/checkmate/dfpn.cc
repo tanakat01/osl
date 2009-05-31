@@ -1432,12 +1432,14 @@ Dfpn::defense()
     if (record.need_full_width==1) {
       record.need_full_width++;
       for (size_t i=0;i <node.moves.size(); ++i) {
-	if ((
+	if (
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-	      (record.solved & (1ull<<i))
-	      || 
+	  ((record.solved & (1ull<<i))
+	   || (i >= 64 && node.children[i].proof_disproof.isCheckmateSuccess()))
+#else
+	  node.children[i].proof_disproof.isCheckmateSuccess()
 #endif
-	     (i >= 64 && node.children[i].proof_disproof.isCheckmateSuccess()))
+	    
 	    && node.moves[i].isDrop()) {
 	  blockingSimulation<P>(i, ProofOracle(node.hash_key.newHashWithMove(node.moves[i]), 
 					       node.nextWhiteStand(alt(P), node.moves[i])));
@@ -1901,6 +1903,8 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
   Node& next = tree->node[tree->depth+1];
   const Move oracle_move = node.moves[oracle_i];
   const Position to = oracle_move.to();
+  assert((node.record.solved & (1ull << oracle_i))
+	 || node.children[oracle_i].proof_disproof.isCheckmateSuccess());
   for (size_t i=0; i<node.moves.size(); ++i) {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     if (node.record.solved & (1ull << i))
@@ -1928,6 +1932,9 @@ Dfpn::blockingSimulation(int oracle_i, const ProofOracle& oracle)
 #ifdef DFPN_STAT
     oracle_success.add(next.record.proof_disproof.isCheckmateSuccess());
 #endif
+    if (next.record.proof_disproof.isCheckmateSuccess()) {
+      node.setCheckmateChildInDefense(i);
+    }
   }
 }
 
