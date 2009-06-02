@@ -500,6 +500,21 @@ namespace osl
 	enum { ONE_DIM = 9, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
+      class BishopBishopPiece
+      {
+      public:
+	enum { ONE_DIM = 64, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static int index(Ptype ptype, bool self_with_support,
+			 bool opp_with_support)
+	{
+	  return ptype + PTYPE_SIZE * ((self_with_support ? 1 : 0) +
+				       2 * (opp_with_support ? 1 : 0));
+	}
+	static CArray<MultiInt, 64> table;
+      };
     }
   }
 }

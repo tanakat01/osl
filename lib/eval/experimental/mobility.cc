@@ -17,7 +17,10 @@ osl::misc::CArray<MultiInt, 324>
 osl::eval::experimental::RookMobilityAll::y_table;
 
 osl::misc::CArray<MultiInt, 36>
-osl::eval::experimental::BishopMobility::bishop_table;
+osl::eval::experimental::BishopMobilityAll::bishop_table;
+osl::misc::CArray<MultiInt, 18>
+osl::eval::experimental::BishopMobilityAll::each_table;
+
 osl::misc::CArray<MultiInt, 9>
 osl::eval::experimental::LanceMobility::lance_table;
 
@@ -136,25 +139,50 @@ BishopMobility::setUp(const Weights &weights,int stage)
 {
   for (size_t i = 0; i < 18; ++i)
   {
-    bishop_table[i][stage] = weights.value(i);
+    BishopMobilityAll::bishop_table[i][stage] = weights.value(i);
   }
   for (size_t i = 0; i < 18; ++i)
   {
-   bishop_table[i+18][stage] = weights.value(i + 18);
+    BishopMobilityAll::bishop_table[i+18][stage] = weights.value(i + 18);
+  }
+}
+
+void osl::eval::experimental::
+BishopMobilityEach::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      BishopMobilityAll::each_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
 template <int Sign> inline
 void osl::eval::experimental::
-BishopMobilityAll::adjust(bool promoted, int mobility, MultiInt& value)
+BishopMobilityAll::adjust(bool promoted, int mobility1, int mobility2,
+			  MultiInt& value)
 {
   int count=0;
-  if(promoted) count=18;
+  int each_offset = 0;
+  if(promoted)
+  {
+    count=18;
+    each_offset = 9;
+  }
   if(Sign>0)
-      value +=BishopMobility::bishop_table[mobility+count];
-    else
-      value -=BishopMobility::bishop_table[mobility+count];
+  {
+    value += (bishop_table[mobility1 + mobility2 + count] +
+	      each_table[mobility1 + each_offset] +
+	      each_table[mobility2 + each_offset]);
+  }
+  else
+  {
+    value -= (bishop_table[mobility1 + mobility2 + count] +
+	      each_table[mobility1 + each_offset] +
+	      each_table[mobility2 + each_offset]);
+  }
 }
+
 void osl::eval::experimental::
 BishopMobilityAll::eval(const NumEffectState& state, MultiInt& out)
 {
@@ -168,13 +196,23 @@ BishopMobilityAll::eval(const NumEffectState& state, MultiInt& out)
       continue;
     if (bishop.owner() == BLACK)
     {
-      const int mobility = mobility::BishopMobility::countAll<BLACK>(state, i);
-      adjust<1>(bishop.isPromoted(), mobility, out);
+      const int mobility1 =
+	mobility::BishopMobility::countAllDir<BLACK, UL>(state, bishop) +
+	mobility::BishopMobility::countAllDir<BLACK, DR>(state, bishop);
+      const int mobility2 =
+	mobility::BishopMobility::countAllDir<BLACK, UR>(state, bishop) +
+	mobility::BishopMobility::countAllDir<BLACK, DL>(state, bishop);
+      adjust<1>(bishop.isPromoted(), mobility1, mobility2, out);
     }
     else
     {
-      const int mobility = mobility::BishopMobility::countAll<WHITE>(state, i);
-      adjust<-1>(bishop.isPromoted(), mobility, out);
+      const int mobility1 =
+	mobility::BishopMobility::countAllDir<WHITE, UL>(state, bishop) +
+	mobility::BishopMobility::countAllDir<WHITE, DR>(state, bishop);
+      const int mobility2 =
+	mobility::BishopMobility::countAllDir<WHITE, UR>(state, bishop) +
+	mobility::BishopMobility::countAllDir<WHITE, DL>(state, bishop);
+      adjust<-1>(bishop.isPromoted(), mobility1, mobility2, out);
     }
   }
 }

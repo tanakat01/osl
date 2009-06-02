@@ -874,6 +874,85 @@ NumPiecesBetweenBishopAndKing::countBetween(
 }
 
 
+osl::misc::CArray<MultiInt, 64>
+osl::eval::experimental::BishopBishopPiece::table;
+
+void osl::eval::experimental::
+BishopBishopPiece::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::experimental::
+BishopBishopPiece::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  const Piece bishop1 = state.getPieceOf(PtypeTraits<BISHOP>::indexMin);
+  const Piece bishop2 = state.getPieceOf(PtypeTraits<BISHOP>::indexMin + 1);
+  if (!bishop1.isOnBoard() || !bishop2.isOnBoard() ||
+      bishop1.owner() == bishop2.owner())
+    return result;
+  if (bishop1.position().x() + bishop1.position().y() !=
+      bishop2.position().x() + bishop2.position().y() &&
+      bishop1.position().x() - bishop1.position().y() !=
+      bishop2.position().x() - bishop2.position().y())
+    return result;
+
+  if (state.hasEffectByPtype<BISHOP>(bishop2.owner(), bishop1.position()))
+    return result;
+
+  Direction dir;
+  if (bishop1.position().x() < bishop2.position().x())
+  {
+    if (bishop1.position().y() < bishop2.position().y())
+    {
+	dir = UR;
+    }
+    else
+    {
+	dir = DR;
+    }
+  }
+  else
+  {
+    if (bishop1.position().y() < bishop2.position().y())
+    {
+	dir = UL;
+    }
+    else
+    {
+	dir = DL;
+    }
+  }
+  Position p1 = state.getMobility(inverse(dir), bishop1.number());
+  Position p2 = state.getMobility(dir, bishop2.number());
+  if (p1 == p2)
+  {
+    const Piece p = state.getPieceAt(p1);
+    const bool black_with_support =
+      state.hasEffectBy<BLACK>(bishop1.owner() == BLACK ?
+			       bishop1.position() : bishop2.position());
+    const bool white_with_support =
+      state.hasEffectBy<WHITE>(bishop1.owner() == WHITE ?
+			       bishop1.position() : bishop2.position());
+    if (p.owner() == BLACK)
+    {
+      result += table[index(p.ptype(), black_with_support,
+			    white_with_support)];
+    }
+    else
+    {
+      result -= table[index(p.ptype(), white_with_support,
+			    black_with_support)];
+    }
+  }
+  return result;
+}
+
 
 namespace osl
 {

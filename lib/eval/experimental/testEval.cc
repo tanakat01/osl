@@ -18,7 +18,6 @@
 bool osl::eval::experimental::TestEval::initialized_flag = false;
 osl::eval::experimental::Weights
 osl::eval::experimental::TestEval::piece_pair_weights;
-
 namespace
 {
 #ifndef MINIMAL
@@ -300,6 +299,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookMobilityY>(is);
   read_count += setUpOne<PinPtype>(is);
   read_count += setUpOne<PinPtypeDistance>(is);
+  read_count += setUpOne<BishopMobilityEach>(is);
+  read_count += setUpOne<BishopBishopPiece>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -562,6 +563,7 @@ TestEval::TestEval(const NumEffectState &state)
   ptype_y_pawn_y = PtypeYPawnY::eval(state, pawns);
   bishop_and_king = NumPiecesBetweenBishopAndKing::eval(state);
   recalculated_stage_value += King25Effect3::eval(state, effect25);
+  recalculated_stage_value += BishopBishopPiece::eval(state);
   invalidateCache();
 }
 
@@ -951,6 +953,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += PtypeCombination::eval(ptypeo_mask);
   bishop_and_king = NumPiecesBetweenBishopAndKing::eval(new_state);
   recalculated_stage_value += King25Effect3::eval(new_state, effect25);
+  recalculated_stage_value += BishopBishopPiece::eval(new_state);
   invalidateCache();
 }
 
