@@ -82,20 +82,29 @@ namespace osl
 
       struct BishopMobilityAll
       {
+	friend class BishopMobility;
+	friend class BishopMobilityEach;
+      public:
 	template<int Sign>
-	static void adjust(bool promoted, int index, MultiInt& value);
+	static void adjust(bool promoted, int mobility1, int mobility2,
+			   MultiInt& value);
 	static void eval(const NumEffectState&, MultiInt& out);
+      private:
+	static CArray<MultiInt, 36> bishop_table;
+	static CArray<MultiInt, 18> each_table;
       };
       class BishopMobility
       {
-	friend class BishopMobilityAll;
-	static CArray<MultiInt, 36> bishop_table;
       public:
 	enum { DIM = 36 };
-	BishopMobility() { };
 	static void setUp(const Weights &weights,int stage);
       };
-
+      class BishopMobilityEach
+      {
+      public:
+	enum { ONE_DIM = 18, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
       struct LanceMobilityAll
       {
 	template<int Sign>
