@@ -35,57 +35,8 @@ SimpleHashRecord::dump(std::ostream& os) const
   qrecord.dump(os);
 }
 
-void osl::search::
-SimpleHashRecord::dumpNodeCount(std::ostream& os, size_t max) const
-{
-  os << "total: " << search_nodes << "\t";
-  if (search_nodes) {
-    const double total = search_nodes;
-    typedef std::multimap<double, SearchMove, std::greater<double> > map_t;
-    map_t m;
-    SearchMoveSet::const_range r(moves());
-    for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
-    {
-      if (p->record)
-	m.insert(std::make_pair(p->record->nodeCount()/total, *p));
-    }
-    size_t i=0;
-    for (map_t::const_iterator p=m.begin(); p!=m.end() && i < max; ++p, ++i)
-    {
-      os << std::setprecision(3) << p->first * 100.0
-	 << "% " << record::csa::show(p->second.getMove()) << "\t";
-    }
-  }
-  os << std::endl;
-}
 
-double osl::search::
-SimpleHashRecord::nodeRatio(Move move) const
-{
-  const SearchMove *recorded = moves().find(move);
-  if (! recorded || ! recorded->record)
-    return 0.0;
-  return recorded->record->nodeCount() / (double)search_nodes;
-}
 #endif
-size_t osl::search::
-SimpleHashRecord::sumOfNodeCountOfChildren() const
-{
-  size_t sum = 0;
-  SearchMoveSet::const_range r(moves());
-  for (SearchMoveSet::const_iterator p=r.first; p!=r.last; ++p)
-  {
-    if (p->record)
-      sum += p->record->nodeCount();
-  }
-  return sum;
-}
-
-void osl::search::
-SimpleHashRecord::setSumNodeCountOfChildren()
-{
-  search_nodes = sumOfNodeCountOfChildren();
-}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

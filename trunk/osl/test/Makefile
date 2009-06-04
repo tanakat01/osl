@@ -85,9 +85,7 @@ SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	threatmateState.t.o dualThreatmateState.t.o lRUMoves.t.o \
 	quiescenceSearch.t.o quiescenceRecord.t.o quiescenceGenerator.t.o \
 	dominanceCheck.t.o bigramKillerMove.t.o  sacrificeCheck.t.o \
-	shouldPromoteCut.t.o searchMoveVector.t.o \
-	analyzer/dotAnalyzer.t.o analyzer/dotAnalyzerProof.t.o \
-	analyzer/tableAnalyzer.t.o 
+	shouldPromoteCut.t.o searchMoveVector.t.o 
 CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
 	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
 	oracleProverLight.t.o oracleProverLastMove.t.o proofPieces.t.o \

@@ -12,7 +12,6 @@
 #include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/searchMoveList.h"
-#include "osl/search/analyzer/tableAnalyzer.h"
 #include "osl/checkmate/checkmateSearcher.h"
 #include "osl/enter_king/enterKing.h"
 #include "osl/progress/effect5x3.h"

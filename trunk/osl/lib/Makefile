@@ -144,8 +144,6 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o
 SEARCH_OBJS = $(STD_SEARCH_OBJS) \
 	quiescenceLog.o recordStack.o \
-	analyzer/dotAnalyzer.o analyzer/tableAnalyzer.o \
-	analyzer/dotAnalyzerAll.o analyzer/dotAnalyzerProof.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
 STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	proofPieces.o disproofPieces.o fixedDepthSearcher.o \

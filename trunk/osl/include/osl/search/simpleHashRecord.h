@@ -81,8 +81,6 @@ namespace osl
 #endif
 	search_nodes += diff;
       }
-      void setSumNodeCountOfChildren();
-      size_t sumOfNodeCountOfChildren() const;
 
       /**
        * 値を書き込む. 詰将棋や千日手対策を想定．
@@ -284,9 +282,6 @@ namespace osl
       void dump(std::ostream&) const;
 
       size_t nodeCount() const { return search_nodes; }
-      double nodeRatio(Move) const;
-      void dumpNodeCount(std::ostream& os, size_t) const;
-
       bool inCheck() const
       {
 #ifdef OSL_USE_RACE_DETECTOR
