@@ -37,57 +37,6 @@ namespace osl
       };
     };
 
-    struct QuiescenceFlags
-    {
-      unsigned int data;
-      enum Flags { 
-	/** 
-	 * 取る指手と重ならないように，取る以外の指手は取れるPTYPEと
-	 * 重ならないように設定する必要がある
-	 */
-	KING_ESCAPE = KING, PROMOTE = PTYPE_EMPTY, CHECK = PTYPE_EDGE,
-	DROP = PTYPE_SIZE, ALL_ESCAPE, MAJOR_PIECE_ATTACK, KNIGHT_ATTACK,
-	GOLDSILVER_ATTACK,
-	ADVANCE_BISHOP, KING8_ATTACK, ESCAPE_FROM_LAST_MOVE,
-	PINNED_ATTACK, UTILIZE_PROMOTED, BREAK_THREATMATE, KING_WALK,
-	//
-	LAST_FLAG,
-      };      
-      QuiescenceFlags() : data(0)
-      {
-      }
-    private:
-      bool isGenerated(int type) const
-      {
-	return data & (1u << type);
-      }
-      void recordGeneration(int type)
-      {
-	data |= (1u << type);
-      }
-    public:
-      bool isGenerated(Ptype ptype) const
-      {
-	return isGenerated(static_cast<int>(ptype));
-      }
-      void recordGeneration(Ptype ptype)
-      {
-	recordGeneration(static_cast<int>(ptype));
-      }
-      bool isGenerated(Flags f) const
-      {
-	return isGenerated(static_cast<int>(f));
-      }
-      void recordGeneration(Flags f)
-      {
-	recordGeneration(static_cast<int>(f));
-      }
-      void clear() 
-      {
-	data = 0;
-      }
-    };
-
     /**
      * QuiescenceSearch でパスした場合の相手の有力な指手
      */
@@ -108,7 +57,6 @@ namespace osl
     {
       int upper_bound, lower_bound;
       vector<Move> move_cache;
-      QuiescenceFlags flags;
       Move best_move;
       int static_value;
       /** static_value への脅威 */
@@ -277,7 +225,6 @@ namespace osl
 	Mutex::scoped_lock lk(mutex);
 #endif
 	move_cache.clear();
-	flags.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
       void setStaticValue(StaticValueType type, int value, int depth,
@@ -379,24 +326,6 @@ namespace osl
       {
 	addMoves(new_moves);
       }
-      void addKillerMovesReserved(const MoveVector& new_moves)
-      {
-	assert(move_cache.capacity() >= move_cache.size() + new_moves.size());
-	addMovesReserved(new_moves);
-      }
-      template <class MOVE_TYPE>
-      void addMoves(MOVE_TYPE type, const MoveVector& new_moves)
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-	if(flags.isGenerated(type)) return;
-#else
-	assert(! flags.isGenerated(type));
-#endif
-	flags.recordGeneration(type);
-	addMovesInLock(new_moves);
-      }
-
       StaticValueType staticValueType() const { 
 	return static_cast<StaticValueType>(static_value_type); 
       }
@@ -418,8 +347,6 @@ namespace osl
 	dst.clear();
 	dst.push_back(move_cache.begin(),move_cache.end());
       }
-      QuiescenceFlags cacheFlags() const { return flags; }
-
       void dump(std::ostream&) const;
     };
     
