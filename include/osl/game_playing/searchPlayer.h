@@ -119,10 +119,6 @@ namespace osl
     public:
       virtual const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&)=0;
       void setRootIgnoreMoves(const MoveVector *rim) { root_ignore_moves = rim; }
-      /**
-       * state で有力な手をいくつか選ぶ
-       */
-      void pickUpBestMoves(const GameState& state, MoveVector&) const;
 
       const Config& getConfig() const { return config; }
 

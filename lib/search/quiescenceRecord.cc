@@ -7,48 +7,7 @@
 #include <map>
 #include <iostream>
 
-BOOST_STATIC_ASSERT(osl::search::QuiescenceFlags::LAST_FLAG 
-		    < sizeof(osl::search::QuiescenceFlags)*8);
 #ifndef MINIMAL
-namespace osl
-{
-  namespace search
-  {
-    namespace
-    {
-      typedef std::map<int, const char *> name_map_t; // TODO:QuiescenceFlags::lags
-      const name_map_t& make_names()
-      {
-	static name_map_t result;
-	if (result.empty())
-	{
-	  for (int i=PTYPE_BASIC_MIN; i<=PTYPE_MAX; ++i)
-	  {
-	    const Ptype p = static_cast<Ptype>(i);
-	    result[p] = Ptype_Table.getName(p);
-	  }
-	  result[QuiescenceFlags::KING_ESCAPE] = "KING_ESCAPE";
-	  result[QuiescenceFlags::PROMOTE] = "PROMOTE";
-	  result[QuiescenceFlags::CHECK] = "CHECK";
-	  result[QuiescenceFlags::DROP] = "DROP";
-	  result[QuiescenceFlags::ALL_ESCAPE] = "ALL_ESCAPE";
-	  result[QuiescenceFlags::MAJOR_PIECE_ATTACK] = "MAJOR_PIECE_ATTACK";
-	  result[QuiescenceFlags::KNIGHT_ATTACK] = "KNIGHT_ATTACK";
-	  result[QuiescenceFlags::GOLDSILVER_ATTACK] = "GOLDSILVER_ATTACK";
-	  result[QuiescenceFlags::ADVANCE_BISHOP] = "ADVANCE_BISHOP";
-	  result[QuiescenceFlags::KING8_ATTACK] = "KING8_ATTACK";
-	  result[QuiescenceFlags::ESCAPE_FROM_LAST_MOVE] = "ESCAPE!";
-	  result[QuiescenceFlags::PINNED_ATTACK] = "PINNED_ATTACK";
-	  result[QuiescenceFlags::UTILIZE_PROMOTED] = "UTILIZE_PROMOTED";
-	  result[QuiescenceFlags::BREAK_THREATMATE] = "BREAK_THREATMATE";
-	  result[QuiescenceFlags::KING_WALK] = "KING_WALK";
-	}
-	return result;
-      }
-    } // anonymous namespace
-  } // namespace search
-} // namespace osl
-
 void osl::search::
 QuiescenceRecord::dump(std::ostream& os) const
 {
@@ -68,27 +27,6 @@ QuiescenceRecord::dump(std::ostream& os) const
   os << "threatmate " <<  threatmate << "\n";
   os << "oracle a " << attack_oracle.proof 
      << " t " << threatmate_oracle.proof << "\n";
-  os << "flags: ";
-  const name_map_t& names = make_names();
-  {
-    int printed = 0;
-    for (int i=0; i<QuiescenceFlags::LAST_FLAG; ++i)
-    {
-      if (flags.data & (1 << (i)))  // isGenerated
-      {
-	++printed;
-	const name_map_t::const_iterator p=names.find(i);
-	if (p != names.end())
-	  os << p->second << " ";
-	else
-	  os << "(" << i << ") ";
-	if (printed % 4 == 0)
-	  os << "\n";
-      }
-    }
-    if (printed % 4)
-      os << "\n";
-  }
   os << "sendoffs " << sendoffs.size();
   for (size_t i=0; i<sendoffs.size(); ++i)
   {

@@ -154,9 +154,6 @@ namespace osl
       int searchMain(QuiescenceRecord *record, 
 		     int alpha, int beta, eval_t& ev, Move last_move,
 		     int additional_depth, EvalUpdateState& need_eval_update);
-      template <bool has_record, class TYPE> inline
-      void recordGeneration(QuiescenceRecord *record, TYPE type, 
-			    const MoveVector& moves);
       /**
        * PTYPE を取る手を生成して examineMoves を呼ぶ
        * @return cut できるか

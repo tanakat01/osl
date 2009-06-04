@@ -311,56 +311,6 @@ SearchPlayer::selectBestMove(const GameState& state, int limit, int elapsed,
 }
 
 void osl::game_playing::
-SearchPlayer::pickUpBestMoves(const GameState& game_state, MoveVector& out) const
-{
-  if (!table_ptr)
-    return;
-
-  const HashKey key(game_state.state());
-  const SimpleHashRecord *record = table_ptr->find(key);
-  if (! record)
-    return;
-
-  if (record->qrecord.bestMove().isNormal())
-    out.push_back(record->qrecord.bestMove());
-
-  const Player turn = game_state.state().getTurn();
-
-  int best_value = search::FixedEval::winByCheckmate(alt(turn));
-  Move best_move = Move::INVALID();
-  for (int limit=600; limit<=1200; limit+=200)
-  {
-    SearchMoveSet::const_range r(record->moves());
-    for (SearchMoveSet::const_iterator it=r.first; it != r.last; it++)
-    {
-      if (! it->record)
-	continue;
-      if (out.isMember(it->getMove()))
-	continue;
-      if (! it->getMove().isNormal())
-	continue;
-      if (it->getLogProb() > limit)
-	continue;
-      if (it->record->hasLowerBound(0)
-	  && eval::betterThan(turn, it->record->lowerBound(), best_value) 
-	  && (! out.isMember(it->getMove())))
-      {
-	best_move = it->getMove();
-	best_value = it->record->upperBound();
-      }
-    }
-    if (best_move.isNormal())
-    {
-      out.push_back(best_move);
-      break;
-    }
-  }
-  if (record->bestMove().getMove().isNormal())
-    out.push_back(record->bestMove().getMove());
-  out.unique();
-}
-
-void osl::game_playing::
 SearchPlayer::saveSearchResult(const GameState& state, const MoveWithComment& best_move)
 {
   (*pv_history)[state.moveHistory().size() % pv_history->size()] = best_move;
