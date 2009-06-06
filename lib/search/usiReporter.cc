@@ -37,7 +37,15 @@ UsiReporter::timeInfo(size_t node_count, double elapsed)
 {
   std::ostream& os = std::cout;
     os << "info time " << static_cast<int>(elapsed*1000)
-       << " nodes " << node_count << " nps " << node_count/elapsed << "\n";
+       << " nodes " << node_count << " nps " << static_cast<int>(node_count/elapsed) << "\n";
+  os << std::flush;
+}
+
+void osl::search::
+UsiReporter::hashInfo(double ratio)
+{
+  std::ostream& os = std::cout;
+    os << "info hashfull " << static_cast<int>(ratio*1000) << "\n";
   os << std::flush;
 }
 

@@ -21,13 +21,18 @@ SearchTimer::testAndUpdateNextTimeTest(int node_count)
   shared_timer->nps = node_count / (0.1+(now - shared_timer->start_time).toSeconds());
   shared_timer->next_node_count = node_count + shared_timer->nps * 0.25;
   shared_timer->last_tested = now;
+  static int skip = 0;
+  if (++skip % 5 == 0) {
+    const double memory_use_ratio = OslConfig::memoryUseRatio();
+    if (memory_use_ratio > 0.9)
+      throw NoMoreMemory();
 #ifndef MINIMAL
-  if (OslConfig::usiMode()) {
-    static int skip = 0;
-    if (++skip % 5 == 0)
+    if (OslConfig::usiMode()) {
       UsiReporter::timeInfo(node_count, elapsed);
-  }
+      UsiReporter::hashInfo(memory_use_ratio);
+    }
 #endif
+  }
 }
 
 /* ------------------------------------------------------------------------- */

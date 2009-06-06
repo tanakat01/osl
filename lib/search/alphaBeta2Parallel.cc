@@ -694,7 +694,7 @@ examineMovesRootPar(int tree_id)
       assert(stop_tree);
       break;
     }
-    catch (misc::NoMoreTime&) {
+    catch (std::runtime_error&) {
       stop_tree = true;
       this->stopNow();
       break;
@@ -878,6 +878,15 @@ examineMovesOther(int tree_id)
 #if DEBUG_SMP > 2
       boost::mutex::scoped_lock lk(shared->lock_io);
       std::cerr << "caught timeout in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
+#endif
+      break;
+    }
+    catch (NoMoreMemory&) {
+      stop_tree = true;
+      this->stopNow();
+#if DEBUG_SMP > 2
+      boost::mutex::scoped_lock lk(shared->lock_io);
+      std::cerr << "caught memory full in tree " << tree_id << " thread " << shared->info[tree_id].thread_id << "\n";
 #endif
       break;
     }

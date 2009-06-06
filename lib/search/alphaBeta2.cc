@@ -1424,7 +1424,7 @@ osl::search::AlphaBeta2<EvalT>::
 template <class EvalT>
 osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
-			   int initial_limit, int node_limit,
+			   int initial_limit, size_t node_limit,
 			   const TimeAssigned& assign,
 			   MoveWithComment *additional_info)
 {
@@ -1484,7 +1484,8 @@ computeBestMoveIteratively(int limit, const int step,
     {
       if (this->table->verboseLevel() > 1)
 	std::cerr << "=> iteration " << limit_iterative 
-		  << " (" << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
+		  << " (" << last_iteration_consumed << ", " << total_consumed << " sec)"
+		  << " mem " << OslConfig::memoryUseRatio()*100.0 << "%\n";
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
       try {
@@ -1547,7 +1548,8 @@ computeBestMoveIteratively(int limit, const int step,
 #else
       const size_t main_checkmate_count = this->checkmateSearcher().mainNodeCount();
 #endif
-      const bool checkmate_over = main_checkmate_count > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT;
+      const bool checkmate_over = main_checkmate_count > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT
+	&& ! OslConfig::isMemoryLimitEffective();
       bool node_limit_over = (this->recorder.nodeCount() *4 > node_limit)
 	|| checkmate_over;
       this->recorder.finishSearch(search_move.getMove(), 
@@ -1567,7 +1569,8 @@ computeBestMoveIteratively(int limit, const int step,
     }
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> final iteration " << limit_iterative 
-		<< " (" << last_iteration_consumed << ", " << total_consumed << ")"  << "\n";
+		<< " (" << last_iteration_consumed << ", " << total_consumed << " sec)"
+		<< " mem " << OslConfig::memoryUseRatio()*100.0 << "%\n";
     while (true) {
       this->recorder.startSearch(limit);
       try {
@@ -1894,7 +1897,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	assert(best_move.getMove() == this->shared_root->last_pv[0]);
       }
     }
-  } catch (misc::NoMoreTime&) {
+  } catch (std::runtime_error&) {
     assert(best_value % 2 == 0);
     if (best_value != ValueNone)
       record->setLowerBound(P, this->curLimit(), SearchMove(best_move),

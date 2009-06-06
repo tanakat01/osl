@@ -286,7 +286,7 @@ namespace osl
       Move computeBestMoveIteratively(int limit,
 				      const int step=100, 
 				      int initialLimit=600,
-				      int nodeLimit=1600000,
+				      size_t nodeLimit=1600000,
 				      const TimeAssigned& assign=TimeAssigned(MilliSeconds::Interval(60*1000)),
 				      MoveWithComment *additional_info=0);
       bool isReasonableMove(Move move, int pawn_sacrifice=1);

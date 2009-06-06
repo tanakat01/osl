@@ -26,7 +26,7 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 #endif
 
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
-  const unsigned int capacity;
+  const size_t capacity;
   int num_cache_hit, num_record_after_full;
 
   // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
@@ -34,11 +34,11 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 #ifdef USE_GPL_POOL_ALLOCATOR
   BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
 #endif
-  Table(unsigned int c) 
+  Table(size_t c) 
     : capacity(c), num_cache_hit(0), num_record_after_full(0)
   {
     for(size_t i=0;i<DIVSIZE;i++)
-      tables[i]=table_t(c/DIVSIZE);
+      tables[i]=table_t(std::min(c, (size_t)3000000)/DIVSIZE);
   }
   ~Table()
   {
@@ -125,7 +125,7 @@ public:
   
 template <typename Record>
 osl::container::GeneralSimpleHashTable<Record>::
-GeneralSimpleHashTable(unsigned int capacity) 
+GeneralSimpleHashTable(size_t capacity) 
   : table(new Table(capacity))
 {
 }
@@ -167,14 +167,14 @@ find(const HashKey& key) const
 }
 
 template <typename Record>
-unsigned int osl::container::GeneralSimpleHashTable<Record>::
+size_t osl::container::GeneralSimpleHashTable<Record>::
 size() const
 {
   return table->size();
 }
 
 template <typename Record>
-unsigned int osl::container::GeneralSimpleHashTable<Record>::
+size_t osl::container::GeneralSimpleHashTable<Record>::
 capacity() const
 {
   return table->capacity;

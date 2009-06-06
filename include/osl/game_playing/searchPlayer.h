@@ -37,8 +37,8 @@ namespace osl
       struct Config
       {
 	int limit;
-	int node_limit;
-	int table_size;
+	size_t node_limit;
+	size_t table_size;
 	int table_record_limit;
 	int initial_limit;
 	int deepening_step;
@@ -70,11 +70,11 @@ namespace osl
       ~SearchPlayer();
 
       /** µÍ¾­´ýÃµº÷¹ç·×¤Î¾å¸Â */
-      void setTotalCheckmateLimit(int limit);
+      void setTotalCheckmateLimit(size_t limit);
 
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
-      void setNodeLimit(int node_limit);
-      void setTableLimit(int size, int record_limit);
+      void setNodeLimit(size_t node_limit);
+      void setTableLimit(size_t size, int record_limit);
       void setVerbose(int verbose=1);
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }
       void setNextIterationCoefficient(double new_value);

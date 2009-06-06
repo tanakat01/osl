@@ -49,16 +49,16 @@ void SimpleHashTableTest::testCreation() {
 
 void SimpleHashTableTest::testSize() {
   SimpleHashTable table(1,1,false);
-  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0, table.size());
 }
 
 void SimpleHashTableTest::testAllocate() {
   SimpleHashTable table(100,1,false);
   HashKey k;
-  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0, table.size());
 
   SimpleHashRecord *record = table.allocate(k, 100);
-  CPPUNIT_ASSERT_EQUAL(1u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1, table.size());
   CPPUNIT_ASSERT(! record->hasLowerBound(0));
   CPPUNIT_ASSERT(! record->hasUpperBound(0));
 }
@@ -127,7 +127,7 @@ void SimpleHashTableTest::testOverWrite() {
 
 /** capacity を越えて insert しない */
 void SimpleHashTableTest::testCapacity() {
-  const unsigned int capacity = 128;
+  const size_t capacity = 128;
   SimpleHashTable table(capacity,1,false);
   CPPUNIT_ASSERT_EQUAL(capacity, table.capacity());
   int table_full = 0;
@@ -143,7 +143,7 @@ void SimpleHashTableTest::testCapacity() {
       try 
       {
 	SimpleHashRecord *r = table.allocate(k, limit);
-	CPPUNIT_ASSERT_EQUAL(i, table.size()+table_full);
+	CPPUNIT_ASSERT_EQUAL((size_t)i, table.size()+table_full);
 	const SimpleHashRecord *record = table.find(k);
 	// std::cerr << r << " " << record << "\n";
 	CPPUNIT_ASSERT_EQUAL(const_cast<const SimpleHashRecord*>(r), record);
@@ -185,11 +185,11 @@ void SimpleHashTableTest::testCapacity() {
 void SimpleHashTableTest::testClear() {
   SimpleHashTable table(100,1,false);
   const HashKey k;
-  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0, table.size());
   table.allocate(k, 100);
-  CPPUNIT_ASSERT_EQUAL(1u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1, table.size());
   table.clear();
-  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0, table.size());
 }
 
 void SimpleHashTableTest::testSetMinimumRecordLimit() {
@@ -197,9 +197,9 @@ void SimpleHashTableTest::testSetMinimumRecordLimit() {
   const HashKey k;
   table.setMinimumRecordLimit(1000);
   table.allocate(k, 100);
-  CPPUNIT_ASSERT_EQUAL(0u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)0, table.size());
   table.allocate(k, 10000);
-  CPPUNIT_ASSERT_EQUAL(1u, table.size());
+  CPPUNIT_ASSERT_EQUAL((size_t)1, table.size());
 }
 
 // ;;; Local Variables:

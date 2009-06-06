@@ -13,6 +13,7 @@ namespace osl
       static void showPV(int depth, size_t node_count, double elapsed, int value, Move cur, const Move *first, const Move *last);
       static void rootMove(Move cur);
       static void timeInfo(size_t node_count, double elapsed);
+      static void hashInfo(double ratio);
     };
   }
 }
