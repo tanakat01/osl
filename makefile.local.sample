@@ -71,8 +71,9 @@ BOOST_POSTFIX = -gcc-mt
 BOOST_POSTFIX_MT = -gcc-mt
 
 # FreeBSD
-CXX = /usr/local/bin/g++41
-GXX = /usr/local/bin/g++41
 CXXOPTFLAGS += -O2
-CPUOPTION = -march=k8 -fno-strict-aliasing -DNEED_EXTRA_TEMPLATE_INSTANTIATION
-CXX_HOME = /usr/local
+CPUOPTION = -march=native -fno-strict-aliasing
+LDFLAGS += -L/usr/local/lib -pthread
+INCLUDES += -I/usr/local/include -I/usr/X11R6/include
+QMAKEENV = QMAKESPEC=freebsd-g++ QTDIR=/usr/X11R6
+LOADLIBES += -lkvm
