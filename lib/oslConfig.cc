@@ -30,22 +30,25 @@ namespace
     {
       rlimit rlp;
       if (getrlimit(RLIMIT_AS, &rlp) == 0
-	  && rlp.rlim_cur != std::numeric_limits<size_t>::max())
+	  && rlp.rlim_cur != std::numeric_limits<rlim_t>::max()) {
+	std::cerr << "rlimit " << rlp.rlim_cur << "\n";
 	return rlp.rlim_cur;
+      }
     }
     {
       std::string name, unit;
       size_t value;
       std::ifstream is("/proc/meminfo");
-      is >> name >> value >> unit;
-      if (name == "MemTotal:" && unit == "kB")
+      if (is >> name >> value >> unit
+	  && name == "MemTotal:" && unit == "kB")
 	return value * 1024;
     }
-    return std::numeric_limits<size_t>::max();
+    return std::numeric_limits<rlim_t>::max();
   }
 }
 
 size_t osl::OslConfig::memory_use_limit = system_memory_use_limit();
+const size_t osl::OslConfig::memory_use_limit_system_max = std::numeric_limits<rlim_t>::max();
 
 void osl::OslConfig::setNumCPUs(int ncpu)
 {
@@ -232,16 +235,18 @@ size_t osl::OslConfig::residentMemoryUse()
   // note: < 40000 cycles @macpro2
   std::ifstream is("/proc/self/statm");
   size_t total, resident;
-  is >> total >> resident;
-  return resident*getpagesize();
+  if (is >> total >> resident)
+    return resident*getpagesize();
+  return 0;
 }
 
 size_t osl::OslConfig::totalMemoryUse()
 {
   std::ifstream is("/proc/self/statm");
   size_t value;
-  is >> value;
-  return value*getpagesize();
+  if (is >> value)
+    return value*getpagesize();
+  return 0;
 }
 
 /* ------------------------------------------------------------------------- */

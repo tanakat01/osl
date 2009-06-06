@@ -3,7 +3,6 @@
 #ifndef OSL_OSLCONFIG_H
 #define OSL_OSLCONFIG_H
 
-#include <limits>
 #include <stdexcept>
 #include <string>
 
@@ -51,7 +50,7 @@ namespace osl
     }
     static bool isMemoryLimitEffective() 
     {
-      return memory_use_limit != std::numeric_limits<size_t>::max()
+      return memory_use_limit != memory_use_limit_system_max
 	&& residentMemoryUse() > 0;
     }
   private:
@@ -61,6 +60,7 @@ namespace osl
     static void trySetDir(std::string&, const std::string&);
     static void showOslHome(const std::string&);
     static size_t memory_use_limit;
+    static const size_t memory_use_limit_system_max;
   };
 
   struct NoMoreMemory : std::runtime_error
