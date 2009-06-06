@@ -5,6 +5,7 @@
 #include <map>
 #include <boost/filesystem/operations.hpp>
 #include <boost/static_assert.hpp>
+#include <limits>
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
