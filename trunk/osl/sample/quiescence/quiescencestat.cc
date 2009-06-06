@@ -4,7 +4,6 @@
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/quiescenceLog.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/search/analyzer/dotAnalyzerAll.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
@@ -159,12 +158,6 @@ void qsearch(const char *filename)
   std::cerr << total_cycles << " / ( " << positions 
 	    << " + " << checkmate_count << " ) = " 
 	    << total_cycles/(double)(positions + checkmate_count) << "\n";
-  if (verbose)
-  {
-    std::ofstream os("quiescencestat.dot");
-    search::analyzer::DotAnalyzerAll analyzer(table, os);
-    analyzer.analyzeQuiescence(state.getHash());
-  }
 }
 
 /* ------------------------------------------------------------------------- */

@@ -101,7 +101,7 @@ SearchPlayer::stopSearchNow()
 }
 
 void osl::game_playing::
-SearchPlayer::setTotalCheckmateLimit(int limit)
+SearchPlayer::setTotalCheckmateLimit(size_t limit)
 {
   config.total_checkmate_limit = limit;
 }
@@ -182,13 +182,13 @@ SearchPlayer::setDepthLimit(int l, int il, int ds)
 }
 
 void osl::game_playing::
-SearchPlayer::setNodeLimit(int nl)
+SearchPlayer::setNodeLimit(size_t nl)
 {
   config.node_limit = nl;
 }
 
 void osl::game_playing::
-SearchPlayer::setTableLimit(int size, int record_limit)
+SearchPlayer::setTableLimit(size_t size, int record_limit)
 {
   config.table_size = size;
   config.table_record_limit = record_limit;

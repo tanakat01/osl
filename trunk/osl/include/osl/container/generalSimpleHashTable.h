@@ -47,7 +47,7 @@ namespace osl
     /**
      * @param capacity 表に保持する最大局面
      */
-    explicit GeneralSimpleHashTable(unsigned int capacity=100000);
+    explicit GeneralSimpleHashTable(size_t capacity=100000);
     ~GeneralSimpleHashTable();
     void clear();
 
@@ -68,8 +68,8 @@ namespace osl
     Record *find(const HashKey& key);
     const Record *find(const HashKey& key) const;
 
-    unsigned int size() const;
-    unsigned int capacity() const;
+    size_t size() const;
+    size_t capacity() const;
     int numCacheHit() const;
     int numRecordAfterFull() const;
 

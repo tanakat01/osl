@@ -166,7 +166,7 @@ evalValue() const
 
 osl::Move osl::search::AlphaBeta3::
 computeBestMoveIteratively(int limit, int /*step*/, int initial_limit, 
-			   int /*node_limit*/, 
+			   size_t /*node_limit*/, 
 			   const TimeAssigned& assign,
 			   MoveWithComment *additional_info)
 {
@@ -211,6 +211,10 @@ computeBestMoveIteratively(int limit, int /*step*/, int initial_limit,
   catch (misc::NoMoreTime&) {
     if (table_common->verboseLevel() > 1)
       std::cerr << "timeover\n";
+  }
+  catch (NoMoreMemory&) {
+    if (table_common->verboseLevel() > 1)
+      std::cerr << "memory full\n";
   }
   double new_consumed = this->elapsed(), diff = new_consumed - consumed;
   consumed = new_consumed;

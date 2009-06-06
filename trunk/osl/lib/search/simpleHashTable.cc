@@ -12,7 +12,7 @@ namespace osl
 } // namespace osl
   
 osl::search::SimpleHashTable::
-SimpleHashTable(unsigned int capacity, int minimum_recordlimit, int v) 
+SimpleHashTable(size_t capacity, int minimum_recordlimit, int v) 
   : GeneralSimpleHashTable<SimpleHashRecord>(capacity),
     minimum_limit(minimum_recordlimit), verbose(v)
 {

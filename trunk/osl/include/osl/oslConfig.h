@@ -3,6 +3,8 @@
 #ifndef OSL_OSLCONFIG_H
 #define OSL_OSLCONFIG_H
 
+#include <limits>
+#include <stdexcept>
 #include <string>
 
 // for helgrind or drd
@@ -38,12 +40,34 @@ namespace osl
 
     static bool usiMode();
     static void setUsiMode(bool enable=true);
+
+    static size_t totalMemoryUse();
+    static size_t residentMemoryUse();
+    static size_t memoryUseLimit() { return memory_use_limit; }
+    static void setMemoryUseLimit(size_t limit) { memory_use_limit = limit; }
+    static double memoryUseRatio() 
+    {
+      return residentMemoryUse() * 1.0 / memoryUseLimit();
+    }
+    static bool isMemoryLimitEffective() 
+    {
+      return memory_use_limit != std::numeric_limits<size_t>::max()
+	&& residentMemoryUse() > 0;
+    }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
     static bool isGoodDir(const std::string&);
     static void trySetDir(std::string&, const std::string&);
     static void showOslHome(const std::string&);
+    static size_t memory_use_limit;
+  };
+
+  struct NoMoreMemory : std::runtime_error
+  {
+    NoMoreMemory() : std::runtime_error("memory exhausted")
+    {
+    }
   };
 }
 

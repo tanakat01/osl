@@ -41,7 +41,7 @@ namespace osl
        *    limit がこれ未満のものは登録要求を無視する.
        *    末端の静止探索も記録する場合はマイナスにする
        */
-      explicit SimpleHashTable(unsigned int capacity=100000, 
+      explicit SimpleHashTable(size_t capacity=100000, 
 			       int minimum_record_limit=0,
 			       int verbose=0);
       ~SimpleHashTable();

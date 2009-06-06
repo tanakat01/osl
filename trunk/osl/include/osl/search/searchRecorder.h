@@ -26,9 +26,9 @@ namespace osl
      */
     class CountRecorder
     {
-      int node_count;
-      int quiescence_count;
-      int checkmate_count;
+      size_t node_count;
+      size_t quiescence_count;
+      size_t checkmate_count;
 #ifdef OSL_SMP
       mutable LightMutex mutex;
 #endif
@@ -63,25 +63,25 @@ namespace osl
       }
 
       void resetNodeCount();
-      int nodeCount() const { 
+      size_t nodeCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	LightMutex::scoped_lock lk(mutex);
 #endif
 	return node_count; 
       }
-      int quiescenceCount() const { 
+      size_t quiescenceCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	LightMutex::scoped_lock lk(mutex);
 #endif
 	return quiescence_count; 
       }
-      int checkmateCount() const { 
+      size_t checkmateCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	LightMutex::scoped_lock lk(mutex);
 #endif
 	return checkmate_count; 
       }
-      int allNodeCount() const { 
+      size_t allNodeCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
 	LightMutex::scoped_lock lk(mutex);
 #endif
