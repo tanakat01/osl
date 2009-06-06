@@ -40,7 +40,6 @@ namespace osl
     static bool usiMode();
     static void setUsiMode(bool enable=true);
 
-    static size_t totalMemoryUse();
     static size_t residentMemoryUse();
     static size_t memoryUseLimit() { return memory_use_limit; }
     static void setMemoryUseLimit(size_t limit) { memory_use_limit = limit; }

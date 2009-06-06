@@ -10,6 +10,14 @@
 #include <cstdlib>
 #include <unistd.h>
 #include <sys/resource.h>
+#ifdef __FreeBSD__
+#  include <kvm.h>
+#  include <sys/param.h>
+#  include <sys/sysctl.h>
+#  include <sys/user.h>
+#  include <paths.h>
+#  include <fcntl.h>
+#endif
 
 const int osl::OslConfig::MaxThreads; // define
 
@@ -43,6 +51,11 @@ namespace
 	  && name == "MemTotal:" && unit == "kB")
 	return value * 1024;
     }
+#if (defined __FreeBSD__)
+    const long mem = sysconf(_SC_PHYS_PAGES);
+    if (mem != -1) 
+      return mem * getpagesize();
+#endif
     return std::numeric_limits<rlim_t>::max();
   }
 }
@@ -237,15 +250,13 @@ size_t osl::OslConfig::residentMemoryUse()
   size_t total, resident;
   if (is >> total >> resident)
     return resident*getpagesize();
-  return 0;
-}
-
-size_t osl::OslConfig::totalMemoryUse()
-{
-  std::ifstream is("/proc/self/statm");
-  size_t value;
-  if (is >> value)
-    return value*getpagesize();
+#ifdef __FreeBSD__
+  static kvm_t *kd = kvm_open(NULL, _PATH_DEVNULL, NULL, O_RDONLY, "osl kvm_open");
+  int nproc;
+  kinfo_proc *pp = kvm_getprocs(kd, KERN_PROC_PID, getpid(), &nproc);
+  if (pp)
+    return pp->ki_rssize * getpagesize();
+#endif  
   return 0;
 }
 
