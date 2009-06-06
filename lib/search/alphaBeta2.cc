@@ -1513,7 +1513,8 @@ computeBestMoveIteratively(int limit, const int step,
 		  << " alpha " << this->alpha_update.getAverage()
 		  << " last " << this->last_alpha_update.getAverage()
 		  << " ext " << 100.0*this->ext.getAverage() << "%"
-		  << " ext_limit " << this->ext_limit.getAverage();
+		  << " ext_limit " << this->ext_limit.getAverage()
+		  << " mem " << OslConfig::memoryUseRatio()*100.0;
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
 	if (this->shared) {
@@ -1624,7 +1625,8 @@ finish:
 	      << " alpha " << this->alpha_update.getAverage()
 	      << " last " << this->last_alpha_update.getAverage()
 	      << " ext " << this->ext.getAverage()
-	      << " ext_limit " << this->ext_limit.getAverage();
+	      << " ext_limit " << this->ext_limit.getAverage()
+	      << " mem " << OslConfig::memoryUseRatio()*100.0;
 #ifdef OSL_SMP
 #  ifdef SPLIT_STAT
     if (this->shared) {
