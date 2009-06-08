@@ -1,7 +1,7 @@
 /* show-testeval.cc
  */
-#include "osl/eval/experimental/testEval.h"
-#include "osl/progress/experimental/testProgress.h"
+#include "osl/eval/ml/testEval.h"
+#include "osl/progress/ml/testProgress.h"
 #include "osl/record/csaRecord.h"
 #include "osl/container/pieceValues.h"
 #include "osl/state/numEffectState.h"
@@ -55,8 +55,8 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  eval::experimental::TestEval::setUp();
-  progress::experimental::TestProgress::setUp();
+  eval::ml::TestEval::setUp();
+  progress::ml::TestProgress::setUp();
   
   for (int i=0; i<argc; ++i)
   {
@@ -64,19 +64,19 @@ int main(int argc, char **argv)
   }
 }
 
-void make1(const NumEffectState& state, const eval::experimental::TestEval& eval, PieceValues& values)
+void make1(const NumEffectState& state, const eval::ml::TestEval& eval, PieceValues& values)
 {
   for (int i=0; i<Piece::SIZE; ++i) {
     const Piece piece = state.getPieceOf(i);
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
-    const eval::experimental::TestEval eval_removed(removed);
+    const eval::ml::TestEval eval_removed(removed);
     values[piece.number()] = eval.value() - eval_removed.value();
   }
 }
 
-void make2(const NumEffectState& state, const eval::experimental::TestEval& eval, PieceValues& values)
+void make2(const NumEffectState& state, const eval::ml::TestEval& eval, PieceValues& values)
 {
   CArray<int,40> count = {{ 0 }};
   for (int i=0; i<Piece::SIZE; ++i) {
@@ -85,13 +85,13 @@ void make2(const NumEffectState& state, const eval::experimental::TestEval& eval
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
-    const eval::experimental::TestEval eval_removed(removed);
+    const eval::ml::TestEval eval_removed(removed);
     for (int j=0; j<Piece::SIZE; ++j) {
       const Piece piece2 = state.getPieceOf(j);
       if (! piece2.isOnBoard() || unpromote(piece2.ptype()) == KING || i == j)
 	continue;
       const NumEffectState removed2(removed.emulateCapture(piece2, piece2.owner()));
-      const eval::experimental::TestEval eval_removed2(removed2);
+      const eval::ml::TestEval eval_removed2(removed2);
       values[j] += eval_removed.value() - eval_removed2.value();
       count[j]++;
     }
@@ -106,8 +106,8 @@ void show(const NumEffectState& state)
   static const boost::shared_ptr<osl::record::KIFCharacters> characters(new osl::record::KIFCharacters());
   static osl::record::KanjiPrint printer(std::cout, characters);
   static const double scale = 200.0 
-    / eval::experimental::TestEval::captureValue(newPtypeO(WHITE,PAWN));
-  const eval::experimental::TestEval eval(state);
+    / eval::ml::TestEval::captureValue(newPtypeO(WHITE,PAWN));
+  const eval::ml::TestEval eval(state);
   PieceValues values;
   if (piece_estimate_level == 1)
     make1(state, eval, values);

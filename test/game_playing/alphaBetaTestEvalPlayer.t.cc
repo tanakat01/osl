@@ -1,6 +1,6 @@
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/ml/testEval.h"
 #include "osl/record/csaString.h"
 
 #include <cppunit/TestCase.h>
@@ -24,9 +24,9 @@ CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBetaTestEvalPlayerTest);
 
 static void load()
 {
-  static bool loaded = osl::eval::experimental::TestEval::setUp();
+  static bool loaded = osl::eval::ml::TestEval::setUp();
   CPPUNIT_ASSERT(loaded);
-  static bool loaded_progress = osl::progress::experimental::TestProgress::setUp();
+  static bool loaded_progress = osl::progress::ml::TestProgress::setUp();
   CPPUNIT_ASSERT(loaded_progress);
 }
 

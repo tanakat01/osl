@@ -4,7 +4,7 @@
 #include "osl/effect_util/effectUtil.tcc"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/ml/testEval.h"
 #include "osl/state/numEffectState.h"
 
 osl::Piece osl::effect_util::EffectUtil::
@@ -71,7 +71,7 @@ namespace osl
 						  PieceVector& out);
 #endif
   template void
-  EffectUtil::findThreat<osl::eval::experimental::TestEval>(
+  EffectUtil::findThreat<osl::eval::ml::TestEval>(
     const NumEffectState& state,
     Position position,
     PtypeO ptypeo,

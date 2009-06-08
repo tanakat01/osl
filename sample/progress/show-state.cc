@@ -2,7 +2,7 @@
  */
 
 #include "osl/progress/effect5x3.h"
-#include "osl/progress/experimental/testProgress.h"
+#include "osl/progress/ml/testProgress.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
@@ -50,7 +50,7 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  progress::experimental::TestProgress::setUp();
+  progress::ml::TestProgress::setUp();
   
   for (int i=0; i<argc; ++i)
   {
@@ -66,7 +66,7 @@ void show(const NumEffectState& state)
   std::cout << "black " << progress_black << "\n";
   std::cout << "white " << progress_white << "\n";
   std::cout << "total " << progress_black + progress_white << "\n";
-  std::cout << "test " << progress::experimental::TestProgress(state).progress16().value() << "\n";
+  std::cout << "test " << progress::ml::TestProgress(state).progress16().value() << "\n";
 }
 
 void show(const char *filename)

@@ -9,11 +9,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/minorPieceBonus.h"
 
-#ifdef EXPERIMENTAL_EVAL
-#  include "osl/eval/experimental/midgameEval.h"
-#else
-#  include "osl/eval/ppair/piecePairPieceEval.h"
-#endif
+#include "osl/eval/ppair/piecePairPieceEval.h"
 #include "osl/eval/endgame/attackDefense.h"
 #include "osl/eval/mobilityTable.h"
 #include "osl/progress/effect5x3.h"
@@ -260,11 +256,7 @@ namespace osl
       }
     };
 
-#ifdef EXPERIMENTAL_EVAL
-    typedef experimental::MidgameEval progress_eval_opening_t;
-#else
     typedef PiecePairPieceEval progress_eval_opening_t;
-#endif
     class ProgressEval : public ProgressEvalGeneral<progress_eval_opening_t> 
     {
     public:
