@@ -27,7 +27,7 @@ osl-sources libosl
     [ path.glob $(TOP)/lib : move_classifier/*.cc ]
     [ path.glob $(TOP)/lib : move_generator/*.cc ]
     [ path.glob $(TOP)/lib : progress/*.cc ]
-    [ path.glob $(TOP)/lib : progress/experimental/*.cc ]
+    [ path.glob $(TOP)/lib : progress/ml/*.cc ]
     [ path.glob $(TOP)/lib : record/*.cc ]
     [ path.glob $(TOP)/lib : record/opening/*.cc ]
     [ path.glob $(TOP)/lib : search/*.cc ]
@@ -40,5 +40,5 @@ osl-sources libosl
     # ntesuki//ntesuki # fails to compile
     rating/feature//osl-rating-feature
     rating/group//osl-rating-group
-    eval/experimental//osl-eval-experimental
+    eval/ml//osl-eval-ml
     ;

@@ -12,7 +12,7 @@
 #include "osl/search/searchTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
-#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/ml/testEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"
@@ -301,7 +301,7 @@ namespace osl
 
   } // namespace search
   typedef search::AlphaBeta2<eval::ProgressEval> AlphaBeta2ProgressEval;
-  typedef search::AlphaBeta2<eval::experimental::TestEval> AlphaBeta2TestEval;
+  typedef search::AlphaBeta2<eval::ml::TestEval> AlphaBeta2TestEval;
 } // namespace osl
 
 #endif /* _ALPHA_BETA2_H */

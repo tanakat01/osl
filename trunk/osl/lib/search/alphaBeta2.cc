@@ -2018,12 +2018,12 @@ namespace osl
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
 #endif
-    template class AlphaBeta2<eval::experimental::TestEval>;
-    template class AlphaBeta2Tree<eval::experimental::TestEval>;
+    template class AlphaBeta2<eval::ml::TestEval>;
+    template class AlphaBeta2Tree<eval::ml::TestEval>;
     template
-    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
-    void AlphaBeta2Tree<eval::experimental::TestEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 

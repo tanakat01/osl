@@ -7,7 +7,7 @@
 #include "osl/search/fixedEval.h"
 // temporal
 #include "osl/search/searchState2.h"
-#include "osl/eval/experimental/testEval.h"
+#include "osl/eval/ml/testEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/container/moveVector.h"
 
@@ -23,7 +23,7 @@ namespace osl
     public:
       // interface required for game_playing::SearchPlayer
       typedef SearchState2::checkmate_t checkmate_t;
-      typedef eval::experimental::TestEval eval_t;
+      typedef eval::ml::TestEval eval_t;
       // typedef eval::PieceEval eval_t;
       // typedef eval::ProgressEval eval_t;
       AlphaBeta3(const NumEffectState& s, checkmate_t& checker,

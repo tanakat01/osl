@@ -90,18 +90,18 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
-	eval/experimental/weights.o \
-	eval/experimental/piecePair.o \
-	eval/experimental/testEval.o eval/experimental/pieceEval.o \
-	eval/experimental/pin.o eval/experimental/pieceStand.o \
-	eval/experimental/mobility.o eval/experimental/kingTable.o \
-	eval/experimental/king8.o eval/experimental/minorPiece.o \
-	eval/experimental/majorPiece.o eval/experimental/progress.o \
+	eval/ml/weights.o \
+	eval/ml/piecePair.o \
+	eval/ml/testEval.o eval/ml/pieceEval.o \
+	eval/ml/pin.o eval/ml/pieceStand.o \
+	eval/ml/mobility.o eval/ml/kingTable.o \
+	eval/ml/king8.o eval/ml/minorPiece.o \
+	eval/ml/majorPiece.o eval/ml/progress.o \
 	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
 	state/historyState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
-	progress/experimental/testProgress.o \
+	progress/ml/testProgress.o \
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o sennichite.o \

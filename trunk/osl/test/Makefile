@@ -42,15 +42,15 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/ppair/piecePairPieceEval.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
 	eval/endgame/attackDefense.t.o \
-	eval/experimental/piecePair.t.o \
-	eval/experimental/testEval.t.o \
+	eval/ml/piecePair.t.o \
+	eval/ml/testEval.t.o \
 	state/simpleState.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
 	hash/boardKey.t.o hash/hashKey.t.o \
 	progress/ptypeProgress.t.o progress/effect5x3.t.o \
-	progress/effect5x3d.t.o progress/experimental/testProgress.t.o \
+	progress/effect5x3d.t.o progress/ml/testProgress.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
