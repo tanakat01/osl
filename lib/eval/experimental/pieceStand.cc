@@ -60,24 +60,116 @@ NonPawnPieceStand::eval(int black_count, int white_count)
 osl::misc::CArray<osl::MultiInt, 5625> osl::eval::experimental::NonPawnPieceStandCombination::table;
 osl::misc::CArray<osl::MultiInt, 5625> osl::eval::experimental::NonPawnPieceStandCombination::check_table;
 
+osl::MultiInt osl::eval::experimental::
+NonPawnPieceStandCombination::sumUp(const CArray<int, 6> &indices,
+				    const CArray<MultiInt, 5625> &values)
+{
+  osl::MultiInt result;
+  for (int rook = 0; rook <= indices[0]; ++rook)
+  {
+    for (int bishop = 0; bishop <= indices[1]; ++bishop)
+    {
+      for (int gold = 0; gold <= indices[2]; ++gold)
+      {
+	for (int silver = 0; silver <= indices[3]; ++silver)
+	{
+	  for (int knight = 0; knight <= indices[4]; ++knight)
+	  {
+	    for (int lance = 0; lance <= indices[5]; ++lance)
+	    {
+	      if (rook + bishop + gold + silver + knight + lance == 0)
+	      {
+		continue;
+	      }
+	      result += values[index(rook, bishop,
+				     gold, silver, knight, lance)];
+	    }
+	  }
+	}
+      }
+    }
+  }
+  return result;
+}
+
 void osl::eval::experimental::
 NonPawnPieceStandCombination::setUp(const Weights &weights)
 {
+  CArray<MultiInt, 5625> orig_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      table[i][s] = weights.value(i + ONE_DIM*s);
+    {
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+    }
   }
+  CArray<int, 6> indices;
+  for (indices[0] = 0; indices[0] <= 2; ++indices[0])
+  {
+    for (indices[1] = 0; indices[1] <= 2; ++indices[1])
+    {
+      for (indices[2] = 0; indices[2] <= 4; ++indices[2])
+      {
+	for (indices[3] = 0; indices[3] <= 4; ++indices[3])
+	{
+	  for (indices[4] = 0; indices[4] <= 4; ++indices[4])
+	  {
+	    for (indices[5] = 0; indices[5] <= 4; ++indices[5])
+	    {
+	      table[index(indices[0],
+			  indices[1],
+			  indices[2],
+			  indices[3],
+			  indices[4],
+			  indices[5])] = sumUp(indices, orig_table);
+	    }
+	  }
+	}
+      }
+    }
+  }
+  table[0] = orig_table[0];
 }
 
 void osl::eval::experimental::
 CanCheckNonPawnPieceStandCombination::setUp(const Weights &weights)
 {
+  CArray<MultiInt, 5625> orig_table;
   for (size_t i = 0; i < ONE_DIM; ++i)
   {
     for (int s=0; s<NStages; ++s)
-      NonPawnPieceStandCombination::check_table[i][s] = weights.value(i + ONE_DIM*s);
+    {
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+    }
   }
+  CArray<int, 6> indices;
+  for (indices[0] = 0; indices[0] <= 2; ++indices[0])
+  {
+    for (indices[1] = 0; indices[1] <= 2; ++indices[1])
+    {
+      for (indices[2] = 0; indices[2] <= 4; ++indices[2])
+      {
+	for (indices[3] = 0; indices[3] <= 4; ++indices[3])
+	{
+	  for (indices[4] = 0; indices[4] <= 4; ++indices[4])
+	  {
+	    for (indices[5] = 0; indices[5] <= 4; ++indices[5])
+	    {
+	      NonPawnPieceStandCombination::check_table[
+		NonPawnPieceStandCombination::index(indices[0],
+						    indices[1],
+						    indices[2],
+						    indices[3],
+						    indices[4],
+						    indices[5])] =
+		NonPawnPieceStandCombination::sumUp(indices, orig_table);
+	    }
+	  }
+	}
+      }
+    }
+  }
+  NonPawnPieceStandCombination::check_table[0] = orig_table[0];
 }
 
 osl::MultiInt osl::eval::experimental::
@@ -98,11 +190,11 @@ NonPawnPieceStandCombination::eval(const NumEffectState &state,
 				state.countPiecesOnStand<LANCE>(WHITE));
   MultiInt result;
   result = table[black_index] - table[white_index];
-  if (can_check[PlayerTraits<WHITE>::index])
+  if (can_check[WHITE])
   {
     result += check_table[black_index];
   }
-  if (can_check[PlayerTraits<BLACK>::index])
+  if (can_check[BLACK])
   {
     result -= check_table[white_index];
   }

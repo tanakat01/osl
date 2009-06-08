@@ -84,8 +84,10 @@ namespace osl
 	  const CArray<bool, 2> &could_check,
 	  const CArray<bool, 2> &can_check);
       private:
+	static MultiInt sumUp(const CArray<int, 6> &indices,
+			      const CArray<MultiInt, 5625> &values);
 	static int index(int rook, int bishop, int gold, int silver,
-		  int knight, int lance)
+			 int knight, int lance)
 	{
 	  return lance +
 	    5 * (knight + 5 * (silver + 5 * (gold + 5 * (3 * bishop + rook))));

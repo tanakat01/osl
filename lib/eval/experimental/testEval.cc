@@ -230,7 +230,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<KingPieceRelative>(is,2);
 #endif
   read_count += setUpOne<KingPieceRelative>(is,EndgameIndex);
-  read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<NonPawnPieceStandTurn>(is);
   read_count += setUpOne<King25EffectEachXY>(is);
   read_count += setUpOne<RookPawnY>(is);
@@ -241,7 +240,6 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<BishopEffectPieceKingRelative>(is);
   read_count += setUpOne<RookPawnYX>(is);
   read_count += setUpOne<PawnPtypeOPtypeO>(is);
-  read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
   read_count += setUpOne<PromotedMinorPieces>(is);
   read_count += setUpOne<KingPieceRelativeNoSupport>(is);
   read_count += setUpOne<NonPawnAttacked>(is);
@@ -301,6 +299,8 @@ bool osl::eval::experimental::TestEval::setUp(const char *filename)
   read_count += setUpOne<PinPtypeDistance>(is);
   read_count += setUpOne<BishopMobilityEach>(is);
   read_count += setUpOne<BishopBishopPiece>(is);
+  read_count += setUpOne<NonPawnPieceStandCombination>(is);
+  read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
