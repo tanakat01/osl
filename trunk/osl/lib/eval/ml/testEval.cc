@@ -301,6 +301,7 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<BishopBishopPiece>(is);
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
+  read_count += setUpOne<King25Effect3Y>(is);
 
   initialized_flag = is;
   if (!initialized_flag)

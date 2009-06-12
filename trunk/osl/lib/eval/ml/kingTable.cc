@@ -1672,6 +1672,8 @@ King25BothSide::eval(const NumEffectState &state,
 
 osl::misc::CArray<MultiInt, 2400>
 osl::eval::ml::King25Effect3::table;
+osl::misc::CArray<MultiInt, 21600>
+osl::eval::ml::King25Effect3::y_table;
 
 void osl::eval::ml::King25Effect3::setUp(const Weights &weights)
 {
@@ -1679,6 +1681,15 @@ void osl::eval::ml::King25Effect3::setUp(const Weights &weights)
   {
     for (int s=0; s<NStages; ++s)
       table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::ml::King25Effect3Y::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      King25Effect3::y_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -1719,12 +1730,18 @@ King25Effect3::evalOne(const NumEffectState &state,
   if (Attack == BLACK)
   {
     return table[index(piece_count, with_knight,
-		       stand_count, stand_with_knight, attacked_count)];
+		       stand_count, stand_with_knight, attacked_count)] +
+      y_table[indexY(piece_count, with_knight,
+		     stand_count, stand_with_knight, attacked_count,
+		     state.getKingPosition<WHITE>().y())];
   }
   else
   {
-    return -table[index(piece_count, with_knight,
-			stand_count, stand_with_knight, attacked_count)];
+    return -(table[index(piece_count, with_knight,
+			 stand_count, stand_with_knight, attacked_count)] +
+	     y_table[indexY(piece_count, with_knight,
+			    stand_count, stand_with_knight, attacked_count,
+			    10 - state.getKingPosition<BLACK>().y())]);
   }
 }
 
