@@ -857,6 +857,7 @@ namespace osl
 
       class King25Effect3
       {
+	friend class King25Effect3Y;
       public:
 	enum { ONE_DIM = 2400, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -875,10 +876,30 @@ namespace osl
 		   (stand_count + 10 * ((with_knight_on_stand ? 1 : 0) +
 					2 * attacked_count))));
 	}
+	static int indexY(int piece_count, bool with_knight,
+			  int stand_count, bool with_knight_on_stand,
+			  int attacked_count, int king_y)
+	{
+	  assert(piece_count >= 0 && piece_count <= 9);
+	  assert(stand_count >= 0 && stand_count <= 9);
+	  assert(attacked_count >= 0 && attacked_count <= 5);
+	  return ((piece_count + 10 *
+		   ((with_knight ? 1 : 0) + 2 *
+		    (stand_count + 10 * ((with_knight_on_stand ? 1 : 0) +
+					 2 * attacked_count))))) * 9 +
+	    king_y - 1;
+	}
 	template <osl::Player Attack>
 	static MultiInt evalOne(const NumEffectState &state,
 				PieceMask king25);
 	static CArray<MultiInt, 2400> table;
+	static CArray<MultiInt, 21600> y_table;
+      };
+      class King25Effect3Y
+      {
+      public:
+	enum { ONE_DIM = 21600, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
     }
   }
