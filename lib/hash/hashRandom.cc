@@ -5,6 +5,7 @@
 #include <boost/random/mersenne_twister.hpp>
 #include <boost/random/uniform_01.hpp>
 #include <boost/noncopyable.hpp>
+#include <cmath>
 
 int osl::hash::HashRandom::table[osl::hash::HashRandom::Length];
 
