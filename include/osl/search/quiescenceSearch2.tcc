@@ -24,6 +24,8 @@
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/eval/see.h"
 #include "osl/stat/ratio.h"
+#include "osl/hash/hashRandom.h"
+#include "osl/oslConfig.h"
 
 #ifdef STAT_WIDTH_VS_LIMIT
 #  include "osl/stat/average.h"
@@ -903,7 +905,11 @@ searchMain(QuiescenceRecord *record,
 	  && (! last_move.isPass()))
        ? passValue<P>(alpha, beta, ev)
 #endif
-       : staticValue<P,has_record>(ev, alpha, beta, record));
+       : staticValue<P,has_record>(ev, alpha, beta, record))
+#ifndef MINIMAL
+    + (OslConfig::evalRandom() ? HashRandom::value(state.currentHash()): 0)
+#endif
+    ;
   assert(static_value % 2 == 0);
   assert(! isWinValue(alt(P), static_value));
 #ifdef QSEARCH_DEBUG

@@ -52,6 +52,9 @@ namespace osl
       return memory_use_limit != memory_use_limit_system_max
 	&& residentMemoryUse() > 0;
     }
+    /** @return standard deviation of normal distribution */
+    static unsigned int evalRandom() { return eval_random; }
+    static void setEvalRandom(unsigned int sigma) { eval_random = sigma; }
   private:
     static const std::string makeHome();
     static const std::string makeTest();
@@ -60,6 +63,7 @@ namespace osl
     static void showOslHome(const std::string&);
     static size_t memory_use_limit;
     static const size_t memory_use_limit_system_max;
+    static unsigned int eval_random;
   };
 
   struct NoMoreMemory : std::runtime_error

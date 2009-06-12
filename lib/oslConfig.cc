@@ -21,6 +21,7 @@
 #endif
 
 const int osl::OslConfig::MaxThreads; // define
+unsigned int osl::OslConfig::eval_random = 0;
 
 static bool verbose = false;
 #ifndef OSL_NCPUS

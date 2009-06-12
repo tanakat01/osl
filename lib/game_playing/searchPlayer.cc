@@ -16,6 +16,7 @@
 #include "osl/enter_king/enterKing.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
+#include "osl/hash/hashRandom.h"
 #include "osl/misc/nonBlockDelete.h"
 #include "osl/misc/ctime.h"
 #include <iostream>
@@ -170,6 +171,10 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     std::cerr << "setup done " << ctime_r(&t, ctime_buf) 
 	      << std::flush;
   }
+#ifndef MINIMAL
+  if (OslConfig::evalRandom())
+    HashRandom::setUp(1.0*OslConfig::evalRandom()*pawn_value/100);
+#endif
   return MilliSeconds::now() - started;
 }
 

@@ -75,6 +75,7 @@ endif
 
 STD_BASIC_OBJS = stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
+	hash/hashRandom.o \
 	effect/numBitmapEffect.o effect/boardBitMask.o \
 	effect/liberty8.o effect/liberty8Table.o effect/moveSignature.o \
 	effect/numSimpleEffect.o \
