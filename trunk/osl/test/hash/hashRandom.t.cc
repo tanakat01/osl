@@ -5,6 +5,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 #include <fstream>
 #include <sstream>
+#include <cmath>
 
 class HashRandomTest : public CppUnit::TestFixture 
 {
