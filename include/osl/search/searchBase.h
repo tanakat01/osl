@@ -73,23 +73,15 @@ namespace osl
 
       void recordLowerBound(Player P,
 			    SimpleHashRecord *record, int limit,
-			    const SearchMove& best_move, int val) const
+			    const MoveLogProb& best_move, int val) const
       {
 	assert(limit >= 0);
-	recorder.tableStoreLowerBound(P, best_move.moveLogProb(), val, limit);
+	recorder.tableStoreLowerBound(P, best_move, val, limit);
 	if (best_move.validMove())
 	{
-	  // 局面表の再利用をしている場合，best_move.record は null の場合あり
-	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
-		 || (val == drawValue()) || best_move.getMove().isPass()
-		 || table->minimumRecordLimit() >= 0))
-	  {
-	    assert(best_move.record || abort(best_move.getMove()));
-	  }
-	  MoveLogProb store_move = best_move.moveLogProb();
+	  MoveLogProb store_move = best_move;
 	  store_move.setLogProbAtLeast(Probabilities::TableMove);
-	  record->setLowerBound(P, limit, 
-				SearchMove(store_move, best_move.record), val);
+	  record->setLowerBound(P, limit, store_move, val);
 	}
 	else
 	{
@@ -98,21 +90,16 @@ namespace osl
       }
       void recordUpperBound(Player P,
 			    SimpleHashRecord *record, int limit,
-			    const SearchMove& best_move, int val) const
+			    const MoveLogProb& best_move, int val) const
       {
 	assert(limit >= 0);
-	recorder.tableStoreUpperBound(P, best_move.moveLogProb(), val, limit);
+	recorder.tableStoreUpperBound(P, best_move, val, limit);
 
 	if (best_move.validMove())
 	{
-	  if (! (isWinValue(P, val) || isWinValue(alt(P), val)
-		 || (val == drawValue()) || best_move.getMove().isPass()
-		 || table->minimumRecordLimit() >= 0))
-	    assert(best_move.record || abort(best_move.getMove()));
-	  MoveLogProb store_move = best_move.moveLogProb();
+	  MoveLogProb store_move = best_move;
 	  store_move.setLogProbAtLeast(Probabilities::TableMove);
-	  record->setUpperBound(P, limit, 
-				SearchMove(store_move, best_move.record), val);
+	  record->setUpperBound(P, limit, store_move, val);
 	}
 	else
 	{

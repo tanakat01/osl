@@ -5,10 +5,9 @@
 
 #include "osl/search/quiescenceRecord.h"
 #include "osl/search/searchTable.h"
-#include "osl/search/searchMoveSet.h"
-#include "osl/search/searchMove.h"
 #include "osl/checkmate/oracleAges.h"
 #include "osl/eval/evalTraits.h"
+#include "osl/moveLogProb.h"
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #endif
@@ -27,9 +26,7 @@ namespace osl
       signed short lower_limit;
       int upper_bound;
       int lower_bound;
-      SearchMove best_move;
-      /** 今までに生成した手 */
-      SearchMoveSet move_cache;
+      MoveLogProb best_move;
       /** CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる */
       unsigned int search_nodes;
       /** moves を更新したときのlimit */
@@ -95,15 +92,15 @@ namespace osl
 	upper_limit = limit;
 	upper_bound = value;
 	if (best_move.isNormal())
-	  this->best_move = SearchMove(MoveLogProb(best_move, 100));
+	  this->best_move = MoveLogProb(best_move, 100);
 	else
-	  this->best_move = SearchMove();
+	  this->best_move = MoveLogProb();
       }
       void setBestMove(Move m) 
       {
 	assert(! m.isInvalid());
 	// 普通の更新はsetLowerBoundで。
-	best_move = SearchMove(MoveLogProb(m, 100));
+	best_move = MoveLogProb(m, 100);
 	qrecord.best_move = m;
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
@@ -115,7 +112,7 @@ namespace osl
 	lower_bound = value;
 	upper_limit = limit;
 	upper_bound = value;
-	this->best_move = SearchMove(best_move);
+	this->best_move = best_move;
       }
 
       /**
@@ -123,7 +120,7 @@ namespace osl
        * - 深さ優先
        * - 同じ深さなら良い値優先
        */
-      void setLowerBound(Player P, int limit, const SearchMove& best_move, 
+      void setLowerBound(Player P, int limit, const MoveLogProb& best_move, 
 			 int value)
       {
 #ifdef OSL_SMP
@@ -134,7 +131,7 @@ namespace osl
 	if (limit < lower_limit)
 	  return;
 	if (best_move.validMove()
-	    && ((! this->best_move.moveLogProb().validMove())
+	    && ((! this->best_move.validMove())
 		|| (limit > lower_limit)
 		|| eval::betterThan(P, value, lower_bound)))
 	{
@@ -151,7 +148,7 @@ namespace osl
        * - 深さ優先
        * - 同じ深さなら悪い値優先
        */
-      void setUpperBound(Player P, int limit, const SearchMove& best_move, 
+      void setUpperBound(Player P, int limit, const MoveLogProb& best_move, 
 			 int value)
       {
 #ifdef OSL_SMP
@@ -162,7 +159,7 @@ namespace osl
 	if (limit < upper_limit)
 	  return;
 	if (best_move.validMove()
-	    && (! this->best_move.moveLogProb().validMove()))
+	    && (! this->best_move.validMove()))
 	{
 	  // best move はupper boundでは基本的には更新しない
 	  this->best_move= best_move;
@@ -208,14 +205,12 @@ namespace osl
       /** 今までに詰将棋で探したノード数 */
       int checkmateNodes() const { return qrecord.checkmate_nodes; }
       int threatmateNodes() const { return qrecord.threatmate_nodes; }
-      const SearchMove bestMove() const { 
+      const MoveLogProb bestMove() const { 
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
 	return best_move; 
       }
-      SearchMoveSet& moves() { return move_cache; }
-      const SearchMoveSet& moves() const { return move_cache; }
 
       bool hasUpperBound(int limit) const
       {

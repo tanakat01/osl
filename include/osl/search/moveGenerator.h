@@ -62,7 +62,7 @@ namespace osl
       MoveLogProbVector moves;
       int cur_state;
       size_t cur_index;
-      SimpleHashRecord *record;
+      const SimpleHashRecord *record;
       int limit;
       int tried;
       MoveMarker marker;
@@ -72,7 +72,7 @@ namespace osl
     public:
       MoveGenerator();
       template <class EvalT>
-      void init(int limit, SimpleHashRecord *record, const EvalT&,
+      void init(int limit, const SimpleHashRecord *record, const EvalT&,
 		const NumEffectState&, bool in_pv, Move hash_move, bool quiesce=false);
       /** @param P turn */
       template <Player P>

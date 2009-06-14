@@ -5,7 +5,6 @@
 #  include "osl/search/alphaBeta2Parallel.h"
 #endif
 #include "osl/search/simpleHashRecord.h"
-#include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/search/dominanceCheck.h"
 #include "osl/search/moveGenerator.h"
@@ -450,7 +449,7 @@ AlphaBeta2Tree<EvalT>::nextMove()
       break;
     }
     this->move_type[this->curDepth()] = common_t::TACTICAL;
-    const MoveLogProb best_move_in_table = record->bestMove().moveLogProb();
+    const MoveLogProb best_move_in_table = record->bestMove();
     assert(curLimit() > 0);
     generator.init<eval_t>(curLimit(), record, this->eval, state(), 
 			   node_type[this->curDepth()] != CutNode,
@@ -795,15 +794,13 @@ register_table:
     if (best_move.validMove()) {
       best_move.setLogProb(RealizationProbability::TableMove);
       assert(best_value % 2 == 0);
-      record->setLowerBound(P, curLimit(), 
-			    SearchMove(best_move), best_value);
+      record->setLowerBound(P, curLimit(), best_move, best_value);
     }
   }
   if (EvalTraits<P>::betterThan(w.beta(P), best_value)) {
     if (best_move.validMove()) {
       best_move.setLogProb(RealizationProbability::TableMove);
-      record->setUpperBound(P, curLimit(), 
-			    SearchMove(best_move), best_value);
+      record->setUpperBound(P, curLimit(), best_move, best_value);
     }
   }
   return best_value;
@@ -818,13 +815,13 @@ move_generation_failure:
       if (EvalTraits<P>::betterThan(w.beta(P), best_value)) {
 	record->setAbsoluteValue(MoveLogProb(), best_value, curLimit());
       } else {
-	this->recordLowerBound(P, record, curLimit(), SearchMove(), best_value);
+	this->recordLowerBound(P, record, curLimit(), MoveLogProb(), best_value);
       }
     }
     else 
     {
       assert(EvalTraits<P>::betterThan(w.beta(P), best_value));
-      this->recordUpperBound(P, record, curLimit(), SearchMove(), best_value);
+      this->recordUpperBound(P, record, curLimit(), MoveLogProb(), best_value);
     }
   }
   assert(eval::isConsistentValue(best_value));
@@ -1699,7 +1696,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   }
   if (record_in_table) {
     int table_value = 0;
-    const MoveLogProb m = record_in_table->bestMove().moveLogProb();
+    const MoveLogProb m = record_in_table->bestMove();
     if (! m.getMove().isNormal())
       record_in_table->resetValue();
     else if (record->hasGreaterLowerBound<P>(this->curLimit(), window.beta(P), 
@@ -1715,7 +1712,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   // gather all moves
   MoveLogProbVector moves;
   MoveGenerator& generator = this->makeGenerator();
-  const MoveLogProb last_best_move = record->bestMove().moveLogProb();
+  const MoveLogProb last_best_move = record->bestMove();
   {
     MoveLogProbVector raw_moves;
     assert(this->curLimit() > 0);
@@ -1902,8 +1899,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   } catch (std::runtime_error&) {
     assert(best_value % 2 == 0);
     if (best_value != ValueNone)
-      record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
-			    best_value);
+      record->setLowerBound(P, this->curLimit(), best_move, best_value);
     if (best_move.validMove()
 	&& best_move.getMove() != last_best_move.getMove()) {
       if (this->table->verboseLevel() > 1) {
@@ -1925,8 +1921,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   
   assert(best_value % 2 == 0);
   if (best_value != ValueNone)
-    record->setLowerBound(P, this->curLimit(), SearchMove(best_move),
-			  best_value);
+    record->setLowerBound(P, this->curLimit(), best_move, best_value);
 #ifdef OSL_SMP
   if (this->shared)
     this->shared->waitAll();

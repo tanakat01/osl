@@ -25,7 +25,7 @@ public:
     CPPUNIT_ASSERT_EQUAL(false, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
 
-    record.setLowerBound(BLACK, limit, SearchMove(), value);
+    record.setLowerBound(BLACK, limit, MoveLogProb(), value);
     CPPUNIT_ASSERT_EQUAL(true, record.hasLowerBound(limit));
     CPPUNIT_ASSERT_EQUAL(false, record.hasUpperBound(limit));
     
@@ -38,7 +38,7 @@ public:
     CPPUNIT_ASSERT_EQUAL(value, record.absoluteUpperBound(WHITE));
 
     record = SimpleHashRecord();
-    record.setUpperBound(BLACK, 100, SearchMove(), -value);
+    record.setUpperBound(BLACK, 100, MoveLogProb(), -value);
     CPPUNIT_ASSERT_EQUAL(false, record.hasAbsoluteLowerBound(BLACK, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteLowerBound(WHITE, limit));
     CPPUNIT_ASSERT_EQUAL(true, record.hasAbsoluteUpperBound(BLACK, limit));

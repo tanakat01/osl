@@ -133,12 +133,12 @@ RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o miniBoard.o kanjiPrint.o usi.o kanjiMove.o \
 	ki2.o checkDuplicate.o
 STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
-	searchRecorder.o searchMoveSet.o sortCaptureMoves.o \
+	searchRecorder.o sortCaptureMoves.o \
 	simpleHashTable.o quiescenceGenerator.o timeControl.o \
 	threatmateState.o dualThreatmateState.o \
 	searchState2.o searchTimer.o \
 	breakThreatmate.o usiReporter.o \
-	simpleHashRecord.o quiescenceRecord.o searchMoveVector.o \
+	simpleHashRecord.o quiescenceRecord.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
 	alphaBeta3.o hashRejections.o moveWithComment.o \
 	moveStackRejections.o \
