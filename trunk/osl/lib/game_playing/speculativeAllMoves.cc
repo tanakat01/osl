@@ -7,7 +7,6 @@
 #include "osl/search/timeControl.h"
 #include "osl/search/searchRecorder.h"
 #include "osl/search/shouldPromoteCut.h"
-#include "osl/search/searchMoveVector.h"
 #include "osl/search/simpleHashTable.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/misc/milliSeconds.h"

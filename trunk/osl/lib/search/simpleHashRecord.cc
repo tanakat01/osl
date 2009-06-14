@@ -14,7 +14,7 @@ SimpleHashRecord::dump(std::ostream& os) const
      << " node_count " << nodeCount() << "\n";
   os << "best move " << record::csa::show(best_move.getMove())
 	    << " " << best_move.getLogProb()
-	    << " " << best_move.record << "\t";
+     << "\t";
   os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
   os << "in_check " << is_king_in_check << "\n";
   os << "tried oracle " << qrecord.attack_oracle.proof 

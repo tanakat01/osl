@@ -99,11 +99,11 @@ namespace osl
 #endif
     template
     void MoveGenerator::init<osl::eval::ProgressEval>(
-      int limit, SimpleHashRecord *record, const osl::eval::ProgressEval&,
+      int limit, const SimpleHashRecord *record, const osl::eval::ProgressEval&,
       const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
     template
     void MoveGenerator::init<osl::eval::ml::TestEval>(
-      int limit, SimpleHashRecord *record,
+      int limit, const SimpleHashRecord *record,
       const osl::eval::ml::TestEval&,
       const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
   }
@@ -163,7 +163,7 @@ MoveGenerator::captureValue(Ptype ptype)
 
 template <class EvalT>
 void osl::search::
-MoveGenerator::init(int l, SimpleHashRecord *r,
+MoveGenerator::init(int l, const SimpleHashRecord *r,
 		    const EvalT& eval,
 		    const NumEffectState& state, bool in_pv, Move hash_move,
 		    bool quiesce) 

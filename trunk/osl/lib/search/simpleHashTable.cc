@@ -65,23 +65,6 @@ verboseLevel() const
 bool osl::search::SimpleHashTable::
 isConsistent() const
 {
-  for(size_t i=0;i<Table::DIVSIZE;i++){
-    for (Table::const_iterator p=table->tables[i].begin(); 
-	 p!=table->tables[i].end(); ++p)
-    {
-      const HashKey& key = p->first;
-      const SimpleHashRecord& record = p->second;
-      SearchMoveSet::const_range r(record.moves());
-      for (SearchMoveSet::const_iterator q=r.first; q!=r.last; ++q)
-      {
-	if (q->record == 0)
-	  continue;
-	const HashKey next = key.newHashWithMove(q->getMove());
-	if (q->record != find(next))
-	  return false;
-      }
-    }
-  }
   return true;
 }
 

@@ -337,7 +337,7 @@ searchRoot(int limit)
       root.alpha = best_value + eval::delta(turn);
       SimpleHashRecord *record = table_common->allocate(root.hash_key, limit);
       if (record)
-	record->setLowerBound(turn, limit, SearchMove(MoveLogProb(best_move,100),0), best_value);
+	record->setLowerBound(turn, limit, MoveLogProb(best_move,100), best_value);
     }
   }
   record.best_move = best_move;
