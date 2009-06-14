@@ -30,9 +30,8 @@ namespace osl
       /** CAVEAT: 32bit では 100万局面/秒で1時間ちょっと考えると溢れる */
       unsigned int search_nodes;
       /** moves を更新したときのlimit */
-      signed short limit_of_moves;
       SimpleHashRecordBase()
-	: upper_limit(-1), lower_limit(-1), search_nodes(0), limit_of_moves(-1)
+	: upper_limit(-1), lower_limit(-1), search_nodes(0)
       {
       }
     };

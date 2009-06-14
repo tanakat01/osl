@@ -632,16 +632,11 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
   }
   if (record)
   {
-#ifndef OSL_SMP
-    assert((! record->isVisited()) || state.abort(Move::INVALID()));
-#endif
-    record->setVisited();
     const bool is_king_in_check = state.state().inCheck();
     record->threatmate.update(P, (parent ? &(parent->threatmate) : 0), 
 			      is_king_in_check);
     result = searchMain<P,true>(record, alpha, beta, ev, last_move,
 				additional_depth, need_eval_update);
-    record->setVisited(false);
 #ifdef MAKE_PV_IN_QUIESCE2
     if ((alpha != beta) && EvalTraits<P>::betterThan(result, alpha)) 
       state.makePV(record->bestMove());
@@ -1346,9 +1341,6 @@ finish:
       record = qallocate(table, state.currentHash(), allocate_depth_in_threatmate, state);
       if (record)
       {
-#ifndef OSL_SMP
-	assert(! record->isVisited());
-#endif
 	record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, 
 			      result, checkmate_move);
       }

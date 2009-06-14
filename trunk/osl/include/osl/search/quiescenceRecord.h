@@ -5,7 +5,6 @@
 
 #include "osl/search/dualThreatmateState.h"
 #include "osl/checkmate/oracleAges.h"
-#include "osl/checkmate/king8Info.h"
 #include "osl/effect_util/sendOffPosition.h"
 #include "osl/ptype.h"
 #include "osl/move.h"
@@ -64,12 +63,10 @@ namespace osl
       int checkmate_nodes;
       int threatmate_nodes;
       mutable Position8 sendoffs;
-      mutable King8Info king8info;
       /** upper_bound, lower_bound, static_value を探索した深さ */
       char upper_depth, lower_depth, static_value_depth;
       char static_value_type;
-      mutable bool sendoffs_initialized, king8info_initialized;
-      bool visited;
+      mutable bool sendoffs_initialized;
     public:
       /**
        * 使えない深さ.
@@ -80,11 +77,9 @@ namespace osl
     protected:
       QuiescenceRecordBase() 
 	: best_move(Move::INVALID()), checkmate_nodes(0), threatmate_nodes(0),
-	  king8info(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
-	  static_value_type(UNKNOWN), sendoffs_initialized(false), 
-	  king8info_initialized(false), visited(false)
+	  static_value_type(UNKNOWN), sendoffs_initialized(false)
       {
       }
       ~QuiescenceRecordBase() {}
@@ -154,26 +149,6 @@ namespace osl
 	else
 	  return sendOffPosition<WHITE>(state);
       }
-    private:
-      void makeKing8InfoInLock(const NumEffectState& state) const
-      {
-	if (! king8info_initialized)
-	{
-	  king8info = state.king8Info(alt(state.getTurn()));
-	  king8info_initialized = true;
-	}
-      }
-    public:
-      const King8Info& 
-      king8Info(const NumEffectState& state, const PieceMask& /*pin*/) const
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	makeKing8InfoInLock(state);
-	return king8info;
-      }
-
       /**
        * @param max このrecordで使って良いノード数
        * @return 詰将棋に使えるノード数を返す
@@ -212,13 +187,6 @@ namespace osl
       int checkmateNodes() const { return checkmate_nodes; }
       int threatmateNodes() const { return threatmate_nodes; }
 
-      void setVisited(bool value=true) { 
-#ifndef OSL_SMP
-	assert(! (visited && value));
-#endif
-	visited = value;
-      }
-      bool isVisited() const { return visited; }
       void clear()
       {
 #ifdef OSL_SMP
