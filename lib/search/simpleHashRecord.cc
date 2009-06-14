@@ -30,8 +30,6 @@ SimpleHashRecord::dump(std::ostream& os) const
   else 
     os << "*";
   os << "\n";
-  os << "moves " << limit_of_moves << "\n";
-  // moves().dump(os);
   qrecord.dump(os);
 }
 
