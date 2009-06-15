@@ -4,6 +4,7 @@
 #define EVAL_CONTAINER_TRIPLE_INT_H
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
+#include "osl/oslConfig.h"
 #include <iosfwd>
 
 #ifdef __INTEL_COMPILER
@@ -45,23 +46,25 @@ namespace osl
 	v2di v2;
       } v __attribute__((aligned(16)));
       TripleInt(){
+#if OSL_USE_SSE
 	assert(reinterpret_cast<size_t>(this) % 16 == 0);
+#endif
 	clear();
       }
       TripleInt(TripleInt const& si){
-	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 #if OSL_USE_SSE
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 	v.v4=si.v.v4;
 #else
 	for(int i=0;i<3;i++) v.iv[i]=si.v.iv[i];
 #endif
       }
       TripleInt(int a, int b, int c){
-	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 #if OSL_USE_SSE
+	assert(reinterpret_cast<size_t>(this) % 16 == 0);
 	v.v4 = (v4si){a, b, c, 0};	
 #else
-	v.iv = (CArray<int,4>){a, b, c, 0};
+	v.iv = (CArray<int,4>){{a, b, c, 0}};
 #endif
       }
       void clear()

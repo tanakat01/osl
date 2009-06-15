@@ -5,6 +5,7 @@
 
 #include "osl/misc/carray.h"
 #include "osl/player.h"
+#include "osl/oslConfig.h"
 #include <cassert>
 
 #ifndef OSL_NO_SSE
