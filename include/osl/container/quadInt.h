@@ -6,6 +6,8 @@
 #include "osl/config.h"
 #include "osl/misc/carray.h"
 #include "osl/misc/align16New.h"
+#include "osl/oslConfig.h"
+
 #ifdef __INTEL_COMPILER
 #  include <emmintrin.h>
 #  define __builtin_ia32_pxor128 _mm_xor_pd
