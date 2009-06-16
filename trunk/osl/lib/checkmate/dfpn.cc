@@ -1798,8 +1798,11 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 #endif
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
       node.children[i] = UseTable ? table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i])) : DfpnRecord();
+      if (node.children[i].proof_disproof.isCheckmateSuccess()) {
+	node.setCheckmateChildInDefense(i);
+      }
 #ifdef CHECKMATE_D2
-      if (node.record.node_count == 0 && node.children[i].node_count == 0) {
+      else if (node.record.node_count == 0 && node.children[i].node_count == 0) {
 	FixedDepthSearcher fixed_searcher(tree->state);
 	PieceStand proof_pieces;
 	Move check_move;
@@ -1809,6 +1812,7 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 	if (node.children[i].proof_disproof.isCheckmateSuccess()) {	  
 	  node.children[i].best_move = check_move;
 	  node.children[i].setProofPieces(proof_pieces);
+	  node.setCheckmateChildInDefense(i);
 	}
 	else {
 	  if (node.children[i].proof_disproof.isCheckmateFail())
