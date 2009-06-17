@@ -60,6 +60,12 @@ namespace osl
       void setTime(int t);
       int getTime() const{ return time; }
       void setComment(const std::string& com){ comment=com; }
+      void addComment(const std::string& com)
+      {
+	if (! comment.empty())
+	  comment += "\n";
+	comment += com; 
+      }
       const std::string& getComment() const{ return comment; }
     };
 

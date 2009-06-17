@@ -62,7 +62,7 @@ namespace osl
 	switch(s.at(0)){
  	case '\'': /* コメント行 */
 	  if (s.substr(1,2) == "* ")
-	    rv->getLastMove()->setComment(s.substr(3));
+	    rv->getLastMove()->addComment(s.substr(3));
 	  else if (s.substr(1,2) == "**") 
 	  {
 	    MoveRecord *mr = rv->getLastMove();
