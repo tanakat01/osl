@@ -53,11 +53,10 @@ namespace osl
 	}
 	return info;
       }
-      void csaParseLine(boost::shared_ptr<RecordVisitor> rv,const std::string& s)
+      void csaParseLine(boost::shared_ptr<RecordVisitor>& rv,const std::string& s)
       {
 	Record *rec=rv->getRecord();
 	SimpleState* state=rv->getState();
-	//  std::cerr << s << std::endl;
 	if (s.length()==0) 
 	  return;
 	switch(s.at(0)){
@@ -94,7 +93,7 @@ namespace osl
 	  case '+': /* 先手の駒 */
 	  case '-':{ /* 後手の駒 */
 	    Player pl=csa::charToPlayer(s.at(1));
-	    for(unsigned int i=2;i<=s.length()-4;i+=4){
+	    for(int i=2;i<=(int)s.length()-4;i+=4){
 	      Position pos=csa::strToPos(s.substr(i,2));
 	      if(s.substr(i+2,2) == "AL"){
 		state->setPieceAll(pl);
