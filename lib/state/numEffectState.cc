@@ -462,6 +462,32 @@ makePinOpen(osl::Player defense)
   pin_or_open[defense]=makePinOpen(getKingPosition(defense),defense);
 }
 
+const osl::mask_t osl::state::NumEffectState::
+effectBit(Player attack, Ptype ptype, Position target) const
+{
+  switch (ptype) {
+  case PAWN: case PPAWN:
+    return effectBit<PAWN>(attack, target);
+  case LANCE: case PLANCE:
+    return effectBit<LANCE>(attack, target);
+  case KNIGHT: case PKNIGHT:
+    return effectBit<KNIGHT>(attack, target);
+  case SILVER: case PSILVER:
+    return effectBit<SILVER>(attack, target);
+  case GOLD:
+    return effectBit<GOLD>(attack, target);
+  case BISHOP: case PBISHOP:
+    return effectBit<BISHOP>(attack, target);
+  case ROOK: case PROOK:
+    return effectBit<ROOK>(attack, target);
+  case KING:
+    return effectBit<KING>(attack, target);
+  default:
+    assert(0);
+  }
+  return mask_t();
+}
+
 namespace osl
 {
   // explicit template instantiation

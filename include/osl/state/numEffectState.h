@@ -143,6 +143,7 @@ namespace osl
       {
 	return getEffect(target).selectBit<PTYPE>() & getOnBoardMask(P).getMask<PTYPE>();
       }
+      const mask_t effectBit(Player P, Ptype ptype, Position target) const;
       template <Ptype PTYPE> const mask_t selectLong(Position target) const 
       {
 	return getEffect(target).selectLong<PTYPE>() >> 8;
