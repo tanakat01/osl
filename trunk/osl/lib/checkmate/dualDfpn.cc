@@ -405,7 +405,7 @@ void osl::checkmate::
 DualDfpn::setRootPlayer(Player root)
 {
   shared->blocking_verify[root] = true;
-  shared->blocking_verify[alt(root)] = false;
+  shared->blocking_verify[alt(root)] = true; // TODO: set false when issues around proof pieces are corrected
 
   updateBlockingVerify();
 }
