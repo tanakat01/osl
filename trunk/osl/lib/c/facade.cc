@@ -47,8 +47,17 @@ int search(const char *state_str, int seconds, int verbose, char *move)
 {
   osl::game_playing::AlphaBeta2TestEvalPlayer player;
   player.setNextIterationCoefficient(1.7);
-  player.setTableLimit(3000000, 0);
   player.setVerbose(verbose);
+  if (osl::OslConfig::isMemoryLimitEffective()) 
+  {
+    player.setTableLimit(std::numeric_limits<size_t>::max(), 200);
+    player.setTotalCheckmateLimit(std::numeric_limits<size_t>::max());
+    player.setNodeLimit(std::numeric_limits<size_t>::max());
+  }
+  else 
+  {
+    player.setTableLimit(3000000, 200);
+  }
   player.setDepthLimit(2000, 400, 200);
 
   osl::game_playing::GameState state(osl::CsaString(state_str).getInitialState());
