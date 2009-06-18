@@ -46,6 +46,12 @@ namespace osl
         Record const& getRecord() const;
         const NumEffectState getInitialState() const;
       };
+
+      const std::string show(Position);
+      const std::string show(Position cur, Position prev);
+      const std::string show(Ptype);
+      const std::string showPromote(bool);
+      const std::string show(Move move, const NumEffectState& state, Move prev=Move());
     } // namespace ki2
   } // namespace record
   using record::ki2::Ki2File;
