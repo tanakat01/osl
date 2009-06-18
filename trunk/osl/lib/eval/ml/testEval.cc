@@ -302,6 +302,8 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<NonPawnPieceStandCombination>(is);
   read_count += setUpOne<CanCheckNonPawnPieceStandCombination>(is);
   read_count += setUpOne<King25Effect3Y>(is);
+  read_count += setUpOne<RookRook>(is);
+  read_count += setUpOne<RookRookPiece>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -565,6 +567,8 @@ TestEval::TestEval(const NumEffectState &state)
   bishop_and_king = NumPiecesBetweenBishopAndKing::eval(state);
   recalculated_stage_value += King25Effect3::eval(state, effect25);
   recalculated_stage_value += BishopBishopPiece::eval(state);
+  recalculated_stage_value += RookRook::eval(state);
+  recalculated_stage_value += RookRookPiece::eval(state);
   invalidateCache();
 }
 
@@ -955,6 +959,8 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   bishop_and_king = NumPiecesBetweenBishopAndKing::eval(new_state);
   recalculated_stage_value += King25Effect3::eval(new_state, effect25);
   recalculated_stage_value += BishopBishopPiece::eval(new_state);
+  recalculated_stage_value += RookRook::eval(new_state);
+  recalculated_stage_value += RookRookPiece::eval(new_state);
   invalidateCache();
 }
 
