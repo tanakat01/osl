@@ -1,4 +1,5 @@
 #include "osl/eval/ml/majorPiece.h"
+#include <algorithm>
 using osl::MultiInt;
 
 template <bool Opening, osl::Ptype MajorBasic>
@@ -948,6 +949,228 @@ BishopBishopPiece::eval(const NumEffectState &state)
     {
       result -= table[index(p.ptype(), white_with_support,
 			    black_with_support)];
+    }
+  }
+  return result;
+}
+
+osl::misc::CArray<MultiInt, 800>
+osl::eval::ml::RookRook::table;
+
+void osl::eval::ml::
+RookRook::setUp(const Weights &weights)
+{
+  CArray<MultiInt, 800> orig_table;
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      orig_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+  for (int owner = 0; owner < 2; ++owner)
+  {
+    const bool same_player = (owner == 0);
+    for (int y1 = 0; y1 < 10; ++y1)
+    {
+      for (int y2 = 0; y2 < 10; ++y2)
+      {
+	for (int promoted1 = 0; promoted1 < 2; ++promoted1)
+	{
+	  for (int promoted2 = 0; promoted2 < 2; ++promoted2)
+	  {
+	    if (same_player)
+	    {
+	      int y1p = y1;
+	      int y2p = y2;
+	      int promoted1p = promoted1;
+	      int promoted2p = promoted2;
+	      if (y1 > y2 || (y1 == y2 && !promoted1 && promoted2))
+	      {
+		std::swap(y1p, y2p);
+		std::swap(promoted1p, promoted2p);
+	      }
+	      if (y1p == 0)
+	      {
+		if (y2p <= 5)
+		{
+		  table[index(same_player, promoted1, promoted2,
+			      y1, y2)] =
+		    orig_table[index(same_player, promoted1p, promoted2p,
+				     y1p, y2p)];
+		}
+		else
+		{
+		  table[index(same_player, promoted1, promoted2,
+			      y1, y2)] =
+		    orig_table[index(same_player, promoted1p,
+				     promoted2p,
+				     y1p, (10 - y2p) % 10)];
+		}
+	      }
+	      else if (y1p == y2p)
+	      {
+		if (y1p + y2p > 10)
+		{
+		  table[index(same_player, promoted1, promoted2,
+			      y1, y2)] =
+		    orig_table[index(same_player,
+				     promoted1p, promoted2p,
+				     (10 - y1p) % 10, (10 - y2p) % 10)];
+		}
+		else
+		{
+		  table[index(same_player, promoted1, promoted2,
+			      y1, y2)] =
+		    orig_table[index(same_player, promoted1p, promoted2p,
+				     y1p, y2p)];
+		}
+	      }
+	      else if (y1p + y2p > 10 || (y1p == 0 && y2p <= 5) ||
+		       (y1p + y2p == 10 && promoted1p))
+	      {
+		table[index(same_player, promoted1, promoted2,
+			    y1, y2)] =
+		  orig_table[index(same_player, promoted1p, promoted2p,
+				   y1p, y2p)];
+	      }
+	      else
+	      {
+		table[index(same_player, promoted1, promoted2,
+			    y1, y2)] =
+		  orig_table[index(same_player, promoted2p, promoted1p,
+				   (10 - y2p) % 10, (10 - y1p) % 10)];
+
+	      }
+	    }
+	    else
+	    {
+	      if (y1 + y2 > 10 || y1 == 0 ||
+		  (y1 + y2 == 10 && promoted1))
+	      {
+		const int idx = index(same_player, promoted1, promoted2,
+				      y1, y2);
+		table[idx] = orig_table[idx];
+	      }
+	      else
+	      {
+		table[index(same_player, promoted1, promoted2,
+			    y1, y2)] =
+		  -orig_table[index(same_player, promoted2, promoted1,
+				    (10 - y2) % 10, (10 - y1) % 10)];
+	      }
+	    }
+	  }
+	}
+      }
+    }
+  }
+}
+
+osl::MultiInt osl::eval::ml::
+RookRook::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  Piece rook1 = state.getPieceOf(PtypeTraits<ROOK>::indexMin);
+  Piece rook2 = state.getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
+  if (rook1.owner() == rook2.owner())
+  {
+    if (rook1.owner() == BLACK)
+    {
+      result += table[index<true>(rook1, rook2)];
+    }
+    else
+    {
+      result -= table[index<true>(rook1, rook2)];
+    }
+  }
+  else
+  {
+    if (rook1.owner() != BLACK)
+    {
+      std::swap(rook1, rook2);
+    }
+    result += table[index<false>(rook1, rook2)];
+  }
+  return result;
+}
+
+
+osl::misc::CArray<MultiInt, 128>
+osl::eval::ml::RookRookPiece::table;
+
+void osl::eval::ml::
+RookRookPiece::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+osl::MultiInt osl::eval::ml::
+RookRookPiece::eval(const NumEffectState &state)
+{
+  MultiInt result;
+  const Piece rook1 = state.getPieceOf(PtypeTraits<ROOK>::indexMin);
+  const Piece rook2 = state.getPieceOf(PtypeTraits<ROOK>::indexMin + 1);
+  if (!rook1.isOnBoard() || !rook2.isOnBoard() ||
+      rook1.owner() == rook2.owner())
+    return result;
+
+  if (state.hasEffectByPtype<ROOK>(rook2.owner(), rook1.position()))
+    return result;
+
+  Direction dir;
+  bool vertical = false;
+  if (rook1.position().x() == rook2.position().x())
+  {
+    vertical = true;
+    if (rook1.position().y() < rook2.position().y())
+    {
+	dir = D;
+    }
+    else
+    {
+	dir = U;
+    }
+  }
+  else if (rook1.position().y() == rook2.position().y())
+  {
+    if (rook1.position().x() < rook2.position().x())
+    {
+	dir = L;
+    }
+    else
+    {
+	dir = R;
+    }
+  }
+  else
+  {
+    return result;
+  }
+
+  Position p1 = state.getMobility(dir, rook1.number());
+  Position p2 = state.getMobility(inverse(dir), rook2.number());
+  assert(p1.isOnBoard() && p2.isOnBoard());
+  if (p1 == p2)
+  {
+    const Piece p = state.getPieceAt(p1);
+    const bool black_with_support =
+      state.hasEffectBy<BLACK>(rook1.owner() == BLACK ?
+			       rook1.position() : rook2.position());
+    const bool white_with_support =
+      state.hasEffectBy<WHITE>(rook1.owner() == WHITE ?
+			       rook1.position() : rook2.position());
+    if (p.owner() == BLACK)
+    {
+      result += table[index(p.ptype(), black_with_support,
+			    white_with_support, vertical)];
+    }
+    else
+    {
+      result -= table[index(p.ptype(), white_with_support,
+			    black_with_support, vertical)];
     }
   }
   return result;

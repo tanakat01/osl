@@ -515,6 +515,51 @@ namespace osl
 	}
 	static CArray<MultiInt, 64> table;
       };
+
+      class RookRook
+      {
+      public:
+	enum { ONE_DIM = 800, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	template <bool SamePlayer>
+	static int index(Piece rook1, Piece rook2)
+	{
+	  const int y1 = (rook1.isOnBoard() ? rook1.position().y() : 0);
+	  const int y2 = (rook2.isOnBoard() ? rook2.position().y() : 0);
+	  return y1 + 10 *
+	    (y2 + 10 * ((rook1.isPromoted() ? 1 : 0) + 2 *
+			((rook2.isPromoted() ? 1 : 0) + 2 *
+			 (SamePlayer ? 1 : 0))));
+	}
+	static int index(bool same_player, bool promoted1,
+			 bool promoted2, int y1, int y2)
+	{
+	  return y1 + 10 *
+	    (y2 + 10 * ((promoted1 ? 1 : 0) + 2 *
+			((promoted2 ? 1 : 0) + 2 *
+			 (same_player ? 1 : 0))));
+	}
+	static CArray<MultiInt, 800> table;
+      };
+
+      class RookRookPiece
+      {
+      public:
+	enum { ONE_DIM = 128, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state);
+      private:
+	static int index(Ptype ptype, bool self_with_support,
+			 bool opp_with_support, bool vertical)
+	{
+	  return ptype + PTYPE_SIZE * ((self_with_support ? 1 : 0) +
+				       2 * (opp_with_support ? 1 : 0)) +
+	    (vertical ? PTYPE_SIZE * 2 * 2 : 0);
+	}
+	static CArray<MultiInt, 128> table;
+      };
     }
   }
 }
