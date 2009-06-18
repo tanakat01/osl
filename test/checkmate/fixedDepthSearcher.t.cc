@@ -26,6 +26,7 @@ class CheckmateFixedDepthSearcherTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCheckInCheck);
   CPPUNIT_TEST(testCheckFiles);
   CPPUNIT_TEST(testNoCheckFiles);
+  CPPUNIT_TEST(testNoCheckmate);
   CPPUNIT_TEST_SUITE_END();
 public:
   void testZero();
@@ -36,6 +37,7 @@ public:
   void testCheckInCheck();
   void testCheckFiles();
   void testNoCheckFiles();
+  void testNoCheckmate();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CheckmateFixedDepthSearcherTest);
@@ -514,6 +516,33 @@ void CheckmateFixedDepthSearcherTest::testNoCheckFiles()
     for(i=0;i<=8;i++){
       std::cerr  << "noCheckCounts[" << i << "]=" << noCheckCounts[i] << std::endl;
     }
+  }
+}
+
+void CheckmateFixedDepthSearcherTest::testNoCheckmate()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1 * -KE *  *  *  * -OU * -KY\n"
+			   "P2+NG *  * -GI *  * -KI *  * \n"
+			   "P3-KY * -KA-FU * -KI+NK * -FU\n"
+			   "P4 * -FU-FU * -FU-FU-FU-FU * \n"
+			   "P5-FU *  * +FU *  *  *  * +FU\n"
+			   "P6 *  * +FU * +FU * +FU+FU * \n"
+			   "P7+FU+FU+GI+KI * +FU *  *  * \n"
+			   "P8 * +OU+KI *  * +GI * +HI * \n"
+			   "P9+KY+KE *  *  *  *  *  * +KY\n"
+			   "P+00HI00KA00KE\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+
+    // r3636までは+0061HIで詰みと誤認していた
+    pdp=searcher.hasCheckmateMove<BLACK>(2, best_move);
+    std::cerr << best_move << "\n";
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
   }
 }
 

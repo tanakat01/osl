@@ -2,11 +2,15 @@
  */
 #include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dfpnRecord.h"
 #include "osl/repetitionCounter.h"
 #include "osl/stl/hash_map.h"
 #include "osl/stat/average.h"
 #include "osl/centering3x3.h"
 #include "osl/centering5x3.h"
+#include "osl/apply_move/applyMove.h"
+#include "osl/move_generator/legalMoves.h"
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #endif
@@ -14,6 +18,7 @@
 #  include "osl/stat/ratio.h"
 #endif
 #include <iostream>
+#include <bitset>
 #define DFPN_SHARE_TABLE
 
 static const int max_oracle_list_size = 2;
@@ -193,6 +198,7 @@ struct osl::checkmate::DualDfpn::Local
   CArray<DfpnTable,2> table;
 #endif
   CArray<DfpnTable,2> table_small;
+  
   size_t local_node_count;
   Local() : local_node_count(0)
   {
@@ -262,6 +268,62 @@ DualDfpn::~DualDfpn()
 {
 }
 
+namespace osl
+{
+  bool confirmCheckmate(int node_limit, NumEffectState& state, 
+			const HashKey& key, const PathEncoding& path,
+			const Move best_move, Move last_move)
+  {
+    const size_t confirm_limit = 20000000;
+    DualCheckmateSearcher<> dfpn(confirm_limit);
+    Move dummy;
+    bool win = dfpn.isWinningState(confirm_limit, state, key, path,
+				   dummy, last_move);
+    if (! win) {
+      std::cerr << "confirmCheckmate failed\n";
+      std::cerr << state << best_move << " " << node_limit << " " << dummy << "\n";
+      const CheckHashTable& table = dfpn.getTable(state.getTurn());
+      const CheckHashRecord *record = table.find(key);
+      if (record)
+	std::cerr << record->proofDisproof() << "\n";
+#ifdef OSL_SMP
+      else {
+	const CheckHashTable& table = dfpn.getTableSmall(state.getTurn());
+	const CheckHashRecord *record = table.find(key);
+	if (record)
+	  std::cerr << record->proofDisproof() << "\n";
+      }
+#endif
+    }
+    return win;
+  }
+  void showPV(const NumEffectState& state0, Move best_move, const checkmate::DfpnTable& table)
+  {
+    using namespace checkmate;
+    DfpnRecord r = table.probe(HashKey(state0), PieceStand(WHITE,state0));
+    NumEffectState state = state0;
+    while (true) {
+      HashKey(state).dumpContentsCerr();
+      std::cerr << " " << r.proof_disproof << " " << r.best_move << "\n";
+      if (! r.best_move.isNormal())
+	break;
+      ApplyMoveOfTurn::doMove(state, r.best_move);
+      r = table.probe(HashKey(state), PieceStand(WHITE, state));
+      HashKey(state).dumpContentsCerr();
+      std::cerr << " " << r.proof_disproof << " " << r.best_move
+		<< " " << std::bitset<32>(r.solved) << " " << (int)r.need_full_width << "\n";
+      MoveVector moves;
+      LegalMoves::generate(state, moves);
+      std::cerr << moves;
+      if (moves.size() < 1) break;
+      ApplyMoveOfTurn::doMove(state, moves[0]);
+      r = table.probe(HashKey(state), PieceStand(WHITE, state));
+    }
+  }
+}
+
+// boost::mutex giant;
+
 template <osl::Player P>
 bool
 #if (defined __GNUC__) && (! defined GPSONE)
@@ -272,6 +334,8 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 			 const HashKey& key, const PathEncoding& path,
 			 Move& best_move, Move last_move)
 {
+  // boost::mutex::scoped_lock lk(giant);
+
   assert(state.getTurn() == P);
   // oracle
   Dfpn& dfpn = local->dfpn[P];
@@ -296,6 +360,8 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 #endif
       shared->proof_by_oracle[i].add(pdp.isCheckmateSuccess());
     }
+    if (pdp.isCheckmateSuccess())
+      assert(confirmCheckmate(node_limit, state, key, path, best_move, last_move));
     if (pdp.isFinal())
       return pdp.isCheckmateSuccess();
   }
@@ -324,6 +390,10 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
     need_migration = true;
 #endif
+    if (! confirmCheckmate(node_limit, state, key, path, best_move, last_move)) {
+      showPV(state, best_move, local->table_small[P]);
+      assert(0);
+    }
   }
   // main
   PieceStand proof_pieces;
@@ -337,6 +407,12 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   if (need_migration)
     migration_success.add(pdp.isCheckmateSuccess());
 #endif
+  if (pdp.isCheckmateSuccess()) {
+    if (! confirmCheckmate(node_limit, state, key, path, best_move, last_move)) {
+      showPV(state, best_move, shared->table[P]);      
+      assert(0);
+    }
+  }
   return pdp.isCheckmateSuccess();
 }
 
@@ -405,7 +481,8 @@ void osl::checkmate::
 DualDfpn::setRootPlayer(Player root)
 {
   shared->blocking_verify[root] = true;
-  shared->blocking_verify[alt(root)] = false;
+  // shared->blocking_verify[alt(root)] = false;
+  shared->blocking_verify[alt(root)] = true;
 
   updateBlockingVerify();
 }
