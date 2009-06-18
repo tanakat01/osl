@@ -523,6 +523,29 @@ void CheckmateFixedDepthSearcherTest::testNoCheckmate()
 {
   {
     NumEffectState state(CsaString(
+			   "P1-KY * -HI-FU *  * -KA-KE-KY\n"
+			   "P2 *  *  *  * +GI-OU-KI *  * \n"
+			   "P3 *  *  * +TO * -KI-GI-FU * \n"
+			   "P4-FU * -FU * -FU-FU-FU * -FU\n"
+			   "P5 *  *  * +GI *  *  * +FU+FU\n"
+			   "P6+FU * +FU * +FU+GI *  *  * \n"
+			   "P7 * +FU * +KI * +FU *  *  * \n"
+			   "P8 *  * +KI+KA *  *  * +HI * \n"
+			   "P9+KY+KE+OU *  *  *  * +KE+KY\n"
+			   "P+00KE00FU\n"
+			   "P-00FU\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+
+    // r3738までは+6886KAで詰みと誤認していた
+    pdp=searcher.hasCheckmateMove<BLACK>(2, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+  }
+  {
+    NumEffectState state(CsaString(
 			   "P1 * -KE *  *  *  * -OU * -KY\n"
 			   "P2+NG *  * -GI *  * -KI *  * \n"
 			   "P3-KY * -KA-FU * -KI+NK * -FU\n"
@@ -541,7 +564,6 @@ void CheckmateFixedDepthSearcherTest::testNoCheckmate()
 
     // r3636までは+0061HIで詰みと誤認していた
     pdp=searcher.hasCheckmateMove<BLACK>(2, best_move);
-    std::cerr << best_move << "\n";
     CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
   }
 }

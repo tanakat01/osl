@@ -318,6 +318,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
 	generateBlockingWhenLiberty0<Defense>(target_king, attack_from, moves);
     }
   }
+  const size_t initial_moves = moves.size();
   if (moves.empty() && !blockable_check) {
     if (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN)
       return ProofDisproof::PawnCheckmate();
@@ -373,7 +374,7 @@ start_examine:
     }
   }
   if ((sumProof == 0) && blockable_check 
-      && ((int)moves.size() == nonblock_moves))
+      && (moves.size() == initial_moves))
   {
     using namespace move_generator;
     using namespace move_action;
