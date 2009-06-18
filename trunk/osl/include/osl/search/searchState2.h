@@ -7,6 +7,7 @@
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
+#define NEW_DFPN
 #if defined OSL_SMP && ! defined NEW_DFPN
 #  define NEW_DFPN
 #endif

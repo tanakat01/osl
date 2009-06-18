@@ -308,18 +308,17 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
       {
 	if (nonblock_moves > 3)
 	{
-	  const int block_estimaate = blockable_check 
+	  const int block_estimate = blockable_check 
 	    ? blockEstimation<Defense>(attack_from, target_position) 
 	    : 0;
-	  return ProofDisproof(nonblock_moves + block_estimaate, 1);
+	  return ProofDisproof(nonblock_moves + block_estimate, 1);
 	}
       } 
       if (moves.empty())
 	generateBlockingWhenLiberty0<Defense>(target_king, attack_from, moves);
     }
   }
-
-  if (moves.empty()) {
+  if (moves.empty() && !blockable_check) {
     if (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN)
       return ProofDisproof::PawnCheckmate();
     if (SetPieces)
@@ -384,6 +383,12 @@ start_examine:
       generateBlockingKing(*state, target_king, attack_from,store,safe_filter);
     if ((int)moves.size() > nonblock_moves)
       goto start_examine;
+    if (moves.empty()) {
+      assert(! (last_move.isValid() && last_move.isDrop() && last_move.ptype()==PAWN));
+      if (SetPieces)
+	proof_pieces = ProofPieces::leaf(*state, P, stand(P));
+      return ProofDisproof::NoEscape();
+    }
   }
   
   if (SetPieces && (sumProof == 0) && blockable_check)

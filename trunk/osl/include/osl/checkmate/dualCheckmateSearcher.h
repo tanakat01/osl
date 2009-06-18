@@ -207,6 +207,10 @@ namespace osl
       const checkmate_t& searcher(Player P) const { return get(P).searcher; }
       const table_t& getTable(Player P) const { return get(P).table; }
       table_t& getTable(Player P)  { return get(P).table; }
+#ifdef OSL_SMP
+      const table_t& getTableSmall(Player P) const { return get(P).table_small; }
+      table_t& getTableSmall(Player P)  { return get(P).table_small; }
+#endif
       size_t mainNodeCount() const
       {
 	return searcher(BLACK).totalNodeCount() 
