@@ -5,6 +5,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/ml/testEval.h"
+#include "osl/eval/bonanza411Eval.h"
 #include "osl/state/numEffectState.h"
 
 osl::Piece osl::effect_util::EffectUtil::
@@ -66,6 +67,11 @@ namespace osl
 				    PieceVector& out);
   template void
   EffectUtil::findThreat<osl::eval::ProgressEval>(const NumEffectState& state,
+						  Position position,
+						  PtypeO ptypeo,
+						  PieceVector& out);
+  template void
+  EffectUtil::findThreat<osl::eval::Bonanza411Eval>(const NumEffectState& state,
 						  Position position,
 						  PtypeO ptypeo,
 						  PieceVector& out);

@@ -5,6 +5,7 @@
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/ml/testEval.h"
+#include "osl/eval/bonanza411Eval.h"
 
 namespace osl
 {
@@ -13,6 +14,11 @@ namespace osl
 
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<BLACK>(int, int, eval::ProgressEval&, Move);
   template int search::QuiescenceSearch2<eval::ProgressEval>::searchProbCut<WHITE>(int, int, eval::ProgressEval&, Move);
+
+  template class search::QuiescenceSearch2<eval::Bonanza411Eval>;
+
+  template int search::QuiescenceSearch2<eval::Bonanza411Eval>::searchProbCut<BLACK>(int, int, eval::Bonanza411Eval&, Move);
+  template int search::QuiescenceSearch2<eval::Bonanza411Eval>::searchProbCut<WHITE>(int, int, eval::Bonanza411Eval&, Move);
 #endif
   template class search::QuiescenceSearch2<eval::ml::TestEval>;
 
