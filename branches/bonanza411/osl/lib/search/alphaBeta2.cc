@@ -2012,6 +2012,12 @@ namespace osl
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    template class AlphaBeta2<eval::Bonanza411Eval>;
+    template class AlphaBeta2Tree<eval::Bonanza411Eval>;
+    template
+    void AlphaBeta2Tree<eval::Bonanza411Eval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    template
+    void AlphaBeta2Tree<eval::Bonanza411Eval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
 #endif
     template class AlphaBeta2<eval::ml::TestEval>;
     template class AlphaBeta2Tree<eval::ml::TestEval>;

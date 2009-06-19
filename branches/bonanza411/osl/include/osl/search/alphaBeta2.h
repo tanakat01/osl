@@ -14,6 +14,7 @@
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/ml/testEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/bonanza411Eval.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"
 #include "osl/stat/average.h"
@@ -302,6 +303,7 @@ namespace osl
   } // namespace search
   typedef search::AlphaBeta2<eval::ProgressEval> AlphaBeta2ProgressEval;
   typedef search::AlphaBeta2<eval::ml::TestEval> AlphaBeta2TestEval;
+  typedef search::AlphaBeta2<eval::Bonanza411Eval> AlphaBeta2Bonanza411Eval;
 } // namespace osl
 
 #endif /* _ALPHA_BETA2_H */

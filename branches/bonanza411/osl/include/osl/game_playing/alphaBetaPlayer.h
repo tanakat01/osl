@@ -21,6 +21,17 @@ namespace osl
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
+    class AlphaBeta2Bonanza411EvalPlayer : public SearchPlayer
+    {
+    public:
+      AlphaBeta2Bonanza411EvalPlayer();
+      ~AlphaBeta2Bonanza411EvalPlayer();
+      ComputerPlayer* clone() const;
+
+      const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);
+      bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
+    };
+
     class AlphaBeta2TestEvalPlayer : public SearchPlayer
     {
     public:

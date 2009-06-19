@@ -21,6 +21,7 @@
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
+#include "osl/eval/bonanza411Eval.h"
 #include "osl/eval/ml/testEval.h"
 #include "osl/stat/average.h"
 #include <iostream>
@@ -105,6 +106,11 @@ namespace osl
     void MoveGenerator::init<osl::eval::ml::TestEval>(
       int limit, const SimpleHashRecord *record,
       const osl::eval::ml::TestEval&,
+      const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
+    template
+    void MoveGenerator::init<osl::eval::Bonanza411Eval>(
+      int limit, const SimpleHashRecord *record,
+      const osl::eval::Bonanza411Eval&,
       const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
   }
 }

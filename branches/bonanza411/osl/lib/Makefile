@@ -87,6 +87,7 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	container/nearMask.o container/pieceValues.o container/position8.o \
 	container/boardMask.o container/tripleInt.o \
 	eval/pieceEval.o eval/progressEval.o eval/see.o \
+	eval/bonanza411Eval.o \
 	eval/endgame/attackKing.o eval/endgame/defenseKing.o \
 	eval/endgame/kingPieceTable.o eval/endgame/attackDefense.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \

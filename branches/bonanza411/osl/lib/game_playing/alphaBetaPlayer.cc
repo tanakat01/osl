@@ -54,6 +54,51 @@ AlphaBeta2ProgressEvalPlayer::isReasonableMove(const GameState& gs,
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
+
+osl::game_playing::
+AlphaBeta2Bonanza411EvalPlayer::AlphaBeta2Bonanza411EvalPlayer()
+{
+}
+
+osl::game_playing::
+AlphaBeta2Bonanza411EvalPlayer::~AlphaBeta2Bonanza411EvalPlayer()
+{
+}
+
+osl::game_playing::ComputerPlayer* osl::game_playing::
+AlphaBeta2Bonanza411EvalPlayer::clone() const 
+{
+  return cloneIt(*this);
+}
+
+const osl::search::MoveWithComment osl::game_playing::
+AlphaBeta2Bonanza411EvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
+{
+  const MilliSeconds::Interval consumed
+    = setUpTable(gs, pawnValueOfTurn<AlphaBeta2Bonanza411Eval>(gs.state().getTurn()));
+  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  searcher.reset();
+  try 
+  {
+    searcher.reset(new AlphaBeta2Bonanza411Eval(gs.state(), *checkmate_ptr, table_ptr.get(),
+					      *recorder_ptr));
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of AlphaBeta2 failed\n";
+  }
+  return SearchPlayer::search<AlphaBeta2Bonanza411Eval>(gs, msec);
+}
+
+bool osl::game_playing::
+AlphaBeta2Bonanza411EvalPlayer::isReasonableMove(const GameState& gs,
+				   Move move, int pawn_sacrifice)
+{
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2Bonanza411Eval>(gs.state().getTurn()));
+  AlphaBeta2Bonanza411Eval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
+				  *recorder_ptr);  
+  return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
+}
 #endif
 
 /* ------------------------------------------------------------------------- */
