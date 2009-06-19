@@ -3,6 +3,7 @@
 #include "osl/record/kanjiPrint.h"
 #include "osl/record/ki2IOError.h"
 #include "osl/misc/sjis2euc.h"
+#include "osl/ptypeTable.h"
 #include <boost/algorithm/string/trim.hpp>
 #include <fstream>
 #include <iostream>
@@ -180,51 +181,86 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
 {
   std::string ret = (m.player() == BLACK) ? K_BLACK_SIGN : K_WHITE_SIGN;
   const Position from = m.from(), to = m.to();
+  const Ptype ptype = m.ptype();
+  const Player player = m.player();
   if (from.isPieceStand()) {
-    ret += show(to) + show(m.ptype());
-    if (state.effectBit(m.player(), m.ptype(), to).any())
+    ret += show(to) + show(ptype);
+    if (state.effectBit(player, ptype, to).any())
       ret += K_UTSU;
     return ret;
   }
   ret += prev.isNormal() && (to == prev.to())
     ? K_ONAZI : show(to);
-  mask_t pieces = state.effectBit(m.player(), m.ptype(), to);
+  ret += show(m.oldPtype());
+  mask_t pieces = state.effectBit(player, ptype, to);
   const int count = pieces.countBit();
   if (count >= 2) {
-    if (count == 2) {
-      int other = pieces.takeOneBit();
-      if (other == state.getPieceOnBoard(from).number())
-	other = pieces.takeOneBit();
-      const Piece p = state.getPieceOf(other);
-      if (from.y() != p.position().y()) {
-	if (from.y() != to.y()) {
-	  if ((to.y() - from.y())*playerToMul(m.player()) > 0)
-	    ret += K_UE;
+    CArray<int,3> x_count = {{ 0 }}, y_count = {{ 0 }};
+    int my_x = 0, my_y = 0;
+    while (pieces.any()) {
+      const int n = pieces.takeOneBit() + Ptype_Table.getIndex(ptype)*32;
+      const Piece p = state.getPieceOf(n);
+      if (p.ptype() != ptype)
+	continue;
+      int index_x = 1, index_y = 1;
+      if (p.position().x() != to.x())
+	index_x = ((p.position().x() - to.x()) * playerToMul(player) > 0)
+	  ? 2 : 0;
+      if (p.position().y() != to.y())
+	index_y = ((p.position().y() - to.y()) * playerToMul(player) > 0)
+	  ? 2 : 0;
+      if (p.position() == from)
+	my_x = index_x, my_y = index_y;
+      x_count[index_x]++;
+      y_count[index_y]++;
+    }
+    if (y_count[my_y] == 1) {
+      if (from.y() == to.y()) 
+	ret += K_YORU;
+      else if ((to.y() - from.y())*playerToMul(player) > 0)
+	ret += K_HIKU;
+      else
+	ret += K_UE;
+    }
+    else if (x_count[my_x] == 1) {
+      if (from.x() == to.x()) {
+	if (isPromoted(ptype) && isMajor(ptype)) {
+	  const Piece l = state.getPieceAt
+	    (Position(from.x() - playerToMul(player), from.y()));
+	  if (l.isOnBoardByOwner(player) && l.ptype() == ptype)
+	    ret += K_HIDARI;
 	  else
-	    ret += K_HIKU;
+	    ret += K_MIGI;
 	}
-	else {
-	  ret += K_YORU;
-	}
-      }
-      else {
-	if (from.x() == to.x())
+	else 
 	  ret += K_SUGU;
-	else if ((to.x() - from.x())*playerToMul(m.player()) > 0)
-	  ret += K_MIGI;
-	else
-	  ret += K_HIDARI;
       }
+      else if ((to.x() - from.x())*playerToMul(player) > 0)
+	ret += K_MIGI;
+      else
+	ret += K_HIDARI;
+    }
+    else if (from.x() == to.x()) {
+      if ((to.y() - from.y())*playerToMul(player) > 0)
+	ret += K_HIKU;
+      else
+	ret += K_SUGU;
     }
     else {
-      // TODO: http://www.shogi.or.jp/faq/kihuhyouki.html
-      ret += "(" + show(from) + ")";
+      if ((to.x() - from.x())*playerToMul(player) > 0)
+	ret += K_MIGI;
+      else
+	ret += K_HIDARI;
+      if ((to.y() - from.y())*playerToMul(player) > 0)
+	ret += K_HIKU;
+      else
+	ret += K_UE;
     }
   }
-  ret += show(m.oldPtype());
-  if (m.isPromote()
-      || to.canPromote(m.player()) || from.canPromote(m.player())) {
-    ret += showPromote(m.isPromote());
+  if (canPromote(m.oldPtype()))
+    if (m.isPromote()
+	|| to.canPromote(player) || from.canPromote(player)) {
+      ret += showPromote(m.isPromote());
   }
   return ret;
 }
