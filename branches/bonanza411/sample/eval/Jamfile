@@ -1,0 +1,9 @@
+build-project ppair ;
+
+exe show-state
+    : show-state.cc
+    ;
+
+exe show-progresseval
+    : show-progresseval.cc
+    ;

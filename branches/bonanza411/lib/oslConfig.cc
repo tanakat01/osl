@@ -1,0 +1,305 @@
+/* oslConfig.cc
+ */
+#include "osl/oslConfig.h"
+#include "osl/misc/ncores.h"
+#include <map>
+#include <boost/filesystem/operations.hpp>
+#include <boost/static_assert.hpp>
+#include <limits>
+#include <iostream>
+#include <fstream>
+#include <cstdlib>
+#include <unistd.h>
+#ifdef _WIN32
+#  include <windows.h>
+#  include <psapi.h>
+#else
+#include <sys/resource.h>
+#ifdef __FreeBSD__
+#  include <kvm.h>
+#  include <sys/param.h>
+#  include <sys/sysctl.h>
+#  include <sys/user.h>
+#  include <paths.h>
+#  include <fcntl.h>
+#endif
+#endif
+
+const int osl::OslConfig::MaxThreads; // define
+unsigned int osl::OslConfig::eval_random = 0;
+
+static bool verbose = false;
+#ifndef OSL_NCPUS
+static const int default_ncpus = osl::misc::ncores();
+#else
+BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
+static const int default_ncpus = OSL_NCPUS;
+#endif
+static int num_cpu = default_ncpus;
+static bool usi_mode = false;
+
+namespace
+{
+  size_t system_memory_use_limit() 
+  {
+#ifdef _WIN32
+    MEMORYSTATUSEX statex;
+    statex.dwLength = sizeof(statex);
+    GlobalMemoryStatusEx(&statex);
+    return statex.ullTotalPhys; // in bytes
+#else
+    {
+      rlimit rlp;
+      if (getrlimit(RLIMIT_AS, &rlp) == 0
+	  && rlp.rlim_cur != std::numeric_limits<rlim_t>::max()) {
+	std::cerr << "rlimit " << rlp.rlim_cur << "\n";
+	return rlp.rlim_cur;
+      }
+    }
+    {
+      std::string name, unit;
+      size_t value;
+      std::ifstream is("/proc/meminfo");
+      if (is >> name >> value >> unit
+	  && name == "MemTotal:" && unit == "kB")
+	return value * 1024;
+    }
+#if (defined __FreeBSD__)
+    const long mem = sysconf(_SC_PHYS_PAGES);
+    if (mem != -1) 
+      return mem * getpagesize();
+#endif
+    return std::numeric_limits<rlim_t>::max();
+#endif
+  }
+}
+
+size_t osl::OslConfig::memory_use_limit = system_memory_use_limit();
+const size_t osl::OslConfig::memory_use_limit_system_max = 
+#ifdef _WIN32
+  3000000000; // 3GB
+#else
+  std::numeric_limits<rlim_t>::max();
+#endif
+
+void osl::OslConfig::setNumCPUs(int ncpu)
+{
+  if (ncpu > MaxThreads) {
+    std::cerr << "ncpu " << ncpu << " > " << "MaxThreads " << MaxThreads << "\n";
+    ncpu = MaxThreads;
+  }
+  num_cpu = ncpu;
+}
+
+int osl::OslConfig::numCPUs()
+{
+  return num_cpu;
+}
+
+void osl::OslConfig::setVerbose(bool v)
+{
+  ::verbose = v;
+}
+
+bool osl::OslConfig::verbose()
+{
+  return ::verbose;
+}
+
+bool osl::OslConfig::usiMode()
+{
+  return usi_mode;
+}
+void osl::OslConfig::setUsiMode(bool enable)
+{
+  usi_mode = enable;
+}
+
+void osl::OslConfig::showOslHome(const std::string& home)
+{
+  std::cerr << "using " << home << " as OSL_HOME" << std::endl;
+}
+
+void osl::OslConfig::showOslHome()
+{
+  showOslHome(home());
+}
+
+bool osl::OslConfig::isGoodDir(const std::string& dir)
+{
+  return boost::filesystem::exists(dir)
+    && boost::filesystem::is_directory(dir);
+}
+
+void osl::OslConfig::trySetDir(std::string& dir, const std::string& candidate)
+{
+  if (isGoodDir(candidate))
+  {
+    dir = candidate;
+    return;
+  }
+  if (verbose())
+    std::cerr << "skipping " << candidate << std::endl;
+}
+
+const std::string osl::OslConfig::makeHome()
+{
+  std::string result;
+  if (const char *env = getenv("GPSSHOGI_HOME"))
+    trySetDir(result, env);
+  
+#if defined GPSSHOGI_HOME
+  if (result.empty())
+    trySetDir(result, GPSSHOGI_HOME);
+#endif
+
+  if (result.empty())
+    if (const char *env = getenv("OSL_HOME"))
+      trySetDir(result, env);
+
+  if (result.empty())
+    result = OSL_HOME;
+
+  if (verbose())
+    showOslHome(result);
+  return result;
+}
+
+const std::string& osl::OslConfig::home()
+{
+  static const std::string home_directory = makeHome();
+  return home_directory;
+}
+
+const char * osl::OslConfig::home_c_str()
+{
+  return home().c_str();
+}
+
+const std::string osl::OslConfig::makeTest()
+{
+  std::string result;
+  if (const char *env = getenv("OSL_TEST"))
+    trySetDir(result, env);
+
+  if (result.empty())
+    result = home() + "/data";	// 今はdata内に混在
+
+  std::cerr << "using " << result << " as OSL_TEST" << std::endl;
+  return result;
+}
+
+const std::string osl::OslConfig::test()
+{
+  static const std::string test_directory = makeTest();
+  return test_directory;
+}
+
+namespace 
+{
+  struct NameHolder : std::map<std::string,std::string>
+  {
+    std::string directory;
+
+    NameHolder(const std::string& d) : directory(d)
+    {
+      directory += "/";
+    }
+
+    iterator add(const std::string& key, const std::string& value)
+    {
+      return insert(std::make_pair(key, value)).first;
+    }
+    iterator addRelative(const std::string& key, const std::string& filename)
+    {
+      std::string value = directory + filename;
+      return add(key, value);
+    }
+    iterator addRelative(const std::string& filename)
+    {
+      return addRelative(filename, filename);
+    }
+  };
+}
+
+const char * osl::OslConfig::testFile(const std::string& filename)
+{
+  static NameHolder table(test());
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char * osl::OslConfig::testCsaFile(const std::string& filename)
+{
+  static NameHolder table(test()+"/kifdat");
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    p = table.addRelative(filename);
+  }
+  return p->second.c_str();
+}
+
+const char *osl::OslConfig::openingBook(const std::string& filename)
+{
+  static NameHolder table(home()+"/data");
+  NameHolder::iterator p=table.find(filename);
+  if (p == table.end()) {
+    if (! filename.empty() && filename[0] == '/') {
+      // absolute path
+      p = table.add(filename, filename);
+    }
+    else {
+      // relative path
+      p = table.addRelative(filename, 
+			    (filename == "" ? "joseki.dat" : filename));
+    }
+  }
+  return p->second.c_str();
+}
+
+
+size_t osl::OslConfig::residentMemoryUse()
+{
+#if defined(_WIN32)
+  static const DWORD process_id = GetCurrentProcessId();
+  HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ,
+                                FALSE, process_id);
+  if (NULL == hProcess)
+  {
+    std::cerr << "Failed to get residentMemoryUse()\n";
+    return 0;
+  }
+
+  size_t working_set = 0;
+  PROCESS_MEMORY_COUNTERS pmc;
+  if (GetProcessMemoryInfo(hProcess, &pmc, sizeof(pmc))) {
+    working_set = pmc.WorkingSetSize; // in bytes
+  }
+  CloseHandle(hProcess);
+  return working_set;
+#else
+  // see proc(5)
+  // note: < 40000 cycles @macpro2
+  std::ifstream is("/proc/self/statm");
+  size_t total, resident;
+  if (is >> total >> resident)
+    return resident*getpagesize();
+#ifdef __FreeBSD__
+  static kvm_t *kd = kvm_open(NULL, _PATH_DEVNULL, NULL, O_RDONLY, "osl kvm_open");
+  int nproc;
+  kinfo_proc *pp = kvm_getprocs(kd, KERN_PROC_PID, getpid(), &nproc);
+  if (pp)
+    return pp->ki_rssize * getpagesize();
+#endif  
+#endif
+  return 0;
+}
+
+/* ------------------------------------------------------------------------- */
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
