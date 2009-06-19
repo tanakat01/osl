@@ -6,6 +6,9 @@ project
 
 build-project lib ;
 
+# Windows
+lib psapi ;
+
 alias install : install-lib ;
 install install-lib
     : lib//libosl

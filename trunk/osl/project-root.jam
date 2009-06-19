@@ -11,7 +11,6 @@ path-constant BOOST_ROOT : [ os.environ BOOST_ROOT ] ;
 # feature.compose <smp>on  : <define>OSL_SMP ;
 # feature.compose <smp>off : ;
 
-
 rule my-rule ( properties * )
 {
     local result ;
@@ -137,6 +136,7 @@ rule my-rule ( properties * )
     if <target-os>windows in $(properties)
     {
       result += <define>USE_GPL_POOL_ALLOCATOR=1 ;
+      result += <define>_WIN32_WINNT=0x0500 ; # Windows 2000 or later; see w32api.h in detail
     } # for windows
     return $(result) ;
 }   
@@ -148,6 +148,7 @@ rule usage-requirements ( properties * )
     result += <threading>multi ;
     if <target-os>windows in $(properties)
     {
+        result += <library>$(TOP)//psapi ;
         result += <library>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
         result += <include>$(TOP)/../gpsshogi/include ;
     }
@@ -165,6 +166,7 @@ rule require-requirements ( properties * )
     result += <threading>multi ;
     if <target-os>windows in $(properties) 
     {
+        result += <use>$(TOP)//psapi ;
         result += <use>$(BOOST_ROOT)/libs/thread/build//boost_thread/<threadapi>win32 ;
         result += <include>$(TOP)/../gpsshogi/include ;
     }

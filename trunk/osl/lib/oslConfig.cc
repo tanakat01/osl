@@ -10,6 +10,10 @@
 #include <fstream>
 #include <cstdlib>
 #include <unistd.h>
+#ifdef _WIN32
+#  include <windows.h>
+#  include <psapi.h>
+#else
 #include <sys/resource.h>
 #ifdef __FreeBSD__
 #  include <kvm.h>
@@ -18,6 +22,7 @@
 #  include <sys/user.h>
 #  include <paths.h>
 #  include <fcntl.h>
+#endif
 #endif
 
 const int osl::OslConfig::MaxThreads; // define
@@ -37,6 +42,12 @@ namespace
 {
   size_t system_memory_use_limit() 
   {
+#ifdef _WIN32
+    MEMORYSTATUSEX statex;
+    statex.dwLength = sizeof(statex);
+    GlobalMemoryStatusEx(&statex);
+    return statex.ullTotalPhys; // in bytes
+#else
     {
       rlimit rlp;
       if (getrlimit(RLIMIT_AS, &rlp) == 0
@@ -59,11 +70,17 @@ namespace
       return mem * getpagesize();
 #endif
     return std::numeric_limits<rlim_t>::max();
+#endif
   }
 }
 
 size_t osl::OslConfig::memory_use_limit = system_memory_use_limit();
-const size_t osl::OslConfig::memory_use_limit_system_max = std::numeric_limits<rlim_t>::max();
+const size_t osl::OslConfig::memory_use_limit_system_max = 
+#ifdef _WIN32
+  3000000000; // 3GB
+#else
+  std::numeric_limits<rlim_t>::max();
+#endif
 
 void osl::OslConfig::setNumCPUs(int ncpu)
 {
@@ -246,6 +263,24 @@ const char *osl::OslConfig::openingBook(const std::string& filename)
 
 size_t osl::OslConfig::residentMemoryUse()
 {
+#if defined(_WIN32)
+  static const DWORD process_id = GetCurrentProcessId();
+  HANDLE hProcess = OpenProcess(PROCESS_QUERY_INFORMATION | PROCESS_VM_READ,
+                                FALSE, process_id);
+  if (NULL == hProcess)
+  {
+    std::cerr << "Failed to get residentMemoryUse()\n";
+    return 0;
+  }
+
+  size_t working_set = 0;
+  PROCESS_MEMORY_COUNTERS pmc;
+  if (GetProcessMemoryInfo(hProcess, &pmc, sizeof(pmc))) {
+    working_set = pmc.WorkingSetSize; // in bytes
+  }
+  CloseHandle(hProcess);
+  return working_set;
+#else
   // see proc(5)
   // note: < 40000 cycles @macpro2
   std::ifstream is("/proc/self/statm");
@@ -259,6 +294,7 @@ size_t osl::OslConfig::residentMemoryUse()
   if (pp)
     return pp->ki_rssize * getpagesize();
 #endif  
+#endif
   return 0;
 }
 
