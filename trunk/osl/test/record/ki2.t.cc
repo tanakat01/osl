@@ -410,6 +410,23 @@ void Ki2Test::testShow()
     CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R2+K_K9+K_PBISHOP+K_MIGI, 
 			 record::ki2::show(m29r, state));
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1 *  *  *  * -OU *  *  *  * \n"
+			   "P2 *  *  *  *  *  * +NK *  * \n"
+			   "P3 *  *  *  *  *  *  *  *  * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 *  *  *  *  *  *  *  *  * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9 *  *  *  * +OU *  *  *  * \n"
+			   "P+00AL\n"
+			   "-\n").getInitialState());
+    const Move m33ke(Position(3,3), KNIGHT, BLACK);
+    CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R3+K_K3+K_KNIGHT, 
+			 record::ki2::show(m33ke, state));
+  }
 }
 
 

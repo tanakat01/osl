@@ -185,7 +185,14 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
   const Player player = m.player();
   if (from.isPieceStand()) {
     ret += show(to) + show(ptype);
-    if (state.effectBit(player, ptype, to).any())
+    int has_effect = 0;
+    mask_t pieces = state.effectBit(player, ptype, to);
+    while (pieces.any()) {
+      const Piece p = state.getPieceOf(pieces.takeOneBit());
+      if (p.ptype() == ptype)
+	++has_effect;
+    }
+    if (has_effect)
       ret += K_UTSU;
     return ret;
   }
