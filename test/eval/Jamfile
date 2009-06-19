@@ -1,6 +1,6 @@
 build-project endgame ;
 build-project ppair ;
-build-project experimental ;
+build-project ml ;
 
 run-tests [ glob *.t.cc ]
          : $(TOP)/test/testOne.cc
