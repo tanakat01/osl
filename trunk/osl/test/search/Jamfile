@@ -1,6 +1,4 @@
-build-project analyzer ;
-
-run-tests [ glob *.t.cc : *mtdf* *Mtdf* ]
+run-tests [ glob *.t.cc ]
         : $(TOP)/test/testOne.cc
           problems.cc
         ;        

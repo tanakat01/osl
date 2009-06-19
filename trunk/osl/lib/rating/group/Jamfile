@@ -1,3 +1,0 @@
-osl-sources osl-rating-group
-        : [ glob *.cc ]
-        ;
