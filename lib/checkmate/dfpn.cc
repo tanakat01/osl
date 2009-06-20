@@ -378,7 +378,9 @@ struct osl::checkmate::Dfpn::Tree
     if (depth == 0)
       depth = this->depth;
     for (int i=0; i<=depth; ++i) {
-      std::cerr << node[i].moved << "\n";
+      std::cerr << node[i].moved << " ";
+      node[i].hash_key.dumpContentsCerr();
+      std::cerr << "\n";
     }
     Node &node = this->node[depth];
     std::cerr << "time " << node.visit_time << " (" << timer << ") here " << lines << "\n" << state;
