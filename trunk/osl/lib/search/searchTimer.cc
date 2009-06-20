@@ -19,7 +19,7 @@ SearchTimer::testAndUpdateNextTimeTest(int node_count)
   }
   MilliSeconds now = MilliSeconds::now();
   shared_timer->nps = node_count / (0.1+(now - shared_timer->start_time).toSeconds());
-  shared_timer->next_node_count = node_count + shared_timer->nps * 0.25;
+  shared_timer->next_node_count = node_count + static_cast<int>(shared_timer->nps * 0.25);
   shared_timer->last_tested = now;
   static int skip = 0;
   if (++skip % 5 == 0) {

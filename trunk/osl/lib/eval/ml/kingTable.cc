@@ -1701,7 +1701,7 @@ King25Effect3::evalOne(const NumEffectState &state,
   king25 = king25 & state.getOnBoardMask(Attack);
   const PieceMask promoted_mask = (king25 & state.promotedPieces());
   const bool with_knight =
-    (king25 & ~state.promotedPieces()).selectBit<KNIGHT>().any();
+    (king25 & ~state.promotedPieces()).template selectBit<KNIGHT>().any();
   king25.clearBit<KNIGHT>();
   king25.clearBit<LANCE>();
   king25.clearBit<PAWN>();

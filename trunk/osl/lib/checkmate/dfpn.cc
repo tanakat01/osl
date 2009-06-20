@@ -1015,7 +1015,7 @@ Dfpn::attack()
 #ifdef CHECKMATE_A3_GOLD
       || (record.proof_disproof == ProofDisproof(1,1) && tree->state.hasPieceOnStand<GOLD>(P)
 	  && (tree->king(alt(P)).position().x() <= 3 || tree->king(alt(P)).position().x() >= 7
-	      || tree->king(alt(P)).position().positionForBlack<P>().y() <= 3))
+	      || tree->king(alt(P)).position().template positionForBlack<P>().y() <= 3))
 #endif
     )
   {

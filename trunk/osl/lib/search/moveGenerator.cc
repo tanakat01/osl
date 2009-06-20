@@ -330,7 +330,7 @@ namespace osl
 				       MoveVector& out)
   {
     move_action::Store store(out);
-    mask_t pieces = state.getOnBoardMask(alt(P)).selectBit<PTYPE>() 
+    mask_t pieces = state.getOnBoardMask(alt(P)).template selectBit<PTYPE>() 
       & state.effectedMask(P).getMask(PtypeFuns<PTYPE>::indexNum);
     while (pieces.any())
     {

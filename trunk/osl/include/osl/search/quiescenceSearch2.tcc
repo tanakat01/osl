@@ -235,7 +235,7 @@ generateAndExamineTakeBack2(MoveVector& moves,
 			    QuiescenceThreat& threat1,
 			    int beta1, int beta2, eval_t const& ev)
 {
-  mask_t pieces = state.state().effectedMask(P).selectBit<PTYPE>()
+  mask_t pieces = state.state().effectedMask(P).template selectBit<PTYPE>()
     & state.state().getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   while (pieces.any())
   {
