@@ -546,6 +546,27 @@ void CheckmateFixedDepthSearcherTest::testNoCheckmate()
   }
   {
     NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  * -KE-KY\n"
+			   "P2 *  *  *  *  *  * +NK+KI * \n"
+			   "P3 *  * -KA-FU-GI-KI * -FU-OU\n"
+			   "P4-FU * -FU * -HI * -FU * -FU\n"
+			   "P5 * -FU * +FU-FU *  * +FU * \n"
+			   "P6+FU * +FU * +GI+FU+FU * +FU\n"
+			   "P7 * +FU+GI+KI *  *  *  *  * \n"
+			   "P8 * +OU+KI+KA *  *  * +HI * \n"
+			   "P9+KY+KE *  *  *  *  *  * +KY\n"
+			   "P+00GI00FU00FU\n"
+			   "+\n").getInitialState());
+    FixedDepthSearcher searcher(state);
+    Move best_move;
+    ProofDisproof pdp=searcher.hasCheckmateMove<BLACK>(0, best_move);
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+
+    pdp=searcher.hasCheckmateMove<BLACK>(2, best_move); // +4645FUは-3435FUから-2324FUで不詰
+    CPPUNIT_ASSERT(!pdp.isCheckmateSuccess());
+  }
+  {
+    NumEffectState state(CsaString(
 			   "P1 * -KE *  *  *  * -OU * -KY\n"
 			   "P2+NG *  * -GI *  * -KI *  * \n"
 			   "P3-KY * -KA-FU * -KI+NK * -FU\n"
