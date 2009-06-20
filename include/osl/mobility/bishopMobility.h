@@ -49,10 +49,10 @@ namespace osl
 	const Position posDR=state.getMobility(DR,num);
 	int count=posDR.y()-posUL.y()+
 	  posDL.y()-posUR.y()-4+
-	  (state.getPieceAt(posUR).canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posDR).canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posUL).canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posDL).canMoveOn<P>() ? 1 : 0);
+	  (state.getPieceAt(posUR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posDR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posUL).template canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posDL).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template<Player P>
@@ -78,7 +78,7 @@ namespace osl
 	Direction dir = (P == BLACK ? Dir : inverse(Dir));
 	const Position pos = state.getMobility(dir, p.number());
 	int count = std::abs(pos.y() - p.position().y())
-	  - 1 + (state.getPieceAt(pos).canMoveOn<P>() ? 1 : 0);
+	  - 1 + (state.getPieceAt(pos).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template <Direction dir>

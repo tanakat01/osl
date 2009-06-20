@@ -66,7 +66,7 @@ namespace osl
        */ 
       template<Player P,Ptype T,typename F>
       void forEachOnBoard(F& func) const {
-	mask_t onMask=getOnBoardMask(P).selectBit<T>() ;    
+	mask_t onMask=getOnBoardMask(P).template selectBit<T>() ;    
 	while (onMask.any())
 	{
 	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
@@ -141,7 +141,7 @@ namespace osl
       template <Ptype PTYPE>
       const mask_t effectBit(Player P, Position target) const 
       {
-	return getEffect(target).selectBit<PTYPE>() & getOnBoardMask(P).getMask<PTYPE>();
+	return getEffect(target).template selectBit<PTYPE>() & getOnBoardMask(P).template getMask<PTYPE>();
       }
       const mask_t effectBit(Player P, Ptype ptype, Position target) const;
       template <Ptype PTYPE> const mask_t selectLong(Position target) const 

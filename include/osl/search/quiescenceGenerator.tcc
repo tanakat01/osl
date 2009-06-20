@@ -20,7 +20,7 @@ template <osl::Ptype PTYPE, bool has_dont_capture>
 void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
 {
-  mask_t pieces = state.effectedMask(P).selectBit<PTYPE>()
+  mask_t pieces = state.effectedMask(P).template selectBit<PTYPE>()
     & state.getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   
   if (has_dont_capture && dont_capture.isPiece() && (dont_capture.ptype() == PTYPE))

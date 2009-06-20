@@ -42,7 +42,7 @@ namespace osl
       static int countAll(const NumEffectState& state,Position pos,int num){
 	const Position pos1=state.getMobility(DirectionPlayerTraits<U,P>::directionByBlack,num);
 	int count=(P==BLACK ? pos.y()-pos1.y() : pos1.y()- pos.y())-1+
-	  (state.getPieceAt(pos1).canMoveOn<P>() ? 1 : 0);
+	  (state.getPieceAt(pos1).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template<Player P>

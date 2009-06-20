@@ -43,7 +43,7 @@ namespace osl
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectNoPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
+	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
 	{
@@ -61,7 +61,7 @@ namespace osl
       template <Player P,Ptype T,class Action>
       void generateLongMoveDirectCanPromote(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action)
       {
-	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
+	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	NearMask target_mask=Add_Effect_Table.getNearMaskWithPromote<P>(T,from,target) &nearMask;
 	NearMask target_mask_no_promote=Add_Effect_Table.getNearMask<P>(T,from,target) &nearMask;
 	while (target_mask.any())
@@ -105,7 +105,7 @@ namespace osl
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
       void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action,int piece_num)
       {
-	assert(state.getPieceAt(from).isOnBoardByOwner<P>());
+	assert(state.getPieceAt(from).template isOnBoardByOwner<P>());
 	// static assert?
 	assert(T==LANCE || T==BISHOP || T==PBISHOP || T==ROOK || T==PROOK);
 	/** longのofsetがある */

@@ -46,8 +46,8 @@ namespace osl
 	const Position posU=state.getMobility(U,num);
 	const Position posD=state.getMobility(D,num);
 	int count=posD.y()-posU.y()-2+
-	  (state.getPieceAt(posU).canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posD).canMoveOn<P>() ? 1 : 0);
+	  (state.getPieceAt(posU).template canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posD).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       template<Player P>
@@ -105,8 +105,8 @@ namespace osl
 	const Position posR=state.getMobility(R,num);
 	const Position posL=state.getMobility(L,num);
 	int count=(posL.x()-posR.x()-2)+
-	  (state.getPieceAt(posR).canMoveOn<P>() ? 1 : 0)+
-	  (state.getPieceAt(posL).canMoveOn<P>() ? 1 : 0);
+	  (state.getPieceAt(posR).template canMoveOn<P>() ? 1 : 0)+
+	  (state.getPieceAt(posL).template canMoveOn<P>() ? 1 : 0);
 	return count;
       }
       /**

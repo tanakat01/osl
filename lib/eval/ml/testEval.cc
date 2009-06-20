@@ -937,10 +937,10 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
     new_state.effectedMask(WHITE);
   mask_t black_ppawn =
     effected_mask_for_attacked[BLACK].selectBit<PAWN>() &
-    new_state.promotedPieces().getMask<PAWN>();
+    new_state.promotedPieces().template getMask<PAWN>();
   mask_t white_ppawn =
     effected_mask_for_attacked[WHITE].selectBit<PAWN>() &
-    new_state.promotedPieces().getMask<PAWN>();
+    new_state.promotedPieces().template getMask<PAWN>();
   effected_mask_for_attacked[BLACK].clearBit<PAWN>();
   effected_mask_for_attacked[WHITE].clearBit<PAWN>();
   effected_mask_for_attacked[BLACK].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);

@@ -1470,9 +1470,9 @@ NonPawnAttacked::evalWithUpdateBang(
     }};
 
   mask_t black_ppawn =
-    new_mask[0].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+    new_mask[0].selectBit<PAWN>() & state.promotedPieces().template getMask<PAWN>();
   mask_t white_ppawn =
-    new_mask[1].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+    new_mask[1].template selectBit<PAWN>() & state.promotedPieces().template getMask<PAWN>();
   new_mask[0].clearBit<PAWN>();
   new_mask[1].clearBit<PAWN>();
   new_mask[0].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);
@@ -1748,9 +1748,9 @@ NonPawnAttackedPtype::evalWithUpdateBang(
       state.effectedMask(WHITE)
     }};
   mask_t black_ppawn =
-    new_mask[0].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+    new_mask[0].selectBit<PAWN>() & state.promotedPieces().template getMask<PAWN>();
   mask_t white_ppawn =
-    new_mask[1].selectBit<PAWN>() & state.promotedPieces().getMask<PAWN>();
+    new_mask[1].selectBit<PAWN>() & state.promotedPieces().template getMask<PAWN>();
   new_mask[0].clearBit<PAWN>();
   new_mask[1].clearBit<PAWN>();
   new_mask[0].orMask(PtypeFuns<PAWN>::indexNum, black_ppawn);

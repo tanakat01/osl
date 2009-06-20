@@ -433,7 +433,7 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
     wait_for = search::TimeAssigned(MilliSeconds::Interval(0));
   }
   // const time_t standard_time = start_time + ceil(wait_for.standard.toSeconds());
-  const time_t stop_time = start_time + ceil(wait_for.max.toSeconds());
+  const time_t stop_time = start_time + static_cast<int>(ceil(wait_for.max.toSeconds()));
 
   if (searcher->isFinished())
   {

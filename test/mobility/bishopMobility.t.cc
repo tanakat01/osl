@@ -89,18 +89,18 @@ void BishopMobilityTest::testCountDir()
     {
       // 53 го
       Piece p=state.getPieceAt(Position(5,3));
-      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UL>(BLACK,state,p));
-      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<UR>(BLACK,state,p));
-      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<DL>(BLACK,state,p));
-      CPPUNIT_ASSERT_EQUAL(4, BishopMobility::countAllDir<DR>(BLACK,state,p));
+      CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<BLACK,UL>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<BLACK,UR>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<BLACK,DL>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(4, (BishopMobility::countAllDir<BLACK,DR>(state,p)));
     }
     {
       // 77 го
       Piece p=state.getPieceAt(Position(7,7));
-      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UL>(WHITE,state,p));
-      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<UR>(WHITE,state,p));
-      CPPUNIT_ASSERT_EQUAL(1, BishopMobility::countAllDir<DL>(WHITE,state,p));
-      CPPUNIT_ASSERT_EQUAL(2, BishopMobility::countAllDir<DR>(WHITE,state,p));
+      CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<WHITE,UL>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<WHITE,UR>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(1, (BishopMobility::countAllDir<WHITE,DL>(state,p)));
+      CPPUNIT_ASSERT_EQUAL(2, (BishopMobility::countAllDir<WHITE,DR>(state,p)));
     }
   }
 }
