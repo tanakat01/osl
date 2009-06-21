@@ -36,7 +36,6 @@ CXXFLAGS = -DOSL_HOME=\"$(shell dirname `pwd`)\" $(CXXOPTFLAGS) $(OTHERFLAGS) \
 all : update-headers 
 	$(MAKE) $(LIBOSL_BOARD)
 	$(MAKE) $(LIBOSL_SEARCH)
-	$(MAKE) $(LIBOSL_STD)
 
 OBJS = 	$(LIB_BOARD_OBJS) $(LIB_SEARCH_OBJS)
 LIB_BOARD_OBJS = \
@@ -55,31 +54,19 @@ LIB_SEARCH_OBJS = \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
 	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
 	c/facade.o
-LIB_STD_OBJS = \
-	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
-	$(patsubst %.o,move_classifier/%.o,$(STD_MOVE_CLASSIFIER_OBJS)) \
-	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
-	$(patsubst %.o,stat/%.o,$(STD_STAT_OBJS)) \
-	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
-	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS))  \
-	$(EXCEPTIONAL_SEARCH_OBJS) \
-	$(STD_BASIC_OBJS) \
-	$(patsubst %.o,rating/%.o,$(STD_RATING_OBJS)) \
-	$(patsubst %.o,search/%.o,$(STD_SEARCH_OBJS)) \
-	$(patsubst %.o,checkmate/%.o,$(STD_CHECKMATE_OBJS)) \
-	$(patsubst %.o,game_playing/%.o,$(STD_GAME_PLAYING_OBJS)) 
 
 ifdef USE_NTESUKI
  LIB_SEARCH_OBJS += $(patsubst %.o,ntesuki/%.o,$(NTESUKI_OBJS)) 
 endif
 
-STD_BASIC_OBJS = stl/pool_allocator.o \
+BASIC_OBJS = stl/pool_allocator.o \
 	hash/boardKey.o hash/hashKey.o hash/hashKeyStack.o \
 	hash/hashRandom.o \
 	effect/numBitmapEffect.o effect/boardBitMask.o \
 	effect/liberty8.o effect/liberty8Table.o effect/moveSignature.o \
 	effect/numSimpleEffect.o \
 	effect/effectedNumTable.o \
+	effect/signatureEffect.o \
 	mobility/allMobility.o mobility/mobilityTable.o \
 	container/bitXmask.o container/pieceMask.o container/moveStack.o \
 	container/moveVector.o container/moveLogProbVector.o \
@@ -112,11 +99,9 @@ STD_BASIC_OBJS = stl/pool_allocator.o \
 	misc/mask.o misc/trace.o misc/milliSeconds.o misc/random.o misc/perfmon.o \
 	misc/nonBlockDelete.o misc/align16New.o \
 	misc/ncores.o misc/base64.o misc/ctime.o misc/fastCopier.o\
-	enter_king/enterKing.o
-BASIC_OBJS = $(STD_BASIC_OBJS) \
-	effect/signatureEffect.o \
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
-	misc/sjis2euc.o 
+	misc/sjis2euc.o \
+	enter_king/enterKing.o
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの
 EXCEPTIONAL_SEARCH_OBJS = \
@@ -126,13 +111,12 @@ EXCEPTIONAL_SEARCH_OBJS = \
 MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
 	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
 	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o
-STD_MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
-	blockLongEffect.o trapRook.o
-MOVE_CLASSIFIER_OBJS = $(STD_MOVE_CLASSIFIER_OBJS) canAttackInNMoves.o 
+MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
+	blockLongEffect.o trapRook.o canAttackInNMoves.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o miniBoard.o kanjiPrint.o usi.o kanjiMove.o \
 	ki2.o checkDuplicate.o
-STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
+SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o sortCaptureMoves.o \
 	simpleHashTable.o quiescenceGenerator.o timeControl.o \
 	threatmateState.o dualThreatmateState.o \
@@ -142,11 +126,10 @@ STD_SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	alphaBeta2.o alphaBeta2Parallel.o moveGenerator.o \
 	alphaBeta3.o hashRejections.o moveWithComment.o \
 	moveStackRejections.o \
-	analyzer/recordSet_.o analyzer/categoryMoveVector.o
-SEARCH_OBJS = $(STD_SEARCH_OBJS) \
+	analyzer/recordSet_.o analyzer/categoryMoveVector.o \
 	quiescenceLog.o recordStack.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
-STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
+CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
 	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
 	fixedDepthSearcher2.o\
 	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
@@ -154,8 +137,7 @@ STD_CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o 
 	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
 	proofDisproof.o dominanceTable.o checkMoveList.o \
 	limitToCheckCount.o checkStack.o sameBoardList.o dfpn.o dualDfpn.o \
-	checkmateIfCapture.o immediateCheckmate.o checkMoveListProvider.o 
-CHECKMATE_OBJS = $(STD_CHECKMATE_OBJS) \
+	checkmateIfCapture.o immediateCheckmate.o checkMoveListProvider.o \
 	simpleCheckHashTable.o arrayCheckHashTable.o \
 	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
 	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
@@ -164,29 +146,26 @@ CHECKMATE_OBJS = $(STD_CHECKMATE_OBJS) \
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
 	ntesukiMoveGenerator.o
-STD_RATING_OBJS = feature.o group.o featureSet.o \
+RATING_OBJS = feature.o group.o featureSet.o \
 	ratedMove.o ratedMoveVector.o ratingEnv.o \
 	feature/pattern.o feature/capture.o feature/checkmate.o feature/position.o \
 	feature/countEffect2.o feature/bigramAttack.o feature/king8.o \
 	group/bigramGroup.o group/captureGroup.o group/positionGroup.o \
-	group/patternGroup.o group/escape.o group/king8Group.o
-RATING_OBJS = $(STD_RATING_OBJS) bradleyTerry.o 
-STD_STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o activityCount.o
-STAT_OBJS = $(STD_STAT_OBJS) \
+	group/patternGroup.o group/escape.o group/king8Group.o bradleyTerry.o 
+STAT_OBJS = twoDimensionalStatistics.o histogram.o ratio.o activityCount.o \
 	diagonalPreconditioner.o  iterativeLinearSolver.o \
 	preconditioner.o matrixMultiplier.o sparseRegressionMultiplier.o \
 	instanceMultiplier.o sparseInstance.o
 EFFECT_UTIL_OBJS = additionalEffect.o effectUtil.o shadowEffect.o \
 	neighboring8Direct.o neighboring25Direct.o sendOffPosition.o \
 	neighboring8Effect.o pin.o virtualPin.o
-STD_GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
+GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	gameManager.o gnuShogiClient.o csaClient.o cuiClient.o \
 	openingBookTracer.o winCountTracer.o recordTracer.o \
 	alphaBetaPlayer.o bookPlayer.o timeKeeper.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	speculativeSearchPlayer.o speculativeModel.o \
 	speculativeAllMoves.o 
-GAME_PLAYING_OBJS = $(STD_GAME_PLAYING_OBJS) 
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o
@@ -202,7 +181,6 @@ endif
 
 libosl_board.a : $(LIB_BOARD_OBJS)
 libosl_search.a : $(LIB_SEARCH_OBJS)
-libosl_std.a : $(LIB_STD_OBJS)
 libosl_%.a:
 	-mkdir .objs
 	(cd .objs; for o in $^; do \
