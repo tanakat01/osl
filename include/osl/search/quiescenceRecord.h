@@ -49,14 +49,46 @@ namespace osl
       }
     };    
 
+    struct BestMoves : public FixedCapacityVector<Move,4>
+    {
+      void add(Move m)
+      {
+	if (! m.isNormal())
+	  return;
+	iterator p = std::find(begin(), end(), m);
+	if (p != end()) {
+	  std::rotate(begin(), p, p+1);
+	  return;
+	}
+	if (size() == capacity())
+	  pop_back();
+	push_back(m);
+	std::rotate(begin(), begin()+(int)size()-1, begin()+(int)size());
+      }
+      void addSecondary(const MoveVector& v) 
+      {
+	FixedCapacityVector<Move,4> copy = *this;
+	clear();
+	if (! copy.empty())
+	  push_back(copy[0]);
+	for (size_t i=0; i<v.size() && size()<capacity(); ++i) {
+	  assert(v[i].isNormal());
+	  if (std::find(begin(), end(), v[i]) == end())
+	    push_back(v[i]);
+	}
+	for (size_t i=1; i<copy.size() && size()<capacity(); ++i)
+	  if (std::find(begin(), end(), copy[i]) == end())
+	    push_back(copy[i]);
+      }
+    };
+    
     /**
      * QuiescenceRecord のデータのうちlock, public なデータ以外
      */
     struct QuiescenceRecordBase
     {
       int upper_bound, lower_bound;
-      vector<Move> move_cache;
-      Move best_move;
+      BestMoves best_moves;
       int static_value;
       /** static_value への脅威 */
       QuiescenceThreat threat1, threat2;
@@ -76,7 +108,7 @@ namespace osl
       enum StaticValueType { UNKNOWN, UPPER_BOUND, EXACT };
     protected:
       QuiescenceRecordBase() 
-	: best_move(Move::INVALID()), checkmate_nodes(0), threatmate_nodes(0),
+	: checkmate_nodes(0), threatmate_nodes(0),
 	  upper_depth(InitialDepth), lower_depth(InitialDepth),
 	  static_value_depth(InitialDepth), 
 	  static_value_type(UNKNOWN), sendoffs_initialized(false)
@@ -192,7 +224,7 @@ namespace osl
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
-	move_cache.clear();
+	best_moves.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
       }
       void setStaticValue(StaticValueType type, int value, int depth,
@@ -211,6 +243,7 @@ namespace osl
 	static_value_type = type;
 	static_value_depth = depth;
       }
+    public:
       void setLowerBound(int depth, int bound, Move best_move)
       {
 #ifdef OSL_SMP
@@ -220,7 +253,7 @@ namespace osl
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
 	if (depth >= lower_depth)
 	{
-	  this->best_move = best_move;
+	  best_moves.add(best_move);
 	  lower_bound = bound;
 	  lower_depth = depth;
 	}
@@ -248,51 +281,16 @@ namespace osl
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
-	this->best_move = best_move;
+	best_moves.add(best_move);
 	setHistoryValue(value);
-      }
-    private:
-      void reserveMovesInLock(size_t new_size)
-      {
-	move_cache.reserve(move_cache.size()+new_size);
-      }
-    public:
-      void reserveMoves(size_t new_size)
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	reserveMovesInLock(new_size);
-      }
-    private:
-      void addMovesReservedInLock(const MoveVector& new_moves)
-      {
-	move_cache.insert(move_cache.end(), 
-			  new_moves.begin(), new_moves.end());
-      }
-      void addMovesReserved(const MoveVector& new_moves)
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	addMovesReservedInLock(new_moves);
-      }
-      void addMovesInLock(const MoveVector& new_moves)
-      {
-	reserveMovesInLock(new_moves.size());
-	addMovesReservedInLock(new_moves);
-      }
-      void addMoves(const MoveVector& new_moves)
-      {
-#ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
-#endif
-	addMovesInLock(new_moves);
       }
     public:
       void addKillerMoves(const MoveVector& new_moves)
       {
-	addMoves(new_moves);
+#ifdef OSL_SMP
+	Mutex::scoped_lock lk(mutex);
+#endif	
+	best_moves.addSecondary(new_moves);
       }
       StaticValueType staticValueType() const { 
 	return static_cast<StaticValueType>(static_value_type); 
@@ -304,16 +302,17 @@ namespace osl
       int lowerDepth() const { return lower_depth; }
       int upperBound() const { return upper_bound; }
       int lowerBound() const { return lower_bound; }
-      const Move bestMove() const { return best_move; }
+      const Move bestMove() const { return best_moves.empty() ? Move() : best_moves[0]; }
       int moves_size() const { 
-	return move_cache.size(); 
+	return std::max(0, (int)best_moves.size()-1); 
       }
       void loadMoves(MoveVector& dst) const{
 #ifdef OSL_SMP
 	Mutex::scoped_lock lk(mutex);
 #endif
 	dst.clear();
-	dst.push_back(move_cache.begin(),move_cache.end());
+	for (size_t i=1; i<best_moves.size(); ++i)
+	  dst.push_back(best_moves[i]);
       }
       void dump(std::ostream&) const;
     };

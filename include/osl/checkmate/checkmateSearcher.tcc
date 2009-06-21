@@ -46,6 +46,8 @@
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul*1024
 
+#define max_twin_simulation 16
+
 namespace osl
 {
   namespace checkmate
@@ -289,7 +291,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
     TwinAgeEntry& age = table.allocateTwin(path);
     check_assert(! age.hasTwinEntry());
     for (TwinList::const_iterator p=record->twins.begin(); 
-	 (p!=record->twins.end()) && ((size_t)age.age < record->twins.size()); 
+	 (p!=record->twins.end()) && ((size_t)age.age < std::min((unsigned int)max_twin_simulation, record->twins.size())); 
 	 ++p, ++age.age)
     {
 #    ifdef CHECKMATE_DEBUG
@@ -306,6 +308,7 @@ attack(unsigned int proof_limit, unsigned int disproof_limit,
 #    endif      
       if (disproved)
 	return;
+      node_count += disprover.nodeCount()/4;
     }
   }
 #  endif
@@ -621,7 +624,7 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
     TwinAgeEntry& age = table.allocateTwin(path);
     check_assert(! age.hasTwinEntry());
     for (TwinList::const_iterator p=record->twins.begin(); 
-	 (p!=record->twins.end()) && ((size_t)age.age < record->twins.size()); 
+	 (p!=record->twins.end()) && ((size_t)age.age < std::min((unsigned int)max_twin_simulation, record->twins.size()));
 	 ++p, ++age.age)
     {
       DisproofOracleDefense<P> oracle(record, p->path);
@@ -637,6 +640,7 @@ defense(unsigned int proof_limit, unsigned int disproof_limit,
 #    endif      
       if (disproved)
 	return;
+      node_count += prover.nodeCount()/4;
     }
   }
 #  endif

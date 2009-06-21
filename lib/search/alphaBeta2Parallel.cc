@@ -863,6 +863,7 @@ examineMovesOther(int tree_id)
 	cut = true;
 	break;
       }
+      testStop();
     }
     catch (BetaCut&) {
       assert(stop_tree);

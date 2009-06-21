@@ -1806,7 +1806,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     {
       Move checkmate_move;
 #ifdef CHECKMATE_COUNT
-      size_t count = checkmateSearcher().totalNodeCount();
+      size_t count = this->checkmateSearcher().totalNodeCount();
 #endif
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool win = this->template isWinningState<P>
@@ -1814,7 +1814,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->recorder.backFromCheckmateSearch();
       this->updateCheckmateCount();
 #ifdef CHECKMATE_COUNT
-      root_checkmate += checkmateSearcher().totalNodeCount() - count;
+      root_checkmate += this->checkmateSearcher().totalNodeCount() - count;
 #endif
       if (win)
       {
@@ -1834,14 +1834,14 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     {
       Move threatmate_move;
 #ifdef CHECKMATE_COUNT
-      size_t count = checkmateSearcher().totalNodeCount();
+      size_t count = this->checkmateSearcher().totalNodeCount();
 #endif
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool threatmate 
 	= this->template isThreatmateState<P>
 	(checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
 #ifdef CHECKMATE_COUNT
-      root_checkmate += checkmateSearcher().totalNodeCount() - count;
+      root_checkmate += this->checkmateSearcher().totalNodeCount() - count;
 #endif
       this->recorder.backFromCheckmateSearch();
       this->updateCheckmateCount();
@@ -1853,7 +1853,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
     }
-
+    this->testStop();
   }
 #endif
 

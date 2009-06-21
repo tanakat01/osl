@@ -23,7 +23,7 @@ QuiescenceRecord::dump(std::ostream& os) const
   os << "\n";
   os << "checkmate read " << checkmate_nodes << "\t"
      << "threatmate read " << threatmate_nodes << "\n";
-  os << "best move " <<  record::csa::show(best_move) << "\n";
+  os << "best move " <<  record::csa::show(bestMove()) << "\n";
   os << "threatmate " <<  threatmate << "\n";
   os << "oracle a " << attack_oracle.proof 
      << " t " << threatmate_oracle.proof << "\n";
