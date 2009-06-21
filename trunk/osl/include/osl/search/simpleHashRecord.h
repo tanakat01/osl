@@ -100,7 +100,7 @@ namespace osl
 	assert(! m.isInvalid());
 	// 普通の更新はsetLowerBoundで。
 	best_move = MoveLogProb(m, 100);
-	qrecord.best_move = m;
+	qrecord.best_moves.add(m);
       }
       void setAbsoluteValue(MoveLogProb best_move, int value, int limit)
       {
