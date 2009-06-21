@@ -17,6 +17,7 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/checkmate/immediateCheckmate.h"
 #include "osl/record/csa.h"
+#include "osl/record/ki2.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/move_classifier/moveAdaptor.h"
@@ -1235,6 +1236,23 @@ showPV(std::ostream& os, int result, Move m, bool stable) const
     os << record::csa::show(pv[0][i]);
   }
   os << std::endl;
+#ifndef MINIMAL
+#ifndef _WIN32
+  static const std::string lang = getenv("LANG");
+  static const bool euc_jp = ! lang.empty()
+    && (lang.find("jp") != lang.npos || lang.find("JP") != lang.npos)
+    && (lang.find("euc") != lang.npos || lang.find("EUC") != lang.npos);
+  if (euc_jp) {
+    NumEffectState state = this->state();
+    os << "        ";
+    for (size_t i=0; i<pv[0].size(); ++i) {
+      os << record::ki2::show(pv[0][i], state, i ? pv[0][i-1] : Move());
+      ApplyMoveOfTurn::doMove(state, pv[0][i]);
+    }
+    os << std::endl;
+  }
+#endif
+#endif
 
 #ifdef DEBUG_PV
   NumEffectState s = state();
