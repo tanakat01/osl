@@ -51,8 +51,22 @@ namespace osl
       private:
 	template <Player Defense>
 	static MultiInt evalOne(const NumEffectState &state);
+	template <Player Defense>
+	static bool pawnAttack(const NumEffectState &state, Piece piece)
+	{
+	  const Position up =
+	    piece.position() + DirectionPlayerTraits<U, Defense>::offset();
+	  return (up.isOnBoard() &&
+		  (state.hasEffectByPtypeStrict<PAWN>(
+		    PlayerTraits<Defense>::opponent,
+		    up) ||
+		   (!state.isPawnMaskSet(PlayerTraits<Defense>::opponent,
+					 piece.position().x()) &&
+		    state.getPieceAt(up).isEmpty())));
+	}
       protected:
 	static CArray<MultiInt, 80> table;
+	static CArray<MultiInt, 48> pawn_table;
 	static CArray<MultiInt, 560> distance_table;
       };
 
@@ -67,6 +81,13 @@ namespace osl
       {
       public:
 	enum { ONE_DIM = 560, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PinPtypePawnAttack : public PinPtypeAll
+      {
+      public:
+	enum { ONE_DIM = 48, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
     }
