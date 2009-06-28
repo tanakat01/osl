@@ -988,58 +988,10 @@ RookRook::setUp(const Weights &weights)
 		std::swap(y1p, y2p);
 		std::swap(promoted1p, promoted2p);
 	      }
-	      if (y1p == 0)
-	      {
-		if (y2p <= 5)
-		{
-		  table[index(same_player, promoted1, promoted2,
-			      y1, y2)] =
-		    orig_table[index(same_player, promoted1p, promoted2p,
-				     y1p, y2p)];
-		}
-		else
-		{
-		  table[index(same_player, promoted1, promoted2,
-			      y1, y2)] =
-		    orig_table[index(same_player, promoted1p,
-				     promoted2p,
-				     y1p, (10 - y2p) % 10)];
-		}
-	      }
-	      else if (y1p == y2p)
-	      {
-		if (y1p + y2p > 10)
-		{
-		  table[index(same_player, promoted1, promoted2,
-			      y1, y2)] =
-		    orig_table[index(same_player,
-				     promoted1p, promoted2p,
-				     (10 - y1p) % 10, (10 - y2p) % 10)];
-		}
-		else
-		{
-		  table[index(same_player, promoted1, promoted2,
-			      y1, y2)] =
-		    orig_table[index(same_player, promoted1p, promoted2p,
-				     y1p, y2p)];
-		}
-	      }
-	      else if (y1p + y2p > 10 || (y1p == 0 && y2p <= 5) ||
-		       (y1p + y2p == 10 && promoted1p))
-	      {
-		table[index(same_player, promoted1, promoted2,
-			    y1, y2)] =
-		  orig_table[index(same_player, promoted1p, promoted2p,
-				   y1p, y2p)];
-	      }
-	      else
-	      {
-		table[index(same_player, promoted1, promoted2,
-			    y1, y2)] =
-		  orig_table[index(same_player, promoted2p, promoted1p,
-				   (10 - y2p) % 10, (10 - y1p) % 10)];
-
-	      }
+	      table[index(same_player, promoted1, promoted2,
+			  y1, y2)] =
+		orig_table[index(same_player, promoted1p, promoted2p,
+				 y1p, y2p)];
 	    }
 	    else
 	    {
@@ -1075,11 +1027,11 @@ RookRook::eval(const NumEffectState &state)
   {
     if (rook1.owner() == BLACK)
     {
-      result += table[index<true>(rook1, rook2)];
+      result += table[index<true, BLACK>(rook1, rook2)];
     }
     else
     {
-      result -= table[index<true>(rook1, rook2)];
+      result -= table[index<true, WHITE>(rook1, rook2)];
     }
   }
   else
@@ -1088,7 +1040,7 @@ RookRook::eval(const NumEffectState &state)
     {
       std::swap(rook1, rook2);
     }
-    result += table[index<false>(rook1, rook2)];
+    result += table[index<false, BLACK>(rook1, rook2)];
   }
   return result;
 }

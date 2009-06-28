@@ -523,15 +523,45 @@ namespace osl
 	static void setUp(const Weights &weights);
 	static MultiInt eval(const NumEffectState &state);
       private:
-	template <bool SamePlayer>
+	template <bool SamePlayer, Player P>
 	static int index(Piece rook1, Piece rook2)
 	{
 	  const int y1 = (rook1.isOnBoard() ? rook1.position().y() : 0);
 	  const int y2 = (rook2.isOnBoard() ? rook2.position().y() : 0);
-	  return y1 + 10 *
-	    (y2 + 10 * ((rook1.isPromoted() ? 1 : 0) + 2 *
-			((rook2.isPromoted() ? 1 : 0) + 2 *
-			 (SamePlayer ? 1 : 0))));
+	  if (SamePlayer)
+	  {
+	    if (P == BLACK)
+	    {
+	      return y1 + 10 *
+		(y2 + 10 * ((rook1.isPromoted() ? 1 : 0) + 2 *
+			    ((rook2.isPromoted() ? 1 : 0) + 2 *
+			     (SamePlayer ? 1 : 0))));
+	    }
+	    else
+	    {
+	      if (y1 == 0 || y2 == 0 || y1 == y2)
+	      {
+		return (10 - y1) % 10 + 10 *
+		  ((10 - y2) % 10 + 10 * ((rook1.isPromoted() ? 1 : 0) + 2 *
+					  ((rook2.isPromoted() ? 1 : 0) + 2 *
+					   (SamePlayer ? 1 : 0))));
+	      }
+	      else
+	      {
+		return (10 - y2) % 10 + 10 *
+		  ((10 - y1) % 10 + 10 * ((rook2.isPromoted() ? 1 : 0) + 2 *
+					  ((rook1.isPromoted() ? 1 : 0) + 2 *
+					   (SamePlayer ? 1 : 0))));
+	      }
+	    }
+	  }
+	  else
+	  {
+	    return y1 + 10 *
+	      (y2 + 10 * ((rook1.isPromoted() ? 1 : 0) + 2 *
+			  ((rook2.isPromoted() ? 1 : 0) + 2 *
+			   (SamePlayer ? 1 : 0))));
+	  }
 	}
 	static int index(bool same_player, bool promoted1,
 			 bool promoted2, int y1, int y2)

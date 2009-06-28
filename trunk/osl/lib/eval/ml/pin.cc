@@ -76,6 +76,8 @@ Pin::eval(const NumEffectState &state,
 
 osl::misc::CArray<MultiInt, 80>
 osl::eval::ml::PinPtypeAll::table;
+osl::misc::CArray<MultiInt, 48>
+osl::eval::ml::PinPtypeAll::pawn_table;
 osl::misc::CArray<MultiInt, 560>
 osl::eval::ml::PinPtypeAll::distance_table;
 
@@ -99,6 +101,16 @@ PinPtypeDistance::setUp(const Weights &weights)
   }
 }
 
+void osl::eval::ml::
+PinPtypePawnAttack::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      pawn_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
 template <osl::Player Defense>
 osl::MultiInt osl::eval::ml::
 PinPtypeAll::evalOne(const NumEffectState &state)
@@ -117,6 +129,10 @@ PinPtypeAll::evalOne(const NumEffectState &state)
 	(distance_table[(piece.ptype() + PTYPE_SIZE * 1) * 7 +
 			std::abs(king.x() - piece.position().x()) - 1] +
 	 table[(piece.ptype() + PTYPE_SIZE * 1)]);
+      if (pawnAttack<Defense>(state, piece))
+      {
+	result += pawn_table[(piece.ptype() + PTYPE_SIZE * 0)];
+      }
     }
     else if (king.x() == piece.position().x())
     {
@@ -145,6 +161,10 @@ PinPtypeAll::evalOne(const NumEffectState &state)
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 2) * 7 +
 			  std::abs(king.x() - piece.position().x()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 2]);
+	if (pawnAttack<Defense>(state, piece))
+	{
+	  result += pawn_table[(piece.ptype() + PTYPE_SIZE * 1)];
+	}
       }
       else
       {
@@ -152,6 +172,10 @@ PinPtypeAll::evalOne(const NumEffectState &state)
 	  (distance_table[(piece.ptype() + PTYPE_SIZE * 3) * 7 +
 			  std::abs(king.x() - piece.position().x()) - 1] +
 	   table[piece.ptype() + PTYPE_SIZE * 3]);
+	if (pawnAttack<Defense>(state, piece))
+	{
+	  result += pawn_table[(piece.ptype() + PTYPE_SIZE * 2)];
+	}
       }
     }
   }

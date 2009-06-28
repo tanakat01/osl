@@ -304,6 +304,7 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25Effect3Y>(is);
   read_count += setUpOne<RookRook>(is);
   read_count += setUpOne<RookRookPiece>(is);
+  read_count += setUpOne<PinPtypePawnAttack>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
