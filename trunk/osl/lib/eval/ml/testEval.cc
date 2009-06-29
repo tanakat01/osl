@@ -305,6 +305,9 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<RookRook>(is);
   read_count += setUpOne<RookRookPiece>(is);
   read_count += setUpOne<PinPtypePawnAttack>(is);
+  read_count += setUpOne<King25Mobility>(is);
+  read_count += setUpOne<King25MobilityX>(is);
+  read_count += setUpOne<King25MobilityY>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -419,13 +422,15 @@ TestEval::TestEval(const NumEffectState &state)
 						    black_attack_effect, black_attack_piece,
 						    white_defense_effect, white_defense_piece,
 						    black_attack_supported_piece,
-    white_vertical);
+						    white_vertical,
+						    white_king_vertical);
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, effect25[BLACK],
 						    effect25_supported[BLACK],
 						    white_attack_effect, white_attack_piece,
 						    black_defense_effect, black_defense_piece,
 						    white_attack_supported_piece,
-						    black_vertical);
+						    black_vertical,
+						    black_king_vertical);
   recalculated_value +=
     King25EffectAttack::eval(state,
 			     black_attack_effect,
@@ -512,6 +517,9 @@ TestEval::TestEval(const NumEffectState &state)
   king25_both_side[BLACK]=King25BothSide::evalOne<BLACK>(state,black_vertical);
   king25_both_side[WHITE]=King25BothSide::evalOne<WHITE>(state,white_vertical);
   recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
+  recalculated_stage_value += King25Mobility::eval(state,
+						   black_king_vertical,
+						   white_king_vertical);
 
   king_table_value = KingPieceRelative::eval(state);
 
@@ -702,7 +710,9 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   }
   const Position kb = new_state.getKingPosition<BLACK>(), kw = new_state.getKingPosition<WHITE>();
   {
-    const BoardMask mask = new_state.changedEffects();
+    BoardMask mask = new_state.changedEffects();
+    mask.set(last_move.from());
+    mask.set(last_move.to());
     const bool update_black = mask.anyInRange(Board_Mask_Table5x5.mask(kw)); // black attack to white
     const bool update_white = mask.anyInRange(Board_Mask_Table5x5.mask(kb));
     if (update_black ||
@@ -714,7 +724,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 	new_state, effect25[WHITE], effect25_supported[WHITE],
 	black_attack_effect, black_attack_piece,
 	white_defense_effect, white_defense_piece,
-	black_attack_supported_piece, white_vertical);
+	black_attack_supported_piece, white_vertical, white_king_vertical);
       king25_both_side[WHITE]=King25BothSide::evalOne<WHITE>(new_state,white_vertical);
     }
     if (update_white ||
@@ -726,7 +736,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 	new_state, effect25[BLACK], effect25_supported[BLACK],
 	white_attack_effect, white_attack_piece,
 	black_defense_effect, black_defense_piece,
-	white_attack_supported_piece, black_vertical);
+	white_attack_supported_piece, black_vertical, black_king_vertical);
       king25_both_side[BLACK]=King25BothSide::evalOne<BLACK>(new_state,black_vertical);
     }
   }
@@ -868,6 +878,9 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
     recalculated_stage_value+=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
     recalculated_stage_value += KingXBlocked3::eval(new_state);
   recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
+    recalculated_stage_value += King25Mobility::eval(new_state,
+						     black_king_vertical,
+						     white_king_vertical);
   }
   {
     // optimization memo: 
@@ -981,19 +994,22 @@ osl::eval::ml::TestEval::debugInfo(const NumEffectState &state)
   debug_info.values[TestEvalDebugInfo::LANCE_MOBILITY] = 0; // XXX
   int black_attack_effect, black_attack_piece, black_defense_effect, black_defense_piece,
     white_attack_effect, white_attack_piece, white_defense_effect, white_defense_piece;
-  CArray<int, 5> black_vertical, white_vertical;
+  CArray<int, 5> black_vertical, white_vertical,
+    black_king_vertical, white_king_vertical;
   King25EffectBoth::countEffectAndPiecesBoth<BLACK>(state, effect25[WHITE],
 						    effect25_supported[WHITE],
 						    black_attack_effect, black_attack_piece,
 						    white_defense_effect, white_defense_piece,
 						    black_attack_supported_piece,
-						    white_vertical);
+						    white_vertical,
+						    white_king_vertical);
   King25EffectBoth::countEffectAndPiecesBoth<WHITE>(state, effect25[BLACK],
 						    effect25_supported[BLACK],
 						    white_attack_effect, white_attack_piece,
 						    black_defense_effect, black_defense_piece,
 						    white_attack_supported_piece,
-						    black_vertical);
+						    black_vertical,
+						    black_king_vertical);
   debug_info.values[TestEvalDebugInfo::KING25_EFFECT] =
     King25EffectBoth::eval(state,
 			   black_attack_effect,

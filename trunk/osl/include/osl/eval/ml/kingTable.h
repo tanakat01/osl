@@ -159,7 +159,8 @@ namespace osl
 	  int &defense_effect,
 	  int &defence_piece,
 	  int &attack_piece_supported,
-	  CArray<int, 5> &effect_vertical);
+	  CArray<int, 5> &effect_vertical,
+	  CArray<int, 5> &king_vertical);
 	enum { DIM = 17 * 128 * 2};
 	static CArray<int, DIM/2> attack_table;
 	static CArray<int, DIM/2> defense_table;
@@ -852,6 +853,64 @@ namespace osl
       {
       public:
 	enum { ONE_DIM = 73728, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class King25Mobility
+      {
+	friend class King25MobilityX;
+	friend class King25MobilityY;
+      public:
+	enum { ONE_DIM = 4096, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray<int, 5> &black,
+			     const CArray<int, 5> &white);
+      private:
+	static int index(int effect1, int effect2, int i)
+	{
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return effect1 + 32 * (effect2 + 32 * i);
+	}
+	template <Player Defense>
+	static int indexX(Position king, int effect1, int effect2, int i)
+	{
+	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
+	  if ((Defense == BLACK && king.x() > 5) ||
+	      (Defense == WHITE && king.x() < 5))
+	  {
+	    const int tmp = effect1;
+	    effect1 = effect2;
+	    effect2 = tmp;
+	    i = 3 - i;
+	  }
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return king_x - 1 + 5 * (effect1 + 32 * (effect2 + 32 * i));
+	}
+	template <Player Defense>
+	static int indexY(Position king, int effect1, int effect2, int i)
+	{
+	  const int king_y = (Defense == BLACK ? king.y() : 10 - king.y());
+	  assert(0 <= effect1 && effect1 < 32);
+	  assert(0 <= effect2 && effect2 < 32);
+	  return king_y - 1 + 9 * (effect1 + 32 * (effect2 + 32 * i));
+	}
+	static CArray<MultiInt, 4096> table;
+	static CArray<MultiInt, 20480> x_table;
+	static CArray<MultiInt, 36864> y_table;
+      };
+      class King25MobilityX
+      {
+      public:
+	enum { ONE_DIM = 20480, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class King25MobilityY
+      {
+      public:
+	enum { ONE_DIM = 36864, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
 
