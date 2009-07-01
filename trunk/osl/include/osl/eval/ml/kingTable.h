@@ -960,6 +960,20 @@ namespace osl
 	enum { ONE_DIM = 21600, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
+
+      class King25EffectCountCombination
+      {
+      public:
+	enum { ONE_DIM = 100, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+	static MultiInt eval(const NumEffectState &state,
+			     const CArray<PieceMask, 2> &king25);
+      private:
+	template <osl::Player Attack>
+	static MultiInt evalOne(const NumEffectState &state,
+				PieceMask king25);
+	static CArray<MultiInt, 100> table;
+      };
     }
   }
 }
