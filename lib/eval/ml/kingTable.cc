@@ -1832,6 +1832,65 @@ King25Mobility::eval(const NumEffectState &state,
 }
 
 
+osl::misc::CArray<MultiInt, 100>
+osl::eval::ml::King25EffectCountCombination::table;
+
+void osl::eval::ml::King25EffectCountCombination::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+template <osl::Player Attack>
+osl::MultiInt osl::eval::ml::
+King25EffectCountCombination::evalOne(const NumEffectState &state,
+				      PieceMask king25)
+{
+  const Player Defense = PlayerTraits<Attack>::opponent;
+  PieceMask attack = king25 & state.getOnBoardMask(Attack);
+  PieceMask defense =
+    king25 & state.getOnBoardMask(Defense);
+  const PieceMask attack_promoted_mask = (attack & state.promotedPieces());
+  const PieceMask defense_promoted_mask = (defense & state.promotedPieces());
+  attack.clearBit<KNIGHT>();
+  attack.clearBit<LANCE>();
+  attack.clearBit<PAWN>();
+  attack = attack | attack_promoted_mask;
+  defense.clearBit<KNIGHT>();
+  defense.clearBit<LANCE>();
+  defense.clearBit<PAWN>();
+  defense = defense | defense_promoted_mask;
+  const int attack_count = std::min(9,
+				    attack.countBit() +
+				    state.countPiecesOnStand<ROOK>(Attack) +
+				    state.countPiecesOnStand<BISHOP>(Attack) +
+				    state.countPiecesOnStand<GOLD>(Attack) +
+				    state.countPiecesOnStand<SILVER>(Attack));
+  const int defense_count = std::min(9,
+				    defense.countBit() +
+				    state.countPiecesOnStand<ROOK>(Defense) +
+				    state.countPiecesOnStand<BISHOP>(Defense) +
+				    state.countPiecesOnStand<GOLD>(Defense) +
+				    state.countPiecesOnStand<SILVER>(Defense));
+  MultiInt result = table[attack_count + 10 * defense_count];
+  if (Attack == BLACK)
+    return result;
+  else
+    return -result;
+}
+
+osl::MultiInt osl::eval::ml::
+King25EffectCountCombination::eval(const NumEffectState &state,
+				   const CArray<PieceMask, 2> &king25_mask)
+{
+  return evalOne<BLACK>(state, king25_mask[WHITE]) +
+    evalOne<WHITE>(state, king25_mask[BLACK]);
+}
+
+
 namespace osl
 {
   namespace eval

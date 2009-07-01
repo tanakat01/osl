@@ -308,6 +308,7 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25Mobility>(is);
   read_count += setUpOne<King25MobilityX>(is);
   read_count += setUpOne<King25MobilityY>(is);
+  read_count += setUpOne<King25EffectCountCombination>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -578,6 +579,7 @@ TestEval::TestEval(const NumEffectState &state)
   recalculated_stage_value += BishopBishopPiece::eval(state);
   recalculated_stage_value += RookRook::eval(state);
   recalculated_stage_value += RookRookPiece::eval(state);
+  recalculated_stage_value += King25EffectCountCombination::eval(state, effect25);
   invalidateCache();
 }
 
@@ -975,6 +977,7 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
   recalculated_stage_value += BishopBishopPiece::eval(new_state);
   recalculated_stage_value += RookRook::eval(new_state);
   recalculated_stage_value += RookRookPiece::eval(new_state);
+  recalculated_stage_value += King25EffectCountCombination::eval(new_state, effect25);
   invalidateCache();
 }
 
