@@ -372,9 +372,36 @@ namespace osl
 	{
 	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y()));
 	}
+	static int indexSideX(Position pos)
+	{
+	  return (pos.x() > 5 ? 9 - pos.x() : pos.x() - 1);
+	}
+	template <Player P>
+	static int indexSideY(Position pos)
+	{
+	  return (P == BLACK ? (pos.y() - 1) : (9 - pos.y())) + 5;
+	}
 	template<Player P>
 	static bool canRetreat(const NumEffectState &state,
-			       const Piece silver);
+			       const Piece gold);
+	template<Player P>
+	static bool canMoveToSide(const NumEffectState &state,
+				  const Piece gold)
+	{
+	  Position r = gold.position() + DirectionPlayerTraits<R, P>::offset();
+	  Position l = gold.position() + DirectionPlayerTraits<L, P>::offset();
+	  // check effect is from lesser pieces?
+	  if ((!r.isOnBoard() ||
+	       state.getPieceAt(r).isOnBoardByOwner(gold.owner()) ||
+	       state.hasEffectBy(alt(gold.owner()), r)) &&
+	      (!l.isOnBoard() ||
+	       state.getPieceAt(l).isOnBoardByOwner(gold.owner()) ||
+	       state.hasEffectBy(alt(gold.owner()), l)))
+	  {
+	    return false;
+	  }
+	  return true;
+	}
 	template <Player P>
 	static MultiInt evalOne(const NumEffectState &state,
 				const Piece gold,
@@ -384,6 +411,11 @@ namespace osl
 	  if (!canRetreat<P>(state, gold))
 	  {
 	    result += retreat_table[indexRetreat<P>(gold.position())];
+	  }
+	  if (!canMoveToSide<P>(state, gold))
+	  {
+	    result += side_table[indexSideX(gold.position())] +
+	      side_table[indexSideY<P>(gold.position())];
 	  }
 	  const Position uur =
 	    Board_Table.nextPosition(gold.owner(), gold.position(), UUR);
@@ -405,6 +437,7 @@ namespace osl
 	}
 	static CArray<MultiInt, 153> knight_table;
 	static CArray<MultiInt, 9> retreat_table;
+	static CArray<MultiInt, 14> side_table;
       };
 
       class GoldKnightKingRelative : public GoldFeatures
@@ -419,6 +452,13 @@ namespace osl
       public:
 	enum { DIM = 9 };
 	static void setUp(const Weights &weights,int stage);
+      };
+
+      class GoldSideMove : public GoldFeatures
+      {
+      public:
+	enum { ONE_DIM = 14, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
 
       class KnightAdvance

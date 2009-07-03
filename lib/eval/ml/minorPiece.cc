@@ -304,6 +304,8 @@ osl::misc::CArray<osl::MultiInt, 153>
 osl::eval::ml::GoldFeatures::knight_table;
 osl::misc::CArray<osl::MultiInt, 9>
 osl::eval::ml::GoldFeatures::retreat_table;
+osl::misc::CArray<osl::MultiInt, 14>
+osl::eval::ml::GoldFeatures::side_table;
 
 void osl::eval::ml::
 GoldKnightKingRelative::setUp(const Weights &weights)
@@ -312,6 +314,16 @@ GoldKnightKingRelative::setUp(const Weights &weights)
   {
     for (int s=0; s<NStages; ++s)
       knight_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::ml::
+GoldSideMove::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      side_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 

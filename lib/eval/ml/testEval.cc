@@ -309,6 +309,7 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   read_count += setUpOne<King25MobilityX>(is);
   read_count += setUpOne<King25MobilityY>(is);
   read_count += setUpOne<King25EffectCountCombination>(is);
+  read_count += setUpOne<GoldSideMove>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
