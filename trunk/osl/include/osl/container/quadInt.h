@@ -24,18 +24,14 @@
 #endif
 #endif
 
-#if (__GNUC__ >= 4 && __GNUC_MINOR__ >=4)
-#  pragma GCC diagnostic warning "-Wuninitialized"
-#endif
-
 namespace osl
 {
   namespace container
   {
 #ifdef OSL_USE_SSE
 #  ifdef __INTEL_COMPILER
-    typedef __m128i v4si;
-    typedef __m128d v2di;
+    typedef __v4si v4si;
+    typedef __v2di v2di;
 #  else
     typedef int v4si __attribute__ ((vector_size (16)));
     typedef long long v2di __attribute__ ((vector_size (16)));
@@ -76,7 +72,11 @@ namespace osl
       }
       void clear()
       {
+#if OSL_USE_SSE
+	v.v4=(v4si){ 0, 0, 0, 0 };
+#else
 	v.llv[0] = v.llv[1] = 0;
+#endif
       }
       int& operator[](int i) { 
 	return v.iv[i]; 
