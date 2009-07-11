@@ -110,6 +110,20 @@ namespace osl
 			      target.y() - king.y()) + 2; // [-2, 2] + 2
 	  return king_y - 1 + 9 * (x_diff * 5 + y_diff + std::min(8, count) * 25);
 	}
+	template <Player P>
+	static int indexPerEffectX(Position king, Position target,
+				   int count)
+	{
+	  const int king_x = (king.x() > 5 ? 10 - king.x() : king.x());
+	  int x_diff = king.x() - target.x(); // [-4, 4]
+	  if ((P == BLACK && (king.x() > 5)) ||
+	      (P == WHITE && (king.x() >= 5)))
+	    x_diff = -x_diff;
+	  const int y_diff = (P == BLACK ? king.y() - target.y() :
+			      target.y() - king.y()) + 2; // [-2, 2] + 2
+	  return king_x - 1 + 5 * (x_diff + 4 +
+				   9 * (y_diff + 5 *  std::min(8, count)));
+	}
       public:
 	TestProgress(const NumEffectState &state);
 	int progress() const
