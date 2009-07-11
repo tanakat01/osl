@@ -1925,7 +1925,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	std::cerr << "! use better move than the last best move\n";
 	if (best_value != ValueNone) {
 	  assert(! this->shared_root->last_pv.empty() &&
-		 this->shared_root->last_pv.back().empty());
+		 ! this->shared_root->last_pv.back().empty());
 	  assert(best_move.getMove() == this->shared_root->last_pv.back()[0]);
 	}
       }
