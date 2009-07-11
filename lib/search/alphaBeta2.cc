@@ -1198,7 +1198,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
       new_stable = false;
   }
-  this->shared_root->last_pv = pv[0];
+  this->shared_root->last_pv.push_back(pv[0]);
   this->setStable(new_stable);
 #ifndef MINIMAL
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
@@ -1658,8 +1658,10 @@ finish:
     additional_info->moves.clear();
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
     additional_info->value = static_cast<int>(this->shared_root->last_root_value_update * scale);
-    for (size_t i=1; i<this->shared_root->last_pv.size(); ++i) {
-      additional_info->moves.push_back(this->shared_root->last_pv[i]);
+    if (!this->shared_root->last_pv.empty()) {
+      for (size_t i=1; i<this->shared_root->last_pv.back().size(); ++i) {
+	additional_info->moves.push_back(this->shared_root->last_pv.back()[i]);
+      }
     }
   }
   return last_best_move;
@@ -1910,7 +1912,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (best_move.getMove().isNormal()) {
       if (best_value != ValueNone) {
 	assert(! this->shared_root->last_pv.empty());
-	assert(best_move.getMove() == this->shared_root->last_pv[0]);
+	assert(best_move.getMove() == this->shared_root->last_pv.back()[0]);
       }
     }
   } catch (std::runtime_error&) {
@@ -1922,8 +1924,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       if (this->table->verboseLevel() > 1) {
 	std::cerr << "! use better move than the last best move\n";
 	if (best_value != ValueNone) {
-	  assert(! this->shared_root->last_pv.empty());
-	  assert(best_move.getMove() == this->shared_root->last_pv[0]);
+	  assert(! this->shared_root->last_pv.empty() &&
+		 this->shared_root->last_pv.back().empty());
+	  assert(best_move.getMove() == this->shared_root->last_pv.back()[0]);
 	}
       }
     }

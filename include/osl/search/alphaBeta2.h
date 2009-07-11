@@ -89,7 +89,7 @@ namespace osl
       vector<int> last_root_value;
       Move last_root_move;
       int last_root_value_update;
-      SearchState2::PVVector last_pv;
+      vector<SearchState2::PVVector> last_pv;
       AlphaBeta2SharedRoot() : last_root_value_update(0)
       {
       }
