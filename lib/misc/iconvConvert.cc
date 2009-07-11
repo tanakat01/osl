@@ -44,11 +44,15 @@ IconvConvert::langToIconvCode(const std::string& lang)
 std::string osl::misc::
 IconvConvert::eucToLang(const std::string& src)
 {
-  static const std::string lang = getenv("LANG");
+  static const char *lang = getenv("LANG");
+  if (! lang)
+    return "";
   static const std::string tocode = langToIconvCode(lang);
-  static IconvCD cd("EUC-JP", tocode);
+  if (tocode.empty())
+    return "";
   if ("EUC-JP" == tocode)
     return src;
+  static IconvCD cd("EUC-JP", tocode);
   return convert(cd, src);
 }
 
