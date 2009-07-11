@@ -180,6 +180,10 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
 					 Move prev)
 {
   std::string ret = (m.player() == BLACK) ? K_BLACK_SIGN : K_WHITE_SIGN;
+  if (m.isPass()) {
+    ret += K_PASS;
+    return ret;
+  }
   const Position from = m.from(), to = m.to();
   const Ptype ptype = m.ptype();
   const Player player = m.player();
