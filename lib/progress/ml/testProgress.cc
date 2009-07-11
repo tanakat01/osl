@@ -33,7 +33,7 @@ bool osl::progress::ml::TestProgress::setUp(const char *filename)
   static CArray<int, 25> effect_defense_weight;
   static CArray<int, 225> effect_per_effect;
   static CArray<int, 225> effect_per_effect_defense;
-  static CArray<int, 2025> effect_per_effect_y;
+  static CArray<int, 2025> effect_per_effect_y, effect_per_effect_x;
   std::ifstream is(filename);
   int read_count = 0;
 
@@ -90,6 +90,14 @@ bool osl::progress::ml::TestProgress::setUp(const char *filename)
     int val;
     is >> val;
     effect_per_effect_y[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(2025);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    effect_per_effect_x[i] = val;
     ++read_count;
   }
   weights.resetDimension(Piece::SIZE);
@@ -167,7 +175,8 @@ bool osl::progress::ml::TestProgress::setUp(const char *filename)
 	  for(int count=0;count<=8;count++){
 	    attack_relative[index_a+count+1]=
 	      effect_per_effect[indexPerEffect<BLACK>(king, target, count)] +
-	      effect_per_effect_y[indexPerEffectY<BLACK>(king, target, count)];
+	      effect_per_effect_y[indexPerEffectY<BLACK>(king, target, count)] +
+	      effect_per_effect_x[indexPerEffectX<BLACK>(king, target, count)];
 	    defense_relative[index_d+count+1]=
 	      effect_per_effect_defense[indexPerEffect<BLACK>(king, target, count)];
 	  }
@@ -284,7 +293,8 @@ void osl::progress::ml::TestProgress::updateAttack5x5Pieces(
   rook[attack] = mask.selectBit<ROOK>().countBit();
   bishop[attack] = mask.selectBit<BISHOP>().countBit();
   gold[attack] = mask.selectBit<GOLD>().countBit();
-  silver[attack] = mask.selectBit<SILVER>().countBit();
+  silver[attack] =
+    (mask & ~state.promotedPieces()).selectBit<SILVER>().countBit();
   PieceMask promoted_pieces = mask & state.promotedPieces();
   promoted_pieces.clearBit<ROOK>();
   promoted_pieces.clearBit<BISHOP>();
