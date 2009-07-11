@@ -52,7 +52,7 @@ IconvConvert::eucToLang(const std::string& src)
     return "";
   if ("EUC-JP" == tocode)
     return src;
-  static IconvCD cd("EUC-JP", tocode);
+  IconvCD cd("EUC-JP", tocode);
   return convert(cd, src);
 }
 
