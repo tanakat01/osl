@@ -76,4 +76,4 @@ CPUOPTION = -march=native -fno-strict-aliasing
 LDFLAGS += -L/usr/local/lib -pthread
 INCLUDES += -I/usr/local/include -I/usr/X11R6/include
 QMAKEENV = QMAKESPEC=freebsd-g++ QTDIR=/usr/X11R6
-LOADLIBES += -lkvm
+LOADLIBES += -lkvm -liconv

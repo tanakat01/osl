@@ -13,6 +13,7 @@
 #include "osl/search/realizationProbability.h"
 #include "osl/search/usiReporter.h"
 #include "osl/search/moveWithComment.h"
+#include "osl/search/moveStackRejections.h"
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/checkmate/immediateCheckmate.h"
@@ -25,9 +26,9 @@
 #include "osl/effect_util/additionalEffect.h"
 #include "osl/misc/nonBlockDelete.h"
 #include "osl/misc/ctime.h"
+#include "osl/misc/iconvConvert.h"
 #include "osl/stat/ratio.h"
 #include "osl/enter_king/enterKing.h"
-#include "osl/search/moveStackRejections.h"
 #include <stdexcept>
 #include <iostream>
 #include <iomanip>
@@ -1238,18 +1239,16 @@ showPV(std::ostream& os, int result, Move m, bool stable) const
   os << std::endl;
 #ifndef MINIMAL
 #ifndef _WIN32
-  static const std::string lang = getenv("LANG");
-  static const bool euc_jp = ! lang.empty()
-    && (lang.find("jp") != lang.npos || lang.find("JP") != lang.npos)
-    && (lang.find("euc") != lang.npos || lang.find("EUC") != lang.npos);
-  if (euc_jp) {
+  {
     NumEffectState state = this->state();
-    os << "        ";
+    std::string str; str.reserve(200); str = "        ";
     for (size_t i=0; i<pv[0].size(); ++i) {
-      os << record::ki2::show(pv[0][i], state, i ? pv[0][i-1] : Move());
+      str += record::ki2::show(pv[0][i], state, i ? pv[0][i-1] : Move());
       ApplyMoveOfTurn::doMove(state, pv[0][i]);
     }
-    os << std::endl;
+    std::string converted = IconvConvert::eucToLang(str);
+    if (! converted.empty())
+      os << converted << std::endl;
   }
 #endif
 #endif
