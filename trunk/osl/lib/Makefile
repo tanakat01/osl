@@ -100,7 +100,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	misc/nonBlockDelete.o misc/align16New.o \
 	misc/ncores.o misc/base64.o misc/ctime.o misc/fastCopier.o\
 	misc/log/htmlPerformanceLog.o misc/log/textPerformanceLog.o \
-	misc/sjis2euc.o \
+	misc/sjis2euc.o misc/iconvConvert.o \
 	enter_king/enterKing.o
 # LIB_SEARCH_OBJS の方が相応しいがtables.ccの関係で LIB_BOARD_OBJS に
 # 入れる必要があるもの
