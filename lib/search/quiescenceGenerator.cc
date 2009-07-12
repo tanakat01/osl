@@ -50,8 +50,8 @@ namespace osl
     template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
     template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::ProgressEval>(const NumEffectState&, Move, MoveVector&);
 #endif
-    template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::ml::TestEval>(const NumEffectState&, Move, MoveVector&);
-    template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::ml::TestEval>(const NumEffectState&, Move, MoveVector&);
+    template void QuiescenceGenerator<BLACK>::escapeFromLastMove<eval::ml::OpenMidEndingEval>(const NumEffectState&, Move, MoveVector&);
+    template void QuiescenceGenerator<WHITE>::escapeFromLastMove<eval::ml::OpenMidEndingEval>(const NumEffectState&, Move, MoveVector&);
   }
 }
 

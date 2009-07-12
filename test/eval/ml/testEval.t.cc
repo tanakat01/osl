@@ -11,9 +11,9 @@
 #include <iostream>
 #include <fstream>
 
-class TestEvalTest : public CppUnit::TestFixture 
+class OpenMidEndingEvalTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(TestEvalTest);
+  CPPUNIT_TEST_SUITE(OpenMidEndingEvalTest);
   CPPUNIT_TEST(testInit);
   CPPUNIT_TEST(testBasic);
   CPPUNIT_TEST(testConsistentUpdate);
@@ -30,30 +30,30 @@ public:
   void testKing25EmptyPositionNoEffect();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(TestEvalTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(OpenMidEndingEvalTest);
 
 using namespace osl;
 using namespace osl::eval;
 using namespace osl::eval::ml;
 extern bool isShortTest;
 
-void TestEvalTest::testInit()
+void OpenMidEndingEvalTest::testInit()
 {
-  CPPUNIT_ASSERT(TestEval::setUp());
+  CPPUNIT_ASSERT(OpenMidEndingEval::setUp());
   CPPUNIT_ASSERT(osl::progress::ml::TestProgress::setUp());
-  CPPUNIT_ASSERT(TestEval::infty() < EvalTraits<BLACK>::MAX_VALUE - 10); 
+  CPPUNIT_ASSERT(OpenMidEndingEval::infty() < EvalTraits<BLACK>::MAX_VALUE - 10); 
 }
 
-void TestEvalTest::testConsistentUpdate()
+void OpenMidEndingEvalTest::testConsistentUpdate()
 {
-  TestEval::setRandom();
-  consistencyTestUpdate<TestEval>();
+  OpenMidEndingEval::setRandom();
+  consistencyTestUpdate<OpenMidEndingEval>();
 }
 
-void TestEvalTest::testSymmetry()
+void OpenMidEndingEvalTest::testSymmetry()
 {
   using namespace osl;
-  TestEval::setRandom();
+  OpenMidEndingEval::setRandom();
 
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);
@@ -68,17 +68,17 @@ void TestEvalTest::testSymmetry()
     const vector<osl::Move> moves=rec.getMoves();
 
     NumEffectState state(rec.getInitialState());
-    TestEval eval(state);
+    OpenMidEndingEval eval(state);
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
       eval.update(state, m);
 
       NumEffectState state_r(state.rotate180());
-      TestEval eval_r(state_r);
+      OpenMidEndingEval eval_r(state_r);
       if (abs(eval.value() - -eval_r.value()) > 2)
       {
-	TestEval eval_l(state);
+	OpenMidEndingEval eval_l(state);
 	std::cerr << state << state_r
 		  << m << std::endl
 		  << eval.value() << " " << eval_r.value() << " " << eval_l.value() <<std::endl;
@@ -87,7 +87,7 @@ void TestEvalTest::testSymmetry()
 #if 0
       // King8 is not horizontally symmetrical.
       NumEffectState state_h(state.flipHorizontal());
-      TestEval eval_h(state_h);
+      OpenMidEndingEval eval_h(state_h);
       if (eval.value() != eval_h.value())
       {
 	std::cerr << state << state_h << "\n";
@@ -98,9 +98,9 @@ void TestEvalTest::testSymmetry()
   }
 }
 
-void TestEvalTest::testIcc()
+void OpenMidEndingEvalTest::testIcc()
 {
-  TestEval::setRandom();
+  OpenMidEndingEval::setRandom();
   const NumEffectState state(CsaString(
 			       "P1-KY-KE * -KI *  * -GI+RY-KY\n"
 			       "P2 *  *  * -OU *  * +NK *  * \n"
@@ -127,11 +127,11 @@ void TestEvalTest::testIcc()
 				 "P+00HI00GI00FU00FU\n"
 				 "P-00KA00KI00FU00FU\n"
 				 "-\n").getInitialState());
-  TestEval eval(state), eval_r(state_r);
+  OpenMidEndingEval eval(state), eval_r(state_r);
   CPPUNIT_ASSERT_EQUAL(eval.value(), -eval_r.value());
 }
 
-void TestEvalTest::testBasic()
+void OpenMidEndingEvalTest::testBasic()
 {
   {
     const NumEffectState state(CsaString(
@@ -146,7 +146,7 @@ void TestEvalTest::testBasic()
 				 "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
 				 "P+00HI\n"
 				 "+\n").getInitialState());
-    TestEval eval(state);
+    OpenMidEndingEval eval(state);
     CPPUNIT_ASSERT(eval.value() > 0);
   }
   {
@@ -162,14 +162,14 @@ void TestEvalTest::testBasic()
 				 "P9+KY+KI+KE *  *  * +KE+GI+KY\n"
 				 "P+00HI00FU00FU\n"
 				 "+\n").getInitialState());
-    TestEval eval(state);
+    OpenMidEndingEval eval(state);
     CPPUNIT_ASSERT(eval.value() > 0);
   }
 }
 
-void TestEvalTest::testKing25EmptyPositionNoEffect()
+void OpenMidEndingEvalTest::testKing25EmptyPositionNoEffect()
 {
-  TestEval::setUp();
+  OpenMidEndingEval::setUp();
   
   std::ifstream ifs(OslConfig::testCsaFile("FILES"));
   CPPUNIT_ASSERT(ifs);

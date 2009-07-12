@@ -21,22 +21,22 @@ namespace osl
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
-    class AlphaBeta2TestEvalPlayer : public SearchPlayer
+    class AlphaBeta2OpenMidEndingEvalPlayer : public SearchPlayer
     {
     public:
-      AlphaBeta2TestEvalPlayer();
-      ~AlphaBeta2TestEvalPlayer();
+      AlphaBeta2OpenMidEndingEvalPlayer();
+      ~AlphaBeta2OpenMidEndingEvalPlayer();
       ComputerPlayer* clone() const;
 
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
     };
 
-    class AlphaBeta3TestEvalPlayer : public SearchPlayer
+    class AlphaBeta3OpenMidEndingEvalPlayer : public SearchPlayer
     {
     public:
-      AlphaBeta3TestEvalPlayer();
-      ~AlphaBeta3TestEvalPlayer();
+      AlphaBeta3OpenMidEndingEvalPlayer();
+      ~AlphaBeta3OpenMidEndingEvalPlayer();
       ComputerPlayer* clone() const;
 
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);

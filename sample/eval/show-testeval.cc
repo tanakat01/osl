@@ -55,7 +55,7 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  eval::ml::TestEval::setUp();
+  eval::ml::OpenMidEndingEval::setUp();
   progress::ml::TestProgress::setUp();
   
   for (int i=0; i<argc; ++i)
@@ -64,19 +64,19 @@ int main(int argc, char **argv)
   }
 }
 
-void make1(const NumEffectState& state, const eval::ml::TestEval& eval, PieceValues& values)
+void make1(const NumEffectState& state, const eval::ml::OpenMidEndingEval& eval, PieceValues& values)
 {
   for (int i=0; i<Piece::SIZE; ++i) {
     const Piece piece = state.getPieceOf(i);
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
-    const eval::ml::TestEval eval_removed(removed);
+    const eval::ml::OpenMidEndingEval eval_removed(removed);
     values[piece.number()] = eval.value() - eval_removed.value();
   }
 }
 
-void make2(const NumEffectState& state, const eval::ml::TestEval& eval, PieceValues& values)
+void make2(const NumEffectState& state, const eval::ml::OpenMidEndingEval& eval, PieceValues& values)
 {
   CArray<int,40> count = {{ 0 }};
   for (int i=0; i<Piece::SIZE; ++i) {
@@ -85,13 +85,13 @@ void make2(const NumEffectState& state, const eval::ml::TestEval& eval, PieceVal
     if (! piece.isOnBoard() || unpromote(piece.ptype()) == KING)
       continue;
     const NumEffectState removed(state.emulateCapture(piece, piece.owner()));
-    const eval::ml::TestEval eval_removed(removed);
+    const eval::ml::OpenMidEndingEval eval_removed(removed);
     for (int j=0; j<Piece::SIZE; ++j) {
       const Piece piece2 = state.getPieceOf(j);
       if (! piece2.isOnBoard() || unpromote(piece2.ptype()) == KING || i == j)
 	continue;
       const NumEffectState removed2(removed.emulateCapture(piece2, piece2.owner()));
-      const eval::ml::TestEval eval_removed2(removed2);
+      const eval::ml::OpenMidEndingEval eval_removed2(removed2);
       values[j] += eval_removed.value() - eval_removed2.value();
       count[j]++;
     }
@@ -106,8 +106,8 @@ void show(const NumEffectState& state)
   static const boost::shared_ptr<osl::record::KIFCharacters> characters(new osl::record::KIFCharacters());
   static osl::record::KanjiPrint printer(std::cout, characters);
   static const double scale = 200.0 
-    / eval::ml::TestEval::captureValue(newPtypeO(WHITE,PAWN));
-  const eval::ml::TestEval eval(state);
+    / eval::ml::OpenMidEndingEval::captureValue(newPtypeO(WHITE,PAWN));
+  const eval::ml::OpenMidEndingEval eval(state);
   PieceValues values;
   if (piece_estimate_level == 1)
     make1(state, eval, values);

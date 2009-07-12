@@ -2033,12 +2033,12 @@ namespace osl
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
 #endif
-    template class AlphaBeta2<eval::ml::TestEval>;
-    template class AlphaBeta2Tree<eval::ml::TestEval>;
+    template class AlphaBeta2<eval::ml::OpenMidEndingEval>;
+    template class AlphaBeta2Tree<eval::ml::OpenMidEndingEval>;
     template
-    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesRoot<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
-    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesRoot<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 

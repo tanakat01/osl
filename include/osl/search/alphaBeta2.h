@@ -301,7 +301,7 @@ namespace osl
 
   } // namespace search
   typedef search::AlphaBeta2<eval::ProgressEval> AlphaBeta2ProgressEval;
-  typedef search::AlphaBeta2<eval::ml::TestEval> AlphaBeta2TestEval;
+  typedef search::AlphaBeta2<eval::ml::OpenMidEndingEval> AlphaBeta2OpenMidEndingEval;
 } // namespace osl
 
 #endif /* _ALPHA_BETA2_H */

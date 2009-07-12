@@ -924,17 +924,17 @@ namespace osl
     template
     void AlphaBeta2Tree<eval::ProgressEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
 #endif
-    template class AlphaBeta2Parallel<eval::ml::TestEval>;
+    template class AlphaBeta2Parallel<eval::ml::OpenMidEndingEval>;
 
     template 
-    bool AlphaBeta2Tree<eval::ml::TestEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
+    bool AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesOther<BLACK>(Window&, MoveLogProb&, int&, int&, int&, int&);
     template 
-    bool AlphaBeta2Tree<eval::ml::TestEval>::examineMovesOther<WHITE>(Window&, MoveLogProb&, int&, int&, int&, int&);
+    bool AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesOther<WHITE>(Window&, MoveLogProb&, int&, int&, int&, int&);
 
     template
-    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRootPar<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesRootPar<BLACK>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
     template
-    void AlphaBeta2Tree<eval::ml::TestEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
+    void AlphaBeta2Tree<eval::ml::OpenMidEndingEval>::examineMovesRootPar<WHITE>(const MoveLogProbVector&, size_t, Window, MoveLogProb&, int&);
   }
 }
 
