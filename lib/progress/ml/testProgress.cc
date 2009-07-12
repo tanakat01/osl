@@ -7,23 +7,23 @@
 #include <fstream>
 
 osl::misc::CArray<int, 81*15*10>
-osl::progress::ml::TestProgress::attack_relative;
+osl::progress::ml::NewProgress::attack_relative;
 osl::misc::CArray<int, 81*15*10>
-osl::progress::ml::TestProgress::defense_relative;
+osl::progress::ml::NewProgress::defense_relative;
 osl::misc::CArray<int, osl::Piece::SIZE>
-osl::progress::ml::TestProgress::stand_weight;
+osl::progress::ml::NewProgress::stand_weight;
 osl::misc::CArray<int, 1125>
-osl::progress::ml::TestProgress::attack5x5_weight;
+osl::progress::ml::NewProgress::attack5x5_weight;
 osl::misc::CArray<int, 5625>
-osl::progress::ml::TestProgress::attack5x5_x_weight;
+osl::progress::ml::NewProgress::attack5x5_x_weight;
 osl::misc::CArray<int, 10125>
-osl::progress::ml::TestProgress::attack5x5_y_weight;
+osl::progress::ml::NewProgress::attack5x5_y_weight;
 osl::misc::CArray<int, 75>
-osl::progress::ml::TestProgress::effectstate_weight;
-int osl::progress::ml::TestProgress::max_progress;
-bool osl::progress::ml::TestProgress::initialized_flag;
+osl::progress::ml::NewProgress::effectstate_weight;
+int osl::progress::ml::NewProgress::max_progress;
+bool osl::progress::ml::NewProgress::initialized_flag;
 
-bool osl::progress::ml::TestProgress::setUp(const char *filename)
+bool osl::progress::ml::NewProgress::setUp(const char *filename)
 {
   if (initialized_flag)
     return true;
@@ -199,12 +199,12 @@ bool osl::progress::ml::TestProgress::setUp(const char *filename)
   initialized_flag = is;
   if (!initialized_flag)
   {
-    std::cerr << "Failed to load TestProgress data " << read_count << std::endl;
+    std::cerr << "Failed to load NewProgress data " << read_count << std::endl;
   }
   return initialized_flag;
 }
 
-bool osl::progress::ml::TestProgress::setUp()
+bool osl::progress::ml::NewProgress::setUp()
 {
   std::string filename = OslConfig::home();
   filename += "/data/test-progress.txt";
@@ -212,7 +212,7 @@ bool osl::progress::ml::TestProgress::setUp()
 }
 
 template <osl::Player P>
-void osl::progress::ml::TestProgress::progressOne(
+void osl::progress::ml::NewProgress::progressOne(
   const NumEffectState &state, int &attack, int &defense)
 {
   const Position king = state.getKingPosition<P>();
@@ -252,7 +252,7 @@ void osl::progress::ml::TestProgress::progressOne(
 }
 
 template <osl::Player P>
-void osl::progress::ml::TestProgress::updateAttack5x5PiecesAndState(
+void osl::progress::ml::NewProgress::updateAttack5x5PiecesAndState(
   const NumEffectState &state)
 {
   const Position king = state.getKingPosition<P>();
@@ -284,7 +284,7 @@ void osl::progress::ml::TestProgress::updateAttack5x5PiecesAndState(
 }
 
 template <osl::Player P>
-void osl::progress::ml::TestProgress::updateAttack5x5Pieces(
+void osl::progress::ml::NewProgress::updateAttack5x5Pieces(
   PieceMask mask, const NumEffectState& state)
 {
   const Player attack = PlayerTraits<P>::opponent;
@@ -303,7 +303,7 @@ void osl::progress::ml::TestProgress::updateAttack5x5Pieces(
 }
 
 template <osl::Player P>
-int osl::progress::ml::TestProgress::attack5x5Value(
+int osl::progress::ml::NewProgress::attack5x5Value(
   const NumEffectState &state) const
 {
   const Player attack = PlayerTraits<P>::opponent;
@@ -326,7 +326,7 @@ int osl::progress::ml::TestProgress::attack5x5Value(
 	      promoted[attack], king_y)]);
 }
 
-osl::progress::ml::TestProgress::TestProgress(
+osl::progress::ml::NewProgress::NewProgress(
   const NumEffectState &state)
 {
   assert(initialized_flag);
@@ -366,7 +366,7 @@ osl::progress::ml::TestProgress::TestProgress(
 
 template<osl::Player P>
 inline
-void osl::progress::ml::TestProgress::updateMain(
+void osl::progress::ml::NewProgress::updateMain(
   const NumEffectState &new_state,
   Move last_move)
 {
@@ -410,7 +410,7 @@ void osl::progress::ml::TestProgress::updateMain(
 }
 
 template<osl::Player P>
-void osl::progress::ml::TestProgress::updateSub(
+void osl::progress::ml::NewProgress::updateSub(
   const NumEffectState &new_state,
   Move last_move)
 {
@@ -458,8 +458,8 @@ namespace osl
   {
     namespace ml
     {
-      template void osl::progress::ml::TestProgress::updateSub<osl::BLACK>(const NumEffectState &new_state,Move last_move);
-      template void osl::progress::ml::TestProgress::updateSub<osl::WHITE>(const NumEffectState &new_state,Move last_move);
+      template void osl::progress::ml::NewProgress::updateSub<osl::BLACK>(const NumEffectState &new_state,Move last_move);
+      template void osl::progress::ml::NewProgress::updateSub<osl::WHITE>(const NumEffectState &new_state,Move last_move);
     }
   }
 }

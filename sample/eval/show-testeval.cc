@@ -56,7 +56,7 @@ int main(int argc, char **argv)
     usage(program_name);
 
   eval::ml::OpenMidEndingEval::setUp();
-  progress::ml::TestProgress::setUp();
+  progress::ml::NewProgress::setUp();
   
   for (int i=0; i<argc; ++i)
   {

@@ -12,9 +12,9 @@
 
 extern bool isShortTest;
 
-class TestProgressTest : public CppUnit::TestFixture
+class NewProgressTest : public CppUnit::TestFixture
 {
-  CPPUNIT_TEST_SUITE(TestProgressTest);
+  CPPUNIT_TEST_SUITE(NewProgressTest);
   CPPUNIT_TEST(testInit);
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testSymmetry);
@@ -25,15 +25,15 @@ public:
   void testSymmetry();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(TestProgressTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(NewProgressTest);
 
 using namespace osl::progress::ml;
-void TestProgressTest::testInit()
+void NewProgressTest::testInit()
 {
-  CPPUNIT_ASSERT(TestProgress::setUp());
+  CPPUNIT_ASSERT(NewProgress::setUp());
 }
 
-void TestProgressTest::testConsistentUpdate()
+void NewProgressTest::testConsistentUpdate()
 {
   using namespace osl;
 
@@ -51,14 +51,14 @@ void TestProgressTest::testConsistentUpdate()
     const vector<osl::Move> moves=rec.getMoves();
 
     NumEffectState state(rec.getInitialState());
-    TestProgress progress(state);
+    NewProgress progress(state);
     
     for (unsigned int i=0; i<moves.size(); i++)
     {
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
       progress.update(state, m);
-      const TestProgress new_progress(state);
+      const NewProgress new_progress(state);
       CPPUNIT_ASSERT_EQUAL(new_progress.progress16(BLACK).value(),
 			   progress.progress16(BLACK).value());
       CPPUNIT_ASSERT_EQUAL(new_progress.progress16(WHITE).value(),
@@ -72,7 +72,7 @@ void TestProgressTest::testConsistentUpdate()
   }
 }
 
-void TestProgressTest::testSymmetry()
+void NewProgressTest::testSymmetry()
 {
   using namespace osl;
 
@@ -89,14 +89,14 @@ void TestProgressTest::testSymmetry()
     const vector<osl::Move> moves=rec.getMoves();
 
     NumEffectState state(rec.getInitialState());
-    TestProgress progress(state);
+    NewProgress progress(state);
     for (unsigned int i=0; i<moves.size(); i++) {
       const Move m = moves[i];
       ApplyMoveOfTurn::doMove(state, m);
       progress.update(state, m);
 
       NumEffectState state_r(state.rotate180());
-      TestProgress progress_r(state_r);
+      NewProgress progress_r(state_r);
       CPPUNIT_ASSERT_EQUAL(progress.progress16(BLACK).value(),
 			   progress_r.progress16(WHITE).value());
       CPPUNIT_ASSERT_EQUAL(progress.progress16(WHITE).value(),

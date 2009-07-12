@@ -40,7 +40,7 @@ extern bool isShortTest;
 void OpenMidEndingEvalTest::testInit()
 {
   CPPUNIT_ASSERT(OpenMidEndingEval::setUp());
-  CPPUNIT_ASSERT(osl::progress::ml::TestProgress::setUp());
+  CPPUNIT_ASSERT(osl::progress::ml::NewProgress::setUp());
   CPPUNIT_ASSERT(OpenMidEndingEval::infty() < EvalTraits<BLACK>::MAX_VALUE - 10); 
 }
 
