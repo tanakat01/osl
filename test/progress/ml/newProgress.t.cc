@@ -1,5 +1,5 @@
 /* testProgress.t.cc */
-#include "osl/progress/ml/testProgress.h"
+#include "osl/progress/ml/newProgress.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csaString.h"

@@ -21,7 +21,7 @@
 #include "osl/rating/ratingEnv.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/ml/testEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/stat/average.h"
 #include <iostream>
 #include <iomanip>

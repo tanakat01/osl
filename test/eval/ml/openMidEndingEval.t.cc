@@ -1,7 +1,7 @@
 /* midgameEval.t.cc
  */
-#include "osl/eval/ml/testEval.h"
-#include "osl/progress/ml/testProgress.h"
+#include "osl/eval/ml/openMidEndingEval.h"
+#include "osl/progress/ml/newProgress.h"
 #include "osl/eval/ml/kingTable.h"
 #include "osl/state/numEffectState.h"
 #include "../consistencyTest.h"

@@ -1,4 +1,4 @@
-#include "osl/progress/ml/testProgress.h"
+#include "osl/progress/ml/newProgress.h"
 #include "osl/eval/ml/weights.h"
 #include "osl/eval/ml/midgame.h"
 #include "osl/pieceStand.h"

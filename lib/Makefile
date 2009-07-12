@@ -80,7 +80,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	eval/ppair/piecePairEvalBase.o \
 	eval/ml/weights.o \
 	eval/ml/piecePair.o \
-	eval/ml/testEval.o eval/ml/pieceEval.o \
+	eval/ml/openMidEndingEval.o eval/ml/pieceEval.o \
 	eval/ml/pin.o eval/ml/pieceStand.o \
 	eval/ml/mobility.o eval/ml/kingTable.o \
 	eval/ml/king8.o eval/ml/minorPiece.o \
@@ -89,7 +89,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	state/historyState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
-	progress/ml/testProgress.o \
+	progress/ml/newProgress.o \
 	ptypeList.o ptype.o position.o player.o piece.o \
 	offset.o offset32.o pieceTable.o boardTable.o ptypeTable.o \
 	move.o direction.o  positionCompressor.o sennichite.o \

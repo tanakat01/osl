@@ -43,14 +43,14 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/endgame/attackKing.t.o eval/endgame/defenseKing.t.o \
 	eval/endgame/attackDefense.t.o \
 	eval/ml/piecePair.t.o \
-	eval/ml/testEval.t.o \
+	eval/ml/openMidEndingEval.t.o \
 	state/simpleState.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
 	hash/boardKey.t.o hash/hashKey.t.o hash/hashRandom.t.o \
 	progress/ptypeProgress.t.o progress/effect5x3.t.o \
-	progress/effect5x3d.t.o progress/ml/testProgress.t.o \
+	progress/effect5x3d.t.o progress/ml/newProgress.t.o \
 	$(patsubst %.o,record/%.o,$(RECORD_OBJS)) \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
@@ -103,7 +103,7 @@ NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \
 	gnuShogiClient.t.o historyToTable.t.o searchPlayer.t.o \
-	gameState.t.o alphaBetaPlayer.t.o alphaBetaTestEvalPlayer.t.o \
+	gameState.t.o alphaBetaPlayer.t.o alphaBetaOpenMidEndingEvalPlayer.t.o \
 	weightTracer.t.o
 RATING_OBJS = standardFeatureSet.t.o ratedMoveVector.t.o feature/patternLong.t.o
 OPENING_OBJS = openingBook.t.o

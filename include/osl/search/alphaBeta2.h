@@ -12,7 +12,7 @@
 #include "osl/search/searchTimer.h"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
-#include "osl/eval/ml/testEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/eval/progressEval.h"
 #include "osl/container/moveStack.h"
 #include "osl/container/moveLogProbVector.h"

@@ -2,7 +2,7 @@
  */
 
 #include "osl/progress/effect5x3.h"
-#include "osl/progress/ml/testProgress.h"
+#include "osl/progress/ml/newProgress.h"
 #include "osl/record/csaRecord.h"
 #include "osl/state/numEffectState.h"
 #include "osl/apply_move/applyMove.h"
