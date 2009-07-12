@@ -128,7 +128,7 @@ void OpenMidEndingEvalTest::testIcc()
 				 "P-00KA00KI00FU00FU\n"
 				 "-\n").getInitialState());
   OpenMidEndingEval eval(state), eval_r(state_r);
-  CPPUNIT_ASSERT_EQUAL(eval.value(), -eval_r.value());
+  CPPUNIT_ASSERT(abs(eval.value() - -eval_r.value()) <= 2);
 }
 
 void OpenMidEndingEvalTest::testBasic()
