@@ -59,45 +59,45 @@ AlphaBeta2ProgressEvalPlayer::isReasonableMove(const GameState& gs,
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::
-AlphaBeta2TestEvalPlayer::AlphaBeta2TestEvalPlayer()
+AlphaBeta2OpenMidEndingEvalPlayer::AlphaBeta2OpenMidEndingEvalPlayer()
 {
 }
 
 osl::game_playing::
-AlphaBeta2TestEvalPlayer::~AlphaBeta2TestEvalPlayer()
+AlphaBeta2OpenMidEndingEvalPlayer::~AlphaBeta2OpenMidEndingEvalPlayer()
 {
 }
 
 osl::game_playing::ComputerPlayer* osl::game_playing::
-AlphaBeta2TestEvalPlayer::clone() const 
+AlphaBeta2OpenMidEndingEvalPlayer::clone() const 
 {
   return cloneIt(*this);
 }
 
 const osl::search::MoveWithComment osl::game_playing::
-AlphaBeta2TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
+AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
-  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
   const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
   searcher.reset();
   try 
   {
-    searcher.reset(new AlphaBeta2TestEval(gs.state(), *checkmate_ptr, table_ptr.get(),
+    searcher.reset(new AlphaBeta2OpenMidEndingEval(gs.state(), *checkmate_ptr, table_ptr.get(),
 					  *recorder_ptr));
   }
   catch (std::bad_alloc&)
   {
     std::cerr << "panic. allocation of AlphaBeta2 failed\n";
   }
-  return SearchPlayer::search<AlphaBeta2TestEval>(gs, msec);
+  return SearchPlayer::search<AlphaBeta2OpenMidEndingEval>(gs, msec);
 }
 
 bool osl::game_playing::
-AlphaBeta2TestEvalPlayer::isReasonableMove(const GameState& gs,
+AlphaBeta2OpenMidEndingEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
-  setUpTable(gs, pawnValueOfTurn<AlphaBeta2TestEval>(gs.state().getTurn()));
-  AlphaBeta2TestEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
+  setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
+  AlphaBeta2OpenMidEndingEval searcher(gs.state(), *checkmate_ptr, table_ptr.get(),
 				  *recorder_ptr);  
   return SearchPlayer::isReasonableMoveBySearch(searcher, move, pawn_sacrifice);
 }
@@ -106,23 +106,23 @@ AlphaBeta2TestEvalPlayer::isReasonableMove(const GameState& gs,
 
 #ifndef MINIMAL
 osl::game_playing::
-AlphaBeta3TestEvalPlayer::AlphaBeta3TestEvalPlayer()
+AlphaBeta3OpenMidEndingEvalPlayer::AlphaBeta3OpenMidEndingEvalPlayer()
 {
 }
 
 osl::game_playing::
-AlphaBeta3TestEvalPlayer::~AlphaBeta3TestEvalPlayer()
+AlphaBeta3OpenMidEndingEvalPlayer::~AlphaBeta3OpenMidEndingEvalPlayer()
 {
 }
 
 osl::game_playing::ComputerPlayer* osl::game_playing::
-AlphaBeta3TestEvalPlayer::clone() const 
+AlphaBeta3OpenMidEndingEvalPlayer::clone() const 
 {
   return cloneIt(*this);
 }
 
 const osl::search::MoveWithComment osl::game_playing::
-AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
+AlphaBeta3OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, const search::TimeAssigned& org)
 {
   const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));
   const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
@@ -140,7 +140,7 @@ AlphaBeta3TestEvalPlayer::searchWithSecondsForThisMove(const GameState& gs, cons
 }
 
 bool osl::game_playing::
-AlphaBeta3TestEvalPlayer::isReasonableMove(const GameState& gs,
+AlphaBeta3OpenMidEndingEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)
 {
   setUpTable(gs, pawnValueOfTurn<AlphaBeta3>(gs.state().getTurn()));

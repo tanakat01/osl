@@ -71,7 +71,7 @@ namespace osl
 						  PieceVector& out);
 #endif
   template void
-  EffectUtil::findThreat<osl::eval::ml::TestEval>(
+  EffectUtil::findThreat<osl::eval::ml::OpenMidEndingEval>(
     const NumEffectState& state,
     Position position,
     PtypeO ptypeo,

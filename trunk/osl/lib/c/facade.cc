@@ -45,7 +45,7 @@ int checkmate_escape(const char *state_str, int limit)
 extern "C" 
 int search(const char *state_str, int seconds, int verbose, char *move)
 {
-  osl::game_playing::AlphaBeta2TestEvalPlayer player;
+  osl::game_playing::AlphaBeta2OpenMidEndingEvalPlayer player;
   player.setNextIterationCoefficient(1.7);
   player.setVerbose(verbose);
   if (osl::OslConfig::isMemoryLimitEffective()) 

@@ -15,9 +15,9 @@
 
 #include <fstream>
 
-bool osl::eval::ml::TestEval::initialized_flag = false;
+bool osl::eval::ml::OpenMidEndingEval::initialized_flag = false;
 osl::eval::ml::Weights
-osl::eval::ml::TestEval::piece_pair_weights;
+osl::eval::ml::OpenMidEndingEval::piece_pair_weights;
 namespace
 {
 #ifndef MINIMAL
@@ -76,7 +76,7 @@ namespace
   }
 }
 
-bool osl::eval::ml::TestEval::setUp(const char *filename)
+bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
 {
   if (initialized_flag)
     return true;
@@ -314,12 +314,12 @@ bool osl::eval::ml::TestEval::setUp(const char *filename)
   initialized_flag = is;
   if (!initialized_flag)
   {
-    std::cerr << "Failed to load TestEval data " << read_count << std::endl;
+    std::cerr << "Failed to load OpenMidEndingEval data " << read_count << std::endl;
   }
   return initialized_flag;
 }
 
-bool osl::eval::ml::TestEval::setUp()
+bool osl::eval::ml::OpenMidEndingEval::setUp()
 {
   std::string filename = OslConfig::home();
 #ifdef EVAL_QUAD
@@ -331,7 +331,7 @@ bool osl::eval::ml::TestEval::setUp()
 }
 
 osl::eval::ml::
-TestEval::TestEval(const NumEffectState &state)
+OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   : progress(state)
 {
   assert(initialized_flag);
@@ -585,7 +585,7 @@ TestEval::TestEval(const NumEffectState &state)
 }
 
 int osl::eval::ml::
-TestEval::expect(const NumEffectState &state, Move move) const
+OpenMidEndingEval::expect(const NumEffectState &state, Move move) const
 {
   if (move.isPass())
     return value();
@@ -607,7 +607,7 @@ TestEval::expect(const NumEffectState &state, Move move) const
 }
 
 void osl::eval::ml::
-TestEval::update(const NumEffectState &new_state, Move last_move)
+OpenMidEndingEval::update(const NumEffectState &new_state, Move last_move)
 {
   turn = alt(turn);
   if (last_move.isPass())
@@ -622,7 +622,7 @@ TestEval::update(const NumEffectState &new_state, Move last_move)
 }
 template<osl::Player P>
 void osl::eval::ml::
-TestEval::updateSub(const NumEffectState &new_state, Move last_move)
+OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
 {
   assert(last_move.player()==P);
   const Position opp_king =
@@ -983,19 +983,19 @@ TestEval::updateSub(const NumEffectState &new_state, Move last_move)
 }
 
 #ifndef MINIMAL
-osl::eval::ml::TestEvalDebugInfo
-osl::eval::ml::TestEval::debugInfo(const NumEffectState &state)
+osl::eval::ml::OpenMidEndingEvalDebugInfo
+osl::eval::ml::OpenMidEndingEval::debugInfo(const NumEffectState &state)
 {
-  TestEvalDebugInfo debug_info;
-  debug_info.values[TestEvalDebugInfo::EVAL] = value();
-  debug_info.values[TestEvalDebugInfo::OPENING] = openingValue();
-  debug_info.values[TestEvalDebugInfo::ENDGAME] = endgameValue();
-  debug_info.values[TestEvalDebugInfo::PROGRESS_INDEPENDENT] = progressIndependentValue();
-  debug_info.values[TestEvalDebugInfo::PROGRESS] = progress16().value();
-  debug_info.values[TestEvalDebugInfo::PIECE] = progress_independent_value;
-  debug_info.values[TestEvalDebugInfo::ROOK_MOBILITY] = 0; // XXX progress dependent now
-  debug_info.values[TestEvalDebugInfo::BISHOP_MOBILITY] = 0; // XXX
-  debug_info.values[TestEvalDebugInfo::LANCE_MOBILITY] = 0; // XXX
+  OpenMidEndingEvalDebugInfo debug_info;
+  debug_info.values[OpenMidEndingEvalDebugInfo::EVAL] = value();
+  debug_info.values[OpenMidEndingEvalDebugInfo::OPENING] = openingValue();
+  debug_info.values[OpenMidEndingEvalDebugInfo::ENDGAME] = endgameValue();
+  debug_info.values[OpenMidEndingEvalDebugInfo::PROGRESS_INDEPENDENT] = progressIndependentValue();
+  debug_info.values[OpenMidEndingEvalDebugInfo::PROGRESS] = progress16().value();
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIECE] = progress_independent_value;
+  debug_info.values[OpenMidEndingEvalDebugInfo::ROOK_MOBILITY] = 0; // XXX progress dependent now
+  debug_info.values[OpenMidEndingEvalDebugInfo::BISHOP_MOBILITY] = 0; // XXX
+  debug_info.values[OpenMidEndingEvalDebugInfo::LANCE_MOBILITY] = 0; // XXX
   int black_attack_effect, black_attack_piece, black_defense_effect, black_defense_piece,
     white_attack_effect, white_attack_piece, white_defense_effect, white_defense_piece;
   CArray<int, 5> black_vertical, white_vertical,
@@ -1014,7 +1014,7 @@ osl::eval::ml::TestEval::debugInfo(const NumEffectState &state)
 						    white_attack_supported_piece,
 						    black_vertical,
 						    black_king_vertical);
-  debug_info.values[TestEvalDebugInfo::KING25_EFFECT] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::KING25_EFFECT] =
     King25EffectBoth::eval(state,
 			   black_attack_effect,
 			   black_attack_piece,
@@ -1027,64 +1027,64 @@ osl::eval::ml::TestEval::debugInfo(const NumEffectState &state)
 			white_attack_effect, white_attack_piece,
 			black_defense_effect, black_defense_piece,
 			white_defense_effect, white_defense_piece);
-  debug_info.values[TestEvalDebugInfo::PIECE_PAIR] = piece_pair_value;
-  debug_info.values[TestEvalDebugInfo::KING_PIECE_OPENING] = king_table_value[0];
-  debug_info.values[TestEvalDebugInfo::KING_PIECE_ENDING] = king_table_value[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::PIECE_STAND_OPENING] = piece_stand_value[0];
-  debug_info.values[TestEvalDebugInfo::PIECE_STAND_ENDING] = piece_stand_value[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::KING25_EACH_OPENING] = king25_effect_each[BLACK][0] + king25_effect_each[WHITE][0];
-  debug_info.values[TestEvalDebugInfo::KING25_EACH_ENDING] = king25_effect_each[WHITE][EndgameIndex] + king25_effect_each[WHITE][EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[0];
-  debug_info.values[TestEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::PTYPE_X_OPENING] = ptypex[0];
-  debug_info.values[TestEvalDebugInfo::PTYPE_X_ENDING] = ptypex[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::PTYPE_Y_OPENING] = ptypey[0];
-  debug_info.values[TestEvalDebugInfo::PTYPE_Y_ENDING] = ptypey[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::NO_PAWN_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIECE_PAIR] = piece_pair_value;
+  debug_info.values[OpenMidEndingEvalDebugInfo::KING_PIECE_OPENING] = king_table_value[0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::KING_PIECE_ENDING] = king_table_value[EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIECE_STAND_OPENING] = piece_stand_value[0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIECE_STAND_ENDING] = piece_stand_value[EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::KING25_EACH_OPENING] = king25_effect_each[BLACK][0] + king25_effect_each[WHITE][0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::KING25_EACH_ENDING] = king25_effect_each[WHITE][EndgameIndex] + king25_effect_each[WHITE][EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PAWN_DROP_ENDING] = pawn_drop[EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PTYPE_X_OPENING] = ptypex[0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PTYPE_X_ENDING] = ptypex[EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PTYPE_Y_OPENING] = ptypey[0];
+  debug_info.values[OpenMidEndingEvalDebugInfo::PTYPE_Y_ENDING] = ptypey[EndgameIndex];
+  debug_info.values[OpenMidEndingEvalDebugInfo::NO_PAWN_OPENING] =
     NoPawnOnStand::eval(state, black_pawn_count)[0];
-  debug_info.values[TestEvalDebugInfo::NO_PAWN_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::NO_PAWN_ENDING] =
     NoPawnOnStand::eval(state, black_pawn_count)[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::GOLD_RETREAT_OPENING] =
     GoldRetreat::eval(state)[0];
-  debug_info.values[TestEvalDebugInfo::GOLD_RETREAT_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::GOLD_RETREAT_ENDING] =
     GoldRetreat::eval(state)[EndgameIndex];
-//   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_OPENING] =
+//   debug_info.values[OpenMidEndingEvalDebugInfo::SILVER_RETREAT_OPENING] =
 //     SilverRetreat::eval(state)[0];
-//   debug_info.values[TestEvalDebugInfo::SILVER_RETREAT_ENDING] =
+//   debug_info.values[OpenMidEndingEvalDebugInfo::SILVER_RETREAT_ENDING] =
 //     SilverRetreat::eval(state)[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::KNIGHT_BLOCKED_OPENING] =
     knight_advance[0];
-  debug_info.values[TestEvalDebugInfo::KNIGHT_BLOCKED_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::KNIGHT_BLOCKED_ENDING] =
     knight_advance[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::KINGX_BLOCKED_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::KINGX_BLOCKED_OPENING] =
     kingx_blocked[BLACK][0] + kingx_blocked[WHITE][0];
-  debug_info.values[TestEvalDebugInfo::KINGX_BLOCKED_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::KINGX_BLOCKED_ENDING] =
     kingx_blocked[BLACK][EndgameIndex] + kingx_blocked[WHITE][EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::PIN_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIN_OPENING] =
     Pin::eval(state,
 	      pin_mask[BLACK],
 	      pin_mask[WHITE])[0];
-  debug_info.values[TestEvalDebugInfo::PIN_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::PIN_ENDING] =
     Pin::eval(state,
 	      pin_mask[BLACK],
 	      pin_mask[WHITE])[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::ALL_GOLD_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::ALL_GOLD_OPENING] =
     AllGold::eval(black_gold_count)[0];
-  debug_info.values[TestEvalDebugInfo::ALL_GOLD_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::ALL_GOLD_ENDING] =
     AllGold::eval(black_gold_count)[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::ANAGUMA_EMPTY_OPENING] =
     AnagumaEmpty::eval(state)[0];
-  debug_info.values[TestEvalDebugInfo::ANAGUMA_EMPTY_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::ANAGUMA_EMPTY_ENDING] =
     AnagumaEmpty::eval(state)[EndgameIndex];
-  debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_OPENING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::STAND_EXCEPT_PAWN_OPENING] =
     NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE])[0];
-  debug_info.values[TestEvalDebugInfo::STAND_EXCEPT_PAWN_ENDING] =
+  debug_info.values[OpenMidEndingEvalDebugInfo::STAND_EXCEPT_PAWN_ENDING] =
     NonPawnPieceStand::eval(non_pawn_stand_count[BLACK], non_pawn_stand_count[WHITE])[EndgameIndex];
   return debug_info;
 }
 
 #define DEBUGPRINT(x) std::cerr << "  " << #x << " " << x << "\n"
-void osl::eval::ml::TestEval::
+void osl::eval::ml::OpenMidEndingEval::
 debug() const
 {
   DEBUGPRINT(king_table_value[0]);
@@ -1121,7 +1121,7 @@ debug() const
   DEBUGPRINT(recalculated_stage_value[0]);
 }
 
-void osl::eval::ml::TestEval::
+void osl::eval::ml::OpenMidEndingEval::
 setRandom()
 {
   setRandomOne<King25EffectAttack>();

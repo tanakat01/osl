@@ -9,9 +9,9 @@
 using namespace osl;
 using namespace osl::game_playing;
 
-class AlphaBetaTestEvalPlayerTest : public CppUnit::TestFixture 
+class AlphaBetaOpenMidEndingEvalPlayerTest : public CppUnit::TestFixture 
 {
-  CPPUNIT_TEST_SUITE(AlphaBetaTestEvalPlayerTest);
+  CPPUNIT_TEST_SUITE(AlphaBetaOpenMidEndingEvalPlayerTest);
   CPPUNIT_TEST(testResign);
   CPPUNIT_TEST(testWin);
   CPPUNIT_TEST_SUITE_END();
@@ -20,18 +20,18 @@ public:
   void testWin();
 };
 
-CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBetaTestEvalPlayerTest);
+CPPUNIT_TEST_SUITE_REGISTRATION(AlphaBetaOpenMidEndingEvalPlayerTest);
 
 static void load()
 {
-  static bool loaded = osl::eval::ml::TestEval::setUp();
+  static bool loaded = osl::eval::ml::OpenMidEndingEval::setUp();
   CPPUNIT_ASSERT(loaded);
   static bool loaded_progress = osl::progress::ml::TestProgress::setUp();
   CPPUNIT_ASSERT(loaded_progress);
 }
 
 const int seconds = 5;
-void AlphaBetaTestEvalPlayerTest::testResign()
+void AlphaBetaOpenMidEndingEvalPlayerTest::testResign()
 {
   load();
   const SimpleState state(CsaString(
@@ -47,12 +47,12 @@ void AlphaBetaTestEvalPlayerTest::testResign()
 			 "P-00AL\n"
 			 "-\n").getInitialState());
   const GameState gs(state);
-  AlphaBeta2TestEvalPlayer player;
+  AlphaBeta2OpenMidEndingEvalPlayer player;
   const MoveWithComment best_move = player.selectBestMove(gs, 1500, seconds, 0);
   CPPUNIT_ASSERT_EQUAL(Move::INVALID(), best_move.move);
 }
 
-void AlphaBetaTestEvalPlayerTest::testWin()
+void AlphaBetaOpenMidEndingEvalPlayerTest::testWin()
 {
   load();
   const SimpleState state(CsaString(
@@ -69,7 +69,7 @@ void AlphaBetaTestEvalPlayerTest::testWin()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   const GameState gs(state);
-  AlphaBeta2TestEvalPlayer player;
+  AlphaBeta2OpenMidEndingEvalPlayer player;
   const MoveWithComment best_move = player.selectBestMove(gs, 1500, seconds, 0);
   const Move expected(Position(5,2), GOLD, BLACK);
   CPPUNIT_ASSERT_EQUAL(expected, best_move.move);

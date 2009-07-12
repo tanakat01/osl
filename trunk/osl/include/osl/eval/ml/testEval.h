@@ -26,7 +26,7 @@ namespace osl
     {
       using namespace osl::progress::ml;
 
-      struct TestEvalDebugInfo
+      struct OpenMidEndingEvalDebugInfo
       {
 	enum
 	{
@@ -57,7 +57,7 @@ namespace osl
 	CArray<int, FEATURE_LIMIT> values;
       };
 
-      class TestEval
+      class OpenMidEndingEval
       {
       private:
 	enum { INVALID=EvalTraits<BLACK>::MAX_VALUE+1 };
@@ -151,7 +151,7 @@ namespace osl
 	  }
 	}
       public:
-	TestEval(const NumEffectState &state);
+	OpenMidEndingEval(const NumEffectState &state);
 	void changeTurn() { }
 	static bool initialized()
 	{
@@ -419,7 +419,7 @@ namespace osl
 #endif
 	}
 
-	TestEvalDebugInfo debugInfo(const NumEffectState &state);
+	OpenMidEndingEvalDebugInfo debugInfo(const NumEffectState &state);
 	static void setRandom();
       };
     }

@@ -102,9 +102,9 @@ namespace osl
       int limit, const SimpleHashRecord *record, const osl::eval::ProgressEval&,
       const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
     template
-    void MoveGenerator::init<osl::eval::ml::TestEval>(
+    void MoveGenerator::init<osl::eval::ml::OpenMidEndingEval>(
       int limit, const SimpleHashRecord *record,
-      const osl::eval::ml::TestEval&,
+      const osl::eval::ml::OpenMidEndingEval&,
       const NumEffectState&, bool in_pv, Move hash_move, bool quiesce);
   }
 }
