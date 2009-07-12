@@ -2,7 +2,7 @@
  */
 #include "osl/search/quiescenceGenerator.h"
 #include "osl/search/quiescenceGenerator.tcc"
-#include "osl/eval/ml/testEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/eval/progressEval.h"
 
 namespace osl

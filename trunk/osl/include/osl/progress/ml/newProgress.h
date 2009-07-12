@@ -1,6 +1,6 @@
-/* testProgress.h */
-#ifndef PROGRESS_EXPERIMENTAL_TEST_PROGRESS_H
-#define PROGRESS_EXPERIMENTAL_TEST_PROGRESS_H
+/* newProgress.h */
+#ifndef PROGRESS_EXPERIMENTAL_NEW_PROGRESS_H
+#define PROGRESS_EXPERIMENTAL_NEW_PROGRESS_H
 
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress16.h"
@@ -200,7 +200,7 @@ namespace osl
   }
 }
 
-#endif // PROGRESS_EXPERIMENTAL_TEST_PROGRESS_H
+#endif // PROGRESS_EXPERIMENTAL_NEW_PROGRESS_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

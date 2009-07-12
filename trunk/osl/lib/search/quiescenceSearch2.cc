@@ -4,7 +4,7 @@
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/progressEval.h"
-#include "osl/eval/ml/testEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 
 namespace osl
 {
