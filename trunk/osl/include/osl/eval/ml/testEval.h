@@ -15,7 +15,7 @@
 #include "osl/container/tripleInt.h"
 
 #define USE_TEST_PROGRESS
-// TestProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)
+// NewProgressが学習可能な場合に定義 (現在はosl側に変更はないので常に定義)
 #define LEARN_TEST_PROGRESS
 
 namespace osl
@@ -65,7 +65,7 @@ namespace osl
 	static Weights piece_pair_weights;
 	mutable int cache;
 #ifdef USE_TEST_PROGRESS
-	osl::progress::ml::TestProgress progress;
+	osl::progress::ml::NewProgress progress;
 #else
 	osl::progress::Effect5x3 progress;
 #endif
@@ -307,7 +307,7 @@ namespace osl
 	void invalidateCache() { cache=INVALID; }
 	int composeOpenMidEndgame() const
 	{
-	  const int progress_max = TestProgress::maxProgress(), c = progress_max/2;
+	  const int progress_max = NewProgress::maxProgress(), c = progress_max/2;
 	  const int progress = this->progress.progress();
 	  int sum = progressIndependentValue() * progress_max;
 	  if (progress < c) 
@@ -325,7 +325,7 @@ namespace osl
 #ifdef EVAL_QUAD
 	int composeOpenMid2Endgame() const
 	{
-	  const int progress_max = TestProgress::maxProgress();
+	  const int progress_max = NewProgress::maxProgress();
 	  const int progress = this->progress.progress();
 	  const int c0 = progress_max/3, c1 = c0*2;
 #ifndef NDEBUG
@@ -392,10 +392,10 @@ namespace osl
 	{
 #ifdef USE_TEST_PROGRESS
 #  ifdef EVAL_QUAD
-	  assert(TestProgress::maxProgress() % 3 == 0);
-	  return 57984 * (TestProgress::maxProgress()/3);
+	  assert(NewProgress::maxProgress() % 3 == 0);
+	  return 57984 * (NewProgress::maxProgress()/3);
 #  else
-	  return 57984 * TestProgress::maxProgress();
+	  return 57984 * NewProgress::maxProgress();
 #  endif
 #else
 	  return 57984 * 16;
@@ -409,10 +409,10 @@ namespace osl
 	static int seeScale() {
 #ifdef USE_TEST_PROGRESS
 #  ifdef EVAL_QUAD
-	  assert(TestProgress::maxProgress() % 3 == 0);
-	  return (TestProgress::maxProgress()/3);
+	  assert(NewProgress::maxProgress() % 3 == 0);
+	  return (NewProgress::maxProgress()/3);
 #  else
-	  return TestProgress::maxProgress();
+	  return NewProgress::maxProgress();
 #  endif
 #else
 	  return 16;

@@ -26,7 +26,7 @@ static void load()
 {
   static bool loaded = osl::eval::ml::OpenMidEndingEval::setUp();
   CPPUNIT_ASSERT(loaded);
-  static bool loaded_progress = osl::progress::ml::TestProgress::setUp();
+  static bool loaded_progress = osl::progress::ml::NewProgress::setUp();
   CPPUNIT_ASSERT(loaded_progress);
 }
 

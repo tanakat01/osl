@@ -50,7 +50,7 @@ int main(int argc, char **argv)
   if (error_flag)
     usage(program_name);
 
-  progress::ml::TestProgress::setUp();
+  progress::ml::NewProgress::setUp();
   
   for (int i=0; i<argc; ++i)
   {
@@ -66,7 +66,7 @@ void show(const NumEffectState& state)
   std::cout << "black " << progress_black << "\n";
   std::cout << "white " << progress_white << "\n";
   std::cout << "total " << progress_black + progress_white << "\n";
-  std::cout << "test " << progress::ml::TestProgress(state).progress16().value() << "\n";
+  std::cout << "test " << progress::ml::NewProgress(state).progress16().value() << "\n";
 }
 
 void show(const char *filename)

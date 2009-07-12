@@ -12,7 +12,7 @@ namespace osl
   {
     namespace ml
     {
-      struct TestProgress
+      struct NewProgress
       {
       private:
 	static bool initialized_flag;
@@ -125,7 +125,7 @@ namespace osl
 				   9 * (y_diff + 5 *  std::min(8, count)));
 	}
       public:
-	TestProgress(const NumEffectState &state);
+	NewProgress(const NumEffectState &state);
 	int progress() const
 	{
 	  return

@@ -596,8 +596,8 @@ OpenMidEndingEval::expect(const NumEffectState &state, Move move) const
     value = PieceEval::evalWithUpdate<WHITE>(state, move, progress_independent_value);
 
 #ifdef USE_TEST_PROGRESS
-  return roundUp(value * TestProgress::maxProgress() +
-		 openingValue() * (TestProgress::maxProgress() - progress.progress()) + 
+  return roundUp(value * NewProgress::maxProgress() +
+		 openingValue() * (NewProgress::maxProgress() - progress.progress()) + 
 		 endgameValue() * progress.progress());
 #else
   return roundUp(value * 16 +
