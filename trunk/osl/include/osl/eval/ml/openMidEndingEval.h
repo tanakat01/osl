@@ -1,8 +1,8 @@
-/* testEval.h
+/* openMidEndingEval.h
  */
 
-#ifndef EVAL_ML_TESTEVAL_H
-#define EVAL_ML_TESTEVAL_H
+#ifndef EVAL_ML_OPENMIDENDINGEVAL_H
+#define EVAL_ML_OPENMIDENDINGEVAL_H
 
 #include "osl/eval/ml/weights.h"
 #include "osl/eval/ml/pieceEval.h"
@@ -11,7 +11,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/progress/progress32.h"
 #include "osl/progress/effect5x3.h"
-#include "osl/progress/ml/testProgress.h"
+#include "osl/progress/ml/newProgress.h"
 #include "osl/container/tripleInt.h"
 
 #define USE_TEST_PROGRESS
@@ -426,7 +426,7 @@ namespace osl
   }
 }
 
-#endif // EVAL_ML_TESTEVAL_H
+#endif // EVAL_ML_OPENMIDENDINGEVAL_H
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
