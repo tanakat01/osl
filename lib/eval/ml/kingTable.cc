@@ -1834,6 +1834,8 @@ King25Mobility::eval(const NumEffectState &state,
 
 osl::misc::CArray<MultiInt, 100>
 osl::eval::ml::King25EffectCountCombination::table;
+osl::misc::CArray<MultiInt, 900>
+osl::eval::ml::King25EffectCountCombination::y_table;
 
 void osl::eval::ml::King25EffectCountCombination::setUp(const Weights &weights)
 {
@@ -1841,6 +1843,15 @@ void osl::eval::ml::King25EffectCountCombination::setUp(const Weights &weights)
   {
     for (int s=0; s<NStages; ++s)
       table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::ml::King25EffectCountCombinationY::setUp(const Weights &weights)
+{
+  for (int i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      King25EffectCountCombination::y_table[i][s] = weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -1875,7 +1886,10 @@ King25EffectCountCombination::evalOne(const NumEffectState &state,
 				    state.countPiecesOnStand<BISHOP>(Defense) +
 				    state.countPiecesOnStand<GOLD>(Defense) +
 				    state.countPiecesOnStand<SILVER>(Defense));
-  MultiInt result = table[attack_count + 10 * defense_count];
+  const int y = (Attack == BLACK ? state.getKingPosition<Defense>().y() :
+		 10 - state.getKingPosition<Defense>().y());
+  MultiInt result = table[attack_count + 10 * defense_count] +
+    y_table[y - 1 + 9 * (attack_count + 10 * defense_count)];
   if (Attack == BLACK)
     return result;
   else

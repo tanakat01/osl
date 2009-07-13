@@ -963,6 +963,7 @@ namespace osl
 
       class King25EffectCountCombination
       {
+	friend class King25EffectCountCombinationY;
       public:
 	enum { ONE_DIM = 100, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -973,6 +974,13 @@ namespace osl
 	static MultiInt evalOne(const NumEffectState &state,
 				PieceMask king25);
 	static CArray<MultiInt, 100> table;
+	static CArray<MultiInt, 900> y_table;
+      };
+      class King25EffectCountCombinationY
+      {
+      public:
+	enum { ONE_DIM = 900, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
       };
     }
   }
