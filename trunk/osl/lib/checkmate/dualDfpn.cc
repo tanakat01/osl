@@ -456,20 +456,24 @@ DualDfpn::isLosingState(int node_limit, NumEffectState& state,
 void osl::checkmate::
 DualDfpn::writeRootHistory(const RepetitionCounter& counter,
 			   const MoveStack& moves,
-			   const SimpleState& /*state*/, Player attack)
+			   const SimpleState& state, Player attack)
 {
-  // TODO: 局面表をクリアしてしまうと忘れられる => DualDfpn 内で記憶するした方が良い
+  // TODO: 局面表をクリアしてしまうと忘れられる => DualDfpn 内で記憶した方が良い
   Dfpn& dfpn = local->dfpn[attack];
+  PieceStand white_stand(WHITE, state);
   for (int i=0; i<counter.checkCount(attack); ++i)
   {
     const HashKey& key = counter.history().top(i);
     if (key != counter.history().top(0)) // ignore current state
     {
-      dfpn.setIllegal(key);
+      dfpn.setIllegal(key, white_stand);
     }
     assert(moves.hasLastMove(i+1)); // oops, different index
     if (! moves.hasLastMove(i+1))
       break;
+    const Move last_move = moves.lastMove(i+1);
+    if (last_move.isNormal())
+      white_stand = white_stand.previousStand(WHITE, last_move);
   }
 }
 
