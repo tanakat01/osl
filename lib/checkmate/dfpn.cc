@@ -693,7 +693,7 @@ osl::checkmate::Dfpn::~Dfpn()
 {
 }
 
-void osl::checkmate::Dfpn::setIllegal(const HashKey& key)
+void osl::checkmate::Dfpn::setIllegal(const HashKey& key, PieceStand white_stand)
 {
   // path_table はDualDfpnでクリアされるのでこちらは現状ではおまじない
   LoopToDominance dummy;
@@ -703,8 +703,9 @@ void osl::checkmate::Dfpn::setIllegal(const HashKey& key)
   record->visiting = true;
 
   // こちらが重要
-  DfpnRecord result(key.blackStand(), PieceStand() /* XXX: white_stand */);
+  DfpnRecord result(key.blackStand(), white_stand);
   result.proof_disproof = ProofDisproof::NoCheckmate();
+  result.setDisproofPieces(key.isPlayerOfTurn(BLACK) ? key.blackStand() : white_stand);
   table->store(key, result);
 }
 
