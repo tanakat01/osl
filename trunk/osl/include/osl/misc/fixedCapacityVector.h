@@ -82,25 +82,26 @@ namespace osl
     void push_back(const T& e)
     {
       assert(index < Capacity);
-      std::_Construct(&elements()[index++],e);
+      std::_Construct(&elements()[index],e);
+      ++index;
     }
     template <class RangeIterator>
     void push_back(const RangeIterator& first, const RangeIterator& last);
     void pop_back() { 
-      std::_Destroy(&elements().elements[index]); // work around for range over in &elements[index]
       --index; 
+      std::_Destroy(&elements().elements[index+1]);
     }
     // 該当する部分のdestructorを呼ぶ
     void clear() { 
-      std::_Destroy(begin(),end());
       index = 0; 
+      std::_Destroy(begin(),end());
     }
 
     void erase(const T& e)
     {
       const iterator new_end = std::remove(begin(), end(), e);
-      std::_Destroy(new_end,end());
       index -= (end() - new_end);
+      std::_Destroy(new_end,end());
     }
 
     /** 重複する要素を取り除く */
@@ -108,8 +109,8 @@ namespace osl
     {
       std::sort(begin(),end());
       iterator last = std::unique(begin(), end());
-      std::_Destroy(last,end());
       index = (last - begin());
+      std::_Destroy(last,end());
     }
 
     size_t size() const { return index; }
@@ -150,9 +151,9 @@ template <class RangeIterator>
 void osl::misc::FixedCapacityVector<T,Capacity>::push_back(const RangeIterator& first, const RangeIterator& last)
 {
   iterator insert_point = end();
+  std::uninitialized_copy(first, last, insert_point);
   index += (last - first);
   assert(index <= Capacity);
-  std::uninitialized_copy(first, last, insert_point);
 }
 
 
