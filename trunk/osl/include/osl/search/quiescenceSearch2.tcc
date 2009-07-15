@@ -951,9 +951,7 @@ searchMain(QuiescenceRecord *record,
     const Move bestmove_in_record=record->bestMove();
     if (bestmove_in_record.isNormal())
     {
-      assert(state.state().template isAlmostValidMove<true>(record->bestMove())
-	     || state.abort(bestmove_in_record));
-      assert(state.state().template isAlmostValidMove<false>(record->bestMove()));
+      assert(state.state().template isAlmostValidMove<true>(bestmove_in_record));
       assert(moves.empty());
       moves.push_back(bestmove_in_record);
       if (examineMoves<P,has_record,false,UNKNOWN>
