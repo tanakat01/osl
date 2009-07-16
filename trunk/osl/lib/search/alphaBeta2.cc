@@ -409,6 +409,20 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
     if (parent->inCheck() || parent->threatmate().maybeThreatmate(alt(P)))
       checkmate_limit = std::max(checkmate_limit, (int)parent->nodeCount()/2+parent->checkmateNodes());
   }
+
+  // adjustment by time
+  int checkmate_afford = this->nodeAffordable();
+#ifdef OSL_SMP
+  checkmate_afford *= 1.5 / shared->max_threads;
+#endif
+  if (checkmate_limit > 100 && checkmate_limit > checkmate_afford) {
+#ifndef NDEBUG
+    if (checkmate_afford > 0)
+      std::cerr << "adjust checkmate near timeover " << checkmate_limit << " => " << checkmate_afford << "\n";
+#endif
+    checkmate_limit = checkmate_afford;
+  }
+
   if (true /*record_memorize*/)
     checkmate_limit = record->qrecord.checkmateNodesLeft(checkmate_limit);
 

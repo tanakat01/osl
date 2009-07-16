@@ -121,6 +121,17 @@ namespace osl
 	}
 	testAndUpdateNextTimeTest(node_count);
       }
+      int nodeAffordable() const
+      {
+	const MilliSeconds now = MilliSeconds::now();
+#ifdef OSL_USE_RACE_DETECTOR
+	Mutex::scoped_lock lk(shared_timer->mutex);
+#endif
+	const int nps = shared_timer->nps;
+	const double left 
+	  = (shared_timer->start_time + shared_timer->assigned.max - now).toSeconds();
+	return std::max(0, static_cast<int>(nps * left));
+      }
     private:
       void testAndUpdateNextTimeTest(int node_count);
     };
