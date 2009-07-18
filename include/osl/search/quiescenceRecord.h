@@ -51,6 +51,14 @@ namespace osl
 
     struct BestMoves : public FixedCapacityVector<Move,4>
     {
+      BestMoves()
+      {
+#ifdef OSL_SMP
+	for (size_t i=0; i<capacity(); ++i)
+	  push_back(Move());	// fill by invalid data
+	clear();
+#endif
+      }
       void add(Move m)
       {
 	if (! m.isNormal())
