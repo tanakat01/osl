@@ -91,7 +91,7 @@ namespace osl
     {
     private:
       SimpleState initialState;
-      std::string version;
+      std::string version, initial_comment;
       CArray<std::string,2> playerNames;
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
@@ -99,7 +99,17 @@ namespace osl
       Record();
       void init();
       void setVersion(const std::string& str);
-      const std::string& getVersion() const;
+      const std::string getVersion() const { return version; }
+      void addInitialComment(const std::string& comment)
+      {
+	if (! initial_comment.empty())
+	  initial_comment += "\n";
+	initial_comment += comment;
+      }
+      const std::string getInitialComment() const 
+      {
+	return initial_comment; 
+      }
       void setPlayer(Player player,const std::string& str);
       const std::string& getPlayer(Player player) const;
       void setInitialState(const SimpleState& state);

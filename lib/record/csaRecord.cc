@@ -70,6 +70,7 @@ namespace osl
 	  }
 	  return;
 	case '$': /* コメント行 */
+	  rec->addInitialComment(s.substr(1));
 	  return;
 	case 'V': /* バージョン番号 */
 	  rec->setVersion(s.substr(1));
