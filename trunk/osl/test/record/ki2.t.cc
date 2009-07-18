@@ -176,7 +176,7 @@ void Ki2Test::testShow()
     const Move m88h(Position(8,7), Position(8,8), PPAWN, 
 		    PTYPE_EMPTY, false, BLACK);
     const Move m88lu(Position(9,9), Position(8,8), PPAWN, 
-		    PTYPE_EMPTY, false, BLACK);
+		     PTYPE_EMPTY, false, BLACK);
     CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R8+K_K8+K_PPAWN+K_MIGI, 
 			 record::ki2::show(m88r, state));
     CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R8+K_K8+K_PPAWN+K_SUGU, 
@@ -426,6 +426,25 @@ void Ki2Test::testShow()
     const Move m33ke(Position(3,3), KNIGHT, BLACK);
     CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R3+K_K3+K_KNIGHT, 
 			 record::ki2::show(m33ke, state));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1+NK * +HI *  *  * -KI-OU-KY\n"
+			   "P2 * +FU *  *  *  * -KI-GI * \n"
+			   "P3-FU * -GI+UM-FU-FU *  * -FU\n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  * -KE * -KE *  *  * \n"
+			   "P6 *  *  *  * +FU *  *  *  * \n"
+			   "P7+FU * +KI+FU * +FU+FU+FU+FU\n"
+			   "P8 *  *  *  * +OU+KI * +GI * \n"
+			   "P9+KY-HI+GI *  *  *  * +KE+KY\n"
+			   "P+00KA00KY00FU00FU\n"
+			   "P-00FU00FU00FU00FU\n"
+			   "-\n").getInitialState());
+    const Move m57kn(Position(4,5), Position(5,7), 
+		     PKNIGHT, PTYPE_EMPTY, true, WHITE);
+    CPPUNIT_ASSERT_EQUAL(K_WHITE_SIGN+K_R5+K_K7+K_KNIGHT+K_HIDARI+K_NARU, 
+			 record::ki2::show(m57kn, state));
   }
 }
 
