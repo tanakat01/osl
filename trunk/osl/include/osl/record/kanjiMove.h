@@ -33,18 +33,24 @@ namespace osl
       /**
        * Convert a Japanese string (one token) to a move object
        */
-      const osl::Move strToMove(const std::string&, 
-                                const osl::NumEffectState& state, 
+      const Move strToMove(const std::string&, 
+                                const NumEffectState& state, 
                                 const Move& last_move) const;
       void setVerbose(bool verbose) {this->verbose = verbose;}
+
+      Position toPosition(const std::string&) const;
+      Ptype toPtype(const std::string&) const;
     private:
-      typedef std::list<osl::Move> found_moves_t;
+      typedef std::list<Move> found_moves_t;
       void selectCandidates(found_moves_t& found, 
                             std::string& str, 
                             const Position& to_pos,
                             const Player& player) const;
-      mutable osl::hash_map<const std::string, Position, boost::hash<const std::string> > str2position;
-      mutable osl::stl::hash_map<const std::string, osl::Ptype, boost::hash<const std::string> > str2piece;
+      typedef hash_map<std::string, Position, boost::hash<std::string> >
+      str2position_t;
+      str2position_t str2position;
+      typedef hash_map<std::string, Ptype, boost::hash<std::string> > str2piece_t;
+      str2piece_t str2piece;
       bool verbose;
     };
 

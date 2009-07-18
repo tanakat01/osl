@@ -253,6 +253,24 @@ KanjiMove::~KanjiMove()
 {
 }
 
+osl::Position osl::record::
+KanjiMove::toPosition(const std::string& s) const
+{
+  str2position_t::const_iterator p=str2position.find(s);
+  if (p == str2position.end())
+    return Position();
+  return p->second;
+}
+
+osl::Ptype osl::record::
+KanjiMove::toPtype(const std::string& s) const
+{
+  str2piece_t::const_iterator p=str2piece.find(s);
+  if (p == str2piece.end())
+    return Ptype();
+  return p->second;
+}
+
 void osl::record::
 KanjiMove::selectCandidates(found_moves_t& found, 
                             std::string& str,
@@ -357,19 +375,19 @@ KanjiMove::strToMove(const std::string& orig,
   }
   else
   {
-    to_pos = str2position[str.substr(0,4)];
+    to_pos = toPosition(str.substr(0,4));
     str.erase(0,4);
   }
 
   osl::Ptype ptype;
   if (str.substr(0,2) == K_NARU) // PLANCE, PKIGHT, PSILVER
   {
-    ptype = str2piece[str.substr(0,4)];
+    ptype = toPtype(str.substr(0,4));
     str.erase(0,4);
   }
   else
   {
-    ptype = str2piece[str.substr(0,2)];
+    ptype = toPtype(str.substr(0,2));
     str.erase(0,2);
   }
 

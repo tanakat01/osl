@@ -51,9 +51,6 @@ namespace record
   void Record::setVersion(const std::string& str){
     version=str;
   }
-  const std::string& Record::getVersion() const{
-    return version;
-  }
   void Record::setPlayer(Player player,const std::string& str){
     playerNames[player]=str;
   }
