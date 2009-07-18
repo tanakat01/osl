@@ -185,7 +185,7 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
     return ret;
   }
   const Position from = m.from(), to = m.to();
-  const Ptype ptype = m.ptype();
+  const Ptype ptype = m.oldPtype();
   const Player player = m.player();
   if (from.isPieceStand()) {
     ret += show(to) + show(ptype);
