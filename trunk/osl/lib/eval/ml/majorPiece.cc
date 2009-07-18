@@ -1,4 +1,5 @@
 #include "osl/eval/ml/majorPiece.h"
+#include "osl/mobility/rookMobility.h"
 #include <algorithm>
 using osl::MultiInt;
 
@@ -372,6 +373,7 @@ RookEffectPieceKingRelative::setUp(const Weights &weights)
 
 
 osl::misc::CArray<MultiInt, 256> osl::eval::ml::RookPromoteDefense::promote_defense_table;
+osl::misc::CArray<MultiInt, 144> osl::eval::ml::RookPromoteDefense::promote_defense_rook_table;
 
 void osl::eval::ml::RookPromoteDefense::setUp(const Weights &weights)
 {
@@ -379,6 +381,16 @@ void osl::eval::ml::RookPromoteDefense::setUp(const Weights &weights)
   {
     for (int s=0; s<NStages; ++s)
       promote_defense_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
+void osl::eval::ml::RookPromoteDefenseRookH::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      RookPromoteDefense::promote_defense_rook_table[i][s] =
+	weights.value(i + ONE_DIM*s);
   }
 }
 
@@ -403,6 +415,15 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	      const Piece effect_piece = state.getPieceOf(mask.takeOneBit());
 	      const int index = attacked.ptype() * 16 + effect_piece.ptype();
 	      result += promote_defense_table[index];
+	      if (effect_piece.ptype() == ROOK &&
+		  effect_piece.position().x() != rookPos.x())
+	      {
+		result +=
+		  promote_defense_rook_table[
+		    attacked.ptype() * 9 +
+		    mobility::RookMobility::countHorizontalAll<BLACK>(state,
+								      rook)];
+	      }
 	    }
 	  }
 	}
@@ -419,6 +440,15 @@ RookPromoteDefense::eval(const NumEffectState &state)
 	      const Piece effect_piece = state.getPieceOf(mask.takeOneBit());
 	      const int index = attacked.ptype() * 16 + effect_piece.ptype();
 	      result -= promote_defense_table[index];
+	      if (effect_piece.ptype() == ROOK &&
+		  effect_piece.position().x() != rookPos.x())
+	      {
+		result -=
+		  promote_defense_rook_table[
+		    attacked.ptype() * 9 +
+		    mobility::RookMobility::countHorizontalAll<WHITE>(state,
+								      rook)];
+	      }
 	    }
 	  }
 	}

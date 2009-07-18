@@ -287,12 +287,22 @@ namespace osl
 
       class RookPromoteDefense : public RookEffectBase
       {
+	friend class RookPromoteDefenseRookH;
       public:
 	enum { ONE_DIM = 256, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
 	static MultiInt eval(const NumEffectState &state);
       private:
 	static CArray<MultiInt, 256> promote_defense_table;
+	static CArray<MultiInt, 144> promote_defense_rook_table;
+      };
+
+      class RookPromoteDefenseRookH : public RookEffectBase
+      {
+      public:
+	enum { ONE_DIM = 144, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      private:
       };
 
       class BishopEffectBase

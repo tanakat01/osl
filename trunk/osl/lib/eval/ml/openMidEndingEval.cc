@@ -311,6 +311,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectCountCombination>(is);
   read_count += setUpOne<GoldSideMove>(is);
   read_count += setUpOne<King25EffectCountCombinationY>(is);
+  read_count += setUpOne<RookPromoteDefenseRookH>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
