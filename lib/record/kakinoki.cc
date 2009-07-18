@@ -63,8 +63,15 @@ namespace osl
       if (rv->getLastMove())
 	last_move = rv->getLastMove()->getMove();
       const Move m = kakinoki::strToMove(s, *state, last_move);
-      if (m.isNormal())
+      if (m.isNormal()) {
+	if (! state->isValidMove(m)) {
+	  std::ostringstream ss;
+	  ss << *state << s << "\n" << m;
+	  std::cerr << ss.str();
+	  throw KakinokiIOError(ss.str());
+	}	
 	rv->addMoveAndAdvance(m);
+      }
     }
   }
 }
@@ -102,6 +109,9 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
     ptype = Kanji_Move.toPtype(move_string.substr(cur,2));
     cur += 2;
   }
+  if (move_string.size() >= cur+2 && move_string.substr(cur,2)
+      == K_UTSU)
+    from = Position();
   
   bool is_promote = false;
   if (move_string.size() >= cur+2 && move_string.substr(cur,2) == K_NARU)
