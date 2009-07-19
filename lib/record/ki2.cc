@@ -161,6 +161,13 @@ const std::string osl::record::ki2::show(Position position)
 
 const std::string osl::record::ki2::show(Ptype ptype)
 {
+  switch (ptype) 
+  {
+  case PSILVER: case PKNIGHT: case PLANCE:
+    return K_NARU + StandardCharacters().kanji(unpromote(ptype));
+  default:
+    ;
+  }
   return StandardCharacters().kanji(ptype);
 }
 
