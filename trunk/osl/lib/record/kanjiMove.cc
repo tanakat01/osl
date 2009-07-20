@@ -360,7 +360,7 @@ KanjiMove::strToMove(const std::string& orig,
                      const osl::Move& last_move) const
 {
   std::string str(orig);
-  assert(orig.size() >= 4*2);
+  assert(orig.size() >= 4*2 || (str.substr(2,2) == K_ONAZI && orig.size() >= 3*2));
   const osl::Player player = str.substr(0,2) == K_BLACK_SIGN ? osl::BLACK : osl::WHITE;
   assert(player == state.getTurn());
   str.erase(0,2);
