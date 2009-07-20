@@ -20,6 +20,8 @@ osl::misc::CArray<int, 10125>
 osl::progress::ml::NewProgress::attack5x5_y_weight;
 osl::misc::CArray<int, 75>
 osl::progress::ml::NewProgress::effectstate_weight;
+osl::misc::CArray<int, 4284>
+osl::progress::ml::NewProgress::king_relative_weight;
 int osl::progress::ml::NewProgress::max_progress;
 bool osl::progress::ml::NewProgress::initialized_flag;
 
@@ -138,6 +140,14 @@ bool osl::progress::ml::NewProgress::setUp(const char *filename)
     int val;
     is >> val;
     attack5x5_y_weight[i] = val;
+    ++read_count;
+  }
+  weights.resetDimension(4284);
+  for (size_t i = 0; i < weights.dimension(); ++i)
+  {
+    int val;
+    is >> val;
+    king_relative_weight[i] = val;
     ++read_count;
   }
   {
@@ -326,6 +336,31 @@ int osl::progress::ml::NewProgress::attack5x5Value(
 	      promoted[attack], king_y)]);
 }
 
+int
+osl::progress::ml::NewProgress::calculatePieceKingRelativeBonus(
+  const NumEffectState &state)
+{
+  const CArray<Position,2> kings = {{ 
+      state.getKingPosition(BLACK),
+      state.getKingPosition(WHITE),
+    }};
+  int result = 0;
+  for (int i = 0; i < Piece::SIZE; ++i)
+  {
+    const Piece piece = state.getPieceOf(i);
+    if (piece.ptype() == osl::KING || !piece.isOnBoard())
+      continue;
+    Player pl = piece.owner();
+    const int index_attack = indexRelative(piece.owner(), kings[alt(pl)],
+					   piece);
+    const int index_defense = indexRelative(piece.owner(), kings[pl],
+					    piece) + 2142;
+    result += 
+      king_relative_weight[index_attack] + king_relative_weight[index_defense];
+  }
+  return result;
+}
+
 osl::progress::ml::NewProgress::NewProgress(
   const NumEffectState &state)
 {
@@ -362,6 +397,7 @@ osl::progress::ml::NewProgress::NewProgress(
 	stand_weight[Ptype_Table.getIndexMin(ptype) + j];
     }
   }
+  king_relative_value = calculatePieceKingRelativeBonus(state);
 }
 
 template<osl::Player P>
@@ -406,6 +442,53 @@ void osl::progress::ml::NewProgress::updateMain(
     const int value =
       stand_weight[(Ptype_Table.getIndexMin(ptype) + count - 1)];
     stand_progresses[altP] += value;
+  }
+  
+  if (king_move)
+  {
+    king_relative_value = calculatePieceKingRelativeBonus(new_state);
+  }
+  else
+  {
+    const CArray<Position,2> kings = {{ 
+	new_state.getKingPosition(BLACK),
+	new_state.getKingPosition(WHITE),
+      }};
+    if (!last_move.isDrop())
+    {
+      const int index_attack =
+	indexRelative<P>(kings[altP],
+			 last_move.oldPtype(), last_move.from());
+      const int index_defense =
+	indexRelative<P>(kings[P],
+			 last_move.oldPtype(), last_move.from()) + 2142;
+      king_relative_value -=
+	(king_relative_weight[index_attack] +
+	 king_relative_weight[index_defense]);
+    }
+    {
+      const int index_attack =
+	indexRelative<P>(kings[altP],
+			 last_move.ptype(), last_move.to());
+      const int index_defense =
+	indexRelative<P>(kings[P],
+			 last_move.ptype(), last_move.to()) + 2142;
+      king_relative_value +=
+	(king_relative_weight[index_attack] +
+	 king_relative_weight[index_defense]);
+    }
+    if (captured != PTYPE_EMPTY)
+    {
+      const int index_attack =
+	indexRelative<altP>(kings[P],
+			    captured, last_move.to());
+      const int index_defense =
+	indexRelative<altP>(kings[altP],
+			    captured, last_move.to()) + 2142;
+      king_relative_value -=
+	(king_relative_weight[index_attack] +
+	 king_relative_weight[index_defense]);
+    }
   }
 }
 

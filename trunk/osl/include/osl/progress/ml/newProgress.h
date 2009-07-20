@@ -23,10 +23,14 @@ namespace osl
 	static CArray<int, 75> effectstate_weight;
 	static CArray<int, 81*15*10> attack_relative;
 	static CArray<int, 81*15*10> defense_relative;
+	static CArray<int, 4284> king_relative_weight;
 	static int max_progress;
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;
 	CArray<int, 2> rook, bishop, gold, silver, promoted;
+	int king_relative_value;
+	static int calculatePieceKingRelativeBonus(
+	  const NumEffectState &state);
 	template <Player P>
 	static void progressOne(const NumEffectState &state,
 				int &attack, int &defense);
@@ -124,6 +128,29 @@ namespace osl
 	  return king_x - 1 + 5 * (x_diff + 4 +
 				   9 * (y_diff + 5 *  std::min(8, count)));
 	}
+	template <Player P>
+	static int indexRelative(const Position king,
+				 const Ptype ptype, const Position pos)
+	{
+	  const int x = std::abs(pos.x() - king.x());
+	  const int y = (king.y() - pos.y()) *
+	    (P == osl::BLACK ? 1 : -1) + 8;
+	  return (ptype - osl::PTYPE_PIECE_MIN) * 17 * 9 + (x * 17 + y);
+	}
+	static int indexRelative(const Player player, const Position king,
+				 const Piece piece)
+	{
+	  if (player == BLACK)
+	  {
+	    return indexRelative<BLACK>(king, piece.ptype(),
+					piece.position());
+	  }
+	  else
+	  {
+	    return indexRelative<WHITE>(king, piece.ptype(),
+					piece.position());
+	  }
+	}
       public:
 	NewProgress(const NumEffectState &state);
 	int progress() const
@@ -134,10 +161,11 @@ namespace osl
 			      attack5x5_progresses[1] +
 			      stand_progresses[0] + stand_progresses[1] +
 			      effect_progresses[0] + effect_progresses[1] +
-			      defenses[0] + defenses[1],
-			      max_progress-4), 0) / 4;
+			      defenses[0] + defenses[1] +
+			      king_relative_value,
+			      max_progress-16), 0) / 16;
 	}
-	static int maxProgress() { return max_progress / 4; }
+	static int maxProgress() { return max_progress / 16; }
 	template<Player P>
 	void updateSub(const NumEffectState &new_state, Move last_move);
 	void update(const NumEffectState &new_state, Move last_move){
@@ -164,8 +192,8 @@ namespace osl
 		       stand_progresses[playerToIndex(alt(p))] +
 		       effect_progresses[playerToIndex(alt(p))] +
 		       defenses[playerToIndex(alt(p))],
-		       max_progress-4), 0)
-	    / 4 / maxProgress());
+		       max_progress-16), 0)
+	    / 16 / maxProgress());
 	}
 	// p == attack player, alt(p) == king owner
 	const Progress16 progressAttack(Player p) const
@@ -177,8 +205,8 @@ namespace osl
 		       attack5x5_progresses[alt(p)] +
 		       stand_progresses[alt(p)] +
 		       effect_progresses[alt(p)],
-		       max_progress-4), 0)
-	    / 4 / maxProgress());
+		       max_progress-16), 0)
+	    / 16 / maxProgress());
 	}
 	// p == king owner (defense player)
 	const Progress16 progressDefense(Player p) const
@@ -186,8 +214,8 @@ namespace osl
 	  assert(maxProgress() > 0);
 	  return Progress16(
 	    16 * std::max(
-	      std::min(defenses[alt(p)], max_progress-4), 0)
-	    / 4 / maxProgress());
+	      std::min(defenses[alt(p)], max_progress-16), 0)
+	    / 16 / maxProgress());
 	}
 	static bool initialized()
 	{
