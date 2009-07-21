@@ -26,6 +26,9 @@ namespace osl
       const std::string show(Move);
       const std::string show(Position);
       char show(Ptype);
+
+      /** decorate capture by 'x', promote by '+', and unpromote by '=' */
+      const std::string showXP(Move);
     }
   } // record
 } // osl

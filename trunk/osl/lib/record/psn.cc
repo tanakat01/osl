@@ -51,6 +51,29 @@ show(Move m)
   return result;
 }
 
+const std::string osl::record::psn::
+showXP(Move m)
+{
+  const Position from = m.from();
+  const Position to = m.to();
+  if (from.isPieceStand())
+  {
+    std::string result = "X*";
+    result[0] = show(m.ptype());
+    result += show(to);
+    return result;
+  }
+  std::string result = show(from);
+  if (m.capturePtype() != PTYPE_EMPTY)
+    result += 'x';
+  result += show(to);
+  if (m.isPromote())
+    result += '+';
+  else if (from.canPromote(m.player()) || to.canPromote(m.player()))
+    result += '=';
+  return result;
+}
+
 
 const osl::Move osl::record::psn::
 strToMove(const std::string& str, const SimpleState& s)
