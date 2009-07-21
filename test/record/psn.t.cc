@@ -9,9 +9,11 @@ class PsnTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PsnTest);
   CPPUNIT_TEST(testMove);
+  CPPUNIT_TEST(testShowXP);
   CPPUNIT_TEST_SUITE_END();
- public:
+public:
   void testMove();
+  void testShowXP();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(PsnTest);
@@ -30,6 +32,19 @@ void PsnTest::testMove()
 
   const std::string psn76fu2 = psn::show(m76fu);
   CPPUNIT_ASSERT_EQUAL(psn76fu, psn76fu2);
+}
+
+void PsnTest::testShowXP()
+{
+  const Move m11kakunari = Move(Position(7,7), Position(1,1), PBISHOP, 
+				LANCE, true, BLACK);
+  const std::string psn11kakunari = "7gx1a+";
+  CPPUNIT_ASSERT_EQUAL(psn11kakunari, psn::showXP(m11kakunari));
+
+  const Move m11kakunarazu = Move(Position(7,7), Position(1,1), BISHOP, 
+				LANCE, false, BLACK);
+  const std::string psn11kakunarazu = "7gx1a=";
+  CPPUNIT_ASSERT_EQUAL(psn11kakunarazu, psn::showXP(m11kakunarazu));
 }
 
 /* ------------------------------------------------------------------------- */
