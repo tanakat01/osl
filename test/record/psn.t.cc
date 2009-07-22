@@ -45,6 +45,16 @@ void PsnTest::testShowXP()
 				LANCE, false, BLACK);
   const std::string psn11kakunarazu = "7gx1a=";
   CPPUNIT_ASSERT_EQUAL(psn11kakunarazu, psn::showXP(m11kakunarazu));
+
+  const Move m11kin = Move(Position(2,2), Position(1,1), GOLD, 
+			   LANCE, false, BLACK);
+  const std::string psn11kin = "2bx1a";
+  CPPUNIT_ASSERT_EQUAL(psn11kin, psn::showXP(m11kin));
+
+  const Move m11ou = Move(Position(2,2), Position(1,1), KING, 
+			   LANCE, false, BLACK);
+  const std::string psn11ou = "2bx1a";
+  CPPUNIT_ASSERT_EQUAL(psn11ou, psn::showXP(m11ou));
 }
 
 /* ------------------------------------------------------------------------- */
