@@ -69,7 +69,8 @@ showXP(Move m)
   result += show(to);
   if (m.isPromote())
     result += '+';
-  else if (from.canPromote(m.player()) || to.canPromote(m.player()))
+  else if (canPromote(m.ptype())
+	   && (from.canPromote(m.player()) || to.canPromote(m.player())))
     result += '=';
   return result;
 }
