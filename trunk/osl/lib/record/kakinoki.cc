@@ -170,14 +170,14 @@ InputStream::load(Record* rec)
 }
 
 osl::record::kakinoki::
-KakinokiFile::KakinokiFile(const std::string& fileName)
+KakinokiFile::KakinokiFile(const std::string& filename)
 {
-  std::ifstream ifs(fileName.c_str());
+  std::ifstream ifs(filename.c_str());
   if (! ifs)
   {
     const std::string msg = "KakinokiFile::KakinokiFile file cannot read ";
-    std::cerr << msg << fileName << "\n";
-    throw KakinokiIOError(msg + fileName);
+    std::cerr << msg << filename << "\n";
+    throw KakinokiIOError(msg + filename);
   }
   InputStream irs(ifs);
   irs.load(&rec);
@@ -208,7 +208,8 @@ KakinokiFile::isKakinokiFile(const std::string& filename)
   if (! is || ! getline(is, line)) 
     return false;
   misc::sjis2euc(line);
-  return line.find("Kifu for Windows") != line.npos;
+  return line.find("Kifu for Windows") != line.npos
+    || line.find(K_SENKEI) == 0;
 }
 
 // ;;; Local Variables:
