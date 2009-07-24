@@ -85,6 +85,7 @@ namespace osl
     const static std::string K_WHITE_STAND = K_WHITE + "\xBB\xFD\xB6\xF0"; // 後手持駒
     const static std::string K_TEAIWARI    = "\xBC\xEA\xB9\xE7\xB3\xE4"; // 手合割
     const static std::string K_PASS    = "\xA5\xD1\xA5\xB9"; // パス
+    const static std::string K_SENKEI = "\xC0\xEF\xB7\xBF";  // 戦型
 
   } // namespace record
 } // namespace osl
