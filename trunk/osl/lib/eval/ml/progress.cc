@@ -75,7 +75,9 @@ ProgressAttackDefenseAll::setUp(const Weights &weights)
       {
 	for (int bd = 0; bd < 16; ++bd)
 	{
-	  if (ba + wd < wa + bd)
+	  if (ba + wd < wa + bd ||
+	      (ba + wd == wa + bd &&
+	       ba <= wa))
 	  {
 	    table[index(Progress16(ba), Progress16(wd),
 			Progress16(wa), Progress16(bd))] =

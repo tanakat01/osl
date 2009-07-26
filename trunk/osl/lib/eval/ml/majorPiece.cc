@@ -659,7 +659,7 @@ BishopEffectPieceKingRelative::setUp(const Weights &weights)
 
 osl::misc::CArray<MultiInt, 32> osl::eval::ml::BishopHead::table;
 osl::misc::CArray<MultiInt, 4896> osl::eval::ml::BishopHead::king_table;
-
+osl::misc::CArray<MultiInt, 160> osl::eval::ml::BishopHead::x_table;
 
 void osl::eval::ml::BishopHead::setUp(const Weights &weights)
 {
@@ -694,6 +694,15 @@ BishopHeadKingRelative::setUp(const Weights &weights)
     }
 }
 
+void osl::eval::ml::BishopHeadX::setUp(const Weights &weights)
+{
+  for (size_t i = 0; i < ONE_DIM; ++i)
+  {
+    for (int s=0; s<NStages; ++s)
+      BishopHead::x_table[i][s] = weights.value(i + ONE_DIM*s);
+  }
+}
+
 MultiInt osl::eval::ml::
 BishopHead::eval(const NumEffectState &state)
 {
@@ -714,6 +723,7 @@ BishopHead::eval(const NumEffectState &state)
 				       std::abs(pos.x() - king.x()),
 				       pos.y() - king.y());
 	    result += king_table[index_k];
+	    result += x_table[indexX<BLACK>(ptypeo, pos.x())];
 	  }
 	}
       }
@@ -726,6 +736,7 @@ BishopHead::eval(const NumEffectState &state)
 				     std::abs(pos.x() - king.x()),
 				     pos.y() - king.y());
 	  result -= king_table[index_k];
+	  result -= x_table[indexX<WHITE>(ptypeo, pos.x())];
 	}
       }
     }
