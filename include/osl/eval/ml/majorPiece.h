@@ -428,6 +428,7 @@ namespace osl
       class BishopHead
       {
 	friend class BishopHeadKingRelative;
+	friend class BishopHeadX;
       public:
 	enum { ONE_DIM = 32, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
@@ -445,14 +446,34 @@ namespace osl
 	    }
 	  return (ptypeOIndex(ptypeO) * 9 + x_diff) * 17 + y_diff + 8;
 	}
+	template <Player P>
+	static int indexX(PtypeO ptypeO, int x)
+	{
+	  if (x > 5)
+	  {
+	    x = 10 - x;
+	  }
+	  if (P == WHITE && isPiece(ptypeO))
+	  {
+	    ptypeO = newPtypeO(alt(getOwner(ptypeO)), getPtype(ptypeO));
+	  }
+	  return x - 1 + 5 * ptypeOIndex(ptypeO);
+	}
 	static CArray<MultiInt, 32> table;
 	static CArray<MultiInt, 4896> king_table;
+	static CArray<MultiInt, 160> x_table;
       };
 
       class BishopHeadKingRelative
       {
       public:
 	enum { ONE_DIM = 4896, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+      class BishopHeadX
+      {
+      public:
+	enum { ONE_DIM = 160, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
       class KingRookBishop
