@@ -55,6 +55,13 @@ void PsnTest::testShowXP()
 			   LANCE, false, BLACK);
   const std::string psn11ou = "2bx1a";
   CPPUNIT_ASSERT_EQUAL(psn11ou, psn::showXP(m11ou));
+
+  const Move bpass = Move::PASS(BLACK);
+  const std::string psnpass = "pass";
+  CPPUNIT_ASSERT_EQUAL(psnpass, psn::showXP(bpass));
+
+  const Move wpass = Move::PASS(WHITE);
+  CPPUNIT_ASSERT_EQUAL(psnpass, psn::showXP(wpass));
 }
 
 /* ------------------------------------------------------------------------- */
