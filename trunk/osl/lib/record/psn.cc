@@ -54,6 +54,10 @@ show(Move m)
 const std::string osl::record::psn::
 showXP(Move m)
 {
+  if (m.isInvalid())
+    return "resign";  
+  if (m.isPass())
+    return "pass";
   const Position from = m.from();
   const Position to = m.to();
   if (from.isPieceStand())
