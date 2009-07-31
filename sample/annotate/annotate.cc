@@ -1,0 +1,112 @@
+/* annotate.cc
+ */
+#include "osl/annotate/facade.h"
+#include "osl/record/kakinoki.h"
+#include "osl/record/record.h"
+#include "osl/record/ki2.h"
+#include "osl/record/psn.h"
+#include "osl/apply_move/applyMove.h"
+#include <boost/program_options.hpp>
+#include <iostream>
+#include <iomanip>
+#include <sstream>
+#include <string>
+
+namespace po = boost::program_options;
+using namespace osl;
+
+void analyze_root(const NumEffectState& state, const vector<Move>& moves, int move_number);
+int main(int argc, char **argv)
+{
+  po::options_description options;
+  std::string filename;
+  size_t start;
+  options.add_options()
+    ("filename,f", po::value<std::string>(&filename),
+     "specify .kif or .ki2 file to be analyzed")
+    ("start,s", po::value<size_t>(&start)->default_value(35),
+     "skip first moves")
+    ("help,h", "Show help message");
+  po::variables_map vm;
+  try
+  {
+    po::store(po::parse_command_line(argc, argv, options), vm);
+    po::notify(vm);
+    if (vm.count("help")) {
+      std::cerr << "Usage: " << argv[0] << " [options] files" << std::endl;
+      std::cout << options << std::endl;
+      return 1;
+    }
+  }
+  catch (std::exception& e)
+  {
+    std::cerr << "error in parsing options" << std::endl
+	      << e.what() << std::endl;
+    std::cerr << options << std::endl;
+    return 1;
+  }
+  if (filename.empty())
+    return 1;
+  vector<Move> moves;
+  NumEffectState state;
+  try 
+  {
+    if (filename.find(".kif") == filename.size()-4) 
+    {
+      KakinokiFile file(filename);
+      moves = file.getRecord().getMoves();
+      state = file.getRecord().getInitialState();
+    } 
+    else if (filename.find(".ki2") == filename.size()-4) 
+    {
+      Ki2File file(filename);
+      moves = file.getRecord().getMoves();
+      state = file.getRecord().getInitialState();
+    }
+  }
+  catch (KakinokiIOError&) 
+  {
+    return 1;
+  }
+
+  for (size_t i=0; i<moves.size(); ++i) 
+  {
+    ApplyMoveOfTurn::doMove(state, moves[i]);
+    if (i < start) 
+      continue;
+    std::cerr << i << "\n";
+    analyze_root(state, moves, i+1);
+  }
+}
+
+void analyze_root(const NumEffectState& src, const vector<Move>& moves, int move_number)
+{
+  std::ostringstream ret, ret_en;
+  ret << "[(" << move_number << ") ";
+  ret_en << "[(" << move_number << ") ";
+  NumEffectState s;
+  if (move_number) 
+  {
+    for (int i=0; i<move_number-1; ++i)
+      ApplyMoveOfTurn::doMove(s, moves[i]);
+    ret << record::ki2::show(moves[move_number-1], s) << "]\n";
+    ret_en << record::psn::showXP(moves[move_number-1]) << "]\n";
+    ApplyMoveOfTurn::doMove(s, moves[move_number-1]);
+  }
+
+  std::string japanase_euc, english;
+  if (! annotate::match(src, moves, move_number-1, japanase_euc, english))
+    return;
+  ret << japanase_euc;
+  ret_en << english;
+  
+  // japanese
+  std::cout << ret.str() << std::endl;
+  // english
+  std::cout << ret_en.str() << std::endl;
+}
+
+// ;;; Local Variables:
+// ;;; mode:c++
+// ;;; c-basic-offset:2
+// ;;; End:
