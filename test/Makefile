@@ -76,7 +76,7 @@ EFFECT_UTIL_OBJS = pin.t.o additionalEffect.t.o unblockableCheck.t.o \
 	virtualPin.t.o
 MOBILITY_OBJS = countMobility.t.o rookMobility.t.o bishopMobility.t.o \
 	lanceMobility.t.o mobilityTable.t.o
-THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o
+THREATMATE_OBJS = kfendPredictor.t.o richPredictor.t.o treePredictor.t.o mlPredictor.t.o
 SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	searchRecorder.t.o simpleHashTable.t.o \
 	moveGenerator.t.o alphaBeta2.t.o \
