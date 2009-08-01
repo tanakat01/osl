@@ -6,6 +6,7 @@
 #include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
 #include <string>
+#include <iosfwd>
 
 namespace osl
 {
@@ -20,6 +21,8 @@ namespace osl
       {
       }
     };
+    std::ostream& operator<<(std::ostream&, Trivalent);
+    std::ostream& operator<<(std::ostream&, const SharedAnalyses&);
     class Analyzer
     {
     public:
@@ -28,6 +31,8 @@ namespace osl
 			 const NumEffectState& src, const vector<Move>& moves,
 			 int last_move,
 			 std::string& japanese_euc, std::string& english)=0;
+
+      static Trivalent isCheckmate(NumEffectState& state, Move& best_move, bool attack=true);
     };
     class CheckmateAnalyzer : public Analyzer
     {
@@ -36,6 +41,16 @@ namespace osl
 		 const NumEffectState& src, const vector<Move>& moves,
 		 int last_move,
 		 std::string& japanese_euc, std::string& english);
+    };
+    class EscapeFromCheck : public Analyzer
+    {
+    public:
+      bool match(SharedAnalyses&,
+		 const NumEffectState& src, const vector<Move>& moves,
+		 int last_move,
+		 std::string& japanese_euc, std::string& english);
+      static bool match(const NumEffectState& src, const vector<Move>& moves,
+			int last_move);
     };
     class ThreatmateAnalyzer : public Analyzer
     {

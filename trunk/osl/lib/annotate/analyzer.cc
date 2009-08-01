@@ -12,11 +12,18 @@
 
 const int checkmate_limit = 1000000/2;
 
-namespace osl
+std::ostream& osl::annotate::operator<<(std::ostream& os, Trivalent t)
 {
-  namespace annotate
-  {
-  }
+  static const CArray<const char*,3> str = {{
+      "False", "Unknown", "True",
+    }};
+  return os << str[t+1];
+}
+std::ostream& osl::annotate::operator<<(std::ostream& os, const SharedAnalyses& shared)
+{
+  return os << "checkmate? " << shared.checkmate
+	    << " threatmate? " << shared.threatmate
+	    << " escape_from_check? " << shared.escape_from_check;
 }
 
 osl::annotate::
@@ -24,26 +31,82 @@ Analyzer::~Analyzer()
 {
 }
 
+osl::annotate::Trivalent osl::annotate:: 
+Analyzer::isCheckmate(NumEffectState& state, Move& best_move, bool attack)
+{
+  checkmate::Dfpn dfpn;
+  checkmate::DfpnTable table(attack ? state.getTurn() : alt(state.getTurn()));
+  dfpn.setTable(&table);
+  const PathEncoding path(state.getTurn());
+  const ProofDisproof pdp
+    = attack
+    ? dfpn.hasCheckmateMove(state, HashKey(state), path, checkmate_limit, best_move)
+    : dfpn.hasEscapeMove(state, HashKey(state), path, checkmate_limit*2, Move::PASS(alt(state.getTurn())));
+  if (pdp.isCheckmateSuccess())
+    return True;
+  return pdp.isFinal() ? False : Unknown;
+}
+
+
+
 bool osl::annotate::
 CheckmateAnalyzer::match(SharedAnalyses& shared,
 			 const NumEffectState& src, const vector<Move>& moves,
 			 int last_move,
 			 std::string& japanese_euc, std::string& english)
 {
-  if (! src.inCheck() || last_move < 0)
+  if (! src.inCheck()) 
+  {
+    shared.checkmate = False;
     return false;
-    
-  DualDfpn dfpn;
+  }
   NumEffectState s(src);
-  const bool loss
-    = dfpn.isLosingState(checkmate_limit*2, s, HashKey(s), PathEncoding(s.getTurn()),
-			 moves[last_move]);
-  if (! loss) 
+  Move dummy;
+  shared.checkmate = isCheckmate(s, dummy, false);
+  if (shared.checkmate != True)
     return false;
-  shared.checkmate = True;
   japanese_euc += "詰み． ";
   english += "checkmate.  ";
   return true;
+}
+
+bool osl::annotate:: 
+EscapeFromCheck::match(SharedAnalyses& shared,
+		       const NumEffectState& src, const vector<Move>& moves,
+		       int last_move,
+		       std::string& japanese_euc, std::string& english)
+{
+  shared.escape_from_check = match(src, moves, last_move) ? True : False;
+  return false;
+}
+
+bool osl::annotate:: 
+EscapeFromCheck::match(const NumEffectState& src, const vector<Move>& moves,
+		       int last_move)
+{
+  if (last_move < 0) 
+    return false;
+  if (moves[last_move].ptype() == KING) 
+  {
+    if (src.hasEffectBy(src.getTurn(), moves[last_move].from()))
+      return true;
+    const PtypeO captured = moves[last_move].capturePtypeO();
+    if (src.hasEffectFromTo(captured, moves[last_move].to(),
+			    moves[last_move].from()))
+      return true;
+    return false;
+  }
+  const PieceMask pin = src.pin(alt(src.getTurn()));
+  if (pin.test(src.getPieceAt(moves[last_move].to()).number()))
+    return true;
+  if (moves[last_move].capturePtype() != PTYPE_EMPTY)
+  {
+    const PtypeO captured = moves[last_move].capturePtypeO();
+    if (src.hasEffectFromTo(captured, moves[last_move].to(),
+			    src.getKingPosition(alt(src.getTurn()))))
+      return true;
+  }
+  return false;
 }
 
 bool osl::annotate:: 
@@ -53,18 +116,16 @@ ThreatmateAnalyzer::match(SharedAnalyses& shared,
 			  std::string& japanese_euc, std::string& english)
 {
   if (src.inCheck())
+  {
+    shared.threatmate = False;
     return false;
-
+  }
   NumEffectState s(src);
   s.changeTurn();
-  checkmate::Dfpn dfpn;
-  checkmate::DfpnTable table(s.getTurn());
-  dfpn.setTable(&table);
   Move threatmate_move;
-  const ProofDisproof pdp
-    = dfpn.hasCheckmateMove(s, HashKey(s), PathEncoding(s.getTurn()),
-			    checkmate_limit, threatmate_move);
-  if (! pdp.isCheckmateSuccess())
+  shared.threatmate = isCheckmate(s, threatmate_move, true);
+  
+  if (shared.threatmate != True)
   {
     threatmate::MlPredictor predictor;
     if (last_move < 0 || predictor.probability(src, moves[last_move]) < 0.6)
@@ -74,48 +135,25 @@ ThreatmateAnalyzer::match(SharedAnalyses& shared,
     japanese_euc += K_KING + "は危険になってきたが";
     english += (src.getTurn() == BLACK) ? "Sente" : "Gote";
     english += "'s king seems to be in danger, ";
-    if (pdp.isFinal())
+    if (shared.threatmate == False)
     {
-      shared.threatmate = False;
       japanese_euc += "詰めろではない． ";
       english += "but is not in threatmate.  ";
     }
     else
     {
+      assert(shared.threatmate == Unknown);
       japanese_euc += "詰めろではなさそう． ";
       english += "but it is unclear whether he is in threatmate.  ";
     }
     return true;
   }
 
-  shared.threatmate = True;
-  bool escape_check = false;
-  if (last_move >= 0) 
+  if (shared.escape_from_check == True)
   {
-    if (moves[last_move].ptype() == KING) 
-    {
-      if (src.hasEffectBy(src.getTurn(), moves[last_move].from()))
-	escape_check = true;
-      else 
-      {
-	const PtypeO captured = moves[last_move].capturePtypeO();
-	if (src.hasEffectFromTo(captured, moves[last_move].to(),
-				moves[last_move].from()))
-	  escape_check = true;
-      }
-    }
-    else 
-    {
-      const PieceMask pin = src.pin(alt(src.getTurn()));
-      if (pin.test(src.getPieceAt(moves[last_move].to()).number()))
-	escape_check = true;
-    }
-  }
-  if (escape_check)
-  {
-    shared.escape_from_check = True;
     japanese_euc += "王手を回避して，";
   }
+  
   japanese_euc += record::ki2::show(threatmate_move, s) + "(以下)の詰めろ． ";
   english += (src.getTurn() == BLACK) ? "Sente" : "Gote";
   english += " is in threatmate (" + record::psn::showXP(threatmate_move) + ").  ";
@@ -129,7 +167,7 @@ CheckmateForCapture::match(SharedAnalyses& shared,
 			   int last_move,
 			   std::string& japanese_euc, std::string& english)
 {
-  if (last_move < 0)
+  if (last_move < 0 || shared.escape_from_check == True)
     return false;
   const Position last_to = history[last_move].to();
   if (! src.hasEffectBy(src.getTurn(), last_to))

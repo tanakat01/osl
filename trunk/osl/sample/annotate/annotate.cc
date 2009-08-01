@@ -20,11 +20,13 @@ int main(int argc, char **argv)
 {
   po::options_description options;
   std::string filename;
-  size_t start;
+  size_t start, end;
   options.add_options()
     ("filename,f", po::value<std::string>(&filename),
      "specify .kif or .ki2 file to be analyzed")
     ("start,s", po::value<size_t>(&start)->default_value(35),
+     "skip first moves")
+    ("end,e", po::value<size_t>(&end)->default_value(350),
      "skip first moves")
     ("help,h", "Show help message");
   po::variables_map vm;
@@ -72,10 +74,11 @@ int main(int argc, char **argv)
   for (size_t i=0; i<moves.size(); ++i) 
   {
     ApplyMoveOfTurn::doMove(state, moves[i]);
-    if (i < start) 
+    if (i+1 < start) 
       continue;
-    std::cerr << i << "\n";
     analyze_root(state, moves, i+1);
+    if (i+1 >= end) 
+      break;
   }
 }
 
