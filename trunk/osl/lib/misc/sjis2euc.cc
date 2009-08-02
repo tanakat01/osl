@@ -3,27 +3,37 @@
 
 #include "osl/misc/sjis2euc.h"
 #include <cctype>
-#include <vector>
+#include <cassert>
+#include <iostream>
 
-void osl::misc::sjis2euc(std::string& str)
+std::string osl::misc::sjis2euc(const std::string& str)
 {
-  if (str.empty()) return;
+  if (str.empty()) 
+    return str;
 
-  typedef std::vector<std::string::value_type> v_str;
-  v_str v(str.begin(), str.end());
+  std::string result;
+  result.reserve(str.size());
   size_t index = 0;
-  while (index < v.size())
+  while (index < str.size())
   {
-    unsigned char c1 = static_cast<unsigned char>(v[index++]);
-    if (!isascii(c1))
+    unsigned char c1 = str[index++];
+    if (0xa1 <= c1 && c1 <= 0xdf) // ignore hankaku-kana
+      continue;
+    if (isascii(c1)) 
     {
-      unsigned char c2 = static_cast<unsigned char>(v[index++]);
-      sjis2euc(c1, c2);
-      v[index-2] = c1;
-      v[index-1] = c2;
+      result.push_back(c1);
+      continue;
     }
+    
+    assert(index < str.size());
+    if (index >= str.size())
+      break;
+    unsigned char c2 = str[index++];
+    sjis2euc(c1, c2);
+    result.push_back(c1);
+    result.push_back(c2);
   }
-  str.assign(v.begin(), v.end());
+  return result;
 }
 
 /**
