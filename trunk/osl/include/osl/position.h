@@ -212,6 +212,10 @@ namespace osl
   {
     return ! (l == r);
   }
+  inline bool operator<(Position l, Position r)
+  {
+    return l.uintValue() < r.uintValue();
+  }
   std::ostream& operator<<(std::ostream&, Position);
 
 } // namespace osl

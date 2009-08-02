@@ -116,7 +116,7 @@ MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
 	blockLongEffect.o trapRook.o canAttackInNMoves.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \
 	csaRecord.o compactBoard.o miniBoard.o kanjiPrint.o usi.o kanjiMove.o \
-	ki2.o checkDuplicate.o kakinoki.o
+	ki2.o checkDuplicate.o kakinoki.o miniBoardChar50.o
 SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	searchRecorder.o sortCaptureMoves.o \
 	simpleHashTable.o quiescenceGenerator.o timeControl.o \

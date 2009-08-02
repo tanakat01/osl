@@ -35,7 +35,7 @@ void osl::game_playing::
 BookPlayer::setInitialState(const NumEffectState& state)
 {
   SimpleState usual(HIRATE);
-  valid_initial_position = (record::CompactBoard(state).isEqual(record::CompactBoard(usual)));
+  valid_initial_position = (record::CompactBoard(state) == record::CompactBoard(usual));
   if (book->isVerbose() && !valid_initial_position)
     std::cerr << "book: end" << "\n";
 }

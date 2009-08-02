@@ -230,7 +230,7 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
   const CompactBoard board_to_look_for(state_to_look_for);
   
   const CompactBoard start_state = getCompactBoard(getStartState());
-  if (start_state.isEqual(board_to_look_for))
+  if (start_state == board_to_look_for)
   {
     ret = getStartState();
     return ret;
@@ -265,7 +265,7 @@ WeightedBook::getStateIndex(const SimpleState& state_to_look_for,
       if (! states[nextIndex])
       {
         const CompactBoard state = getCompactBoard(nextIndex);
-        if (state.isEqual(board_to_look_for))
+        if (state == board_to_look_for)
         {
           ret = nextIndex;
           return ret;
