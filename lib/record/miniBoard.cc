@@ -88,9 +88,9 @@ namespace osl
           break;
         case KING:
           if (p.owner() == BLACK)
-            king_pieces[0] = static_cast<char>(position2Bits(p.position()));
+            king_pieces[0] = static_cast<char>(OPiece::position2Bits(p.position()));
           else
-            king_pieces[1] = static_cast<char>(position2Bits(p.position()));
+            king_pieces[1] = static_cast<char>(OPiece::position2Bits(p.position()));
           break;
         default:
           assert(false);
@@ -166,8 +166,8 @@ namespace osl
       {
 	state.setPiece(p->getOwner(), p->getPosition(), GOLD);
       }
-      state.setPiece(BLACK, bits2Position(king_pieces[0]), KING);
-      state.setPiece(WHITE, bits2Position(king_pieces[1]), KING);
+      state.setPiece(BLACK, OPiece::bits2Position(king_pieces[0]), KING);
+      state.setPiece(WHITE, OPiece::bits2Position(king_pieces[1]), KING);
       state.setTurn(turn);
 
       return state;

@@ -28,14 +28,14 @@ extern bool isShortTest;
 void CompactBoardTest::testBase64Encode(){
   const SimpleState state(HIRATE);
   const record::CompactBoard cb(state);
-  const std::string ret = record::toBase64(cb);
+  const std::string ret = cb.toBase64();
   const std::string answer = "__sAEf_6ABMACgAXAAsAGf_8ACH__gAi__oAIwAKACcADwAoAAwAKf_9ADH_-gAzAAoANwANADn_-QBB__oAQwAKAEcACQBJ__gAUf_6AFMACgBXAAgAWf_5AGH_-gBjAAoAZwAJAGn__QBx__oAcwAKAHcADQB5__wAgf__AIL_-gCDAAoAhwAOAIgADACJ__sAkf_6AJMACgCXAAsAmQAAAAA=";
   CPPUNIT_ASSERT_EQUAL(answer, ret);
 }
 
 void CompactBoardTest::testBase64Decode(){
   const std::string str = "__sAEf_6ABMACgAXAAsAGf_8ACH__gAi__oAIwAKACcADwAoAAwAKf_9ADH_-gAzAAoANwANADn_-QBB__oAQwAKAEcACQBJ__gAUf_6AFMACgBXAAgAWf_5AGH_-gBjAAoAZwAJAGn__QBx__oAcwAKAHcADQB5__wAgf__AIL_-gCDAAoAhwAOAIgADACJ__sAkf_6AJMACgCXAAsAmQAAAAA=";
-  const record::CompactBoard cb = record::fromBase64(str);
+  const record::CompactBoard cb = record::CompactBoard::fromBase64(str);
 
   const SimpleState answer(HIRATE);
   const SimpleState state = cb.getState();
@@ -62,7 +62,7 @@ void CompactBoardTest::testisEqual()
   
   const record::CompactBoard cb1(state1);
   const record::CompactBoard cb2(state2);
-  CPPUNIT_ASSERT(cb1.isEqual(cb2));
+  CPPUNIT_ASSERT(cb1 == cb2);
 }
 
 /* ------------------------------------------------------------------------- */

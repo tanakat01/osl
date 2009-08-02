@@ -24,7 +24,7 @@ namespace osl
       OPosition(const Piece& p)
       {
 	const Position pos = p.position();
-	const int bitPos = position2Bits(pos); // 8 bits
+	const int bitPos = OPiece::position2Bits(pos); // 8 bits
         int owner = 0;
         if (p.owner() == BLACK)
           owner = 0;
@@ -38,7 +38,7 @@ namespace osl
       }
       Position getPosition() const
       {
-        return bits2Position(value);
+        return OPiece::bits2Position(value);
       }
       Player getOwner() const
       {
