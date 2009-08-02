@@ -89,12 +89,21 @@ namespace osl
       : public misc::Align16New
 #endif
     {
+    public:
+      enum ResultType {
+	UNKNOWN=0,
+	BLACK_WIN=1,
+	WHITE_WIN=2,
+	SENNNICHITE=3,
+	JISHOGI=4,
+      };
     private:
       SimpleState initialState;
       std::string version, initial_comment;
       CArray<std::string,2> playerNames;
       vector<NodeRecord> nrs;
       vector<MoveRecord> mrs;
+      ResultType result;
     public:
       Record();
       void init();
@@ -127,6 +136,8 @@ namespace osl
 		    vector<SearchInfo>&) const;
       const NodeRecord* nodeOf(int index) const;
       const MoveRecord* moveOf(int index) const;
+      void setResult(ResultType new_result) { result = new_result; }
+      ResultType getResult() const { return result; }
     };
 
     class RecordVisitor;

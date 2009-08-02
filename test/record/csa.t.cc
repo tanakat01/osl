@@ -20,6 +20,7 @@ class CsaTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testSpeedGame );
 
   CPPUNIT_TEST( testSearchInfo );
+  CPPUNIT_TEST( testResult );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -36,6 +37,7 @@ class CsaTest : public CppUnit::TestFixture
   void testSpeedGame();
 
   void testSearchInfo();
+  void testResult();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CsaTest);
@@ -180,6 +182,54 @@ void CsaTest::testSpeed(){
 }
 
 void CsaTest::testSpeedGame(){
+}
+
+void CsaTest::testResult()
+{
+  {
+    const Record record(CsaString("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				  "P2 * -HI *  *  *  *  * -KA * \n"
+				  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				  "P4 *  *  *  *  *  *  *  *  * \n"
+				  "P5 *  *  *  *  *  *  *  *  * \n"
+				  "P6 *  *  *  *  *  *  *  *  * \n"
+				  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				  "P8 * +KA *  *  *  *  * +HI * \n"
+				  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				  "+\n"
+				  "+7776FU\n"
+				  "-8384FU\n").getRecord());
+    CPPUNIT_ASSERT_EQUAL(Record::UNKNOWN, record.getResult());
+  }
+  {
+    const Record record(CsaString("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				  "P2 * -HI *  *  *  *  * -KA * \n"
+				  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				  "P4 *  *  *  *  *  *  *  *  * \n"
+				  "P5 *  *  *  *  *  *  *  *  * \n"
+				  "P6 *  *  *  *  *  *  *  *  * \n"
+				  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				  "P8 * +KA *  *  *  *  * +HI * \n"
+				  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				  "+\n"
+				  "+7776FU\n"
+				  "%TORYO\n").getRecord());
+    CPPUNIT_ASSERT_EQUAL(Record::BLACK_WIN, record.getResult());
+  }
+  {
+    const Record record(CsaString("P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+				  "P2 * -HI *  *  *  *  * -KA * \n"
+				  "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
+				  "P4 *  *  *  *  *  *  *  *  * \n"
+				  "P5 *  *  *  *  *  *  *  *  * \n"
+				  "P6 *  *  *  *  *  *  *  *  * \n"
+				  "P7+FU+FU+FU+FU+FU+FU+FU+FU+FU\n"
+				  "P8 * +KA *  *  *  *  * +HI * \n"
+				  "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+				  "+\n"
+				  "%TORYO\n").getRecord());
+    CPPUNIT_ASSERT_EQUAL(Record::WHITE_WIN, record.getResult());
+  }
 }
 // ;;; Local Variables:
 // ;;; mode:c++

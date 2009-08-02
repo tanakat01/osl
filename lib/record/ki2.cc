@@ -106,7 +106,7 @@ InputStream::load(Record* rec)
   std::string line;
   while (std::getline(is, line)) 
   {
-    osl::misc::sjis2euc(line);
+    line = misc::sjis2euc(line);
     const ParseResult result = ki2ParseLine(rv, line, kmove);
     switch (result)
     {

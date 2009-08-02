@@ -143,6 +143,20 @@ namespace osl
 	  (rv->getLastMove())->setTime(atoi(s.c_str()+1));
 	  return;
 	case '%':
+	  if (s.find("%TORYO") == 0 || s.find("%ILLEGAL_MOVE") == 0)
+	    rec->setResult((state->getTurn() == BLACK) 
+			   ? Record::WHITE_WIN : Record::BLACK_WIN);
+	  else if (s.find("%SENNICHITE") == 0)
+	    rec->setResult(Record::SENNNICHITE);
+	  else if (s.find("%KACHI") == 0)
+	    rec->setResult((state->getTurn() == BLACK) 
+			   ? Record::BLACK_WIN : Record::WHITE_WIN);
+	  else if (s.find("%JISHOGI") == 0 || s.find("%HIKIWAKE") == 0)
+	    rec->setResult(Record::JISHOGI);
+	  else if (s.find("%+ILLEGAL_ACTION") == 0)
+	    rec->setResult(Record::WHITE_WIN);
+	  else if (s.find("%-ILLEGAL_ACTION") == 0)
+	    rec->setResult(Record::BLACK_WIN);
 	  return;
 	default:
 	  throw CsaIOError("unknown character in csaParseLine "+s);

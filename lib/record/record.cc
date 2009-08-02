@@ -39,6 +39,7 @@ namespace record
     nrs.clear();
     nrs.push_back(NodeRecord());
     initialState.init(HIRATE);
+    result = UNKNOWN;
   }
 
   void Record::load(IRecordStream& irs){

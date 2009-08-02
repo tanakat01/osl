@@ -84,9 +84,9 @@ namespace osl
     const static std::string K_BLACK_STAND = K_BLACK + "\xBB\xFD\xB6\xF0"; // 黎缄积娥
     const static std::string K_WHITE_STAND = K_WHITE + "\xBB\xFD\xB6\xF0"; // 稿缄积娥
     const static std::string K_TEAIWARI    = "\xBC\xEA\xB9\xE7\xB3\xE4"; // 缄圭充
-    const static std::string K_PASS    = "\xA5\xD1\xA5\xB9"; // パス
-    const static std::string K_SENKEI = "\xC0\xEF\xB7\xBF";  // 里房
-
+    const static std::string K_PASS        = "\xA5\xD1\xA5\xB9"; // パス
+    const static std::string K_SENKEI      = "\xC0\xEF\xB7\xBF";  // 里房
+    const static std::string K_TORYO       = "\xc5\xea\xce\xbb";  // 抨位
   } // namespace record
 } // namespace osl
 

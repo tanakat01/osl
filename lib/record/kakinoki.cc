@@ -23,7 +23,7 @@ namespace osl
       if (org.length()==0) 
 	return;
       std::string s = org;
-      misc::sjis2euc(s);
+      s = misc::sjis2euc(s);
       Record *record=rv->getRecord();
       SimpleState* state=rv->getState();
       if (s[0] == '*') 
@@ -50,6 +50,13 @@ namespace osl
 	  record->addInitialComment(s);
 	return;			// otherwise ignore
       }
+      if (s.find(K_TORYO) != s.npos)
+      {
+	record->setResult((state->getTurn() == BLACK)
+			  ? Record::WHITE_WIN : Record::BLACK_WIN);
+	return;
+      }
+
       {
 	// replace '(' and ')' with white space if exists
 	size_t p = s.find('(');
@@ -93,9 +100,6 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
   if (to == Position())		// resign?
     return Move();
   
-  if (is >> from_number) 
-    from = Position(from_number / 10, from_number % 10);
-
   Ptype ptype;
   size_t cur = 4;
   if (move_string.substr(cur,2) == K_NARU) // PLANCE, PKIGHT, PSILVER
@@ -112,6 +116,12 @@ kakinoki::strToMove(const std::string& s, const SimpleState& state, Move last_mo
   if (move_string.size() >= cur+2 && move_string.substr(cur,2)
       == K_UTSU)
     from = Position();
+  else 
+  {
+    if (! (is >> from_number))
+      throw KakinokiIOError("error in move from");
+    from = Position(from_number / 10, from_number % 10);
+  }
   
   bool is_promote = false;
   if (move_string.size() >= cur+2 && move_string.substr(cur,2) == K_NARU)
@@ -207,7 +217,7 @@ KakinokiFile::isKakinokiFile(const std::string& filename)
   std::string line;
   if (! is || ! getline(is, line)) 
     return false;
-  misc::sjis2euc(line);
+  line = misc::sjis2euc(line);
   return line.find("Kifu for Windows") != line.npos
     || line.find("KIFU") != line.npos
     || line.find(K_SENKEI) == 0;
