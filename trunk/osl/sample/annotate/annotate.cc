@@ -76,6 +76,7 @@ int main(int argc, char **argv)
     ApplyMoveOfTurn::doMove(state, moves[i]);
     if (i+1 < start) 
       continue;
+    std::cerr << i+1 << "\n";
     analyze_root(state, moves, i+1);
     if (i+1 >= end) 
       break;

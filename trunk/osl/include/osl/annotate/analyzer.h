@@ -15,9 +15,9 @@ namespace osl
     enum Trivalent { Unknown=0, True=1, False=-1 };
     struct SharedAnalyses
     {
-      Trivalent checkmate, threatmate, escape_from_check;
+      Trivalent checkmate, checkmate_win, threatmate, escape_from_check;
       SharedAnalyses()
-	: checkmate(Unknown), threatmate(Unknown), escape_from_check(Unknown)
+	: checkmate(Unknown), checkmate_win(Unknown), threatmate(Unknown), escape_from_check(Unknown)
       {
       }
     };
@@ -34,7 +34,17 @@ namespace osl
 
       static Trivalent isCheckmate(NumEffectState& state, Move& best_move, bool attack=true);
     };
+    /** 指した王手が正解で詰み */
     class CheckmateAnalyzer : public Analyzer
+    {
+    public:
+      bool match(SharedAnalyses&,
+		 const NumEffectState& src, const vector<Move>& moves,
+		 int last_move,
+		 std::string& japanese_euc, std::string& english);
+    };
+    /** 手番側が正しく指せば詰み */
+    class CheckmateWin : public Analyzer
     {
     public:
       bool match(SharedAnalyses&,
