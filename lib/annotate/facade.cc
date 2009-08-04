@@ -13,6 +13,7 @@ match(const NumEffectState& src, const vector<Move>& moves,
   if (! initialized) 
   {
     analyzers.push_back(new CheckmateAnalyzer);
+    analyzers.push_back(new CheckmateWin);
     analyzers.push_back(new EscapeFromCheck);
     analyzers.push_back(new CheckmateForCapture);
     analyzers.push_back(new ThreatmateAnalyzer);

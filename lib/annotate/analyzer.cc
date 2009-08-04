@@ -9,6 +9,7 @@
 #include "osl/record/psn.h"
 #include "osl/record/kanjiCode.h"
 #include "osl/threatmate/mlPredictor.h"
+#include "osl/eval/see.h"
 
 const int checkmate_limit = 1000000/2;
 
@@ -65,8 +66,37 @@ CheckmateAnalyzer::match(SharedAnalyses& shared,
   shared.checkmate = isCheckmate(s, dummy, false);
   if (shared.checkmate != True)
     return false;
-  japanese_euc += "詰み． ";
-  english += "checkmate.  ";
+  using namespace record;
+  japanese_euc += "詰みで";
+  japanese_euc += (src.getTurn() == BLACK) ? K_WHITE : K_BLACK;
+  japanese_euc += "の勝ち． ";
+  english += (src.getTurn() == BLACK) ? "Sente" : "Gote";
+  english += " can win by checkmate.  ";
+  return true;
+}
+
+bool osl::annotate::
+CheckmateWin::match(SharedAnalyses& shared,
+			 const NumEffectState& src, const vector<Move>& moves,
+			 int last_move,
+			 std::string& japanese_euc, std::string& english)
+{
+  if (src.inCheck()) 
+  {
+    shared.checkmate_win = False;
+    return false;
+  }
+  NumEffectState s(src);
+  Move checkmate_move;
+  shared.checkmate_win = isCheckmate(s, checkmate_move, true);
+  if (shared.checkmate_win != True)
+    return false;
+  using namespace record;
+  japanese_euc += (src.getTurn() == BLACK) ? K_WHITE : K_BLACK;
+  japanese_euc += K_KING;
+  japanese_euc += "は"+record::ki2::show(checkmate_move, s)+"(以下)詰み． ";
+  english += (src.getTurn() == BLACK) ? "Sente" : "Gote";
+  english += " wins by checkmate (" + record::psn::showXP(checkmate_move) + ").  ";
   return true;
 }
 
@@ -149,11 +179,15 @@ ThreatmateAnalyzer::match(SharedAnalyses& shared,
     return true;
   }
 
-  if (shared.escape_from_check == True)
+  if (shared.escape_from_check == True
+      && shared.checkmate_win != True)
   {
     japanese_euc += "王手を回避して，";
   }
   
+  using namespace record;
+  japanese_euc += (src.getTurn() == BLACK) ? K_BLACK : K_WHITE;
+  japanese_euc += K_KING + "は";
   japanese_euc += record::ki2::show(threatmate_move, s) + "(以下)の詰めろ． ";
   english += (src.getTurn() == BLACK) ? "Sente" : "Gote";
   english += " is in threatmate (" + record::psn::showXP(threatmate_move) + ").  ";
@@ -179,7 +213,7 @@ CheckmateForCapture::match(SharedAnalyses& shared,
       moves.push_back(all[i]);
   if (moves.empty())
     return false;
-  int safe_count = 0, checkmate_count = 0;
+  int safe_count = 0, checkmate_count = 0, see_plus_checkmate_count = 0;
   for (size_t i=0; i<moves.size(); ++i) 
   {
     DualDfpn dfpn;
@@ -189,8 +223,12 @@ CheckmateForCapture::match(SharedAnalyses& shared,
     const bool checkmate
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			    checkmate_move, moves[i]);
-    if (checkmate)
+    if (checkmate) 
+    { 
       ++checkmate_count;
+      if (See::see(src, moves[i]) > 0)
+	++see_plus_checkmate_count;
+    }
     else
       ++safe_count;
   }
@@ -203,10 +241,14 @@ CheckmateForCapture::match(SharedAnalyses& shared,
     english += " cannot capture this piece.  ";
     return true;
   }
-  japanese_euc = "取り方によっては詰がある． ";
-  english = ((src.getTurn() == BLACK) ? "Sente" : "Gote");
-  english += " is in danger.  ";
-  return true;
+  if (see_plus_checkmate_count)
+  {
+    japanese_euc = "取り方によっては詰がある． ";
+    english = ((src.getTurn() == BLACK) ? "Sente" : "Gote");
+    english += " is in danger.  ";
+    return true;
+  }
+  return false;
 }
 
 bool osl::annotate::
@@ -228,6 +270,16 @@ CheckmateForEscape::match(SharedAnalyses& shared,
   int safe_count = 0, checkmate_count = 0;
   for (size_t i=0; i<moves.size(); ++i) 
   {
+    // treat chuai as safe
+    const Position to = moves[i].to();
+    if (src.hasEffectBy(alt(src.getTurn()), to)
+	&& (src.countEffect(src.getTurn(), to)
+	    - (moves[i].isDrop() ? 0 : 1) == 0))
+    {
+      ++safe_count;
+      continue;
+    }
+
     DualDfpn dfpn;
     NumEffectState s(src);
     ApplyMoveOfTurn::doMove(s, moves[i]);
@@ -343,6 +395,10 @@ ThreatmateIfMorePieces::match(SharedAnalyses& shared,
   }
   if (! board_ptype.empty())
   {
+    if (! hand_ptype.empty())
+      japanese_euc += "あるいは";
+    else
+      japanese_euc += "仮に";
     japanese_euc += "質駒の";
     for (size_t i=0; i<board_ptype.size(); ++i)
       japanese_euc += ki2::show(board_ptype[i]);
@@ -350,7 +406,7 @@ ThreatmateIfMorePieces::match(SharedAnalyses& shared,
       japanese_euc += "のいずれか";
     japanese_euc += "が";
     japanese_euc += (src.getTurn() == BLACK) ? K_WHITE : K_BLACK;
-    japanese_euc += "の持駒だとすると";
+    japanese_euc += "の持駒であれば";
     japanese_euc += (src.getTurn() == BLACK) ? K_BLACK : K_WHITE;
     japanese_euc += K_KING + "に詰がある． ";
     const std::string turn = (src.getTurn() == BLACK) ? "Sente" : "Gote";
