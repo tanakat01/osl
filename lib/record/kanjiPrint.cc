@@ -138,7 +138,7 @@ void osl::record::ChangeShellColor::
 escColSet() const
 {
    if (!color.isValid()) return;
-   os << "\033[" << color << "m"; //Ê¸»ú¤ÎÂ°À­¤ò¥»¥Ã¥È¤¹¤ë
+   os << "\033[" << color << "m"; //æ–‡å­—ã®å±žæ€§ã‚’ã‚»ãƒƒãƒˆã™ã‚‹
 }
 
 void osl::record::ChangeShellColor::
@@ -217,7 +217,7 @@ print(const osl::state::SimpleState& state,
   }
   os << "+" << std::endl;
 
-  // »ý¤Á¶ð¤ÎÉ½¼¨
+  // æŒã¡é§’ã®è¡¨ç¤º
   os << K_BLACK_STAND << " ";
   for (unsigned int i=0; i<PieceStand::order.size(); ++i)
   {

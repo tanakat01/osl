@@ -15,7 +15,7 @@ namespace osl
   {
     
     /**
-     * ¼«¶Ì¤Î 8¶áËµ¤Ø¤Î¼ê
+     * è‡ªç‰ã® 8è¿‘å‚ã¸ã®æ‰‹
      * - includes the square where the King is, should rename to 9?
      * - if the king is on the edge, the area is centered.
      */
@@ -59,7 +59,7 @@ namespace osl
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       /**
-       * dropMove¤¬¼«»¦¼ê¤Ë¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
+       * dropMoveãŒè‡ªæ®ºæ‰‹ã«ãªã‚‹ã“ã¨ã¯ãªã„
        */
       void dropMove(Position to,Ptype ptype,Player p){
 	assert(p == P);

@@ -8,7 +8,7 @@ namespace osl
   namespace search
   {
     /**
-     * Ãµº÷ÌÚ¤ÎÊ¬ÀÏ
+     * æ¢ç´¢æœ¨ã®åˆ†æ
      */
     namespace analyzer
     {

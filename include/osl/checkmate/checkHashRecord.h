@@ -15,30 +15,30 @@
 
 /**
  * @def CHECK_PROPAGATE_BY_DOMINANCE
- * ÄêµÁ¤¹¤ë¤È¶ÉÌÌ¤ÎÍ¥±Û´Ø·¸¤òµ­²±¤·¡¤µÍ/ÉÔµÍ¤òÅÁÇÅ¤µ¤»¤ë 
+ * å®šç¾©ã™ã‚‹ã¨å±€é¢ã®å„ªè¶Šé–¢ä¿‚ã‚’è¨˜æ†¶ã—ï¼Œè©°/ä¸è©°ã‚’ä¼æ’­ã•ã›ã‚‹ 
  */
 #define CHECK_PROPAGATE_BY_DOMINANCE
 
 /**
  * @def CHECK_EXTRA_LIMIT_PROOF
- * ÆâÉô¥Î¡¼¥É¤ÎºÆÅ¸³«ÍŞÀ©¤Î¤¿¤á¤ÎÂç¤­¤á¤ÎïçÃÍ (Kishimoto2003?)
+ * å†…éƒ¨ãƒãƒ¼ãƒ‰ã®å†å±•é–‹æŠ‘åˆ¶ã®ãŸã‚ã®å¤§ãã‚ã®é–¾å€¤ (Kishimoto2003?)
  */
 #define CHECK_EXTRA_LIMIT_PROOF
 /**
  * @def CHECK_EXTRA_LIMIT_DISPROOF
- * ÆâÉô¥Î¡¼¥É¤ÎºÆÅ¸³«ÍŞÀ©¤Î¤¿¤á¤ÎÂç¤­¤á¤ÎïçÃÍ (Kishimoto2003?)
+ * å†…éƒ¨ãƒãƒ¼ãƒ‰ã®å†å±•é–‹æŠ‘åˆ¶ã®ãŸã‚ã®å¤§ãã‚ã®é–¾å€¤ (Kishimoto2003?)
  */
 #define CHECK_EXTRA_LIMIT_DISPROOF
 
 /**
  * @def CHECK_DELAY_UPWARDS
- * ¥µ¥¤¥¯¥ëÂĞºö (Kishimoto2003)
+ * ã‚µã‚¤ã‚¯ãƒ«å¯¾ç­– (Kishimoto2003)
  */
 #define CHECK_DELAY_UPWARDS
 
 /**
  * @def CHECK_ABSORB_LOOP
- * LoopDetection ¤ÎÅÁÇÅÀ©¸Â (bug 45)
+ * LoopDetection ã®ä¼æ’­åˆ¶é™ (bug 45)
  */
 // #define CHECK_ABSORB_LOOP
 
@@ -48,60 +48,60 @@ namespace osl
   {
     struct SameBoardList;
     /** 
-     * µÍ¾­´ı¤Ç¥Î¡¼¥É¤´¤È¤Ë¥Æ¡¼¥Ö¥ë¤ËÊİ»ı¤¹¤ë¥Ç¡¼¥¿
+     * è©°å°†æ£‹ã§ãƒãƒ¼ãƒ‰ã”ã¨ã«ãƒ†ãƒ¼ãƒ–ãƒ«ã«ä¿æŒã™ã‚‹ãƒ‡ãƒ¼ã‚¿
      */
     struct CheckHashRecord
     {
     private:
       ProofDisproof proof_disproof;
     public:
-      /** ¼êÈÖ¤Ë*ÈİÄêÅª*¤Ê·ë²Ì¤¬È½ÌÀ¤·¤¿»Ø¼ê¤ÎÃæ¤ÇºÇ¤âÅÔ¹ç¤¬ÎÉ¤¤·ë²Ì.
-       * Ã¢¤·¡¤ LoopDetection ¤Ï½ü¤¯
-       * TODO: ¥á¥â¥êÀáÌó: proof/disproof ¤Î¤É¤Á¤é¤«¤Ï¾ÊÎ¬²Ä
+      /** æ‰‹ç•ªã«*å¦å®šçš„*ãªçµæœãŒåˆ¤æ˜ã—ãŸæŒ‡æ‰‹ã®ä¸­ã§æœ€ã‚‚éƒ½åˆãŒè‰¯ã„çµæœ.
+       * ä½†ã—ï¼Œ LoopDetection ã¯é™¤ã
+       * TODO: ãƒ¡ãƒ¢ãƒªç¯€ç´„: proof/disproof ã®ã©ã¡ã‚‰ã‹ã¯çœç•¥å¯
        */
       ProofDisproof bestResultInSolved;
-      /** ¸½ºßÃµº÷Ãæ¤Î¥ê¥¹¥È */
+      /** ç¾åœ¨æ¢ç´¢ä¸­ã®ãƒªã‚¹ãƒˆ */
       CheckMoveList moves;
-      /** µÍ¤Î¾ì¹ç¤ÎµÍ¤Ş¤¹¼ê finalByDominance ¤Î¾ì¹ç¡¢ÊÌ¤Î¥Î¡¼¥É¤Î (solved)moves ¤ò»Ø¤¹¾ì¹ç¤¬¤¢¤ë*/
+      /** è©°ã®å ´åˆã®è©°ã¾ã™æ‰‹ finalByDominance ã®å ´åˆã€åˆ¥ã®ãƒãƒ¼ãƒ‰ã® (solved)moves ã‚’æŒ‡ã™å ´åˆãŒã‚ã‚‹*/
       CheckMove *bestMove;
-      /** ¿Æ¤Î°ì¤Ä¡¤¹çÎ®¤Î¸¡½Ğ¤Ë»È¤¦ */
-      CheckHashRecord *parent;	// root ¤Ï¤Ş¤È¤á¤é¤ì¤Æ¤¤¤ë¤Î¤ÇÃí°Õ
-      /** Í¥±Û´Ø·¸¤ÇµÍ/ÉÔµÍ¤¬Ê¬¤«¤Ã¤¿¾ì¹ç¤Ëµ­Ï¿ */
+      /** è¦ªã®ä¸€ã¤ï¼Œåˆæµã®æ¤œå‡ºã«ä½¿ã† */
+      CheckHashRecord *parent;	// root ã¯ã¾ã¨ã‚ã‚‰ã‚Œã¦ã„ã‚‹ã®ã§æ³¨æ„
+      /** å„ªè¶Šé–¢ä¿‚ã§è©°/ä¸è©°ãŒåˆ†ã‹ã£ãŸå ´åˆã«è¨˜éŒ² */
     private:
       const CheckHashRecord *final_by_dominance;
     public:
-      /** Æ±¤¸È×ÌÌ(»ı¶ğ¤¬°ã¤¦)¤Î¥ê¥¹¥È */
+      /** åŒã˜ç›¤é¢(æŒé§’ãŒé•ã†)ã®ãƒªã‚¹ãƒˆ */
       SameBoardList *sameBoards;
-      /** LoopDetection ´Ø·¸(¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¸õÊä) */
+      /** LoopDetection é–¢ä¿‚(ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³å€™è£œ) */
       TwinList twins;
     private:
-      /** ¸½ºß¤Î¶ÉÌÌ¤Î»ı¶ğ */
+      /** ç¾åœ¨ã®å±€é¢ã®æŒé§’ */
       PieceStand black_stand, white_stand;
-      /** ¾ÚÌÀ¶ğ¤Ş¤¿¤ÏÈ¿¾Ú¶ğ: µÍ(ÉÔµÍ)¤Î¾ì¹ç¤Î¤ß¥»¥Ã¥È¤µ¤ì¤ë */
+      /** è¨¼æ˜é§’ã¾ãŸã¯åè¨¼é§’: è©°(ä¸è©°)ã®å ´åˆã®ã¿ã‚»ãƒƒãƒˆã•ã‚Œã‚‹ */
       PieceStand proof_disproof_pieces;
     public:
-      /** root ¤«¤é¤ÎºÇÃ»¥Ñ¥¹¤Îµ÷Î¥ */
+      /** root ã‹ã‚‰ã®æœ€çŸ­ãƒ‘ã‚¹ã®è·é›¢ */
       signed short distance;
-      /** ¸½ºßÂĞ¾İ¤È¤¹¤ë»Ø¼ê¤Î¼ïÎà */
+      /** ç¾åœ¨å¯¾è±¡ã¨ã™ã‚‹æŒ‡æ‰‹ã®ç¨®é¡ */
       MoveFilter filter;
-      // ¤³¤ÎÊÕ¤Îbool ¤Ï¸å¤Çbit field ¤Ë¤¹¤ë¤³¤È¤ò»î¤¹
-      /** ¼«¿È¤Ç¹çÎ®¤Î¾ì¹ç¿¿ */
+      // ã“ã®è¾ºã®bool ã¯å¾Œã§bit field ã«ã™ã‚‹ã“ã¨ã‚’è©¦ã™
+      /** è‡ªèº«ã§åˆæµã®å ´åˆçœŸ */
       bool isConfluence;
-      /** ¿¿¤Ê¤é sum ¤ÎÂå¤ï¤ê¤Ëmax ¤ò¼è¤ë (loop/dag ÂĞºö) */
+      /** çœŸãªã‚‰ sum ã®ä»£ã‚ã‚Šã«max ã‚’å–ã‚‹ (loop/dag å¯¾ç­–) */
       bool useMaxInsteadOfSum;
-      /** Ãµº÷Ãæ¤Ë½ñ¤­´¹¤¨¤é¤ì¤ë */
+      /** æ¢ç´¢ä¸­ã«æ›¸ãæ›ãˆã‚‰ã‚Œã‚‹ */
       bool isVisited;
-      /** ³ÁÌÚ2005 */
+      /** æŸ¿æœ¨2005 */
       bool false_branch_candidate;
       bool false_branch;
     private:
       enum ProofPiecesType {
 	UNSET = 0, PROOF, DISPROOF,
       };
-      /** proof (disproof) pieces ¤ò¥»¥Ã¥È¤·¤¿¤«¤É¤¦¤«. */
+      /** proof (disproof) pieces ã‚’ã‚»ãƒƒãƒˆã—ãŸã‹ã©ã†ã‹. */
       char proof_pieces_type;
     public:
-      /** proofDisproof ¤Î½é´üÃÍ. Í¥±Û´Ø·¸¤¬¸«¤Ä¤«¤Ã¤¿¤é¾å½ñ¤­¤µ¤ì¤ë */
+      /** proofDisproof ã®åˆæœŸå€¤. å„ªè¶Šé–¢ä¿‚ãŒè¦‹ã¤ã‹ã£ãŸã‚‰ä¸Šæ›¸ãã•ã‚Œã‚‹ */
       static const ProofDisproof initialProofDisproof()
       {
 	return ProofDisproof(1,1);
@@ -180,7 +180,7 @@ namespace osl
       void setFinalByDominance(const CheckHashRecord *dominance) 
       { 
 	check_assert((dominance == 0) || dominance->final_by_dominance == 0);
-	// ¾ÚÌÀ¶ğ/È¿¾Ú¶ğ¤ò¥»¥Ã¥È¤·¤Æ¤«¤é
+	// è¨¼æ˜é§’/åè¨¼é§’ã‚’ã‚»ãƒƒãƒˆã—ã¦ã‹ã‚‰
 	check_assert((dominance == 0) || proof_pieces_type);
 	final_by_dominance = dominance;
       }
@@ -199,7 +199,7 @@ namespace osl
 	proof_pieces_type = PROOF;
 	proof_disproof_pieces = new_stand;
       }
-      /** bestMove ¤ò¤â¤È¤Ë¾ÚÌÀ¶ğ¤òÀßÄê */
+      /** bestMove ã‚’ã‚‚ã¨ã«è¨¼æ˜é§’ã‚’è¨­å®š */
       void setProofPiecesAttack(Player attacker)
       {
 	check_assert(bestMove && bestMove->record);
@@ -215,7 +215,7 @@ namespace osl
 	proof_pieces_type = DISPROOF;
 	proof_disproof_pieces = new_stand;
       }
-      /** bestMove ¤ò¤â¤È¤ËÈ¿¾Ú¶ğ¤òÀßÄê */
+      /** bestMove ã‚’ã‚‚ã¨ã«åè¨¼é§’ã‚’è¨­å®š */
       void setDisproofPiecesDefense(Player defense)
       {
 	check_assert(bestMove && bestMove->record);
@@ -264,7 +264,7 @@ namespace osl
       template <Player Attacker>
       void propagateNoCheckmateRecursive();
     public:
-      /** µÍ¤Î»ş¤Ë proofDisproof ¤òÀßÄê¤·¡¤¤µ¤é¤ËÍ¥±Û´Ø·¸¤¬¤¢¤ë¶ÉÌÌ¤ËÅÁÇÅ */
+      /** è©°ã®æ™‚ã« proofDisproof ã‚’è¨­å®šã—ï¼Œã•ã‚‰ã«å„ªè¶Šé–¢ä¿‚ãŒã‚ã‚‹å±€é¢ã«ä¼æ’­ */
       template <Player Attacker>
       void propagateCheckmate(ProofDisproof pdp)
       {
@@ -275,7 +275,7 @@ namespace osl
 	  propagateCheckmateRecursive<Attacker>();
 #endif
       }
-      /** ÉÔµÍ¤Î»ş¤Ë proofDisproof ¤òÀßÄê¤·¡¤¤µ¤é¤ËÍ¥±Û´Ø·¸¤¬¤¢¤ë¶ÉÌÌ¤ËÅÁÇÅ */
+      /** ä¸è©°ã®æ™‚ã« proofDisproof ã‚’è¨­å®šã—ï¼Œã•ã‚‰ã«å„ªè¶Šé–¢ä¿‚ãŒã‚ã‚‹å±€é¢ã«ä¼æ’­ */
       template <Player Attacker>
       void propagateNoCheckmate(ProofDisproof pdp)
       {
@@ -288,24 +288,24 @@ namespace osl
 #endif
       }
     public:
-      /** ¿Æ¤¬Åù¤·¤¤¤³¤È¤ò³ÎÇ§ */
+      /** è¦ªãŒç­‰ã—ã„ã“ã¨ã‚’ç¢ºèª */
       void confirmParent(CheckHashRecord *parent)
       {
 	check_assert(this->parent && parent);
 	if (this->parent != parent)
 	{
 	  isConfluence = true;
-	  this->parent = parent;	// ¾å½ñ¤­
+	  this->parent = parent;	// ä¸Šæ›¸ã
 	  this->distance = std::min(parent->distance+1, (int)this->distance);
 	}
       }
       /**
-       * ¹¶·âÂ¦¤Î moves ¤ò°ìÄÌ¤êÄ¯¤á¡¤³Æ¼ï(dis)proof number ¤ò½¸·×¤·¡¤ºÇÁ±¤Î¼ê¤ò bestChild ¤ËÊİÂ¸¤¹¤ë.
+       * æ”»æ’ƒå´ã® moves ã‚’ä¸€é€šã‚Šçœºã‚ï¼Œå„ç¨®(dis)proof number ã‚’é›†è¨ˆã—ï¼Œæœ€å–„ã®æ‰‹ã‚’ bestChild ã«ä¿å­˜ã™ã‚‹.
        * 
-       * - NoEscape ¤è¤ê Checkmate ¤òÁª¤Ö
-       * @return È¿¾Ú¤µ¤ì¤Æ¤¤¤Ê¤¤»Ò¶¡¤Î proof number ¤Î¤À¤¤¤¿¤¤¤ÎÊ¿¶Ñ
-       * @param bestResultInSolved (bestChild==0) ¤Î»ş¤Ë¡¤¤â¤Ã¤È¤â¤Ş¤·¤Êpdp.
-       *  LoopDetection ¤ò´Ş¤à
+       * - NoEscape ã‚ˆã‚Š Checkmate ã‚’é¸ã¶
+       * @return åè¨¼ã•ã‚Œã¦ã„ãªã„å­ä¾›ã® proof number ã®ã ã„ãŸã„ã®å¹³å‡
+       * @param bestResultInSolved (bestChild==0) ã®æ™‚ã«ï¼Œã‚‚ã£ã¨ã‚‚ã¾ã—ãªpdp.
+       *  LoopDetection ã‚’å«ã‚€
        */
       unsigned int selectBestAttackMove(const PathEncoding& path,
 					const TwinTable& table,
@@ -315,7 +315,7 @@ namespace osl
 					unsigned int& currentBestDisproofNumber,
 					ProofDisproof& bestResultInSolved,
 					CheckMove *&bestChild);
-      // TODO: ¤«¤Ã¤³°­¤¤¤Î¤Ç²¿¤È¤«¤¹¤ë
+      // TODO: ã‹ã£ã“æ‚ªã„ã®ã§ä½•ã¨ã‹ã™ã‚‹
       unsigned int selectBestAttackMoveMain(const PathEncoding& path,
 					    const TwinTable& table,
 					    unsigned int& currentBestProofNumber,
@@ -325,12 +325,12 @@ namespace osl
 					    ProofDisproof& bestResultInSolved,
 					    CheckMove *&bestChild);
       /**
-       * ËÉ¸æÂ¦¤Î moves ¤ò°ìÄÌ¤êÄ¯¤á¡¤³Æ¼ï(dis)proof number ¤ò½¸·×¤·¡¤ºÇÁ±¤Î¼ê¤ò bestChild ¤ËÊİÂ¸¤¹¤ë.
+       * é˜²å¾¡å´ã® moves ã‚’ä¸€é€šã‚Šçœºã‚ï¼Œå„ç¨®(dis)proof number ã‚’é›†è¨ˆã—ï¼Œæœ€å–„ã®æ‰‹ã‚’ bestChild ã«ä¿å­˜ã™ã‚‹.
        * 
-       * final¤Ç¤Ê¤¤»ş¡¤proof number ¤¬Æ±¤¸¤Ê¤édisproof number ¤¬¾®¤µ¤¤Êı¤òÁª¤Ö
-       * - Checkmate ¤è¤ê NoEscape ¤òÁª¤Ö (ÂÇÊâµÍ¤Î²ÄÇ½À­¤¬¤¢¤ë¤«¤é)
-       * @param bestResultInSolved (bestChild==0) ¤Î»ş¤Ë¡¤¤â¤Ã¤È¤â¤Ş¤·¤Êpdp
-       * @return ¾ÚÌÀ¤µ¤ì¤Æ¤¤¤Ê¤¤»Ò¶¡¤Î disproof number ¤Î¤À¤¤¤¿¤¤¤ÎÊ¿¶Ñ
+       * finalã§ãªã„æ™‚ï¼Œproof number ãŒåŒã˜ãªã‚‰disproof number ãŒå°ã•ã„æ–¹ã‚’é¸ã¶
+       * - Checkmate ã‚ˆã‚Š NoEscape ã‚’é¸ã¶ (æ‰“æ­©è©°ã®å¯èƒ½æ€§ãŒã‚ã‚‹ã‹ã‚‰)
+       * @param bestResultInSolved (bestChild==0) ã®æ™‚ã«ï¼Œã‚‚ã£ã¨ã‚‚ã¾ã—ãªpdp
+       * @return è¨¼æ˜ã•ã‚Œã¦ã„ãªã„å­ä¾›ã® disproof number ã®ã ã„ãŸã„ã®å¹³å‡
        */
       unsigned int selectBestDefenseMove(const PathEncoding& path,
 					 const TwinTable& table,
@@ -340,7 +340,7 @@ namespace osl
 					 unsigned int& currentBestProofNumber,
 					 ProofDisproof& bestResultInSolved,
 					 CheckMove *&bestChild);
-      /** @param dumpDepth 1 °Ê¾å¤Î»ş¤Ë bestMove ¤òºÆµ¢Åª¤Ëdump¤¹¤ë. */
+      /** @param dumpDepth 1 ä»¥ä¸Šã®æ™‚ã« bestMove ã‚’å†å¸°çš„ã«dumpã™ã‚‹. */
       void dump(std::ostream& os, int dumpDepth) const; 
       void dump(int dumpDepth=1) const; 
 
@@ -356,7 +356,7 @@ namespace osl
 	bestResultInSolved = bestResultInSolved.betterForDefense(pdp);
       }
       /**
-       * @param isAttack ¹¶Êı¤Î¥Î¡¼¥É¤«¤É¤¦¤«
+       * @param isAttack æ”»æ–¹ã®ãƒãƒ¼ãƒ‰ã‹ã©ã†ã‹
        */
       void addToSolved(CheckMove& move, const ProofDisproof& pdp,
 		       bool isAttack)
@@ -463,9 +463,9 @@ namespace osl
 	return;
       }
       /**
-       * Á´¤Æ¤Îtwin entry ¤òÄ´¤Ù¤Æ¡¤loop¤¬¤¢¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë.
-       * path ¤Ç this ¤ËÅşÃ£¤·¤¿»ş¤Ë LoopDetection ¤Ê¤é¤Ğ TwinEntry¤òÊÖ¤¹
-       * TODO: °ì¼êÀè¤Î¸¡º÷¤¬¤Û¤È¤ó¤É¤Ê¤Î¤Ç¡¤°ì¼êÁ°¤Î¤â¤Î¤òÊİÂ¸¤¹¤ë¤Î¤¬ÎÉ¤¤?
+       * å…¨ã¦ã®twin entry ã‚’èª¿ã¹ã¦ï¼ŒloopãŒã‚ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹.
+       * path ã§ this ã«åˆ°é”ã—ãŸæ™‚ã« LoopDetection ãªã‚‰ã° TwinEntryã‚’è¿”ã™
+       * TODO: ä¸€æ‰‹å…ˆã®æ¤œç´¢ãŒã»ã¨ã‚“ã©ãªã®ã§ï¼Œä¸€æ‰‹å‰ã®ã‚‚ã®ã‚’ä¿å­˜ã™ã‚‹ã®ãŒè‰¯ã„?
        */
       const TwinEntry* findLoop(const PathEncoding& path, 
 				const TwinTable& table) const
@@ -479,8 +479,8 @@ namespace osl
 	return table.findTwin(path);
       }
       /**
-       * twin list ¤òÄ´¤Ù¤Æ¡¤loop¤¬¤¢¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë.
-       * simulation ¤Î¾ì¹ç¤Ï¡¤twin list ¤Ë¤¢¤ë¥ë¡¼¥×¤À¤±¤òÂĞ¾İ¤È¤¹¤ì¤ĞÎÉ¤¤
+       * twin list ã‚’èª¿ã¹ã¦ï¼ŒloopãŒã‚ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹.
+       * simulation ã®å ´åˆã¯ï¼Œtwin list ã«ã‚ã‚‹ãƒ«ãƒ¼ãƒ—ã ã‘ã‚’å¯¾è±¡ã¨ã™ã‚Œã°è‰¯ã„
        */
       const TwinEntry* findLoopInList(const PathEncoding& path) const
       {

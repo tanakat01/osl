@@ -80,19 +80,19 @@ namespace osl
       };
 
       /**
-       * State¤ÈOBMove¤òÊİ»ı¤¹¤ë.
-       * State¤Ïvector<OBMove>¤È¹õ¤«¤é¸«¤¿winCount, loseCount¤òÊİ»ı¤¹¤ë
-       * OBMove¤ÏMove¤È¤½¤ÎMove¤òºÎÍÑ¤·¤¿»ş¤ÎState¤Îindex
-       * ¥Õ¥¡¥¤¥ë·Á¼°
-       * state¿ô - 4byte
-       * State - 16byte * state¿ô
-       *   + ¹õ¤ÎwinCount
-       *   + Çò¤ÎwinCount
-       *   + OBMove¤Î¿ô 
-       *   + OBMove¤Î³«»Ïindex
-       * OBMove - 8byte * OBMove¿ô
+       * Stateã¨OBMoveã‚’ä¿æŒã™ã‚‹.
+       * Stateã¯vector<OBMove>ã¨é»’ã‹ã‚‰è¦‹ãŸwinCount, loseCountã‚’ä¿æŒã™ã‚‹
+       * OBMoveã¯Moveã¨ãã®Moveã‚’æ¡ç”¨ã—ãŸæ™‚ã®Stateã®index
+       * ãƒ•ã‚¡ã‚¤ãƒ«å½¢å¼
+       * stateæ•° - 4byte
+       * State - 16byte * stateæ•°
+       *   + é»’ã®winCount
+       *   + ç™½ã®winCount
+       *   + OBMoveã®æ•° 
+       *   + OBMoveã®é–‹å§‹index
+       * OBMove - 8byte * OBMoveæ•°
        *   + Move (4byte)
-       *   + State¤Îindex
+       *   + Stateã®index
        */
       class WinCountBook
       {
@@ -135,7 +135,7 @@ namespace osl
       }
 
       /**
-       * WMove¤ÎWeight¤Ë¤è¤ësort
+       * WMoveã®Weightã«ã‚ˆã‚‹sort
        */
       struct WMoveSort : public std::binary_function<WMove, WMove, bool>
       {
@@ -146,7 +146,7 @@ namespace osl
       };
 
       /**
-       * WMove¤ÎMove¤Ë¤è¤ësort
+       * WMoveã®Moveã«ã‚ˆã‚‹sort
        */
       struct WMoveMoveSort : public std::binary_function<WMove, WMove, bool>
       {
@@ -157,7 +157,7 @@ namespace osl
       };
 
       /**
-       * WMove¤ÎWeight¤ÈMove¤Ë¤è¤ësort
+       * WMoveã®Weightã¨Moveã«ã‚ˆã‚‹sort
        */
       struct WMoveWeightMoveSort : public std::binary_function<WMove, WMove, bool>
       {
@@ -170,25 +170,25 @@ namespace osl
       };
 
       /**
-       * State¤ÈWMove¤òÊİ»ı¤¹¤ë.
-       * State¤Ïvector<WMove>¤òÊİ»ı¤¹¤ë
-       * WMove¤ÏMove¤È¤½¤ÎMove¤òºÎÍÑ¤·¤¿»ş¤ÎState¤Îindex¤È¼êÈÖ¤«¤é¸«¤¿
-       * Move¤Î½Å¤ß(0-1000)¤ò¤â¤Ä
-       * ¥Õ¥¡¥¤¥ë·Á¼°
-       * versionÈÖ¹æ - 4byte
-       * state¿ô - 4byte
-       * move¿ô - 4byte
-       * ³«»Ïstate index - 4byte
-       * State - 16byte * state¿ô
-       *   + WMove¤Î³«»Ïindex
-       *   + WMove¤Î¿ô 
-       *   + Àè¼ê¤Î¾¡¿ô
-       *   + ¸å¼ê¤Î¾¡¿ô
-       * WMove - 12byte * WMove¿ô
+       * Stateã¨WMoveã‚’ä¿æŒã™ã‚‹.
+       * Stateã¯vector<WMove>ã‚’ä¿æŒã™ã‚‹
+       * WMoveã¯Moveã¨ãã®Moveã‚’æ¡ç”¨ã—ãŸæ™‚ã®Stateã®indexã¨æ‰‹ç•ªã‹ã‚‰è¦‹ãŸ
+       * Moveã®é‡ã¿(0-1000)ã‚’ã‚‚ã¤
+       * ãƒ•ã‚¡ã‚¤ãƒ«å½¢å¼
+       * versionç•ªå· - 4byte
+       * stateæ•° - 4byte
+       * moveæ•° - 4byte
+       * é–‹å§‹state index - 4byte
+       * State - 16byte * stateæ•°
+       *   + WMoveã®é–‹å§‹index
+       *   + WMoveã®æ•° 
+       *   + å…ˆæ‰‹ã®å‹æ•°
+       *   + å¾Œæ‰‹ã®å‹æ•°
+       * WMove - 12byte * WMoveæ•°
        *   + Move (4byte)
-       *   + State¤Îindex
+       *   + Stateã®index
        *   + Weight
-       * CompactBoard·Á¼°¤ÎÈ×ÌÌ - 164byte * state¿ô
+       * CompactBoardå½¢å¼ã®ç›¤é¢ - 164byte * stateæ•°
        */
       class WeightedBook
       {

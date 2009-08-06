@@ -24,7 +24,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testMove);
   CPPUNIT_TEST(testPieceHasEffectTo);
   /*
-   * foreachEffect·Ï 
+   * foreachEffectç³» 
    */
   CPPUNIT_TEST(testForeachEffect);
   CPPUNIT_TEST(testForeachEffectPtype);
@@ -34,7 +34,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST( testForEachEffectOfPiece );
   CPPUNIT_TEST(testHasEffectFromTo);
   /*
-   * hasEffect·Ï
+   * hasEffectç³»
    */
   CPPUNIT_TEST(testHasEffectBy);
   CPPUNIT_TEST(testHasEffectByWithRemove);
@@ -208,13 +208,13 @@ void EffectTest::testHasEffectFromTo()
 			   "P-00KI00KY00FU00FU\n"
 			   "P-00AL\n"
 			   "+\n").getInitialState());
-    // (8,3)¤ÎÎµ
+    // (8,3)ã®ç«œ
     CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(8,9)));
     CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,3),Position(3,3)));
-    // (4,2)¤Î¶ä
+    // (4,2)ã®éŠ€
     CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(5,3)));
     CPPUNIT_ASSERT(!state.hasEffectFromTo(newPtypeO(WHITE,SILVER),Position(4,2),Position(3,2)));
-    // (8,2)¤ÎÎµ, ¶õÇò¤Ç¤â²ÄÇ½
+    // (8,2)ã®ç«œ, ç©ºç™½ã§ã‚‚å¯èƒ½
     CPPUNIT_ASSERT(state.hasEffectFromTo(newPtypeO(BLACK,PROOK),Position(8,2),Position(7,1)));
   }
 }
@@ -236,7 +236,7 @@ void EffectTest::testForEachEffectOfPiece()
 			 "P-00AL\n"
 			 "+\n").getInitialState());
   {
-    // 53¤ÎÇÏ
+    // 53ã®é¦¬
     StorePositionVector store;
     state.forEachEffectOfPiece<BLACK,PBISHOP,StorePositionVector>(Position(5,3),store);
     CPPUNIT_ASSERT(store.isMember(Position(4,2)));
@@ -246,7 +246,7 @@ void EffectTest::testForEachEffectOfPiece()
     CPPUNIT_ASSERT(!store.isMember(Position(5,1)));
   }
   {
-    // 53¤ÎÇÏ
+    // 53ã®é¦¬
     StorePositionVector store;
     Piece p=state.getPieceAt(Position(5,3));
     state.forEachEffectOfPiece<StorePositionVector>(p,store);
@@ -261,7 +261,7 @@ void EffectTest::testForEachEffectOfPiece()
 void EffectTest::testPieceHasEffectTo()
 {
   {
-    // (7,9)¤ÎÇÏ
+    // (7,9)ã®é¦¬
     Piece p=eState.getPieceAt(Position(7,9));
     CPPUNIT_ASSERT(eState.hasEffectTo(p,Position(3,5)));
     CPPUNIT_ASSERT(eState.hasEffectTo(p,Position(8,9)));
@@ -295,7 +295,7 @@ void EffectTest::testPieceHasEffectTo()
 			   "+\n").getInitialState());
     
     {
-      // (7,7)¤ÎÇÏ
+      // (7,7)ã®é¦¬
       Piece p=state.getPieceAt(Position(7,7));
       CPPUNIT_ASSERT(state.hasEffectTo(p,Position(9,5)));
       CPPUNIT_ASSERT(state.hasEffectTo(p,Position(7,6)));
@@ -396,13 +396,13 @@ void EffectTest::testForSortedEffect()
 
 void EffectTest::testHasEffectBy()
 {
-  // 7-3 ¤Ë¤Ï¸å¼ê¤ÎÍø¤­¤¬¤¢¤ë¡¥
+  // 7-3 ã«ã¯å¾Œæ‰‹ã®åˆ©ããŒã‚ã‚‹ï¼
   CPPUNIT_ASSERT((eState.hasEffectBy(WHITE,Position(7,3))));
-  // 7-1 ¤Ë¤Ï¸å¼ê¤ÎÍø¤­¤¬¤Ê¤¤
+  // 7-1 ã«ã¯å¾Œæ‰‹ã®åˆ©ããŒãªã„
   CPPUNIT_ASSERT(!(eState.hasEffectBy(WHITE,Position(7,1))));
-  // 9-5 ¤Ë¤ÏÀè¼ê¤ÎÍø¤­¤¬¤¢¤ë¡¥
+  // 9-5 ã«ã¯å…ˆæ‰‹ã®åˆ©ããŒã‚ã‚‹ï¼
   CPPUNIT_ASSERT((eState.hasEffectBy(BLACK,Position(9,5))));
-  // 9-8 ¤Ë¤Ï¸å¼ê¤ÎÍø¤­¤¬¤Ê¤¤
+  // 9-8 ã«ã¯å¾Œæ‰‹ã®åˆ©ããŒãªã„
   CPPUNIT_ASSERT(!(eState.hasEffectBy(BLACK,Position(9,8))));
 }
 
@@ -433,10 +433,10 @@ void EffectTest::testHasEffectByWithRemove()
 			 "-\n"
 			 ).getInitialState());
     NumEffectState sState(state1);
-    // 8-4 ¤Ë¤Ï8-3¤ò¼è¤ê½ü¤¯¤ÈÀè¼ê¤ÎÍø¤­¤¬¤¢¤ë¡¥
+    // 8-4 ã«ã¯8-3ã‚’å–ã‚Šé™¤ãã¨å…ˆæ‰‹ã®åˆ©ããŒã‚ã‚‹ï¼
     CPPUNIT_ASSERT((sState.
 		    hasEffectByWithRemove<BLACK>(Position(8,4),Position(8,3))));
-    // 8-9 ¤Ë¤Ï8-3¤ò¼è¤ê½ü¤¯¤ÈÀè¼ê¤ÎÍø¤­¤¬¤¢¤ë¡¥
+    // 8-9 ã«ã¯8-3ã‚’å–ã‚Šé™¤ãã¨å…ˆæ‰‹ã®åˆ©ããŒã‚ã‚‹ï¼
     CPPUNIT_ASSERT((sState.
 		    hasEffectByWithRemove<BLACK>(Position(8,9),Position(8,3))));
   }
@@ -462,7 +462,7 @@ void EffectTest::testHasEffectByWithRemove()
 			 "-\n"
 			 ).getInitialState());
     NumEffectState sState(state1);
-    // 8-3 ¤Ë¤Ï7-2¤ò¼è¤ê½ü¤¯¤ÈÀè¼ê¤ÎÍø¤­¤¬¤¢¤ë¡¥
+    // 8-3 ã«ã¯7-2ã‚’å–ã‚Šé™¤ãã¨å…ˆæ‰‹ã®åˆ©ããŒã‚ã‚‹ï¼
     CPPUNIT_ASSERT((sState.
 		    hasEffectByWithRemove<BLACK>(Position(8,3),Position(7,2))));
   }
@@ -470,21 +470,21 @@ void EffectTest::testHasEffectByWithRemove()
 
 void EffectTest::testHasEffectNotBy()
 {
-  // 9-3 ¤Ï¸å¼ê¤Î¹á¼Ö(9-1),·ËÇÏ(8-1)¤ÎÍø¤­¤¬¤¢¤ë¡¥
+  // 9-3 ã¯å¾Œæ‰‹ã®é¦™è»Š(9-1),æ¡‚é¦¬(8-1)ã®åˆ©ããŒã‚ã‚‹ï¼
   CPPUNIT_ASSERT((eState.hasEffectNotBy(WHITE,eState.getPieceAt(Position(9,1)),Position(9,3))));
-  // 9-2 ¤Ï¸å¼ê¤Î¹á¼Ö(9-1)Íø¤­¤Î¤ß
+  // 9-2 ã¯å¾Œæ‰‹ã®é¦™è»Š(9-1)åˆ©ãã®ã¿
   CPPUNIT_ASSERT(!(eState.hasEffectNotBy(WHITE,eState.getPieceAt(Position(9,1)),Position(9,2))));
 }
 
 void EffectTest::testHasMultipleEffectBy()
 {
-  // 9-3 ¤Ë¤Ï¸å¼ê¤ÎÍø¤­¤¬Ê£¿ô¤¢¤ë¡¥
+  // 9-3 ã«ã¯å¾Œæ‰‹ã®åˆ©ããŒè¤‡æ•°ã‚ã‚‹ï¼
   CPPUNIT_ASSERT((eState.hasMultipleEffectBy(WHITE,Position(9,3))));
-  // 5-7 ¤Ë¤Ï¸å¼ê¤ÎÍø¤­¤¬Ê£¿ô¤Ê¤¤
+  // 5-7 ã«ã¯å¾Œæ‰‹ã®åˆ©ããŒè¤‡æ•°ãªã„
   CPPUNIT_ASSERT(!(eState.hasMultipleEffectBy(WHITE,Position(5,7))));
-  // 2-8 ¤Ë¤ÏÀè¼ê¤ÎÍø¤­¤¬Ê£¿ô¤¢¤ë¡¥
+  // 2-8 ã«ã¯å…ˆæ‰‹ã®åˆ©ããŒè¤‡æ•°ã‚ã‚‹ï¼
   CPPUNIT_ASSERT((eState.hasMultipleEffectBy(BLACK,Position(2,8))));
-  // 2-3 ¤Ë¤ÏÀè¼ê¤ÎÍø¤­¤¬Ê£¿ô¤Ê¤¤
+  // 2-3 ã«ã¯å…ˆæ‰‹ã®åˆ©ããŒè¤‡æ•°ãªã„
   CPPUNIT_ASSERT(!(eState.hasMultipleEffectBy(BLACK,Position(2,3))));
 }
 
@@ -495,13 +495,13 @@ void EffectTest::testHasEffectPiece()
     CPPUNIT_ASSERT(p==eState.getPieceAt(Position(7,9)));
   }
   {
-    // 2,3¤Ø¤ÎÍø¤­¤Ï¤É¤Á¤é¤Ç¤âÎÉ¤·
+    // 2,3ã¸ã®åˆ©ãã¯ã©ã¡ã‚‰ã§ã‚‚è‰¯ã—
     Piece p=eState.hasEffectPiece(WHITE,Position(2,3));
     CPPUNIT_ASSERT(p==eState.getPieceAt(Position(2,2)) ||
 		   p==eState.getPieceAt(Position(3,2)));
   }
   {
-    //Íø¤­¤¬¤Ê¤¤¾ì¹ç¤Ï¸Æ¤ó¤ÇÎÉ¤¤
+    //åˆ©ããŒãªã„å ´åˆã¯å‘¼ã‚“ã§è‰¯ã„
     Piece p=eState.hasEffectPiece(WHITE,Position(5,9));
     CPPUNIT_ASSERT(p==Piece::EMPTY());
   }

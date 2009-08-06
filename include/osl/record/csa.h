@@ -14,8 +14,8 @@ namespace osl
   namespace record
   {
     /**
-     * CSA·Á¼°.
-     * CSA·Á¼°¤ÎÄêµÁ http://www.computer-shogi.org/wcsc12/record.html
+     * CSAå½¢å¼.
+     * CSAå½¢å¼ã®å®šç¾© http://www.computer-shogi.org/wcsc12/record.html
      */
     namespace csa
     {

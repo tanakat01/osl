@@ -23,27 +23,27 @@ namespace osl
     }
     static const EffectContent DIRECT() { return EffectContent(1); }
     /**
-     * ÎÙ¤À¤¬¡¤offset¤âÍ¿¤¨¤ë
+     * éš£ã ãŒï¼Œoffsetã‚‚ä¸ãˆã‚‹
      */
     static const EffectContent DIRECT(Offset offset) { 
       return EffectContent((offset.intValue() << 1)|1); 
     }
     /**
-     * Ã»¤¤Íø¤­¤¬¤¢¤ë¤«¡¤´Ö¤¬empty¤Ê¤éÄ¹¤¤Íø¤­¤¬¤¢¤ë
+     * çŸ­ã„åˆ©ããŒã‚ã‚‹ã‹ï¼Œé–“ãŒemptyãªã‚‰é•·ã„åˆ©ããŒã‚ã‚‹
      */
     bool hasEffect() const { return effect; }
     /**
-     * Ã»¤¤Íø¤­¤¬¤¢¤ë¡¥Ä¹¤¤Íø¤­¤ÎÎÙ¤â´Ş¤à
+     * çŸ­ã„åˆ©ããŒã‚ã‚‹ï¼é•·ã„åˆ©ãã®éš£ã‚‚å«ã‚€
      */
     bool hasUnblockableEffect() const { return (effect & 1); }
     /**
-     * ÊÖ¤êÃÍ¤¬0¤Ê¤éÄ¹¤¤Íø¤­¤¬¤Ê¤¤, 
-     * 0°Ê³°¤Ê¤éÃ©¤ë¤Î¤ËÉ¬Í×¤Êoffset
-     * (2005/3/25 ¤Ë»ÅÍÍÊÑ¹¹ - Ä¹¤¤Íø¤­¤À¤¬ÎÙ¤Î¾ì¹ç¤âoffset¤òÊÖ¤¹)
+     * è¿”ã‚Šå€¤ãŒ0ãªã‚‰é•·ã„åˆ©ããŒãªã„, 
+     * 0ä»¥å¤–ãªã‚‰è¾¿ã‚‹ã®ã«å¿…è¦ãªoffset
+     * (2005/3/25 ã«ä»•æ§˜å¤‰æ›´ - é•·ã„åˆ©ãã ãŒéš£ã®å ´åˆã‚‚offsetã‚’è¿”ã™)
      */
     const Offset offset() const { return Offset::makeDirect(effect >> 1); }
     /**
-     * 2005/3/25¤ËÊÑ¹¹.
+     * 2005/3/25ã«å¤‰æ›´.
      */
     bool hasBlockableEffect() const { 
       return (effect & (-effect) & ~1) != 0;

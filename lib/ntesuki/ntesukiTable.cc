@@ -461,13 +461,13 @@ collectGarbage(unsigned int gc_size)
     for (iterator list_it = begin();
 	 list_it != end(); ++list_it)
     {
-      /* ¥Æ¡¼¥Ö¥ë¤ËÅĞÏ¿¤µ¤ì¤¿ record ¤Î list ¤Ë¤Ä¤¤¤Æ¡¤
-       * ¥ê¥¹¥È¤Î³ÆÍ×ÁÇ¤Î subtree ¤Î¥µ¥¤¥º¤ò¸«¤Æ¡¤É¬Í×¤Ê¤é collect ¤¹¤ë.
-       * ¤³¤³¤Ç¤Î list ¤Ï½ê°â same board list.
+      /* ãƒ†ãƒ¼ãƒ–ãƒ«ã«ç™»éŒ²ã•ã‚ŒãŸ record ã® list ã«ã¤ã„ã¦ï¼Œ
+       * ãƒªã‚¹ãƒˆã®å„è¦ç´ ã® subtree ã®ã‚µã‚¤ã‚ºã‚’è¦‹ã¦ï¼Œå¿…è¦ãªã‚‰ collect ã™ã‚‹.
+       * ã“ã“ã§ã® list ã¯æ‰€è¬‚ same board list.
        */
 
-      /* ÂĞ¾İ¤È¤¹¤ë record ¤¬ºï½ü¤µ¤ì¤¿¾ì¹ç¤Ë¤Ï¡¤¤½¤Î record ¤Ø¤Î iterator ¤ÏÌµ¸ú¤Ë¤Ê¤ë¤Î¤Ç¡¤
-       * ÀèÆ¬¤«¤éÄ´¤ÙÄ¾¤¹.
+      /* å¯¾è±¡ã¨ã™ã‚‹ record ãŒå‰Šé™¤ã•ã‚ŒãŸå ´åˆã«ã¯ï¼Œãã® record ã¸ã® iterator ã¯ç„¡åŠ¹ã«ãªã‚‹ã®ã§ï¼Œ
+       * å…ˆé ­ã‹ã‚‰èª¿ã¹ç›´ã™.
        */
     retry_collect_list:
       for (NtesukiRecord::RecordList::iterator r = list_it->second.begin();
@@ -489,7 +489,7 @@ collectGarbage(unsigned int gc_size)
 	  {
 	    (*pit)->rev_refcount--;
 	  }
-	  list_it->second.erase(r); /* ¤³¤Î»şÅÀ¤Ç r ¤ÏÌµ¸ú */
+	  list_it->second.erase(r); /* ã“ã®æ™‚ç‚¹ã§ r ã¯ç„¡åŠ¹ */
 	  goto retry_collect_list;
 	}
       }

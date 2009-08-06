@@ -5,7 +5,7 @@
 #include "osl/position.h"
 #include <iosfwd>
 
-/** move ´Ø·¸¤Ç¤Ä¤«¤Ş¤¨½ê¤Î¤Ê¤¤¥¨¥é¡¼¤¬¤Ç¤ë¤È¤­¤ËÄêµÁ¤¹¤ë */
+/** move é–¢ä¿‚ã§ã¤ã‹ã¾ãˆæ‰€ã®ãªã„ã‚¨ãƒ©ãƒ¼ãŒã§ã‚‹ã¨ãã«å®šç¾©ã™ã‚‹ */
 // #define MOVE_DEBUG
 #ifdef MOVE_DEBUG
 #  include <cassert>
@@ -17,19 +17,19 @@
 namespace osl
 {
   /**
-   * °µ½Ì¤·¤Æ¤¤¤Ê¤¤ move¤ÎÉ½¸½ .
-   * - invalid: isInvalid °Ê³°¤Î±é»»¤Ï¤Ç¤­¤Ê¤¤
-   * - declare_win: isInvalid °Ê³°¤Î±é»»¤Ï¤Ç¤­¤Ê¤¤
-   * - pass: from, to, ptype, oldPtype ¤Ï¤È¤ì¤ë¡¥player()¤Ï¤È¤ì¤Ê¤¤¡¥
+   * åœ§ç¸®ã—ã¦ã„ãªã„ moveã®è¡¨ç¾ .
+   * - invalid: isInvalid ä»¥å¤–ã®æ¼”ç®—ã¯ã§ããªã„
+   * - declare_win: isInvalid ä»¥å¤–ã®æ¼”ç®—ã¯ã§ããªã„
+   * - pass: from, to, ptype, oldPtype ã¯ã¨ã‚Œã‚‹ï¼player()ã¯ã¨ã‚Œãªã„ï¼
    * 
-   * Piece¤Èpromotep¤ò¤½¤í¤¨¤ë 
-   * ²¼°Ì¤«¤é 
+   * Pieceã¨promotepã‚’ãã‚ãˆã‚‹ 
+   * ä¸‹ä½ã‹ã‚‰ 
    * - from     : 8 bit 
    * - to       : 8 bit 
    * - dummy    : 3 bit 
    * - promote? : 1 bit  
    * - capture ptype    : 4 bit 
-   * - ptype    : 4 bit - promote move¤Î¾ì¹ç¤Ïpromote¸å¤Î¤â¤Î
+   * - ptype    : 4 bit - promote moveã®å ´åˆã¯promoteå¾Œã®ã‚‚ã®
    * - owner    : signed 
    */
   class Move
@@ -44,8 +44,8 @@ namespace osl
     };
   public:
     int intValue() const { return move; }
-    /** °ì¶ÉÌÌÊÕ¤ê¤Î¹çË¡¼ê¤ÎºÇÂçÃÍ 
-     * ½ÅÊ£¤·¤Æ¼ê¤òÀ¸À®¤¹¤ë¤³¤È¤¬¤¢¤ë¾ì¹ç¤Ï¡¤600¤Ç¤ÏÉÔÂ­¤«¤â¤·¤ì¤Ê¤¤
+    /** ä¸€å±€é¢è¾ºã‚Šã®åˆæ³•æ‰‹ã®æœ€å¤§å€¤ 
+     * é‡è¤‡ã—ã¦æ‰‹ã‚’ç”Ÿæˆã™ã‚‹ã“ã¨ãŒã‚ã‚‹å ´åˆã¯ï¼Œ600ã§ã¯ä¸è¶³ã‹ã‚‚ã—ã‚Œãªã„
      */
     static const unsigned int MaxUniqMoves=600;
   private:
@@ -63,9 +63,9 @@ namespace osl
     Move() : move(INVALID_VALUE)
     {
     }
-    /** INVALID ¤Ç¤â PASS ¤Ç¤â¤Ê¤¤. isValid()¤«¤É¤¦¤«¤ÏÊ¬¤«¤é¤Ê¤¤¡¥*/
+    /** INVALID ã§ã‚‚ PASS ã§ã‚‚ãªã„. isValid()ã‹ã©ã†ã‹ã¯åˆ†ã‹ã‚‰ãªã„ï¼*/
     bool isNormal() const { 
-      // PASS ¤ä INVALID ¤Ï to() ¤¬ 00
+      // PASS ã‚„ INVALID ã¯ to() ãŒ 00
       return move & 0xff00; 
     }
     bool isPass() const { return (move & 0xffff) == 0; }
@@ -74,7 +74,7 @@ namespace osl
     static const Move INVALID() { return Move(INVALID_VALUE); }
     static const Move DeclareWin() { return Move(DECLARE_WIN); }
     /**
-     * °ÜÆ°
+     * ç§»å‹•
      */
     Move(Position from, Position to, Ptype ptype,
 	 Ptype capture_ptype, bool is_promote, Player player)
@@ -128,19 +128,19 @@ namespace osl
       const Ptype result = static_cast<Ptype>((move >> 24) & 0xf);
       return result;
     }
-    /** °ÜÆ°¸å¤ÎPtype, i.e., À®¤ë¼ê¤À¤Ã¤¿¾ì¹çÀ®¤Ã¤¿¸å */
+    /** ç§»å‹•å¾Œã®Ptype, i.e., æˆã‚‹æ‰‹ã ã£ãŸå ´åˆæˆã£ãŸå¾Œ */
     PtypeO ptypeO() const {
       assert(! isInvalid());
       const PtypeO result = static_cast<PtypeO>(move >> 24);
       return result;
     }
-    /** °ÜÆ°Á°¤ÎPtypeO, i.e., À®¤ë¼ê¤À¤Ã¤¿¾ì¹çÀ®¤ëÁ° */
+    /** ç§»å‹•å‰ã®PtypeO, i.e., æˆã‚‹æ‰‹ã ã£ãŸå ´åˆæˆã‚‹å‰ */
     PtypeO oldPtypeO() const {
       assert(! isInvalid());
       const PtypeO result = static_cast<PtypeO>((move>>24)+((move >> (19-3))&8));
       return result;
     }
-    /** °ÜÆ°Á°¤ÎPtype, i.e., À®¤ë¼ê¤À¤Ã¤¿¾ì¹çÀ®¤ëÁ° */
+    /** ç§»å‹•å‰ã®Ptype, i.e., æˆã‚‹æ‰‹ã ã£ãŸå ´åˆæˆã‚‹å‰ */
     Ptype oldPtype() const { 
       assert(! isInvalid());
       move_assert(isValidOrPass());
@@ -191,7 +191,7 @@ namespace osl
     }
 
     bool isValid() const;
-    /** state ¤Ë apply ²ÄÇ½¤Ç¤Ê¤¤¾ì¹ç¤Ëtrue */
+    /** state ã« apply å¯èƒ½ã§ãªã„å ´åˆã«true */
     bool isInvalid() const { 
       return static_cast<unsigned int>(move-1) < DECLARE_WIN; 
     }

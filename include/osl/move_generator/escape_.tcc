@@ -31,11 +31,11 @@ namespace osl
       assert(!offset.zero());
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty()); 
-	// ¶ğ¤òÆ°¤«¤·¤Æ
+	// é§’ã‚’å‹•ã‹ã—ã¦
 	typedef effect_action::SimpleMove<move_action::NotKingOpenFilter<P,Action> > simple_action_t;
 	simple_action_t simpleAction(safe_action);
 	state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
-	// ¶ğ¤òÃÖ¤¤¤Æ
+	// é§’ã‚’ç½®ã„ã¦
 	generateDropAll(state,pos,action);
       }
     }
@@ -97,19 +97,19 @@ namespace osl
       for(Position pos=to+offset;pos!=from;pos+=offset){
 	assert(state.getPieceAt(pos).isEmpty());
 	if (! CheapOnly) {
-	  // ¶ğ¤òÆ°¤«¤·¤Æ
+	  // é§’ã‚’å‹•ã‹ã—ã¦
 	  typedef effect_action::SimpleMove<Action> simple_action_t;
 	  simple_action_t simpleAction(action);
 	  state.template forEachEffectNotBy<P ,simple_action_t>(pos,p,simpleAction);
-	  // ¶ğ¤òÃÖ¤¤¤Æ
+	  // é§’ã‚’ç½®ã„ã¦
 	  generateDropAll(state,pos,action);
 	}
 	else {
-	  // ¶ğ¤òÆ°¤«¤·¤Æ
+	  // é§’ã‚’å‹•ã‹ã—ã¦
 	  const int e = state.countEffect(P, pos);
 	  if (e >= 2) 
 	    blockByMoveOne(state, pos, action);
-	  // ¶ğ¤òÃÖ¤¤¤Æ
+	  // é§’ã‚’ç½®ã„ã¦
 	  if (e)
 	    generateDropAll(state,pos,action);
 	}
@@ -132,7 +132,7 @@ namespace osl
 	generateCaptureKing( state, p, attackFrom, safe_action );
 	/** escape */
 	generateEscape<Type>( state,p,action);
-	/** ¹ç¤¤¶ğ */
+	/** åˆã„é§’ */
 	generateBlockingKing(state,p,attackFrom,action,safe_action);
       }
       else{
@@ -140,7 +140,7 @@ namespace osl
 	generateCapture( state, p, attackFrom, action );
 	/** escape */
 	generateEscape<Type>( state,p,action);
-	/** ¹ç¤¤¶ğ */
+	/** åˆã„é§’ */
 	generateBlocking(state,p,attackFrom,action);
       }
     }
@@ -154,7 +154,7 @@ namespace osl
       const bool isAttacked=
 #endif
 	state.template findCheckPiece<P>(attackerPiece);
-      assert(isAttacked); // Áê¼ê¤«¤é¤ÎÍø¤­¤¬¤Ê¤¤¤Î¤Ë¸Æ¤Ö¤Ê
+      assert(isAttacked); // ç›¸æ‰‹ã‹ã‚‰ã®åˆ©ããŒãªã„ã®ã«å‘¼ã¶ãª
       generateMovesBy<KING>(state,kingPiece,attackerPiece,action);
     }
     template<Player P,class Action,bool CheapOnly>
@@ -166,7 +166,7 @@ namespace osl
       Piece attackerPiece;
       bool isAttacked=
 	state.template hasEffectBy<PlayerTraits<P>::opponent>(target,attackerPiece);
-      assert(isAttacked); // Áê¼ê¤«¤é¤ÎÍø¤­¤¬¤Ê¤¤¤Î¤Ë¸Æ¤Ö¤Ê
+      assert(isAttacked); // ç›¸æ‰‹ã‹ã‚‰ã®åˆ©ããŒãªã„ã®ã«å‘¼ã¶ãª
       generateMovesBy<Type>(state,p,attackerPiece,action);
     }
 

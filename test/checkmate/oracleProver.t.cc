@@ -286,8 +286,8 @@ void OracleProverTest::testInvalidDefense()
   CPPUNIT_ASSERT_EQUAL(true, result2);
   CPPUNIT_ASSERT_EQUAL(m23KE, check_move);
 #if 0
-  // ImmediateCheckmate ¤¬ÂĞ±ş¤·¤Æ¤¤¤Ê¤¤¤Î¤ÇÆñ¤·¤¤
-  // ¤µ¤Ã¤­¤È°ã¤Ã¤Æ -2223FU ¤È¼è¤ì¤ë¤¬Ìµ¸ú. SafeMoveFilter ¤¬Æş¤ì¤Ğ²ò·è?
+  // ImmediateCheckmate ãŒå¯¾å¿œã—ã¦ã„ãªã„ã®ã§é›£ã—ã„
+  // ã•ã£ãã¨é•ã£ã¦ -2223FU ã¨å–ã‚Œã‚‹ãŒç„¡åŠ¹. SafeMoveFilter ãŒå…¥ã‚Œã°è§£æ±º?
   SimpleState state3=CsaString(
     "P1 *  *  *  *  *  *  * -KE-OU\n"
     "P2 *  *  *  *  *  * -FU-FU-KY\n"
@@ -369,7 +369,7 @@ void OracleProverTest::testInvalidDefenseLose()
   const bool result2 = prover.proofLose(e_state2, path, oracle, last_move);
   CPPUNIT_ASSERT_EQUAL(true, result2);
 
-  // ¤µ¤Ã¤­¤È°ã¤Ã¤Æ -2223FU ¤È¼è¤ì¤ë¤¬Ìµ¸ú. SafeMoveFilter ¤¬Æş¤ì¤Ğ²ò·è?
+  // ã•ã£ãã¨é•ã£ã¦ -2223FU ã¨å–ã‚Œã‚‹ãŒç„¡åŠ¹. SafeMoveFilter ãŒå…¥ã‚Œã°è§£æ±º?
   SimpleState state3=CsaString(
     "P1 *  *  *  *  *  *  * -KE-OU\n"
     "P2 *  *  *  *  *  * -FU-FU-KY\n"
@@ -529,7 +529,7 @@ void OracleProverTest::testAdjustMove()
   const CheckHashRecord *oracle = table.find(e_state.getHash());
   CPPUNIT_ASSERT(oracle);
 
-  // ¼è¤ë¶ğ¤¬°ã¤Ã¤Æ¤âµÍ¤à
+  // å–ã‚‹é§’ãŒé•ã£ã¦ã‚‚è©°ã‚€
   SimpleState state2=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  * -KI * \n"
@@ -553,7 +553,7 @@ void OracleProverTest::testAdjustMove()
   CPPUNIT_ASSERT_EQUAL(checkmate_move.ptype(), checkmate_move2.ptype());
   
   {
-    // ½é´ü°ÌÃÖ¤¬°ã¤Ã¤Æ¤âµÍ¤à
+    // åˆæœŸä½ç½®ãŒé•ã£ã¦ã‚‚è©°ã‚€
     HashEffectState state(CsaString(
 			   "P1 *  *  *  * +HI * -KI-OU * \n"
 			   "P2 *  *  *  *  *  *  * -FU-FU\n"
@@ -580,7 +580,7 @@ void OracleProverTest::testAdjustMove()
     const CheckHashRecord *oracle = table.find(state.getHash());
     CPPUNIT_ASSERT(oracle);
 
-    // Èô¼Ö°ÜÆ°
+    // é£›è»Šç§»å‹•
     HashEffectState state2(CsaString(
 			   "P1 *  *  * +HI *  * -KI-OU * \n"
 			   "P2 *  *  *  *  *  *  * -FU-FU\n"
@@ -635,7 +635,7 @@ void OracleProverTest::testNoCheck()
   const CheckHashRecord *record = table.find(e_state.getHash());
   CPPUNIT_ASSERT(record);
 
-  // ¶Ì¤¬°ÜÆ°¤·¤Æ¤¤¤ë¤È²¦¼ê¤Ë¤Ê¤é¤Ê¤¤
+  // ç‰ãŒç§»å‹•ã—ã¦ã„ã‚‹ã¨ç‹æ‰‹ã«ãªã‚‰ãªã„
   SimpleState state2=CsaString(
     "P1 *  * -OU *  *  *  *  *  * \n"
     "P2 *  *  *  *  *  *  *  *  * \n"
@@ -688,21 +688,21 @@ void OracleProverTest::testCheck()
   const CheckHashRecord *oracle = table.find(e_state.getHash());
   CPPUNIT_ASSERT(oracle);
 
-  // µÍ¤à¶ÉÌÌ¤ÏµÍ¤à
+  // è©°ã‚€å±€é¢ã¯è©°ã‚€
   Move best_move = Move::INVALID();
   OracleProver<CheckHashTable> prover(table);
   const bool result = prover.proofWin(e_state, path, oracle, best_move);
   CPPUNIT_ASSERT_EQUAL(true, result);
   CPPUNIT_ASSERT_EQUAL(best_move, oracle->bestMove->move);
 
-  // Îà»÷¶ÉÌÌ¤âµÍ¤à
+  // é¡ä¼¼å±€é¢ã‚‚è©°ã‚€
   best_move = Move::INVALID();
   ApplyMoveOfTurn::doMove(e_state, Move(Position(3,7),PAWN,WHITE));
   ApplyMoveOfTurn::doMove(e_state, Move(Position(8,2),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(e_state, path, oracle, best_move));
   CPPUNIT_ASSERT_EQUAL(best_move, oracle->bestMove->move);
 
-  // ¶ğ¤¬Â­¤ê¤Ê¤¤¤ÈµÍ¤Ş¤Ê¤¤
+  // é§’ãŒè¶³ã‚Šãªã„ã¨è©°ã¾ãªã„
   {
     HashEffectState h2 = e_state;
     ApplyMoveOfTurn::doMove(h2, Move(Position(3,8),GOLD,WHITE));
@@ -710,7 +710,7 @@ void OracleProverTest::testCheck()
     CPPUNIT_ASSERT_EQUAL(false, prover.proofWin(h2, path, oracle, best_move));
   }
   
-  // ¶Ì¤¬Æ°¤¤¤Æ¤âµÍ¤Ş¤Ê¤¤
+  // ç‰ãŒå‹•ã„ã¦ã‚‚è©°ã¾ãªã„
   {
     HashEffectState h2 = e_state;
     ApplyMoveOfTurn::doMove(h2, Move(Position(9,3),PAWN,WHITE));
@@ -718,7 +718,7 @@ void OracleProverTest::testCheck()
     const bool result = prover.proofWin(h2, path, oracle, best_move);
     CPPUNIT_ASSERT_EQUAL(false, result);
   }
-  // ²¦¼ê¤Ç¤âµÍ¤Ş¤Ê¤¤
+  // ç‹æ‰‹ã§ã‚‚è©°ã¾ãªã„
   {
     HashEffectState h2 = e_state;
     ApplyMoveOfTurn::doMove(h2, Move(Position(9,3),PAWN,WHITE));
@@ -757,20 +757,20 @@ void OracleProverTest::testPawnCheckmate()
   CPPUNIT_ASSERT(win);
   const CheckHashRecord *oracle = table.find(e_state.getHash());
 
-  // µÍ¤à¶ÉÌÌ¤ÏµÍ¤à 0088FU, 0098KY
+  // è©°ã‚€å±€é¢ã¯è©°ã‚€ 0088FU, 0098KY
   Move best_move = Move::INVALID();
   OracleProver<CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(e_state, path, oracle, best_move));
   CPPUNIT_ASSERT_EQUAL(best_move, oracle->bestMove->move);
 
-  // Îà»÷¶ÉÌÌ¤âµÍ¤à
+  // é¡ä¼¼å±€é¢ã‚‚è©°ã‚€
   best_move = Move::INVALID();
   ApplyMoveOfTurn::doMove(e_state, Move(Position(3,7),PAWN,WHITE));
   ApplyMoveOfTurn::doMove(e_state, Move(Position(4,3),PAWN,BLACK));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofWin(e_state, path, oracle, best_move));
   CPPUNIT_ASSERT_EQUAL(best_move, oracle->bestMove->move);
 
-  // Æ±¤¸¼ê½ç¤Ç¤ÏÂÇÊâµÍ¤Ë¤Ê¤ë
+  // åŒã˜æ‰‹é †ã§ã¯æ‰“æ­©è©°ã«ãªã‚‹
   best_move = Move::INVALID();
   ApplyMoveOfTurn::doMove(e_state, Move(Position(7,3),LANCE,WHITE));
   ApplyMoveOfTurn::doMove(e_state, Move(Position(9,9),PAWN,BLACK));
@@ -805,7 +805,7 @@ void OracleProverTest::testPawnCheckmateLose()
   OracleProver<CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(e_state, path, oracle, last_move));
 
-  // º£ÅÙ¤ÏÆ¨¤²¤é¤ì¤Ê¤¤¤Î¤ÇÂÇÊâµÍ (bug 33)
+  // ä»Šåº¦ã¯é€ƒã’ã‚‰ã‚Œãªã„ã®ã§æ‰“æ­©è©° (bug 33)
   SimpleState stateNoEscape=CsaString(
     "P1 *  *  *  *  *  *  * -KE-KY\n"
     "P2 *  *  *  *  *  *  * -OU-KE\n"
@@ -849,17 +849,17 @@ void OracleProverTest::testCheckAfterAttack()
   CPPUNIT_ASSERT(lose);
   const CheckHashRecord *oracle = table.find(e_state.getHash());
 
-  // µÍ¤à¶ÉÌÌ¤ÏµÍ¤à
+  // è©°ã‚€å±€é¢ã¯è©°ã‚€
   OracleProver<CheckHashTable> prover(table);
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(e_state, path, oracle));
 
-  // Îà»÷¶ÉÌÌ¤âµÍ¤à
+  // é¡ä¼¼å±€é¢ã‚‚è©°ã‚€
   ApplyMoveOfTurn::doMove(e_state, Move(Position(4,3),PAWN,BLACK));
   ApplyMoveOfTurn::doMove(e_state, Move(Position(3,7),PAWN,WHITE));
   CPPUNIT_ASSERT_EQUAL(true, prover.proofLose(e_state, path, oracle));
   CPPUNIT_ASSERT_EQUAL(true, checker.isLosingState<BLACK>(1, e_state, e_state.getHash(), path));
 
-  // ¶Ì¤¬Æ°¤¯¤ÈÆ±¤¸¼ê½ç¤Ç¤ÏµÍ¤Ş¤Ê¤¤
+  // ç‰ãŒå‹•ãã¨åŒã˜æ‰‹é †ã§ã¯è©°ã¾ãªã„
   {
     HashEffectState h2 = e_state;
     ApplyMoveOfTurn::doMove(h2, Move(Position(8,9),Position(7,9),KING,PTYPE_EMPTY,false,BLACK));

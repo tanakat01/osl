@@ -10,7 +10,7 @@ namespace osl
 namespace move_order
 {
   /**
-   * ╪Х╓К╪Й╓Ра╟╓к╓Б╓ц╓ф╓╞╓К
+   * Е▐√Ц┌▀Ф┴▀Ц┌▓Е┴█Ц│╚Ц┌┌Ц│ёЦ│╕Ц│▐Ц┌▀
    */
   struct CaptureSort
   {

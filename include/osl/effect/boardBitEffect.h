@@ -9,10 +9,10 @@ namespace osl
   namespace effect
   {
     /**
-     * 91�ޥ����׾�ζ��̵ͭ��91�ӥåȤ�ɽ������State.
-     * 2�Ĥΰ��֤δ֤����٤ƶ��򤫤��®��Ƚ���ǽ
-     * 64bit�ץ����å����뤤��SSE2̿�᤬����ץ����å����ä�ͭ��
-     * ���ߤϻȤ��Ƥ��ʤ�
+     * 91マスの盤上の駒の有無を91ビットで表現するState.
+     * 2つの位置の間がすべて空白かを高速に判定可能
+     * 64bitプロセッサあるいはSSE2命令があるプロセッサで特に有効
+     * 現在は使われていない
      */
     template<class State>
     class BoardBitEffect : public State{
@@ -30,7 +30,7 @@ namespace osl
       explicit BoardBitEffect(OrigState& st) :State(st),emptyMask(st){
       }
       /**
-       * �����ʤ��Υ��󥹥ȥ饯������������Ƥ���
+       * 引数なしのコンストラクタも一応定義しておく
        */
       explicit BoardBitEffect() {
       }

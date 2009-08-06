@@ -9,7 +9,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * ╩г┐Їд╬═°дндЄ╗¤д─длд╔дждлдЄе┴езе├епд╣ды
+     * шдЗцХ░уБохИйуБНуВТцМБуБдуБЛуБйуБЖуБЛуВТуГБуВзуГГуВпуБЩуВЛ
      */
     struct CheckMultiple
     {

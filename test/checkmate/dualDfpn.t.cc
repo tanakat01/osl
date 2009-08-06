@@ -55,7 +55,7 @@ void DualDfpnTest::testNoCheckmate()
 			   "P+00KI00KI00GI00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
 			   "P-00KI00KI00KE00KE00KE00KE\n"
 			   "-\n").getInitialState());
-    // 98¶â¤Î°ì¼êµÍ¤Ç¤Ï¤¢¤ë¤±¤É
+    // 98é‡‘ã®ä¸€æ‰‹è©°ã§ã¯ã‚ã‚‹ã‘ã©
     DualDfpn checker(limit);
     Move check_move = Move::INVALID();
     const PathEncoding path(WHITE, 3);
@@ -98,7 +98,7 @@ void DualDfpnTest::testDistance()
 
 void DualDfpnTest::testPawnCheckmate()
 {
-  // Æ¨¤²¤é¤ì¤Ê¤¤¤Î¤ÇÂÇÊâµÍ (bug 33)
+  // é€ƒã’ã‚‰ã‚Œãªã„ã®ã§æ‰“æ­©è©° (bug 33)
   SimpleState stateNoEscape=CsaString(
     "P1 *  *  *  *  *  *  * -KE-KY\n"
     "P2 *  *  *  *  *  *  * -OU-KE\n"
@@ -142,7 +142,7 @@ void DualDfpnTest::testPawnCheckmateDefense()
   Move check_move;
   checker.isWinningState(500, state, state.getHash(),
 			 path, check_move);
-// Æ°¤«¤¹¤À¤± ÅÓÃæ¤Ç¹¶¤áÊı¤òÂÇ¤ÁÊâµÍ¤á¤Ë¤¹¤ë²¦¼ê²óÈò¤¬½Ğ¸½
+// å‹•ã‹ã™ã ã‘ é€”ä¸­ã§æ”»ã‚æ–¹ã‚’æ‰“ã¡æ­©è©°ã‚ã«ã™ã‚‹ç‹æ‰‹å›é¿ãŒå‡ºç¾
 }
 
 /**
@@ -172,7 +172,7 @@ void DualDfpnTest::testCheck()
     checker.setVerbose(!isShortTest);
     Move checkmate_move = Move::INVALID();
     const PathEncoding path(WHITE);
-    // 3 ¼êµÍ¤Ê¤Î¤Ç¤¹¤°¤ËµÍ¤á¤Æ¤Û¤·¤¤¤È¤³¤í
+    // 3 æ‰‹è©°ãªã®ã§ã™ãã«è©°ã‚ã¦ã»ã—ã„ã¨ã“ã‚
     const bool win = checker.isWinningState<WHITE>
       (70, hState, hState.getHash(), path, checkmate_move);
     CPPUNIT_ASSERT(win);
@@ -180,7 +180,7 @@ void DualDfpnTest::testCheck()
   }
   
   {
-    // °ì¼ê¿Ê¤á¤Ğ¤¹¤°µÍ¤à
+    // ä¸€æ‰‹é€²ã‚ã°ã™ãè©°ã‚€
     ApplyMoveOfTurn::doMove(hState, Move(Position(8,8),GOLD,WHITE));
     DualDfpn checker(limit);
     checker.setVerbose(!isShortTest);

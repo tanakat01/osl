@@ -89,7 +89,7 @@ static void testMoveFile(const std::string& fileName){
     AllMoves<Store>::generateMoves(state.getTurn(),state,action);
     curMoves.unique();
 #if 1
-    // Æ°¤¤¤¿·ë²Ì²¦¤¬¼è¤é¤ì¤ë¼ê¤âÀ¸À®¤·¤Æ¤·¤Ş¤¦¡¥
+    // å‹•ã„ãŸçµæœç‹ãŒå–ã‚‰ã‚Œã‚‹æ‰‹ã‚‚ç”Ÿæˆã—ã¦ã—ã¾ã†ï¼
     for(size_t j=0;j<curMoves.size();j++)
       CPPUNIT_ASSERT(state.isValidMove(curMoves[j]));
 #endif

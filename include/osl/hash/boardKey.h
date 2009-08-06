@@ -11,13 +11,13 @@ namespace osl
 namespace hash
 {
   /**
-   * ¼êÈÖ¤ò´Ş¤ó¤ÀÈ×ÌÌ¤Î¾õÂÖ¤Î¥Ï¥Ã¥·¥åÃÍ¤òÊİ»ı¤¹¤ë¤¿¤á¤Î¥¯¥é¥¹.
+   * æ‰‹ç•ªã‚’å«ã‚“ã ç›¤é¢ã®çŠ¶æ…‹ã®ãƒãƒƒã‚·ãƒ¥å€¤ã‚’ä¿æŒã™ã‚‹ãŸã‚ã®ã‚¯ãƒ©ã‚¹.
    *
-   * - 64bit ¥×¥í¥»¥Ã¥µ¤Ç¤Ï unsigned long long, 2 (¾×ÆÍ¤¬¤Ê¤±¤ì¤Ğ1¤â)
-   * - 32bit ¥×¥í¥»¥Ã¥µ¤Ç¤Ï unsigned int, 4 
-   * ¤òÁÛÄê.
+   * - 64bit ãƒ—ãƒ­ã‚»ãƒƒã‚µã§ã¯ unsigned long long, 2 (è¡çªãŒãªã‘ã‚Œã°1ã‚‚)
+   * - 32bit ãƒ—ãƒ­ã‚»ãƒƒã‚µã§ã¯ unsigned int, 4 
+   * ã‚’æƒ³å®š.
    *
-   * elements[0] ¤ÎºÇ²¼°Ìbit ¤òplayer bit ¤È¤¹¤ë¡¥
+   * elements[0] ã®æœ€ä¸‹ä½bit ã‚’player bit ã¨ã™ã‚‹ï¼
    */
   template<typename Integer,size_t SIZE>
   class GeneralBoardKey
@@ -41,7 +41,7 @@ namespace hash
       return elements[i];
     }
     /**
-     * ¥á¥â¥êÇË²õ¤ò¸¡½Ğ¤¹¤ë¤¿¤á¤Ër¤Îplayer bit¤¬0¤Ç¤¢¤ë¤³¤È¤ò³ÎÇ§
+     * ãƒ¡ãƒ¢ãƒªç ´å£Šã‚’æ¤œå‡ºã™ã‚‹ãŸã‚ã«rã®player bitãŒ0ã§ã‚ã‚‹ã“ã¨ã‚’ç¢ºèª
      */
     GeneralBoardKey& operator+=(const GeneralBoardKey& r)
     {
@@ -51,7 +51,7 @@ namespace hash
       return *this;
     }
     /**
-     * ¥á¥â¥êÇË²õ¤ò¸¡½Ğ¤¹¤ë¤¿¤á¤Ër¤Îplayer bit¤¬0¤Ç¤¢¤ë¤³¤È¤ò³ÎÇ§
+     * ãƒ¡ãƒ¢ãƒªç ´å£Šã‚’æ¤œå‡ºã™ã‚‹ãŸã‚ã«rã®player bitãŒ0ã§ã‚ã‚‹ã“ã¨ã‚’ç¢ºèª
      */
     GeneralBoardKey& operator-=(const GeneralBoardKey& r)
     {
@@ -65,7 +65,7 @@ namespace hash
       elements[0]^=static_cast<int_t>(1);
     }
     /**
-     * ¸µ¡¹ white¤Î»ş¤âblack¤Ëset¤Ç¤­¤ë¤è¤¦¤Ë¤¹¤ë
+     * å…ƒã€… whiteã®æ™‚ã‚‚blackã«setã§ãã‚‹ã‚ˆã†ã«ã™ã‚‹
      */
     void setPlayer(Player p) 
     { 
@@ -80,7 +80,7 @@ namespace hash
       return playerBit() == playerToIndex(p);
     }
     /**
-     * elements[0]¤ÎºÇ²¼°Ì¥Ó¥Ã¥È¤Ï0¤Ë¤¹¤ë
+     * elements[0]ã®æœ€ä¸‹ä½ãƒ“ãƒƒãƒˆã¯0ã«ã™ã‚‹
      */
     void setRandom();
   };
@@ -100,8 +100,8 @@ namespace hash
     return !(l==r);
   }
   /**
-   * setÅù¤Ç»È¤¦¤¿¤á¤Î¤ß¤ÎÉÔÅù¹æ
-   * full order¤Ç¤¢¤ë¤³¤È°Ê³°¤Ë¿¼¤¤°ÕÌ£¤Ï¤Ê¤¤
+   * setç­‰ã§ä½¿ã†ãŸã‚ã®ã¿ã®ä¸ç­‰å·
+   * full orderã§ã‚ã‚‹ã“ã¨ä»¥å¤–ã«æ·±ã„æ„å‘³ã¯ãªã„
    */
   template<typename Integer,size_t SIZE>
   inline bool operator<(const GeneralBoardKey<Integer,SIZE>& l,
@@ -113,7 +113,7 @@ namespace hash
   }
 
   /**
-   * BoardKey + hash tableÍÑ¤Îsignature
+   * BoardKey + hash tableç”¨ã®signature
    */
   template<typename BoardKeyBase>
   class GeneralSignatureBoardKey
@@ -178,7 +178,7 @@ namespace hash
 			 const GeneralSignatureBoardKey<T>& r)
   {
     /**
-     * signature¤¬°ã¤¦¾ì¹ç¤ÎÊı¤¬Â¿¤¤¤À¤í¤¦
+     * signatureãŒé•ã†å ´åˆã®æ–¹ãŒå¤šã„ã ã‚ã†
      */
     return l.getSignature() == r.getSignature() &&
       l.getBoardKey() == r.getBoardKey();
@@ -190,8 +190,8 @@ namespace hash
     return !(l==r);
   }
   /**
-   * setÅù¤Ç»È¤¦¤¿¤á¤Î¤ß¤ÎÉÔÅù¹æ.
-   * full order¤Ç¤¢¤ë¤³¤È°Ê³°¤Ë¿¼¤¤°ÕÌ£¤Ï¤Ê¤¤
+   * setç­‰ã§ä½¿ã†ãŸã‚ã®ã¿ã®ä¸ç­‰å·.
+   * full orderã§ã‚ã‚‹ã“ã¨ä»¥å¤–ã«æ·±ã„æ„å‘³ã¯ãªã„
    */
   template<typename T>
   inline bool operator<(const GeneralSignatureBoardKey<T>& l,
@@ -203,7 +203,7 @@ namespace hash
   }
 
   /**
-   * SignatureBoardKey + ¶ğÂæ(piece stand)
+   * SignatureBoardKey + é§’å°(piece stand)
    */
   template<typename SignatureBoardKeyBase>
   struct GeneralHashKey
@@ -244,8 +244,8 @@ namespace hash
       return signatureKey[i];
     }
     /**
-     * ¶ğÂæ¤Î¾ğÊó¤ò½ü¤¤¤ÆÆ±¤¸¤«¤É¤¦¤«.
-     * ¼êÈÖ¤¬°Û¤Ê¤ë¤â¤Î¤Ï°Û¤Ê¤ë¤ÈÄêµÁ¤¹¤ë
+     * é§’å°ã®æƒ…å ±ã‚’é™¤ã„ã¦åŒã˜ã‹ã©ã†ã‹.
+     * æ‰‹ç•ªãŒç•°ãªã‚‹ã‚‚ã®ã¯ç•°ãªã‚‹ã¨å®šç¾©ã™ã‚‹
      */
     bool isSameBoard(const GeneralHashKey& key) const
     {
@@ -281,7 +281,7 @@ namespace hash
     }
     Player turn() const { return isPlayerOfTurn(BLACK) ? BLACK : WHITE; }
     /**
-     * pieceStand¤Ë¤Ï¿¨¤é¤Ê¤¤
+     * pieceStandã«ã¯è§¦ã‚‰ãªã„
      */
     void setRandom();
     
@@ -291,7 +291,7 @@ namespace hash
 			 const GeneralHashKey<T>& r)
   {
     /**
-     * signatureKey¤¬°ã¤¦¾ì¹ç¤ÎÊı¤¬Â¿¤¤¤À¤í¤¦
+     * signatureKeyãŒé•ã†å ´åˆã®æ–¹ãŒå¤šã„ã ã‚ã†
      */
     return l.signatureKey == r.signatureKey &&
       l.pieceStand == r.pieceStand;
@@ -303,8 +303,8 @@ namespace hash
     return !(l==r);
   }
   /**
-   * setÅù¤Ç»È¤¦¤¿¤á¤Î¤ß¤ÎÉÔÅù¹æ
-   * full order¤Ç¤¢¤ë¤³¤È°Ê³°¤Ë¿¼¤¤°ÕÌ£¤Ï¤Ê¤¤
+   * setç­‰ã§ä½¿ã†ãŸã‚ã®ã¿ã®ä¸ç­‰å·
+   * full orderã§ã‚ã‚‹ã“ã¨ä»¥å¤–ã«æ·±ã„æ„å‘³ã¯ãªã„
    */
   template<typename T>
   inline bool operator<(const GeneralHashKey<T>& l,

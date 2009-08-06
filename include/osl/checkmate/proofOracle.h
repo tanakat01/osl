@@ -14,8 +14,8 @@ namespace osl
     struct ProofOracleDefense;
   
     /**
-     * µÍ¤àÎà»÷¶ÉÌÌ (¹¶Êı).
-     * OracleProver ¤¬»ÈÍÑ
+     * è©°ã‚€é¡ä¼¼å±€é¢ (æ”»æ–¹).
+     * OracleProver ãŒä½¿ç”¨
      */
     template <Player Attacker>
     struct ProofOracleAttack
@@ -40,8 +40,8 @@ namespace osl
     };
 
     /**
-     * µÍ¤àÎà»÷¶ÉÌÌ (¼õÊı).
-     * OracleProver ¤ä CheckmateSearcher ¤¬»ÈÍÑ
+     * è©°ã‚€é¡ä¼¼å±€é¢ (å—æ–¹).
+     * OracleProver ã‚„ CheckmateSearcher ãŒä½¿ç”¨
      */
     template <Player Attacker>
     struct ProofOracleDefense
@@ -54,7 +54,7 @@ namespace osl
 			 || (g->dump(), 0)));
       }
       
-      /** bestMove ¤Î¸å¤Ë¼õÊı¤¬ defense ¤ò¤·¤¿¤È¤­¤Îoracle */
+      /** bestMove ã®å¾Œã«å—æ–¹ãŒ defense ã‚’ã—ãŸã¨ãã®oracle */
       ProofOracleAttack<Attacker> expandOracle(Move defense)
       {
 	check_assert(guide);
@@ -80,7 +80,7 @@ namespace osl
 	  for (CheckMoveList::const_iterator p=moves.begin();
 	       p!=moves.end(); ++p)
 	  {
-	    // TODO: »÷¤¿¶ğ¤«¤é..
+	    // TODO: ä¼¼ãŸé§’ã‹ã‚‰..
 	    if (p->move.isDrop() && p->move.to() == to)
 	    {
 	      check_assert(p->record || (guide->dump(), 0));

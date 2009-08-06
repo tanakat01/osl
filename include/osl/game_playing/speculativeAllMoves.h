@@ -27,7 +27,7 @@ namespace osl
   {
     class SearchPlayer;
     /**
-     * 1thread¤ÇÁ´¤Æ¤Î¼ê¤ò½çÈÖ¤ËÅêµ¡ÅªÃµº÷¤ò¤¹¤ë
+     * 1threadã§å…¨ã¦ã®æ‰‹ã‚’é †ç•ªã«æŠ•æ©Ÿçš„æ¢ç´¢ã‚’ã™ã‚‹
      */
     class SpeculativeAllMoves : public SpeculativeModel
     {
@@ -83,8 +83,8 @@ namespace osl
     };
 
     /**
-     * »Ø¼ê¤òÀ¸À®¤·¡¤·ë²Ì¤òresults¤Ë¤¿¤á¤ë¡¥
-     * run ¤òÊÌthread¤ÇÆ°¤«¤¹¤³¤È¤òÁÛÄê¤·¤Æ¤¤¤ë¤¬¡¤Ãà¼¡¤Ç¤â¥Æ¥¹¥È²Ä
+     * æŒ‡æ‰‹ã‚’ç”Ÿæˆã—ï¼Œçµæœã‚’resultsã«ãŸã‚ã‚‹ï¼
+     * run ã‚’åˆ¥threadã§å‹•ã‹ã™ã“ã¨ã‚’æƒ³å®šã—ã¦ã„ã‚‹ãŒï¼Œé€æ¬¡ã§ã‚‚ãƒ†ã‚¹ãƒˆå¯
      */
     class SpeculativeAllMoves::SearchAllMoves
     {
@@ -106,7 +106,7 @@ namespace osl
       typedef boost::mutex Mutex;
       mutable Mutex mutex;
       boost::condition condition;
-      /** true ¤Ê¤é¼¡¤ÎÍ½ÁÛÃµº÷¤Ë¤Ï¤¤¤é¤Ê¤¤ */
+      /** true ãªã‚‰æ¬¡ã®äºˆæƒ³æ¢ç´¢ã«ã¯ã„ã‚‰ãªã„ */
       volatile bool stop_flag;
     public:
       explicit SearchAllMoves(SpeculativeAllMoves::ResultVector&);

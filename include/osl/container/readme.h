@@ -6,9 +6,9 @@
 namespace osl
 {
   /**
-   * °ìÈÌÅª¤ËÂ¸ºß¤¹¤ë¥Ç¡¼¥¿¹½Â¤¤Î¾­´ıÈÇ¡¤PieceVector¤ä³Æ¼ïbitset¤Ê¤É.
+   * ä¸€èˆ¬çš„ã«å­˜åœ¨ã™ã‚‹ãƒ‡ãƒ¼ã‚¿æ§‹é€ ã®å°†æ£‹ç‰ˆï¼ŒPieceVectorã‚„å„ç¨®bitsetãªã©.
    *
-   * TODO: container ¤È¤¤¤¦Ì¾Á°¤Ï¤É¤¦¤Ê¤Î¤«?
+   * TODO: container ã¨ã„ã†åå‰ã¯ã©ã†ãªã®ã‹?
    */
   namespace container
   {

@@ -13,14 +13,14 @@ namespace osl
     struct DfpnRecordBase
     {
       ProofDisproof proof_disproof;
-      uint64_t solved;		// ¼êÈÖ¤ËÈİÄêÅª¤Ë·ë²Ì¤¬È½ÌÀ¤·¤¿¥ê¥¹¥È loop ¤Ï½ü¤¯
+      uint64_t solved;		// æ‰‹ç•ªã«å¦å®šçš„ã«çµæœãŒåˆ¤æ˜ã—ãŸãƒªã‚¹ãƒˆ loop ã¯é™¤ã
       Move best_move;
       PieceStand proof_pieces;
       unsigned int node_count, tried_oracle;
-      Move last_move;		// ´Ê°×: Ìµ¸Â¥ë¡¼¥×²óÈò
-      /** solved ¤Îmax */
+      Move last_move;		// ç°¡æ˜“: ç„¡é™ãƒ«ãƒ¼ãƒ—å›é¿
+      /** solved ã®max */
       PieceStand proof_pieces_candidate;
-      unsigned int min_pdp;	// solved ¤Îmin
+      unsigned int min_pdp;	// solved ã®min
       Position last_to;
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
       ProofPiecesType proof_pieces_set;

@@ -9,10 +9,10 @@ namespace osl
 {
   namespace checkmate
   {
-    /** plain df-pn ¤Î¤¿¤á¤ÎH¤ÎÍ½ÁÛ */
+    /** plain df-pn ã®ãŸã‚ã®Hã®äºˆæƒ³ */
     struct NullEstimator
     {
-      /** ¹¶·âÂ¦¤Î move ¤ËÂĞ¤¹¤ë proof_number ¤È disproof_number ¤òÍ½ÁÛ¤¹¤ë */
+      /** æ”»æ’ƒå´ã® move ã«å¯¾ã™ã‚‹ proof_number ã¨ disproof_number ã‚’äºˆæƒ³ã™ã‚‹ */
       template <class State>
       static void attackH(Player, const State&, King8Info, Move, 
 			  unsigned int& proof_number, unsigned int& disproof_number)
@@ -21,7 +21,7 @@ namespace osl
 	disproof_number = 1;
       }
       
-      /** ËÉ¸æÂ¦¤Î move ¤ËÂĞ¤¹¤ë proof_number ¤È disproof_number ¤òÍ½ÁÛ¤¹¤ë */
+      /** é˜²å¾¡å´ã® move ã«å¯¾ã™ã‚‹ proof_number ã¨ disproof_number ã‚’äºˆæƒ³ã™ã‚‹ */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
 			   unsigned int& proof_number, unsigned int& disproof_number)

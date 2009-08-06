@@ -94,7 +94,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   static void addKey(HashKey& key, const SimpleState& state, Position target)
   {
     const Offset offset = DirectionTraits<DIR>::blackOffset();
-    target += offset;	// 8 ¶áËµÁ´¤Æ»î¤¹¤Ê¤é¼êÈÖ¤Ë¤è¤ëÉä¹çÊÑ´¹¤ÏÉÔÍ×
+    target += offset;	// 8 è¿‘å‚å…¨ã¦è©¦ã™ãªã‚‰æ‰‹ç•ªã«ã‚ˆã‚‹ç¬¦åˆå¤‰æ›ã¯ä¸è¦
     const Piece piece = state.getPieceOnBoard(target);
     hash::Hash_Gen_Table.addHashKey(key, target, piece.ptypeO());
   }
@@ -458,7 +458,7 @@ DualDfpn::writeRootHistory(const RepetitionCounter& counter,
 			   const MoveStack& moves,
 			   const SimpleState& state, Player attack)
 {
-  // TODO: ¶ÉÌÌÉ½¤ò¥¯¥ê¥¢¤·¤Æ¤·¤Þ¤¦¤ÈËº¤ì¤é¤ì¤ë => DualDfpn Æâ¤Çµ­²±¤·¤¿Êý¤¬ÎÉ¤¤
+  // TODO: å±€é¢è¡¨ã‚’ã‚¯ãƒªã‚¢ã—ã¦ã—ã¾ã†ã¨å¿˜ã‚Œã‚‰ã‚Œã‚‹ => DualDfpn å†…ã§è¨˜æ†¶ã—ãŸæ–¹ãŒè‰¯ã„
   Dfpn& dfpn = local->dfpn[attack];
   PieceStand white_stand(WHITE, state);
   for (int i=0; i<counter.checkCount(attack); ++i)

@@ -46,9 +46,9 @@ namespace osl
       assert(record);
       assert(record->proofDisproof().isCheckmateSuccess());
       ProofTreeTraverser traverser(writer, table);
-      if (orNode)			// ¼êÈÖÂ¦¤¬µÍ¤á¤¿
+      if (orNode)			// æ‰‹ç•ªå´ãŒè©°ã‚ãŸ
 	traverser.traverseOrNode(Move::INVALID(), record, key, path);
-      else			// ¼êÈÖÂ¦¤¬µÍ¤Ş¤µ¤ì¤¿
+      else			// æ‰‹ç•ªå´ãŒè©°ã¾ã•ã‚ŒãŸ
 	traverser.traverseAndNode(Move::INVALID(), record, key, path);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();
@@ -75,9 +75,9 @@ namespace osl
 	}
       }
       DisproofTreeTraverser traverser(writer, table, isPartialStack);
-      if (orNode)			// ¼êÈÖÂ¦¤¬µÍ¤òÆ¨¤ì¤¿
+      if (orNode)			// æ‰‹ç•ªå´ãŒè©°ã‚’é€ƒã‚ŒãŸ
 	traverser.traverseOrNode(Move::INVALID(), record, key, path);
-      else			// ¼êÈÖÂ¦¤¬Æ¨¤²¤é¤ì¤¿
+      else			// æ‰‹ç•ªå´ãŒé€ƒã’ã‚‰ã‚ŒãŸ
 	traverser.traverseAndNode(Move::INVALID(), record, key, path);
       tree_size = traverser.getVisited().size();
       leaf_size = traverser.getLeaves();

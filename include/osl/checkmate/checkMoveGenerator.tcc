@@ -19,7 +19,7 @@
 #include "osl/container/moveVector.h"
 #include <cassert>
 
-// TODO: ÀìÍÑ¤Î move_action ¤òºî¤Ã¤Æ¹âÂ®²½¤¹¤ë
+// TODO: å°‚ç”¨ã® move_action ã‚’ä½œã£ã¦é«˜é€ŸåŒ–ã™ã‚‹
 
 template <osl::Player P>
 void osl::checkmate::CheckMoveGenerator<P>::
@@ -36,7 +36,7 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
     if (counter_check)
     {
 #if 0
-      // Â®¤¤¤È»×¤ï¤ì¤ë¤¬¥³¡¼¥É¥µ¥¤¥º¤Ï1³äÁı¤¨¤ë
+      // é€Ÿã„ã¨æ€ã‚ã‚Œã‚‹ãŒã‚³ãƒ¼ãƒ‰ã‚µã‚¤ã‚ºã¯1å‰²å¢—ãˆã‚‹
       move_action::Store store(moves);
       typedef move_action::CheckFilter<P,move_action::Store> check_filter_t;
       check_filter_t checkFilter(state,store);
@@ -73,7 +73,7 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
     {
       const Ptype ptype = moves[i].ptype();
       const Position to = moves[i].to();
-      // ¼«»¦¼ê¤ÏfilterºÑ¤ß
+      // è‡ªæ®ºæ‰‹ã¯filteræ¸ˆã¿
 #ifdef PAWN_CHECKMATE_SENSITIVE
       if (PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
       {
@@ -180,12 +180,12 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
     if (from.isPieceStand())
     {
       if (PawnDropCheckmate<Defense>::isMember(state, ptype, from, to))
-	continue;		// ¼õ¤±Êı¤ÎÂÇÊâµÍ¤á²¦¼ê
+	continue;		// å—ã‘æ–¹ã®æ‰“æ­©è©°ã‚ç‹æ‰‹
 #ifdef DELAY_INTERPOSE
       if (((ptype != cheapest)
 	   && (ptype != secondCheapest))
-	  || ((! state.hasEffectBy(alt(P), to))	// ¼«Ê¬¤ÎÍø¤­¤¬¤Ê¤¤
-	      && (! state.hasMultipleEffectBy(P, to))))	// ¾ÇÅÀ¤Ç¤â¤Ê¤¤
+	  || ((! state.hasEffectBy(alt(P), to))	// è‡ªåˆ†ã®åˆ©ããŒãªã„
+	      && (! state.hasMultipleEffectBy(P, to))))	// ç„¦ç‚¹ã§ã‚‚ãªã„
 	cm.flags = MoveFlags::BlockingBySacrifice;
 #endif
     }
@@ -198,7 +198,7 @@ generateEscape(const NumEffectState& state, CheckMoveListProvider& src,
 	  && (m.capturePtype() == PTYPE_EMPTY)
 	  && (! state.hasMultipleEffectBy(alt(P), to)))
       {
-	// ¶ğ¤òÆ°¤«¤¹Ãæ¹ç
+	// é§’ã‚’å‹•ã‹ã™ä¸­åˆ
 	cm.flags = MoveFlags::BlockingBySacrifice;
       }
 #endif

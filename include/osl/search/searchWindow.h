@@ -39,7 +39,7 @@ namespace osl
     {
       typedef typename EvalBase::eval_t eval_t;
       /**
-       * NullWindow ¤Î¾ì¹ç¤È°ã¤Ã¤Æ window ¤ò¶¹¤¯½ĞÍè¤ë¤³¤È¤¬¤¢¤ë¡¥
+       * NullWindow ã®å ´åˆã¨é•ã£ã¦ window ã‚’ç‹­ãå‡ºæ¥ã‚‹ã“ã¨ãŒã‚ã‚‹ï¼
        */
       template <class Recorder>
       static
@@ -100,12 +100,12 @@ namespace osl
     {
       typedef typename EvalBase::eval_t eval_t;
       /** 
-       * Record ¤ÈÈæ¤Ù¤Æ cut ¤Ç¤­¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë.
-       * @return cut ¤Ç¤­¤ë¤«¤É¤¦¤«
-       * @param val cut ½ĞÍè¤ë¾ì¹ç¤Ï upper/lower bound ¤¬Æş¤ë
-       * @param best_move_extension ¿¿¤Î¾ì¹ç¡¤window ¤ò±Û¤¨¤Æ¤¤¤Æ¤â
-       *   ¤«¤Ê¤ê¿¼¤¯ÆÉ¤ó¤À·ë²Ì¤Ç¤Ê¤¤¤È cut ¤·¤Ê¤¤¡¥°ìÅÙÆ±¤¸¿¼¤µ¤ÇÃµº÷¤·¤¿¼ê¤ò¡¤
-       *   ¤³¤ì¤«¤éÆÉ¤à¼ê¤Î³ÎÎ¨¤ò¹â¤¯¤È¤ë¤³¤È¤Ç±äÄ¹¤¹¤ë»ş¤Ë»ÈÍÑ¤¹¤ë¤¿¤á
+       * Record ã¨æ¯”ã¹ã¦ cut ã§ãã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹.
+       * @return cut ã§ãã‚‹ã‹ã©ã†ã‹
+       * @param val cut å‡ºæ¥ã‚‹å ´åˆã¯ upper/lower bound ãŒå…¥ã‚‹
+       * @param best_move_extension çœŸã®å ´åˆï¼Œwindow ã‚’è¶Šãˆã¦ã„ã¦ã‚‚
+       *   ã‹ãªã‚Šæ·±ãèª­ã‚“ã çµæœã§ãªã„ã¨ cut ã—ãªã„ï¼ä¸€åº¦åŒã˜æ·±ã•ã§æ¢ç´¢ã—ãŸæ‰‹ã‚’ï¼Œ
+       *   ã“ã‚Œã‹ã‚‰èª­ã‚€æ‰‹ã®ç¢ºç‡ã‚’é«˜ãã¨ã‚‹ã“ã¨ã§å»¶é•·ã™ã‚‹æ™‚ã«ä½¿ç”¨ã™ã‚‹ãŸã‚
        */
       template <class Recorder>
       static

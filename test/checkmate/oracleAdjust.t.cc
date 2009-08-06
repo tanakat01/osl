@@ -64,7 +64,7 @@ void OracleAdjustTest::testSelection()
 			   ).getInitialState());
     const Move oracle(Position(3,5),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
     const Move adjusted = OracleAdjust::attack(state, oracle);
-    // 7,1 $B$NJ}$rF0$+$9$HL58B%k!<%W(B
+    // 7,1 の方を動かすと無限ループ
     const Move expected(Position(4,4),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT_EQUAL(expected, adjusted);
   }

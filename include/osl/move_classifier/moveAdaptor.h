@@ -35,7 +35,7 @@ namespace osl
       }
     };
 
-    /** drop �λ��ϸƤ٤ʤ��ʤɤξ�������˥ƥ��� */
+    /** drop の時は呼べないなどの条件を代わりにテスト */
     template <template <Player> class Classifier>
     struct ConditionAdaptor
     {

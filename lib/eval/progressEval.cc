@@ -36,7 +36,7 @@ void osl::eval::
 ProgressEvalGeneral<Opening>::setUpInternal()
 {
   for (int i=0; i<PTYPEO_SIZE; ++i) {
-    // ½øÈ×¤ò»ÈÍÑ
+    // åºç›¤ã‚’ä½¿ç”¨
     const PtypeO ptypeo = static_cast<PtypeO>(i+PTYPEO_MIN);
     capture_values[i] = composeValue(opening_eval_t::captureValue(ptypeo), 0, 
 				     Progress16(0), Progress16(0), Progress16(0),

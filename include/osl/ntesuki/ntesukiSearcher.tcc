@@ -421,7 +421,7 @@ attack(NtesukiRecord* record,
   ntesuki_assert(proof_limit > 0);
   ntesuki_assert(disproof_limit > 0);
   
-  /* ¥Î¡¼¥É¤Î½é´ü²½¡¥ É¬Í×¤Ê¤é FixedDepthSearcher ¤â¸Æ¤Ğ¤ì¤ë¡¥
+  /* ãƒãƒ¼ãƒ‰ã®åˆæœŸåŒ–ï¼ å¿…è¦ãªã‚‰ FixedDepthSearcher ã‚‚å‘¼ã°ã‚Œã‚‹ï¼
    */
   TRY_DFPN;
   if (record->setUpNode<T>())
@@ -441,7 +441,7 @@ attack(NtesukiRecord* record,
   }
   CATCH_DFPN;
 
-  /* Iterative Wideningc Scheme ¤Ë±ş¤¸¤ÆÃµº÷
+  /* Iterative Wideningc Scheme ã«å¿œã˜ã¦æ¢ç´¢
    */
   NtesukiResult result_cur = record->getValueOr<A>(pass_left, path, iwscheme);
   while ((result_cur.proof() < proof_limit) &&
@@ -449,7 +449,7 @@ attack(NtesukiRecord* record,
   {
     if (iwscheme == NtesukiRecord::no_iw)
     {
-      /* Order ¤ÏÊÑ¤¨¤Ê¤¤
+      /* Order ã¯å¤‰ãˆãªã„
        */
       TRY_DFPN;
       attackWithOrder<T>(record, NULL, NULL,
@@ -461,7 +461,7 @@ attack(NtesukiRecord* record,
     }// no_iw
     else if (iwscheme == NtesukiRecord::strict_iw)
     {
-      /* É¬¤º¾®¤µ¤¤Êı¤«¤éÃµº÷
+      /* å¿…ãšå°ã•ã„æ–¹ã‹ã‚‰æ¢ç´¢
        */
       for (int pass_left_child = 0; pass_left_child <= pass_left; pass_left_child++)
       {
@@ -483,7 +483,7 @@ attack(NtesukiRecord* record,
     }// strict_iw
     else if (iwscheme == NtesukiRecord::pn_iw)
     {
-      /* proof number ¤Î¾®¤µ¤¤Êı¤«¤éÃµº÷
+      /* proof number ã®å°ã•ã„æ–¹ã‹ã‚‰æ¢ç´¢
        */
       unsigned int p_min = ProofDisproof::BigProofNumber,
 	p_2nd = ProofDisproof::BigProofNumber;
@@ -555,7 +555,7 @@ attackWithOrder(NtesukiRecord* record,
   ntesuki_assert(disproof_limit > 0);
   
   NtesukiMoveList moves;
-  /* ¼ê¤ÎÀ¸À®
+  /* æ‰‹ã®ç”Ÿæˆ
    */
   TRY_DFPN;
   record->generateMoves<T>(moves, pass_left, false);
@@ -569,18 +569,18 @@ attackWithOrder(NtesukiRecord* record,
   }
   attack_node_moves_count += moves.size();
 
-  /* ¹¶¤á¼ê¤¬¤Ê¤¯¤Ê¤ë¢ª¼ºÇÔ */
+  /* æ”»ã‚æ‰‹ãŒãªããªã‚‹â†’å¤±æ•— */
   if (moves.empty())
   {
     if (pass_left != 0 &&
 	record->rzone_move_generation)
     {	
-      /* ¤Ş¤ÀÌ¤À¸À®¤Î¼ê¤¬¤¢¤ë */
+      /* ã¾ã æœªç”Ÿæˆã®æ‰‹ãŒã‚ã‚‹ */
       NtesukiResult r = record->getValueWithPath<A>(pass_left - 1, path);
       
       if (r.isCheckmateFail())
       {
-	/* rzone ¤Ï¤³¤ì°Ê¾å¤Ï³ÈÂç¤·¤Ê¤¤ */
+	/* rzone ã¯ã“ã‚Œä»¥ä¸Šã¯æ‹¡å¤§ã—ãªã„ */
 	record->rzone_move_generation = false;
 	TRY_DFPN;
 	record->setResult<A>(pass_left, ProofDisproof(1,1),
@@ -589,7 +589,7 @@ attackWithOrder(NtesukiRecord* record,
       }
       else
       {
-	/* rzone ¤¬Áı¤¨¤ë¤Ş¤Ç¡¤¤è¤êÄã¤¤ order ¤Ç¤ÎÃµº÷¤òÍ¥Àè¤µ¤»¤ë */
+	/* rzone ãŒå¢—ãˆã‚‹ã¾ã§ï¼Œã‚ˆã‚Šä½ã„ order ã§ã®æ¢ç´¢ã‚’å„ªå…ˆã•ã›ã‚‹ */
 	TRY_DFPN;
 	record->setResult<A>(pass_left, ProofDisproof(r.proof() + 2,
 						      r.disproof() + 2),
@@ -599,9 +599,9 @@ attackWithOrder(NtesukiRecord* record,
       return;
     }
     TRY_DFPN;
-    /* ÁĞ¶ÌÌäÂê¤Ê¤é D ¤Î NoEscape ¤À¤¬¡¤
-     * ÊÒ¶ÌÌäÂê¤Ç¡¤Á´¹çË¡¼ê¤òÀ¸À®¤·¤Ê¤¤¾ì¹ç(pass_left==0 ¤Î¾ì¹ç¤Ê¤É)¤Ç¤Ï
-     * ¤¿¤À¤Î NoCheckmate */
+    /* åŒç‰å•é¡Œãªã‚‰ D ã® NoEscape ã ãŒï¼Œ
+     * ç‰‡ç‰å•é¡Œã§ï¼Œå…¨åˆæ³•æ‰‹ã‚’ç”Ÿæˆã—ãªã„å ´åˆ(pass_left==0 ã®å ´åˆãªã©)ã§ã¯
+     * ãŸã ã® NoCheckmate */
     record->setResult<A>(pass_left, ProofDisproof::NoCheckmate(),
 			 NtesukiMove::INVALID(), false);
     CATCH_DFPN;
@@ -612,7 +612,7 @@ attackWithOrder(NtesukiRecord* record,
   ntesuki_assert(record->getValueWithPath<A>(pass_left, path).proof() != 0);
   ntesuki_assert(record->getValueWithPath<A>(pass_left, path).disproof() != 0);
 
-  /* ¹¶¤á¤ë¼ê¤Î¼Â¹Ô
+  /* æ”»ã‚ã‚‹æ‰‹ã®å®Ÿè¡Œ
    */
   for (;;)
   {
@@ -637,12 +637,12 @@ attackWithOrder(NtesukiRecord* record,
       if (pass_left != 0 &&
 	  record->rzone_move_generation)
       {	
-	/* ¤Ş¤ÀÌ¤À¸À®¤Î¼ê¤¬¤¢¤ë */
+	/* ã¾ã æœªç”Ÿæˆã®æ‰‹ãŒã‚ã‚‹ */
 	NtesukiResult r = record->getValueWithPath<A>(pass_left - 1, path);
 	
 	if (r.isCheckmateFail())
 	{
-	  /* rzone ¤Ï¤³¤ì°Ê¾å¤Ï³ÈÂç¤·¤Ê¤¤ */
+	  /* rzone ã¯ã“ã‚Œä»¥ä¸Šã¯æ‹¡å¤§ã—ãªã„ */
 	  record->rzone_move_generation = false;
 	  TRY_DFPN;
 	  record->setResult<A>(pass_left, ProofDisproof(1,1),
@@ -651,7 +651,7 @@ attackWithOrder(NtesukiRecord* record,
 	}
 	else
 	{
-	  /* rzone ¤¬Áı¤¨¤ë¤Ş¤Ç¡¤¤è¤êÄã¤¤ order ¤Ç¤ÎÃµº÷¤òÍ¥Àè¤µ¤»¤ë */
+	  /* rzone ãŒå¢—ãˆã‚‹ã¾ã§ï¼Œã‚ˆã‚Šä½ã„ order ã§ã®æ¢ç´¢ã‚’å„ªå…ˆã•ã›ã‚‹ */
 	  TRY_DFPN;
 	  record->setResult<A>(pass_left, ProofDisproof(r.proof() + 2,
 							r.disproof() + 2),
@@ -670,13 +670,13 @@ attackWithOrder(NtesukiRecord* record,
       return;
     }
 
-    /* ¤³¤Î¥Î¡¼¥É¤Î¾ÚÌÀ¿ô¡¦È¿¾Ú¿ô¤òÀßÄê¤¹¤ë
+    /* ã“ã®ãƒãƒ¼ãƒ‰ã®è¨¼æ˜æ•°ãƒ»åè¨¼æ•°ã‚’è¨­å®šã™ã‚‹
      */
     const NtesukiResult result_cur(best_proof, sum_disproof);
     record->setResult<A>(pass_left, result_cur,
 			 NtesukiMove::INVALID(), false);
 
-    /* Â¾¤òÆÉ¤à
+    /* ä»–ã‚’èª­ã‚€
      */
     if ((proof_limit <= best_proof) ||
 	(disproof_limit <= sum_disproof))
@@ -685,7 +685,7 @@ attackWithOrder(NtesukiRecord* record,
       return;
     }
 
-    /* ¼ê¤ò»î¤¹
+    /* æ‰‹ã‚’è©¦ã™
      */
     unsigned int proof_child = std::min(proof_limit, second_proof + step_cost);
     ntesuki_assert(disproof_limit > sum_disproof);// disproof_child
@@ -830,7 +830,7 @@ selectMoveAttack(NtesukiRecord* record,
   /* dynamic Widening */
   std::list<top_pdp_t> pdps;
 
-  /* ¼ê¤òÁª¤Ö
+  /* æ‰‹ã‚’é¸ã¶
    */
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); ++move_it)
@@ -886,8 +886,8 @@ selectMoveAttack(NtesukiRecord* record,
     {
       if (record_child->isVisited())
       {
-	/* ¥ë¡¼¥×È¯¸« */
-	/* defender ¤ÎÊı¤«¤é¤Î²¦¼êÀéÆü¼ê¤Î²ÄÇ½À­¥¢¥ê
+	/* ãƒ«ãƒ¼ãƒ—ç™ºè¦‹ */
+	/* defender ã®æ–¹ã‹ã‚‰ã®ç‹æ‰‹åƒæ—¥æ‰‹ã®å¯èƒ½æ€§ã‚¢ãƒª
 	 */
 	loop = true;
 	continue;
@@ -903,7 +903,7 @@ selectMoveAttack(NtesukiRecord* record,
       proof = result_child.proof();
       disproof = result_child.disproof();
       
-      if (0 == disproof)/* ÉÔµÍ¤ß */
+      if (0 == disproof)/* ä¸è©°ã¿ */
       {
 	if (result_child == ProofDisproof::LoopDetection())
 	{
@@ -923,9 +923,9 @@ selectMoveAttack(NtesukiRecord* record,
 	/* should do ptt_siblings_fail */
 	continue;
       }
-      else if (0 == proof)/* µÍ¤ß */
+      else if (0 == proof)/* è©°ã¿ */
       {
-	/* ÂÇÊâµÍ¤á¤À¤±¥Á¥§¥Ã¥¯ */
+	/* æ‰“æ­©è©°ã‚ã ã‘ãƒã‚§ãƒƒã‚¯ */
 	if (record_child->getValueWithPath<A>(pass_left, path_child).
 	    isPawnDropFoul(move.getMove()))
 	{
@@ -935,7 +935,7 @@ selectMoveAttack(NtesukiRecord* record,
 	  continue;
 	}
 
-	/* ´Ö°ã¤¤¤Ê¤¯¾¡¤Á¼ê */
+	/* é–“é•ã„ãªãå‹ã¡æ‰‹ */
 	ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	move.setCheckmateSuccess<A>(pass_left);
 	TRY_DFPN;
@@ -962,7 +962,7 @@ selectMoveAttack(NtesukiRecord* record,
        */
     }
     
-    /* Proof Disproof ¤ÎÄ´À°¤Ï¤³¤³¤Ç */
+    /* Proof Disproof ã®èª¿æ•´ã¯ã“ã“ã§ */
     if (!move.isCheck())
     {
       ntesuki_assert(pass_left > 0);
@@ -981,7 +981,7 @@ selectMoveAttack(NtesukiRecord* record,
       sum_disproof = std::max(disproof, sum_disproof);
     }
 
-    /* best move ¤ÎÀßÄê */
+    /* best move ã®è¨­å®š */
     if (proof < best_proof)
     {
       best_move = &move;
@@ -994,7 +994,7 @@ selectMoveAttack(NtesukiRecord* record,
       second_proof = proof;
     }
 
-    /* dynamic widening: ÎÉ¤¤¼ê¤ÎÁªÄê */
+    /* dynamic widening: è‰¯ã„æ‰‹ã®é¸å®š */
     if (dynamic_widening_width > 0)
     {
       if (pdps.size() < dynamic_widening_width)
@@ -1009,13 +1009,13 @@ selectMoveAttack(NtesukiRecord* record,
 	{
 	  pdps.pop_back();
 	  pdps.push_back(top_pdp_t(proof, disproof));
-	}// back().proof == proof ¤À¤Ã¤¿¾ì¹ç¤Ï¡©
+	}// back().proof == proof ã ã£ãŸå ´åˆã¯ï¼Ÿ
 	pdps.sort(sorter);
       }
     }
   }
 
-  /* dynamic widening: ÎÉ¤¤¼ê¤Î½¸·× */
+  /* dynamic widening: è‰¯ã„æ‰‹ã®é›†è¨ˆ */
   if ((dynamic_widening_width > 0 &&
        dynamic_widening_width < moves.size())
       &&
@@ -1030,7 +1030,7 @@ selectMoveAttack(NtesukiRecord* record,
     }
   }
 
-  /* Áª¤ó¤À¼ê¤ò¶ãÌ£¤¹¤ë
+  /* é¸ã‚“ã æ‰‹ã‚’åŸå‘³ã™ã‚‹
    */
   if (best_move == NULL)
   {
@@ -1079,11 +1079,11 @@ selectMoveAttack(NtesukiRecord* record,
     if (pass_left != 0 &&
 	record->rzone_move_generation)
     {
-      /* ¤Ş¤ÀÌ¤À¸À®¤Î¼ê¤¬¤¢¤ë */
+      /* ã¾ã æœªç”Ÿæˆã®æ‰‹ãŒã‚ã‚‹ */
       return NULL;
     }
-    /* ËÜÅö¤Ë disproof ¤µ¤ì¤Æ¤·¤Ş¤Ã¤¿ */
-    if (pawn_checkmate)/* ÂÇÊâµÍ¤á¤¬¤¢¤Ã¤¿ */
+    /* æœ¬å½“ã« disproof ã•ã‚Œã¦ã—ã¾ã£ãŸ */
+    if (pawn_checkmate)/* æ‰“æ­©è©°ã‚ãŒã‚ã£ãŸ */
     {
       if (delay_nopromote) assert(read_nopromote);
 
@@ -1094,7 +1094,7 @@ selectMoveAttack(NtesukiRecord* record,
       return NULL;
     }
     // pawn checkmate and loop??
-    else if (loop) /* ¥ë¡¼¥×¤¬¤¢¤Ã¤¿ */
+    else if (loop) /* ãƒ«ãƒ¼ãƒ—ãŒã‚ã£ãŸ */
     {
       record->setLoopWithPath<A>(pass_left, path);
       TRY_DFPN;
@@ -1103,7 +1103,7 @@ selectMoveAttack(NtesukiRecord* record,
       CATCH_DFPN;
       return NULL;
     }
-    else /* Á´¤Æ¤Î¼ê¤¬ÉáÄÌ¤ËÈ¿¾Ú¤µ¤ì¤¿ */
+    else /* å…¨ã¦ã®æ‰‹ãŒæ™®é€šã«åè¨¼ã•ã‚ŒãŸ */
     {
       TRY_DFPN;
       record->setResult<A>(pass_left, ProofDisproof::NoCheckmate(),
@@ -1246,7 +1246,7 @@ defense(NtesukiRecord* record,
 
   NtesukiRecord::VisitLock visitLock(record);
 
-  /* ¥Î¡¼¥É¤Î½é´ü²½¡¥ É¬Í×¤Ê¤é FixedDepthSearcher ¤â¸Æ¤Ğ¤ì¤ë¡¥
+  /* ãƒãƒ¼ãƒ‰ã®åˆæœŸåŒ–ï¼ å¿…è¦ãªã‚‰ FixedDepthSearcher ã‚‚å‘¼ã°ã‚Œã‚‹ï¼
    */
   TRY_DFPN;
   if (record->setUpNode<T>())
@@ -1265,7 +1265,7 @@ defense(NtesukiRecord* record,
   }
   CATCH_DFPN;
 
-  /* Player Selection Scheme ¤Ë±ş¤¸¤ÆÃµº÷
+  /* Player Selection Scheme ã«å¿œã˜ã¦æ¢ç´¢
    */
   NtesukiResult result_cur = record->getValueAnd<A>(pass_left, path, iwscheme, psscheme);
   while ((result_cur.proof() < proof_limit) &&
@@ -1274,10 +1274,10 @@ defense(NtesukiRecord* record,
     bool read_attack_first = false;
     if (psscheme)
     {
-      /* Dual Lambda Ãµº÷¤ò¹Ô¤¦:
-       *  pn_D(n-1) < dn_A(n) ¤Ê¤é order ¤ò²¼¤²¤Æ¡¤¹¶¼é¤òÆş¤ì´¹¤¨¤ë. ¤¿¤À¤·¡¤
-       *   pn_D(n-1) : ¼õ¤±Êı¤Î order n-1 ¤Ë¤ª¤±¤ë¾ÚÌÀ¿ô
-       *   dn_A(n)   : ¹¶¤áÊı¤Î order n ¤Ë¤ª¤±¤ëÈ¿¾Ú¿ô
+      /* Dual Lambda æ¢ç´¢ã‚’è¡Œã†:
+       *  pn_D(n-1) < dn_A(n) ãªã‚‰ order ã‚’ä¸‹ã’ã¦ï¼Œæ”»å®ˆã‚’å…¥ã‚Œæ›ãˆã‚‹. ãŸã ã—ï¼Œ
+       *   pn_D(n-1) : å—ã‘æ–¹ã® order n-1 ã«ãŠã‘ã‚‹è¨¼æ˜æ•°
+       *   dn_A(n)   : æ”»ã‚æ–¹ã® order n ã«ãŠã‘ã‚‹åè¨¼æ•°
        */
       if (pass_left > 0)
       {
@@ -1329,7 +1329,7 @@ defenseWithPlayer(NtesukiRecord* record,
   const Player A = PlayerTraits<T>::opponent;
   const bool under_attack = state.inCheck(T);
 
-  /* ¼õ¤±¼ê¤ÎÀ¸À®
+  /* å—ã‘æ‰‹ã®ç”Ÿæˆ
    */
   NtesukiMoveList moves;
 
@@ -1357,7 +1357,7 @@ defenseWithPlayer(NtesukiRecord* record,
   ntesuki_assert(!moves.empty());
   ntesuki_assert(record->getValueWithPath<A>(pass_left, path).isUnknown());
 
-  /* Pass ¤Î disproof simulation. */
+  /* Pass ã® disproof simulation. */
   if (!under_attack &&
       record->do_oracle_aunt &&
       oracle_defense)
@@ -1376,7 +1376,7 @@ defenseWithPlayer(NtesukiRecord* record,
 
     if (record_pass->isVisited())
     {
-      /* ¥ë¡¼¥×È¯¸« */
+      /* ãƒ«ãƒ¼ãƒ—ç™ºè¦‹ */
       record->setLoopWithPath<A>(pass_left, path);
       assert(record->isLoopWithPath<A>(pass_left, path));
       TRY_DFPN;
@@ -1411,12 +1411,12 @@ defenseWithPlayer(NtesukiRecord* record,
     }
   }
 
-  /* IS ¾­´ı¤Î simulation */
+  /* IS å°†æ£‹ã® simulation */
   if (record->do_oracle_attack && oracle_attack)
   {
     record->do_oracle_attack = false;
     
-    ntesuki_assert(ptt_uncle && !under_attack); // ËÜÍè¤Ï pass_left >= 1 ¤«
+    ntesuki_assert(ptt_uncle && !under_attack); // æœ¬æ¥ã¯ pass_left >= 1 ã‹
     NtesukiMove pass(Move::PASS(T));
     
     NtesukiRecord *record_pass = table.allocateWithMove(record,
@@ -1430,7 +1430,7 @@ defenseWithPlayer(NtesukiRecord* record,
 
     if (record_pass->isVisited())
     {
-      /* ¥ë¡¼¥×È¯¸« */
+      /* ãƒ«ãƒ¼ãƒ—ç™ºè¦‹ */
       record->setLoopWithPath<A>(pass_left, path);
       assert(record->isLoopWithPath<A>(pass_left, path));
       TRY_DFPN;
@@ -1528,13 +1528,13 @@ defenseWithPlayer(NtesukiRecord* record,
     }	  //XXXXXXX
 #endif
 
-    /* ¤³¤Î¥Î¡¼¥É¤Î¾ÚÌÀ¿ô¡¦È¿¾Ú¿ô¤òÀßÄê¤¹¤ë
+    /* ã“ã®ãƒãƒ¼ãƒ‰ã®è¨¼æ˜æ•°ãƒ»åè¨¼æ•°ã‚’è¨­å®šã™ã‚‹
      */
     const NtesukiResult result_cur = ProofDisproof(sum_proof, best_disproof);
     record->setResult<A>(pass_left, result_cur,
 			 NtesukiMove::INVALID(), false);
    
-    /* Â¾¤òÆÉ¤à
+    /* ä»–ã‚’èª­ã‚€
      */
     if ((disproof_limit <= best_disproof) ||
 	(proof_limit <= sum_proof))
@@ -1549,7 +1549,7 @@ defenseWithPlayer(NtesukiRecord* record,
     unsigned int disproof_child = std::min(disproof_limit,
 					   second_disproof + step_cost);
 
-    /* ¼ê¤ò»î¤¹
+    /* æ‰‹ã‚’è©¦ã™
      */
     int pass_left_child = pass_left;
     if (best_move->isPass())
@@ -1627,7 +1627,7 @@ defenseWithPlayer(NtesukiRecord* record,
       }
     }
 
-    /* ·ë²Ì¤ò¶ãÌ£¤¹¤ë
+    /* çµæœã‚’åŸå‘³ã™ã‚‹
      */
     if (result_child.isCheckmateFail())
     {
@@ -1687,7 +1687,7 @@ selectMoveDefense(NtesukiRecord* record,
   const bool under_attack = state.inCheck(T);
 
   bool read_interpose = record->readInterpose(pass_left);
-  /* GC¤Ë¤è¤Ã¤Æ¾ğÊó¤¬¤«¤ï¤Ã¤Æ¤¤¤ë²ÄÇ½À­¤¬
+  /* GCã«ã‚ˆã£ã¦æƒ…å ±ãŒã‹ã‚ã£ã¦ã„ã‚‹å¯èƒ½æ€§ãŒ
    * bool read_non_pass = record->isNtesuki<A>(pass_left);*/
 
   bool read_non_pass = under_attack;
@@ -1727,7 +1727,7 @@ selectMoveDefense(NtesukiRecord* record,
   /* dynamic Widening */
   std::list<top_pdp_t> pdps;
 
-  /* ¼ê¤òÁª¤Ö
+  /* æ‰‹ã‚’é¸ã¶
    */
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); ++move_it)
@@ -1782,7 +1782,7 @@ selectMoveDefense(NtesukiRecord* record,
       
       if (record_child->isVisited())
       {
-	/* ¥ë¡¼¥×È¯¸« */
+	/* ãƒ«ãƒ¼ãƒ—ç™ºè¦‹ */
 	record->setLoopWithPath<A>(pass_left, path);
 	ntesuki_assert(record->isLoopWithPath<A>(pass_left, path));
 	TRY_DFPN;
@@ -1796,13 +1796,13 @@ selectMoveDefense(NtesukiRecord* record,
       proof    = result_child.proof();
       disproof = result_child.disproof();
 
-      if (result_child.isCheckmateSuccess())//¾ÚÌÀ
+      if (result_child.isCheckmateSuccess())//è¨¼æ˜
       {
 	ntesuki_assert(disproof >= ProofDisproof::DISPROOF_LIMIT);
 	move.setCheckmateSuccess<A>(pass_left);
 	if  (move.isPass())
 	{
-	  /* ´û¤Ë¥Ñ¥¹¤Î¸å¤¬¾ÚÌÀ¤µ¤ì¤Æ¤¤¤¿ */
+	  /* æ—¢ã«ãƒ‘ã‚¹ã®å¾ŒãŒè¨¼æ˜ã•ã‚Œã¦ã„ãŸ */
 	  record->setNtesuki<A>(pass_left);
 
 	  if (ptt_invalid_defense)
@@ -1829,7 +1829,7 @@ selectMoveDefense(NtesukiRecord* record,
 	}
 	continue;
       }
-      else if (result_child.isCheckmateFail())//È¿¾Ú
+      else if (result_child.isCheckmateFail())//åè¨¼
       {
 	if (move.isCheck() && read_check_defense)
 	{
@@ -1868,7 +1868,7 @@ selectMoveDefense(NtesukiRecord* record,
       }
     }/* has record */
 
-    /* Proof Disproof ¤ÎÄ´À°¤Ï¤³¤³¤Ç¤¹¤ë */
+    /* Proof Disproof ã®èª¿æ•´ã¯ã“ã“ã§ã™ã‚‹ */
     if (record->useOld<A>(pass_left))
     {
       sum_proof = std::max(proof, sum_proof);
@@ -1895,7 +1895,7 @@ selectMoveDefense(NtesukiRecord* record,
       second_disproof = disproof;
     }
 
-    /* dynamic widening: ÎÉ¤¤¼ê¤ÎÁªÄê */
+    /* dynamic widening: è‰¯ã„æ‰‹ã®é¸å®š */
     if (dynamic_widening_width > 0)
     {
       if (pdps.size() < dynamic_widening_width)
@@ -1909,13 +1909,13 @@ selectMoveDefense(NtesukiRecord* record,
 	{
 	  pdps.pop_back();
 	  pdps.push_back(top_pdp_t(disproof, proof));
-	}// back().disproof == disproof ¤À¤Ã¤¿¾ì¹ç¤Ï¡©
+	}// back().disproof == disproof ã ã£ãŸå ´åˆã¯ï¼Ÿ
 	pdps.sort(sorter);
       }
     }
   }/* foreach move */
 
-  /* dynamic widening: ÎÉ¤¤¼ê¤Î½¸·× */
+  /* dynamic widening: è‰¯ã„æ‰‹ã®é›†è¨ˆ */
   if (dynamic_widening_width > 0 &&
        dynamic_widening_width < moves.size())
   {
@@ -1927,12 +1927,12 @@ selectMoveDefense(NtesukiRecord* record,
     }
   }
 
-  /* Áª¤ó¤À¼ê¤ò¶ãÌ£¤¹¤ë
+  /* é¸ã‚“ã æ‰‹ã‚’åŸå‘³ã™ã‚‹
    */
   if (NULL == best_move)
   {
     ntesuki_assert(sum_proof == 0);
-    /* ¥Ñ¥¹¤À¤±Àè¤ËÆÉ¤à enhancement */
+    /* ãƒ‘ã‚¹ã ã‘å…ˆã«èª­ã‚€ enhancement */
     if (delay_non_pass &&
 	read_non_pass == false)
     {
@@ -1988,7 +1988,7 @@ selectMoveDefense(NtesukiRecord* record,
       goto re_select_move_defense;
     }
 
-    /* µÕ²¦¼ê¤Î°·¤¤ */
+    /* é€†ç‹æ‰‹ã®æ‰±ã„ */
     switch(isscheme)
     {
     case NtesukiRecord::no_is:
@@ -2012,7 +2012,7 @@ selectMoveDefense(NtesukiRecord* record,
       break;
     }
 
-    /* Á´¤Æ¤Î¼ê¤¬ÉáÄÌ¤Ë¾ÚÌÀ¤µ¤ì¤¿ */
+    /* å…¨ã¦ã®æ‰‹ãŒæ™®é€šã«è¨¼æ˜ã•ã‚ŒãŸ */
     TRY_DFPN;
     record->setResult<A>(pass_left, ProofDisproof::Checkmate(),
 			 NtesukiMove::INVALID(), false);
@@ -2217,7 +2217,7 @@ handleInterpose(NtesukiRecord* record,
   }
 }
 
-/* ³°¤«¤é¸Æ¤Ğ¤ì¤ë´Ø¿ô.
+/* å¤–ã‹ã‚‰å‘¼ã°ã‚Œã‚‹é–¢æ•°.
  */
 template <Player A>
 int  osl::ntesuki::NtesukiSearcher::

@@ -9,13 +9,13 @@ namespace osl
 {
 
   /**
-   * Position ¤ò [0..81] ¤Ë°µ½Ì¤¹¤ë
-   * 0: ¶ğÂæ¡¤1..81 È×¾å
+   * Position ã‚’ [0..81] ã«åœ§ç¸®ã™ã‚‹
+   * 0: é§’å°ï¼Œ1..81 ç›¤ä¸Š
    */
   struct PositionCompressor
   {
   private:
-    /** ËÜÅö¤Ïconst ¤Ë¤·¤¿¤¤¤±¤É½é´ü²½¤¬¼ê´Ö¤Ê¤Î¤Ç¸å²ó¤· */
+    /** æœ¬å½“ã¯const ã«ã—ãŸã„ã‘ã©åˆæœŸåŒ–ãŒæ‰‹é–“ãªã®ã§å¾Œå›ã— */
     static CArray<signed char, Position::SIZE> positionToIndex;
   public:
     class Initializer;

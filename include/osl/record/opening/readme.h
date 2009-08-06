@@ -8,7 +8,7 @@ namespace osl
   namespace record
   {
     /**
-     * ─ъ└╫
+     * хоЪш╖б
      */
     namespace opening
     {

@@ -35,7 +35,7 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 			       const CheckHashRecord *& final_by_dominance, 
 			       CheckHashRecord& record)
 {
-  // key ¤ÎÊı¤¬ record ¤è¤êµÍ¤ß¤Ë¤¯¤¤
+  // key ã®æ–¹ãŒ record ã‚ˆã‚Šè©°ã¿ã«ãã„
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: disproof by dominance");
 #endif
@@ -46,7 +46,7 @@ SameBoardList::setMoreProvable(unsigned int& proofLL, unsigned int& disproofUL,
 #endif
   if (d == 0)
   {
-    disproofUL = d;	// ÉÔµÍ
+    disproofUL = d;	// ä¸è©°
     if (proofLL <= p)
     {
       proofLL = p;
@@ -69,7 +69,7 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
 #ifdef SAMEBOARDLIST_STAT
   static stat::Ratio ratioDom("SameBoardList: proof by dominance");
 #endif	
-  // key ¤ÎÊı¤¬ record ¤è¤êµÍ¤ß¤ä¤¹¤¤
+  // key ã®æ–¹ãŒ record ã‚ˆã‚Šè©°ã¿ã‚„ã™ã„
   const unsigned int p = record.proof();
   const unsigned int d = record.disproof();
 #ifdef SAMEBOARDLIST_STAT
@@ -77,7 +77,7 @@ SameBoardList::setLessProvable(unsigned int& proofUL, unsigned int& disproofLL,
 #endif
   if (p == 0)
   {
-    proofUL = p;		// µÍ
+    proofUL = p;		// è©°
     if (disproofLL <= d)
     {
       disproofLL = d;
@@ -138,22 +138,22 @@ SameBoardList::allocate(const PieceStand& black_stand,
       
       continue;
     }
-    // ¾ÚÌÀ¶ğ
+    // è¨¼æ˜é§’
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
       assert(p->proofDisproof().isCheckmateSuccess());
-      proofUL = 0;		// µÍ
+      proofUL = 0;		// è©°
       disproofLL = p->disproof();
       final_by_dominance = &*p;
       if (result)
 	break;
     }
-    // È¿¾Ú¶ğ
-    // ÉáÄÌ¤Î»ı¶ğ
+    // åè¨¼é§’
+    // æ™®é€šã®æŒé§’
     if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
     {
-      if (p->isVisited)	// ¤ï¤¶¤ï¤¶»ı¶ğ¤ò¾¯¤Ê¤¯¤·¤¿
+      if (p->isVisited)	// ã‚ã–ã‚ã–æŒé§’ã‚’å°‘ãªãã—ãŸ
       {
 	ineffectiveDropLoop = &*p;
 	continue;
@@ -194,7 +194,7 @@ SameBoardList::allocate(const PieceStand& black_stand,
   }
   assert(proofLL);
   assert(disproofLL);
-  // TODO: loop ¤¬¤é¤ß¤Îlower limit ¤ÏÉÔÅö¤Ë¹â¤¤¾ì¹ç¤¬¤¢¤ë?
+  // TODO: loop ãŒã‚‰ã¿ã®lower limit ã¯ä¸å½“ã«é«˜ã„å ´åˆãŒã‚ã‚‹?
   result->setProofDisproof(ProofDisproof(proofLL, disproofLL));
   if (ineffectiveDropLoop)
     result->setLoopDetection(path, ineffectiveDropLoop);
@@ -241,28 +241,28 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
 #endif
       continue;
     }
-    // ¾ÚÌÀ¶ğ
+    // è¨¼æ˜é§’
     if (p->hasProofPieces()
 	&& attack_stand.hasMoreThan<BLACK>(p->proofPieces()))
     {
       assert(p->proofDisproof().isCheckmateSuccess());
-      proofUL = 0;		// µÍ
+      proofUL = 0;		// è©°
       disproofLL = p->disproof();
       final_by_dominance = &*p;
       break;
     }
-    // È¿¾Ú¶ğ
-    // ÉáÄÌ¤Î»ı¶ğ
+    // åè¨¼é§’
+    // æ™®é€šã®æŒé§’
     const bool skip_ancestor = (p->distance < record.distance)
       || ((p->distance == record.distance) && p->useMaxInsteadOfSum);
 #ifdef CHECKMATE_DEBUG
     ratio.add(skip_ancestor);
 #endif
     if (skip_ancestor)
-      continue; // loop¤È¹çÎ®¤ÇÌµ¸Â¥İ¥ó¥×¤¬¤Ç¤­¤ë¤¿¤á¡¤TODO: ¾ò·ï¤ò¹Ê¤ì¤ë¤«¤â
+      continue; // loopã¨åˆæµã§ç„¡é™ãƒãƒ³ãƒ—ãŒã§ãã‚‹ãŸã‚ï¼ŒTODO: æ¡ä»¶ã‚’çµã‚Œã‚‹ã‹ã‚‚
     if (p->stand(BLACK).template hasMoreThan<Attacker>(black_stand))
     {
-      if (p->isVisited)	// ¤ï¤¶¤ï¤¶»ı¶ğ¤ò¾¯¤Ê¤¯¤·¤¿
+      if (p->isVisited)	// ã‚ã–ã‚ã–æŒé§’ã‚’å°‘ãªãã—ãŸ
       {
 	record.setLoopDetection(path, &*p);
 	return;
@@ -293,7 +293,7 @@ SameBoardList::update(CheckHashRecord& record, const PathEncoding& path)
   }
   check_assert(proofUL);
   check_assert(disproofUL);
-  // TODO: loop ¤¬¤é¤ß¤Îlower limit ¤ÏÉÔÅö¤Ë¹â¤¤¾ì¹ç¤¬¤¢¤ë?
+  // TODO: loop ãŒã‚‰ã¿ã®lower limit ã¯ä¸å½“ã«é«˜ã„å ´åˆãŒã‚ã‚‹?
   record.setProofDisproof(proofLL, disproofLL);
 }
 

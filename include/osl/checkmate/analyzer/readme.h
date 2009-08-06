@@ -8,7 +8,7 @@ namespace osl
   namespace checkmate
   {
     /**
-     * µÍ¾­´ı¤ÎÃµº÷ÌÚ¤òÊ¬ÀÏ
+     * è©°å°†æ£‹ã®æ¢ç´¢æœ¨ã‚’åˆ†æ
      */
     namespace analyzer
     {

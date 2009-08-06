@@ -11,8 +11,8 @@ namespace osl
   namespace effect_util
   {
     /**
-     * 8¶áËµ¤Ø¤Î¤­¤òÈ½Äê¤¹¤ë.
-     * ´Ö¤Ë 1Ëç¤Ş¤Ç¤Î¶ğ¤¬¤¢¤Ã¤Æ¤âÎÉ¤¤.
+     * 8è¿‘å‚ã¸ã®ãã‚’åˆ¤å®šã™ã‚‹.
+     * é–“ã« 1æšã¾ã§ã®é§’ãŒã‚ã£ã¦ã‚‚è‰¯ã„.
      */
     class Neighboring8Effect
     {
@@ -73,7 +73,7 @@ namespace osl
       static const Table table;
     public:
       /**
-       * ptypeo ¤Î¶ğ¤¬from¤«¤étarget¤Î8¶áËµ¤ËÍø¤­¤ò»ı¤Ä¤«
+       * ptypeo ã®é§’ãŒfromã‹ã‚‰targetã®8è¿‘å‚ã«åˆ©ãã‚’æŒã¤ã‹
        */
       static bool hasEffect(const NumEffectState& state,
 			    PtypeO ptypeo, Position from, 

@@ -43,7 +43,7 @@ namespace osl
       }
     };
    /**
-    * P¤ÏÆ°¤«¤¹Â¦¤Ç¤Ï¤Ê¤¯¹¶·âÂ¦
+    * Pã¯å‹•ã‹ã™å´ã§ã¯ãªãæ”»æ’ƒå´
     */
     template<Player P, bool SetPieces, bool MayUnsafe=false>
     struct FixedDefenseHelper{
@@ -176,7 +176,7 @@ defenseEstimation(Move last_move, PieceStand& proof_pieces,
   const Player Opponent = PlayerTraits<P>::opponent;
   effect::Liberty8<Opponent> libertyKing(*state,target_position);
   int count=libertyKing.count();
-  // multiple check¤Ê¤Î¤Ç¡¤pawn drop¤Ç¤Ï¤Ê¤¤
+  // multiple checkãªã®ã§ï¼Œpawn dropã§ã¯ãªã„
   if (attacker_piece.isEmpty())
   {
     if (count>0){
@@ -249,7 +249,7 @@ template <osl::Player Defense> inline
 int osl::checkmate::FixedDepthSearcher::
 blockEstimation(Position /*attack_from*/, Position /*defense_king*/) const
 {
-  // Íø¤­¤Î¤¢¤ë¥Ş¥¹¤ò¿ô¤¨¤è¤¦¤È»×¤Ã¤¿¤é¸ú²Ì¤¬¤Ê¤«¤Ã¤¿
+  // åˆ©ãã®ã‚ã‚‹ãƒã‚¹ã‚’æ•°ãˆã‚ˆã†ã¨æ€ã£ãŸã‚‰åŠ¹æœãŒãªã‹ã£ãŸ
   return 1;
 }
 
@@ -264,7 +264,7 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
   const Position attackerKing
     = state->template getKingPosition<P>();
   /**
-   * Ä¾Á°¤Î¹¶¤áÊı¤Î¼ê¤¬¼«»¦¼ê
+   * ç›´å‰ã®æ”»ã‚æ–¹ã®æ‰‹ãŒè‡ªæ®ºæ‰‹
    */
   if (attackerKing.isOnBoard() && state->hasEffectBy<Defense>(attackerKing))
     return ProofDisproof::NoCheckmate();

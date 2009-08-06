@@ -18,7 +18,7 @@ namespace osl
     namespace bits
     {
       /**
-       * PieceOnBoard ¤Ç°ìÉô¤ÇÄ¹¤¤Æ°¤­¤ò°·¤¦
+       * PieceOnBoard ã§ä¸€éƒ¨ã§é•·ã„å‹•ãã‚’æ‰±ã†
        */
       template <Player P,Ptype Type,PromoteType CanP,Direction Dir>
       struct PieceOnBoardLong
@@ -30,7 +30,7 @@ namespace osl
       };
     
       /**
-       * PieceOnBoard ¤Î°ìÉô¤ÇÃ»¤¤Æ°¤­¤ò°·¤¦
+       * PieceOnBoard ã®ä¸€éƒ¨ã§çŸ­ã„å‹•ãã‚’æ‰±ã†
        */
       template <Player P,Ptype T,PromoteType CanP,Direction Dir>
       struct PieceOnBoardShort
@@ -64,8 +64,8 @@ namespace osl
       };
 
       /**
-       * PieceOnBoard ¤Î°ìÉô¤Ç Dir ÀìÍÑ¤ÎÆ°¤­.
-       * Dir Êı¸ş¤Ë¹çË¡Åª¤ËÆ°¤±¤ë¤³¤È¤¬³ÎÇ§ºÑ
+       * PieceOnBoard ã®ä¸€éƒ¨ã§ Dir å°‚ç”¨ã®å‹•ã.
+       * Dir æ–¹å‘ã«åˆæ³•çš„ã«å‹•ã‘ã‚‹ã“ã¨ãŒç¢ºèªæ¸ˆ
        */
       template <Player P,Ptype T,PromoteType CanP,Direction Dir>
       struct PieceOnBoardDirUnsafe
@@ -139,7 +139,7 @@ namespace osl
     };
     
     /**
-     * PieceOnBoard ¤Î°ìÉô¡¥Ptype ¤ÎÂ¾¿§¡¹¸ÇÄê¸ÇÄê
+     * PieceOnBoard ã®ä¸€éƒ¨ï¼Ptype ã®ä»–è‰²ã€…å›ºå®šå›ºå®š
      */
     template <Player P,Ptype Type,Ptype MoveType,PromoteType CanP>
     struct PieceOnBoardTypePromotion
@@ -151,7 +151,7 @@ namespace osl
 
 
     /**
-     * PieceOnBoard ¤Î°ìÉô¡¥Ptype ¸ÇÄê
+     * PieceOnBoard ã®ä¸€éƒ¨ï¼Ptype å›ºå®š
      */
     template <Player P, Ptype T>
     struct PieceOnBoardType
@@ -194,7 +194,7 @@ namespace osl
     };
     
     /**
-     * ÆÃÄê¤Îpiece¤òÆ°¤«¤¹¼ê¤òÀ¸À®
+     * ç‰¹å®šã®pieceã‚’å‹•ã‹ã™æ‰‹ã‚’ç”Ÿæˆ
      */
     template <Player P>
     struct PieceOnBoard

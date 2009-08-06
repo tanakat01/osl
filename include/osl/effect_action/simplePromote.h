@@ -7,7 +7,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * Promote �Ȱ�äơ�simpleMove ��Ƥ�
+     * Promote と違って，simpleMove を呼ぶ
      */
     template<class Action>
     class SimplePromote

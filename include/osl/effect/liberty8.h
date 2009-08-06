@@ -15,8 +15,8 @@ namespace osl
   namespace effect
   {
     /**
-     * Liberty8¤Ç»È¤ï¤ì¤ëHelper.
-     * P¤Ï defenseÂ¦
+     * Liberty8ã§ä½¿ã‚ã‚Œã‚‹Helper.
+     * Pã¯ defenseå´
      */
     template<typename Liberty,Player P,Ptype T>
     class AddMaskAction{
@@ -44,7 +44,7 @@ namespace osl
 						     target);
 	  Offset offset=longEffect8.getOffset();
 	  if(offset.zero()) return;
-	  // ¤³¤ì¤¬°ú¤­»»¤ÇÎÉ¤¤¤«¤É¤¦¤«¤Ş¤Àµ¤¤Ë¤Ê¤ë
+	  // ã“ã‚ŒãŒå¼•ãç®—ã§è‰¯ã„ã‹ã©ã†ã‹ã¾ã æ°—ã«ãªã‚‹
 	  if(state.isEmptyBetween(from,target-offset.blackOffset<P>())){
 	    unsigned int nearMaskSpace=nearMask.spaceMask();
 	    unsigned int mask0=longEffect8.getMask(0);
@@ -74,7 +74,7 @@ namespace osl
 	}
 #else
 	/**
-	 * ÃÙ¤¤¤±¤ì¤É¤â¤Û¤È¤ó¤ÉÆ°¤¯¥Ğ¡¼¥¸¥ç¥ó
+	 * é…ã„ã‘ã‚Œã©ã‚‚ã»ã¨ã‚“ã©å‹•ããƒãƒ¼ã‚¸ãƒ§ãƒ³
 	 */
 	for(int i=0;i<8;i++){
 	  Direction dir=static_cast<Direction>(i);
@@ -86,9 +86,9 @@ namespace osl
 	if(state.hasEffectTo(p,target)){
 	  Direction longDirection=
 	    Board_Table.getLongDirection<P>(target,p.position());
-	  // ¶ğ¤¬¤¢¤ëÊı¸ş¤ËÄ¹¤¤Íø¤­¤ò¤â¤Ã¤Æ¤¤¤Æ
-	  // ¤«¤ÄµÕÊı¸ş¤ËÃ»¤¤Íø¤­¤ò»ı¤Ã¤Æ¤¤¤ë¤³¤È¤Ï¤Ê¤¤¤Î¤Ç¡¤
-	  // ¤³¤ì¤ÇÎÉ¤¤¤³¤È¤Ë¤¹¤ë
+	  // é§’ãŒã‚ã‚‹æ–¹å‘ã«é•·ã„åˆ©ãã‚’ã‚‚ã£ã¦ã„ã¦
+	  // ã‹ã¤é€†æ–¹å‘ã«çŸ­ã„åˆ©ãã‚’æŒã£ã¦ã„ã‚‹ã“ã¨ã¯ãªã„ã®ã§ï¼Œ
+	  // ã“ã‚Œã§è‰¯ã„ã“ã¨ã«ã™ã‚‹
 	  if(Ptype_Table.getMoveMask(p.ptype())&dirToMask(longDirection)){
 	    liberty.andMask(~(1<<longToShort(longDirection)));
 	  }
@@ -98,12 +98,12 @@ namespace osl
     };
 
     /**
-     * ¼«Ê¬¤Î¶ğ¤¬¤¢¤ë¥Ş¥¹¤Î8¶áËµ¤ÎÅ¨¤ÎÍø¤­¤Î¾õÂÖ¤òÆÀ¤ë.
-     * \li P¤«¤é¤ß¤Æ, Direction D¤ËÅ¨¤ÎÍø¤­¤¬¤¢¤ë»ş¤Ë
-     * DirectionTraits<D>::mask ¤Î¥Ó¥Ã¥È¤¬Î©¤Ã¤Æ¤¤¤ë
-     * ÆÃÄ§
-     * \li long¤È short¤Ï¶èÊÌ¤·¤Ê¤¤
-     * \li ¼«Ê¬¼«¿È¤Ë¤è¤Ã¤Æ¥Ö¥í¥Ã¥¯¤µ¤ì¤Æ¤¤¤ë¾ì¹ç¤ÏÍø¤­¤¬¤¢¤ë¤³¤È¤Ë¤¹¤ë
+     * è‡ªåˆ†ã®é§’ãŒã‚ã‚‹ãƒã‚¹ã®8è¿‘å‚ã®æ•µã®åˆ©ãã®çŠ¶æ…‹ã‚’å¾—ã‚‹.
+     * \li Pã‹ã‚‰ã¿ã¦, Direction Dã«æ•µã®åˆ©ããŒã‚ã‚‹æ™‚ã«
+     * DirectionTraits<D>::mask ã®ãƒ“ãƒƒãƒˆãŒç«‹ã£ã¦ã„ã‚‹
+     * ç‰¹å¾´
+     * \li longã¨ shortã¯åŒºåˆ¥ã—ãªã„
+     * \li è‡ªåˆ†è‡ªèº«ã«ã‚ˆã£ã¦ãƒ–ãƒ­ãƒƒã‚¯ã•ã‚Œã¦ã„ã‚‹å ´åˆã¯åˆ©ããŒã‚ã‚‹ã“ã¨ã«ã™ã‚‹
      */
     template<Player P>
     class Liberty8
@@ -140,7 +140,7 @@ namespace osl
 	return mask;
       }
       /**
-       * 8 bit ¤Î¥Æ¡¼¥Ö¥ë¤ò»È¤Ã¤ÆÂ®¤¯·×»»¤Ç¤­¤ë¤¬
+       * 8 bit ã®ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½¿ã£ã¦é€Ÿãè¨ˆç®—ã§ãã‚‹ãŒ
        */
       int count() const{
 	int ret=0;
@@ -160,17 +160,17 @@ osl::effect::
 Liberty8<P>::Liberty8(NumEffectState const& state, Position target)
 {
   /**
-   * target¤Ë¤ÏÉ¬¤º P Â¦¤Î¶ğ¤¬¤¢¤ë¤Ù¤­
+   * targetã«ã¯å¿…ãš P å´ã®é§’ãŒã‚ã‚‹ã¹ã
    */
   assert(state.getPieceAt(target).template isOnBoardByOwner<P>());
   /**
-   * 10¶áËµ¤Î¶ğ¤ÎÍ­Ìµ¤òµ­Ï¿
-   * ËÜÅö¤Ï8¶áËµ¤ÇÎÉ¤¤¤Î¤À¤¬
+   * 10è¿‘å‚ã®é§’ã®æœ‰ç„¡ã‚’è¨˜éŒ²
+   * æœ¬å½“ã¯8è¿‘å‚ã§è‰¯ã„ã®ã ãŒ
    */
   NearMask nearMask=NearMask::make<P>(state,target);
   /**
-   * ²¼°Ì8¥Ó¥Ã¥È¤Î¤ß¤ÇÎÉ¤¤
-   * TODO: ¤³¤ì¤Î·¿¤Ï NearMask ¤È¤ÏÊÌ¤Ç¤¢¤ë¤Ù¤­?
+   * ä¸‹ä½8ãƒ“ãƒƒãƒˆã®ã¿ã§è‰¯ã„
+   * TODO: ã“ã‚Œã®å‹ã¯ NearMask ã¨ã¯åˆ¥ã§ã‚ã‚‹ã¹ã?
    */
   mask = NearMask::makeDirect(nearMask.uintValue() & 0xff);
   addMask(state,target,nearMask,ptl::PtypeListIsBasic());

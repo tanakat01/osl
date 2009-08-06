@@ -183,7 +183,7 @@ const std::string osl::OslConfig::makeTest()
     trySetDir(result, env);
 
   if (result.empty())
-    result = home() + "/data";	// º£¤ÏdataÆâ¤Ëº®ºß
+    result = home() + "/data";	// ä»Šã¯dataå†…ã«æ··åœ¨
 
   std::cerr << "using " << result << " as OSL_TEST" << std::endl;
   return result;

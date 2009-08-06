@@ -42,7 +42,7 @@ void BoardTest::test24()
 {
   CPPUNIT_ASSERT(can_handle(Position(1,1)));
   CPPUNIT_ASSERT(can_handle(Position(0,0)));
-  // 24��˵������ˤ����ޤ�ȳڤʤ��Ȥ⤢�뤱�ɡ������ϰ㤦�褦��
+  // 24近傍が配列におさまると楽なこともあるけど，現状は違うようだ
   // CPPUNIT_ASSERT(! can_handle(Position(-1,-1)));
 }
 

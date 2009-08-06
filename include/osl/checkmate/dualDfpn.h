@@ -28,7 +28,7 @@ namespace osl
 
       void setRootPlayer(Player);
       /**
-       * @return Áê¼ê¶Ì¤¬µÍ¤ß
+       * @return ç›¸æ‰‹ç‰ãŒè©°ã¿
        */
       template <Player P>
       bool isWinningState(int node_limit, NumEffectState& state, 

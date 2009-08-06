@@ -196,7 +196,7 @@ static void testValid(NumEffectState& state){
       generateMoves(eState,eState.getPieceAt(Position(4,1)),eState.getPieceAt(Position(5,2)),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(5,2),KING,SILVER,false,WHITE)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),Position(3,1),KING,PTYPE_EMPTY,false,WHITE)));
-    // ³«¤­²¦¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤ë
+    // é–‹ãç‹æ‰‹ã«ãªã£ã¦ã„ã‚‹
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,1),Position(5,2),PAWN,SILVER,false,WHITE)));
   }
 
@@ -215,7 +215,7 @@ static void testValid(NumEffectState& state){
   for (size_t i=0;i<moves.size();i++)
     CPPUNIT_ASSERT(eState.isValidMove(moves[i]) ||
 		   (std::cerr << eState << moves[i] << std::endl,0));
-  // ËÜÅö¤Ë escape ¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤«¤Ï¥Á¥§¥Ã¥¯¤·¤Ê¤¤
+  // æœ¬å½“ã« escape ã«ãªã£ã¦ã„ã‚‹ã‹ã¯ãƒã‚§ãƒƒã‚¯ã—ãªã„
 }
 
 void EscapeMovesTest::testValid(){
@@ -246,7 +246,7 @@ void EscapeMovesTest::testCapture(){
 }
 
 /**
- * Åö¤¿¤ê¤ò¤Ä¤±¤é¤ì¤Æ¤¤¤ë¶ğ¤òÆ¨¤²¤ë¼ê¤òÀ¸À®¤¹¤ë
+ * å½“ãŸã‚Šã‚’ã¤ã‘ã‚‰ã‚Œã¦ã„ã‚‹é§’ã‚’é€ƒã’ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹
  */
 static void testEscape(NumEffectState& state){
   test_state_t eState(state);
@@ -389,7 +389,7 @@ static void testMoveFile(const std::string& fileName){
 	    Escape<WHITE,Store,true>::
 	      generateMoves(neState,p,p1,store_cheap);
 	  }
-	  // Æ¨¤²¤ë¼ê¤ÏÁ´ÉôÀ¸À®¤¹¤ë
+	  // é€ƒã’ã‚‹æ‰‹ã¯å…¨éƒ¨ç”Ÿæˆã™ã‚‹
 	  for (size_t i=0;i<allMoves.size();i++)
 	  {
 	    assert(neState.isConsistent(true));
@@ -402,7 +402,7 @@ static void testMoveFile(const std::string& fileName){
 	      CPPUNIT_ASSERT(escapeMoves.isMember(allMoves[i]));
 	    }
 	  }
-	  // ²¦¼ê¤Î¾ì¹ç¤ÏÀ¸À®¤·¤¿¼ê¤ÏÁ´ÉôÆ¨¤²¤ë¼ê
+	  // ç‹æ‰‹ã®å ´åˆã¯ç”Ÿæˆã—ãŸæ‰‹ã¯å…¨éƒ¨é€ƒã’ã‚‹æ‰‹
 	  if(p.ptype()==KING){
 	    for (size_t i=0;i<escapeMoves.size();i++){
 	      assert(neState.isConsistent(true));

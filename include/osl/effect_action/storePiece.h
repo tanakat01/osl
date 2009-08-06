@@ -8,7 +8,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * PieceVector �˳�Ǽ
+     * PieceVector に格納
      */
     struct StorePiece
     {

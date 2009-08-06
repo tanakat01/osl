@@ -70,7 +70,7 @@ void AdditionalEffectTest::testFile(const std::string& filename)
     const Player turn = state.getTurn();
     const Position target = state.getKingPosition(turn);
 
-    // 8¶áËµ¤ÎÍø¤­¤Î¿ô¤ò¥«¥¦¥ó¥È
+    // 8è¿‘å‚ã®åˆ©ãã®æ•°ã‚’ã‚«ã‚¦ãƒ³ãƒˆ
     int kagekiki = 0;
     for (int x=-1; x<2; x++)
     {

@@ -18,7 +18,7 @@ namespace osl
   namespace game_playing
   {
     /**
-     * WinCountBook¤ÎÄÉÀ×
+     * WinCountBookã®è¿½è·¡
      */
     class WinCountTracer : public OpeningBookTracer
     {
@@ -32,7 +32,7 @@ namespace osl
       bool verbose;
       osl::stack<int> state_stack;
     public:
-      /* @param randomness ¥¼¥í°Ê³°¤Î¾ì¹ç¡¤ºÇÎÉ¤Ç¤Ê¤¤¼ê¤â³ÎÎ¨Åª¤ËÁªÂò */
+      /* @param randomness ã‚¼ãƒ­ä»¥å¤–ã®å ´åˆï¼Œæœ€è‰¯ã§ãªã„æ‰‹ã‚‚ç¢ºç‡çš„ã«é¸æŠ */
       explicit WinCountTracer(WinCountBook&, 
 			      int randomness=0, bool verbose=false);
       WinCountTracer(const WinCountTracer&);

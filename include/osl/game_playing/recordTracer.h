@@ -12,7 +12,7 @@ namespace osl
   namespace game_playing
   {
     /**
-     * vector<Moves>╓ндиюв
+     * vector<Moves>Ц│╝Х©╫Х╥║
      */
     class RecordTracer : public OpeningBookTracer
     {

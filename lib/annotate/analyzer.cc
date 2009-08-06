@@ -174,7 +174,7 @@ CheckmateForEscape::match(AnalysesResult& shared,
   const Position last_to = history[last_move].to();
   if (! src.inCheck() || src.hasEffectBy(src.getTurn(), last_to))
     return;
-  // ¼è¤ì¤Ê¤¤²¦¼ê
+  // å–ã‚Œãªã„ç‹æ‰‹
   MoveVector moves;
   LegalMoves::generate(src, moves);
   if (moves.empty())
@@ -208,9 +208,9 @@ CheckmateForEscape::match(AnalysesResult& shared,
 bool osl::annotate::
 ThreatmateIfMorePieces::suitable(const NumEffectState& state, Piece p)
 {
-  // ³°¤¹ÂĞ¾İ
-  // - ¼è¤ëÂ¦¤¬Ä¹¤¤Íø¤­¤Ç¡¢¼éÈ÷Â¦¤«¤éÍø¤­¤¢¤ê ... Íø¤­¤¬³°¤ì¤ë¤È¿§¡¹¤ª¤³¤ê¤ä¤¹¤¤
-  // - ¼è¤é¤ì¤ë¶ğ¤¬¶Ì¤Î¼ş°Ï¤ËÍø¤¤¤Æ¤¤¤Æ¡¢¼éÈ÷Â¦¤«¤éÍø¤­¤¢¤ê .. ¼è¤êÊÖ¤·¤Î±Æ¶Á¤¬Âç¤­¤¤
+  // å¤–ã™å¯¾è±¡
+  // - å–ã‚‹å´ãŒé•·ã„åˆ©ãã§ã€å®ˆå‚™å´ã‹ã‚‰åˆ©ãã‚ã‚Š ... åˆ©ããŒå¤–ã‚Œã‚‹ã¨è‰²ã€…ãŠã“ã‚Šã‚„ã™ã„
+  // - å–ã‚‰ã‚Œã‚‹é§’ãŒç‰ã®å‘¨å›²ã«åˆ©ã„ã¦ã„ã¦ã€å®ˆå‚™å´ã‹ã‚‰åˆ©ãã‚ã‚Š .. å–ã‚Šè¿”ã—ã®å½±éŸ¿ãŒå¤§ãã„
   if (state.hasEffectBy(p.owner(), p.position()))
   {
     if (state.selectLong(p.position(), alt(p.owner())).any())

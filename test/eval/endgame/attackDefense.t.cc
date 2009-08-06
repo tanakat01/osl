@@ -192,7 +192,7 @@ void EndgameAttackDeffenseTest::testYagura()
     CPPUNIT_ASSERT(in.value(BLACK) > out1.value(BLACK));
     CPPUNIT_ASSERT(out1.value(BLACK) > out2.value(BLACK));
     CPPUNIT_ASSERT(out1.value(BLACK) > out3.value(BLACK));
-    CPPUNIT_ASSERT(in.value() - out1.value() > -100); // ËÜÅö¤Ïº¸ÊÕÂç¤Ë¤·¤¿¤¤¤±¤ÉÆñ¤·¤¤
+    CPPUNIT_ASSERT(in.value() - out1.value() > -100); // æœ¬å½“ã¯å·¦è¾ºå¤§ã«ã—ãŸã„ã‘ã©é›£ã—ã„
     CPPUNIT_ASSERT(out1.value() > out2.value());
     CPPUNIT_ASSERT(out1.value() > out3.value());
   }

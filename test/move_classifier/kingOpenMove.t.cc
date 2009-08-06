@@ -36,7 +36,7 @@ using namespace osl::move_classifier;
 
 void KingOpenMoveTest::testIsKingOpenMove(){
   {
-    // ²¦¼ê¤¬¤«¤«¤Ã¤¿¾õÂÖ¤Ç¤Î³«¤­²¦¼ê
+    // ç‹æ‰‹ãŒã‹ã‹ã£ãŸçŠ¶æ…‹ã§ã®é–‹ãç‹æ‰‹
     NumEffectState state=CsaString(
 "P1+NY+RY *  *  * -FU-OU-KE-KY\n"
 "P2 *  *  *  *  * +GI-KI *  *\n"
@@ -52,9 +52,9 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "P-00AL\n"
 "-\n"
 ).getInitialState();
-    // ³«¤­²¦¼ê¤Ç¤Ï¤Ê¤¤
+    // é–‹ãç‹æ‰‹ã§ã¯ãªã„
     CPPUNIT_ASSERT(!(KingOpenMove<WHITE>::isMember(state,GOLD,Position(3,2),Position(4,2))));
-    // ³«¤­²¦¼ê
+    // é–‹ãç‹æ‰‹
     CPPUNIT_ASSERT((KingOpenMove<WHITE>::isMember(state,PAWN,Position(4,1),Position(4,2))));
   }
   {
@@ -74,7 +74,7 @@ void KingOpenMoveTest::testIsKingOpenMove(){
 "P-00AL\n"
 "+\n"
 ).getInitialState();
-    // ³«¤­²¦¼ê¤Ç¤Ï¤Ê¤¤
+    // é–‹ãç‹æ‰‹ã§ã¯ãªã„
     CPPUNIT_ASSERT(!(KingOpenMove<BLACK>::isMember(state,SILVER,Position(5,6),Position(6,7))));
   }
 }
@@ -95,18 +95,18 @@ static void testMoveFile(const std::string& fileName){
     MoveVector allMoves;
     Store store(allMoves);
     Player turn=state.getTurn();
-    // Å¨¤«¤é²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë»ş¤Ï°·¤ï¤Ê¤¤
-    // ËÜÅö¤Ï°·¤Ã¤¿Êı¤¬ÎÉ¤¤¤¬
+    // æ•µã‹ã‚‰ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹æ™‚ã¯æ‰±ã‚ãªã„
+    // æœ¬å½“ã¯æ‰±ã£ãŸæ–¹ãŒè‰¯ã„ãŒ
     if(state.hasEffectBy(alt(turn),state.getKingPosition(turn)))
       continue;
     AllMoves<Store>::
       generateMoves(turn,state,store);
     for(size_t j=0;j<allMoves.size();j++){
       Move move=allMoves[j];
-      // dropmove¤Ï°·¤ï¤Ê¤¤
+      // dropmoveã¯æ‰±ã‚ãªã„
       if (move.isDrop()) 
 	  continue;
-      // King¤¬Æ°¤¯¼ê¤Ï°·¤ï¤Ê¤¤
+      // KingãŒå‹•ãæ‰‹ã¯æ‰±ã‚ãªã„
       if (move.ptype()==KING) 
 	  continue;
       CPPUNIT_ASSERT_EQUAL(isKingOpenMove(state,move),

@@ -2,7 +2,7 @@
  */
 #include "osl/checkmate/checkHashRecord.h"
 #include "osl/checkmate/sameBoardList.h"
-// TODO: PAWN_CHECKMATE_SENSITIVE, DELAY_SACRIFICE ¤Î¤¿¤á¤À¤±¤Ê¤Î¤ÇÊ¬Î¥
+// TODO: PAWN_CHECKMATE_SENSITIVE, DELAY_SACRIFICE ã®ãŸã‚ã ã‘ãªã®ã§åˆ†é›¢
 #include "osl/checkmate/checkMoveGenerator.h"
 #ifdef CHECKMATE_DEBUG
 #  include "osl/stat/ratio.h"
@@ -15,7 +15,7 @@
 #endif
 #include <iostream>
 
-// /** ÄêµÁ¤¹¤ë¤È¶ÉÌÌ¤ÎÍ¥±Û´Ø·¸¤òµ­²±¤·¡¤µÍ/ÉÔµÍ¤À¤±¤Ç¤Ê¤¯¾ÚÌÀ¿ô¤òÅÁÇÅ¤µ¤»¤ë */
+// /** å®šç¾©ã™ã‚‹ã¨å±€é¢ã®å„ªè¶Šé–¢ä¿‚ã‚’è¨˜æ†¶ã—ï¼Œè©°/ä¸è©°ã ã‘ã§ãªãè¨¼æ˜æ•°ã‚’ä¼æ’­ã•ã›ã‚‹ */
 // #define PROOF_NUMBER_PROPAGATE_BY_DOMINANCE
 
 namespace osl
@@ -28,7 +28,7 @@ namespace osl
     template void CheckHashRecord::propagateNoCheckmateRecursive<BLACK>();
     template void CheckHashRecord::propagateNoCheckmateRecursive<WHITE>();
 
-    // ¤³¤ì¤ò±Û¤¨¤ë¤è¤¦¤À¤Èallocator ¤ÎÄ´À°¤¬É¬Í×
+    // ã“ã‚Œã‚’è¶Šãˆã‚‹ã‚ˆã†ã ã¨allocator ã®èª¿æ•´ãŒå¿…è¦
     BOOST_STATIC_ASSERT(sizeof(CheckHashRecord) + sizeof(int)*6 
 			+ sizeof(void*) <= 192);
   }
@@ -56,8 +56,8 @@ osl::checkmate::CheckHashRecord::
 ~CheckHashRecord()
 {
 #if 0
-  // final_by_dominance ¤¬ dangling pointer ¤Ë¤Ê¤Ã¤Æ¤¤¤ë²ÄÇ½À­¤¬¤¢¤ë¤¿¤á
-  // ¤µ¤ï¤Ã¤Æ¤Ï¤¤¤±¤Ê¤¤
+  // final_by_dominance ãŒ dangling pointer ã«ãªã£ã¦ã„ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ãŸã‚
+  // ã•ã‚ã£ã¦ã¯ã„ã‘ãªã„
   if (final_by_dominance)
     assert(final_by_dominance->final_by_dominance == 0);
 #endif
@@ -81,7 +81,7 @@ selectBestAttackMove(const PathEncoding& path,
 {
 #ifdef DELAY_SACRIFICE
   if ((! filter.isTarget(MoveFlags::Sacrifice))
-      && (getProof(proofDisproof()) > 8))	// ¤³¤³¤Î¿ô»ú¼¡Âè¤Ç208ÊÕ¤ê¤¬¤³¤±¤ë
+      && (getProof(proofDisproof()) > 8))	// ã“ã“ã®æ•°å­—æ¬¡ç¬¬ã§208è¾ºã‚ŠãŒã“ã‘ã‚‹
     filter.addTarget(MoveFlags::Sacrifice);
 #endif
   while (true)
@@ -144,7 +144,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
   unsigned int sum_frontier_proofs = 0;
   unsigned int num_frontiers = 0;
 
-  // TODO: targetUpwards ¤Çtemplate ¤Ë¤·¤ÆÊ¬¤±¤¿Êı¤¬ÎÉ¤¤¤«
+  // TODO: targetUpwards ã§template ã«ã—ã¦åˆ†ã‘ãŸæ–¹ãŒè‰¯ã„ã‹
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
   for (CheckMoveList::iterator p=moves.begin(); p!=moves.end(); ++p)
   {
@@ -288,7 +288,7 @@ selectBestAttackMoveMain(const PathEncoding& path,
   bestResultInSolved
     = bestResultInSolved.betterForAttack(this->bestResultInSolved);
 #ifdef CHECK_EXTRA_LIMIT_PROOF
-  // (Ê¬Êì¤¬)¤¤¤¤²Ã¸º¤ÊÊ¿¶Ñ
+  // (åˆ†æ¯ãŒ)ã„ã„åŠ æ¸›ãªå¹³å‡
   const unsigned int proof_average
     = num_frontiers ? (sum_frontier_proofs / num_frontiers) : 1;
   assert(proof_average >= 1);
@@ -309,7 +309,7 @@ selectBestDefenseMove(const PathEncoding& path,
 		      ProofDisproof& bestResultInSolved,
 		      CheckMove *&best_child)
 {
-  // TODO: targetUpwards ¤Çtemplate ¤Ë¤·¤ÆÊ¬¤±¤¿Êı¤¬ÎÉ¤¤¤«
+  // TODO: targetUpwards ã§template ã«ã—ã¦åˆ†ã‘ãŸæ–¹ãŒè‰¯ã„ã‹
   const bool targetUpwards = filter.isTarget(MoveFlags::Upward);
   min_disproof=ProofDisproof::BigProofNumber;
   min_disproof2=ProofDisproof::BigProofNumber;
@@ -319,7 +319,7 @@ selectBestDefenseMove(const PathEncoding& path,
   bestResultInSolved = this->bestResultInSolved;
   unsigned int sum_frontier_disproofs = 0;
   unsigned int num_frontiers=0;
-  // ³ÁÌÚ2005
+  // æŸ¿æœ¨2005
   unsigned int simple_king_move_proofmax = 0;
   const CheckHashRecord *converge_candidate = 0;
 
@@ -330,7 +330,7 @@ selectBestDefenseMove(const PathEncoding& path,
     {
       check_assert(p->record);
       const ProofDisproof& pdp = p->record->proofDisproof();
-      if ((pdp.disproof()==0) || p->record->isVisited // ÉÔµÍ
+      if ((pdp.disproof()==0) || p->record->isVisited // ä¸è©°
 	  || p->findLoop(path, table))
       {
 	best_child = &*p;
@@ -360,13 +360,13 @@ selectBestDefenseMove(const PathEncoding& path,
       child_proof=child_pdp.proof();
       child_disproof=child_pdp.disproof();
 
-      if ((child_disproof==0) || p->record->isVisited // ÉÔµÍ
+      if ((child_disproof==0) || p->record->isVisited // ä¸è©°
 	  || p->findLoop(path, table))
       {
 	best_child = &*p;
 	return 0;
       }
-      else if (child_proof == 0) // µÍ
+      else if (child_proof == 0) // è©°
       {
 	addToSolvedInDefense(*p, child_pdp);
 	continue;
@@ -578,7 +578,7 @@ osl::CheckHashRecord::getGrandParentForDag(bool isAttackNode,
 {
   if ((! parent) || (! parent->parent))
     return NULL;
-  // loop ¤Îµ¿¤¤
+  // loop ã®ç–‘ã„
   if (parent->useMaxInsteadOfSum || parent->parent->useMaxInsteadOfSum)
     return NULL;
   if ((!isAttackNode)

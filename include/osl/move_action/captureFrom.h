@@ -14,7 +14,7 @@ namespace osl
   {
     
     /**
-     * from ¤ËÍø¤­¤Î¤¢¤ë¼ê¤ò¼è¤ë
+     * from ã«åˆ©ãã®ã‚ã‚‹æ‰‹ã‚’å–ã‚‹
      */
     template<Player P,class OrigAction>
     struct CaptureFrom
@@ -54,7 +54,7 @@ namespace osl
 	  generate(state, from, action);
       }
       /**
-       * dropMove ¤Ç¤Ï¼è¤ì¤Ê¤¤
+       * dropMove ã§ã¯å–ã‚Œãªã„
        */
       void dropMove(Position to,Ptype ptype,Player p){
 	assert(p == P);

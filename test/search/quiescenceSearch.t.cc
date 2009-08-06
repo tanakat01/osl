@@ -49,7 +49,7 @@ public:
   void testCaptureCheck();
   void testCaptureCheckMate();
   /** 
-   * É½¤ò»È¤¦¤«¤É¤¦¤«¤ÇÆ±¤¸·ë²Ì¤¬½Ğ¤ë¤³¤È¤ò³ÎÇ§¤¹¤ë 
+   * è¡¨ã‚’ä½¿ã†ã‹ã©ã†ã‹ã§åŒã˜çµæœãŒå‡ºã‚‹ã“ã¨ã‚’ç¢ºèªã™ã‚‹ 
    */
   void testEquality();
   void testTakeBack();
@@ -85,7 +85,7 @@ SearchState2::checkmate_t checkmate_searcher(0);
 
 void QuiescenceSearchTest::test050313()
 {
-// 81RY 82FU PASS ¤Ï68RY ¤ÇµÍ¤Ç¤¹¤è¤ó
+// 81RY 82FU PASS ã¯68RY ã§è©°ã§ã™ã‚ˆã‚“
 //P1-KY-KE *  *  *  * +RY * -KY
 //P2 *  *  *  * +UM * +NK *  * 
 //P3-FU-OU-GI-FU-FU-FU *  * -FU
@@ -99,7 +99,7 @@ void QuiescenceSearchTest::test050313()
 //P-00KI00KI00GI00GI00FU00FU00FU
 //+
 
-  // ²¦¼ê¤òÆş¤ì¤ë¤È¥ë¡¼¥×¤¬¤¢¤ëÌäÂê
+  // ç‹æ‰‹ã‚’å…¥ã‚Œã‚‹ã¨ãƒ«ãƒ¼ãƒ—ãŒã‚ã‚‹å•é¡Œ
   {
     state_t state(CsaString(
 		    "P1-KY+HI *  *  * -OU * -KE-KY\n"
@@ -143,7 +143,7 @@ void QuiescenceSearchTest::test050313()
     const int result = searcher.search(WHITE, ev, 
 				       Move(Position(8,6),GOLD,BLACK));
     CPPUNIT_ASSERT(result < -5000000);
-    CPPUNIT_ASSERT(searcher.nodeCount() < 5000); // 1¼êµÍ¤Ê¤ó¤À¤±¤É...
+    CPPUNIT_ASSERT(searcher.nodeCount() < 5000); // 1æ‰‹è©°ãªã‚“ã ã‘ã©...
   }
   {
     state_t state(CsaString(
@@ -171,8 +171,8 @@ void QuiescenceSearchTest::test050313()
 
 void QuiescenceSearchTest::testLose2()
 {
-  // -8889TO ¤¬Àè¤ËÀ¸À®¤µ¤ì¤ë¤È¡¤Éé¤±¤òÇ§¼±¤Ç¤­¤Ê¤¤¥Ğ¥°¤¬°ÊÁ°¤¢¤Ã¤¿
-  // -0097FU ¤«¤éºî¤Ã¤¿¶ÉÌÌ¤È¤Ï¶ğÈÖ¹æ¤¬°ã¤¦?
+  // -8889TO ãŒå…ˆã«ç”Ÿæˆã•ã‚Œã‚‹ã¨ï¼Œè² ã‘ã‚’èªè­˜ã§ããªã„ãƒã‚°ãŒä»¥å‰ã‚ã£ãŸ
+  // -0097FU ã‹ã‚‰ä½œã£ãŸå±€é¢ã¨ã¯é§’ç•ªå·ãŒé•ã†?
   state_t state(CsaString(
 		  "P1 *  *  *  *  *  * -KI-KE-OU\n"
 		  "P2 *  *  *  *  *  * -KI-GI-KY\n"
@@ -195,7 +195,7 @@ void QuiescenceSearchTest::testLose2()
 
 void QuiescenceSearchTest::testLose()
 {
-  state_t state(CsaString(	// ¿§¡¹¤È¤ì¤ë¤¬¼è¤ë¤ÈµÍ¡¤¼Â¤ÏÉ¬»à
+  state_t state(CsaString(	// è‰²ã€…ã¨ã‚Œã‚‹ãŒå–ã‚‹ã¨è©°ï¼Œå®Ÿã¯å¿…æ­»
 			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
 			 "P2 * -HI *  *  *  *  * -KA * \n"
 			 "P3-FU+FU-FU-FU+FU-FU-FU+FU-FU\n"
@@ -211,14 +211,14 @@ void QuiescenceSearchTest::testLose()
   qsearch_t searcher(sstate, table);
   PieceEval ev(state);
   const int val1 = searcher.search(BLACK, ev, Move(Position(5,7),PAWN,WHITE));
-  // TODO: ¤Ş¤ÀÉ¬»à¤ÏÇ§¼±¤Ç¤­¤Ê¤¤
+  // TODO: ã¾ã å¿…æ­»ã¯èªè­˜ã§ããªã„
   // CPPUNIT_ASSERT_EQUAL(FixedEval::winValue(WHITE), val1);
   // std::cerr << val1 << "\n";
   CPPUNIT_ASSERT(val1 < -1000);
 }
 void QuiescenceSearchTest::testForcedEscape()
 {
-  state_t state(CsaString(	// ¿§¡¹¤È¤ì¤ë¤¬¼è¤ë¤ÈµÍ¡¤·ËÂ»³ÎÄê
+  state_t state(CsaString(	// è‰²ã€…ã¨ã‚Œã‚‹ãŒå–ã‚‹ã¨è©°ï¼Œæ¡‚æç¢ºå®š
 			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
 			 "P2 * -HI *  *  *  *  * -KA * \n"
 			 "P3-FU+FU-FU-FU+FU-FU-FU+FU-FU\n"
@@ -344,7 +344,7 @@ void QuiescenceSearchTest::testCaptureBlack()
     CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<ROOK>::val*2, val1);
   }
   {    
-    // Èô¼Ö¤è¤ê³Ñ¤ò¼è¤ë¤Î¤¬ÆÀ
+    // é£›è»Šã‚ˆã‚Šè§’ã‚’å–ã‚‹ã®ãŒå¾—
     state_t state2(CsaString(
 			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
 			    "P2 * -GI *  *  *  *  *  *  * \n"
@@ -361,7 +361,7 @@ void QuiescenceSearchTest::testCaptureBlack()
     PieceEval ev2(state2);
     const int val2 = searcher2.search(BLACK, ev2, 
 				      Move(Position(8,6),ROOK,WHITE));
-    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + ¶¼°Ò
+    CPPUNIT_ASSERT_EQUAL(PtypeEvalTraits<BISHOP>::val*2, val2); //  + è„…å¨
   }
 }
 
@@ -390,7 +390,7 @@ void QuiescenceSearchTest::testCaptureWhite()
 			 val1);
   }
   {    
-    // Èô¼Ö¤òÀè¤Ë¤È¤ì¤Ğ¶ğÂ»¤Ê¤·
+    // é£›è»Šã‚’å…ˆã«ã¨ã‚Œã°é§’æãªã—
     state_t state2(CsaString(
 			    "P1-KY-KE * -KI-OU-KI-GI-KE-KY\n"
 			    "P2 * -GI *  *  *  *  *  *  * \n"
@@ -406,7 +406,7 @@ void QuiescenceSearchTest::testCaptureWhite()
     qsearch_t searcher2(sstate, table);
     PieceEval ev2(state2);
     const int val2 = searcher2.search(WHITE, ev2, Move(Position(7,8),SILVER,BLACK));
-    CPPUNIT_ASSERT_EQUAL(0, val2); // 0 + ¶¼°Ò
+    CPPUNIT_ASSERT_EQUAL(0, val2); // 0 + è„…å¨
   }
 }
 
@@ -414,7 +414,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 {
   SimpleHashTable table(0);
   {
-    // ¶ä¤ò¼è¤ë¤ÈÎ¶¤¬ÁÇÈ´¤­¤Ê¤Î¤ÇÊâ¤ò¼è¤ë
+    // éŠ€ã‚’å–ã‚‹ã¨é¾ãŒç´ æŠœããªã®ã§æ­©ã‚’å–ã‚‹
     state_t state0(CsaString(
 		     "P1 * -OU *  * -RY-GI * +RY * \n"
 		     "P2 *  *  *  * -KA * +GI *  * \n"
@@ -434,7 +434,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     CPPUNIT_ASSERT_EQUAL(-Pawn*2+Psilver-Silver, val0);
   }
   {
-    // 32¶â¤ò¼è¤ë¤È²¦¤¬ÁÇÈ´¤­
+    // 32é‡‘ã‚’å–ã‚‹ã¨ç‹ãŒç´ æŠœã
     state_t state1(CsaString(
 		     "P1-KY-OU *  *  * -KI * +RY * \n"
 		     "P2-KY *  *  * -GI * +KI *  * \n"
@@ -469,7 +469,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 		     "P-00FU00FU00FU00FU\n"
 		     "+\n"
 		     ).getInitialState());
-    // +2818OU -6354KI +2111RY ¤ÇÂ»¤Ê¤Î¤Ç¸å¼ê¤Ï2¼êÌÜ¤Ç¥Ñ¥¹
+    // +2818OU -6354KI +2111RY ã§æãªã®ã§å¾Œæ‰‹ã¯2æ‰‹ç›®ã§ãƒ‘ã‚¹
     SearchState2Core sstate(state2, checkmate_searcher);
     qsearch_t searcher2(sstate, table);
     PieceEval ev(state2);
@@ -505,7 +505,7 @@ void QuiescenceSearchTest::testCaptureCheck()
     const int val3  = searcher3.search(BLACK, ev, last_move);
     const int val3n = searcher3.search<BLACK>(val3-1, val3+1, 
 					      ev, last_move);
-    // window ¤ò¶¹¤á¤Æ¤â·ë²Ì¤¬Æ±¤¸
+    // window ã‚’ç‹­ã‚ã¦ã‚‚çµæœãŒåŒã˜
     CPPUNIT_ASSERT_EQUAL(val3, val3n);
   }
 }
@@ -514,7 +514,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 {
   SimpleHashTable table(0);
   {
-    // µÍ
+    // è©°
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI-KA-KI-GI-KE-KY\n"
 		    "P2 * -HI *  *  *  *  * -OU * \n"
@@ -533,7 +533,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     CPPUNIT_ASSERT_EQUAL(FixedEval::winByCheckmate(BLACK), val1);
   }
   {
-    // ²¦¼ê¤¸¤ã¤Ê¤±¤ì¤ĞÈô¼Ö¤¬¤È¤ì¤ë¤¬¡¤Æ¨¤²¤Æ¤¤¤ë´Ö¤ËÊâ¤ò¤È¤é¤ì¤ë¡¥
+    // ç‹æ‰‹ã˜ã‚ƒãªã‘ã‚Œã°é£›è»ŠãŒã¨ã‚Œã‚‹ãŒï¼Œé€ƒã’ã¦ã„ã‚‹é–“ã«æ­©ã‚’ã¨ã‚‰ã‚Œã‚‹ï¼
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
 		    "P2 * -HI *  *  *  *  * -KA * \n"
@@ -552,7 +552,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
-    // ²¦¤ÇÈô¼Ö¤ò¼è¤Ã¤Æ²¦¼ê²óÈò
+    // ç‹ã§é£›è»Šã‚’å–ã£ã¦ç‹æ‰‹å›é¿
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI * -KI-GI-KE-KY\n"
 		    "P2 * -HI *  *  *  *  * -KA * \n"
@@ -571,7 +571,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     CPPUNIT_ASSERT_EQUAL(-PtypeEvalTraits<ROOK>::val*2, val1);
   }
   {
-    // Á÷¤ê¶â
+    // é€ã‚Šé‡‘
     state_t state(CsaString(
 		    "P1 *  *  *  *  *  *  *  *  * \n"
 		    "P2 * +KI-OU-KI+RY *  *  *  * \n"
@@ -591,7 +591,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
     CPPUNIT_ASSERT_EQUAL(Pawn*2, val1);
   }
   {
-    // ¥Ğ¥°¤Î²ÄÇ½À­¤¬¤¢¤Ã¤¿¤¬ QuiescenceSearch ¤Î¤»¤¤¤Ç¤Ï¤Ê¤¤¤è¤¦¤À
+    // ãƒã‚°ã®å¯èƒ½æ€§ãŒã‚ã£ãŸãŒ QuiescenceSearch ã®ã›ã„ã§ã¯ãªã„ã‚ˆã†ã 
     state_t state(CsaString(
 		    "P1-KY *  *  *  * +NK-OU * -KY\n"
 		    "P2 *  *  *  * +TO-GI-KI *  * \n"
@@ -668,7 +668,7 @@ static void testIsEvalValueConsistent(std::string const& fileName)
     
       CPPUNIT_ASSERT(isConsistentValue(val));
       
-      if (isShortTest)		// ºÇ¶á¤Ï¤«¤Ê¤ê°Û¤Ê¤ë
+      if (isShortTest)		// æœ€è¿‘ã¯ã‹ãªã‚Šç•°ãªã‚‹
 	CPPUNIT_ASSERT(error_count < 50);
       // CPPUNIT_ASSERT_EQUAL(val_null, val);
       CPPUNIT_ASSERT(state0.isConsistent(true));
@@ -762,7 +762,7 @@ void QuiescenceSearchTest::testTakeBack()
     CPPUNIT_ASSERT_EQUAL(-Pawn*2, value);
   }
   {
-    state_t state(CsaString(	// ¼è¤ì¤Ê¤¤
+    state_t state(CsaString(	// å–ã‚Œãªã„
 		    "P1-KY-KE-GI-KI-OU-KI-GI * -KY\n"
 		    "P2 * -HI *  *  *  *  *  *  * \n"
 		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -781,7 +781,7 @@ void QuiescenceSearchTest::testTakeBack()
       (-1001, 1001, ev, Move(Position(4,7),KNIGHT,WHITE));
     CPPUNIT_ASSERT_EQUAL(0, value);
   }
-  {				// µÍ
+  {				// è©°
     state_t state(CsaString(
 		    "P1-KY-KE * -KI *  *  * +RY-KY\n"
 		    "P2 * -GI-OU-FU *  *  *  *  * \n"
@@ -844,7 +844,7 @@ void QuiescenceSearchTest::testThreat()
     qsearch_t searcher(sstate, table);
     PieceEval ev(state);
     const int value = searcher.staticValueWithThreat<WHITE>(ev);
-    CPPUNIT_ASSERT(ev.value() < value); // ¸å¼ê¤¬¥Ñ¥¹¤¹¤ë¤È´í¸±
+    CPPUNIT_ASSERT(ev.value() < value); // å¾Œæ‰‹ãŒãƒ‘ã‚¹ã™ã‚‹ã¨å±é™º
   }
   {
     state_t state(CsaString(
@@ -887,7 +887,7 @@ void QuiescenceSearchTest::testThreat()
     CPPUNIT_ASSERT(state.isConsistent());
   }
   {
-    state_t state(CsaString(	// ¼è¤ì¤Ê¤¤
+    state_t state(CsaString(	// å–ã‚Œãªã„
 		    "P1-KY-KE-GI-KI-OU-KE-GI * -KY\n"
 		    "P2 * -HI *  *  *  *  *  *  * \n"
 		    "P3-FU-FU-FU-FU-FU-FU-FU-FU-FU\n"
@@ -957,7 +957,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   SimpleHashTable table(1000);
   int value_l, value_r;
   {
-    // root ¤Ç¤Ï¤Ê¤¤¾õÂÖ¤Ë¤¹¤ë¤¿¤á¡¢¼êÈÖ¤òÊÑ¹¹¤·¤Æ¤ª¤¤¤Æ¤«¤é¥Ñ¥¹
+    // root ã§ã¯ãªã„çŠ¶æ…‹ã«ã™ã‚‹ãŸã‚ã€æ‰‹ç•ªã‚’å¤‰æ›´ã—ã¦ãŠã„ã¦ã‹ã‚‰ãƒ‘ã‚¹
     SearchState2Core sstate(state_l, checkmate_searcher);
     sstate.pushPass();
     qsearch_t searcher(sstate, table);
@@ -968,7 +968,7 @@ bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
   }
   table.clear();
   {
-    // root ¤Ç¤Ï¤Ê¤¤¾õÂÖ¤Ë¤¹¤ë
+    // root ã§ã¯ãªã„çŠ¶æ…‹ã«ã™ã‚‹
     SearchState2Core sstate(state_r, checkmate_searcher);
     sstate.pushPass();
     qsearch_t searcher(sstate, table);
@@ -1008,10 +1008,10 @@ void QuiescenceSearchTest::testCompare()
       "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
       "P-00FU\n"
       "+\n";
-    CPPUNIT_ASSERT(betterThan(l, r)); // ¸ò´¹¤·¤¿Êı¤¬ÎÉ¤¤
+    CPPUNIT_ASSERT(betterThan(l, r)); // äº¤æ›ã—ãŸæ–¹ãŒè‰¯ã„
   }
   {
-    // Æó¤Ä¤Î¶¼°Ò
+    // äºŒã¤ã®è„…å¨
     // http://www31.ocn.ne.jp/~kfend/inside_kfend/quiescence.html#c5
     const char *l = 
       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -1038,7 +1038,7 @@ void QuiescenceSearchTest::testCompare()
     CPPUNIT_ASSERT(betterThan(l, r));
   }
   {
-    // Æó¤Ä¤Î¶¼°Ò Æ±¤¸ptype
+    // äºŒã¤ã®è„…å¨ åŒã˜ptype
     const char *l = 
       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
       "P2 *  *  *  * -FU *  * -KA * \n"
@@ -1064,7 +1064,7 @@ void QuiescenceSearchTest::testCompare()
     CPPUNIT_ASSERT(betterThan(l, r));
   }
   {
-    // À®¤ë¶¼°Ò
+    // æˆã‚‹è„…å¨
     const char *l = 
       "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
       "P2 *  *  *  *  *  *  * -KA * \n"
@@ -1091,7 +1091,7 @@ void QuiescenceSearchTest::testCompare()
     CPPUNIT_ASSERT(betterThan(l, r));
   }
   {
-    // Æ¨¤²¤é¤ì¤Ê¤¤¶¼°Ò
+    // é€ƒã’ã‚‰ã‚Œãªã„è„…å¨
     const char *l = 
       "P1-KY-KE *  * -OU-KI * -KE-KA\n"
       "P2 *  *  * -GI-KI * -GI *  * \n"
@@ -1118,15 +1118,15 @@ void QuiescenceSearchTest::testCompare()
       "P+00FU\n"
       "P-00KA00FU\n"
       "-\n";
-    CPPUNIT_ASSERT(betterThan(l, r)); // Ãí: ¸å¼êÈÖ
+    CPPUNIT_ASSERT(betterThan(l, r)); // æ³¨: å¾Œæ‰‹ç•ª
   }
 }
 
 void QuiescenceSearchTest::testFocalPawn()
 {
   {
-    // -2324FU+3524GI-4334GI ¤Ç¸å¼êÊâÆÀ¤ÇÍ­Íø ¤È¤«»×¤Ã¤Æ¤¤¤ë¤È
-    // +0033FU¤ÇÇËÌÇ
+    // -2324FU+3524GI-4334GI ã§å¾Œæ‰‹æ­©å¾—ã§æœ‰åˆ© ã¨ã‹æ€ã£ã¦ã„ã‚‹ã¨
+    // +0033FUã§ç ´æ»…
     state_t state(CsaString(
 		    "P1-KY-KE * -KI *  *  * -KE * \n"
 		    "P2 * -OU-GI * -KI * -HI-KA-KY\n"
@@ -1145,10 +1145,10 @@ void QuiescenceSearchTest::testFocalPawn()
     PieceEval ev(state);
     const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
     const int val = searcher.search(WHITE, ev, m24fu);
-    CPPUNIT_ASSERT(val > 0);	// Àè¼êÍ­Íø!
+    CPPUNIT_ASSERT(val > 0);	// å…ˆæ‰‹æœ‰åˆ©!
   }
   {
-    // ³Ñ¤¬°ú¤Ã¹ş¤ó¤Ç¤¤¤Æ¤âÆ±¤¸
+    // è§’ãŒå¼•ã£è¾¼ã‚“ã§ã„ã¦ã‚‚åŒã˜
     state_t state(CsaString(
 		    "P1-KY-KE * -KI *  *  * -KE-KA\n"
 		    "P2 * -OU-GI * -KI * -HI * -KY\n"
@@ -1167,7 +1167,7 @@ void QuiescenceSearchTest::testFocalPawn()
     PieceEval ev(state);
     const Move m24fu(Position(2,5),Position(2,4),PAWN,PTYPE_EMPTY,false,BLACK);
     const int val = searcher.search(WHITE, ev, m24fu);
-    CPPUNIT_ASSERT(val > 0);	// Àè¼êÍ­Íø!
+    CPPUNIT_ASSERT(val > 0);	// å…ˆæ‰‹æœ‰åˆ©!
   }
 }
 

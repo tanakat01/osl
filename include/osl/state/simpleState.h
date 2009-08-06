@@ -30,9 +30,9 @@ namespace osl
     class SimpleState;
     std::ostream& operator<<(std::ostream& os,const SimpleState& state);
     /**
-     * È×¾å¤Î¶ğ¤Î¤ß¤òÈæ³Ó¤¹¤ë¡Ê»ı¤Á¶ğ¤Ï¸«¤Ê¤¤¡Ë.
-     * ¤Ê¤ª¡¢¶ğÈÖ¤ËÈó°ÍÂ¸¤Ê¶ÉÌÌÈæ³Ó¤ò¤·¤¿¤¤¾ì¹ç¤Ï¡¢osl::record::CompactBoard¤ä
-     * osl::hash::HashKey¤òÍÑ¤¤¤ë.
+     * ç›¤ä¸Šã®é§’ã®ã¿ã‚’æ¯”è¼ƒã™ã‚‹ï¼ˆæŒã¡é§’ã¯è¦‹ãªã„ï¼‰.
+     * ãªãŠã€é§’ç•ªã«éä¾å­˜ãªå±€é¢æ¯”è¼ƒã‚’ã—ãŸã„å ´åˆã¯ã€osl::record::CompactBoardã‚„
+     * osl::hash::HashKeyã‚’ç”¨ã„ã‚‹.
      */
     bool operator==(const SimpleState& st1,const SimpleState& st2);
 
@@ -47,14 +47,14 @@ namespace osl
     protected:
       CArray<Piece,Position::SIZE> board __attribute__((aligned(16)));
       /**
-       * Á´¤Æ¤Îpiece¤¬ÅĞÏ¿¤µ¤ì¤Æ¤¤¤ë
+       * å…¨ã¦ã®pieceãŒç™»éŒ²ã•ã‚Œã¦ã„ã‚‹
        */
       CArray<Piece,Piece::SIZE> pieces __attribute__((aligned(16)));
       CArray<PieceMask,2> stand_mask;
       CArray<BitXmask,2> pawnMask;
       CArray<CArray<char,PTYPE_SIZE-PTYPE_BASIC_MIN>,2> stand_count;
 
-      /** ¼êÈÖ */
+      /** æ‰‹ç•ª */
       Player turn;
       PieceMask used_mask;
 
@@ -66,14 +66,14 @@ namespace osl
       friend class osl::apply_move::ApplyDoUndoDropMove<WHITE,SimpleState>;
       friend class osl::misc::FastCopier;
     public:
-      // À¸À®¤Ë´Ø¤¹¤ë¤â¤Î
+      // ç”Ÿæˆã«é–¢ã™ã‚‹ã‚‚ã®
       explicit SimpleState();
       explicit SimpleState(Handicap h);
-      // public·Ñ¾µ¤µ¤»¤ë¤Ë¤Ï¡¤virtual destructor¤òÄêµÁ¤¹¤ë¡¥
+      // publicç¶™æ‰¿ã•ã›ã‚‹ã«ã¯ï¼Œvirtual destructorã‚’å®šç¾©ã™ã‚‹ï¼
       virtual ~SimpleState();
-      /** È×ÌÌ¤¬¶õ¤Î¾õÂÖ¤Ë½é´ü²½ */
+      /** ç›¤é¢ãŒç©ºã®çŠ¶æ…‹ã«åˆæœŸåŒ– */
       void init();
-      /** ¥Ï¥ó¥Ç¥£¤Ë±ş¤¸¤¿½é´ü¾õÂÖ¤Ë½é´ü²½ */
+      /** ãƒãƒ³ãƒ‡ã‚£ã«å¿œã˜ãŸåˆæœŸçŠ¶æ…‹ã«åˆæœŸåŒ– */
       void init(Handicap h);
       // private:
       void initPawnMask();
@@ -146,8 +146,8 @@ namespace osl
       void setPieceAll(Player player);
 
       /**
-       * @param pos ¤Ï isOnboard¤òËş¤¿¤¹ Position ¤Î12¶áËµ(8¶áËµ+·ËÇÏ¤ÎÍø¤­)
-       * ! isOnBoard(pos) ¤Î¾ì¹ç¤Ï PIECE_EDGE ¤òÊÖ¤¹
+       * @param pos ã¯ isOnboardã‚’æº€ãŸã™ Position ã®12è¿‘å‚(8è¿‘å‚+æ¡‚é¦¬ã®åˆ©ã)
+       * ! isOnBoard(pos) ã®å ´åˆã¯ PIECE_EDGE ã‚’è¿”ã™
        */
       const Piece getPieceAt(Position pos) const { return board[pos.index()];}
       const Piece* getPiecePtr(Position pos) const { return &board[pos.index()];}
@@ -161,13 +161,13 @@ namespace osl
 	return getPieceOf(num).isOnBoard();
       }
       /**
-       * »ı¶ğ¤ÎËç¿ô¤ò¿ô¤¨¤ë
+       * æŒé§’ã®æšæ•°ã‚’æ•°ãˆã‚‹
        */
       int countPiecesOnStand(Player pl,Ptype ptype) const {
 	assert(isBasic(ptype));
 	return stand_count[pl][ptype-PTYPE_BASIC_MIN];
       }
-      /** ¸åÊı¸ß´¹ */
+      /** å¾Œæ–¹äº’æ› */
       template <Ptype Type>
       int countPiecesOnStand(Player pl) const {
 	return countPiecesOnStand(pl, Type);
@@ -186,8 +186,8 @@ namespace osl
       }
     public:
       /**
-       * diffÊı¸ş¤Ë¤¢¤ëPiece ¤òµá¤á¤ë. 
-       * @return È×³°¤Ê¤éPTYPE_EDGE
+       * diffæ–¹å‘ã«ã‚ã‚‹Piece ã‚’æ±‚ã‚ã‚‹. 
+       * @return ç›¤å¤–ãªã‚‰PTYPE_EDGE
        */
       Piece nextPiece(Position cur, Offset diff) const
       {
@@ -205,7 +205,7 @@ namespace osl
 	return turn;
       }
       /**
-       * ¼êÈÖ¤òÊÑ¹¹¤¹¤ë
+       * æ‰‹ç•ªã‚’å¤‰æ›´ã™ã‚‹
        */
       void changeTurn() {
 	osl::changeTurn(turn);
@@ -214,39 +214,39 @@ namespace osl
 
       // check
       bool isConsistent(bool showError=true) const;
-      /** ¥¨¥é¡¼É½¼¨¤ò¤¹¤ë¤«¤É¤¦¤«¤òtemplate¥Ñ¥é¥á¡¼¥¿¤Ë¤·¤¿¹âÂ®²½ÈÇ */
+      /** ã‚¨ãƒ©ãƒ¼è¡¨ç¤ºã‚’ã™ã‚‹ã‹ã©ã†ã‹ã‚’templateãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã«ã—ãŸé«˜é€ŸåŒ–ç‰ˆ */
       template <bool showError>
       bool isAlmostValidMove(Move move) const;
       /**
-       * ¹çË¡¼ê¤«¤É¤¦¤«¤ò´ÊÃ±¤Ë¸¡ºº¤¹¤ë¡¥¶ÉÌÌ¤Ë°ÍÂ¸¤¹¤ë¥Á¥§¥Ã¥¯¤Î¤ß¡¥
-       * ¥ë¡¼¥ë¾å»Ø¤»¤Ê¤¤¼ê¤Ç¤¢¤ë²ÄÇ½À­¤¬¤¢¤ë¾ì¹ç¤Ï¡¤isValidMove ¤òÍÑ¤¤¤ë¡¥
+       * åˆæ³•æ‰‹ã‹ã©ã†ã‹ã‚’ç°¡å˜ã«æ¤œæŸ»ã™ã‚‹ï¼å±€é¢ã«ä¾å­˜ã™ã‚‹ãƒã‚§ãƒƒã‚¯ã®ã¿ï¼
+       * ãƒ«ãƒ¼ãƒ«ä¸ŠæŒ‡ã›ãªã„æ‰‹ã§ã‚ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹å ´åˆã¯ï¼ŒisValidMove ã‚’ç”¨ã„ã‚‹ï¼
        *
-       * ¶ÉÌÌ¤Ë°ÍÂ¸¤¹¤ë¸¡ºº¤Ç¤â¡¤¶Ì¤ÎÁÇÈ´¤­¤ä²¦¼ê¤òËÉ¤¤¤Ç¤¤¤ë¤«¡¤
-       * ÀéÆü¼ê¡¤ÂÇÊâµÍ¤«¤É¤¦¤«¤Ï¸¡ºº¤·¤Ê¤¤¡¥
+       * å±€é¢ã«ä¾å­˜ã™ã‚‹æ¤œæŸ»ã§ã‚‚ï¼Œç‰ã®ç´ æŠœãã‚„ç‹æ‰‹ã‚’é˜²ã„ã§ã„ã‚‹ã‹ï¼Œ
+       * åƒæ—¥æ‰‹ï¼Œæ‰“æ­©è©°ã‹ã©ã†ã‹ã¯æ¤œæŸ»ã—ãªã„ï¼
        */
       bool isAlmostValidMove(Move move,bool showError=true) const;
       /**
-       * ¹çË¡¼ê¤«¤É¤¦¤«¤ò¸¡ºº¤¹¤ë¡¥
-       * isValidMoveByRule, isAlmostValidMove ¤ò¤ª¤³¤Ê¤¦¡¥
-       * ¶Ì¤ÎÁÇÈ´¤­¤ä²¦¼ê¤òËÉ¤¤¤Ç¤¤¤ë¤«¡¤
-       * ÀéÆü¼ê¡¤ÂÇÊâµÍ¤«¤É¤¦¤«¤Ï¸¡ºº¤·¤Ê¤¤¡¥
+       * åˆæ³•æ‰‹ã‹ã©ã†ã‹ã‚’æ¤œæŸ»ã™ã‚‹ï¼
+       * isValidMoveByRule, isAlmostValidMove ã‚’ãŠã“ãªã†ï¼
+       * ç‰ã®ç´ æŠœãã‚„ç‹æ‰‹ã‚’é˜²ã„ã§ã„ã‚‹ã‹ï¼Œ
+       * åƒæ—¥æ‰‹ï¼Œæ‰“æ­©è©°ã‹ã©ã†ã‹ã¯æ¤œæŸ»ã—ãªã„ï¼
        */
       bool isValidMove(Move move,bool showError=true) const;
 
       /**
-       * È×ÌÌ°Ê³°¤ÎÉôÊ¬¤ÎÈ¿Â§¤Î¥Á¥§¥Ã¥¯
+       * ç›¤é¢ä»¥å¤–ã®éƒ¨åˆ†ã®åå‰‡ã®ãƒã‚§ãƒƒã‚¯
        *
-       * ËÜÍè¤Ïstatic ¤Ë¤Ç¤­¤ë¤¬¡¤µŞ¤¤¤Ç¤¤¤ë¤Î¤Ç¸å²ó¤·
+       * æœ¬æ¥ã¯static ã«ã§ãã‚‹ãŒï¼Œæ€¥ã„ã§ã„ã‚‹ã®ã§å¾Œå›ã—
        */
       bool isValidMoveByRule(Move move,bool showError) const;
 
       /**
-       * @param from - ¥Ş¥¹¤Î°ÌÃÖ
-       * @param to - ¥Ş¥¹¤Î°ÌÃÖ
-       * @param offset - from¤«¤éto¤Ø¤Îshort offset
-       * from¤Èto¤¬¥¯¥¤¡¼¥ó¤ÇÍø¤­¤¬¤¢¤ë°ÌÃÖ´Ø·¸¤Ë¤¢¤ë¤È¤¤¤¦Á°Äó
-       * ¤Ç¡¤´Ö¤¬Á´Éô¶õÇò¤«¤ò¥Á¥§¥Ã¥¯
-       * @param pieceExistsAtTo - to¤ËÉ¬¤º¶ğ¤¬¤¢¤ë (to¤¬¶õÇò¤Ç¤âÆ°¤¯)
+       * @param from - ãƒã‚¹ã®ä½ç½®
+       * @param to - ãƒã‚¹ã®ä½ç½®
+       * @param offset - fromã‹ã‚‰toã¸ã®short offset
+       * fromã¨toãŒã‚¯ã‚¤ãƒ¼ãƒ³ã§åˆ©ããŒã‚ã‚‹ä½ç½®é–¢ä¿‚ã«ã‚ã‚‹ã¨ã„ã†å‰æ
+       * ã§ï¼Œé–“ãŒå…¨éƒ¨ç©ºç™½ã‹ã‚’ãƒã‚§ãƒƒã‚¯
+       * @param pieceExistsAtTo - toã«å¿…ãšé§’ãŒã‚ã‚‹ (toãŒç©ºç™½ã§ã‚‚å‹•ã)
        */
       bool isEmptyBetween(Position from, Position to,Offset offset,bool pieceExistsAtTo=false) const
       {
@@ -262,10 +262,10 @@ namespace osl
       
       }
       /**
-       * @param from - ¥Ş¥¹¤Î°ÌÃÖ
-       * @param to - ¥Ş¥¹¤Î°ÌÃÖ
-       * from¤Èto¤¬¥¯¥¤¡¼¥ó¤ÇÍø¤­¤¬¤¢¤ë°ÌÃÖ´Ø·¸¤Ë¤¢¤ë¤È¤¤¤¦Á°Äó
-       * ¤Ç¡¤´Ö¤¬Á´Éô¶õÇò¤«¤ò¥Á¥§¥Ã¥¯
+       * @param from - ãƒã‚¹ã®ä½ç½®
+       * @param to - ãƒã‚¹ã®ä½ç½®
+       * fromã¨toãŒã‚¯ã‚¤ãƒ¼ãƒ³ã§åˆ©ããŒã‚ã‚‹ä½ç½®é–¢ä¿‚ã«ã‚ã‚‹ã¨ã„ã†å‰æ
+       * ã§ï¼Œé–“ãŒå…¨éƒ¨ç©ºç™½ã‹ã‚’ãƒã‚§ãƒƒã‚¯
        */
       bool isEmptyBetween(Position from, Position to,bool noSpaceAtTo=false) const{
 	assert(from.isOnBoard());
@@ -274,18 +274,18 @@ namespace osl
 	return isEmptyBetween(from,to,offset,noSpaceAtTo);
       }
 
-      /** dump: ¼«Ê¬¤ò cerr ¤ËÉ½¼¨¤¹¤ë¡£abort Á°¤Ê¤É¤Ë¥Ç¥Ğ¥Ã¥°¤Ë»È¤¦ */
+      /** dump: è‡ªåˆ†ã‚’ cerr ã«è¡¨ç¤ºã™ã‚‹ã€‚abort å‰ãªã©ã«ãƒ‡ãƒãƒƒã‚°ã«ä½¿ã† */
       bool dump() const;
       void doSimpleMove(Position from, Position to, int promoteMask);
       void doDropMove(Position to,Ptype ptype);
       void doCaptureMove(Position from, Position to, Piece target,int promoteMask);
       /**
-       * from ¤ÇÉ½¸½¤µ¤ì¤¿Piece¤ònew_owner¤Î»ı¶ğ¤Ë¤·¤¿¶ÉÌÌ¤òºî¤ë.
+       * from ã§è¡¨ç¾ã•ã‚ŒãŸPieceã‚’new_ownerã®æŒé§’ã«ã—ãŸå±€é¢ã‚’ä½œã‚‹.
        */
       const SimpleState emulateCapture(Piece from, Player new_owner) const;
 
       /**
-       * from ¤«¤éto ¤Ë ptype¤Î»ı¶ğ¤ò°ìËçÅÏ¤·¤¿¶ÉÌÌ¤òºî¤ë.
+       * from ã‹ã‚‰to ã« ptypeã®æŒé§’ã‚’ä¸€æšæ¸¡ã—ãŸå±€é¢ã‚’ä½œã‚‹.
        */
       const SimpleState emulateHandPiece(Player from, Player to, Ptype ptype) const;
       const SimpleState rotate180() const;
@@ -314,7 +314,7 @@ namespace osl
       static void epilogue(state::SimpleState& s, Position from, Position to,
 			   Piece oldPiece, int num)
       {
-	// ¼«Ê¬¼«¿È¤Î¸ú¤­¤ò³°¤¹
+	// è‡ªåˆ†è‡ªèº«ã®åŠ¹ãã‚’å¤–ã™
 	s.setPieceOf(num,oldPiece);
 	s.setBoard(from,oldPiece);
 	s.setBoard(to,Piece::EMPTY());
@@ -355,8 +355,8 @@ namespace osl
       typedef state::SimpleState state_t;
 
       /**
-       * OSL_WORDSIZE == 64¤Î»ş¤Ï¡¤numIndex, numLow¤è¤ê¤â
-       * standMask¤ÎÊı¤òÊİÂ¸¤·¤¿Êı¤¬ÎÉ¤¤
+       * OSL_WORDSIZE == 64ã®æ™‚ã¯ï¼ŒnumIndex, numLowã‚ˆã‚Šã‚‚
+       * standMaskã®æ–¹ã‚’ä¿å­˜ã—ãŸæ–¹ãŒè‰¯ã„
        */
       static void prologue(state::SimpleState& s, Ptype ptype, Position to,
 			   Piece& oldPiece, int& num, int& numIndex, int& numLow)

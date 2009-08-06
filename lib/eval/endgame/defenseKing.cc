@@ -5,10 +5,10 @@
 #include "osl/eval/pieceEval.h"
 #include "osl/misc/carray.h"
 
-// YSS¤ÎÉ¾²ÁÃÍ¤ò¿¿»÷
+// YSSã®è©•ä¾¡å€¤ã‚’çœŸä¼¼
 // http://www32.ocn.ne.jp/~yss/book.html#SEC3
 //
-//         0   1   2   3   4   5   6   7   8 (£Øµ÷Î¥)
+//         0   1   2   3   4   5   6   7   8 (ï¼¸è·é›¢)
 //   +8   50  50  50  50  50  50  50  50  50
 //   +7   56  53  50  50  50  50  50  50  50
 //   +6   64  61  55  50  50  50  50  50  50
@@ -17,7 +17,7 @@
 //   +3  116 117 101  95  88  67  54  50  50
 //   +2  131 129 124 114  90  71  59  51  50
 //   +1  137 138 132 116  96  76  61  53  50
-//    0  142 142 136 118  98  79  64  52  50  <--- Ãæ¿´
+//    0  142 142 136 118  98  79  64  52  50  <--- ä¸­å¿ƒ
 //   -1  132 132 129 109  95  75  60  51  50
 //   -2  121 120 105  97  84  66  54  50  50
 //   -3   95  93  89  75  68  58  51  50  50
@@ -32,7 +32,7 @@ namespace osl
   namespace
   {
     const CArray<int,19*9> yss_bonus = {{
-      // ·Ë¡¤¹á¤Ï°ìÃÊ²¼¤²¤ë¤¿¤á¡¤+9 ¤«¤é -9 ¤Ş¤Ç¼è¤ë
+      // æ¡‚ï¼Œé¦™ã¯ä¸€æ®µä¸‹ã’ã‚‹ãŸã‚ï¼Œ+9 ã‹ã‚‰ -9 ã¾ã§å–ã‚‹
       50,  50,  50,  50,  50,  50,  0,  0,  0,
       50,  50,  50,  50,  50,  50,  0,  0,  0,
       56,  53,  50,  50,  50,  50,  0,  0,  0,
@@ -53,7 +53,7 @@ namespace osl
       50,  50,  50,  50,  50,  50,  0,  0,  0,
       50,  50,  50,  50,  50,  50,  0,  0,  0,
     }};
-    /** Æş¶ÌÍÑ */
+    /** å…¥ç‰ç”¨ */
     const CArray<int,9> yss_king_bonus = {{
       0, 0, 0, 150, 450, 900,1300,1550,1600
     }};
@@ -68,11 +68,11 @@ namespace osl
     inline int multiply(int value, int bonus)
     {
       // http://www32.ocn.ne.jp/~yss/book.html#SEC3
-      // > ÄÉµ­¡§2005Ç¯01·î22Æü
-      // > ¼«¶Ì¤Î¶á¤¯¤ÎÅÀ¿ô¤Ï¹â¤¹¤®¤ë¤Î¤Ç¡¢¸½ºß¤Ï¡Ü¤ò3Ê¬¤Î1¤ÎÃÍ¤Ş¤Ç²¼¤²¤Æ¤¤¤Ş¤¹
+      // > è¿½è¨˜ï¼š2005å¹´01æœˆ22æ—¥
+      // > è‡ªç‰ã®è¿‘ãã®ç‚¹æ•°ã¯é«˜ã™ãã‚‹ã®ã§ã€ç¾åœ¨ã¯ï¼‹ã‚’3åˆ†ã®1ã®å€¤ã¾ã§ä¸‹ã’ã¦ã„ã¾ã™
       if (bonus > 100)
 	bonus = (bonus - 100)/3 + 100;
-      // yss ¤Ç¤Ï»ı¶ğ¤ÎÉÕ²Ã²ÁÃÍ¤¬2³äÄøÅÙ¤¢¤ë¤¿¤á1.2¤Ç³ä¤ë
+      // yss ã§ã¯æŒé§’ã®ä»˜åŠ ä¾¡å€¤ãŒ2å‰²ç¨‹åº¦ã‚ã‚‹ãŸã‚1.2ã§å‰²ã‚‹
       return toEven(value * bonus / 120);
     }
     inline void adhoc_adjust(int& value, double scale)
@@ -87,7 +87,7 @@ namespace osl
 osl::eval::endgame::DefenseKing::
 Table::Table()
 {
-  // BLACK¤ÎKING¤ËÂĞ¤¹¤ëBLACK¤Î²ÁÃÍ¤ò½ñ¤­¡¤WHITE¤Î¶ğ¤Î²ÁÃÍ¤ÏºÇ¸å¤ËÈ¿Å¾¤µ¤»¤ë¡¥
+  // BLACKã®KINGã«å¯¾ã™ã‚‹BLACKã®ä¾¡å€¤ã‚’æ›¸ãï¼ŒWHITEã®é§’ã®ä¾¡å€¤ã¯æœ€å¾Œã«åè»¢ã•ã›ã‚‹ï¼
   data.fill(0);
   for (int king_x=1; king_x<=9; ++king_x)
   {
@@ -102,7 +102,7 @@ Table::Table()
 
 	const int ptype_value
 	  = Ptype_Eval_Table.value(newPtypeO(BLACK,ptype));
-	// »ı¶ğ
+	// æŒé§’
 	const int stand_bonus
 	  = (isMajorBasic(basic_type) 
 	     ? Ptype_Eval_Table.value(newPtypeO(BLACK,PAWN)) 
@@ -113,10 +113,10 @@ Table::Table()
 	{
 	  adhoc_adjust(valueOf(king, BLACK, Position::STAND(), ptype), 0.85);
 	}
-	// È×¾å
+	// ç›¤ä¸Š
 	if (basic_type == KING)
 	{
-	  // ¶Ì¤ÏÆş¶Ì¤ò¹ÍÎ¸
+	  // ç‰ã¯å…¥ç‰ã‚’è€ƒæ…®
 	  valueOf(king, BLACK, king, ptype) 
 	    = ptype_value + yss_king_bonus[9-king_y];
 	  continue;
@@ -131,16 +131,16 @@ Table::Table()
 	  for (int defense_y=1; defense_y<=9; ++defense_y)
 	  {
 	    const Position defender(defense_x, defense_y);
-	    // ÇÏ°Ê³°¤ÎÂç¶ğ¤Ï0.9
+	    // é¦¬ä»¥å¤–ã®å¤§é§’ã¯0.9
 	    if (isMajorBasic(basic_type) && ptype != PBISHOP)
 	    {
 	      int black_bonus;
-	      // Æş¶Ì¸å¤ÎÂç¶ğ¤ÏÂç»ö
+	      // å…¥ç‰å¾Œã®å¤§é§’ã¯å¤§äº‹
 	      if (king_y < 4)
 		black_bonus = 105;
 	      else if (king_y == 4)
 		black_bonus = 100;
-	      // 1ÃÊÌÜ¤È2ÃÊÌÜ¤Î¶Ì¤ËÂĞ¤¹¤ë2ÃÊÌÜ¤ÎÈô¼Ö¤Ï 0.95 ¤¢¤²¤ë
+	      // 1æ®µç›®ã¨2æ®µç›®ã®ç‰ã«å¯¾ã™ã‚‹2æ®µç›®ã®é£›è»Šã¯ 0.95 ã‚ã’ã‚‹
 	      else if (basic_type == ROOK && defense_y == 8 && king_y >= 8)
 		black_bonus = 95;
 	      else
@@ -153,12 +153,12 @@ Table::Table()
 	    int relative_y_black_king = king_y - defense_y;
 	    if (ptype == KNIGHT || ptype == LANCE)
 	    {
-	      // ·Ë¹á¤Ï°ìÃÊ±ó¤¯¤«¤éÉ¾²Á
+	      // æ¡‚é¦™ã¯ä¸€æ®µé ãã‹ã‚‰è©•ä¾¡
 	      relative_y_black_king++;
 	    }
 	    else if (ptype == PAWN)
 	    {
-	      // Êâ¤Ï¶Ì¤Î¿¿¾å¤ÎÃÊ¤È¤½¤Î¾å¤ÎÃÊ¤Î¥Ü¡¼¥Ê¥¹¤ò¸ò´¹¤¹¤ë
+	      // æ­©ã¯ç‰ã®çœŸä¸Šã®æ®µã¨ãã®ä¸Šã®æ®µã®ãƒœãƒ¼ãƒŠã‚¹ã‚’äº¤æ›ã™ã‚‹
 	      if (relative_y_black_king == 1)
 	      {
 		relative_y_black_king = 2;
@@ -171,7 +171,7 @@ Table::Table()
 
 	    int bonus_black_king
 	      = yss_bonus[relative_x + (-relative_y_black_king+9)*9];
-	    // Ã¼¤ÎÊı¤Ë¤Ï¥Ü¡¼¥Ê¥¹¤ò¤¢¤²¤Ê¤¤ (¼«¶Ì¤Î¶á¤¯¤ÎÃ¼Êâ°Ê³°
+	    // ç«¯ã®æ–¹ã«ã¯ãƒœãƒ¼ãƒŠã‚¹ã‚’ã‚ã’ãªã„ (è‡ªç‰ã®è¿‘ãã®ç«¯æ­©ä»¥å¤–
 	    if (near_edge || ptype == LANCE)
 	    {
 	      if (!(ptype == PAWN &&
@@ -212,7 +212,7 @@ Table::Table()
       }
     }
   }
-  // 1¤Ä¤·¤«Æ°¤±¤Ê¤¤¹á¤ÏÊâ¤ÈÆ±¤¸ÅÀ¿ô¤Ë
+  // 1ã¤ã—ã‹å‹•ã‘ãªã„é¦™ã¯æ­©ã¨åŒã˜ç‚¹æ•°ã«
   for (int king_x=1; king_x<=9; ++king_x)
   {
     for (int king_y=1; king_y<=9; ++king_y)
@@ -262,7 +262,7 @@ Table::Table()
   adhoc_adjust(valueOf(Position(1,1), BLACK, Position::STAND(), BISHOP), 0.95);
   adhoc_adjust(valueOf(Position(9,1), BLACK, Position::STAND(), BISHOP), 0.95);
 
-  // BLACK/WHITE È¿Å¾
+  // BLACK/WHITE åè»¢
   for (int king_x=1; king_x<=9; ++king_x) {
     for (int king_y=1; king_y<=9; ++king_y) {
       const Position king_b(king_x, king_y);
@@ -272,14 +272,14 @@ Table::Table()
 	const Ptype ptype = static_cast<Ptype>(p);
 	assert(isPiece(ptype));
 
-	// »ı¶ğ
+	// æŒé§’
 	valueOf(king_w, WHITE, Position::STAND(), ptype)
 	  = - valueOf(king_b, BLACK, Position::STAND(), ptype);
 
-	// È×¾å
+	// ç›¤ä¸Š
 	for (int defense_x=1; defense_x<=9; ++defense_x) {
 	  for (int defense_y=1; defense_y<=9; ++defense_y) {
-	    const Position defense_b(defense_x, defense_y); // black¤Ø¤Îblack¤ÎËÉ¸æ
+	    const Position defense_b(defense_x, defense_y); // blackã¸ã®blackã®é˜²å¾¡
 	    const Position defense_w = defense_b.rotate180();
 
 	    valueOf(king_w, WHITE, defense_w, ptype)

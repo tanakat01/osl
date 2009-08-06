@@ -9,9 +9,9 @@ namespace osl
   namespace checkmate
   {
     /**
-     * ╬злю©Т(proof number)╓хх©╬з©Т(disproof number).
-     * ╣м╓ъ╤илл╓хЁндЙ╓╥╓©╩Ч╓о proofNumber=0
-     * ит╣м╓ъ╤илл╓хЁндЙ╓╥╓©╩Ч╓о disproofNumber=0
+     * Х╗╪Ф≤▌Ф∙╟(proof number)Ц│╗Е▐█Х╗╪Ф∙╟(disproof number).
+     * Х╘╟Ц│©Е╠─И²╒Ц│╗Г╒╨Е╝ Ц│≈Ц│÷Ф≥┌Ц│╞ proofNumber=0
+     * Д╦█Х╘╟Ц│©Е╠─И²╒Ц│╗Г╒╨Е╝ Ц│≈Ц│÷Ф≥┌Ц│╞ disproofNumber=0
      */
     class ProofDisproof
     {
@@ -22,10 +22,10 @@ namespace osl
 	DISPROOF_MASK = 0xffffffffu,
 	PROOF_MAX = (0xffffffffu / 16),
 	DISPROOF_MAX = (0xffffffffu / 16),
-        /** х©╬з©Т╓ндЙ©Т: ╣м╓С╓ю╩Ч╓к╓о║╓╣м╓н╪ОнЮ╓н╤Хйл╓кмЬмя */
+        /** Е▐█Х╗╪Ф∙╟Ц│╝Е╝ Ф∙╟: Х╘╟Ц┌⌠Ц│═Ф≥┌Ц│╚Ц│╞О╪▄Х╘╟Ц│╝Г╗╝И║·Ц│╝Е▄╨Е┬╔Ц│╚Е┬╘Г■╗ */
 	NO_ESCAPE_DISPROOF  = (DISPROOF_MAX - 1),
 	CHECK_MATE_DISPROOF = (DISPROOF_MAX - 2),
-        /** ╬злю©Т╓ндЙ©Т: х©╬з╓╣╓Л╓©╩Ч╓к╓о║╓ит╣м╓н╪ОнЮ╓н╤Хйл╓кмЬмя */
+        /** Х╗╪Ф≤▌Ф∙╟Ц│╝Е╝ Ф∙╟: Е▐█Х╗╪Ц│∙Ц┌▄Ц│÷Ф≥┌Ц│╚Ц│╞О╪▄Д╦█Х╘╟Ц│╝Г╗╝И║·Ц│╝Е▄╨Е┬╔Ц│╚Е┬╘Г■╗ */
 	NO_CHECK_MATE_PROOF   = (PROOF_MAX - 1),
 	PAWN_CHECK_MATE_PROOF = (PROOF_MAX - 2),
 	LOOP_DETECTION_PROOF  = (PROOF_MAX - 3),
@@ -35,9 +35,9 @@ namespace osl
       static void testConsistency();
     public:
       enum {
-        /** дл╬О╓нх©╬з©Т╓н╬Е╦б */
+        /** И─ Е╦╦Ц│╝Е▐█Х╗╪Ф∙╟Ц│╝Д╦┼И≥░ */
 	DISPROOF_LIMIT = (DISPROOF_MAX - 3),
-        /** дл╬О╓н╬злю©Т╓н╬Е╦б */
+        /** И─ Е╦╦Ц│╝Х╗╪Ф≤▌Ф∙╟Ц│╝Д╦┼И≥░ */
 	PROOF_LIMIT           = (PROOF_MAX - 5),
       };
     private:
@@ -46,7 +46,7 @@ namespace osl
       {
 	return (proof << PROOF_SHIFT) + disproof;
       }
-      /** range check ╓Р╓╥╓й╓╓ private ╔п║╪╔╦╔Г╔С */
+      /** range check Ц┌▓Ц│≈Ц│╙Ц│└ private Ц┐░Ц┐╪Ц┌╦Ц┐╖Ц┐Ё */
       ProofDisproof(unsigned long long value) : pdp(value)
       {
       }
@@ -78,7 +78,7 @@ namespace osl
       static const ProofDisproof LoopDetection() { return ProofDisproof(LOOP_DETECTION_PROOF,  0); }
       static const ProofDisproof AttackBack() { return ProofDisproof(ATTACK_BACK_PROOF,  0); }
       static const ProofDisproof Unknown () { return ProofDisproof(1, 1); }
-      /** ╧╤йЩ╓к╓Б╪УйЩ╓к╓Битет╧Г╓й╡╬аше╙╓й©Т */
+      /** Ф■╩Ф√╧Ц│╚Ц┌┌Е▐≈Ф√╧Ц│╚Ц┌┌Д╦█И┐╫Е░┬Ц│╙Д╩╝Ф┐ЁГ └Ц│╙Ф∙╟ */
       static const ProofDisproof Bottom    () { return make(PROOF_MAX, DISPROOF_MAX); }
 
       unsigned int proof()    const { return pdp >> PROOF_SHIFT; }
@@ -88,7 +88,7 @@ namespace osl
       bool isFinal() const { return isCheckmateSuccess() || isCheckmateFail(); }
       bool isUnknown() const { return !isFinal(); }
 
-      /** бгйБ╣м╓А╓й╓И©© */
+      /** Ф┴⌠Ф╜╘Х╘╟Ц┌│Ц│╙Ц┌┴Г°÷ */
       bool isPawnDropFoul(Move move) const
       {
 	return (pdp == NoEscape().pdp) && move.isNormal() && move.isDrop() 
@@ -101,7 +101,7 @@ namespace osl
       static const unsigned int BigProofNumber=PROOF_MAX;
 
       /**
-       * this ╓╛ r ╓Х╓Й╧╤йЩ╓кет╧Г╓╛ни╓╓╩Ч╓к©©
+       * this Ц│▄ r Ц┌┬Ц┌┼Ф■╩Ф√╧Ц│╚И┐╫Е░┬Ц│▄Х┴╞Ц│└Ф≥┌Ц│╚Г°÷
        */
       bool isBetterForAttack(const ProofDisproof& r) const
       {
@@ -112,7 +112,7 @@ namespace osl
 	return disproof() > r.disproof();
       }
       /**
-       * this ╓╛ r ╓Х╓Й╪УйЩ╓кет╧Г╓╛ни╓╓╩Ч╓к©©
+       * this Ц│▄ r Ц┌┬Ц┌┼Е▐≈Ф√╧Ц│╚И┐╫Е░┬Ц│▄Х┴╞Ц│└Ф≥┌Ц│╚Г°÷
        */
       bool isBetterForDefense(const ProofDisproof& r) const
       {
@@ -123,14 +123,14 @@ namespace osl
 	return proof() > r.proof();
       }
       /**
-       * ╧╤йЩ╓кет╧Г╓╛ни╓╓йЩ╓Рйж╓╧
+       * Ф■╩Ф√╧Ц│╚И┐╫Е░┬Ц│▄Х┴╞Ц│└Ф√╧Ц┌▓Х©■Ц│≥
        */
       const ProofDisproof& betterForAttack(const ProofDisproof& r) const
       {
 	return (isBetterForAttack(r) ? *this : r);
       }
       /**
-       * ╪УйЩ╓кет╧Г╓╛ни╓╓йЩ╓Рйж╓╧
+       * Е▐≈Ф√╧Ц│╚И┐╫Е░┬Ц│▄Х┴╞Ц│└Ф√╧Ц┌▓Х©■Ц│≥
        */
       const ProofDisproof& betterForDefense(const ProofDisproof& r) const
       {

@@ -12,7 +12,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * ���Ƥι�ˡ�����������. �̤���ȴ��������ͤγ�ǧ�򤹤롥
+     * 全ての合法手を生成する. 玉の素抜きや打歩詰の確認をする．
      */
     struct LegalMoves
     {

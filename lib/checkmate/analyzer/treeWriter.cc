@@ -109,8 +109,8 @@ DotWriter::showRecord(const CheckHashRecord *record)
 	showRecord(&*p);
       }
 #if 0
-      // Ç°¤Î°Ù ShowAllTree::isTerminal ¤È¤ÎÏ¢·È¤¬¤Ê¤¤¤È¡¤¤Á¤å¤¦¤Ö¤é¤ê¤ó¤Î
-      // ¥Î¡¼¥É¤¬¤Ç¤­¤ë¡¥
+      // å¿µã®ç‚º ShowAllTree::isTerminal ã¨ã®é€£æºãŒãªã„ã¨ï¼Œã¡ã‚…ã†ã¶ã‚‰ã‚Šã‚“ã®
+      // ãƒŽãƒ¼ãƒ‰ãŒã§ãã‚‹ï¼Ž
       if (record->blackStand.hasMoreThan<BLACK>(p->blackStand))
       {
 	writeEdge(os, header(), &*p, record, "blue", "dotted");

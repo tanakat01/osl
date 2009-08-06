@@ -24,9 +24,9 @@ public:
   void testStand();
   void directionTest(Ptype ptype, bool up_is_better);
   void testDirection() {
-    // ¶â¤Ï¾å¤ò¼é¤ëÊı¤¬ÅÀ¿ô¤¬¹â¤¤
+    // é‡‘ã¯ä¸Šã‚’å®ˆã‚‹æ–¹ãŒç‚¹æ•°ãŒé«˜ã„
     directionTest(GOLD, true);
-    // ·Ë¹á¤Ï²¼¤«¤é
+    // æ¡‚é¦™ã¯ä¸‹ã‹ã‚‰
     directionTest(KNIGHT, false);
   }
   void testKing();
@@ -79,7 +79,7 @@ void EndgameDefenseKingTest::testPawnLance()
 
   const Position p58(5,8);
   const Position p52(5,2);
-  // 1¤Ä¤·¤«Æ°¤±¤Ê¤¤¹á¤ÏÊâ¤ÈÆ±¤¸ÅÀ¿ô
+  // 1ã¤ã—ã‹å‹•ã‘ãªã„é¦™ã¯æ­©ã¨åŒã˜ç‚¹æ•°
   CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(black_king, newPtypeO(WHITE,PAWN), 
 					   p58),
 		       DefenseKing::valueOf(black_king, newPtypeO(WHITE,LANCE), 
@@ -93,7 +93,7 @@ void EndgameDefenseKingTest::testPawnLance()
   CPPUNIT_ASSERT(DefenseKing::valueOf(black_king, newPtypeO(BLACK,PAWN), p58)
 		< DefenseKing::valueOf(black_king, newPtypeO(BLACK,LANCE), p58));
 
-  // ¸å¼ê¶Ì¤Ç¤âÆ±¤¸
+  // å¾Œæ‰‹ç‰ã§ã‚‚åŒã˜
   CPPUNIT_ASSERT_EQUAL(DefenseKing::valueOf(white_king, newPtypeO(WHITE,PAWN), 
 					   p58),
 		       DefenseKing::valueOf(white_king, newPtypeO(WHITE,LANCE), 
@@ -155,7 +155,7 @@ void EndgameDefenseKingTest::directionTest(Ptype ptype, bool up_is_better)
     CPPUNIT_ASSERT(! betterThan(BLACK, black_defense_front, black_defense_back));
   }
 
-  // ÂĞ¾ÎÀ­
+  // å¯¾ç§°æ€§
   CPPUNIT_ASSERT_EQUAL(black_defense_front, -white_defense_front);
   CPPUNIT_ASSERT_EQUAL(black_defense_back,  -white_defense_back);
 }

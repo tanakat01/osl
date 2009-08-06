@@ -58,10 +58,10 @@ BrinkmateState::isEffectiveDefense(Move move)
 
   push(move, false);
   bool checkmate = false;
-  // oracle ¤À¤±¤ÇµÍ¤à¤«
+  // oracle ã ã‘ã§è©°ã‚€ã‹
   checkmate = isWinningState(0);
 
-  // ¶Ì¤Î8¶áËµ¤¬ÊÑ²½¤·¤¿¾ì¹ç¤Ïoracle ¤¬Å¬ÍÑ¤µ¤ì¤Ê¤¤¤Î¤Ç¼êÆ°¤Ç
+  // ç‰ã®8è¿‘å‚ãŒå¤‰åŒ–ã—ãŸå ´åˆã¯oracle ãŒé©ç”¨ã•ã‚Œãªã„ã®ã§æ‰‹å‹•ã§
   if ((! checkmate) && (move.ptype() != KING)
       && record && record->proofDisproof().isCheckmateSuccess())
   {
@@ -83,7 +83,7 @@ BrinkmateState::isEffectiveDefense(Move move)
     }
   }
 
-  // °ì¼êµÍ¤ß¤Ï¤¢¤ë¤«
+  // ä¸€æ‰‹è©°ã¿ã¯ã‚ã‚‹ã‹
   if (! checkmate)
   {
     checkmate = isWinningState(1);

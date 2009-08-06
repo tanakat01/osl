@@ -27,9 +27,9 @@ void osl::PtypeTable::initPtypeSub(Int2Type<true> /*is_basic*/)
     numMaskLows[static_cast<int>(promote(T))]=mask_t::makeDirect(PtypeFuns<T>::indexMask);
     numIndices[static_cast<int>(promote(T))]=PtypeFuns<T>::indexNum;
   }
-  /** ¹õ */
+  /** é»’ */
   canDropLimit[0][static_cast<int>(T)]=PtypeTraits<T>::dropBlackFromY;
-  /** Çò */
+  /** ç™½ */
   canDropLimit[1][static_cast<int>(T)]=Position::reverseY(PtypeTraits<T>::dropBlackFromY);
   indexMins[static_cast<int>(T)]=PtypeTraits<T>::indexMin;
   indexLimits[static_cast<int>(T)]=PtypeTraits<T>::indexLimit;

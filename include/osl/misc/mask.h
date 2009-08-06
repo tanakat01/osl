@@ -58,37 +58,37 @@ namespace osl
 
       int bsf() const { return BitOp::bsf(mask); }
       /**
-       * non-zero¤Îmask¤Îset¤µ¤ì¤Æ¤¤¤ë¥Ó¥Ã¥È¤òLSB¤«¤éÃµ¤·¡¤¤½¤ÎÈÖ¹æ¤òÊÖ¤¹
-       * ÉûºîÍÑ¤È¤·¤Æmask¤ÎÂĞ±ş¤¹¤ë¥Ó¥Ã¥È¤ò¥¯¥ê¥¢¤¹¤ë
-       * @param mask - ÂĞ¾İ¤È¤¹¤ë¥Ç¡¼¥¿(non-zero)
-       * @return - ¤É¤Î¥Ó¥Ã¥È¤«
+       * non-zeroã®maskã®setã•ã‚Œã¦ã„ã‚‹ãƒ“ãƒƒãƒˆã‚’LSBã‹ã‚‰æ¢ã—ï¼Œãã®ç•ªå·ã‚’è¿”ã™
+       * å‰¯ä½œç”¨ã¨ã—ã¦maskã®å¯¾å¿œã™ã‚‹ãƒ“ãƒƒãƒˆã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
+       * @param mask - å¯¾è±¡ã¨ã™ã‚‹ãƒ‡ãƒ¼ã‚¿(non-zero)
+       * @return - ã©ã®ãƒ“ãƒƒãƒˆã‹
        */
       int takeOneBit() { return BitOp::takeOneBit(mask); }
   
       /**
-       * non-zero¤Îmask¤¬Ê£¿ô¥Ó¥Ã¥È¥»¥Ã¥È¤µ¤ì¤Æ¤¤¤ë¤«¤É¤¦¤«¤òÊÖ¤¹.
-       * @param mask - ÂĞ¾İ¤È¤¹¤ë¥Ç¡¼¥¿(non-zero)
-       * @return - Ê£¿ô¥Ó¥Ã¥È¤¬¥»¥Ã¥È¤µ¤ì¤Æ¤¤¤ë¤«¡©
+       * non-zeroã®maskãŒè¤‡æ•°ãƒ“ãƒƒãƒˆã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ã‚‹ã‹ã©ã†ã‹ã‚’è¿”ã™.
+       * @param mask - å¯¾è±¡ã¨ã™ã‚‹ãƒ‡ãƒ¼ã‚¿(non-zero)
+       * @return - è¤‡æ•°ãƒ“ãƒƒãƒˆãŒã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ã‚‹ã‹ï¼Ÿ
        */
       bool hasMultipleBit() const { return BitOp::hasMultipleBit(mask); }
       /**
-       * non-zero¤Îmask¤Ë¥»¥Ã¥È¤µ¤ì¤Æ¤¤¤ë¥Ó¥Ã¥È¤Î¿ô¤ò2¤Ş¤Ç¿ô¤¨¤ë¡¥
-       * @param mask - ÂĞ¾İ¤È¤¹¤ë¥Ç¡¼¥¿(non-zero)
-       * @return 1,2 (2¤Î¾ì¹ç¤Ï2°Ê¾å)
+       * non-zeroã®maskã«ã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ã‚‹ãƒ“ãƒƒãƒˆã®æ•°ã‚’2ã¾ã§æ•°ãˆã‚‹ï¼
+       * @param mask - å¯¾è±¡ã¨ã™ã‚‹ãƒ‡ãƒ¼ã‚¿(non-zero)
+       * @return 1,2 (2ã®å ´åˆã¯2ä»¥ä¸Š)
        */
       int countBit2() const {
 	assert(mask);
 	return (mask & (mask-1)) ? 2 : 1;
       }
       /**
-       * mask ¤Ë¥»¥Ã¥È¤µ¤ì¤Æ¤¤¤ë¥Ó¥Ã¥È¤Î¿ô¤ò¿ô¤¨¤ë¡¥
-       * ¤¢¤Ş¤êÂ®¤¯¤Ê¤¤¡¥
+       * mask ã«ã‚»ãƒƒãƒˆã•ã‚Œã¦ã„ã‚‹ãƒ“ãƒƒãƒˆã®æ•°ã‚’æ•°ãˆã‚‹ï¼
+       * ã‚ã¾ã‚Šé€Ÿããªã„ï¼
        */
       int countBit() const { return BitOp::countBit(mask); }
       /**
-       * non-zero¤Îmask¤Îset¤µ¤ì¤Æ¤¤¤ë¥Ó¥Ã¥È¤òLSB¤«¤éÃµ¤·¡¤¤½¤Î¥Ó¥Ã¥È¤À¤±¤¬set¤µ¤ì¤¿mask¤òÊÖ¤¹.
-       * @param mask - ÂĞ¾İ¤È¤¹¤ë¥Ç¡¼¥¿(non-zero)
-       * @return - ¤½¤Î¥Ó¥Ã¥È¤À¤±¤¬set¤µ¤ì¤¿mask
+       * non-zeroã®maskã®setã•ã‚Œã¦ã„ã‚‹ãƒ“ãƒƒãƒˆã‚’LSBã‹ã‚‰æ¢ã—ï¼Œãã®ãƒ“ãƒƒãƒˆã ã‘ãŒsetã•ã‚ŒãŸmaskã‚’è¿”ã™.
+       * @param mask - å¯¾è±¡ã¨ã™ã‚‹ãƒ‡ãƒ¼ã‚¿(non-zero)
+       * @return - ãã®ãƒ“ãƒƒãƒˆã ã‘ãŒsetã•ã‚ŒãŸmask
        */
       GeneralMask lowestBit() const { return BitOp::lowestBit(mask); }
       bool none() const { return mask == 0; }

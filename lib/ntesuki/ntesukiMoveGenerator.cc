@@ -30,7 +30,7 @@ namespace osl
 }
 
 /*
- * n ¼ê¤¹¤­Ãµº÷¤ÇÍÑ¤¤¤ë move generator.
+ * n æ‰‹ã™ãæ¢ç´¢ã§ç”¨ã„ã‚‹ move generator.
  */
 
 namespace osl
@@ -59,8 +59,8 @@ namespace osl
 				   & bigPieceMask);
       return pieceMask.any();
 #elif OSL_WORDSIZE == 32
-      // TODO: Â¿Ê¬¤³¤Î¥³¡¼¥É¤Ç64bit ´Ä¶­¤È¶¦ÄÌ¤Ë¤Ç¤­¤ë¤È»×¤¦¤ó¤À¤±¤É
-      // ÄùÀÚ¤Ş¤Ç¤Ï¤½¤Î¤Ş¤Ş¤Ë
+      // TODO: å¤šåˆ†ã“ã®ã‚³ãƒ¼ãƒ‰ã§64bit ç’°å¢ƒã¨å…±é€šã«ã§ãã‚‹ã¨æ€ã†ã‚“ã ã‘ã©
+      // ç· åˆ‡ã¾ã§ã¯ãã®ã¾ã¾ã«
       PieceMask bigPieceMask;
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin);
       bigPieceMask.set(PtypeTraits<ROOK>::indexMin + 1);
@@ -114,16 +114,16 @@ namespace osl
     {
       if (state.inCheck(T))
       {
-	// ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë»ş¤ÏËÉ¤°¼ê¤Î¤ß¤òÀ¸À®
+	// ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹æ™‚ã¯é˜²ãæ‰‹ã®ã¿ã‚’ç”Ÿæˆ
 	GenerateEscapeKing::generate(state, moves);
       }
       else
       {
 	MoveVector all_moves;
-	// ¤½¤¦¤Ç¤Ê¤±¤ì¤ĞÁ´¤Æ¤Î¼ê¤òÀ¸À®
+	// ãã†ã§ãªã‘ã‚Œã°å…¨ã¦ã®æ‰‹ã‚’ç”Ÿæˆ
 	GenerateAllMoves::generate(T, state, all_moves);
-	// ¤³¤Î»Ø¼ê¤Ï¡¤¶Ì¤ÎÁÇÈ´¤­¤¬¤¢¤Ã¤¿¤ê¡¤ÂÇÊâµÍ¤Î²ÄÇ½À­¤¬¤¢¤ë¤Î¤Ç
-	// ³ÎÇ§¤¬É¬Í×
+	// ã“ã®æŒ‡æ‰‹ã¯ï¼Œç‰ã®ç´ æŠœããŒã‚ã£ãŸã‚Šï¼Œæ‰“æ­©è©°ã®å¯èƒ½æ€§ãŒã‚ã‚‹ã®ã§
+	// ç¢ºèªãŒå¿…è¦
 	using namespace osl::move_classifier;
 	for (unsigned int i=0; i<all_moves.size(); ++i)
 	{
@@ -144,7 +144,7 @@ namespace osl
 		      int pass_left,
 		      NtesukiMoveList& moves)
     {
-      /* ¹¶¤áÊı¤Î¼êÈÖ¤Ç¡¤ rzone ¤ò»È¤Ã¤Æ¤Î¼êÀ¸À®. */
+      /* æ”»ã‚æ–¹ã®æ‰‹ç•ªã§ï¼Œ rzone ã‚’ä½¿ã£ã¦ã®æ‰‹ç”Ÿæˆ. */
       ntesuki_assert(record->turn() == T);
       const Player O = PlayerTraits<T>::opponent;
 
@@ -152,7 +152,7 @@ namespace osl
 	= state.getKingPosition<O>();
       if (state.inCheck(T))
       {
-	/* ¼«¶Ì¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¾ì¹ç¤Ï¡¤Á´¹çË¡¼ê¤òÀ¸À® */
+	/* è‡ªç‰ã«ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹å ´åˆã¯ï¼Œå…¨åˆæ³•æ‰‹ã‚’ç”Ÿæˆ */
 	MoveVector move_candidates;
 	GenerateEscapeKing::generate(state, move_candidates);
 	moves = NtesukiMoveList(state, move_candidates);
@@ -161,7 +161,7 @@ namespace osl
       }
       else if (pass_left == 0)
       {
-	/* µÍ¤ßÃµº÷¤Î¾ì¹ç¤Ë¤Ï¡¤²¦¼ê¤Î¤ßÀ¸À® */
+	/* è©°ã¿æ¢ç´¢ã®å ´åˆã«ã¯ï¼Œç‹æ‰‹ã®ã¿ç”Ÿæˆ */
 	MoveVector move_candidates;
 	move_action::Store store(move_candidates);
 	move_action::SafeFilter<T, move_action::Store>
@@ -174,7 +174,7 @@ namespace osl
 	for (NtesukiMoveList::iterator move_it = moves.begin();
 	     move_it != moves.end(); move_it++)
 	{
-	  /* Âç¶ğ¤Î¤¿¤À¼Î¤Æ¤ÏÃÙ¤é¤»¤ë */
+	  /* å¤§é§’ã®ãŸã æ¨ã¦ã¯é…ã‚‰ã›ã‚‹ */
 	  const Move m = move_it->getMove();
 	  const Position to = m.to();
 	  const Piece atTo = state.getPieceOnBoard(to);
@@ -203,7 +203,7 @@ namespace osl
 	Rzone rzone_cur = record->rzone<T>()[rzone_order];
 	ntesuki_assert(rzone_cur.any());
 	
-	/* ¼è¤ë¼ê¤òÀ¸À® */
+	/* å–ã‚‹æ‰‹ã‚’ç”Ÿæˆ */
 	MoveVector captures;
 	move_action::Store store(captures);
 	
@@ -226,7 +226,7 @@ namespace osl
 	  }
 	}
 	
-	/* ¶Ì¤¬Æ¨¤²¤½¤¦¤Ê°ÌÃÖ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À® */
+	/* ç‰ãŒé€ƒã’ãã†ãªä½ç½®ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚’ç”Ÿæˆ */
 	for (int x = 1; x <=9; ++x)
 	{
 	  for (int y = 1; y <=9; ++y)
@@ -317,12 +317,12 @@ namespace osl
 	const Position to = m.to();
 	const Piece atTo = state.getPieceOnBoard (to);
 
-	/* order == 0 : ²¦¼ê */
+	/* order == 0 : ç‹æ‰‹ */
 	if (move_it->isCheck())
 	{
 	  move_it->setOrder(0);
 	}
-	/* order == 1 : ²¦¤Î¶áËµ¤Ø¤ÎÍø¤­, Âç¶ğ¤ÎÆ», ¾®¶ğ°Ê³°¤ò¼è¤ë */
+	/* order == 1 : ç‹ã®è¿‘å‚ã¸ã®åˆ©ã, å¤§é§’ã®é“, å°é§’ä»¥å¤–ã‚’å–ã‚‹ */
 	else if (Neighboring8Effect::hasEffect(state, m.ptypeO(), to,
 					       opKingPosition))
 	{
@@ -338,7 +338,7 @@ namespace osl
 	{
 	  move_it->setOrder(1);
 	}
-	/* order == 2 : ²¦¤Î25¶áËµ¡¤¾®¶ğ¤ò¼è¤ë */
+	/* order == 2 : ç‹ã®25è¿‘å‚ï¼Œå°é§’ã‚’å–ã‚‹ */
 	else if (Neighboring25Direct::hasEffect(state, m.ptypeO(), to,
 						opKingPosition))
 	{
@@ -349,7 +349,7 @@ namespace osl
 	{
 	  move_it->setOrder(2);
 	}
-	/* order > 2 : ¤½¤ì°Ê³°¤Î¼ê */
+	/* order > 2 : ãã‚Œä»¥å¤–ã®æ‰‹ */
 	else
 	{
 	  move_it->setOrder(3);

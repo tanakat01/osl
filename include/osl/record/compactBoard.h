@@ -46,15 +46,15 @@ namespace osl
 
     class CompactBoard;
     /**
-     * ¶ÉÌÌ¤òÈæ³Ó¤¹¤ë. 
-     * ¾­´ı¤È¤·¤Æ¤Î¶ÉÌÌ¡Ê¼êÈÖ¤ä»ı¤Á¶ğ¤ò´Ş¤à¡Ë¤òÈæ³Ó¤¹¤ë. 
-     * NumEffectStateÅù¤È°Û¤Ê¤ê¶ğÈÖ¹æ¤Ï¹ÍÎ¸¤µ¤ì¤Ê¤¤.
+     * å±€é¢ã‚’æ¯”è¼ƒã™ã‚‹. 
+     * å°†æ£‹ã¨ã—ã¦ã®å±€é¢ï¼ˆæ‰‹ç•ªã‚„æŒã¡é§’ã‚’å«ã‚€ï¼‰ã‚’æ¯”è¼ƒã™ã‚‹. 
+     * NumEffectStateç­‰ã¨ç•°ãªã‚Šé§’ç•ªå·ã¯è€ƒæ…®ã•ã‚Œãªã„.
      */
     bool operator==(const CompactBoard&, const CompactBoard&);
     std::ostream& operator<<(std::ostream& os, const CompactBoard& c);
     std::istream& operator>>(std::istream& os, CompactBoard& c);
     /**
-     * SimpleState¤è¤êcompact¤Ê¶ÉÌÌ¤ÎÉ½¸½ 
+     * SimpleStateã‚ˆã‚Šcompactãªå±€é¢ã®è¡¨ç¾ 
      */
     class CompactBoard
     {

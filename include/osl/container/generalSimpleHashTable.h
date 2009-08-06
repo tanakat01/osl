@@ -22,18 +22,18 @@ namespace osl
   };
 
   /**
-   * ����Ū�� hash table
-   * �Ȥꤢ���� g++ (SGI STL) �� hash_map ��ȤäƼ���
+   * 基本的な hash table
+   * とりあえず g++ (SGI STL) の hash_map を使って実装
    *
-   * ��ǽ:
-   * - �⤷������Ͽ����Ƥ�����̤˺Ƥ���Ͽ�����ä��顤���ƾ�񤭤���
-   * - ���꤬���դ줿��ñ��̵�뤹��
+   * 機能:
+   * - もし既に登録されている局面に再び登録があったら，全て上書きする
+   * - メモリがあふれたら単に無視する
    *
-   * �������ٴ���Ū�ʵ�ǽ����������顤��ʬ�Ǽ������ʤ����ۤ���better��
-   * ���� hash_map �Ǥ� GC��������뤳�ȤϺ���Ȼפ��뤿��
+   * ある程度基本的な機能を実装したら，自分で実装しなおすほうがbetter。
+   * この hash_map では GCを実装することは困難と思われるため
    *
-   * find, allocate �� �ݥ��󥿤��֤����ᡤ���Ǥ��ɲä��Ƥ⡤��¸�����Ǥ�
-   * ���ɥ쥹���Ѳ����ʤ��ǡ�����¤���Ѥ���ɬ�פ����롥
+   * find, allocate で ポインタを返すため，要素を追加しても，既存の要素の
+   * アドレスが変化しないデータ構造を用いる必要がある．
    */
   template <typename Record>
   class GeneralSimpleHashTable
@@ -45,25 +45,25 @@ namespace osl
     typedef hash::HashKey HashKey;
 
     /**
-     * @param capacity ɽ���ݻ�����������
+     * @param capacity 表に保持する最大局面
      */
     explicit GeneralSimpleHashTable(size_t capacity=100000);
     ~GeneralSimpleHashTable();
     void clear();
 
     /**
-     * ɽ��õ������Ͽ����Ƥʤ���п�������ȥ����Ͽ����
-     * @return �ơ��֥뤬���äѤ���
-     *   �����Ǥʤ���������ǳ��ݤ������ؤΥݥ���
-     *   (�ְ�äƤ� delete ���ʤ�����)
+     * 表を探し，登録されてなければ新規エントリを登録する
+     * @return テーブルがいっぱい。
+     *   そうでなければ内部で確保した場所へのポインタ
+     *   (間違っても delete しないこと)
      * @throw TableFull
      */
     Record *allocate(const HashKey& key);
     /**
-     * ɽ��õ������������Ͽ������Ϥʤ�
-     * @return ¸�ߤ��ʤ����0
-     *   �����Ǥʤ���������ǳ��ݤ������ؤΥݥ���
-     *   (�ְ�äƤ� delete ���ʤ�����)
+     * 表を探す．新たに登録する事はない
+     * @return 存在しなければ0
+     *   そうでなければ内部で確保した場所へのポインタ
+     *   (間違っても delete しないこと)
      */
     Record *find(const HashKey& key);
     const Record *find(const HashKey& key) const;
@@ -74,7 +74,7 @@ namespace osl
     int numRecordAfterFull() const;
 
     bool isVerbose() const;
-    /** lock contention �򲼤��뤿���ʬ�䤷���礭�� */
+    /** lock contention を下げるために分割した大きさ */
     int divSize() const;
   };
 } // namespace container

@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * ¿Ê¹ÔÅÙ
+   * é€²è¡Œåº¦
    */
   namespace progress
   {

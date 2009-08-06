@@ -20,8 +20,8 @@ namespace osl
     class SimpleHashTable;
 
     /**
-     * MTDF ¤È SearchFramework ¤Ë¶¦ÄÌ¤Î
-     * ¾®Êª¤Î¥á¥½¥Ã¥É.
+     * MTDF ã¨ SearchFramework ã«å…±é€šã®
+     * å°ç‰©ã®ãƒ¡ã‚½ãƒƒãƒ‰.
      */
     template<typename Eval, 
 	     typename Table, typename Recorder, typename Probabilities>
@@ -45,12 +45,12 @@ namespace osl
       virtual bool abort(Move) const { return false; }
 
       /** 
-       * ¥Æ¡¼¥Ö¥ë¤Î»Ø¼ê¤ÎÀµ¤·¤µ¤ò³Î¤«¤á¤ë
+       * ãƒ†ãƒ¼ãƒ–ãƒ«ã®æŒ‡æ‰‹ã®æ­£ã—ã•ã‚’ç¢ºã‹ã‚ã‚‹
        *
-       * ¤Ä¤¤¤Ç¤Ë¼Â¸½³ÎÎ¨¤Î¥Á¥§¥Ã¥¯¤â¤¹¤ë
-       * HashKey ¤Îconflict ¤¬¤¢¤ë¤Ètable ¤«¤é¸£¤¤¤¿ move ¤¬ÉÔÀµ¤Ç¤¢¤ë¤³¤È¤¬¤¢¤ë
-       * conflict ¤Ç turn ¤Î°ã¤¤¤¬¤¢¤ë¤È isAlmostValidMove ¤Ç¤Ï¥Á¥§¥Ã¥¯¤Ç¤­¤Ê¤¤
-       * ¤³¤È¤ËÃí°Õ
+       * ã¤ã„ã§ã«å®Ÿç¾ç¢ºç‡ã®ãƒã‚§ãƒƒã‚¯ã‚‚ã™ã‚‹
+       * HashKey ã®conflict ãŒã‚ã‚‹ã¨table ã‹ã‚‰ç‰½ã„ãŸ move ãŒä¸æ­£ã§ã‚ã‚‹ã“ã¨ãŒã‚ã‚‹
+       * conflict ã§ turn ã®é•ã„ãŒã‚ã‚‹ã¨ isAlmostValidMove ã§ã¯ãƒã‚§ãƒƒã‚¯ã§ããªã„
+       * ã“ã¨ã«æ³¨æ„
        */
       bool validTableMove(const NumEffectState& state,
 			  const MoveLogProb& move, int limit) const
@@ -64,7 +64,7 @@ namespace osl
 	     && state.isAlmostValidMove<false>(move.getMove()));
 	if (! valid)
 	{
-	  // ËÜÍè¤³¤³¤ËÍè¤Æ¤Ï¤¤¤±¤Ê¤¤
+	  // æœ¬æ¥ã“ã“ã«æ¥ã¦ã¯ã„ã‘ãªã„
 	  recorder.recordInvalidMoveInTable(state, move, limit);
 	  throw hash::HashCollision();
 	}
@@ -119,14 +119,14 @@ namespace osl
 				 SearchTable::CheckmateSpecialDepth);
       }
     public:
-      /** µÍ¾­´ı¤Î¸«¤Ä¤±¤¿¾¡ */
+      /** è©°å°†æ£‹ã®è¦‹ã¤ã‘ãŸå‹ */
       void recordWinByCheckmate(Player P, SimpleHashRecord *record,
 				Move check_move) const
       {
 	assert(record);
 	recordCheckmateResult(P, record, winByCheckmate(P), check_move);
       }
-      /** µÍ¾­´ı¤Î¸«¤Ä¤±¤¿ÇÔ */
+      /** è©°å°†æ£‹ã®è¦‹ã¤ã‘ãŸæ•— */
       void recordLoseByCheckmate(Player P, SimpleHashRecord *record) const
       {
 	assert(record);

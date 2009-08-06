@@ -20,14 +20,14 @@ inline HashKey makeKey(size_t i)
 {
   HashKey result;
   result.setRandom();
-  result.setSignature(1+i-i/4); // v[0] ¤¬¤¿¤Ş¤Ë½Å¤Ê¤ë¤è¤¦¤Ë
+  result.setSignature(1+i-i/4); // v[0] ãŒãŸã¾ã«é‡ãªã‚‹ã‚ˆã†ã«
   return result;
 }
 
 template <bool findAfter, bool findAgain>
 void test(size_t n)
 {
-  // stack ¤ËÃÖ¤¯¤Ë¤ÏÂç¤­¤¹¤®¤ë
+  // stack ã«ç½®ãã«ã¯å¤§ãã™ãã‚‹
   boost::scoped_ptr<CHECK_HASH_TABLE> table(new CHECK_HASH_TABLE(BLACK));
   PerfMon clock;
   PathEncoding dummy;

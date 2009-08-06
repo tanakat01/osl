@@ -9,7 +9,7 @@ namespace osl
   namespace eval
   {
     /**
-     * É¾²Á´Ø¿ô¤Îinterface (¿Í´ÖÍÑ)
+     * è©•ä¾¡é–¢æ•°ã®interface (äººé–“ç”¨)
      */
     class EvaluationFunction
     {
@@ -18,15 +18,15 @@ namespace osl
     };
 
     /**
-     * EvaluationFunction ¤ÎÀ©Ìó.
+     * EvaluationFunction ã®åˆ¶ç´„.
      * http://www.boost.org/libs/concept_check/concept_check.htm
      */
     template <class T>
     struct Concept
     {
       /** 
-       * À©Ìó.
-       * Â¾¤Ë¡¤ ApplyMoveOfTurn ¤Ç¤­¤ëÉ¬Í×¤¬¤¢¤ë¡¥
+       * åˆ¶ç´„.
+       * ä»–ã«ï¼Œ ApplyMoveOfTurn ã§ãã‚‹å¿…è¦ãŒã‚ã‚‹ï¼
        */
       void constraints() 
       {

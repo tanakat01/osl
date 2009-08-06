@@ -20,7 +20,7 @@ struct DominanceTableTestCommons
   void testAllocateWhite();
 };
 
-/** Àè¼êÈÖ */
+/** å…ˆæ‰‹ç•ª */
 template <class Table>
 void DominanceTableTestCommons<Table>::testAllocateBlack()
 {
@@ -48,7 +48,7 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().disproof());
   record->setProofDisproof(3,5);
 
-  HashEffectState state2(CsaString( // Àè¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state2(CsaString( // å…ˆæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -70,7 +70,7 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(3u, record2->proofDisproof().proof());
   CPPUNIT_ASSERT_EQUAL(1u, record2->proofDisproof().disproof());
 
-  HashEffectState state3(CsaString( // ¸å¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state3(CsaString( // å¾Œæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -93,7 +93,7 @@ void DominanceTableTestCommons<Table>::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(5u, record3->proofDisproof().disproof());
 }
 
-/** ¸å¼êÈÖ */
+/** å¾Œæ‰‹ç•ª */
 template <class Table>
 void DominanceTableTestCommons<Table>::testAllocateWhite()
 {
@@ -121,7 +121,7 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(1u, record->proofDisproof().disproof());
   record->setProofDisproof(3,5);
 
-  HashEffectState state2(CsaString( // Àè¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state2(CsaString( // å…ˆæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -143,7 +143,7 @@ void DominanceTableTestCommons<Table>::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(1u, record2->proofDisproof().proof());
   CPPUNIT_ASSERT_EQUAL(5u, record2->proofDisproof().disproof());
 
-  HashEffectState state3(CsaString( // ¸å¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state3(CsaString( // å¾Œæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"

@@ -60,7 +60,7 @@ adjustPairs(const SimpleState& state,
     if(p.isOnBoard()){
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
-      // °Ê²¼¤Ï target==old_index ¤Ç1²ó°Ê¾å(¶ğÂæ)¥Ş¥Ã¥Á
+      // ä»¥ä¸‹ã¯ target==old_index ã§1å›ä»¥ä¸Š(é§’å°)ãƒãƒƒãƒ
       diff += Table::Table.valueOf(target, new_index);
     }
   }
@@ -81,11 +81,11 @@ adjustPairs(const SimpleState& state,
       const unsigned int target = 
 	PiecePairIndex::indexOf(p);
       diff -= Table::Table.valueOf(target, old_index);
-      // °Ê²¼¤Ï target==old_index ¤Ç1²ó°Ê¾å(¶ğÂæ)¥Ş¥Ã¥Á
+      // ä»¥ä¸‹ã¯ target==old_index ã§1å›ä»¥ä¸Š(é§’å°)ãƒãƒƒãƒ
       diff += Table::Table.valueOf(target, new_index);
     }
   }
-  diff -= Table::Table.valueOf(old_index, new_index); // Â­¤·¤¹¤®¤¿Ê¬
+  diff -= Table::Table.valueOf(old_index, new_index); // è¶³ã—ã™ããŸåˆ†
   diff += Table::Table.valueOf(new_index, new_index);
   return diff;
 }
@@ -153,7 +153,7 @@ adjustPairsAfterMove(const SimpleState& state,
     }
   }
   diff -= Table::Table.valueOf(old_index, old_index);
-  diff += Table::Table.valueOf(new_index, old_index); // °ú¤­¤¹¤®¤¿Ê¬
+  diff += Table::Table.valueOf(new_index, old_index); // å¼•ãã™ããŸåˆ†
   return diff;
 }
 
@@ -190,7 +190,7 @@ void osl::eval::ppair::PiecePairEvalTableBase<Table>::
 setValues(const SimpleState& state, container::PieceValues& values) 
 {
   values.fill(0);
-  // Â®ÅÙ¤ÏÌµ»ë
+  // é€Ÿåº¦ã¯ç„¡è¦–
   for (int i=0; i<Piece::SIZE; i++) {
     const bool i_is_king = (Piece_Table.getPtypeOf(i) == KING);
     for (int j=0; j<Piece::SIZE; j++) {

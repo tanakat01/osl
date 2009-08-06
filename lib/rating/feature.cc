@@ -83,7 +83,7 @@ ImmediateAddSupport::match(const NumEffectState& state, Move move, const RatingE
     return false;
   const Position last_to = last_move.to();
   if (last_to==move.to())
-    return false;		// TakeBack ¤Ï½ü¤¯
+    return false;		// TakeBack ã¯é™¤ã
   bool result = false;
   Test action(&result, state, move);
   state.forEachEffectOfPiece(state.getPieceOnBoard(last_to), action);
@@ -98,7 +98,7 @@ ImmediateAddSupport::index(const NumEffectState& state, Move move, const RatingE
     return -1;
   const Position last_to = last_move.to();
   if (last_to==move.to())
-    return -1;		// TakeBack ¤Ï½ü¤¯
+    return -1;		// TakeBack ã¯é™¤ã
   bool result = false;
   const Piece last_piece = state.getPieceOnBoard(last_to);
   // BoardMask state.changedEffects(alt(Turn))?

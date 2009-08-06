@@ -33,7 +33,7 @@ namespace osl
       }
       void operator()(Position)
       {
-	Move check_move; // ËÜÅö¤ÏÉÔÍ× interface Áı¤ä¤¹?
+	Move check_move; // æœ¬å½“ã¯ä¸è¦ interface å¢—ã‚„ã™?
 	*result = (*prover).template proofWin<P>
 	  (*state, key, path, oracle, check_move);
       }

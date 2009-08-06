@@ -16,7 +16,7 @@ namespace osl
      */
     class SparseRegressionMultiplier : public MatrixMultiplier
     {
-      /** Ä´À°¤¹¤ë½Å¤ß¤Î dimension.  ·±ÎıÎã¤Î¿ô¤ÏÄ¾ÀÜ´ÉÍı¤·¤Ê¤¤ */
+      /** èª¿æ•´ã™ã‚‹é‡ã¿ã® dimension.  è¨“ç·´ä¾‹ã®æ•°ã¯ç›´æ¥ç®¡ç†ã—ãªã„ */
       unsigned int m_dimA;
       /** regularization term */
       double m_lambda;
@@ -135,7 +135,7 @@ namespace osl
       }
     };
 
-    /** getVectorX() ¤¬½çÈÖÄÌ¤ê¤ËÆÉ¤ß¹ş¤à¤È²¾Äê¤·¤¿¤â¤Î*/
+    /** getVectorX() ãŒé †ç•ªé€šã‚Šã«èª­ã¿è¾¼ã‚€ã¨ä»®å®šã—ãŸã‚‚ã®*/
     class SparseRegressionMultiplierSeq : public SparseRegressionMultiplier
     {
       mutable unsigned int current_id;
@@ -155,7 +155,7 @@ namespace osl
     };
 
     /**
-     * ³Æfeature ¤ÎÃÍ¤¬ 1.0 ¤Ë¸ÇÄê¤µ¤ì¤Æ¤¤¤ë¥Ğ¡¼¥¸¥ç¥ó
+     * å„feature ã®å€¤ãŒ 1.0 ã«å›ºå®šã•ã‚Œã¦ã„ã‚‹ãƒãƒ¼ã‚¸ãƒ§ãƒ³
      */
     class BinarySparseRegressionMultiplier : public MatrixMultiplier
     {

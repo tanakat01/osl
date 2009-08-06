@@ -20,11 +20,11 @@ namespace osl
     {
       using hash::HashKey;
       /**
-       * µÍ¾­´ıÃµº÷¸å¤Î¥Æ¡¼¥Ö¥ë¤ÎÊ¬ÀÏ
+       * è©°å°†æ£‹æ¢ç´¢å¾Œã®ãƒ†ãƒ¼ãƒ–ãƒ«ã®åˆ†æ
        *
-       * Ãµº÷¤·¤¿ÌÚ¤ÎÂç¤­¤µ¤È¡¢¸«¤Ä¤±¤¿¾ÚÌÀ¤ËÉ¬Í×¤ÊÌÚ¤ÎÂç¤­¤µ
-       * (ºÇ¾®¾ÚÌÀÌÚ¤È¤Ï¸Â¤é¤Ê¤¤)¡¢
-       * TODO: ¾ÚÌÀ¤ËÉ¬Í×¤Ê»ı¶ğ¤Ê¤É¤òµá¤á¤ë
+       * æ¢ç´¢ã—ãŸæœ¨ã®å¤§ãã•ã¨ã€è¦‹ã¤ã‘ãŸè¨¼æ˜ã«å¿…è¦ãªæœ¨ã®å¤§ãã•
+       * (æœ€å°è¨¼æ˜æœ¨ã¨ã¯é™ã‚‰ãªã„)ã€
+       * TODO: è¨¼æ˜ã«å¿…è¦ãªæŒé§’ãªã©ã‚’æ±‚ã‚ã‚‹
        */
       class CheckTableAnalyzer
       {
@@ -35,17 +35,17 @@ namespace osl
 	~CheckTableAnalyzer();
     
 	/**
-	 * record ¤ò root ¤È¤¹¤ëÌÚ¤ò½ñ¤­½Ğ¤¹
+	 * record ã‚’ root ã¨ã™ã‚‹æœ¨ã‚’æ›¸ãå‡ºã™
 	 */
 	void showTree(const CheckHashRecord *record, std::ostream& os,
 		      int maxDepth, bool expandFinalState=true, 
 		      bool showTerminalMoves=false, size_t threshold=0) const;
 	/**
-	 * ¥Æ¡¼¥Ö¥ë¤ÎÃæ¤Çstate ¤«¤éÅşÃ£²ÄÇ½¤Ê¶ÉÌÌ¤Î¿ô¤òÄ´¤Ù¤ë
+	 * ãƒ†ãƒ¼ãƒ–ãƒ«ã®ä¸­ã§state ã‹ã‚‰åˆ°é”å¯èƒ½ãªå±€é¢ã®æ•°ã‚’èª¿ã¹ã‚‹
 	 */
 	size_t treeSize(const CheckHashRecord *record) const;
 	/**
-	 * record ¤Î¾ÚÌÀ¤¹¤ë¤Î¤ËÉ¬Í×¤Ê¶ÉÌÌ¤Î¿ô¤òÄ´¤Ù¤ë
+	 * record ã®è¨¼æ˜ã™ã‚‹ã®ã«å¿…è¦ãªå±€é¢ã®æ•°ã‚’èª¿ã¹ã‚‹
 	 */
 	size_t proofTreeSize(const CheckHashRecord *record, 
 			     const HashKey& key, 
@@ -56,7 +56,7 @@ namespace osl
 			     const PathEncoding& path, 
 			     bool orNode, size_t &leaf_size) const;
 	/**
-	 * record ¤ÎÈ¿¾Ú¤¹¤ë¤Î¤ËÉ¬Í×¤Ê¶ÉÌÌ¤Î¿ô¤òÄ´¤Ù¤ë
+	 * record ã®åè¨¼ã™ã‚‹ã®ã«å¿…è¦ãªå±€é¢ã®æ•°ã‚’èª¿ã¹ã‚‹
 	 */
 	size_t disproofTreeSize(const CheckHashRecord *record, 
 				const HashKey& key, 
@@ -68,7 +68,7 @@ namespace osl
 				bool orNode, size_t& leaf_size, 
 				bool isPartialStack=false) const;
 	/**
-	 * @return state ¤¬ µÍ¤ß¤Ç¤âÉÔµÍ¤Ç¤â¤Ê¤±¤ì¤Ğ 0 ¤¬µ¢¤ë
+	 * @return state ãŒ è©°ã¿ã§ã‚‚ä¸è©°ã§ã‚‚ãªã‘ã‚Œã° 0 ãŒå¸°ã‚‹
 	 */
 	size_t proofOrDisproofTreeSize(const CheckHashRecord *record, 
 				       const HashKey& key, 
@@ -81,7 +81,7 @@ namespace osl
 				       bool isPartialStack=false) const;
 
 	/**
-	 * ¥Æ¡¼¥Ö¥ë¤ÎÃæ¤Çstate ¤Î¾ÚÌÀ¤¹¤ë¤Î¤ËÉ¬Í×¤ÊÌÚ¤òÉ½¼¨¤¹¤ë
+	 * ãƒ†ãƒ¼ãƒ–ãƒ«ã®ä¸­ã§state ã®è¨¼æ˜ã™ã‚‹ã®ã«å¿…è¦ãªæœ¨ã‚’è¡¨ç¤ºã™ã‚‹
 	 */
 	size_t showProofTree(const CheckHashRecord *record, 
 			     const HashKey& key, const PathEncoding& path, 

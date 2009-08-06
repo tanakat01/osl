@@ -91,7 +91,7 @@ void KisenTest::testResult(){
   extern bool isShortTest;
   const size_t count=isShortTest ? (size_t)100u : std::min((size_t)5000u, kisenFile.size());
   for(size_t i=0;i<count;i++){
-    if(i==553 || i==1683 || i==2187 || i==2545 || i==2803 || i==4432 || i==4641) continue; // ²¦¼êÊüÃÖ
+    if(i==553 || i==1683 || i==2187 || i==2545 || i==2803 || i==4432 || i==4641) continue; // çŽ‹æ‰‹æ”¾ç½®
     moves = kisenFile.getMoves(i);  
     unsigned int result=kisenIpxFile.getResult(i);
     if(result==KisenIpxFile::BLACK_WIN || result==KisenIpxFile::BLACK_WIN_256){

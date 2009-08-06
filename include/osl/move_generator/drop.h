@@ -11,7 +11,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * ÂÇ¤Ä¼ê¤òÀ¸À®
+     * æ‰“ã¤æ‰‹ã‚’ç”Ÿæˆ
      */
     template<class Action>
     class Drop

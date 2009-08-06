@@ -94,7 +94,7 @@ void GameStateTest::testRootHistoryRecord(const SimpleState& sstate,
 
 void GameStateTest::testRootHistoryImmediateUse()
 {
-  // Ä¾Á°¤Ë¼è¤Ã¤¿¶ğ¤ò»È¤Ã¤Æ¤âÂç¾æÉ×
+  // ç›´å‰ã«å–ã£ãŸé§’ã‚’ä½¿ã£ã¦ã‚‚å¤§ä¸ˆå¤«
   SimpleState state(CsaString(
 		      "P1 * -KE *  *  *  * -KI *  * \n"
 		      "P2 *  *  *  *  *  * -KI *  * \n"

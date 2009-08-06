@@ -15,10 +15,10 @@
 const char *checkmateFileName = "currentCheck.csa";
 #endif
 
-/** °Ê²¼¤ò define ¤·¤Ê¤¤¤È µÍ¾­´ı¤Î·ë²Ì¤òÁ´¤Æµ­Ï¿¤¹¤ë */
+/** ä»¥ä¸‹ã‚’ define ã—ãªã„ã¨ è©°å°†æ£‹ã®çµæœã‚’å…¨ã¦è¨˜éŒ²ã™ã‚‹ */
 #define SELECT_CHECKMATE_LOG
 
-/** °Ê²¼¤òÄêµÁ¤¹¤ë¤ÈµÍ¾­´ı¤ËÆş¤Ã¤¿»ş¤Î¶ÉÌÌ¤òÊÌ¥Õ¥¡¥¤¥ë¤ËÊİÂ¸¤¹¤ë */
+/** ä»¥ä¸‹ã‚’å®šç¾©ã™ã‚‹ã¨è©°å°†æ£‹ã«å…¥ã£ãŸæ™‚ã®å±€é¢ã‚’åˆ¥ãƒ•ã‚¡ã‚¤ãƒ«ã«ä¿å­˜ã™ã‚‹ */
 // #define CHECKMATE_SEARCHER_DEBUG
 
 /* ------------------------------------------------------------------------- */
@@ -79,9 +79,9 @@ static bool showAllValues = false;
 struct osl::search::SearchRecorder::Recorder
 {
   std::ofstream os;
-  /** ¸½ºß¤Î¿¼¤µ(É½¼¨²Ã¹©ÍÑ) */
+  /** ç¾åœ¨ã®æ·±ã•(è¡¨ç¤ºåŠ å·¥ç”¨) */
   int current_depth;
-  /** Ãµº÷¤ò³«»Ï¤·¤¿»şÅÀ¤Ç¤Îlimit */
+  /** æ¢ç´¢ã‚’é–‹å§‹ã—ãŸæ™‚ç‚¹ã§ã®limit */
   int initial_limit;
   int log_margin;
   
@@ -102,12 +102,12 @@ struct osl::search::SearchRecorder::Recorder
     os << ' ';
     return os;
   }
-  /** ÊÑ¤ÊÌ¾Á°¤À¤±¤Éµ­Ï¿¤ò¼è¤ë¿¼¤µ¤Ë¼ı¤Ş¤Ã¤Æ¤¤¤ë»ö¤òÄ´¤Ù¤ë */
+  /** å¤‰ãªåå‰ã ã‘ã©è¨˜éŒ²ã‚’å–ã‚‹æ·±ã•ã«åã¾ã£ã¦ã„ã‚‹äº‹ã‚’èª¿ã¹ã‚‹ */
   bool notSoDeep(int limit) const
   {
     return 
 #ifdef SELECT_CHECKMATE_LOG
-      (limit <= initial_limit) // SearchTable::CheckmateSpecialDepth ¤¬Íè¤ë¤³¤È¤¬¤¢¤ë
+      (limit <= initial_limit) // SearchTable::CheckmateSpecialDepth ãŒæ¥ã‚‹ã“ã¨ãŒã‚ã‚‹
       && 
 #endif
       (initial_limit - limit) <= log_margin;
@@ -141,7 +141,7 @@ void osl::search::
 SearchRecorder::tryMove(const MoveLogProb& m, int last_f, int limit) const
 {
   ++recorder->current_depth;
-  if (recorder->notSoDeep(limit-100)) // ËöÃ¼¤Ç¤ÏtryMove ¤òÌµ»ë
+  if (recorder->notSoDeep(limit-100)) // æœ«ç«¯ã§ã¯tryMove ã‚’ç„¡è¦–
   {
     std::ostream& os = stream();
     os << "==> ";
@@ -157,7 +157,7 @@ SearchRecorder::retryMove(const MoveLogProb& m, int last_f, int limit,
 			int retryCount) const
 {
   ++recorder->current_depth;
-  if (recorder->notSoDeep(limit)) // ºÆÃµº÷¤ÏÉ¬¤ºµ­Ï¿¤·¤Ê¤¤¤È¤ä¤ä¤³¤·¤¤
+  if (recorder->notSoDeep(limit)) // å†æ¢ç´¢ã¯å¿…ãšè¨˜éŒ²ã—ãªã„ã¨ã‚„ã‚„ã“ã—ã„
   {
     std::ostream& os = stream();
     os << "ex" << retryCount << "> ";
@@ -220,8 +220,8 @@ SearchRecorder::tableStoreLowerBound(Player p, const MoveLogProb& best_move, int
 {
   const Move move = best_move.getMove();
   assert(move.isInvalid() || move.isValidOrPass()); 
-  // TODO: lower bound ¤Ï invalid ¤Ï¤Ê¤¤¤Ï¤º?
-  if (recorder->notSoDeep(limit-100)) // ËöÃ¼¤ÏÌµ»ë
+  // TODO: lower bound ã¯ invalid ã¯ãªã„ã¯ãš?
+  if (recorder->notSoDeep(limit-100)) // æœ«ç«¯ã¯ç„¡è¦–
   {
     std::ostream& os = stream();
     os << "|== table store " << lowerChar(p) << val << " ";
@@ -236,7 +236,7 @@ SearchRecorder::tableStoreUpperBound(Player p, const MoveLogProb& best_move, int
 {
   const Move move = best_move.getMove();
   assert(move.isInvalid() || move.isValidOrPass());
-  if (recorder->notSoDeep(limit-100)) // ËöÃ¼¤ÏÌµ»ë
+  if (recorder->notSoDeep(limit-100)) // æœ«ç«¯ã¯ç„¡è¦–
   {
     std::ostream& os = stream();
     os << "|== table store " << higherChar(p) << val << " ";

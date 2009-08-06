@@ -204,7 +204,7 @@ See::findAdditionalPieces(const NumEffectState& state, Player attack,
   const Offset step = Board_Table.getShortOffsetNotKnight(diff32);
   if (step.zero())
     return;
-  // Íø¤­¤¬8Êı¸ş¤Î¾ì¹ç
+  // åˆ©ããŒ8æ–¹å‘ã®å ´åˆ
   Piece candidate=state.nextPiece(from, step);
   if (! candidate.isPiece())
     return;

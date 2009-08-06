@@ -74,7 +74,7 @@ void osl::eval::PtypeEvalTable::init()
     promoteVal[i-PTYPEO_MIN]=Ptype_Eval_Table.value(ptypeO)-
       Ptype_Eval_Table.value(basicPtypeO);
   }
-  // EMPTY§Œcapture
+  // EMPTY„ÅÆcapture
   captureVal[0]=0;
   for(int i=PTYPEO_MIN;i<=PTYPEO_MAX;i++)
   {

@@ -7,7 +7,7 @@
 #include <cppunit/extensions/HelperMacros.h>
 extern bool isShortTest;
 
-// °ìÉô¤ò simpleHashRecordTest ¤ËÊ¬Î¥¤¹¤ëÉ¬Í×¤¬¤¢¤ë
+// ä¸€éƒ¨ã‚’ simpleHashRecordTest ã«åˆ†é›¢ã™ã‚‹å¿…è¦ãŒã‚ã‚‹
 
 class SimpleHashTableTest : public CppUnit::TestFixture 
 {
@@ -94,7 +94,7 @@ void SimpleHashTableTest::testIsRecordedLower() {
 }
 
 /** 
- * 2²óÅĞÏ¿¤·¤¿¤é¿¼¤¤¤Û¤¦¤Î·ë²Ì¤¬»Ä¤ë 
+ * 2å›ç™»éŒ²ã—ãŸã‚‰æ·±ã„ã»ã†ã®çµæœãŒæ®‹ã‚‹ 
  */
 void SimpleHashTableTest::testOverWrite() {
   const HashKey k;
@@ -125,7 +125,7 @@ void SimpleHashTableTest::testOverWrite() {
   }
 }
 
-/** capacity ¤ò±Û¤¨¤Æ insert ¤·¤Ê¤¤ */
+/** capacity ã‚’è¶Šãˆã¦ insert ã—ãªã„ */
 void SimpleHashTableTest::testCapacity() {
   const size_t capacity = 128;
   SimpleHashTable table(capacity,1,false);

@@ -111,7 +111,7 @@ static void testFile(std::string const& filename)
     RatingEnv env;
     env.history = history;
     env.make(state);
-    // ¹çË¡¼êÀ¸À®¤Î¥Æ¥¹¥È
+    // åˆæ³•æ‰‹ç”Ÿæˆã®ãƒ†ã‚¹ãƒˆ
     MoveLogProbVector all_moves;
     feature_set.generateLogProb(state, env, limit, all_moves);
     for (MoveLogProbVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p) {
@@ -121,7 +121,7 @@ static void testFile(std::string const& filename)
       CPPUNIT_ASSERT(state.isValidMove(p->getMove()));
     }
 
-    // ³ÎÎ¨¤Î¥Æ¥¹¥È
+    // ç¢ºç‡ã®ãƒ†ã‚¹ãƒˆ
     const MoveLogProb *found = all_moves.find(move);
     if (! found) {
       std::cerr << state << move << "\n";

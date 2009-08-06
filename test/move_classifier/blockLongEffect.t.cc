@@ -62,42 +62,42 @@ void BlockLongEffectTest::testBlockRookBlack()
     "P-00AL\n"
     "+\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(3,3),Position(2,2),GOLD,LANCE,false,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(7,6),Position(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(3,5),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // Íø¤­¤ÎÃæ¤ËÆş¤ë¤À¤±¤Ç¤Ï¥À¥á
+  // åˆ©ãã®ä¸­ã«å…¥ã‚‹ã ã‘ã§ã¯ãƒ€ãƒ¡
   {
     Move move(Position(3,6),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(9,5),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(3,3),Position(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(3,9),Position(2,7),KNIGHT,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(2,8),Position(2,7),PAWN,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
@@ -120,42 +120,42 @@ void BlockLongEffectTest::testBlockRookWhite()
     "P-00AL\n"
     "-\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(5,6),Position(5,7),PPAWN,PTYPE_EMPTY,true,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(2,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // Íø¤­¤ÎÃæ¤ËÆş¤ë¤À¤±¤Ç¤Ï¥À¥á
+  // åˆ©ãã®ä¸­ã«å…¥ã‚‹ã ã‘ã§ã¯ãƒ€ãƒ¡
   {
     Move move(Position(3,8),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(4,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(6,6),Position(6,7),PPAWN,PTYPE_EMPTY,true,WHITE);
     CPPUNIT_ASSERT((isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(2,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
   }
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(6,8),Position(7,7),SILVER,KNIGHT,false,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(4,4),Position(4,5),PAWN,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockRookTest(state,move));
@@ -191,42 +191,42 @@ void BlockLongEffectTest::testBlockBishopBlack()
     "P-00AL\n"
     "+\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(7,6),Position(6,5),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(7,4),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // Íø¤­¤ÎÃæ¤ËÆş¤ë¤À¤±¤Ç¤Ï¥À¥á
+  // åˆ©ãã®ä¸­ã«å…¥ã‚‹ã ã‘ã§ã¯ãƒ€ãƒ¡
   {
     Move move(Position(5,7),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(2,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(8,3),SILVER,BLACK);
     CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(6,7),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(8,1),Position(9,2),PSILVER,LANCE,true,BLACK);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(7,8),Position(6,7),SILVER,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
@@ -249,42 +249,42 @@ void BlockLongEffectTest::testBlockBishopWhite()
     "P-00AL\n"
     "-\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(5,4),Position(6,5),SILVER,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(3,8),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // Íø¤­¤ÎÃæ¤ËÆş¤ë¤À¤±¤Ç¤Ï¥À¥á
+  // åˆ©ãã®ä¸­ã«å…¥ã‚‹ã ã‘ã§ã¯ãƒ€ãƒ¡
   {
     Move move(Position(4,6),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockRookTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(2,9),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(7,4),SILVER,WHITE);
     CPPUNIT_ASSERT((isBlockBishopTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(6,7),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
   }
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(8,2),Position(8,3),LANCE,SILVER,false,WHITE);
     CPPUNIT_ASSERT((!isBlockBishopTest(state,move)));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(7,8),Position(6,7),SILVER,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockBishopTest(state,move));
@@ -320,37 +320,37 @@ void BlockLongEffectTest::testBlockLanceBlack()
     "P-00AL\n"
     "+\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(3,3),Position(2,3),GOLD,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(1,8),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(1,9),SILVER,BLACK);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(2,4),SILVER,BLACK);
     CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(9,5),SILVER,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(2,6),Position(2,5),PAWN,PROOK,false,BLACK);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(9,6),Position(9,5),PAWN,PTYPE_EMPTY,false,BLACK);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
@@ -373,37 +373,37 @@ void BlockLongEffectTest::testBlockLanceWhite()
     "P-00AL\n"
     "-\n";
   NumEffectState state((CsaString(problem).getInitialState()));
-  // move¤ÇÍø¤­¤ò»ß¤á¤ë¼ê
+  // moveã§åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(3,2),Position(2,2),GOLD,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // drop¤·¤ÆÍø¤­¤ò»ß¤á¤ë¼ê
+  // dropã—ã¦åˆ©ãã‚’æ­¢ã‚ã‚‹æ‰‹
   {
     Move move(Position(2,6),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // Íø¤­¤ò»ß¤á¤Æ¤¤¤ë¤¬¡¤È×Ã¼
+  // åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹ãŒï¼Œç›¤ç«¯
   {
     Move move(Position(2,1),SILVER,WHITE);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬Áê¼ê¤Î¶ğ¤Ç¤âtrue
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒç›¸æ‰‹ã®é§’ã§ã‚‚true
   {
     Move move(Position(9,7),SILVER,WHITE);
     CPPUNIT_ASSERT((isBlockLanceTest(state,move)));
   }
-  // Íø¤­¤ò»ß¤á¤¿Àè¤¬¼«Ê¬¤Î¶ğ¤Î»ş¤ÏOK
+  // åˆ©ãã‚’æ­¢ã‚ãŸå…ˆãŒè‡ªåˆ†ã®é§’ã®æ™‚ã¯OK
   {
     Move move(Position(1,6),SILVER,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));
   }
-  // ¶ğ¤ò¼è¤ë¼ê¤ÏÆş¤é¤Ê¤¤
+  // é§’ã‚’å–ã‚‹æ‰‹ã¯å…¥ã‚‰ãªã„
   {
     Move move(Position(8,5),Position(8,6),SILVER,PAWN,false,WHITE);
     CPPUNIT_ASSERT((!isBlockLanceTest(state,move)));
   }
-  // ¸µ¡¹¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤¿¶ğ¤Î¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
+  // å…ƒã€…ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ãŸé§’ã®å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
   {
     Move move(Position(1,5),Position(1,6),PAWN,PTYPE_EMPTY,false,WHITE);
     CPPUNIT_ASSERT(isBlockLanceTest(state,move));

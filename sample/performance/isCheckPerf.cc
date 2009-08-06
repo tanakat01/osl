@@ -1,5 +1,5 @@
 /**
- * ²¦¼êÈ½Äê¤ÎÂ®¤µ¤ò¸«¤ë
+ * ç‹æ‰‹åˆ¤å®šã®é€Ÿã•ã‚’è¦‹ã‚‹
  */
 #include "osl/state/numEffectState.h"
 #include "osl/move_generator/allMoves.h"

@@ -62,7 +62,7 @@ void SameBoardListTest::testFindIneffectiveDropLoop()
 
 static const ProofDisproof normalPdp(3,5);
 
-/** Àè¼êÈÖ */
+/** å…ˆæ‰‹ç•ª */
 void SameBoardListTest::testAllocateBlack()
 {
   HashEffectState state(CsaString(
@@ -93,7 +93,7 @@ void SameBoardListTest::testAllocateBlack()
 
   record->setProofDisproof(normalPdp);
 
-  HashEffectState state2(CsaString( // Àè¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state2(CsaString( // å…ˆæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -118,7 +118,7 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(3u, record2->proof());
   CPPUNIT_ASSERT_EQUAL(1u, record2->disproof());
 
-  HashEffectState state3(CsaString( // ¸å¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state3(CsaString( // å¾Œæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -188,7 +188,7 @@ void SameBoardListTest::testAllocateBlack()
   CPPUNIT_ASSERT_EQUAL(normalPdp, record3->proofDisproof());
 }
 
-/** ¸å¼êÈÖ */
+/** å¾Œæ‰‹ç•ª */
 void SameBoardListTest::testAllocateWhite()
 {
   HashEffectState state(CsaString(
@@ -218,7 +218,7 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL((size_t)1u, counter);
   record->setProofDisproof(3,5);
 
-  HashEffectState state2(CsaString( // Àè¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state2(CsaString( // å…ˆæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"
@@ -242,7 +242,7 @@ void SameBoardListTest::testAllocateWhite()
   CPPUNIT_ASSERT_EQUAL(5u, record2->disproof());
   CPPUNIT_ASSERT_EQUAL((size_t)2u, counter);
 
-  HashEffectState state3(CsaString( // ¸å¼ê¤ÎÊâ¤¬1Ëç¾¯¤Ê¤¤
+  HashEffectState state3(CsaString( // å¾Œæ‰‹ã®æ­©ãŒ1æšå°‘ãªã„
 			   "P1+NY+TO *  *  *  * -OU-KE-KY\n"
 			   "P2 *  *  *  *  * -GI-KI *  *\n"
 			   "P3 * +RY *  * +UM * -KI-FU-FU\n"

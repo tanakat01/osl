@@ -12,7 +12,7 @@
 using namespace osl;
 
 /**
- * @file ¹çË¡¼ê¤ÎÉ½¼¨
+ * @file åˆæ³•æ‰‹ã®è¡¨ç¤º
  */
 
 int main(int argc, char **argv)

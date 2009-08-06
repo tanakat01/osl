@@ -10,7 +10,7 @@ namespace osl
   namespace move_action
   {
     /**
-     * pos¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤ò¥Õ¥£¥ë¥¿
+     * posã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚’ãƒ•ã‚£ãƒ«ã‚¿
      */
     template<class OrigAction>
     class NoAddEffectFilter

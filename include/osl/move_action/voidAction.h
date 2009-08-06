@@ -7,8 +7,8 @@ namespace osl
   namespace move_action
   {
     /**
-     * �ʤˤ⤷�ʤ�.
-     * ��˥ǥХå���
+     * なにもしない.
+     * 主にデバッグ用
      */
     class VoidAction {
     public:

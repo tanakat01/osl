@@ -529,7 +529,7 @@ test1tesukiTest94()
 }
 
 
-/* 尽焙饯≈涩魂のかけ数∽料傅家より
+/* 鍕濇郸淇�屽繀鑷炽伄銇嬨亼鏂广�嶅壍鍏冪ぞ銈堛倞
  */
 void NtesukiSearcherTest::testKatagyoku0()
 {

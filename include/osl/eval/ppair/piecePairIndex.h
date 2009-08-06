@@ -13,10 +13,10 @@ namespace osl
     namespace ppair
     {
       /**
-       * PiecePairEvalTable ¤ÎÅº»ú·×»».
-       * ¥­¥ã¥Ã¥·¥å¤Î¥Ò¥Ã¥ÈÎ¨¤ò¾å¤²¤ë¤¿¤á¤Ë¡¤r2246¤«¤é·×»»¤òÊÑ¹¹¤¹¤ë¡¥
-       * r2246°Ê¹ß¤Ç¤ÏÊÒÊı¤¢¤ë¤¤¤ÏÎ¾Êı¤¬Position::STAND()¤Î¾ì¹ç¤Ï
-       * table¤ÎÃæ¿È¤¬0¤Ç¤¢¤ë¤È¤·¤Æ¡¤º¹Ê¬·×»»¤ÎÂĞ¾İ¤«¤é³°¤¹¡¥
+       * PiecePairEvalTable ã®æ·»å­—è¨ˆç®—.
+       * ã‚­ãƒ£ãƒƒã‚·ãƒ¥ã®ãƒ’ãƒƒãƒˆç‡ã‚’ä¸Šã’ã‚‹ãŸã‚ã«ï¼Œr2246ã‹ã‚‰è¨ˆç®—ã‚’å¤‰æ›´ã™ã‚‹ï¼
+       * r2246ä»¥é™ã§ã¯ç‰‡æ–¹ã‚ã‚‹ã„ã¯ä¸¡æ–¹ãŒPosition::STAND()ã®å ´åˆã¯
+       * tableã®ä¸­èº«ãŒ0ã§ã‚ã‚‹ã¨ã—ã¦ï¼Œå·®åˆ†è¨ˆç®—ã®å¯¾è±¡ã‹ã‚‰å¤–ã™ï¼
        */
       struct PiecePairIndex
       {
@@ -42,7 +42,7 @@ namespace osl
 	    std::swap(i1,i2);
 	  return indexOf(i1,i2);
 	}
-	/** µÕÊÑ´¹ */
+	/** é€†å¤‰æ› */
 	static void meltIndex(size_t index, 
 			      size_t& i1, size_t& i2)
 	{
@@ -65,7 +65,7 @@ namespace osl
 	    + positionIndexOf(pos);
 	  return result;
 	}
-	/** µÕÊÑ´¹ */
+	/** é€†å¤‰æ› */
 	static void meltIndex(size_t index, Position& pos, PtypeO& ptypeo)
 	{
 	  ptypeo = static_cast<PtypeO>(static_cast<int>(index / maxPositionIndex)+PTYPEO_MIN);
@@ -87,7 +87,7 @@ namespace osl
 	}
 
 
-	/** Á´¤Æ¤Î´Ø·¸¤Ë¤Ä¤¤¤Æf¤ò¼Â¹Ô¤¹¤ë¡¥½ÅÊ£¤¹¤ë´Ø·¸¤ÏË¬¤ì¤Ê¤¤ */
+	/** å…¨ã¦ã®é–¢ä¿‚ã«ã¤ã„ã¦fã‚’å®Ÿè¡Œã™ã‚‹ï¼é‡è¤‡ã™ã‚‹é–¢ä¿‚ã¯è¨ªã‚Œãªã„ */
 	template <class F>
 	static void forEachRelation(F f);
       };
@@ -156,7 +156,7 @@ PiecePairIndex::forEachRelation(F f)
     } // x
   } // y
 
-  // »ı¶ğÆ±»Î¤ÏºÇ¸å¤Ë
+  // æŒé§’åŒå£«ã¯æœ€å¾Œã«
   for (int ptype=KING; ptype<=PTYPE_MAX; ++ptype)
   {
     const Ptype p1 = static_cast<Ptype>(ptype);

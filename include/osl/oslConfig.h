@@ -17,20 +17,20 @@
 
 namespace osl
 {
-  /** osl ¤Î¼Â¹Ô´Ä¶­¤Ë´Ø¤¹¤ë»ØÄê */
+  /** osl ã®å®Ÿè¡Œç’°å¢ƒã«é–¢ã™ã‚‹æŒ‡å®š */
   struct OslConfig
   {
     static const int MaxThreads=16;
-    /** compile»ş¤Ë»ØÄê¤µ¤ì¤¿¥Ç¥£¥ì¥¯¥È¥ê¤òÊÖ¤¹. ¼Â¹Ô»ş¤Î»ØÄê¤Ï´Ä¶­ÊÑ¿ô¤Ç */
+    /** compileæ™‚ã«æŒ‡å®šã•ã‚ŒãŸãƒ‡ã‚£ãƒ¬ã‚¯ãƒˆãƒªã‚’è¿”ã™. å®Ÿè¡Œæ™‚ã®æŒ‡å®šã¯ç’°å¢ƒå¤‰æ•°ã§ */
     static const std::string& home();
     static const char * home_c_str();
 
-    /** ¥Æ¥¹¥È¥±¡¼¥¹¤Î¥Ç¡¼¥¿ */
+    /** ãƒ†ã‚¹ãƒˆã‚±ãƒ¼ã‚¹ã®ãƒ‡ãƒ¼ã‚¿ */
     static const std::string test();
     static const char *testFile(const std::string& filename);
     static const char *testCsaFile(const std::string& filename);
 
-    /** É¸½à¤ÎÄêÀ×¥Õ¥¡¥¤¥ë¤òÊÖ¤¹
+    /** æ¨™æº–ã®å®šè·¡ãƒ•ã‚¡ã‚¤ãƒ«ã‚’è¿”ã™
      * @param filename specify to use non-standard file
      * (absolute path, or home()/data/filename otherwise)
      */

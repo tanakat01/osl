@@ -28,28 +28,28 @@ namespace osl
       void init();
     public:
       /**
-       * Àè¼ê¤«¤é¸«¤¿ptypeO¤Î¶ğ¤Î²ÁÃÍ
+       * å…ˆæ‰‹ã‹ã‚‰è¦‹ãŸptypeOã®é§’ã®ä¾¡å€¤
        */
       int value(PtypeO ptypeO) const{
 	assert(isValidPtypeO(ptypeO));
 	return ptypeO2Val[ptypeO-PTYPEO_MIN];
       }
       /**
-       * ptype¤Î¶ğ¤Î²ÁÃÍ
+       * ptypeã®é§’ã®ä¾¡å€¤
        */
       int value(Ptype ptype) const{
 	assert(isValid(ptype));
 	return ptypeO2Val[ptype-PTYPEO_MIN];
       }
       /**
-       * ptypeO¤Ëpromote¤·¤¿»ş¤ÎÉ¾²ÁÃÍ¤ÎÁı¸º
+       * ptypeOã«promoteã—ãŸæ™‚ã®è©•ä¾¡å€¤ã®å¢—æ¸›
        */
       int promoteValue(PtypeO ptypeO) const{
 	assert(isPromoted(ptypeO));
 	return promoteVal[ptypeO-PTYPEO_MIN];
       }
       /**
-       * owner¤ÎptypeO¤¬capture¤µ¤ì¤¿»ş¤ÎÉ¾²ÁÃÍ¤ÎÁı¸º
+       * ownerã®ptypeOãŒcaptureã•ã‚ŒãŸæ™‚ã®è©•ä¾¡å€¤ã®å¢—æ¸›
        */
       int captureValue(PtypeO ptypeO) const{
 	assert(isValidPtypeO(ptypeO));
@@ -59,10 +59,10 @@ namespace osl
     extern const PtypeEvalTable Ptype_Eval_Table;
 
     /**
-     * ¶ğ¤Î²ÁÃÍ¥Ù¡¼¥¹¤ÎÉ¾²Á´Ø¿ô.
-     * É¬¤º¶ö¿ô
-     * Àè¼êÍ­Íø +, ¸å¼êÍ­Íø -
-     * Êâ PtypeEvalTraits<PAWN>::val ÅÀ
+     * é§’ã®ä¾¡å€¤ãƒ™ãƒ¼ã‚¹ã®è©•ä¾¡é–¢æ•°.
+     * å¿…ãšå¶æ•°
+     * å…ˆæ‰‹æœ‰åˆ© +, å¾Œæ‰‹æœ‰åˆ© -
+     * æ­© PtypeEvalTraits<PAWN>::val ç‚¹
      */
     class PieceEval
     {
@@ -89,15 +89,15 @@ namespace osl
       static int infty() { return 57984; }
 
       /** 
-       * move ¤Ë¤è¤ë¼è¤êÊÖ¤·ÃÍ¤ÎÊÑ²½ (SOMA)
+       * move ã«ã‚ˆã‚‹å–ã‚Šè¿”ã—å€¤ã®å¤‰åŒ– (SOMA)
        *
-       * - move ¸å¤Î¥Ş¥¹¤À¤±¹Í¤¨¤ë
-       * - ´ğËÜ¤Ï²ÁÃÍ¤Î¾®¤µ¤¤½ç¤ËÄ´¤Ù¤ë
-       * - ½çÈÖ¤Ë´Ø¤·¤Æ¡¤PROMOTE ¤ÎÍ­Ìµ¤Ï¹Í¤¨¤Æ¤¤¤Ê¤¤
-       * - ¸½ºß¡¤Èô¼Ö¤ä¹á¤ÎÍø¤­¤Ïmove ¤Î¸å¤í¤Ë¤¢¤ë¤â¤Î¤·¤«¿­¤Ó¤Ê¤¤
-       * - ?? ¶ğ¤¬Ì£Êı¤Î¶ğ¤òÈô¤Ó±Û¤¨¤ë¼ê¤â¹Í¤¨¤ë
-       * - ¿ôÃÍ¤Î²ÁÃÍ¤Ï Player ¤Ë¤È¤Ã¤Æ¡¥
-       * - ²¦¼ê¤Ê¤É¤Ïµ¤¤Ë¤·¤Ê¤¤
+       * - move å¾Œã®ãƒã‚¹ã ã‘è€ƒãˆã‚‹
+       * - åŸºæœ¬ã¯ä¾¡å€¤ã®å°ã•ã„é †ã«èª¿ã¹ã‚‹
+       * - é †ç•ªã«é–¢ã—ã¦ï¼ŒPROMOTE ã®æœ‰ç„¡ã¯è€ƒãˆã¦ã„ãªã„
+       * - ç¾åœ¨ï¼Œé£›è»Šã‚„é¦™ã®åˆ©ãã¯move ã®å¾Œã‚ã«ã‚ã‚‹ã‚‚ã®ã—ã‹ä¼¸ã³ãªã„
+       * - ?? é§’ãŒå‘³æ–¹ã®é§’ã‚’é£›ã³è¶Šãˆã‚‹æ‰‹ã‚‚è€ƒãˆã‚‹
+       * - æ•°å€¤ã®ä¾¡å€¤ã¯ Player ã«ã¨ã£ã¦ï¼
+       * - ç‹æ‰‹ãªã©ã¯æ°—ã«ã—ãªã„
        */
       template<Player P>
       static int computeDiffAfterMove(const NumEffectState& state,Move move);
@@ -110,10 +110,10 @@ namespace osl
 	  return computeDiffAfterMove<WHITE>(state,move);
       }
       /**
-       * ¼Â¸½³ÎÎ¨Ãµº÷ÍÑ¼è¤êÊÖ¤·ÃÍ
+       * å®Ÿç¾ç¢ºç‡æ¢ç´¢ç”¨å–ã‚Šè¿”ã—å€¤
        * 
-       * ¸½ºß¤Î¶ÉÌÌ¤ÎÉ¾²ÁÃÍ¤È move ¸å¤Î¶ÉÌÌ¤Îº¹Ê¬(P¤¬ÆÀ¤¹¤ë¾ì¹ç¤¬Àµ¤È¤Ê
-       * ¤ë¤è¤¦Éä¹æ¤òÊäÀµ)¤òÊÖ¤¹¡¥
+       * ç¾åœ¨ã®å±€é¢ã®è©•ä¾¡å€¤ã¨ move å¾Œã®å±€é¢ã®å·®åˆ†(PãŒå¾—ã™ã‚‹å ´åˆãŒæ­£ã¨ãª
+       * ã‚‹ã‚ˆã†ç¬¦å·ã‚’è£œæ­£)ã‚’è¿”ã™ï¼
        */
       template<Player P>
       static int computeDiffAfterMoveForRP(const NumEffectState& state,Move move)
@@ -132,7 +132,7 @@ namespace osl
     private:
       void addVal(int d) { val+=d; }
     public:
-      /** state ¤Çmove¤ò»Ø¤·¤¿¸å¤ÎÉ¾²ÁÃÍ¤òÍ½Â¬ */
+      /** state ã§moveã‚’æŒ‡ã—ãŸå¾Œã®è©•ä¾¡å€¤ã‚’äºˆæ¸¬ */
       int expect(const NumEffectState& /*state*/, Move move) const
       {
 	if (move.isPass() || move.isDrop())
@@ -152,7 +152,7 @@ namespace osl
       const Progress16 progress16() const { return Progress16(0); }
       static int seeScale() { return 1; }
       /**
-       * QuiescenceSearch ¤Î»Ş´¢¤Ç»ÈÍÑ
+       * QuiescenceSearch ã®æåˆˆã§ä½¿ç”¨
        */
       static int captureValue(PtypeO ptypeO)
       {

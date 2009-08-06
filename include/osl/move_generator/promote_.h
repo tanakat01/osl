@@ -7,10 +7,10 @@ namespace osl
   namespace move_generator
   {
     /**
-     * À®¤ë¼ê¤òÀ¸À®.
-     * À¸À®¤µ¤ì¤ë¼ê¤Ïunique
-     * ¼«»¦¼ê¤Î¥Á¥§¥Ã¥¯¤Ï¤·¤Ê¤¤¤Î¤Ç¡¤¸å¤Ç½¤Àµ¤¹¤ë?
-     * @param  noCapture - true¤Î»ş¤Ï¶ğ¤ò¼è¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤(¼è¤ë¼ê¤ÏÊÌ¤ËÀ¸À®¤µ¤ì¤ë²ÄÇ½À­¤¬¹â¤¤¤Î¤Ç)
+     * æˆã‚‹æ‰‹ã‚’ç”Ÿæˆ.
+     * ç”Ÿæˆã•ã‚Œã‚‹æ‰‹ã¯unique
+     * è‡ªæ®ºæ‰‹ã®ãƒã‚§ãƒƒã‚¯ã¯ã—ãªã„ã®ã§ï¼Œå¾Œã§ä¿®æ­£ã™ã‚‹?
+     * @param  noCapture - trueã®æ™‚ã¯é§’ã‚’å–ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„(å–ã‚‹æ‰‹ã¯åˆ¥ã«ç”Ÿæˆã•ã‚Œã‚‹å¯èƒ½æ€§ãŒé«˜ã„ã®ã§)
      */
     template<Player P,class Action,bool noCapture=true>
     class Promote
@@ -24,7 +24,7 @@ namespace osl
 
 
     /**
-     * Player ¤ÇÆÃ¼ì²½¤·¤¿ Action ¤Çinstantiate ¤¹¤ë¤ÈÌµÂÌ¤Ê¤Î¤ÇÃí°Õ¡¥
+     * Player ã§ç‰¹æ®ŠåŒ–ã—ãŸ Action ã§instantiate ã™ã‚‹ã¨ç„¡é§„ãªã®ã§æ³¨æ„ï¼
      */
     template<bool NoCapture>
     struct GeneratePromote

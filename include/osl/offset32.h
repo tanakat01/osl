@@ -9,9 +9,9 @@
 namespace osl 
 {
   /**
-   * º¹¤¬ uniq¤Ë¤Ê¤ë¤è¤¦¤ÊºÂÉ¸¤Îº¹Ê¬.
-   * x*32+yÆ±»Î¤Îº¹¤ò¼è¤ë
-   * ¤Á¤ç¤Ã¤È¤À¤±°î¤ì¤Æ¤âÎÉ¤¤
+   * å·®ãŒ uniqã«ãªã‚‹ã‚ˆã†ãªåº§æ¨™ã®å·®åˆ†.
+   * x*32+yåŒå£«ã®å·®ã‚’å–ã‚‹
+   * ã¡ã‚‡ã£ã¨ã ã‘æº¢ã‚Œã¦ã‚‚è‰¯ã„
    */
   template <int Width, int Width2>
   class Offset32Base
@@ -51,7 +51,7 @@ namespace osl
     const Offset32Base blackOffset32(Int2Type<WHITE>) const { return Offset32Base(-offset32); }
   public:
     /**
-     * Player P ¤«¤é¤ß¤¿ offset ¤ò¹õÈÖ¤Î¤â¤Î¤ËÊÑ¹¹¤¹¤ë
+     * Player P ã‹ã‚‰ã¿ãŸ offset ã‚’é»’ç•ªã®ã‚‚ã®ã«å¤‰æ›´ã™ã‚‹
      */
     template<Player P>
     const Offset32Base blackOffset32() const { return blackOffset32(Int2Type<P>()); }

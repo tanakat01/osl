@@ -7,7 +7,7 @@ namespace osl
   namespace misc
   {
   /**
-   * x86 bsf Ì¿Îá
+   * x86 bsf å‘½ä»¤
    */
   template <class Integer> struct Bsf;
 
@@ -21,7 +21,7 @@ namespace osl
       int ret;
       __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
       return ret;
-#else /* ¤³¤ì°Ê²¼¤Ï 32bit ´Ä¶­ */
+#else /* ã“ã‚Œä»¥ä¸‹ã¯ 32bit ç’°å¢ƒ */
 #  ifdef i386
       int ret;
       __asm__("bsfl %1,%0" : "=r"(ret) : "r"(mask));
@@ -43,7 +43,7 @@ namespace osl
       long long ret;
       __asm__("bsfq %1,%0" : "=r"(ret) : "r"(mask));
       return static_cast<int>(ret);
-#else /* ¤³¤ì°Ê²¼¤Ï 32bit ´Ä¶­ */
+#else /* ã“ã‚Œä»¥ä¸‹ã¯ 32bit ç’°å¢ƒ */
       unsigned int mask32 = static_cast<unsigned int>(mask);
       if (mask32)
 	return Bsf<unsigned int>::bsf(mask32);
@@ -85,7 +85,7 @@ namespace osl
       return (mask & (mask-1));
     }
     /**
-     * non-zero¤Îmask¤Îset¤µ¤ì¤Æ¤¤¤ë¥Ó¥Ã¥È¤òLSB¤«¤éÃµ¤·¡¤¤½¤Î¥Ó¥Ã¥È¤À¤±¤¬set¤µ¤ì¤¿mask¤òÊÖ¤¹.
+     * non-zeroã®maskã®setã•ã‚Œã¦ã„ã‚‹ãƒ“ãƒƒãƒˆã‚’LSBã‹ã‚‰æ¢ã—ï¼Œãã®ãƒ“ãƒƒãƒˆã ã‘ãŒsetã•ã‚ŒãŸmaskã‚’è¿”ã™.
      */
     template <class Integer>
     static Integer lowestBit(Integer mask){
@@ -96,8 +96,8 @@ namespace osl
   
 #if 0
   /**
-   * bit¿ô¤¬Â¿¤¤»ş¤Ï?
-   * population count¤Ï
+   * bitæ•°ãŒå¤šã„æ™‚ã¯?
+   * population countã¯
    * Cray, CDC Cyber series, Alliant FX/80.
    * UltraSPARC, Alpha 21264
    * Intel x86 has the parity of a byte

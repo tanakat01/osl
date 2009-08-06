@@ -14,7 +14,7 @@ namespace osl
   namespace apply_move
   {
     /**
-     * ¥Ñ¥¹
+     * ãƒ‘ã‚¹
      */
     struct ApplyPass
     {
@@ -29,11 +29,11 @@ namespace osl
     };
     
     /**
-     * doUndoMove ¤ò¸Æ¤Ö¤¿¤á¤Î¥¤¥ó¥¿¡¼¥Õ¥§¡¼¥¹
+     * doUndoMove ã‚’å‘¼ã¶ãŸã‚ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
      * 
      * ApplyMove<BLACK>::doUndoMove(state, move, function);
-     * ¤Î¤è¤¦¤Ë»È¤¦¡£
-     * ³ÆState ¤Ï ApplyDoUndoXXXMove<State> ¤ÎÆÃ¼ì²½ÈÇ¤ò¼ÂÁõ¤¹¤ë
+     * ã®ã‚ˆã†ã«ä½¿ã†ã€‚
+     * å„State ã¯ ApplyDoUndoXXXMove<State> ã®ç‰¹æ®ŠåŒ–ç‰ˆã‚’å®Ÿè£…ã™ã‚‹
      */  
     template<Player P>
     struct ApplyMove
@@ -84,12 +84,12 @@ namespace osl
     struct ApplyMoveOfTurn
     {
       /**
-       * doUndoMove ¤ò¸Æ¤Ö¤¿¤á¤Î¥¤¥ó¥¿¡¼¥Õ¥§¡¼¥¹
+       * doUndoMove ã‚’å‘¼ã¶ãŸã‚ã®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹
        * 
-       * PASS²Ä.
+       * PASSå¯.
        * ApplyMoveOfTurn::doUndoMove(state, move, function);
-       * ¤Î¤è¤¦¤Ë»È¤¦¡£
-       * ApplyMove ¤È°ã¤Ã¤Æ Player ¤òtemplate °ú¿ô¤Ë¤¹¤ëÉ¬Í×¤¬¤Ê¤¤
+       * ã®ã‚ˆã†ã«ä½¿ã†ã€‚
+       * ApplyMove ã¨é•ã£ã¦ Player ã‚’template å¼•æ•°ã«ã™ã‚‹å¿…è¦ãŒãªã„
        */  
       template <class State, class Func>
       static void doUndoMove(State& state, Move move, Func &f)
@@ -107,7 +107,7 @@ namespace osl
       }
 
       /**
-       * undo ¤·¤Ê¤¤ move ¤ò¸Æ¤Ö»ş¤Î interface
+       * undo ã—ãªã„ move ã‚’å‘¼ã¶æ™‚ã® interface
        */
       template<typename State>
       static void doMove(State& state, Move move)

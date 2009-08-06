@@ -6,9 +6,9 @@
 namespace osl
 {
   /**
-   * Move��ʬ�ह�륯�饹��.
+   * Moveを分類するクラス群.
    *
-   * ɸ�।�󥿡��ե�����:
+   * 標準インターフェース:
    * @code
    * template <Player P>
    * struct XXX
@@ -19,18 +19,18 @@ namespace osl
    * };
    * @endcode
    * 
-   * - P �� Move.player() �Ȱ���
-   * - ptype, from, to �Ϥ��줾�� Move ��°��
-   * - �ʤ�Move��ľ���Ϥ��ʤ����Ȥ����ȡ�move_generator ���椫��Ƥ־��ʤ�
-   *   ptype �ʤɤ�ʬ�򤷤Ƥ��뤳�Ȥ����ꤷ�Ƥ������ᡥ
+   * - P は Move.player() と一致
+   * - ptype, from, to はそれぞれ Move の属性
+   * - なぜMoveを直接渡さないかというと，move_generator の中から呼ぶ場合など
+   *   ptype などに分解してあることを想定していたため．
    *
-   * �����ץ�: ɸ�।�󥿡��ե������ϻȤ��ˤ����Τǡ��ʲ����Ѱդ���Ƥ��롥
-   * - MoveAdaptor Player ��template�������Ϥ���state �� move ��ؿ����Ϥ�
-   * - PlayerMoveAdaptor state �� move �������Ϥ�
+   * アダプタ: 標準インターフェースは使いにくいので，以下が用意されている．
+   * - MoveAdaptor Player をtemplate引数で渡し，state と move を関数に渡す
+   * - PlayerMoveAdaptor state と move だけを渡す
    * 
    * @code
    * if (! move_classifier::PlayerMoveAdaptor<move_classifier::PawnDropCheckmate>::isMember(state, move)) {
-   *   // �⤷������ͤ���ʤ��ä���...
+   *   // もしも打歩詰じゃなかったら...
    * }
    * @endcode
    */

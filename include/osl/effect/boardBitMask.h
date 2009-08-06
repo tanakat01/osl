@@ -12,7 +12,7 @@ namespace osl
 namespace effect
 {
   /**
-   * SSE2¤â²Ä¤Ê¤Î¤À¤¬¡¤¤¢¤Ş¤êÎÉ¤¤ÊıË¡¤¬¸«¤Ä¤«¤é¤Ê¤¤
+   * SSE2ã‚‚å¯ãªã®ã ãŒï¼Œã‚ã¾ã‚Šè‰¯ã„æ–¹æ³•ãŒè¦‹ã¤ã‹ã‚‰ãªã„
    */
 
 #ifdef USE_XMM
@@ -48,7 +48,7 @@ namespace effect
       }
     }
     /**
-     * ¤¹¤Ù¤Æ¤Î¥Ó¥Ã¥È¤¬0¤Î¤â¤Î¤òºî¤ë
+     * ã™ã¹ã¦ã®ãƒ“ãƒƒãƒˆãŒ0ã®ã‚‚ã®ã‚’ä½œã‚‹
      */
     void clearAll(){mask[0]=mask[1]=0ull;}
     void setAll(){mask[0]=mask[1]=static_cast<unsigned long long>(-1ll);}
@@ -56,8 +56,8 @@ namespace effect
      * 0-8 11-19 22-30
      * 33-41 44-52 55-63
      * 66-74 77-85 88-96
-     * ¤Ç¤ä¤Ã¤Æ¤ß¤ë
-     * ¹á¼Ö¤È³Ñ¤ÎÍø¤­¤ò¤Ê¤ó¤È¤«¤¹¤ë¥¢¥¤¥Ç¥¢¤â¤¢¤Ã¤¿¤Î¤À¤¬
+     * ã§ã‚„ã£ã¦ã¿ã‚‹
+     * é¦™è»Šã¨è§’ã®åˆ©ãã‚’ãªã‚“ã¨ã‹ã™ã‚‹ã‚¢ã‚¤ãƒ‡ã‚¢ã‚‚ã‚ã£ãŸã®ã ãŒ
      */
     static int positionToOffset(Position pos){
       assert(pos.isOnBoard());
@@ -66,7 +66,7 @@ namespace effect
       return (x-1)*11+(y-1);
     }
     /**
-     * @param offset(0-96) - bit¤ò¥»¥Ã¥È¤¹¤ë
+     * @param offset(0-96) - bitã‚’ã‚»ãƒƒãƒˆã™ã‚‹
      */
     void setBit(int offset){
       assert(0<=offset && offset<=96);
@@ -79,7 +79,7 @@ namespace effect
       setBit(positionToOffset(pos));
     }
     /**
-     * @param offset(0-96) - bit¤ò¥¯¥ê¥¢¤¹¤ë
+     * @param offset(0-96) - bitã‚’ã‚¯ãƒªã‚¢ã™ã‚‹
      */
     void clearBit(int offset){
       assert(0<=offset && offset<=96);
@@ -137,8 +137,8 @@ namespace effect
   class BoardBitMaskTable{
     CArray<BoardBitMask, Position::SIZE> maskOfPosition;
     /**
-     * lance¤Ë´Ø¤·¤Æ¤Ïºî¤é¤Ê¤¯¤Æ¤âÎÉ¤¤¤«¤â
-     * lanceBetweenMask[from][to] ¤¬ non all 0 ¤Ê¤é¹õ¤«¤é¤ÎÍø¤­¤¬¤¢¤ë
+     * lanceã«é–¢ã—ã¦ã¯ä½œã‚‰ãªãã¦ã‚‚è‰¯ã„ã‹ã‚‚
+     * lanceBetweenMask[from][to] ãŒ non all 0 ãªã‚‰é»’ã‹ã‚‰ã®åˆ©ããŒã‚ã‚‹
      */
     CArray2d<BoardBitMask,Position::SIZE,Position::SIZE> rookBetweenMask;
     /**
@@ -169,7 +169,7 @@ namespace effect
     }
   };
 #if 0
-  // ¥Æ¡¼¥Ö¥ëºï½üÍ½Äê
+  // ãƒ†ãƒ¼ãƒ–ãƒ«å‰Šé™¤äºˆå®š
   extern const BoardBitMaskTable Board_Bit_Mask_Table;
 #endif
 } // namespace effect

@@ -19,8 +19,8 @@ namespace osl
   {
     using hash::HashKey;
     /**
-     * µÍ¾­´ıÍÑ¤Î¥Æ¡¼¥Ö¥ë.
-     * DominanceTable, ArrayCheckHashTable ¤È°ã¤Ã¤ÆÎà»÷¶ÉÌÌ¤ÎÍøÍÑ¤Ï¤Ç¤­¤Ê¤¤
+     * è©°å°†æ£‹ç”¨ã®ãƒ†ãƒ¼ãƒ–ãƒ«.
+     * DominanceTable, ArrayCheckHashTable ã¨é•ã£ã¦é¡ä¼¼å±€é¢ã®åˆ©ç”¨ã¯ã§ããªã„
      */
     class SimpleCheckHashTable : public TwinTableHolder, public VisitedCounter
     {

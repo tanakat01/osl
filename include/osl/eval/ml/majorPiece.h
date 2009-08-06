@@ -172,9 +172,9 @@ namespace osl
 				 Position lp,
 				 bool isP);
 	/**
-	 * (abs_x_diff, y_diff) - ¶Ì¤ò¸¶ÅÀ¤È¤·¤¿»ş¤Î¶õ¥Ş¥¹¤ÎÁêÂĞ°ÌÃÖ
-	 * horizontal - Èô¼Ö¤Î²£Íø¤­¤¬¤¢¤ë¾ì¹ç
-	 * is_promoted - Îµ¤Î¾ì¹ç
+	 * (abs_x_diff, y_diff) - ç‰ã‚’åŸç‚¹ã¨ã—ãŸæ™‚ã®ç©ºãƒã‚¹ã®ç›¸å¯¾ä½ç½®
+	 * horizontal - é£›è»Šã®æ¨ªåˆ©ããŒã‚ã‚‹å ´åˆ
+	 * is_promoted - ç«œã®å ´åˆ
 	 */
 	static int index(int abs_x_diff, int y_diff, bool horizontal, bool is_promoted)
 	{
@@ -182,12 +182,12 @@ namespace osl
 	    (is_promoted ? 306 : 0);
 	}
 	/**
-	 * ¹õ¤ÎÈô¼Ö(Îµ)¤«¤éÍø¤­¤Î¤¢¤ë¶ğ
-	 * (abs_x_diff, y_diff) - ¶ğ¤ò´ğ½à¤Ë¤·¤¿¶Ì¤ÎÁêÂĞ°ÌÃÖ
-	 *                        abs_x_diff¤ÏÀäÂĞÃÍ
-	 * ptypeO - ¶ğ¤ÎptypeO, Çò¤«¤é¤Î¾ì¹ç¤ÏÈ¿Å¾
-	 * horizontal - Èô¼Ö¤Î²£Íø¤­¤¬¤¢¤ë¾ì¹ç
-	 * is_promoted - Îµ¤Î¾ì¹ç
+	 * é»’ã®é£›è»Š(ç«œ)ã‹ã‚‰åˆ©ãã®ã‚ã‚‹é§’
+	 * (abs_x_diff, y_diff) - é§’ã‚’åŸºæº–ã«ã—ãŸç‰ã®ç›¸å¯¾ä½ç½®
+	 *                        abs_x_diffã¯çµ¶å¯¾å€¤
+	 * ptypeO - é§’ã®ptypeO, ç™½ã‹ã‚‰ã®å ´åˆã¯åè»¢
+	 * horizontal - é£›è»Šã®æ¨ªåˆ©ããŒã‚ã‚‹å ´åˆ
+	 * is_promoted - ç«œã®å ´åˆ
 	 */
 	static int index0(int abs_x_diff,int y_diff,
 			  PtypeO ptypeO,
@@ -196,13 +196,13 @@ namespace osl
 	    (horizontal ? 4896 : 0) + (promoted ? 9792 : 0);
 	}
 	/**
-	 * ¹õ¤ÎÈô¼Ö(Îµ)¤«¤é¤ÎÍø¤­¤Î¤¢¤ë¶ğ¤Îindex
-	 * {attack,defense}_{u,r,l,d} ¤Ø¤Î¥¢¥¯¥»¥¹¤Ë»È¤¦
-	 * from - ¶ğ¤Î°ÌÃÖ
-	 * king - ¶Ì¤Î°ÌÃÖ
-	 * ptypeO - ¶ğ¤Î¼ïÎà¡¤Çò¤«¤é¤ÎÍø¤­¤Î¾ì¹ç¤ÏÈ¿Å¾¡¥
-	 *          (BLACK,PTYPE_EDGE)¤â¤¢¤êÆÀ¤ë
-	 * isP - Îµ¤Î¾ì¹ç
+	 * é»’ã®é£›è»Š(ç«œ)ã‹ã‚‰ã®åˆ©ãã®ã‚ã‚‹é§’ã®index
+	 * {attack,defense}_{u,r,l,d} ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹ã«ä½¿ã†
+	 * from - é§’ã®ä½ç½®
+	 * king - ç‰ã®ä½ç½®
+	 * ptypeO - é§’ã®ç¨®é¡ï¼Œç™½ã‹ã‚‰ã®åˆ©ãã®å ´åˆã¯åè»¢ï¼
+	 *          (BLACK,PTYPE_EDGE)ã‚‚ã‚ã‚Šå¾—ã‚‹
+	 * isP - ç«œã®å ´åˆ
 	 */
 	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
 	{
@@ -211,12 +211,12 @@ namespace osl
 	  return index1(x_diff,y_diff,ptypeO,isP);
 	}
 	/**
-	 * ¹õ¤ÎÈô¼Ö(Îµ)¤«¤é¤ÎÍø¤­¤Î¤¢¤ë¶ğ¤Îindex
-	 * {attack,defense}_{u,r,l,d} ¤Ø¤Î¥¢¥¯¥»¥¹¤Ë»È¤¦
-	 * (x_diff, y_diff) - ¶Ì¤ò´ğ½à¤Ë¸«¤¿¶ğ¤ÎÁêÂĞ°ÌÃÖ
-	 * ptypeO - ¶ğ¤Î¼ïÎà¡¤Çò¤«¤é¤ÎÍø¤­¤Î¾ì¹ç¤ÏÈ¿Å¾¡¥
-	 *          (BLACK,PTYPE_EDGE)¤â¤¢¤êÆÀ¤ë
-	 * isP - Îµ¤Î¾ì¹ç
+	 * é»’ã®é£›è»Š(ç«œ)ã‹ã‚‰ã®åˆ©ãã®ã‚ã‚‹é§’ã®index
+	 * {attack,defense}_{u,r,l,d} ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹ã«ä½¿ã†
+	 * (x_diff, y_diff) - ç‰ã‚’åŸºæº–ã«è¦‹ãŸé§’ã®ç›¸å¯¾ä½ç½®
+	 * ptypeO - é§’ã®ç¨®é¡ï¼Œç™½ã‹ã‚‰ã®åˆ©ãã®å ´åˆã¯åè»¢ï¼
+	 *          (BLACK,PTYPE_EDGE)ã‚‚ã‚ã‚Šå¾—ã‚‹
+	 * isP - ç«œã®å ´åˆ
 	 */
 	static int index1(int x_diff,int y_diff,PtypeO ptypeO,bool isP){
 	  assert(-9 <= y_diff && y_diff <= 9);
@@ -227,11 +227,11 @@ namespace osl
 	  return index;
 	}
 	/**
-	 * ¹õ¤ÎÈô¼Ö(Îµ)¤¬¤¢¤ë¾ì½ê¤Ï¶õ¥Ş¥¹¤Ç¤Ê¤¤¤Î¤Ç¤½¤ÎÊ¬¤òÊäÀµ¤¹¤ë¥Æ¡¼¥Ö¥ë
-	 * {attack,defense}_nospace ¤Ø¤Î¥¢¥¯¥»¥¹
-	 * king - ¶Ì¤Î°ÌÃÖ
-	 * from - Èô¼Ö(Îµ)¤Î°ÌÃÖ
-	 * isP - Îµ¤Î¾ì¹ç
+	 * é»’ã®é£›è»Š(ç«œ)ãŒã‚ã‚‹å ´æ‰€ã¯ç©ºãƒã‚¹ã§ãªã„ã®ã§ãã®åˆ†ã‚’è£œæ­£ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«
+	 * {attack,defense}_nospace ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹
+	 * king - ç‰ã®ä½ç½®
+	 * from - é£›è»Š(ç«œ)ã®ä½ç½®
+	 * isP - ç«œã®å ´åˆ
 	 */
         static int index2(Position king,Position from,bool isP)
 	{
@@ -240,10 +240,10 @@ namespace osl
 	  return index2(x_diff,y_diff,isP);
 	}
 	/**
-	 * ¹õ¤ÎÈô¼Ö(Îµ)¤¬¤¢¤ë¾ì½ê¤Ï¶õ¥Ş¥¹¤Ç¤Ê¤¤¤Î¤Ç¤½¤ÎÊ¬¤òÊäÀµ¤¹¤ë¥Æ¡¼¥Ö¥ë
-	 * {attack,defense}_nospace ¤Ø¤Î¥¢¥¯¥»¥¹
-	 * (x_diff, y_diff)  - ¶Ì¤ò´ğ½à¤Ë¤·¤Æ¤ß¤¿Èô¼Ö(Îµ)¤ÎÁêÂĞ°ÌÃÖ
-	 * isP - Îµ¤Î¾ì¹ç
+	 * é»’ã®é£›è»Š(ç«œ)ãŒã‚ã‚‹å ´æ‰€ã¯ç©ºãƒã‚¹ã§ãªã„ã®ã§ãã®åˆ†ã‚’è£œæ­£ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«
+	 * {attack,defense}_nospace ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹
+	 * (x_diff, y_diff)  - ç‰ã‚’åŸºæº–ã«ã—ã¦ã¿ãŸé£›è»Š(ç«œ)ã®ç›¸å¯¾ä½ç½®
+	 * isP - ç«œã®å ´åˆ
 	 */
 	static int index2(int x_diff,int y_diff,bool isP){
 	  assert(-9 <= y_diff && y_diff <= 9);
@@ -336,13 +336,13 @@ namespace osl
 	    (ur ? 4896 : 0) + (promoted ? 9792 : 0);
 	}
 	/**
-	 * ¹õ¤Î³Ñ(ÇÏ)¤«¤é¤ÎÍø¤­¤Î¤¢¤ë¶ğ¤Îindex
-	 * {attack,defense}_{ul,ur,dl,dr} ¤Ø¤Î¥¢¥¯¥»¥¹¤Ë»È¤¦
-	 * from - ¶ğ¤Î°ÌÃÖ
-	 * king - ¶Ì¤Î°ÌÃÖ
-	 * ptypeO - ¶ğ¤Î¼ïÎà¡¤Çò¤«¤é¤ÎÍø¤­¤Î¾ì¹ç¤ÏÈ¿Å¾¡¥
-	 *          (BLACK,PTYPE_EDGE)¤â¤¢¤êÆÀ¤ë
-	 * isP - ÇÏ¤Î¾ì¹ç
+	 * é»’ã®è§’(é¦¬)ã‹ã‚‰ã®åˆ©ãã®ã‚ã‚‹é§’ã®index
+	 * {attack,defense}_{ul,ur,dl,dr} ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹ã«ä½¿ã†
+	 * from - é§’ã®ä½ç½®
+	 * king - ç‰ã®ä½ç½®
+	 * ptypeO - é§’ã®ç¨®é¡ï¼Œç™½ã‹ã‚‰ã®åˆ©ãã®å ´åˆã¯åè»¢ï¼
+	 *          (BLACK,PTYPE_EDGE)ã‚‚ã‚ã‚Šå¾—ã‚‹
+	 * isP - é¦¬ã®å ´åˆ
 	 */
 	static int index1(Position king,Position from,PtypeO ptypeO,bool isP)
 	{
@@ -351,12 +351,12 @@ namespace osl
 	  return index1(x_diff,y_diff,ptypeO,isP);
 	}
 	/**
-	 * ¹õ¤Î³Ñ(ÇÏ)¤«¤é¤ÎÍø¤­¤Î¤¢¤ë¶ğ¤Îindex
-	 * {attack,defense}_{ul,ur,dl,dr} ¤Ø¤Î¥¢¥¯¥»¥¹¤Ë»È¤¦
-	 * (x_diff, y_diff) - ¶Ì¤ò´ğ½à¤Ë¸«¤¿¶ğ¤ÎÁêÂĞ°ÌÃÖ
-	 * ptypeO - ¶ğ¤Î¼ïÎà¡¤Çò¤«¤é¤ÎÍø¤­¤Î¾ì¹ç¤ÏÈ¿Å¾¡¥
-	 *          (BLACK,PTYPE_EDGE)¤â¤¢¤êÆÀ¤ë
-	 * isP - ÇÏ¤Î¾ì¹ç
+	 * é»’ã®è§’(é¦¬)ã‹ã‚‰ã®åˆ©ãã®ã‚ã‚‹é§’ã®index
+	 * {attack,defense}_{ul,ur,dl,dr} ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹ã«ä½¿ã†
+	 * (x_diff, y_diff) - ç‰ã‚’åŸºæº–ã«è¦‹ãŸé§’ã®ç›¸å¯¾ä½ç½®
+	 * ptypeO - é§’ã®ç¨®é¡ï¼Œç™½ã‹ã‚‰ã®åˆ©ãã®å ´åˆã¯åè»¢ï¼
+	 *          (BLACK,PTYPE_EDGE)ã‚‚ã‚ã‚Šå¾—ã‚‹
+	 * isP - é¦¬ã®å ´åˆ
 	 */
 	static int index1(int x_diff,int y_diff,PtypeO ptypeO,bool isP){
 	  assert(-9 <= y_diff && y_diff <= 9);
@@ -367,11 +367,11 @@ namespace osl
 	  return index;
 	}
 	/**
-	 * ¹õ¤Î³Ñ(ÇÏ)¤¬¤¢¤ë¾ì½ê¤Ï¶õ¥Ş¥¹¤Ç¤Ê¤¤¤Î¤Ç¤½¤ÎÊ¬¤òÊäÀµ¤¹¤ë¥Æ¡¼¥Ö¥ë
-	 * {attack,defense}_nospace ¤Ø¤Î¥¢¥¯¥»¥¹
-	 * king - ¶Ì¤Î°ÌÃÖ
-	 * from - ³Ñ(ÇÏ)¤Î°ÌÃÖ
-	 * isP - ÇÏ¤Î¾ì¹ç
+	 * é»’ã®è§’(é¦¬)ãŒã‚ã‚‹å ´æ‰€ã¯ç©ºãƒã‚¹ã§ãªã„ã®ã§ãã®åˆ†ã‚’è£œæ­£ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«
+	 * {attack,defense}_nospace ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹
+	 * king - ç‰ã®ä½ç½®
+	 * from - è§’(é¦¬)ã®ä½ç½®
+	 * isP - é¦¬ã®å ´åˆ
 	 */
         static int index2(Position king,Position from,bool isP)
 	{
@@ -380,10 +380,10 @@ namespace osl
 	  return index2(x_diff,y_diff,isP);
 	}
 	/**
-	 * ¹õ¤Î³Ñ(ÇÏ)¤¬¤¢¤ë¾ì½ê¤Ï¶õ¥Ş¥¹¤Ç¤Ê¤¤¤Î¤Ç¤½¤ÎÊ¬¤òÊäÀµ¤¹¤ë¥Æ¡¼¥Ö¥ë
-	 * {attack,defense}_nospace ¤Ø¤Î¥¢¥¯¥»¥¹
-	 * (x_diff, y_diff)  - ¶Ì¤ò´ğ½à¤Ë¤·¤Æ¤ß¤¿³Ñ(ÇÏ)¤ÎÁêÂĞ°ÌÃÖ
-	 * isP - ÇÏ¤Î¾ì¹ç
+	 * é»’ã®è§’(é¦¬)ãŒã‚ã‚‹å ´æ‰€ã¯ç©ºãƒã‚¹ã§ãªã„ã®ã§ãã®åˆ†ã‚’è£œæ­£ã™ã‚‹ãƒ†ãƒ¼ãƒ–ãƒ«
+	 * {attack,defense}_nospace ã¸ã®ã‚¢ã‚¯ã‚»ã‚¹
+	 * (x_diff, y_diff)  - ç‰ã‚’åŸºæº–ã«ã—ã¦ã¿ãŸè§’(é¦¬)ã®ç›¸å¯¾ä½ç½®
+	 * isP - é¦¬ã®å ´åˆ
 	 */
 	static int index2(int x_diff,int y_diff,bool isP){
 	  assert(-9 <= y_diff && y_diff <= 9);

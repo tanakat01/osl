@@ -16,8 +16,8 @@ namespace osl
       PathEncoding path;
       CheckMoveCore move;
       /**
-       * °ìÈÖÀõ¤¤loopÀè¤Î¥¢¥É¥ì¥¹¡¤Ê£¿ô¤¢¤ì¤Ğ0.
-       * LoopDetection ¤ò NoCheckmate ¤ËÀÚ¤êÂØ¤¨¤ë¤¿¤á¤Ë»ÈÍÑ
+       * ä¸€ç•ªæµ…ã„loopå…ˆã®ã‚¢ãƒ‰ãƒ¬ã‚¹ï¼Œè¤‡æ•°ã‚ã‚Œã°0.
+       * LoopDetection ã‚’ NoCheckmate ã«åˆ‡ã‚Šæ›¿ãˆã‚‹ãŸã‚ã«ä½¿ç”¨
        */
       const CheckHashRecord *loopTo;
       TwinEntry(const PathEncoding& p, const CheckMoveCore& m,
@@ -28,19 +28,19 @@ namespace osl
     };
 
     /**
-     * Æ±¤¸¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤ò2ÅÙ¹Ô¤Ê¤ï¤Ê¤¤¤¿¤á¤Îµ­Ï¿¤È¡¤TwinEntry¤òÆ±»ş¤ËÉ½¤Ë³ÊÇ¼¤¹¤ë¤¿¤á¤Î¥¯¥é¥¹.
-     * - LoopDetectionÈ¯¸«»ş -> TwinEntry ¤ò»ÈÍÑ
-     * - LoopDetectionÌ¤È¯¸«»ş -> TwinEntry::path ¤È age ¤ò»ÈÍÑ
+     * åŒã˜ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã‚’2åº¦è¡Œãªã‚ãªã„ãŸã‚ã®è¨˜éŒ²ã¨ï¼ŒTwinEntryã‚’åŒæ™‚ã«è¡¨ã«æ ¼ç´ã™ã‚‹ãŸã‚ã®ã‚¯ãƒ©ã‚¹.
+     * - LoopDetectionç™ºè¦‹æ™‚ -> TwinEntry ã‚’ä½¿ç”¨
+     * - LoopDetectionæœªç™ºè¦‹æ™‚ -> TwinEntry::path ã¨ age ã‚’ä½¿ç”¨
      */
     struct TwinAgeEntry
     {
       TwinEntry entry;
       /**
-       * Á°²ó¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤·¤¿»ş¤Îtwins¤ÎÄ¹¤µ
+       * å‰å›ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã—ãŸæ™‚ã®twinsã®é•·ã•
        */
       int age;
       /**
-       * TwinEntry ¤òºîÀ®
+       * TwinEntry ã‚’ä½œæˆ
        */
       TwinAgeEntry(const PathEncoding& p, const CheckMoveCore& m,
 		   const CheckHashRecord *l=0)
@@ -48,7 +48,7 @@ namespace osl
       {
       }
       /**
-       * age ¥á¥â¤òºîÀ®
+       * age ãƒ¡ãƒ¢ã‚’ä½œæˆ
        */
       TwinAgeEntry(const PathEncoding& path) : entry(path, CheckMoveCore()), age(0)
       {

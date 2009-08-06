@@ -9,15 +9,15 @@ namespace osl
   namespace checkmate
   {
     struct CheckMove;
-    /** plain df-pn ¤Î¤¿¤á¤ÎCost¤ÎÍ½ÁÛ */
+    /** plain df-pn ã®ãŸã‚ã®Costã®äºˆæƒ³ */
     struct NullCost
     {
-      /** ¹¶·âÂ¦¤Î move ¤ËÂĞ¤¹¤ë cost ¤ò·×»»¤¹¤ë */
+      /** æ”»æ’ƒå´ã® move ã«å¯¾ã™ã‚‹ cost ã‚’è¨ˆç®—ã™ã‚‹ */
       template <class State>
       static void setAttackCost(Player, const State&, CheckMove&)
       {
       }
-      /** ËÉ¸æÂ¦¤Î move ¤ËÂĞ¤¹¤ë cost ¤ò·×»»¤¹¤ë */
+      /** é˜²å¾¡å´ã® move ã«å¯¾ã™ã‚‹ cost ã‚’è¨ˆç®—ã™ã‚‹ */
       template <class State>
       static void setDefenseCost(Player, const State&, CheckMove&)
       {

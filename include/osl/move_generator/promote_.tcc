@@ -60,7 +60,7 @@ namespace osl
 	}
       };
       /**
-       * »ØÄê¤·¤¿¶ğ¤¬¾ï¤Ëpromote²ÄÇ½¤Ê¾ì¹ç¤Ëpromote¤¹¤ëÆ°¤­¤òºî¤ë
+       * æŒ‡å®šã—ãŸé§’ãŒå¸¸ã«promoteå¯èƒ½ãªå ´åˆã«promoteã™ã‚‹å‹•ãã‚’ä½œã‚‹
        */
       template<Player P,Ptype T,bool noCapture>
       class AlwaysPromote{
@@ -93,7 +93,7 @@ namespace osl
 	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
 				    Int2Type<true> /*isLong*/, Int2Type<true>){
 	  /**
-	   * ¸úÎ¨Åª¤Ê¼ÂÁõ¤Ç¤Ï¤Ê¤¤
+	   * åŠ¹ç‡çš„ãªå®Ÿè£…ã§ã¯ãªã„
 	   */
 	  Position pos=p.position();
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
@@ -140,7 +140,7 @@ namespace osl
 	}
       };
       /**
-       * »ØÄê¤·¤¿¤¬¾ï¤Ëpromote²ÄÇ½¤Ç¤Ï¤Ê¤¤¾ì¹ç
+       * æŒ‡å®šã—ãŸãŒå¸¸ã«promoteå¯èƒ½ã§ã¯ãªã„å ´åˆ
        */
       template<Player P,Ptype T,bool noCapture>
       class MayPromote{
@@ -184,27 +184,27 @@ namespace osl
     generateMovesPtype(const NumEffectState& state, Action& action){
       typedef promote::EachOnBoard<Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
-      // forEachOnBoardMayPromote¤¬¹âÂ®¤ËÇÓ½ü¤Ç¤­¤ë¤Ï¤º¤À¤¬
+      // forEachOnBoardMayPromoteãŒé«˜é€Ÿã«æ’é™¤ã§ãã‚‹ã¯ãšã ãŒ
       state.template forEachOnBoard<P,T,each_t>(eachOnBoard);
     }
 
     template<Player P,class Action,bool noCapture>
     void Promote<P,Action,noCapture>::
     generateMoves(const NumEffectState& state, Action& action){
-      // promote¤Î²ÁÃÍ¤Î¹â¤¤½ç¤ËÀ¸À®¤·¤Æ¤ß¤ë
-      // PAWN¤Ï600-100=500
+      // promoteã®ä¾¡å€¤ã®é«˜ã„é †ã«ç”Ÿæˆã—ã¦ã¿ã‚‹
+      // PAWNã¯600-100=500
       generateMovesPtype<PAWN>(state,action);
-      // ROOK¤Ï1300-950=350
+      // ROOKã¯1300-950=350
       generateMovesPtype<ROOK>(state,action);
-      // BISHOP¤Ï1150-800=350
+      // BISHOPã¯1150-800=350
       generateMovesPtype<BISHOP>(state,action);
-      // LANCE¤Ï600-400=200
+      // LANCEã¯600-400=200
       generateMovesPtype<LANCE>(state,action);
-      // KNIGHT¤Ï600-400=200
+      // KNIGHTã¯600-400=200
       generateMovesPtype<KNIGHT>(state,action);
-      // SILVER¤Ï600-550=50
+      // SILVERã¯600-550=50
       generateMovesPtype<SILVER>(state,action);
-      // GOLD,KING¤Ïpromote¤·¤Ê¤¤¤Î¤Ç½ü¤¯
+      // GOLD,KINGã¯promoteã—ãªã„ã®ã§é™¤ã
     }
   }
 }

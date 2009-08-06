@@ -11,8 +11,8 @@ namespace osl
     typedef std::valarray<double> valarray_t;
 
     /**
-     * instance ¤¬Á´Éô¥á¥â¥ê¤ËºÜ¤ë¾ì¹çÍÑ.
-     * dimension -1 ¤òÄê¿ô¹à¤È¤·¤Æ°·¤¦.
+     * instance ãŒå…¨éƒ¨ãƒ¡ãƒ¢ãƒªã«è¼‰ã‚‹å ´åˆç”¨.
+     * dimension -1 ã‚’å®šæ•°é …ã¨ã—ã¦æ‰±ã†.
      */
     class InstanceMultiplier : public SparseRegressionMultiplier
     {
@@ -29,7 +29,7 @@ namespace osl
       const char *filename;
     public:
       /**
-       * @param dimension intercept ¤ò´Ş¤á¤¿dimension
+       * @param dimension intercept ã‚’å«ã‚ãŸdimension
        */
       InstanceMultiplier(unsigned int dimension,
 			 unsigned int reserve_for_validation,

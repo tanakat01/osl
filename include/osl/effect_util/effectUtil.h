@@ -18,43 +18,43 @@ namespace osl
   namespace effect_util
   {
   /**
-   * EffectState ¤ò³èÍÑ¤¹¤ë¤¿¤á¤Î¥á¥½¥Ã¥É
-   * NumSimpleEffect ¤Ê¤É¤Î¸ø³«¥¤¥ó¥¿¡¼¥Õ¥§¡¼¥¹¤Ç
-   * »È¤Ã¤Æ½ñ¤±¤ë¥³¡¼¥É
+   * EffectState ã‚’æ´»ç”¨ã™ã‚‹ãŸã‚ã®ãƒ¡ã‚½ãƒƒãƒ‰
+   * NumSimpleEffect ãªã©ã®å…¬é–‹ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã§
+   * ä½¿ã£ã¦æ›¸ã‘ã‚‹ã‚³ãƒ¼ãƒ‰
    */
   struct EffectUtil
   {
     /**
-     * effectTarget ¤ËÍø¤­¤Î¤¢¤ë¤â¤Ã¤È¤â°Â¤¤¶ğ¤òÃµ¤¹
-     * @return ³ºÅö¤¹¤ë¶ğ¤Ş¤¿¤Ï¡¤Ìµ¤±¤ì¤Ğ Piece::EMPTY() ¤òÊÖ¤¹
-     * @param P Ãµ¤¹ÂĞ¾İ¤Î¶ğ¤Î½êÍ­¼Ô
-     * @param effectTarget on board ¤Ç¤¢¤ë¤³¤È
+     * effectTarget ã«åˆ©ãã®ã‚ã‚‹ã‚‚ã£ã¨ã‚‚å®‰ã„é§’ã‚’æ¢ã™
+     * @return è©²å½“ã™ã‚‹é§’ã¾ãŸã¯ï¼Œç„¡ã‘ã‚Œã° Piece::EMPTY() ã‚’è¿”ã™
+     * @param P æ¢ã™å¯¾è±¡ã®é§’ã®æ‰€æœ‰è€…
+     * @param effectTarget on board ã§ã‚ã‚‹ã“ã¨
      */
     static Piece cheapestPiece(Player P, const NumEffectState&, 
 			       Position effectTarget);
     static Ptype cheapestPtype(Player P, const NumEffectState&, 
 			       Position effect_target);
     /**
-     * pos ¤ËÍø¤­¤Î¤¢¤ë promote ²ÄÇ½¤Ê ptype ¤ò»ı¤Ä¶ğ¤òÃµ¤¹
-     * pos ¤¬ promote ²ÄÇ½¤Ê¥Ş¥¹¤«¤É¤¦¤«¤Ï¸¡ºº¤·¤Ê¤¤
-     * @return ³ºÅö¤¹¤ë¶ğ¤Ş¤¿¤Ï¡¤Ìµ¤±¤ì¤Ğ Piece::EMPTY() ¤òÊÖ¤¹
-     * @param P Ãµ¤¹ÂĞ¾İ¤Î¶ğ¤Î½êÍ­¼Ô
-     * @param effectTarget on board ¤Ç¤¢¤ë¤³¤È
+     * pos ã«åˆ©ãã®ã‚ã‚‹ promote å¯èƒ½ãª ptype ã‚’æŒã¤é§’ã‚’æ¢ã™
+     * pos ãŒ promote å¯èƒ½ãªãƒã‚¹ã‹ã©ã†ã‹ã¯æ¤œæŸ»ã—ãªã„
+     * @return è©²å½“ã™ã‚‹é§’ã¾ãŸã¯ï¼Œç„¡ã‘ã‚Œã° Piece::EMPTY() ã‚’è¿”ã™
+     * @param P æ¢ã™å¯¾è±¡ã®é§’ã®æ‰€æœ‰è€…
+     * @param effectTarget on board ã§ã‚ã‚‹ã“ã¨
      */
     static Piece promotablePiece(Player P, const NumEffectState&, 
 				 Position effectTarget);
 
 
     /** 
-     * target ¤Ë¤¢¤ëÍø¤­¤òÁ´¤ÆÉ½¼¨¤¹¤ë
+     * target ã«ã‚ã‚‹åˆ©ãã‚’å…¨ã¦è¡¨ç¤ºã™ã‚‹
      */
     static void showEffect(const NumEffectState& state, Position target,
 			   std::ostream&);
 
     /**
-     * PtypeO ¤¬ Position ¤Ë¤¤¤ë¤È²¾Äê¤·¤¿»ş¤Ë¤ÎÍø¤­¤òÎóµó.
-     * È×ÌÌ¤¬¼Âºİ¤È°ã¤¦¤ÈÄ¹¤¤Íø¤­¤¬ÉÔÀµ³Î¤Ë¤Ê¤ë
-     * @param InterestEmpty ¶õÇò¤Î¥Ş¥¹¤Ë¶½Ì£¤¬¤¢¤ë¤«
+     * PtypeO ãŒ Position ã«ã„ã‚‹ã¨ä»®å®šã—ãŸæ™‚ã«ã®åˆ©ãã‚’åˆ—æŒ™.
+     * ç›¤é¢ãŒå®Ÿéš›ã¨é•ã†ã¨é•·ã„åˆ©ããŒä¸æ­£ç¢ºã«ãªã‚‹
+     * @param InterestEmpty ç©ºç™½ã®ãƒã‚¹ã«èˆˆå‘³ãŒã‚ã‚‹ã‹
      */
     template <class Function, bool InterestEmpty>
     static void forEachEffectOfPtypeO(const NumEffectState& state, Position, PtypeO,
@@ -63,9 +63,9 @@ namespace osl
     static void forEachEffectOfPtypeO(const NumEffectState& state, Position, Ptype,
 				      Function& f);
     /**
-     * Move m ¤ò»Ø¤·¤¿¸å¤ÎÍø¤­(open ¤ò½ü¤¯)¤òÁ´¤ÆÎóµó¤· Position ¤ò f ¤ËÅÏ¤¹.
-     * Ä¹¤¤Íø¤­¤Ï¼«Ê¬¤¬Æ°¤¯Á°¤Î±Æ¤Ë¼ÙËâ¤µ¤ì¤ÆÉÔÀµ³Î¤Ë»ß¤Ş¤ë
-     * @param InterestEmpty ¶õÇò¤Î¥Ş¥¹¤Ë¶½Ì£¤¬¤¢¤ë¤«
+     * Move m ã‚’æŒ‡ã—ãŸå¾Œã®åˆ©ã(open ã‚’é™¤ã)ã‚’å…¨ã¦åˆ—æŒ™ã— Position ã‚’ f ã«æ¸¡ã™.
+     * é•·ã„åˆ©ãã¯è‡ªåˆ†ãŒå‹•ãå‰ã®å½±ã«é‚ªé­”ã•ã‚Œã¦ä¸æ­£ç¢ºã«æ­¢ã¾ã‚‹
+     * @param InterestEmpty ç©ºç™½ã®ãƒã‚¹ã«èˆˆå‘³ãŒã‚ã‚‹ã‹
      */
     template <class Function, bool InterestEmpty>
     static void forEachEffectOfMove(const NumEffectState& state, Move m, Function& f);
@@ -81,26 +81,26 @@ namespace osl
     }
     
     /**
-     * Move m ¤ò»Ø¤·¤¿¸å¤Î¡¤Player target ¤Î¶ğ¤Ø¤ÎÍø¤­(open ¤ò½ü¤¯)¤ò
-     * Ä´¤Ù¤Æ(KING °Ê³°¤Ç)ºÇ¤â²ÁÃÍ¤Î¹â¤¤¶ğ¤òÊÖ¤¹¡¥
-     * Ìµ¤±¤ì¤Ğ Piece::EMPTY() ¤òÊÖ¤¹¡¥
+     * Move m ã‚’æŒ‡ã—ãŸå¾Œã®ï¼ŒPlayer target ã®é§’ã¸ã®åˆ©ã(open ã‚’é™¤ã)ã‚’
+     * èª¿ã¹ã¦(KING ä»¥å¤–ã§)æœ€ã‚‚ä¾¡å€¤ã®é«˜ã„é§’ã‚’è¿”ã™ï¼
+     * ç„¡ã‘ã‚Œã° Piece::EMPTY() ã‚’è¿”ã™ï¼
      */
     static Piece mostValuableEffectOfMoveNotKing(Player target, 
 						 const NumEffectState& state, Move m);
 
     /**
-     * Move m ¤ò»Ø¤·¤¿¸å¤Î¡¤Player target ¤Î¶ğ¤Ø¤ÎÍø¤­(open ¤ò½ü¤¯)¤ò
-     * Ä´¤Ù¤Æ(KING °Ê³°¤Ç)ºÇ¤â²ÁÃÍ¤Î¹â¤¤¶ğ¤òÆó¤ÄÊÖ¤¹¡¥
-     * Ìµ¤±¤ì¤Ğ Piece::EMPTY() ¤òÊÖ¤¹¡¥
+     * Move m ã‚’æŒ‡ã—ãŸå¾Œã®ï¼ŒPlayer target ã®é§’ã¸ã®åˆ©ã(open ã‚’é™¤ã)ã‚’
+     * èª¿ã¹ã¦(KING ä»¥å¤–ã§)æœ€ã‚‚ä¾¡å€¤ã®é«˜ã„é§’ã‚’äºŒã¤è¿”ã™ï¼
+     * ç„¡ã‘ã‚Œã° Piece::EMPTY() ã‚’è¿”ã™ï¼
      */
     static void mostValuableEffectOfMoveNotKing(Player target, 
 						const NumEffectState& state, 
 						Move m, CArray<Piece,2>& out);
 
     /**
-     * ¶Ì¤ÎÁÇÈ´¤­¤Ê¤·¤Ë¹çË¡¼ê¤Çtarget¤Ë°ÜÆ°²ÄÇ½¤«¤òÈ½Äê
-     * @param king ¶Ì (¶Ì¤Ç¼è¤ë¼ê¤Ï¹Í¤¨¤Ê¤¤)
-     * @return °ÜÆ°²ÄÇ½¤Ê¶ğ¤¬¤¢¤ì¤Ğ¡¤°ÂÁ´¤Ê¶ğ¤ò°ì¤Ä¡¥¤Ê¤±¤ì¤Ğ Piece::EMPTY()
+     * ç‰ã®ç´ æŠœããªã—ã«åˆæ³•æ‰‹ã§targetã«ç§»å‹•å¯èƒ½ã‹ã‚’åˆ¤å®š
+     * @param king ç‰ (ç‰ã§å–ã‚‹æ‰‹ã¯è€ƒãˆãªã„)
+     * @return ç§»å‹•å¯èƒ½ãªé§’ãŒã‚ã‚Œã°ï¼Œå®‰å…¨ãªé§’ã‚’ä¸€ã¤ï¼ãªã‘ã‚Œã° Piece::EMPTY()
      * @see osl::move_classifier::PawnDropCheckmate
      */
     template <Player P>
@@ -117,9 +117,9 @@ namespace osl
     }
 
     /**
-     * forEachEffect ¤Î Player ¤Îtemplate °ú¿ô¤òÄÌ¾ï¤Î°ú¿ô¤Ë¤·¤¿¥Ğ¡¼¥¸¥ç¥ó
-     * @param P Ãµ¤¹ÂĞ¾İ¤Î¶ğ¤Î½êÍ­¼Ô
-     * @param pos ¤ËÍø¤­¤Î¤¢¤ë¶ğ¤òÃµ¤¹
+     * forEachEffect ã® Player ã®template å¼•æ•°ã‚’é€šå¸¸ã®å¼•æ•°ã«ã—ãŸãƒãƒ¼ã‚¸ãƒ§ãƒ³
+     * @param P æ¢ã™å¯¾è±¡ã®é§’ã®æ‰€æœ‰è€…
+     * @param pos ã«åˆ©ãã®ã‚ã‚‹é§’ã‚’æ¢ã™
      */
     template <class Action>
     static void forEachEffect(Player P, const NumEffectState& state, Position pos, 
@@ -131,34 +131,34 @@ namespace osl
 	state.template forEachEffect<WHITE>(pos,a);
     }
     /**
-     * target ¤ËÍø¤­¤Î¤¢¤ëPiece¤òout¤Ë³ÊÇ¼¤¹¤ë
+     * target ã«åˆ©ãã®ã‚ã‚‹Pieceã‚’outã«æ ¼ç´ã™ã‚‹
      */
     static void findEffect(Player P, const NumEffectState& state, Position target,
 			   container::PieceVector& out);
     /**
-     * from¤«¤émove¤Ø¤Îmove¤¬¤¢¤ë¾ì½ê¤Ø¤ÎOpen Attack¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤«.
-     * @param P(template) - move¤Î¼çÂÎ¤Ç¤¢¤ê¡¤Íø¤­¤Î¼çÂÎ¤Ç¤¢¤ë¥×¥ì¥¤¥ä.
-     * @param state - Æ°¤«¤¹Á°¤Î¾õÂÖ
-     * @param target - Ä´¤Ù¤¿¤¤È×¾å¤Î¾ì½ê
-     * @param from - °ÜÆ°Á°¤Î¶ğ
-     * @param to - °ÜÆ°¸å¤Î¶ğ
+     * fromã‹ã‚‰moveã¸ã®moveãŒã‚ã‚‹å ´æ‰€ã¸ã®Open Attackã«ãªã£ã¦ã„ã‚‹ã‹.
+     * @param P(template) - moveã®ä¸»ä½“ã§ã‚ã‚Šï¼Œåˆ©ãã®ä¸»ä½“ã§ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤.
+     * @param state - å‹•ã‹ã™å‰ã®çŠ¶æ…‹
+     * @param target - èª¿ã¹ãŸã„ç›¤ä¸Šã®å ´æ‰€
+     * @param from - ç§»å‹•å‰ã®é§’
+     * @param to - ç§»å‹•å¾Œã®é§’
      */
     template<Player P>
     static bool isOpenAttackMove(const NumEffectState& state, Position target, Position from, Position to);
     /**
-     * ¤¢¤ëmove¤¬¤¢¤ë¾ì½ê¤Ø¤ÎÍø¤­¤òÁı¤ä¤¹¤«¤É¤¦¤«.
-     * @param P(template) - move¤Î¼çÂÎ¤Ç¤¢¤ê¡¤Íø¤­¤Î¼çÂÎ¤Ç¤¢¤ë¥×¥ì¥¤¥ä.
-     * @param state - Æ°¤«¤¹Á°¤Î¾õÂÖ
-     * @param target - Ä´¤Ù¤¿¤¤È×¾å¤Î¾ì½ê
-     * @param move - state¾å¤Ç¤ÎP¤Ë¤è¤ë¹çË¡¼ê
-     * Ä¹¤¤Íø¤­¤Ï¼«Ê¬¤¬Æ°¤¯Á°¤Î±Æ¤Ë¼ÙËâ¤µ¤ì¤ÆÉÔÀµ³Î¤Ë»ß¤Ş¤ë¤¬¡¤
-     * ¤½¤Î¾ì¹ç¤Ï¸µ¡¹Íø¤­¤¬¤¢¤Ã¤¿¾ì¹ç¤Ê¤Î¤ÇÎÉ¤·¤È¤¹¤ë¡¥
+     * ã‚ã‚‹moveãŒã‚ã‚‹å ´æ‰€ã¸ã®åˆ©ãã‚’å¢—ã‚„ã™ã‹ã©ã†ã‹.
+     * @param P(template) - moveã®ä¸»ä½“ã§ã‚ã‚Šï¼Œåˆ©ãã®ä¸»ä½“ã§ã‚ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤.
+     * @param state - å‹•ã‹ã™å‰ã®çŠ¶æ…‹
+     * @param target - èª¿ã¹ãŸã„ç›¤ä¸Šã®å ´æ‰€
+     * @param move - stateä¸Šã§ã®Pã«ã‚ˆã‚‹åˆæ³•æ‰‹
+     * é•·ã„åˆ©ãã¯è‡ªåˆ†ãŒå‹•ãå‰ã®å½±ã«é‚ªé­”ã•ã‚Œã¦ä¸æ­£ç¢ºã«æ­¢ã¾ã‚‹ãŒï¼Œ
+     * ãã®å ´åˆã¯å…ƒã€…åˆ©ããŒã‚ã£ãŸå ´åˆãªã®ã§è‰¯ã—ã¨ã™ã‚‹ï¼
      */
     template<Player P>
     static bool isAddEffectMove(const NumEffectState& state, Position target,Move move);
 
     /**
-     * state ¤Î position ¤Ë ptypeo ¤¬¤¢¤Ã¤¿¾ì¹ç¤ò²¾Äê¤·¤Æ¡¤¶¼°Ò¤òout¤Ë½¸¤á¤ë
+     * state ã® position ã« ptypeo ãŒã‚ã£ãŸå ´åˆã‚’ä»®å®šã—ã¦ï¼Œè„…å¨ã‚’outã«é›†ã‚ã‚‹
      */
     template <class EvalT>
     static void findThreat(const NumEffectState& state, Position position,

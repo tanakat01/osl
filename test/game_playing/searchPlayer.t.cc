@@ -46,7 +46,7 @@ void SearchPlayerTest::testSecondsForThisMove()
     CPPUNIT_ASSERT_EQUAL(-1, SearchPlayer::secondsForThisMove(gs, 0, -1, -1, 0));
   }
   {
-    // ½ªÈ×¤Ç»ş´Ö¤¬Ë­ÉÙ¤Ë¤¢¤ì¤ĞÇÜ
+    // çµ‚ç›¤ã§æ™‚é–“ãŒè±Šå¯Œã«ã‚ã‚Œã°å€
     const SimpleState state(CsaString(
 			      "P1 *  *  *  * -OU *  *  *  * \n"
 			      "P2 *  *  *  *  *  *  *  *  * \n"

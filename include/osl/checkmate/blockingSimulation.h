@@ -13,13 +13,13 @@ namespace osl
     class CheckHashRecord;
     class CheckMove;
     /**
-     * @param P ¹¶·âÂ¦
+     * @param P æ”»æ’ƒå´
      */
     template <Player P>
     struct BlockingSimulation
     {
-      /** ¸½ºß¤Î¶ÉÌÌ¤È record ¤Ç Ãæ¹ç¤Î move ¤ò»Ø¤·¤¿»ş¤Ë
-       * ·»Äï¥Î¡¼¥É¤«¤é oracle ¤òÃµ¤·¤Æ¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤¹¤ë 
+      /** ç¾åœ¨ã®å±€é¢ã¨ record ã§ ä¸­åˆã® move ã‚’æŒ‡ã—ãŸæ™‚ã«
+       * å…„å¼Ÿãƒãƒ¼ãƒ‰ã‹ã‚‰ oracle ã‚’æ¢ã—ã¦ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹ 
        */
       template <class Table>
       static bool proof(NumEffectState& state, 
@@ -27,8 +27,8 @@ namespace osl
 			const CheckHashRecord *record, Table& table,
 			const CheckMove& move, size_t& node_count);
       /** 
-       * oracle ¤ÇµÍ¤ó¤À»ş¤Ë¡¤oracle.move.to() ¤¬Æ±¤¸·»Äï¤¬
-       * µÍ¤à¤«¤É¤¦¤«¤ò¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤¹¤ë¡¥
+       * oracle ã§è©°ã‚“ã æ™‚ã«ï¼Œoracle.move.to() ãŒåŒã˜å…„å¼ŸãŒ
+       * è©°ã‚€ã‹ã©ã†ã‹ã‚’ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã™ã‚‹ï¼
        */
       template <class Table>
       static void proofSibling(NumEffectState& state, 
@@ -37,7 +37,7 @@ namespace osl
 			       const CheckMove& oracle, size_t& node_count);
     private:
       /**
-       * target ¤ò»Ø¤·¤¿¸å¡¤guide ¤ÈÆ±ÍÍ¤Ë¤Ä¤à¤«¤É¤¦¤«¤ò³Î¤«¤á¤ë
+       * target ã‚’æŒ‡ã—ãŸå¾Œï¼Œguide ã¨åŒæ§˜ã«ã¤ã‚€ã‹ã©ã†ã‹ã‚’ç¢ºã‹ã‚ã‚‹
        */
       template <class Table>
       static bool proof(NumEffectState& state, 

@@ -12,10 +12,10 @@ namespace osl
     namespace ppair
     {
       /**
-       * ¶ğ¤Î´Ø·¸Ëè¤ÎÉ¾²ÁÃÍ¤ò³ÊÇ¼¤·¤¿É½.
+       * é§’ã®é–¢ä¿‚æ¯ã®è©•ä¾¡å€¤ã‚’æ ¼ç´ã—ãŸè¡¨.
        * [Position*(Player*Ptype==PtypeO)] ^2
        *
-       * @param T signed ¤Ê char, int ¤Ê¤É¤¬ÁÛÄê¤µ¤ì¤Æ¤¤¤ë
+       * @param T signed ãª char, int ãªã©ãŒæƒ³å®šã•ã‚Œã¦ã„ã‚‹
        */
       template <class T>
       class PiecePairTable : public PiecePairIndex
@@ -24,8 +24,8 @@ namespace osl
 	typedef T value_type;
       protected:
 	/** 
-	 * const object ¤ËÂĞ¤·¤Æ¡¤¥Ç¡¼¥¿¤ÎÊÑ¹¹¤ÏÉÔ²Ä¡¤ÆÉ¤ß¹ş¤ß¤Ïµö²Ä¤¹¤ë¤¿¤á¤Ë
-	 * mutable ¤Ë¤¹¤ë¡¥
+	 * const object ã«å¯¾ã—ã¦ï¼Œãƒ‡ãƒ¼ã‚¿ã®å¤‰æ›´ã¯ä¸å¯ï¼Œèª­ã¿è¾¼ã¿ã¯è¨±å¯ã™ã‚‹ãŸã‚ã«
+	 * mutable ã«ã™ã‚‹ï¼
 	 */
 	mutable CArray<value_type, maxPairIndex> values;
 	PiecePairTable() { values.fill(); }

@@ -25,7 +25,7 @@ namespace osl
       return values[depth](pos.index(), ptype-PTYPE_MIN);
     }
     /**
-     * @return É¬¤º´ñ¿ô
+     * @return å¿…ãšå¥‡æ•°
      */
     unsigned long long get(size_t depth, Move m) const
     {

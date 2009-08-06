@@ -15,12 +15,12 @@ namespace osl
   {
     namespace addeffect8{
       /**
-       * Ã»¤¤Íø¤­¤ò»ı¤Ä¶ğ¤Îdrop¤Ë¤è¤ë¼êÀ¸À®.
-       * @param P(template) - ¼êÈÖ¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ÃÖ¤³¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà(ÅöÁ³basic)
-       * @param state - È×ÌÌ
-       * @param target - Áê¼ê¤Î¶Ì¤Îposition(redundant¤À¤¬)
-       * @param action - ¼êÀ¸À®¤Îcallback
+       * çŸ­ã„åˆ©ãã‚’æŒã¤é§’ã®dropã«ã‚ˆã‚‹æ‰‹ç”Ÿæˆ.
+       * @param P(template) - æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - ç½®ã“ã†ã¨ã™ã‚‹é§’ã®ç¨®é¡(å½“ç„¶basic)
+       * @param state - ç›¤é¢
+       * @param target - ç›¸æ‰‹ã®ç‰ã®position(redundantã ãŒ)
+       * @param action - æ‰‹ç”Ÿæˆã®callback
        */
       template <Player P,Ptype T,class Action>
       void generateShortDrop(NumEffectState const& state,Position target,Action& action)
@@ -40,14 +40,14 @@ namespace osl
       }
 
       /**
-       * Êı¸ş¤ò·è¤á¤Æ¡¤long drop¤òºîÀ®¤¹¤ë¡¥
-       * @param P(template) - ¼êÈÖ¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ÃÖ¤³¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà(ÅöÁ³basic)
-       * @param state - È×ÌÌ
-       * @param to - Íø¤­¤òÄÉ²Ã¤¹¤ëÅÀ
-       * @param from - ÃÖ¤­»Ï¤á¤ëÅÀ
-       * @param offset - ¼¡¤ËÃÖ¤¯ÅÀ¤Ø¤Îoffset
-       * @param action - ¼êÀ¸À®¤Îcallback
+       * æ–¹å‘ã‚’æ±ºã‚ã¦ï¼Œlong dropã‚’ä½œæˆã™ã‚‹ï¼
+       * @param P(template) - æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - ç½®ã“ã†ã¨ã™ã‚‹é§’ã®ç¨®é¡(å½“ç„¶basic)
+       * @param state - ç›¤é¢
+       * @param to - åˆ©ãã‚’è¿½åŠ ã™ã‚‹ç‚¹
+       * @param from - ç½®ãå§‹ã‚ã‚‹ç‚¹
+       * @param offset - æ¬¡ã«ç½®ãç‚¹ã¸ã®offset
+       * @param action - æ‰‹ç”Ÿæˆã®callback
        */
       template <Player P,Ptype T,class Action>
       void generateLongDropWithOffset(NumEffectState const& state,Position to,Position from, Offset offset,int countMax,Action& action){
@@ -70,22 +70,22 @@ namespace osl
       }
       
       /**
-       * Ä¹¤¤Íø¤­¤ò»ı¤Ä¶ğ¤Îdrop¤Ë¤è¤ë¼êÀ¸À®.
-       * ÄÉ²ÃÍø¤­¤âÀ¸À®¤¹¤ë.
-       * @param P(template) - ¼êÈÖ¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ÃÖ¤³¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà(ÅöÁ³basic)
-       * @param state - È×ÌÌ
-       * @param target - Áê¼ê¤Î¶Ì¤Îposition(redundant¤À¤¬)
-       * @param action - ¼êÀ¸À®¤Îcallback
+       * é•·ã„åˆ©ãã‚’æŒã¤é§’ã®dropã«ã‚ˆã‚‹æ‰‹ç”Ÿæˆ.
+       * è¿½åŠ åˆ©ãã‚‚ç”Ÿæˆã™ã‚‹.
+       * @param P(template) - æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - ç½®ã“ã†ã¨ã™ã‚‹é§’ã®ç¨®é¡(å½“ç„¶basic)
+       * @param state - ç›¤é¢
+       * @param target - ç›¸æ‰‹ã®ç‰ã®position(redundantã ãŒ)
+       * @param action - æ‰‹ç”Ÿæˆã®callback
        */
       template <Player P,Ptype T,class Action>
       void generateLongDrop(NumEffectState const& state,Position target,Action& action)
       {
 	BOOST_STATIC_ASSERT(T==ROOK || T==BISHOP || T==LANCE);
-	// 8¶áËµ°ÊÆâ¤Ø¤Îdrop¤Ïshort°·¤¤¤Çºî¤ë¡¥
+	// 8è¿‘å‚ä»¥å†…ã¸ã®dropã¯shortæ‰±ã„ã§ä½œã‚‹ï¼
 	generateShortDrop<P,T,Action>(state,target,action);
 	Position targetForP=target.positionForBlack(P);
-	// 8¶áËµ¤Ë¶ğ¤¬¤¢¤ë»ş(²¦¼ê¤Ë¤Ê¤é¤Ê¤¤)¤ËÄ¾ÀÜÊı¸ş¤ÎÍø¤­
+	// 8è¿‘å‚ã«é§’ãŒã‚ã‚‹æ™‚(ç‹æ‰‹ã«ãªã‚‰ãªã„)ã«ç›´æ¥æ–¹å‘ã®åˆ©ã
 	for(int i=0;;i++){
 	  Offset offset=Add_Effect8_Table.getLongDropDirect(T,targetForP,i);
 	  if(offset.zero()) break;
@@ -95,7 +95,7 @@ namespace osl
 	  Position from=pos+offset;
 	  if(state.getPieceAt(pos).isEmpty()){
 	    Piece p=state.getPieceAt(from);
-	    // °ì¤ÄÃÖ¤¤¤ÆÃ»¤¤Íø¤­¤Î»ş¤Î¤ßOK
+	    // ä¸€ã¤ç½®ã„ã¦çŸ­ã„åˆ©ãã®æ™‚ã®ã¿OK
 	    if(!p.isOnBoardByOwner<P>() ||
 	       !state.hasEffectByPiece(p,pos)) continue;
 	    from+=offset;
@@ -144,13 +144,13 @@ namespace osl
       }
       
       /**
-       * unblockable¤ÊÆ°¤­¤Çunblockable¤ÊÍø¤­¤ò¤Ä¤±¤ë¼êÀ¸À®.
-       * @param P(template) - ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ¹¶·âÂ¦¤Î¶ğ¤Î¼ïÎà
-       * @param isPromote(template) - À®¤Ã¤Æ¤Î¹¶·â(À®¤ì¤ë¤«¤ÏÆâÉô¤Ç¥Á¥§¥Ã¥¯)
-       * @param state - ¶ÉÌÌ
-       * @param from - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¶ğ¤Î°ÌÃÖ
-       * @param target - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¥Ş¥¹
+       * unblockableãªå‹•ãã§unblockableãªåˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ç”Ÿæˆ.
+       * @param P(template) - æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - æ”»æ’ƒå´ã®é§’ã®ç¨®é¡
+       * @param isPromote(template) - æˆã£ã¦ã®æ”»æ’ƒ(æˆã‚Œã‚‹ã‹ã¯å†…éƒ¨ã§ãƒã‚§ãƒƒã‚¯)
+       * @param state - å±€é¢
+       * @param from - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹é§’ã®ä½ç½®
+       * @param target - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹ãƒã‚¹
        */
       template <Player P,Ptype T,class Action,bool isPromote>
       void generateShortMove(NumEffectState const& state,Piece attacker,
@@ -182,16 +182,16 @@ namespace osl
       }
 
       /**
-       * from¤Ë¥×¥ì¥¤¥ä¡¼P¤Î¼ïÎàT¤Î¶ğ¤¬¤¢¤Ã¤¿¤éÍø¤­¤¬¤¢¤ëÈ×ÌÌ¤«¤É¤¦¤«.
-       * ÄÉ²Ã¤â´Ş¤á¤ë.
-       * ´Ö¤¬Á´Éô¶õÇò¤Ê¤éÍø¤­¤¬¤¢¤ë¤Î¤¬Á°Äó¡¥
-       * @param P(template) - Íø¤­¤ò¤Ä¤±¤ë¥×¥ì¥¤¥ä¡¼
-       * @param T - ¶ğ¤Î¼ïÎà(ROOK, BISHOP, LANCE¤Î¤¤¤º¤ì¤«)
-       * @param state - È×ÌÌ¤Î¾õÂÖ
-       * @param from - ¶ğ¤¬¤¢¤ë¤È²¾Äê¤¹¤ë¥Ş¥¹
-       * @param to - Íø¤­¤ÎÍ­Ìµ¤òÈ½Äê¤·¤¿¤¤¥Ş¥¹
-       * @param blocker - Íø¤­¤¬¤Ê¤¤»ş¤Ë¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤ë¶ğ¤òÊÖ¤¹
-       * @param offset - to¤«¤éfrom¤Ø¤Îoffset(redundant)
+       * fromã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼Pã®ç¨®é¡Tã®é§’ãŒã‚ã£ãŸã‚‰åˆ©ããŒã‚ã‚‹ç›¤é¢ã‹ã©ã†ã‹.
+       * è¿½åŠ ã‚‚å«ã‚ã‚‹.
+       * é–“ãŒå…¨éƒ¨ç©ºç™½ãªã‚‰åˆ©ããŒã‚ã‚‹ã®ãŒå‰æï¼
+       * @param P(template) - åˆ©ãã‚’ã¤ã‘ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T - é§’ã®ç¨®é¡(ROOK, BISHOP, LANCEã®ã„ãšã‚Œã‹)
+       * @param state - ç›¤é¢ã®çŠ¶æ…‹
+       * @param from - é§’ãŒã‚ã‚‹ã¨ä»®å®šã™ã‚‹ãƒã‚¹
+       * @param to - åˆ©ãã®æœ‰ç„¡ã‚’åˆ¤å®šã—ãŸã„ãƒã‚¹
+       * @param blocker - åˆ©ããŒãªã„æ™‚ã«ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ã‚‹é§’ã‚’è¿”ã™
+       * @param offset - toã‹ã‚‰fromã¸ã®offset(redundant)
        */
       template<Player P,Ptype T>
       bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker,Offset offset)
@@ -211,15 +211,15 @@ namespace osl
 	return true;
       }
       /**
-       * from¤Ë¥×¥ì¥¤¥ä¡¼P¤Î¼ïÎàT¤Î¶ğ¤¬¤¢¤Ã¤¿¤éÍø¤­¤¬¤¢¤ëÈ×ÌÌ¤«¤É¤¦¤«.
-       * ÄÉ²Ã¤â´Ş¤á¤ë.
-       * ´Ö¤¬Á´Éô¶õÇò¤Ê¤éÍø¤­¤¬¤¢¤ë¤Î¤¬Á°Äó¡¥
-       * @param P(template) - Íø¤­¤ò¤Ä¤±¤ë¥×¥ì¥¤¥ä¡¼
-       * @param T - ¶ğ¤Î¼ïÎà(ROOK, BISHOP, LANCE¤Î¤¤¤º¤ì¤«)
-       * @param state - È×ÌÌ¤Î¾õÂÖ
-       * @param from - ¶ğ¤¬¤¢¤ë¤È²¾Äê¤¹¤ë¥Ş¥¹
-       * @param to - Íø¤­¤ÎÍ­Ìµ¤òÈ½Äê¤·¤¿¤¤¥Ş¥¹
-       * @param blocker - Íø¤­¤¬¤Ê¤¤»ş¤Ë¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤ë¶ğ¤òÊÖ¤¹
+       * fromã«ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼Pã®ç¨®é¡Tã®é§’ãŒã‚ã£ãŸã‚‰åˆ©ããŒã‚ã‚‹ç›¤é¢ã‹ã©ã†ã‹.
+       * è¿½åŠ ã‚‚å«ã‚ã‚‹.
+       * é–“ãŒå…¨éƒ¨ç©ºç™½ãªã‚‰åˆ©ããŒã‚ã‚‹ã®ãŒå‰æï¼
+       * @param P(template) - åˆ©ãã‚’ã¤ã‘ã‚‹ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T - é§’ã®ç¨®é¡(ROOK, BISHOP, LANCEã®ã„ãšã‚Œã‹)
+       * @param state - ç›¤é¢ã®çŠ¶æ…‹
+       * @param from - é§’ãŒã‚ã‚‹ã¨ä»®å®šã™ã‚‹ãƒã‚¹
+       * @param to - åˆ©ãã®æœ‰ç„¡ã‚’åˆ¤å®šã—ãŸã„ãƒã‚¹
+       * @param blocker - åˆ©ããŒãªã„æ™‚ã«ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ã‚‹é§’ã‚’è¿”ã™
        */
       template<Player P,Ptype T>
       bool canAddLongEffect(NumEffectState const& state,Position from,Position to,Piece& blocker)
@@ -228,14 +228,14 @@ namespace osl
 	return canAddLongEffect<P,T>(state,from,to,blocker,offset);
       }
       /**
-       * Ä¹¤¤Íø¤­¤â»ı¤Ä¶ğ¤Î¼êÀ¸À®.
-       * @param P(template) - ¹¶·âÂ¦¤Î¥×¥ì¥¤¥ä¡¼
-       * @param T(template) - ¹¶·âÂ¦¤Î¶ğ¤Î¼ïÎà
-       * @param isPromote(template) - À®¤Ã¤Æ¤Î¹¶·â(À®¤ì¤ë¤«¤ÏÆâÉô¤Ç¥Á¥§¥Ã¥¯)
-       * @param state - ¶ÉÌÌ
-       * @param attacker - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¶ğ
-       * @param from - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¶ğ¤Î°ÌÃÖ
-       * @param target - ¹¶·â¤·¤è¤¦¤È¤¹¤ë¥Ş¥¹
+       * é•·ã„åˆ©ãã‚‚æŒã¤é§’ã®æ‰‹ç”Ÿæˆ.
+       * @param P(template) - æ”»æ’ƒå´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+       * @param T(template) - æ”»æ’ƒå´ã®é§’ã®ç¨®é¡
+       * @param isPromote(template) - æˆã£ã¦ã®æ”»æ’ƒ(æˆã‚Œã‚‹ã‹ã¯å†…éƒ¨ã§ãƒã‚§ãƒƒã‚¯)
+       * @param state - å±€é¢
+       * @param attacker - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹é§’
+       * @param from - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹é§’ã®ä½ç½®
+       * @param target - æ”»æ’ƒã—ã‚ˆã†ã¨ã™ã‚‹ãƒã‚¹
        */
       template <Player P,Ptype T,class Action,bool canPromote>
       void generateLongMove(NumEffectState const& state,Piece attacker,
@@ -243,7 +243,7 @@ namespace osl
       {
 	Position from=attacker.position();
 	Offset32 o32=Offset32(from,target).blackOffset32<P>();
-	// ´Ö¤ÎÅ¨¤Î¶ğ¤ò¼è¤ë
+	// é–“ã®æ•µã®é§’ã‚’å–ã‚‹
 	OffsetPair op=Add_Effect8_Table.getBetweenOffset(T,o32);
 	if(!op.first.zero()){
 	  Position pos=target+op.first.blackOffset<P>();
@@ -272,8 +272,8 @@ namespace osl
 	    }
 	  }
 	}
-	// °ÜÆ°¸å¤ËÃ»¤¤Íø¤­¤ÇÇ÷¤ë
-	// promote¤Ê¤·
+	// ç§»å‹•å¾Œã«çŸ­ã„åˆ©ãã§è¿«ã‚‹
+	// promoteãªã—
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(false,T,o32,i);
 	  if(o.zero()) break;
@@ -283,14 +283,14 @@ namespace osl
 	      (!from.canPromote<P>() && (!pos.canPromote<P>()))) &&
 	     state.getPieceAt(pos).template canMoveOn<P>() &&
 	     state.hasEffectByPiece(attacker,pos) &&
-	     // 2ÃÊÌÜ¤ËÀ®¤é¤º¤Ë¹á¼Ö¤¬Æ°¤¯¤³¤È¤Ï¤Ê¤¤
+	     // 2æ®µç›®ã«æˆã‚‰ãšã«é¦™è»ŠãŒå‹•ãã“ã¨ã¯ãªã„
 	     (T!=LANCE || PtypePlayerTraits<KNIGHT,P>::canDropTo(pos))
 	     ){
 	    action.unknownMove(from,pos,state.getPieceAt(pos),
 			       T,false,P);
 	  }
 	}
-	// promote¤Î²ÄÇ½À­
+	// promoteã®å¯èƒ½æ€§
 	for(int i=0;;i++){
 	  Offset o=Add_Effect8_Table.getShortMoveOffset(true,T,o32,i);
 	  if(o.zero()) break;
@@ -304,7 +304,7 @@ namespace osl
 			       PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
-	// °ÜÆ°¸å¤ËÄ¹¤¤Íø¤­¤ÇÇ÷¤ë
+	// ç§»å‹•å¾Œã«é•·ã„åˆ©ãã§è¿«ã‚‹
 	if(T!=LANCE){
 	  for(int i=0;;i++){
 	    OffsetPair op=Add_Effect8_Table.getLongMoveOffset(T,o32,i);
@@ -328,7 +328,7 @@ namespace osl
       }
 
       /**
-       * promote²ÄÇ½¤ÊÂ­¤ÎÃ»¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * promoteå¯èƒ½ãªè¶³ã®çŸ­ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,Ptype T,class Action>
       class ShortPieceAction
@@ -341,7 +341,7 @@ namespace osl
 	  :state(s),target(p),action(a)
 	{}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
 	{
@@ -358,7 +358,7 @@ namespace osl
       };
 
       /**
-       * Gold¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * Goldã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,class Action>
       class GoldAction
@@ -371,7 +371,7 @@ namespace osl
 	  :state(s),target(p),action(a)
 	{}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
 	{
@@ -380,7 +380,7 @@ namespace osl
       };
 
       /**
-       * promote²ÄÇ½¤ÊÂ­¤ÎÄ¹¤¤¶ğ¤Ë¤è¤ëÍø¤­¤ÎÀ¸À®ÍÑ Functor
+       * promoteå¯èƒ½ãªè¶³ã®é•·ã„é§’ã«ã‚ˆã‚‹åˆ©ãã®ç”Ÿæˆç”¨ Functor
        */
       template <Player P,Ptype T,class Action>
       class LongPieceAction
@@ -393,7 +393,7 @@ namespace osl
 	  :state(s),target(p),action(a)
 	{}
 	/**
-	 * forEachOnBoard¤«¤é¸Æ¤Ğ¤ì¤ë
+	 * forEachOnBoardã‹ã‚‰å‘¼ã°ã‚Œã‚‹
 	 */
 	void operator()(Piece p)
 	{

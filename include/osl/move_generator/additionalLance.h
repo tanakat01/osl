@@ -17,8 +17,8 @@ namespace osl
     struct AdditionalLance
     {
       /**
-       * pawn ¤Ë¹á¼Ö¤òÂÇ¤Ã¤ÆÄÉ²ÃÍø¤­¤ò¤Ä¤±¤ë»Ø¼ê¤òÀ¸À®.
-       * Å¨¤ÎÍø¤­¤¬¤¢¤ë¤È¤³¤í¤ÇÀ¸À®¤ò¤ä¤á¤ë.
+       * pawn ã«é¦™è»Šã‚’æ‰“ã£ã¦è¿½åŠ åˆ©ãã‚’ã¤ã‘ã‚‹æŒ‡æ‰‹ã‚’ç”Ÿæˆ.
+       * æ•µã®åˆ©ããŒã‚ã‚‹ã¨ã“ã‚ã§ç”Ÿæˆã‚’ã‚„ã‚ã‚‹.
        */
       static void generate(const NumEffectState&, Position pawn, MoveVector& out);
       static void generateIfHasLance(const NumEffectState&, Position pawn, 

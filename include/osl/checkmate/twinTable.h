@@ -14,8 +14,8 @@ namespace osl
   {
     class CheckMoveListProvider;
     /**
-     * µÍ¾­´ı¤ÎGHIÂĞºöÍÑ¥Æ¡¼¥Ö¥ë.
-     * TwinList¤ËÆş¤ì¤Ê¤«¤Ã¤¿¤â¤Î¤¬Æş¤ë
+     * è©°å°†æ£‹ã®GHIå¯¾ç­–ç”¨ãƒ†ãƒ¼ãƒ–ãƒ«.
+     * TwinListã«å…¥ã‚Œãªã‹ã£ãŸã‚‚ã®ãŒå…¥ã‚‹
      */
     class TwinTable
     {

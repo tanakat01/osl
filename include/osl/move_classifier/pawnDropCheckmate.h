@@ -15,26 +15,26 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * ÂÇÊâµÍ¤ÎÈ½Äê.
-     * @param P »Ø¼ê(¹¶·â)Â¦
+     * æ‰“æ­©è©°ã®åˆ¤å®š.
+     * @param P æŒ‡æ‰‹(æ”»æ’ƒ)å´
      */
     template <Player P>
     struct PawnDropCheckmate
     {
       /**
-       * kingPosition ¤Ëµï¤ë alt(P)¤Î¶Ì¤¬ dir Êı¸ş¤ËÆ¨¤²¤é¤ì¤ë¤«.
+       * kingPosition ã«å±…ã‚‹ alt(P)ã®ç‰ãŒ dir æ–¹å‘ã«é€ƒã’ã‚‰ã‚Œã‚‹ã‹.
        */
       template <class State>
       static bool canEscape(const State& state, Position kingPosition, 
 			    Direction dir, Position dropAt);
-      /** ²¦¤¬Á°°Ê³°¤Ë°ÜÆ°²ÄÇ½¤« */
+      /** ç‹ãŒå‰ä»¥å¤–ã«ç§»å‹•å¯èƒ½ã‹ */
       template <class State>
       static bool escape7(const State& state, 
 			  Position kingPosition, Position to);
       static bool isMember(const NumEffectState& state, 
 			   Ptype ptype,Position from,Position to)
       {
-	// ÂÇÊâ
+	// æ‰“æ­©
 	if (! from.isPieceStand())
 	  return false;
 	if (ptype != PAWN)
@@ -43,18 +43,18 @@ namespace osl
 	const Piece king = state.template getKingPiece<Opponent>();
 	const Position king_position = king.position();
 	// DirectionPlayerTraits?
-	// ¶ÌÆ¬
+	// ç‰é ­
         if (king_position != (to + DirectionPlayerTraits<U,P>::offset()))
 	  return false;
-	// ¶Ì¤Ç¼è¤ì¤Ê¤¤
+	// ç‰ã§å–ã‚Œãªã„
 	if (! state.hasEffectBy(P, to))
 	  return false;
-	// ¶Ì°Ê³°¤Î¶ğ¤Ç¼è¤ì¤Ê¤¤
+	// ç‰ä»¥å¤–ã®é§’ã§å–ã‚Œãªã„
 	if (EffectUtil::template safeCaptureNotByKing<Opponent>
 	    (state, to, king)
 	    != Piece::EMPTY())
 	  return false;
-	// ¤É¤³¤Ë¤âÆ¨¤²¤é¤ì¤Ê¤¤
+	// ã©ã“ã«ã‚‚é€ƒã’ã‚‰ã‚Œãªã„
 	return escape7(state, king_position, to);
       }
     };
@@ -72,19 +72,19 @@ canEscape(const State& state, Position kingPosition,
     = kingPosition + Board_Table.getOffset(Opponent, dir);
   const Piece p = state.getPieceAt(target);
   if (p.isOnBoardByOwner<Opponent>())
-    return false;		// ¼«Ê¬¤Î¶ğ¤¬¤¤¤¿¤é°ÜÆ°ÉÔÇ½
+    return false;		// è‡ªåˆ†ã®é§’ãŒã„ãŸã‚‰ç§»å‹•ä¸èƒ½
   if (target.isEdge())
     return false;
   Piece attacker;
   if (! state.template hasEffectBy<P>(target, attacker))
-    return true;		// Íø¤­¤¬¤Ê¤¤
+    return true;		// åˆ©ããŒãªã„
   if (attacker == Piece::EMPTY())
-    return false;		// ¹¶·âÂ¦¤ËÊ£¿ô¤ÎÍø¤­
+    return false;		// æ”»æ’ƒå´ã«è¤‡æ•°ã®åˆ©ã
   assert(attacker.owner() == P);
-  // drop ¤Ë¤è¤ê¤Õ¤µ¤¬¤ì¤¿Íø¤­¤Ê¤éÆ¨¤²¤é¤ì¤ë
+  // drop ã«ã‚ˆã‚Šãµã•ãŒã‚ŒãŸåˆ©ããªã‚‰é€ƒã’ã‚‰ã‚Œã‚‹
   //    -OU
   // XXX+FU+HI
-  // ¤Î¾ì¹ç¤ÎXXX¤Ê¤É¡¥
+  // ã®å ´åˆã®XXXãªã©ï¼
   const Offset shortOffset
     = Board_Table.getShortOffsetNotKnight(Offset32(target,dropAt));
   if (shortOffset.zero())
@@ -99,7 +99,7 @@ template <class State>
 bool osl::move_classifier::PawnDropCheckmate<P>::
 escape7(const State& state, Position king_position, Position to)
 {
-  // U ¤ÏÊâ
+  // U ã¯æ­©
   if (canEscape(state, king_position, UL, to))
     return false;
   if (canEscape(state, king_position, UR, to))

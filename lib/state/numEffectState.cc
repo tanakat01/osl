@@ -331,18 +331,18 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   const Ptype ptype=move.ptype();
   const Player turn = move.player();
     
-  if (from.isPieceStand()){ // ÂÇ¤Ä¼ê
-    // ¥¿¡¼¥²¥Ã¥È¤¬¶õÇò¤«
+  if (from.isPieceStand()){ // æ‰“ã¤æ‰‹
+    // ã‚¿ãƒ¼ã‚²ãƒƒãƒˆãŒç©ºç™½ã‹
     if (! toPiece.isEmpty()) {
       if (show_error) std::cerr << "drop on to piece : " << move << std::endl;
       return false;
     }
-    // ¤½¤â¤½¤â¤½¤Î¶ğ¤ò»ı¤Ã¤Æ¤¤¤ë¤«?
+    // ãã‚‚ãã‚‚ãã®é§’ã‚’æŒã£ã¦ã„ã‚‹ã‹?
     if (! this->hasPieceOnStand(turn,ptype)) {
       if (show_error) std::cerr << turn << " don't have : " << ptype << std::endl;
       return false;
     }
-    // ÆóÊâ¤Î¥Á¥§¥Ã¥¯
+    // äºŒæ­©ã®ãƒã‚§ãƒƒã‚¯
     if (ptype==PAWN && isPawnMaskSet(turn, to.x())) {
       if (show_error) std::cerr << " Double Pawn : " << move << std::endl;
       return false;
@@ -350,15 +350,15 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
   }
   else{
     const Piece from_piece = this->getPieceAt(from);
-    // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+    // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
     if (from_piece.isEmpty() || (from_piece.owner() != turn)){
       if (show_error) 
 	std::cerr << " No such piece0 : " << move << std::endl;
       return false;
     }
-    // promote¤·¤Æ¤¤¤ë»ş¤Ëpromote²ÄÇ½¤«
+    // promoteã—ã¦ã„ã‚‹æ™‚ã«promoteå¯èƒ½ã‹
     if (move.isPromote()){
-      // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+      // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
       if (from_piece.ptype() != unpromote(move.ptype()))
 	{
 	  if (show_error) 
@@ -372,14 +372,14 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
       }
     }
     else{
-      // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+      // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
       if (from_piece.ptype() != move.ptype()){
 	if (show_error) 
 	  std::cerr << " No such piece2  : " << move << std::endl;
 	return false;
       }
     }
-    // to¤Ë¤¢¤ë¤Î¤¬¡¤Áê¼ê¤Î¶ğ¤«¶õÇò¤«?
+    // toã«ã‚ã‚‹ã®ãŒï¼Œç›¸æ‰‹ã®é§’ã‹ç©ºç™½ã‹?
     if (!toPiece.isEmpty() && toPiece.owner()==turn) {
       if (show_error) std::cerr << " No move on  : " << move << std::endl;
       return false;
@@ -390,7 +390,7 @@ osl::state::NumEffectState::isAlmostValidMove(Move move) const{
       }
       return false;
     }
-    // capturePtype¤¬°ìÃ×¤·¤Æ¤¤¤ë¤«?
+    // capturePtypeãŒä¸€è‡´ã—ã¦ã„ã‚‹ã‹?
     if (toPiece.ptype()!=move.capturePtype()) {
       if (show_error) std::cerr << " Not such capture : " << move 
 				<< std::endl << *this;
@@ -425,7 +425,7 @@ void osl::state::NumEffectState::showEffect(std::ostream& os) const
     }
     os << std::endl;
   }
-  // »ı¤Á¶ğ¤ÎÉ½¼¨
+  // æŒã¡é§’ã®è¡¨ç¤º
   for(int num=0;num<Piece::SIZE;num++){
     if (standMask(BLACK).test(num)){
       os << "P+00" << record::csa::show(Piece_Table.getPtypeOf(num))

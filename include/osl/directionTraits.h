@@ -182,7 +182,7 @@ namespace osl
     };
   template<Direction Dir>
   struct DirectionTraits{
-    // ¤³¤ì¤é¤ò´Ø¿ô¤Ë¤¹¤ë¤È²¡¤·¹ş¤á¤é¤ì¤ë
+    // ã“ã‚Œã‚‰ã‚’é–¢æ•°ã«ã™ã‚‹ã¨æŠ¼ã—è¾¼ã‚ã‚‰ã‚Œã‚‹
     static const unsigned int mask=1<<static_cast<int>(Dir);
     static const bool isLong=(static_cast<int>(Dir) >= LONG_UL);
     static const int blackDx=DirectionTraitsGen<Dir>::blackDx;

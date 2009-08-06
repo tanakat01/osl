@@ -32,10 +32,10 @@ namespace osl
       };
 
       /** 
-       * È×ÌÌ¤ò¼èÆÀ¤¹¤ë. 
-       * boardÊ¸»úÎó¤¬ÉÔÀµ¤Ê¤È¤­¤Ï¡¢ParseError¤¬throw¤µ¤ì¤ë. 
-       * @param board USI¤ÎÊ¸»úÎó
-       * @param state board¤Î²òÀÏ·ë²Ì¤¬½ĞÎÏ¤µ¤ì¤ë
+       * ç›¤é¢ã‚’å–å¾—ã™ã‚‹. 
+       * boardæ–‡å­—åˆ—ãŒä¸æ­£ãªã¨ãã¯ã€ParseErrorãŒthrowã•ã‚Œã‚‹. 
+       * @param board USIã®æ–‡å­—åˆ—
+       * @param state boardã®è§£æçµæœãŒå‡ºåŠ›ã•ã‚Œã‚‹
        */
       void parseBoard(const std::string& board, state::SimpleState&);
       /**  [sfen <sfenstring> | startpos ] moves <move1> ... <movei> */
@@ -43,15 +43,15 @@ namespace osl
       void parse(const std::string& line, state::SimpleState& initial, MoveVector& moves);
 
       /** 
-       * URI¤äFile system¤È¤·¤Æ»È¤¨¤ë¤è¤¦¤Ë¡¢Ê¸»ú¤òescape. 
-       * ¤³¤ì¤ÏGPS¤Ë¤è¤ë³ÈÄ¥¤Ç¤¢¤ê¡¢standard¤Ç¤Ï¤Ê¤¤.
-       * @str str¼«ÂÎ¤¬½¤Àµ¤µ¤ì¤ë
+       * URIã‚„File systemã¨ã—ã¦ä½¿ãˆã‚‹ã‚ˆã†ã«ã€æ–‡å­—ã‚’escape. 
+       * ã“ã‚Œã¯GPSã«ã‚ˆã‚‹æ‹¡å¼µã§ã‚ã‚Šã€standardã§ã¯ãªã„.
+       * @str strè‡ªä½“ãŒä¿®æ­£ã•ã‚Œã‚‹
        */
       void escape(std::string& str);
       /** 
-       * escape¤µ¤ì¤¿Ê¸»ú¤ò¸µ¤ËÌá¤¹.
-       * ¤³¤ì¤ÏGPS¤Ë¤è¤ë³ÈÄ¥¤Ç¤¢¤ê¡¢standard¤Ç¤Ï¤Ê¤¤.
-       * @str str¼«ÂÎ¤¬½¤Àµ¤µ¤ì¤ë
+       * escapeã•ã‚ŒãŸæ–‡å­—ã‚’å…ƒã«æˆ»ã™.
+       * ã“ã‚Œã¯GPSã«ã‚ˆã‚‹æ‹¡å¼µã§ã‚ã‚Šã€standardã§ã¯ãªã„.
+       * @str strè‡ªä½“ãŒä¿®æ­£ã•ã‚Œã‚‹
        */
       void unescape(std::string& str);
     }

@@ -14,7 +14,7 @@ namespace osl
   {
     
     /**
-     * ¼«¶Ì¤Î 24¶áËµ¤Ø¤Î¼ê
+     * è‡ªç‰ã® 24è¿‘å‚ã¸ã®æ‰‹
      */
     template<Player P,class OrigAction>
     struct ToAroundKing24Filter
@@ -33,7 +33,7 @@ namespace osl
 
       bool isToAroundKing24Move(Position to)
       {
-	//·×»»¤·¤¿Êı¤¬Â®¤¤¤À¤í! by Yoshiki
+	//è¨ˆç®—ã—ãŸæ–¹ãŒé€Ÿã„ã ã‚! by Yoshiki
 	return to + Board_Table.getOffsetForBlack(UL)== position_king ||
 	  to + Board_Table.getOffsetForBlack(U)== position_king ||
 	  to + Board_Table.getOffsetForBlack(UR)== position_king ||

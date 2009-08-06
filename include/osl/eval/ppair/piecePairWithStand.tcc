@@ -11,7 +11,7 @@ void osl::eval::ppair::PiecePairWithStand<Table>::
 setValues(const SimpleState& state, container::PieceValues& values)
 {
   base_t::setValues(state, values);
-  // ®�٤�̵��
+  // 速度は無視
   for (int i=0; i<Piece::SIZE; i++) 
   {
     const Piece piece = state.getPieceOf(i);

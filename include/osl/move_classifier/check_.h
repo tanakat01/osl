@@ -9,13 +9,13 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * @param »Ø¤¹Â¦, alt(P)¤Ë²¦¼ê¤ò¤«¤±¤é¤ì¤ë¤«È½Äê
+     * @param æŒ‡ã™å´, alt(P)ã«ç‹æ‰‹ã‚’ã‹ã‘ã‚‰ã‚Œã‚‹ã‹åˆ¤å®š
      */
     template <Player P>
     struct Check
     {
       /**
-       * promote move ¤Î»ş ptype¤Ïpromote¸å¤Î¤â¤Î
+       * promote move ã®æ™‚ ptypeã¯promoteå¾Œã®ã‚‚ã®
        */
       template<class State>
       static bool isMember(const State& state, 

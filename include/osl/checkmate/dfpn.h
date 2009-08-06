@@ -113,7 +113,7 @@ namespace osl
       template <Player P, bool UseTable> void proofOracleDefense(const ProofOracle& oracle);
       template <Player P, bool UseTable> struct CallProofOracleAttack;      
       template <Player P, bool UseTable> struct CallProofOracleDefense;      
-      /** ¹ç¶ğ¤¬µÍ¤ÈÈ½¤Ã¤¿Ä¾¸å¤Ë¡¢Æ±¤¸¤è¤¦¤Ê¹ç¶ğ¤òµÍ¤á¤ë */
+      /** åˆé§’ãŒè©°ã¨åˆ¤ã£ãŸç›´å¾Œã«ã€åŒã˜ã‚ˆã†ãªåˆé§’ã‚’è©°ã‚ã‚‹ */
       template <Player P> void blockingSimulation(int seed, const ProofOracle&);
       template <Player P> void grandParentSimulation(int cur_move, const Node& gparent, int gp_move);
     private:

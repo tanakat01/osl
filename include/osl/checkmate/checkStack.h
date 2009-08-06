@@ -38,12 +38,12 @@ namespace osl
     public:
       ~CheckStack();
       const_iterator findLoop(const CheckHashRecord *record) const;
-      /** Æ±°ìÈ×ÌÌ¤Ç attacker ¤Î»ı¶ğ¤¬Â¿¤¤¤â¤Î¤¬Â¸ºß¤¹¤ë¤« */
+      /** åŒä¸€ç›¤é¢ã§ attacker ã®æŒé§’ãŒå¤šã„ã‚‚ã®ãŒå­˜åœ¨ã™ã‚‹ã‹ */
       const_iterator findCover(Player attacker, 
 			       const HashKey& hash,
 			       const CheckHashRecord *record) const;
       /**
-       * ºÇ¸å¤Î¥¨¥ó¥È¥ê°Ê³°¤ËÂ¸ºß¤¹¤ë¤«
+       * æœ€å¾Œã®ã‚¨ãƒ³ãƒˆãƒªä»¥å¤–ã«å­˜åœ¨ã™ã‚‹ã‹
        */
       bool findNotLast(const CheckHashRecord *record) const
       {
