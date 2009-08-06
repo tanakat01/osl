@@ -336,15 +336,16 @@ int osl::progress::ml::NewProgress::attack5x5Value(
 	      promoted[attack], king_y)]);
 }
 
-int
-osl::progress::ml::NewProgress::calculatePieceKingRelativeBonus(
+void
+osl::progress::ml::NewProgress::updatePieceKingRelativeBonus(
   const NumEffectState &state)
 {
   const CArray<Position,2> kings = {{ 
       state.getKingPosition(BLACK),
       state.getKingPosition(WHITE),
     }};
-  int result = 0;
+  king_relative_attack.fill(0);
+  king_relative_defense.fill(0);
   for (int i = 0; i < Piece::SIZE; ++i)
   {
     const Piece piece = state.getPieceOf(i);
@@ -355,10 +356,9 @@ osl::progress::ml::NewProgress::calculatePieceKingRelativeBonus(
 					   piece);
     const int index_defense = indexRelative(piece.owner(), kings[pl],
 					    piece) + 2142;
-    result += 
-      king_relative_weight[index_attack] + king_relative_weight[index_defense];
+    king_relative_attack[pl] += king_relative_weight[index_attack];
+    king_relative_defense[pl] += king_relative_weight[index_defense];
   }
-  return result;
 }
 
 osl::progress::ml::NewProgress::NewProgress(
@@ -397,7 +397,7 @@ osl::progress::ml::NewProgress::NewProgress(
 	stand_weight[Ptype_Table.getIndexMin(ptype) + j];
     }
   }
-  king_relative_value = calculatePieceKingRelativeBonus(state);
+  updatePieceKingRelativeBonus(state);
 }
 
 template<osl::Player P>
@@ -446,7 +446,7 @@ void osl::progress::ml::NewProgress::updateMain(
   
   if (king_move)
   {
-    king_relative_value = calculatePieceKingRelativeBonus(new_state);
+    updatePieceKingRelativeBonus(new_state);
   }
   else
   {
@@ -462,9 +462,10 @@ void osl::progress::ml::NewProgress::updateMain(
       const int index_defense =
 	indexRelative<P>(kings[P],
 			 last_move.oldPtype(), last_move.from()) + 2142;
-      king_relative_value -=
-	(king_relative_weight[index_attack] +
-	 king_relative_weight[index_defense]);
+      king_relative_attack[P] -=
+	king_relative_weight[index_attack];
+      king_relative_defense[P] -=
+	king_relative_weight[index_defense];
     }
     {
       const int index_attack =
@@ -473,9 +474,10 @@ void osl::progress::ml::NewProgress::updateMain(
       const int index_defense =
 	indexRelative<P>(kings[P],
 			 last_move.ptype(), last_move.to()) + 2142;
-      king_relative_value +=
-	(king_relative_weight[index_attack] +
-	 king_relative_weight[index_defense]);
+      king_relative_attack[P] +=
+	king_relative_weight[index_attack];
+      king_relative_defense[P] +=
+	king_relative_weight[index_defense];
     }
     if (captured != PTYPE_EMPTY)
     {
@@ -485,9 +487,10 @@ void osl::progress::ml::NewProgress::updateMain(
       const int index_defense =
 	indexRelative<altP>(kings[altP],
 			    captured, last_move.to()) + 2142;
-      king_relative_value -=
-	(king_relative_weight[index_attack] +
-	 king_relative_weight[index_defense]);
+      king_relative_attack[altP] -=
+	king_relative_weight[index_attack];
+      king_relative_defense[altP] -=
+	king_relative_weight[index_defense];
     }
   }
 }
