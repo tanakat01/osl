@@ -85,29 +85,23 @@ int main(int argc, char **argv)
 
 void analyze_root(const NumEffectState& src, const vector<Move>& moves, int move_number)
 {
-  std::ostringstream ret, ret_en;
+  std::ostringstream ret;
   ret << "[(" << move_number << ") ";
-  ret_en << "[(" << move_number << ") ";
   NumEffectState s;
   if (move_number) 
   {
     for (int i=0; i<move_number-1; ++i)
       ApplyMoveOfTurn::doMove(s, moves[i]);
     ret << record::ki2::show(moves[move_number-1], s) << "]\n";
-    ret_en << record::psn::showXP(moves[move_number-1]) << "]\n";
     ApplyMoveOfTurn::doMove(s, moves[move_number-1]);
   }
 
-  std::string japanase_euc, english;
-  if (! annotate::match(src, moves, move_number-1, japanase_euc, english))
+  annotate::AnalysesResult result;
+  annotate::analyze(src, moves, move_number-1, result);
+  if (result == annotate::AnalysesResult())
     return;
-  ret << japanase_euc;
-  ret_en << english;
-  
-  // japanese
+  ret << result;  
   std::cout << ret.str() << std::endl;
-  // english
-  std::cout << ret_en.str() << std::endl;
 }
 
 // ;;; Local Variables:

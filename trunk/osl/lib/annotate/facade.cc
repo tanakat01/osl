@@ -3,10 +3,10 @@
 #include "osl/progress/ml/newProgress.h"
 #include <boost/ptr_container/ptr_vector.hpp>
 
-bool osl::annotate::
-match(const NumEffectState& src, const vector<Move>& moves,
-      int last_move,
-      std::string& japanese_euc, std::string& english)
+void osl::annotate::
+analyze(const NumEffectState& src, const vector<Move>& moves,
+	int last_move,
+	AnalysesResult& result)
 {
   static boost::ptr_vector<Analyzer> analyzers;
   static bool initialized = false;
@@ -22,15 +22,13 @@ match(const NumEffectState& src, const vector<Move>& moves,
     progress::ml::NewProgress::setUp();
     initialized = true;
   }
-  bool match = false;
-  SharedAnalyses shared;
+  result = AnalysesResult();
   for (size_t i=0; i<analyzers.size(); ++i)
   {
-    match |= analyzers[i].match(shared, src, moves, last_move, japanese_euc, english);
-    if (shared.checkmate == True)
+    analyzers[i].match(result, src, moves, last_move);
+    if (result.checkmate == True)
       break;
   }
-  return match;
 }
 
 // ;;; Local Variables:

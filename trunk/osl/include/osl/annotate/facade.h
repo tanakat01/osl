@@ -3,17 +3,17 @@
 #ifndef OSL_ANNOTATE_FACADE_H
 #define OSL_ANNOTATE_FACADE_H
 
+#include "osl/annotate/analysesResult.h"
 #include "osl/state/numEffectState.h"
 #include "osl/stl/vector.h"
-#include <string>
 
 namespace osl
 {
   namespace annotate
   {
-    bool match(const NumEffectState& src, const vector<Move>& moves,
-	       int last_move,
-	       std::string& japanese_euc, std::string& english);
+    void analyze(const NumEffectState& src, const vector<Move>& moves,
+		 int last_move,
+		 AnalysesResult&);
   }
 }
 

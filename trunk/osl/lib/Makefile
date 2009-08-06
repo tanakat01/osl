@@ -169,7 +169,7 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	speculativeAllMoves.o 
 BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
 	threatmatePool.o
-ANNOTATE_OBJS = analyzer.o facade.o
+ANNOTATE_OBJS = analyzer.o facade.o analysesResult.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o treePredictor.o mlPredictor.o 
 
 SRCS = $(patsubst %.o,%.cc,$(OBJS))
