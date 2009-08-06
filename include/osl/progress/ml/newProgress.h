@@ -27,10 +27,9 @@ namespace osl
 	static int max_progress;
 	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
 	  effect_progresses, defenses;
-	CArray<int, 2> rook, bishop, gold, silver, promoted;
-	int king_relative_value;
-	static int calculatePieceKingRelativeBonus(
-	  const NumEffectState &state);
+	CArray<int, 2> rook, bishop, gold, silver, promoted,
+	  king_relative_attack, king_relative_defense;
+	void updatePieceKingRelativeBonus(const NumEffectState &state);
 	template <Player P>
 	static void progressOne(const NumEffectState &state,
 				int &attack, int &defense);
@@ -162,7 +161,10 @@ namespace osl
 			      stand_progresses[0] + stand_progresses[1] +
 			      effect_progresses[0] + effect_progresses[1] +
 			      defenses[0] + defenses[1] +
-			      king_relative_value,
+			      king_relative_attack[0] +
+			      king_relative_attack[1] +
+			      king_relative_defense[0] +
+			      king_relative_defense[1],
 			      max_progress-16), 0) / 16;
 	}
 	static int maxProgress() { return max_progress / 16; }
@@ -191,7 +193,9 @@ namespace osl
 		       attack5x5_progresses[playerToIndex(alt(p))] +
 		       stand_progresses[playerToIndex(alt(p))] +
 		       effect_progresses[playerToIndex(alt(p))] +
-		       defenses[playerToIndex(alt(p))],
+		       defenses[playerToIndex(alt(p))] +
+		       king_relative_attack[playerToIndex(alt(p))] +
+		       king_relative_defense[playerToIndex(p)],
 		       max_progress-16), 0)
 	    / 16 / maxProgress());
 	}
@@ -200,22 +204,25 @@ namespace osl
 	{
 	  assert(maxProgress() > 0);
 	  return Progress16(
-	    16 * std::max(
+	    8 * std::max(
 	      std::min(progresses[alt(p)] +
 		       attack5x5_progresses[alt(p)] +
 		       stand_progresses[alt(p)] +
-		       effect_progresses[alt(p)],
-		       max_progress-16), 0)
-	    / 16 / maxProgress());
+		       effect_progresses[alt(p)] +
+		       king_relative_attack[alt(p)],
+		       max_progress-16), -max_progress+16)
+	    / 16 / maxProgress() + 8);
 	}
 	// p == king owner (defense player)
 	const Progress16 progressDefense(Player p) const
 	{
 	  assert(maxProgress() > 0);
 	  return Progress16(
-	    16 * std::max(
-	      std::min(defenses[alt(p)], max_progress-16), 0)
-	    / 16 / maxProgress());
+	    8 * std::max(
+	      std::min(defenses[alt(p)] +
+		       king_relative_defense[p], max_progress-16),
+	      -max_progress + 16)
+	    / 16 / maxProgress() + 8);
 	}
 	static bool initialized()
 	{
