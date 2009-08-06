@@ -1,7 +1,7 @@
 namespace osl
 {
   /**
-   * Move ¤ÎÊÂ¤ÙÊÑ¤¨
+   * Move ã®ä¸¦ã¹å¤‰ãˆ
    */
   namespace move_order
   {

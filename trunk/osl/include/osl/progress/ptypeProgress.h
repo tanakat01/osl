@@ -11,7 +11,7 @@ namespace osl
 {
   namespace progress
   {
-    /** ������οʹ��٤�𤬼��ؤ���ɤ��������˿ʤ�Ǥ��뤫���¤�ɽ��
+    /** ゲームの進行度を駒が自陣からどの程度前に進んでいるかの和で表現
      */
     class PtypeProgressTable
     {

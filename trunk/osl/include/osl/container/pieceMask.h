@@ -23,10 +23,10 @@ namespace osl
 #endif
 
   /**
-   * ¶ğÈÖ¹æ¤Î¥Ó¥Ã¥È¥»¥Ã¥È.
-   * 64bit¤ÎMask64¤ò°ì¤Ä¤â¤·¤¯¤Ï¡¤32bit¤ÎMask32¤ò2Ëç¤ÇÉ½¸½¤¹¤ë¡¥
-   * ³Æ¥á¥½¥Ã¥É¤ÎÊÑ¿ôÌ¾¤Ï num ¤Ï¶ğÈÖ¹æ¤Ë¡¤
-   * index ¤Ï¥Ş¥¹¥¯¤ÎID(0-1)¤ËÍÑ¤¤¤é¤ì¤Æ¤¤¤ë¡¥
+   * é§’ç•ªå·ã®ãƒ“ãƒƒãƒˆã‚»ãƒƒãƒˆ.
+   * 64bitã®Mask64ã‚’ä¸€ã¤ã‚‚ã—ãã¯ï¼Œ32bitã®Mask32ã‚’2æšã§è¡¨ç¾ã™ã‚‹ï¼
+   * å„ãƒ¡ã‚½ãƒƒãƒ‰ã®å¤‰æ•°åã¯ num ã¯é§’ç•ªå·ã«ï¼Œ
+   * index ã¯ãƒã‚¹ã‚¯ã®ID(0-1)ã«ç”¨ã„ã‚‰ã‚Œã¦ã„ã‚‹ï¼
    */
   class PieceMask : public PieceMaskBase
   {
@@ -68,11 +68,11 @@ namespace osl
     bool any() const { return ! none(); }
 
     const mask_t getMask(int num) const { return PieceMaskBase::getMask(num); }
-    /** unpromote(PTYPE) ¤Î¶ğ¤Îbit ¤ò*´Ş¤à*mask_t¤ò¼è¤ê½Ğ¤¹ */
+    /** unpromote(PTYPE) ã®é§’ã®bit ã‚’*å«ã‚€*mask_tã‚’å–ã‚Šå‡ºã™ */
     template <Ptype PTYPE>
     const mask_t getMask() const { return getMask(PtypeFuns<PTYPE>::indexNum); }
     
-    /** unpromote(PTYPE) ¤Î¶ğ¤Îbit ¤À¤±¼è¤ê½Ğ¤¹ */
+    /** unpromote(PTYPE) ã®é§’ã®bit ã ã‘å–ã‚Šå‡ºã™ */
     template <Ptype PTYPE>
     const mask_t selectBit() const 
     {
@@ -80,7 +80,7 @@ namespace osl
       mask &= mask_t::makeDirect(PtypeFuns<PtypeFuns<PTYPE>::basicType>::indexMask);
       return mask;
     }
-    /** unpromote(PTYPE) ¤Î¶ğ¤Îbit ¤ò¾Ã¤¹ */
+    /** unpromote(PTYPE) ã®é§’ã®bit ã‚’æ¶ˆã™ */
     template <Ptype PTYPE>
     void clearBit()
     {
@@ -89,7 +89,7 @@ namespace osl
     }
   };
 
-  // TODO: PieceMask32 ¤È PieceMask64 ¤ËÊ¬Î¥
+  // TODO: PieceMask32 ã¨ PieceMask64 ã«åˆ†é›¢
   inline const PieceMask operator&(const PieceMask &m1, const PieceMask &m2) {
 #if OSL_WORDSIZE == 64
     return PieceMask64(m1.getMask(0)&m2.getMask(0));
@@ -99,7 +99,7 @@ namespace osl
 #endif
   }
 
-  // TODO: PieceMask32 ¤È PieceMask64 ¤ËÊ¬Î¥
+  // TODO: PieceMask32 ã¨ PieceMask64 ã«åˆ†é›¢
   inline const PieceMask operator|(const PieceMask &m1, const PieceMask &m2) {
 #if OSL_WORDSIZE == 64
     return PieceMask64(m1.getMask(0)|m2.getMask(0));
@@ -108,7 +108,7 @@ namespace osl
 		       m1.getMask(1)|m2.getMask(1));
 #endif
   }
-  // TODO: PieceMask32 ¤È PieceMask64 ¤ËÊ¬Î¥
+  // TODO: PieceMask32 ã¨ PieceMask64 ã«åˆ†é›¢
   inline const PieceMask operator~(const PieceMask &m1) {
 #if OSL_WORDSIZE == 64
     return PieceMask64(~m1.getMask(0));

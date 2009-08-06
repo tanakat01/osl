@@ -31,7 +31,7 @@ template<typename SignatureBoardKeyBase>
 void osl::hash::GeneralHashKey<SignatureBoardKeyBase>::setRandom()
 {
   signatureKey.setRandom();
-  // pieceStand¤Ë¤Ï¿¨¤é¤Ê¤¤
+  // pieceStandã«ã¯è§¦ã‚‰ãªã„
 }
 
 #endif /* _BOARD_KEY_TCC */

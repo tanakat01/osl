@@ -20,7 +20,7 @@ namespace osl
     namespace ppair
     {
       BOOST_STATIC_ASSERT(PiecePairIndex::maxPtypeOIndex == 32);
-      // roundup ╓╛ 2^n ╓╚╓д 2 ╟й╬Е╓г╓╒╓К╓Ё╓х╓нЁнг╖
+      // roundup Ц│▄ 2^n Ц│▀Ц│╓ 2 Д╩╔Д╦┼Ц│╖Ц│┌Ц┌▀Ц│⌠Ц│╗Ц│╝Г╒╨Х╙█
       BOOST_STATIC_ASSERT((PiecePairEvalBase::ROUND_UP 
 			   & (PiecePairEvalBase::ROUND_UP-1))
 			  == 0);

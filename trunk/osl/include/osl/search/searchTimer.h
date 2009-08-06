@@ -30,11 +30,11 @@ namespace osl
     };
     struct SearchTimerCommon
     {
-      /** Ãµº÷³«»Ï»ş¹ï */
+      /** æ¢ç´¢é–‹å§‹æ™‚åˆ» */
       MilliSeconds start_time;
-      /** Ãµº÷Í½Äê»ş´Ö */
+      /** æ¢ç´¢äºˆå®šæ™‚é–“ */
       TimeAssigned assigned;
-      /** »ş´Ö¤¬²¿ÇÜ»Ä¤Ã¤Æ¤¤¤¿¤é¼¡¤Îiteration ¤Ë¿Ê¤à¤« */
+      /** æ™‚é–“ãŒä½•å€æ®‹ã£ã¦ã„ãŸã‚‰æ¬¡ã®iteration ã«é€²ã‚€ã‹ */
       volatile double next_iteration_coefficient;
       volatile bool stop_all;
       

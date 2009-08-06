@@ -238,7 +238,7 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
 				 int byoyomi, int verboseness)
 {
   if (byoyomi < 0)
-    return -1; // Ìµ¸Â
+    return -1; // ç„¡é™
 
   if (time_limit - elapsed < byoyomi)
     return byoyomi;
@@ -246,9 +246,9 @@ SearchPlayer::secondsForThisMove(const GameState& state, int time_limit, int ela
   const int moves = state.moveHistory().size();
   if (byoyomi == 0)
   {
-    // 330¼ê»Ø¤»¤ë¤è¤¦¤Ë¤¹¤ë
+    // 330æ‰‹æŒ‡ã›ã‚‹ã‚ˆã†ã«ã™ã‚‹
     // http://www32.ocn.ne.jp/~yss/csa14rep.html
-    // 90ÉÃ¤«¤é1ÉÃ¾­´ý¤ËÆþ¤ë¤Î¤Ç240¤ÇÎÉ¤¤ (330-90)
+    // 90ç§’ã‹ã‚‰1ç§’å°†æ£‹ã«å…¥ã‚‹ã®ã§240ã§è‰¯ã„ (330-90)
     time_limit -= std::max(0, (240 - moves));
   }
   const int time_left = time_limit - elapsed;

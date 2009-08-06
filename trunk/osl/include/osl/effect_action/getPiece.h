@@ -9,7 +9,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * Íø¤­¤ò»ı¤Ä¶ğ¤òÄ´¤Ù¤ë
+     * åˆ©ãã‚’æŒã¤é§’ã‚’èª¿ã¹ã‚‹
      */
     struct GetPiece
     {

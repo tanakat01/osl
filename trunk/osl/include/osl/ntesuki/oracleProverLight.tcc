@@ -131,14 +131,14 @@ attack(const NtesukiRecord* record_orig,
     return true;
   }
 
-  /* Simulation ¸µ¤¬ immediate checkmate ¤Ê¤é¤³¤ÎÀè¤Ï simulate ¤Ç¤­¤Ê¤¤ */
+  /* Simulation å…ƒãŒ immediate checkmate ãªã‚‰ã“ã®å…ˆã¯ simulate ã§ããªã„ */
   const NtesukiMove best_move_orig = record_orig->getBestMove<attacker>(pass_left);
   if (best_move_orig.isImmediateCheckmate())
   {
     return false;
   }
 
-  /* n ¤¬¾¯¤Ê¤¤¤È¤­¤Î·ë²Ì¤ò»²¾È */
+  /* n ãŒå°‘ãªã„ã¨ãã®çµæœã‚’å‚ç…§ */
   if ((pass_left > 0) && 
       record_orig->getValue<attacker>(pass_left - 1).isCheckmateSuccess())
   {
@@ -147,26 +147,26 @@ attack(const NtesukiRecord* record_orig,
 
   const Move move = adjustMove<P>(state, best_move_orig.getMove());
 
-  /* invalid move ¤È¤Ê¤Ã¤Æ¤·¤Ş¤Ã¤¿ */
+  /* invalid move ã¨ãªã£ã¦ã—ã¾ã£ãŸ */
   if (!is_safe_move<P>(state, move, pass_left))
   {
     return false;
   }
   const bool move_is_check = (move_classifier::PlayerMoveAdaptor<move_classifier::Check>::
 			      isMember(state, move));
-  /* Â¨µÍÃµº÷Ãæ¤Ï²¦¼ê¤Î¤ßÆÉ¤à */
+  /* å³è©°æ¢ç´¢ä¸­ã¯ç‹æ‰‹ã®ã¿èª­ã‚€ */
   if(0 == pass_left && !move_is_check)
   {
     return false;
   }
 
-  /* °ÊÁ°¤Ï check ¤À¤Ã¤¿¤Î¤¬º£¤Ï°ã¤Ã¤Æ¤·¤Ş¤Ã¤¿¡¦¤½¤ÎµÕ */
+  /* ä»¥å‰ã¯ check ã ã£ãŸã®ãŒä»Šã¯é•ã£ã¦ã—ã¾ã£ãŸãƒ»ãã®é€† */
   if (best_move_orig.isCheck() != move_is_check)
   {
     return false;
   }
 
-  /* °ÊÁ°¤Î bestMove ¤ò¼Â¹Ô */
+  /* ä»¥å‰ã® bestMove ã‚’å®Ÿè¡Œ */
   const NtesukiRecord* record_child_orig = table.findWithMoveConst(record_orig,
 								   best_move_orig);
   if (!record_child_orig)
@@ -202,32 +202,32 @@ defense(const NtesukiRecord* record_orig,
     return false;
   }
 
-  /* ¹¶·âÂ¦¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¤«Ä´¤Ù¤ë */
+  /* æ”»æ’ƒå´ã«ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„ã‹èª¿ã¹ã‚‹ */
   if (state.inCheck(attacker))
   {
     return false;
   }
 
-  /* ¸½ºß²¦¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤ë¤«¤É¤¦¤« */
+  /* ç¾åœ¨ç‹æ‰‹ã«ãªã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ */
   if ((pass_left == 0) &&
       !state.inCheck(P))
   {
     return false;
   }
 
-  /* n ¤¬¾¯¤Ê¤¤¤È¤­¤Î·ë²Ì¤ò»²¾È */
+  /* n ãŒå°‘ãªã„ã¨ãã®çµæœã‚’å‚ç…§ */
   if (pass_left > 0 &&
       record_orig->getValue<attacker>(pass_left - 1).isCheckmateSuccess())
   {
     return defense<P>(record_orig, pass_left - 1);
   }
 
-  /* ¼ê¤ÎÀ¸À® */
+  /* æ‰‹ã®ç”Ÿæˆ */
   NtesukiMoveList moves;
   mg->generateSlow(P, state, moves);
   if (moves.empty()) return true;
 
-  /* ¼õ¤±¤ë¼ê¤Î¼Â¹Ô */
+  /* å—ã‘ã‚‹æ‰‹ã®å®Ÿè¡Œ */
   for (NtesukiMoveList::iterator move_it = moves.begin();
        move_it != moves.end(); move_it++)
   {

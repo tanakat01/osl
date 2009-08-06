@@ -35,7 +35,7 @@ namespace osl
 	if (state.countEffect(alt(state.getTurn()), move.to(), env.op_pin) > 0)
 	  return false;
 	PieceMask pins = (attack ? env.op_pin : env.my_pin);
-	while (pins.any()) {	// pin ¤¬Ê£¿ô¤¢¤ë¤ÈÉÔÀµ³Î?
+	while (pins.any()) {	// pin ãŒè¤‡æ•°ã‚ã‚‹ã¨ä¸æ­£ç¢º?
 	  const Piece p = state.getPieceOf(pins.takeOneBit());
 	  if (match(state, move, env, p))
 	    return true;
@@ -57,7 +57,7 @@ namespace osl
 	if (state.countEffect(alt(state.getTurn()), move.to(), env.op_pin) > 0)
 	  return -1;
 	PieceMask pins = (attack ? env.op_pin : env.my_pin);
-	while (pins.any()) {	// pin ¤¬Ê£¿ô¤¢¤ë¤ÈÉÔÀµ³Î?
+	while (pins.any()) {	// pin ãŒè¤‡æ•°ã‚ã‚‹ã¨ä¸æ­£ç¢º?
 	  const Piece p = state.getPieceOf(pins.takeOneBit());
 	  const int i = index(state, move, env, attack, p);
 	  if (i >= 0)

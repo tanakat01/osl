@@ -37,9 +37,9 @@ const int MinRating = -4000;
 
 struct osl::rating::FeatureSet::Statistics
 {
-  /** group °Ê¹ß¤ÎÀ­¼Á */
+  /** group ä»¥é™ã®æ€§è³ª */
   int average_after, sigma_after;
-  /** group Ã±ÆÈ¤ÎÀ­¼Á */
+  /** group å˜ç‹¬ã®æ€§è³ª */
   double average, variance, probability;
   Statistics() : average_after(0), sigma_after(0), 
 		 average(0), variance(0), probability(0)

@@ -21,7 +21,7 @@ public:
     CPPUNIT_ASSERT(drop.isValid()); 
 
     const Move bug = Move::makeDirect(-58698240);
-    CPPUNIT_ASSERT(! bug.isValid()); // KING§ÚºË§Î55∑À¬«
+    CPPUNIT_ASSERT(! bug.isValid()); // KING„ÇíÂèñ„Çã55Ê°ÇÊâì
   }
   void testNormal()
   {

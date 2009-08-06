@@ -13,7 +13,7 @@ namespace osl
   namespace move_generator
   {
   /**
-   * Íø¤­¤ò¤Ä¤±¤ë¼ê¤òÀ¸À®¤¹¤ë¤¿¤á¤Î¥Æ¡¼¥Ö¥ë¡¥
+   * åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚’ç”Ÿæˆã™ã‚‹ãŸã‚ã®ãƒ†ãƒ¼ãƒ–ãƒ«ï¼
    * 
    */
   class AddEffectTable
@@ -21,7 +21,7 @@ namespace osl
     CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMask;
     CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMaskWithPromote;
     CArray2d<NearMask, PTYPE_SIZE, Offset32::SIZE> nearMaskLong;
-    /** ¼Â¤Ï 4 bit * 8 ¤Î¥Æ¡¼¥Ö¥ë¤Ë¤¹¤ë¤Î¤¬¼«Á³¤À¤Ã¤¿ */
+    /** å®Ÿã¯ 4 bit * 8 ã®ãƒ†ãƒ¼ãƒ–ãƒ«ã«ã™ã‚‹ã®ãŒè‡ªç„¶ã ã£ãŸ */
     CArray3d<Offset,PTYPE_SIZE,Offset32::SIZE,8> offsetLong;
     CArray<NearMask,Offset32::SIZE> nearMaskPBISHOP;
     CArray2d<Offset,Offset32::SIZE,8> offsetPBISHOP;
@@ -31,10 +31,10 @@ namespace osl
   public:
     AddEffectTable();
     /**
-     * @param P(template) - ¼êÈÖ¤Î¥×¥ì¥¤¥ä¡¼
-     * @param ptype - Æ°¤«¤½¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà
-     * @param from - Æ°¤«¤½¤¦¤È¤¹¤ë¶ğ¤Î°ÌÃÖ
-     * @param to - Íø¤­¤ò¤Ä¤±¤¿¤¤¥Ş¥¹
+     * @param P(template) - æ‰‹ç•ªã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+     * @param ptype - å‹•ã‹ãã†ã¨ã™ã‚‹é§’ã®ç¨®é¡
+     * @param from - å‹•ã‹ãã†ã¨ã™ã‚‹é§’ã®ä½ç½®
+     * @param to - åˆ©ãã‚’ã¤ã‘ãŸã„ãƒã‚¹
      */
     template<Player P>
     NearMask getNearMask(Ptype ptype,Position from, Position to) const{

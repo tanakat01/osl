@@ -9,7 +9,7 @@ namespace osl
   namespace move_order
   {
     /**
-     * À®¤ë¼ê¤òÍ¥Àè
+     * æˆã‚‹æ‰‹ã‚’å„ªå…ˆ
      */
     struct Promotion
     {

@@ -22,7 +22,7 @@ namespace osl
       {
       }
       virtual ~ComputerPlayer();
-      /** new ¤·¤¿¤â¤Î¤òÊÖ¤¹ */
+      /** new ã—ãŸã‚‚ã®ã‚’è¿”ã™ */
       virtual ComputerPlayer* clone() const = 0;
 
       virtual void pushMove(Move m)=0;
@@ -31,20 +31,20 @@ namespace osl
       virtual bool isReasonableMove(const GameState&,
 				    Move move, int pawn_sacrifice);
       /**
-       * @param seconds »Ä¤ê»ı¤Á»ş´Ö
+       * @param seconds æ®‹ã‚ŠæŒã¡æ™‚é–“
        */
       virtual const MoveWithComment selectBestMove(const GameState&, int seconds, int elapsed,
 						int byoyomi)=0;
 
       virtual void setInitialState(const NumEffectState&);
       /**
-       * Áê¼ê»ş´Ö¤ÎÃµº÷¤òµö²Ä¤¹¤ë (GameManager ¤¬Áàºî)
+       * ç›¸æ‰‹æ™‚é–“ã®æ¢ç´¢ã‚’è¨±å¯ã™ã‚‹ (GameManager ãŒæ“ä½œ)
        */
       virtual void allowSpeculativeSearch(bool value);
     };
 
     /**
-     * ¾ï¤ËÅêÎ»¤¹¤ë
+     * å¸¸ã«æŠ•äº†ã™ã‚‹
      */
     class ResignPlayer : public ComputerPlayer
     {
@@ -60,7 +60,7 @@ namespace osl
     };
 
     /**
-     * ¹çË¡¼ê¤ò¥é¥ó¥À¥à¤Ë»Ø¤¹
+     * åˆæ³•æ‰‹ã‚’ãƒ©ãƒ³ãƒ€ãƒ ã«æŒ‡ã™
      */
     class RandomPlayer : public ComputerPlayer
     {

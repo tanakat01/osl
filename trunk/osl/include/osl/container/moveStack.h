@@ -8,8 +8,8 @@ namespace osl
   namespace container
   {
   /**
-   * Move ¤Îstack. ¼ç¤ËÃµº÷¤Çº£¤Ş¤Ç¤Ë¤µ¤µ¤ì¤¿»Ø¼ê¤òÊİÂ¸¤¹¤ë¤Î¤Ë»ÈÍÑ.
-   * size() == 0 ¤Î»ş¤Ë lastMove ¤È lastMove(2) ¤Ï Move::INVALID() ¤òÊÖ¤¹.
+   * Move ã®stack. ä¸»ã«æ¢ç´¢ã§ä»Šã¾ã§ã«ã•ã•ã‚ŒãŸæŒ‡æ‰‹ã‚’ä¿å­˜ã™ã‚‹ã®ã«ä½¿ç”¨.
+   * size() == 0 ã®æ™‚ã« lastMove ã¨ lastMove(2) ã¯ Move::INVALID() ã‚’è¿”ã™.
    */
   class MoveStack
   {
@@ -33,7 +33,7 @@ namespace osl
     }
     size_t size() const { return data.size()-2; }
     /**
-     * @param last_n ºÇ¸å¤În¸Ä¤òÉ½¼¨¡¤0¤Ê¤éÁ´¤Æ¡¥
+     * @param last_n æœ€å¾Œã®nå€‹ã‚’è¡¨ç¤ºï¼Œ0ãªã‚‰å…¨ã¦ï¼
      */
     void dump(size_t last_n=0) const;
     void dump(std::ostream&, size_t last_n=0) const;

@@ -39,7 +39,7 @@ namespace osl{
   int operator/(Player, int);	int operator/(int, Player);	
   
   /**
-   * castÅù¤Çºî¤é¤ì¤¿player¤¬Àµ¤·¤¤¤«¤É¤¦¤«¤òÊÖ¤¹
+   * castç­‰ã§ä½œã‚‰ã‚ŒãŸplayerãŒæ­£ã—ã„ã‹ã©ã†ã‹ã‚’è¿”ã™
    */
   bool isValid(Player player);
     

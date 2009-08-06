@@ -9,8 +9,8 @@
 #include "osl/move_action/concept.h"
 #include "osl/effect/liberty8.h"
 #include "osl/move.h"
-// EscapeMoves<NumEffectState, StoreMoveAction> °Ê³°¤ÎÁÈ¤ß¹ç¤ï¤»¤Ç»È¤¦¤È¤­¤Ï
-// generateEscapeMoves.tcc ¤âinclude ¤¹¤ë¤³¤È (Ã¢¤·¥³¥ó¥Ñ¥¤¥ë»ş´Ö¤¬¤«¤«¤ë¤Î¤Ç¿ä¾©¤·¤Ê¤¤)
+// EscapeMoves<NumEffectState, StoreMoveAction> ä»¥å¤–ã®çµ„ã¿åˆã‚ã›ã§ä½¿ã†ã¨ãã¯
+// generateEscapeMoves.tcc ã‚‚include ã™ã‚‹ã“ã¨ (ä½†ã—ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«æ™‚é–“ãŒã‹ã‹ã‚‹ã®ã§æ¨å¥¨ã—ãªã„)
 
 namespace osl
 {
@@ -21,8 +21,8 @@ namespace osl
   namespace move_generator
   {
     /**
-     * Æ¨¤²¤ë¼ê¤òÀ¸À®
-     * À¸À®¤µ¤ì¤ë¼ê¤Ïunique
+     * é€ƒã’ã‚‹æ‰‹ã‚’ç”Ÿæˆ
+     * ç”Ÿæˆã•ã‚Œã‚‹æ‰‹ã¯unique
      */
     template<Player P,class Action,bool CheapOnly=false>
     class Escape
@@ -31,8 +31,8 @@ namespace osl
       typedef move_action::NotKingOpenFilter<P,Action> safe_action_t;
     public:
       /**
-       * Áê¼ê¤Î¶ğ¤ò¼è¤ë¤³¤È¤Ë¤è¤Ã¤ÆÍø¤­¤òÆ¨¤ì¤ë.
-       * Æ¨¤²½Ğ¤¹¶ğ¤Ç¼è¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤¡Ê2003/5/12¡Ë
+       * ç›¸æ‰‹ã®é§’ã‚’å–ã‚‹ã“ã¨ã«ã‚ˆã£ã¦åˆ©ãã‚’é€ƒã‚Œã‚‹.
+       * é€ƒã’å‡ºã™é§’ã§å–ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„ï¼ˆ2003/5/12ï¼‰
        * @param target toru koma no pos
        */
       static void generateCaptureKing(const NumEffectState& state,Piece p,Position target,safe_action_t& action) {
@@ -77,12 +77,12 @@ namespace osl
 	action.unknownMove(from,to,p,KING,false,P);
       }
       /**
-       * @param p Æ¨¤²½Ğ¤¹¶ğ
+       * @param p é€ƒã’å‡ºã™é§’
        */
       template<Ptype Type>
       static void generateEscape(const NumEffectState& state,Piece p,Action& action){
 	/**
-	 * @param ²¦¤Î¾ì¹ç¤À¤±ÆÃÊÌ°·¤¤¤Ç¤­¤ë
+	 * @param ç‹ã®å ´åˆã ã‘ç‰¹åˆ¥æ‰±ã„ã§ãã‚‹
 	 */
 	if(Type==KING){
 	  assert(p.owner()==P && p.ptype()==KING);
@@ -129,11 +129,11 @@ namespace osl
       }
       static void generateDropAll(const NumEffectState& state,Position to,Action& action);
       /**
-       * ¹ç¶ğ.
-       * from¤«¤ép¤Ø¤ÎÍø¤­¤ò¼×¤ë
+       * åˆé§’.
+       * fromã‹ã‚‰pã¸ã®åˆ©ãã‚’é®ã‚‹
        */
       static void generateBlocking(const NumEffectState& state,Piece p,Position from,Action& action);
-      /** from¤«¤éto¤Ø¤ÎÍø¤­¤ò¼×¤ë.  p¤ò»ÈÍÑ¤·¤Ê¤¤ */
+      /** fromã‹ã‚‰toã¸ã®åˆ©ãã‚’é®ã‚‹.  pã‚’ä½¿ç”¨ã—ãªã„ */
       static void generateBlocking(const NumEffectState& state,Piece p,Position to,Position from,Action& action);
       static void generateBlockingKing(const NumEffectState& state,Piece p,Position from,Action& action,safe_action_t& safe_action);
       static void blockByMoveOne(const NumEffectState& state, Position pos, Action &action);
@@ -141,7 +141,7 @@ namespace osl
       static void generateKingEscape(const NumEffectState& state,Action& action);
 
       /** 
-       * @param p Îã¤¨¤Ğ king
+       * @param p ä¾‹ãˆã° king
        */
       template<Ptype Type>
       static void generateMovesBy(const NumEffectState& state,Piece p,Piece attackerPiece,Action& action);
@@ -151,20 +151,20 @@ namespace osl
       static void generateMovesBy(const NumEffectState& state,Piece p,Action& action);
     
       /**
-       * Æ¨¤²¤ë¼ê¤òÀ¸À®
-       * À¸À®¤µ¤ì¤ë¼ê¤Ïunique
-       * ²¦¼ê¤Ë´Ø¤·¤Æ¤Ï°ÊÁ°¤Ï·ë²ÌÅª¤ËÆ¨¤²¤Æ¤¤¤Ê¤¤¼ê¤âÀ¸À®¤·¤Æ¤¤¤¿¤¬
-       * ½¤Àµ¤¹¤ëÍ½Äê
-       * @param p Æ¨¤²¤ëplayer
-       * @param piece Æ¨¤²¤ë¶ğ
-       * @param last_move - Á°¤Î¼ê
+       * é€ƒã’ã‚‹æ‰‹ã‚’ç”Ÿæˆ
+       * ç”Ÿæˆã•ã‚Œã‚‹æ‰‹ã¯unique
+       * ç‹æ‰‹ã«é–¢ã—ã¦ã¯ä»¥å‰ã¯çµæœçš„ã«é€ƒã’ã¦ã„ãªã„æ‰‹ã‚‚ç”Ÿæˆã—ã¦ã„ãŸãŒ
+       * ä¿®æ­£ã™ã‚‹äºˆå®š
+       * @param p é€ƒã’ã‚‹player
+       * @param piece é€ƒã’ã‚‹é§’
+       * @param last_move - å‰ã®æ‰‹
        */
       static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Move last_move,Action& action);
       /**
        */
       static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,const Piece attackerPiece,Action& action);
       /**
-       * last_move°ÊÁ°¤«¤é¤ÇÍø¤­¤òÆ¨¤ì¤ë
+       * last_moveä»¥å‰ã‹ã‚‰ã§åˆ©ãã‚’é€ƒã‚Œã‚‹
        */
       static /* inline */ void generateMoves(const NumEffectState& state,Piece piece,Action& action);
     };

@@ -10,7 +10,7 @@ namespace osl
 {
   namespace rating
   {
-    /** °ÜÆ°¸µ¤Ø¤Î¤­¤­¡£attack defense ¤Ï¸ÀÍÕ¤Î°ÕÌ£¤ÈµÕ¤Ç¼«Ê¬¤¬attack */
+    /** ç§»å‹•å…ƒã¸ã®ããã€‚attack defense ã¯è¨€è‘‰ã®æ„å‘³ã¨é€†ã§è‡ªåˆ†ãŒattack */
     class FromEffect : public Feature, CountEffect2
     {
     public:

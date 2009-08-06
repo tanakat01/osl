@@ -14,7 +14,7 @@ namespace osl
   namespace container
   {
     /**
-     * ¶ğÈÖ¹æ->int¤ÎÇÛÎó. ¶ÉÌÌ¤ËÂĞ¤¹¤ë¶ğ¤Î²ÁÃÍ¤Ê¤É
+     * é§’ç•ªå·->intã®é…åˆ—. å±€é¢ã«å¯¾ã™ã‚‹é§’ã®ä¾¡å€¤ãªã©
      */
     class PieceValues : public CArray<int,Piece::SIZE>
     {

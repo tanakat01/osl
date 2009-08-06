@@ -22,7 +22,7 @@ namespace osl
       static Trivalent isCheckmate(NumEffectState& state, Move& best_move, bool attack=true,
 				   size_t *node_count=0);
     };
-    /** »Ø¤·¤¿²¦¼ê¤¬Àµ²ò¤ÇµÍ¤ß */
+    /** æŒ‡ã—ãŸç‹æ‰‹ãŒæ­£è§£ã§è©°ã¿ */
     class CheckmateAnalyzer : public Analyzer
     {
     public:
@@ -30,7 +30,7 @@ namespace osl
 		 const NumEffectState& src, const vector<Move>& moves,
 		 int last_move);
     };
-    /** ¼êÈÖÂ¦¤¬Àµ¤·¤¯»Ø¤»¤ĞµÍ¤ß */
+    /** æ‰‹ç•ªå´ãŒæ­£ã—ãæŒ‡ã›ã°è©°ã¿ */
     class CheckmateWin : public Analyzer
     {
     public:

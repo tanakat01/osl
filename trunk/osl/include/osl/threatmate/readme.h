@@ -6,25 +6,25 @@
 namespace osl
 {
   /**
-   * �ͤ��ͽ¬�ؿ�
-   * �ؤ����ζ���(state)�Ȼؤ���(move) ������˼��
-   * predict ��ͽ¬��̤��֤�
+   * 詰めろ予測関数
+   * 指す前の局面(state)と指し手(move) を引数に取る
+   * predict で予測結果を返す
    *
-   * kfendPredictor: KFEnd �εͤ��Ƚ�������
+   * kfendPredictor: KFEnd の詰めろ判定を利用
    *  URL: http://www31.ocn.ne.jp/~kfend/inside_kfend/ptc.html
-   *  true/false ���֤�
+   *  true/false を返す
    * 
    * richPredictor: 
-   *  �¿����֤�. ���ǡ����Ǥ�100 ���ͤ��, 0 �ϵͤ���Ǥʤ����
+   *  実数を返す. 元データでは100 が詰めろ, 0 は詰めろでないもの
    * 
-   * treePredictor: ʬ����
-   *  true/false ���֤�
+   * treePredictor: 分類木
+   *  true/false を返す
    * 
-   * mlPredictor: treePredictor ����ħ�򸵤˳ؽ����������
-   *  predict: �¿����֤�, 0 �ʾ�ʤ�ͤ���Ȥ�����ʬ
-   *  probability: [0,1] �μ¿����֤�
+   * mlPredictor: treePredictor の特徴を元に学習させたもの
+   *  predict: 実数を返す, 0 以上なら詰めろという気分
+   *  probability: [0,1] の実数を返す
    * 
-   *  index �ϵ;���õ���ΥΡ����̤Ǽ��Τ褦�ˤʤäƤ���
+   *  index は詰将棋探索のノード別で次のようになっている
    *  0 : all
    *  1 : ~100 nodes
    *  2 : ~1,000 nodes

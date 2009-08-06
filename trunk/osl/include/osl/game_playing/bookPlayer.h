@@ -11,7 +11,7 @@ namespace osl
   {
     class OpeningBookTracer;
     /**
-     * ÄêÀ×¤¬¤¢¤ë´Ö¤ÏÄêÀ×¤ò»È¤¦ComputerPlayer
+     * å®šè·¡ãŒã‚ã‚‹é–“ã¯å®šè·¡ã‚’ä½¿ã†ComputerPlayer
      */
     class BookPlayer : public ComputerPlayer
     {
@@ -21,12 +21,12 @@ namespace osl
       int current_moves;
       bool valid_initial_position;
     public:
-      /** ½êÍ­¸¢°ÜÅ¾: new ¤·¤¿¤â¤Î¤òÅÏ¤¹¤³¤È */
+      /** æ‰€æœ‰æ¨©ç§»è»¢: new ã—ãŸã‚‚ã®ã‚’æ¸¡ã™ã“ã¨ */
       BookPlayer(OpeningBookTracer*, ComputerPlayer*);
       ~BookPlayer();
       ComputerPlayer* clone() const;
 
-      /** ²¿¼ê¤Ş¤ÇÄêÀ×¤ò»È¤¦¤«¤òÀßÄê. -1 ¤Ê¤éÌµ¸ÂÂç */
+      /** ä½•æ‰‹ã¾ã§å®šè·¡ã‚’ä½¿ã†ã‹ã‚’è¨­å®š. -1 ãªã‚‰ç„¡é™å¤§ */
       void setBookLimit(int new_limit);
 
       void setInitialState(const NumEffectState&);

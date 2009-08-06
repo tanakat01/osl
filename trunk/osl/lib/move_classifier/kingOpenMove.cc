@@ -12,16 +12,16 @@ isMemberMain(const NumEffectState& state, Ptype, Position from, Position to,
   if (king_position.isPieceStand())
     return false;
   /**
-   * ¼é¤Ã¤Æ¤¤¤ë¶Ì¤¬Æ°¤¯¾õ¶·¤Ç¤Ï¸Æ¤Ğ¤Ê¤¤
+   * å®ˆã£ã¦ã„ã‚‹ç‰ãŒå‹•ãçŠ¶æ³ã§ã¯å‘¼ã°ãªã„
    */
   assert(king_position != from);
   /**
-   * open¤Ë¤Ê¤Ã¤Æ¤·¤Ş¤¦¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
+   * openã«ãªã£ã¦ã—ã¾ã†ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
    */
   Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(king_position,from));
   /**
-   * °ÜÆ°¸µ¤¬²¦¤Î8Êı¸ş¤Ç¤Ê¤¤¤«
-   * open¤Ë¤Ê¤é¤Ê¤¤
+   * ç§»å‹•å…ƒãŒç‹ã®8æ–¹å‘ã§ãªã„ã‹
+   * openã«ãªã‚‰ãªã„
    */
   if(offset.zero() ||
      offset==Board_Table.getShortOffsetNotKnight(Offset32(king_position,to)))
@@ -30,15 +30,15 @@ isMemberMain(const NumEffectState& state, Ptype, Position from, Position to,
   Position pos=from;
   Piece p;
   for(pos-=offset;;pos-=offset){
-    // TODO: exceptFor ¤òËè²ó¥Á¥§¥Ã¥¯¤¹¤ëÉ¬Í×¤¬¤¢¤ë¤Î¤ÏoffsetÊı¸ş¤Î»ş¤À¤±
+    // TODO: exceptFor ã‚’æ¯å›ãƒã‚§ãƒƒã‚¯ã™ã‚‹å¿…è¦ãŒã‚ã‚‹ã®ã¯offsetæ–¹å‘ã®æ™‚ã ã‘
     if (! ((hasException && (pos == exceptFor)) 
 	   || (p=state.getPieceAt(pos), p.isEmpty())))
       break;
     assert(pos.isOnBoard());
   }
   /**
-   * ¤½¤Îptypeo¤¬¤½¤Îoffset¤òÆ°¤­¤È¤·¤Æ»ı¤Ä¤«
-   * Ãí: »ı¤Ä => safe ¤Ç¤Ê¤¤ => false ¤òÊÖ¤¹
+   * ãã®ptypeoãŒãã®offsetã‚’å‹•ãã¨ã—ã¦æŒã¤ã‹
+   * æ³¨: æŒã¤ => safe ã§ãªã„ => false ã‚’è¿”ã™
    */
   if (! p.isOnBoardByOwner<PlayerTraits<P>::opponent>())
     return false;

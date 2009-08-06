@@ -91,7 +91,7 @@ namespace osl
       --index; 
       std::_Destroy(&elements().elements[index+1]);
     }
-    // ³ºÅö¤¹¤ëÉôÊ¬¤Îdestructor¤ò¸Æ¤Ö
+    // è©²å½“ã™ã‚‹éƒ¨åˆ†ã®destructorã‚’å‘¼ã¶
     void clear() { 
       index = 0; 
       std::_Destroy(begin(),end());
@@ -104,7 +104,7 @@ namespace osl
       std::_Destroy(new_end,end());
     }
 
-    /** ½ÅÊ£¤¹¤ëÍ×ÁÇ¤ò¼è¤ê½ü¤¯ */
+    /** é‡è¤‡ã™ã‚‹è¦ç´ ã‚’å–ã‚Šé™¤ã */
     void unique()
     {
       std::sort(begin(),end());

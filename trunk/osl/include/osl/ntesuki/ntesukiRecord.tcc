@@ -135,8 +135,8 @@ namespace osl
   }
 }
 
-/* ¥Î¡¼¥É¤Î½àÈ÷
- * - ¿¼¤µ¸ÇÄê checkmate searcher ¤ò¸Æ¤Ó½Ğ¤¹
+/* ãƒãƒ¼ãƒ‰ã®æº–å‚™
+ * - æ·±ã•å›ºå®š checkmate searcher ã‚’å‘¼ã³å‡ºã™
  */
 template <osl::Player T>
 bool
@@ -157,10 +157,10 @@ setUpNode()
   }
   already_set_up = true;
 
-  /* ¹õ¤¬¹¶¤á¤ë¤È¤­¤Î Rzone ¤ÏÇò¤Î¶Ì¤Î°ÌÃÖ */
+  /* é»’ãŒæ”»ã‚ã‚‹ã¨ãã® Rzone ã¯ç™½ã®ç‰ã®ä½ç½® */
   rzone<BLACK>()[0] = Rzone(*state, WHITE);
   rzone<BLACK>()[1] = rzone<BLACK>()[0];
-  /* Çò¤¬¹¶¤á¤ë¤È¤­¤Î Rzone ¤Ï¹õ¤Î¶Ì¤Î°ÌÃÖ */
+  /* ç™½ãŒæ”»ã‚ã‚‹ã¨ãã® Rzone ã¯é»’ã®ç‰ã®ä½ç½® */
   rzone<WHITE>()[0] = Rzone(*state, BLACK);
   rzone<WHITE>()[1] = rzone<WHITE>()[0];
 
@@ -182,7 +182,7 @@ setUpAttackNode()
 {
   const Player O = PlayerTraits<T>::opponent;
 
-  /* ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¤È¤­¤Ï¡¤Áê¼ê¤Î¼êÈÖ¤ÎÂ¨µÍ¤Ï¼ºÇÔ¤·¤Æ¤¤¤ë.
+  /* ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„ã¨ãã¯ï¼Œç›¸æ‰‹ã®æ‰‹ç•ªã®å³è©°ã¯å¤±æ•—ã—ã¦ã„ã‚‹.
    */
   NtesukiMove pass(Move::PASS(T));
   values<O>()[0] = ProofDisproof::NoCheckmate();
@@ -191,7 +191,7 @@ setUpAttackNode()
   if (!values<T>()[0].isFinal() &&
       state->template getKingPosition<O>().isOnBoard())
   {
-    /* ¿¼¤µ¸ÇÄê checkmate searcher ¤ò¸Æ¤Ó½Ğ¤¹ */
+    /* æ·±ã•å›ºå®š checkmate searcher ã‚’å‘¼ã³å‡ºã™ */
     FixedDepthSearcher fixed_searcher(*state);
     PieceStand proof_pieces;
     Move check_move;
@@ -242,18 +242,18 @@ setUpDefenseNode()
 {
   const Player O = PlayerTraits<T>::opponent;
 
-  /* ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤Î¤Ç¼«Æ°Åª¤ËÁê¼ê¤«¤é¤Î n ¼ê¤¹¤­¤¬¤«¤«¤Ã¤Æ¤¤¤ë.
+  /* ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã®ã§è‡ªå‹•çš„ã«ç›¸æ‰‹ã‹ã‚‰ã® n æ‰‹ã™ããŒã‹ã‹ã£ã¦ã„ã‚‹.
    */
   for (size_t i = 0; i < SIZE; ++i)
   {
     setNtesuki<O>(i);
   }
 
-  /* ¤â¤·¼«¶Ì¤¬È×ÌÌ¾å¤Ë¤¢¤ë¤Î¤Ê¤é, fixed depth searcher ¤ò¸Æ¤Ó½Ğ¤¹ */
+  /* ã‚‚ã—è‡ªç‰ãŒç›¤é¢ä¸Šã«ã‚ã‚‹ã®ãªã‚‰, fixed depth searcher ã‚’å‘¼ã³å‡ºã™ */
   if (!values<O>()[0].isFinal() &&
       state->template getKingPosition<T>().isOnBoard())
   {
-    /* ¿¼¤µ¸ÇÄê checkmate searcher ¤ò¸Æ¤Ó½Ğ¤¹ */
+    /* æ·±ã•å›ºå®š checkmate searcher ã‚’å‘¼ã³å‡ºã™ */
     FixedDepthSearcher fixed_searcher(*state);
     PieceStand proof_pieces;
     //when called with Move::INVALID() as last move, PawnDropCheckmate is not checked for
@@ -295,7 +295,7 @@ setUpDefenseNode()
   }
 }
 
-/* ¼êÀ¸À®¤ò¹Ô¤¦
+/* æ‰‹ç”Ÿæˆã‚’è¡Œã†
  */
 template <osl::Player P>
 void
@@ -349,7 +349,7 @@ generateMoves(NtesukiMoveList& move_list,
     const Position to = move.to();
     const Ptype ptype = move.ptype();
 
-    /* ¶ğ¤Î¤¿¤À¼Î¤Æ(ÌµÂÌ¹ç¤ò´Ş¤à)¤òµ­Ï¿ */
+    /* é§’ã®ãŸã æ¨ã¦(ç„¡é§„åˆã‚’å«ã‚€)ã‚’è¨˜éŒ² */
     if (state->hasEffectBy(O, to))
     {
       if (from.isPieceStand())
@@ -358,8 +358,8 @@ generateMoves(NtesukiMoveList& move_list,
 	{
 	  move_it->setInterpose();
 	}
-	else if((! state->hasEffectBy(P, to))	// ¼«Ê¬¤ÎÍø¤­¤¬¤Ê¤¤
-		&& (! state->hasMultipleEffectBy(O, to)))// ¾ÇÅÀ¤Ç¤â¤Ê¤¤
+	else if((! state->hasEffectBy(P, to))	// è‡ªåˆ†ã®åˆ©ããŒãªã„
+		&& (! state->hasMultipleEffectBy(O, to)))// ç„¦ç‚¹ã§ã‚‚ãªã„
 	{
 	  move_it->setInterpose();
 	}
@@ -372,7 +372,7 @@ generateMoves(NtesukiMoveList& move_list,
       }
     }
 
-    /* ÌµÂÌ¤Ê±ó¤¤Íø¤­ */
+    /* ç„¡é§„ãªé ã„åˆ©ã */
     if (delay_lame_long &&
 	from.isPieceStand() &&
 	(isMajor(ptype) || ptype == LANCE) &&
@@ -407,7 +407,7 @@ generateMoves(NtesukiMoveList& move_list,
       }
     }
 
-    /* ÉÔÀ®¤òµ­Ï¿ */
+    /* ä¸æˆã‚’è¨˜éŒ² */
     if (from.isOnBoard() &&
 	PawnCheckmateMoves::effectiveOnlyIfPawnCheckmate<P>(ptype, from, to))
     {
@@ -794,7 +794,7 @@ setResult(int i,			//i tesuki
     ++order;
     for (; order < (int)SIZE; order++)
     {
-      /* L^order ¤¬ AttackBackÅù¤Ç´û¤Ë disproof ¤µ¤ì¤Æ¤¤¤ë¾ì¹ç */
+      /* L^order ãŒ AttackBackç­‰ã§æ—¢ã« disproof ã•ã‚Œã¦ã„ã‚‹å ´åˆ */
       if (values<P>()[order].isCheckmateFail()) continue;
       
       if (values<P>()[order].disproof() <  r.disproof())
@@ -1006,8 +1006,8 @@ getValueAnd(int max_pass_left,
   NtesukiResult ret = values<P>()[max_pass_left];
   if (psscheme && max_pass_left != 0)
   {
-    /* max_pass_left - 1 ¤Ş¤ÇÅ¨¤Î PN ¤ò¸«¤Æ¡¤
-     * ¤³¤Á¤é¤Î DN ¤è¤ê¾®¤µ¤«¤Ã¤¿¤éÀè¤ËÆÉ¤à.
+    /* max_pass_left - 1 ã¾ã§æ•µã® PN ã‚’è¦‹ã¦ï¼Œ
+     * ã“ã¡ã‚‰ã® DN ã‚ˆã‚Šå°ã•ã‹ã£ãŸã‚‰å…ˆã«èª­ã‚€.
      */
     const Player O = PlayerTraits<P>::opponent;
     const NtesukiResult result_opponent = getValueOr<O>(max_pass_left - 1,
@@ -1016,7 +1016,7 @@ getValueAnd(int max_pass_left,
     if (!result_opponent.isFinal() &&
 	result_opponent.proof() + inversion_cost < ret.disproof())
     {
-      ret = ProofDisproof(result_opponent.disproof(), //ºÇ¤âÃ±½ã¤Ê¥â¥Ç¥ë¤Ç¤Ï ret.proof()
+      ret = ProofDisproof(result_opponent.disproof(), //æœ€ã‚‚å˜ç´”ãªãƒ¢ãƒ‡ãƒ«ã§ã¯ ret.proof()
 			  result_opponent.proof() + inversion_cost);
     }
   }

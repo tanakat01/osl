@@ -15,7 +15,7 @@ namespace osl
     class SearchPlayer;
     class SpeculativeModel;
     /**
-     * Áê¼ê»ş´ÖÃæ¤ËÃµº÷
+     * ç›¸æ‰‹æ™‚é–“ä¸­ã«æ¢ç´¢
      */
     class SpeculativeSearchPlayer : public ComputerPlayer
     {
@@ -24,7 +24,7 @@ namespace osl
       boost::scoped_ptr<SpeculativeModel> speculative;
       Player my_turn;
     public:
-      /** ½êÍ­¸¢°ÜÅ¾ */
+      /** æ‰€æœ‰æ¨©ç§»è»¢ */
       SpeculativeSearchPlayer(Player my_turn, SearchPlayer *);
       ~SpeculativeSearchPlayer();
       ComputerPlayer* clone() const;
@@ -33,7 +33,7 @@ namespace osl
       void popMove();
       bool stopSearchNow();
 
-      /** ThreadForEachMove ¤Î¤ß¤ËÍ­¸ú */
+      /** ThreadForEachMove ã®ã¿ã«æœ‰åŠ¹ */
       void setMaxThreads(int new_max_threads);
 
       const MoveWithComment selectBestMove(const GameState&, int limit, int elapsed, int byoyomi);

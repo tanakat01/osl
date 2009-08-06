@@ -6,10 +6,10 @@ namespace osl
 {
   namespace progress
   {
-    /** ¥²¡¼¥à¤Î¿Ê¹ÔÅÙ¤òÂ¬¤ë¶ğ¤Î¼ïÎàÊÌ¤Î·¸¿ô */
+    /** ã‚²ãƒ¼ãƒ ã®é€²è¡Œåº¦ã‚’æ¸¬ã‚‹é§’ã®ç¨®é¡åˆ¥ã®ä¿‚æ•° */
     template<Ptype T>
     struct PtypeProgressTraits;
-    // Êâ
+    // æ­©
     template<>
     struct PtypeProgressTraits<PAWN>{
       static const int val=2;

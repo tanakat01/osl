@@ -13,9 +13,9 @@ namespace osl
   {
     using container::PtypeOPositionVector;
   /**
-   * °ÂÁ´¤Ê»Ø¼ê¤òÁª¤Ö.
-   * Ã±½ã¤ÊÁÇÈ´¤­¤Ï¹ÍÎ¸¤¹¤ë¤¬Àµ³Î¤Ç¤Ï¤Ê¤¤
-   * @param P »Ø¼ê¤ò»Ø¤¹¥×¥ì¥¤¥ä
+   * å®‰å…¨ãªæŒ‡æ‰‹ã‚’é¸ã¶.
+   * å˜ç´”ãªç´ æŠœãã¯è€ƒæ…®ã™ã‚‹ãŒæ­£ç¢ºã§ã¯ãªã„
+   * @param P æŒ‡æ‰‹ã‚’æŒ‡ã™ãƒ—ãƒ¬ã‚¤ãƒ¤
    */
   template <Player P>
   struct SelectSafePieces
@@ -29,7 +29,7 @@ namespace osl
 	assert(P == getOwner(src[i].first));
 	const Ptype ptype = getPtype(src[i].first);
 	const Position from = src[i].second;
-	if ((ptype == KING)	// ²¦¤ÏÌµ¾ò·ï¤Ç¤¤¤ì¤Æ¤ª¤¯
+	if ((ptype == KING)	// ç‹ã¯ç„¡æ¡ä»¶ã§ã„ã‚Œã¦ãŠã
 	    || (! move_classifier::KingOpenMove<P>::
 		isMember(state,ptype,from,target)))
 	{
@@ -38,7 +38,7 @@ namespace osl
       }
     }
     /**
-     * @param exceptFor ¤³¤³¤«¤é¤ÎÍø¤­¤Ï½ü³°
+     * @param exceptFor ã“ã“ã‹ã‚‰ã®åˆ©ãã¯é™¤å¤–
      */
     static void select(const NumEffectState& state, Position target,
 		       const PtypeOPositionVector& src,
@@ -49,7 +49,7 @@ namespace osl
 	assert(P == getOwner(src[i].first));
 	const Ptype ptype = getPtype(src[i].first);
 	const Position from = src[i].second;
-	if ((ptype == KING)	// ²¦¤ÏÌµ¾ò·ï¤Ç¤¤¤ì¤Æ¤ª¤¯
+	if ((ptype == KING)	// ç‹ã¯ç„¡æ¡ä»¶ã§ã„ã‚Œã¦ãŠã
 	    || (! move_classifier::KingOpenMove<P>::
 		isMember(state,ptype,from,target,except_for)))
 	{
@@ -61,7 +61,7 @@ namespace osl
   
   struct TakeBackValue
   {
-    /** effectTo ¤ËÍø¤­¤Î¤¢¤ë¶ğ¤òÁ´¤Æ½¸¤á¤ë */
+    /** effectTo ã«åˆ©ãã®ã‚ã‚‹é§’ã‚’å…¨ã¦é›†ã‚ã‚‹ */
     template <Player P>
     static void findEffectPieces(const NumEffectState& state, Position effect_to,
 				 PtypeOPositionVector& my_pieces, 
@@ -77,7 +77,7 @@ namespace osl
 	state.template forEachEffect<P,store_t>(effect_to, my_pieces_store);
       }
     }
-    /** move ¸å¤Ë move.to() ¤ËÍø¤­¤Î¤¢¤ë¶ğ¤òÁ´¤Æ½¸¤á¤ë */
+    /** move å¾Œã« move.to() ã«åˆ©ãã®ã‚ã‚‹é§’ã‚’å…¨ã¦é›†ã‚ã‚‹ */
     template <Player P>
     static void findEffectPiecesAfterMove(const NumEffectState& state, Move move, 
 					  PtypeOPositionVector& my_pieces, 
@@ -91,19 +91,19 @@ namespace osl
       StorePtypeOPosition my_pieces_store(&my_pieces, to);
       StorePtypeOPosition op_pieces_store(&op_pieces, to);
       {
-	// move¤Î·ë²ÌÌÜÅª¤Î¥Ş¥¹¤ÎÍø¤­¤¬ÊÑ¤ï¤ë¤Î¤òÄ´Àá
-	/** ¤³¤ÎÉôÊ¬¤Ï effect¤Î¼ïÎà¤Ë¤è¤Ã¤Æ¤Ï¹âÂ®¤Ëµá¤Ş¤ë¤«¤â¤·¤ì¤Ê¤¤ */
-	/** offset¤«¤éshort¤òµá¤á¤ë */
-	/** knight move¤Ï0¤Ë¤·¤¿¤¤¤¬¡¤Board_Table¤Ë¤ÏÂĞ±ş¤¹¤ë¤â¤Î¤Ï¤Ê¤¤ */
+	// moveã®çµæœç›®çš„ã®ãƒã‚¹ã®åˆ©ããŒå¤‰ã‚ã‚‹ã®ã‚’èª¿ç¯€
+	/** ã“ã®éƒ¨åˆ†ã¯ effectã®ç¨®é¡ã«ã‚ˆã£ã¦ã¯é«˜é€Ÿã«æ±‚ã¾ã‚‹ã‹ã‚‚ã—ã‚Œãªã„ */
+	/** offsetã‹ã‚‰shortã‚’æ±‚ã‚ã‚‹ */
+	/** knight moveã¯0ã«ã—ãŸã„ãŒï¼ŒBoard_Tableã«ã¯å¯¾å¿œã™ã‚‹ã‚‚ã®ã¯ãªã„ */
 	Offset shortOffset=Board_Table.getShortOffsetNotKnight(Offset32(to,from));
-	// knight¤Î¾ì¹ç¤ÏÊÑ¤ï¤é¤Ê¤¤
+	// knightã®å ´åˆã¯å¤‰ã‚ã‚‰ãªã„
 	if (! shortOffset.zero()){
 	  Piece p;
 	  for (Position pos=from-shortOffset; (p=state.getPieceAt(pos)).isEmpty();
 	       pos-=shortOffset)
 	    ;
 	  if (p.isOnBoardByOwner<P>()){
-	    // Íø¤­¤¢¤ê
+	    // åˆ©ãã‚ã‚Š
 	    const int moveMask=Ptype_Table.getMoveMask(p.ptype());
 	    Direction dir=Board_Table.getLongDirection<P>(Offset32(to,from));
 	    if ((moveMask&dirToMask(dir))!=0){
@@ -111,7 +111,7 @@ namespace osl
 	    }
 	  }
 	  else if (p.isOnBoardByOwner<Opponent>()){
-	    // Íø¤­¤¢¤ê
+	    // åˆ©ãã‚ã‚Š
 	    const int moveMask=Ptype_Table.getMoveMask(p.ptype());
 	    Direction dir=Board_Table.getLongDirection<P>(Offset32(from,to));
 	    if ((moveMask&dirToMask(dir))!=0){
@@ -131,17 +131,17 @@ namespace osl
     }
     
     /**
-     * PtypeOPositionVector ¤ò¤â¤È¤Ë¼è¤êÊÖ¤·ÃÍ¤ò·×»»¤¹¤ë
+     * PtypeOPositionVector ã‚’ã‚‚ã¨ã«å–ã‚Šè¿”ã—å€¤ã‚’è¨ˆç®—ã™ã‚‹
      * 
-     * FIXME: Íø¤­¤ò±ä¤Ğ¤¹¥³¡¼¥É¤òÆş¤ì¤ëÁ°¤Ë PtypeOPositionVector ¤ò 
-     * PtypeO,Position ¤Î¥Ù¥¯¥¿¤ËÊÑ¹¹¤¹¤ëÉ¬Í×¤¬¤¢¤ë¡¥ 
-     * computeDiffAfterMoveMulti ¤Ê¤É¤Ç¶ğ¤òÆ°¤«¤µ¤º¤Ë¡¤
-     * move ¸å¤Î¼è¤ê¹ç¤¤¤ò¹Í¤¨¤Æ¤¤¤ë»ş¤Ë¡¤piece.position() ¤¬É¬¤º¤·¤â
-     * ¼è¤ê¹ç¤¤¤Î¤¿¤á¤Îposition ¤Ç¤Ï¤Ê¤¤¤¿¤á¡¥
+     * FIXME: åˆ©ãã‚’å»¶ã°ã™ã‚³ãƒ¼ãƒ‰ã‚’å…¥ã‚Œã‚‹å‰ã« PtypeOPositionVector ã‚’ 
+     * PtypeO,Position ã®ãƒ™ã‚¯ã‚¿ã«å¤‰æ›´ã™ã‚‹å¿…è¦ãŒã‚ã‚‹ï¼ 
+     * computeDiffAfterMoveMulti ãªã©ã§é§’ã‚’å‹•ã‹ã•ãšã«ï¼Œ
+     * move å¾Œã®å–ã‚Šåˆã„ã‚’è€ƒãˆã¦ã„ã‚‹æ™‚ã«ï¼Œpiece.position() ãŒå¿…ãšã—ã‚‚
+     * å–ã‚Šåˆã„ã®ãŸã‚ã®position ã§ã¯ãªã„ãŸã‚ï¼
      *
-     * @param P alt(P) ¤«¤é¤Î¼è¤êÊÖ¤·
-     * @param target ¤³¤³¤Ë´Ø¤¹¤ë¼è¤êÊÖ¤·
-     * @param ptypeo target ¤Ë¤¢¤ë¤ÈÁÛÄê¤µ¤ì¤ë¶ğ
+     * @param P alt(P) ã‹ã‚‰ã®å–ã‚Šè¿”ã—
+     * @param target ã“ã“ã«é–¢ã™ã‚‹å–ã‚Šè¿”ã—
+     * @param ptypeo target ã«ã‚ã‚‹ã¨æƒ³å®šã•ã‚Œã‚‹é§’
      */
     template <Player P>
     static int computeValue(Position target, PtypeO ptypeO, 
@@ -195,10 +195,10 @@ namespace osl
     }
   };
 
-  /** P ¤¬ PTYPE ¤Î¶ğ¤ò¼è¤Ã¤¿»ş¤ÎÃÍ */
+  /** P ãŒ PTYPE ã®é§’ã‚’å–ã£ãŸæ™‚ã®å€¤ */
   template <Ptype PTYPE> inline int captureVal(Player P)
   {
-    // unpromote(PTYPE) ¤òÄê¿ô¤Çµá¤á¤é¤ì¤ì¤ĞÂ¨ÃÍ¤Ë½ĞÍè¤ë
+    // unpromote(PTYPE) ã‚’å®šæ•°ã§æ±‚ã‚ã‚‰ã‚Œã‚Œã°å³å€¤ã«å‡ºæ¥ã‚‹
     return Ptype_Eval_Table.captureValue(newPtypeO(alt(P),PTYPE));
   }
 } // namespace eval
@@ -211,18 +211,18 @@ computeDiffAfterMove(const NumEffectState& state, Move move)
   assert(P == state.getTurn());
   assert(state.isAlmostValidMove(move));
 
-  /** move.to() ¤ËÍø¤­¤Î¤¢¤ë¶ğ¤ò½¸¤á¤ë */
+  /** move.to() ã«åˆ©ãã®ã‚ã‚‹é§’ã‚’é›†ã‚ã‚‹ */
   PtypeOPositionVector my_pieces,op_pieces;
   /**
-   * move¤Î·ë²Ì, ±ä¤Ó¤ë¸ú¤­¤¬¤¢¤ë¤«
+   * moveã®çµæœ, å»¶ã³ã‚‹åŠ¹ããŒã‚ã‚‹ã‹
    */ 
   const Position from=move.from();
   const Position to=move.to();
   int val=0; 
   /**
-   * ¸½¾õ¤Ç¼«Ê¬¤ò½ü¤¯¤¹¤Ù¤Æ¤Î¶ğ
+   * ç¾çŠ¶ã§è‡ªåˆ†ã‚’é™¤ãã™ã¹ã¦ã®é§’
    */
-  if (from.isPieceStand()) // drop move¤Ï´ÊÃ±
+  if (from.isPieceStand()) // drop moveã¯ç°¡å˜
   {
     TakeBackValue::findEffectPieces<P>(state, to, 
 				       my_pieces, op_pieces);

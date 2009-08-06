@@ -17,7 +17,7 @@ PathEncodingTable()
 	const unsigned int l = random();
 	assert(l);
 	assert(h << 32);
-	// ¼êÈÖ¤òÉ½¸½¤¹¤ë¤¿¤á²¼°Ì1bit¤ò¤¢¤±¤Æ¤ª¤¯
+	// æ‰‹ç•ªã‚’è¡¨ç¾ã™ã‚‹ãŸã‚ä¸‹ä½1bitã‚’ã‚ã‘ã¦ãŠã
 	values[i][j][k] = (h << 32) + (l & (~1u));
       }
     }

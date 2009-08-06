@@ -29,7 +29,7 @@ namespace osl
 	return v1 >= v2;
       }
       /**
-       * @param value BLACK¤Î¤¿¤á¤ÎÃÍ
+       * @param value BLACKã®ãŸã‚ã®å€¤
        */
       static int convert(int value)
       {
@@ -55,7 +55,7 @@ namespace osl
 	return v1 <= v2;
       }
       /**
-       * @param value BLACK¤Î¤¿¤á¤ÎÃÍ
+       * @param value BLACKã®ãŸã‚ã®å€¤
        */
       static int convert(int value)
       {
@@ -99,7 +99,7 @@ namespace osl
     }
 
     /**
-     * player¤Ë¤È¤Ã¤Æ¤Á¤ç¤Ã¤È¹â¤¤ÃÍ
+     * playerã«ã¨ã£ã¦ã¡ã‚‡ã£ã¨é«˜ã„å€¤
      */
     inline int delta(Player p)
     {
@@ -111,7 +111,7 @@ namespace osl
     }
 
     /**
-     * @param value BLACK¤Î¤¿¤á¤ÎÃÍ
+     * @param value BLACKã®ãŸã‚ã®å€¤
      */
     inline int convert(Player P, int value)
     {
@@ -120,7 +120,7 @@ namespace osl
     }
 
     /**
-     * µÍ¤¬¤«¤é¤ó¤Ç¤¤¤Ê¤¤¶ÉÌÌ¤Ç¤ÎÄÌ¾ï¤ÎÉ¾²ÁÃÍ
+     * è©°ãŒã‹ã‚‰ã‚“ã§ã„ãªã„å±€é¢ã§ã®é€šå¸¸ã®è©•ä¾¡å€¤
      */
     template <class Eval>
     inline bool isConsistentValueForNormalState(int value)

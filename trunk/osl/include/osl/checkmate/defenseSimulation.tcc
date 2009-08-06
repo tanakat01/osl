@@ -36,7 +36,7 @@ namespace osl
       }
       void operator()(Position)
       {
-	Move escape_move; // ËÜÅö¤ÏÉÔÍ× interface Áı¤ä¤¹?
+	Move escape_move; // æœ¬å½“ã¯ä¸è¦ interface å¢—ã‚„ã™?
 	*result = (*prover).template proofEscape<P>
 	  (*state, new_key, new_path, oracle, escape_move, last_move);
       }

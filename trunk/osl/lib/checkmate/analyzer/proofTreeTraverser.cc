@@ -23,19 +23,19 @@ ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
 {
   assert(! analyzerStack.findNotLast(record));
   assert(! record->isVisited);
-  // stack Ãæ¤ËÍ¥±Û´Ø·¸¤¬¤¢¤ë¶ÉÌÌ¤¬¤¢¤ì¤Ğ¡¤ÉÔµÍ¤ÈÈ½ÃÇ¤¹¤ë¤³¤È¤¬ÂÅÅö¤À¤¬¡¤
-  // Í¥±Û´Ø·¸¤ò»È¤ï¤º¤ËÃµº÷¤·¤¿¾ì¹ç¤Ï¡¤¤½¤Î¤è¤¦¤Ê¾ÚÌÀÌÚ¤òÆÀ¤ë¤³¤È¤¬¤¢¤ë¤Î¤Ç
-  // ¤³¤³¤Ç¤Ï³ÎÇ§¤·¤Ê¤¤¡¥
+  // stack ä¸­ã«å„ªè¶Šé–¢ä¿‚ãŒã‚ã‚‹å±€é¢ãŒã‚ã‚Œã°ï¼Œä¸è©°ã¨åˆ¤æ–­ã™ã‚‹ã“ã¨ãŒå¦¥å½“ã ãŒï¼Œ
+  // å„ªè¶Šé–¢ä¿‚ã‚’ä½¿ã‚ãšã«æ¢ç´¢ã—ãŸå ´åˆã¯ï¼Œãã®ã‚ˆã†ãªè¨¼æ˜æœ¨ã‚’å¾—ã‚‹ã“ã¨ãŒã‚ã‚‹ã®ã§
+  // ã“ã“ã§ã¯ç¢ºèªã—ãªã„ï¼
 
-  // ¾ÚÌÀÌÚ¤Î¾ò·ï
+  // è¨¼æ˜æœ¨ã®æ¡ä»¶
   if (! record->proofDisproof().isCheckmateSuccess())
     throw CorruptCheckTable(record, "! isCheckmateSuccess in proof");
 
-  // »Ø¼ê¤¬¤Ê¤¤»ş¤Ï¿®ÍÑ
+  // æŒ‡æ‰‹ãŒãªã„æ™‚ã¯ä¿¡ç”¨
   if (record->moves.empty())
   {
     leaves.insert(record);
-    return;	// isproof ¤Ç¡¤Á°¤Î¼ê¤¬Æ¨¤²¤ë¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿»ş¤È¤«
+    return;	// isproof ã§ï¼Œå‰ã®æ‰‹ãŒé€ƒã’ã‚‹æ‰‹ã«ãªã£ã¦ã„ãªã‹ã£ãŸæ™‚ã¨ã‹
   }
   
   if (! visited.insert(record).second)
@@ -55,7 +55,7 @@ ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
     throw CorruptCheckTable(record, "best move not recorded");
 
   const CheckMoveList& l = record->moves;
-  // ¤³¤³¤ÏOrNode ¤Ê¤Î¤Ç¤É¤ì¤«°ì¤Ä¤òÁª¤Ö
+  // ã“ã“ã¯OrNode ãªã®ã§ã©ã‚Œã‹ä¸€ã¤ã‚’é¸ã¶
   for (CheckMoveList::const_iterator p=l.begin(); p!=l.end(); ++p)
   {
     const PathEncoding newPath(path, p->move);
@@ -81,7 +81,7 @@ ProofTreeTraverser::orNode(Move, const CheckHashRecord *record,
     }
   }
 
-  // ¾ÚÌÀ¤ËÉ¬Í×¤Ê»Ø¼ê¤ò¸«¤Ä¤±¤é¤ì¤Ê¤«¤Ã¤¿
+  // è¨¼æ˜ã«å¿…è¦ãªæŒ‡æ‰‹ã‚’è¦‹ã¤ã‘ã‚‰ã‚Œãªã‹ã£ãŸ
   std::cerr << "corrupt proof tree\n";
   throw CorruptCheckTable(record, "best move not found in proof or-node");
 }
@@ -102,14 +102,14 @@ ProofTreeTraverser::andNode(Move, const CheckHashRecord *record,
   assert(record->proofDisproof().isCheckmateSuccess());
   assert(! analyzerStack.findNotLast(record));
   assert(! record->isVisited);
-  // TODO: ÄÉµÚ path ¤Ë¤è¤Ã¤Æ¤ÏµÍ¤Ë¤Ê¤ë¥Î¡¼¥É¤òµÍ¤È°·¤Ã¤ÆÊÀ³²¤¬¤¢¤ë¥°
-  // ¥é¥Õ¤Ï¤¢¤ë¤«? ¤¢¤ë¤È¤¹¤ë¤È¥¢¥ë¥´¥ê¥º¥à¤ÎÊÑ¹¹¤¬É¬Í×
-  // 825´ıÉè¤Î104¼êÉÕ¶á¤Ç¤ª¤³¤ë
+  // TODO: è¿½åŠ path ã«ã‚ˆã£ã¦ã¯è©°ã«ãªã‚‹ãƒãƒ¼ãƒ‰ã‚’è©°ã¨æ‰±ã£ã¦å¼Šå®³ãŒã‚ã‚‹ã‚°
+  // ãƒ©ãƒ•ã¯ã‚ã‚‹ã‹? ã‚ã‚‹ã¨ã™ã‚‹ã¨ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã®å¤‰æ›´ãŒå¿…è¦
+  // 825æ£‹è­œã®104æ‰‹ä»˜è¿‘ã§ãŠã“ã‚‹
   // assert(! record->findLoop(path));
 
-  // stack Ãæ¤ËÍ¥±Û´Ø·¸¤¬¤¢¤ë¶ÉÌÌ¤¬¤¢¤ì¤Ğ¡¤ÉÔµÍ¤ÈÈ½ÃÇ¤¹¤ë¤³¤È¤¬ÂÅÅö¤À¤¬¡¤
-  // Í¥±Û´Ø·¸¤ò»È¤ï¤º¤ËÃµº÷¤·¤¿¾ì¹ç¤Ï¡¤¤½¤Î¤è¤¦¤Ê¾ÚÌÀÌÚ¤òÆÀ¤ë¤³¤È¤¬¤¢¤ë¤Î¤Ç
-  // ¤³¤³¤Ç¤Ï³ÎÇ§¤·¤Ê¤¤¡¥
+  // stack ä¸­ã«å„ªè¶Šé–¢ä¿‚ãŒã‚ã‚‹å±€é¢ãŒã‚ã‚Œã°ï¼Œä¸è©°ã¨åˆ¤æ–­ã™ã‚‹ã“ã¨ãŒå¦¥å½“ã ãŒï¼Œ
+  // å„ªè¶Šé–¢ä¿‚ã‚’ä½¿ã‚ãšã«æ¢ç´¢ã—ãŸå ´åˆã¯ï¼Œãã®ã‚ˆã†ãªè¨¼æ˜æœ¨ã‚’å¾—ã‚‹ã“ã¨ãŒã‚ã‚‹ã®ã§
+  // ã“ã“ã§ã¯ç¢ºèªã—ãªã„ï¼
 
   if (record->finalByDominance())
   {

@@ -2,7 +2,7 @@
 #define _MOVE_CLASSIFIER_CAN_ATTACK_IN_THREE_MOVES_TABLE
 
 /**
- * �ƶ�ˤĤ��ơ����� Position ���� 3������Ũ�̤� 5x5 ����˿����Ǥ��뤫�ɤ����Υơ��֥�
+ * 各駒について、ある Position から 3手以内に敵玉の 5x5 以内に侵入できるかどうかのテーブル
  */
 
 

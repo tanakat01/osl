@@ -11,8 +11,8 @@ namespace osl
   {
     class SimpleHashRecord;
     /**
-     * SimpleHashRecord** ¤Îstack. 
-     * ÀèÆ¬Í×ÁÇ¤Ïroot¤ò°ÕÌ£¤¹¤ë¡£
+     * SimpleHashRecord** ã®stack. 
+     * å…ˆé ­è¦ç´ ã¯rootã‚’æ„å‘³ã™ã‚‹ã€‚
      */
     class RecordStack
     {

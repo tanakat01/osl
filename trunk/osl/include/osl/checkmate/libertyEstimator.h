@@ -11,7 +11,7 @@ namespace osl
   {
     struct PureLibertyEstimator
     {
-      /** @return move ¸å¤Î¶Ì¤Î¤Ş¤ï¤ê¤ÎÍø¤­¤Î¤Ê¤¤¥Ş¥¹(¤ÎÍ½ÁÛ) */
+      /** @return move å¾Œã®ç‰ã®ã¾ã‚ã‚Šã®åˆ©ãã®ãªã„ãƒã‚¹(ã®äºˆæƒ³) */
       template <class State>
       static void attackH(Player attacker, const State& state, 
 			  King8Info info, Move move, 
@@ -24,7 +24,7 @@ namespace osl
 	  (state, info.libertyCount(), move, king_position, info);
 	disproof_number = 1;
       }
-      /** @return move ¸å¤Î¶Ì¤Î¤Ş¤ï¤ê¤ÎÍø¤­¤Î¤¢¤ë¥Ş¥¹(¤ÎÍ½ÁÛ) */
+      /** @return move å¾Œã®ç‰ã®ã¾ã‚ã‚Šã®åˆ©ãã®ã‚ã‚‹ãƒã‚¹(ã®äºˆæƒ³) */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
 			   unsigned int& proof_number, 
@@ -36,17 +36,17 @@ namespace osl
 
     };
     /**
-     * ¶Ì¤ÎÆ°¤±¤ë¾ì½ê¤ò´ğËÜ¤È¤·¤¿H¤Î¿äÄê.
-     * ¶ğ¤ò¼è¤ë/¼Î¤Æ¤ë¤Ê¤É¤âÂ¿¾¯¹ÍÎ¸¤¹¤ë.
+     * ç‰ã®å‹•ã‘ã‚‹å ´æ‰€ã‚’åŸºæœ¬ã¨ã—ãŸHã®æ¨å®š.
+     * é§’ã‚’å–ã‚‹/æ¨ã¦ã‚‹ãªã©ã‚‚å¤šå°‘è€ƒæ…®ã™ã‚‹.
      */
     struct LibertyEstimator
     {
 
-      /** ¹¶·âÂ¦¤Î move ¤ËÂĞ¤¹¤ë proof_number ¤È disproof_number ¤òÍ½ÁÛ¤¹¤ë */
+      /** æ”»æ’ƒå´ã® move ã«å¯¾ã™ã‚‹ proof_number ã¨ disproof_number ã‚’äºˆæƒ³ã™ã‚‹ */
       template <class State>
       static void attackH(Player attacker, const State&, King8Info, Move move, 
 			  unsigned int& proof_number, unsigned int& disproof_number);
-      /** ËÉ¸æÂ¦¤Î move ¤ËÂĞ¤¹¤ë proof_number ¤È disproof_number ¤òÍ½ÁÛ¤¹¤ë */
+      /** é˜²å¾¡å´ã® move ã«å¯¾ã™ã‚‹ proof_number ã¨ disproof_number ã‚’äºˆæƒ³ã™ã‚‹ */
       template <class State>
       static void defenseH(Player attacker, const State&, Move move, 
 			   unsigned int& proof_number, unsigned int& disproof_number);
@@ -65,7 +65,7 @@ attackH(Player attacker, const State& state, King8Info info, Move move,
   PureLibertyEstimator::attackH
     (attacker, state, info, move, proof_number, disproof_number);
 
-  // ¸ùºá¤Ï¤¢¤ë¤¬¡¤Â®¤¯¤Ê¤ëÌäÂê¤ÎÊı¤¬Â¿¤½¤¦
+  // åŠŸç½ªã¯ã‚ã‚‹ãŒï¼Œé€Ÿããªã‚‹å•é¡Œã®æ–¹ãŒå¤šãã†
   if (state.hasMultipleEffectBy(defender, move.to()))
     ++proof_number;
 
@@ -75,12 +75,12 @@ attackH(Player attacker, const State& state, King8Info info, Move move,
   const int defense_support = state.countEffect(defender,to);
   if ((attack_support + (from.isPieceStand() ? 1 : 0)) > defense_support)
   {
-    /** ¸ú¤­¤¬¾å²ó¤Ã¤Æ¤¤¤ì¤ĞÀè¤Ë¤ä¤Ã¤Æ¤ß¤ë */
+    /** åŠ¹ããŒä¸Šå›ã£ã¦ã„ã‚Œã°å…ˆã«ã‚„ã£ã¦ã¿ã‚‹ */
     disproof_number=2;
   }
   else if (move.capturePtype()!=PTYPE_EMPTY)
   {
-    /** ¶ğ¤ò¼è¤ë */
+    /** é§’ã‚’å–ã‚‹ */
     Ptype capturePtype=unpromote(move.capturePtype());
     if ((capturePtype == SILVER)
 	|| (capturePtype == GOLD))
@@ -105,7 +105,7 @@ void osl::checkmate::LibertyEstimator::
 defenseH(Player attacker, const State& state, Move move, 
 		 unsigned int& proof_number, unsigned int& disproof_number)
 {
-  /** capture¤Ï²ÁÃÍ¤¬¹â¤¤ */
+  /** captureã¯ä¾¡å€¤ãŒé«˜ã„ */
   if (move.capturePtype()!=PTYPE_EMPTY)
   {
     proof_number=2;

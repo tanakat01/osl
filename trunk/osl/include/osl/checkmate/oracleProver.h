@@ -14,8 +14,8 @@ namespace osl
   namespace checkmate
   {
     /**
-     * Simulation¤Ë¤è¤ëµÍ¤Î³ÎÇ§.
-     * ¹¶·âÂ¦¤ÏÎà»÷¶ÉÌÌ¤ÇµÍ¤á¤ë¼ê¤Î¤ß¤ò»î¤¹¡¥
+     * Simulationã«ã‚ˆã‚‹è©°ã®ç¢ºèª.
+     * æ”»æ’ƒå´ã¯é¡ä¼¼å±€é¢ã§è©°ã‚ã‚‹æ‰‹ã®ã¿ã‚’è©¦ã™ï¼
      */
     template <class Table>
     class OracleProver
@@ -36,8 +36,8 @@ namespace osl
       {
       }
       /** 
-       * oracle ¤Ë´ğ¤Å¤­µÍ¤á¤é¤ì¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë
-       * @param best_move µÍ¤à¾ì¹ç¤ËµÍ¤Ş¤¹¼ê¤Ç¾å½ñ¤­¤¹¤ë
+       * oracle ã«åŸºã¥ãè©°ã‚ã‚‰ã‚Œã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹
+       * @param best_move è©°ã‚€å ´åˆã«è©°ã¾ã™æ‰‹ã§ä¸Šæ›¸ãã™ã‚‹
        */
       template <Player Attacker>
       bool proofWin(state_t& state, const HashKey& key,
@@ -45,8 +45,8 @@ namespace osl
 		    ProofOracleAttack<Attacker> oracle, 
 		    Move& best_move);
       /** 
-       * oracle ¤Ë´ğ¤Å¤­µÍ¤ó¤Ç¤¤¤ë¤«¤É¤¦¤«¤òÈ½Äê¤¹¤ë
-       * @param state ¤Ë alt(Attacker) ¤ËÂĞ¤·¤Æ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤³¤È
+       * oracle ã«åŸºã¥ãè©°ã‚“ã§ã„ã‚‹ã‹ã©ã†ã‹ã‚’åˆ¤å®šã™ã‚‹
+       * @param state ã« alt(Attacker) ã«å¯¾ã—ã¦ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã“ã¨
        */
       template <Player Attacker>
       bool proofLose(state_t& state, const HashKey& key,
@@ -66,7 +66,7 @@ namespace osl
       template <Player P>
       void testFixedDepthDefense(CheckHashRecord *record, CheckMove&);
 
-      // ¥Æ¥¹¥È·ótemplate instantiation ÍÑÅÓ
+      // ãƒ†ã‚¹ãƒˆå…¼template instantiation ç”¨é€”
       bool proofWin(state_t& state, const PathEncoding& path,
 		    const CheckHashRecord *oracle, Move& best_move);
       bool proofLose(state_t& state, const PathEncoding& path,

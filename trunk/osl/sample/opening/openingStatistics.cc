@@ -129,8 +129,8 @@ void doMain(const std::string& file_name)
   typedef std::pair<int, int> state_depth_t;
   osl::stl::vector<state_depth_t> stateToVisit;
   stateToVisit.push_back(state_depth_t(book.getStartState(), 1)); // root is 1
-  // depth-1¼êÌÜ¤«¤édepth¼êÌÜ¤Îstate¡£depth¼êÌÜ¤Ï¤Ş¤À»Ø¤µ¤ì¤Æ¤¤¤Ê¤¤¡Ê¤³¤ì¤«
-  // ¤édepth¼êÌÜ¡Ë
+  // depth-1æ‰‹ç›®ã‹ã‚‰depthæ‰‹ç›®ã®stateã€‚depthæ‰‹ç›®ã¯ã¾ã æŒ‡ã•ã‚Œã¦ã„ãªã„ï¼ˆã“ã‚Œã‹
+  // ã‚‰depthæ‰‹ç›®ï¼‰
 
   typedef std::pair<int, int> eval_depth_t;
   std::deque<eval_depth_t> evals;
@@ -153,8 +153,8 @@ void doMain(const std::string& file_name)
 
     WMoveContainer moves = book.getMoves(stateIndex);
     
-    // ¼«Ê¬¡Êthe_player¡Ë¤Î¼êÈÖ¤Ç¤Ï¡¢ÎÉ¤¤¼ê¤Î¤ß»Ø¤¹
-    // Áê¼ê¤Ï¤É¤ó¤Ê¼ê¤ò»Ø¤·¤Æ¤¯¤ë¤«Ê¬¤«¤é¤Ê¤¤
+    // è‡ªåˆ†ï¼ˆthe_playerï¼‰ã®æ‰‹ç•ªã§ã¯ã€è‰¯ã„æ‰‹ã®ã¿æŒ‡ã™
+    // ç›¸æ‰‹ã¯ã©ã‚“ãªæ‰‹ã‚’æŒ‡ã—ã¦ãã‚‹ã‹åˆ†ã‹ã‚‰ãªã„
     if ( !moves.empty() &&
           ((the_player == osl::BLACK && depth % 2 == 1) ||
            (the_player == osl::WHITE && depth % 2 == 0)) )
@@ -211,7 +211,7 @@ void doMain(const std::string& file_name)
       continue;
     }
 
-    // ·ë²Ì¤ÎºÆ¸½À­¤ò¹â¤á¤ë¤¿¤á¡¢visit¤Î½çÈÖ¤ò·è¤á¤ë
+    // çµæœã®å†ç¾æ€§ã‚’é«˜ã‚ã‚‹ãŸã‚ã€visitã®é †ç•ªã‚’æ±ºã‚ã‚‹
     std::sort(moves.begin(), moves.end(), osl::record::opening::WMoveMoveSort());
 
     // recursively search the tree

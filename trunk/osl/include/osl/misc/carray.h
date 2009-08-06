@@ -16,10 +16,10 @@ namespace osl
   namespace misc
   {
   /**
-   * CArray ¤Î iterator.
-   * Ã±½ã¤ËT*¤ò»È¤¦¤È¡¤ if (iter == end()) ¤È½ñ¤¯¤Ù¤­¤È¤³¤í¤Ç
-   * ¥İ¥¤¥ó¥¿¤Î¤Ä¤â¤ê¤Ç if (iter) ¤È½ñ¤¤¤Æ¤·¤Ş¤Ã¤Æ¤âµ¤ÉÕ¤±¤Ê¤¤¤¿¤á¡¥
-   * TODO: boost ¤Ë¤Ê¤¤?
+   * CArray ã® iterator.
+   * å˜ç´”ã«T*ã‚’ä½¿ã†ã¨ï¼Œ if (iter == end()) ã¨æ›¸ãã¹ãã¨ã“ã‚ã§
+   * ãƒã‚¤ãƒ³ã‚¿ã®ã¤ã‚‚ã‚Šã§ if (iter) ã¨æ›¸ã„ã¦ã—ã¾ã£ã¦ã‚‚æ°—ä»˜ã‘ãªã„ãŸã‚ï¼
+   * TODO: boost ã«ãªã„?
    */
   template <typename T>
   struct CArrayIterator
@@ -71,7 +71,7 @@ namespace osl
   const CArrayIterator<T> operator-(const CArrayIterator<T>& iter, int diff) { 
     return iter + (-diff); 
   }
-  // T ¤È const T ¤Î°ã¤¤¤òµÛ¼ı¡¤¤½¤ì°Ê³°¤Ïcompile error ¤Ë¤Ê¤ë¤Ï¤º
+  // T ã¨ const T ã®é•ã„ã‚’å¸åï¼Œãã‚Œä»¥å¤–ã¯compile error ã«ãªã‚‹ã¯ãš
   template <class T, class T2>
   inline int operator-(CArrayIterator<T> l, CArrayIterator<T2> r)
   {
@@ -99,13 +99,13 @@ namespace osl
   }
 
   /**
-   * boost::array ¤Î¤Ş¤Í¡£operator[] ¤Ë assert ¤ò¤¤¤ì¤¿¤«¤Ã¤¿¤Î¤Ç¡£
+   * boost::array ã®ã¾ã­ã€‚operator[] ã« assert ã‚’ã„ã‚ŒãŸã‹ã£ãŸã®ã§ã€‚
    */
   template <typename T, size_t Capacity>
   class CArray
   {
   public:
-    /** {} ¤Ë¤è¤ë½é´ü²½¤òµö¤¹¤¿¤á¤Ë public ¤Ë¤·¤Æ¤ª¤¯ */
+    /** {} ã«ã‚ˆã‚‹åˆæœŸåŒ–ã‚’è¨±ã™ãŸã‚ã« public ã«ã—ã¦ãŠã */
     T elements[Capacity];
     typedef typename boost::remove_cv<T>::type T_simple;
   public:

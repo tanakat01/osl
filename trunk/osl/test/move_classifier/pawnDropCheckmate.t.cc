@@ -45,7 +45,7 @@ static
 bool isPawnCheckmate(const NumEffectState& sstate, Move m)
 {
   using namespace osl::checkmate;
-  // m ¤Ï²¦¼ê¤Ç¤¢¤ë¤³¤È
+  // m ã¯ç‹æ‰‹ã§ã‚ã‚‹ã“ã¨
   HashEffectState state(sstate);
   ApplyMoveOfTurn::doMove(state, m);
 
@@ -85,7 +85,7 @@ void PawnDropCheckmateTest::testBlock()
     "P-00AL\n"
     "+\n";
   NumEffectState sstate((CsaString(problem).getInitialState()));
-  // 62 ¤ËÊâ¤òÂÇ¤Ã¤Æ¤âÈô¼Ö¤ÎÍø¤­¤¬¾Ã¤¨¤ë¤¿¤áÂÇÊâµÍ¤Ç¤Ï¤Ê¤¤
+  // 62 ã«æ­©ã‚’æ‰“ã£ã¦ã‚‚é£›è»Šã®åˆ©ããŒæ¶ˆãˆã‚‹ãŸã‚æ‰“æ­©è©°ã§ã¯ãªã„
   const Position target = Position(6,2);
   CPPUNIT_ASSERT((! PawnDropCheckmate<BLACK>::
 		  isMember(sstate, PAWN, Position::STAND(), target)));
@@ -109,7 +109,7 @@ void PawnDropCheckmateTest::testKingExposure()
     "P-00AL\n"
     "+\n";
   NumEffectState sstate((CsaString(problem).getInitialState()));
-  // 92Êâ¤Ï¶â¤Ç¤È¤ì¤ë¤¬ÂÇÊâµÍ
+  // 92æ­©ã¯é‡‘ã§ã¨ã‚Œã‚‹ãŒæ‰“æ­©è©°
   const Position target = Position(9,2);
   const Move m = Move(target, PAWN, BLACK);
   CPPUNIT_ASSERT(isPawnCheckmate(sstate, m));

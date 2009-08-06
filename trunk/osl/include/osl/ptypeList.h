@@ -7,7 +7,7 @@
 #include <boost/static_assert.hpp>
 namespace osl
 {
-  /** Ptype ¤Î template ¤Ë¤è¤ë list */
+  /** Ptype ã® template ã«ã‚ˆã‚‹ list */
   namespace ptl{
 
     class NullPtype{
@@ -35,7 +35,7 @@ namespace osl
 
 
     template<Ptype T,class U>
-    // static assert¤ÇU¤¬
+    // static assertã§UãŒ
     struct PtypeList{
       BOOST_STATIC_ASSERT(IsPtypeList<U>::isPtypeList);
       static const Ptype value=T;
@@ -103,7 +103,7 @@ namespace osl
     const bool IsMember<PtypeList<T,U>,T >::value;
 
     /**
-     * ¾ò·ï¤òËş¤¿¤¹Ptype¤À¤±¤ò»Ä¤¹filter
+     * æ¡ä»¶ã‚’æº€ãŸã™Ptypeã ã‘ã‚’æ®‹ã™filter
      */
     template<class PTList,class CheckPtype> struct Filter;
 
@@ -130,7 +130,7 @@ namespace osl
     };
   
     /**
-     * basic¤Ê¤â¤Î¤À¤± 
+     * basicãªã‚‚ã®ã ã‘ 
      */
     struct CheckIsBasic{
       template<Ptype T>
@@ -141,7 +141,7 @@ namespace osl
   
     typedef Filter<PtypeListAll,CheckIsBasic>::Result PtypeListIsBasic;
     /**
-     * moveMask¤ò»ı¤Ä
+     * moveMaskã‚’æŒã¤
      */
     template<unsigned int moveMask>
     struct CheckHasMoveMask{

@@ -17,7 +17,7 @@ using namespace osl::checkmate;
 extern bool isShortTest;
 
 /**
- * ArrayCheckHashTable ¤ò»È¤¦¥Æ¥¹¥È
+ * ArrayCheckHashTable ã‚’ä½¿ã†ãƒ†ã‚¹ãƒˆ
  */
 struct CheckmateSearcherTestDfpn
   : public CppUnit::TestFixture 
@@ -296,28 +296,28 @@ void CheckmateSearcherTestDfpn::testLimit()
 
   table_t table(BLACK);
   Dfpn searcher; searcher.setTable(&table);
-  /* ¤¹¤°¤ËµÍ¤Ş¤Ê¤¤¤³¤È¤¬¤ï¤«¤ë¶ÉÌÌ¤òÆÉ¤à */
+  /* ã™ãã«è©°ã¾ãªã„ã“ã¨ãŒã‚ã‹ã‚‹å±€é¢ã‚’èª­ã‚€ */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
       =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
-  /* µÍ¤ß¤Î¥Á¥§¥Ã¥¯¤Ë»ş´Ö¤¬¤«¤«¤ë¶ÉÌÌ¤òÆÉ¤à */
+  /* è©°ã¿ã®ãƒã‚§ãƒƒã‚¯ã«æ™‚é–“ãŒã‹ã‹ã‚‹å±€é¢ã‚’èª­ã‚€ */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
       =searcher.hasCheckmateMove(state1,state1.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
   }
-  /* ¤¹¤°¤ËµÍ¤Ş¤Ê¤¤¤³¤È¤¬¤ï¤«¤ë¶ÉÌÌ¤òÆÉ¤à */
+  /* ã™ãã«è©°ã¾ãªã„ã“ã¨ãŒã‚ã‹ã‚‹å±€é¢ã‚’èª­ã‚€ */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
       =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
-  /* µÍ¤ß¤Î¥Á¥§¥Ã¥¯¤Ë»ş´Ö¤¬¤«¤«¤ë¶ÉÌÌ¤òÆÉ¤à */
+  /* è©°ã¿ã®ãƒã‚§ãƒƒã‚¯ã«æ™‚é–“ãŒã‹ã‹ã‚‹å±€é¢ã‚’èª­ã‚€ */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof

@@ -91,7 +91,7 @@ namespace osl
       CArray<BoardMask, Position::SIZE> data;
     public:
       BoardMaskTable5x5();
-      /** pÃæ¿´¤Î5x5 ¤ÎÈÏ°Ï¤Îbit¤òÎ©¤Æ¤¿¤â¤Î, centering¤Ê¤·*/
+      /** pä¸­å¿ƒã®5x5 ã®ç¯„å›²ã®bitã‚’ç«‹ã¦ãŸã‚‚ã®, centeringãªã—*/
       const BoardMask& mask(Position p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable5x5 Board_Mask_Table5x5;
@@ -101,7 +101,7 @@ namespace osl
       CArray<BoardMask, Position::SIZE> data;
     public:
       BoardMaskTable3x3();
-      /** pÃæ¿´¤Î3x3 ¤ÎÈÏ°Ï¤Îbit¤òÎ©¤Æ¤¿¤â¤Î, centering¤Ê¤·*/
+      /** pä¸­å¿ƒã®3x3 ã®ç¯„å›²ã®bitã‚’ç«‹ã¦ãŸã‚‚ã®, centeringãªã—*/
       const BoardMask& mask(Position p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable3x3 Board_Mask_Table3x3;
@@ -111,7 +111,7 @@ namespace osl
       CArray<BoardMask, Position::SIZE> data;
     public:
       BoardMaskTable5x3Center();
-      /** pÃæ¿´¤Î5x3 ¤ÎÈÏ°Ï¤Îbit¤òÎ©¤Æ¤¿¤â¤Î, centering*/
+      /** pä¸­å¿ƒã®5x3 ã®ç¯„å›²ã®bitã‚’ç«‹ã¦ãŸã‚‚ã®, centering*/
       const BoardMask& mask(Position p) const { return data[p.index()]; }
     };
     extern const BoardMaskTable5x3Center Board_Mask_Table5x3_Center;

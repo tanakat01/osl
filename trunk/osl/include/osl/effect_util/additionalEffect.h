@@ -11,7 +11,7 @@ namespace osl
   {
     using container::PieceVector;
     /**
-     * ÄÉ²ÃÍø¤­¤òµá¤á¤ë
+     * è¿½åŠ åˆ©ãã‚’æ±‚ã‚ã‚‹
      */
     struct AdditionalEffect
     {
@@ -24,22 +24,22 @@ namespace osl
 		       Player attack);
     public:
       /**
-       * target ¤Ë attack ¤ÎÄÉ²ÃÍø¤­¤¬°ì¤Ä¤Ç¤â¤¢¤ë¤«¡¥
-       * Áê¼ê¤Î±ÆÍø¤­¤¬Àè¤Ë¤¢¤ë¾ì¹ç¤ÏÂĞ¾İ¤È¤·¤Ê¤¤¡¥
+       * target ã« attack ã®è¿½åŠ åˆ©ããŒä¸€ã¤ã§ã‚‚ã‚ã‚‹ã‹ï¼
+       * ç›¸æ‰‹ã®å½±åˆ©ããŒå…ˆã«ã‚ã‚‹å ´åˆã¯å¯¾è±¡ã¨ã—ãªã„ï¼
        */
       static bool hasEffect(const NumEffectState&, Position target, 
 			    Player attack);
       static bool hasEffectStable(const NumEffectState&, Position target, 
 				  Player attack);
       /**
-       * target ¤Ë attack ¤ÎÄÉ²ÃÍø¤­¤òÆó¤Ä¤Ş¤Ç¿ô¤¨¤ë.
-       * Áê¼ê¤Î±ÆÍø¤­¤Î¶ğ°Ê¹ß¤ÏÂĞ¾İ¤È¤·¤Ê¤¤¡¥
+       * target ã« attack ã®è¿½åŠ åˆ©ãã‚’äºŒã¤ã¾ã§æ•°ãˆã‚‹.
+       * ç›¸æ‰‹ã®å½±åˆ©ãã®é§’ä»¥é™ã¯å¯¾è±¡ã¨ã—ãªã„ï¼
        */
       static int count2(const NumEffectState&, Position target, 
 			      Player attack);
       /**
-       * target ¤ËÂĞ¤¹¤ëÄÉ²ÃÍø¤­¤Î¤¢¤ë Piece ¤ò black, white ¤Ëµá¤á¤ë.
-       * [*] +KI -HI +HI ¤Î¾ì¹ç¡¤-HI¤â+HI¤â¥«¥¦¥ó¥È.
+       * target ã«å¯¾ã™ã‚‹è¿½åŠ åˆ©ãã®ã‚ã‚‹ Piece ã‚’ black, white ã«æ±‚ã‚ã‚‹.
+       * [*] +KI -HI +HI ã®å ´åˆï¼Œ-HIã‚‚+HIã‚‚ã‚«ã‚¦ãƒ³ãƒˆ.
        */
       static void find(const NumEffectState&, Position target, 
 		       PieceVector& black, PieceVector& white);

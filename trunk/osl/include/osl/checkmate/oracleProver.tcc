@@ -16,13 +16,13 @@
 #include "osl/effect_util/effectUtil.h"
 
 
-// ÉÔÊÑ¾ò·ï: (! record->needMoveGeneration()) ¤Î»ş¤Ï¼êÀ¸À®¤¬½ªÎ»¤·¤Æ¤¤¤ë¤³¤È
+// ä¸å¤‰æ¡ä»¶: (! record->needMoveGeneration()) ã®æ™‚ã¯æ‰‹ç”ŸæˆãŒçµ‚äº†ã—ã¦ã„ã‚‹ã“ã¨
 namespace osl
 {
   namespace checkmate
   {
     /**
-     * OracleProver::defense ¤ò¸Æ¤Öhelper
+     * OracleProver::defense ã‚’å‘¼ã¶helper
      */
     template <Player P, class Prover>
     struct OracleProverDefense
@@ -43,7 +43,7 @@ namespace osl
     };
 
     /**
-     * OracleProver::attack ¤ò¸Æ¤Öhelper
+     * OracleProver::attack ã‚’å‘¼ã¶helper
      */
     template <Player P, class Prover>
     struct OracleProverAttack
@@ -172,7 +172,7 @@ testFixedDepthAttack(CheckHashRecord *record, Move guide)
   }
   else if (pdp.isCheckmateFail())
   {
-    // È¿¾Ú¶ğ¤¬¤¢¤ì¤ĞÅĞÏ¿¤Ç¤­¤ë
+    // åè¨¼é§’ãŒã‚ã‚Œã°ç™»éŒ²ã§ãã‚‹
   }
   else
   {
@@ -199,7 +199,7 @@ testFixedDepthDefense(CheckHashRecord *record, CheckMove& next_move)
   }
   else if (pdp.isCheckmateFail())
   {
-    // È¿¾Ú¶ğ¤¬¤¢¤ì¤ĞÅĞÏ¿¤Ç¤­¤ë
+    // åè¨¼é§’ãŒã‚ã‚Œã°ç™»éŒ²ã§ãã‚‹
   }
   else
   {
@@ -229,7 +229,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
 #ifdef CHECKMATE_DEBUG
   const Position targetKingPosition
     =(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  check_assert(! state->hasEffectBy(P,targetKingPosition)); // Æ¨¤²¤ë¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿
+  check_assert(! state->hasEffectBy(P,targetKingPosition)); // é€ƒã’ã‚‹æ‰‹ã«ãªã£ã¦ã„ãªã‹ã£ãŸ
 #endif
   if (record->needMoveGeneration())
   {
@@ -284,7 +284,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
   HashKey new_key;
   PathEncoding new_path;
 
-  if (! record->hasBestMove()) // ¹çË¡¤Ê²¦¼ê¤Ç¤Ê¤«¤Ã¤¿¾ì¹ç¤Ê¤É
+  if (! record->hasBestMove()) // åˆæ³•ãªç‹æ‰‹ã§ãªã‹ã£ãŸå ´åˆãªã©
     goto failure_end;
 
   check_assert(record->hasBestMove()
@@ -342,7 +342,7 @@ attack(CheckHashRecord *record, ProofOracleAttack<P> oracle)
     }
     if (! pdp.isFinal())
     {
-      // ÂÇÊâµÍ¤«ÉÔµÍ¤Ï½ü¤¯
+      // æ‰“æ­©è©°ã‹ä¸è©°ã¯é™¤ã
       best_move_proof = pdp.proof();
       best_move_disproof = pdp.disproof();
     }
@@ -387,8 +387,8 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 #ifndef NDEBUG
   const Position attack_king_position=(*state).template getKingPosition<P>();
   const Position defense_king_position=(*state).template getKingPosition<PlayerTraits<P>::opponent>();
-  // ²¦¼ê¤ò¤«¤±¤¿¤é¼«¶Ì¤¬¼è¤é¤ì¤ë¾õÂÖ or ²¦¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤«¤Ã¤¿¾ì¹ç
-  // º£¤Ï¤Ê¤¤¤Ï¤º
+  // ç‹æ‰‹ã‚’ã‹ã‘ãŸã‚‰è‡ªç‰ãŒå–ã‚‰ã‚Œã‚‹çŠ¶æ…‹ or ç‹æ‰‹ã«ãªã£ã¦ã„ãªã‹ã£ãŸå ´åˆ
+  // ä»Šã¯ãªã„ã¯ãš
   check_assert((attack_king_position.isPieceStand()
 		|| ! state->hasEffectBy(alt(P),attack_king_position))
 	       && state->hasEffectBy(P,defense_king_position));
@@ -410,14 +410,14 @@ defense(CheckHashRecord *record, ProofOracleDefense<P> oracle)
 			     record->proofDisproof().disproof());
   }
 examine_moves:
-  int proved = 0;		// ¤³¤Î¥ë¡¼¥×¤Ç¾ÚÌÀ¤¬È½ÌÀ¤·¤¿¿ô
-  unsigned int sum_proof = 0;	// ¾ÚÌÀ¼ºÇÔ¤¬¤¢¤Ã¤¿¤«¤É¤¦¤«¤Ë¤â»È¤¦
+  int proved = 0;		// ã“ã®ãƒ«ãƒ¼ãƒ—ã§è¨¼æ˜ãŒåˆ¤æ˜ã—ãŸæ•°
+  unsigned int sum_proof = 0;	// è¨¼æ˜å¤±æ•—ãŒã‚ã£ãŸã‹ã©ã†ã‹ã«ã‚‚ä½¿ã†
   unsigned int min_disproof = ProofDisproof::DISPROOF_LIMIT;
   for (CheckMoveList::iterator p=record->moves.begin(); 
        p!=record->moves.end(); ++p)
   {
     check_assert(p->move.player() == alt(P));
-    if (! record->filter.isTarget(p->flags)) // Ãæ¹ç¤Ê¤É
+    if (! record->filter.isTarget(p->flags)) // ä¸­åˆãªã©
       continue;
 
     HashKey new_key = key.newHashWithMove(p->move);

@@ -12,11 +12,11 @@ namespace osl
     struct UnblockableCheck
     {
       /**
-       * target ¤Î²¦¤Ë¹ç¶ğ²ÄÇ½¤Ç¤Ê¤¤²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤«¤É¤¦¤«.
-       * - Î¾²¦¼ê => ¿¿
-       * - unblockable ¤ÊÍø¤­¤À¤± => ¿¿
-       * - blockable ¤ÊÍø¤­¤À¤± => µ¶
-       * - ²¦¼ê¤Ç¤Ê¤¤ => µ¶
+       * target ã®ç‹ã«åˆé§’å¯èƒ½ã§ãªã„ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹.
+       * - ä¸¡ç‹æ‰‹ => çœŸ
+       * - unblockable ãªåˆ©ãã ã‘ => çœŸ
+       * - blockable ãªåˆ©ãã ã‘ => å½
+       * - ç‹æ‰‹ã§ãªã„ => å½
        */
       static bool isMember(Player target, const NumEffectState& state)
       {

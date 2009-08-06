@@ -34,7 +34,7 @@ namespace osl
      *   - decrease ratio of re-extension of interior nodes
      * - evaluation functions
      *   - more pieces -> less proof number (Kishimoto)
-     * @param Table SimpleCheckHashTable ¤È¤« ArrayCheckHashTable ¤Ê¤É
+     * @param Table SimpleCheckHashTable ã¨ã‹ ArrayCheckHashTable ãªã©
      */
     template<class Table=CheckHashTable, 
 	     class HEstimator=LibertyEstimator, class CostEstimator=PieceCost>
@@ -44,26 +44,26 @@ namespace osl
       typedef NumEffectState state_t;
       typedef Table table_t;
     private:
-      state_t *state;		// acquaintance, delete ¤·¤Ê¤¤¤³¤È
+      state_t *state;		// acquaintance, delete ã—ãªã„ã“ã¨
       Table& table;
       FixedDepthSearcher fixed_searcher;
       HashKey key;
       PathEncoding path;
       int depth;
-      /** ¸½ºß¤ÎÃµº÷¤Ç¾ÃÈñ¤·¤¿¥Î¡¼¥É¿ô */
+      /** ç¾åœ¨ã®æ¢ç´¢ã§æ¶ˆè²»ã—ãŸãƒãƒ¼ãƒ‰æ•° */
       size_t node_count;
-      /** ¸½ºß¤ÎÃµº÷¤Ç¾ÃÈñ²ÄÇ½¤Ê¥Î¡¼¥É¿ô */
+      /** ç¾åœ¨ã®æ¢ç´¢ã§æ¶ˆè²»å¯èƒ½ãªãƒãƒ¼ãƒ‰æ•° */
       size_t search_node_limit;
-      /** object¤¬À¸À®¤µ¤ì¤Æ¤«¤é¾ÃÈñ¤·¤¿¥Î¡¼¥É¿ô */
+      /** objectãŒç”Ÿæˆã•ã‚Œã¦ã‹ã‚‰æ¶ˆè²»ã—ãŸãƒãƒ¼ãƒ‰æ•° */
       size_t total_node_count;
-      /** object¤¬À¸À®¤µ¤ì¤Æ¤«¤é¾ÃÈñ²ÄÇ½¤Ê¥Î¡¼¥É¿ô */
+      /** objectãŒç”Ÿæˆã•ã‚Œã¦ã‹ã‚‰æ¶ˆè²»å¯èƒ½ãªãƒãƒ¼ãƒ‰æ•° */
       const size_t total_node_limit;
       bool verbose_destructor;
       const Player attacker;
       void clearNodeCount() { total_node_count+=node_count; node_count=0; }
     public:
       /**
-       * @param attacker ¹¶·âÂ¦¥×¥ì¥¤¥ä¡¼ (¥ª¥Ö¥¸¥§¥¯¥È¤Ï¥×¥ì¥¤¥äÀìÍÑ)
+       * @param attacker æ”»æ’ƒå´ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ (ã‚ªãƒ–ã‚¸ã‚§ã‚¯ãƒˆã¯ãƒ—ãƒ¬ã‚¤ãƒ¤å°‚ç”¨)
        */
       CheckmateSearcher(Player attacker, Table& t,
 			size_t limit=CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT);
@@ -73,10 +73,10 @@ namespace osl
       bool verbose() const { return verbose_destructor; }
       void setVerbose(bool verbose=true) { verbose_destructor = verbose; }
       /**
-       * state¤¬P¤«¤éµÍ¤à¶ÉÌÌ¤«¤òÊÖ¤¹.
-       * state¤Î¼êÈÖ¤ÏP¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
-       * @param search_node_limit Ãµº÷¤¹¤ënode¿ô¤ÎÌÜ°Â
-       * Success¤Î»ş¤Ïbest_move¤Ë¤½¤Î¼ê¤ò
+       * stateãŒPã‹ã‚‰è©°ã‚€å±€é¢ã‹ã‚’è¿”ã™.
+       * stateã®æ‰‹ç•ªã¯Pã¨ä¸€è‡´ã—ã¦ã„ã‚‹ã¨ã„ã†å‰æ
+       * @param search_node_limit æ¢ç´¢ã™ã‚‹nodeæ•°ã®ç›®å®‰
+       * Successã®æ™‚ã¯best_moveã«ãã®æ‰‹ã‚’
        */
       template <Player P>
       const ProofDisproof
@@ -93,13 +93,13 @@ namespace osl
 	  return hasCheckmateMove<WHITE>(state, key, path, limit, best_move);
       }
       /**
-       * state¤¬P¤Ë¤è¤Ã¤ÆµÍ¤ó¤Ç¤¤¤ë¶ÉÌÌ¤«¤òÊÖ¤¹
-       * º£¤Î¤È¤³¤íÂÇ¤ÁÊâµÍ¤á¤Ë¤ÏÂĞ±ş¤·¤Æ¤¤¤Ê¤¤
-       * ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤»ş¤Ë¤Ï¸Æ¤Ğ¤Ê¤¤
-       * state¤Î¼êÈÖ¤Ïalt(P)¤È°ìÃ×¤·¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
-       * state¤ÏP¤Ë¤è¤Ã¤Æ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë¤È¤¤¤¦Á°Äó
-       * @param search_node_limit Ãµº÷¤¹¤ënode¿ô¤ÎÌÜ°Â
-       * @param last_move ÂÇ¤ÁÊâµÍ¤á¤ÎÈ½Äê¤ËÉ¬Í×
+       * stateãŒPã«ã‚ˆã£ã¦è©°ã‚“ã§ã„ã‚‹å±€é¢ã‹ã‚’è¿”ã™
+       * ä»Šã®ã¨ã“ã‚æ‰“ã¡æ­©è©°ã‚ã«ã¯å¯¾å¿œã—ã¦ã„ãªã„
+       * ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„æ™‚ã«ã¯å‘¼ã°ãªã„
+       * stateã®æ‰‹ç•ªã¯alt(P)ã¨ä¸€è‡´ã—ã¦ã„ã‚‹ã¨ã„ã†å‰æ
+       * stateã¯Pã«ã‚ˆã£ã¦ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹ã¨ã„ã†å‰æ
+       * @param search_node_limit æ¢ç´¢ã™ã‚‹nodeæ•°ã®ç›®å®‰
+       * @param last_move æ‰“ã¡æ­©è©°ã‚ã®åˆ¤å®šã«å¿…è¦
        */
       template <Player P>
       const ProofDisproof
@@ -116,24 +116,24 @@ namespace osl
 	  return hasEscapeMove<WHITE>(state, key, path, limit, last_move);
       }
       /**
-       * attackÂ¦
-       * @param record ¤½¤Î¥Î¡¼¥É¤Î CheckHashRecord ¤Î¥Ç¡¼¥¿
-       *   0 °Ê³°¤ÇÅÏ¤¹¤È attack ¤ÎÃæ¤Ç¥Æ¡¼¥Ö¥ë¤ò¤Ò¤«¤º¤ËÍøÍÑ¤¹¤ë
-       *   0 ¤ÇÅÏ¤¹¤È attack ¤ÎÃæ¤Ç¿·¤¿¤Ë¥ì¥³¡¼¥É¤òºî¤Ã¤¿¾ì¹ç¤½¤Î¥İ¥¤¥ó¥¿¤¬µ¢¤ë
-       *   ¥İ¥¤¥ó¥¿¤Î»²¾È¤Ê¤Î¤ÇÃí°Õ
-       *   ProofDisproof ¤Ï record->proofDisproof() ¤Ë³ÊÇ¼¤µ¤ì¤Æµ¢¤ë
-       * @param parent ¿Æ¥Î¡¼¥É¤Î¥İ¥¤¥ó¥¿¡£¹çÎ®¥Á¥§¥Ã¥¯ÍÑ¡£
+       * attackå´
+       * @param record ãã®ãƒãƒ¼ãƒ‰ã® CheckHashRecord ã®ãƒ‡ãƒ¼ã‚¿
+       *   0 ä»¥å¤–ã§æ¸¡ã™ã¨ attack ã®ä¸­ã§ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ã²ã‹ãšã«åˆ©ç”¨ã™ã‚‹
+       *   0 ã§æ¸¡ã™ã¨ attack ã®ä¸­ã§æ–°ãŸã«ãƒ¬ã‚³ãƒ¼ãƒ‰ã‚’ä½œã£ãŸå ´åˆãã®ãƒã‚¤ãƒ³ã‚¿ãŒå¸°ã‚‹
+       *   ãƒã‚¤ãƒ³ã‚¿ã®å‚ç…§ãªã®ã§æ³¨æ„
+       *   ProofDisproof ã¯ record->proofDisproof() ã«æ ¼ç´ã•ã‚Œã¦å¸°ã‚‹
+       * @param parent è¦ªãƒãƒ¼ãƒ‰ã®ãƒã‚¤ãƒ³ã‚¿ã€‚åˆæµãƒã‚§ãƒƒã‚¯ç”¨ã€‚
        */
       template <Player P>
       void attack(unsigned int proofLimit, unsigned int disproofLimit, 
 		  CheckHashRecord *parent, CheckHashRecord *record);
       /**
-       * µÍ¤ß¤òÆ¨¤ì¤ë¼ê
-       * alt(P)¤Ë¤è¤ë
-       * @param record ¤½¤Î¥Î¡¼¥É¤Î CheckHashRecord ¤Î¥Ç¡¼¥¿
-       *   0 °Ê³°¤ÇÅÏ¤¹¤È attack ¤ÎÃæ¤Ç¥Æ¡¼¥Ö¥ë¤ò¤Ò¤«¤º¤ËÍøÍÑ¤¹¤ë
-       *   0 ¤ÇÅÏ¤¹¤È attack ¤ÎÃæ¤Ç¿·¤¿¤Ë¥ì¥³¡¼¥É¤òºî¤Ã¤¿¾ì¹ç¤½¤Î¥İ¥¤¥ó¥¿¤¬µ¢¤ë
-       *   ProofDisproof ¤Ï record->proofDisproof() ¤Ë³ÊÇ¼¤µ¤ì¤Æµ¢¤ë
+       * è©°ã¿ã‚’é€ƒã‚Œã‚‹æ‰‹
+       * alt(P)ã«ã‚ˆã‚‹
+       * @param record ãã®ãƒãƒ¼ãƒ‰ã® CheckHashRecord ã®ãƒ‡ãƒ¼ã‚¿
+       *   0 ä»¥å¤–ã§æ¸¡ã™ã¨ attack ã®ä¸­ã§ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ã²ã‹ãšã«åˆ©ç”¨ã™ã‚‹
+       *   0 ã§æ¸¡ã™ã¨ attack ã®ä¸­ã§æ–°ãŸã«ãƒ¬ã‚³ãƒ¼ãƒ‰ã‚’ä½œã£ãŸå ´åˆãã®ãƒã‚¤ãƒ³ã‚¿ãŒå¸°ã‚‹
+       *   ProofDisproof ã¯ record->proofDisproof() ã«æ ¼ç´ã•ã‚Œã¦å¸°ã‚‹
        */
       template <Player P>
       void defense(unsigned int proofLimit, unsigned int disproofLimit,
@@ -142,16 +142,16 @@ namespace osl
       const table_t& getTable() const { return table; }
     private:
       /**
-       * attack ¤Î½àÈ÷: ½é¤á¤ÆË¬¤ì¤ë¶ÉÌÌ¤Ç¡¢¹çÎ®¥Á¥§¥Ã¥¯¡¢¥Ç¡¼¥¿³ÎÊİ¡¢¼êÀ¸À®¤Ê¤É¤ò¹Ô¤¦
-       * @param record ¸Æ¤Ó½Ğ¤·»ş¤Ï0, ¸Æ¤Ó½Ğ¤·¸å¤Ï³ÎÊİ¤·¤¿¥Ç¡¼¥¿¤Ø¤Î¥İ¥¤¥ó¥¿
-       * @return true ¤Ê¤élimit over
+       * attack ã®æº–å‚™: åˆã‚ã¦è¨ªã‚Œã‚‹å±€é¢ã§ã€åˆæµãƒã‚§ãƒƒã‚¯ã€ãƒ‡ãƒ¼ã‚¿ç¢ºä¿ã€æ‰‹ç”Ÿæˆãªã©ã‚’è¡Œã†
+       * @param record å‘¼ã³å‡ºã—æ™‚ã¯0, å‘¼ã³å‡ºã—å¾Œã¯ç¢ºä¿ã—ãŸãƒ‡ãƒ¼ã‚¿ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+       * @return true ãªã‚‰limit over
        */
       template <Player P>
       bool setUpAttackNode(CheckHashRecord *record);
       /**
-       * defense ¤Î½àÈ÷: ½é¤á¤ÆË¬¤ì¤ë¶ÉÌÌ¤Ç¡¢¹çÎ®¥Á¥§¥Ã¥¯¡¢¥Ç¡¼¥¿³ÎÊİ¡¢¼êÀ¸À®¤Ê¤É¤ò¹Ô¤¦
-       * @param record ¸Æ¤Ó½Ğ¤·»ş¤Ï0, ¸Æ¤Ó½Ğ¤·¸å¤Ï³ÎÊİ¤·¤¿¥Ç¡¼¥¿¤Ø¤Î¥İ¥¤¥ó¥¿
-       * @return true ¤Ê¤élimit over
+       * defense ã®æº–å‚™: åˆã‚ã¦è¨ªã‚Œã‚‹å±€é¢ã§ã€åˆæµãƒã‚§ãƒƒã‚¯ã€ãƒ‡ãƒ¼ã‚¿ç¢ºä¿ã€æ‰‹ç”Ÿæˆãªã©ã‚’è¡Œã†
+       * @param record å‘¼ã³å‡ºã—æ™‚ã¯0, å‘¼ã³å‡ºã—å¾Œã¯ç¢ºä¿ã—ãŸãƒ‡ãƒ¼ã‚¿ã¸ã®ãƒã‚¤ãƒ³ã‚¿
+       * @return true ãªã‚‰limit over
        */
       template <Player P>
       bool setUpDefenseNode(CheckHashRecord *record);

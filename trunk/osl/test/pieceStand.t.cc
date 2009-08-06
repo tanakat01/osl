@@ -144,7 +144,7 @@ void PieceStandTest::testSet()
   for (int i=KING; i<=PTYPE_MAX; ++i)
   {
     const Ptype pi = (Ptype)i;
-    const unsigned int num =	// »ý¶ð¤Ë¤Ê¤ëºÇÂç¤Î¸Ä¿ô
+    const unsigned int num =	// æŒé§’ã«ãªã‚‹æœ€å¤§ã®å€‹æ•°
       Ptype_Table.getIndexLimit(pi) - Ptype_Table.getIndexMin(pi);
     CPPUNIT_ASSERT_EQUAL(0u, pieces.get(pi));
     pieces.add(pi, num);

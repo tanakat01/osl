@@ -15,12 +15,12 @@ namespace osl
     class
     NtesukiSimulationSearcher
     {
-      /** ¸½ºß¤Ş¤Ç¤Ë²¿¥Î¡¼¥ÉÆÉ¤ó¤À¤« */
+      /** ç¾åœ¨ã¾ã§ã«ä½•ãƒãƒ¼ãƒ‰èª­ã‚“ã ã‹ */
       unsigned int node_count;
-      /** ·Ğ²á¤ò¤É¤³¤Ş¤ÇÉ½¼¨¤¹¤ë¤« */
+      /** çµŒéã‚’ã©ã“ã¾ã§è¡¨ç¤ºã™ã‚‹ã‹ */
       bool verbose;
 
-      /** Simulation ·ë²Ì¤ÎÅı·× */
+      /** Simulation çµæœã®çµ±è¨ˆ */
       unsigned int proof_count;
       unsigned int proof_success_count;
       unsigned int light_proof_success_count;
@@ -65,7 +65,7 @@ namespace osl
       }
       
       /**
-       * Proof ¹¶·â¤Ë´Ø¤¹¤ë·×»»
+       * Proof æ”»æ’ƒã«é–¢ã™ã‚‹è¨ˆç®—
        */
       template <Player P>
       void attackForProof(NtesukiRecord* record,
@@ -73,7 +73,7 @@ namespace osl
 			  const unsigned int passLeft,
 			  const Move last_move);
       /**
-       * Disproof ËÉ¸æ¤Ë´Ø¤¹¤ë·×»»
+       * Disproof é˜²å¾¡ã«é–¢ã™ã‚‹è¨ˆç®—
        */
       template <Player P>
       void defenseForProof(NtesukiRecord* record,
@@ -81,7 +81,7 @@ namespace osl
 			   const unsigned int passLeft,
 			   const Move last_move);
       /**
-       * Disproof ¹¶·â¤Ë´Ø¤¹¤ë·×»»
+       * Disproof æ”»æ’ƒã«é–¢ã™ã‚‹è¨ˆç®—
        */
       template <Player P>
       void attackForDisproof(NtesukiRecord* record,
@@ -89,7 +89,7 @@ namespace osl
 			     const unsigned int passLeft,
 			     const Move last_move);
       /**
-       * Disproof ËÉ¸æ¤Ë´Ø¤¹¤ë·×»»
+       * Disproof é˜²å¾¡ã«é–¢ã™ã‚‹è¨ˆç®—
        */
       template <Player P>
       void defenseForDisproof(NtesukiRecord* record,

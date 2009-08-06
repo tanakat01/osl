@@ -14,16 +14,16 @@ LegalMoves::generate(const NumEffectState& state, MoveVector& moves)
 {
   if (state.inCheck())
   {
-    // ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë»ş¤ÏËÉ¤°¼ê¤Î¤ß¤òÀ¸À®
+    // ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹æ™‚ã¯é˜²ãæ‰‹ã®ã¿ã‚’ç”Ÿæˆ
     GenerateEscapeKing::generate(state, moves);
   }
   else
   {
-    // ¤½¤¦¤Ç¤Ê¤±¤ì¤ĞÁ´¤Æ¤Î¼ê¤òÀ¸À®
+    // ãã†ã§ãªã‘ã‚Œã°å…¨ã¦ã®æ‰‹ã‚’ç”Ÿæˆ
     MoveVector all_moves;
     GenerateAllMoves::generate(state.getTurn(), state, all_moves);
-    // ¤³¤Î»Ø¼ê¤Ï¡¤¶Ì¤ÎÁÇÈ´¤­¤¬¤¢¤Ã¤¿¤ê¡¤ÂÇÊâµÍ¤Î²ÄÇ½À­¤¬¤¢¤ë¤Î¤Ç
-    // ³ÎÇ§¤¬É¬Í×
+    // ã“ã®æŒ‡æ‰‹ã¯ï¼Œç‰ã®ç´ æŠœããŒã‚ã£ãŸã‚Šï¼Œæ‰“æ­©è©°ã®å¯èƒ½æ€§ãŒã‚ã‚‹ã®ã§
+    // ç¢ºèªãŒå¿…è¦
     using namespace osl::move_classifier;
     for (unsigned int i=0; i<all_moves.size(); ++i)
     {

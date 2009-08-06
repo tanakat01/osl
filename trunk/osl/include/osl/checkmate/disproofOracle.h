@@ -16,8 +16,8 @@ namespace osl
     struct DisproofOracleAttack;
   
     /**
-     * µÍ¤Ş¤Ê¤¤Îà»÷¶ÉÌÌ (¼õÊı).
-     * OracleDisrover ¤¬»ÈÍÑ
+     * è©°ã¾ãªã„é¡ä¼¼å±€é¢ (å—æ–¹).
+     * OracleDisrover ãŒä½¿ç”¨
      */
     template <Player Attacker>
     struct DisproofOracleDefense
@@ -130,8 +130,8 @@ namespace osl
     };
 
     /**
-     * µÍ¤Ş¤Ê¤¤Îà»÷¶ÉÌÌ (¹¶Êı).
-     * OracleDisprover ¤¬»ÈÍÑ
+     * è©°ã¾ãªã„é¡ä¼¼å±€é¢ (æ”»æ–¹).
+     * OracleDisprover ãŒä½¿ç”¨
      */
     template <Player Attacker>
     struct DisproofOracleAttack
@@ -148,8 +148,8 @@ namespace osl
 	    path = guide->twins.begin()->path;
 	  else
 	    guide = 0;
-	  // TODO: ¤³¤³¤ËÍè¤ë¤Î¤Ï LoopDetection ¤Ë¼ºÇÔ¤·¤¿»ş¤À¤±¤Ê¤Î¤Ç
-	  // »öÁ°¤Ë¸úÎ¨Åª¤ËÈ½Äê¤·¤¿¤¤
+	  // TODO: ã“ã“ã«æ¥ã‚‹ã®ã¯ LoopDetection ã«å¤±æ•—ã—ãŸæ™‚ã ã‘ãªã®ã§
+	  // äº‹å‰ã«åŠ¹ç‡çš„ã«åˆ¤å®šã—ãŸã„
 	}
 	check_assert((!guide) 
 		     || guide->proofDisproof().isCheckmateFail()
@@ -193,7 +193,7 @@ namespace osl
 	return DisproofOracleDefense<Attacker>(move.record, new_path);
       }
       
-      /** ¹¶Êı¤¬ attack ¤ò¤·¤¿¤È¤­¤Îoracle */
+      /** æ”»æ–¹ãŒ attack ã‚’ã—ãŸã¨ãã®oracle */
       DisproofOracleDefense<Attacker> expandOracle(Move attack) const
       {
 	check_assert(guide);
@@ -215,27 +215,27 @@ namespace osl
 	  }
 	}
 	{
-	  // »÷¤¿¼ê¤òÃµ¤¹
+	  // ä¼¼ãŸæ‰‹ã‚’æ¢ã™
 	  const Position from = attack.from();
 	  const Position to = attack.to();
 	  const Ptype ptype = attack.ptype();
 	  if (from.isPieceStand())
 	  {
-	    // ÂÇ¤Ã¤¿¼ê
+	    // æ‰“ã£ãŸæ‰‹
 	    for (CheckMoveList::const_iterator p=moves.begin();
 		 p!=moves.end(); ++p)
 	    {
 	      if (! p->move.isDrop())
 		continue;
-	      if (p->move.to() == to) // ptype ¤¬°ã¤¦ drop 
+	      if (p->move.to() == to) // ptype ãŒé•ã† drop 
 	      {
 		if (! invalidNextOracle(*p))
 		  return makeOracle(*p);
 	      } 
-	      else if (p->move.ptype() == ptype) // ptype ¤¬Æ±¤¸¤Ç¡¤¾ì½ê¤¬°ã¤¦drop
+	      else if (p->move.ptype() == ptype) // ptype ãŒåŒã˜ã§ï¼Œå ´æ‰€ãŒé•ã†drop
 	      {
-		// Âç¶ğ¤ò±ó¤¯¤«¤éÂÇ¤Ã¤¿¤è¤¦¤Ê¾ì¹ç
-		// TODO: Êı¸ş¤¬Æ±¤¸¤³¤È¤ò³ÎÇ§¡¤·ËÇÏ¤â´Ş¤à?
+		// å¤§é§’ã‚’é ãã‹ã‚‰æ‰“ã£ãŸã‚ˆã†ãªå ´åˆ
+		// TODO: æ–¹å‘ãŒåŒã˜ã“ã¨ã‚’ç¢ºèªï¼Œæ¡‚é¦¬ã‚‚å«ã‚€?
 		if (! invalidNextOracle(*p))
 		  return makeOracle(*p);
 	      }
@@ -243,7 +243,7 @@ namespace osl
 	  }
 	  else
 	  {
-	    // Æ°¤¤¤¿¼ê
+	    // å‹•ã„ãŸæ‰‹
 	    const CheckMove *ignorePtype = 0;
 	    for (CheckMoveList::const_iterator p=moves.begin();
 		 p!=moves.end(); ++p)
@@ -252,7 +252,7 @@ namespace osl
 		continue;
 	      if (unpromote(p->move.ptype()) == unpromote(ptype))
 		return makeOracle(*p);
-	      ignorePtype = &*p;	// ºÇ¸å¤Î¼êÃÊ
+	      ignorePtype = &*p;	// æœ€å¾Œã®æ‰‹æ®µ
 	    }
 	    if (ignorePtype)
 	      return makeOracle(*ignorePtype);

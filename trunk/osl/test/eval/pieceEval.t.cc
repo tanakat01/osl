@@ -68,19 +68,19 @@ void PieceEvalTest::testSoma()
   {
     int ret=ev.computeDiffAfterMove
       (state, Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK));
-    /** Áê¼ê¤¬¼è¤êÂØ¤¨¤µ¤Ê¤¤¤Î¤¬ºÇÁ± */
+    /** ç›¸æ‰‹ãŒå–ã‚Šæ›¿ãˆã•ãªã„ã®ãŒæœ€å–„ */
     CPPUNIT_ASSERT_EQUAL(+Pawn*2, ret);
   }
   {
     int ret=ev.computeDiffAfterMove
       (state, Move(Position(6,5),Position(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK));
-    /** ¹á¼Ö¼è¤êÊÖ¤· only */
+    /** é¦™è»Šå–ã‚Šè¿”ã— only */
     CPPUNIT_ASSERT_EQUAL(-Bishop*2, ret);
   }
   {
     int ret=ev.computeDiffAfterMove
       (state, Move(Position(6,5),Position(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK));
-    /** À®¤êÆÀ */
+    /** æˆã‚Šå¾— */
     CPPUNIT_ASSERT_EQUAL(+Pbishop-Bishop, ret);
   }
   {
@@ -140,7 +140,7 @@ void PieceEvalTest::testCannotTake()
     Move m = Move(Position(6,3),GOLD,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // Áê¼ê¤Ï¼è¤ì¤Ê¤¤
+    // ç›¸æ‰‹ã¯å–ã‚Œãªã„
     CPPUNIT_ASSERT_EQUAL(0, ret);
   }
 }
@@ -165,14 +165,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
     Move m = Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // Áê¼ê¤¬¼è¤êÂØ¤¨¤µ¤Ê¤¤¤Î¤¬ºÇÁ±
+    // ç›¸æ‰‹ãŒå–ã‚Šæ›¿ãˆã•ãªã„ã®ãŒæœ€å–„
     CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
   }
   {
     Move m = Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ¤¿¤À¼Î¤Æ
+    // ãŸã æ¨ã¦
     CPPUNIT_ASSERT_EQUAL(-Knight*2, ret);
   }
   state.changeTurn();
@@ -180,14 +180,14 @@ void PieceEvalTest::testComputeDiffAfterMoveForRP()
     Move m = Move(Position(8,5),Position(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ¤¿¤À¼Î¤Æ
+    // ãŸã æ¨ã¦
     CPPUNIT_ASSERT_EQUAL(-Pawn*2, ret);
   }
   {
     Move m = Move(Position(8,2),Position(8,4),ROOK,KNIGHT,false,WHITE);
     const int ret
       = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ¤¿¤À¼è¤ê
+    // ãŸã å–ã‚Š
     CPPUNIT_ASSERT_EQUAL(Knight*2, ret);
   }
 }
@@ -212,7 +212,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
   {
     const Position p86 = Position(8,6);
     Move m = Move(Position(8,5),p86,PAWN,PAWN,false,WHITE);
-    // ¤³¤Á¤é¤ÏÄÌ¤ë
+    // ã“ã¡ã‚‰ã¯é€šã‚‹
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
     CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     const int rets = 
@@ -228,7 +228,7 @@ void PieceEvalTest::testComputeDiffAfterMoveForRPBug030910()
 			 PieceEval::diffWithMove(state, m));
 
     const int ret = PieceEval::computeDiffAfterMoveForRP(state, m);
-    // ¤¿¤À¼è¤ê¤Ê¤Î¤ÇÆÀ¤¹¤ë¤Ï¤º
+    // ãŸã å–ã‚Šãªã®ã§å¾—ã™ã‚‹ã¯ãš
     CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     const int rets = 
       PieceEval::computeDiffAfterMoveForRP(state, m);

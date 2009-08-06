@@ -19,8 +19,8 @@ namespace osl
 
     void setLogProb(int l)  { logProb=l; }
     /** 
-     * logProb ���������� l �ˤ���.
-     * ��Ψ�Ȥ��Ƥϡ��⤹�����Ψ�ξ�硤l ����������
+     * logProb を数字上最低 l にする.
+     * 確率としては，高すぎる確率の場合，l に補正する
      */
     void setLogProbAtLeast(int l)  
     { 
@@ -28,8 +28,8 @@ namespace osl
 	setLogProb(l);
     }
     /** 
-     * logProb �������ǹ� l �ˤ���.
-     * ��Ψ�Ȥ��Ƥϡ��㤹�����Ψ�ξ�硤l ����������
+     * logProb を数字上最高 l にする.
+     * 確率としては，低すぎる確率の場合，l に補正する
      */
     void setLogProbAtMost(int l)  
     { 

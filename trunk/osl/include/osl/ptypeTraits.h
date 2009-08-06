@@ -19,7 +19,7 @@ namespace osl
   {
     static const bool isBasic=false;
     static const bool canPromote=false;
-    /** ÂÇ¤ÁÊâµÍ¤ò½ü¤¤¤Æ¹Í¤¨¤ë¤È promote¤Ï¾ï¤ËÆÀ */
+    /** æ‰“ã¡æ­©è©°ã‚’é™¤ã„ã¦è€ƒãˆã‚‹ã¨ promoteã¯å¸¸ã«å¾— */
     static const bool betterToPromote=false;
     static const char *name() { return "PTYPE_EMPTY";}
     static const char *csaName() { return "..";}
@@ -80,7 +80,7 @@ namespace osl
   {
     static const bool isBasic=false;
     static const bool canPromote=false;
-    // µ¿Ìä false¤ÎÊı¤¬¤è¤¤¤Î¤Ç¤Ï?
+    // ç–‘å• falseã®æ–¹ãŒã‚ˆã„ã®ã§ã¯?
     static const bool betterToPromote=true;
     static const Ptype moveType=GOLD;
     static const char *name() { return "PPAWN";}
@@ -214,7 +214,7 @@ namespace osl
   {
     static const bool isBasic=false;
     static const bool canPromote=false;
-    // µ¿Ìä false¤ÎÊı¤¬¤è¤¤¤Î¤Ç¤Ï?
+    // ç–‘å• falseã®æ–¹ãŒã‚ˆã„ã®ã§ã¯?
     static const bool betterToPromote=true;
     static const Ptype moveType=PBISHOP;
     static const char *name() { return "PBISHOP";}
@@ -253,7 +253,7 @@ namespace osl
   {
     static const bool isBasic=false;
     static const bool canPromote=false;
-    // µ¿Ìä false¤ÎÊı¤¬¤è¤¤¤Î¤Ç¤Ï?
+    // ç–‘å• falseã®æ–¹ãŒã‚ˆã„ã®ã§ã¯?
     static const bool betterToPromote=true;
     static const Ptype moveType=PROOK;
     static const char *name() { return "PROOK";}
@@ -328,17 +328,17 @@ namespace osl
   };
 
   /**
-   * ¤¢¤ëÊı¸ş¤Ë¤¢¤ë¶ğ¤¬°ÜÆ°²ÄÇ½¤«¤òÉ½¤¹.
-   * (basicType¤À¤±¤Ï³ÎÄê¤·¤Æ¤¤¤ë¤¬¡¤promoteºÑ¤ß¤«¤É¤¦¤«¤Ï¤ï¤«¤é¤Ê¤¤¾ì¹ç)
+   * ã‚ã‚‹æ–¹å‘ã«ã‚ã‚‹é§’ãŒç§»å‹•å¯èƒ½ã‹ã‚’è¡¨ã™.
+   * (basicTypeã ã‘ã¯ç¢ºå®šã—ã¦ã„ã‚‹ãŒï¼Œpromoteæ¸ˆã¿ã‹ã©ã†ã‹ã¯ã‚ã‹ã‚‰ãªã„å ´åˆ)
    */
   enum MoveConstraint { 
-    /** ²ÄÇ½¤Ç¤Ê¤¤ */
+    /** å¯èƒ½ã§ãªã„ */
     CannotMove,
-    /** promoteºÑ¤ß¤Î¶ğ¤Î¾ì¹ç¤Ë¤Î¤ß²ÄÇ½ */
+    /** promoteæ¸ˆã¿ã®é§’ã®å ´åˆã«ã®ã¿å¯èƒ½ */
     OnlyPromoted,
-    /** promote¤·¤Æ¤¤¤Ê¤¤¶ğ¤Î¾ì¹ç¤Ë¤Î¤ß²ÄÇ½ */
+    /** promoteã—ã¦ã„ãªã„é§’ã®å ´åˆã«ã®ã¿å¯èƒ½ */
     OnlyBasic,
-    /** promote¤·¤Æ¤¤¤è¤¦¤¬¡¤¤¤¤Ş¤¤¤¬²ÄÇ½ */
+    /** promoteã—ã¦ã„ã‚ˆã†ãŒï¼Œã„ã¾ã„ãŒå¯èƒ½ */
     NoConstraint,
   };
 
@@ -388,8 +388,8 @@ namespace osl
       return canDropTo(pos,Int2Type<PtypeTraits<T>::isBasic>());
     }
     /**
-     * pos¤Ë¤¢¤ë¶ğ¤¬promote¤¹¤ë²ÄÇ½À­¤¬¤¢¤ë¤«?
-     * Àè¼êBISHOP¤¬49,58,59,69¤Ê¤É¤Ë¤¤¤ë¾ì¹ç¤Ï²ÄÇ½À­¤¬¤Ê¤¤¤¬¡¤¤³¤Î»şÅÀ¤Ç¤ÏÇÓ½ü¤·¤Ê¤¤
+     * posã«ã‚ã‚‹é§’ãŒpromoteã™ã‚‹å¯èƒ½æ€§ãŒã‚ã‚‹ã‹?
+     * å…ˆæ‰‹BISHOPãŒ49,58,59,69ãªã©ã«ã„ã‚‹å ´åˆã¯å¯èƒ½æ€§ãŒãªã„ãŒï¼Œã“ã®æ™‚ç‚¹ã§ã¯æ’é™¤ã—ãªã„
      */
     static bool mayPromote(Position pos,Int2Type<true>)
     {

@@ -10,7 +10,7 @@ namespace osl
   namespace game_playing
   {
     /**
-     * ÄêÀ×¤ÎÄÉÀ×
+     * å®šè·¡ã®è¿½è·¡
      */
     class OpeningBookTracer
     {
@@ -19,25 +19,25 @@ namespace osl
     public:
       OpeningBookTracer() : verbose(false) {}
       virtual ~OpeningBookTracer();
-      /** new ¤·¤¿¤â¤Î¤òÊÖ¤¹ */
+      /** new ã—ãŸã‚‚ã®ã‚’è¿”ã™ */
       virtual OpeningBookTracer* clone() const = 0;
-      /** »Ø¤·¤¿¼ê¤ËÂĞ±ş¤·¤Æ¾õÂÖ¤ò¹¹¿·¤¹¤ë¡¥ */
+      /** æŒ‡ã—ãŸæ‰‹ã«å¯¾å¿œã—ã¦çŠ¶æ…‹ã‚’æ›´æ–°ã™ã‚‹ï¼ */
       virtual void update(Move)=0;
       /**
-       * ÎÉ¤¤¼ê¤òÃµ¤¹¡¥¾õÂÖ¤Ï¹¹¿·¤·¤Ê¤¤¡¥
-       * @return ÄêÀ×¤ò¤Ï¤º¤ì¤¿¤é Move::INVALID()
+       * è‰¯ã„æ‰‹ã‚’æ¢ã™ï¼çŠ¶æ…‹ã¯æ›´æ–°ã—ãªã„ï¼
+       * @return å®šè·¡ã‚’ã¯ãšã‚ŒãŸã‚‰ Move::INVALID()
        */
       virtual const Move selectMove() const=0;
       virtual bool isOutOfBook() const=0;
       /**
-       * °ì¼êÁ°¤Î¾õÂÖ¤ËÌá¤¹
+       * ä¸€æ‰‹å‰ã®çŠ¶æ…‹ã«æˆ»ã™
        */
       virtual void popMove()=0;
       bool isVerbose() const { return verbose; }
     };
 
     /**
-     * ÄêÀ×Ìµ¤·
+     * å®šè·¡ç„¡ã—
      */
     class NullBook : public OpeningBookTracer
     {

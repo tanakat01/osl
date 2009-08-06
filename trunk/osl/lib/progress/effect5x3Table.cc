@@ -16,10 +16,10 @@ namespace osl
     namespace
     {
       /**
-       * ¶ğ¤ÎÃ»¤¤Íø¤­¤ò·×»».
-       * @param ptypeO - Íø¤­¤ò¤Ä¤±¤è¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà
-       * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈXºÂÉ¸¤Îº¹
-       * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈYºÂÉ¸¤Îº¹
+       * é§’ã®çŸ­ã„åˆ©ãã‚’è¨ˆç®—.
+       * @param ptypeO - åˆ©ãã‚’ã¤ã‘ã‚ˆã†ã¨ã™ã‚‹é§’ã®ç¨®é¡
+       * @param center_dx - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Xåº§æ¨™ã®å·®
+       * @param center_dy - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Yåº§æ¨™ã®å·®
        */
       int countShort(PtypeO ptypeO,int center_dx, int center_dy){
 	int ret=0;
@@ -28,7 +28,7 @@ namespace osl
 	  for(int dx=std::max(-8,center_dx-2);
 	      dx<=std::min(8,center_dx+2);dx++){
 	    EffectContent ec=Ptype_Table.getEffect(ptypeO,Offset32(dx,dy));
-	    // unBlockable¤Ç¤Ï¤Ê¤¯¤Æ¡¤¤Û¤ó¤È¤Îshort¤¬Íß¤·¤¤
+	    // unBlockableã§ã¯ãªãã¦ï¼Œã»ã‚“ã¨ã®shortãŒæ¬²ã—ã„
 	    if(ec == EffectContent::DIRECT()){
 	      ret+=8;
 	    }
@@ -36,10 +36,10 @@ namespace osl
 	return ret;
       }
       /**
-       * 5x3ÎÎ°è¤Ø¤ÎÄ¹¤¤Íø¤­¤Î»Ï¤Ş¤ê¤È½ª¤ï¤ê¤ò·×»».
-       * @param d - Íø¤­¤ò¤Ä¤±¤è¤¦¤È¤¹¤ëÊı¸ş
-       * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈXºÂÉ¸¤Îº¹
-       * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈYºÂÉ¸¤Îº¹
+       * 5x3é ˜åŸŸã¸ã®é•·ã„åˆ©ãã®å§‹ã¾ã‚Šã¨çµ‚ã‚ã‚Šã‚’è¨ˆç®—.
+       * @param d - åˆ©ãã‚’ã¤ã‘ã‚ˆã†ã¨ã™ã‚‹æ–¹å‘
+       * @param center_dx - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Xåº§æ¨™ã®å·®
+       * @param center_dy - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Yåº§æ¨™ã®å·®
        */
       LongEffect calcLong(Direction d,int center_dx, int center_dy){
 	LongEffect ret;
@@ -70,10 +70,10 @@ namespace osl
 	return ret;
       }
       /**
-       * ¶ğ¤ÎÄ¹¤¤Íø¤­¤ò·×»»¤¹¤ë¤¿¤á¤ÎLongEffect4¤Î·×»».
-       * @param ptypeO - Íø¤­¤ò¤Ä¤±¤è¤¦¤È¤¹¤ë¶ğ¤Î¼ïÎà
-       * @param center_dx - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈXºÂÉ¸¤Îº¹
-       * @param center_dy - centeringºÑ¤ß¤ÎÅ¨¶Ì¤È¶ğ¤ÈYºÂÉ¸¤Îº¹
+       * é§’ã®é•·ã„åˆ©ãã‚’è¨ˆç®—ã™ã‚‹ãŸã‚ã®LongEffect4ã®è¨ˆç®—.
+       * @param ptypeO - åˆ©ãã‚’ã¤ã‘ã‚ˆã†ã¨ã™ã‚‹é§’ã®ç¨®é¡
+       * @param center_dx - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Xåº§æ¨™ã®å·®
+       * @param center_dy - centeringæ¸ˆã¿ã®æ•µç‰ã¨é§’ã¨Yåº§æ¨™ã®å·®
        */
       LongEffect4 calcLong4(PtypeO ptypeO,int center_dx, int center_dy){
 	LongEffect4 ret;
@@ -83,7 +83,7 @@ namespace osl
 	for(int i=0;i<8;i++){
 	  Direction d=static_cast<Direction>(i);
 	  /**
-	   * Çò¤Î¾ì¹ç¤ÏÊı¸ş¤òÈ¿Å¾
+	   * ç™½ã®å ´åˆã¯æ–¹å‘ã‚’åè»¢
 	   */
 	  Offset32 o32(Board_Table.getDxForBlack(d)*playerToMul(pl),
 		       Board_Table.getDyForBlack(d)*playerToMul(pl));
@@ -172,8 +172,8 @@ void osl::progress::Effect5x3Table::setupLongEffect()
 
 void osl::progress::Effect5x3Table::setupAttackEffect()
 {
-  // ¹õ¤Î¹¶¤á¤ëºİ¤Î¥Æ¡¼¥Ö¥ë¤òºîÀ®
-  // ¶Ì¤ÏÇò
+  // é»’ã®æ”»ã‚ã‚‹éš›ã®ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½œæˆ
+  // ç‰ã¯ç™½
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
       const Position king(x,y);
@@ -201,8 +201,8 @@ void osl::progress::Effect5x3Table::setupAttackEffect()
 }
 void osl::progress::Effect5x3Table::setupDefenseEffect()
 {
-  // Çò¤¬¼é¤ëºİ¤Î¥Æ¡¼¥Ö¥ë¤òºîÀ®
-  // ¶Ì¤ÏÇò
+  // ç™½ãŒå®ˆã‚‹éš›ã®ãƒ†ãƒ¼ãƒ–ãƒ«ã‚’ä½œæˆ
+  // ç‰ã¯ç™½
   for(int x=1;x<=9;x++)
     for(int y=1;y<=9;y++){
       const Position king(x,y);

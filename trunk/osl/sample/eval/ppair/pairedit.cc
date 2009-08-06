@@ -10,16 +10,16 @@
 
 /**
  * @file
- * PiecePairEvalTable ¤Ë¿Í°ÙÅª¤Ë¼ê¤ò²Ã¤¨¤ë
+ * PiecePairEvalTable ã«äººç‚ºçš„ã«æ‰‹ã‚’åŠ ãˆã‚‹
  *
- * »î¤·¤Ë¡¤¶Ì¤Î¼ş¤ê5x5 Ã¼¤Ç¤Ï4x4 ¤Ë¤¤¤ëÅ¨¤Î¶ğ¤ò+100¤·¤Æ¤ß¤ë
- * Êâ·Ë¹á¤Ï¶Ì¤è¤ê²¼¤Ç¤Ï²ÃÅÀ¤·¤Ê¤¤¡¤Âå¤ï¤ê¤Ë¾å¤ò±ä¤Ğ¤¹
- * ²¼¤Ë¤¤¤ë¶â¤ÏÈ¾Ê¬?
- * ÄºÅÀ¤ÏÈ¾Ê¬?
+ * è©¦ã—ã«ï¼Œç‰ã®å‘¨ã‚Š5x5 ç«¯ã§ã¯4x4 ã«ã„ã‚‹æ•µã®é§’ã‚’+100ã—ã¦ã¿ã‚‹
+ * æ­©æ¡‚é¦™ã¯ç‰ã‚ˆã‚Šä¸‹ã§ã¯åŠ ç‚¹ã—ãªã„ï¼Œä»£ã‚ã‚Šã«ä¸Šã‚’å»¶ã°ã™
+ * ä¸‹ã«ã„ã‚‹é‡‘ã¯åŠåˆ†?
+ * é ‚ç‚¹ã¯åŠåˆ†?
  *
- * »²¹Í
+ * å‚è€ƒ
  * http://www32.ocn.ne.jp/~yss/book.html#SEC3
- * ·Ë¡¢¹á¤Î¶ğ¤Ï¶Ì¤¬¼Âºİ¤Î°ÌÃÖ¤è¤ê¤â¤â¤¦£±ÃÊ¾å¤Ë¤¤¤ë¤È¤·¤Æ·×»»¤·¤Æ¤¤¤ë¡Ê·Ë¹á¤Ç¤ÏÅ¨¶Ì¤«¤é£³ÃÊ¾å¤¬ºÇÂç¤È¤Ê¤ë¡Ë
+ * æ¡‚ã€é¦™ã®é§’ã¯ç‰ãŒå®Ÿéš›ã®ä½ç½®ã‚ˆã‚Šã‚‚ã‚‚ã†ï¼‘æ®µä¸Šã«ã„ã‚‹ã¨ã—ã¦è¨ˆç®—ã—ã¦ã„ã‚‹ï¼ˆæ¡‚é¦™ã§ã¯æ•µç‰ã‹ã‚‰ï¼“æ®µä¸ŠãŒæœ€å¤§ã¨ãªã‚‹ï¼‰
  */
 using namespace osl;
 using namespace osl::eval;
@@ -173,7 +173,7 @@ int main(int argc, char **argv)
   boost::scoped_ptr<PiecePairRawTable> table(new PiecePairRawTable);
   table->loadFromBinaryFile(read_pairfilename);
 
-  // ÄÌ¾ï¤Î5x5¤ÎÈÏ°Ï
+  // é€šå¸¸ã®5x5ã®ç¯„å›²
   CArray2d<bool,Position::SIZE,Position::SIZE> adjusted;
   adjusted.fill(false);
   for (int king_x=1; king_x<=9; ++king_x)
@@ -204,7 +204,7 @@ int main(int argc, char **argv)
 	  adjustDual(*table, king, attacker, BISHOP,  100, -100);
 	  adjustDual(*table, king, attacker, ROOK,    100, -100);
 
-	  // ¶â¤ÈÀ®¶ä¤Ï1ÃÊÌÜ°Ê³°
+	  // é‡‘ã¨æˆéŠ€ã¯1æ®µç›®ä»¥å¤–
 	  if (attacker_y != 1)
 	  {
 	    const int bonus = 
@@ -227,7 +227,7 @@ int main(int argc, char **argv)
 			    attacker, newPtypeO(WHITE, GOLD),
 			    bonus);
 	  }
-	  // Êâ¤Ï²¦¤ÈÆ±Îó¤«¤è¤ê¼êÁ°
+	  // æ­©ã¯ç‹ã¨åŒåˆ—ã‹ã‚ˆã‚Šæ‰‹å‰
 	  if (attacker_y >= king_y)
 	  {
 	    adjustKingBonus(*table, king, newPtypeO(WHITE, KING),
@@ -241,7 +241,7 @@ int main(int argc, char **argv)
 			    -100);
 	  }
 	} // attacker_y
-	// ·Ë¹á¤ÏÄ¹ÌÜ¤Ë¤È¤ë
+	// æ¡‚é¦™ã¯é•·ç›®ã«ã¨ã‚‹
 	for (int attacker_y = ((king_y==9) ? king_y-4 : king_y-3);
 	     attacker_y <= ((king_y==1) ? king_y+4 : king_y+3); ++attacker_y)
 	{
@@ -251,7 +251,7 @@ int main(int argc, char **argv)
 	  if (king == attacker)
 	    continue;
 
-	  // ²¦¤è¤ê¼êÁ°, 25,45,65,85 ¤ÏÊÀ³²¤¬Âç¤­¤¤¤Î¤Ç½ü¤¯
+	  // ç‹ã‚ˆã‚Šæ‰‹å‰, 25,45,65,85 ã¯å¼Šå®³ãŒå¤§ãã„ã®ã§é™¤ã
 	  if (! ((attacker_y == 5)
 		 && ((attacker_x == 2)
 		     || (attacker_x == 4)
@@ -281,7 +281,7 @@ int main(int argc, char **argv)
       }	// attacker_x
     } // king_y
   } // king_x
-  // 5x5¤ÎÈÏ°Ï³°¤ÎÊäÀµ x+1
+  // 5x5ã®ç¯„å›²å¤–ã®è£œæ­£ x+1
   for (int king_x=1; king_x<=9; ++king_x)
   {
     for (int king_y=1; king_y<=3; ++king_y)
@@ -359,7 +359,7 @@ int main(int argc, char **argv)
     for (int attacker_y=1; attacker_y<=9; ++attacker_y)
     {
       const Position attacker(attacker_x,attacker_y);
-      // Ã¼¤Î¶ğ¤Ï¿§¡¹¸ºÅÀ
+      // ç«¯ã®é§’ã¯è‰²ã€…æ¸›ç‚¹
       if ((attacker_x == 1) || (attacker_x == 9))
       {
 	addSelfPenaltyDual(*table, attacker, KNIGHT,  -100);
@@ -372,7 +372,7 @@ int main(int argc, char **argv)
       }
     }
   }
-  // »«¤­¤Ë¤¯¤¤¶ä
+  // æŒãã«ãã„éŠ€
   addPenalty(BLACK, *table, Position(2,6), SILVER, Position(3,7), KNIGHT, -80);
   addPenalty(WHITE, *table, Position(8,4), SILVER, Position(7,3), KNIGHT, +80);
 
@@ -384,7 +384,7 @@ int main(int argc, char **argv)
   addPenalty(WHITE, *table, Position(9,3), SILVER, Position(8,2), BISHOP, +80);
   addPenalty(WHITE, *table, Position(1,3), SILVER, Position(2,2), BISHOP, +80);
   
-  // ·ê·§´Ø·¸
+  // ç©´ç†Šé–¢ä¿‚
   addPenalty(BLACK, *table, Position(9,9), KING, Position(7,7), KNIGHT, -120);
   addPenalty(BLACK, *table, Position(9,9), KING, Position(9,7), KNIGHT, -120);
   addPenalty(BLACK, *table, Position(1,9), KING, Position(3,7), KNIGHT, -120);
@@ -394,7 +394,7 @@ int main(int argc, char **argv)
   addPenalty(WHITE, *table, Position(1,1), KING, Position(3,3), KNIGHT, +120);
   addPenalty(WHITE, *table, Position(1,1), KING, Position(1,3), KNIGHT, +120);
 
-  // ¶Ì¤ÎÅÀ¿ô¤ò°ú¤¤¤Æ¤ª¤­¡¤·Ë¹á¤¬¤¢¤ì¤ĞÉü³è¤µ¤»¤ë
+  // ç‰ã®ç‚¹æ•°ã‚’å¼•ã„ã¦ãŠãï¼Œæ¡‚é¦™ãŒã‚ã‚Œã°å¾©æ´»ã•ã›ã‚‹
   addPenalty(BLACK, *table, Position(9,9), KING, Position(9,9), KING, -120);
   addBonus(BLACK, *table, Position(9,9), KING, Position(9,8), LANCE, 40);
   addBonus(BLACK, *table, Position(9,9), KING, Position(8,9), KNIGHT, 80);
@@ -411,21 +411,21 @@ int main(int argc, char **argv)
   addBonus(WHITE, *table, Position(1,1), KING, Position(1,2), LANCE, -40);
   addBonus(WHITE, *table, Position(1,1), KING, Position(2,1), KNIGHT, -80);
 
-  // 5ÃÊÌÜ¤Î·ËÇÏ (¼è¤é¤ì¤½¤¦)
-  for (int x=2; x<=8; ++x)	// 1,9¤Ï¥Ú¥Ê¥ë¥Æ¥£ºÑ
+  // 5æ®µç›®ã®æ¡‚é¦¬ (å–ã‚‰ã‚Œãã†)
+  for (int x=2; x<=8; ++x)	// 1,9ã¯ãƒšãƒŠãƒ«ãƒ†ã‚£æ¸ˆ
   {
     // 
     const Position attacker(x,5);
     addSelfPenaltyDual(*table, attacker, KNIGHT, -100);
 
-    // Áê¼ê¤ÎÊâ¤¬±ó¤±¤ì¤ĞÂç¾æÉ×¤«¤â¡¥
+    // ç›¸æ‰‹ã®æ­©ãŒé ã‘ã‚Œã°å¤§ä¸ˆå¤«ã‹ã‚‚ï¼
     adjust(*table, Position(x,1), newPtypeO(WHITE,PAWN), attacker, newPtypeO(BLACK,KNIGHT), 100);
     adjust(*table, Position(x,2), newPtypeO(WHITE,PAWN), attacker, newPtypeO(BLACK,KNIGHT), 100);
     adjust(*table, Position(x,9), newPtypeO(BLACK,PAWN), attacker, newPtypeO(WHITE,KNIGHT), -100);
     adjust(*table, Position(x,8), newPtypeO(BLACK,PAWN), attacker, newPtypeO(WHITE,KNIGHT), -100);
   }
 
-  // Å¨¤ÎÂç¶ğ¤ÎÀ®¶ğ¤È¼«¿Ø¤ÎÀ¸¤Î¶ğ
+  // æ•µã®å¤§é§’ã®æˆé§’ã¨è‡ªé™£ã®ç”Ÿã®é§’
   for (int promoted_x=1; promoted_x<=9; ++promoted_x)
   {
     for (int x=1; x<=9; ++x)
@@ -468,7 +468,7 @@ int main(int argc, char **argv)
       }
     } // x
   }
-  // 4,6ÃÊÌÜ¤ÎÊâ¤ËÍŞ¤¨¹ş¤ß¥Ü¡¼¥Ê¥¹
+  // 4,6æ®µç›®ã®æ­©ã«æŠ‘ãˆè¾¼ã¿ãƒœãƒ¼ãƒŠã‚¹
   for (int x=1; x<=9; ++x)
   {
     // 
@@ -480,16 +480,16 @@ int main(int argc, char **argv)
 
   for (int x=1; x<=9; ++x)
   {
-    // ´í¤Ê¤¤Èô¼Ö
+    // å±ãªã„é£›è»Š
     addPenalty(BLACK, *table, Position(x,6), ROOK, Position(x,7), PAWN, -95);
     addPenalty(WHITE, *table, Position(x,4), ROOK, Position(x,3), PAWN, +95);
-    // »«¤­¤Ë¤¯¤¤¶ä
+    // æŒãã«ãã„éŠ€
     if (x == 1 || x == 3 || x == 7 || x == 9) 
     {
       addPenalty(BLACK, *table, Position(x,6), SILVER, Position(x,7), PAWN, -80);
       addPenalty(WHITE, *table, Position(x,4), SILVER, Position(x,3), PAWN, +80);
     }
-    // Ç±¤êÈô¼Ö¼ºÇÔ?
+    // æ»ã‚Šé£›è»Šå¤±æ•—?
     for (int i=x-1; i<=x+1; ++i)
     {
       if (i<1 || i > 9)
@@ -499,7 +499,7 @@ int main(int argc, char **argv)
       addPenalty(WHITE, *table, Position(x,4), ROOK, Position(i,2), KING, +100);
       addPenalty(WHITE, *table, Position(x,4), ROOK, Position(i,1), KING,  +90);
     }
-    // ¶ÌÈôÀÜ¶á
+    // ç‰é£›æ¥è¿‘
     for (int y=7; y<=9; ++y)
     {
       const int wy = 10-y;
@@ -530,7 +530,7 @@ int main(int argc, char **argv)
     } // for y
   } // for x
 
-  // ·ËÇÏ¤ÈÈô¼Ö
+  // æ¡‚é¦¬ã¨é£›è»Š
   addPenalty(BLACK, *table, Position(1,7), ROOK, Position(2,9), KNIGHT, -70);
   addPenalty(BLACK, *table, Position(3,7), ROOK, Position(2,9), KNIGHT, -70);
   addPenalty(BLACK, *table, Position(7,7), ROOK, Position(8,9), KNIGHT, -70);
@@ -539,7 +539,7 @@ int main(int argc, char **argv)
   addPenalty(WHITE, *table, Position(3,3), ROOK, Position(2,1), KNIGHT, +70);
   addPenalty(WHITE, *table, Position(7,3), ROOK, Position(8,1), KNIGHT, +70);
   addPenalty(WHITE, *table, Position(9,3), ROOK, Position(8,1), KNIGHT, +70);
-  // ³ÑÆ»¤òËÉ¤°¶â
+  // è§’é“ã‚’é˜²ãé‡‘
   for (int x=1; x<=9; ++x)
   {
     for (int y=8; y<=9; ++y) 
@@ -562,7 +562,7 @@ int main(int argc, char **argv)
     }
   }
 
-  // ÎÙÀÜ¤¹¤ëÀ®¶ğ
+  // éš£æ¥ã™ã‚‹æˆé§’
   const CArray<Ptype, 6> types = 
     {{ LANCE, KNIGHT, PPAWN, PLANCE, PKNIGHT, PSILVER }};
   for (int x1=1; x1<=9; ++x1)
@@ -580,8 +580,8 @@ int main(int argc, char **argv)
 	  if (x1 == x2 && y1 == y2)
 	    continue;
 	  const Position p2(x2,y2);
-	  const int py = (3-std::min(y1, y2))*10; // 3ÃÊÌÜ¤Î¤Û¤¦¤¬¥Ş¥·¤Ë
-	  const int center = std::min(abs(5-x1), abs(5-x2)); // Ã¼¤ò¸ºÅÀ
+	  const int py = (3-std::min(y1, y2))*10; // 3æ®µç›®ã®ã»ã†ãŒãƒã‚·ã«
+	  const int center = std::min(abs(5-x1), abs(5-x2)); // ç«¯ã‚’æ¸›ç‚¹
 	  const int p = 0-py-center*15; // y=1:0,-80
 	  if (p == 0)
 	    continue;
@@ -608,7 +608,7 @@ int main(int argc, char **argv)
     }
   }
 
-  // Èô¼ÖÀè¤ÎÊâ¤òÀÚ¤ë
+  // é£›è»Šå…ˆã®æ­©ã‚’åˆ‡ã‚‹
   for (int x=1; x<=9; ++x)
   {
     for (int y=5; y<=7; ++y)
@@ -627,7 +627,7 @@ int main(int argc, char **argv)
     }
   }
 
-  // Áê¼ê¤ÎÈô¼Ö/¹á¼Ö¤ò¼õ¤±¤ë
+  // ç›¸æ‰‹ã®é£›è»Š/é¦™è»Šã‚’å—ã‘ã‚‹
   for (int x=1; x<=9; ++x)
   {
     for (int y=3; y<=7; ++y)
@@ -642,7 +642,7 @@ int main(int argc, char **argv)
     }
   }
 
-  // ¼«¿Ø¤ÎÊâ
+  // è‡ªé™£ã®æ­©
   for (int x=1; x<=9; ++x)
   {
     for (int y=8; y<=9; ++y)
@@ -653,7 +653,7 @@ int main(int argc, char **argv)
       addPenalty(BLACK, *table, pawn, PAWN, pawn, PAWN, -60);
       addPenalty(WHITE, *table, pawn_white, PAWN, pawn_white, PAWN, 60);
 #endif
-      // ¶Ì¤Ë¶á¤¤¤È¤µ¤é¤Ë¸ºÅÀ
+      // ç‰ã«è¿‘ã„ã¨ã•ã‚‰ã«æ¸›ç‚¹
       for (int kx=1; kx<=9; ++kx)
       {
 	for (int ky=7; ky<=9; ++ky)
@@ -668,7 +668,7 @@ int main(int argc, char **argv)
 	  addPenalty(BLACK, *table, pawn, PAWN, king, KING, penalty);
 	  addPenalty(WHITE, *table, pawn_white, PAWN, king_white, KING, -penalty);
 
-	  // Å¨¶Ì¤Îµï¤ë¶Ú¤ËÂĞ¤¹¤ë¥Ú¥Ê¥ë¥Æ¥£
+	  // æ•µç‰ã®å±…ã‚‹ç­‹ã«å¯¾ã™ã‚‹ãƒšãƒŠãƒ«ãƒ†ã‚£
 	  adjust(*table, pawn, newPtypeO(BLACK,PAWN), 
 		 Position(kx,10-ky), newPtypeO(WHITE,KING), penalty);
 	  adjust(*table, Position(x,10-y), newPtypeO(WHITE,PAWN), 

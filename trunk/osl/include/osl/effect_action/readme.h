@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * forEachEffect, forSortedEffectÅù¤ÇÅÏ¤¹ÂĞ¾İ
+   * forEachEffect, forSortedEffectç­‰ã§æ¸¡ã™å¯¾è±¡
    */
   namespace effect_action
   {

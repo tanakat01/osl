@@ -381,7 +381,7 @@ makeMoveAndSearch(Move move, int consume)
   node.pv.clear();
   node.extended = 0;
 
-  // ÀéÆü¼ê³ÎÇ§
+  // åƒæ—¥æ‰‹ç¢ºèª
   if (0)
   {
     const Sennichite next_sennichite

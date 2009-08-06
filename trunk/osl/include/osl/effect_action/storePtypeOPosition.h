@@ -8,7 +8,7 @@ namespace osl
   namespace effect_action
   {
     /**
-     * PtypeOPositionVector �˳�Ǽ
+     * PtypeOPositionVector に格納
      */
     struct StorePtypeOPosition
     {

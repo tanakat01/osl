@@ -114,7 +114,7 @@ void PtypeTest::testMayPromote(){
 
   CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Position(1,9))));
   CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,WHITE>::mayPromote(Position(8,2))));
-  // Àè¼êBISHOP¤¬49,58,59,69¤Ê¤É¤Ë¤¤¤ë¾ì¹ç¤Ï¤³¤ì¤Ç¤Ï¥Á¥§¥Ã¥¯¤Ï¤Ç¤­¤Ê¤¤¡¥
+  // å…ˆæ‰‹BISHOPãŒ49,58,59,69ãªã©ã«ã„ã‚‹å ´åˆã¯ã“ã‚Œã§ã¯ãƒã‚§ãƒƒã‚¯ã¯ã§ããªã„ï¼
   CPPUNIT_ASSERT((PtypePlayerTraits<BISHOP,BLACK>::mayPromote(Position(5,9))));
 
 }
@@ -145,7 +145,7 @@ void PtypeTest::testUnpromote(){
   CPPUNIT_ASSERT( unpromote(KING) == KING);
   CPPUNIT_ASSERT( unpromote(ROOK) == ROOK);
 }
-// promote²ÄÇ½¤Ê¤é
+// promoteå¯èƒ½ãªã‚‰
 static void checkPromoteUnpromote(Ptype ptype){
   if(canPromote(ptype)){
     CPPUNIT_ASSERT( unpromote(promote(ptype)) == ptype);

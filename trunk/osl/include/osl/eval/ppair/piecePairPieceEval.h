@@ -19,7 +19,7 @@ namespace osl
 	~PiecePairPieceTable();
 	/**
 	 * @return successful load
-	 * @param filename PiecePairRawTable ÍÑ¤Î¥Õ¥¡¥¤¥ë
+	 * @param filename PiecePairRawTable ç”¨ã®ãƒ•ã‚¡ã‚¤ãƒ«
 	 */
 	bool setUp(const char *filename) const;
 
@@ -28,7 +28,7 @@ namespace osl
       };
 
       /**
-       * É¾²Á´Ø¿ô: PiecePairRawEval + PieceEval ¤ÎÅÀ¿ô¤ò²Ã¤¨¤¿¤â¤Î
+       * è©•ä¾¡é–¢æ•°: PiecePairRawEval + PieceEval ã®ç‚¹æ•°ã‚’åŠ ãˆãŸã‚‚ã®
        */
       class PiecePairPieceEval
 	: public PiecePairWithStand<PiecePairPieceTable>

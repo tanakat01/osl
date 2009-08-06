@@ -71,7 +71,7 @@ void SimpleHashStateTest::testNotEqual()
 "P-00KA\n"
 "P+00KA\n"
 "+\n").getInitialState());
-  // ³Ñ¤ò¸å¼ê¤Î»ı¶ğ¤Ë¤¹¤ë
+  // è§’ã‚’å¾Œæ‰‹ã®æŒé§’ã«ã™ã‚‹
   HashEffectState hState2(CsaString(
 "P1-KY *  * -KI-HI *  * -KE-KY\n"
 "P2 * -OU-GI *  *  * -KI *  * \n"
@@ -107,7 +107,7 @@ static void testDiffFile(const std::string& fileName){
   {
     const Move move=moves[i];
 
-    // isConsistent ¤Ç½½Ê¬¤Êµ¤¤¬¤¹¤ë¤¬ do/undo ¤·¤Æ¤âhash ¤¬ÊÑ¤ï¤é¤Ê¤¤¤³¤È¤ò¶¯¤¯³ÎÇ§¤·¤Æ¤ß¤ë
+    // isConsistent ã§ååˆ†ãªæ°—ãŒã™ã‚‹ãŒ do/undo ã—ã¦ã‚‚hash ãŒå¤‰ã‚ã‚‰ãªã„ã“ã¨ã‚’å¼·ãç¢ºèªã—ã¦ã¿ã‚‹
     const HashKey before = hState.getHash();
     CPPUNIT_ASSERT_EQUAL(before, hState.getHash());
     
@@ -129,7 +129,7 @@ void SimpleHashStateTest::testDiff(){
   }
 }
 
-/** °ì»î¹çÊ¬¤Î¶ÉÌÌ¤ò¤¤¤ì¤Æ¤âhash ¤¬¾×ÆÍ¤·¤Ê¤¤»ö¤ò³Î¤«¤á¤ë¥Æ¥¹¥È */
+/** ä¸€è©¦åˆåˆ†ã®å±€é¢ã‚’ã„ã‚Œã¦ã‚‚hash ãŒè¡çªã—ãªã„äº‹ã‚’ç¢ºã‹ã‚ã‚‹ãƒ†ã‚¹ãƒˆ */
 static void testHashUniqueness(const std::string& fileName){
   typedef std::map<HashKey, SimpleState*> map_t;
   map_t stateMap;
@@ -155,7 +155,7 @@ static void testHashUniqueness(const std::string& fileName){
     }
     else
     {
-	// memory leak ¤À¤±¤É¡¤100MB¤â¹Ô¤«¤Ê¤¤¤«¤é¤È¤ê¤¢¤¨¤º¤¤¤¤¤«
+	// memory leak ã ã‘ã©ï¼Œ100MBã‚‚è¡Œã‹ãªã„ã‹ã‚‰ã¨ã‚Šã‚ãˆãšã„ã„ã‹
 	stateMap[key] = new SimpleState(hState);
     }
   }

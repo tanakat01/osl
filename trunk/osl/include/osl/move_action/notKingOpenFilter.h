@@ -14,7 +14,7 @@ namespace osl
   {
     
     /**
-     * Áê¼ê¤Î´ÖÀÜÍø¤­¤ò»ß¤á¤Æ¤¤¤ë¶ğ¤òÆ°¤«¤µ¤Ê¤¤
+     * ç›¸æ‰‹ã®é–“æ¥åˆ©ãã‚’æ­¢ã‚ã¦ã„ã‚‹é§’ã‚’å‹•ã‹ã•ãªã„
      */
     template<Player P,class OrigAction>
     struct NotKingOpenFilter
@@ -50,7 +50,7 @@ namespace osl
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       /**
-       * dropMove¤¬¼«»¦¼ê¤Ë¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
+       * dropMoveãŒè‡ªæ®ºæ‰‹ã«ãªã‚‹ã“ã¨ã¯ãªã„
        */
       void dropMove(Position to,Ptype ptype,Player 
 #ifndef NDEBUG

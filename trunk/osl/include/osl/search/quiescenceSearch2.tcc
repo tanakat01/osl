@@ -35,7 +35,7 @@
 #define quiecence_assert(x,m) assert((x) || state.abort(m))
 
 #ifdef RICH_QSEARCH
-// Áı¸º1³ä
+// å¢—æ¸›1å‰²
 #  define QSEARCH_LAST_CHECK_PENALTY
 // 5-20%
 #  define QSEARCH_PESSIMISTIC_ESCAPE_THREAT
@@ -44,11 +44,11 @@
 #endif
 
 #ifdef EXTRA_RICH_QSEARCH
-// 2ÇÜ
+// 2å€
 #  define QSEARCH_SET_MINIMUM_MOVES
 #endif
 
-// record¤¬¤Ê¤¤¤È°ÕÌ£¤¬¤¢¤Ş¤ê¤Ê¤¤
+// recordãŒãªã„ã¨æ„å‘³ãŒã‚ã¾ã‚Šãªã„
 // #define MAKE_PV_IN_QUIESCE2
 
 const int allocate_depth_in_threatmate = 400;
@@ -79,13 +79,13 @@ namespace osl
 	ThreatMateDepthFromRoot = 2,
       };
       enum { 
-	/** pass ¤ò¤·¤¿»ş¤Ë¾ÃÈñ¤¹¤ë¿¼¤µ */
+	/** pass ã‚’ã—ãŸæ™‚ã«æ¶ˆè²»ã™ã‚‹æ·±ã• */
 	PassExtraDepth = 4,
       };
       enum {
 	/**
-	 * »Ø¼ê¤¬¾¯¤Ê¤±¤ì¤Ğ¿¼¤µ¤¬Àè¤Ç¤âÆÉ¤à.
-	 * "°Ê²¼£´¼êÌÜ°Ê¹ß¤Ç¤Ï6¼ê¡Á13¼êÄøÅÙ" (yss)
+	 * æŒ‡æ‰‹ãŒå°‘ãªã‘ã‚Œã°æ·±ã•ãŒå…ˆã§ã‚‚èª­ã‚€.
+	 * "ä»¥ä¸‹ï¼”æ‰‹ç›®ä»¥é™ã§ã¯6æ‰‹ã€œ13æ‰‹ç¨‹åº¦" (yss)
 	 */
 #ifdef QSEARCH_SET_MINIMUM_MOVES
 	MinimumMoves = 6,
@@ -269,7 +269,7 @@ examineCapture(QuiescenceRecord *record,
   {
     moves.clear();
     if (has_record)
-      // ¹çÎ®¤¬¤¢¤ë¤ÈTakeBack¤¬PATH¤Ë¤è¤ê°ã¤¦¤¿¤áÉ½¤ËÊİÂ¸¤¹¤ë¼ê¤ÏÁ´Éôºî¤ë
+      // åˆæµãŒã‚ã‚‹ã¨TakeBackãŒPATHã«ã‚ˆã‚Šé•ã†ãŸã‚è¡¨ã«ä¿å­˜ã™ã‚‹æ‰‹ã¯å…¨éƒ¨ä½œã‚‹
       QuiescenceGenerator<P>::template capture<PTYPE,false>(state.state(), moves, last_move_piece);
     else
       QuiescenceGenerator<P>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
@@ -348,7 +348,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 #endif
     const HashKey new_hash = state.currentHash().newHashWithMove(move);
     int result;
-    // ÀéÆü¼ê³ÎÇ§
+    // åƒæ—¥æ‰‹ç¢ºèª
     const Sennichite next_sennichite
       = state.repetitionCounter().isAlmostSennichite(new_hash);
     if (next_sennichite.isDraw())
@@ -388,7 +388,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	state.doUndoMoveOrPass<P,helper_t>(new_hash, move, helper);
       }
       
-      // ÂÇÊâµÍ¤ò¸·Ì©¤Ë
+      // æ‰“æ­©è©°ã‚’å³å¯†ã«
       if (base_t::isWinValue(P, result) && (! move.isPass())
 	  && move_classifier::MoveAdaptor<move_classifier::PawnDropCheckmate<P> >
 	  ::isMember(state.state(), move))
@@ -411,7 +411,7 @@ examineMoves(QuiescenceRecord *record, int& cur_val,
 	      record->setLowerBound(QSearchTraits::CheckmateSpecialDepth, cur_val, move);
 	    }
 	    else {
-	      // ¸½ºß¤Ï¼è¤ê¹ç¤¤¤Î·ë²ÌµÍ¤Ç¤âËÜÅö¤ËµÍ¤È¤Ï¸Â¤é¤Ê¤¤ c.f. Ãæ¹ç¤¤
+	      // ç¾åœ¨ã¯å–ã‚Šåˆã„ã®çµæœè©°ã§ã‚‚æœ¬å½“ã«è©°ã¨ã¯é™ã‚‰ãªã„ c.f. ä¸­åˆã„
 	      record->setLowerBound(QSearchTraits::MaxDepth, cur_val, move);
 	    }
 	    assert(EvalTraits<P>::notLessThan(result, beta));
@@ -527,7 +527,7 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 #endif
   if (! in_pv && has_record) {
     if (record->hasStaticValue()) {
-      // upper bound ¤Ï depth ¤Ë°ø¤é¤Ê¤¤
+      // upper bound ã¯ depth ã«å› ã‚‰ãªã„
       if (EvalTraits<P>::betterThan(alpha, record->staticValue())) {
 	assert(record->staticValue() % 2 == 0);
 	return record->staticValue();
@@ -593,7 +593,7 @@ searchInternal(int alpha, int beta, eval_t& ev, Move last_move,
   assert(EvalTraits<P>::notLessThan(base_t::winThreshold(P), beta));
   assert(last_move.player() == alt(P));
   
-  // ¼«»¦¼ê¤ò¼êÀ¸À®¤Ç¥Õ¥£¥ë¥¿¤¹¤ë¤ÈÃÙ¤¯¤Ê¤ë¤Î¤ÇÆ°¤«¤·¤Æ¤«¤é¥Á¥§¥Ã¥¯
+  // è‡ªæ®ºæ‰‹ã‚’æ‰‹ç”Ÿæˆã§ãƒ•ã‚£ãƒ«ã‚¿ã™ã‚‹ã¨é…ããªã‚‹ã®ã§å‹•ã‹ã—ã¦ã‹ã‚‰ãƒã‚§ãƒƒã‚¯
   if (state.state().inCheck(alt(P)))
     return base_t::winByFoul(P);
 
@@ -669,7 +669,7 @@ currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece)
   {
     if (targets.size() < 2)
       return static_value;
-    // ²¦¼ê¤ÎÎ¾¼è¤ê
+    // ç‹æ‰‹ã®ä¸¡å–ã‚Š
     int threat = eval_t::captureValue(targets[1].ptypeO());
     if (state.state().hasEffectBy(alt(P), targets[1].position()))
       threat += eval_t::captureValue(last_move_piece.ptypeO());
@@ -697,7 +697,7 @@ int osl::search::QuiescenceSearch2<EvalT>::
 passValue(int alpha, int beta, eval_t const& ev)
 {
   // TODO:
-  // - pass pass ¤òµö¤¹¤Ê¤éloop³ÎÇ§
+  // - pass pass ã‚’è¨±ã™ãªã‚‰loopç¢ºèª
   BOOST_STATIC_ASSERT(QSearch2PrivateTraits::EscapeDepthFromRoot <= 2);
   const Move pass = Move::PASS(P);
   int result;
@@ -811,18 +811,18 @@ searchMain(QuiescenceRecord *record,
 	&& unpromote(last_move.ptype()) != ROOK)
       ++additional_depth;
     else     
-      // ²¦¼ê¤Ç¤Îtakeback¤Î±ş½·¤Î±äÄ¹
-      if (state.lastMove(2).isNormal() // hasLastMove(3)¤ò·ó¤Í¤ë
+      // ç‹æ‰‹ã§ã®takebackã®å¿œé…¬ã®å»¶é•·
+      if (state.lastMove(2).isNormal() // hasLastMove(3)ã‚’å…¼ã­ã‚‹
 	  && state.lastMove(3).isNormal()
 	  && state.lastMove(4).isNormal()
 	  && state.lastMove(2).to() == last_move.to()
 	  && state.lastMove(3).to() == last_move.to()
 	  && state.lastMove(4).to() == last_move.to())
 	++additional_depth;
-    // ²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤ë»ş¤Ï¤­¤Á¤ó¤ÈÆ¨¤²¤ë
+    // ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ã‚‹æ™‚ã¯ãã¡ã‚“ã¨é€ƒã’ã‚‹
     {
       QuiescenceGenerator<P>::escapeKing(state.state(), moves);
-      // GenerateEscape ¤Ï¶Ì¤Ç¼è¤ë¼ê¤¬Æ¨¤²¤ë¼ê¤è¤ê¸å²ó¤·¤Ë¤Ê¤ë¤³¤È¤¬¤¢¤ë¤Î¤Ç
+      // GenerateEscape ã¯ç‰ã§å–ã‚‹æ‰‹ãŒé€ƒã’ã‚‹æ‰‹ã‚ˆã‚Šå¾Œå›ã—ã«ãªã‚‹ã“ã¨ãŒã‚ã‚‹ã®ã§
       move_order::CaptureSort::sort(moves.begin(), moves.end());
       examineMoves<P,has_record,false,KING_ESCAPE>
 	(record, cur_val, &*moves.begin(), &*moves.end(),alpha, beta, ev,
@@ -884,14 +884,14 @@ searchMain(QuiescenceRecord *record,
     if ((last_move.ptype() == KING)
 	&& (last_capture == PTYPE_EMPTY))
     {
-      // ºÇ¸å¤Î¼ê¤¬²¦¼ê²óÈò => ¥Ú¥Ê¥ë¥Æ¥£
-      // ¶ä¤¯¤é¤¤¼è¤ì¤½¤¦
+      // æœ€å¾Œã®æ‰‹ãŒç‹æ‰‹å›é¿ => ãƒšãƒŠãƒ«ãƒ†ã‚£
+      // éŠ€ãã‚‰ã„å–ã‚Œãã†
       return base+eval_t::captureValue(newPtypeO(alt(P), KNIGHT));
     }
 #endif
     return base;
   }
-  // ²¦¼ê¤Ç¤Ê¤±¤ì¤Ğ¥Ñ¥¹¤òÇ§¤á¤ë¤Î¤ÇºÇ½é¤ËÀÅÅªÉ¾²ÁÃÍ¤òµá¤á¤ë
+  // ç‹æ‰‹ã§ãªã‘ã‚Œã°ãƒ‘ã‚¹ã‚’èªã‚ã‚‹ã®ã§æœ€åˆã«é™çš„è©•ä¾¡å€¤ã‚’æ±‚ã‚ã‚‹
   const int static_value
     = ((depth() <= 0)
        ? takeBackValue<P>(alpha, beta, ev, last_move)
@@ -930,7 +930,7 @@ searchMain(QuiescenceRecord *record,
     }
   }
 
-  // È¿±ÇºÑ¤Î¤Ï¤º
+  // åæ˜ æ¸ˆã®ã¯ãš
   assert(alpha == EvalTraits<P>::max(alpha, cur_val + EvalTraits<P>::delta));
   assert(EvalTraits<P>::notLessThan(beta, alpha));
 
@@ -987,7 +987,7 @@ searchMain(QuiescenceRecord *record,
     moves.clear();
   }
 
-  // TakeBack Í¥Àè
+  // TakeBack å„ªå…ˆ
   assert(moves.empty());
   if (((! has_record) || record->moves_size()==0)
       && (! last_to.isPieceStand()))
@@ -1001,14 +1001,14 @@ searchMain(QuiescenceRecord *record,
     {
       if (has_record)
       {
-	// ¸å¤Ç½ÅÊ£¤·¤Æ¤·¤Ş¤¦¤¬µ­Ï¿¤·¤Æ¤¯¤ì¤Ê¤¤¤Èº¤¤ë¤Î¤Ç
+	// å¾Œã§é‡è¤‡ã—ã¦ã—ã¾ã†ãŒè¨˜éŒ²ã—ã¦ãã‚Œãªã„ã¨å›°ã‚‹ã®ã§
 	record->addKillerMoves(moves);
       }
       return cur_val;
     }
   }
 
-  // µÍ¤á¤íËÉ»ß
+  // è©°ã‚ã‚é˜²æ­¢
   const bool has_threatmate
     = has_record 
     && record->threatmate.isThreatmate(P);
@@ -1023,7 +1023,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
   }
 
-  // ¼è¤ë¼ê
+  // å–ã‚‹æ‰‹
   if (examineCapture<P,ROOK,has_record>
       (record, cur_val, moves, alpha, beta, ev, last_capture_piece, additional_depth))
     return cur_val;
@@ -1048,7 +1048,7 @@ searchMain(QuiescenceRecord *record,
       return cur_val;
   }
 
-  // ²¦¼ê
+  // ç‹æ‰‹
   const Move last2_move = state.lastMove(2);
   if ((depth() > 2
        || (depth() > 0 && !(has_record && record->threatmate.maybeThreatmate(P)))
@@ -1102,11 +1102,11 @@ searchMain(QuiescenceRecord *record,
       if (last_move.isNormal() && isPiece(last_move.capturePtype())
 	  && unpromote(last_move.capturePtype())== BISHOP
 	  && last2_move.isNormal() && last2_move.capturePtype() == BISHOP
-	  && unpromote(last2_move.ptype()) == BISHOP) // ¹ç¤ï¤»¤¿³Ñ¤ò¼è¤Ã¤¿
+	  && unpromote(last2_move.ptype()) == BISHOP) // åˆã‚ã›ãŸè§’ã‚’å–ã£ãŸ
       {
 	const Position drop_again = last2_move.from();
 	if (! state.state().template hasEffectBy<PlayerTraits<P>::opponent>(drop_again)
-	    // ¤³¤ì°Ê¹ß¤ÏÂ¿Ê¬¾ï¤Ëtrue
+	    // ã“ã‚Œä»¥é™ã¯å¤šåˆ†å¸¸ã«true
 	    && state.state().getPieceOnBoard(drop_again) == Piece::EMPTY()
 	    && state.state().template hasPieceOnStand<BISHOP>(P))
 	  moves.push_back(Move(drop_again, BISHOP, P));
@@ -1255,7 +1255,7 @@ searchMain(QuiescenceRecord *record,
   }
 
   if (has_threatmate
-      || (! my_king.template canPromote<PlayerTraits<P>::opponent>() //¼«¿Ø°Ê³°
+      || (! my_king.template canPromote<PlayerTraits<P>::opponent>() //è‡ªé™£ä»¥å¤–
 	  && last2_move.isNormal() && last2_move.ptype() == KING))
   {				
     {
@@ -1267,7 +1267,7 @@ searchMain(QuiescenceRecord *record,
     }
   }
 finish:
-  // cut ¤·¤Ê¤«¤Ã¤¿
+  // cut ã—ãªã‹ã£ãŸ
   assert(EvalTraits<P>::betterThan(beta, cur_val));
   assert(! isWinValue(alt(P), cur_val));
 #ifndef DONT_USE_CHECKMATE
@@ -1322,14 +1322,14 @@ finish:
     }
   }
 #if 0
-  // cache ¤¬¤Ê¤¤¤È½Å¤¤¤Î¤Ç¤È¤ê¤¢¤¨¤ºoff
-  // ¤·¤ç¤¦¤¬¤Ê¤¤¤Î¤ÇµÍ¾­´ı (¥·¥ß¥å¥ì¡¼¥·¥ç¥ó¤Î¤ß) ¤ò¸Æ¤Ö
+  // cache ãŒãªã„ã¨é‡ã„ã®ã§ã¨ã‚Šã‚ãˆãšoff
+  // ã—ã‚‡ã†ãŒãªã„ã®ã§è©°å°†æ£‹ (ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³ã®ã¿) ã‚’å‘¼ã¶
   if (! has_record)
   {
     assert(! record);
     Move checkmate_move=Move::INVALID();
     AttackOracleAges oracle_age_dummy;
-    const bool win_found 	// TODO: last move ¤Î¤ß¤È¤É¤Á¤é¤¬ÎÉ¤¤?
+    const bool win_found 	// TODO: last move ã®ã¿ã¨ã©ã¡ã‚‰ãŒè‰¯ã„?
       = state.isWinningState<P>
       (0, checkmate_move, oracle_age_dummy);
     if (win_found)
@@ -1395,14 +1395,14 @@ examineTakeBack(const MoveVector& moves,
       // TODO: futility pruning here
       typedef QSearch2NextTakeBack<QuiescenceSearch2,P> helper_t;
       helper_t helper(result, this, alpha, beta, new_ev, *p);
-      // É½¤ò»È¤ï¤Ê¤¤¤Î¤Çcast
+      // è¡¨ã‚’ä½¿ã‚ãªã„ã®ã§cast
       state.doUndoMoveLight<P,helper_t>(*p, helper);
     }
     else 
     {
       result = ev.value() + see*eval_t::seeScale()*EvalTraits<P>::delta;
     }
-    // °Â¤¤½ç¤Ësort¤·¤¿¤Î¤Ç°ìÄ¾Àş¤ËÆÉ¤à ²¦¼ê²óÈò¤Ï¤¹¤ë
+    // å®‰ã„é †ã«sortã—ãŸã®ã§ä¸€ç›´ç·šã«èª­ã‚€ ç‹æ‰‹å›é¿ã¯ã™ã‚‹
     if (! base_t::isWinValue(alt(P), result))
     {
       cur_val = EvalTraits<P>::max(cur_val, result);
@@ -1422,7 +1422,7 @@ examineTakeBack2(const MoveVector& moves,
 {
   if (moves.empty())
     return false;
-  // P ¤Ï¼è¤ëÂ¦
+  // P ã¯å–ã‚‹å´
   using move_classifier::Check;
   using move_classifier::MoveAdaptor;
   assert(beta1 % 2);
@@ -1463,11 +1463,11 @@ examineTakeBack2(const MoveVector& moves,
     {
       result = ev.value() + see*eval_t::seeScale()*EvalTraits<P>::delta;
     }
-    // first_normal_move_only:°Â¤¤½ç¤Ësort¤·¤¿¤Î¤Ç°ìÄ¾Àş¤ËÆÉ¤à (²¦¼ê²óÈò¤Ï¤¹¤ë)
+    // first_normal_move_only:å®‰ã„é †ã«sortã—ãŸã®ã§ä¸€ç›´ç·šã«èª­ã‚€ (ç‹æ‰‹å›é¿ã¯ã™ã‚‹)
     if (base_t::isWinValue(alt(P), result))
       continue;
 
-    // ½ªÎ»½èÍı
+    // çµ‚äº†å‡¦ç†
     if (EvalTraits<P>::betterThan(result, best_value))
     {
       best_value = result;
@@ -1490,9 +1490,9 @@ examineTakeBack2(const MoveVector& moves,
     if (first_normal_move_only)
       break;
   }
-  // ¼è¤êÊÖ¤¹¼ê¤Çcut¤·¤Ê¤«¤Ã¤¿¾ì¹ç:
-  // Æ¨¤²¤é¤ì¤Ê¤¤¶¼°Ò¤ÎÉ¾²Á (Opponent ¤¬Æ¨¤²¤ë)
-  // Æ¨¤²¤é¤ì¤Ê¤¤¾ì¹ç¤Ïthreat1 ¤À¤±¤Ç¤Ê¤¯threat2¤Ë¤âset¤¹¤ë
+  // å–ã‚Šè¿”ã™æ‰‹ã§cutã—ãªã‹ã£ãŸå ´åˆ:
+  // é€ƒã’ã‚‰ã‚Œãªã„è„…å¨ã®è©•ä¾¡ (Opponent ãŒé€ƒã’ã‚‹)
+  // é€ƒã’ã‚‰ã‚Œãªã„å ´åˆã¯threat1 ã ã‘ã§ãªãthreat2ã«ã‚‚setã™ã‚‹
   assert(! moves.empty());
   if (! EvalTraits<P>::betterThan(best_value, threat2.value))
     return false;
@@ -1502,7 +1502,7 @@ examineTakeBack2(const MoveVector& moves,
     assert(state.lastMove().isPass());
     state.popPass();
     bool cut_by_threat2 = false;
-    // À®¤ë¼ê¤¬ËÉ¤²¤ë¤«? TODO: Ä¹¤¤Íø¤­¤ò¶á¤¯¤Ç»ß¤á¤ë
+    // æˆã‚‹æ‰‹ãŒé˜²ã’ã‚‹ã‹? TODO: é•·ã„åˆ©ãã‚’è¿‘ãã§æ­¢ã‚ã‚‹
     const Player Opponent = PlayerTraits<P>::opponent;
     MoveVector moves;
     move_action::Store store(moves);
@@ -1531,8 +1531,8 @@ examineTakeBack2(const MoveVector& moves,
 #ifdef QSEARCH_PESSIMISTIC_ESCAPE_THREAT
     if (state.lastMove().isNormal())
     {
-      // Ä¾Á°¤ÎÍø¤­¤ÏÆ¨¤²¤Æ¤¤¤ë¤Ï¤º¤Ê¤Î¤Ç¡¤¥Ñ¥¹¤Ï pessimistic ¤Ë
-      // TODO: escapeFromOtherThanPawn¤Ë¹ç¤ï¤»¤Æ hasEffectFromTo ¤ËÊÑ¹¹
+      // ç›´å‰ã®åˆ©ãã¯é€ƒã’ã¦ã„ã‚‹ã¯ãšãªã®ã§ï¼Œãƒ‘ã‚¹ã¯ pessimistic ã«
+      // TODO: escapeFromOtherThanPawnã«åˆã‚ã›ã¦ hasEffectFromTo ã«å¤‰æ›´
       const Offset32 offset32(to, state.lastMove().to());
       const EffectContent effect
 	= Ptype_Table.getEffect(state.lastMove().ptypeO(),offset32);
@@ -1624,7 +1624,7 @@ takeBackOrChase(int alpha, int beta, eval_t const& ev, Move last_move)
       result += (new_ev.captureValue(newPtypeO(alt(P),PROOK))
 		 - new_ev.captureValue(newPtypeO(alt(P),ROOK)));
     best_value = EvalTraits<P>::max(result, best_value);
-    break;			// ÄÉ·â¤Ï°ì¼ê¤À¤±»î¤¹
+    break;			// è¿½æ’ƒã¯ä¸€æ‰‹ã ã‘è©¦ã™
   }
   return best_value;
 }
@@ -1664,7 +1664,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   {
     cur_val = currentValueWithLastThreat(ev, last_move_piece);
     assert(cur_val % 2 == 0);
-    if (EvalTraits<P>::betterThan(cur_val, beta)) // generate ¤Î¾ÊÎ¬
+    if (EvalTraits<P>::betterThan(cur_val, beta)) // generate ã®çœç•¥
       return cur_val;
     QuiescenceGenerator<P>::capture(state.state(), 
 				    last_move_piece.position(), moves);
@@ -1684,7 +1684,7 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
     return cur_val;
   }
   
-  // cut ¤·¤Ê¤«¤Ã¤¿
+  // cut ã—ãªã‹ã£ãŸ
   assert(cur_val % 2 == 0);
   return cur_val;
 }
@@ -1749,7 +1749,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
     if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
-  // À®¤ë¼ê¤ÏÈô¼Ö¤È³Ñ¤ÈÊâ (TODO: ¶Ì¤Î¶áËµ)
+  // æˆã‚‹æ‰‹ã¯é£›è»Šã¨è§’ã¨æ­© (TODO: ç‰ã®è¿‘å‚)
   QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
@@ -1785,7 +1785,7 @@ staticValueWithThreat(eval_t const& ev, int alpha,
       }
     }
   }
-  // ¼ê¤¬¤Ê¤µ¤½¤¦¤Ê»ş¤Ï¡¢Â¾¤ÎÀ®¤ë¼ê¤â»î¤¹
+  // æ‰‹ãŒãªã•ãã†ãªæ™‚ã¯ã€ä»–ã®æˆã‚‹æ‰‹ã‚‚è©¦ã™
   if (threat1.value == static_value)
   {
     moves.clear();

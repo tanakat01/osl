@@ -12,10 +12,10 @@ namespace osl
     {
       enum Result { NORMAL=0, WIN, LOSE };
       /**
-       * ¶ğÂ»¤¹¤ë¥ë¡¼¥×¤Î¸¡½Ğ.
-       * @return true ¤Ê¤éÄ¾Á°¤Î»Ø¼ê¤Ï»Ø¤·¤Æ¤Ï¤¤¤±¤Ê¤¤
-       * @param history º£¤Ş¤Ç¤Î¶ÉÌÌ
-       * @param next_state ¼¡¤Î¶ÉÌÌ
+       * é§’æã™ã‚‹ãƒ«ãƒ¼ãƒ—ã®æ¤œå‡º.
+       * @return true ãªã‚‰ç›´å‰ã®æŒ‡æ‰‹ã¯æŒ‡ã—ã¦ã¯ã„ã‘ãªã„
+       * @param history ä»Šã¾ã§ã®å±€é¢
+       * @param next_state æ¬¡ã®å±€é¢
        */
       static Result detect(const HashKeyStack& history, 
 			   const HashKey& next_state)
@@ -24,7 +24,7 @@ namespace osl
 	const PieceStand new_stand = next_state.blackStand();
 	for (size_t i=3; i<history.size(); i+=4)
 	{
-	  // 4¼ê¤¬ºÇ¾®¤Î¥ë¡¼¥×. 6¤Ï¶ä¤¬¤¢¤ë¤ÈÈ¯À¸¤¹¤ë¤¬ÉÑÅÙ¤ÏÉÔÌÀ
+	  // 4æ‰‹ãŒæœ€å°ã®ãƒ«ãƒ¼ãƒ—. 6ã¯éŠ€ãŒã‚ã‚‹ã¨ç™ºç”Ÿã™ã‚‹ãŒé »åº¦ã¯ä¸æ˜
 	  const HashKey& old_state = history.top(i);
 	  assert(old_state.turn() == next_state.turn());
 	  if (! old_state.isSameBoard(next_state))
@@ -32,7 +32,7 @@ namespace osl
 
 	  const PieceStand old_stand = old_state.blackStand();
 	  if (old_stand == new_stand)
-	    return NORMAL;	// ÀéÆü¼ê¤ÏÊÌ¤Ë¸¡½Ğ
+	    return NORMAL;	// åƒæ—¥æ‰‹ã¯åˆ¥ã«æ¤œå‡º
 	  if (old_stand.hasMoreThan(player, new_stand))
 	    return LOSE;
 	  if (new_stand.hasMoreThan(player, old_stand))

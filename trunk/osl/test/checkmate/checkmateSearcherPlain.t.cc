@@ -11,7 +11,7 @@ typedef CheckmateSearcher<SimpleCheckHashTable,NullEstimator,NullCost>
 searcher_t;
 
 /**
- * plain df-pn ¤Î¥Æ¥¹¥È
+ * plain df-pn ã®ãƒ†ã‚¹ãƒˆ
  */
 struct CheckmateSearcherTestPlain
   : public CheckmateSearcherTest<searcher_t>,

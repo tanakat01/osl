@@ -9,7 +9,7 @@
 namespace osl
 {
 
-  /** ¶ğ¤Î¼ïÎà¤ò4¥Ó¥Ã¥È¤Ç¥³¡¼¥É²½¤¹¤ë */
+  /** é§’ã®ç¨®é¡ã‚’4ãƒ“ãƒƒãƒˆã§ã‚³ãƒ¼ãƒ‰åŒ–ã™ã‚‹ */
   enum Ptype
   {
     PTYPE_EMPTY=0,
@@ -40,12 +40,12 @@ namespace osl
   std::ostream& operator<<(std::ostream& os,const Ptype ptype);
   
   /**
-   * intÅù¤«¤écast¤·¤Æºî¤Ã¤¿ptype¤¬¡¤Àµ¤·¤¤ÈÏ°Ï¤ËÆş¤Ã¤Æ¤¤¤ë¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
+   * intç­‰ã‹ã‚‰castã—ã¦ä½œã£ãŸptypeãŒï¼Œæ­£ã—ã„ç¯„å›²ã«å…¥ã£ã¦ã„ã‚‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
    */
   bool isValid(Ptype ptype);
 
   /**
-   * ptype¤¬¶õÇò¤äEDGE¤Ç¤Ê¤¤¤«¤Î¥Á¥§¥Ã¥¯
+   * ptypeãŒç©ºç™½ã‚„EDGEã§ãªã„ã‹ã®ãƒã‚§ãƒƒã‚¯
    */
   inline bool isPiece(Ptype ptype)
   {
@@ -53,7 +53,7 @@ namespace osl
     return static_cast<int>(ptype)>=PTYPE_PIECE_MIN;
   }
   /**
-   * ptype¤¬´ğËÜ·¿(promote¤·¤Æ¤¤¤Ê¤¤)¤«¤Î¥Á¥§¥Ã¥¯
+   * ptypeãŒåŸºæœ¬å‹(promoteã—ã¦ã„ãªã„)ã‹ã®ãƒã‚§ãƒƒã‚¯
    */
   inline bool isBasic(Ptype ptype)
   {
@@ -62,7 +62,7 @@ namespace osl
   }
   
   /**
-   * ptype¤¬promote¸å¤Î·¿¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
+   * ptypeãŒpromoteå¾Œã®å‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
    */
   inline bool isPromoted(Ptype ptype)
   {
@@ -71,8 +71,8 @@ namespace osl
   }
 
   /**
-   * ptype¤¬promote²ÄÇ½¤Ê·¿¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯
-   * promoteºÑ¤ß¤Î¾ì¹ç¤Ïfalse¤òÊÖ¤¹
+   * ptypeãŒpromoteå¯èƒ½ãªå‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯
+   * promoteæ¸ˆã¿ã®å ´åˆã¯falseã‚’è¿”ã™
    */
   inline bool canPromote(Ptype ptype)
   {
@@ -81,8 +81,8 @@ namespace osl
   }
   
   /** 
-   * ptype¤¬promote¸å¤Î·¿¤Î»ş¤Ë¡¤promoteÁ°¤Î·¿¤òÊÖ¤¹¡¥
-   * promote¤·¤Æ¤¤¤Ê¤¤·¿¤Î»ş¤Ï¤½¤Î¤Ş¤ŞÊÖ¤¹
+   * ptypeãŒpromoteå¾Œã®å‹ã®æ™‚ã«ï¼Œpromoteå‰ã®å‹ã‚’è¿”ã™ï¼
+   * promoteã—ã¦ã„ãªã„å‹ã®æ™‚ã¯ãã®ã¾ã¾è¿”ã™
    */
   inline Ptype unpromote(Ptype ptype)
   {
@@ -93,8 +93,8 @@ namespace osl
   }
   
   /** 
-   * promote²ÄÇ½¤Êptype¤ËÂĞ¤·¤Æ¡¤promote¸å¤Î·¿¤òÊÖ¤¹
-   * promoteÉÔ²Ä¤Îptype¤òÍ¿¤¨¤Æ¤Ï¤¤¤±¤Ê¤¤¡¥
+   * promoteå¯èƒ½ãªptypeã«å¯¾ã—ã¦ï¼Œpromoteå¾Œã®å‹ã‚’è¿”ã™
+   * promoteä¸å¯ã®ptypeã‚’ä¸ãˆã¦ã¯ã„ã‘ãªã„ï¼
    */
   inline Ptype promote(Ptype ptype)
   {
@@ -120,7 +120,7 @@ namespace osl
   
   /**
    * Player + Ptype [-15, 15] 
-   * PtypeO ¤Î O ¤Ï Owner ¤Î O
+   * PtypeO ã® O ã¯ Owner ã® O
    */
   enum PtypeO {
     PTYPEO_MIN= PTYPE_EMPTY-16,
@@ -145,7 +145,7 @@ namespace osl
     return static_cast<Ptype>(static_cast<int>(ptypeO)& 15);
   }
   
-  /** piece¤òpromote¤µ¤»¤ë. promoteÉÔ²Ä¤Îptype¤òÍ¿¤¨¤Æ¤Ï¤¤¤±¤Ê¤¤¡¥*/
+  /** pieceã‚’promoteã•ã›ã‚‹. promoteä¸å¯ã®ptypeã‚’ä¸ãˆã¦ã¯ã„ã‘ãªã„ï¼*/
   inline PtypeO promote(PtypeO ptypeO)
   {
     assert(canPromote(getPtype(ptypeO)));
@@ -154,7 +154,7 @@ namespace osl
     return ret;
   }
   
-  /** piece¤ò°ú¿ô¼¡Âè¤Çpromote¤µ¤»¤ë */
+  /** pieceã‚’å¼•æ•°æ¬¡ç¬¬ã§promoteã•ã›ã‚‹ */
   inline PtypeO promoteWithMask(PtypeO ptypeO,int promoteMask)
   {
     assert(promoteMask==0 || promoteMask==0x80000);
@@ -162,14 +162,14 @@ namespace osl
     return ret;
   }
   
-  /** piece¤òunpromote¤µ¤»¤ë.  promote¤·¤Æ¤¤¤Ê¤¤ptype¤òÍ¿¤¨¤Æ¤â¤è¤¤ */
+  /** pieceã‚’unpromoteã•ã›ã‚‹.  promoteã—ã¦ã„ãªã„ptypeã‚’ä¸ãˆã¦ã‚‚ã‚ˆã„ */
   inline PtypeO unpromote(PtypeO ptypeO)
   {
     return static_cast<PtypeO>(static_cast<int>(ptypeO)|8); 
   }
 
   /**
-   * piece¤ò°ú¿ô¼¡Âè¤Çunpromote¤µ¤»¤ë
+   * pieceã‚’å¼•æ•°æ¬¡ç¬¬ã§unpromoteã•ã›ã‚‹
    */
   inline PtypeO unpromoteWithMask(PtypeO ptypeO,int promoteMask)
   {
@@ -180,7 +180,7 @@ namespace osl
   bool isValidPtypeO(int ptypeO);
   
   /**
-   * EMPTY, EDGE¤Ç¤Ï¤Ê¤¤
+   * EMPTY, EDGEã§ã¯ãªã„
    */
   inline bool isPiece(PtypeO ptypeO)
   {
@@ -195,7 +195,7 @@ namespace osl
   }
   
 
-  /** unpromote¤¹¤ë¤È¶¦¤Ë¡¤owner¤òÈ¿Å¾¤¹¤ë¡¥ */
+  /** unpromoteã™ã‚‹ã¨å…±ã«ï¼Œownerã‚’åè»¢ã™ã‚‹ï¼ */
   inline PtypeO captured(PtypeO ptypeO)
   {
     assert(isPiece(ptypeO));
@@ -209,7 +209,7 @@ namespace osl
 
 
   /**
-   * ptypeO¤¬ promoteºÑ¤ß¤«¤É¤¦¤«
+   * ptypeOãŒ promoteæ¸ˆã¿ã‹ã©ã†ã‹
    */
   inline bool isPromoted(PtypeO ptypeO)
   {

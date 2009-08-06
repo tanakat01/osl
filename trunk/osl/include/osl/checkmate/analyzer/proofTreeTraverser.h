@@ -11,7 +11,7 @@ namespace osl
     namespace analyzer
     {
       /**
-       * proof tree �򸡾�
+       * proof tree を検証
        */
       class ProofTreeTraverser : public TreeTraverser
       {

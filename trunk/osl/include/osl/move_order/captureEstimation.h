@@ -33,11 +33,11 @@ namespace osl
 	if (state.hasEffectBy(alt(turn), r.to()))
 	  value_r -= eval::Ptype_Eval_Table.value(old_ptype_r);
 	
-	// ╝┬╞■д╬┬чднд╜джд╩╝ъдлдщ╗╪д╣
+	// хоЯхЕеуБохдзуБНуБЭуБЖуБкцЙЛуБЛуВЙцМЗуБЩ
 	if (value_l != value_r)
 	  return value_l > value_r;
 
-	// └оды╝ъдлдщ╞╔др
+	// цИРуВЛцЙЛуБЛуВЙшкнуВА
 	return Promotion()(l, r);
       }
     };

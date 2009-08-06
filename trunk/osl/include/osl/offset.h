@@ -10,7 +10,7 @@
 namespace osl 
 {
   /**
-   * ºÂÉ¸¤Îº¹Ê¬
+   * åº§æ¨™ã®å·®åˆ†
    */
   class Offset
   {
@@ -75,7 +75,7 @@ namespace osl
     const Offset blackOffset(Int2Type<WHITE>) const { return -(*this); }
   public:
     /**
-     * Player P ¤«¤é¤ß¤¿ offset ¤ò¹õÈÖ¤Î¤â¤Î¤ËÊÑ¹¹¤¹¤ë
+     * Player P ã‹ã‚‰ã¿ãŸ offset ã‚’é»’ç•ªã®ã‚‚ã®ã«å¤‰æ›´ã™ã‚‹
      */
     template <Player P>
     const Offset blackOffset() const { return blackOffset(Int2Type<P>()); }

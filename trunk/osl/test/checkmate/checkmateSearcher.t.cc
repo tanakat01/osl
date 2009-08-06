@@ -6,7 +6,7 @@
 typedef osl::HashEffectState state_t;
 
 /**
- * É¸½àÅª¤ÊÀßÄê¤Ç¤Î¥Æ¥¹¥È
+ * æ¨™æº–çš„ãªè¨­å®šã§ã®ãƒ†ã‚¹ãƒˆ
  */
 struct CheckmateSearcherTestStandard 
   : public CheckmateSearcherTest<CheckmateSearcher<SimpleCheckHashTable> >,

@@ -65,7 +65,7 @@ namespace osl
       }
     };
 
-    /** ¼è¤Ã¤¿¶ğ¤ò¤¹¤°»È¤¦ */
+    /** å–ã£ãŸé§’ã‚’ã™ãä½¿ã† */
     class DropCaptured : public Feature
     {
       Ptype ptype;

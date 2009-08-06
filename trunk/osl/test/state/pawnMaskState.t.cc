@@ -66,38 +66,38 @@ void pawnMaskStateTest::testShow(){
 }
 
 void pawnMaskStateTest::testIsValid(){
-  // ¸å¼ê¤Î¼ê
+  // å¾Œæ‰‹ã®æ‰‹
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(6,9),Position(7,8),SILVER,PTYPE_EMPTY,false,WHITE),false)==false);
-  // ¶õÇò°Ê³°¤Ø¤Îput
+  // ç©ºç™½ä»¥å¤–ã¸ã®put
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(2,1),PAWN,BLACK),false)==false);
-  // »ı¤Ã¤Æ¤¤¤Ê¤¤¶ğ
+  // æŒã£ã¦ã„ãªã„é§’
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(9,9),SILVER,BLACK),false)==false);
-  // ÆóÊâ
+  // äºŒæ­©
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(7,1),PAWN,BLACK),false)==false);
-  // ÆóÊâ¤Ç¤Ï¤Ê¤¤
+  // äºŒæ­©ã§ã¯ãªã„
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,2),PAWN,BLACK),false)==true);
-  // Æ°¤±¤Ê¤¤¾ì½ê
+  // å‹•ã‘ãªã„å ´æ‰€
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(4,1),PAWN,BLACK),false)==false);
-  // from¤Ë¤¢¤ë¤Î¤¬¤½¤Î¶ğ¤«
+  // fromã«ã‚ã‚‹ã®ãŒãã®é§’ã‹
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,2),Position(7,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
-  // to¤Ë¤¢¤ë¤Î¤¬¡¤Áê¼ê¤Î¶ğ¤«¶õÇò¤«?
+  // toã«ã‚ã‚‹ã®ãŒï¼Œç›¸æ‰‹ã®é§’ã‹ç©ºç™½ã‹?
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(9,1),PPAWN,PLANCE,false,BLACK),false)==false);
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(7,1),PPAWN,PTYPE_EMPTY,false,BLACK),false)==true);
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK),false)==true);
 
-      // ¤½¤Î offset¤ÎÆ°¤­¤¬ptype¤Ë´Ø¤·¤Ævalid¤«?
+      // ãã® offsetã®å‹•ããŒptypeã«é–¢ã—ã¦validã‹?
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(9,2),PPAWN,PTYPE_EMPTY,false,BLACK),false)==false);
-      // Î¥¤ì¤¿Æ°¤­¤Î»ş¤Ë´Ö¤¬Á´Éô¶õ¤¤¤Æ¤¤¤ë¤«?
+      // é›¢ã‚ŒãŸå‹•ãã®æ™‚ã«é–“ãŒå…¨éƒ¨ç©ºã„ã¦ã„ã‚‹ã‹?
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,3),Position(6,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==true);
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,3),Position(4,3),PROOK,PTYPE_EMPTY,false,BLACK),false)==false);
-      // capturePtype¤¬°ìÃ×¤·¤Æ¤¤¤ë¤«?
+      // capturePtypeãŒä¸€è‡´ã—ã¦ã„ã‚‹ã‹?
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(5,3),Position(4,2),PBISHOP,PTYPE_EMPTY,false,BLACK),false)==false);
-      // promote¤·¤Æ¤¤¤ë»ş¤Ëpromote²ÄÇ½¤«
+      // promoteã—ã¦ã„ã‚‹æ™‚ã«promoteå¯èƒ½ã‹
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,1),Position(7,1),PPAWN,PTYPE_EMPTY,true,BLACK),false)==false);
-      // promote¤·¤Æ¤¤¤Ê¤¤»ş¤Ë¶¯À©promote¤Ç¤Ê¤¤¤«?
+      // promoteã—ã¦ã„ãªã„æ™‚ã«å¼·åˆ¶promoteã§ãªã„ã‹?
 #if 0
-  // ²¦¼ê¤ò¤«¤±¤é¤ì¤ë
-  // ¸½ºß¤ÎpawnMaskState¤ÏÈ½ÃÇ¤Ç¤­¤Ê¤¤
+  // ç‹æ‰‹ã‚’ã‹ã‘ã‚‰ã‚Œã‚‹
+  // ç¾åœ¨ã®pawnMaskStateã¯åˆ¤æ–­ã§ããªã„
   CPPUNIT_ASSERT(state.isValidMove(Move(Position(8,9),Position(8,8),KING,PTYPE_EMPTY,false,BLACK),false)==false);
 #endif
 
@@ -200,7 +200,7 @@ void pieceNumConsistentBeforeCapture(SimpleState& state)
 void pawnMaskStateTest::testPieceConsistent()
 {
 #if 0
-  SimpleState s(HIRATE); // ¤³¤ì¤Ç¤â¤è¤¤?
+  SimpleState s(HIRATE); // ã“ã‚Œã§ã‚‚ã‚ˆã„?
 #endif
   SimpleState s(CsaString(
 "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -233,7 +233,7 @@ void pawnMaskStateTest::testPieceConsistent()
     const Piece target = s.getPieceOf(i);
     CPPUNIT_ASSERT((target.position() != move.to())
 		   || (expected == target));
-    // Æ°¤¤¤¿¶ğ¼«¿È¤Ç¤Ê¤±¤ì¤Ğ¡¤¶ğ¤¬½Å¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
+    // å‹•ã„ãŸé§’è‡ªèº«ã§ãªã‘ã‚Œã°ï¼Œé§’ãŒé‡ãªã‚‹ã“ã¨ã¯ãªã„
   }
 }
 
@@ -270,7 +270,7 @@ void pawnMaskStateTest::testCaptureBug()
     if(s.isOnBoard(i)){
       const Piece target = s.getPieceOf(i);
       CPPUNIT_ASSERT((target.position() != move.to())
-		     || (expected == target)); // Æ°¤¤¤¿¶ğ¼«¿È¤Ç¤Ê¤±¤ì¤Ğ¡¤¶ğ¤¬½Å¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
+		     || (expected == target)); // å‹•ã„ãŸé§’è‡ªèº«ã§ãªã‘ã‚Œã°ï¼Œé§’ãŒé‡ãªã‚‹ã“ã¨ã¯ãªã„
     }
   }
 }

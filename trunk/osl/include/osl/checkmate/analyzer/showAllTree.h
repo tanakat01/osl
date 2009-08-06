@@ -15,7 +15,7 @@ namespace osl
       class TreeWriter;
       class RecordSet;
       /**
-       * record ¤ò root ¤È¤¹¤ëÌÚ¤ò½ñ¤­½Ğ¤¹
+       * record ã‚’ root ã¨ã™ã‚‹æœ¨ã‚’æ›¸ãå‡ºã™
        */
       class ShowAllTree
       {

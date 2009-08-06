@@ -76,9 +76,9 @@ void AddEffect8Test::testDropShort()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
-    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
+    // ç‹æ‰‹ã¯produceã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),GOLD,BLACK)));
-    // ÆóÊâ
+    // äºŒæ­©
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),PAWN,BLACK)));
   }
 }
@@ -133,7 +133,7 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),LANCE,BLACK)));
 
-    // Èô¼Ö¤Î¤¿¤À¼Î¤Æ
+    // é£›è»Šã®ãŸã æ¨ã¦
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),ROOK,BLACK)));
@@ -169,7 +169,7 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,2),BISHOP,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,3),BISHOP,BLACK)));
 
-    // direct·Ï
+    // directç³»
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,3),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,3),LANCE,BLACK)));
@@ -177,7 +177,7 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),ROOK,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(3,5),LANCE,BLACK)));
-    // 2¤Ä°Ê¾å¤ÏÀ¸À®¤·¤Ê¤¤
+    // 2ã¤ä»¥ä¸Šã¯ç”Ÿæˆã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,6),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,7),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,8),ROOK,BLACK)));
@@ -190,14 +190,14 @@ void AddEffect8Test::testDropLong()
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),BISHOP,BLACK)));
 
 
-    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
+    // ç‹æ‰‹ã¯produceã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),BISHOP,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,1),ROOK,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,1),ROOK,BLACK)));
 
-    // È×³°¤Ø¤ÎÍø¤­
+    // ç›¤å¤–ã¸ã®åˆ©ã
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,1),LANCE,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(6,2),BISHOP,BLACK)));
   }
@@ -278,7 +278,7 @@ void AddEffect8Test::testShort()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(1,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),PAWN,BLACK)));
-    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
+    // ç‹æ‰‹ã¯produceã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,2),GOLD,BLACK)));
   }
@@ -303,15 +303,15 @@ void AddEffect8Test::testShort()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(BLACK,eState,store);
-    // ÆóÃÊÌÜ¤Ë¹á¼Ö¤¬À®¤é¤Ê¤¤¼ê¤Ï¤À¤á
+    // äºŒæ®µç›®ã«é¦™è»ŠãŒæˆã‚‰ãªã„æ‰‹ã¯ã ã‚
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,5),Position(4,2),LANCE,SILVER,false,BLACK)));
-    // Êâ¤Ï¾ï¤ËÀ®¤ë
+    // æ­©ã¯å¸¸ã«æˆã‚‹
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,4),Position(2,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(2,4),Position(2,3),PAWN,PTYPE_EMPTY,false,BLACK)));
-    // Èô¼Ö¤â¾ï¤ËÀ®¤ë
+    // é£›è»Šã‚‚å¸¸ã«æˆã‚‹
     CPPUNIT_ASSERT(moves.isMember(Move(Position(8,2),Position(5,2),PROOK,PAWN,true,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(8,2),Position(5,2),ROOK,PAWN,false,BLACK)));
-    // ³Ñ¤â¾ï¤ËÀ®¤ë
+    // è§’ã‚‚å¸¸ã«æˆã‚‹
     CPPUNIT_ASSERT(moves.isMember(Move(Position(7,6),Position(4,3),PBISHOP,PAWN,true,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(7,6),Position(4,3),BISHOP,PAWN,false,BLACK)));
   }
@@ -338,7 +338,7 @@ void AddEffect8Test::testLong()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(WHITE,eState,store);
-    // 2½Å¤ÎÄÉ²ÃÍø¤­
+    // 2é‡ã®è¿½åŠ åˆ©ã
     CPPUNIT_ASSERT(moves.isMember(Move(Position(6,2),Position(9,2),ROOK,PTYPE_EMPTY,false,WHITE)));
   }
   {
@@ -361,7 +361,7 @@ void AddEffect8Test::testLong()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(WHITE,eState,store);
-    // open¤À¤¬¡¤Ä¾ÀÜÍø¤­¤ò¸º¤é¤·¤Æ¤¤¤ë¡¥À¸À®¤·¤Ê¤¤
+    // openã ãŒï¼Œç›´æ¥åˆ©ãã‚’æ¸›ã‚‰ã—ã¦ã„ã‚‹ï¼ç”Ÿæˆã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(9,5),Position(8,6),GOLD,PTYPE_EMPTY,false,WHITE)));
   }
   {
@@ -407,7 +407,7 @@ void AddEffect8Test::testLong()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(WHITE,eState,store);
-    // ¼Â¤Ïopen¤À¤Ã¤¿¤Î¤«
+    // å®Ÿã¯openã ã£ãŸã®ã‹
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,9),Position(3,8),BISHOP,PTYPE_EMPTY,false,WHITE)));
   }
   {
@@ -430,7 +430,7 @@ void AddEffect8Test::testLong()
     MoveVector moves;
     move_action::Store store(moves);
     GenerateAddEffect8::generate(BLACK,eState,store);
-    // Èô¼Ö³Ñ¤ÎÄÉ²ÃÍø¤­¤Ï¼è¤é¤ì¤ë¤È¤³¤í¤Ë¤Ï°ÜÆ°¤·¤Æ¤âÎÉ¤¤
+    // é£›è»Šè§’ã®è¿½åŠ åˆ©ãã¯å–ã‚‰ã‚Œã‚‹ã¨ã“ã‚ã«ã¯ç§»å‹•ã—ã¦ã‚‚è‰¯ã„
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,9),Position(6,8),BISHOP,PTYPE_EMPTY,false,BLACK)));
   }
   {
@@ -499,7 +499,7 @@ void AddEffect8Test::testLong()
     GenerateAddEffect8::generate(BLACK,eState,store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(6,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(4,4),BISHOP,PTYPE_EMPTY,false,BLACK)));
-    // Èô¼Ö³Ñ¤ÏÍø¤­¤Î¤¢¤ë¤È¤³¤í¤Ë¤Ï°ÜÆ°¤·¤Æ¤âÎÉ¤¤
+    // é£›è»Šè§’ã¯åˆ©ãã®ã‚ã‚‹ã¨ã“ã‚ã«ã¯ç§»å‹•ã—ã¦ã‚‚è‰¯ã„
     CPPUNIT_ASSERT(moves.isMember(Move(Position(5,5),Position(3,3),PBISHOP,PTYPE_EMPTY,true,BLACK)));
   }
 
@@ -536,11 +536,11 @@ void AddEffect8Test::testLong()
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,5),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,4),LANCE,BLACK)));
     CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),LANCE,BLACK)));
-    // ²¦¼ê¤Ïproduce¤·¤Ê¤¤
+    // ç‹æ‰‹ã¯produceã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
-    // È×³°¤ËÍø¤­¤òÉÕ¤±¤ë¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+    // ç›¤å¤–ã«åˆ©ãã‚’ä»˜ã‘ã‚‹æ‰‹ã¯ç”Ÿæˆã—ãªã„
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(6,2),PBISHOP,PTYPE_EMPTY,false,BLACK)));
-    // Íø¤­¤¬block¤µ¤ì¤Æ¤¤¤ë¤³¤È¤Ï¥Á¥§¥Ã¥¯¤¹¤ë
+    // åˆ©ããŒblockã•ã‚Œã¦ã„ã‚‹ã“ã¨ã¯ãƒã‚§ãƒƒã‚¯ã™ã‚‹
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,3),Position(4,4),PBISHOP,PTYPE_EMPTY,false,BLACK)));
     CPPUNIT_ASSERT(!moves.isMember(Move(Position(3,4),LANCE,BLACK)));
   }
@@ -641,40 +641,40 @@ void AddEffect8Test::testAdditional()
   }
 }
 static bool isCheckMove(NumEffectState& state,Move move){
-  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Ş¤Ş¤Ê¤¤
+  // è‡ªåˆ†ã§å‹•ã„ã¦å…ƒã®positionã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯å«ã¾ãªã„
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState next_state(state);
   ApplyMoveOfTurn::doMove(next_state, move);
-  // ¤Ê¤ë¤Ù¤¯²¦¼ê¤ÏÀ¸À®¤·¤¿¤¯¤Ê¤¤¤¬¡¤À¸À®¤·¤Æ¤·¤Ş¤¦¤³¤È¤â¤¢¤ë¡¥
+  // ãªã‚‹ã¹ãç‹æ‰‹ã¯ç”Ÿæˆã—ãŸããªã„ãŒï¼Œç”Ÿæˆã—ã¦ã—ã¾ã†ã“ã¨ã‚‚ã‚ã‚‹ï¼
   return next_state.hasEffectBy(pl,kingPosition);
 }
 
 /**
- * ºî¤é¤ì¤Ê¤¤²ÄÇ½À­¤Î¤¢¤ëmove
- * ºî¤é¤ì¤ë²ÄÇ½À­¤â¤¢¤ë¡¥
+ * ä½œã‚‰ã‚Œãªã„å¯èƒ½æ€§ã®ã‚ã‚‹move
+ * ä½œã‚‰ã‚Œã‚‹å¯èƒ½æ€§ã‚‚ã‚ã‚‹ï¼
  */
 static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
   NumEffectState state = savedState;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   Ptype ptype=move.ptype();
-  // ²¦¤¬Æ°¤¤¤¿»ş¤ÏÀ¸À®¤·¤Ê¤¤¤³¤È¤¬¤¢¤ë¡¥
+  // ç‹ãŒå‹•ã„ãŸæ™‚ã¯ç”Ÿæˆã—ãªã„ã“ã¨ãŒã‚ã‚‹ï¼
   if(ptype==KING) return true;
-  // Èô¼Ö³Ñ¤Îdrop¤Ï2¤Ä¤·¤«À¸À®¤·¤Ê¤¤¤Î¤Ç
+  // é£›è»Šè§’ã®dropã¯2ã¤ã—ã‹ç”Ÿæˆã—ãªã„ã®ã§
   if((ptype==ROOK || ptype==BISHOP) &&
      !move.from().isOnBoard()) return true;
-  // Èô¼Ö³ÑÊâ¤¬promote²ÄÇ½¤Ê¤Î¤Ëpromote¤·¤Ê¤¤¼ê¤ÏÀ¸À®¤·¤Ê¤¤
+  // é£›è»Šè§’æ­©ãŒpromoteå¯èƒ½ãªã®ã«promoteã—ãªã„æ‰‹ã¯ç”Ÿæˆã—ãªã„
   if(move.from().isOnBoard() &&
      (ptype==ROOK || ptype==BISHOP || ptype==PAWN) &&
      (move.from().canPromote(pl) || move.to().canPromote(pl))) return true;
-  // ÆóÃÊÌÜ¤Î¹á¼Ö¤ÏÉ¬¤ºÀ®¤ë
+  // äºŒæ®µç›®ã®é¦™è»Šã¯å¿…ãšæˆã‚‹
   if(move.from().isOnBoard() &&
      ptype==LANCE &&
      ((pl==BLACK && move.to().y()==2) ||
       (pl==WHITE && move.to().y()==8))) return true;
   ApplyMoveOfTurn::doMove(state, move);
-  // ¤Ê¤ë¤Ù¤¯²¦¼ê¤ÏÀ¸À®¤·¤¿¤¯¤Ê¤¤¤¬¡¤À¸À®¤·¤Æ¤·¤Ş¤¦¤³¤È¤â¤¢¤ë¡¥
+  // ãªã‚‹ã¹ãç‹æ‰‹ã¯ç”Ÿæˆã—ãŸããªã„ãŒï¼Œç”Ÿæˆã—ã¦ã—ã¾ã†ã“ã¨ã‚‚ã‚ã‚‹ï¼
   if(state.hasEffectBy(pl,kingPosition)) return true;
   for(int i=0;i<8;i++){
     Direction d=static_cast<Direction>(i);
@@ -682,9 +682,9 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
     if(!pos.isOnBoard()) continue;
     if(effect_util::AdditionalEffect::count2(savedState,pos,pl)<
        effect_util::AdditionalEffect::count2(state,pos,pl)){
-      // ¸µ¡¹¤Î¶ğ¤¬Íø¤­¤Î¤¢¤Ã¤¿¤È¤³¤í¤ËÆ°¤¤¤Æ¤âÍø¤­¤ò»ı¤Ä¤¬¡¤ÄÉ²Ã¤¬ÊÑ¤ï¤ëÎã
-      // ¸µ¡¹¤Î¶ğ¤¬Ä¾ÀÜÍø¤­¤ò»ı¤Ã¤Æ¤¤¤¿¤Î¤ò´ÖÀÜÍø¤­¤ËÊÑ¤ï¤ëÎã¤â
-      // ¤³¤ì¤ÏÌ¤ÂĞ±ş
+      // å…ƒã€…ã®é§’ãŒåˆ©ãã®ã‚ã£ãŸã¨ã“ã‚ã«å‹•ã„ã¦ã‚‚åˆ©ãã‚’æŒã¤ãŒï¼Œè¿½åŠ ãŒå¤‰ã‚ã‚‹ä¾‹
+      // å…ƒã€…ã®é§’ãŒç›´æ¥åˆ©ãã‚’æŒã£ã¦ã„ãŸã®ã‚’é–“æ¥åˆ©ãã«å¤‰ã‚ã‚‹ä¾‹ã‚‚
+      // ã“ã‚Œã¯æœªå¯¾å¿œ
       if(move.from().isOnBoard() &&
 	 savedState.hasEffectByPiece(savedState.getPieceAt(move.from()),pos)){
 	return true;
@@ -696,7 +696,7 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
       if(p.isOnBoardByOwner(pl) &&
 	 state.hasEffectByPiece(p,pos)){
 	if(!savedState.hasEffectByPiece(savedState.getPieceOf(num),pos)){
-	  // Æ°¤¤¤¿¶ğ¤ÎÍø¤­¤¬¤Ê¤¯¤Ê¤Ã¤¿»ş¤Ë¤Ï¡¤
+	  // å‹•ã„ãŸé§’ã®åˆ©ããŒãªããªã£ãŸæ™‚ã«ã¯ï¼Œ
 	  if(move.from().isOnBoard() &&
 	     savedState.hasEffectByPiece(savedState.getPieceAt(move.from()),pos) &&
 	     !state.hasEffectByPiece(state.getPieceAt(move.to()),pos))
@@ -708,23 +708,23 @@ static bool mayNotGeneratedMove(const NumEffectState& savedState,Move move){
   return false;
 }
 /**
- * Áê¼ê¤Î8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤«¤É¤¦¤«¤Î¥Á¥§¥Ã¥¯.
- * Íß¤·¤¤»ÅÍÍ¤Ï8¶áËµ¤Î¤É¤³¤«¤Ë¤³¤ì¤Ş¤ÇÍø¤­¤Î¤Ê¤«¤Ã¤¿¶ğ¤ÎÍø¤­¤¬ÄÉ²Ã¤µ¤ì¤ë¤³¤È¡¥
- * Á´ÂÎ¤È¤·¤Æ¤½¤Î¥Ş¥¹¤Ø¤ÎÍø¤­¤¬¸º¤Ã¤Æ¤â²Ä¡¥
- * ²¦¼ê¤Ï½ü³°¤¹¤ë¡¥
- * ²¦¤Ë¤è¤Ã¤Æ8¶áËµ¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤â½ü³°¤¹¤ë¡¥
- * ¼«»¦¼ê¤ÏÀ¸À®¤·¤Æ¤·¤Ş¤¦¤³¤È¤Ï¤¢¤Ã¤Æ¤â¤è¤¤¡¥
- * @param state - moveÁ°¤Î¶ÉÌÌ
- * @param move - ¥Á¥§¥Ã¥¯¤ÎÂĞ¾İ¤Î¼ê
+ * ç›¸æ‰‹ã®8è¿‘å‚ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‹ã©ã†ã‹ã®ãƒã‚§ãƒƒã‚¯.
+ * æ¬²ã—ã„ä»•æ§˜ã¯8è¿‘å‚ã®ã©ã“ã‹ã«ã“ã‚Œã¾ã§åˆ©ãã®ãªã‹ã£ãŸé§’ã®åˆ©ããŒè¿½åŠ ã•ã‚Œã‚‹ã“ã¨ï¼
+ * å…¨ä½“ã¨ã—ã¦ãã®ãƒã‚¹ã¸ã®åˆ©ããŒæ¸›ã£ã¦ã‚‚å¯ï¼
+ * ç‹æ‰‹ã¯é™¤å¤–ã™ã‚‹ï¼
+ * ç‹ã«ã‚ˆã£ã¦8è¿‘å‚ã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã‚‚é™¤å¤–ã™ã‚‹ï¼
+ * è‡ªæ®ºæ‰‹ã¯ç”Ÿæˆã—ã¦ã—ã¾ã†ã“ã¨ã¯ã‚ã£ã¦ã‚‚ã‚ˆã„ï¼
+ * @param state - moveå‰ã®å±€é¢
+ * @param move - ãƒã‚§ãƒƒã‚¯ã®å¯¾è±¡ã®æ‰‹
  */
 static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
-  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Ş¤Ş¤Ê¤¤
+  // è‡ªåˆ†ã§å‹•ã„ã¦å…ƒã®positionã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯å«ã¾ãªã„
   NumEffectState state = state_org;
   Player pl=state.getTurn();
   Position kingPosition=state.getKingPosition(alt(pl));
   NumEffectState savedState(state);
   Ptype ptype=move.ptype();
-  // Èô¼Ö³Ñ¤ÏÁê¼ê¤ÎÍø¤­¤Î¤¢¤ë¤È¤³¤í¤Ë¤Ïdrop¤·¤Ê¤¤
+  // é£›è»Šè§’ã¯ç›¸æ‰‹ã®åˆ©ãã®ã‚ã‚‹ã¨ã“ã‚ã«ã¯dropã—ãªã„
   if(!move.from().isOnBoard() && (ptype==ROOK || ptype==BISHOP) &&
      state.hasEffectBy(alt(pl),move.to())) return false;
   ApplyMoveOfTurn::doMove(state, move);
@@ -733,7 +733,7 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
     Position pos=kingPosition+Board_Table.getOffsetForBlack(d);
     if(!pos.isOnBoard()){
       PtypeO ptypeO=newPtypeO(pl,ptype);
-      // È×³°¤Ç¤¢¤Ã¤Æ¤âÃ»¤¤Íø¤­¤¬Áı¤¨¤¿¤éOK
+      // ç›¤å¤–ã§ã‚ã£ã¦ã‚‚çŸ­ã„åˆ©ããŒå¢—ãˆãŸã‚‰OK
       Position from=move.from();
       Position to=move.to();
       if(move.from().isOnBoard() &&
@@ -767,11 +767,11 @@ static bool isAddEffect8Move(const NumEffectState& state_org,Move move){
 	    !(move.from().canPromote(pl) || move.to().canPromote(pl)))){
 	  //	  std::cerr << "returning true,d=" << d << ",ptype=" << ptype << ",move=" << move << std::endl;
 	  //	  std::cerr << "p=" << p << std::endl;
-	  // ¤¿¤À¼Î¤Æ¤ÎÈô¼Ö¡¤³Ñ¤Îdrop¤ÏÀ¸À®¤·¤Ê¤¤
+	  // ãŸã æ¨ã¦ã®é£›è»Šï¼Œè§’ã®dropã¯ç”Ÿæˆã—ãªã„
 	  return true;
 	}
-	// PROOK¤¬¼Ğ¤á¤ËÆ°¤¤¤Æ¼Ğ¤á¤ËÍø¤­¤ò¤Ä¤±¤ë¾ì¹ç¤Ï
-	// ¸µ¡¹Ä¹¤¤Íø¤­¤¬¤¢¤ë¾ì¹ç¤â¤¢¤ë¤¬¡¤¾ï¤Ëtrue¤Ë¤¹¤ë¡¥
+	// PROOKãŒæ–œã‚ã«å‹•ã„ã¦æ–œã‚ã«åˆ©ãã‚’ã¤ã‘ã‚‹å ´åˆã¯
+	// å…ƒã€…é•·ã„åˆ©ããŒã‚ã‚‹å ´åˆã‚‚ã‚ã‚‹ãŒï¼Œå¸¸ã«trueã«ã™ã‚‹ï¼
 	if(p.position()==move.to() && ptype==PROOK && 
 	   abs(move.from().x()-move.to().x())==1 &&
 	   abs(move.from().y()-move.to().y())==1 &&
@@ -829,7 +829,7 @@ void AddEffect8Test::testIsAddEffect8()
 
 
 static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
-  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Ş¤Ş¤Ê¤¤
+  // è‡ªåˆ†ã§å‹•ã„ã¦å…ƒã®positionã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯å«ã¾ãªã„
   if(!move.isDrop()) return false;
   NumEffectState state = state_org;
   Player pl=state.getTurn();
@@ -837,7 +837,7 @@ static bool isAddEffect8Drop(const NumEffectState& state_org,Move move){
   NumEffectState savedState(state);
   ApplyMoveOfTurn::doMove(state, move);
   if(state.hasEffectBy(pl,kingPosition)) return false;
-  // ¤¿¤À¼Î¤Æ¤ÎÈô¼Ö³Ñ
+  // ãŸã æ¨ã¦ã®é£›è»Šè§’
   if(!move.from().isOnBoard() && 
      (move.ptype()==ROOK || move.ptype()==BISHOP) &&
      state.hasEffectBy(alt(pl),move.to())) return false;
@@ -866,12 +866,12 @@ static void testDropFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! state.inCheck())
-    {				// ²¦¼ê°Ê³°¤Î¾õ¶·¤Ç¥Æ¥¹¥È
+    {				// ç‹æ‰‹ä»¥å¤–ã®çŠ¶æ³ã§ãƒ†ã‚¹ãƒˆ
       MoveVector allMoves;
       Store store(allMoves);
       AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
-	  // ¼¡¤Î1¹Ô¤ÏaddEffect.h¤Î¥Ğ¥°¤ÎÈÏ°Ï¤òÆÍ¤­»ß¤á¤ë¤¿¤á¤Î¥Æ¥¹¥È
+	  // æ¬¡ã®1è¡Œã¯addEffect.hã®ãƒã‚°ã®ç¯„å›²ã‚’çªãæ­¢ã‚ã‚‹ãŸã‚ã®ãƒ†ã‚¹ãƒˆ
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
       Store storeEffect(effectMoves);
@@ -934,12 +934,12 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! state.inCheck())
-    {				// ²¦¼ê°Ê³°¤Î¾õ¶·¤Ç¥Æ¥¹¥È
+    {				// ç‹æ‰‹ä»¥å¤–ã®çŠ¶æ³ã§ãƒ†ã‚¹ãƒˆ
       MoveVector allMoves;
       Store store(allMoves);
       AllMoves<Store>::
 	generateMoves(state.getTurn(),state,store);
-	  // ¼¡¤Î1¹Ô¤ÏaddEffect.h¤Î¥Ğ¥°¤ÎÈÏ°Ï¤òÆÍ¤­»ß¤á¤ë¤¿¤á¤Î¥Æ¥¹¥È
+	  // æ¬¡ã®1è¡Œã¯addEffect.hã®ãƒã‚°ã®ç¯„å›²ã‚’çªãæ­¢ã‚ã‚‹ãŸã‚ã®ãƒ†ã‚¹ãƒˆ
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
       MoveVector effectMoves;
       Store storeEffect(effectMoves);

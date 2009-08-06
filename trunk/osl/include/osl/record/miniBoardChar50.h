@@ -13,8 +13,8 @@ namespace osl
     class MiniBoardChar50;
     bool operator<(const MiniBoardChar50&, const MiniBoardChar50&);
     bool operator==(const MiniBoardChar50&, const MiniBoardChar50&);
-    /** 50 byte ¤ÎÈ×ÌÌ. ¼êÈÖ¤Ê¤·. (¾ï¤ËÀè¼êÈÖ¤È²ò¼á).
-     * MiniBoard¤ÈÈæ³Ó¤¹¤ë¤Èbyte access½Å»ë¤ÎÀß·×.
+    /** 50 byte ã®ç›¤é¢. æ‰‹ç•ªãªã—. (å¸¸ã«å…ˆæ‰‹ç•ªã¨è§£é‡ˆ).
+     * MiniBoardã¨æ¯”è¼ƒã™ã‚‹ã¨byte accessé‡è¦–ã®è¨­è¨ˆ.
      */
     class MiniBoardChar50
     {
@@ -24,9 +24,9 @@ namespace osl
       const SimpleState toSimpleState(Player turn=BLACK) const;
     private:
       /**
-       * - 40 byte: Position (³Æ1byte)
-       * -  5 byte: owner   (³Æ1bit)
-       * -  5 byte: promote (³Æ1bit)
+       * - 40 byte: Position (å„1byte)
+       * -  5 byte: owner   (å„1bit)
+       * -  5 byte: promote (å„1bit)
        */
       CArray<uint8_t,50> data;
       friend bool operator<(const MiniBoardChar50&, const MiniBoardChar50&);

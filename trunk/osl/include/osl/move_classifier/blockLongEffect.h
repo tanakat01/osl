@@ -10,23 +10,23 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * Ä¹¤¤Íø¤­¤ò¥Ö¥í¥Ã¥¯¤¹¤ë¼ê¤ÎÈ½Äê.
-     * @param P - Æ°¤«¤¹Â¦¤Î¥×¥ì¥¤¥ä¡¼
-     * @param T - ¥Ö¥í¥Ã¥¯¤¹¤ë¶ğ¤Î¼ïÎà(ROOK,BISHOP,LANCE)
+     * é•·ã„åˆ©ãã‚’ãƒ–ãƒ­ãƒƒã‚¯ã™ã‚‹æ‰‹ã®åˆ¤å®š.
+     * @param P - å‹•ã‹ã™å´ã®ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+     * @param T - ãƒ–ãƒ­ãƒƒã‚¯ã™ã‚‹é§’ã®ç¨®é¡(ROOK,BISHOP,LANCE)
      */
     template<Player P,Ptype T>
     struct BlockLongEffect
     {
       /**
-       * Áê¼ê¤ÎÄ¹¤¤¶ğ¤ò¥Ö¥í¥Ã¥¯¤¹¤ë¼ê.
-       * ¤â¤È¤â¤È¥Ö¥í¥Ã¥¯¤·¤Æ¤¤¤ë¾ì¹ç¤â¶á¤Å¤¯¤Ê¤étrue¤Ë¤¹¤ë
-       * È×Ã¼(Áê¼ê¤Î¶ğ¤ÎÁ°)¤Ç¤Î¥Ö¥í¥Ã¥¯¤Ï¥Ö¥í¥Ã¥¯¤ËÆş¤ì¤Ê¤¤
-       * ¶ğ¤ò¼è¤ë¼ê¤Ï¥Ö¥í¥Ã¥¯¤ËÆş¤ì¤Ê¤¤
-       * Ê£¿ô¤Î¶ğ¤ò¥Ö¥í¥Ã¥¯¤¹¤ë»ş¤Ï¾ò·ï¤òËş¤¿¤¹¤â¤Î¤òÃµ¤¹¤Ş¤ÇÁ´ÉôÄ´¤Ù¤ë
-       * @param state - Æ°¤«¤¹Á°¤ÎÈ×ÌÌ
-       * @param ptype - Æ°¤«¤¹¶ğ¤Î°ÜÆ°¸å¤Îptype
-       * @param from - Æ°¤«¤¹¶ğ¤Î°ÜÆ°Á°¤Î°ÌÃÖ
-       * @param to - Æ°¤«¤¹¶ğ¤Î°ÜÆ°¸å¤Î°ÌÃÖ
+       * ç›¸æ‰‹ã®é•·ã„é§’ã‚’ãƒ–ãƒ­ãƒƒã‚¯ã™ã‚‹æ‰‹.
+       * ã‚‚ã¨ã‚‚ã¨ãƒ–ãƒ­ãƒƒã‚¯ã—ã¦ã„ã‚‹å ´åˆã‚‚è¿‘ã¥ããªã‚‰trueã«ã™ã‚‹
+       * ç›¤ç«¯(ç›¸æ‰‹ã®é§’ã®å‰)ã§ã®ãƒ–ãƒ­ãƒƒã‚¯ã¯ãƒ–ãƒ­ãƒƒã‚¯ã«å…¥ã‚Œãªã„
+       * é§’ã‚’å–ã‚‹æ‰‹ã¯ãƒ–ãƒ­ãƒƒã‚¯ã«å…¥ã‚Œãªã„
+       * è¤‡æ•°ã®é§’ã‚’ãƒ–ãƒ­ãƒƒã‚¯ã™ã‚‹æ™‚ã¯æ¡ä»¶ã‚’æº€ãŸã™ã‚‚ã®ã‚’æ¢ã™ã¾ã§å…¨éƒ¨èª¿ã¹ã‚‹
+       * @param state - å‹•ã‹ã™å‰ã®ç›¤é¢
+       * @param ptype - å‹•ã‹ã™é§’ã®ç§»å‹•å¾Œã®ptype
+       * @param from - å‹•ã‹ã™é§’ã®ç§»å‹•å‰ã®ä½ç½®
+       * @param to - å‹•ã‹ã™é§’ã®ç§»å‹•å¾Œã®ä½ç½®
        */
       static bool isMember(NumEffectState const& state,
 			   Ptype /*ptype*/,Position /*from*/,Position to){
@@ -42,7 +42,7 @@ namespace osl
 	  assert(p.owner()==PlayerTraits<P>::opponent);
 	  assert(unpromote(p.ptype())==T);
 	  Offset o=Board_Table.getShortOffset(Offset32(to,p.position()));
-	  // EMPTY or P¤Îpiece or alt(P)¤Îpiece
+	  // EMPTY or Pã®piece or alt(P)ã®piece
 	  Piece p1=state.getPieceAt(to+o);
 	  if(! p1.isEdge())
 	    return true;

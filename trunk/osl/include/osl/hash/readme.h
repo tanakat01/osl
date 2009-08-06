@@ -6,7 +6,7 @@
 namespace osl
 {
   /**
-   * •œ•√•∑•Â
+   * „Éè„ÉÉ„Ç∑„É•
    */
   namespace hash
   {

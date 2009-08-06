@@ -34,7 +34,7 @@ void checkHashRecordTest::testTwins()
   CPPUNIT_ASSERT(! record.findLoopInList(pathBefore));
   CPPUNIT_ASSERT(! record.findLoopInList(pathAfter));
   CPPUNIT_ASSERT(! move.findLoopInList(pathBefore));
-  // CPPUNIT_ASSERT(! move.findLoopInList(pathAfter)); // ¼êÈÖ¥¨¥é¡¼
+  // CPPUNIT_ASSERT(! move.findLoopInList(pathAfter)); // æ‰‹ç•ªã‚¨ãƒ©ãƒ¼
 
   record.setLoopDetection(pathAfter, 0);
   // CPPUNIT_ASSERT(! record.findLoopInList(pathBefore));
@@ -54,15 +54,15 @@ void checkHashRecordTest::testSize()
 void checkHashRecordTest::testFindDagOrigin()
 {
 #if 0
-  // 2003-12-07 ¸½ºß¤Ï»È¤Ã¤Æ¤¤¤Ê¤¤¤¬¥Æ¥¹¥È¥±¡¼¥¹¤Ï¤È¤Ã¤Æ¤ª¤¯
+  // 2003-12-07 ç¾åœ¨ã¯ä½¿ã£ã¦ã„ãªã„ãŒãƒ†ã‚¹ãƒˆã‚±ãƒ¼ã‚¹ã¯ã¨ã£ã¦ãŠã
   {
-    // Áê¼ê¤¬ 0 ¤Ê¤é 0
+    // ç›¸æ‰‹ãŒ 0 ãªã‚‰ 0
     CheckHashRecord record;
     CPPUNIT_ASSERT_EQUAL((CheckHashRecord*)0, record.findDagOrigin(0,true));
   }
   {
     //   a    
-    //  / \   ¤³¤ì¤ÏÂĞºöÉÔÍ×
+    //  / \   ã“ã‚Œã¯å¯¾ç­–ä¸è¦
     // b   c  
     //  \ /   
     //   d    
@@ -77,7 +77,7 @@ void checkHashRecordTest::testFindDagOrigin()
   }
   {
     //   a    
-    //  / \   ÂĞºöÉ¬Í×
+    //  / \   å¯¾ç­–å¿…è¦
     // b   c  
     // |   |
     // d   e

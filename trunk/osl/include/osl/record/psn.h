@@ -14,8 +14,8 @@ namespace osl
   namespace record
   {
     /**
-     * gnushogi д╟╗╚дядьдые╒ейб╝е▐е├е╚.
-     * ▓┐╝я╬рдлдвдыбе
+     * gnushogi уБзф╜┐уВПуВМуВЛуГХуВйуГ╝уГЮуГГуГИ.
+     * ф╜ХчиощбЮуБЛуБВуВЛя╝О
      */
     namespace psn
     {

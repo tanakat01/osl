@@ -11,10 +11,10 @@ namespace osl
   namespace search
   {
     /**
-     * õ�����������޴������ɤ�������Ū�˽񤤤Ƥ���
+     * 探索で前向き枝刈して良い条件を一時的に書いておく
      *
-     * ���̤��İ���������������ʳ��� cut ����Τ� better 
-       * TODO: ���ȡ�2���ܤؤι��ɬ����������å��򤤤��
+     * 効果を把握したら手生成の段階で cut するのが better 
+       * TODO: あと，2段目への香は必ず成るチェックをいれる
      */
     struct ShouldPromoteCut
     {
@@ -27,7 +27,7 @@ namespace osl
 	  && (to.canPromote<P>() || from.canPromote<P>());
       }
       /**
-       * drop�Ǥʤ����Ȥ����ꤷ�Ƥ�����
+       * dropでないことが確定している場合
        */
       template <Player Moving>
       static bool canIgnoreMove(Move move)
@@ -36,7 +36,7 @@ namespace osl
 	return canIgnore<Moving>(move.ptype(), move.from(), move.to());
       }
       /**
-       * drop ���̤������å�ͭ��
+       * drop は通すチェック有り
        */
       template <Player Moving>
       static bool canIgnoreAndNotDrop(Move move)

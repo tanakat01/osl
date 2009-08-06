@@ -31,8 +31,8 @@ bool osl::move_classifier::
 TrapRook<P>::isMember(const NumEffectState& state, 
 		      Ptype ptype,Position from,Position to)
 {
-  // ▓гд╦╣╘д▒д╩ддбв╜─д╦└одьд╩ддбв╚Ї╝╓д╬░ьд─╕хдэд╦═°дндмдвды
-  // д╚дъдвдид║╩тд╟╔їд╕дыдтд╬д└д▒
+  // цикуБлшбМуБСуБкуБДуАБч╕жуБлцИРуВМуБкуБДуАБщгЫш╗КуБоф╕АуБдх╛МуВНуБлхИйуБНуБМуБВуВЛ
+  // уБиуВКуБВуБИуБЪцнйуБзх░БуБШуВЛуВВуБоуБауБС
   if (ptype != PAWN)
     return false;
   if (! from.isPieceStand())

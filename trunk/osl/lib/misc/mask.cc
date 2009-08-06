@@ -5,7 +5,7 @@
 
 namespace osl
 {
-  // mask_t ��ɬ�פʥӥåȤ�ɽ���Ǥ��뤳�Ȥγ�ǧ
+  // mask_t が必要なビットを表現できることの確認
 #if OSL_WORDSIZE == 64
   BOOST_STATIC_ASSERT(sizeof(mask_t) == 8);
 #elif OSL_WORDSIZE == 32

@@ -14,7 +14,7 @@ namespace osl
   namespace checkmate
   {
     /**
-     * OracleProverLight::defense §Ú∏∆§÷helper
+     * OracleProverLight::defense „ÇíÂëº„Å∂helper
      */
     template <Player Attacker>
     struct OracleProverLightDefense
@@ -29,7 +29,7 @@ namespace osl
     };
 
     /**
-     * OracleProverLight::attack §Ú∏∆§÷helper
+     * OracleProverLight::attack „ÇíÂëº„Å∂helper
      */
     template <Player Attacker>
     struct OracleProverLightAttack

@@ -8,7 +8,7 @@ typedef HashEffectState state_t;
 
 typedef CheckmateSearcher<DominanceTable> searcher_t;
 /**
- * ArrayCheckHashTable ¤ò»È¤¦¥Æ¥¹¥È
+ * ArrayCheckHashTable ã‚’ä½¿ã†ãƒ†ã‚¹ãƒˆ
  */
 struct CheckmateSearcherTestDominance
   : public CheckmateSearcherTest<searcher_t>,

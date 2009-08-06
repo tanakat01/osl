@@ -69,7 +69,7 @@ void QuiescenceGeneratorTest::testPromote()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::promote(state, PieceMask(), moves);
-    // 98À®¶ä¤òcheck ¤Ï¾Ê¤¯¤Î¤Çpromote¤ÇÀ¸À®¤·¤Æ¤¤¤Ê¤¤¤ÈÆÉ¤Ş¤Ê¤¤
+    // 98æˆéŠ€ã‚’check ã¯çœãã®ã§promoteã§ç”Ÿæˆã—ã¦ã„ãªã„ã¨èª­ã¾ãªã„
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());     
   }
   {
@@ -111,7 +111,7 @@ void QuiescenceGeneratorTest::testEscapeFromLastMove()
     MoveVector moves;
     Move last_move(Position(8,7),PAWN,BLACK);
     QuiescenceGenerator<WHITE>::escapeFromLastMove<PieceEval>(state, last_move, moves);
-    // ³ÑÆ¨¤²¤í
+    // è§’é€ƒã’ã‚
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());     
   }
   {
@@ -131,7 +131,7 @@ void QuiescenceGeneratorTest::testEscapeFromLastMove()
     MoveVector moves;
     Move last_move(Position(8,6),LANCE,BLACK);
     QuiescenceGenerator<WHITE>::escapeFromLastMove<PieceEval>(state, last_move, moves);
-    // Èô¼ÖÆ¨¤²¤í
+    // é£›è»Šé€ƒã’ã‚
     CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size()); // 95,55
   }
   {
@@ -215,7 +215,7 @@ void QuiescenceGeneratorTest::testAdvanceBishop()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::advanceBishop(state, moves);
-    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());     // 15³Ñ¤¬ÄË¤¤
+    CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());     // 15è§’ãŒç—›ã„
   }
 }
 
@@ -235,7 +235,7 @@ void QuiescenceGeneratorTest::testOpenCheck()
 		    "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
-    // °ì¸«¤¿¤À¤Ç¤â¶Ì¤¬Æ¨¤²¤Æ¤¤¤ë´Ö¤ËÈô¼Ö¤¬¤È¤ì¤ë
+    // ä¸€è¦‹ãŸã ã§ã‚‚ç‰ãŒé€ƒã’ã¦ã„ã‚‹é–“ã«é£›è»ŠãŒã¨ã‚Œã‚‹
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +5645KI
   }
 }
@@ -259,7 +259,7 @@ void QuiescenceGeneratorTest::testCheckPin()
     MoveVector moves;
     const PieceMask pins = effect_util::Pin::make(state,Position(8,8),BLACK);
     QuiescenceGenerator<WHITE>::check(state, pins, moves);
-    // ¢¤7¼·¶â¤ÇÉé¤±
+    // â–³7ä¸ƒé‡‘ã§è² ã‘
     const Move m77ki(Position(7,7),GOLD,WHITE);
     CPPUNIT_ASSERT(moves.isMember(m77ki)); 
   }
@@ -302,7 +302,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
-    // 74·Ë¤Ï»Ø¤·¤Æ¤Í
+    // 74æ¡‚ã¯æŒ‡ã—ã¦ã­
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
   {
@@ -321,8 +321,8 @@ void QuiescenceGeneratorTest::testCheck()
 			   "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::check(state, PieceMask(), moves);
-    // 43¶â¤ËÂĞ¤¹¤ësendoffposition¤¬¤¢¤ë¤Î¤Ç¡¤
-    // 33¶â¤Î¤è¤¦¤ÊÂ¿¾¯ÍğË½¤Ê²¦¼ê¤âÆÉ¤à
+    // 43é‡‘ã«å¯¾ã™ã‚‹sendoffpositionãŒã‚ã‚‹ã®ã§ï¼Œ
+    // 33é‡‘ã®ã‚ˆã†ãªå¤šå°‘ä¹±æš´ãªç‹æ‰‹ã‚‚èª­ã‚€
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
   }
   {
@@ -340,7 +340,7 @@ void QuiescenceGeneratorTest::testCheck()
 			   "P-00KE00FU00FU\n"
 			   "-\n").getInitialState());
     MoveVector moves;
-    QuiescenceGenerator<WHITE>::check(state, PieceMask(), moves); // 87·Ë
+    QuiescenceGenerator<WHITE>::check(state, PieceMask(), moves); // 87æ¡‚
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size());
   }
   {
@@ -397,7 +397,7 @@ void QuiescenceGeneratorTest::testEscape()
 		    "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::escapeAll(state, moves);
-    // ÌµÂÌ¤Ê¹ç¶ğ¤ò¤·¤Ê¤±¤ì¤Ğ 48, 68
+    // ç„¡é§„ãªåˆé§’ã‚’ã—ãªã‘ã‚Œã° 48, 68
     CPPUNIT_ASSERT_EQUAL((size_t)2, moves.size());
   }
   {
@@ -415,7 +415,7 @@ void QuiescenceGeneratorTest::testEscape()
 		    "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::escapeAll(state, moves);
-    // ÌµÂÌ¤Ê¹ç¶ğ¤ò¤·¤Ê¤±¤ì¤Ğ 48, 68, +56FU
+    // ç„¡é§„ãªåˆé§’ã‚’ã—ãªã‘ã‚Œã° 48, 68, +56FU
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size());
   }
   {
@@ -433,7 +433,7 @@ void QuiescenceGeneratorTest::testEscape()
 		    "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::escapeAll(state, moves);
-    // Æ¨¤²¤é¤ì¤Ê¤¤¤¬Íø¤­¤Ï¤Ä¤±¤é¤ì¤ë
+    // é€ƒã’ã‚‰ã‚Œãªã„ãŒåˆ©ãã¯ã¤ã‘ã‚‰ã‚Œã‚‹
     CPPUNIT_ASSERT_EQUAL((size_t)1, moves.size()); // +7989KI
   }
   {
@@ -474,7 +474,7 @@ void QuiescenceGeneratorTest::testEscapeKing()
 		    "+\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<BLACK>::escapeKing(state, moves);
-      // Ãæ¹ç¶Ø»ß: king 36,26,16, lance 35, 45
+      // ä¸­åˆç¦æ­¢: king 36,26,16, lance 35, 45
     CPPUNIT_ASSERT_EQUAL((size_t)5, moves.size()); 
   }
 }
@@ -497,8 +497,8 @@ void QuiescenceGeneratorTest::testAttackKing8()
 			   "-\n").getInitialState());
     MoveVector moves;
     QuiescenceGenerator<WHITE>::attackKing8(state, PieceMask(), moves);
-    // 86Êâ¤È88¶â¡¤95Êâ¤¯¤é¤¤?
-    // ¾ì¹ç¤Ë¤è¤Ã¤Æ¤Ï76TO ¤È¤« 76KI ¤È¤«¤â¤·¤ç¤¦¤¬¤Ê¤¤?
+    // 86æ­©ã¨88é‡‘ï¼Œ95æ­©ãã‚‰ã„?
+    // å ´åˆã«ã‚ˆã£ã¦ã¯76TO ã¨ã‹ 76KI ã¨ã‹ã‚‚ã—ã‚‡ã†ãŒãªã„?
     CPPUNIT_ASSERT_EQUAL((size_t)3, moves.size()); 
   }
 }
@@ -522,7 +522,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
     MoveVector moves;
     QuiescenceGenerator<WHITE>::attackMajorPiece(state, PieceMask(), moves);
     CPPUNIT_ASSERT_EQUAL((size_t)6, moves.size());
-// Drop(-,PAWN,Position(36)) ¤³¤ì¤òºî¤ë¤«¤É¤¦¤«¤ÏÈùÌ¯
+// Drop(-,PAWN,Position(36)) ã“ã‚Œã‚’ä½œã‚‹ã‹ã©ã†ã‹ã¯å¾®å¦™
 // Drop(-,PAWN,Position(37))
 // Drop(-,SILVER,Position(27))
 // Drop(-,SILVER,Position(49))
@@ -562,7 +562,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P+00KI00FU00FU00FU\n"
 			   "P-00KE00KY00FU\n"
 			   "+\n").getInitialState());
-    // ¾å¤ËÆ¨¤²¤é¤ì¤ë
+    // ä¸Šã«é€ƒã’ã‚‰ã‚Œã‚‹
     MoveVector moves;
     QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     CPPUNIT_ASSERT(moves.empty());
@@ -581,7 +581,7 @@ void QuiescenceGeneratorTest::testAttackMajorPiece()
 			   "P+00KI00FU00FU00FU\n"
 			   "P-00KE00KY00FU\n"
 			   "+\n").getInitialState());
-    // »ÅÎ±¤á¤é¤ì¤ë
+    // ä»•ç•™ã‚ã‚‰ã‚Œã‚‹
     MoveVector moves;
     QuiescenceGenerator<BLACK>::attackMajorPiece(state, PieceMask(), moves);
     const Move m22ki(Position(2,2), GOLD, BLACK);
@@ -924,7 +924,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
     const Piece target = state.getPieceOnBoard(Position(8,6));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
-    // ¸å¤í¤Ë²¼¤¬¤Ã¤Æ¤â¼è¤é¤ì¤ë
+    // å¾Œã‚ã«ä¸‹ãŒã£ã¦ã‚‚å–ã‚‰ã‚Œã‚‹
     CPPUNIT_ASSERT(! has_safe_move);
   }
   {
@@ -945,7 +945,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
     const Piece target = state.getPieceOnBoard(Position(8,6));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
-    // ¸å¤í¤Ë²¼¤¬¤ì¤ë
+    // å¾Œã‚ã«ä¸‹ãŒã‚Œã‚‹
     CPPUNIT_ASSERT(has_safe_move);
   }
   {
@@ -966,7 +966,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
     const Piece target = state.getPieceOnBoard(Position(8,3));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
-    // ¸å¤í¤Ë²¼¤¬¤Ã¤Æ¤âÄÉ·â¤µ¤ì¤ë
+    // å¾Œã‚ã«ä¸‹ãŒã£ã¦ã‚‚è¿½æ’ƒã•ã‚Œã‚‹
     CPPUNIT_ASSERT(! has_safe_move);
   }
   {
@@ -987,7 +987,7 @@ void QuiescenceGeneratorTest::testEscapeByMoveOnly()
     const Piece target = state.getPieceOnBoard(Position(8,3));
     const bool has_safe_move
       = QuiescenceGenerator<WHITE>::escapeByMoveOnly(state, target, moves);
-    // ²£¤ËÆóÊâÆ¨¤²¤é¤ì¤ë
+    // æ¨ªã«äºŒæ­©é€ƒã’ã‚‰ã‚Œã‚‹
     CPPUNIT_ASSERT(has_safe_move);
   }
 }

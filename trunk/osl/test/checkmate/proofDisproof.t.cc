@@ -22,15 +22,15 @@ void ProofDisproofTest::testOrder()
   CPPUNIT_ASSERT(ProofDisproof::LoopDetection().isBetterForAttack(ProofDisproof::PawnCheckmate()));
   CPPUNIT_ASSERT(ProofDisproof::Unknown ().isBetterForAttack(ProofDisproof::LoopDetection()));
   CPPUNIT_ASSERT(ProofDisproof::NoEscape     ().isBetterForAttack(ProofDisproof::Unknown()));
-  // (1) ²¼¤Î(2)¤È¤ÎÎ¾Î©¤¬Æñ¤·¤¤¤Î¤Ç¥¢¥ë¥´¥ê¥º¥à¤ÇÂĞ½è¤¹¤ë
-  // SafeMoveFilter Æ³Æş¤·¤¿¤Î¤ÇÂç¾æÉ×¤Î¤Ï¤º?
+  // (1) ä¸‹ã®(2)ã¨ã®ä¸¡ç«‹ãŒé›£ã—ã„ã®ã§ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã§å¯¾å‡¦ã™ã‚‹
+  // SafeMoveFilter å°å…¥ã—ãŸã®ã§å¤§ä¸ˆå¤«ã®ã¯ãš?
   // CPPUNIT_ASSERT(isBetterForAttack(Checkmate, NoEscape));
 
   CPPUNIT_ASSERT(ProofDisproof::NoCheckmate  ().isBetterForDefense(ProofDisproof::PawnCheckmate()));
   CPPUNIT_ASSERT(ProofDisproof::PawnCheckmate().isBetterForDefense(ProofDisproof::LoopDetection()));
   CPPUNIT_ASSERT(ProofDisproof::LoopDetection().isBetterForDefense(ProofDisproof::Unknown()));
   CPPUNIT_ASSERT(ProofDisproof::Unknown      ().isBetterForDefense(ProofDisproof::Checkmate()));
-  // (2) NoEscape ¤Î¼ê¤Ï¥ë¡¼¥ë¾å»Ø¤»¤Ê¤¤¤Î¤Ç Checkmate ¤ÎÊı¤¬¹¥¤Ş¤·¤¤¤È¤·¤Æ¤ª¤¯
+  // (2) NoEscape ã®æ‰‹ã¯ãƒ«ãƒ¼ãƒ«ä¸ŠæŒ‡ã›ãªã„ã®ã§ Checkmate ã®æ–¹ãŒå¥½ã¾ã—ã„ã¨ã—ã¦ãŠã
   CPPUNIT_ASSERT(ProofDisproof::Checkmate().isBetterForDefense(ProofDisproof::NoEscape()));
 
   CPPUNIT_ASSERT(ProofDisproof::NoCheckmate().isBetterForAttack(ProofDisproof::Bottom()));

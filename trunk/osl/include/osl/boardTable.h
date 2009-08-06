@@ -29,7 +29,7 @@ namespace osl
     void init();
   public:
     /**
-     * ¹õ¤Ë¤È¤Ã¤Æ¤Îoffset¤òÊÖ¤¹
+     * é»’ã«ã¨ã£ã¦ã®offsetã‚’è¿”ã™
      */
     const Offset getOffsetForBlack(Direction dir) const{
       return offsets[static_cast<int>(dir)];
@@ -53,7 +53,7 @@ namespace osl
 
     /**
      * next position from pos for player P.
-     * Åú¤¨¤¬ isOnBoard ¤È¤Ï¸Â¤é¤Ê¤¤
+     * ç­”ãˆãŒ isOnBoard ã¨ã¯é™ã‚‰ãªã„
      */
     const Position nextPosition(Player P, Position pos, Direction dr) const
     {
@@ -63,7 +63,7 @@ namespace osl
     }
 
     BoardTable();
-    /** @param P ¤É¤Á¤é¤ÎPlayer¤Ë¤È¤Ã¤Æ¤ÎÊı¸ş¤«¤ò»ØÄê */
+    /** @param P ã©ã¡ã‚‰ã®Playerã«ã¨ã£ã¦ã®æ–¹å‘ã‹ã‚’æŒ‡å®š */
     template <Player P>
     Direction getLongDirection(Offset32 offset32) const
     {
@@ -73,7 +73,7 @@ namespace osl
       assert(isValid(ret));
       return ret;
     }
-    /** @param P ¤É¤Á¤é¤ÎPlayer¤Ë¤È¤Ã¤Æ¤ÎÊı¸ş¤«¤ò»ØÄê */
+    /** @param P ã©ã¡ã‚‰ã®Playerã«ã¨ã£ã¦ã®æ–¹å‘ã‹ã‚’æŒ‡å®š */
     template <Player P>
     Direction getLongDirection(Position from, Position to) const
     {
@@ -81,10 +81,10 @@ namespace osl
     }
 #ifndef MINIMAL
     /**
-     * from¤Èto¤¬Ä¹¤¤Íø¤­¤ò»ı¤Ä°ÌÃÖ¤Ë¤¢¤ë»ş¡¤´Ö¤Î¥Ş¥¹¤Î¿ô¤òµá¤á¤ë
-     * °ìÃ×¤·¤Æ¤¤¤ë»ş¤Ï0
-     * ¤È¤Ê¤ê¤â0
-     * ´Ø·¸¤Ê¤¤»ş¤Ï-1
+     * fromã¨toãŒé•·ã„åˆ©ãã‚’æŒã¤ä½ç½®ã«ã‚ã‚‹æ™‚ï¼Œé–“ã®ãƒã‚¹ã®æ•°ã‚’æ±‚ã‚ã‚‹
+     * ä¸€è‡´ã—ã¦ã„ã‚‹æ™‚ã¯0
+     * ã¨ãªã‚Šã‚‚0
+     * é–¢ä¿‚ãªã„æ™‚ã¯-1
      */
     int spaceCounts(Position from,Position to) const
     {
@@ -93,26 +93,26 @@ namespace osl
     }
 #endif
     /**
-     * Long¤ÎÍø¤­¤Î²ÄÇ½À­¤Î¤¢¤ëoffset¤Î¾ì¹ç¤Ï, È¿Éü¤Ë»È¤¦ offset¤ò
-     * Short¤ÎÍø¤­¤Îoffset¤Î¾ì¹ç¤Ï¤½¤ì¼«¿È¤òÊÖ¤¹.
-     * Íø¤­¤Î²ÄÇ½À­¤Î¤Ê¤¤¾ì¹ç¤Ï0¤òÊÖ¤¹
+     * Longã®åˆ©ãã®å¯èƒ½æ€§ã®ã‚ã‚‹offsetã®å ´åˆã¯, åå¾©ã«ä½¿ã† offsetã‚’
+     * Shortã®åˆ©ãã®offsetã®å ´åˆã¯ãã‚Œè‡ªèº«ã‚’è¿”ã™.
+     * åˆ©ãã®å¯èƒ½æ€§ã®ãªã„å ´åˆã¯0ã‚’è¿”ã™
      */
     const Offset getShortOffset(Offset32 offset32) const{
       assert(offset32.isValid());
       return short_offsets[offset32.index()];
     }
     /**
-     * Long¤ÎÍø¤­¤Î²ÄÇ½À­¤Î¤¢¤ëoffset¤Î¾ì¹ç¤Ï, È¿Éü¤Ë»È¤¦ offset¤ò
-     * Knight°Ê³°¤ÎShort¤ÎÍø¤­¤Îoffset¤Î¾ì¹ç¤Ï¤½¤ì¼«¿È¤òÊÖ¤¹.
-     * Knight¤ÎÍø¤­, Íø¤­¤Î²ÄÇ½À­¤Î¤Ê¤¤¾ì¹ç¤Ï0¤òÊÖ¤¹
+     * Longã®åˆ©ãã®å¯èƒ½æ€§ã®ã‚ã‚‹offsetã®å ´åˆã¯, åå¾©ã«ä½¿ã† offsetã‚’
+     * Knightä»¥å¤–ã®Shortã®åˆ©ãã®offsetã®å ´åˆã¯ãã‚Œè‡ªèº«ã‚’è¿”ã™.
+     * Knightã®åˆ©ã, åˆ©ãã®å¯èƒ½æ€§ã®ãªã„å ´åˆã¯0ã‚’è¿”ã™
      */
     const Offset getShortOffsetNotKnight(Offset32 offset32) const{
       assert(offset32.isValid());
       return short_offsets_not_knight[offset32.index()];
     }
     /**
-     * p0, p1¤Î´Ö¤Ët¤¬¤¢¤ë¤«¤É¤¦¤«.
-     * (t,p0), (t,p1)¤Î¤É¤Á¤é¤«¤¬8Êı¸ş¤Ç¤¢¤ë»ş¤Ë¤Î¤ß¸Æ¤Ó½Ğ¤¹¤³¤È
+     * p0, p1ã®é–“ã«tãŒã‚ã‚‹ã‹ã©ã†ã‹.
+     * (t,p0), (t,p1)ã®ã©ã¡ã‚‰ã‹ãŒ8æ–¹å‘ã§ã‚ã‚‹æ™‚ã«ã®ã¿å‘¼ã³å‡ºã™ã“ã¨
      */
     bool isBetween(Position t,Position p0,Position p1) const
     {

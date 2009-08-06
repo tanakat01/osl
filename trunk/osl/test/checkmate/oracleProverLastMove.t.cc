@@ -93,7 +93,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "-\n",
 		   Move(Position(7,8),Position(7,7),SILVER,ROOK,
 			   false,BLACK)
-		   ));		// ∞„§¶§‚§Œ§ÚºË§√§∆§‚µÕ
+		   ));		// ÈÅï„ÅÜ„ÇÇ„ÅÆ„ÇíÂèñ„Å£„Å¶„ÇÇË©∞
   CPPUNIT_ASSERT(! isCheckmate(
 		   "P1 *  *  *  *  *  *  * -KE-OU\n"
 		   "P2 *  *  *  *  *  *  * -KA-KY\n"
@@ -123,7 +123,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "-\n",
 		   Move(Position(7,8),Position(7,7),GOLD,ROOK,
 			   false,BLACK)
-		   ));		// ∂‚§œ∏Â§Ì§À∏˙§§§∆§§§Î
+		   ));		// Èáë„ÅØÂæå„Çç„Å´Âäπ„ÅÑ„Å¶„ÅÑ„Çã
   CPPUNIT_ASSERT(! isCheckmate(
 		   "P1 *  *  *  *  *  *  * -KE-OU\n"
 		   "P2 *  *  *  *  *  *  * -KA-KY\n"
@@ -153,7 +153,7 @@ void OracleProverLastMoveTest::testCheckmate()
 		   "-\n",
 		   Move(Position(7,8),Position(8,7),GOLD,KNIGHT,
 			   false,BLACK)
-		   ));		// ∞„§¶∂§¿§»§¿§·
+		   ));		// ÈÅï„ÅÜÈßí„Å†„Å®„Å†„ÇÅ
 }
 
 /* ------------------------------------------------------------------------- */

@@ -54,19 +54,19 @@ void SeeTest::testSee()
   {
     int ret=See::see
       (state, Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK));
-    /** Áê¼ê¤¬¼è¤êÂØ¤¨¤µ¤Ê¤¤¤Î¤¬ºÇÁ± */
+    /** ç›¸æ‰‹ãŒå–ã‚Šæ›¿ãˆã•ãªã„ã®ãŒæœ€å–„ */
     CPPUNIT_ASSERT_EQUAL(+Pawn*2, ret);
   }
   {
     int ret=See::see
       (state, Move(Position(6,5),Position(9,2),PBISHOP,PTYPE_EMPTY,true,BLACK));
-    /** ¹á¼Ö¼è¤êÊÖ¤· only */
+    /** é¦™è»Šå–ã‚Šè¿”ã— only */
     CPPUNIT_ASSERT_EQUAL(-Bishop*2, ret);
   }
   {
     int ret=See::see
       (state, Move(Position(6,5),Position(8,3),PBISHOP,PTYPE_EMPTY,true,BLACK));
-    /** À®¤êÆÀ */
+    /** æˆã‚Šå¾— */
     CPPUNIT_ASSERT_EQUAL(+Pbishop-Bishop, ret);
   }
   {
@@ -120,7 +120,7 @@ void SeeTest::testSee()
       Move m = Move(Position(6,3),GOLD,BLACK);
       const int ret = See::see(state, m, PieceMask(), 
 			       effect_util::Pin::make(state, WHITE));
-      // Áê¼ê¤Ï¼è¤ì¤Ê¤¤
+      // ç›¸æ‰‹ã¯å–ã‚Œãªã„
       CPPUNIT_ASSERT_EQUAL(0, ret);
     }
   }
@@ -142,26 +142,26 @@ void SeeTest::testSee()
     {
       Move m = Move(Position(1,5),Position(1,4),PAWN,PAWN,false,BLACK);
       const int ret = See::see(state, m);
-      // Áê¼ê¤¬¼è¤êÂØ¤¨¤µ¤Ê¤¤¤Î¤¬ºÇÁ±
+      // ç›¸æ‰‹ãŒå–ã‚Šæ›¿ãˆã•ãªã„ã®ãŒæœ€å–„
       CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     }
     {
       Move m = Move(Position(8,4),Position(7,2),PKNIGHT,PTYPE_EMPTY,true,BLACK);
       const int ret = See::see(state, m);
-      // ¤¿¤À¼Î¤Æ
+      // ãŸã æ¨ã¦
       CPPUNIT_ASSERT_EQUAL(-Knight*2, ret);
     }
     state.changeTurn();
     {
       Move m = Move(Position(8,5),Position(8,6),PAWN,PTYPE_EMPTY,false,WHITE);
       const int ret = See::see(state, m);
-      // ¤¿¤À¼Î¤Æ
+      // ãŸã æ¨ã¦
       CPPUNIT_ASSERT_EQUAL(-Pawn*2, ret);
     }
     {
       Move m = Move(Position(8,2),Position(8,4),ROOK,KNIGHT,false,WHITE);
       const int ret = See::see(state, m);
-      // ¤¿¤À¼è¤ê
+      // ãŸã å–ã‚Š
       CPPUNIT_ASSERT_EQUAL(Knight*2, ret);
     }
   }
@@ -192,7 +192,7 @@ void SeeTest::testSee()
       const Position p36 = Position(3,6);
       Move m = Move(Position(3,5),p36,PAWN,PAWN,false,WHITE);
       const int ret = See::see(state, m);
-      // ¤¿¤À¼è¤ê¤Ê¤Î¤ÇÆÀ¤¹¤ë¤Ï¤º
+      // ãŸã å–ã‚Šãªã®ã§å¾—ã™ã‚‹ã¯ãš
       CPPUNIT_ASSERT_EQUAL(Pawn*2, ret);
     }
   }
@@ -209,7 +209,7 @@ void SeeTest::testSee()
 			   "P9 * +OU *  *  *  *  *  *  * \n"
 			   "P+00AL\n"
 			   "+\n").getInitialState());
-    // ÄÉ²Ã¸ú¤­
+    // è¿½åŠ åŠ¹ã
     Move m = Move(Position(3,3),SILVER,BLACK);
     const int ret = See::see(state, m);
     CPPUNIT_ASSERT(ret > -Silver*2);
@@ -227,7 +227,7 @@ void SeeTest::testSee()
 			   "P9 *  * -RY *  * +KI * +KE+KY\n"
 			   "P-00AL\n"
 			   "-\n").getInitialState());
-    // ±Æ¸ú¤­
+    // å½±åŠ¹ã
     Move m = Move(Position(3,9),BISHOP,WHITE);
     const int ret = See::see(state, m);
     CPPUNIT_ASSERT(ret > -Bishop*2);

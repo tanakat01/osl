@@ -84,7 +84,7 @@ void EffectUtilTest::testForEachEffectOfMove()
   CPPUNIT_ASSERT_EQUAL((size_t)1, result.size());
   CPPUNIT_ASSERT_EQUAL(Position(2,5), result[0]);
   
-  // validMove ¤Ç¤Ê¤¯¤Æ¤âÆ°¤¯¤Î¤Ç¼êÈ´¤­
+  // validMove ã§ãªãã¦ã‚‚å‹•ãã®ã§æ‰‹æŠœã
   const Move m3334 = Move(Position(3,3),Position(3,4),
 			     PAWN,PTYPE_EMPTY,false,WHITE);
   result.clear();

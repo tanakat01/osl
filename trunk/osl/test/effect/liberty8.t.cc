@@ -57,7 +57,7 @@ void liberty8Test::testShortMaskTable(){
 					Position(5,5));
     CPPUNIT_ASSERT(NearMask::makeDirect(0xff & ~(DirectionTraits<D>::mask))
 		   == nearMask);
-    // DL¤Ï¿­¤Ğ¤»¤ë¤Î¤Ç½ü³°¤¹¤ë
+    // DLã¯ä¼¸ã°ã›ã‚‹ã®ã§é™¤å¤–ã™ã‚‹
   }
 }
 
@@ -92,7 +92,7 @@ void liberty8Test::testLongEffectTable(){
     LongEffect8 longEffect=
       Liberty8_Table.getLongEffect<WHITE>(LANCE,Position(1,6),
 					 Position(1,8));
-    // D¤Ïdirect
+    // Dã¯direct
     CPPUNIT_ASSERT_EQUAL(Offset(0,1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<D>::mask,
@@ -106,7 +106,7 @@ void liberty8Test::testLongEffectTable(){
     LongEffect8 longEffect=
       Liberty8_Table.getLongEffect<BLACK>(PROOK,Position(3,1),
 					 Position(6,2));
-    // D¤Ïdirect
+    // Dã¯direct
     CPPUNIT_ASSERT_EQUAL(Offset(-1,-1),
 			 longEffect.getOffset());
     CPPUNIT_ASSERT_EQUAL(0xff & DirectionTraits<UR>::mask,
@@ -222,7 +222,7 @@ void liberty8Test::testBasic(){
 		   NearMask::makeDirect(DirectionTraits<L>::mask));
   }
   {
-    // Îµ¤¬2Êı¸ş¤ËÄ¹¤¤Íø¤­¤ò»ı¤ÄÄÁ¤·¤¤Îã
+    // ç«œãŒ2æ–¹å‘ã«é•·ã„åˆ©ãã‚’æŒã¤çã—ã„ä¾‹
     NumEffectState state(CsaString(
 "P1+RY *  *  *  *  * -KA-KE-KY\n"
 "P2 *  *  *  * +TO * -KI * -OU\n"

@@ -7,7 +7,7 @@ Neighboring25Direct::hasEffectFromTo(const NumEffectState& state,
 				     PtypeO ptypeo, Position from, 
 				     Position target, Offset offset)
 {
-  target += offset; // 25 ¶áËµÁ´¤Æ»î¤¹¤Ê¤é¼êÈÖ¤Ë¤è¤ëÉä¹çÊÑ´¹¤ÏÉÔÍ×
+  target += offset; // 25 è¿‘å‚å…¨ã¦è©¦ã™ãªã‚‰æ‰‹ç•ªã«ã‚ˆã‚‹ç¬¦åˆå¤‰æ›ã¯ä¸è¦
   return target.isOnBoard()
     && state.hasEffectFromTo(ptypeo, from, target);
 }
@@ -21,7 +21,7 @@ Neighboring25Direct::hasEffectNaive(const NumEffectState& state,
 	
   if (! Ptype_Table.hasLongMove(ptype))
   {
-    if (abs(from.y() - target.y()) > 4)	// knight ¤À¤±4
+    if (abs(from.y() - target.y()) > 4)	// knight ã ã‘4
       return false;
     if (abs(from.x() - target.x()) > 3)
       return false;
@@ -32,7 +32,7 @@ Neighboring25Direct::hasEffectNaive(const NumEffectState& state,
       return false;
   }
 	
-  // naive ¤Ê¼ÂÁõ
+  // naive ãªå®Ÿè£…
   return hasEffectFromTo(state, ptypeo, from, target,newOffset(-2,-2))
     || hasEffectFromTo(state, ptypeo, from, target,newOffset(-1,-2))
     || hasEffectFromTo(state, ptypeo, from, target,newOffset(-0,-2))

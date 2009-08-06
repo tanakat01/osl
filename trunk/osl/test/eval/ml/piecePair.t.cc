@@ -99,7 +99,7 @@ void PiecePairTest::testFilled()
 
 bool PiecePairTest::testCover(const PiecePair::IndexTable& table, bool has_different)
 {
-  // ptype¤¬°ã¤¦->index°ã¤¦
+  // ptypeãŒé•ã†->indexé•ã†
   for (int ip0=PTYPE_PIECE_MIN; ip0<=PTYPE_MAX; ++ip0) {
     for (int ip1=PTYPE_PIECE_MIN; ip1<=PTYPE_MAX; ++ip1) {
       for (int ip2=PTYPE_PIECE_MIN; ip1<=PTYPE_MAX; ++ip1) {
@@ -122,7 +122,7 @@ bool PiecePairTest::testCover(const PiecePair::IndexTable& table, bool has_diffe
       }
     }
   }
-  // direction ¤¬1or3°ã¤¦
+  // direction ãŒ1or3é•ã†
   for (int ip0=PTYPE_PIECE_MIN; ip0<=PTYPE_MAX; ++ip0) {
     for (int ip1=PTYPE_PIECE_MIN; ip1<=PTYPE_MAX; ++ip1) {
       for (size_t d=0; d<PiecePair::offsets.size(); ++d) {

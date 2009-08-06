@@ -184,7 +184,7 @@ static void testDrop(SimpleState& state){
   moves.clear();
   GenerateAddEffect<false>::
     generate(BLACK,eState,Position(5,3),store);
-  // 2Êâ¤ÏÀ¸À®¤·¤Ê¤¤
+  // 2æ­©ã¯ç”Ÿæˆã—ãªã„
   CPPUNIT_ASSERT(!moves.isMember(Move(Position(5,4),PAWN,BLACK)));
 }
 
@@ -216,7 +216,7 @@ static void testMove(SimpleState& state){
     State eState(state1);
     MoveVector moves;
     Store store(moves);
-  // Î¶
+  // é¾
     GenerateAddEffect<false>::
       generate(BLACK,eState,Position(3,1),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,3),Position(2,2),PROOK,BISHOP,false,BLACK)) ||
@@ -246,7 +246,7 @@ static void testMove(SimpleState& state){
     State eState(state1);
     MoveVector moves;
     Store store(moves);
-  // Î¶
+  // é¾
     GenerateAddEffect<false>::
       generate(BLACK,eState,Position(4,1),store);
     CPPUNIT_ASSERT(moves.isMember(Move(Position(2,1),Position(3,2),PROOK,GOLD,false,BLACK)) ||
@@ -255,18 +255,18 @@ static void testMove(SimpleState& state){
   State eState(state);
   MoveVector moves;
   Store store(moves);
-  // ¥±¥¤¥Ş
+  // ã‚±ã‚¤ãƒ
   GenerateAddEffect<false>::
     generate(BLACK,eState,Position(9,2),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(9,6),Position(8,4),KNIGHT,PTYPE_EMPTY,false,BLACK)));
 
-  // promote¤·¤ÆÍø¤­¤ò¤Ä¤±¤ë
+  // promoteã—ã¦åˆ©ãã‚’ã¤ã‘ã‚‹
   moves.clear();
   GenerateAddEffect<false>::
     generate(BLACK,eState,Position(6,2),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
-  // ¶ä¤ò¼è¤Ã¤Æ²¦¼ê
+  // éŠ€ã‚’å–ã£ã¦ç‹æ‰‹
   moves.clear();
   GenerateAddEffect<true>::
     generate(BLACK,eState,Position(3,1),store);
@@ -313,7 +313,7 @@ static void testOpen(SimpleState& state){
   }
 }
 
-// ³«¤­²¦¼ê
+// é–‹ãç‹æ‰‹
 void AddEffectTest::testOpen(){
   ::testOpen<test_state_t>(state);
 }
@@ -366,7 +366,7 @@ static void testAdditional()
   }
 }
 
-// ÄÉ²ÃÍø¤­
+// è¿½åŠ åˆ©ã
 void AddEffectTest::testAdditional(){
   ::testAdditional<test_state_t>();
 }
@@ -485,7 +485,7 @@ static void testShadow()
   }
 }
 
-// ÄÉ²ÃÍø¤­
+// è¿½åŠ åˆ©ã
 void AddEffectTest::testShadow(){
   ::testShadow<test_state_t>();
 }
@@ -507,7 +507,7 @@ static bool hasShadowEffect(State& state, PtypeO ptypeO,Position from, Position 
 
 template<typename State> 
 static bool isAddEffectMove(const State& state_org,Position pos,Move move){
-  // ¼«Ê¬¤ÇÆ°¤¤¤Æ¸µ¤Îposition¤ËÍø¤­¤ò¤Ä¤±¤ë¼ê¤Ï´Ş¤Ş¤Ê¤¤
+  // è‡ªåˆ†ã§å‹•ã„ã¦å…ƒã®positionã«åˆ©ãã‚’ã¤ã‘ã‚‹æ‰‹ã¯å«ã¾ãªã„
   if(move.from()==pos) return false;
   bool shadowFlag=hasShadowEffect(state_org,move.ptypeO(),move.from(),pos);
   State state = state_org;
@@ -541,7 +541,7 @@ static bool isAddEffectMove(const State& state_org,Position pos,Move move){
     }
   }
   return flag
-    && (! state.inCheck(alt(state.getTurn()))); // ¼«»¦
+    && (! state.inCheck(alt(state.getTurn()))); // è‡ªæ®º
 }
 
 template<typename State>
@@ -551,7 +551,7 @@ static void testMoveFile(const std::string& fileName){
   vector<osl::Move> moves=rec.getMoves();
   for(unsigned int i=0;i<moves.size();i++){
     if (! state.inCheck())
-    {				// ²¦¼ê°Ê³°¤Î¾õ¶·¤Ç¥Æ¥¹¥È
+    {				// ç‹æ‰‹ä»¥å¤–ã®çŠ¶æ³ã§ãƒ†ã‚¹ãƒˆ
       MoveVector allMoves;
       Store store(allMoves);
       AllMoves<Store>::
@@ -559,7 +559,7 @@ static void testMoveFile(const std::string& fileName){
       for(int y=1;y<=9;y++)
 	for(int x=9;x>0;x--){
 	  Position pos=Position(x,y);
-	  // ¼¡¤Î1¹Ô¤ÏaddEffect.h¤Î¥Ğ¥°¤ÎÈÏ°Ï¤òÆÍ¤­»ß¤á¤ë¤¿¤á¤Î¥Æ¥¹¥È
+	  // æ¬¡ã®1è¡Œã¯addEffect.hã®ãƒã‚°ã®ç¯„å›²ã‚’çªãæ­¢ã‚ã‚‹ãŸã‚ã®ãƒ†ã‚¹ãƒˆ
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
 	  Store storeEffect(effectMoves);

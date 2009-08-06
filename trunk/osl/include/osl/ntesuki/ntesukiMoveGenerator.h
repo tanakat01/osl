@@ -10,10 +10,10 @@ namespace osl {
   namespace ntesuki {
     class NtesukiRecord;
     /**
-     * ntesuki ¤Ç»È¤¦ move generator ¤Î base class.
-     * - ´ğËÜÅª¤Ë¤ÏÁ´¤Æ¤Î¼ê¤òÀ¸À®.
-     * - ²¦¼ê¤Ï CHECKMATE_FLAG ¤ò¤¿¤Æ¤ë.
-     * - ¹¶·â¤Ë´Ø·¸¤·¤½¤¦¤Ê¼ê¤Ï ATTACK_FLAG ¤ò¤¿¤Æ¤ë.
+     * ntesuki ã§ä½¿ã† move generator ã® base class.
+     * - åŸºæœ¬çš„ã«ã¯å…¨ã¦ã®æ‰‹ã‚’ç”Ÿæˆ.
+     * - ç‹æ‰‹ã¯ CHECKMATE_FLAG ã‚’ãŸã¦ã‚‹.
+     * - æ”»æ’ƒã«é–¢ä¿‚ã—ãã†ãªæ‰‹ã¯ ATTACK_FLAG ã‚’ãŸã¦ã‚‹.
      */
     struct
     NtesukiMoveGenerator

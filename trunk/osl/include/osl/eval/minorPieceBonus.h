@@ -17,7 +17,7 @@ namespace osl
       int pawn_bonus, lance_bonus, knight_bonus, gold_bonus;
     };
     /**
-     * ÊâÀÚ¤ì¤Ê¤É¤ÎÉ¾²Á
+     * æ­©åˆ‡ã‚Œãªã©ã®è©•ä¾¡
      */
     class MinorPieceBonus
     {

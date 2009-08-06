@@ -60,7 +60,7 @@ namespace osl
 	if (s.length()==0) 
 	  return;
 	switch(s.at(0)){
- 	case '\'': /* ¥³¥á¥ó¥È¹Ô */
+ 	case '\'': /* ã‚³ãƒ¡ãƒ³ãƒˆè¡Œ */
 	  if (s.substr(1,2) == "* ")
 	    rv->getLastMove()->addComment(s.substr(3));
 	  else if (s.substr(1,2) == "**") 
@@ -69,13 +69,13 @@ namespace osl
 	    rv->getLastMove()->info = makeInfo(*state, s.substr(3), mr ? mr->getMove() : Move::INVALID());
 	  }
 	  return;
-	case '$': /* ¥³¥á¥ó¥È¹Ô */
+	case '$': /* ã‚³ãƒ¡ãƒ³ãƒˆè¡Œ */
 	  rec->addInitialComment(s.substr(1));
 	  return;
-	case 'V': /* ¥Ğ¡¼¥¸¥ç¥óÈÖ¹æ */
+	case 'V': /* ãƒãƒ¼ã‚¸ãƒ§ãƒ³ç•ªå· */
 	  rec->setVersion(s.substr(1));
 	  return;
-	case 'N': /* ÂĞ¶É¼ÔÌ¾ */
+	case 'N': /* å¯¾å±€è€…å */
 	  switch(s.at(1)){
 	  case '+':
 	  case '-':
@@ -86,13 +86,13 @@ namespace osl
 	    throw CsaIOError("illegal csa line "+s);
 	  }
 	  break;
-	case 'P': /* ³«»ÏÈ×ÌÌ */
+	case 'P': /* é–‹å§‹ç›¤é¢ */
 	  switch(s.at(1)){
-	  case 'I': /* Ê¿¼ê½é´üÇÛÃÖ */
+	  case 'I': /* å¹³æ‰‹åˆæœŸé…ç½® */
 	    state->init(HIRATE);
 	    break;
-	  case '+': /* Àè¼ê¤Î¶ğ */
-	  case '-':{ /* ¸å¼ê¤Î¶ğ */
+	  case '+': /* å…ˆæ‰‹ã®é§’ */
+	  case '-':{ /* å¾Œæ‰‹ã®é§’ */
 	    Player pl=csa::charToPlayer(s.at(1));
 	    for(int i=2;i<=(int)s.length()-4;i+=4){
 	      Position pos=csa::strToPos(s.substr(i,2));

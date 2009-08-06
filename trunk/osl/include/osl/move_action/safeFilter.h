@@ -11,8 +11,8 @@ namespace osl
   {
     
     /**
-     * ¼«¶Ì¤Ë²¦¼ê¤¬¤«¤«¤Ã¤Æ¤¤¤Ê¤¤¾õ¶·¤«¤é
-     * Ãå¼ê¤·¤Æ¼«»¦¼ê¤Ë¤Ê¤ë¼ê¤ò½ü¤¯
+     * è‡ªç‰ã«ç‹æ‰‹ãŒã‹ã‹ã£ã¦ã„ãªã„çŠ¶æ³ã‹ã‚‰
+     * ç€æ‰‹ã—ã¦è‡ªæ®ºæ‰‹ã«ãªã‚‹æ‰‹ã‚’é™¤ã
      */
     template<Player P,class OrigAction>
     struct SafeFilter
@@ -53,7 +53,7 @@ namespace osl
 	  action.unknownMove(from,to,p1,ptype,isPromote,P);
       }
       /**
-       * dropMove¤¬¼«»¦¼ê¤Ë¤Ê¤ë¤³¤È¤Ï¤Ê¤¤
+       * dropMoveãŒè‡ªæ®ºæ‰‹ã«ãªã‚‹ã“ã¨ã¯ãªã„
        */
       void dropMove(Position to,Ptype ptype,Player
 #ifndef NDEBUG

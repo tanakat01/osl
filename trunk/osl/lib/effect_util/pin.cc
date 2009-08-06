@@ -27,9 +27,9 @@ Pin::makeByPiece(const NumEffectState& state, Position target,
   assert(target.isOnBoard());
   const Player attack = alt(defense);
   PieceMask result;
-  // ¹á¼Ö
+  // é¦™è»Š
   findDirection<U>(state, target, defense, result);
-  // Èô¼Ö ³Ñ
+  // é£›è»Š è§’
   findPtype<ROOK>(state, target, attack, defense, result);
   findPtype<BISHOP>(state, target, attack, defense, result);
   return result;
@@ -42,14 +42,14 @@ Pin::makeByPieceKing(const NumEffectState& state, Position target,
   assert(target.isOnBoard());
   const Player attack = alt(defense);
   PieceMask result;
-  // ¹á¼Ö
+  // é¦™è»Š
   if(defense==BLACK){
     findLance<BLACK>(state, target, result);
   }
   else{
     findLance<WHITE>(state, target, result);
   }
-  // Èô¼Ö ³Ñ
+  // é£›è»Š è§’
   findPtype<ROOK>(state, target, attack, defense, result);
   findPtype<BISHOP>(state, target, attack, defense, result);
   return result;

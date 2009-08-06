@@ -30,7 +30,7 @@ public:
     moves.push_back(m34fu);
     
     RecordTracer tracer(moves);
-    moves.clear();		// copy §µ§Ï§ø§œ§∫
+    moves.clear();		// copy „Åï„Çå„Åü„ÅØ„Åö
     
     CPPUNIT_ASSERT_EQUAL(false, tracer.isOutOfBook());
     CPPUNIT_ASSERT_EQUAL(m76fu, tracer.selectMove());

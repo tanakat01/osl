@@ -11,7 +11,7 @@ namespace addeffect8{
     return dx0*dy1==dx1*dy0;
   }
   /**
-   * target¤«¤é(+dx,+dy)¤Î°ÌÃÖ¤Ë¤¢¤ë¹õ¤Î¼ïÎàptype¤Î¶ğ¤¬direct¤ÊÍø¤­¤ò»ı¤Ä¤«.
+   * targetã‹ã‚‰(+dx,+dy)ã®ä½ç½®ã«ã‚ã‚‹é»’ã®ç¨®é¡ptypeã®é§’ãŒdirectãªåˆ©ãã‚’æŒã¤ã‹.
    */
   bool hasUnblockableEffect(Ptype ptype,int dx,int dy)
   {
@@ -51,7 +51,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initDropPosition()
 	  for(int y1=1;y1<=9;y1++){
 	    Position pos1(x1,y1);
 	    if(pos==pos1)continue;
-	    // Ä¾ÀÜÍø¤­¤¬¤¢¤ë»ş¤Ï½ü¤¯
+	    // ç›´æ¥åˆ©ããŒã‚ã‚‹æ™‚ã¯é™¤ã
 	    if(hasUnblockableEffect(ptype,x-x1,y-y1)) continue;
 	    for(int dx0=-1;dx0<=1;dx0++)
 	      for(int dy0=-1;dy0<=1;dy0++){
@@ -84,7 +84,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initLongDropPosition()
 	  for(int y1=1;y1<=9;y1++){
 	    Position pos1(x1,y1);
 	    if(pos==pos1)continue;
-	    // Ä¾ÀÜÍø¤­¤¬¤¢¤ë»ş¤Ïdirect¤Ë¥Á¥ã¥ì¥ó¥¸
+	    // ç›´æ¥åˆ©ããŒã‚ã‚‹æ™‚ã¯directã«ãƒãƒ£ãƒ¬ãƒ³ã‚¸
 	    if(hasEffect(ptype,x-x1,y-y1)){
 	      if(!hasUnblockableEffect(ptype,x-x1,y-y1)) continue;
 	      Position pos2(x+(x1-x)*2,y+(y1-y)*2);
@@ -131,17 +131,17 @@ osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
     for(int dx=-8;dx<=8;dx++)
       for(int dy=-8;dy<=8;dy++){
 	if(dx==0 && dy==0) continue;
-	Offset32 o32(dx,dy); // target¤«¤é¸«¤¿¶ğ¤Î°ÌÃÖ
-	// ºÇ½é¤«¤é²¦¼ê¤Ë¤Ê¤Ã¤Æ¤¤¤ë¾ì¹ç¤Ï½ü¤¯
+	Offset32 o32(dx,dy); // targetã‹ã‚‰è¦‹ãŸé§’ã®ä½ç½®
+	// æœ€åˆã‹ã‚‰ç‹æ‰‹ã«ãªã£ã¦ã„ã‚‹å ´åˆã¯é™¤ã
 	if(hasUnblockableEffect(ptype,-dx,-dy)) continue;
-	// ºÇ½é¤«¤é8¶áËµ¤Ë¤¢¤¿¤ëÄ¹¤¤Íø¤­¤ò»ı¤Ä¾ì¹ç
+	// æœ€åˆã‹ã‚‰8è¿‘å‚ã«ã‚ãŸã‚‹é•·ã„åˆ©ãã‚’æŒã¤å ´åˆ
 	for(int dx1=-1;dx1<=1;dx1++){
 	  for(int dy1=-1;dy1<=1;dy1++){
 	    if(dx1==0 && dy1==0) continue;
 	    if(hasEffect(ptype,dx1-dx,dy1-dy) &&
 	       !hasUnblockableEffect(ptype,dx1-dx,dy1-dy)){
 	      int div=std::max(std::abs(dx1-dx),std::abs(dy1-dy));
-	      // 8¶áËµ¤ÎÃ¼¤Î¾ì¹ç¤·¤«¶½Ì£¤¬¤Ê¤¤¡¥
+	      // 8è¿‘å‚ã®ç«¯ã®å ´åˆã—ã‹èˆˆå‘³ãŒãªã„ï¼
 	      if(abs(dx1+(dx-dx1)/div)>1 ||
 		 abs(dy1+(dy-dy1)/div)>1){
 		betweenOffset[ptype][o32.index()]=
@@ -155,7 +155,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
 	for(int dx0=-8;dx0<=8;dx0++)
 	  for(int dy0=-8;dy0<=8;dy0++){
 	    if(dx0==0 && dy0==0) continue;
-	    // °ÜÆ°¤Ç¤­¤Ê¤¤¾ì¹ç¤ÏÌäÂê³°
+	    // ç§»å‹•ã§ããªã„å ´åˆã¯å•é¡Œå¤–
 	    if(!hasEffect(ptype,dx0-dx,dy0-dy)) continue;
 	    int effectDx=9,effectDy=9;
 	    bool unblockableEffect=false;
@@ -165,7 +165,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
 	      for(int dy1=-1;dy1<=1;dy1++){
 		if(dx1==0 && dy1==0) continue;
 		if(hasUnblockableEffect(ptype,dx1-dx0,dy1-dy0)){
-		  // ¸µ¡¹Íø¤­¤¬¤¢¤Ã¤¿¤Ê¤é¿ô¤¨¤Ê¤¤
+		  // å…ƒã€…åˆ©ããŒã‚ã£ãŸãªã‚‰æ•°ãˆãªã„
 		  if(!hasUnblockableEffect(ptype,dx1-dx,dy1-dy) &&
 		     (!hasEffect(ptype,dx1-dx,dy1-dy) ||
 		      !sameDirection(dx1-dx0,dy1-dy0,dx1-dx,dy1-dy) ||
@@ -200,7 +200,7 @@ osl::move_generator::addeffect8::AddEffect8Table::initMoveOffset()
 	      shortMoveOffset[ptype](o32.index(),sIndex++)=Offset(dx0,dy0);
 	    }
 	    else if(effect){
-	      // Æ±¤¸Êı¸ş¤Î»ş¤Ï¡¤between¤Ë¤¹¤ë
+	      // åŒã˜æ–¹å‘ã®æ™‚ã¯ï¼Œbetweenã«ã™ã‚‹
 	      longMoveOffset[ptype](o32.index(),lIndex++)=
 		OffsetPair(Offset(dx0,dy0),Offset(dx0+effectDx,dy0+effectDy));
 	    }

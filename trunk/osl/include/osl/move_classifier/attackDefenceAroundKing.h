@@ -12,12 +12,12 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * �̤μ��� 5x5 ���ΰ��������Ĥ����
-     * - P �� move �� player �Ȱ��̤ˤϰ��פ��ʤ��Τ�����
-     * - TODO 5x5 ���ΰ�Ǥζ�ΰ�ư��ޤ᤿�����ɤ�����
+     * 玉の周辺 5x5 の領域に利きをつける手
+     * - P は move の player と一般には一致しないので注意
+     * - TODO 5x5 の領域での駒の移動も含めた方が良いか？
      * -- Open Moves?
-     * -- ����
-     * -- (ͽ��)�礤��ΰ��֤��֤��Ƥ���
+     * -- 駒取り
+     * -- (予め)合い駒の位置に置いておく
      */
     template <Player P>
     struct AttackDefenceAroundKing

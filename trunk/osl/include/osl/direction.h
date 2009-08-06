@@ -52,7 +52,7 @@ namespace osl
   }
   
   /**
-   * °ú¿ô¤Ë longDir¤òÍ¿¤¨¤Æ¤Ï¤¤¤±¤Ê¤¤
+   * å¼•æ•°ã« longDirã‚’ä¸ãˆã¦ã¯ã„ã‘ãªã„
    */
   inline Direction shortToLong(Direction d){
     assert(isShort(d));

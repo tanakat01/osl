@@ -14,8 +14,8 @@ namespace osl
   {
     
     /**
-     * ���̤˲��꤬�����äƤ��ʤ���������
-     * ��ꤷ�Ƽ�����ˤʤ������
+     * 自玉に王手がかかっていない状況から
+     * 着手して自殺手になる手を除く
      */
     template<Player P,class OrigAction>
     struct CheckFilter

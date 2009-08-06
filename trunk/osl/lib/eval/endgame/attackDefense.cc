@@ -7,7 +7,7 @@ void osl::eval::endgame::
 AttackDefense::setValues(const SimpleState& state, PieceValues& values)
 {
   values.fill(0);
-  // ®�٤�̵��
+  // 速度は無視
   const Piece king_black = state.getKingPiece(BLACK);
   const Piece king_white = state.getKingPiece(WHITE);
   

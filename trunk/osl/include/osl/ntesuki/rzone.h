@@ -24,7 +24,7 @@ namespace osl
       typedef std::bitset<0x100> mask_t;
       mask_t mask;
     public:
-      /** state ¤Î¶Ì¤Î°ÌÃÖ¤¬ mask ¤µ¤ì¤¿ rzone. */
+      /** state ã®ç‰ã®ä½ç½®ãŒ mask ã•ã‚ŒãŸ rzone. */
       Rzone (NumEffectState state,
 	     Player p)
       {
@@ -44,32 +44,32 @@ namespace osl
 	mask.set(index);
       }
 
-      /** rzone ¤¬°ì²Õ½ê¤Ç¤â set ¤µ¤ì¤Æ¤¤¤ë¤«Ä´¤Ù¤ë. */
+      /** rzone ãŒä¸€ç®‡æ‰€ã§ã‚‚ set ã•ã‚Œã¦ã„ã‚‹ã‹èª¿ã¹ã‚‹. */
       bool any() const
       {
 	return mask.any();
       }
 
-      /** pos ¤Ë rzone ¤¬ set ¤µ¤ì¤Æ¤¤¤ë¤«Ä´¤Ù¤ë. */
+      /** pos ã« rzone ãŒ set ã•ã‚Œã¦ã„ã‚‹ã‹èª¿ã¹ã‚‹. */
       bool test(Position pos) const
       {
 	return mask.test(pos.index());
       }
 
-      /** rzone ¤ÎÈæ³Ó. */
+      /** rzone ã®æ¯”è¼ƒ. */
       bool operator==(const Rzone rhs) const
       {
 	return mask == rhs.mask;
       }
 
-      /** rzone ¤ÎÏÂ. */
+      /** rzone ã®å’Œ. */
       Rzone operator+(const Rzone rhs) const
       {
 	mask_t m = mask | rhs.mask;
 	return Rzone(m);
       }
 
-      /** rzone ¤Îº¹. */
+      /** rzone ã®å·®. */
       Rzone operator-(const Rzone rhs) const
       {
 	ntesuki_assert((rhs.mask & mask) == rhs.mask);
@@ -77,7 +77,7 @@ namespace osl
 	return Rzone(m);
       }
 
-      /** rzone ¤Î¹¹¿·, º¹¤òÊÖ¤¹. */
+      /** rzone ã®æ›´æ–°, å·®ã‚’è¿”ã™. */
       Rzone update(const Rzone rhs)
       {
 	mask_t mask_orig = mask;
@@ -87,7 +87,7 @@ namespace osl
 
 	return Rzone(mask_diff);
       }
-      /** rzone ¤Î½ĞÎÏ. */
+      /** rzone ã®å‡ºåŠ›. */
       friend std::ostream& operator<<(std::ostream& os,
 				      const Rzone& rzone)
       {

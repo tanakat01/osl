@@ -26,45 +26,45 @@ namespace osl
     private:
       State& state;
 
-      /** ¼êÀ¸À®´ï. */
+      /** æ‰‹ç”Ÿæˆå™¨. */
       NtesukiMoveGenerator *mg;
       
-      /** ¥È¥é¥ó¥¹¥İ¥¸¥·¥ç¥ó¥Æ¡¼¥Ö¥ë. */
+      /** ãƒˆãƒ©ãƒ³ã‚¹ãƒã‚¸ã‚·ãƒ§ãƒ³ãƒ†ãƒ¼ãƒ–ãƒ«. */
       NtesukiTable table;
 
-      /** ¥·¥ß¥å¥ì¡¼¥·¥ç¥óÃµº÷´ï. */
+      /** ã‚·ãƒŸãƒ¥ãƒ¬ãƒ¼ã‚·ãƒ§ãƒ³æ¢ç´¢å™¨. */
       NtesukiSimulationSearcher simulator;
 
-      /** ¸½ºß¤Ş¤Ç¤Ë²¿¥Î¡¼¥ÉÆÉ¤ó¤À¤«. */
+      /** ç¾åœ¨ã¾ã§ã«ä½•ãƒãƒ¼ãƒ‰èª­ã‚“ã ã‹. */
       unsigned int node_count;
 
-      /** ºÇÂç²¿¥Î¡¼¥É¤Ş¤ÇÆÉ¤à¤«. */
+      /** æœ€å¤§ä½•ãƒãƒ¼ãƒ‰ã¾ã§èª­ã‚€ã‹. */
       unsigned int read_node_limit;
       
-      /** ·Ğ²á¤ò¤É¤³¤Ş¤ÇÉ½¼¨¤¹¤ë¤«. */
+      /** çµŒéã‚’ã©ã“ã¾ã§è¡¨ç¤ºã™ã‚‹ã‹. */
       bool verbose;
 
-      /** Ãµº÷¤òÅÓÃæ¤Ç¶¯À©Åª¤Ë½ªÎ»¤µ¤»¤ë¤¿¤á¤Î flag. */
+      /** æ¢ç´¢ã‚’é€”ä¸­ã§å¼·åˆ¶çš„ã«çµ‚äº†ã•ã›ã‚‹ãŸã‚ã® flag. */
       volatile int *stop_flag;
 
-      /** ¥ë¡¼¥È¤«¤é¸½ºßÃµº÷Ãæ¤Î¥Î¡¼¥É¤Ş¤Ç¤Î path ¤Î hashÃÍ. */
+      /** ãƒ«ãƒ¼ãƒˆã‹ã‚‰ç¾åœ¨æ¢ç´¢ä¸­ã®ãƒãƒ¼ãƒ‰ã¾ã§ã® path ã® hashå€¤. */
       PathEncoding path;
 
-      /** ¥ë¡¼¥È¤«¤é¸½ºßÃµº÷Ãæ¤Î¥Î¡¼¥É¤Ş¤Ç¤Î move. */
+      /** ãƒ«ãƒ¼ãƒˆã‹ã‚‰ç¾åœ¨æ¢ç´¢ä¸­ã®ãƒãƒ¼ãƒ‰ã¾ã§ã® move. */
       typedef std::vector<Move> moves_t;
       moves_t moves_played;
       
-      /** ¥ë¡¼¥È¤«¤é¸½ºßÃµº÷Ãæ¤Î¥Î¡¼¥É¤Ş¤Ç¤Î¶ÉÌÌ. */
+      /** ãƒ«ãƒ¼ãƒˆã‹ã‚‰ç¾åœ¨æ¢ç´¢ä¸­ã®ãƒãƒ¼ãƒ‰ã¾ã§ã®å±€é¢. */
       typedef std::vector<NtesukiRecord *> nodes_t;
       nodes_t nodes_played;
 
-      /** ¦Ë¥ª¡¼¥À */
+      /** Î»ã‚ªãƒ¼ãƒ€ */
       unsigned int max_pass;
 
 
     public:
       /**
-       * Ãµº÷¤Î¤Õ¤ë¤Ş¤¤¤òÀ©¸æ¤¹¤ëÊÑ¿ô.
+       * æ¢ç´¢ã®ãµã‚‹ã¾ã„ã‚’åˆ¶å¾¡ã™ã‚‹å¤‰æ•°.
        */
       static bool delay_non_pass;
       static bool ptt_invalid_defense;
@@ -84,20 +84,20 @@ namespace osl
       static unsigned int dynamic_widening_width;
 
     private:
-      /** Iterative widening ¤Î scheme */
+      /** Iterative widening ã® scheme */
       NtesukiRecord::IWScheme iwscheme;
-      /** Player selection ¤Î scheme */
+      /** Player selection ã® scheme */
       NtesukiRecord::PSScheme psscheme;
-      /** Inversion searching ¤Î scheme */
+      /** Inversion searching ã® scheme */
       NtesukiRecord::ISScheme isscheme;
 
-      /** µÍ¤á¤í¤Ê¼ê¤Ë´Ø¤¹¤ë cost */
+      /** è©°ã‚ã‚ãªæ‰‹ã«é–¢ã™ã‚‹ cost */
       int tsumero_cost;
 
-      /** µÍ¤á¤í¤Ê¼ê¤Ë´Ø¤¹¤ë¾ÚÌÀ¿ô¤ÎÍ½Â¬ÃÍ */
+      /** è©°ã‚ã‚ãªæ‰‹ã«é–¢ã™ã‚‹è¨¼æ˜æ•°ã®äºˆæ¸¬å€¤ */
       int tsumero_estimate;
 
-      /** GC ¤Îºİ¤Ë¥Æ¡¼¥Ö¥ë ¤ò¤É¤³¤Ş¤Ç¾®¤µ¤¯¤¹¤ë¤« */
+      /** GC ã®éš›ã«ãƒ†ãƒ¼ãƒ–ãƒ« ã‚’ã©ã“ã¾ã§å°ã•ãã™ã‚‹ã‹ */
       double gc_ratio;
 
       template<class Search,Player T> class AttackHelper;
@@ -136,7 +136,7 @@ namespace osl
       ProofDisproof::DISPROOF_LIMIT / 4;
 
       /**
-       * ¹¶·âÂ¦¤Î½èÍı
+       * æ”»æ’ƒå´ã®å‡¦ç†
        */
       template <Player T>
       NtesukiResult attack(NtesukiRecord* record,
@@ -166,7 +166,7 @@ namespace osl
 				    const int pass_left);
 
       /**
-       * ËÉ¸æ¤Ë´Ø¤¹¤ë·×»»
+       * é˜²å¾¡ã«é–¢ã™ã‚‹è¨ˆç®—
        */
       template <Player T>
       NtesukiResult defense(NtesukiRecord* record,
@@ -199,11 +199,11 @@ namespace osl
 				     const Move last_move);
 
       /**
-       * ¼õ¤±¼êÈÖ¤Ç¡¤¤¢¤ë¼ê¤¬ Success ¤À¤È¤ï¤«¤Ã¤¿¾ì¹ç¡¤
-       * Â¾¤Î¼ê¤âÆ±ÍÍ¤Ë Success ¤Ë¤Ê¤é¤Ê¤¤¤« Simulaition ¤ÇÄ´¤Ù¤ë.
-       * ¸½ºß $\lambda^n$ Ãµº÷Ãæ¤Î¾ì¹ç¤Ë¤Ï¡¤¸¶Â§ $\lambda^(n-1)$ move ¤Î¾ì¹ç¤Ë¤ÏÄ´¤Ù¤Ê¤¤.
+       * å—ã‘æ‰‹ç•ªã§ï¼Œã‚ã‚‹æ‰‹ãŒ Success ã ã¨ã‚ã‹ã£ãŸå ´åˆï¼Œ
+       * ä»–ã®æ‰‹ã‚‚åŒæ§˜ã« Success ã«ãªã‚‰ãªã„ã‹ Simulaition ã§èª¿ã¹ã‚‹.
+       * ç¾åœ¨ $\lambda^n$ æ¢ç´¢ä¸­ã®å ´åˆã«ã¯ï¼ŒåŸå‰‡ $\lambda^(n-1)$ move ã®å ´åˆã«ã¯èª¿ã¹ãªã„.
        *
-       * e.g. É¬»êÃµº÷Ãæ¤Ë¤Ï²¦¼ê¤ÏÄ´¤Ù¤Ê¤¤.
+       * e.g. å¿…è‡³æ¢ç´¢ä¸­ã«ã¯ç‹æ‰‹ã¯èª¿ã¹ãªã„.
        */
       template <Player T> void simulateSiblingsSuccess(NtesukiRecord *record,
 						       NtesukiRecord *record_best,
@@ -212,8 +212,8 @@ namespace osl
 						       unsigned int& total_count);
 
       /**
-       * ¹¶¤á¼êÈÖ¤Ç¡¤¤¢¤ë¼ê¤¬ Fail ¤À¤È¤ï¤«¤Ã¤¿¾ì¹ç¡¤
-       * Â¾¤Î¼ê¤âÆ±ÍÍ¤Ë Fail ¤Ë¤Ê¤é¤Ê¤¤¤« Simulaition ¤ÇÄ´¤Ù¤ë.
+       * æ”»ã‚æ‰‹ç•ªã§ï¼Œã‚ã‚‹æ‰‹ãŒ Fail ã ã¨ã‚ã‹ã£ãŸå ´åˆï¼Œ
+       * ä»–ã®æ‰‹ã‚‚åŒæ§˜ã« Fail ã«ãªã‚‰ãªã„ã‹ Simulaition ã§èª¿ã¹ã‚‹.
        */
       template <Player T> void simulateSiblingsFail(NtesukiRecord *record,
 						    NtesukiRecord *record_best,
@@ -221,25 +221,25 @@ namespace osl
 						    unsigned int& success_count,
 						    unsigned int& total_count);
       /**
-       * ¹¶¤á¤Ë¤Ê¤Ã¤Æ¤¤¤Ê¤¤¼ê¤ò½ü¤¯.
+       * æ”»ã‚ã«ãªã£ã¦ã„ãªã„æ‰‹ã‚’é™¤ã.
        */
       template <Player T> void handleNonAttack(NtesukiRecord *record,
 					       int pass_left);
       /**
-       * ÆÜ»à¤¬¤Ê¤¤¤«Ä´¤Ù¤ë.
+       * é “æ­»ãŒãªã„ã‹èª¿ã¹ã‚‹.
        */
       template <Player T> void handleTonshi(NtesukiRecord *record,
 					    int pass_left,
 					    const Move last_move);
       /**
-       * ÌµÂÌ¹ç¸õÊä¤¬ËÜÅö¤ËÌµÂÌ¹ç¤¬Ä´¤Ù¤ë.
+       * ç„¡é§„åˆå€™è£œãŒæœ¬å½“ã«ç„¡é§„åˆãŒèª¿ã¹ã‚‹.
        */
       template <Player T> void handleInterpose(NtesukiRecord *record,
 					       int pass_left);
 
     public:
       /* ======================
-       * ³°¤«¤é¸Æ¤Ğ¤ì¤ë´Ø¿ô
+       * å¤–ã‹ã‚‰å‘¼ã°ã‚Œã‚‹é–¢æ•°
        */
       NtesukiSearcher(State& state,
 		      NtesukiMoveGenerator *mg,

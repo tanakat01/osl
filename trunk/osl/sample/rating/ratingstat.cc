@@ -202,18 +202,18 @@ namespace osl
   
   enum Property { 
     All, 
-    /** °ì¼êÌÜ¤Î¼è¤êÊÖ¤· */
+    /** ä¸€æ‰‹ç›®ã®å–ã‚Šè¿”ã— */
     TakeBack, 
-    /** 2¼êÌÜ¤Î¼è¤êÊÖ¤· */
+    /** 2æ‰‹ç›®ã®å–ã‚Šè¿”ã— */
     TakeBack2, 
-    /** ¼è¤êÊÖ¤·¤Ç¤Ê¤¤ÀèÆ¬ */
+    /** å–ã‚Šè¿”ã—ã§ãªã„å…ˆé ­ */
     NoTakeBack, 
-    /** ¼è¤êÊÖ¤·°Ê³°¤Î¶ğÆÀ¤ÎÀèÆ¬ */
+    /** å–ã‚Šè¿”ã—ä»¥å¤–ã®é§’å¾—ã®å…ˆé ­ */
     SeePlus, 
     SeePlus2, 
-    /** 3¼êÌÜ¤Î¶ğÆÀ¤Ş¤¿¤Ï¶ğÆÀ°Ê³°¤ÎÀèÆ¬ */
+    /** 3æ‰‹ç›®ã®é§’å¾—ã¾ãŸã¯é§’å¾—ä»¥å¤–ã®å…ˆé ­ */
     SeePlusX, 
-    /** ¼è¤êÊÖ¤·¤Ç¤â¶ğÆÀ¤Ç¤â¤Ê¤¤ÀèÆ¬ */
+    /** å–ã‚Šè¿”ã—ã§ã‚‚é§’å¾—ã§ã‚‚ãªã„å…ˆé ­ */
     NoSeePlus 
   };
   size_t find(Property property, const NumEffectState& state, const RatingEnv& e,
@@ -280,7 +280,7 @@ namespace osl
     }
     return i;
   }
-  /** ¥«¥Æ¥´¥êÆâ¤Ç¥È¥Ã¥×¤Î¼ê¤¬»Ø¤µ¤ì¤¿³ÎÎ¨ */
+  /** ã‚«ãƒ†ã‚´ãƒªå†…ã§ãƒˆãƒƒãƒ—ã®æ‰‹ãŒæŒ‡ã•ã‚ŒãŸç¢ºç‡ */
   struct TopProb
   {
     stat::Histogram selected;
@@ -311,7 +311,7 @@ namespace osl
       showLogProb(selected, generated, generated_all);
     }
   };
-  /** rating ¤È¤½¤Î¶ÉÌÌ¤Îrating¤ÎºÇÂçÃÍ¤È¤Îº¹¤Ë´ğ¤Å¤¯ 2¼¡¸µ¤Î¼Â¸½³ÎÎ¨ */
+  /** rating ã¨ãã®å±€é¢ã®ratingã®æœ€å¤§å€¤ã¨ã®å·®ã«åŸºã¥ã 2æ¬¡å…ƒã®å®Ÿç¾ç¢ºç‡ */
   struct RatingDiffRange
   {
     stat::Histogram selected;

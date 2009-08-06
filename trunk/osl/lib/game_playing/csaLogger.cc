@@ -58,7 +58,7 @@ CsaLogger::pushMove(const MoveWithComment& move, int seconds)
 void osl::game_playing::
 CsaLogger::popMove()
 {
-  writeLine("%MATTA");	// csa ¤Î%MATTA ¤Ï2¼êÌá¤¹¤Î¤Ç°ÕÌ£¤¬°ã¤¦?
+  writeLine("%MATTA");	// csa ã®%MATTA ã¯2æ‰‹æˆ»ã™ã®ã§æ„å‘³ãŒé•ã†?
 }
 
 void osl::game_playing::

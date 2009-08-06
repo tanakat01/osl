@@ -25,7 +25,7 @@ namespace osl
 	  const Position from = p->position();
 	  int num = p->number();
 	  const Direction long_d=Board_Table.getLongDirection<BLACK>(Offset32(target,from));
-	  if(!isLong(long_d)) continue; // unpromoted Knight¤ò½ü¤¤¤Æ¤ª¤¯¤Î¤È¤É¤Á¤é¤¬ÆÀ¤«?
+	  if(!isLong(long_d)) continue; // unpromoted Knightã‚’é™¤ã„ã¦ãŠãã®ã¨ã©ã¡ã‚‰ãŒå¾—ã‹?
 	  Direction d=longToShort(long_d);
 	  for(;;){
 	    num=state.longEffectNumTable()[num][d];

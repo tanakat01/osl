@@ -7,7 +7,7 @@
 #  include <tbb/scalable_allocator.h>
 #endif
 #ifdef USE_GPL_POOL_ALLOCATOR
-// gpsshogi �Ȱ�������
+// gpsshogi と一緒に配布
 #  include "osl/stl/gnu_pool_alloc.h"
 #else
 #  include <memory>
@@ -16,15 +16,15 @@
 namespace osl
 {
   /**
-   * stl ����ƥʤ�allocator�����ؤ�����Τ��󶡤���.
+   * stl コンテナのallocatorを取り替えたものを提供する.
    *
-   * �����
-   * - std::allocator ��Ȥä� tcmalloc ���ȹ礻�� (default)
-   * - intel thread building blocks �� scalable_allocator ��Ȥ�
-   * - gpl �� pool_allocator ��Ȥ�
+   * 選択肢
+   * - std::allocator を使って tcmalloc と組合せる (default)
+   * - intel thread building blocks の scalable_allocator を使う
+   * - gpl の pool_allocator を使う
    *
-   * gcc 3.4 ����ɸ���allocator��new/delete��Ƥ֤褦�ˤʤä����ᡤ
-   * GPL������ʤ����ϰ�����gcc����°��pool_allocator��Ȥ����ȤǸ�Ψ���ݤ�
+   * gcc 3.4 から標準のallocatorはnew/deleteを呼ぶようになったため，
+   * GPLで問題ない場合は以前のgccに付属のpool_allocatorを使うことで効率を保つ
    */
   namespace stl
   {

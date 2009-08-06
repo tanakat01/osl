@@ -138,7 +138,7 @@ void OracleDisproverTest::testAdjustMove()
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 
-  // ¼è¤ë¶ğ¤¬°ã¤Ã¤Æ¤âµÍ¤Ş¤Ê¤¤
+  // å–ã‚‹é§’ãŒé•ã£ã¦ã‚‚è©°ã¾ãªã„
   SimpleState sstate2=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  * +KI * \n"
@@ -194,7 +194,7 @@ void OracleDisproverTest::testAdjustAttack()
   DisproofOracleAttack<BLACK> oracle(record);
   OracleDisprover<CheckHashTable> disprover(table);
 
-  // ±ó¤¯¤«¤é²¦¼ê + Í¾·×¤Ê¶ğ
+  // é ãã‹ã‚‰ç‹æ‰‹ + ä½™è¨ˆãªé§’
   SimpleState sstate2=CsaString(
     "P1+HI *  *  *  *  *  * -KI-OU\n"
     "P2 *  *  *  *  *  *  * -KE-KI\n"
@@ -213,7 +213,7 @@ void OracleDisproverTest::testAdjustAttack()
     disprover.proofNoCheckmate<BLACK>(state2, state2.getHash(), path, oracle);
   CPPUNIT_ASSERT_EQUAL(true, result);
 
-  // Î¶¤Ç¤â¤è¤¤¡¤¶ä¤ò¼è¤Ã¤¿¸å¡¤¶â¤ÎÊÑ¤ï¤ê¤Ë32¤ËÂÇ¤Ã¤Æ¤âÂç¾æÉ×
+  // é¾ã§ã‚‚ã‚ˆã„ï¼ŒéŠ€ã‚’å–ã£ãŸå¾Œï¼Œé‡‘ã®å¤‰ã‚ã‚Šã«32ã«æ‰“ã£ã¦ã‚‚å¤§ä¸ˆå¤«
   SimpleState sstate3=CsaString(
     "P1 * +RY *  *  *  *  * -GI-OU\n"
     "P2 *  *  *  *  *  *  * -KE-KI\n"
@@ -233,7 +233,7 @@ void OracleDisproverTest::testAdjustAttack()
 				      path, oracle);
   CPPUNIT_ASSERT_EQUAL(true, result3);
 
-  // ³Ñ¤À¤È?
+  // è§’ã ã¨?
   SimpleState sstate4=CsaString(
     "P1 *  *  *  *  *  *  * -GI-OU\n"
     "P2 *  *  *  *  *  *  * -KE-KI\n"
@@ -282,7 +282,7 @@ void OracleDisproverTest::testCheck()
   CPPUNIT_ASSERT(record);
   DisproofOracleDefense<BLACK> oracle(record);
 
-  // ¼è¤ë¶ğ¤¬°ã¤Ã¤Æ¤âµÍ¤Ş¤Ê¤¤
+  // å–ã‚‹é§’ãŒé•ã£ã¦ã‚‚è©°ã¾ãªã„
   SimpleState sstate2=CsaString(
     "P1 *  *  *  *  *  *  * -OU * \n"
     "P2 *  *  *  *  *  *  * +NK * \n"
@@ -405,16 +405,16 @@ static bool isNoCheckmate(const char *org, const char *similar)
 
 void OracleDisproverTest::testNoCheckLong()
 {
-  // ¤³¤ÎÊÕ¤Î¥Æ¥¹¥È¤¬fail ¤·¤¿¤é¡£
-  // - -DCHECKMATE_DEBUG ¤Ä¤­¤Ç¥³¥ó¥Ñ¥¤¥ë
-  // - CheckmateRecorder::maxVerboseLogDepth ¤¢¤¿¤ê¤òÁı¤ä¤¹
-  // - ³ºÅö¥Æ¥¹¥È°Ê³°¤ò #if 0 ¤Ç°Ï¤ß¡¢oracleDiprover.t ¤ò¼Â¹Ô
-  // - simplation¤Î¥í¥°¤¬ test/checkmate.log ¤Ë¡¢
-  //   simulation¤Î¤ª¼êËÜ¤¬¡¢Æ±/oracleDisproverTest.log ¤Ë½ĞÍè¤Æ¤¤¤ë¤Î¤ÇÈæ³Ó
-  // - emacs ¤Ç³«¤¯¤È¡¢outline-mode ¤Ë¤Ê¤Ã¤Æ¤¤¤ë/¼«Ê¬¤Ç¤¹¤ëÉ¬Í×¤¬¤¢¤ë¡£
-  //   ¥Õ¥¡¥¤¥ë¤¬Âç¤­¤¤¾ì¹ç¤Ï¡¢font-lock-mode ¤òoff¤Ë¡£
-  // - C-c d ÊÄ¤¸¤ë C-c i 1¥ì¥Ù¥ë³«¤¯
-  // - ¶ÉÌÌ¤¬°ã¤¦¤»¤¤¤Ç»×¤ï¤Ì²¦¼ê¤¬¸½¤ì¤Æ¤¤¤¿¤éÌäÂê¤¬°­¤¤:(
+  // ã“ã®è¾ºã®ãƒ†ã‚¹ãƒˆãŒfail ã—ãŸã‚‰ã€‚
+  // - -DCHECKMATE_DEBUG ã¤ãã§ã‚³ãƒ³ãƒ‘ã‚¤ãƒ«
+  // - CheckmateRecorder::maxVerboseLogDepth ã‚ãŸã‚Šã‚’å¢—ã‚„ã™
+  // - è©²å½“ãƒ†ã‚¹ãƒˆä»¥å¤–ã‚’ #if 0 ã§å›²ã¿ã€oracleDiprover.t ã‚’å®Ÿè¡Œ
+  // - simplationã®ãƒ­ã‚°ãŒ test/checkmate.log ã«ã€
+  //   simulationã®ãŠæ‰‹æœ¬ãŒã€åŒ/oracleDisproverTest.log ã«å‡ºæ¥ã¦ã„ã‚‹ã®ã§æ¯”è¼ƒ
+  // - emacs ã§é–‹ãã¨ã€outline-mode ã«ãªã£ã¦ã„ã‚‹/è‡ªåˆ†ã§ã™ã‚‹å¿…è¦ãŒã‚ã‚‹ã€‚
+  //   ãƒ•ã‚¡ã‚¤ãƒ«ãŒå¤§ãã„å ´åˆã¯ã€font-lock-mode ã‚’offã«ã€‚
+  // - C-c d é–‰ã˜ã‚‹ C-c i 1ãƒ¬ãƒ™ãƒ«é–‹ã
+  // - å±€é¢ãŒé•ã†ã›ã„ã§æ€ã‚ã¬ç‹æ‰‹ãŒç¾ã‚Œã¦ã„ãŸã‚‰å•é¡ŒãŒæ‚ªã„:(
   CPPUNIT_ASSERT(! isNoCheckmate(
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 * -KI+NK *  *  *  *  *  * \n"
@@ -428,7 +428,7 @@ void OracleDisproverTest::testNoCheckLong()
 		   "P+00FU00GI\n"
 		   "P-00FU00FU00FU00FU00KE00KI00KI00KY00HI\n"
 		   "+\n",
-		   // ¤³¤ì¤Ï°ì½Ö¤ÇµÍ¤à¥À¥ß¡¼
+		   // ã“ã‚Œã¯ä¸€ç¬ã§è©°ã‚€ãƒ€ãƒŸãƒ¼
 		   "P1-OU-KE *  *  *  *  * +UM * \n"
 		   "P2 *  * +NK *  *  *  *  *  * \n"
 		   "P3+FU *  * +TO *  *  * -FU-FU\n"
@@ -653,7 +653,7 @@ void OracleDisproverTest::testPawnCheckmate()
   }
   CPPUNIT_ASSERT(result);
 
-  // Æ±¤¸¼ê½ç¤Ç¤ÏÂÇÊâµÍ¤Ë¤Ê¤é¤Ê¤¤
+  // åŒã˜æ‰‹é †ã§ã¯æ‰“æ­©è©°ã«ãªã‚‰ãªã„
   SimpleState sstate3=CsaString(
     "P1 *  *  *  *  *  *  * -OU-KY\n"
     "P2 *  *  *  *  *  * -KE * -KE \n"
@@ -725,7 +725,7 @@ void OracleDisproverTest::testPawnCheckmateLose()
 			  path, oracle, escape_move, last_move);
   CPPUNIT_ASSERT(result2);
 
-  // Æ±¤¸¼ê½ç¤Ç¤ÏÂÇÊâµÍ¤Ë¤Ê¤é¤Ê¤¤
+  // åŒã˜æ‰‹é †ã§ã¯æ‰“æ­©è©°ã«ãªã‚‰ãªã„
   SimpleState sstate3=CsaString(
     "P1 *  *  *  *  *  *  *  * -KY\n"
     "P2 *  *  *  *  *  * -KE-OU-KE \n"

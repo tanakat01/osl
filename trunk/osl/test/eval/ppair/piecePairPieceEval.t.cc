@@ -15,7 +15,7 @@ class PiecePairPieceEvalTest : public CppUnit::TestFixture
 {
   CPPUNIT_TEST_SUITE(PiecePairPieceEvalTest);
   CPPUNIT_TEST(testLoad);
-  // testEval °Ê¹ß¤Ï testLoad ¤Î¸å¤Ë¥Æ¥¹¥È¤¹¤ë¤³¤È
+  // testEval ä»¥é™ã¯ testLoad ã®å¾Œã«ãƒ†ã‚¹ãƒˆã™ã‚‹ã“ã¨
   CPPUNIT_TEST(testConsistentUpdate);
   CPPUNIT_TEST(testConsistentExpect);
   CPPUNIT_TEST(testPieces);
@@ -96,7 +96,7 @@ void PiecePairPieceEvalTest::testValues()
     PiecePairPieceEval sum_eval(state);
     PiecePairPieceEval::setValues(state, values);
     
-    // 1/2 ¤ÎÀÚ¤ê¼Î¤Æ¤¬¤¢¤ë¤Î¤Ç¹ç·×¤¬°ìÃ×¤¹¤ë¤È¤Ï¸Â¤é¤Ê¤¤
+    // 1/2 ã®åˆ‡ã‚Šæ¨ã¦ãŒã‚ã‚‹ã®ã§åˆè¨ˆãŒä¸€è‡´ã™ã‚‹ã¨ã¯é™ã‚‰ãªã„
     CPPUNIT_ASSERT((sum_eval.rawValue() - values.sum()) < 40);
     
     for (unsigned int i=0; i<moves.size(); i++)

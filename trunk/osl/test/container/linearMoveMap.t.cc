@@ -59,7 +59,7 @@ void moveMapTest::testIteration()
   ++p;
   CPPUNIT_ASSERT(p == map.end());
 
-  // move ¤¬Æ±¤¸¤Ê¤é¾å½ñ¤­¤¹¤ë (Í×ÁÇ¤¬Áı¤¨¤Ê¤¤)
+  // move ãŒåŒã˜ãªã‚‰ä¸Šæ›¸ãã™ã‚‹ (è¦ç´ ãŒå¢—ãˆãªã„)
   MoveLogProb m61hi200(m61hi, 200);
   map.assign(m61hi200);
   p = map.begin();
@@ -68,7 +68,7 @@ void moveMapTest::testIteration()
   ++p;
   CPPUNIT_ASSERT(p == map.end());
 
-  // °ã¤¦move ¤À¤ÈÍ×ÁÇ¤¬Áı¤¨¤ë
+  // é•ã†move ã ã¨è¦ç´ ãŒå¢—ãˆã‚‹
   MoveLogProb m6261hi100(m6261hi, 100);
   map.assign(m6261hi100);
   p = map.begin();
@@ -94,7 +94,7 @@ void moveMapTest::testAssignIfBetter()
   ++p;
   CPPUNIT_ASSERT(p == set.end());
 
-  // move ¤¬Æ±¤¸¤Ç³ÎÎ¨¤¬¹â¤¯¤Ê¤¤¤Ê¤é ¤½¤Î¤Ş¤Ş
+  // move ãŒåŒã˜ã§ç¢ºç‡ãŒé«˜ããªã„ãªã‚‰ ãã®ã¾ã¾
   CPPUNIT_ASSERT(! set.assignIfBetter(m61hi100));
   MoveLogProb m61hi200(m61hi, 200);
   CPPUNIT_ASSERT(! set.assignIfBetter(m61hi200));

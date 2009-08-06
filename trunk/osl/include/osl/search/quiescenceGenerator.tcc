@@ -41,10 +41,10 @@ capture(const NumEffectState& state, MoveVector& moves, Piece dont_capture)
   if (((PTYPE == KNIGHT) || (PTYPE == BISHOP))
       && state.hasPieceOnStand<LANCE>(P))
   {
-    // Êâ¤Ç¶ğ¤ò¼è¤ë¼ê¤¬¤¢¤ë¾ì¹ç¤Ï¡¤ÄÉ²ÃÍø¤­¤ò¤Ä¤±¤ë
+    // æ­©ã§é§’ã‚’å–ã‚‹æ‰‹ãŒã‚ã‚‹å ´åˆã¯ï¼Œè¿½åŠ åˆ©ãã‚’ã¤ã‘ã‚‹
 
-    // NOTE: MoveVector ¤Ïpush_back¤·¤Æ¤âiterator¤òinvalidate
-    // ¤·¤Ê¤¤¤È¤¤¤¦»ÅÍÍ¤Ë°ÍÂ¸
+    // NOTE: MoveVector ã¯push_backã—ã¦ã‚‚iteratorã‚’invalidate
+    // ã—ãªã„ã¨ã„ã†ä»•æ§˜ã«ä¾å­˜
     MoveVector::const_iterator original_end = moves.end();
     for (MoveVector::const_iterator p=moves.begin(); p!=original_end; ++p)
     {
@@ -103,7 +103,7 @@ attackMajorPieceFirstSelection(const NumEffectState& state,
       if (p->isDrop() && (p->ptype() == PAWN)
 	  && to.canPromote<P>())
       {
-	// ¿â¤ìÊâ
+	// å‚ã‚Œæ­©
 	const Position back_position
 	  = to + DirectionPlayerTraits<D,P>::offset();
 	if (state.getPieceOnBoard(back_position).isEmpty())
@@ -159,12 +159,12 @@ attackMajorPieceZerothSelection(const NumEffectState& state,
 	  || state.hasEffectByPtype<BISHOP>(P, p->from())
 	  || state.hasEffectByPtype<ROOK>(P, p->from()))
       && ! state.hasEffectFromTo(p->ptypeO(), p->to(), target);
-    // ¼è¤ë¼ê¤Ï½ÅÊ£
+    // å–ã‚‹æ‰‹ã¯é‡è¤‡
     const bool may_overlap = (p->capturePtype() != PTYPE_EMPTY
 			      || p->isPromote());
     if (is_open) 
     {
-      if (! may_overlap		// ¼è¤êÊÖ¤µ¤ì¤ë¾ì¹ç¤Ï¤¿¤Ö¤ó½ÅÊ£¤·¤Ê¤¤
+      if (! may_overlap		// å–ã‚Šè¿”ã•ã‚Œã‚‹å ´åˆã¯ãŸã¶ã‚“é‡è¤‡ã—ãªã„
 	  || state.hasEffectBy<PlayerTraits<P>::opponent>(p->to()))
 	open_out.push_back(*p);
     }
@@ -196,7 +196,7 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
       assert(isMajor(p.ptype()));
       const bool unstable_rook = (p.ptype() == ROOK)
 	&& (state.getPieceAt(target + DirectionPlayerTraits<U, PlayerTraits<P>::opponent>::offset())
-	    != Piece::EMPTY());	// Á°¤Ë¿Ê¤á¤Ê¤¤
+	    != Piece::EMPTY());	// å‰ã«é€²ã‚ãªã„
       work.clear();
       if (state.hasEffectBy(alt(P), target) && (! unstable_rook))
       {
@@ -206,7 +206,7 @@ attackMajorPiece(const NumEffectState& state, PieceMask pins,
       }
       else if (unstable_rook || (! state.hasEffectBy(P, target)))
       {
-	// ¤¿¤À¤Ç¼è¤ì¤ë»ş¤Ë¤ÏÍø¤­¤ò¤Ä¤±¤Ê¤¤
+	// ãŸã ã§å–ã‚Œã‚‹æ™‚ã«ã¯åˆ©ãã‚’ã¤ã‘ãªã„
 	move_generator::GenerateAddEffect<false>::generate
 	  (P, state, target, store);
 	attackMajorPieceZerothSelection(state, work, target, moves, unsupported);
@@ -253,7 +253,7 @@ escapeNormalPiece(const NumEffectState& state,
       if (p->isDrop())
       {
 	if (! state.hasEffectBy<P>(to))
-	  continue;	// Ãæ¹ç
+	  continue;	// ä¸­åˆ
 #ifdef QSEARCH_EXPENSIVE_BLOCK
 	if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
 	  continue;
@@ -267,13 +267,13 @@ escapeNormalPiece(const NumEffectState& state,
       {
 	if (p->from() != escape_from)
 	{
-	  // °ÜÆ°¹ç
+	  // ç§»å‹•åˆ
 	  if (! state.hasMultipleEffectBy(P, to))
 	    continue;
 	  if (eval::Ptype_Eval_Table.value(p->ptype()) > attack_ptype_value)
 	    continue;
 	}
-	// ¼è¤ë¼ê¤Ï½ÅÊ£
+	// å–ã‚‹æ‰‹ã¯é‡è¤‡
 	// TODO: KnightCaptureDepth
 	if ((p->capturePtype() == PTYPE_EMPTY)
 	    && !p->isPromote()
@@ -284,7 +284,7 @@ escapeNormalPiece(const NumEffectState& state,
       }
     }
   }
-  // É³¤ò¤Ä¤±¤ë
+  // ç´ã‚’ã¤ã‘ã‚‹
   if (unpromote(attack_piece.ptype()) == PAWN)
     return;
   if ((eval::Ptype_Eval_Table.value(escape.ptype()) - attack_ptype_value)
@@ -307,19 +307,19 @@ escapeNormalPiece(const NumEffectState& state,
       if (state.hasEffectBy<PlayerTraits<P>::opponent>(to)
 	  && (! state.hasEffectBy<P>(to)))
 	continue;
-      // ÂÇ¤Ä¼ê¤ÏÊâ¤«¹á¼Ö¤À¤±
+      // æ‰“ã¤æ‰‹ã¯æ­©ã‹é¦™è»Šã ã‘
       if ((p->ptype() != PAWN) && (p->ptype() != LANCE))
 	continue;
       moves.push_back(*p);
     }
     else
     {
-      // °ÜÆ°
+      // ç§»å‹•
       const int defense = state.countEffect(P,to);
       const int offense = state.countEffect(alt(P),to);
       if (offense >= defense)
 	continue;
-      // ¼è¤ë¼ê¤Ï½ÅÊ£
+      // å–ã‚‹æ‰‹ã¯é‡è¤‡
       // TODO: KnightCaptureDepth
       if ((p->capturePtype() == PTYPE_EMPTY)
 	  && !p->isPromote()
@@ -329,7 +329,7 @@ escapeNormalPiece(const NumEffectState& state,
       }
     }
   }
-  // ¹ç¤ï¤»³Ñ
+  // åˆã‚ã›è§’
   if (state.hasEffectByPtype<BISHOP>(alt(P), escape_from)
       && state.hasPieceOnStand<BISHOP>(P))
   {
@@ -360,7 +360,7 @@ template <osl::Player P>
 void osl::search::QuiescenceGenerator<P>::
 escapeAll(const NumEffectState& state, MoveVector& moves) 
 {
-  // Æ¨¤²¤ë¤Î¤ÏÂç¶ğ¤«²ÁÃÍ¤Î°ìÈÖ¹â¤¤¶ğ¤Î¤ß
+  // é€ƒã’ã‚‹ã®ã¯å¤§é§’ã‹ä¾¡å€¤ã®ä¸€ç•ªé«˜ã„é§’ã®ã¿
   const PieceMask pieces = state.effectedMask(alt(P)) & state.getOnBoardMask(P);
   bool found_attacked_piece = false;
   mask_t m = pieces.selectBit<ROOK>();
@@ -405,7 +405,7 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   m = pieces.selectBit<KNIGHT>();
   while (m.any())
   {
-    // À®·Ë¤ÏÆ¨¤²¤Ê¤¤
+    // æˆæ¡‚ã¯é€ƒã’ãªã„
     const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<KNIGHT>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
 	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
@@ -415,7 +415,7 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   m = pieces.selectBit<LANCE>();
   while (m.any())
   {
-    // ¹á¡¤À®¹á¤ÏÆ¨¤²¤Ê¤¤
+    // é¦™ï¼Œæˆé¦™ã¯é€ƒã’ãªã„
     const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<LANCE>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
 	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
@@ -425,7 +425,7 @@ escapeAll(const NumEffectState& state, MoveVector& moves)
   m = pieces.selectBit<PAWN>();
   while (m.any())
   {
-    // Êâ¡¤¤È¶â¤ÏÆ¨¤²¤Ê¤¤
+    // æ­©ï¼Œã¨é‡‘ã¯é€ƒã’ãªã„
     const Piece p = state.getPieceOf(m.takeOneBit()+PtypeFuns<PAWN>::indexNum*32);
     assert(p.isOnBoardByOwner<P>()
 	   && state.hasEffectBy<PlayerTraits<P>::opponent>(p.position()));
@@ -503,9 +503,9 @@ escapeByMoveOnly(const NumEffectState& state, Piece piece, MoveVector& moves)
       if (! is_major || ! chase_danger)
 	return true;
       if (! to.canPromote<Opponent>())
-	return true; // ¼«¿Ø°Ê³°¤âÂĞ¾İ¤Ë¤¹¤ë¾ì¹ç¤Ï QuiescenceSearch ¤âÄ´À°
+	return true; // è‡ªé™£ä»¥å¤–ã‚‚å¯¾è±¡ã«ã™ã‚‹å ´åˆã¯ QuiescenceSearch ã‚‚èª¿æ•´
       if ((to - from) != Board_Table.getShortOffset(Offset32(to, from)))
-	return true;		// ÆóÊâ°Ê¾åÆ¨¤²¤é¤ì¤ì¤ĞÎÉ¤·
+	return true;		// äºŒæ­©ä»¥ä¸Šé€ƒã’ã‚‰ã‚Œã‚Œã°è‰¯ã—
     }
     moves.push_back(*p);
   }
@@ -540,7 +540,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    // ¼è¤ë¼ê¡¤À®¤ë¼ê¤Ï½ÅÊ£
+    // å–ã‚‹æ‰‹ï¼Œæˆã‚‹æ‰‹ã¯é‡è¤‡
     if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const Position to = p->to();
@@ -561,7 +561,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
     {
       if ((p->ptype() != PAWN) && (p->ptype() != KNIGHT))
       {
-	// Êâ¤ÎÁ°¤ÏÆÉ¤Ş¤Ê¤¤
+	// æ­©ã®å‰ã¯èª­ã¾ãªã„
 	const Position front_position
 	  = to + DirectionPlayerTraits<U,P>::offset();
 	const Piece front_piece = state.getPieceAt(front_position);
@@ -584,7 +584,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	  const Position front_position
 	    = to + DirectionPlayerTraits<U,P>::offset();
 	  if (state.hasEffectBy<P>(front_position))
-	    offense+=1;		// pin ¤â¤·¤¯¤Ï¶õ¤¤¤¿¾ì½ê¤Ë²¿¤«ÂÇ¤Æ¤ë¤«¤â
+	    offense+=1;		// pin ã‚‚ã—ãã¯ç©ºã„ãŸå ´æ‰€ã«ä½•ã‹æ‰“ã¦ã‚‹ã‹ã‚‚
 	}
 	if (defense > offense)
 	{
@@ -592,7 +592,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
 	    = (king_position.x() == 1 || king_position.x() == 9)
 	    && p->ptype() == PAWN;
 	  if (! side_attack)
-	    continue;		// ÍğË½¤Ê²¦¼ê¤Ï»Ø¤µ¤Ê¤¤
+	    continue;		// ä¹±æš´ãªç‹æ‰‹ã¯æŒ‡ã•ãªã„
 	}
 	else if (defense == offense)
 	{
@@ -609,7 +609,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
     if (p->isDrop() && (p->ptype() == PAWN)
 	&& to.canPromote<P>())
     {
-      // ¿â¤ìÊâ
+      // å‚ã‚Œæ­©
       const Position back_position
 	= to + DirectionPlayerTraits<D,P>::offset();
       if (state.getPieceOnBoard(back_position).isEmpty())
@@ -640,10 +640,10 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
     if (p->ptype() == PPAWN
 	&& defense && offense + 1 >= defense)
     {
-      // Êâ¤¬À®¤ì¤ë»ş¤ÏÄÉ²ÃÍø¤­¤ò¤Ä¤±¤Æ¤ß¤ë?
+      // æ­©ãŒæˆã‚Œã‚‹æ™‚ã¯è¿½åŠ åˆ©ãã‚’ã¤ã‘ã¦ã¿ã‚‹?
       if (p->ptype() == PPAWN)
       {
-	// Èô¼Ö¤¬²£¤ËÆ°¤¯
+	// é£›è»ŠãŒæ¨ªã«å‹•ã
 	for (int i = PtypeTraits<ROOK>::indexMin;
 	     i < PtypeTraits<ROOK>::indexLimit; ++i)
 	{
@@ -662,12 +662,12 @@ promote(const NumEffectState& state, PieceMask pins, MoveVector& moves)
 	}
 	if (state.hasPieceOnStand<LANCE>(P))
 	  move_generator::AdditionalLance<P>::generate(state, p->from(), moves);
-	// ¤¢¤È¤Ï·ËÇÏ¤¯¤é¤¤?
+	// ã‚ã¨ã¯æ¡‚é¦¬ãã‚‰ã„?
       }
     }
     if (defense > offense)
     {
-      continue;     // À®¤ê¤Ç¤Ï¤¢¤Ş¤êÍğË½¤Ê¼ê¤Ï»Ø¤µ¤Ê¤¤
+      continue;     // æˆã‚Šã§ã¯ã‚ã¾ã‚Šä¹±æš´ãªæ‰‹ã¯æŒ‡ã•ãªã„
     }
     if ((defense == offense)
 	&& (p->ptype() != PPAWN))
@@ -694,7 +694,7 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    // ¼è¤ë¼ê¡¤À®¤ë¼ê¤Ï½ÅÊ£
+    // å–ã‚‹æ‰‹ï¼Œæˆã‚‹æ‰‹ã¯é‡è¤‡
     if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const Position to = p->to();
@@ -726,7 +726,7 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
     {
       if (defense == 0)
       {
-	// Âç¶ğ¤ÏÍø¤­¤Î¤¢¤ë¤È¤³¤í¤Ë¤Ï¤¤¤«¤Ê¤¤ TODO: king¤Î¤ßµö²Ä?
+	// å¤§é§’ã¯åˆ©ãã®ã‚ã‚‹ã¨ã“ã‚ã«ã¯ã„ã‹ãªã„ TODO: kingã®ã¿è¨±å¯?
 	if (isPromoted(ptype) && to.x() == king_x 
 	    && abs(to.y() - king_position.y()) <= 2)
 	  moves.push_back(*p);
@@ -742,9 +742,9 @@ attackKing8(const NumEffectState& state, PieceMask pins, MoveVector& moves)
       const int y = to.y();
       if (((P == BLACK) && (y == 1))
 	  || ((P == WHITE) && (y == 9)))
-	continue;		// 1ÃÊÌÜ¤Î¶âÎà
+	continue;		// 1æ®µç›®ã®é‡‘é¡
     }
-    // Êâ¤ÎÁ°¤ÏÆÉ¤Ş¤Ê¤¤ TODO: ·ËÇÏ¤À¤±µö¤¹?
+    // æ­©ã®å‰ã¯èª­ã¾ãªã„ TODO: æ¡‚é¦¬ã ã‘è¨±ã™?
     if (ptype != PAWN)
     {
       if (state.hasEffectByPtype<PAWN>(alt(P), to))
@@ -793,7 +793,7 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
-    // ¼è¤ë¼ê¡¤À®¤ë¼ê¤Ï½ÅÊ£
+    // å–ã‚‹æ‰‹ï¼Œæˆã‚‹æ‰‹ã¯é‡è¤‡
     if (p->isPromote() || ShouldPromoteCut::canIgnoreAndNotDrop<P>(*p))
       continue;
     const Position to = p->to();
@@ -821,7 +821,7 @@ attackToPinned(const NumEffectState& state, PieceMask pins, MoveVector& moves)
       if (ptype != PAWN)
 	continue;
     }
-    // Êâ¤ÎÁ°¤ÏÆÉ¤Ş¤Ê¤¤ TODO: ·ËÇÏ¤À¤±µö¤¹?
+    // æ­©ã®å‰ã¯èª­ã¾ãªã„ TODO: æ¡‚é¦¬ã ã‘è¨±ã™?
     if (ptype != PAWN)
     {
       const Position front_position
@@ -853,7 +853,7 @@ utilizePromoted(const NumEffectState& state, Piece target,
   MoveVector others;
   const Player Opponent = PlayerTraits<P>::opponent;
   bool has_good_capture = false;
-  bool may_have_additional = false; // Èô¼Ö¤ÎÁ°¤È¤«
+  bool may_have_additional = false; // é£›è»Šã®å‰ã¨ã‹
   for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end();
        ++p)
   {
@@ -938,7 +938,7 @@ breakThreatmate(const NumEffectState& state,
   
   if (threatmate.isDrop())
   {
-    // ¾ì½ê¤ò»ØÄê¤·¤Æ¡¢Drop ¤òºî¤ëÊıË¡¤Ï?
+    // å ´æ‰€ã‚’æŒ‡å®šã—ã¦ã€Drop ã‚’ä½œã‚‹æ–¹æ³•ã¯?
     if (state.hasPieceOnStand<PAWN>(P)
 	&& ! state.isPawnMaskSet(P, target.x())
 	&& PtypePlayerTraits<PAWN,P>::canDropTo(target))
@@ -954,7 +954,7 @@ breakThreatmate(const NumEffectState& state,
     else if (state.hasPieceOnStand<GOLD>(P))
       moves.push_back(Move(target, GOLD, P));
   }
-  // Ä¹¤¤Íø¤­¤ÎblockÂ¾
+  // é•·ã„åˆ©ãã®blockä»–
   BreakThreatmate::findBlockLong(state, threatmate, all_moves);
   if (! all_moves.empty()) 
   {
@@ -1038,7 +1038,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
     const Position head = p.position() + DirectionPlayerTraits<D,P>::offset();
     if (state.getPieceAt(head).isEmpty())
     {
-      // TODO: ¤¿¤À¤ÎÊâ¤ÏÍø¤­¤¬¤Ï¤º¤ì¤ë»ş¤Ëµö¤¹
+      // TODO: ãŸã ã®æ­©ã¯åˆ©ããŒã¯ãšã‚Œã‚‹æ™‚ã«è¨±ã™
       const int defense = state.countEffect(alt(P), head, pins);
       int attack = state.countEffect(P, head)
 	+ state.hasEffectByPtype<BISHOP>(P, p.position());
@@ -1046,7 +1046,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	attack += AdditionalEffect::count2(state, head, P);
 
       // move
-      if (! head.canPromote<P>()) // À®¤ê¤Ï¤¹¤Ç¤ËÀ¸À®¤µ¤ì¤Æ¤¤¤ë¤Ï¤º
+      if (! head.canPromote<P>()) // æˆã‚Šã¯ã™ã§ã«ç”Ÿæˆã•ã‚Œã¦ã„ã‚‹ã¯ãš
       {
 	const Position origin = head + DirectionPlayerTraits<D,P>::offset();
 	if (defense <= attack
@@ -1057,7 +1057,7 @@ attackGoldWithPawn(const NumEffectState& state, PieceMask pins,
 	  {
 	    const Move move(origin, head, PAWN, PTYPE_EMPTY, false, P);
 	    moves.push_back(move);
-	    ++attack;		// Êâ¤ÎÍø¤­¤¬¤¢¤ë
+	    ++attack;		// æ­©ã®åˆ©ããŒã‚ã‚‹
 	  }
 	}
       }      
@@ -1127,7 +1127,7 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
     const Piece gold = state.hasEffectPiece(alt(P), attack_from);
     if (gold.ptype() == GOLD)
     {
-      // ¼è¤ë¤ÈÅ¨¤Î¶â¤Î¼é¤ê¤¬³°¤ì¤ë
+      // å–ã‚‹ã¨æ•µã®é‡‘ã®å®ˆã‚ŠãŒå¤–ã‚Œã‚‹
       const Position guarded
 	= gold.position()+DirectionPlayerTraits<U,P>::offset();
       if (state.getPieceAt(guarded).isOnBoardByOwner(alt(P))
@@ -1135,7 +1135,7 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
 	      <= state.countEffect(P, guarded)))
 	++attack;
     }
-    // ¼è¤ë¤È³ÑÆ»¤¬³«¤¯
+    // å–ã‚‹ã¨è§’é“ãŒé–‹ã
     const Position head = attack_from + DirectionPlayerTraits<U,P>::offset();
     const Piece head_piece = state.getPieceOnBoard(head);
     if (head_piece.isOnBoardByOwner<PlayerTraits<P>::opponent>()) {
@@ -1189,13 +1189,13 @@ attackKnightWithPawn(const NumEffectState& state, PieceMask pins,
     if (p.isOnBoard() && p.ptype() == KNIGHT && p.owner() == alt(P))
     {
       const Position head = p.position()+DirectionPlayerTraits<D,P>::offset();
-      // ¤¿¤À¤ÎÊâ¤òµö¤¹¤«¤É¤¦¤«...
+      // ãŸã ã®æ­©ã‚’è¨±ã™ã‹ã©ã†ã‹...
       if (state.getPieceAt(head).isEmpty())
       {
 	const int defense = state.countEffect(alt(P), head, pins);
 	const int offense = state.countEffect(P, head);
 	if ((defense <= offense)
-	    && (! head.canPromote<P>())) // À®¤ê¤Ï¤¹¤Ç¤ËÀ¸À®¤µ¤ì¤Æ¤¤¤ë¤Ï¤º
+	    && (! head.canPromote<P>())) // æˆã‚Šã¯ã™ã§ã«ç”Ÿæˆã•ã‚Œã¦ã„ã‚‹ã¯ãš
 	{
 	  const Position origin = head+DirectionPlayerTraits<D,P>::offset();
 	  const Piece candidate = state.getPieceAt(origin);
@@ -1250,9 +1250,9 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
       {
 	if (! near_king)
 	  continue;
-	// TODO: ¤¿¤À¤ÎÊâ¤ÏÍø¤­¤¬¤Ï¤º¤ì¤ë»ş¤Ëµö¤¹
+	// TODO: ãŸã ã®æ­©ã¯åˆ©ããŒã¯ãšã‚Œã‚‹æ™‚ã«è¨±ã™
       }
-      if (! head.canPromote<P>()) // À®¤ê¤Ï¤¹¤Ç¤ËÀ¸À®¤µ¤ì¤Æ¤¤¤ë¤Ï¤º
+      if (! head.canPromote<P>()) // æˆã‚Šã¯ã™ã§ã«ç”Ÿæˆã•ã‚Œã¦ã„ã‚‹ã¯ãš
       {
 	const Position origin = head+DirectionPlayerTraits<D,P>::offset();
 	const Piece candidate = state.getPieceAt(origin);
@@ -1347,7 +1347,7 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
     const Position to = p->to();
     if (p->isDrop())
     {
-      // ¾ÇÅÀ°Ê³°¤ÎÃæ¹ç¤ÏÆÉ¤Ş¤Ê¤¤
+      // ç„¦ç‚¹ä»¥å¤–ã®ä¸­åˆã¯èª­ã¾ãªã„
       if (! state.hasEffectBy<P>(to))
       {
 	if (! ((p->ptype() == PAWN)
@@ -1357,7 +1357,7 @@ escapeKing(const NumEffectState& state, MoveVector& moves)
     }
     else if (p->ptype() != KING)
     {
-      // ¾ÇÅÀ°Ê³°¤ÎÃæ¹ç¤ÏÆÉ¤Ş¤Ê¤¤
+      // ç„¦ç‚¹ä»¥å¤–ã®ä¸­åˆã¯èª­ã¾ãªã„
       if (p->capturePtype() == PTYPE_EMPTY)
       {
 	if (! state.hasMultipleEffectBy(P, to))
@@ -1390,8 +1390,8 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
     const Position to = p->to();
     if (p->ptype() == KING)
     {
-      // TODO: ²¿¤«µ¾À·¤¬¤¢¤ë¤Ï¤º
-      has_safe_move = true; // KFEND Î®: Æ¨¤²¤ë¾ì½ê¤¬¤¢¤ì¤ĞÎÉ¤·¤È¤¹¤ë
+      // TODO: ä½•ã‹çŠ ç‰²ãŒã‚ã‚‹ã¯ãš
+      has_safe_move = true; // KFEND æµ: é€ƒã’ã‚‹å ´æ‰€ãŒã‚ã‚Œã°è‰¯ã—ã¨ã™ã‚‹
       continue;
     }
     if (p->capturePtype() != PTYPE_EMPTY)
@@ -1399,7 +1399,7 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
       moves.push_back(*p);
       continue;
     }
-    // ÌµÂÌ¹ç¤ÏÆÉ¤Ş¤Ê¤¤
+    // ç„¡é§„åˆã¯èª­ã¾ãªã„
     const int attack_count = state.countEffect(alt(P),to);
     const int defense_count 
       = state.countEffect(P,to) + (p->isDrop() ? 1 : 0);
@@ -1407,13 +1407,13 @@ escapeKingInTakeBack(const NumEffectState& state, MoveVector& moves,
       continue;
     if ((attack_count == 1) && (! check_by_lance))
     {
-      // Âç¶ğ¤Î¹¶·â¤ËÂĞ¤·¤Æ¼«Ê¬¤ÎÍø¤­¤¬½¼Ê¬¤Ê¤éÎÉ¤¤¤È¤¹¤ë
+      // å¤§é§’ã®æ”»æ’ƒã«å¯¾ã—ã¦è‡ªåˆ†ã®åˆ©ããŒå……åˆ†ãªã‚‰è‰¯ã„ã¨ã™ã‚‹
       has_safe_move = true;
       continue;
     }
 
-    // ¹¶Êı¤¬¤³¤ì°Ê¾ådrop ¤Î²¦¼ê¤ò¤«¤±¤Ê¤¤¤Î¤Ç¹ç¶ğ¤Ï1¼ê¤ÇµÍ¤ÎÈ½Äê¤Ë¤Ï½¼Ê¬
-    // TODO: °ìÈÖ°Â¤¤¶ğ¤Ë¤¹¤ë
+    // æ”»æ–¹ãŒã“ã‚Œä»¥ä¸Šdrop ã®ç‹æ‰‹ã‚’ã‹ã‘ãªã„ã®ã§åˆé§’ã¯1æ‰‹ã§è©°ã®åˆ¤å®šã«ã¯å……åˆ†
+    // TODO: ä¸€ç•ªå®‰ã„é§’ã«ã™ã‚‹
     if (to != last_drop_to)
     {
       last_drop_to = to;
@@ -1439,7 +1439,7 @@ advanceBishop(const NumEffectState& state, MoveVector& moves)
       continue;
     const Position from = bishop.position();
     if (state.hasEffectBy<PlayerTraits<P>::opponent>(from))
-      continue;			// escape ¤Ï½ÅÊ£
+      continue;			// escape ã¯é‡è¤‡
     advanceBishop<UL>(state, from, moves);
     advanceBishop<UR>(state, from, moves);
   }
@@ -1455,9 +1455,9 @@ advanceBishop(const NumEffectState& state,
   for (Position to=from+offset;; to+=offset)
   {
     if (! state.getPieceAt(to).isEmpty())
-      break;		// capture ¤Ï½ÅÊ£¡¥¤Ä¤¤¤Ç¤ËÈ×³°È½Äê
+      break;		// capture ã¯é‡è¤‡ï¼ã¤ã„ã§ã«ç›¤å¤–åˆ¤å®š
     if (to.canPromote<P>())
-      break;		// promote ¤Ï½ÅÊ£
+      break;		// promote ã¯é‡è¤‡
     if (state.hasEffectBy<PlayerTraits<P>::opponent>(to))
       continue;
     const Move move(from, to, BISHOP, PTYPE_EMPTY, false, P);
@@ -1494,14 +1494,14 @@ escapeFromLastMove(const NumEffectState& state, Move last_move, MoveVector& move
   {
     assert(! p->isDrop());
     const Position to = p->to();
-    // Æ¨¤²¤ë»ş¤Ë¤ÏÍø¤­¤Î½¼Ê¬¤Ê¤È¤³¤í¤Ø
+    // é€ƒã’ã‚‹æ™‚ã«ã¯åˆ©ãã®å……åˆ†ãªã¨ã“ã‚ã¸
     const int defense = state.countEffect(P, to);
     const int offense = state.countEffect(alt(P), to);
     if (offense > defense)
       continue;
     if (to == attack_from)
     {
-      // ¼è¤ë¼ê¤Ï½ÅÊ£¤À¤±¤ÉÊâ¤Î¾ì¹ç¤Ï¿¼¤µ¤Ë¤è¤ë¤Î¤ÇÆş¤ì¤Æ¤ª¤¯
+      // å–ã‚‹æ‰‹ã¯é‡è¤‡ã ã‘ã©æ­©ã®å ´åˆã¯æ·±ã•ã«ã‚ˆã‚‹ã®ã§å…¥ã‚Œã¦ãŠã
       if (offense == defense)
 	continue;
       assert(p->capturePtype() == PAWN);

@@ -12,7 +12,7 @@ namespace osl
     class CheckmateIfCaptureTest : public CppUnit::TestFixture 
     {
       CPPUNIT_TEST_SUITE(CheckmateIfCaptureTest);
-      // ¤³¤³¤Ë(¥Æ¥¹¥È¤Î¤¿¤á¤Î)¥á¥½¥Ã¥É¤òÎóµó¤¹¤ë¡¥
+      // ã“ã“ã«(ãƒ†ã‚¹ãƒˆã®ãŸã‚ã®)ãƒ¡ã‚½ãƒƒãƒ‰ã‚’åˆ—æŒ™ã™ã‚‹ï¼
       CPPUNIT_TEST(testAttack);
       CPPUNIT_TEST_SUITE_END();
     public:
@@ -45,7 +45,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
     const Move m73(Position(7,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m73, 0));
 
-    // ½ü¤­¤¿¤¤?
+    // é™¤ããŸã„?
     const Move m84(Position(8,4), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m84, 0));
   }
@@ -64,7 +64,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P-00AL\n"
 			   "+\n").getInitialState());
     const Move m83(Position(8,3), SILVER, BLACK);
-    // ¼è¤ë¤È²¦¼ê
+    // å–ã‚‹ã¨ç‹æ‰‹
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m83, 0));
   }
   {
@@ -84,13 +84,13 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
     const Move m83(Position(8,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m83, 0));
 
-    // 3¼êµÍ
+    // 3æ‰‹è©°
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m83, 2));
 
     const Move m73(Position(7,3), SILVER, BLACK);
     CPPUNIT_ASSERT(! CheckmateIfCapture::effectiveAttack(state, m73, 0));
 
-    // ½ü¤­¤¿¤¤?
+    // é™¤ããŸã„?
     const Move m84(Position(8,4), SILVER, BLACK);
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m84, 2));
   }
@@ -142,7 +142,7 @@ void osl::checkmate::CheckmateIfCaptureTest::testAttack()
 			   "P-00HI00KA00GI00GI00GI00KE00KY00KY00FU00FU00FU00FU00FU00FU00FU00FU00FU\n"
 			   "+\n").getInitialState());
     const Move m52(Position(5,2), GOLD, BLACK);
-    // ¶â¤Ç¤Ï¤È¤ì¤Ê¤¤¡¥¶Ì¤Ç¼è¤ë¤ÈµÍ
+    // é‡‘ã§ã¯ã¨ã‚Œãªã„ï¼ç‰ã§å–ã‚‹ã¨è©°
     CPPUNIT_ASSERT(CheckmateIfCapture::effectiveAttack(state, m52, 0));
   }
 }

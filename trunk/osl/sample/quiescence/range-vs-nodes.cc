@@ -1,7 +1,7 @@
 /**
  * @file range-vs-nodes.cc
- * mtdf ¤«¤é QuiescenceSearch ¤ò¸Æ¤Ö»ş¤ËÎÉ¤¤range¤òµá¤á¤ë.
- * root ¤ÎÀÅÅªÉ¾²ÁÃÍ¤Ë¶áÉÕ¤±¤ë¤È¡¤¥Î¡¼¥É¿ô¤ÏÁı¤¨¤ë¤¬ÃÍ¤ÏÀµ³Î¤Ë
+ * mtdf ã‹ã‚‰ QuiescenceSearch ã‚’å‘¼ã¶æ™‚ã«è‰¯ã„rangeã‚’æ±‚ã‚ã‚‹.
+ * root ã®é™çš„è©•ä¾¡å€¤ã«è¿‘ä»˜ã‘ã‚‹ã¨ï¼Œãƒãƒ¼ãƒ‰æ•°ã¯å¢—ãˆã‚‹ãŒå€¤ã¯æ­£ç¢ºã«
  * - range-vs-nodes -s 30 ../data/kifdat/01haru*.csa
  * records 51
  * full width      19999994.000     457.325         61726.239         0.055
@@ -190,7 +190,7 @@ public:
 };
 
 /**
- * [center-half_range, center+half_range] ¤ÇÃµº÷
+ * [center-half_range, center+half_range] ã§æ¢ç´¢
  */
 class FixedRange : public NormalSearcher
 {
@@ -269,7 +269,7 @@ public:
 };
 
 /**
- * [0-min_range, max(0+min_range, ev.value()-frontier_range] ¤ÇÃµº÷.
+ * [0-min_range, max(0+min_range, ev.value()-frontier_range] ã§æ¢ç´¢.
  */
 class ExtendToCenter : public FixedCenter
 {
@@ -306,8 +306,8 @@ public:
 };
 
 /**
- * [0-min_range, max(0+min_range/2, ev.value()-frontier_range] ¤ÇÃµº÷.
- * (root ¤Ë¤Ï¤¢¤Ş¤ê¶áÉÕ¤«¤Ê¤¤)
+ * [0-min_range, max(0+min_range/2, ev.value()-frontier_range] ã§æ¢ç´¢.
+ * (root ã«ã¯ã‚ã¾ã‚Šè¿‘ä»˜ã‹ãªã„)
  */
 class ExtendToCenterModest : public FixedCenter
 {

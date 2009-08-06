@@ -293,7 +293,7 @@ namespace osl
 	y_table[y].amplify(plain_table_size+x_table_size);
     }
 
-    CArray3d<int, PTYPEO_SIZE, 12, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values ¤Ï x¤ËÀŞ¹ş
+    CArray3d<int, PTYPEO_SIZE, 12, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values ã¯ xã«æŠ˜è¾¼
   }
       using namespace ppair;
     }

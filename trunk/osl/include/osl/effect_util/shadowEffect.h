@@ -11,7 +11,7 @@ namespace osl
   {
     using container::PieceVector;
     /**
-     * ±ÆÍø¤­¤òµá¤á¤ë
+     * å½±åˆ©ãã‚’æ±‚ã‚ã‚‹
      */
     struct ShadowEffect
     {
@@ -21,14 +21,14 @@ namespace osl
 		       Player attack);
     public:
       /**
-       * target ¤Ë attack ¤Î±ÆÍø¤­¤¬°ì¤Ä¤Ç¤â¤¢¤ë¤«¡¥
-       * Áê¼ê¤ÎÄÉ²ÃÍø¤­¤¬Àè¤Ë¤¢¤ë¾ì¹ç¤ÏÂĞ¾İ¤È¤·¤Ê¤¤¡¥
+       * target ã« attack ã®å½±åˆ©ããŒä¸€ã¤ã§ã‚‚ã‚ã‚‹ã‹ï¼
+       * ç›¸æ‰‹ã®è¿½åŠ åˆ©ããŒå…ˆã«ã‚ã‚‹å ´åˆã¯å¯¾è±¡ã¨ã—ãªã„ï¼
        */
       static bool hasEffect(const NumEffectState&, Position target, 
 			    Player attack);
       /**
-       * target ¤Ë attack ¤Î±ÆÍø¤­¤òÆó¤Ä¤Ş¤Ç¿ô¤¨¤ë.
-       * Áê¼ê¤ÎÄÉ²ÃÍø¤­¤Î¶ğ°Ê¹ß¤ÏÂĞ¾İ¤È¤·¤Ê¤¤¡¥
+       * target ã« attack ã®å½±åˆ©ãã‚’äºŒã¤ã¾ã§æ•°ãˆã‚‹.
+       * ç›¸æ‰‹ã®è¿½åŠ åˆ©ãã®é§’ä»¥é™ã¯å¯¾è±¡ã¨ã—ãªã„ï¼
        */
       static int count2(const NumEffectState&, Position target, 
 			      Player attack);

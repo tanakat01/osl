@@ -89,7 +89,7 @@ void osl::search::BreakThreatmate::findBlockLong(const NumEffectState& state, Mo
   }
 }
 
-// yoshiki's suggestion ¶ğ¼è¤ê 50, ÉáÄÌ 100, ¶ğ¼Î¤Æ 400 
+// yoshiki's suggestion é§’å–ã‚Š 50, æ™®é€š 100, é§’æ¨ã¦ 400 
 void osl::search::BreakThreatmate::
 generate(int limit, const NumEffectState& state, Move threatmate_move,
 	 MoveLogProbVector& out)

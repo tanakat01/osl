@@ -9,7 +9,7 @@ namespace osl
   namespace move_classifier
   {
     /**
-     * @param »Ø¤¹Â¦  alt(P)¤ÎÈô¼Ö¤òÉõ¤¸¹ş¤á¤ë(¤Î¤Ë·ë¹½¤Ê³ÎÎ¨¤Ç¹×¸¥¤¹¤ë)¼ê¤«¤É¤¦¤«
+     * @param æŒ‡ã™å´  alt(P)ã®é£›è»Šã‚’å°ã˜è¾¼ã‚ã‚‹(ã®ã«çµæ§‹ãªç¢ºç‡ã§è²¢çŒ®ã™ã‚‹)æ‰‹ã‹ã©ã†ã‹
      */
     template <Player P>
     struct TrapRook
