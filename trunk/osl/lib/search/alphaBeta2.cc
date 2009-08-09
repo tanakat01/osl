@@ -1450,6 +1450,75 @@ osl::search::AlphaBeta2<EvalT>::
 }
 
 template <class EvalT>
+bool osl::search::AlphaBeta2<EvalT>::
+findCheckmateInPV(int verify_node)
+{
+  if (this->shared_root->last_pv.empty())
+    return false;
+  const SearchState2::PVVector& pv = this->shared_root->last_pv.back();
+  NumEffectState state = this->state();
+  PathEncoding path = this->path();
+  bool found = false;
+  SearchState2::checkmate_t *checkmate_searcher = this->checkmate_searcher;
+  for (size_t i=0; i<pv.size(); ++i)
+  {
+    assert(state.isValidMove(pv[i]));
+    if (! pv[i].isPass() && ! state.isValidMove(pv[i]))
+    {
+      std::cerr << "pv error " << pv[i] << "\n" << state;
+      return false;
+    }
+    ApplyMoveOfTurn::doMove(state, pv[i]);
+    path.pushMove(pv[i]);
+    if (state.inCheck())
+      continue;
+    const HashKey key(state);
+    SimpleHashRecord *record = this->table->allocate(key, 2000);
+    if (! record)
+      break;
+    Move checkmate_move, threatmate_move;
+    const bool old_win = this->isWinningState
+      (*checkmate_searcher, state, key, path, 
+       0, checkmate_move, record->qrecord.attack_oracle, pv[i]);
+    if (! old_win) 
+    {
+      const bool new_win = this->isWinningState
+	(*checkmate_searcher, state, key, path, 
+	 verify_node, checkmate_move, record->qrecord.attack_oracle, pv[i]);
+      if (new_win)
+      {
+	found = true;
+	this->recordWinByCheckmate(state.getTurn(), record, checkmate_move);
+	if (this->table->isVerbose())
+	  std::cerr << "!  checkmate found after (" << i << ") th move " << pv[i] << "\n";
+      }
+    }
+    state.changeTurn();
+    const Player T = state.getTurn();
+    const bool old_threatmate = /*record->threatmate().isThreatmate(alt(T))
+				  ||*/ this->isWinningState
+      (*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
+       1, threatmate_move, record->qrecord.threatmate_oracle, Move::PASS(alt(T)));
+    if (! old_threatmate)
+    {
+      const bool new_threatmate = this->isWinningState
+	(*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
+	 verify_node, threatmate_move, record->qrecord.threatmate_oracle, Move::PASS(alt(T)));
+      if (new_threatmate)
+      {
+	record->threatmate().setThreatmate(alt(T), threatmate_move);
+	found = true;
+	if (this->table->isVerbose())
+	  std::cerr << "!  threatmate found after (" << i << ") th move " << pv[i] << "\n";
+      }
+    }
+    state.changeTurn();
+  }
+  this->updateCheckmateCount();
+  return found;
+}
+
+template <class EvalT>
 osl::Move osl::search::AlphaBeta2<EvalT>::
 computeBestMoveIteratively(int limit, const int step, 
 			   int initial_limit, size_t node_limit,
@@ -1517,8 +1586,17 @@ computeBestMoveIteratively(int limit, const int step,
       this->recorder.startSearch(limit_iterative);
       const int previous_node_count = this->nodeCount();
       try {
-	this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
-	this->shared_root->last_root_move = search_move.getMove();
+	for (int i=0; i<8; ++i)
+	{
+	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
+	  this->shared_root->last_root_move = search_move.getMove();
+	  bool need_more_verify = false;
+	  if (! this->stopping())
+	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
+	  if (! need_more_verify)
+	    break;
+	  this->setStable(false);
+	} 
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1603,8 +1681,17 @@ computeBestMoveIteratively(int limit, const int step,
     while (true) {
       this->recorder.startSearch(limit);
       try {
-	this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
-	this->shared_root->last_root_move = search_move.getMove();
+	for (int i=0; i<8; ++i)
+	{
+	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
+	  this->shared_root->last_root_move = search_move.getMove();
+	  bool need_more_verify = false;
+	  if (! this->stopping())
+	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
+	  if (! need_more_verify)
+	    break;
+	  this->setStable(false);
+	}
       } catch (...) {
 	last_iteration_consumed = this->elapsed() - total_consumed;
 	total_consumed += last_iteration_consumed;
@@ -1761,6 +1848,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const Move m = raw_moves[i].getMove();
       const HashKey key = this->currentHash().newHashWithMove(m);
       const SimpleHashRecord *record = this->table->find(key);
+      assert(this->state().isValidMove(m));
       if (record) {
 	if (record->hasLowerBound(SearchTable::HistorySpecialDepth)
 	    && this->isWinValue(alt(P), record->lowerBound()))
@@ -1871,7 +1959,6 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     this->testStop();
   }
 #endif
-
   const int ValueNone = window.alpha(P) - EvalTraits<P>::delta;
   int best_value = ValueNone;
   try {

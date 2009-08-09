@@ -102,7 +102,7 @@ namespace osl
     protected:
 #else
       typedef DualCheckmateSearcher<> checkmate_t;
-    private:
+    protected:
 #endif
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
@@ -328,19 +328,40 @@ namespace osl
       }
     public:
       template <Player P>
+      static bool isWinningState(checkmate_t& search, NumEffectState& state,
+				 const HashKey& key, PathEncoding path,
+				 int node_limit, Move& checkmate_move, 
+				 AttackOracleAges& age, Move last_move)
+      {
+	assert(P == path.turn());
+#ifdef NEW_DFPN
+	const bool win = search.isWinningState<P>
+	  (node_limit, state, key, path, checkmate_move, last_move);
+#else
+	const bool win = search.isWinningState<P>
+	  (node_limit, state, key, path, checkmate_move, age, last_move);
+#endif
+	return win;
+      }
+      static bool isWinningState(checkmate_t& search, NumEffectState& state,
+				 const HashKey& key, PathEncoding path,
+				 int node_limit, Move& checkmate_move, 
+				 AttackOracleAges& age, Move last_move)
+      {
+	if (state.getTurn() == BLACK)
+	  return isWinningState<BLACK>
+	    (search, state, key, path, node_limit, checkmate_move, age, last_move);
+	else
+	  return isWinningState<WHITE>
+	    (search, state, key, path, node_limit, checkmate_move, age, last_move);
+      }
+      template <Player P>
       bool isWinningState(int node_limit, Move& checkmate_move, 
 			  AttackOracleAges& age)
       {
 	search_assert(P == path().turn());
-#ifdef NEW_DFPN
-	const bool win = checkmate_searcher->isWinningState<P>
-	  (node_limit, current_state, currentHash(), path(), checkmate_move, lastMove());
-#else
-	const bool win = checkmate_searcher->isWinningState<P>
-	  (node_limit, current_state, currentHash(), path(), checkmate_move, age,
-	   lastMove());
-#endif
-	return win;
+	return isWinningState<P>(*checkmate_searcher, current_state, currentHash(),
+				 path(), node_limit, checkmate_move, age, lastMove());
       }
       /** FixedDepthSearcher を呼ぶ */
       template <Player P>

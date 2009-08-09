@@ -15,6 +15,7 @@ SearchTimer::testAndUpdateNextTimeTest(int node_count)
   const double elapsed = this->elapsed();
   if (elapsed > shared_timer->assigned.max.toSeconds()
       || (shared_timer->stable && elapsed > shared_timer->assigned.standard.toSeconds())) {
+    shared_timer->stop_all = true;
     throw misc::NoMoreTime();
   }
   MilliSeconds now = MilliSeconds::now();
