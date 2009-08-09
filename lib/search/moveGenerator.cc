@@ -506,11 +506,13 @@ MoveGenerator::generateAll(const SearchState2& state, MoveLogProbVector& out)
   using namespace move_classifier;
   for (MoveLogProb m = nextTacticalMove<P>(state);
        m.validMove(); m = nextTacticalMove<P>(state)) {
+    assert(state.state().isValidMove(m.getMove()));
     if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
       out.push_back(m);
   }
   for (MoveLogProb m = nextMove<P>(state); m.validMove(); 
        m = nextMove<P>(state)) {
+    assert(state.state().isValidMove(m.getMove()));
     if (ConditionAdaptor<SafeMove>::isMember(state.state(), m.getMove()))
       out.push_back(m);
   }

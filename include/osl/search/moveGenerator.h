@@ -88,9 +88,6 @@ namespace osl
       template <Player P>
       const MoveLogProb nextMove(const SearchState2& state) 
       {
-	if (cur_state < TACTICAL_FINISH) {
-	  state.abort(Move());
-	}
 	assert(cur_state >= TACTICAL_FINISH);
 	if (cur_index < moves.size()) {
 	  ++tried;

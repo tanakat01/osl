@@ -297,6 +297,8 @@ namespace osl
     public:
       void setRoot(int limit);
       void makeMove(Move);
+    private:
+      bool findCheckmateInPV(int verify_node);
     }; // class AlphaBeta2
 
   } // namespace search
