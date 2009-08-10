@@ -19,6 +19,7 @@ class TreePredictorTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST_SUITE_END();
 public:
+  void setUp();
   void testBeginning();
   void testAddEffect();
   void testNotAddEffect();
@@ -28,6 +29,11 @@ public:
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(TreePredictorTest);
+
+void TreePredictorTest::setUp()
+{
+  progress::ml::NewProgress::setUp();
+}
 
 void TreePredictorTest::testBeginning()
 {
