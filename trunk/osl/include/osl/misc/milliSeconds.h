@@ -3,7 +3,6 @@
 
 #include "osl/misc/cstdint.h"
 #include <string>
-#include <sys/time.h>
 #include <stdexcept>
 #include <cassert>
 #include <limits>
