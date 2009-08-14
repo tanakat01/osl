@@ -20,6 +20,7 @@ namespace osl
     {
     public:
       explicit MiniBoardChar50(const SimpleState&);
+      explicit MiniBoardChar50(const std::string &src);
       const std::string toString() const;
       const SimpleState toSimpleState(Player turn=BLACK) const;
     private:

@@ -7,6 +7,7 @@
 #include <boost/tuple/tuple.hpp>
 #include <boost/tuple/tuple_comparison.hpp>
 #include <algorithm>
+#include <stdexcept>
 
 osl::record::
 MiniBoardChar50::MiniBoardChar50(const SimpleState& org)
@@ -27,6 +28,14 @@ MiniBoardChar50::MiniBoardChar50(const SimpleState& org)
     data[Piece::SIZE + i/8] |= playerToIndex(static_cast<Player>(pieces[i].get<2>())) << (i%8);
     data[Piece::SIZE + i/8 + 5] |= pieces[i].get<1>() << (i%8);
   }
+}
+
+osl::record::
+MiniBoardChar50::MiniBoardChar50(const std::string& src)
+{
+  if (src.size() != data.size())
+    throw std::runtime_error("bad argument in MiniBoardChar50::MiniBoardChar50(const std::string&)");
+  std::copy(src.begin(), src.end(), data.begin());
 }
 
 const osl::SimpleState osl::record::
