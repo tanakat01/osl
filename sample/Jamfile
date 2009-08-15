@@ -2,6 +2,7 @@ project
     : requirements <source>$(TOP)/lib//libosl
     ;
 
+build-project annotate ;
 build-project debug ;
 build-project eval ;
 build-project misc ;
