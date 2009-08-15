@@ -446,6 +446,25 @@ void Ki2Test::testShow()
     CPPUNIT_ASSERT_EQUAL(K_WHITE_SIGN+K_R5+K_K7+K_KNIGHT+K_HIDARI+K_NARU, 
 			 record::ki2::show(m57kn, state));
   }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  * -KY\n"
+			   "P2 * -HI *  *  * -KI-OU *  * \n"
+			   "P3-FU *  * +TO+FU-KI *  *  * \n"
+			   "P4 *  * -FU * -FU-GI * -FU-FU\n"
+			   "P5 * -FU *  * -GI-KE-FU *  * \n"
+			   "P6 *  * +FU *  * -FU *  * +FU\n"
+			   "P7+FU+FU+KE *  *  * +FU+FU * \n"
+			   "P8 *  * +KI * +GI * +KI+OU * \n"
+			   "P9+KY *  *  * +HI *  * +KE+KY\n"
+			   "P+00KA00KA00FU\n"
+			   "P-00GI00FU\n"
+			   "+\n").getInitialState());
+    const Move m52funari(Position(5,3), Position(5,2), 
+		     PPAWN, PTYPE_EMPTY, true, BLACK);
+    CPPUNIT_ASSERT_EQUAL(K_BLACK_SIGN+K_R5+K_K2+K_PAWN+K_NARU, 
+			 record::ki2::show(m52funari, state));
+  }
 }
 
 
