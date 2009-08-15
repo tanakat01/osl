@@ -194,10 +194,15 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
   const Position from = m.from(), to = m.to();
   const Ptype ptype = m.oldPtype();
   const Player player = m.player();
+  mask_t pieces = state.effectBit(player, ptype, to);
+  const mask_t promoted = state.promotedPieces().getMask(Ptype_Table.getIndex(ptype));
+  if (isPromoted(ptype))
+    pieces &= promoted;
+  else
+    pieces &= ~promoted;
   if (from.isPieceStand()) {
     ret += show(to) + show(ptype);
     int has_effect = 0;
-    mask_t pieces = state.effectBit(player, ptype, to);
     while (pieces.any()) {
       const Piece p = state.getPieceOf(pieces.takeOneBit());
       if (p.ptype() == ptype)
@@ -210,7 +215,6 @@ const std::string osl::record::ki2::show(Move m, const NumEffectState& state,
   ret += prev.isNormal() && (to == prev.to())
     ? K_ONAZI : show(to);
   ret += show(m.oldPtype());
-  mask_t pieces = state.effectBit(player, ptype, to);
   const int count = pieces.countBit();
   if (count >= 2) {
     CArray<int,3> x_count = {{ 0 }}, y_count = {{ 0 }};
