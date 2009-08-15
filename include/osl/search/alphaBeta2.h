@@ -84,12 +84,25 @@ namespace osl
       {
       }
     };
+    struct RootPV
+    {
+      SearchState2::PVVector pv;
+      int depth, eval;
+      RootPV(int root_limit, const SearchState2::PVVector &p, int v)
+	: pv(p), depth(root_limit), eval(v)
+      {
+      }
+    };
     struct AlphaBeta2SharedRoot
     {
+      /** value for each iteration */
       vector<int> last_root_value;
+      /** history of pv */
+      vector<RootPV> last_pv;
+      /** best move of the previous completed iteration */
       Move last_root_move;
+      /** interim value for the current iteration */
       int last_root_value_update;
-      vector<SearchState2::PVVector> last_pv;
       AlphaBeta2SharedRoot() : last_root_value_update(0)
       {
       }
