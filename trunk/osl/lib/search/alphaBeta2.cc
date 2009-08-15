@@ -1212,7 +1212,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
       new_stable = false;
   }
-  this->shared_root->last_pv.push_back(pv[0]);
+  this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], last_root_value));
   this->setStable(new_stable);
 #ifndef MINIMAL
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
@@ -1455,7 +1455,7 @@ findCheckmateInPV(int verify_node)
 {
   if (this->shared_root->last_pv.empty())
     return false;
-  const SearchState2::PVVector& pv = this->shared_root->last_pv.back();
+  const SearchState2::PVVector& pv = this->shared_root->last_pv.back().pv;
   NumEffectState state = this->state();
   PathEncoding path = this->path();
   bool found = false;
@@ -1760,8 +1760,8 @@ finish:
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
     additional_info->value = static_cast<int>(this->shared_root->last_root_value_update * scale);
     if (!this->shared_root->last_pv.empty()) {
-      for (size_t i=1; i<this->shared_root->last_pv.back().size(); ++i) {
-	additional_info->moves.push_back(this->shared_root->last_pv.back()[i]);
+      for (size_t i=1; i<this->shared_root->last_pv.back().pv.size(); ++i) {
+	additional_info->moves.push_back(this->shared_root->last_pv.back().pv[i]);
       }
     }
   }
@@ -2013,7 +2013,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     if (best_move.getMove().isNormal()) {
       if (best_value != ValueNone) {
 	assert(! this->shared_root->last_pv.empty());
-	assert(best_move.getMove() == this->shared_root->last_pv.back()[0]);
+	assert(best_move.getMove() == this->shared_root->last_pv.back().pv[0]);
       }
     }
   } catch (std::runtime_error&) {
@@ -2026,8 +2026,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	std::cerr << "! use better move than the last best move\n";
 	if (best_value != ValueNone) {
 	  assert(! this->shared_root->last_pv.empty() &&
-		 ! this->shared_root->last_pv.back().empty());
-	  assert(best_move.getMove() == this->shared_root->last_pv.back()[0]);
+		 ! this->shared_root->last_pv.back().pv.empty());
+	  assert(best_move.getMove() == this->shared_root->last_pv.back().pv[0]);
 	}
       }
     }
