@@ -39,6 +39,7 @@ osl-sources libosl
     [ path.glob $(TOP)/lib : rating/*.cc ]
     [ path.glob $(TOP)/lib : rating/group/*.cc ]
     # ntesuki//ntesuki # fails to compile
+    annotate//osl-annotate
     rating/feature//osl-rating-feature
     eval/ml//osl-eval-ml
     ;
