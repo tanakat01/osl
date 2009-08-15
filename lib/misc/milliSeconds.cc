@@ -10,8 +10,8 @@ const osl::misc::MilliSeconds osl::misc::MilliSeconds::now()
 {
 #ifdef _WIN32
   struct _timeb now;
-  _ftime_s(&now);
-  return MilliSeconds((int64_t)now.time*1000 + timeb.millitm);
+  _ftime(&now); // mingw does not support _ftime_s
+  return MilliSeconds((int64_t)now.time*1000 + now.millitm);
 #else
   timeval now;
   gettimeofday(&now, 0);
