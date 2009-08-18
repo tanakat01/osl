@@ -1590,6 +1590,7 @@ computeBestMoveIteratively(int limit, const int step,
 	{
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
 	  this->shared_root->last_root_move = search_move.getMove();
+	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
 	  if (! this->stopping())
 	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
@@ -1606,7 +1607,6 @@ computeBestMoveIteratively(int limit, const int step,
 	throw;
       }
 
-      last_best_move = search_move.getMove();
       last_iteration_consumed = this->elapsed() - total_consumed;
       total_consumed += last_iteration_consumed;
 
@@ -1685,6 +1685,7 @@ computeBestMoveIteratively(int limit, const int step,
 	{
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
 	  this->shared_root->last_root_move = search_move.getMove();
+	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
 	  if (! this->stopping())
 	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
@@ -1705,7 +1706,6 @@ computeBestMoveIteratively(int limit, const int step,
       this->updateCheckmateCount();
       this->recorder.finishSearch(search_move.getMove(), total_consumed,
 			    this->table->verboseLevel());
-      last_best_move = search_move.getMove();
 
       if (last_best_move.isNormal())
 	break;
