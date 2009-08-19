@@ -1,5 +1,6 @@
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/eval/ml/piecePair.h"
+#include "osl/eval/ml/piecePairKing.h"
 #include "osl/eval/ml/kingTable.h"
 #include "osl/eval/ml/majorPiece.h"
 #include "osl/eval/ml/minorPiece.h"
@@ -112,6 +113,7 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<ProgressBonus>(is);
   read_count += setUpOne<ProgressAttackDefense>(is);
   read_count += setUpOne<ProgressAttackDefenseAll>(is);
+  read_count += setUpOne<PiecePairKing>(is);
 
   // opening
   read_count += setUpOne<PieceStand>(is,0);
@@ -403,6 +405,7 @@ OpenMidEndingEval::OpenMidEndingEval(const NumEffectState &state)
   progress_independent_value = PieceEval::eval(state);
   piece_stand_value = PieceStand::eval(state);
   piece_pair_value = PiecePair::eval(state, piece_pair_weights);
+  piece_pair_king_value = PiecePairKing::eval(state);
   RookMobilityAll::eval(state, rook_mobility);
   BishopMobilityAll::eval(state, bishop_mobility);
   LanceMobilityAll::eval(state, lance_mobility);
@@ -881,27 +884,20 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
     else if(last_move.ptype() == KING){
       king_rook_bishop[P]=KingRookBishop::evalOne<P>(new_state);
     }
-    recalculated_stage_value+=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
+    recalculated_stage_value +=king_rook_bishop[BLACK]-king_rook_bishop[WHITE];
     recalculated_stage_value += KingXBlocked3::eval(new_state);
-  recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
+    recalculated_stage_value += king25_both_side[BLACK]-king25_both_side[WHITE];
     recalculated_stage_value += King25Mobility::eval(new_state,
 						     black_king_vertical,
 						     white_king_vertical);
   }
-  {
-    // optimization memo: 
-    //  king_table_opening_value =
-    //    king_opening_table.evalWithUpdate(new_state,
-    //				      last_move, king_table_opening_value);
-    //  king_table_ending_value =
-    //    king_ending_table.evalWithUpdate(new_state,
-    //				      last_move, king_table_ending_value);
-    king_table_value = KingPieceRelative::evalWithUpdate<P>
-      (new_state, last_move, king_table_value);
-  }
+  king_table_value = KingPieceRelative::evalWithUpdate<P>
+    (new_state, last_move, king_table_value);
   piece_pair_value = PiecePair::evalWithUpdateCompiled(new_state,
 						       last_move,
 						       piece_pair_value);
+  PiecePairKing::evalWithUpdateBang<P>(new_state, last_move,
+				       piece_pair_king_value);
   pawn_drop = PawnDropBoth::evalWithUpdate<P>(new_state,
 					   last_move, pawn_drop);
 

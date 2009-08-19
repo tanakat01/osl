@@ -77,6 +77,7 @@ namespace osl
 	// flat
 	int progress_independent_value, // should be renamed to piece
 	  recalculated_value, piece_pair_value;
+	CArray<int,2> piece_pair_king_value;
 	MultiInt ptypey, ptypex, king_table_value;
 	MultiInt piece_stand_value, recalculated_stage_value, pawn_advance;
 	MultiInt rook_mobility, bishop_mobility, lance_mobility;
@@ -161,7 +162,8 @@ namespace osl
 	static bool setUp();
 	int progressIndependentValue() const 
 	{
-	  return progress_independent_value + recalculated_value + piece_pair_value;
+	  return progress_independent_value + recalculated_value + piece_pair_value
+	    + piece_pair_king_value[BLACK] + piece_pair_king_value[WHITE];
 	}
 	void debug() const;
 	int openingValue() const 

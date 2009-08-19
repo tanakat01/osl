@@ -31,11 +31,6 @@ namespace osl
     {
   namespace ppair
   {
-    const int plain_table_size = 1338;
-    const int x_table_size = 4901;
-    const int y_table_size = 7057;
-
-    using namespace eval::ml;
     CArray<int, 0x200> offset_index;
     PiecePair::IndexTable& plain_table = PiecePair::plain_table;
     CArray<PiecePair::IndexTable, 10>& x_table = PiecePair::x_table;
@@ -143,7 +138,7 @@ namespace osl
 	  }
 	}
       }  
-      assert(index+1 == plain_table_size);
+      assert(index+1 == PiecePair::plain_table_size);
     }
     void makeTableX()
     {
@@ -222,9 +217,9 @@ namespace osl
 	  }
 	}
       }
-      assert(x_table_size == index+1);
+      assert(PiecePair::x_table_size == index+1);
       for (int x=1; x<=9; ++x)
-	x_table[x].amplify(plain_table_size);
+	x_table[x].amplify(PiecePair::plain_table_size);
     }
     int wrap9(int y) 
     {
@@ -288,9 +283,9 @@ namespace osl
 	  }
 	}
       }
-      assert(y_table_size == index+1);
+      assert(PiecePair::y_table_size == index+1);
       for (int y=1; y<=9; ++y)
-	y_table[y].amplify(plain_table_size+x_table_size);
+	y_table[y].amplify(PiecePair::plain_table_size+PiecePair::x_table_size);
     }
 
     CArray3d<int, PTYPEO_SIZE, 12, PTYPEO_SIZE> x_values[10], y_values[10]; // plain_values は xに折込
