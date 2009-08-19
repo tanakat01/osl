@@ -80,7 +80,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	eval/ppair/piecePairRawTable.o eval/ppair/piecePairPieceTable.o \
 	eval/ppair/piecePairEvalBase.o \
 	eval/ml/weights.o \
-	eval/ml/piecePair.o \
+	eval/ml/piecePair.o eval/ml/piecePairKing.o \
 	eval/ml/openMidEndingEval.o eval/ml/pieceEval.o \
 	eval/ml/pin.o eval/ml/pieceStand.o \
 	eval/ml/mobility.o eval/ml/kingTable.o \
