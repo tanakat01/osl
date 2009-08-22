@@ -20,12 +20,14 @@ prof :
 clean:
 	$(MAKE) -C lib clean
 	$(MAKE) -C release clean
+	$(MAKE) -C profile clean
 	$(MAKE) -C test clean
 	$(MAKE) -C sample clean
 	$(MAKE) -C doc clean
 cleandeps:
 	rm -rf lib/.deps lib/.objs lib/lib*.a
 	rm -rf release/.deps release/.objs release/lib*.a
+	rm -rf profile/.deps profile/.objs profile/lib*.a
 	rm -rf sample/.deps sample/.objs
 	rm -rf test/.deps test/.objs
 
