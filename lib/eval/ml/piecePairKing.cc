@@ -11,6 +11,18 @@ PiecePairKing::setUp(const Weights &weights)
 {
   for (size_t i=0; i<weights.dimension(); ++i)
     table[i] = weights.value(i);
+
+  for (int x=1; x<=5; ++x)
+  {
+    for (int y=1; y<=3; ++y)
+    {
+      bool flipx;
+      const int king = indexKing(WHITE, Position(x,y), flipx);
+      for (int i=0; i<45*7; ++i)
+	for (int j=i+1; j<45*7; ++j)
+	  table[composeIndex(king, j, i)] = table[composeIndex(king, i, j)];
+    }
+  }
 }
 
 osl::CArray<int,2> osl::eval::ml::
@@ -41,14 +53,30 @@ PiecePairKing::evalOne(const NumEffectState& state)
   int sum = 0;
   bool flipx;
   const int index_king = indexKing(King, state.getKingPosition(King), flipx);
-  for (size_t i=0; i<pieces.size(); ++i)
+  if (flipx)
   {
-    const unsigned int i0 = indexPiece(King, pieces[i].position(), pieces[i].ptype(), flipx);
-    for (size_t j=i+1; j<pieces.size(); ++j)
+    for (size_t i=0; i<pieces.size(); ++i)
     {
-      const unsigned int i1 = indexPiece(King, pieces[j].position(), pieces[j].ptype(), flipx);
-      const unsigned int index = composeIndex(index_king, i0, i1);
-      sum += table[index];
+      const unsigned int i0 = indexPiece<true>(King, pieces[i].position(), pieces[i].ptype());
+      for (size_t j=i+1; j<pieces.size(); ++j)
+      {
+	const unsigned int i1 = indexPiece<true>(King, pieces[j].position(), pieces[j].ptype());
+	const unsigned int index = composeIndex(index_king, i0, i1);
+	sum += table[index];
+      }
+    }
+  }
+  else
+  {
+    for (size_t i=0; i<pieces.size(); ++i)
+    {
+      const unsigned int i0 = indexPiece<false>(King, pieces[i].position(), pieces[i].ptype());
+      for (size_t j=i+1; j<pieces.size(); ++j)
+      {
+	const unsigned int i1 = indexPiece<false>(King, pieces[j].position(), pieces[j].ptype());
+	const unsigned int index = composeIndex(index_king, i0, i1);
+	sum += table[index];
+      }
     }
   }
   return (King == BLACK) ? sum : -sum;
@@ -61,18 +89,35 @@ PiecePairKing::add(const NumEffectState& state, Position to, Ptype ptype)
   const Position king = state.getKingPosition(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
-  const unsigned int i0 = indexPiece(King, to, ptype, flipx);
   int sum = 0;
   PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
-  while (! bitset.none()) 
+  unsigned int i0;
+  if (flipx)
   {
-    const Piece p = state.getPieceOf(bitset.takeOneBit());
-    if (p.position().positionForBlack(King).y() < 5)
-      continue;
-    const unsigned int i1 = indexPiece(King, p.position(), p.ptype(), flipx);
-    const unsigned int index = composeIndex(index_king, i0, i1);
-    sum += table[index];
+    i0 = indexPiece<true>(King, to, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum += table[index];
+    }
+  }
+  else
+  {
+    i0 = indexPiece<false>(King, to, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum += table[index];
+    }
   }
   sum -= table[composeIndex(index_king, i0, i0)];
   return (King == BLACK) ? sum : -sum;
@@ -84,18 +129,34 @@ PiecePairKing::sub(const NumEffectState& state, Position from, Ptype ptype)
   const Position king = state.getKingPosition(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
-  const unsigned int i0 = indexPiece(King, from, ptype, flipx);
   int sum = 0;
   PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
-  while (! bitset.none()) 
+  if (flipx)
   {
-    const Piece p = state.getPieceOf(bitset.takeOneBit());
-    if (p.position().positionForBlack(King).y() < 5)
-      continue;
-    const unsigned int i1 = indexPiece(King, p.position(), p.ptype(), flipx);
-    const unsigned int index = composeIndex(index_king, i0, i1);
-    sum -= table[index];
+    const unsigned int i0 = indexPiece<true>(King, from, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum -= table[index];
+    }
+  }
+  else
+  {
+    const unsigned int i0 = indexPiece<false>(King, from, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum -= table[index];
+    }
   }
   return (King == BLACK) ? sum : -sum;
 }
@@ -106,22 +167,42 @@ PiecePairKing::addSub(const NumEffectState& state, Position to, Ptype ptype, Pos
   const Position king = state.getKingPosition(King);
   bool flipx;
   const int index_king = indexKing(King, king, flipx);
-  const unsigned int i0 = indexPiece(King, to, ptype, flipx);
-  const unsigned int s0 = indexPiece(King, from, ptype, flipx);
+  unsigned int i0, s0;
   int sum = 0;
   PieceMask bitset = state.getOnBoardMask(King) & ~state.promotedPieces();
   bitset.clearBit<KING>();
   FixedCapacityVector<Piece,38> pieces;
-  while (! bitset.none()) 
+  if (flipx)
   {
-    const Piece p = state.getPieceOf(bitset.takeOneBit());
-    if (p.position().positionForBlack(King).y() < 5)
-      continue;
-    const unsigned int i1 = indexPiece(King, p.position(), p.ptype(), flipx);
-    const unsigned int index = composeIndex(index_king, i0, i1);
-    sum += table[index];
-    const unsigned int sub_index = composeIndex(index_king, s0, i1);
-    sum -= table[sub_index];
+    i0 = indexPiece<true>(King, to, ptype);
+    s0 = indexPiece<true>(King, from, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<true>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum += table[index];
+      const unsigned int sub_index = composeIndex(index_king, s0, i1);
+      sum -= table[sub_index];
+    }
+  }
+  else
+  {
+    i0 = indexPiece<false>(King, to, ptype);
+    s0 = indexPiece<false>(King, from, ptype);
+    while (! bitset.none()) 
+    {
+      const Piece p = state.getPieceOf(bitset.takeOneBit());
+      if (p.position().positionForBlack(King).y() < 5)
+	continue;
+      const unsigned int i1 = indexPiece<false>(King, p.position(), p.ptype());
+      const unsigned int index = composeIndex(index_king, i0, i1);
+      sum += table[index];
+      const unsigned int sub_index = composeIndex(index_king, s0, i1);
+      sum -= table[sub_index];
+    }
   }
   sum -= table[composeIndex(index_king, i0, i0)];
   sum += table[composeIndex(index_king, s0, i0)];
