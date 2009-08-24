@@ -653,7 +653,11 @@ PawnPtypeOPtypeO::eval(const NumEffectState &state)
 }
 
 template<osl::Player P>
-MultiInt osl::eval::ml::
+MultiInt
+#ifdef __GNUC__
+    __attribute__((__flatten__))
+#endif
+ osl::eval::ml::
 PawnPtypeOPtypeO::evalWithUpdate(const NumEffectState &state, Move moved,
 				 const CArray2d<int, 2, 9> &pawns,
 				 const MultiInt &last_value)
@@ -1747,7 +1751,11 @@ evalPlayerPtype(const osl::CArray2d<int, 2, osl::PTYPE_SIZE> &ptype_count,
   return out;
 }
 
-void osl::eval::ml::PtypeCount::eval(
+void
+#ifdef __GNUC__
+    __attribute__((__flatten__))
+#endif
+ osl::eval::ml::PtypeCount::eval(
   const NumEffectState &state,
   const CArray2d<int, 2, PTYPE_SIZE> &ptype_count,
   const CArray2d<int, 2, PTYPE_SIZE> &ptype_board_count,

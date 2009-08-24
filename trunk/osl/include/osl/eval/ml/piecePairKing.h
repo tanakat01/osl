@@ -36,7 +36,7 @@ namespace osl
 	static int addSub(const NumEffectState& state, Position to, Ptype ptype, Position from);
 	static int composeIndex(int king, int i0, int i1)
 	{
-	  return i0 < i1 ? (king + i0*45*7 + i1) : (king + i1*45*7 + i0);
+	  return king + i0*45*7 + i1;
 	}
 	static int indexWhite(Position p)
 	{
@@ -56,12 +56,13 @@ namespace osl
 	    flipx = false;
 	  return (king.x()-1 + (king.y()-1)*5)*45*7*45*7;
 	}
-	static int indexPiece(Player owner, Position position, Ptype ptype, bool flipx)
+	template <bool FlipX>
+	static int indexPiece(Player owner, Position position, Ptype ptype)
 	{
 	  assert(! isPromoted(ptype));
 	  if (owner == BLACK)
 	    position = position.rotate180();
-	  if (flipx)
+	  if (FlipX)
 	    position = position.flipHorizontal();
 	  assert(position.y() <= 5);
 	  return indexWhite(position)*7 + ptype-PTYPE_BASIC_MIN-1;
