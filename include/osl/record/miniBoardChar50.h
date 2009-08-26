@@ -19,6 +19,7 @@ namespace osl
     class MiniBoardChar50
     {
     public:
+      MiniBoardChar50();
       explicit MiniBoardChar50(const SimpleState&);
       explicit MiniBoardChar50(const std::string &src);
       const std::string toString() const;
