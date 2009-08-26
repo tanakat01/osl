@@ -1462,7 +1462,7 @@ findCheckmateInPV(int verify_node)
   SearchState2::checkmate_t *checkmate_searcher = this->checkmate_searcher;
   for (size_t i=0; i<pv.size(); ++i)
   {
-    assert(state.isValidMove(pv[i]));
+    assert(pv[i].isPass() || state.isValidMove(pv[i]));
     if (! pv[i].isPass() && ! state.isValidMove(pv[i]))
     {
       std::cerr << "pv error " << pv[i] << "\n" << state;

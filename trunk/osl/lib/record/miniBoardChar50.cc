@@ -10,6 +10,12 @@
 #include <stdexcept>
 
 osl::record::
+MiniBoardChar50::MiniBoardChar50()
+{
+  data.fill(0);
+}
+
+osl::record::
 MiniBoardChar50::MiniBoardChar50(const SimpleState& org)
 {
   data.fill(0);
