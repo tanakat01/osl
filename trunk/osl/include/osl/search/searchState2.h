@@ -331,7 +331,12 @@ namespace osl
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-				 AttackOracleAges& age, Move last_move)
+#ifdef NEW_DFPN
+				 AttackOracleAges&, 
+#else
+				 AttackOracleAges& age, 
+#endif
+				 Move last_move)
       {
 	assert(P == path.turn());
 #ifdef NEW_DFPN
