@@ -18,12 +18,8 @@ namespace osl
   namespace record
   {
     void kakinokiParseLine(boost::shared_ptr<RecordVisitor>& rv,
-			   const std::string& org)
+			   std::string s)
     {
-      if (org.length()==0) 
-	return;
-      std::string s = org;
-      s = misc::sjis2euc(s);
       Record *record=rv->getRecord();
       SimpleState* state=rv->getState();
       if (s[0] == '*') 
@@ -174,6 +170,14 @@ InputStream::load(Record* rec)
     if ((! line.empty())
 	&& (line[line.size()-1] == 13))
       line.erase(line.size()-1);
+    if (line.length()==0) 
+      continue;
+    // to euc
+    line = misc::sjis2euc(line);
+    // skip variations
+    if (line.find(K_HENKA) == 0)
+      break;
+    
     kakinokiParseLine(rv, line);
   }
   assert(state.isConsistent());
