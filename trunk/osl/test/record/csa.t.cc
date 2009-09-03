@@ -21,6 +21,7 @@ class CsaTest : public CppUnit::TestFixture
 
   CPPUNIT_TEST( testSearchInfo );
   CPPUNIT_TEST( testResult );
+  CPPUNIT_TEST( testStr2Move );
   CPPUNIT_TEST_SUITE_END();
  private:
   osl::Record rec;
@@ -38,6 +39,7 @@ class CsaTest : public CppUnit::TestFixture
 
   void testSearchInfo();
   void testResult();
+  void testStr2Move();
 };
 
 CPPUNIT_TEST_SUITE_REGISTRATION(CsaTest);
@@ -231,6 +233,15 @@ void CsaTest::testResult()
     CPPUNIT_ASSERT_EQUAL(Record::WHITE_WIN, record.getResult());
   }
 }
+
+void CsaTest::testStr2Move()
+{
+  SimpleState state;
+  CPPUNIT_ASSERT_EQUAL(Move(), csa::strToMove("%TORYO", state));
+  CPPUNIT_ASSERT_EQUAL(Move::DeclareWin(), csa::strToMove("%KACHI", state));
+  CPPUNIT_ASSERT_EQUAL(Move::PASS(BLACK), csa::strToMove("%PASS", state));
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2
