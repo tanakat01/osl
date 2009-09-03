@@ -53,10 +53,12 @@ namespace osl
 	}
 	return info;
       }
-      void csaParseLine(boost::shared_ptr<RecordVisitor>& rv,const std::string& s)
+      void csaParseLine(boost::shared_ptr<RecordVisitor>& rv, std::string s)
       {
 	Record *rec=rv->getRecord();
 	SimpleState* state=rv->getState();
+	while (! s.empty() && isspace(s[s.size()-1])) // ignore trailing garbage
+	  s.resize(s.size()-1);
 	if (s.length()==0) 
 	  return;
 	switch(s.at(0)){
