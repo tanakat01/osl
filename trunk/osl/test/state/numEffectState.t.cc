@@ -61,6 +61,8 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testKingMobility);
   CPPUNIT_TEST(testLongEffectOfDirection);
 
+  CPPUNIT_TEST(testFindCheapThreat);
+
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::NumEffectState state;
@@ -99,6 +101,8 @@ public:
   void testEffected();
   void testKingMobility();
   void testLongEffectOfDirection();
+
+  void testFindCheapThreat();
 };
 
 
@@ -1105,6 +1109,49 @@ void EffectTest::testLongEffectOfDirection()
     CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(3,1)), state.longEffectOfDirection(Position(3,2), U));
   }
 }
+
+void EffectTest::testFindCheapThreat()
+{
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE *  *  *  *  *  * -KY\n"
+			   "P2 * -HI *  *  * -KI-OU *  * \n"
+			   "P3-FU *  * +TO+FU-KI *  *  * \n"
+			   "P4 *  * -FU * -FU-GI * -FU-FU\n"
+			   "P5 * -FU *  * -GI-KE-FU *  * \n"
+			   "P6 *  * +FU *  * -FU *  * +FU\n"
+			   "P7+FU+FU+KE *  *  * +FU+FU * \n"
+			   "P8 *  * +KI * +GI * +KI+OU * \n"
+			   "P9+KY *  *  * +HI *  * +KE+KY\n"
+			   "P+00KA00KA00FU\n"
+			   "P-00GI00FU\n"
+			   "+\n").getInitialState());
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,3)), 
+			 state.findCheapThreat(BLACK, Position(5,2)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,3)), 
+			 state.findCheapThreat(BLACK, Position(6,2)));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(),
+			 state.findCheapThreat(BLACK, Position(5,1)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(2,9)), 
+			 state.findCheapThreat(BLACK, Position(3,7)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,8)), 
+			 state.findCheapThreat(BLACK, Position(4,9)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,8)), 
+			 state.findCheapThreat(BLACK, Position(4,7)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(1,9)), 
+			 state.findCheapThreat(BLACK, Position(1,7)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,9)), 
+			 state.findCheapThreat(BLACK, Position(9,9)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,9)), 
+			 state.findCheapThreat(BLACK, Position(2,9)));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(2,8)), 
+			 state.findCheapThreat(BLACK, Position(1,9)));
+
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,4)), 
+			 state.findCheapThreat(WHITE, Position(5,5)));
+  }
+}
+
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

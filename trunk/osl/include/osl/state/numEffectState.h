@@ -663,6 +663,69 @@ namespace osl
 #endif
       }
 
+      /**
+       * 利きの中から安そうな駒を選ぶ
+       */
+      const Piece selectCheapPiece(PieceMask effect) const
+      {
+	if (! effect.any())
+	  return Piece::EMPTY();
+	mask_t pieces = effect.selectBit<PAWN>(), ppieces;
+	if (pieces.any()) 
+	{
+	  ppieces = pieces & promoted.getMask<PAWN>();
+	  pieces &= ~ppieces;
+	  if (pieces.any())
+	    return getPieceOf(pieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
+	  return getPieceOf(ppieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
+	}
+	pieces = effect.selectBit<LANCE>();
+	if (pieces.any()) 
+	{
+	  ppieces = pieces & promoted.getMask<LANCE>();
+	  pieces &= ~ppieces;
+	  if (pieces.any())
+	    return getPieceOf(pieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
+	  return getPieceOf(ppieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
+	}
+	mask_t king = effect.selectBit<KING>();
+	effect.clearBit<KING>();
+	if (effect.none())
+	  return getPieceOf(king.bsf()+PtypeFuns<KING>::indexNum*32);
+	// depends on current piece numbers: <FU 0>, KE 18, GI 22, KI 26, <OU 30>, <KY 32>, KA 36, HI 38, 
+#if OSL_WORDSIZE == 64
+	const int index = 0;
+#else
+	const int index = effect.getMask(0).any() ? 0 : 1;
+#endif
+	ppieces = effect.getMask(index) & promoted.getMask(index);
+	pieces = effect.getMask(index) & ~ppieces;
+	const int num = pieces.any() 
+	  ? (ppieces.any() ? std::min(pieces.bsf(),ppieces.bsf()) : pieces.bsf()) 
+	  : ppieces.bsf();
+	return getPieceOf(num + index*32);
+      }
+      /**
+       * @param P - 利きをつけている側のプレイヤ
+       * @param square - 調査する場所
+       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
+       */
+      const Piece findCheapThreat(Player P, Position square) const 
+      {
+	return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
+      }
+      /**
+       * @param P - 利きをつけている側のプレイヤ
+       * @param square - 調査する場所
+       * @return 利きを付けている中で安そうな駒 (複数の場合でもEMPTYにはしない)
+       */
+      const Piece findCheapThreatNotBy(Player P, Position square, const PieceMask& ignore) const 
+      {
+	PieceMask pieces = getOnBoardMask(P);
+	pieces &= ~ignore;
+	return selectCheapPiece(pieces & getEffect(square));
+      }
+
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {
