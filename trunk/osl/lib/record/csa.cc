@@ -43,6 +43,13 @@ strToPtype(const std::string& s)
 const osl::Move osl::record::csa::
 strToMove(const std::string& s,const SimpleState& state)
 {
+  if (s == "%KACHI")
+    return Move::DeclareWin();
+  if (s == "%TORYO")
+    return Move::INVALID();
+  if (s == "%PASS")		// FIXME: not in CSA protocol
+    return Move::PASS(state.getTurn());
+
   Player pl=csa::charToPlayer(s.at(0));
   Position fromPos=csa::strToPos(s.substr(1,2));
   Position toPos=csa::strToPos(s.substr(3,2));
