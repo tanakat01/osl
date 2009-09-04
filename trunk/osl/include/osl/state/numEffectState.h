@@ -62,7 +62,6 @@ namespace osl
       }
 
       /** T は isBasic でなくても動くが unpromote(T) の結果と同じ.
-       * 64bit版も問題ないはず
        */ 
       template<Player P,Ptype T,typename F>
       void forEachOnBoard(F& func) const {
@@ -72,6 +71,22 @@ namespace osl
 	  int num=onMask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
 	  Piece p = getPieceOf(num);
 	  func(p);
+	}
+      }
+      /** T の成不成を区別
+       */ 
+      template<Player P,Ptype T,typename F>
+      void forEachOnBoardPtypeStrict(F& func) const 
+      {
+	mask_t mask=getOnBoardMask(P).template selectBit<T>() ;    
+	if (isPromoted(T)) 
+	  mask &= promoted.getMask<T>();
+	else
+	  mask &= ~(promoted.getMask<T>());
+	while (mask.any())
+	{
+	  int num=mask.takeOneBit()+((PtypeFuns<T>::indexNum)<<5);
+	  func(getPieceOf(num));
 	}
       }
 
@@ -327,11 +342,12 @@ namespace osl
       }
 
       /** 
-       * 駒attack が target に利きを持つか
+       * 駒attack が target に利きを持つか (旧hasEffectToと統合)
        * @param target 対象のマス
        */
       bool hasEffectByPiece(Piece attack, Position target) const 
       {
+	assert(attack.isPiece());
 	assert(target.isOnBoard());
 	return getEffect(target).test(attack.number());
       }
@@ -577,24 +593,6 @@ namespace osl
 	  action.template doAction<P>(getPieceOf(num),pos);
 	}
 #endif
-      }    
-
-      /** 速度重視ではなく，実装時間重視 
-       * pos にある駒を取る move を生成して action の member を呼び出す
-       * @param action たとえば AlwayMoveAction
-       */
-      template<Player P,class Action>
-      void forSortedEffect(Position pos,Action & action) const ;
-      /**
-       * attackerPieceがtargetPositionに利きを持つかどうか.
-       * targetPositionは空白でも良い
-       * @param attackerPiece 攻撃駒
-       * @param targetPosition
-       */
-      bool hasEffectTo(Piece attackerPiece,Position targetPosition) const
-      {
-	assert(attackerPiece.isPiece() && targetPosition.isOnBoard());
-	return getEffect(targetPosition).test(attackerPiece.number());
       }
 
       /** 
@@ -712,7 +710,7 @@ namespace osl
        */
       const Piece findCheapThreat(Player P, Position square) const 
       {
-	return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
+ return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
       }
       /**
        * @param P - 利きをつけている側のプレイヤ
@@ -823,13 +821,6 @@ namespace osl
 	return this->isEmptyBetween(attacker,target,effect.offset());
       }
       /**
-       * @param P(template) - 攻撃側
-       * @param pos - 対象のマス
-       * @param action - 実行するもの
-       */
-      template<Player P,class Action,bool checkDone,class PositionCheck>
-      void forEachEffectWithCheck(Position pos,Action & action,PositionCheck const& positionCheck) const;
-      /**
        * 
        */
       template<Player P>
@@ -863,18 +854,6 @@ namespace osl
 	effects.clearEffectedChanged();
       }
     };
-
-    template<Player P,class Action>
-    void NumEffectState::forSortedEffect(Position pos,Action & action) const {
-      forEachEffectPtype<P,PAWN,Action>(pos,action);
-      forEachEffectPtype<P,LANCE,Action>(pos,action);
-      forEachEffectPtype<P,KNIGHT,Action>(pos,action);
-      forEachEffectPtype<P,SILVER,Action>(pos,action);
-      forEachEffectPtype<P,GOLD,Action>(pos,action);
-      forEachEffectPtype<P,BISHOP,Action>(pos,action);
-      forEachEffectPtype<P,ROOK,Action>(pos,action);
-      forEachEffectPtype<P,KING,Action>(pos,action);
-    }
 
     inline bool operator!=(const NumEffectState& s1,
 			   const NumEffectState& s2)

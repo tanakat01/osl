@@ -500,7 +500,7 @@ static bool hasShadowEffect(State& state, PtypeO ptypeO,Position from, Position 
     Piece p;
     for(from+=offset;(p=state.getPieceAt(from)).isEmpty();from+=offset)
       ;
-    if(!p.isEdge() && state.hasEffectTo(p,to)) return true;
+    if(!p.isEdge() && state.hasEffectByPiece(p,to)) return true;
   }
   return false;
 }
@@ -526,7 +526,7 @@ static bool isAddEffectMove(const State& state_org,Position pos,Move move){
 	Position pos2;
 	for(pos2=pos+offset;(p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
 	  ;
-	if(!p.isEdge() && state.hasEffectTo(p,pos)){
+	if(!p.isEdge() && state.hasEffectByPiece(p,pos)){
 	  for(pos2+=offset;pos2!=pos1 && (p=state.getPieceAt(pos2)).isEmpty();pos2+=offset)
 	    ;
 	  if(pos2==pos1){

@@ -53,7 +53,7 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.hasEffectTo(state.getPieceAt(from),to))
+	  if (state.hasEffectByPiece(state.getPieceAt(from),to))
 	    action.unknownMove(from,to,state.getPieceAt(to),T,false,P);
 	}
       }
@@ -72,7 +72,7 @@ namespace osl
 	  /** 
 	   * 間がすべて空白
 	   */
-	  if (state.hasEffectTo(state.getPieceAt(from),to))
+	  if (state.hasEffectByPiece(state.getPieceAt(from),to))
 	  {
 	    if (to.canPromote<P>()||from.canPromote<P>())
 	      action.unknownMove(from,to,state.getPieceAt(to),PtypeFuns<T>::promotePtype,true,P);
@@ -100,7 +100,7 @@ namespace osl
 	if(pos==to) return true;
 	assert(!p.isEdge());
 	count=1;
-	return state.hasEffectTo(p,to);
+	return state.hasEffectByPiece(p,to);
       }
       template <Player P,Ptype T,class Action,bool canPromote,bool isAttackToKing>
       void generateLongMove(const NumEffectState& state,Position from,Position target, NearMask nearMask,Action& action,int piece_num)
@@ -142,7 +142,7 @@ namespace osl
 	    for(;(p=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
 	    if (pos1==from) return;
 	    assert(!p.isEdge());
-	    if(state.hasEffectTo(p,target)){
+	    if(state.hasEffectByPiece(p,target)){
 	      Piece p1;
 	      Position pos3=pos1;
 	      for(pos1-=o1;(p1=state.getPieceAt(pos1)).isEmpty();pos1-=o1) ;
@@ -152,12 +152,12 @@ namespace osl
 	      }
 	      else{
 		p=p1;
-		if (! state.hasEffectTo(state.getPieceAt(from), pos1))
+		if (! state.hasEffectByPiece(state.getPieceAt(from), pos1))
 		  return;
 	      }
 	    }
 	    else{
-	      if (! state.hasEffectTo(state.getPieceAt(from), pos1))
+	      if (! state.hasEffectByPiece(state.getPieceAt(from), pos1))
 		return;
 	    }
 	  }
@@ -212,7 +212,7 @@ namespace osl
 		Piece p=state.getPieceAt(mid);
 		int count=0;
 		if (p.canMoveOn<P>() 
-		    && state.hasEffectTo(state.getPieceAt(from),mid)
+		    && state.hasEffectByPiece(state.getPieceAt(from),mid)
 		    && isEmptyOrAdditional<isAttackToKing>(state,mid,target,count))
 		{
 		  if (canPromote &&
@@ -245,7 +245,7 @@ namespace osl
 		      action.unknownMove(from,mid,p,T,false,P);
 		    }
 		    if (!p.isEmpty()){
-		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectTo(p,target)) break;
+		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectByPiece(p,target)) break;
 		      count++;
 		    }
 		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
@@ -277,7 +277,7 @@ namespace osl
 		      action.unknownMove(from,mid,p,T,false,P);
 		    }
 		    if (!p.isEmpty()){
-		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectTo(p,target)) break;
+		      if (isAttackToKing || count>0 || p.isEdge() || !state.hasEffectByPiece(p,target)) break;
 		      count++;
 		    }
 		    mid=mid+Board_Table.getShortOffset(Offset32(mid,target));
@@ -308,7 +308,7 @@ namespace osl
 	    Position pos1;
 	    for(pos1=to;(p=state.getPieceAt(pos1)).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
-	    if(isAttackToKing || p.isEdge() || !state.hasEffectTo(p,target)) continue;
+	    if(isAttackToKing || p.isEdge() || !state.hasEffectByPiece(p,target)) continue;
 	    for(pos1-=offset;state.getPieceAt(pos1).isEmpty();pos1-=offset)
 	      action.dropMove(pos1,T,P);
 	    
