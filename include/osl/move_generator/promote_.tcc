@@ -140,7 +140,7 @@ namespace osl
 	}
       };
       /**
-       * 指定したが常にpromote可能ではない場合
+       * 指定した駒が移動先によってはpromoteできる場合
        */
       template<Player P,Ptype T,bool noCapture>
       class MayPromote{
@@ -165,8 +165,8 @@ namespace osl
 	Action& action;
 	EachOnBoard(const NumEffectState& state,Action& action):state(state),action(action){}
 	void operator()(Piece p){
-	  if (!p.isPromotedNotKingGold() && 
-	     PtypePlayerTraits<T,P>::mayPromote(p.position())){
+	  assert(! p.isPromoted());
+	  if (PtypePlayerTraits<T,P>::mayPromote(p.position())){
 	    if (p.position().template canPromote<P>()){
 	      AlwaysPromote<P,T,noCapture>::generate(state,p,action);
 	    }
@@ -184,8 +184,7 @@ namespace osl
     generateMovesPtype(const NumEffectState& state, Action& action){
       typedef promote::EachOnBoard<Action,P,T,noCapture> each_t;
       each_t eachOnBoard(state,action);
-      // forEachOnBoardMayPromoteが高速に排除できるはずだが
-      state.template forEachOnBoard<P,T,each_t>(eachOnBoard);
+      state.template forEachOnBoardPtypeStrict<P,T,each_t>(eachOnBoard);
     }
 
     template<Player P,class Action,bool noCapture>
