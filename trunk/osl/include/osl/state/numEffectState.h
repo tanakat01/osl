@@ -1,7 +1,7 @@
 /* numEffectState.h
  */
-#ifndef _NUM_EFFECT_STATE_H
-#define _NUM_EFFECT_STATE_H
+#ifndef OSL_NUM_EFFECT_STATE_H
+#define OSL_NUM_EFFECT_STATE_H
 
 #include "osl/effect/numSimpleEffect.h"
 #include "osl/mobility/kingMobility.h"
@@ -382,16 +382,19 @@ namespace osl
 	  return Piece::EMPTY();
 	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
-
-      /**
-       * 利きの数を2まで数える
-       * @return 0,1,2 (2の場合は2以上)
-       */
-      int countEffect2(Player player,Position target) const 
+      template <Ptype PTYPE>
+      const Piece effectPtypeStrict(Player attack, Position target) const
       {
-	assert(target.isOnBoard());
-	return std::min(2,countEffect(player,target));
+	mask_t mask=effectBit<PTYPE>(attack, target);
+	if (isPromoted(PTYPE)) 
+	  mask &= promoted.getMask<PTYPE>();
+	else
+	  mask &= ~(promoted.getMask<PTYPE>());
+	if (mask.none())
+	  return Piece::EMPTY();
+	return getPieceOf(mask.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       }
+
       /**
        * 利きの数を数える. 
        * targetが盤をはみ出してはいけない
@@ -413,32 +416,6 @@ namespace osl
 	const int all = effect.countEffect(player);
 	pins &= effect;
 	return all - pins.countBit();
-      }
-    private:
-      int countKingEffect(Player P, PieceMask pieces) const 
-      {
-	if (pieces.test(PtypeTable::getKingIndex(P)))
-	  return pieces.countBit2();
-	return pieces.none() ? 0 : 2;
-      }
-    public:
-      /**
-       * 玉の利きの有無とそれ以外の駒の利きを2まで数える
-       * @return 0 なにも利きなし, 1 玉の利きのみ, 2 それ以外の利きが1つ以上あり
-       */
-      int countKingEffect(Player P, Position target) const 
-      {
-	assert(target.isOnBoard());
-	const PieceMask pieces
-	  = getOnBoardMask(P) & getEffect(target);
-	return countKingEffect(P, pieces);
-      }
-      int countKingEffect(Player P, Position target, PieceMask dont_use) const 
-      {
-	assert(target.isOnBoard());
-	PieceMask pieces = getOnBoardMask(P);
-	pieces ^= dont_use;
-	return countKingEffect(P, pieces & getEffect(target));
       }
       /**
        * 利きがある時に1つだけpieceを返す．
@@ -498,35 +475,42 @@ namespace osl
 	}
       }
 
-      /** 
-       * pos にある駒を取る move を生成して action の member を呼び出す.
-       * @param action たとえば AlwaysMoveAction
-       */
+    private:
       template<Player P,class Action>
-      void forEachEffect(Position pos,Action & action) const
+      void forEachEffect(const PieceMask& pieces, Position pos,Action & action) const
       {
-	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 #if OSL_WORDSIZE == 64
-	mask_t mask=pieceMask.getMask(0);
+	mask_t mask=pieces.getMask(0);
 	while (mask.any())
 	{
 	  const int num=mask.takeOneBit();
 	  action.template doAction<P>(getPieceOf(num),pos);
 	}
 #elif OSL_WORDSIZE == 32
-	mask_t mask0=pieceMask.getMask(0);
+	mask_t mask0=pieces.getMask(0);
 	while (mask0.any())
 	{
 	  const int num=mask0.takeOneBit();
 	  action.template doAction<P>(getPieceOf(num),pos);
 	}
-	mask_t mask1=pieceMask.getMask(1);
+	mask_t mask1=pieces.getMask(1);
 	while (mask1.any())
 	{
 	  const int num=mask1.takeOneBit()+32;
 	  action.template doAction<P>(getPieceOf(num),pos);
 	}
 #endif
+      }      
+    public:
+      /** 
+       * pos への利きを持つ各駒に関して処理を行う.
+       * @param action たとえば AlwaysMoveAction
+       */
+      template<Player P,class Action>
+      void forEachEffect(Position pos,Action & action) const
+      {
+	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
+	forEachEffect<P,Action>(pieceMask, pos, action);
       }
       /** 
        * pos にある駒を取る move を生成して action の member を呼び出す.
@@ -538,27 +522,7 @@ namespace osl
       {
 	PieceMask pieceMask=getOnBoardMask(P)&getEffect(pos);
 	pieceMask &= ~pin;
-#if OSL_WORDSIZE == 64
-	mask_t mask=pieceMask.getMask(0);
-	while (mask.any())
-	{
-	  const int num=mask.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-#elif OSL_WORDSIZE == 32
-	mask_t mask0=pieceMask.getMask(0);
-	while (mask0.any())
-	{
-	  const int num=mask0.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-	mask_t mask1=pieceMask.getMask(1);
-	while (mask1.any())
-	{
-	  const int num=mask1.takeOneBit()+32;
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-#endif
+	forEachEffect<P,Action>(pieceMask, pos, action);
       }
 
       /** 
@@ -568,31 +532,9 @@ namespace osl
        */
       template<Player P,class Action>
       void forEachEffectNotBy(Position pos,Piece piece,Action & action) const {
-	PieceMask pieceMask=getOnBoardMask(P);
-	pieceMask.reset(piece.number());
-	PieceMask effectMask=(PieceMask)getEffect(pos);
-	pieceMask=(pieceMask&effectMask);
-#if OSL_WORDSIZE == 64
-	mask_t mask=pieceMask.getMask(0);
-	while (mask.any())
-	{
-	  int num=mask.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-#elif OSL_WORDSIZE == 32
-	mask_t mask0=pieceMask.getMask(0);
-	while (mask0.any())
-	{
-	  int num=mask0.takeOneBit();
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-	mask_t mask1=pieceMask.getMask(1);
-	while (mask1.any())
-	{
-	  int num=mask1.takeOneBit()+32;
-	  action.template doAction<P>(getPieceOf(num),pos);
-	}
-#endif
+	PieceMask pieces=getOnBoardMask(P)&getEffect(pos);
+	pieces.reset(piece.number());
+	forEachEffect<P,Action>(pieces, pos, action);
       }
 
       /** 
@@ -1472,7 +1414,7 @@ epilogue(state_t& s, Position from, Position to, Piece target,
   s.effects.mobilityTable = mobility_backup;
 }
 
-#endif /* _NUM_EFFECT_STATE_H */
+#endif /* OSL_NUM_EFFECT_STATE_H */
 // ;;; Local Variables:
 // ;;; mode:c++
 // ;;; c-basic-offset:2

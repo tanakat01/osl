@@ -9,24 +9,28 @@ namespace osl
 {
   namespace move_generator
   {
-    namespace promote{
+    namespace promote
+    {
       template<Player P,Ptype T,bool noCapture,Direction Dir>
-      class AlwaysPromoteDir{
+      class AllPromoteDir
+      {
 	template <class Action>
-	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
-				    Int2Type<true> /*isLong*/, Int2Type<true>){
-	  Position pos=p.position();
+	static void generateIfValid(const NumEffectState& state,Piece piece, Action& action, 
+				    Int2Type<true> /*isLong*/, Int2Type<true>)
+	{
+	  const Position from = piece.position();
+	  const Direction black_direction = longToShort(DirectionPlayerTraits<Dir,P>::directionByBlack);
+	  Position last = state.getMobility(black_direction, piece.number());
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
+	  assert(! last.isPieceStand());
 	  assert(!offset.zero());
-	  Position toPos=pos+offset;
-	  Piece p1=state.getPieceAt(toPos);
-	  while (p1.isEmpty()){
-	    action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
-	    toPos=toPos+offset;
-	    p1=state.getPieceAt(toPos);
+	  for (Position to=from+offset; to!=last; to+=offset) {
+	    assert(state.getPieceAt(to).isEmpty());
+	    action.simpleMove(from,to,PtypeFuns<T>::promotePtype,true,P);
 	  }
-	  if (!noCapture && p1.canMoveOn<P>()){
-	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
+	  const Piece last_piece = state.getPieceAt(last);
+	  if (!noCapture && last_piece.canMoveOn<P>()){
+	    action.unknownMove(from,last,last_piece,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
 	// short move
@@ -63,51 +67,55 @@ namespace osl
        * 指定した駒が常にpromote可能な場合にpromoteする動きを作る
        */
       template<Player P,Ptype T,bool noCapture>
-      class AlwaysPromote{
+      class AllPromote{
       public:
 	template<class Action>
 	static void generate(NumEffectState const& state,Piece p,Action& action){
-	  AlwaysPromoteDir<P,T,noCapture,UL>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,U>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,UR>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,L>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,R>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,DL>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,D>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,DR>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,UUL>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,UUR>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_UL>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_U>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_UR>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_L>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_R>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_DL>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_D>::generate(state,p,action);
-	  AlwaysPromoteDir<P,T,noCapture,LONG_DR>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,UL>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,U>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,UR>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,L>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,R>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,DL>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,D>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,DR>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,UUL>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,UUR>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_UL>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_U>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_UR>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_L>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_R>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_DL>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_D>::generate(state,p,action);
+	  AllPromoteDir<P,T,noCapture,LONG_DR>::generate(state,p,action);
 	}
       };
       template<Player P,Ptype T,bool noCapture,Direction Dir>
-      class MayPromoteDir{
+      class MayPromoteDir
+      {
 	template <class Action>
-	static void generateIfValid(const NumEffectState& state,Piece p, Action& action, 
-				    Int2Type<true> /*isLong*/, Int2Type<true>){
-	  /**
-	   * 効率的な実装ではない
-	   */
-	  Position pos=p.position();
+	static void generateIfValid(const NumEffectState& state,Piece piece, Action& action, 
+				    Int2Type<true> /*isLong*/, Int2Type<true>)
+	{
+	  const Position from = piece.position();
+	  const Direction black_direction = longToShort(DirectionPlayerTraits<Dir,P>::directionByBlack);
+	  Position last = state.getMobility(black_direction, piece.number());
 	  const Offset offset=DirectionPlayerTraits<Dir,P>::offset();
-	  assert(!offset.zero());
-	  Position toPos=pos+offset;
-	  Piece p1=state.getPieceAt(toPos);
-	  while (p1.isEmpty()){
-	    if (toPos.canPromote<P>())
-	      action.simpleMove(pos,toPos,PtypeFuns<T>::promotePtype,true,P);
-	    toPos=toPos+offset;
-	    p1=state.getPieceAt(toPos);
+	  assert(! last.isPieceStand());
+	  assert(! offset.zero());
+
+	  const Piece last_piece = state.getPieceAt(last);
+	  if (!noCapture && last_piece.canMoveOn<P>()){
+	    if (! last.canPromote<P>())
+	      return;
+	    action.unknownMove(from,last,last_piece,PtypeFuns<T>::promotePtype,true,P);
 	  }
-	  if (!noCapture && p1.canMoveOn<P>() && toPos.canPromote<P>()){
-	    action.unknownMove(pos,toPos,p1,PtypeFuns<T>::promotePtype,true,P);
+	  for (Position to=last-offset; to!=from; to-=offset) {
+	    assert(state.getPieceAt(to).isEmpty());
+	    if (! to.canPromote<P>())
+	      return;
+	    action.simpleMove(from,to,PtypeFuns<T>::promotePtype,true,P);
 	  }
 	}
 	// short move
@@ -168,7 +176,7 @@ namespace osl
 	  assert(! p.isPromoted());
 	  if (PtypePlayerTraits<T,P>::mayPromote(p.position())){
 	    if (p.position().template canPromote<P>()){
-	      AlwaysPromote<P,T,noCapture>::generate(state,p,action);
+	      AllPromote<P,T,noCapture>::generate(state,p,action);
 	    }
 	    else{
 	      MayPromote<P,T,noCapture>::generate(state,p,action);

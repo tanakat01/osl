@@ -17,11 +17,11 @@ namespace osl
       CArray<unsigned char,4> uc;
     }  __attribute__((aligned(4)));
     /**
-     * 駒毎に指定の方向の利きを持つ最後のPosition
+     * 駒毎に指定の方向の利きを持つ最後のPosition.
      * 自分の駒への利きも含む
      * EDGEまでいく
      * 方向は「黒」から見た方向に固定
-     * そもそもそちらに利きがない場合はSTANDにある場合は0
+     * そもそもそちらに利きがない場合やSTANDにある場合は0
      */
     class MobilityContent
     {
