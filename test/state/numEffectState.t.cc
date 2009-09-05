@@ -47,7 +47,6 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCountEffect2);
   CPPUNIT_TEST(testCountEffect);
   CPPUNIT_TEST(testCountEffectPin);
-  CPPUNIT_TEST(testCountKingEffect);
   CPPUNIT_TEST(testKingCanBeCaptured);
 
   CPPUNIT_TEST(testCsaFiles);
@@ -91,7 +90,6 @@ public:
   void testCountEffect2();
   void testCountEffect();
   void testCountEffectPin();
-  void testCountKingEffect();
   void testKingCanBeCaptured();
   void testCsaFiles();
 
@@ -666,16 +664,15 @@ void EffectTest::testCountEffect2()
     "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
     "+\n").getInitialState();
   state_t ne_state(state);
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect2(BLACK, Position(7,7)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect2(BLACK, Position(6,6)));
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect2(BLACK, Position(5,6)));
-  CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect2(BLACK, Position(6,5)));
-  
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect2(WHITE, Position(7,3)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countEffect2(WHITE, Position(7,5)));
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect2(WHITE, Position(6,5)));
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect2(WHITE, Position(5,5)));
-  CPPUNIT_ASSERT_EQUAL(0, ne_state.countEffect2(WHITE, Position(4,5)));
+  CPPUNIT_ASSERT_EQUAL(2, std::min(2, ne_state.countEffect(BLACK, Position(7,7))));
+  CPPUNIT_ASSERT_EQUAL(2, std::min(2, ne_state.countEffect(BLACK, Position(6,6))));
+  CPPUNIT_ASSERT_EQUAL(1, std::min(2, ne_state.countEffect(BLACK, Position(5,6))));
+  CPPUNIT_ASSERT_EQUAL(0, std::min(2, ne_state.countEffect(BLACK, Position(6,5))));
+  CPPUNIT_ASSERT_EQUAL(2, std::min(2, ne_state.countEffect(WHITE, Position(7,3))));
+  CPPUNIT_ASSERT_EQUAL(2, std::min(2, ne_state.countEffect(WHITE, Position(7,5))));
+  CPPUNIT_ASSERT_EQUAL(1, std::min(2, ne_state.countEffect(WHITE, Position(6,5))));
+  CPPUNIT_ASSERT_EQUAL(1, std::min(2, ne_state.countEffect(WHITE, Position(5,5))));
+  CPPUNIT_ASSERT_EQUAL(0, std::min(2, ne_state.countEffect(WHITE, Position(4,5))));
 }
 
 void EffectTest::testCountEffect()
@@ -725,31 +722,6 @@ void EffectTest::testCountEffectPin()
   PieceMask pin;
   pin.set(ne_state.getPieceOnBoard(Position(7,8)).number());
   CPPUNIT_ASSERT_EQUAL(1, ne_state.countEffect(BLACK, Position(7,7), pin));
-}
-
-void EffectTest::testCountKingEffect()
-{
-  NumEffectState state=CsaString(
-    "P1-KY-KE * -KI * -KI-GI-KE-KY\n"
-    "P2 * -HI *  *  *  *  * -KA * \n"
-    "P3-FU-FU * -FU-FU-FU-FU-FU-FU\n"
-    "P4 *  * -FU-GI *  *  * -OU * \n"
-    "P5 *  *  *  *  *  *  *  *  * \n"
-    "P6 *  * +FU *  *  *  *  *  * \n"
-    "P7+FU+FU * +FU+FU+FU+FU+FU+FU\n"
-    "P8 * +KA+KI *  *  *  * +HI * \n"
-    "P9+KY+KE+GI * +OU+KI+GI+KE+KY\n"
-    "+\n").getInitialState();
-  state_t ne_state(state);
-  CPPUNIT_ASSERT_EQUAL(0, ne_state.countKingEffect(BLACK, Position(6,5)));
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countKingEffect(BLACK, Position(6,9)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countKingEffect(BLACK, Position(4,8)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countKingEffect(BLACK, Position(3,8)));
-  
-  CPPUNIT_ASSERT_EQUAL(0, ne_state.countKingEffect(WHITE, Position(2,6)));
-  CPPUNIT_ASSERT_EQUAL(1, ne_state.countKingEffect(WHITE, Position(2,5)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countKingEffect(WHITE, Position(3,4)));
-  CPPUNIT_ASSERT_EQUAL(2, ne_state.countKingEffect(WHITE, Position(4,4)));
 }
 
 void EffectTest::testKingCanBeCaptured()
