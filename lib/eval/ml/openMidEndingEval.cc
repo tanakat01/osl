@@ -315,6 +315,8 @@ bool osl::eval::ml::OpenMidEndingEval::setUp(const char *filename)
   read_count += setUpOne<King25EffectCountCombinationY>(is);
   read_count += setUpOne<RookPromoteDefenseRookH>(is);
   read_count += setUpOne<BishopHeadX>(is);
+  read_count += setUpOne<PawnDropNonDrop>(is);
+  read_count += setUpOne<PawnStateKingRelative>(is);
 
   initialized_flag = is;
   if (!initialized_flag)
@@ -899,7 +901,7 @@ OpenMidEndingEval::updateSub(const NumEffectState &new_state, Move last_move)
   PiecePairKing::evalWithUpdateBang<P>(new_state, last_move,
 				       piece_pair_king_value);
   pawn_drop = PawnDropBoth::evalWithUpdate<P>(new_state,
-					   last_move, pawn_drop);
+					      last_move, pawn_drop);
 
   ptypex = PtypeX::evalWithUpdate<P>(new_state, last_move, ptypex);
   ptypey = PtypeY::evalWithUpdate<P>(new_state, last_move, ptypey);

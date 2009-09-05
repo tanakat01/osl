@@ -39,13 +39,18 @@ namespace osl
 	friend class PawnDropPawnStand;
 	friend class PawnDropPawnStandX;
 	friend class PawnDropPawnStandY;
+	friend class PawnDropNonDrop;
+	friend class PawnStateKingRelative;
       private:
+	enum { BOTH_ON_BOARD, SELF_ON_BOARD, OPP_ON_BOARD, BOTH_ON_STAND };
 	static CArray<MultiInt, 9> attack_table, defense_table;
 	static CArray<MultiInt, 81> attack_y_table, defense_y_table;
 	static CArray<MultiInt, 90> x_table;
 	static CArray<MultiInt, 18> stand_table;
 	static CArray<MultiInt, 90> x_stand_table;
 	static CArray<MultiInt, 162> y_stand_table;
+	static CArray<MultiInt, 10> drop_non_drop_table;
+	static CArray<MultiInt, 36> state_king_relative_table;
 	template <Player Owner>
 	static int indexY(const Piece king, int x)
 	{
@@ -111,10 +116,10 @@ namespace osl
 	  }
 
 	  MultiInt result(last_value);
-	  const Position king_bw[2] = { state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() };
-	  const Position kings[2] = { king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] };
-	  const Piece king_piece[2] = { state.getKingPiece(P),
-					state.getKingPiece(alt(P)) };
+	  const CArray<Position, 2> king_bw = {{ state.getKingPosition<BLACK>(), state.getKingPosition<WHITE>() }};
+	  const CArray<Position, 2> kings = {{ king_bw[playerToIndex(P)], king_bw[playerToIndex(alt(P))] }};
+	  const CArray<Piece, 2> king_piece = {{ state.getKingPiece(P),
+						 state.getKingPiece(alt(P)) }};
 	  if (moved.oldPtype() == PAWN) 
 	  {
 	    if (moved.isDrop())
@@ -128,6 +133,74 @@ namespace osl
 
 	      const int attack_index_y = indexY<altP>(king_piece[1], moved.to().x());
 	      const int defense_index_y = indexY<P>(king_piece[0], moved.to().x());
+	      const int index_x = (moved.to().x() > 5 ? 10 -
+				   moved.to().x() : moved.to().x());
+	      if (state.isPawnMaskSet<altP>(moved.to().x()))
+	      {
+		if (P == BLACK)
+		{
+		  result -= drop_non_drop_table[index_x - 1 + 5];
+		  result += drop_non_drop_table[index_x - 1];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		}
+		else
+		{
+		  result -= drop_non_drop_table[index_x - 1];
+		  result += drop_non_drop_table[index_x - 1 + 5];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		}
+		result +=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() -
+						     moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+		result -=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() -
+						     moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+	      }
+	      else
+	      {
+		result -=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() -
+						     moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+		result +=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() -
+						     moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+		if (P == BLACK)
+		{
+		  result += drop_non_drop_table[index_x - 1];
+		  result -= drop_non_drop_table[index_x - 1 + 5];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		}
+		else
+		{
+		  result += drop_non_drop_table[index_x - 1 + 5];
+		  result -= drop_non_drop_table[index_x - 1];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		}
+	      }
 	      if (P == BLACK)
 	      {
 		result -= value(attack_index, defense_index, attack_index_y, 
@@ -179,6 +252,82 @@ namespace osl
 				       defense_index_y, attack_index_x, defense_index_x);
 		}
 	      }
+	      const int index_x = (moved.to().x() > 5 ? 10 -
+				   moved.to().x() : moved.to().x());
+	      if (state.isPawnMaskSet<altP>(moved.to().x()))
+	      {
+		result -=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+		result +=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+		if (P == BLACK)
+		{
+		  result += drop_non_drop_table[index_x - 1 + 5];
+		  result -= drop_non_drop_table[index_x - 1];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		}
+		else
+		{
+		  result += drop_non_drop_table[index_x - 1];
+		  result -= drop_non_drop_table[index_x - 1 + 5];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		}
+	      }
+	      else
+	      {
+		result +=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+		result -=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+		if (captured == PAWN)
+		{
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      BOTH_ON_BOARD * 9];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      BOTH_ON_BOARD * 9];
+		}
+		else
+		{
+		  if (P == BLACK)
+		  {
+		    result -= drop_non_drop_table[index_x - 1];
+		    result += drop_non_drop_table[index_x - 1 + 5];
+		    result -=
+		      state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+						SELF_ON_BOARD * 9];
+		    result +=
+		      state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+						OPP_ON_BOARD * 9];
+		  }
+		  else
+		  {
+		    result -= drop_non_drop_table[index_x - 1 + 5];
+		    result += drop_non_drop_table[index_x - 1];
+		    result -=
+		      state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+						OPP_ON_BOARD * 9];
+		    result +=
+		      state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+						SELF_ON_BOARD * 9];
+		  }
+		}
+	      }
 	    }
 	  }
 
@@ -212,6 +361,79 @@ namespace osl
 				     defense_index_y, attack_index_x, defense_index_x);
 	      }
 	    }
+	    if (!(moved.ptype() == PPAWN && moved.isPromote())) // promote is already handled above
+	    {
+	      const int index_x =
+		(moved.to().x() > 5 ? 10 - moved.to().x() : moved.to().x());
+	      if (state.isPawnMaskSet<P>(moved.to().x()))
+	      {
+		result -=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() -
+						     moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+		result +=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() -
+						     moved.to().x()) +
+					    BOTH_ON_BOARD * 9];
+		if (P == BLACK)
+		{
+		  result += drop_non_drop_table[index_x - 1];
+		  result -= drop_non_drop_table[index_x - 1 + 5];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() -
+						       moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() -
+						       moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		}
+		else
+		{
+		  result += drop_non_drop_table[index_x - 1 + 5];
+		  result -= drop_non_drop_table[index_x - 1];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() -
+						       moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() -
+						       moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		}
+	      }
+	      else
+	      {
+		if (P == BLACK)
+		{
+		  result -= drop_non_drop_table[index_x - 1 + 5];
+		  result += drop_non_drop_table[index_x - 1];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		}
+		else
+		{
+		  result -= drop_non_drop_table[index_x - 1];
+		  result += drop_non_drop_table[index_x - 1 + 5];
+		  result -=
+		    state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					      SELF_ON_BOARD * 9];
+		  result +=
+		    state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					      OPP_ON_BOARD * 9];
+		}
+		result +=
+		  state_king_relative_table[std::abs(king_bw[BLACK].x() - moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+		result -=
+		  state_king_relative_table[std::abs(king_bw[WHITE].x() - moved.to().x()) +
+					    BOTH_ON_STAND * 9];
+	      }
+	    }
 	  }
 	  return result;
 	}
@@ -240,6 +462,20 @@ namespace osl
       {
       public:
 	enum { ONE_DIM = 162, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PawnDropNonDrop
+      {
+      public:
+	enum { ONE_DIM = 10, DIM = ONE_DIM * EvalStages };
+	static void setUp(const Weights &weights);
+      };
+
+      class PawnStateKingRelative
+      {
+      public:
+	enum { ONE_DIM = 36, DIM = ONE_DIM * EvalStages };
 	static void setUp(const Weights &weights);
       };
 
