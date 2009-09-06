@@ -55,7 +55,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	$(patsubst %.o,move_generator/%.o,$(MOVE_GENERATOR_OBJS)) \
 	$(patsubst %.o,move_classifier/%.o,$(MOVE_CLASSIFIER_OBJS)) \
 	$(patsubst %.o,move_order/%.o,$(MOVE_ORDER_OBJS)) \
-	move_action/safeFilter.t.o \
+	move_action/safeFilter.t.o move_action/shouldPromoteFilter.t.o \
 	$(patsubst %.o,effect_util/%.o,$(EFFECT_UTIL_OBJS)) \
 	$(patsubst %.o,threatmate/%.o,$(THREATMATE_OBJS)) \
 	$(patsubst %.o,mobility/%.o,$(MOBILITY_OBJS)) \

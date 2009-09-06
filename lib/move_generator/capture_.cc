@@ -30,8 +30,11 @@ namespace osl
     escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
     template void Capture<WHITE>::
     escapeByCapture<Store>(NumEffectState const&, Position, Piece, Store&);
-    template void osl::move_generator::Capture<(osl::Player)0>::generate<move_action::Store>(NumEffectState const&, osl::Position, osl::move_action::Store&);
-    template void osl::move_generator::Capture<(osl::Player)-1>::generate<move_action::Store>(NumEffectState const&, osl::Position, osl::move_action::Store&);
+    template void Capture<BLACK>::generate<Store>(NumEffectState const&, Position, Store&);
+    template void Capture<WHITE>::generate<Store>(NumEffectState const&, Position, Store&);
+
+    template void Capture<BLACK>::generateShouldPromote<Store>(NumEffectState const&, Position, Store&);
+    template void Capture<WHITE>::generateShouldPromote<Store>(NumEffectState const&, Position, Store&);
   } // namespace move_generator
 } // namespace osl
 // ;;; Local Variables:

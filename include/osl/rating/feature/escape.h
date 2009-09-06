@@ -35,7 +35,7 @@ namespace osl
       {
 	return move.oldPtype() == self
 	  && ! move.isDrop()
-	  && EffectUtil::cheapestPiece(alt(move.player()), state, move.from()).ptype()== attack;
+	  && state.findCheapThreat(alt(move.player()), move.from()).ptype()== attack;
       }
     };
 

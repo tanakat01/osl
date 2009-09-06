@@ -304,11 +304,10 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   if (in_quiesce)
     return quiesceCapture<P>(state, last_to);
 
-  move_generator::Capture<P>::generate(state, last_to, store);
+  move_generator::Capture<P>::generateShouldPromote(state, last_to, store);
   assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
-    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
-      continue;
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
     const int prob = feature_set().logProbTakeBack(state, env, *p);
 #ifdef OSL_SMP
     if (! p->isDrop() && p->ptype() != KING
@@ -336,7 +335,7 @@ namespace osl
     {
       const Piece p = state.getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
       assert(p.isOnBoardByOwner<PlayerTraits<P>::opponent>());
-      move_generator::Capture<P>::generate(state, p.position(), store);
+      move_generator::Capture<P>::generateShouldPromote(state, p.position(), store);
     }
   }
 }
@@ -359,8 +358,7 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
   
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     const Move m = *p;
-    if (ShouldPromoteCut::canIgnoreMove<P>(m))
-      continue;
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
 #ifdef SAFE_MOVE_ONLY
     if (! m.isDrop() && m.ptype() != KING
 	&& env.my_pin.test(state.getPieceOnBoard(m.from()).number())) {
