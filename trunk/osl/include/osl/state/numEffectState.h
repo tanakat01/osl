@@ -584,6 +584,15 @@ namespace osl
 	pieces &= ~ignore;
 	return selectCheapPiece(pieces & getEffect(square));
       }
+      const Piece findThreatNotBy(Player P, Position square, const PieceMask& ignore) const 
+      {
+	PieceMask pieces = getOnBoardMask(P);
+	pieces &= ~ignore;
+	pieces &= getEffect(square);
+	if (pieces.none())
+	  return Piece::EMPTY();
+	return getPieceOf(pieces.takeOneBit());
+      }
 
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 

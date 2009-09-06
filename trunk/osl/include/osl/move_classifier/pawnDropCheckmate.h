@@ -10,6 +10,7 @@
 #include "osl/piece.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/state/numEffectState.h"
+#include "osl/checkmate/king8Info.h"
 namespace osl
 {
   namespace move_classifier
@@ -48,6 +49,8 @@ namespace osl
 	  return false;
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))
+	  return false;
+	if (state.king8Info(Opponent).liberty() != 0)
 	  return false;
 	// 玉以外の駒で取れない
 	if (EffectUtil::template safeCaptureNotByKing<Opponent>
