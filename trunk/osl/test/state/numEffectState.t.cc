@@ -493,18 +493,18 @@ void EffectTest::testHasMultipleEffectBy()
 void EffectTest::testHasEffectPiece()
 {
   {
-    Piece p=eState.hasEffectPiece(WHITE,Position(5,7));
+    Piece p=eState.findCheapThreat(WHITE,Position(5,7));
     CPPUNIT_ASSERT(p==eState.getPieceAt(Position(7,9)));
   }
   {
     // 2,3への利きはどちらでも良し
-    Piece p=eState.hasEffectPiece(WHITE,Position(2,3));
+    Piece p=eState.findCheapThreat(WHITE,Position(2,3));
     CPPUNIT_ASSERT(p==eState.getPieceAt(Position(2,2)) ||
 		   p==eState.getPieceAt(Position(3,2)));
   }
   {
     //利きがない場合は呼んで良い
-    Piece p=eState.hasEffectPiece(WHITE,Position(5,9));
+    Piece p=eState.findCheapThreat(WHITE,Position(5,9));
     CPPUNIT_ASSERT(p==Piece::EMPTY());
   }
 }

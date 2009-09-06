@@ -1647,14 +1647,13 @@ takeBackValue(int alpha, int beta, eval_t const& ev, Move last_move)
   const Position last_to = last_move.to();
   MoveVector moves;
   const Piece last_move_piece = state.state().getPieceOnBoard(last_to);
-  const Piece king_attack_piece = state.state().hasEffectPiece(alt(P), state.state().getKingPosition(P));
-  const bool check_by_lance = (king_attack_piece.ptype() == LANCE);
   int cur_val;
-  if (king_attack_piece != Piece::EMPTY())
+  if (state.state().inCheck())
   {
+    const bool check_by_lance = state.state().hasEffectByPtypeStrict<LANCE>
+      (alt(P), state.state().getKingPosition<P>());
     const bool has_safe_move
-      = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves,
-						     check_by_lance);
+      = QuiescenceGenerator<P>::escapeKingInTakeBack(state.state(), moves, check_by_lance);
     cur_val = (has_safe_move 
 	       ? currentValueWithLastThreat(ev, last_move_piece) 
 	       : base_t::winByCheckmate(alt(P)));

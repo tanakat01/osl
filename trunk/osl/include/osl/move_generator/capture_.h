@@ -26,6 +26,9 @@ namespace osl
       template<class Action>
       static void generate(const NumEffectState& state,Position target,
 			   Action& action);
+      template<class Action>
+      static void generateShouldPromote(const NumEffectState& state,Position target,
+					Action& action);
       /**
        * @param target 取る駒の位置 (can be empty)
        * @param piece  この駒以外で取る

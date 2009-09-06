@@ -372,7 +372,7 @@ static void testMoveFile(const std::string& fileName){
 	Position pos=p.position();
 	if (neState.hasEffectBy(alt(neState.getTurn()),pos)){
 	  //
-	  Piece p1=neState.hasEffectPiece(alt(neState.getTurn()),pos);
+	  Piece p1=neState.findCheapThreat(alt(neState.getTurn()),pos);
 	  //
 	  MoveVector escapeMoves, escape_cheap;
 	  Store storeEscape(escapeMoves), store_cheap(escape_cheap);

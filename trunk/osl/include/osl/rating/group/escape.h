@@ -43,7 +43,7 @@ namespace osl
 	  return -1;
 	const int progress8 = env.progress.value()/2;
 	const Ptype self = move.oldPtype();
-	const Ptype attack = EffectUtil::cheapestPiece(alt(move.player()), state, move.from()).ptype();
+	const Ptype attack = state.findCheapThreat(alt(move.player()), move.from()).ptype();
 	const int index = (self-PTYPE_PIECE_MIN)*(PTYPE_MAX+1-PTYPE_MIN)+attack;
 	return index*8 + progress8;
       }

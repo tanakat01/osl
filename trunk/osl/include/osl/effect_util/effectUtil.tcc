@@ -2,8 +2,6 @@
 #define _EFFECTUTIL_TCC
 
 #include "osl/effect_util/effectUtil.h"
-#include "osl/effect_action/selectCheapest.h"
-#include "osl/effect_action/selectPromotable.h"
 #include "osl/effect_action/storePiece.h"
 #include "osl/move_classifier/kingOpenMove.h"
 #include "osl/container/pieceVector.h"
@@ -100,15 +98,6 @@ forEachEffectOfPtypeO(const NumEffectState& state, Position from, PtypeO ptypeo,
       (state, from, getPtype(ptypeo), f);
 }
 
-template <class Function, bool InterestEmpty>
-void osl::effect_util::EffectUtil::
-forEachEffectOfMove(const NumEffectState& state, Move move, Function& f)
-{
-  const PtypeO ptypeo = move.ptypeO();
-  const Position from = move.to();
-  forEachEffectOfPtypeO<Function,InterestEmpty>(state, from, ptypeo, f);
-}
-
 struct osl::effect_util::EffectUtil::SafeCapture
 {
   const NumEffectState& state;
@@ -137,41 +126,6 @@ osl::effect_util::EffectUtil::safeCaptureNotByKing(const NumEffectState& state, 
   state.template forEachEffectNotBy<P>(target, king, safe_captures);
   
   return safe_captures.safe_one;
-}
-
-template<osl::Player P>
-bool
-osl::effect_util::EffectUtil::isOpenAttackMove(const NumEffectState& state, Position target,Position from, Position to)
-{
-  assert(P==state.getTurn());
-  assert(!from.isPieceStand());
-  assert(!target.isPieceStand());
-  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(target,from));
-  if(offset.zero() ||
-     offset==Board_Table.getShortOffsetNotKnight(Offset32(target,to)))
-    return false;
-  if(!state.isEmptyBetween(from,target,offset,false)) return false;
-  Position pos=from;
-  Piece p;
-  for(pos-=offset;(p=state.getPieceAt(pos)).isEmpty();pos-=offset){
-    assert(pos.isOnBoard());
-  }
-  if (!p.isOnBoardByOwner<P>())
-    return false;
-  return Ptype_Table.getEffect(p.ptypeO(),pos,target).hasEffect();
-}
-
-template<osl::Player P>
-bool
-osl::effect_util::EffectUtil::isAddEffectMove(const NumEffectState& state, Position target,Move move)
-{
-  assert(P==state.getTurn());
-  assert(P==move.player());
-  PtypeO ptypeo=move.ptypeO();
-  Position to=move.to();
-  if(state.hasEffectFromTo(ptypeo,to,target)) return true;
-  if(isOpenAttackMove<P>(state,target,move.from(),move.to())) return true;
-  return false;
 }
 
 #endif /* _EFFECTUTIL_TCC */

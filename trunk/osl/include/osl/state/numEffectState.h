@@ -418,50 +418,6 @@ namespace osl
 	return all - pins.countBit();
       }
       /**
-       * 利きがある時に1つだけpieceを返す．
-       * ない時はPiece::EMPTY()を返す
-       * @param P(template) 攻撃側
-       * @param p ターゲットの位置
-       */
-      template<Player P> 
-      Piece hasEffectPiece(Position p) const
-      {
-	assert(p.isOnBoard());
-#if OSL_WORDSIZE == 64
-	const PieceMask pieceMask=getOnBoardMask(P)&getEffect(p);
-	if (pieceMask.none()) return Piece::EMPTY();
-	return getPieceOf(pieceMask.getMask(0).bsf());
-#elif OSL_WORDSIZE == 32
-	const PieceMask& onBoardMask=getOnBoardMask(P);
-	mask_t mask0=onBoardMask.getMask(0);
-	NumBitmapEffect effect=getEffect(p);
-	mask0&=effect.getMask(0);
-	if (mask0.any())
-	{
-	  return getPieceOf(mask0.bsf());
-	}
-	else{
-	  mask_t mask1=effect.getMask(1);
-	  mask1|=(mask1>>8);
-	  mask1&=onBoardMask.getMask(1);
-	  if (mask1.any())
-	  {
-	    int num=mask1.bsf()+32;
-	    assert(32<=num && num<=39);
-	    return getPieceOf(num);
-	  }
-	  else{
-	    return Piece::EMPTY();
-	  }
-	}
-#endif
-      }
-      Piece hasEffectPiece(Player pl,Position pos) const
-      {
-	if (pl==BLACK) return hasEffectPiece<BLACK>(pos);
-	else return hasEffectPiece<WHITE>(pos);
-      }
-      /**
        * @param P 攻撃側
        * @param Type 攻撃駒
        */
@@ -602,49 +558,12 @@ namespace osl
 	  return false;
 #endif
       }
-
+    private:
       /**
        * 利きの中から安そうな駒を選ぶ
        */
-      const Piece selectCheapPiece(PieceMask effect) const
-      {
-	if (! effect.any())
-	  return Piece::EMPTY();
-	mask_t pieces = effect.selectBit<PAWN>(), ppieces;
-	if (pieces.any()) 
-	{
-	  ppieces = pieces & promoted.getMask<PAWN>();
-	  pieces &= ~ppieces;
-	  if (pieces.any())
-	    return getPieceOf(pieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
-	  return getPieceOf(ppieces.bsf()+PtypeFuns<PAWN>::indexNum*32);
-	}
-	pieces = effect.selectBit<LANCE>();
-	if (pieces.any()) 
-	{
-	  ppieces = pieces & promoted.getMask<LANCE>();
-	  pieces &= ~ppieces;
-	  if (pieces.any())
-	    return getPieceOf(pieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
-	  return getPieceOf(ppieces.bsf()+PtypeFuns<LANCE>::indexNum*32);
-	}
-	mask_t king = effect.selectBit<KING>();
-	effect.clearBit<KING>();
-	if (effect.none())
-	  return getPieceOf(king.bsf()+PtypeFuns<KING>::indexNum*32);
-	// depends on current piece numbers: <FU 0>, KE 18, GI 22, KI 26, <OU 30>, <KY 32>, KA 36, HI 38, 
-#if OSL_WORDSIZE == 64
-	const int index = 0;
-#else
-	const int index = effect.getMask(0).any() ? 0 : 1;
-#endif
-	ppieces = effect.getMask(index) & promoted.getMask(index);
-	pieces = effect.getMask(index) & ~ppieces;
-	const int num = pieces.any() 
-	  ? (ppieces.any() ? std::min(pieces.bsf(),ppieces.bsf()) : pieces.bsf()) 
-	  : ppieces.bsf();
-	return getPieceOf(num + index*32);
-      }
+      const Piece selectCheapPiece(PieceMask effect) const;
+    public:
       /**
        * @param P - 利きをつけている側のプレイヤ
        * @param square - 調査する場所
@@ -652,7 +571,7 @@ namespace osl
        */
       const Piece findCheapThreat(Player P, Position square) const 
       {
- return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
+	return selectCheapPiece(getOnBoardMask(P) & getEffect(square));
       }
       /**
        * @param P - 利きをつけている側のプレイヤ

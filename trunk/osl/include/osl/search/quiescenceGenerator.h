@@ -134,15 +134,12 @@ void osl::search::QuiescenceGenerator<P>::
 capture(const NumEffectState& state, Position target, MoveVector& moves)
 {
   using namespace move_action;
-  MoveVector all_moves;
-  Store store(all_moves);
-  move_generator::Capture<P>::generate(state, target, store);
-  for (MoveVector::const_iterator p=all_moves.begin(); p!=all_moves.end(); ++p)
-  {
-    if (ShouldPromoteCut::canIgnoreMove<P>(*p))
-      continue;
-    moves.push_back(*p);
-  }
+  Store store(moves);
+  move_generator::Capture<P>::generateShouldPromote(state, target, store);
+#ifndef NDEBUG
+  for (MoveVector::const_iterator p=moves.begin(); p!=moves.end(); ++p)
+    assert(! ShouldPromoteCut::canIgnoreMove<P>(*p));
+#endif
 }
 
 template <osl::Player P> 

@@ -5,6 +5,7 @@
 
 #include "osl/move_generator/capture_.h"
 #include "osl/effect_action/alwaysMove.h"
+#include "osl/move_action/shouldPromoteFilter.h"
 #include "osl/player.h"
 
 namespace osl
@@ -21,6 +22,18 @@ namespace osl
       assert(target.isOnBoard());
       AlwaysMove<Action> captureAction(state, action);
       state.template forEachEffect<P,AlwaysMove<Action> >(target,captureAction);
+    }
+
+    template<Player P>
+    template<class Action>
+    void Capture<P>::
+    generateShouldPromote(const NumEffectState& state,Position target,Action& base)
+    {
+      assert(target.isOnBoard());
+      typedef AlwaysMove<move_action::ShouldPromoteFilter<P, Action> > filter_t;
+      move_action::ShouldPromoteFilter<P, Action> action(state, base);
+      filter_t filter(state, action);
+      state.template forEachEffect<P, filter_t>(target, filter);
     }
 
     template<Player P>

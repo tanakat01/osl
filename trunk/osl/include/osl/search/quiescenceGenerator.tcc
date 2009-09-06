@@ -239,7 +239,7 @@ escapeNormalPiece(const NumEffectState& state,
   MoveVector all_moves;
   Store store(all_moves);
   const Piece attack_piece
-    = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape.position());
+    = state.findCheapThreat(alt(P), escape.position());
   const int attack_ptype_value 
     = eval::Ptype_Eval_Table.value(unpromote(attack_piece.ptype()));
   const Position escape_from = escape.position();
@@ -333,9 +333,8 @@ escapeNormalPiece(const NumEffectState& state,
   if (state.hasEffectByPtype<BISHOP>(alt(P), escape_from)
       && state.hasPieceOnStand<BISHOP>(P))
   {
-    const Piece bishop
-      = state.hasEffectPiece<PlayerTraits<P>::opponent>(escape_from);
-    if (bishop.ptype() == BISHOP)
+    const Piece bishop = state.effectPtype<BISHOP>(alt(P), escape_from);
+    assert(unpromote(bishop.ptype()) == BISHOP);
     {
       Position p = bishop.position();
       const Offset offset = Board_Table.getShortOffset(Offset32(p,escape_from));
@@ -1124,7 +1123,7 @@ attackWithKnight(const NumEffectState& state, PieceMask pins,
   if (defense == 1 
       && (attack == 1 || (has_knight && attack == 0)))
   {
-    const Piece gold = state.hasEffectPiece(alt(P), attack_from);
+    const Piece gold = state.effectPtype<GOLD>(alt(P), attack_from);
     if (gold.ptype() == GOLD)
     {
       // 取ると敵の金の守りが外れる
@@ -1304,14 +1303,14 @@ attackSilverWithPawn(const NumEffectState& state, PieceMask pins,
 	continue;
       MoveVector candidate;
       move_action::Store store(candidate);
-      move_generator::Capture<P>::generate(state, side[i], store);
+      move_generator::Capture<P>::generateShouldPromote(state, side[i], store);
       for (MoveVector::const_iterator q=candidate.begin(); q!=candidate.end();
 	   ++q) {
 	if (q->isPromote() 
 	    || state.hasEffectByPiece(state.getPieceOnBoard(q->from()),
-				      p.position())
-	    || ShouldPromoteCut::canIgnoreMove<P>(*q))
+				      p.position()))
 	  continue;
+	assert(! ShouldPromoteCut::canIgnoreMove<P>(*q));
 	moves.push_back(*q);
       }
     }
