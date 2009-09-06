@@ -6,7 +6,7 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/eval/progressEval.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/misc/perfmon.h"
 
 #include <iostream>
@@ -21,12 +21,12 @@ void qsearch(const char *filename);
 
 void usage(const char *program_name)
 {
-  std::cerr << program_name << " [-d depth] [-s skip] [-v] csafiles\n";
+  std::cerr << program_name << " [-d depth] [-s skip] [-v] [-p] csafiles\n";
   exit(1);
 }
 
 int depth = -2;
-bool verbose = false;
+bool verbose = false, problem_solving = false;
 size_t skip_first = 0;
 
 void qsearch(const char *filename);
@@ -39,13 +39,15 @@ int main(int argc, char **argv)
   extern char *optarg;
   extern int optind;
   char c;
-  while ((c = getopt(argc, argv, "d:s:vh")) != EOF)
+  while ((c = getopt(argc, argv, "d:s:pvh")) != EOF)
   {
     switch(c)
     {
     case 'd':	depth = atoi(optarg);
       break;
     case 's':	skip_first = atoi(optarg);
+      break;
+    case 'p':	problem_solving = true;
       break;
     case 'v':	verbose = true;
       break;
@@ -59,7 +61,8 @@ int main(int argc, char **argv)
     usage(program_name);
 
   std::cerr << "using table record depth " << depth << "\n";
-  eval::ProgressEval::setUp();
+  eval::ml::OpenMidEndingEval::setUp();
+  progress::ml::NewProgress::setUp();
   try
   {
     for (int i=0; i<argc; ++i)
@@ -88,11 +91,11 @@ void qsearch(const char *filename)
   HashEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
-  typedef QuiescenceSearch2<eval::ProgressEval> qsearch_t;
+  typedef QuiescenceSearch2<eval::ml::OpenMidEndingEval> qsearch_t;
 
   SimpleHashTable table(1000000,depth,verbose);
   SearchState2Core::checkmate_t  checkmate_searcher;
-  eval::ProgressEval ev(state);
+  eval::ml::OpenMidEndingEval ev(state);
   size_t i=0;
   Player initial_turn = state.getTurn();
   while (true)
@@ -104,12 +107,28 @@ void qsearch(const char *filename)
       const Move last_move = (i > 0) ? moves[i-1] : Move::PASS(alt(initial_turn));
       if (verbose)
 	std::cerr << i << " " << last_move << "\n";
+      if (problem_solving)
+      {
+	std::cout << state;
+	table.allocate(HashKey(state), 1000);
+      }
       PerfMon clock;
-      const int val = qs.search(state.getTurn(), ev, last_move);
+      const int val = qs.search(state.getTurn(), ev, last_move, 4);
       total_cycles += clock.stop();
       positions += qs.nodeCount();
+
+      if (verbose || problem_solving)
+      {
+	const SimpleHashRecord *record = table.find(HashKey(state));
+	std::cout << "result ";
+	if (record)
+	  std::cout << record::csa::show(record->qrecord.bestMove()) << " ";
+	std::cout << val << "\n";
+	if (i < moves.size())
+	  std::cout << "recorded " << record::csa::show(moves[i]) << "\n";
+      }
     }
-    if (i >= moves.size())
+    if (i >= moves.size() || problem_solving)
       break;
     const Move move = moves[i++];
     ApplyMoveOfTurn::doMove(state, move);
