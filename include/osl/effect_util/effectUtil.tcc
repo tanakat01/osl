@@ -118,10 +118,15 @@ struct osl::effect_util::EffectUtil::SafeCapture
 template <osl::Player P>
 osl::Piece
 osl::effect_util::EffectUtil::safeCaptureNotByKing(const NumEffectState& state, Position target,
-				      Piece king)
+						   Piece king)
 {
   assert(king.owner() == P);
   assert(king.ptype() == KING);
+  PieceMask ignore = state.pin(P);
+  ignore.set(king.number());
+  const Piece piece = state.findThreatNotBy(P, target, ignore);
+  if (piece.isPiece())
+    return piece;
   SafeCapture safe_captures(state);
   state.template forEachEffectNotBy<P>(target, king, safe_captures);
   
