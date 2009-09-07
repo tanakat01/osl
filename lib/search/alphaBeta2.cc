@@ -1850,8 +1850,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       const SimpleHashRecord *record = this->table->find(key);
       assert(this->state().isValidMove(m));
       if (record) {
-	if (record->hasLowerBound(SearchTable::HistorySpecialDepth)
-	    && this->isWinValue(alt(P), record->lowerBound()))
+	if (record->hasUpperBound(SearchTable::HistorySpecialDepth)
+	    && this->isWinValue(alt(P), record->upperBound()))
 	  continue;
       }
       if (this->root_ignore_moves && this->root_ignore_moves->isMember(m))
@@ -1869,7 +1869,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       || (moves.size() == 2 && moves[0].getMove() == moves[1].getMove()))
   {
     best_move = moves[0];
-    return (window.alpha(P)+window.beta(P))/2;	// XXX
+    return 0;	// XXX
   }
 
 #ifndef DONT_USE_CHECKMATE
@@ -1964,7 +1964,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   try {
     // first move
     size_t i=0;
-    if (limit >= 1000)
+    if (limit >= 1000 && ! moves.empty())
     {
       // try asipration window if we have sufficient limit
       const int root_alpha = this->rootAlpha(P, this->shared_root->last_root_value.size() ? this->shared_root->last_root_value.back() : 0);
