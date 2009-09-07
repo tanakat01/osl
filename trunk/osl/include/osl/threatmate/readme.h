@@ -7,7 +7,7 @@ namespace osl
 {
   /**
    * 詰めろ予測関数
-   * 指す前の局面(state)と指し手(move) を引数に取る
+   * 指した後の局面(state)と指し手(move) を引数に取る
    * predict で予測結果を返す
    *
    * kfendPredictor: KFEnd の詰めろ判定を利用

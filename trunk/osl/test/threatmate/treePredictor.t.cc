@@ -41,6 +41,7 @@ void TreePredictorTest::testBeginning()
   const Move move = Move(Position(3,3), PAWN, WHITE);
   TreePredictor Tree;
   CPPUNIT_ASSERT(! Tree.predict(state, move) ); 
+  CPPUNIT_ASSERT(Tree.probability(state, move) < 0.5);
 }
 
 void TreePredictorTest::testAddEffect()
@@ -61,6 +62,7 @@ void TreePredictorTest::testAddEffect()
   const Move move = Move(Position(5,2), ROOK, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT( Tree.predict(state, move) );
+  CPPUNIT_ASSERT(Tree.probability(state, move) > 0.5);
 }
 
 void TreePredictorTest::testNotAddEffect()
@@ -82,6 +84,7 @@ void TreePredictorTest::testNotAddEffect()
   const Move move = Move(Position(3,6), BISHOP, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT(! Tree.predict(state, move) );
+  CPPUNIT_ASSERT(Tree.probability(state, move) < 0.5);
 }
 
 void TreePredictorTest::testCheck()
@@ -103,6 +106,8 @@ void TreePredictorTest::testCheck()
   const Move move = Move(Position(2,3), LANCE, BLACK);
   TreePredictor Tree;
   CPPUNIT_ASSERT( Tree.predict(state, move) );
+  CPPUNIT_ASSERT(Tree.probability(state, move) > 0.5);
+
 }
 
 // ;;; Local Variables:
