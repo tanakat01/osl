@@ -17,6 +17,7 @@ namespace osl
     {
     public:
       bool predict(const NumEffectState& state, const Move move);
+      double probability(const NumEffectState& state, const Move move);
     };
   } // namespace threatmate
 } // namespace osl
