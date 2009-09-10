@@ -240,8 +240,8 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
     if (src.hasPieceOnStand(src.getTurn(), ptype))
     {
       NumEffectState s(src.emulateHandPiece(src.getTurn(), alt(src.getTurn()), ptype));
-      s.changeTurn();
-	
+      s.setTurn(alt(src.getTurn()));
+      
       Move hand_move;
       const bool threatmate
 	= dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
@@ -263,9 +263,9 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
     assert(p.isOnBoard());
     assert(unpromote(p.ptype()) == ptype);
     NumEffectState s(src.emulateCapture(p, alt(src.getTurn())));
+    s.setTurn(alt(src.getTurn()));
     if (s.inCheck() || s.inCheck(alt(s.getTurn())))
       continue;
-    s.changeTurn();
 	    
     Move board_move;
     const bool threatmate
