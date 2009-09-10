@@ -554,6 +554,7 @@ osl::SimpleState::emulateCapture(Piece from, Player new_owner) const {
       newState.setPiece(p.owner(),p.position(),p.ptype());
     }
   }
+  newState.setTurn(getTurn());
   newState.initPawnMask();
   return newState;
 }
@@ -581,6 +582,7 @@ osl::SimpleState::emulateHandPiece(Player from, Player to, Ptype ptype) const {
     }
   }
   assert(done);
+  newState.setTurn(getTurn());
   newState.initPawnMask();
   return newState;
 }

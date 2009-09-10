@@ -64,6 +64,7 @@ void SimpleStateTest::testEmulateCapture()
   {
     SimpleState state1=state.emulateCapture(state.getPieceAt(Position(5,3)),WHITE);
     CPPUNIT_ASSERT(state1.isConsistent());
+    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
     SimpleState state2(CsaString(
 				 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 				 "P2 *  *  *  *  * -GI-KI *  * \n"
@@ -91,6 +92,12 @@ void SimpleStateTest::testEmulateCapture()
 				 ).getInitialState());
 
     CPPUNIT_ASSERT_EQUAL(state1,state2);
+  }
+  state.changeTurn();
+  {
+    SimpleState state1=state.emulateCapture(state.getPieceAt(Position(5,3)),WHITE);
+    CPPUNIT_ASSERT(state1.isConsistent());
+    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
   }
 }
 
@@ -123,6 +130,7 @@ void SimpleStateTest::testEmulateHandPiece()
   {
     SimpleState state1=state.emulateHandPiece(BLACK,WHITE,ROOK);
     CPPUNIT_ASSERT(state1.isConsistent());
+    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
     SimpleState state2(CsaString(
 				 "P1+NY * +TO *  *  * -OU-KE-KY\n"
 				 "P2 *  *  *  *  * -GI-KI *  * \n"
@@ -149,6 +157,12 @@ void SimpleStateTest::testEmulateHandPiece()
 				 ).getInitialState());
 
     CPPUNIT_ASSERT_EQUAL(state1,state2);
+  }
+  state.changeTurn();
+  {
+    SimpleState state1=state.emulateHandPiece(BLACK,WHITE,ROOK);
+    CPPUNIT_ASSERT(state1.isConsistent());
+    CPPUNIT_ASSERT_EQUAL(state.getTurn(), state1.getTurn());
   }
 }
 
