@@ -152,7 +152,7 @@ namespace osl
     public:
       typedef AlphaBeta2Window Window;
       size_t nodeCount() const { return node_count; }
-      static int rootAlpha(Player P, int last_value);
+      static int rootAlpha(Player P, int last_value, Progress16 progress);
       static int stableThreshold(Player P, int last_value);
 
       template <Player P>

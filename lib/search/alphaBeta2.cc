@@ -1161,11 +1161,33 @@ void osl::search::AlphaBeta2Tree<EvalT>::updateCheckmateCount()
 template <class EvalT>
 int 
 osl::search::AlphaBeta2Tree<EvalT>::
-rootAlpha(Player P, int last_value)
+rootAlpha(Player P, int last_value, Progress16 progress)
 {
   int pawns = 3;
   if (eval::betterThan(P, last_value, eval_t::captureValue(newPtypeO(alt(P),KING))))
+  {
     pawns = 10;
+  }
+  else if (progress.value() <= 1)
+  {
+    pawns = 3;
+  }
+  else if (progress.value() <= 7)
+  {
+    pawns = 4;
+  }
+  else if (progress.value() <= 9)
+  {
+    pawns = 5;
+  }
+  else if (progress.value() <= 10)
+  {
+    pawns = 6;
+  }
+  else
+  {
+    pawns = 7;
+  }
   const int width = eval_t::captureValue(newPtypeO(alt(P),PAWN))*pawns/2;
   return last_value - width - eval::delta(P);
 }
@@ -1966,8 +1988,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     size_t i=0;
     if (limit >= 1000 && ! moves.empty())
     {
-      // try asipration window if we have sufficient limit
-      const int root_alpha = this->rootAlpha(P, this->shared_root->last_root_value.size() ? this->shared_root->last_root_value.back() : 0);
+      // try aspiration window if we have sufficient limit
+      const int root_alpha =
+	this->rootAlpha(P, this->shared_root->last_root_value.size() ? this->shared_root->last_root_value.back() : 0,
+			this->eval.progress16());
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
