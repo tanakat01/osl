@@ -28,7 +28,7 @@ Config::Config()
     table_record_limit(0), initial_limit(600), deepening_step(200),
     total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(0), next_iteration_coefficient(4), draw_coef(-1),
-    save_pv(true)
+    save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max())
 {
 }
 
@@ -189,6 +189,12 @@ void osl::game_playing::
 SearchPlayer::setNodeLimit(size_t nl)
 {
   config.node_limit = nl;
+}
+
+void osl::game_playing::
+SearchPlayer::setNodeCountHardLimit(size_t nl)
+{
+  config.node_count_hard_limit = nl;
 }
 
 void osl::game_playing::

@@ -104,6 +104,7 @@ SearchPlayer::search(const GameState& state, const search::TimeAssigned& msec)
       deepening_step_for_this_move = std::min(100, config.deepening_step);
   }
   searcher.setNextIterationCoefficient(config.next_iteration_coefficient);
+  searcher.setNodeCountHardLimit(config.node_count_hard_limit);
 
   MoveWithComment best_move;
   best_move.root = HashKey(state.state());

@@ -49,6 +49,7 @@ namespace osl
 	/** 千日手に対するボーナス/ペナルティの歩の相対値. -2なら1歩損しても避ける */
 	int draw_coef;
 	bool save_pv;
+	uint64_t node_count_hard_limit;
 	Config();
 	friend bool operator==(const Config& l, const Config& r);
       };
@@ -74,6 +75,7 @@ namespace osl
 
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
       void setNodeLimit(size_t node_limit);
+      void setNodeCountHardLimit(size_t node_limit);
       void setTableLimit(size_t size, int record_limit);
       void setVerbose(int verbose=1);
       void setDrawCoef(int new_value) { config.draw_coef = new_value; }

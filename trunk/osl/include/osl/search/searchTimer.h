@@ -6,6 +6,7 @@
 #include "osl/misc/lightMutex.h"
 #include "osl/oslConfig.h"
 #include <boost/shared_ptr.hpp>
+#include <boost/cstdint.hpp>
 
 namespace osl
 {
@@ -37,10 +38,11 @@ namespace osl
       /** 時間が何倍残っていたら次のiteration に進むか */
       volatile double next_iteration_coefficient;
       volatile bool stop_all;
+      uint64_t node_count_hard_limit;
       
       // work area
       MilliSeconds last_tested;
-      int next_node_count;
+      uint64_t next_node_count;
       double nps;
       volatile bool stable;
       typedef LightMutex Mutex;
@@ -48,7 +50,9 @@ namespace osl
 
       SearchTimerCommon() 
 	: start_time(MilliSeconds::now()), 
-	  next_iteration_coefficient(4.0), stop_all(0), stable(true)
+	  next_iteration_coefficient(4.0), stop_all(0), 
+	  node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
+	  stable(true)
       {
       }
     };
@@ -97,6 +101,10 @@ namespace osl
 	Mutex::scoped_lock lk(shared_timer->mutex);
 	shared_timer->next_iteration_coefficient = new_value;
       }
+      void setNodeCountHardLimit(uint64_t new_value) {
+	Mutex::scoped_lock lk(shared_timer->mutex);
+	shared_timer->node_count_hard_limit = new_value;
+      }
       double nextIterationCoefficient() const {
 	Mutex::scoped_lock lk(shared_timer->mutex);
 	return shared_timer->next_iteration_coefficient;
@@ -104,12 +112,12 @@ namespace osl
 
       bool stopping() const { return shared_timer->stop_all; }
       void stopNow() { shared_timer->stop_all = true; }
-      void throwIfNoMoreTime(int node_count)
+      void throwIfNoMoreTime(uint64_t node_count)
       {
 	// TODO: measure NPS
 	SearchTimerCommon& shared = *shared_timer;
 	if (! shared.stop_all) {
-	  int next_node_count;
+	  uint64_t next_node_count;
 	  {
 #ifdef OSL_USE_RACE_DETECTOR
 	    Mutex::scoped_lock lk(shared_timer->mutex);
@@ -133,7 +141,7 @@ namespace osl
 	return std::max(0, static_cast<int>(nps * left));
       }
     private:
-      void testAndUpdateNextTimeTest(int node_count);
+      void testAndUpdateNextTimeTest(uint64_t node_count);
     };
   } // namespace search
 } // namespace osl
