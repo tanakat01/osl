@@ -73,7 +73,7 @@ IconvConvert::convert(IconvCD& cd, const std::string& src)
   const char * inbuf = src.c_str();
   char outbuf[1024], *outbufptr = outbuf;
   size_t inbytesleft = src.size(), outbytesleft = 1024;
-#ifdef __linux__
+#if (defined __linux__) || (defined __APPLE__)
   typedef char ** iconv_inbuf_t;
 #else
   typedef const char ** iconv_inbuf_t;

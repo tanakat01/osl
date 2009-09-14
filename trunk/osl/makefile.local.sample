@@ -77,3 +77,11 @@ LDFLAGS += -L/usr/local/lib -pthread
 INCLUDES += -I/usr/local/include -I/usr/X11R6/include
 QMAKEENV = QMAKESPEC=freebsd-g++ QTDIR=/usr/X11R6
 LOADLIBES += -lkvm -liconv
+
+# snow leopard
+CPUOPTION = -march=core2
+USE_TBB_SCALABLE_ALLOCATOR = 1
+USE_TCMALLOC = 0
+LOADLIBES += -lboost_system -liconv
+QMAKEENV = QMAKESPEC=darwin-g++
+QMAKEPATH = /Developer/Tools/Qt
