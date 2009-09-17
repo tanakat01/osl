@@ -38,7 +38,13 @@ class QuiescenceSearchTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testCompare);
   CPPUNIT_TEST(testFocalPawn);
   CPPUNIT_TEST_SUITE_END();
+
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
+  void testIsEvalValueConsistent(std::string const& fileName);
 public:
+  QuiescenceSearchTest() : checkmate_searcher(0)
+  {
+  }
   void test050313();
   void testLose2();
   void testLose();
@@ -81,7 +87,6 @@ const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
 typedef HashEffectState state_t;
 typedef QuiescenceSearch2<PieceEval> qsearch_t;
-SearchState2::checkmate_t checkmate_searcher(0);
 
 void QuiescenceSearchTest::test050313()
 {
@@ -619,7 +624,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 }
 
 static int error_count = 0;
-static void testIsEvalValueConsistent(std::string const& fileName)
+void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName)
 {
   // QuiescenceLog::init("qsearch.log");
   
@@ -693,7 +698,7 @@ void QuiescenceSearchTest::testEquality()
   for (int i=0; i<(isShortTest ? 10: 100) && (ifs >> file_name); i++){
     if (file_name == "") 
       break;
-    ::testIsEvalValueConsistent(OslConfig::testCsaFile(file_name));
+    testIsEvalValueConsistent(OslConfig::testCsaFile(file_name));
   }
   CPPUNIT_ASSERT(error_count < 50);
   // CPPUNIT_ASSERT_EQUAL(0, error_count);
