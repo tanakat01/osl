@@ -1,6 +1,7 @@
 /* oslConfig.cc
  */
 #include "osl/oslConfig.h"
+#include "osl/config.h"
 #include "osl/misc/ncores.h"
 #include <map>
 #include <boost/filesystem/operations.hpp>
@@ -22,6 +23,12 @@
 #  include <sys/user.h>
 #  include <paths.h>
 #  include <fcntl.h>
+#endif
+#ifdef __APPLE__
+#  include <sys/types.h>
+#  include <sys/sysctl.h>
+#  include <mach/task.h>
+#  include <mach/mach_init.h>
 #endif
 #endif
 
@@ -48,28 +55,46 @@ namespace
     GlobalMemoryStatusEx(&statex);
     return statex.ullTotalPhys; // in bytes
 #else
+    size_t limit_by_rlimit = std::numeric_limits<size_t>::max();
     {
       rlimit rlp;
       if (getrlimit(RLIMIT_AS, &rlp) == 0
 	  && rlp.rlim_cur != std::numeric_limits<rlim_t>::max()) {
-	std::cerr << "rlimit " << rlp.rlim_cur << "\n";
-	return rlp.rlim_cur;
+	limit_by_rlimit = rlp.rlim_cur;
+#ifdef __APPLE__
+	limit_by_rlimit *= 1024;
+#endif
+	std::cerr << "rlimit " << limit_by_rlimit << "\n";
       }
     }
+#ifdef __APPLE__
+    {
+      int mib[2];
+      unsigned int usermem;
+      size_t len=sizeof(usermem);
+      mib[0] = CTL_HW;
+      mib[1] = HW_USERMEM;
+      if (sysctl(mib, 2, &usermem, &len, NULL, 0) == 0
+	  && len == sizeof(usermem)) {
+	std::cerr << "usermem " << usermem << std::endl;
+	return std::min((size_t)usermem, limit_by_rlimit);
+      }
+    }
+#endif
     {
       std::string name, unit;
       size_t value;
       std::ifstream is("/proc/meminfo");
       if (is >> name >> value >> unit
 	  && name == "MemTotal:" && unit == "kB")
-	return value * 1024;
+	return std::min(value * 1024, limit_by_rlimit);
     }
 #if (defined __FreeBSD__)
     const long mem = sysconf(_SC_PHYS_PAGES);
     if (mem != -1) 
-      return mem * getpagesize();
+      return std::min(mem * getpagesize(), limit_by_rlimit);
 #endif
-    return std::numeric_limits<rlim_t>::max();
+    return std::min((rlim_t)limit_by_rlimit, std::numeric_limits<rlim_t>::max());
 #endif
   }
 }
@@ -117,7 +142,8 @@ void osl::OslConfig::setUsiMode(bool enable)
 
 void osl::OslConfig::showOslHome(const std::string& home)
 {
-  std::cerr << "using " << home << " as OSL_HOME" << std::endl;
+  std::cerr << "using " << home << " as OSL_HOME, word size "
+	    << OSL_WORDSIZE << std::endl;
 }
 
 void osl::OslConfig::showOslHome()
@@ -287,6 +313,13 @@ size_t osl::OslConfig::residentMemoryUse()
   size_t total, resident;
   if (is >> total >> resident)
     return resident*getpagesize();
+#ifdef __APPLE__
+  mach_msg_type_number_t count = TASK_BASIC_INFO_64_COUNT;
+  task_basic_info_64 ti;
+  if (task_info(current_task(), TASK_BASIC_INFO_64, (task_info_t)&ti, &count)
+      == KERN_SUCCESS)
+    return ti.resident_size;
+#endif
 #ifdef __FreeBSD__
   static kvm_t *kd = kvm_open(NULL, _PATH_DEVNULL, NULL, O_RDONLY, "osl kvm_open");
   int nproc;
