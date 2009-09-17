@@ -29,8 +29,10 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
   static int skip = 0;
   if (++skip % 5 == 0) {
     const double memory_use_ratio = OslConfig::memoryUseRatio();
-    if (memory_use_ratio > 0.9)
+    if (memory_use_ratio > 0.9) {
+      shared_timer->stop_all = true;
       throw NoMoreMemory();
+    }
 #ifndef MINIMAL
     if (OslConfig::usiMode()) {
       UsiReporter::timeInfo(node_count, elapsed);
