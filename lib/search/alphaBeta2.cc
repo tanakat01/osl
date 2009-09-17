@@ -1599,7 +1599,7 @@ computeBestMoveIteratively(int limit, const int step,
     if (this->table->verboseLevel() > 1)
       std::cerr << "=> quiesce "
 		<< record::csa::show(search_move.getMove()) << "\n";
-    while (limit_iterative < limit)
+    while (limit_iterative < limit && ! this->stopping())
     {
       if (this->table->verboseLevel() > 1)
 	std::cerr << "=> iteration " << limit_iterative 
@@ -1614,8 +1614,9 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
-	  if (! this->stopping())
-	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
+	  if (this->stopping())
+	    break;
+	  need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
 	  if (! need_more_verify)
 	    break;
 	  this->setStable(false);
@@ -1684,10 +1685,13 @@ computeBestMoveIteratively(int limit, const int step,
       this->recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    (time_over || node_limit_over) && this->table->verboseLevel());
-      if (time_over || node_limit_over) {
+      if (time_over || node_limit_over || this->stopping()) {
+	const char *reason = (time_over ? "time" 
+			      : (checkmate_over ? "checkmate count" 
+				 : (node_limit_over ? "node count" : "other reason")));
 	if (this->table->isVerbose()) {
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
-		    << (time_over ? "time" : (checkmate_over ? "checkmate count" : "node count")) << "\n";
+		    << reason << "\n";
 	  if (checkmate_over)
 	    std::cerr << "checkmate cout " << main_checkmate_count << " > " << CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT << "\n";
 	}
@@ -1709,8 +1713,9 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
 	  bool need_more_verify = false;
-	  if (! this->stopping())
-	    need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
+	  if (this->stopping())
+	    break;
+	  need_more_verify = findCheckmateInPV(limit <= 1200 ? 10000 : 40000);
 	  if (! need_more_verify)
 	    break;
 	  this->setStable(false);
