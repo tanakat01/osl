@@ -340,7 +340,7 @@ threadWait(int thread_id, int waiting)
     int parent = info[my_job].parent;
     boost::mutex::scoped_lock lk(lock_smp);
     {
-      LightMutex::scoped_lock lk(info[parent].lock);
+      SCOPED_LOCK(lk,info[parent].lock);
       copyToParent(parent, my_job);
       info[parent].nprocs--;
       info[parent].siblings[thread_id] = 0;
@@ -458,7 +458,7 @@ AlphaBeta2Parallel<EvalT>::stopThread(int tree_id)
 {
   TreeInfo *info = &this->info[tree_id];
   AlphaBeta2Tree<EvalT> *tree = this->tree[tree_id];
-  LightMutex::scoped_lock lk(info->lock);
+  SCOPED_LOCK(lk,info->lock);
   tree->stop_tree = true;
   for (int tid = 0; tid<max_threads; tid++)
     if (info->siblings[tid])
@@ -535,7 +535,7 @@ AlphaBeta2Parallel<EvalT>::nextMove(int tree_id)
 {
   int parent = info[tree_id].parent;
   TreeInfo *info = &this->info[parent];
-  LightMutex::scoped_lock lk(info->lock);
+  SCOPED_LOCK(lk,info->lock);
   const size_t old_index = info->move_index;
   if (tree[parent]->stop_tree)
     return std::make_pair(MoveLogProb(), old_index);
@@ -598,7 +598,7 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
   Window w;
   AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   {
-    LightMutex::scoped_lock lk(parent->lock);
+    SCOPED_LOCK(lk,parent->lock);
     w = parent->window;
     assert(w.isConsistent());
   }
@@ -610,7 +610,7 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
     if (eval::betterThan(P, result, w.beta(P))) {
       {
 	boost::mutex::scoped_lock lk_smp(shared->lock_smp);
-	LightMutex::scoped_lock lk(parent->lock);
+	SCOPED_LOCK(lk,parent->lock);
 	if (! stop_tree) {
 #if DEBUG_SMP > 2
 	  std::cerr << "beta cut root " << tree_id << "\n";
@@ -622,7 +622,7 @@ AlphaBeta2Tree<EvalT>::testMoveRoot(int tree_id, const MoveLogProb& m)
       }
       shared->parallel_abort.inc();
     }
-    LightMutex::scoped_lock lk(parent->lock);
+    SCOPED_LOCK(lk,parent->lock);
     if (! stopping()
 	&& eval::betterThan(P, result, parent->search_value)) {
       assert(parent->window.isConsistent());
@@ -663,7 +663,7 @@ examineMovesRootPar(const MoveLogProbVector& moves, size_t start, Window window,
     shared->cancelled_splits.inc();
     throw AlphaBeta2ParallelCommon::SplitFailed();
   }
-  LightMutex::scoped_lock lk(info->lock);
+  SCOPED_LOCK(lk,info->lock);
   best_value = info->search_value;
   best_move = info->best_move;
 }
@@ -731,7 +731,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
   Window w;
   AlphaBeta2ParallelCommon::TreeInfo *parent = shared->parent(tree_id);
   {
-    LightMutex::scoped_lock lk(parent->lock);
+    SCOPED_LOCK(lk,parent->lock);
     w = parent->window;
     assert(w.isConsistent() || stop_tree);
   }
@@ -746,7 +746,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
   int parent_search_value;
   {
 #ifdef OSL_USE_RACE_DETECTOR
-    LightMutex::scoped_lock lk(parent->lock);
+    SCOPED_LOCK(lk,parent->lock);
 #endif
     parent_search_value = parent->search_value;
   }
@@ -756,7 +756,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       cut = true;
       {
 	boost::mutex::scoped_lock lk_smp(shared->lock_smp);
-	LightMutex::scoped_lock lk(parent->lock);
+	SCOPED_LOCK(lk,parent->lock);
 	if (! stop_tree) {
 #if DEBUG_SMP > 2
 	  std::cerr << "beta cut " << tree_id << "\n";
@@ -768,7 +768,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       }
       shared->parallel_abort.inc();
     }
-    LightMutex::scoped_lock lk(parent->lock);
+    SCOPED_LOCK(lk,parent->lock);
     if (/*! stopping() &&*/ eval::betterThan(P, result, parent->search_value)) {
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
@@ -825,7 +825,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     shared->cancelled_splits.inc();
     throw AlphaBeta2ParallelCommon::SplitFailed();
   }
-  LightMutex::scoped_lock lk(info->lock);
+  SCOPED_LOCK(lk,info->lock);
   best_value = info->search_value;
   best_move = info->best_move;
   w = info->window;

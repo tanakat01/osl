@@ -115,7 +115,26 @@ namespace osl
       }
     };
   } // namespace stl
-
+#ifdef USE_TBB_HASH
+  struct TBBHashCompare
+  {
+    size_t hash(HashKey const& key) const {
+      return (size_t)(key.getSignature());
+    }
+    bool equal(HashKey const& key1, HashKey const& key2) const {
+      return key1==key2;
+    }
+  };
+  struct TBBSignatureCompare
+  {
+    size_t hash(hash::SignatureKey const& key) const {
+      return (size_t)key.getSignature();
+    }
+    bool equal(hash::SignatureKey const& key1, hash::SignatureKey const& key2) const {
+      return key1==key2;
+    }
+  };
+#endif
 } // namespace osl
 
 #endif /* _HASH_KEY_H */

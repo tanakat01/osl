@@ -65,11 +65,11 @@ namespace osl
       SearchTimer(const SearchTimer& src) : shared_timer(src.shared_timer) {}
       virtual ~SearchTimer();
       void setTimeAssign(const TimeAssigned& a) {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->assigned = a;
       }
       void setStartTime(MilliSeconds start) {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->start_time = start;
 	shared_timer->next_node_count = 0;
 	shared_timer->nps = 0.0;
@@ -79,16 +79,16 @@ namespace osl
       void setStable(bool new_stable) { shared_timer->stable = new_stable; }
       bool isStableNow() const { return shared_timer->stable; }
       bool hasSchedule() const {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	return ! shared_timer->assigned.standard.isInfinity();
       }
       const TimeAssigned& timeAssigned() const
       {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	return shared_timer->assigned;
       }
       const MilliSeconds startTime() const {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	return shared_timer->start_time;
       }
       double elapsed(MilliSeconds now) const 
@@ -98,15 +98,15 @@ namespace osl
       double elapsed() const { return elapsed(MilliSeconds::now()); }
 
       void setNextIterationCoefficient(double new_value) {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->next_iteration_coefficient = new_value;
       }
       void setNodeCountHardLimit(uint64_t new_value) {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	shared_timer->node_count_hard_limit = new_value;
       }
       double nextIterationCoefficient() const {
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 	return shared_timer->next_iteration_coefficient;
       }
 
@@ -120,7 +120,7 @@ namespace osl
 	  uint64_t next_node_count;
 	  {
 #ifdef OSL_USE_RACE_DETECTOR
-	    Mutex::scoped_lock lk(shared_timer->mutex);
+	    SCOPED_LOCK(lk,shared_timer->mutex);
 #endif
 	    next_node_count = shared.next_node_count;
 	  }
@@ -133,7 +133,7 @@ namespace osl
       {
 	const MilliSeconds now = MilliSeconds::now();
 #ifdef OSL_USE_RACE_DETECTOR
-	Mutex::scoped_lock lk(shared_timer->mutex);
+	SCOPED_LOCK(lk,shared_timer->mutex);
 #endif
 	const int nps = shared_timer->nps;
 	const double left 

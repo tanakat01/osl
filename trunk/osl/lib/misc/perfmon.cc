@@ -1,6 +1,7 @@
 /* perfmon.cc
  */
 #include "osl/misc/perfmon.h"
+#include <boost/lexical_cast.hpp>
 #include <iostream>
 #include <iomanip>
 
@@ -18,6 +19,20 @@ void osl::misc::PerfMon::message(unsigned long long cycles,
     std::cerr << " clocks/loop= " <<  (cycles/loop) << "." 
 	      << std::setfill('0') << std::setw(2) 
 	      << (cycles*100/loop)-(cycles/loop)*100;
+  std::cerr << std::endl;
+}
+
+osl::misc::CounterPair::
+CounterPair(const char *file, const char *function, int line)
+  : counter1(0), counter2(0),
+    message(std::string(file)+":"+(function)+":"+boost::lexical_cast<std::string>(line))
+{
+}
+
+osl::misc::CounterPair::~CounterPair()
+{
+  std::cerr << message << " " << counter1 << "/" << counter2;
+  if(counter2!=0) std::cerr << " = " << (double)counter1/(double)counter2;
   std::cerr << std::endl;
 }
 

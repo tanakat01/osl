@@ -69,7 +69,7 @@ struct osl::checkmate::DualDfpn::OraclePool
     const Dfpn::ProofOracle oracle(key, PieceStand(WHITE, state));
     const std::pair<HashKey,HashKey> king = makeLargeKey(state);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     const Element e(oracle, proof_pieces, table.size(), state.inCheck());
     table[king.first].add(e);
@@ -79,7 +79,7 @@ struct osl::checkmate::DualDfpn::OraclePool
   {
     const std::pair<HashKey,HashKey> key = makeLargeKey(state);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     table_t::const_iterator p = table.find(key.first);
     if (p != table.end())
@@ -183,14 +183,14 @@ struct osl::checkmate::DualDfpn::Shared
   void addMainNodeCount(int add)
   {
 #ifdef OSL_SMP
-    LightMutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     main_node_count += add;
   }
   void addSimulationNodeCount(int add)
   {
 #ifdef OSL_SMP
-    LightMutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     simulation_count += add;
   }
@@ -353,7 +353,7 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
     shared->addSimulationNodeCount(count);
     if (count) {
 #ifdef OSL_SMP
-      LightMutex::scoped_lock lk(shared->proof_by_oracle_mutex[i]);
+      SCOPED_LOCK(lk,shared->proof_by_oracle_mutex[i]);
 #endif
       shared->proof_by_oracle[i].add(pdp.isCheckmateSuccess());
     }
@@ -501,7 +501,7 @@ size_t osl::checkmate::
 DualDfpn::mainNodeCount() const
 {
 #ifdef OSL_USE_RACE_DETECTOR
-  LightMutex::scoped_lock lk(shared->mutex);
+  SCOPED_LOCK(lk,shared->mutex);
 #endif
   return shared->main_node_count;
   // return shared->table[BLACK].totalSize() + shared->table[WHITE].totalSize();
@@ -511,7 +511,7 @@ size_t osl::checkmate::
 DualDfpn::totalNodeCount() const
 {
 #ifdef OSL_USE_RACE_DETECTOR
-  LightMutex::scoped_lock lk(shared->mutex);
+  SCOPED_LOCK(lk,shared->mutex);
 #endif
   return shared->main_node_count + shared->simulation_count;
 }

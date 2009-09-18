@@ -4,6 +4,9 @@
 #define OSL_LIGHT_MUTEX_H
 
 #include "osl/oslConfig.h"
+#ifdef PROFILE_MUTEX
+#  include "osl/misc/perfmon.h"
+#endif
 #include <boost/thread.hpp>
 #include <boost/utility.hpp>
 
@@ -21,6 +24,7 @@ namespace osl
       class unlockable_lock;
       LightMutex() :lock(0) {}
       bool tryLock(){
+	if(lock!=0) return false;
 	int dummy;
 	asm __volatile__(" movl $1,%0" "\n\t"
 			 " xchgl (%1),%0" "\n\t"
@@ -44,6 +48,19 @@ namespace osl
     class LightMutex::scoped_lock : boost::noncopyable {
       LightMutex& m;
     public:
+#ifdef PROFILE_MUTEX
+      scoped_lock(osl::misc::CounterPair &c,LightMutex& m) :m(m){
+	c.count2();
+	while(!m.tryLock()){
+	  for(int i=0;i<2;i++){
+	    if(!m.waitLock(100)) break;
+	    if(m.tryLock()) return;
+	  }
+	  c.count1();
+	  boost::thread::yield();
+	}
+      }
+#else
       scoped_lock(LightMutex& m) :m(m){
 	while(!m.tryLock()){
 	  for(int i=0;i<2;i++){
@@ -53,10 +70,20 @@ namespace osl
 	  boost::thread::yield();
 	}
       }
+#endif
       ~scoped_lock(){
 	m.unLock();
       }
     };
+#ifdef PROFILE_MUTEX
+#  define SCOPED_LOCK(lock,m) \
+    static osl::misc::CounterPair c(__FILE__, __FUNCTION__, __LINE__);	\
+    osl::misc::LightMutex::scoped_lock lock(c,m);
+#else
+#  define SCOPED_LOCK(lock,m) \
+    osl::misc::LightMutex::scoped_lock lock(m);
+#endif
+    
     /** requirement: thread local */
     class LightMutex::unlockable_lock : boost::noncopyable {
       LightMutex& m;

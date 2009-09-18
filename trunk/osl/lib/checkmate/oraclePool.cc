@@ -134,7 +134,7 @@ struct osl::checkmate::OraclePool::Table
 		 int node_count)
   {
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     const HashKey key = makeKey(state);
     vector_t& v = table[key];
@@ -168,7 +168,7 @@ struct osl::checkmate::OraclePool::Table
   size_t totalSize() const
   {
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     size_t result = 0;
     for (hash_map_t::const_iterator p=table.begin(); p!=table.end(); ++p)
@@ -204,7 +204,7 @@ Table::find(const NumEffectState& state, PieceStand stand,
 	    unsigned short& age) const
 {
 #ifdef OSL_SMP
-  Mutex::scoped_lock lk(mutex);
+  SCOPED_LOCK(lk,mutex);
 #endif
   const HashKey key = makeKey(state);
   hash_map_t::const_iterator pos = table.find(key);

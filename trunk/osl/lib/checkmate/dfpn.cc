@@ -20,6 +20,9 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/apply_move/applyMoveWithPath.h"
 #include "osl/container/moveVector.h"
+#ifdef USE_TBB_HASH
+#  include <tbb/concurrent_hash_map.h>
+#endif
 #include "osl/stl/hash_map.h"
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
@@ -428,6 +431,9 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
   void showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const;
   bool store(const DfpnRecord& value)
   {
+#ifdef USE_TBB_HASH
+    SCOPED_LOCK(lk,mutex);
+#endif
     for (list_t::iterator p=begin(); p!=end(); ++p) {
       if (p->stands[BLACK] == value.stands[BLACK]) {
 	*p = value;
@@ -442,6 +448,9 @@ template <osl::Player A>
 const osl::checkmate::DfpnRecord osl::checkmate::DfpnTable::
 List::probe(const HashKey& key, PieceStand white_stand) const
 {
+#ifdef USE_TBB_HASH
+    SCOPED_LOCK(lk,mutex);
+#endif
   DfpnRecord result(key.blackStand(), white_stand);
   const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
   const PieceStand defense_stand = (A == BLACK) ? white_stand : key.blackStand();
@@ -489,6 +498,9 @@ template <osl::Player A>
 const osl::checkmate::DfpnRecord osl::checkmate::DfpnTable::
 List::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
+#ifdef USE_TBB_HASH
+  SCOPED_LOCK(lk,mutex);
+#endif
   const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
   DfpnRecord result(key.blackStand(), white_stand);
   for (list_t::const_iterator p=begin(); p!=end(); ++p) {
@@ -508,6 +520,9 @@ void osl::checkmate::DfpnTable::
 List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
   std::cerr << "search proof oracles after " << last_move << " size " << size() << "\n";
+#ifdef USE_TBB_HASH
+  SCOPED_LOCK(lk,mutex);
+#endif
   const PieceStand attack_stand = (A == BLACK) ? key.blackStand() : white_stand;
   for (list_t::const_iterator p=begin(); p!=end(); ++p) {
     if (! p->proof_disproof.isCheckmateSuccess()) 
@@ -519,11 +534,19 @@ List::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_mov
   }
 }
 
+#ifdef USE_TBB_HASH
+struct osl::checkmate::DfpnTable::Table : public tbb::concurrent_hash_map<SignatureKey, List, TBBSignatureCompare> 
+{
+  Player attack;
+  explicit Table(Player a=BLACK) : attack(a) {}
+};
+#else
 struct osl::checkmate::DfpnTable::Table : public hash_map<SignatureKey, List> 
 {
   Player attack;
   explicit Table(Player a=BLACK) : attack(a) {}
 };
+#endif
 
 osl::checkmate::
 DfpnTable::DfpnTable(Player attack) 
@@ -566,18 +589,54 @@ DfpnTable::attack() const
 }
 
 template <osl::Player Attack>
+osl::checkmate::DfpnTable::List *
+osl::checkmate::
+DfpnTable::find(const HashKey& key, int subindex)
+{
+  assert(table[subindex].attack == Attack);
+#ifdef USE_TBB_HASH
+  Table::accessor it;
+  if(!table[subindex].find(it,key.getSignatureKey()))
+    return 0;
+  return &it->second;
+#else
+  Table::const_iterator p = table[subindex].find(key.getSignatureKey());
+  if (p == table[subindex].end())
+    return 0;
+  return &p->second;
+#endif
+}
+template <osl::Player Attack>
+const osl::checkmate::DfpnTable::List *
+osl::checkmate::
+DfpnTable::find(const HashKey& key, int subindex) const
+{
+  assert(table[subindex].attack == Attack);
+#ifdef USE_TBB_HASH
+  Table::accessor it;
+  if(!table[subindex].find(it,key.getSignatureKey()))
+    return 0;
+  return &it->second;
+#else
+  Table::const_iterator p = table[subindex].find(key.getSignatureKey());
+  if (p == table[subindex].end())
+    return 0;
+  return &p->second;
+#endif
+}
+
+template <osl::Player Attack>
 const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
   const int i=keyToIndex(key);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk(mutex[i]);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+  SCOPED_LOCK(lk,mutex[i]);
 #endif
-  assert(table[i].attack == Attack);
-  Table::const_iterator p = table[i].find(key.getSignatureKey());
-  if (p == table[i].end())
+  const List *l = find<Attack>(key, i);
+  if (l == 0) 
     return DfpnRecord(key.blackStand(), white_stand);
-  return p->second.probe<Attack>(key, white_stand);
+  return l->probe<Attack>(key, white_stand);
 }
 
 const osl::checkmate::DfpnRecord osl::checkmate::
@@ -593,14 +652,13 @@ const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
   const int i=keyToIndex(key);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk(mutex[i]);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+  SCOPED_LOCK(lk,mutex[i]);
 #endif
-  assert(table[i].attack == Attack);
-  Table::const_iterator p = table[i].find(key.getSignatureKey());
-  if (p == table[i].end()) 
+  const List *l = find<Attack>(key, i);
+  if (l == 0)
     return DfpnRecord(key.blackStand(), white_stand);
-  return p->second.findProofOracle<Attack>(key, white_stand, last_move);
+  return l->findProofOracle<Attack>(key, white_stand, last_move);
 }
 
 template <osl::Player Attack>
@@ -608,29 +666,34 @@ void osl::checkmate::
 DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
   const int i=keyToIndex(key);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk(mutex[i]);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+  SCOPED_LOCK(lk,mutex[i]);
 #endif
-  assert(table[i].attack == Attack);
-  Table::const_iterator p = table[i].find(key.getSignatureKey());
-  if (p == table[i].end()) 
+  const List *l = find<Attack>(key, i);
+  if (l == 0) 
     return;
-  return p->second.showProofOracles<Attack>(key, white_stand, last_move);
+  return l->showProofOracles<Attack>(key, white_stand, last_move);
 }
 
 void osl::checkmate::
 DfpnTable::store(const HashKey& key, const DfpnRecord& value)
 {
-  const int i=keyToIndex(key);
-#ifdef OSL_SMP
-  Mutex::scoped_lock lk(mutex[i]);
-#endif
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
+  const int i=keyToIndex(key);
+#ifdef USE_TBB_HASH
+  Table::accessor it;
+  table[i].insert(it,key.getSignatureKey());
+  List& l = it->second;
+#else
+#  ifdef OSL_SMP
+  SCOPED_LOCK(lk,mutex[i]);
+#  endif
   List& l = table[i][key.getSignatureKey()];
+#endif
   if (l.store(value)) {
 #ifdef OSL_USE_RACE_DETECTOR
-    LightMutex::scoped_lock lk(root_mutex);
+    SCOPED_LOCK(lk,root_mutex);
     // __sync_fetch_and_add() ?
 #endif
     total_size += 1;
@@ -641,8 +704,8 @@ DfpnTable::clear()
 {
   total_size = 0;
   for (int i=0; i<DIVSIZE; ++i) {
-#ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex[i]);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+    SCOPED_LOCK(lk,mutex[i]);
 #endif
     table[i].clear();
   }
