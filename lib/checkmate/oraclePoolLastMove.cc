@@ -49,7 +49,7 @@ struct osl::checkmate::OraclePoolLastMove::Table
   {
     const int key = makeKey(king_position, last_move);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     return table[key];
   }
@@ -57,7 +57,7 @@ struct osl::checkmate::OraclePoolLastMove::Table
   {
     const int key = makeKey(king_position, last_move);
 #ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex);
+    SCOPED_LOCK(lk,mutex);
 #endif
     hash_map_t::const_iterator pos = table.find(key);
     if (pos != table.end())

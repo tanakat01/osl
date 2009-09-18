@@ -39,25 +39,25 @@ namespace osl
       /** 探索の途中終了で使えるように必ず数える */
       void addNodeCount(int count=1) { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	node_count += count; 
       }
       void addQuiescenceCount(int count=1) { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	quiescence_count += count; 
       }
       void addCheckmateCount(int count=1) { 
 #ifdef OSL_SMP
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	checkmate_count += count; 
       }
       void setCheckmateCount(int count=1) { 
 #ifdef OSL_SMP
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	checkmate_count = count; 
       }
@@ -65,25 +65,25 @@ namespace osl
       void resetNodeCount();
       size_t nodeCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return node_count; 
       }
       size_t quiescenceCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return quiescence_count; 
       }
       size_t checkmateCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return checkmate_count; 
       }
       size_t allNodeCount() const { 
 #if (defined OSL_SMP) && (defined OSL_USE_RACE_DETECTOR)
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return node_count + quiescence_count + checkmate_count; 
       }

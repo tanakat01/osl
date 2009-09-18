@@ -5,6 +5,10 @@ USE_TBB_SCALABLE_ALLOCATOR = 1
 # (obsolete) GPL_POOL_ALLOCATOR を使う場合
 USE_GPL_POOL_ALLOCATOR = 1
 
+
+# (allocate 以外の) TBBのコンテナ等を利用する
+USE_TBB = 0
+
 # boost libboost_xxx-gcc がインストールされている場合
 BOOST_POSTFIX = -gcc
 BOOST_POSTFIX_MT = -gcc-mt

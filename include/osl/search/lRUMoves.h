@@ -37,14 +37,14 @@ namespace osl
       void clear()
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	moves.fill(Move::INVALID());
       }
       void setMove(Move best_move)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	if (best_move.isNormal() && moves[0] != best_move)
 	{
@@ -55,7 +55,7 @@ namespace osl
       const Move operator[](size_t i) const
       {
 #ifdef OSL_USE_RACE_DETECTOR
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return moves[i];
       }

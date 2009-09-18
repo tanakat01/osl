@@ -110,6 +110,7 @@ namespace osl
       std::string message;
     public:
       Counter(const char *m) :counter(0ll),message(m) {}
+      Counter(std::string const& m) :counter(0ll),message(m) {}
       void count()
       {
 	counter++;
@@ -118,6 +119,24 @@ namespace osl
       {
 	PerfMon::message(0ll,message.c_str(),counter);
       }
+    };
+    class CounterPair
+    {
+      unsigned long long int counter1;
+      unsigned long long int counter2;
+      std::string message;
+    public:
+      CounterPair(std::string const& m) :counter1(0ll),counter2(0ll),message(m) {}
+      CounterPair(const char *file, const char *function, int line);
+      void count1()
+      {
+	counter1++;
+      }
+      void count2()
+      {
+	counter2++;
+      }
+      ~CounterPair();
     };
     class MeasureTimeLock
     {

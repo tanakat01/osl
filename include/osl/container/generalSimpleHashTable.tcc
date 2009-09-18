@@ -3,6 +3,10 @@
 #include "osl/container/generalSimpleHashTable.h"
 #include "osl/hash/hashKey.h"
 #include "osl/stl/hash_map.h"
+#include "osl/config.h"
+#ifdef USE_TBB_HASH
+#  include <tbb/concurrent_hash_map.h>
+#endif
 #ifdef OSL_SMP
 #  include "osl/misc/lightMutex.h"
 #  include <iostream>
@@ -11,34 +15,39 @@
 template <typename Record>
 struct osl::container::GeneralSimpleHashTable<Record>::Table 
 {
+#ifdef USE_TBB_HASH
+  static const unsigned int DIVSIZE=1;
+  typedef tbb::concurrent_hash_map<HashKey, Record, TBBHashCompare> table_t;
+  typedef typename table_t::accessor accessor;
+#else
   typedef hash_map<HashKey, Record> table_t;
   typedef typename table_t::const_iterator const_iterator;
-#ifdef OSL_SMP
+#  ifdef OSL_SMP
+  typedef osl::misc::LightMutex Mutex;
   static const unsigned int DIVSIZE=16;
-#else
+  CArray<Mutex,DIVSIZE> mutex;
+#  else
   static const unsigned int DIVSIZE=1;
+#  endif
+  // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
+  // usually 256 is too large.
+#  ifdef USE_GPL_POOL_ALLOCATOR
+  BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
+#  endif
 #endif
   CArray<table_t,DIVSIZE> tables;
-
-#ifdef OSL_SMP
-  typedef osl::misc::LightMutex Mutex;
-  CArray<Mutex,DIVSIZE> mutex;
-#endif
 
   /** icc のhash_map がcapacity を持っていなかった気がするので自分で持つ */
   const size_t capacity;
   int num_cache_hit, num_record_after_full;
 
-  // if you use USE_GPL_POOL_ALLOCATOR, take care of the object size.
-  // usually 256 is too large.
-#ifdef USE_GPL_POOL_ALLOCATOR
-  BOOST_STATIC_ASSERT(sizeof(Record) <= 256);
-#endif
   Table(size_t c) 
     : capacity(c), num_cache_hit(0), num_record_after_full(0)
   {
+#ifndef USE_TBB_HASH
     for(size_t i=0;i<DIVSIZE;i++)
-      tables[i]=table_t(std::min(c, (size_t)3000000)/DIVSIZE);
+      tables[i]=table_t(std::min(c, (size_t)3000000) /DIVSIZE); // keep reasonable size for initial capacity
+#endif
   }
   ~Table()
   {
@@ -46,9 +55,6 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
   void clear()
   {
     for(size_t i=0;i<DIVSIZE;i++){
-#ifdef OSL_SMP
-      Mutex::scoped_lock lk(mutex[i]);
-#endif
       tables[i].clear();
     }
     num_cache_hit = 0;
@@ -64,39 +70,58 @@ struct osl::container::GeneralSimpleHashTable<Record>::Table
 private:
   Record *findInLock(const HashKey& key,int i)
   {
+#ifdef USE_TBB_HASH
+    accessor it;
+    if(!tables[i].find(it,key)) return 0;
+#  ifndef OSL_USE_RACE_DETECTOR
+    ++num_cache_hit;
+#  endif
+    return &(it->second);
+#else
     typename table_t::iterator pos = tables[i].find(key);
     if (pos == tables[i].end())
       return 0;
-#ifndef OSL_USE_RACE_DETECTOR
+#  ifndef OSL_USE_RACE_DETECTOR
     ++num_cache_hit;
-#endif
+#  endif
     return &pos->second;
+#endif
   }
   static int keyToIndex(const HashKey& key)
   {
+#ifdef USE_TBB_HASH
+    return 0;
+#else
     unsigned long val=key.getSignature();
     return (val>>24)%DIVSIZE;
+#endif
   }
 public:
   Record *find(const HashKey& key)
   {
     int i=keyToIndex(key);
-#ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex[i]);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+    SCOPED_LOCK(lk,mutex[i]);
 #endif
     return findInLock(key,i);
   }
     
   Record *allocate(const HashKey& key)
   {
-    int i=keyToIndex(key);
-#ifdef OSL_SMP
-    Mutex::scoped_lock lk(mutex[i]);
+    const int i=keyToIndex(key);
+#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+    SCOPED_LOCK(lk,mutex[i]);
 #endif
     const size_t current_size = tables[i].size();
     if (current_size < capacity/DIVSIZE)
     {
+#ifdef USE_TBB_HASH
+      accessor it;
+      tables[i].insert(it, key);
+      Record *record = &it->second;
+#else
       Record *record = &tables[i].operator[](key);
+#endif
 #ifndef OSL_USE_RACE_DETECTOR
       if (current_size == tables[i].size())
 	++num_cache_hit;

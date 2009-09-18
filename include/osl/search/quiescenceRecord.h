@@ -169,7 +169,7 @@ namespace osl
       const Position8& sendOffPosition(const NumEffectState& state) const
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	assert(Turn == state.getTurn());
 	if (! sendoffs_initialized)
@@ -196,7 +196,7 @@ namespace osl
       int checkmateNodesLeft(int max)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	if (max > checkmate_nodes)
 	{
@@ -213,7 +213,7 @@ namespace osl
       int threatmateNodesLeft(int max)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	if (max > threatmate_nodes)
 	{
@@ -230,7 +230,7 @@ namespace osl
       void clear()
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	best_moves.clear();
 	upper_depth = lower_depth = static_value_depth = InitialDepth;
@@ -240,7 +240,7 @@ namespace osl
 			  const QuiescenceThreat& t2=QuiescenceThreat())
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -255,7 +255,7 @@ namespace osl
       void setLowerBound(int depth, int bound, Move best_move)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -269,7 +269,7 @@ namespace osl
       void setUpperBound(int depth, int bound)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	assert((depth <= QSearchTraits::MaxDepth)
 	       || (depth == QSearchTraits::CheckmateSpecialDepth));
@@ -287,7 +287,7 @@ namespace osl
       void setHistoryValue(Move best_move, int value)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	best_moves.add(best_move);
 	setHistoryValue(value);
@@ -296,7 +296,7 @@ namespace osl
       void addKillerMoves(const MoveVector& new_moves)
       {
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif	
 	best_moves.addSecondary(new_moves);
       }
@@ -316,7 +316,7 @@ namespace osl
       }
       void loadMoves(MoveVector& dst) const{
 #ifdef OSL_SMP
-	Mutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	dst.clear();
 	for (size_t i=1; i<best_moves.size(); ++i)

@@ -25,6 +25,11 @@ BOOST_STATIC_ASSERT(__WORDSIZE);
 #  define OSL_WORDSIZE 32
 #endif
 
+#ifdef OSL_USE_TBB
+#  define USE_TBB_HASH 1
+#  define USE_TBB_ATOMIC 1
+#endif
+
 // #define OSL_NO_SSE 1
 
 #endif /* _OSL_CONFIG_H */

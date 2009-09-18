@@ -35,13 +35,13 @@ ResultVector::~ResultVector()
 void osl::game_playing::SpeculativeAllMoves::ResultVector::
 add(Move prediction, const MoveWithComment& result)
 {
-  Mutex::scoped_lock lk(mutex);
+  SCOPED_LOCK(lk,mutex);
   data.push_back(std::make_pair(prediction, result));
 }
 const osl::search::MoveWithComment* osl::game_playing::SpeculativeAllMoves::ResultVector::
 find(Move prediction) const
 {
-  Mutex::scoped_lock lk(mutex);
+  SCOPED_LOCK(lk,mutex);
   for (vector_t::const_iterator p=data.begin(); p!=data.end(); ++p) {
     if (p->first == prediction)
       return &p->second;
@@ -51,13 +51,13 @@ find(Move prediction) const
 void osl::game_playing::SpeculativeAllMoves::ResultVector::
 clear()
 {
-  Mutex::scoped_lock lk(mutex);
+  SCOPED_LOCK(lk,mutex);
   data.clear();
 }
 void osl::game_playing::SpeculativeAllMoves::ResultVector::
 show(std::ostream& os) const
 {
-  Mutex::scoped_lock lk(mutex);
+  SCOPED_LOCK(lk,mutex);
   for (size_t i=0; i<data.size(); ++i) {
     if (i)
       std::cerr << ", ";

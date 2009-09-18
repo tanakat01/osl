@@ -7,12 +7,13 @@
 #include "osl/container/moveVector.h"
 #include "osl/hash/hashKey.h"
 #include "osl/pathEncoding.h"
+#include "osl/config.h"
 #include <boost/scoped_array.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
 #ifdef OSL_SMP
-#  include <boost/thread/mutex.hpp>
 #  include "osl/misc/lightMutex.h"
+#  include <boost/thread/mutex.hpp>
 #endif
 
 namespace osl
@@ -47,11 +48,15 @@ namespace osl
       Player attack() const;
     private:
 #ifdef OSL_SMP
-      static const int DIVSIZE=256;
       typedef osl::misc::LightMutex Mutex;
+#  ifdef USE_TBB_HASH
+      static const int DIVSIZE=1;
+#  else
+      static const int DIVSIZE=256;
+      mutable CArray<Mutex,DIVSIZE> mutex;
+#  endif
       // typedef boost::mutex Mutex;
       // TODO: boost::thread::shared_lock (available version >= 1.35) for multi read accessess
-      mutable CArray<Mutex,DIVSIZE> mutex;
       LightMutex root_mutex;
 #else
       static const int DIVSIZE=1;
@@ -61,6 +66,10 @@ namespace osl
 	unsigned long val=key.getSignature();
 	return (val>>24)%DIVSIZE;
       }
+      template <Player Attack>
+      List *find(const HashKey& key, int subindex);
+      template <Player Attack>
+      const List *find(const HashKey& key, int subindex) const;
     };
     struct DfpnPathTable;
     class Dfpn : boost::noncopyable

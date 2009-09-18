@@ -61,13 +61,13 @@ namespace osl
       }
       void setThreatmate(Status s) { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	current_status = s; 
       }
       void setThreatmate(Move m) { 
 #ifdef OSL_SMP
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	threatmate_move = m;
 	current_status = THREATMATE; 
@@ -75,45 +75,45 @@ namespace osl
 
       bool isUnknown() const { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return current_status == UNKNOWN; 
       }
       bool isThreatmate() const { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return current_status == THREATMATE; 
       }
       bool maybeThreatmate() const { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return (current_status == THREATMATE) 
 	  || (current_status == MAYBE_THREATMATE);
       }
       bool mayHaveCheckmate() const {
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return current_status == MAY_HAVE_CHECKMATE; 
       }
       Status status() const { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return static_cast<Status>(current_status); 
       }
       const Move threatmateMove() const { 
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return threatmate_move; 
       }
       const ThreatmateState newStatus(bool is_check) const
       {
 #ifdef OSL_USE_RACE_DETECTOR
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 #endif
 	return transition[current_status*2+is_check];
       }
@@ -124,7 +124,7 @@ namespace osl
 	  return;
 	const ThreatmateState new_status = parent->newStatus(in_check);
 #ifdef OSL_SMP
-	LightMutex::scoped_lock lk(mutex);
+	SCOPED_LOCK(lk,mutex);
 	if (! (current_status == THREATMATE
 	       || current_status == MAYBE_THREATMATE))
 #endif

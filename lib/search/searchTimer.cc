@@ -11,7 +11,7 @@ osl::search::SearchTimer::~SearchTimer()
 void osl::search::
 SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
 {
-  Mutex::scoped_lock lk(shared_timer->mutex);
+  SCOPED_LOCK(lk,shared_timer->mutex);
   const double elapsed = this->elapsed();
   if (elapsed > shared_timer->assigned.max.toSeconds()
       || (shared_timer->stable && elapsed > shared_timer->assigned.standard.toSeconds())
