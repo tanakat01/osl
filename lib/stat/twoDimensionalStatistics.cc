@@ -2,40 +2,37 @@
  */
 #include "osl/stat/twoDimensionalStatistics.h"
 #include "osl/stat/average.h"
-#include <deque>
 #include <cmath>
 
-class osl::stat::TwoDimensionalStatistics::Data 
+struct osl::stat::TwoDimensionalStatistics::Data 
 {
-  typedef std::deque<std::pair<double,double> > deque_t;
-  deque_t m_deque;
-  Average m_x, m_y;
-public:
+  Average m_x, m_y, m_x2, m_y2, m_xy;
+
   // MANIPULATORS
   void add(const double& x, const double& y) 
   {
-    m_deque.push_back(std::make_pair(x,y));
     m_x.add(x);
     m_y.add(y);
+    m_x2.add(x*x);
+    m_y2.add(y*y);
+    m_xy.add(x*y);
   }
   void merge(const Data& r)
   {
     m_x.merge(r.m_x);
     m_y.merge(r.m_y);
-    m_deque.insert(m_deque.end(), r.m_deque.begin(), r.m_deque.end());
+    m_x2.merge(r.m_x2);
+    m_y2.merge(r.m_y2);
+    m_xy.merge(r.m_xy);
   }
   void clear()
   {
-    m_deque.clear();
     m_x.clear();
     m_y.clear();
+    m_x2.clear();
+    m_y2.clear();
+    m_xy.clear();
   }
-  // ACCESSORS
-  double x(size_t i) const { return m_deque.at(i).first; }
-  double y(size_t i) const { return m_deque.at(i).second; }
-  double averageX() const { return m_x.getAverage(); }
-  double averageY() const { return m_y.getAverage(); }
-  size_t size() const { return m_deque.size(); }
 };
 
 // CREATORS
@@ -51,7 +48,7 @@ osl::stat::TwoDimensionalStatistics::
 
 // MANIPULATORS
 void osl::stat::TwoDimensionalStatistics::
-addInstance(const double& x, const double& y)
+add(const double& x, const double& y)
 {
   m_data->add(x,y);
 }
@@ -73,64 +70,68 @@ clear()
 size_t osl::stat::TwoDimensionalStatistics::
 size() const
 {
-  return m_data->size();
+  return m_data->m_x.numElements();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageX() const
 {
-  return m_data->averageX();
+  return m_data->m_x.getAverage();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 averageY() const
 {
-  return m_data->averageY();
+  return m_data->m_y.getAverage();
+}
+
+double osl::stat::TwoDimensionalStatistics::
+averageX2() const
+{
+  return m_data->m_x2.getAverage();
+}
+
+double osl::stat::TwoDimensionalStatistics::
+averageY2() const
+{
+  return m_data->m_y2.getAverage();
+}
+
+double osl::stat::TwoDimensionalStatistics::
+averageXY() const
+{
+  return m_data->m_xy.getAverage();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 meanSquaredErrors() const
 {
-  // TODO: make it incremental
-  Average squared_error;
-  for (size_t i=0; i<size(); ++i)
-  {
-    const double error = m_data->x(i) - m_data->y(i);
-    squared_error.add(error*error);
-  }
-  return squared_error.getAverage();
+  return averageX2() - 2*averageXY() + averageY2();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 meanSquaredErrorsAdjustConstant() const
 {
-  // TODO: make it incremental
-  Average squared_error;
-  for (size_t i=0; i<size(); ++i)
-  {
-    const double error = (m_data->x(i)-averageX()) - (m_data->y(i)-averageY());
-    squared_error.add(error*error);
-  }
-  return squared_error.getAverage();
+  return averageX2() - averageX()*averageX()
+    -2*(averageXY() - averageX()*averageY())
+    + averageY2() - averageY()*averageY();
 }
 
 double osl::stat::TwoDimensionalStatistics::
 correlation() const
 {
-  /** variance */
-  Average xy, x, y;
-  for (size_t i=0; i<size(); ++i)
-  {
-    const double xdiff = m_data->x(i)-averageX();
-    const double ydiff = m_data->y(i)-averageY();
-    xy.add(xdiff*ydiff);
-    x.add(xdiff*xdiff);
-    y.add(ydiff*ydiff);
-  }
-  return xy.getAverage() / sqrt(x.getAverage()*y.getAverage());
+  return (averageXY() - averageX()*averageY())
+    / sqrt((averageX2() - averageX()*averageX())
+	   * (averageY2() - averageY()*averageY()));
 }
 
-
+void osl::stat::TwoDimensionalStatistics::
+fitting(double &a, double &b) const
+{
+  double d = averageX2() - averageX()*averageX();
+  a = (averageXY() - averageX()*averageY()) / d;
+  b = (averageX2()*averageY() - averageXY()*averageX()) / d;
+}
 
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:

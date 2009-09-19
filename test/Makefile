@@ -48,6 +48,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	state/pawnMaskState.t.o state/simpleHashState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
+	stat/twoDimensionalStatistics.t.o \
 	hash/boardKey.t.o hash/hashKey.t.o hash/hashRandom.t.o \
 	progress/ptypeProgress.t.o progress/effect5x3.t.o \
 	progress/effect5x3d.t.o progress/ml/newProgress.t.o \
