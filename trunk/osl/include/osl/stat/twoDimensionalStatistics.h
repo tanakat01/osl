@@ -19,16 +19,21 @@ namespace osl
       TwoDimensionalStatistics();
       ~TwoDimensionalStatistics();
       // MANIPULATORS
-      void addInstance(const double& x, const double& y);
+      void add(const double& x, const double& y);
       void merge(const TwoDimensionalStatistics&);
       void clear();
       // ACCESSORS
       double averageX() const;
       double averageY() const;
+      double averageX2() const;
+      double averageY2() const;
+      double averageXY() const;
       double meanSquaredErrors() const;
       double meanSquaredErrorsAdjustConstant() const;
       size_t size() const;
       double correlation() const;
+      /** ax + b = y */
+      void fitting(double& a, double& b) const;
     private:
       // NoCopy
       TwoDimensionalStatistics(const TwoDimensionalStatistics&);
