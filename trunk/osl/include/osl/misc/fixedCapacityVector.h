@@ -91,10 +91,19 @@ namespace osl
       --index; 
       std::_Destroy(&elements().elements[index+1]);
     }
-    // 該当する部分のdestructorを呼ぶ
     void clear() { 
       index = 0; 
+      // 該当する部分のdestructorを呼ぶ
       std::_Destroy(begin(),end());
+    }
+    void resize(size_t new_length)
+    {
+      while (index < new_length)
+	push_back(T());
+      if (new_length < index) {
+	std::_Destroy(begin()+(int)new_length,end());
+	index = new_length;
+      }
     }
 
     void erase(const T& e)
