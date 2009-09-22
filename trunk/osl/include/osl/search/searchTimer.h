@@ -114,7 +114,6 @@ namespace osl
       void stopNow() { shared_timer->stop_all = true; }
       void throwIfNoMoreTime(uint64_t node_count)
       {
-	// TODO: measure NPS
 	SearchTimerCommon& shared = *shared_timer;
 	if (! shared.stop_all) {
 	  uint64_t next_node_count;
