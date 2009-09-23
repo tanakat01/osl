@@ -102,6 +102,42 @@ NumEffectState::selectCheapPiece(PieceMask effect) const
   return getPieceOf(num + index*32);
 }
 
+const osl::Piece osl::state::
+NumEffectState::findThreatenedPiece(Player P) const
+{
+  assert(! inCheck(P));
+  PieceMask pieces = getOnBoardMask(P) & effectedMask(alt(P));
+  PieceMask nolance = pieces; nolance.clearBit<LANCE>();
+  int pp=-1, npp=-1, ret=-1;
+  const int lance_index = PtypeFuns<LANCE>::indexNum; // 64bit: 0, 32bit: 1
+  for (int i=lance_index; i>=0; --i) {
+    mask_t all = nolance.getMask(i);
+    mask_t promoted = all & promotedPieces().getMask(i);
+    mask_t notpromoted = all & ~promoted;
+    if (promoted.any()) {
+      pp = promoted.bsr() + i*32;
+      notpromoted &= ~Ptype_Table.getMaskLow(Piece_Table.getPtypeOf(pp));
+    }
+    if (notpromoted.any())
+      npp = notpromoted.bsr() + i*32;
+    ret = std::max(pp, npp);
+    if (ret >= PtypeTraits<KNIGHT>::indexMin)
+      return getPieceOf(ret);  
+  }
+  mask_t lance = pieces.selectBit<LANCE>();
+  if (lance.any()) {
+    mask_t plance = lance & promotedPieces().getMask(lance_index);
+    if (plance.any())
+      return getPieceOf(plance.bsr()+lance_index*32);
+    return getPieceOf(lance.bsr()+lance_index*32);
+  }
+  if (ret >= 0) {
+    assert(Piece_Table.getPtypeOf(ret) == PAWN);
+    return getPieceOf(ret);
+  }
+  return Piece::EMPTY();
+}
+
 const osl::checkmate::King8Info osl::state::
 NumEffectState::king8Info(Player king) const
 {

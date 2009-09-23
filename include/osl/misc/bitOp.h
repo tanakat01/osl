@@ -52,6 +52,50 @@ namespace osl
 #endif
     }
   };
+
+  template <class Integer> struct Bsr;
+
+  template <> 
+  struct Bsr<unsigned int>
+  {
+    static int bsr(unsigned int mask)
+    {
+      assert(mask);
+#ifdef __x86_64
+      int ret;
+      __asm__("bsrl %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
+#else /* これ以下は 32bit 環境 */
+#  ifdef i386
+      int ret;
+      __asm__("bsrl %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
+#  else
+      return __builtin_clzl(mask);
+#  endif
+#endif
+    }
+  };
+  
+  template <> 
+  struct Bsr<unsigned long long>
+  {
+    static int bsr(unsigned long long mask)
+    {
+      assert(mask);
+#ifdef __x86_64
+      long long ret;
+      __asm__("bsrq %1,%0" : "=r"(ret) : "r"(mask));
+      return static_cast<int>(ret);
+#else /* これ以下は 32bit 環境 */
+      unsigned int mask32 = static_cast<unsigned int>(mask);
+      if (mask32)
+	return Bsr<unsigned int>::bsr(mask32);
+      mask32 = static_cast<unsigned int>(mask >> 32);
+      return 32+Bsr<unsigned int>::bsr(mask32);
+#endif
+    }
+  };
   
   struct BitOp
   {
@@ -59,6 +103,11 @@ namespace osl
     static int bsf(Integer mask)
     {
       return Bsf<Integer>::bsf(mask);
+    }
+    template <class Integer>
+    static int bsr(Integer mask)
+    {
+      return Bsr<Integer>::bsr(mask);
     }
     template <class Integer>
     static int takeOneBit(Integer& mask){
