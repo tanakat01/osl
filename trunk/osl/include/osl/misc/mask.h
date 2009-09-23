@@ -57,6 +57,7 @@ namespace osl
       const GeneralMask operator~() const { return GeneralMask(~mask); }
 
       int bsf() const { return BitOp::bsf(mask); }
+      int bsr() const { return BitOp::bsr(mask); }
       /**
        * non-zeroのmaskのsetされているビットをLSBから探し，その番号を返す
        * 副作用としてmaskの対応するビットをクリアする

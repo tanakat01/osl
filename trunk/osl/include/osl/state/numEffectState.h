@@ -594,6 +594,9 @@ namespace osl
 	return getPieceOf(pieces.takeOneBit());
       }
 
+      /** 取られそうなPの駒で価値が最大のもの */
+      const Piece findThreatenedPiece(Player P) const;
+
       /** Pの玉が王手状態 */
       bool inCheck(Player P) const 
       {

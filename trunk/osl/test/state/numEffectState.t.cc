@@ -61,6 +61,7 @@ class EffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testLongEffectOfDirection);
 
   CPPUNIT_TEST(testFindCheapThreat);
+  CPPUNIT_TEST(testFindThreatenedPiece);
 
   CPPUNIT_TEST_SUITE_END();
 private:
@@ -101,6 +102,7 @@ public:
   void testLongEffectOfDirection();
 
   void testFindCheapThreat();
+  void testFindThreatenedPiece();
 };
 
 
@@ -1121,6 +1123,127 @@ void EffectTest::testFindCheapThreat()
 
     CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,4)), 
 			 state.findCheapThreat(WHITE, Position(5,5)));
+  }
+}
+
+void EffectTest::testFindThreatenedPiece()
+{
+  {
+    NumEffectState state;
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(Piece::EMPTY(), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
+			   "P2 * -HI *  *  *  *  * -KA * \n"
+			   "P3-FU-FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4 *  *  *  *  *  *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU+FU\n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY+KE+GI+KI+OU+KI+GI+KE+KY\n"
+			   "P+00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(1,7)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(9,3)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU-KI-GI * -KY\n"
+			   "P2 * -HI *  *  *  *  * -KA * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4 *  *  *  * +KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE *  *  *  * \n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY * +GI+KI+OU+KI+GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(5,6)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU-KI *  * -KY\n"
+			   "P2 * -HI *  *  *  *  * -KA * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4 *  *  * +GI+KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE-GI *  *  * \n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY *  * +KI+OU+KI+GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(6,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(4,6)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI * -OU-KI *  * -KY\n"
+			   "P2 * -HI *  *  *  *  * -KA * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4 *  * +KI+GI+KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE-GI-KI *  * \n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 * +KA *  *  *  *  * +HI * \n"
+			   "P9+KY *  * +KI+OU * +GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(7,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(3,6)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI * -OU-KI *  * -KY\n"
+			   "P2 * -HI *  *  *  *  *  *  * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4 * +KA+KI+GI+KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE-GI-KI-KA * \n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 *  *  *  *  *  *  * +HI * \n"
+			   "P9+KY *  * +KI+OU * +GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(8,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(2,6)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI * -OU-KI *  * -KY\n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4+HI+KA+KI+GI+KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE-GI-KI-KA-HI\n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9+KY *  * +KI+OU * +GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(9,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(1,6)), state.findThreatenedPiece(WHITE));
+  }
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI * -OU-KI *  * -KY\n"
+			   "P2 *  *  *  *  *  *  *  *  * \n"
+			   "P3 * -FU-FU-FU-FU-FU-FU-FU * \n"
+			   "P4+UM+KA+KI+GI+KE *  *  *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  * -KE-GI-KI-HI-RY\n"
+			   "P7 * +FU+FU+FU+FU+FU+FU+FU * \n"
+			   "P8 *  *  *  *  *  *  *  *  * \n"
+			   "P9+KY *  * +KI+OU * +GI+KE+KY\n"
+			   "P+00FU00FU00FU00FU\n"
+			   "+\n").getInitialState()); 
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(9,4)), state.findThreatenedPiece(BLACK));
+    CPPUNIT_ASSERT_EQUAL(state.getPieceAt(Position(1,6)), state.findThreatenedPiece(WHITE));
   }
 }
 
