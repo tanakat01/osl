@@ -88,11 +88,11 @@ namespace osl
       __asm__("bsrq %1,%0" : "=r"(ret) : "r"(mask));
       return static_cast<int>(ret);
 #else /* これ以下は 32bit 環境 */
-      unsigned int mask32 = static_cast<unsigned int>(mask);
+      unsigned int mask32 = static_cast<unsigned int>(mask >> 32);
       if (mask32)
-	return Bsr<unsigned int>::bsr(mask32);
-      mask32 = static_cast<unsigned int>(mask >> 32);
-      return 32+Bsr<unsigned int>::bsr(mask32);
+	return 32+Bsr<unsigned int>::bsr(mask32);
+      mask32 = static_cast<unsigned int>(mask);
+      return Bsr<unsigned int>::bsr(mask32);
 #endif
     }
   };
