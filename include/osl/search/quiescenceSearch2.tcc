@@ -237,6 +237,8 @@ generateAndExamineTakeBack2(MoveVector& moves,
 {
   mask_t pieces = state.state().effectedMask(P).template selectBit<PTYPE>()
     & state.state().getOnBoardMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
+  if (PTYPE == PAWN || PTYPE == LANCE || PTYPE == KNIGHT)
+    pieces &= ~state.state().effectedMask(alt(P)).getMask(PtypeFuns<PTYPE>::indexNum);
   while (pieces.any())
   {
     const Piece target = state.state().getPieceOf(pieces.takeOneBit()+PtypeFuns<PTYPE>::indexNum*32);
@@ -268,11 +270,7 @@ examineCapture(QuiescenceRecord *record,
 
   {
     moves.clear();
-    if (has_record)
-      // 合流があるとTakeBackがPATHにより違うため表に保存する手は全部作る
-      QuiescenceGenerator<P>::template capture<PTYPE,false>(state.state(), moves, last_move_piece);
-    else
-      QuiescenceGenerator<P>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
+    QuiescenceGenerator<P>::template capture<PTYPE,true>(state.state(), moves, last_move_piece);
 
     SortCaptureMoves::sortByTakeBack(state.state(), moves);
 
@@ -552,6 +550,15 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
     }
     assert(result % 2 == 0);
     return result;
+  }
+  if (alpha == beta && EvalTraits<P>::betterThan(ev.value(), beta)) {
+    // futility pruning of threat
+    int expect = ev.value() + ev.captureValue(newPtypeO(P, GOLD));
+    Piece threat = state.state().findThreatenedPiece(P);
+    if (threat.isPiece())
+      expect += ev.captureValue(threat.ptypeO());
+    if (EvalTraits<P>::betterThan(expect, beta))
+      return expect;
   }
   const int eval_alpha = alpha;
   QuiescenceThreat threat1, threat2;
@@ -1075,7 +1082,10 @@ searchMain(QuiescenceRecord *record,
 
   if (depth() <= 0)
     goto finish;
-  
+  // futulity pruning
+  if (! in_pv
+      && EvalTraits<P>::betterThan(alpha, ev.value() + (400+350*2+100*depth())*ev.captureValue(newPtypeO(alt(P),PAWN))/200))
+    goto king_walk;
   if ((depth() >= QSearch2PrivateTraits::AttackPinnedDepth)
       || QSearch2Util<has_record>::moreMoves(record))
   {
@@ -1253,7 +1263,7 @@ searchMain(QuiescenceRecord *record,
 	return cur_val;
     }
   }
-
+king_walk:
   if (has_threatmate
       || (! my_king.template canPromote<PlayerTraits<P>::opponent>() //自陣以外
 	  && last2_move.isNormal() && last2_move.ptype() == KING))
@@ -1736,18 +1746,10 @@ staticValueWithThreat(eval_t const& ev, int alpha,
     goto finish;
   if (generateAndExamineTakeBack2<O,SILVER>(moves, threat2, threat1, o_beta1, o_beta2, ev))
     goto finish;
-  if ((depth() >= QSearch2PrivateTraits::KnightCaptureDepth)
-      || max_depth <= 2
-      || (threat2.value == static_value
-	  && last_move.isNormal() 
-	  && (isMajorBasic(last_move.oldPtype())
-	      && (last_move.isDrop() || last_move.isPromote()))))
-  {
-    if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
-    if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
-  }
+  if (generateAndExamineTakeBack2<O,KNIGHT>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
+  if (generateAndExamineTakeBack2<O,LANCE>(moves, threat2, threat1, o_beta1, o_beta2, ev))
+    goto finish;
   // 成る手は飛車と角と歩 (TODO: 玉の近傍)
   QuiescenceGenerator<O>::template promote<ROOK>(state.state(), moves);
   if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
@@ -1765,45 +1767,6 @@ staticValueWithThreat(eval_t const& ev, int alpha,
       || max_depth <= 2)
   {
     if (generateAndExamineTakeBack2<O,PAWN>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
-    if (depth() >= QSearch2PrivateTraits::PawnCaptureDepth) {
-      if (depthFromRoot() < QSearch2PrivateTraits::AttackGoldSilverDepthFromRoot)
-      {
-	moves.clear();
-	QuiescenceGenerator<O>::attackGoldWithPawn(state.state(), PieceMask(), moves);
-	QuiescenceGenerator<O>::attackSilverWithPawn(state.state(), PieceMask(), moves);
-	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-	  goto finish;
-      }
-      if (depthFromRoot() < QSearch2PrivateTraits::AttackKnightDepthFromRoot)
-      {
-	moves.clear();
-	QuiescenceGenerator<O>::attackKnightWithPawn(state.state(), PieceMask(), moves);
-	if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-	  goto finish;
-      }
-    }
-  }
-  // 手がなさそうな時は、他の成る手も試す
-  if (threat1.value == static_value)
-  {
-    moves.clear();
-    QuiescenceGenerator<O>::template promote<SILVER>(state.state(), moves);
-    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
-  }
-  if (threat1.value == static_value)
-  {
-    moves.clear();
-    QuiescenceGenerator<O>::template promote<KNIGHT>(state.state(), moves);
-    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
-      goto finish;
-  }
-  if (threat1.value == static_value)
-  {
-    moves.clear();  
-    QuiescenceGenerator<O>::template promote<LANCE>(state.state(), moves);
-    if (examineTakeBack2<O,true,false>(moves, threat2, threat1, o_beta1, o_beta2, ev))
       goto finish;
   }
 finish:

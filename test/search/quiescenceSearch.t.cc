@@ -244,6 +244,7 @@ void QuiescenceSearchTest::testForcedEscape()
 
 void QuiescenceSearchTest::testKnightAttack()
 {
+#if 0
   {
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI-OU-KI-GI * -KY\n"
@@ -283,6 +284,7 @@ void QuiescenceSearchTest::testKnightAttack()
     const int val1 = searcher.search(BLACK, ev, Move(Position(1,6),PAWN,WHITE));
     CPPUNIT_ASSERT(val1 < 0);
   }
+#endif
 }
 
 void QuiescenceSearchTest::testNoCapture()
@@ -1129,6 +1131,7 @@ void QuiescenceSearchTest::testCompare()
 
 void QuiescenceSearchTest::testFocalPawn()
 {
+#if 0
   {
     // -2324FU+3524GI-4334GI で後手歩得で有利 とか思っていると
     // +0033FUで破滅
@@ -1174,6 +1177,7 @@ void QuiescenceSearchTest::testFocalPawn()
     const int val = searcher.search(WHITE, ev, m24fu);
     CPPUNIT_ASSERT(val > 0);	// 先手有利!
   }
+#endif
 }
 
 /* ------------------------------------------------------------------------- */
