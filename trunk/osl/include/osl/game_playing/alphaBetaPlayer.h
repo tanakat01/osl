@@ -8,6 +8,10 @@
 
 namespace osl
 {
+  namespace search
+  {
+    struct AlphaBeta2SharedRoot;
+  }
   namespace game_playing
   {
     class AlphaBeta2ProgressEvalPlayer : public SearchPlayer
@@ -30,6 +34,9 @@ namespace osl
 
       const MoveWithComment searchWithSecondsForThisMove(const GameState&, const search::TimeAssigned&);
       bool isReasonableMove(const GameState&, Move move, int pawn_sacrifice);
+
+      const MoveWithComment analyzeWithSeconds(const GameState& gs, const search::TimeAssigned& org,
+					       search::AlphaBeta2SharedRoot& out, int multi_pv_width);
     };
 
     class AlphaBeta3OpenMidEndingEvalPlayer : public SearchPlayer

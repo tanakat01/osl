@@ -78,9 +78,11 @@ namespace osl
       typedef FixedCapacityVector<Move,4> killer_t;
       CArray<killer_t, MaxDepth> killers;
       const MoveVector *root_ignore_moves; // acquaintance
+      /** experimental */
+      int multi_pv;
       
       explicit AlphaBeta2Common(const NumEffectState& s) 
-	: eval(s), root_ignore_moves(0)
+	: eval(s), root_ignore_moves(0), multi_pv(0)
       {
       }
     };
@@ -106,6 +108,7 @@ namespace osl
       AlphaBeta2SharedRoot() : last_root_value_update(0)
       {
       }
+      void showLastPv(int limit) const;
     };
 
     template <class EvalT> class AlphaBeta2Parallel;
@@ -159,10 +162,11 @@ namespace osl
       const MoveLogProb nextMove();
     protected:
       void updateRootPV(Player P, std::ostream&, int, Move);
+      void addMultiPV(Player P, int, Move);
       bool isStable(Player P, int new_value) const;
       void showFailLow(int result, Move m) const;
     private:
-      void showPV(std::ostream&, int, Move, bool stable) const;
+      void showPV(std::ostream&, int, Move, char stable) const;
     public:
       template <Player P> struct NextMove;
       friend class NextMove<BLACK>;
@@ -307,6 +311,8 @@ namespace osl
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
+      void enableMultiPV(unsigned int width) { this->multi_pv = width; }
+      const AlphaBeta2SharedRoot sharedRootInfo() const { return *(this->shared_root); }
     public:
       void setRoot(int limit);
       void makeMove(Move);

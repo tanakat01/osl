@@ -151,6 +151,11 @@ namespace osl
     {
       return l.size() == r.size() && std::equal(l.begin(), l.end(), r.begin());
     }
+    template <typename T, size_t C> inline
+    bool operator<(const FixedCapacityVector<T,C>& l, const FixedCapacityVector<T,C>& r) 
+    {
+      return std::lexicographical_compare(l.begin(), l.end(), r.begin(), r.end());
+    }
   } // namespace misc
   using misc::FixedCapacityVector;
 } // namespace osl
