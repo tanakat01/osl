@@ -92,6 +92,28 @@ AlphaBeta2OpenMidEndingEvalPlayer::searchWithSecondsForThisMove(const GameState&
   return SearchPlayer::search<AlphaBeta2OpenMidEndingEval>(gs, msec);
 }
 
+const osl::search::MoveWithComment osl::game_playing::
+AlphaBeta2OpenMidEndingEvalPlayer::analyzeWithSeconds(const GameState& gs, const search::TimeAssigned& org,
+						      search::AlphaBeta2SharedRoot& out, int multi_pv_width)
+{
+  const MilliSeconds::Interval consumed = setUpTable(gs, pawnValueOfTurn<AlphaBeta2OpenMidEndingEval>(gs.state().getTurn()));
+  const search::TimeAssigned msec(org.standard - consumed, org.max - consumed);
+  searcher.reset();
+  try 
+  {
+    searcher.reset(new AlphaBeta2OpenMidEndingEval(gs.state(), *checkmate_ptr, table_ptr.get(),
+					  *recorder_ptr));
+    dynamic_cast<AlphaBeta2OpenMidEndingEval&>(*searcher).enableMultiPV(multi_pv_width);
+  }
+  catch (std::bad_alloc&)
+  {
+    std::cerr << "panic. allocation of AlphaBeta2 failed\n";
+  }
+  const search::MoveWithComment result = SearchPlayer::search<AlphaBeta2OpenMidEndingEval>(gs, msec);
+  out = dynamic_cast<AlphaBeta2OpenMidEndingEval&>(*searcher).sharedRootInfo();
+  return result;
+}
+
 bool osl::game_playing::
 AlphaBeta2OpenMidEndingEvalPlayer::isReasonableMove(const GameState& gs,
 				   Move move, int pawn_sacrifice)

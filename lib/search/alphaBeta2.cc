@@ -44,6 +44,18 @@ static size_t root_checkmate = 0, checkmate_before = 0, checkmate_after = 0,
 
 // #define EXPERIMENTAL_QUIESCE
 
+/* ------------------------------------------------------------------------- */
+void osl::search::AlphaBeta2SharedRoot::
+showLastPv(int limit) const
+{
+  for (int i=last_pv.size()-1; i>=0 && last_pv[i].depth == limit; --i) {
+    std::cerr << last_pv[i].eval << ' ';
+    for (size_t j=0; j<std::min((size_t)2, last_pv[i].pv.size()); ++j)
+      std::cerr << record::csa::show(last_pv[i].pv[j]);
+    std::cerr << "  ";
+  }
+  std::cerr << "\n";
+}
 
 /* ------------------------------------------------------------------------- */
 /*	Constructors							     */
@@ -1214,7 +1226,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 #ifdef OSL_SMP
   boost::scoped_ptr<boost::mutex::scoped_lock> lk;
   if (shared)
-    lk.reset(new boost::mutex::scoped_lock(shared->lock_io));
+    lk.reset(new boost::mutex::scoped_lock(shared->lock_io)); // lock_smp?
 #endif
   this->makePV(m);
   const int last_root_value = shared_root->last_root_value.size() ? shared_root->last_root_value.back() : 0;
@@ -1234,7 +1246,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 	&& eval::betterThan(P, last_root_value2, last_root_value))
       new_stable = false;
   }
-  this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], last_root_value));
+  this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   this->setStable(new_stable);
 #ifndef MINIMAL
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
@@ -1244,7 +1256,24 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
 			m, &*pv[0].begin(), &*pv[0].end());
 #endif
   if (this->table->isVerbose()) {
-    showPV(std::cerr, result, m, new_stable);
+    showPV(std::cerr, result, m, new_stable ? ' ' : '*');
+  }
+}
+
+template <class EvalT>
+void osl::search::AlphaBeta2Tree<EvalT>::
+addMultiPV(Player P, int result, Move m)
+{
+#ifdef OSL_SMP
+  boost::scoped_ptr<boost::mutex::scoped_lock> lk;
+  if (shared)
+    lk.reset(new boost::mutex::scoped_lock(shared->lock_io)); // lock_smp?
+#endif
+  this->makePV(m);
+  this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
+  std::swap(*this->shared_root->last_pv.rbegin(), *(this->shared_root->last_pv.rbegin()+1));
+  if (this->table->isVerbose()) {
+    showPV(std::cerr, result, m, '&');
   }
 }
 
@@ -1261,12 +1290,12 @@ showFailLow(int result, Move m) const
 
 template <class EvalT>
 void osl::search::AlphaBeta2Tree<EvalT>::
-showPV(std::ostream& os, int result, Move m, bool stable) const
+showPV(std::ostream& os, int result, Move m, char stable_char) const
 {
   assert(m.isNormal()); // do not pass at root
   if (this->root_ignore_moves)
     os << "[" << this->root_ignore_moves->size() << "] ";
-  os << (stable ? ' ' : '*');
+  os << stable_char;
   os << " " << std::setfill(' ') << std::setw(5) 
      << static_cast<int>(result*200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN))) << " ";
   for (size_t i=0; i<pv[0].size(); ++i) {
@@ -1440,8 +1469,15 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
     if (OslConfig::usiMode())
       UsiReporter::rootMove(m.getMove());
 #endif
+    if (this->multi_pv) {
+      int width = this->multi_pv*this->eval.captureValue(newPtypeO(P, PAWN))/200;
+      if (width % 2 == 0) 
+	width -= EvalTraits<P>::delta;
+      window.alpha(P) = best_value + width;
+    }
     const int result = alphaBetaSearch<P>(m, window, false);
-    if (eval::betterThan(P, result, best_value)) {
+    if (eval::betterThan(P, result, best_value)) 
+    {
       window.alpha(P) = result + EvalTraits<P>::delta;
       best_move = m;
       best_value = result;
@@ -1450,6 +1486,10 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 	assert(! this->isWinValue(alt(P), result));
 	break;
       }
+    } 
+    else if (this->multi_pv && eval::betterThan(P, result, window.alpha(P)))
+    {
+      addMultiPV(P, result, m.getMove());
     }
   }
 }
@@ -1613,6 +1653,8 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit_iterative));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
+	  if (this->table->verboseLevel() > 1)
+	    this->shared_root->showLastPv(limit_iterative);
 	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;
@@ -1712,6 +1754,8 @@ computeBestMoveIteratively(int limit, const int step,
 	  this->shared_root->last_root_value.push_back(alphaBetaSearchRoot(search_move, limit));
 	  this->shared_root->last_root_move = search_move.getMove();
 	  last_best_move = search_move.getMove();
+	  if (this->table->verboseLevel() > 1)
+	    this->shared_root->showLastPv(limit);
 	  bool need_more_verify = false;
 	  if (this->stopping())
 	    break;
