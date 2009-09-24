@@ -37,6 +37,7 @@ namespace osl
       bool isReasonableMove(Move move, int pawn_sacrifice=1);
       void setRootIgnoreMoves(const MoveVector *rim);
       void setHistory(const MoveStack& h);
+      void enableMultiPV(unsigned int) {}
 
       static void showNodeDepth(std::ostream&);
       static void clearNodeDepth();
