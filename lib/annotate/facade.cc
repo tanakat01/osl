@@ -1,6 +1,7 @@
 #include "osl/annotate/facade.h"
 #include "osl/annotate/analyzer.h"
 #include "osl/progress/ml/newProgress.h"
+#include "osl/eval/ml/openMidEndingEval.h"
 #include <boost/ptr_container/ptr_vector.hpp>
 
 void osl::annotate::
@@ -19,7 +20,9 @@ analyze(const NumEffectState& src, const vector<Move>& moves,
     analyzers.push_back(new ThreatmateAnalyzer);
     analyzers.push_back(new CheckmateForEscape);
     analyzers.push_back(new ThreatmateIfMorePieces);
+    analyzers.push_back(new Vision3);
     progress::ml::NewProgress::setUp();
+    eval::ml::OpenMidEndingEval::setUp();
     initialized = true;
   }
   result = AnalysesResult();

@@ -76,6 +76,13 @@ namespace osl
 		 int last_move);
       static bool suitable(const NumEffectState& state, Piece p);
     };
+    class Vision3 : public Analyzer
+    {
+    public:
+      void match(AnalysesResult&,
+		 const NumEffectState& src, const vector<Move>& moves,
+		 int last_move);
+    };
   }
 }
 

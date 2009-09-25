@@ -4,6 +4,7 @@
 #define OSL_ANNOTATE_ANALYSESRESULT_H
 
 #include "osl/move.h"
+#include "osl/piece.h"
 #include "osl/stl/vector.h"
 #include <iosfwd>
 
@@ -42,12 +43,18 @@ namespace osl
       };
       struct ThreatmateIfMorePieces
       {
-	vector<Ptype> hand_ptype, board_ptype;
+	vector<Ptype> hand_ptype;
+	vector<Piece> board_ptype;
 	bool operator==(const ThreatmateIfMorePieces& r) const
 	{
 	  return hand_ptype == r.hand_ptype
 	    && board_ptype == r.board_ptype;
 	}	
+      };
+      struct Vision
+      {
+	vector<Move> pv;
+	int eval, cur_eval;
       };
       
       Trivalent checkmate, checkmate_win, threatmate, escape_from_check;
@@ -57,6 +64,7 @@ namespace osl
       CheckmateForCapture checkmate_for_capture;
       CheckmateForEscape checkmate_for_escape;
       ThreatmateIfMorePieces threatmate_if_more_pieces;
+      Vision vision;
 
       AnalysesResult()
 	: checkmate(Unknown), checkmate_win(Unknown), threatmate(Unknown), 
