@@ -8,6 +8,9 @@
 #include "osl/threatmate/mlPredictor.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/eval/see.h"
+#include "osl/eval/ml/openMidEndingEval.h"
+#include "osl/game_playing/alphaBetaPlayer.h"
+#include "osl/game_playing/gameState.h"
 
 const int checkmate_limit = 1000000/2;
 
@@ -272,8 +275,73 @@ ThreatmateIfMorePieces::match(AnalysesResult& shared,
       = dfpn.isWinningState(checkmate_limit, s, HashKey(s), PathEncoding(s.getTurn()),
 			    board_move, Move::PASS(alt(s.getTurn())));
     if (threatmate)
-      shared.threatmate_if_more_pieces.board_ptype.push_back(ptype);
+      shared.threatmate_if_more_pieces.board_ptype.push_back(p);
   }
+}
+
+namespace osl
+{
+  namespace
+  {
+    MoveWithComment do_search(const NumEffectState& src, int seconds)
+    {
+      game_playing::AlphaBeta2OpenMidEndingEvalPlayer player;
+      player.setNextIterationCoefficient(1.0);
+      player.setVerbose(0);
+      player.setTableLimit(100000, 200);
+  
+      game_playing::GameState state(src);
+      search::TimeAssigned time(MilliSeconds::Interval(seconds*1000));
+      return player.searchWithSecondsForThisMove(state, time);
+    }
+  }
+}
+
+
+void osl::annotate::
+Vision3::match(AnalysesResult& shared,
+	       const NumEffectState& src, const vector<Move>& history,
+	       int last_move)
+{
+  if (last_move < 0)
+    return;
+  if (src.inCheck() || shared.threatmate == True
+      || shared.checkmate == True || shared.checkmate_win == True
+      || shared.escape_from_check == True)
+    return;
+
+  // better to takeback?
+  search::MoveWithComment response = do_search(src, 1);
+  if (! response.move.isNormal()
+      || response.move.to() == history[last_move].to())
+    return;
+
+  NumEffectState s = src;
+  s.changeTurn();
+
+  // get pv after pass
+  MoveWithComment pv = do_search(s, 2);
+  if (! pv.move.isNormal())
+    return;
+  if (See::see(s, pv.move) > 0) {
+    if (pv.move.from() == history[last_move].to())
+      return;
+    const Piece p = s.getPieceAt(pv.move.to());
+    if (p.isPiece()
+	&& ! s.hasEffectBy(alt(s.getTurn()), pv.move.to())
+	&& src.effectedChanged(alt(s.getTurn())).test(p.number()))
+      return;
+  }
+  typedef eval::ml::OpenMidEndingEval eval_t; 
+  shared.vision.cur_eval
+    = eval_t(s).value() * 200.0/eval_t::captureValue(newPtypeO(WHITE,PAWN));
+  if (pv.value*eval::delta(s.getTurn()) 
+      < shared.vision.cur_eval*eval::delta(s.getTurn())+200)
+    return;
+  shared.vision.eval = pv.value;
+  shared.vision.pv.push_back(pv.move);
+  for (size_t i=0; i<pv.moves.size(); ++i)
+    shared.vision.pv.push_back(pv.moves[i]);
 }
 
 // ;;; Local Variables:
