@@ -12,7 +12,14 @@ namespace osl
   {
     namespace ml
     {
-      struct NewProgress
+      struct NewProgressData
+      {
+	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
+	  effect_progresses, defenses;
+	CArray<int, 2> rook, bishop, gold, silver, promoted,
+	  king_relative_attack, king_relative_defense;
+      };
+      class NewProgress : private NewProgressData
       {
       private:
 	static bool initialized_flag;
@@ -25,10 +32,6 @@ namespace osl
 	static CArray<int, 81*15*10> defense_relative;
 	static CArray<int, 4284> king_relative_weight;
 	static int max_progress;
-	CArray<int, 2> progresses, attack5x5_progresses, stand_progresses,
-	  effect_progresses, defenses;
-	CArray<int, 2> rook, bishop, gold, silver, promoted,
-	  king_relative_attack, king_relative_defense;
 	void updatePieceKingRelativeBonus(const NumEffectState &state);
 	template <Player P>
 	static void progressOne(const NumEffectState &state,
@@ -230,6 +233,7 @@ namespace osl
 	}
 	static bool setUp(const char *filename);
 	static bool setUp();
+	const NewProgressData rawData() const { return *this; }
       };
     }
   }
