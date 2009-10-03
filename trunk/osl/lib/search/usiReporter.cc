@@ -2,6 +2,8 @@
  */
 #include "osl/search/usiReporter.h"
 #include "osl/record/usi.h"
+#include "osl/misc/lightMutex.h"
+#include "osl/misc/milliSeconds.h"
 #include <iostream>
 
 void osl::search::
@@ -25,9 +27,22 @@ UsiReporter::showPV(int depth, size_t node_count, double elapsed, int value, Mov
   }
   os << "\n";
 }
+
+static osl::misc::LightMutex usi_root_move_mutex;
 void osl::search::
-UsiReporter::rootMove(Move cur)
+UsiReporter::rootMove(Move cur, bool allow_frequent_display)
 {
+  static MilliSeconds prev;
+  if (! allow_frequent_display) 
+  {
+    MilliSeconds now = MilliSeconds::now();
+    {
+      LightMutex::scoped_lock lk(usi_root_move_mutex);
+      if ((now - prev).toSeconds() < 0.5)
+	return;
+      prev = now;
+    }
+  }
   std::ostream& os = std::cout;
   os << "info currmove " << record::usi::show(cur) << "\n";
 }
