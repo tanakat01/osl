@@ -182,7 +182,9 @@ MoveGenerator::init(int l, const SimpleHashRecord *r,
 	   eval.progress16());
   if (hash_move.isNormal())
     marker.registerMove(state, hash_move);
+#ifndef MINIMAL
   in_quiesce = quiesce;
+#endif
   this->in_pv = in_pv;
 }
 
@@ -300,10 +302,10 @@ MoveGenerator::generateTakeBack(const SearchState2& sstate)
   const NumEffectState& state = sstate.state();
   MoveVector src;
   Store store(src);
-
+#ifndef MINIMAL
   if (in_quiesce)
     return quiesceCapture<P>(state, last_to);
-
+#endif
   move_generator::Capture<P>::generateShouldPromote(state, last_to, store);
   assert(moves.empty());
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
@@ -344,6 +346,7 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, const MoveVector& src)
 {
+#ifndef MINIMAL
   if (in_quiesce) {
     for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
       if (ShouldPromoteCut::canIgnoreMove<P>(*p))
@@ -355,7 +358,7 @@ MoveGenerator::addCapture(const NumEffectState& state, const RatingEnv& env, con
     }
     return;
   }
-  
+#endif
   for (MoveVector::const_iterator p=src.begin(); p!=src.end(); ++p) {
     const Move m = *p;
     assert(! ShouldPromoteCut::canIgnoreMove<P>(m));
@@ -402,6 +405,7 @@ template <osl::Player P>
 void osl::search::
 MoveGenerator::generateTesuji(const SearchState2& sstate)
 {
+#ifndef MINIMAL
   const NumEffectState& state = sstate.state();
   if (in_quiesce) {
     MoveVector src;
@@ -411,8 +415,10 @@ MoveGenerator::generateTesuji(const SearchState2& sstate)
     makeCapture<P,PAWN>(state, src);
     addCapture<P>(state, env, src);
   }
+#endif
 }
 
+#ifndef MINIMAL
 template <osl::Player P>
 void osl::search::
 MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
@@ -430,13 +436,16 @@ MoveGenerator::quiesceCapture(const NumEffectState& state, Position to)
   }
   this->moves.sortByProbabilityReverse();
 }
+#endif
 
 template <osl::Player P>
 void osl::search::
 MoveGenerator::generateAll(const SearchState2& sstate)
 {
+#ifndef MINIMAL
   if (in_quiesce) 
     return;
+#endif
   const NumEffectState& state = sstate.state();
   MoveLogProbVector all;
   feature_set().generateLogProb(state, env, limit, all, in_pv);
