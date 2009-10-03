@@ -2048,6 +2048,10 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
+#ifndef MINIMAL
+	if (OslConfig::usiMode())
+	  UsiReporter::rootMove(moves[0].getMove(), true);
+#endif
 	const int result = this->template alphaBetaSearch<P>(moves[0], window, true);
 	if (EvalTraits<P>::betterThan(result, root_alpha))
 	{
