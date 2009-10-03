@@ -68,7 +68,10 @@ namespace osl
       MoveMarker marker;
       RatingEnv env;
       Progress32 progress;
-      bool in_quiesce, in_pv;
+#ifndef MINIMAL
+      bool in_quiesce;
+#endif
+      bool in_pv;
     public:
       MoveGenerator();
       template <class EvalT>
