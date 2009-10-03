@@ -1907,7 +1907,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
   {
     MoveLogProbVector raw_moves;
     assert(this->curLimit() > 0);
-    generator.init(this->curLimit()+200, record, this->eval, this->state(), true, last_best_move.getMove());
+    const Move hash_move = last_best_move.getMove().isNormal()
+      ? last_best_move.getMove() : record->qrecord.bestMove();
+    generator.init(this->curLimit()+200, record, this->eval, this->state(), true, hash_move);
     if (last_best_move.getMove().isNormal())
       raw_moves.push_back(last_best_move);
     else if (record->qrecord.bestMove().isNormal())
@@ -1917,6 +1919,8 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     // clean up losing moves
     for (size_t i=0; i<raw_moves.size(); ++i) {
       const Move m = raw_moves[i].getMove();
+      if (i > 0 && m == hash_move)
+	continue;
       const HashKey key = this->currentHash().newHashWithMove(m);
       const SimpleHashRecord *record = this->table->find(key);
       assert(this->state().isValidMove(m));
