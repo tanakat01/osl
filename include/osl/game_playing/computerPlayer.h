@@ -41,6 +41,8 @@ namespace osl
        * 相手時間の探索を許可する (GameManager が操作)
        */
       virtual void allowSpeculativeSearch(bool value);
+      /** 探索をとめる */
+      virtual bool stopSearchNow();
     };
 
     /**

@@ -81,14 +81,14 @@ void osl::record::usi::parseBoard(const std::string& word, SimpleState& state)
 
 void osl::record::usi::parse(const std::string& line, SimpleState& state)
 {
-  MoveVector moves;
+  vector<Move> moves;
   parse(line, state, moves);
   for (size_t i=0; i<moves.size(); ++i) {
     ApplyMoveOfTurn::doMove(state, moves[i]);
   }
 }
 
-void osl::record::usi::parse(const std::string& line, SimpleState& state, MoveVector& moves)
+void osl::record::usi::parse(const std::string& line, SimpleState& state, vector<Move>& moves)
 {
   moves.clear();
   std::istringstream is(line);

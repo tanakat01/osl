@@ -29,6 +29,12 @@ ComputerPlayer::setInitialState(const NumEffectState&)
 {
 }
 
+bool osl::game_playing::
+ComputerPlayer::stopSearchNow()
+{
+  return true;
+}
+
 /* ------------------------------------------------------------------------- */
 
 osl::game_playing::

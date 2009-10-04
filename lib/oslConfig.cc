@@ -43,7 +43,7 @@ BOOST_STATIC_ASSERT(OSL_NCPUS <= osl::OslConfig::MaxThreads);
 static const int default_ncpus = OSL_NCPUS;
 #endif
 static int num_cpu = default_ncpus;
-static bool usi_mode = false;
+static volatile bool usi_mode = false, usi_mode_silent = false;
 
 namespace
 {
@@ -138,6 +138,14 @@ bool osl::OslConfig::usiMode()
 void osl::OslConfig::setUsiMode(bool enable)
 {
   usi_mode = enable;
+}
+bool osl::OslConfig::usiModeInSilent()
+{
+  return usi_mode_silent;
+}
+void osl::OslConfig::setUsiSilent(bool enable)
+{
+  usi_mode_silent = enable;
 }
 
 void osl::OslConfig::showOslHome(const std::string& home)

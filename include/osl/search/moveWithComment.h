@@ -16,8 +16,11 @@ namespace osl
       int value;
       vector<Move> moves;
       HashKey root;
+      uint64_t node_count;
+      double elapsed;
+      int root_limit;
       explicit MoveWithComment(Move m=Move::INVALID(), int v=0)
-	: move(m), value(v)
+	: move(m), value(v), node_count(0), elapsed(0), root_limit(0)
       {
       }
       ~MoveWithComment();

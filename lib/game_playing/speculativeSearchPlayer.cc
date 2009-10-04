@@ -48,6 +48,10 @@ pushMove(Move m)
   {
     if (previous_state.get() && speculative_search_allowed)
     {
+#ifndef MINIMAL
+      if (OslConfig::usiMode())
+	OslConfig::setUsiSilent(true);
+#endif
       try
       {
 	previous_state->pushMove(m);
@@ -129,13 +133,16 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
     return result;
   }
   std::cerr << "search again " << ctime_r(&now, ctime_buf);
-
+  selectBestMoveCleanUp(state);
+#ifndef MINIMAL
+  if (OslConfig::usiMode())
+    OslConfig::setUsiSilent(false);
+#endif
   const int consumed = (now - start_time);
   if (byoyomi && (limit <= elapsed+consumed))
     byoyomi = std::max(1, byoyomi - (elapsed+consumed-limit));
 
   result = main_player->selectBestMove(state, limit, std::min(limit-1, elapsed+consumed), byoyomi);
-  selectBestMoveCleanUp(state);
   return result;
 }
 
