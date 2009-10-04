@@ -778,7 +778,7 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
       shared->parallel_abort.inc();
     }
     SCOPED_LOCK(lk,parent->lock);
-    if (/*! stopping() &&*/ eval::betterThan(P, result, parent->search_value)) {
+    if (! stopping() && eval::betterThan(P, result, parent->search_value)) {
       parent->window.alpha(P) = result + EvalTraits<P>::delta;
       parent->best_move = m;
       parent->search_value = result;
@@ -788,9 +788,9 @@ AlphaBeta2Tree<EvalT>::testMoveOther(int tree_id, const MoveLogProb& m, size_t i
 	     || parent->window.isConsistent());
       AlphaBeta2Tree *pp = shared->tree[shared->parentID(tree_id)];
       pp->pv[pp->curDepth()] = pv[curDepth()];
+      if (cut)
+	return true;
     }
-    if (cut)
-      return true;
   }  
   return false;
 }
@@ -847,6 +847,7 @@ examineMovesOther(Window& w, MoveLogProb& best_move, int& best_value,
     std::cerr << "back from split at " << curLimit() << " " << id << " turn " << P << " parent " << shared->info[id].parent << "\n";
   }
 #endif
+  testStop();
   return EvalTraits<P>::betterThan(best_value, w.beta(P));
 }
 

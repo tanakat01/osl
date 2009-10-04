@@ -1729,10 +1729,18 @@ computeBestMoveIteratively(int limit, const int step,
 			    total_consumed,
 			    (time_over || node_limit_over) && this->table->verboseLevel());
       if (time_over || node_limit_over || this->stopping()) {
-	const char *reason = (time_over ? "time" 
-			      : (checkmate_over ? "checkmate count" 
-				 : (node_limit_over ? "node count" : "other reason")));
 	if (this->table->isVerbose()) {
+	  const char *reason = "other reason";
+	  if (this->stopReason() == SearchTimerCommon::NoMoreMemory)
+	    reason = "memory full";
+	  else if (time_over || this->stopReason() == SearchTimerCommon::NoMoreTime)
+	    reason = "time";
+	  else if (checkmate_over)
+	    reason = "checkmate count";
+	  else if (node_limit_over)
+	    reason = "node count";
+	  else if (this->stopReason() == SearchTimerCommon::StopByOutside)
+	    reason = "outside";
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
 		    << reason << "\n";
 	  if (checkmate_over)

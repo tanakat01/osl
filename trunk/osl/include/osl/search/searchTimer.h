@@ -31,6 +31,7 @@ namespace osl
     };
     struct SearchTimerCommon
     {
+      enum StopReason { NotStopped, NoMoreTime, NoMoreMemory, StopByOutside };
       /** 探索開始時刻 */
       MilliSeconds start_time;
       /** 探索予定時間 */
@@ -38,6 +39,7 @@ namespace osl
       /** 時間が何倍残っていたら次のiteration に進むか */
       volatile double next_iteration_coefficient;
       volatile bool stop_all;
+      volatile StopReason stop_reason;
       uint64_t node_count_hard_limit;
       
       // work area
@@ -50,7 +52,7 @@ namespace osl
 
       SearchTimerCommon() 
 	: start_time(MilliSeconds::now()), 
-	  next_iteration_coefficient(4.0), stop_all(0), 
+	  next_iteration_coefficient(4.0), stop_all(0), stop_reason(NotStopped),
 	  node_count_hard_limit(std::numeric_limits<uint64_t>::max()),
 	  stable(true)
       {
@@ -111,7 +113,12 @@ namespace osl
       }
 
       bool stopping() const { return shared_timer->stop_all; }
-      void stopNow() { shared_timer->stop_all = true; }
+      void stopNow() 
+      {
+	shared_timer->stop_reason = SearchTimerCommon::StopByOutside;
+	shared_timer->stop_all = true; 
+      }
+      SearchTimerCommon::StopReason stopReason() { return shared_timer->stop_reason; }
       void throwIfNoMoreTime(uint64_t node_count)
       {
 	SearchTimerCommon& shared = *shared_timer;
@@ -141,6 +148,7 @@ namespace osl
       }
     private:
       void testAndUpdateNextTimeTest(uint64_t node_count);
+      void throwStop();
     };
   } // namespace search
 } // namespace osl
