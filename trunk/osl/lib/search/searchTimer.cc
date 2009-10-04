@@ -8,6 +8,8 @@ osl::search::SearchTimer::~SearchTimer()
 {
 }
 
+static uint64_t maximum_node_count = 0;
+static double maximum_memory_use_ratio = 0.0;
 void osl::search::
 SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
 {
@@ -23,17 +25,30 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
   }
   MilliSeconds now = MilliSeconds::now();
   shared_timer->nps = node_count / (0.1+(now - shared_timer->start_time).toSeconds());
-  const double period =
+  const int period100 =
     (shared_timer->node_count_hard_limit != std::numeric_limits<uint64_t>::max())
-    ? 0.01 : 0.25;
-  shared_timer->next_node_count = node_count + static_cast<int>(shared_timer->nps * period);
+    ? 1 : 25;
+  shared_timer->next_node_count = node_count + static_cast<int>(shared_timer->nps * period100 / 100.0);
   shared_timer->last_tested = now;
   static int skip = 0;
-  if (++skip % 5 == 0) {
+  if (++skip % (100 / period100) == 0) {
     const double memory_use_ratio = OslConfig::memoryUseRatio();
     if (memory_use_ratio > 0.9) {
-      shared_timer->stop_all = true;
-      throw NoMoreMemory();
+      if (maximum_node_count > 0) {
+	if (node_count > maximum_node_count 
+	    || (memory_use_ratio > maximum_memory_use_ratio && node_count > 0.8*maximum_node_count)) {
+	  if (memory_use_ratio > 0.95 && memory_use_ratio > maximum_memory_use_ratio) {
+	    maximum_memory_use_ratio = memory_use_ratio;
+	    maximum_node_count = maximum_node_count * 0.9;
+	  }
+	  shared_timer->stop_all = true;
+	  throw NoMoreMemory();
+	}
+      }
+      maximum_memory_use_ratio = std::max(memory_use_ratio, maximum_memory_use_ratio);
+    } else if (memory_use_ratio < 0.8) {
+      maximum_node_count = std::max(maximum_node_count, node_count);
+      maximum_memory_use_ratio = 0.9;
     }
 #ifndef MINIMAL
     if (OslConfig::usiMode()) {
