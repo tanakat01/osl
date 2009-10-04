@@ -8,6 +8,7 @@
 #include "osl/search/searchRecorder.h"
 #include "osl/search/shouldPromoteCut.h"
 #include "osl/search/simpleHashTable.h"
+#include "osl/search/usiReporter.h"
 #include "osl/move_generator/legalMoves.h"
 #include "osl/misc/milliSeconds.h"
 #include "osl/record/csa.h"
@@ -103,8 +104,10 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
   volatile Status& status;
   boost::mutex& mutex;
   int index, seconds;
-  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent, int sec) 
-    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1), seconds(sec)
+  bool has_byoyomi;
+  Generator(GameState& s, SearchPlayer& p, SearchAllMoves& parent, int sec, bool byoyomi) 
+    : state(s), player(p), status(parent.status), mutex(parent.mutex), index(-1), seconds(sec),
+      has_byoyomi(byoyomi)
   {
   }
   Move pickUpMove()
@@ -116,7 +119,7 @@ struct osl::game_playing::SpeculativeAllMoves::SearchAllMoves::Generator
 	StatusLock lk(&status, &mutex, PREDICTION2);
 	player.setRootIgnoreMoves(&tried_moves);
 	player.setVerbose(0);
-	const int sec = std::max(1, seconds/10);
+	const int sec = std::max(1, has_byoyomi ? seconds/10 : seconds/7);
 	result = player.selectBestMove(state, 0, 0, sec);
 	player.setRootIgnoreMoves(0);
 	player.setVerbose(1);
@@ -172,8 +175,10 @@ SearchAllMoves::setUp(const GameState& main_state,
     player->setVerbose(1);
     player->setNextIterationCoefficient(has_byoyomi ? 1 : 2); // default=4 の半分
     state = main_state.clone();
-    generator.reset(new Generator(*state, *player, *this, standard_seconds));
+    generator.reset(new Generator(*state, *player, *this, standard_seconds, has_byoyomi));
     seconds = standard_seconds;
+    if (has_byoyomi)
+      seconds += std::min(30, standard_seconds/2);
   }
   catch (std::exception& e)
   {
@@ -271,6 +276,10 @@ SearchAllMoves::stopOtherThan(Move the_move)
   {
 #ifndef NDEBUG
     std::cerr << "match " << record::csa::show(the_move) << "\n";
+#endif
+#ifndef MINIMAL
+    if (OslConfig::usiMode())
+      OslConfig::setUsiSilent(false);
 #endif
     assert(player);
     player->setNextIterationCoefficient(4);
@@ -435,19 +444,16 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
   // const time_t standard_time = start_time + ceil(wait_for.standard.toSeconds());
   const time_t stop_time = start_time + static_cast<int>(ceil(wait_for.max.toSeconds()));
 
-  if (searcher->isFinished())
-  {
-    if ((result = results->find(last_move)))
-      goto found;
-    return MoveWithComment(Move::INVALID());
-  }
+  const MilliSeconds started = searcher->startTime();
+  const bool already_finished = searcher->isFinished();
+  if (! already_finished)
   {
     char ctime_buf[64];
     std::cerr << "wait for (" << wait_for.standard.toSeconds()
 	      << "/" << wait_for.max.toSeconds()
 	      << ") "
 	      << ctime_r(&stop_time, ctime_buf);
-    const MilliSeconds::Interval diff = (start_time_msec - searcher->startTime());
+    const MilliSeconds::Interval diff = (start_time_msec - started);
     wait_for.standard = wait_for.standard + diff;
     wait_for.max = wait_for.max + diff;
     searcher->setTimeAssign(wait_for);
@@ -456,11 +462,30 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
     int wait_count = 0;
     while (true)
     {
-      if ((result = results->find(last_move)))
+      const bool now_finished = searcher->isFinished();
+      if ((result = results->find(last_move))) {
+#ifndef MINIMAL
+	if (wait_count == 0 && OslConfig::usiMode()) {
+	  double elapsed = wait_for.standard.toSeconds();
+	  if (! already_finished) {
+	    MilliSeconds now = MilliSeconds::now();
+	    elapsed = (now - started).toSeconds();
+	  }
+	  search::UsiReporter::showPV(result->root_limit/200, result->node_count, result->elapsed,
+				      last_move.player() == BLACK ? -result->value : result->value,
+				      result->move, &*result->moves.begin(), &*result->moves.end(),
+				      true);
+	}
+#endif
 	break;
+      }
       assert(searcher);
-      if (searcher->isFinished())
+      if (now_finished)
 	return MoveWithComment(Move::INVALID());
+      if (stop_now && ++wait_count > 30) {
+	std::cerr << "error stop now failed for 30 times\n";
+	abort();
+      }
     
       if (! stop_now)
       {
@@ -475,13 +500,8 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
       boost::xtime_get(&xt, boost::TIME_UTC);
       xt.sec += 1;		// 1 sec
       searcher->condition.timed_wait(lk, xt);
-      if (stop_now && ++wait_count > 30) {
-	std::cerr << "error stop now failed for 30 times\n";
-	abort();
-      }
     }
   }
-found:
   if (! searcher->isFinished())
     searcher->stopNow();
   if (result->move.isNormal()) {

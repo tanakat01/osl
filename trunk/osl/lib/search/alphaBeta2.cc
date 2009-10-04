@@ -429,7 +429,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #endif
   if (checkmate_limit > 100 && checkmate_limit > checkmate_afford) {
 #ifndef NDEBUG
-    if (checkmate_afford > 0)
+    if (checkmate_afford > 0 && this->timeAssigned().standard.toSeconds() >= 10.0)
       std::cerr << "adjust checkmate near timeover " << checkmate_limit << " => " << checkmate_afford << "\n";
 #endif
     checkmate_limit = checkmate_afford;
@@ -1304,6 +1304,7 @@ showPV(std::ostream& os, int result, Move m, char stable_char) const
   os << std::endl;
 #ifndef MINIMAL
 #ifndef _WIN32
+  if (! OslConfig::usiMode())
   {
     NumEffectState state = this->state();
     std::string str; str.reserve(200); str = "        ";
@@ -1824,10 +1825,15 @@ finish:
     std::cerr << "\n";
   }
 
+  if (additional_info) {
+    additional_info->node_count = this->nodeCount();
+    additional_info->elapsed = this->elapsed();
+    additional_info->moves.clear();
+    additional_info->root_limit = this->root_limit;
+  }
   if (additional_info && this->shared_root->last_root_value.size() > 1) { // last_root_value[0] is for quiesce
     assert(last_best_move == this->shared_root->last_root_move);
     additional_info->move = last_best_move;
-    additional_info->moves.clear();
     const double scale = 200.0/this->eval.captureValue(newPtypeO(WHITE,PAWN));
     additional_info->value = static_cast<int>(this->shared_root->last_root_value_update * scale);
     if (!this->shared_root->last_pv.empty()) {
