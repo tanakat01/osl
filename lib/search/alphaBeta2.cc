@@ -1248,7 +1248,7 @@ updateRootPV(Player P, std::ostream& os, int result, Move m)
   }
   this->shared_root->last_pv.push_back(RootPV(root_limit, pv[0], result));
   this->setStable(new_stable);
-#ifndef MINIMAL
+#ifndef GPSONE
   const double scale = 200.0/eval_t::captureValue(newPtypeO(alt(P),PAWN));
   if (OslConfig::usiMode() && !this->root_ignore_moves)
     UsiReporter::showPV(root_limit/200, this->nodeCount(), this->elapsed(),
@@ -1466,7 +1466,7 @@ examineMovesRoot(const MoveLogProbVector& moves, size_t i, Window window,
 #endif
 
     const MoveLogProb& m = moves[i];
-#ifndef MINIMAL
+#ifndef GPSONE
     if (OslConfig::usiMode())
       UsiReporter::rootMove(m.getMove());
 #endif
@@ -1858,7 +1858,7 @@ template <osl::Player P>
 int osl::search::AlphaBeta2<EvalT>::
 alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 {
-#ifndef MINIMAL
+#ifndef GPSONE
   if (OslConfig::usiMode())
     UsiReporter::newDepth(limit/200);
 #endif
@@ -2062,7 +2062,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       if (EvalTraits<P>::betterThan(root_alpha, window.alpha(P))) {
 	const Window window_copy = window;
 	window.alpha(P) = root_alpha;
-#ifndef MINIMAL
+#ifndef GPSONE
 	if (OslConfig::usiMode())
 	  UsiReporter::rootMove(moves[0].getMove(), true);
 #endif
@@ -2086,7 +2086,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
     }
     for (;i<moves.size() && best_value == ValueNone; ++i) {
       const MoveLogProb& m = moves[i];
-#ifndef MINIMAL
+#ifndef GPSONE
       if (OslConfig::usiMode())
 	UsiReporter::rootMove(m.getMove());
 #endif
