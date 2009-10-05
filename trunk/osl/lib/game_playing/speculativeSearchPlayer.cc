@@ -48,7 +48,7 @@ pushMove(Move m)
   {
     if (previous_state.get() && speculative_search_allowed)
     {
-#ifndef MINIMAL
+#ifndef GPSONE
       if (OslConfig::usiMode())
 	OslConfig::setUsiSilent(true);
 #endif
@@ -134,7 +134,7 @@ selectBestMove(const GameState& state, int limit, int elapsed, int byoyomi)
   }
   std::cerr << "search again " << ctime_r(&now, ctime_buf);
   selectBestMoveCleanUp(state);
-#ifndef MINIMAL
+#ifndef GPSONE
   if (OslConfig::usiMode())
     OslConfig::setUsiSilent(false);
 #endif
