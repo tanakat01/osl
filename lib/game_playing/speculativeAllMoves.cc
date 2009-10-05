@@ -277,7 +277,7 @@ SearchAllMoves::stopOtherThan(Move the_move)
 #ifndef NDEBUG
     std::cerr << "match " << record::csa::show(the_move) << "\n";
 #endif
-#ifndef MINIMAL
+#ifndef GPSONE
     if (OslConfig::usiMode())
       OslConfig::setUsiSilent(false);
 #endif
@@ -464,7 +464,7 @@ waitResult(Move last_move, search::TimeAssigned wait_for,
     {
       const bool now_finished = searcher->isFinished();
       if ((result = results->find(last_move))) {
-#ifndef MINIMAL
+#ifndef GPSONE
 	if (wait_count == 0 && OslConfig::usiMode()) {
 	  double elapsed = wait_for.standard.toSeconds();
 	  if (! already_finished) {
