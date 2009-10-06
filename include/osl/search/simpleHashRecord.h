@@ -129,13 +129,8 @@ namespace osl
 	assert(limit >= 0);
 	if (limit < lower_limit)
 	  return;
-	if (best_move.validMove()
-	    && ((! this->best_move.validMove())
-		|| (limit > lower_limit)
-		|| eval::betterThan(P, value, lower_bound)))
-	{
+	if (best_move.validMove())
 	  this->best_move= best_move;
-	}
 	lower_bound = value;
 	lower_limit = limit;
 	if (hasUpperBound(0))
