@@ -129,7 +129,9 @@ namespace osl
     public:
       /** beta cut in parallel search */
       volatile bool stop_tree;
+#ifndef MINIMAL
       static CArray<int, MaxDepth> depth_node_count_quiesce;
+#endif
       SearchState2Core(const NumEffectState& s, checkmate_t& checker);
       virtual ~SearchState2Core();
       int curDepth() const { return history().size() - root_depth; }

@@ -61,8 +61,10 @@ showLastPv(int limit) const
 /*	Constructors							     */
 /* ------------------------------------------------------------------------- */
 
+#ifndef MINIMAL
 template <class EvalT>
 osl::CArray<int, osl::search::SearchState2Core::MaxDepth> osl::search::AlphaBeta2Tree<EvalT>::depth_node_count;
+#endif
 
 template <class EvalT>
 osl::search::AlphaBeta2Tree<EvalT>::
@@ -558,7 +560,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
   assert(hasLastRecord(1));
   const SimpleHashRecord *parent = lastRecord(1);
   const int node_count_at_beginning = nodeCount();
-#ifndef OSL_USE_RACE_DETECTOR
+#if (! defined OSL_USE_RACE_DETECTOR) && (! defined MINIMAL)
   depth_node_count[this->curDepth()]++;
 #endif
   this->move_type[this->curDepth()] = common_t::INITIAL;
@@ -1057,7 +1059,9 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   }
 
   initPV();
+#ifndef MINIMAL
   depth_node_count_quiesce[this->curDepth()]++;
+#endif
   ++node_count;
 
   SimpleHashRecord record;
@@ -2181,6 +2185,7 @@ template <class EvalT>
 void osl::search::AlphaBeta2<EvalT>::
 showNodeDepth(std::ostream& os)
 {
+#ifndef MINIMAL
   int max_depth=0;
   for (int i=base_t::MaxDepth-1; i>=0; --i) {
     if (base_t::depth_node_count[i] || base_t::depth_node_count_quiesce[i]) {
@@ -2201,11 +2206,12 @@ showNodeDepth(std::ostream& os)
        << std::string(base_t::depth_node_count_quiesce[i]/unit, '+')
        << std::endl;
   }
-#ifdef CHECKMATE_COUNT
+#  ifdef CHECKMATE_COUNT
   std::cerr << "checkmate root " << root_checkmate << " quiesce " << quiesce_checkmate
 	    << "\nnormal before " << checkmate_before 
 	    << " after " << checkmate_after << " threatmate " << count_threatmate
 	    << "\n";
+# endif
 #endif
 }
 
@@ -2213,8 +2219,10 @@ template <class EvalT>
 void osl::search::AlphaBeta2<EvalT>::
 clearNodeDepth()
 {
+#ifndef MINIMAL
   base_t::depth_node_count.fill(0);
-  base_t::depth_node_count_quiesce.fill(0);  
+  base_t::depth_node_count_quiesce.fill(0);
+#endif
 }
 
 namespace osl

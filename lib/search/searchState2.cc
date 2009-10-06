@@ -45,8 +45,10 @@ SearchState2Shared::~SearchState2Shared()
 }
 
 
+#ifndef MINIMAL
 osl::CArray<int, osl::search::SearchState2Core::MaxDepth> 
 osl::search::SearchState2Core::depth_node_count_quiesce;
+#endif
 
 osl::search::
 SearchState2Core::SearchState2Core(const NumEffectState& s, checkmate_t& c)

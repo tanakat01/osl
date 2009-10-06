@@ -735,7 +735,7 @@ searchMain(QuiescenceRecord *record,
   assert(beta % 2);
   assert((last_move == state.lastMove()) 
 	 || ! last_move.isNormal() || ! state.lastMove().isNormal());
-#ifndef OSL_USE_RACE_DETECTOR
+#if (!defined OSL_USE_RACE_DETECTOR) && (!defined MINIMAL)
   state.depth_node_count_quiesce[state.curDepth()]++;
 #endif
   const int node_count_before = node_count;
