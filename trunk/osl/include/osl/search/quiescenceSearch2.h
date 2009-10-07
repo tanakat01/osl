@@ -163,8 +163,10 @@ namespace osl
 			  int& curVal, MoveVector& working, int& alpha, 
 			  int beta, eval_t const& ev, Piece last_piece,
 			  int additional_depth);
+    public:
       template <Player P, bool has_record>
       int staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record);
+    private:
       template <Player P>
       int passValue(int alpha, int beta, eval_t const& ev);
       int currentValueWithLastThreat(eval_t const& ev, Piece last_move_piece);
