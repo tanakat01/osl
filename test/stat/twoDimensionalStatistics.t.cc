@@ -37,37 +37,53 @@ void TwoDimensionalStatisticsTest::testFitting()
 	TwoDimensionalStatistics t;
 	t.add(0,0);
 	t.add(1,1);
-	double a, b;
-	t.fitting(a, b);
+	double a, b, res;
+	t.fitting(a, b, res);
 	CPPUNIT_ASSERT_EQUAL(1.0, a);
 	CPPUNIT_ASSERT_EQUAL(0.0, b);
+	CPPUNIT_ASSERT_EQUAL(0.0, res);
     }
     {
 	TwoDimensionalStatistics t;
 	t.add(0,0);
 	t.add(1,-1);
-	double a, b;
-	t.fitting(a, b);
+	double a, b, res;
+	t.fitting(a, b, res);
 	CPPUNIT_ASSERT_EQUAL(-1.0, a);
 	CPPUNIT_ASSERT_EQUAL(0.0, b);
+	CPPUNIT_ASSERT_EQUAL(0.0, res);
     }
 
     {
 	TwoDimensionalStatistics t;
 	t.add(0,1);
 	t.add(1,2);
-	double a, b;
-	t.fitting(a, b);
+	double a, b, res;
+	t.fitting(a, b, res);
 	CPPUNIT_ASSERT_EQUAL(1.0, a);
 	CPPUNIT_ASSERT_EQUAL(1.0, b);
+	CPPUNIT_ASSERT_EQUAL(0.0, res);
     }
     {
 	TwoDimensionalStatistics t;
 	t.add(0,1);
 	t.add(1,0);
-	double a, b;
-	t.fitting(a, b);
+	double a, b, res;
+	t.fitting(a, b, res);
 	CPPUNIT_ASSERT_EQUAL(-1.0, a);
 	CPPUNIT_ASSERT_EQUAL(1.0, b);
+	CPPUNIT_ASSERT_EQUAL(0.0, res);
+    }
+
+    {
+	TwoDimensionalStatistics t;
+	t.add(0,0);
+	t.add(1,1);
+	t.add(1,-1);
+	double a, b, res;
+	t.fitting(a, b, res);
+	CPPUNIT_ASSERT_EQUAL(0.0, a);
+	CPPUNIT_ASSERT_EQUAL(0.0, b);
+	CPPUNIT_ASSERT(res > 0.0);
     }
 }
