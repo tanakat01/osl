@@ -1082,7 +1082,7 @@ searchMain(QuiescenceRecord *record,
 
   if (depth() <= 0)
     goto finish;
-  // futulity pruning
+  // futility pruning
   if (! in_pv
       && EvalTraits<P>::betterThan(alpha, ev.value() + (400+350*2+100*depth())*ev.captureValue(newPtypeO(alt(P),PAWN))/200))
     goto king_walk;
