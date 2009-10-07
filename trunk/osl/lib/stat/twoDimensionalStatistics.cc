@@ -126,11 +126,20 @@ correlation() const
 }
 
 void osl::stat::TwoDimensionalStatistics::
-fitting(double &a, double &b) const
+fitting(double &a, double &b, double &residual) const
 {
   double d = averageX2() - averageX()*averageX();
-  a = (averageXY() - averageX()*averageY()) / d;
+  double n = averageXY() - averageX()*averageY();
+  if (std::abs(d) < 1e-8) {
+    a = 0.0;
+    b = averageY();
+    residual = averageY2() - averageY()*averageY();
+    return;
+  }
+  a = n / d;
   b = (averageX2()*averageY() - averageXY()*averageX()) / d;
+  residual = averageY2()-averageY()*averageY()
+    - n * n / d;
 }
 
 /* ------------------------------------------------------------------------- */

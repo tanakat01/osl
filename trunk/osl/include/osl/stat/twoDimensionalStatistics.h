@@ -33,7 +33,7 @@ namespace osl
       size_t size() const;
       double correlation() const;
       /** ax + b = y */
-      void fitting(double& a, double& b) const;
+      void fitting(double& a, double& b, double& residual) const;
     private:
       // NoCopy
       TwoDimensionalStatistics(const TwoDimensionalStatistics&);
