@@ -2048,6 +2048,20 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	if (this->table->verboseLevel() > 1)
 	  std::cerr << "  root threatmate " << threatmate_move << "\n";
       }
+      for (size_t i=0; i<PieceStand::order.size(); ++i) 
+      {
+	this->testStop();
+	const Ptype ptype = PieceStand::order[i];
+	if (! this->state().hasPieceOnStand(P, ptype))
+	  continue;
+	NumEffectState state(this->state().emulateHandPiece(P, alt(P), ptype));
+	state.setTurn(alt(P));
+	Move hand_move;
+	AttackOracleAges age;
+	this->template isWinningState<PlayerTraits<P>::opponent>
+	  (*this->checkmate_searcher, state, HashKey(state), PathEncoding(alt(P)),
+	  checkmate_node, hand_move, age, Move::PASS(P));
+      }
     }
     this->testStop();
   }
