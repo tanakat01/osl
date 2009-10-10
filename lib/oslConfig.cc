@@ -210,6 +210,21 @@ const char * osl::OslConfig::home_c_str()
   return home().c_str();
 }
 
+const std::string osl::OslConfig::gpsusiConf()
+{
+  // issue:
+  // - 開発者には $HOME ではなく OSL_HOME の方が使い分ける都合が良い
+  // - 一方、配布版では OSL_HOME は共有ディレクトリで書き込めないかもしれない
+#ifdef OSL_PUBLIC_RELEASE
+  // for personal users
+  if (const char *env = getenv("HOME"))
+    return std::string(env) + "/gpsusi.conf";
+#endif
+  // for developpers
+  static const std::string home_directory = makeHome();
+  return home_directory + "/gpsusi.conf";
+}
+
 const std::string osl::OslConfig::makeTest()
 {
   std::string result;
