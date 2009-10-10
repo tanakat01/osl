@@ -47,22 +47,27 @@ SearchTimer::testAndUpdateNextTimeTest(uint64_t node_count)
     if (memory_use_ratio > 0.9) {
       if (maximum_node_count > 0) {
 	if (node_count > maximum_node_count 
-	    || (memory_use_ratio > maximum_memory_use_ratio && node_count > 0.8*maximum_node_count)) {
+	    || (memory_use_ratio > maximum_memory_use_ratio
+		&& node_count > 0.9*maximum_node_count)
+	    || (memory_use_ratio > 0.95
+		&& node_count > 0.8*maximum_node_count))
+	{
 	  if (memory_use_ratio > 0.95 && memory_use_ratio > maximum_memory_use_ratio) {
-	    maximum_memory_use_ratio = memory_use_ratio;
+	    maximum_memory_use_ratio = std::min(0.96, memory_use_ratio);
 	    maximum_node_count = maximum_node_count * 0.9;
 	  }
 	  shared_timer->stop_reason = SearchTimerCommon::NoMoreMemory;
 	  shared_timer->stop_all = true;
+	  std::cerr << "stop by memory full " << memory_use_ratio << " " << node_count << "\n";
 	  throwStop();
 	}
       }
       maximum_memory_use_ratio = std::max(memory_use_ratio, maximum_memory_use_ratio);
-    } else if (memory_use_ratio < 0.8) {
+    } else if (memory_use_ratio < 0.85) {
       maximum_node_count = std::max(maximum_node_count, node_count);
       maximum_memory_use_ratio = 0.9;
     }
-#ifndef MINIMAL
+#ifndef GPSONE
     if (OslConfig::usiMode()) {
       UsiReporter::timeInfo(node_count, elapsed);
       UsiReporter::hashInfo(memory_use_ratio);

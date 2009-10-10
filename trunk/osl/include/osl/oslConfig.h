@@ -24,6 +24,7 @@ namespace osl
     /** compile時に指定されたディレクトリを返す. 実行時の指定は環境変数で */
     static const std::string& home();
     static const char * home_c_str();
+    static const std::string gpsusiConf();
 
     /** テストケースのデータ */
     static const std::string test();
