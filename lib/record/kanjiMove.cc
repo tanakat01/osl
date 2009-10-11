@@ -430,6 +430,10 @@ KanjiMove::strToMove(const std::string& orig,
     std::cerr << "to_position: " << to_pos << "\n";
     std::cerr << "candidates: " << found.size() << std::endl;
   }
+  if (found.empty()) {
+    // there is no leagal move
+    return osl::Move::INVALID();
+  }
   assert(!found.empty());
 
   // Single candidate
