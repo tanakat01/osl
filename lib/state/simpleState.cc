@@ -42,7 +42,7 @@ void osl::SimpleState::initPawnMask(){
       pawnMask[player].set(pos);
     }
   }
-  assert(isConsistent());
+  assert(isConsistent(true));
 }
 
 void osl::SimpleState::init() {

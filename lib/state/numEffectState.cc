@@ -25,6 +25,13 @@ bool osl::state::operator==(const NumEffectState& st1,
 	  == static_cast<const SimpleState&>(st2));
 }
 
+template<osl::Player P>
+void osl::state::NumEffectState::makeKing8Info()
+{
+  const Player altP=PlayerTraits<P>::opponent;
+  king8infos[P]=King8Info::make<altP>(*this,getKingPosition<P>()).value;
+}
+
 osl::state::
 NumEffectState::NumEffectState(const SimpleState& st) 
   : SimpleState(st),effects(st)
@@ -54,7 +61,10 @@ NumEffectState::NumEffectState(const SimpleState& st)
   }
   makePinOpen(BLACK);
   makePinOpen(WHITE);
-  valid_king8info[BLACK] = valid_king8info[WHITE] = false;
+  if(getKingPosition<BLACK>().isOnBoard())
+    makeKing8Info<BLACK>();
+  if(getKingPosition<WHITE>().isOnBoard())
+    makeKing8Info<WHITE>();
 }
 osl::state::
 NumEffectState::~NumEffectState() 
@@ -138,15 +148,6 @@ NumEffectState::findThreatenedPiece(Player P) const
   return Piece::EMPTY();
 }
 
-const osl::checkmate::King8Info osl::state::
-NumEffectState::king8Info(Player king) const
-{
-  if (! valid_king8info[king]) {
-    king8info_cache[king] = King8Info::make(alt(king), *this).value;
-    valid_king8info[king] = true;
-  }
-  return King8Info(king8info_cache[king]);
-}
 void osl::state::NumEffectState::
 doSimpleMove(Position from, Position to, int promoteMask)
 {
@@ -158,20 +159,21 @@ doSimpleMove(Position from, Position to, int promoteMask)
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
+  CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
   if (getTurn()==BLACK){
     apply_move::ApplyDoUndoSimpleMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
 		 pin_or_open_backup, king_mobility_backup,
-		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoSimpleMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, promoteMask, 
 		 oldPiece, num, oldPtypeO, newPtypeO, 
 		 pin_or_open_backup, king_mobility_backup,
-		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
     clearPawn(getTurn(),from);
@@ -188,20 +190,21 @@ doCaptureMove(Position from, Position to, Piece target, int promoteMask)
   PieceMask promoted_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
+  CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
   if(getTurn()==BLACK){
     apply_move::ApplyDoUndoCaptureMove<BLACK,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
 		 pin_or_open_backup, king_mobility_backup,
-		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoCaptureMove<WHITE,NumEffectState >
       ::prologue(*this, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 		 capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
 		 pin_or_open_backup, king_mobility_backup,
-		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 promoted_backup, effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   const Ptype capturePtype=target.ptype();
   if (capturePtype==PAWN)
@@ -221,18 +224,19 @@ doDropMove(Position to,Ptype ptype)
   KingMobility king_mobility_backup;
   CArray<PieceMask,2> effected_mask_backup;
   CArray<PieceMask,2> effected_changed_mask_backup;
+  CArray<uint64_t,2> king8infos_backup;
   mobility::MobilityTable mobilityTable;
   if(getTurn()==BLACK){
     apply_move::ApplyDoUndoDropMove<BLACK,NumEffectState >
       ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
 		 pin_or_open_backup, king_mobility_backup,
-		 effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   else{
     apply_move::ApplyDoUndoDropMove<WHITE,NumEffectState >
       ::prologue(*this, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
 		 pin_or_open_backup, king_mobility_backup,
-		 effected_mask_backup, effected_changed_mask_backup,mobilityTable);
+		 effected_mask_backup, effected_changed_mask_backup,king8infos_backup,mobilityTable);
   }
   if (ptype==PAWN)
     setPawn(getTurn(),to);
@@ -284,9 +288,9 @@ bool osl::state::NumEffectState::isConsistent(bool showError) const
       return false;
     }
     King8Info king8info2 = King8Info::make(alt(p), *this);
-    if (king8Info(p).value != king8info2.value) {
+    if (King8Info(Iking8Info(p)).value != king8info2.value) {
       if (showError)
-	std::cerr << "king8info for " << p << " differs \n" << king8Info(p) << "\n" << king8info2 << "\n";
+	std::cerr << "king8info for " << p << " differs \n" << King8Info(Iking8Info(p)) << "\n" << king8info2 << "\n";
       return false;
     }      
   }
@@ -573,7 +577,8 @@ namespace osl
   hasEffectByWithRemove<BLACK>(Position, Position) const;
   template bool NumEffectState:: 
   hasEffectByWithRemove<WHITE>(Position, Position) const;
-
+  template void NumEffectState::makeKing8Info<BLACK>();
+  template void NumEffectState::makeKing8Info<WHITE>();
 }
 
 /* ------------------------------------------------------------------------- */

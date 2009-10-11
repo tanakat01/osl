@@ -5,6 +5,7 @@
 
 #include "osl/direction.h"
 #include "osl/offset.h"
+#include "osl/ptype.h"
 
 namespace osl
 {
@@ -19,6 +20,9 @@ namespace osl
       static const Direction altDir=DR;
       static const Direction longDir=LONG_UL;
       static const Direction primDir=UL;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<SILVER)|(1<<BISHOP);
     };
   
   template<>
@@ -29,6 +33,9 @@ namespace osl
       static const Direction altDir=D;
       static const Direction longDir=LONG_U;
       static const Direction primDir=U;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<PAWN)|(1<<LANCE)|(1<<SILVER)|(1<<ROOK);
     };
   
   template<>
@@ -39,6 +46,9 @@ namespace osl
       static const Direction altDir=DL;
       static const Direction longDir=LONG_UR;
       static const Direction primDir=UR;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<SILVER)|(1<<BISHOP);
     };
   template<>
     struct DirectionTraitsGen<L>{
@@ -48,6 +58,9 @@ namespace osl
       static const Direction altDir=R;
       static const Direction longDir=LONG_L;
       static const Direction primDir=L;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<ROOK);
     };
   template<>
     struct DirectionTraitsGen<R>{
@@ -57,6 +70,9 @@ namespace osl
       static const Direction altDir=L;
       static const Direction longDir=LONG_R;
       static const Direction primDir=L;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<ROOK);
     };
   template<>
     struct DirectionTraitsGen<DL>{
@@ -66,6 +82,8 @@ namespace osl
       static const Direction altDir=UR;
       static const Direction longDir=LONG_DL;
       static const Direction primDir=UR;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<PROOK)|(1<<KING)|(1<<SILVER)|(1<<BISHOP);
     };
   template<>
     struct DirectionTraitsGen<D>{
@@ -75,6 +93,9 @@ namespace osl
       static const Direction altDir=U;
       static const Direction longDir=LONG_D;
       static const Direction primDir=U;
+      static const int ptypeMask=
+	(1<<PPAWN)|(1<<PLANCE)|(1<<PKNIGHT)|(1<<PSILVER)|(1<<PBISHOP)|
+        (1<<PROOK)|(1<<KING)|(1<<GOLD)|(1<<ROOK);
     };
   template<>
     struct DirectionTraitsGen<DR>{
@@ -84,6 +105,8 @@ namespace osl
       static const Direction altDir=UL;
       static const Direction longDir=LONG_DR;
       static const Direction primDir=UL;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<PROOK)|(1<<KING)|(1<<SILVER)|(1<<BISHOP);
     };
   template<>
     struct DirectionTraitsGen<UUL>{
@@ -94,6 +117,8 @@ namespace osl
       static const Direction altDir=UUL;
       static const Direction longDir=UUL;
       static const Direction primDir=UUL;
+      static const int ptypeMask=
+	(1<<KNIGHT);
     };
   template<>
     struct DirectionTraitsGen<UUR>{
@@ -104,6 +129,8 @@ namespace osl
       static const Direction altDir=UUR;
       static const Direction longDir=UUR;
       static const Direction primDir=UUR;
+      static const int ptypeMask=
+	(1<<KNIGHT);
     };
   
   template<>
@@ -114,6 +141,8 @@ namespace osl
       static const Direction primDir=UL;
       static const int blackDx=DirectionTraitsGen<UL>::blackDx;
       static const int blackDy=DirectionTraitsGen<UL>::blackDy;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<BISHOP);
     };
   
   template<>
@@ -124,6 +153,8 @@ namespace osl
       static const Direction primDir=U;
       static const int blackDx=DirectionTraitsGen<U>::blackDx;
       static const int blackDy=DirectionTraitsGen<U>::blackDy;
+      static const int ptypeMask=
+	(1<<LANCE)|(1<<ROOK)|(1<<PROOK);
     };
   
   template<>
@@ -134,6 +165,8 @@ namespace osl
       static const Direction primDir=UR;
       static const int blackDx=DirectionTraitsGen<UR>::blackDx;
       static const int blackDy=DirectionTraitsGen<UR>::blackDy;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<BISHOP);
     };
   template<>
     struct DirectionTraitsGen<LONG_L>{
@@ -143,6 +176,8 @@ namespace osl
       static const Direction primDir=L;
       static const int blackDx=DirectionTraitsGen<L>::blackDx;
       static const int blackDy=DirectionTraitsGen<L>::blackDy;
+      static const int ptypeMask=
+	(1<<ROOK)|(1<<PROOK);
     };
   template<>
     struct DirectionTraitsGen<LONG_R>{
@@ -152,6 +187,8 @@ namespace osl
       static const Direction primDir=L;
       static const int blackDx=DirectionTraitsGen<R>::blackDx;
       static const int blackDy=DirectionTraitsGen<R>::blackDy;
+      static const int ptypeMask=
+	(1<<ROOK)|(1<<PROOK);
     };
   template<>
     struct DirectionTraitsGen<LONG_DL>{
@@ -161,6 +198,8 @@ namespace osl
       static const Direction primDir=UR;
       static const int blackDx=DirectionTraitsGen<DL>::blackDx;
       static const int blackDy=DirectionTraitsGen<DL>::blackDy;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<BISHOP);
     };
   template<>
     struct DirectionTraitsGen<LONG_D>{
@@ -170,6 +209,8 @@ namespace osl
       static const Direction primDir=U;
       static const int blackDx=DirectionTraitsGen<D>::blackDx;
       static const int blackDy=DirectionTraitsGen<D>::blackDy;
+      static const int ptypeMask=
+	(1<<ROOK)|(1<<PROOK);
     };
   template<>
     struct DirectionTraitsGen<LONG_DR>{
@@ -179,6 +220,8 @@ namespace osl
       static const Direction primDir=UL;
       static const int blackDx=DirectionTraitsGen<DR>::blackDx;
       static const int blackDy=DirectionTraitsGen<DR>::blackDy;
+      static const int ptypeMask=
+	(1<<PBISHOP)|(1<<BISHOP);
     };
   template<Direction Dir>
   struct DirectionTraits{
@@ -190,6 +233,9 @@ namespace osl
     static const Offset blackOffset() { return Offset(blackDx,blackDy); }
       static const bool canPromoteTo=DirectionTraitsGen<Dir>::canPromoteTo;
       static const Direction longDir=DirectionTraitsGen<Dir>::longDir;
+    static const int ptypeMask=DirectionTraitsGen<Dir>::ptypeMask;
+    static const int ptypeMaskNotKing=DirectionTraitsGen<Dir>::ptypeMask &
+				      ~(1<<KING);
     };
   
   template<Direction Dir,Player P>

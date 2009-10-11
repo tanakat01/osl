@@ -287,7 +287,6 @@ void osl::misc::FastCopier::copy(NumEffectState *dst, const osl::state::NumEffec
   (*dst).promoted=(*src).promoted;
   (*dst).pin_or_open=(*src).pin_or_open;
   (*dst).king_mobility=(*src).king_mobility;
-  (*dst).king8info_cache=(*src).king8info_cache;
-  (*dst).valid_king8info=(*src).valid_king8info;
+  (*dst).king8infos=(*src).king8infos;
 }
 

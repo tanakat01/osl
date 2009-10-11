@@ -218,7 +218,7 @@ ProofNumberTable::countLiberty(const NumEffectState& state, Move move) const
 {
   const Player attack = move.player();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = state.king8Info(alt(attack));
+  const King8Info info(state.Iking8Info(alt(attack)));
   return countLiberty(state, info.libertyCount(), move, king, info);
 }
 
@@ -226,7 +226,7 @@ int osl::checkmate::
 ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
-  const King8Info info = state.king8Info(alt(attack));
+  const King8Info info(state.Iking8Info(alt(attack)));
   return libertyAfterAllDrop(state, attack, info);
 }
 
@@ -260,9 +260,14 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
       }
     }
   }
+  int moveCandidate;
+  if(attack==BLACK)
+    moveCandidate = info.moveCandidateMask<BLACK>(state);
+  else
+    moveCandidate = info.moveCandidateMask<WHITE>(state);
   if (has_pmajor)
   {
-    int result = table->pmajor_liberty[info.liberty()][info.moveCandidate()];
+    int result = table->pmajor_liberty[info.liberty()][moveCandidate];
     assert(result);
     return result;
   }
@@ -274,11 +279,11 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state,
   }
   if (promoted_area)
   {
-    int result = table->promote_liberty[info.liberty()][info.moveCandidate()];
+    int result = table->promote_liberty[info.liberty()][moveCandidate];
     assert(result);
     return result;
   }
-  int result = table->other_move_liberty[info.liberty()][info.moveCandidate()];
+  int result = table->other_move_liberty[info.liberty()][moveCandidate];
   assert(result);
   return result;
 }
@@ -288,7 +293,7 @@ ProofNumberTable::libertyAfterAllMove(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = state.king8Info(alt(attack));
+  const King8Info info(state.Iking8Info(alt(attack)));
   return libertyAfterAllMove(state, attack, info, king);
 }
 
@@ -297,7 +302,8 @@ ProofNumberTable::disproofAfterAllCheck(const NumEffectState& state,
 					Player attack,
 					King8Info info) const
 {
-  int num_checks = misc::BitOp::countBit(info.moveCandidate());
+  int num_checks;
+  num_checks=info.countMoveCandidate(attack,state);
   int drop_scale = state.hasPieceOnStand<GOLD>(attack) 
     + state.hasPieceOnStand<SILVER>(attack);  
   if (drop_scale)
@@ -323,7 +329,7 @@ ProofNumberTable::attackEstimation(const NumEffectState& state) const
 {
   const Player attack = state.getTurn();
   const Position king = state.getKingPosition(alt(attack));
-  const King8Info info = state.king8Info(alt(attack));
+  const King8Info info(state.Iking8Info(alt(attack)));
   return attackEstimation(state, attack, info, king);
 }
 

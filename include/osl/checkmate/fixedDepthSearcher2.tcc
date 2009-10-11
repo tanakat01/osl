@@ -11,12 +11,12 @@
 #include "osl/move_action/store.h"
 #include "osl/move_action/count.h"
 #include "osl/move_action/safeFilter.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
+#include "osl/move_generator/addEffectWithEffect.tcc"
 #include "osl/move_generator/escape_.h"
 #include "osl/move_classifier/check_.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
-#include "osl/effect/liberty8.h"
 #include "osl/neighboring8.h"
 #include "osl/stat/ratio.h"
 
@@ -50,7 +50,7 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
   const Position target_king
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   assert(! state->hasEffectBy<P>(target_king));
-  const King8Info info = state->king8Info(alt(P));
+  const King8Info info(state->Iking8Info(alt(P)));
   if ((! state->inCheck())
       && ImmediateCheckmate::hasCheckmateMove<P>(*state, info, target_king,
 						 best_move))
@@ -90,10 +90,17 @@ attack(int depth, Move& best_move, PieceStand& proof_pieces)
     = state->template getKingPosition<PlayerTraits<P>::opponent>();
   MoveVector moves;
   move_action::Store store(moves);
-  move_generator::AddEffect<P,true>::generate
-    (*state,targetKing,store);
-  if (moves.size()==0)
-    return ProofDisproof::NoCheckmate();
+  bool hasPawnCheckmate=false;
+  move_generator::AddEffectWithEffect<P,true>::generate
+    (*state,targetKing,store,hasPawnCheckmate);
+  if (moves.size()==0){
+    if(hasPawnCheckmate)
+      return ProofDisproof::PawnCheckmate();
+    else
+      return ProofDisproof::NoCheckmate();
+  }
+  if(hasPawnCheckmate)
+    minProof=std::min(minProof,(int)ProofDisproof::PAWN_CHECK_MATE_PROOF);
   for(size_t i=0;i<moves.size();i++) {
     if (HasGuide && moves[i] == best_move)
       continue;
@@ -127,8 +134,7 @@ defenseEstimation(int depth,Move last_move, PieceStand& proof_pieces,
   const NumEffectState* state= &states[depth];
   assert(state->getTurn() == alt(P));
   const Player Opponent = PlayerTraits<P>::opponent;
-  effect::Liberty8<Opponent> libertyKing(*state,target_position);
-  int count=libertyKing.count();
+  int count=King8Info(state->Iking8Info(Opponent)).libertyCount();
   // multiple checkなので，pawn dropではない
   if (attacker_piece.isEmpty())
   {
@@ -263,10 +269,10 @@ defense(Move last_move, int depth, PieceStand& proof_pieces)
       {
 	if (nonblock_moves > 3)
 	{
-	  const int block_estimaate = blockable_check 
+	  const int block_estimate = blockable_check 
 	    ? blockEstimation<Defense>(attack_from, target_position) 
 	    : 0;
-	  return ProofDisproof(nonblock_moves + block_estimaate, 1);
+	  return ProofDisproof(nonblock_moves + block_estimate, 1);
 	}
       } 
       if (moves.empty())

@@ -843,7 +843,7 @@ searchMain(QuiescenceRecord *record,
     return cur_val;
   }
   assert(! is_king_in_check);
-  King8Info king_info = state.state().king8Info(alt(P));
+  King8Info king_info(state.state().Iking8Info(alt(P)));
   PieceMask pins = ev.pins(alt(P));
   Move checkmate_move=Move::INVALID();
   Position kingPosition=state.state().template getKingPosition<PlayerTraits<P>::opponent>();

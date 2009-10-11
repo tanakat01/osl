@@ -54,7 +54,10 @@ void CheckMoveGeneratorTest::testBug()
     std::cerr << moves;
 
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves);
+  {
+    bool hasPawnCheckmate=false;
+    CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves,hasPawnCheckmate);
+  }
   if (! isShortTest)
     std::cerr << moves;
 }
@@ -135,7 +138,8 @@ void CheckMoveGeneratorTest::testAttack()
   HashEffectState hState(state);
   CheckMoveList moves;
   CheckMoveListProvider src;
-  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves);
+  bool hasPawnCheckmate=false;
+  CheckMoveGenerator<BLACK>::generateAttack(hState, src, moves,hasPawnCheckmate);
   CPPUNIT_ASSERT_EQUAL((size_t)1u, moves.size());
 
   SimpleState state2=CsaString(
@@ -152,7 +156,10 @@ void CheckMoveGeneratorTest::testAttack()
     "+\n").getInitialState();
   HashEffectState hState2(state2);
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState2, src, moves);
+  {
+    bool hasPawnCheckmate=false;
+    CheckMoveGenerator<BLACK>::generateAttack(hState2, src, moves,hasPawnCheckmate);
+  }
   CPPUNIT_ASSERT_EQUAL((size_t)0u, moves.size());
 
   SimpleState state3=CsaString(
@@ -169,7 +176,10 @@ void CheckMoveGeneratorTest::testAttack()
     "+\n").getInitialState();
   HashEffectState hState3(state3);
   moves.clear();
-  CheckMoveGenerator<BLACK>::generateAttack(hState3, src, moves);
+  {
+    bool hasPawnCheckmate=false;
+    CheckMoveGenerator<BLACK>::generateAttack(hState3, src, moves,hasPawnCheckmate);
+  }
   CPPUNIT_ASSERT_EQUAL((size_t)2u, moves.size());
   const Move counter1 = Move(Position(9,8),Position(8,7),KING,
 			       PTYPE_EMPTY,false,BLACK);
