@@ -67,8 +67,8 @@ RECORD_OBJS = csa.t.o record.t.o kisen.t.o psn.t.o kanjiPrint.t.o usi.t.o \
 MOVE_GENERATOR_OBJS = allMoves.t.o addEffect_.t.o capture_.t.o \
   escapeMoves.t.o promote_.t.o kingWalk.t.o dropAroundKing8.t.o \
   openKingRoad.t.o captureEffectToAroundKing8.t.o safeDropMajorPiece.t.o \
-	addEffect8.t.o attackToPinned.t.o addEffect8Defense.t.o
-#	addEffectWithEffect.t.o
+	addEffect8.t.o attackToPinned.t.o addEffect8Defense.t.o \
+	addEffectWithEffect.t.o
 MOVE_CLASSIFIER_OBJS = check_.t.o kingOpenMove.t.o safeMove.t.o \
 	pawnDropCheckmate.t.o attackDefenceAroundKing.t.o \
 	blockLongEffect.t.o trapRook.t.o 
