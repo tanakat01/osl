@@ -196,11 +196,13 @@ setUpAttackNode(CheckHashRecord *record)
       check_assert(p->h_proof && p->h_disproof);
     }
   }
+  if (hasPawnCheckmate)
+    record->updateBestResultInSolvedAttack(ProofDisproof::PawnCheckmate());
   if (record->moves.empty())		// 王手をかける手がない
   {
     record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						   record->stand(alt(P))));
-    record->propagateNoCheckmate<P>(( in_check || hasPawnCheckmate )
+    record->propagateNoCheckmate<P>(in_check 
 				    ? ProofDisproof::PawnCheckmate()
 				    : ProofDisproof::NoCheckmate());
     return true; // 不詰み
