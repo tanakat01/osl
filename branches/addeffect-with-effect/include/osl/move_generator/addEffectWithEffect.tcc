@@ -38,7 +38,7 @@ namespace osl
 //	std::cerr << "generateMovePiecePtypeMask(p=" << p << ",position=" << to << ",toP=" << toP << ",ptypeMask=" << ptypeMask << std::endl;
 	if(canPromote(ptype) &&
 	   (to.canPromote<P>() || from.canPromote<P>())){
-	  Ptype pptype=promote(ptype);
+	  Ptype pptype=osl::promote(ptype);
 	  if(((1<<pptype)&ptypeMask)!=0)
 	    action.unknownMove(from,to,toP,pptype,true,P);
 	}
