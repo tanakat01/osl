@@ -5,6 +5,7 @@
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/ki2.h"
 #include "osl/record/checkDuplicate.h"
+#include "osl/record/ki2IOError.h"
 
 #include <boost/algorithm/string/trim.hpp>
 #include <boost/foreach.hpp>
@@ -20,30 +21,40 @@
 // ----------------------------------------------
 // Global variables
 // ----------------------------------------------
+boost::program_options::variables_map vm;
 osl::record::CheckDuplicate check_duplicate;
 
 using namespace boost::lambda;
 
 void process( const std::string& file_name)
 {
-  const osl::Ki2File ki2(file_name);
-  const osl::Record& record = ki2.getRecord();
-  const osl::stl::vector<osl::Move>& moves = record.getMoves();
+  try {
+    bool verbose = false;
+    if (vm.count("verbose"))
+      verbose = true;
+    const osl::Ki2File ki2(file_name, verbose);
+    const osl::Record& record = ki2.getRecord();
+    const osl::stl::vector<osl::Move>& moves = record.getMoves();
 
-  if (check_duplicate.regist(moves)) {
-    std::cerr << "Found a duplicated play: " << file_name << "\n";
-    return;
-  }
-
-  osl::SimpleState state((osl::HIRATE));
-  BOOST_FOREACH(const osl::Move& move, moves)
-  {
-    if (!state.isValidMove(move, false))
-    {
-      std::cout << file_name << "\n";
-      continue;
+    if (check_duplicate.regist(moves)) {
+      std::cerr << "Found a duplicated play: " << file_name << "\n";
+      return;
     }
-    osl::ApplyMoveOfTurn::doMove(state, move);
+
+    osl::SimpleState state((osl::HIRATE));
+    BOOST_FOREACH(const osl::Move& move, moves)
+    {
+      if (!state.isValidMove(move, false))
+      {
+        std::cout << file_name << "\n";
+        continue;
+      }
+      osl::ApplyMoveOfTurn::doMove(state, move);
+    }
+  } catch (osl::Ki2IOError& err) {
+    std::cerr << err.what() << "\n";
+    std::cerr << "Found an error: " << file_name << "\n";
+    return;
   }
 }
 
@@ -53,8 +64,8 @@ int main(int argc, char **argv)
   command_line_options.add_options()
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in ki2 format (.ki2)")
+    ("verbose,v", "Verbose mode")
     ("help,h", "Show this help message");
-  boost::program_options::variables_map vm;
   boost::program_options::positional_options_description p;
   p.add("input-file", -1);
 

@@ -18,6 +18,7 @@ namespace osl
       {
         OK = 0,
         KOMAOCHI,
+        ILLEGAL,
       };
 
       ParseResult ki2ParseLine(RecordVisitor& rv, 
@@ -68,6 +69,8 @@ namespace osl
               last_move = rv.getLastMove()->getMove();
             const NumEffectState state(*rv.getState());
             const Move move = kmove.strToMove(move_str, state, last_move);
+            if (!move.isValid())
+              return ILLEGAL;
 	    rv.addMoveAndAdvance(move);
             move_str.clear();
           }
@@ -116,6 +119,11 @@ InputStream::load(Record* rec)
       {
         const std::string msg = "ERROR: Komaochi (handicapped game) records are not available: ";
         std::cerr << msg << "\n";
+        throw Ki2IOError(msg);
+      }
+      case ILLEGAL:
+      {
+        const std::string msg = "ERROR: An illegal move found in a record.";
         throw Ki2IOError(msg);
       }
       default:
