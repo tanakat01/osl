@@ -7,6 +7,7 @@
 #include "osl/mobility/kingMobility.h"
 #include "osl/misc/fastCopier.h"
 #include "osl/misc/align16New.h"
+#include <boost/cstdint.hpp>
 
 namespace osl
 {
@@ -36,8 +37,7 @@ namespace osl
       PieceMask promoted;
       CArray<PieceMask,2> pin_or_open;
       KingMobility king_mobility;
-      mutable CArray<unsigned int,2> king8info_cache;
-      mutable CArray<bool,2> valid_king8info;
+      CArray<uint64_t,2> king8infos;
 
       friend bool operator==(const NumEffectState& st1,const NumEffectState& st2);
       typedef NumEffectState state_t;
@@ -114,7 +114,7 @@ namespace osl
        * @param p 注目する玉のプレイヤ
        * @param d piece からみた向き
        */
-      Position kingMobilityOfPlyaer(Player p, Direction d) const
+      Position kingMobilityOfPlayer(Player p, Direction d) const
       {
 	if (p == BLACK)
 	  d = inverse(d);
@@ -200,7 +200,10 @@ namespace osl
       {
 	return pin_or_open[king];
       }
-      const checkmate::King8Info king8Info(Player king) const;
+      uint64_t Iking8Info(Player king) const
+      {
+	return king8infos[king];
+      }
       const PieceMask promotedPieces() const { return promoted; }
     private:
       template<Direction DIR>
@@ -248,6 +251,8 @@ namespace osl
       PieceMask makePinOpen(Position target,Player defense);
     public:
       void makePinOpen(Player defense);
+      template<Player P>
+      void makeKing8Info();
     public:
       bool isConsistent(bool showError=true) const;
       /** 局面更新に関する一貫性をテスト */
@@ -755,6 +760,7 @@ namespace osl
 		    PieceMask& promoted_backup,
 		    CArray<PieceMask,2>& effected_mask_backup,
 		    CArray<PieceMask,2>& effected_changed_mask_backup,
+		    CArray<uint64_t,2>& king8infos_backup,
 		    MobilityTable &mobility_backup
 		    );
       static 
@@ -765,6 +771,7 @@ namespace osl
 		    const PieceMask& promoted_backup,
 		    const CArray<PieceMask,2>& effected_mask_backup,
 		    const CArray<PieceMask,2>& effected_changed_mask_backup,
+		    const CArray<uint64_t,2>& king8infos_backup,
 		    const MobilityTable &mobility_backup
 );
     };
@@ -784,12 +791,14 @@ namespace osl
       PieceMask promoted_backup;
       CArray<PieceMask,2> effected_mask_backup;
       CArray<PieceMask,2> effected_changed_mask_backup;
+      CArray<uint64_t,2> king8infos_backup;
       MobilityTable mobility_backup;
       prologue(s, from, to, promoteMask, oldPiece, num, oldPtypeO, newPtypeO, 
 	       pin_or_open_backup, 
 	       king_mobility_backup,
 	       promoted_backup,
 		     effected_mask_backup, effected_changed_mask_backup,
+	       king8infos_backup,
 	       mobility_backup);
 
       if (promoteMask!=0 && num < PtypeTraits<PAWN>::indexLimit)
@@ -810,7 +819,9 @@ namespace osl
       epilogue(s, from, to, oldPiece, num, oldPtypeO, newPtypeO, 
 	       pin_or_open_backup, 
 	       king_mobility_backup,
-promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_backup);
+	       promoted_backup, effected_mask_backup, effected_changed_mask_backup,
+	       king8infos_backup,
+	       mobility_backup);
     }
 
     template<Player P>
@@ -828,6 +839,7 @@ promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_bac
 		    KingMobility& king_mobility_backup,
 		    CArray<PieceMask,2>& effected_mask_backup,
 		    CArray<PieceMask,2>& effected_changed_mask_backup,
+		    CArray<uint64_t,2>& king8infos_backup,
  		    MobilityTable &mobility_backup
 		    );
       static 
@@ -837,6 +849,7 @@ promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_bac
 		    const KingMobility& king_mobility_backup,
 		    const CArray<PieceMask,2>& effected_mask_backup,
 		    const CArray<PieceMask,2>& effected_changed_mask_backup,
+		    const CArray<uint64_t,2>& king8infos_backup,
 		    const MobilityTable &mobility_backup
 		    );
     };
@@ -855,11 +868,13 @@ promoted_backup, effected_mask_backup, effected_changed_mask_backup,mobility_bac
       KingMobility king_mobility_backup;
       CArray<PieceMask,2> effected_mask_backup;
       CArray<PieceMask,2> effected_changed_mask_backup;
+      CArray<uint64_t,2> king8infos_backup;
       MobilityTable mobility_backup;
       prologue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
 	       pin_or_open_backup, king_mobility_backup,
-
-effected_mask_backup,effected_changed_mask_backup,mobility_backup);
+	       effected_mask_backup,effected_changed_mask_backup,
+	       king8infos_backup,
+	       mobility_backup);
 
       if (ptype==PAWN)
 	{
@@ -877,7 +892,9 @@ effected_mask_backup,effected_changed_mask_backup,mobility_backup);
 	}
       epilogue(s, to, ptype, oldPiece, num, ptypeO, numIndex, numMask, 
 	       pin_or_open_backup, king_mobility_backup,
-	       effected_mask_backup,effected_changed_mask_backup,mobility_backup);
+	       effected_mask_backup,effected_changed_mask_backup,
+	       king8infos_backup,
+	       mobility_backup);
     }
 
     template<Player P>
@@ -898,6 +915,7 @@ effected_mask_backup,effected_changed_mask_backup,mobility_backup);
 		    PieceMask& promoted_backup,
 		    CArray<PieceMask,2>& effected_mask_backup,
 		    CArray<PieceMask,2>& effected_changed_mask_backup,
+		    CArray<uint64_t,2>& king8infos_backup,
 		    MobilityTable &mobility_backup
 );
       static
@@ -910,6 +928,7 @@ effected_mask_backup,effected_changed_mask_backup,mobility_backup);
 		    const PieceMask& promoted_backup,
 		    const CArray<PieceMask,2>& effected_mask_backup,
 		    const CArray<PieceMask,2>& effected_changed_mask_backup,
+		    const CArray<uint64_t,2>& king8infos_backup,
 		    const MobilityTable &mobility_backup
 );
     };
@@ -929,12 +948,15 @@ effected_mask_backup,effected_changed_mask_backup,mobility_backup);
       PieceMask promoted_backup;
       CArray<PieceMask,2> effected_mask_backup;
       CArray<PieceMask,2> effected_changed_mask_backup;
+      CArray<uint64_t,2> king8infos_backup;
       MobilityTable mobility_backup;
       prologue(s, from, to, target, promoteMask, oldPiece, oldPtypeO, 
 	       capturePtypeO, newPtypeO, num0, num1, num1Index,num1Mask, 
 	       pin_or_open_backup, king_mobility_backup,
 	       promoted_backup,
-	       effected_mask_backup, effected_changed_mask_backup,mobility_backup);
+	       effected_mask_backup, effected_changed_mask_backup,
+	       king8infos_backup,
+	       mobility_backup);
 
       s.changeTurn();
       const Ptype capturePtype=target.ptype();
@@ -968,7 +990,9 @@ effected_mask_backup,effected_changed_mask_backup,mobility_backup);
       epilogue(s, from, to, target, oldPiece, oldPtypeO, capturePtypeO, newPtypeO, 
 	       num0, num1, num1Index,num1Mask, 
 	       pin_or_open_backup, king_mobility_backup,
-	       promoted_backup,effected_mask_backup, effected_changed_mask_backup,mobility_backup);
+	       promoted_backup,effected_mask_backup, effected_changed_mask_backup,
+	       king8infos_backup,
+	       mobility_backup);
     }
 } // namespace state
   using state::NumEffectState;
@@ -1046,6 +1070,7 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
 	      PieceMask& promoted_backup,
 	 CArray<PieceMask,2>& effected_mask_backup,
 	 CArray<PieceMask,2>& effected_changed_mask_backup,
+	 CArray<uint64_t,2>& king8infos_backup,
 	 MobilityTable &mobility_backup)
 {
   mobility_backup = s.effects.mobilityTable;
@@ -1053,6 +1078,7 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
   king_mobility_backup = s.king_mobility;
   effected_mask_backup = s.effects.effected_mask;
   effected_changed_mask_backup = s.effects.effected_changed_mask;
+  king8infos_backup=s.king8infos;
 
   oldPiece=s.getPieceAt(from);
   Piece newPiece=oldPiece.promoteWithMask(promoteMask);
@@ -1089,7 +1115,6 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
     s.recalcPinOpen(from,lastD,alt(P));
     s.recalcPinOpen(to,lastD,alt(P));
   }
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   promoted_backup = s.promoted;
   if (promoteMask)
     s.promoted.set(num);
@@ -1103,6 +1128,17 @@ prologue(state_t& s, Position from, Position to, int promoteMask,
     s.effects.effected_mask[WHITE].reset(num);
   s.effects.effected_changed_mask[BLACK].set(num);
   s.effects.effected_changed_mask[WHITE].set(num);
+  {
+    BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
+    changed.set(from);
+    changed.set(to);
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+       || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
+      s.makeKing8Info<BLACK>();
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+       || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
+      s.makeKing8Info<WHITE>();
+  }
 }
 
 template<osl::Player P>
@@ -1114,6 +1150,7 @@ epilogue(state_t& s, Position from, Position to, Piece oldPiece,
 	      const PieceMask& promoted_backup,
 	 const CArray<PieceMask,2>& effected_mask_backup,
 	 const CArray<PieceMask,2>& effected_changed_mask_backup,
+	 const CArray<uint64_t,2>& king8infos_backup,
 	 const MobilityTable & mobility_backup
 	 )
 {
@@ -1126,13 +1163,13 @@ epilogue(state_t& s, Position from, Position to, Piece oldPiece,
   s.effects.template doBlockAt<NumBitmapEffect::Add,false>(s,to,num);
   s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num);
   s.effects.invalidateChangedEffects();
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   s.pin_or_open = pin_or_open_backup;
   s.king_mobility = king_mobility_backup;
   s.promoted = promoted_backup;
   s.effects.effected_mask = effected_mask_backup;
   s.effects.effected_changed_mask = effected_changed_mask_backup;
   s.effects.mobilityTable = mobility_backup;
+  s.king8infos = king8infos_backup;
 }
 
 template<osl::Player P>
@@ -1144,14 +1181,15 @@ prologue(state_t& s, Position to, Ptype ptype,
 	 KingMobility& king_mobility_backup,
 	 CArray<PieceMask,2>& effected_mask_backup,
 	 CArray<PieceMask,2>& effected_changed_mask_backup,
+	 CArray<uint64_t,2>& king8infos_backup,
 	 MobilityTable &mobility_backup)
 {
+  king8infos_backup = s.king8infos;
   mobility_backup = s.effects.mobilityTable;
   pin_or_open_backup = s.pin_or_open;
   king_mobility_backup = s.king_mobility;
   effected_mask_backup = s.effects.effected_mask;
   effected_changed_mask_backup = s.effects.effected_changed_mask;
-
 #if OSL_WORDSIZE == 64
   numIndex=0;
 #elif OSL_WORDSIZE == 32
@@ -1184,7 +1222,6 @@ prologue(state_t& s, Position to, Ptype ptype,
     Direction lastD=UL;
     s.recalcPinOpen(to,lastD,alt(P));
   }
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   if(s.hasEffectBy(BLACK,to))
     s.effects.effected_mask[BLACK].set(num);
   else
@@ -1195,6 +1232,16 @@ prologue(state_t& s, Position to, Ptype ptype,
     s.effects.effected_mask[WHITE].reset(num);
   s.effects.effected_changed_mask[BLACK].set(num);
   s.effects.effected_changed_mask[WHITE].set(num);
+  {
+    BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
+    changed.set(to);
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+       || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
+      s.makeKing8Info<BLACK>();
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+       || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
+      s.makeKing8Info<WHITE>();
+  }
 }
 
 template<osl::Player P>
@@ -1205,6 +1252,7 @@ epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece,
 	 const KingMobility& king_mobility_backup,
 	 const CArray<PieceMask,2>& effected_mask_backup,
 	 const CArray<PieceMask,2>& effected_changed_mask_backup,
+	 const CArray<uint64_t,2>& king8infos_backup,
 	 const MobilityTable& mobility_backup
 	 )
 {
@@ -1217,12 +1265,12 @@ epilogue(state_t& s, Position to, Ptype ptype, Piece oldPiece,
   s.setPieceOf(num,oldPiece);
   s.effects.effectedNumTable[num].clear();
   s.effects.invalidateChangedEffects();
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   s.pin_or_open = pin_or_open_backup;
   s.king_mobility = king_mobility_backup;
   s.effects.effected_mask = effected_mask_backup;
   s.effects.effected_changed_mask = effected_changed_mask_backup;
   s.effects.mobilityTable = mobility_backup;
+  s.king8infos = king8infos_backup;
 }
 
 template<osl::Player P>
@@ -1237,6 +1285,7 @@ prologue(state_t& s, Position from, Position to, Piece target,
 	 PieceMask& promoted_backup,
 	 CArray<PieceMask,2>& effected_mask_backup,
 	 CArray<PieceMask,2>& effected_changed_mask_backup,
+	 CArray<uint64_t,2>& king8infos_backup,
 	 MobilityTable &mobility_backup)
 {
   mobility_backup = s.effects.mobilityTable;
@@ -1244,6 +1293,7 @@ prologue(state_t& s, Position from, Position to, Piece target,
   king_mobility_backup = s.king_mobility;
   effected_mask_backup = s.effects.effected_mask;
   effected_changed_mask_backup = s.effects.effected_changed_mask;
+  king8infos_backup = s.king8infos;
 
   num1=target.number();
   num1Index=PieceMask::numToIndex(num1);
@@ -1289,7 +1339,6 @@ prologue(state_t& s, Position from, Position to, Piece target,
     s.recalcPinOpen(from,lastD,alt(P));
     s.recalcPinOpen(to,lastD,alt(P));
   }
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   promoted_backup = s.promoted;
   s.promoted.reset(num1);
   s.effects.effected_mask[BLACK].reset(num1);
@@ -1306,6 +1355,17 @@ prologue(state_t& s, Position from, Position to, Piece target,
     s.effects.effected_mask[WHITE].reset(num0);
   s.effects.effected_changed_mask[BLACK].set(num0);
   s.effects.effected_changed_mask[WHITE].set(num0);
+  {
+    BoardMask changed=s.changedEffects(BLACK)|s.changedEffects(WHITE);
+    changed.set(from);
+    changed.set(to);
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<BLACK>()))
+       || s.pin_or_open[BLACK]!=pin_or_open_backup[BLACK])
+      s.makeKing8Info<BLACK>();
+    if(changed.anyInRange(Board_Mask_Table3x3.mask(s.getKingPosition<WHITE>()))
+       || s.pin_or_open[WHITE]!=pin_or_open_backup[WHITE])
+      s.makeKing8Info<WHITE>();
+  }
 }
 
 template<osl::Player P>
@@ -1319,6 +1379,7 @@ epilogue(state_t& s, Position from, Position to, Piece target,
 	      const PieceMask& promoted_backup,
 	 const CArray<PieceMask,2>& effected_mask_backup,
 	 const CArray<PieceMask,2>& effected_changed_mask_backup,
+	 const CArray<uint64_t,2>& king8infos_backup,
 	 const MobilityTable &mobility_backup
 )
 {
@@ -1336,13 +1397,13 @@ epilogue(state_t& s, Position from, Position to, Piece target,
   s.effects.template doEffect<NumBitmapEffect::Add,false>(s,capturePtypeO,to,num1);
   s.effects.template doEffect<NumBitmapEffect::Add,false>(s,oldPtypeO,from,num0);
   s.effects.invalidateChangedEffects();
-  s.valid_king8info[P] = s.valid_king8info[alt(P)] = false;
   s.pin_or_open = pin_or_open_backup;
   s.king_mobility = king_mobility_backup;
   s.promoted = promoted_backup;
   s.effects.effected_mask = effected_mask_backup;
   s.effects.effected_changed_mask = effected_changed_mask_backup;
   s.effects.mobilityTable = mobility_backup;
+  s.king8infos = king8infos_backup;
 }
 
 #endif /* OSL_NUM_EFFECT_STATE_H */

@@ -488,7 +488,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 		     PieceMask /*black_mask*/, PieceMask /*white_mask*/)
 {
   int result = 0;
-  osl::checkmate::King8Info black_king = state.king8Info(BLACK);
+  osl::checkmate::King8Info black_king(state.Iking8Info(BLACK));
   const int black_liberty = black_king.liberty();
   const bool black_u_blocked =
     (black_liberty & ((DirectionTraits<UL>::mask |
@@ -506,7 +506,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
     (black_liberty & ((DirectionTraits<UR>::mask |
 		       DirectionTraits<R>::mask |
 		       DirectionTraits<DR>::mask))) == 0;
-  osl::checkmate::King8Info white_king = state.king8Info(WHITE);
+  osl::checkmate::King8Info white_king(state.Iking8Info(WHITE));
   const int white_liberty = white_king.liberty();
   const bool white_u_blocked =
     (white_liberty & ((DirectionTraits<UL>::mask |
@@ -634,7 +634,7 @@ MultiIntPair osl::eval::ml::
 KingXBothBlocked::eval(const NumEffectState &state)
 {
   MultiIntPair result;
-  King8Info black = state.king8Info(BLACK);
+  King8Info black(state.Iking8Info(BLACK));
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask |
@@ -648,7 +648,7 @@ KingXBothBlocked::eval(const NumEffectState &state)
 	      result[BLACK]);
   }
 
-  King8Info white = state.king8Info(WHITE);
+  King8Info white(state.Iking8Info(WHITE));
   if ((white.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask |
@@ -953,7 +953,7 @@ MultiInt osl::eval::ml::
 KingXBlocked3::eval(const NumEffectState &state)
 {
   MultiInt result;
-  King8Info black = state.king8Info(BLACK);
+  King8Info black(state.Iking8Info(BLACK));
   if ((black.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask)) == 0) 
@@ -988,7 +988,7 @@ KingXBlocked3::eval(const NumEffectState &state)
 		    (black.liberty() & DirectionTraits<L>::mask) == 0),
       result);
   }
-  King8Info white = state.king8Info(WHITE);
+  King8Info white(state.Iking8Info(WHITE));
   if ((white.liberty() & (DirectionTraits<UL>::mask |
 			  DirectionTraits<L>::mask |
 			  DirectionTraits<DL>::mask)) == 0)

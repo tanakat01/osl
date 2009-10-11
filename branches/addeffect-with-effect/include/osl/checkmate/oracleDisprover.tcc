@@ -206,13 +206,17 @@ attack(CheckHashRecord *record, const DisproofOracleAttack<P>& oracle)
   
   if (record->needMoveGeneration())
   {
+    bool hasPawnCheckmate=false;
     CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
-					  record->moves);
+					  record->moves,hasPawnCheckmate);
     if (record->moves.empty()) 
     {
       record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						     record->stand(alt(P))));
-      record->propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
+      if(hasPawnCheckmate)
+	record->propagateNoCheckmate<P>(ProofDisproof::PawnCheckmate());
+      else
+	record->propagateNoCheckmate<P>(ProofDisproof::NoCheckmate());
       CheckmateRecorder::setLeaveReason("no attack moves");
       return;
     }

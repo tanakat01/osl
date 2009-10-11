@@ -26,6 +26,7 @@ static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT * 100;
 class ImmediateCheckmateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
+  CPPUNIT_TEST(testKing8Info);
   CPPUNIT_TEST(testMoveShort);
   CPPUNIT_TEST(testChallenge);
   CPPUNIT_TEST(testCheckmate);
@@ -34,6 +35,7 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testKing8Info();
   void testCheckmate();
   void testPawnDropFoul();
   void testDropShort();
@@ -55,6 +57,87 @@ typedef CheckmateSearcher<DominanceTable> Searcher;
 
 typedef AllMoves<Store> DoAll;
 
+void ImmediateCheckmateTest::testKing8Info()
+{
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  * +KA *  *  *  *  *  * \n"
+      "P6 *  *  *  * -FU *  * +HI * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI *  *  *  *  * \n"
+      "P9 *  * +KI * -NG+KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL(32u,king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.spaces());
+    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.moves());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1+NY+TO *  *  *  * -OU-KE-KY\n"
+      "P2 *  *  *  *  * -GI-KI *  *\n"
+      "P3 * +RY *  * +UM * -KI-FU-FU\n"
+      "P4 *  * +FU-FU *  *  *  *  *\n"
+      "P5 *  * -KE * +FU *  * +FU *\n"
+      "P6+KE *  * +FU+GI-FU *  * +FU\n"
+      "P7 *  * -UM *  *  *  *  *  *\n"
+      "P8 *  *  *  *  *  *  *  *  * \n"
+      "P9 * +OU * -GI *  *  *  * -NG\n"
+      "P+00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "P-00KI00KY00FU00FU\n"
+      "P-00AL\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL(0x11u,king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(0x00u,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL(0x11u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL(0x00u,king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL(0x11u,king8.spaces());
+    CPPUNIT_ASSERT_EQUAL(0x4u,king8.moves());
+    CPPUNIT_ASSERT_EQUAL(2u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  *  *  *  *  *  *  *  * \n"
+      "P6 *  *  *  * -FU *  * +HI * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI * +KA *  *  * \n"
+      "P9 *  * +KI * -NG+KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00KY00FU00FU00FU00FU00FU00FU\n"
+      "-\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL(0x10u,king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.spaces());
+    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.moves());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+}
 void ImmediateCheckmateTest::testPawnDropFoul()
 {
   {

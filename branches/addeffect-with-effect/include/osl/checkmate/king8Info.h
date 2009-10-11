@@ -5,25 +5,32 @@
 
 #include "osl/state/numEffectState.h"
 #include "osl/misc/bitOp.h"
+#include "osl/effect_util/additionalEffect.h"
+#include <boost/cstdint.hpp>
 #include <iosfwd>
 namespace osl
 {
   namespace checkmate
   {
     /**
-     * 敵玉の8近傍の状態を表す.
+     * 敵玉の8近傍の状態を表す. 王手がかかっている場合も含むことにする．
      * Dirは相手の玉に対してDir方向で王手をかける位置
      * 0-7 : 敵玉以外の利きがなく，自分の利きがある空白
      *       (駒を打つ候補となりうる点)
-     * 8-15 : 敵玉がDirに移動可能
+     * 8-15 : 敵玉がDirに移動可能(王手がかかっている場合は長い利きも延ばす)
      * 16-23 : 空白か味方の駒(利き次第では移動可能になる)
+     * 24-31 : 敵玉以外の利きがなく，自分の利きがある空白，敵駒
+     * (OLD 
      * 24-31 : 敵玉以外の利きがなく，自分の利きが2つ以上ある空白，敵駒
-     *       (駒を動かす候補となりうる点)
+     *       (駒を動かす候補となりうる点) )
+     * 32-39 : 空白(駒打ち王手の候補)
+     * 40-47 : 味方の利き(kingの利きも含んでいる)がある空白，敵駒
+     * 48-51 : 敵玉がDirに移動可能(王手がかかっている場合は長い利きも延ばす)な数
      */
     struct King8Info
     {
-      unsigned int value;
-      explicit King8Info(unsigned int v) : value(v)
+      uint64_t value;
+      explicit King8Info(uint64_t v) : value(v)
       {
       }
 
@@ -41,31 +48,96 @@ namespace osl
       /** 0-7 bit 目を返す */
       unsigned int dropCandidate() const
       {
-	return value&0xff;
+	return (unsigned int)(value&0xffull);
       }
       /** 8-15 bit 目を 0-7bitにshiftして返す */
       unsigned int liberty() const
       {
-	return (value>>8)&0xff;
-      }
-      unsigned int libertyCount() const
-      {
-	return misc::BitOp::countBit(liberty());
+	return (unsigned int)((value>>8)&0xffull);
       }
       /** 0-15bit */
       unsigned int libertyDropMask() const
       {
-	return value&0xffff;
+	return (unsigned int)(value&0xffffull);
       }
       /** 16-23 bit 目を 0-7bitにshiftして返す */
       unsigned int libertyCandidate() const
       {
-	return (value>>16)&0xff;
+	return (unsigned int)((value>>16)&0xffull);
       }
       /** 24-31 bit 目を 0-7bitにshiftして返す */
-      unsigned int moveCandidate() const
+      unsigned int moveCandidate2() const
       {
-	return (value>>24)&0xff;
+	return (unsigned int)((value>>24)&0xffull);
+      }
+      unsigned int spaces() const
+      {
+	return (unsigned int)((value>>32)&0xffull);
+      }
+      unsigned int moves() const
+      {
+	return (unsigned int)((value>>40)&0xffull);
+      }
+      /** libertyの数 */
+      unsigned int libertyCount() const
+      {
+	return (unsigned int)((value>>48)&0xfull);
+      }
+      template<Player P,Direction Dir>
+      unsigned int moveCandidateDir(NumEffectState const& state,Position target) const{
+	if((value & (1ull<<(24+Dir)))==0) return 0;
+	Position pos=target-DirectionPlayerTraits<Dir,P>::offset();
+	if(state.countEffect(P,pos)<2 &&
+	   !effect_util::AdditionalEffect::hasEffect(state,pos,P)) return 0;
+	return 1;
+      }
+      template<Player P>
+      unsigned int countMoveCandidate(NumEffectState const& state) const
+      {
+	const Player altP=PlayerTraits<P>::opponent;
+	Position king=state.getKingPosition<altP>();
+	return moveCandidateDir<P,UL>(state,king)+
+	  moveCandidateDir<P,U>(state,king)+
+	  moveCandidateDir<P,UR>(state,king)+
+	  moveCandidateDir<P,L>(state,king)+
+	  moveCandidateDir<P,R>(state,king)+
+	  moveCandidateDir<P,DL>(state,king)+
+	  moveCandidateDir<P,D>(state,king)+
+	  moveCandidateDir<P,DR>(state,king);
+      }
+      unsigned int countMoveCandidate(Player player, NumEffectState const& state) const
+      {
+	if(player==BLACK) return countMoveCandidate<BLACK>(state);
+	else return countMoveCandidate<WHITE>(state);
+      }
+      template<Player P>
+      unsigned int moveCandidateMask(NumEffectState const& state) const
+      {
+	const Player altP=PlayerTraits<P>::opponent;
+	Position king=state.getKingPosition<altP>();
+	return (moveCandidateDir<P,UL>(state,king)<<UL)+
+	  (moveCandidateDir<P,U>(state,king)<<U)+
+	  (moveCandidateDir<P,UR>(state,king)<<UR)+
+	  (moveCandidateDir<P,L>(state,king)<<L)+
+	  (moveCandidateDir<P,R>(state,king)<<R)+
+	  (moveCandidateDir<P,DL>(state,king)<<DL)+
+	  (moveCandidateDir<P,D>(state,king)<<D)+
+	  (moveCandidateDir<P,DR>(state,king)<<DR);
+      }
+      template<Player P>
+      bool hasMoveCandidate(NumEffectState const& state) const
+      {
+	const Player altP=PlayerTraits<P>::opponent;
+	Position king=state.getKingPosition<altP>();
+	if(moveCandidateDir<P,U>(state,king)!=0) return true;
+	if(moveCandidateDir<P,UL>(state,king)!=0) return true;
+	if(moveCandidateDir<P,UR>(state,king)!=0) return true;
+	if(moveCandidateDir<P,L>(state,king)!=0) return true;
+	if(moveCandidateDir<P,R>(state,king)!=0) return true;
+	if(moveCandidateDir<P,D>(state,king)!=0) return true;
+	if(moveCandidateDir<P,DL>(state,king)!=0) return true;
+	if(moveCandidateDir<P,DR>(state,king)!=0) return true;
+	return false;
       }
     private:
       /**
@@ -76,13 +148,13 @@ namespace osl
        * @param target - alt(P)の玉があるpotision
        */
       template<Player P,Direction Dir>
-      static unsigned int hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
+      static uint64_t hasEffectMask(NumEffectState const& state,Position target, PieceMask pinned,
 					PieceMask on_board_defense);
     };
 
     class EdgeTable
     {
-      CArray2d<unsigned int, 2, Position::SIZE> edge_mask;
+      CArray2d<uint64_t, 2, Position::SIZE> edge_mask;
     public:
       EdgeTable();
       /** liberty から盤の淵(xかyが1か9)を取り除く.  libertyCount()==0になっても詰みとは限らない */

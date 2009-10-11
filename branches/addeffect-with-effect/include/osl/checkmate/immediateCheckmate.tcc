@@ -85,32 +85,27 @@ namespace osl
 			      Position target, 
 			      Position pos,
 			      King8Info canMoveMask,
-			      Move& bestMove)
+			      Move& bestMove, mask_t mask1)
       {
 	if(!pos.isOnBoard()) return false;
 	const Player altP=PlayerTraits<P>::opponent;
 	Piece p=state.getPieceAt(pos);
-	if(p.canMoveOn<P>() && 
-	   !state.hasEffectBy<altP>(pos) &&
-	   !blockingVerticalAttack<P>(state,pos) &&
-	   !blockingDiagonalAttack<P>(state,pos,target,canMoveMask)){
-	  mask_t mask=state.getEffect(pos).getMask(PtypeFuns<KNIGHT>::indexNum);
-	  mask&=mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
-	  const PieceMask& onBoardMask=state.getOnBoardMask(P);
-	  mask&=onBoardMask.getMask(PtypeFuns<KNIGHT>::indexNum);
-	  while (mask.any()){
-	    int num=mask.takeOneBit()+(PtypeFuns<KNIGHT>::indexNum<<5);
-	    Piece p1=state.getPieceOf(num);
-	    if(p1.isPromoted()) continue;
-	    // 自殺手かどうかのチェック
-	    Position from=p1.position();
-	    if(move_classifier::KingOpenMove<P>::isMember(state,KNIGHT,from,pos)) continue;
+	if(p.canMoveOn<P>() && !state.hasEffectBy<altP>(pos)){
+	  mask_t mask=state.getEffect(pos).getMask<KNIGHT>()&mask1;
+	  if(mask.any()){
+	    if(blockingVerticalAttack<P>(state,pos) ||
+	       blockingDiagonalAttack<P>(state,pos,target,canMoveMask)) return false;
 	    if(setBestMove){
+	      int num=mask.takeOneBit()+(PtypeFuns<KNIGHT>::indexNum<<5);
+	      Piece p1=state.getPieceOf(num);
+	      Position from=p1.position();
 	      bestMove=Move(from,pos,KNIGHT,p.ptype(),false,P);
 	    }
 	    return true;
 	  }
-	  if(canDrop && p.isEmpty()){
+	  else if(canDrop && p.isEmpty()){
+	    if(blockingVerticalAttack<P>(state,pos) ||
+	       blockingDiagonalAttack<P>(state,pos,target,canMoveMask)) return false;
 	    if(setBestMove)
 	      bestMove=Move(pos,KNIGHT,P);
 	    return true;
@@ -126,19 +121,23 @@ namespace osl
       {
 	// 8近傍に移動できる時は桂馬の一手詰めはない
 	if((canMoveMask.value&0xff00)!=0) return false;
+	mask_t mask=mask_t::makeDirect(PtypeFuns<KNIGHT>::indexMask);
+	mask&=state.getOnBoardMask(P).getMask<KNIGHT>();
+	mask&= ~state.promotedPieces().getMask<KNIGHT>();
+	mask&= ~state.pinOrOpen(P).getMask<KNIGHT>();
 	if(state.hasPieceOnStand<KNIGHT>(P)){
 	  Position pos=target-DirectionPlayerTraits<UUR,P>::offset();
-	  if(hasKnightCheckmate<P,true,setBestMove>(state,target,pos,canMoveMask,bestMove))
+	  if(hasKnightCheckmate<P,true,setBestMove>(state,target,pos,canMoveMask,bestMove,mask))
 	    return true;
 	  pos=target-DirectionPlayerTraits<UUL,P>::offset();
-	  return hasKnightCheckmate<P,true,setBestMove>(state,target,pos,canMoveMask,bestMove);
+	  return hasKnightCheckmate<P,true,setBestMove>(state,target,pos,canMoveMask,bestMove,mask);
 	}
 	else{
 	  Position pos=target-DirectionPlayerTraits<UUR,P>::offset();
-	  if(hasKnightCheckmate<P,false,setBestMove>(state,target,pos,canMoveMask,bestMove))
+	  if(hasKnightCheckmate<P,false,setBestMove>(state,target,pos,canMoveMask,bestMove,mask))
 	    return true;
 	  pos=target-DirectionPlayerTraits<UUL,P>::offset();
-	  return hasKnightCheckmate<P,false,setBestMove>(state,target,pos,canMoveMask,bestMove);
+	  return hasKnightCheckmate<P,false,setBestMove>(state,target,pos,canMoveMask,bestMove,mask);
 	}
 	return false;
       }
@@ -371,10 +370,10 @@ bool osl::checkmate::ImmediateCheckmate::
 hasCheckmateMoveDir(NumEffectState const& state, Position target,
 		    King8Info canMoveMask,Direction d,Move& bestMove){
   Position pos=target-Board_Table.getOffset<P>(d);
+  if(state.countEffect(P,pos)<2 &&
+     !effect_util::AdditionalEffect::hasEffect(state,pos,P)) return false;
   PieceMask pieceMask=state.getOnBoardMask(P)&state.getEffect(pos);
   assert(pos.isOnBoard());
-  assert(state.countEffect(P,pos)>=2 ||
-	 effect_util::AdditionalEffect::hasEffect(state,pos,P));
   // 玉で王手をかけない
   pieceMask.reset(KingTraits<P>::index);
   for(int i=0;i<=PieceMask::numToIndex(40);i++){
@@ -395,7 +394,7 @@ hasCheckmateMove(NumEffectState const& state, Position target,
 {
   assert(! state.inCheck());
   typedef misc::GeneralMask<unsigned int> mask_t;
-  mask_t mask2=mask_t::makeDirect(canMoveMask.value>>24);
+  mask_t mask2=mask_t::makeDirect((canMoveMask.value>>24)&0xff);
   while(mask2.any()){
     Direction d=static_cast<Direction>(mask2.takeOneBit());
     if(hasCheckmateMoveDir<P,setBestMove>(state,target,canMoveMask,d,bestMove)) return true;
@@ -424,7 +423,7 @@ hasCheckmateMove(NumEffectState const& state)
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
   assert(target.isOnBoard());
-  King8Info canMoveMask=state.king8Info(altP);
+  King8Info canMoveMask(state.Iking8Info(altP));
   return hasCheckmateMove<P>(state, canMoveMask);
 }
 
@@ -447,7 +446,7 @@ hasCheckmateMove(NumEffectState const& state,Move& bestMove)
 {
   const Player altP=PlayerTraits<P>::opponent;
   const Position target=state.getKingPosition(altP);
-  King8Info canMoveMask=state.king8Info(altP);
+  King8Info canMoveMask(state.Iking8Info(altP));
   return hasCheckmateMove<P>(state, canMoveMask, target, bestMove);
 }
 

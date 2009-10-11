@@ -144,7 +144,7 @@ namespace osl
       // debug
       int distance(const HashKey&) const;
       template <Player P>
-      static void generateCheck(const NumEffectState&, MoveVector&);
+      static void generateCheck(const NumEffectState&, MoveVector&,bool&);
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
 				 Position grand_parent_delay_last_to, MoveVector&);

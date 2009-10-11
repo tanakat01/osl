@@ -159,7 +159,7 @@ setUpAttackNode(CheckHashRecord *record)
   check_assert(! state->hasEffectBy(P,op_king_position)); // 逃げる手になっていなかった
 #endif  
   const bool in_check = state->inCheck();
-  King8Info info = state->king8Info(alt(P));
+  King8Info info(state->Iking8Info(alt(P)));
 #if ((! defined CHECKMATE_A3) || (! defined CHECKMATE_D2))
   // fixed_searcher を使う場合は不要
   Move check_move;
@@ -181,8 +181,9 @@ setUpAttackNode(CheckHashRecord *record)
     return true;
   }
 #endif
+  bool hasPawnCheckmate=false;
   CheckMoveGenerator<P>::generateAttack(*state, table.listProvider(),
-					record->moves);
+					record->moves,hasPawnCheckmate);
   for (CheckMoveList::iterator p=record->moves.begin(); p!=record->moves.end(); ++p)
   {
     CostEstimator::setAttackCost(P, *state, *p);
@@ -199,7 +200,7 @@ setUpAttackNode(CheckHashRecord *record)
   {
     record->setDisproofPieces(DisproofPieces::leaf(*state, alt(P), 
 						   record->stand(alt(P))));
-    record->propagateNoCheckmate<P>(in_check 
+    record->propagateNoCheckmate<P>(( in_check || hasPawnCheckmate )
 				    ? ProofDisproof::PawnCheckmate()
 				    : ProofDisproof::NoCheckmate());
     return true; // 不詰み

@@ -13,6 +13,7 @@
 #include "osl/effect_util/effectUtil.h"
 #include "osl/effect_util/pin.h"
 #include "osl/move_generator/attackToPinned.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/neighboring8.h"
 
 template <osl::Player P> 

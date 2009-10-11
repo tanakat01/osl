@@ -163,10 +163,11 @@ ProofTreeDepthDfpn::orNode(const HashKey& key) const
     return 1;
   }
   MoveVector moves;
+  bool dummy;
   if (table->state.getTurn() == BLACK)
-    Dfpn::generateCheck<BLACK>(table->state, moves);
+    Dfpn::generateCheck<BLACK>(table->state, moves,dummy);
   else
-    Dfpn::generateCheck<WHITE>(table->state, moves);
+    Dfpn::generateCheck<WHITE>(table->state, moves,dummy);
   for (size_t i=0; i<moves.size(); ++i)
   {
     const HashKey new_key = key.newHashWithMove(moves[i]);

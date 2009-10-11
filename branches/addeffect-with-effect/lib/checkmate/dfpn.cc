@@ -11,7 +11,7 @@
 #include "osl/checkmate/oracleAdjust.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/move_generator/escape_.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/checkFilter.h"
@@ -1006,7 +1006,7 @@ Dfpn::sort(const NumEffectState& state, MoveVector& moves)
 
 template <osl::Player P> 
 void osl::checkmate::
-Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
+Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves,bool &hasPawnCheckmate)
 {
   assert(moves.empty());
   if (state.inCheck(P))
@@ -1027,8 +1027,8 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves)
     move_action::Store store(moves);
     typedef move_action::SafeFilter<P,move_action::Store> safe_filter_t;
     safe_filter_t safe_filter(state,store);
-    move_generator::AddEffect<P,true>::generate
-      (state,state.getKingPiece(alt(P)).position(),safe_filter);
+    move_generator::AddEffectWithEffect<P,true>::generate
+      (state,state.getKingPiece(alt(P)).position(),safe_filter,hasPawnCheckmate);
   }
   sort<P>(state, moves);
 }
@@ -1103,11 +1103,15 @@ Dfpn::attack()
     }
   }
   // move generation
-  generateCheck<P>(tree->state, node.moves);
+  bool hasPawnCheckmate=false;
+  generateCheck<P>(tree->state, node.moves,hasPawnCheckmate);
   if (node.moves.empty()) {
     record.setDisproofPieces(DisproofPieces::leaf(tree->state, alt(P), 
 						  record.stands[alt(P)]));
-    record.proof_disproof = ProofDisproof::NoCheckmate();
+    if(hasPawnCheckmate)
+      record.proof_disproof = ProofDisproof::PawnCheckmate();
+    else
+      record.proof_disproof = ProofDisproof::NoCheckmate();
     return;
   }
   // probe all
@@ -1118,7 +1122,7 @@ Dfpn::attack()
   {
     node.allocate(node.moves.size());
     const King8Info info_modified 
-      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), tree->state.king8Info(alt(P)));
+      = Edge_Table.resetEdgeFromLiberty(alt(P), tree->king(alt(P)).position(), King8Info(tree->state.Iking8Info(alt(P))));
     for (size_t i=0; i<node.moves.size(); ++i) {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
       if (record.solved & (1ull << i))

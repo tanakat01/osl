@@ -111,7 +111,8 @@ EXCEPTIONAL_SEARCH_OBJS = \
 
 MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
 	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
-	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o
+	addEffect8.o addEffect8Table.o attackToPinned.o additionalLance.o \
+	addEffectWithEffect.o
 MOVE_CLASSIFIER_OBJS = check_.o safeMove.o kingOpenMove.o \
 	blockLongEffect.o trapRook.o canAttackInNMoves.o 
 RECORD_OBJS = record.o csa.o csaString.o kisen.o opening/openingBook.o psn.o \

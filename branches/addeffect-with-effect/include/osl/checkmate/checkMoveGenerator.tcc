@@ -9,7 +9,8 @@
 #include "osl/checkmate/checkAssert.h"
 #include "osl/checkmate/pawnCheckmateMoves.h"
 #include "osl/move_generator/escape_.h"
-#include "osl/move_generator/addEffect_.h"
+#include "osl/move_generator/addEffectWithEffect.h"
+#include "osl/move_generator/addEffectWithEffect.tcc"
 #include "osl/move_action/store.h"
 #include "osl/move_action/safeFilter.h"
 #include "osl/move_action/checkFilter.h"
@@ -24,7 +25,7 @@
 template <osl::Player P>
 void osl::checkmate::CheckMoveGenerator<P>::
 generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
-	       CheckMoveList& out)
+	       CheckMoveList& out,bool& hasPawnCheckmate)
 {
   using namespace move_classifier;
   check_assert(out.empty());
@@ -59,8 +60,8 @@ generateAttack(const NumEffectState& state, CheckMoveListProvider& src,
       move_action::Store store(moves);
       typedef move_action::SafeFilter<P,move_action::Store> safe_filter_t;
       safe_filter_t safeFilter(state,store);
-      move_generator::AddEffect<P,true>::generate
-	(state,targetKing,safeFilter);
+      move_generator::AddEffectWithEffect<P,true>::generate
+	(state,targetKing,safeFilter,hasPawnCheckmate);
     }
   }
   

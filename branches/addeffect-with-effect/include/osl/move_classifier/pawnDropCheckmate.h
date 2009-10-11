@@ -50,7 +50,7 @@ namespace osl
 	// 玉で取れない
 	if (! state.hasEffectBy(P, to))
 	  return false;
-	if (state.king8Info(Opponent).liberty() != 0)
+	if (King8Info(state.Iking8Info(Opponent)).liberty() != 0)
 	  return false;
 	// 玉以外の駒で取れない
 	if (EffectUtil::template safeCaptureNotByKing<Opponent>

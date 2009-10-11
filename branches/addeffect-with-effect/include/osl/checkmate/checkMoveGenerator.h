@@ -55,7 +55,7 @@ namespace osl
        */
       static void generateAttack(const NumEffectState& state, 
 				 CheckMoveListProvider& src,
-				 CheckMoveList& out);
+				 CheckMoveList& out,bool& hasPawnCheckmate);
     
     };
   } // namespace checkmate

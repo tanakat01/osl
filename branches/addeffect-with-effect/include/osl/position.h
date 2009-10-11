@@ -58,6 +58,12 @@ namespace osl
     {
       assert(position < SIZE);
     }
+    /**
+     * assertなしに作る
+     */
+    static const Position makeNoCheck(int x, int y) { 
+      return Position((x*Offset::BOARD_HEIGHT)+y+1); 
+    }
     static const Position nth(unsigned int i) { return Position(i+MIN); }
     /**
      * 将棋としてのX座標を返す. Positionの内部表現に依存しない．
@@ -162,19 +168,21 @@ namespace osl
     static int reverseX(int x) { return 10-x; }
     static int reverseY(int y) { return 10-y; }
   private:
-    bool canPromote(Int2Type<BLACK>) const
+    template<Player P>
+    static bool canPromoteY(int y,Int2Type<P>);
+    static bool canPromoteY(int y,Int2Type<BLACK>)
     {
-      assert(isOnBoard());
-      return y() <= 3;
+      return y <= 3;
     }
-    bool canPromote(Int2Type<WHITE>) const
+    static bool canPromoteY(int y,Int2Type<WHITE>)
     {
-      assert(isOnBoard());
-      return y() >= 7;
+      return y >= 7;
     }
   public:
     template <Player P>
-    bool canPromote() const { return canPromote(Int2Type<P>()); }
+    static bool canPromoteY(int y) { return canPromoteY(y,Int2Type<P>()); }
+    template <Player P>
+    bool canPromote() const { return canPromoteY(y(),Int2Type<P>()); }
     bool canPromote(Player player) const 
     {
       if (player==BLACK) 
