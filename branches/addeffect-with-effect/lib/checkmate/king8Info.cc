@@ -162,7 +162,7 @@ King8Info::makeWithPin(Player attack, NumEffectState const& state,
 
 osl::checkmate::EdgeTable::EdgeTable()
 {
-  edge_mask.fill(~0ull);
+  edge_mask.fill(~(0xfull << 48));
   for (int x=1; x<=9; ++x) {
     for (int y=1; y<=9; ++y) {
       Position king(x,y);

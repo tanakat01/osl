@@ -163,7 +163,6 @@ namespace osl
 	uint64_t ret = info.value;
 	ret &= edge_mask[king_player][king.index()];
 	const uint64_t count = misc::BitOp::countBit((ret>>8)&0xffull);
-	ret &= ~(0xfull << 48);
 	ret |= count << 48;
 	return King8Info(ret);
       }
