@@ -38,9 +38,9 @@ namespace osl
 	 * long なdirection は1マスあけた王手を意味する */
 	CArray2d<CArray<Liberty,DIRECTION_SIZE>,0x100u,PTYPE_SIZE> liberties;
 	/** 全ての有効drop -> 最小liberty.
-	 * liberty 8bit + 有効drop 8bit + 最小値 -> piece mask
+	 * liberty 8bit + 有効drop 8bit + 最小値 -> ptype mask
 	 */
-	CArray2d<PieceMask,0x10000u,8> drop_liberty;
+	CArray2d<uint8_t,0x10000u,8> drop_liberty;
 	/** 龍や馬で王手をかけられる時のliberty: [liberty][move_mask] */
 	CArray2d<uint8_t,0x100u,0x100u> pmajor_liberty;
 	/** 王が1,2段目にいる時の移動王手によるliberty: [liberty][move_mask].
@@ -160,22 +160,7 @@ namespace osl
       /** drop のみ */
       int libertyAfterAllDrop(const NumEffectState& state) const;
       int libertyAfterAllDrop(const NumEffectState& state, Player attack,
-			      King8Info info) const
-      {
-	assert(state.getTurn() == attack);
-	int result = info.libertyCount()-1;
-	if (result < 2)
-	  return 1;
-	const unsigned int ld_mask = info.libertyDropMask();
-	const PieceMask stand_mask=state.standMask(attack);
-	for (; 
-	     result > 1
-	       && (stand_mask & table->drop_liberty[ld_mask][result-1]).any();
-	     --result)
-	{
-	}
-	return result;	
-      }
+			      King8Info info) const;
       /** 移動 のみ */
       int libertyAfterAllMove(const NumEffectState& state) const;
       int libertyAfterAllMove(const NumEffectState& state, Player attack,

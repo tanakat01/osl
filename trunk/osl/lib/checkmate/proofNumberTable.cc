@@ -124,9 +124,7 @@ ProofNumberTable::ProofNumberTable()
       }
       for (int l=minimum_liberty; l<liberty_count; ++l)
       {
-	for(int num=Ptype_Table.getIndexMin(ptype);
-	    num<Ptype_Table.getIndexLimit(ptype);num++)
-	  table->drop_liberty[i][l].set(num);
+	table->drop_liberty[i][l] |= (1<<(ptype-GOLD));
       }
     }
   }
@@ -220,6 +218,27 @@ ProofNumberTable::countLiberty(const NumEffectState& state, Move move) const
   const Position king = state.getKingPosition(alt(attack));
   const King8Info info = state.king8Info(alt(attack));
   return countLiberty(state, info.libertyCount(), move, king, info);
+}
+
+int osl::checkmate::
+ProofNumberTable::libertyAfterAllDrop(const NumEffectState& state, Player attack,
+				      King8Info info) const
+{
+  assert(state.getTurn() == attack);
+  int result = info.libertyCount()-1;
+  if (result < 2)
+    return 1;
+  const unsigned int ld_mask = info.libertyDropMask();
+  uint8_t ptype_mask = 0;
+  for (int p=GOLD; p<=ROOK; ++p)
+    ptype_mask |= state.hasPieceOnStand(attack, static_cast<Ptype>(p)) << (p-GOLD);
+  for (; 
+       result > 1
+	 && (ptype_mask & table->drop_liberty[ld_mask][result-1]);
+       --result)
+  {
+  }
+  return result;	
 }
 
 int osl::checkmate::
