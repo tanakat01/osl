@@ -8,13 +8,16 @@ AdditionalEffect::hasEffect(const NumEffectState& state, Position target,
 			       Player attack)
 {
   PieceMask direct = state.getEffect(target) & state.getOnBoardMask(attack);
+  PieceMask mask;
+  mask.setAll();
+  mask.clearBit<KNIGHT>();
+  direct &= (state.promotedPieces() | mask);
   
   while (direct.any()) {
     const int num = direct.takeOneBit();
     const Position p = state.getPieceOf(num).position();
-    const Direction d=Board_Table.getLongDirection<BLACK>(Offset32(target,p));
-    if(!isLong(d)) continue; // unpromoted Knightを除いておくのとどちらが得か?
-    const int num1=state.longEffectNumTable()[num][longToShort(d)];
+    const Direction d=Board_Table.getShort8<BLACK>(p,target);
+    const int num1=state.longEffectNumTable()[num][d];
     if(!Piece::isEmptyNum(num1) && state.getPieceOf(num1).owner()==attack) return true;
   }
   return false;

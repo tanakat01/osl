@@ -120,7 +120,7 @@ osl::checkmate::King8Info::make(NumEffectState const& state,Position target, Pie
     int num=longMask.takeOneBit()+PtypeFuns<LANCE>::indexNum*32;
     Piece attacker=state.getPieceOf(num);
     Direction d=
-      longToShort(Board_Table.getLongDirection<P>(target,attacker.position()));
+      Board_Table.getShort8<P>(target,attacker.position());
     if((canMoveMask&(0x100<<d))!=0){
       canMoveMask-=((0x100<<d)+0x1000000000000ull);
     }

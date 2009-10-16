@@ -61,6 +61,48 @@ void ImmediateCheckmateTest::testKing8Info()
 {
   {
     SimpleState sstate=CsaString(
+      "P1-KY-KE+GI+KA *  * +RY * -KY\n"
+      "P2 *  * -OU * -KI * +NK *  * \n"
+      "P3-FU * -GI-FU-FU-FU *  * -FU\n"
+      "P4 *  * -FU *  *  *  *  *  * \n"
+      "P5 *  *  *  * +KA *  *  *  * \n"
+      "P6 *  *  *  *  *  *  *  *  * \n"
+      "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+      "P8 *  * -NK * +OU *  *  *  * \n"
+      "P9+KY+KE * -HI * +KI+GI * +KY\n"
+      "P+00FU00FU00FU\n"
+      "P-00KI00KI00GI00FU00FU\n"
+      "-\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(BLACK,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<D),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
+      "P1-KY * -GI-KI * +HI * -KE-KY\n"
+      "P2 *  *  *  * -OU * +NK *  * \n"
+      "P3-FU * -FU-FU-FU-FU-FU * -FU\n"
+      "P4 *  *  *  *  *  *  *  *  * \n"
+      "P5 *  *  *  * -KA *  *  *  * \n"
+      "P6 *  *  *  *  *  * +FU *  * \n"
+      "P7+FU *  * +FU+FU+FU+GI * +FU\n"
+      "P8 *  * -NK * +KI * +OU *  * \n"
+      "P9+KY * -RY *  * -KA-GI+KE+KY\n"
+      "P+00KI00KI00GI00FU00FU\n"
+      "P-00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // +0027KE or +5528UM
+    King8Info king8=King8Info::make(WHITE,state);
+    CPPUNIT_ASSERT_EQUAL((1u<<D),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+  }
+  {
+    SimpleState sstate=CsaString(
       "P1 *  *  * -KI *  *  *  * -KY\n"
       "P2 * +KI-GI *  *  *  *  *  * \n"
       "P3+GI-FU-FU *  *  *  *  * -FU\n"
@@ -77,12 +119,16 @@ void ImmediateCheckmateTest::testKing8Info()
     NumEffectState state(sstate);
     // +0027KE or +5528UM
     King8Info king8=King8Info::make(BLACK,state);
-    CPPUNIT_ASSERT_EQUAL(32u,king8.liberty());
-    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<DL),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			  king8.dropCandidate());
     CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
-    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.moveCandidate2());
-    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.spaces());
-    CPPUNIT_ASSERT_EQUAL(0xcfu,king8.moves());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U)|(1u<<UR),
+			 king8.moves());
     CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
   }
   {
@@ -103,13 +149,15 @@ void ImmediateCheckmateTest::testKing8Info()
       ).getInitialState();
     NumEffectState state(sstate);
     King8Info king8=King8Info::make(BLACK,state);
-    CPPUNIT_ASSERT_EQUAL(0x11u,king8.liberty());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),
+			 king8.liberty());
     CPPUNIT_ASSERT_EQUAL(0x00u,king8.dropCandidate());
-    CPPUNIT_ASSERT_EQUAL(0x11u,king8.libertyCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),
+			 king8.libertyCandidate());
     CPPUNIT_ASSERT_EQUAL(0x00u,king8.moveCandidate2());
-    CPPUNIT_ASSERT_EQUAL(0x11u,king8.spaces());
-    CPPUNIT_ASSERT_EQUAL(0x4u,king8.moves());
-    CPPUNIT_ASSERT_EQUAL(2u,king8.libertyCount());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL)|(1u<<R),king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<UR),king8.moves());
+    CPPUNIT_ASSERT_EQUAL((1u<<U),king8.libertyCount());
   }
   {
     SimpleState sstate=CsaString(
@@ -129,13 +177,17 @@ void ImmediateCheckmateTest::testKing8Info()
     NumEffectState state(sstate);
     // +0027KE or +5528UM
     King8Info king8=King8Info::make(BLACK,state);
-    CPPUNIT_ASSERT_EQUAL(0x10u,king8.liberty());
-    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.dropCandidate());
+    CPPUNIT_ASSERT_EQUAL((1u<<R),king8.liberty());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.dropCandidate());
     CPPUNIT_ASSERT_EQUAL(255u,king8.libertyCandidate());
-    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.moveCandidate2());
-    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.spaces());
-    CPPUNIT_ASSERT_EQUAL(0xcbu,king8.moves());
-    CPPUNIT_ASSERT_EQUAL(1u,king8.libertyCount());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.moveCandidate2());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.spaces());
+    CPPUNIT_ASSERT_EQUAL((1u<<DR)|(1u<<D)|(1u<<L)|(1u<<UL)|(1u<<U),
+			 king8.moves());
+    CPPUNIT_ASSERT_EQUAL((1u<<UL),king8.libertyCount());
   }
 }
 void ImmediateCheckmateTest::testPawnDropFoul()

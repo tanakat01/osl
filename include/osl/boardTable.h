@@ -12,6 +12,9 @@ namespace osl
   class BoardTable
   {
     CArray<Direction,Offset32::SIZE> directions;
+    // 上位はoffsetが，下位3bitはdirectionが入る．　
+    CArray<signed char,Offset::ONBOARD_OFFSET_SIZE> short8Offset;
+    CArray<unsigned char,Offset::ONBOARD_OFFSET_SIZE> short8Dir;
     CArray<Offset, Offset32::SIZE> short_offsets;
     CArray<Offset, Offset32::SIZE> short_offsets_not_knight;
 #ifndef MINIMAL
@@ -109,6 +112,30 @@ namespace osl
     const Offset getShortOffsetNotKnight(Offset32 offset32) const{
       assert(offset32.isValid());
       return short_offsets_not_knight[offset32.index()];
+    }
+    template<Player P>
+    Direction getShort8(Position from,Position to) const{
+      assert(from.isOnBoard() && to.isOnBoard());
+      assert(from.x()==to.x() || from.y()==to.y() || 
+	     abs(from.x()-to.x())==abs(from.y()-to.y()));
+      if(P==BLACK)
+	return static_cast<Direction>(short8Dir[(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+      else
+	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+    }
+
+    template<Player P>
+    Direction getShort8(Position from,Position to,Offset& o) const{
+      assert(from.isOnBoard() && to.isOnBoard());
+      assert(from.x()==to.x() || from.y()==to.y() || 
+	     abs(from.x()-to.x())==abs(from.y()-to.y()));
+      int i=(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      o=Offset::makeDirect(short8Offset[i]);
+      Direction d=static_cast<Direction>(short8Dir[i]);
+      if(P==BLACK)
+	return d;
+      else
+	return inverse(d);
     }
     /**
      * p0, p1の間にtがあるかどうか.
