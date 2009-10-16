@@ -125,7 +125,7 @@ namespace osl
 		Open<P>::template generateMoveNotDir<Action,BISHOP,U>(state,p,action,target);
 	    }
 	    else{
-	      Open<P>::template generate<Action>(state,p,action,target,Dir);
+	      Open<P>::template generate<Action>(state,p,action,target,DirectionTraits<Dir>::primDir);
 	    }
 	  }
 	  return;
@@ -140,7 +140,7 @@ namespace osl
 	  Piece p1=state.getPieceAt(pos1);
 	  if(p1.isOnBoardByOwner<P>()){
 	    if(state.pinOrOpen(altP).test(p1.number()))
-	      Open<P>::template generate<Action>(state,p1,action,target,Dir);
+	      Open<P>::template generate<Action>(state,p1,action,target,DirectionTraits<Dir>::primDir);
 	  }
 	  else if(p1.isOnBoardByOwner<altP>()){
 	    if(Dir==U){
