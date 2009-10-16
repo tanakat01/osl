@@ -152,7 +152,6 @@ namespace osl
       bool grandParentSimulationSuitable() const;
       template <Player Turn>
       static void sort(const NumEffectState&, MoveVector&);
-      static void sortAlternative(const NumEffectState& state, MoveVector&);
     };
   }
 }
