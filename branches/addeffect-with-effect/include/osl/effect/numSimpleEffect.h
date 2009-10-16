@@ -298,10 +298,10 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
     Player pl1=p1.owner();
     assert(p1.ptype()!=PPAWN);
     Position pos1=p1.position();
-    Offset offset0=Board_Table.getShortOffset(Offset32(pos,pos1));
-    Direction longD=Board_Table.getLongDirection<BLACK>(Offset32(pos,pos1));
+    Offset offset0;
+    Direction d=Board_Table.getShort8<BLACK>(pos1,pos,offset0);
     if(OP==NumBitmapEffect::Sub){
-      Position endPosition=mobilityTable.get(longToShort(longD),num);
+      Position endPosition=mobilityTable.get(d,num);
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
       Piece p;
       Position pos2=pos+offset0;
@@ -321,19 +321,19 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
       effects[pos2.index()].template opEqual<OP>(effect);
       int num1=state.getPieceAt(endPosition).number();
       if (!Piece::isEdgeNum(num1)){
-	effectedNumTable[num1][longToShort(longD)]=EMPTY_NUM;
+	effectedNumTable[num1][d]=EMPTY_NUM;
 	if(UC){
 	  changed_effects[pl1].set(pos2Index);
 	  if((effects[endPosition.index()].getMask(1)&NumBitmapEffect::playerEffectMask(pl1)).none()){
 	    effected_mask[pl1].reset(num1);
 	  }
 	  effected_changed_mask[pl1].set(num1);
-	  mobilityTable.set(longToShort(longD),num,pos);
+	  mobilityTable.set(d,num,pos);
 	}
       }
       else 
-	mobilityTable.set(longToShort(longD),num,pos);
-      effectedNumTable[piece_num][longToShort(longD)]=num;
+	mobilityTable.set(d,num,pos);
+      effectedNumTable[piece_num][d]=num;
     }
     else{
       NumBitmapEffect effect=NumBitmapEffect::makeLongEffect(pl1,num);
@@ -348,9 +348,9 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
 	int num1=state.getPieceAt(pos2).number();
         if(!Piece::isEmptyNum(num1)){
 	  if(UC){
-	    mobilityTable.set(longToShort(longD),num,pos2);
+	    mobilityTable.set(d,num,pos2);
 	    if(!Piece::isEdgeNum(num1)){
-	      effectedNumTable[num1][longToShort(longD)]=num;
+	      effectedNumTable[num1][d]=num;
 	      effects[pos2.index()].template opEqual<OP>(effect);
 	      changed_effects[pl1].set(pos2Index);
 	      effected_mask[pl1].set(num1);
@@ -358,7 +358,7 @@ NumSimpleEffectTable::doBlockAt(const SimpleState& state,Position pos,int piece_
 	    }
 	  }
 	  else if(!Piece::isEdgeNum(num1)){
-	    effectedNumTable[num1][longToShort(longD)]=num;
+	    effectedNumTable[num1][d]=num;
 	    effects[pos2.index()].template opEqual<OP>(effect);
 	  }
 	  break;

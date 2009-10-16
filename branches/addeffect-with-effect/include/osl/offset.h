@@ -14,12 +14,15 @@ namespace osl
    */
   class Offset
   {
+  public:
     enum {
       OFFSET_MIN=-0x100,
+      ONBOARD_OFFSET_MIN=-0x88,
       OFFSET_ZERO=0,
-      OFFSET_MAX=0x100
+      ONBOARD_OFFSET_MAX=0x88,
+      OFFSET_MAX=0x100,
+      ONBOARD_OFFSET_SIZE=0x88*2+1
     };
-  public:
     static const int BOARD_HEIGHT=16;
   private:
     int offset;

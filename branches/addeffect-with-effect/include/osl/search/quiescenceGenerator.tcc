@@ -980,7 +980,7 @@ breakThreatmate(const NumEffectState& state,
   const Position king_position = state.getKingPosition(P);
   // make a space for king
   {
-    for (int i=UL; i<=DR; ++i)
+    for (int i=SHORT8_MIN; i<=SHORT8_MAX; ++i)
     {
       const Piece p = state.getPieceAt(Board_Table.nextPosition
 				       (P,king_position,Direction(i)));

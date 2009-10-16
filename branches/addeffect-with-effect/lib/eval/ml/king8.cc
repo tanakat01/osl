@@ -43,7 +43,7 @@ int osl::eval::ml::King8Effect::eval(
   int result = 0;
   const Piece black_king = state.getKingPiece<BLACK>();
   const Piece white_king = state.getKingPiece<WHITE>();
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_MIN; i <= SHORT8_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     {
@@ -213,7 +213,7 @@ King8EffectBase::evalCommon(const osl::state::NumEffectState &state, const table
 {
   MakeEffectState f;
   CArray<int,2> result = {{0, 0}};
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_MIN; i <= SHORT8_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     const EffectState black_effect_state = f(state, BLACK, dir);
@@ -252,7 +252,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
     if (! update) 
       continue;
     result[z] = 0;
-    for (int i = UL; i <= DR; ++i)
+    for (int i = SHORT8_MIN; i <= SHORT8_MAX; ++i)
     {
       const Direction dir = static_cast<Direction>(i);
       const EffectState effect_state = f(new_state, pl, dir);
@@ -286,7 +286,7 @@ King8EffectBase::evalWithUpdateCommon(const osl::state::NumEffectState &new_stat
     if (! update) 
       continue;
     result_o[z] = result_e[z] = 0;
-    for (int i = UL; i <= DR; ++i)
+    for (int i = SHORT8_MIN; i <= SHORT8_MAX; ++i)
     {
       const Direction dir = static_cast<Direction>(i);
       const EffectState effect_state = f(new_state, pl, dir);
@@ -525,7 +525,7 @@ King8EffectAll::eval(const osl::state::NumEffectState &state,
 		       DirectionTraits<R>::mask |
 		       DirectionTraits<DR>::mask))) == 0;
 
-  for (int i = UL; i <= DR; ++i)
+  for (int i = SHORT8_MIN; i <= SHORT8_MAX; ++i)
   {
     const Direction dir = static_cast<Direction>(i);
     EffectState black_empty_effect_state,

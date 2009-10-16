@@ -85,7 +85,7 @@ ProofNumberTable::ProofNumberTable()
 	table->liberties[i][k][j] = e;
       }
       int longs = 0;
-      for (int j=LONG_UL; j<=LONG_DR; ++j,++longs) {
+      for (int j=LONG_MIN; j<=LONG_MAX; ++j,++longs) {
 	Direction dir=static_cast<Direction>(j);
 	const Liberty e = effectiveCheckLong(ptype,dir,i);
 	table->liberties[i][k][j] = e;
