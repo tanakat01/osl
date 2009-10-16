@@ -112,6 +112,8 @@ namespace osl
       const Position result = Position::makeDirect((move >> 8) & 0xff);
       return result;
     }
+    /** fromとtoをまとめて同一性の判定など */
+    unsigned int fromTo() const { return move & 0xffff; }
     int promoteMask() const {
       assert(isNormal());
       return (static_cast<int>(move)&(1<<19));
