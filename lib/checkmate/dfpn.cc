@@ -19,6 +19,7 @@
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/apply_move/applyMoveWithPath.h"
+#include "osl/record/csa.h"
 #include "osl/container/moveVector.h"
 #ifdef USE_TBB_HASH
 #  include <tbb/concurrent_hash_map.h>
@@ -58,11 +59,13 @@ static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 static const unsigned int min_record_node_count = 1;
 
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-static const unsigned int InitialDominanceProofMax = 25;
+static const unsigned int InitialDominanceProofMax = 35;
 #else
 static const unsigned int InitialDominanceProofMax = 20;
 #endif
 static const unsigned int InitialDominanceDisproofMax = 110;
+
+// #define DFPN_DEBUG
 
 #ifndef NDEBUG
 static size_t timer = 0;
@@ -73,6 +76,24 @@ namespace osl
 {
   namespace checkmate
   {
+#ifdef DFPN_DEBUG
+    struct NodeIDTable : public hash_map<HashKey, int> 
+    {
+      size_t cur;
+      NodeIDTable() : cur(0) {}
+      int id(const HashKey& key) 
+      {
+	int& ret = (*this)[key];
+	if (ret == 0)
+	  ret = ++cur;
+	return ret;
+      }
+    } node_id_table;
+    CArray<int,2> debug_node = {{
+	1054,4753
+      }};
+#endif
+
     struct SimpleTwinList : slist<PathEncoding>
     {
     };
@@ -375,11 +396,22 @@ struct osl::checkmate::Dfpn::Tree
     Node &node = this->node[depth];
     node.setNoCheckmateDefense(attack, best_i);
   }
+#ifdef DFPN_DEBUG
+  void showPath(const char *message, size_t table_size)
+  {
+    std::cerr << message << " node " << node_id_table.id(node[depth].hash_key)
+	      << " time " << timer << " table " << table_size << ' ';
+    for (int i=0; i<=depth; ++i)
+      std::cerr << record::csa::show(node[i].moved);
+    std::cerr << "\n";
+  }
+#endif
   void dump(int lines, int depth=0)
   {
 #ifndef NDEBUG
     if (depth == 0)
       depth = this->depth;
+    const int my_distance = depth ? node[depth-1].path_record->distance+1 : -1;
     for (int i=0; i<=depth; ++i) {
       std::cerr << node[i].moved << " ";
       node[i].hash_key.dumpContentsCerr();
@@ -391,13 +423,15 @@ struct osl::checkmate::Dfpn::Tree
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     std::cerr << " solved " << std::bitset<32>(node.record.solved) << "\n";
 #endif
-    std::cerr << " last_to " << node.record.last_to << "\n";
+    std::cerr << " last_to " << node.record.last_to
+	      << " threshold " << node.threshold
+	      << " my_distance " << my_distance << "\n";
     for (size_t i=0; i<node.moves.size(); ++i) {
       std::cerr << node.moves[i]
 		<< " " << node.children[i].proof_disproof
 		<< " " << node.children[i].best_move
-		<< " " << node.children_path[i]
-		<< " " << node.children[i].node_count
+		<< " depth " << (node.children_path[i] ? node.children_path[i]->distance : -1)
+		<< " count " << node.children[i].node_count
 		<< "\n";
     }
     std::cerr << node.record.proof_disproof << " " << node.record.best_move << "\n";
@@ -951,7 +985,7 @@ namespace osl
 {
   namespace 
   {
-    typedef boost::tuple<int,int,int,int> tuple_t;
+    typedef boost::tuple<int,int,int> tuple_t;
     template <Player Turn>
     struct move_compare
     {
@@ -964,7 +998,7 @@ namespace osl
       {
 	const int a = state->countEffect(Turn, m.to()) + m.isDrop();
 	const int d = state->countEffect(alt(Turn), m.to());
-	return boost::make_tuple(a > d, m.isPromote(), m.to().index(), m.from().index());
+	return boost::make_tuple(a > d, m.isPromote(), m.fromTo());
       }
       bool operator()(Move l, Move r) const
       {
@@ -974,23 +1008,11 @@ namespace osl
   }
 }
 
-void osl::checkmate::
-Dfpn::sortAlternative(const NumEffectState& state, MoveVector& moves)
-{
-#ifdef MEMORIZE_SOLVED_IN_BITSET
-  if (state.getTurn() == BLACK)
-    std::sort(moves.begin(), moves.end(), move_compare<BLACK>(state));
-  else
-    std::sort(moves.begin(), moves.end(), move_compare<WHITE>(state));
-#endif
-}
-
 template <osl::Player Turn>
 void osl::checkmate::
 Dfpn::sort(const NumEffectState& state, MoveVector& moves)
 {
 #ifdef MEMORIZE_SOLVED_IN_BITSET
-  // std::sort(moves.begin(), moves.end());
   int last_sorted = 0, cur = 0; 
   Ptype last_ptype = PTYPE_EMPTY;
   for (;(size_t)cur < moves.size(); ++cur) {
@@ -1042,6 +1064,9 @@ Dfpn::attack()
   Node& node = tree->node[tree->depth];
 #if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   node.visit_time = ++timer;
+#endif
+#ifdef DFPN_DEBUG
+  tree->showPath("attack", table->size());
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   LoopToDominance loop;
@@ -1167,6 +1192,11 @@ Dfpn::attack()
   const size_t proof_average = 1;
 #endif
   // main loop
+#ifdef DFPN_DEBUG
+  if (std::find(debug_node.begin(), debug_node.end(), node_id_table.id(node.hash_key))
+      != debug_node.end())
+    tree->dump(__LINE__);
+#endif
   for (int loop=0; true; ++loop) {
     unsigned int min_proof=record.min_pdp, min_proof2=record.min_pdp;
     size_t sum_disproof = 0, max_disproof = 0, next_i=node.children.size();
@@ -1177,6 +1207,13 @@ Dfpn::attack()
       if (record.solved & (1ull << i))
 	continue;
 #endif
+      if (i > 0 && min_proof < ProofDisproof::PROOF_LIMIT
+	  && node.moves[i].fromTo() == node.moves[i-1].fromTo()
+	  && ! node.moves[i].isDrop()) {
+	// ignore a no-promote move until it becomes the last one, if there is the corresponding promote move  
+	assert(node.moves[i].ptype() == node.moves[i-1].oldPtype());
+	continue;
+      }
       size_t proof = node.children[i].proof();
       size_t disproof = node.children[i].disproof();
       if (node.children_path[i]) {	
@@ -1235,8 +1272,8 @@ Dfpn::attack()
       if (max_drop_disproof_lance)  sum_disproof -= LongDropCount;
     }
     if (upward_count) {
-      // sum_disproof += upward_count*UpwardWeight;
-      sum_disproof = std::max(sum_disproof, max_disproof);
+      if (sum_disproof == 0)
+	sum_disproof = max_disproof;
     }
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
@@ -1377,6 +1414,9 @@ Dfpn::defense()
   Node& node = tree->node[tree->depth];
 #if (! defined NDEBUG) && (! defined OSL_USE_RACE_DETECTOR)
   node.visit_time = ++timer;
+#endif
+#ifdef DFPN_DEBUG
+  tree->showPath("defens", table->size());
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   LoopToDominance loop;
@@ -1520,7 +1560,14 @@ Dfpn::defense()
   const size_t disproof_average = 1;
 #endif
   // main loop
+#ifdef DFPN_DEBUG
+  if (std::find(debug_node.begin(), debug_node.end(), node_id_table.id(node.hash_key))
+      != debug_node.end())
+    tree->dump(__LINE__);
+#endif
+  CArray<char,Move::MaxUniqMoves> target;
   for (int loop=0; true; ++loop) {
+    std::fill(target.begin(), target.begin()+(int)node.moves.size(), false);
     unsigned int min_disproof=record.min_pdp, min_disproof2=record.min_pdp;
     size_t sum_proof = 0, max_upward_proof = 0, max_drop_proof = 0, next_i=node.children.size();
     int max_children_depth = 0, upward_count = 0;
@@ -1533,6 +1580,13 @@ Dfpn::defense()
       if (record.solved & (1ull << i))
 	continue;
 #endif
+      if (i > 0 && min_disproof < ProofDisproof::DISPROOF_LIMIT
+	  && node.moves[i].fromTo() == node.moves[i-1].fromTo()
+	  && ! node.moves[i].isDrop()) {
+	// ignore a no-promote move until it becomes the last one, if there is the corresponding promote move  
+	assert(node.moves[i].ptype() == node.moves[i-1].oldPtype());
+	continue;
+      }
       size_t disproof = node.children[i].disproof();
       size_t proof = node.children[i].proof();
       if (node.children_path[i]) {
@@ -1544,6 +1598,11 @@ Dfpn::defense()
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
 #ifdef DELAY_UPWARD
 	  if (node.children_path[i]->distance <= node.path_record->distance) {
+	    if ((! record.need_full_width || min_disproof < ProofDisproof::DISPROOF_LIMIT) // todo: this condition is not accurate 
+		&& node.children[i].proof_disproof.proof() >= node.threshold.proof()) {
+	      false_branch_candidate = false;
+	      continue;		// ignore upward move with too much pdp, untill it becomes the last one
+	    }
 	    max_upward_proof = std::max(max_upward_proof , proof);
 	    ++upward_count;
 	    proof = UpwardWeight;
@@ -1560,6 +1619,7 @@ Dfpn::defense()
       else {
 	max_children_depth = node.path_record->distance+1;
       }
+      target[i] = true;
       if (disproof < min_disproof
 	  || (disproof == min_disproof && proof && proof < node.children[next_i].proof())) {
 	min_disproof2 = min_disproof;
@@ -1583,12 +1643,7 @@ Dfpn::defense()
       record.false_branch = true;
       HashKey goal;
       for (size_t i=0; i<node.children.size(); ++i) {
-	if (
-#ifdef MEMORIZE_SOLVED_IN_BITSET
-	  (record.solved & (1ull << i))
-	  || 
-#endif
-	  node.children[i].proof_disproof.isFinal())
+	if (! target[i])
 	  continue;
 	HashKey key = node.hashes[i];
 	key = key.newHashWithMove(node.children[i].best_move);
@@ -1609,11 +1664,16 @@ Dfpn::defense()
     if (SacrificeBlockCount && max_drop_proof) 
       sum_proof -= SacrificeBlockCount;
     if (upward_count) {
-      // sum_proof += upward_count*UpwardWeight;
-      sum_proof = std::max(sum_proof, max_upward_proof);
+      if (sum_proof == 0)
+	sum_proof = std::max(sum_proof, max_upward_proof);
     }
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
+    }
+    if (min_disproof >= ProofDisproof::DISPROOF_MAX) {
+      assert(! record.need_full_width);
+      record.need_full_width = 1;
+      continue;
     }
     if (min_disproof >= node.threshold.disproof()
 	|| sum_proof >= node.threshold.proof()
