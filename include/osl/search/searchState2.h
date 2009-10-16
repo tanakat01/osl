@@ -7,14 +7,12 @@
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
-#if defined OSL_SMP && ! defined NEW_DFPN
-#  define NEW_DFPN
-#endif
+
+#define NEW_DFPN
 #ifdef NEW_DFPN
 #  include "osl/checkmate/dualDfpn.h"
-#else
-#  include "osl/checkmate/dualCheckmateSearcher.h"
 #endif
+
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
