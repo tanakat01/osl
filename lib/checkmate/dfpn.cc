@@ -90,7 +90,7 @@ namespace osl
       }
     } node_id_table;
     CArray<int,2> debug_node = {{
-	1054,4753
+	2
       }};
 #endif
 
@@ -396,28 +396,13 @@ struct osl::checkmate::Dfpn::Tree
     Node &node = this->node[depth];
     node.setNoCheckmateDefense(attack, best_i);
   }
-#ifdef DFPN_DEBUG
-  void showPath(const char *message, size_t table_size)
-  {
-    std::cerr << message << " node " << node_id_table.id(node[depth].hash_key)
-	      << " time " << timer << " table " << table_size << ' ';
-    for (int i=0; i<=depth; ++i)
-      std::cerr << record::csa::show(node[i].moved);
-    std::cerr << "\n";
-  }
-#endif
-  void dump(int lines, int depth=0)
+  void dump(int lines, int depth=0) const
   {
 #ifndef NDEBUG
     if (depth == 0)
       depth = this->depth;
     const int my_distance = depth ? node[depth-1].path_record->distance+1 : -1;
-    for (int i=0; i<=depth; ++i) {
-      std::cerr << node[i].moved << " ";
-      node[i].hash_key.dumpContentsCerr();
-      std::cerr << "\n";
-    }
-    Node &node = this->node[depth];
+    const Node &node = this->node[depth];
     std::cerr << "time " << node.visit_time << " (" << timer << ") here " << lines << "\n" << state;
     std::cerr << " false-branch? " << (bool)node.record.false_branch << "\n";
 #ifdef MEMORIZE_SOLVED_IN_BITSET
@@ -427,7 +412,7 @@ struct osl::checkmate::Dfpn::Tree
 	      << " threshold " << node.threshold
 	      << " my_distance " << my_distance << "\n";
     for (size_t i=0; i<node.moves.size(); ++i) {
-      std::cerr << node.moves[i]
+      std::cerr << "  " << node.moves[i]
 		<< " " << node.children[i].proof_disproof
 		<< " " << node.children[i].best_move
 		<< " depth " << (node.children_path[i] ? node.children_path[i]->distance : -1)
@@ -444,6 +429,36 @@ struct osl::checkmate::Dfpn::Tree
     std::cerr << "\n";
 #endif
   }
+#ifdef DFPN_DEBUG
+  void showPath(const char *message, size_t table_size) const
+  {
+    std::cerr << message << " node " << node_id_table.id(node[depth].hash_key)
+	      << " time " << timer << " table " << table_size << ' ';
+    for (int i=0; i<=depth; ++i)
+      std::cerr << record::csa::show(node[i].moved);
+    std::cerr << "\n";
+  }
+  struct Logging
+  {
+    const Tree *tree;
+    const DfpnTable *table;
+    Logging(Tree *tr, DfpnTable *tb, const char *message)
+      : tree(tr), table(tb)
+    {
+      tree->showPath(message, table->size());
+    }
+    ~Logging()
+    {
+      const Node& node = tree->node[tree->depth];
+      const int id = node_id_table.id(node.hash_key);
+      std::cerr << " node " << id << " " << node.threshold
+		<< " " << node.record.proof_disproof << "\n";
+      if (std::find(debug_node.begin(), debug_node.end(), id)
+	  != debug_node.end())
+	tree->dump(__LINE__);
+    }
+  };
+#endif
 };
 
 /* ------------------------------------------------------------------------- */
@@ -1066,7 +1081,7 @@ Dfpn::attack()
   node.visit_time = ++timer;
 #endif
 #ifdef DFPN_DEBUG
-  tree->showPath("attack", table->size());
+  Tree::Logging logging(tree.get(), table, "attack");
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   LoopToDominance loop;
@@ -1420,7 +1435,7 @@ Dfpn::defense()
   node.visit_time = ++timer;
 #endif
 #ifdef DFPN_DEBUG
-  tree->showPath("defens", table->size());
+  Tree::Logging logging(tree.get(), table, "defens");
 #endif
   const int my_distance = tree->depth ? tree->node[tree->depth-1].path_record->distance+1 : node.path.getDepth();
   LoopToDominance loop;
