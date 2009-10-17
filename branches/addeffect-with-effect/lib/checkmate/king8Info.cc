@@ -166,7 +166,7 @@ osl::checkmate::EdgeTable::EdgeTable()
   for (int x=1; x<=9; ++x) {
     for (int y=1; y<=9; ++y) {
       Position king(x,y);
-      for (int d=DIRECTION_MIN; d<=DR; ++d) {
+      for (int d=DIRECTION_MIN; d<=SHORT8_DIRECTION_MAX; ++d) {
 	Position target = king+Board_Table.getOffset(BLACK, Direction(d));
 	if (target.x() <= 1 || target.x() >= 9 || target.y() <=1 || target.y() >=9)
 	  edge_mask[BLACK][king.index()] &= ~(0x100ull<<d);
