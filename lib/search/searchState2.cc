@@ -158,6 +158,14 @@ void osl::search::SearchState2Core::makePV(PVVector& parent, Move m, PVVector& p
 #endif
 }
 
+#ifndef NDEBUG
+void osl::search::
+SearchState2Core::makeMoveHook(Move)
+{
+  // history().dump();
+}
+#endif
+
 /* ------------------------------------------------------------------------- */
 
 osl::search::
