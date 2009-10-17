@@ -5,6 +5,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
+#include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
 #include <boost/program_options.hpp>
@@ -17,7 +18,7 @@ using namespace osl;
 
 int main(int argc, char **argv)
 {
-  bool csa;
+  bool csa, generate_check;
   boost::program_options::options_description command_line_options;
   command_line_options.add_options()
     ("csa",
@@ -25,6 +26,9 @@ int main(int argc, char **argv)
      "Show legal moves in CSA format")
     ("input-file", boost::program_options::value< std::vector<std::string> >(),
      "input files in kisen format")
+    ("generate-check", 
+     boost::program_options::value<bool>(&generate_check)->default_value(false),
+     "generate only check moves instead of all legal moves")
     ("help", "Show help message");
   boost::program_options::variables_map vm;
   boost::program_options::positional_options_description p;
@@ -67,7 +71,16 @@ int main(int argc, char **argv)
       ApplyMoveOfTurn::doMove(state, *p);
     }
     MoveVector legal_moves;
-    LegalMoves::generate(state, legal_moves);
+    if (generate_check)
+    {
+      move_action::Store store(legal_moves);
+      move_generator::GenerateAddEffectWithEffect<true>::generate
+	(state.getTurn(), state, state.getKingPiece(alt(state.getTurn())).position(), store);
+    }
+    else 
+    {
+      LegalMoves::generate(state, legal_moves);
+    }
     if (i > 0)
     {
       std::cout << std::endl;
