@@ -28,6 +28,7 @@ namespace osl
        */
       template<Player P,Ptype Type>
       void doActionPtype(Piece p1,Position to){
+	assert(Type == unpromote(p1.ptype()));
 	Position from=p1.position(); 
 	if (canPromote(Type) &&
 	   !p1.isPromotedNotKingGold() &&
