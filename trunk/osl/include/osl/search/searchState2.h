@@ -270,6 +270,9 @@ namespace osl
 	repetition_counter.pop();
 	move_history.pop();
       }
+#ifndef NDEBUG
+      void makeMoveHook(Move);
+#endif
     public:
       /**
        * まともなdoUndo
@@ -279,6 +282,9 @@ namespace osl
 			    Move move, Function& f)
       {
 	pushBeforeApply(move);
+#ifndef NDEBUG
+	makeMoveHook(move);
+#endif
 	UpdateWrapper<Function> wrapper(new_hash, this, f);
 	ApplyMoveWithPath<P>::doUndoMoveOrPass(current_state, current_path, 
 					       move, wrapper);
