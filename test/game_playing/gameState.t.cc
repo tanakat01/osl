@@ -86,7 +86,7 @@ void GameStateTest::testRootHistoryRecord(const SimpleState& sstate,
   {
     const Move move = moves[i];
     state.pushMove(move);
-    SearchPlayer::CheckmateSearcher searcher(20000);
+    SearchPlayer::CheckmateSearcher searcher;
     searcher.writeRootHistory(state.counter(), state.moveHistory(),
 			      state.state(), state.state().getTurn());
   }    

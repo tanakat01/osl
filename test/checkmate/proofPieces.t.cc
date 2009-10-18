@@ -1,6 +1,8 @@
 /* proofPieces.t.cc
  */
-#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dualDfpn.h"
+#include "osl/checkmate/dfpn.h"
+#include "osl/checkmate/dfpnRecord.h"
 #include "osl/checkmate/proofPieces.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
@@ -105,25 +107,23 @@ void ProofPiecesTest::testAttack()
 			  "P+00KI\n"
 			  "P-00AL\n"
 			  "+\n").getInitialState());
-  DualCheckmateSearcher<> checker(limit);
+  DualDfpn checker(limit);
   checker.setVerbose(!isShortTest);
   Move check_move = Move::INVALID();
   const PathEncoding path(BLACK);
-  AttackOracleAges oracle_age;
   const bool win = checker.isWinningState<BLACK>
-    (10, state, state.getHash(), path, check_move, oracle_age);
+    (10, state, state.getHash(), path, check_move);
   CPPUNIT_ASSERT_EQUAL(true, win);
   // +23{TO,NK} -21OU +22KI
-  const CheckHashTable& table = checker.getTable(BLACK);
-  const CheckHashRecord *record = table.find(state.getHash());
+  const DfpnTable& table = checker.table(BLACK);
+  const DfpnRecord record = table.probe(state.getHash(), PieceStand(WHITE, state));
   PieceStand gold;
   gold.add(GOLD);
-  CPPUNIT_ASSERT_EQUAL(gold, record->proofPieces());
+  CPPUNIT_ASSERT_EQUAL(gold, record.proofPieces());
 }
 
 void ProofPiecesTest::testDefense()
 {
-  AttackOracleAges oracle_age;
   {
     HashEffectState state(CsaString(
 			    "P1 *  *  *  *  *  *  *  *  * \n"
@@ -138,19 +138,18 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<> checker(limit);
+    DualDfpn checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const bool checkmate
       = checker.isLosingState<WHITE>(100, state, state.getHash(), path);
     CPPUNIT_ASSERT_EQUAL(true, checkmate);
 
-    const CheckHashTable& table = checker.getTable(BLACK);
-    const CheckHashRecord *record = table.find(state.getHash());
-    CPPUNIT_ASSERT(record);
+    const DfpnTable& table = checker.table(BLACK);
+    const DfpnRecord record = table.probe(state.getHash(), PieceStand(WHITE, state));
     PieceStand gold;
     gold.add(GOLD);
-    CPPUNIT_ASSERT_EQUAL(gold, record->proofPieces());
+    CPPUNIT_ASSERT_EQUAL(gold, record.proofPieces());
   }
   {
     HashEffectState state(CsaString(
@@ -166,20 +165,19 @@ void ProofPiecesTest::testDefense()
 			    "P+00KI00KE\n"
 			    "P-00AL\n"
 			    "-\n").getInitialState());
-    DualCheckmateSearcher<> checker(limit);
+    DualDfpn checker(limit);
     checker.setVerbose(!isShortTest);
     const PathEncoding path(WHITE);
     const bool checkmate
       = checker.isLosingState<WHITE>(100, state, state.getHash(), path);
     CPPUNIT_ASSERT_EQUAL(true, checkmate);
 
-    const CheckHashTable& table = checker.getTable(BLACK);
-    const CheckHashRecord *record = table.find(state.getHash());
-    CPPUNIT_ASSERT(record);
+    const DfpnTable& table = checker.table(BLACK);
+    const DfpnRecord record = table.probe(state.getHash(), PieceStand(WHITE,state));
     PieceStand gold_knight;
     gold_knight.add(GOLD);
     gold_knight.add(KNIGHT);
-    CPPUNIT_ASSERT_EQUAL(gold_knight, record->proofPieces());
+    CPPUNIT_ASSERT_EQUAL(gold_knight, record.proofPieces());
   }
 }
 

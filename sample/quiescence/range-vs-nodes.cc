@@ -21,7 +21,7 @@
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/simpleHashTable.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dualDfpn.h"
 #include "osl/state/hashEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"

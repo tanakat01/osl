@@ -17,9 +17,6 @@ SimpleHashRecord::dump(std::ostream& os) const
      << "\t";
   os << "limit: l " << lower_limit << " u " << upper_limit << "\n";
   os << "in_check " << is_king_in_check << "\n";
-  os << "tried oracle " << qrecord.attack_oracle.proof 
-     << " " << qrecord.attack_oracle.proof_last_move
-     << " " << qrecord.attack_oracle.disproof << "\n";
   if (hasLowerBound(0))
     os <<  lowerBound();
   else 

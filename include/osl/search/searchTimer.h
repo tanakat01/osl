@@ -7,6 +7,7 @@
 #include "osl/oslConfig.h"
 #include <boost/shared_ptr.hpp>
 #include <boost/cstdint.hpp>
+#include <limits>
 
 namespace osl
 {

@@ -22,8 +22,7 @@
 struct osl::game_playing::SearchPlayer::CheckmateSearcher
   : public osl::search::SearchState2::checkmate_t
 {
-  explicit CheckmateSearcher(size_t node_limit) 
-    : search::SearchState2::checkmate_t(node_limit)
+  CheckmateSearcher() 
   {
   }
 };
