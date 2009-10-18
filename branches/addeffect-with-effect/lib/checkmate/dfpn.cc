@@ -25,12 +25,14 @@
 #  include <tbb/concurrent_hash_map.h>
 #endif
 #include "osl/stl/hash_map.h"
+#include "osl/stl/vector.h"
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
 #include "osl/misc/align16New.h"
 #include <boost/tuple/tuple.hpp>
 #include <boost/tuple/tuple_comparison.hpp>
 #include <iostream>
+#include <iomanip>
 #include <bitset>
 
 #define GRAND_PARENT_SIMULATION
@@ -56,8 +58,8 @@
 // #define DFPN_STAT
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
+static const unsigned int IgnoreUpwardProofThreshold = 100;
 static const unsigned int min_record_node_count = 1;
-
 #ifdef MEMORIZE_SOLVED_IN_BITSET
 static const unsigned int InitialDominanceProofMax = 35;
 #else
@@ -89,9 +91,27 @@ namespace osl
 	return ret;
       }
     } node_id_table;
-    CArray<int,2> debug_node = {{
-	2
+    CArray<int,3> debug_node = {{
       }};
+    struct NodeCountTable : public hash_map<int, std::pair<int,vector<Move> > >
+    {
+      typedef std::pair<int,vector<Move> > pair_t;
+      ~NodeCountTable()
+      {
+	vector<std::pair<int,int> > all; 
+	all.reserve(size());
+	for (const_iterator p=begin(); p!=end(); ++p)
+	  all.push_back(std::make_pair(-p->second.first, p->first));
+	std::sort(all.begin(), all.end());
+	for (size_t i=0; i<std::min((size_t)10, size()); ++i){
+	  std::cerr << -all[i].first << ' ' << std::setw(5) << all[i].second << ' ';
+	  const vector<Move>& moves = (*this)[all[i].second].second;
+	  for (size_t j=0; j<moves.size(); ++j)
+	    std::cerr << record::csa::show(moves[j]);
+	  std::cerr << "\n";
+	}
+      }
+    } node_count_table;
 #endif
 
     struct SimpleTwinList : slist<PathEncoding>
@@ -401,7 +421,7 @@ struct osl::checkmate::Dfpn::Tree
 #ifndef NDEBUG
     if (depth == 0)
       depth = this->depth;
-    const int my_distance = depth ? node[depth-1].path_record->distance+1 : -1;
+    const int my_distance = node[depth].path_record ? node[depth].path_record->distance : -1;
     const Node &node = this->node[depth];
     std::cerr << "time " << node.visit_time << " (" << timer << ") here " << lines << "\n" << state;
     std::cerr << " false-branch? " << (bool)node.record.false_branch << "\n";
@@ -414,6 +434,7 @@ struct osl::checkmate::Dfpn::Tree
     for (size_t i=0; i<node.moves.size(); ++i) {
       std::cerr << "  " << node.moves[i]
 		<< " " << node.children[i].proof_disproof
+		<< " " << node.proof_cost[i]
 		<< " " << node.children[i].best_move
 		<< " depth " << (node.children_path[i] ? node.children_path[i]->distance : -1)
 		<< " count " << node.children[i].node_count
@@ -442,10 +463,11 @@ struct osl::checkmate::Dfpn::Tree
   {
     const Tree *tree;
     const DfpnTable *table;
+    const size_t old_table_size;
     Logging(Tree *tr, DfpnTable *tb, const char *message)
-      : tree(tr), table(tb)
+      : tree(tr), table(tb), old_table_size(table->size())
     {
-      tree->showPath(message, table->size());
+      tree->showPath(message, old_table_size);
     }
     ~Logging()
     {
@@ -456,6 +478,17 @@ struct osl::checkmate::Dfpn::Tree
       if (std::find(debug_node.begin(), debug_node.end(), id)
 	  != debug_node.end())
 	tree->dump(__LINE__);
+      if (table->size() == old_table_size)
+	countImmediateReturns(id);
+    }
+    void countImmediateReturns(int id)
+    {
+      NodeCountTable::pair_t& p = node_count_table[id];
+      if (p.first == 0) {
+	for (int i=0; i<=tree->depth; ++i)
+	  p.second.push_back(tree->node[i].moved);
+      }
+      ++(p.first);
     }
   };
 #endif
@@ -1013,7 +1046,10 @@ namespace osl
       {
 	const int a = state->countEffect(Turn, m.to()) + m.isDrop();
 	const int d = state->countEffect(alt(Turn), m.to());
-	return boost::make_tuple(a > d, m.isPromote(), m.fromTo());
+	const int to_y = playerToMul(Turn)*m.to().y();
+	const int to_x = (5 - abs(5-m.to().x()))*2 + (m.to().x() > 5);
+	const int from_to = (to_y*16+to_x)*256+m.from().index();
+	return boost::make_tuple(a > d, from_to, m.isPromote());
       }
       bool operator()(Move l, Move r) const
       {
@@ -1235,6 +1271,8 @@ Dfpn::attack()
       }
       size_t proof = node.children[i].proof();
       size_t disproof = node.children[i].disproof();
+      if (proof && disproof) 
+	proof += node.proof_cost[i];
       if (node.children_path[i]) {	
 	if (node.isLoop(i)) {
 	  node.children[i].proof_disproof = ProofDisproof::LoopDetection();
@@ -1249,7 +1287,6 @@ Dfpn::attack()
 	    max_disproof = std::max(max_disproof, disproof);
 	    ++upward_count;
 	    disproof = UpwardWeight;
-	    // disproof = 0;
 	  }
 	  else
 #endif
@@ -1273,8 +1310,6 @@ Dfpn::attack()
       else {
 	max_children_depth = node.path_record->distance+1;
       }
-      if (proof && disproof) 
-	proof += node.proof_cost[i];
       if (proof < min_proof || (proof == min_proof && disproof && disproof < node.children[next_i].disproof())) {
 	min_proof2 = min_proof;
 	min_proof = proof;
@@ -1618,14 +1653,14 @@ Dfpn::defense()
 #ifdef DELAY_UPWARD
 	  if (node.children_path[i]->distance <= node.path_record->distance) {
 	    if ((! record.need_full_width || min_disproof < ProofDisproof::DISPROOF_LIMIT) // todo: this condition is not accurate 
-		&& node.children[i].proof_disproof.proof() >= node.threshold.proof()) {
+		&& node.children[i].proof_disproof.proof() >= node.threshold.proof()
+		&& node.threshold.proof() > IgnoreUpwardProofThreshold) {
 	      false_branch_candidate = false;
 	      continue;		// ignore upward move with too much pdp, untill it becomes the last one
 	    }
 	    max_upward_proof = std::max(max_upward_proof , proof);
 	    ++upward_count;
 	    proof = UpwardWeight;
-	    // proof = 0;
 	  }
 	  else
 #endif
@@ -1942,7 +1977,9 @@ Dfpn::proofOracleDefense(const ProofOracle& key)
 	continue;
 #endif
       const HashKey& new_key = node.hashes[i] = node.hash_key.newHashWithMove(node.moves[i]);
-      node.children[i] = UseTable ? table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i])) : DfpnRecord();
+      node.children[i] = UseTable 
+	? table->probe<P>(new_key, node.nextWhiteStand(alt(P), node.moves[i])) 
+	: DfpnRecord();
       if (node.children[i].proof_disproof.isCheckmateSuccess()) {
 	node.setCheckmateChildInDefense(i);
       }
