@@ -7,12 +7,7 @@
 #include "osl/search/bigramKillerMove.h"
 #include "osl/search/firstMoveThreatmate.h"
 #include "osl/search/simpleHashRecord.h"
-
-#define NEW_DFPN
-#ifdef NEW_DFPN
-#  include "osl/checkmate/dualDfpn.h"
-#endif
-
+#include "osl/checkmate/dualDfpn.h"
 #include "osl/checkmate/fixedDepthSearcher.h"
 #include "osl/effect_util/neighboring8Direct.h"
 #include "osl/state/numEffectState.h"
@@ -95,13 +90,8 @@ namespace osl
       friend class AlphaBeta2ParallelCommon;
     public:
       enum { MaxDepth = 64 };
-#ifdef NEW_DFPN
       typedef DualDfpn checkmate_t;
     protected:
-#else
-      typedef DualCheckmateSearcher<> checkmate_t;
-    protected:
-#endif
       NumEffectState current_state;
       checkmate_t* checkmate_searcher;
 #ifdef OSL_SMP
@@ -337,42 +327,31 @@ namespace osl
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-#ifdef NEW_DFPN
-				 AttackOracleAges&, 
-#else
-				 AttackOracleAges& age, 
-#endif
 				 Move last_move)
       {
 	assert(P == path.turn());
-#ifdef NEW_DFPN
 	const bool win = search.isWinningState<P>
 	  (node_limit, state, key, path, checkmate_move, last_move);
-#else
-	const bool win = search.isWinningState<P>
-	  (node_limit, state, key, path, checkmate_move, age, last_move);
-#endif
 	return win;
       }
       static bool isWinningState(checkmate_t& search, NumEffectState& state,
 				 const HashKey& key, PathEncoding path,
 				 int node_limit, Move& checkmate_move, 
-				 AttackOracleAges& age, Move last_move)
+				 Move last_move)
       {
 	if (state.getTurn() == BLACK)
 	  return isWinningState<BLACK>
-	    (search, state, key, path, node_limit, checkmate_move, age, last_move);
+	    (search, state, key, path, node_limit, checkmate_move, last_move);
 	else
 	  return isWinningState<WHITE>
-	    (search, state, key, path, node_limit, checkmate_move, age, last_move);
+	    (search, state, key, path, node_limit, checkmate_move, last_move);
       }
       template <Player P>
-      bool isWinningState(int node_limit, Move& checkmate_move, 
-			  AttackOracleAges& age)
+      bool isWinningState(int node_limit, Move& checkmate_move)
       {
 	search_assert(P == path().turn());
 	return isWinningState<P>(*checkmate_searcher, current_state, currentHash(),
-				 path(), node_limit, checkmate_move, age, lastMove());
+				 path(), node_limit, checkmate_move, lastMove());
       }
       /** FixedDepthSearcher を呼ぶ */
       template <Player P>
@@ -386,8 +365,7 @@ namespace osl
        * P の手番でPの玉に詰めろがかかっているかどうか
        */
       template <Player P>
-      bool isThreatmateState(int node_limit, Move& threatmate_move, 
-			     AttackOracleAges& age)
+      bool isThreatmateState(int node_limit, Move& threatmate_move)
       {
 	search_assert(P == path().turn());
 	current_state.changeTurn();
@@ -395,17 +373,10 @@ namespace osl
 	threatmate_hash.changeTurn();
 	const PathEncoding threatmate_path(current_state.getTurn());
 	const Player Opponent = PlayerTraits<P>::opponent;
-#ifdef NEW_DFPN
 	const bool threatmate 
 	  = checkmate_searcher->template isWinningState<Opponent>
 	  (node_limit, current_state, 
 	   threatmate_hash, threatmate_path, threatmate_move, Move::PASS(P));
-#else
-	const bool threatmate 
-	  = checkmate_searcher->template isWinningState<Opponent>
-	  (node_limit, current_state, 
-	   threatmate_hash, threatmate_path, threatmate_move, age);
-#endif
 	current_state.changeTurn();
 	return threatmate;
       }

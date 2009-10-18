@@ -1,10 +1,10 @@
 #include "osl/misc/carray.h"
-#include <cstdlib>
+
 namespace osl
 {
   namespace checkmate
   {
-    CArray<size_t,32> limitToCheckCountTable={{
+    CArray<size_t,32> LimitToCheckCountTable={{
       0,  // 0-127   
       0,	 // 128-
       0,	 // 256-

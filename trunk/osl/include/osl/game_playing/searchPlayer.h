@@ -70,9 +70,6 @@ namespace osl
       SearchPlayer(const SearchPlayer&);
       ~SearchPlayer();
 
-      /** 詰将棋探索合計の上限 */
-      void setTotalCheckmateLimit(size_t limit);
-
       void setDepthLimit(int limit, int initial_limit, int deepening_step);
       void setNodeLimit(size_t node_limit);
       void setNodeCountHardLimit(size_t node_limit);

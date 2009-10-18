@@ -143,8 +143,10 @@ namespace osl
 
       // debug
       int distance(const HashKey&) const;
+      /** Pは攻撃側 */
       template <Player P>
       static void generateCheck(const NumEffectState&, MoveVector&);
+      /** Pは攻撃側 */
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
 				 Position grand_parent_delay_last_to, MoveVector&);

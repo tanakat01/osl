@@ -14,6 +14,7 @@
 #include "osl/search/usiReporter.h"
 #include "osl/search/moveWithComment.h"
 #include "osl/search/moveStackRejections.h"
+#include "osl/checkmate/limitToCheckCount.h"
 #include "osl/eval/see.h"
 #include "osl/eval/pieceEval.h"
 #include "osl/checkmate/immediateCheckmate.h"
@@ -318,8 +319,7 @@ testThreatmate(SimpleHashRecord *record, bool in_pv)
     size_t count = checkmateSearcher().totalNodeCount();
 #endif
     bool threatmate
-      = isThreatmateState<P>(threatmate_limit, threatmate_move, 
-			     record->qrecord.threatmate_oracle);
+      = isThreatmateState<P>(threatmate_limit, threatmate_move);
 #ifdef CHECKMATE_COUNT
     count_threatmate += checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -392,7 +392,7 @@ tryCheckmate(SimpleHashRecord *record, bool in_pv, Move& checkmate_move)
 #endif
   this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
-    (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
+    (checkmate_limit, checkmate_move);
   if (checkmate_limit > 100)
     updateCheckmateCount();
   this->recorder.backFromCheckmateSearch();
@@ -445,7 +445,7 @@ tryCheckmateAgain(SimpleHashRecord *record, Move& checkmate_move,
 #endif
   this->recorder.gotoCheckmateSearch(state(), checkmate_limit);
   const bool win = isWinningState<P>
-    (checkmate_limit, checkmate_move, record->qrecord.attack_oracle);
+    (checkmate_limit, checkmate_move);
   if (checkmate_limit > 100)
     updateCheckmateCount();
   this->recorder.backFromCheckmateSearch();
@@ -620,8 +620,7 @@ searchAllMoves(SimpleHashRecord *record, Window w)
       additional_limit = record->qrecord.checkmateNodesLeft(additional_limit);
     }
     this->recorder.gotoCheckmateSearch(state(), additional_limit);
-    const bool win = isWinningState<P>(additional_limit, checkmate_move, 
-				       record->qrecord.attack_oracle);
+    const bool win = isWinningState<P>(additional_limit, checkmate_move);
     updateCheckmateCount();
     this->recorder.backFromCheckmateSearch();
     if (win) {      
@@ -1082,7 +1081,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
     else if (threatmate.maybeThreatmate(P)) {
       if (threatmate.mayHaveCheckmate(alt(P))) {
 	Move checkmate_move;
-	bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
+	bool win = isWinningState<P>(10, checkmate_move);
 	if (win)
 	  return this->winByCheckmate(P);
       }
@@ -1106,7 +1105,7 @@ quiesce(Window w, int depth_left, DualThreatmateState parent_threatmate)
   }
   if (threatmate.mayHaveCheckmate(alt(P))) {
     Move checkmate_move;
-    bool win = isWinningState<P>(10, checkmate_move, record.qrecord.attack_oracle);
+    bool win = isWinningState<P>(10, checkmate_move);
     if (win)
       return this->winByCheckmate(P);
   }
@@ -1546,12 +1545,12 @@ findCheckmateInPV(int verify_node)
     Move checkmate_move, threatmate_move;
     const bool old_win = this->isWinningState
       (*checkmate_searcher, state, key, path, 
-       0, checkmate_move, record->qrecord.attack_oracle, pv[i]);
+       0, checkmate_move, pv[i]);
     if (! old_win) 
     {
       const bool new_win = this->isWinningState
 	(*checkmate_searcher, state, key, path, 
-	 verify_node, checkmate_move, record->qrecord.attack_oracle, pv[i]);
+	 verify_node, checkmate_move, pv[i]);
       if (new_win)
       {
 	found = true;
@@ -1565,12 +1564,12 @@ findCheckmateInPV(int verify_node)
     const bool old_threatmate = /*record->threatmate().isThreatmate(alt(T))
 				  ||*/ this->isWinningState
       (*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
-       1, threatmate_move, record->qrecord.threatmate_oracle, Move::PASS(alt(T)));
+       1, threatmate_move, Move::PASS(alt(T)));
     if (! old_threatmate)
     {
       const bool new_threatmate = this->isWinningState
 	(*checkmate_searcher, state, HashKey(state), PathEncoding(T), 
-	 verify_node, threatmate_move, record->qrecord.threatmate_oracle, Move::PASS(alt(T)));
+	 verify_node, threatmate_move, Move::PASS(alt(T)));
       if (new_threatmate)
       {
 	record->threatmate().setThreatmate(alt(T), threatmate_move);
@@ -1719,16 +1718,7 @@ computeBestMoveIteratively(int limit, const int step,
 	  }
 	}
       }
-#ifdef OSL_SMP
-      const size_t main_checkmate_count
-	= this->shared ? this->shared->mainCheckmateCount() : this->checkmateSearcher().mainNodeCount();
-#else
-      const size_t main_checkmate_count = this->checkmateSearcher().mainNodeCount();
-#endif
-      const bool checkmate_over = main_checkmate_count > CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT
-	&& ! OslConfig::isMemoryLimitEffective();
-      bool node_limit_over = (this->recorder.nodeCount() *4 > node_limit)
-	|| checkmate_over;
+      bool node_limit_over = (this->recorder.nodeCount() *4 > node_limit);
       this->recorder.finishSearch(search_move.getMove(), 
 			    total_consumed,
 			    (time_over || node_limit_over) && this->table->verboseLevel());
@@ -1739,16 +1729,12 @@ computeBestMoveIteratively(int limit, const int step,
 	    reason = "memory full";
 	  else if (time_over || this->stopReason() == SearchTimerCommon::NoMoreTime)
 	    reason = "time";
-	  else if (checkmate_over)
-	    reason = "checkmate count";
 	  else if (node_limit_over)
 	    reason = "node count";
 	  else if (this->stopReason() == SearchTimerCommon::StopByOutside)
 	    reason = "outside";
 	  std::cerr << "iteration stop at " << limit_iterative << " by "
 		    << reason << "\n";
-	  if (checkmate_over)
-	    std::cerr << "checkmate cout " << main_checkmate_count << " > " << CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT << "\n";
 	}
 	goto finish;
       }
@@ -2006,7 +1992,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 #endif
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool win = this->template isWinningState<P>
-	(checkmate_node, checkmate_move, record->qrecord.attack_oracle);
+	(checkmate_node, checkmate_move);
       this->recorder.backFromCheckmateSearch();
       this->updateCheckmateCount();
 #ifdef CHECKMATE_COUNT
@@ -2035,7 +2021,7 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
       this->recorder.gotoCheckmateSearch(this->state(), checkmate_node);
       const bool threatmate 
 	= this->template isThreatmateState<P>
-	(checkmate_node, threatmate_move, record->qrecord.threatmate_oracle);
+	(checkmate_node, threatmate_move);
 #ifdef CHECKMATE_COUNT
       root_checkmate += this->checkmateSearcher().totalNodeCount() - count;
 #endif
@@ -2057,10 +2043,9 @@ alphaBetaSearchRoot(Window window, MoveLogProb& best_move, int limit)
 	NumEffectState state(this->state().emulateHandPiece(P, alt(P), ptype));
 	state.setTurn(alt(P));
 	Move hand_move;
-	AttackOracleAges age;
 	this->template isWinningState<PlayerTraits<P>::opponent>
 	  (*this->checkmate_searcher, state, HashKey(state), PathEncoding(alt(P)),
-	  checkmate_node, hand_move, age, Move::PASS(P));
+	  checkmate_node, hand_move, Move::PASS(P));
       }
     }
     this->testStop();

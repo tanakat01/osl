@@ -507,7 +507,7 @@ staticValue(eval_t const& ev, int alpha, int beta, QuiescenceRecord *record)
 #endif
       bool lose = state.isThreatmateState<P>
 	(record->threatmateNodesLeft(threatmate_node),
-	 checkmate_move, record->threatmate_oracle);
+	 checkmate_move);
       if (! lose && record->threatmateNodesLeft(2))
 	lose = state.isThreatmateStateShort<P>(2, checkmate_move);
       if (lose)
@@ -772,7 +772,7 @@ searchMain(QuiescenceRecord *record,
 	need_eval_update = AfterUpdate;
       }
       bool win = state.isWinningState<P>
-	(0, checkmate_move, record->attack_oracle);
+	(0, checkmate_move);
       if (! win && record->threatmate.mayHaveCheckmate(alt(P))) {
 	win = state.isWinningStateShort<P>(2, checkmate_move);
       }
@@ -1312,7 +1312,7 @@ finish:
     Move check_move;
     const bool win = (record && checkmate_nodes >= 50)
       ? state.isWinningState<P>(record->checkmateNodesLeft(checkmate_nodes), 
-				checkmate_move, record->attack_oracle)
+				checkmate_move)
       : (((record && record->checkmateNodesLeft(2))
 	  || (! has_record && threatmate))
 	 ? state.isWinningStateShort<P>(2, checkmate_move)
