@@ -56,7 +56,7 @@ Table::Table()
 
 template <osl::Player Attack>
 void
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
   osl::effect_util::
