@@ -37,6 +37,11 @@ namespace osl
     hash_map<Key,Value,HashFun,EqualKey>::~hash_map()
     {
     }
+
+    template <class T>
+    struct hash : public std::tr1::hash<T>
+    {
+    };
 #else
     template<class Key, class Value, class HashFun=osl::stl::hash<Key>,
 	     class EqualKey=std::equal_to<Key> >
