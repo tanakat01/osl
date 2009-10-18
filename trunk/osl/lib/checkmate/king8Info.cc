@@ -98,7 +98,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask 
 
 template<osl::Player P>
 const osl::checkmate::King8Info 
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((noinline))
 #endif
 osl::checkmate::King8Info::make(NumEffectState const& state,Position target, PieceMask pinned)
@@ -118,7 +118,7 @@ osl::checkmate::King8Info::make(NumEffectState const& state,Position target, Pie
 
 template <osl::Player P>
 const osl::checkmate::King8Info 
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((noinline))
 #endif
 osl::checkmate::

@@ -393,7 +393,7 @@ bool osl::state::NumEffectState::isConsistent(const NumEffectState& prev, Move m
 
 template <bool show_error>
 bool
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
 osl::state::NumEffectState::isAlmostValidMove(Move move) const{

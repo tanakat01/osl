@@ -205,7 +205,7 @@ struct osl::eval::ml::King8EffectBase::
 
 template <class MakeEffectState>
 const osl::CArray<int,2>
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
  osl::eval::ml::
@@ -233,7 +233,7 @@ King8EffectBase::evalCommon(const osl::state::NumEffectState &state, const table
 
 template <class MakeEffectState>
 const osl::CArray<int,2>
-#if (defined __GNUC__) && (! defined GPSONE)
+#if (defined __GNUC__) && (! defined GPSONE) && (! defined GPSUSIONE)
 __attribute__ ((used))
 #endif
  osl::eval::ml::
