@@ -4,6 +4,7 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/repetitionCounter.h"
 #include "osl/stl/hash_map.h"
+#include "osl/stl/slist.h"
 #include "osl/stat/average.h"
 #include "osl/centering3x3.h"
 #include "osl/centering5x3.h"
@@ -153,6 +154,10 @@ struct osl::checkmate::DualDfpn::Shared
   LightMutex mutex;
   CArray<LightMutex,max_oracle_list_size> proof_by_oracle_mutex;
 #endif
+  typedef slist<PathEncoding> disproof_list_t;
+  typedef hash_map<HashKey, disproof_list_t> disproof_table_t;
+  disproof_table_t disproof_table;
+
   Shared() : main_node_count(0), simulation_count(0)
   {
     table[BLACK].setAttack(BLACK);
@@ -369,6 +374,17 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
   const ProofDisproof table_pdp = dfpn.hasCheckmateMove(state, key, path, 0, best_move, last_move);
   if (table_pdp.isCheckmateSuccess())
     return true;
+  {
+#ifdef OSL_SMP
+    SCOPED_LOCK(lk,shared->mutex);
+#endif
+    Shared::disproof_table_t::const_iterator p = shared->disproof_table.find(key);
+    if (p != shared->disproof_table.end()) {
+      for (Shared::disproof_list_t::const_iterator q=p->second.begin(); q!=p->second.end(); ++q)
+	if (*q == path)
+	  return false;
+    }
+  }
 #ifdef OSL_SHOW_PROOF_TREE_MIGRATION_STAT
   static stat::Ratio migration_success("migration_success", true);
   bool need_migration = false;
@@ -383,6 +399,12 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
     const size_t count = dfpn_small.nodeCount();
     local->local_node_count += count;
     shared->addMainNodeCount(count);
+    if (pdp.isLoopDetection()) {
+#ifdef OSL_SMP
+      SCOPED_LOCK(lk,shared->mutex);
+#endif
+      shared->disproof_table[key].push_front(path);
+    }
     if (! pdp.isCheckmateSuccess())
       return false;
     // fall through if checkmate success (TODO: efficient proof tree migration)
@@ -408,7 +430,13 @@ DualDfpn::isWinningState(int node_limit, NumEffectState& state,
 #ifdef DFPN_EXTRA_DEBUG
   if (pdp.isCheckmateSuccess())
     assert(confirmCheckmate(node_limit, state, key, path, best_move, last_move));
-#endif  
+#endif
+  if (pdp.isLoopDetection()) {
+#ifdef OSL_SMP
+    SCOPED_LOCK(lk,shared->mutex);
+#endif
+    shared->disproof_table[key].push_front(path);
+  }
   return pdp.isCheckmateSuccess();
 }
 
