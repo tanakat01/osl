@@ -13,10 +13,6 @@ build-project quiescence ;
 build-project rating ;
 build-project record ;
 
-exe checkstat
-    : checkstat.cc
-    ;
-
 exe dfpnstat
     : dfpnstat.cc
     ;

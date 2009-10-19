@@ -8,10 +8,8 @@ osl-sources libosl
     : 
     [ path.glob $(TOP)/lib : *.cc ]
     [ path.glob $(TOP)/lib : apply_move/*.cc ]
-    [ path.glob $(TOP)/lib : brinkmate/*.cc ]
     [ path.glob $(TOP)/lib : c/*.cc ]
     [ path.glob $(TOP)/lib : checkmate/*.cc ]
-    [ path.glob $(TOP)/lib : checkmate/analyzer/*.cc ]
     [ path.glob $(TOP)/lib : container/*.cc ]
     [ path.glob $(TOP)/lib : effect/*.cc ]
     [ path.glob $(TOP)/lib : effect_util/*.cc ]

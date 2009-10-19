@@ -26,6 +26,7 @@ build-project progress ;
 build-project rating ;
 build-project record ;
 build-project search ;
+build-project stat ;
 build-project state ;
 build-project threatmate ;
 
