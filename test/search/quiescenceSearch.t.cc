@@ -39,10 +39,9 @@ class QuiescenceSearchTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFocalPawn);
   CPPUNIT_TEST_SUITE_END();
 
-  osl::search::SearchState2::checkmate_t checkmate_searcher;
   void testIsEvalValueConsistent(std::string const& fileName);
 public:
-  QuiescenceSearchTest() : checkmate_searcher(0)
+  QuiescenceSearchTest()
   {
   }
   void test050313();
@@ -90,6 +89,7 @@ typedef QuiescenceSearch2<PieceEval> qsearch_t;
 
 void QuiescenceSearchTest::test050313()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
 // 81RY 82FU PASS は68RY で詰ですよん
 //P1-KY-KE *  *  *  * +RY * -KY
 //P2 *  *  *  * +UM * +NK *  * 
@@ -176,6 +176,7 @@ void QuiescenceSearchTest::test050313()
 
 void QuiescenceSearchTest::testLose2()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   // -8889TO が先に生成されると，負けを認識できないバグが以前あった
   // -0097FU から作った局面とは駒番号が違う?
   state_t state(CsaString(
@@ -200,6 +201,7 @@ void QuiescenceSearchTest::testLose2()
 
 void QuiescenceSearchTest::testLose()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   state_t state(CsaString(	// 色々とれるが取ると詰，実は必死
 			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
 			 "P2 * -HI *  *  *  *  * -KA * \n"
@@ -223,6 +225,7 @@ void QuiescenceSearchTest::testLose()
 }
 void QuiescenceSearchTest::testForcedEscape()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   state_t state(CsaString(	// 色々とれるが取ると詰，桂損確定
 			 "P1-KY-KE-GI * -OU-KI-GI-KE-KY\n"
 			 "P2 * -HI *  *  *  *  * -KA * \n"
@@ -244,6 +247,7 @@ void QuiescenceSearchTest::testForcedEscape()
 
 void QuiescenceSearchTest::testKnightAttack()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
 #if 0
   {
     state_t state(CsaString(
@@ -289,6 +293,7 @@ void QuiescenceSearchTest::testKnightAttack()
 
 void QuiescenceSearchTest::testNoCapture()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   {
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -331,6 +336,7 @@ void QuiescenceSearchTest::testNoCapture()
 
 void QuiescenceSearchTest::testCaptureBlack()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   SimpleHashTable table(0);
   {
     state_t state1(CsaString(
@@ -374,6 +380,7 @@ void QuiescenceSearchTest::testCaptureBlack()
 
 void QuiescenceSearchTest::testCaptureWhite()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   SimpleHashTable table(0);
   {
     state_t state1(CsaString(
@@ -419,6 +426,7 @@ void QuiescenceSearchTest::testCaptureWhite()
 
 void QuiescenceSearchTest::testCaptureCheck()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   SimpleHashTable table(0);
   {
     // 銀を取ると龍が素抜きなので歩を取る
@@ -519,6 +527,7 @@ void QuiescenceSearchTest::testCaptureCheck()
 
 void QuiescenceSearchTest::testCaptureCheckMate()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   SimpleHashTable table(0);
   {
     // 詰
@@ -628,6 +637,7 @@ void QuiescenceSearchTest::testCaptureCheckMate()
 static int error_count = 0;
 void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName)
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   // QuiescenceLog::init("qsearch.log");
   
   Record rec=CsaFile(fileName).getRecord();
@@ -708,6 +718,7 @@ void QuiescenceSearchTest::testEquality()
 
 void QuiescenceSearchTest::testTakeBack()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   {
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -815,6 +826,7 @@ void QuiescenceSearchTest::testTakeBack()
 
 void QuiescenceSearchTest::testThreat()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   {
     state_t state(CsaString(
 		    "P1-KY-KE-GI-KI-OU-KI-GI-KE-KY\n"
@@ -958,6 +970,7 @@ void QuiescenceSearchTest::testThreat()
 
 bool QuiescenceSearchTest::betterThan(const char *l, const char *r)
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
   state_t state_l(CsaString(l).getInitialState());
   state_t state_r(CsaString(r).getInitialState());
   assert(state_l.getTurn() == state_r.getTurn());
@@ -1131,6 +1144,7 @@ void QuiescenceSearchTest::testCompare()
 
 void QuiescenceSearchTest::testFocalPawn()
 {
+  osl::search::SearchState2::checkmate_t checkmate_searcher;
 #if 0
   {
     // -2324FU+3524GI-4334GI で後手歩得で有利 とか思っていると
