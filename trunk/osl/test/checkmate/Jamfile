@@ -1,5 +1,3 @@
-build-project analyzer ;
-
 run-tests [ glob *.t.cc ]
          : $(TOP)/test/testOne.cc
          : <include>.
