@@ -12,7 +12,7 @@ namespace osl
   namespace move_generator
   {
     /**
-     * promtoe可能なTの時
+     * promote可能なTの時
      */
     template<typename Action,Player P,Ptype T>
     struct EachOnBoard

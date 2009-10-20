@@ -43,7 +43,7 @@ void osl::BoardTable::setKnightDirections(){
 }
 
 void osl::BoardTable::init(){
-  short8Dir.fill();
+  short8Dir.fill(DIRECTION_INVALID_VALUE);
   short8Offset.fill();
   directions.fill();
   short_offsets_not_knight.fill();
