@@ -165,23 +165,6 @@ static void testDrop(SimpleState& state){
   State eState(state);
   MoveVector moves;
   move_action::Store store(moves);
-  GenerateAddEffect<true>::
-    generate(BLACK,eState,Position(3,1),store);
-    {
-      size_t origSize=moves.size();
-      moves.unique();
-      CPPUNIT_ASSERT_EQUAL(origSize,moves.size());
-    }
-  
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,3),KNIGHT,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(2,2),GOLD,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(4,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(7,1),ROOK,BLACK)));
-  CPPUNIT_ASSERT(!moves.isMember(Move(Position(4,4),ROOK,BLACK)));
-  for(size_t i=0;i<moves.size();i++)
-    CPPUNIT_ASSERT(eState.isValidMove(moves[i]));
-  moves.clear();
   GenerateAddEffect<false>::
     generate(BLACK,eState,Position(5,3),store);
   // 2歩は生成しない
@@ -266,13 +249,6 @@ static void testMove(SimpleState& state){
     generate(BLACK,eState,Position(6,2),store);
   CPPUNIT_ASSERT(moves.isMember(Move(Position(7,4),Position(7,3),PPAWN,PTYPE_EMPTY,true,BLACK)));
 
-  // 銀を取って王手
-  moves.clear();
-  GenerateAddEffect<true>::
-    generate(BLACK,eState,Position(3,1),store);
-  CPPUNIT_ASSERT(moves.isMember(Move(Position(5,3),Position(4,2),PBISHOP,SILVER,false,BLACK)) ||
-		 (std::cerr << moves << std::endl,0)
-		 );
 }
 
 void AddEffectTest::testMove(){
@@ -563,9 +539,9 @@ static void testMoveFile(const std::string& fileName){
 	  //	if(state.hasEffectBy(state.getTurn(),pos)) continue;
 	  MoveVector effectMoves;
 	  Store storeEffect(effectMoves);
-	  if(pos==state.getKingPosition(alt(state.getTurn())))
-	    GenerateAddEffect<true>::
-	      generate(state.getTurn(),state,pos,storeEffect);
+	  if(pos==state.getKingPosition(alt(state.getTurn()))){
+	    continue;
+	  }
 	  else
 	    GenerateAddEffect<false>::
 	      generate(state.getTurn(),state,pos,storeEffect);

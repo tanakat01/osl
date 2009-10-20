@@ -190,7 +190,15 @@ namespace osl
       else 
 	return canPromote<WHITE>();
     }
-
+    /**
+     * 2つのPosition(onBoardであることが前提)が，
+     * xが等しいかyが等しい
+     */
+    bool isULRD(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int x=uintValue() ^ pos.uintValue();
+      return (((x+0xefull)^x)&0x110ull)!=0x110ull;
+    }
     Position& operator+=(Offset offset) {
       position += offset.intValue();
       return *this;

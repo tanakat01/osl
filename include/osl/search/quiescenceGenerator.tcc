@@ -533,7 +533,7 @@ check(const NumEffectState& state, PieceMask pins, bool no_liberty,
   MoveVector all_moves;
   Store store(all_moves);
   const Position king_position = state.getKingPosition(alt(P));
-  move_generator::GenerateAddEffect<true>::generate
+  move_generator::GenerateAddEffectWithEffect<true>::generate
     (P, state, king_position, store);
 
   MoveVector merginal_moves;

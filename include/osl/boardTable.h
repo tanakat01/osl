@@ -113,15 +113,22 @@ namespace osl
       assert(offset32.isValid());
       return short_offsets_not_knight[offset32.index()];
     }
+    /**
+     * 8方向にいない場合も適当なものを返す．
+     */
+    template<Player P>
+    Direction getShort8Unsafe(Position from,Position to) const{
+      if(P==BLACK)
+	return static_cast<Direction>(short8Dir[(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+      else
+	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+    }
     template<Player P>
     Direction getShort8(Position from,Position to) const{
       assert(from.isOnBoard() && to.isOnBoard());
       assert(from.x()==to.x() || from.y()==to.y() || 
 	     abs(from.x()-to.x())==abs(from.y()-to.y()));
-      if(P==BLACK)
-	return static_cast<Direction>(short8Dir[(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
-      else
-	return static_cast<Direction>(short8Dir[(int)(from.uintValue())-(int)(to.uintValue())-Offset::ONBOARD_OFFSET_MIN]);
+      return getShort8Unsafe<P>(from,to);
     }
 
     template<Player P>
