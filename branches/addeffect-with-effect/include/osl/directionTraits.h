@@ -237,6 +237,7 @@ namespace osl
     static const int ptypeMaskNotKing=DirectionTraitsGen<Dir>::ptypeMask &
 				      ~(1<<KING);
     static const Direction primDir=DirectionTraitsGen<Dir>::primDir;
+    static const Direction altDir=DirectionTraitsGen<Dir>::altDir;
     };
   
   template<Direction Dir,Player P>

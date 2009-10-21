@@ -13,6 +13,8 @@ namespace osl{
     typedef move_action::Store store_t;
     template void GenerateAddEffect<false>::generate
     (Player, const NumEffectState&, Position, store_t&);
+    template void GenerateAddEffect<true>::generate
+    (Player, const NumEffectState&, Position, store_t&);
 
     typedef move_action::SafeFilter<BLACK,store_t> safe_black_t;
     typedef move_action::SafeFilter<WHITE,store_t> safe_white_t;

@@ -18,6 +18,9 @@ namespace osl{
     // for fixed depth search
     template void AddEffectWithEffect<BLACK, true>::generate(const NumEffectState&, Position, store_t&,bool&);
     template void AddEffectWithEffect<WHITE, true>::generate(const NumEffectState&, Position, store_t&,bool&);
+    //
+    template void AddEffectWithEffect<BLACK, false>::generate(const NumEffectState&, Position, store_t&,bool&);
+    template void AddEffectWithEffect<WHITE, false>::generate(const NumEffectState&, Position, store_t&,bool&);
 
   } // namespace move_generator
 } // namespace osl

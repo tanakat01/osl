@@ -28,6 +28,11 @@ namespace osl
     public:
       template<class Action>
       static void generate(const NumEffectState& state,Position target,Action& action,bool& hasPawnCheckmate);
+      template<class Action>
+      static void generate(const NumEffectState& state,Position target,Action& action){
+	bool dummy;
+	generate(state,target,action,dummy);
+      }
     };
     template<bool isAttackToKing=false>
     struct GenerateAddEffectWithEffect

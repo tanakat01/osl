@@ -478,7 +478,7 @@ template <class Action>
 void osl::move_generator::AddEffect<P,isAttackToKing>::
 generate(const NumEffectState& state,Position target,Action& action)
 {
-  BOOST_STATIC_ASSERT(!isAttackToKing);
+//  BOOST_STATIC_ASSERT(!isAttackToKing);
   NearMask nearMask=NearMask::make<P>(state,target);
   /* 各種類によるmove */
   AddEffectShort<P,PAWN,isAttackToKing>::generate(state,target,action,nearMask);
