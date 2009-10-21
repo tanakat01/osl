@@ -22,8 +22,8 @@
 class AddEffectWithEffectTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(AddEffectWithEffectTest);
+  CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testMove);
-#if 1
   CPPUNIT_TEST(testDrop);
   CPPUNIT_TEST(testKnight);
   CPPUNIT_TEST(testOpen);
@@ -31,12 +31,12 @@ class AddEffectWithEffectTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testShadow);
   CPPUNIT_TEST(testMoveMemberCheck);
   CPPUNIT_TEST(testMoveMember);
-#endif
   CPPUNIT_TEST_SUITE_END();
 private:
   osl::SimpleState state;
 public:
   AddEffectWithEffectTest();
+  void testOne();
   void testKnight();
   void testDrop();
   void testMove();
@@ -72,6 +72,8 @@ AddEffectWithEffectTest::AddEffectWithEffectTest()
 ).getInitialState();
 }
 
+void AddEffectWithEffectTest::testOne(){
+}
 void AddEffectWithEffectTest::testKnight(){
   {
     NumEffectState state(CsaString(
@@ -326,6 +328,27 @@ void AddEffectWithEffectTest::testDrop(){
 
 
 void AddEffectWithEffectTest::testMove(){
+  {
+    NumEffectState state(CsaString(
+			   "P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+			   "P2 *  *  *  *  *  * -KI *  * \n"
+			   "P3-FU * -FU-FU-FU-FU *  * -FU\n"
+			   "P4 *  * -HI *  *  * +HI *  * \n"
+			   "P5 *  *  *  *  *  *  *  *  * \n"
+			   "P6 *  *  *  *  *  *  *  *  * \n"
+			   "P7+FU * +FU+FU+FU+FU+FU * +FU\n"
+			   "P8 * +GI+KI *  *  *  *  *  * \n"
+			   "P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+			   "P+00KA00FU00FU\n"
+			   "P-00KA00FU00FU00FU\n"
+			   "+\n"
+			   ).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffectWithEffect<false>::
+      generate(BLACK,state,Position(9,4),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(3,4),Position(7,4),ROOK,ROOK,false,BLACK)));
+  }
   {
     SimpleState state1=CsaString(
       "P1-KY-KE * -KI *  * +GI-KE-KY\n"
@@ -743,6 +766,28 @@ void AddEffectWithEffectTest::testAdditional(){
 void AddEffectWithEffectTest::testShadow(){
   {
     NumEffectState state(CsaString(
+"P1-KY-KE-GI-KI-OU * -GI-KE-KY\n"
+"P2 *  *  *  *  *  * -KI *  * \n"
+"P3-FU * -FU-FU-FU-FU *  * -FU\n"
+"P4 *  *  *  *  *  * +HI *  * \n"
+"P5 *  *  *  *  *  *  *  *  * \n"
+"P6 * -HI+FU *  *  *  *  *  * \n"
+"P7+FU *  * +FU+FU+FU+FU * +FU\n"
+"P8 * +GI+KI *  *  *  *  *  * \n"
+"P9+KY+KE *  * +OU+KI+GI+KE+KY\n"
+"P+00KA00FU00FU00FU\n"
+"P-00KA00FU00FU\n"
+"-\n"
+).getInitialState());
+    MoveVector moves;
+    Store store(moves);
+    GenerateAddEffectWithEffect<false>::
+      generate(WHITE,state,Position(9,7),store);
+    CPPUNIT_ASSERT(moves.isMember(Move(Position(7,9),BISHOP,WHITE))||
+		   (std::cerr << moves << std::endl,0));
+  }
+  {
+    NumEffectState state(CsaString(
 "P1-KY-KE *  *  * -OU-GI-KE-KY\n"
 "P2 *  * -HI * -KI * -KI *  * \n"
 "P3-FU * -FU-FU *  *  * -FU * \n"
@@ -939,20 +984,30 @@ static void testMoveFile(const std::string& fileName){
 	      Move m= *it; ++it;
 	      CPPUNIT_ASSERT((std::find(it,effectMoves.end(),m)
 			      ==effectMoves.end()) ||
-			     (std::cerr << std::cerr << "multiple generation Move=" << m << "\n" << state << std::endl,0));
+			     (std::cerr << std::cerr << "multiple generation Move=" << m << ",pos=" << pos << "\n" << state << std::endl,0));
 	    }
 	  }
 	  else{
 	    if(kingOnly) continue;
 	    GenerateAddEffectWithEffect<false>::
 	      generate(state.getTurn(),state,pos,storeEffect);
+#if 0
+	    // GenerateAddEffectWithEffect<false>は同じ要素も返す仕様
+	    for(MoveVector::iterator it=effectMoves.begin();
+		it!=effectMoves.end();){
+	      Move m= *it; ++it;
+	      CPPUNIT_ASSERT((std::find(it,effectMoves.end(),m)
+			      ==effectMoves.end()) ||
+			     (std::cerr << std::cerr << "multiple generation Move=" << m << ",pos=" << pos << "\n" << state << std::endl,0));
+	    }
+#endif
 	  }
 	  effectMoves.unique();
 	
 	  for(size_t j=0;j<effectMoves.size();j++){
 	    CPPUNIT_ASSERT((state.isValidMove(effectMoves[j],true)  
 			    && isAddEffectWithEffectMove(state,pos,effectMoves[j]))
-			   || (std::cerr << effectMoves[j] << std::endl << state << std::endl << "pos=" << pos << std::endl,0)
+			   || (std::cerr << effectMoves[j] << ",isValid=" << state.isValidMove(effectMoves[j],true)  << std::endl << state << std::endl << "pos=" << pos << std::endl,0)
 			    );
 	  }
 	  if(state.hasEffectBy(state.getTurn(),pos)) continue;
