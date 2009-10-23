@@ -49,9 +49,13 @@ namespace osl
     return d>=LONG_DIRECTION_MIN;
   }
 
+  inline Direction inverseUnsafe(Direction d){
+    return static_cast<Direction>(7 - d);
+  }
+
   inline Direction inverse(Direction d){
     assert(isShort8(d) );
-    return static_cast<Direction>(7 - d);
+    return inverseUnsafe(d);
   }
 
   /**

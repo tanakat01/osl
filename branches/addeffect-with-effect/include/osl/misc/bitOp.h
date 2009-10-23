@@ -32,6 +32,27 @@ namespace osl
 #endif
     }
   };
+  template <> 
+  struct Bsf<unsigned short>
+  {
+    static unsigned short bsf(unsigned short mask)
+    {
+      assert(mask);
+#ifdef __x86_64
+      unsigned short ret;
+      __asm__("bsfw %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
+#else /* これ以下は 32bit 環境 */
+#  ifdef i386
+      unisnged short ret;
+      __asm__("bsfw %1,%0" : "=r"(ret) : "r"(mask));
+      return ret;
+#  else
+      return __builtin_ctzl(mask);
+#  endif
+#endif
+    }
+  };
   
   template <> 
   struct Bsf<unsigned long long>
