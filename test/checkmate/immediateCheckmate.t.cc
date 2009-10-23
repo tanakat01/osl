@@ -26,6 +26,7 @@ static const int total_node_limit = CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT * 100;
 class ImmediateCheckmateTest : public CppUnit::TestFixture 
 {
   CPPUNIT_TEST_SUITE(ImmediateCheckmateTest);
+  CPPUNIT_TEST(testOne);
   CPPUNIT_TEST(testKing8Info);
   CPPUNIT_TEST(testMoveShort);
   CPPUNIT_TEST(testChallenge);
@@ -35,6 +36,7 @@ class ImmediateCheckmateTest : public CppUnit::TestFixture
   CPPUNIT_TEST(testFiles);
   CPPUNIT_TEST_SUITE_END();
 public:
+  void testOne();
   void testKing8Info();
   void testCheckmate();
   void testPawnDropFoul();
@@ -57,6 +59,9 @@ typedef CheckmateSearcher<DominanceTable> Searcher;
 
 typedef AllMoves<Store> DoAll;
 
+void ImmediateCheckmateTest::testOne()
+{
+}
 void ImmediateCheckmateTest::testKing8Info()
 {
   {
@@ -806,6 +811,27 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
  */
 void ImmediateCheckmateTest::testDropShort()
 {
+  {
+    NumEffectState state(CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU * -FU * -KI *  *  *  * \n"
+				 "P4-FU-FU * -FU *  *  * -KA-FU\n"
+				 "P5 *  * +KA * +FU * +KI-FU * \n"
+				 "P6+FU+FU *  * -GI+OU *  *  * \n"
+				 "P7 *  * -RY+GI *  * -TO * +FU\n"
+				 "P8 *  *  *  *  * -GI+FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KE00FU\n"
+				 "P-00KI00KI00KE00KE00FU00FU00FU00FU00FU\n"
+				 "+\n"
+			 ).getInitialState());
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+  }
   {
     NumEffectState state(CsaString(
 				 "P1-KY-KE * +GI *  *  *  * -KY\n"

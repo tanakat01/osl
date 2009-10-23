@@ -147,13 +147,14 @@ namespace osl
     /**
      * p0, p1の間にtがあるかどうか.
      * (t,p0), (t,p1)のどちらかが8方向である時にのみ呼び出すこと
+     * 他方も8方向でないとしたらknightの関係
      */
     bool isBetween(Position t,Position p0,Position p1) const
     {
-      Offset offset0=getShortOffsetNotKnight(Offset32(p0,t));
-      Offset offset1=getShortOffsetNotKnight(Offset32(p1,t));
-      assert(!offset0.zero() || !offset1.zero());
-      return (-offset0)==offset1;
+      int i1=(int)(t.uintValue())-(int)(p0.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      int i2=(int)(p1.uintValue())-(int)(t.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      assert(short8Dir[i1]!=DIRECTION_INVALID_VALUE || short8Dir[i2]!=DIRECTION_INVALID_VALUE);
+      return short8Dir[i1]==short8Dir[i2];
     }
   };
 

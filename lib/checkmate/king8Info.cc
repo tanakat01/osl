@@ -28,10 +28,13 @@ namespace osl
  * @param target - Pの玉の位置
  * @param pos - 盤面上の(Pの玉から長い利きの位置にあるとは限らない)
  * @param pinned - pinされているPの駒のmask
+ * @param on_baord_defense - alt(P)の盤面上の駒のうちkingを除いたもの
+ * @param dir - dir方向へのattack
  */
 template<Player P> inline
 bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, const PieceMask& pinned,
-  const PieceMask& on_board_defense)
+		     const PieceMask& on_board_defense,
+  Direction dir)
 {
   assert(state.getKingPosition(P)==target);
   assert(pos.isOnBoard());
@@ -48,8 +51,8 @@ bool hasEnoughEffect(NumEffectState const& state,Position target,Position pos, c
     Position pos1=p.position();
     assert(Board_Table.getShortOffset(Offset32(pos,target))
 	   == pos-target);
-    if(Board_Table.getShortOffset(Offset32(pos1,target))==
-       pos-target) return true;
+    Direction dir1=Board_Table.getShort8<P>(target,pos1);
+    if(dir1==dir) return true;
   } while(pieceMask.any());
   return false;
 }
@@ -76,7 +79,7 @@ King8Info::hasEffectMask(NumEffectState const& state,Position target, PieceMask 
     else // 相手の駒
       return 0ull;
   }
-  const bool has_enough_effect = hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense);
+  const bool has_enough_effect = hasEnoughEffect<altP>(state,target,pos,pinned,on_board_defense,Dir);
   if(has_enough_effect){
     if(p.canMoveOn<altP>()){
       if(p.isEmpty())

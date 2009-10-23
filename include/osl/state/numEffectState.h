@@ -334,6 +334,17 @@ namespace osl
 	return (onBoardMask&getEffect(target)).any();
       }
       /** 
+       * 対象とするマスにあるプレイヤーの(ただしある駒以外)利きがあるかどうか.
+       * 指定した駒の利きがあることが前提.
+       * @param player 攻撃側
+       * @param piece 攻撃側の駒
+       * @param target 対象のマス
+       */
+      bool hasEffectNotMask(Player player,Position target,PieceMask const& notMask) const {
+	PieceMask onBoardMask=getOnBoardMask(player);
+	return (onBoardMask&getEffect(target)&notMask).any();
+      }
+      /** 
        * 二つ以上の駒から利きがある.
        * そもそも利きがない場合も呼ばれる
        * @param player 攻撃側
