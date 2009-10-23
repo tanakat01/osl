@@ -196,8 +196,36 @@ namespace osl
      */
     bool isULRD(Position pos) const{
       assert(isOnBoard() && pos.isOnBoard());
-      unsigned int x=uintValue() ^ pos.uintValue();
-      return (((x+0xefull)^x)&0x110ull)!=0x110ull;
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (((v+0xefull)^v)&0x110ull)!=0x110ull;
+    }
+    /**
+     * 2つのPosition(onBoardであることが前提)のxが等しい
+     */
+    bool isUD(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (v&0xf0)==0;
+    }
+    /**
+     * posがPlayer Pにとって上
+     */
+    template<Player P>
+    bool isU(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      if(P==BLACK)
+	return ((v|(uintValue()-pos.uintValue()))&0xf0)==0;
+      else
+	return ((v|(pos.uintValue()-uintValue()))&0xf0)==0;
+    }
+    /**
+     * 2つのPosition(onBoardであることが前提)のyが等しい
+     */
+    bool isLR(Position pos) const{
+      assert(isOnBoard() && pos.isOnBoard());
+      unsigned int v=uintValue() ^ pos.uintValue();
+      return (v&0xf)==0;
     }
     Position& operator+=(Offset offset) {
       position += offset.intValue();
