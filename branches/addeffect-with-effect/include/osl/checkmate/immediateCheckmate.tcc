@@ -21,7 +21,8 @@ namespace osl
       template<Player P>
       bool blockingVerticalAttack(NumEffectState const& state,Position pos)
       {
-	NumBitmapEffect effect=state.getEffect(pos);
+	PieceMask effect=state.getEffect(pos)&
+	  state.getEffect(pos+DirectionPlayerTraits<U,P>::offset());
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
 	if((mask&mask_t::makeDirect(PtypeFuns<LANCE>::indexMask<<8)).none()){
@@ -30,8 +31,7 @@ namespace osl
 	    int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	    Position from=state.getPieceOf(num).position();
 	    assert(from.isOnBoard());
-	    if(Board_Table.getLongDirection<P>(from,pos)==LONG_U)
-	      goto found;
+	    if(from.isU<P>(pos)) goto found;
 	  }
 	  return false;
 	found:;
@@ -43,7 +43,7 @@ namespace osl
 	  Piece p=state.getPieceAt(pos);
 	  if(p.canMoveOn<altP>()){ // 自分の駒か空白
 	    if(state.countEffect(P,pos)==1) return true;
-	    if(!p.isEmpty()) return true;
+	    if(!p.isEmpty()) return false;
 	  }
 	  else return false;
 	}
@@ -54,10 +54,10 @@ namespace osl
 				  King8Info canMoveMask)
       {
 	const Player altP=PlayerTraits<P>::opponent;
-	// Uに相手の駒がある or 自分の利きが2つ以上
 	Position to=target-DirectionPlayerTraits<U,P>::offset();
+	// Uに相手の駒がある
 	if((canMoveMask.value&(0x10000<<U))==0) return false;
-	NumBitmapEffect effect=state.getEffect(to);
+	PieceMask effect=state.getEffect(to)&state.getEffect(pos);
 	mask_t mask=effect.getMask(1);  // longは常に1
 	mask&=(state.getOnBoardMask(P).getMask(1)<<8);
 	mask&=mask_t::makeDirect(PtypeFuns<BISHOP>::indexMask<<8);
@@ -65,11 +65,11 @@ namespace osl
 	  int num=mask.takeOneBit()+NumBitmapEffect::longToNumOffset;
 	  Position from=state.getPieceOf(num).position();
 	  assert(from.isOnBoard());
-	  Offset offset=Board_Table.getShortOffsetNotKnight(Offset32(from,to));
+	  Offset offset=Board_Table.getShort8OffsetUnsafe(to,from);
 	  if(to+offset != pos) continue;
 	  if(state.countEffect(P,to)==1) return true;
 	  // Uがspaceだと絡んでくる
-	  if(!state.getPieceAt(to).isEmpty()) continue;
+	  if(!state.getPieceAt(to).isEmpty()) return false;
 	  Position pos1=to-offset;
 	  // BISHOPの利き一つで止めていた
 	  Piece p=state.getPieceAt(pos1);

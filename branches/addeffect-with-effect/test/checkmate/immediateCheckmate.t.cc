@@ -812,6 +812,48 @@ static bool hasImmediateCheck(NumEffectState& state,Move& bestMove)
 void ImmediateCheckmateTest::testDropShort()
 {
   {
+    SimpleState sstate=CsaString(
+      "P1 *  *  * -KI *  *  *  * -KY\n"
+      "P2 * +KI-GI *  *  *  *  *  * \n"
+      "P3+GI-FU-FU *  *  *  *  * -FU\n"
+      "P4-FU * -KE *  * -FU-FU-FU * \n"
+      "P5 *  * +KA *  *  *  * +HI * \n"
+      "P6 *  *  *  * -FU-KY *  *  * \n"
+      "P7 * +FU+KE+FU * +KA-OU * +FU\n"
+      "P8 *  * +OU+GI-NG *  *  *  * \n"
+      "P9 *  * +KI *  * +KY *  * +KY\n"
+      "P+00KE00FU\n"
+      "P-00HI00KI00KE00FU00FU00FU00FU00FU00FU\n"
+      "+\n"
+      ).getInitialState();
+    NumEffectState state(sstate);
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(2,9),KNIGHT,BLACK));
+  }
+  {
+    NumEffectState state(CsaString(
+				 "P1-KY-KE * +GI *  *  *  * -KY\n"
+				 "P2 *  * +RY *  *  *  *  *  * \n"
+				 "P3-OU * -FU *  *  *  *  *  * \n"
+				 "P4-FU-KE * -FU *  *  * -KA-FU\n"
+				 "P5 *  *  *  * +FU * +KI-FU * \n"
+				 "P6+FU * +KE * -GI+OU *  *  * \n"
+				 "P7 * +HI * +GI *  * -TO * +FU\n"
+				 "P8 *  *  *  *  * -GI+FU * +KY\n"
+				 "P9+KY *  *  *  *  *  *  *  * \n"
+				 "P+00KA00KE00FU00FU00FU\n"
+				 "P-00KI00KI00KI00FU00FU00FU00FU00FU\n"
+				 "+\n"
+			 ).getInitialState());
+    // 
+    Move bestMove;
+    CPPUNIT_ASSERT(isImmediateCheck<true>(state,Move(Position(8,5),KNIGHT,BLACK)));
+    CPPUNIT_ASSERT(ImmediateCheckmate::hasCheckmateMove<BLACK>(state,bestMove));
+    CPPUNIT_ASSERT(bestMove==Move(Position(8,5),KNIGHT,BLACK));
+  }
+  {
     NumEffectState state(CsaString(
 				 "P1-KY-KE * +GI *  *  *  * -KY\n"
 				 "P2 *  * +RY *  *  *  *  *  * \n"

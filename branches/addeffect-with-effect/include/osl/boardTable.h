@@ -116,6 +116,13 @@ namespace osl
     /**
      * 8方向にいない場合も適当なものを返す．
      */
+    Offset getShort8OffsetUnsafe(Position from,Position to) const{
+      int i=(int)(to.uintValue())-(int)(from.uintValue())-Offset::ONBOARD_OFFSET_MIN;
+      return Offset::makeDirect(short8Offset[i]);
+    }
+    /**
+     * 8方向にいない場合も適当なものを返す．
+     */
     template<Player P>
     Direction getShort8Unsafe(Position from,Position to) const{
       if(P==BLACK)
