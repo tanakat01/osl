@@ -22,7 +22,7 @@
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/simpleHashTable.h"
 #include "osl/checkmate/dualDfpn.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
 #include "osl/eval/progressEval.h"
@@ -382,7 +382,7 @@ public:
 class Analyzer
 {
   size_t records;
-  HashEffectState state;
+  NumEffectState state;
   eval_t ev;
   checkmate_t checkmate;
   SimpleHashTable table;
@@ -468,7 +468,7 @@ public:
   void search(const char *filename)
   {
     Record rec=CsaFile(filename).getRecord();
-    state = HashEffectState(rec.getInitialState());
+    state = NumEffectState(rec.getInitialState());
     ev = eval_t(state);
     const vector<osl::Move> moves=rec.getMoves();
     size_t i=0;

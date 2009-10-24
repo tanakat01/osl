@@ -31,12 +31,6 @@ namespace osl
       HashKey(const SimpleState&);
       const HashKey newHashWithMove(Move move) const;
 
-      PtypeO doSimpleMove(const SimpleState& state,
-			  Position from, Position to, int promote_mask);
-      void doDropMove(const SimpleState&, Position to,Ptype ptype);
-      void doCaptureMove(const SimpleState& state,
-			 Position from, Position to, Piece p1, int promote_mask);
-
       void dumpContents(std::ostream& os) const;
       void dumpContentsCerr() const;
       static const HashKey readFromDump(const std::string&);
@@ -59,39 +53,6 @@ namespace osl
       }
     };
     extern const HashGenTable Hash_Gen_Table;
-
-    inline 
-    PtypeO HashKey::doSimpleMove(const SimpleState& state,
-				 Position from, Position to, int promote_mask) 
-    {
-      const PtypeO ptypeo=state.getPieceAt(from).ptypeO();
-      const PtypeO newPtypeo=promoteWithMask(ptypeo,promote_mask);
-      Hash_Gen_Table.subHashKey(*this,from,ptypeo);
-      Hash_Gen_Table.addHashKey(*this,to,newPtypeo);
-      return newPtypeo;
-    }
-    inline
-    void HashKey::doDropMove(const SimpleState& state, Position to,Ptype ptype)
-    {
-      const Player p=state.getTurn();
-      Hash_Gen_Table.subHashKey(*this,Position::STAND(),newPtypeO(p,ptype));
-      Hash_Gen_Table.addHashKey(*this,to,newPtypeO(p,ptype));
-    }
-    inline
-    void HashKey::doCaptureMove(const SimpleState& state, Position from, 
-				Position to, Piece p1, int promote_mask)
-    {
-      const Ptype capturePtype=p1.ptype();
-      const Piece p0=state.getPieceAt(from);
-      const Piece newPiece=p0.promoteWithMask(promote_mask);
-      const Player p=state.getTurn();
-      // 取った駒
-      Hash_Gen_Table.subHashKey(*this,to,newPtypeO(alt(p),capturePtype));
-      Hash_Gen_Table.addHashKey(*this,Position::STAND(),newPtypeO(p,unpromote(capturePtype)));
-      // 移動した駒
-      Hash_Gen_Table.subHashKey(*this,from,p0.ptypeO());
-      Hash_Gen_Table.addHashKey(*this,to,newPiece.ptypeO());
-    }
 
   } // namespace hash
   using hash::HashKey;

@@ -1,7 +1,7 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/misc/perfmon.h"
 #include "osl/misc/milliSeconds.h"
 
@@ -140,7 +140,7 @@ void testWinOrLose(const char *filename,
 		   const SimpleState& sstate, int limit)
 {
   const Player P = sstate.getTurn();
-  HashEffectState state((NumEffectState(sstate)));
+  NumEffectState state(sstate);
   const PathEncoding path(state.getTurn());
   const Position my_king = state.getKingPosition(P);
   if ((! force_attack) 
@@ -149,7 +149,7 @@ void testWinOrLose(const char *filename,
     // 相手から王手がかかっている
     MilliSeconds timer = MilliSeconds::now();
     misc::PerfMon clock;
-    ProofDisproof pdp = searcher.hasEscapeMove(state, state.getHash(), path, limit, Move::PASS(alt(P)));
+    ProofDisproof pdp = searcher.hasEscapeMove(state, HashKey(state), path, limit, Move::PASS(alt(P)));
     total_cycles += clock.stop();
     real_seconds = timer.elapsedSeconds();
 
@@ -174,7 +174,7 @@ void testWinOrLose(const char *filename,
   MilliSeconds timer = MilliSeconds::now();
   PerfMon clock;
   const ProofDisproof pdp = searcher.
-    hasCheckmateMove(state, state.getHash(), path, limit, checkmate_move);
+    hasCheckmateMove(state, HashKey(state), path, limit, checkmate_move);
   total_cycles += clock.stop();
   real_seconds = timer.elapsedSeconds();
   if (verbose)

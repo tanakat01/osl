@@ -46,7 +46,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/ml/piecePair.t.o \
 	eval/ml/openMidEndingEval.t.o \
 	state/simpleState.t.o \
-	state/pawnMaskState.t.o state/simpleHashState.t.o \
+	state/pawnMaskState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
 	stat/twoDimensionalStatistics.t.o \
