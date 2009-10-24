@@ -85,7 +85,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	eval/ml/mobility.o eval/ml/kingTable.o \
 	eval/ml/king8.o eval/ml/minorPiece.o \
 	eval/ml/majorPiece.o eval/ml/progress.o \
-	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
+	state/numEffectState.o state/simpleState.o \
 	state/historyState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \

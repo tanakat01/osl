@@ -88,7 +88,7 @@ void qsearch(const char *filename)
   unsigned long long total_cycles=0;
   unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
-  HashEffectState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
   typedef QuiescenceSearch2<eval::ml::OpenMidEndingEval> qsearch_t;

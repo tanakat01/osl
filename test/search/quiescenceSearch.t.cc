@@ -6,7 +6,7 @@
 #include "osl/search/simpleHashTable.h"
 #include "osl/game_playing/historyToTable.h"
 #include "osl/game_playing/gameState.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/record/csaString.h"
 #include "osl/record/record.h"
 #include "osl/record/csaRecord.h"
@@ -84,7 +84,7 @@ const int Pknight = PtypeEvalTraits<PKNIGHT>::val;
 const int Bishop = PtypeEvalTraits<BISHOP>::val;
 const int Pbishop = PtypeEvalTraits<PBISHOP>::val;
 
-typedef HashEffectState state_t;
+typedef NumEffectState state_t;
 typedef QuiescenceSearch2<PieceEval> qsearch_t;
 
 void QuiescenceSearchTest::test050313()
@@ -662,8 +662,8 @@ void QuiescenceSearchTest::testIsEvalValueConsistent(std::string const& fileName
       if ((i % 64) == 0)
 	table.clear();
 #endif
-      HashEffectState state0(state.state());
-      HashEffectState state1(state0);
+      NumEffectState state0(state.state());
+      NumEffectState state1(state0);
       HistoryToTable::adjustTable(state, table, black_win, 0, white_win);
       HistoryToTable::adjustTable(state, null_table, black_win, 0, white_win);
 

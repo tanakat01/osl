@@ -61,7 +61,7 @@ void RepetitionCounterTest::testClone()
     "P+00KI\n"
     "P-00KA\n"
     "+\n";
-  HashEffectState state((CsaString(stateString).getInitialState()));
+  NumEffectState state((CsaString(stateString).getInitialState()));
   const Move m = Move(Position(7,1),GOLD,BLACK);
 
   RepetitionCounter counter;
@@ -102,9 +102,9 @@ void RepetitionCounterTest::testEmpty()
     "P+00KI\n"
     "P-00KA\n"
     "+\n";
-  HashEffectState state((CsaString(stateString).getInitialState()));
+  NumEffectState state((CsaString(stateString).getInitialState()));
   const Move m = Move(Position(7,1),GOLD,BLACK);
-  const HashKey new_key = state.getHash().newHashWithMove(m);
+  const HashKey new_key = HashKey(state).newHashWithMove(m);
 
   RepetitionCounter counter;
   CPPUNIT_ASSERT_EQUAL(-1, counter.getFirstMove(new_key));
@@ -151,14 +151,14 @@ void RepetitionCounterTest::testDraw()
     "-6271GI\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
-  HashKey key = state.getHash();
+  HashKey key(state);
   RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
-    key = state.getHash();
+    key = HashKey(state);
     CPPUNIT_ASSERT_EQUAL(i % 4, counter.getFirstMove(key));
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
     CPPUNIT_ASSERT_EQUAL((i / 4u)+1, counter.countRepetition(key));
@@ -204,14 +204,14 @@ void RepetitionCounterTest::testLose()
     "+3223UM\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
-  HashKey key = state.getHash();
+  HashKey key = HashKey(state);
   RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
-    key = state.getHash();
+    key = HashKey(state);
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
     CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.checkCount(BLACK));
     CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
@@ -254,14 +254,14 @@ void RepetitionCounterTest::testLose2()
     "-2112OU\n";
   CsaString test_record(test_record_str);
   
-  HashEffectState state(test_record.getInitialState());
+  NumEffectState state(test_record.getInitialState());
   const vector<Move>& moves = test_record.getRecord().getMoves();
 
-  HashKey key = state.getHash();
+  HashKey key = HashKey(state);
   RepetitionCounter counter(state);
   for (int i=0; i<(int)moves.size(); ++i)
   {
-    key = state.getHash();
+    key = HashKey(state);
     CPPUNIT_ASSERT_EQUAL(i, counter.getLastMove(key));
     CPPUNIT_ASSERT_EQUAL((i+1)/2, counter.checkCount(BLACK));
     CPPUNIT_ASSERT_EQUAL(0, counter.checkCount(WHITE));
@@ -281,7 +281,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
   typedef RepetitionCounter::list_t list_t;
 
   Record rec=CsaFile(filename).getRecord();
-  HashEffectState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   vector<osl::Move> moves=rec.getMoves();
   vector<SimpleState> states;
   states.push_back(state);
@@ -289,7 +289,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
   for (size_t i=0;i<moves.size();i++)
   {
     const Move move=moves[i];
-    const HashKey key = state.getHash().newHashWithMove(move);
+    const HashKey key = HashKey(state).newHashWithMove(move);
     const Sennichite sennichite = counter.isSennichite(state, move);
     if (counter.countRepetition(key) < 3)
     {
@@ -299,7 +299,7 @@ void RepetitionCounterTest::testFile(const std::string& filename)
     counter.push(state, move);
     CPPUNIT_ASSERT(counter.isConsistent());
     const RepetitionCounter copy(counter);
-    const HashKey new_key = state.getHash().newHashWithMove(move);
+    const HashKey new_key = HashKey(state).newHashWithMove(move);
     counter.pop();
     counter.push(state, move);
     CPPUNIT_ASSERT(RepetitionCounter::maybeEqual(copy,counter));

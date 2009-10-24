@@ -55,14 +55,6 @@ RepetitionCounter(const RepetitionCounter& c)
 
 
 osl::RepetitionCounter::
-RepetitionCounter(const HashEffectState& initial) 
-  : table(new Table()), hash_history(initial_capacity)
-{
-  clear();
-  push(initial);
-}
-
-osl::RepetitionCounter::
 RepetitionCounter(const NumEffectState& initial)
   : table(new Table()), hash_history(initial_capacity)
 {

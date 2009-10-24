@@ -4,7 +4,7 @@
 #define _RepetitionCounter_H
 
 #include "osl/move.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/hash/hashKeyStack.h"
 #include "osl/stl/slist.h"
 #include "osl/stl/vector.h"
@@ -31,8 +31,7 @@ namespace osl
 
     RepetitionCounter();
     RepetitionCounter(const RepetitionCounter& c);
-    explicit RepetitionCounter(const HashEffectState& initial);
-    RepetitionCounter(const NumEffectState& initial);
+    explicit RepetitionCounter(const NumEffectState& initial);
     ~RepetitionCounter();
 
   private:

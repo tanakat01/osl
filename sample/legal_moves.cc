@@ -5,6 +5,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
+#include "osl/move_action/store.h"
 #include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/apply_move/applyMove.h"
 #include "osl/record/csa.h"
