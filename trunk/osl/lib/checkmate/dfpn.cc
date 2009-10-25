@@ -1805,7 +1805,7 @@ Dfpn::defense()
 #ifdef KISHIMOTO_WIDEN_THRESHOLD
     if (loop == 0 && sum_proof >= node.threshold.proof() && sum_proof > IgnoreUpwardProofThreshold)
       node.threshold = ProofDisproof(sum_proof+1, node.threshold.disproof());
-#endi
+#endif
     if (min_disproof >= node.threshold.disproof()
 	|| sum_proof >= node.threshold.proof()
 	|| next_i >= node.children.size()
