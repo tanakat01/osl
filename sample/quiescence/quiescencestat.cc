@@ -4,7 +4,7 @@
 #include "osl/search/quiescenceSearch2.tcc"
 #include "osl/search/quiescenceLog.h"
 #include "osl/search/simpleHashTable.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/record/csaString.h"
 #include "osl/record/csaRecord.h"
@@ -96,7 +96,7 @@ void qsearch(const char *filename)
   unsigned long long total_cycles=0;
   unsigned long long positions = 0;
   Record rec=CsaFile(filename).getRecord();
-  HashEffectState state(rec.getInitialState());
+  NumEffectState state(rec.getInitialState());
   const vector<osl::Move> moves=rec.getMoves();
 
   typedef QuiescenceSearch2<Eval> qsearch_t;

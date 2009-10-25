@@ -10,7 +10,6 @@
 #include "osl/search/passCounter.h"
 #include "osl/search/killerMoveTable.h"
 #include "osl/search/searchTimer.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/evalTraits.h"
 #include "osl/eval/ml/openMidEndingEval.h"
 #include "osl/eval/progressEval.h"

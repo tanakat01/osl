@@ -143,8 +143,10 @@ namespace osl
 
       // debug
       int distance(const HashKey&) const;
+      /** Pは攻撃側 */
       template <Player P>
       static void generateCheck(const NumEffectState&, MoveVector&,bool&);
+      /** Pは攻撃側 */
       template <Player P>
       static void generateEscape(const NumEffectState&, bool need_full_width, 
 				 Position grand_parent_delay_last_to, MoveVector&);
@@ -152,6 +154,8 @@ namespace osl
       bool grandParentSimulationSuitable() const;
       template <Player Turn>
       static void sort(const NumEffectState&, MoveVector&);
+    private:
+      void findDagSource();
     };
   }
 }

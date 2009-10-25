@@ -1,7 +1,7 @@
 /* facade.c
  */
 #include "osl/c/facade.h"
-#include "osl/checkmate/dualCheckmateSearcher.h"
+#include "osl/checkmate/dualDfpn.h"
 #include "osl/game_playing/alphaBetaPlayer.h"
 #include "osl/game_playing/gameState.h"
 #include "osl/search/simpleHashTable.h"
@@ -14,7 +14,7 @@
 extern "C" 
 int checkmate_attack(const char *state_str, int& limit, char *move)
 {
-  osl::DualCheckmateSearcher<> checkmate;
+  osl::DualDfpn checkmate;
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
   osl::HashKey key(state);
@@ -33,7 +33,7 @@ int checkmate_attack(const char *state_str, int& limit, char *move)
 extern "C" 
 int checkmate_escape(const char *state_str, int limit)
 {
-  osl::DualCheckmateSearcher<> checkmate;
+  osl::DualDfpn checkmate;
   osl::Move checkmate_move;
   osl::NumEffectState state(osl::CsaString(state_str).getInitialState());
   osl::HashKey key(state);
@@ -51,7 +51,6 @@ int search(const char *state_str, int seconds, int verbose, char *move)
   if (osl::OslConfig::isMemoryLimitEffective()) 
   {
     player.setTableLimit(std::numeric_limits<size_t>::max(), 200);
-    player.setTotalCheckmateLimit(std::numeric_limits<size_t>::max());
     player.setNodeLimit(std::numeric_limits<size_t>::max());
   }
   else 

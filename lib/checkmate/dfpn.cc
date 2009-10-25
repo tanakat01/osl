@@ -35,6 +35,8 @@
 #include <iomanip>
 #include <bitset>
 
+// see dfpnRecord.h for #defined NAGAI_DAG_TEST
+
 #define GRAND_PARENT_SIMULATION
 #define GRAND_PARENT_DELAY
 
@@ -43,12 +45,14 @@
 #define ROOT_PROOF_TOL 65536ul*1024
 /** root で打切る反証数の閾値 */
 #define ROOT_DISPROOF_TOL 65536ul*1024
-#define DELAY_UPWARD
+// #define DELAY_UPWARD
 #define CHECKMATE_D2
 #define PROOF_AVERAGE
 #define DISPROOF_AVERAGE
 
 #define KAKINOKI_FALSE_BRANCH_SEARCH
+#define IGNORE_MONSTER_CHILD
+#define KISHIMOTO_WIDEN_THRESHOLD
 #define CHECKMATE_A3_GOLD
 #define CEHCKMATE_A3_SIMULLATION
 
@@ -59,6 +63,7 @@
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
 static const unsigned int IgnoreUpwardProofThreshold = 100;
+static const unsigned int IgnoreUpwardDisproofThreshold = 100;
 static const unsigned int min_record_node_count = 1;
 #ifdef MEMORIZE_SOLVED_IN_BITSET
 static const unsigned int InitialDominanceProofMax = 35;
@@ -1106,6 +1111,44 @@ Dfpn::generateCheck(const NumEffectState& state, MoveVector& moves,bool &hasPawn
   sort<P>(state, moves);
 }
 
+void osl::checkmate::
+Dfpn::findDagSource()
+{
+#ifdef NAGAI_DAG_TEST
+  Node& node = tree->node[tree->depth];
+  if (node.record.dag_terminal)
+    return;
+  PieceStand white_stand = node.white_stand;
+  HashKey key = node.hash_key;
+  DfpnRecord cur = node.record;
+  
+  for (int d=1; d<16; ++d) {
+    HashKey parent_key = key.newUnmakeMove(cur.last_move);
+    white_stand = white_stand.previousStand(WHITE, cur.last_move);
+    DfpnRecord parent = table->probe(parent_key, white_stand);
+    // loop invariants
+    // { parent, parent_key, white_stand } --(cur.last_move)-> { cur, key }
+    if (parent.best_move != cur.last_move)
+      return;
+    for (int i=tree->depth - 4 - (d%2); i>=0; i-=2) {
+      if (parent_key == tree->node[i].hash_key) {
+	for (size_t m=0; m<std::min(tree->node[i].moves.size(), (size_t)64); ++m) {
+	  if (tree->node[i].moves[m] == tree->node[i+1].moved
+	      || tree->node[i].moves[m] == cur.last_move)
+	    tree->node[i].record.dag_moves |= (1ull << m);
+	}
+	node.record.dag_terminal = true;
+	return;
+      }
+    }
+    key = parent_key;
+    cur = parent;
+    if (! cur.last_move.isNormal())
+      return;
+  }
+#endif
+}
+
 // P は攻撃側
 template <osl::Player P> 
 void osl::checkmate::
@@ -1240,6 +1283,11 @@ Dfpn::attack()
     }
   }
 
+  // dag analyses
+  if (record.last_move.isNormal() && record.last_move != node.moved)
+    findDagSource();
+  record.last_move = node.moved;
+
   assert(node.children.size() == node.moves.size());
 #ifdef PROOF_AVERAGE
   const size_t proof_average = frontier_count ? sum_frontier_proof/frontier_count : 1;
@@ -1254,7 +1302,7 @@ Dfpn::attack()
 #endif
   for (int loop=0; true; ++loop) {
     unsigned int min_proof=record.min_pdp, min_proof2=record.min_pdp;
-    size_t sum_disproof = 0, max_disproof = 0, next_i=node.children.size();
+    size_t sum_disproof = 0, max_disproof = 0, max_disproof_dag = 0, next_i=node.children.size();
     size_t max_drop_disproof_rook = 0, max_drop_disproof_bishop = 0, max_drop_disproof_lance = 0;
     int max_children_depth = 0, upward_count = 0;
     for (size_t i=0; i<node.children.size(); ++i) {
@@ -1282,16 +1330,22 @@ Dfpn::attack()
 	} 
 	else if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
-#ifdef DELAY_UPWARD
-	  if (node.children_path[i]->distance <= node.path_record->distance) {
-	    max_disproof = std::max(max_disproof, disproof);
-	    ++upward_count;
-	    disproof = UpwardWeight;
+#ifdef NAGAI_DAG_TEST
+	  if (record.dag_moves & (1ull<<i)) {
+	    max_disproof_dag = std::max(max_disproof_dag, disproof);
+	    disproof = 0;
 	  }
 	  else
 #endif
-	    if (node.moves[i].isDrop())
-	    {
+#ifdef DELAY_UPWARD
+	    if (node.children_path[i]->distance <= node.path_record->distance) {
+	      max_disproof = std::max(max_disproof, disproof);
+	      ++upward_count;
+	      disproof = UpwardWeight;
+	    }
+	    else
+#endif
+	    if (node.moves[i].isDrop()) {
 	      const EffectContent e
 		= Ptype_Table.getEffect(node.moves[i].ptypeO(),
 					Offset32(tree->king(alt(P)).position(), node.moves[i].to()));
@@ -1319,7 +1373,8 @@ Dfpn::attack()
       }
       sum_disproof += disproof;
     }
-    sum_disproof += max_drop_disproof_rook + max_drop_disproof_bishop + max_drop_disproof_lance;
+    sum_disproof += max_drop_disproof_rook + max_drop_disproof_bishop + max_drop_disproof_lance
+      + max_disproof_dag;
     if (LongDropCount) {
       if (max_drop_disproof_rook)   sum_disproof -= LongDropCount;
       if (max_drop_disproof_bishop) sum_disproof -= LongDropCount;
@@ -1332,6 +1387,10 @@ Dfpn::attack()
     if (node.path_record->distance >= max_children_depth) {
       node.path_record->distance = max_children_depth-1;
     }
+#ifdef KISHIMOTO_WIDEN_THRESHOLD
+    if (loop == 0 && sum_disproof >= node.threshold.disproof() && sum_disproof > IgnoreUpwardDisproofThreshold)
+      node.threshold = ProofDisproof(node.threshold.proof(), sum_disproof+1);
+#endif
     if (min_proof >= node.threshold.proof()
 	|| sum_disproof >= node.threshold.disproof()
 	|| next_i >= node.children.size()
@@ -1608,6 +1667,12 @@ Dfpn::defense()
     }
   }
   assert(node.children.size() == node.moves.size());
+
+  // dag analyses
+  if (record.last_move.isNormal() && record.last_move != node.moved)
+    findDagSource();
+  record.last_move = node.moved;
+
 #ifdef DISPROOF_AVERAGE
   const size_t disproof_average = frontier_count ? sum_frontier_disproof/frontier_count : 1;
 #else
@@ -1624,6 +1689,7 @@ Dfpn::defense()
     std::fill(target.begin(), target.begin()+(int)node.moves.size(), false);
     unsigned int min_disproof=record.min_pdp, min_disproof2=record.min_pdp;
     size_t sum_proof = 0, max_upward_proof = 0, max_drop_proof = 0, next_i=node.children.size();
+    size_t max_proof_dag = 0;
     int max_children_depth = 0, upward_count = 0;
 #ifdef KAKINOKI_FALSE_BRANCH_SEARCH
     size_t max_proof = 0;
@@ -1650,19 +1716,30 @@ Dfpn::defense()
 	}
 	if (! node.children[i].proof_disproof.isFinal()) {
 	  max_children_depth = std::max(max_children_depth, node.children_path[i]->distance);
-#ifdef DELAY_UPWARD
-	  if (node.children_path[i]->distance <= node.path_record->distance) {
-	    if ((! record.need_full_width || min_disproof < ProofDisproof::DISPROOF_LIMIT) // todo: this condition is not accurate 
+#ifdef NAGAI_DAG_TEST
+	  if (record.dag_moves & (1ull << i)) {
+	    max_proof_dag = std::max(max_proof_dag, proof);
+	    proof = 0;
+	  }
+	  else
+#endif
+#ifdef IGNORE_MONSTER_CHILD
+	    if (node.children_path[i]->distance <= node.path_record->distance
+		&& (! record.need_full_width || min_disproof < ProofDisproof::DISPROOF_LIMIT) // todo: this condition is not accurate 
 		&& node.children[i].proof_disproof.proof() >= node.threshold.proof()
 		&& node.threshold.proof() > IgnoreUpwardProofThreshold) {
 	      false_branch_candidate = false;
 	      continue;		// ignore upward move with too much pdp, untill it becomes the last one
 	    }
-	    max_upward_proof = std::max(max_upward_proof , proof);
-	    ++upward_count;
-	    proof = UpwardWeight;
-	  }
-	  else
+	    else
+#endif
+#ifdef DELAY_UPWARD
+	    if (node.children_path[i]->distance <= node.path_record->distance) {
+	      max_upward_proof = std::max(max_upward_proof , proof);
+	      ++upward_count;
+	      proof = UpwardWeight;
+	    }
+	    else
 #endif
 	    if (node.moves[i].isDrop() && !tree->state.hasEffectBy(alt(P), node.moves[i].to())) {
 	      max_drop_proof = std::max(max_drop_proof, proof);
@@ -1714,7 +1791,7 @@ Dfpn::defense()
     if (record.false_branch)
       sum_proof = max_proof;
 #endif
-    sum_proof += max_drop_proof;
+    sum_proof += max_drop_proof + max_proof_dag;
     if (SacrificeBlockCount && max_drop_proof) 
       sum_proof -= SacrificeBlockCount;
     if (upward_count) {
@@ -1729,6 +1806,10 @@ Dfpn::defense()
       record.need_full_width = 1;
       continue;
     }
+#ifdef KISHIMOTO_WIDEN_THRESHOLD
+    if (loop == 0 && sum_proof >= node.threshold.proof() && sum_proof > IgnoreUpwardProofThreshold)
+      node.threshold = ProofDisproof(sum_proof+1, node.threshold.disproof());
+#endif
     if (min_disproof >= node.threshold.disproof()
 	|| sum_proof >= node.threshold.proof()
 	|| next_i >= node.children.size()
@@ -1754,6 +1835,7 @@ Dfpn::defense()
 #ifdef MEMORIZE_SOLVED_IN_BITSET
     assert(! (record.solved & (1ull << next_i)));
 #endif
+    record.best_move = node.moves[next_i];
     tree->newVisit(alt(P), node.moves[next_i], node.hashes[next_i]);
     Node& next = tree->node[tree->depth+1];
     next.threshold = ProofDisproof(node.threshold.proof()

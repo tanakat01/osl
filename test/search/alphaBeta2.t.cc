@@ -54,7 +54,7 @@ testProblems(const Problem *problems, int numProblems, int depth)
 
   for (int i=0; i<numProblems; ++i)
   {
-    HashEffectState state((CsaString(problems[i].state).getInitialState()));
+    NumEffectState state((CsaString(problems[i].state).getInitialState()));
     checkmate_t checkmate;
     SimpleHashTable table(80000, -1);
     AlphaBeta2ProgressEval searcher(state, checkmate, &table, recorder);
@@ -79,7 +79,7 @@ void AlphaBeta2Test::testProblems3()
 
 void AlphaBeta2Test::testRootIgnore()
 {
-  HashEffectState state(CsaString(
+  NumEffectState state(CsaString(
 			 "P1-GI-KE-KI-GI-KE-TO-TO-TO-OU\n"
 			 "P2 *  *  *  *  *  *  * -TO-KI\n"
 			 "P3-FU * -FU-FU *  *  *  * -KY\n"
@@ -133,7 +133,7 @@ void AlphaBeta2Test::testRootIgnore()
 
 void AlphaBeta2Test::testRootAllIgnore()
 {
-  HashEffectState state(CsaString(
+  NumEffectState state(CsaString(
 			 "P1-GI-KE-KI-GI-KE-TO-TO-TO-OU\n"
 			 "P2 *  *  *  *  *  *  * -TO-HI\n"
 			 "P3-FU * -FU-FU *  *  *  * -KY\n"

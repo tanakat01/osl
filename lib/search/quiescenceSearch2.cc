@@ -2,7 +2,6 @@
  */
 #include "osl/search/quiescenceSearch2.h"
 #include "osl/search/quiescenceSearch2.tcc"
-#include "osl/checkmate/dualCheckmateSearcher.h"
 #include "osl/eval/progressEval.h"
 #include "osl/eval/ml/openMidEndingEval.h"
 

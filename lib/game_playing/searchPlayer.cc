@@ -11,7 +11,6 @@
 #include "osl/search/timeControl.h"
 #include "osl/search/fixedEval.h"
 #include "osl/search/bigramKillerMove.h"
-#include "osl/checkmate/checkmateSearcher.h"
 #include "osl/enter_king/enterKing.h"
 #include "osl/progress/effect5x3.h"
 #include "osl/container/moveStack.h"
@@ -26,7 +25,6 @@ osl::game_playing::SearchPlayer::
 Config::Config()
   : limit(1200), node_limit(800000), table_size(10000),
     table_record_limit(0), initial_limit(600), deepening_step(200),
-    total_checkmate_limit(CHECKMATE_DEFAULT_TOTAL_NODE_LIMIT),
     verbose(0), next_iteration_coefficient(4), draw_coef(-1),
     save_pv(true), node_count_hard_limit(std::numeric_limits<uint64_t>::max())
 {
@@ -40,7 +38,6 @@ bool osl::game_playing::operator==(const SearchPlayer::Config& l,
     && (l.table_record_limit == r.table_record_limit)
     && (l.initial_limit == r.initial_limit)
     && (l.deepening_step == r.deepening_step)
-    && (l.total_checkmate_limit == r.total_checkmate_limit)
     && (l.verbose == r.verbose)
     && (l.next_iteration_coefficient == r.next_iteration_coefficient)
     && (l.draw_coef == r.draw_coef);
@@ -101,12 +98,6 @@ SearchPlayer::stopSearchNow()
 }
 
 void osl::game_playing::
-SearchPlayer::setTotalCheckmateLimit(size_t limit)
-{
-  config.total_checkmate_limit = limit;
-}
-
-void osl::game_playing::
 SearchPlayer::resetRecorder(search::CountRecorder *new_recorder)
 {
   recorder_ptr.reset(new_recorder);
@@ -153,13 +144,13 @@ SearchPlayer::setUpTable(const GameState& gs, int pawn_value)
     HistoryToTable::setPV(*pv_history, gs, *table_ptr);
   try 
   {
-    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+    checkmate_ptr.reset(new CheckmateSearcher());
   }
   catch (std::bad_alloc&)
   {
     NonBlockDelete::deleteAll();
     std::cerr << "\acheckmate allocation failed, try agaian" << std::endl;
-    checkmate_ptr.reset(new CheckmateSearcher(config.total_checkmate_limit));
+    checkmate_ptr.reset(new CheckmateSearcher());
   }
   checkmate_ptr->writeRootHistory(gs.counter(), gs.moveHistory(),
 				  gs.state(), gs.state().getTurn());

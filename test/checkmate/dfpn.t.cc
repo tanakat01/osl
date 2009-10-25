@@ -3,7 +3,7 @@
 #include "osl/checkmate/dfpn.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
-#include "osl/state/hashEffectState.h"
+#include "osl/state/numEffectState.h"
 #include "osl/oslConfig.h"
 #include <cppunit/TestCase.h>
 #include <cppunit/extensions/HelperMacros.h>
@@ -31,7 +31,7 @@ struct CheckmateSearcherTestDfpn
   CPPUNIT_TEST(test30c);
   CPPUNIT_TEST_SUITE_END();
 
-  typedef HashEffectState state_t;
+  typedef NumEffectState state_t;
   typedef DfpnTable table_t;
   void testNoCheck();
   void testPawnCheckmate();
@@ -72,7 +72,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     const PathEncoding path(WHITE);
     const Move lastMove = Move(Position(1,2),PAWN,BLACK);;
     ProofDisproof proofDisproof
-      =searcher.hasEscapeMove(state,state.getHash(),path,1500,lastMove);
+      =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
     CPPUNIT_ASSERT_EQUAL(ProofDisproof::PawnCheckmate(),proofDisproof); // bug id 1
   }
   {
@@ -95,7 +95,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher; searcher.setTable(&table);
     Move bestMove;
     ProofDisproof pdp
-      =searcher.hasCheckmateMove(state,state.getHash(),path,1500,bestMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,1500,bestMove);
     CPPUNIT_ASSERT(pdp.isCheckmateFail());
   }
   {
@@ -117,7 +117,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state,state.getHash(),path,3000,checkMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,3000,checkMove);
     if (! proofDisproof.isCheckmateSuccess())
     {
       std::cerr << proofDisproof << "\n";
@@ -146,7 +146,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher; searcher.setTable(&table);
     Move lastMove=Move(Position(2,4),Position(2,3),PPAWN,PAWN,true,BLACK);
     ProofDisproof pdp
-      =searcher.hasEscapeMove(state,state.getHash(),path,1500,lastMove);
+      =searcher.hasEscapeMove(state,HashKey(state),path,1500,lastMove);
     if (pdp != ProofDisproof::PawnCheckmate())
     {
       CPPUNIT_ASSERT_EQUAL(ProofDisproof::LoopDetection(),
@@ -174,7 +174,7 @@ void CheckmateSearcherTestDfpn::testPawnCheckmate()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     ProofDisproof pdp
-      =searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
     CPPUNIT_ASSERT(pdp.isCheckmateFail());
   }
 }
@@ -208,10 +208,10 @@ void CheckmateSearcherTestDfpn::testNoCheck()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
     proofDisproof
-      =searcher.hasCheckmateMove(state,state.getHash(),path,100000,checkMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,100000,checkMove);
     CPPUNIT_ASSERT(! proofDisproof.isCheckmateSuccess());
   }
   {
@@ -232,7 +232,7 @@ void CheckmateSearcherTestDfpn::testNoCheck()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     const ProofDisproof result
-      = searcher.hasCheckmateMove(state,state.getHash(),path,1000,checkMove);
+      = searcher.hasCheckmateMove(state,HashKey(state),path,1000,checkMove);
     CPPUNIT_ASSERT(result.isCheckmateFail());
   }
   {
@@ -254,7 +254,7 @@ void CheckmateSearcherTestDfpn::testNoCheck()
     Dfpn searcher; searcher.setTable(&table);
     Move checkMove=Move::INVALID();
     const ProofDisproof result
-      = searcher.hasCheckmateMove(state,state.getHash(),path,8000,checkMove);
+      = searcher.hasCheckmateMove(state,HashKey(state),path,8000,checkMove);
     if (! result.isCheckmateFail())
       std::cerr << result << " " << checkMove << "\n";
     CPPUNIT_ASSERT(result.isCheckmateFail());
@@ -300,28 +300,28 @@ void CheckmateSearcherTestDfpn::testLimit()
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state0,HashKey(state0),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state1,state1.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state1,HashKey(state1),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
   }
   /* すぐに詰まないことがわかる局面を読む */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state0,state0.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state0,HashKey(state0),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isCheckmateFail());
   }
   /* 詰みのチェックに時間がかかる局面を読む */
   {
     Move checkMove=Move::INVALID();
     ProofDisproof proofDisproof
-      =searcher.hasCheckmateMove(state1,state1.getHash(),path,1000,checkMove);
+      =searcher.hasCheckmateMove(state1,HashKey(state1),path,1000,checkMove);
     CPPUNIT_ASSERT(proofDisproof.isUnknown());
   }
 }
@@ -347,10 +347,10 @@ void CheckmateSearcherTestDfpn::testFile(const std::string& filename)
   Dfpn searcher; searcher.setTable(&table);
   if (isDefense)
     proofDisproof
-      =searcher.hasEscapeMove(state,state.getHash(),path,100000,checkMove);
+      =searcher.hasEscapeMove(state,HashKey(state),path,100000,checkMove);
   else
     proofDisproof
-      =searcher.hasCheckmateMove(state,state.getHash(),path,100000,checkMove);
+      =searcher.hasCheckmateMove(state,HashKey(state),path,100000,checkMove);
 
   if (! isShortTest)
   {

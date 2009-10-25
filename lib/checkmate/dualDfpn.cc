@@ -230,7 +230,7 @@ struct osl::checkmate::DualDfpn::Local
 /* ------------------------------------------------------------------------- */
 
 osl::checkmate::
-DualDfpn::DualDfpn(size_t /*limit*/)
+DualDfpn::DualDfpn(uint64_t /*limit*/)
   : shared(new Shared), local(new Local)
 {
 #ifdef DFPN_SHARE_TABLE
@@ -542,6 +542,12 @@ DualDfpn::totalNodeCount() const
   SCOPED_LOCK(lk,shared->mutex);
 #endif
   return shared->main_node_count + shared->simulation_count;
+}
+
+const osl::checkmate::DfpnTable& osl::checkmate::
+DualDfpn::table(Player attack) const
+{
+  return shared->table[attack];
 }
 
 /* ------------------------------------------------------------------------- */

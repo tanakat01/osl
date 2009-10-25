@@ -3,8 +3,8 @@
 #ifndef _PROOFORACLE_H
 #define _PROOFORACLE_H
 
-#include "osl/checkmate/checkHashRecord.h"
-#include "osl/checkmate/checkAssert.h"
+#include "checkHashRecord.h"
+#include "checkAssert.h"
 #include <cstddef>
 namespace osl
 {

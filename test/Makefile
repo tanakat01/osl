@@ -46,7 +46,7 @@ BOARD_OBJS = board.t.o ptype.t.o player.t.o piece.t.o move.t.o direction.t.o \
 	eval/ml/piecePair.t.o \
 	eval/ml/openMidEndingEval.t.o \
 	state/simpleState.t.o \
-	state/pawnMaskState.t.o state/simpleHashState.t.o \
+	state/pawnMaskState.t.o \
 	state/numEffectState.t.o effect/moveSignature.t.o \
 	effect/liberty8.t.o \
 	stat/twoDimensionalStatistics.t.o \
@@ -90,20 +90,13 @@ SEARCH_OBJS = problems.o simpleHashRecord.t.o fixedEval.t.o \
 	dominanceCheck.t.o \
 	bigramKillerMove.t.o  sacrificeCheck.t.o \
 	shouldPromoteCut.t.o 
-CHECKMATE_OBJS = dualCheckmateSearcher.t.o proofDisproof.t.o \
-	checkHashRecord.t.o oracleProver.t.o oracleDisprover.t.o \
-	oracleProverLight.t.o oracleProverLastMove.t.o proofPieces.t.o \
-	checkMoveGenerator.t.o \
-	sameBoardList.t.o pawnCheckmateMoves.t.o \
-	checkmateSearcher.t.o \
-	checkmateSearcherDominanceTable.t.o \
+CHECKMATE_OBJS = proofDisproof.t.o \
+	proofPieces.t.o \
+	pawnCheckmateMoves.t.o \
 	dfpn.t.o dualDfpn.t.o \
 	fixedDepthSearcher.t.o checkmateIfCapture.t.o \
 	immediateCheckmate.t.o proofNumberTable.t.o \
-	oracleAdjust.t.o \
-	analyzer/proofTreeDepth.t.o 
-#	dominanceTable.t.o 
-# arrayCheckHashTable.t.o checkmateSearcherArrayTable.t.o checkmateSearcherPlain.t.o 
+	oracleAdjust.t.o 
 NTESUKI_OBJS = ntesukiResult.t.o ntesukiRecord.t.o ntesukiTable.t.o rzone.t.o \
 	ntesukiMoveGenerator.t.o ntesukiSearcher.t.o ntesukiSimulationSearcher.t.o
 GAME_PLAYING_OBJS = recordTracer.t.o bookPlayer.t.o csaClient.t.o \

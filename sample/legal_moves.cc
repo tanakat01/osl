@@ -5,6 +5,7 @@
 #include "osl/record/csaRecord.h"
 #include "osl/container/moveVector.h"
 #include "osl/move_generator/legalMoves.h"
+#include "osl/move_action/store.h"
 #include "osl/move_generator/addEffectWithEffect.h"
 #include "osl/move_generator/addEffect_.h"
 #include "osl/search/quiescenceGenerator.tcc"

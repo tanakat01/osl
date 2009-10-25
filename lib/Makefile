@@ -52,7 +52,6 @@ LIB_SEARCH_OBJS = \
 	$(patsubst %.o,search/%.o,$(SEARCH_OBJS)) \
 	$(patsubst %.o,checkmate/%.o,$(CHECKMATE_OBJS)) \
 	$(patsubst %.o,game_playing/%.o,$(GAME_PLAYING_OBJS)) \
-	$(patsubst %.o,brinkmate/%.o,$(BRINKMATE_OBJS)) \
 	$(patsubst %.o,annotate/%.o,$(ANNOTATE_OBJS)) \
 	c/facade.o
 
@@ -86,7 +85,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 	eval/ml/mobility.o eval/ml/kingTable.o \
 	eval/ml/king8.o eval/ml/minorPiece.o \
 	eval/ml/majorPiece.o eval/ml/progress.o \
-	state/numEffectState.o state/hashEffectState.o state/simpleState.o \
+	state/numEffectState.o state/simpleState.o \
 	state/historyState.o \
 	progress/ptypeProgress.o progress/effect5x3.o \
 	progress/effect5x3d.o progress/effect5x3Table.o \
@@ -107,7 +106,7 @@ BASIC_OBJS = stl/pool_allocator.o \
 # 入れる必要があるもの
 EXCEPTIONAL_SEARCH_OBJS = \
 	checkmate/immediateCheckmateTable.o checkmate/proofNumberTable.o  \
-	checkmate/king8Info.o 
+	checkmate/king8Info.o checkmate/proofTreeDepthDfpn.o
 
 MOVE_GENERATOR_OBJS = open.o addEffect_.o drop.o allMoves.o escape_.o \
 	pieceOnBoard.o capture_.o promote_.o addEffectTable.o legalMoves.o \
@@ -131,20 +130,12 @@ SEARCH_OBJS = killerMoveTable.o bigramKillerMove.o quiescenceSearch2.o \
 	analyzer/recordSet_.o analyzer/categoryMoveVector.o \
 	quiescenceLog.o recordStack.o \
 	analyzer/dotWriter.o analyzer/logWriter.o 
-CHECKMATE_OBJS = dualCheckmateSearcher.o twinList.o pieceCost.o twinTable.o \
-	proofPieces.o disproofPieces.o fixedDepthSearcher.o \
+CHECKMATE_OBJS = pieceCost.o \
+	fixedDepthSearcher.o \
 	fixedDepthSearcher2.o\
-	checkmateSearcher.o checkmateRecorder.o checkMove.o oracleDisprover.o \
-	checkHashRecord.o checkMoveGenerator.o visitedCounter.o \
-	oraclePool.o oraclePoolLastMove.o oracleProver.o oracleProverLight.o \
-	proofDisproof.o dominanceTable.o checkMoveList.o \
-	limitToCheckCount.o checkStack.o sameBoardList.o dfpn.o dualDfpn.o \
-	checkmateIfCapture.o immediateCheckmate.o checkMoveListProvider.o \
-	simpleCheckHashTable.o arrayCheckHashTable.o \
-	analyzer/checkTableAnalyzer.o analyzer/showAllTree.o \
-	analyzer/treeWriter.o analyzer/recordSet.o analyzer/treeTraverser.o \
-	analyzer/proofTreeTraverser.o analyzer/disproofTreeTraverser.o \
-	analyzer/proofTreeDepth.o 
+	proofDisproof.o \
+	limitToCheckCount.o dfpn.o dualDfpn.o \
+	checkmateIfCapture.o immediateCheckmate.o 
 NTESUKI_OBJS = ntesukiRecord.o ntesukiTable.o ntesukiMove.o ntesukiMoveList.o ntesukiMoveGenerator.o \
 	ntesukiSearcher.o ntesukiSimulationSearcher.o oracleProverLight.o \
 	ntesukiMoveGenerator.o
@@ -168,8 +159,6 @@ GAME_PLAYING_OBJS = gameState.o computerPlayer.o csaLogger.o \
 	csaTime.o weightTracer.o historyToTable.o searchPlayer.o \
 	speculativeSearchPlayer.o speculativeModel.o \
 	speculativeAllMoves.o 
-BRINKMATE_OBJS = searcher.o brinkmateTable.o brinkmateState.o \
-	threatmatePool.o
 ANNOTATE_OBJS = analyzer.o facade.o analysesResult.o
 THREATMATE_OBJS = kfendPredictor.o richPredictor.o treePredictor.o mlPredictor.o 
 

@@ -3,12 +3,10 @@
 #include "osl/move_classifier/pawnDropCheckmate.h"
 #include "osl/move_classifier/moveAdaptor.h"
 #include "osl/move_classifier/check_.h"
-#include "osl/checkmate/checkmateSearcher.h"
-#include "osl/checkmate/checkHashTable.h"
+#include "osl/checkmate/dfpn.h"
 #include "osl/record/csaRecord.h"
 #include "osl/record/csaString.h"
 #include "osl/state/numEffectState.h"
-#include "osl/state/hashEffectState.h"
 #include "osl/container/moveVector.h"
 #include "osl/effect_util/effectUtil.h"
 #include "osl/apply_move/applyMove.h"
@@ -46,14 +44,15 @@ bool isPawnCheckmate(const NumEffectState& sstate, Move m)
 {
   using namespace osl::checkmate;
   // m は王手であること
-  HashEffectState state(sstate);
+  NumEffectState state(sstate);
   ApplyMoveOfTurn::doMove(state, m);
 
-  CheckHashTable table(m.player());
+  DfpnTable table(m.player());
   const PathEncoding path(alt(m.player()));
-  typedef CheckmateSearcher<DominanceTable> searcher_t;
-  searcher_t searcher(m.player(),table,3);
-  ProofDisproof pdp=searcher.hasEscapeMove(state,state.getHash(),path,1500,m);
+  typedef Dfpn searcher_t;
+  searcher_t searcher;
+  searcher.setTable(&table);
+  ProofDisproof pdp=searcher.hasEscapeMove(state,HashKey(state),path,1500,m);
   return (pdp == ProofDisproof::PawnCheckmate());
 }
 
