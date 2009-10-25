@@ -34,6 +34,7 @@ namespace osl
       enum ProofPiecesType { UNSET=0, PROOF, DISPROOF };
       ProofPiecesType proof_pieces_set;
       char need_full_width, false_branch;
+      bool stable;
 #ifdef NAGAI_DAG_TEST
       bool dag_terminal;
 #endif
@@ -44,7 +45,8 @@ namespace osl
 	  dag_moves(0), 
 #endif
 	  node_count(0), tried_oracle(0), min_pdp(ProofDisproof::PROOF_MAX),
-	  proof_pieces_set(UNSET), need_full_width(false), false_branch(false)
+	  proof_pieces_set(UNSET), need_full_width(false), false_branch(false),
+	  stable(true)
 #ifdef NAGAI_DAG_TEST
 	, dag_terminal(0)
 #endif

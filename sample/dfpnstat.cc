@@ -32,20 +32,22 @@ int limit = 100000;
 bool blocking_verify = true;
 bool debug = false;
 
-void search(const char *filename);
+template<class DfpnSearch>
+void search(DfpnSearch&, const char *filename);
 void usage(const char *program_name)
 {
-  std::cerr << "usage: " << program_name << " [-v] [-f] [-l limit] csa-files\n";
+  std::cerr << "usage: " << program_name << " [-v] [-f] [-l limit] [-N] csa-files\n";
 }
 int main(int argc, char **argv)
 {
   const char *program_name = argv[0];
   bool error_flag = false;
+  int parallel = 0;
   extern char *optarg;
   extern int optind;
 
   char c;
-  while ((c = getopt(argc, argv, "fl:Vvh")) != EOF)
+  while ((c = getopt(argc, argv, "fl:N:vh")) != EOF)
   {
     switch(c)
     {
@@ -53,8 +55,12 @@ int main(int argc, char **argv)
       break;
     case 'l':	limit = atoi(optarg);
       break;
+    case 'N':	parallel = atoi(optarg);
+      break;
+#if 0
     case 'V':	blocking_verify = false;
       break;
+#endif
     case 'v':	verbose = true;
       break;
     default:	error_flag = true;
@@ -72,7 +78,21 @@ int main(int argc, char **argv)
   {
     for (int i=0; i<argc; ++i)
     {
-      search(argv[i]);
+      if (parallel) 
+      {
+#ifdef OSL_DFPN_SMP
+	DfpnPar dfpn(parallel);
+	search(dfpn, argv[i]);
+#else
+	std::cerr << "to use parallel dfpn, try compile with -DOSL_SMP or -DOSL_DFPN_SMP\n";
+	return 1;
+#endif
+      }
+      else 
+      {
+	Dfpn dfpn;
+	search(dfpn, argv[i]);
+      }
       total_cycles = 0;
     }
     std::cerr << "check " << num_checkmate << " nocheckmate " << num_nocheckmate << " escape " << num_escape
@@ -100,7 +120,8 @@ void readCsaState(std::istream& is, SimpleState& state)
 
 double real_seconds = 0.0;
 
-void analyzeCheckmate(Dfpn& searcher, const NumEffectState& state, Move checkmate_move)
+template <class DfpnSearch>
+void analyzeCheckmate(DfpnSearch& searcher, const NumEffectState& state, Move checkmate_move)
 {
   NumEffectState new_state = state;
   std::cerr << state << " " << checkmate_move << "\n";
@@ -135,8 +156,9 @@ void analyzeCheckmate(Dfpn& searcher, const NumEffectState& state, Move checkmat
   }
 }
 
+template <class DfpnSearch>
 void testWinOrLose(const char *filename,
-		   Dfpn& searcher,
+		   DfpnSearch& searcher,
 		   const SimpleState& sstate, int limit)
 {
   const Player P = sstate.getTurn();
@@ -196,7 +218,8 @@ void testWinOrLose(const char *filename,
   }
 }
 
-void search(const char *filename)
+template <class DfpnSearch>
+void search(DfpnSearch& searcher, const char *filename)
 {
   std::ifstream is(filename);
   if (! is) {
@@ -206,8 +229,7 @@ void search(const char *filename)
   if (verbose)
     std::cerr << "\nsolving " << filename << "\n";
   
-  Dfpn searcher;
-  searcher.setBlockingVerify(blocking_verify);
+  // searcher.setBlockingVerify(blocking_verify);
   SimpleState state;
   readCsaState(is, state);
   NumEffectState nstate(state);
