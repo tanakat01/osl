@@ -94,6 +94,7 @@ ProofNumberTable::ProofNumberTable()
     }
   }
   // drop_liberty
+  table->drop_liberty.fill(0);
   for(int i=0;i<0x10000;i++){
     const unsigned int liberty = (i>>8)&0xff;
     const int liberty_count = misc::BitOp::countBit(liberty);
