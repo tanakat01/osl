@@ -11,7 +11,14 @@
 #include <boost/scoped_array.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <boost/noncopyable.hpp>
+
 #ifdef OSL_SMP
+#  ifndef OSL_DFPN_SMP
+#    define OSL_DFPN_SMP
+#  endif
+#endif
+
+#ifdef OSL_DFPN_SMP
 #  include "osl/misc/lightMutex.h"
 #  include <boost/thread/mutex.hpp>
 #endif
@@ -21,6 +28,7 @@ namespace osl
   namespace checkmate
   {
     class DfpnRecord;
+    /** 詰探索局面表 -- 並列でも共有する部分 */
     class DfpnTable
     {
       struct Table;
@@ -42,12 +50,12 @@ namespace osl
       void showStats() const;
 
       void setAttack(Player);
-      void store(const HashKey& key, const DfpnRecord& value);
+      void store(const HashKey& key, const DfpnRecord& value, bool stable=true);
       void clear();
       size_t totalSize() { return total_size; }
       Player attack() const;
     private:
-#ifdef OSL_SMP
+#ifdef OSL_DFPN_SMP
       typedef osl::misc::LightMutex Mutex;
 #  ifdef USE_TBB_HASH
       static const int DIVSIZE=1;
@@ -71,7 +79,9 @@ namespace osl
       template <Player Attack>
       const List *find(const HashKey& key, int subindex) const;
     };
+    /** 詰探索局面表 -- thread local */
     struct DfpnPathTable;
+    /** 詰探索 */
     class Dfpn : boost::noncopyable
     {
     public:
@@ -86,24 +96,25 @@ namespace osl
       boost::scoped_ptr<DfpnPathTable> path_table;
       size_t node_count;
       size_t node_count_limit;
-      bool blocking_verify;
+      bool blocking_verify, parallel;
     public:
       Dfpn();
       ~Dfpn();
       void setTable(DfpnTable *new_table) { table = new_table; }
       void setIllegal(const HashKey& key, PieceStand white);
       void setBlockingVerify(bool enable=true) { blocking_verify = enable; }
+      void setParallel(bool enable=true) { parallel = enable; }
       
       const ProofDisproof 
-      hasCheckmateMove(NumEffectState& state, const HashKey& key,
+      hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move,
 		       Move last_move=Move::INVALID());
       const ProofDisproof 
-      hasCheckmateMove(NumEffectState& state, const HashKey& key,
+      hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof,
 		       Move last_move=Move::INVALID());
       const ProofDisproof
-      hasEscapeMove(NumEffectState& state, 
+      hasEscapeMove(const NumEffectState& state, 
 		    const HashKey& key, const PathEncoding& path, 
 		    size_t limit, Move last_move);
 
@@ -128,16 +139,16 @@ namespace osl
     private:
       template <bool UseTable>
       const ProofDisproof 
-      tryProofMain(NumEffectState& state, const HashKey& key,
+      tryProofMain(const NumEffectState& state, const HashKey& key,
 		   const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
 		   Move last_move);
     public:
       const ProofDisproof 
-      tryProof(NumEffectState& state, const HashKey& key,
+      tryProof(const NumEffectState& state, const HashKey& key,
 	       const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
 	       Move last_move=Move::INVALID());
       const ProofDisproof 
-      tryProofLight(NumEffectState& state, const HashKey& key,
+      tryProofLight(const NumEffectState& state, const HashKey& key,
 		    const PathEncoding& path, const ProofOracle&, size_t oracle_id, Move& best_move,
 		    Move last_move=Move::INVALID());
 
@@ -157,6 +168,50 @@ namespace osl
     private:
       void findDagSource();
     };
+
+#ifdef OSL_DFPN_SMP
+    class DfpnPar : boost::noncopyable
+    {
+    private:
+      DfpnTable *table;
+      boost::scoped_array<Dfpn> workers;
+      size_t num_threads;
+      // working data
+      const NumEffectState *state;
+      HashKey key;
+      PathEncoding path;
+      Move last_move;
+      size_t limit;
+      boost::scoped_array<Move> best_moves;
+      boost::scoped_array<PieceStand> proofs;
+      boost::scoped_array<ProofDisproof> results;
+    public:
+      explicit DfpnPar(size_t num_threads=0);
+      ~DfpnPar();
+      void setTable(DfpnTable *new_table);
+      
+      const ProofDisproof 
+      hasCheckmateMove(const NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move,
+		       Move last_move=Move::INVALID());
+      const ProofDisproof 
+      hasCheckmateMove(const NumEffectState& state, const HashKey& key,
+		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof,
+		       Move last_move=Move::INVALID());
+      const ProofDisproof
+      hasEscapeMove(const NumEffectState& state, 
+		    const HashKey& key, const PathEncoding& path, 
+		    size_t limit, Move last_move);
+
+      size_t nodeCount() const;
+      const DfpnTable& currentTable() const { return *table; }
+
+      class AttackWorker;
+      class DefenseWorker;
+      friend class AttackWorker;
+      friend class DefenseWorker;
+    };
+#endif
   }
 }
 

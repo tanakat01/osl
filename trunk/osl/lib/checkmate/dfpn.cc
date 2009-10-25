@@ -29,8 +29,11 @@
 #include "osl/stl/slist.h"
 #include "osl/stat/ratio.h"
 #include "osl/misc/align16New.h"
+#include "osl/oslConfig.h"
 #include <boost/tuple/tuple.hpp>
 #include <boost/tuple/tuple_comparison.hpp>
+#include <boost/ptr_container/ptr_vector.hpp>
+#include <boost/thread/thread.hpp>
 #include <iostream>
 #include <iomanip>
 #include <bitset>
@@ -504,7 +507,7 @@ struct osl::checkmate::Dfpn::Tree
 
 struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord> 
 {
-#ifdef OSL_SMP
+#ifdef OSL_DFPN_SMP
   mutable Mutex mutex;
 #endif
   List() {}
@@ -517,18 +520,22 @@ struct osl::checkmate::DfpnTable::List : public slist<DfpnRecord>
   const DfpnRecord findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const;
   template <Player Attack>
   void showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const;
-  bool store(const DfpnRecord& value)
+  bool store(const DfpnRecord& value, bool stable)
   {
 #ifdef USE_TBB_HASH
     SCOPED_LOCK(lk,mutex);
 #endif
     for (list_t::iterator p=begin(); p!=end(); ++p) {
       if (p->stands[BLACK] == value.stands[BLACK]) {
+	if (p->proof_disproof.isFinal())
+	  return false;
 	*p = value;
+	p->stable = stable;
 	return false;
       }
     }
     push_front(value);
+    front().stable = stable;
     return true;
   }
 };
@@ -565,11 +572,13 @@ List::probe(const HashKey& key, PieceStand white_stand) const
       }
     }
 #ifdef INITIAL_DOMINANCE
-    else if (p->stands[A].isSuperiorOrEqualTo(attack_stand)) {
-      proof_ll = std::max(proof_ll, p->proof());
-    }
-    else if (attack_stand.isSuperiorOrEqualTo(p->stands[A])) {
-      disproof_ll = std::max(disproof_ll, p->disproof());
+    else if (p->stable) {
+      if (p->stands[A].isSuperiorOrEqualTo(attack_stand)) {
+	proof_ll = std::max(proof_ll, p->proof());
+      }
+      else if (attack_stand.isSuperiorOrEqualTo(p->stands[A])) {
+	disproof_ll = std::max(disproof_ll, p->disproof());
+      }
     }
 #endif
   }
@@ -718,7 +727,7 @@ const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::probe(const HashKey& key, PieceStand white_stand) const
 {
   const int i=keyToIndex(key);
-#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
   SCOPED_LOCK(lk,mutex[i]);
 #endif
   const List *l = find<Attack>(key, i);
@@ -740,7 +749,7 @@ const osl::checkmate::DfpnRecord osl::checkmate::
 DfpnTable::findProofOracle(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
   const int i=keyToIndex(key);
-#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
   SCOPED_LOCK(lk,mutex[i]);
 #endif
   const List *l = find<Attack>(key, i);
@@ -754,7 +763,7 @@ void osl::checkmate::
 DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move last_move) const
 {
   const int i=keyToIndex(key);
-#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
   SCOPED_LOCK(lk,mutex[i]);
 #endif
   const List *l = find<Attack>(key, i);
@@ -764,7 +773,7 @@ DfpnTable::showProofOracles(const HashKey& key, PieceStand white_stand, Move las
 }
 
 void osl::checkmate::
-DfpnTable::store(const HashKey& key, const DfpnRecord& value)
+DfpnTable::store(const HashKey& key, const DfpnRecord& value, bool stable)
 {
   assert(key.blackStand() == value.stands[BLACK]);
   assert(! value.proof_disproof.isLoopDetection());
@@ -774,12 +783,12 @@ DfpnTable::store(const HashKey& key, const DfpnRecord& value)
   table[i].insert(it,key.getSignatureKey());
   List& l = it->second;
 #else
-#  ifdef OSL_SMP
+#  ifdef OSL_DFPN_SMP
   SCOPED_LOCK(lk,mutex[i]);
 #  endif
   List& l = table[i][key.getSignatureKey()];
 #endif
-  if (l.store(value)) {
+  if (l.store(value, stable)) {
 #ifdef OSL_USE_RACE_DETECTOR
     SCOPED_LOCK(lk,root_mutex);
     // __sync_fetch_and_add() ?
@@ -792,7 +801,7 @@ DfpnTable::clear()
 {
   total_size = 0;
   for (int i=0; i<DIVSIZE; ++i) {
-#if (defined OSL_SMP) && (! defined USE_TBB_HASH)
+#if (defined OSL_DFPN_SMP) && (! defined USE_TBB_HASH)
     SCOPED_LOCK(lk,mutex[i]);
 #endif
     table[i].clear();
@@ -837,7 +846,7 @@ struct osl::checkmate::Dfpn::CallDefense
 
 
 osl::checkmate::Dfpn::Dfpn()
-  : table(0), tree(new Tree), path_table(new DfpnPathTable), blocking_verify(true)
+  : table(0), tree(new Tree), path_table(new DfpnPathTable), blocking_verify(true), parallel(false)
 {
 }
 osl::checkmate::Dfpn::~Dfpn()
@@ -862,7 +871,7 @@ void osl::checkmate::Dfpn::setIllegal(const HashKey& key, PieceStand white_stand
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
-Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
+Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move, Move last_move)
 {
   PieceStand dummy;
@@ -871,7 +880,7 @@ Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
-Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
+Dfpn::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
 		       const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof_pieces,
 		       Move last_move)
 {
@@ -913,7 +922,7 @@ Dfpn::hasCheckmateMove(NumEffectState& state, const HashKey& key,
 
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
-Dfpn::tryProof(NumEffectState& state, const HashKey& key,
+Dfpn::tryProof(const NumEffectState& state, const HashKey& key,
 	       const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move,
 	       Move last_move)
 {
@@ -921,7 +930,7 @@ Dfpn::tryProof(NumEffectState& state, const HashKey& key,
 }
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
-Dfpn::tryProofLight(NumEffectState& state, const HashKey& key,
+Dfpn::tryProofLight(const NumEffectState& state, const HashKey& key,
 		    const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move,
 		    Move last_move)
 {
@@ -931,7 +940,7 @@ Dfpn::tryProofLight(NumEffectState& state, const HashKey& key,
 template <bool UseTable>
 const osl::checkmate::ProofDisproof 
 osl::checkmate::
-Dfpn::tryProofMain(NumEffectState& state, const HashKey& key,
+Dfpn::tryProofMain(const NumEffectState& state, const HashKey& key,
 		   const PathEncoding& path, const ProofOracle& oracle, size_t oracle_id, Move& best_move,
 		   Move last_move)
 {
@@ -985,7 +994,7 @@ Dfpn::tryProofMain(NumEffectState& state, const HashKey& key,
 
 const osl::checkmate::ProofDisproof
 osl::checkmate::
-Dfpn::hasEscapeMove(NumEffectState& state, 
+Dfpn::hasEscapeMove(const NumEffectState& state, 
 		    const HashKey& key, const PathEncoding& path, 
 		    size_t limit, Move last_move)
 {
@@ -1412,6 +1421,12 @@ Dfpn::attack()
 				   - node.proof_cost[next_i], 
 				   node.threshold.disproof()
 				   - (sum_disproof - node.children[next_i].disproof()));
+    if (parallel)
+    {
+      DfpnRecord child = node.children[next_i];
+      child.proof_disproof = ProofDisproof(child.proof()+1, child.disproof());
+      table->store(node.hashes[next_i], child, false);
+    }
     CallDefense<P> helper(this);
     tree->depth += 1;
     ApplyMoveWithPath<P>::doUndoMove(tree->state, next.path, next.moved, helper);
@@ -1839,6 +1854,12 @@ Dfpn::defense()
 				   - (sum_proof - node.children[next_i].proof()),
 				   std::min(min_disproof2+disproof_average,
 					    (size_t)node.threshold.disproof()));
+    if (parallel)
+    {
+      DfpnRecord child = node.children[next_i];
+      child.proof_disproof = ProofDisproof(child.proof(), child.disproof()+1);
+      table->store(node.hashes[next_i], child, false);
+    }
     CallAttack<P> helper(this);
     tree->depth += 1;
     ApplyMoveWithPath<PlayerTraits<P>::opponent>::doUndoMove(tree->state, next.path, node.moves[next_i], helper);
@@ -2244,6 +2265,144 @@ Dfpn::distance(const HashKey& key) const
   return -1;
 }
 
+/* ------------------------------------------------------------------------- */
+#ifdef OSL_DFPN_SMP
+osl::checkmate::
+DfpnPar::DfpnPar(size_t threads) : num_threads(threads)
+{
+  if (threads == 0)
+    num_threads = OslConfig::numCPUs();
+  workers.reset(new Dfpn[num_threads]);
+  for (size_t i=0; i<num_threads; ++i)
+    workers[i].setParallel(true);
+}
+
+osl::checkmate::
+DfpnPar::~DfpnPar()
+{
+}
+
+void osl::checkmate::
+DfpnPar::setTable(DfpnTable *new_table) 
+{ 
+  table = new_table; 
+  for (size_t i=0; i<num_threads; ++i)
+    workers[i].setTable(table);
+}
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+DfpnPar::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
+			  const PathEncoding& path, size_t limit, Move& best_move,
+			  Move last_move)
+{
+  PieceStand proof;
+  return hasCheckmateMove(state, key, path, limit, best_move, proof, last_move);
+}
+
+struct osl::checkmate::DfpnPar::AttackWorker
+{
+  DfpnPar *parent;
+  int thread_id;
+  
+  AttackWorker(DfpnPar *p, int id) 
+    : parent(p), thread_id(id)
+  {
+  }
+  void operator()() const 
+  {
+    parent->results[thread_id]
+      = parent->workers[thread_id].hasCheckmateMove
+      (*(parent->state), parent->key, parent->path,
+       parent->limit, parent->best_moves[thread_id], parent->proofs[thread_id], parent->last_move);
+  }
+};
+
+const osl::checkmate::ProofDisproof 
+osl::checkmate::
+DfpnPar::hasCheckmateMove(const NumEffectState& state, const HashKey& key,
+			  const PathEncoding& path, size_t limit, Move& best_move, PieceStand& proof,
+			  Move last_move)
+{
+  this->state = &state;
+  this->key = key;
+  this->path = path;
+  this->last_move = last_move;
+  this->limit = limit;
+  best_moves.reset(new Move[num_threads]);
+  proofs.reset(new PieceStand[num_threads]);
+  results.reset(new ProofDisproof[num_threads]);
+  boost::ptr_vector<boost::thread> threads;
+  for (size_t i=0; i<num_threads; ++i)
+    threads.push_back(new boost::thread(AttackWorker(this, i)));
+  ProofDisproof ret;
+  unsigned int min_proof = ProofDisproof::PROOF_MAX;
+  for (size_t i=0; i<num_threads; ++i) {
+    threads[i].join();
+    if (results[i].proof() >= min_proof) 
+      continue;
+    ret = results[i];
+    min_proof = ret.proof();
+    best_move = best_moves[i];
+    proof = proofs[i];
+  }   
+  return ret;
+}
+
+struct osl::checkmate::DfpnPar::DefenseWorker
+{
+  DfpnPar *parent;
+  int thread_id;
+  
+  DefenseWorker(DfpnPar *p, int id) 
+    : parent(p), thread_id(id)
+  {
+  }
+  void operator()() const 
+  {
+    parent->results[thread_id]
+      = parent->workers[thread_id].hasEscapeMove
+      (*(parent->state), parent->key, parent->path,
+       parent->limit, parent->last_move);
+  }
+};
+
+const osl::checkmate::ProofDisproof
+osl::checkmate::
+DfpnPar::hasEscapeMove(const NumEffectState& state, 
+		       const HashKey& key, const PathEncoding& path, 
+		       size_t limit, Move last_move)
+{
+  this->state = &state;
+  this->key = key;
+  this->path = path;
+  this->last_move = last_move;
+  this->limit = limit;
+  results.reset(new ProofDisproof[num_threads]);
+  boost::ptr_vector<boost::thread> threads;
+  for (size_t i=0; i<num_threads; ++i)
+    threads.push_back(new boost::thread(DefenseWorker(this, i)));
+  ProofDisproof ret;
+  unsigned int min_disproof = ProofDisproof::DISPROOF_MAX;
+  for (size_t i=0; i<num_threads; ++i) {
+    threads[i].join();
+    if (results[i].disproof() >= min_disproof) 
+      continue;
+    ret = results[i];
+    min_disproof = ret.disproof();
+  }   
+  return ret;
+}
+
+size_t osl::checkmate::
+DfpnPar::nodeCount() const
+{
+  size_t sum = 0;
+  for (size_t i=0; i<num_threads; ++i)
+    sum += workers[i].nodeCount();
+  return sum;
+}
+#endif
 /* ------------------------------------------------------------------------- */
 // ;;; Local Variables:
 // ;;; mode:c++
