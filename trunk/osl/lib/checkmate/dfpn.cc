@@ -62,6 +62,7 @@
 // #define DFPN_STAT
 
 static const int UpwardWeight = 2, SacrificeBlockCount = 0, LongDropCount = 1;
+static const int MaxDagTraceDepth = 64;
 static const unsigned int IgnoreUpwardProofThreshold = 100;
 static const unsigned int IgnoreUpwardDisproofThreshold = 100;
 static const unsigned int min_record_node_count = 1;
@@ -1122,7 +1123,7 @@ Dfpn::findDagSource()
   HashKey key = node.hash_key;
   DfpnRecord cur = node.record;
   
-  for (int d=1; d<16; ++d) {
+  for (int d=1; d<MaxDagTraceDepth; ++d) {
     HashKey parent_key = key.newUnmakeMove(cur.last_move);
     white_stand = white_stand.previousStand(WHITE, cur.last_move);
     DfpnRecord parent = table->probe(parent_key, white_stand);
