@@ -73,6 +73,12 @@ osl::hash::HashKey::HashKey(const SimpleState& state)
 const osl::hash::HashKey osl::hash::HashKey::
 newHashWithMove(Move move) const
 {
+  return newMakeMove(move);
+}
+
+const osl::hash::HashKey osl::hash::HashKey::
+newMakeMove(Move move) const
+{
   HashKey ret(*this);
   if (! move.isPass())
   {
@@ -89,14 +95,36 @@ newHashWithMove(Move move) const
 
       Hash_Gen_Table.subHashKey(ret,to,capturePtypeO);
       Hash_Gen_Table.addHashKey(ret,Position::STAND(),capturedPtypeO);
+    }
+    Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
+    Hash_Gen_Table.addHashKey(ret,to,ptypeO);
+  }
+  ret.changeTurn();
+  return ret;
+}
 
-      Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
-      Hash_Gen_Table.addHashKey(ret,to,ptypeO);
+const osl::hash::HashKey osl::hash::HashKey::
+newUnmakeMove(Move move) const
+{
+  HashKey ret(*this);
+  if (! move.isPass())
+  {
+    assert(move.isValid());
+    Position from=move.from();
+    Position to=move.to();
+    Ptype capturePtype=move.capturePtype();
+    PtypeO ptypeO=move.ptypeO();
+    PtypeO oldPtypeO=move.oldPtypeO();
+    if (capturePtype!=PTYPE_EMPTY)
+    {
+      PtypeO capturePtypeO=newPtypeO(alt(move.player()),capturePtype);
+      PtypeO capturedPtypeO=captured(capturePtypeO);
+
+      Hash_Gen_Table.addHashKey(ret,to,capturePtypeO);
+      Hash_Gen_Table.subHashKey(ret,Position::STAND(),capturedPtypeO);
     }
-    else{
-      Hash_Gen_Table.subHashKey(ret,from,oldPtypeO);
-      Hash_Gen_Table.addHashKey(ret,to,ptypeO);
-    }
+    Hash_Gen_Table.addHashKey(ret,from,oldPtypeO);
+    Hash_Gen_Table.subHashKey(ret,to,ptypeO);
   }
   ret.changeTurn();
   return ret;
