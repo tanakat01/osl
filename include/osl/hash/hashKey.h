@@ -31,6 +31,9 @@ namespace osl
       HashKey(const SimpleState&);
       const HashKey newHashWithMove(Move move) const;
 
+      const HashKey newMakeMove(Move) const;
+      const HashKey newUnmakeMove(Move) const;
+
       void dumpContents(std::ostream& os) const;
       void dumpContentsCerr() const;
       static const HashKey readFromDump(const std::string&);

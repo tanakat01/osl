@@ -154,6 +154,8 @@ namespace osl
       bool grandParentSimulationSuitable() const;
       template <Player Turn>
       static void sort(const NumEffectState&, MoveVector&);
+    private:
+      void findDagSource();
     };
   }
 }
